@@ -32,8 +32,7 @@ bool isMotionPlusOffer(StoreProductRef offer) =>
 /// `MotionMembershipPage` flow (status, offers, purchase, server
 /// verification, restore, manage, legal links) with only the two Ostinato
 /// plans. Core's page always draws a Motion+ section, and Core is not edited
-/// from this app, so the app layer owns this page while
-/// [ostinatoMotionPlusOffered] is false.
+/// from this app, so the app layer owns this page.
 ///
 /// Entitlement is unchanged: a Motion+ right the server already verified
 /// still counts as active membership (Core `membershipStatus`).

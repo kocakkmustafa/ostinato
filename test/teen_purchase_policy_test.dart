@@ -47,11 +47,8 @@ void main() {
       expect(page.teenPurchasePolicy, ostinatoTeenPurchasePolicy);
       // Core's account page links only to Core's membership page, which
       // shows Motion+; the v1 build links the Ostinato page from Settings.
-      expect(page.membershipAvailable, ostinatoMotionPlusOffered);
-      expect(
-        connection.membershipPageBuilder,
-        ostinatoMotionPlusOffered ? isNull : isNotNull,
-      );
+      expect(page.membershipAvailable, isFalse);
+      expect(connection.membershipPageBuilder, isNotNull);
     } finally {
       await tester.pumpWidget(const SizedBox());
       await tester.runAsync(() async {
