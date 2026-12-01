@@ -17,6 +17,11 @@ crate-type = ["staticlib", "cdylib"]
 # Dart/Rust/codegen sürümleri BİREBİR eşit olmalı (Rust Planı §3): `=`.
 flutter_rust_bridge = "=2.13.0"
 
+[lints.rust]
+# flutter_rust_bridge_codegen kaynağı `--cfg frb_expand` ile genişletir
+# (`cargo expand`); bu cfg'yi bilinen say ki `-D warnings` kırılmasın.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(frb_expand)"] }
+
 [lints.clippy]
 # Rust Planı §4.3: sıcak yolda panik üretebilecek kalıplar yasak.
 unwrap_used = "deny"

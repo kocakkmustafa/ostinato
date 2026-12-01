@@ -6,7 +6,6 @@
 // `rust/rust-toolchain.toml` somut sürüm ister (`stable` yasak) ve hedef
 // listesi doğrulanır; sürüm yükseltmesi ayrı PR'dır.
 import 'package:flutter_rust_bridge_hooks/flutter_rust_bridge_hooks.dart';
-import 'package:hooks/hooks.dart';
 
 Future<void> main(List<String> args) async {
   await build(args, (input, output) async {

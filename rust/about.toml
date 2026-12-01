@@ -20,5 +20,7 @@ targets = [
   "armv7-linux-androideabi",
   "x86_64-linux-android",
 ]
+# Yayımlanmayan kendi crate'imiz (ostinato_native) lisans listesine girmez.
+private = { ignore = true }
 ignore-dev-dependencies = true
 ignore-build-dependencies = true
