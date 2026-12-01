@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "$note": "Satır kapsaması TABANI (Kılavuz §4 K3, Orchestration H-8/1, OST-117). Yükseltmek serbest; düşürmek yeni ölçüm + Yönetim kararı ister. Hesap: lcov'da görünen SF dosyalarının LH/LF toplamı, önek ile süzülür (tools/check_coverage.py). Taban 2026-12-01 Denetim Kod ölçümüdür (kopya 2438973): uygulama 22585/24464 = %92,32; ostinato_audio %94,2; duruş paketi %74,5 (hedef ≥ %80 ayrı bilet).",
+  "targets": {
+    "app": { "floor": 92.3, "prefix": "lib/" },
+    "ostinato_audio": { "floor": 94.2, "prefix": "lib/" },
+    "ostinato_posture": { "floor": 74.5, "prefix": "lib/" }
+  }
+}
