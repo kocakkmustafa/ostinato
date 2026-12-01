@@ -1377,10 +1377,12 @@ void main() {
       expect(slider, findsOneWidget);
       expect(t.widget<RangeSlider>(slider).values, const RangeValues(0, 1));
       // Spoken as bar numbers (1-based), like the loop switch's subtitle.
+      // OST-096 (DEN-AE-11): each thumb is its own screen-reader node, so the
+      // spoken value now also carries the control's name ("Döngü 1").
       final fmt = t.widget<RangeSlider>(slider).semanticFormatterCallback;
       expect(fmt, isNotNull);
-      expect(fmt!(0), '1');
-      expect(fmt(2), '3');
+      expect(fmt!(0), endsWith(' 1'));
+      expect(fmt(2), endsWith(' 3'));
       t.widget<RangeSlider>(slider).onChanged!(const RangeValues(1, 2));
       await t.pump();
       expect(rig.controller!.loopBars, (first: 1, last: 2));

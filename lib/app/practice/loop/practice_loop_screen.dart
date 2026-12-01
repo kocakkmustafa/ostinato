@@ -956,7 +956,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
           // goes into the spoken value ("Loop 2" / "Loop 4"), not only on a
           // wrapper.
           Semantics(
-            label: localized(context, 'Loop', 'Döngü'),
+            label: uiText(context, StageCopy.loop),
             child: RangeSlider(
               key: const Key('practice-loop-range'),
               min: 0,
@@ -964,7 +964,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
               divisions: bars - 1,
               values: RangeValues(loop.first.toDouble(), loop.last.toDouble()),
               semanticFormatterCallback: (v) =>
-                  '${localized(context, 'Loop', 'Döngü')} ${v.round() + 1}',
+                  '${uiText(context, StageCopy.loop)} ${v.round() + 1}',
               onChanged: (v) =>
                   _c.loopBars = (first: v.start.round(), last: v.end.round()),
             ),
