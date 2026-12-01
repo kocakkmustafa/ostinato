@@ -453,17 +453,21 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
-          Row(
-            children: [
-              Expanded(
-                child: kicker(uiText(context, OwnRecordingCopy.settingTitle)),
-              ),
-              Switch(
-                key: const Key('settings-own-recording-switch'),
-                value: _on,
-                onChanged: _loaded ? _set : null,
-              ),
-            ],
+          // DEN-AE-28: title and switch are one control for a screen reader
+          // (same pattern as the display switches below).
+          MergeSemantics(
+            child: Row(
+              children: [
+                Expanded(
+                  child: kicker(uiText(context, OwnRecordingCopy.settingTitle)),
+                ),
+                Switch(
+                  key: const Key('settings-own-recording-switch'),
+                  value: _on,
+                  onChanged: _loaded ? _set : null,
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 6),
           Text(
