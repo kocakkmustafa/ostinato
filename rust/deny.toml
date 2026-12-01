@@ -1,0 +1,75 @@
+# cargo-deny 0.22 yapılandırması (OST-062 R0). Çalıştırma: `cd rust && cargo deny check`.
+# Kapılar: lisans (GPL/AGPL/LGPL yasak) · açık (advisory) · yasak crate (ağ) ·
+# kaynak (yalnız crates.io). Rust Planı §4.2/§4.3, Kılavuz §4 K4/K11.
+
+[graph]
+# Gerçekten yayına giden hedefler: yalnız bunların bağımlılıkları denetlenir.
+targets = [
+  "aarch64-apple-ios",
+  "aarch64-apple-ios-sim",
+  "x86_64-apple-ios",
+  "aarch64-linux-android",
+  "armv7-linux-androideabi",
+  "x86_64-linux-android",
+  "aarch64-apple-darwin", # `flutter test` ana makine hedefi
+]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+# İstisna eklemek gerekçe + bitiş tarihi ister: { id = "RUSTSEC-....", reason = "..." }
+ignore = []
+
+[licenses]
+version = 2
+# Yalnız izinli (permissive) lisanslar; listede olmayan her şey reddedilir.
+# GPL/AGPL/LGPL/SSPL/EUPL açıkça YOKTUR. MPL-2.0 (dosya düzeyi zayıf copyleft)
+# bilinçli olarak listede değildir: gerekirse ayrı gerekçeli PR ile eklenir.
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Zlib",
+  "CC0-1.0",
+]
+confidence-threshold = 0.93
+
+[licenses.private]
+# Kendi crate'imizin (ostinato_native) lisansı henüz yok (K11: depolarda lisans
+# bildirimi eksik, OST-076); yayımlanmayan crate lisans denetiminden muaf.
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+# "Ham ses cihazdan çıkmaz" garantisi: Rust tarafı AĞ crate'i içeremez
+# (Dart `HttpOverrides` testi Rust soketini yakalamaz; Rust Planı §4.2).
+deny = [
+  { crate = "reqwest" },
+  { crate = "hyper" },
+  { crate = "ureq" },
+  { crate = "isahc" },
+  { crate = "surf" },
+  { crate = "attohttpc" },
+  { crate = "curl" },
+  { crate = "curl-sys" },
+  { crate = "openssl" },
+  { crate = "openssl-sys" },
+  { crate = "native-tls" },
+  { crate = "rustls" },
+  { crate = "socket2" },
+  { crate = "tungstenite" },
+  { crate = "tokio-tungstenite" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

@@ -98,6 +98,10 @@ dependencies:
   cupertino_icons: ^1.0.8
   cryptography: ^2.9.0
   flutter_secure_storage: ^11.2.0
+  flutter_rust_bridge: 2.13.0
+  native_toolchain_rust: 1.0.4+0
+  hooks: 2.0.2
+  flutter_rust_bridge_hooks: 2.13.0
 
 dev_dependencies:
   http: 1.6.0

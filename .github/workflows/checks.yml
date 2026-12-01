@@ -61,6 +61,11 @@ jobs:
 
       - run: flutter pub get --enforce-lockfile
 
+      - name: Rust araç zinciri (OST-062: hook derlemesi için, somut sürüm pini)
+        # hook/build.dart (native assets) `flutter test`/`flutter build`
+        # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
+        run: (cd rust && rustup toolchain install)
+
       - name: Gitar v2l kaynak kimliği (oynatma kapalı)
         run: |
           python3 -m unittest discover -s tool -p 'test_*source_projection.py'
@@ -132,6 +137,11 @@ jobs:
 
       - run: flutter pub get --enforce-lockfile
 
+      - name: Rust araç zinciri (OST-062: hook derlemesi için, somut sürüm pini)
+        # hook/build.dart (native assets) `flutter test`/`flutter build`
+        # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
+        run: (cd rust && rustup toolchain install)
+
       - name: Gitar v2l kaynak kimliği (oynatma kapalı)
         run: |
           python3 -m unittest discover -s tool -p 'test_*source_projection.py'
@@ -178,6 +188,11 @@ jobs:
 
       - run: flutter pub get --enforce-lockfile
 
+      - name: Rust araç zinciri (OST-062: hook derlemesi için, somut sürüm pini)
+        # hook/build.dart (native assets) `flutter test`/`flutter build`
+        # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
+        run: (cd rust && rustup toolchain install)
+
       - name: Gitar v2l kaynak kimliği (oynatma kapalı)
         run: |
           python3 -m unittest discover -s tool -p 'test_*source_projection.py'
@@ -189,3 +204,60 @@ jobs:
         # derleme yolunun GERÇEKTEN derlendiğini kanıtlar (bu turda yerel
         # olarak da OST-P0-002'de doğrulandı — bkz. DEFTER).
         run: flutter build ios --release --no-codesign
+
+  rust-r0:
+    name: Rust R0 — fmt, clippy, test, deny, .so kapıları, Dart duman testi (OST-062)
+    # Ayrı iş (Rust Planı §4.3): mevcut `gates` işine bindirilmez. Rust Ostinato
+    # ürününe BAĞLI değildir; bu iş iskeletin yeşil kaldığını ve maliyetini
+    # (süre) gösterir. R0 ölçümü bu işin ilk koşusundan okunur.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust araç zinciri (rust-toolchain.toml, somut sürüm)
+        run: (cd rust && rustup toolchain install)
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: cargo fmt, clippy (-D warnings), test
+        working-directory: rust
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+
+      - name: cargo deny (lisans + açıklar + yasak crate + kaynaklar)
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: rust/Cargo.toml
+          command: check
+
+      - name: Android .so (3 ABI), 16 KB hizası ve sembol beyaz listesi
+        # Runner'daki NDK ($ANDROID_NDK_HOME) ile Flutter'dan bağımsız derlenir;
+        # host'un proc-macro .so'ları değil, yalnız hedef kütüphaneler denetlenir.
+        run: |
+          tool/rust_size_report.sh cargo-android rust/target
+          so="rust/target/aarch64-linux-android/release/libostinato_native.so rust/target/armv7-linux-androideabi/release/libostinato_native.so rust/target/x86_64-linux-android/release/libostinato_native.so"
+          tool/check_16kb_pages.sh $so
+          tool/check_undefined_symbols.sh $so
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.5
+          channel: stable
+
+      - name: motion-core erişimi (private repo, salt-okunur)
+        # gates işindeki AYNI adım — gerekçe orada.
+        if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
+        env:
+          MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
+        run: |
+          git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
+
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Dart ↔ Rust duman testi (yükleme, saf çağrı, panik → hata)
+        run: flutter test test/rust_smoke_test.dart

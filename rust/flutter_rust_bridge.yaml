@@ -1,0 +1,7 @@
+# flutter_rust_bridge_codegen 2.13.0 yapılandırması (OST-062 R0).
+# Çalıştırma (depo kökünden):
+#   flutter_rust_bridge_codegen generate --config-file rust/flutter_rust_bridge.yaml
+# Yollar BU dosyanın bulunduğu dizine (rust/) görelidir.
+rust_input: crate::api
+rust_root: .
+dart_output: ../lib/src/rust
