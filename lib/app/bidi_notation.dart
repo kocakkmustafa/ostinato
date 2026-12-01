@@ -18,8 +18,8 @@ import 'package:flutter/widgets.dart';
 /// prose, not notation; the sentence's own direction decides it. A chain made
 /// only of `{placeholders}` is left alone too, because its values may be
 /// Arabic words.
-const String _lri = '⁦';
-const String _pdi = '⁩';
+const String _lri = '\u2066';
+const String _pdi = '\u2069';
 
 const String _ph = r'\{[A-Za-z][A-Za-z0-9_]*\}';
 const String _num = '(?:[0-9]+|$_ph)';

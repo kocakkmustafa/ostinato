@@ -150,20 +150,26 @@ class ToolShelf extends StatelessWidget {
                         if (loop != null)
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: RangeSlider(
-                              key: const Key('stage-loop-range'),
-                              min: 0,
-                              max: (bars - 1).toDouble(),
-                              divisions: bars - 1,
-                              semanticFormatterCallback: (v) =>
-                                  '${v.round() + 1}',
-                              values: RangeValues(
-                                loop.first.toDouble(),
-                                loop.last.toDouble(),
-                              ),
-                              onChanged: (v) => c.loopBars = (
-                                first: v.start.round(),
-                                last: v.end.round(),
+                            // DEN-AE-11: name the range (each thumb is its
+                            // own node, so the name is in the spoken value).
+                            child: Semantics(
+                              label: uiText(context, StageCopy.loop),
+                              child: RangeSlider(
+                                key: const Key('stage-loop-range'),
+                                min: 0,
+                                max: (bars - 1).toDouble(),
+                                divisions: bars - 1,
+                                semanticFormatterCallback: (v) =>
+                                    '${uiText(context, StageCopy.loop)} '
+                                    '${v.round() + 1}',
+                                values: RangeValues(
+                                  loop.first.toDouble(),
+                                  loop.last.toDouble(),
+                                ),
+                                onChanged: (v) => c.loopBars = (
+                                  first: v.start.round(),
+                                  last: v.end.round(),
+                                ),
                               ),
                             ),
                           ),

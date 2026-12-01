@@ -836,13 +836,21 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   icon: const Icon(Icons.remove),
                 ),
                 Expanded(
-                  child: Slider(
-                    key: const Key('practice-tempo-slider'),
-                    min: PracticeTempo.minBpm(t.targetBpm).toDouble(),
-                    max: PracticeTempo.maxBpm(t.targetBpm).toDouble(),
-                    value: t.bpm.toDouble(),
-                    label: ltrNotation(context, '♩=${t.bpm}'),
-                    onChanged: (v) => _c.tempo = t.withBpm(v.round()),
+                  // DEN-AE-11: spoken name "Tempo" and the BPM number as the
+                  // value (the default would read a percentage of the range).
+                  child: MergeSemantics(
+                    child: Semantics(
+                      label: localized(context, 'Tempo', 'Tempo'),
+                      child: Slider(
+                        key: const Key('practice-tempo-slider'),
+                        min: PracticeTempo.minBpm(t.targetBpm).toDouble(),
+                        max: PracticeTempo.maxBpm(t.targetBpm).toDouble(),
+                        value: t.bpm.toDouble(),
+                        label: ltrNotation(context, '♩=${t.bpm}'),
+                        semanticFormatterCallback: (v) => '${v.round()}',
+                        onChanged: (v) => _c.tempo = t.withBpm(v.round()),
+                      ),
+                    ),
                   ),
                 ),
                 IconButton(
@@ -944,14 +952,22 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
               _c.loopBars = v ? (first: 0, last: bars > 1 ? 1 : 0) : null,
         ),
         if (loop != null)
-          RangeSlider(
-            key: const Key('practice-loop-range'),
-            min: 0,
-            max: (bars - 1).toDouble(),
-            divisions: bars - 1,
-            values: RangeValues(loop.first.toDouble(), loop.last.toDouble()),
-            onChanged: (v) =>
-                _c.loopBars = (first: v.start.round(), last: v.end.round()),
+          // DEN-AE-11: each thumb is its own accessibility node, so the name
+          // goes into the spoken value ("Loop 2" / "Loop 4"), not only on a
+          // wrapper.
+          Semantics(
+            label: localized(context, 'Loop', 'Döngü'),
+            child: RangeSlider(
+              key: const Key('practice-loop-range'),
+              min: 0,
+              max: (bars - 1).toDouble(),
+              divisions: bars - 1,
+              values: RangeValues(loop.first.toDouble(), loop.last.toDouble()),
+              semanticFormatterCallback: (v) =>
+                  '${localized(context, 'Loop', 'Döngü')} ${v.round() + 1}',
+              onChanged: (v) =>
+                  _c.loopBars = (first: v.start.round(), last: v.end.round()),
+            ),
           ),
       ],
     );

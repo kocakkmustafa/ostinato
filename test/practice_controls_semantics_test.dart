@@ -12,7 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
-import 'package:ostinato/app/app_translation_catalog.dart' show localeForLanguageTag;
+import 'package:ostinato/app/app_translation_catalog.dart'
+    show localeForLanguageTag;
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/display/practice_display_preferences.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
@@ -39,7 +40,12 @@ V1Lesson _lesson() => V1Lesson.fromJson(
   jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync()),
 );
 
-String _words(SemanticsNode n) => '${n.label} ${n.value}'.trim();
+/// What the platform reads for [n]: its own data merged with merged-up
+/// children ([SemanticsNode.getSemanticsData]).
+String _words(SemanticsNode n) {
+  final d = n.getSemanticsData();
+  return '${d.label} ${d.value}'.trim();
+}
 
 /// Semantics nodes below (and including) [node].
 Iterable<SemanticsNode> _tree(SemanticsNode node) sync* {
@@ -101,10 +107,15 @@ void main() {
         final name = _expected(t, slider, 'Tempo', 'Tempo');
         expect(name, isNotEmpty);
         final node = t.getSemantics(slider);
-        expect(node.label, contains(name), reason: 'tempo slider name');
+        final data = node.getSemanticsData();
+        expect(data.label, contains(name), reason: 'tempo slider name');
         // The value is the BPM number, not a percentage of the range.
-        expect(node.value, isNot(contains('%')), reason: node.value);
-        expect(node.value, matches(RegExp(r'[0-9]')), reason: node.value);
+        expect(data.value, isNot(contains('%')), reason: data.value);
+        expect(
+          data.value,
+          matches(RegExp(r'[0-9]')),
+          reason: 'value of ${node.toStringDeep()}',
+        );
 
         // Loop on: the range slider appears.
         await t.ensureVisible(find.byKey(const Key('practice-loop')));
@@ -113,9 +124,9 @@ void main() {
         final range = find.byKey(const Key('practice-loop-range'));
         expect(range, findsOneWidget);
         final loopName = _expected(t, range, 'Loop', 'Döngü');
-        final thumbs = _tree(
-          t.getSemantics(range),
-        ).where((n) => n.getSemanticsData().hasAction(SemanticsAction.increase));
+        final thumbs = _tree(t.getSemantics(range)).where(
+          (n) => n.getSemanticsData().hasAction(SemanticsAction.increase),
+        );
         expect(thumbs, isNotEmpty, reason: 'range slider thumbs');
         for (final th in thumbs) {
           expect(
@@ -160,13 +171,18 @@ void main() {
           reason: 'settings',
         );
         await t.pump();
-        final title = uiTextOf(t, own, OwnRecordingCopy.settingTitle);
+        // The card title is a small-caps kicker: the screen reader gets it
+        // upper-cased in the locale's own rules.
+        final title = appUpperCase(
+          t.element(own),
+          uiTextOf(t, own, OwnRecordingCopy.settingTitle),
+        );
         expect(title, isNotEmpty);
         final node = t.getSemantics(own);
         expect(
-          node.label,
+          node.getSemanticsData().label,
           contains(title),
-          reason: 'own-recording switch has no name: "${node.label}"',
+          reason: 'own-recording switch has no name: "${_words(node)}"',
         );
         // Control: the existing MergeSemantics switch keeps its name.
         final other = find.byKey(const Key('settings-left-handed-switch'));
@@ -217,9 +233,9 @@ void main() {
           reason: 'shelf',
         );
         final loopName = _expected(t, range, 'Loop', 'Döngü');
-        final thumbs = _tree(
-          t.getSemantics(range),
-        ).where((n) => n.getSemanticsData().hasAction(SemanticsAction.increase));
+        final thumbs = _tree(t.getSemantics(range)).where(
+          (n) => n.getSemanticsData().hasAction(SemanticsAction.increase),
+        );
         expect(thumbs, isNotEmpty);
         for (final th in thumbs) {
           expect(_words(th), contains(loopName), reason: _words(th));

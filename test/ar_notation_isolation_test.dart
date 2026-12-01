@@ -14,7 +14,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
-import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
@@ -29,7 +28,7 @@ import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/ux_05f_rig.dart';
 
-const _lri = '⁦', _pdi = '⁩', _fsi = '⁨';
+const _lri = '\u2066', _pdi = '\u2069', _fsi = '\u2068';
 bool _isControl(int unit) => unit >= 0x2066 && unit <= 0x2069;
 
 /// Left x of each visible character in [s] between [start] and [end]
@@ -66,11 +65,7 @@ final _tempoRun = RegExp('♩\\.?\\s*=\\s*$_fsi?[0-9]+$_pdi?');
 final _arrowRun = RegExp('$_tok(?:\\s?[→↔]\\s?$_tok)+');
 final _arabicLetter = RegExp(r'[؀-ۿ]');
 
-List<String> _outputs(
-  AppTranslations ar,
-  String id,
-  (String, String) pair,
-) {
+List<String> _outputs(AppTranslations ar, String id, (String, String) pair) {
   final values = <String, Object?>{
     for (final k in (appMessagePlaceholders[id] ?? const {}).keys) k: 60,
   };
@@ -170,7 +165,8 @@ void main() {
             if ((s[i] == '→' || s[i] == '↔') && !covered.contains(i)) {
               untouched++;
               var b = i - 1;
-              while (b > 0 && (s[b].trim().isEmpty || _isControl(s.codeUnitAt(b)))) {
+              while (b > 0 &&
+                  (s[b].trim().isEmpty || _isControl(s.codeUnitAt(b)))) {
                 b--;
               }
               var a = i + 1;
@@ -180,7 +176,12 @@ void main() {
               }
               final before = b >= 0 ? s[b] : '';
               final after = a < s.length ? s[a] : '';
-              left.add(s.substring(i < 8 ? 0 : i - 8, i + 8 > s.length ? s.length : i + 8));
+              left.add(
+                s.substring(
+                  i < 8 ? 0 : i - 8,
+                  i + 8 > s.length ? s.length : i + 8,
+                ),
+              );
               expect(
                 _arabicLetter.hasMatch(before) || _arabicLetter.hasMatch(after),
                 isTrue,
@@ -191,7 +192,9 @@ void main() {
         }
       }
       // ignore: avoid_print
-      print('ARROW runs=$runs mirrored=${bad.length} arabic-adjacent=$untouched');
+      print(
+        'ARROW runs=$runs mirrored=${bad.length} arabic-adjacent=$untouched',
+      );
       // ignore: avoid_print
       print('ARROW-ADJ ${left.join(' | ')}');
       expect(runs, greaterThan(80));
@@ -227,7 +230,9 @@ void main() {
                 } else {
                   arrowsOutside++;
                   // ignore: avoid_print
-                  print('ARROW-OUT ${s.substring(i < 12 ? 0 : i - 12, i + 12 > s.length ? s.length : i + 12)}');
+                  print(
+                    'ARROW-OUT ${s.substring(i < 12 ? 0 : i - 12, i + 12 > s.length ? s.length : i + 12)}',
+                  );
                 }
               }
             }
@@ -235,11 +240,15 @@ void main() {
         }
       }
       // ignore: avoid_print
-      print('COUNTS ♩-strings=$tempoStrings isolated=$tempoIsolated '
-          'notIsolated=${plain.length}');
+      print(
+        'COUNTS ♩-strings=$tempoStrings isolated=$tempoIsolated '
+        'notIsolated=${plain.length}',
+      );
       // ignore: avoid_print
-      print('COUNTS arrow-strings=$arrowStrings arrows-isolated=$arrowsInside '
-          'arrows-left-alone=$arrowsOutside');
+      print(
+        'COUNTS arrow-strings=$arrowStrings arrows-isolated=$arrowsInside '
+        'arrows-left-alone=$arrowsOutside',
+      );
       for (final s in plain) {
         // ignore: avoid_print
         print('NOT-ISOLATED $s');
@@ -346,7 +355,9 @@ void main() {
       expect(texts, isNotEmpty);
       for (final s in texts) {
         for (final m in RegExp('♩=[^\\n]*').allMatches(s)) {
-          final run = RegExp('♩=\\S*(?: / \\S*)?').firstMatch(s.substring(m.start))!;
+          final run = RegExp(
+            '♩=\\S*(?: / \\S*)?',
+          ).firstMatch(s.substring(m.start))!;
           expect(
             _readsLeftToRight(s, m.start, m.start + run.end),
             isTrue,
@@ -398,11 +409,7 @@ void main() {
       for (final s in badge) {
         final i = s.indexOf('♩');
         final m = RegExp('♩=$_fsi?[0-9]+$_pdi?').firstMatch(s.substring(i))!;
-        expect(
-          _readsLeftToRight(s, i, i + m.end),
-          isTrue,
-          reason: 'shown: $s',
-        );
+        expect(_readsLeftToRight(s, i, i + m.end), isTrue, reason: 'shown: $s');
       }
     });
   });
