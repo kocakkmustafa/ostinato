@@ -47,10 +47,13 @@ void main() {
       find.textContaining('Put your phone where it can see you sitting'),
       findsNothing,
     );
-    // v1 (2026-11-01): kartlar ölçülü pratiği ve "Yakında"yı Türkçe söyler.
+    // v1 (2026-11-01): kartlar ölçülü pratiği Türkçe söyler. 1.0.3 (Apple 2.3):
+    // ses/piyano "Yakında" kartları kalktı; kütüphanede "yakında" geçmez.
     expect(find.text('Ölçülü pratik. Akort. Haftalık hedef.'), findsOneWidget);
     expect(find.textContaining('Ölçülü pratik açık'), findsOneWidget);
-    expect(find.textContaining('Yakında'), findsNWidgets(2));
+    expect(find.textContaining('Yakında'), findsNothing);
+    expect(find.textContaining('yakında'), findsNothing);
+    expect(find.textContaining('sırayla'), findsNothing);
     expect(find.text('ÖLÇÜM'), findsNothing);
     expect(find.text('SCORED'), findsNothing);
     expect(find.textContaining('GİTAR · REHBER'), findsOneWidget);
