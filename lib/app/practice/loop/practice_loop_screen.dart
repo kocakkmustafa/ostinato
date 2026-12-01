@@ -1020,17 +1020,29 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                                 ? null
                                 : () =>
                                       unawaited(_openSetup(SetupStep.latency)),
-                            child: Text(
-                              localized(
-                                context,
-                                'Calibrate for timing',
-                                'Zamanlama için kalibrasyon yap',
+                            // DEN-AE-12: the text stays as it is; only the
+                            // touch area grows to 48 dp (Android) / 44 pt (iOS).
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(
+                                minWidth: 48,
+                                minHeight: 48,
                               ),
-                              key: const Key('practice-calibration-badge'),
-                              textAlign: TextAlign.end,
-                              style: monoText(
-                                size: 10,
-                                color: palette.textMuted,
+                              child: Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                widthFactor: 1,
+                                child: Text(
+                                  localized(
+                                    context,
+                                    'Calibrate for timing',
+                                    'Zamanlama için kalibrasyon yap',
+                                  ),
+                                  key: const Key('practice-calibration-badge'),
+                                  textAlign: TextAlign.end,
+                                  style: monoText(
+                                    size: 10,
+                                    color: palette.textMuted,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
