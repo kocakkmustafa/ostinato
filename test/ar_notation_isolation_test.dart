@@ -60,7 +60,8 @@ bool _readsLeftToRight(String s, int start, int end) {
 }
 
 // Independent oracle patterns (they do not share code with lib/).
-const _tok = '(?:♩\\.?\\s*=\\s*)?$_fsi?[A-Za-z0-9#♭♯]+$_pdi?';
+const _tok =
+    '(?:♩\\.?\\s*=\\s*)?$_fsi?[A-Za-z0-9#♭♯]+(?:/[A-Za-z0-9#♭♯]+)*$_pdi?';
 final _tempoRun = RegExp('♩\\.?\\s*=\\s*$_fsi?[0-9]+$_pdi?');
 final _arrowRun = RegExp('$_tok(?:\\s?[→↔]\\s?$_tok)+');
 final _arabicLetter = RegExp(r'[؀-ۿ]');

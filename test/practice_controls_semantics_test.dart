@@ -113,7 +113,7 @@ void main() {
         expect(data.value, isNot(contains('%')), reason: data.value);
         expect(
           data.value,
-          matches(RegExp(r'[0-9]')),
+          matches(RegExp(r'^[0-9]+$')),
           reason: 'value of ${node.toStringDeep()}',
         );
 

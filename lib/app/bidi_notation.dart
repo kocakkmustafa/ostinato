@@ -24,7 +24,8 @@ const String _pdi = '\u2069';
 const String _ph = r'\{[A-Za-z][A-Za-z0-9_]*\}';
 const String _num = '(?:[0-9]+|$_ph)';
 const String _tempo = '♩\\.? ?= ?$_num';
-const String _tok = '(?:[A-Za-z0-9#♭♯]+|$_ph)';
+// A token may hold slashes: fret/finger pairs such as `4/0` in `4/0→3/2`.
+const String _tok = '(?:[A-Za-z0-9#♭♯]+(?:/[A-Za-z0-9#♭♯]+)*|$_ph)';
 
 final RegExp _notation = RegExp(
   '$_tempo(?: ?[/–→↔] ?(?:$_tempo|$_tok))*'
