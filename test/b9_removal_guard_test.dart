@@ -1,0 +1,57 @@
+// OST-070 (decision B9): the "maybe later" flags and the code only they kept
+// alive are removed, not parked. This guard fails while any of them is back.
+//
+// Source-level on purpose: a removed flag leaves no runtime trace. The root
+// can be moved with B9_GUARD_ROOT (used once to show the guard red on the
+// tree before the removal).
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+
+final String _root = Platform.environment['B9_GUARD_ROOT'] ?? '.';
+
+/// Identifiers that must not appear anywhere in lib/, test/, integration_test/
+/// (this file excluded).
+const List<String> _removedNames = <String>[
+  // MotionPlus (PR 1)
+  'ostinatoMotionPlusOffered',
+  // EngineeringNotes (PR 1)
+  'ostinatoEngineeringNotesVisible',
+  'showEngineeringNotes',
+];
+
+Iterable<File> _dartFiles(List<String> dirs) sync* {
+  for (final d in dirs) {
+    final dir = Directory('$_root/$d');
+    if (!dir.existsSync()) continue;
+    for (final e in dir.listSync(recursive: true, followLinks: false)) {
+      if (e is File &&
+          e.path.endsWith('.dart') &&
+          !e.path.endsWith('b9_removal_guard_test.dart')) {
+        yield e;
+      }
+    }
+  }
+}
+
+void main() {
+  test('the release policy no longer declares the removed flags', () {
+    final policy = File(
+      '$_root/lib/app/ostinato_release_policy.dart',
+    ).readAsStringSync();
+    for (final name in _removedNames) {
+      expect(policy, isNot(contains(name)), reason: name);
+    }
+  });
+
+  test('no removed flag or parameter is referenced anywhere', () {
+    final hits = <String>[];
+    for (final f in _dartFiles(['lib', 'test', 'integration_test'])) {
+      final src = f.readAsStringSync();
+      for (final name in _removedNames) {
+        if (src.contains(name)) hits.add('${f.path}: $name');
+      }
+    }
+    expect(hits, isEmpty);
+  });
+}
