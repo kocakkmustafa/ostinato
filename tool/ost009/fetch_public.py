@@ -22,6 +22,7 @@ recognition", ICASSP 2017 (Apache-2.0).
     plan          --out <dizin> [--per-player 10]     GuitarSet seçimi (ağ: dizin okuma)
     fetch         --out <dizin> --selection <json> --k6-evidence <json>
     manifest      --data <dizin> --out <dizin>        manifest-guitarset-{urun,k6}.json
+    openslr       --out <dizin>                       6 telefon RIR'ı (OpenSLR 28, Apache-2.0)
 """
 
 import argparse
@@ -199,6 +200,38 @@ def cmd_fetch(args):
         print("K6 pinlenmiş SHA ile UYUŞMAYAN:", *mismatches, sep="\n  ")
 
 
+OPENSLR_ZIP = "https://www.openslr.org/resources/28/rirs_noises.zip"
+OPENSLR_DIR = "RIRS_NOISES/real_rirs_isotropic_noises/"
+# Telefonla ölçülmüş gerçek oda yanıtları (AIR veri tabanı, el tutuşu "hhp"):
+# 3 ortam × 2 oda. O1 sessiz oda, O2 olağan ev, O3 gürültülü/yankılı.
+OPENSLR_ROOMS = ("office", "meeting", "kitchen", "lecture", "corridor", "bathroom")
+
+
+def cmd_openslr(args):
+    """6 telefon RIR'ı + README'yi indirir (toplam < 3 MB)."""
+    os.makedirs(args.out, exist_ok=True)
+    f = HttpRangeFile(OPENSLR_ZIP)
+    z = zipfile.ZipFile(f)
+    wanted = [f"{OPENSLR_DIR}air_type1_air_phone_{r}_hhp.wav" for r in OPENSLR_ROOMS]
+    wanted += ["RIRS_NOISES/README"]
+    receipt = {
+        "date": today(),
+        "source": OPENSLR_ZIP,
+        "license": "Apache-2.0 (openslr.org/28)",
+        "cost_usd": 0,
+        "files": [],
+    }
+    for name in wanted:
+        data = z.read(name)
+        dest = os.path.join(args.out, os.path.basename(name))
+        with open(dest, "wb") as out:
+            out.write(data)
+        receipt["files"].append({"entry": name, "bytes": len(data), "sha256": sha256(data)})
+    receipt["network_bytes"] = f.fetched_bytes
+    write_json(os.path.join(args.out, "receipt.json"), receipt)
+    print(f"indirildi: {len(wanted)} dosya, ağ {f.fetched_bytes/1e6:.1f} MB")
+
+
 def wav_info(path):
     with wave.open(path, "rb") as w:
         if w.getsampwidth() != 2 or w.getcomptype() != "NONE":
@@ -319,8 +352,16 @@ def main():
     s = sub.add_parser("manifest")
     s.add_argument("--data", required=True)
     s.add_argument("--out", required=True)
+    s = sub.add_parser("openslr")
+    s.add_argument("--out", required=True)
     args = ap.parse_args()
-    {"licenses": cmd_licenses, "plan": cmd_plan, "fetch": cmd_fetch, "manifest": cmd_manifest}[args.cmd](args)
+    {
+        "licenses": cmd_licenses,
+        "plan": cmd_plan,
+        "fetch": cmd_fetch,
+        "manifest": cmd_manifest,
+        "openslr": cmd_openslr,
+    }[args.cmd](args)
 
 
 if __name__ == "__main__":
