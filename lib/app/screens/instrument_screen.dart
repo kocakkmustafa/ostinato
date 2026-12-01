@@ -9,7 +9,6 @@ import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
 import '../design/widgets.dart';
 import '../ostinato_release_policy.dart';
-import 'coming_soon_instrument_screen.dart';
 import 'course_screen.dart';
 import 'feedback_availability.dart';
 import 'guitar_journey_screen.dart';
@@ -34,10 +33,11 @@ class InstrumentScreenRoute extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // v1: an instrument whose course is not open shows only "Coming soon"
-    // and what the course will cover; no lessons open from it.
+    // v1: an instrument whose course is not open has no page and no lessons
+    // open from it. The library links no such card (1.0.3), so this is only a
+    // guard: it renders nothing rather than a half-open course.
     if (!ostinatoOpenInstruments.contains(discipline.id)) {
-      return ComingSoonInstrumentScreen(discipline: discipline);
+      return const SizedBox.shrink();
     }
     final InstrumentHue hue = OstinatoPalette.of(
       context,

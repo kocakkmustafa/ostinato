@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 
 /// Başlangıç şeridi — TÜRETİLDİĞİNİN testi (DESIGN-AHEAD §1.2, O-117).
@@ -69,9 +70,40 @@ void main() {
     ),
   );
 
+  // 1.0.3: the strip lists only instruments whose course is open (guitar);
+  // voice and piano have no entry until their courses ship.
   List<Discipline> liveWithStarter() => repo.disciplines
-      .where((Discipline d) => d.status == 'live' && d.starterLesson != null)
+      .where(
+        (Discipline d) =>
+            d.status == 'live' &&
+            d.starterLesson != null &&
+            ostinatoOpenInstruments.contains(d.id),
+      )
       .toList();
+
+  testWidgets('1.0.3: voice and piano have NO starter row, guitar keeps its own', (
+    WidgetTester t,
+  ) async {
+    await t.pumpWidget(harness());
+    await t.pump();
+
+    for (final String id in <String>['voice', 'piano']) {
+      final Discipline d = repo.disciplines.firstWhere(
+        (Discipline x) => x.id == id,
+      );
+      // Control: the data still resolves a starter lesson, so the absence
+      // below is the filter's doing, not missing data.
+      expect(d.status, 'live', reason: id);
+      expect(d.starterLesson, isNotNull, reason: id);
+      expect(find.byKey(Key('starter-$id')), findsNothing, reason: id);
+      expect(
+        find.text(d.starterLesson!.displayName),
+        findsNothing,
+        reason: '$id: its starter lesson title must not appear on the library',
+      );
+    }
+    expect(find.byKey(const Key('starter-guitar')), findsOneWidget);
+  });
 
   testWidgets('şerit başlığı ve kalem SAYISI canlı disiplinlerden türer', (
     WidgetTester t,
