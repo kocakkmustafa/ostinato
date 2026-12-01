@@ -12,18 +12,39 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-# Kendi-kurulum (A5, koordinatör sevki 2026-08-11): bu betik depoda İZLENİYOR
-# ama onu commit'ten önce ÇAĞIRAN şey izlenmiyordu — kapı yalnız bu makinenin
-# alışkanlığındaydı, taze klonda sıfırdı. Bu betik zaten her oturumda elle
-# koşulduğu için kendi git-hook'unu burada, ilk koşumda, sessizce kurar.
-# Farklı bir core.hooksPath ZATEN ayarlıysa EZİLMEZ — yalnız uyarılır.
-_hooks_path="$(git config --get core.hooksPath || true)"
-if [ -z "$_hooks_path" ]; then
-  git config core.hooksPath tools/git-hooks
-  printf '⚙️  core.hooksPath → tools/git-hooks (ilk koşum, commit kapısı otomatik kuruldu)\n'
-elif [ "$_hooks_path" != "tools/git-hooks" ]; then
-  printf '⚠️  core.hooksPath zaten "%s" — Ostinato commit kapısı KURULMADI (çakışmayı önce çöz)\n' "$_hooks_path"
-fi
+# ── Kümeler (OST-117, DEN-KT-01) ─────────────────────────────────────────────
+# Her kapı BİR kümeye aittir; küme `run`/`run_dart`/`run_heavy` işlevinden gelir:
+#   py     hızlı Python kapıları (Flutter/Dart gerekmez)            → run
+#   dart   Dart/Flutter kapıları (analyze, test, bütünlük)           → run_dart
+#   heavy  MUT-A (yerinde mutasyon, 22+ dk)                          → run_heavy
+# Kullanım:
+#   bash tools/run_gates.sh                 # hepsi (eski davranış: `--set all`)
+#   bash tools/run_gates.sh --set fast      # py + dart (commit kancası ve CI hızlı küme)
+#   bash tools/run_gates.sh --set py|dart|heavy
+#   bash tools/run_gates.sh --list          # ad<TAB>küme (kapsama kapısı bunu okur)
+#   bash tools/run_gates.sh --ci            # CI: HOME/`build` bağlantısı ve git ayarı YOK
+# Kanca kurulumu artık tool/install_hooks.sh'tadır (bu betik git ayarına dokunmaz).
+SET="all"
+LIST=0
+CI_MODE=0
+[ "${CI:-}" = "true" ] && CI_MODE=1
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --set) SET="${2:-}"; shift 2 ;;
+    --list) LIST=1; shift ;;
+    --ci) CI_MODE=1; shift ;;
+    *) printf 'bilinmeyen bayrak: %s\n' "$1" >&2; exit 2 ;;
+  esac
+done
+case "$SET" in all|fast|py|dart|heavy) ;; *) printf 'bilinmeyen küme: %s\n' "$SET" >&2; exit 2 ;; esac
+
+_in_set() {  # $1 = kapının kümesi
+  case "$SET" in
+    all) return 0 ;;
+    fast) [ "$1" != "heavy" ] ;;
+    *) [ "$1" = "$SET" ] ;;
+  esac
+}
 
 # build/ kendi-kurulumu (koordinatör sevki 2026-08-11 — üç hatta birden P0):
 # bu sembolik bağlantı ESKİDEN İZLENİYORDU, makineye-özgü mutlak yol taşıyordu
@@ -51,7 +72,9 @@ fi
 # ⚠️ Ve `flutter clean` İZLENEN `.flutter-plugins-dependencies` dosyasını da
 #   siler — `git checkout --` ile geri alınmalı (bu da ölçüldü).
 _build_target="$HOME/ostinato_buildout/app"
-if [ -L build ]; then
+if [ "$CI_MODE" -eq 1 ] || [ "$LIST" -eq 1 ]; then
+  :  # CI ve --list: HOME'a yazılmaz, `build` bağlantısı kurulmaz (taze klon = depo ağacı yeter)
+elif [ -L build ]; then
   if [ ! -e "$_build_target" ]; then
     # sembolik bağlantı VAR ama hedefi SARKMIŞ — onarımı SESSİZCE yapma,
     # ADIYLA söyle (M-F-444: onarım da bir durum değişikliğidir).
@@ -67,9 +90,14 @@ else
 fi
 
 fail=0
-run() {
-  local name="$1"; shift
-  printf '\n──── %s\n' "$name"
+_run_in() {  # $1 = küme, $2 = ad, geri kalanı komut
+  local grp="$1" name="$2"; shift 2
+  if [ "$LIST" -eq 1 ]; then
+    printf '%s\t%s\n' "$name" "$grp"
+    return 0
+  fi
+  _in_set "$grp" || return 0
+  printf '\n──── %s  [%s]\n' "$name" "$grp"
   if "$@"; then
     printf '   ✅ %s\n' "$name"
   else
@@ -77,11 +105,14 @@ run() {
     fail=1
   fi
 }
+run()       { local n="$1"; shift; _run_in py "$n" "$@"; }
+run_dart()  { local n="$1"; shift; _run_in dart "$n" "$@"; }
+run_heavy() { local n="$1"; shift; _run_in heavy "$n" "$@"; }
 
 run "ruleset şeması + linter"        python3 tools/validate_ruleset.py
 run "kütüphane dürüstlük kuralları"  python3 tools/validate_library.py
 run "gitar yolu içerik şeması"         python3 tools/validate_guitar_journey.py
-run "gitar yolu paket bütünlüğü"       dart run tool/build_guitar_integrity_manifest.dart --check
+run_dart "gitar yolu paket bütünlüğü"       dart run tool/build_guitar_integrity_manifest.dart --check
 run "gitar yolu kapı öz-testi"          python3 -B -m unittest tools/test_validate_guitar_journey.py
 run "nota gözlemi atıf kapsamı"          python3 -B -m unittest discover -s tools -p test_validate_references_scope.py
 run "içerik-atıf süpürmesi"        python3 tools/validate_references.py
@@ -101,8 +132,8 @@ run "şablon-varlık öz-testi"         python3 tools/validate_template_assets.p
 run "mağaza metni mekanik kısıt (H-78)" python3 tools/validate_store_listing_limits.py
 run "mekanik kısıt kapısı öz-testi"  python3 tools/validate_store_listing_limits.py --selftest
 run "mağaza metni UTF-8 regresyonları" python3 -B -m unittest discover -s tools -p test_validate_store_listing_limits.py
-run "MUT-A (kapılar ısırıyor mu)"     python3 tools/gate_mutation_test.py
-run "MUT-A log öz-testi (doluyor mu)" python3 tools/gate_mutation_test.py --selftest-log
+run_heavy "MUT-A (kapılar ısırıyor mu)"     python3 tools/gate_mutation_test.py
+run_heavy "MUT-A log öz-testi (doluyor mu)" python3 tools/gate_mutation_test.py --selftest-log
 run "pozitif ikiz (kapı desenleri)"   bash -c 'python3 tools/validate_surface_honesty.py --selftest && python3 tools/validate_color_tokens.py --selftest'
 run "l10n vaat taraması öz-testi"     python3 -B -m unittest discover -s tools -p test_l10n_promise_guard.py
 run "yüzey dürüstlüğü (vaat+yetenek)" python3 tools/validate_surface_honesty.py
@@ -129,15 +160,16 @@ run "pozitif-ikiz denetimi"        python3 tools/positive_twin_audit.py
 run "fixture envanteri"               python3 tools/fixture_check.py
 run "replay (3 çalgı)"                python3 tools/replay_check.py
 run "uçtan-uca oturum (3 çalgı)"      python3 tools/verify_end_to_end_session.py
-run "ostinato_posture testleri"    bash -c 'cd packages/ostinato_posture && dart test'
-run "kabuk widget testleri"        flutter test
-run "ostinato_audio testleri"         bash -c 'cd packages/ostinato_audio && dart test'
-run "dart analyze (audio+postür)"  bash -c 'cd packages/ostinato_audio && dart analyze && cd ../ostinato_posture && dart analyze'
-run "flutter analyze (kabuk)"      flutter analyze lib test
+run_dart "ostinato_posture testleri"    bash -c 'cd packages/ostinato_posture && dart test'
+run_dart "kabuk widget testleri"        flutter test
+run_dart "ostinato_audio testleri"         bash -c 'cd packages/ostinato_audio && dart test'
+run_dart "dart analyze (audio+postür)"  bash -c 'cd packages/ostinato_audio && dart analyze && cd ../ostinato_posture && dart analyze'
+run_dart "flutter analyze (kabuk)"      flutter analyze lib test
 
-printf '\n──── KAPSAM (bu koşum neyi kapsadı)\n'
+[ "$LIST" -eq 1 ] && exit 0
+printf '\n──── KAPSAM (bu koşum neyi kapsadı) — küme: %s\n' "$SET"
 python3 tools/validate_runner_inventory.py --kapsam
-printf '   %s python kapisi · MUT-A mutasyon suiti · pozitif ikiz\n' "$(grep -c '^run .*python3' "$0")"
+printf '   %s python kapisi · MUT-A mutasyon suiti · pozitif ikiz\n' "$(grep -cE '^run(_heavy)? .*python3' "$0")"
 printf '   KAPSAM DISI: tools/evidence (elle tazelenir) · cihaz-duzeyi render (O-036)\n'
 printf '\n════════════════════════════════════\n'
 if [ "$fail" -eq 0 ]; then
