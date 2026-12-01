@@ -57,26 +57,19 @@ abstract final class V1CourseCopy {
   // Availability chips.
   static const UiCopy chipMeasured = ('Measured', 'Ölçülü');
   static const UiCopy chipTuner = ('Tuner', 'Akort aleti');
-  static const UiCopy chipSelfCheck = (
-    'Self-check · mic feedback coming soon',
-    'Öz-kontrol · mikrofon geri bildirimi yakında',
-  );
   static const UiCopy chipSelfCheckLesson = ('Self-check', 'Öz-kontrol');
-  static const UiCopy chipCamera = (
-    'Checklist · camera check coming soon',
-    'Kontrol listesi · kamera kontrolü yakında',
-  );
+
+  // 1.0.3 (Apple 2.3): the open courses show no "coming soon" wording. Every
+  // lesson whose measurement is not in this build is completed with the
+  // checklist and recorded as self-reported, so these availabilities show the
+  // plain self-check copy. No new text; the old "… coming soon" pairs are gone.
+  static const UiCopy chipSelfCheck = chipSelfCheckLesson;
+  static const UiCopy chipCamera = chipSelfCheckLesson;
 
   /// [chipDrill] once the lesson's drill runs in this build.
   static const UiCopy chipDrillReady = ('On-screen drill', 'Ekran alıştırması');
-  static const UiCopy chipDrill = (
-    'Reading · on-screen exercise coming soon',
-    'Okuma · ekran alıştırması yakında',
-  );
-  static const UiCopy chipHeld = (
-    'Checkpoint held · measurement coming soon',
-    'Geçiş bekletiliyor · ölçüm yakında',
-  );
+  static const UiCopy chipDrill = chipSelfCheckLesson;
+  static const UiCopy chipHeld = chipSelfCheckLesson;
 
   // The suggested next lesson ("Start next lesson" rule); nothing is locked
   // inside a module.
@@ -157,10 +150,9 @@ abstract final class V1CourseCopy {
   );
 
   // Reader banners, one per availability.
-  static const UiCopy bannerSelfCheck = (
-    'Microphone feedback for this lesson is coming soon. For now, check yourself with the list below; your completion is saved as self-reported, not measured.',
-    'Bu derste mikrofon geri bildirimi yakında. Şimdilik aşağıdaki listeyle kendini kontrol et; tamamlaman ölçülmüş değil kendi beyanı olarak kaydedilir.',
-  );
+  // 1.0.3: [bannerSelfCheck] and [bannerDrill] reuse [bannerSelfCheckLesson]
+  // (checklist, completion saved as self-reported); no "coming soon" wording.
+  static const UiCopy bannerSelfCheck = bannerSelfCheckLesson;
   static const UiCopy bannerSelfCheckLesson = (
     'This lesson is a self-check. Tick the list as you go; your completion is saved as self-reported.',
     'Bu ders bir öz-kontrol dersidir. Listeyi ilerledikçe işaretle; tamamlaman kendi beyanı olarak kaydedilir.',
@@ -169,10 +161,7 @@ abstract final class V1CourseCopy {
     'The camera check for this lesson is not in this build yet. Use the checklist instead; your completion is saved as self-reported.',
     'Bu dersin kamera kontrolü bu sürümde henüz yok. Yerine kontrol listesini kullan; tamamlaman kendi beyanı olarak kaydedilir.',
   );
-  static const UiCopy bannerDrill = (
-    'The on-screen exercise for this lesson is coming soon. Read the lesson and check yourself; your completion is saved as self-reported.',
-    'Bu dersin ekran alıştırması yakında. Dersi oku ve kendini kontrol et; tamamlaman kendi beyanı olarak kaydedilir.',
-  );
+  static const UiCopy bannerDrill = bannerSelfCheckLesson;
   static const UiCopy bannerHeld = (
     'This checkpoint needs measurement, which is not in this build yet, so it cannot be passed now. Practise it and mark it as a self-check: the next module then opens, labelled not measured.',
     'Bu geçiş dersi ölçüm ister; ölçüm bu sürümde henüz yok, bu yüzden şimdi geçilemez. Çalış ve öz-kontrolle işaretle: sonraki modül "ölçülmedi" etiketiyle açılır.',
@@ -276,11 +265,7 @@ abstract final class V1CourseCopy {
     notMeasuredNote,
     chipMeasured,
     chipTuner,
-    chipSelfCheck,
     chipSelfCheckLesson,
-    chipCamera,
-    chipDrill,
-    chipHeld,
     statusLocked,
     statusSelfReported,
     statusTuned,
@@ -302,10 +287,8 @@ abstract final class V1CourseCopy {
     readerOpenTuner,
     readerTuned,
     readerNotTuned,
-    bannerSelfCheck,
     bannerSelfCheckLesson,
     bannerCamera,
-    bannerDrill,
     bannerHeld,
     bannerTuner,
     reasonChords,
