@@ -66,7 +66,24 @@ deny = [
   { crate = "socket2" },
   { crate = "tungstenite" },
   { crate = "tokio-tungstenite" },
+  # Soket/çözümleyici katmanı ve alternatif eşzamansız çalışma zamanları:
+  # tokio'nun "net" özelliği zaten kapalı olmalı (aşağıda), bunlar ikinci kapı.
+  { crate = "mio" },
+  { crate = "h2" },
+  { crate = "quinn" },
+  { crate = "hickory-resolver" },
+  { crate = "trust-dns-resolver" },
+  { crate = "async-std" },
+  { crate = "smol" },
+  { crate = "tokio-native-tls" },
+  { crate = "tokio-rustls" },
 ]
+
+# frb çalışma zamanı tokio'yu yalnız "rt", "rt-multi-thread", "sync" ile alır.
+# Ağ ("net": mio + soket) ve süreç/dosya-sistemi/sinyal özellikleri AÇILAMAZ.
+[[bans.features]]
+crate = "tokio"
+deny = ["net", "process", "fs", "signal"]
 
 [sources]
 unknown-registry = "deny"

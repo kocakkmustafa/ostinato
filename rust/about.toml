@@ -12,6 +12,9 @@ accepted = [
   "Zlib",
   "CC0-1.0",
 ]
+# Not: `deny.toml [graph].targets` ek olarak ana makine hedefini (aarch64-apple-darwin,
+# `flutter test`) içerir; burada yalnız uygulamaya gerçekten gömülen mobil hedefler var
+# (lisans sayfası kullanıcıya giden kodu kapsar; geliştirici makinesi kodu değil).
 targets = [
   "aarch64-apple-ios",
   "aarch64-apple-ios-sim",

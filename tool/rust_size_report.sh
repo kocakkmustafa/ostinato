@@ -17,7 +17,9 @@
 #   tool/rust_size_report.sh cargo-ios [<hedef_dizin>]
 #       Aynısı iOS (aarch64-apple-ios, -sim) için `.a` ve `.dylib` boyutları.
 #
-# Ortam: ANDROID_NDK_HOME (yoksa ~/Library/Android/sdk/ndk/<en yeni>), API=24.
+# Ortam: ANDROID_NDK_HOME (yoksa android/app/build.gradle.kts içindeki `ndkVersion`,
+# o da yoksa ~/Library/Android/sdk/ndk/<en yeni>), API=35 (native_toolchain_rust
+# 1.0.4+0 clang'ı `…35-clang` olarak sabitler; ölçüm hook ile aynı API'yi kullanır).
 # Betik hiçbir şeyi silmez.
 set -uo pipefail
 
@@ -31,7 +33,15 @@ filesize() { stat -f%z "$1" 2>/dev/null || stat -c%s "$1"; }
 
 find_ndk() {
   if [ -n "${ANDROID_NDK_HOME:-}" ] && [ -d "$ANDROID_NDK_HOME" ]; then echo "$ANDROID_NDK_HOME"; return; fi
-  local root
+  local root want=""
+  # Uygulamanın kullandığı NDK sürümü (Gradle ile aynı olsun diye önce o).
+  if [ -f "$here/android/app/build.gradle.kts" ]; then
+    want="$(sed -n 's/.*ndkVersion *= *"\([^"]*\)".*/\1/p' "$here/android/app/build.gradle.kts" | head -1)"
+  fi
+  for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/Library/Android/sdk" "$HOME/Android/Sdk"; do
+    [ -n "$root" ] || continue
+    if [ -n "$want" ] && [ -d "$root/ndk/$want" ]; then echo "$root/ndk/$want"; return; fi
+  done
   for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/Library/Android/sdk" "$HOME/Android/Sdk"; do
     [ -n "$root" ] && ls -d "$root"/ndk/* 2>/dev/null | sort -V | tail -1 | grep . && return
   done
@@ -49,8 +59,9 @@ case "$cmd" in
     echo "--- bundletool get-size total (cihaz profili başına indirme tahmini)"
     mkdir -p "$out"
     apks="$out/$(basename "${aab%.aab}").apks"
+    # İmza anahtarı verilmez: bundletool .apks'i kendi geçici debug anahtarıyla
+    # imzalar; yalnız boyut ölçülür, bir sır okunmaz/yazılmaz.
     bundletool build-apks --bundle="$aab" --output="$apks" --overwrite \
-      --ks="$HOME/.android/debug.keystore" --ks-pass=pass:android --ks-key-alias=androiddebugkey --key-pass=pass:android \
       >"$out/build-apks.log" 2>&1 || { echo "HATA: build-apks (günlük: $out/build-apks.log)" >&2; exit 1; }
     for prof in "arm64-v8a:34:420" "armeabi-v7a:30:320" "x86_64:34:420"; do
       abi="${prof%%:*}"; rest="${prof#*:}"; sdk="${rest%%:*}"; dpi="${rest##*:}"
@@ -88,10 +99,11 @@ case "$cmd" in
   cargo-android)
     tgt="${1:-$here/rust/target}"; case "$tgt" in /*) ;; *) tgt="$PWD/$tgt" ;; esac; mkdir -p "$tgt"
     ndk="$(find_ndk)" || { echo "HATA: NDK yok" >&2; exit 2; }
-    api="${API:-24}"
+    api="${API:-35}"
     bin="$(echo "$ndk"/toolchains/llvm/prebuilt/*/bin)"
     echo "ndk=$ndk api=$api rustc=$(cd "$here/rust" && rustc -V)"
     echo "panic=${PANIC:-profil} strip=${STRIP:-profil}"
+    rc=0
     for t in aarch64-linux-android:aarch64-linux-android armv7-linux-androideabi:armv7a-linux-androideabi x86_64-linux-android:x86_64-linux-android; do
       rt="${t%%:*}"; cl="${t##*:}"
       up="$(echo "$rt" | tr 'a-z-' 'A-Z_')"
@@ -99,23 +111,26 @@ case "$cmd" in
       [ -n "${PANIC:-}" ] && env_args+=("CARGO_PROFILE_RELEASE_PANIC=$PANIC")
       [ -n "${STRIP:-}" ] && env_args+=("CARGO_PROFILE_RELEASE_STRIP=$STRIP")
       ( cd "$here/rust" && env "${env_args[@]}" cargo build --release --locked --target "$rt" ) >"$tgt/size-$rt.log" 2>&1 \
-        || { echo "HATA: $rt derlenemedi (günlük: $tgt/size-$rt.log)" >&2; continue; }
+        || { echo "HATA: $rt derlenemedi (günlük: $tgt/size-$rt.log)" >&2; rc=1; continue; }
       so="$tgt/$rt/release/libostinato_native.so"
       a="$tgt/$rt/release/libostinato_native.a"
       echo "$rt so_bytes=$(filesize "$so") a_bytes=$(filesize "$a")"
     done
+    exit "$rc"
     ;;
 
   cargo-ios)
     tgt="${1:-$here/rust/target}"; case "$tgt" in /*) ;; *) tgt="$PWD/$tgt" ;; esac; mkdir -p "$tgt"
+    rc=0
     for rt in aarch64-apple-ios aarch64-apple-ios-sim; do
       env_args=("CARGO_TARGET_DIR=$tgt")
       [ -n "${PANIC:-}" ] && env_args+=("CARGO_PROFILE_RELEASE_PANIC=$PANIC")
       [ -n "${STRIP:-}" ] && env_args+=("CARGO_PROFILE_RELEASE_STRIP=$STRIP")
       ( cd "$here/rust" && env "${env_args[@]}" cargo build --release --locked --target "$rt" ) >"$tgt/size-$rt.log" 2>&1 \
-        || { echo "HATA: $rt derlenemedi (günlük: $tgt/size-$rt.log)" >&2; continue; }
+        || { echo "HATA: $rt derlenemedi (günlük: $tgt/size-$rt.log)" >&2; rc=1; continue; }
       echo "$rt dylib_bytes=$(filesize "$tgt/$rt/release/libostinato_native.dylib") a_bytes=$(filesize "$tgt/$rt/release/libostinato_native.a")"
     done
+    exit "$rc"
     ;;
 
   *) echo "HATA: bilinmeyen alt komut: $cmd" >&2; exit 2 ;;

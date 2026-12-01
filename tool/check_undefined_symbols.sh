@@ -12,39 +12,118 @@
 # Kullanım:
 #   tool/check_undefined_symbols.sh <ikili>...        denetle (beyaz liste + yasak)
 #   tool/check_undefined_symbols.sh --list <ikili>... yalnız sembolleri yaz
-#     ikili: Android .so (ELF) · iOS Mach-O (framework ikilisi, .dylib)
+#     ikili: Android .so (ELF) · iOS/macOS Mach-O (framework ikilisi, .dylib)
 #   LLVM_NM=<yol> ile ELF okuyucu seçilebilir (varsayılan PATH, sonra NDK).
+#   Statik arşiv (.a) desteklenmez: tanımsız semboller bağlama anında çözülür,
+#   anlamlı sonuç yalnız bağlanmış ikilide (.so/.dylib/framework) çıkar.
 #
-# Çıkış: 0 temiz · 1 yasak ya da beyaz liste dışı sembol · 2 kullanım/araç hatası.
+# Çıkış: 0 temiz · 1 yasak ya da beyaz liste dışı sembol · 2 kullanım/araç hatası
+#        (beyaz liste boşsa ya da sembol okunamadıysa da 2: sessizce geçmez).
 # Beyaz liste bilerek DAR tutulur; R1+ yeni sembol getirirse bu dosya bilinçli
-# olarak (gerekçeli PR ile) genişletilir.
+# olarak (gerekçeli PR ile) genişletilir. ELF ve Mach-O listeleri AYRIDIR:
+# aynı işlev iki platformda farklı adla görünür (ör. ELF `stat`/`lseek64`,
+# Mach-O `stat$INODE64`/`lseek`; ELF `__errno`, Mach-O `__error`).
 set -uo pipefail
 
 LIST_ONLY=0
 if [ "${1:-}" = "--list" ]; then LIST_ONLY=1; shift; fi
-[ "$#" -ge 1 ] || { sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+if [ "$#" -lt 1 ]; then
+  awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0" >&2
+  exit 2
+fi
 
-# --- Yasak: ağ/soket/TLS/DNS (her zaman FAIL) --------------------------------
-BANNED='^(socket|socketpair|connect|bind|listen|accept|accept4|send|sendto|sendmsg|recv|recvfrom|recvmsg|shutdown|getaddrinfo|freeaddrinfo|gai_strerror|gethostbyname|gethostbyname2|getsockname|getpeername|getsockopt|setsockopt|getifaddrs|freeifaddrs|if_nametoindex|res_[a-z_]+|SSL_.*|CFStream.*|CFSocket.*|nw_.*|NSURLSession.*|dlopen_preflight)$'
+# --- Yasak: ağ/soket/TLS/DNS (her zaman FAIL; ELF ve Mach-O adları) -----------
+# Mach-O Objective-C sınıf içe aktarımları `OBJC_CLASS_$_<Ad>` biçimindedir.
+BANNED='^(socket|socketpair|connect|bind|listen|accept|accept4|send|sendto|sendmsg|sendfile|recv|recvfrom|recvmsg|shutdown|getaddrinfo|freeaddrinfo|gai_strerror|gethostbyname|gethostbyname2|getsockname|getpeername|getsockopt|setsockopt|getifaddrs|freeifaddrs|if_nametoindex|res_[a-z_]+|SSL_.*|CFStream.*|CFSocket.*|CFHost.*|nw_.*|dlopen_preflight|OBJC_CLASS_\$_(NSURL(Session|Connection|Request|Download)|NSStream|NSInputStream|NSOutputStream|NSNetService|NSNetServiceBrowser|NWConnection|NWPathMonitor)[A-Za-z]*)$'
 
 # --- iOS "required reason API" kategorileri (BİLGİ; beyanı gerektirir) --------
-PRIVACY='^(stat|fstat|lstat|fstatat|stat64|fstat64|lstat64|getattrlist|fgetattrlist|getattrlistat|getattrlistbulk|statfs|fstatfs|statfs64|fstatfs64|getfsstat|mach_absolute_time|mach_continuous_time|clock_gettime|clock_gettime_nsec_np|sysctl|sysctlbyname|NSUserDefaults.*)$'
+PRIVACY='^(stat|fstat|lstat|fstatat|stat64|fstat64|lstat64|stat\$INODE64|fstat\$INODE64|lstat\$INODE64|getattrlist|fgetattrlist|getattrlistat|getattrlistbulk|statfs|fstatfs|statfs64|fstatfs64|getfsstat|mach_absolute_time|mach_continuous_time|clock_gettime|clock_gettime_nsec_np|sysctl|sysctlbyname|OBJC_CLASS_\$_NSUserDefaults|OBJC_CLASS_\$_NSFileManager)$'
 
-# --- Beyaz liste (tam eşleşme; ölçümle doldurulur) ----------------------------
-ALLOWED='__ALLOWED_PLACEHOLDER__'
+# --- Beyaz liste (satır başına bir ad; TAM eşleşme, düzenli ifade değil) ------
+# ELF: Android arm64-v8a/armeabi-v7a/x86_64 .so (rust_size_report.sh cargo-android,
+# release, panic=unwind) ölçümünden (2026-12-02; arm64-v8a ve x86_64 59, armeabi-v7a
+# 53 sembol; ağ sembolü yok). Yalnız 32-bit ARM'de görülen: dl_unwind_find_exidx
+# (ARM EHABI yığın çözme tablosu; bionic sağlar).
+ALLOWED_ELF='
+__cxa_finalize
+__errno
+__sF
+abort
+calloc
+clock_gettime
+close
+dl_iterate_phdr
+dl_unwind_find_exidx
+fflush
+fprintf
+free
+fstat
+fwrite
+getcwd
+getenv
+getrandom
+gettid
+hypot
+lseek64
+malloc
+memcmp
+memcpy
+memmove
+memset
+mmap
+munmap
+open
+posix_memalign
+pow
+prctl
+pthread_attr_destroy
+pthread_attr_init
+pthread_attr_setstacksize
+pthread_create
+pthread_detach
+pthread_getspecific
+pthread_join
+pthread_key_create
+pthread_key_delete
+pthread_rwlock_rdlock
+pthread_rwlock_unlock
+pthread_rwlock_wrlock
+pthread_setspecific
+puts
+read
+readlink
+realloc
+realpath
+sched_getaffinity
+sched_yield
+sincos
+stat
+strcmp
+strerror_r
+strlen
+syscall
+sysconf
+write
+writev
+'
+# Mach-O: iOS ölçümünden (cargo-ios / flutter build ios) sonra doldurulur.
+# Boş kaldığı sürece Mach-O denetimi (yalnız --list dışında) çıkış 2 verir.
+ALLOWED_MACHO=''
 
 find_llvm_nm() {
   if [ -n "${LLVM_NM:-}" ] && [ -x "${LLVM_NM}" ]; then echo "${LLVM_NM}"; return; fi
   if command -v llvm-nm >/dev/null 2>&1; then command -v llvm-nm; return; fi
   local root cand
   for root in "${ANDROID_NDK_HOME:-}" "${ANDROID_NDK_ROOT:-}"; do
-    [ -n "$root" ] && for cand in "$root"/toolchains/llvm/prebuilt/*/bin/llvm-nm; do
+    [ -n "$root" ] || continue
+    for cand in "$root"/toolchains/llvm/prebuilt/*/bin/llvm-nm; do
       [ -x "$cand" ] && { echo "$cand"; return; }
     done
   done
   for root in "${ANDROID_HOME:-}" "${ANDROID_SDK_ROOT:-}" "$HOME/Library/Android/sdk" "$HOME/Android/Sdk"; do
     [ -n "$root" ] || continue
-    cand="$(ls -d "$root"/ndk/*/toolchains/llvm/prebuilt/*/bin/llvm-nm 2>/dev/null | sort -V | tail -1)"
+    cand=""
+    while IFS= read -r c; do cand="$c"; done < <(find "$root/ndk" -maxdepth 8 -path '*/toolchains/llvm/prebuilt/*/bin/llvm-nm' 2>/dev/null | sort -V)
     [ -n "$cand" ] && [ -x "$cand" ] && { echo "$cand"; return; }
   done
   return 1
@@ -52,34 +131,47 @@ find_llvm_nm() {
 
 magic() { head -c4 "$1" | od -An -tx1 | tr -d ' \n'; }
 
+# Biçim: elf | macho | (tanınmadı → boş)
+format_of() {
+  case "$(magic "$1")" in
+    7f454c46) echo elf ;;
+    cffaedfe|feedfacf|cafebabe|bebafeca) echo macho ;;
+    *) echo "" ;;
+  esac
+}
+
 # Sembol adlarını (sıralı, tekil) yazar.
 symbols_of() {
-  local f="$1" m
-  m="$(magic "$f")"
-  case "$m" in
-    7f454c46) # ELF: dinamik tablo, yalnız tanımsızlar; "@VERSION" ekini at
-      local nm; nm="$(find_llvm_nm)" || { echo "HATA: llvm-nm bulunamadı" >&2; return 2; }
-      "$nm" -D --undefined-only --just-symbol-name "$f" 2>/dev/null | sed 's/@.*$//' | sort -u ;;
-    cffaedfe|feedfacf|cafebabe|bebafeca) # Mach-O (64-bit, fat)
-      nm -u -j "$f" 2>/dev/null | sed 's/^_//' | sort -u ;;
-    213c6172) # "!<ar" statik arşiv: yalnız bilgi amaçlı, yine nm ile
-      nm -u -j "$f" 2>/dev/null | sed 's/^_//' | sort -u ;;
-    *) echo "HATA: tanınmayan ikili biçimi ($m): $f" >&2; return 2 ;;
+  local f="$1" fmt="$2" nm
+  case "$fmt" in
+    elf) # dinamik tablo, yalnız tanımsızlar; "@VERSION" ekini at
+      nm="$(find_llvm_nm)" || { echo "HATA: llvm-nm bulunamadı" >&2; return 2; }
+      "$nm" -D --undefined-only --just-symbol-name "$f" | sed 's/@.*$//' | sort -u ;;
+    macho) # "fat" dosyada mimari başlık satırları ("... (for architecture x):") atılır
+      nm -u -j "$f" | grep -v ':$' | sed 's/^_//' | sort -u ;;
   esac
 }
 
 rc=0
 for f in "$@"; do
   [ -f "$f" ] || { echo "HATA: bulunamadı: $f" >&2; exit 2; }
-  syms="$(symbols_of "$f")" || exit 2
+  fmt="$(format_of "$f")"
+  [ -n "$fmt" ] || { echo "HATA: tanınmayan ikili biçimi (statik arşiv .a desteklenmez): $f" >&2; exit 2; }
+  syms="$(symbols_of "$f" "$fmt")" || exit 2
   count="$(printf '%s\n' "$syms" | grep -c .)"
+  # Bağlanmış bir paylaşımlı kitaplık her zaman libc içe aktarır; 0 = okuma hatası.
+  [ "$count" -gt 0 ] || { echo "HATA: $f için tanımsız sembol okunamadı (araç hatası?)" >&2; exit 2; }
   if [ "$LIST_ONLY" -eq 1 ]; then
-    echo "# $f ($count sembol)"; printf '%s\n' "$syms"; continue
+    echo "# $f [$fmt] ($count sembol)"; printf '%s\n' "$syms"; continue
+  fi
+  case "$fmt" in elf) allowed="$ALLOWED_ELF" ;; macho) allowed="$ALLOWED_MACHO" ;; esac
+  if [ -z "$(printf '%s' "$allowed" | tr -d '[:space:]')" ]; then
+    echo "HATA: $fmt beyaz listesi boş (ölçümle doldurulmadı): $f" >&2; exit 2
   fi
   banned="$(printf '%s\n' "$syms" | grep -E "$BANNED" || true)"
-  unlisted="$(printf '%s\n' "$syms" | grep -Ev "$ALLOWED" || true)"
+  unlisted="$(printf '%s\n' "$syms" | grep -Fxv -f <(printf '%s\n' "$allowed" | sed '/^$/d') || true)"
   priv="$(printf '%s\n' "$syms" | grep -E "$PRIVACY" || true)"
-  echo "== $f ($count tanımsız sembol)"
+  echo "== $f [$fmt] ($count tanımsız sembol)"
   if [ -n "$priv" ]; then echo "NOT gizlilik-kategorisi sembolleri (xcprivacy etkisi): $(echo "$priv" | tr '\n' ' ')"; fi
   if [ -n "$banned" ]; then echo "FAIL yasak (ağ/soket) sembol: $(echo "$banned" | tr '\n' ' ')"; rc=1; fi
   if [ -n "$unlisted" ]; then echo "FAIL beyaz liste dışı: $(echo "$unlisted" | tr '\n' ' ')"; rc=1; fi

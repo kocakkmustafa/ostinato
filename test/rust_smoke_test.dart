@@ -69,12 +69,20 @@ void main() {
       await expectLater(
         dftMagnitude(samples: Float64List(0), bin: 0),
         throwsA(
-          predicate((Object e) => e.toString().contains('samples is empty')),
+          allOf(
+            isNot(isA<PanicException>()),
+            predicate((Object e) => e.toString().contains('samples is empty')),
+          ),
         ),
       );
       await expectLater(
         dftMagnitude(samples: Float64List.fromList(<double>[1, 2]), bin: 2),
-        throwsA(predicate((Object e) => e.toString().contains('out of range'))),
+        throwsA(
+          allOf(
+            isNot(isA<PanicException>()),
+            predicate((Object e) => e.toString().contains('out of range')),
+          ),
+        ),
       );
     },
   );

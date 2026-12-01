@@ -212,13 +212,17 @@ jobs:
     # (süre) gösterir. R0 ölçümü bu işin ilk koşusundan okunur.
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Bu iş yalnız okur; üçüncü taraf eylemler tam commit SHA'sına pinli
+    # (etiketler 2026-12-02'de çözüldü: rust-cache v2, cargo-deny-action v2).
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
       - name: Rust araç zinciri (rust-toolchain.toml, somut sürüm)
         run: (cd rust && rustup toolchain install)
 
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: rust
 
@@ -230,7 +234,7 @@ jobs:
           cargo test --locked
 
       - name: cargo deny (lisans + açıklar + yasak crate + kaynaklar)
-        uses: EmbarkStudios/cargo-deny-action@v2
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2
         with:
           manifest-path: rust/Cargo.toml
           command: check
@@ -248,6 +252,11 @@ jobs:
         with:
           flutter-version: 3.47.5
           channel: stable
+
+      - name: Poz modeli (pinli SHA-256 doğrulamalı)
+        # `flutter test` pubspec asset'lerini çözer; model gitignore'lu olduğundan
+        # taze checkout'ta bu adım olmadan test başlamaz (gates işindeki aynı adım).
+        run: tool/fetch_pose_model.sh
 
       - name: motion-core erişimi (private repo, salt-okunur)
         # gates işindeki AYNI adım — gerekçe orada.
