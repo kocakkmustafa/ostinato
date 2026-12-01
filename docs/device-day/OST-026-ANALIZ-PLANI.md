@@ -30,8 +30,10 @@ Hücre = **cihaz × enstrüman × ortam**. Hücre başına n ve GA yazılır. H�
 
 ## 4. Güven aralığı (GA) yöntemi
 - Oranlar: **Wilson %95** (olaylar bağımsız sayılır; alış içi bağımlılık yüzdeliklerde bootstrap ile gösterilir).
-- Yüzdelikler (medyan, p90, p95, süre, onset hatası): **alış düzeyinde küme bootstrap**, 10.000 çekim, sabit tohum 20261202, yüzdelik %2,5–%97,5; yüzdelik tanımı doğrusal aradeğerleme (tip 7).
-- Onset F: alış düzeyinde küme bootstrap (aynı yöntem).
+- Yüzdelikler (medyan, p90, p95, süre, onset hatası): **küme bootstrap** (küme = manifestteki "kayıt" girdisi), 10.000 çekim, sabit tohum 20261202, yüzdelik %2,5–%97,5; yüzdelik tanımı doğrusal aradeğerleme (tip 7).
+- Onset F: küme bootstrap (aynı yöntem).
+- **Küme = blok (H1 için kural).** ÖN'de küme gerçek alıştır (GuitarSet: kayıt; sentetik: alış). H1'de her hücrede **tek alış** vardır; alış kümesi dejenere olur (tek küme, genişlik 0 görünür). Bu yüzden H1 manifesti her alışı **bloklara** böler: aynı WAV, ayrı kayıt kimliği, aynı hücre; blok = A: (tel × akort durumu) = 3 vuruş; B: ardışık 2 nota; C: ardışık 2 sekizlik; R: tek ton. Her blok kendi `events` ve `onsetRegions` listesini taşır (düzenek, aynı yolu gösteren çok kayıt girdisini zaten kabul eder; yalnız kimlikler tekil olmalıdır). Küme sayısı hücre başına: GTR 18 (A) + 16 (B) + 8 (C) + 8 (R); dört telli 12 (A) + 6 (R).
+- **Bu GA'nın kapsamı.** Tek alışlı hücrede GA yalnız **oturum içi** örnekleme belirsizliğini kapsar; alışlar arası (gün/yerleşim/oturum) değişim GA'da **yoktur**. Her H1 hücre sonucu "tek oturum" etiketini taşır; ek alış (T2) bu sınırı gevşetir. Oran GA'sında olay bağımsız sayılır; oysa aynı bloğun 3 vuruşu aynı referansı paylaşır. Bu yüzden raporda her A oranı için **olay sayısı ve blok sayısı** birlikte yazılır; karar kapılarında (§5, §7, §8) blok sayısı tabloda görünür kalır.
 Düzenek: `tool/ost009/metrics.dart`; sayılar `test/ost009_eval_test.dart` ile elle hesaplanmış değerlere karşı sınanır.
 
 ## 5. Eşik önerme kuralı (veri görülmeden sabit)
@@ -49,6 +51,7 @@ Her **destekli** hücre (§6) ve her ölçüt için GA hesaplanır; ölçütün 
 Ürün bandı ±5 c değişmez. Sınama: her **destekli (O1/O2)** hücrede güvenli okumalarda **\|hata\| p95'in GA ÜST sınırı ≤ 5 c** mi?
 - Evet (tüm destekli hücreler): "bant tutuyor"; sayılar yazılır.
 - Hayır (bir ya da daha çok hücre): sonuç **"bant tutmadı"** + hangi hücreler + sayılar yazılır. Karar Orchestration'ındır; motor değişikliği AYRI bilettir ve Rust koluyla sıralıdır. Bu plan band'ı daraltmaz ya da genişletmez.
+- Ek etiket (kural değil, açıklama): "bant tutmadı" satırında p95'in **nokta tahmini ≤ 5 c** ama GA üst sınırı > 5 c ise satıra **"belirsizlik kaynaklı"** yazılır (kanıt yetersiz; ek alış önerisi bu hücre için çıkar); nokta tahmini de > 5 c ise **"ölçülen sapma"**. Hüküm her iki durumda "bant tutmadı"dır; etiket yalnız hangi ek işin gerektiğini söyler.
 
 ## 8. OST-073 kapı ölçütü (B3 ListenTryFix aç/kaldır)
 Kapı üç ölçütten oluşur (**sayılar Orchestration onayıyla, H1 verisinden ÖNCE yazılır**; yer tutucu):
@@ -58,10 +61,10 @@ Kapı üç ölçütten oluşur (**sayılar Orchestration onayıyla, H1 verisinde
 Değerlendirme: **destekli her O1/O2 hücrede** (GTR zorunlu); bir hücre bile tutmazsa kapı GEÇMEDİ ve hangi hücre/ölçüt olduğu sayıyla yazılır. Çekimserlik (N3) kapıya girmez ama oranı raporlanır (çok yüksek çekimserlik kullanıcı deneyimi riski olarak not edilir). `[a] [b] [c]` onaylanmadan mühür atılmaz.
 
 ## 9. "Yetersiz veri" kuralı
-Hücrede, bir oran ölçütü için **payda < 30** ya da bir yüzdelik ölçütü için **gözlem < 30 ya da alış < 3** ise o hücre/ölçüt **"yetersiz veri"** sayılır: eşik yazılmaz, hücre en kötü hücre seçimine girmez, **ek H1 isteği** (hücre ve istenen sayı) raporlanır. Hedef: hücre başı oran GA yarı genişliği ≤ %10 (`CORPUS-PROTOKOL.md` v2 §sayı gerekçesi).
+Hücrede, bir oran ölçütü için **payda < 30** ya da bir yüzdelik ölçütü için **gözlem < 30 ya da küme (blok) sayısı < 12** ise o hücre/ölçüt **"yetersiz veri"** sayılır: eşik yazılmaz, hücre en kötü hücre seçimine girmez, **ek H1 isteği** (hücre ve istenen sayı) raporlanır. Hedef: hücre başı oran GA yarı genişliği ≤ %10 (`CORPUS-PROTOKOL.md` v2 §sayı gerekçesi).
 
 ## 10. Dışlama kuralı
-Kayıt/olay yalnız şu nedenlerle ve **adıyla** dışlanır: (a) SHA-256 ya da dosya sayısı teslim listesiyle uyuşmuyor (dosya hiç işlenmez); (b) meta formunda konuşma/TV/müzik bildirilmiş ya da dosyada konuşma var (dosya işlenmez, Yönetim'e bildirilir); (c) referansı kurala göre kurulamamış olay (örn. harici cihaz okuması forma yazılmamış); (d) kayıt kırpılmış (örtük kırpılma > %0,1 örnek). Dışlama nedeni ve adı raporda tablo olarak durur. **Eşik "tutsun" diye ayıklama yasaktır**; bunun dışında hiçbir olay dışlanmaz.
+Kayıt/olay yalnız şu nedenlerle ve **adıyla** dışlanır: (a) SHA-256 ya da dosya sayısı teslim listesiyle uyuşmuyor (dosya hiç işlenmez); (b) meta formunda konuşma/TV/müzik bildirilmiş ya da dosyada konuşma var (dosya işlenmez, Yönetim'e bildirilir); (c) referansı kurala göre kurulamamış olay (harici cihaz okuması forma yazılmamış; ya da aynı akort durumunun vuruş öncesi ve sonrası okuması arasında > 2 c fark var; referans = iki okumanın ortalaması, fark ≤ 2 c ise geçerli); (d) kayıt kırpılmış (örtük kırpılma > %0,1 örnek). Dışlama nedeni ve adı raporda tablo olarak durur. **Eşik "tutsun" diye ayıklama yasaktır**; bunun dışında hiçbir olay dışlanmaz.
 
 ## 11. Sapma kaydı
 Mühürden sonra veri görüldüğünde ölçüt, kural ya da hücre değişirse: sapma burada **"Sapmalar"** bölümüne yazılır (ne, neden, hangi sayıyı etkiliyor); o kuralla hesaplanan eşik **ayrı sütunda** verilir, mühürlü kuralla hesaplanan sütun bozulmaz. Bu bölüm dışında dosya mühürden sonra değişmez.
