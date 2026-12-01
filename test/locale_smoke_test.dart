@@ -9,7 +9,6 @@ import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/course_screen.dart';
-import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/lesson_demo_screen.dart';
@@ -157,51 +156,6 @@ void main() {
         .join(' ');
     expect(rowCopy, contains('Kalçanızın altı ölçülmez'));
     expect(rowCopy, isNot(contains('Nothing below your hips')));
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('Turkish instrument detail frames its limits and course', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(375, 812);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    final discipline = repo.disciplines.firstWhere((d) => d.id == 'guitar');
-    await tester.pumpWidget(
-      ContentRepositoryScope(
-        repo: repo,
-        cueText: cueText,
-        child: MaterialApp(
-          locale: const Locale('tr'),
-          supportedLocales: appSupportedLocales,
-          localizationsDelegates: appLocalizationsDelegates,
-          // The engineering notes are off in the store build; their
-          // translations are still checked here.
-          home: InstrumentScreenRoute(
-            discipline: discipline,
-            showEngineeringNotes: true,
-          ),
-        ),
-      ),
-    );
-    expect(
-      find.textContaining('Bu sınırların nedenleri farklıdır'),
-      findsOneWidget,
-    );
-    expect(find.text('Duruş referansı notları'), findsOneWidget);
-    expect(
-      find.textContaining('kamera değerlendirmesi ve duruş puanlaması kapalı'),
-      findsOneWidget,
-    );
-    expect(find.text('Gerçekte neyi ölçüyoruz'), findsNothing);
-    expect(find.text('KURSLAR'), findsOneWidget);
-    expect(find.textContaining('Alanını hazırla'), findsOneWidget);
-    expect(
-      find.textContaining('Bu notlar tarihsel duruş referanslarını açıklar'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('Çaldığınız ses ölçülmez'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

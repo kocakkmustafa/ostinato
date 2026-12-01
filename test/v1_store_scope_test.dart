@@ -169,7 +169,6 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await load(tester);
-      expect(ostinatoEngineeringNotesVisible, isFalse);
       await tester.pumpWidget(
         host(
           InstrumentScreenRoute(

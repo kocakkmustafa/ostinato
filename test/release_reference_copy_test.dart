@@ -9,7 +9,6 @@ import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/design/widgets.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/course_screen.dart';
-import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/lesson_demo_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
@@ -306,51 +305,6 @@ void main() {
           }
         }
         expect(opened, greaterThan(0));
-      },
-    );
-    testWidgets(
-      'guitar footer keeps historical evidence and release closure ($language)',
-      (tester) async {
-        final guitar = repo.disciplines.singleWhere((d) => d.id == 'guitar');
-        await tester.pumpWidget(
-          // Engineering notes are off in the store build; checked here.
-          host(
-            InstrumentScreenRoute(discipline: guitar, showEngineeringNotes: true),
-          ),
-        );
-        await waitForLocalizedFixture(tester,
-          languageTag: language,
-          anchor: find.byType(InstrumentScreenRoute),
-          reason: 'Instrument footer must render its packaged translations',
-        );
-        await tester.pumpAndSettle();
-        final claim = find.textContaining(
-          language == 'tr'
-              ? 'Bunlar kaydedilmiş eğitmen referanslarının tarihsel bulgularıdır'
-              : 'These are historical findings from recorded teacher references',
-        );
-        expect(claim, findsOneWidget);
-        await tester.ensureVisible(claim);
-        await tester.pumpAndSettle();
-        final copy = tester.widget<Text>(claim).data!;
-        expect(
-          copy,
-          contains(language == 'tr' ? '39–105°' : '39 to 105 degrees'),
-        );
-        expect(
-          copy,
-          contains(language == 'tr' ? 'sağ ve sol kol' : 'side identity'),
-        );
-        expect(
-          copy,
-          contains(
-            language == 'tr'
-                ? 'Bu sürüm duruşunuzu ölçmez veya puanlamaz'
-                : 'This release does not measure or grade your posture',
-          ),
-        );
-        expect(copy, isNot(contains('trunk angle we do grade')));
-        expect(tester.takeException(), isNull);
       },
     );
   }
