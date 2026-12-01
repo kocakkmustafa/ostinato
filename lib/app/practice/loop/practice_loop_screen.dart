@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../audio/audio_input_controller.dart';
+import '../../bidi_notation.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
@@ -797,7 +798,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         ),
         if (!_freeTempo)
           Text(
-            '♩=${t.bpm}/${t.targetBpm}',
+            ltrNotation(context, '♩=${t.bpm}/${t.targetBpm}'),
             key: const Key('practice-tempo-label'),
             style: monoText(size: 12, letterSpacing: .4),
           ),
@@ -840,7 +841,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                     min: PracticeTempo.minBpm(t.targetBpm).toDouble(),
                     max: PracticeTempo.maxBpm(t.targetBpm).toDouble(),
                     value: t.bpm.toDouble(),
-                    label: '♩=${t.bpm}',
+                    label: ltrNotation(context, '♩=${t.bpm}'),
                     onChanged: (v) => _c.tempo = t.withBpm(v.round()),
                   ),
                 ),

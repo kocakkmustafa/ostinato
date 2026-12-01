@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_locale.dart';
 import '../../app_theme.dart';
+import '../../bidi_notation.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
@@ -165,7 +166,7 @@ class PracticeResultScreen extends StatelessWidget {
                       _line(
                         context,
                         localized(context, 'Tempo', 'Tempo'),
-                        '♩=${s.bpm} / ${s.targetBpm}',
+                        ltrNotation(context, '♩=${s.bpm} / ${s.targetBpm}'),
                       ),
                       _line(
                         context,

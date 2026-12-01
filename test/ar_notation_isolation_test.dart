@@ -199,6 +199,54 @@ void main() {
       expect(untouched, 7, reason: 'whitelist: arrows touching Arabic letters');
     });
 
+    test('catalog counts (for the report)', () {
+      var tempoStrings = 0, tempoIsolated = 0, arrowStrings = 0;
+      var arrowsInside = 0, arrowsOutside = 0;
+      final plain = <String>[];
+      for (final e in ar.messages.entries) {
+        final pair = pairOf[e.key];
+        if (pair == null) continue;
+        for (final s in _outputs(ar, e.key, pair).take(1)) {
+          if (s.contains('♩')) {
+            tempoStrings++;
+            if (s.contains('$_lri♩')) {
+              tempoIsolated++;
+            } else {
+              plain.add(s);
+            }
+          }
+          if (s.contains('→') || s.contains('↔')) {
+            arrowStrings++;
+            var depth = 0;
+            for (var i = 0; i < s.length; i++) {
+              if (s[i] == _lri || s[i] == _fsi) depth++;
+              if (s[i] == _pdi && depth > 0) depth--;
+              if (s[i] == '→' || s[i] == '↔') {
+                if (depth > 0) {
+                  arrowsInside++;
+                } else {
+                  arrowsOutside++;
+                  // ignore: avoid_print
+                  print('ARROW-OUT ${s.substring(i < 12 ? 0 : i - 12, i + 12 > s.length ? s.length : i + 12)}');
+                }
+              }
+            }
+          }
+        }
+      }
+      // ignore: avoid_print
+      print('COUNTS ♩-strings=$tempoStrings isolated=$tempoIsolated '
+          'notIsolated=${plain.length}');
+      // ignore: avoid_print
+      print('COUNTS arrow-strings=$arrowStrings arrows-isolated=$arrowsInside '
+          'arrows-left-alone=$arrowsOutside');
+      for (final s in plain) {
+        // ignore: avoid_print
+        print('NOT-ISOLATED $s');
+      }
+      expect(tempoIsolated, greaterThan(1600));
+    });
+
     test('the other 13 languages: text() equals the catalog value byte for '
         'byte', () {
       for (final tag in supportedLanguageTags) {
