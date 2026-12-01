@@ -1,0 +1,828 @@
+{
+ "schema": "ost009-onolcum-kaynaklar/1",
+ "date": "2026-12-02",
+ "label": "ÖN · görülmüş veri · cihaz değil",
+ "note": "Ses ve etiket dosyası YOK; yalnız seçim, SHA-256 ve lisans. Yeniden üretim: tool/ost009/fetch_public.py (plan, fetch, manifest, openslr) ve tool/ost009/synth_corpus.dart, tool/ost009/reference_tones.dart.",
+ "cost_usd": 0,
+ "guitarset": {
+  "name": "GuitarSet 1.1.0",
+  "url": "https://zenodo.org/records/3371780",
+  "license": "CC-BY-4.0",
+  "licenseSnapshot": "Zenodo API metadata.license.id = cc-by-4.0, 2026-12-02",
+  "attribution": "Xi, Bittner, Pauwels, Ye, Bello: GuitarSet: A Dataset for Guitar Transcription, ISMIR 2018 (CC BY 4.0)",
+  "sources": [
+   "https://zenodo.org/records/3371780/files/audio_mono-mic.zip",
+   "https://zenodo.org/records/3371780/files/annotation.zip"
+  ],
+  "downloadedFileBytes": 194165593,
+  "networkBytes": 102453778,
+  "selection": {
+   "perPlayer": 10,
+   "players": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "04",
+    "05"
+   ],
+   "count": 60,
+   "items": [
+    {
+     "player": "00",
+     "audio": "00_BN1-129-Eb_solo_mic.wav",
+     "audioBytes": 1969056,
+     "audioSha256": "2a6057d0485d8ee2f4a04175ee085d610c0f7a13194e083b13ce803bec091d43",
+     "annotation": "00_BN1-129-Eb_solo.jams",
+     "annotationBytes": 950809,
+     "annotationSha256": "2258ef6f5dc58437f2807dfc0c05416ad8498cd345f95d6563b13d19283e6d54"
+    },
+    {
+     "player": "00",
+     "audio": "00_BN2-166-Ab_solo_mic.wav",
+     "audioBytes": 2040110,
+     "audioSha256": "d55cb5f934c763a94383a25c7d6fd6fd35a534cf73ce4582f69228c6d17a4cbe",
+     "annotation": "00_BN2-166-Ab_solo.jams",
+     "annotationBytes": 628856,
+     "annotationSha256": "d81885146221ef65677d87c2919d96068a4860b501ce87939efdceca9c69c751"
+    },
+    {
+     "player": "00",
+     "audio": "00_Funk1-114-Ab_solo_mic.wav",
+     "audioBytes": 2227834,
+     "audioSha256": "a3de6523399ff052aa54479b72a5584f757f7efdff53f7993c66cfe679e831a0",
+     "annotation": "00_Funk1-114-Ab_solo.jams",
+     "annotationBytes": 816848,
+     "annotationSha256": "b85df717d2f28522bfdd6ba645c1e1cc446e63c25c8364a27afa4b8fe76322a6"
+    },
+    {
+     "player": "00",
+     "audio": "00_Funk3-112-C#_solo_mic.wav",
+     "audioBytes": 3023928,
+     "audioSha256": "42251765d19c8da0faa5f098f1a963310b149435cf21da420035eaa8e0a5e1d1",
+     "annotation": "00_Funk3-112-C#_solo.jams",
+     "annotationBytes": 1094409,
+     "annotationSha256": "0a504b084293001c7626341e37c271df850c8aa4e4ab8e70f1814a5bd22bb817"
+    },
+    {
+     "player": "00",
+     "audio": "00_Jazz1-200-B_solo_mic.wav",
+     "audioBytes": 1270124,
+     "audioSha256": "d8df477ac8d17da5df76bbfafe94449b9f1c398e120db99d5765deeab59fbfb6",
+     "annotation": "00_Jazz1-200-B_solo.jams",
+     "annotationBytes": 566212,
+     "annotationSha256": "383325227dc467168c624e7c347f95047c98277299aa7cef8fe34ebc37bde62e"
+    },
+    {
+     "player": "00",
+     "audio": "00_Jazz3-137-Eb_solo_mic.wav",
+     "audioBytes": 2471690,
+     "audioSha256": "763f20dbe21e478a09f4a5634fb476cd58ab7f724d6a60ed16c47f9a304356b1",
+     "annotation": "00_Jazz3-137-Eb_solo.jams",
+     "annotationBytes": 1727001,
+     "annotationSha256": "b131d9ec1c54711fb88766f0fa1c0b332d424a5178d6fa6cbd0da60726e96e6a"
+    },
+    {
+     "player": "00",
+     "audio": "00_Rock1-90-C#_solo_mic.wav",
+     "audioBytes": 2822444,
+     "audioSha256": "7027f166d92969ef4e442a998ffbffdb6a9d78ba1c77bfdde1c73f3b3193b083",
+     "annotation": "00_Rock1-90-C#_solo.jams",
+     "annotationBytes": 1610902,
+     "annotationSha256": "2f6d3726620d229c904d28d09c761a086c305427bc2377eedd7ddabcc6704cf7"
+    },
+    {
+     "player": "00",
+     "audio": "00_Rock3-148-C_solo_mic.wav",
+     "audioBytes": 2288022,
+     "audioSha256": "158a42a533aca9d89d6e8999fd747f1f166e795e5efbd2bc7ce1c9be7c0a515a",
+     "annotation": "00_Rock3-148-C_solo.jams",
+     "annotationBytes": 1066205,
+     "annotationSha256": "0ff22f686301748215100797786335f2722cf705fcfac190e00ff69bc0de7e71"
+    },
+    {
+     "player": "00",
+     "audio": "00_SS2-107-Ab_solo_mic.wav",
+     "audioBytes": 3165224,
+     "audioSha256": "71fc3ccc8b5eba4ad5cc7dd0896c0fc50f284d297d2673869a58d0062e52d70e",
+     "annotation": "00_SS2-107-Ab_solo.jams",
+     "annotationBytes": 1292696,
+     "annotationSha256": "ea3ea3f15051fbac2cfacba47fbb31550a9c5b51efdcd37d4110642d250046ed"
+    },
+    {
+     "player": "00",
+     "audio": "00_SS3-98-C_solo_mic.wav",
+     "audioBytes": 3455614,
+     "audioSha256": "57574b363a2a277e1b8cfa43325b31867a443eafe3addf0e6bc99bc8f982393b",
+     "annotation": "00_SS3-98-C_solo.jams",
+     "annotationBytes": 2253770,
+     "annotationSha256": "ef3f256a2b57b01c9cffce9c3ab7c320e200c7c6929fb91984e972983707bfde"
+    },
+    {
+     "player": "01",
+     "audio": "01_BN1-129-Eb_solo_mic.wav",
+     "audioBytes": 1969056,
+     "audioSha256": "76330537c6a88df56c7e338da9dd81d84cbf7f3a5ae7cd1b32a663bded6b76b4",
+     "annotation": "01_BN1-129-Eb_solo.jams",
+     "annotationBytes": 509838,
+     "annotationSha256": "ecdd877eaf6208cfefa47b74c1a6a5211146e12dfa0f5132345a4c456cd67fc8"
+    },
+    {
+     "player": "01",
+     "audio": "01_BN2-166-Ab_solo_mic.wav",
+     "audioBytes": 2040110,
+     "audioSha256": "6e92a265dc0e22d9cf640f2fad5affbb80163fb85223ad9dda8152de9517db36",
+     "annotation": "01_BN2-166-Ab_solo.jams",
+     "annotationBytes": 704763,
+     "annotationSha256": "83e12badb40e45c5da1cef9761fe8c23d9430d7aade52824f0ce7a68e6805eae"
+    },
+    {
+     "player": "01",
+     "audio": "01_Funk1-114-Ab_solo_mic.wav",
+     "audioBytes": 2227834,
+     "audioSha256": "8e301305985cf6d26bfe0abfb76b60adb29df962d91071985b5dc65eba0cdd4e",
+     "annotation": "01_Funk1-114-Ab_solo.jams",
+     "annotationBytes": 590264,
+     "annotationSha256": "42fe7a65d53eec16a3dfa5cea2b9af01fbd1e09b6025f80c45501f25c28d6fd8"
+    },
+    {
+     "player": "01",
+     "audio": "01_Funk3-112-C#_solo_mic.wav",
+     "audioBytes": 3023928,
+     "audioSha256": "0499a36847ede38ff76dc540d9904e4070859a9f7352b4b3fb9c342e2418d8a5",
+     "annotation": "01_Funk3-112-C#_solo.jams",
+     "annotationBytes": 830322,
+     "annotationSha256": "464144c10f352b6d2bef89038be7e248c43b3caa2f792533cb22f73990f7d79c"
+    },
+    {
+     "player": "01",
+     "audio": "01_Jazz1-200-B_solo_mic.wav",
+     "audioBytes": 1270124,
+     "audioSha256": "a738c0a3a2934d40a8e162795c8fc8d5fc59a8ef99aad41bcc96494229ecda54",
+     "annotation": "01_Jazz1-200-B_solo.jams",
+     "annotationBytes": 393880,
+     "annotationSha256": "390f351d7c5f1e7195a49de0c246310fd9ee8824aabeec3083173d4499a67f81"
+    },
+    {
+     "player": "01",
+     "audio": "01_Jazz3-137-Eb_solo_mic.wav",
+     "audioBytes": 2471690,
+     "audioSha256": "b0caf1c81ca1e9785d85fbdb47689c2bb3d4185f2c8cc701d7a756bfe1ab6399",
+     "annotation": "01_Jazz3-137-Eb_solo.jams",
+     "annotationBytes": 935721,
+     "annotationSha256": "a0d593b9678f40a121fbb24dcb5c699ff9fdf7c36ea00c46387efe2dab4870d7"
+    },
+    {
+     "player": "01",
+     "audio": "01_Rock1-90-C#_solo_mic.wav",
+     "audioBytes": 2822444,
+     "audioSha256": "978ac8c3e925704f8c7f1ef592bd0819ae2ec4fba961b25aaa713baefe01a243",
+     "annotation": "01_Rock1-90-C#_solo.jams",
+     "annotationBytes": 879060,
+     "annotationSha256": "422f00ed0c61cd26c5bef4738e72596ee3f831ec77b1cf686401ce5ad4e775d2"
+    },
+    {
+     "player": "01",
+     "audio": "01_Rock3-148-C_solo_mic.wav",
+     "audioBytes": 2288022,
+     "audioSha256": "0ba930e658dba87c77c7cd9e5572a4c2010db550532a4fb6e70ad9e3170ed03e",
+     "annotation": "01_Rock3-148-C_solo.jams",
+     "annotationBytes": 664393,
+     "annotationSha256": "bc0e6d6c0c84d345c334f0e1f219ff73ad4dd408844070735544d0313c64fa76"
+    },
+    {
+     "player": "01",
+     "audio": "01_SS2-107-Ab_solo_mic.wav",
+     "audioBytes": 3165224,
+     "audioSha256": "874905a621edb1bf38ddf76d5a865fb806b575e84874806d63f43f961bacffed",
+     "annotation": "01_SS2-107-Ab_solo.jams",
+     "annotationBytes": 1088618,
+     "annotationSha256": "5dc2fedf14a6df96add7cb8dfd2570ba4a307c394d6044afd7497c003e1b2a04"
+    },
+    {
+     "player": "01",
+     "audio": "01_SS3-98-C_solo_mic.wav",
+     "audioBytes": 3455614,
+     "audioSha256": "3a1c3c0af24807ebbd63963d607d05e25f3f0b0ca078e1dadbd7dd034e536985",
+     "annotation": "01_SS3-98-C_solo.jams",
+     "annotationBytes": 1122191,
+     "annotationSha256": "6d49c83a418ad5b363e09cb5a6383791f6a6aae4bbf5eae1720d45293f1ce408"
+    },
+    {
+     "player": "02",
+     "audio": "02_BN1-129-Eb_solo_mic.wav",
+     "audioBytes": 1969056,
+     "audioSha256": "9a99f25ef470da34b6a85189d2895f64b59c20b653114b59b24cf7efa3239f13",
+     "annotation": "02_BN1-129-Eb_solo.jams",
+     "annotationBytes": 559549,
+     "annotationSha256": "3ff0c7c98cc3abb4c37a0023030991c0c5b112caad2c53962636c62f260524aa"
+    },
+    {
+     "player": "02",
+     "audio": "02_BN2-166-Ab_solo_mic.wav",
+     "audioBytes": 2040110,
+     "audioSha256": "355011d9d666875b5472601dc589f402b671c853a44a3ca4d3fab9132c6de596",
+     "annotation": "02_BN2-166-Ab_solo.jams",
+     "annotationBytes": 608843,
+     "annotationSha256": "a7e6ed8d931dc3c41334e8401b94d942d4e681b8c3e9ac13cd191ff3549a8bb3"
+    },
+    {
+     "player": "02",
+     "audio": "02_Funk1-114-Ab_solo_mic.wav",
+     "audioBytes": 2227834,
+     "audioSha256": "7c10e95b9d378a4bae8b3d5a6ce11841a3fdfa4e65059df0e6fe3526eb31b7a2",
+     "annotation": "02_Funk1-114-Ab_solo.jams",
+     "annotationBytes": 558517,
+     "annotationSha256": "e7252a03938166bae5d7b394798f16f681fe40a3316f10c2c2d48fb7ad0168c5"
+    },
+    {
+     "player": "02",
+     "audio": "02_Funk3-112-C#_solo_mic.wav",
+     "audioBytes": 3023928,
+     "audioSha256": "02fa4e4d3d42a7469ea34f5f95582dc66e17285a3b46e117aca5870c401717d3",
+     "annotation": "02_Funk3-112-C#_solo.jams",
+     "annotationBytes": 1382999,
+     "annotationSha256": "939627f64289ba636d0b2bb54c4cda2fb4422b04afd22071f7f0e510a22201d6"
+    },
+    {
+     "player": "02",
+     "audio": "02_Jazz1-200-B_solo_mic.wav",
+     "audioBytes": 1270124,
+     "audioSha256": "f17cdd6926e198487041238f1539d0fd695189ae8b6d28604ab0717c6fcff70e",
+     "annotation": "02_Jazz1-200-B_solo.jams",
+     "annotationBytes": 351695,
+     "annotationSha256": "62064cab977e5d51c9c3802e55e8b1269501735ad497a63a8af8d8a4719f3901"
+    },
+    {
+     "player": "02",
+     "audio": "02_Jazz3-137-Eb_solo_mic.wav",
+     "audioBytes": 2471690,
+     "audioSha256": "80be5dc8887231d3f4bf021b66b78b3383735406d699d2ed9f9b526251ede8df",
+     "annotation": "02_Jazz3-137-Eb_solo.jams",
+     "annotationBytes": 700937,
+     "annotationSha256": "769c74b5b9e66fe5e16e30ef3ceeb641feac95f2943fe5a2e1246594a031e159"
+    },
+    {
+     "player": "02",
+     "audio": "02_Rock1-90-C#_solo_mic.wav",
+     "audioBytes": 2822444,
+     "audioSha256": "a49c56e71e5fc71f15a7f5fc80452de627b23931074adb40f767306cc845407f",
+     "annotation": "02_Rock1-90-C#_solo.jams",
+     "annotationBytes": 943166,
+     "annotationSha256": "b13d332fa3cb9f03d3c1b4e36246a31ba7611396b39c419e33f3e074d521bd42"
+    },
+    {
+     "player": "02",
+     "audio": "02_Rock3-148-C_solo_mic.wav",
+     "audioBytes": 2288022,
+     "audioSha256": "fad305d82f5ec985e80ce775e667707ad4a20a97de6c9a5f246af20295dc9ad4",
+     "annotation": "02_Rock3-148-C_solo.jams",
+     "annotationBytes": 677052,
+     "annotationSha256": "2ca5b55762222aa9969b69f83d1533c96c80a577abccac59a439289aa2373f36"
+    },
+    {
+     "player": "02",
+     "audio": "02_SS2-107-Ab_solo_mic.wav",
+     "audioBytes": 3165224,
+     "audioSha256": "62dd76b1551d81484981161808a281eb5785027110b6ace56c701edd04320685",
+     "annotation": "02_SS2-107-Ab_solo.jams",
+     "annotationBytes": 950110,
+     "annotationSha256": "38ba295df29b31a842aa37d28a9b6ed6b3e36f648566dfab60a9647bc89e428b"
+    },
+    {
+     "player": "02",
+     "audio": "02_SS3-98-C_solo_mic.wav",
+     "audioBytes": 3455614,
+     "audioSha256": "e8601f8b9145170436ada516c332044c20b76027ddc3c754db8ed64bed7b76ae",
+     "annotation": "02_SS3-98-C_solo.jams",
+     "annotationBytes": 1024950,
+     "annotationSha256": "984d33a16b1b0ded9eb5a048d8526724cc2e44a6ebea291c3a166dcf88af7983"
+    },
+    {
+     "player": "03",
+     "audio": "03_BN1-129-Eb_solo_mic.wav",
+     "audioBytes": 1969056,
+     "audioSha256": "51ec6f1d43b4866a02ca5ff43bb5cfcb7f2b8069fe12b078385e091a8f8d78f4",
+     "annotation": "03_BN1-129-Eb_solo.jams",
+     "annotationBytes": 524685,
+     "annotationSha256": "44dd4061b27bb3320d1e42180f5602e71932be8c388945f8b06a46d2df6d7aef"
+    },
+    {
+     "player": "03",
+     "audio": "03_BN2-166-Ab_solo_mic.wav",
+     "audioBytes": 2040110,
+     "audioSha256": "f902e9e99de4fe987146351c0b0d1f568f081d2efe296dbbf25a12aee0936a9d",
+     "annotation": "03_BN2-166-Ab_solo.jams",
+     "annotationBytes": 502537,
+     "annotationSha256": "772a4d2231705c2e4f655152c20b7deceb267e4edb7c9ced0806eb66980f43af"
+    },
+    {
+     "player": "03",
+     "audio": "03_Funk1-114-Ab_solo_mic.wav",
+     "audioBytes": 2227834,
+     "audioSha256": "f69c5fb997091ffb63e265c1a99bf7f1b5bc39dcb1d53b9879f747d0b5d17ebb",
+     "annotation": "03_Funk1-114-Ab_solo.jams",
+     "annotationBytes": 505370,
+     "annotationSha256": "5b833751007206b4c2418f7e1ec250a09041bffcbafff44a8c4dc6a762ab7432"
+    },
+    {
+     "player": "03",
+     "audio": "03_Funk3-112-C#_solo_mic.wav",
+     "audioBytes": 3023928,
+     "audioSha256": "c375ae8564920ad603a73f04c44a777dba7af50a64ad1281f4006d332725139b",
+     "annotation": "03_Funk3-112-C#_solo.jams",
+     "annotationBytes": 743414,
+     "annotationSha256": "0353ffa677567577a12753869e27100c724ecf531efb481cd8ce396d6ba20595"
+    },
+    {
+     "player": "03",
+     "audio": "03_Jazz1-200-B_solo_mic.wav",
+     "audioBytes": 1270124,
+     "audioSha256": "8b217d43c99a8fbb000b8296848b03038d95df5bf8a4140c7f99eb8001c250c3",
+     "annotation": "03_Jazz1-200-B_solo.jams",
+     "annotationBytes": 256821,
+     "annotationSha256": "9cc5627f3ac4dc65b20db93c6d019eb3e7a56eb1c8871f7cb77d623bb0ec5ebe"
+    },
+    {
+     "player": "03",
+     "audio": "03_Jazz3-137-Eb_solo_mic.wav",
+     "audioBytes": 2471690,
+     "audioSha256": "5beca829247e8af93d9c0a58e8a7ca3cf16209761ee4684fbdb534548cd803f7",
+     "annotation": "03_Jazz3-137-Eb_solo.jams",
+     "annotationBytes": 669988,
+     "annotationSha256": "68e56fdc414d1981a92bce710e6e4ce78e5aaeb6a809c7955cb68109677f7790"
+    },
+    {
+     "player": "03",
+     "audio": "03_Rock1-90-C#_solo_mic.wav",
+     "audioBytes": 2822444,
+     "audioSha256": "9e56cd2f1659e4a3f619594b9c6c3f15f8022addf8ffdae7f75718215d4c5bc3",
+     "annotation": "03_Rock1-90-C#_solo.jams",
+     "annotationBytes": 651309,
+     "annotationSha256": "2da81107ef2e41c92a37e641d179603d4a4790f9fce21a8f33e1de307e965ceb"
+    },
+    {
+     "player": "03",
+     "audio": "03_Rock3-148-C_solo_mic.wav",
+     "audioBytes": 2288022,
+     "audioSha256": "688898f2eb793127b89e3bf38b90b9af14ad3d2745bf459ed0ec8a9c3524ce6c",
+     "annotation": "03_Rock3-148-C_solo.jams",
+     "annotationBytes": 520669,
+     "annotationSha256": "4c89ee28bd12ae7edd9ba72e2f371712ec993a33d8a9d898cd25ad6a3472010a"
+    },
+    {
+     "player": "03",
+     "audio": "03_SS2-107-Ab_solo_mic.wav",
+     "audioBytes": 3165224,
+     "audioSha256": "120d5955fae86806d16875b70b8dbbd6118ae78494c5f88aa8c45e615731c22b",
+     "annotation": "03_SS2-107-Ab_solo.jams",
+     "annotationBytes": 662238,
+     "annotationSha256": "e79c313d662ca2d832a0ee9be7a11c204cc3adcc75772a9af03e5e117eddd4ee"
+    },
+    {
+     "player": "03",
+     "audio": "03_SS3-98-C_solo_mic.wav",
+     "audioBytes": 3455614,
+     "audioSha256": "32e3ffb4de68f197c1304471974ff4ac813076f8888022435d958a7235ef578b",
+     "annotation": "03_SS3-98-C_solo.jams",
+     "annotationBytes": 898249,
+     "annotationSha256": "ee9cd82f6bb899df173dfffa3be53d98ae4d7f73dd05dcaba62f8f15e75a0130"
+    },
+    {
+     "player": "04",
+     "audio": "04_BN1-129-Eb_solo_mic.wav",
+     "audioBytes": 1969056,
+     "audioSha256": "3003186fc9122d51d761c1b2ef2591d528c51aaaf991fa2a885f500b4c97bcaf",
+     "annotation": "04_BN1-129-Eb_solo.jams",
+     "annotationBytes": 546271,
+     "annotationSha256": "117e877427a2d363f8060e5731b3be4f73b94de5af0e1094bd38a73a84539c4b"
+    },
+    {
+     "player": "04",
+     "audio": "04_BN2-166-Ab_solo_mic.wav",
+     "audioBytes": 2040110,
+     "audioSha256": "973969ded4b4787856fb0863b83d8ad9fde18d0b79e624b5127e7440806473ff",
+     "annotation": "04_BN2-166-Ab_solo.jams",
+     "annotationBytes": 545496,
+     "annotationSha256": "d0c97b6e3eda127132d66da4e778288ad2c5a5dba5b7048d2ec5d20f462cd4dc"
+    },
+    {
+     "player": "04",
+     "audio": "04_Funk1-114-Ab_solo_mic.wav",
+     "audioBytes": 2227834,
+     "audioSha256": "baf346f568302a185484de83a2ec0a273b560eed501c16fed3f633e02c12dc4c",
+     "annotation": "04_Funk1-114-Ab_solo.jams",
+     "annotationBytes": 515037,
+     "annotationSha256": "388c93e6cb86e48c50a1745fff0db3b77f204c9596ae9d8927d8d5c4d4a12c47"
+    },
+    {
+     "player": "04",
+     "audio": "04_Funk3-112-C#_solo_mic.wav",
+     "audioBytes": 3023928,
+     "audioSha256": "607c7ab4221495ed2fb74fabe3528000bb9e9588695e26037bc08666dc464701",
+     "annotation": "04_Funk3-112-C#_solo.jams",
+     "annotationBytes": 786863,
+     "annotationSha256": "027671406718fd2e9dca628c833d17fe49a0b2d8ce5f4befc2f96258e041f7ac"
+    },
+    {
+     "player": "04",
+     "audio": "04_Jazz1-200-B_solo_mic.wav",
+     "audioBytes": 1270124,
+     "audioSha256": "4f567c6c6501ae25086ed7423eb3f9d3c653c002d3fb75373d17bf3136730bda",
+     "annotation": "04_Jazz1-200-B_solo.jams",
+     "annotationBytes": 336427,
+     "annotationSha256": "a7019e2939476823503fbf3a4d723ac26846f08d9f3a5fe6d1657fa0bc7cdfb7"
+    },
+    {
+     "player": "04",
+     "audio": "04_Jazz3-137-Eb_solo_mic.wav",
+     "audioBytes": 2471690,
+     "audioSha256": "bd0ee85baf2aa03e4479fccb5930db0ce5338c0788af02d2bc1ca12a6a5ae08b",
+     "annotation": "04_Jazz3-137-Eb_solo.jams",
+     "annotationBytes": 685666,
+     "annotationSha256": "2e14c4f98dd2bf856644d355345a4637dc75d6fb3100db7297c00096bdd08ae6"
+    },
+    {
+     "player": "04",
+     "audio": "04_Rock1-90-C#_solo_mic.wav",
+     "audioBytes": 2822444,
+     "audioSha256": "2de4774b7b3005e91fc9d571ac322b44190cc4a2a2a040f0d5ca8d2c510e8848",
+     "annotation": "04_Rock1-90-C#_solo.jams",
+     "annotationBytes": 617894,
+     "annotationSha256": "99f9cd6cd50c72860181d255550d325aa3325dc7c534b24d79015d6b7974b593"
+    },
+    {
+     "player": "04",
+     "audio": "04_Rock3-148-C_solo_mic.wav",
+     "audioBytes": 2288022,
+     "audioSha256": "fdcf68211a04118e309bacbad70ce6aa513e5cbb04434ff42649420dd56f5046",
+     "annotation": "04_Rock3-148-C_solo.jams",
+     "annotationBytes": 579030,
+     "annotationSha256": "917727f823d634d618b06778385850179a7208e8bce4aac325119c807b2f3a45"
+    },
+    {
+     "player": "04",
+     "audio": "04_SS2-107-Ab_solo_mic.wav",
+     "audioBytes": 3165224,
+     "audioSha256": "e4edcc321fc3540d5c5b532e1b149e816a2a3d6ac46eda2ccd6299c28032b6f7",
+     "annotation": "04_SS2-107-Ab_solo.jams",
+     "annotationBytes": 834226,
+     "annotationSha256": "5d9266b3b7d7ea6dd05afccbdd8ac02c2a0a94adcd2bc8ff7652d1eaf6967c78"
+    },
+    {
+     "player": "04",
+     "audio": "04_SS3-98-C_solo_mic.wav",
+     "audioBytes": 3455614,
+     "audioSha256": "b7a8821cbf4bc1d18d3528d5cf181c31e9d9a0c9c04e28307daaaa0570e3e99a",
+     "annotation": "04_SS3-98-C_solo.jams",
+     "annotationBytes": 864469,
+     "annotationSha256": "4d8fab3ed713ca1ed9edfc4178bd64db475a6c11dea221b1470f4c16860b4fa4"
+    },
+    {
+     "player": "05",
+     "audio": "05_BN1-129-Eb_solo_mic.wav",
+     "audioBytes": 1969056,
+     "audioSha256": "ccf801f3a6e7b1ab38dd9bf1ae917d13c51ef93c977af41cdabcb0548f55a261",
+     "annotation": "05_BN1-129-Eb_solo.jams",
+     "annotationBytes": 516763,
+     "annotationSha256": "8b9c47dae61790596142ffc898995a82d066229fa5b2947facc4a83750a921e1"
+    },
+    {
+     "player": "05",
+     "audio": "05_BN2-166-Ab_solo_mic.wav",
+     "audioBytes": 2040110,
+     "audioSha256": "8768a9309b9b7265c92b2b4bd816bebd3f09ee1ba4c7a5a9f1bcdab7a207e926",
+     "annotation": "05_BN2-166-Ab_solo.jams",
+     "annotationBytes": 487619,
+     "annotationSha256": "26d57e376300e22f9be29270492fb0a530a236e3e3d26529342348c815259c45"
+    },
+    {
+     "player": "05",
+     "audio": "05_Funk1-114-Ab_solo_mic.wav",
+     "audioBytes": 2227834,
+     "audioSha256": "1bc53f0d2132e1d40efe3db88ae7c74ef53d256ed60a98dbed77270537307a1f",
+     "annotation": "05_Funk1-114-Ab_solo.jams",
+     "annotationBytes": 389765,
+     "annotationSha256": "96dfafa94b6e96aecd6fcbd880d4d6b136f58ba7a76f6e903dbc2497b3c91f5b"
+    },
+    {
+     "player": "05",
+     "audio": "05_Funk3-112-C#_solo_mic.wav",
+     "audioBytes": 3023928,
+     "audioSha256": "32862cde85f0a3f1d9b22e1c734a5b1433f4149a268edf9cc578b122f66ba00b",
+     "annotation": "05_Funk3-112-C#_solo.jams",
+     "annotationBytes": 791461,
+     "annotationSha256": "b7ebab2a0e1c8b68f0359646704c9644a4b18fca4083f6816909a7f9bec693a7"
+    },
+    {
+     "player": "05",
+     "audio": "05_Jazz1-200-B_solo_mic.wav",
+     "audioBytes": 1270124,
+     "audioSha256": "ba093583329bf60c8fc1ffb79c2be919b8a58f4ac8831b7bfe3e276c2d62ae67",
+     "annotation": "05_Jazz1-200-B_solo.jams",
+     "annotationBytes": 288277,
+     "annotationSha256": "3abfd24301571115039ca29780a1d1b40952737fc1e740f6ce05fa4c8bcd9b08"
+    },
+    {
+     "player": "05",
+     "audio": "05_Jazz3-137-Eb_solo_mic.wav",
+     "audioBytes": 2471690,
+     "audioSha256": "12f5257558ebe95fe32b99f13ba52ff9f45905c11c67950397d1488188ec311a",
+     "annotation": "05_Jazz3-137-Eb_solo.jams",
+     "annotationBytes": 633868,
+     "annotationSha256": "b327f6d184c8f85bbb272caa9072fdd26bd61b1183d690345d443f2b8c604382"
+    },
+    {
+     "player": "05",
+     "audio": "05_Rock1-90-C#_solo_mic.wav",
+     "audioBytes": 2822444,
+     "audioSha256": "2e969753898c731a7e4e46935ff5f315d31acdaddf0a4ab9afa855a96307a9d8",
+     "annotation": "05_Rock1-90-C#_solo.jams",
+     "annotationBytes": 645378,
+     "annotationSha256": "4fc76efac22953733a85dacc6a2340b755e3965f8101e0c5e46b0cfc3b49cffb"
+    },
+    {
+     "player": "05",
+     "audio": "05_Rock3-148-C_solo_mic.wav",
+     "audioBytes": 2288022,
+     "audioSha256": "fe4d7483648c925cae59b4133ec6f7a00784ed5ec8c8d920278c586a48430a19",
+     "annotation": "05_Rock3-148-C_solo.jams",
+     "annotationBytes": 570187,
+     "annotationSha256": "a0f7054f0faf1c68205dbf4417560864fedef3d8e1361c903dbaf73a035e26f8"
+    },
+    {
+     "player": "05",
+     "audio": "05_SS2-107-Ab_solo_mic.wav",
+     "audioBytes": 3165224,
+     "audioSha256": "5194998c80ed74606757b45f4fa1dd334118a6e2dfa7b297599d94a7c765f648",
+     "annotation": "05_SS2-107-Ab_solo.jams",
+     "annotationBytes": 834589,
+     "annotationSha256": "9794cedc7bdc3c0f517345c5270af2f619c8e367d7d9fa7f073500658846fa07"
+    },
+    {
+     "player": "05",
+     "audio": "05_SS3-98-C_solo_mic.wav",
+     "audioBytes": 3455614,
+     "audioSha256": "b89fb546ac6e2327d4791e242e71be321936ac305563641401f099dccadea5ce",
+     "annotation": "05_SS3-98-C_solo.jams",
+     "annotationBytes": 872175,
+     "annotationSha256": "6b12713aae7138e98a14f1b4ec43f05d41b94b530c0edc97e2204ae66fc8279c"
+    }
+   ]
+  },
+  "k6": {
+   "files": [
+    {
+     "entry": "00_BN1-129-Eb_solo_mic.wav",
+     "sha256": "2a6057d0485d8ee2f4a04175ee085d610c0f7a13194e083b13ce803bec091d43",
+     "pinMatch": true
+    },
+    {
+     "entry": "00_BN1-129-Eb_solo.jams",
+     "sha256": "2258ef6f5dc58437f2807dfc0c05416ad8498cd345f95d6563b13d19283e6d54",
+     "pinMatch": true
+    },
+    {
+     "entry": "00_SS3-98-C_solo_mic.wav",
+     "sha256": "57574b363a2a277e1b8cfa43325b31867a443eafe3addf0e6bc99bc8f982393b",
+     "pinMatch": true
+    },
+    {
+     "entry": "00_SS3-98-C_solo.jams",
+     "sha256": "ef3f256a2b57b01c9cffce9c3ab7c320e200c7c6929fb91984e972983707bfde",
+     "pinMatch": true
+    },
+    {
+     "entry": "01_BN1-129-Eb_solo_mic.wav",
+     "sha256": "76330537c6a88df56c7e338da9dd81d84cbf7f3a5ae7cd1b32a663bded6b76b4",
+     "pinMatch": true
+    },
+    {
+     "entry": "01_BN1-129-Eb_solo.jams",
+     "sha256": "ecdd877eaf6208cfefa47b74c1a6a5211146e12dfa0f5132345a4c456cd67fc8",
+     "pinMatch": true
+    },
+    {
+     "entry": "01_SS3-98-C_solo_mic.wav",
+     "sha256": "3a1c3c0af24807ebbd63963d607d05e25f3f0b0ca078e1dadbd7dd034e536985",
+     "pinMatch": true
+    },
+    {
+     "entry": "01_SS3-98-C_solo.jams",
+     "sha256": "6d49c83a418ad5b363e09cb5a6383791f6a6aae4bbf5eae1720d45293f1ce408",
+     "pinMatch": true
+    },
+    {
+     "entry": "02_BN1-129-Eb_solo_mic.wav",
+     "sha256": "9a99f25ef470da34b6a85189d2895f64b59c20b653114b59b24cf7efa3239f13",
+     "pinMatch": true
+    },
+    {
+     "entry": "02_BN1-129-Eb_solo.jams",
+     "sha256": "3ff0c7c98cc3abb4c37a0023030991c0c5b112caad2c53962636c62f260524aa",
+     "pinMatch": true
+    },
+    {
+     "entry": "02_SS3-98-C_solo_mic.wav",
+     "sha256": "e8601f8b9145170436ada516c332044c20b76027ddc3c754db8ed64bed7b76ae",
+     "pinMatch": true
+    },
+    {
+     "entry": "02_SS3-98-C_solo.jams",
+     "sha256": "984d33a16b1b0ded9eb5a048d8526724cc2e44a6ebea291c3a166dcf88af7983",
+     "pinMatch": true
+    },
+    {
+     "entry": "03_BN1-129-Eb_solo_mic.wav",
+     "sha256": "51ec6f1d43b4866a02ca5ff43bb5cfcb7f2b8069fe12b078385e091a8f8d78f4",
+     "pinMatch": true
+    },
+    {
+     "entry": "03_BN1-129-Eb_solo.jams",
+     "sha256": "44dd4061b27bb3320d1e42180f5602e71932be8c388945f8b06a46d2df6d7aef",
+     "pinMatch": true
+    },
+    {
+     "entry": "03_SS3-98-C_solo_mic.wav",
+     "sha256": "32e3ffb4de68f197c1304471974ff4ac813076f8888022435d958a7235ef578b",
+     "pinMatch": true
+    },
+    {
+     "entry": "03_SS3-98-C_solo.jams",
+     "sha256": "ee9cd82f6bb899df173dfffa3be53d98ae4d7f73dd05dcaba62f8f15e75a0130",
+     "pinMatch": true
+    }
+   ],
+   "pinnedToEvidence": "docs/evidence/production-line/guitar-single-note-gate-2026-09-26.json"
+  }
+ },
+ "openslr28": {
+  "name": "OpenSLR 28 (RIRs and Noises), AIR telefon RIR",
+  "url": "https://www.openslr.org/28/",
+  "license": "Apache-2.0",
+  "licenseSnapshot": "openslr.org/28 sayfası, 2026-12-02",
+  "attribution": "Ko, Peddinti, Povey, Seltzer, Khudanpur: A study on data augmentation of reverberant speech for robust speech recognition, ICASSP 2017 (Apache-2.0)",
+  "files": [
+   {
+    "entry": "air_type1_air_phone_office_hhp.wav",
+    "bytes": 192044,
+    "sha256": "cfca9462b378ddd4e141142a5e68c9c4b4b6c9abc30674dc87d134946804f817"
+   },
+   {
+    "entry": "air_type1_air_phone_meeting_hhp.wav",
+    "bytes": 192044,
+    "sha256": "7a01306967cad1b9ec41cf0f4ce94b7bf13a8e6ed680ec5199e51e92df8c4199"
+   },
+   {
+    "entry": "air_type1_air_phone_kitchen_hhp.wav",
+    "bytes": 192044,
+    "sha256": "cd6bf5f98611e935e1bd2ca83cac043d79969fa8bb62be39ba026026ffe6e721"
+   },
+   {
+    "entry": "air_type1_air_phone_lecture_hhp.wav",
+    "bytes": 192044,
+    "sha256": "8ee1c7214e039eed6f96358f9e8ca80541b94c66c80ab9eb5e76011656ca80c5"
+   },
+   {
+    "entry": "air_type1_air_phone_corridor_hhp.wav",
+    "bytes": 192044,
+    "sha256": "f56286884d0ba68e2a80e6f1d323085eece6dece51da7c02634a775f938dc248"
+   },
+   {
+    "entry": "air_type1_air_phone_bathroom_hhp.wav",
+    "bytes": 192044,
+    "sha256": "d510c2861e288dd7839b19648ef0ce44b3b34be358d67589464bede743abe716"
+   },
+   {
+    "entry": "README",
+    "bytes": 1656,
+    "sha256": "41cf9008be0eb5f096030565f8de6e0acabc6ab9bfd455dac4662222820acfbb"
+   }
+  ]
+ },
+ "sentetik": {
+  "name": "sentetik tel (SyntheticString) + PhoneChannel + OpenSLR 28 RIR",
+  "license": "sentetik sinyal CC0; RIR Apache-2.0",
+  "sampleRateHz": 44100,
+  "seeds": "base = 1000·cihaz + 100·ortam + 10·alış",
+  "files": [
+   {
+    "file": "SYN-PC-A-GTR-O1-T0.wav",
+    "bytes": 6791444,
+    "sha256": "913ae726291c9b3c7e8466e17a0e7d8daa19fbadf244ebbc09cf2ceba3ea71e1",
+    "rir": "office"
+   },
+   {
+    "file": "SYN-PC-A-GTR-O1-T1.wav",
+    "bytes": 6791444,
+    "sha256": "3129889895fc19e8d4d3e0658d6d25bf55022b5cb268f9251d757c3f9f6dd527",
+    "rir": "meeting"
+   },
+   {
+    "file": "SYN-PC-A-GTR-O1-T2.wav",
+    "bytes": 6791444,
+    "sha256": "d8042d04ebe4769222185a5c7202cb85532a1fe57c3a3c37f300f16d68e0c2c3",
+    "rir": "office"
+   },
+   {
+    "file": "SYN-PC-A-GTR-O2-T0.wav",
+    "bytes": 6791444,
+    "sha256": "4eed92d5869461c8cf79fec71b4c31d8f40a12cac11b7851f5acc61347148c46",
+    "rir": "kitchen"
+   },
+   {
+    "file": "SYN-PC-A-GTR-O2-T1.wav",
+    "bytes": 6791444,
+    "sha256": "ce3200ab4f880845d1f64fe8865ef6d13a76fb5a93710ef050a2e8b3a45764d7",
+    "rir": "lecture"
+   },
+   {
+    "file": "SYN-PC-A-GTR-O2-T2.wav",
+    "bytes": 6791444,
+    "sha256": "971e4cd648537b520e0e0463fe2bc3bc71433805d9f7afe26445981f1c623e16",
+    "rir": "kitchen"
+   },
+   {
+    "file": "SYN-PC-A-GTR-O3-T0.wav",
+    "bytes": 6791444,
+    "sha256": "4619bbdedefa0cbe43bb74ab891c4a021ecf676afa3c6500ea3795ce497488c3",
+    "rir": "corridor"
+   },
+   {
+    "file": "SYN-PC-A-GTR-O3-T1.wav",
+    "bytes": 6791444,
+    "sha256": "b8639c1d25cf48d72f12a71923ee1c7decaaf8be650adcbddc163c7c78adacf3",
+    "rir": "bathroom"
+   },
+   {
+    "file": "SYN-PC-A-GTR-O3-T2.wav",
+    "bytes": 6791444,
+    "sha256": "94be470ae3aaae7d480dd48d7e602b5f10fa7a924db6ae55ff09611f99ff36bc",
+    "rir": "corridor"
+   },
+   {
+    "file": "SYN-PC-B-GTR-O1-T0.wav",
+    "bytes": 6791444,
+    "sha256": "b1563ba039dc1acd16b74ec2238dc95f229e1056c026e776434a260203ed86f1",
+    "rir": "office"
+   },
+   {
+    "file": "SYN-PC-B-GTR-O1-T1.wav",
+    "bytes": 6791444,
+    "sha256": "1649d4d4bc4d474545bdab1b0340ef68d6f47afa5f2f9c9e23063bb19e67d718",
+    "rir": "meeting"
+   },
+   {
+    "file": "SYN-PC-B-GTR-O1-T2.wav",
+    "bytes": 6791444,
+    "sha256": "3f7d2aa386a6bf04793b6b19c13b8bdc105a673f319e52dcc81afe9de54896a5",
+    "rir": "office"
+   },
+   {
+    "file": "SYN-PC-B-GTR-O2-T0.wav",
+    "bytes": 6791444,
+    "sha256": "123997d90607df9ca5ff5559a0f2b0e5dd6d8bc8dfee22e381c83147aa5ada89",
+    "rir": "kitchen"
+   },
+   {
+    "file": "SYN-PC-B-GTR-O2-T1.wav",
+    "bytes": 6791444,
+    "sha256": "73de1b6e6751202f4da07e1a2a9db0d4f9d86a93e471e88bc0d51a4f8c705f50",
+    "rir": "lecture"
+   },
+   {
+    "file": "SYN-PC-B-GTR-O2-T2.wav",
+    "bytes": 6791444,
+    "sha256": "a958906066b2ee8125d1c3e55eb6a194db02493c3806d64a28159e09b835122d",
+    "rir": "kitchen"
+   },
+   {
+    "file": "SYN-PC-B-GTR-O3-T0.wav",
+    "bytes": 6791444,
+    "sha256": "6050e10fb353c497b98b4a045a492517c24705e9ed079232ba08e2378a509145",
+    "rir": "corridor"
+   },
+   {
+    "file": "SYN-PC-B-GTR-O3-T1.wav",
+    "bytes": 6791444,
+    "sha256": "bb4b5af96154bac63b8ffe2761b7d45ce31e81c9e2e7bd8742b95cc892c4c7a3",
+    "rir": "bathroom"
+   },
+   {
+    "file": "SYN-PC-B-GTR-O3-T2.wav",
+    "bytes": 6791444,
+    "sha256": "e358419262e4818ffb0197c631399469b5778b7bc7564ce2ba89e95daca77d45",
+    "rir": "corridor"
+   }
+  ]
+ },
+ "referansSesler": {
+  "note": "R tonları ve pembe gürültü; deterministik (iki üretim aynı SHA-256). dart run tool/ost009/reference_tones.dart <dizin, depo dışı>",
+  "sha256": {
+   "R-GTR.wav": "ddfcc0a284849cfb043b558f1bb3859b76ca005e4d3bfb5a075b2221dd0fcec3",
+   "R-UKU.wav": "eb93b73602c199ccb7001a060fb61cade3f2085262b0578cea2064dc2cc901b4",
+   "R-BAS.wav": "9387fbd80efb79a7aae1079fe6056a720553cec731c704e718b0e5ac0b53a90c",
+   "PINK-O3.wav": "a50d6d1221a876833d64cf25064d75baee57a9dfb301076cb58e8918169758ae"
+  }
+ }
+}
