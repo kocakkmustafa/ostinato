@@ -237,6 +237,16 @@ TuningResult evaluateTuningEvent(
 
 const List<int> kWrongTargetDeltas = [-12, -1, 1, 12];
 
+/// "İzole" nota: önceki ve sonraki referans onset'e uzaklığı en az bu kadar
+/// (ms) ya da komşu yok. H1'deki B bölümü (60 bpm → 1000 ms aralık) izoledir;
+/// GuitarSet solo hatları çoğunlukla değildir. Sınır, yargı penceresinden
+/// (onset + 80 ms'den 320 ms) geniş bir kenar payıdır.
+const double kIsolatedGapMs = 600;
+
+bool isIsolatedNote(double? prevGapMs, double? nextGapMs) =>
+    (prevGapMs == null || prevGapMs >= kIsolatedGapMs) &&
+    (nextGapMs == null || nextGapMs >= kIsolatedGapMs);
+
 final class NoteResult {
   const NoteResult({
     required this.recordingId,
@@ -247,10 +257,17 @@ final class NoteResult {
     required this.observedMidi,
     required this.observationHit,
     required this.observationReason,
+    this.prevGapMs,
+    this.nextGapMs,
   });
 
   final String recordingId, eventId;
   final int targetMidi;
+
+  /// Önceki/sonraki referans onset'e uzaklık (ms); null = komşu yok.
+  final double? prevGapMs, nextGapMs;
+
+  bool get isolated => isIsolatedNote(prevGapMs, nextGapMs);
 
   /// Doğru hedefle `judgeNote` kararı.
   final PracticeMark mark;
@@ -383,6 +400,8 @@ NoteResult evaluateNoteEvent(
     observedMidi: observed,
     observationHit: observed == target,
     observationReason: observed == null ? reason : 'observed',
+    prevGapMs: prev == null ? null : ev.refOnsetMs! - prev.refOnsetMs!,
+    nextGapMs: next == null ? null : next.refOnsetMs! - ev.refOnsetMs!,
   );
 }
 

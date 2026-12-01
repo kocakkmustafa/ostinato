@@ -109,11 +109,16 @@ String renderMarkdown(
         ..writeln('| tel doğru (otomatik kilit) | ${_rate(tun['tel_dogru'])} |')
         ..writeln();
     }
-    final nj = m['nota_pratik'];
-    if (nj is Map<String, Object?>) {
+    for (final (key, suffix) in const [
+      ('nota_pratik', ''),
+      ('nota_pratik_izole', ' — izole notalar (komşu ≥ 600 ms)'),
+      ('nota_pratik_yakin', ' — yakın notalar (komşu < 600 ms)'),
+    ]) {
+      final nj = m[key];
+      if (nj is! Map<String, Object?>) continue;
       final w = nj['yanlis_kabul_(ayni_ses,_yanlis_hedef)'] as Map;
       b
-        ..writeln('**Nota · pratik yargısı** (olay ${nj['olay']})')
+        ..writeln('**Nota · pratik yargısı$suffix** (olay ${nj['olay']})')
         ..writeln()
         ..writeln('| ölçüt | değer [GA] |')
         ..writeln('|---|---|')
@@ -126,10 +131,15 @@ String renderMarkdown(
         ..writeln('| yanlış kabul (hedef +12 yt) | ${_rate(w['+12'])} |')
         ..writeln();
     }
-    final no = m['nota_gozlem'];
-    if (no is Map<String, Object?>) {
+    for (final (key, suffix) in const [
+      ('nota_gozlem', ''),
+      ('nota_gozlem_izole', ' — izole notalar (komşu ≥ 600 ms)'),
+      ('nota_gozlem_yakin', ' — yakın notalar (komşu < 600 ms)'),
+    ]) {
+      final no = m[key];
+      if (no is! Map<String, Object?>) continue;
       b
-        ..writeln('**Nota · gözlem yolu** (olay ${no['olay']})')
+        ..writeln('**Nota · gözlem yolu$suffix** (olay ${no['olay']})')
         ..writeln()
         ..writeln('| ölçüt | değer [GA] |')
         ..writeln('|---|---|')

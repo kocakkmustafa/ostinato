@@ -277,6 +277,55 @@ void defineOst009Tests(EngineFn engine) {
       expect(md, contains('TEST'));
       expect(md, contains('Wilson'));
     });
+
+    test('izole/yakın nota bölmesi: sınır 600 ms, sayılar elle hesaplı', () {
+      // Sınır: tam 600 ms izole; 599,9 değil; komşu yok = izole.
+      expect(isIsolatedNote(null, null), isTrue);
+      expect(isIsolatedNote(600, 600), isTrue);
+      expect(isIsolatedNote(599.9, 2000), isFalse);
+      expect(isIsolatedNote(2000, 300), isFalse);
+      expect(isIsolatedNote(null, 1000), isTrue);
+
+      final out = EvalOutput()..recordings['r'] = _rec('r', const []);
+      NoteResult n(
+        String id,
+        PracticeMark mark, {
+        double? prev,
+        double? next,
+      }) => NoteResult(
+        recordingId: 'r',
+        eventId: id,
+        targetMidi: 64,
+        mark: mark,
+        wrong: const {},
+        observedMidi: null,
+        observationHit: false,
+        observationReason: 'x',
+        prevGapMs: prev,
+        nextGapMs: next,
+      );
+      out.notes.addAll([
+        n('a', PracticeMark.correct, next: 1000), // izole
+        n('b', PracticeMark.correct, prev: 1000, next: 2000), // izole
+        n('c', PracticeMark.couldNotHear, prev: 2000), // izole
+        n('d', PracticeMark.couldNotHear, next: 300), // yakın
+        n('e', PracticeMark.differentNote, prev: 300, next: 250), // yakın
+      ]);
+      final cell =
+          (aggregate(out, label: 'TEST')['hucreler'] as List).single
+              as Map<String, Object?>;
+      final all = cell['nota_pratik'] as Map<String, Object?>;
+      final iso = cell['nota_pratik_izole'] as Map<String, Object?>;
+      final near = cell['nota_pratik_yakin'] as Map<String, Object?>;
+      expect(all['olay'], 5);
+      expect(iso['olay'], 3);
+      expect(near['olay'], 2);
+      expect((iso['dogru'] as Map)['basari'], 2);
+      expect((iso['duyulamadi'] as Map)['basari'], 1);
+      expect((near['dogru'] as Map)['basari'], 0);
+      expect((near['farkli_nota'] as Map)['basari'], 1);
+      expect((near['duyulamadi'] as Map)['basari'], 1);
+    });
   });
 
   group('manifest ve hata yolları (çıkış ≠ 0)', () {

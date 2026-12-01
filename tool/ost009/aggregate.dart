@@ -215,6 +215,27 @@ Map<String, Object?> aggregate(EvalOutput out, {required String label}) {
       if (tun.isNotEmpty) 'akort': _tuningBlock(tun),
       if (not.isNotEmpty) 'nota_pratik': _noteJudgeBlock(not),
       if (not.isNotEmpty) 'nota_gozlem': _noteObservationBlock(not),
+      // Aynı olaylar, komşu notaya uzaklığa göre bölünmüş (izole: ≥ 600 ms).
+      if (not.any((r) => r.isolated)) ...{
+        'nota_pratik_izole': _noteJudgeBlock([
+          for (final r in not)
+            if (r.isolated) r,
+        ]),
+        'nota_gozlem_izole': _noteObservationBlock([
+          for (final r in not)
+            if (r.isolated) r,
+        ]),
+      },
+      if (not.any((r) => !r.isolated)) ...{
+        'nota_pratik_yakin': _noteJudgeBlock([
+          for (final r in not)
+            if (!r.isolated) r,
+        ]),
+        'nota_gozlem_yakin': _noteObservationBlock([
+          for (final r in not)
+            if (!r.isolated) r,
+        ]),
+      },
       if (ons.isNotEmpty) 'onset': _onsetBlock(ons),
     });
   }
