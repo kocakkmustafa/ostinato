@@ -78,6 +78,8 @@ void main() {
         jsonDecode(File(gatePath).readAsStringSync()) as Map<String, dynamic>,
       );
       final r = runGateReplay(manifest, loadAudio: load, config: config);
+      final hold = r.splitStats({'02', '03'});
+      final dev = r.splitStats({'00', '01'});
       final js = <String, Object?>{
         'schema': 'ost009-k6/1',
         'etiket': label,
@@ -86,6 +88,18 @@ void main() {
         'atlanan_pencere': r.skipped,
         'medyan_cent': r.medianCents,
         'p90_cent': r.p90Cents,
+        'holdout_02_03': {
+          'aday': hold.candidates,
+          'kabul': hold.accepted,
+          'medyan_cent': hold.median,
+          'p90_cent': hold.p90,
+        },
+        'gelistirme_00_01': {
+          'aday': dev.candidates,
+          'kabul': dev.accepted,
+          'medyan_cent': dev.median,
+          'p90_cent': dev.p90,
+        },
         'oyuncu': {
           for (final p in r.players.values)
             p.player: {
@@ -108,9 +122,12 @@ void main() {
         '$outDir/k6.json',
       ).writeAsStringSync(const JsonEncoder.withIndent('  ').convert(js));
       stdout.writeln(
-        'K6 tekrarı: kabul ${r.accepted}/${r.candidates} · medyan '
-        '${r.medianCents.toStringAsFixed(3)} c · p90 ${r.p90Cents.toStringAsFixed(3)} c '
-        '(eski kanıt: 47/49 · 1,869 c · 4,637 c)',
+        'K6 tekrarı holdout(02,03): kabul ${hold.accepted}/${hold.candidates} · '
+        'medyan ${hold.median.toStringAsFixed(3)} c · p90 ${hold.p90.toStringAsFixed(3)} c '
+        '(eski kanıt: 47/49 · 1,869 c · 4,637 c) · '
+        'geliştirme(00,01): ${dev.accepted}/${dev.candidates} · '
+        'medyan ${dev.median.toStringAsFixed(3)} c · p90 ${dev.p90.toStringAsFixed(3)} c '
+        '(eski kanıt: 22/38 · 3,30 c · 7,88 c)',
       );
       return;
     }

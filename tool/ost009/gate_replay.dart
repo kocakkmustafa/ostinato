@@ -50,6 +50,7 @@ final class GateReplayPlayer {
   final String player;
   int candidates = 0, match = 0, differentNote = 0, noVerdict = 0;
   final Map<String, int> reasons = {};
+  final List<double> errors = [];
   int get accepted => match + differentNote;
 }
 
@@ -63,6 +64,20 @@ final class GateReplayResult {
   double get medianCents => errors.isEmpty ? double.nan : legacyMedian(errors);
   double get p90Cents =>
       errors.isEmpty ? double.nan : legacyPercentile(errors, 0.9);
+
+  /// Seçilen çalgıcıların (ör. holdout 02, 03) adayı, kabulü, medyanı, p90'ı.
+  ({int candidates, int accepted, double median, double p90}) splitStats(
+    Set<String> ids,
+  ) {
+    final ps = players.values.where((p) => ids.contains(p.player)).toList();
+    final errs = [for (final p in ps) ...p.errors];
+    return (
+      candidates: ps.fold(0, (a, p) => a + p.candidates),
+      accepted: ps.fold(0, (a, p) => a + p.accepted),
+      median: errs.isEmpty ? double.nan : legacyMedian(errs),
+      p90: errs.isEmpty ? double.nan : legacyPercentile(errs, 0.9),
+    );
+  }
 }
 
 /// [windowSamples]: eski kapıda 8192; [afterOnsetS]: 0,11.
@@ -122,9 +137,9 @@ GateReplayResult runGateReplay(
       if (r.verdict != GuitarSingleNoteVerdict.noVerdict &&
           r.observedHz != null) {
         final refHz = 440 * math.pow(2, (ev.annotatedMidi! - 69) / 12);
-        out.errors.add(
-          (1200 * math.log(r.observedHz! / refHz) / math.ln2).abs(),
-        );
+        final err = (1200 * math.log(r.observedHz! / refHz) / math.ln2).abs();
+        out.errors.add(err);
+        pl.errors.add(err);
       }
     }
   }
