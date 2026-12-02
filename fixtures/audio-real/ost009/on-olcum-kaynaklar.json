@@ -817,7 +817,7 @@
   ]
  },
  "referansSesler": {
-  "note": "R tonları ve pembe gürültü; deterministik (iki üretim aynı SHA-256). dart run tool/ost009/reference_tones.dart <dizin, depo dışı>",
+  "note": "R tonları ve pembe gürültü; deterministik (iki üretim aynı SHA-256). dart run tool/ost009/reference_tones.dart <dizin, depo dışı>. H1 paketine YALNIZ R-GTR.wav ve PINK-O3.wav girer; R-UKU.wav ve R-BAS.wav H1 DIŞIDIR (UKU/BAS 2.0 kapsamı dışı, Yönetim kararı 2026-12-02): yalnız üretimin tekrarlanabilirlik kaydıdır, kaydedilmez ve teslim edilmez.",
   "sha256": {
    "R-GTR.wav": "ddfcc0a284849cfb043b558f1bb3859b76ca005e4d3bfb5a075b2221dd0fcec3",
    "R-UKU.wav": "eb93b73602c199ccb7001a060fb61cade3f2085262b0578cea2064dc2cc901b4",

@@ -77,7 +77,14 @@ def main():
         i0 = int(on * sr / 1000)
         pre = x[max(0, i0 - int(0.080 * sr)) : max(0, i0 - int(0.020 * sr))]
         post = x[i0 : i0 + int(0.060 * sr)]
-        strength = rms_db(post) - rms_db(pre) if len(pre) else float("nan")
+        # Önceki pencere en az 20 ms değilse vekil TANIMSIZ (NaN): dosya başındaki
+        # notalar için "önceki ses yok" ayrı bir grup olarak raporlanır.
+        strength = (
+            rms_db(post) - rms_db(pre) if len(pre) >= int(0.020 * sr) else float("nan")
+        )
+        # A priori grup (verilere bakmadan tanımlı): dosyanın ilk notası. Düzenek
+        # nota seçiminde her kaydın ilk notasını daima alır (run.dart _pick).
+        first = on == min(e["refOnsetMs"] for e in notes)
         gaps = [g for g in (n["onceki_ms"], n["sonraki_ms"]) if g is not None]
         rows.append(
             dict(
@@ -92,6 +99,7 @@ def main():
                 strength=strength,
                 gozlem=n["gozlem_midi"] is not None,
                 on=on,
+                first=first,
                 len_ms=len(x) * 1000.0 / sr,
             )
         )
@@ -115,7 +123,27 @@ def main():
     allr = rows
     md = ["# GuitarSet ÖN · \"duyulamadı\" ayrıştırması (ÖN · görülmüş veri · cihaz değil)", ""]
     md.append(f"Olay: {len(allr)} nota, kayıt {len({r['kayit'] for r in allr})}. Aralık = en yakın komşu nota onset'ine uzaklık (ms).\n")
+    nan_n = sum(1 for r in allr if math.isnan(r["strength"]))
+    first_n = sum(1 for r in allr if r["first"])
+    iso_all = [r for r in allr if r["min_gap"] >= 600]
+    md.append(
+        f"Toplamlar: tümü {len(allr)}; izole (≥ 600 ms) {len(iso_all)}; dosyanın ilk notası {first_n} "
+        f"(izole ∩ ilk nota {sum(1 for r in iso_all if r['first'])}); atak şiddeti vekili tanımsız (önceki ses < 20 ms) {nan_n}. "
+        "Tablolardaki gruplar ayrık bir bölümlemedir (satır n'leri toplamı tablonun kapsadığı olay sayısına eşit); "
+        "'İzole ∩ tek ses' tek gruplu bir kesişimdir. "
+        "Gruplar ÖN'de gözlenen veride bulundu ve nedensellik göstermez; yalnız 'dosyanın ilk notası' ve 'komşu aralığı' "
+        "bölümleri veriye bakmadan (a priori) tanımlandı, atak şiddeti dilimleri ile 3 sn dosya kenarı eşiği veriye bakıldıktan sonra seçildi.\n"
+    )
     md.append(table("Genel", [("tümü", allr)]))
+    md.append(
+        table(
+            "Dosyadaki konuma göre (a priori)",
+            [
+                ("dosyanın ilk notası", [r for r in allr if r["first"]]),
+                ("diğer notalar", [r for r in allr if not r["first"]]),
+            ],
+        )
+    )
     md.append(
         table(
             "Komşu aralığına göre",
@@ -141,12 +169,15 @@ def main():
     st = np.array([r["strength"] for r in allr if not math.isnan(r["strength"])])
     qs = np.quantile(st, [0.25, 0.5, 0.75])
     md.append(
-        f"Atak şiddeti vekili (ürün dışı, bağımsız): onset sonrası 60 ms RMS − önceki [−80, −20] ms RMS, dB. Çeyrekler: {qs[0]:.1f} / {qs[1]:.1f} / {qs[2]:.1f} dB.\n"
+        f"Atak şiddeti vekili (ürün dışı, bağımsız): onset sonrası 60 ms RMS − önceki [−80, −20] ms RMS, dB; "
+        f"önceki pencere en az 20 ms değilse tanımsız. Çeyrekler (tanımlı {len(st)} olay): {qs[0]:.1f} / {qs[1]:.1f} / {qs[2]:.1f} dB. "
+        "Vekil komşu yoğunluğuyla karışıktır (önceki pencerede başka nota sönümü vekili düşürür).\n"
     )
     md.append(
         table(
-            "Atak şiddeti vekiline göre (dört dilim)",
+            "Atak şiddeti vekiline göre (dört dilim + tanımsız)",
             [
+                ("vekil tanımsız (önceki ses < 20 ms)", [r for r in allr if math.isnan(r["strength"])]),
                 (f"zayıf (≤ {qs[0]:.1f} dB)", [r for r in allr if r["strength"] <= qs[0]]),
                 (f"orta-zayıf ({qs[0]:.1f}–{qs[1]:.1f})", [r for r in allr if qs[0] < r["strength"] <= qs[1]]),
                 (f"orta-güçlü ({qs[1]:.1f}–{qs[2]:.1f})", [r for r in allr if qs[1] < r["strength"] <= qs[2]]),
@@ -171,13 +202,32 @@ def main():
             [("izole ∩ tek ses", [r for r in allr if r["min_gap"] >= 600 and r["chord"] == 0 and r["ring"] == 0])],
         )
     )
-    iso = [r for r in allr if r["min_gap"] >= 600]
+    iso = iso_all
     md.append(
         table(
-            "İzole olaylar (≥ 600 ms): atak şiddeti ve dosya konumu",
+            "İzole olaylar (≥ 600 ms): dosyanın ilk notası (a priori) ve geri kalanı",
             [
-                (f"izole ∩ zayıf atak (≤ {qs[0]:.1f} dB)", [r for r in iso if r["strength"] <= qs[0]]),
-                (f"izole ∩ atak > {qs[0]:.1f} dB", [r for r in iso if r["strength"] > qs[0]]),
+                ("izole ∩ dosyanın ilk notası", [r for r in iso if r["first"]]),
+                ("izole ∩ ilk nota değil", [r for r in iso if not r["first"]]),
+                (
+                    "izole ∩ ilk nota değil ∩ vekil ≤ ilk çeyrek",
+                    [r for r in iso if not r["first"] and r["strength"] <= qs[0]],
+                ),
+                (
+                    "izole ∩ ilk nota değil ∩ vekil > ilk çeyrek",
+                    [r for r in iso if not r["first"] and r["strength"] > qs[0]],
+                ),
+                (
+                    "izole ∩ ilk nota değil ∩ vekil tanımsız",
+                    [r for r in iso if not r["first"] and math.isnan(r["strength"])],
+                ),
+            ],
+        )
+    )
+    md.append(
+        table(
+            "İzole olaylar: dosya kenarı (post hoc: 3 sn eşiği veriye bakıldıktan sonra seçildi)",
+            [
                 ("izole ∩ dosyanın ilk 3 sn'si ya da son 3 sn'si", [r for r in iso if r["on"] < 3000 or r["on"] > r["len_ms"] - 3000]),
                 ("izole ∩ dosya ortası", [r for r in iso if 3000 <= r["on"] <= r["len_ms"] - 3000]),
             ],
