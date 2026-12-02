@@ -8,6 +8,7 @@
 // Controller + transport level (no screen): real AudioInputController over a
 // fake capture channel, a stub analyzer that calls every heard note "correct",
 // silent grid (no metronome anchor), manual clock.
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -33,6 +34,7 @@ final class _Run {
     OwnRecorder? recorder,
     bool wait = false,
     ({int first, int last})? loop,
+    NoteAnalyzer? analyzer,
   }) {
     channel = FakeAudioCaptureChannel();
     audio = AudioInputController(
@@ -44,7 +46,7 @@ final class _Run {
       score: PracticeScore.parse(_twoBars),
       tempo: PracticeTempo(openBpm: 60, targetBpm: 60),
       audio: audio,
-      analyzer: (r) async => const NoteJudgement(PracticeMark.correct),
+      analyzer: analyzer ?? (r) async => const NoteJudgement(PracticeMark.correct),
       localClockUs: () => localUs,
       ownRecorder: recorder,
     )..metronomeSound = false;
@@ -239,7 +241,10 @@ void main() {
 
       // Real listening is about 9 s before and 8–9 s after the return.
       expect(c.activeDuration, lessThan(const Duration(minutes: 1)));
-      expect(c.activeDuration, greaterThan(const Duration(seconds: 8)));
+      // About 9 s listened before the pause plus about 9 s after the return:
+      // the time before the pause must be in the sum (the after part alone
+      // is under 15 s).
+      expect(c.activeDuration, greaterThan(const Duration(seconds: 15)));
       expect(c.summary!.unheard, 0);
       await run.close();
     });
@@ -346,6 +351,64 @@ void main() {
       expectEachNoteOnce(c);
       expect(c.outcomes.where((o) => o.pass == 0), hasLength(4));
       await c.stop();
+      await run.close();
+    });
+
+    test('a second pause in a multi-bar loop replays the bar it was in', () async {
+      // Bars 0-1 loop. First pause in pass 0 / bar 1, second pause after the
+      // wrap in pass 1 / bar 0: no note of pass 1 may be lost.
+      final run = _Run(loop: (first: 0, last: 1));
+      final c = run.c;
+      await c.start();
+      await run.until(() => c.outcomes.any((o) => o.eventIndex == 5));
+      await c.pauseForBackground();
+      run.away(const Duration(minutes: 1));
+      await c.resumeAfterBackground();
+
+      await run.until(() => c.outcomes.any((o) => o.pass == 1));
+      await c.pauseForBackground();
+      run.away(const Duration(minutes: 1));
+      await c.resumeAfterBackground();
+      await run.until(() => c.outcomes.any((o) => o.pass == 2));
+
+      expectEachNoteOnce(c);
+      final second =
+          c.outcomes.where((o) => o.pass == 1).map((o) => o.eventIndex).toList()
+            ..sort();
+      expect(second, [0, 1, 2, 3, 4, 5, 6, 7]);
+      await c.stop();
+      await run.close();
+    });
+
+    test('a note still being analysed at the pause is replayed; its late '
+        'result is dropped', () async {
+      final gate = Completer<NoteJudgement>();
+      var calls = 0;
+      final run = _Run(
+        analyzer: (r) {
+          calls++;
+          return calls == 4
+              ? gate.future
+              : Future.value(const NoteJudgement(PracticeMark.correct));
+        },
+      );
+      final c = run.c;
+      await c.start();
+      // The fourth note (the last of bar 0) is stuck in analysis.
+      await run.until(() => calls == 4);
+      expect(c.outcomes.map((o) => o.eventIndex), [0, 1, 2]);
+
+      await c.pauseForBackground();
+      gate.complete(const NoteJudgement(PracticeMark.correct));
+      await pumpEventQueue();
+      expect(c.outcomes, hasLength(3), reason: 'late result is not recorded');
+
+      run.away(const Duration(minutes: 1));
+      await c.resumeAfterBackground();
+      expect(c.outcomes, isEmpty, reason: 'bar 0 comes back in full');
+      await run.until(() => c.phase == PracticePhase.finished);
+      expectEachNoteOnce(c);
+      expect(c.outcomes, hasLength(8));
       await run.close();
     });
 
