@@ -359,8 +359,9 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       _message = MotionAccountString.openingStore;
     });
     try {
-      // A purchase in another app may have landed since the page loaded.
-      final status = await widget.account.membershipStatus();
+      // A purchase in another app may have landed since the page loaded: ask
+      // the server, not a remembered answer, before money is asked for.
+      final status = await widget.account.refreshMembershipStatus();
       if (!mounted || !_sameUser) return;
       if (status.active) {
         setState(() {
@@ -423,6 +424,9 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     }
     try {
       final result = await _coordinator.verifyAndComplete(update);
+      // The server verified a purchase or restore: whatever the membership
+      // cache remembered is out of date, so the next read asks the server.
+      if (result != null) widget.account.invalidateMembershipCache();
       if (!mounted || !_sameUser) return;
       setState(() {
         _busy = false;
@@ -435,6 +439,9 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         }
       });
     } catch (_) {
+      // The store may have charged and the server may have recorded it even
+      // though the check failed here: a remembered "no" must not outlive that.
+      widget.account.invalidateMembershipCache();
       if (!mounted || !_sameUser) return;
       setState(() {
         _busy = false;

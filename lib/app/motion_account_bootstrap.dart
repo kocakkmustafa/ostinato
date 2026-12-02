@@ -3,11 +3,13 @@ import 'design/ostinato_theme.dart' show ostinatoAppBuilder;
 import 'app_theme_preferences.dart';
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthState;
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show AuthException, AuthState, FunctionException;
 
 import 'account_connection.dart';
 import 'account_data_directory.dart';
@@ -15,6 +17,7 @@ import 'account_ownership_epoch.dart';
 import 'age_gate_store.dart';
 import 'app_locale.dart';
 import 'app_locale_preferences.dart';
+import 'membership_record_store.dart';
 import 'membership_resume.dart';
 import 'ostinato_membership_page.dart';
 import 'ostinato_paid_access.dart';
@@ -30,27 +33,63 @@ const _publishableKey = String.fromEnvironment(
 );
 const _redirect = 'com.yulalab.ostinato://auth/callback';
 
+/// Starts Core's runtime. Only tests replace it; production uses
+/// [MotionAccountRuntime.initialize] with the build configuration.
+typedef MotionRuntimeStarter =
+    Future<MotionAccountRuntime> Function({
+      required Future<void> Function(String userId) onDeletedAccount,
+      required Future<Iterable<String>> Function() localAccountIds,
+      required MotionMembershipCache membershipCache,
+    });
+
 /// The only production account wiring. The common identity comes from Core;
 /// Ostinato removes only its own local history after account deletion.
-Future<(MotionAccountRuntime, AccountConnection)>
-initializeMotionAccount() async {
-  final supportRoot = await getApplicationSupportDirectory();
+Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
+  @visibleForTesting Directory? supportDirectory,
+  @visibleForTesting MotionRuntimeStarter? startRuntime,
+}) async {
+  final supportRoot =
+      supportDirectory ?? await getApplicationSupportDirectory();
   // Permanent receipts can arrive during Core initialization. The same root
   // authority already remembers old pending resource closures before that await.
   final coordinator = AccountDeletionCoordinator.forRoot(supportRoot);
   final ageGate = AgeGateStore(directory: supportRoot);
   final consentTokens = ConsentTokenStore(directory: supportRoot);
   final ageBlocked = await ageGate.read();
-  Future<void> clearLocalAccountData(String userId) =>
-      deleteAccountData(supportRoot, userId);
-
-  final runtime = await MotionAccountRuntime.initialize(
-    url: _url,
-    publishableKey: _publishableKey,
-    app: MotionApp.ostinato,
-    emailRedirectTo: _redirect,
-    onDeletedAccount: coordinator.eraseConfirmed,
+  // DEN-KT-03 (OST-083): Ostinato opts into Core's membership cache. The last
+  // server-verified answer lives in a file on the device (answer only, no
+  // token or receipt) so paid content can open at once and offline for seven
+  // days. Core forgets it on sign-out and on a change of account; both account
+  // deletion paths below forget it before they erase local data.
+  final membershipCache = MotionMembershipCache(
+    store: OstinatoMembershipRecordStore(directory: supportRoot),
+  );
+  Future<void> clearLocalAccountData(String userId) => forgetMembershipThen(
+    membershipCache,
+    () => deleteAccountData(supportRoot, userId),
+  );
+  final start =
+      startRuntime ??
+      ({
+        required Future<void> Function(String userId) onDeletedAccount,
+        required Future<Iterable<String>> Function() localAccountIds,
+        required MotionMembershipCache membershipCache,
+      }) => MotionAccountRuntime.initialize(
+        url: _url,
+        publishableKey: _publishableKey,
+        app: MotionApp.ostinato,
+        emailRedirectTo: _redirect,
+        onDeletedAccount: onDeletedAccount,
+        localAccountIds: localAccountIds,
+        membershipCache: membershipCache,
+      );
+  final runtime = await start(
+    onDeletedAccount: (userId) => forgetMembershipThen(
+      membershipCache,
+      () => coordinator.eraseConfirmed(userId),
+    ),
     localAccountIds: () async => localAccountIds(supportRoot),
+    membershipCache: membershipCache,
   );
   return (
     runtime,
@@ -177,23 +216,35 @@ AccountConnection bindMotionAccountRuntime(
     membershipResume: resume,
     // Signed out, the app's membership page comes first (plans and prices,
     // then sign-in on purchase); signed in, Core's gate runs unchanged.
-    requirePaidAccess: (context) => requireOstinatoPaidAccess(
-      context,
-      account: runtime.account,
-      membershipPageBuilder: membershipPage,
-      salesAvailable: ostinatoPaidFeaturesAvailable,
-      coreGate: () => requireMotionPaidAccess(
-        context,
-        account: runtime.account,
-        accountPageBuilder: accountPage,
-        membershipPageBuilder: membershipPage,
-        salesAvailable: ostinatoPaidFeaturesAvailable,
-        teenPurchasePolicy: ostinatoTeenPurchasePolicy,
-      ),
-    ),
-    hasPaidAccess: () => ostinatoHasPaidAccess(
+    // A signed-in account whose last server-verified answer is "active" (and
+    // not older than Core's offline grace) opens at once while the server is
+    // asked in the background; a "no" then locks the NEXT start. Everything
+    // else takes the existing path unchanged. Camera practice is not touched.
+    requirePaidAccess: (context) => paidAccessFromRemembered(
       runtime.account,
       salesAvailable: ostinatoPaidFeaturesAvailable,
+      otherwise: () => requireOstinatoPaidAccess(
+        context,
+        account: runtime.account,
+        membershipPageBuilder: membershipPage,
+        salesAvailable: ostinatoPaidFeaturesAvailable,
+        coreGate: () => requireMotionPaidAccess(
+          context,
+          account: runtime.account,
+          accountPageBuilder: accountPage,
+          membershipPageBuilder: membershipPage,
+          salesAvailable: ostinatoPaidFeaturesAvailable,
+          teenPurchasePolicy: ostinatoTeenPurchasePolicy,
+        ),
+      ),
+    ),
+    hasPaidAccess: () => paidAccessFromRemembered(
+      runtime.account,
+      salesAvailable: ostinatoPaidFeaturesAvailable,
+      otherwise: () => ostinatoHasPaidAccess(
+        runtime.account,
+        salesAvailable: ostinatoPaidFeaturesAvailable,
+      ),
     ),
     requireCameraAccess: (context) => requireMotionCameraAccess(
       context,
@@ -205,6 +256,90 @@ AccountConnection bindMotionAccountRuntime(
     ),
   );
 }
+
+/// Forgets the remembered membership answer around [erase] (local data
+/// removal after a verified account deletion). The forget is started first -
+/// the answer is gone from memory and the file delete is queued before [erase]
+/// runs - but [erase] never waits for the file: Core's erase publishes its
+/// denial and tombstone synchronously on purpose. A failing [erase] still
+/// reaches the caller, after the forget has finished. Core's cache swallows
+/// file errors, so a file that cannot be deleted stays behind bound to the
+/// deleted account's id and never answers for anyone else.
+Future<T> forgetMembershipThen<T>(
+  MotionMembershipCache cache,
+  Future<T> Function() erase,
+) async {
+  final forgotten = cache.clear();
+  try {
+    return await erase();
+  } finally {
+    await forgotten;
+  }
+}
+
+/// Opens paid content from the last server-verified answer (DEN-KT-03): for a
+/// signed-in account whose remembered answer is "active" and within Core's
+/// offline grace (seven days) this returns true at once and asks the server in
+/// the background. A "no" from the server is remembered and shows at the NEXT
+/// start (nothing is re-checked mid-lesson); a server that cannot be reached
+/// changes nothing until the seven days end.
+///
+/// Anything else - sales closed, signed out, nothing remembered, a remembered
+/// "no", an answer of another account, an older one, any error - is [otherwise],
+/// the path the app already had.
+Future<bool> paidAccessFromRemembered(
+  MotionAccountClient account, {
+  required bool salesAvailable,
+  required Future<bool> Function() otherwise,
+}) async {
+  if (!salesAvailable) return otherwise();
+  final userId = account.currentUser?.id;
+  if (userId == null) return otherwise();
+  MotionMembershipStatus? remembered;
+  try {
+    remembered = await account.cachedMembershipStatus();
+  } on Object {
+    remembered = null;
+  }
+  if (remembered == null ||
+      !remembered.active ||
+      account.currentUser?.id != userId) {
+    return otherwise();
+  }
+  unawaited(_verifyInBackground(account, userId));
+  return true;
+}
+
+Future<void> _verifyInBackground(
+  MotionAccountClient account,
+  String userId,
+) async {
+  try {
+    // Fresh answers are reused; a stale one asks the server and renews it.
+    await account.membershipStatus();
+  } on Object catch (error) {
+    if (_isDefiniteRefusal(error) && account.currentUser?.id == userId) {
+      // The server answered "no / not you" - that is not "unreachable". The
+      // remembered "active" must not keep opening lessons: forget it, so the
+      // NEXT start takes the path the app had before the cache.
+      try {
+        await account.clearMembershipCache();
+      } on Object {
+        // Best effort; the next start asks the server again anyway.
+      }
+    }
+    // Anything else (offline, server down, timeout): the remembered answer
+    // stands until its seven days end.
+  }
+}
+
+/// The failures Core itself never answers from the offline grace: a definite
+/// 401/403, a sign-in that no longer holds, and a response that did not verify.
+bool _isDefiniteRefusal(Object error) =>
+    error is AuthException ||
+    error is StateError ||
+    (error is FunctionException &&
+        (error.status == 401 || error.status == 403));
 
 /// Missing or invalid build configuration must never open a guest shell as a
 /// substitute for the required shared account.

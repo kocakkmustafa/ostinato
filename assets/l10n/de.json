@@ -95,6 +95,7 @@
     "13643a17d4dedb03": "Phrasierung und Dynamik",
     "1377b9b9ed546dda": "Spiele C und Dm in getrennten Phrasen von je vier Takten und verbinde sie erst, wenn beide angenehm spielbar sind.",
     "13c4c875a5a05154": "Spiele p–i–m / a–m–i als sechs Achtel in 6/8 mit zwei Dreiergruppen, nicht sechs Viertelschlägen. Probiere zwei kurze, angenehme Durchgänge und dann einmal die Übertragungsaufgabe. Lege Pausen ein und wiederhole die Übung in späteren Einheiten, statt heute alles zu erzwingen.",
+    "13e11b8f163afac1": "Die Lektionsinhalte warten auf die Prüfung durch Fachleute.",
     "13fbd51895bfaa8a": "Spiele A3=3/2, C4=2/1, D4=2/3, E4=1/0, G4=1/3, A4=1/5 langsam.",
     "1442b994035069b4": "Schreibe vier Saite/Bund-Paare auf und spiele sie in einem Takt bei einem gewählten langsamen Tempo. Wiederhole denselben Takt und ändere bei einem späteren Versuch nur das letzte Paar. Benenne einen gehörten Unterschied oder schreibe „unsicher“. Vergleiche zwei unterschiedliche Tempi nicht als dieselbe Aufgabe.",
     "144739e3d8a84d5c": "Spiele zunächst einen über zwei mitgezählte Schläge gebundenen Ton, bevor du über einen Taktstrich bindest; stelle die Pause durch lautloses Mitklopfen dar.",
@@ -382,6 +383,7 @@
     "4cef86237b1d1409": "Ich kann C-Dur/A-Moll bilden und erklären, warum Umkehrungen von C dieselben Tonklassen behalten.",
     "4d7c2fd3a26fa781": "Nimm ein Motiv oder einen Akkord aus deinem Ablauf über acht Takte und gestalte eine Einleitung über zwei Takte mit klarem Einzählen.\nErgänze einen Schluss über zwei Takte mit einem benannten Schlussakkord und Klangende; übe den letzten Übergang getrennt.\nVerändere Lage, Lautstärke oder Klanggefüge eines Abschnitts, während das melodische Material erkennbar bleibt.",
     "4dadd2a5193c7c1a": "Klatsche Einsätze auf 1, dem „und“ von 2 und 4, während du Viertelschläge klopfst.\nSpiele denselben Rhythmus auf Em und lasse den Ton vom „und“ der 2 auf Zählzeit 3 ohne neuen Anschlag weiterklingen.\nSchreibe ein anderes Zwischenzählzeitmuster mit einem gebundenen Ton und einer geplanten Pause und zähle es vor dem Spielen.",
+    "4daf67b889d57321": "{v0} Die Lektionsinhalte warten auf die Prüfung durch Fachleute. Alle Haltungsreferenzen stammen aus Lehrvideos mit Aufnahmen ab der Taille, deshalb wird nichts unterhalb deiner Hüften erfasst.",
     "4dc4ec649a1a9412": "Wähle eine leichtere Version und eine spätere Erweiterung mit einer zusätzlichen Herausforderung und erkläre, was gleich bleibt.",
     "4e3e38443814bf41": "Übe zuerst Takte 1–2 C→Am, dann 3–4 F→G7 und dann 4–5 G7→C. Zähle vor jedem Paar einen stillen Takt. Takt 5 nutzt acht D/U-Anschläge; Takt 6 endet mit einer mitgezählten Pause auf Zählzeit 4. Bereite in dieser Stille F für Takt 7 vor. Verbinde die Paare nur, wenn es angenehm ist.",
     "4e634a92bef173fb": "Ich kann benennen, was ich behalten habe, wo die neue Textkarte über vier Takte mein Ton- oder Rhythmuslesen gefordert hat und welche drei konkreten Ziele folgen; dies ist ein Selbstbericht und keine bewertete Blattspielprüfung.",
@@ -8441,7 +8443,6 @@
     "8c35a3bffb5f6829": "Melde dich zuerst an oder erstelle ein Konto: Deine Mitgliedschaft ist an dein Konto gebunden und gilt so auf jedem Gerät, auf dem du angemeldet bist.",
     "545f6c0a16d5c54c": "Deine Lektionsergebnisse, deine Serie und dein Wochenziel bleiben auf diesem Gerät; diese Version synchronisiert sie nicht mit einem Konto. Dein Konto wird für deine Mitgliedschaft verwendet.",
     "2458f83652e85824": "Die Genauigkeit hängt vom Mikrofon deines Telefons und vom Raum ab; gemessene Ergebnisse können abweichen.",
-    "4360eb5d0a20a482": "{v0} Alle Haltungsreferenzen stammen aus Lehrvideos mit Aufnahmen ab der Taille, deshalb wird nichts unterhalb deiner Hüften erfasst.",
     "a51b8da5ff450285": "Eine neue Saite dehnt sich: Prüfe sie nach einigen Minuten noch einmal.",
     "649ba097da874350": "Der Stimmkurs wird einen bequemen, gesunden Einstieg, Tonhöhen treffen, Tonleitern und Stimmumfang, Intervalle, Rhythmus und Vom-Blatt-Singen sowie erste Lieder behandeln.",
     "c722e9fcc9046c7d": "Der Klavierkurs wird Sitzhaltung und Handform, Lesen in beiden Schlüsseln, Rhythmus, Tonleitern und Dreiklänge, beidhändiges Spiel, Begleitmuster und erste Stücke behandeln.",
@@ -12083,6 +12084,9 @@
     "97786b8f15dbdbd3": "Standardmäßig aus. Wenn es an ist, wird dein Spiel in einer gemessenen Übungsrunde nur auf diesem Gerät als unverschlüsselte Audiodatei im temporären Speicher der App aufbewahrt, damit du es auf dem Ergebnisbildschirm anhören kannst. Sie wird gelöscht, wenn du die nächste Runde startest, die Lektion verlässt oder die App in den Hintergrund legst; schließt die App unerwartet, wird sie beim nächsten Öffnen der App gelöscht. Sie wird nicht hochgeladen und nicht für Analyse oder Training verwendet.",
     "bf6a6d47142c94c5": "Nur auf diesem Gerät · wird gelöscht, wenn die nächste Runde startet oder du die Lektion oder die App verlässt",
     "a808c712bf953aef": "Höre bei Schmerz, Taubheit oder Kribbeln auf. Der Ton wird auf diesem Gerät verarbeitet und nicht gesendet. „Meine eigene Aufnahme anhören“ ist an: Dieser Durchgang bleibt als temporäre Audiodatei auf diesem Gerät, bis der nächste startet, bis du die Lektion verlässt oder die App in den Hintergrund legst – oder, nach einem unerwarteten Schließen, bis die App das nächste Mal geöffnet wird.",
-    "6d309a32b9cb1aa9": "Beim gemessenen Üben hört das Mikrofon die Töne, die du spielst, und die Rhythmen, die du klatschst. Der Ton wird auf diesem Gerät verarbeitet und nicht gesendet. Was du spielst, wird nicht aufgenommen, solange du das Anhören deiner eigenen Aufnahme nicht einschaltest; dann bleibt sie nur im temporären Speicher dieses Geräts und wird gelöscht, wenn du die Lektion oder die App verlässt – oder beim nächsten Öffnen der App nach einem unerwarteten Schließen. Wir fragen in deiner ersten gemessenen Lektion nach der Erlaubnis. Ohne sie kannst du die Lektionen trotzdem lesen und die Selbstkontrollen nutzen."
+    "6d309a32b9cb1aa9": "Beim gemessenen Üben hört das Mikrofon die Töne, die du spielst, und die Rhythmen, die du klatschst. Der Ton wird auf diesem Gerät verarbeitet und nicht gesendet. Was du spielst, wird nicht aufgenommen, solange du das Anhören deiner eigenen Aufnahme nicht einschaltest; dann bleibt sie nur im temporären Speicher dieses Geräts und wird gelöscht, wenn du die Lektion oder die App verlässt – oder beim nächsten Öffnen der App nach einem unerwarteten Schließen. Wir fragen in deiner ersten gemessenen Lektion nach der Erlaubnis. Ohne sie kannst du die Lektionen trotzdem lesen und die Selbstkontrollen nutzen.",
+    "5b8399654150300d": "Übung pausiert. Die Zeit, die du weg warst, zählt nicht.",
+    "5725c634121545bf": "Ab Beginn dieses Takts weitermachen",
+    "d6afd29f1b1cdfbe": "Von vorn beginnen"
   }
 }

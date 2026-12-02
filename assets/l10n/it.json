@@ -135,6 +135,7 @@
     "13643a17d4dedb03": "Fraseggio e dinamica",
     "1377b9b9ed546dda": "Suona C e Dm in frasi separate di quattro battute, poi collegale solo quando ciascuna è confortevole.",
     "13c4c875a5a05154": "Suona p–i–m / a–m–i come sei crome in 6/8, divise in due gruppi di tre, non in sei battiti di semiminima. Prova due brevi giri confortevoli, poi una volta il compito di trasferimento; riposati e ripeti nelle sessioni successive, senza forzarti a fare tutto oggi.",
+    "13e11b8f163afac1": "I contenuti delle lezioni attendono la revisione di esperti.",
     "13fbd51895bfaa8a": "Suona lentamente A3=3/2, C4=2/1, D4=2/3, E4=1/0, G4=1/3, A4=1/5.",
     "14191e634c7c5f45": "Non sono sicuro",
     "1442b994035069b4": "Scrivi quattro coppie corda/tasto, poi suonale in una battuta a un tempo lento scelto. Ripeti la stessa battuta, cambiando soltanto l'ultima coppia in un tentativo successivo. Indica una differenza che hai sentito oppure scrivi che non sei sicuro. Non confrontare due tempi diversi come se fossero lo stesso compito.",
@@ -561,6 +562,7 @@
     "4d7c2fd3a26fa781": "Prendi un motivo o un accordo dalla tua mappa di otto battute e crea un'introduzione di due battute con un ingresso contato chiaro.\nAggiungi un finale di due battute con un accordo conclusivo e un'interruzione dichiarati; esercita separatamente l'ultimo passaggio.\nCambia registro, dinamica o trama di una sezione conservando materiale melodico riconoscibile.",
     "4daa90081d3f5141": "L'analisi audio non è terminata in tempo. Arresto del microfono in corso; la chiusura non è stata confermata. È un problema di elaborazione, non un risultato della tua esecuzione. Puoi continuare il corso mentre l'osservazione non è disponibile.",
     "4dadd2a5193c7c1a": "Batti gli attacchi sull'1, sul levare del 2 e sul 4 mentre segni la pulsazione delle semiminime.\nSuona lo stesso ritmo su Em, lasciando proseguire il suono del levare del 2 attraverso il battito 3 senza un nuovo attacco.\nScrivi un diverso schema in levare con un suono legato e una pausa pianificata, poi contalo prima di suonare.",
+    "4daf67b889d57321": "{v0} I contenuti delle lezioni attendono la revisione di esperti. Ogni riferimento posturale deriva da riprese didattiche dalla vita in su: per questo non viene rilevato nulla sotto i fianchi.",
     "4dc4ec649a1a9412": "Scegli una versione più facile e un'estensione successiva con una difficoltà aggiuntiva, spiegando cosa resta invariato.",
     "4e3e38443814bf41": "Esercita prima le battute 1–2 C→Am, poi 3–4 F→G7, poi 4–5 G7→C. Conta una battuta silenziosa prima di ogni coppia. La battuta 5 usa otto attacchi D/U; la 6 termina con una pausa contata sul battito 4. Usa quel silenzio per preparare F per la battuta 7. Collega le coppie soltanto quando è confortevole.",
     "4e42a5577df83e2c": "Cosa non valutiamo e perché",
@@ -8441,7 +8443,6 @@
     "8c35a3bffb5f6829": "Prima accedi o crea un account: l’abbonamento è legato al tuo account, così funziona su ogni dispositivo in cui accedi.",
     "545f6c0a16d5c54c": "I risultati delle lezioni, la serie e l’obiettivo settimanale restano su questo dispositivo; questa versione non li sincronizza con un account. Il tuo account serve per l’abbonamento.",
     "2458f83652e85824": "La precisione dipende dal microfono del telefono e dalla stanza; i risultati misurati possono variare.",
-    "4360eb5d0a20a482": "{v0} Ogni riferimento posturale deriva da riprese didattiche dalla vita in su: per questo non viene rilevato nulla sotto i fianchi.",
     "a51b8da5ff450285": "Una corda nuova si allunga: controllala di nuovo dopo qualche minuto.",
     "649ba097da874350": "Il corso di voce tratterà un inizio comodo e sano, l’intonazione delle note, scale ed estensione, intervalli, ritmo e lettura cantata, e le prime canzoni.",
     "c722e9fcc9046c7d": "Il corso di pianoforte tratterà postura e forma della mano, lettura in entrambe le chiavi, ritmo, scale e triadi, suonare a due mani, schemi di accompagnamento e primi brani.",
@@ -12083,6 +12084,9 @@
     "97786b8f15dbdbd3": "Disattivato per impostazione predefinita. Se lo attivi, quello che suoni in un giro di pratica misurato viene conservato solo su questo dispositivo, come file audio non cifrato nell'archiviazione temporanea dell'app, così puoi riascoltarlo nella schermata dei risultati. Viene eliminato quando avvii il giro successivo, esci dalla lezione o metti l'app in background; se l'app si chiude in modo imprevisto, viene eliminato alla successiva apertura dell'app. Non viene caricato né usato per analisi o addestramento.",
     "bf6a6d47142c94c5": "Solo su questo dispositivo · eliminato quando inizia il giro successivo, o quando esci dalla lezione o dall'app",
     "a808c712bf953aef": "Fermati se senti dolore, intorpidimento o formicolio. L'audio viene elaborato su questo dispositivo e non viene inviato. «Ascolta la mia registrazione» è attivo: questo giro resta su questo dispositivo come file audio temporaneo fino al giro successivo, finché non esci dalla lezione o metti l'app in background oppure, dopo una chiusura imprevista, fino alla successiva apertura dell'app.",
-    "6d309a32b9cb1aa9": "Nella pratica misurata il microfono ascolta le note che suoni e i ritmi che batti con le mani. L'audio viene elaborato su questo dispositivo e non viene inviato. Quello che suoni non viene registrato, a meno che tu non attivi l'ascolto della tua registrazione; in quel caso resta solo nell'archiviazione temporanea di questo dispositivo e viene eliminato quando esci dalla lezione o dall'app, o alla successiva apertura dell'app dopo una chiusura imprevista. Chiediamo il permesso alla tua prima lezione misurata. Senza, puoi comunque leggere le lezioni e usare le autoverifiche."
+    "6d309a32b9cb1aa9": "Nella pratica misurata il microfono ascolta le note che suoni e i ritmi che batti con le mani. L'audio viene elaborato su questo dispositivo e non viene inviato. Quello che suoni non viene registrato, a meno che tu non attivi l'ascolto della tua registrazione; in quel caso resta solo nell'archiviazione temporanea di questo dispositivo e viene eliminato quando esci dalla lezione o dall'app, o alla successiva apertura dell'app dopo una chiusura imprevista. Chiediamo il permesso alla tua prima lezione misurata. Senza, puoi comunque leggere le lezioni e usare le autoverifiche.",
+    "5b8399654150300d": "Pratica in pausa. Il tempo trascorso fuori dall'app non viene contato.",
+    "5725c634121545bf": "Continua dall'inizio di questa battuta",
+    "d6afd29f1b1cdfbe": "Ricomincia"
   }
 }
