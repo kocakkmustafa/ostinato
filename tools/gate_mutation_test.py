@@ -59,7 +59,9 @@ def jload(p):
 
 
 def jdump(p, d):
-    Path(p).write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    # OST-143: izlenen JSON'lar "\n" ile biter; sonu atılırsa MUT-A bir mutasyonun/yarım kalan
+    # koşumun ardından `git diff`te "\ No newline at end of file" bırakır (wt-ost-117 vakası).
+    Path(p).write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def run_gates():
@@ -407,6 +409,15 @@ def _digests(files) -> dict:
     return {f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files}
 
 
+def _git_fingerprint(files, cwd=None):
+    """Dokunulan izlenen dosyaların `git diff` parmak izi (OST-143): koşum öncesi ve sonrası
+    AYNI olmalı. Özet (hash) denetiminden BAĞIMSIZ ikinci oracle: `git diff` düzeyinde de temiz
+    kalındığını kanıtlar (commit'siz meşru değişiklik varsa o da öncesi = sonrası kalır)."""
+    r = subprocess.run(["git", "diff", "--binary", "--"] + list(files),
+                       capture_output=True, cwd=cwd)
+    return hashlib.sha256(r.stdout).hexdigest() if r.returncode == 0 else None
+
+
 def _git_dirty(files):
     """Dokunulan dosyalarda commit'lenmemiş değişiklik VAR mı? (son çare için)"""
     r = subprocess.run(["git", "diff", "--quiet", "--"] + list(files),
@@ -481,6 +492,8 @@ def main():
     for f in TOUCHED:
         shutil.copy(f, backup / Path(f).name)
     before = _digests(TOUCHED)
+    git_before = _git_fingerprint(TOUCHED)
+    git_clean_ok = True
     (BACKUP_DIR / "DIGESTS.json").write_text(json.dumps(before), encoding="utf-8")
 
     rows, unguarded = [], []
@@ -528,7 +541,13 @@ def main():
                 print("     ✅ onarıldı ve doğrulandı")
             else:
                 print("     ⛔ ONARIM BAŞARISIZ — repo BOZUK, elle bakın")
-        _log("final_restore", restored=final_restore_ok, via=via)
+        # OST-143: `git diff` düzeyinde de koşum öncesi = sonrası (izlenen dosya kirli kalmadı).
+        git_after = _git_fingerprint(TOUCHED)
+        git_clean_ok = git_before is not None and git_after == git_before
+        if not git_clean_ok:
+            print("⛔ MUT-A sonrası izlenen dosyalarda `git diff` KOŞUM ÖNCESİNDEN FARKLI — "
+                  "bir mutasyon/serileştirme çalışma ağacını kirletti: " + ", ".join(TOUCHED))
+        _log("final_restore", restored=final_restore_ok, via=via, git_clean=git_clean_ok)
         SENTINEL.unlink(missing_ok=True)
         shutil.rmtree(backup, ignore_errors=True)
 
@@ -547,7 +566,7 @@ def main():
               "'kapımız var' cümlesi bu iddialar için kurulamaz.")
     # Kaçan `single`/`control` = gerçek arıza; çapasız `both`/`content` = RAPOR.
     hard = [r for r in rows if not r[3] and r[0] in ("single", "control")]
-    exit_code = 1 if hard else 0
+    exit_code = 1 if (hard or not git_clean_ok) else 0
     _log("run_end", reason="completed", caught=caught, total=len(rows),
          unguarded=unguarded, final_restore_ok=final_restore_ok,
          exit_code=exit_code)
