@@ -48,7 +48,7 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(sorted(t), ['app', 'ostinato_audio', 'ostinato_posture'])
         # Kaynak: Denetim Kod §3, iki ondalık (Yönetim kararı 2026-12-02): audio 1683/1787 = %94,18
         # (Kılavuz '%94,2' yuvarlama), app 22585/24464 = %92,32. Daha altına inmek yeni karar ister.
-        self.assertGreaterEqual(t['app']['floor'], 92.32)
+        self.assertGreaterEqual(t['app']['floor'], 92.31)
         self.assertGreaterEqual(t['ostinato_audio']['floor'], 94.18)
         self.assertGreaterEqual(t['ostinato_posture']['floor'], 74.48)
 
@@ -58,6 +58,15 @@ class CheckCoverageTest(unittest.TestCase):
         lost = "SF:lib/x.dart\nLF:1787\nLH:1682\nend_of_record\n"
         self.assertEqual(cc.check("ostinato_audio", at, t)[0], 0)
         self.assertEqual(cc.check("ostinato_audio", lost, t)[0], 1)
+
+    def test_app_floor_is_the_measured_22585_of_24464_truncated_and_92_30_is_red(self):
+        # Kaynak: Denetim Kod §3, 22585/24464 = %92,3193; taban aşağı kesim 92,31 (yukarı yuvarlama 92,32
+        # ölçümün kendisini kırmızı yapardı).
+        t = cc.load_targets()
+        at = "SF:lib/x.dart\nLF:24464\nLH:22585\nend_of_record\n"
+        low = "SF:lib/x.dart\nLF:24464\nLH:22580\nend_of_record\n"  # %92,29
+        self.assertEqual(cc.check("app", at, t)[0], 0)
+        self.assertEqual(cc.check("app", low, t)[0], 1)
 
     def test_posture_floor_is_the_measured_73_of_98_and_72_is_red(self):
         # Kaynak: Denetim Kod §3, duruş paketi 73/98 = %74,4898 (taban 74,48: aşağı kesim; '%74,5' yukarı
