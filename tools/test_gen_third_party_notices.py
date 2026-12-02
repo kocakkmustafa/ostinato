@@ -140,6 +140,14 @@ class CargoNoticeTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             n.rust_notice_groups(about, n.bundled(CARGO_SBOM, POLICY))
 
+    def test_crlf_texts_are_normalised_so_write_and_check_agree(self):
+        # cargo-about metinlerinde \r\n olabilir; read_text bunu \n'e çevirir → --check hep "bayat" derdi.
+        about = {"licenses": [lic("MIT", "line1\r\nline2\rline3", ("addr2line", "0.27.1"), ("log", "0.4.35")),
+                              lic("Unicode-3.0", "U", ("unicode-ident", "1.0.27"))]}
+        groups = n.rust_notice_groups(about, n.bundled(CARGO_SBOM, POLICY))
+        self.assertTrue(all("\r" not in g["text"] for g in groups))
+        self.assertEqual(groups[0]["text"], "line1\nline2\nline3")
+
     def test_native_groups_do_not_swallow_cargo(self):
         groups = n.native_groups(n.bundled(CARGO_SBOM, POLICY), {"Apache-2.0": "A", "protobuf": "P", "MIT": "M"})
         self.assertEqual(groups, [])

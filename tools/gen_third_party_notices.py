@@ -102,7 +102,8 @@ def rust_notice_groups(about, items):
     cargo = {(i["name"], i["version"]) for i in items if i["eco"] == "cargo"}
     groups, seen = {}, set()
     for lic in about.get("licenses", []):
-        text = lic.get("text") or ""
+        # \r\n → \n: read_text satır sonlarını çevirir; aksi hâlde yazılan dosya --check'te hep "bayat" olurdu.
+        text = (lic.get("text") or "").replace("\r\n", "\n").replace("\r", "\n")
         for u in lic.get("used_by", []):
             key = (u["crate"]["name"], u["crate"]["version"])
             if key not in cargo:
