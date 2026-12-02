@@ -14,12 +14,7 @@ import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
-import 'package:ostinato/app/guitar_journey.dart';
-import 'package:ostinato/app/guitar_journey_progress.dart';
-import 'package:ostinato/app/screens/guitar_journey_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:ostinato/app/screens/piano_beginner_screen.dart';
-import 'package:ostinato/app/screens/piano_hand_support_notice.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -32,11 +27,9 @@ void main() {
   final output = Directory(outputPath)..createSync(recursive: true);
   late ContentRepository repo;
   late CueTextResolver cues;
-  late GuitarJourneyCourse course;
   setUpAll(() async {
     repo = await ContentRepository.load();
     cues = await CueTextResolver.load();
-    course = await GuitarJourneyCourse.load();
     final icons = FontLoader('MaterialIcons')
       ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
     await icons.load();
@@ -50,33 +43,12 @@ void main() {
     addTearDown(view.resetDevicePixelRatio);
   });
   for (final locale in ['en', 'tr']) {
-    for (final screen in [
-      'library',
-      'guitar-path',
-      'guitar-lesson',
-      'piano-limit',
-    ]) {
+    // B9: the pre-v1 written-course screens (guitar path/lesson, piano limit)
+    // are removed; only the live library screen is captured.
+    for (final screen in ['library']) {
       testWidgets('$locale $screen source-current store draft', (tester) async {
         final key = GlobalKey();
-        final store = GuitarJourneyProgressStore(
-          accountUserId: null,
-          directoryProvider: () async =>
-              Directory('${output.path}/isolated-guest-$locale'),
-        );
-        final child = switch (screen) {
-          'library' => LibraryScreen(repo: repo, cueText: cues),
-          'guitar-path' => GuitarJourneyScreen(
-            initialCourse: course,
-            initialProgress: const {},
-            progressStoreFactory: (_) => store,
-          ),
-          'guitar-lesson' => GuitarJourneyLessonScreen(
-            course: course,
-            lesson: course.lessons.first,
-            store: store,
-          ),
-          _ => const PianoBeginnerScreen(),
-        };
+        final child = LibraryScreen(repo: repo, cueText: cues);
         await tester.pumpWidget(
           ContentRepositoryScope(
             repo: repo,
@@ -99,24 +71,6 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        if (screen == 'piano-limit') {
-          await tester.scrollUntilVisible(
-            find.byKey(const Key('piano-05')),
-            250,
-            scrollable: find.byType(Scrollable).first,
-          );
-          await tester.tap(find.byKey(const Key('piano-05')));
-          await tester.pumpAndSettle();
-          expect(find.byType(PianoHandSupportNotice), findsOneWidget);
-        }
-        if (screen == 'guitar-path') {
-          expect(course.lessons, hasLength(60));
-          expect(course.modules, hasLength(10));
-          expect(find.byType(GuitarJourneyScreen), findsOneWidget);
-        }
-        if (screen == 'guitar-lesson') {
-          expect(find.byType(GuitarJourneyLessonScreen), findsOneWidget);
-        }
         expect(tester.takeException(), isNull);
         // The boundary wraps MaterialApp, including pushed Navigator routes.
         final boundary =

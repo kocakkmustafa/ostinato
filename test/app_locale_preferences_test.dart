@@ -9,7 +9,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale_preferences.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/app_message_ids.dart';
-import 'package:ostinato/app/guitar_journey_progress.dart';
 
 void main() {
   test(
@@ -536,23 +535,17 @@ void main() {
         'ostinato-locale-race-',
       );
       addTearDown(() => directory.deleteSync(recursive: true));
-      final store = GuitarJourneyProgressStore(
-        directoryProvider: () async => directory,
-      );
-      await tester.runAsync(() async {
-        await store.record(
-          lessonId: 'guitar.locale-race.fixture',
-          contentVersion: 'locale-race.v1',
-          action: GuitarProgressAction.practiced,
-        );
-        await store.record(
-          lessonId: 'guitar.locale-race.fixture',
-          contentVersion: 'locale-race.v1',
-          action: GuitarProgressAction.selfReportedCompleted,
-        );
-      });
+      // B9: the guitar progress store is gone; a stand-in record file (same
+      // name and shape the store wrote) proves a locale switch leaves stored
+      // progress bytes untouched.
       final progressFile = File(
         '${directory.path}/guitar_journey_progress.v1.json',
+      );
+      progressFile.writeAsStringSync(
+        '{"schemaVersion":1,"records":[{"lessonId":"guitar.locale-race.fixture",'
+        '"contentVersion":"locale-race.v1","practiceCount":1,'
+        '"selfReportedCompletedAt":"2026-01-01T00:00:00.000Z",'
+        '"evidence":"self_report_only"}]}',
       );
       final progressBefore = progressFile.readAsBytesSync();
       final preferences = _Preferences()..reading.complete('en');
@@ -634,9 +627,13 @@ void main() {
       expect(find.text('retained race draft'), findsOneWidget);
       expect(find.text('open-race-fixture'), findsNothing);
       expect(progressFile.readAsBytesSync(), progressBefore);
-      final records = await tester.runAsync(() => store.load());
-      expect(records?.values.single.practiceCount, 1);
-      expect(records?.values.single.selfReportedCompletedAt, isNotNull);
+      final records =
+          (jsonDecode(progressFile.readAsStringSync())
+                  as Map<String, dynamic>)['records']
+              as List<dynamic>;
+      final record = records.single as Map<String, dynamic>;
+      expect(record['practiceCount'], 1);
+      expect(record['selfReportedCompletedAt'], isNotNull);
       expect(preferences.writes.map((write) => write.tag), ['fr', 'ar']);
       expect(bundle.calls, {'en': 1, 'fr': 1, 'ar': 1});
       await tester.pumpWidget(const SizedBox());

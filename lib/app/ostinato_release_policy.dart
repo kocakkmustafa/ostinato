@@ -5,14 +5,6 @@ import 'package:motion_account/motion_account.dart';
 /// the account page, the paid-access gate and the membership page it opens.
 const bool ostinatoPaidFeaturesAvailable = true;
 
-/// v1 store scope (founder, 2026-11-02): the guitar course (v1, 240 lessons)
-/// is open; voice and piano show "Coming soon". The pre-v1 written courses
-/// (60-lesson guitar journey, ukulele 24, bass 24, voice 22, piano 25) and
-/// the written recall page that links to them are not reachable from the
-/// home, library or guitar page. Their code and stored progress stay; this
-/// flag only removes the entry points.
-const bool ostinatoLegacyWrittenCoursesVisible = false;
-
 /// v1 store scope (founder, 2026-11-02; store review screens 38–42): only
 /// these instruments open their course in this release. Any other
 /// instrument page (voice, piano) is a simple "Coming soon" page that says

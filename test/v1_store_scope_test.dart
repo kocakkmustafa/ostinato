@@ -1,8 +1,8 @@
 // v1 store scope (founder, 2026-11-02): the v1 guitar course is open; voice
 // and piano say "Coming soon"; ear training opens after its microphone
-// measurement (founder, 2026-11-03); the pre-v1 written courses (60-lesson guitar
-// journey, ukulele, bass, voice, piano) and the written recall page that
-// links to them are not reachable from home, library or the guitar page.
+// measurement (founder, 2026-11-03). The pre-v1 written courses (60-lesson
+// guitar journey, ukulele, bass, voice, piano) and the written recall page
+// are removed (B9); the screens below prove no entry to them is shown.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -17,58 +17,6 @@ import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 
 void main() {
-  test('the release policy hides the pre-v1 written courses', () {
-    expect(ostinatoLegacyWrittenCoursesVisible, isFalse);
-  });
-
-  test('legacy course screens are opened only behind the release flag', () {
-    // Every file in lib/ that constructs a pre-v1 course screen (or the
-    // recall page that links to them) must be one of these, and each one
-    // guards the link with ostinatoLegacyWrittenCoursesVisible. study_review
-    // itself is reachable only through StudyReviewEntry on the library.
-    final screens = RegExp(
-      r'\b(UkuleleBeginnerScreen|BassBeginnerScreen|VocalBeginnerScreen|'
-      r'PianoBeginnerScreen|GuitarJourneyScreen|StudyReviewEntry|'
-      r'StudyReviewPage)\(',
-    );
-    final users = <String>{};
-    for (final f in Directory('lib').listSync(recursive: true)) {
-      if (f is! File || !f.path.endsWith('.dart')) continue;
-      final src = f.readAsStringSync();
-      for (final m in screens.allMatches(src)) {
-        // Skip the class's own constructor/super calls.
-        final line = src.substring(
-          src.lastIndexOf('\n', m.start) + 1,
-          src.indexOf('\n', m.start),
-        );
-        if (line.contains('const ${m[1]}({') ||
-            line.contains('State<${m[1]}>') ||
-            line.trimLeft().startsWith('class ')) {
-          continue;
-        }
-        users.add(f.path);
-      }
-    }
-    expect(
-      users,
-      unorderedEquals([
-        'lib/app/screens/library_screen.dart',
-        'lib/app/screens/instrument_screen.dart',
-        'lib/app/study_review.dart',
-      ]),
-    );
-    for (final path in [
-      'lib/app/screens/library_screen.dart',
-      'lib/app/screens/instrument_screen.dart',
-    ]) {
-      expect(
-        File(path).readAsStringSync(),
-        contains('ostinatoLegacyWrittenCoursesVisible'),
-        reason: path,
-      );
-    }
-  });
-
   test('ear training ships: bundled, opened by the release flag', () {
     // Founder 2026-11-03: "first microphone measurement, then open". The
     // lessons are packaged and the home card stands behind one flag.

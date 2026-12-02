@@ -8,9 +8,7 @@ import '../design/widgets.dart';
 import '../ostinato_release_policy.dart';
 import 'coming_soon_instrument_screen.dart';
 import 'course_screen.dart';
-import 'guitar_journey_screen.dart';
 import 'guitar_practice_cards.dart';
-import 'piano_beginner_screen.dart';
 import 'v1_home_copy.dart';
 import '../ui_copy.dart';
 
@@ -94,106 +92,11 @@ class InstrumentScreenRoute extends StatelessWidget {
                     const SizedBox(height: 20),
                     kicker(localized(context, 'Courses', 'Kurslar')),
                     const SizedBox(height: 10),
-                    if (discipline.id == 'piano' &&
-                        ostinatoLegacyWrittenCoursesVisible)
-                      ListTile(
-                        key: const Key('piano-beginner-entry'),
-                        title: Text(
-                          localized(
-                            context,
-                            'Piano / keyboard: written beginner course',
-                            'Piyano / klavye: yazılı başlangıç kursu',
-                          ),
-                        ),
-                        subtitle: Text(
-                          localized(
-                            context,
-                            '16 original lessons · self-observation',
-                            '16 özgün ders · öz gözlem',
-                          ),
-                        ),
-                        trailing: const Icon(Icons.chevron_right),
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => const PianoBeginnerScreen(),
-                          ),
-                        ),
-                      ),
                     // v1: the v1 course opens from the measured-practice card
                     // above; the pre-v1 60-lesson journey is not linked. The
                     // note tool that lived on the journey page moves here.
-                    if (discipline.id == 'guitar' &&
-                        !ostinatoLegacyWrittenCoursesVisible) ...<Widget>[
+                    if (discipline.id == 'guitar') ...<Widget>[
                       const NoteObservationCard(),
-                      const SizedBox(height: 10),
-                    ],
-                    if (discipline.id == 'guitar' &&
-                        ostinatoLegacyWrittenCoursesVisible) ...<Widget>[
-                      Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          key: const Key('guitar-journey-entry'),
-                          borderRadius: BorderRadius.circular(20),
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute<void>(
-                              builder: (_) => const GuitarJourneyScreen(),
-                            ),
-                          ),
-                          child: Ink(
-                            padding: const EdgeInsets.all(17),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(20),
-                              gradient: hue.softGradient,
-                              border: Border.all(
-                                color: OstinatoPalette.of(
-                                  context,
-                                ).controlSurface,
-                              ),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: Text(
-                                        localized(
-                                          context,
-                                          'Guitar: first sound to independent playing',
-                                          'Gitar: ilk sesten bağımsız çalmaya',
-                                        ),
-                                        style: hankenText(
-                                          size: 19,
-                                          weight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    ),
-                                    Icon(
-                                      Icons.chevron_right,
-                                      color: OstinatoPalette.of(
-                                        context,
-                                      ).textFaint,
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 7),
-                                Text(
-                                  uiText(context, V1HomeCopy.writtenLabel),
-                                  style: monoText(color: hue.ink),
-                                ),
-                                const SizedBox(height: 9),
-                                Text(
-                                  uiText(context, V1HomeCopy.writtenBody),
-                                  style: hankenText(
-                                    size: 13.5,
-                                    color: OstinatoPalette.of(context).textBody,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
                       const SizedBox(height: 10),
                     ],
                     for (final Course c in discipline.courses)
