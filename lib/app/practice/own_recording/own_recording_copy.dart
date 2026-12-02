@@ -8,8 +8,8 @@ abstract final class OwnRecordingCopy {
     'Kendi kaydımı dinle',
   );
   static const UiCopy settingBody = (
-    'Off by default. When on, your playing in a measured practice run is kept on this device only, so you can listen to it on the result screen. It is deleted when you start the next run or leave the lesson. It is never uploaded and never used for analysis or training.',
-    'Varsayılan olarak kapalı. Açıkken ölçülü pratik turunda çaldığın yalnız bu cihazda tutulur; sonuç ekranında dinleyebilirsin. Sonraki tura başlayınca ya da dersten çıkınca silinir. Hiçbir yere yüklenmez; analiz ya da eğitim için kullanılmaz.',
+    'Off by default. When on, your playing in a measured practice run is kept on this device only, as an unencrypted audio file in the app\'s temporary storage, so you can listen to it on the result screen. It is deleted when you start the next run, leave the lesson or move the app to the background; if the app closes unexpectedly, it is deleted the next time the app opens. It is not uploaded and not used for analysis or training.',
+    'Varsayılan olarak kapalı. Açıkken ölçülü pratik turunda çaldığın, sonuç ekranında dinleyebilmen için yalnız bu cihazın geçici alanında şifresiz bir ses dosyası olarak tutulur. Sonraki tura başlayınca, dersten çıkınca ya da uygulama arka plana geçince silinir; uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. Yüklenmez; analiz ya da eğitim için kullanılmaz.',
   );
   static const UiCopy settingSaveFailed = (
     'The setting could not be saved. Try again.',
@@ -17,8 +17,8 @@ abstract final class OwnRecordingCopy {
   );
   static const UiCopy takeTitle = ('Your recording', 'Kendi kaydın');
   static const UiCopy takeNote = (
-    'Only on this device · deleted when you start the next run or leave the lesson',
-    'Yalnız bu cihazda · sonraki tura başlayınca ya da dersten çıkınca silinir',
+    'Only on this device · deleted when the next run starts, or when you leave the lesson or the app',
+    'Yalnız bu cihazda · sonraki tur başlayınca, dersten ya da uygulamadan çıkınca silinir',
   );
   static const UiCopy listen = ('Listen', 'Dinle');
   static const UiCopy pause = ('Pause', 'Duraklat');
@@ -30,8 +30,8 @@ abstract final class OwnRecordingCopy {
   /// The practice screen's footer while the setting is on; off, the footer
   /// says nothing is recorded (practice_loop_screen.dart).
   static const UiCopy practiceFooterOn = (
-    'Stop for pain, numbness or tingling. Audio is processed on this device and not sent. "Listen to my own recording" is on: this run is kept on this device until the next run or until you leave the lesson.',
-    'Ağrı, uyuşma ya da karıncalanmada dur. Ses bu cihazda işlenir, gönderilmez. "Kendi kaydımı dinle" açık: bu tur, sonraki tura ya da dersten çıkana kadar bu cihazda tutulur.',
+    'Stop for pain, numbness or tingling. Audio is processed on this device and not sent. "Listen to my own recording" is on: this run is kept on this device as a temporary audio file until the next run starts, until you leave the lesson or move the app to the background, or, after an unexpected close, until the app next opens.',
+    'Ağrı, uyuşma ya da karıncalanmada dur. Ses bu cihazda işlenir, gönderilmez. "Kendi kaydımı dinle" açık: bu tur, geçici bir ses dosyası olarak bu cihazda tutulur; sonraki tur başlayana, dersten çıkana ya da uygulama arka plana geçene kadar, beklenmedik bir kapanıştan sonra ise uygulama bir sonraki açılana kadar kalır.',
   );
 
   static const List<UiCopy> all = [

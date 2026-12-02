@@ -7,8 +7,9 @@ import 'own_recording.dart';
 /// Discards the own take (RAM buffer and temp file) when the app leaves the
 /// foreground. Attach from a State's initState, detach in dispose.
 ///
-/// Not wired to any screen: practice and settings behave as in 1.0.2. It is
-/// kept for the own-recording session path (OST-024, Ses).
+/// Wired to the practice screen's own-recording path (OST-024, Ses): the
+/// screen attaches it for the session controller's recorder, whatever the
+/// stored setting says, and detaches it when it closes.
 final class RecorderBackgroundGuard with WidgetsBindingObserver {
   RecorderBackgroundGuard(this.recorder);
   final OwnRecorder recorder;
