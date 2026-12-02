@@ -49,11 +49,16 @@ class OnboardingScreen extends StatefulWidget {
     required this.repo,
     required this.store,
     required this.onFinished,
+    this.stageHomeOpen = false,
   });
 
   final ContentRepository repo;
   final OnboardingStore store;
   final VoidCallback onFinished;
+
+  /// The stage home is the root after the welcome (OST-167): the last button
+  /// must not name a library that is not there. Not wired yet.
+  final bool stageHomeOpen;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
