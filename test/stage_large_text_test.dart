@@ -10,14 +10,19 @@
 // Known and out of this ticket: at 3.0 on 360x640 the stage body's own Column
 // (stage_home_screen.dart `_stage`) overflows at the bottom (measured 32-148
 // px). Those reports are set aside by name; every other report fails the test.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
+import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/design/widgets.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
+import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
@@ -107,6 +112,52 @@ Future<void> _boot(
     t,
     languageTag: tag,
     anchor: find.byType(StageHomeScreen),
+    reason: tag,
+  );
+  for (var i = 0; i < 6; i++) {
+    await t.pump();
+  }
+}
+
+/// The practice screen on its own (what the store build ships): at 3.0 on a
+/// 360x640 phone the stage leaves its practice slot no height, so Play cannot
+/// be reached there; the strip is the same widget in both.
+Future<void> _bootPractice(
+  WidgetTester t,
+  Rig05f rig, {
+  required String tag,
+  required double scale,
+}) async {
+  t.view.physicalSize = _phone;
+  t.view.devicePixelRatio = 1;
+  addTearDown(t.view.resetPhysicalSize);
+  addTearDown(t.view.resetDevicePixelRatio);
+  await t.pumpWidget(
+    MaterialApp(
+      theme: ostinatoTheme(),
+      locale: localeForLanguageTag(tag),
+      supportedLocales: appSupportedLocales,
+      localizationsDelegates: appLocalizationsDelegates,
+      builder: (c, child) => MediaQuery(
+        data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)),
+        child: child!,
+      ),
+      home: PracticeLoopScreen(
+        lesson: V1Lesson.fromJson(
+          jsonDecode(
+            File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync(),
+          ),
+        ),
+        progress: Mem05f(),
+        controllerFactory: rig.factory,
+        seed: 1,
+      ),
+    ),
+  );
+  await waitForLocalizedFixture(
+    t,
+    languageTag: tag,
+    anchor: find.byType(PracticeLoopScreen),
     reason: tag,
   );
   for (var i = 0; i < 6; i++) {
@@ -272,7 +323,7 @@ void main() {
           'three counters visible (also with two digits)', (t) async {
         final rig = Rig05f();
         final reports = await _reports(() async {
-          await _boot(t, rig, catalog, tag: tag, scale: scale);
+          await _bootPractice(t, rig, tag: tag, scale: scale);
           void check(String phase) {
             final label = find.byKey(
               const Key('practice-mic-label'),
@@ -283,7 +334,11 @@ void main() {
               of: label,
               matching: find.byType(GlassCard),
             );
-            final avail = t.getSize(strip.first).width - 24;
+            // The card's inner width: its padding and its 1 dp border.
+            final avail =
+                t.getSize(strip.first).width -
+                t.widget<GlassCard>(strip.first).padding.horizontal -
+                2;
             final p = _paragraph(t, label);
             expect(
               _splitWords(p, avail),
