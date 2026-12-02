@@ -18,6 +18,31 @@ const List<String> _removedNames = <String>[
   // EngineeringNotes (PR 1)
   'ostinatoEngineeringNotesVisible',
   'showEngineeringNotes',
+  // UxPrototype (PR 2)
+  'ostinatoUxPrototypeOpen',
+  'uxPrototypeOpen',
+  // LegacyWritten (PR 2)
+  'ostinatoLegacyWrittenCoursesVisible',
+  'GuitarJourneyScreen',
+  'GuitarJourneyCourse',
+  'guitarCourseBundle',
+  'StudyReviewPage',
+  'RecallLessonPage',
+  'FeedbackAvailability',
+];
+
+/// Paths (relative to the root) that must not exist any more.
+const List<String> _removedPaths = <String>[
+  'lib/app/ux_prototype',
+  'test/ux_prototype_test.dart',
+  'lib/app/screens/guitar_journey_screen.dart',
+  'lib/app/screens/piano_beginner_screen.dart',
+  'lib/app/screens/ukulele_beginner_screen.dart',
+  'lib/app/screens/bass_beginner_screen.dart',
+  'lib/app/screens/vocal_beginner_screen.dart',
+  'lib/app/screens/feedback_availability.dart',
+  'lib/app/study_review.dart',
+  'lib/app/study_review_content.dart',
 ];
 
 Iterable<File> _dartFiles(List<String> dirs) sync* {
@@ -53,5 +78,15 @@ void main() {
       }
     }
     expect(hits, isEmpty);
+  });
+
+  test('the removed screens and prototype folders are gone', () {
+    final present = <String>[
+      for (final p in _removedPaths)
+        if (FileSystemEntity.typeSync('$_root/$p') !=
+            FileSystemEntityType.notFound)
+          p,
+    ];
+    expect(present, isEmpty);
   });
 }
