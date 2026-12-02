@@ -12,4 +12,8 @@ Ortak ilke: on-device pose analizi + deterministik kural motoru — gerçek-zama
 
 > ⚠️ Hazırlık aşaması — üretim kodu, kurucu "Ostinato'a başlayalım" dediğinde V0 kapısıyla açılır.
 
+## Kapılar ve commit kancası
+
+Kancayı kur (bir kez): `bash tool/install_hooks.sh` — commit, CI hızlı kümesinin aynısını (`bash tools/run_gates.sh --set fast`) koşar; MUT-A gecelik/main CI işindedir. Tüm kapılar CI'dadır (`.github/workflows/checks.yml`, `gates-heavy.yml`); kapı ↔ iş tablosu: `python3 tools/check_gate_ci_coverage.py --table`.
+
 _Bu repo YULA AI Holding portföyünün parçasıdır._

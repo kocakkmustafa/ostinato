@@ -15,7 +15,7 @@ from replay_check import POSE
 
 INSTRUMENTS = ["guitar", "voice", "piano"]
 OUT = Path("assets/config/posture-contract.json")
-LIB = Path.home() / "motion-harvest" / "ostinato"
+from harvest_source import LIB, MODE, banner  # noqa: E402 — gerçek arşiv ya da SENTETİK fikstür (OST-117)
 SOURCE_CLASS = {"guitar": "guitar teachers", "voice": "voice teachers",
                 "piano": "piano teachers"}
 
@@ -69,13 +69,58 @@ def build():
     return out
 
 
+BAND_KEYS = ("bandLowDeg", "bandHighDeg")
+
+
+def check_synthetic(built, cur):
+    """Sentetik kipte `--check` (OST-117, H-9): bant sayıları GERÇEK videodan gelir ve sentetik
+    veriyle karşılaştırılamaz (gerçek eşitlik cihaz günü / yerel arşivle). Burada üç şey sınanır:
+      (1) depodan türeyen her alan varlıkla BİREBİR eşit (tolerans, cue eşiği, eğitmen sayısı…),
+      (2) varlıktaki bant yapısal olarak sağlam (0 ≤ alt ≤ üst ≤ cue eşiği — referansı kuran
+          pencereler cue'yu ateşlememeli),
+      (3) türetici mantığı: sentetik fikstürün BİLİNEN bandını kapıdan bağımsız hesaplanan
+          beklenenle eşleştiriyor (bant mantığı çalışıyor)."""
+    import harvest_source
+    problems = []
+    for i in INSTRUMENTS:
+        c, b = cur.get(i, {}), built[i]
+        for k in b:
+            if k in BAND_KEYS:
+                continue
+            if c.get(k) != b[k]:
+                problems.append(f"{i}.{k}: varlık {c.get(k)!r} != artefakt {b[k]!r}")
+        lo, hi = c.get("bandLowDeg"), c.get("bandHighDeg")
+        cue = b["cueThresholdDeg"]
+        if not (isinstance(lo, (int, float)) and isinstance(hi, (int, float))
+                and 0 <= lo <= hi <= cue):
+            problems.append(f"{i}: varlıktaki bant [{lo}, {hi}] yapısal olarak bozuk "
+                            f"(0 ≤ alt ≤ üst ≤ cue eşiği {cue} olmalı)")
+        elo, ehi = harvest_source.expected_band(i)
+        if abs(b["bandLowDeg"] - elo) > 0.3 or abs(b["bandHighDeg"] - ehi) > 0.3:
+            problems.append(f"{i}: türetici mantığı sentetik bandı [{b['bandLowDeg']}, "
+                            f"{b['bandHighDeg']}] buldu, beklenen [{elo}, {ehi}] ±0,3")
+    return problems
+
+
 def main():
+    print(banner(MODE))
     built = build()
     if "--check" in sys.argv:
         if not OUT.exists():
             print(f"⛔ {OUT} YOK — `python3 tools/gen_posture_contract.py` koştur")
             return 1
         cur = json.loads(OUT.read_text(encoding="utf-8"))
+        if MODE != "GERÇEK":
+            problems = check_synthetic(built, cur)
+            if problems:
+                print("⛔ sözleşme varlığı sentetik kipte tutarsız:")
+                for p in problems:
+                    print(f"   - {p}")
+                return 1
+            print("✅ canlı yüzey sözleşmesi: depodan türeyen alanlar artefaktlarla EŞİT, bant yapısı sağlam, "
+                  "türetici mantığı sentetik fikstürde doğru (bant sayılarının gerçek veriyle eşitliği: "
+                  "yerel arşivle ya da cihaz günü)")
+            return 0
         bad = [i for i in INSTRUMENTS if cur.get(i) != built[i]]
         if bad:
             print(f"⛔ sözleşme varlığı BAYAT: {bad} — artefaktla uyuşmuyor. "

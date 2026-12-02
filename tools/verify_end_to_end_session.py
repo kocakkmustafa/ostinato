@@ -33,7 +33,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from replay_check import POSE, evaluate, audio_windows  # noqa: E402
 
-LIB = Path.home() / "motion-harvest" / "ostinato"
+from harvest_source import LIB, MODE, banner  # noqa: E402 — gerçek arşiv ya da SENTETİK fikstür (OST-117)
 RULESET = "config/rulesets/{}@0.2.0-draft.json"
 REFERENCE = "config/references/{}-posture-setup.v1.json"
 
@@ -241,6 +241,7 @@ def run(instrument):
 
 
 def main():
+    print(banner(MODE))
     targets = [a for a in sys.argv[1:] if not a.startswith("-")] or list(SPECS)
     results = {t: run(t) for t in targets}
     bad = [t for t, ok in results.items() if not ok]

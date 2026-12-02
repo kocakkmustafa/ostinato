@@ -63,7 +63,13 @@ _MENTION = re.compile(r"\bO-(\d+(?:/\d+)*)")
 #: zaten anılmış yüksek numaradan SONRA gelemez). Aranıp bulunamadılar —
 #: `KNOWN_EMPTY`in kendi tanımı tam bu (kaynağın YOKLUĞU değil, commit
 #: metninde ANILMAMIŞ olması).
-KNOWN_EMPTY = {15, 16, 90, 171, 172, 173}
+#: O-192…197 (2026-12-02, OST-117): defterde birer satır olarak VAR (workspace/DEFTER.md
+#: :65-66, :301-304) ama `main` geçmişinde hiçbir commit metni onları anmıyor.
+#: `git log --all --grep 'O-19[2-7]'` yalnız `320f22a`yı buluyor (O-192'yi parantez içinde anan,
+#: `main`e girmemiş bir dal ucu). Yani kaynağı aranıp bulunamadı: iş commit'lere O-numarası
+#: yazılmadan girdi (kayıt sonradan eklendi). Gerçek gedik DEĞİL, anılmamış numara — KNOWN_EMPTY
+#: tanımı tam bu. Geçmiş yeniden yazılmaz (rebase/amend yok).
+KNOWN_EMPTY = {15, 16, 90, 171, 172, 173, 192, 193, 194, 195, 196, 197}
 
 #: PLANLAMA DÖNEMİ — commit'lerin numara anma alışkanlığından ÖNCE yazılmış
 #: kayıtlar (risk/karar-izdüşümü sınıfı: çello yükü · yay-takibi fizibilitesi ·

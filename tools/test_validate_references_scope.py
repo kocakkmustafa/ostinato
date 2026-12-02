@@ -17,6 +17,16 @@ class ReferenceScopeTests(unittest.TestCase):
         finally:
             spec['excludedProducerPaths'] = saved
 
+    def test_excluded_producers_exist_and_do_not_feed_the_confidence_gate(self):
+        # The exclusion claims "this floor does not reach AudioConfidenceGate";
+        # the claim is checked here instead of trusted (Ses arm, 2026-12-02).
+        from pathlib import Path
+        spec = refs.RUNTIME_REFS['setup.roomFloorDb']
+        for rel in spec['excludedProducerPaths']:
+            p = Path(__file__).resolve().parents[1] / rel
+            self.assertTrue(p.exists(), rel)
+            self.assertNotIn('AudioConfidenceGate', p.read_text(encoding='utf-8'), rel)
+
 
 if __name__ == '__main__':
     unittest.main()
