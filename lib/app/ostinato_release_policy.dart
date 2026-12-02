@@ -5,22 +5,6 @@ import 'package:motion_account/motion_account.dart';
 /// the account page, the paid-access gate and the membership page it opens.
 const bool ostinatoPaidFeaturesAvailable = true;
 
-/// Founder decision 2026-11-02: the v1 store submission sells only the two
-/// Ostinato plans (monthly, yearly); Motion+ is neither offered nor mentioned.
-/// While false the app opens its own `OstinatoMembershipPage` (Ostinato
-/// products only) instead of Core's page, which always shows a Motion+
-/// section. A Motion+ right the server already verified still unlocks paid
-/// lessons: entitlement checks are unchanged.
-const bool ostinatoMotionPlusOffered = false;
-
-/// v1 store scope (founder, 2026-11-02): the guitar course (v1, 240 lessons)
-/// is open; voice and piano show "Coming soon". The pre-v1 written courses
-/// (60-lesson guitar journey, ukulele 24, bass 24, voice 22, piano 25) and
-/// the written recall page that links to them are not reachable from the
-/// home, library or guitar page. Their code and stored progress stay; this
-/// flag only removes the entry points.
-const bool ostinatoLegacyWrittenCoursesVisible = false;
-
 /// v1 store scope (founder, 2026-11-02; store review screens 38–42): only
 /// these instruments open their course in this release. Any other
 /// instrument page (voice, piano) is a simple "Coming soon" page that says
@@ -34,13 +18,6 @@ const Set<String> ostinatoOpenInstruments = {'guitar'};
 /// an instrument: it has its own home card. Free scope: level 1
 /// (`ostinatoV1FreeStages`).
 const bool ostinatoEarTrainingOpen = true;
-
-/// Store review 2026-11-02 (screens 06–08): the instrument page carried long
-/// engineering notes (posture-reference catalogue, teacher agreement, engine
-/// history, "what we do not judge", "not here and why"). They stay in the
-/// code and content for development builds; while false the page shows one
-/// short line instead.
-const bool ostinatoEngineeringNotesVisible = false;
 
 /// Live camera practice stays closed in this release (unchanged).
 const bool ostinatoCameraPracticeAvailable = false;
@@ -105,16 +82,6 @@ const bool ostinatoProgressSyncAvailable = false;
 /// pages followed by the library. Rollback: set this to false (or revert the
 /// PR); nothing is stored by the flow, so there is nothing to migrate.
 const bool ostinatoFirstThreeMinutesOpen = false;
-
-/// OST-UX-04 (founder master instruction 2026-11-09, "Dört ürün ana
-/// talimatı" §7 stage 6): an interactive PROTOTYPE of the seven core
-/// journeys on the "one stage" design (ADR-UX-001). It lives apart in
-/// `lib/app/ux_prototype/`, uses sample data labelled "Prototype", records
-/// nothing, listens to nothing and never touches the camera. While false
-/// (default) there is no entry to it anywhere and the app is exactly as
-/// before. The single entry is a button in Settings. Rollback: leave this
-/// false (or revert the PR); no data depends on it.
-const bool ostinatoUxPrototypeOpen = false;
 
 /// OST-UX-05b (founder master instruction 2026-11-09, ADR-UX-001): the
 /// stage shell. While true the root after the welcome pages is the stage

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import 'app_message_ids.dart';
+import 'bidi_notation.dart';
 
 const supportedLanguageTags = <String>[
   'tr',
@@ -194,6 +195,9 @@ final class AppTranslations {
         !setEquals(_placeholderCounts(template).keys.toSet(), expected)) {
       template = tag == 'tr' ? turkish : english;
     }
+    // Tempo marks and arrow runs are left-to-right notation: isolate them so
+    // an Arabic sentence cannot mirror `♩=60` into `60=♩` or `5→7` into `7→5`.
+    if (tag == 'ar') template = isolateLtrNotation(template);
     return template.replaceAllMapped(_messagePlaceholder, (match) {
       final key = match.group(1)!;
       if (!values.containsKey(key)) return match.group(0)!;

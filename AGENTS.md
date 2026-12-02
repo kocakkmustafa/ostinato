@@ -17,7 +17,7 @@ Bu bölümler Codex ve diğer kod ajanları içindir; kısa tutulur. Çelişkide
 - Testler: uygulama testleri `test/*_test.dart`, alt paketlerde `packages/*/test/`, betik testleri `tool/test_*.py` ve `tools/test_*.py`. Yeni davranışa test ekle; mevcut testi silme ya da atlatma.
 - Kullanıcıya "yanlış/wrong" gösterilmez. Düşük güvende hüküm verilmez; tıbbi iddia yoktur; ham video cihazda kalır (CLAUDE.md).
 - Bitirmeden: analiz ve test temiz olmalı; çıktının son 5 satırını rapora koy.
-- Ağır yerel kapılar (`core.hooksPath` ayarlıysa) atlanmaz; `--no-verify`, force push ve bypass yok.
+- Yerel kapılar: `bash tool/install_hooks.sh` commit kancasını kurar (`tools/run_gates.sh --set fast` = CI hızlı kümesi); atlanmaz, `--no-verify`, force push ve bypass yok. Kapı gevşetme (eşik düşürme, `continue-on-error`, `|| true`, `if: false`) yasak; `tools/check_gate_ci_coverage.py` bunu CI'da denetler.
 
 ## Dokunulmaz
 - Sır dosyaları (`.env*`, anahtarlar, `~/.secrets`), imzalama yapılandırması, fiyat/abonelik kimlikleri, Supabase göçleri ve şeması — yalnız açık talimatla.

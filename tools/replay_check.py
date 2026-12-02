@@ -137,7 +137,11 @@ def condition_metrics(cond, acc=None):
 
 def main():
     imap = json.load(open("config/fixture-instrument-map.json", encoding="utf-8"))
-    lib = os.path.expanduser("~/motion-harvest/ostinato/landmarks")
+    # Tembel içe aktarma: bu modül başkalarınca POSE/evaluate için içe aktarılıyor,
+    # sentetik veriyi yalnız koşarken kurmalı (OST-117).
+    from harvest_source import LIB, MODE, banner
+    print(banner(MODE))
+    lib = str(LIB / "landmarks")
     rc = 0
     for path in sorted(glob.glob("config/rulesets/*.json")):
         cfg = json.load(open(path, encoding="utf-8"))
@@ -146,7 +150,10 @@ def main():
                  if imap.get(os.path.basename(f).split(".")[0]) == inst][:3]
         print(f"\n═══ {inst} ({len(files)} fixture ile replay) ═══")
         if not files:
-            print("  fixture yok"); continue
+            # Boş fixture yeşil DEĞİL: ölü-faz denetimi hiç koşmadı (OST-117 gözden geçirme).
+            print("  ⛔ fixture YOK — replay bu çalgıda hiçbir şey sınamadı")
+            rc = 1
+            continue
 
         playing = audio_windows(AUDIO_BY_INSTRUMENT.get(inst, "AF-001-clean-sustained-a4"))
         silent = audio_windows(SILENT_FIXTURE)

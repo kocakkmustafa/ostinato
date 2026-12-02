@@ -1,7 +1,7 @@
 // DRAFT ONLY. Proposed target: app/test/app_theme_real_root_integration_test.dart.
 // Requires the reviewed theme integration-draft and locale catalogs in app/lib.
 // Source freeze remains active. No SDK/analyzer/formatter execution: UNRUN.
-// This file imports the production OstinatoApp + AudioRoot + progress store.
+// This file imports the production OstinatoApp + AudioRoot.
 // It does not invoke main(), initialize live Auth, or open physical audio.
 import 'dart:async';
 import 'dart:io';
@@ -20,10 +20,7 @@ import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/audio/practice_audio_root.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
-import 'package:ostinato/app/guitar_journey.dart';
-import 'package:ostinato/app/guitar_journey_progress.dart';
 import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/screens/guitar_journey_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/main.dart';
 
@@ -194,14 +191,19 @@ final class _RetainedDialogState extends State<_RetainedDialog> {
   );
 }
 
-final class _HeldCourseBundle extends CachingAssetBundle {
-  final reading = Completer<ByteData>();
+// B9: the app's boot no longer reads a guitar course bundle. The boot is held
+// (and later failed) through the onboarding store read it still awaits.
+final class _HeldBootStore implements OnboardingStore {
+  final reading = Completer<bool>();
   int calls = 0;
   @override
-  Future<ByteData> load(String key) {
+  Future<bool> isComplete() {
     calls++;
     return reading.future;
   }
+
+  @override
+  Future<void> markComplete() async {}
 }
 
 typedef _Counters = ({int opens, int closes, int fences});
@@ -214,14 +216,14 @@ _Counters _counts(FakePracticeAudioPort port) => (
 // This is a fixture for the real app's injected seams, not a replacement
 // MaterialApp. The production OstinatoApp builds and owns the Navigator.
 final class _RealApp {
-  _RealApp(this.theme, {WidgetBuilder? pageBuilder, this.bundle}) {
+  _RealApp(this.theme, {WidgetBuilder? pageBuilder, this.held}) {
     account = AccountConnection(
       userId: user,
       pageBuilder: pageBuilder ?? (_) => const Scaffold(body: Text('account')),
     );
   }
   final AppThemeController theme;
-  final AssetBundle? bundle;
+  final _HeldBootStore? held;
   final user = ValueNotifier<String?>(_accountA);
   final phase = ValueNotifier(MotionIdentityPhase.verified);
   final locale = _LocalePreferences();
@@ -263,9 +265,8 @@ final class _RealApp {
             disposeAccountBinding: () => bindingDisposals++,
             builder: (host) => OstinatoApp(
               audioNavigatorHost: host,
-              store: onboarding,
+              store: held ?? onboarding,
               accountConnection: account,
-              guitarCourseBundle: bundle,
             ),
           ),
         ),
@@ -360,11 +361,7 @@ Future<void> _acquire(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  late GuitarJourneyCourse course;
   setUpAll(() async {
-    course = await GuitarJourneyCourse.load().timeout(
-      const Duration(seconds: 10),
-    );
     // Root-bundle string Futures must be created outside each widget test's
     // FakeAsync zone so later real-app boots can await the same cached values.
     await ContentRepository.load().timeout(const Duration(seconds: 10));
@@ -541,26 +538,20 @@ void main() {
     (tester) async {
       await _platform(tester, Brightness.light);
       final directory = await _temporary(tester, 'ostinato-theme-progress-');
-      final store = GuitarJourneyProgressStore(
-        directoryProvider: () async => directory,
-        accountUserId: _accountA,
-      );
-      final initial = await tester.runAsync(() async {
-        await store
-            .record(
-              lessonId: course.lessons.first.id,
-              contentVersion: course.contentVersion,
-              action: GuitarProgressAction.practiced,
-            )
-            .timeout(_ioBound);
-        await store
-            .record(
-              lessonId: course.lessons.first.id,
-              contentVersion: course.contentVersion,
-              action: GuitarProgressAction.selfReportedCompleted,
-            )
-            .timeout(_ioBound);
-        return store.load().timeout(_ioBound);
+      // B9: the guitar progress store and screen are gone. A stand-in record
+      // file in the account namespace (same name the store wrote) keeps the
+      // "theme change never touches account data" proof; the route is the
+      // draft page used by the first test.
+      await tester.runAsync(() async {
+        final accountDir = Directory('${directory.path}/accounts/$_accountA');
+        await accountDir.create(recursive: true);
+        await File('${accountDir.path}/guitar_journey_progress.v1.json')
+            .writeAsString(
+              '{"schemaVersion":1,"records":[{"lessonId":"guitar.theme.fixture",'
+              '"contentVersion":"theme.v1","practiceCount":1,'
+              '"selfReportedCompletedAt":"2026-01-01T00:00:00.000Z",'
+              '"evidence":"self_report_only"}]}',
+            );
       });
       final file = File(
         '${directory.path}/accounts/$_accountA/guitar_journey_progress.v1.json',
@@ -568,18 +559,10 @@ void main() {
       final bytes = await tester.runAsync(
         () => file.readAsBytes().timeout(_ioBound),
       );
-      final selectedAccounts = <String?>[];
       final theme = await _memoryController(tester);
       final app = _RealApp(
         theme,
-        pageBuilder: (_) => GuitarJourneyScreen(
-          initialCourse: course,
-          initialProgress: initial!,
-          progressStoreFactory: (id) {
-            selectedAccounts.add(id);
-            return store;
-          },
-        ),
+        pageBuilder: (_) => _AccountDraftPage(onDisposed: () {}),
       );
       await app.mount(tester);
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
@@ -587,14 +570,11 @@ void main() {
       unawaited(navigator.push(route));
       await _waitFor(
         tester,
-        () => find
-            .byKey(const Key('guitar-journey-progress'))
-            .evaluate()
-            .isNotEmpty,
-        'Real progress route must render the seeded account record',
+        () => find.byType(_AccountDraftPage).evaluate().isNotEmpty,
+        'The account route must open while the seeded account record exists',
       );
       await tester.pump(const Duration(milliseconds: 400));
-      final finder = find.byType(GuitarJourneyScreen);
+      final finder = find.byType(_AccountDraftPage);
       final state = tester.state(finder);
       final owner = app.owner;
       await _acquire(tester, app, route);
@@ -611,7 +591,6 @@ void main() {
           same(navigator),
         );
         expect(ModalRoute.of(tester.element(finder)), same(route));
-        expect(selectedAccounts, [_accountA]);
         expect(
           AccountScope.maybeOf(tester.element(finder))?.currentUserId,
           _accountA,
@@ -620,11 +599,6 @@ void main() {
           await tester.runAsync(() => file.readAsBytes().timeout(_ioBound)),
           bytes,
         );
-        final records = await tester.runAsync(
-          () => store.load().timeout(_ioBound),
-        );
-        expect(records?.values.single.practiceCount, 1);
-        expect(records?.values.single.selfReportedCompletedAt, isNotNull);
         expect(_counts(app.port), before);
         expect(app.owner, same(owner));
         expect(owner.leasePhase, PracticeAudioLeasePhase.inputActive);
@@ -632,7 +606,6 @@ void main() {
       }
       await _platform(tester, Brightness.dark);
       expect(tester.state(finder), same(state));
-      expect(selectedAccounts, [_accountA]);
       expect(_counts(app.port), before);
       _presentation(tester.element(finder), Brightness.dark);
       expect(
@@ -645,7 +618,7 @@ void main() {
         () => !navigator.mounted,
         'Account switch must retire the old real progress Navigator',
       );
-      expect(find.byType(GuitarJourneyScreen), findsNothing);
+      expect(find.byType(_AccountDraftPage), findsNothing);
       expect(state.mounted, isFalse);
       expect(app.port.fences.length, greaterThan(before.fences));
       expect(
@@ -776,13 +749,20 @@ void main() {
     (tester) async {
       await _platform(tester, Brightness.light);
       final theme = await _memoryController(tester);
-      final bundle = _HeldCourseBundle();
-      final app = _RealApp(theme, bundle: bundle);
+      final bundle = _HeldBootStore();
+      final app = _RealApp(theme, held: bundle);
       await app.mount(tester, waitForLibrary: false);
       await _waitFor(
         tester,
         () => find.byType(CircularProgressIndicator).evaluate().isNotEmpty,
         'The actual OstinatoApp loading branch must remain pending',
+      );
+      // The held store read is the last boot step (after the cached content
+      // loads); wait until the boot actually reached it.
+      await _waitFor(
+        tester,
+        () => bundle.calls == 1,
+        'The boot must reach the held onboarding read exactly once',
       );
       final appState = tester.state(find.byType(OstinatoApp));
       final audioState = tester.state(find.byType(OstinatoAudioRoot));
@@ -857,7 +837,7 @@ Future<void> _savedStartup(
   await tester.runAsync(() => theme.load().timeout(_ioBound));
   expect(theme.preference, saved);
   expect(theme.loading, isFalse);
-  final app = _RealApp(theme, bundle: _HeldCourseBundle());
+  final app = _RealApp(theme, held: _HeldBootStore());
   await app.mount(tester, waitForLibrary: false);
   await _waitFor(
     tester,
@@ -891,7 +871,7 @@ Future<void> _savedStartup(
     bytes,
   );
   // Resolve the finite fixture before teardown, with a handled consumer error.
-  (app.bundle! as _HeldCourseBundle).reading.completeError(
+  app.held!.reading.completeError(
     StateError('cold-start fixture ends'),
   );
   await _waitFor(

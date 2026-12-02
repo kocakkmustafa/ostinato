@@ -48,15 +48,23 @@ class StoreListingLimitsTest(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn('31 karakter', errors[0])
 
-    def run_main(self, turkish_keywords='ü' * 50, missing_turkish=False):
+    def run_main(self, turkish_keywords='ü' * 50, missing_turkish=False,
+                 family_limits=None, snapshot_exists=True):
+        """`family_limits`: None = aile dosyası yok (CI/temiz klon); sözlük = o sayılarla var."""
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             english = root / 'listing.json'
             turkish = root / 'listing.tr-TR.json'
-            limits = root / 'limits.md'
-            limits.write_text('\n'.join(
-                f'| `{key}` | **{value}** |' for key, value in validator.BASE_LIMITS.items()),
-                encoding='utf-8')
+            snapshot = root / 'snapshot.md'
+            family = root / 'family.md'
+
+            def table(values):
+                return '\n'.join(f'| `{key}` | **{value}** |' for key, value in values.items())
+
+            if snapshot_exists:
+                snapshot.write_text(table(validator.BASE_LIMITS), encoding='utf-8')
+            if family_limits is not None:
+                family.write_text(table(family_limits), encoding='utf-8')
             listing = validator._ok_listing()
             english.write_text(json.dumps(listing), encoding='utf-8')
             listing['appStore']['keywords'] = turkish_keywords
@@ -64,7 +72,8 @@ class StoreListingLimitsTest(unittest.TestCase):
                 turkish.write_text(json.dumps(listing), encoding='utf-8')
             output = io.StringIO()
             with patch.object(validator, 'LISTINGS', (english, turkish)), \
-                    patch.object(validator, 'LIMITS_MD', limits), \
+                    patch.object(validator, 'LIMITS_SNAPSHOT', snapshot), \
+                    patch.object(validator, 'LIMITS_MD', family), \
                     patch.object(validator.sys, 'argv', ['validator']), \
                     contextlib.redirect_stdout(output):
                 result = validator.main()
@@ -81,6 +90,33 @@ class StoreListingLimitsTest(unittest.TestCase):
         self.assertEqual(result, 1)
         self.assertIn('listing.tr-TR.json: ⛔ UZUNLUK', output)
         self.assertIn('102 UTF-8 byte', output)
+
+    def test_clean_clone_without_family_file_uses_repo_snapshot(self):
+        result, output = self.run_main(family_limits=None)
+        self.assertEqual(result, 0)
+        self.assertIn('aile limit dosyası bu makinede yok', output)
+
+    def test_family_file_with_different_numbers_is_drift_and_red(self):
+        drifted = dict(validator.BASE_LIMITS)
+        drifted['appStore/subtitle'] = 31
+        result, output = self.run_main(family_limits=drifted)
+        self.assertEqual(result, 1)
+        self.assertIn('SAPMA', output)
+        self.assertIn('appStore/subtitle', output)
+
+    def test_matching_family_file_is_accepted(self):
+        result, _ = self.run_main(family_limits=dict(validator.BASE_LIMITS))
+        self.assertEqual(result, 0)
+
+    def test_missing_snapshot_is_blind_not_green(self):
+        result, output = self.run_main(snapshot_exists=False)
+        self.assertEqual(result, 1)
+        self.assertIn('KÖR', output)
+
+    def test_repo_snapshot_parses_every_shipped_field(self):
+        limits = validator.parse_limits(validator.LIMITS_SNAPSHOT.read_text(encoding='utf-8'))
+        for key in validator.SHIPPED_FIELDS.values():
+            self.assertIn(key, limits)
 
     def test_missing_turkish_listing_does_not_silently_pass(self):
         result, output = self.run_main(missing_turkish=True)

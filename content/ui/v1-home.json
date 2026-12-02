@@ -42,11 +42,6 @@
       "tr": "Seri ve haftalık hedef — her ölçülü pratik sayılır."
     },
     {
-      "id": "scopeWritten",
-      "en": "Written lessons — the earlier 60-lesson path to read and work through at your own pace.",
-      "tr": "Yazılı dersler — kendi hızında okuyup çalışabileceğin 60 derslik eski yol."
-    },
-    {
       "id": "micTitle",
       "en": "Microphone",
       "tr": "Mikrofon"
@@ -145,16 +140,6 @@
       "id": "startNext",
       "en": "Start next lesson",
       "tr": "Sıradaki derse başla"
-    },
-    {
-      "id": "writtenLabel",
-      "en": "WRITTEN LESSONS · 60 LESSONS",
-      "tr": "YAZILI DERSLER · 60 DERS"
-    },
-    {
-      "id": "writtenBody",
-      "en": "A path from setup to two final performances that you read and work through at your own pace. In these lessons you mark completion yourself.",
-      "tr": "Kurulumdan iki bitirme performansına kadar okuyup kendi hızında çalışabileceğin yol. Bu derslerde tamamlamayı sen işaretlersin."
     },
     {
       "id": "heroBody",

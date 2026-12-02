@@ -160,7 +160,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Turkish instrument detail frames its limits and course', (
+  testWidgets('Turkish instrument detail shows its course in Turkish', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(375, 812);
@@ -176,32 +176,13 @@ void main() {
           locale: const Locale('tr'),
           supportedLocales: appSupportedLocales,
           localizationsDelegates: appLocalizationsDelegates,
-          // The engineering notes are off in the store build; their
-          // translations are still checked here.
-          home: InstrumentScreenRoute(
-            discipline: discipline,
-            showEngineeringNotes: true,
-          ),
+          home: InstrumentScreenRoute(discipline: discipline),
         ),
       ),
     );
-    expect(
-      find.textContaining('Bu sınırların nedenleri farklıdır'),
-      findsOneWidget,
-    );
-    expect(find.text('Duruş referansı notları'), findsOneWidget);
-    expect(
-      find.textContaining('kamera değerlendirmesi ve duruş puanlaması kapalı'),
-      findsOneWidget,
-    );
-    expect(find.text('Gerçekte neyi ölçüyoruz'), findsNothing);
     expect(find.text('KURSLAR'), findsOneWidget);
     expect(find.textContaining('Alanını hazırla'), findsOneWidget);
-    expect(
-      find.textContaining('Bu notlar tarihsel duruş referanslarını açıklar'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('Çaldığınız ses ölçülmez'), findsOneWidget);
+    expect(find.text('Gerçekte neyi ölçüyoruz'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

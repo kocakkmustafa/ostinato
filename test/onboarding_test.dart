@@ -285,11 +285,10 @@ void main() {
       }
       // v1 store build: the pre-v1 written lessons are not linked, so the
       // scope list does not promise them.
-      final written = ostinatoLegacyWrittenCoursesVisible
-          ? findsOneWidget
-          : findsNothing;
-      expect(find.byKey(const Key('onboarding-fact-written')), written);
-      expect(find.text(V1HomeCopy.scopeWritten.$1), written);
+      // B9: the written-lessons promise (and its copy) is removed outright.
+      expect(find.byKey(const Key('onboarding-fact-written')), findsNothing);
+      expect(find.textContaining('Written lessons'), findsNothing);
+      expect(find.textContaining('Yazılı dersler'), findsNothing);
       expect(find.textContaining('posture'), findsNothing);
       expect(find.byKey(const Key('onboarding-fact-locked')), findsNothing);
     });
