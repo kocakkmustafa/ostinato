@@ -42,7 +42,7 @@ HearingHint pick({
     permissionDenied: permissionDenied,
     recent: recent,
     room: room,
-    roomFloorDb: floor,
+    floorDb: floor,
     peakLevelDb: peak,
     headsetInput: headset,
   ),

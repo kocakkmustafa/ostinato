@@ -400,6 +400,10 @@ final class HearingMonitor {
   bool get setupCardDue => _cardDue;
   int get consecutiveUnheard => _consecutiveUnheard;
 
+  /// Read-only view of the count-in floor for the hint (OST-078): the hint
+  /// code only reads it, it never feeds a gate.
+  double? get floorDb => roomFloorDb;
+
   /// Loudest filtered level since the room floor was known (OST-078); null
   /// before. Only the hint reads it (with [roomFloorDb]); it never changes a
   /// mark. A learner who has not started playing yet also keeps it low, so the

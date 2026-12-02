@@ -113,7 +113,7 @@ final class HearingHintInput {
     this.permissionDenied = false,
     this.recent = const [],
     this.room = HearingRoom.unknown,
-    this.roomFloorDb,
+    this.floorDb,
     this.peakLevelDb,
     this.headsetInput = false,
   });
@@ -128,14 +128,14 @@ final class HearingHintInput {
   final HearingRoom room;
 
   /// Count-in floor and the loudest level since, in dBFS (null = unknown).
-  final double? roomFloorDb, peakLevelDb;
+  final double? floorDb, peakLevelDb;
 
   /// A wired or Bluetooth headset microphone is the input.
   final bool headsetInput;
 
   /// The level never rose [kHintMicDeafMarginDb] above the room floor.
   bool get micSilent {
-    final floor = roomFloorDb, peak = peakLevelDb;
+    final floor = floorDb, peak = peakLevelDb;
     return floor != null && peak != null && peak < floor + kHintMicDeafMarginDb;
   }
 }

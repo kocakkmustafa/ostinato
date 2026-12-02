@@ -1318,7 +1318,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   /// The room as the hint logic needs it; `unknown` until the count-in ended.
   HearingRoom get _hintRoom {
-    final floor = _c.hearing.roomFloorDb;
+    final floor = _c.hearing.floorDb;
     if (floor == null) return HearingRoom.unknown;
     return roomNoiseFor(floor) == RoomNoise.quiet
         ? HearingRoom.quiet
@@ -1335,7 +1335,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       HearingHintInput(
         recent: _c.hearing.recentUnheard,
         room: _hintRoom,
-        roomFloorDb: _c.hearing.roomFloorDb,
+        floorDb: _c.hearing.floorDb,
         peakLevelDb: _c.hearing.peakLevelDb,
         headsetInput:
             route == AudioRoute.wiredHeadset || route == AudioRoute.bluetooth,
