@@ -74,27 +74,31 @@ final class HearingObservation {
   /// The note is short or closely spaced at the current tempo.
   final bool short;
 
-  /// [event] at [bpm] within [events]: short when its own duration or the gap
-  /// to the previous or next event is under [kHintShortNoteMs].
+  /// [event] at [bpm] within [events] (see [isShortNote]).
   factory HearingObservation.of(
     HearingReason reason,
     PracticeEvent event,
     List<PracticeEvent> events,
-    double bpm,
-  ) {
-    if (bpm <= 0) return HearingObservation(reason);
-    double ms(double beats) => beats * 60000 / bpm;
-    final i = event.index;
-    final prev = i > 0 && i - 1 < events.length ? events[i - 1] : null;
-    final next = i + 1 < events.length ? events[i + 1] : null;
-    final spans = <double>[
-      ms(event.durationBeats),
-      if (prev != null) ms(event.startBeat - prev.startBeat),
-      if (next != null) ms(next.startBeat - event.startBeat),
-    ];
-    final shortest = spans.reduce((a, b) => a < b ? a : b);
-    return HearingObservation(reason, short: shortest < kHintShortNoteMs);
-  }
+    num bpm,
+  ) => HearingObservation(reason, short: isShortNote(event, events, bpm));
+}
+
+/// [event] is short or closely spaced at [bpm]: its own duration, or the gap
+/// to the previous or next event in [events], is under [kHintShortNoteMs].
+/// A tempo of zero (or less) says nothing, so it is "not short".
+bool isShortNote(PracticeEvent event, List<PracticeEvent> events, num bpm) {
+  if (bpm <= 0) return false;
+  double ms(double beats) => beats * 60000 / bpm;
+  final i = event.index;
+  final prev = i > 0 && i - 1 < events.length ? events[i - 1] : null;
+  final next = i + 1 < events.length ? events[i + 1] : null;
+  final spans = <double>[
+    ms(event.durationBeats),
+    if (prev != null) ms(event.startBeat - prev.startBeat),
+    if (next != null) ms(next.startBeat - event.startBeat),
+  ];
+  final shortest = spans.reduce((a, b) => a < b ? a : b);
+  return shortest < kHintShortNoteMs;
 }
 
 /// Everything [selectHearingHint] reads.
@@ -133,7 +137,41 @@ final class HearingHintInput {
 /// The one hint for [input]. Order (first match wins): permission · headset
 /// microphone · silent microphone · too close · app sound · noisy room ·
 /// short notes · too far · general.
-HearingHint selectHearingHint(HearingHintInput input) => HearingHint.general;
+HearingHint selectHearingHint(HearingHintInput input) {
+  if (input.permissionDenied) return HearingHint.permission;
+  if (input.headsetInput) return HearingHint.headsetMic;
+  if (input.micSilent) return HearingHint.micSilent;
+  final recent = input.recent;
+  // A trait "dominates" when at least kHintDominantShare of the recent
+  // unheard notes has it (never with an empty window).
+  bool dominant(bool Function(HearingObservation o) has) =>
+      recent.isNotEmpty &&
+      recent.where(has).length >= recent.length * kHintDominantShare;
+  bool reasonIs(HearingObservation o, HearingReason a, [HearingReason? b]) =>
+      o.reason == a || o.reason == b;
 
-/// The action that goes with [hint].
-HearingHintAction hearingHintAction(HearingHint hint) => HearingHintAction.none;
+  if (dominant((o) => reasonIs(o, HearingReason.tooLoud))) {
+    return HearingHint.tooClose;
+  }
+  if (dominant((o) => reasonIs(o, HearingReason.appPlayback))) {
+    return HearingHint.appSound;
+  }
+  if (input.room == HearingRoom.noisy &&
+      dominant((o) => reasonIs(o, HearingReason.unclear))) {
+    return HearingHint.noisyRoom;
+  }
+  if (dominant((o) => o.short)) return HearingHint.shortNotes;
+  if (input.room == HearingRoom.quiet &&
+      dominant(
+        (o) => reasonIs(o, HearingReason.noAttack, HearingReason.tooQuiet),
+      )) {
+    return HearingHint.tooFar;
+  }
+  return HearingHint.general;
+}
+
+/// The action that goes with [hint]: only the permission hint has one.
+HearingHintAction hearingHintAction(HearingHint hint) =>
+    hint == HearingHint.permission
+    ? HearingHintAction.openSettings
+    : HearingHintAction.none;

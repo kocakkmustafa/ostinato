@@ -405,12 +405,18 @@ final class HearingMonitor {
   /// player: it only reads, it never changes a mark.
   double? peakLevelDb;
 
+  final List<HearingObservation> _recent = [];
+
   /// The last [kHintWindow] unheard notes with their reasons (never
   /// `skipped`), oldest first; emptied when the card is dismissed.
-  List<HearingObservation> get recentUnheard => const [];
+  List<HearingObservation> get recentUnheard => List.unmodifiable(_recent);
 
   /// Level of the filtered input in dBFS.
-  void observeLevel(double db) => levelDb = db;
+  void observeLevel(double db) {
+    levelDb = db;
+    final peak = peakLevelDb;
+    if (roomFloorDb != null && (peak == null || db > peak)) peakLevelDb = db;
+  }
 
   /// Floor from the count-in (median chunk level).
   static double floorOf(List<double> levels) {
@@ -440,6 +446,10 @@ final class HearingMonitor {
         _unclearAtUs = nowUs;
       }
       if (j.reason == HearingReason.skipped) return;
+      _recent.add(
+        HearingObservation(j.reason ?? HearingReason.unclear, short: short),
+      );
+      if (_recent.length > kHintWindow) _recent.removeAt(0);
       _consecutiveUnheard++;
       _unheard++;
     } else {
@@ -456,6 +466,7 @@ final class HearingMonitor {
 
   void dismissSetupCard(int nowUs) {
     _cardDue = false;
+    _recent.clear();
     _consecutiveUnheard = 0;
     _snoozedUntilUs = nowUs + setupCardSnoozeUs;
   }

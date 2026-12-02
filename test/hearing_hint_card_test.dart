@@ -157,7 +157,9 @@ final List<_Scenario> _cardScenarios = [
   (
     hint: HearingHint.micSilent,
     arrange: (c) {
-      // Digital silence from the fake channel: the peak never left the floor.
+      // The loudest level of the run never rose above the room floor.
+      c.hearing.roomFloorDb = -60;
+      c.hearing.peakLevelDb = -58;
       _feed(c, HearingReason.noAttack);
     },
   ),
@@ -237,7 +239,15 @@ void main() {
           expect(
             find.descendant(
               of: _card,
-              matching: find.bySubtype<ButtonStyleButton>(),
+              // Only "close" (an IconButton) may exist: no text, outlined,
+              // elevated or filled button.
+              matching: find.byWidgetPredicate(
+                (w) =>
+                    w is TextButton ||
+                    w is OutlinedButton ||
+                    w is ElevatedButton ||
+                    w is FilledButton,
+              ),
             ),
             findsNothing,
           );
