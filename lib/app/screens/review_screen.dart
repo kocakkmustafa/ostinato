@@ -85,11 +85,22 @@ final class SessionSummary {
 /// D14 (2026-08-16, O-153): "basit geçmiş listesi yeter" — tek satır,
 /// tek kayıt. Hangi DERS olduğunu adlandırmaz (ContentRepository lookup
 /// gerektirirdi, bu ekran onu almıyor); yalnız NE ZAMAN + NE OLDUĞU.
-/// OST-132 (stub for the red run: still the 24-hour reading).
+/// OST-132: how long ago a session was, in the learner's CALENDAR days (the
+/// date on the phone), not 24-hour spans: a session at 23:50 is "yesterday" at
+/// 00:10, and 47 hours can be two days. `hours` is the elapsed hours (used
+/// only inside the same day). A session dated after [now] (the clock was set
+/// back) is "today": no negative age. Both times are read as local times.
 @visibleForTesting
 ({int days, int hours}) reviewAge(DateTime completedAt, DateTime now) {
-  final age = now.difference(completedAt);
-  return (days: age.inDays, hours: age.inHours);
+  final done = completedAt.toLocal(), current = now.toLocal();
+  // UTC midnights of the two local dates: whole days, never off by a DST hour.
+  final days = DateTime.utc(
+    current.year,
+    current.month,
+    current.day,
+  ).difference(DateTime.utc(done.year, done.month, done.day)).inDays;
+  final hours = current.difference(done).inHours;
+  return (days: days < 0 ? 0 : days, hours: hours < 0 ? 0 : hours);
 }
 
 String _lastSessionLine(BuildContext context, PersistedSession s) {

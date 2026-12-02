@@ -53,8 +53,10 @@ void main() {
 
     test('a month and a year boundary count real calendar days', () {
       expect(
-        reviewAge(DateTime(2026, 12, 31, 23, 30), DateTime(2027, 1, 1, 0, 30))
-            .days,
+        reviewAge(
+          DateTime(2026, 12, 31, 23, 30),
+          DateTime(2027, 1, 1, 0, 30),
+        ).days,
         1,
       );
       expect(
@@ -64,10 +66,7 @@ void main() {
     });
 
     test('a clock set back never gives a negative age', () {
-      final age = reviewAge(
-        DateTime(2026, 11, 5, 9),
-        DateTime(2026, 11, 3, 9),
-      );
+      final age = reviewAge(DateTime(2026, 11, 5, 9), DateTime(2026, 11, 3, 9));
       expect(age.days, 0);
       expect(age.hours, 0);
     });
@@ -151,31 +150,37 @@ void main() {
       expect(log, hasLength(1));
     });
 
-    test('an entry dated after today (clock set back) waits for its day', () async {
-      // Practised on Wednesday 2026-11-04, then the clock goes back to Monday.
-      await fixed(DateTime.utc(2026, 11, 4, 9)).recordOffAppPractice();
-      final monday = await fixed(DateTime.utc(2026, 11, 2, 9)).load();
-      expect(monday.today, LocalDay(2026, 11, 2));
-      expect(monday.practiceDays, 0, reason: 'Wednesday has not come yet');
-      expect(monday.streakWeeks, 0);
-      // A real practice on Monday counts alone; Wednesday still waits.
-      final after = await fixed(
-        DateTime.utc(2026, 11, 2, 10),
-      ).recordOffAppPractice();
-      expect(after.practiceDays, 1);
-      expect(after.todayPracticed, isTrue);
-      // Wednesday arrives: both days count, once each.
-      final wednesday = await fixed(DateTime.utc(2026, 11, 4, 12)).load();
-      expect(wednesday.practiceDays, 2);
-    });
+    test(
+      'an entry dated after today (clock set back) waits for its day',
+      () async {
+        // Practised on Wednesday 2026-11-04, then the clock goes back to Monday.
+        await fixed(DateTime.utc(2026, 11, 4, 9)).recordOffAppPractice();
+        final monday = await fixed(DateTime.utc(2026, 11, 2, 9)).load();
+        expect(monday.today, LocalDay(2026, 11, 2));
+        expect(monday.practiceDays, 0, reason: 'Wednesday has not come yet');
+        expect(monday.streakWeeks, 0);
+        // A real practice on Monday counts alone; Wednesday still waits.
+        final after = await fixed(
+          DateTime.utc(2026, 11, 2, 10),
+        ).recordOffAppPractice();
+        expect(after.practiceDays, 1);
+        expect(after.todayPracticed, isTrue);
+        // Wednesday arrives: both days count, once each.
+        final wednesday = await fixed(DateTime.utc(2026, 11, 4, 12)).load();
+        expect(wednesday.practiceDays, 2);
+      },
+    );
 
-    test('a goal chosen in the "future" does not change the past weeks', () async {
-      await fixed(DateTime.utc(2026, 11, 18, 9)).setGoal(6); // week of 11-16
-      final earlier = await fixed(DateTime.utc(2026, 11, 3, 9)).load();
-      expect(earlier.goal, isNot(6));
-      final later = await fixed(DateTime.utc(2026, 11, 18, 10)).load();
-      expect(later.goal, 6);
-    });
+    test(
+      'a goal chosen in the "future" does not change the past weeks',
+      () async {
+        await fixed(DateTime.utc(2026, 11, 18, 9)).setGoal(6); // week of 11-16
+        final earlier = await fixed(DateTime.utc(2026, 11, 3, 9)).load();
+        expect(earlier.goal, isNot(6));
+        final later = await fixed(DateTime.utc(2026, 11, 18, 10)).load();
+        expect(later.goal, 6);
+      },
+    );
 
     test('the clock set back inside one day keeps the day', () async {
       await fixed(DateTime.utc(2026, 11, 3, 14)).recordOffAppPractice();
