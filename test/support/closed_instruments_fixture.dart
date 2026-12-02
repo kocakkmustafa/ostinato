@@ -27,12 +27,14 @@ Map<String, dynamic> _closedEntry(
   String id,
   String name, {
   String gap = '',
+  String? starter,
   List<Map<String, dynamic>> lessons = const <Map<String, dynamic>>[],
 }) => <String, dynamic>{
   'id': id,
   'displayName': name,
   'status': 'live',
   'rulesetId': id,
+  if (starter != null) 'starterLessonId': starter,
   'blurb': 'Test fixture: an instrument whose course is not open.',
   'honesty': <String, dynamic>{
     'measured': <String>[],
@@ -88,6 +90,9 @@ Future<ContentRepository> loadRepoWithClosedInstruments() async {
         'voice',
         'Voice',
         gap: voiceGapSource,
+        // A scored (posture) starter lesson: the library "start here" strip
+        // shows its "REFERENCE" chip (the shipped guitar starter is a guide).
+        starter: 'voice.foundations.posture',
         lessons: <Map<String, dynamic>>[
           <String, dynamic>{
             'id': 'voice.foundations.camera_space',
@@ -95,6 +100,13 @@ Future<ContentRepository> loadRepoWithClosedInstruments() async {
             'techniques': <String>[],
             'focus': 'setup',
             'minutes': 3,
+          },
+          <String, dynamic>{
+            'id': 'voice.foundations.posture',
+            'displayName': 'How you stand before you sing',
+            'techniques': <String>[],
+            'focus': 'posture',
+            'minutes': 5,
           },
         ],
       ),

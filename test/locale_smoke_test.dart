@@ -59,6 +59,35 @@ void main() {
     expect(find.textContaining('GİTAR · REHBER'), findsOneWidget);
   });
 
+  // OST-016: `catalogName` keeps its voice/piano "arms" wording rule for 2.x
+  // (`app_locale.dart`); the shipped library no longer has those lessons, so
+  // the rule is exercised directly with their ids and English sources.
+  testWidgets('catalogName keeps the posture-reference wording for the arms '
+      'lessons of closed instruments', (tester) async {
+    late List<String> shown;
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('en'),
+        supportedLocales: appSupportedLocales,
+        localizationsDelegates: appLocalizationsDelegates,
+        home: Builder(
+          builder: (context) {
+            shown = <String>[
+              for (final id in <String>[
+                'voice.foundations.arms',
+                'piano.foundations.arms',
+              ])
+                catalogName(context, id, 'Your arms — measured, never graded'),
+            ];
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    expect(shown, everyElement('Your arms — posture reference'));
+    expect(shown, hasLength(2));
+  });
+
   // The closed-course line stays in `lib/` for 2.x: still checked in Turkish
   // with a test-only repository that carries two closed instruments.
   testWidgets('Turkish library shows the closed-course line for closed '

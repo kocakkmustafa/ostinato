@@ -211,6 +211,39 @@ void main() {
       });
     }
 
+    testWidgets('Coming soon page: the back button returns to the caller '
+        '(test-only repository)', (tester) async {
+      tester.view.physicalSize = const Size(390, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await loadClosed(tester);
+      final voice = repo.disciplines.firstWhere((d) => d.id == 'voice');
+      await tester.pumpWidget(
+        host(
+          Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                key: const Key('open-closed'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => InstrumentScreenRoute(discipline: voice),
+                  ),
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const Key('open-closed')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('coming-soon-page-voice')), findsOneWidget);
+      await tester.tap(find.text('‹'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('coming-soon-page-voice')), findsNothing);
+      expect(find.byKey(const Key('open-closed')), findsOneWidget);
+    });
+
     testWidgets('piano page has no written-course link '
         '(test-only repository)', (tester) async {
       tester.view.physicalSize = const Size(390, 3000);
