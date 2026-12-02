@@ -15,6 +15,10 @@ Oran = lcov'da görünen `SF:` dosyalarının (önek: hedefin `prefix`i, varsay�
 `LH` toplamı / `LF` toplamı. Taban `tools/coverage_floor.v1.json`dadır; bugünkü ölçümün
 ALTINA inmez (Kılavuz §4 K3). Taban yükseltmek serbest, düşürmek yeni ölçüm ve Yönetim kararı ister.
 
+Tabanı düşüren (kod silen) PR, `--base` çıktısını (ana dalın lcov'una karşı) PR açıklamasına
+ekler; Yönetim kararı olmadan taban düşürülmez. `--base` henüz CI'ya bağlı değil (aday OST-153:
+ana dal push koşusunun lcov'unu artefakt sakla, PR işinde indirip `--base` ile denetle).
+
 Fail-closed: lcov yok / boş / hedefte eşleşen dosya yok → çıkış 2 (yeşil sayılmaz).
 Çıkış: 0 tamam · 1 taban altı · 2 ölçülemedi.
 """
