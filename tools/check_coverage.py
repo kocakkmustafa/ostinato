@@ -60,9 +60,9 @@ def check(name, lcov_text, targets):
     floor = float(spec["floor"])
     # Taban 0,1 hassasiyetinde yazılır; ölçüm aşağı yuvarlanmış tabana karşı karşılaştırılır.
     if pct + 1e-9 < floor:
-        return 1, (f"⛔ {name}: kapsama %{pct:.2f} < taban %{floor:.1f} "
+        return 1, (f"⛔ {name}: kapsama %{pct:.2f} < taban %{floor:.2f} "
                    f"({lh}/{lf} satır, {n} dosya) — gerileme")
-    return 0, (f"✅ {name}: kapsama %{pct:.2f} ≥ taban %{floor:.1f} ({lh}/{lf} satır, {n} dosya)")
+    return 0, (f"✅ {name}: kapsama %{pct:.2f} ≥ taban %{floor:.2f} ({lh}/{lf} satır, {n} dosya)")
 
 
 def load_targets(path=FLOOR_FILE):

@@ -46,9 +46,18 @@ class CheckCoverageTest(unittest.TestCase):
     def test_repo_floor_file_has_the_three_h8_floors(self):
         t = cc.load_targets()
         self.assertEqual(sorted(t), ['app', 'ostinato_audio', 'ostinato_posture'])
-        self.assertGreaterEqual(t['app']['floor'], 92.3)
-        self.assertGreaterEqual(t['ostinato_audio']['floor'], 94.2)
+        # Kaynak: Denetim Kod §3, iki ondalık (Yönetim kararı 2026-12-02): audio 1683/1787 = %94,18
+        # (Kılavuz '%94,2' yuvarlama), app 22585/24464 = %92,32. Daha altına inmek yeni karar ister.
+        self.assertGreaterEqual(t['app']['floor'], 92.32)
+        self.assertGreaterEqual(t['ostinato_audio']['floor'], 94.18)
         self.assertGreaterEqual(t['ostinato_posture']['floor'], 74.5)
+
+    def test_audio_floor_is_the_measured_1683_of_1787_and_one_line_less_is_red(self):
+        t = cc.load_targets()
+        at = "SF:lib/x.dart\nLF:1787\nLH:1683\nend_of_record\n"
+        lost = "SF:lib/x.dart\nLF:1787\nLH:1682\nend_of_record\n"
+        self.assertEqual(cc.check("ostinato_audio", at, t)[0], 0)
+        self.assertEqual(cc.check("ostinato_audio", lost, t)[0], 1)
 
     def test_cli_missing_lcov_is_2(self):
         out = io.StringIO()
