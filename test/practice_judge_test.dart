@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/practice/loop/hearing_hint.dart';
 import 'package:ostinato/app/practice/loop/metronome.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
@@ -217,6 +218,78 @@ void main() {
       expect(m.state(100 + 1600000), MicStripState.hearing);
       expect(m.meter, closeTo(.833, .01));
       expect(HearingMonitor.floorOf([-50, -70, -60]), -60);
+    });
+
+    NoteJudgement unheardFor(HearingReason r) =>
+        NoteJudgement(PracticeMark.couldNotHear, reason: r);
+
+    test('OST-078: recentUnheard keeps reasons in order, not heard or '
+        'skipped notes', () {
+      final m = HearingMonitor();
+      m.observe(unheardFor(HearingReason.noAttack), 0);
+      m.observe(ok, 1);
+      m.observe(unheardFor(HearingReason.skipped), 2);
+      m.observe(unheardFor(HearingReason.tooLoud), 3, short: true);
+      m.observe(const NoteJudgement(PracticeMark.pending), 4);
+      expect(m.recentUnheard.map((o) => o.reason), [
+        HearingReason.noAttack,
+        HearingReason.tooLoud,
+      ]);
+      expect(m.recentUnheard.map((o) => o.short), [false, true]);
+    });
+
+    test('OST-078: recentUnheard keeps only the last kHintWindow notes', () {
+      final m = HearingMonitor();
+      for (var i = 0; i < kHintWindow + 3; i++) {
+        m.observe(
+          unheardFor(i.isEven ? HearingReason.noAttack : HearingReason.unclear),
+          i,
+        );
+      }
+      expect(m.recentUnheard, hasLength(kHintWindow));
+      // The first three (indexes 0..2) fell out; index 3 is now the oldest.
+      expect(m.recentUnheard.first.reason, HearingReason.unclear);
+      expect(m.recentUnheard.last.reason, HearingReason.noAttack);
+    });
+
+    test('OST-078: the card trigger and the 5 min snooze are unchanged, '
+        'dismissing empties the hint window', () {
+      final m = HearingMonitor();
+      for (var i = 0; i < 3; i++) {
+        m.observe(unheardFor(HearingReason.unclear), i);
+      }
+      expect(m.setupCardDue, isTrue);
+      expect(m.recentUnheard, hasLength(3));
+      m.dismissSetupCard(10);
+      expect(m.setupCardDue, isFalse);
+      expect(m.recentUnheard, isEmpty);
+      for (var i = 0; i < 3; i++) {
+        m.observe(unheardFor(HearingReason.unclear), 20 + i);
+      }
+      expect(m.setupCardDue, isFalse, reason: 'snoozed');
+    });
+
+    test('OST-078: nothing unheard, no hint window and no card', () {
+      final m = HearingMonitor();
+      for (var i = 0; i < 12; i++) {
+        m.observe(ok, i);
+      }
+      expect(m.recentUnheard, isEmpty);
+      expect(m.setupCardDue, isFalse);
+    });
+
+    test('OST-078: peak level counts only after the room floor is known', () {
+      final m = HearingMonitor();
+      m.observeLevel(-20);
+      expect(m.peakLevelDb, isNull, reason: 'no floor yet (count-in)');
+      m.roomFloorDb = -60;
+      m.observeLevel(-58);
+      expect(m.peakLevelDb, -58);
+      m.observeLevel(-40);
+      m.observeLevel(-59);
+      expect(m.peakLevelDb, -40);
+      // The strip state is untouched by the peak.
+      expect(m.state(0), MicStripState.silent);
     });
   });
 
