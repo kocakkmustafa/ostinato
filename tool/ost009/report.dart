@@ -102,10 +102,13 @@ String renderMarkdown(
         ..writeln('| ilk güvenli okuma p50 (ms) | ${_stat(tm['p50'], 0)} |')
         ..writeln('| ilk güvenli okuma p95 (ms) | ${_stat(tm['p95'], 0)} |')
         ..writeln(
-          '| akortlu sınıf (\\|ref\\|≤2 c, n=${tuned['n']}): "akortlu" denen | ${_rate(tuned['akortlu_denen'])} |',
+          '| bant paydası (güvenli okuma ve doğru tel) | ${tun['bant_paydasi_(guvenli+dogru_tel)']} |',
         )
         ..writeln(
-          '| akortsuz sınıf (\\|ref\\|≥8 c, n=${off['n']}): doğru hüküm | ${_rate(off['dogru_hukum_(akortlu_degil+yon_dogru)'])} |',
+          '| akortlu sınıf (\\|ref\\|≤2 c, n=${tuned['n']}, küme=${tuned['kume']}): "akortlu" denen | ${_rate(tuned['akortlu_denen'])} |',
+        )
+        ..writeln(
+          '| akortsuz sınıf (\\|ref\\|≥8 c, n=${off['n']}, küme=${off['kume']}): doğru hüküm | ${_rate(off['dogru_hukum_(akortlu_degil+yon_dogru)'])} |',
         )
         ..writeln(
           '| akortsuz sınıf: yanlış "akortlu" | ${_rate(off['yanlis_akortlu'])} |',
@@ -114,9 +117,17 @@ String renderMarkdown(
           '| akortsuz sınıf: yanlış yön | ${_rate(off['yanlis_yon'])} |',
         )
         ..writeln(
-          '| orta sınıf (2–8 c, n=${mid['n']}): "akortlu" denen | ${_rate(mid['akortlu_denen'])} |',
+          '| orta sınıf (2–8 c, n=${mid['n']}, küme=${mid['kume']}): "akortlu" denen | ${_rate(mid['akortlu_denen'])} |',
         )
-        ..writeln('| tel doğru (otomatik kilit) | ${_rate(tun['tel_dogru'])} |')
+        ..writeln(
+          '| tel doğru (otomatik kilit; küme=${tun['tel_dogru_kume']}) | ${_rate(tun['tel_dogru'])} |',
+        )
+        ..writeln(
+          '| yanlış hüküm (O3: yanlış "akortlu" ∪ yanlış yön ∪ yanlış tel; payda = tüm akort olayı) | ${_rate(tun['yanlis_hukum_(o3)'])} |',
+        )
+        ..writeln(
+          '| yanlış hüküm dökümü | ${jsonEncode(tun['yanlis_hukum_dokumu'])} |',
+        )
         ..writeln();
     }
     for (final (key, suffix) in const [
@@ -146,6 +157,12 @@ String renderMarkdown(
         ..writeln('| yanlış kabul (hedef +12 yt) | ${_rate(w['+12'])} |')
         ..writeln(
           '| yanlış kabul, birleşik (4 hedeften en az biri; payda = nota) | ${_rate(nj['yanlis_kabul_birlesik'])} |',
+        )
+        ..writeln(
+          '| yanlış hüküm (O3: yanlış ret ∪ birleşik yanlış kabul; payda = yanlış hedef denenen nota) | ${_rate(nj['yanlis_hukum_(o3)'])} |',
+        )
+        ..writeln(
+          '| yanlış hüküm dökümü | ${jsonEncode(nj['yanlis_hukum_dokumu'])} |',
         )
         ..writeln();
     }

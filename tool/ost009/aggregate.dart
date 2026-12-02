@@ -74,14 +74,22 @@ Map<String, Object?> _tuningBlock(List<TuningResult> rs) {
   }
   Map<String, Object?> pct(Map<String, List<double>> m, double q) =>
       percentileCi(m.values.toList(), q).toJson();
-  final tuned = safe.where((r) => r.bandClass == BandClass.tuned).toList();
-  final off = safe.where((r) => r.bandClass == BandClass.off).toList();
-  final mid = safe.where((r) => r.bandClass == BandClass.mid).toList();
+  // Bant paydası = güvenli okuma VE doğru tel: ürün başka teli seçtiyse okunan
+  // cent o telin sapmasıdır, hedefin bant kararı değildir (yanlış tel A5'te ve
+  // O3 yanlış hükmünde sayılır).
+  final banded = rs.where((r) => r.inBandDenominator).toList();
+  final tuned = banded.where((r) => r.bandClass == BandClass.tuned).toList();
+  final off = banded.where((r) => r.bandClass == BandClass.off).toList();
+  final mid = banded.where((r) => r.bandClass == BandClass.mid).toList();
   final withString = safe.where((r) => r.stringRight != null).toList();
+  final wrongInTune = rs.where((r) => r.falseInTune).length;
+  final wrongDir = rs.where((r) => r.wrongDirection).length;
+  final wrongStr = rs.where((r) => r.wrongString).length;
   return {
     'olay': rs.length,
     'kume': _clusters(rs.map((r) => r.recordingId)),
     'guvenli_okuma': safe.length,
+    'bant_paydasi_(guvenli+dogru_tel)': banded.length,
     'ret': _rate(rs.length - safe.length, rs.length),
     'ret_nedeni_(son_okuma_turu)':
         (retReasons.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
@@ -98,6 +106,7 @@ Map<String, Object?> _tuningBlock(List<TuningResult> rs) {
     'bant': {
       'akortlu_sinif_(|ref|<=2c)': {
         'n': tuned.length,
+        'kume': _clusters(tuned.map((r) => r.recordingId)),
         'akortlu_denen': _rate(
           tuned.where((r) => r.bandRight == true).length,
           tuned.length,
@@ -105,6 +114,7 @@ Map<String, Object?> _tuningBlock(List<TuningResult> rs) {
       },
       'akortsuz_sinif_(|ref|>=8c)': {
         'n': off.length,
+        'kume': _clusters(off.map((r) => r.recordingId)),
         'dogru_hukum_(akortlu_degil+yon_dogru)': _rate(
           off.where((r) => r.bandRight == true).length,
           off.length,
@@ -122,6 +132,7 @@ Map<String, Object?> _tuningBlock(List<TuningResult> rs) {
       },
       'orta_sinif_(2<|ref|<8c)': {
         'n': mid.length,
+        'kume': _clusters(mid.map((r) => r.recordingId)),
         'akortlu_denen': _rate(
           mid.where((r) => r.readoutKind == TunerReadoutKind.inTune).length,
           mid.length,
@@ -132,6 +143,15 @@ Map<String, Object?> _tuningBlock(List<TuningResult> rs) {
       withString.where((r) => r.stringRight == true).length,
       withString.length,
     ),
+    'tel_dogru_kume': _clusters(withString.map((r) => r.recordingId)),
+    // O3 "yanlış hüküm" (plan §6): yanlış "akortlu" ∪ yanlış yön ∪ yanlış tel;
+    // payda = TÜM akort olayı (ret dahil: çekimserlik hata değildir).
+    'yanlis_hukum_(o3)': _rate(wrongInTune + wrongDir + wrongStr, rs.length),
+    'yanlis_hukum_dokumu': {
+      'yanlis_akortlu': wrongInTune,
+      'yanlis_yon': wrongDir,
+      'yanlis_tel': wrongStr,
+    },
   };
 }
 
@@ -149,9 +169,11 @@ Map<String, Object?> _noteJudgeBlock(List<NoteResult> rs) {
   // BİRİNDE "doğru" denmesi; payda = yanlış hedef denenen nota sayısı (aynı
   // sesi paylaşan denemeler bağımsız sayılmaz). OST-073 kapısı bunu kullanır.
   final tried = rs.where((r) => r.wrong.isNotEmpty).toList();
-  final anyAccepted = tried
-      .where((r) => r.wrong.values.any((m) => m == PracticeMark.correct))
-      .length;
+  final anyAccepted = tried.where((r) => r.wrongAccepted).length;
+  // O3 yanlış hükmü (plan §6): yanlış ret ∪ birleşik yanlış kabul, payda =
+  // yanlış hedef denenen nota. İki neden ayrıca dökülür (kesişim: ikisi birden).
+  final wrongRej = tried.where((r) => r.wrongRejected).length;
+  final wrongVer = tried.where((r) => r.wrongVerdict).length;
   final couldNot = <String, int>{};
   for (final r in rs.where((r) => r.mark == PracticeMark.couldNotHear)) {
     final k = r.reasonName ?? 'neden yok';
@@ -173,6 +195,12 @@ Map<String, Object?> _noteJudgeBlock(List<NoteResult> rs) {
       '+12': wrong(12),
     },
     'yanlis_kabul_birlesik': _rate(anyAccepted, tried.length),
+    'yanlis_hukum_(o3)': _rate(wrongVer, tried.length),
+    'yanlis_hukum_dokumu': {
+      'yanlis_ret': wrongRej,
+      'yanlis_kabul_birlesik': anyAccepted,
+      'ikisi_birden': wrongRej + anyAccepted - wrongVer,
+    },
   };
 }
 

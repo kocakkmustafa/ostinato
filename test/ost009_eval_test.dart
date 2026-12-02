@@ -188,6 +188,45 @@ void defineOst009Tests(EngineFn engine) {
       expect(c.lo == a.lo && c.hi == a.hi, isFalse, reason: 'tohum etkili');
     });
 
+    test('bootstrap altın değer: planın tohumu (20261202) ve 10.000 çekim', () {
+      // Elle hesaplanabilen uç durumlar (rastgelelikten bağımsız):
+      //  • tek küme → her yeniden örnekleme aynı kümeyi seçer: GA = nokta;
+      //  • tüm değerler eşit → GA = o değer.
+      final one = percentileCi([
+        [1.0, 2.0, 3.0, 4.0],
+      ], 0.5);
+      expect(one.point, 2.5);
+      expect(one.lo, 2.5);
+      expect(one.hi, 2.5);
+      final flat = percentileCi([
+        [2.0, 2.0],
+        [2.0],
+        [2.0, 2.0, 2.0],
+      ], 0.95);
+      expect([flat.point, flat.lo, flat.hi], [2.0, 2.0, 2.0]);
+      // Düzenek sabitleri plan §4 ile aynı.
+      expect(kBootstrapSeed, 20261202);
+      expect(kBootstrapIterations, 10000);
+      // Altın değer: Dart `Random(20261202)` dizisiyle ilk koşudan SABİTLENDİ
+      // (bağımsız elle hesap yoktur; Dart rastgele-sayı üretecinin ya da
+      // bootstrap algoritmasının değişmesini yakalayan gerileme sabitidir).
+      final g = percentileCi([
+        [1.0, 1.2, 0.9],
+        [2.0, 2.2],
+        [0.5, 0.6, 0.7, 0.4],
+        [3.0],
+        [1.7, 1.9, 2.4],
+        [0.3, 0.35],
+        [2.8, 3.1, 2.6, 3.3],
+        [1.1],
+        [0.8, 0.95],
+        [4.0, 3.7],
+      ], 0.9);
+      expect(g.point, closeTo(3.24, 1e-9)); // tip 7: 3,1 + 0,7·(3,3−3,1)
+      expect(g.lo, closeTo(2.06, 1e-9));
+      expect(g.hi, closeTo(4.0, 1e-9));
+    });
+
     test('hücre toplama: ret ve yanlış akortlu oranı elle hesaplanır', () {
       final out = EvalOutput()
         ..recordings['r1'] = _rec('r1', const [])
@@ -423,21 +462,106 @@ void defineOst009Tests(EngineFn engine) {
         final err = (a['mutlak_hata_cent'] as Map)['medyan'] as Map;
         expect(err['n'], 3);
         expect(err['deger'], closeTo(2.0, 1e-9));
+        // F1: yanlış tel (h) bant paydasından DÜŞER; payda = güvenli + doğru tel.
+        expect(a['bant_paydasi_(guvenli+dogru_tel)'], 3); // a, b, c
         final off =
             (a['bant'] as Map)['akortsuz_sinif_(|ref|>=8c)']
                 as Map<String, Object?>;
-        expect(off['n'], 4); // a, b, c, h güvenli
+        expect(off['n'], 3); // a, b, c (h değil)
+        expect(off['kume'], 2); // F8: a,b → r1; c → r2
         expect(
           (off['dogru_hukum_(akortlu_degil+yon_dogru)'] as Map)['basari'],
-          2,
-        ); // a, h
+          1,
+        ); // yalnız a (h artık "doğru hüküm" sayılmaz)
         expect((off['yanlis_akortlu'] as Map)['basari'], 1); // c
         expect((off['yanlis_yon'] as Map)['basari'], 1); // b
         final tel = a['tel_dogru'] as Map;
         expect(tel['basari'], 3);
         expect(tel['n'], 4);
+        expect(a['tel_dogru_kume'], 2);
+        // F3: yanlış hüküm = yanlış "akortlu" (c) ∪ yanlış yön (b) ∪ yanlış tel
+        // (h); payda = tüm akort olayı (6; ret dahil). Çekimserlik sayılmaz.
+        final wv = a['yanlis_hukum_(o3)'] as Map;
+        expect(wv['basari'], 3);
+        expect(wv['n'], 6);
+        expect(a['yanlis_hukum_dokumu'], {
+          'yanlis_akortlu': 1,
+          'yanlis_yon': 1,
+          'yanlis_tel': 1,
+        });
       },
     );
+
+    test('F1: yanlış telde bant kararı verilmez (akortlu/akortsuz sınıf)', () {
+      TuningResult w(
+        double ref,
+        TunerReadoutKind kind, {
+        bool stringRight = false,
+        TuneDirection dir = TuneDirection.none,
+      }) => TuningResult(
+        recordingId: 'r',
+        eventId: 'e',
+        type: EventType.tuning,
+        refCents: ref,
+        bandClass: bandClassOf(ref),
+        safe: true,
+        ticks: 1,
+        firstSafeMs: 250,
+        readoutKind: kind,
+        readoutCents: 0.5,
+        direction: dir,
+        stringRight: stringRight,
+      );
+      // Akortsuz hedef (12 c), ürün BAŞKA telde "akortlu" gösterdi: bu hedefin
+      // yanlış "akortlu"sı değildir, yanlış teldir.
+      final a = w(12, TunerReadoutKind.inTune);
+      expect(a.wrongString, isTrue);
+      expect(a.inBandDenominator, isFalse);
+      expect(a.falseInTune, isFalse);
+      expect(a.wrongDirection, isFalse);
+      expect(a.bandRight, isNull);
+      expect(a.absErrorCents, isNull);
+      expect(a.wrongVerdict, isTrue);
+      // Akortlu hedef (0 c), başka tel: "akortlu denen" sayılmaz, hata sayılmaz.
+      final b = w(0, TunerReadoutKind.inTune);
+      expect(b.bandRight, isNull);
+      expect(b.wrongString, isTrue);
+      // Aynı okuma doğru telde: bant kararları devreye girer.
+      final c = w(12, TunerReadoutKind.inTune, stringRight: true);
+      expect(c.falseInTune, isTrue);
+      expect(c.wrongString, isFalse);
+      expect(c.bandRight, isFalse);
+      final d = w(
+        12,
+        TunerReadoutKind.measured,
+        stringRight: true,
+        dir: TuneDirection.tighten,
+      );
+      expect(d.wrongDirection, isTrue);
+      expect(d.falseInTune, isFalse);
+      expect(d.wrongVerdict, isTrue);
+      final e = w(
+        12,
+        TunerReadoutKind.measured,
+        stringRight: true,
+        dir: TuneDirection.loosen,
+      );
+      expect(e.wrongVerdict, isFalse);
+      expect(e.bandRight, isTrue);
+      // Çekimserlik (güvenli okuma yok) yanlış hüküm değildir.
+      const rej = TuningResult(
+        recordingId: 'r',
+        eventId: 'x',
+        type: EventType.tuning,
+        refCents: 12,
+        bandClass: BandClass.off,
+        safe: false,
+        ticks: 4,
+        endKind: 'couldNotMeasure',
+      );
+      expect(rej.wrongVerdict, isFalse);
+      expect(rej.bandRight, isNull);
+    });
 
     test('nota: birleşik yanlış kabul ve "duyulamadı" nedeni elle hesaplı', () {
       final out = EvalOutput()..recordings['r'] = _rec('r', const []);
@@ -481,6 +605,53 @@ void defineOst009Tests(EngineFn engine) {
       expect(comb['basari'], 2); // a, c
       expect(comb['n'], 5); // f hariç
       expect(j['duyulamadi_nedeni'], {'noAttack': 2, 'tooQuiet': 1});
+      // F3: yanlış hüküm = yanlış ret ∪ birleşik yanlış kabul; payda = yanlış
+      // hedef denenen nota (5). f yanlış ret ama denenmedi → paydada yok.
+      final wv = j['yanlis_hukum_(o3)'] as Map;
+      expect(wv['basari'], 2); // a, c (yanlış kabul)
+      expect(wv['n'], 5);
+    });
+
+    test('nota: O3 yanlış hüküm, yanlış ret ∪ yanlış kabul; kesişim 1 kez', () {
+      final out = EvalOutput()..recordings['r'] = _rec('r', const []);
+      NoteResult n(
+        String id,
+        PracticeMark mark,
+        Map<int, PracticeMark> wrong,
+      ) => NoteResult(
+        recordingId: 'r',
+        eventId: id,
+        targetMidi: 64,
+        mark: mark,
+        wrong: wrong,
+        observedMidi: null,
+        observationHit: false,
+        observationReason: 'x',
+      );
+      const cNo = PracticeMark.couldNotHear;
+      const ok = PracticeMark.correct;
+      const diff = PracticeMark.differentNote;
+      final none = {-12: cNo, -1: cNo, 1: cNo, 12: cNo};
+      out.notes.addAll([
+        n('a', ok, none), // hata yok
+        n('b', diff, none), // yanlış ret
+        n('c', ok, {...none, -1: ok}), // yanlış kabul
+        n('d', diff, {...none, 1: ok}), // ikisi birden
+        n('e', cNo, none), // çekimserlik: hata değil
+        n('f', diff, const {}), // yanlış hedef denenmedi → paydada yok
+      ]);
+      final cell =
+          (aggregate(out, label: 'TEST')['hucreler'] as List).single
+              as Map<String, Object?>;
+      final j = cell['nota_pratik'] as Map<String, Object?>;
+      final wv = j['yanlis_hukum_(o3)'] as Map;
+      expect(wv['basari'], 3); // b, c, d
+      expect(wv['n'], 5); // a–e
+      expect(j['yanlis_hukum_dokumu'], {
+        'yanlis_ret': 2, // b, d
+        'yanlis_kabul_birlesik': 2, // c, d
+        'ikisi_birden': 1, // d
+      });
     });
   });
 
@@ -764,7 +935,11 @@ void defineOst009Tests(EngineFn engine) {
       // 9 c > 5 c bandı: "akortlu değil", + yön → gevşet
       expect(r.readoutKind, TunerReadoutKind.measured);
       expect(r.bandRight, isTrue);
-      expect(r.firstSafeMs, isNotNull);
+      // F11: betikli motor ilk tick'te (olaydan 250 ms sonra) güvenli okuma
+      // verir → ilk güvenli okuma süresi TAM 250 ms, tick sayısı 1.
+      expect(r.firstSafeMs, 250.0);
+      expect(r.ticks, 1);
+      expect(r.stringRight, isTrue);
     });
 
     test('onset: betikli atak listesinden eşleşme sayıları', () {

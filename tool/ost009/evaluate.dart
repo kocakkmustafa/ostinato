@@ -142,10 +142,18 @@ final class TuningResult {
       ? null
       : (readoutCents! - refCents).abs();
 
+  /// Ürün (otomatik kipte) hedefin DEĞİL başka bir telin okumasını gösterdi.
+  bool get wrongString => safe && stringRight == false;
+
+  /// Bant kararının paydasına girer mi: güvenli okuma VE doğru tel. Yanlış
+  /// telde okunan cent başka bir telin sapmasıdır; hedefin bant kararı
+  /// değildir (yanlış tel ayrı oranda, A5, ve O3 yanlış hükmünde sayılır).
+  bool get inBandDenominator => safe && stringRight != false;
+
   /// Bant kararı doğru mu: akortlu sınıf → "akortlu"; akortsuz sınıf →
-  /// "akortlu değil" ve yön doğru. Orta sınıf için null (ayrı sütun).
+  /// "akortlu değil" ve yön doğru. Orta sınıf ve yanlış tel için null.
   bool? get bandRight {
-    if (!safe) return null;
+    if (!inBandDenominator) return null;
     switch (bandClass) {
       case BandClass.tuned:
         return readoutKind == TunerReadoutKind.inTune;
@@ -160,11 +168,24 @@ final class TuningResult {
     }
   }
 
-  /// Yanlış "akortlu": referans ≥ 8 c uzakken "akortlu" denmesi.
+  /// Yanlış "akortlu": referans ≥ 8 c uzakken (doğru telde) "akortlu" denmesi.
   bool get falseInTune =>
-      safe &&
+      inBandDenominator &&
       bandClass == BandClass.off &&
       readoutKind == TunerReadoutKind.inTune;
+
+  /// Yanlış yön: referans ≥ 8 c uzakken (doğru telde) "akortlu" denmediği
+  /// halde yanlış yön (ya da yön göstermeyen okuma) verilmesi.
+  bool get wrongDirection =>
+      inBandDenominator &&
+      bandClass == BandClass.off &&
+      !falseInTune &&
+      bandRight == false;
+
+  /// O3 "yanlış hüküm" (plan §6): yanlış "akortlu" ∪ yanlış yön ∪ yanlış tel.
+  /// Üçü birbirinden ayrıktır (yanlış tel bant payından dışlanır). Çekimserlik
+  /// ("emin değilim") yanlış hüküm DEĞİLDİR.
+  bool get wrongVerdict => falseInTune || wrongDirection || wrongString;
 }
 
 /// Olayın ön ayarı (hücrenin enstrümanından).
@@ -284,6 +305,17 @@ final class NoteResult {
   final double? prevGapMs, nextGapMs;
 
   bool get isolated => isIsolatedNote(prevGapMs, nextGapMs);
+
+  /// Aynı ses için denenen yanlış hedeflerden en az birinde "doğru" denmesi
+  /// (birleşik yanlış kabul, N4).
+  bool get wrongAccepted => wrong.values.any((m) => m == PracticeMark.correct);
+
+  /// Yanlış ret: doğru hedefte "farklı nota" (N2).
+  bool get wrongRejected => mark == PracticeMark.differentNote;
+
+  /// O3 yanlış hükmü (plan §6): yanlış ret ∪ birleşik yanlış kabul. Payda:
+  /// yanlış hedef denenen nota (`wrong` boş değil). "Duyulamadı" hata değildir.
+  bool get wrongVerdict => wrongRejected || wrongAccepted;
 
   /// Doğru hedefle `judgeNote` kararı.
   final PracticeMark mark;
