@@ -75,7 +75,10 @@ fn assert_reading(name: &str, r: &PitchReading, t_end: i64, f0: Option<f64>, per
         (None, None) => {}
         (Some(a), Some(b)) => {
             let c = cents(a, b).abs();
-            assert!(c <= threshold("yin.f0_cents"), "{name}: f0 {a} vs {b} ({c} cent)");
+            assert!(
+                c <= threshold("yin.f0_cents"),
+                "{name}: f0 {a} vs {b} ({c} cent)"
+            );
         }
         (a, b) => panic!("{name}: f0 {a:?} vs {b:?}"),
     }
@@ -136,8 +139,16 @@ fn rust_yin_matches_dart_fixture_windows_on_golden_excerpts() {
             let t_us = (i as f64 * 1_000_000.0 / SR as f64).round() as i64;
             let r = src.analyze(&x[i..i + 4096], SR, t_us).unwrap();
             let fx = &wins[w];
-            assert_eq!(fx["tStartUs"].as_i64().unwrap(), r.t_start_us, "{id}[{w}] tStartUs");
-            assert_eq!(fx["tEndUs"].as_i64().unwrap(), r.t_end_us, "{id}[{w}] tEndUs");
+            assert_eq!(
+                fx["tStartUs"].as_i64().unwrap(),
+                r.t_start_us,
+                "{id}[{w}] tStartUs"
+            );
+            assert_eq!(
+                fx["tEndUs"].as_i64().unwrap(),
+                r.t_end_us,
+                "{id}[{w}] tEndUs"
+            );
             match (fx["f0Hz"].as_f64(), r.f0_hz) {
                 (None, None) => nulls += 1,
                 (Some(a), Some(b)) => {
@@ -176,7 +187,14 @@ fn rust_yin_matches_dart_branch_cases() {
     let r = yin(None).analyze(&s440, SR, 0).unwrap();
     assert_reading("C1 noprior", &r, end, Some(440.01821562940586), per, rms);
     let r = yin(Some(220.0)).analyze(&s440, SR, 0).unwrap();
-    assert_reading("C2 octave down", &r, end, Some(220.00910781470293), per, rms);
+    assert_reading(
+        "C2 octave down",
+        &r,
+        end,
+        Some(220.00910781470293),
+        per,
+        rms,
+    );
     let r = yin(Some(880.0)).analyze(&s440, SR, 0).unwrap();
     assert_reading("C3 octave up", &r, end, Some(880.0364312588117), per, rms);
     let r = yin(Some(65.406)).analyze(&s440, SR, 0).unwrap();
@@ -184,15 +202,35 @@ fn rust_yin_matches_dart_branch_cases() {
     let r = yin(Some(261.63)).analyze(&s440, SR, 0).unwrap();
     assert_reading("C5 prior mismatch", &r, end, None, per, rms);
     let r = yin(Some(392.0)).analyze(&s440, SR, 0).unwrap();
-    assert_reading("C5b near prior", &r, end, Some(440.01821562940586), per, rms);
+    assert_reading(
+        "C5b near prior",
+        &r,
+        end,
+        Some(440.01821562940586),
+        per,
+        rms,
+    );
 
     let r = yin(None).analyze(&vec![0.0; 4096], SR, 5).unwrap();
     assert_reading("C6 silence", &r, 92_885, None, 0.0, -160.0);
-    let r = yin(None).analyze(&sine(440.0, SR, 100, 0.5), SR, 7).unwrap();
+    let r = yin(None)
+        .analyze(&sine(440.0, SR, 100, 0.5), SR, 7)
+        .unwrap();
     assert_reading("C7 short window", &r, 2_275, None, 0.0, -9.02106377045084);
-    let r = yin(None).analyze(&sine(1500.0, SR, 4096, 0.5), SR, 0).unwrap();
-    assert_reading("C8 harmonic lock", &r, end, Some(750.0834199883321), 0.9990905754979261, -9.029892619279508);
-    let r = yin(None).analyze(&sine(40.0, SR, 4096, 0.5), SR, 0).unwrap();
+    let r = yin(None)
+        .analyze(&sine(1500.0, SR, 4096, 0.5), SR, 0)
+        .unwrap();
+    assert_reading(
+        "C8 harmonic lock",
+        &r,
+        end,
+        Some(750.0834199883321),
+        0.9990905754979261,
+        -9.029892619279508,
+    );
+    let r = yin(None)
+        .analyze(&sine(40.0, SR, 4096, 0.5), SR, 0)
+        .unwrap();
     assert_reading("C8b below range", &r, end, None, 0.0, -9.071502566532104);
 
     let custom = YinPitchSource::new(YinConfig {
@@ -202,11 +240,27 @@ fn rust_yin_matches_dart_branch_cases() {
         ..YinConfig::default()
     })
     .unwrap();
-    let r = custom.analyze(&sine(220.0, 16000, 2048, 0.5), 16000, 1000).unwrap();
-    assert_reading("C9 custom config", &r, 129_000, Some(220.01479586181586), 0.9997252496053509, -9.043506961214424);
+    let r = custom
+        .analyze(&sine(220.0, 16000, 2048, 0.5), 16000, 1000)
+        .unwrap();
+    assert_reading(
+        "C9 custom config",
+        &r,
+        129_000,
+        Some(220.01479586181586),
+        0.9997252496053509,
+        -9.043506961214424,
+    );
 
     let r = yin(None).analyze(&s440, -SR, 0).unwrap();
-    assert_reading("C10 negative sample rate", &r, -92_880, None, 0.0, -9.023085221358645);
+    assert_reading(
+        "C10 negative sample rate",
+        &r,
+        -92_880,
+        None,
+        0.0,
+        -9.023085221358645,
+    );
     let r = yin(None).analyze(&lcg(4096), SR, 0).unwrap();
     assert_reading("C11 noise", &r, end, None, 0.0, -4.812862349306119);
     let r = yin(None).analyze(&[], SR, 3).unwrap();
@@ -214,7 +268,14 @@ fn rust_yin_matches_dart_branch_cases() {
     let r = yin(Some(110.0))
         .analyze(&sine(110.0, SR, 4096, 0.01), SR, 0)
         .unwrap();
-    assert_reading("C13 quiet low note", &r, end, Some(110.00029525232387), 0.9999990317194309, -43.02505316731105);
+    assert_reading(
+        "C13 quiet low note",
+        &r,
+        end,
+        Some(110.00029525232387),
+        0.9999990317194309,
+        -43.02505316731105,
+    );
     let nan: Vec<f64> = (0..4096)
         .map(|i| {
             if i == 100 {
@@ -234,9 +295,18 @@ fn rust_yin_rejects_where_dart_throws() {
     // Dart: `(Infinity/NaN).round()` UnsupportedError.
     assert!(yin(None).analyze(&s440, 0, 0).is_err(), "sampleRate 0");
     assert!(yin(Some(0.0)).analyze(&s440, SR, 0).is_err(), "prior 0");
-    assert!(yin(Some(-5.0)).analyze(&s440, SR, 0).is_err(), "prior negatif");
-    assert!(yin(Some(f64::NAN)).analyze(&s440, SR, 0).is_err(), "prior NaN");
-    assert!(yin(Some(f64::INFINITY)).analyze(&s440, SR, 0).is_err(), "prior Inf");
+    assert!(
+        yin(Some(-5.0)).analyze(&s440, SR, 0).is_err(),
+        "prior negatif"
+    );
+    assert!(
+        yin(Some(f64::NAN)).analyze(&s440, SR, 0).is_err(),
+        "prior NaN"
+    );
+    assert!(
+        yin(Some(f64::INFINITY)).analyze(&s440, SR, 0).is_err(),
+        "prior Inf"
+    );
     // Önsel yalnız bir f0 bulunduğunda kullanılır: sessizlikte hata YOK (Dart da atmaz).
     assert!(yin(Some(0.0)).analyze(&vec![0.0; 4096], SR, 0).is_ok());
 }
@@ -244,12 +314,31 @@ fn rust_yin_rejects_where_dart_throws() {
 #[test]
 fn config_validation_matches_dart_asserts() {
     let bad = |c: YinConfig| YinPitchSource::new(c).is_err();
-    assert!(bad(YinConfig { min_hz: 0.0, ..YinConfig::default() }));
-    assert!(bad(YinConfig { min_hz: -1.0, ..YinConfig::default() }));
-    assert!(bad(YinConfig { min_hz: 500.0, max_hz: 500.0, ..YinConfig::default() }));
-    assert!(bad(YinConfig { threshold: 0.0, ..YinConfig::default() }));
-    assert!(bad(YinConfig { threshold: 1.0, ..YinConfig::default() }));
-    assert!(bad(YinConfig { threshold: f64::NAN, ..YinConfig::default() }));
+    assert!(bad(YinConfig {
+        min_hz: 0.0,
+        ..YinConfig::default()
+    }));
+    assert!(bad(YinConfig {
+        min_hz: -1.0,
+        ..YinConfig::default()
+    }));
+    assert!(bad(YinConfig {
+        min_hz: 500.0,
+        max_hz: 500.0,
+        ..YinConfig::default()
+    }));
+    assert!(bad(YinConfig {
+        threshold: 0.0,
+        ..YinConfig::default()
+    }));
+    assert!(bad(YinConfig {
+        threshold: 1.0,
+        ..YinConfig::default()
+    }));
+    assert!(bad(YinConfig {
+        threshold: f64::NAN,
+        ..YinConfig::default()
+    }));
     let ok = YinPitchSource::new(YinConfig::default()).unwrap();
     assert_eq!(ok.range(), (55.0, 1200.0));
     assert_eq!(YinConfig::default().threshold, 0.15);
@@ -259,7 +348,9 @@ fn config_validation_matches_dart_asserts() {
 
 #[test]
 fn pitch_reading_helpers() {
-    let r = yin(None).analyze(&sine(440.0, SR, 4096, 0.5), SR, 10).unwrap();
+    let r = yin(None)
+        .analyze(&sine(440.0, SR, 4096, 0.5), SR, 10)
+        .unwrap();
     assert!(r.has_pitch());
     assert_eq!(r.window_length_us(), r.t_end_us - r.t_start_us);
     let none = yin(None).analyze(&[], SR, 0).unwrap();

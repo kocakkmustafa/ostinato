@@ -189,8 +189,7 @@ fn parabolic_interpolation(cmnd: &[f64], tau: usize) -> f64 {
     if tau == 0 || tau + 1 >= cmnd.len() {
         return tau as f64;
     }
-    let (Some(&s0), Some(&s1), Some(&s2)) =
-        (cmnd.get(tau - 1), cmnd.get(tau), cmnd.get(tau + 1))
+    let (Some(&s0), Some(&s1), Some(&s2)) = (cmnd.get(tau - 1), cmnd.get(tau), cmnd.get(tau + 1))
     else {
         return tau as f64;
     };
