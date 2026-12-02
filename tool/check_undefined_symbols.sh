@@ -106,9 +106,95 @@ sysconf
 write
 writev
 '
-# Mach-O: iOS ölçümünden (cargo-ios / flutter build ios) sonra doldurulur.
-# Boş kaldığı sürece Mach-O denetimi (yalnız --list dışında) çıkış 2 verir.
-ALLOWED_MACHO=''
+# Mach-O: iOS cihaz (aarch64-apple-ios) ve simülatör (aarch64-apple-ios-sim)
+# .dylib'lerinden (rust_size_report.sh cargo-ios, release, panic=unwind; 2026-12-02);
+# ikisi AYNI 81 sembol, ağ sembolü YOK. Ad, `nm -u -j` çıktısından BAŞTAKİ BİR "_"
+# atılarak yazılır (bu yüzden `__error`, `_dyld_*`, `_Unwind_*`, `_tlv_*` iki "_"lı
+# görünür). Gizlilik-kategorisi (xcprivacy) etkili olanlar: fstat (dosya zaman damgası),
+# clock_gettime (bilgi). Boş kalırsa Mach-O denetimi (yalnız --list dışında) çıkış 2 verir.
+ALLOWED_MACHO='
+__error
+__sincos_stret
+_dyld_get_image_header
+_dyld_get_image_name
+_dyld_get_image_vmaddr_slide
+_dyld_image_count
+_tlv_atexit
+_tlv_bootstrap
+_Unwind_Backtrace
+_Unwind_DeleteException
+_Unwind_GetDataRelBase
+_Unwind_GetIP
+_Unwind_GetIPInfo
+_Unwind_GetLanguageSpecificData
+_Unwind_GetRegionStart
+_Unwind_GetTextRelBase
+_Unwind_RaiseException
+_Unwind_Resume
+_Unwind_SetGR
+_Unwind_SetIP
+abort
+bzero
+calloc
+CCRandomGenerateBytes
+clock_gettime
+close
+closedir
+dirfd
+dispatch_release
+dispatch_semaphore_create
+dispatch_semaphore_signal
+dispatch_semaphore_wait
+dispatch_time
+dyld_stub_binder
+free
+fstat
+getcwd
+getenv
+hypot
+malloc
+memcmp
+memcpy
+memmove
+memset
+mmap
+munmap
+open
+opendir
+posix_memalign
+pow
+pthread_attr_destroy
+pthread_attr_init
+pthread_attr_setstacksize
+pthread_cond_broadcast
+pthread_cond_destroy
+pthread_cond_signal
+pthread_cond_timedwait_relative_np
+pthread_cond_wait
+pthread_create
+pthread_detach
+pthread_join
+pthread_mutex_destroy
+pthread_mutex_init
+pthread_mutex_lock
+pthread_mutex_trylock
+pthread_mutex_unlock
+pthread_mutexattr_destroy
+pthread_mutexattr_init
+pthread_mutexattr_settype
+pthread_setname_np
+pthread_threadid_np
+puts
+readdir
+realloc
+sched_yield
+strcmp
+strerror_r
+strlen
+sysconf
+write
+writev
+'
 
 find_llvm_nm() {
   if [ -n "${LLVM_NM:-}" ] && [ -x "${LLVM_NM}" ]; then echo "${LLVM_NM}"; return; fi
