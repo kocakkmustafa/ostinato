@@ -141,6 +141,27 @@ void main() {
     },
   );
 
+  test('varsayılan yükleyici: köprü ZATEN başlatılmışsa ikinci init denenmez, '
+      'yükleme başarılı sayılır (yedeğe düşüş yok)', () async {
+    final fallback = SentinelAnalyzer();
+    final native = SentinelAnalyzer();
+    // Birden çok örnek aynı süreçte: hiçbiri "iki kez init" hatasıyla Dart'a
+    // kalıcı düşmemeli.
+    final a = RustAudioAnalyzer(fallback: fallback, native: native);
+    final b = RustAudioAnalyzer(fallback: fallback, native: native);
+    await expectLater(
+      a.judgeNote(request(take())),
+      completion(same(SentinelAnalyzer.judgement)),
+    );
+    await expectLater(
+      b.judgeNote(request(take())),
+      completion(same(SentinelAnalyzer.judgement)),
+    );
+    expect(native.calls, 2);
+    expect(fallback.calls, 0);
+    expect(a.fallbackCount + b.fallbackCount, 0);
+  });
+
   test('panikten sonra köprü sağlam: add ve ikinci panik çalışır', () async {
     final native = PanickingNative();
     final a = RustAudioAnalyzer(

@@ -13,7 +13,14 @@ import 'package:ostinato_audio/ostinato_audio.dart';
 /// Loads the Rust bridge. Throws when it cannot (missing library, ABI skew).
 typedef RustLoader = Future<void> Function();
 
-Future<void> _defaultLoader() => RustLib.init();
+/// `RustLib` is process-global and refuses a second `init`. Another instance
+/// (or other startup code) may already have initialised it, which is a
+/// success for this one, not a load failure.
+Future<void> _defaultLoader() async {
+  // ignore: invalid_use_of_internal_member
+  if (RustLib.instance.initialized) return;
+  await RustLib.init();
+}
 
 /// Decorator: Rust first, Dart on any failure at the boundary.
 ///

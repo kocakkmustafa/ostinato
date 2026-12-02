@@ -141,6 +141,30 @@ void main() {
     expect(a.fallbackCount, 0);
   });
 
+  test('eşzamanlı ilk çağrılar + hatalı yükleyici: yükleme TEK kez, '
+      'hepsi yedekten', () async {
+    var loads = 0;
+    final a = RustAudioAnalyzer(
+      fallback: SentinelAnalyzer(),
+      native: SentinelAnalyzer(),
+      loader: () async {
+        loads++;
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        throw StateError('dylib yok');
+      },
+    );
+    final results = await Future.wait(<Future<Object?>>[
+      a.judgeNote(request(take())),
+      a.measureTuning(const <double>[], kRate, 0, -90),
+      a.estimateLatency(recording(noiseBuffer(7 * kRate), kRate)),
+    ]);
+    expect(results[0], same(SentinelAnalyzer.judgement));
+    expect(results[1], same(SentinelAnalyzer.tuning));
+    expect(results[2], same(SentinelAnalyzer.latency));
+    expect(loads, 1);
+    expect(a.fallbackCount, 3);
+  });
+
   test(
     'yükleme başarılı, native başarılı: native sonucu, yedeğe düşüş YOK',
     () async {

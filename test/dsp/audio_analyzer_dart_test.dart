@@ -10,7 +10,6 @@ import 'package:ostinato/app/audio/guitar_note_observation_controller.dart'
     show measureSessionTuning;
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
-import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/setup/latency_calibration.dart';
 import 'package:ostinato/app/tuner/tuner_analysis.dart';
 import 'package:ostinato/src/dsp/audio_analyzer.dart';
