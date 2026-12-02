@@ -1392,40 +1392,88 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       );
     }
 
+    final meter = SizedBox(
+      width: 46,
+      height: 16,
+      child: CustomPaint(
+        painter: _LevelBars(_c.running ? _c.hearing.meter : 0, palette.ink),
+      ),
+    );
+    final micIcon = Icon(
+      _c.running ? Icons.mic : Icons.mic_off,
+      size: 18,
+      color: palette.ink,
+    );
+    final labelText = widget.listeningOff
+        ? Text(
+            uiText(context, StageCopy.counterOff),
+            key: const Key('stage-listening-off-counter'),
+            style: hankenText(size: 12.5),
+          )
+        : Text(
+            label,
+            key: const Key('practice-mic-label'),
+            style: hankenText(size: 12.5),
+          );
+    final counters = <(PracticeMark, String)>[
+      (PracticeMark.correct, localized(context, 'Correct', 'Doğru')),
+      (
+        PracticeMark.differentNote,
+        _criteria.rhythm
+            ? uiText(context, RhythmCopy.earlyOrLate)
+            : localized(context, 'Different note', 'Farklı nota'),
+      ),
+      (
+        PracticeMark.couldNotHear,
+        localized(context, "Couldn't hear", 'Duyamadım'),
+      ),
+    ];
+
+    // OST-097 (DEN-AE-21): above 1.3x text the one-row strip leaves the label
+    // a few dp (it split words, and the counters overflowed). It then takes
+    // three rows: icon and level bar, the label on the full width, the
+    // counters wrapping underneath. Up to 1.3x the strip is exactly the old
+    // one-row strip. The level bar stays 46 dp wide; the counters keep their
+    // left-to-right isolation in both layouts.
+    if (MediaQuery.textScalerOf(context).scale(14) > 14 * 1.3 + 0.05) {
+      return GlassCard(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [micIcon, const SizedBox(width: 8), meter]),
+            const SizedBox(height: 6),
+            labelText,
+            if (!widget.listeningOff)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Wrap(
+                    key: const Key('practice-counts'),
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: [
+                      for (final (m, name) in counters)
+                        count(m, name, first: true),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+    }
+
     return GlassCard(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       child: Row(
         children: [
-          Icon(
-            _c.running ? Icons.mic : Icons.mic_off,
-            size: 18,
-            color: palette.ink,
-          ),
+          micIcon,
           const SizedBox(width: 8),
-          SizedBox(
-            width: 46,
-            height: 16,
-            child: CustomPaint(
-              painter: _LevelBars(
-                _c.running ? _c.hearing.meter : 0,
-                palette.ink,
-              ),
-            ),
-          ),
+          meter,
           const SizedBox(width: 8),
-          Expanded(
-            child: widget.listeningOff
-                ? Text(
-                    uiText(context, StageCopy.counterOff),
-                    key: const Key('stage-listening-off-counter'),
-                    style: hankenText(size: 12.5),
-                  )
-                : Text(
-                    label,
-                    key: const Key('practice-mic-label'),
-                    style: hankenText(size: 12.5),
-                  ),
-          ),
+          Expanded(child: labelText),
           if (!widget.listeningOff) const SizedBox(width: 8),
           // Each counter is a glyph and a number. In a right-to-left locale
           // the bidi algorithm put the glyph after the number ("0✓") and
@@ -1437,21 +1485,8 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 key: const Key('practice-counts'),
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  count(
-                    PracticeMark.correct,
-                    localized(context, 'Correct', 'Doğru'),
-                    first: true,
-                  ),
-                  count(
-                    PracticeMark.differentNote,
-                    _criteria.rhythm
-                        ? uiText(context, RhythmCopy.earlyOrLate)
-                        : localized(context, 'Different note', 'Farklı nota'),
-                  ),
-                  count(
-                    PracticeMark.couldNotHear,
-                    localized(context, "Couldn't hear", 'Duyamadım'),
-                  ),
+                  for (final (i, (m, name)) in counters.indexed)
+                    count(m, name, first: i == 0),
                 ],
               ),
             ),
