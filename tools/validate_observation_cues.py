@@ -36,7 +36,7 @@ INSTRUMENTS = ["guitar", "voice", "piano"]
 RULESET = "config/rulesets/{}@0.2.0-draft.json"
 REFERENCE = "config/references/{}-posture-setup.v1.json"
 GOLDEN = "config/observation-cue-templates.golden.json"
-LIB = Path.home() / "motion-harvest" / "ostinato"
+from harvest_source import LIB, MODE, banner  # noqa: E402 — gerçek arşiv ya da SENTETİK fikstür (OST-117)
 ERROR_NAMESPACES = ("G-", "V-", "P-")
 
 
@@ -137,6 +137,7 @@ def main():
     # 13 kez koşuyor — ağır taramayı orada tekrarlamak ölçüm değil, bekleme
     # üretir. Tam tarama run_gates'te bir kez koşar.
     fast = "--fast" in sys.argv
+    print(banner(MODE))
     golden = load(GOLDEN)
     problems = []
 

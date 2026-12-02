@@ -137,7 +137,11 @@ def condition_metrics(cond, acc=None):
 
 def main():
     imap = json.load(open("config/fixture-instrument-map.json", encoding="utf-8"))
-    lib = os.path.expanduser("~/motion-harvest/ostinato/landmarks")
+    # Tembel içe aktarma: bu modül başkalarınca POSE/evaluate için içe aktarılıyor,
+    # sentetik veriyi yalnız koşarken kurmalı (OST-117).
+    from harvest_source import LIB, MODE, banner
+    print(banner(MODE))
+    lib = str(LIB / "landmarks")
     rc = 0
     for path in sorted(glob.glob("config/rulesets/*.json")):
         cfg = json.load(open(path, encoding="utf-8"))

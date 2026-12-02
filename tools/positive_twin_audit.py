@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from replay_check import POSE, audio_windows  # noqa: E402
 
-LIB = Path.home() / "motion-harvest" / "ostinato"
+from harvest_source import LIB, MODE, banner  # noqa: E402 — gerçek arşiv ya da SENTETİK fikstür (OST-117)
 FIX = Path("fixtures/audio")
 
 
@@ -115,8 +115,10 @@ def twin_gate_suite():
     # İKİZ: TEK ucuz mutasyon yeter. Tüm MUT-A harness'ını buradan çağırmak
     # (13 mutasyon × ağır gözlem kapısı) ölçüm değil bekleme üretiyordu —
     # kendi kapı takımımı yavaşlatan iç içe maliyet. MUT-A ayrı bir tur.
-    lib = json.loads(Path("assets/content/library.json").read_text(encoding="utf-8"))
-    orig = json.dumps(lib, ensure_ascii=False, indent=1)
+    # Özgün BAYTLAR geri yazılır (yeniden serileştirme dosyayı değiştirip çalışma ağacını
+    # kirletiyordu: "test koşusunun değiştirdiği library.json" — OST-117).
+    orig = Path("assets/content/library.json").read_bytes()
+    lib = json.loads(orig.decode("utf-8"))
     lib["disciplines"][0]["honesty"]["notMeasured"] = ["-"]
     Path("assets/content/library.json").write_text(
         json.dumps(lib, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -125,7 +127,7 @@ def twin_gate_suite():
             [sys.executable, "tools/validate_library.py"],
             capture_output=True).returncode != 0 else 0
     finally:
-        Path("assets/content/library.json").write_text(orig, encoding="utf-8")
+        Path("assets/content/library.json").write_bytes(orig)
     return clean_red, speak, "temiz repoda kırmızı kapı", "mutasyonda yanan kapı"
 
 
@@ -156,6 +158,7 @@ PAIRS = [
 
 def main():
     problems = []
+    print(banner(MODE))
     print("YOKLUK İDDİASI ↔ POZİTİF İKİZ (ikisi de gerçekten koşuldu)\n")
     for name, fn in PAIRS:
         quiet, speak, qlabel, slabel = fn()

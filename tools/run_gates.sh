@@ -122,6 +122,7 @@ run "koşum envanteri (kapsam)"       python3 tools/validate_runner_inventory.py
 run "CI kapsaması (kapı ↔ iş)"       python3 tools/check_gate_ci_coverage.py
 run "CI kapsama kapısı öz-testi"     python3 tools/check_gate_ci_coverage.py --selftest
 run "kapsama tabanı öz-testi"        python3 -B -m unittest discover -s tools -p test_check_coverage.py
+run "hasat fikstürü: yeşil + sabotajda kırmızı" python3 -B -m unittest discover -s tools -p test_harvest_source.py
 run "gizlilik manifesti ↔ kod"       python3 tools/validate_privacy_manifest.py
 run "gizlilik kapısı öz-testi"       python3 tools/validate_privacy_manifest.py --selftest
 run "release imzası (sessiz düşme)"  python3 tools/validate_release_signing.py
