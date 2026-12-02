@@ -13,7 +13,7 @@ import 'package:test/test.dart';
 /// `pubspec.lock`'un `motion_core` için çözdüğü `resolved-ref` birebir
 /// aynı olmalı.
 /// Public tüketici checkpoint'i: Motion Core
-/// `b8d861c` (motion_account 0.9.0, veli izni; önceki pin `69a3c81`). Tüm tüketiciler aynı tam ref'i kullanır.
+/// `145e352` (motion_account 0.9.0, üyelik önbelleği + runtime geçişi; önceki pin `b8d861c`). Tüm tüketiciler aynı tam ref'i kullanır.
 ///
 /// **REF TAM 40-SHA OLMAK ZORUNDA** (M-F-263 zeyil-2, Choreia+Gravita ölçtü —
 /// ve burada da ÖLÇÜLDÜ): pub, git ref'lerini ÇÖZMEZ, STRING olarak
@@ -23,7 +23,7 @@ import 'package:test/test.dart';
 /// diyor. Kısaltılmış ref TEK BAŞINA çözülür — arıza ancak İKİ TARAFIN
 /// anlaşması gerektiğinde görünür. (Pin testinin kendi dersiyle aynı sınıf:
 /// anlaşma, ancak iki taraf varken sınanabilir.)
-const String _mandatedRef = '358f697f53c047619b23c0cd861526664fc3f654';
+const String _mandatedRef = '145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8';
 const String _mandatedVersion = '0.13.0';
 
 void main() {

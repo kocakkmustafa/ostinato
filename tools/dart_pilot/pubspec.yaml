@@ -10,5 +10,5 @@ dependencies:
   motion_core:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
-      ref: 358f697f53c047619b23c0cd861526664fc3f654
+      ref: 145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8
       path: packages/motion_core
