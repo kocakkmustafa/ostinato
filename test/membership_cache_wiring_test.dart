@@ -44,6 +44,10 @@ class _Server {
   bool active = true;
   bool failing = false;
 
+  /// The status a failing answer carries (500 = the server is down; 401/403 =
+  /// the server refuses this account).
+  int failStatus = 500;
+
   /// While set, the membership answer waits for it.
   Completer<void>? gate;
 
@@ -62,7 +66,7 @@ class _Server {
       membershipCalls++;
       final wait = gate;
       if (wait != null) await wait.future;
-      if (failing) return _json({'error': 'down'}, status: 500);
+      if (failing) return _json({'error': 'down'}, status: failStatus);
       return _json({
         'active': active,
         'anyActive': active,
@@ -91,6 +95,26 @@ MotionMembershipRecord _record({
   anyActive: active,
   verifiedAt: at,
 );
+
+/// A store whose forget waits for [gate]; counts the forgets it saw.
+final class _SlowClearStore implements MotionMembershipStore {
+  _SlowClearStore(this.gate);
+
+  final Completer<void> gate;
+  int cleared = 0;
+
+  @override
+  Future<MotionMembershipRecord?> read() async => null;
+
+  @override
+  Future<void> write(MotionMembershipRecord record) async {}
+
+  @override
+  Future<void> clear() async {
+    await gate.future;
+    cleared++;
+  }
+}
 
 /// One launch of the app's real account wiring over [dir].
 class _Launch {
@@ -294,6 +318,44 @@ void main() {
     });
   });
 
+  group('forgetting before an account erase', () {
+    test('the erase starts at once and is never delayed by the file', () async {
+      final gate = Completer<void>();
+      final cache = MotionMembershipCache(store: _SlowClearStore(gate));
+      var erased = false;
+      final done = forgetMembershipThen<void>(cache, () async {
+        erased = true;
+      });
+      expect(
+        erased,
+        isTrue,
+        reason: 'Core\'s erase publishes its denial synchronously',
+      );
+      var finished = false;
+      unawaited(done.then((_) => finished = true));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(
+        finished,
+        isFalse,
+        reason: 'still waits for the remembered answer to be forgotten',
+      );
+      gate.complete();
+      await done;
+      expect(finished, isTrue);
+    });
+
+    test('a failing erase still reaches the caller after the forget', () async {
+      final gate = Completer<void>()..complete();
+      final store = _SlowClearStore(gate);
+      final cache = MotionMembershipCache(store: store);
+      await expectLater(
+        forgetMembershipThen<void>(cache, () async => throw StateError('x')),
+        throwsA(isA<StateError>()),
+      );
+      expect(store.cleared, 1);
+    });
+  });
+
   group('a file that cannot be trusted', () {
     test('is ignored: the server is asked, the file is repaired', () async {
       await File(
@@ -391,6 +453,28 @@ void main() {
       expect(otherwiseCalls, 0);
       await launch.close();
     });
+
+    for (final status in [401, 403]) {
+      test('a server refusal ($status) forgets the answer: the NEXT start '
+          'takes the existing path', () async {
+        final server = _Server()
+          ..failing = true
+          ..failStatus = status;
+        await disk.write(
+          _record(at: DateTime.now().subtract(const Duration(days: 3))),
+        );
+        final launch = await _Launch.start(dir, server: server);
+        expect(await ask(launch), isTrue, reason: 'this start opens at once');
+        await _until(() async => !await launch.file.exists());
+        expect(
+          await ask(launch),
+          isFalse,
+          reason: 'a refusal is not "offline": nothing stays remembered',
+        );
+        expect(otherwiseCalls, 1);
+        await launch.close();
+      });
+    }
 
     test('a record older than seven days no longer opens anything', () async {
       final server = _Server()..failing = true;

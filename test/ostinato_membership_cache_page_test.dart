@@ -73,9 +73,14 @@ class _Store implements PurchaseAdapter {
 class _Verifier implements ServerAdapter {
   bool verifies = true;
 
+  /// The check itself fails (server unreachable after the store charged).
+  bool unavailable = false;
+
   @override
   Future<EntitlementStatus?> verify(StorePurchaseEvidence evidence) async =>
-      verifies
+      unavailable
+      ? throw StateError('verification unavailable')
+      : verifies
       ? EntitlementStatus(
           state: PurchaseState.entitled,
           userId: _userId,
@@ -254,6 +259,22 @@ void main() {
         await _close(tester, client);
       });
     }
+
+    testWidgets(
+      'a check that fails after the store charged still makes the next read '
+      'ask again',
+      (tester) async {
+        final client = await _signedIn();
+        final account = _Recording(client);
+        final store = _Store();
+        await _open(tester, account, store, _Verifier()..unavailable = true);
+        account.calls.clear();
+        store.controller.add(_update(StorePurchaseKind.purchased));
+        await tester.pumpAndSettle();
+        expect(account.calls, ['invalidate']);
+        await _close(tester, client);
+      },
+    );
 
     testWidgets('a purchase the server did not verify changes nothing', (
       tester,
