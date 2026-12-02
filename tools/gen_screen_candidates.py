@@ -89,7 +89,7 @@ NOT_A_DESTINATION = {
                              "widget testi var — dokunarak GİDİLEN bir hedef değil",
     "OstinatoAudioRoot": "kök sarmalayıcı (`main.dart:49`) — kullanıcı ona "
                          "gitmez, uygulama onunla başlar",
-    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:142`) "
+    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:103`) "
                            "— bugünkü ürün yüzeyinde yok",
     # StudyReviewPage ve RecallLessonPage OST-070 PR 2 (#134) ile SİLİNDİ (2026-12-02):
     # artık ekran da değil, kayıt da yok.
@@ -165,12 +165,39 @@ def mandatory_frame_consumer(text):
         _OPTIONAL_FRAME.sub("", strip_dart_comments(text))))
 
 
+def _helper_of(clean, name):
+    """`=> Name(` yerini saran üst düzey yardımcı işlevin adı (yoksa None).
+
+    OST-143: ekranı kendi tanım dosyasındaki bir yardımcı push ediyorsa (`openCameraHold`),
+    gerçek pusher o yardımcıyı ÇAĞIRAN dosyalardır; tanım dosyasının kendisi değil."""
+    m = re.search(rf"=>\s*_?{name}\(", clean)
+    if not m:
+        return None
+    heads = list(re.finditer(
+        r"^(?:Future<[^>\n]*>|Future|void|Route<[^>\n]*>|Widget)\s+([a-z_]\w*)\s*\(",
+        clean[:m.start()], re.M))
+    return heads[-1].group(1) if heads else None
+
+
 def _pushers(name, src_by_file):
     """Bu ekranı push eden dosyalar → {dosya: ZORUNLU kare tüketiyor mu}."""
     out = {}
     for f, t in src_by_file.items():
-        if re.search(rf"=>\s*_?{name}\(", strip_dart_comments(t)):
-            out[Path(f).name] = mandatory_frame_consumer(t)
+        clean = strip_dart_comments(t)
+        if not re.search(rf"=>\s*_?{name}\(", clean):
+            continue
+        # Kendi tanım dosyasındaki yardımcı push ediyorsa, yardımcıyı çağıran DİĞER dosyalar
+        # gerçek pusher'dır (OST-143: CameraHold'un "her pusher kare tüketir" gerekçesi yanlıştı).
+        if re.search(rf"^class _?{name}\b", clean, re.M):
+            helper = _helper_of(clean, name)
+            callers = {} if not helper else {
+                Path(g).name: mandatory_frame_consumer(gt)
+                for g, gt in src_by_file.items()
+                if g != f and re.search(rf"\b{helper}\(", strip_dart_comments(gt))}
+            if callers:
+                out.update(callers)
+                continue
+        out[Path(f).name] = mandatory_frame_consumer(t)
     return out
 
 
@@ -258,6 +285,17 @@ HOME_STATE = "_OstinatoHomeState"
 #: olması hiç de olağandışı değil (parametresiz `StatelessWidget`).
 _RETURNS = re.compile(r"return\s+(?:const\s+|new\s+)?([A-Z][A-Za-z0-9_]*)\s*\(")
 
+#: OST-143: `return builder?.call(c) ?? const StageHomeScreen();` — varsayılan (yedek) kök yüzey
+#: `??` sağında doğar; `return X(` deseni onu görmüyordu (StageHome `notWalked`ta kalmıştı). Yalnız
+#: ekran-benzeri adlar sayılır (`NAME_RE` ekleri), böylece `?? const SizedBox()` kök sayılmaz.
+_COALESCE = re.compile(r"\?\?\s*(?:const\s+|new\s+)?([A-Z][A-Za-z0-9_]*)\s*\(")
+_SURFACE_SUFFIX = re.compile(r"(?:Screen(?:Route)?|Page|Part)$")
+
+
+def coalesce_roots(body):
+    return {n for n in _COALESCE.findall(body) if _SURFACE_SUFFIX.search(n)}
+
+
 #: Sabotajın KALICI İKİZİ — desen bir daha bu üç biçimden birini kaybederse
 #: öz-test öter. Sentetik: gerçek kaynağın bugünkü hâline bağlı DEĞİL.
 _RETURN_SAMPLES = [
@@ -306,6 +344,7 @@ def root_surfaces(src_by_file):
         for name, body in _class_bodies(strip_dart_comments(t)):
             if name == HOME_STATE:
                 out |= set(_RETURNS.findall(body))
+                out |= coalesce_roots(body)
     return out - set(NOT_A_DESTINATION)
 
 
@@ -375,6 +414,28 @@ def selftest() -> int:
         dead.append("YEDEK/ZORUNLU AYIRICISI FAZLA GENİŞ — koşulsuz kamera "
                     "kurulumunu da 'yedek' sayıyor; kapı ARKASINDAKİ ekranlar "
                     "varılabilir görünür (yanlış-negatif)")
+    # OST-143: `??` sağındaki varsayılan kök yüzey sayılır, ekran-olmayan ad sayılmaz.
+    for src, want in [
+        ("return b?.call(c) ??\n    const StageHomeScreen();", {"StageHomeScreen"}),
+        ("return x ?? new FooPage();", {"FooPage"}),
+        ("return x ?? const SizedBox();", set()),
+        ("final y = a ?? Foo();", set()),
+    ]:
+        if coalesce_roots(src) != want:
+            dead.append(f"`??` KÖK DESENİ `{src!r}` için {sorted(coalesce_roots(src))} "
+                        f"buldu, {sorted(want)} bekleniyordu")
+    # OST-143: kendi dosyasındaki yardımcı push ediyorsa pusher = yardımcıyı çağıran dosya.
+    helper_src = {
+        "a/hold.dart": ("class Hold extends StatefulWidget {}\n"
+                        "final c = MotionCameraController();\n"
+                        "Future<void> openHold(BuildContext c) => Navigator.of(c).push<void>(\n"
+                        "  MaterialPageRoute(builder: (_) => Hold()));\n"),
+        "b/reader.dart": "onTap: () => openHold(context),\n",
+    }
+    if _pushers("Hold", helper_src) != {"reader.dart": False}:
+        dead.append(f"YARDIMCI-PUSHER: {_pushers('Hold', helper_src)} bulundu, "
+                    f"{{'reader.dart': False}} bekleniyordu — kendi dosyasındaki yardımcı "
+                    f"push ediyorsa gerçek pusher yardımcıyı çağıran dosyadır")
     roots = root_surfaces({str(f): f.read_text(encoding="utf-8")
                            for f in sorted(LIB.rglob("*.dart"))})
     if not roots:

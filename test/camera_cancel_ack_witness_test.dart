@@ -18,7 +18,11 @@ void main() {
   FlutterExceptionHandler? previousErrorHandler;
 
   setUp(() {
-    native = OwnedCameraNativeFixture();
+    // OST-147: varsayilan 200 ms gercek zamanli kontrol zaman asimi, yuk
+    // altinda (kosu 13: ~19 dk'lik donma) "ACK gelene dek bekler" iddiasini
+    // gercek ACK'siz kapatiyordu. Burada ACK'i yalniz kapi (cancelGate)
+    // verir; zaman asimi bu testlerin konusu degil (iddialar gevsemedi).
+    native = OwnedCameraNativeFixture(timeout: const Duration(seconds: 30));
     lease = native.controller.createCaptureLease();
     appFrames = null;
     callbackWarnings = <FlutterErrorDetails>[];
