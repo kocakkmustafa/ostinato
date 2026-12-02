@@ -79,7 +79,20 @@ fn dft_plan_matches_every_dart_golden_case() {
         let half = x.len() / 2 + 1;
         let actual = mags(&re[..half], &im[..half]);
         let c = compare(row.metric, row.threshold, &expected, &actual).unwrap();
-        assert!(c.pass, "{}: bağıl L2 {:e} > {:e}", case.id, c.error, c.threshold);
+        let bit = expected.iter().zip(&actual).filter(|(e, a)| e == a).count();
+        println!(
+            "R2 {:<22} N={:<5} rel_l2={:.3e} bit_esit={}/{}",
+            case.id,
+            x.len(),
+            c.error,
+            bit,
+            expected.len()
+        );
+        assert!(
+            c.pass,
+            "{}: bağıl L2 {:e} > {:e}",
+            case.id, c.error, c.threshold
+        );
         checked += 1;
     }
     assert_eq!(checked, 11, "altın kümede 11 DFT vakası olmalı");
@@ -89,12 +102,24 @@ fn dft_plan_matches_every_dart_golden_case() {
 fn blackman_harris_magnitude_matches_every_dart_r2_vector() {
     let g = golden();
     let row = gate();
-    for name in ["noise1024", "noise4096", "dc512", "silence512", "impulse1024"] {
+    for name in [
+        "noise1024",
+        "noise4096",
+        "dc512",
+        "silence512",
+        "impulse1024",
+    ] {
         let x = g.read(&format!("fft.{name}.in")).unwrap();
         let expected = g.read(&format!("fft.{name}.bh.out")).unwrap();
         let n = x.len();
         let actual = magnitude_spectrum(&x, &blackman_harris(n), n).unwrap();
         let c = compare(row.metric, row.threshold, &expected, &actual).unwrap();
+        let bit = expected.iter().zip(&actual).filter(|(e, a)| e == a).count();
+        println!(
+            "R2 fft.{name}.bh  N={n:<5} rel_l2={:.3e} bit_esit={bit}/{}",
+            c.error,
+            expected.len()
+        );
         assert!(c.pass, "{name}: bağıl L2 {:e} > {:e}", c.error, c.threshold);
     }
 }
@@ -114,6 +139,13 @@ fn fft_in_place_rejects_empty_non_power_of_two_and_mismatch() {
     assert!(fft_in_place(&mut [0.0; 3], &mut [0.0; 3]).is_err());
     assert!(fft_in_place(&mut [0.0; 6], &mut [0.0; 6]).is_err());
     assert!(fft_in_place(&mut [0.0; 4], &mut [0.0; 2]).is_err());
+}
+
+#[test]
+fn oversized_requests_are_rejected_not_allocated() {
+    assert!(DftPlan::new(usize::MAX).is_err());
+    assert!(DftPlan::new(dsp::fft::MAX_LEN + 1).is_err());
+    assert!(magnitude_spectrum(&[1.0; 4], &[1.0; 4], 1 << 40).is_err());
 }
 
 #[test]
