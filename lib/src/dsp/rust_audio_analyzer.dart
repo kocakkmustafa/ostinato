@@ -124,7 +124,7 @@ final class RustAudioAnalyzer implements AudioAnalyzer {
 final class _NotPortedAnalyzer implements AudioAnalyzer {
   const _NotPortedAnalyzer();
 
-  static const String _message = 'OST-063 R1: no Rust DSP yet';
+  static const String _message = 'OST-063 R1: Rust DSP is not ported';
 
   @override
   Future<TunerAnalysis> analyzeTuner(
