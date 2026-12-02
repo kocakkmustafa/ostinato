@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale_preferences.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/session_store.dart';
 
 void main() {
   test(
@@ -529,25 +530,31 @@ void main() {
   );
 
   testWidgets(
-    'out-of-order FR then AR loads retain final AR route draft and progress',
+    'out-of-order FR then AR loads retain final AR route draft and session journal',
     (tester) async {
       final directory = Directory.systemTemp.createTempSync(
         'ostinato-locale-race-',
       );
       addTearDown(() => directory.deleteSync(recursive: true));
-      // B9: the guitar progress store is gone; a stand-in record file (same
-      // name and shape the store wrote) proves a locale switch leaves stored
-      // progress bytes untouched.
-      final progressFile = File(
-        '${directory.path}/guitar_journey_progress.v1.json',
+      // B9: the guitar progress store is gone. The live local data owner is
+      // the session journal: a real SessionStore writes it before the racing
+      // locale loads, and its disk bytes and last record must survive them.
+      final store = SessionStore(directoryProvider: () async => directory);
+      await tester.runAsync(
+        () => store.save(
+          PersistedSession(
+            schemaVersion: PersistedSession.currentSchemaVersion,
+            disciplineId: 'guitar',
+            lessonId: 'guitar.locale-race.fixture',
+            completedAt: DateTime.utc(2026, 1, 1),
+            elapsedSeconds: 30,
+            sampleCount: 3,
+            outCount: 0,
+          ),
+        ),
       );
-      progressFile.writeAsStringSync(
-        '{"schemaVersion":1,"records":[{"lessonId":"guitar.locale-race.fixture",'
-        '"contentVersion":"locale-race.v1","practiceCount":1,'
-        '"selfReportedCompletedAt":"2026-01-01T00:00:00.000Z",'
-        '"evidence":"self_report_only"}]}',
-      );
-      final progressBefore = progressFile.readAsBytesSync();
+      final journalFile = File('${directory.path}/sessions.jsonl');
+      final journalBefore = journalFile.readAsBytesSync();
       final preferences = _Preferences()..reading.complete('en');
       final bundle = _DelayedLocaleBundle();
       late AppLocaleController controller;
@@ -626,14 +633,12 @@ void main() {
       expect(tester.state(find.byType(_DraftPage)), same(page));
       expect(find.text('retained race draft'), findsOneWidget);
       expect(find.text('open-race-fixture'), findsNothing);
-      expect(progressFile.readAsBytesSync(), progressBefore);
-      final records =
-          (jsonDecode(progressFile.readAsStringSync())
-                  as Map<String, dynamic>)['records']
-              as List<dynamic>;
-      final record = records.single as Map<String, dynamic>;
-      expect(record['practiceCount'], 1);
-      expect(record['selfReportedCompletedAt'], isNotNull);
+      expect(journalFile.readAsBytesSync(), journalBefore);
+      final last = await tester.runAsync(
+        () => store.lastSession().timeout(const Duration(seconds: 5)),
+      );
+      expect(last?.lessonId, 'guitar.locale-race.fixture');
+      expect(last?.sampleCount, 3);
       expect(preferences.writes.map((write) => write.tag), ['fr', 'ar']);
       expect(bundle.calls, {'en': 1, 'fr': 1, 'ar': 1});
       await tester.pumpWidget(const SizedBox());

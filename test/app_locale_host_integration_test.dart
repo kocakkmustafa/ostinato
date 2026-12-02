@@ -20,6 +20,7 @@ import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
+import 'package:ostinato/app/session_store.dart';
 import 'package:ostinato/main.dart';
 
 import 'support/fake_practice_audio_port.dart';
@@ -494,28 +495,46 @@ void main() {
   );
 
   testWidgets(
-    'locale switch preserves the account namespace and disk bytes',
+    'locale switch preserves live session-journal namespaces and disk bytes',
     (tester) async {
       final root = Directory.systemTemp.createTempSync(
         'ostinato-locale-progress-',
       );
       addTearDown(() => root.deleteSync(recursive: true));
       final preferences = _Preferences();
-      // B9: the guitar progress store and screen are gone. A stand-in record
-      // file in the account namespace (same name the store wrote) keeps the
-      // "a locale switch never touches account data" proof, with the form
-      // fixture as the long-lived route.
-      final file = File(
-        '${root.path}/accounts/$_accountA/guitar_journey_progress.v1.json',
+      // B9: the guitar progress store and screen are gone. The live account
+      // data owner is now the session journal (SessionStore): real stores
+      // write account A, account B and the guest journal before the locale
+      // switches, and the form fixture is the long-lived account route.
+      PersistedSession session(String lesson) => PersistedSession(
+        schemaVersion: PersistedSession.currentSchemaVersion,
+        disciplineId: 'guitar',
+        lessonId: lesson,
+        completedAt: DateTime.utc(2026, 1, 1),
+        elapsedSeconds: 30,
+        sampleCount: 3,
+        outCount: 0,
       );
-      file.parent.createSync(recursive: true);
-      file.writeAsStringSync(
-        '{"schemaVersion":1,"records":[{"lessonId":"guitar.locale.fixture",'
-        '"contentVersion":"locale.v1","practiceCount":1,'
-        '"selfReportedCompletedAt":"2026-01-01T00:00:00.000Z",'
-        '"evidence":"self_report_only"}]}',
+      SessionStore sessions(String? id) => SessionStore(
+        directoryProvider: () async => root,
+        accountUserId: id,
       );
-      final bytesBefore = file.readAsBytesSync();
+      final files = <String, File>{
+        'guest': File('${root.path}/sessions.jsonl'),
+        _accountA: File('${root.path}/accounts/$_accountA/sessions.jsonl'),
+        _accountB: File('${root.path}/accounts/$_accountB/sessions.jsonl'),
+      };
+      await tester.runAsync(() async {
+        await sessions(null).save(session('guest.locale'));
+        await sessions(_accountA).save(session('a.locale.1'));
+        await sessions(_accountA).save(session('a.locale.2'));
+        await sessions(_accountB).save(session('b.locale'));
+      });
+      final bytesBefore = {
+        for (final entry in files.entries)
+          entry.key: entry.value.readAsBytesSync(),
+      };
+      expect(files[_accountA]!.readAsLinesSync(), hasLength(2));
       await tester.pumpWidget(
         AppLocaleHost(
           preferences: preferences,
@@ -538,7 +557,7 @@ void main() {
       await _waitFor(
         tester,
         () => screen.evaluate().isNotEmpty,
-        'The account route must render while its record exists',
+        'The account route must render while its journals exist',
       );
       final state = tester.state(screen);
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
@@ -553,7 +572,21 @@ void main() {
           AccountScope.maybeOf(tester.element(screen))?.currentUserId,
           _accountA,
         );
-        expect(file.readAsBytesSync(), bytesBefore);
+        for (final entry in files.entries) {
+          expect(entry.value.readAsBytesSync(), bytesBefore[entry.key]);
+        }
+        final last = await tester.runAsync(
+          () => sessions(_accountA).lastSession().timeout(
+            const Duration(seconds: 5),
+          ),
+        );
+        expect(last?.lessonId, 'a.locale.2');
+        final other = await tester.runAsync(
+          () => sessions(_accountB).lastSession().timeout(
+            const Duration(seconds: 5),
+          ),
+        );
+        expect(other?.lessonId, 'b.locale');
       }
       await tester.pumpWidget(const SizedBox());
       expect(tester.takeException(), isNull);

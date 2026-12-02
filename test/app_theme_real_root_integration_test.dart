@@ -22,6 +22,7 @@ import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
+import 'package:ostinato/app/session_store.dart';
 import 'package:ostinato/main.dart';
 
 import 'support/fake_practice_audio_port.dart';
@@ -534,30 +535,41 @@ void main() {
   );
 
   testWidgets(
-    'real root theme keeps progress account namespace and exact disk bytes',
+    'real root theme keeps live session-journal namespaces and exact disk bytes',
     (tester) async {
       await _platform(tester, Brightness.light);
       final directory = await _temporary(tester, 'ostinato-theme-progress-');
-      // B9: the guitar progress store and screen are gone. A stand-in record
-      // file in the account namespace (same name the store wrote) keeps the
-      // "theme change never touches account data" proof; the route is the
-      // draft page used by the first test.
-      await tester.runAsync(() async {
-        final accountDir = Directory('${directory.path}/accounts/$_accountA');
-        await accountDir.create(recursive: true);
-        await File('${accountDir.path}/guitar_journey_progress.v1.json')
-            .writeAsString(
-              '{"schemaVersion":1,"records":[{"lessonId":"guitar.theme.fixture",'
-              '"contentVersion":"theme.v1","practiceCount":1,'
-              '"selfReportedCompletedAt":"2026-01-01T00:00:00.000Z",'
-              '"evidence":"self_report_only"}]}',
-            );
-      });
-      final file = File(
-        '${directory.path}/accounts/$_accountA/guitar_journey_progress.v1.json',
+      // B9: the guitar progress store and screen are gone. The live account
+      // data owner is now the session journal: real SessionStores write
+      // account A and the guest journal before the theme changes, so the theme
+      // and account-switch paths are proven not to touch either journal nor
+      // create one for account B; the route is the draft page used by the
+      // first test.
+      SessionStore sessions(String? id) => SessionStore(
+        directoryProvider: () async => directory,
+        accountUserId: id,
       );
+      PersistedSession session(String lesson) => PersistedSession(
+        schemaVersion: PersistedSession.currentSchemaVersion,
+        disciplineId: 'guitar',
+        lessonId: lesson,
+        completedAt: DateTime.utc(2026, 1, 1),
+        elapsedSeconds: 30,
+        sampleCount: 3,
+        outCount: 0,
+      );
+      await tester.runAsync(() async {
+        await sessions(_accountA).save(session('a.theme.fixture'));
+        await sessions(null).save(session('guest.theme.fixture'));
+      });
+      final file = File('${directory.path}/accounts/$_accountA/sessions.jsonl');
+      final guestFile = File('${directory.path}/sessions.jsonl');
+      final fileB = File('${directory.path}/accounts/$_accountB/sessions.jsonl');
       final bytes = await tester.runAsync(
         () => file.readAsBytes().timeout(_ioBound),
+      );
+      final guestBytes = await tester.runAsync(
+        () => guestFile.readAsBytes().timeout(_ioBound),
       );
       final theme = await _memoryController(tester);
       final app = _RealApp(
@@ -571,7 +583,7 @@ void main() {
       await _waitFor(
         tester,
         () => find.byType(_AccountDraftPage).evaluate().isNotEmpty,
-        'The account route must open while the seeded account record exists',
+        'The account route must open while the seeded session journals exist',
       );
       await tester.pump(const Duration(milliseconds: 400));
       final finder = find.byType(_AccountDraftPage);
@@ -616,7 +628,7 @@ void main() {
       await _waitFor(
         tester,
         () => !navigator.mounted,
-        'Account switch must retire the old real progress Navigator',
+        'Account switch must retire the old real account Navigator',
       );
       expect(find.byType(_AccountDraftPage), findsNothing);
       expect(state.mounted, isFalse);
@@ -630,13 +642,17 @@ void main() {
         bytes,
       );
       expect(
-        await tester.runAsync(
-          () => File(
-            '${directory.path}/accounts/$_accountB/guitar_journey_progress.v1.json',
-          ).exists().timeout(_ioBound),
-        ),
+        await tester.runAsync(() => guestFile.readAsBytes().timeout(_ioBound)),
+        guestBytes,
+      );
+      expect(
+        await tester.runAsync(() => fileB.exists().timeout(_ioBound)),
         isFalse,
       );
+      final lastA = await tester.runAsync(
+        () => sessions(_accountA).lastSession().timeout(_ioBound),
+      );
+      expect(lastA?.lessonId, 'a.theme.fixture');
       await app.unmount(tester);
     },
   );
