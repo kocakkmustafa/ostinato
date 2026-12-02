@@ -244,11 +244,13 @@ final class Manifest {
   /// fırlatır (eksik dosya → [MissingRecordingException]; özet farkı →
   /// [Sha256MismatchException]). [skipSha] yalnız sentetik test içindir.
   void verifyFiles({bool skipSha = false}) {
+    final hashed =
+        <String, String>{}; // aynı yol (alış blokları) bir kez özetlenir
     for (final r in recordings) {
       final p = resolve(r);
       if (!File(p).existsSync()) throw MissingRecordingException(r.id, p);
       if (skipSha) continue;
-      final actual = sha256OfFile(p);
+      final actual = hashed[p] ??= sha256OfFile(p);
       if (actual != r.sha256.toLowerCase()) {
         throw Sha256MismatchException(r.id, r.sha256, actual);
       }

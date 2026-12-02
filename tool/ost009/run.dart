@@ -23,16 +23,35 @@ EvalOutput runEvaluation(
   int maxNotesPerRecording = 0,
 }) {
   final out = EvalOutput();
+  // Aynı WAV'ı gösteren ardışık kayıt girdileri (H1'de alış → bloklar; plan §4)
+  // dosyayı bir kez yükler, süzer ve atak arar.
+  String? lastPath;
+  Audio? lastAudio;
+  Float64List? lastFiltered;
+  final attackCache = Expando<AttackAnswer>();
+  final inner = engine;
+  EngineAnswer memoEngine(EngineQuery q) {
+    if (q is AttackQuery) {
+      return attackCache[q.samples] ??= inner(q) as AttackAnswer;
+    }
+    return inner(q);
+  }
+
+  engine = memoEngine;
   for (final rec in manifest.recordings) {
     out.recordings[rec.id] = rec;
-    final audio = loadAudio(rec);
+    if (rec.path != lastPath) {
+      lastPath = rec.path;
+      lastAudio = loadAudio(rec);
+      lastFiltered = null;
+    }
+    final audio = lastAudio!;
     final floor = roomFloorFor(
       audio,
       silenceStartMs: rec.silenceStartMs,
       silenceEndMs: rec.silenceEndMs,
     );
-    Float64List? filtered;
-    Float64List filteredAudio() => filtered ??= practiceFiltered(audio);
+    Float64List filteredAudio() => lastFiltered ??= practiceFiltered(audio);
 
     final hasNotes = rec.events.any(
       (e) => e.type == EventType.note || e.type == EventType.rhythm,

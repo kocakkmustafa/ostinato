@@ -73,8 +73,12 @@ String renderMarkdown(
         '${m['etiket']} · lisans: ${(m['lisans'] as List).join(', ')} · kayıt: ${m['kayit']}',
       )
       ..writeln();
-    final tun = m['akort'];
-    if (tun is Map<String, Object?>) {
+    for (final (key, title) in const [
+      ('akort', 'Akort'),
+      ('referans_ton', 'Referans tonu (R)'),
+    ]) {
+      final tun = m[key];
+      if (tun is! Map<String, Object?>) continue;
       final abs = tun['mutlak_hata_cent'] as Map;
       final tm = tun['ilk_guvenli_okuma_ms'] as Map;
       final band = tun['bant'] as Map;
@@ -83,12 +87,15 @@ String renderMarkdown(
       final mid = band['orta_sinif_(2<|ref|<8c)'] as Map;
       b
         ..writeln(
-          '**Akort** (olay ${tun['olay']}, güvenli okuma ${tun['guvenli_okuma']})',
+          '**$title** (olay ${tun['olay']}, küme ${tun['kume']}, güvenli okuma ${tun['guvenli_okuma']})',
         )
         ..writeln()
         ..writeln('| ölçüt | değer [GA] |')
         ..writeln('|---|---|')
         ..writeln('| ret (güvenli okuma yok) | ${_rate(tun['ret'])} |')
+        ..writeln(
+          '| ret nedeni (son okuma türü) | ${jsonEncode(tun['ret_nedeni_(son_okuma_turu)'])} |',
+        )
         ..writeln('| \\|hata\\| medyan (c) | ${_stat(abs['medyan'])} |')
         ..writeln('| \\|hata\\| p90 (c) | ${_stat(abs['p90'])} |')
         ..writeln('| \\|hata\\| p95 (c) | ${_stat(abs['p95'])} |')
@@ -102,6 +109,9 @@ String renderMarkdown(
         )
         ..writeln(
           '| akortsuz sınıf: yanlış "akortlu" | ${_rate(off['yanlis_akortlu'])} |',
+        )
+        ..writeln(
+          '| akortsuz sınıf: yanlış yön | ${_rate(off['yanlis_yon'])} |',
         )
         ..writeln(
           '| orta sınıf (2–8 c, n=${mid['n']}): "akortlu" denen | ${_rate(mid['akortlu_denen'])} |',
@@ -118,17 +128,25 @@ String renderMarkdown(
       if (nj is! Map<String, Object?>) continue;
       final w = nj['yanlis_kabul_(ayni_ses,_yanlis_hedef)'] as Map;
       b
-        ..writeln('**Nota · pratik yargısı$suffix** (olay ${nj['olay']})')
+        ..writeln(
+          '**Nota · pratik yargısı$suffix** (olay ${nj['olay']}, küme ${nj['kume']})',
+        )
         ..writeln()
         ..writeln('| ölçüt | değer [GA] |')
         ..writeln('|---|---|')
         ..writeln('| doğru hedefte doğru | ${_rate(nj['dogru'])} |')
         ..writeln('| farklı nota | ${_rate(nj['farkli_nota'])} |')
         ..writeln('| duyulamadı | ${_rate(nj['duyulamadi'])} |')
+        ..writeln(
+          '| duyulamadı nedeni | ${jsonEncode(nj['duyulamadi_nedeni'])} |',
+        )
         ..writeln('| yanlış kabul (hedef −12 yt) | ${_rate(w['-12'])} |')
         ..writeln('| yanlış kabul (hedef −1 yt) | ${_rate(w['-1'])} |')
         ..writeln('| yanlış kabul (hedef +1 yt) | ${_rate(w['+1'])} |')
         ..writeln('| yanlış kabul (hedef +12 yt) | ${_rate(w['+12'])} |')
+        ..writeln(
+          '| yanlış kabul, birleşik (4 hedeften en az biri; payda = nota) | ${_rate(nj['yanlis_kabul_birlesik'])} |',
+        )
         ..writeln();
     }
     for (final (key, suffix) in const [
@@ -139,7 +157,9 @@ String renderMarkdown(
       final no = m[key];
       if (no is! Map<String, Object?>) continue;
       b
-        ..writeln('**Nota · gözlem yolu$suffix** (olay ${no['olay']})')
+        ..writeln(
+          '**Nota · gözlem yolu$suffix** (olay ${no['olay']}, küme ${no['kume']})',
+        )
         ..writeln()
         ..writeln('| ölçüt | değer [GA] |')
         ..writeln('|---|---|')

@@ -63,7 +63,9 @@ RoomFloor roomFloorFor(
       levels.add(chunkDb(i, chunk));
     }
     if (levels.isNotEmpty) {
-      return (db: median(levels), method: 'S bölümü medyanı');
+      // Ürünle aynı medyan: HearingMonitor.floorOf → sıralı[len ~/ 2].
+      levels.sort();
+      return (db: levels[levels.length ~/ 2], method: 'S bölümü medyanı');
     }
   }
   final chunk = (a.sampleRate * 0.05).round();
@@ -113,10 +115,14 @@ final class TuningResult {
     this.readoutCents,
     this.stringRight,
     this.direction,
+    this.endKind,
   });
 
   final String recordingId, eventId;
   final EventType type;
+
+  /// Güvenli okuma çıkmadıysa son tick'teki okuma türü (ret nedeni); aksi null.
+  final String? endKind;
   final double refCents;
   final BandClass bandClass;
 
@@ -129,9 +135,12 @@ final class TuningResult {
   final bool? stringRight;
   final TuneDirection? direction;
 
-  /// |okunan cent − referans cent| (yalnız güvenli okumada).
-  double? get absErrorCents =>
-      readoutCents == null ? null : (readoutCents! - refCents).abs();
+  /// |okunan cent − referans cent| (yalnız güvenli okumada). Otomatik kipte
+  /// ürün BAŞKA teli seçtiyse (stringRight == false) cent o telin sapmasıdır,
+  /// hedefin değil: hata dağılımına girmez (tel doğruluğu ayrı oranda).
+  double? get absErrorCents => readoutCents == null || stringRight == false
+      ? null
+      : (readoutCents! - refCents).abs();
 
   /// Bant kararı doğru mu: akortlu sınıf → "akortlu"; akortsuz sınıf →
   /// "akortlu değil" ve yön doğru. Orta sınıf için null (ayrı sütun).
@@ -183,6 +192,7 @@ TuningResult evaluateTuningEvent(
   final onset = a.msToIndex(ev.refOnsetMs!);
   final ringMs = ev.ringMs ?? 3000;
   var ticks = 0;
+  var lastKind = 'tick yok';
   for (var t = 250; t <= ringMs; t += 250) {
     final end = onset + a.msToIndex(t.toDouble());
     if (end > a.samples.length) break;
@@ -202,6 +212,7 @@ TuningResult evaluateTuningEvent(
       throw StateError('motor TunerQuery için TunerAnswer vermedi');
     }
     final r = ans.readout;
+    lastKind = r.kind.name;
     if (r.kind == TunerReadoutKind.listening) continue;
     if (r.showsNumber) {
       return TuningResult(
@@ -230,6 +241,7 @@ TuningResult evaluateTuningEvent(
     bandClass: bandClassOf(ref),
     safe: false,
     ticks: ticks,
+    endKind: lastKind,
   );
 }
 
@@ -259,10 +271,14 @@ final class NoteResult {
     required this.observationReason,
     this.prevGapMs,
     this.nextGapMs,
+    this.reasonName,
   });
 
   final String recordingId, eventId;
   final int targetMidi;
+
+  /// "Duyulamadı" kararının nedeni (`HearingReason.name`); başka kararda null.
+  final String? reasonName;
 
   /// Önceki/sonraki referans onset'e uzaklık (ms); null = komşu yok.
   final double? prevGapMs, nextGapMs;
@@ -340,16 +356,19 @@ NoteResult evaluateNoteEvent(
       config: judge,
     ),
   );
-  PracticeMark mark(int midi) {
+  NoteJudgement judgeFor(int midi) {
     final ans = engine(query(midi));
     if (ans is! NoteJudgeAnswer) {
       throw StateError('motor NoteJudgeQuery için NoteJudgeAnswer vermedi');
     }
-    return ans.judgement.mark;
+    return ans.judgement;
   }
 
+  PracticeMark mark(int midi) => judgeFor(midi).mark;
+
   final target = ev.targetMidi!;
-  final correct = mark(target);
+  final correctJudgement = judgeFor(target);
+  final correct = correctJudgement.mark;
   final wrong = <int, PracticeMark>{
     for (final d in kWrongTargetDeltas)
       if (target + d >= 0 && target + d <= 127) d: mark(target + d),
@@ -400,6 +419,9 @@ NoteResult evaluateNoteEvent(
     observedMidi: observed,
     observationHit: observed == target,
     observationReason: observed == null ? reason : 'observed',
+    reasonName: correct == PracticeMark.couldNotHear
+        ? (correctJudgement.reason?.name ?? 'neden yok')
+        : null,
     prevGapMs: prev == null ? null : ev.refOnsetMs! - prev.refOnsetMs!,
     nextGapMs: next == null ? null : next.refOnsetMs! - ev.refOnsetMs!,
   );

@@ -55,13 +55,22 @@ final class EvalOutput {
 
 Map<String, Object?> _rate(int s, int n) => wilson95(s, n).toJson();
 
+int _clusters(Iterable<String> recordingIds) => recordingIds.toSet().length;
+
 Map<String, Object?> _tuningBlock(List<TuningResult> rs) {
   final safe = rs.where((r) => r.safe).toList();
   final byRec = <String, List<double>>{};
   final timeByRec = <String, List<double>>{};
   for (final r in safe) {
-    byRec.putIfAbsent(r.recordingId, () => []).add(r.absErrorCents!);
+    // Başka tel seçilen olayın cent'i hedefin hatası değildir (bkz. TuningResult).
+    final e = r.absErrorCents;
+    if (e != null) byRec.putIfAbsent(r.recordingId, () => []).add(e);
     timeByRec.putIfAbsent(r.recordingId, () => []).add(r.firstSafeMs!);
+  }
+  final retReasons = <String, int>{};
+  for (final r in rs.where((r) => !r.safe)) {
+    final k = r.endKind ?? 'bilinmiyor';
+    retReasons[k] = (retReasons[k] ?? 0) + 1;
   }
   Map<String, Object?> pct(Map<String, List<double>> m, double q) =>
       percentileCi(m.values.toList(), q).toJson();
@@ -71,8 +80,12 @@ Map<String, Object?> _tuningBlock(List<TuningResult> rs) {
   final withString = safe.where((r) => r.stringRight != null).toList();
   return {
     'olay': rs.length,
+    'kume': _clusters(rs.map((r) => r.recordingId)),
     'guvenli_okuma': safe.length,
     'ret': _rate(rs.length - safe.length, rs.length),
+    'ret_nedeni_(son_okuma_turu)':
+        (retReasons.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
+            .fold<Map<String, int>>({}, (m, e) => m..[e.key] = e.value),
     'mutlak_hata_cent': {
       'medyan': pct(byRec, 0.5),
       'p90': pct(byRec, 0.9),
@@ -98,6 +111,12 @@ Map<String, Object?> _tuningBlock(List<TuningResult> rs) {
         ),
         'yanlis_akortlu': _rate(
           off.where((r) => r.falseInTune).length,
+          off.length,
+        ),
+        // Yön yanlış ya da ölçüm yerine başka sınıf: "akortlu" değil ama
+        // doğru yönü de göstermeyen karar (en zararlı akort hatası).
+        'yanlis_yon': _rate(
+          off.where((r) => !r.falseInTune && r.bandRight == false).length,
           off.length,
         ),
       },
@@ -126,17 +145,34 @@ Map<String, Object?> _noteJudgeBlock(List<NoteResult> rs) {
     );
   }
 
+  // Birleşik yanlış kabul: AYNI ses için denenen yanlış hedeflerden EN AZ
+  // BİRİNDE "doğru" denmesi; payda = yanlış hedef denenen nota sayısı (aynı
+  // sesi paylaşan denemeler bağımsız sayılmaz). OST-073 kapısı bunu kullanır.
+  final tried = rs.where((r) => r.wrong.isNotEmpty).toList();
+  final anyAccepted = tried
+      .where((r) => r.wrong.values.any((m) => m == PracticeMark.correct))
+      .length;
+  final couldNot = <String, int>{};
+  for (final r in rs.where((r) => r.mark == PracticeMark.couldNotHear)) {
+    final k = r.reasonName ?? 'neden yok';
+    couldNot[k] = (couldNot[k] ?? 0) + 1;
+  }
   return {
     'olay': rs.length,
+    'kume': _clusters(rs.map((r) => r.recordingId)),
     'dogru': _rate(count(PracticeMark.correct), rs.length),
     'farkli_nota': _rate(count(PracticeMark.differentNote), rs.length),
     'duyulamadi': _rate(count(PracticeMark.couldNotHear), rs.length),
+    'duyulamadi_nedeni':
+        (couldNot.entries.toList()..sort((a, b) => a.key.compareTo(b.key)))
+            .fold<Map<String, int>>({}, (m, e) => m..[e.key] = e.value),
     'yanlis_kabul_(ayni_ses,_yanlis_hedef)': {
       '-12': wrong(-12),
       '-1': wrong(-1),
       '+1': wrong(1),
       '+12': wrong(12),
     },
+    'yanlis_kabul_birlesik': _rate(anyAccepted, tried.length),
   };
 }
 
@@ -148,6 +184,7 @@ Map<String, Object?> _noteObservationBlock(List<NoteResult> rs) {
   final none = rs.where((r) => r.observedMidi == null).length;
   return {
     'olay': rs.length,
+    'kume': _clusters(rs.map((r) => r.recordingId)),
     'dogru_gozlem': _rate(hit, rs.length),
     'farkli_gozlem': _rate(other, rs.length),
     'gozlem_yok': _rate(none, rs.length),
@@ -212,7 +249,17 @@ Map<String, Object?> aggregate(EvalOutput out, {required String label}) {
       'kaynak': k.source,
       'lisans': licenses.toList()..sort(),
       'kayit': recIds.length,
-      if (tun.isNotEmpty) 'akort': _tuningBlock(tun),
+      // Akort (harici cihaz referanslı) ve R tonu (bilinen frekans) AYRI satır.
+      if (tun.any((r) => r.type == EventType.tuning))
+        'akort': _tuningBlock([
+          for (final r in tun)
+            if (r.type == EventType.tuning) r,
+        ]),
+      if (tun.any((r) => r.type == EventType.referenceTone))
+        'referans_ton': _tuningBlock([
+          for (final r in tun)
+            if (r.type == EventType.referenceTone) r,
+        ]),
       if (not.isNotEmpty) 'nota_pratik': _noteJudgeBlock(not),
       if (not.isNotEmpty) 'nota_gozlem': _noteObservationBlock(not),
       // Aynı olaylar, komşu notaya uzaklığa göre bölünmüş (izole: ≥ 600 ms).

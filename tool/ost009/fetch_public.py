@@ -172,6 +172,9 @@ def cmd_fetch(args):
     mismatches = []
     for it in sel["items"]:
         for zf, entry in ((audio, it["audio_entry"]), (ann, it["annotation_entry"])):
+            # ZIP girdi adı yalnız düz dosya adı olabilir (yol kaçışı yok).
+            if entry != os.path.basename(entry) or entry in ("", ".", ".."):
+                sys.exit(f"geçersiz ZIP girdi adı: {entry!r}")
             dest = os.path.join(args.out, entry)
             if os.path.exists(dest):
                 data = open(dest, "rb").read()
@@ -198,6 +201,7 @@ def cmd_fetch(args):
         sys.exit("indirme 1 GB sınırını aştı")
     if mismatches:
         print("K6 pinlenmiş SHA ile UYUŞMAYAN:", *mismatches, sep="\n  ")
+        sys.exit(1)  # sessiz geçiş yok: pin farkı = çıkış ≠ 0
 
 
 OPENSLR_ZIP = "https://www.openslr.org/resources/28/rirs_noises.zip"

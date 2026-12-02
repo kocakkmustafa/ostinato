@@ -326,6 +326,162 @@ void defineOst009Tests(EngineFn engine) {
       expect((near['farkli_nota'] as Map)['basari'], 1);
       expect((near['duyulamadi'] as Map)['basari'], 1);
     });
+
+    test(
+      'akort: R tonu ayrı blok, yanlış yön, ret nedeni, yanlış tel hatadan düşer',
+      () {
+        final out = EvalOutput()
+          ..recordings['r1'] = _rec('r1', const [])
+          ..recordings['r2'] = _rec('r2', const []);
+        TuningResult t(
+          String rec,
+          String id,
+          double ref, {
+          EventType type = EventType.tuning,
+          TunerReadoutKind? kind,
+          double? cents,
+          TuneDirection dir = TuneDirection.none,
+          bool? stringRight,
+          String? endKind,
+        }) => TuningResult(
+          recordingId: rec,
+          eventId: id,
+          type: type,
+          refCents: ref,
+          bandClass: bandClassOf(ref),
+          safe: kind != null,
+          ticks: 4,
+          firstSafeMs: kind == null ? null : 1000,
+          readoutKind: kind,
+          readoutCents: cents,
+          direction: dir,
+          stringRight: kind == null ? null : (stringRight ?? true),
+          endKind: kind == null ? endKind : null,
+        );
+        out.tuning.addAll([
+          t(
+            'r1',
+            'a',
+            12,
+            kind: TunerReadoutKind.measured,
+            cents: 11,
+            dir: TuneDirection.loosen,
+          ),
+          t(
+            'r1',
+            'b',
+            12,
+            kind: TunerReadoutKind.measured,
+            cents: 14,
+            dir: TuneDirection.tighten,
+          ),
+          t('r2', 'c', 12, kind: TunerReadoutKind.inTune, cents: 2),
+          t('r1', 'd', 12, endKind: 'couldNotMeasure'),
+          t('r2', 'e', -12, endKind: 'tooHigh'),
+          // başka tel seçildi: cent hedefin hatası değil
+          t(
+            'r2',
+            'h',
+            10,
+            kind: TunerReadoutKind.measured,
+            cents: 40,
+            dir: TuneDirection.loosen,
+            stringRight: false,
+          ),
+          // R tonu: AYRI blok
+          t(
+            'r1',
+            'rt1',
+            0,
+            type: EventType.referenceTone,
+            kind: TunerReadoutKind.inTune,
+            cents: 0.5,
+          ),
+          t(
+            'r2',
+            'rt2',
+            0,
+            type: EventType.referenceTone,
+            endKind: 'couldNotMeasure',
+          ),
+        ]);
+        final cell =
+            (aggregate(out, label: 'TEST')['hucreler'] as List).single
+                as Map<String, Object?>;
+        final a = cell['akort'] as Map<String, Object?>;
+        final rt = cell['referans_ton'] as Map<String, Object?>;
+        expect(a['olay'], 6);
+        expect(a['kume'], 2);
+        expect(rt['olay'], 2);
+        expect(a['guvenli_okuma'], 4);
+        expect(a['ret_nedeni_(son_okuma_turu)'], {
+          'couldNotMeasure': 1,
+          'tooHigh': 1,
+        });
+        expect(rt['ret_nedeni_(son_okuma_turu)'], {'couldNotMeasure': 1});
+        // mutlak hata: a=|11-12|=1, b=|14-12|=2, c=|2-12|=10; h (yanlış tel) YOK.
+        final err = (a['mutlak_hata_cent'] as Map)['medyan'] as Map;
+        expect(err['n'], 3);
+        expect(err['deger'], closeTo(2.0, 1e-9));
+        final off =
+            (a['bant'] as Map)['akortsuz_sinif_(|ref|>=8c)']
+                as Map<String, Object?>;
+        expect(off['n'], 4); // a, b, c, h güvenli
+        expect(
+          (off['dogru_hukum_(akortlu_degil+yon_dogru)'] as Map)['basari'],
+          2,
+        ); // a, h
+        expect((off['yanlis_akortlu'] as Map)['basari'], 1); // c
+        expect((off['yanlis_yon'] as Map)['basari'], 1); // b
+        final tel = a['tel_dogru'] as Map;
+        expect(tel['basari'], 3);
+        expect(tel['n'], 4);
+      },
+    );
+
+    test('nota: birleşik yanlış kabul ve "duyulamadı" nedeni elle hesaplı', () {
+      final out = EvalOutput()..recordings['r'] = _rec('r', const []);
+      NoteResult n(
+        String id,
+        PracticeMark mark,
+        Map<int, PracticeMark> wrong, {
+        String? reason,
+      }) => NoteResult(
+        recordingId: 'r',
+        eventId: id,
+        targetMidi: 64,
+        mark: mark,
+        wrong: wrong,
+        observedMidi: null,
+        observationHit: false,
+        observationReason: 'x',
+        reasonName: reason,
+      );
+      const cNo = PracticeMark.couldNotHear;
+      const ok = PracticeMark.correct;
+      out.notes.addAll([
+        // 4 yanlış hedeften yalnız −12'de kabul → birleşikte 1 kez sayılır
+        n('a', ok, {-12: ok, -1: cNo, 1: cNo, 12: cNo}),
+        // hiçbirinde kabul yok
+        n('b', cNo, {-12: cNo, -1: cNo, 1: cNo, 12: cNo}, reason: 'noAttack'),
+        // iki hedefte kabul → yine 1 nota
+        n('c', ok, {-12: cNo, -1: ok, 1: ok, 12: cNo}),
+        n('d', cNo, {-12: cNo, -1: cNo, 1: cNo, 12: cNo}, reason: 'noAttack'),
+        n('e', cNo, {-12: cNo, -1: cNo, 1: cNo, 12: cNo}, reason: 'tooQuiet'),
+        // yanlış hedef denenmedi: birleşik paydaya girmez
+        n('f', PracticeMark.differentNote, const {}),
+      ]);
+      final cell =
+          (aggregate(out, label: 'TEST')['hucreler'] as List).single
+              as Map<String, Object?>;
+      final j = cell['nota_pratik'] as Map<String, Object?>;
+      expect(j['olay'], 6);
+      expect(j['kume'], 1);
+      final comb = j['yanlis_kabul_birlesik'] as Map;
+      expect(comb['basari'], 2); // a, c
+      expect(comb['n'], 5); // f hariç
+      expect(j['duyulamadi_nedeni'], {'noAttack': 2, 'tooQuiet': 1});
+    });
   });
 
   group('manifest ve hata yolları (çıkış ≠ 0)', () {
