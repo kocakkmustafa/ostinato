@@ -163,7 +163,8 @@ class _Closure {
 
 _Closure _walk(String root, Iterable<String> entries) {
   final c = _Closure();
-  final stack = <String>[...entries];
+  final roots = entries.toSet();
+  final stack = <String>[...roots];
   while (stack.isNotEmpty) {
     final f = stack.removeLast();
     if (!c.files.add(f)) continue;
@@ -181,7 +182,8 @@ _Closure _walk(String root, Iterable<String> entries) {
       if (p == null) {
         c.ext.putIfAbsent(uri, () => f);
       } else {
-        c.parent.putIfAbsent(p, () => f);
+        // Kökler ebeveyn almaz: iki kök birbirini içe aktarsa zincir döngüye girmez.
+        if (!roots.contains(p)) c.parent.putIfAbsent(p, () => f);
         stack.add(p);
       }
     }
