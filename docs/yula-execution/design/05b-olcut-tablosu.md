@@ -19,7 +19,7 @@ Test dosyası: `test/stage_home_test.dart` (25 test). Bayrak: `ostinatoStageHome
 - Değişen: `lib/main.dart` (`stageHomeOpen`, `stageHomeBuilder`), `lib/app/ostinato_release_policy.dart` (bayrak), `lib/app/practice/loop/practice_loop_screen.dart` (yalnız opsiyonel `stageMode`, `onController`, `listenController`; varsayılanlar davranışı değiştirmez), `lib/app/app_message_ids.dart` (+7), 14 katalog (+7), `test/app_locale_preferences_test.dart` (8745 → 8752), `docs/practice/copy/practice-loop.copy.json` (+"Play/Çal"), `test/glass_layer_test.dart` (olcut8 muafiyeti: yalnız `lib/app/stage/stage_home_screen.dart`).
 - Dokunulmayan: UX-04 prototipi, `glass_layer.dart`, bağımlılıklar.
 
-Tam suit: `/private/tmp/claude-501/-Users-mustafakaankocak-Developer-YULAlab-AI/762aeb32-3a3d-40a8-90aa-556ff9bb1d1a/scratchpad/ux05b-fulltest2.log` — `+2154: All tests passed!`, `EXIT 0`.
+Tam suit: `<yerel-yol>/scratchpad/ux05b-fulltest2.log` — `+2154: All tests passed!`, `EXIT 0`.
 
 ## Yorum gerektiren noktalar
 - `next` ölçülü değil ya da ücretli kapsamdaysa: ilk açık, bitmemiş, ücretsiz ölçülü ders seçilir (ücretli koruma atlanmaz).
