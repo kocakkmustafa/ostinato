@@ -1,5 +1,6 @@
-// OST-P0-08 — recording retention. TEST_ONLY: in-process Dart evidence; no
-// on-device proof. Encrypted storage and export are NOT built (OST-P0-08B).
+// OST-P0-08 — own-take lifetime (FK2). TEST_ONLY: in-process Dart evidence; no
+// on-device proof. The recording is temporary only; the retention flag, policy
+// and encrypted store were removed (B7).
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,7 +10,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/audio_capture_channel.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
@@ -18,8 +18,6 @@ import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording_copy.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording_preference.dart';
-import 'package:ostinato/app/practice/own_recording/recording_retention_copy.dart';
-import 'package:ostinato/app/practice/own_recording/recording_retention_policy.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -50,18 +48,6 @@ final class _Pref implements OwnRecordingPreference {
   Future<void> write(bool enabled) async {}
 }
 
-/// The guard deletes asynchronously (`unawaited(discard())`): poll real time,
-/// at most 2 s at 10 ms steps, until [f] is gone; a clear failure otherwise.
-Future<void> _waitGone(File f, String what) async {
-  final end = DateTime.now().add(const Duration(seconds: 2));
-  while (f.existsSync()) {
-    if (DateTime.now().isAfter(end)) {
-      fail('$what: ${f.path} still exists after 2 s');
-    }
-    await Future<void>.delayed(const Duration(milliseconds: 10));
-  }
-}
-
 /// Negative proof: [f] must still exist for the whole 300 ms window, long
 /// enough for an (unwanted) async delete to have run.
 Future<void> _staysThere(File f, String what) async {
@@ -88,70 +74,6 @@ void main() {
   List<FileSystemEntity> onDisk() =>
       takes.existsSync() ? takes.listSync() : const [];
 
-  group('policy table', () {
-    test('persistence is denied on every input combination', () {
-      for (final audience in RetentionAudience.values) {
-        for (final consent in [false, true]) {
-          expect(
-            RecordingRetentionPolicy.decide(
-              purpose: RecordingPurpose.persistentArchive,
-              audience: audience,
-              explicitStorageConsent: consent,
-            ),
-            RetentionDecision.denied,
-            reason: '$audience consent=$consent',
-          );
-        }
-      }
-      expect(RetentionDecision.values, [
-        RetentionDecision.ephemeral,
-        RetentionDecision.denied,
-      ], reason: 'no persistent outcome exists');
-    });
-
-    test('own playback is ephemeral for adults only', () {
-      for (final audience in RetentionAudience.values) {
-        for (final consent in [false, true]) {
-          expect(
-            RecordingRetentionPolicy.decide(
-              purpose: RecordingPurpose.ownPlayback,
-              audience: audience,
-              explicitStorageConsent: consent,
-            ),
-            audience == RetentionAudience.adult
-                ? RetentionDecision.ephemeral
-                : RetentionDecision.denied,
-          );
-        }
-      }
-    });
-
-    test('gate closed: legacy behaviour for every audience', () {
-      expect(ostinatoRecordingRetentionOpen, isFalse);
-      for (final audience in RetentionAudience.values) {
-        expect(
-          RecordingRetentionPolicy.mayRecordOwnTake(
-            retentionOpen: false,
-            audience: audience,
-          ),
-          isTrue,
-        );
-      }
-    });
-
-    test('gate open: only adults may record', () {
-      for (final audience in RetentionAudience.values) {
-        expect(
-          RecordingRetentionPolicy.mayRecordOwnTake(
-            retentionOpen: true,
-            audience: audience,
-          ),
-          audience == RetentionAudience.adult,
-        );
-      }
-    });
-  });
-
   group('no persistent file in any path', () {
     const channel = MethodChannel('plugins.flutter.io/path_provider');
 
@@ -166,38 +88,17 @@ void main() {
           return tmp.path;
         });
         addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
-        for (final open in [false, true]) {
-          for (final audience in RetentionAudience.values) {
-            for (final consent in [false, true]) {
-              for (final purpose in RecordingPurpose.values) {
-                final mayOwn = RecordingRetentionPolicy.mayRecordOwnTake(
-                  retentionOpen: open,
-                  audience: audience,
-                );
-                final decision = RecordingRetentionPolicy.decide(
-                  purpose: purpose,
-                  audience: audience,
-                  explicitStorageConsent: consent,
-                );
-                // The recorder is the only writer; consent and purpose can
-                // never add a second path.
-                final r = OwnRecorder()..enabled = mayOwn;
-                r.add(_chunk(4800));
-                final f = await r.seal();
-                if (f != null) {
-                  expect(f.path.startsWith(tmp.path), isTrue);
-                  expect(f.path, contains('/own_recording/'));
-                }
-                expect(
-                  decision == RetentionDecision.ephemeral,
-                  purpose == RecordingPurpose.ownPlayback &&
-                      audience == RetentionAudience.adult,
-                );
-                await r.discard();
-                r.dispose();
-              }
-            }
+        for (final enabled in [false, true]) {
+          // The recorder is the only writer; nothing adds a second path.
+          final r = OwnRecorder()..enabled = enabled;
+          r.add(_chunk(4800));
+          final f = await r.seal();
+          if (f != null) {
+            expect(f.path.startsWith(tmp.path), isTrue);
+            expect(f.path, contains('/own_recording/'));
           }
+          await r.discard();
+          r.dispose();
         }
         expect(calls.toSet(), {'getTemporaryDirectory'}, reason: '$calls');
         expect(onDisk(), isEmpty);
@@ -206,12 +107,8 @@ void main() {
       },
     );
 
-    test('source scan: recorder and policy use no persistent directory', () {
-      for (final f in [
-        'lib/app/practice/own_recording/own_recording.dart',
-        'lib/app/practice/own_recording/recording_retention_policy.dart',
-        'lib/app/practice/own_recording/recording_retention_copy.dart',
-      ]) {
+    test('source scan: the recorder uses no persistent directory', () {
+      for (final f in ['lib/app/practice/own_recording/own_recording.dart']) {
         final src = File(f)
             .readAsLinesSync()
             .where((l) => !l.trimLeft().startsWith('//'))
@@ -254,40 +151,6 @@ void main() {
       },
     );
 
-    test('app to background: take and buffer are discarded', () async {
-      final r = recorder()..enabled = true;
-      final guard = RecorderBackgroundGuard(r)..attach();
-      addTearDown(guard.detach);
-      r.add(_chunk(4800));
-      final f = await r.seal();
-      r.add(_chunk(4800)); // next run's buffer
-      expect(f!.existsSync(), isTrue);
-      expect(r.hasPendingAudio, isTrue);
-      TestWidgetsFlutterBinding.instance.handleAppLifecycleStateChanged(
-        AppLifecycleState.paused,
-      );
-      await _waitGone(f, 'background');
-      expect(r.take, isNull);
-      expect(r.hasPendingAudio, isFalse);
-      expect(onDisk(), isEmpty);
-      TestWidgetsFlutterBinding.instance.handleAppLifecycleStateChanged(
-        AppLifecycleState.resumed,
-      );
-    });
-
-    test('resumed alone keeps the take (guard acts only on leaving)', () async {
-      final r = recorder()..enabled = true;
-      final guard = RecorderBackgroundGuard(r)..attach();
-      addTearDown(guard.detach);
-      r.add(_chunk(4800));
-      final f = await r.seal();
-      TestWidgetsFlutterBinding.instance.handleAppLifecycleStateChanged(
-        AppLifecycleState.resumed,
-      );
-      await _staysThere(f!, 'resumed');
-      await r.discard();
-    });
-
     test('crash leftovers are swept', () async {
       takes.createSync(recursive: true);
       File('${takes.path}/take-7.wav').writeAsBytesSync([1, 2, 3]);
@@ -313,8 +176,6 @@ void main() {
     /// Pumps the practice screen, seeds a sealed take once it settled, runs [body] while it is mounted, then unmounts it.
     Future<void> withScreen(
       WidgetTester tester, {
-      required bool open,
-      required RetentionAudience audience,
       required Future<void> Function(OwnRecorder rec, File take) body,
       bool settle = true,
     }) async {
@@ -336,8 +197,6 @@ void main() {
             ),
             progress: _Memory(),
             ownRecordingPreference: _Pref(),
-            retentionOpen: open,
-            audience: audience,
             controllerFactory: (score, tempo, criteria) =>
                 PracticeSessionController(
                   score: score,
@@ -376,153 +235,24 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('flag closed: setting decides; legacy footer; no observer', (
-      tester,
-    ) async {
-      for (final a in RetentionAudience.values) {
-        await withScreen(
-          tester,
-          open: false,
-          audience: a,
-          body: (rec, take) async {
-            expect(rec.enabled, isTrue, reason: '$a');
-            // (i) footer: the old text, never the new one.
-            expect(
-              find.text(OwnRecordingCopy.practiceFooterOn.$1),
-              findsOneWidget,
-            );
-            expect(
-              find.text(RecordingRetentionCopy.practiceFooterSessionOnly.$1),
-              findsNothing,
-            );
-            // (ii) no lifecycle observer: leaving the app keeps the take.
-            await lifecycle(tester, AppLifecycleState.paused);
-            await lifecycle(tester, AppLifecycleState.hidden);
-            await tester.runAsync(() => _staysThere(take, 'flag closed $a'));
-            expect(rec.take, isNotNull);
-            await lifecycle(tester, AppLifecycleState.resumed);
-          },
-        );
-      }
-    });
-
-    testWidgets('flag open: child and unknown never record; adult does', (
-      tester,
-    ) async {
-      for (final a in RetentionAudience.values) {
-        await withScreen(
-          tester,
-          open: true,
-          audience: a,
-          body: (rec, take) async {
-            expect(rec.enabled, a == RetentionAudience.adult, reason: '$a');
-          },
-        );
-      }
-    });
-
-    testWidgets('flag open: new footer text, legacy footer absent', (
-      tester,
-    ) async {
+    testWidgets('setting decides; legacy footer; no observer', (tester) async {
       await withScreen(
         tester,
-        open: true,
-        audience: RetentionAudience.adult,
         body: (rec, take) async {
+          expect(rec.enabled, isTrue);
+          // (i) footer: the 1.0.2 text.
           expect(
-            find.text(RecordingRetentionCopy.practiceFooterSessionOnly.$1),
+            find.text(OwnRecordingCopy.practiceFooterOn.$1),
             findsOneWidget,
           );
-          expect(find.text(OwnRecordingCopy.practiceFooterOn.$1), findsNothing);
-        },
-      );
-    });
-
-    testWidgets('flag open: guard attached (paused deletes), inactive keeps, '
-        'detached on dispose', (tester) async {
-      await withScreen(
-        tester,
-        open: true,
-        audience: RetentionAudience.adult,
-        body: (rec, take) async {
-          await lifecycle(tester, AppLifecycleState.inactive);
-          await tester.runAsync(() => _staysThere(take, 'inactive'));
+          // (ii) no lifecycle observer: leaving the app keeps the take.
+          await lifecycle(tester, AppLifecycleState.paused);
+          await lifecycle(tester, AppLifecycleState.hidden);
+          await tester.runAsync(() => _staysThere(take, 'no observer'));
           expect(rec.take, isNotNull);
-          await lifecycle(tester, AppLifecycleState.paused);
-          await tester.runAsync(() => _waitGone(take, 'paused'));
-          expect(rec.take, isNull);
           await lifecycle(tester, AppLifecycleState.resumed);
         },
       );
-      // Screen disposed: a new take must survive leaving the app, i.e. the
-      // observer was detached.
-      final rec = recorder()..enabled = true;
-      rec.add(_chunk(4800));
-      final take = (await tester.runAsync(rec.seal))!;
-      await lifecycle(tester, AppLifecycleState.paused);
-      await tester.runAsync(() => _staysThere(take, 'after dispose'));
     });
-
-    testWidgets('flag open: after dispose the SAME recorder is no longer '
-        'discarded on paused (observer really removed)', (tester) async {
-      OwnRecorder? screenRec;
-      await withScreen(
-        tester,
-        open: true,
-        audience: RetentionAudience.adult,
-        body: (rec, take) async {
-          screenRec = rec;
-          await lifecycle(tester, AppLifecycleState.paused);
-          await tester.runAsync(() => _waitGone(take, 'paused while mounted'));
-          await lifecycle(tester, AppLifecycleState.resumed);
-        },
-      );
-      final rec = screenRec!;
-      rec.enabled = true;
-      rec.add(_chunk(4800));
-      final take = (await tester.runAsync(rec.seal))!;
-      await lifecycle(tester, AppLifecycleState.paused);
-      await lifecycle(tester, AppLifecycleState.hidden);
-      await tester.runAsync(() => _staysThere(take, 'same recorder, disposed'));
-      expect(rec.take, isNotNull);
-      await lifecycle(tester, AppLifecycleState.resumed);
-    });
-  });
-
-  group('guard states', () {
-    for (final (state, deletes) in [
-      (AppLifecycleState.inactive, false),
-      (AppLifecycleState.resumed, false),
-      (AppLifecycleState.paused, true),
-      (AppLifecycleState.hidden, true),
-      (AppLifecycleState.detached, true),
-    ]) {
-      test(
-        '${state.name} ${deletes ? 'discards' : 'keeps'} the take',
-        () async {
-          final r = recorder()..enabled = true;
-          final guard = RecorderBackgroundGuard(r);
-          r.add(_chunk(4800));
-          final f = await r.seal();
-          guard.didChangeAppLifecycleState(state);
-          if (deletes) {
-            await _waitGone(f!, state.name);
-          } else {
-            await _staysThere(f!, state.name);
-          }
-          await r.discard();
-        },
-      );
-    }
-  });
-
-  test('copy promises no saving or export', () {
-    final all = RecordingRetentionCopy.all
-        .expand((c) => [c.$1, c.$2])
-        .join(' ')
-        .toLowerCase();
-    for (final w in ['export', 'dışa aktar', 'save', 'kaydet', 'download']) {
-      expect(all.contains(w), isFalse, reason: w);
-    }
   });
 }
