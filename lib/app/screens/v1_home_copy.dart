@@ -36,10 +36,6 @@ abstract final class V1HomeCopy {
     'Streak and weekly goal — every measured practice counts.',
     'Seri ve haftalık hedef — her ölçülü pratik sayılır.',
   );
-  static const UiCopy scopeWritten = (
-    'Written lessons — the earlier 60-lesson path to read and work through at your own pace.',
-    'Yazılı dersler — kendi hızında okuyup çalışabileceğin 60 derslik eski yol.',
-  );
   static const UiCopy micTitle = (
     'Microphone',
     'Mikrofon',
@@ -119,14 +115,6 @@ abstract final class V1HomeCopy {
     'Klik ve akan tabla çal; her nota doğru, farklı nota ya da duyamadım diye işaretlenir. Notaların %80’i doğruysa sıradaki ders açılır.',
   );
   static const UiCopy startNext = ('Start next lesson', 'Sıradaki derse başla');
-  static const UiCopy writtenLabel = (
-    'WRITTEN LESSONS · 60 LESSONS',
-    'YAZILI DERSLER · 60 DERS',
-  );
-  static const UiCopy writtenBody = (
-    'A path from setup to two final performances that you read and work through at your own pace. In these lessons you mark completion yourself.',
-    'Kurulumdan iki bitirme performansına kadar okuyup kendi hızında çalışabileceğin yol. Bu derslerde tamamlamayı sen işaretlersin.',
-  );
   static const UiCopy heroBody = (
     'Settle the basic notes and rhythm with measured practice first; widen reading, chords, melody and fingerstyle with the written lessons.',
     'Önce ölçülü pratikle temel notaları ve ritmi otur; yazılı derslerle okuma, akor, melodi ve parmak stilini genişlet.',
@@ -145,7 +133,6 @@ abstract final class V1HomeCopy {
     scopeEar,
     scopeSetup,
     scopeStreak,
-    scopeWritten,
     micTitle,
     micBody,
     cameraTitle,
@@ -166,8 +153,6 @@ abstract final class V1HomeCopy {
     measuredTitle,
     measuredBody,
     startNext,
-    writtenLabel,
-    writtenBody,
     heroBody,
     noteToolBody,
   ];

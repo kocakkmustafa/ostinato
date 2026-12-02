@@ -25,6 +25,10 @@ ROOT = Path(__file__).resolve().parent.parent
 LISTING = ROOT / "docs" / "store" / "listing.json"
 # K-6 (2026-10-27): EN kaynak + her `listing.<dil>.json` (14 mağaza dili).
 LISTINGS = (LISTING, *sorted(LISTING.parent.glob("listing.*.json")))
+# Aile dosyası depo DIŞINDADIR (pinli Core'da `workspace/` yok): temiz klonda ve CI'da
+# bulunmaz. Kapı limiti depodaki sürümlü anlık görüntüden okur; aile dosyası erişilebilirse
+# ikisinin AYNI sayıları söylemesi şarttır (sapma kırmızı). OST-117 / DEN-KT-01.
+LIMITS_SNAPSHOT = ROOT / "tools" / "store_field_limits.v1.md"
 LIMITS_MD = ROOT.parent.parent / "motion-core" / "workspace" / "MAGAZA-ALAN-LIMITLERI.md"
 
 # Ostinato'da SEVK EDİLEN alanlar → MAGAZA-ALAN-LIMITLERI.md'deki karşılığı.
@@ -203,12 +207,21 @@ def main() -> int:
     if "--selftest" in sys.argv:
         return self_test()
 
-    if not LIMITS_MD.exists():
-        print(f"⛔ KÖR: aile limit dosyası yok: {LIMITS_MD}")
+    if not LIMITS_SNAPSHOT.exists():
+        print(f"⛔ KÖR: depodaki limit anlık görüntüsü yok: {LIMITS_SNAPSHOT}")
         return 1
 
-    limits = parse_limits(LIMITS_MD.read_text(encoding="utf-8"))
+    limits = parse_limits(LIMITS_SNAPSHOT.read_text(encoding="utf-8"))
     failed = False
+    if LIMITS_MD.exists():
+        family = parse_limits(LIMITS_MD.read_text(encoding="utf-8"))
+        if family != limits:
+            diff = sorted(k for k in set(family) | set(limits) if family.get(k) != limits.get(k))
+            print(f"⛔ SAPMA: aile limit dosyası ile {LIMITS_SNAPSHOT.name} farklı söylüyor "
+                  f"({', '.join(diff)}) — anlık görüntüyü aile dosyasına göre tazele")
+            failed = True
+    else:
+        print(f"ℹ️ aile limit dosyası bu makinede yok; yalnız {LIMITS_SNAPSHOT.name} kullanıldı")
     for path in LISTINGS:
         if not path.exists():
             print(f"⛔ beklenen dosya yok: {path}")

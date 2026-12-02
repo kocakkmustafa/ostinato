@@ -16,21 +16,17 @@ jobs:
     # birebir kopyası, yalnız paket adları ostinato_audio+ostinato_posture'a
     # değişti).
     #
-    # BİLEREK DIŞARIDA BIRAKILAN: `bash tools/run_gates.sh` (roadmap Step 3
-    # metninde "gates" geçiyor). Bu depo `core.hooksPath=tools/git-hooks`
-    # ile HER commit'te pre-commit AŞAMASINDA zaten TAM gate suite'ini
-    # (40+ python kapısı + MUT-A mutasyon testi, 30-40dk) koşturuyor — bu
-    # depoya ULAŞAN her commit ZATEN bu süiti yerel olarak geçmiş demektir.
-    # CI'da AYNI 30-40dk'lık süiti tekrarlamak büyük ölçüde gereksiz —
-    # jablab/gravita/lissom'un HİÇBİRİ CI'da tekrar koşturmuyor, aynı
-    # gerekçeyle. CI'ın kendi işi FARKLI: temiz bir checkout'un GERÇEKTEN
-    # derlendiğini/test geçtiğini (yerel makine durumuna bağlı olmadan)
-    # kanıtlamak + GitHub'da herkese görünür bir durum üretmek. Bu bilinçli
-    # bir sapma — sessizce değil, adıyla.
+    # 2026-12-02 (OST-117, DEN-KT-01): eski "run_gates.sh BİLEREK dışarıda"
+    # kararı KALKTI — kapıların yerel kancaya güvenmesi (kanca ana klonda
+    # kurulu değildi; --no-verify ve GitHub birleştirmeleri atlıyordu) 56
+    # kapının yalnız ≈8'inin CI'da koşmasına yol açmıştı. Şimdi her kapı bir
+    # CI işine bağlı: Python kapıları `gates-py` işinde (`run_gates.sh --set
+    # py`), MUT-A `gates-heavy.yml`de, Dart/Flutter kapıları BU işin adlı
+    # adımlarında. Eşlemeyi `tools/check_gate_ci_coverage.py` her koşuda
+    # doğrular (bağsız kapı ve gevşetme kalıbı = kırmızı).
     runs-on: ubuntu-latest
-    # 12 → 18 (2026-11-04): yüzey dürüstlüğü adımı ~2-3 dk ekler; iş
-    # main'de 8 dk 20 sn sürüyordu.
-    timeout-minutes: 30
+    # 12 → 18 (2026-11-04) → 40 (2026-12-02): kapsama + alt paket analizi.
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -95,17 +91,45 @@ jobs:
           # lockfile is generated and is absent from a fresh checkout.
           (cd tools/dart_pilot && dart pub get)
 
+      - name: Alt paket dart analyze
+        # run_gates.sh "dart analyze (audio+postür)" kapısının CI karşılığı.
+        run: |
+          (cd packages/ostinato_audio && dart analyze)
+          (cd packages/ostinato_posture && dart analyze)
+
       - name: flutter analyze
         run: flutter analyze
 
       - name: app test süiti
-        run: flutter test
+        # --coverage + taban (Kılavuz §4 K3, H-8/1): gerilemede kırmızı.
+        run: |
+          flutter test --coverage
+          python3 tools/check_coverage.py app coverage/lcov.info
 
       - name: ostinato_audio test süiti
-        run: (cd packages/ostinato_audio && flutter test)
+        run: |
+          (cd packages/ostinato_audio && flutter test --coverage)
+          python3 tools/check_coverage.py ostinato_audio packages/ostinato_audio/coverage/lcov.info
 
       - name: ostinato_posture test süiti
-        run: (cd packages/ostinato_posture && flutter test)
+        run: |
+          (cd packages/ostinato_posture && flutter test --coverage)
+          python3 tools/check_coverage.py ostinato_posture packages/ostinato_posture/coverage/lcov.info
+
+  gates-py:
+    name: Python kapıları — hızlı küme (run_gates.sh --set py; OST-117)
+    # Her PR + main push. Flutter/Dart gerekmez (saf Python kapıları, ~5 dk).
+    # Commit kancası (tool/install_hooks.sh) bu kümeyi + Dart kümesini koşar.
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # DEFTER tazeliği kapısı git geçmişini okur (sığ klon = VAKUM).
+          fetch-depth: 0
+
+      - name: Python kapıları (CI kipi, HOME ve build bağlantısı yok)
+        run: bash tools/run_gates.sh --set py --ci
 
   android-release-build:
     name: Android release build — kod yolu kanıtı, İMZALI YAYIN DEĞİL (OST-P0-004)

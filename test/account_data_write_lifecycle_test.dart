@@ -4,33 +4,17 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_data_directory.dart';
 import 'package:ostinato/app/account_data_operations.dart';
-import 'package:ostinato/app/guitar_journey_progress.dart';
 import 'package:ostinato/app/session_store.dart';
 
 void main() {
   const first = '11111111-1111-4111-8111-111111111111';
   const second = '22222222-2222-4222-8222-222222222222';
-  const version = 'release-week-regression';
   late Directory root;
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('ostinato-data-lifecycle-');
   });
   tearDown(() async => root.delete(recursive: true));
-
-  GuitarJourneyProgressStore progress(String? id) => GuitarJourneyProgressStore(
-    directoryProvider: () async => root,
-    accountUserId: id,
-  );
-
-  Future<GuitarLessonProgress> practice(
-    GuitarJourneyProgressStore store,
-    String lesson,
-  ) => store.record(
-    lessonId: lesson,
-    contentVersion: version,
-    action: GuitarProgressAction.practiced,
-  );
 
   PersistedSession session(String lesson) => PersistedSession(
     schemaVersion: PersistedSession.currentSchemaVersion,
@@ -41,63 +25,6 @@ void main() {
     sampleCount: 3,
     outCount: 0,
   );
-
-  test('overlapping stores preserve every lesson and practice entry', () async {
-    final one = progress(first);
-    final two = progress(first);
-    await practice(one, 'completed');
-    await one.record(
-      lessonId: 'completed',
-      contentVersion: version,
-      action: GuitarProgressAction.selfReportedCompleted,
-    );
-    final completion =
-        (await one.load())['$version|completed']!.selfReportedCompletedAt;
-
-    await Future.wait([
-      for (var i = 0; i < 8; i++) practice(i.isEven ? one : two, 'lesson-$i'),
-      practice(one, 'repeated'),
-      practice(two, 'repeated'),
-    ]);
-
-    final reopened = await progress(first).load();
-    expect(reopened.length, 10);
-    for (var i = 0; i < 8; i++) {
-      expect(reopened['$version|lesson-$i']?.practiceCount, 1);
-    }
-    expect(reopened['$version|repeated']?.practiceCount, 2);
-    expect(reopened['$version|completed']?.selfReportedCompletedAt, completion);
-  });
-
-  test('course reload waits for its already-started progress save', () async {
-    final directory = Completer<Directory>();
-    var calls = 0;
-    final store = GuitarJourneyProgressStore(
-      accountUserId: first,
-      directoryProvider: () =>
-          ++calls == 1 ? directory.future : Future.value(root),
-    );
-    final saved = practice(store, 'pending');
-    final reloaded = store.load();
-    directory.complete(root);
-    await saved;
-    expect((await reloaded)['$version|pending']?.practiceCount, 1);
-  });
-
-  test('late progress path cannot recreate a deleted account', () async {
-    await practice(progress(first), 'old');
-    final directory = Completer<Directory>();
-    final store = GuitarJourneyProgressStore(
-      directoryProvider: () => directory.future,
-      accountUserId: first,
-    );
-    final pending = practice(store, 'late');
-    final rejected = expectLater(pending, throwsStateError);
-    await deleteAccountData(root, first);
-    directory.complete(root);
-    await rejected;
-    expect(await accountDataDirectory(root, first).exists(), isFalse);
-  });
 
   test('late session path cannot recreate a deleted account', () async {
     final directory = Completer<Directory>();
@@ -116,41 +43,26 @@ void main() {
   test(
     'deletion fences new writers and preserves guest and other account',
     () async {
-      await practice(progress(null), 'guest');
-      await practice(progress(second), 'other');
+      // B9: the removed guitar progress store stood in as a second writer;
+      // the session journal now carries the guest / other-account checks.
+      SessionStore sessions(String? id) => SessionStore(
+        directoryProvider: () async => root,
+        accountUserId: id,
+      );
+      await sessions(null).save(session('guest'));
+      await sessions(second).save(session('other'));
       await deleteAccountData(root, first);
       await deleteAccountData(root, first);
 
-      await expectLater(practice(progress(first), 'stale'), throwsStateError);
       await expectLater(
-        SessionStore(
-          directoryProvider: () async => root,
-          accountUserId: first,
-        ).save(session('stale')),
+        sessions(first).save(session('stale')),
         throwsStateError,
       );
-      expect((await progress(null).load())['$version|guest']?.practiceCount, 1);
-      expect(
-        (await progress(second).load())['$version|other']?.practiceCount,
-        1,
-      );
+      expect((await sessions(null).lastSession())?.lessonId, 'guest');
+      expect((await sessions(second).lastSession())?.lessonId, 'other');
       expect(await accountDataDirectory(root, first).exists(), isFalse);
     },
   );
-
-  test('one rejected record does not poison later writes', () async {
-    final store = progress(first);
-    await expectLater(
-      store.record(
-        lessonId: 'not-practiced',
-        contentVersion: version,
-        action: GuitarProgressAction.selfReportedCompleted,
-      ),
-      throwsStateError,
-    );
-    await practice(store, 'valid');
-    expect((await store.load())['$version|valid']?.practiceCount, 1);
-  });
 
   test('deletion joins a write already inside the account directory', () async {
     final entered = Completer<void>();
@@ -172,7 +84,13 @@ void main() {
     await pending;
     await cleanup;
     expect(await owned.exists(), isFalse);
-    await expectLater(practice(progress(first), 'late'), throwsStateError);
+    await expectLater(
+      SessionStore(
+        directoryProvider: () async => root,
+        accountUserId: first,
+      ).save(session('late')),
+      throwsStateError,
+    );
   });
 
   test(

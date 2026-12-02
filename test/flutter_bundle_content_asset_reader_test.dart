@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_content/motion_content.dart';
 import 'package:ostinato/app/flutter_bundle_content_asset_reader.dart';
-import 'package:ostinato/app/guitar_journey.dart';
 
 const String _manifestPath = 'assets/motion_content/manifest.json';
 const String _coursePath = 'assets/content/guitar_journey.v1.json';
@@ -286,12 +285,21 @@ void main() {
     final Uint8List bytes = await ready.assets.read(_coursePath);
     expect(bytes.length, _courseByteLength);
     expect(computeSha256Hex(bytes), _courseSha256);
-    final GuitarJourneyCourse course = GuitarJourneyCourse.fromJson(
-      (jsonDecode(utf8.decode(bytes)) as Map).cast<String, dynamic>(),
+    // B9: the typed course model is gone; the packaged bytes are checked as
+    // plain JSON (same id and shape the old model asserted).
+    final Map<String, dynamic> course = (jsonDecode(utf8.decode(bytes)) as Map)
+        .cast<String, dynamic>();
+    expect(course['id'], 'guitar.journey');
+    final List<dynamic> modules = course['modules'] as List<dynamic>;
+    expect(modules, hasLength(10));
+    expect(
+      modules.fold<int>(
+        0,
+        (int sum, dynamic m) =>
+            sum + ((m as Map<String, dynamic>)['lessons'] as List).length,
+      ),
+      60,
     );
-    expect(course.id, 'guitar.journey');
-    expect(course.modules, hasLength(10));
-    expect(course.lessons, hasLength(60));
     expect(bundle.requestedPaths.last, _coursePath);
   });
 

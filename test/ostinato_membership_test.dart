@@ -16,7 +16,6 @@ import 'package:ostinato/app/membership_copy.dart';
 import 'package:ostinato/app/membership_resume.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:ostinato/app/ostinato_paid_access.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording_preference.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -135,10 +134,6 @@ StoreProductRef _ios(String id) => StoreProductRef(
 );
 
 void main() {
-  test('Motion+ is not offered in this release', () {
-    expect(ostinatoMotionPlusOffered, isFalse);
-  });
-
   test('the offered product ids are exactly the two Ostinato plans', () {
     expect(ostinatoOfferedProductIds(TargetPlatform.iOS), [
       'com.yulalab.ostinato.individual.monthly',
@@ -564,8 +559,8 @@ void main() {
   });
 
   test('no user-facing app copy names Motion+ in this release', () {
-    // Sources the v1 build shows: the onboarding/home copy is switched by
-    // ostinatoMotionPlusOffered; the membership page is the app's own.
+    // Sources the v1 build shows: the onboarding copy and the membership
+    // page (the app's own).
     for (final path in [
       'lib/app/ostinato_membership_page.dart',
       'lib/app/screens/onboarding_screen.dart',
