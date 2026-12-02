@@ -1705,18 +1705,6 @@ void main() {
       );
     }
 
-    /// What the practice screen does when a run ends: the store write, then
-    /// the "recorded" call.
-    Future<void> finishRun(
-      WidgetTester t,
-      _Memory mem,
-      String id,
-      PracticeRunSummary s,
-    ) async {
-      await t.runAsync(() => mem.recordRun(id, s));
-      await recorded(t, mem);
-    }
-
     /// The "recorded" call alone, then wait for the stage's re-read.
     Future<void> recorded(WidgetTester t, _Memory mem) async {
       final readsBefore = mem.loadCalls;
@@ -1740,6 +1728,18 @@ void main() {
         await t.runAsync(() => Future<void>.delayed(Duration.zero));
         await t.pump();
       }
+    }
+
+    /// What the practice screen does when a run ends: the store write, then
+    /// the "recorded" call.
+    Future<void> finishRun(
+      WidgetTester t,
+      _Memory mem,
+      String id,
+      PracticeRunSummary s,
+    ) async {
+      await t.runAsync(() => mem.recordRun(id, s));
+      await recorded(t, mem);
     }
 
     String lessonId(WidgetTester t) =>
