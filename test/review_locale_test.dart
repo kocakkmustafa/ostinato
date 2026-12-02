@@ -80,9 +80,11 @@ void main() {
   testWidgets('zero readable samples retain absence, never a zero score', (
     WidgetTester tester,
   ) async {
+    // OST-016: voice left the product; the same absence check now runs on a
+    // remaining discipline (guitar) with its own instrument-specific gap line.
     await show(
       tester,
-      'voice',
+      'guitar',
       const SessionSummary(
         elapsedSeconds: 30,
         sampleCount: 0,
@@ -94,7 +96,7 @@ void main() {
     expect(find.textContaining('30 SN GEÇTİ · ÖLÇÜM YOK'), findsOneWidget);
     expect(find.textContaining('bu sıfır puan değildir'), findsOneWidget);
     expect(
-      find.textContaining('Perde ve ses uzatma değerlendirilmez'),
+      find.textContaining('Gitarın sapındaki parmaklarınız'),
       findsOneWidget,
     );
   });
@@ -102,11 +104,19 @@ void main() {
   testWidgets('all live instrument gaps have guarded, distinct Turkish copy', (
     WidgetTester tester,
   ) async {
+    // OST-016: 2.0 ships guitar only in library.json (voice and piano left).
+    // The map must name EVERY live discipline, so a new live instrument makes
+    // this test red until its Turkish gap copy is added here.
     final Map<String, String> expected = <String, String>{
       'guitar': 'Gitarın sapındaki parmaklarınız',
-      'voice': 'Perde ve ses uzatma değerlendirilmez',
-      'piano': 'Ostinato’da canlı el biçimi ölçümü',
     };
+    expect(
+      repo.disciplines
+          .where((Discipline x) => x.status == 'live')
+          .map((Discipline x) => x.id)
+          .toSet(),
+      expected.keys.toSet(),
+    );
     for (final MapEntry<String, String> item in expected.entries) {
       final Discipline d = repo.disciplines.firstWhere(
         (Discipline x) => x.id == item.key,
@@ -137,8 +147,9 @@ void main() {
   testWidgets('review and catalog source drift fall back to exact English', (
     WidgetTester tester,
   ) async {
-    final Discipline piano = repo.disciplines.firstWhere(
-      (Discipline d) => d.id == 'piano',
+    // OST-016: the drift fallback is checked on guitar's catalog key now.
+    final Discipline guitar = repo.disciplines.firstWhere(
+      (Discipline d) => d.id == 'guitar',
     );
     const String source = 'Nothing we could read.';
     await tester.pumpWidget(
@@ -164,8 +175,8 @@ void main() {
                   Text(
                     catalogCopy(
                       context,
-                      'piano.instrumentSpecificGap',
-                      '${piano.instrumentSpecificGap} Changed.',
+                      'guitar.instrumentSpecificGap',
+                      '${guitar.instrumentSpecificGap} Changed.',
                     ),
                   ),
                   Text(
@@ -188,7 +199,7 @@ void main() {
     expect(find.text('$source Changed.'), findsOneWidget);
     expect(find.text(source), findsOneWidget);
     expect(
-      find.text('${piano.instrumentSpecificGap} Changed.'),
+      find.text('${guitar.instrumentSpecificGap} Changed.'),
       findsOneWidget,
     );
     expect(find.text('Dün — revised source.'), findsOneWidget);
@@ -199,8 +210,8 @@ void main() {
     (WidgetTester tester) async {
       final PersistedSession previous = PersistedSession(
         schemaVersion: PersistedSession.currentSchemaVersion,
-        disciplineId: 'piano',
-        lessonId: 'piano.foundations.posture',
+        disciplineId: 'guitar',
+        lessonId: 'guitar.foundations.posture',
         completedAt: DateTime.now().subtract(const Duration(hours: 2)),
         elapsedSeconds: 40,
         sampleCount: 80,
@@ -208,7 +219,7 @@ void main() {
       );
       await show(
         tester,
-        'piano',
+        'guitar',
         const SessionSummary(
           elapsedSeconds: 30,
           sampleCount: 100,

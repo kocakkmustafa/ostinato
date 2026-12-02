@@ -27,7 +27,7 @@
         android:required="false"
         tools:replace="android:required" />
     <application
-        android:label="ostinato"
+        android:label="Ostinato"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:localeConfig="@xml/locales_config"

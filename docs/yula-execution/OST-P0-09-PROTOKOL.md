@@ -221,7 +221,7 @@ Bu PR'dan sonra tek satır (STATUS.md'ye eklendi):
 | Geri alma yolu, flag/migration | Karşılanır: PR revert; flag/migration yok | — |
 | Yeni maliyet, veri akışı, izinler | Karşılanır: 0 USD, yeni veri akışı yok; ses cihazda kalır; ölçümde rıza kuralları §4–§5 | — |
 | UI değiştiyse mobil/desktop/locale/boş-hata-yükleme/dark-light/klavye | Uygulanmaz (UI değişmedi) | — |
-| Dış etkiyi onay olmadan yapmama | Karşılanır: cihaz/insan kaydı ve pilot başlatılmadı | Ölçüm için kurucu onayı ve rıza gerekir |
+| Dış etkiyi onay olmadan yapmama | Karşılanır: cihaz/insan kaydı ve pilot başlatılmadı | Ölçüm için görev emri ve rıza gerekir |
 
 Hüküm: bu bilet bu PR ile **`DONE` DEĞİLDİR.** Mevcut durum `BLOCKED_ACCESS` (cihaz erişimi bilinmiyor); ölçülmüş bir şey olmadığından `TEST_ONLY` bile iddia edilmez. Ölçüm başlayıp yalnız sentetik/mock veriyle sonuç alınırsa en çok `TEST_ONLY` yazılır (§12.4: mock geçişi `TEST_ONLY`'den yukarı çıkarmaz).
 
