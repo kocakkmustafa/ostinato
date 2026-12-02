@@ -44,8 +44,14 @@ PRIVACY='^(stat|fstat|lstat|fstatat|stat64|fstat64|lstat64|stat\$INODE64|fstat\$
 # release, panic=unwind) ölçümünden (2026-12-02; arm64-v8a ve x86_64 59, armeabi-v7a
 # 53 sembol; ağ sembolü yok). Yalnız 32-bit ARM'de görülen: dl_unwind_find_exidx
 # (ARM EHABI yığın çözme tablosu; bionic sağlar).
+# NDK'ye duyarlı: CI runner'ı (ANDROID_NDK_HOME = r27.3.13750724; hook onu kullanır)
+# ek olarak __cxa_atexit, __register_atfork (üç ABI) ve getpid (arm64-v8a) içe aktarır;
+# yerel NDK 30 derlemesi bunları içe aktarmaz. Hepsi bionic libc'dir (ağ değil).
 ALLOWED_ELF='
+__cxa_atexit
 __cxa_finalize
+__register_atfork
+getpid
 __errno
 __sF
 abort
