@@ -155,6 +155,48 @@ void main() {
     File('$outDir/sonuc.md').writeAsStringSync(
       renderMarkdown(result, title: title, attribution: attribution),
     );
+    // Olay düzeyi döküm (yalnız sayı/etiket; ses yok): "duyulamadı" gibi
+    // toplu oranları komşu aralığı, neden ve kayıt bazında ayrıştırmak için.
+    File('$outDir/olaylar.json').writeAsStringSync(
+      jsonEncode({
+        'schema': 'ost009-olaylar/1',
+        'etiket': label,
+        'nota': [
+          for (final n in out.notes)
+            {
+              'kayit': n.recordingId,
+              'olay': n.eventId,
+              'hedef': n.targetMidi,
+              'karar': n.mark.name,
+              'neden': n.reasonName,
+              'onceki_ms': n.prevGapMs,
+              'sonraki_ms': n.nextGapMs,
+              'izole': n.isolated,
+              'yanlis_hedef': {
+                for (final e in n.wrong.entries) '${e.key}': e.value.name,
+              },
+              'gozlem_midi': n.observedMidi,
+              'gozlem_neden': n.observationReason,
+            },
+        ],
+        'akort': [
+          for (final t in out.tuning)
+            {
+              'kayit': t.recordingId,
+              'olay': t.eventId,
+              'tur': t.type.name,
+              'ref_cent': t.refCents,
+              'guvenli': t.safe,
+              'okuma': t.readoutKind?.name,
+              'okuma_cent': t.readoutCents,
+              'tel_dogru': t.stringRight,
+              'yon': t.direction?.name,
+              'ret_nedeni': t.endKind,
+              'ilk_guvenli_ms': t.firstSafeMs,
+            },
+        ],
+      }),
+    );
     stdout.writeln(
       'işlenen kayıt ${out.processedRecordings} · olay ${out.processedEvents} · '
       'atlanan ${out.skipped.length} · hatalı ${out.failed.length} → $outDir',
