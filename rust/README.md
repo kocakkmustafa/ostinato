@@ -71,6 +71,13 @@ Kurallar: eşik plan kapısından **gevşetilemez** (`guard.rs`; sıkılaştırm
 Orchestration kararı); altın küme Dart oracle **davranışına** bağlıdır — davranış değişince `--check`
 kırmızı olur, küme yeniden üretilir ve değişiklik gözden geçirilir.
 
+## R1 — Dart tarafı dikiş noktası (OST-063): `lib/src/dsp/`
+`AudioAnalyzer` (5 yöntem) + `DartAudioAnalyzer` (bugünkü davranış) + `RustAudioAnalyzer` (yalnız yükleme, panik/hata
+sınırı, Dart yedeğine düşüş; R1'de Rust'ta DSP YOK). `selectAudioAnalyzer` bayrağı OKUMAZ: değeri bileşim kökü verir,
+varsayılan kapalı. Ürün çağıranı bağlı DEĞİL (R2). Katman kuralı `test/dsp/dsp_layer_guard_test.dart`ta sabit:
+`lib/src/dsp` yalnız 3 saf `lib/app` tür dosyasını içe aktarır (liste yalnız küçülür); ağ, hesap, kanal, policy ve
+controller kapanışta yok. Testler: `flutter test test/dsp`.
+
 ## Kurallar
 - `flutter_rust_bridge` Rust, Dart ve codegen sürümleri **birebir eşit** (2.13.0).
 - Sıcak yolda `unwrap`/`expect`/dizin erişimi/`panic!` yasak (`[lints.clippy]`); yalnız bilinçli sonda (`panic_probe`) izinli.

@@ -13,6 +13,8 @@ final class PracticeTransport {
     required this.countInBeats,
     this.loop,
     this.waitMode = false,
+    this.resumeAtBeat,
+    this.startPass = 0,
   }) {
     final l = loop;
     if (l != null &&
@@ -30,10 +32,19 @@ final class PracticeTransport {
   /// "Wait for me": the line stops at each note until it is heard (or skipped).
   final bool waitMode;
 
+  /// OST-159: lesson beat at which the first pass starts after the count-in
+  /// (the start of the bar a paused run continues from); null = the loop start
+  /// or beat 0. A loop wrap still returns to the loop start.
+  final double? resumeAtBeat;
+
+  /// OST-159: the pass number the first pass carries (a resumed loop run
+  /// keeps counting where it stopped).
+  final int startPass;
+
   double _shift = 0;
   bool _started = false;
   double _floor = double.negativeInfinity;
-  int _pass = 0;
+  late int _pass = startPass;
   int _nextEvent = 0;
   int? _held;
   int? _heldPass;
@@ -50,6 +61,9 @@ final class PracticeTransport {
   double get _startBeat => loop?.start ?? 0;
   double get _endBeat => loop?.end ?? score.totalBeats;
 
+  /// Where the first pass starts: the resume point, else the loop start.
+  double get _firstPassBeat => resumeAtBeat ?? _startBeat;
+
   /// Metronome beat at which lesson beat [lessonBeat] sounds now.
   double metronomeBeatFor(double lessonBeat) =>
       countInBeats + _shift + lessonBeat;
@@ -62,10 +76,11 @@ final class PracticeTransport {
       return TransportStep(_endBeat, reached, finished: true);
     }
     if (!_started) {
-      // A loop starts right after the count-in at its own first beat.
+      // A loop starts right after the count-in at its own first beat; a
+      // resumed run (OST-159) at the bar it continues from, in its own pass.
       _started = true;
-      _shift = -_startBeat;
-      _nextEvent = _firstIndexAtOrAfter(_startBeat);
+      _shift = -_firstPassBeat;
+      _nextEvent = _firstIndexAtOrAfter(_firstPassBeat);
     }
     if (_held != null) {
       return TransportStep(score.events[_held!].startBeat, reached);

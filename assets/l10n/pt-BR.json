@@ -95,6 +95,7 @@
     "13643a17d4dedb03": "Fraseado e dinâmica",
     "1377b9b9ed546dda": "Toque C e Dm em frases separadas de quatro compassos e só conecte quando cada uma estiver confortável.",
     "13c4c875a5a05154": "Toque p–i–m / a–m–i como seis colcheias em 6/8, em dois grupos de três, e não seis tempos de semínima. Tente duas rodadas curtas e confortáveis e depois a tarefa de transferência uma vez; faça pausas e repita em sessões posteriores, sem forçar tudo hoje.",
+    "13e11b8f163afac1": "O conteúdo das lições aguarda a revisão de especialistas.",
     "13fbd51895bfaa8a": "Toque devagar A3=3/2, C4=2/1, D4=2/3, E4=1/0, G4=1/3, A4=1/5.",
     "1442b994035069b4": "Escreva quatro pares de corda/casa e toque-os em um compasso no andamento lento escolhido. Repita o mesmo compasso, mudando apenas o último par em uma tentativa posterior. Identifique uma diferença ouvida ou escreva incerto. Não compare dois andamentos diferentes como se fossem a mesma tarefa.",
     "144739e3d8a84d5c": "Use uma nota ligada por dois tempos contados antes de uma ligadura através da barra de compasso; represente a pausa com batidas silenciosas.",
@@ -382,6 +383,7 @@
     "4cef86237b1d1409": "Consigo construir C maior/A menor e explicar por que as inversões de C mantêm as mesmas classes de altura.",
     "4d7c2fd3a26fa781": "Pegue um motivo ou acorde de seu mapa de oito compassos e crie uma introdução de dois compassos com uma contagem de entrada clara.\nAcrescente um final de dois compassos com acorde final e corte definidos; pratique a última transição separadamente.\nMude o registro, a dinâmica ou a textura de uma seção mantendo o material melódico reconhecível.",
     "4dadd2a5193c7c1a": "Bata palmas nos ataques em 1, no “e” de 2 e em 4, enquanto marca as semínimas.\nToque o mesmo ritmo em Em, deixando o som do “e” de 2 continuar pelo tempo 3 sem novo ataque.\nEscreva outro padrão de contratempo com um som ligado e uma pausa planejada e conte antes de tocar.",
+    "4daf67b889d57321": "{v0} O conteúdo das lições aguarda a revisão de especialistas. Todas as referências de postura vêm de vídeos de ensino filmados da cintura para cima; por isso nada abaixo dos quadris é lido.",
     "4dc4ec649a1a9412": "Escolha uma versão mais fácil e uma ampliação posterior com um desafio extra, explicando o que permanece igual.",
     "4e3e38443814bf41": "Pratique primeiro os compassos 1–2 C→Am, depois 3–4 F→G7 e 4–5 G7→C. Conte um compasso silencioso antes de cada par. O compasso 5 usa oito ataques D/U; o compasso 6 termina com uma pausa contada no tempo 4. Use esse silêncio para preparar F no compasso 7. Una os pares apenas se estiver confortável.",
     "4e634a92bef173fb": "Consigo identificar o que retive, onde o novo cartão de texto de quatro compassos desafiou minha leitura de notas ou tempos e três próximos objetivos específicos; é um autorrelato, não uma prova de leitura à primeira vista com nota.",
@@ -8441,7 +8443,6 @@
     "8c35a3bffb5f6829": "Primeiro entre ou crie uma conta: sua assinatura fica vinculada à sua conta, então funciona em todos os dispositivos em que você entrar.",
     "545f6c0a16d5c54c": "Seus resultados das aulas, sua sequência e sua meta semanal ficam neste aparelho; esta versão não os sincroniza com uma conta. Sua conta é usada para sua assinatura.",
     "2458f83652e85824": "A precisão depende do microfone do seu celular e do ambiente; os resultados medidos podem variar.",
-    "4360eb5d0a20a482": "{v0} Todas as referências de postura vêm de vídeos de ensino filmados da cintura para cima; por isso nada abaixo dos quadris é lido.",
     "a51b8da5ff450285": "Uma corda nova estica: confira de novo depois de alguns minutos.",
     "649ba097da874350": "O curso de voz vai abordar um começo confortável e saudável, afinação de notas, escalas e extensão vocal, intervalos, ritmo e solfejo à primeira vista, e as primeiras canções.",
     "c722e9fcc9046c7d": "O curso de piano vai abordar postura ao sentar e formato da mão, leitura nas duas claves, ritmo, escalas e tríades, tocar com as duas mãos, padrões de acompanhamento e as primeiras peças.",
@@ -12083,6 +12084,9 @@
     "97786b8f15dbdbd3": "Desativado por padrão. Quando ativado, o que você toca em uma rodada de prática medida fica guardado só neste dispositivo, como um arquivo de áudio sem criptografia no armazenamento temporário do app, para você ouvir na tela de resultados. Ele é apagado quando você inicia a próxima rodada, sai da lição ou envia o app para segundo plano; se o app fechar de forma inesperada, ele é apagado na próxima vez que o app abrir. Não é enviado nem usado para análise ou treinamento.",
     "bf6a6d47142c94c5": "Só neste dispositivo · apagado quando a próxima rodada começa, ou quando você sai da lição ou do app",
     "a808c712bf953aef": "Pare se sentir dor, dormência ou formigamento. O áudio é processado neste dispositivo e não é enviado. “Ouvir minha própria gravação” está ativado: esta rodada fica neste dispositivo como arquivo de áudio temporário até a próxima rodada, até você sair da lição ou enviar o app para segundo plano ou, depois de um fechamento inesperado, até o app abrir de novo.",
-    "6d309a32b9cb1aa9": "Na prática medida, o microfone escuta as notas que você toca e os ritmos que você marca com palmas. O áudio é processado neste dispositivo e não é enviado. O que você toca não é gravado, a menos que você ative a escuta da sua própria gravação; nesse caso, ela fica só no armazenamento temporário deste dispositivo e é apagada quando você sai da lição ou do app, ou na próxima vez que o app abrir depois de um fechamento inesperado. Pedimos a permissão na sua primeira lição medida. Sem ela, você ainda pode ler as lições e usar as autoverificações."
+    "6d309a32b9cb1aa9": "Na prática medida, o microfone escuta as notas que você toca e os ritmos que você marca com palmas. O áudio é processado neste dispositivo e não é enviado. O que você toca não é gravado, a menos que você ative a escuta da sua própria gravação; nesse caso, ela fica só no armazenamento temporário deste dispositivo e é apagada quando você sai da lição ou do app, ou na próxima vez que o app abrir depois de um fechamento inesperado. Pedimos a permissão na sua primeira lição medida. Sem ela, você ainda pode ler as lições e usar as autoverificações.",
+    "5b8399654150300d": "Prática em pausa. O tempo em que você esteve fora não conta.",
+    "5725c634121545bf": "Continuar do início deste compasso",
+    "d6afd29f1b1cdfbe": "Começar de novo"
   }
 }

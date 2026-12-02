@@ -135,6 +135,7 @@
     "13643a17d4dedb03": "Pembentukan frasa dan dinamika",
     "1377b9b9ed546dda": "Mainkan C dan Dm dalam frasa empat birama yang terpisah, lalu sambungkan hanya setelah masing-masing nyaman.",
     "13c4c875a5a05154": "Mainkan p–i–m / a–m–i sebagai enam not seperdelapan dalam 6/8 dengan dua kelompok tiga, bukan enam ketukan seperempat. Coba dua putaran singkat yang nyaman, lalu lakukan tugas penerapan sekali; ambil jeda dan ulangi pada sesi berikutnya, alih-alih memaksakan semuanya hari ini.",
+    "13e11b8f163afac1": "Isi pelajaran menunggu tinjauan ahli.",
     "13fbd51895bfaa8a": "Mainkan A3=3/2, C4=2/1, D4=2/3, E4=1/0, G4=1/3, A4=1/5 secara perlahan.",
     "14191e634c7c5f45": "Aku belum yakin",
     "1442b994035069b4": "Tulis empat pasangan senar/fret, lalu mainkan dalam satu birama pada tempo lambat pilihanmu. Ulangi birama yang sama, dengan mengubah hanya pasangan terakhir pada percobaan berikutnya. Sebutkan satu perbedaan yang kamu dengar, atau tulis belum yakin. Jangan membandingkan dua tempo berbeda seolah-olah tugasnya sama.",
@@ -559,6 +560,7 @@
     "4d7c2fd3a26fa781": "Ambil motif atau akor dari peta delapan biramamu dan buat pembuka dua birama dengan hitungan awal yang jelas.\nTambahkan penutup dua birama dengan akor akhir serta penghentian yang disebutkan; latih transisi terakhir secara terpisah.\nUbah register, tingkat dinamika, atau tekstur satu bagian sambil mempertahankan materi melodi yang dapat dikenali.",
     "4daa90081d3f5141": "Analisis audio tidak selesai tepat waktu. Mikrofon sedang dihentikan; penutupannya belum dikonfirmasi. Ini masalah pemrosesan, bukan hasil permainanmu. Kamu dapat melanjutkan kursus saat pengamatan tidak tersedia.",
     "4dadd2a5193c7c1a": "Tepukkan serangan pada 1, “dan” pada 2, serta 4 sambil mengetukkan ketukan seperempat.\nMainkan ritme yang sama pada Em, dengan membiarkan bunyi “dan” pada 2 berlanjut melewati ketukan 3 tanpa serangan ulang.\nTulis pola sela ketukan berbeda dengan satu bunyi terikat dan satu jeda terencana, lalu hitung sebelum bermain.",
+    "4daf67b889d57321": "{v0} Isi pelajaran menunggu tinjauan ahli. Setiap acuan postur dibuat dari rekaman pengajaran dari pinggang ke atas; itulah sebabnya bagian di bawah pinggul tidak dibaca.",
     "4dc4ec649a1a9412": "Pilih versi yang lebih mudah dan pengembangan berikutnya dengan satu tantangan tambahan, sambil menjelaskan apa yang tetap sama.",
     "4e3e38443814bf41": "Latih dahulu birama 1–2 C→Am, lalu 3–4 F→G7, lalu 4–5 G7→C. Hitung satu birama hening sebelum setiap pasangan. Birama 5 memakai delapan serangan D/U; birama 6 diakhiri jeda terhitung pada ketukan 4. Gunakan keheningan itu untuk menyiapkan F pada birama 7. Sambungkan pasangan hanya jika nyaman.",
     "4e42a5577df83e2c": "Yang tidak kami nilai—dan alasannya",
@@ -8434,7 +8436,6 @@
     "8c35a3bffb5f6829": "Masuk atau buat akun terlebih dahulu: keanggotaanmu terikat pada akunmu, jadi berlaku di setiap perangkat tempat kamu masuk.",
     "545f6c0a16d5c54c": "Hasil pelajaran, runtutan, dan target mingguanmu tetap di perangkat ini; versi ini tidak menyinkronkannya ke akun. Akunmu digunakan untuk keanggotaanmu.",
     "2458f83652e85824": "Akurasi bergantung pada mikrofon ponselmu dan ruangan; hasil pengukuran bisa berbeda.",
-    "4360eb5d0a20a482": "{v0} Setiap acuan postur dibuat dari rekaman pengajaran dari pinggang ke atas; itulah sebabnya bagian di bawah pinggul tidak dibaca.",
     "a51b8da5ff450285": "Senar baru akan melar: periksa lagi setelah beberapa menit.",
     "649ba097da874350": "Kursus vokal akan mencakup awal yang nyaman dan sehat, mencocokkan nada, tangga nada dan jangkauan suara, interval, ritme dan menyanyi dengan membaca not, serta lagu-lagu pertama.",
     "c722e9fcc9046c7d": "Kursus piano akan mencakup cara duduk dan bentuk tangan, membaca kedua kunci, ritme, tangga nada dan trinada, bermain dengan dua tangan, pola iringan, serta karya-karya pertama.",
@@ -12076,6 +12077,9 @@
     "97786b8f15dbdbd3": "Mati secara default. Saat dinyalakan, permainanmu dalam satu putaran latihan terukur disimpan hanya di perangkat ini, sebagai berkas audio tanpa enkripsi di penyimpanan sementara aplikasi, agar kamu bisa mendengarkannya di layar hasil. Berkas dihapus saat kamu memulai putaran berikutnya, keluar dari pelajaran, atau memindahkan aplikasi ke latar belakang; jika aplikasi tertutup secara tak terduga, berkas dihapus saat aplikasi dibuka berikutnya. Tidak diunggah dan tidak dipakai untuk analisis atau pelatihan.",
     "bf6a6d47142c94c5": "Hanya di perangkat ini · dihapus saat putaran berikutnya dimulai, atau saat kamu keluar dari pelajaran atau aplikasi",
     "a808c712bf953aef": "Berhenti jika terasa nyeri, mati rasa, atau kesemutan. Audio diproses di perangkat ini dan tidak dikirim. “Dengarkan rekamanku sendiri” menyala: putaran ini disimpan di perangkat ini sebagai berkas audio sementara sampai putaran berikutnya dimulai, sampai kamu keluar dari pelajaran atau memindahkan aplikasi ke latar belakang, atau, setelah penutupan tak terduga, sampai aplikasi dibuka berikutnya.",
-    "6d309a32b9cb1aa9": "Dalam latihan terukur, mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepuk. Audio diproses di perangkat ini dan tidak dikirim. Permainanmu tidak direkam kecuali kamu menyalakan fitur mendengarkan rekamanmu sendiri; jika dinyalakan, rekaman hanya disimpan di penyimpanan sementara perangkat ini dan dihapus saat kamu keluar dari pelajaran atau aplikasi, atau saat aplikasi dibuka berikutnya setelah penutupan tak terduga. Kami meminta izin di pelajaran terukur pertamamu. Tanpa izin, kamu tetap bisa membaca pelajaran dan memakai pemeriksaan mandiri."
+    "6d309a32b9cb1aa9": "Dalam latihan terukur, mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepuk. Audio diproses di perangkat ini dan tidak dikirim. Permainanmu tidak direkam kecuali kamu menyalakan fitur mendengarkan rekamanmu sendiri; jika dinyalakan, rekaman hanya disimpan di penyimpanan sementara perangkat ini dan dihapus saat kamu keluar dari pelajaran atau aplikasi, atau saat aplikasi dibuka berikutnya setelah penutupan tak terduga. Kami meminta izin di pelajaran terukur pertamamu. Tanpa izin, kamu tetap bisa membaca pelajaran dan memakai pemeriksaan mandiri.",
+    "5b8399654150300d": "Latihan dijeda. Waktu saat kamu pergi tidak dihitung.",
+    "5725c634121545bf": "Lanjutkan dari awal birama ini",
+    "d6afd29f1b1cdfbe": "Mulai dari awal"
   }
 }

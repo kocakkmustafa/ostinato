@@ -134,6 +134,7 @@
     "13643a17d4dedb03": "Fraseo y dinámica",
     "1377b9b9ed546dda": "Toca C y Dm en frases separadas de cuatro compases y únelas solo cuando cada una resulte cómoda.",
     "13c4c875a5a05154": "Toca p–i–m / a–m–i como seis corcheas en 6/8, en dos grupos de tres, no como seis tiempos de negra. Prueba dos rondas cortas y cómodas y luego haz la tarea de transferencia una vez; descansa y repite en sesiones posteriores en lugar de forzar todo hoy.",
+    "13e11b8f163afac1": "El contenido de las lecciones espera la revisión de especialistas.",
     "13fbd51895bfaa8a": "Toca lentamente A3=3/2, C4=2/1, D4=2/3, E4=1/0, G4=1/3, A4=1/5.",
     "14191e634c7c5f45": "No estoy seguro",
     "1442b994035069b4": "Escribe cuatro pares de cuerda/traste y tócalos en un compás a un tempo lento elegido. Repite el mismo compás cambiando solo el último par en un intento posterior. Nombra una diferencia que escuchaste o escribe «incierto». No compares dos tempos distintos como si fueran la misma tarea.",
@@ -558,6 +559,7 @@
     "4d7c2fd3a26fa781": "Toma un motivo o acorde de tu esquema de ocho compases y crea una introducción de dos compases con un conteo de entrada claro.\nAgrega un final de dos compases con un acorde final y un corte definidos; practica la última transición por separado.\nCambia el registro, la dinámica o la textura de una sección conservando material melódico reconocible.",
     "4daa90081d3f5141": "El análisis de audio no terminó a tiempo. Se está deteniendo el micrófono; aún no se confirmó su cierre. Es un problema de procesamiento, no un resultado de interpretación. Puedes continuar el curso mientras la observación no esté disponible.",
     "4dadd2a5193c7c1a": "Da palmas en 1, en la «y» de 2 y en 4 mientras marcas las negras.\nToca el mismo ritmo en Em, dejando que el sonido de la «y» de 2 continúe durante el tiempo 3 sin volver a atacar.\nEscribe otro patrón a contratiempo con un sonido ligado y un silencio planificado; cuéntalo antes de tocar.",
+    "4daf67b889d57321": "{v0} El contenido de las lecciones espera la revisión de especialistas. Todas las referencias de postura se basan en grabaciones didácticas de cintura hacia arriba; por eso no se lee nada debajo de tus caderas.",
     "4dc4ec649a1a9412": "Elige una versión más fácil y una ampliación posterior con un desafío adicional, explicando qué permanece igual.",
     "4e3e38443814bf41": "Practica primero los compases 1–2 C→Am, luego 3–4 F→G7 y después 4–5 G7→C. Cuenta un compás silencioso antes de cada par. El compás 5 usa ocho ataques D/U; el compás 6 termina con un silencio contado en el tiempo 4. Usa ese silencio para preparar F del compás 7. Conecta los pares solo si resulta cómodo.",
     "4e42a5577df83e2c": "Qué no evaluamos y por qué",
@@ -8441,7 +8443,6 @@
     "8c35a3bffb5f6829": "Primero inicia sesión o crea una cuenta: tu membresía está vinculada a tu cuenta, así funciona en cada dispositivo donde inicies sesión.",
     "545f6c0a16d5c54c": "Tus resultados de lecciones, tu racha y tu meta semanal quedan en este dispositivo; esta versión no los sincroniza con ninguna cuenta. Tu cuenta se usa para tu membresía.",
     "2458f83652e85824": "La precisión depende del micrófono de tu teléfono y de la habitación; los resultados medidos pueden variar.",
-    "4360eb5d0a20a482": "{v0} Todas las referencias de postura se basan en grabaciones didácticas de cintura hacia arriba; por eso no se lee nada debajo de tus caderas.",
     "a51b8da5ff450285": "Una cuerda nueva se estira: vuelve a revisarla después de unos minutos.",
     "649ba097da874350": "El curso de voz cubrirá un inicio cómodo y saludable, afinación de notas, escalas y registro, intervalos, ritmo y lectura cantada, y primeras canciones.",
     "c722e9fcc9046c7d": "El curso de piano cubrirá la postura al sentarse y la forma de la mano, la lectura en ambas claves, ritmo, escalas y tríadas, tocar con las dos manos, patrones de acompañamiento y primeras piezas.",
@@ -12083,6 +12084,9 @@
     "97786b8f15dbdbd3": "Desactivado por defecto. Si lo activas, lo que tocas en una ronda de práctica medida se guarda solo en este dispositivo, como un archivo de audio sin cifrar en el almacenamiento temporal de la app, para que puedas escucharlo en la pantalla de resultados. Se elimina cuando empiezas la siguiente ronda, sales de la lección o envías la app a segundo plano; si la app se cierra de forma inesperada, se elimina la próxima vez que se abra. No se sube ni se usa para análisis o entrenamiento.",
     "bf6a6d47142c94c5": "Solo en este dispositivo · se elimina cuando empieza la siguiente ronda o cuando sales de la lección o de la app",
     "a808c712bf953aef": "Detente si sientes dolor, entumecimiento u hormigueo. El audio se procesa en este dispositivo y no se envía. «Escuchar mi propia grabación» está activado: esta ronda se guarda en este dispositivo como un archivo de audio temporal hasta que empiece la siguiente ronda, hasta que salgas de la lección o envíes la app a segundo plano o, tras un cierre inesperado, hasta que la app se abra de nuevo.",
-    "6d309a32b9cb1aa9": "En la práctica medida, el micrófono escucha las notas que tocas y los ritmos que aplaudes. El audio se procesa en este dispositivo y no se envía. Lo que tocas no se graba, salvo que actives escuchar tu propia grabación; en ese caso se guarda solo en el almacenamiento temporal de este dispositivo y se elimina cuando sales de la lección o de la app, o la próxima vez que se abra la app tras un cierre inesperado. Pedimos el permiso en tu primera lección medida. Sin él, igual puedes leer las lecciones y usar las autoevaluaciones."
+    "6d309a32b9cb1aa9": "En la práctica medida, el micrófono escucha las notas que tocas y los ritmos que aplaudes. El audio se procesa en este dispositivo y no se envía. Lo que tocas no se graba, salvo que actives escuchar tu propia grabación; en ese caso se guarda solo en el almacenamiento temporal de este dispositivo y se elimina cuando sales de la lección o de la app, o la próxima vez que se abra la app tras un cierre inesperado. Pedimos el permiso en tu primera lección medida. Sin él, igual puedes leer las lecciones y usar las autoevaluaciones.",
+    "5b8399654150300d": "Práctica en pausa. El tiempo que estuviste fuera no cuenta.",
+    "5725c634121545bf": "Continuar desde el inicio de este compás",
+    "d6afd29f1b1cdfbe": "Empezar de nuevo"
   }
 }
