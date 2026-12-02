@@ -1,0 +1,20 @@
+{
+  "$about": "OST-148 one-time stage explanation for learners updating from 1.0.2 (lib/app/first_minutes/first_minutes_copy.dart, StageIntroCopy). EN+TR reviewed source pairs; ids via tool/build_message_ids.py. All 14 catalogs carry them. The quoted button names equal the StageCopy strings in every language (test/stage_intro_copy_test.dart).",
+  "messages": [
+    {
+      "id": "title",
+      "en": "Home has changed",
+      "tr": "Ana ekran değişti"
+    },
+    {
+      "id": "body",
+      "en": "Home now opens on the lesson you continue. Tap “Play” to start. Other practice is under “Another practice”, your progress under “My path”, and the metronome and loop under “Tools”.",
+      "tr": "Ana ekran artık devam ettiğin dersle açılır. Başlamak için “Çal”a dokun. Diğer çalışmalar “Başka çalış”ta, ilerlemen “Yolum”da, metronom ve döngü “Araçlar”da."
+    },
+    {
+      "id": "dismiss",
+      "en": "Got it",
+      "tr": "Anladım"
+    }
+  ]
+}

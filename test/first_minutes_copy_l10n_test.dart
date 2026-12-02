@@ -101,7 +101,8 @@ void main() {
   test('the old library pairs are gone from the table and the catalogs', () {
     const stale = <UiCopy>[
       ('Skip to the library', 'Kütüphaneye geç'),
-      ('Open the library', 'Kütüphaneyi aç'),
+      // ('Open the library', 'Kütüphaneyi aç') stays: the onboarding screen
+      // (the interface owner's) still uses it on its last page.
       (
         'Go straight to the library and the lessons.',
         'Doğrudan kütüphaneye ve derslere git.',
