@@ -95,7 +95,7 @@ void main() {
     final lesson =
         jsonDecode(File('content/v1/gtr/gtr-s1-m01-01.json').readAsStringSync())
             as Map<String, dynamic>;
-    expect(lesson['minutes'], isNot(5));
+    expect(lesson['minutes'] as int, greaterThan(5));
   });
 
   test('the old library pairs are gone from the table and the catalogs', () {
