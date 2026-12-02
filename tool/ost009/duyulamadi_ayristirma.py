@@ -130,7 +130,7 @@ def main():
         f"Toplamlar: tümü {len(allr)}; izole (≥ 600 ms) {len(iso_all)}; dosyanın ilk notası {first_n} "
         f"(izole ∩ ilk nota {sum(1 for r in iso_all if r['first'])}); atak şiddeti vekili tanımsız (önceki ses < 20 ms) {nan_n}. "
         "Tablolardaki gruplar ayrık bir bölümlemedir (satır n'leri toplamı tablonun kapsadığı olay sayısına eşit); "
-        "'İzole ∩ tek ses' tek gruplu bir kesişimdir. "
+        "'İzole ∩ tek ses' tek gruplu bir kesişimdir; '(ek satır …)' ile başlayan satır bölümlemenin parçası değildir. "
         "Gruplar ÖN'de gözlenen veride bulundu ve nedensellik göstermez; yalnız 'dosyanın ilk notası' ve 'komşu aralığı' "
         "bölümleri veriye bakmadan (a priori) tanımlandı, atak şiddeti dilimleri ile 3 sn dosya kenarı eşiği veriye bakıldıktan sonra seçildi.\n"
     )
@@ -230,6 +230,7 @@ def main():
             [
                 ("izole ∩ dosyanın ilk 3 sn'si ya da son 3 sn'si", [r for r in iso if r["on"] < 3000 or r["on"] > r["len_ms"] - 3000]),
                 ("izole ∩ dosya ortası", [r for r in iso if 3000 <= r["on"] <= r["len_ms"] - 3000]),
+                ("(ek satır, bölümlemenin parçası değil) izole ∩ etiketli onset < 25 ms (dosya başı)", [r for r in iso if r["on"] < 25]),
             ],
         )
     )
