@@ -19,7 +19,7 @@ import json
 import sys
 from pathlib import Path
 
-RIG = Path("/Users/mustafakaankocak/motion-worktrees/ostinato-hold-isolator/tools/harvest_rig")
+RIG = Path.home() / "motion-worktrees/ostinato-hold-isolator/tools/harvest_rig"
 sys.path.insert(0, str(RIG))
 import rom_mode  # noqa: E402
 

@@ -6,4 +6,4 @@
 storePassword=REPLACE_ME
 keyPassword=REPLACE_ME
 keyAlias=upload
-storeFile=/Users/mustafakaankocak/.secrets/yula/motion/ostinato-upload.jks
+storeFile=<yerel-yol>/.secrets/yula/motion/ostinato-upload.jks

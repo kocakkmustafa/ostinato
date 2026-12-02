@@ -339,7 +339,10 @@ void main() {
     // TABANLAR (OST-139): sonda `expect`lenir; yazıldığı yerde sayılar
     // yorumdur, burada KOD'dur. 23 = 17 açılıştan + 6 kapı/bayrak/sahte hesap açılarak.
     const int floorAll = 23;
-    const int floorFromLaunch = 17;
+    // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
+    // "Coming soon" page) is no longer reachable with shipped data: exactly
+    // one screen fewer. The total floor above is unchanged (it still holds).
+    const int floorFromLaunch = 16;
     void noteHost(
       WidgetTester t,
       String where,
@@ -382,10 +385,12 @@ void main() {
       // TÜRETİLMİŞ aday kümesi (sözleşme (a)) bunu ilk koşumda
       // yakaladı: elle yazılan kimlik, koddan türetilenle ayrıştı.
       note(t, '3 Settings', 'SettingsScreen');
+      // OST-016 (2.0): one live instrument → the singular catalog form
+      // ("1 instrument preview …"; was "3 instrument previews …").
       requireSubstance(
         t,
         'Settings',
-        'instrument previews in the posture catalogue',
+        '1 instrument preview in the posture catalogue: Guitar',
       );
       await tapIfPossible(t, find.text('‹'));
       await t.pump(const Duration(milliseconds: 400));
@@ -400,13 +405,12 @@ void main() {
       await tapIfPossible(t, find.byKey(const Key('tuner-back')));
       await t.pump(const Duration(milliseconds: 400));
     }
-    // Ses/Piyano kartı → "Coming soon" sayfası (`instrument_screen.dart:26`).
-    if (await tapIfPossible(t, find.text('Voice'))) {
-      note(t, '11 Instrument/Voice', 'ComingSoonInstrumentScreen');
-      requireSubstance(t, 'ComingSoon', 'The voice course will cover');
-      await tapIfPossible(t, find.text('‹'));
-      await t.pump(const Duration(milliseconds: 400));
-    }
+    // OST-016 (2.0): the Voice/Piano card and its "Coming soon" page
+    // (`instrument_screen.dart:26`) are gone from the SHIPPED library — the
+    // walk has nothing to tap. Positive twin: the library really has no such
+    // card, so a vanished step cannot hide a broken tap.
+    expect(find.text('Voice'), findsNothing);
+    expect(find.text('Piano'), findsNothing);
 
     // Kulak eğitimi kartı (Library) → v1 kurs listesi (`library_screen.dart:425`)
     // → AÇIK ilk modülün çizim dersi → ders okuyucu (`:219`) → alıştırma
@@ -956,7 +960,15 @@ void main() {
     // sessizce kalamaz.
     // OST-143: `StageHomeScreen` buradan ÇIKTI — üretici `?? const StageHomeScreen()`
     // dalını artık kök sayıyor (`rootSurfaces`) ve ekran aşağıda (B1c) `root` olarak yürünüyor.
-    const Map<String, String> notWalked = <String, String>{};
+    const Map<String, String> notWalked = <String, String>{
+      // OST-016 (2.0): the screen stays in `lib/` for 2.x but no shipped
+      // instrument uses it (voice/piano left `library.json`), so it cannot be
+      // reached by touch with shipped data. It is still tested: route and
+      // library line in `v1_store_scope_test.dart` (test-only repository).
+      'ComingSoonInstrumentScreen':
+          'no instrument with a closed course in shipped library.json (2.0); '
+          'tested via a test-only repository in v1_store_scope_test.dart',
+    };
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).
     expect(
@@ -1006,7 +1018,10 @@ void main() {
       'SetupCheckScreenRoute',
       // ⬆ TABAN YÜKSELTİLDİ (OST-139): 9 → 23. Aşağıdakiler bu yürüyüşte
       // GERÇEK dokunuşla + tanıkla varıldığı ÖLÇÜLDÜ. Açılıştan enjeksiyonsuz:
-      'TunerScreen', 'ComingSoonInstrumentScreen',
+      // OST-016: 'ComingSoonInstrumentScreen' left this hand-written floor:
+      // it is no longer reachable with shipped data and is listed in
+      // `notWalked` (with its reason) instead.
+      'TunerScreen',
       'GuitarNoteObservationScreen', 'V1PracticeListScreen',
       'V1LessonReaderScreen', 'DrillScreen', 'SetupWizardScreen',
       'PracticeLoopScreen',
@@ -1168,7 +1183,7 @@ void main() {
     // 9 → 23 (OST-139, 2026-12-02): aday kümesi 11 → 27'ye yeniden üretildi;
     // 14 yeni ekrana dokunarak gidildi (taban yükselir, düşmez). Toplam
     // taban ve ENJEKSİYONSUZ taban AYRI iddialardır: toplam 23, açılıştan
-    // hiçbir bayrak/sahte bağımlılık OLMADAN varılan 17.
+    // hiçbir bayrak/sahte bağımlılık OLMADAN varılan 16 (OST-016: 17 → 16).
     expect(
       reached.length,
       greaterThanOrEqualTo(floorAll),

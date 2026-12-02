@@ -1315,10 +1315,34 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         : HearingRoom.noisy;
   }
 
-  /// OST-078: the live card names the likely cause in neutral words. It has
-  /// no action button on purpose: a run in progress cannot open the setup
-  /// wizard, so a button here would do nothing (the permission hint, shown
-  /// once the run failed, is the one with a button).
+  /// OST-150: a setup stop is under way (a second tap must not open a second
+  /// wizard).
+  bool _settingUp = false;
+
+  /// OST-150: the live card's button. The run STOPS and is reset (no summary,
+  /// no result page, no weekly credit; the microphone closes because the
+  /// wizard needs it), the wizard opens at its room step, and back here Play
+  /// starts a fresh run.
+  Future<void> _stopAndCheckSetup() async {
+    if (_settingUp) return;
+    // Play is off for the whole stop (the microphone is still closing).
+    setState(() => _settingUp = true);
+    try {
+      await _c.stopForSetup();
+      if (!mounted) return;
+      setState(() => _cardHint = null);
+      await _openSetup(SetupStep.room);
+    } finally {
+      if (mounted) setState(() => _settingUp = false);
+    }
+  }
+
+  /// OST-078: the live card names the likely cause in neutral words. OST-150:
+  /// the two hints whose text says "stop here and check the setup" (silent
+  /// microphone, noisy room) carry that button on the plain screen; the other
+  /// hints have none (it would do nothing). The permission hint, shown once
+  /// the run failed, has its own Settings button. In the stage the listening
+  /// band owns the way to the setup, so the card has no button there.
   Widget _setupCard(BuildContext context) {
     final route = _c.inputRoute;
     final hint = _cardHint ??= selectHearingHint(
@@ -1331,6 +1355,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
             route == AudioRoute.wiredHeadset || route == AudioRoute.bluetooth,
       ),
     );
+    final withSetup =
+        !widget.stageMode &&
+        hearingHintAction(hint) == HearingHintAction.openSetup;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: GlassCard(
@@ -1339,15 +1366,32 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         child: Row(
           children: [
             Expanded(
-              child: Semantics(
-                key: const Key('practice-hint-live'),
-                liveRegion: true,
-                container: true,
-                child: Text(
-                  uiText(context, HearingHintCopy.forHint(hint)),
-                  key: const Key('practice-hint-text'),
-                  style: hankenText(size: 13, height: 1.4),
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Semantics(
+                    key: const Key('practice-hint-live'),
+                    liveRegion: true,
+                    container: true,
+                    child: Text(
+                      uiText(context, HearingHintCopy.forHint(hint)),
+                      key: const Key('practice-hint-text'),
+                      style: hankenText(size: 13, height: 1.4),
+                    ),
+                  ),
+                  if (withSetup)
+                    TextButton(
+                      key: const Key('practice-hint-setup'),
+                      style: TextButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                      ),
+                      onPressed: () => unawaited(_stopAndCheckSetup()),
+                      child: Text(
+                        uiText(context, HearingHintCopy.stopAndCheckSetup),
+                      ),
+                    ),
+                ],
               ),
             ),
             IconButton(
@@ -1615,7 +1659,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         ],
         FilledButton.icon(
           key: const Key('practice-start'),
-          onPressed: _previewing ? null : _start,
+          onPressed: _previewing || _settingUp ? null : _start,
           icon: const Icon(Icons.play_arrow),
           label: Text(
             widget.stageMode

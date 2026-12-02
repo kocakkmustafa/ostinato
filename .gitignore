@@ -44,3 +44,14 @@ fixtures/audio-real/chord-snr-report.json
 android/key.properties
 *.jks
 *.keystore
+
+# OST-177: `flutter test --coverage` çıktısı (coverage/lcov.info). Kapsama kapısı
+# (tools/check_coverage.py) bu yolu okur: kök `coverage/lcov.info` ve
+# `packages/*/coverage/lcov.info`; CI aynı yolları üretir. Ephemeral, kaynak değil;
+# izlenmezse her yerel kapsama koşusu worktree'yi `?? coverage/` ile kirletir ve
+# olağan `git worktree remove` reddedilir. Sondaki / yalnız GERÇEK dizinleri eşler
+# (yukarıdaki build notuna bak); desen paket altındaki coverage/ klasörlerini de kapsar.
+coverage/
+
+# IDE'nin kişisel oturum durumu (OST-005): izlemeden çıkarıldı, kaynak değil.
+.idea/workspace.xml

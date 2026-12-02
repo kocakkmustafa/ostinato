@@ -1,0 +1,8 @@
+//! Saf DSP çekirdeği (OST-064 R2). Dart oracle (`packages/ostinato_audio`) ile
+//! BİREBİR port: aynı işlem sırası, aynı yuvarlama (Rust çarp-topla birleştirmez).
+//!
+//! Hepsi saf f64 hesaptır: dosya, ağ, saat ya da rastgelelik yok (Rust Planı §4.2).
+//! Bu modül Dart'a AÇILMAZ ve ürün koduna bağlanmaz (R4'te, Ses koluyla).
+#![forbid(unsafe_code)]
+
+pub mod fft;

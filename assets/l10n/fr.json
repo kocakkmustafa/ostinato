@@ -12087,6 +12087,7 @@
     "6d309a32b9cb1aa9": "Pendant l'entraînement mesuré, le micro écoute les notes que tu joues et les rythmes que tu frappes. L'audio est traité sur cet appareil et n'est pas envoyé. Ce que tu joues n'est pas enregistré, sauf si tu actives l'écoute de ton propre enregistrement ; il reste alors uniquement dans le stockage temporaire de cet appareil et est supprimé quand tu quittes la leçon ou l'appli, ou à la prochaine ouverture de l'appli après une fermeture inattendue. Nous demandons l'autorisation à ta première leçon mesurée. Sans elle, tu peux quand même lire les leçons et utiliser les auto-évaluations.",
     "5b8399654150300d": "Entraînement en pause. Le temps passé hors de l'appli n'est pas compté.",
     "5725c634121545bf": "Reprendre au début de cette mesure",
-    "d6afd29f1b1cdfbe": "Recommencer"
+    "d6afd29f1b1cdfbe": "Recommencer",
+    "e4303632be4de254": "Arrêter et vérifier l'installation"
   }
 }

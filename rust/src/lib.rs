@@ -7,6 +7,9 @@
 
 pub mod api;
 
+// R2 saf DSP çekirdeği (OST-064): Dart'a AÇILMAZ, ürün koduna bağlanmaz (R4'te).
+pub mod dsp;
+
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml
 // `[lints.clippy]`) bu modüle uygulamıyoruz. `api/` unsafe-yasaklıdır.
 #[allow(

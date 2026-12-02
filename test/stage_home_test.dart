@@ -48,6 +48,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'support/closed_instruments_fixture.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
 import 'support/slow_disk.dart';
@@ -1571,8 +1572,10 @@ void main() {
       await _dispose(t, rig);
     });
 
-    testWidgets('criterion 5: guitar and ear are open; other instruments '
-        'follow the existing "coming soon" rule', (t) async {
+    // OST-016 (2.0): the shipped library has no instrument outside the open
+    // list, so the layer lists guitar and ear only (voice/piano rows absent).
+    testWidgets('criterion 5: guitar and ear are open; the shipped library '
+        'has no other instrument row', (t) async {
       final rig = _Rig();
       await boot(
         t,
@@ -1589,6 +1592,42 @@ void main() {
       expect(find.byKey(const Key('stage-instr-guitar')), findsOneWidget);
       expect(find.byKey(const Key('stage-instr-ear')), findsOneWidget);
       final others = repo.disciplines.where(
+        (d) => d.status == 'live' && !ostinatoOpenInstruments.contains(d.id),
+      );
+      expect(others, isEmpty);
+      expect(find.byKey(const Key('stage-instr-voice')), findsNothing);
+      expect(find.byKey(const Key('stage-instr-piano')), findsNothing);
+      await t.tap(find.byKey(const Key('stage-instr-guitar')));
+      await settle(t);
+      expect(find.byType(GlassLayer), findsNothing);
+      await _dispose(t, rig);
+    });
+
+    // The "other instrument → coming soon" branch stays in `lib/` (2.x) and
+    // stays tested: a test-only repository adds voice and piano back as
+    // minimal entries (see `support/closed_instruments_fixture.dart`).
+    testWidgets('criterion 5b: an instrument outside the open list follows '
+        'the existing "coming soon" rule (test-only repository)', (t) async {
+      final closed = (await t.runAsync(loadRepoWithClosedInstruments))!;
+      Widget withClosed(Widget w) => scope.ContentRepositoryScope(
+        repo: closed,
+        cueText: cueText,
+        child: w,
+      );
+      final rig = _Rig();
+      await boot(
+        t,
+        _stage(
+          rig,
+          wrap: withClosed,
+          earScreenBuilder: (_) => const Scaffold(body: Text('ear-stub')),
+        ),
+      );
+      await t.tap(find.byKey(const Key('stage-handle-other')));
+      await settle(t);
+      expect(find.byKey(const Key('stage-instr-guitar')), findsOneWidget);
+      expect(find.byKey(const Key('stage-instr-ear')), findsOneWidget);
+      final others = closed.disciplines.where(
         (d) => d.status == 'live' && !ostinatoOpenInstruments.contains(d.id),
       );
       expect(others, isNotEmpty);

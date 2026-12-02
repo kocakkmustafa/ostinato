@@ -1,6 +1,6 @@
 # Ostinato — Claude Design Paneli Promptu (v1, 2026-08-05)
 
-> Koordinatör hazırladı, **kurucu onayı sonrası** panele verilir.
+> Koordinatör hazırladı, **görev emriyle** panele verilir.
 > Kaynak: kurucu tasarım yönü (M-F-282, *"soft"*) + 2 referans görsel
 > + ölçülmüş yüzey envanteri (`UI-BRIEF.md` + `assets/content/library.json`).
 > §9'daki kısıtlar **estetik tercih değil** — testler ve içerik kapıları zorluyor.

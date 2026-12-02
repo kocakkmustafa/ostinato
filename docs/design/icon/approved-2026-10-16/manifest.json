@@ -13,8 +13,8 @@
     ],
     "mode": "RGB",
     "has_alpha": false,
-    "source_registry": "/Users/mustafakaankocak/Documents/Codex/2026-10-15/task-4/approved-icons/registry.json",
-    "source_path": "/Users/mustafakaankocak/Documents/Codex/2026-10-15/task-4/approved-icons/ostinato/master.png"
+    "source_registry": "<yerel-yol>/Documents/Codex/2026-10-15/task-4/approved-icons/registry.json",
+    "source_path": "<yerel-yol>/Documents/Codex/2026-10-15/task-4/approved-icons/ostinato/master.png"
   },
   "generation": {
     "tool": "Installed Pillow; existing Lissom tools/uret_ikon_launch.py native size tables and LANCZOS recipe",

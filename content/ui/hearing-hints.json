@@ -45,6 +45,11 @@
       "id": "hearingHintGeneral",
       "en": "I can't hear you clearly: bring the phone a little closer · lower the app volume.",
       "tr": "Seni net duyamıyorum: telefonu biraz yaklaştır · uygulama sesini kıs."
+    },
+    {
+      "id": "hearingHintStopAndCheckSetup",
+      "en": "Stop and check the setup",
+      "tr": "Durdur ve kurulumu kontrol et"
     }
   ]
 }

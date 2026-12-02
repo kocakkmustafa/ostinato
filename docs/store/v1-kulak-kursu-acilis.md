@@ -1,4 +1,4 @@
-# Kulak eğitimi kursunu açma — metin değişiklikleri (kurucu onayına)
+# Kulak eğitimi kursunu açma — metin değişiklikleri (gözden geçirme için)
 
 Tarih: 2026-11-03. Kurucu kararı: "Önce mikrofon ölçümü, sonra aç." Bu belge, kursu açma PR'ındaki
 uygulama metnini ve aynı işle gelen mağaza ve site metnini en/tr olarak bir arada gösterir. Diğer

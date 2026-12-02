@@ -189,6 +189,17 @@ class FreshnessTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertTrue(cl.stale({"metadata": {}}, d))
 
+    def test_sbom_made_before_the_rust_inputs_were_tracked_is_stale(self):
+        # OST-152: Rust girdileri varken SBOM'da özetleri yoksa (Cargo bileşenleri de yoktur) bayat sayılır.
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "pubspec.lock").write_text("a", encoding="utf-8")
+            (Path(d) / "rust").mkdir()
+            (Path(d) / "rust" / "Cargo.lock").write_text("x", encoding="utf-8")
+            (Path(d) / "rust" / "third_party_licenses.json").write_text("{}", encoding="utf-8")
+            out = cl.stale(sbom_with_digest(d, "pubspec.lock", hashlib.sha256(b"a").hexdigest()), d)
+        self.assertTrue(any("rust/Cargo.lock" in x for x in out), out)
+        self.assertTrue(any("rust/third_party_licenses.json" in x for x in out), out)
+
     def test_missing_input_file_is_stale(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertTrue(cl.stale(sbom_with_digest(d, "yok.lock", "00"), d))
@@ -234,6 +245,177 @@ class CliTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertNotEqual(self.run_cli(None, d)[0], 0)
             self.assertNotEqual(self.run_cli(self.make(d, []), d)[0], 0)
+
+
+class LocalPathLeakTest(unittest.TestCase):
+    """OST-181: üretilmiş lisans dosyaları yerel (ev dizini) yol İÇEREMEZ; kullanıcı adı desen olarak yazılmaz."""
+
+    def root(self, rust_json=None, sbom=None):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        r = Path(tmp.name)
+        (r / "rust").mkdir()
+        (r / "sbom").mkdir()
+        if rust_json is not None:
+            (r / "rust" / "third_party_licenses.json").write_text(rust_json, encoding="utf-8")
+        if sbom is not None:
+            (r / "sbom" / "ostinato.cdx.json").write_text(sbom, encoding="utf-8")
+        return r
+
+    def test_clean_files_are_green(self):
+        r = self.root('{"licenses": [{"id": "MIT", "text": "free of charge"}]}', '{"components": []}')
+        self.assertEqual(cl.local_path_leaks(r), [])
+
+    def test_each_home_path_shape_is_red(self):
+        for leak in ("/Users/someone/.cargo/registry/src/x/LICENSE", "/home/someone/.cargo/registry/x",
+                     "C:\\\\Users\\\\someone\\\\.cargo\\\\x", "C:\\Users\\someone\\.cargo\\x"):
+            out = cl.local_path_leaks(self.root('{"source_path": "%s"}' % leak))
+            self.assertEqual(len(out), 1, leak)
+            self.assertIn("rust/third_party_licenses.json", out[0])
+
+    def test_the_message_never_echoes_the_path(self):
+        out = cl.local_path_leaks(self.root('{"source_path": "/Users/zzz-secret-name/x"}'))
+        self.assertNotIn("zzz-secret-name", " ".join(out))
+        self.assertIn("yerel yol", out[0])
+
+    def test_sbom_is_covered_too(self):
+        out = cl.local_path_leaks(self.root('{"licenses": []}', '{"x": "/Users/someone/y"}'))
+        self.assertTrue(out and "sbom/ostinato.cdx.json" in out[0], out)
+
+    def test_missing_files_are_not_a_leak(self):
+        self.assertEqual(cl.local_path_leaks(self.root()), [])
+
+    def test_the_committed_files_have_no_local_path(self):
+        self.assertEqual(cl.local_path_leaks(cl.ROOT), [])
+
+    def test_the_generator_template_writes_no_path_fields(self):
+        text = (cl.ROOT / "rust" / "about.json.hbs").read_text(encoding="utf-8")
+        for field in ("source_path", "manifest_path", "src_path"):
+            self.assertNotIn(field, text)
+        for needed in ("licenses", "used_by", "crate.name", "crate.version", "text"):
+            self.assertIn(needed, text)
+
+    def test_cli_is_red_on_a_leak_even_when_everything_else_is_fresh(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "pubspec.lock").write_text("a", encoding="utf-8")
+            (Path(d) / "rust").mkdir()
+            (Path(d) / "rust" / "third_party_licenses.json").write_text(
+                '{"source_path": "/Users/someone/x"}', encoding="utf-8")
+            sbom = {"components": [comp("a", MIT)],
+                    "metadata": {"properties": [{"name": "ostinato:input-sha256:pubspec.lock",
+                                                 "value": hashlib.sha256(b"a").hexdigest()}]}}
+            code, out = CliTest().run_cli(sbom, d)
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("yerel yol", out)
+        self.assertNotIn("someone", out)
+
+
+def cargo_comp(name, licenses=None, version="1.0.0"):
+    c = {"type": "library", "name": name, "version": version, "purl": f"pkg:cargo/{name}@{version}",
+         "scope": "required", "properties": [{"name": "ostinato:ecosystem", "value": "cargo"}]}
+    if licenses is not None:
+        c["licenses"] = licenses
+    return c
+
+
+class CargoPolicyTest(unittest.TestCase):
+    """OST-152: Rust (Cargo) bileşenleri de AYNI politikadan geçer; lisanssız/yasak crate KIRMIZI."""
+
+    def v(self, comps):
+        return cl.violations(comps, POLICY)
+
+    def test_licensed_permissive_crate_is_green(self):
+        self.assertEqual(self.v([cargo_comp("addr2line", [{"license": {"id": "MIT"}}])]), [])
+
+    def test_crate_without_any_license_is_red(self):
+        out = self.v([cargo_comp("nolicense")])
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("nolicense@1.0.0", out[0])
+
+    def test_gpl_crate_is_red(self):
+        out = self.v([cargo_comp("evil", [{"license": {"id": "GPL-3.0-only"}}])])
+        self.assertTrue(any("yasak lisans" in x for x in out), out)
+
+    def test_dual_license_expression_with_a_denied_alternative_is_red_without_an_exception(self):
+        out = self.v([cargo_comp("r-efi", [{"expression": "MIT OR Apache-2.0 OR LGPL-2.1-or-later"}])])
+        self.assertTrue(any("LGPL-2.1-or-later" in x for x in out), out)
+
+
+class DenyTomlAlignmentTest(unittest.TestCase):
+    """rust/deny.toml izin listesi, politikanın yasak ailesinden hiçbirini içeremez (aynı yasak aile)."""
+
+    def test_allow_list_is_read_and_has_no_denied_family(self):
+        text = (cl.ROOT / "rust" / "deny.toml").read_text(encoding="utf-8")
+        allow = cl.deny_toml_allow(text)
+        self.assertIn("MIT", allow)
+        policy = json.loads((cl.ROOT / "tools" / "license_policy.v1.json").read_text(encoding="utf-8"))
+        self.assertEqual([i for i in sorted(allow) if cl._denied(i, policy)], [])
+
+    def test_missing_allow_list_is_an_error_not_an_empty_set(self):
+        with self.assertRaises(ValueError):
+            cl.deny_toml_allow("[advisories]\nyanked = 'deny'\n")
+
+
+LOCK = '[[package]]\nname = "pin-project-lite"\nversion = "0.2.19"\n\n[[package]]\nname = "log"\nversion = "0.4.35"\n'
+
+
+def about_json(*crates):
+    return json.dumps({"licenses": [{"id": "MIT", "used_by": [{"crate": {"name": n, "version": v}}
+                                                              for n, v in crates]}], "crates": []})
+
+
+class RustLicensesFreshnessTest(unittest.TestCase):
+    """OST-175: rust/third_party_licenses.json ↔ rust/Cargo.lock sürüm eşliği (bayat dosyada KIRMIZI)."""
+
+    def root(self, lock, about):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        (Path(tmp.name) / "rust").mkdir()
+        if lock is not None:
+            (Path(tmp.name) / "rust" / "Cargo.lock").write_text(lock, encoding="utf-8")
+        if about is not None:
+            (Path(tmp.name) / "rust" / "third_party_licenses.json").write_text(about, encoding="utf-8")
+        return tmp.name
+
+    def test_matching_versions_are_green(self):
+        self.assertEqual(cl.rust_licenses_stale(self.root(LOCK, about_json(("pin-project-lite", "0.2.19")))), [])
+
+    def test_older_version_in_the_json_is_red_with_the_generator_hint(self):
+        out = cl.rust_licenses_stale(self.root(LOCK, about_json(("pin-project-lite", "0.2.18"))))
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("pin-project-lite", out[0])
+        self.assertIn("0.2.18", out[0])
+        self.assertIn("cargo about generate", out[0])
+
+    def test_crate_absent_from_the_lock_is_red(self):
+        out = cl.rust_licenses_stale(self.root(LOCK, about_json(("gone", "1.0.0"))))
+        self.assertTrue(out and "gone" in out[0], out)
+
+    def test_missing_or_unparsable_json_is_red_when_a_lock_exists(self):
+        self.assertTrue(cl.rust_licenses_stale(self.root(LOCK, None)))
+        self.assertTrue(cl.rust_licenses_stale(self.root(LOCK, "not json")))
+        self.assertTrue(cl.rust_licenses_stale(self.root(LOCK, json.dumps({"crates": []}))))
+
+    def test_no_rust_tree_means_nothing_to_check(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(cl.rust_licenses_stale(d), [])
+
+    def test_the_committed_file_matches_the_committed_lock(self):
+        self.assertEqual(cl.rust_licenses_stale(cl.ROOT), [])
+
+    def test_cli_is_red_on_a_stale_json_even_when_the_sbom_is_fresh(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "pubspec.lock").write_text("a", encoding="utf-8")
+            (Path(d) / "rust").mkdir()
+            (Path(d) / "rust" / "Cargo.lock").write_text(LOCK, encoding="utf-8")
+            (Path(d) / "rust" / "third_party_licenses.json").write_text(
+                about_json(("pin-project-lite", "0.2.18")), encoding="utf-8")
+            sbom ={"components": [comp("a", MIT)],
+                    "metadata": {"properties": [{"name": "ostinato:input-sha256:pubspec.lock",
+                                                 "value": hashlib.sha256(b"a").hexdigest()}]}}
+            code, out = CliTest().run_cli(sbom, d)
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("third_party_licenses.json", out)
 
 
 if __name__ == "__main__":
