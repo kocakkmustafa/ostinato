@@ -127,12 +127,18 @@
 	     tek isabet AudioCaptureStreamer.swift içinde mach_absolute_time'ı
 	     KULLANMADIĞINI söyleyen yorum). UserDefaults kullanan eklentiler
 	     (shared_preferences_foundation, permission_handler_apple) gerekçeyi
-	     (1C8F.1) KENDİ PrivacyInfo.xcprivacy dosyalarında beyan eder; app_links,
-	     camera_avfoundation, in_app_purchase_storekit, url_launcher_ios,
-	     video_player_avfoundation, motion_camera ve motion_platform_signals da
-	     kendi manifestini taşır (sürüm sürüm döküm: Kalite kanıtı ost-164-eklenti-manifestleri.txt).
-	     DOĞRULANMADI: birleşik sonuç ancak arşiv alındıktan sonra Xcode
-	     "Generate Privacy Report" ile görülür (cihaz/derleme gerekir, H1). -->
+	     (1C8F.1) KENDİ PrivacyInfo.xcprivacy dosyalarında beyan eder. Manifest
+	     taşıdığı DOĞRULANANLAR (kilit sürümleri, dosyalar açılıp okundu; hepsinde
+	     toplanan veri 0, izleme yok): app_links, camera_avfoundation,
+	     in_app_purchase_storekit, url_launcher_ios, video_player_avfoundation,
+	     motion_camera ve motion_platform_signals (sürüm sürüm döküm: Kalite
+	     kanıtı ost-164-eklenti-manifestleri.txt). Bu liste KAPSAYICI DEĞİLDİR.
+	     AÇIK RİSK: MediaPipeTasksVision ve MediaPipeTasksCommon (ikili
+	     xcframework, motion_camera bağımlılığı) için PrivacyInfo.xcprivacy
+	     BULUNAMADI; bu ikililerin required-reason API kullanıp kullanmadığı
+	     kaynaktan bilinmiyor. DOĞRULANMADI: birleşik sonuç ancak arşiv alındıktan
+	     sonra Xcode "Generate Privacy Report" ile görülür (cihaz/derleme
+	     gerekir, H1); rapor özellikle MediaPipe satırlarına bakmalı. -->
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array/>
 </dict>
