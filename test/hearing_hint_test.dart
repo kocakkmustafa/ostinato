@@ -436,13 +436,17 @@ void main() {
         HearingHint.tooClose,
       );
     });
-    test('only the permission hint has an action (no dead button)', () {
+    test('only three hints have an action (no dead button): Settings for '
+        'permission, the setup for the silent microphone and noisy room', () {
       for (final h in HearingHint.values) {
         expect(
           hearingHintAction(h),
-          h == HearingHint.permission
-              ? HearingHintAction.openSettings
-              : HearingHintAction.none,
+          switch (h) {
+            HearingHint.permission => HearingHintAction.openSettings,
+            HearingHint.micSilent ||
+            HearingHint.noisyRoom => HearingHintAction.openSetup,
+            _ => HearingHintAction.none,
+          },
           reason: '$h',
         );
       }

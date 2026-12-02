@@ -206,6 +206,10 @@ final class PracticeSessionController extends ChangeNotifier {
     _reset();
     phase = PracticePhase.starting;
     _notify();
+    // A setup stop (OST-150) may still be closing the microphone.
+    final closing = _closing;
+    if (closing != null) await closing;
+    if (epoch != _runEpoch) return;
     await _openCapture(epoch, captureAction);
   }
 
@@ -862,8 +866,27 @@ final class PracticeSessionController extends ChangeNotifier {
     await start(captureAction: captureAction);
   }
 
-  /// OST-150 (stub for the red run).
-  Future<void> stopForSetup() async {}
+  /// OST-150: the learner leaves a running run to check the setup (the live
+  /// hint card's button). The run is dropped, NOT finished: the microphone is
+  /// closed (the setup wizard needs it), the take is discarded, nothing is
+  /// judged or marked any more, there is no summary (no result page, never
+  /// counted for the weekly goal) and no failure. Every counter is reset
+  /// ([_reset]), the hearing ones too, so the hint card does not return with
+  /// the old counters; the phase is `idle` and a new Play starts a fresh run.
+  /// (The background pause keeps the counters and so is not used here.)
+  Future<void> stopForSetup() async {
+    if (!running || _disposed) return;
+    ++_runEpoch;
+    unawaited(ownRecorder?.discard());
+    // Reset and go idle FIRST (a tick or a late analysis during the close can
+    // then neither write a mark nor finish the run); the capture closes after.
+    _reset();
+    phase = PracticePhase.idle;
+    _notify();
+    final closing = _closing = _closeAudio();
+    await closing;
+    if (identical(_closing, closing)) _closing = null;
+  }
 
   /// User stop. A loop run ("practice") ends with its summary; a stopped
   /// single run is kept as a summary too but never counts for the gate.
