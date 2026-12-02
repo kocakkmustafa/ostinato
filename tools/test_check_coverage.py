@@ -49,7 +49,7 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(sorted(t), ['app', 'ostinato_audio', 'ostinato_posture'])
         # Kaynak: Denetim Kod §3, iki ondalık (Yönetim kararı 2026-12-02): audio 1683/1787 = %94,18
         # (Kılavuz '%94,2' yuvarlama), app 22585/24464 = %92,32. Daha altına inmek yeni karar ister.
-        self.assertGreaterEqual(t['app']['floor'], 91.57)
+        self.assertGreaterEqual(t['app']['floor'], 91.76)
         self.assertGreaterEqual(t['ostinato_audio']['floor'], 94.18)
         self.assertGreaterEqual(t['ostinato_posture']['floor'], 74.48)
 
@@ -60,14 +60,18 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(cc.check("ostinato_audio", at, t)[0], 0)
         self.assertEqual(cc.check("ostinato_audio", lost, t)[0], 1)
 
-    def test_app_floor_is_the_measured_17999_of_19655_truncated_and_lower_is_red(self):
-        # Kaynak: yerel/CI ölçüm, main@9ed981e + #133, 17999/19655 = %91,5747; taban aşağı kesim 91,57
-        # (önceki 22585/24464 B9 silmesinden önceydi). Bir satır kaybı 91,5696 → kırmızı değil (taban
-        # kesimden gelir); 91,52 kırmızı.
+    def test_app_floor_is_the_measured_17296_of_18844_minus_noise_and_lower_is_red(self):
+        # Kaynak: OST-071 sonrası yerel ölçüm (main@10d347f + B8 silmesi), 17296/18844 = %91,7852; taban
+        # aşağı kesim 91,78 − 0,02 gürültü payı = 91,76 (Yönetim 2026-12-02; Kalite OST-147 belirlenimciliği
+        # kurunca pay kalkar). Önceki 17999/19655 = %91,57 B8 silmesinden önceydi (silinen 12 dosyanın
+        # %93,9'u kapsanıyordu). 18844 satırda 91,76'yı tutan en az isabet 17292 (%91,7639); bir satır az
+        # (17291 = %91,7586) KIRMIZI.
         t = cc.load_targets()
-        at = "SF:lib/x.dart\nLF:19655\nLH:17999\nend_of_record\n"
-        low = "SF:lib/x.dart\nLF:19655\nLH:17990\nend_of_record\n"  # %91,53
+        at = "SF:lib/x.dart\nLF:18844\nLH:17296\nend_of_record\n"
+        edge = "SF:lib/x.dart\nLF:18844\nLH:17292\nend_of_record\n"  # taban üstü son satır
+        low = "SF:lib/x.dart\nLF:18844\nLH:17291\nend_of_record\n"  # tabandan 1 satır az
         self.assertEqual(cc.check("app", at, t)[0], 0)
+        self.assertEqual(cc.check("app", edge, t)[0], 0)
         self.assertEqual(cc.check("app", low, t)[0], 1)
 
     def test_posture_floor_is_the_measured_73_of_98_and_72_is_red(self):
