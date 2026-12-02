@@ -148,6 +148,20 @@ void main() {
     );
   }
 
+  /// The stores read real files: give them real time (up to ~12 s, longer
+  /// than the stage's own 10 s load bound), pumping between, until [until]
+  /// shows (or a fixed number of rounds when null).
+  Future<void> settle(WidgetTester t, {Finder? until}) async {
+    for (var i = 0; i < 120; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 100));
+      if (until != null && until.evaluate().isNotEmpty) return;
+      if (until == null && i >= 5) return;
+    }
+  }
+
   Future<void> boot(WidgetTester t, Rig05f rig) async {
     t.view.physicalSize = const Size(420, 1800);
     t.view.devicePixelRatio = 1;
@@ -164,19 +178,18 @@ void main() {
       await t.runAsync(() => Future<void>.delayed(Duration.zero));
       await t.pump(const Duration(milliseconds: 100));
     }
-  }
-
-  /// The stores read real files: give them real time (up to ~4 s), pumping
-  /// between, until [until] shows (or a fixed number of rounds when null).
-  Future<void> settle(WidgetTester t, {Finder? until}) async {
-    for (var i = 0; i < 40; i++) {
-      await t.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
-      );
-      await t.pump(const Duration(milliseconds: 100));
-      if (until != null && until.evaluate().isNotEmpty) return;
-      if (until == null && i >= 5) return;
-    }
+    // `stage-home` is the Scaffold and also shows while the stage is still its
+    // skeleton (the stores read real files). Wait, in real time, for the
+    // loaded stage itself, not for a fixed number of rounds: a slow disk (CI
+    // under load) must not decide what the case sees.
+    await settle(t, until: find.byKey(const Key('stage-headline')));
+    expect(
+      find.byKey(const Key('stage-headline')),
+      findsOneWidget,
+      reason:
+          'expected the loaded stage (stage-headline) within ~12 s of real '
+          'time; it is still the skeleton or the load-error view',
+    );
   }
 
   /// What `V1CourseState` (the library's pick) says for the fixture, parsed
