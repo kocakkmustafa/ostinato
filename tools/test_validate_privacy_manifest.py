@@ -263,5 +263,90 @@ class RequiredReasonPatternTest(unittest.TestCase):
                 self.assertTrue(traces)
 
 
+# OST-168 kapı hijyeni: validator'daki HER izleme deseninin kanıt örneği olmalı.
+# Desen sessizce silinirse (örnek eşleşmez ya da küme eşitliği bozulur) ya da
+# örneksiz eklenirse (doğrulanmamış desen) bu test düşer. Anahtar = desenin kendisi.
+TRACE_SAMPLES = {
+    r"\.lastModified\w*": "f.lastModifiedSync()",
+    r"\.lastAccessed\w*": "f.lastAccessedSync()",
+    r"\bstatSync\b": "f.statSync()",
+    r"\bFileStat\b": "final FileStat s = x;",
+    r"\bcreationDate\w*": "attrs.creationDate",
+    r"\bmodificationDate\w*": "attrs.modificationDate",
+    r"\bgetattrlist\b": "getattrlist(p, &l, &b, n, 0)",
+    r"\bfileModificationDate\b": "item.fileModificationDate",
+    r"\bNSFile(?:Creation|Modification)Date\b": "attrs[.NSFileCreationDate]",
+    r"\b(?:content|attribute)ModificationDate(?:Key)?\b": "keys: [.contentModificationDateKey]",
+    r"\b(?:f|l)?stat(?:64)?\(": "await f.stat(); fstat(fd, &st)",
+    r"\bfgetattrlist\b": "fgetattrlist(fd, &l, &b, n, 0)",
+    r"\bgetattrlistbulk\b": "getattrlistbulk(fd, &l, &b, n, 0)",
+    r"\bUserDefaults\b": "UserDefaults.standard",
+    r"\bNSUserDefaults\b": "NSUserDefaults.standardUserDefaults",
+    r"\bSharedPreferences\w*": "final p = SharedPreferencesAsync();",
+    r"\bsystemUptime\b": "ProcessInfo.processInfo.systemUptime",
+    r"\bmach_absolute_time\b": "let t = mach_absolute_time()",
+    r"\bmach_continuous_time\b": "let t = mach_continuous_time()",
+    r"\bclock_gettime_nsec_np\b": "clock_gettime_nsec_np(CLOCK_MONOTONIC)",
+    r"\bCLOCK_UPTIME_RAW\b": "let c = CLOCK_UPTIME_RAW",
+    r"\bkern\.boottime\b": 'sysctlbyname("kern.boottime", nil, nil, nil, 0)',
+    r"\bvolumeAvailableCapacity\w*": "keys: [.volumeAvailableCapacityForImportantUsageKey]",
+    r"\bvolumeTotalCapacity\w*": "keys: [.volumeTotalCapacityKey]",
+    r"\bfreeSpace\b": "final n = disk.freeSpace;",
+    r"\bstatfs\b": "statfs(path, &s)",
+    r"\bfstatfs\b": "fstatfs(fd, &s)",
+    r"\bstatvfs\b": "statvfs(path, &s)",
+    r"\bfstatvfs\b": "fstatvfs(fd, &s)",
+    r"\bNSFileSystem(?:FreeSize|Size)\b": "attrs[.NSFileSystemSize]",
+    r"\bsystemFreeSize\b": "attrs.systemFreeSize",
+    r"\bactiveInputModes\b": "let m = keyboard.activeInputModes",
+    r"\bUITextInputMode\b": "let m: UITextInputMode? = nil",
+}
+
+
+class TraceSampleHygieneTest(unittest.TestCase):
+    """Her desenin kanıt örneği var; örneksiz desen = doğrulanmamış kapı."""
+
+    setUp = PrivacyManifestSummaryTest.setUp
+    run_gate = PrivacyManifestSummaryTest.run_gate
+
+    def all_patterns(self):
+        return {p: c for c, ps in validator.API_TRACES.items() for p in ps}
+
+    def test_every_pattern_has_a_sample_and_no_sample_is_stale(self):
+        patterns = set(self.all_patterns())
+        samples = set(TRACE_SAMPLES)
+        self.assertEqual(patterns - samples, set(), "örneksiz desen (kanıt ekle)")
+        self.assertEqual(samples - patterns, set(), "bayat örnek (desen silinmiş)")
+
+    def test_each_sample_matches_its_own_pattern(self):
+        import re
+        for pattern, sample in TRACE_SAMPLES.items():
+            with self.subTest(pattern=pattern):
+                self.assertTrue(re.search(pattern, sample), sample)
+
+    def test_each_sample_fires_the_gate_in_its_category_when_undeclared(self):
+        owners = self.all_patterns()
+        for pattern, sample in TRACE_SAMPLES.items():
+            with self.subTest(pattern=pattern):
+                result, output = self.run_gate(self.current_manifest, source=sample)
+                self.assertEqual(result, 1, output)
+                self.assertIn(owners[pattern], output)
+
+    def test_removing_any_pattern_is_detected_by_its_sample(self):
+        """Mutasyon: deseni listeden çıkar → örneği o kategoride artık ötmüyor
+        (başka desen yakalıyorsa örnek ya da desen gereksizdir, test söyler)."""
+        import re
+        for category, patterns in validator.API_TRACES.items():
+            for victim in patterns:
+                with self.subTest(removed=victim):
+                    rest = [p for p in patterns if p != victim]
+                    sample = TRACE_SAMPLES[victim]
+                    still_caught = any(re.search(p, sample) for p in rest)
+                    self.assertFalse(
+                        still_caught,
+                        f"{victim!r} örneği başka desenle de yakalanıyor: desen gereksiz "
+                        f"ya da örnek ayırt edici değil")
+
+
 if __name__ == "__main__":
     unittest.main()

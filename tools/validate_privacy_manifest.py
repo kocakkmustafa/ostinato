@@ -41,10 +41,10 @@ API_TRACES = {
     # genişletildi; her desen için kırmızı/yeşil örnek
     # tools/test_validate_privacy_manifest.py içinde.
     "NSPrivacyAccessedAPICategoryFileTimestamp": [
-        r"\.lastModified\w*", r"\.lastAccessed\w*", r"\bstatSync\b", r"\.stat\(\)",
+        r"\.lastModified\w*", r"\.lastAccessed\w*", r"\bstatSync\b",
         r"\bFileStat\b", r"\bcreationDate\w*", r"\bmodificationDate\w*",
         r"\bgetattrlist\b", r"\bfileModificationDate\b", r"\bNSFile(?:Creation|Modification)Date\b",
-        r"\b(?:content|attribute)ModificationDate(?:Key)?\b", r"\bURLResourceKey\.creationDateKey\b",
+        r"\b(?:content|attribute)ModificationDate(?:Key)?\b",
         r"\b(?:f|l)?stat(?:64)?\(", r"\bfgetattrlist\b", r"\bgetattrlistbulk\b",
     ],
     "NSPrivacyAccessedAPICategoryUserDefaults": [
