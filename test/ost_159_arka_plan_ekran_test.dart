@@ -1,9 +1,10 @@
 // OST-159 (karar H-15) on the real practice screen: a run that goes to the
 // background PAUSES; coming back shows the pause card with two working
-// buttons (continue from the start of the bar / start over). `inactive` (a
-// permission dialog, the notification shade) keeps the run going. Real screen,
-// fake capture channel (test/support/ux_05f_rig.dart); the controller's own
-// behaviour (no double count, time away, counters) is in
+// buttons (continue from the start of the bar / start over). `inactive` (the
+// notification shade, an incoming call) pauses too: the audio layer closes
+// capture there and the controller reads that as a pause, not a failure.
+// Real screen, fake capture channel (test/support/ux_05f_rig.dart); the
+// controller's own behaviour (no double count, time away, counters) is in
 // test/ost_159_arka_plan_duraklat_test.dart.
 import 'dart:convert';
 import 'dart:io';
@@ -160,6 +161,28 @@ void main() {
     await _live(t, rig);
     await _toBackground(t);
     expect(_resume, findsOneWidget);
+
+    await t.pumpWidget(const SizedBox());
+    await t.pump();
+    expect(rig.channel.isRunning, isFalse);
+  });
+
+  testWidgets('leaving the screen right after "Continue" releases the '
+      'microphone', (t) async {
+    // Continue puts the run in `starting` (capture opening); the screen going
+    // away at that moment must close what Continue opened.
+    final rig = Rig05f();
+    await boot05f(t, _screen(rig), size: _tall);
+    final c = await _live(t, rig);
+    await _toBackground(t);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pump();
+
+    await t.tap(_resume);
+    await t.pump();
+    await t.pump();
+    expect(c.phase, PracticePhase.starting);
+    expect(rig.channel.isRunning, isTrue);
 
     await t.pumpWidget(const SizedBox());
     await t.pump();

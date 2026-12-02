@@ -280,8 +280,10 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   /// The app left the foreground: the preview is cancelled and no run starts.
   /// A run in progress PAUSES (OST-159, H-15): the microphone does not listen
-  /// in the background. `inactive` (permission dialog, notification shade)
-  /// keeps the run going: the app is still in the foreground.
+  /// in the background. On `inactive` (notification shade, incoming call) the
+  /// audio layer closes capture itself; the controller reads that stop as a
+  /// pause too, never as a failure. (The microphone permission dialog is the
+  /// audio layer's own exception: it keeps capture while asking.)
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused ||

@@ -46,7 +46,8 @@ final class _Run {
       score: PracticeScore.parse(_twoBars),
       tempo: PracticeTempo(openBpm: 60, targetBpm: 60),
       audio: audio,
-      analyzer: analyzer ?? (r) async => const NoteJudgement(PracticeMark.correct),
+      analyzer:
+          analyzer ?? (r) async => const NoteJudgement(PracticeMark.correct),
       localClockUs: () => localUs,
       ownRecorder: recorder,
     )..metronomeSound = false;
@@ -354,31 +355,37 @@ void main() {
       await run.close();
     });
 
-    test('a second pause in a multi-bar loop replays the bar it was in', () async {
-      // Bars 0-1 loop. First pause in pass 0 / bar 1, second pause after the
-      // wrap in pass 1 / bar 0: no note of pass 1 may be lost.
-      final run = _Run(loop: (first: 0, last: 1));
-      final c = run.c;
-      await c.start();
-      await run.until(() => c.outcomes.any((o) => o.eventIndex == 5));
-      await c.pauseForBackground();
-      run.away(const Duration(minutes: 1));
-      await c.resumeAfterBackground();
+    test(
+      'a second pause in a multi-bar loop replays the bar it was in',
+      () async {
+        // Bars 0-1 loop. First pause in pass 0 / bar 1, second pause after the
+        // wrap in pass 1 / bar 0: no note of pass 1 may be lost.
+        final run = _Run(loop: (first: 0, last: 1));
+        final c = run.c;
+        await c.start();
+        await run.until(() => c.outcomes.any((o) => o.eventIndex == 5));
+        await c.pauseForBackground();
+        run.away(const Duration(minutes: 1));
+        await c.resumeAfterBackground();
 
-      await run.until(() => c.outcomes.any((o) => o.pass == 1));
-      await c.pauseForBackground();
-      run.away(const Duration(minutes: 1));
-      await c.resumeAfterBackground();
-      await run.until(() => c.outcomes.any((o) => o.pass == 2));
+        await run.until(() => c.outcomes.any((o) => o.pass == 1));
+        await c.pauseForBackground();
+        run.away(const Duration(minutes: 1));
+        await c.resumeAfterBackground();
+        await run.until(() => c.outcomes.any((o) => o.pass == 2));
 
-      expectEachNoteOnce(c);
-      final second =
-          c.outcomes.where((o) => o.pass == 1).map((o) => o.eventIndex).toList()
-            ..sort();
-      expect(second, [0, 1, 2, 3, 4, 5, 6, 7]);
-      await c.stop();
-      await run.close();
-    });
+        expectEachNoteOnce(c);
+        final second =
+            c.outcomes
+                .where((o) => o.pass == 1)
+                .map((o) => o.eventIndex)
+                .toList()
+              ..sort();
+        expect(second, [0, 1, 2, 3, 4, 5, 6, 7]);
+        await c.stop();
+        await run.close();
+      },
+    );
 
     test('a note still being analysed at the pause is replayed; its late '
         'result is dropped', () async {
