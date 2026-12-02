@@ -12067,6 +12067,15 @@
     "55bbed4c515fa63a": "Hoy se enviaron demasiadas solicitudes. Inténtalo de nuevo mañana.",
     "8df76a80597f7226": "No pudimos confirmar el estado en este momento. Si enviaste una solicitud, puede que haya llegado. Vuelve a revisar más tarde.",
     "df0cf1db48b815d1": "Tu madre, padre o tutor dio su aprobación. Ya puedes crear tu cuenta.",
-    "43f870c1b952fe9d": "Se registró una decisión para esta solicitud. No se puede crear una cuenta en este dispositivo."
+    "43f870c1b952fe9d": "Se registró una decisión para esta solicitud. No se puede crear una cuenta en este dispositivo.",
+    "1b69de14b6c12434": "El acceso al micrófono está desactivado, por eso no puedo escucharte. Puedes permitirlo en Ajustes.",
+    "0b99ac31928993f0": "Parece que no llega sonido al micrófono: asegúrate de que nada lo tape · si quieres, detén la práctica y revisa la configuración.",
+    "206775105769c98d": "El sonido de la propia app llega al micrófono: baja el volumen de la app · o usa audífonos.",
+    "943733e99b563d9c": "Me cuesta distinguir las notas rápidas o muy juntas: tócalas una por una y con claridad · o baja el tempo si quieres.",
+    "ca1b083197439a36": "Se está usando el micrófono de unos audífonos, y el micrófono del propio teléfono te escucha mejor · desconecta los audífonos o apaga el Bluetooth.",
+    "956f09e87944be2b": "El sonido es tan fuerte que se distorsiona: aleja un poco el teléfono · o toca un poco más suave.",
+    "b8ddf48c044453bb": "El ambiente es algo ruidoso para mí: ve a un lugar más tranquilo · si quieres, detén la práctica y revisa la configuración.",
+    "08857de03eb0d3b3": "Me cuesta oír cuándo empiezan las notas: acerca el teléfono a donde tocas · apunta su micrófono hacia el sonido.",
+    "d22263fbf0adf9bb": "No te escucho con claridad: acerca un poco más el teléfono · baja el volumen de la app."
   }
 }
