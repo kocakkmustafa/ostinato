@@ -22,6 +22,9 @@
     {"package": "checker-compat-qual", "version": "2.5.3",
      "reason": "ÇİFT LİSANS: POM 'GPL-2.0 with the classpath exception' VE 'MIT' sunar; MIT seçilir (yalnız anotasyon kitaplığı, çalışma zamanı kodu yok). GPL seçeneği kullanılmaz.",
      "date": "2026-12-02"},
+    {"package": "sky_engine", "version": "0.0.0",
+     "reason": "Flutter SDK paketi; LICENSE dosyası Flutter motorunun TOPLU bildirimidir (≈3,8 MB, çok sayıda üçüncü taraf) ve tek lisans olarak sınıflanamaz: çift lisanslı bileşenlerde GPLv2 yalnız alternatif olarak anılır (örn. FreeType 'FTL veya GPLv2'). Motor bileşenlerinin metinleri Flutter'ın NOTICES.Z'sine girer; bileşen bileşen incelenmedi ('doğrulamadım'), release ikilisinde NOTICES.Z sayımıyla doğrulanır (OST-076 adım 6).",
+     "date": "2026-12-02"},
     {"package": "pose_landmarker_full", "version": "float16/1",
      "reason": "Model dosyasının lisansı RESMÎ Google kaynağından DOĞRULANAMADI (2026-12-02): resmî belgeler lisans yazmıyor, model kartı PDF'i okunamadı; yalnız üçüncü taraf Hugging Face yansısı 'apache-2.0' diyor. 'doğrulamadım'; hukuk incelemesi OST-018/F-6'da. Yasak aile değil olarak varsayılmaz, açıkça işaretlenir.",
      "date": "2026-12-02"}

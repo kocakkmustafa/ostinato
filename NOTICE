@@ -174,6 +174,7 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - camera_android_camerax 0.7.6+1 (pub)
 - camera_avfoundation 0.0.1 (cocoapods)
 - camera_avfoundation 0.11.1 (pub)
+- camera_platform_interface 2.15.0 (pub)
 - characters 1.4.1 (pub)
 - code_assets 1.2.1 (pub)
 - collection 1.19.1 (pub)
@@ -194,6 +195,7 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - flutter_secure_storage_platform_interface 2.1.1 (pub)
 - fuchsia_remote_debug_protocol 0.0.0 (pub)
 - hooks 2.0.2 (pub)
+- http 1.6.0 (pub)
 - http_parser 4.1.2 (pub)
 - in_app_purchase 3.3.1 (pub)
 - in_app_purchase_android 0.5.3 (pub)
@@ -355,6 +357,19 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - **GuitarSet** (NYU MARL, QMUL) ve **Guitar-TECHS** — CC BY 4.0, atıf zorunlu; yalnız ses motoru ölçüm/test
   kaynağı olarak anılır, uygulama paketinde dağıtılmaz.
 - **University of Iowa Musical Instrument Samples** — kurumun beyanı "without restriction"; pakete girmez.
+
+### Çift beyanlı Maven bileşenleri
+
+- `org.checkerframework:checker-compat-qual` 2.5.3 — POM iki lisans sunar (GPL-2.0 + classpath istisnası, MIT);
+  **MIT seçilir**, GPL seçeneği kullanılmaz (`tools/license_policy.v1.json` istisnası). Metin uygulama içi sayfada.
+- `androidx.camera:camera-core` 1.6.2 — POM Apache-2.0'ın yanında BSD-3-Clause da beyan eder; BSD-3 kısmının
+  telif sahibi satırı **doğrulanmadı** (Apache-2.0 metni uygulamadadır).
+
+### Flutter motoru
+
+- `sky_engine` LICENSE dosyası motorun toplu bildirimidir; tek lisans olarak sınıflanamaz ve politikada
+  gerekçeli istisnadır. Motor bileşenlerinin metinleri Flutter'ın kendi lisans kaydındadır (release ikilisinde
+  sayımla doğrulanır).
 
 ### Google SDK şartları
 

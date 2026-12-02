@@ -62,8 +62,10 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(text, n.render_block(n.bundled(SBOM, POLICY)))
 
     def test_native_groups_cover_apache_protobuf_and_google_terms(self):
-        groups = n.native_groups(n.bundled(SBOM, POLICY), {"Apache-2.0": "APACHE", "protobuf": "PROTO"})
+        groups = n.native_groups(n.bundled(SBOM, POLICY), {"Apache-2.0": "APACHE", "protobuf": "PROTO", "MIT": "MIT-TXT"})
         by = {g["key"]: g for g in groups}
+        self.assertEqual(by["MIT"]["packages"], ["org.checkerframework:checker-compat-qual 2.5.3"])
+        self.assertEqual(by["MIT"]["text"], "MIT-TXT")
         self.assertEqual(by["Apache-2.0"]["packages"], ["MediaPipeTasksVision 0.10.21", "androidx.annotation:annotation 1.10.0"])
         self.assertEqual(by["Apache-2.0"]["text"], "APACHE")
         self.assertEqual(by["protobuf"]["packages"], ["com.google.protobuf:protobuf-javalite 4.26.1"])
@@ -71,7 +73,7 @@ class RenderTest(unittest.TestCase):
         self.assertNotIn("zeta 1.0", sum((g["packages"] for g in groups), []))  # pub: Flutter kaydı karşılar
 
     def test_dart_has_no_unescaped_triple_quote_and_check_detects_drift(self):
-        groups = n.native_groups(n.bundled(SBOM, POLICY), {"Apache-2.0": "A", "protobuf": "P"})
+        groups = n.native_groups(n.bundled(SBOM, POLICY), {"Apache-2.0": "A", "protobuf": "P", "MIT": "M"})
         dart = n.render_dart(groups)
         self.assertIn("const List<ThirdPartyNotice> kThirdPartyNotices", dart)
         with self.assertRaises(ValueError):

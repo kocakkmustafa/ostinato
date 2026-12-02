@@ -82,7 +82,10 @@ def native_groups(items, texts):
     proto = sorted(label(i) for i in native if i["eco"] == "maven" and "protobuf" in i["name"]
                    and "BSD-3-Clause" in i["ids"])
     google = sorted(label(i) for i in native if any(x.startswith("LicenseRef-") for x in i["ids"]))
+    mit = sorted(label(i) for i in native if i["eco"] == "maven" and "MIT" in i["ids"])
     groups = []
+    if mit:
+        groups.append({"key": "MIT", "packages": mit, "text": texts["MIT"]})
     if apache:
         groups.append({"key": "Apache-2.0", "packages": apache, "text": texts["Apache-2.0"]})
     if proto:
@@ -127,7 +130,8 @@ def main(argv):
     sbom = json.loads((ROOT / "sbom" / "ostinato.cdx.json").read_text(encoding="utf-8"))
     policy = json.loads((ROOT / "tools" / "license_policy.v1.json").read_text(encoding="utf-8"))
     texts = {"Apache-2.0": (ROOT / "tools" / "notice_texts" / "Apache-2.0.txt").read_text(encoding="utf-8"),
-             "protobuf": (ROOT / "tools" / "notice_texts" / "BSD-3-Clause-protobuf.txt").read_text(encoding="utf-8")}
+             "protobuf": (ROOT / "tools" / "notice_texts" / "BSD-3-Clause-protobuf.txt").read_text(encoding="utf-8"),
+             "MIT": (ROOT / "tools" / "notice_texts" / "MIT-checker-framework.txt").read_text(encoding="utf-8")}
     items = bundled(sbom, policy)
     notice_path = ROOT / "NOTICE"
     want_notice = replace_block(notice_path.read_text(encoding="utf-8"), render_block(items))

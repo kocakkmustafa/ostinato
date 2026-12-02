@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SBOM'u (sbom/ostinato.cdx.json) yeniden üretir (OST-076). AĞIR İŞ: tam çözümleme yapar;
 #   holding/bin/agir-is-kilidi calistir -- bash tools/gen_sbom.sh
-# Önkoşullar (yerel makine; CI'da koşmaz, CI yalnız `check_licenses.py --check-fresh` denetler):
+# Önkoşullar (yerel makine; CI'da koşmaz, CI yalnız `check_licenses.py` ile tazeliği denetler):
 #   1. flutter pub get --enforce-lockfile        (.dart_tool/package_config.json)
 #   2. (cd ios && pod install)                    (ios/Pods acknowledgements + Podfile.lock)
 #   3. Gradle dağıtımı yerelde var (android/gradle/wrapper/gradle-wrapper.properties sürümü)

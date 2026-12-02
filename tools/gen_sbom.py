@@ -31,10 +31,19 @@ import check_licenses as cl  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 GRADLE_CACHE = Path.home() / ".gradle" / "caches" / "modules-2" / "files-2.1"
 INPUTS = ["pubspec.lock", "ios/Podfile.lock", "android/app/build.gradle.kts", "android/build.gradle.kts",
-          "android/settings.gradle.kts"]
+          "android/settings.gradle.kts", "android/gradle.properties"]
+
+
+def input_files(root):
+    """Girdi dosyaları: sabit liste + depoda tutulan yerel Android eklentilerinin Gradle dosyaları
+    (örn. third_party/video_player_permit/*/android/build.gradle.kts media3 sürümünü belirler)."""
+    extra = sorted(str(p.relative_to(root)) for p in Path(root).glob("third_party/*/*/android/build.gradle*"))
+    return INPUTS + extra
 
 POM_NAME_TO_SPDX = [
     # Yasak aileler ÖNCE eşlenir (sessizce LicenseRef'e düşüp kaçmasın).
+    (re.compile(r"server side public|\bsspl", re.I), "SSPL-1.0"),
+    (re.compile(r"non-?commercial|commons clause", re.I), "LicenseRef-restricted-text"),
     (re.compile(r"affero|agpl", re.I), "AGPL-3.0"),
     (re.compile(r"lesser general public|lgpl", re.I), "LGPL-2.1"),
     (re.compile(r"general public license.*classpath exception|gpl.*classpath exception", re.I),
@@ -57,7 +66,9 @@ def sha256_file(path):
 
 # ── Gradle ───────────────────────────────────────────────────────────────────
 _GRADLE_LINE = re.compile(
-    r"^[| ]*[+\\]--- (?P<g>[^:\s']+):(?P<a>[^:\s']+)(?::(?P<v>[^\s]+?))?(?: -> (?P<r>\S+))?(?P<m>(?: \((?:c|\*|n)\))*)$")
+    r"^[| ]*[+\\]--- (?P<g>[^:\s']+):(?P<a>[^:\s']+)(?::(?P<v>\{[^}]*\}|[^\s{]+?))?(?: -> (?P<r>\S+))?"
+    r"(?P<m>(?: \((?:c|\*|n)\)| FAILED)*)$")
+_TREE_NODE = re.compile(r"^[| ]*[+\\]--- ")
 
 
 def parse_gradle_tree(text):
@@ -75,11 +86,22 @@ def parse_gradle_tree(text):
             projects.append(pm.group(1).strip("'"))
             continue
         m = _GRADLE_LINE.match(line)
-        if not m or "(c)" in m.group("m"):
+        if not m:
+            if _TREE_NODE.match(line):
+                # Ağaç düğümü ama ayrıştırılamadı: SESSİZCE düşmek SBOM'dan bağımlılık kaçırır.
+                raise ValueError(f"Gradle ağaç satırı ayrıştırılamadı: {line.strip()!r}")
+            continue
+        if "FAILED" in m.group("m"):
+            raise ValueError(f"Gradle bağımlılığı ÇÖZÜLEMEDİ: {line.strip()!r}")
+        if "(c)" in m.group("m"):
             continue  # (c) = kısıt satırı, gerçek bağımlılık değil
         version = m.group("r") or m.group("v")
-        if version:
-            comps[(m.group("g"), m.group("a"))] = version
+        if version and version.startswith("{"):
+            vm = re.search(r"(?:strictly|require|prefer)\s+([^\s;}]+)", version)
+            version = vm.group(1) if vm else None
+        if not version:
+            raise ValueError(f"Gradle satırında sürüm yok: {line.strip()!r}")
+        comps[(m.group("g"), m.group("a"))] = version
     return comps, sorted(set(projects))
 
 
@@ -201,12 +223,8 @@ def plugin_platforms(text):
     return plats if found and plats else None
 
 
-def desktop_only(graph, roots):
-    """{ad: (platformlar|None, bağımlılıklar)} → mobil ikiliye ulaşılamayan paketler {ad: 'linux,…'}.
-
-    Eklenti yalnız masaüstü/web platformları bildiriyorsa (android/ios yok) o düğümden içeri
-    GEÇİLMEZ; mobil bir yoldan da erişilen paket mobilde kalır.
-    """
+def mobile_reach(graph, roots):
+    """roots'tan mobil yoldan ulaşılan paketler (yalnız masaüstü/web eklentisinden içeri geçilmez)."""
     reach, todo = set(), list(roots)
     while todo:
         n = todo.pop()
@@ -217,6 +235,16 @@ def desktop_only(graph, roots):
             continue
         reach.add(n)
         todo.extend(deps)
+    return reach
+
+
+def desktop_only(graph, roots):
+    """{ad: (platformlar|None, bağımlılıklar)} → mobil ikiliye ulaşılamayan paketler {ad: 'linux,…'}.
+
+    Eklenti yalnız masaüstü/web platformları bildiriyorsa (android/ios yok) o düğümden içeri
+    GEÇİLMEZ; mobil bir yoldan da erişilen paket mobilde kalır.
+    """
+    reach = mobile_reach(graph, roots)
     out = {}
     for n, (plats, _deps) in graph.items():
         if n in reach or n in roots:
@@ -265,8 +293,9 @@ def package_graph(root):
         else:
             graph[name] = (None, set())
     own = (root / "pubspec.yaml").read_text(encoding="utf-8")
-    roots = pubspec_deps(own) | _top_block(own, "dev_dependencies")
-    return graph, roots
+    runtime_roots = pubspec_deps(own)
+    roots = runtime_roots | _top_block(own, "dev_dependencies")
+    return graph, roots, runtime_roots
 
 
 def read_ios_pods(root):
@@ -299,15 +328,18 @@ def build(root, gradle_text, flutter_license_text=""):
     policy = json.loads((root / "tools" / "license_policy.v1.json").read_text(encoding="utf-8"))
     inv = {r["name"]: r for r in cl.inventory(root)}
     details = lock_details(root / "pubspec.lock")
-    graph, graph_roots = package_graph(root)
+    graph, graph_roots, runtime_roots = package_graph(root)
     no_mobile = desktop_only(graph, graph_roots)
+    runtime = mobile_reach(graph, runtime_roots)
     components, problems = [], []
 
     # 1) pub kilidi
     for name in sorted(inv):
         r, d = inv[name], details.get(name, {})
         kind = d.get("dependency", "")
-        scope = "optional" if "dev" in kind else "required"
+        # 'direct dev' etiketi YETMEZ: çalışma-anı bağımlılığından da ulaşılan paket ikiliye girer
+        # (örn. camera_platform_interface, http). Yalnız çalışma-anı köklerinden ULAŞILAMAYAN dev'dir.
+        scope = "optional" if ("dev" in kind and name not in runtime) else "required"
         c = {"type": "library", "bom-ref": f"pkg:pub/{name}@{r['version']}", "name": name,
              "version": r["version"], "purl": f"pkg:pub/{name}@{r['version']}", "scope": scope,
              "properties": [prop("ecosystem", "pub"), prop("source", r["source"]),
@@ -324,6 +356,11 @@ def build(root, gradle_text, flutter_license_text=""):
             ids = cl.classify(flutter_license_text)
         if not ids and name in (policy.get("first_party") or {}).get("packages", []):
             ids = {policy["first_party"]["spdx"]}
+        if any(e.get("package") == name and e.get("version") == r["version"] and e.get("reason") and e.get("date")
+               for e in policy.get("exceptions", [])):
+            # Gerekçeli istisna (policy.exceptions): 'kısıtlı metin' işareti kaydedilmez, istisna işaretlenir.
+            ids.discard("LicenseRef-restricted-text")
+            c["properties"].append(prop("license-exception", "policy.exceptions"))
         if ids:
             c["licenses"] = lic_entries(ids)
         components.append(c)
@@ -383,7 +420,7 @@ def build(root, gradle_text, flutter_license_text=""):
             "hashes": [{"alg": "SHA-256", "content": sha256_file(root / "assets" / "fonts" / f)} for f in files][:1],
             "properties": [prop("ecosystem", "font")] + [prop("file", f) for f in files]})
 
-    props = [{"name": f"{cl.DIGEST_PREFIX}{rel}", "value": sha256_file(root / rel)} for rel in INPUTS]
+    props = [{"name": f"{cl.DIGEST_PREFIX}{rel}", "value": sha256_file(root / rel)} for rel in input_files(root)]
     props += [{"name": f"{cl.DIGEST_PREFIX}tool/fetch_pose_model.sh", "value": sha256_file(root / "tool" / "fetch_pose_model.sh")}]
     seed = "|".join(p["value"] for p in props)
     sbom = {

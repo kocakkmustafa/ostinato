@@ -35,6 +35,10 @@ def _norm(text):
     return re.sub(r"\s+", " ", text.lower())
 
 
+_RESTRICTION = re.compile(
+    r"non-?commercial|commons clause|general public license|affero|\b[la]?gpl(?:v?\d|\b)|server side public")
+
+
 def classify(text):
     """LICENSE metni → bulunan SPDX kimlikleri kümesi. Boş küme = SINIFLANAMADI ("bilinmiyor")."""
     t = _norm(text)
@@ -84,6 +88,11 @@ def classify(text):
         found.add("BSL-1.0")
     if "creative commons attribution 4.0" in t and "noncommercial" not in t:
         found.add("CC-BY-4.0")
+    already_denied = any(i.startswith(("GPL-", "AGPL-", "LGPL-", "SSPL-", "CC-BY-NC")) for i in found)
+    if _RESTRICTION.search(t) and not already_denied:
+        # İzinli bir metnin yanında ek kısıt/ikinci lisans (ticari değil, Commons Clause, "or GPL"…):
+        # sessizce MIT/Apache sayılmaz; kabul edilmemiş LicenseRef olarak KIRMIZI verir.
+        found.add("LicenseRef-restricted-text")
     return found
 
 
@@ -146,7 +155,7 @@ def violations(components, policy):
             if policy.get("unknown_denied", True):
                 out.append(f"bilinmiyor: {who} lisansı sınıflanamadı (yasak; istisna paket@sürüm + gerekçe + tarih ister)")
             continue
-        bad = sorted(i for i in spdx_ids if _denied(i, policy))
+        bad = sorted(i for i in spdx_ids if _denied(i, policy) or _RESTRICTION.search(i.lower()))
         if bad:
             out.append(f"yasak lisans: {who} → {', '.join(bad)}")
     return out

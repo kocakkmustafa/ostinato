@@ -29,8 +29,7 @@ const String _modelNotice =
     'pose_landmarker_full/float16/1/pose_landmarker_full.task\n'
     'SHA-256: 5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1\n\n'
     'The license of this model file could not be verified from an official '
-    'Google source. It is not assumed to be Apache-2.0. See the NOTICE file '
-    'in the source repository.';
+    'Google source. It is not assumed to be Apache-2.0.';
 
 bool _registered = false;
 

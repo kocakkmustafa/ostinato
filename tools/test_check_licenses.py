@@ -85,6 +85,17 @@ class ClassifyTest(unittest.TestCase):
     def test_real_gpl_text_next_to_mpl_is_still_caught(self):
         self.assertIn("GPL-3.0", cl.classify(MPL2 + GPL3))
 
+    def test_permissive_text_with_extra_restriction_is_flagged(self):
+        for extra in ("For non-commercial use only.", "Commons Clause License Condition v1.0",
+                      "Licensed under MIT or GPL-3.0.", "See COPYING for GPLv2 parts.",
+                      "Dual licensed under the GNU General Public License."):
+            ids = cl.classify(extra + "\n" + MIT)
+            self.assertIn("LicenseRef-restricted-text", ids, extra)
+
+    def test_clean_permissive_texts_are_not_flagged(self):
+        for text in (MIT, BSD3, APACHE, MPL2):
+            self.assertNotIn("LicenseRef-restricted-text", cl.classify(text))
+
 
 class PolicyTest(unittest.TestCase):
     def v(self, comps, policy=POLICY):
@@ -106,6 +117,15 @@ class PolicyTest(unittest.TestCase):
         out = self.v([comp("mystery", MYSTERY)])
         self.assertTrue(out)
         self.assertIn("bilinmiyor", out[0])
+
+    def test_restricted_text_hit_is_red(self):
+        out = self.v([comp("sneaky", "For non-commercial use only.\n" + MIT)])
+        self.assertTrue(out)
+
+    def test_declared_license_names_are_checked_by_wording(self):
+        for name in ("GNU GPL v3", "Creative Commons Attribution-NonCommercial", "LGPLv3", "Commons Clause"):
+            c = {"name": "n", "version": "1", "licenses": [{"license": {"name": name}}]}
+            self.assertTrue(self.v([c]), name)
 
     def test_declared_spdx_id_is_checked_too(self):
         c = {"name": "x", "version": "1", "licenses": [{"license": {"id": "GPL-3.0-only"}}]}

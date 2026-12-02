@@ -35,6 +35,45 @@ class GradleTreeTest(unittest.TestCase):
             g.parse_gradle_tree("BUILD SUCCESSFUL\n")
 
 
+class GradleStrictTest(unittest.TestCase):
+    def tree(self, line):
+        return "releaseRuntimeClasspath - x\n" + line + "\n\n"
+
+    def test_strictly_and_require_versions_are_read(self):
+        c, _ = g.parse_gradle_tree(self.tree("+--- g:guava:{strictly 31.1-android} -> 31.1-android"))
+        self.assertEqual(c[("g", "guava")], "31.1-android")
+        c, _ = g.parse_gradle_tree(self.tree("+--- g:a:{require 1.0; reject 1.1}"))
+        self.assertEqual(c[("g", "a")], "1.0")
+
+    def test_unresolved_or_unparsable_node_raises_instead_of_dropping(self):
+        for line in ("+--- g:a:1.0 FAILED", "+--- g:a", "+--- some weird node text"):
+            with self.assertRaises(ValueError, msg=line):
+                g.parse_gradle_tree(self.tree(line))
+
+    def test_real_shapes_still_parse(self):
+        c, _ = g.parse_gradle_tree(TREE)
+        self.assertEqual(len(c), 4)
+
+
+class PomRestrictionTest(unittest.TestCase):
+    def test_restricted_wording_is_not_laundered_into_permissive_ids(self):
+        for name in ("Apache License 2.0 - non-commercial use only", "MIT License + Commons Clause",
+                     "Free for non-commercial use, MIT for others"):
+            out = g.pom_to_spdx([(name, "")])
+            self.assertEqual(out, {"LicenseRef-restricted-text"}, name)
+        self.assertEqual(g.pom_to_spdx([("Server Side Public License", "")]), {"SSPL-1.0"})
+
+
+class RuntimeScopeTest(unittest.TestCase):
+    def test_dev_labelled_package_reached_from_runtime_dependency_is_runtime(self):
+        graph = {"camera": ({"android", "ios"}, {"camera_platform_interface"}),
+                 "camera_platform_interface": (None, set()),
+                 "flutter_test": (None, set())}
+        rt = g.mobile_reach(graph, {"camera"})
+        self.assertIn("camera_platform_interface", rt)
+        self.assertNotIn("flutter_test", rt)
+
+
 class PomMappingTest(unittest.TestCase):
     def test_forbidden_families_map_to_denied_ids(self):
         self.assertEqual(g.pom_to_spdx([("GNU General Public License, version 2 (GPL2), with the classpath exception", "")]),
