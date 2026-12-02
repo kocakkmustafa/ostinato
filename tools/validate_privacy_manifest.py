@@ -46,17 +46,23 @@ API_TRACES = {
         r"\bgetattrlist\b", r"\bfileModificationDate\b", r"\bNSFile(?:Creation|Modification)Date\b",
         r"\b(?:content|attribute)ModificationDate(?:Key)?\b",
         r"\b(?:f|l)?stat(?:64)?\(", r"\bfgetattrlist\b", r"\bgetattrlistbulk\b",
+        r"\bfileCreationDate\b", r"\bcontentAccessDate\w*",
+        r"\bNSURL(?:Creation|ContentModification|ContentAccess)Date\w*",
+        r"\bst_[mca]time\b", r"\bf?utimes?\b", r"\butimensat\b",
     ],
     "NSPrivacyAccessedAPICategoryUserDefaults": [
         r"\bUserDefaults\b", r"\bNSUserDefaults\b", r"\bSharedPreferences\w*",
+        r"\bCFPreferences\w*", r"@AppStorage\b",
     ],
     "NSPrivacyAccessedAPICategorySystemBootTime": [
         r"\bsystemUptime\b", r"\bmach_absolute_time\b", r"\bmach_continuous_time\b",
         r"\bclock_gettime_nsec_np\b", r"\bCLOCK_UPTIME_RAW\b", r"\bkern\.boottime\b",
+        r"\bmach_approximate_time\b",
     ],
     "NSPrivacyAccessedAPICategoryDiskSpace": [
         r"\bvolumeAvailableCapacity\w*", r"\bvolumeTotalCapacity\w*", r"\bfreeSpace\b",
         r"\bstatfs\b", r"\bfstatfs\b", r"\bstatvfs\b", r"\bfstatvfs\b",
+        r"\bstatfs64\b", r"\bstatvfs64\b", r"\bNSURLVolume\w*Capacity\w*",
         r"\bNSFileSystem(?:FreeSize|Size)\b", r"\bsystemFreeSize\b",
     ],
     "NSPrivacyAccessedAPICategoryActiveKeyboards": [

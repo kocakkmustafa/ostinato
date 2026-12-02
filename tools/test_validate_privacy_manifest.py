@@ -271,8 +271,8 @@ TRACE_SAMPLES = {
     r"\.lastAccessed\w*": "f.lastAccessedSync()",
     r"\bstatSync\b": "f.statSync()",
     r"\bFileStat\b": "final FileStat s = x;",
-    r"\bcreationDate\w*": "attrs.creationDate",
-    r"\bmodificationDate\w*": "attrs.modificationDate",
+    r"\bcreationDate\w*": "keys: [.creationDateKey]",
+    r"\bmodificationDate\w*": "keys: [.modificationDateKey]",
     r"\bgetattrlist\b": "getattrlist(p, &l, &b, n, 0)",
     r"\bfileModificationDate\b": "item.fileModificationDate",
     r"\bNSFile(?:Creation|Modification)Date\b": "attrs[.NSFileCreationDate]",
@@ -280,14 +280,23 @@ TRACE_SAMPLES = {
     r"\b(?:f|l)?stat(?:64)?\(": "await f.stat(); fstat(fd, &st)",
     r"\bfgetattrlist\b": "fgetattrlist(fd, &l, &b, n, 0)",
     r"\bgetattrlistbulk\b": "getattrlistbulk(fd, &l, &b, n, 0)",
+    r"\bfileCreationDate\b": "item.fileCreationDate",
+    r"\bcontentAccessDate\w*": "keys: [.contentAccessDateKey]",
+    r"\bNSURL(?:Creation|ContentModification|ContentAccess)Date\w*": "NSURLCreationDateKey",
+    r"\bst_[mca]time\b": "let t = st.st_mtime",
+    r"\bf?utimes?\b": "utimes(path, &times)",
+    r"\butimensat\b": "utimensat(AT_FDCWD, path, ts, 0)",
     r"\bUserDefaults\b": "UserDefaults.standard",
     r"\bNSUserDefaults\b": "NSUserDefaults.standardUserDefaults",
     r"\bSharedPreferences\w*": "final p = SharedPreferencesAsync();",
+    r"\bCFPreferences\w*": "CFPreferencesCopyAppValue(key, app)",
+    r"@AppStorage\b": "@AppStorage(\"k\") var v = 0",
     r"\bsystemUptime\b": "ProcessInfo.processInfo.systemUptime",
     r"\bmach_absolute_time\b": "let t = mach_absolute_time()",
     r"\bmach_continuous_time\b": "let t = mach_continuous_time()",
     r"\bclock_gettime_nsec_np\b": "clock_gettime_nsec_np(CLOCK_MONOTONIC)",
     r"\bCLOCK_UPTIME_RAW\b": "let c = CLOCK_UPTIME_RAW",
+    r"\bmach_approximate_time\b": "let t = mach_approximate_time()",
     r"\bkern\.boottime\b": 'sysctlbyname("kern.boottime", nil, nil, nil, 0)',
     r"\bvolumeAvailableCapacity\w*": "keys: [.volumeAvailableCapacityForImportantUsageKey]",
     r"\bvolumeTotalCapacity\w*": "keys: [.volumeTotalCapacityKey]",
@@ -296,6 +305,9 @@ TRACE_SAMPLES = {
     r"\bfstatfs\b": "fstatfs(fd, &s)",
     r"\bstatvfs\b": "statvfs(path, &s)",
     r"\bfstatvfs\b": "fstatvfs(fd, &s)",
+    r"\bstatfs64\b": "statfs64(path, &s)",
+    r"\bstatvfs64\b": "statvfs64(path, &s)",
+    r"\bNSURLVolume\w*Capacity\w*": "NSURLVolumeAvailableCapacityKey",
     r"\bNSFileSystem(?:FreeSize|Size)\b": "attrs[.NSFileSystemSize]",
     r"\bsystemFreeSize\b": "attrs.systemFreeSize",
     r"\bactiveInputModes\b": "let m = keyboard.activeInputModes",
@@ -336,10 +348,11 @@ class TraceSampleHygieneTest(unittest.TestCase):
         """Mutasyon: deseni listeden çıkar → örneği o kategoride artık ötmüyor
         (başka desen yakalıyorsa örnek ya da desen gereksizdir, test söyler)."""
         import re
+        every = [p for ps in validator.API_TRACES.values() for p in ps]
         for category, patterns in validator.API_TRACES.items():
             for victim in patterns:
                 with self.subTest(removed=victim):
-                    rest = [p for p in patterns if p != victim]
+                    rest = [p for p in every if p != victim]
                     sample = TRACE_SAMPLES[victim]
                     still_caught = any(re.search(p, sample) for p in rest)
                     self.assertFalse(
