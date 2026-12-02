@@ -40,6 +40,7 @@ import 'package:permission_handler/permission_handler.dart'
 import 'path_layer.dart';
 import 'path_summary.dart';
 import 'stage_copy.dart';
+import 'stage_layer_chrome.dart';
 import 'stage_layers.dart';
 import 'stage_suggestion.dart';
 import 'tool_shelf.dart';
@@ -266,6 +267,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       h: FocusNode(debugLabel: 'handle-${h.name}'),
   };
   final FocusScopeNode _layerScope = FocusScopeNode(debugLabel: 'stage-layer');
+  final FocusNode _closeFocus = FocusNode(debugLabel: 'stage-layer-close');
   StageLayer? _lastTop;
   // What the stored records say after a run of this session (05d ek B/E):
   // the same `missFromRecord` rule as a fresh open, read from the store.
@@ -395,10 +397,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   }
 
   /// Focus the first real item of the open layer (else the layer itself).
+  /// The Close button is a real stop for Tab but never the opening focus.
   void _focusFirst(StageLayer layer) {
     if (!mounted || _layers.top != layer) return;
     final first = _layerScope.traversalDescendants
-        .where((n) => n.canRequestFocus && !n.skipTraversal)
+        .where((n) => n.canRequestFocus && !n.skipTraversal && n != _closeFocus)
         .firstOrNull;
     (first ?? _layerScope).requestFocus();
   }
@@ -584,6 +587,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       n.dispose();
     }
     _layerScope.dispose();
+    _closeFocus.dispose();
     _pc?.removeListener(_onRun);
     _listen.dispose();
     _ownBudget.dispose();
@@ -681,6 +685,14 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       return false;
     }
   }
+
+  /// The layer's accessible name: the title the layer itself shows.
+  String _layerName(BuildContext context, StageLayer l) =>
+      uiText(context, switch (l) {
+        StageLayer.other => StageCopy.handleOther,
+        StageLayer.path => StageCopy.handlePath,
+        StageLayer.setup => StageCopy.deviceTitle,
+      });
 
   Widget _layerContent(BuildContext context, _StageData data, StageLayer l) {
     final h = _handleOf(l);
@@ -1038,123 +1050,130 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     return Stack(
       children: <Widget>[
         Positioned.fill(
-          child: ExcludeSemantics(
+          // OST-097: with a layer open the stage below is out of the screen
+          // reader's tree (as before) and now also out of the focus order.
+          child: ExcludeFocus(
             excluding: open.isNotEmpty,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                if (!(_micOff && _shelfOpen))
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
-                    child: Text(
-                      headline,
-                      key: const Key('stage-headline'),
-                      style: hankenText(size: 13),
-                    ),
-                  ),
-                if (_micOff) _listeningOff(context, data),
-                if (_notice)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-                    // OST-UX-05h1: one live-region node, read once.
-                    child: Semantics(
-                      liveRegion: true,
-                      container: true,
+            child: ExcludeSemantics(
+              excluding: open.isNotEmpty,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  if (!(_micOff && _shelfOpen))
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
                       child: Text(
-                        uiText(context, StageCopy.runNotCompleted),
-                        key: const Key('stage-run-not-completed'),
+                        headline,
+                        key: const Key('stage-headline'),
                         style: hankenText(size: 13),
                       ),
                     ),
-                  ),
-                if (_startUnverified)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-                    // OST-UX-05h1: one live-region node, read once.
+                  if (_micOff) _listeningOff(context, data),
+                  if (_notice)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                      // OST-UX-05h1: one live-region node, read once.
+                      child: Semantics(
+                        liveRegion: true,
+                        container: true,
+                        child: Text(
+                          uiText(context, StageCopy.runNotCompleted),
+                          key: const Key('stage-run-not-completed'),
+                          style: hankenText(size: 13),
+                        ),
+                      ),
+                    ),
+                  if (_startUnverified)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                      // OST-UX-05h1: one live-region node, read once.
+                      child: Semantics(
+                        liveRegion: true,
+                        container: true,
+                        child: Text(
+                          uiText(context, StageCopy.startNotVerified),
+                          key: const Key('stage-start-unverified'),
+                          style: hankenText(size: 13),
+                        ),
+                      ),
+                    ),
+                  // Keyed: a notice above appears and goes; the practice screen
+                  // (and its run) must never be rebuilt because of it.
+                  Expanded(
+                    key: const Key('stage-practice-slot'),
                     child: Semantics(
-                      liveRegion: true,
-                      container: true,
-                      child: Text(
-                        uiText(context, StageCopy.startNotVerified),
-                        key: const Key('stage-start-unverified'),
-                        style: hankenText(size: 13),
+                      sortKey: const OrdinalSortKey(0),
+                      child: PracticeLoopScreen(
+                        key: ValueKey<int>(_epoch),
+                        lesson: data.lesson.lesson,
+                        progress: _progress!,
+                        stageMode: true,
+                        // OST-UX-05g: the older P0-07 ghost panel never shows on the stage, even
+                        // when `ostinatoGhostScreenOpen` is on (the stage has its own Help).
+                        ghostScreen: false,
+                        // OST-UX-05g2: the chosen help level shapes the line and
+                        // beat; ear/rhythm-only lessons never enter the Ghost.
+                        ghostLevel:
+                            widget.ghostOpen &&
+                                _ghostLoaded &&
+                                !_isRhythmOnly(data.lesson.id)
+                            ? _ghost.level
+                            : null,
+                        onController: _gotController,
+                        listenController: _listen,
+                        controllerFactory: widget.controllerFactory,
+                        setupStore: widget.setupStore,
+                        seed: widget.seed,
+                        listeningOff: _micOff,
+                        tuningCardSeen: _tuningSeen,
+                        onStarted: () => _tuningSeen = true,
+                        onPreviewChanged: _onPreview,
+                        onRunRecorded: _afterRun,
+                        onSessionFinished: widget.ghostOpen
+                            ? _onSessionFinished
+                            : null,
+                        beforeStart:
+                            isFreeV1Lesson(
+                              data.lesson.id,
+                              paidFeaturesAvailable:
+                                  widget.paidFeaturesAvailable,
+                            )
+                            ? null
+                            : () => _admitPaid(data.lesson.id),
                       ),
                     ),
                   ),
-                // Keyed: a notice above appears and goes; the practice screen
-                // (and its run) must never be rebuilt because of it.
-                Expanded(
-                  key: const Key('stage-practice-slot'),
-                  child: Semantics(
-                    sortKey: const OrdinalSortKey(0),
-                    child: PracticeLoopScreen(
-                      key: ValueKey<int>(_epoch),
-                      lesson: data.lesson.lesson,
-                      progress: _progress!,
-                      stageMode: true,
-                      // OST-UX-05g: the older P0-07 ghost panel never shows on the stage, even
-                      // when `ostinatoGhostScreenOpen` is on (the stage has its own Help).
-                      ghostScreen: false,
-                      // OST-UX-05g2: the chosen help level shapes the line and
-                      // beat; ear/rhythm-only lessons never enter the Ghost.
-                      ghostLevel:
-                          widget.ghostOpen &&
-                              _ghostLoaded &&
-                              !_isRhythmOnly(data.lesson.id)
-                          ? _ghost.level
-                          : null,
-                      onController: _gotController,
-                      listenController: _listen,
-                      controllerFactory: widget.controllerFactory,
-                      setupStore: widget.setupStore,
-                      seed: widget.seed,
-                      listeningOff: _micOff,
-                      tuningCardSeen: _tuningSeen,
-                      onStarted: () => _tuningSeen = true,
-                      onPreviewChanged: _onPreview,
-                      onRunRecorded: _afterRun,
-                      onSessionFinished: widget.ghostOpen
-                          ? _onSessionFinished
-                          : null,
-                      beforeStart:
-                          isFreeV1Lesson(
-                            data.lesson.id,
-                            paidFeaturesAvailable: widget.paidFeaturesAvailable,
-                          )
-                          ? null
-                          : () => _admitPaid(data.lesson.id),
+                  if (_playing && _pinned && _pc != null) _pinnedMetronome(),
+                  if (!_busy) ...<Widget>[
+                    Semantics(
+                      sortKey: const OrdinalSortKey(1),
+                      child: _handles(context),
                     ),
-                  ),
-                ),
-                if (_playing && _pinned && _pc != null) _pinnedMetronome(),
-                if (!_busy) ...<Widget>[
-                  Semantics(
-                    sortKey: const OrdinalSortKey(1),
-                    child: _handles(context),
-                  ),
-                  Semantics(
-                    sortKey: const OrdinalSortKey(2),
-                    child: ToolShelf(
-                      // OST-UX-05h1: short screens (<=700): shelf 17% (10% with the
-                      // mic band) so the safety line and Play stay whole;
-                      // taller screens are unchanged.
-                      maxContentHeight: height <= 700
-                          ? height * (_micOff ? 0.1 : 0.17)
-                          : height * (_micOff ? 0.2 : 0.34),
-                      open: _shelfOpen,
-                      onToggle: () => setState(() => _shelfOpen = !_shelfOpen),
-                      controller: _pc,
-                      listen: _listen,
-                      pinned: _pinned,
-                      onPinned: (v) => setState(() => _pinned = v),
-                      ghost: widget.ghostOpen ? _ghost : null,
-                      onGhostSelect: _selectGhost,
-                      helpOpen: _helpOpen,
-                      onHelp: () => setState(() => _helpOpen = !_helpOpen),
+                    Semantics(
+                      sortKey: const OrdinalSortKey(2),
+                      child: ToolShelf(
+                        // OST-UX-05h1: short screens (<=700): shelf 17% (10% with the
+                        // mic band) so the safety line and Play stay whole;
+                        // taller screens are unchanged.
+                        maxContentHeight: height <= 700
+                            ? height * (_micOff ? 0.1 : 0.17)
+                            : height * (_micOff ? 0.2 : 0.34),
+                        open: _shelfOpen,
+                        onToggle: () =>
+                            setState(() => _shelfOpen = !_shelfOpen),
+                        controller: _pc,
+                        listen: _listen,
+                        pinned: _pinned,
+                        onPinned: (v) => setState(() => _pinned = v),
+                        ghost: widget.ghostOpen ? _ghost : null,
+                        onGhostSelect: _selectGhost,
+                        helpOpen: _helpOpen,
+                        onHelp: () => setState(() => _helpOpen = !_helpOpen),
+                      ),
                     ),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
@@ -1168,35 +1187,31 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                     right: 0,
                     top: 0,
                     height: box.maxHeight * 0.4,
-                    // OST-UX-05h1: the one accessible way out of a layer:
-                    // Flutter's own localized "Close" (no new copy); the tap
-                    // area itself stays out of the tree.
-                    child: Semantics(
-                      button: true,
-                      label: MaterialLocalizations.of(context).closeButtonLabel,
+                    // The tap area around the layer: it closes it by touch and
+                    // stays out of the semantics tree. The one accessible way
+                    // out is the layer's visible Close (OST-097; before it
+                    // was this area, labelled with Flutter's localized
+                    // "Close", OST-UX-05h1).
+                    child: GestureDetector(
+                      key: const Key('stage-layer-scrim'),
+                      excludeFromSemantics: true,
+                      behavior: HitTestBehavior.opaque,
                       onTap: _closeLayer,
-                      onDismiss: _closeLayer,
-                      child: GestureDetector(
-                        key: const Key('stage-layer-scrim'),
-                        excludeFromSemantics: true,
-                        behavior: HitTestBehavior.opaque,
-                        onTap: _closeLayer,
-                      ),
                     ),
                   ),
                   for (final l in open)
                     GlassLayer(
                       key: ValueKey<StageLayer>(l),
                       budget: _budget,
-                      // OST-UX-05h1: the screen reader's dismiss gesture
-                      // (iOS two-finger Z) reaches the layer from any row.
-                      child: Semantics(
-                        container: true,
-                        onDismiss: _closeLayer,
-                        child: FocusScope(
-                          node: _layerScope,
-                          child: _layerContent(context, data, l),
-                        ),
+                      // OST-097: name + route scope, the screen reader's
+                      // dismiss gesture (iOS two-finger Z) from any row, and
+                      // the one visible Close.
+                      child: StageLayerChrome(
+                        name: _layerName(context, l),
+                        onClose: _closeLayer,
+                        scope: _layerScope,
+                        closeFocus: _closeFocus,
+                        child: _layerContent(context, data, l),
                       ),
                     ),
                 ],

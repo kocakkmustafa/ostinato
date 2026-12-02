@@ -1,6 +1,7 @@
 // OST-P0-08 — own-take lifetime (FK2). TEST_ONLY: in-process Dart evidence; no
 // on-device proof. The recording is temporary only; the retention flag, policy
-// and encrypted store were removed (B7).
+// and encrypted store were removed (B7). OST-024 (Ses): the practice screen
+// observes the app lifecycle for the own take (RecorderBackgroundGuard).
 import 'dart:convert';
 import 'dart:io';
 
@@ -46,6 +47,15 @@ final class _Pref implements OwnRecordingPreference {
   Future<bool> read() async => true;
   @override
   Future<void> write(bool enabled) async {}
+}
+
+/// Positive proof: [f] must be gone within 2 s (the delete is async).
+Future<void> _goesAway(File f, String what) async {
+  final end = DateTime.now().add(const Duration(seconds: 2));
+  while (f.existsSync()) {
+    if (DateTime.now().isAfter(end)) fail('$what: ${f.path} was not deleted');
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
 }
 
 /// Negative proof: [f] must still exist for the whole 300 ms window, long
@@ -235,7 +245,9 @@ void main() {
       await tester.pump();
     }
 
-    testWidgets('setting decides; legacy footer; no observer', (tester) async {
+    testWidgets('setting decides; legacy footer; observer registered', (
+      tester,
+    ) async {
       await withScreen(
         tester,
         body: (rec, take) async {
@@ -245,14 +257,43 @@ void main() {
             find.text(OwnRecordingCopy.practiceFooterOn.$1),
             findsOneWidget,
           );
-          // (ii) no lifecycle observer: leaving the app keeps the take.
-          await lifecycle(tester, AppLifecycleState.paused);
-          await lifecycle(tester, AppLifecycleState.hidden);
-          await tester.runAsync(() => _staysThere(take, 'no observer'));
+          // (ii) observer registered: leaving the foreground deletes the
+          // take; inactive and resumed do not.
+          await lifecycle(tester, AppLifecycleState.inactive);
+          await tester.runAsync(() => _staysThere(take, 'inactive'));
+          await lifecycle(tester, AppLifecycleState.resumed);
+          await tester.runAsync(() => _staysThere(take, 'resumed'));
           expect(rec.take, isNotNull);
+          await lifecycle(tester, AppLifecycleState.paused);
+          await tester.runAsync(() => _goesAway(take, 'paused'));
+          expect(rec.take, isNull);
           await lifecycle(tester, AppLifecycleState.resumed);
         },
       );
+    });
+
+    testWidgets('hidden deletes the take too; closing the screen releases the '
+        'observer', (tester) async {
+      late OwnRecorder recRef;
+      late File takeRef;
+      await withScreen(
+        tester,
+        body: (rec, take) async {
+          recRef = rec;
+          takeRef = take;
+          await lifecycle(tester, AppLifecycleState.hidden);
+          await tester.runAsync(() => _goesAway(take, 'hidden'));
+          expect(rec.take, isNull);
+        },
+      );
+      // withScreen unmounted the screen. A later paused event must neither
+      // throw nor touch a recorder the screen no longer owns.
+      recRef.enabled = true;
+      recRef.add(_chunk(4800));
+      takeRef = (await tester.runAsync<File?>(recRef.seal))!;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      await tester.runAsync(() => _staysThere(takeRef, 'screen closed'));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     });
   });
 }
