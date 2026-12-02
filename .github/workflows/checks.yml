@@ -44,10 +44,10 @@ jobs:
         # pubspec.yaml motion_core/motion_camera'yı bir git
         # deposundan çekiyor (kocakkmustafa/motion-core). actions/checkout@v4'ün
         # verdiği GITHUB_TOKEN yalnız BU depoya scope'lu, motion-core'u
-        # klonlayamaz (aile emsali: Lissom L-351, Gravita G-266, jablab
-        # JAB-P0-004 — hepsi aynı "could not read Username" hatasını
-        # ölçtü). Secret YOKSA bu adım SESSİZCE atlanır — pub get aynı
-        # yerde kırmızı kalır, YENİ bir bozulma yok. Secret kurucu
+        # klonlayamaz (tarihsel not: depo özel iken aile emsali Lissom L-351,
+        # Gravita G-266, jablab JAB-P0-004 — hepsi aynı "could not read
+        # Username" hatasını ölçtü). Secret YOKSA bu adım SESSİZCE atlanır;
+        # depo herkese açık olduğundan pub get jetonsuz da çalışır. Secret kurucu
         # tarafından GitHub arayüzünden eklenince (salt-okunur deploy-key/
         # PAT, `MOTION_CORE_RO_TOKEN`) bu adım devreye girer, ekstra kod
         # değişikliği GEREKMEZ.
