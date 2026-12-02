@@ -246,6 +246,8 @@ class LessonDemoScreenRoute extends StatelessWidget {
                 ),
                 // PLACEHOLDER(data): yalnız statik kayıtlı referans aralığı.
                 // Kamera kapalıdır; kullanıcıya ait ölçüm veya imleyici yoktur.
+                // unblocked by: canlı kamera pratiğinin açılması
+                // (`ostinatoCameraPracticeAvailable`, şimdilik kapalı).
                 // closedPaths: none-known
                 // user-surface: demo-live-gap-note
                 child: Row(
