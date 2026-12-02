@@ -1,0 +1,25 @@
+# OST-062 (R0 spike): Rust araç zinciri SOMUT sürüme sabit; `stable` yazılmaz
+# (Rust Planı §4.1). Sürümü yükseltmek ayrı bir PR'dır (makbuz alanları
+# `rustc -vV` + bu dosyanın SHA-256'sını taşır).
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]
+targets = [
+  # iOS: cihaz + Apple silikon simülatörü. `x86_64-apple-ios` yalnız Intel
+  # simülatör içindir; Flutter 3.47 hook'u arm64 ana makinede istemiyorsa
+  # kaldırılır (R0 ölçümü: bkz. rapor).
+  "aarch64-apple-ios",
+  "aarch64-apple-ios-sim",
+  "x86_64-apple-ios",
+  # Android: Flutter'ın varsayılan ABI kümesi (x86 yok; Flutter kaldırdı).
+  "aarch64-linux-android",
+  "armv7-linux-androideabi",
+  "x86_64-linux-android",
+  # Ana makine: `flutter test` yerel hedefi de native assets ile derler ve
+  # native_toolchain_rust hedefin burada LİSTELENMESİNİ şart koşar
+  # (crate_info_validator.dart). Geliştirici (macOS arm64/Intel) + CI (Linux).
+  "aarch64-apple-darwin",
+  "x86_64-apple-darwin",
+  "x86_64-unknown-linux-gnu",
+]

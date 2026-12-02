@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:1185c496-5b51-5c1c-a1f1-52bce3ab8b04",
+ "serialNumber": "urn:uuid:1fdace1d-7e34-51bf-a97b-9a66f4956092",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "357ad8d9ef647d59e66dece64790ecbb6e35c44764c952305f904ade819b83d4"
+    "value": "2c80d9ab647d8cb2dff22adda21fe97dda224332f17a956712e977d7fcfd43f2"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -310,6 +310,41 @@
     {
      "license": {
       "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/build_cli_annotations@2.1.1",
+   "name": "build_cli_annotations",
+   "version": "2.1.1",
+   "purl": "pkg:pub/build_cli_annotations@2.1.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e563c2e01de8974566a1998410d3f6f03521788160a02503b0b1f1a46c7b3d95"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
      }
     }
    ]
@@ -1183,6 +1218,76 @@
     {
      "license": {
       "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_rust_bridge@2.13.0",
+   "name": "flutter_rust_bridge",
+   "version": "2.13.0",
+   "purl": "pkg:pub/flutter_rust_bridge@2.13.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ec69331e2335ab4d456c0a9fc700892c2c85b72b9c0cb39df3ecfe8833d5d5c8"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_rust_bridge_hooks@2.13.0",
+   "name": "flutter_rust_bridge_hooks",
+   "version": "2.13.0",
+   "purl": "pkg:pub/flutter_rust_bridge_hooks@2.13.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "19900fbcaa8ddc2a4f1b13994ef34393eda129ebccc59ceb887a8fd2cf5def3e"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
      }
     }
    ]
@@ -2604,6 +2709,41 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:pub/native_toolchain_rust@1.0.4+0",
+   "name": "native_toolchain_rust",
+   "version": "1.0.4+0",
+   "purl": "pkg:pub/native_toolchain_rust@1.0.4+0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "faa57d2258a3b0fd2a634054f54e4496c9fcbd971977e7d2b7e6916d56892857"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:pub/objective_c@9.5.0",
    "name": "objective_c",
    "version": "9.5.0",
@@ -3242,6 +3382,41 @@
     {
      "alg": "SHA-256",
      "content": "caeae01858a0a7d2df67a445ac98e1ad95e55a0e77c73044f4e9b1c8c2289cbd"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/petitparser@7.1.0",
+   "name": "petitparser",
+   "version": "7.1.0",
+   "purl": "pkg:pub/petitparser@7.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2f1564aadb14215e478563b5406cb80729d022158c01dc50c96013c2f7eb4790"
     }
    ],
    "licenses": [
@@ -4280,6 +4455,41 @@
     {
      "license": {
       "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/toml@0.18.0",
+   "name": "toml",
+   "version": "0.18.0",
+   "purl": "pkg:pub/toml@0.18.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "35a35f782228656a2af31e8c73d1353cc4ef3d683fd68af1111b44631879c05e"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
      }
     }
    ]
