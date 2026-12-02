@@ -1,0 +1,475 @@
+// OST-083 (DEN-KT-03 addendum): Ostinato opts into Core's membership cache,
+// keeps the last server-verified answer in a file on the device, forgets it
+// when the account signs out, changes or is deleted, and opens paid content
+// from that remembered answer while the server is asked in the background.
+// These tests start the real production wiring (`initializeMotionAccount`)
+// with Core's runtime on a local HTTP stub; nothing reaches a network.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:motion_account/motion_account.dart';
+import 'package:ostinato/app/account_connection.dart';
+import 'package:ostinato/app/membership_record_store.dart';
+import 'package:ostinato/app/motion_account_bootstrap.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+const _alice = '00000000-0000-4000-8000-0000000000a1';
+const _bob = '00000000-0000-4000-8000-0000000000b2';
+
+String _session(String id) => jsonEncode({
+  'access_token': 'token-$id',
+  'token_type': 'bearer',
+  'user': {
+    'id': id,
+    'aud': 'authenticated',
+    'created_at': '2026-09-24T00:00:00Z',
+    'app_metadata': <String, dynamic>{},
+  },
+});
+
+http.Response _json(Object body, {int status = 200}) => http.Response(
+  jsonEncode(body),
+  status,
+  headers: {'content-type': 'application/json'},
+);
+
+/// The server as Core's client sees it: identity plus the membership endpoint.
+class _Server {
+  int membershipCalls = 0;
+  bool active = true;
+  bool failing = false;
+
+  /// While set, the membership answer waits for it.
+  Completer<void>? gate;
+
+  Future<http.Response> handle(http.Request request) async {
+    final path = request.url.path;
+    if (path.endsWith('/user')) {
+      final bearer = request.headers['Authorization'] ?? '';
+      return _json({
+        'id': bearer.replaceFirst('Bearer token-', ''),
+        'aud': 'authenticated',
+        'created_at': '2026-09-24T00:00:00Z',
+        'app_metadata': <String, dynamic>{},
+      });
+    }
+    if (path.endsWith('/motion-check-membership')) {
+      membershipCalls++;
+      final wait = gate;
+      if (wait != null) await wait.future;
+      if (failing) return _json({'error': 'down'}, status: 500);
+      return _json({
+        'active': active,
+        'anyActive': active,
+        'motionPlusTrialAvailable': false,
+      });
+    }
+    return _json(<String, dynamic>{});
+  }
+}
+
+MotionMembershipRecord _record({
+  String user = _alice,
+  bool active = true,
+  required DateTime at,
+}) => MotionMembershipRecord(
+  userId: user,
+  app: 'ostinato',
+  active: active,
+  anyActive: active,
+  verifiedAt: at,
+);
+
+/// One launch of the app's real account wiring over [dir].
+class _Launch {
+  _Launch._(
+    this.dir,
+    this.server,
+    this.client,
+    this.runtime,
+    this.connection,
+    this.onDeletedAccount,
+  );
+
+  final Directory dir;
+  final _Server server;
+  final SupabaseClient client;
+  final MotionAccountRuntime runtime;
+  final AccountConnection connection;
+
+  /// What the wiring handed Core for "a deleted account was found".
+  final Future<void> Function(String userId) onDeletedAccount;
+
+  File get file => File('${dir.path}/ostinato.membership.v1.json');
+
+  static Future<_Launch> start(
+    Directory dir, {
+    _Server? server,
+    String? signedInAs = _alice,
+  }) async {
+    final stub = server ?? _Server();
+    final client = SupabaseClient(
+      'https://motion.example.invalid',
+      'public-test-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+      httpClient: MockClient(stub.handle),
+    );
+    if (signedInAs != null) {
+      await client.auth.setInitialSession(_session(signedInAs));
+    }
+    late Future<void> Function(String) deleted;
+    final (runtime, connection) = await initializeMotionAccount(
+      supportDirectory: dir,
+      startRuntime:
+          ({
+            required Future<void> Function(String userId) onDeletedAccount,
+            required Future<Iterable<String>> Function() localAccountIds,
+            required MotionMembershipCache membershipCache,
+          }) async {
+            deleted = onDeletedAccount;
+            return MotionAccountRuntime.forTesting(
+              client: client,
+              app: MotionApp.ostinato,
+              onDeletedAccount: onDeletedAccount,
+              localAccountIds: localAccountIds,
+              membershipCache: membershipCache,
+            );
+          },
+    );
+    return _Launch._(dir, stub, client, runtime, connection, deleted);
+  }
+
+  Future<MotionMembershipRecord?> stored() =>
+      OstinatoMembershipRecordStore(directory: dir).read();
+
+  Future<void> close() async {
+    connection.disposeBinding!();
+    await client.dispose();
+  }
+}
+
+Future<void> _until(Future<bool> Function() done) async {
+  final deadline = DateTime.now().add(const Duration(seconds: 3));
+  while (!await done()) {
+    if (DateTime.now().isAfter(deadline)) fail('condition not reached in 3 s');
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory dir;
+  late OstinatoMembershipRecordStore disk;
+
+  setUp(() async {
+    dir = await Directory.systemTemp.createTemp('ostinato-membership-wire-');
+    disk = OstinatoMembershipRecordStore(directory: dir);
+  });
+  tearDown(() async {
+    if (await dir.exists()) await dir.delete(recursive: true);
+  });
+
+  group('the cache behind Core\'s runtime', () {
+    test('a server answer is kept in the file on the device', () async {
+      final launch = await _Launch.start(dir);
+      final status = await launch.runtime.account.membershipStatus();
+      expect(status.active, isTrue);
+      await _until(() async => (await launch.stored()) != null);
+      final record = (await launch.stored())!;
+      expect(record.userId, _alice);
+      expect(record.app, 'ostinato');
+      expect(record.active, isTrue);
+      await launch.close();
+    });
+
+    test(
+      'a second launch shows the remembered answer without asking',
+      () async {
+        final first = await _Launch.start(dir);
+        await first.runtime.account.membershipStatus();
+        await _until(() async => (await first.stored()) != null);
+        await first.close();
+
+        final second = await _Launch.start(dir);
+        final remembered = await second.runtime.account
+            .cachedMembershipStatus();
+        expect(remembered, isNotNull);
+        expect(remembered!.active, isTrue);
+        expect(second.server.membershipCalls, 0);
+        await second.close();
+      },
+    );
+
+    test('signing out forgets the answer, also the file', () async {
+      final launch = await _Launch.start(dir);
+      await disk.write(_record(at: DateTime.now()));
+      await launch.client.auth.signOut(scope: SignOutScope.local);
+      await _until(() async => (await launch.stored()) == null);
+      expect(await launch.file.exists(), isFalse);
+      await launch.close();
+    });
+
+    test(
+      'another account signing in forgets the first one\'s answer',
+      () async {
+        final launch = await _Launch.start(dir);
+        await disk.write(_record(at: DateTime.now()));
+        await launch.client.auth.setInitialSession(_session(_bob));
+        await _until(() async => (await launch.stored()) == null);
+        await launch.close();
+      },
+    );
+
+    test('the same account\'s token refresh keeps the answer', () async {
+      final launch = await _Launch.start(dir);
+      await disk.write(_record(at: DateTime.now()));
+      await launch.client.auth.setInitialSession(_session(_alice));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(await launch.stored(), isNotNull);
+      await launch.close();
+    });
+
+    test('a deleted account found by Core forgets the answer', () async {
+      final launch = await _Launch.start(dir);
+      await disk.write(_record(at: DateTime.now()));
+      await launch.onDeletedAccount(_alice);
+      expect(await launch.file.exists(), isFalse);
+      await launch.close();
+    });
+
+    test('and it is forgotten even when the local erase fails', () async {
+      final launch = await _Launch.start(dir);
+      await disk.write(_record(at: DateTime.now()));
+      // A user ID that is not a UUID makes the local erase refuse.
+      await launch
+          .onDeletedAccount('not-a-uuid')
+          .then<void>((_) {}, onError: (Object _) {});
+      expect(await launch.file.exists(), isFalse);
+      await launch.close();
+    });
+
+    testWidgets('account deletion from the account page forgets it too', (
+      tester,
+    ) async {
+      final launch = (await tester.runAsync(() => _Launch.start(dir)))!;
+      await tester.runAsync(() => disk.write(_record(at: DateTime.now())));
+      await tester.pumpWidget(
+        MaterialApp(home: Builder(builder: launch.connection.pageBuilder)),
+      );
+      await tester.pumpAndSettle();
+      final page = tester.widget<MotionAccountPage>(
+        find.byType(MotionAccountPage),
+      );
+      await tester.runAsync(() => page.clearLocalData!(_alice));
+      expect(await tester.runAsync(() => launch.file.exists()), isFalse);
+      await tester.pumpWidget(const SizedBox());
+      await tester.runAsync(launch.close);
+    });
+  });
+
+  group('a file that cannot be trusted', () {
+    test('is ignored: the server is asked, the file is repaired', () async {
+      await File(
+        '${dir.path}/ostinato.membership.v1.json',
+      ).writeAsString('{ not json');
+      final launch = await _Launch.start(dir);
+      expect(await launch.runtime.account.cachedMembershipStatus(), isNull);
+      final status = await launch.runtime.account.membershipStatus();
+      expect(status.active, isTrue);
+      expect(status.fromCache, isFalse);
+      expect(launch.server.membershipCalls, 1);
+      await _until(() async => (await launch.stored()) != null);
+      await launch.close();
+    });
+
+    test('an error is never remembered', () async {
+      final server = _Server()..failing = true;
+      final launch = await _Launch.start(dir, server: server);
+      await expectLater(
+        launch.runtime.account.membershipStatus(),
+        throwsA(isA<Object>()),
+      );
+      expect(await launch.runtime.account.cachedMembershipStatus(), isNull);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(await launch.file.exists(), isFalse);
+      server.failing = false;
+      expect((await launch.runtime.account.membershipStatus()).active, isTrue);
+      expect(server.membershipCalls, 2, reason: 'the failure did not stick');
+      await launch.close();
+    });
+  });
+
+  group('paid content opens from the remembered answer', () {
+    var otherwiseCalls = 0;
+    Future<bool> otherwise() async {
+      otherwiseCalls++;
+      return false;
+    }
+
+    setUp(() => otherwiseCalls = 0);
+
+    Future<bool> ask(_Launch l) => paidAccessFromRemembered(
+      l.runtime.account,
+      salesAvailable: true,
+      otherwise: otherwise,
+    );
+
+    test('at once, while the server is still being asked', () async {
+      final server = _Server()..gate = Completer<void>();
+      await disk.write(
+        _record(at: DateTime.now().subtract(const Duration(days: 3))),
+      );
+      final launch = await _Launch.start(dir, server: server);
+      expect(await ask(launch).timeout(const Duration(seconds: 1)), isTrue);
+      expect(otherwiseCalls, 0);
+      await _until(() async => server.membershipCalls == 1);
+      server.gate!.complete();
+      // The background answer renews the remembered time.
+      await _until(() async {
+        final r = await launch.stored();
+        return r != null &&
+            DateTime.now().difference(r.verifiedAt) <
+                const Duration(minutes: 1);
+      });
+      await launch.close();
+    });
+
+    test('a "no" from the server locks the NEXT start, not this one', () async {
+      final server = _Server()..active = false;
+      await disk.write(
+        _record(at: DateTime.now().subtract(const Duration(days: 3))),
+      );
+      final launch = await _Launch.start(dir, server: server);
+      expect(await ask(launch), isTrue, reason: 'this start opens at once');
+      await _until(() async => (await launch.stored())?.active == false);
+      expect(await ask(launch), isFalse, reason: 'the next start is locked');
+      expect(otherwiseCalls, 1);
+      await launch.close();
+    });
+
+    test('offline: the remembered answer holds', () async {
+      final server = _Server()..failing = true;
+      await disk.write(
+        _record(at: DateTime.now().subtract(const Duration(days: 6))),
+      );
+      final launch = await _Launch.start(dir, server: server);
+      expect(await ask(launch), isTrue);
+      await _until(() async => server.membershipCalls >= 1);
+      expect(
+        await ask(launch),
+        isTrue,
+        reason: 'a failed check forgets nothing',
+      );
+      expect(otherwiseCalls, 0);
+      await launch.close();
+    });
+
+    test('a record older than seven days no longer opens anything', () async {
+      final server = _Server()..failing = true;
+      await disk.write(
+        _record(at: DateTime.now().subtract(const Duration(days: 8))),
+      );
+      final launch = await _Launch.start(dir, server: server);
+      expect(await ask(launch), isFalse);
+      expect(otherwiseCalls, 1);
+      await launch.close();
+    });
+
+    test(
+      'a remembered "no", nothing remembered or signed out: normal path',
+      () async {
+        final noRecord = await _Launch.start(dir);
+        expect(await ask(noRecord), isFalse);
+        await noRecord.close();
+
+        await disk.write(_record(active: false, at: DateTime.now()));
+        final no = await _Launch.start(dir);
+        expect(await ask(no), isFalse);
+        await no.close();
+
+        await disk.write(_record(at: DateTime.now()));
+        final out = await _Launch.start(dir, signedInAs: null);
+        expect(await ask(out), isFalse);
+        expect(otherwiseCalls, 3);
+        await out.close();
+      },
+    );
+
+    test('someone else\'s remembered answer opens nothing', () async {
+      await disk.write(_record(user: _bob, at: DateTime.now()));
+      final launch = await _Launch.start(dir);
+      expect(await ask(launch), isFalse);
+      expect(otherwiseCalls, 1);
+      await launch.close();
+    });
+
+    test(
+      'sales closed: the existing rule decides, remembered or not',
+      () async {
+        await disk.write(_record(at: DateTime.now()));
+        final launch = await _Launch.start(dir);
+        final result = await paidAccessFromRemembered(
+          launch.runtime.account,
+          salesAvailable: false,
+          otherwise: otherwise,
+        );
+        expect(result, isFalse);
+        expect(otherwiseCalls, 1);
+        await launch.close();
+      },
+    );
+
+    test('the app\'s own paid-access read uses it', () async {
+      final server = _Server()..gate = Completer<void>();
+      await disk.write(
+        _record(at: DateTime.now().subtract(const Duration(days: 2))),
+      );
+      final launch = await _Launch.start(dir, server: server);
+      final answer = await launch.connection.hasPaidAccess!().timeout(
+        const Duration(seconds: 1),
+      );
+      expect(answer, isTrue);
+      server.gate!.complete();
+      await launch.close();
+    });
+
+    testWidgets('the lesson gate uses it; the camera gate is not bypassed', (
+      tester,
+    ) async {
+      final server = _Server()..gate = Completer<void>();
+      await tester.runAsync(
+        () => disk.write(
+          _record(at: DateTime.now().subtract(const Duration(days: 2))),
+        ),
+      );
+      final launch = (await tester.runAsync(
+        () => _Launch.start(dir, server: server),
+      ))!;
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(body: SizedBox(key: Key('host'))),
+        ),
+      );
+      final context = tester.element(find.byKey(const Key('host')));
+      final lesson = await tester.runAsync(
+        () => launch.connection.requirePaidAccess!(context).timeout(
+          const Duration(seconds: 1),
+        ),
+      );
+      expect(lesson, isTrue);
+      // Camera practice is closed in this release whatever is remembered.
+      final camera = await tester.runAsync(
+        () => launch.connection.requireCameraAccess!(context),
+      );
+      expect(camera, isFalse);
+      server.gate!.complete();
+      await tester.pumpWidget(const SizedBox());
+      await tester.runAsync(launch.close);
+    });
+  });
+}

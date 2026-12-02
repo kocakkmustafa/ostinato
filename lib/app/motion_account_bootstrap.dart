@@ -3,6 +3,7 @@ import 'design/ostinato_theme.dart' show ostinatoAppBuilder;
 import 'app_theme_preferences.dart';
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
@@ -30,11 +31,23 @@ const _publishableKey = String.fromEnvironment(
 );
 const _redirect = 'com.yulalab.ostinato://auth/callback';
 
+/// Starts Core's runtime. Only tests replace it; production uses
+/// [MotionAccountRuntime.initialize] with the build configuration.
+typedef MotionRuntimeStarter =
+    Future<MotionAccountRuntime> Function({
+      required Future<void> Function(String userId) onDeletedAccount,
+      required Future<Iterable<String>> Function() localAccountIds,
+      required MotionMembershipCache membershipCache,
+    });
+
 /// The only production account wiring. The common identity comes from Core;
 /// Ostinato removes only its own local history after account deletion.
-Future<(MotionAccountRuntime, AccountConnection)>
-initializeMotionAccount() async {
-  final supportRoot = await getApplicationSupportDirectory();
+Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
+  @visibleForTesting Directory? supportDirectory,
+  @visibleForTesting MotionRuntimeStarter? startRuntime,
+}) async {
+  final supportRoot =
+      supportDirectory ?? await getApplicationSupportDirectory();
   // Permanent receipts can arrive during Core initialization. The same root
   // authority already remembers old pending resource closures before that await.
   final coordinator = AccountDeletionCoordinator.forRoot(supportRoot);
@@ -44,13 +57,27 @@ initializeMotionAccount() async {
   Future<void> clearLocalAccountData(String userId) =>
       deleteAccountData(supportRoot, userId);
 
-  final runtime = await MotionAccountRuntime.initialize(
-    url: _url,
-    publishableKey: _publishableKey,
-    app: MotionApp.ostinato,
-    emailRedirectTo: _redirect,
+  // Skeleton: the cache is not yet backed by the device file.
+  final membershipCache = MotionMembershipCache();
+  final start =
+      startRuntime ??
+      ({
+        required Future<void> Function(String userId) onDeletedAccount,
+        required Future<Iterable<String>> Function() localAccountIds,
+        required MotionMembershipCache membershipCache,
+      }) => MotionAccountRuntime.initialize(
+        url: _url,
+        publishableKey: _publishableKey,
+        app: MotionApp.ostinato,
+        emailRedirectTo: _redirect,
+        onDeletedAccount: onDeletedAccount,
+        localAccountIds: localAccountIds,
+        membershipCache: membershipCache,
+      );
+  final runtime = await start(
     onDeletedAccount: coordinator.eraseConfirmed,
     localAccountIds: () async => localAccountIds(supportRoot),
+    membershipCache: membershipCache,
   );
   return (
     runtime,
@@ -205,6 +232,13 @@ AccountConnection bindMotionAccountRuntime(
     ),
   );
 }
+
+/// Skeleton: filled in by the next commit.
+Future<bool> paidAccessFromRemembered(
+  MotionAccountClient account, {
+  required bool salesAvailable,
+  required Future<bool> Function() otherwise,
+}) => otherwise();
 
 /// Missing or invalid build configuration must never open a guest shell as a
 /// substitute for the required shared account.
