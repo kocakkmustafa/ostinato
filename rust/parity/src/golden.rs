@@ -7,7 +7,7 @@
 
 use std::collections::HashMap;
 use std::fmt::Write as _;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
@@ -154,6 +154,13 @@ impl Golden {
             .files
             .get(id)
             .ok_or_else(|| GoldenError::Missing(id.to_owned()))?;
+        // Yol yalnız altın klasörün ALTINDA olabilir (mutlak yol / `..` reddedilir).
+        if !Path::new(&entry.path)
+            .components()
+            .all(|c| matches!(c, Component::Normal(_)))
+        {
+            return Err(GoldenError::Io(format!("güvensiz yol: {}", entry.path)));
+        }
         let bytes = std::fs::read(self.dir.join(&entry.path))
             .map_err(|e| GoldenError::Io(format!("{}: {e}", entry.path)))?;
         let actual = sha256_hex(&bytes);

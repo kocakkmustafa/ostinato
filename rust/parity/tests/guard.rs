@@ -7,7 +7,9 @@
     clippy::panic
 )]
 
-use ostinato_parity::tolerance::{load_rows, loosened_rows, plan_gate, Metric, PLAN_GATES};
+use ostinato_parity::tolerance::{
+    load_rows, loosened_rows, plan_gate, Metric, PLAN_GATES, PLAN_METRICS,
+};
 
 const FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tolerances.v1.json");
 
@@ -81,6 +83,60 @@ fn raising_the_embedded_plan_gate_field_is_caught_too() {
     }
     let rows = load_rows(&v.to_string()).unwrap();
     assert_eq!(loosened_rows(&rows), vec!["yin.f0_cents".to_owned()]);
+}
+
+#[test]
+fn changing_a_plan_metric_is_caught_even_with_same_threshold() {
+    // Gözden geçirme bulgusu: eşik aynı kalıp ölçüt değişirse (cents → abs) birim ve
+    // dolayısıyla kapı gevşer; bekçi bunu da yakalamalı.
+    for (id, to) in [
+        ("yin.f0_cents", "abs"),
+        ("tuner.bfit_rel", "abs"),
+        ("note.verdict", "abs"),
+        ("drill.pure", "abs"),
+    ] {
+        let mut v: serde_json::Value = serde_json::from_str(&committed()).unwrap();
+        for row in v["rows"].as_array_mut().unwrap() {
+            if row["id"] == id {
+                row["metric"] = serde_json::json!(to);
+            }
+        }
+        let rows = load_rows(&v.to_string()).unwrap();
+        assert_eq!(loosened_rows(&rows), vec![id.to_owned()], "{id}");
+    }
+}
+
+#[test]
+fn every_plan_row_has_a_pinned_metric_matching_the_file() {
+    let rows = load_rows(&committed()).unwrap();
+    for (id, _) in PLAN_GATES {
+        let pinned = PLAN_METRICS.iter().filter(|(k, _)| k == id).count();
+        assert_eq!(pinned, 1, "{id}: gömülü ölçüt tam bir kez olmalı");
+    }
+    for (id, m) in PLAN_METRICS {
+        assert_eq!(
+            rows.iter().find(|r| r.id == *id).unwrap().metric,
+            *m,
+            "{id}"
+        );
+    }
+}
+
+#[test]
+fn libm_rows_have_a_ceiling_and_a_fixed_metric() {
+    let rows = load_rows(&with_threshold("libm.sin", 5.0)).unwrap();
+    assert_eq!(loosened_rows(&rows), vec!["libm.sin".to_owned()]);
+    let mut v: serde_json::Value = serde_json::from_str(&committed()).unwrap();
+    for row in v["rows"].as_array_mut().unwrap() {
+        if row["id"] == "libm.cos" {
+            row["metric"] = serde_json::json!("abs");
+        }
+    }
+    let rows = load_rows(&v.to_string()).unwrap();
+    assert_eq!(loosened_rows(&rows), vec!["libm.cos".to_owned()]);
+    // Sıkılaştırma serbest.
+    let rows = load_rows(&with_threshold("libm.sin", 1.0)).unwrap();
+    assert!(loosened_rows(&rows).is_empty());
 }
 
 #[test]

@@ -1,11 +1,17 @@
 // OST-063 R1 · altın vektör dışa aktarımı — sayım ve belirlenimcilik kapıları.
 //
+// Her üretim ≈10–15 sn (saf Dart SHA-256 + YIN ölçümü); yavaş CI makinesinde
+// varsayılan 30 sn sınırı yetmeyebilir: dosya düzeyinde 5 dk.
+//
 // KIRMIZI önce: `tool/rust_parity_export.dart` yokken bu dosya derlenmez.
 // Bu testler (Rust Planı §5.3 R1 geçiş kapısı, Kılavuz K2/K3):
 //   • 44 gerçek (34 AC-R + 10 AF-R) + 8 sentetik + index.json'daki 8 ad EKSİKSİZ
 //     dışa aktarılır; bir fixture çıkarılır ya da eklenirse test kırmızı olur;
 //   • aynı makinede iki koşu BAYT BAYT aynıdır (Dart ↔ Dart 0 fark);
 //   • commit'li altın küme aynı platformda yeniden üretimle SHA-256 eşittir.
+@Timeout(Duration(minutes: 5))
+library;
+
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -109,6 +115,8 @@ void main() {
     });
   });
 
+  // Her üretim ≈10–15 sn (saf Dart SHA-256 + YIN ölçümü); yavaş CI makinesinde
+  // varsayılan 30 sn sınırı yetmeyebilir.
   group('belirlenimcilik (Dart ↔ Dart 0 fark)', () {
     test('iki ardışık üretim bayt bayt aynı', () {
       // `fresh: true` önbelleği atlar: iki BAĞIMSIZ üretim (aynı nesne değil).

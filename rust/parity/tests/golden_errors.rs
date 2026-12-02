@@ -102,6 +102,20 @@ fn listed_but_absent_file_is_io_error() {
 }
 
 #[test]
+fn paths_outside_the_golden_dir_are_rejected() {
+    for bad in ["../a.f64", "/etc/hosts", "x/../../a.f64"] {
+        let dir = scratch("traversal");
+        let text = manifest(SCHEMA, "00", 1).replace("a.f64", bad);
+        std::fs::write(dir.join("manifest.json"), text).unwrap();
+        let g = Golden::open(&dir).unwrap();
+        match g.read("a") {
+            Err(GoldenError::Io(m)) => assert!(m.contains("güvensiz yol"), "{bad}: {m}"),
+            other => panic!("{bad}: beklenen güvensiz yol hatası, gelen {other:?}"),
+        }
+    }
+}
+
+#[test]
 fn wrong_sha_is_rejected() {
     let dir = scratch("sha");
     std::fs::write(dir.join("a.f64"), 1.0_f64.to_le_bytes()).unwrap();

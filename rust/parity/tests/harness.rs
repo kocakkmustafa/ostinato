@@ -90,6 +90,37 @@ fn rust_matches_dart_golden_for_libm_and_dft() {
 }
 
 #[test]
+fn every_case_is_bound_to_its_plan_row_and_counts_are_pinned() {
+    // Gözden geçirme bulgusu: manifestte bir vakayı gevşek bir tolerans satırına
+    // bağlamak ya da vaka kırpmak sessiz geçmemeli.
+    let g = Golden::open(&golden_dir()).unwrap();
+    let (mut dft, mut rms, mut libm, mut dft_err) = (0, 0, 0, 0);
+    for c in g.cases() {
+        match c.kind.as_str() {
+            "dft" => {
+                dft += 1;
+                assert_eq!(c.tolerance, "fft.rel_l2", "{}", c.id);
+            }
+            "dft-error" => {
+                dft_err += 1;
+                assert_eq!(c.tolerance, "fft.rel_l2", "{}", c.id);
+            }
+            "rms_db" => {
+                rms += 1;
+                assert_eq!(c.tolerance, "yin.rms_db", "{}", c.id);
+            }
+            "libm" => {
+                libm += 1;
+                let f = c.func.as_deref().unwrap_or("");
+                assert_eq!(c.tolerance, format!("libm.{f}"), "{}", c.id);
+            }
+            other => panic!("bilinmeyen vaka türü {other}: {}", c.id),
+        }
+    }
+    assert_eq!((dft, dft_err, rms, libm), (11, 1, 11, 7));
+}
+
+#[test]
 fn sabotage_above_threshold_turns_the_harness_red() {
     let g = Golden::open(&golden_dir()).unwrap();
     // DFT'de 1e-6 bağıl sapma (kapı 1e-9): dft vakaları KIRMIZI olmalı.

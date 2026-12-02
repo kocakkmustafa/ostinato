@@ -246,6 +246,33 @@ pub const PLAN_GATES: &[(&str, f64)] = &[
     ("drill.pure", 0.0),
 ];
 
+/// Plan satırlarının ÖLÇÜTLERİ (KODDA gömülü). Eşik sayısı aynı kalsa bile ölçütü
+/// değiştirmek (örn. `cents` → `abs`, `rel_l2` → `abs`) birimi ve dolayısıyla kapıyı
+/// gevşetir; bu yüzden ölçüt de sabitlenir.
+pub const PLAN_METRICS: &[(&str, Metric)] = &[
+    ("fft.rel_l2", Metric::RelL2),
+    ("yin.f0_cents", Metric::Cents),
+    ("yin.periodicity", Metric::Abs),
+    ("yin.rms_db", Metric::Abs),
+    ("onset.frame_index", Metric::Exact),
+    ("onset.time_samples", Metric::Abs),
+    ("tuner.f0_cents", Metric::Cents),
+    ("tuner.spread_cents", Metric::Abs),
+    ("tuner.bfit_rel", Metric::RelL2),
+    ("tuner.exact_fields", Metric::Exact),
+    ("note.verdict", Metric::Exact),
+    ("note.attack_index", Metric::Exact),
+    ("latency.samples", Metric::Abs),
+    ("latency.median_iqr_ms", Metric::Abs),
+    ("chord.label", Metric::Exact),
+    ("lesson.parse_set", Metric::Exact),
+    ("drill.pure", Metric::Exact),
+];
+
+/// `libm.*` satırları (plan satırı yok) için ULP TAVANI: ilk önerilen değer; aşılması
+/// gevşetmedir. Sıkılaştırma serbest.
+pub const LIBM_CEILING_ULP: f64 = 4.0;
+
 /// `id` için gömülü plan kapısı (yoksa `None`: örn. `libm.*` ölçümden türetilir).
 #[must_use]
 pub fn plan_gate(id: &str) -> Option<f64> {
@@ -330,13 +357,21 @@ pub fn loosened_rows(rows: &[Row]) -> Vec<String> {
         match rows.iter().find(|r| r.id == *id) {
             None => flag(id),
             Some(r) => {
-                if r.threshold > *gate || r.plan_gate != Some(*gate) {
+                let pinned = PLAN_METRICS
+                    .iter()
+                    .find(|(k, _)| *k == *id)
+                    .map(|(_, m)| *m);
+                if r.threshold > *gate || r.plan_gate != Some(*gate) || pinned != Some(r.metric) {
                     flag(id);
                 }
             }
         }
     }
     for r in rows {
+        if r.id.starts_with("libm.") && (r.metric != Metric::Ulp || r.threshold > LIBM_CEILING_ULP)
+        {
+            flag(&r.id);
+        }
         if let Some(g) = r.plan_gate {
             if r.threshold > g {
                 flag(&r.id);
