@@ -92,6 +92,7 @@ class StageHomeScreen extends StatefulWidget {
     this.earScreenBuilder,
     this.tunerOpener,
     this.weeklyGoalLoader,
+    this.weeklyGoalRecorder,
     this.micStatus,
     this.appSettingsOpener,
     this.listeningOffStore,
@@ -127,6 +128,11 @@ class StageHomeScreen extends StatefulWidget {
   /// Reads the weekly goal for the history (null = the account's own
   /// `WeeklyGoalStore`). A failure only hides that one line.
   final Future<WeeklyGoalStatus?> Function()? weeklyGoalLoader;
+
+  /// Records a finished run toward the weekly goal and streak (null = the
+  /// account's own `WeeklyGoalStore`). Tests inject one.
+  final PracticeSessionRecorder Function(String? accountUserId)?
+  weeklyGoalRecorder;
 
   /// Opens the tuner full screen (null = `openTuner`).
   final Future<void> Function(BuildContext context)? tunerOpener;
@@ -326,10 +332,43 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     return false;
   }
 
-  /// A run finished on the stage: the Ghost counts it (never changes the
-  /// level) and keeps it in its own store. Ear / rhythm-only runs are left
-  /// out by the policy.
+  /// A run finished on the stage (H-8/2): it counts toward the weekly goal
+  /// and the streak exactly as a library run does
+  /// (`guitar_practice_cards.dart`; the rules live in `WeeklyGoalStore`), and
+  /// then the Ghost counts it.
   Future<void> _onSessionFinished(PracticeSessionFinished e) async {
+    _recordWeekly(
+      e,
+      e.course == 'ear' ? PracticeCourse.ear : PracticeCourse.guitar,
+    );
+    await _ghostAfterRun(e);
+  }
+
+  /// One recorder call per finished run. A failed write (thrown at once or
+  /// later) never reaches the stage, the Ghost or the result screen.
+  void _recordWeekly(PracticeSessionFinished e, PracticeCourse course) {
+    try {
+      final recorder =
+          widget.weeklyGoalRecorder?.call(_accountId) ??
+          WeeklyGoalStore(accountUserId: _accountId);
+      recorder
+          .recordPracticeSession(
+            MeasuredPracticeSession(
+              course: course,
+              activeDuration: e.activeDuration,
+              heardEvents: e.heardEvents,
+              lessonId: e.lessonId,
+            ),
+          )
+          .then<void>((_) {}, onError: (_) {});
+    } on Object {
+      // A failed weekly write only loses that one count.
+    }
+  }
+
+  /// The Ghost counts a finished run (never changes the level) and keeps it
+  /// in its own store. Ear / rhythm-only runs are left out by the policy.
+  Future<void> _ghostAfterRun(PracticeSessionFinished e) async {
     final store = _ghostStore;
     if (!widget.ghostOpen || store == null) return;
     final epoch = _ghostEpoch;
@@ -889,16 +928,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
 
   Widget _earScreen() => V1PracticeListScreen(
     course: 'ear',
-    onSessionFinished: (e) => WeeklyGoalStore(accountUserId: _accountId)
-        .recordPracticeSession(
-          MeasuredPracticeSession(
-            course: PracticeCourse.ear,
-            activeDuration: e.activeDuration,
-            heardEvents: e.heardEvents,
-            lessonId: e.lessonId,
-          ),
-        )
-        .then<void>((_) {}, onError: (_) {}),
+    onSessionFinished: (e) => _recordWeekly(e, PracticeCourse.ear),
   );
 
   /// Back: a layer closes first; during a run the run ends and is NOT
@@ -1129,9 +1159,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                         onStarted: () => _tuningSeen = true,
                         onPreviewChanged: _onPreview,
                         onRunRecorded: _afterRun,
-                        onSessionFinished: widget.ghostOpen
-                            ? _onSessionFinished
-                            : null,
+                        onSessionFinished: _onSessionFinished,
                         beforeStart:
                             isFreeV1Lesson(
                               data.lesson.id,
