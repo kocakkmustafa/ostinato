@@ -180,6 +180,28 @@ def stale(sbom, root):
     return out
 
 
+# ── Yerel yol sızıntısı (OST-181) ────────────────────────────────────────────
+# Üretilmiş lisans dosyaları herkese açık depoda durur; üretici makinenin ev dizini yolunu (ve onunla kullanıcı
+# adını) taşıyamaz. Genel desen: kullanıcı adı ya da makine adı HİÇBİR yerde yazılmaz.
+LOCAL_PATH_FILES = ("rust/third_party_licenses.json", "sbom/ostinato.cdx.json")
+LOCAL_PATH_RE = re.compile(r"/Users/|/home/|[A-Za-z]:\\{1,2}Users\\{1,2}")
+LOCAL_PATH_HINT = "(cd rust && cargo about generate --locked about.json.hbs -o third_party_licenses.json)"
+
+
+def local_path_leaks(root):
+    """LOCAL_PATH_FILES içinde ev dizini yolu varsa her dosya için TEK satır (sayı); değeri ASLA yazmaz."""
+    out = []
+    for rel in LOCAL_PATH_FILES:
+        path = Path(root) / rel
+        if not path.is_file():
+            continue
+        n = len(LOCAL_PATH_RE.findall(path.read_text(encoding="utf-8", errors="replace")))
+        if n:
+            out.append(f"{rel}: {n} yerel yol (ev dizini; /Users/, /home/ ya da C:\\Users\\) — üretilmiş dosya yol "
+                       f"taşıyamaz; üreticiyle yeniden üret: {LOCAL_PATH_HINT}")
+    return out
+
+
 # ── Envanter (pubspec.lock × pub önbelleği; ağsız) ───────────────────────────
 def _lock_packages(lock_path):
     """pubspec.lock → [(ad, sürüm, kaynak)] (YAML ayrıştırıcısı gerekmez: biçim sabit)."""
@@ -270,7 +292,7 @@ def main(argv):
         print(f"⛔ SBOM'da bileşen yok — boş SBOM yeşil SAYILMAZ; {HINT}")
         return 2
     bad = violations(components, policy)
-    old = stale(sbom, root)
+    old = stale(sbom, root) + local_path_leaks(root)
     for line in bad + old:
         print(f"⛔ {line}")
     if bad or old:
