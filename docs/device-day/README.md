@@ -22,7 +22,7 @@ Amaç: yeni ekranları (bayrakları) açmanın ön şartı olan gerçek cihaz ka
 1. Kurulum (20 dk): [`PROFIL-DERLEME.md`](PROFIL-DERLEME.md); yakalama sertifikası telefona kurulur ([`SEC-OST-01-YAKALAMA.md`](SEC-OST-01-YAKALAMA.md)).
 2. Cihaz turu (cihaz başına ≈15 dk): [`TUR-LISTESI.md`](TUR-LISTESI.md); sonuçlar [`CIHAZ-TABLOSU.md`](CIHAZ-TABLOSU.md)'na; kare süresi ve izin reddi [`FLAG-21-OLCUM.md`](FLAG-21-OLCUM.md) yöntemiyle.
 3. Ağ yakalama (20 dk, cihaz 1): SEC-OST-01.
-4. Corpus kaydı (40 dk): [`CORPUS-PROTOKOL.md`](CORPUS-PROTOKOL.md).
+4. Corpus kaydı (v2, ≈132 dk, iki parçaya bölünebilir; GTR + NYL): [`CORPUS-PROTOKOL.md`](CORPUS-PROTOKOL.md) §8–§15.
 5. Ekran okuyucu (20 dk): [`FLAG-22-EKRAN-OKUYUCU.md`](FLAG-22-EKRAN-OKUYUCU.md).
 6. Kapanış (10 dk): tablo + açık bulgular; ertesi gün Ostinato raporları yazar.
 
