@@ -40,10 +40,13 @@ enum HearingHint {
   general,
 }
 
-/// What the hint offers beyond its text. Only the permission hint has an
-/// action button: a run that is still going cannot open the setup wizard
-/// (it needs the microphone), so a button there would be dead.
-enum HearingHintAction { none, openSettings }
+/// What the hint offers beyond its text. The permission hint has the
+/// Settings button (the run already failed). The two hints that say "stop and
+/// check the setup" (silent microphone, noisy room) have a button that STOPS
+/// the run and opens the setup wizard at its room step (OST-150); the wizard
+/// needs the microphone, so the run is closed first. No other hint has a
+/// button: it would have nothing to do.
+enum HearingHintAction { none, openSettings, openSetup }
 
 /// The room as the hint logic needs it (the caller maps the floor level).
 enum HearingRoom { unknown, quiet, noisy }

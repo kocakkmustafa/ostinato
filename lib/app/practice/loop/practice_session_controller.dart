@@ -862,6 +862,9 @@ final class PracticeSessionController extends ChangeNotifier {
     await start(captureAction: captureAction);
   }
 
+  /// OST-150 (stub for the red run).
+  Future<void> stopForSetup() async {}
+
   /// User stop. A loop run ("practice") ends with its summary; a stopped
   /// single run is kept as a summary too but never counts for the gate.
   Future<void> stop() async {

@@ -51,6 +51,14 @@ abstract final class HearingHintCopy {
   /// it is not part of [all] and has no entry in `hearing-hints.json`.
   static const UiCopy openSettings = ('Open Settings', 'Ayarları aç');
 
+  /// OST-150: the label of the live card's button for the silent-microphone
+  /// and noisy-room hints. It names what happens (the run stops, the setup
+  /// opens); the wizard is called "Setup" / "Kurulum" in the app. In [all].
+  static const UiCopy stopAndCheckSetup = (
+    'Stop and check the setup',
+    'Durdur ve kurulumu kontrol et',
+  );
+
   /// The text for [hint].
   static UiCopy forHint(HearingHint hint) => switch (hint) {
     HearingHint.permission => permission,
@@ -64,8 +72,10 @@ abstract final class HearingHintCopy {
     HearingHint.general => general,
   };
 
-  /// The nine hint texts, as listed in `content/ui/hearing-hints.json`.
+  /// The nine hint texts and the setup button label, as listed in
+  /// `content/ui/hearing-hints.json`.
   static const List<UiCopy> all = [
+    stopAndCheckSetup,
     permission,
     headsetMic,
     micSilent,
