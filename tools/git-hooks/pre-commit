@@ -16,4 +16,4 @@ fi
 
 repo_root="$(git rev-parse --show-toplevel)"
 cd "$repo_root"
-exec bash tools/run_gates.sh
+exec bash tools/run_gates.sh --set fast

@@ -66,8 +66,16 @@ RUNTIME_REFS = {
         "blockedBy": "Eski duruş Kurulum Kontrolü ses yakalamaz; setup.roomFloorDb "
                      "üreticisi bu rotaya bağlanmadı. Ayrı gitar nota gözlemi kendi "
                      "RAM tabanını kullanır ve eski setup atfını beslemez.",
-        "excludedProducerPaths": ["lib/app/audio/guitar_note_observation_controller.dart"],
-        "separateProducerReason": "Target-free guitar observation has no legacy setup/ruleset input.",
+        "excludedProducerPaths": [
+            "lib/app/audio/guitar_note_observation_controller.dart",
+            "lib/app/practice/loop/practice_session_controller.dart",
+            "lib/app/practice/loop/practice_judge.dart",
+            "lib/app/tuner/tuner_analysis.dart",
+            "lib/app/tuner/tuner_controller.dart",
+        ],
+        "separateProducerReason": "Target-free guitar observation has no legacy setup/ruleset input. "
+                                  "hearing/tuner floor → GuitarNoteVerifier/PreciseTuner; "
+                                  "AudioConfidenceGate'e bağlı değil (Ses kolu, 2026-12-02).",
         # Kabukta bu desen GÖRÜNÜRSE üretici doğmuş demektir → kayıt bayat.
         "producerPattern": r"roomFloorDb",
         "consumer": "packages/ostinato_audio/lib/src/gate/audio_confidence_gate.dart",
