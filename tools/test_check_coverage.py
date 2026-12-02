@@ -83,10 +83,10 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(cc.check("ostinato_posture", at, t)[0], 0)
         self.assertEqual(cc.check("ostinato_posture", lost, t)[0], 1)
 
-    # ── OST-147 (b): ortak dosyalarda LH kaybı 0 ─────────────────────────────
+    # ── OST-147 (b): ortak dosyalarda kapsanmayan satır (LF−LH) artmaz ────────
     BASE = (
-        "SF:lib/a.dart\nLF:10\nLH:9\nend_of_record\n"
-        "SF:lib/b.dart\nLF:10\nLH:7\nend_of_record\n"
+        "SF:lib/a.dart\nLF:10\nLH:9\nend_of_record\n"   # kapsanmayan 1
+        "SF:lib/b.dart\nLF:10\nLH:7\nend_of_record\n"   # kapsanmayan 3
         "SF:lib/gone.dart\nLF:50\nLH:50\nend_of_record\n"
     )
 
@@ -100,20 +100,40 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(code, 0, msg)
         self.assertEqual(bad, [])
 
-    def test_common_loss_one_line_in_a_surviving_file_is_red_and_names_the_file(self):
+    def test_losing_coverage_of_one_line_in_a_common_file_is_red_and_names_the_file(self):
+        # Sabotaj: b.dart'ta bir satırın kapsaması kayboldu (LF aynı, LH −1) → KIRMIZI.
         new = (
             "SF:lib/a.dart\nLF:10\nLH:9\nend_of_record\n"
             "SF:lib/b.dart\nLF:10\nLH:6\nend_of_record\n"
         )
         code, msg, bad = cc.common_loss(self.BASE, new, "lib/")
         self.assertEqual(code, 1)
-        self.assertEqual(bad, [("lib/b.dart", 7, 6)])
+        self.assertEqual(bad, [("lib/b.dart", 3, 4)])
         self.assertIn("lib/b.dart", msg)
+
+    def test_deleting_a_covered_line_in_a_common_file_is_green(self):
+        # Aynı dosyada KAPSANMIŞ satır silindi (LF −1, LH −1): kapsanmayan sayı aynı → YEŞİL
+        # (#143 practice_loop_screen LH 611→603, LF 661→653; LH denetimi yanlış kırmızı verirdi).
+        new = (
+            "SF:lib/a.dart\nLF:9\nLH:8\nend_of_record\n"
+            "SF:lib/b.dart\nLF:10\nLH:7\nend_of_record\n"
+        )
+        code, msg, bad = cc.common_loss(self.BASE, new, "lib/")
+        self.assertEqual(code, 0, msg)
+        self.assertEqual(bad, [])
+
+    def test_deleting_an_uncovered_line_is_green_and_adding_an_uncovered_line_is_red(self):
+        fewer = ("SF:lib/a.dart\nLF:9\nLH:9\nend_of_record\n"   # kapsanmayan 1→0
+                 "SF:lib/b.dart\nLF:10\nLH:7\nend_of_record\n")
+        more = ("SF:lib/a.dart\nLF:11\nLH:9\nend_of_record\n"    # kapsanmayan 1→2
+                "SF:lib/b.dart\nLF:10\nLH:7\nend_of_record\n")
+        self.assertEqual(cc.common_loss(self.BASE, fewer, "lib/")[0], 0)
+        self.assertEqual(cc.common_loss(self.BASE, more, "lib/")[0], 1)
 
     def test_common_loss_is_per_file_a_gain_elsewhere_does_not_mask_it(self):
         new = (
-            "SF:lib/a.dart\nLF:10\nLH:10\nend_of_record\n"  # +1
-            "SF:lib/b.dart\nLF:10\nLH:6\nend_of_record\n"   # −1
+            "SF:lib/a.dart\nLF:10\nLH:10\nend_of_record\n"  # kapsanmayan 1→0
+            "SF:lib/b.dart\nLF:10\nLH:6\nend_of_record\n"   # kapsanmayan 3→4
         )
         self.assertEqual(cc.common_loss(self.BASE, new, "lib/")[0], 1)
 
@@ -137,13 +157,14 @@ class CheckCoverageTest(unittest.TestCase):
         disjoint = "SF:lib/zzz.dart\nLF:10\nLH:9\nend_of_record\n"
         self.assertEqual(cc.common_loss(new, disjoint, "lib/")[0], 2)
 
-    def test_cli_base_flag_fails_on_common_loss_even_if_ratio_is_above_floor(self):
+    def test_cli_base_flag_fails_on_lost_coverage_even_if_ratio_is_above_floor(self):
         with tempfile.TemporaryDirectory() as d:
             base = Path(d) / "base.info"
             new = Path(d) / "new.info"
             base.write_text("SF:lib/a.dart\nLF:100\nLH:60\nend_of_record\n"
                             "SF:lib/b.dart\nLF:100\nLH:60\nend_of_record\n", encoding="utf-8")
-            # a.dart 1 satır kaybetti, ama b.dart +30 → oran taban üstünde; kapı yine KIRMIZI.
+            # a.dart bir satırın kapsamasını kaybetti (LF aynı, LH −1), ama b.dart +30 → oran taban
+            # üstünde; kapı yine KIRMIZI.
             new.write_text("SF:lib/a.dart\nLF:100\nLH:59\nend_of_record\n"
                            "SF:lib/b.dart\nLF:100\nLH:90\nend_of_record\n", encoding="utf-8")
             floor = Path(d) / "floor.json"

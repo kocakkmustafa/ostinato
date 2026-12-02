@@ -6,7 +6,9 @@
     python3 tools/check_coverage.py ostinato_audio packages/ostinato_audio/coverage/lcov.info
     python3 tools/check_coverage.py --selftest
     # Kod silen PR (OST-147 b): taban ağacın lcov'u ile ORTAK dosya kıyası; silinen dosya hariç,
-    # ortak her dosyada LH kaybı 0 olmalı (oran düşüşü yalnız silinen dosyalardan gelir).
+    # ortak her dosyada kapsanmayan satır (LF−LH) artmamalı (oran düşüşü yalnız silinen dosyalardan
+    # ve kapsanmış kodun silinmesinden gelir; LH tek başına yanlış kırmızı verir: kapsanmış satır
+    # silinince LF ve LH birlikte düşer, kapsanmayan sayı aynı kalır).
     python3 tools/check_coverage.py app coverage/lcov.info --base <ana-dal-lcov.info>
 
 Oran = lcov'da görünen `SF:` dosyalarının (önek: hedefin `prefix`i, varsayılan `lib/`)
@@ -69,12 +71,14 @@ def check(name, lcov_text, targets):
 
 
 def common_loss(base_text, new_text, prefix):
-    """(çıkış_kodu, mesaj, ihlaller) — OST-147 (b): ORTAK dosyalarda LH kaybı 0.
+    """(çıkış_kodu, mesaj, ihlaller) — OST-147 (b): ORTAK dosyalarda kapsanmayan satır artmaz.
 
     `base_text` taban ağacın (kodu silmeden önceki ana dal) lcov'u, `new_text` PR'ınki.
     Ortak = iki lcov'da da `SF:` olan, `prefix` önekli dosya; silinen (yalnız tabanda) ve yeni
-    (yalnız PR'da) dosya sayılmaz. DOSYA BAŞINA karşılaştırılır: birinde artış başkasındaki
-    kaybı örtmez. Kayıp = ortak dosyada new LH < base LH. İhlal: [(dosya, base_lh, new_lh)].
+    (yalnız PR'da) dosya sayılmaz. DOSYA BAŞINA karşılaştırılır: birinde azalma başkasındaki
+    artışı örtmez. Ölçüt kapsanmayan satır U = LF − LH (LH değil): ortak dosyada kapsanmış kod
+    silinirse LF ve LH birlikte düşer, U aynı kalır → kayıp DEĞİL (yeşil); bir satırın kapsaması
+    kaybolursa (LF aynı, LH −1) U +1 → KIRMIZI. İhlal: [(dosya, base_U, new_U)].
     Fail-closed: taban boş ya da ortak dosya yok → 2 (kıyaslanamayan yeşil SAYILMAZ).
     """
     base = {k: v for k, v in parse_lcov(base_text).items() if k.startswith(prefix)}
@@ -83,14 +87,19 @@ def common_loss(base_text, new_text, prefix):
     if not base or not common:
         return 2, (f"⛔ ortak dosya kıyası: taban lcov'unda {prefix!r} önekli dosya "
                    f"{len(base)}, ortak {len(common)} — kıyaslanamadı"), []
-    bad = [(f, base[f][1], new[f][1]) for f in common if new[f][1] < base[f][1]]
+
+    def uncovered(v):
+        return v[0] - v[1]
+
+    bad = [(f, uncovered(base[f]), uncovered(new[f])) for f in common
+           if uncovered(new[f]) > uncovered(base[f])]
     deleted = len(set(base) - set(new))
     if bad:
-        lines = "; ".join(f"{f} LH {b}→{n}" for f, b, n in bad[:10])
+        lines = "; ".join(f"{f} kapsanmayan {b}→{n}" for f, b, n in bad[:10])
         more = f" (+{len(bad) - 10} dosya daha)" if len(bad) > 10 else ""
-        return 1, (f"⛔ ortak dosyalarda LH kaybı: {len(bad)}/{len(common)} dosya — "
+        return 1, (f"⛔ ortak dosyalarda kapsanmayan satır arttı: {len(bad)}/{len(common)} dosya — "
                    f"{lines}{more}"), bad
-    return 0, (f"✅ ortak dosyalarda LH kaybı 0 ({len(common)} ortak dosya, "
+    return 0, (f"✅ ortak dosyalarda kapsanmayan satır artmadı ({len(common)} ortak dosya, "
                f"{deleted} silinen dosya hariç)"), []
 
 
