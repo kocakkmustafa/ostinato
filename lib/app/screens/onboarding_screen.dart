@@ -263,12 +263,7 @@ class _WelcomeStep extends StatelessWidget {
         borderRadius: 18,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Text(
-          uiText(
-            context,
-            ostinatoMotionPlusOffered
-                ? V1HomeCopy.welcomeNote
-                : V1PaywallCopy.welcomeNoteOstinatoOnly,
-          ),
+          uiText(context, V1PaywallCopy.welcomeNoteOstinatoOnly),
           style: hankenText(
             size: 13.5,
             height: 1.55,
@@ -315,13 +310,6 @@ class _ScopeStep extends StatelessWidget {
         value: '↻',
         label: uiText(context, V1HomeCopy.scopeStreak),
       ),
-      // The pre-v1 written lessons are not linked in the v1 store build.
-      if (ostinatoLegacyWrittenCoursesVisible)
-        _FactRow(
-          key: const Key('onboarding-fact-written'),
-          value: '¶',
-          label: uiText(context, V1HomeCopy.scopeWritten),
-        ),
     ],
   );
 }

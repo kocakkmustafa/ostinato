@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
-import 'package:ostinato/app/guitar_journey.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/main.dart';
@@ -14,7 +13,6 @@ void main() {
 
   setUpAll(() async {
     // Keep cached asset futures outside each widget test's fake-async zone.
-    await GuitarJourneyCourse.load();
     await ContentRepository.load();
     await CueTextResolver.load();
   });

@@ -779,8 +779,8 @@ class PracticeResultScreen extends StatelessWidget {
                             for (final e in byBar[bar]!)
                               Text(
                                 styleOf(e).symbol,
-                                style: TextStyle(
-                                  fontSize: 15,
+                                style: hankenText(
+                                  size: 15,
                                   color: styleOf(e).color,
                                 ),
                               ),

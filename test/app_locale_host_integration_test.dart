@@ -16,11 +16,8 @@ import 'package:ostinato/app/audio/practice_audio_root.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
-import 'package:ostinato/app/guitar_journey.dart';
-import 'package:ostinato/app/guitar_journey_progress.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/screens/guitar_journey_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/main.dart';
@@ -291,38 +288,42 @@ final class _FormFixtureState extends State<_FormFixture> {
   );
 }
 
-final class _HeldGuitarBundle extends CachingAssetBundle {
-  final pending = Completer<ByteData>();
+// B9: the app's boot no longer reads a guitar course bundle. The boot is held
+// or failed through the onboarding store read it still awaits (last boot step).
+final class _HeldBootStore implements OnboardingStore {
+  final pending = Completer<bool>();
   int calls = 0;
   @override
-  Future<ByteData> load(String key) {
+  Future<bool> isComplete() {
     calls++;
     return pending.future;
   }
+
+  @override
+  Future<void> markComplete() async {}
 }
 
-final class _MissingGuitarBundle extends CachingAssetBundle {
+final class _FailingBootStore implements OnboardingStore {
   int calls = 0;
   @override
-  Future<ByteData> load(String key) async {
+  Future<bool> isComplete() async {
     calls++;
     throw StateError('fixture missing asset; do not expose this diagnostic');
   }
+
+  @override
+  Future<void> markComplete() async {}
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late ContentRepository repo;
   late CueTextResolver cues;
-  late GuitarJourneyCourse course;
 
   setUpAll(() async {
     // Production readers run outside the widget fake clock, with real bounds.
     repo = await ContentRepository.load().timeout(const Duration(seconds: 10));
     cues = await CueTextResolver.load().timeout(const Duration(seconds: 10));
-    course = await GuitarJourneyCourse.load().timeout(
-      const Duration(seconds: 10),
-    );
   });
 
   Future<void> mountSettings(
@@ -493,36 +494,28 @@ void main() {
   );
 
   testWidgets(
-    'locale switch preserves the real progress namespace and disk bytes',
+    'locale switch preserves the account namespace and disk bytes',
     (tester) async {
       final root = Directory.systemTemp.createTempSync(
         'ostinato-locale-progress-',
       );
       addTearDown(() => root.deleteSync(recursive: true));
       final preferences = _Preferences();
-      final store = GuitarJourneyProgressStore(
-        directoryProvider: () async => root,
-        accountUserId: _accountA,
-      );
-      final initial = await tester.runAsync(() async {
-        await store.record(
-          lessonId: course.lessons.first.id,
-          contentVersion: course.contentVersion,
-          action: GuitarProgressAction.practiced,
-        );
-        await store.record(
-          lessonId: course.lessons.first.id,
-          contentVersion: course.contentVersion,
-          action: GuitarProgressAction.selfReportedCompleted,
-        );
-        return store.load().timeout(const Duration(seconds: 5));
-      });
-      expect(initial, isNotNull);
+      // B9: the guitar progress store and screen are gone. A stand-in record
+      // file in the account namespace (same name the store wrote) keeps the
+      // "a locale switch never touches account data" proof, with the form
+      // fixture as the long-lived route.
       final file = File(
         '${root.path}/accounts/$_accountA/guitar_journey_progress.v1.json',
       );
+      file.parent.createSync(recursive: true);
+      file.writeAsStringSync(
+        '{"schemaVersion":1,"records":[{"lessonId":"guitar.locale.fixture",'
+        '"contentVersion":"locale.v1","practiceCount":1,'
+        '"selfReportedCompletedAt":"2026-01-01T00:00:00.000Z",'
+        '"evidence":"self_report_only"}]}',
+      );
       final bytesBefore = file.readAsBytesSync();
-      final selectedOwners = <String?>[];
       await tester.pumpWidget(
         AppLocaleHost(
           preferences: preferences,
@@ -535,27 +528,17 @@ void main() {
               home: AccountScope(
                 connection: null,
                 currentUserId: _accountA,
-                child: GuitarJourneyScreen(
-                  initialCourse: course,
-                  initialProgress: initial!,
-                  progressStoreFactory: (id) {
-                    selectedOwners.add(id);
-                    return store;
-                  },
-                ),
+                child: const _FormFixture(),
               ),
             ),
           ),
         ),
       );
-      final screen = find.byType(GuitarJourneyScreen);
+      final screen = find.byType(_FormFixture);
       await _waitFor(
         tester,
-        () => find
-            .byKey(const Key('guitar-journey-progress'))
-            .evaluate()
-            .isNotEmpty,
-        'The real progress page must render its existing account record',
+        () => screen.evaluate().isNotEmpty,
+        'The account route must render while its record exists',
       );
       final state = tester.state(screen);
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
@@ -566,17 +549,11 @@ void main() {
           tester.state<NavigatorState>(find.byType(Navigator)),
           same(navigator),
         );
-        expect(selectedOwners, [_accountA]);
         expect(
           AccountScope.maybeOf(tester.element(screen))?.currentUserId,
           _accountA,
         );
         expect(file.readAsBytesSync(), bytesBefore);
-        final records = await tester.runAsync(
-          () => store.load().timeout(const Duration(seconds: 5)),
-        );
-        expect(records?.values.single.practiceCount, 1);
-        expect(records?.values.single.selfReportedCompletedAt, isNotNull);
       }
       await tester.pumpWidget(const SizedBox());
       expect(tester.takeException(), isNull);
@@ -822,17 +799,22 @@ void main() {
     'main loading MaterialApp inherits locale without restarting boot',
     (tester) async {
       final preferences = _Preferences();
-      final bundle = _HeldGuitarBundle();
+      final bundle = _HeldBootStore();
       await tester.pumpWidget(
         AppLocaleHost(
           preferences: preferences,
-          child: OstinatoApp(guitarCourseBundle: bundle),
+          child: OstinatoApp(store: bundle),
         ),
       );
       await _waitFor(
         tester,
         () => find.byType(CircularProgressIndicator).evaluate().isNotEmpty,
         'The real startup loading surface must remain pending',
+      );
+      await _waitFor(
+        tester,
+        () => bundle.calls == 1,
+        'The boot must reach the held onboarding read exactly once',
       );
       final appState = tester.state(find.byType(OstinatoApp));
       final spinner = find.byType(CircularProgressIndicator);
@@ -858,11 +840,11 @@ void main() {
     'main content error changes locale but preserves its support code',
     (tester) async {
       final preferences = _Preferences();
-      final bundle = _MissingGuitarBundle();
+      final bundle = _FailingBootStore();
       await tester.pumpWidget(
         AppLocaleHost(
           preferences: preferences,
-          child: OstinatoApp(guitarCourseBundle: bundle),
+          child: OstinatoApp(store: bundle),
         ),
       );
       final support = find.byKey(const Key('ostinato-content-support-code'));
@@ -879,10 +861,10 @@ void main() {
           context,
           'Support code: {v0}',
           'Destek kodu: {v0}',
-          values: {'v0': 'CONTENT_MISSINGASSET'},
+          values: {'v0': 'CONTENT_LOAD'},
         );
         expect(tester.widget<Text>(support).data, expected);
-        expect(expected, contains('CONTENT_MISSINGASSET'));
+        expect(expected, contains('CONTENT_LOAD'));
         expect(bundle.calls, calls);
         expect(find.byType(LibraryScreen), findsNothing);
         expect(find.textContaining('fixture missing asset'), findsNothing);

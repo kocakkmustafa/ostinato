@@ -21,7 +21,6 @@ import '../practice/own_recording/recording_retention_policy.dart';
 import '../device_accuracy_copy.dart';
 import '../ostinato_release_policy.dart';
 import '../ui_copy.dart';
-import '../ux_prototype/ux_prototype_entry.dart';
 import 'settings_copy.dart';
 import 'v1_home_copy.dart';
 
@@ -63,7 +62,6 @@ class SettingsScreen extends StatelessWidget {
     super.key,
     this.ownRecordingPreference,
     this.practiceDisplay,
-    this.uxPrototypeOpen = ostinatoUxPrototypeOpen,
     this.retentionOpen = ostinatoRecordingRetentionOpen,
     this.audience = RetentionAudience.unknown,
   });
@@ -77,10 +75,6 @@ class SettingsScreen extends StatelessWidget {
   /// own-recording card is hidden for child and unknown audiences, matching
   /// [RecordingRetentionPolicy.mayRecordOwnTake].
   final RetentionAudience audience;
-
-  /// OST-UX-04 flag (closed by default); tests pass it explicitly. While
-  /// false no entry to the prototype is built.
-  final bool uxPrototypeOpen;
 
   /// FK2 setting store; defaults to the device file.
   final OwnRecordingPreference? ownRecordingPreference;
@@ -119,10 +113,6 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 22),
-              if (uxPrototypeOpen) ...<Widget>[
-                const UxPrototypeEntryButton(),
-                const SizedBox(height: 14),
-              ],
               const AppAppearancePicker(),
               const SizedBox(height: 14),
               if (localeController != null) ...<Widget>[
