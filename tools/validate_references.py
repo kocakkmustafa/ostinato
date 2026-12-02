@@ -77,13 +77,14 @@ RUNTIME_REFS = {
         # Alıcı adı `…setup…`/`…Setup…` içerir (`_setup`, `lastSetup`, `setup?`/`setup!`, `setup..`);
         # `??=` ve `copyWith(roomFloorDb: …)` de yazımdır; kurucu çağrısı `PostureSetup(…, roomFloorDb:`
         # iç içe parantezden geçer (`[^;]` ile ifade sonunda durur). Bilinen sınır: setup nesnesi
-        # `setup` içermeyen bir adla tutuluysa (`m.roomFloorDb = x`) desen göremez.
+        # `setup` içermeyen bir adla tutuluysa (`m.roomFloorDb = x`) desen göremez. Niceleyiciler
+        # SINIRLI (`\w{0,40}`, `[^;]{0,600}`): `;`sız dev üretilmiş veri dosyasında ReDoS/asılma olmaz.
         "producerPattern": (
-            r"[sS]etup\w*[!?]?\s*\.{1,2}\s*roomFloorDb\s*(?:\?\?)?=(?!=)"
-            r"|[sS]etup\w*[!?]?\s*\[\s*['\"]roomFloorDb['\"]\s*\]\s*(?:\?\?)?=(?!=)"
+            r"[sS]etup\w{0,40}[!?]?\s*\.{1,2}\s*roomFloorDb\s*(?:\?\?)?=(?!=)"
+            r"|[sS]etup\w{0,40}[!?]?\s*\[\s*['\"]roomFloorDb['\"]\s*\]\s*(?:\?\?)?=(?!=)"
             r"|['\"]setup\.roomFloorDb['\"]\s*:"
-            r"|[sS]etup\w*[!?]?\s*\.\s*copyWith\s*\([^;]*?\broomFloorDb\s*:"
-            r"|\w*Setup\w*\s*\([^;]*?\broomFloorDb\s*:"
+            r"|[sS]etup\w{0,40}[!?]?\s*\.\s*copyWith\s*\([^;]{0,600}?\broomFloorDb\s*:"
+            r"|(?<![A-Za-z0-9_])\w{0,40}Setup\w{0,40}\s*\([^;]{0,600}?\broomFloorDb\s*:"
         ),
         "consumer": "packages/ostinato_audio/lib/src/gate/audio_confidence_gate.dart",
     },

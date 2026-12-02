@@ -71,6 +71,15 @@ class ReferenceScopeTests(unittest.TestCase):
         ):
             self.assertFalse(produces(src), src)
 
+    def test_pattern_is_linear_bounded_on_adversarial_shell_text(self):
+        # `;`sız dev üretilmiş veri (ör. çok sayıda `FooSetup(...)`) CI kapısını ASMAMALI (ReDoS):
+        # sınırsız niceleyicilerle 128 KB ≈ 35 sn sürüyordu; sınırlı desen < 1 sn.
+        import time
+        for src in ("FooSetup(a: 1),\n" * 8000, "Setup" * 4000 + "("):
+            t0 = time.monotonic()
+            re.search(SPEC['producerPattern'], src)
+            self.assertLess(time.monotonic() - t0, 2.0)
+
     def test_a_real_producer_in_shell_text_matches_the_pattern(self):
         # Kabuk metni düzeyinde sabotaj: lib/ ağacına gerçek bir yazım eklenmiş gibi (süpürmenin
         # kendisi göreli `lib/` okur; burada yalnız desenin kabuk birleşimi üzerindeki eşleşmesi sınanır).
