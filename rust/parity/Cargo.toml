@@ -1,0 +1,31 @@
+# OST-063 (R1): eşitlik altyapısı — tolerans kütüphanesi + altın vektör harness'i.
+# YALNIZ test hedefi: uygulama ikilisine (`ostinato_native` cdylib/staticlib) BAĞLANMAZ,
+# hiçbir yayın hedefine girmez (Rust Planı §3 crate bölünmesine ilk adım).
+[package]
+name = "ostinato_parity"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Ostinato Dart-Rust davranis esitligi: tolerans kutuphanesi ve altin vektor harness'i (yalniz test)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+proptest = "1"
+# `tests/harness.rs` R0'ın `rust/src/api/mod.rs` dosyasını `#[path]` ile dahil eder
+# (`ostinato_native` rlib üretmez: staticlib + cdylib). Sürüm kök crate ile BİREBİR.
+flutter_rust_bridge = "=2.13.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(frb_expand)"] }
+
+[lints.clippy]
+# Kütüphane kodunda panik üretebilecek kalıplar yasak (kök crate ile aynı);
+# test dosyaları kendi başında bilinçli `allow` koyar.
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+panic = "deny"

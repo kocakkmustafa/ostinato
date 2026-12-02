@@ -1,0 +1,1231 @@
+{
+ "schema": "ostinato-parity-golden-1",
+ "generator": {
+  "tool": "tool/rust_parity_export.dart",
+  "dart": "3.13.4",
+  "os": "macos",
+  "arch": "macos_arm64",
+  "oracleSourceSha256": "81c005a340e7263b2ca5b5664267ce8f6a35949dbee4ebbb32b8970510425220"
+ },
+ "files": [
+  {
+   "id": "libm.sin.in",
+   "path": "libm/sin.in.f64",
+   "samples": 4096,
+   "sha256": "1961427efa2217f718591e04b7b26b6cadf815afe6476b52fc0645ccdad93c32"
+  },
+  {
+   "id": "libm.sin.out",
+   "path": "libm/sin.out.f64",
+   "samples": 4096,
+   "sha256": "0bb81e7c4c63e6c5e1d012f381a75753b780ae75209bc2b7db872a99eea176f1"
+  },
+  {
+   "id": "libm.cos.in",
+   "path": "libm/cos.in.f64",
+   "samples": 4096,
+   "sha256": "1961427efa2217f718591e04b7b26b6cadf815afe6476b52fc0645ccdad93c32"
+  },
+  {
+   "id": "libm.cos.out",
+   "path": "libm/cos.out.f64",
+   "samples": 4096,
+   "sha256": "0f49c1c1447e831da2aa80ea50e7fcbd1cd2ad0e627b45616793ac0275f4b92c"
+  },
+  {
+   "id": "libm.exp.in",
+   "path": "libm/exp.in.f64",
+   "samples": 4096,
+   "sha256": "ec71cc0f7618d0a3f7c781801b42f2582467835adb82dd53b8473d8e6964011c"
+  },
+  {
+   "id": "libm.exp.out",
+   "path": "libm/exp.out.f64",
+   "samples": 4096,
+   "sha256": "35e951183ad6f661aef317d2342fdf11a4f79743549f898d99274baf19183090"
+  },
+  {
+   "id": "libm.ln.in",
+   "path": "libm/ln.in.f64",
+   "samples": 4096,
+   "sha256": "e11e8756efe3b029385f14c8b12995373995dcb6fe58673109e6b5887436dfe8"
+  },
+  {
+   "id": "libm.ln.out",
+   "path": "libm/ln.out.f64",
+   "samples": 4096,
+   "sha256": "ede8dcd4e2ebc4edc774eab2ea84bdb1c3afa2f070a8711429360cbe9a419192"
+  },
+  {
+   "id": "libm.pow2.in",
+   "path": "libm/pow2.in.f64",
+   "samples": 4096,
+   "sha256": "e2ff0c7059ce0cb2a2462eec864acbb621f4dd20f3a49c6a871b8fea37a9f8bd"
+  },
+  {
+   "id": "libm.pow2.out",
+   "path": "libm/pow2.out.f64",
+   "samples": 4096,
+   "sha256": "b2a267acf546c0fcad4fafca7150bd0168aa5c1f4f821a48b1a9dd1450166616"
+  },
+  {
+   "id": "libm.pow10.in",
+   "path": "libm/pow10.in.f64",
+   "samples": 4096,
+   "sha256": "5b9f584159204f0b702491fd6e86d332933d6d6770e4437640f5720003336979"
+  },
+  {
+   "id": "libm.pow10.out",
+   "path": "libm/pow10.out.f64",
+   "samples": 4096,
+   "sha256": "7925651381e0dbc48a9d71bf155b51f509670bbfdad8be33fb5749290e39332c"
+  },
+  {
+   "id": "libm.sqrt.in",
+   "path": "libm/sqrt.in.f64",
+   "samples": 4096,
+   "sha256": "9b48ddd96eee977a172b59cb90df5cbb7242ad391e89778cce096b844c68b780"
+  },
+  {
+   "id": "libm.sqrt.out",
+   "path": "libm/sqrt.out.f64",
+   "samples": 4096,
+   "sha256": "13efcce9cd13b113e0fae21e2567c127bbe3e96341d2be3b83acf9524f8d33c7"
+  },
+  {
+   "id": "fft.noise1024.in",
+   "path": "fft/noise1024.in.f64",
+   "samples": 1024,
+   "sha256": "e52eff71729d532fd31937a95cdd19185b315356e94982a1cdba38d2a0176c21"
+  },
+  {
+   "id": "fft.noise1024.dft.out",
+   "path": "fft/noise1024.dft.out.f64",
+   "samples": 513,
+   "sha256": "6b05e752092064d2806d2bd4eba872b6c9e370c50d606ae9db7f240e5fb2bf5b"
+  },
+  {
+   "id": "rms.noise1024.out",
+   "path": "rms/noise1024.out.f64",
+   "samples": 1,
+   "sha256": "48218ca61fd50900de6ce8cfee55751398b695b23499c9fb0e4832f355bb2a92"
+  },
+  {
+   "id": "fft.noise1024.bh.out",
+   "path": "fft/noise1024.bh.out.f64",
+   "samples": 513,
+   "sha256": "37fa19dc1882d76bfdab0bb025feeb4559e407510a233fa8a5f4636d762087d9"
+  },
+  {
+   "id": "fft.noise4096.in",
+   "path": "fft/noise4096.in.f64",
+   "samples": 4096,
+   "sha256": "fad48f47a127e1f707b089eacfc9cf3e8487fd611c260e6ee4c901fb17a866d7"
+  },
+  {
+   "id": "fft.noise4096.dft.out",
+   "path": "fft/noise4096.dft.out.f64",
+   "samples": 2049,
+   "sha256": "8f3b51e44f1681f08a873857771b5da9f3c37c5e6a958eec55574c684e5071a6"
+  },
+  {
+   "id": "rms.noise4096.out",
+   "path": "rms/noise4096.out.f64",
+   "samples": 1,
+   "sha256": "c3d5530027ad18fd80af8c33d1f9fad891d0395e2c6c5ccfe6f14910684398df"
+  },
+  {
+   "id": "fft.noise4096.bh.out",
+   "path": "fft/noise4096.bh.out.f64",
+   "samples": 2049,
+   "sha256": "997e9db7883f022fc00acad06dc01d4ec267ea06d0d2ebec95b1f53313536010"
+  },
+  {
+   "id": "fft.noise1000.in",
+   "path": "fft/noise1000.in.f64",
+   "samples": 1000,
+   "sha256": "257acbceae67ae4f7e6c6d5503f96f739fe950ca4fe0d2d29663c8bd970df36f"
+  },
+  {
+   "id": "fft.noise1000.dft.out",
+   "path": "fft/noise1000.dft.out.f64",
+   "samples": 501,
+   "sha256": "efb1ba8290fbf928bde15a507c7935266310b947e703b6e450f8bdbdd22e8089"
+  },
+  {
+   "id": "rms.noise1000.out",
+   "path": "rms/noise1000.out.f64",
+   "samples": 1,
+   "sha256": "f3face09593289ef8311370ffa1fb7254bda0b7d3020b55948521115a886406e"
+  },
+  {
+   "id": "fft.tone2205.in",
+   "path": "fft/tone2205.in.f64",
+   "samples": 2205,
+   "sha256": "bfdc8ac8af28b55732d82a96e6d0eed8d7a8d56ecaf5ad13ac9e6b6809471fe0"
+  },
+  {
+   "id": "fft.tone2205.dft.out",
+   "path": "fft/tone2205.dft.out.f64",
+   "samples": 1103,
+   "sha256": "e460df2499e486a49d73abc8ba4700925a923fc9db029720cf837b40e26fbde4"
+  },
+  {
+   "id": "rms.tone2205.out",
+   "path": "rms/tone2205.out.f64",
+   "samples": 1,
+   "sha256": "5107f4616c14285275f656ac66ac9cedada34cf50dce0335717529fcec7fe419"
+  },
+  {
+   "id": "fft.chord1323.in",
+   "path": "fft/chord1323.in.f64",
+   "samples": 1323,
+   "sha256": "6acd21388f4a3059d969ccf1ab0feee5df48f9ba09d8810eaf3420e4151793b8"
+  },
+  {
+   "id": "fft.chord1323.dft.out",
+   "path": "fft/chord1323.dft.out.f64",
+   "samples": 662,
+   "sha256": "a39fb6965a4669579878e809bcadb08057d7ee0cf88d7f82fd40b39bb99545e7"
+  },
+  {
+   "id": "rms.chord1323.out",
+   "path": "rms/chord1323.out.f64",
+   "samples": 1,
+   "sha256": "3857ee2e6ffc82f32f15c8046dba8ee65702cc21fcf790ae5b10e032eeb1baee"
+  },
+  {
+   "id": "fft.dc512.in",
+   "path": "fft/dc512.in.f64",
+   "samples": 512,
+   "sha256": "fd0e29ac3500b548f5a03de32a3e16ae218c62bdc8d5fada312e4919c3c7229e"
+  },
+  {
+   "id": "fft.dc512.dft.out",
+   "path": "fft/dc512.dft.out.f64",
+   "samples": 257,
+   "sha256": "fc5a777724e60bce58011904f9807abfe3276732c650f61bb82de67f108e4425"
+  },
+  {
+   "id": "rms.dc512.out",
+   "path": "rms/dc512.out.f64",
+   "samples": 1,
+   "sha256": "eb3aeab57958fe31cb00794dd5fc9ec51e135f436d9138122e631dbee4c8088f"
+  },
+  {
+   "id": "fft.dc512.bh.out",
+   "path": "fft/dc512.bh.out.f64",
+   "samples": 257,
+   "sha256": "cee7d3fc0ea067eb1dd85e0dcec306bc960087177ed779124473a821f950cafe"
+  },
+  {
+   "id": "fft.silence512.in",
+   "path": "fft/silence512.in.f64",
+   "samples": 512,
+   "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+  },
+  {
+   "id": "fft.silence512.dft.out",
+   "path": "fft/silence512.dft.out.f64",
+   "samples": 257,
+   "sha256": "d5fe696dc1aa5c0a800bf800ce8fc6e26ab622c7dd7de4b9fd0c304fe4036256"
+  },
+  {
+   "id": "rms.silence512.out",
+   "path": "rms/silence512.out.f64",
+   "samples": 1,
+   "sha256": "e16d1bae59a24559a9e72500907e05c3358313c5629edc6e6e6cc1980418f538"
+  },
+  {
+   "id": "fft.silence512.bh.out",
+   "path": "fft/silence512.bh.out.f64",
+   "samples": 257,
+   "sha256": "d5fe696dc1aa5c0a800bf800ce8fc6e26ab622c7dd7de4b9fd0c304fe4036256"
+  },
+  {
+   "id": "fft.impulse1024.in",
+   "path": "fft/impulse1024.in.f64",
+   "samples": 1024,
+   "sha256": "a1d14e054a043c3e44389816ae7b2e9322baf5bf5a643fcaf022ea948d924da9"
+  },
+  {
+   "id": "fft.impulse1024.dft.out",
+   "path": "fft/impulse1024.dft.out.f64",
+   "samples": 513,
+   "sha256": "a46160ea6c4ba6363099a260b8fd8730a36b50cc0b080309ab3c763cbebad038"
+  },
+  {
+   "id": "rms.impulse1024.out",
+   "path": "rms/impulse1024.out.f64",
+   "samples": 1,
+   "sha256": "bfbe84d7175c9715a9ed8933a01b8cf7881c69aecba8da9150e780df40a09a7b"
+  },
+  {
+   "id": "fft.impulse1024.bh.out",
+   "path": "fft/impulse1024.bh.out.f64",
+   "samples": 513,
+   "sha256": "e96b425c21ccc74117ca5fcf2a3c507a087e09ac29ec07a1aa04560001f1b827"
+  },
+  {
+   "id": "fft.short1.in",
+   "path": "fft/short1.in.f64",
+   "samples": 1,
+   "sha256": "e4319a2d73934f7c5fcec97280687f50b66a4335ae57a4ae90f3920400c8f976"
+  },
+  {
+   "id": "fft.short1.dft.out",
+   "path": "fft/short1.dft.out.f64",
+   "samples": 1,
+   "sha256": "e4319a2d73934f7c5fcec97280687f50b66a4335ae57a4ae90f3920400c8f976"
+  },
+  {
+   "id": "rms.short1.out",
+   "path": "rms/short1.out.f64",
+   "samples": 1,
+   "sha256": "69bbf56dc5e23878d28747a3aa52c788ec1b3ecba1701b45ac5d9fb4bd027ec6"
+  },
+  {
+   "id": "fft.short2.in",
+   "path": "fft/short2.in.f64",
+   "samples": 2,
+   "sha256": "ffd197f51045b6ab70c0b9e786c2e9d3098dbccdeafa53f32a2d7b0920b3c5c2"
+  },
+  {
+   "id": "fft.short2.dft.out",
+   "path": "fft/short2.dft.out.f64",
+   "samples": 2,
+   "sha256": "a084810e7c2a939ffa5af0a8540ded8acccd39d21be922c668a89bfaa4b98e9c"
+  },
+  {
+   "id": "rms.short2.out",
+   "path": "rms/short2.out.f64",
+   "samples": 1,
+   "sha256": "929db495ef3d7fda51092c3a4b69e58818036f273075ac8c7ebd0a0284cc01a6"
+  },
+  {
+   "id": "fft.short3.in",
+   "path": "fft/short3.in.f64",
+   "samples": 3,
+   "sha256": "a68de4b5e96a60c8ceb3c7b7ef93461725bdbbff3516b136585a743b5c0ec664"
+  },
+  {
+   "id": "fft.short3.dft.out",
+   "path": "fft/short3.dft.out.f64",
+   "samples": 2,
+   "sha256": "54feb76e25e0ef8cd3c66f34d67730e13a741f20c044c62472bef411de5e3ff2"
+  },
+  {
+   "id": "rms.short3.out",
+   "path": "rms/short3.out.f64",
+   "samples": 1,
+   "sha256": "2898c4899ea27f78ea4946a15a2c32c4fe3f23e46cf47f950c83a586112a9830"
+  },
+  {
+   "id": "fft.empty.in",
+   "path": "fft/empty.in.f64",
+   "samples": 0,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "id": "synth8.AF-001-clean-sustained-a4.excerpt",
+   "path": "synth8/AF-001-clean-sustained-a4.excerpt.f64",
+   "samples": 16384,
+   "sha256": "532ff18a9a04279a17128436c4bc5e1f1b05a21b23647784346ffbd78bc65e56"
+  },
+  {
+   "id": "synth8.AF-002-room-noise-only.excerpt",
+   "path": "synth8/AF-002-room-noise-only.excerpt.f64",
+   "samples": 16384,
+   "sha256": "a7864167b10d0a8942b06a06764f76b762c6dda9a9cda21326da4295f470539d"
+  },
+  {
+   "id": "synth8.AF-003-scale-with-metronome.excerpt",
+   "path": "synth8/AF-003-scale-with-metronome.excerpt.f64",
+   "samples": 16384,
+   "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+  },
+  {
+   "id": "synth8.AF-004-quiet-playing.excerpt",
+   "path": "synth8/AF-004-quiet-playing.excerpt.f64",
+   "samples": 16384,
+   "sha256": "0bf2f0848fae2a2a4e998582b0118ea2a5e88ca3ce56da3f57334a90a47af343"
+  },
+  {
+   "id": "synth8.AF-005-cello-c2-phone-mic.excerpt",
+   "path": "synth8/AF-005-cello-c2-phone-mic.excerpt.f64",
+   "samples": 16384,
+   "sha256": "d3d835fcfd04f4f9606a6b96d5b02463af0f74dae06e5f9eb16c2591d3d5c56e"
+  },
+  {
+   "id": "synth8.AF-006-noisy-10db.excerpt",
+   "path": "synth8/AF-006-noisy-10db.excerpt.f64",
+   "samples": 16384,
+   "sha256": "c66f81e04d471e944312113e2ae92d6e34c17b4bdf9c18c847329bc0fd7c0d34"
+  },
+  {
+   "id": "synth8.AF-007-open-chord-E-major.excerpt",
+   "path": "synth8/AF-007-open-chord-E-major.excerpt.f64",
+   "samples": 16384,
+   "sha256": "df1b879ddf545c6f16d8c0298b94be871fab947b628295b265e61da8f4276a21"
+  },
+  {
+   "id": "synth8.AF-008-five-note-timing.perfect.excerpt",
+   "path": "synth8/AF-008-five-note-timing.perfect.excerpt.f64",
+   "samples": 16384,
+   "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+  },
+  {
+   "id": "synth8.AF-008-five-note-timing.rushing.excerpt",
+   "path": "synth8/AF-008-five-note-timing.rushing.excerpt.f64",
+   "samples": 16384,
+   "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+  },
+  {
+   "id": "synth8.AF-008-five-note-timing.dragging.excerpt",
+   "path": "synth8/AF-008-five-note-timing.dragging.excerpt.f64",
+   "samples": 16384,
+   "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+  },
+  {
+   "id": "seeded.tone",
+   "path": "seeded/tone.f64",
+   "samples": 8192,
+   "sha256": "a00928f69fc0d1562447f96867669760ac97d4cdc45d7f0a6928accad1ec9f93"
+  },
+  {
+   "id": "seeded.string",
+   "path": "seeded/string.f64",
+   "samples": 8192,
+   "sha256": "882828d96e1c827177f5b47945575a5fb3bd8a2f6814622ed7e6b6e1af902c5a"
+  },
+  {
+   "id": "seeded.phone",
+   "path": "seeded/phone.f64",
+   "samples": 8192,
+   "sha256": "917a0d4376a290257109d917a6f7d578f4dfb377ee161ec8564bf016bcb297a1"
+  }
+ ],
+ "cases": [
+  {
+   "id": "libm.sin",
+   "kind": "libm",
+   "func": "sin",
+   "input": "libm.sin.in",
+   "expected": "libm.sin.out",
+   "tolerance": "libm.sin"
+  },
+  {
+   "id": "libm.cos",
+   "kind": "libm",
+   "func": "cos",
+   "input": "libm.cos.in",
+   "expected": "libm.cos.out",
+   "tolerance": "libm.cos"
+  },
+  {
+   "id": "libm.exp",
+   "kind": "libm",
+   "func": "exp",
+   "input": "libm.exp.in",
+   "expected": "libm.exp.out",
+   "tolerance": "libm.exp"
+  },
+  {
+   "id": "libm.ln",
+   "kind": "libm",
+   "func": "ln",
+   "input": "libm.ln.in",
+   "expected": "libm.ln.out",
+   "tolerance": "libm.ln"
+  },
+  {
+   "id": "libm.pow2",
+   "kind": "libm",
+   "func": "pow2",
+   "input": "libm.pow2.in",
+   "expected": "libm.pow2.out",
+   "tolerance": "libm.pow2"
+  },
+  {
+   "id": "libm.pow10",
+   "kind": "libm",
+   "func": "pow10",
+   "input": "libm.pow10.in",
+   "expected": "libm.pow10.out",
+   "tolerance": "libm.pow10"
+  },
+  {
+   "id": "libm.sqrt",
+   "kind": "libm",
+   "func": "sqrt",
+   "input": "libm.sqrt.in",
+   "expected": "libm.sqrt.out",
+   "tolerance": "libm.sqrt"
+  },
+  {
+   "id": "fft.noise1024",
+   "kind": "dft",
+   "input": "fft.noise1024.in",
+   "expected": "fft.noise1024.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 1024
+  },
+  {
+   "id": "rms.noise1024",
+   "kind": "rms_db",
+   "input": "fft.noise1024.in",
+   "expected": "rms.noise1024.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.noise4096",
+   "kind": "dft",
+   "input": "fft.noise4096.in",
+   "expected": "fft.noise4096.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 4096
+  },
+  {
+   "id": "rms.noise4096",
+   "kind": "rms_db",
+   "input": "fft.noise4096.in",
+   "expected": "rms.noise4096.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.noise1000",
+   "kind": "dft",
+   "input": "fft.noise1000.in",
+   "expected": "fft.noise1000.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 1000
+  },
+  {
+   "id": "rms.noise1000",
+   "kind": "rms_db",
+   "input": "fft.noise1000.in",
+   "expected": "rms.noise1000.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.tone2205",
+   "kind": "dft",
+   "input": "fft.tone2205.in",
+   "expected": "fft.tone2205.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 2205
+  },
+  {
+   "id": "rms.tone2205",
+   "kind": "rms_db",
+   "input": "fft.tone2205.in",
+   "expected": "rms.tone2205.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.chord1323",
+   "kind": "dft",
+   "input": "fft.chord1323.in",
+   "expected": "fft.chord1323.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 1323
+  },
+  {
+   "id": "rms.chord1323",
+   "kind": "rms_db",
+   "input": "fft.chord1323.in",
+   "expected": "rms.chord1323.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.dc512",
+   "kind": "dft",
+   "input": "fft.dc512.in",
+   "expected": "fft.dc512.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 512
+  },
+  {
+   "id": "rms.dc512",
+   "kind": "rms_db",
+   "input": "fft.dc512.in",
+   "expected": "rms.dc512.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.silence512",
+   "kind": "dft",
+   "input": "fft.silence512.in",
+   "expected": "fft.silence512.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 512
+  },
+  {
+   "id": "rms.silence512",
+   "kind": "rms_db",
+   "input": "fft.silence512.in",
+   "expected": "rms.silence512.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.impulse1024",
+   "kind": "dft",
+   "input": "fft.impulse1024.in",
+   "expected": "fft.impulse1024.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 1024
+  },
+  {
+   "id": "rms.impulse1024",
+   "kind": "rms_db",
+   "input": "fft.impulse1024.in",
+   "expected": "rms.impulse1024.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.short1",
+   "kind": "dft",
+   "input": "fft.short1.in",
+   "expected": "fft.short1.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 1
+  },
+  {
+   "id": "rms.short1",
+   "kind": "rms_db",
+   "input": "fft.short1.in",
+   "expected": "rms.short1.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.short2",
+   "kind": "dft",
+   "input": "fft.short2.in",
+   "expected": "fft.short2.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 2
+  },
+  {
+   "id": "rms.short2",
+   "kind": "rms_db",
+   "input": "fft.short2.in",
+   "expected": "rms.short2.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.short3",
+   "kind": "dft",
+   "input": "fft.short3.in",
+   "expected": "fft.short3.dft.out",
+   "tolerance": "fft.rel_l2",
+   "n": 3
+  },
+  {
+   "id": "rms.short3",
+   "kind": "rms_db",
+   "input": "fft.short3.in",
+   "expected": "rms.short3.out",
+   "tolerance": "yin.rms_db"
+  },
+  {
+   "id": "fft.empty",
+   "kind": "dft-error",
+   "input": "fft.empty.in",
+   "tolerance": "fft.rel_l2"
+  }
+ ],
+ "r2Vectors": [
+  {
+   "id": "fft.noise1024.bh",
+   "input": "fft.noise1024.in",
+   "expected": "fft.noise1024.bh.out",
+   "consumer": "R2"
+  },
+  {
+   "id": "fft.noise4096.bh",
+   "input": "fft.noise4096.in",
+   "expected": "fft.noise4096.bh.out",
+   "consumer": "R2"
+  },
+  {
+   "id": "fft.dc512.bh",
+   "input": "fft.dc512.in",
+   "expected": "fft.dc512.bh.out",
+   "consumer": "R2"
+  },
+  {
+   "id": "fft.silence512.bh",
+   "input": "fft.silence512.in",
+   "expected": "fft.silence512.bh.out",
+   "consumer": "R2"
+  },
+  {
+   "id": "fft.impulse1024.bh",
+   "input": "fft.impulse1024.in",
+   "expected": "fft.impulse1024.bh.out",
+   "consumer": "R2"
+  }
+ ],
+ "synth8": [
+  {
+   "id": "AF-001-clean-sustained-a4",
+   "sampleRate": 44100,
+   "signals": [
+    {
+     "name": "main",
+     "samples": 132300,
+     "sha256Full": "a5c841e1cf1be8d9bf98cf5ea7564812fda93ad13c5927795b2b7f35ebe7931a",
+     "excerpt": "synth8.AF-001-clean-sustained-a4.excerpt",
+     "excerptSamples": 16384
+    }
+   ],
+   "oracle": {
+    "engine": "YinPitchSource + OnsetDetector + AudioConfidenceGate",
+    "windows": 63,
+    "onsets": 0,
+    "judgedWindows": 63,
+    "matchesFixture": true,
+    "mismatches": 0,
+    "maxF0CentsDiff": 0.0
+   }
+  },
+  {
+   "id": "AF-002-room-noise-only",
+   "sampleRate": 44100,
+   "signals": [
+    {
+     "name": "main",
+     "samples": 132300,
+     "sha256Full": "714df6e82906a5814d8086eca6f11f04e051b10234269d26635e53884dd4c54a",
+     "excerpt": "synth8.AF-002-room-noise-only.excerpt",
+     "excerptSamples": 16384
+    }
+   ],
+   "oracle": {
+    "engine": "YinPitchSource + OnsetDetector + AudioConfidenceGate",
+    "windows": 63,
+    "onsets": 0,
+    "judgedWindows": 0,
+    "matchesFixture": true,
+    "mismatches": 0,
+    "maxF0CentsDiff": 0.0
+   }
+  },
+  {
+   "id": "AF-003-scale-with-metronome",
+   "sampleRate": 44100,
+   "signals": [
+    {
+     "name": "main",
+     "samples": 141120,
+     "sha256Full": "53fb65daef3563f81fd5240206748c2be5e0e8c2ffee4e090280d233a7867a46",
+     "excerpt": "synth8.AF-003-scale-with-metronome.excerpt",
+     "excerptSamples": 16384
+    }
+   ],
+   "oracle": {
+    "engine": "YinPitchSource + OnsetDetector + AudioConfidenceGate",
+    "windows": 67,
+    "onsets": 5,
+    "judgedWindows": 36,
+    "matchesFixture": true,
+    "mismatches": 0,
+    "maxF0CentsDiff": 0.0
+   }
+  },
+  {
+   "id": "AF-004-quiet-playing",
+   "sampleRate": 44100,
+   "signals": [
+    {
+     "name": "main",
+     "samples": 88200,
+     "sha256Full": "157c61daa764cb8debe6640b148599169f6a15777290d6798166503f24cdd7df",
+     "excerpt": "synth8.AF-004-quiet-playing.excerpt",
+     "excerptSamples": 16384
+    }
+   ],
+   "oracle": {
+    "engine": "YinPitchSource + OnsetDetector + AudioConfidenceGate",
+    "windows": 42,
+    "onsets": 0,
+    "judgedWindows": 0,
+    "matchesFixture": true,
+    "mismatches": 0,
+    "maxF0CentsDiff": 0.0
+   }
+  },
+  {
+   "id": "AF-005-cello-c2-phone-mic",
+   "sampleRate": 44100,
+   "signals": [
+    {
+     "name": "main",
+     "samples": 132300,
+     "sha256Full": "e62210fe289f0126f1571c8782d1dba5ed60e7f64400b1b79985db54277d4085",
+     "excerpt": "synth8.AF-005-cello-c2-phone-mic.excerpt",
+     "excerptSamples": 16384
+    }
+   ],
+   "oracle": {
+    "engine": "YinPitchSource + OnsetDetector + AudioConfidenceGate",
+    "windows": 63,
+    "onsets": 0,
+    "judgedWindows": 63,
+    "matchesFixture": true,
+    "mismatches": 0,
+    "maxF0CentsDiff": 0.0
+   }
+  },
+  {
+   "id": "AF-006-noisy-10db",
+   "sampleRate": 44100,
+   "signals": [
+    {
+     "name": "main",
+     "samples": 132300,
+     "sha256Full": "aaf8b9e90a98fd9603c8adeb2450e567b4cc5628bc46223f11c32fee0cb01703",
+     "excerpt": "synth8.AF-006-noisy-10db.excerpt",
+     "excerptSamples": 16384
+    }
+   ],
+   "oracle": {
+    "engine": "YinPitchSource + OnsetDetector + AudioConfidenceGate",
+    "windows": 63,
+    "onsets": 1,
+    "judgedWindows": 60,
+    "matchesFixture": true,
+    "mismatches": 0,
+    "maxF0CentsDiff": 0.0
+   }
+  },
+  {
+   "id": "AF-007-open-chord-E-major",
+   "sampleRate": 44100,
+   "signals": [
+    {
+     "name": "main",
+     "samples": 132300,
+     "sha256Full": "e957d7b6c09e84f2a04a2dbfb07a3604e60bb87dcc06004bc7ab192c8d887ef8",
+     "excerpt": "synth8.AF-007-open-chord-E-major.excerpt",
+     "excerptSamples": 16384
+    }
+   ],
+   "oracle": "not-run: chord/timing motoru R9/R3 kapsamı"
+  },
+  {
+   "id": "AF-008-five-note-timing",
+   "sampleRate": 44100,
+   "signals": [
+    {
+     "name": "perfect",
+     "samples": 141120,
+     "sha256Full": "53fb65daef3563f81fd5240206748c2be5e0e8c2ffee4e090280d233a7867a46",
+     "excerpt": "synth8.AF-008-five-note-timing.perfect.excerpt",
+     "excerptSamples": 16384
+    },
+    {
+     "name": "rushing",
+     "samples": 141120,
+     "sha256Full": "11b3a902eaa318cb1167aaf216af424a90b808582b3bad7ae9ab9360d2629a04",
+     "excerpt": "synth8.AF-008-five-note-timing.rushing.excerpt",
+     "excerptSamples": 16384
+    },
+    {
+     "name": "dragging",
+     "samples": 141120,
+     "sha256Full": "e36872de067fffc7b6530cc09ee0155b628fe93eee8a1446b0c80cb88a918789",
+     "excerpt": "synth8.AF-008-five-note-timing.dragging.excerpt",
+     "excerptSamples": 16384
+    }
+   ],
+   "oracle": "not-run: chord/timing motoru R9/R3 kapsamı"
+  }
+ ],
+ "seeded": [
+  {
+   "id": "seeded.tone",
+   "file": "seeded.tone",
+   "samples": 8192,
+   "seed": 5
+  },
+  {
+   "id": "seeded.string",
+   "file": "seeded.string",
+   "samples": 8192,
+   "seed": 3
+  },
+  {
+   "id": "seeded.phone",
+   "file": "seeded.phone",
+   "samples": 8192,
+   "seed": 4
+  }
+ ],
+ "contracts": {
+  "real": [
+   {
+    "id": "AC-R001-guitar-d-sharp-1",
+    "file": "AC-R001-guitar-d-sharp-1.json",
+    "sha256": "46b5eae394e8efc1fab1b77a0f971efb4798e5ad54b9d20600ff2248fcb2a94a",
+    "audio": "AC-R001-guitar-d-sharp-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R002-guitar-g-sharp-1",
+    "file": "AC-R002-guitar-g-sharp-1.json",
+    "sha256": "8ddec09acd22874fc85dc5aa776a9ae9cedf9d596cff7a0438578dd4dd5c7f2f",
+    "audio": "AC-R002-guitar-g-sharp-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R003-guitar-d-sharp-2",
+    "file": "AC-R003-guitar-d-sharp-2.json",
+    "sha256": "e20538ca4f50fce054773696aa2233fb5c6fb7aa57f388c9551c45bf6a29bb21",
+    "audio": "AC-R003-guitar-d-sharp-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R004-guitar-a-sharp-1",
+    "file": "AC-R004-guitar-a-sharp-1.json",
+    "sha256": "0ae7f62e5447f195a118a72d5cb7f13f5bd07e44782749739cb7cd9da08787cc",
+    "audio": "AC-R004-guitar-a-sharp-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R005-guitar-g-sharp-2",
+    "file": "AC-R005-guitar-g-sharp-2.json",
+    "sha256": "ef195a947c2b8025010207e89c56e4861228cc5e787870aed57c4da5787cd0db",
+    "audio": "AC-R005-guitar-g-sharp-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R006-guitar-d-sharp-3",
+    "file": "AC-R006-guitar-d-sharp-3.json",
+    "sha256": "46baee5ffe3550cb3d8a6f443f59f2e9073a67ff5ff7f00ba026f9850423793b",
+    "audio": "AC-R006-guitar-d-sharp-3.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R007-guitar-g-1",
+    "file": "AC-R007-guitar-g-1.json",
+    "sha256": "7eb4a93b2cbd4d148cc72efe2c7ee39c579a894fff9758388f7043f079cc1eef",
+    "audio": "AC-R007-guitar-g-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R008-guitar-d-1",
+    "file": "AC-R008-guitar-d-1.json",
+    "sha256": "bbd249363976381fb7596dfbbf7de0b00fbf40227bb7d07c54c174f9c487d58d",
+    "audio": "AC-R008-guitar-d-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R009-guitar-e-1",
+    "file": "AC-R009-guitar-e-1.json",
+    "sha256": "9e70db46b68e682f941429bc7c12dfbb6544a95ff33cb58e9ed4fe1fb40337dd",
+    "audio": "AC-R009-guitar-e-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R010-guitar-b-1",
+    "file": "AC-R010-guitar-b-1.json",
+    "sha256": "f2f7d64b5a1023062131ba0436452af420b9a0424f8eb62cbeff7bffe0058fa6",
+    "audio": "AC-R010-guitar-b-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R011-guitar-c-1",
+    "file": "AC-R011-guitar-c-1.json",
+    "sha256": "5ded9e98249f213e060adef920e13b58df576ee0eaac9ddb6d6234e4c09294a3",
+    "audio": "AC-R011-guitar-c-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R012-guitar-g-2",
+    "file": "AC-R012-guitar-g-2.json",
+    "sha256": "1a0d24cb498dfa87e4e8abb1a5200b9ed2db93ffbbd3885d49c2a83d2aa07df0",
+    "audio": "AC-R012-guitar-g-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R013-guitar-c-2",
+    "file": "AC-R013-guitar-c-2.json",
+    "sha256": "ca544677ba44195627b3eedf1d3defd08d70342a28952e4e1ca02fb5abdc5530",
+    "audio": "AC-R013-guitar-c-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R014-guitar-d-2",
+    "file": "AC-R014-guitar-d-2.json",
+    "sha256": "79be2161188c63d7ef01ba2445879aded2439b31dd944cf6d53eb2ff93cb5029",
+    "audio": "AC-R014-guitar-d-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R015-guitar-g-3",
+    "file": "AC-R015-guitar-g-3.json",
+    "sha256": "0dcec1f0736090c6b853c600bc35f2a03600b878f7d8c665a4140e0f541d12b9",
+    "audio": "AC-R015-guitar-g-3.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R016-guitar-d-3",
+    "file": "AC-R016-guitar-d-3.json",
+    "sha256": "7ddcbb0460d9f508567bb1336093497011d1055f892a75208da80e6027e3478b",
+    "audio": "AC-R016-guitar-d-3.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R017-guitar-e-2",
+    "file": "AC-R017-guitar-e-2.json",
+    "sha256": "f974ac27ddb7cffd005e4d1c6aec162264c65fb19c9ef75ebb7d23f5fb3704f3",
+    "audio": "AC-R017-guitar-e-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R018-guitar-b-2",
+    "file": "AC-R018-guitar-b-2.json",
+    "sha256": "1fdba3e34e5951efa8820323a651165f5c1ef22cbd5468f91ad2b7a6400566f4",
+    "audio": "AC-R018-guitar-b-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R019-guitar-c-3",
+    "file": "AC-R019-guitar-c-3.json",
+    "sha256": "0728a9511038e91880cb6a097e28698957d5d2ff89888526121e82385bfd9f13",
+    "audio": "AC-R019-guitar-c-3.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R020-guitar-g-4",
+    "file": "AC-R020-guitar-g-4.json",
+    "sha256": "9777aeb0f11727aebed63bacdddf98d1700d2a8cf120a6e200afc7c11ee69491",
+    "audio": "AC-R020-guitar-g-4.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R021-guitar-c-4",
+    "file": "AC-R021-guitar-c-4.json",
+    "sha256": "c7a5c53838321b55b86b48dd736d6e3f865e709799ed85fd732caeb1b9ee68cd",
+    "audio": "AC-R021-guitar-c-4.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R022-guitar-d-4",
+    "file": "AC-R022-guitar-d-4.json",
+    "sha256": "ec90b2ebfc7f8356cd50c53ff1edf972e1469f06433ddc82ff8fd9f1c30d2e76",
+    "audio": "AC-R022-guitar-d-4.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R023-guitar-d-sharp-1",
+    "file": "AC-R023-guitar-d-sharp-1.json",
+    "sha256": "1322fbdc70bb8afc4c229d420396b1593336199e708ba83be81bb6847fe6a355",
+    "audio": "AC-R023-guitar-d-sharp-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R024-guitar-g-sharp-1",
+    "file": "AC-R024-guitar-g-sharp-1.json",
+    "sha256": "d19e8d10dcdccc7a1d707e52da1d0360855c0eee434ec698f26115c6933c6f80",
+    "audio": "AC-R024-guitar-g-sharp-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R025-guitar-c-sharp-1",
+    "file": "AC-R025-guitar-c-sharp-1.json",
+    "sha256": "6ca5eff2a927d47ce524c0ed74dd177cf440314ffae904bc664616322ce56134",
+    "audio": "AC-R025-guitar-c-sharp-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R026-guitar-f-sharp-1",
+    "file": "AC-R026-guitar-f-sharp-1.json",
+    "sha256": "a7494eb8dd8ceb4527f1a5f14d4df57881221bbe97583bce2805804adcaa4137",
+    "audio": "AC-R026-guitar-f-sharp-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R027-guitar-f-1",
+    "file": "AC-R027-guitar-f-1.json",
+    "sha256": "d7bd01428d27a89897c4536328d41f659f43eaf4f17b711690e450a79d914c47",
+    "audio": "AC-R027-guitar-f-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R028-guitar-a-sharp-1",
+    "file": "AC-R028-guitar-a-sharp-1.json",
+    "sha256": "e3cfdfffb14b3676ee3d83d6ac00e03183cf0f287d8e6e03252de2b1cc10111f",
+    "audio": "AC-R028-guitar-a-sharp-1.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R029-guitar-d-sharp-2",
+    "file": "AC-R029-guitar-d-sharp-2.json",
+    "sha256": "1415df682a9e0449803e0f54af354a3d9cec7ab071b9ca72f63a6a6774d74b33",
+    "audio": "AC-R029-guitar-d-sharp-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R030-guitar-g-sharp-2",
+    "file": "AC-R030-guitar-g-sharp-2.json",
+    "sha256": "738b9c505d0bfda73188357fe59f042af9beed2e716db352afbdf9e30f49842b",
+    "audio": "AC-R030-guitar-g-sharp-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R031-guitar-c-sharp-2",
+    "file": "AC-R031-guitar-c-sharp-2.json",
+    "sha256": "dec4c92bfb43056df918971418849ba5f36ca0ea76f7a7a2505eeebafa39db37",
+    "audio": "AC-R031-guitar-c-sharp-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R032-guitar-f-sharp-2",
+    "file": "AC-R032-guitar-f-sharp-2.json",
+    "sha256": "03d0aa2dbbcd40b64bbe0b3ecd9b686ab76f4b4a951124563ddb7ce1f8ed0662",
+    "audio": "AC-R032-guitar-f-sharp-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R033-guitar-f-2",
+    "file": "AC-R033-guitar-f-2.json",
+    "sha256": "1930bf48278ae2ca247192a09fee33fa82ecc2de308605d6998e4d869fb830d6",
+    "audio": "AC-R033-guitar-f-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AC-R034-guitar-a-sharp-2",
+    "file": "AC-R034-guitar-a-sharp-2.json",
+    "sha256": "632eefca16345e1d1a5fedf49ba285f303a8734c444c1bd1e116a3e31f2db56c",
+    "audio": "AC-R034-guitar-a-sharp-2.wav",
+    "schema": "ostinato-audiofix-chord-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AF-R001-piano-a1",
+    "file": "AF-R001-piano-a1.json",
+    "sha256": "7ad3e730dce52a7c86ef96fcd42caa862ab925b22f07226a2287b3307843b4de",
+    "audio": "AF-R001-piano-a1.wav",
+    "schema": "ostinato-audiofix-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AF-R002-piano-c3",
+    "file": "AF-R002-piano-c3.json",
+    "sha256": "16200e6e4c5b770a551d0b47e79b87a2a3698d70d1688f1dcf435ad39d08e7b5",
+    "audio": "AF-R002-piano-c3.wav",
+    "schema": "ostinato-audiofix-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AF-R003-piano-c4",
+    "file": "AF-R003-piano-c4.json",
+    "sha256": "e4e269fef69912678f12a2fcaabc9d00977ef81255dc2c0744daa8394c690468",
+    "audio": "AF-R003-piano-c4.wav",
+    "schema": "ostinato-audiofix-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AF-R004-piano-a4",
+    "file": "AF-R004-piano-a4.json",
+    "sha256": "2e20ffd944bcab6c80ff8f4f6d91c6f04c9d2208e9e4b0f571530e6bd9280aeb",
+    "audio": "AF-R004-piano-a4.wav",
+    "schema": "ostinato-audiofix-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AF-R005-piano-c6",
+    "file": "AF-R005-piano-c6.json",
+    "sha256": "e54bca636b471d93a56d27b387022acc4db4de42aebee76aee7c7c4930e72a2d",
+    "audio": "AF-R005-piano-c6.wav",
+    "schema": "ostinato-audiofix-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AF-R006-piano-c8",
+    "file": "AF-R006-piano-c8.json",
+    "sha256": "947833d6790e898898cddef99ce32ce11d2355e5f77e8ff3e5e1f5c5d36a7f1b",
+    "audio": "AF-R006-piano-c8.wav",
+    "schema": "ostinato-audiofix-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AF-R007-piano-a6",
+    "file": "AF-R007-piano-a6.json",
+    "sha256": "faf11d86c15d224b14ca76aea6464c3eda765b1334e640a2e9d7b41ba2c343a2",
+    "audio": "AF-R007-piano-a6.wav",
+    "schema": "ostinato-audiofix-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AF-R008-piano-c7",
+    "file": "AF-R008-piano-c7.json",
+    "sha256": "1001ede29aa4be3330f926f930a0e92b12688362255fdbf9a0003da58260297b",
+    "audio": "AF-R008-piano-c7.wav",
+    "schema": "ostinato-audiofix-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AF-R009-piano-a7",
+    "file": "AF-R009-piano-a7.json",
+    "sha256": "32e123c31e820e6b774c6c595dda934bbb7da3880299b1a46e73070c8147ac49",
+    "audio": "AF-R009-piano-a7.wav",
+    "schema": "ostinato-audiofix-1",
+    "status": "skipped:wav-absent"
+   },
+   {
+    "id": "AF-R010-piano-b7",
+    "file": "AF-R010-piano-b7.json",
+    "sha256": "8ae8524c78233983cad2bd4e7120c8cfbcab7e6f54d1c151c8c6b12aa25353b2",
+    "audio": "AF-R010-piano-b7.wav",
+    "schema": "ostinato-audiofix-1",
+    "status": "skipped:wav-absent"
+   }
+  ],
+  "indexNames": [
+   "AF-001-clean-sustained-a4",
+   "AF-002-room-noise-only",
+   "AF-003-scale-with-metronome",
+   "AF-004-quiet-playing",
+   "AF-005-cello-c2-phone-mic",
+   "AF-006-noisy-10db",
+   "AF-007-open-chord-E-major",
+   "AF-008-five-note-timing"
+  ]
+ }
+}
