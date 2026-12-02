@@ -8,7 +8,6 @@
 // Controller + transport level (no screen): real AudioInputController over a
 // fake capture channel, a stub analyzer that calls every heard note "correct",
 // silent grid (no metronome anchor), manual clock.
-import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 

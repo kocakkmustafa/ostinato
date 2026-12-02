@@ -171,6 +171,19 @@ final class PracticeSessionController extends ChangeNotifier {
   int? _listenStartUs;
   Duration _activeDuration = Duration.zero;
 
+  /// OST-159: listening time before a pause. The time spent in the background
+  /// is never added (the clock only runs while capture does).
+  Duration _activeBefore = Duration.zero;
+
+  /// OST-159: where a resumed run continues: the start of the interrupted bar
+  /// (null = the normal start) and the loop pass it carries.
+  double? _resumeAtBeat;
+  int _resumePass = 0;
+
+  /// The note whose analysis is running (taken out of [_pending] already).
+  _Pending? _judging;
+  Future<void>? _closing;
+
   /// Microphone listening time of the last run (first chunk → finish).
   Duration get activeDuration => _activeDuration;
 
@@ -193,6 +206,13 @@ final class PracticeSessionController extends ChangeNotifier {
     _reset();
     phase = PracticePhase.starting;
     _notify();
+    await _openCapture(epoch, captureAction);
+  }
+
+  Future<void> _openCapture(
+    int epoch,
+    PracticeAudioCaptureAction? captureAction,
+  ) async {
     _chunkSub ??= audio.chunks.listen(_onChunk);
     _statusSub ??= audio.status.listen(_onStatus);
     _anchorSub ??= audio.metronomeAnchors.listen(_onAnchor);
@@ -228,6 +248,10 @@ final class PracticeSessionController extends ChangeNotifier {
     _stopping = false;
     _listenStartUs = null;
     _activeDuration = Duration.zero;
+    _activeBefore = Duration.zero;
+    _resumeAtBeat = null;
+    _resumePass = 0;
+    _judging = null;
     _onsets = null;
   }
 
@@ -356,6 +380,8 @@ final class PracticeSessionController extends ChangeNotifier {
       countInBeats: p.countInBeats,
       loop: loopRange,
       waitMode: _waitMode,
+      resumeAtBeat: _resumeAtBeat,
+      startPass: _resumePass,
     );
     phase = PracticePhase.running;
     _notify();
@@ -518,7 +544,9 @@ final class PracticeSessionController extends ChangeNotifier {
       playback: slice.playback,
       config: config,
     );
+    _judging = p;
     _run(request, (j) {
+      _judging = null;
       _record(p.event, p.pass, j, w.expectedUs, attackUs: _attackUs(slice, j));
     });
   }
@@ -723,11 +751,107 @@ final class PracticeSessionController extends ChangeNotifier {
     _notify();
   }
 
-  // OST-159 KIRMIZI İSKELET: imzalar var, davranış YOK (testler davranışla
-  // kırılır, derleme hatasıyla değil). Uygulama sonraki commit'te.
-  Future<void> pauseForBackground() async {}
-  Future<void> resumeAfterBackground() async {}
-  Future<void> restartAfterBackground() async {}
+  /// The bar a lesson beat lies in (clamped to the score).
+  int _barOf(double beat) => math.min(
+    math.max((beat / score.beatsPerBar).floor(), 0),
+    score.barCount - 1,
+  );
+
+  /// OST-159 (H-15): the app left the foreground while a run was going, so the
+  /// run PAUSES. The microphone is closed (nothing listens in the background),
+  /// the take is dropped, notes still waiting for their window are forgotten
+  /// WITHOUT a mark ("couldn't hear" is never written for time spent away) and
+  /// the listening time stops. The learner then continues
+  /// ([resumeAfterBackground]) or starts over ([restartAfterBackground]).
+  Future<void> pauseForBackground() async {
+    if (!running || _disposed) return;
+    final t = _transport;
+    final pass = t?.pass ?? _resumePass;
+    final from = _resumeAtBeat ?? loopRange?.start ?? 0.0;
+    if (t != null && displayBeat >= from) {
+      // Continue from the start of the earliest bar of this pass that is not
+      // fully judged: a note still pending, being analysed or held for.
+      var bar = _barOf(displayBeat);
+      for (final p in _pending) {
+        if (p.pass == pass) bar = math.min(bar, p.event.bar);
+      }
+      final judging = _judging, held = _wait;
+      if (judging != null && judging.pass == pass) {
+        bar = math.min(bar, judging.event.bar);
+      }
+      if (held != null && held.pass == pass) {
+        bar = math.min(bar, held.event.bar);
+      }
+      _resumeAtBeat = barRange(score, bar, bar).start;
+    }
+    _resumePass = pass;
+    final start = _listenStartUs, now = _clock.nowUs(_localUs());
+    if (start != null && now != null) {
+      _activeBefore += Duration(microseconds: math.max(0, now - start));
+    }
+    ++_runEpoch;
+    _pending.clear();
+    _judging = null;
+    _wait = null;
+    heldEvent = null;
+    waitStage = WaitStage.listening;
+    unawaited(ownRecorder?.discard());
+    phase = PracticePhase.paused;
+    _notify();
+    await (_closing = _closeAudio());
+  }
+
+  /// OST-159: "Continue" after a pause: the run restarts from the first note
+  /// of the interrupted bar after the normal count-in. That bar's earlier
+  /// judgements are dropped, so every note counts once.
+  Future<void> resumeAfterBackground({
+    PracticeAudioCaptureAction? captureAction,
+  }) async {
+    if (phase != PracticePhase.paused || _disposed) {
+      captureAction?.retire();
+      return;
+    }
+    await _closing;
+    final at = _resumeAtBeat;
+    if (at != null) {
+      final bar = _barOf(at);
+      outcomes.removeWhere((o) => o.pass == _resumePass && o.bar >= bar);
+      marks = {
+        for (final e in marks.entries)
+          if (score.events[e.key].bar < bar) e.key: e.value,
+      };
+    }
+    final epoch = ++_runEpoch;
+    _buffer.clear();
+    _clock.reset();
+    _floorLevels.clear();
+    _pending.clear();
+    plan = null;
+    timeline = null;
+    _transport = null;
+    _onsets = null;
+    inputRoute = AudioRoute.unknown;
+    calibrationRoute = null;
+    _routeLatency = null;
+    displayBeat = (at ?? loopRange?.start ?? 0.0) - score.beatsPerBar;
+    _stopping = false;
+    _listenStartUs = null;
+    phase = PracticePhase.starting;
+    _notify();
+    await _openCapture(epoch, captureAction);
+  }
+
+  /// OST-159: "Start over" after a pause: a fresh run, every counter reset.
+  Future<void> restartAfterBackground({
+    PracticeAudioCaptureAction? captureAction,
+  }) async {
+    if (phase != PracticePhase.paused) {
+      captureAction?.retire();
+      return;
+    }
+    await _closing;
+    await start(captureAction: captureAction);
+  }
 
   /// User stop. A loop run ("practice") ends with its summary; a stopped
   /// single run is kept as a summary too but never counts for the gate.
@@ -747,9 +871,11 @@ final class PracticeSessionController extends ChangeNotifier {
   void _finish({required bool completed}) {
     ++_runEpoch;
     final start = _listenStartUs, now = _clock.nowUs(_localUs());
-    _activeDuration = start == null || now == null
-        ? Duration.zero
-        : Duration(microseconds: math.max(0, now - start));
+    _activeDuration =
+        _activeBefore +
+        (start == null || now == null
+            ? Duration.zero
+            : Duration(microseconds: math.max(0, now - start)));
     final onsets = _onsets;
     if (onsets != null && !onsets.calibrated) {
       // Uncalibrated rhythm run: every onset against the whole run's median.
