@@ -32,7 +32,8 @@
   "rootSurfaces": [
     "FirstThreeMinutesScreen",
     "LibraryScreen",
-    "OnboardingScreen"
+    "OnboardingScreen",
+    "StageHomeScreen"
   ],
   "$rootSurfaces": "TÜRETİLDİ — `_OstinatoHomeState` içinde rota KURMADAN `return X(` edilen yüzeyler. Bu bir SAYI değil KURAL: üçüncü bir dal meşruysa sayı kendiliğinden 3 olur; ama bir varışı `root` BEYAN edip burada GÖRÜNMEMEK tanık gereksiniminden kaçmaktır ve kapı öter.",
   "notADestination": {
@@ -40,10 +41,9 @@
     "OstinatoHome": "karşılama↔kütüphane ANAHTARI (`home:` içinde durum değiştirir, rota DEĞİL) — kullanıcı ona 'gidemez'",
     "AccountStartupFailure": "yalnız `main.dart:73` hata dalında doğar; ayrı widget testi var — dokunarak GİDİLEN bir hedef değil",
     "OstinatoAudioRoot": "kök sarmalayıcı (`main.dart:49`) — kullanıcı ona gitmez, uygulama onunla başlar",
-    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:142`) — bugünkü ürün yüzeyinde yok"
+    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:109`) — bugünkü ürün yüzeyinde yok"
   },
   "behindCameraGate": {
-    "CameraHoldScreen": "kamera KAPISININ ARKASINDA (DOĞRUDAN) — onu push eden her yer (camera_hold_screen.dart) kamera karesini ZORUNLU tüketir; widget testinde o kapı geçilemez (kare gelmeden sonraki düğme doğmaz)",
     "LiveScreenRoute": "kamera KAPISININ ARKASINDA (DOĞRUDAN) — onu push eden her yer (setup_check_screen.dart) kamera karesini ZORUNLU tüketir; widget testinde o kapı geçilemez (kare gelmeden sonraki düğme doğmaz)",
     "ReviewScreenRoute": "kamera KAPISININ ARKASINDA (DOĞRUDAN) — onu push eden her yer (live_screen.dart) kamera karesini ZORUNLU tüketir; widget testinde o kapı geçilemez (kare gelmeden sonraki düğme doğmaz)"
   },
