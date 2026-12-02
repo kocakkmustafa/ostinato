@@ -51,6 +51,7 @@ EvalOutput runEvaluation(
       silenceStartMs: rec.silenceStartMs,
       silenceEndMs: rec.silenceEndMs,
     );
+    out.floorMethods[floor.method] = (out.floorMethods[floor.method] ?? 0) + 1;
     Float64List filteredAudio() => lastFiltered ??= practiceFiltered(audio);
 
     final hasNotes = rec.events.any(

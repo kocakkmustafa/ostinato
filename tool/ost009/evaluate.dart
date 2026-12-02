@@ -254,6 +254,13 @@ TuningResult evaluateTuningEvent(
       );
     }
   }
+  if (ticks == 0) {
+    // Hiç analiz adımı çalışmadı (pencere dosya sonunu aşıyor ya da tampon
+    // yarıdan az dolu): bu bir "ret" değil, ölçülemeyen olaydır.
+    throw SkipEvent(
+      'akort: hiç tick yok (onset ${ev.refOnsetMs} ms, kayıt ${a.samples.length} örnek)',
+    );
+  }
   return TuningResult(
     recordingId: rec.id,
     eventId: ev.id,

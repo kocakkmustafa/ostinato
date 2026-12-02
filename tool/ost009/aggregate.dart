@@ -43,6 +43,9 @@ final class EvalOutput {
   final List<NoteResult> notes = [];
   final Map<String, OnsetCounts> onsets = {};
   final List<({String recording, String event, String reason})> skipped = [];
+
+  /// Oda tabanı yöntemi → kayıt girdisi sayısı (S bölümü medyanı / yedek p10).
+  final Map<String, int> floorMethods = {};
   final List<({String recording, String event, String error})> failed = [];
 
   int get processedEvents => tuning.length + notes.length;
@@ -85,6 +88,7 @@ Map<String, Object?> _tuningBlock(List<TuningResult> rs) {
   final wrongInTune = rs.where((r) => r.falseInTune).length;
   final wrongDir = rs.where((r) => r.wrongDirection).length;
   final wrongStr = rs.where((r) => r.wrongString).length;
+  final wrongTotal = rs.where((r) => r.wrongVerdict).length;
   return {
     'olay': rs.length,
     'kume': _clusters(rs.map((r) => r.recordingId)),
@@ -146,7 +150,7 @@ Map<String, Object?> _tuningBlock(List<TuningResult> rs) {
     'tel_dogru_kume': _clusters(withString.map((r) => r.recordingId)),
     // O3 "yanlış hüküm" (plan §6): yanlış "akortlu" ∪ yanlış yön ∪ yanlış tel;
     // payda = TÜM akort olayı (ret dahil: çekimserlik hata değildir).
-    'yanlis_hukum_(o3)': _rate(wrongInTune + wrongDir + wrongStr, rs.length),
+    'yanlis_hukum_(o3)': _rate(wrongTotal, rs.length),
     'yanlis_hukum_dokumu': {
       'yanlis_akortlu': wrongInTune,
       'yanlis_yon': wrongDir,
@@ -324,6 +328,10 @@ Map<String, Object?> aggregate(EvalOutput out, {required String label}) {
         'nota': out.notes.length,
       },
       'onset_olculen_kayit': out.onsets.length,
+      'oda_tabani_yontemi':
+          (out.floorMethods.entries.toList()
+                ..sort((a, b) => a.key.compareTo(b.key)))
+              .fold<Map<String, int>>({}, (m, e) => m..[e.key] = e.value),
       'atlanan': [
         for (final s in out.skipped)
           {'kayit': s.recording, 'olay': s.event, 'neden': s.reason},

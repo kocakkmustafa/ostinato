@@ -41,7 +41,11 @@ String renderMarkdown(
     ..writeln()
     ..writeln('- işlenen kayıt: ${c['islenen_kayit']}')
     ..writeln('- işlenen olay: ${jsonEncode(c['islenen_olay'])}')
-    ..writeln('- onset ölçülen kayıt: ${c['onset_olculen_kayit']}');
+    ..writeln('- onset ölçülen kayıt: ${c['onset_olculen_kayit']}')
+    ..writeln(
+      '- oda tabanı yöntemi (kayıt girdisi sayısı): '
+      '${jsonEncode(c['oda_tabani_yontemi'])}',
+    );
   final skipped = c['atlanan'] as List;
   final failed = c['hatali'] as List;
   b.writeln('- atlanan: ${skipped.length}');

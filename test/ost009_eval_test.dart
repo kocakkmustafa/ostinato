@@ -74,9 +74,10 @@ ManifestRecording _rec(
   String environment = 'O1',
   double? silenceEndMs,
   List<(double, double)> regions = const [],
+  String? path,
 }) => ManifestRecording(
   id: id,
-  path: '$id.wav',
+  path: path ?? '$id.wav',
   sha256: '0' * 64,
   source: const ManifestSource(
     name: 'sentetik',
@@ -1012,6 +1013,110 @@ void defineOst009Tests(EngineFn engine) {
         ),
         throwsA(isA<SkipEvent>()),
       );
+    });
+
+    test('akort: pencere dosya sonunu aşarsa olay ATLANIR, "ret" sayılmaz', () {
+      // 3 sn ses; 'ok' olayı 500 ms'de (10 tick), 'late' olayı 2900 ms'de:
+      // ilk tick (+250 ms) kayıt sonunu aşar → hiç tick yok.
+      final audio = Audio(Float64List(3 * _sr), _sr);
+      const late = ManifestEvent(
+        id: 'late',
+        type: EventType.tuning,
+        targetMidi: 45,
+        stringIndex: 1,
+        refCents: 0,
+        refOnsetMs: 2900,
+      );
+      expect(
+        () => evaluateTuningEvent(
+          audio,
+          (db: -80, method: 'test'),
+          _rec('t', const [late]),
+          late,
+          scripted(readoutCents: 0),
+        ),
+        throwsA(
+          isA<SkipEvent>().having((e) => e.reason, 'neden', contains('tick')),
+        ),
+      );
+
+      const ok = ManifestEvent(
+        id: 'ok',
+        type: EventType.tuning,
+        targetMidi: 45,
+        stringIndex: 1,
+        refCents: 0,
+        refOnsetMs: 500,
+      );
+      final out = runEvaluation(
+        Manifest(
+          root: null,
+          recordings: [
+            _rec('t', const [ok, late]),
+          ],
+        ),
+        loadAudio: (_) => audio,
+        observationConfig: _obs,
+        engine: scripted(readoutCents: 0),
+      );
+      expect(out.tuning, hasLength(1));
+      expect(out.tuning.single.eventId, 'ok');
+      expect(out.skipped, hasLength(1));
+      expect(out.skipped.single.event, 'late');
+      expect(out.failed, isEmpty);
+      final sayim = aggregate(out, label: 'TEST')['sayim'] as Map;
+      expect(sayim['atlanan'], hasLength(1));
+      // "ret" olarak sayılmadı: tek işlenen olay güvenli okumalı.
+      final hucre =
+          (aggregate(out, label: 'TEST')['hucreler'] as List).single as Map;
+      final akort = hucre['akort'] as Map;
+      expect(akort['olay'], 1);
+      expect((akort['ret'] as Map)['basari'], 0);
+    });
+
+    test('aynı WAV\'ı gösteren kayıt blokları dosyayı bir kez yükler', () {
+      final loads = <String>[];
+      Audio loader(ManifestRecording r) {
+        loads.add(r.path);
+        return Audio(Float64List(3 * _sr), _sr);
+      }
+
+      const ev = ManifestEvent(
+        id: 'e',
+        type: EventType.tuning,
+        targetMidi: 45,
+        stringIndex: 1,
+        refCents: 0,
+        refOnsetMs: 500,
+      );
+      final out = runEvaluation(
+        Manifest(
+          root: null,
+          recordings: [
+            // Aynı WAV'ın iki alışı: biri S bölümlü (oda tabanı S medyanı),
+            // diğeri S'siz (yedek p10); sonra başka bir dosya.
+            _rec('b1', const [ev], path: 'blok.wav', silenceEndMs: 1000),
+            _rec('b2', const [ev], path: 'blok.wav'),
+            _rec('c', const [ev], path: 'diger.wav'),
+          ],
+        ),
+        loadAudio: loader,
+        observationConfig: _obs,
+        engine: scripted(readoutCents: 0),
+      );
+      expect(loads, ['blok.wav', 'diger.wav']);
+      expect(out.tuning, hasLength(3));
+      expect(out.floorMethods, {
+        'S bölümü medyanı': 1,
+        'tüm kayıt p10 (yedek)': 2,
+      });
+      // sonuca ve rapora geçer
+      final res = aggregate(out, label: 'TEST');
+      expect((res['sayim'] as Map)['oda_tabani_yontemi'], {
+        'S bölümü medyanı': 1,
+        'tüm kayıt p10 (yedek)': 2,
+      });
+      expect(renderMarkdown(res, title: 'T'), contains('oda tabanı yöntemi'));
     });
   });
 }
