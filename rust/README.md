@@ -13,7 +13,7 @@ değildir, hiçbir ekran Rust'ı çağırmaz. Plan: vault'ta `🦀 Rust Planı �
 | `src/frb_generated.rs` | **üretilmiş**; elle düzenlenmez |
 | `flutter_rust_bridge.yaml` | codegen yapılandırması |
 | `deny.toml`, `about.toml` | lisans / açık / yasak-crate / kaynak kapısı; lisans listesi üretimi |
-| `third_party_licenses.json` | `cargo about` çıktısı (uygulamadaki lisans sayfasının girdisi, OST-076) |
+| `third_party_licenses.json` | `cargo about` çıktısı (uygulamadaki lisans sayfasının girdisi, OST-076); `about.json.hbs` şablonuyla üretilir, yerel yol içermez (OST-181) |
 
 Dart tarafı: `hook/build.dart` (native assets; Cargokit YOK) ve üretilmiş
 `lib/src/rust/` (elle düzenlenmez).
@@ -27,7 +27,7 @@ flutter_rust_bridge_codegen generate --config-file rust/flutter_rust_bridge.yaml
 # Rust kapıları
 (cd rust && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked)
 (cd rust && cargo deny check)
-(cd rust && cargo about generate --format json -o third_party_licenses.json)
+(cd rust && cargo about generate --locked about.json.hbs -o third_party_licenses.json)  # yol YAZMAZ (OST-181)
 
 # Dart ↔ Rust duman testi
 flutter test test/rust_smoke_test.dart

@@ -236,5 +236,68 @@ class CliTest(unittest.TestCase):
             self.assertNotEqual(self.run_cli(self.make(d, []), d)[0], 0)
 
 
+class LocalPathLeakTest(unittest.TestCase):
+    """OST-181: üretilmiş lisans dosyaları yerel (ev dizini) yol İÇEREMEZ; kullanıcı adı desen olarak yazılmaz."""
+
+    def root(self, rust_json=None, sbom=None):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        r = Path(tmp.name)
+        (r / "rust").mkdir()
+        (r / "sbom").mkdir()
+        if rust_json is not None:
+            (r / "rust" / "third_party_licenses.json").write_text(rust_json, encoding="utf-8")
+        if sbom is not None:
+            (r / "sbom" / "ostinato.cdx.json").write_text(sbom, encoding="utf-8")
+        return r
+
+    def test_clean_files_are_green(self):
+        r = self.root('{"licenses": [{"id": "MIT", "text": "free of charge"}]}', '{"components": []}')
+        self.assertEqual(cl.local_path_leaks(r), [])
+
+    def test_each_home_path_shape_is_red(self):
+        for leak in ("/Users/someone/.cargo/registry/src/x/LICENSE", "/home/someone/.cargo/registry/x",
+                     "C:\\\\Users\\\\someone\\\\.cargo\\\\x", "C:\\Users\\someone\\.cargo\\x"):
+            out = cl.local_path_leaks(self.root('{"source_path": "%s"}' % leak))
+            self.assertEqual(len(out), 1, leak)
+            self.assertIn("rust/third_party_licenses.json", out[0])
+
+    def test_the_message_never_echoes_the_path(self):
+        out = cl.local_path_leaks(self.root('{"source_path": "/Users/zzz-secret-name/x"}'))
+        self.assertNotIn("zzz-secret-name", " ".join(out))
+        self.assertIn("yerel yol", out[0])
+
+    def test_sbom_is_covered_too(self):
+        out = cl.local_path_leaks(self.root('{"licenses": []}', '{"x": "/Users/someone/y"}'))
+        self.assertTrue(out and "sbom/ostinato.cdx.json" in out[0], out)
+
+    def test_missing_files_are_not_a_leak(self):
+        self.assertEqual(cl.local_path_leaks(self.root()), [])
+
+    def test_the_committed_files_have_no_local_path(self):
+        self.assertEqual(cl.local_path_leaks(cl.ROOT), [])
+
+    def test_the_generator_template_writes_no_path_fields(self):
+        text = (cl.ROOT / "rust" / "about.json.hbs").read_text(encoding="utf-8")
+        for field in ("source_path", "manifest_path", "src_path"):
+            self.assertNotIn(field, text)
+        for needed in ("licenses", "used_by", "crate.name", "crate.version", "text"):
+            self.assertIn(needed, text)
+
+    def test_cli_is_red_on_a_leak_even_when_everything_else_is_fresh(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "pubspec.lock").write_text("a", encoding="utf-8")
+            (Path(d) / "rust").mkdir()
+            (Path(d) / "rust" / "third_party_licenses.json").write_text(
+                '{"source_path": "/Users/someone/x"}', encoding="utf-8")
+            sbom = {"components": [comp("a", MIT)],
+                    "metadata": {"properties": [{"name": "ostinato:input-sha256:pubspec.lock",
+                                                 "value": hashlib.sha256(b"a").hexdigest()}]}}
+            code, out = CliTest().run_cli(sbom, d)
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("yerel yol", out)
+        self.assertNotIn("someone", out)
+
+
 if __name__ == "__main__":
     unittest.main()
