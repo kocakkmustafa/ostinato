@@ -462,6 +462,11 @@ void main() {
       }
       await t.pumpAndSettle();
       expect(c.phase, PracticePhase.finished);
+      await waitFor(
+        t,
+        find.text(_notSaved),
+        what: 'the "not saved" notice after the failed write',
+      );
       expect(find.text(_notSaved), findsOneWidget);
       expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());

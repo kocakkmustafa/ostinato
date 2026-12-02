@@ -1714,6 +1714,11 @@ void main() {
       PracticeRunSummary s,
     ) async {
       await t.runAsync(() => mem.recordRun(id, s));
+      await recorded(t, mem);
+    }
+
+    /// The "recorded" call alone, then wait for the stage's re-read.
+    Future<void> recorded(WidgetTester t, _Memory mem) async {
       final readsBefore = mem.loadCalls;
       t
           .widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen))
@@ -1826,13 +1831,7 @@ void main() {
         lastRunAt: DateTime.utc(2026, 11, 1),
         passedAt: DateTime.utc(2026, 11, 1),
       );
-      t
-          .widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen))
-          .onRunRecorded!();
-      for (var i = 0; i < 4; i++) {
-        await t.runAsync(() => Future<void>.delayed(Duration.zero));
-        await t.pump();
-      }
+      await recorded(t, mem);
       await t.tap(find.byKey(const Key('stage-handle-other')));
       await settle(t);
       final inSession = shownSuggestions();
