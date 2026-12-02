@@ -17,31 +17,44 @@ import 'package:ostinato/app/ui_copy.dart';
 
 /// Voice / piano names, per language (case-insensitive).
 final Map<String, RegExp> _closedCourseNames = {
-  'tr': RegExp(r'\bses\b|piyano', caseSensitive: false),
+  'tr': RegExp(r'\bses\b|\bsesi\b|piyano', caseSensitive: false),
   'en': RegExp(r'\bvoice\b|\bpiano\b', caseSensitive: false),
   'es-419': RegExp(r'\bvoz\b|\bpiano\b|\bcanto\b', caseSensitive: false),
   'pt-BR': RegExp(r'\bvoz\b|\bpiano\b|\bcanto\b', caseSensitive: false),
-  'de': RegExp(r'Gesang|Stimme|Klavier|\bPiano\b', caseSensitive: false),
-  'fr': RegExp(r'\bchant\b|\bvoix\b|\bpiano\b', caseSensitive: false),
+  'de': RegExp(r'Gesang|Singen|Stimme|Klavier|\bPiano\b', caseSensitive: false),
+  'fr': RegExp(
+    r'\bchant\b|\bchanter\b|\bvoix\b|\bpiano\b',
+    caseSensitive: false,
+  ),
   'ja': RegExp('ボーカル|ボイス|声楽|歌|ピアノ'),
-  'ar': RegExp('الغناء|الصوت|البيانو|بيانو'),
-  'it': RegExp(r'\bvoce\b|\bcanto\b|pianoforte|\bpiano\b', caseSensitive: false),
-  'ko': RegExp('보컬|노래|피아노'),
+  // No leading "ال": the lam prefix ("للغناء") must match too.
+  'ar': RegExp('غناء|صوت|بيانو'),
+  'it': RegExp(
+    r'\bvoce\b|\bvocale\b|\bcanto\b|\bcantare\b|pianoforte|\bpiano\b',
+    caseSensitive: false,
+  ),
+  'ko': RegExp('보컬|노래|성악|목소리|피아노'),
   'id': RegExp(r'vokal|suara|\bpiano\b', caseSensitive: false),
-  'pl': RegExp('wokal|vokal|śpiew|fortepian|pianin', caseSensitive: false),
-  'hi': RegExp('गायन|आवाज़|आवाज|पियानो'),
+  'pl': RegExp(
+    'wokal|vokal|śpiew|\\bgłos|fortepian|pianin',
+    caseSensitive: false,
+  ),
+  'hi': RegExp('गायन|गाना|वोकल|आवाज़|आवाज|पियानो'),
   'zh-Hans': RegExp('声乐|人声|歌|钢琴'),
 };
 
 /// "Soon / in turn / later / will" per language (case-insensitive).
 final Map<String, RegExp> _promiseWords = {
-  'tr': RegExp(r'yakında|sırayla|sonra|eklenecek|açılacak', caseSensitive: false),
+  'tr': RegExp(
+    r'yakında|sırayla|sonra|eklenecek|açılacak|ilerleyen|ardından|gelecek',
+    caseSensitive: false,
+  ),
   'en': RegExp(
-    r'\bsoon\b|\bfollow|\bin turn\b|\blater\b|\bwill\b|\bnext release\b|coming',
+    r'\bsoon\b|\bfollow|\bin turn\b|\blater\b|\bwill\b|\bnext release\b|coming|\byet\b|\bcurrently\b|\bfor now\b|upcoming',
     caseSensitive: false,
   ),
   'es-419': RegExp(
-    r'pronto|luego|más adelante|después|se abrirán|se sumarán',
+    r'pronto|luego|más adelante|después|se abrirán|se sumarán|seguirán|\birán\b|vendrán',
     caseSensitive: false,
   ),
   'pt-BR': RegExp(
@@ -49,30 +62,31 @@ final Map<String, RegExp> _promiseWords = {
     caseSensitive: false,
   ),
   'de': RegExp(
-    r'\bbald\b|demnächst|danach|später|folgen',
+    r'\bbald\b|demnächst|danach|später|folgen|folgt|\bwerden\b|nach und nach',
     caseSensitive: false,
   ),
   'fr': RegExp(
-    r'bientôt|ensuite|plus tard|prochainement|suivront',
+    r'bientôt|ensuite|plus tard|prochainement|suivront|ouvriront|viendront',
     caseSensitive: false,
   ),
-  'ja': RegExp('まもなく|近日|順次|今後|のちほど|追って'),
-  'ar': RegExp('قريب|لاحق|تباع|سوف|سيتم|ستفتح'),
+  'ja': RegExp('まもなく|近日|順次|今後|のちほど|追って|予定|追加|後日'),
+  'ar': RegExp('قريب|لاحق|تباع|سوف|سيتم|ستفتح|ستُضاف|بعد ذلك'),
   'it': RegExp(
-    r'presto|prossimamente|dopo|in seguito|seguiranno',
+    r'presto|prossimamente|dopo|in seguito|seguiranno|a breve|più avanti|apriranno',
     caseSensitive: false,
   ),
-  'ko': RegExp('곧|순차|추후|나중|예정'),
+  'ko': RegExp('곧|순차|추후|나중|예정|차례로|이후|앞으로'),
   'id': RegExp(
-    r'segera|\bakan\b|nanti|menyusul|bertahap',
+    r'segera|\bakan\b|nanti|menyusul|bertahap|kemudian|mendatang|\bbelum\b',
     caseSensitive: false,
   ),
   'pl': RegExp(
-    r'wkrótce|później|kolejno|będą|następnie',
+    r'wkrótce|później|kolejno|będą|następnie|po kolei|stopniowo|niebawem',
     caseSensitive: false,
   ),
-  'hi': RegExp('जल्द|बाद में|क्रम से|आगे चलकर'),
-  'zh-Hans': RegExp('即将|很快|陆续|稍后|之后|将会|将在'),
+  // Hindi future endings (-ेंगे / -ेगा / -ेगी) as well as the "soon" words.
+  'hi': RegExp('जल्द|बाद में|क्रम से|आगे चलकर|ेंगे|ेगा|ेगी'),
+  'zh-Hans': RegExp('即将|很快|陆续|稍后|之后|将会|将在|逐步|后续|尚未|随后|依次'),
 };
 
 /// Positive twins: the guitar and the ear-training word in each language.
@@ -93,7 +107,8 @@ const Map<String, (String guitar, String ear)> _openCourseWords = {
   'zh-Hans': ('吉他', '听力'),
 };
 
-final RegExp _anyDigit = RegExp(r'[0-9٠-٩۰-۹०-९]');
+// Latin, Arabic-Indic, Extended Arabic-Indic, Devanagari and full-width digits.
+final RegExp _anyDigit = RegExp(r'[0-9٠-٩۰-۹०-९０-９]');
 
 Map<String, dynamic> _catalog(String tag) =>
     (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
@@ -145,7 +160,7 @@ void main() {
       test('$tag ${entry.key}: does not talk about legal assurance', () {
         final text = _text(tag, entry.value);
         expect(
-          RegExp(r'legal|hukuk|juríd|jurid|juridi|rechtlich|garant|法的|법적|hukum|\bprawn|कानूनी|法律|قانون', caseSensitive: false)
+          RegExp(r'legal|légal|yasal|güvence|hukuk|juríd|jurid|juridi|rechtlich|garant|法的|법적|hukum|\bprawn|कानूनी|法律|قانون', caseSensitive: false)
               .hasMatch(text),
           isFalse,
           reason: text,

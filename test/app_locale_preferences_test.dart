@@ -407,7 +407,9 @@ void main() {
 
   test('all fourteen packaged catalogs retain every exact source contract', () {
     expect(ostinatoSupportedLocales, hasLength(14));
-    expect(appMessageIds, hasLength(12065));
+    // OST-016 PR-2: +2 (new welcomeBody/homeIntro pairs; the two old pairs
+    // stay as orphans because tool/build_message_ids.py only adds).
+    expect(appMessageIds, hasLength(12067));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
