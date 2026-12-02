@@ -24,13 +24,24 @@ final class PathLayerData {
 }
 
 /// OST-UX-05d: "My path" (design 04, section 5.2): one scrolling, linear
-/// list. Path (level > module > lesson) first, then History. Nothing here is
-/// tappable except the retry after a failed read, so only that is a button.
+/// list. Path (level > module > lesson) first, then History. Tappable: the
+/// retry after a failed read and (OST-168) the rows of OPEN lessons, which lead
+/// to the lesson list; locked rows are never buttons.
 /// Locked / paid / not-measured are always words (and an icon), never only a
 /// colour. History is a read of the stored bests: no points, badges or
 /// streaks.
 class PathLayer extends StatefulWidget {
-  const PathLayer({super.key, required this.load, this.onReady});
+  const PathLayer({
+    super.key,
+    required this.load,
+    this.onReady,
+    this.onOpenLesson,
+  });
+
+  /// OST-168 (H-17): an OPEN lesson row is a button that calls this with the
+  /// lesson id (the host opens the lesson list). Null = rows stay plain text.
+  /// A LOCKED row is never a button (no dead button) and reads as locked.
+  final void Function(String lessonId)? onOpenLesson;
 
   /// Reads the records (throws on a read failure: not the same as empty).
   final Future<PathLayerData> Function() load;
@@ -309,48 +320,58 @@ class _PathLayerState extends State<PathLayer> {
     final status = _status(context, l);
     final paid = l.paid ? uiText(context, V1PaywallCopy.membershipMark) : null;
     final next = l.isNext ? uiText(context, V1CourseCopy.nextChip) : null;
+    final open = widget.onOpenLesson;
+    final tappable = !l.locked && open != null;
+    Widget wrap(Widget row) => tappable
+        ? Semantics(
+            button: true,
+            child: InkWell(onTap: () => open(l.id), child: row),
+          )
+        : row;
     return MergeSemantics(
-      child: ConstrainedBox(
-        key: Key('stage-path-lesson-${l.id}'),
-        constraints: const BoxConstraints(minHeight: 48),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Icon(
-                l.locked ? Icons.lock_outline : Icons.circle_outlined,
-                size: 16,
-                color: palette.textMuted,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      next == null ? title : '$next: $title',
-                      style: hankenText(size: 14),
-                    ),
-                    Text(
-                      status,
-                      key: Key('stage-path-status-${l.id}'),
-                      style: monoText(size: 10.5),
-                    ),
-                  ],
+      child: wrap(
+        ConstrainedBox(
+          key: Key('stage-path-lesson-${l.id}'),
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Icon(
+                  l.locked ? Icons.lock_outline : Icons.circle_outlined,
+                  size: 16,
+                  color: palette.textMuted,
                 ),
-              ),
-              if (paid != null) ...<Widget>[
                 const SizedBox(width: 8),
-                Icon(Icons.lock_outline, size: 14, color: palette.textMuted),
-                const SizedBox(width: 2),
-                Text(
-                  paid,
-                  key: Key('stage-path-paid-${l.id}'),
-                  style: monoText(size: 10, color: palette.textMuted),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        next == null ? title : '$next: $title',
+                        style: hankenText(size: 14),
+                      ),
+                      Text(
+                        status,
+                        key: Key('stage-path-status-${l.id}'),
+                        style: monoText(size: 10.5),
+                      ),
+                    ],
+                  ),
                 ),
+                if (paid != null) ...<Widget>[
+                  const SizedBox(width: 8),
+                  Icon(Icons.lock_outline, size: 14, color: palette.textMuted),
+                  const SizedBox(width: 2),
+                  Text(
+                    paid,
+                    key: Key('stage-path-paid-${l.id}'),
+                    style: monoText(size: 10, color: palette.textMuted),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

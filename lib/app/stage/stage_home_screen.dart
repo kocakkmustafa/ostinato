@@ -742,6 +742,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         key: const Key('stage-path-layer'),
         load: () => _loadPath(data),
         onReady: () => _focusFirst(StageLayer.path),
+        onOpenLesson: (_) => _openLessonList(),
       );
     }
     if (l == StageLayer.setup) return _deviceLayer(context);
@@ -926,8 +927,39 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     );
   }
 
+  /// OST-168 (H-17): an open "My path" row leads to the guitar lesson list
+  /// (the list the library path uses); the layer closes behind it and back
+  /// returns to the stage. Runs from the list count toward the weekly goal like
+  /// stage runs, and the stage re-reads its progress on return.
+  Future<void> _openLessonList() async {
+    _closeLayer();
+    final catalog = widget.catalog;
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => V1PracticeListScreen(
+          catalog: catalog == null ? null : Future.value(catalog),
+          progressFactory: widget.progressFactory,
+          checksFactory: widget.checksFactory,
+          setupStore: widget.setupStore,
+          paidFeaturesAvailable: widget.paidFeaturesAvailable,
+          onSessionFinished: (e) => _recordWeekly(
+            e,
+            e.course == 'ear' ? PracticeCourse.ear : PracticeCourse.guitar,
+          ),
+        ),
+      ),
+    );
+    if (mounted) await _afterRun();
+  }
+
   Widget _earScreen() => V1PracticeListScreen(
     course: 'ear',
+    // The stage's own stores (when injected) like the guitar list: without
+    // them the list opens the device's real stores, whose async failure in a
+    // test lands in whatever case runs at that moment.
+    progressFactory: widget.progressFactory,
+    checksFactory: widget.checksFactory,
+    setupStore: widget.setupStore,
     onSessionFinished: (e) => _recordWeekly(e, PracticeCourse.ear),
   );
 
