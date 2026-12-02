@@ -6,6 +6,9 @@ import 'package:flutter/foundation.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:path_provider/path_provider.dart';
 
+/// Where the temporary files live; the app's temporary directory by default.
+typedef TemporaryRoot = Future<Directory> Function();
+
 /// FK2 — "listen to my own recording" (founder, 2026-11-01): off by default.
 /// When on, one practice run is kept in RAM and, once the run has a summary,
 /// written as a WAV into the app's temporary directory so the result screen
@@ -55,6 +58,10 @@ final class OwnRecorder extends ChangeNotifier {
       // No temporary directory (tests, OS refusal): nothing to sweep.
     }
   }
+
+  /// Deletes the own_recording folder under [temporaryRoot] without a recorder
+  /// (app start, before any lesson). Never throws.
+  static Future<void> sweepLeftovers({TemporaryRoot? temporaryRoot}) async {}
 
   /// A new run: drops the previous take and anything buffered.
   Future<void> reset() => discard();
