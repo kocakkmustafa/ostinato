@@ -12087,6 +12087,7 @@
     "6d309a32b9cb1aa9": "In measured practice the microphone listens to the notes you play and the rhythms you clap. Audio is processed on this device and is not sent. What you play is not recorded unless you turn on listening back to your own recording; then it is kept only in this device's temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission at your first measured lesson. Without it you can still read the lessons and use the self-checks.",
     "5b8399654150300d": "Practice paused. The time you were away is not counted.",
     "5725c634121545bf": "Continue from the start of this bar",
-    "d6afd29f1b1cdfbe": "Start over"
+    "d6afd29f1b1cdfbe": "Start over",
+    "e4303632be4de254": "Stop and check the setup"
   }
 }
