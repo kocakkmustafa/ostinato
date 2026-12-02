@@ -73,6 +73,15 @@ class ClassifyTest(unittest.TestCase):
                 'General Public License, Version 3.0, or any later versions of those licenses.\n')
         self.assertEqual(cl.classify(text), {"MPL-2.0"})
 
+    def test_ofl_permission_clause_is_not_mit(self):
+        # OFL-1.1 "Permission is hereby granted, free of charge, to any person obtaining a copy of the
+        # Font Software" cümlesini taşır; bu MIT DEĞİLDİR.
+        ofl = ("SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\nPERMISSION & CONDITIONS\n"
+               "Permission is hereby granted, free of charge, to any person obtaining a copy of the "
+               "Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell "
+               "modified and unmodified copies of the Font Software, subject to the following conditions:\n")
+        self.assertEqual(cl.classify(ofl), {"OFL-1.1"})
+
     def test_real_gpl_text_next_to_mpl_is_still_caught(self):
         self.assertIn("GPL-3.0", cl.classify(MPL2 + GPL3))
 
@@ -103,6 +112,25 @@ class PolicyTest(unittest.TestCase):
         self.assertTrue(self.v([c]))
         ok = {"name": "y", "version": "1", "licenses": [{"license": {"id": "MIT"}}]}
         self.assertEqual(self.v([ok]), [])
+
+    def test_unmapped_licenseref_is_red_and_accepted_licenseref_is_green(self):
+        c = {"name": "gms", "version": "1", "licenses": [{"license": {"name": "LicenseRef-unmapped:Foo"}}]}
+        out = self.v([c])
+        self.assertTrue(out)
+        self.assertIn("bilinmiyor", out[0])
+        pol = dict(POLICY, accepted_licenserefs={"LicenseRef-Android-SDK-License": "Google ikili SDK şartları"})
+        ok = {"name": "gms", "version": "1", "licenses": [{"license": {"name": "LicenseRef-Android-SDK-License"}}]}
+        self.assertEqual(self.v([ok], pol), [])
+        self.assertTrue(self.v([ok]))  # politikada kabul edilmemişse kırmızı
+
+    def test_dual_licensed_component_needs_an_explicit_exception(self):
+        # GPL-2.0 + classpath exception / MIT çift lisansı: sessiz geçmez, gerekçeli istisna ister.
+        c = {"name": "checker-compat-qual", "version": "2.5.3",
+             "licenses": [{"license": {"id": "GPL-2.0-with-classpath-exception"}}, {"license": {"id": "MIT"}}]}
+        self.assertTrue(self.v([c]))
+        pol = dict(POLICY, exceptions=[{"package": "checker-compat-qual", "version": "2.5.3",
+                                        "reason": "çift lisans, MIT seçildi", "date": "2026-12-02"}])
+        self.assertEqual(self.v([c], pol), [])
 
     def test_first_party_packages_carry_the_policy_licenseref(self):
         pol = dict(POLICY, first_party={"packages": ["motion_core"],

@@ -14,5 +14,16 @@
      "reason": "MPL-2.0 zayıf copyleft (dosya düzeyi), yasak aile DEĞİL; yalnız Linux masaüstü eklentisi, mobil ikiliye girmez. LICENSE metni 'Secondary License' tanımında GPL/LGPL/AGPL'yi anar: bu atıftır, lisans değildir (check_licenses.classify bunu ayıklar).",
      "date": "2026-12-02"}
   ],
-  "exceptions": []
+  "accepted_licenserefs": {
+    "LicenseRef-Android-SDK-License": "Google'ın Android SDK Lisansı (POM: 'Android Software Development Kit License'; play-services-*, billing, age-signals). Copyleft DEĞİL, yeniden dağıtımı ikili hâlde Google dağıtır; GPL/AGPL/LGPL ailesi değil. Hukuki görüş değil (OST-018/F-6).",
+    "LicenseRef-Play-Core-SDK-ToS": "Google Play Core SDK Hizmet Şartları (POM: 'Play Core Software Development Kit Terms of Service'; com.google.android.play:core-common). Copyleft DEĞİL. Hukuki görüş değil (OST-018/F-6)."
+  },
+  "exceptions": [
+    {"package": "checker-compat-qual", "version": "2.5.3",
+     "reason": "ÇİFT LİSANS: POM 'GPL-2.0 with the classpath exception' VE 'MIT' sunar; MIT seçilir (yalnız anotasyon kitaplığı, çalışma zamanı kodu yok). GPL seçeneği kullanılmaz.",
+     "date": "2026-12-02"},
+    {"package": "pose_landmarker_full", "version": "float16/1",
+     "reason": "Model dosyasının lisansı RESMÎ Google kaynağından DOĞRULANAMADI (2026-12-02): resmî belgeler lisans yazmıyor, model kartı PDF'i okunamadı; yalnız üçüncü taraf Hugging Face yansısı 'apache-2.0' diyor. 'doğrulamadım'; hukuk incelemesi OST-018/F-6'da. Yasak aile değil olarak varsayılmaz, açıkça işaretlenir.",
+     "date": "2026-12-02"}
+  ]
 }

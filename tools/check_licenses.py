@@ -77,6 +77,7 @@ def classify(text):
         found.add("CC0-1.0")
     if "sil open font license" in t:
         found.add("OFL-1.1")
+        found.discard("MIT")  # OFL izin cümlesi ("...copy of the Font Software") MIT değildir
     if "altered source versions must be plainly marked" in t:
         found.add("Zlib")
     if "boost software license" in t:
@@ -132,11 +133,20 @@ def violations(components, policy):
         if _exception_for(comp, policy):
             continue
         ids = component_ids(comp, policy)
+        # LicenseRef-* yalnız birinci taraf ya da politikada GEREKÇEYLE kabul edilmişse geçerlidir;
+        # eşlenemeyen ad ("LicenseRef-unmapped:…") sessizce geçmez.
+        fp_ref = (policy.get("first_party") or {}).get("spdx")
+        accepted = set(policy.get("accepted_licenserefs", {})) | ({fp_ref} if fp_ref else set())
+        refs = {i for i in ids if i.startswith("LicenseRef")}
+        rejected = refs - accepted
+        if rejected:
+            out.append(f"bilinmiyor: {who} kabul edilmemiş/eşlenemeyen lisans adı: {', '.join(sorted(rejected))}")
+        spdx_ids = ids - refs
         if not ids:
             if policy.get("unknown_denied", True):
                 out.append(f"bilinmiyor: {who} lisansı sınıflanamadı (yasak; istisna paket@sürüm + gerekçe + tarih ister)")
             continue
-        bad = sorted(i for i in ids if _denied(i, policy))
+        bad = sorted(i for i in spdx_ids if _denied(i, policy))
         if bad:
             out.append(f"yasak lisans: {who} → {', '.join(bad)}")
     return out
