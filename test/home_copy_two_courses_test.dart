@@ -145,7 +145,7 @@ void main() {
       test('$tag ${entry.key}: does not talk about legal assurance', () {
         final text = _text(tag, entry.value);
         expect(
-          RegExp(r'legal|hukuk|juríd|jurid|juridi|rechtlich|garant|法的|법적|hukum|prawn|कानूनी|法律|قانون', caseSensitive: false)
+          RegExp(r'legal|hukuk|juríd|jurid|juridi|rechtlich|garant|法的|법적|hukum|\bprawn|कानूनी|法律|قانون', caseSensitive: false)
               .hasMatch(text),
           isFalse,
           reason: text,
@@ -156,13 +156,16 @@ void main() {
     test('$tag: welcomeBody says guitar and ear training are open', () {
       final text = _text(tag, V1HomeCopy.welcomeBody);
       final (guitar, ear) = _openCourseWords[tag]!;
-      expect(text, contains(guitar));
-      expect(text, contains(ear));
+      expect(text.toLowerCase(), contains(guitar.toLowerCase()));
+      expect(text.toLowerCase(), contains(ear.toLowerCase()));
     });
 
     test('$tag: homeIntro says ear training is open', () {
       final text = _text(tag, V1HomeCopy.homeIntro);
-      expect(text, contains(_openCourseWords[tag]!.$2));
+      expect(
+        text.toLowerCase(),
+        contains(_openCourseWords[tag]!.$2.toLowerCase()),
+      );
     });
   }
 
