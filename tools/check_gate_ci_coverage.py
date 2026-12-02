@@ -72,9 +72,19 @@ def step_block(job_text, step_name):
     return m.group(0) if m else None
 
 
+def uncomment(text):
+    """YAML yorum satırları komut SAYILMAZ: yorumlanmış bir
+    "bash tools/run_gates.sh --set py" satırı kapıyı bağlamış görünmesin."""
+    if text is None:
+        return None
+    return "\n".join(ln for ln in text.splitlines()
+                     if not ln.lstrip().startswith("#")) + "\n"
+
+
 def evaluate(gates, checks_text, heavy_text):
     """Saf işlev: (sorunlar, tablo_satırları[(ad, küme, iş, adım)])."""
     problems, table = [], []
+    checks_text, heavy_text = uncomment(checks_text), uncomment(heavy_text)
     py_job = job_block(checks_text, "gates-py") if checks_text else None
     gates_job = job_block(checks_text, "gates") if checks_text else None
     if py_job is None or PY_COMMAND not in py_job:
@@ -146,6 +156,11 @@ def selftest():
         p, _ = evaluate(gates, good_checks, None)
         if not p:
             bad.append("heavy iş akışı yokken yeşil kaldı")
+        p, _ = evaluate(gates, good_checks.replace(
+            "      - run: bash tools/run_gates.sh --set py",
+            "      # - run: bash tools/run_gates.sh --set py"), good_heavy)
+        if not p:
+            bad.append("YORUM satırındaki py komutu işi bağlamış sayıldı")
         p, _ = evaluate(gates + [("yeni", "dart")], good_checks, good_heavy)
         if not p:
             bad.append("eşlemesiz yeni dart kapısı yeşil kaldı")

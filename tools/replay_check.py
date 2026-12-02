@@ -150,7 +150,10 @@ def main():
                  if imap.get(os.path.basename(f).split(".")[0]) == inst][:3]
         print(f"\n═══ {inst} ({len(files)} fixture ile replay) ═══")
         if not files:
-            print("  fixture yok"); continue
+            # Boş fixture yeşil DEĞİL: ölü-faz denetimi hiç koşmadı (OST-117 gözden geçirme).
+            print("  ⛔ fixture YOK — replay bu çalgıda hiçbir şey sınamadı")
+            rc = 1
+            continue
 
         playing = audio_windows(AUDIO_BY_INSTRUMENT.get(inst, "AF-001-clean-sustained-a4"))
         silent = audio_windows(SILENT_FIXTURE)

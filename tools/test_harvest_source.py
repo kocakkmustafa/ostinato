@@ -100,8 +100,19 @@ class GatesTurnRedOnKnownSabotage(unittest.TestCase):
         self.assertIn("İKİZ YOK", out)
 
     def test_end_to_end_chain_without_hold_windows_is_red(self):
-        rc, _ = run_gate("verify_end_to_end_session.py", sabotage="no_hold_windows")
+        rc, out = run_gate("verify_end_to_end_session.py", sabotage="no_hold_windows")
         self.assertNotEqual(rc, 0)
+        self.assertIn("hold-penceresi olan ATTESTED take YOK", out)
+
+    def test_fixture_inventory_with_no_frames_is_red(self):
+        # Boş fikstür "0 live" ile sessizce geçmemeli (gözden geçirme bulgusu).
+        rc, out = run_gate("fixture_check.py", sabotage="empty_frames")
+        self.assertNotEqual(rc, 0, out[-800:])
+
+    def test_replay_with_no_frames_is_red(self):
+        rc, out = run_gate("replay_check.py", sabotage="empty_frames")
+        self.assertNotEqual(rc, 0, out[-800:])
+        self.assertIn("HİÇ ATEŞLENMEDİ", out)
 
     def test_contract_builder_logic_catches_a_wrong_band(self):
         # Üretici sabotajı: bir take'in hold-penceresi eğimi kayınca bant beklenenle uyuşmaz.

@@ -19,6 +19,10 @@ Sentetik kip "gerçek karelerde sınandı" demek değildir: sayıların gerçek 
 | 5 | fixture envanteri | `fixture_check.py` | ruleset metrikleri arkasında çalışan motor var | 9 poz metriği sentetik tam-alan taramasında hesaplanabiliyor | gerçek karede dağılım | duruş ruleset'i |
 | 6 | replay (3 çalgı) | `replay_check.py` | her fazın giriş koşulu ateşlenebiliyor (ölü faz yok), sessizlikte kapı açık değil | tam-alan taramada her faz ateşleniyor | gerçek akışta ateşleme oranı | duruş ruleset'i |
 
+Sabotaj sınıfları (`harvest_source.SABOTAGES`, hepsi `test_harvest_source.py`de): `hold_over_threshold`, `never_over_threshold`,
+`no_hold_windows`, `shifted_band` (sözleşme/gözlem/ikiz/uçtan-uca kapıları) ve `empty_frames` (fixture envanteri + replay: boş fikstür
+yeşil sayılmaz; replay'de eskiden "fixture yok" rc 0 ile geçiyordu, OST-117 gözden geçirmesiyle rc 1 oldu).
+
 Ek: MUT-A (`gate_mutation_test.py`) tabanında gözlem kapısı var; kapı sentetik kipte yeşil olunca MUT-A tabanı da yeşildir.
 
 **Kapı ↔ özellik** sütunu OST-117 okumasından çıkarıldı (Kılavuz §4 K1 kapsamı: "iki kurulum dersinde kamera"; ses/piyano kursları 2.x). Kesin eşleme Yönetim'in doğrulamasındadır.

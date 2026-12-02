@@ -35,7 +35,8 @@ SWEEP_FILES_PER_INSTRUMENT = 4
 SEED = 20261202
 
 # Sabotajlar (testler için): kapının KIRMIZI yanabildiğini kanıtlar.
-SABOTAGES = ("hold_over_threshold", "never_over_threshold", "no_hold_windows", "shifted_band")
+SABOTAGES = ("hold_over_threshold", "never_over_threshold", "no_hold_windows", "shifted_band",
+             "empty_frames")
 
 _tmp = None
 
@@ -111,6 +112,8 @@ def build(root, sabotage=None):
             if sabotage == "shifted_band" and k == 0:
                 base += 4.0                           # bant medyanı beklenenden kayar
             frames = _video(rng, base, bar, 0.6 * bar, sabotage)
+            if sabotage == "empty_frames":
+                frames = []           # taranacak kare YOK: boş fikstür yeşil sayılmamalı
             (root / "landmarks" / f"{vid}.full.json").write_text(
                 json.dumps({"frames": frames}, separators=(",", ":")), encoding="utf-8")
             row = {"videoId": vid}
@@ -126,6 +129,8 @@ def build(root, sabotage=None):
                 continue
             frames = [{"t": int(i * 1000 / FPS), "detected": True,
                        "world": pose(rng, rng.uniform(0.0, 45.0))} for i in range(N_FRAMES)]
+            if sabotage == "empty_frames":
+                frames = []           # taranacak kare YOK: boş fikstür yeşil sayılmamalı
             (root / "landmarks" / f"{vid}.full.json").write_text(
                 json.dumps({"frames": frames}, separators=(",", ":")), encoding="utf-8")
     return ref_ids

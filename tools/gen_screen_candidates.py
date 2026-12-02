@@ -89,12 +89,12 @@ NOT_A_DESTINATION = {
                              "widget testi var — dokunarak GİDİLEN bir hedef değil",
     "OstinatoAudioRoot": "kök sarmalayıcı (`main.dart:49`) — kullanıcı ona "
                          "gitmez, uygulama onunla başlar",
-    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:127`) "
+    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:142`) "
                            "— bugünkü ürün yüzeyinde yok",
     "StudyReviewPage": "`ostinatoLegacyWrittenCoursesVisible=false` "
-                       "(`ostinato_release_policy.dart:14`); OST-070 PR 2 ile kalkacak",
+                       "(`ostinato_release_policy.dart:22`); OST-070 PR 2 ile kalkacak",
     "RecallLessonPage": "`ostinatoLegacyWrittenCoursesVisible=false` "
-                        "(`ostinato_release_policy.dart:14`); OST-070 PR 2 ile kalkacak",
+                        "(`ostinato_release_policy.dart:22`); OST-070 PR 2 ile kalkacak",
 }
 
 
