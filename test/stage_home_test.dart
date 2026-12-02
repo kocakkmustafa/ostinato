@@ -2243,9 +2243,9 @@ void main() {
     });
 
     testWidgets('olcut7: a linear list for assistive technology: level > '
-        'module > lesson, no map component, no sort keys, rows not buttons', (
-      t,
-    ) async {
+        'module > lesson, no map component, no sort keys; an open row is a '
+        'button since OST-168 (locked rows stay plain, see '
+        'stage_lesson_list_test)', (t) async {
       final sem = t.ensureSemantics();
       final rig = _Rig();
       await boot(
@@ -2290,7 +2290,10 @@ void main() {
       final row = t.getSemantics(
         find.byKey(Key('stage-path-lesson-${firstLesson.id}')),
       );
-      expect(row.flagsCollection.isButton, isFalse);
+      // OST-168 (H-17): the first lesson is open, so its row now leads to the
+      // lesson list and is a named button; locked rows are covered in
+      // stage_lesson_list_test.
+      expect(row.flagsCollection.isButton, isTrue);
       sem.dispose();
       await _dispose(t, rig);
     });

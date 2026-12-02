@@ -4,7 +4,6 @@
 // to the stage. A LOCKED row is not a button (no dead button) and reads as
 // locked to a screen reader. No new string: the row keeps its own label.
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/content.dart';
