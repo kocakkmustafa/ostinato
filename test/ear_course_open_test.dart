@@ -118,7 +118,12 @@ void main() {
     );
     expect(find.textContaining('All 50 lessons of the ear'), findsOneWidget);
     expect(find.text(V1CourseCopy.chipDrillReady.$1), findsWidgets);
-    expect(find.text(V1CourseCopy.chipDrill.$1), findsNothing);
+    // 1.0.3: no "coming soon" wording in the open ear course (the old
+    // drill-soon chip text is gone; see open_courses_no_coming_soon_test).
+    expect(
+      find.textContaining(RegExp('coming soon|yakında', caseSensitive: false)),
+      findsNothing,
+    );
   });
 
   testWidgets('reader: a drill-only ear lesson says nothing about a guitar', (

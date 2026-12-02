@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.2+11
+version: 1.0.3+12
 
 environment:
   sdk: ^3.11.0
@@ -42,7 +42,7 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_account
-      ref: 5b15308ea2a89dd5adebe29635f8e7b18fff68e4
+      ref: aad116d09a2778a7e1e9b3fea11445b17337454e
   ostinato_posture:
     path: packages/ostinato_posture
   # OST-P0-002 (2026-08-19): şimdiye kadar `ostinato_audio` yalnız KENDİ
@@ -59,25 +59,25 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_core
-      ref: 5b15308ea2a89dd5adebe29635f8e7b18fff68e4
+      ref: aad116d09a2778a7e1e9b3fea11445b17337454e
   # Flutter bundle bytes are checked by the same pinned Core content contract.
   # Production manifests and media playback remain separate acceptance gates.
   motion_content:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_content
-      ref: 5b15308ea2a89dd5adebe29635f8e7b18fff68e4
+      ref: aad116d09a2778a7e1e9b3fea11445b17337454e
   motion_camera:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
-      ref: 5b15308ea2a89dd5adebe29635f8e7b18fff68e4
+      ref: aad116d09a2778a7e1e9b3fea11445b17337454e
       path: packages/motion_camera
   # Core R1+ lesson lock (isLessonUnlocked); same pin as motion_account.
   motion_entitlements:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_entitlements
-      ref: 5b15308ea2a89dd5adebe29635f8e7b18fff68e4
+      ref: aad116d09a2778a7e1e9b3fea11445b17337454e
 
   permission_handler: ^12.0.3
 

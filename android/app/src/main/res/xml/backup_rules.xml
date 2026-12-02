@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Auto Backup rules for Android 11 and lower (android:fullBackupContent).
+  DEN-GV-04: keep the sign-in session out of backups. FlutterSharedPreferences.xml
+  holds only the Supabase session and its PKCE code verifier (supabase_flutter is
+  the only writer); local progress under files/ is still backed up.
+  Docs: https://developer.android.com/identity/data/autobackup
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="FlutterSharedPreferences.xml"/>
+</full-backup-content>

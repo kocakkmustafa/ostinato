@@ -1,5 +1,6 @@
 // v1 store scope (founder, 2026-11-02): the v1 guitar course is open; voice
-// and piano say "Coming soon"; ear training opens after its microphone
+// and piano have no entry at all (1.0.3: the "Coming soon" cards and pages
+// were removed, Apple 2.3); ear training opens after its microphone
 // measurement (founder, 2026-11-03); the pre-v1 written courses (60-lesson guitar
 // journey, ukulele, bass, voice, piano) and the written recall page that
 // links to them are not reachable from home, library or the guitar page.
@@ -12,7 +13,6 @@ import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
-import 'package:ostinato/app/screens/coming_soon_instrument_screen.dart';
 import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 
@@ -117,10 +117,19 @@ void main() {
       }
       expect(find.textContaining('Ukulele'), findsNothing);
       expect(find.textContaining('Bass'), findsNothing);
-      // Voice and piano keep the v1 "Coming soon" line.
-      expect(find.byKey(const Key('coming-soon-voice')), findsOneWidget);
-      expect(find.byKey(const Key('coming-soon-piano')), findsOneWidget);
+      // 1.0.3: voice and piano have no card, no "Coming soon" line and no
+      // starter row; the guitar card is the control that the screen drew.
       expect(find.byKey(const Key('guitar-card-measured')), findsOneWidget);
+      for (final id in ['voice', 'piano']) {
+        expect(find.byKey(Key('coming-soon-$id')), findsNothing, reason: id);
+        expect(find.byKey(Key('starter-$id')), findsNothing, reason: id);
+        final d = repo.disciplines.firstWhere((d) => d.id == id);
+        expect(find.text(d.displayName), findsNothing, reason: id);
+        expect(find.text(d.displayName.toUpperCase()), findsNothing);
+      }
+      expect(find.byKey(const Key('starter-guitar')), findsOneWidget);
+      expect(find.textContaining('Coming soon'), findsNothing);
+      expect(find.textContaining('Yakında'), findsNothing);
       // Ear training has its own card (a course, not an instrument).
       expect(find.byKey(const Key('ear-training-entry')), findsOneWidget);
       expect(find.byKey(const Key('ear-card-next')), findsOneWidget);
@@ -202,8 +211,11 @@ void main() {
 
     // Store review 2026-11-02 (screens 38–42): voice and piano opened a
     // "Foundations" course of nine posture-reference lessons.
+    // 1.0.3: the "Coming soon" page is gone. The library links no such card;
+    // the route guard still renders nothing (no lessons, no course) rather
+    // than a half-open course.
     for (final id in ['voice', 'piano']) {
-      testWidgets('$id page is a Coming soon page with no lessons', (
+      testWidgets('$id route renders no page, no lessons, no Coming soon', (
         tester,
       ) async {
         tester.view.physicalSize = const Size(390, 3000);
@@ -219,12 +231,9 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.byKey(Key('coming-soon-page-$id')), findsOneWidget);
-        expect(find.byKey(const Key('coming-soon-line')), findsOneWidget);
-        expect(
-          find.text(ComingSoonInstrumentScreen.coverage(id)!.$1),
-          findsOneWidget,
-        );
+        expect(find.byType(Scaffold), findsNothing);
+        expect(find.byKey(Key('coming-soon-page-$id')), findsNothing);
+        expect(find.textContaining('Coming soon'), findsNothing);
         // No course or lesson entries (they carry a chevron).
         expect(find.byIcon(Icons.chevron_right), findsNothing);
         expect(find.text('Foundations'), findsNothing);

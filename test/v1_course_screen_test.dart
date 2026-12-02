@@ -402,18 +402,20 @@ void main() {
     // Module 1 (the next lesson's) is expanded.
     String chip(String id) =>
         tester.widget<Text>(find.byKey(Key('v1-course-chip-$id'))).data!;
-    expect(chip('gtr-s1-m01-01'), 'Reading · on-screen exercise coming soon');
-    expect(chip('gtr-s1-m01-02'), 'Checklist · camera check coming soon');
+    // 1.0.3: lessons whose measurement is not in this build show the plain
+    // self-check chip; no "coming soon" wording in the open course.
+    expect(chip('gtr-s1-m01-01'), 'Self-check');
+    expect(chip('gtr-s1-m01-02'), 'Self-check');
     expect(chip('gtr-s1-m01-04'), 'Tuner');
-    expect(chip('gtr-s1-m01-06'), 'Self-check · mic feedback coming soon');
+    expect(chip('gtr-s1-m01-06'), 'Self-check');
     expect(chip('gtr-s1-m01-07'), 'Measured');
     expect(find.text('Open · 0 of 8 done'), findsOneWidget);
     // Module 4 is locked; its chord lessons are self-checks and its gate is
     // held.
     await tester.tap(find.byKey(const Key('v1-course-unit-gtr-s1-m04')));
     await tester.pumpAndSettle();
-    expect(chip('gtr-s1-m04-01'), 'Self-check · mic feedback coming soon');
-    expect(chip('gtr-s1-m04-11'), 'Checkpoint held · measurement coming soon');
+    expect(chip('gtr-s1-m04-01'), 'Self-check');
+    expect(chip('gtr-s1-m04-11'), 'Self-check');
     expect(
       tester
           .widget<Text>(find.byKey(const Key('v1-course-status-gtr-s1-m04-11')))
@@ -442,7 +444,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(V1LessonReaderScreen), findsOneWidget);
     expect(
-      find.textContaining('Microphone feedback for this lesson is coming soon'),
+      find.textContaining('This lesson is a self-check. Tick the list as you go'),
       findsOneWidget,
     );
     expect(find.byKey(const Key('v1-reader-reference')), findsOneWidget);

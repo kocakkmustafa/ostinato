@@ -95,7 +95,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
 
   Future<void> _openGoalSheet(WeeklyGoalStatus status) async {
     final rules = _store!.rules;
-    final choice = await showModalBottomSheet<Object>(
+    final choice = await showModalBottomSheet<int>(
       context: context,
       showDragHandle: true,
       builder: (sheet) => SafeArea(
@@ -132,31 +132,14 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                     ),
                 ],
               ),
-              const Divider(height: 28),
-              OutlinedButton.icon(
-                key: const Key('weekly-goal-voice-rest'),
-                icon: const Icon(Icons.bedtime_outlined),
-                label: Text(uiText(sheet, RetentionCopy.voiceRest)),
-                onPressed: () => Navigator.of(sheet).pop('rest'),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                uiText(sheet, RetentionCopy.voiceRestNote),
-                style: hankenText(size: 12, height: 1.4),
-              ),
             ],
           ),
         ),
       ),
     );
     if (!mounted) return;
-    if (choice is int && choice != status.goal) {
+    if (choice != null && choice != status.goal) {
       await _write((s) => s.setGoal(choice));
-    } else if (choice == 'rest') {
-      await _write(
-        (s) => s.recordVoiceRestDay(),
-        done: RetentionCopy.offAppSaved,
-      );
     }
   }
 

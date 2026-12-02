@@ -148,4 +148,30 @@ void main() {
     expect(find.text('Saved for today.'), findsOneWidget);
     expect(find.textContaining('wrong', findRichText: true), findsNothing);
   });
+
+  // 1.0.3 (Apple 2.3): the voice course is not open in this release, so the
+  // goal sheet must not offer a voice rest day or mention a voice course.
+  testWidgets('goal sheet offers only goal choices, no voice rest day', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: WeeklyGoalCard(storeFactory: (_) => store()),
+          ),
+        ),
+      ),
+    );
+    await settle(tester);
+    await tester.runAsync(
+      () => tester.tap(find.byKey(const Key('weekly-goal-settings'))),
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Sessions per week'), findsOneWidget);
+    expect(find.byKey(const Key('weekly-goal-option-3')), findsOneWidget);
+    expect(find.byKey(const Key('weekly-goal-voice-rest')), findsNothing);
+    expect(find.textContaining('Voice', findRichText: true), findsNothing);
+    expect(find.textContaining('rest day', findRichText: true), findsNothing);
+  });
 }
