@@ -16,6 +16,7 @@ import 'account_ownership_epoch.dart';
 import 'age_gate_store.dart';
 import 'app_locale.dart';
 import 'app_locale_preferences.dart';
+import 'membership_record_store.dart';
 import 'membership_resume.dart';
 import 'ostinato_membership_page.dart';
 import 'ostinato_paid_access.dart';
@@ -54,11 +55,18 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   final ageGate = AgeGateStore(directory: supportRoot);
   final consentTokens = ConsentTokenStore(directory: supportRoot);
   final ageBlocked = await ageGate.read();
-  Future<void> clearLocalAccountData(String userId) =>
-      deleteAccountData(supportRoot, userId);
-
-  // Skeleton: the cache is not yet backed by the device file.
-  final membershipCache = MotionMembershipCache();
+  // DEN-KT-03 (OST-083): Ostinato opts into Core's membership cache. The last
+  // server-verified answer lives in a file on the device (answer only, no
+  // token or receipt) so paid content can open at once and offline for seven
+  // days. Core forgets it on sign-out and on a change of account; both account
+  // deletion paths below forget it before they erase local data.
+  final membershipCache = MotionMembershipCache(
+    store: OstinatoMembershipRecordStore(directory: supportRoot),
+  );
+  Future<void> clearLocalAccountData(String userId) => forgetMembershipThen(
+    membershipCache,
+    () => deleteAccountData(supportRoot, userId),
+  );
   final start =
       startRuntime ??
       ({
@@ -75,7 +83,10 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         membershipCache: membershipCache,
       );
   final runtime = await start(
-    onDeletedAccount: coordinator.eraseConfirmed,
+    onDeletedAccount: (userId) => forgetMembershipThen(
+      membershipCache,
+      () => coordinator.eraseConfirmed(userId),
+    ),
     localAccountIds: () async => localAccountIds(supportRoot),
     membershipCache: membershipCache,
   );
@@ -204,23 +215,35 @@ AccountConnection bindMotionAccountRuntime(
     membershipResume: resume,
     // Signed out, the app's membership page comes first (plans and prices,
     // then sign-in on purchase); signed in, Core's gate runs unchanged.
-    requirePaidAccess: (context) => requireOstinatoPaidAccess(
-      context,
-      account: runtime.account,
-      membershipPageBuilder: membershipPage,
-      salesAvailable: ostinatoPaidFeaturesAvailable,
-      coreGate: () => requireMotionPaidAccess(
-        context,
-        account: runtime.account,
-        accountPageBuilder: accountPage,
-        membershipPageBuilder: membershipPage,
-        salesAvailable: ostinatoPaidFeaturesAvailable,
-        teenPurchasePolicy: ostinatoTeenPurchasePolicy,
-      ),
-    ),
-    hasPaidAccess: () => ostinatoHasPaidAccess(
+    // A signed-in account whose last server-verified answer is "active" (and
+    // not older than Core's offline grace) opens at once while the server is
+    // asked in the background; a "no" then locks the NEXT start. Everything
+    // else takes the existing path unchanged. Camera practice is not touched.
+    requirePaidAccess: (context) => paidAccessFromRemembered(
       runtime.account,
       salesAvailable: ostinatoPaidFeaturesAvailable,
+      otherwise: () => requireOstinatoPaidAccess(
+        context,
+        account: runtime.account,
+        membershipPageBuilder: membershipPage,
+        salesAvailable: ostinatoPaidFeaturesAvailable,
+        coreGate: () => requireMotionPaidAccess(
+          context,
+          account: runtime.account,
+          accountPageBuilder: accountPage,
+          membershipPageBuilder: membershipPage,
+          salesAvailable: ostinatoPaidFeaturesAvailable,
+          teenPurchasePolicy: ostinatoTeenPurchasePolicy,
+        ),
+      ),
+    ),
+    hasPaidAccess: () => paidAccessFromRemembered(
+      runtime.account,
+      salesAvailable: ostinatoPaidFeaturesAvailable,
+      otherwise: () => ostinatoHasPaidAccess(
+        runtime.account,
+        salesAvailable: ostinatoPaidFeaturesAvailable,
+      ),
     ),
     requireCameraAccess: (context) => requireMotionCameraAccess(
       context,
@@ -233,12 +256,58 @@ AccountConnection bindMotionAccountRuntime(
   );
 }
 
-/// Skeleton: filled in by the next commit.
+/// Forgets the remembered membership answer, then runs [erase] (local data
+/// removal after a verified account deletion). The answer goes first so a
+/// failing erase can never leave it behind.
+Future<T> forgetMembershipThen<T>(
+  MotionMembershipCache cache,
+  Future<T> Function() erase,
+) async {
+  await cache.clear();
+  return erase();
+}
+
+/// Opens paid content from the last server-verified answer (DEN-KT-03): for a
+/// signed-in account whose remembered answer is "active" and within Core's
+/// offline grace (seven days) this returns true at once and asks the server in
+/// the background. A "no" from the server is remembered and shows at the NEXT
+/// start (nothing is re-checked mid-lesson); a server that cannot be reached
+/// changes nothing until the seven days end.
+///
+/// Anything else - sales closed, signed out, nothing remembered, a remembered
+/// "no", an answer of another account, an older one, any error - is [otherwise],
+/// the path the app already had.
 Future<bool> paidAccessFromRemembered(
   MotionAccountClient account, {
   required bool salesAvailable,
   required Future<bool> Function() otherwise,
-}) => otherwise();
+}) async {
+  if (!salesAvailable) return otherwise();
+  final userId = account.currentUser?.id;
+  if (userId == null) return otherwise();
+  MotionMembershipStatus? remembered;
+  try {
+    remembered = await account.cachedMembershipStatus();
+  } on Object {
+    remembered = null;
+  }
+  if (remembered == null ||
+      !remembered.active ||
+      account.currentUser?.id != userId) {
+    return otherwise();
+  }
+  unawaited(_verifyInBackground(account));
+  return true;
+}
+
+Future<void> _verifyInBackground(MotionAccountClient account) async {
+  try {
+    // Fresh answers are reused; a stale one asks the server and renews it.
+    await account.membershipStatus();
+  } on Object {
+    // Offline or the server is down: the remembered answer stands.
+  }
+}
 
 /// Missing or invalid build configuration must never open a guest shell as a
 /// substitute for the required shared account.

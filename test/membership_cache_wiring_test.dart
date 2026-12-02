@@ -73,6 +73,13 @@ class _Server {
   }
 }
 
+/// A context for gates that must not use one.
+final class _NoContext implements BuildContext {
+  @override
+  dynamic noSuchMethod(Invocation invocation) =>
+      throw StateError('the remembered-answer path used the context');
+}
+
 MotionMembershipRecord _record({
   String user = _alice,
   bool active = true,
@@ -153,6 +160,13 @@ class _Launch {
   }
 }
 
+/// The background check renewed the remembered time on the device.
+Future<void> _untilRenewed(_Launch launch) => _until(() async {
+  final r = await launch.stored();
+  return r != null &&
+      DateTime.now().difference(r.verifiedAt) < const Duration(minutes: 1);
+});
+
 Future<void> _until(Future<bool> Function() done) async {
   final deadline = DateTime.now().add(const Duration(seconds: 3));
   while (!await done()) {
@@ -171,7 +185,15 @@ void main() {
     disk = OstinatoMembershipRecordStore(directory: dir);
   });
   tearDown(() async {
-    if (await dir.exists()) await dir.delete(recursive: true);
+    // A background write may still be finishing when a test ends.
+    for (var attempt = 0; attempt < 10; attempt++) {
+      try {
+        if (await dir.exists()) await dir.delete(recursive: true);
+        return;
+      } on FileSystemException {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
+    }
   });
 
   group('the cache behind Core\'s runtime', () {
@@ -300,6 +322,7 @@ void main() {
       server.failing = false;
       expect((await launch.runtime.account.membershipStatus()).active, isTrue);
       expect(server.membershipCalls, 2, reason: 'the failure did not stick');
+      await _until(() async => (await launch.stored()) != null);
       await launch.close();
     });
   });
@@ -435,39 +458,43 @@ void main() {
       );
       expect(answer, isTrue);
       server.gate!.complete();
+      await _untilRenewed(launch);
       await launch.close();
     });
 
-    testWidgets('the lesson gate uses it; the camera gate is not bypassed', (
+    test('the lesson gate uses it', () async {
+      final server = _Server()..gate = Completer<void>();
+      await disk.write(
+        _record(at: DateTime.now().subtract(const Duration(days: 2))),
+      );
+      final launch = await _Launch.start(dir, server: server);
+      // The remembered-answer path never touches the context.
+      final lesson = await launch.connection.requirePaidAccess!(_NoContext())
+          .timeout(const Duration(seconds: 1));
+      expect(lesson, isTrue);
+      server.gate!.complete();
+      await _untilRenewed(launch);
+      await launch.close();
+    });
+
+    testWidgets('the camera gate is not bypassed by a remembered answer', (
       tester,
     ) async {
-      final server = _Server()..gate = Completer<void>();
-      await tester.runAsync(
-        () => disk.write(
-          _record(at: DateTime.now().subtract(const Duration(days: 2))),
-        ),
-      );
-      final launch = (await tester.runAsync(
-        () => _Launch.start(dir, server: server),
-      ))!;
+      await tester.runAsync(() => disk.write(_record(at: DateTime.now())));
+      final launch = (await tester.runAsync(() => _Launch.start(dir)))!;
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(body: SizedBox(key: Key('host'))),
         ),
       );
       final context = tester.element(find.byKey(const Key('host')));
-      final lesson = await tester.runAsync(
-        () => launch.connection.requirePaidAccess!(context).timeout(
-          const Duration(seconds: 1),
-        ),
-      );
-      expect(lesson, isTrue);
-      // Camera practice is closed in this release whatever is remembered.
+      // Camera practice is closed in this release whatever is remembered, and
+      // the gate never asks the server for it.
       final camera = await tester.runAsync(
         () => launch.connection.requireCameraAccess!(context),
       );
       expect(camera, isFalse);
-      server.gate!.complete();
+      expect(launch.server.membershipCalls, 0);
       await tester.pumpWidget(const SizedBox());
       await tester.runAsync(launch.close);
     });

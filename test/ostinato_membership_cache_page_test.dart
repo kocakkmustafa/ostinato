@@ -82,6 +82,7 @@ class _Verifier implements ServerAdapter {
           appId: 'ostinato',
           productId: evidence.productId,
           lastVerifiedAt: DateTime.now(),
+          expiresAt: DateTime.now().add(const Duration(days: 30)),
           source: EntitlementSource.server,
         )
       : null;
@@ -164,6 +165,35 @@ Future<void> _open(
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// The page talks to a real client over the HTTP stub: its answers arrive on
+/// the real event loop, so the test lets that run between frames.
+Future<void> _letRealIoRun(WidgetTester tester) async {
+  for (var i = 0; i < 6; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 30)),
+    );
+    await tester.pump();
+  }
+}
+
+Future<void> _openReal(
+  WidgetTester tester,
+  MotionAccountClient account,
+  _Store store,
+) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      theme: ThemeData(platform: TargetPlatform.iOS),
+      home: OstinatoMembershipPage(
+        account: account,
+        purchaseAdapter: store,
+        serverAdapter: _Verifier(),
+      ),
+    ),
+  );
+  await _letRealIoRun(tester);
 }
 
 Future<void> _close(WidgetTester tester, SupabaseClient client) async {
@@ -283,16 +313,15 @@ void main() {
       );
       final account = _RealCacheAccount(client, MotionMembershipCache());
       final store = _Store();
-      await _open(tester, account, store, _Verifier());
+      await _openReal(tester, account, store);
       await tester.tap(find.widgetWithText(FilledButton, 'Choose').first);
-      await tester.pump();
-      await tester.pump();
+      await _letRealIoRun(tester);
       expect(membershipCalls, 2, reason: 'load, then the pre-purchase check');
       expect(store.purchased?.productId, _monthly);
 
       active = true; // the store charged; the server now sees the purchase
       store.controller.add(_update(StorePurchaseKind.purchased));
-      await tester.pumpAndSettle();
+      await _letRealIoRun(tester);
 
       final next = (await tester.runAsync(() => account.membershipStatus()))!;
       expect(next.active, isTrue, reason: 'asked the server, not the cache');
