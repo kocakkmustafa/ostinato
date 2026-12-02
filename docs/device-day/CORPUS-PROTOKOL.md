@@ -280,9 +280,16 @@ Cihaz başına (3 ortam): GTR 330 + NYL 186 = **516** (UKU/BAS ile 330 + 126 = 4
 | B (yalnız GTR) | 32 | %10,5 | %9,2 | %7,6 | %16,4 |
 | C (yalnız GTR) | 16 | %16,3 | %13,6 | %9,7 | %22,0 |
 
-[ÖN-GA: ön ölçümde ölçülen gerçek genişlikler ve çıkan karar buraya işlenecek]
+**Ön ölçümden gelen genişlikler** (ÖN · görülmüş veri · cihaz değil; tablolar: [`reports/OST-009-on-olcum-2026-12-02.md`](reports/OST-009-on-olcum-2026-12-02.md)):
 
-**Okuma:** yüksek başarı oranlarında tek alış A (GTR, NYL; 54) için hedefi tutturur (p ≥ 0,9); A (UKU, BAS; 36) ile B (32) p = 0,9'da sınırdadır (%10,5), p ≥ 0,95'te tutar; C (16) tek başına hedefi tutturmaz (onset sonuçları bu yüzden O1–O3 için ayrı bir F değeri değil hücre bazlı kaba gösterge olarak okunur; plan §9 "yetersiz veri" kuralı geçerlidir). **Ek alış (T2)** kuralı: analiz bir hücre için "yetersiz veri" ya da "belirsizlik kaynaklı" derse yalnız o hücrenin alışı (aynı içerik) tekrar istenir; yeni hücre eklenmez.
+- **Büyük n dar GA verir ama H1'e taşınmaz.** GuitarSet notaları (n = 2397, 60 kayıt): "doğru" oranı %47,9 [%45,9–%49,9], yarı genişlik ≈ %2. H1 hücresinde n 32–54'tür; genişlik yukarıdaki tablodan okunur.
+- **Güvenli okuma payı hücreye göre çok değişir.** Sentetik akort, hücre başına 54 olay: güvenli okuma 54/54 (PC-A O1, O2; PC-B O1), 44/54 (PC-A O3), **15/54 (PC-B O2)**, **0/54 (PC-B O3)**; ret oranı %0, %18,5, %72,2, %100. Yüzdelik ölçütler (|hata| p95) yalnız güvenli okumalara dayanır; PC-B O2'de bu **15 gözlem ve 1 alış** demektir ve plan §9'un "yetersiz veri" eşiğine (≥ 30 gözlem, ≥ 12 küme) takılır.
+- **Yönü:** kötü mikrofon yolu × gürültülü ortam gibi zor hücrelerde tek alışın (A = 54 olay) yüzdelik ölçüt için **yetmeyebileceği** ÖN'de görüldü; bu bir ürün hatası değil, ürünün "emin değilim" demesidir. O3 için bu zaten beklenen davranıştır (plan §6: dürüst çekimserlik); O2 için ek alış kuralı (aşağıda) devreye girer.
+- **Karar:** hücre başına n **değişmedi** (A: 54 / 36, B: 32, C: 16, R: 8 / 6). Gerekçe: p ≥ 0,9 için A hedefi tutturur (%7,9), B ve dört telli A sınırdadır (%10,5), 0 hatalı üst sınır kanıtı için gereken n (≥ 73) tek alışla elde edilemez; bu sınırlar plan §8'deki erişilebilirlik tablosuna yazıldı, a/b/c o tabloyla seçilir.
+
+**Ek alış (T2, en çok T3) kuralı:** analiz bir hücre için (i) "yetersiz veri" (plan §9), (ii) "belirsizlik kaynaklı" (plan §7) ya da (iii) kapı sayılarının erişilebilirlik tablosundan sıkı koyulmuş olduğu için kararsız sonuç derse, **yalnız o hücrenin** alışı aynı içerikle tekrar istenir; yeni hücre eklenmez. Her ek alış, hücreye B'de +32 nota, A'da +54 (36) olay ekler. Süre: bir ek GTR alışı ≈ 13–14 dk.
+
+**Okuma:** yüksek başarı oranlarında tek alış A (GTR, NYL; 54) için hedefi tutturur (p ≥ 0,9); A (UKU, BAS; 36) ile B (32) p = 0,9'da sınırdadır (%10,5), p ≥ 0,95'te tutar; C (16) tek başına hedefi tutturmaz (onset sonuçları bu yüzden O1–O3 için ayrı bir F değeri değil hücre bazlı kaba gösterge olarak okunur; plan §9 "yetersiz veri" kuralı geçerlidir).
 
 ## 14. Mahremiyet ve lisans
 

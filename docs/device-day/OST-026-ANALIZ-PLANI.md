@@ -58,6 +58,15 @@ Kapı üç ölçütten oluşur (**sayılar Orchestration onayıyla, H1 verisinde
 - **doğru kabul** (N1) GA **alt** sınırı ≥ **a** = `[a]` ;
 - **yanlış ret** (N2) GA **üst** sınırı ≤ **b** = `[b]` ;
 - **yanlış kabul** (N4, birleşik ±1 ve ±12) GA **üst** sınırı ≤ **c** = `[c]` .
+**Erişilebilirlik (a, b, c seçilirken okunur).** Wilson sınırı hücredeki olay sayısına bağlıdır; **kusursuz sonuçta bile** sınırın geçebileceği en iyi değer şudur (n = hücredeki bağımsız sayılan olay):
+
+| n | 16 | 32 | 36 | 54 | 64 | 96 | 128 |
+|---|---|---|---|---|---|---|---|
+| tümü doğru → GA alt sınırı | %80,6 | %89,3 | %90,4 | %93,4 | %94,3 | %96,2 | %97,1 |
+| hiç hata yok → GA üst sınırı | %19,4 | %10,7 | %9,6 | %6,6 | %5,7 | %3,8 | %2,9 |
+
+B bölümünde hücre başına **32 nota** vardır (tek alışlı hücre): bu n ile **a ≥ %90 ya da b ≤ %10 kapıdan geçemez** (kusursuz sonuç bile %89,3 / %10,7 verir); üst sınırı ≤ %5 kanıtlamak sıfır hatayla en az **73 olay**, ≤ %3 için **125 olay** ister. Yanlış kabul (N4) için aynı sesle dört yanlış hedef denenir (128 deneme) ama bu denemeler **aynı 32 sesi paylaşır**, bağımsız değildir; n = 32 alınır. Orchestration a, b, c'yi bu tabloyla birlikte koyar: ya sayılar tabloyla uyumlu olur ya da ek alış (T2, T3; her alış +32 nota) istenir. Eşiği tabloyla uyumsuz koymak "veri yetersiz"i "motor kötü" olarak okutur.
+
 Değerlendirme: **destekli her O1/O2 hücrede** (GTR zorunlu); bir hücre bile tutmazsa kapı GEÇMEDİ ve hangi hücre/ölçüt olduğu sayıyla yazılır. Çekimserlik (N3) kapıya girmez ama oranı raporlanır (çok yüksek çekimserlik kullanıcı deneyimi riski olarak not edilir). `[a] [b] [c]` onaylanmadan mühür atılmaz.
 
 ## 9. "Yetersiz veri" kuralı
