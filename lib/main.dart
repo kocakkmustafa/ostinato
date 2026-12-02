@@ -429,6 +429,7 @@ class _OstinatoHomeState extends State<OstinatoHome> {
       repo: widget.repo,
       store: widget.store,
       onFinished: () => setState(() => _finishedThisSession = true),
+      stageHomeOpen: widget.stageHomeOpen,
     );
   }
 }
