@@ -496,8 +496,20 @@ void main() {
             'stage-path-scroll',
             'stage-path-scroll',
           ),
+          // OST-097 (karar 9): ortak gorunur Kapat ucuncu katmanda da.
+          (
+            'Baska calis',
+            'stage-handle-other',
+            'stage-other-scroll',
+            'stage-other-scroll',
+          ),
         ]) {
-      testWidgets('C4 scrim: $layer katmani erisilebilir Kapat dugmesi', (
+      // ESKI beklenti (OST-UX-05h1): "tek Kapat dugumu" = gorunmez scrim
+      // alaninin Semantics dugumu (yalniz Cihaz ve Yol katmani).
+      // YENI beklenti (OST-097, karar 9): her katmanda (Cihaz, Yol, Baska
+      // calis) TAM BIR erisilebilir Kapat dugumu (sayi olcutu ayni) ve o
+      // dugum GORUNUR 48x48 dugme (`stage-layer-close`); scrim dugumu yok.
+      testWidgets('C4 Kapat: $layer katmani tek erisilebilir, gorunur Kapat', (
         t,
       ) async {
         final sem = t.ensureSemantics();
@@ -514,6 +526,20 @@ void main() {
         expect(nodes, hasLength(1), reason: '$layer: tek Kapat dugumu');
         final n = nodes.single;
         expect(n.flagsCollection.isButton, isTrue);
+        // OST-097: o tek dugum gorunur Kapat dugmesidir (eskiden gorunmez
+        // scrim): anahtar ayni dugumu verir, >= 48x48, ekranin icinde.
+        final visibleClose = find.byKey(const Key('stage-layer-close'));
+        expect(visibleClose, findsOneWidget, reason: '$layer: gorunur Kapat');
+        expect(t.getSemantics(visibleClose).id, n.id, reason: '$layer: ayni');
+        expect(t.getSize(visibleClose).width, greaterThanOrEqualTo(48));
+        expect(t.getSize(visibleClose).height, greaterThanOrEqualTo(48));
+        expect(
+          (Offset.zero & const Size(360, 640)).contains(
+            t.getCenter(visibleClose),
+          ),
+          isTrue,
+          reason: '$layer: ekranda',
+        );
         final d = n.getSemanticsData();
         expect(d.hasAction(SemanticsAction.tap), isTrue);
         expect(d.hasAction(SemanticsAction.dismiss), isTrue);

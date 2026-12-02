@@ -104,9 +104,45 @@ Map<String, List<File>> _scanScope() {
 }
 
 void main() {
-  test('both device-day flags are false without a --dart-define', () {
+  test('all four device-day flags are false without a --dart-define', () {
     expect(ostinatoStageHomeEnabled, isFalse);
     expect(ostinatoGhostScreenOpen, isFalse);
+    // OST-149: first three minutes now has a device-day define; closed by default.
+    expect(ostinatoFirstThreeMinutesOpen, isFalse);
+    // Rust DSP gate (K-87); closed by default, nothing calls the bridge.
+    expect(ostinatoRustDspEnabled, isFalse);
+  });
+
+  test('each device-day flag is read from its own define, default false', () {
+    // A const bool cannot be flipped inside one test process, so the "define
+    // opens it" half is proven on the source: the flag is exactly
+    // `bool.fromEnvironment('<NAME>')` with no defaultValue (so the default is
+    // false) and the name is the documented one.
+    final policy = File(
+      'lib/app/ostinato_release_policy.dart',
+    ).readAsStringSync();
+    const pairs = <String, String>{
+      'ostinatoGhostScreenOpen': 'OSTINATO_DEVDAY_GHOST_SCREEN',
+      'ostinatoStageHomeEnabled': 'OSTINATO_DEVDAY_STAGE_HOME',
+      'ostinatoFirstThreeMinutesOpen': 'OSTINATO_DEVDAY_FIRST_MINUTES',
+      'ostinatoRustDspEnabled': 'OSTINATO_DEVDAY_RUST_DSP',
+    };
+    for (final e in pairs.entries) {
+      final decl = RegExp(
+        'const bool ${e.key} = bool\\.fromEnvironment\\(\\s*'
+        "'${e.value}',?\\s*\\);",
+      );
+      expect(
+        decl.hasMatch(policy),
+        isTrue,
+        reason: '${e.key} must be bool.fromEnvironment(${e.value}) (default false)',
+      );
+    }
+    // The set of device-day defines in the policy is exactly these four.
+    final names = RegExp(
+      r"'(OSTINATO_DEVDAY_[A-Z_]+)'",
+    ).allMatches(policy).map((m) => m.group(1)).toSet();
+    expect(names, equals(pairs.values.toSet()));
   });
 
   test('scan scope is not empty and covers known files', () {

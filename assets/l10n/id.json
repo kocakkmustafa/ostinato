@@ -12072,6 +12072,10 @@
     "956f09e87944be2b": "Suaranya cukup keras sampai pecah: jauhkan ponsel sedikit · atau mainkan sedikit lebih pelan.",
     "b8ddf48c044453bb": "Ruangan ini agak bising bagiku: pindah ke tempat yang lebih tenang · kalau mau, berhenti di sini dan periksa persiapan.",
     "08857de03eb0d3b3": "Aku kesulitan mendengar awal nada: dekatkan ponsel ke tempat kamu bermain · arahkan mikrofonnya ke arah suara.",
-    "d22263fbf0adf9bb": "Aku tidak mendengarmu dengan jelas: dekatkan ponsel sedikit lagi · kecilkan volume aplikasi."
+    "d22263fbf0adf9bb": "Aku tidak mendengarmu dengan jelas: dekatkan ponsel sedikit lagi · kecilkan volume aplikasi.",
+    "97786b8f15dbdbd3": "Mati secara default. Saat dinyalakan, permainanmu dalam satu putaran latihan terukur disimpan hanya di perangkat ini, sebagai berkas audio tanpa enkripsi di penyimpanan sementara aplikasi, agar kamu bisa mendengarkannya di layar hasil. Berkas dihapus saat kamu memulai putaran berikutnya, keluar dari pelajaran, atau memindahkan aplikasi ke latar belakang; jika aplikasi tertutup secara tak terduga, berkas dihapus saat aplikasi dibuka berikutnya. Tidak diunggah dan tidak dipakai untuk analisis atau pelatihan.",
+    "bf6a6d47142c94c5": "Hanya di perangkat ini · dihapus saat putaran berikutnya dimulai, atau saat kamu keluar dari pelajaran atau aplikasi",
+    "a808c712bf953aef": "Berhenti jika terasa nyeri, mati rasa, atau kesemutan. Audio diproses di perangkat ini dan tidak dikirim. “Dengarkan rekamanku sendiri” menyala: putaran ini disimpan di perangkat ini sebagai berkas audio sementara sampai putaran berikutnya dimulai, sampai kamu keluar dari pelajaran atau memindahkan aplikasi ke latar belakang, atau, setelah penutupan tak terduga, sampai aplikasi dibuka berikutnya.",
+    "6d309a32b9cb1aa9": "Dalam latihan terukur, mikrofon mendengarkan nada yang kamu mainkan dan ritme yang kamu tepuk. Audio diproses di perangkat ini dan tidak dikirim. Permainanmu tidak direkam kecuali kamu menyalakan fitur mendengarkan rekamanmu sendiri; jika dinyalakan, rekaman hanya disimpan di penyimpanan sementara perangkat ini dan dihapus saat kamu keluar dari pelajaran atau aplikasi, atau saat aplikasi dibuka berikutnya setelah penutupan tak terduga. Kami meminta izin di pelajaran terukur pertamamu. Tanpa izin, kamu tetap bisa membaca pelajaran dan memakai pemeriksaan mandiri."
   }
 }

@@ -359,6 +359,66 @@ class _PathLayerState extends State<PathLayer> {
 
   String _pct(double? v) => v == null ? '–' : '${(v * 100).round()}%';
 
+  /// Text scaled above 1.3x (the largest size the columns are made for).
+  static bool _largeText(BuildContext context) =>
+      MediaQuery.textScalerOf(context).scale(14) > 14 * 1.3 + 0.05;
+
+  /// One history row at large text: nothing has a fixed width, so no word is
+  /// split; the label is read next to its value (one merged node, same order
+  /// as the columns: title, details, heard, accuracy).
+  Widget _stackedRow(
+    PathHistoryRow r,
+    String title,
+    String extra,
+    String heardLabel,
+    String accuracyLabel,
+    Color muted,
+  ) {
+    Widget pair(String label, String key, double? v) => Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(label, style: monoText(size: 10.5, color: muted)),
+        Text(_pct(v), key: Key(key), style: hankenText(size: 14)),
+      ],
+    );
+    return MergeSemantics(
+      child: ConstrainedBox(
+        key: Key('stage-history-row-${r.lessonId}'),
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(title, style: hankenText(size: 14)),
+              Text(extra, style: monoText(size: 10.5)),
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Wrap(
+                  spacing: 16,
+                  runSpacing: 4,
+                  children: <Widget>[
+                    pair(
+                      heardLabel,
+                      'stage-history-heard-${r.lessonId}',
+                      r.bestHeard,
+                    ),
+                    pair(
+                      accuracyLabel,
+                      'stage-history-accuracy-${r.lessonId}',
+                      r.bestAccuracy,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   List<Widget> _history(BuildContext context, PathLayerData d) {
     final s = d.summary;
     final palette = OstinatoPalette.of(context);
@@ -381,33 +441,40 @@ class _PathLayerState extends State<PathLayer> {
     if (s.history.isNotEmpty) {
       final heard = uiText(context, StageCopy.heardLabel);
       final accuracy = uiText(context, StageCopy.accuracyLabel);
-      out.add(
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: Row(
-            key: const Key('stage-history-head'),
-            children: <Widget>[
-              const Expanded(child: SizedBox.shrink()),
-              SizedBox(
-                width: 76,
-                child: Text(
-                  heard,
-                  textAlign: TextAlign.end,
-                  style: monoText(size: 10.5, color: palette.textMuted),
+      // OST-097 (DEN-AE-21): above 1.3x text the two fixed 76 / 84 dp columns
+      // cannot hold their labels and values whole (they split words), so each
+      // row stacks: title, details, then "label / value" pairs that wrap. Up
+      // to 1.3x the columns, their keys and the reading order are unchanged.
+      final stacked = _largeText(context);
+      if (!stacked) {
+        out.add(
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Row(
+              key: const Key('stage-history-head'),
+              children: <Widget>[
+                const Expanded(child: SizedBox.shrink()),
+                SizedBox(
+                  width: 76,
+                  child: Text(
+                    heard,
+                    textAlign: TextAlign.end,
+                    style: monoText(size: 10.5, color: palette.textMuted),
+                  ),
                 ),
-              ),
-              SizedBox(
-                width: 84,
-                child: Text(
-                  accuracy,
-                  textAlign: TextAlign.end,
-                  style: monoText(size: 10.5, color: palette.textMuted),
+                SizedBox(
+                  width: 84,
+                  child: Text(
+                    accuracy,
+                    textAlign: TextAlign.end,
+                    style: monoText(size: 10.5, color: palette.textMuted),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-        ),
-      );
+        );
+      }
       for (final r in s.history) {
         final title = d.catalog.lesson(r.lessonId)?.lesson.title.of(context);
         final extra = <String>[
@@ -420,6 +487,19 @@ class _PathLayerState extends State<PathLayer> {
           if (r.bestBpm != null)
             uiText(context, StageCopy.bestTempo, values: {'v0': r.bestBpm}),
         ].join(' · ');
+        if (stacked) {
+          out.add(
+            _stackedRow(
+              r,
+              title ?? r.lessonId,
+              extra,
+              heard,
+              accuracy,
+              palette.textMuted,
+            ),
+          );
+          continue;
+        }
         out.add(
           MergeSemantics(
             child: ConstrainedBox(

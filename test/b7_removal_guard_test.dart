@@ -1,8 +1,9 @@
 // B7 (OST-024, flag part): the RecordingRetention flag, policy, copy, encrypted
 // take store and key store are gone; the background guard lives in its own
-// file and is wired to no screen. What the user sees stays as in 1.0.2: the
-// own-recording card for everyone, the setting alone decides, the footer is
-// OwnRecordingCopy.practiceFooterOn, no lifecycle observer on the screen.
+// file. OST-024 (Ses) wires it to the practice screen's own-recording path, so
+// the take is deleted when the app leaves the foreground. What the user sees
+// stays as in 1.0.2: the own-recording card for everyone, the setting alone
+// decides, the footer is OwnRecordingCopy.practiceFooterOn.
 import 'dart:convert';
 import 'dart:io';
 
@@ -31,6 +32,7 @@ import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
 
 const _guardFile = 'lib/app/practice/own_recording/recorder_background_guard.dart';
+const _guardUserScreen = 'lib/app/practice/loop/practice_loop_screen.dart';
 
 final _removedSymbols = RegExp(
   'RetentionAudience|RecordingRetentionPolicy|EncryptedTakeStore|'
@@ -80,6 +82,15 @@ Future<void> _staysThere(File f, String what) async {
   }
 }
 
+/// Positive proof: [f] must be gone within 2 s (the delete is async).
+Future<void> _goesAway(File f, String what) async {
+  final end = DateTime.now().add(const Duration(seconds: 2));
+  while (f.existsSync()) {
+    if (DateTime.now().isAfter(end)) fail('$what: ${f.path} was not deleted');
+    await Future<void>.delayed(const Duration(milliseconds: 10));
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -122,14 +133,14 @@ void main() {
     });
   });
 
-  group('guard (v): kept in its own file, wired to no screen', () {
-    test('(v) the guard file exists and the class appears only there', () {
+  group('guard (v): own file, wired to the own-recording session path only', () {
+    test('(v) the guard class appears in its file and the practice screen', () {
       expect(File(_guardFile).existsSync(), isTrue);
       final users = <String>[
         for (final f in _libDartFiles())
           if (f.readAsStringSync().contains('RecorderBackgroundGuard')) f.path,
       ];
-      expect(users, [_guardFile]);
+      expect(users.toSet(), {_guardFile, _guardUserScreen});
     });
   });
 
@@ -171,8 +182,8 @@ void main() {
       );
     });
 
-    testWidgets('setting on: footer is the 1.0.2 text and the take survives '
-        'paused and hidden', (tester) async {
+    testWidgets('setting on: footer is the 1.0.2 text; paused, hidden and '
+        'detached delete the take, inactive keeps it', (tester) async {
       final tmp = Directory.systemTemp.createTempSync('b7_guard');
       addTearDown(() {
         if (tmp.existsSync()) tmp.deleteSync(recursive: true);
@@ -215,22 +226,45 @@ void main() {
       }
       // Seeded after the screen's lesson-open sweep, which deletes leftovers.
       expect(rec.enabled, isTrue);
-      rec.add(_chunk(4800));
-      final take = (await tester.runAsync(rec.seal))!;
-      expect(
-        find.text(OwnRecordingCopy.practiceFooterOn.$1),
-        findsOneWidget,
-      );
-      for (final s in [AppLifecycleState.paused, AppLifecycleState.hidden]) {
+      Future<File> seed() async {
+        rec.add(_chunk(4800));
+        return (await tester.runAsync(rec.seal))!;
+      }
+
+      Future<void> lifecycle(AppLifecycleState s) async {
         tester.binding.handleAppLifecycleStateChanged(s);
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 50)),
         );
         await tester.pump();
       }
-      await tester.runAsync(() => _staysThere(take, 'no guard on the screen'));
+
+      var take = await seed();
+      expect(
+        find.text(OwnRecordingCopy.practiceFooterOn.$1),
+        findsOneWidget,
+      );
+      // Leaving the foreground deletes the take (and drops the reference).
+      for (final s in [
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.detached,
+      ]) {
+        take = await seed();
+        expect(take.existsSync(), isTrue, reason: '$s: seeded');
+        await lifecycle(s);
+        await tester.runAsync(() => _goesAway(take, 'guard on $s'));
+        expect(rec.take, isNull, reason: '$s');
+        await lifecycle(AppLifecycleState.resumed);
+      }
+      // A permission dialog / notification shade (`inactive`) keeps it.
+      take = await seed();
+      await lifecycle(AppLifecycleState.inactive);
+      await tester.runAsync(() => _staysThere(take, 'inactive keeps the take'));
       expect(rec.take, isNotNull);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await lifecycle(AppLifecycleState.resumed);
+      await tester.runAsync(() => _staysThere(take, 'resumed keeps the take'));
+      expect(rec.take, isNotNull);
       await tester.pumpWidget(const SizedBox());
     });
   });
