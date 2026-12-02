@@ -5,6 +5,9 @@
     python3 tools/check_coverage.py app coverage/lcov.info
     python3 tools/check_coverage.py ostinato_audio packages/ostinato_audio/coverage/lcov.info
     python3 tools/check_coverage.py --selftest
+    # Kod silen PR (OST-147 b): taban ağacın lcov'u ile ORTAK dosya kıyası; silinen dosya hariç,
+    # ortak her dosyada LH kaybı 0 olmalı (oran düşüşü yalnız silinen dosyalardan gelir).
+    python3 tools/check_coverage.py app coverage/lcov.info --base <ana-dal-lcov.info>
 
 Oran = lcov'da görünen `SF:` dosyalarının (önek: hedefin `prefix`i, varsayılan `lib/`)
 `LH` toplamı / `LF` toplamı. Taban `tools/coverage_floor.v1.json`dadır; bugünkü ölçümün
@@ -65,8 +68,34 @@ def check(name, lcov_text, targets):
     return 0, (f"✅ {name}: kapsama %{pct:.2f} ≥ taban %{floor:.2f} ({lh}/{lf} satır, {n} dosya)")
 
 
-def load_targets(path=FLOOR_FILE):
-    return json.loads(Path(path).read_text(encoding="utf-8"))["targets"]
+def common_loss(base_text, new_text, prefix):
+    """(çıkış_kodu, mesaj, ihlaller) — OST-147 (b): ORTAK dosyalarda LH kaybı 0.
+
+    `base_text` taban ağacın (kodu silmeden önceki ana dal) lcov'u, `new_text` PR'ınki.
+    Ortak = iki lcov'da da `SF:` olan, `prefix` önekli dosya; silinen (yalnız tabanda) ve yeni
+    (yalnız PR'da) dosya sayılmaz. DOSYA BAŞINA karşılaştırılır: birinde artış başkasındaki
+    kaybı örtmez. Kayıp = ortak dosyada new LH < base LH. İhlal: [(dosya, base_lh, new_lh)].
+    Fail-closed: taban boş ya da ortak dosya yok → 2 (kıyaslanamayan yeşil SAYILMAZ).
+    """
+    base = {k: v for k, v in parse_lcov(base_text).items() if k.startswith(prefix)}
+    new = {k: v for k, v in parse_lcov(new_text).items() if k.startswith(prefix)}
+    common = sorted(set(base) & set(new))
+    if not base or not common:
+        return 2, (f"⛔ ortak dosya kıyası: taban lcov'unda {prefix!r} önekli dosya "
+                   f"{len(base)}, ortak {len(common)} — kıyaslanamadı"), []
+    bad = [(f, base[f][1], new[f][1]) for f in common if new[f][1] < base[f][1]]
+    deleted = len(set(base) - set(new))
+    if bad:
+        lines = "; ".join(f"{f} LH {b}→{n}" for f, b, n in bad[:10])
+        more = f" (+{len(bad) - 10} dosya daha)" if len(bad) > 10 else ""
+        return 1, (f"⛔ ortak dosyalarda LH kaybı: {len(bad)}/{len(common)} dosya — "
+                   f"{lines}{more}"), bad
+    return 0, (f"✅ ortak dosyalarda LH kaybı 0 ({len(common)} ortak dosya, "
+               f"{deleted} silinen dosya hariç)"), []
+
+
+def load_targets(path=None):
+    return json.loads(Path(path or FLOOR_FILE).read_text(encoding="utf-8"))["targets"]
 
 
 def selftest():
@@ -103,16 +132,32 @@ def selftest():
 def main(argv):
     if argv[1:] == ["--selftest"]:
         return selftest()
-    if len(argv) != 3:
+    base = None
+    args = argv[1:]
+    if len(args) == 4 and args[2] == "--base":
+        base, args = Path(args[3]), args[:2]
+    if len(args) != 2:
         print(__doc__)
         return 2
-    name, lcov = argv[1], Path(argv[2])
+    name, lcov = args[0], Path(args[1])
     if not lcov.is_file():
         print(f"⛔ {name}: {lcov} yok — kapsama ölçülmedi")
         return 2
-    code, msg = check(name, lcov.read_text(encoding="utf-8", errors="replace"), load_targets())
+    targets = load_targets()
+    new_text = lcov.read_text(encoding="utf-8", errors="replace")
+    code, msg = check(name, new_text, targets)
     print(msg)
-    return code
+    if base is None:
+        return code
+    if name not in targets:  # check() zaten 2 verdi
+        return code
+    if not base.is_file():
+        print(f"⛔ {name}: taban lcov'u {base} yok — ortak dosya kıyası yapılamadı")
+        return 2
+    code2, msg2, _ = common_loss(base.read_text(encoding="utf-8", errors="replace"), new_text,
+                                 targets[name].get("prefix", "lib/"))
+    print(msg2)
+    return max(code, code2) if 2 not in (code, code2) else 2
 
 
 if __name__ == "__main__":

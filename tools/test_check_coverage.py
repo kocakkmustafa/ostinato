@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -77,6 +78,83 @@ class CheckCoverageTest(unittest.TestCase):
         lost = "SF:lib/x.dart\nLF:98\nLH:72\nend_of_record\n"
         self.assertEqual(cc.check("ostinato_posture", at, t)[0], 0)
         self.assertEqual(cc.check("ostinato_posture", lost, t)[0], 1)
+
+    # ── OST-147 (b): ortak dosyalarda LH kaybı 0 ─────────────────────────────
+    BASE = (
+        "SF:lib/a.dart\nLF:10\nLH:9\nend_of_record\n"
+        "SF:lib/b.dart\nLF:10\nLH:7\nend_of_record\n"
+        "SF:lib/gone.dart\nLF:50\nLH:50\nend_of_record\n"
+    )
+
+    def test_common_loss_zero_when_only_a_file_is_deleted(self):
+        # Silme PR'ı: gone.dart silindi (oran düşer, ortak dosyada kayıp YOK) → geçer.
+        new = (
+            "SF:lib/a.dart\nLF:10\nLH:9\nend_of_record\n"
+            "SF:lib/b.dart\nLF:10\nLH:7\nend_of_record\n"
+        )
+        code, msg, bad = cc.common_loss(self.BASE, new, "lib/")
+        self.assertEqual(code, 0, msg)
+        self.assertEqual(bad, [])
+
+    def test_common_loss_one_line_in_a_surviving_file_is_red_and_names_the_file(self):
+        new = (
+            "SF:lib/a.dart\nLF:10\nLH:9\nend_of_record\n"
+            "SF:lib/b.dart\nLF:10\nLH:6\nend_of_record\n"
+        )
+        code, msg, bad = cc.common_loss(self.BASE, new, "lib/")
+        self.assertEqual(code, 1)
+        self.assertEqual(bad, [("lib/b.dart", 7, 6)])
+        self.assertIn("lib/b.dart", msg)
+
+    def test_common_loss_is_per_file_a_gain_elsewhere_does_not_mask_it(self):
+        new = (
+            "SF:lib/a.dart\nLF:10\nLH:10\nend_of_record\n"  # +1
+            "SF:lib/b.dart\nLF:10\nLH:6\nend_of_record\n"   # −1
+        )
+        self.assertEqual(cc.common_loss(self.BASE, new, "lib/")[0], 1)
+
+    def test_common_loss_gain_and_new_file_pass(self):
+        new = (
+            "SF:lib/a.dart\nLF:10\nLH:10\nend_of_record\n"
+            "SF:lib/b.dart\nLF:10\nLH:7\nend_of_record\n"
+            "SF:lib/fresh.dart\nLF:5\nLH:0\nend_of_record\n"
+        )
+        self.assertEqual(cc.common_loss(self.BASE, new, "lib/")[0], 0)
+
+    def test_common_loss_ignores_other_prefixes(self):
+        base = "SF:test/x.dart\nLF:5\nLH:5\nend_of_record\nSF:lib/a.dart\nLF:5\nLH:5\nend_of_record\n"
+        new = "SF:test/x.dart\nLF:5\nLH:1\nend_of_record\nSF:lib/a.dart\nLF:5\nLH:5\nend_of_record\n"
+        self.assertEqual(cc.common_loss(base, new, "lib/")[0], 0)
+
+    def test_common_loss_fail_closed_when_base_or_common_set_is_empty(self):
+        new = "SF:lib/a.dart\nLF:10\nLH:9\nend_of_record\n"
+        self.assertEqual(cc.common_loss("", new, "lib/")[0], 2)
+        # ortak dosya yok (tüm dosyalar yeniden adlandırılmış): kıyaslanamaz → yeşil SAYILMAZ
+        disjoint = "SF:lib/zzz.dart\nLF:10\nLH:9\nend_of_record\n"
+        self.assertEqual(cc.common_loss(new, disjoint, "lib/")[0], 2)
+
+    def test_cli_base_flag_fails_on_common_loss_even_if_ratio_is_above_floor(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d) / "base.info"
+            new = Path(d) / "new.info"
+            base.write_text("SF:lib/a.dart\nLF:100\nLH:60\nend_of_record\n"
+                            "SF:lib/b.dart\nLF:100\nLH:60\nend_of_record\n", encoding="utf-8")
+            # a.dart 1 satır kaybetti, ama b.dart +30 → oran taban üstünde; kapı yine KIRMIZI.
+            new.write_text("SF:lib/a.dart\nLF:100\nLH:59\nend_of_record\n"
+                           "SF:lib/b.dart\nLF:100\nLH:90\nend_of_record\n", encoding="utf-8")
+            floor = Path(d) / "floor.json"
+            floor.write_text(json.dumps({"targets": {"t": {"floor": 50.0, "prefix": "lib/"}}}),
+                             encoding="utf-8")
+            old = cc.FLOOR_FILE
+            cc.FLOOR_FILE = floor
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(
+                        cc.main(["check_coverage.py", "t", str(new), "--base", str(base)]), 1)
+                    # --base olmadan aynı girdi yeşil (taban kuralı değişmedi)
+                    self.assertEqual(cc.main(["check_coverage.py", "t", str(new)]), 0)
+            finally:
+                cc.FLOOR_FILE = old
 
     def test_cli_missing_lcov_is_2(self):
         out = io.StringIO()
