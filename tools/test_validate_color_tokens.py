@@ -65,6 +65,12 @@ class ColorTokenGateTest(unittest.TestCase):
         try:
             v.COLOR_DEFAULT = v.re.compile(r"(?!x)x")
             self.assertTrue(v.synthetic_control())
+            # ... ve kapının kendisi de KIRMIZI: temiz ağaç bile yeşil sayılmaz.
+            with tempfile.TemporaryDirectory() as d:
+                lib = make_lib(d, {"design/ostinato_theme.dart": THEME_OK, "a.dart": CALLS_OK})
+                code, out = run_main(lib)
+            self.assertEqual(code, 1, out)
+            self.assertIn("SENTETİK POZİTİF KONTROL", out)
         finally:
             v.COLOR_DEFAULT = saved
 
@@ -91,7 +97,7 @@ class ColorTokenGateTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             code, out = run_main(Path(d) / "yok" / "lib")
         self.assertEqual(code, 1, out)
-        self.assertIn("tarayıcı hedefi kaçırdı", out)
+        self.assertIn("hiç .dart dosyası yok", out)
 
     def test_zero_helper_signatures_is_red(self):
         # (iii) yardımcı imza 0 → KIRMIZI (çağrılar dolu olsa bile).
