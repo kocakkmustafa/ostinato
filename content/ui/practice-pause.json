@@ -1,0 +1,20 @@
+{
+  "$about": "OST-159 practice-paused card copy (lib/app/practice/loop/practice_pause_copy.dart). EN+TR source pairs; all 14 catalogs carry them. Neutral, no numbers, no verdict.",
+  "messages": [
+    {
+      "id": "pauseTitle",
+      "en": "Practice paused. The time you were away is not counted.",
+      "tr": "Tur duraklatıldı. Uzakta geçen süre sayılmaz."
+    },
+    {
+      "id": "pauseContinueBar",
+      "en": "Continue from the start of this bar",
+      "tr": "Bu ölçünün başından sürdür"
+    },
+    {
+      "id": "pauseStartOver",
+      "en": "Start over",
+      "tr": "Baştan başla"
+    }
+  ]
+}
