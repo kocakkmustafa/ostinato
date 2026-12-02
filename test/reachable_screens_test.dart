@@ -19,6 +19,8 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart'
+    show StageHomeScreen, stageLoadTimeout;
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato/main.dart';
 import 'package:ostinato_posture/ostinato_posture.dart' show SurfaceState;
@@ -550,6 +552,27 @@ void main() {
       await t.pump(const Duration(milliseconds: 400));
     }
 
+    // (B1c) Sahne — `ostinatoStageHomeEnabled` (varsayılan false) KAPALI olduğundan üretim
+    // yolunda yoktur; `OstinatoHome` bayrağı parametre alır (main.dart:419-422): BAYRAK AÇIK
+    // bir derlemede, karşılamadan sonra, `stageHomeBuilder` verilmezse kök yüzey
+    // `?? const StageHomeScreen()`dir (OST-143: üretici bunu artık kök sayar).
+    await hostApp(
+        t,
+        OstinatoHome(
+          repo: repo,
+          cueText: cueText,
+          store: InMemoryOnboardingStore(),
+          alreadyOnboarded: true,
+          stageHomeOpen: true,
+        ));
+    if (find.byType(StageHomeScreen).evaluate().isNotEmpty) {
+      noteHost(t, '22 StageHome (bayrak AÇIK)', 'StageHomeScreen', arrival: 'root');
+    }
+    // Gerçek StageHome `_loadBounded` ile `stageLoadTimeout` (10 sn) zamanlayıcısı kurar; bu
+    // sahte-zamanlı yürüyüşte yükleme sonucu beklenmez, zamanlayıcı BOŞALTILIR (yoksa test
+    // "Timer is still pending" ile biter).
+    await t.pump(stageLoadTimeout + const Duration(seconds: 1));
+
     // (B1b) Üyelik sayfası — Ayarlar'dan (`settings_screen.dart:132-138`).
     // Üretimde sayfayı `AccountScope`taki `AccountConnection.
     // membershipPageBuilder` açar (motion_account_bootstrap.dart:154-160,
@@ -638,9 +661,8 @@ void main() {
     // ekranın kendisi AÇILIYOR (ölçüldü: "Opening the camera…", `CameraHoldScreen`
     // ağaçta). Yani JSON'daki `behindCameraGate` gerekçesi ("onu push eden her
     // yer kare ZORUNLU tüketir") ekranın KENDİSİ için fazla geniş: kare yalnız
-    // sonraki düğmeleri doğurur. Buna rağmen BURADA YÜRÜNMEZ: kaynak beklentisi
-    // (`behindCameraGate`) gevşetilmez ve JSON'a dokunulmaz; gerekçenin
-    // düzeltilmesi Kalite/#133 işidir. Yürünürse `expect(unreached, …)` kırılır.
+    // sonraki düğmeleri doğurur. OST-143: gerekçe üreticiden kalktı; ekran aşağıda
+    // (B3b) `v1-reader-camera` dokunuşuyla yürünüyor.
     final V1CourseCatalog gtrCatalog =
         (await t.runAsync(() => V1CourseCatalog.load(course: 'gtr')))!;
     await hostApp(
@@ -658,6 +680,26 @@ void main() {
       noteHost(t, '21 hand lesson → mirror', 'MirrorHoldScreen');
       requireSubstance(t, 'MirrorHold', 'Pick and fretting hand');
       await tapIfPossible(t, find.byKey(const Key('mirror-hold-back')));
+      await t.pump(const Duration(milliseconds: 400));
+    }
+
+    // (B3b) Kamera tutuşu — OST-143: üretici artık `openCameraHold` yardımcısının gerçek
+    // pusher'ını (`v1_lesson_reader_screen.dart`) görüyor ve `CameraHoldScreen`in "kapı
+    // arkasında" gerekçesi kalktı; ekran AÇILIYOR ("Opening the camera…", ölçüldü) ve burada
+    // `v1-reader-camera` GERÇEK dokunuşuyla yürünür (kare yalnız sonraki düğmeleri doğurur).
+    await hostApp(
+        t,
+        V1LessonReaderScreen(
+          lesson: gtrCatalog.lesson('gtr-s1-m01-02')!,
+          checks: _NoChecks(),
+          cameraLessonsOpen: true,
+        ));
+    await waitFor(t, find.byKey(const Key('v1-reader-banner')));
+    if (await reveal(t, find.byKey(const Key('v1-reader-camera'))) &&
+        await tapIfPossible(t, find.byKey(const Key('v1-reader-camera')))) {
+      await t.pump(const Duration(milliseconds: 400));
+      noteHost(t, '23 reader → camera hold', 'CameraHoldScreen');
+      await t.pageBack();
       await t.pump(const Duration(milliseconds: 400));
     }
 
@@ -790,21 +832,9 @@ void main() {
     // ZORUNDA: `notWalked`taki bir ekrana varılırsa `expect(reached,
     // expectedReachable)` kırmızı olur ve giriş SİLİNMELİ — bayat giriş
     // sessizce kalamaz.
-    const Map<String, String> notWalked = <String, String>{
-      'StageHomeScreen':
-          'bayrak KAPALI: `ostinatoStageHomeEnabled` varsayılan false, ancak '
-              '`--dart-define=OSTINATO_DEVDAY_STAGE_HOME=true` ile açılır '
-              '(ostinato_release_policy.dart:97-99; main.dart:376, 424-426); '
-              'mağaza derlemesinde bu dal yoktur. İKİNCİ sebep üretici '
-              'tarafında: `tools/gen_screen_candidates.py` `rootSurfaces`ı '
-              '`return X(` ile türetir ve `OstinatoHome`taki `?? const '
-              'StageHomeScreen()` dalını kök SAYMAZ; bu yüzden bu yürüyüşte '
-              '`root` beyan etmek kaynakla eşleşmezdi, `push` beyanı da yalan '
-              'olurdu. Ekran YÜRÜNEBİLİR (test/stage_home_test.dart:295-336, '
-              '`OstinatoHome(stageHomeOpen: true)`), ama kök beyanı üreticiyle '
-              'uyuşmaz. Üretici düzeltmesi Kalite/#133 işidir; düzelince bu '
-              'giriş silinip ekran `root` olarak yürünmeli.',
-    };
+    // OST-143: `StageHomeScreen` buradan ÇIKTI — üretici `?? const StageHomeScreen()`
+    // dalını artık kök sayıyor (`rootSurfaces`) ve ekran aşağıda (B1c) `root` olarak yürünüyor.
+    const Map<String, String> notWalked = <String, String>{};
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).
     expect(notWalked.keys.toSet().difference(candidates), isEmpty,
