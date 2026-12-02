@@ -23,7 +23,7 @@ import 'package:test/test.dart';
 /// diyor. Kısaltılmış ref TEK BAŞINA çözülür — arıza ancak İKİ TARAFIN
 /// anlaşması gerektiğinde görünür. (Pin testinin kendi dersiyle aynı sınıf:
 /// anlaşma, ancak iki taraf varken sınanabilir.)
-const String _mandatedRef = 'b8d861ce33c2b346d66cc9c555cc1a560a36799b';
+const String _mandatedRef = '358f697f53c047619b23c0cd861526664fc3f654';
 const String _mandatedVersion = '0.13.0';
 
 void main() {
