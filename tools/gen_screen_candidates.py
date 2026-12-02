@@ -91,10 +91,8 @@ NOT_A_DESTINATION = {
                          "gitmez, uygulama onunla başlar",
     "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:142`) "
                            "— bugünkü ürün yüzeyinde yok",
-    "StudyReviewPage": "`ostinatoLegacyWrittenCoursesVisible=false` "
-                       "(`ostinato_release_policy.dart:22`); OST-070 PR 2 ile kalkacak",
-    "RecallLessonPage": "`ostinatoLegacyWrittenCoursesVisible=false` "
-                        "(`ostinato_release_policy.dart:22`); OST-070 PR 2 ile kalkacak",
+    # StudyReviewPage ve RecallLessonPage OST-070 PR 2 (#134) ile SİLİNDİ (2026-12-02):
+    # artık ekran da değil, kayıt da yok.
 }
 
 
