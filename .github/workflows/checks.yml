@@ -154,9 +154,7 @@ jobs:
   android-release-build:
     name: Android release build — kod yolu kanıtı, İMZALI YAYIN DEĞİL (OST-P0-004)
     runs-on: ubuntu-latest
-    # 18 → 25 (OST-062): hook, 3 ABI için Rust'ı soğuk derler (yerelde user +61 sn);
-    # ilk CI koşusunun gerçek süresi PR açıklamasında.
-    timeout-minutes: 25
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
 
@@ -208,9 +206,12 @@ jobs:
         run: flutter build appbundle --release -PallowDebugSigning=true
 
       - name: Rust .so denetimi — AAB içi (OST-062 · 16 KB hizası + tanımsız semboller)
-        # Gönderilen artefakt üzerinde: uygulamanın kendi NDK'sıyla (build.gradle.kts)
-        # derlenmiş libostinato_native.so. 16 KB: 64-bit ABI'lerde PT_LOAD hizası
-        # >= 16384; semboller: ağ/soket yasak + dar beyaz liste.
+        # Gönderilen artefakt üzerinde: libostinato_native.so'yu hook, runner'ın
+        # ANDROID_NDK_HOME'undaki NDK ile derler (CI 2026-12-02: r27.3.13750724;
+        # uygulamanın build.gradle.kts ndkVersion'ı olan 30.0.16248370'den FARKLI).
+        # 16 KB: 64-bit ABI'lerde PT_LOAD hizası >= 16384 (hook/build.dart bayrağı
+        # NDK'den bağımsız sabitler); semboller: ağ/soket yasak + dar beyaz liste
+        # (r27 ve r30 farkları listede notlu). NDK'yi uygulamanınkine sabitlemek R1.
         run: |
           # Tanı: hook runner'ın hangi NDK'sini kullandı (uygulamanın ndkVersion'ı ≠ olabilir).
           echo "ANDROID_NDK_HOME=${ANDROID_NDK_HOME:-}"
@@ -232,8 +233,7 @@ jobs:
   ios-release-build:
     name: iOS release build, no-codesign (OST-P0-004)
     runs-on: macos-latest
-    # 15 → 20 (OST-062): hook iOS hedefleri için Rust'ı soğuk derler.
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -278,6 +278,12 @@ jobs:
         # derleme yolunun GERÇEKTEN derlendiğini kanıtlar (bu turda yerel
         # olarak da OST-P0-002'de doğrulandı — bkz. DEFTER).
         run: flutter build ios --release --no-codesign
+
+      - name: Rust framework denetimi — iOS (OST-062 · tanımsız semboller)
+        # Gönderilen Runner.app içindeki ostinato_native.framework ikilisi:
+        # ağ/soket sembolü yasak + dar Mach-O beyaz listesi (gizlilik-kategorisi
+        # sembolleri bilgi satırı olarak basılır).
+        run: tool/check_undefined_symbols.sh build/ios/iphoneos/Runner.app/Frameworks/ostinato_native.framework/ostinato_native
 
   rust-r0:
     name: Rust R0 — fmt, clippy, test, deny, .so kapıları, Dart duman testi (OST-062)
