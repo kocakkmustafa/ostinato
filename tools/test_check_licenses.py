@@ -189,6 +189,17 @@ class FreshnessTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertTrue(cl.stale({"metadata": {}}, d))
 
+    def test_sbom_made_before_the_rust_inputs_were_tracked_is_stale(self):
+        # OST-152: Rust girdileri varken SBOM'da özetleri yoksa (Cargo bileşenleri de yoktur) bayat sayılır.
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "pubspec.lock").write_text("a", encoding="utf-8")
+            (Path(d) / "rust").mkdir()
+            (Path(d) / "rust" / "Cargo.lock").write_text("x", encoding="utf-8")
+            (Path(d) / "rust" / "third_party_licenses.json").write_text("{}", encoding="utf-8")
+            out = cl.stale(sbom_with_digest(d, "pubspec.lock", hashlib.sha256(b"a").hexdigest()), d)
+        self.assertTrue(any("rust/Cargo.lock" in x for x in out), out)
+        self.assertTrue(any("rust/third_party_licenses.json" in x for x in out), out)
+
     def test_missing_input_file_is_stale(self):
         with tempfile.TemporaryDirectory() as d:
             self.assertTrue(cl.stale(sbom_with_digest(d, "yok.lock", "00"), d))

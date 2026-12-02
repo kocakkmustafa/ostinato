@@ -28,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIGEST_PREFIX = "ostinato:input-sha256:"
 HINT = "SBOM bayat: tools/gen_sbom.sh"
+RUST_DIGEST_INPUTS = ("rust/Cargo.lock", "rust/third_party_licenses.json")
 
 
 # ── Metin tabanlı SPDX sınıflandırması ────────────────────────────────────────
@@ -169,6 +170,10 @@ def stale(sbom, root):
     if not digests:
         return [f"{HINT} — SBOM'da girdi özeti yok"]
     out = []
+    # Rust girdileri depoda varsa SBOM onların özetini TAŞIMALI (yoksa SBOM Cargo bileşenlerinden önce üretilmiştir).
+    for rel in RUST_DIGEST_INPUTS:
+        if (Path(root) / rel).is_file() and rel not in digests:
+            out.append(f"{rel}: SBOM'da girdi özeti yok (Cargo bileşenleri eksik) — {HINT}")
     for rel, want in sorted(digests.items()):
         path = Path(root) / rel
         if not path.is_file():
