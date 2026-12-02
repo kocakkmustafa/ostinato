@@ -159,11 +159,12 @@ def detect(prod_sources):
 #
 # ⚠️ Bu bir MUAFİYET değil, KARAR NOKTASI.
 DECLARED = {
-    "writeCallSites": 16,
+    "writeCallSites": 17,
     "writeFiles": ["age_gate_store.dart", "app_locale_preferences.dart",
                    "app_theme_preferences.dart",
                    "consent_token_store.dart",
                    "ghost_store.dart",
+                   "membership_record_store.dart",
                    "onboarding_store.dart",
                    "own_recording.dart", "own_recording_preference.dart",
                    "pose_model.dart", "practice_display_preferences.dart",
@@ -175,6 +176,15 @@ DECLARED = {
     "userArtifactFiles": ["live_screen.dart", "review_screen.dart",
                           "session_store.dart"],
     "$why": (
+        "GÜNCEL ENVANTER 2026-12-02 (OST-083, DEN-KT-03): "
+        "`app/membership_record_store.dart` (YENİ) Core'un son "
+        "sunucu-doğrulamalı üyelik CEVABINI uygulama destek dizinine "
+        "`ostinato.membership.v1.json` olarak yazar; ölçüm yazma çağrısı "
+        "16→17, yazan dosya 16→17. Yalnız hesap kimliği (UUID), uygulama "
+        "adı (`ostinato`), iki üyelik bayrağı ve sunucunun cevap zamanı; "
+        "jeton, makbuz, e-posta, sır yok. Cihazda kalır, ağa çıkmaz, yeni "
+        "ağ çağrısı eklemez. Çıkışta, hesap değişiminde ve hesap silmede "
+        "silinir. Video, açı, ölçüm ya da geçmiş saklamaz. "
         "GÜNCEL ENVANTER 2026-12-02 (OST-024 bayrak kısmı, B7): "
         "`encrypted_take_store.dart` (bağlı olmayan şifreli kayıt deposu) "
         "KALDIRILDI; ölçüm yazma çağrısı 18→16, yazan dosya 17→16. "
@@ -397,6 +407,16 @@ WRITE_CLASSES = {
         "tarihi, ülke veya hesap kimliği yazılmaz; sunucu yalnız SHA-256 "
         "özetini tutar. Silinirse akış yeni jetonla baştan başlar; "
         "kullanıcı emeği kaybolmaz."),
+    "membership_record_store.dart": (
+        "CİHAZ ÜYELİK CEVABI (OST-083, DEN-KT-03; envanter 2026-12-02) — "
+        "Core'un son sunucu-doğrulamalı üyelik cevabı "
+        "(`ostinato.membership.v1.json`): şema sürümü, hesap UUID'si, uygulama "
+        "adı, `active`/`anyActive` ve sunucunun cevap zamanı. Jeton, makbuz, "
+        "e-posta, doğum tarihi, ülke veya sır yazılmaz; ağa çıkmaz. Çıkışta, "
+        "hesap değişiminde ve hesap silmede silinir; bozuk ya da okunamayan "
+        "dosya 'kayıt yok' sayılır ve sunucudan yeniden sorulur. Silinirse "
+        "yalnız bir sonraki ders açılışında sunucuya sorulur; kullanıcı emeği "
+        "kaybolmaz."),
     "ghost_store.dart": (
         "KULLANICI DURUMU (OST-UX-05g; envanter 2026-12-02, OST-117) — Hayalet "
         "düzeyi ve sayacı, hesabın kendi dizininde `ghost-screen.v1.json`; "
