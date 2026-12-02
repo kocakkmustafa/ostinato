@@ -90,6 +90,16 @@ else
 fi
 
 fail=0
+pending_red=0
+# Bekleyen kapılar (OST-117, Yönetim kararı 2026-12-02): ürün-durumu kırmızısı olup sahibi
+# bilet açılmış kapılar `tools/ci_pending_gates.tsv`de ADIYLA ve BİLETİYLE yazılır
+# (ad<TAB>bilet<TAB>neden). Kırmızılıkları GİZLENMEZ (⏸ satırı + özet), yalnız bu PR'da CI'ı
+# kırmaz. Yeşile dönerlerse liste bayat sayılır ve KIRMIZI olur (⛔ — satırı sil); kapı
+# silinmez, eşik düşmez. check_gate_ci_coverage.py listeyi doğrular (bilet biçimi, kapı var mı).
+_pending_ticket() {  # $1 = kapı adı → bilet ya da boş
+  [ -f tools/ci_pending_gates.tsv ] || return 0
+  awk -F'\t' -v n="$1" '$1 == n { print $2; exit }' tools/ci_pending_gates.tsv
+}
 _run_in() {  # $1 = küme, $2 = ad, geri kalanı komut
   local grp="$1" name="$2"; shift 2
   if [ "$LIST" -eq 1 ]; then
@@ -98,8 +108,20 @@ _run_in() {  # $1 = küme, $2 = ad, geri kalanı komut
   fi
   _in_set "$grp" || return 0
   printf '\n──── %s  [%s]\n' "$name" "$grp"
+  local ticket
+  ticket="$(_pending_ticket "$name")"
   if "$@"; then
-    printf '   ✅ %s\n' "$name"
+    if [ -n "$ticket" ]; then
+      # Bekleyen listede ama YEŞİL: liste bayat — kapı artık normal kapı olmalı.
+      printf '   ⛔ %s bekleyen listede (%s) ama YEŞİL — tools/ci_pending_gates.tsv satırını SİL\n' "$name" "$ticket"
+      fail=1
+    else
+      printf '   ✅ %s\n' "$name"
+    fi
+  elif [ -n "$ticket" ]; then
+    # Bekleyen kapı: kırmızı GÖRÜNÜR kalır, sahibi bilet taşır, CI'ı bu PR'da kırmaz.
+    printf '   ⏸ %s KIRMIZI — BEKLEYEN kapı, bilet %s (tools/ci_pending_gates.tsv); düzelince satırı sil\n' "$name" "$ticket"
+    pending_red=$((pending_red + 1))
   else
     printf '   ⛔ %s BAŞARISIZ\n' "$name"
     fail=1
@@ -176,8 +198,13 @@ python3 tools/validate_runner_inventory.py --kapsam
 printf '   %s python kapisi · MUT-A mutasyon suiti · pozitif ikiz\n' "$(grep -cE '^run(_heavy)? .*python3' "$0")"
 printf '   KAPSAM DISI: tools/evidence (elle tazelenir) · cihaz-duzeyi render (O-036)\n'
 printf '\n════════════════════════════════════\n'
-if [ "$fail" -eq 0 ]; then
+if [ "$pending_red" -gt 0 ]; then
+  printf '⏸ %s BEKLEYEN kapı KIRMIZI (bilet sahipli, tools/ci_pending_gates.tsv) — bunlar yeşil sayılmaz\n' "$pending_red"
+fi
+if [ "$fail" -eq 0 ] && [ "$pending_red" -eq 0 ]; then
   printf '✅ TÜM KAPILAR YEŞİL\n'
+elif [ "$fail" -eq 0 ]; then
+  printf '✅ yeşil olması GEREKEN tüm kapılar yeşil — %s bekleyen kapı biletli kırmızı\n' "$pending_red"
 else
   printf '⛔ EN AZ BİR KAPI KIRMIZI — yukarıda adıyla yazılı\n'
 fi

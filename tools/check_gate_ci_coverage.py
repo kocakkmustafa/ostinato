@@ -128,6 +128,48 @@ def loosening(texts):
     return bad
 
 
+PENDING = ROOT / "tools" / "ci_pending_gates.tsv"
+TICKET_RE = re.compile(r"^OST-\d+$")
+#: Bekleyen (biletli kırmızı) kapı sayısı için ÜST SINIR: liste büyüyerek gizli bir
+#: atlama listesine dönmesin. Yükseltmek bilinçli bir karardır (kurucu/Yönetim), sessiz değil.
+MAX_PENDING = 3
+
+
+def pending_list(text):
+    """tools/ci_pending_gates.tsv → [(ad, bilet, neden)]; biçimsiz satır ValueError."""
+    out = []
+    for i, ln in enumerate((text or "").splitlines(), 1):
+        if not ln.strip():
+            continue
+        p = ln.split("\t")
+        if len(p) != 3 or not p[0].strip() or not p[2].strip():
+            raise ValueError(f"ci_pending_gates.tsv:{i}: ad<TAB>bilet<TAB>neden bekleniyordu")
+        out.append((p[0], p[1], p[2]))
+    return out
+
+
+def pending_problems(gates, text):
+    """Bekleyen liste: bilet biçimi, kapı gerçekten var, tekrar yok, üst sınır."""
+    try:
+        rows = pending_list(text)
+    except ValueError as e:
+        return [str(e)], []
+    names = {n for n, _g in gates}
+    bad, seen = [], set()
+    for ad, ticket, _why in rows:
+        if ad not in names:
+            bad.append(f"bekleyen listede olmayan kapı: {ad!r} (run_gates.sh'ta yok)")
+        if not TICKET_RE.match(ticket):
+            bad.append(f"bekleyen {ad!r}: bilet {ticket!r} OST-<sayı> biçiminde değil")
+        if ad in seen:
+            bad.append(f"bekleyen {ad!r} iki kez yazılmış")
+        seen.add(ad)
+    if len(rows) > MAX_PENDING:
+        bad.append(f"bekleyen kapı sayısı {len(rows)} > {MAX_PENDING}: liste gizli atlama "
+                   f"listesine dönüşüyor — MAX_PENDING'i yükseltmek bilinçli karar ister")
+    return bad, rows
+
+
 def read(p):
     return p.read_text(encoding="utf-8") if p.exists() else None
 
@@ -171,6 +213,20 @@ def selftest():
             bad.append(f"gevşetme kalıbı yakalanmadı: {snippet!r}")
     if loosening({"x": "continue-on-error: false\n"}):
         bad.append("continue-on-error: false yanlış-pozitif")
+    # Bekleyen liste: biçimsiz bilet, olmayan kapı, tekrar, üst sınır, iyi örnek.
+    g2 = [("a", "py"), ("b", "py")]
+    for text, want_bad, note in [
+        ("a\tOST-1\tneden\n", False, "iyi satır"),
+        ("a\tBILET\tneden\n", True, "biçimsiz bilet"),
+        ("yok\tOST-1\tneden\n", True, "olmayan kapı"),
+        ("a\tOST-1\tn\na\tOST-2\tn\n", True, "aynı kapı iki kez"),
+        ("a\tOST-1\n", True, "eksik alan"),
+        ("a\tOST-1\tn\nb\tOST-2\tn\n" + "".join(f"c{i}\tOST-{i}\tn\n" for i in range(MAX_PENDING)), True,
+         "üst sınır aşıldı"),
+    ]:
+        got = bool(pending_problems(g2, text)[0])
+        if got != want_bad:
+            bad.append(f"bekleyen liste ikizi ({note}): sorun={got}, beklenen={want_bad}")
     if bad:
         print("⛔ öz-test:", *bad, sep="\n  - ")
         return 1
@@ -185,11 +241,15 @@ def main(argv):
     gates = gate_list()
     problems, table = evaluate(gates, checks, heavy)
     problems += loosening({"checks.yml": checks, "gates-heavy.yml": heavy})
+    pend_problems, pend_rows = pending_problems(gates, read(PENDING))
+    problems += pend_problems
+    pend = {ad: ticket for ad, ticket, _ in pend_rows}
     if "--table" in argv:
         print("| # | kapı | küme | CI işi | adım |\n|---|---|---|---|---|")
         for i, (n, g, j, s) in enumerate(table, 1):
-            print(f"| {i} | {n} | {g} | {j} | {s} |")
-        print(f"\n{len(table)}/{len(gates)} kapı bir CI işine bağlı")
+            note = f" · BEKLEYEN ({pend[n]}): kırmızı görünür, CI'ı kırmaz" if n in pend else ""
+            print(f"| {i} | {n} | {g} | {j} | {s}{note} |")
+        print(f"\n{len(table)}/{len(gates)} kapı bir CI işine bağlı; {len(pend)} bekleyen (biletli kırmızı)")
     if problems:
         print(f"⛔ {len(problems)} CI KAPSAMA SORUNU:")
         for p in problems:
@@ -197,7 +257,8 @@ def main(argv):
         return 1
     if "--table" not in argv:
         print(f"✅ CI kapsaması: {len(table)}/{len(gates)} kapı bir işe bağlı "
-              f"(py→gates-py · dart→gates adımları · heavy→gates-heavy), gevşetme kalıbı 0")
+              f"(py→gates-py · dart→gates adımları · heavy→gates-heavy), gevşetme kalıbı 0; "
+              f"bekleyen biletli kırmızı: {len(pend)} ({', '.join(f'{k}→{v}' for k, v in sorted(pend.items())) or '—'})")
     return 0
 
 
