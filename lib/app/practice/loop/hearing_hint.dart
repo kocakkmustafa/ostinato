@@ -185,7 +185,6 @@ HearingHint selectHearingHint(HearingHintInput input) {
 /// an action.
 HearingHintAction hearingHintAction(HearingHint hint) => switch (hint) {
   HearingHint.permission => HearingHintAction.openSettings,
-  HearingHint.micSilent ||
-  HearingHint.noisyRoom => HearingHintAction.openSetup,
+  HearingHint.micSilent || HearingHint.noisyRoom => HearingHintAction.openSetup,
   _ => HearingHintAction.none,
 };

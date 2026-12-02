@@ -439,16 +439,12 @@ void main() {
     test('only three hints have an action (no dead button): Settings for '
         'permission, the setup for the silent microphone and noisy room', () {
       for (final h in HearingHint.values) {
-        expect(
-          hearingHintAction(h),
-          switch (h) {
-            HearingHint.permission => HearingHintAction.openSettings,
-            HearingHint.micSilent ||
-            HearingHint.noisyRoom => HearingHintAction.openSetup,
-            _ => HearingHintAction.none,
-          },
-          reason: '$h',
-        );
+        expect(hearingHintAction(h), switch (h) {
+          HearingHint.permission => HearingHintAction.openSettings,
+          HearingHint.micSilent ||
+          HearingHint.noisyRoom => HearingHintAction.openSetup,
+          _ => HearingHintAction.none,
+        }, reason: '$h');
       }
     });
     test('every hint has its own text', () {

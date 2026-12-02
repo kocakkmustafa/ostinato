@@ -33,7 +33,6 @@ import 'package:ostinato/app/practice/loop/practice_transport.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording.dart';
 import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart';
 import 'package:ostinato/app/ui_copy.dart';
-import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/ux_05f_rig.dart';
@@ -180,33 +179,38 @@ void main() {
   group('action mapping', () {
     test('only the microphone-silent and noisy-room hints open the setup', () {
       for (final h in HearingHint.values) {
+        expect(hearingHintAction(h), switch (h) {
+          HearingHint.permission => HearingHintAction.openSettings,
+          HearingHint.micSilent ||
+          HearingHint.noisyRoom => HearingHintAction.openSetup,
+          _ => HearingHintAction.none,
+        }, reason: '$h');
+      }
+    });
+
+    test(
+      'the hints that say "stop here and check the setup" have the action',
+      () {
+        // The text promises a way to stop and check: the button keeps it.
+        for (final h in [HearingHint.micSilent, HearingHint.noisyRoom]) {
+          expect(hearingHintAction(h), HearingHintAction.openSetup);
+        }
+      },
+    );
+
+    test(
+      'the button label is a reviewed pair, neutral and without figures',
+      () {
+        final (en, tr) = HearingHintCopy.stopAndCheckSetup;
+        expect(en, isNotEmpty);
+        expect(tr, isNotEmpty);
+        expect(RegExp(r'\d|%').hasMatch(en + tr), isFalse);
         expect(
-          hearingHintAction(h),
-          switch (h) {
-            HearingHint.permission => HearingHintAction.openSettings,
-            HearingHint.micSilent ||
-            HearingHint.noisyRoom => HearingHintAction.openSetup,
-            _ => HearingHintAction.none,
-          },
-          reason: '$h',
+          HearingHintCopy.all,
+          contains(HearingHintCopy.stopAndCheckSetup),
         );
-      }
-    });
-
-    test('the hints that say "stop here and check the setup" have the action', () {
-      // The text promises a way to stop and check: the button keeps it.
-      for (final h in [HearingHint.micSilent, HearingHint.noisyRoom]) {
-        expect(hearingHintAction(h), HearingHintAction.openSetup);
-      }
-    });
-
-    test('the button label is a reviewed pair, neutral and without figures', () {
-      final (en, tr) = HearingHintCopy.stopAndCheckSetup;
-      expect(en, isNotEmpty);
-      expect(tr, isNotEmpty);
-      expect(RegExp(r'\d|%').hasMatch(en + tr), isFalse);
-      expect(HearingHintCopy.all, contains(HearingHintCopy.stopAndCheckSetup));
-    });
+      },
+    );
   });
 
   group('controller: stopForSetup', () {
@@ -217,86 +221,97 @@ void main() {
     });
 
     const rate = 48000;
-    test('stops, resets, leaves no summary or failure, then starts fresh', () async {
-      final channel = FakeAudioCaptureChannel();
-      final audio = AudioInputController(
-        channel: channel,
-        requestMicrophonePermission: () async => PermissionStatus.granted,
-        pcmDeliveryTimeout: const Duration(minutes: 5),
-      );
-      final recorder = OwnRecorder(temporaryRoot: () async => tmp)
-        ..enabled = true;
-      var local = 0;
-      final c = PracticeSessionController(
-        score: PracticeScore.parse('E2 F2 G2 F2 | E2 F2 G2 F2'),
-        tempo: PracticeTempo(openBpm: 60, targetBpm: 60),
-        audio: audio,
-        analyzer: (r) async => const NoteJudgement(PracticeMark.correct),
-        localClockUs: () => local,
-        ownRecorder: recorder,
-      )..metronomeSound = false;
-      var captureUs = 0;
-      Future<void> step() async {
-        channel.pushChunk(
-          Float64List(4800),
-          sampleRate: rate,
-          tNativeUs: captureUs,
+    test(
+      'stops, resets, leaves no summary or failure, then starts fresh',
+      () async {
+        final channel = FakeAudioCaptureChannel();
+        final audio = AudioInputController(
+          channel: channel,
+          requestMicrophonePermission: () async => PermissionStatus.granted,
+          pcmDeliveryTimeout: const Duration(minutes: 5),
         );
-        captureUs += 100000;
-        local += 100000;
-        await pumpEventQueue();
-        c.tick();
-        await pumpEventQueue();
-      }
+        final recorder = OwnRecorder(temporaryRoot: () async => tmp)
+          ..enabled = true;
+        var local = 0;
+        final c = PracticeSessionController(
+          score: PracticeScore.parse('E2 F2 G2 F2 | E2 F2 G2 F2'),
+          tempo: PracticeTempo(openBpm: 60, targetBpm: 60),
+          audio: audio,
+          analyzer: (r) async => const NoteJudgement(PracticeMark.correct),
+          localClockUs: () => local,
+          ownRecorder: recorder,
+        )..metronomeSound = false;
+        var captureUs = 0;
+        Future<void> step() async {
+          channel.pushChunk(
+            Float64List(4800),
+            sampleRate: rate,
+            tNativeUs: captureUs,
+          );
+          captureUs += 100000;
+          local += 100000;
+          await pumpEventQueue();
+          c.tick();
+          await pumpEventQueue();
+        }
 
-      await c.start();
-      for (var i = 0; i < 800 && c.outcomes.length < 2; i++) {
-        await step();
-      }
-      expect(c.outcomes.length, greaterThanOrEqualTo(2));
-      expect(recorder.hasPendingAudio, isTrue);
-      // Some stale hearing state, as in a run that raised the card.
-      c.hearing.roomFloorDb = -60;
-      c.hearing.peakLevelDb = -58;
-      _feed(c, HearingReason.noAttack, n: 6);
-      expect(c.hearing.recentUnheard, isNotEmpty);
+        await c.start();
+        for (var i = 0; i < 800 && c.outcomes.length < 2; i++) {
+          await step();
+        }
+        expect(c.outcomes.length, greaterThanOrEqualTo(2));
+        expect(recorder.hasPendingAudio, isTrue);
+        // Some stale hearing state, as in a run that raised the card.
+        c.hearing.roomFloorDb = -60;
+        c.hearing.peakLevelDb = -58;
+        _feed(c, HearingReason.noAttack, n: 6);
+        expect(c.hearing.recentUnheard, isNotEmpty);
 
-      await c.stopForSetup();
+        await c.stopForSetup();
 
-      expect(c.phase, PracticePhase.idle);
-      expect(c.running, isFalse);
-      expect(c.summary, isNull, reason: 'no result: it does not count');
-      expect(c.failure, isNull, reason: 'a stop for setup is not an error');
-      expect(c.outcomes, isEmpty);
-      expect(c.marks, isEmpty);
-      expect(c.hearing.recentUnheard, isEmpty, reason: 'old counters are gone');
-      expect(c.hearing.setupCardDue, isFalse);
-      expect(c.hearing.roomFloorDb, isNull);
-      expect(channel.isRunning, isFalse, reason: 'the microphone is closed');
-      expect(channel.metronome, isNull);
-      expect(recorder.hasPendingAudio, isFalse, reason: 'the take is dropped');
+        expect(c.phase, PracticePhase.idle);
+        expect(c.running, isFalse);
+        expect(c.summary, isNull, reason: 'no result: it does not count');
+        expect(c.failure, isNull, reason: 'a stop for setup is not an error');
+        expect(c.outcomes, isEmpty);
+        expect(c.marks, isEmpty);
+        expect(
+          c.hearing.recentUnheard,
+          isEmpty,
+          reason: 'old counters are gone',
+        );
+        expect(c.hearing.setupCardDue, isFalse);
+        expect(c.hearing.roomFloorDb, isNull);
+        expect(channel.isRunning, isFalse, reason: 'the microphone is closed');
+        expect(channel.metronome, isNull);
+        expect(
+          recorder.hasPendingAudio,
+          isFalse,
+          reason: 'the take is dropped',
+        );
 
-      // Later ticks and late analyses write nothing.
-      for (var i = 0; i < 5; i++) {
-        await step();
-      }
-      expect(c.phase, PracticePhase.idle);
-      expect(c.outcomes, isEmpty);
-      expect(c.summary, isNull);
+        // Later ticks and late analyses write nothing.
+        for (var i = 0; i < 5; i++) {
+          await step();
+        }
+        expect(c.phase, PracticePhase.idle);
+        expect(c.outcomes, isEmpty);
+        expect(c.summary, isNull);
 
-      // A new Play is a clean run.
-      await c.start();
-      expect(c.running, isTrue);
-      for (var i = 0; i < 800 && c.outcomes.isEmpty; i++) {
-        await step();
-      }
-      expect(c.hearing.recentUnheard, isEmpty);
-      expect(c.outcomes, isNotEmpty);
+        // A new Play is a clean run.
+        await c.start();
+        expect(c.running, isTrue);
+        for (var i = 0; i < 800 && c.outcomes.isEmpty; i++) {
+          await step();
+        }
+        expect(c.hearing.recentUnheard, isEmpty);
+        expect(c.outcomes, isNotEmpty);
 
-      c.dispose();
-      recorder.dispose();
-      await audio.dispose();
-    });
+        c.dispose();
+        recorder.dispose();
+        await audio.dispose();
+      },
+    );
 
     test('not running: nothing happens', () async {
       final channel = FakeAudioCaptureChannel();
@@ -409,12 +424,7 @@ void main() {
       // A judged note is already in the run (it would give a summary on a
       // plain stop).
       c.outcomes.add(
-        NoteOutcome(
-          eventIndex: 0,
-          bar: 0,
-          pass: 0,
-          mark: PracticeMark.correct,
-        ),
+        NoteOutcome(eventIndex: 0, bar: 0, pass: 0, mark: PracticeMark.correct),
       );
       _micSilent(c);
       await _refresh(t, c);
@@ -504,29 +514,27 @@ void main() {
       await dispose05f(t, rig);
     });
 
-    testWidgets('accessible: named, at least 48 x 48, read by the screen reader', (
-      t,
-    ) async {
-      final sem = t.ensureSemantics();
-      final rig = Rig05f();
-      await boot05f(t, _host(rig, _Wizard()), size: _tall);
-      final c = await _live(t, rig);
-      _micSilent(c);
-      await _refresh(t, c);
-      final rect = t.getRect(_setupButton);
-      expect(rect.width, greaterThanOrEqualTo(48));
-      expect(rect.height, greaterThanOrEqualTo(48));
-      expect(
-        t.getSemantics(_setupButton).label,
-        contains(HearingHintCopy.stopAndCheckSetup.$1),
-      );
-      expect(
-        t.getSemantics(_setupButton).flagsCollection.isButton,
-        isTrue,
-      );
-      sem.dispose();
-      await dispose05f(t, rig);
-    });
+    testWidgets(
+      'accessible: named, at least 48 x 48, read by the screen reader',
+      (t) async {
+        final sem = t.ensureSemantics();
+        final rig = Rig05f();
+        await boot05f(t, _host(rig, _Wizard()), size: _tall);
+        final c = await _live(t, rig);
+        _micSilent(c);
+        await _refresh(t, c);
+        final rect = t.getRect(_setupButton);
+        expect(rect.width, greaterThanOrEqualTo(48));
+        expect(rect.height, greaterThanOrEqualTo(48));
+        expect(
+          t.getSemantics(_setupButton).label,
+          contains(HearingHintCopy.stopAndCheckSetup.$1),
+        );
+        expect(t.getSemantics(_setupButton).flagsCollection.isButton, isTrue);
+        sem.dispose();
+        await dispose05f(t, rig);
+      },
+    );
 
     testWidgets('14 languages: the label comes from the catalog', (t) async {
       for (final tag in supportedLanguageTags) {
@@ -542,7 +550,11 @@ void main() {
           reason: tag,
         );
         if (tag != 'en' && tag != 'tr') {
-          expect(label, isNot(HearingHintCopy.stopAndCheckSetup.$1), reason: tag);
+          expect(
+            label,
+            isNot(HearingHintCopy.stopAndCheckSetup.$1),
+            reason: tag,
+          );
         }
         await dispose05f(t, rig);
       }
