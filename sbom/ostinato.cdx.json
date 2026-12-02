@@ -86,7 +86,7 @@
    "name": "app_links_linux",
    "version": "1.0.3",
    "purl": "pkg:pub/app_links_linux@1.0.3",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -99,6 +99,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
     }
    ],
    "hashes": [
@@ -156,7 +164,7 @@
    "name": "app_links_web",
    "version": "1.0.4",
    "purl": "pkg:pub/app_links_web@1.0.4",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -169,6 +177,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
     }
    ],
    "hashes": [
@@ -436,7 +452,7 @@
    "name": "camera_web",
    "version": "0.3.5+7",
    "purl": "pkg:pub/camera_web@0.3.5+7",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -449,6 +465,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
     }
    ],
    "hashes": [
@@ -926,7 +950,7 @@
    "name": "ffi_leak_tracker",
    "version": "0.1.2",
    "purl": "pkg:pub/ffi_leak_tracker@0.1.2",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -939,6 +963,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
     }
    ],
    "hashes": [
@@ -1223,7 +1255,7 @@
    "name": "flutter_secure_storage_linux",
    "version": "3.0.3",
    "purl": "pkg:pub/flutter_secure_storage_linux@3.0.3",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -1236,6 +1268,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
     }
    ],
    "hashes": [
@@ -1293,7 +1333,7 @@
    "name": "flutter_secure_storage_web",
    "version": "2.1.1",
    "purl": "pkg:pub/flutter_secure_storage_web@2.1.1",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -1306,6 +1346,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
     }
    ],
    "hashes": [
@@ -1328,7 +1376,7 @@
    "name": "flutter_secure_storage_windows",
    "version": "4.2.2",
    "purl": "pkg:pub/flutter_secure_storage_windows@4.2.2",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -1341,6 +1389,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
     }
    ],
    "hashes": [
@@ -1392,7 +1448,7 @@
    "name": "flutter_web_plugins",
    "version": "0.0.0",
    "purl": "pkg:pub/flutter_web_plugins@0.0.0",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -1405,6 +1461,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
     }
    ],
    "licenses": [
@@ -1520,7 +1584,7 @@
    "name": "gtk",
    "version": "2.2.0",
    "purl": "pkg:pub/gtk@2.2.0",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -1533,6 +1597,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
     }
    ],
    "hashes": [
@@ -2831,7 +2903,7 @@
    "name": "path_provider_linux",
    "version": "2.2.2",
    "purl": "pkg:pub/path_provider_linux@2.2.2",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -2844,6 +2916,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
     }
    ],
    "hashes": [
@@ -2901,7 +2981,7 @@
    "name": "path_provider_windows",
    "version": "2.3.0",
    "purl": "pkg:pub/path_provider_windows@2.3.0",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -2914,6 +2994,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
     }
    ],
    "hashes": [
@@ -3041,7 +3129,7 @@
    "name": "permission_handler_html",
    "version": "0.1.4+1",
    "purl": "pkg:pub/permission_handler_html@0.1.4+1",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -3054,6 +3142,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
     }
    ],
    "hashes": [
@@ -3111,7 +3207,7 @@
    "name": "permission_handler_windows",
    "version": "0.2.2",
    "purl": "pkg:pub/permission_handler_windows@0.2.2",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -3124,6 +3220,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
     }
    ],
    "hashes": [
@@ -3531,7 +3635,7 @@
    "name": "shared_preferences_linux",
    "version": "2.4.1",
    "purl": "pkg:pub/shared_preferences_linux@2.4.1",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -3544,6 +3648,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
     }
    ],
    "hashes": [
@@ -3601,7 +3713,7 @@
    "name": "shared_preferences_web",
    "version": "2.4.3",
    "purl": "pkg:pub/shared_preferences_web@2.4.3",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -3614,6 +3726,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
     }
    ],
    "hashes": [
@@ -3636,7 +3756,7 @@
    "name": "shared_preferences_windows",
    "version": "2.4.1",
    "purl": "pkg:pub/shared_preferences_windows@2.4.1",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -3649,6 +3769,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
     }
    ],
    "hashes": [
@@ -4290,7 +4418,7 @@
    "name": "url_launcher_linux",
    "version": "3.2.3",
    "purl": "pkg:pub/url_launcher_linux@3.2.3",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -4303,6 +4431,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
     }
    ],
    "hashes": [
@@ -4325,7 +4461,7 @@
    "name": "url_launcher_macos",
    "version": "3.2.6",
    "purl": "pkg:pub/url_launcher_macos@3.2.6",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -4338,6 +4474,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "macos"
     }
    ],
    "hashes": [
@@ -4395,7 +4539,7 @@
    "name": "url_launcher_web",
    "version": "2.4.3",
    "purl": "pkg:pub/url_launcher_web@2.4.3",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -4408,6 +4552,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
     }
    ],
    "hashes": [
@@ -4430,7 +4582,7 @@
    "name": "url_launcher_windows",
    "version": "3.1.6",
    "purl": "pkg:pub/url_launcher_windows@3.1.6",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -4443,6 +4595,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
     }
    ],
    "hashes": [
@@ -4616,7 +4776,7 @@
    "name": "video_player_web",
    "version": "2.4.0",
    "purl": "pkg:pub/video_player_web@2.4.0",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -4629,6 +4789,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
     }
    ],
    "hashes": [
@@ -4826,7 +4994,7 @@
    "name": "win32",
    "version": "6.4.0",
    "purl": "pkg:pub/win32@6.4.0",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -4839,6 +5007,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
     }
    ],
    "hashes": [
@@ -4861,7 +5037,7 @@
    "name": "xdg_directories",
    "version": "1.1.0",
    "purl": "pkg:pub/xdg_directories@1.1.0",
-   "scope": "required",
+   "scope": "excluded",
    "properties": [
     {
      "name": "ostinato:ecosystem",
@@ -4874,6 +5050,14 @@
     {
      "name": "ostinato:dependency-kind",
      "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
     }
    ],
    "hashes": [

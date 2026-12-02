@@ -153,6 +153,122 @@ def lock_details(lock_path):
     return info
 
 
+MOBILE = {"android", "ios"}
+
+
+def _top_block(text, key):
+    """Üst düzey `key:` bloğunun (2 boşluk girintili) doğrudan alt anahtarları."""
+    names, inside = set(), False
+    for line in text.splitlines():
+        if re.match(r"^\S", line):
+            inside = line.rstrip() == f"{key}:"
+            continue
+        if inside:
+            m = re.match(r"^  ([A-Za-z0-9_]+):", line)
+            if m:
+                names.add(m.group(1))
+    return names
+
+
+def pubspec_deps(text):
+    """Paketin çalışma zamanı bağımlılıkları (dev_dependencies hariç)."""
+    return _top_block(text, "dependencies")
+
+
+def plugin_platforms(text):
+    """flutter.plugin.platforms anahtarları; eklenti değilse None."""
+    in_flutter = in_plugin = in_platforms = False
+    found, plats = False, set()
+    for line in text.splitlines():
+        if re.match(r"^\S", line):
+            in_flutter = line.rstrip() == "flutter:"
+            in_plugin = in_platforms = False
+            continue
+        if not in_flutter:
+            continue
+        if re.match(r"^  \S", line):
+            in_plugin = line.rstrip() == "  plugin:"
+            in_platforms = False
+            found = found or in_plugin
+            continue
+        if in_plugin and re.match(r"^    \S", line):
+            in_platforms = line.rstrip() == "    platforms:"
+            continue
+        if in_platforms:
+            m = re.match(r"^      ([a-z]+):", line)
+            if m:
+                plats.add(m.group(1))
+    return plats if found and plats else None
+
+
+def desktop_only(graph, roots):
+    """{ad: (platformlar|None, bağımlılıklar)} → mobil ikiliye ulaşılamayan paketler {ad: 'linux,…'}.
+
+    Eklenti yalnız masaüstü/web platformları bildiriyorsa (android/ios yok) o düğümden içeri
+    GEÇİLMEZ; mobil bir yoldan da erişilen paket mobilde kalır.
+    """
+    reach, todo = set(), list(roots)
+    while todo:
+        n = todo.pop()
+        if n in reach or n not in graph:
+            continue
+        plats, deps = graph[n]
+        if plats and not (plats & MOBILE):
+            continue
+        reach.add(n)
+        todo.extend(deps)
+    out = {}
+    for n, (plats, _deps) in graph.items():
+        if n in reach or n in roots:
+            continue
+        # sebep: masaüstü eklentinin kendisiyse kendi platformları, değilse ona bağlı olduğu için masaüstü
+        out[n] = ",".join(sorted(plats)) if plats else None
+    # bağımlılık düğümlerine sebep olarak en yakın masaüstü atasının platformunu yaz
+    pending = [k for k, v in out.items() if v is None]
+    while pending:
+        progressed = False
+        for n in list(pending):
+            plats = _ancestor_platforms(graph, n, out)
+            if plats:
+                out[n] = plats
+                pending.remove(n)
+                progressed = True
+        if not progressed:
+            for n in pending:
+                out[n] = "desktop"
+            break
+    return out
+
+
+def _ancestor_platforms(graph, node, out):
+    for a, (_p, deps) in graph.items():
+        if node in deps and out.get(a):
+            return out[a]
+    return None
+
+
+def package_graph(root):
+    """Kilitteki paketlerin pubspec.yaml'larından {ad: (platformlar, bağımlılıklar)} + kök bağımlılıklar."""
+    root = Path(root)
+    cfg = root / ".dart_tool" / "package_config.json"
+    dirs = {}
+    for p in json.loads(cfg.read_text(encoding="utf-8")).get("packages", []):
+        uri = p.get("rootUri", "")
+        dirs[p["name"]] = (Path(re.sub(r"^file://", "", uri)) if uri.startswith("file://")
+                           else (cfg.parent / uri).resolve())
+    graph = {}
+    for name, _ver, _src in cl._lock_packages(root / "pubspec.lock"):
+        spec = dirs.get(name, Path("/nonexistent")) / "pubspec.yaml"
+        if spec.is_file():
+            text = spec.read_text(encoding="utf-8", errors="replace")
+            graph[name] = (plugin_platforms(text), pubspec_deps(text))
+        else:
+            graph[name] = (None, set())
+    own = (root / "pubspec.yaml").read_text(encoding="utf-8")
+    roots = pubspec_deps(own) | _top_block(own, "dev_dependencies")
+    return graph, roots
+
+
 def read_ios_pods(root):
     """Podfile.lock PODS → [(ad, sürüm)], acknowledgements.plist → {ad: metin}."""
     pods = []
@@ -183,6 +299,8 @@ def build(root, gradle_text, flutter_license_text=""):
     policy = json.loads((root / "tools" / "license_policy.v1.json").read_text(encoding="utf-8"))
     inv = {r["name"]: r for r in cl.inventory(root)}
     details = lock_details(root / "pubspec.lock")
+    graph, graph_roots = package_graph(root)
+    no_mobile = desktop_only(graph, graph_roots)
     components, problems = [], []
 
     # 1) pub kilidi
@@ -194,6 +312,11 @@ def build(root, gradle_text, flutter_license_text=""):
              "version": r["version"], "purl": f"pkg:pub/{name}@{r['version']}", "scope": scope,
              "properties": [prop("ecosystem", "pub"), prop("source", r["source"]),
                             prop("dependency-kind", kind or "transitive")]}
+        if name in no_mobile:
+            # Yalnız masaüstü/web eklentisi ya da yalnız onun bağımlılığı: Android/iOS ikilisine girmez.
+            c["scope"] = "excluded"
+            c["properties"] += [prop("mobile-bundle", "not-included"),
+                                prop("desktop-only-platforms", no_mobile[name])]
         if d.get("sha256"):
             c["hashes"] = [{"alg": "SHA-256", "content": d["sha256"]}]
         ids = set(r["spdx"])
