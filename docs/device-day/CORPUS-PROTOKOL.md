@@ -128,34 +128,39 @@ Sonuç: **çıkış kodu 0.** Çıktının kısaltılmış hâli:
 
 # v2 (2026-12-02) — OST-009 kayıt protokolü: cihaz × enstrüman × ortam
 
+Bu bölüm (§8–§15) eski §2–§6'nın yerini alır; §1 ve §7 olduğu gibi korunur. Sayılar ve kural kaynakları: [`OST-026-ANALIZ-PLANI.md`](OST-026-ANALIZ-PLANI.md) (mühür adayı) ve karar **H-10** (Orchestration, 2026-12-02). `docs/device-day/README.md` içindeki eski özet ("40 dk" vb.) bu belgenin kapsamı dışındadır ve v2 ile çelişir; **geçerli olan bu belgedir**.
+
 ## 8. Amaç, kapsam, sınırlar
 
-- **Amaç:** [`OST-026-ANALIZ-PLANI.md`](OST-026-ANALIZ-PLANI.md)'nin hücre başına yeterli olayı **tek oturumda** toplamak. Ölçülen: ürünün **bugünkü** akort, nota yargısı ve onset davranışı. Motor, eşikler ve ±5 c bandı değişmez.
+- **Amaç:** analiz planının hücre başına yeterli olayı toplamak. Ölçülen: ürünün **bugünkü** akort, nota yargısı ve onset davranışı. Motor, eşikler ve ±5 c bandı değişmez.
 - **Kayıt cihaz işidir:** yalnız H1'de ve kurucunun elindeki fiziksel cihazlarla yapılır (K-89). Bu belge tarif eder; **cihaz testi gerekir**. Ostinato Ses kayıt yapmaz.
-- **Kamu verisi bunun yerine geçmez.** Ön ölçüm ([`reports/OST-009-on-olcum-2026-12-02.md`](reports/OST-009-on-olcum-2026-12-02.md)) "ÖN · görülmüş veri · cihaz değil" etiketlidir; yalnız düzeneği sınar ve hücre başına sayıyı belirler (§13).
-- **Kayıt yolu sınırı (açık):** kayıtlar telefonun **kayıt uygulamasıyla (ham mod)** alınır. Ürünün kendi mikrofon hattı (oturum modu, otomatik kazanç ve gürültü bastırma ayarları) bununla birebir aynı olmayabilir; **fark bu dalgada ölçülmez**. Köprü: O2'de GTR için uygulamanın akort ekranından okuma + ekran görüntüsü (§11, D). Uygulama içi dosya yakalama aracı bu dalgada **açılmadı** (Yönetim kararı); kayıt yolu farkı görülürse aday bilettir.
-- **Referans bağımsızlığı:** referans değerler Ostinato motorundan türetilmez. Akort: harici cent gösteren akort cihazı + R tonları (bilinen frekans). Nota: çalınan nota listesi (§11, B). Onset: bağımsız yöntem + cihazlar arası uzlaşı + şüpheli olayda elle kontrol (analiz planı §1).
-- **Akort cihazı belirsizliği:** harici akort cihazı çözünürlüğü genelde ±1 c'tir; bu nedenle p95 hata ≈ 1–2 c altındaki farklar ayırt edilemez. Cihaz modeli ve çözünürlüğü forma yazılır.
+- **Kamu verisi bunun yerine geçmez.** Ön ölçüm ([`reports/OST-009-on-olcum-2026-12-02.md`](reports/OST-009-on-olcum-2026-12-02.md)) "ÖN · görülmüş veri · cihaz değil" etiketlidir; yalnız düzeneği sınar ve GA genişliği için kaba bir gösterge verir (§13).
+- **Kayıt yolu sınırı (açık):** kayıtlar telefonun **kayıt uygulamasıyla (ham mod)** alınır. Ürünün kendi mikrofon hattı (iOS'ta `.measurement` oturum modu, Android'de `VOICE_RECOGNITION` kaynağı ve cihaza bağlı kazanç/bastırma ayarları) bununla birebir aynı olmayabilir; **fark bu dalgada ölçülmez**. Köprü: O2'de GTR için uygulamanın akort ekranından okuma + ekran görüntüsü (§11, D). Uygulama içi dosya yakalama aracı bu dalgada **açılmadı** (Yönetim kararı); kayıt yolu farkı görülürse aday bilettir.
+- **Referans bağımsızlığı:** referans değerler Ostinato motorundan türetilmez. Akort: harici cent gösteren akort cihazı + R tonları (bilinen frekans). Nota: çalınan nota listesi (§11, B). Onset: bağımsız yöntem + cihazlar arası uzlaşı + şüpheli olayda elle kontrol (plan §1).
+- **Akort cihazı belirsizliği:** harici akort cihazı çözünürlüğü genelde ±1 c'tir; p95 hata ≈ 1–2 c altındaki farklar ayırt edilemez. Cihaz modeli ve çözünürlüğü forma yazılır.
+- **Ne kanıtlanır, ne kanıtlanmaz:** yalnız **tek oturum** içi örnekleme belirsizliği (plan §4). Gün, oda ve çalgı farkı bu dalgada ölçülmez; sonuçlar "tek oturum" etiketlidir. Ana hücrelerin yanlış kabul kanıtı **B listesindeki 32 notaya** dayanır; liste dışı notalara genelleme yazılmaz.
 
 ## 9. Matris: cihaz × enstrüman × ortam
 
-**Hücre = cihaz × enstrüman × ortam.** Her hücre için **bir alış** (T1) istenir.
+**Hücre = cihaz × enstrüman × ortam.** Her hücre için **bir alış (T1)** istenir; **iki ana gitar hücresi** (H-10) için **üç alış (T1, T2, T3)** istenir.
 
 | Eksen | Seçenekler | Zorunlu mu |
 |---|---|---|
 | Cihaz | **C1** iPhone · **C2** Android · **C3** (önerilen) düşük/orta sınıf ikinci bir Android | C1 + C2 zorunlu; C3 önerilir |
-| Enstrüman | **GTR** akustik çelik tel gitar (6 tel, standart akort; **zorunlu**) · ikinci enstrüman: **NYL** naylon tel gitar varsa NYL; yoksa **UKU**; yoksa **BAS** (dört telli) | GTR zorunlu; ikinci **yalnız akort için** (S, R, A) |
+| Enstrüman | **GTR** akustik çelik tel gitar (6 tel, standart akort; **zorunlu**) · ikinci enstrüman: **NYL** naylon tel gitar varsa NYL (S·R·A·B·C, GTR ile aynı içerik); yoksa **UKU**; yoksa **BAS** (dört telli; yalnız S·R·A) | GTR zorunlu; ikinci enstrüman tercih sırasıyla |
 | Ortam | **O1** sessiz oda · **O2** olağan ev · **O3** gürültülü | üçü de |
 
+- **İki ana gitar hücresi (adıyla):** **ANA-1 = C1 · GTR · O2** ve **ANA-2 = C2 · GTR · O2**. O2'de GTR için **üç ayrı performans** kaydedilir (T1, T2, T3); **her performansı tüm telefonlar aynı anda kaydeder**, yani C1 ve C2 aynı üç performanstan beslenir (C3 de varsa onun O2·GTR hücresi de üç alışlı olur; ana hücre sayılmaz). Diğer tüm hücreler tek alıştır. Gerekçe: OST-073 kapısı (B3 aç/kaldır) yalnız bu iki hücrede ≤ %5 yanlış kabul kanıtı arar (plan §8).
 - **O1 — sessiz oda:** pencere/kapı kapalı; buzdolabı, klima, fan, çamaşır/bulaşık makinesi **kapalı**; TV/müzik yok; kayıtta konuşma yok.
 - **O2 — olağan ev:** buzdolabı, klima, fan vb. **olağan çalışır halde bırakılır (kapatılmaz)**; kapı/pencere olağan; TV/müzik/konuşma yok.
-- **O3 — gürültülü:** O2 koşulları + **üçüncü bir hoparlörden** `PINK-O3.wav` **döngüde** çalınır (dosya 60 sn; döngü). Hoparlör telefonlardan ≈100 cm; **seviye bir kez ayarlanır ve forma yazılır** (ölçüm uygulaması varsa telefon konumundaki dB(A); yoksa hoparlör ses basamağı), O3 boyunca sabit. **Konuşma, TV, müzik yok** (pembe gürültü yeterli). R tonları (§11, R) farklı bir hoparlörden çalınır; yani O3'te en çok iki hoparlör vardır.
-- **Yerleşim (tüm ortamlarda aynı):** telefonlar **yan yana**, aynı yükseklikte, ≥10 cm aralıkla, mikrofon delikleri çalgıya dönük; çalgı (gitar: ses deliği; ukulele/bas: kasa) ile telefon alt kenarı arası **30 cm**. **Aynı performansı tüm cihazlar aynı anda kaydeder**; yani bir alış = bir performans, her cihaz kendi WAV'ını üretir. Mesafe ve yükseklik ölçülüp forma yazılır; ortamlar arasında değişmez.
-- **Alış sayısı:** C1 + C2 ile 2 enstrüman × 3 ortam = **6 alış × 2 cihaz = 12 WAV**; C3 ile **18 WAV**. Sıra: O1 (GTR, ikinci) → O2 (GTR, ikinci) → O3 (GTR, ikinci).
+- **O3 — gürültülü:** O2 koşulları + **üçüncü bir hoparlörden** `PINK-O3.wav` **döngüde** çalınır (dosya **120 sn**; döngü). Hoparlör telefonlardan ≈100 cm; **seviye bir kez ayarlanır ve forma yazılır** (ölçüm uygulaması varsa telefon konumundaki dB(A); yoksa hoparlör ses basamağı), O3 boyunca sabit. **Konuşma, TV, müzik yok** (pembe gürültü yeterli). R tonları (§11, R) farklı bir hoparlörden çalınır; yani O3'te en çok iki hoparlör vardır.
+- **Yerleşim (tüm ortamlarda aynı):** telefonlar **yan yana**, aynı yükseklikte, ≥10 cm aralıkla, mikrofon delikleri çalgıya dönük; çalgı (gitar: ses deliği; ukulele/bas: kasa) ile telefon alt kenarı arası **30 cm**. Mesafe ve yükseklik ölçülüp forma yazılır; ortamlar arasında değişmez.
+- **Sıra:** O1 (GTR → ikinci enstrüman) → O2 (**GTR T1 → T2 → T3**, ardından **D**, ardından ikinci enstrüman) → O3 (GTR → ikinci enstrüman).
+- **Alış ve dosya sayısı:** 2 enstrüman × 3 ortam = 6 alış + ek 2 GTR·O2 alışı = **8 performans**; C1 + C2 ile **16 WAV**, C3 ile **24 WAV**. (Ek alış olmasaydı 12 / 18 olurdu.)
 
 ## 10. Adlandırma ve meta şeması
 
-**WAV adı:** `OST009-<C1|C2|C3>-<GTR|NYL|UKU|BAS>-<O1|O2|O3>-T<n>-<YYYYMMDD>.wav` — örnek `OST009-C1-GTR-O2-T1-20261210.wav`. `T<n>` = o hücrenin n'inci alışı (cihazlar arasında aynı performansı gösterir; normalde `T1`, ek alış istenirse `T2`). Aynı adlı **meta JSON** yanında durur (`OST009-C1-GTR-O2-T1-20261210.json`). Ad küçük harf zorunlu değildir; boşluk, ad, yer adı **yok**.
+**WAV adı:** `OST009-<C1|C2|C3>-<GTR|NYL|UKU|BAS>-<O1|O2|O3>-T<n>-<YYYYMMDD>.wav` — örnek `OST009-C1-GTR-O2-T1-20261210.wav`. `T<n>` = o hücrenin n'inci alışı (cihazlar arasında aynı performansı gösterir): ana hücrelerde `T1`, `T2`, `T3`; diğer hücrelerde `T1`. Aynı adlı **meta JSON** yanında durur (`OST009-C1-GTR-O2-T1-20261210.json`). Boşluk, ad, yer adı **yok**.
 
 **Biçim:** 16-bit PCM WAV, mono, 44,1 ya da 48 kHz (düzenek ve uygulama akort denetleyicisi bunları okur); sıkıştırma yok; **otomatik kazanç ve gürültü bastırma kapalı** (kayıt uygulamasının ham/ölçüm modu; ayar adı cihaza göre değişir, forma yazılır). Başka biçimde (m4a, 24-bit) kayıt alınırsa **dönüştürme yapılmaz, dosya olduğu gibi** teslim edilir ve forma "biçim farkı" yazılır; dönüşümü analiz tarafı yapar.
 
@@ -166,6 +171,9 @@ Sonuç: **çıkış kodu 0.** Çıktının kısaltılmış hâli:
   "schema": "ost009-meta/1",
   "file": "OST009-C1-GTR-O2-T1-20261210.wav",
   "takeDate": "2026-12-10",
+  "takeIndex": 1,
+  "sessionPart": "A",
+  "mainCell": "ANA-1",
   "device": {
     "slot": "C1",
     "make": "…", "model": "…", "osVersion": "…",
@@ -196,7 +204,7 @@ Sonuç: **çıkış kodu 0.** Çıktının kısaltılmış hâli:
     ],
     "deviations": []
   },
-  "B": { "noteList": "B-GTR-32/v2", "metronomeBpm": 60, "deviations": [] },
+  "B": { "noteList": "B-GTR-32/v2", "noteOrder": "ileri", "metronomeBpm": 60, "deviations": [] },
   "C": { "pattern": "5. tel (A2) açık, sekizlik aşağı vuruş", "bpm": 100, "count": 16, "deviations": [] },
   "appReadings": [
     { "string": 6, "state": "0", "screen": "ekran/OST009-C1-GTR-O2-APP-S6-D0.png", "shownCents": 1, "extCents": 0.5 }
@@ -206,18 +214,18 @@ Sonuç: **çıkış kodu 0.** Çıktının kısaltılmış hâli:
 }
 ```
 
-`appReadings` yalnız O2 GTR alışlarında C1 ve C2 için doldurulur (§11, D); diğer alışlarda boş dizi. `deviations`: bozulan/eksik/ekstra olay ve zaman (kısa metin). Teslim edilen her JSON için şema sürümü `ost009-meta/1`'dir; kayıttan sonra alan eklenmez.
+Alan notları: `takeIndex` = 1, 2 ya da 3; `sessionPart` = `A` ya da `B` (oturum iki parçaya bölünürse, §11); `mainCell` = `ANA-1` / `ANA-2` ya da `null`; `B.noteOrder` = `ileri` (T1 ve tüm tek alışlar), `ters` (ana hücre T2), `17dan` (ana hücre T3). `appReadings` yalnız O2 GTR alışlarında C1 ve C2 için doldurulur (§11, D; D, T3'ün meta dosyasına yazılır); diğer alışlarda boş dizi. `deviations`: bozulan/eksik/ekstra olay ve zaman (kısa metin; plan §10e). Şema sürümü `ost009-meta/1`'dir; kayıttan sonra alan eklenmez.
 
 ## 11. Alış içeriği: S, R, A, B, C (+ D)
 
-Sıra sabittir: **S → R → A → B → C**. Her bölümün başında ve C'nin sonunda **gövdeye tek vuruş** (parmak eklemiyle gövde yan yüzü) bölüm işareti verir; konuşma ya da el çırpma **kullanılmaz**. Metronom (B, C) **kulaklıktan** duyulur (kapalı kulaklık, düşük ses; sızıntı kayda girmemeli).
+Sıra sabittir: **S → R → A → B → C**. Her bölümün başında ve C'nin sonunda **gövdeye tek vuruş** (parmak eklemiyle gövde yan yüzü) bölüm işareti verir; konuşma ya da el çırpma **kullanılmaz**. Metronom (B, C) **kulaklıktan** duyulur (kapalı kulaklık, düşük ses; sızıntı kayda girmemeli). **GTR ve NYL** alışı S·R·A·B·C taşır; **UKU/BAS** alışı yalnız S·R·A taşır.
 
 - **S (≈10 sn)** — 5 sn sessizlik (telefonlara dokunulmaz, hareketsiz), ardından gövdeye **tek vuruş**. Oda tabanını ölçer ve cihazlar arası zaman hizasını verir.
-- **R (≈45 sn, 8 ya da 6 ton)** — referans ses dosyası bir hoparlörden çalınır (laptop ya da küçük hoparlör; çalgı ağzı konumunda; seviye gitar sesine yakın). Dosya: GTR ve NYL için `R-GTR.wav` (8 ton: E2 A2 D3 G3 B3 E4, A2+7 c, E4−7 c), UKU için `R-UKU.wav` (6 ton), BAS için `R-BAS.wav` (6 ton). Her ton 3 sn, aralar 2 sn, başta 2 sn boşluk. Dosyalar deterministiktir; SHA-256'ları ÖN raporundadır. Frekans doğruluğunun kaynağı dosyadır (harici cihaz gerekmez).
-- **A (akort, ≈9–10 sn × 18 / 12 blok)** — **açık teller**, tel 6→1 sırasıyla (dört telli: 4→1). Her telde **üç akort durumu**: **0** (≈0 c; harici cihazla ±2 c), **+** (+8…+15 c yüksek), **−** (−8…−15 c alçak). Her durum için: durumu kur → harici cihaz okuması **1** (forma) → **3 vuruş** (normal pratik gücünde; vuruş başına ≈3 sn sönüm, vuruşlar arası ≥4 sn) → okuma **2**. Referans = iki okumanın ortalaması; fark > 2 c ise olay analizde dışlanır (plan §10c). Gitar/NYL: 6 × 3 × 3 = **54 olay**; UKU/BAS: 4 × 3 × 3 = **36 olay**.
-- **B (nota, ≈1 dk, 32 tek nota; yalnız GTR)** — metronom **60 bpm**; her vuruşta listedeki sırayla bir nota; vuruşta çalınır, sönmeye bırakılır. Yanlış çalınan nota: `deviations`'a yaz, aynı notayı sonraki vuruşta tekrar çal.
-- **C (ritim, ≈10 sn, 16 sekizlik; yalnız GTR)** — metronom **100 bpm**; 5. tel (A2) açık, ardışık 16 sekizlik aşağı vuruş (300 ms aralık).
-- **D (yalnız O2, GTR, C1 + C2; ≈10 dk, kayıt uygulaması KAPALI)** — O2 GTR alışının hemen ardından, aynı yerleşimde **uygulamanın akort ekranı** iki telefonda aynı anda açılır; her tel × her durum (6 × 3 = 18 durum) için tel çalınır, ekranda sayı oturunca **ekran görüntüsü** alınır (tel adı ve cent sayısı görünür), harici cihaz okuması forma yazılır. Ekran adı: `ekran/OST009-<C>-GTR-O2-APP-S<tel>-<D0|DP|DM>.png`. Telefonlar "rahatsız etmeyin" modunda olmalıdır (bildirim, ad ya da konum görüntüye girmesin). Toplam **2 × 18 = 36 okuma**. **cihaz testi gerekir.**
+- **R (≈42 sn, 8 ton; UKU/BAS ≈32 sn, 6 ton)** — referans ses dosyası bir hoparlörden çalınır (laptop ya da küçük hoparlör; çalgı ağzı konumunda; seviye gitar sesine yakın). Dosya: GTR ve NYL için `R-GTR.wav` (8 ton: E2 A2 D3 G3 B3 E4, A2+7 c, E4−7 c), UKU için `R-UKU.wav` (6 ton), BAS için `R-BAS.wav` (6 ton). Her ton 3 sn, aralar 2 sn, başta 2 sn boşluk. Dosyalar deterministiktir (aynı üretim iki kez aynı SHA-256'yı verir; §12). Frekans doğruluğunun kaynağı dosyadır (harici cihaz gerekmez).
+- **A (akort; GTR/NYL ≈10 dk = 18 durum × ≈35 sn; UKU/BAS ≈7 dk = 12 durum)** — **açık teller**, tel 6→1 sırasıyla (dört telli: 4→1). Her telde **üç akort durumu**: **0** (≈0 c; harici cihazla ±2 c), **+** (+8…+15 c yüksek), **−** (−8…−15 c alçak). Her durum için: durumu kur → harici cihaz okuması **1** (forma) → **3 vuruş** (normal pratik gücünde; vuruş başına ≈3 sn sönüm, vuruşlar arası ≥4 sn) → okuma **2**. Referans = iki okumanın ortalaması; fark > 2 c ise olay analizde dışlanır (plan §10c). Gitar/NYL: 6 × 3 × 3 = **54 olay** (akortlu sınıf 18, akortsuz sınıf 36); UKU/BAS: 4 × 3 × 3 = **36 olay** (12 / 24). Her alışta (T2, T3 dahil) durumlar baştan kurulur.
+- **B (nota, ≈1,5 dk, 32 tek nota; GTR ve NYL)** — metronom **60 bpm**; her vuruşta listedeki sırayla bir nota; vuruşta çalınır, sönmeye bırakılır. **Sıra:** T1 (ve tüm tek alışlar) listeyi baştan sona; ana hücre **T2 listeyi sondan başa** (32 → 1); **T3 listeyi 17. maddeden başlayıp çevirerek** (17 … 32, 1 … 16). Yanlış çalınan nota: `deviations`'a yaz, aynı notayı sonraki vuruşta tekrar çal.
+- **C (ritim, ≈1 dk, 16 sekizlik; GTR ve NYL)** — metronom **100 bpm**; 5. tel (A2) açık, ardışık 16 sekizlik aşağı vuruş (300 ms aralık).
+- **D (yalnız O2, GTR, C1 + C2; ≈10 dk, kayıt uygulaması KAPALI)** — O2 GTR'nin **üçüncü alışının (T3) hemen ardından**, aynı yerleşimde **uygulamanın akort ekranı** iki telefonda aynı anda açılır; her tel × her durum (6 × 3 = 18 durum) için tel çalınır, ekranda sayı oturunca **ekran görüntüsü** alınır (tel adı ve cent sayısı görünür), harici cihaz okuması forma yazılır. Ekran adı: `ekran/OST009-<C>-GTR-O2-APP-S<tel>-<D0|DP|DM>.png`. Telefonlar "rahatsız etmeyin" modunda olmalıdır (bildirim, ad ya da konum görüntüye girmesin). Toplam **2 × 18 = 36 okuma**. **cihaz testi gerekir.**
 
 **B nota listesi `B-GTR-32/v2`** (sırayla; tel numarası, perde, nota, MIDI):
 
@@ -240,66 +248,94 @@ Sıra sabittir: **S → R → A → B → C**. Her bölümün başında ve C'nin
 | 15 | 4 · 7 | A3 (57) | 31 | 1 · 8 | C5 (72) |
 | 16 | 3 · 0 | G3 (55) | 32 | 1 · 12 | E5 (76) |
 
-Liste 6 telde 0, 1, 3, 5, 7. perdeleri (30 nota) + 1. telde 8. ve 12. perdeleri (2 nota) kapsar; aynı perdeler farklı tellerde de geçer (ör. A2 hem 6·5 hem 5·0), bu bilerek böyledir (tel/zamanlama farkı).
+Liste 6 telde 0, 1, 3, 5, 7. perdeleri (30 nota) + 1. telde 8. ve 12. perdeleri (2 nota) kapsar; aynı perdeler farklı tellerde de geçer (ör. A2 hem 6·5 hem 5·0), bu bilerek böyledir (tel/zamanlama farkı). Üç alışta **aynı 32 nota** çalınır (yalnız sıra değişir); ana hücrede 96 nota olay sayılır ama **farklı nota sayısı 32'dir** (§8).
 
 **Olay sayıları (her olay cihaz başına bir kez sayılır; vuruşlar ayrı olaydır):**
 
 | Alış | R | A | B | C | olay/cihaz |
 |---|---|---|---|---|---|
-| GTR (her ortam) | 8 | 54 | 32 | 16 | **110** |
-| NYL (ikinci enstrüman) | 8 | 54 | — | — | **62** |
+| GTR (her ortam, her alış) | 8 | 54 | 32 | 16 | **110** |
+| NYL (ikinci enstrüman) | 8 | 54 | 32 | 16 | **110** |
 | UKU / BAS (ikinci enstrüman) | 6 | 36 | — | — | **42** |
 
-Cihaz başına (3 ortam): GTR 330 + NYL 186 = **516** (UKU/BAS ile 330 + 126 = 456). İki cihazda **1032** (912); üç cihazda **1548** (1368). Ek olarak D bölümünde 36 uygulama okuması. (Emirdeki "≈1200" yaklaşık sayıdır; yukarıdaki dökümdür.)
+| Senaryo | olay/cihaz | 2 cihaz (C1 + C2) | 3 cihaz |
+|---|---|---|---|
+| tüm hücreler 1 alış, 2. = NYL | 660 | **1320** | 1980 |
+| tüm hücreler 1 alış, 2. = UKU/BAS | 456 | **912** | 1368 |
+| **H-10 (ana hücreler 3 alış), 2. = NYL** | 880 | **1760** | 2640 |
+| **H-10 (ana hücreler 3 alış), 2. = UKU/BAS** | 676 | **1352** | 2028 |
 
-**Süre tahmini (doğrulanacak, cihaz testi gerekir):** GTR alışı ≈13–14 dk (S 0,2 + R 0,8 + A 9–10 + B 1,5 + C 1), ikinci enstrüman ≈11–12 dk (S, R, A); üç ortam ≈ 75 dk + yer/gürültü hazırlığı; D ≈10 dk. Toplam ≈ **85–95 dk**; iki oturuma bölünebilir (O1 + O2 / O3), cihaz yerleşimi aynı kalmak koşuluyla.
+(Hesap: 1 alışlı GTR 3 ortam × 110 = 330; NYL 330; UKU/BAS 3 × 42 = 126; H-10 ek iki GTR·O2 alışı = 2 × 110 = 220.) Ek olarak D bölümünde 36 uygulama okuması. **Ana hücre başına:** A 162 olay (akortlu sınıf 54, akortsuz sınıf 108), B **96 nota**, C 48, R 24. (Emirdeki "≈1200" yaklaşık sayıdır; yukarıdaki dökümdür.)
+
+**Süre tahmini (doğrulanacak, cihaz testi gerekir).** Birim süreler: GTR/NYL alışı ≈ 14 dk (S 0,2 + R 0,7 + A 10 + B 1,5 + C 1), UKU/BAS alışı ≈ 8 dk (S, R, A), D ≈ 10 dk, ortam hazırlığı/yer değişimi toplam ≈ 10 dk (O3 pembe gürültü kurulumu dahil). İki cihaz aynı anda kaydettiği için süre cihaz sayısına bağlı değildir.
+
+| Senaryo | alış/hücre | WAV (C1 + C2) | süre |
+|---|---|---|---|
+| tüm hücreler 1 alış, 2. = NYL | 1 | 12 | ≈ 104 dk (98–110) |
+| tüm hücreler 1 alış, 2. = UKU/BAS | 1 | 12 | ≈ 86 dk (80–92) |
+| **H-10: ana hücreler 3, diğerleri 1; 2. = NYL** | 1 / 3 | **16** | **≈ 132 dk (124–140)** |
+| **H-10: ana hücreler 3, diğerleri 1; 2. = UKU/BAS** | 1 / 3 | **16** | **≈ 114 dk (106–122)** |
+| (bilgi) tüm hücreler 2 alış, 2. = NYL | 2 | 24 | ≈ 188 dk |
+| (bilgi) tüm hücreler 3 alış, 2. = NYL | 3 | 36 | ≈ 272 dk |
+
+H-10'un eklediği süre **iki ek GTR performansıdır (≈ 28 dk)**; üç telefon (C3) süreyi değiştirmez.
+
+**H1 oturumu iki parçaya bölünebilir.** Bölme yeri ortamlar arasındadır; D, O2'nin parçasıdır. Örnek: **A parça = O1 + O2 (T1–T3) + D ≈ 100 dk (NYL ile), B parça = O3 ≈ 32 dk.** Kurallar: (i) iki parçada telefon yerleşimi aynı ölçüyle yeniden kurulur ve ölçü forma yazılır; (ii) çalgı aynı kalır, teller değiştirilmez; (iii) iki parça **aynı gün** ise sonuçlar "tek oturum", **farklı gün** ise "iki oturum (gün farkı)" etiketi taşır; ölçüt ve hücre tanımı değişmez (plan §4); (iv) her meta dosyasında `sessionPart` yazılır.
 
 ## 12. Teslim
 
-- **Yer (Yönetim onaylı, depo DIŞI):** `ventures/ostinato/data/first-party/ost-009/<YYYY-MM-DD>/` — WAV'lar, aynı adlı meta JSON'lar, `ekran/` klasörü, `TESLIM-<YYYYMMDD>.txt` (SHA-256 listesi: `shasum -a 256 OST009-*.wav > TESLIM-<YYYYMMDD>.txt`). Depoya (git) ses, görüntü ya da meta **girmez**; depoya yalnız sayılar ve manifest sözleşmeleri girer (K10).
-- **Teslim kontrolü:** dosya sayısı = alış sayısı × cihaz sayısı (12 ya da 18); her WAV'ın adı kurala uyar ve aynı adlı JSON'u vardır; `TESLIM` listesindeki SHA'lar yeniden hesaplanarak tutar. Uyuşmazlıkta dosya **işlenmez**, listede adıyla yazılır (plan §10a).
+- **Yer (Yönetim onaylı, depo DIŞI):** `ventures/ostinato/data/first-party/ost-009/<YYYY-MM-DD>/` — WAV'lar, aynı adlı meta JSON'lar, `ekran/` klasörü, `SHA256SUMS` (SHA-256 listesi: `shasum -a 256 OST009-*.wav > SHA256SUMS` komutuyla, aynı klasörde). Depoya (git) ses, görüntü ya da meta **girmez**; depoya yalnız sayılar ve manifest sözleşmeleri girer (K10).
+- **Teslim kontrolü:** WAV sayısı = **16** (C1 + C2) ya da **24** (C3 ile), ayrıca ek alış yapılmadıysa 12 / 18; her WAV'ın adı kurala uyar ve aynı adlı JSON'u vardır; `SHA256SUMS` listesindeki SHA'lar yeniden hesaplanarak tutar. Uyuşmazlıkta dosya **işlenmez**, listede adıyla yazılır (plan §10a).
+- **Referans ses dosyaları (R, pembe gürültü) H1'e ayrıca verilir** ve H1'de **değiştirilmeden** çalınır: `R-GTR.wav` SHA-256 `ddfcc0a2…fcec3`, `R-UKU.wav` `eb93b736…901b4`, `R-BAS.wav` `9387fbd8…a90c`, `PINK-O3.wav` (120 sn) `a50d6d12…758ae`. Tam değerler ve yeniden üretim: ÖN raporu ve `tool/ost009/reference_tones.dart` (deterministik; aynı komut aynı SHA'yı verir). Çalınan dosyanın SHA'sı forma yazılır (`referencePlayback.sha256`).
 - **Yedek:** kurucunun karar vereceği yer (**doğrulanacak**); ham kayıt tek kopya bırakılmaz.
 - **Ses dosyası meta verisi:** kayıt uygulamasının eklediği konum/ad/etiket alanları temizlenir ya da kapatılır; WAV içinde kişi adı ya da konum bilgisi bulunmaz (§14).
 
-## 13. Sayıların gerekçesi (ön ölçüm GA genişliğinden)
+## 13. Sayıların gerekçesi
 
-**Hedef:** hücre başına oran GA yarı genişliği **≤ %10** (Wilson %95). Bu, plan §5'teki eşik kuralının "en kötü hücre" sınırının kullanılabilir olması içindir: genişlik %10'dan fazlaysa eşik, ölçümden çok belirsizlikten çıkar.
+**İlke (H-10):** yalnız iki ana gitar hücresi ≤ %5 yanlış kabul kanıtı için **üç alış** alır; öbür hücreler **tek alıştır** ve oradan yalnız **örneklemin desteklediği** sınır yazılır. Hücre başına oran GA yarı genişliği hedefi **≤ %10** (Wilson %95; olaylar bağımsız sayılır): tek alışlı hücrede bu hedef her ölçüt için **tutmaz** ve tutmayacağı baştan bellidir; tutmayan yerde ham sayı + GA yazılır, eşik yazılmaz (plan §9).
 
-**Gereken n (Wilson yarı genişlik ≤ %10; olaylar bağımsız sayılır):**
+**Gereken n (Wilson yarı genişlik ≤ %10; tam p ile hesaplanmıştır):**
 
 | Beklenen oran p | 0,5 | 0,7 | 0,8 | 0,9 | 0,95 | 0,98 |
 |---|---|---|---|---|---|---|
-| Gereken n | 93 | 78 | 60 | 34 | 24 | 16 |
+| Gereken n | 93 | 78 | 60 | 37 | 25 | 19 |
 
-**Bu protokolün hücre başına n değerleri ve yarı genişlikleri (aynı formül):**
+**Yarı genişlikler (%; aynı formül, tam p):**
 
 | Olay grubu | n/hücre | p=0,9 | p=0,95 | p=0,98 | p=0,5 |
 |---|---|---|---|---|---|
-| A (GTR, NYL) | 54 | %7,9 | %6,6 | %4,7 | %12,9 |
-| A (UKU, BAS) | 36 | %10,5 | %8,3 | %6,8 | %15,5 |
-| B (yalnız GTR) | 32 | %10,5 | %9,2 | %7,6 | %16,4 |
-| C (yalnız GTR) | 16 | %16,3 | %13,6 | %9,7 | %22,0 |
+| A akortlu sınıf (|ref| ≤ 2 c), GTR/NYL | 18 | %14,4 | %12,1 | %10,3 | %21,0 |
+| A akortlu sınıf, UKU/BAS | 12 | %17,7 | %15,3 | %13,5 | %24,6 |
+| A akortsuz sınıf (|ref| ≥ 8 c), GTR/NYL | 36 | %10,1 | %8,0 | %6,3 | %15,5 |
+| A akortsuz sınıf, UKU/BAS | 24 | %12,4 | %10,2 | %8,4 | %18,6 |
+| A tüm olaylar (tel kilidi), GTR/NYL | 54 | %8,2 | %6,4 | %4,8 | %12,9 |
+| A tüm olaylar, UKU/BAS | 36 | %10,1 | %8,0 | %6,3 | %15,5 |
+| B (GTR/NYL, tek alış) | 32 | %10,7 | %8,6 | %6,9 | %16,4 |
+| **B (ana hücre, üç alış)** | **96** | **%6,1** | **%4,6** | **%3,3** | **%9,8** |
+| C (GTR/NYL, tek alış) | 16 | %15,3 | %13,0 | %11,1 | %22,0 |
+| R (GTR/NYL; 8 ton) | 8 | — | — | — | — |
+
+Okuma: **sınıf paydaları ayrıdır.** "Doğru akortlu" oranının paydası yalnız akortlu sınıftaki güvenli okumadır (tek alışta 18 / 12) ve **hiçbir tek alışlı hücrede 30'a ulaşmaz**; bu ölçüt tek alışlı hücrelerde her zaman "yetersiz veri"dir (plan §9). Yanlış "akortlu"/doğru hüküm oranı akortsuz sınıfta (36 / 24) yazılır. B (32) p = 0,9'da %10,7'dir, yani hedefi **tutmaz**; p ≥ 0,95'te tutar (%8,6). C (16) tek başına hedefi tutturmaz; onset sonuçları B ve C birleşik (48 onset) olarak okunur, C ayrı bir sonuç olarak yorumlanmaz. R tonları 8 olay/hücredir; oran yorumu için değil bilinen frekansın sağlaması içindir.
+
+**B sayısı neden 32 ve neden artırılmadı:** H-10 tek alışlı hücrelerde **daha geniş GA'yı kabul eder**; ana hücrelerde üç alışla **96 nota** olur. 96 notada ≤ %5 üst sınır yalnız **sıfır** yanlış kabulle geçer (%3,85; bir yanlış kabul %5,67'ye çıkarır). Tek hatayı da kaldırmak için ≈ 110 nota gerekir (3 alış → 96 yetmez; 4 alış 128 olur); bu bir sapma değil **tasarım sınırıdır** ve plan §8'de yazılıdır. Sıfır hatayla ≤ %5 için en az **73 nota** (≤ %3 için 125) gerekir; hücrede olay dışlanır ya da eksik kalırsa bu alt sınıra göre plan §8'in "73'ün altı" kuralı işler.
+
+**Erişilebilirlik (kusursuz sonuçta bile Wilson sınırı):** n = 18 → alt %82,4 / üst %17,6 · 32 → %89,3 / %10,7 · 54 → %93,4 / %6,6 · 96 → %96,2 / %3,8 · 128 → %97,1 / %2,9 (tam tablo: plan §8). Bu sayılar kayıt sayısının **neden belirlendiğini** gösterir; eşik yazılırken bu sınırı aşan sıkılıkta sayı yazılmaz.
 
 **Ön ölçümden gelen genişlikler** (ÖN · görülmüş veri · cihaz değil; tablolar: [`reports/OST-009-on-olcum-2026-12-02.md`](reports/OST-009-on-olcum-2026-12-02.md)):
 
-- **Büyük n dar GA verir ama H1'e taşınmaz.** GuitarSet notaları (n = 2397, 60 kayıt): "doğru" oranı %47,9 [%45,9–%49,9], yarı genişlik ≈ %2. H1 hücresinde n 32–54'tür; genişlik yukarıdaki tablodan okunur.
-- **Güvenli okuma payı hücreye göre çok değişir.** Sentetik akort, hücre başına 54 olay: güvenli okuma 54/54 (PC-A O1, O2; PC-B O1), 44/54 (PC-A O3), **15/54 (PC-B O2)**, **0/54 (PC-B O3)**; ret oranı %0, %18,5, %72,2, %100. Yüzdelik ölçütler (|hata| p95) yalnız güvenli okumalara dayanır; PC-B O2'de bu **15 gözlem ve 1 alış** demektir ve plan §9'un "yetersiz veri" eşiğine (≥ 30 gözlem, ≥ 12 küme) takılır.
-- **Yönü:** kötü mikrofon yolu × gürültülü ortam gibi zor hücrelerde tek alışın (A = 54 olay) yüzdelik ölçüt için **yetmeyebileceği** ÖN'de görüldü; bu bir ürün hatası değil, ürünün "emin değilim" demesidir. O3 için bu zaten beklenen davranıştır (plan §6: dürüst çekimserlik); O2 için ek alış kuralı (aşağıda) devreye girer.
-- **Karar:** hücre başına n **değişmedi** (A: 54 / 36, B: 32, C: 16, R: 8 / 6). Gerekçe: p ≥ 0,9 için A hedefi tutturur (%7,9), B ve dört telli A sınırdadır (%10,5), 0 hatalı üst sınır kanıtı için gereken n (≥ 73) tek alışla elde edilemez; bu sınırlar plan §8'deki erişilebilirlik tablosuna yazıldı, a/b/c o tabloyla seçilir.
+[ÖN-SAYILAR]
 
-**Ek alış (T2, en çok T3) kuralı:** analiz bir hücre için (i) "yetersiz veri" (plan §9), (ii) "belirsizlik kaynaklı" (plan §7) ya da (iii) kapı sayılarının erişilebilirlik tablosundan sıkı koyulmuş olduğu için kararsız sonuç derse, **yalnız o hücrenin** alışı aynı içerikle tekrar istenir; yeni hücre eklenmez. Her ek alış, hücreye B'de +32 nota, A'da +54 (36) olay ekler. Süre: bir ek GTR alışı ≈ 13–14 dk.
-
-**Okuma:** yüksek başarı oranlarında tek alış A (GTR, NYL; 54) için hedefi tutturur (p ≥ 0,9); A (UKU, BAS; 36) ile B (32) p = 0,9'da sınırdadır (%10,5), p ≥ 0,95'te tutar; C (16) tek başına hedefi tutturmaz (onset sonuçları bu yüzden O1–O3 için ayrı bir F değeri değil hücre bazlı kaba gösterge olarak okunur; plan §9 "yetersiz veri" kuralı geçerlidir).
+**Ek alış kuralı:** yok. Önceki taslaktaki genel "ek alış (T2/T3)" kuralı **kaldırıldı** (H-10: yalnız ana hücreler üç alışlıdır). Tek istisna: plan §8'deki "ana hücrede n < 73" durumunda Orchestration'a sorulur.
 
 ## 14. Mahremiyet ve lisans
 
-- Yalnız çalgı sesi, referans tonlar ve gürültü dosyası kaydedilir. **Konuşma, TV, müzik yok**; kayıtta biri konuşursa alış **yenilenir** (analiz planı §10b).
+- Yalnız çalgı sesi, referans tonlar ve gürültü dosyası kaydedilir. **Konuşma, TV, müzik yok**; kayıtta biri konuşursa alış **yenilenir** (plan §10b).
 - Dosya adı, meta ve ekran görüntülerinde **kişi adı, yer, adres, telefon numarası, hesap bilgisi yoktur**; ekran görüntülerinde bildirim/ad/konum gözükmemelidir ("rahatsız etmeyin"); görüntüde istenmeyen bilgi varsa kırpılır ya da yeniden alınır.
 - Kayıtlar Yula Lab'ındır (`ownRecording: true`); kişisel veri içermez; depo dışı tutulur. Kamu verisi (ÖN) yalnız lisanslı kaynaktan (CC BY 4.0, Apache-2.0) alınır ve atıfla raporlanır.
 
 ## 15. Kabul ve sonraki adım
 
 - **Bu belge kayıt yapmaz;** yalnız tarif eder. Kayıt H1'de yapılır (cihaz testi gerekir), teslim §12'ye göre yapılır, analiz OST-026'da `OST-026-ANALIZ-PLANI.md`'ye göre yürür.
-- **Sıra:** OST-009 (a) PR'ı main'de + analiz planı Orchestration onayıyla mühürlü (OST-073 kapı sayıları a/b/c plana yazılı) + H1 teslimi + Yönetim "başla" → OST-026.
+- **Sıra:** OST-009 (a) PR'ı main'de + analiz planı Orchestration onayıyla mühürlü (OST-073 kapısı: ana hücrelerde birleşik yanlış kabul GA üst sınırı ≤ %5; plan §8) + H1 teslimi + Yönetim "başla" → OST-026. OST-009 (a) PR'ından sonra `BLOCKED_DEP` (H1 kaydı) olur.
 - **Meta → manifest dönüşümü** (alış bloklarına bölme, plan §4) OST-026'nın ilk adımıdır; bu emirde yazılmadı.
 - Protokol değişirse bu belge (v3) güncellenir; kayıttan **sonra** değişiklik sapma kaydına yazılır (plan §11).

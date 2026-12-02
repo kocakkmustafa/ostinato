@@ -1,79 +1,107 @@
 # OST-026 analiz planı (MÜHÜR ADAYI)
 
-Durum: **TASLAK, mühür bekliyor.** Yazan: Ostinato Ses (OST-009 a katmanı). Kayıt, hücre ve ölçüt kuralları bu belgede H1 verisi görülmeden ÖNCE sabitlenir; veri görüldükten sonra ölçüt, kural ya da hücre değiştirilmez (değişirse §11 "Sapmalar", gerekçesiyle, ve o kuralla eşik AYRI sütunda). Mühür: Orchestration onayı + PR açıklamasında bu dosyanın SHA-256'sı; merge commit'i mühürdür. Dayanak: Kılavuz §4 K6 satırı ve "Doğruluk eşiği" notu (akort ürün bandı ±5 c; p95 ≤ 3 c tutmadı, E52/E56); OST-073 (B3 aç/kaldır kapısı) ve OST-082 (akort ölçütü) bu plana bağlıdır.
+Durum: **TASLAK, mühür bekliyor.** Yazan: Ostinato Ses (OST-009 a katmanı). Kayıt, hücre ve ölçüt kuralları bu belgede H1 verisi görülmeden ÖNCE sabitlenir; veri görüldükten sonra ölçüt, kural ya da hücre değiştirilmez (değişirse §11 "Sapmalar", gerekçesiyle, ve o kuralla eşik AYRI sütunda). Mühür: Orchestration onayı + PR açıklamasında bu dosyanın SHA-256'sı; merge commit'i mühürdür. Dayanak: Kılavuz §4 K6 satırı ve "Doğruluk eşiği" notu (akort ürün bandı ±5 c; p95 ≤ 3 c tutmadı, E52/E56); OST-073 (B3 aç/kaldır kapısı) ve OST-082 (akort ölçütü) bu plana bağlıdır. OST-073 kapı kararı **H-10** (Orchestration, 2026-12-02; Ostinato Yönetim aracılığıyla iletildi) §8'e işlenmiştir.
 
-Bu plan motoru, ±5 c bandını ve ürün sabitlerini DEĞİŞTİRMEZ. Ölçülen şey ürünün bugünkü davranışıdır; eşik önerisi ölçümden çıkar, motor "tutsun" diye oynatılmaz.
+Bu plan motoru, ±5 c bandını ve ürün sabitlerini DEĞİŞTİRMEZ. Ölçülen şey ürünün bugünkü davranışıdır; eşik önerisi ölçümden çıkar, motor "tutsun" diye oynatılmaz. **Örneklemin kanıtlamadığı oran metne yazılmaz.**
 
 ## 1. Veri ve referanslar
-- **H1 seti:** `CORPUS-PROTOKOL.md` v2 (cihaz C1 iPhone, C2 Android, ± C3 düşük sınıf Android × enstrüman GTR zorunlu, ikinci enstrüman eldeyse NYL/UKU/BAS × ortam O1 sessiz oda, O2 olağan ev, O3 gürültülü). Kayıtlar depo dışıdır; depoya yalnız JSON sözleşmeleri girer.
-- **Referans yöntemleri (Ostinato motoru referans OLAMAZ):** akort = harici cent gösteren akort cihazı okuması + R bölümü bilinen frekanslı tonlar; onset = bağımsız yöntem + cihazlar arası uzlaşı + şüpheli olayda elle kontrol; nota = çalınan nota listesi (B bölümü).
-- **Ön ölçüm (OST-009 a):** kamu verisi (GuitarSet, sentetik + PhoneChannel + OpenSLR 28) "ÖN · görülmüş veri · cihaz değil" etiketlidir; **eşiğe dayanak OLMAZ**, yalnız düzeneği sınar ve hücre sayısı için GA genişliği verir.
+- **H1 seti:** `CORPUS-PROTOKOL.md` v2 (cihaz C1 iPhone, C2 Android, ± C3 düşük sınıf Android × enstrüman GTR zorunlu; ikinci enstrüman eldeyse önce NYL, yoksa UKU/BAS × ortam O1 sessiz oda, O2 olağan ev, O3 gürültülü). Kayıtlar depo dışıdır; depoya yalnız JSON sözleşmeleri girer. H1 oturumu iki parçaya bölünebilir (protokol §11); bölünme ölçüt ya da hücre tanımını değiştirmez.
+- **Referans yöntemleri (Ostinato motoru referans OLAMAZ):** akort = harici cent gösteren akort cihazı okuması; R bölümü = bilinen frekanslı tonlar; onset = bağımsız yöntem + cihazlar arası uzlaşı + şüpheli olayda elle kontrol; nota = çalınan nota listesi (B bölümü).
+- **Ön ölçüm (OST-009 a):** kamu verisi (GuitarSet, sentetik + PhoneChannel + OpenSLR 28) "ÖN · görülmüş veri · cihaz değil" etiketlidir; **eşiğe dayanak OLMAZ**, yalnız düzeneği sınar ve sayılar için GA genişliği verir.
 
 ## 2. Ölçütler (tek tanım; düzenek `tool/ost009/` ile aynı)
-**Birim = olay**; GA kümesi = alış (kayıt dosyası).
-1. **Akort** (`akort` ve `referans-ton` olayları; ürünün akort ekranı yolu, tampon + 250 ms ticker):
-   - A1 \|cent hatası\| (güvenli okumada = ilk sayı gösteren okuma): medyan, p90, **p95** (c).
-   - A2 **ret oranı** = güvenli okuma üretilemeyen olay payı ("emin değilim").
+**Birim = olay**; GA kümesi §4'te tanımlıdır. Tüm tablolarda **olay sayısı (n) ve küme sayısı** birlikte yazılır.
+1. **Akort** (`akort` olayları: harici cihaz referanslı; ürünün akort ekranı yolu, tampon + 250 ms ticker). **R tonları (`referans-ton`) AYRI tabloda** raporlanır (bilinen frekans; harici cihaz referansının sağlaması olarak okunur), akort tablosuna havuzlanmaz.
+   - A1 \|cent hatası\| (güvenli okumada = ilk sayı gösteren okuma; ürün başka tel seçtiyse o olay hata dağılımına girmez, A5'te sayılır): medyan, p90, **p95** (c).
+   - A2 **ret oranı** = güvenli okuma üretilemeyen olay payı ("emin değilim"); ret nedeni son okuma türüne göre dökülür (`couldNotMeasure`, `playAgain`, `octaveUnclear`, `chooseString`, `tooHigh`, `listening`).
    - A3 **ilk güvenli okuma süresi** p50, p95 (ms).
-   - A4 **bant kararı**: \|ref\| ≤ 2 c → "akortlu" beklenir (doğru "akortlu" oranı); \|ref\| ≥ 8 c → "akortlu değil" **ve yön doğru** (doğru hüküm oranı); **yanlış "akortlu"** = \|ref\| ≥ 8 c iken "akortlu" denmesi; 2–8 c ayrı sütun (hüküm yalnız bilgi).
-   - A5 tel kilidi doğru oranı (otomatik kip).
+   - A4 **bant kararı** (payda = o sınıfa düşen **güvenli okuma**): \|ref\| ≤ 2 c → "akortlu" beklenir (doğru "akortlu" oranı); \|ref\| ≥ 8 c → "akortlu değil" **ve yön doğru** (doğru hüküm oranı); **yanlış "akortlu"** = \|ref\| ≥ 8 c iken "akortlu" denmesi; **yanlış yön** = \|ref\| ≥ 8 c iken "akortlu" denmediği halde yanlış yönün gösterilmesi; 2–8 c ayrı sütun (hüküm yalnız bilgi).
+   - A5 tel kilidi doğru oranı (otomatik kip); **yanlış tel** = ürünün başka teli seçmesi.
 2. **Nota** (`nota` olayları; pratik yargısı `judgeNote`, beklenen nota ile):
-   - N1 doğru hedefte **doğru** oranı (= doğru kabul), N2 **farklı nota** oranı (= yanlış ret), N3 **duyulamadı** oranı (çekimserlik; hata sayılmaz).
-   - N4 **yanlış kabul** = AYNI ses, beklenen nota ±1 ve ±12 yarım ton iken `doğru` denmesi (dört hedef ayrı ayrı ve birleşik).
+   - N1 doğru hedefte **doğru** oranı (= doğru kabul), N2 **farklı nota** oranı (= yanlış ret), N3 **duyulamadı** oranı (çekimserlik; hata sayılmaz; neden `HearingReason`'a göre dökülür).
+   - N4 **yanlış kabul** = AYNI ses, beklenen nota ±1 ve ±12 yarım ton iken `doğru` denmesi. Dört hedef ayrı ayrı raporlanır; **birleşik yanlış kabul** = bir nota için dört yanlış hedeften **en az birinde** `doğru` denmesi, **payda = nota sayısı** (aynı sesi paylaşan denemeler bağımsız sayılmaz). OST-073 kapısı yalnız birleşiği kullanır.
    - N5 gözlem yolu (`GuitarPitchObserver` v2): doğru / farklı / gözlem yok oranları (bilgi).
-3. **Onset** (`nota` + `ritim` olayları; `AttackLocator`, ±50 ms): O1 F, O2 eşleşenlerde \|hata\| medyan ve **p95** (ms), O3 kaçan ve fazla sayıları.
+   - Nota pencere süresi: B notaları için olayın `durationMs` değeri **bir vuruş (60 bpm → 1000 ms)**; ürünün pratik döngüsünün isteyeceği süredir. (GuitarSet ÖN'de açıklamadaki nota süresi kullanıldı; ÖN değerleri H1'e taşınmaz.)
+3. **Onset** (`nota` + `ritim` olayları; `AttackLocator`, ±50 ms): **ON1** F; **ON2** eşleşenlerde \|hata\| medyan ve **p95** (ms); **ON3** kaçan ve fazla sayıları. (Ortamlar O1–O3'tür; onset ölçütleri ON1–ON3 adlanır.)
 
 Her ölçütün paydası tabloda yazılır ("n"). Payda 0 ise ölçüt "yetersiz veri" (§9).
 
-## 3. Hücre
-Hücre = **cihaz × enstrüman × ortam**. Hücre başına n ve GA yazılır. Hücreler birleştirilmez (cihaz ya da ortam üzerinden havuz yapılmaz); "tümü" satırı yalnız bilgi sütunudur ve eşik kuralına girmez.
+## 3. Hücre ve ana hücreler
+Hücre = **cihaz × enstrüman × ortam**. Hücre başına n, küme ve GA yazılır. Hücreler birleştirilmez (cihaz ya da ortam üzerinden havuz yapılmaz); "tümü" satırı yalnız bilgi sütunudur ve eşik kuralına girmez.
+
+**İki ana gitar hücresi** (H-10; adıyla): **ANA-1 = C1 · GTR · O2** ve **ANA-2 = C2 · GTR · O2** (olağan ev ortamında gitar, iki zorunlu telefon). Gerekçe: ürünün gerçek kullanım koşulu O2'dir; O1 iyimser, O3 doğruluk kapsamı dışıdır (§6). Bu iki hücre **3 alış (T1, T2, T3)** ile kaydedilir; **aynı performansı C1 ve C2 aynı anda kaydeder**, yani ek iki performans iki hücreyi birlikte besler. Diğer tüm hücreler **tek alıştır**.
 
 ## 4. Güven aralığı (GA) yöntemi
-- Oranlar: **Wilson %95** (olaylar bağımsız sayılır; alış içi bağımlılık yüzdeliklerde bootstrap ile gösterilir).
-- Yüzdelikler (medyan, p90, p95, süre, onset hatası): **küme bootstrap** (küme = manifestteki "kayıt" girdisi), 10.000 çekim, sabit tohum 20261202, yüzdelik %2,5–%97,5; yüzdelik tanımı doğrusal aradeğerleme (tip 7).
-- Onset F: küme bootstrap (aynı yöntem).
-- **Küme = blok (H1 için kural).** ÖN'de küme gerçek alıştır (GuitarSet: kayıt; sentetik: alış). H1'de her hücrede **tek alış** vardır; alış kümesi dejenere olur (tek küme, genişlik 0 görünür). Bu yüzden H1 manifesti her alışı **bloklara** böler: aynı WAV, ayrı kayıt kimliği, aynı hücre; blok = A: (tel × akort durumu) = 3 vuruş; B: ardışık 2 nota; C: ardışık 2 sekizlik; R: tek ton. Her blok kendi `events` ve `onsetRegions` listesini taşır (düzenek, aynı yolu gösteren çok kayıt girdisini zaten kabul eder; yalnız kimlikler tekil olmalıdır). Küme sayısı hücre başına: GTR 18 (A) + 16 (B) + 8 (C) + 8 (R); dört telli 12 (A) + 6 (R).
-- **Bu GA'nın kapsamı.** Tek alışlı hücrede GA yalnız **oturum içi** örnekleme belirsizliğini kapsar; alışlar arası (gün/yerleşim/oturum) değişim GA'da **yoktur**. Her H1 hücre sonucu "tek oturum" etiketini taşır; ek alış (T2) bu sınırı gevşetir. Oran GA'sında olay bağımsız sayılır; oysa aynı bloğun 3 vuruşu aynı referansı paylaşır. Bu yüzden raporda her A oranı için **olay sayısı ve blok sayısı** birlikte yazılır; karar kapılarında (§5, §7, §8) blok sayısı tabloda görünür kalır.
+- Oranlar: **Wilson %95** (olaylar bağımsız sayılır).
+- Yüzdelikler (medyan, p90, p95, süre, onset hatası): **küme bootstrap**, 10.000 çekim, sabit tohum 20261202, yüzdelik %2,5–%97,5; yüzdelik tanımı doğrusal aradeğerleme (tip 7). Onset F: küme bootstrap (aynı yöntem).
+- **Küme = blok (H1 için kural).** ÖN'de küme gerçek alıştır (GuitarSet: kayıt; sentetik: alış). H1'de hücre başına bir ya da (ana hücrelerde) üç alış vardır; alış kümesi dejenere ya da çok az olur. Bu yüzden H1 manifesti her alışı **bloklara** böler: aynı WAV, ayrı kayıt kimliği, aynı hücre; blok = A: (tel × akort durumu) = 3 vuruş; B: ardışık 2 nota; C: ardışık 2 sekizlik; R: tek ton. Her blok kendi `events` ve `onsetRegions` listesini taşır (düzenek aynı yolu gösteren çok kayıt girdisini kabul eder ve dosyayı bir kez yükler; kimlikler tekil olmalıdır). Küme sayısı hücre başına (tek alış): GTR/NYL 18 (A) + 16 (B) + 8 (C) + 8 (R); dört telli 12 (A) + 6 (R).
+- **Bu GA'nın kapsamı.** GA yalnız **oturum içi** örnekleme belirsizliğini kapsar; gün/yerleşim/oturum arası değişim GA'da **yoktur** (ana hücrelerde üç alış aynı oturumdadır; alışlar arası fark gözlenir ama oturum farkı gözlenmez). Her H1 hücre sonucu **"tek oturum"** etiketini taşır (H1 iki parçaya bölünürse: iki parça aynı gün ise "tek oturum", farklı günlerde ise **"iki oturum (gün farkı)"**; protokol §11). Ana hücrelerin üç alışı **aynı 32 notayı** çalar (yalnız sıra değişir); B için kanıt bu 32 farklı nota içindir, liste dışı notalara genelleme yazılmaz. Oran GA'sında olay bağımsız sayılır; oysa aynı bloğun 3 vuruşu aynı referansı paylaşır; bu yüzden raporda her A oranı için **olay ve küme (blok) sayısı** birlikte yazılır.
 Düzenek: `tool/ost009/metrics.dart`; sayılar `test/ost009_eval_test.dart` ile elle hesaplanmış değerlere karşı sınanır.
 
 ## 5. Eşik önerme kuralı (veri görülmeden sabit)
 Her **destekli** hücre (§6) ve her ölçüt için GA hesaplanır; ölçütün "yönü" şudur:
-- **"En az" ölçütleri** (doğru kabul N1, doğru "akortlu" A4, doğru hüküm A4, tel kilidi A5, onset F O1): önerilen taban = **desteklenen en kötü hücrenin GA ALT sınırı, %5 adımla AŞAĞI yuvarlanmış**.
-- **"En çok" ölçütleri** (\|hata\| p95 A1 ve O2, ilk okuma süresi A3, ret A2, yanlış kabul N4, yanlış "akortlu" A4, yanlış ret N2): önerilen tavan = **desteklenen en kötü hücrenin GA ÜST sınırı, yukarı yuvarlanmış** (adım: cent için 0,5 c; ms için 5 ms; oran için %1).
-- Öneri her satırda **dayandığı hücre ve GA ile** yazılır. Kurala uymayan, elle seçilmiş sayı yazılmaz.
+- **"En az" ölçütleri** (doğru kabul N1, doğru "akortlu" A4, doğru hüküm A4, tel kilidi A5, ON1 F): önerilen taban = **desteklenen en kötü hücrenin GA ALT sınırı, %5 adımla AŞAĞI yuvarlanmış**.
+- **"En çok" ölçütleri** (\|hata\| p95 A1 ve ON2, ilk okuma süresi A3, ret A2, yanlış kabul N4, yanlış "akortlu" ve yanlış yön A4, yanlış ret N2): önerilen tavan = **desteklenen en kötü hücrenin GA ÜST sınırı, yukarı yuvarlanmış** (adım: cent için 0,5 c; ms için 5 ms; oran için %1 — **bu oran adımı emirde yok, Orchestration onayı bekler**).
+- Öneri her satırda **dayandığı hücre ve GA ile** yazılır. Kurala uymayan, elle seçilmiş sayı yazılmaz. **Yazılan sayı, hücre n'sinin kanıtlayabildiği sınırı (§8 erişilebilirlik tablosu) aşamaz**: tek alışlı hücrede (B = 32 nota) örneklemin desteklemediği sıkılıkta eşik yazılmaz.
 
 ## 6. Destek kuralı
-- **O1 + O2: doğruluk.** Bu iki ortamda yukarıdaki kural uygulanır; hücrede olay sayısı §9'u geçmelidir.
-- **O3: "dürüst çekimserlik".** O3'te doğruluk eşiği yazılmaz. O3'ün sorusu: gürültülü ortamda ürün yanlış hüküm veriyor mu? **Yanlış hüküm = yanlış ret (N2) + yanlış kabul (N4) + yanlış "akortlu" (A4)**; çekimserlik ("duyulamadı", "emin değilim") serbesttir ve hata sayılmaz. O3 için yanlış hüküm oranının GA **üst sınırı** raporlanır; karar kapısı: O3 destekli sayılması Orchestration'ın kararıdır (varsayılan: "desteklenmez, yalnız dürüst çekimserlik aranır").
-- Hücre desteği, hücrede §9 olay sayısı sağlanıyorsa ve H1 notunda kayıt sorunu (örn. kırpılma, konuşma) bildirilmediyse geçerlidir.
+- **O1 + O2: doğruluk.** Bu iki ortamda yukarıdaki kural uygulanır; hücrede ölçütün paydası §9'u geçmelidir.
+- **O3: "dürüst çekimserlik".** O3'te doğruluk eşiği yazılmaz. O3'ün sorusu: gürültülü ortamda ürün **yanlış hüküm** veriyor mu? Yanlış hüküm, olay başına: **akort olayında** yanlış "akortlu" ∪ yanlış yön ∪ yanlış tel; **nota olayında** yanlış ret (N2) ∪ birleşik yanlış kabul (N4). Çekimserlik ("duyulamadı", "emin değilim") serbesttir ve hata sayılmaz. İki oran **ayrı** raporlanır (akort olayları ve nota olayları; payda = o türden olay sayısı), **toplanıp tek sayı yapılmaz**; her ikisinin GA **üst sınırı** yazılır. O3 destekli sayılması Orchestration'ın kararıdır (varsayılan: "desteklenmez, yalnız dürüst çekimserlik aranır").
+- Hücre desteği, hücrede ölçütün paydası §9'u sağlıyorsa ve H1 notunda kayıt sorunu (örn. kırpılma, konuşma) bildirilmediyse geçerlidir.
 
 ## 7. ±5 c bant sınaması
-Ürün bandı ±5 c değişmez. Sınama: her **destekli (O1/O2)** hücrede güvenli okumalarda **\|hata\| p95'in GA ÜST sınırı ≤ 5 c** mi?
+Ürün bandı ±5 c değişmez. Sınama: her **destekli (O1/O2)** hücrede güvenli okumalarda **\|hata\| p95'in GA ÜST sınırı ≤ 5 c** mi? (Gözlem < 30 ya da küme < 12 ise bu hücre için sonuç "yetersiz veri"dir, "tutmadı" değildir.)
 - Evet (tüm destekli hücreler): "bant tutuyor"; sayılar yazılır.
-- Hayır (bir ya da daha çok hücre): sonuç **"bant tutmadı"** + hangi hücreler + sayılar yazılır. Karar Orchestration'ındır; motor değişikliği AYRI bilettir ve Rust koluyla sıralıdır. Bu plan band'ı daraltmaz ya da genişletmez.
-- Ek etiket (kural değil, açıklama): "bant tutmadı" satırında p95'in **nokta tahmini ≤ 5 c** ama GA üst sınırı > 5 c ise satıra **"belirsizlik kaynaklı"** yazılır (kanıt yetersiz; ek alış önerisi bu hücre için çıkar); nokta tahmini de > 5 c ise **"ölçülen sapma"**. Hüküm her iki durumda "bant tutmadı"dır; etiket yalnız hangi ek işin gerektiğini söyler.
+- Hayır (bir ya da daha çok hücre): sonuç **"bant tutmadı"** + hangi hücreler + sayılar yazılır. Karar Orchestration'ındır; motor değişikliği AYRI bilettir ve Rust koluyla sıralıdır. Bu plan bandı daraltmaz ya da genişletmez.
+- Ek etiket (kural değil, açıklama): "bant tutmadı" satırında p95'in **nokta tahmini ≤ 5 c** ama GA üst sınırı > 5 c ise satıra **"belirsizlik kaynaklı"** yazılır; nokta tahmini de > 5 c ise **"ölçülen sapma"**. Hüküm her iki durumda "bant tutmadı"dır; etiket yalnız belirsizliğin nereden geldiğini söyler.
 
-## 8. OST-073 kapı ölçütü (B3 ListenTryFix aç/kaldır)
-Kapı üç ölçütten oluşur (**sayılar Orchestration onayıyla, H1 verisinden ÖNCE yazılır**; yer tutucu):
-- **doğru kabul** (N1) GA **alt** sınırı ≥ **a** = `[a]` ;
-- **yanlış ret** (N2) GA **üst** sınırı ≤ **b** = `[b]` ;
-- **yanlış kabul** (N4, birleşik ±1 ve ±12) GA **üst** sınırı ≤ **c** = `[c]` .
-**Erişilebilirlik (a, b, c seçilirken okunur).** Wilson sınırı hücredeki olay sayısına bağlıdır; **kusursuz sonuçta bile** sınırın geçebileceği en iyi değer şudur (n = hücredeki bağımsız sayılan olay):
+## 8. OST-073 kapı ölçütü (B3 ListenTryFix aç/kaldır) — H-10
+**Karar H-10 (Orchestration, 2026-12-02):** "yalnız iki ana gitar hücresinde 3 alış (yanlış kabul ≤ %5 kanıtı); öbür hücreler tek alış, yalnız örneklemin desteklediği sınır yazılır. B3: iki ana gitar hücresinde yanlış kabul üst sınırı ≤ %5 ise AÇ, değilse KALDIR. Örneklemin kanıtlamadığı oran metne yazılmaz."
 
-| n | 16 | 32 | 36 | 54 | 64 | 96 | 128 |
-|---|---|---|---|---|---|---|---|
-| tümü doğru → GA alt sınırı | %80,6 | %89,3 | %90,4 | %93,4 | %94,3 | %96,2 | %97,1 |
-| hiç hata yok → GA üst sınırı | %19,4 | %10,7 | %9,6 | %6,6 | %5,7 | %3,8 | %2,9 |
+Kapı, bu karara göre **tek ölçüt**tür:
+- **c (yanlış kabul):** her **ana hücrede** (ANA-1 ve ANA-2) **birleşik yanlış kabul** (N4) Wilson GA **üst sınırı ≤ %5**. İki hücrenin **her biri** tutarsa **B3 AÇ**; biri bile tutmazsa **B3 KALDIR**.
+- **a (doğru kabul alt sınırı) ve b (yanlış ret üst sınırı): kapı eşiği YOKTUR** (Orchestration yalnız c'yi koydu). N1 ve N2 her hücrede ölçülür ve yalnız **örneklemin desteklediği** GA ile raporlanır; a ve b için sayısal eşik yazılmaz.
+- Çekimserlik (N3) kapıya girmez ama oranı raporlanır (çok yüksek çekimserlik kullanıcı deneyimi riski olarak not edilir).
 
-B bölümünde hücre başına **32 nota** vardır (tek alışlı hücre): bu n ile **a ≥ %90 ya da b ≤ %10 kapıdan geçemez** (kusursuz sonuç bile %89,3 / %10,7 verir); üst sınırı ≤ %5 kanıtlamak sıfır hatayla en az **73 olay**, ≤ %3 için **125 olay** ister. Yanlış kabul (N4) için aynı sesle dört yanlış hedef denenir (128 deneme) ama bu denemeler **aynı 32 sesi paylaşır**, bağımsız değildir; n = 32 alınır. Orchestration a, b, c'yi bu tabloyla birlikte koyar: ya sayılar tabloyla uyumlu olur ya da ek alış (T2, T3; her alış +32 nota) istenir. Eşiği tabloyla uyumsuz koymak "veri yetersiz"i "motor kötü" olarak okutur.
+**Ana hücrede n.** Üç alış × 32 nota = **n = 96 nota** (yanlış kabul birleşiği nota başına bir kez sayılır). Wilson üst sınırı hata sayısına göre:
 
-Değerlendirme: **destekli her O1/O2 hücrede** (GTR zorunlu); bir hücre bile tutmazsa kapı GEÇMEDİ ve hangi hücre/ölçüt olduğu sayıyla yazılır. Çekimserlik (N3) kapıya girmez ama oranı raporlanır (çok yüksek çekimserlik kullanıcı deneyimi riski olarak not edilir). `[a] [b] [c]` onaylanmadan mühür atılmaz.
+| ana hücrede n | 0 hata | 1 hata | 2 hata | 3 hata |
+|---|---|---|---|---|
+| 32 (tek alış) | %10,7 | %15,7 | %20,2 | %24,2 |
+| 64 (iki alış) | %5,7 | %8,3 | %10,7 | %12,9 |
+| **96 (üç alış, H-10)** | **%3,85** | **%5,67** | %7,28 | %8,79 |
+
+Yani **n = 96'da %5 kapısı yalnız SIFIR yanlış kabulle geçer**; tek yanlış kabul bile üst sınırı %5,67'ye çıkarır ve B3 KALDIR olur. Sıfır hatayla bile ≤ %5 için en az **73 nota** gerekir (≤ %3 için 125); **bir** yanlış kabulün %5'e sığması için ≈ **110 nota** gerekir, yani üç alış (96) buna yetmez; bu bir tasarım sınırıdır, sapma değil. Dışlama ya da atlanan olay nedeniyle ana hücrede n 73'ün altına inerse ≤ %5 kanıtlanamaz: bu durumda "KALDIR" yazılmadan önce Orchestration'a "kanıtlanamadı; ek alış?" diye sorulur (karar onundur).
+
+**Erişilebilirlik tablosu (tek alışlı hücreler ve her yer için).** Kusursuz sonuçta bile Wilson sınırının varabileceği en iyi değer (n = bağımsız sayılan olay):
+
+| n | 16 | 18 | 24 | 32 | 36 | 54 | 64 | 96 | 108 | 128 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tümü doğru → GA alt sınırı | %80,6 | %82,4 | %86,2 | %89,3 | %90,4 | %93,4 | %94,3 | %96,2 | %96,6 | %97,1 |
+| hiç hata yok → GA üst sınırı | %19,4 | %17,6 | %13,8 | %10,7 | %9,6 | %6,6 | %5,7 | %3,8 | %3,4 | %2,9 |
+
+Tek alışlı hücrede (B = 32 nota) **%90'ın üstünde bir alt sınır ya da %10'un altında bir üst sınır yazılamaz**; yazılırsa örneklemin kanıtlamadığı bir oran yazılmış olur. Bu hücrelerde yalnız ölçülen GA ve tablo sınırı raporlanır.
+
+**H1 süre tablosu (alış sayısına göre; iki cihaz aynı anda, ikinci enstrüman NYL ya da UKU/BAS; tahmin, cihaz testi gerekir):**
+
+| senaryo | alış/hücre | WAV (C1+C2) | olay/cihaz | olay (2 cihaz) | süre |
+|---|---|---|---|---|---|
+| tüm hücreler 1 alış, 2. = NYL | 1 | 12 | 660 | 1320 | ≈ 104 dk (98–110) |
+| tüm hücreler 1 alış, 2. = UKU/BAS | 1 | 12 | 456 | 912 | ≈ 86 dk (80–92) |
+| **H-10: ana hücreler 3, diğerleri 1; 2. = NYL** | 1 / 3 | 16 | 880 | 1760 | **≈ 132 dk (124–140)** |
+| **H-10: ana hücreler 3, diğerleri 1; 2. = UKU/BAS** | 1 / 3 | 16 | 676 | 1352 | **≈ 114 dk (106–122)** |
+| (bilgi) tüm hücreler 2 alış, 2. = NYL | 2 | 24 | 1320 | 2640 | ≈ 188 dk |
+| (bilgi) tüm hücreler 3 alış, 2. = NYL | 3 | 36 | 1980 | 3960 | ≈ 272 dk |
+
+C3 eklenirse her senaryoda WAV ve olay yarım kat artar, **süre değişmez** (üç telefon aynı performansı kaydeder). H-10'daki ek süre iki ek performanstır (≈ 26–30 dk) ve **iki ana hücreyi birlikte besler**. Süreler: GTR ve NYL alışı ≈ 14 dk, UKU/BAS alışı ≈ 8 dk; sabit işler: uygulama okumaları (D) ≈ 10 dk, ortam hazırlığı/yer değişimi ≈ 10 dk (ayrıntı: protokol §11). **H1 oturumu iki parçaya bölünebilir** (A parça: O1 + O2 + ek alışlar + D; B parça: O3).
 
 ## 9. "Yetersiz veri" kuralı
-Hücrede, bir oran ölçütü için **payda < 30** ya da bir yüzdelik ölçütü için **gözlem < 30 ya da küme (blok) sayısı < 12** ise o hücre/ölçüt **"yetersiz veri"** sayılır: eşik yazılmaz, hücre en kötü hücre seçimine girmez, **ek H1 isteği** (hücre ve istenen sayı) raporlanır. Hedef: hücre başı oran GA yarı genişliği ≤ %10 (`CORPUS-PROTOKOL.md` v2 §sayı gerekçesi).
+Hücrede, bir oran ölçütü için **payda < 30** ya da bir yüzdelik ölçütü için **gözlem < 30 ya da küme (blok) sayısı < 12** ise o hücre/ölçüt **"yetersiz veri"** sayılır: **eşik yazılmaz**, hücre en kötü hücre seçimine girmez; ham sayı, GA ve §8 erişilebilirlik sınırı **yazılır**. **Ek alış istenmez** (H-10: yalnız ana hücrelerde 3 alış vardır); tek istisna §8'deki "ana hücrede n < 73" durumudur.
+- **Paydaların gerçek değerleri** (düzenek paydayı sınıf başına yazar): akortlu sınıf (|ref| ≤ 2 c) GTR/NYL için hücre başına **18**, dört telli için **12**; akortsuz sınıf (|ref| ≥ 8 c) **36** / **24** (reddedilen olaylar çıkar). Bu yüzden **"doğru akortlu" oranı hiçbir tek alışlı hücrede 30'a ulaşmaz** ve her zaman "yetersiz veri" olur: ham sayı ve GA yazılır, eşik yazılmaz (n = 18'de kusursuz sonuçta bile GA alt sınırı %82,4). Aynı kural dört telli hücrelerde akortsuz sınıf için de geçerlidir (24 < 30).
+- **N1–N4 için tasarım hedefi:** tek alışlı hücrede (B = 32) oran GA yarı genişliği ≤ %10 hedefi p = 0,9'da **tutmaz** (%10,7), p ≥ 0,95'te tutar (%8,6); ana hücrelerde (n = 96) p = 0,9'da %6,1'dir. Hedefin tutmadığı hücreler yukarıdaki kuralla yazılır (ham sayı + GA; eşik yok); B sayısı H-10 kararıyla artırılmamıştır (`CORPUS-PROTOKOL.md` §13).
 
 ## 10. Dışlama kuralı
-Kayıt/olay yalnız şu nedenlerle ve **adıyla** dışlanır: (a) SHA-256 ya da dosya sayısı teslim listesiyle uyuşmuyor (dosya hiç işlenmez); (b) meta formunda konuşma/TV/müzik bildirilmiş ya da dosyada konuşma var (dosya işlenmez, Yönetim'e bildirilir); (c) referansı kurala göre kurulamamış olay (harici cihaz okuması forma yazılmamış; ya da aynı akort durumunun vuruş öncesi ve sonrası okuması arasında > 2 c fark var; referans = iki okumanın ortalaması, fark ≤ 2 c ise geçerli); (d) kayıt kırpılmış (örtük kırpılma > %0,1 örnek). Dışlama nedeni ve adı raporda tablo olarak durur. **Eşik "tutsun" diye ayıklama yasaktır**; bunun dışında hiçbir olay dışlanmaz.
+Kayıt/olay yalnız şu nedenlerle ve **adıyla** dışlanır: (a) SHA-256 ya da dosya sayısı teslim listesiyle uyuşmuyor (dosya hiç işlenmez); (b) meta formunda konuşma/TV/müzik bildirilmiş ya da dosyada konuşma var (dosya işlenmez, Yönetim'e bildirilir); (c) referansı kurala göre kurulamamış olay (harici cihaz okuması forma yazılmamış; ya da aynı akort durumunun vuruş öncesi ve sonrası okuması arasında > 2 c fark var; referans = iki okumanın ortalaması, fark ≤ 2 c ise geçerli); (d) kayıt kırpılmış (örtük kırpılma > %0,1 örnek); (e) **forma `deviations` ile yazılmış bozuk, eksik ya da ekstra olay** (yanlış çalınan nota, kaçırılan vuruş, fazladan vuruş): olay adıyla dışlanır; ekstra vuruş onset referansında "fazla" sayılmasın diye ilgili onset bölgesi dışına alınır. Dışlama nedeni ve adı raporda tablo olarak durur. **Eşik "tutsun" diye ayıklama yasaktır**; bunun dışında hiçbir olay dışlanmaz.
 
 ## 11. Sapma kaydı
 Mühürden sonra veri görüldüğünde ölçüt, kural ya da hücre değişirse: sapma burada **"Sapmalar"** bölümüne yazılır (ne, neden, hangi sayıyı etkiliyor); o kuralla hesaplanan eşik **ayrı sütunda** verilir, mühürlü kuralla hesaplanan sütun bozulmaz. Bu bölüm dışında dosya mühürden sonra değişmez.
