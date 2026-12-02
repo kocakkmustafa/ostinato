@@ -839,6 +839,15 @@ NETWORK_DEPS_KNOWN_SAFE = {
     "flutter_secure_storage_windows": "ÖLÇÜLDÜ 2026-11-14: 4.2.2 yerel depo; kaynakta ağ istemcisi yok",
     "win32": "ÖLÇÜLDÜ 2026-11-14: 6.4.0 Windows API bağlamaları; Winsock (ws2_32) bağlamaları VAR ama yalnız Windows'ta yüklenir: depoda `windows/` yok, hedef yalnız android+ios, lib/ içinde doğrudan çağrı 0, tek çağıran flutter_secure_storage_windows (emsal: `web`)",
     "ffi_leak_tracker": "ÖLÇÜLDÜ 2026-11-14: 0.1.2 win32'nin bağımlılığı, FFI ayırma izleyici; ağ istemcisi yok",
+    # 2026-12-02 (OST-062 R0, Yönetim'in tek seferlik SINIR istisnası): Rust köprüsü.
+    # pub-cache `lib/` kaynakları HttpClient/WebSocket/Socket/fetch/package:http
+    # için tarandı (Rust kolu + Yönetim, ikisi de ayrı ayrı).
+    "flutter_rust_bridge": "2.13.0 Dart↔Rust köprü çalışma zamanı; lib/ içinde ağ istemcisi yok, `web` (WASM) katmanı yalnız _web.dart'ta ve ürün yalnız iOS/Android; Rust tarafı ağ crate'i taşımaz (rust/deny.toml bans + tool/check_undefined_symbols.sh soket yasağı)",
+    "flutter_rust_bridge_hooks": "2.13.0 build-hook sarmalayıcısı; yalnız derleme zamanında (hook/build.dart) çalışır, uygulamaya girmez; ağ istemcisi yok",
+    "native_toolchain_rust": "1.0.4+0 Rust'ı cargo ile derleyen build-hook; yalnız derleme zamanı, uygulamaya girmez; ağ istemcisi yok",
+    "build_cli_annotations": "2.1.1 CLI argüman anotasyonları (frb bağımlılığı); I/O yok",
+    "petitparser": "7.1.0 ayrıştırıcı kombinatörleri (toml bağımlılığı); I/O yok",
+    "toml": "0.18.0 TOML ayrıştırıcı (native_toolchain_rust bağımlılığı, yalnız derleme zamanı); `fetch` yalnız loader/web.dart'ta (web), ürün yalnız iOS/Android",
 }
 
 

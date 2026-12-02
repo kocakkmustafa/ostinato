@@ -1,0 +1,12 @@
+# flutter_rust_bridge_codegen 2.13.0 yapılandırması (OST-062 R0).
+# Çalıştırma (depo kökünden):
+#   flutter_rust_bridge_codegen generate --config-file rust/flutter_rust_bridge.yaml
+# Yollar BU dosyanın bulunduğu dizine (rust/) görelidir.
+rust_input: crate::api
+rust_root: .
+dart_output: ../lib/src/rust
+# Üretilen köprü kodu satır kapsaması ölçümünden çıkarılır (OST-117 tabanı yalnız
+# el yazısı lib/ kodunu ölçer; Yönetim kararı 2026-12-02, OST-062). İşaret YALNIZ
+# bu codegen önayarından gelir ve yalnız lib/src/rust/ altındaki üretilmiş
+# dosyalarda durur; elle yazılmış hiçbir dosyaya eklenmez.
+dart_preamble: "// coverage:ignore-file"
