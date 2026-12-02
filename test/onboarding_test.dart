@@ -111,9 +111,12 @@ void main() {
         String t(UiCopy c) => language == 'tr' ? c.$2 : c.$1;
         expect(find.text(t(V1HomeCopy.welcomeTitle)), findsOneWidget);
         expect(find.text(t(V1HomeCopy.welcomeBody)), findsOneWidget);
+        // 1.0.3 (Apple 2.3): the welcome text no longer states a lesson
+        // count or names voice/piano; only the open courses are mentioned.
+        expect(find.textContaining('690'), findsNothing);
         expect(
-          find.textContaining(language == 'tr' ? '690 ders' : '690 lessons'),
-          findsOneWidget,
+          find.textContaining(language == 'tr' ? 'ses, piyano' : 'voice, piano'),
+          findsNothing,
         );
         // v1 submission (2026-11-02): only the Ostinato plans are sold.
         expect(
