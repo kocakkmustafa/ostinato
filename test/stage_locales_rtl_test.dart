@@ -2,9 +2,13 @@
 // text scale 1.3, and in Arabic RTL. Surfaces per locale: the idle stage, the
 // three layers (My path with history, Another practice, Setup), the tool shelf
 // and the Help (Ghost) surface, and the three first-three-minutes screens
-// (choice, "Tap the rhythm", microphone denied). Not a copy of
-// `ux_05h1_a11y_test.dart` D (idle stage + shelf only): this file adds the
-// layers, Help and first-three-minutes, and the Arabic direction claims.
+// (choice, "Tap the rhythm", microphone denied). `ux_05h1_a11y_test.dart` D
+// already covers the idle stage, shelf, Help, listening-off band and Setup
+// layer in 14 locales (with Play/safety-line geometry); this file ADDS "My
+// path" and "Another practice", the three first-three-minutes screens, the
+// empty-text / raw-id / unfilled-slot sweep and the Arabic direction claims.
+// Arabic coverage here is direction + handle order only (layer text
+// alignment and notation isolation: OST-096 / OST-097 tests).
 //
 // The first-three-minutes screens are hosted directly (the way
 // `first_three_minutes_screen_test.dart` does): the root only reaches them
@@ -13,8 +17,6 @@
 // Layer geometry: MEASURED and printed (`debugPrint`, "LAYER-EDGE"). The
 // layer is a bottom layer (stage_home_test: layer <= 60% height), so there is
 // no side edge to lock; the left/right extent is reported for the H1 shot.
-import 'dart:typed_data';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,7 +33,6 @@ import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/reference_listen.dart';
-import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/stage/ghost_store.dart';
 import 'package:ostinato/app/stage/listening_off_store.dart';
@@ -85,7 +86,8 @@ final class _Seeded implements V1PracticeProgress {
     String id,
     PracticeRunSummary s, {
     DateTime? at,
-  }) async => V1PracticeRecord(lessonId: id).withRun(s, DateTime.utc(2026, 11, 1));
+  }) async =>
+      V1PracticeRecord(lessonId: id).withRun(s, DateTime.utc(2026, 11, 1));
 }
 
 final class _Port implements ReferencePlaybackPort {
@@ -211,7 +213,11 @@ void main() {
         await bootStage(t, rig, tag);
 
         // idle stage
-        expect(find.byKey(const Key('stage-home')), findsOneWidget, reason: tag);
+        expect(
+          find.byKey(const Key('stage-home')),
+          findsOneWidget,
+          reason: tag,
+        );
         expect(find.byKey(const Key('practice-start')), findsOneWidget);
         for (final h in ['other', 'path', 'setup']) {
           expect(find.byKey(Key('stage-handle-$h')), findsOneWidget, reason: h);

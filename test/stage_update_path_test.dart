@@ -75,20 +75,14 @@ void main() {
   setUp(() {
     resetAudioCaptureCoordinatorForTest();
     dir = Directory.systemTemp.createTempSync('ost072_update_');
-    played = [
-      for (final l in catalog.lessons.take(3)) l.id,
-    ];
+    played = [for (final l in catalog.lessons.take(3)) l.id];
     File('${dir.path}/$_recordsFile').writeAsStringSync(
       '${jsonEncode({
         'schemaVersion': 1,
         'records': [
-          for (var i = 0; i < played.length; i++)
-            _record102(
-              played[i],
-              heard: .95 - i * .05,
-              accuracy: .9 - i * .05,
-              bpm: 60 + i * 5,
-            ),
+          for (var i = 0; i < played.length; i++) _record102(played[i], heard: .95 - i * .05, accuracy: .9 - i * .05, bpm: 60 + i * 5),
+          // a started, never passed lesson: the null-field shape 1.0.2 wrote
+          {'lessonId': catalog.lessons[3].id, 'runs': 1, 'bestAccuracy': .4, 'bestHeard': .5, 'bestBpm': null, 'lastRunAt': '2026-10-21T18:30:00.000Z', 'passedAt': null, 'passedBpm': null, 'completedAt': null, 'completedBpm': null, 'evidence': 'measured_practice'},
         ],
       })}\n',
     );
@@ -287,8 +281,9 @@ void main() {
     await dispose05f(t, rig);
   });
 
-  testWidgets('"Setup" opens the device layer and its Settings exit',
-      (t) async {
+  testWidgets('"Setup" opens the device layer and its Settings exit', (
+    t,
+  ) async {
     final rig = Rig05f();
     await boot(t, rig);
     await t.tap(find.byKey(const Key('stage-handle-setup')));

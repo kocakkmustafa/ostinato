@@ -181,9 +181,8 @@ Future<void> _settleReads(WidgetTester t) async {
   }
 }
 
-String _weeklyLine(WidgetTester t) => t
-    .widget<Text>(find.byKey(const Key('stage-history-weekly')))
-    .data!;
+String _weeklyLine(WidgetTester t) =>
+    t.widget<Text>(find.byKey(const Key('stage-history-weekly'))).data!;
 
 void main() {
   late final catalog = catalog05f();
@@ -214,10 +213,7 @@ void main() {
     final rig = Rig05f();
     final rec = _Recorder();
     final store = MemoryGhostStore();
-    await boot05f(
-      t,
-      _stage(rig, catalog, rec, ghost: true, ghostStore: store),
-    );
+    await boot05f(t, _stage(rig, catalog, rec, ghost: true, ghostStore: store));
     await _finishOnStage(t, _event());
     expect(rec.calls, hasLength(1));
     expect(store.state.validRuns, 1);
@@ -232,10 +228,7 @@ void main() {
     final rig = Rig05f();
     final rec = _Recorder()..failSync = true;
     final store = MemoryGhostStore();
-    await boot05f(
-      t,
-      _stage(rig, catalog, rec, ghost: true, ghostStore: store),
-    );
+    await boot05f(t, _stage(rig, catalog, rec, ghost: true, ghostStore: store));
     await _finishOnStage(t, _event());
     expect(t.takeException(), isNull);
     expect(store.state.validRuns, 1, reason: 'Ghost runs after a sync failure');
