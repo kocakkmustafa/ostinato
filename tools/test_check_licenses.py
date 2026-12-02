@@ -341,6 +341,48 @@ class LocalPathLeakTest(unittest.TestCase):
         (r / "link.md").symlink_to(r / "nowhere")
         self.assertEqual(cl.local_path_leaks(r), [])
 
+    def test_windows_shape_is_case_insensitive(self):
+        for leak in ("C:\\" + _U.lower() + "\\" + _SECRET, "D:\\" + _U.upper() + "\\" + _SECRET):
+            out = cl.local_path_leaks(self.repo({"a.txt": leak + "\n"}))
+            self.assertEqual(len(out), 1, leak)
+
+    def test_kebab_case_names_are_not_a_dashed_leak(self):
+        r = self.repo({"lib/ui.dart": "const k = 'nav-" + _H + "-icon'; // a-" + _U + "-b\n"})
+        self.assertEqual(cl.local_path_leaks(r), [])
+
+    def test_dashed_code_after_a_separator_or_quote_is_red(self):
+        for pre in ("/tmp/", "'", '"', " ", "="):
+            out = cl.local_path_leaks(self.repo({"a.txt": "x" + pre + "-" + _H + "-" + _SECRET + "-p\n"}))
+            self.assertEqual(len(out), 1, pre)
+
+    def test_a_symlink_to_a_home_path_is_red(self):
+        r = self.repo({"keep.md": "x"})
+        (r / "ln").symlink_to("/" + _U + "/" + _SECRET + "/x")
+        _git(r, "add", "--", "ln")
+        out = cl.local_path_leaks(r)
+        self.assertTrue(out and out[0].startswith("ln:1:"), out)
+        self.assertNotIn(_SECRET, " ".join(out))
+
+    def test_a_tracked_file_name_with_a_dashed_code_is_red_and_the_name_is_not_echoed(self):
+        name = "-" + _U + "-" + _SECRET + "-proj.txt"
+        out = cl.local_path_leaks(self.repo({"docs/" + name: "temiz\n"}))
+        self.assertEqual(len(out), 1)
+        self.assertNotIn(_SECRET, " ".join(out))
+        self.assertIn("yerel yol", out[0])
+
+    def test_a_legit_directory_named_like_a_home_root_in_a_file_name_is_not_a_name_leak(self):
+        r = self.repo({"lib/" + _H + "/screen.dart": "temiz\n"})
+        self.assertEqual(cl.local_path_leaks(r), [])
+
+    def test_line_numbers_split_on_newline_only(self):
+        body = "a\x0cb\u2028c\n" + SHAPES["unix-users"] + "\n"
+        out = cl.local_path_leaks(self.repo({"f.txt": body}))
+        self.assertTrue(out and out[0].startswith("f.txt:2:"), out)
+
+    def test_crlf_files_are_scanned(self):
+        out = cl.local_path_leaks(self.repo({"f.txt": b"a\r\n" + SHAPES["unix-home"].encode() + b"\r\n"}))
+        self.assertTrue(out and out[0].startswith("f.txt:2:"), out)
+
     def test_a_package_id_that_embeds_a_name_is_a_known_limit(self):
         # BİLİNEN SINIR: genel desen paket kimliği içindeki adı bulamaz (belgelenmiş; muafiyet değil).
         r = self.repo({"android/app.gradle": 'applicationId "com.example.' + _SECRET + '.app"\n'})

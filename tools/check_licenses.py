@@ -201,7 +201,8 @@ def stale(sbom, root):
 #
 # BİLİNEN SINIR: adı içeren PAKET KİMLİĞİ (ör. bir uygulama/paket kimliğinin içinde geçen ad) genel desenle
 # YAKALANAMAZ; bu kapı yalnız ev dizini kalıplarını (unix, Windows, tire-kodlu geçici dizin adı) bulur. Böyle bir
-# sızıntıyı elle gözden geçirme yakalar.
+# sızıntıyı elle gözden geçirme yakalar. Ayrıca: NUL içeren dosyalar (UTF-16 dahil) ikili sayılıp atlanır; kapı
+# indeksi değil ÇALIŞMA AĞACINI okur (CI'da tam checkout); çok kez kaçışlanmış yollar (dört ters bölü) taranmaz.
 #
 # Kapı değeri YANKILAMAZ: çıktı yalnız `dosya:satır[,satır…]` + sayıdır.
 LOCAL_PATH_FILES = ("rust/third_party_licenses.json", "sbom/ostinato.cdx.json")  # izlenmiyorsa bile taranır
@@ -211,12 +212,15 @@ _HOME_DIR_NAMES = ("Us" + "ers", "ho" + "me")  # ev dizini kök adları; parçal
 def _local_path_re():
     names = "|".join(_HOME_DIR_NAMES)
     unix = "/(?:%s)/" % names
-    windows = r"[A-Za-z]:\\{1,2}" + _HOME_DIR_NAMES[0] + r"\\{1,2}"
-    dashed = "-(?:%s)-" % names  # tire-kodlu geçici dizin adı (yolun "/" işaretleri "-" yapılmış hâli)
-    return re.compile("|".join((unix, windows, dashed)))
+    windows = r"(?i:[A-Za-z]:\\{1,2}" + _HOME_DIR_NAMES[0] + r"\\{1,2})"  # Windows yolları büyük/küçük harf duyarsız
+    # tire-kodlu geçici dizin adı (yolun "/" işaretleri "-" yapılmış hâli); önünde harf/rakam yoksa
+    # (kebab-case ad ikinci tireyle "x-home-y" eşleşmesin)
+    dashed = "(?<![A-Za-z0-9])-(?:%s)-" % names
+    return re.compile("|".join((unix, windows, dashed))), re.compile(dashed)
 
 
-LOCAL_PATH_RE = _local_path_re()
+# İçerik taraması üç kalıpla; dosya ADI yalnız tire-kodlu kalıpla (adda "/<kök>/" yasal bir dizin adı olabilir).
+LOCAL_PATH_RE, LOCAL_NAME_RE = _local_path_re()
 LOCAL_PATH_HINT = "(cd rust && cargo about generate --locked about.json.hbs -o third_party_licenses.json)"
 LOCAL_PATH_SHOW = 8  # bir dosya için en çok kaç satır numarası yazılır
 _GIT_ENV_DROP = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR")
@@ -247,24 +251,32 @@ def local_path_leaks(root):
     if tracked is None:
         out.append("yerel yol kapısı: `git ls-files` okunamadı — izlenen dosyalar taranamadı, yeşil SAYILMAZ")
         tracked = []
-    for rel in sorted(set(tracked) | set(LOCAL_PATH_FILES)):
+    for idx, rel in enumerate(sorted(set(tracked) | set(LOCAL_PATH_FILES)), 1):
         path = root / rel
-        if path.is_symlink() or not path.is_file():
-            continue
+        # Dosya ADI kalıp taşıyorsa adı yankılamayız: yalnız sıra numarası yazılır.
+        shown_name = f"<ad kalıbı #{idx}>" if LOCAL_NAME_RE.search(rel) else rel
         try:
-            data = path.read_bytes()
+            if path.is_symlink():
+                data = os.readlink(path).encode("utf-8", errors="replace")  # git'e giren şey: hedef yol metni
+            elif path.is_file():
+                data = path.read_bytes()
+            else:
+                data = b""
         except OSError:
-            continue
+            data = b""
         if b"\0" in data[:8192]:
-            continue  # ikili dosya
+            data = b""  # ikili dosya
+        # Yalnız "\n" böler (splitlines \x0c, \x85, U+2028'de de böler; satır numarası editörle kayardı).
         hits = {i: len(LOCAL_PATH_RE.findall(line))
-                for i, line in enumerate(data.decode("utf-8", errors="replace").splitlines(), 1)
+                for i, line in enumerate(data.decode("utf-8", errors="replace").split("\n"), 1)
                 if LOCAL_PATH_RE.search(line)}
+        if shown_name != rel and not hits:
+            hits = {0: 1}  # yalnız ad sızıntısı: satır yok, 1 kalıp
         if not hits:
             continue
         lines, n = sorted(hits), sum(hits.values())
         shown = ",".join(str(i) for i in lines[:LOCAL_PATH_SHOW]) + ("…" if len(lines) > LOCAL_PATH_SHOW else "")
-        out.append(f"{rel}:{shown}: {n} yerel yol (ev dizini kalıbı) — izlenen dosya yol taşıyamaz; "
+        out.append(f"{shown_name}:{shown}: {n} yerel yol (ev dizini kalıbı) — izlenen dosya yol taşıyamaz; "
                    f"yer tutucu/göreli yol yaz; üretilmiş dosyaysa üreticiyle yeniden üret "
                    f"(rust JSON: {LOCAL_PATH_HINT})")
     return out
