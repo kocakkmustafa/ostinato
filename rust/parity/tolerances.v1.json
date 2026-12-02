@@ -1,0 +1,31 @@
+{
+  "schema": "ostinato-parity-tolerances-1",
+  "$source": "Rust Planı — Ostinato §5.2 (başlangıç tolerans tablosu). TEK KAYNAK: ölçüt, eşik ve plan kapısı burada; kodda gömülü ikinci kopya (tolerance.rs PLAN_GATES) gevşetme bekçisi içindir. Eşik plan kapısından GEVŞEK olamaz; sıkılaştırma serbest, gevşetme Yönetim + Orchestration kararıdır (OST-063 Yönetim yanıtı md.7).",
+  "rows": [
+    {"id": "fft.rel_l2", "plan_row": "FFT çıktısı", "metric": "rel_l2", "threshold": 1e-9, "plan_gate": 1e-9, "target": 1e-12, "status": "active-R1", "note": "bağıl L2; bit eşitliği bilgi amaçlı. R1 harness: R0 dft_magnitude ↔ Dart DftPlan (M4)."},
+    {"id": "yin.f0_cents", "plan_row": "YIN f0", "metric": "cents", "threshold": 0.01, "plan_gate": 0.01, "target": null, "status": "pending-R2", "note": "|Δ| cent"},
+    {"id": "yin.periodicity", "plan_row": "YIN periodicity", "metric": "abs", "threshold": 1e-9, "plan_gate": 1e-9, "target": null, "status": "pending-R2", "note": ""},
+    {"id": "yin.rms_db", "plan_row": "YIN rmsDb", "metric": "abs", "threshold": 1e-6, "plan_gate": 1e-6, "target": null, "status": "pending-R2", "note": "dB"},
+    {"id": "onset.frame_index", "plan_row": "Onset kare indeksi", "metric": "exact", "threshold": 0.0, "plan_gate": 0.0, "target": null, "status": "pending-R3", "note": "önbellekli = önbelleksiz de tam eşit"},
+    {"id": "onset.time_samples", "plan_row": "Onset zamanı", "metric": "abs", "threshold": 1.0, "plan_gate": 1.0, "target": null, "status": "pending-R3", "note": "örnek"},
+    {"id": "tuner.f0_cents", "plan_row": "PreciseTuner f0", "metric": "cents", "threshold": 0.01, "plan_gate": 0.01, "target": null, "status": "pending-R4", "note": ""},
+    {"id": "tuner.spread_cents", "plan_row": "PreciseTuner spread", "metric": "abs", "threshold": 0.01, "plan_gate": 0.01, "target": null, "status": "pending-R4", "note": "cent"},
+    {"id": "tuner.bfit_rel", "plan_row": "PreciseTuner bFit", "metric": "rel_l2", "threshold": 1e-6, "plan_gate": 1e-6, "target": null, "status": "pending-R4", "note": "bağıl"},
+    {"id": "tuner.exact_fields", "plan_row": "PreciseTuner nReadings/partialsMedian/fromLate/verdict", "metric": "exact", "threshold": 0.0, "plan_gate": 0.0, "target": null, "status": "pending-R4", "note": ""},
+    {"id": "note.verdict", "plan_row": "Nota doğrulayıcı/gözlemci verdict", "metric": "exact", "threshold": 0.0, "plan_gate": 0.0, "target": null, "status": "pending-R4", "note": "correct/differentNote/couldNotHear"},
+    {"id": "note.attack_index", "plan_row": "Nota gözlemcisi attackIndex", "metric": "exact", "threshold": 0.0, "plan_gate": 0.0, "target": null, "status": "pending-R4", "note": ""},
+    {"id": "latency.samples", "plan_row": "Gecikme tahmini", "metric": "abs", "threshold": 1.0, "plan_gate": 1.0, "target": null, "status": "pending-R5", "note": "örnek (1/sr)"},
+    {"id": "latency.median_iqr_ms", "plan_row": "Gecikme medyan/IQR", "metric": "abs", "threshold": 1e-6, "plan_gate": 1e-6, "target": null, "status": "pending-R5", "note": "ms"},
+    {"id": "chord.label", "plan_row": "Akor etiketi (R9'da port edilirse)", "metric": "exact", "threshold": 0.0, "plan_gate": 0.0, "target": null, "status": "pending-R9", "note": ""},
+    {"id": "lesson.parse_set", "plan_row": "V1Lesson ayrıştırma", "metric": "exact", "threshold": 0.0, "plan_gate": 0.0, "target": null, "status": "pending-R6", "note": "kabul/ret kümesi aynı, derin eşit, hata sınıfı aynı"},
+    {"id": "drill.pure", "plan_row": "Drill/practice saf işlevler", "metric": "exact", "threshold": 0.0, "plan_gate": 0.0, "target": null, "status": "pending-R6", "note": "seed'liyse Rust Planı §5.1 md.5"},
+
+    {"id": "libm.sin", "plan_row": "(plan satırı yok) M3 libm", "metric": "ulp", "threshold": 4.0, "plan_gate": null, "target": null, "status": "active-R1", "note": "R1 ölçümünden türetilir (tolerans-tablosu-onerisi.md); Rust Planı §5.1 md.3: bit eşitliği yerine tolerans"},
+    {"id": "libm.cos", "plan_row": "(plan satırı yok) M3 libm", "metric": "ulp", "threshold": 4.0, "plan_gate": null, "target": null, "status": "active-R1", "note": ""},
+    {"id": "libm.exp", "plan_row": "(plan satırı yok) M3 libm", "metric": "ulp", "threshold": 4.0, "plan_gate": null, "target": null, "status": "active-R1", "note": ""},
+    {"id": "libm.ln", "plan_row": "(plan satırı yok) M3 libm", "metric": "ulp", "threshold": 4.0, "plan_gate": null, "target": null, "status": "active-R1", "note": ""},
+    {"id": "libm.pow2", "plan_row": "(plan satırı yok) M3 libm", "metric": "ulp", "threshold": 4.0, "plan_gate": null, "target": null, "status": "active-R1", "note": "dart:math pow(2, y)"},
+    {"id": "libm.pow10", "plan_row": "(plan satırı yok) M3 libm", "metric": "ulp", "threshold": 4.0, "plan_gate": null, "target": null, "status": "active-R1", "note": "dart:math pow(10, y)"},
+    {"id": "libm.sqrt", "plan_row": "(plan satırı yok) M3 libm", "metric": "ulp", "threshold": 0.0, "plan_gate": null, "target": null, "status": "active-R1", "note": "sqrt IEEE tam yuvarlanmış: 0 ULP beklenir"}
+  ]
+}

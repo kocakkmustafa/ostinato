@@ -1,0 +1,177 @@
+//! Gevşetme bekçisi (OST-063 K5): `tolerances.v1.json` Rust Planı §5.2 kapısından
+//! GEVŞEK bir eşik taşıyamaz. KIRMIZI önce: API ve dosya henüz yok.
+#![allow(
+    clippy::unwrap_used,
+    clippy::expect_used,
+    clippy::indexing_slicing,
+    clippy::panic
+)]
+
+use ostinato_parity::tolerance::{
+    load_rows, loosened_rows, plan_gate, Metric, PLAN_GATES, PLAN_METRICS,
+};
+
+const FILE: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/tolerances.v1.json");
+
+fn committed() -> String {
+    std::fs::read_to_string(FILE).expect("tolerances.v1.json okunamadı")
+}
+
+#[test]
+fn committed_file_loads_and_is_not_loosened() {
+    let rows = load_rows(&committed()).unwrap();
+    assert!(!rows.is_empty());
+    assert_eq!(loosened_rows(&rows), Vec::<String>::new());
+}
+
+#[test]
+fn every_plan_row_is_present_exactly_once() {
+    let rows = load_rows(&committed()).unwrap();
+    for (id, gate) in PLAN_GATES {
+        let hits: Vec<_> = rows.iter().filter(|r| r.id == *id).collect();
+        assert_eq!(hits.len(), 1, "{id} satırı {} kez var", hits.len());
+        assert_eq!(
+            hits[0].plan_gate,
+            Some(*gate),
+            "{id}: plan_gate gömülü tabloyla eşit olmalı"
+        );
+        assert_eq!(plan_gate(id), Some(*gate));
+    }
+}
+
+fn with_threshold(id: &str, threshold: f64) -> String {
+    let mut v: serde_json::Value = serde_json::from_str(&committed()).unwrap();
+    let mut hit = false;
+    for row in v["rows"].as_array_mut().unwrap() {
+        if row["id"] == id {
+            row["threshold"] = serde_json::json!(threshold);
+            hit = true;
+        }
+    }
+    assert!(hit, "{id} yok");
+    v.to_string()
+}
+
+#[test]
+fn loosening_a_threshold_past_the_plan_gate_is_caught() {
+    // fft.rel_l2 planı 1e-9; 1e-8'e gevşetmek KIRMIZI olmalı.
+    let rows = load_rows(&with_threshold("fft.rel_l2", 1e-8)).unwrap();
+    assert_eq!(loosened_rows(&rows), vec!["fft.rel_l2".to_owned()]);
+}
+
+#[test]
+fn tightening_below_the_plan_gate_is_allowed() {
+    let rows = load_rows(&with_threshold("fft.rel_l2", 1e-12)).unwrap();
+    assert!(loosened_rows(&rows).is_empty());
+}
+
+#[test]
+fn exact_rows_cannot_gain_a_nonzero_threshold() {
+    let rows = load_rows(&with_threshold("note.verdict", 1.0)).unwrap();
+    assert_eq!(loosened_rows(&rows), vec!["note.verdict".to_owned()]);
+}
+
+#[test]
+fn raising_the_embedded_plan_gate_field_is_caught_too() {
+    // Hile yolu: hem eşiği hem dosyadaki plan_gate'i birlikte şişirmek.
+    let mut v: serde_json::Value = serde_json::from_str(&committed()).unwrap();
+    for row in v["rows"].as_array_mut().unwrap() {
+        if row["id"] == "yin.f0_cents" {
+            row["threshold"] = serde_json::json!(0.5);
+            row["plan_gate"] = serde_json::json!(0.5);
+        }
+    }
+    let rows = load_rows(&v.to_string()).unwrap();
+    assert_eq!(loosened_rows(&rows), vec!["yin.f0_cents".to_owned()]);
+}
+
+#[test]
+fn changing_a_plan_metric_is_caught_even_with_same_threshold() {
+    // Gözden geçirme bulgusu: eşik aynı kalıp ölçüt değişirse (cents → abs) birim ve
+    // dolayısıyla kapı gevşer; bekçi bunu da yakalamalı.
+    for (id, to) in [
+        ("yin.f0_cents", "abs"),
+        ("tuner.bfit_rel", "abs"),
+        ("note.verdict", "abs"),
+        ("drill.pure", "abs"),
+    ] {
+        let mut v: serde_json::Value = serde_json::from_str(&committed()).unwrap();
+        for row in v["rows"].as_array_mut().unwrap() {
+            if row["id"] == id {
+                row["metric"] = serde_json::json!(to);
+            }
+        }
+        let rows = load_rows(&v.to_string()).unwrap();
+        assert_eq!(loosened_rows(&rows), vec![id.to_owned()], "{id}");
+    }
+}
+
+#[test]
+fn every_plan_row_has_a_pinned_metric_matching_the_file() {
+    let rows = load_rows(&committed()).unwrap();
+    for (id, _) in PLAN_GATES {
+        let pinned = PLAN_METRICS.iter().filter(|(k, _)| k == id).count();
+        assert_eq!(pinned, 1, "{id}: gömülü ölçüt tam bir kez olmalı");
+    }
+    for (id, m) in PLAN_METRICS {
+        assert_eq!(
+            rows.iter().find(|r| r.id == *id).unwrap().metric,
+            *m,
+            "{id}"
+        );
+    }
+}
+
+#[test]
+fn libm_rows_have_a_ceiling_and_a_fixed_metric() {
+    let rows = load_rows(&with_threshold("libm.sin", 5.0)).unwrap();
+    assert_eq!(loosened_rows(&rows), vec!["libm.sin".to_owned()]);
+    let mut v: serde_json::Value = serde_json::from_str(&committed()).unwrap();
+    for row in v["rows"].as_array_mut().unwrap() {
+        if row["id"] == "libm.cos" {
+            row["metric"] = serde_json::json!("abs");
+        }
+    }
+    let rows = load_rows(&v.to_string()).unwrap();
+    assert_eq!(loosened_rows(&rows), vec!["libm.cos".to_owned()]);
+    // Sıkılaştırma serbest.
+    let rows = load_rows(&with_threshold("libm.sin", 1.0)).unwrap();
+    assert!(loosened_rows(&rows).is_empty());
+}
+
+#[test]
+fn removing_a_plan_row_is_caught() {
+    let mut v: serde_json::Value = serde_json::from_str(&committed()).unwrap();
+    v["rows"]
+        .as_array_mut()
+        .unwrap()
+        .retain(|r| r["id"] != "onset.frame_index");
+    let rows = load_rows(&v.to_string()).unwrap();
+    assert_eq!(loosened_rows(&rows), vec!["onset.frame_index".to_owned()]);
+}
+
+#[test]
+fn loader_rejects_malformed_files() {
+    assert!(load_rows("{}").is_err());
+    assert!(load_rows(r#"{"schema":"x","rows":[{"id":"a"}]}"#).is_err());
+    let unknown = r#"{"schema":"ostinato-parity-tolerances-1","rows":[
+        {"id":"a","metric":"bilinmeyen","threshold":1.0,"plan_gate":null}]}"#;
+    assert!(load_rows(unknown).is_err());
+    let dup = r#"{"schema":"ostinato-parity-tolerances-1","rows":[
+        {"id":"a","metric":"abs","threshold":1.0,"plan_gate":null},
+        {"id":"a","metric":"abs","threshold":1.0,"plan_gate":null}]}"#;
+    assert!(load_rows(dup).is_err());
+    let nan_threshold = r#"{"schema":"ostinato-parity-tolerances-1","rows":[
+        {"id":"a","metric":"abs","threshold":-1.0,"plan_gate":null}]}"#;
+    assert!(load_rows(nan_threshold).is_err());
+}
+
+#[test]
+fn metrics_in_file_match_the_plan_intent() {
+    let rows = load_rows(&committed()).unwrap();
+    let by = |id: &str| rows.iter().find(|r| r.id == id).unwrap().metric;
+    assert_eq!(by("fft.rel_l2"), Metric::RelL2);
+    assert_eq!(by("yin.f0_cents"), Metric::Cents);
+    assert_eq!(by("onset.frame_index"), Metric::Exact);
+    assert_eq!(by("latency.samples"), Metric::Abs);
+}
