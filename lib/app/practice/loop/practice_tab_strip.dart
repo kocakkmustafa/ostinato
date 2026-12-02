@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_locale.dart';
 import '../../app_theme.dart';
+import '../../design/ostinato_theme.dart';
 import '../../ui_copy.dart';
 import '../display/practice_display_copy.dart';
 import 'practice_marks.dart';
@@ -327,12 +328,7 @@ class TabStripPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: text,
-        style: TextStyle(
-          fontFamily: 'IBM Plex Mono',
-          fontSize: size,
-          fontWeight: FontWeight.w500,
-          color: color,
-        ),
+        style: monoText(size: size, color: color, letterSpacing: 0),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
