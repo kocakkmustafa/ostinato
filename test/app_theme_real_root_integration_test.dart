@@ -534,31 +534,13 @@ void main() {
   );
 
   testWidgets(
-    'real root theme keeps progress account namespace and exact disk bytes',
+    'real root theme keeps the account route, owner and audio lease across account switch',
     (tester) async {
       await _platform(tester, Brightness.light);
-      final directory = await _temporary(tester, 'ostinato-theme-progress-');
-      // B9: the guitar progress store and screen are gone. A stand-in record
-      // file in the account namespace (same name the store wrote) keeps the
-      // "theme change never touches account data" proof; the route is the
-      // draft page used by the first test.
-      await tester.runAsync(() async {
-        final accountDir = Directory('${directory.path}/accounts/$_accountA');
-        await accountDir.create(recursive: true);
-        await File('${accountDir.path}/guitar_journey_progress.v1.json')
-            .writeAsString(
-              '{"schemaVersion":1,"records":[{"lessonId":"guitar.theme.fixture",'
-              '"contentVersion":"theme.v1","practiceCount":1,'
-              '"selfReportedCompletedAt":"2026-01-01T00:00:00.000Z",'
-              '"evidence":"self_report_only"}]}',
-            );
-      });
-      final file = File(
-        '${directory.path}/accounts/$_accountA/guitar_journey_progress.v1.json',
-      );
-      final bytes = await tester.runAsync(
-        () => file.readAsBytes().timeout(_ioBound),
-      );
+      // B9 removed the guitar progress store. Production theme code only
+      // reads and writes the app-level ostinato.theme.v1.json file and never
+      // reaches account data, so no "account bytes unchanged" claim is made;
+      // the route is the draft page used by the first test.
       final theme = await _memoryController(tester);
       final app = _RealApp(
         theme,
@@ -571,7 +553,7 @@ void main() {
       await _waitFor(
         tester,
         () => find.byType(_AccountDraftPage).evaluate().isNotEmpty,
-        'The account route must open while the seeded account record exists',
+        'The account route must open',
       );
       await tester.pump(const Duration(milliseconds: 400));
       final finder = find.byType(_AccountDraftPage);
@@ -595,10 +577,6 @@ void main() {
           AccountScope.maybeOf(tester.element(finder))?.currentUserId,
           _accountA,
         );
-        expect(
-          await tester.runAsync(() => file.readAsBytes().timeout(_ioBound)),
-          bytes,
-        );
         expect(_counts(app.port), before);
         expect(app.owner, same(owner));
         expect(owner.leasePhase, PracticeAudioLeasePhase.inputActive);
@@ -608,15 +586,11 @@ void main() {
       expect(tester.state(finder), same(state));
       expect(_counts(app.port), before);
       _presentation(tester.element(finder), Brightness.dark);
-      expect(
-        await tester.runAsync(() => file.readAsBytes().timeout(_ioBound)),
-        bytes,
-      );
       app.user.value = _accountB;
       await _waitFor(
         tester,
         () => !navigator.mounted,
-        'Account switch must retire the old real progress Navigator',
+        'Account switch must retire the old real account Navigator',
       );
       expect(find.byType(_AccountDraftPage), findsNothing);
       expect(state.mounted, isFalse);
@@ -624,18 +598,6 @@ void main() {
       expect(
         app.port.fences.skip(before.fences),
         contains(NativeAudioContextReason.accountChange),
-      );
-      expect(
-        await tester.runAsync(() => file.readAsBytes().timeout(_ioBound)),
-        bytes,
-      );
-      expect(
-        await tester.runAsync(
-          () => File(
-            '${directory.path}/accounts/$_accountB/guitar_journey_progress.v1.json',
-          ).exists().timeout(_ioBound),
-        ),
-        isFalse,
       );
       await app.unmount(tester);
     },

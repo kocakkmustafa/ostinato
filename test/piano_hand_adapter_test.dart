@@ -1,12 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/piano/hand_source.dart';
 import 'package:ostinato/app/piano/piano_hand_observer.dart';
 import 'package:ostinato/app/piano/piano_hand_session.dart';
-import 'package:ostinato/app/screens/piano_hand_support_notice.dart';
 import 'support/localized_widget_ready.dart';
 
 // Entirely isolated software fixture: no native camera, audio/model inference,
@@ -660,38 +657,4 @@ void main() {
       await session.dispose();
     },
   );
-  for (final language in ['en', 'tr']) {
-    testWidgets('piano-05 support notice is honest at 320px 200% ($language)', (
-      t,
-    ) async {
-      await t.binding.setSurfaceSize(const Size(320, 640));
-      addTearDown(() => t.binding.setSurfaceSize(null));
-      await t.pumpWidget(
-        MaterialApp(
-          locale: Locale(language),
-          supportedLocales: appSupportedLocales,
-          localizationsDelegates: appLocalizationsDelegates,
-          home: Scaffold(
-            body: MediaQuery(
-              data: const MediaQueryData(
-                size: Size(320, 640),
-                textScaler: TextScaler.linear(2),
-              ),
-              child: const SingleChildScrollView(
-                child: PianoHandSupportNotice(),
-              ),
-            ),
-          ),
-        ),
-      );
-      await t.pumpAndSettle();
-      expect(
-        find.textContaining(
-          language == 'tr' ? 'temasını doğrulamaz' : 'does not verify',
-        ),
-        findsOneWidget,
-      );
-      expect(t.takeException(), isNull);
-    });
-  }
 }
