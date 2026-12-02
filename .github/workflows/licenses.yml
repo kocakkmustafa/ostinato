@@ -1,0 +1,35 @@
+name: licenses
+
+# OST-076 (D-6, Kılavuz K11). Lisans politikası, SBOM tazeliği ve NOTICE uyumu.
+# Yalnız Python stdlib: depoya işlenmiş sbom/ostinato.cdx.json + tools/license_policy.v1.json okunur.
+# Flutter/pub/pod/Gradle KURULMAZ ve motion-core secret'ı GEREKMEZ: tazelik, kilit dosyalarının
+# SHA-256 özetiyle ölçülür (pubspec.lock, ios/Podfile.lock, android/*.gradle.kts). Bir kilit değişir de
+# SBOM yeniden üretilmezse bu iş KIRMIZI olur; yenileme yereldedir: tools/gen_sbom.sh.
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  licenses:
+    name: lisans politikası + SBOM tazeliği + NOTICE
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Lisans aracı testleri
+        run: |
+          python3 tools/test_check_licenses.py
+          python3 tools/test_gen_sbom.py
+          python3 tools/test_gen_third_party_notices.py
+
+      - name: Lisans politikası ve SBOM tazeliği
+        run: python3 tools/check_licenses.py
+
+      - name: NOTICE ve uygulama içi kayıt SBOM ile uyumlu
+        run: python3 tools/gen_third_party_notices.py --check
