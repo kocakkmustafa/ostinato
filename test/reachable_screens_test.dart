@@ -852,6 +852,8 @@ void main() {
         await t.pump();
       }
       await t.pumpAndSettle();
+      // The result screen needs the run's record write to finish (real IO).
+      await waitFor(t, find.byKey(const Key('result-retry')));
       if (find.byKey(const Key('result-retry')).evaluate().isNotEmpty) {
         noteHost(t, '22 practice run → result', 'PracticeResultScreen');
         requireSubstance(t, 'PracticeResult', 'Try again');

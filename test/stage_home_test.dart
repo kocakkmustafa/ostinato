@@ -937,6 +937,7 @@ void main() {
       await t.pump(stagePaidCheckTimeout + const Duration(seconds: 1));
       await t.pump();
       await t.pump();
+      await settleStageLoad(t);
       expect(shown(t), isNot(next.id));
       expect(isFreeV1Lesson(shown(t), paidFeaturesAvailable: true), isTrue);
       await _play(t);
@@ -1004,6 +1005,7 @@ void main() {
             await t.pump();
             await t.pump();
             await t.pump();
+            await settleStageLoad(t);
             if (open) {
               await t.tap(find.byKey(const Key('stage-shelf-toggle')));
               await t.pump();
@@ -1712,9 +1714,23 @@ void main() {
       PracticeRunSummary s,
     ) async {
       await t.runAsync(() => mem.recordRun(id, s));
+      final readsBefore = mem.loadCalls;
       t
           .widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen))
           .onRunRecorded!();
+      // The stage re-reads its stores (real IO): wait for that read as a
+      // condition, bounded, not for a fixed number of rounds (OST-174).
+      for (var i = 0; i < 120 && mem.loadCalls == readsBefore; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await t.pump();
+      }
+      expect(
+        mem.loadCalls,
+        greaterThan(readsBefore),
+        reason: 'expected the stage to re-read its progress within ~12 s',
+      );
       for (var i = 0; i < 4; i++) {
         await t.runAsync(() => Future<void>.delayed(Duration.zero));
         await t.pump();

@@ -332,9 +332,11 @@ void main() {
       await t.pump(const Duration(seconds: 11));
       await t.pump();
       await t.tap(find.byKey(const Key('stage-retry')));
-      for (var i = 0; i < 6; i++) {
-        await t.pump();
-      }
+      await waitFor(
+        t,
+        find.byType(PracticeLoopScreen),
+        what: 'the stage to reopen after "Tekrar dene"',
+      );
       expect(find.byType(PracticeLoopScreen), findsOneWidget);
       expect(find.byKey(const Key('stage-retry')), findsNothing);
       final id = _shown(t);
@@ -384,9 +386,11 @@ void main() {
       final rig = Rig05f();
       await _boot(t, rig, catalog, _Flaky(hangFirst: false));
       await t.tap(find.byKey(const Key('stage-retry')));
-      for (var i = 0; i < 6; i++) {
-        await t.pump();
-      }
+      await waitFor(
+        t,
+        find.byType(PracticeLoopScreen),
+        what: 'the stage to reopen after "Tekrar dene"',
+      );
       expect(find.byType(PracticeLoopScreen), findsOneWidget);
       expect(find.byKey(const Key('stage-load-error')), findsNothing);
       expect(find.byKey(const Key('stage-retry')), findsNothing);
@@ -429,6 +433,11 @@ void main() {
                 ),
           ),
         ),
+      );
+      await waitFor(
+        t,
+        find.byKey(const Key('practice-start')),
+        what: 'the practice screen to finish loading',
       );
       await t.tap(find.byKey(const Key('practice-start')));
       await t.pump();
