@@ -184,6 +184,10 @@ final class PracticeSessionController extends ChangeNotifier {
   _Pending? _judging;
   Future<void>? _closing;
 
+  /// OST-150: the close in [_closing] is a setup stop's; a start that
+  /// overlaps it lets the close's last status event pass first.
+  bool _drainClose = false;
+
   /// Microphone listening time of the last run (first chunk → finish).
   Duration get activeDuration => _activeDuration;
 
@@ -203,6 +207,26 @@ final class PracticeSessionController extends ChangeNotifier {
       return;
     }
     final epoch = ++_runEpoch;
+    // A setup stop (OST-150) or a pause may still be closing the microphone:
+    // `starting` locks out a second start, the close finishes, THEN the run
+    // resets (so the close's late `AudioStopped` is still filtered by
+    // `_stopping`, never read as the app leaving the foreground).
+    final closing = _closing;
+    final drain = _drainClose;
+    _drainClose = false;
+    if (closing != null) {
+      phase = PracticePhase.starting;
+      _notify();
+      await closing;
+      if (identical(_closing, closing)) _closing = null;
+      // After a setup stop the close's own "stopped" event may still be on
+      // its way through the status stream; one turn of the event loop lets
+      // it pass while `_stopping` is still set (a new run resets it below).
+      // (The background pause already waits for its close by itself.)
+      if (drain) await Future<void>.delayed(Duration.zero);
+      // Stopped again or disposed while waiting: this Play is abandoned.
+      if (epoch != _runEpoch || _disposed) return captureAction?.retire();
+    }
     _reset();
     phase = PracticePhase.starting;
     _notify();
@@ -326,7 +350,7 @@ final class PracticeSessionController extends ChangeNotifier {
     MetronomeAnchor? anchor;
     if (_metronomeSound) {
       final clicks = MetronomeClicks.forSampleRate(sampleRate);
-      _anchorWait = Completer<MetronomeAnchor?>();
+      final waiter = _anchorWait = Completer<MetronomeAnchor?>();
       try {
         await audio.startMetronome(
           MetronomeStreamRequest(
@@ -337,14 +361,16 @@ final class PracticeSessionController extends ChangeNotifier {
             beat: clicks.beat,
           ),
         );
-        anchor = await _anchorWait!.future.timeout(
+        anchor = await waiter.future.timeout(
           anchorTimeout,
           onTimeout: () => null,
         );
       } on Object {
         anchor = null;
       }
-      _anchorWait = null;
+      // Only this run's own waiter: a stale continuation must not clear the
+      // next run's.
+      if (identical(_anchorWait, waiter)) _anchorWait = null;
     }
     if (epoch != _runEpoch || !running) return;
     // The route is read once the clicks play (capture has reported it by
@@ -860,6 +886,29 @@ final class PracticeSessionController extends ChangeNotifier {
     }
     await _closing;
     await start(captureAction: captureAction);
+  }
+
+  /// OST-150: the learner leaves a running run to check the setup (the live
+  /// hint card's button). The run is dropped, NOT finished: the microphone is
+  /// closed (the setup wizard needs it), the take is discarded, nothing is
+  /// judged or marked any more, there is no summary (no result page, never
+  /// counted for the weekly goal) and no failure. Every counter is reset
+  /// ([_reset]), the hearing ones too, so the hint card does not return with
+  /// the old counters; the phase is `idle` and a new Play starts a fresh run.
+  /// (The background pause keeps the counters and so is not used here.)
+  Future<void> stopForSetup() async {
+    if (!running || _disposed) return;
+    ++_runEpoch;
+    unawaited(ownRecorder?.discard());
+    // Reset and go idle FIRST (a tick or a late analysis during the close can
+    // then neither write a mark nor finish the run); the capture closes after.
+    _reset();
+    phase = PracticePhase.idle;
+    _notify();
+    _drainClose = true;
+    final closing = _closing = _closeAudio();
+    await closing;
+    if (identical(_closing, closing)) _closing = null;
   }
 
   /// User stop. A loop run ("practice") ends with its summary; a stopped

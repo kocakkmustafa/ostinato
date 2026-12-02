@@ -28,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIGEST_PREFIX = "ostinato:input-sha256:"
 HINT = "SBOM bayat: tools/gen_sbom.sh"
+RUST_DIGEST_INPUTS = ("rust/Cargo.lock", "rust/third_party_licenses.json")
 
 
 # ── Metin tabanlı SPDX sınıflandırması ────────────────────────────────────────
@@ -169,6 +170,10 @@ def stale(sbom, root):
     if not digests:
         return [f"{HINT} — SBOM'da girdi özeti yok"]
     out = []
+    # Rust girdileri depoda varsa SBOM onların özetini TAŞIMALI (yoksa SBOM Cargo bileşenlerinden önce üretilmiştir).
+    for rel in RUST_DIGEST_INPUTS:
+        if (Path(root) / rel).is_file() and rel not in digests:
+            out.append(f"{rel}: SBOM'da girdi özeti yok (Cargo bileşenleri eksik) — {HINT}")
     for rel, want in sorted(digests.items()):
         path = Path(root) / rel
         if not path.is_file():
@@ -199,6 +204,56 @@ def local_path_leaks(root):
         if n:
             out.append(f"{rel}: {n} yerel yol (ev dizini; /Users/, /home/ ya da C:\\Users\\) — üretilmiş dosya yol "
                        f"taşıyamaz; üreticiyle yeniden üret: {LOCAL_PATH_HINT}")
+    return out
+
+
+# ── Rust (OST-152/OST-175) ───────────────────────────────────────────────────
+RUST_JSON_HINT = LOCAL_PATH_HINT  # tek üretici komutu (OST-181: yol yazmayan şablon)
+
+
+def deny_toml_allow(text):
+    """rust/deny.toml `[licenses] allow = [...]` → izinli SPDX kümesi. Liste yoksa HATA (boş küme sayılmaz)."""
+    m = re.search(r"^\[licenses\]\s*$(.*?)(?=^\[|\Z)", text, re.S | re.M)
+    a = re.search(r"^allow\s*=\s*\[(.*?)\]", m.group(1), re.S | re.M) if m else None
+    if not a:
+        raise ValueError("deny.toml [licenses] allow listesi okunamadı")
+    body = re.sub(r"#[^\n]*", "", a.group(1))
+    ids = set(re.findall(r'"([^"]+)"', body))
+    if not ids:
+        raise ValueError("deny.toml [licenses] allow listesi boş")
+    return ids
+
+
+def rust_licenses_stale(root):
+    """rust/third_party_licenses.json (cargo-about çıktısı) ↔ rust/Cargo.lock sürüm eşliği (OST-175).
+
+    JSON'daki her crate@sürüm kilitte olmalı. Rust ağacı yoksa (rust/Cargo.lock yok) denetlenecek şey yoktur;
+    kilit var da JSON yok/okunamıyorsa KIRMIZI. Yalnız eksik (hedef dışı) crate'ler bayatlık sayılmaz: cargo-about
+    yalnız mobil hedef grafını yazar (rust/about.toml)."""
+    root = Path(root)
+    lock = root / "rust" / "Cargo.lock"
+    if not lock.is_file():
+        return []
+    path = root / "rust" / "third_party_licenses.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        used = {(u["crate"]["name"], u["crate"]["version"])
+                for lic in data["licenses"] for u in lic["used_by"]}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return [f"rust/third_party_licenses.json okunamadı ({e.__class__.__name__}) — {RUST_JSON_HINT}"]
+    if not used:
+        return [f"rust/third_party_licenses.json'da crate yok — {RUST_JSON_HINT}"]
+    have = {}
+    for block in lock.read_text(encoding="utf-8").split("[[package]]")[1:]:
+        n, v = re.search(r'^name = "([^"]+)"', block, re.M), re.search(r'^version = "([^"]+)"', block, re.M)
+        if n and v:
+            have.setdefault(n.group(1), set()).add(v.group(1))
+    out = []
+    for name, ver in sorted(used):
+        if ver not in have.get(name, set()):
+            now = ", ".join(sorted(have.get(name, set()))) or "kilitte yok"
+            out.append(f"rust/third_party_licenses.json bayat: {name} {ver} ↔ rust/Cargo.lock: {now} — "
+                       f"{RUST_JSON_HINT}")
     return out
 
 
@@ -292,7 +347,7 @@ def main(argv):
         print(f"⛔ SBOM'da bileşen yok — boş SBOM yeşil SAYILMAZ; {HINT}")
         return 2
     bad = violations(components, policy)
-    old = stale(sbom, root) + local_path_leaks(root)
+    old = stale(sbom, root) + rust_licenses_stale(root) + local_path_leaks(root)
     for line in bad + old:
         print(f"⛔ {line}")
     if bad or old:
