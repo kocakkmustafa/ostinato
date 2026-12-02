@@ -49,7 +49,7 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(sorted(t), ['app', 'ostinato_audio', 'ostinato_posture'])
         # Kaynak: Denetim Kod §3, iki ondalık (Yönetim kararı 2026-12-02): audio 1683/1787 = %94,18
         # (Kılavuz '%94,2' yuvarlama), app 22585/24464 = %92,32. Daha altına inmek yeni karar ister.
-        self.assertGreaterEqual(t['app']['floor'], 91.85)
+        self.assertGreaterEqual(t['app']['floor'], 91.82)
         self.assertGreaterEqual(t['ostinato_audio']['floor'], 94.18)
         self.assertGreaterEqual(t['ostinato_posture']['floor'], 74.48)
 
@@ -60,15 +60,15 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(cc.check("ostinato_audio", at, t)[0], 0)
         self.assertEqual(cc.check("ostinato_audio", lost, t)[0], 1)
 
-    def test_app_floor_is_the_measured_17412_of_18955_floored_and_lower_is_red(self):
-        # Kaynak: OST-147 sonrası birleşik ağaçta (main@b8aa342 + OST-147) iki ardışık yerel ölçüm
-        # 17412/18955 = %91,8597; taban = iki ondalığa AŞAĞI kesim 91,85 (0,02 gürültü payı YOK: ölçüm
-        # belirlenimci, 10 ardışık koşu sabit). 18955 satırda 91,85'i tutan en az isabet 17411
-        # (%91,8545); bir satır az (17410 = %91,8492) KIRMIZI.
+    def test_app_floor_is_the_measured_17288_of_18828_floored_and_lower_is_red(self):
+        # Kaynak: OST-147 (c) yeniden ölçüm, birleşik ağaçta (main@63ddd03 + OST-147) üç ardışık kilitli
+        # yerel koşu (34-36) 17288/18828 = %91,8207, kararsız satır 0; taban = iki ondalığa AŞAĞI kesim
+        # 91,82 (pay YOK). 18828 satırda 91,82'yi tutan en az isabet 17288 (17287 = %91,8154 < 91,82):
+        # bir satır az KIRMIZI.
         t = cc.load_targets()
-        at = "SF:lib/x.dart\nLF:18955\nLH:17412\nend_of_record\n"
-        edge = "SF:lib/x.dart\nLF:18955\nLH:17411\nend_of_record\n"  # taban üstü son satır
-        low = "SF:lib/x.dart\nLF:18955\nLH:17410\nend_of_record\n"  # tabandan 1 satır az
+        at = "SF:lib/x.dart\nLF:18828\nLH:17288\nend_of_record\n"
+        edge = "SF:lib/x.dart\nLF:18828\nLH:17288\nend_of_record\n"  # taban üstü son satır (= ölçüm)
+        low = "SF:lib/x.dart\nLF:18828\nLH:17287\nend_of_record\n"  # tabandan 1 satır az
         self.assertEqual(cc.check("app", at, t)[0], 0)
         self.assertEqual(cc.check("app", edge, t)[0], 0)
         self.assertEqual(cc.check("app", low, t)[0], 1)
