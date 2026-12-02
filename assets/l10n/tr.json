@@ -12067,6 +12067,16 @@
     "55bbed4c515fa63a": "Bugün çok fazla istek gönderildi. Lütfen yarın tekrar dene.",
     "8df76a80597f7226": "Şu anda durumu doğrulayamadık. Bir istek gönderdiysen iletilmiş olabilir. Lütfen daha sonra tekrar kontrol et.",
     "df0cf1db48b815d1": "Velin onayladı. Artık hesabını oluşturabilirsin.",
-    "43f870c1b952fe9d": "Bu istek için bir karar kaydedildi. Bu cihazda hesap oluşturulamıyor."
+    "43f870c1b952fe9d": "Bu istek için bir karar kaydedildi. Bu cihazda hesap oluşturulamıyor.",
+    "1b69de14b6c12434": "Mikrofon erişimi kapalı, bu yüzden seni duyamıyorum. Ayarlar’dan izin verebilirsin.",
+    "10c05fd6d7c01e2f": "Kulaklık mikrofonu kullanılıyor; telefonun kendi mikrofonu gitarı daha iyi duyar · kulaklığı çıkar ya da Bluetooth’u kapat.",
+    "0b99ac31928993f0": "Mikrofona ses gelmiyor gibi: üstünü bir şeyin örtmediğinden emin ol · istersen durdurup kurulumu kontrol et.",
+    "ba27a9f03ac7166f": "Ses bozulacak kadar yüksek: telefonu gitardan biraz uzaklaştır · ya da biraz daha yumuşak çal.",
+    "206775105769c98d": "Uygulamanın kendi sesi mikrofona giriyor: uygulama sesini kıs · ya da kulaklık tak.",
+    "fd7a82c4f3cd2fe7": "Ortam benim için biraz gürültülü: daha sessiz bir yere geç ya da arka plan sesini azalt · istersen durdurup kurulumu kontrol et.",
+    "943733e99b563d9c": "Hızlı ya da birbirine yakın notaları ayırt etmek benim için zor: notaları tek tek ve net çal · istersen tempoyu düşür.",
+    "bab286bf69cdff21": "Notaların başladığını duymakta zorlanıyorum: telefonu gitara yaklaştır · mikrofonu gitara doğru tut.",
+    "2124cbbb84bd4ddf": "Seni net duyamıyorum: telefonu biraz yaklaştır · uygulama sesini kıs ya da kulaklık tak.",
+    "87ab2253fd1c9ead": "Ayarlar’ı aç"
   }
 }

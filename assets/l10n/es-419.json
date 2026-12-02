@@ -12067,6 +12067,16 @@
     "55bbed4c515fa63a": "Hoy se enviaron demasiadas solicitudes. Inténtalo de nuevo mañana.",
     "8df76a80597f7226": "No pudimos confirmar el estado en este momento. Si enviaste una solicitud, puede que haya llegado. Vuelve a revisar más tarde.",
     "df0cf1db48b815d1": "Tu madre, padre o tutor dio su aprobación. Ya puedes crear tu cuenta.",
-    "43f870c1b952fe9d": "Se registró una decisión para esta solicitud. No se puede crear una cuenta en este dispositivo."
+    "43f870c1b952fe9d": "Se registró una decisión para esta solicitud. No se puede crear una cuenta en este dispositivo.",
+    "1b69de14b6c12434": "El acceso al micrófono está desactivado, por eso no puedo escucharte. Puedes permitirlo en Ajustes.",
+    "10c05fd6d7c01e2f": "Se está usando el micrófono de unos auriculares, y el micrófono del propio teléfono escucha mejor la guitarra · desconecta los auriculares o apaga el Bluetooth.",
+    "0b99ac31928993f0": "Parece que no llega sonido al micrófono: asegúrate de que nada lo tape · si quieres, detén la práctica y revisa la configuración.",
+    "ba27a9f03ac7166f": "El sonido es tan fuerte que se distorsiona: aleja un poco el teléfono de la guitarra · o toca un poco más suave.",
+    "206775105769c98d": "El sonido de la propia app llega al micrófono: baja el volumen de la app · o usa audífonos.",
+    "fd7a82c4f3cd2fe7": "El ambiente es algo ruidoso para mí: ve a un lugar más tranquilo o reduce el ruido de fondo · si quieres, detén la práctica y revisa la configuración.",
+    "943733e99b563d9c": "Me cuesta distinguir las notas rápidas o muy juntas: tócalas una por una y con claridad · o baja el tempo si quieres.",
+    "bab286bf69cdff21": "Me cuesta oír cuándo empiezan las notas: acerca el teléfono a la guitarra · apunta su micrófono hacia la guitarra.",
+    "2124cbbb84bd4ddf": "No te escucho con claridad: acerca un poco más el teléfono · baja el volumen de la app o usa audífonos.",
+    "87ab2253fd1c9ead": "Abrir Ajustes"
   }
 }

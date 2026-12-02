@@ -12067,6 +12067,16 @@
     "55bbed4c515fa63a": "Trop de demandes ont été envoyées aujourd'hui. Réessaie demain.",
     "8df76a80597f7226": "Nous n'avons pas pu confirmer l'état. Si tu as envoyé une demande, elle a peut-être été transmise. Vérifie de nouveau plus tard.",
     "df0cf1db48b815d1": "Ton parent ou ton responsable légal a donné son accord. Tu peux maintenant créer ton compte.",
-    "43f870c1b952fe9d": "Une décision a été enregistrée pour cette demande. Il n'est pas possible de créer un compte sur cet appareil."
+    "43f870c1b952fe9d": "Une décision a été enregistrée pour cette demande. Il n'est pas possible de créer un compte sur cet appareil.",
+    "1b69de14b6c12434": "L'accès au micro est désactivé, donc je ne t'entends pas. Tu peux l'autoriser dans les Réglages.",
+    "10c05fd6d7c01e2f": "Un micro de casque est utilisé, alors que le micro du téléphone entend mieux la guitare · débranche le casque ou désactive le Bluetooth.",
+    "0b99ac31928993f0": "Aucun son ne semble arriver au micro : vérifie que rien ne le couvre · si tu veux, arrête ici et vérifie la configuration.",
+    "ba27a9f03ac7166f": "Le son est assez fort pour saturer : éloigne un peu le téléphone de la guitare · ou joue un peu moins fort.",
+    "206775105769c98d": "Le son de l'appli elle-même arrive au micro : baisse le volume de l'appli · ou mets un casque.",
+    "fd7a82c4f3cd2fe7": "La pièce est un peu bruyante pour moi : va dans un endroit plus calme ou réduis le bruit de fond · si tu veux, arrête ici et vérifie la configuration.",
+    "943733e99b563d9c": "J'ai du mal à distinguer les notes rapides ou très rapprochées : joue-les une par une, bien nettement · ou ralentis le tempo si tu veux.",
+    "bab286bf69cdff21": "J'ai du mal à entendre le début des notes : rapproche le téléphone de la guitare · oriente son micro vers la guitare.",
+    "2124cbbb84bd4ddf": "Je ne t'entends pas bien : rapproche un peu le téléphone · baisse le volume de l'appli ou mets un casque.",
+    "87ab2253fd1c9ead": "Ouvrir les Réglages"
   }
 }

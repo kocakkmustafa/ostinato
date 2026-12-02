@@ -2,7 +2,12 @@
 // a positive and a negative example, the priorities are pinned, and the
 // shortness of a note is worked out by hand. No thresholds here are accuracy
 // claims; they are UX triggers (see hearing_hint.dart).
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/practice/loop/hearing_hint.dart';
 import 'package:ostinato/app/practice/loop/hearing_hint_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
@@ -412,6 +417,99 @@ void main() {
         for (final h in HearingHint.values) HearingHintCopy.forHint(h),
       };
       expect(texts, hasLength(HearingHint.values.length));
+    });
+  });
+
+  group('texts: 14 languages, no number, no verdict, no promise', () {
+    // Same words the result layer is scanned for (ux_05e), plus numbers and
+    // percent signs of every script: hint text never states a figure.
+    final promise = RegExp(
+      [
+        r'\b(yet|soon|coming|wrong)\b',
+        'henüz',
+        'yakında',
+        'yanlış',
+        'ainda',
+        'ancora',
+        'noch',
+        'aún',
+        'まだ',
+        '아직',
+        'jeszcze',
+        'belum',
+        'अभी',
+        '还没有',
+        'بعد',
+        "pour l'instant",
+      ].join('|'),
+      caseSensitive: false,
+    );
+    final figure = RegExp(r'\p{Nd}|%|٪|％', unicode: true);
+
+    Map<String, dynamic> catalog(String tag) =>
+        (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+                as Map<String, dynamic>)['messages']
+            as Map<String, dynamic>;
+
+    test('every pair has an id and a text in all 14 catalogs', () {
+      expect(supportedLanguageTags, hasLength(14));
+      for (final tag in supportedLanguageTags) {
+        final messages = catalog(tag);
+        for (final pair in HearingHintCopy.all) {
+          final id = appMessageIds[pair];
+          expect(id, isNotNull, reason: pair.$1);
+          expect(messages[id], isA<String>(), reason: '$tag ${pair.$1}');
+          expect((messages[id] as String).trim(), isNotEmpty, reason: tag);
+        }
+      }
+    });
+
+    test('other languages do not fall back to the English source', () {
+      for (final tag in supportedLanguageTags) {
+        if (tag == 'en' || tag == 'tr') continue;
+        final messages = catalog(tag);
+        for (final pair in HearingHintCopy.all) {
+          expect(messages[appMessageIds[pair]], isNot(pair.$1), reason: tag);
+        }
+      }
+    });
+
+    test('no number, percent, "wrong" or promise word in any language', () {
+      for (final tag in supportedLanguageTags) {
+        final messages = catalog(tag);
+        for (final pair in HearingHintCopy.all) {
+          final text = messages[appMessageIds[pair]] as String;
+          expect(figure.hasMatch(text), isFalse, reason: '$tag: $text');
+          expect(promise.hasMatch(text), isFalse, reason: '$tag: $text');
+        }
+      }
+    });
+
+    test('no source text names a distance or a figure either', () {
+      for (final (en, tr) in HearingHintCopy.all) {
+        expect(figure.hasMatch(en), isFalse, reason: en);
+        expect(figure.hasMatch(tr), isFalse, reason: tr);
+        expect(
+          RegExp(r'\bcm\b|\bmeters?\b', caseSensitive: false).hasMatch(en),
+          isFalse,
+          reason: en,
+        );
+      }
+    });
+
+    test('at most two suggestions per hint (one " · " separator at most '
+        'after the lead)', () {
+      for (final tag in supportedLanguageTags) {
+        final messages = catalog(tag);
+        for (final pair in HearingHintCopy.all) {
+          final text = messages[appMessageIds[pair]] as String;
+          expect(
+            ' · '.allMatches(text).length,
+            lessThanOrEqualTo(1),
+            reason: '$tag: $text',
+          );
+        }
+      }
     });
   });
 }

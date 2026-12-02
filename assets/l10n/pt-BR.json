@@ -12067,6 +12067,16 @@
     "55bbed4c515fa63a": "Muitas solicitações foram enviadas hoje. Tente novamente amanhã.",
     "8df76a80597f7226": "Não conseguimos confirmar o status agora. Se você enviou uma solicitação, ela pode ter chegado. Verifique novamente mais tarde.",
     "df0cf1db48b815d1": "Seu responsável aprovou. Você já pode criar sua conta.",
-    "43f870c1b952fe9d": "Uma decisão foi registrada para esta solicitação. Não é possível criar uma conta neste dispositivo."
+    "43f870c1b952fe9d": "Uma decisão foi registrada para esta solicitação. Não é possível criar uma conta neste dispositivo.",
+    "1b69de14b6c12434": "O acesso ao microfone está desativado, por isso não consigo ouvir você. Você pode permitir em Configurações.",
+    "10c05fd6d7c01e2f": "Um microfone de fone de ouvido está em uso, e o microfone do próprio celular ouve melhor o violão · desconecte o fone ou desligue o Bluetooth.",
+    "0b99ac31928993f0": "Parece que nenhum som chega ao microfone: confira se nada o está cobrindo · se quiser, pare aqui e verifique a configuração.",
+    "ba27a9f03ac7166f": "O som está alto a ponto de distorcer: afaste um pouco o celular do violão · ou toque um pouco mais suave.",
+    "206775105769c98d": "O som do próprio app está chegando ao microfone: abaixe o volume do app · ou use fones de ouvido.",
+    "fd7a82c4f3cd2fe7": "O ambiente está um pouco barulhento para mim: vá para um lugar mais silencioso ou reduza o ruído de fundo · se quiser, pare aqui e verifique a configuração.",
+    "943733e99b563d9c": "Tenho dificuldade em distinguir notas rápidas ou muito próximas: toque-as uma a uma, com clareza · ou diminua o tempo, se quiser.",
+    "bab286bf69cdff21": "Estou com dificuldade para ouvir o início das notas: aproxime o celular do violão · aponte o microfone dele para o violão.",
+    "2124cbbb84bd4ddf": "Não consigo ouvir você com clareza: aproxime um pouco mais o celular · abaixe o volume do app ou use fones de ouvido.",
+    "87ab2253fd1c9ead": "Abrir Configurações"
   }
 }
