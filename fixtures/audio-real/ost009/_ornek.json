@@ -1,0 +1,59 @@
+{
+  "schema": "ost009-manifest/1",
+  "_aciklama": "SAHTE değerli şema örneği. Ses dosyası yok; sha256 ve yol uydurmadır. Gerçek kayıtlar depo DIŞINDA durur (ventures/ostinato/data/first-party/ost-009/<YYYY-MM-DD>/). Kişi adı, konum ya da adres yazılmaz.",
+  "root": "/depo-disi/ornek-kok-dizin",
+  "recordings": [
+    {
+      "id": "OST009-C1-GTR-O1-T1-20990101",
+      "path": "OST009-C1-GTR-O1-T1-20990101.wav",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "source": {
+        "name": "birinci-taraf-kayit",
+        "license": "Yula Lab (depoya ses girmez)",
+        "url": "https://example.invalid/ornek",
+        "attribution": "örnek satır"
+      },
+      "cell": { "device": "C1", "instrument": "GTR", "environment": "O1" },
+      "player": "P1",
+      "silence": { "startMs": 0, "endMs": 5000 },
+      "onsetRegions": [[20000, 52000], [53000, 70000]],
+      "annotator": "bagimsiz-yontem + elle kontrol (örnek)",
+      "events": [
+        {
+          "id": "R1",
+          "type": "referans-ton",
+          "targetMidi": 45,
+          "refF0Hz": 110.0,
+          "refOnsetMs": 8000,
+          "ringMs": 3000,
+          "refMethod": "bilinen-frekans (deterministik ton)"
+        },
+        {
+          "id": "A1",
+          "type": "akort",
+          "targetMidi": 40,
+          "string": 0,
+          "refCents": 9.5,
+          "refOnsetMs": 14000,
+          "ringMs": 3000,
+          "refMethod": "harici-akort-cihazi (örnek)"
+        },
+        {
+          "id": "B1",
+          "type": "nota",
+          "targetMidi": 64,
+          "annotatedMidi": 64.02,
+          "refOnsetMs": 21000,
+          "durationMs": 1200,
+          "refMethod": "bagimsiz-onset-yontemi (örnek)"
+        },
+        {
+          "id": "C1",
+          "type": "ritim",
+          "refOnsetMs": 54000,
+          "refMethod": "bagimsiz-onset-yontemi (örnek)"
+        }
+      ]
+    }
+  ]
+}
