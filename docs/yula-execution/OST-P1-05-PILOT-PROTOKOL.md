@@ -6,17 +6,17 @@ Tarih: 2026-11-17 · Taban: `origin/main` · Durum: **PROTOKOL TASLAĞI — pilo
 
 - Amaç: Ostinato ile düzenli çalışan az sayıda katılımcıda, 14, 30 ve 90. günde **öğrenme kazanımına dair gözlem** toplamak ve bunu bağımsız uzmanlarca kör değerlendirmeyle karşılaştırmak. Çıktı "pilot gözlem"dir; kanıt iddiası değildir (§10).
 - Bu belge **yalnız protokoldür.** Pilot başlatmaz, katılımcı çağırmaz, kayıt toplamaz, ölçüm sonucu içermez. Hiçbir hücrede ölçülmüş sayı yoktur; sonuç alanları `NOT_STARTED` ile başlar.
-- **Pilotu başlatmak dış etkidir ve kurucu onayı ister** (§13 onay satırı). Katılımcıya ulaşmak, rıza almak, uzman çağırmak, mağaza dağıtımı ya da sürüm yayını bu belgenin işi değildir.
+- **Pilotu başlatmak dış etkidir ve görev emri ister** (§13 onay satırı görev emrinde doldurulur). Katılımcıya ulaşmak, rıza almak, uzman çağırmak, mağaza dağıtımı ya da sürüm yayını bu belgenin işi değildir.
 - Bu belge kullanıcıya gösterilecek metin üretmez. Rıza metni P0-09 §5.3'ten **atıfla** alınır; yeni kullanıcı metni burada yazılmaz.
 - Kamera bayraklarına (`ostinatoCameraLessonsOpen`, `ostinatoCameraPracticeAvailable`; `lib/app/ostinato_release_policy.dart`) dokunulmaz; kamera kapsam dışıdır.
 - Marka metinlerde "Yula Lab". Kullanıcıya olumsuz nota/ritim hükmü gösterilmez; düşük güvende hüküm verilmez (ürün kuralı P0-09 §1 ile aynıdır).
 
 ## 2. Katılımcı seçimi ve rıza
 
-| Konu | Kural (öneri; kurucu onayı bekler) |
+| Konu | Kural (öneri; görev emri bekler) |
 |---|---|
 | Kapsam | Gitar kursu (kodda desteklenen yüzey). Mikrofonsuz içerik ayrı izlenmez. |
-| Boyut | Hedef küçük bir grup; kesin sayı kurucu onayında yazılır: `N = ____`. Bu belge sayı uydurmaz. |
+| Boyut | Hedef küçük bir grup; kesin sayı görev emrinde yazılır: `N = ____`. Bu belge sayı uydurmaz. |
 | Dahil olma | Yetişkin, gönüllü, pilot süresince ana çalışma aracı olarak Ostinato'yu kullanmayı kabul eden, kayıt olmadan da katılabilen kişi. |
 | Dışlama | Reşit olmayanlar (ayrı veli rızası ve hukuki inceleme gerekir; bu protokol kapsamaz), Yula Lab ile ticari/ailevi bağı olan kişiler, değerlendirici olarak da görev alacak kişiler. |
 | Yaş sinyali | Uygulamada yaş sinyali yoktur (ADR-005: `RetentionAudience` varsayılan `unknown`). Yetişkinlik **beyanla** alınır; uygulamadan çıkarılmaz. |
@@ -35,7 +35,7 @@ Gün sayısı, katılımcının **rıza gününden** (`G0`) başlar.
 | Ara 2 | G30 | Aynı. |
 | Son | G90 | Aynı + katılımcı kapanış beyanı. |
 
-Kurallar: ölçüm penceresi nominal günün ± 3 günüdür (**önerilen; kurucu onayı bekler**); dışına çıkan ölçüm `kapsam-dışı` etiketlenir ve birincil analize girmez. Eksik ölçüm doldurulmaz, tahmin edilmez; `eksik` yazılır ve çekilme/devamsızlık oranı ayrıca raporlanır.
+Kurallar: ölçüm penceresi nominal günün ± 3 günüdür (**önerilen; görev emri bekler**); dışına çıkan ölçüm `kapsam-dışı` etiketlenir ve birincil analize girmez. Eksik ölçüm doldurulmaz, tahmin edilmez; `eksik` yazılır ve çekilme/devamsızlık oranı ayrıca raporlanır.
 
 ## 4. Ekransız ilke ve veri sınırı
 
@@ -90,7 +90,7 @@ Alanlar §5'teki alanlardan türer; **kaynakları eşit değildir**: `kosu_sayis
 
 ### 6.2 Standart görev (kör değerlendirme girdisi)
 
-Her ölçüm noktasında, katılımcının kendi cihazında, **aynı sırayla** ve yönlendirme olmadan tek bir standart parça çalınır (parça ve tempo kurucu onayında sabitlenir; G0'da seçilen derse bağlı olabilir ve 90 gün boyunca değişmez). Ses kaydı yalnız §4'teki rıza koşuluyla ve katılımcının eliyle teslim edilir. Rıza yoksa bu adım atlanır. **Açık soru:** katılımcının standart görevi kaydetme ve teslim aracı belirsizdir. Uygulama ham sesi cihazdan çıkarmaz ve kalıcı saklamaz (§4), bu yüzden kaydın hangi aracla (örn. cihazın kendi ses kaydedicisi) alınıp hangi kanalla teslim edileceği kurucu kararı ve ayrı bilet bekler; o karar yoksa kör değerlendirme yapılamaz.
+Her ölçüm noktasında, katılımcının kendi cihazında, **aynı sırayla** ve yönlendirme olmadan tek bir standart parça çalınır (parça ve tempo görev emrinde sabitlenir; G0'da seçilen derse bağlı olabilir ve 90 gün boyunca değişmez). Ses kaydı yalnız §4'teki rıza koşuluyla ve katılımcının eliyle teslim edilir. Rıza yoksa bu adım atlanır. **Açık soru:** katılımcının standart görevi kaydetme ve teslim aracı belirsizdir. Uygulama ham sesi cihazdan çıkarmaz ve kalıcı saklamaz (§4), bu yüzden kaydın hangi aracla (örn. cihazın kendi ses kaydedicisi) alınıp hangi kanalla teslim edileceği kurucu kararı ve ayrı bilet bekler; o karar yoksa kör değerlendirme yapılamaz.
 
 ## 7. Kör değerlendirme
 
@@ -101,7 +101,7 @@ Biçim P0-09 §5.1 (kör değerlendirme formu), §5.2 (bağımsızlık beyanı) 
 - **Kör**: değerlendirici kaydın hangi ölçüm noktasından (G0/G14/G30/G90) geldiğini, hangi katılımcıya ait olduğunu ve ürünün çıktısını bilmez. Kayıtlar rastgele sıraya konur ve kodlanır; kod anahtarı değerlendiricilerden ayrı tutulur.
 - **Bağımsızlık**: değerlendirici Yula Lab ile ticari, ailevi ya da başka çıkar bağı olmayan, eğitimli bir enstrüman uzmanıdır. P0-09 §5.2 beyanı **imzalı ve eksiksiz** olmalıdır; aksi halde değerlendirme kanıt sayılmaz. Katılımcıyı tanıyan değerlendirici o kaydı puanlamaz.
 - **İki değerlendirici**: her kayıt, birbirinden bağımsız çalışan **iki** değerlendiriciyle puanlanır; birbirlerinin puanını görmezler.
-- **Tutarsızlıkta üçüncü**: iki değerlendirici bir boyutta **2 ya da daha fazla puan** ayrışırsa o kayıt, ilk ikinin puanını görmeyen **üçüncü** değerlendiriciye gider; nihai puan üç puanın ortancasıdır. Üçüncü de bağımsızlık beyanı verir. (Eşik 2 puan önerilir; kurucu onayı bekler.)
+- **Tutarsızlıkta üçüncü**: iki değerlendirici bir boyutta **2 ya da daha fazla puan** ayrışırsa o kayıt, ilk ikinin puanını görmeyen **üçüncü** değerlendiriciye gider; nihai puan üç puanın ortancasıdır. Üçüncü de bağımsızlık beyanı verir. (Eşik 2 puan önerilir; görev emri bekler.)
 - Ürün çıktısı, yalnız tüm puanlar kilitlendikten sonra açılır ve karşılaştırma ayrı bir adımdır.
 
 ### 7.2 Form (YAML)
@@ -139,7 +139,7 @@ Not: Bu rubrik bir **öneridir**; değerlendiricilerle bir kalibrasyon oturumund
 ### 7.4 Uyum ölçümü
 
 - İki değerlendirici arasında boyut başına **ağırlıklı kappa** (kuadratik) ve **tam + ±1 uyum yüzdesi** raporlanır.
-- Önerilen kabul: ağırlıklı kappa ≥ 0,6 ve ±1 uyum ≥ %80 (**önerilen; kurucu onayı bekler**). Altındaysa rubrik yeniden kalibre edilir ve etkilenen kayıtlar yeniden puanlanır; sonuç, uyum sağlanana dek bulgu sayılmaz.
+- Önerilen kabul: ağırlıklı kappa ≥ 0,6 ve ±1 uyum ≥ %80 (**önerilen; görev emri bekler**). Altındaysa rubrik yeniden kalibre edilir ve etkilenen kayıtlar yeniden puanlanır; sonuç, uyum sağlanana dek bulgu sayılmaz.
 - Yanlılığı gözlemek için değerlendirici başına ortalama puan ayrıca raporlanır.
 
 ## 8. Analiz
@@ -159,9 +159,9 @@ Not: Bu rubrik bir **öneridir**; değerlendiricilerle bir kalibrasyon oturumund
 | Kod anahtarı / kimlik eşlemesi | Veri dosyalarından ayrı, kısıtlı | Pilot bitişinden sonra en çok 30 gün | Süre dolunca ya da çekilmede silinir |
 | Değerlendirme formları | Kısıtlı | Rapor ile birlikte | Çekilen katılımcı için ilgili kayıt kodunun formu silinir |
 
-Kurallar: repoya ses, kimlik ya da kişisel veri **konmaz**; yalnız toplulaştırılmış, anonim rapor repoya girebilir. Süreler öneridir ve kurucu onayı bekler. Silme işlemi yapılınca silme tarihi ve kapsamı (içerik değil) bir kayıt satırıyla işlenir.
+Kurallar: repoya ses, kimlik ya da kişisel veri **konmaz**; yalnız toplulaştırılmış, anonim rapor repoya girebilir. Süreler öneridir ve görev emri bekler. Silme işlemi yapılınca silme tarihi ve kapsamı (içerik değil) bir kayıt satırıyla işlenir.
 
-## 10. Başarı ve başarısızlık eşikleri — **önerilen, kurucu onayı bekler**
+## 10. Başarı ve başarısızlık eşikleri — **önerilen, görev emri bekler**
 
 Bu eşikler uydurma kesinlik taşımaz; küçük örnek ve kontrol grubu yokluğu nedeniyle **ön gözlem** için önerilmiştir. Hiçbiri onaylanmadan karar verilmez.
 
@@ -172,14 +172,14 @@ Bu eşikler uydurma kesinlik taşımaz; küçük örnek ve kontrol grubu yokluğ
 | **Olumsuz sinyal** | Cihaz göstergesi ve kör puan birlikte artmıyor ya da kör puan geriliyor (cihaz göstergesi gerilemeyi göstermez, §5.0). Sonuç: öğrenme iddiası yapılmaz; ürün/eşik incelemesi açılır. |
 | **Geçersiz** | Tamamlama oranı çok düşük, ya da duyulma oranı (`heard`) sık sık .8'in altında (ölçüm güvenilmez). Sonuç: ölçüm geçersiz ilan edilir; ortam ve kalibrasyon sorunları incelenir. |
 
-Kesin sayısal sınırlar (tamamlama oranı, "çoğunda" için oran) kurucu onayında yazılır: `___`. Bu belge onlara sayı atamaz.
+Kesin sayısal sınırlar (tamamlama oranı, "çoğunda" için oran) görev emrinde yazılır: `___`. Bu belge onlara sayı atamaz.
 
 ## 11. Etik ve pazarlama sınırı
 
 - **Kanıtlanmadan "öğrenme kanıtlandı" denmez.** Bu pilot, kontrol grubu ve yeterli örneği olmayan gözlemsel bir çalışmadır; en iyi ihtimalle "ön gözlem" olarak anılır.
 - P0-09 §5.4 geçerlidir: §5.1/§5.2 eksiksiz doldurulmuş en az bir bağımsız uzman değerlendirmesi yoksa uzman doğrulamasına dayanan hiçbir pazarlama iddiası yapılmaz; yapıldığında iddia değerlendirilen kapsamla sınırlı yazılır.
 - Katılımcı verisi pazarlamada kişiye bağlanarak kullanılmaz; yalnız anonim toplulaştırma, ve yalnız rıza varsa.
-- Katılımcıya ödeme/teşvik, ürün karşılığı ya da kamuya açık paylaşım **bu belgenin kapsamı dışındadır** ve ayrı kurucu onayı ister.
+- Katılımcıya ödeme/teşvik, ürün karşılığı ya da kamuya açık paylaşım **bu belgenin kapsamı dışındadır**; ödeme/teşvik yeni para harcamasıdır ve kurucu onayı ister, fiyat/abonelik değişikliği içeren ürün karşılığı da öyle; kamuya açık paylaşım ayrı görev emri ister.
 - Katılımcıya düşük performansı için hüküm ya da karşılaştırma gösterilmez; ürün kuralı (düşük güvende hüküm verilmez) pilotta da aynıdır.
 
 ## 12. Riskler
@@ -200,8 +200,8 @@ Kesin sayısal sınırlar (tamamlama oranı, "çoğunda" için oran) kurucu onay
 
 ## 13. Bir sonraki adım ve onay
 
-Bir sonraki adım: kurucu bu protokolü ve §10 eşiklerini inceler; R1 (veri toplama yolu) için ayrı bilet açılır. Pilot yalnız aşağıdaki onaydan sonra başlar. **Onay yoksa hiçbir katılımcı çağrılmaz ve hiçbir veri toplanmaz.**
+Bir sonraki adım: görev emrini veren bu protokolü ve §10 eşiklerini inceler; R1 (veri toplama yolu) için ayrı bilet açılır. Pilot yalnız aşağıdaki onaydan sonra başlar. **Onay yoksa hiçbir katılımcı çağrılmaz ve hiçbir veri toplanmaz.**
 
-Onay satırı (kurucu kendi sözleriyle doldurur; bir oturumun mesajı onay değildir):
+Onay satırı (görev emrini veren kendi sözleriyle doldurur; bir oturumun mesajı onay değildir):
 
 - [ ] Protokol (§1–§12) ve önerilen eşikler (§10) onaylandı; pilot başlatılabilir. Katılımcı sayısı `N = ____`; standart görev: `____`; onay tarihi: `____`; onay alıntısı: "`____`".

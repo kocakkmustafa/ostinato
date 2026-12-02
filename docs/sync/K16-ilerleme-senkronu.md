@@ -4,7 +4,7 @@ Tarih: 2026-11-01 · Dal: `feat/progress-sync` · Durum: **tasarım; sunucu tara
 
 Kurucu kararı (1 Kas): senkron v1'de olacak; uygulama yerel-önce kalır, senkron
 üstüne eklenir; tasarım ve uygulama PR'ı ayrı; Supabase şema değişikliği ve
-canlı deploy kurucu onayı bekler.
+canlı deploy görev emri bekler.
 
 ## 0. Bugünkü durum (okunan kaynak)
 
@@ -136,7 +136,7 @@ Dosya: [`supabase/proposals/K16_ostinato_lesson_progress.sql`](../../supabase/pr
   - `ProgressSyncEngine` — yerel eylem uygulama, kirli küme, tek senkron turu.
   - `ostinatoProgressSyncAvailable = false` (`ostinato_release_policy.dart`);
     hiçbir yere bağlı değil, uygulama davranışı değişmedi.
-- Sonraki uygulama PR'ı (kurucu onayından sonra): senkron durumu hesap
+- Sonraki uygulama PR'ı (görev emrinden sonra): senkron durumu hesap
   dizininde yan dosyada (`progress_sync.v1.json`: `replicaId`, kayıtlar, kirli
   küme, imleç); `record()` aynı kuyrukta (`AccountDataOperations`) yan dosyayı
   da günceller; birleşmiş toplamlar v1 dosyasına yazılır. Gerçek adaptör
