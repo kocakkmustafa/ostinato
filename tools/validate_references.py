@@ -66,18 +66,20 @@ RUNTIME_REFS = {
         "blockedBy": "Eski duruş Kurulum Kontrolü ses yakalamaz; setup.roomFloorDb "
                      "üreticisi bu rotaya bağlanmadı. Ayrı gitar nota gözlemi kendi "
                      "RAM tabanını kullanır ve eski setup atfını beslemez.",
-        "excludedProducerPaths": [
-            "lib/app/audio/guitar_note_observation_controller.dart",
-            "lib/app/practice/loop/practice_session_controller.dart",
-            "lib/app/practice/loop/practice_judge.dart",
-            "lib/app/tuner/tuner_analysis.dart",
-            "lib/app/tuner/tuner_controller.dart",
-        ],
-        "separateProducerReason": "Target-free guitar observation has no legacy setup/ruleset input. "
-                                  "hearing/tuner floor → GuitarNoteVerifier/PreciseTuner; "
-                                  "AudioConfidenceGate'e bağlı değil (Ses kolu, 2026-12-02).",
         # Kabukta bu desen GÖRÜNÜRSE üretici doğmuş demektir → kayıt bayat.
-        "producerPattern": r"roomFloorDb",
+        # OST-143 (2026-12-02): desen OKUMA ile YAZMAYI ayırır; "roomFloorDb" geçen her yeri
+        # üretici saymaz (eski desen Ses'in `hearing`/tuner OKUYAN kodunu üretici sayıyordu ve
+        # yol muafiyet listesiyle susturuluyordu; liste kalktı). Üretici = `setup` alıcısına
+        # YAZAN ya da `setup.roomFloorDb` anahtarını dolduran kod: `setup….roomFloorDb = x`,
+        # `setup…['roomFloorDb'] = x`, `'setup.roomFloorDb': x`, `Setup…(…roomFloorDb: x)`.
+        # `hearing.roomFloorDb = …`, `roomFloorDb: x` (başka sınıfa bağ), `x ?? roomFloorDb`,
+        # `get floorDb => roomFloorDb` ÜRETİCİ DEĞİLDİR (`tools/test_validate_references_scope.py`).
+        "producerPattern": (
+            r"\bsetup\w*\s*\.\s*roomFloorDb\s*=(?!=)"
+            r"|\bsetup\w*\s*\[\s*['\"]roomFloorDb['\"]\s*\]\s*=(?!=)"
+            r"|['\"]setup\.roomFloorDb['\"]\s*:"
+            r"|\bSetup\w*\s*\([^)]*\broomFloorDb\s*:"
+        ),
         "consumer": "packages/ostinato_audio/lib/src/gate/audio_confidence_gate.dart",
     },
     "exercise.expectedNoteHz": {
@@ -321,11 +323,8 @@ def sweep():
     shell = strip_dart_comments("\n".join(
         p.read_text(encoding="utf-8") for p in Path("lib").rglob("*.dart")))
     for ref, spec in RUNTIME_REFS.items():
-        excluded = set(spec.get("excludedProducerPaths", []))
-        scoped_shell = strip_dart_comments("\n".join(
-            p.read_text(encoding="utf-8") for p in Path("lib").rglob("*.dart")
-            if p.as_posix() not in excluded)) if excluded else shell
-        produced = bool(re.search(spec["producerPattern"], scoped_shell))
+        # OST-143: yol muafiyeti YOK — hassasiyet desendedir (okuma/yazma ayrımı).
+        produced = bool(re.search(spec["producerPattern"], shell))
         if spec["status"] == "live":
             check(problems, produced,
                   f"muafiyet {ref!r} 'live' diyor ama kabukta ÜRETİCİSİ YOK "
