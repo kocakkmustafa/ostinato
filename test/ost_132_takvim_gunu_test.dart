@@ -139,6 +139,18 @@ void main() {
       expect(status.goal, 5);
     });
 
+    test('evaluate without a day reads the clock once for it', () async {
+      final log = <DateTime>[];
+      final store = ticking(
+        DateTime.utc(2026, 11, 8, 20, 59, 59),
+        const Duration(seconds: 2),
+        log,
+      );
+      final status = store.evaluate(const WeeklyGoalData());
+      expect(log, hasLength(1));
+      expect(status.today, LocalDay(2026, 11, 8));
+    });
+
     test('load reads the clock once', () async {
       final log = <DateTime>[];
       final store = ticking(

@@ -82,9 +82,6 @@ final class SessionSummary {
   }
 }
 
-/// D14 (2026-08-16, O-153): "basit geçmiş listesi yeter" — tek satır,
-/// tek kayıt. Hangi DERS olduğunu adlandırmaz (ContentRepository lookup
-/// gerektirirdi, bu ekran onu almıyor); yalnız NE ZAMAN + NE OLDUĞU.
 /// OST-132: how long ago a session was, in the learner's CALENDAR days (the
 /// date on the phone), not 24-hour spans: a session at 23:50 is "yesterday" at
 /// 00:10, and 47 hours can be two days. `hours` is the elapsed hours (used
@@ -103,6 +100,9 @@ final class SessionSummary {
   return (days: days < 0 ? 0 : days, hours: hours < 0 ? 0 : hours);
 }
 
+/// D14 (2026-08-16, O-153): "basit geçmiş listesi yeter" — tek satır,
+/// tek kayıt. Hangi DERS olduğunu adlandırmaz (ContentRepository lookup
+/// gerektirirdi, bu ekran onu almıyor); yalnız NE ZAMAN + NE OLDUĞU.
 String _lastSessionLine(BuildContext context, PersistedSession s) {
   final age = reviewAge(s.completedAt, DateTime.now());
   final String when = age.days >= 2
