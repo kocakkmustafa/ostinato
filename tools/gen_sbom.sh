@@ -9,7 +9,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-ver="$(sed -n 's#.*gradle-\([0-9][0-9.]*\)-\(all\|bin\)\.zip.*#\1#p' android/gradle/wrapper/gradle-wrapper.properties | head -1)"
+ver="$(grep -Eo 'gradle-[0-9][0-9.]*-(all|bin)\.zip' android/gradle/wrapper/gradle-wrapper.properties | head -1 | sed -E 's/^gradle-//; s/-(all|bin)\.zip$//')"
+if [ -z "$ver" ]; then
+  echo "⛔ gradle-wrapper.properties içinde Gradle sürümü okunamadı." >&2
+  exit 2
+fi
 gradle_bin="$(ls -d "$HOME"/.gradle/wrapper/dists/gradle-"$ver"-*/*/gradle-"$ver"/bin/gradle 2>/dev/null | head -1 || true)"
 if [ -z "$gradle_bin" ]; then
   gradle_bin="$(command -v gradle || true)"
