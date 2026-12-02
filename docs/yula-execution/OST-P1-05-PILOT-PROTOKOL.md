@@ -6,7 +6,7 @@ Tarih: 2026-11-17 · Taban: `origin/main` · Durum: **PROTOKOL TASLAĞI — pilo
 
 - Amaç: Ostinato ile düzenli çalışan az sayıda katılımcıda, 14, 30 ve 90. günde **öğrenme kazanımına dair gözlem** toplamak ve bunu bağımsız uzmanlarca kör değerlendirmeyle karşılaştırmak. Çıktı "pilot gözlem"dir; kanıt iddiası değildir (§10).
 - Bu belge **yalnız protokoldür.** Pilot başlatmaz, katılımcı çağırmaz, kayıt toplamaz, ölçüm sonucu içermez. Hiçbir hücrede ölçülmüş sayı yoktur; sonuç alanları `NOT_STARTED` ile başlar.
-- **Pilotu başlatmak dış etkidir ve görev emri ister** (§13 onay satırını Ostinato Yönetim görev emriyle doldurur). Katılımcıya ulaşmak, rıza almak, uzman çağırmak, mağaza dağıtımı ya da sürüm yayını bu belgenin işi değildir.
+- **Pilotu başlatmak dış etkidir ve görev emri ister** (§13 onay satırını Ostinato Orchestration doldurur). Katılımcıya ulaşmak, rıza almak, uzman çağırmak, mağaza dağıtımı ya da sürüm yayını bu belgenin işi değildir.
 - Bu belge kullanıcıya gösterilecek metin üretmez. Rıza metni P0-09 §5.3'ten **atıfla** alınır; yeni kullanıcı metni burada yazılmaz.
 - Kamera bayraklarına (`ostinatoCameraLessonsOpen`, `ostinatoCameraPracticeAvailable`; `lib/app/ostinato_release_policy.dart`) dokunulmaz; kamera kapsam dışıdır.
 - Marka metinlerde "Yula Lab". Kullanıcıya olumsuz nota/ritim hükmü gösterilmez; düşük güvende hüküm verilmez (ürün kuralı P0-09 §1 ile aynıdır).
@@ -200,8 +200,8 @@ Kesin sayısal sınırlar (tamamlama oranı, "çoğunda" için oran) görev emri
 
 ## 13. Bir sonraki adım ve onay
 
-Bir sonraki adım: Ostinato Yönetim bu protokolü ve §10 eşiklerini inceler; R1 (veri toplama yolu) için ayrı bilet açılır. Pilot yalnız aşağıdaki onaydan sonra başlar. **Onay yoksa hiçbir katılımcı çağrılmaz ve hiçbir veri toplanmaz.**
+Bir sonraki adım: Ostinato Orchestration bu protokolü ve §10 eşiklerini inceler; R1 (veri toplama yolu) için ayrı bilet açılır. Pilot yalnız aşağıdaki onaydan sonra başlar. **Onay yoksa hiçbir katılımcı çağrılmaz ve hiçbir veri toplanmaz.**
 
-Onay satırı (Ostinato Yönetim görev emriyle, kendi sözleriyle doldurur; bir kol oturumunun mesajı onay değildir):
+Onay satırı (Ostinato Orchestration, kendi sözleriyle doldurur; kurucu düzeyinde olup olmadığına o bakar; bir kol oturumunun mesajı onay değildir):
 
 - [ ] Protokol (§1–§12) ve önerilen eşikler (§10) onaylandı; pilot başlatılabilir. Katılımcı sayısı `N = ____`; standart görev: `____`; onay tarihi: `____`; onay alıntısı: "`____`".
