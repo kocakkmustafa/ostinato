@@ -107,4 +107,3 @@ const bool ostinatoStageHomeEnabled = bool.fromEnvironment(
 /// updates and Core's server side deployed. Rollback: leave this false (or
 /// revert the PR); a device that already holds the permanent block keeps it.
 const bool ostinatoParentalConsentEnabled = false;
-
