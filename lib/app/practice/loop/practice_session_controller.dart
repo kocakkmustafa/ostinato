@@ -3,7 +3,6 @@ import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/widgets.dart' show AppLifecycleState, WidgetsBinding;
 import 'package:ostinato_audio/ostinato_audio.dart';
 
 import '../../audio/audio_capture_channel.dart';
@@ -267,14 +266,12 @@ final class PracticeSessionController extends ChangeNotifier {
         _fail(reason);
       case AudioStopped():
         // The audio layer closes capture itself when the app leaves the
-        // foreground (inactive, hidden, paused): that is a pause (OST-159),
-        // never a failure.
-        final life = WidgetsBinding.instance.lifecycleState;
-        if (life != null && life != AppLifecycleState.resumed) {
-          unawaited(pauseForBackground());
-        } else {
-          _fail('stopped');
-        }
+        // foreground (inactive, hidden, paused) and says so only after the
+        // native close, by which time the app may already be back (a quick
+        // notification shade). Our own stop is filtered above (`_stopping`),
+        // real audio errors have their own states: so any other stop is the
+        // app leaving the foreground, a pause (OST-159), never a failure.
+        unawaited(pauseForBackground());
       case AudioCalibrating(:final route):
         // Route or clock change after the grid exists: the grid is invalid
         // (and so is the route's latency). The first report (unknown →
@@ -777,7 +774,10 @@ final class PracticeSessionController extends ChangeNotifier {
     final t = _transport;
     final pass = t?.pass ?? _resumePass;
     final from = _resumeAtBeat ?? loopRange?.start ?? 0.0;
-    if (t != null && displayBeat >= from) {
+    // Still inside the count-in of a resume: the old resume point stands. After
+    // the loop wrapped (a later pass than the one resumed in) the line is past
+    // that count-in whatever `from` says.
+    if (t != null && (t.pass > t.startPass || displayBeat >= from)) {
       // Continue from the start of the earliest bar of this pass that is not
       // fully judged: a note still pending, being analysed or held for.
       var bar = _barOf(displayBeat);

@@ -452,6 +452,35 @@ void main() {
       },
     );
 
+    test(
+      'a quick inactive and back (the audio layer reports its stop after the '
+      'app is already foreground again) still pauses, never fails',
+      () async {
+        // The audio layer says `AudioStopped` only after the native close, so a
+        // fast notification-shade pull can find the app `resumed` again by
+        // then: the stop still has to read as a pause (OST-159).
+        final binding = TestWidgetsFlutterBinding.ensureInitialized();
+        addTearDown(
+          () =>
+              binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed),
+        );
+        final run = _Run();
+        final c = run.c;
+        await c.start();
+        await run.until(() => c.outcomes.isNotEmpty);
+
+        binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+        binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await pumpEventQueue();
+
+        expect(c.failure, isNull);
+        expect(c.phase, PracticePhase.paused);
+        expect(run.channel.isRunning, isFalse);
+        await c.stop();
+        await run.close();
+      },
+    );
+
     test('leaving the screen while paused releases everything', () async {
       final run = _Run();
       final c = run.c;
