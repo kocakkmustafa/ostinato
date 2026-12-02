@@ -6,6 +6,7 @@ import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/device_accuracy_copy.dart';
 import 'package:ostinato/app/drill/drill_copy.dart';
+import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
 import 'package:ostinato/app/test_flow/test_flow_copy.dart';
 import 'package:ostinato/app/membership_copy.dart';
 import 'package:ostinato/app/parental_consent/parental_consent_copy.dart';
@@ -49,6 +50,7 @@ void main() {
     'content/ui/parental-consent.json': ParentalConsentCopy.all,
     'content/ui/hearing-hints.json': HearingHintCopy.all,
     'content/ui/practice-pause.json': PracticePauseCopy.all,
+    'content/ui/stage-intro.json': StageIntroCopy.all,
   };
 
   for (final entry in catalogs.entries) {
@@ -106,6 +108,7 @@ void main() {
         ...CameraLessonCopy.all,
         ...ParentalConsentCopy.all,
         ...PracticePauseCopy.all,
+        ...StageIntroCopy.all,
       ]) {
         final id = appMessageIds[pair];
         expect(id, isNotNull, reason: pair.$1);
