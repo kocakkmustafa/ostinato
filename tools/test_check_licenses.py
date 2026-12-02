@@ -66,6 +66,16 @@ class ClassifyTest(unittest.TestCase):
     def test_unknown_text_is_empty(self):
         self.assertEqual(cl.classify(MYSTERY), set())
 
+    def test_mpl_secondary_license_definition_is_not_a_gpl_family_hit(self):
+        # MPL-2.0 metni "Secondary License" tanımında GPL/LGPL/AGPL'yi ANAR; bu bir lisans DEĞİL, atıftır.
+        text = (MPL2 + '1.12. "Secondary License" means either the GNU General Public License, '
+                'Version 2.0, the GNU Lesser General Public License, Version 2.1, the GNU Affero '
+                'General Public License, Version 3.0, or any later versions of those licenses.\n')
+        self.assertEqual(cl.classify(text), {"MPL-2.0"})
+
+    def test_real_gpl_text_next_to_mpl_is_still_caught(self):
+        self.assertIn("GPL-3.0", cl.classify(MPL2 + GPL3))
+
 
 class PolicyTest(unittest.TestCase):
     def v(self, comps, policy=POLICY):
@@ -93,6 +103,14 @@ class PolicyTest(unittest.TestCase):
         self.assertTrue(self.v([c]))
         ok = {"name": "y", "version": "1", "licenses": [{"license": {"id": "MIT"}}]}
         self.assertEqual(self.v([ok]), [])
+
+    def test_first_party_packages_carry_the_policy_licenseref(self):
+        pol = dict(POLICY, first_party={"packages": ["motion_core"],
+                                        "spdx": "LicenseRef-YulaLab-AllRightsReserved"})
+        self.assertEqual(self.v([{"name": "motion_core", "version": "0.13.0"}], pol), [])
+        self.assertTrue(self.v([{"name": "baska_paket", "version": "1"}], pol))  # birinci taraf değil: bilinmiyor
+        self.assertEqual(cl.component_ids({"name": "motion_core", "version": "0.13.0"}, pol),
+                         {"LicenseRef-YulaLab-AllRightsReserved"})
 
     def test_exception_is_per_package_and_version_with_reason(self):
         pol = dict(POLICY, exceptions=[{"package": "gtk", "version": "1.0.0",
