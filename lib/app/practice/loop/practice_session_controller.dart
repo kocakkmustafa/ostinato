@@ -28,7 +28,7 @@ typedef NoteAnalyzer = Future<NoteJudgement> Function(NoteJudgeRequest);
 Future<NoteJudgement> analyzeOffMain(NoteJudgeRequest r) =>
     Isolate.run(() => judgeNote(r));
 
-enum PracticePhase { idle, starting, running, finished, failed }
+enum PracticePhase { idle, starting, running, paused, finished, failed }
 
 /// F2.2–F2.4 wiring: play+record capture, click stream, timeline, transport,
 /// judge. The logic lives in the pure files; this class only schedules.
@@ -722,6 +722,12 @@ final class PracticeSessionController extends ChangeNotifier {
     hearing.dismissSetupCard(_clock.nowUs(_localUs()) ?? 0);
     _notify();
   }
+
+  // OST-159 KIRMIZI İSKELET: imzalar var, davranış YOK (testler davranışla
+  // kırılır, derleme hatasıyla değil). Uygulama sonraki commit'te.
+  Future<void> pauseForBackground() async {}
+  Future<void> resumeAfterBackground() async {}
+  Future<void> restartAfterBackground() async {}
 
   /// User stop. A loop run ("practice") ends with its summary; a stopped
   /// single run is kept as a summary too but never counts for the gate.

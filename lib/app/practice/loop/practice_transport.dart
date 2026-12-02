@@ -13,6 +13,8 @@ final class PracticeTransport {
     required this.countInBeats,
     this.loop,
     this.waitMode = false,
+    this.resumeAtBeat,
+    this.startPass = 0,
   }) {
     final l = loop;
     if (l != null &&
@@ -29,6 +31,15 @@ final class PracticeTransport {
 
   /// "Wait for me": the line stops at each note until it is heard (or skipped).
   final bool waitMode;
+
+  /// OST-159: lesson beat at which the first pass starts after the count-in
+  /// (the start of the bar a paused run continues from); null = the loop start
+  /// or beat 0. A loop wrap still returns to the loop start.
+  final double? resumeAtBeat;
+
+  /// OST-159: the pass number the first pass carries (a resumed loop run
+  /// keeps counting where it stopped).
+  final int startPass;
 
   double _shift = 0;
   bool _started = false;
