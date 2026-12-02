@@ -1,0 +1,13 @@
+Ostinato
+
+© 2026 Yula Lab. All rights reserved.
+
+This repository and the Ostinato application are proprietary. No license is
+granted to copy, modify, distribute, sublicense or use this software or its
+content, except under a written agreement with Yula Lab.
+
+Third-party components bundled with or used to build Ostinato are licensed by
+their own authors under their own terms. They are listed in NOTICE (generated
+from sbom/ostinato.cdx.json); this LICENSE does not change those terms.
+
+This file is a statement of ownership, not legal advice.

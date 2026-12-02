@@ -13,6 +13,7 @@ import '../account_connection.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
 import '../design/widgets.dart';
+import '../licenses/ostinato_licenses.dart';
 import '../practice/display/practice_display_copy.dart';
 import '../practice/display/practice_display_preferences.dart';
 import '../practice/own_recording/own_recording_copy.dart';
@@ -259,6 +260,7 @@ class SettingsScreen extends StatelessWidget {
                   uiText(context, DeviceAccuracyCopy.note),
                 ),
               ),
+              const OstinatoLicensesEntry(),
             ],
           ),
         ),

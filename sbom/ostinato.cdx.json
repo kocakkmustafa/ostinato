@@ -1,0 +1,9381 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:1185c496-5b51-5c1c-a1f1-52bce3ab8b04",
+ "version": 1,
+ "metadata": {
+  "component": {
+   "type": "application",
+   "name": "ostinato",
+   "bom-ref": "ostinato:app"
+  },
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "tools/gen_sbom.py"
+    }
+   ]
+  },
+  "properties": [
+   {
+    "name": "ostinato:input-sha256:pubspec.lock",
+    "value": "357ad8d9ef647d59e66dece64790ecbb6e35c44764c952305f904ade819b83d4"
+   },
+   {
+    "name": "ostinato:input-sha256:ios/Podfile.lock",
+    "value": "d2c1c1d46059424b40619dddf698c641b9f288de2cf7aecd7cc1baac01a73e84"
+   },
+   {
+    "name": "ostinato:input-sha256:android/app/build.gradle.kts",
+    "value": "77f2ed7efc2c6fbb0b50b4e6c177b779c4db68267b7828a952065093b790047a"
+   },
+   {
+    "name": "ostinato:input-sha256:android/build.gradle.kts",
+    "value": "9b04fdb57db877fbcae2c9a3a2d8ad546e3566a4be63a76e34f22f718679d9da"
+   },
+   {
+    "name": "ostinato:input-sha256:android/settings.gradle.kts",
+    "value": "b946a6bde06aebb9fbf29856c362856a76a1e20254a488725006deceeadc705d"
+   },
+   {
+    "name": "ostinato:input-sha256:android/gradle.properties",
+    "value": "f1b0f48087300a316e18f4bbc68ad75c670f2fcf8a5c707777041d8e7f1dacdd"
+   },
+   {
+    "name": "ostinato:input-sha256:third_party/video_player_permit/video_player_android-2.12.2/android/build.gradle.kts",
+    "value": "f6e15b9ad612d0aefdafaee003984d63774b0916aac4b417d13ccbc32e817f00"
+   },
+   {
+    "name": "ostinato:input-sha256:tool/fetch_pose_model.sh",
+    "value": "4171fb41768d4f5e9c55f8b293f92460e124782d144e42e2784ffbdd47c8fd4b"
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/app_links@7.2.1",
+   "name": "app_links",
+   "version": "7.2.1",
+   "purl": "pkg:pub/app_links@7.2.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f8db46d2ea9ff6f3a37191a7fd5b7813da1253ace8c32c1b9eadace41d1188ea"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/app_links_linux@1.0.3",
+   "name": "app_links_linux",
+   "version": "1.0.3",
+   "purl": "pkg:pub/app_links_linux@1.0.3",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f5f7173a78609f3dfd4c2ff2c95bd559ab43c80a87dc6a095921d96c05688c81"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/app_links_platform_interface@2.0.4",
+   "name": "app_links_platform_interface",
+   "version": "2.0.4",
+   "purl": "pkg:pub/app_links_platform_interface@2.0.4",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7546f09a6e93f4a2df2fe2bd40a5c6c64310ac461b036d82b43033be7a59f809"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/app_links_web@1.0.4",
+   "name": "app_links_web",
+   "version": "1.0.4",
+   "purl": "pkg:pub/app_links_web@1.0.4",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "af060ed76183f9e2b87510a9480e56a5352b6c249778d07bd2c95fc35632a555"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/args@2.7.0",
+   "name": "args",
+   "version": "2.7.0",
+   "purl": "pkg:pub/args@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d0481093c50b1da8910eb0bb301626d4d8eb7284aa739614d2b394ee09e3ea04"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/async@2.13.1",
+   "name": "async",
+   "version": "2.13.1",
+   "purl": "pkg:pub/async@2.13.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/boolean_selector@2.1.2",
+   "name": "boolean_selector",
+   "version": "2.1.2",
+   "purl": "pkg:pub/boolean_selector@2.1.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8aab1771e1243a5063b8b0ff68042d67334e3feab9e95b9490f9a6ebf73b42ea"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/camera@0.12.2",
+   "name": "camera",
+   "version": "0.12.2",
+   "purl": "pkg:pub/camera@0.12.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4a0863bc142f6fbfdca19161205574fd8a8f00d4753b48d214c4dfbdcc534c51"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/camera_android_camerax@0.7.6+1",
+   "name": "camera_android_camerax",
+   "version": "0.7.6+1",
+   "purl": "pkg:pub/camera_android_camerax@0.7.6+1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b5e0a2a8e63f2788139379926a9abc3a64eed5e309c1384e5db25b74f15b7307"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/camera_avfoundation@0.11.1",
+   "name": "camera_avfoundation",
+   "version": "0.11.1",
+   "purl": "pkg:pub/camera_avfoundation@0.11.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "971f7b4938ae761797dd667c078af92f1b6a1bb7760774c0cbcf9c9d4a14bdf1"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/camera_platform_interface@2.15.0",
+   "name": "camera_platform_interface",
+   "version": "2.15.0",
+   "purl": "pkg:pub/camera_platform_interface@2.15.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct dev"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b3083b183ef1daa408d5f0c98c8c7ac0325b490695fb4557ff4210fcf04c5984"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/camera_web@0.3.5+7",
+   "name": "camera_web",
+   "version": "0.3.5+7",
+   "purl": "pkg:pub/camera_web@0.3.5+7",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "45063367478a53aa6f2d6e8a53b70fce3499f2b1e98d294c9e71c72bcd20ebf0"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/characters@1.4.1",
+   "name": "characters",
+   "version": "1.4.1",
+   "purl": "pkg:pub/characters@1.4.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "faf38497bda5ead2a8c7615f4f7939df04333478bf32e4173fcb06d428b5716b"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/clock@1.1.2",
+   "name": "clock",
+   "version": "1.1.2",
+   "purl": "pkg:pub/clock@1.1.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fddb70d9b5277016c77a80201021d40a2247104d9f4aa7bab7157b7e3f05b84b"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/code_assets@1.2.1",
+   "name": "code_assets",
+   "version": "1.2.1",
+   "purl": "pkg:pub/code_assets@1.2.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bf394f466ba9205f1812a0433b392d6af280f155f56651eda7c18cc32ed493b8"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/collection@1.19.1",
+   "name": "collection",
+   "version": "1.19.1",
+   "purl": "pkg:pub/collection@1.19.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/convert@3.1.2",
+   "name": "convert",
+   "version": "3.1.2",
+   "purl": "pkg:pub/convert@3.1.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b30acd5944035672bc15c6b7a8b47d773e41e2f17de064350988c5d02adb1c68"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/cross_file@0.3.5+5",
+   "name": "cross_file",
+   "version": "0.3.5+5",
+   "purl": "pkg:pub/cross_file@0.3.5+5",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f141ea4f277af142a0356955707f6556f37b03947d39d55585981a06ca437bd6"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/crypto@3.0.7",
+   "name": "crypto",
+   "version": "3.0.7",
+   "purl": "pkg:pub/crypto@3.0.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c8ea0233063ba03258fbcf2ca4d6dadfefe14f02fab57702265467a19f27fadf"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/cryptography@2.9.0",
+   "name": "cryptography",
+   "version": "2.9.0",
+   "purl": "pkg:pub/cryptography@2.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3eda3029d34ec9095a27a198ac9785630fe525c0eb6a49f3d575272f8e792ef0"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/csslib@1.0.2",
+   "name": "csslib",
+   "version": "1.0.2",
+   "purl": "pkg:pub/csslib@1.0.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "09bad715f418841f976c77db72d5398dc1253c21fb9c0c7f0b0b985860b2d58e"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/cupertino_icons@1.0.9",
+   "name": "cupertino_icons",
+   "version": "1.0.9",
+   "purl": "pkg:pub/cupertino_icons@1.0.9",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "41e005c33bd814be4d3096aff55b1908d419fde52ca656c8c47719ec745873cd"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/dart_jsonwebtoken@3.4.1",
+   "name": "dart_jsonwebtoken",
+   "version": "3.4.1",
+   "purl": "pkg:pub/dart_jsonwebtoken@3.4.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ad84e60181696513d04d5f2078e0bbc20365b911f46f647797317414bdc88fbe"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/fake_async@1.3.3",
+   "name": "fake_async",
+   "version": "1.3.3",
+   "purl": "pkg:pub/fake_async@1.3.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/ffi@2.2.0",
+   "name": "ffi",
+   "version": "2.2.0",
+   "purl": "pkg:pub/ffi@2.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/ffi_leak_tracker@0.1.2",
+   "name": "ffi_leak_tracker",
+   "version": "0.1.2",
+   "purl": "pkg:pub/ffi_leak_tracker@0.1.2",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4093d4ef9ca06ffe2786e73bfb25e22aa92112b9bb4ec941f11e3e6b61489a97"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/file@7.0.1",
+   "name": "file",
+   "version": "7.0.1",
+   "purl": "pkg:pub/file@7.0.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a3b4f84adafef897088c160faf7dfffb7696046cb13ae90b508c2cbc95d3b8d4"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter@0.0.0",
+   "name": "flutter",
+   "version": "0.0.0",
+   "purl": "pkg:pub/flutter@0.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "sdk"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_driver@0.0.0",
+   "name": "flutter_driver",
+   "version": "0.0.0",
+   "purl": "pkg:pub/flutter_driver@0.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "sdk"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_lints@6.0.0",
+   "name": "flutter_lints",
+   "version": "6.0.0",
+   "purl": "pkg:pub/flutter_lints@6.0.0",
+   "scope": "optional",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct dev"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_localizations@0.0.0",
+   "name": "flutter_localizations",
+   "version": "0.0.0",
+   "purl": "pkg:pub/flutter_localizations@0.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "sdk"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_plugin_android_lifecycle@2.0.35",
+   "name": "flutter_plugin_android_lifecycle",
+   "version": "2.0.35",
+   "purl": "pkg:pub/flutter_plugin_android_lifecycle@2.0.35",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "3854fe5e3bff0b113c658f260b90c95dea17c92db0f2addeac2e343dd9969785"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage@11.2.0",
+   "name": "flutter_secure_storage",
+   "version": "11.2.0",
+   "purl": "pkg:pub/flutter_secure_storage@11.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d4e1fb6b2cb524868929e78dc0282fa000554b22060fb53789dc481c9fc95bb8"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage_darwin@0.4.3",
+   "name": "flutter_secure_storage_darwin",
+   "version": "0.4.3",
+   "purl": "pkg:pub/flutter_secure_storage_darwin@0.4.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a031ceac9b070e62ef183cd7f7d1a8798ebde402d5049f0fe6eb3a51bd797a21"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage_linux@3.0.3",
+   "name": "flutter_secure_storage_linux",
+   "version": "3.0.3",
+   "purl": "pkg:pub/flutter_secure_storage_linux@3.0.3",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "caa75bd78f017422912e3a904933113b2428eb79f981ac37acd2dd2a700458ea"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage_platform_interface@2.1.1",
+   "name": "flutter_secure_storage_platform_interface",
+   "version": "2.1.1",
+   "purl": "pkg:pub/flutter_secure_storage_platform_interface@2.1.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "64951127f001f546891c86f414972bf49ef2c4c8a4c92c65f5790cc0c9100045"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage_web@2.1.1",
+   "name": "flutter_secure_storage_web",
+   "version": "2.1.1",
+   "purl": "pkg:pub/flutter_secure_storage_web@2.1.1",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "073a62b3aeb866ab4ce795f960413948e51e5a42a9b0c8333b6daf5bb3208a1c"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage_windows@4.2.2",
+   "name": "flutter_secure_storage_windows",
+   "version": "4.2.2",
+   "purl": "pkg:pub/flutter_secure_storage_windows@4.2.2",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "471951813a97006d899db4948acc654a4f28c440083ea08178935ce20b173ec1"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_test@0.0.0",
+   "name": "flutter_test",
+   "version": "0.0.0",
+   "purl": "pkg:pub/flutter_test@0.0.0",
+   "scope": "optional",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "sdk"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct dev"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_web_plugins@0.0.0",
+   "name": "flutter_web_plugins",
+   "version": "0.0.0",
+   "purl": "pkg:pub/flutter_web_plugins@0.0.0",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "sdk"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/fuchsia_remote_debug_protocol@0.0.0",
+   "name": "fuchsia_remote_debug_protocol",
+   "version": "0.0.0",
+   "purl": "pkg:pub/fuchsia_remote_debug_protocol@0.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "sdk"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/functions_client@2.7.1",
+   "name": "functions_client",
+   "version": "2.7.1",
+   "purl": "pkg:pub/functions_client@2.7.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "931e822688d2e97867b2300e2fdbb08c9db73f8653fc83efc7a259d2e0cca769"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/gotrue@2.27.2",
+   "name": "gotrue",
+   "version": "2.27.2",
+   "purl": "pkg:pub/gotrue@2.27.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "cd73a6de4198baca71341177bed233673d7965aca2a0257ab5561feb2abdaf59"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/gtk@2.2.0",
+   "name": "gtk",
+   "version": "2.2.0",
+   "purl": "pkg:pub/gtk@2.2.0",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4ff85b2a16724029dd9e5bbb5a94b6918f9973f74ba571c949d2002801879cf5"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MPL-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/hooks@2.0.2",
+   "name": "hooks",
+   "version": "2.0.2",
+   "purl": "pkg:pub/hooks@2.0.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9a62a50b50b769a737bc0a8ff381f333529df3ab746b2f6b02e83760231455ba"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/html@0.15.7",
+   "name": "html",
+   "version": "0.15.7",
+   "purl": "pkg:pub/html@0.15.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "43b67b8f43321ab066817dfac5619596c98bb1b61624e77203bb4351785f9699"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/http@1.6.0",
+   "name": "http",
+   "version": "1.6.0",
+   "purl": "pkg:pub/http@1.6.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct dev"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/http_parser@4.1.2",
+   "name": "http_parser",
+   "version": "4.1.2",
+   "purl": "pkg:pub/http_parser@4.1.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "178d74305e7866013777bab2c3d8726205dc5a4dd935297175b19a23a2e66571"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/in_app_purchase@3.3.1",
+   "name": "in_app_purchase",
+   "version": "3.3.1",
+   "purl": "pkg:pub/in_app_purchase@3.3.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d8317ec2ed6fe33199957d67ee67e08a4fd4871ef93b91d7611d8ee560892afc"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/in_app_purchase_android@0.5.3",
+   "name": "in_app_purchase_android",
+   "version": "0.5.3",
+   "purl": "pkg:pub/in_app_purchase_android@0.5.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f7327b5fd70d8dc1b419fb4cd5c17520175c4059441afd985e8a9c3fa2cefed9"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/in_app_purchase_platform_interface@1.4.1",
+   "name": "in_app_purchase_platform_interface",
+   "version": "1.4.1",
+   "purl": "pkg:pub/in_app_purchase_platform_interface@1.4.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0b0076cac8ce4fa7048f01e76af8b123aeb6a7c4e0dea2a5206d6664454f3e36"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/in_app_purchase_storekit@0.4.13",
+   "name": "in_app_purchase_storekit",
+   "version": "0.4.13",
+   "purl": "pkg:pub/in_app_purchase_storekit@0.4.13",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bb87b9003fd77da6f23f82c09b1891b28f7bf2520cfa1881a266a9601e675bf0"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/integration_test@0.0.0",
+   "name": "integration_test",
+   "version": "0.0.0",
+   "purl": "pkg:pub/integration_test@0.0.0",
+   "scope": "optional",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "sdk"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct dev"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/intl@0.20.3",
+   "name": "intl",
+   "version": "0.20.3",
+   "purl": "pkg:pub/intl@0.20.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/jni@1.0.3",
+   "name": "jni",
+   "version": "1.0.3",
+   "purl": "pkg:pub/jni@1.0.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f038e58b4dc2c9037f50e233175086337e0b305e356d28211bf55f21c504cbd3"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/jni_flutter@1.0.2",
+   "name": "jni_flutter",
+   "version": "1.0.2",
+   "purl": "pkg:pub/jni_flutter@1.0.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7b717011ea40d04fd47c2731d3d1d36eb99eba3435c2753d62489e8c3c9991d5"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/jni_util@1.0.0",
+   "name": "jni_util",
+   "version": "1.0.0",
+   "purl": "pkg:pub/jni_util@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1ba86da04a5f2bf18fde2edb235587e70c5b0fc5bd4ba955f46b00942c3fc35f"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/json_annotation@4.12.0",
+   "name": "json_annotation",
+   "version": "4.12.0",
+   "purl": "pkg:pub/json_annotation@4.12.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2a743920d81b7910627f68ee2c9ac1fc0bfee32b9fc3403587d7c6791ca12f80"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/leak_tracker@11.0.2",
+   "name": "leak_tracker",
+   "version": "11.0.2",
+   "purl": "pkg:pub/leak_tracker@11.0.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "33e2e26bdd85a0112ec15400c8cbffea70d0f9c3407491f672a2fad47915e2de"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/leak_tracker_flutter_testing@3.0.10",
+   "name": "leak_tracker_flutter_testing",
+   "version": "3.0.10",
+   "purl": "pkg:pub/leak_tracker_flutter_testing@3.0.10",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1dbc140bb5a23c75ea9c4811222756104fbcd1a27173f0c34ca01e16bea473c1"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/leak_tracker_testing@3.0.2",
+   "name": "leak_tracker_testing",
+   "version": "3.0.2",
+   "purl": "pkg:pub/leak_tracker_testing@3.0.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8d5a2d49f4a66b49744b23b018848400d23e54caf9463f4eb20df3eb8acb2eb1"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/lints@6.1.0",
+   "name": "lints",
+   "version": "6.1.0",
+   "purl": "pkg:pub/lints@6.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "12f842a479589fea194fe5c5a3095abc7be0c1f2ddfa9a0e76aed1dbd26a87df"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/logging@1.3.0",
+   "name": "logging",
+   "version": "1.3.0",
+   "purl": "pkg:pub/logging@1.3.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c8245ada5f1717ed44271ed1c26b8ce85ca3228fd2ffdb75468ab01979309d61"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/matcher@0.12.20",
+   "name": "matcher",
+   "version": "0.12.20",
+   "purl": "pkg:pub/matcher@0.12.20",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/material_color_utilities@0.13.0",
+   "name": "material_color_utilities",
+   "version": "0.13.0",
+   "purl": "pkg:pub/material_color_utilities@0.13.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9c337007e82b1889149c82ed242ed1cb24a66044e30979c44912381e9be4c48b"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/meta@1.19.0",
+   "name": "meta",
+   "version": "1.19.0",
+   "purl": "pkg:pub/meta@1.19.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "307249ce4ff29d58a18e97f6345f539382eb9c9c29ecda628900f31de0443dd9"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/mime@2.1.0",
+   "name": "mime",
+   "version": "2.1.0",
+   "purl": "pkg:pub/mime@2.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bd47de35f07e27267e69c8c8b22edf9473bfee170a60d60fcc93730c5144b7f6"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/motion_account@0.9.0",
+   "name": "motion_account",
+   "version": "0.9.0",
+   "purl": "pkg:pub/motion_account@0.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "git"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/motion_camera@0.4.0",
+   "name": "motion_camera",
+   "version": "0.4.0",
+   "purl": "pkg:pub/motion_camera@0.4.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "git"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/motion_content@0.1.0",
+   "name": "motion_content",
+   "version": "0.1.0",
+   "purl": "pkg:pub/motion_content@0.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "git"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/motion_core@0.13.0",
+   "name": "motion_core",
+   "version": "0.13.0",
+   "purl": "pkg:pub/motion_core@0.13.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "git"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/motion_entitlements@0.4.0",
+   "name": "motion_entitlements",
+   "version": "0.4.0",
+   "purl": "pkg:pub/motion_entitlements@0.4.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "git"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/motion_platform_signals@0.3.0",
+   "name": "motion_platform_signals",
+   "version": "0.3.0",
+   "purl": "pkg:pub/motion_platform_signals@0.3.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "git"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/objective_c@9.5.0",
+   "name": "objective_c",
+   "version": "9.5.0",
+   "purl": "pkg:pub/objective_c@9.5.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b7fb95a6d9a4f009edd63dc5ac69f07420b23a16161c6dd8660290b59c602e8e"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/ostinato_audio@0.1.0",
+   "name": "ostinato_audio",
+   "version": "0.1.0",
+   "purl": "pkg:pub/ostinato_audio@0.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "path"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/ostinato_posture@0.1.0",
+   "name": "ostinato_posture",
+   "version": "0.1.0",
+   "purl": "pkg:pub/ostinato_posture@0.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "path"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/package_config@3.0.0",
+   "name": "package_config",
+   "version": "3.0.0",
+   "purl": "pkg:pub/package_config@3.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ffcf4cf3d6c0b74ac43708d9f56625506e8a68aa935abe9d267a7330f320eb5d"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/passkeys_platform_interface@2.10.0",
+   "name": "passkeys_platform_interface",
+   "version": "2.10.0",
+   "purl": "pkg:pub/passkeys_platform_interface@2.10.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5fca044a6f1a3c5abff645ca5a5417b613c130d1c4e08513ba9182c7f4834619"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/path@1.9.1",
+   "name": "path",
+   "version": "1.9.1",
+   "purl": "pkg:pub/path@1.9.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/path_provider@2.1.6",
+   "name": "path_provider",
+   "version": "2.1.6",
+   "purl": "pkg:pub/path_provider@2.1.6",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a7f4874f987173da295a61c181b8ee71dab59b332a486b391babf26a1b884825"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/path_provider_android@2.3.1",
+   "name": "path_provider_android",
+   "version": "2.3.1",
+   "purl": "pkg:pub/path_provider_android@2.3.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "69cbd515a62b94d32a7944f086b2f82b4ac40a1d45bebfc00813a430ab2dabcd"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/path_provider_foundation@2.6.0",
+   "name": "path_provider_foundation",
+   "version": "2.6.0",
+   "purl": "pkg:pub/path_provider_foundation@2.6.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2a376b7d6392d80cd3705782d2caa734ca4727776db0b6ec36ef3f1855197699"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/path_provider_linux@2.2.2",
+   "name": "path_provider_linux",
+   "version": "2.2.2",
+   "purl": "pkg:pub/path_provider_linux@2.2.2",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "58c2005f147315b11e9b4a7bc889cd5203e250cba8e3f012dae259b4972b5c16"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/path_provider_platform_interface@2.1.3",
+   "name": "path_provider_platform_interface",
+   "version": "2.1.3",
+   "purl": "pkg:pub/path_provider_platform_interface@2.1.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "484838772624c3a4b94f1e44a3e19897fee738f2d5c4ce448443b0417f7c9dda"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/path_provider_windows@2.3.0",
+   "name": "path_provider_windows",
+   "version": "2.3.0",
+   "purl": "pkg:pub/path_provider_windows@2.3.0",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/permission_handler@12.0.3",
+   "name": "permission_handler",
+   "version": "12.0.3",
+   "purl": "pkg:pub/permission_handler@12.0.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "fe54465bcc62a4564c6e4db337bbaded6c0c0fa6e10487414436d163114784f6"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/permission_handler_android@13.0.1",
+   "name": "permission_handler_android",
+   "version": "13.0.1",
+   "purl": "pkg:pub/permission_handler_android@13.0.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1e3bc410ca1bf84662104b100eb126e066cb55791b7451307f9708d4007350e6"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/permission_handler_apple@9.5.0",
+   "name": "permission_handler_apple",
+   "version": "9.5.0",
+   "purl": "pkg:pub/permission_handler_apple@9.5.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "11b7e94a9d2fbee23c27f0cae0105c6266c03fd83b9a2eda6cf09141fc82624b"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/permission_handler_html@0.1.4+1",
+   "name": "permission_handler_html",
+   "version": "0.1.4+1",
+   "purl": "pkg:pub/permission_handler_html@0.1.4+1",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6ea98b3f17f60d3b527f2647ed2ab4dc0f6bfe25b22cb1c363f5d8f62252f6ac"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/permission_handler_platform_interface@4.4.0",
+   "name": "permission_handler_platform_interface",
+   "version": "4.4.0",
+   "purl": "pkg:pub/permission_handler_platform_interface@4.4.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a5c8a97ecf5616112a5b16d4b8e9ec0e5ae90ef63ac69c0d7b8ae240be760b23"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/permission_handler_windows@0.2.2",
+   "name": "permission_handler_windows",
+   "version": "0.2.2",
+   "purl": "pkg:pub/permission_handler_windows@0.2.2",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "caeae01858a0a7d2df67a445ac98e1ad95e55a0e77c73044f4e9b1c8c2289cbd"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/platform@3.1.6",
+   "name": "platform",
+   "version": "3.1.6",
+   "purl": "pkg:pub/platform@3.1.6",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5d6b1b0036a5f331ebc77c850ebc8506cbc1e9416c27e59b439f917a902a4984"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/plugin_platform_interface@2.1.8",
+   "name": "plugin_platform_interface",
+   "version": "2.1.8",
+   "purl": "pkg:pub/plugin_platform_interface@2.1.8",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4820fbfdb9478b1ebae27888254d445073732dae3d6ea81f0b7e06d5dedc3f02"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/pointycastle@4.0.0",
+   "name": "pointycastle",
+   "version": "4.0.0",
+   "purl": "pkg:pub/pointycastle@4.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "92aa3841d083cc4b0f4709b5c74fd6409a3e6ba833ffc7dc6a8fee096366acf5"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/postgrest@2.9.1",
+   "name": "postgrest",
+   "version": "2.9.1",
+   "purl": "pkg:pub/postgrest@2.9.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b7f957273ba6a1c26cefa987ac524f4138e9ab7542fbb9e6abdfddacb9895a21"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/process@5.0.6",
+   "name": "process",
+   "version": "5.0.6",
+   "purl": "pkg:pub/process@5.0.6",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4242ba3508d37e01808bdf71ad1d5bb93a8d671bf2e7450e6b1b353fb0808891"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/pub_semver@2.2.0",
+   "name": "pub_semver",
+   "version": "2.2.0",
+   "purl": "pkg:pub/pub_semver@2.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5bfcf68ca79ef689f8990d1160781b4bad40a3bd5e5218ad4076ddb7f4081585"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/realtime_client@2.13.0",
+   "name": "realtime_client",
+   "version": "2.13.0",
+   "purl": "pkg:pub/realtime_client@2.13.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ff731ce21fd775e0d7accfb1eaccdcf47b687610720822ba8b9fd8f5bccb2bd9"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/record_use@0.6.0",
+   "name": "record_use",
+   "version": "0.6.0",
+   "purl": "pkg:pub/record_use@0.6.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2551bd8eecfe95d14ae75f6021ad0248be5c27f138c2ec12fcb52b500b3ba1ed"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/shared_preferences@2.5.5",
+   "name": "shared_preferences",
+   "version": "2.5.5",
+   "purl": "pkg:pub/shared_preferences@2.5.5",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c3025c5534b01739267eb7d76959bbc25a6d10f6988e1c2a3036940133dd10bf"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/shared_preferences_android@2.4.28",
+   "name": "shared_preferences_android",
+   "version": "2.4.28",
+   "purl": "pkg:pub/shared_preferences_android@2.4.28",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "1e12aafe408aa50da80edfd679a2a6bf63ba7ab37c7fa98286da459a757b3399"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/shared_preferences_foundation@2.5.7",
+   "name": "shared_preferences_foundation",
+   "version": "2.5.7",
+   "purl": "pkg:pub/shared_preferences_foundation@2.5.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2ec3934efa51e46117f23031cc141b8fc878e8525b94ec1ea4f7f586cf1b47ea"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/shared_preferences_linux@2.4.1",
+   "name": "shared_preferences_linux",
+   "version": "2.4.1",
+   "purl": "pkg:pub/shared_preferences_linux@2.4.1",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "580abfd40f415611503cae30adf626e6656dfb2f0cee8f465ece7b6defb40f2f"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/shared_preferences_platform_interface@2.4.2",
+   "name": "shared_preferences_platform_interface",
+   "version": "2.4.2",
+   "purl": "pkg:pub/shared_preferences_platform_interface@2.4.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "649dc798a33931919ea356c4305c2d1f81619ea6e92244070b520187b5140ef9"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/shared_preferences_web@2.4.3",
+   "name": "shared_preferences_web",
+   "version": "2.4.3",
+   "purl": "pkg:pub/shared_preferences_web@2.4.3",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "c49bd060261c9a3f0ff445892695d6212ff603ef3115edbb448509d407600019"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/shared_preferences_windows@2.4.1",
+   "name": "shared_preferences_windows",
+   "version": "2.4.1",
+   "purl": "pkg:pub/shared_preferences_windows@2.4.1",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "94ef0f72b2d71bc3e700e025db3710911bd51a71cefb65cc609dd0d9a982e3c1"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/sky_engine@0.0.0",
+   "name": "sky_engine",
+   "version": "0.0.0",
+   "purl": "pkg:pub/sky_engine@0.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "sdk"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:license-exception",
+     "value": "policy.exceptions"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    },
+    {
+     "license": {
+      "id": "BSL-1.0"
+     }
+    },
+    {
+     "license": {
+      "id": "CC0-1.0"
+     }
+    },
+    {
+     "license": {
+      "id": "ISC"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    },
+    {
+     "license": {
+      "id": "Zlib"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/source_span@1.10.2",
+   "name": "source_span",
+   "version": "1.10.2",
+   "purl": "pkg:pub/source_span@1.10.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/stack_trace@1.12.1",
+   "name": "stack_trace",
+   "version": "1.12.1",
+   "purl": "pkg:pub/stack_trace@1.12.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8b27215b45d22309b5cddda1aa2b19bdfec9df0e765f2de506401c071d38d1b1"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/storage_client@2.8.0",
+   "name": "storage_client",
+   "version": "2.8.0",
+   "purl": "pkg:pub/storage_client@2.8.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b16aaaadcef812fda31fca056f50fb3485afe64f94e5d537d30f485ed55dec5e"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/stream_channel@2.1.4",
+   "name": "stream_channel",
+   "version": "2.1.4",
+   "purl": "pkg:pub/stream_channel@2.1.4",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "969e04c80b8bcdf826f8f16579c7b14d780458bd97f56d107d3950fdbeef059d"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/stream_transform@2.1.2",
+   "name": "stream_transform",
+   "version": "2.1.2",
+   "purl": "pkg:pub/stream_transform@2.1.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a00e5f18bffc764f923e7dec1038527f7fe7a1791361a7117f0358193f13d53a"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/string_scanner@1.4.1",
+   "name": "string_scanner",
+   "version": "1.4.1",
+   "purl": "pkg:pub/string_scanner@1.4.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "921cd31725b72fe181906c6a94d987c78e3b98c2e205b397ea399d4054872b43"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/supabase@2.16.1",
+   "name": "supabase",
+   "version": "2.16.1",
+   "purl": "pkg:pub/supabase@2.16.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0645becf76f49d2633d8ec9bfd78ab98dce42de6899da8fa1f069c2c836d5d23"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/supabase_common@0.1.2",
+   "name": "supabase_common",
+   "version": "0.1.2",
+   "purl": "pkg:pub/supabase_common@0.1.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a7961a44953cf8d9da049381fc3377516348255042fbb12b9d4f8540816f2fe9"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/supabase_flutter@2.17.2",
+   "name": "supabase_flutter",
+   "version": "2.17.2",
+   "purl": "pkg:pub/supabase_flutter@2.17.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "26eb3d3b71bcc5651551e64d6b131ba929ea261998570bbcc90356b1b42fd532"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/sync_http@0.3.1",
+   "name": "sync_http",
+   "version": "0.3.1",
+   "purl": "pkg:pub/sync_http@0.3.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7f0cd72eca000d2e026bcd6f990b81d0ca06022ef4e32fb257b30d3d1014a961"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/term_glyph@1.2.2",
+   "name": "term_glyph",
+   "version": "1.2.2",
+   "purl": "pkg:pub/term_glyph@1.2.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7f554798625ea768a7518313e58f83891c7f5024f88e46e7182a4558850a4b8e"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/test_api@0.7.12",
+   "name": "test_api",
+   "version": "0.7.12",
+   "purl": "pkg:pub/test_api@0.7.12",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/typed_data@1.4.0",
+   "name": "typed_data",
+   "version": "1.4.0",
+   "purl": "pkg:pub/typed_data@1.4.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/url_launcher@6.3.2",
+   "name": "url_launcher",
+   "version": "6.3.2",
+   "purl": "pkg:pub/url_launcher@6.3.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f6a7e5c4835bb4e3026a04793a4199ca2d14c739ec378fdfe23fc8075d0439f8"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/url_launcher_android@6.3.33",
+   "name": "url_launcher_android",
+   "version": "6.3.33",
+   "purl": "pkg:pub/url_launcher_android@6.3.33",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "611e87fb320b70d1dd721dc46af89c98aceccea9b31fde49e084591414e0c610"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/url_launcher_ios@6.4.2",
+   "name": "url_launcher_ios",
+   "version": "6.4.2",
+   "purl": "pkg:pub/url_launcher_ios@6.4.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "8faa1aab294f1ab4040b43660c887b0418d5fa4f0cffef76a484e6aa1092eb4a"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/url_launcher_linux@3.2.3",
+   "name": "url_launcher_linux",
+   "version": "3.2.3",
+   "purl": "pkg:pub/url_launcher_linux@3.2.3",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "10f86fef4c2c43563fa6c211ff9cf757adf4d3ab762c56bd430664a947d70cd0"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/url_launcher_macos@3.2.6",
+   "name": "url_launcher_macos",
+   "version": "3.2.6",
+   "purl": "pkg:pub/url_launcher_macos@3.2.6",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "macos"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5e835a3b869c2d70325349c81c5a45c28e20791265b67b2669da6b08c5cd5201"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/url_launcher_platform_interface@2.3.2",
+   "name": "url_launcher_platform_interface",
+   "version": "2.3.2",
+   "purl": "pkg:pub/url_launcher_platform_interface@2.3.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "552f8a1e663569be95a8190206a38187b531910283c3e982193e4f2733f01029"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/url_launcher_web@2.4.3",
+   "name": "url_launcher_web",
+   "version": "2.4.3",
+   "purl": "pkg:pub/url_launcher_web@2.4.3",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "85c81589622fbc87c1c683aaea164d3604a7777495a79d91e39ffcdec39ddb34"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/url_launcher_windows@3.1.6",
+   "name": "url_launcher_windows",
+   "version": "3.1.6",
+   "purl": "pkg:pub/url_launcher_windows@3.1.6",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6c5ad3f22cd4c38e089b81963b3cd7bb83b111b2df5dce008bb066162f42e429"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/vector_math@2.4.3",
+   "name": "vector_math",
+   "version": "2.4.3",
+   "purl": "pkg:pub/vector_math@2.4.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "92b9910f66ed1057fd4da7b040ae7c74cafacf885bdc81be496928d5049b032d"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/video_player@2.11.1",
+   "name": "video_player",
+   "version": "2.11.1",
+   "purl": "pkg:pub/video_player@2.11.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "path"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/video_player_android@2.12.2",
+   "name": "video_player_android",
+   "version": "2.12.2",
+   "purl": "pkg:pub/video_player_android@2.12.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "path"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct overridden"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/video_player_avfoundation@2.12.0",
+   "name": "video_player_avfoundation",
+   "version": "2.12.0",
+   "purl": "pkg:pub/video_player_avfoundation@2.12.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "path"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct overridden"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/video_player_platform_interface@6.9.0",
+   "name": "video_player_platform_interface",
+   "version": "6.9.0",
+   "purl": "pkg:pub/video_player_platform_interface@6.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "path"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct overridden"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/video_player_web@2.4.0",
+   "name": "video_player_web",
+   "version": "2.4.0",
+   "purl": "pkg:pub/video_player_web@2.4.0",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "9f3c00be2ef9b76a95d94ac5119fb843dca6f2c69e6c9968f6f2b6c9e7afbdeb"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/vm_service@15.2.0",
+   "name": "vm_service",
+   "version": "15.2.0",
+   "purl": "pkg:pub/vm_service@15.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "0016aef94fc66495ac78af5859181e3f3bf2026bd8eecc72b9565601e19ab360"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/web@1.1.1",
+   "name": "web",
+   "version": "1.1.1",
+   "purl": "pkg:pub/web@1.1.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "868d88a33d8a87b18ffc05f9f030ba328ffefba92d6c127917a2ba740f9cfe4a"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/web_socket@1.0.1",
+   "name": "web_socket",
+   "version": "1.0.1",
+   "purl": "pkg:pub/web_socket@1.0.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "34d64019aa8e36bf9842ac014bb5d2f5586ca73df5e4d9bf5c936975cae6982c"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/web_socket_channel@3.0.3",
+   "name": "web_socket_channel",
+   "version": "3.0.3",
+   "purl": "pkg:pub/web_socket_channel@3.0.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d645757fb0f4773d602444000a8131ff5d48c9e47adfe9772652dd1a4f2d45c8"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/webdriver@3.2.0",
+   "name": "webdriver",
+   "version": "3.2.0",
+   "purl": "pkg:pub/webdriver@3.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "28b82ec894fed45dd71c23ba62d1af973ed97dd59a4f5790a4d38b0b13e5657e"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/win32@6.4.0",
+   "name": "win32",
+   "version": "6.4.0",
+   "purl": "pkg:pub/win32@6.4.0",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a0b93865d5644f11cf6a8c3f6db909f1ec168958b5805f6cc684adea957cd63d"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/xdg_directories@1.1.0",
+   "name": "xdg_directories",
+   "version": "1.1.0",
+   "purl": "pkg:pub/xdg_directories@1.1.0",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "7a3f37b05d989967cdddcbb571f1ea834867ae2faa29725fd085180e0883aa15"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/yaml@3.1.3",
+   "name": "yaml",
+   "version": "3.1.3",
+   "purl": "pkg:pub/yaml@3.1.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "b9da305ac7c39faa3f030eccd175340f968459dae4af175130b3fc47e40d76ce"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/yet_another_json_isolate@2.1.1",
+   "name": "yet_another_json_isolate",
+   "version": "2.1.1",
+   "purl": "pkg:pub/yet_another_json_isolate@2.1.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "eaa26beb5990b25a49d942374fd5a0c5aa67a837e03b14b4c26134aaa1ed01a9"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/Flutter@1.0.0",
+   "name": "Flutter",
+   "version": "1.0.0",
+   "purl": "pkg:cocoapods/Flutter@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/MediaPipeTasksCommon@0.10.21",
+   "name": "MediaPipeTasksCommon",
+   "version": "0.10.21",
+   "purl": "pkg:cocoapods/MediaPipeTasksCommon@0.10.21",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/MediaPipeTasksVision@0.10.21",
+   "name": "MediaPipeTasksVision",
+   "version": "0.10.21",
+   "purl": "pkg:cocoapods/MediaPipeTasksVision@0.10.21",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/app_links@7.0.0",
+   "name": "app_links",
+   "version": "7.0.0",
+   "purl": "pkg:cocoapods/app_links@7.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/camera_avfoundation@0.0.1",
+   "name": "camera_avfoundation",
+   "version": "0.0.1",
+   "purl": "pkg:cocoapods/camera_avfoundation@0.0.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/flutter_secure_storage_darwin@10.0.0",
+   "name": "flutter_secure_storage_darwin",
+   "version": "10.0.0",
+   "purl": "pkg:cocoapods/flutter_secure_storage_darwin@10.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/in_app_purchase_storekit@0.0.1",
+   "name": "in_app_purchase_storekit",
+   "version": "0.0.1",
+   "purl": "pkg:cocoapods/in_app_purchase_storekit@0.0.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/integration_test@0.0.1",
+   "name": "integration_test",
+   "version": "0.0.1",
+   "purl": "pkg:cocoapods/integration_test@0.0.1",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/motion_camera@0.2.0",
+   "name": "motion_camera",
+   "version": "0.2.0",
+   "purl": "pkg:cocoapods/motion_camera@0.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/motion_platform_signals@0.2.0",
+   "name": "motion_platform_signals",
+   "version": "0.2.0",
+   "purl": "pkg:cocoapods/motion_platform_signals@0.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/permission_handler_apple@9.4.8",
+   "name": "permission_handler_apple",
+   "version": "9.4.8",
+   "purl": "pkg:cocoapods/permission_handler_apple@9.4.8",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/shared_preferences_foundation@0.0.1",
+   "name": "shared_preferences_foundation",
+   "version": "0.0.1",
+   "purl": "pkg:cocoapods/shared_preferences_foundation@0.0.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/url_launcher_ios@0.0.1",
+   "name": "url_launcher_ios",
+   "version": "0.0.1",
+   "purl": "pkg:cocoapods/url_launcher_ios@0.0.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/video_player_avfoundation@0.0.1",
+   "name": "video_player_avfoundation",
+   "version": "0.0.1",
+   "purl": "pkg:cocoapods/video_player_avfoundation@0.0.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.activity/activity@1.9.0",
+   "name": "activity",
+   "group": "androidx.activity",
+   "version": "1.9.0",
+   "purl": "pkg:maven/androidx.activity/activity@1.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.activity/activity-ktx@1.9.0",
+   "name": "activity-ktx",
+   "group": "androidx.activity",
+   "version": "1.9.0",
+   "purl": "pkg:maven/androidx.activity/activity-ktx@1.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.annotation/annotation@1.10.0",
+   "name": "annotation",
+   "group": "androidx.annotation",
+   "version": "1.10.0",
+   "purl": "pkg:maven/androidx.annotation/annotation@1.10.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.annotation/annotation-experimental@1.4.1",
+   "name": "annotation-experimental",
+   "group": "androidx.annotation",
+   "version": "1.4.1",
+   "purl": "pkg:maven/androidx.annotation/annotation-experimental@1.4.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.annotation/annotation-jvm@1.10.0",
+   "name": "annotation-jvm",
+   "group": "androidx.annotation",
+   "version": "1.10.0",
+   "purl": "pkg:maven/androidx.annotation/annotation-jvm@1.10.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.appcompat/appcompat@1.1.0",
+   "name": "appcompat",
+   "group": "androidx.appcompat",
+   "version": "1.1.0",
+   "purl": "pkg:maven/androidx.appcompat/appcompat@1.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.appcompat/appcompat-resources@1.1.0",
+   "name": "appcompat-resources",
+   "group": "androidx.appcompat",
+   "version": "1.1.0",
+   "purl": "pkg:maven/androidx.appcompat/appcompat-resources@1.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.arch.core/core-common@2.2.0",
+   "name": "core-common",
+   "group": "androidx.arch.core",
+   "version": "2.2.0",
+   "purl": "pkg:maven/androidx.arch.core/core-common@2.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.arch.core/core-runtime@2.2.0",
+   "name": "core-runtime",
+   "group": "androidx.arch.core",
+   "version": "2.2.0",
+   "purl": "pkg:maven/androidx.arch.core/core-runtime@2.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.asynclayoutinflater/asynclayoutinflater@1.0.0",
+   "name": "asynclayoutinflater",
+   "group": "androidx.asynclayoutinflater",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.asynclayoutinflater/asynclayoutinflater@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.browser/browser@1.9.0",
+   "name": "browser",
+   "group": "androidx.browser",
+   "version": "1.9.0",
+   "purl": "pkg:maven/androidx.browser/browser@1.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.camera/camera-camera2@1.6.2",
+   "name": "camera-camera2",
+   "group": "androidx.camera",
+   "version": "1.6.2",
+   "purl": "pkg:maven/androidx.camera/camera-camera2@1.6.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.camera/camera-camera2-pipe@1.6.2",
+   "name": "camera-camera2-pipe",
+   "group": "androidx.camera",
+   "version": "1.6.2",
+   "purl": "pkg:maven/androidx.camera/camera-camera2-pipe@1.6.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.camera/camera-core@1.6.2",
+   "name": "camera-core",
+   "group": "androidx.camera",
+   "version": "1.6.2",
+   "purl": "pkg:maven/androidx.camera/camera-core@1.6.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.camera/camera-lifecycle@1.6.2",
+   "name": "camera-lifecycle",
+   "group": "androidx.camera",
+   "version": "1.6.2",
+   "purl": "pkg:maven/androidx.camera/camera-lifecycle@1.6.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.camera/camera-video@1.6.2",
+   "name": "camera-video",
+   "group": "androidx.camera",
+   "version": "1.6.2",
+   "purl": "pkg:maven/androidx.camera/camera-video@1.6.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.camera.featurecombinationquery/featurecombinationquery@1.6.2",
+   "name": "featurecombinationquery",
+   "group": "androidx.camera.featurecombinationquery",
+   "version": "1.6.2",
+   "purl": "pkg:maven/androidx.camera.featurecombinationquery/featurecombinationquery@1.6.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.collection/collection@1.4.2",
+   "name": "collection",
+   "group": "androidx.collection",
+   "version": "1.4.2",
+   "purl": "pkg:maven/androidx.collection/collection@1.4.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.collection/collection-jvm@1.4.2",
+   "name": "collection-jvm",
+   "group": "androidx.collection",
+   "version": "1.4.2",
+   "purl": "pkg:maven/androidx.collection/collection-jvm@1.4.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.collection/collection-ktx@1.4.2",
+   "name": "collection-ktx",
+   "group": "androidx.collection",
+   "version": "1.4.2",
+   "purl": "pkg:maven/androidx.collection/collection-ktx@1.4.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.concurrent/concurrent-futures@1.1.0",
+   "name": "concurrent-futures",
+   "group": "androidx.concurrent",
+   "version": "1.1.0",
+   "purl": "pkg:maven/androidx.concurrent/concurrent-futures@1.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.concurrent/concurrent-futures-ktx@1.1.0",
+   "name": "concurrent-futures-ktx",
+   "group": "androidx.concurrent",
+   "version": "1.1.0",
+   "purl": "pkg:maven/androidx.concurrent/concurrent-futures-ktx@1.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.coordinatorlayout/coordinatorlayout@1.0.0",
+   "name": "coordinatorlayout",
+   "group": "androidx.coordinatorlayout",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.coordinatorlayout/coordinatorlayout@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.core/core@1.17.0",
+   "name": "core",
+   "group": "androidx.core",
+   "version": "1.17.0",
+   "purl": "pkg:maven/androidx.core/core@1.17.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.core/core-backported-fixes@1.0.0",
+   "name": "core-backported-fixes",
+   "group": "androidx.core",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.core/core-backported-fixes@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.core/core-ktx@1.17.0",
+   "name": "core-ktx",
+   "group": "androidx.core",
+   "version": "1.17.0",
+   "purl": "pkg:maven/androidx.core/core-ktx@1.17.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.core/core-viewtree@1.0.0",
+   "name": "core-viewtree",
+   "group": "androidx.core",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.core/core-viewtree@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.cursoradapter/cursoradapter@1.0.0",
+   "name": "cursoradapter",
+   "group": "androidx.cursoradapter",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.cursoradapter/cursoradapter@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.customview/customview@1.1.0",
+   "name": "customview",
+   "group": "androidx.customview",
+   "version": "1.1.0",
+   "purl": "pkg:maven/androidx.customview/customview@1.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore@1.1.7",
+   "name": "datastore",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-android@1.1.7",
+   "name": "datastore-android",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-android@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-core@1.1.7",
+   "name": "datastore-core",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-core@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-core-android@1.1.7",
+   "name": "datastore-core-android",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-core-android@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-core-okio@1.1.7",
+   "name": "datastore-core-okio",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-core-okio@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-core-okio-jvm@1.1.7",
+   "name": "datastore-core-okio-jvm",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-core-okio-jvm@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences@1.1.7",
+   "name": "datastore-preferences",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-preferences@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences-android@1.1.7",
+   "name": "datastore-preferences-android",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-preferences-android@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences-core@1.1.7",
+   "name": "datastore-preferences-core",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-preferences-core@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences-core-android@1.1.7",
+   "name": "datastore-preferences-core-android",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-preferences-core-android@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences-external-protobuf@1.1.7",
+   "name": "datastore-preferences-external-protobuf",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-preferences-external-protobuf@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.datastore/datastore-preferences-proto@1.1.7",
+   "name": "datastore-preferences-proto",
+   "group": "androidx.datastore",
+   "version": "1.1.7",
+   "purl": "pkg:maven/androidx.datastore/datastore-preferences-proto@1.1.7",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.documentfile/documentfile@1.0.0",
+   "name": "documentfile",
+   "group": "androidx.documentfile",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.documentfile/documentfile@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.drawerlayout/drawerlayout@1.0.0",
+   "name": "drawerlayout",
+   "group": "androidx.drawerlayout",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.drawerlayout/drawerlayout@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.exifinterface/exifinterface@1.4.2",
+   "name": "exifinterface",
+   "group": "androidx.exifinterface",
+   "version": "1.4.2",
+   "purl": "pkg:maven/androidx.exifinterface/exifinterface@1.4.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.fragment/fragment@1.7.1",
+   "name": "fragment",
+   "group": "androidx.fragment",
+   "version": "1.7.1",
+   "purl": "pkg:maven/androidx.fragment/fragment@1.7.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.fragment/fragment-ktx@1.7.1",
+   "name": "fragment-ktx",
+   "group": "androidx.fragment",
+   "version": "1.7.1",
+   "purl": "pkg:maven/androidx.fragment/fragment-ktx@1.7.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.interpolator/interpolator@1.0.0",
+   "name": "interpolator",
+   "group": "androidx.interpolator",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.interpolator/interpolator@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.legacy/legacy-support-core-ui@1.0.0",
+   "name": "legacy-support-core-ui",
+   "group": "androidx.legacy",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.legacy/legacy-support-core-ui@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0",
+   "name": "legacy-support-core-utils",
+   "group": "androidx.legacy",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.legacy/legacy-support-core-utils@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-common@2.7.0",
+   "name": "lifecycle-common",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-common@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-common-java8@2.7.0",
+   "name": "lifecycle-common-java8",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-common-java8@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-livedata@2.7.0",
+   "name": "lifecycle-livedata",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-livedata@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-livedata-core@2.7.0",
+   "name": "lifecycle-livedata-core",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-livedata-core@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-livedata-core-ktx@2.7.0",
+   "name": "lifecycle-livedata-core-ktx",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-livedata-core-ktx@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-process@2.7.0",
+   "name": "lifecycle-process",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-process@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.7.0",
+   "name": "lifecycle-runtime",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.7.0",
+   "name": "lifecycle-runtime-ktx",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-runtime-ktx@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.7.0",
+   "name": "lifecycle-viewmodel",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-ktx@2.7.0",
+   "name": "lifecycle-viewmodel-ktx",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-ktx@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-savedstate@2.7.0",
+   "name": "lifecycle-viewmodel-savedstate",
+   "group": "androidx.lifecycle",
+   "version": "2.7.0",
+   "purl": "pkg:maven/androidx.lifecycle/lifecycle-viewmodel-savedstate@2.7.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.loader/loader@1.0.0",
+   "name": "loader",
+   "group": "androidx.loader",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.loader/loader@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.localbroadcastmanager/localbroadcastmanager@1.0.0",
+   "name": "localbroadcastmanager",
+   "group": "androidx.localbroadcastmanager",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.localbroadcastmanager/localbroadcastmanager@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-common@1.9.2",
+   "name": "media3-common",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-common@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-container@1.9.2",
+   "name": "media3-container",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-container@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-database@1.9.2",
+   "name": "media3-database",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-database@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-datasource@1.9.2",
+   "name": "media3-datasource",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-datasource@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-decoder@1.9.2",
+   "name": "media3-decoder",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-decoder@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-exoplayer@1.9.2",
+   "name": "media3-exoplayer",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-exoplayer@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-exoplayer-dash@1.9.2",
+   "name": "media3-exoplayer-dash",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-exoplayer-dash@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-exoplayer-hls@1.9.2",
+   "name": "media3-exoplayer-hls",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-exoplayer-hls@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-exoplayer-rtsp@1.9.2",
+   "name": "media3-exoplayer-rtsp",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-exoplayer-rtsp@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-exoplayer-smoothstreaming@1.9.2",
+   "name": "media3-exoplayer-smoothstreaming",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-exoplayer-smoothstreaming@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-extractor@1.9.2",
+   "name": "media3-extractor",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-extractor@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.media3/media3-muxer@1.9.2",
+   "name": "media3-muxer",
+   "group": "androidx.media3",
+   "version": "1.9.2",
+   "purl": "pkg:maven/androidx.media3/media3-muxer@1.9.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.preference/preference@1.2.1",
+   "name": "preference",
+   "group": "androidx.preference",
+   "version": "1.2.1",
+   "purl": "pkg:maven/androidx.preference/preference@1.2.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.print/print@1.0.0",
+   "name": "print",
+   "group": "androidx.print",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.print/print@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.profileinstaller/profileinstaller@1.3.1",
+   "name": "profileinstaller",
+   "group": "androidx.profileinstaller",
+   "version": "1.3.1",
+   "purl": "pkg:maven/androidx.profileinstaller/profileinstaller@1.3.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.recyclerview/recyclerview@1.0.0",
+   "name": "recyclerview",
+   "group": "androidx.recyclerview",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.recyclerview/recyclerview@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.savedstate/savedstate@1.2.1",
+   "name": "savedstate",
+   "group": "androidx.savedstate",
+   "version": "1.2.1",
+   "purl": "pkg:maven/androidx.savedstate/savedstate@1.2.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.savedstate/savedstate-ktx@1.2.1",
+   "name": "savedstate-ktx",
+   "group": "androidx.savedstate",
+   "version": "1.2.1",
+   "purl": "pkg:maven/androidx.savedstate/savedstate-ktx@1.2.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.slidingpanelayout/slidingpanelayout@1.2.0",
+   "name": "slidingpanelayout",
+   "group": "androidx.slidingpanelayout",
+   "version": "1.2.0",
+   "purl": "pkg:maven/androidx.slidingpanelayout/slidingpanelayout@1.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.startup/startup-runtime@1.1.1",
+   "name": "startup-runtime",
+   "group": "androidx.startup",
+   "version": "1.1.1",
+   "purl": "pkg:maven/androidx.startup/startup-runtime@1.1.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.swiperefreshlayout/swiperefreshlayout@1.0.0",
+   "name": "swiperefreshlayout",
+   "group": "androidx.swiperefreshlayout",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.swiperefreshlayout/swiperefreshlayout@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.tracing/tracing@1.3.0",
+   "name": "tracing",
+   "group": "androidx.tracing",
+   "version": "1.3.0",
+   "purl": "pkg:maven/androidx.tracing/tracing@1.3.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.tracing/tracing-android@1.3.0",
+   "name": "tracing-android",
+   "group": "androidx.tracing",
+   "version": "1.3.0",
+   "purl": "pkg:maven/androidx.tracing/tracing-android@1.3.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.tracing/tracing-ktx@1.3.0",
+   "name": "tracing-ktx",
+   "group": "androidx.tracing",
+   "version": "1.3.0",
+   "purl": "pkg:maven/androidx.tracing/tracing-ktx@1.3.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.transition/transition@1.4.1",
+   "name": "transition",
+   "group": "androidx.transition",
+   "version": "1.4.1",
+   "purl": "pkg:maven/androidx.transition/transition@1.4.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.vectordrawable/vectordrawable@1.1.0",
+   "name": "vectordrawable",
+   "group": "androidx.vectordrawable",
+   "version": "1.1.0",
+   "purl": "pkg:maven/androidx.vectordrawable/vectordrawable@1.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.vectordrawable/vectordrawable-animated@1.1.0",
+   "name": "vectordrawable-animated",
+   "group": "androidx.vectordrawable",
+   "version": "1.1.0",
+   "purl": "pkg:maven/androidx.vectordrawable/vectordrawable-animated@1.1.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.versionedparcelable/versionedparcelable@1.1.1",
+   "name": "versionedparcelable",
+   "group": "androidx.versionedparcelable",
+   "version": "1.1.1",
+   "purl": "pkg:maven/androidx.versionedparcelable/versionedparcelable@1.1.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.viewpager/viewpager@1.0.0",
+   "name": "viewpager",
+   "group": "androidx.viewpager",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.viewpager/viewpager@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.window/window@1.2.0",
+   "name": "window",
+   "group": "androidx.window",
+   "version": "1.2.0",
+   "purl": "pkg:maven/androidx.window/window@1.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.window/window-java@1.2.0",
+   "name": "window-java",
+   "group": "androidx.window",
+   "version": "1.2.0",
+   "purl": "pkg:maven/androidx.window/window-java@1.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/androidx.window.extensions.core/core@1.0.0",
+   "name": "core",
+   "group": "androidx.window.extensions.core",
+   "version": "1.0.0",
+   "purl": "pkg:maven/androidx.window.extensions.core/core@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.android.billingclient/billing@8.0.0",
+   "name": "billing",
+   "group": "com.android.billingclient",
+   "version": "8.0.0",
+   "purl": "pkg:maven/com.android.billingclient/billing@8.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-Android-SDK-License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.getkeepsafe.relinker/relinker@1.4.5",
+   "name": "relinker",
+   "group": "com.getkeepsafe.relinker",
+   "version": "1.4.5",
+   "purl": "pkg:maven/com.getkeepsafe.relinker/relinker@1.4.5",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.android.datatransport/transport-api@3.0.0",
+   "name": "transport-api",
+   "group": "com.google.android.datatransport",
+   "version": "3.0.0",
+   "purl": "pkg:maven/com.google.android.datatransport/transport-api@3.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.android.datatransport/transport-backend-cct@3.1.8",
+   "name": "transport-backend-cct",
+   "group": "com.google.android.datatransport",
+   "version": "3.1.8",
+   "purl": "pkg:maven/com.google.android.datatransport/transport-backend-cct@3.1.8",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.android.datatransport/transport-runtime@3.1.8",
+   "name": "transport-runtime",
+   "group": "com.google.android.datatransport",
+   "version": "3.1.8",
+   "purl": "pkg:maven/com.google.android.datatransport/transport-runtime@3.1.8",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.android.gms/play-services-base@18.5.0",
+   "name": "play-services-base",
+   "group": "com.google.android.gms",
+   "version": "18.5.0",
+   "purl": "pkg:maven/com.google.android.gms/play-services-base@18.5.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-Android-SDK-License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.android.gms/play-services-basement@18.9.0",
+   "name": "play-services-basement",
+   "group": "com.google.android.gms",
+   "version": "18.9.0",
+   "purl": "pkg:maven/com.google.android.gms/play-services-basement@18.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-Android-SDK-License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.android.gms/play-services-location@19.0.0",
+   "name": "play-services-location",
+   "group": "com.google.android.gms",
+   "version": "19.0.0",
+   "purl": "pkg:maven/com.google.android.gms/play-services-location@19.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-Android-SDK-License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.android.gms/play-services-places-placereport@17.0.0",
+   "name": "play-services-places-placereport",
+   "group": "com.google.android.gms",
+   "version": "17.0.0",
+   "purl": "pkg:maven/com.google.android.gms/play-services-places-placereport@17.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-Android-SDK-License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0",
+   "name": "play-services-tasks",
+   "group": "com.google.android.gms",
+   "version": "18.2.0",
+   "purl": "pkg:maven/com.google.android.gms/play-services-tasks@18.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-Android-SDK-License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.android.play/age-signals@0.0.4",
+   "name": "age-signals",
+   "group": "com.google.android.play",
+   "version": "0.0.4",
+   "purl": "pkg:maven/com.google.android.play/age-signals@0.0.4",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-Android-SDK-License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.android.play/core-common@2.0.4",
+   "name": "core-common",
+   "group": "com.google.android.play",
+   "version": "2.0.4",
+   "purl": "pkg:maven/com.google.android.play/core-common@2.0.4",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-Play-Core-SDK-ToS"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.auto.value/auto-value-annotations@1.6.3",
+   "name": "auto-value-annotations",
+   "group": "com.google.auto.value",
+   "version": "1.6.3",
+   "purl": "pkg:maven/com.google.auto.value/auto-value-annotations@1.6.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+   "name": "jsr305",
+   "group": "com.google.code.findbugs",
+   "version": "3.0.2",
+   "purl": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.code.gson/gson@2.13.2",
+   "name": "gson",
+   "group": "com.google.code.gson",
+   "version": "2.13.2",
+   "purl": "pkg:maven/com.google.code.gson/gson@2.13.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.crypto.tink/tink-android@1.23.0",
+   "name": "tink-android",
+   "group": "com.google.crypto.tink",
+   "version": "1.23.0",
+   "purl": "pkg:maven/com.google.crypto.tink/tink-android@1.23.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.dagger/dagger@2.59",
+   "name": "dagger",
+   "group": "com.google.dagger",
+   "version": "2.59",
+   "purl": "pkg:maven/com.google.dagger/dagger@2.59",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.41.0",
+   "name": "error_prone_annotations",
+   "group": "com.google.errorprone",
+   "version": "2.41.0",
+   "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.41.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.firebase/firebase-encoders@17.0.0",
+   "name": "firebase-encoders",
+   "group": "com.google.firebase",
+   "version": "17.0.0",
+   "purl": "pkg:maven/com.google.firebase/firebase-encoders@17.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.firebase/firebase-encoders-json@18.0.0",
+   "name": "firebase-encoders-json",
+   "group": "com.google.firebase",
+   "version": "18.0.0",
+   "purl": "pkg:maven/com.google.firebase/firebase-encoders-json@18.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.firebase/firebase-encoders-proto@16.0.0",
+   "name": "firebase-encoders-proto",
+   "group": "com.google.firebase",
+   "version": "16.0.0",
+   "purl": "pkg:maven/com.google.firebase/firebase-encoders-proto@16.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.flogger/flogger@0.6",
+   "name": "flogger",
+   "group": "com.google.flogger",
+   "version": "0.6",
+   "purl": "pkg:maven/com.google.flogger/flogger@0.6",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.flogger/flogger-system-backend@0.6",
+   "name": "flogger-system-backend",
+   "group": "com.google.flogger",
+   "version": "0.6",
+   "purl": "pkg:maven/com.google.flogger/flogger-system-backend@0.6",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.guava/failureaccess@1.0.3",
+   "name": "failureaccess",
+   "group": "com.google.guava",
+   "version": "1.0.3",
+   "purl": "pkg:maven/com.google.guava/failureaccess@1.0.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.guava/guava@33.5.0-android",
+   "name": "guava",
+   "group": "com.google.guava",
+   "version": "33.5.0-android",
+   "purl": "pkg:maven/com.google.guava/guava@33.5.0-android",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+   "name": "listenablefuture",
+   "group": "com.google.guava",
+   "version": "9999.0-empty-to-avoid-conflict-with-guava",
+   "purl": "pkg:maven/com.google.guava/listenablefuture@9999.0-empty-to-avoid-conflict-with-guava",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.j2objc/j2objc-annotations@3.1",
+   "name": "j2objc-annotations",
+   "group": "com.google.j2objc",
+   "version": "3.1",
+   "purl": "pkg:maven/com.google.j2objc/j2objc-annotations@3.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.mediapipe/tasks-core@0.10.29",
+   "name": "tasks-core",
+   "group": "com.google.mediapipe",
+   "version": "0.10.29",
+   "purl": "pkg:maven/com.google.mediapipe/tasks-core@0.10.29",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.mediapipe/tasks-vision@0.10.29",
+   "name": "tasks-vision",
+   "group": "com.google.mediapipe",
+   "version": "0.10.29",
+   "purl": "pkg:maven/com.google.mediapipe/tasks-vision@0.10.29",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.protobuf/protobuf-javalite@4.26.1",
+   "name": "protobuf-javalite",
+   "group": "com.google.protobuf",
+   "version": "4.26.1",
+   "purl": "pkg:maven/com.google.protobuf/protobuf-javalite@4.26.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.squareup.okio/okio@3.4.0",
+   "name": "okio",
+   "group": "com.squareup.okio",
+   "version": "3.4.0",
+   "purl": "pkg:maven/com.squareup.okio/okio@3.4.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.squareup.okio/okio-jvm@3.4.0",
+   "name": "okio-jvm",
+   "group": "com.squareup.okio",
+   "version": "3.4.0",
+   "purl": "pkg:maven/com.squareup.okio/okio-jvm@3.4.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "name": "arm64_v8a_release",
+   "group": "io.flutter",
+   "version": "1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "purl": "pkg:maven/io.flutter/arm64_v8a_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "name": "armeabi_v7a_release",
+   "group": "io.flutter",
+   "version": "1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "purl": "pkg:maven/io.flutter/armeabi_v7a_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "name": "flutter_embedding_release",
+   "group": "io.flutter",
+   "version": "1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "purl": "pkg:maven/io.flutter/flutter_embedding_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/io.flutter/x86_64_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "name": "x86_64_release",
+   "group": "io.flutter",
+   "version": "1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "purl": "pkg:maven/io.flutter/x86_64_release@1.0.0-af7e796e161ae0bb1ff0758c71a7105418bd9ded",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/jakarta.inject/jakarta.inject-api@2.0.1",
+   "name": "jakarta.inject-api",
+   "group": "jakarta.inject",
+   "version": "2.0.1",
+   "purl": "pkg:maven/jakarta.inject/jakarta.inject-api@2.0.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/javax.inject/javax.inject@1",
+   "name": "javax.inject",
+   "group": "javax.inject",
+   "version": "1",
+   "purl": "pkg:maven/javax.inject/javax.inject@1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.checkerframework/checker-compat-qual@2.5.3",
+   "name": "checker-compat-qual",
+   "group": "org.checkerframework",
+   "version": "2.5.3",
+   "purl": "pkg:maven/org.checkerframework/checker-compat-qual@2.5.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "GPL-2.0-with-classpath-exception"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains/annotations@23.0.0",
+   "name": "annotations",
+   "group": "org.jetbrains",
+   "version": "23.0.0",
+   "purl": "pkg:maven/org.jetbrains/annotations@23.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-android-extensions-runtime@1.9.22",
+   "name": "kotlin-android-extensions-runtime",
+   "group": "org.jetbrains.kotlin",
+   "version": "1.9.22",
+   "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-android-extensions-runtime@1.9.22",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-bom@1.8.0",
+   "name": "kotlin-bom",
+   "group": "org.jetbrains.kotlin",
+   "version": "1.8.0",
+   "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-bom@1.8.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-parcelize-runtime@1.9.22",
+   "name": "kotlin-parcelize-runtime",
+   "group": "org.jetbrains.kotlin",
+   "version": "1.9.22",
+   "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-parcelize-runtime@1.9.22",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.4.10",
+   "name": "kotlin-stdlib",
+   "group": "org.jetbrains.kotlin",
+   "version": "2.4.10",
+   "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib@2.4.10",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk7@1.8.0",
+   "name": "kotlin-stdlib-jdk7",
+   "group": "org.jetbrains.kotlin",
+   "version": "1.8.0",
+   "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk7@1.8.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@1.8.0",
+   "name": "kotlin-stdlib-jdk8",
+   "group": "org.jetbrains.kotlin",
+   "version": "1.8.0",
+   "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib-jdk8@1.8.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlinx/atomicfu@0.28.0",
+   "name": "atomicfu",
+   "group": "org.jetbrains.kotlinx",
+   "version": "0.28.0",
+   "purl": "pkg:maven/org.jetbrains.kotlinx/atomicfu@0.28.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlinx/atomicfu-jvm@0.28.0",
+   "name": "atomicfu-jvm",
+   "group": "org.jetbrains.kotlinx",
+   "version": "0.28.0",
+   "purl": "pkg:maven/org.jetbrains.kotlinx/atomicfu-jvm@0.28.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.9.0",
+   "name": "kotlinx-coroutines-android",
+   "group": "org.jetbrains.kotlinx",
+   "version": "1.9.0",
+   "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-android@1.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.9.0",
+   "name": "kotlinx-coroutines-bom",
+   "group": "org.jetbrains.kotlinx",
+   "version": "1.9.0",
+   "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-bom@1.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.9.0",
+   "name": "kotlinx-coroutines-core",
+   "group": "org.jetbrains.kotlinx",
+   "version": "1.9.0",
+   "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core@1.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0",
+   "name": "kotlinx-coroutines-core-jvm",
+   "group": "org.jetbrains.kotlinx",
+   "version": "1.9.0",
+   "purl": "pkg:maven/org.jetbrains.kotlinx/kotlinx-coroutines-core-jvm@1.9.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/org.jspecify/jspecify@1.0.0",
+   "name": "jspecify",
+   "group": "org.jspecify",
+   "version": "1.0.0",
+   "purl": "pkg:maven/org.jspecify/jspecify@1.0.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "machine-learning-model",
+   "bom-ref": "ostinato:model:pose_landmarker_full:float16/1",
+   "name": "pose_landmarker_full",
+   "version": "float16/1",
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1"
+    }
+   ],
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "model"
+    },
+    {
+     "name": "ostinato:file",
+     "value": "assets/models/pose_landmarker_full.v1.task"
+    },
+    {
+     "name": "ostinato:source-url",
+     "value": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "ostinato:font:HankenGrotesk",
+   "name": "Hanken Grotesk",
+   "version": "pinned",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "OFL-1.1"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "6343cd88c58a6c2f1156bbb86882e0c3f04db34be2bc66e7a294ef5c0a55f4f5"
+    }
+   ],
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "font"
+    },
+    {
+     "name": "ostinato:file",
+     "value": "HankenGrotesk-Medium.ttf"
+    },
+    {
+     "name": "ostinato:file",
+     "value": "HankenGrotesk-Regular.ttf"
+    },
+    {
+     "name": "ostinato:file",
+     "value": "HankenGrotesk-SemiBold.ttf"
+    }
+   ]
+  },
+  {
+   "type": "data",
+   "bom-ref": "ostinato:font:IBMPlexMono",
+   "name": "IBM Plex Mono",
+   "version": "pinned",
+   "scope": "required",
+   "licenses": [
+    {
+     "license": {
+      "id": "OFL-1.1"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ccde6e24d2f07f518ab9860bb438d768dade104dd9f4a5e8c7442885ff4bad81"
+    }
+   ],
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "font"
+    },
+    {
+     "name": "ostinato:file",
+     "value": "IBMPlexMono-Medium.ttf"
+    }
+   ]
+  }
+ ]
+}
