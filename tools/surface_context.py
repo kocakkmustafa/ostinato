@@ -3,9 +3,39 @@
 Unrecognised expressions retain the default locale/unknown-hand checks. Context
 only classifies a string for one rule; every honesty rule still sees its text.
 """
+import bisect
+import functools
 import re
 
 LITERAL = re.compile(r"'((?:[^'\\\n]|\\.)*)'|\"((?:[^\"\\\n]|\\.)*)\"")
+
+
+def line_numbers(source):
+    """`position -> source.count('\\n', 0, position) + 1`, one linear pass.
+
+    OST-142: the per-literal `source.count('\\n', 0, position)` rescanned the
+    prefix every time (quadratic: ~50 s of the gate on a 2 MB catalog). Same
+    answer, O(log n) per query. Defined for 0 <= position <= len(source) (every
+    caller passes `match.start()` or a literal start; a negative position had
+    the slice meaning in `count`, which is not reproduced).
+    """
+    newlines, i = [], source.find('\n')
+    while i != -1:
+        newlines.append(i)
+        i = source.find('\n', i + 1)
+    return lambda position: bisect.bisect_left(newlines, position) + 1
+
+
+def _text_before(source, start, window=64):
+    """The tail (at most `window` chars) of `source[:start].rstrip()`.
+
+    OST-142: `source[:start].rstrip()` copied the whole prefix per call
+    (quadratic). Every caller looks only at the last few characters.
+    """
+    end = start
+    while end > 0 and source[end - 1].isspace():
+        end -= 1
+    return source[max(0, end - window):end]
 
 
 def _string(source, start):
@@ -41,7 +71,8 @@ def _string(source, start):
     return len(source), text, nested
 
 
-def dart_literals(source):
+@functools.lru_cache(maxsize=32)
+def _dart_literals(source):
     tokens, i = [], 0
     while i < len(source):
         if source[i] in "'\"":
@@ -51,7 +82,13 @@ def dart_literals(source):
             i = end
         else:
             i += 1
-    return sorted(tokens)
+    return tuple(sorted(tokens))
+
+
+def dart_literals(source):
+    # OST-142: the same source (2 MB `app_message_ids.dart`) was re-lexed ~900 times by
+    # different rules; lex once, hand out a fresh list (callers may own it).
+    return list(_dart_literals(source))
 
 
 def merged_dart_literals(source):
@@ -117,7 +154,7 @@ def pair_ranges(source, name, turkish_index, arity=None, named=()):
     positional = arity or turkish_index + 1
     for match in re.finditer(r'\b' + re.escape(name) + r'\s*\(', source):
         # A method with the same spelling is not the imported dispatcher.
-        if source[:match.start()].rstrip().endswith('.'):
+        if _text_before(source, match.start()).endswith('.'):
             continue
         args = arguments(source, source.index('(', match.start()))
         if len(args) < positional:
@@ -328,7 +365,7 @@ def without_labelled_turkish_quote(text):
 
 
 def _condition_start(source, start):
-    before = source[:start].rstrip()
+    before = _text_before(source, start)
     if not before or before[-1] in '(,:{[' or re.search(r'\breturn$', before):
         return True
     if before.endswith('=>'):
@@ -352,21 +389,44 @@ def _expression_end(source, start):
     return len(source)
 
 
-def _block(source, position):
-    stack, i = [], 0
-    while i < position:
+@functools.lru_cache(maxsize=16)
+def _block_index(source):
+    """One pass over `source`: every `{` outside a string, its enclosing `{`, its `}`.
+
+    OST-142: `_block` rescanned the source from 0 for every query (quadratic).
+    The innermost unclosed `{` before a position is found from this index.
+    """
+    openers, parent, closed_at, stack, i = [], {}, {}, [], 0
+    while i < len(source):
         if source[i] in "'\"":
             i = _string(source, i)[0]
             continue
         if source[i] == '{':
+            parent[i] = stack[-1] if stack else None
             stack.append(i)
+            openers.append(i)
         elif source[i] == '}' and stack:
-            stack.pop()
+            closed_at[stack.pop()] = i
         i += 1
-    if not stack:
+    return openers, parent, closed_at
+
+
+@functools.lru_cache(maxsize=4096)
+def _arguments_spans(source, opening):
+    return tuple(arguments(source, opening))
+
+
+def _block(source, position):
+    # Same answer as the original scan of `source[:position]` (stack of `{` not
+    # yet closed by a `}` at an index < position; `}` on an empty stack ignored).
+    openers, parent, closed_at = _block_index(source)
+    k = bisect.bisect_left(openers, position) - 1
+    opening = openers[k] if k >= 0 else None
+    while opening is not None and opening in closed_at and closed_at[opening] < position:
+        opening = parent[opening]
+    if opening is None:
         return 0, len(source)
-    opening = stack[-1]
-    spans = arguments(source, opening)
+    spans = _arguments_spans(source, opening)
     return opening, spans[-1][1] + 1 if spans else position
 
 
@@ -598,7 +658,8 @@ def dart_turkish_ranges(source, *, localized_guard, study_guard=False,
 
 
 def literals_in_ranges(source, ranges):
-    return {(source.count('\n', 0, start) + 1, text, start)
+    line = line_numbers(source)
+    return {(line(start), text, start)
             for start, end, text in merged_dart_literals(source)
             if any(a <= start and end <= b for a, b in ranges)}
 
@@ -910,7 +971,7 @@ def message_id_map(source):
         cursor = end
     if (remainder + source[cursor:]).strip():
         return None
-    line = lambda position: source.count('\n', 0, position) + 1
+    line = line_numbers(source)
     keys, plural, by_id, plural_by_id = [], [], {}, {}
     for a, b in found[0][2]:
         entry = source[a:b]
