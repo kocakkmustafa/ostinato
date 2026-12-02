@@ -17,6 +17,18 @@ Future<void> main(List<String> args) async {
       // native_toolchain_rust `--locked` GEÇİRMEZ (kaynak okundu, 1.0.4+0):
       // Cargo.lock dışına çıkılırsa derleme sessizce başka sürüm çözmesin.
       extraCargoBuildArgs: <String>['--locked'],
+      // Android 16 KB sayfa (Google Play 2027-02-01): NDK r28+ bağlayıcı varsayılanı
+      // 16 KB, r27 ve eskisi 4 KB. Flutter hook'a o makinenin NDK'sini verir
+      // (build.gradle.kts `ndkVersion` DEĞİL): CI 2026-12-02'de runner NDK'siyle
+      // arm64-v8a/x86_64 `libostinato_native.so` PT_LOAD hizası 4096 çıktı, yerelde
+      // (NDK 30) 16384. Hizayı NDK'ye bırakmamak için bayrak AÇIKÇA verilir
+      // (yalnız 64-bit hedefler; armeabi-v7a 32-bit, şart dışı).
+      extraCargoEnvironmentVariables: <String, String>{
+        'CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS':
+            '-C link-arg=-Wl,-z,max-page-size=16384',
+        'CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS':
+            '-C link-arg=-Wl,-z,max-page-size=16384',
+      },
     ).run(input: input, output: output);
   });
 }
