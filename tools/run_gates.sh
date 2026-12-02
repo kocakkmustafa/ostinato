@@ -144,6 +144,9 @@ run "koşum envanteri (kapsam)"       python3 tools/validate_runner_inventory.py
 run "CI kapsaması (kapı ↔ iş)"       python3 tools/check_gate_ci_coverage.py
 run "CI kapsama kapısı öz-testi"     python3 tools/check_gate_ci_coverage.py --selftest
 run "kapsama tabanı öz-testi"        python3 -B -m unittest discover -s tools -p test_check_coverage.py
+run "coverage:ignore bekçisi (OST-145)"  python3 tools/check_coverage_ignore.py
+run "coverage:ignore bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_coverage_ignore.py
+run "MUT-A hijyeni (izlenen dosya kirlenmez)" python3 -B -m unittest discover -s tools -p test_gate_mutation_hygiene.py
 run "hasat fikstürü: yeşil + sabotajda kırmızı" python3 -B -m unittest discover -s tools -p test_harvest_source.py
 run "gizlilik manifesti ↔ kod"       python3 tools/validate_privacy_manifest.py
 run "gizlilik kapısı öz-testi"       python3 tools/validate_privacy_manifest.py --selftest
@@ -163,6 +166,7 @@ run_heavy "MUT-A log öz-testi (doluyor mu)" python3 tools/gate_mutation_test.py
 run "pozitif ikiz (kapı desenleri)"   bash -c 'python3 tools/validate_surface_honesty.py --selftest && python3 tools/validate_color_tokens.py --selftest'
 run "l10n vaat taraması öz-testi"     python3 -B -m unittest discover -s tools -p test_l10n_promise_guard.py
 run "yüzey dürüstlüğü (vaat+yetenek)" python3 tools/validate_surface_honesty.py
+run "yüzey bekçisi hız düzeltmesi (eski=yeni, OST-142)" python3 -B -m unittest discover -s tools -p test_surface_context_speed.py
 run "renk token kapısı öz-testi (pozitif kontrol + hedef kapsama)" python3 -B -m unittest discover -s tools -p test_validate_color_tokens.py
 run "renk token kapısı"               python3 tools/validate_color_tokens.py
 run "kapsam-dışı listesi (türetim)"   python3 tools/gen_out_of_scope.py --check

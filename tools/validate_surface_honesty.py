@@ -52,7 +52,7 @@ from surface_context import (body_side_allowed, dart_hand_context,
                              merged_dart_literals, paired_json_contexts,
                              preference_payload_role, MESSAGE_ID_FILE,
                              dart_unescape, forwarded_dispatcher_proven,
-                             message_id_map, catalog_parity,
+                             message_id_map, catalog_parity, line_numbers,
                              without_labelled_turkish_quote)
 
 # ── A: vaat dili ────────────────────────────────────────────────────────────
@@ -129,6 +129,9 @@ L10N_PROMISE_APPROVED_FILE = "tools/l10n_promise_approved.v1.json"
 L10N_PROMISE_LABELS = ("ders", "kisit")
 L10N_FOREIGN_PATTERNS = [(p, l) for p, l in PROMISE_PATTERNS
                          if re.match(r"^[a-z]{2}: ", l)]
+#: OST-142: aynı desenler bir kez derlenir (290 bin `re.search(p, …)` çağrısı `re` önbelleğini
+#: her seferinde sorguluyordu); karar aynı: `re.search(p, text, re.IGNORECASE)`.
+_L10N_FOREIGN_COMPILED = [(re.compile(p, re.IGNORECASE), l) for p, l in L10N_FOREIGN_PATTERNS]
 
 
 def load_l10n_promise_approved(path=L10N_PROMISE_APPROVED_FILE):
@@ -151,8 +154,8 @@ def l10n_promise_hits(catalogs):
             # Çoğul girdileri {zero,one,…} sözlüktür: her biçim metni taranır.
             forms = value.values() if isinstance(value, dict) else [value]
             for text in forms:
-                label = next((l for p, l in L10N_FOREIGN_PATTERNS
-                              if re.search(p, text, re.IGNORECASE)), None)
+                label = next((l for p, l in _L10N_FOREIGN_COMPILED
+                              if p.search(text)), None)
                 if label:
                     hits.setdefault(key, []).append((locale, label))
                     break
@@ -1221,9 +1224,10 @@ def dart_surface_strings():
     for root in DART_ROOTS:
         for path in sorted(Path(root).rglob("*.dart")):
             src = strip_dart_comments(path.read_text(encoding="utf-8"))
+            line = line_numbers(src)  # OST-142: was `src.count('\n', 0, start)` per literal (quadratic)
             for start, _, text in merged_dart_literals(src):
                 if text:
-                    yield str(path), src.count('\n', 0, start) + 1, text
+                    yield str(path), line(start), text
 
 
 def guarded_turkish_catalog_literals(dart_raw, source_text=None, precise=False):
@@ -1295,7 +1299,8 @@ def guarded_turkish_catalog_literals(dart_raw, source_text=None, precise=False):
     if end < 0:
         return set()
     if precise:
-        return [(f'{path}:{src.count(chr(10), 0, start) + 1}', text)
+        line = line_numbers(src)
+        return [(f'{path}:{line(start)}', text)
                 for start, stop, text in merged_dart_literals(src)
                 if marker.end() <= start and stop <= end]
     start_line = src.count("\n", 0, marker.end()) + 1
