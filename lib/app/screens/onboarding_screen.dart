@@ -310,13 +310,6 @@ class _ScopeStep extends StatelessWidget {
         value: '↻',
         label: uiText(context, V1HomeCopy.scopeStreak),
       ),
-      // The pre-v1 written lessons are not linked in the v1 store build.
-      if (ostinatoLegacyWrittenCoursesVisible)
-        _FactRow(
-          key: const Key('onboarding-fact-written'),
-          value: '¶',
-          label: uiText(context, V1HomeCopy.scopeWritten),
-        ),
     ],
   );
 }

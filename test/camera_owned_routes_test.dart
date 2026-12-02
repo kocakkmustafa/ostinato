@@ -9,7 +9,6 @@ import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
-import 'package:ostinato/app/guitar_journey.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/setup_check_screen.dart';
@@ -27,7 +26,6 @@ void main() {
   late List<CameraPoseSource> sources;
 
   setUpAll(() async {
-    await GuitarJourneyCourse.load();
     repo = await ContentRepository.load();
     cue = await CueTextResolver.load();
     guitar = repo.disciplines.firstWhere((discipline) => discipline.id == 'guitar');

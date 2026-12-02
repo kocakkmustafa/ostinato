@@ -13,7 +13,6 @@ import 'app/app_theme.dart';
 import 'app/design/ostinato_theme.dart' show ostinatoAppBuilder;
 import 'app/membership_resume.dart';
 import 'app/app_theme_preferences.dart';
-import 'app/guitar_journey.dart';
 import 'app/onboarding_store.dart';
 import 'app/practice/display/practice_display_preferences.dart';
 import 'app/motion_account_bootstrap.dart';
@@ -84,16 +83,12 @@ class OstinatoApp extends StatefulWidget {
     super.key,
     this.store = const FileOnboardingStore(),
     this.accountConnection,
-    this.guitarCourseBundle,
     PracticeAudioNavigatorHost? audioNavigatorHost,
   }) : _audioNavigatorHost = audioNavigatorHost;
 
   final OnboardingStore store;
   final AccountConnection? accountConnection;
 
-  /// Allows the packaged guitar-course gate to be probed without mutating
-  /// Flutter's global rootBundle. Production uses the bundled asset bytes.
-  final AssetBundle? guitarCourseBundle;
   // Route widgets cannot read the root authority through an inherited scope.
   final PracticeAudioNavigatorHost? _audioNavigatorHost;
 
@@ -197,7 +192,6 @@ class _OstinatoAppState extends State<OstinatoApp> {
   }
 
   late final Future<_Boot> _load = (() async {
-    await GuitarJourneyCourse.load(bundle: widget.guitarCourseBundle);
     return (
       await ContentRepository.load(),
       await CueTextResolver.load(),
