@@ -1,0 +1,174 @@
+"""check_licenses: yasak aile, sınıflanamayan metin ve bayat SBOM KIRMIZI; temiz girdi yeşil (OST-076)."""
+
+import contextlib
+import hashlib
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import check_licenses as cl
+
+MIT = (
+    "MIT License\n\nCopyright (c) 2024 Someone\n\nPermission is hereby granted, free of charge, "
+    "to any person obtaining a copy of this software and associated documentation files (the "
+    "\"Software\"), to deal in the Software without restriction, including without limitation "
+    "the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell "
+    "copies of the Software.\n"
+)
+BSD3 = (
+    "Copyright 2013 The Flutter Authors. All rights reserved.\n\nRedistribution and use in "
+    "source and binary forms, with or without modification, are permitted provided that the "
+    "following conditions are met:\n * Neither the name of Google Inc. nor the names of its "
+    "contributors may be used to endorse or promote products derived from this software.\n"
+)
+APACHE = (
+    "                                 Apache License\n                           Version 2.0, "
+    "January 2004\n                        http://www.apache.org/licenses/\n"
+)
+MPL2 = "Mozilla Public License Version 2.0\n==================================\n"
+GPL3 = (
+    "                    GNU GENERAL PUBLIC LICENSE\n                       Version 3, 29 June "
+    "2007\n\n Copyright (C) 2007 Free Software Foundation, Inc.\n"
+)
+AGPL3 = (
+    "                    GNU AFFERO GENERAL PUBLIC LICENSE\n                       Version 3, "
+    "19 November 2007\n"
+)
+LGPL21 = (
+    "                  GNU LESSER GENERAL PUBLIC LICENSE\n                       Version 2.1, "
+    "February 1999\n"
+)
+MYSTERY = "This software is provided for internal use only. Ask the author.\n"
+
+POLICY = {
+    "deny": ["GPL-*", "AGPL-*", "LGPL-*", "SSPL-*", "CC-*-NC*"],
+    "unknown_denied": True,
+    "exceptions": [],
+}
+
+
+def comp(name, text, version="1.0.0"):
+    return {"name": name, "version": version, "licenseText": text}
+
+
+class ClassifyTest(unittest.TestCase):
+    def test_known_families(self):
+        self.assertEqual(cl.classify(MIT), {"MIT"})
+        self.assertEqual(cl.classify(BSD3), {"BSD-3-Clause"})
+        self.assertEqual(cl.classify(APACHE), {"Apache-2.0"})
+        self.assertEqual(cl.classify(MPL2), {"MPL-2.0"})
+        self.assertEqual(cl.classify(GPL3), {"GPL-3.0"})
+        self.assertEqual(cl.classify(AGPL3), {"AGPL-3.0"})
+        self.assertEqual(cl.classify(LGPL21), {"LGPL-2.1"})
+
+    def test_unknown_text_is_empty(self):
+        self.assertEqual(cl.classify(MYSTERY), set())
+
+
+class PolicyTest(unittest.TestCase):
+    def v(self, comps, policy=POLICY):
+        return cl.violations(comps, policy)
+
+    def test_clean_components_are_green(self):
+        self.assertEqual(self.v([comp("a", MIT), comp("b", BSD3), comp("c", APACHE), comp("d", MPL2)]), [])
+
+    def test_fake_gpl3_is_red(self):
+        self.assertTrue(self.v([comp("evil", GPL3)]))
+
+    def test_fake_agpl3_is_red(self):
+        self.assertTrue(self.v([comp("evil", AGPL3)]))
+
+    def test_fake_lgpl21_is_red(self):
+        self.assertTrue(self.v([comp("evil", LGPL21)]))
+
+    def test_unclassifiable_text_is_red(self):
+        out = self.v([comp("mystery", MYSTERY)])
+        self.assertTrue(out)
+        self.assertIn("bilinmiyor", out[0])
+
+    def test_declared_spdx_id_is_checked_too(self):
+        c = {"name": "x", "version": "1", "licenses": [{"license": {"id": "GPL-3.0-only"}}]}
+        self.assertTrue(self.v([c]))
+        ok = {"name": "y", "version": "1", "licenses": [{"license": {"id": "MIT"}}]}
+        self.assertEqual(self.v([ok]), [])
+
+    def test_exception_is_per_package_and_version_with_reason(self):
+        pol = dict(POLICY, exceptions=[{"package": "gtk", "version": "1.0.0",
+                                        "reason": "yalnız Linux eklentisi", "date": "2026-12-02"}])
+        mpl_like = comp("gtk", GPL3)
+        self.assertEqual(self.v([mpl_like], pol), [])
+        self.assertTrue(self.v([comp("gtk", GPL3, version="2.0.0")], pol))  # başka sürüm: istisna YOK
+        no_reason = dict(POLICY, exceptions=[{"package": "gtk", "version": "1.0.0"}])
+        self.assertTrue(self.v([mpl_like], no_reason))  # gerekçesiz istisna geçersiz
+
+
+def sbom_with_digest(root, rel, digest):
+    return {"metadata": {"properties": [{"name": f"ostinato:input-sha256:{rel}", "value": digest}]}}
+
+
+class FreshnessTest(unittest.TestCase):
+    def test_stale_sbom_is_red_and_fresh_is_green(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "pubspec.lock").write_text("a", encoding="utf-8")
+            good = hashlib.sha256(b"a").hexdigest()
+            bad = hashlib.sha256(b"b").hexdigest()
+            self.assertEqual(cl.stale(sbom_with_digest(d, "pubspec.lock", good), d), [])
+            out = cl.stale(sbom_with_digest(d, "pubspec.lock", bad), d)
+            self.assertTrue(out)
+            self.assertIn("pubspec.lock", out[0])
+
+    def test_sbom_without_input_digests_is_stale(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(cl.stale({"metadata": {}}, d))
+
+    def test_missing_input_file_is_stale(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertTrue(cl.stale(sbom_with_digest(d, "yok.lock", "00"), d))
+
+
+class CliTest(unittest.TestCase):
+    def run_cli(self, sbom, root, policy=POLICY):
+        with tempfile.TemporaryDirectory() as t:
+            sp, pp = Path(t) / "sbom.json", Path(t) / "policy.json"
+            if sbom is not None:
+                sp.write_text(json.dumps(sbom), encoding="utf-8")
+            pp.write_text(json.dumps(policy), encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                code = cl.main(["check_licenses.py", "--sbom", str(sp), "--policy", str(pp),
+                                "--root", str(root)])
+            return code, out.getvalue()
+
+    def make(self, root, components, digest_ok=True):
+        (Path(root) / "pubspec.lock").write_text("a", encoding="utf-8")
+        digest = hashlib.sha256(b"a").hexdigest() if digest_ok else "0" * 64
+        return {"components": components,
+                "metadata": {"properties": [{"name": "ostinato:input-sha256:pubspec.lock",
+                                             "value": digest}]}}
+
+    def test_clean_fresh_sbom_is_green(self):
+        with tempfile.TemporaryDirectory() as d:
+            code, out = self.run_cli(self.make(d, [comp("a", MIT)]), d)
+        self.assertEqual(code, 0, out)
+
+    def test_gpl_component_is_nonzero(self):
+        with tempfile.TemporaryDirectory() as d:
+            code, out = self.run_cli(self.make(d, [comp("evil", GPL3)]), d)
+        self.assertNotEqual(code, 0, out)
+
+    def test_stale_sbom_is_nonzero_with_hint(self):
+        with tempfile.TemporaryDirectory() as d:
+            code, out = self.run_cli(self.make(d, [comp("a", MIT)], digest_ok=False), d)
+        self.assertNotEqual(code, 0, out)
+        self.assertIn("tools/gen_sbom.sh", out)
+
+    def test_missing_or_empty_sbom_is_not_green(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertNotEqual(self.run_cli(None, d)[0], 0)
+            self.assertNotEqual(self.run_cli(self.make(d, []), d)[0], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "$note": "Lisans politikası (OST-076, karar D-6, Kılavuz §4 K11). Yasak: GPL/AGPL/LGPL ailesi, SSPL, CC-*-NC; sınıflanamayan metin ('bilinmiyor') yasak. İstisna YALNIZ paket@sürüm + gerekçe + tarih satırıdır; aile geneli istisna yoktur. Bu dosya hukuki görüş DEĞİLDİR: 'yasak aile 0, şu kapsamda' bir ölçümdür. Rust yanı: rust/deny.toml (R0, Rust kolu) bu listeyle aynı yasak aileyi taşımalıdır.",
+  "deny": ["GPL-*", "AGPL-*", "LGPL-*", "SSPL-*", "CC-*-NC*"],
+  "unknown_denied": true,
+  "exceptions": []
+}
