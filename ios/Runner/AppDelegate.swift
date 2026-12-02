@@ -10,10 +10,6 @@ import video_player_avfoundation
   private var audioEvents: FlutterEventChannel?
   private var practiceAudioMethods: FlutterMethodChannel?
   private var audioEnvironmentMethods: FlutterMethodChannel?
-  #if DEBUG
-  private var qaVideoMethods: FlutterMethodChannel?
-  private var qaVideoProbe: QASilentVideoProbeHandler?
-  #endif
 
   override func application(
     _ application: UIApplication,
@@ -35,10 +31,6 @@ import video_player_avfoundation
     audioEvents?.setStreamHandler(nil)
     practiceAudioMethods?.setMethodCallHandler(nil)
     audioEnvironmentMethods?.setMethodCallHandler(nil)
-    #if DEBUG
-    qaVideoProbe?.invalidate()
-    qaVideoMethods?.setMethodCallHandler(nil)
-    #endif
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     // Bind only the plugin published by this exact implicit engine. A missing
     // plugin or rejected install leaves native video creation denied.
@@ -84,16 +76,6 @@ import video_player_avfoundation
       guard call.method == "read" else { result(FlutterMethodNotImplemented); return }
       result(AudioEnvironmentReport.read())
     }
-    #if DEBUG
-    let probe = QASilentVideoProbeHandler()
-    qaVideoProbe = probe
-    qaVideoMethods = FlutterMethodChannel(name: QASilentVideoProbeHandler.channelName,
-                                          binaryMessenger: messenger)
-    qaVideoMethods?.setMethodCallHandler { [weak probe] call, result in
-      guard let probe = probe else { result(false); return }
-      probe.handle(call, result: result)
-    }
-    #endif
   }
 }
 
