@@ -4,11 +4,15 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:motion_account/motion_account.dart';
+import 'package:motion_entitlements/motion_entitlements.dart';
+import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
@@ -18,6 +22,7 @@ import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato/main.dart';
 import 'package:ostinato_posture/ostinato_posture.dart' show SurfaceState;
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/ux_05f_rig.dart';
 
@@ -86,6 +91,45 @@ final class _ScriptMirror implements MirrorCamera {
   Widget preview() => const SizedBox(key: Key('script-preview'), height: 40);
   @override
   Future<void> close() async {}
+}
+
+/// Üyelik sayfasının sahte hesap/mağaza bağımlılıkları —
+/// `test/ostinato_membership_test.dart`taki desenin aynısı (aynı sahte
+/// `MotionAccountClient` kalıbı); ağ yok, ödeme yok, `.invalid` alan adı.
+final class _MembershipStore implements PurchaseAdapter {
+  @override
+  Stream<StorePurchaseUpdate> get updates => const Stream.empty();
+  @override
+  Future<List<StoreProductRef>> fetchProducts(List<String> productIds) async =>
+      const <StoreProductRef>[];
+  @override
+  Future<void> startPurchase(StoreProductRef offer) async =>
+      throw StateError('yürüyüş satın alma BAŞLATMAMALI');
+  @override
+  Future<void> restore() async =>
+      throw StateError('yürüyüş geri yükleme BAŞLATMAMALI');
+  @override
+  Future<void> complete(StorePurchaseUpdate update) async {}
+}
+
+final class _MembershipServer implements ServerAdapter {
+  @override
+  Future<EntitlementStatus?> verify(StorePurchaseEvidence evidence) async =>
+      null;
+}
+
+final class _FakeAccount extends MotionAccountClient {
+  _FakeAccount(SupabaseClient client)
+      : super(
+          supabase: client,
+          app: MotionApp.ostinato,
+          emailRedirectTo: 'com.yulalab.ostinato://auth/callback',
+        );
+  @override
+  Future<bool> hasActiveMembership() async => false;
+  @override
+  Future<MotionMembershipStatus> membershipStatus() async =>
+      const MotionMembershipStatus(active: false, anyActive: false);
 }
 
 void main() {
@@ -239,17 +283,18 @@ void main() {
     /// Her ev sahibi uygulamanın İLK rotası tanığa bir `didPush` olarak
     /// düşer ama bir VARIŞ değildir; sonda tanık toplamından düşülür.
     int hostRoots = 0;
-    Future<void> hostApp(WidgetTester t, Widget home) async {
+    Future<void> hostApp(WidgetTester t, Widget home,
+        {Widget Function(Widget)? above}) async {
       hostRoots++;
       // Önceki ev sahibinin Element/State/rota yığını YENİDEN KULLANILMASIN.
       await t.pumpWidget(const SizedBox());
       await t.pumpWidget(ContentRepositoryScope(
         repo: repo,
         cueText: cueText,
-        child: MaterialApp(
+        child: (above ?? (Widget w) => w)(MaterialApp(
           navigatorObservers: <NavigatorObserver>[witness],
           home: home,
-        ),
+        )),
       ));
       await t.pump();
     }
@@ -258,8 +303,8 @@ void main() {
     /// varılanlar ayrı tutulur: iki sayı iki ayrı iddiadır.
     final Set<String> viaHost = <String>{};
     // TABANLAR (OST-139): sonda `expect`lenir; yazıldığı yerde sayılar
-    // yorumdur, burada KOD'dur. 22 = 17 açılıştan + 5 kapı/bayrak açılarak.
-    const int floorAll = 22;
+    // yorumdur, burada KOD'dur. 23 = 17 açılıştan + 6 kapı/bayrak/sahte hesap açılarak.
+    const int floorAll = 23;
     const int floorFromLaunch = 17;
     void noteHost(WidgetTester t, String where, String routeId,
         {String arrival = 'push'}) {
@@ -505,6 +550,55 @@ void main() {
       await t.pump(const Duration(milliseconds: 400));
     }
 
+    // (B1b) Üyelik sayfası — Ayarlar'dan (`settings_screen.dart:132-138`).
+    // Üretimde sayfayı `AccountScope`taki `AccountConnection.
+    // membershipPageBuilder` açar (motion_account_bootstrap.dart:154-160,
+    // :174); açılış yolunda bir hesap çalışma zamanı YOKTUR. Testten sahte bir
+    // `AccountConnection` + sahte hesap/mağaza enjekte edilir (aynı desen:
+    // test/ostinato_membership_test.dart:385-389, :525-555); dokunuşlar
+    // Library → ⚙ → "Membership" ürünün kendi yoludur. Satın alma/geri
+    // yükleme çağrılırsa sahte mağaza ATAR (yürüyüş ödeme başlatmaz).
+    final ValueNotifier<String?> memberUser = ValueNotifier<String?>(null);
+    final SupabaseClient memberClient = SupabaseClient(
+      'https://motion.example.invalid',
+      'public-test-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+    );
+    await hostApp(
+      t,
+      OstinatoHome(
+        repo: repo,
+        cueText: cueText,
+        store: InMemoryOnboardingStore(),
+        alreadyOnboarded: true,
+      ),
+      above: (Widget child) => AccountScope(
+        connection: AccountConnection(
+          userId: memberUser,
+          pageBuilder: (_) => const Text('account page'),
+          membershipPageBuilder: (_) => OstinatoMembershipPage(
+            account: _FakeAccount(memberClient),
+            purchaseAdapter: _MembershipStore(),
+            serverAdapter: _MembershipServer(),
+          ),
+        ),
+        currentUserId: null,
+        child: child,
+      ),
+    );
+    if (await tapIfPossible(t, find.text('⚙')) &&
+        await reveal(t, find.byKey(const Key('settings-membership'))) &&
+        await tapIfPossible(
+            t, find.byKey(const Key('settings-membership')))) {
+      await waitFor(t, find.text('Restore purchases'));
+      noteHost(t, '23 Settings → Membership (sahte hesap)',
+          'OstinatoMembershipPage');
+      requireSubstance(t, 'Membership', 'Restore purchases');
+    }
+    await t.pumpWidget(const SizedBox());
+    memberClient.dispose();
+    memberUser.dispose();
+
     // (B2) Ders okuyucu → test akışı → öz-kontrol bölümü. Test dersleri
     // (`ear-s1-test`) modül geçiş kapısının ARKASINDADIR: kapı açılmadan
     // listede dokunulamaz ve okuyucunun `testFlow` deposu listeden
@@ -538,8 +632,15 @@ void main() {
     // (B3) El dersi aynası — `ostinatoCameraLessonsOpen` (varsayılan false,
     // ostinato_release_policy.dart:29) KAPALI; ayrıca kamerayı açmak ister.
     // Ayna kare OKUMAZ (yalnız önizleme): sahte `MirrorCamera` ile açılır.
-    // `CameraHoldScreen` (yan kol: iskelet/kare okuyan) AYNI okuyucuda ama
-    // KARE ister — ona dokunulmaz ve `behindCameraGate`te kalır.
+    // ⚠️ `CameraHoldScreen` GÖZLEMİ (OST-139 gözden geçirme): AYNI okuyucuda
+    // `gtr-s1-m01-02` (`trunkHint`) + `cameraLessonsOpen: true` ile
+    // `v1-reader-camera`ya (v1_lesson_reader_screen.dart:426) GERÇEK dokunuşla
+    // ekranın kendisi AÇILIYOR (ölçüldü: "Opening the camera…", `CameraHoldScreen`
+    // ağaçta). Yani JSON'daki `behindCameraGate` gerekçesi ("onu push eden her
+    // yer kare ZORUNLU tüketir") ekranın KENDİSİ için fazla geniş: kare yalnız
+    // sonraki düğmeleri doğurur. Buna rağmen BURADA YÜRÜNMEZ: kaynak beklentisi
+    // (`behindCameraGate`) gevşetilmez ve JSON'a dokunulmaz; gerekçenin
+    // düzeltilmesi Kalite/#133 işidir. Yürünürse `expect(unreached, …)` kırılır.
     final V1CourseCatalog gtrCatalog =
         (await t.runAsync(() => V1CourseCatalog.load(course: 'gtr')))!;
     await hostApp(
@@ -600,7 +701,7 @@ void main() {
       await t.pumpAndSettle();
       if (find.byKey(const Key('result-retry')).evaluate().isNotEmpty) {
         noteHost(t, '22 practice run → result', 'PracticeResultScreen');
-        requireSubstance(t, 'PracticeResult', RegExp(r'.'));
+        requireSubstance(t, 'PracticeResult', 'Try again');
       }
     }
     await t.pumpWidget(const SizedBox());
@@ -633,10 +734,9 @@ void main() {
         'yanıltıcı olurdu.\n');
 
     // ⚠️ YÜRÜNEMEYEN EKRANLAR ve SEBEBİ — sayının yanına yazılmazsa
-    // "22 ekran" iddiası GEVŞEK okuma olur. Kaynak iki ayrı yerdir:
+    // "23 ekran" iddiası GEVŞEK okuma olur. Kaynak iki ayrı yerdir:
     //   · `behindCameraGate` (türetilmiş JSON): CameraHold · Live · Review
-    //   · `notWalked` (aşağıda, test içinde, ADLI ve GEREKÇELİ): Membership ·
-    //     StageHome
+    //   · `notWalked` (aşağıda, test içinde, ADLI ve GEREKÇELİ): StageHome
     //
     // (O-121 notu, tarihsel — Live · Review yalnız bu ikisiydi:)
     //
@@ -691,24 +791,19 @@ void main() {
     // expectedReachable)` kırmızı olur ve giriş SİLİNMELİ — bayat giriş
     // sessizce kalamaz.
     const Map<String, String> notWalked = <String, String>{
-      'OstinatoMembershipPage':
-          'hesap bağlantısı gerekir: sayfa yalnız `AccountScope`taki '
-              '`AccountConnection.membershipPageBuilder` ile açılır '
-              '(settings_screen.dart:132-138 → motion_account_bootstrap.dart:'
-              '154-160, :174) ve o kurucu bir Supabase/Core hesap '
-              'çalışma zamanı + mağaza satın alma bağdaştırıcısı ister. Bu '
-              'yürüyüş `AccountScope` kurmaz (açılış yolunda yok) ve gerçek '
-              'ödeme/hesap akışı widget testinde YÜRÜNMEZ. Ayrı sahte-hesap '
-              'testi: test/ostinato_membership_test.dart',
       'StageHomeScreen':
           'bayrak KAPALI: `ostinatoStageHomeEnabled` varsayılan false, ancak '
               '`--dart-define=OSTINATO_DEVDAY_STAGE_HOME=true` ile açılır '
-              '(ostinato_release_policy.dart:97-99; main.dart:376, 424-426). '
-              'Mağaza derlemesinde bu dal yoktur. Ayrıca `rootSurfaces` '
-              'türetimi onu kök yüzey SAYMAZ (`?? const StageHomeScreen()` '
-              'ifadesi `return X(` değil), bu yüzden `root` beyan edilemez; '
-              '`push` beyanı da yalan olurdu. Kök yüzey olarak ayrı widget '
-              'testi: test/stage_home_test.dart',
+              '(ostinato_release_policy.dart:97-99; main.dart:376, 424-426); '
+              'mağaza derlemesinde bu dal yoktur. İKİNCİ sebep üretici '
+              'tarafında: `tools/gen_screen_candidates.py` `rootSurfaces`ı '
+              '`return X(` ile türetir ve `OstinatoHome`taki `?? const '
+              'StageHomeScreen()` dalını kök SAYMAZ; bu yüzden bu yürüyüşte '
+              '`root` beyan etmek kaynakla eşleşmezdi, `push` beyanı da yalan '
+              'olurdu. Ekran YÜRÜNEBİLİR (test/stage_home_test.dart:295-336, '
+              '`OstinatoHome(stageHomeOpen: true)`), ama kök beyanı üreticiyle '
+              'uyuşmaz. Üretici düzeltmesi Kalite/#133 işidir; düzelince bu '
+              'giriş silinip ekran `root` olarak yürünmeli.',
     };
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).
@@ -745,7 +840,7 @@ void main() {
       'LessonLockedScreenRoute',
       // ⬆ TABAN YÜKSELTİLDİ (O-121): dokunarak varıldığı ÖLÇÜLDÜ.
       'SetupCheckScreenRoute',
-      // ⬆ TABAN YÜKSELTİLDİ (OST-139): 9 → 22. Aşağıdakiler bu yürüyüşte
+      // ⬆ TABAN YÜKSELTİLDİ (OST-139): 9 → 23. Aşağıdakiler bu yürüyüşte
       // GERÇEK dokunuşla + tanıkla varıldığı ÖLÇÜLDÜ. Açılıştan enjeksiyonsuz:
       'TunerScreen', 'ComingSoonInstrumentScreen',
       'GuitarNoteObservationScreen', 'V1PracticeListScreen',
@@ -753,7 +848,7 @@ void main() {
       'PracticeLoopScreen',
       // Kapı/bayrak testten açılarak (Faz B):
       'FirstThreeMinutesScreen', 'TestFlowScreen', 'SelfCheckPart',
-      'MirrorHoldScreen', 'PracticeResultScreen',
+      'MirrorHoldScreen', 'PracticeResultScreen', 'OstinatoMembershipPage',
     };
     expect(handWritten.difference(candidates), isEmpty,
         reason: '(e) TÜRETİM, elle bilinen kümeyi KAPSAMIYOR — desen kör: '
@@ -864,9 +959,9 @@ void main() {
     // > ***İKİ TARAFI DA AYNI KAYNAKTAN BESLENEN BİR DENETİM, O KAYNAK
     // > KÜÇÜLDÜĞÜNDE SESSİZDİR — MUTLAK BİR TABAN O SESSİZLİĞİ BOZAR.***
     // 8 → 9 (O-121): `SetupCheckScreenRoute` ölçülerek eklendi, mandal yükseldi.
-    // 9 → 22 (OST-139, 2026-12-02): aday kümesi 11 → 27'ye yeniden üretildi;
-    // 13 yeni ekrana dokunarak gidildi (taban yükselir, düşmez). Toplam
-    // taban ve ENJEKSİYONSUZ taban AYRI iddialardır: toplam 22, açılıştan
+    // 9 → 23 (OST-139, 2026-12-02): aday kümesi 11 → 27'ye yeniden üretildi;
+    // 14 yeni ekrana dokunarak gidildi (taban yükselir, düşmez). Toplam
+    // taban ve ENJEKSİYONSUZ taban AYRI iddialardır: toplam 23, açılıştan
     // hiçbir bayrak/sahte bağımlılık OLMADAN varılan 17.
     expect(reached.length, greaterThanOrEqualTo(floorAll),
         reason: 'dokunarak gidilebilen ekran sayısı $floorAll tabanının '
