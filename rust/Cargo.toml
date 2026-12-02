@@ -1,0 +1,42 @@
+# OST-062 (R0 spike): Ostinato Rust iskeleti. Tek saf fonksiyon + panic sınırı;
+# ürün koduna BAĞLANMAZ. R1+ crate bölünmesi (ostinato_dsp / ostinato_learn /
+# ostinato_bridge) Rust Planı §3'tedir; R0 yalnız maliyeti ölçer.
+[package]
+name = "ostinato_native"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Ostinato Rust cekirdegi (R0 spike): flutter_rust_bridge + native assets maliyet olcumu"
+
+[lib]
+# native_toolchain_rust ikisini de ister: `cdylib` Android .so / iOS framework,
+# `staticlib` yalnız boyut katkısını ölçmek ve iOS bağlama yedeği içindir.
+crate-type = ["staticlib", "cdylib"]
+
+[dependencies]
+# Dart/Rust/codegen sürümleri BİREBİR eşit olmalı (Rust Planı §3): `=`.
+flutter_rust_bridge = "=2.13.0"
+
+[lints.rust]
+# flutter_rust_bridge_codegen kaynağı `--cfg frb_expand` ile genişletir
+# (`cargo expand`); bu cfg'yi bilinen say ki `-D warnings` kırılmasın.
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(frb_expand)"] }
+
+[lints.clippy]
+# Rust Planı §4.3: sıcak yolda panik üretebilecek kalıplar yasak.
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+panic = "deny"
+
+[profile.release]
+# Rust Planı §4.2/§7.4 madde 4: sınırda `catch_unwind` için `unwind` (ürün
+# kararı); `abort` yalnız boyut kıyası içindir (tool/rust_size_report.sh).
+panic = "unwind"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+# `strip="symbols"` çökme sembolleştirmeyi zayıflatır (OST-007); yalnız hata
+# ayıklama bilgisi atılır, sembol tablosu kalır. Android/iOS tarafı ayrıca
+# kendi strip adımını uygular; R0 ikisini de ölçer.
+strip = "debuginfo"

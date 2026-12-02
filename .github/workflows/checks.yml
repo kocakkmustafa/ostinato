@@ -57,10 +57,30 @@ jobs:
 
       - run: flutter pub get --enforce-lockfile
 
+      - name: Rust araç zinciri (OST-062 — hook derlemesi için, somut sürüm pini)
+        # hook/build.dart (native assets) `flutter test`/`flutter build`
+        # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
+        run: (cd rust && rustup toolchain install)
+
       - name: Gitar v2l kaynak kimliği (oynatma kapalı)
         run: |
           python3 -m unittest discover -s tool -p 'test_*source_projection.py'
           python3 tool/check_v2l_source_projection.py --check
+
+      - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini)
+        # hook/build.dart rust/'ı `.dart_tool/hooks_runner/shared/ostinato`
+        # altında derler (rust/target DEĞİL). Anahtar: kilit + araç zinciri + kaynak.
+        # İlk koşu soğuk (kaçırma), sonraki koşular sıcak; etkisi ölçülene dek
+        # "doğrulanmadı" (OST-062 raporu).
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .dart_tool/hooks_runner/shared/ostinato
+          # Anahtar İŞ ADINI taşır: işler farklı hedefleri derler (gates: yalnız host;
+          # android: 3 ABI; ios: iOS hedefleri) ve aynı anahtarı paylaşırsa ilk biten
+          # iş diğerlerinin önbelleğini yanlış içerikle kaydeder.
+          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          restore-keys: |
+            rust-hook-gates-${{ runner.os }}-
 
       - name: Gitar kursu paket bütünlüğü
         run: dart run tool/build_guitar_integrity_manifest.dart --check
@@ -156,10 +176,23 @@ jobs:
 
       - run: flutter pub get --enforce-lockfile
 
+      - name: Rust araç zinciri (OST-062 — hook derlemesi için, somut sürüm pini)
+        # hook/build.dart (native assets) `flutter test`/`flutter build`
+        # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
+        run: (cd rust && rustup toolchain install)
+
       - name: Gitar v2l kaynak kimliği (oynatma kapalı)
         run: |
           python3 -m unittest discover -s tool -p 'test_*source_projection.py'
           python3 tool/check_v2l_source_projection.py --check
+
+      - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini; 3 ABI)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .dart_tool/hooks_runner/shared/ostinato
+          key: rust-hook-android-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          restore-keys: |
+            rust-hook-android-${{ runner.os }}-
 
       - name: Android release build — imzasız, KOD YOLU kanıtı
         # Gerçek keystore kurucuda (~/.secrets/yula/), CI'da YOK.
@@ -171,6 +204,25 @@ jobs:
         # YOLUNUN derlendiğini kanıtlar; Play'e yüklenebilir bir artefakt
         # ÜRETMEZ.
         run: flutter build appbundle --release -PallowDebugSigning=true
+
+      - name: Rust .so denetimi — AAB içi (OST-062 · 16 KB hizası + tanımsız semboller)
+        # Gönderilen artefakt üzerinde: libostinato_native.so'yu hook, runner'ın
+        # ANDROID_NDK_HOME'undaki NDK ile derler (CI 2026-12-02: r27.3.13750724;
+        # uygulamanın build.gradle.kts ndkVersion'ı olan 30.0.16248370'den FARKLI).
+        # 16 KB: 64-bit ABI'lerde PT_LOAD hizası >= 16384 (hook/build.dart bayrağı
+        # NDK'den bağımsız sabitler); semboller: ağ/soket yasak + dar beyaz liste
+        # (r27 ve r30 farkları listede notlu). NDK'yi uygulamanınkine sabitlemek R1.
+        run: |
+          # Tanı: hook runner'ın hangi NDK'sini kullandı (uygulamanın ndkVersion'ı ≠ olabilir).
+          echo "ANDROID_NDK_HOME=${ANDROID_NDK_HOME:-}"
+          echo "ANDROID_HOME/ndk: $(ls "${ANDROID_HOME:-/nonexistent}/ndk" 2>&1 | tr '\n' ' ')"
+          aab=build/app/outputs/bundle/release/app-release.aab
+          tool/check_16kb_pages.sh --name libostinato_native.so "$aab"
+          d="$(mktemp -d)"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            unzip -j -o -q "$aab" "base/lib/$abi/libostinato_native.so" -d "$d/$abi"
+          done
+          tool/check_undefined_symbols.sh "$d"/arm64-v8a/libostinato_native.so "$d"/armeabi-v7a/libostinato_native.so "$d"/x86_64/libostinato_native.so
 
       - name: Birleşik release manifest — CAMERA yok (OST-CI-MANIFEST-01)
         # Yukarıdaki derleme processReleaseMainManifest'i zaten koşturdu;
@@ -202,10 +254,23 @@ jobs:
 
       - run: flutter pub get --enforce-lockfile
 
+      - name: Rust araç zinciri (OST-062 — hook derlemesi için, somut sürüm pini)
+        # hook/build.dart (native assets) `flutter test`/`flutter build`
+        # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
+        run: (cd rust && rustup toolchain install)
+
       - name: Gitar v2l kaynak kimliği (oynatma kapalı)
         run: |
           python3 -m unittest discover -s tool -p 'test_*source_projection.py'
           python3 tool/check_v2l_source_projection.py --check
+
+      - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini; iOS hedefleri)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .dart_tool/hooks_runner/shared/ostinato
+          key: rust-hook-ios-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          restore-keys: |
+            rust-hook-ios-${{ runner.os }}-
 
       - name: iOS release build, imzasız
         # `--no-codesign`: CI runner'ında imzalama sertifikası yok ve
@@ -213,3 +278,79 @@ jobs:
         # derleme yolunun GERÇEKTEN derlendiğini kanıtlar (bu turda yerel
         # olarak da OST-P0-002'de doğrulandı — bkz. DEFTER).
         run: flutter build ios --release --no-codesign
+
+      - name: Rust framework denetimi — iOS (OST-062 · tanımsız semboller)
+        # Gönderilen Runner.app içindeki ostinato_native.framework ikilisi:
+        # ağ/soket sembolü yasak + dar Mach-O beyaz listesi (gizlilik-kategorisi
+        # sembolleri bilgi satırı olarak basılır).
+        run: tool/check_undefined_symbols.sh build/ios/iphoneos/Runner.app/Frameworks/ostinato_native.framework/ostinato_native
+
+  rust-r0:
+    name: Rust R0 — fmt, clippy, test, deny, .so kapıları, Dart duman testi (OST-062)
+    # Ayrı iş (Rust Planı §4.3): mevcut `gates` işine bindirilmez. Rust Ostinato
+    # ürününe BAĞLI değildir; bu iş iskeletin yeşil kaldığını ve maliyetini
+    # (süre) gösterir. R0 ölçümü bu işin ilk koşusundan okunur.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Bu iş yalnız okur; üçüncü taraf eylemler tam commit SHA'sına pinli
+    # (etiketler 2026-12-02'de çözüldü: rust-cache v2, cargo-deny-action v2).
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust araç zinciri (rust-toolchain.toml, somut sürüm)
+        run: (cd rust && rustup toolchain install)
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: rust
+
+      - name: cargo fmt, clippy (-D warnings), test
+        working-directory: rust
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+
+      - name: cargo deny (lisans + açıklar + yasak crate + kaynaklar)
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2
+        with:
+          manifest-path: rust/Cargo.toml
+          command: check
+
+      # Android .so denetimleri (16 KB hizası, sembol beyaz listesi) BURADA DEĞİL:
+      # runner'ın varsayılan NDK'sı uygulamanın NDK'sından (build.gradle.kts
+      # ndkVersion) farklı olabilir; denetim, gönderilen ARTEFAKT üzerinde
+      # `android-release-build` işindedir (2. tur gözden geçirme P2).
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.5
+          channel: stable
+
+      - name: Poz modeli (pinli SHA-256 doğrulamalı)
+        # `flutter test` pubspec asset'lerini çözer; model gitignore'lu olduğundan
+        # taze checkout'ta bu adım olmadan test başlamaz (gates işindeki aynı adım).
+        run: tool/fetch_pose_model.sh
+
+      - name: motion-core erişimi (private repo, salt-okunur)
+        # gates işindeki AYNI adım — gerekçe orada.
+        if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
+        env:
+          MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
+        run: |
+          git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
+
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .dart_tool/hooks_runner/shared/ostinato
+          key: rust-hook-r0-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          restore-keys: |
+            rust-hook-r0-${{ runner.os }}-
+
+      - name: Dart ↔ Rust duman testi (yükleme, saf çağrı, panik → hata)
+        run: flutter test test/rust_smoke_test.dart

@@ -1,0 +1,29 @@
+# cargo-about yapılandırması (OST-062 R0). Üretim:
+#   cd rust && cargo about generate --format json -o third_party_licenses.json
+# Çıktı uygulamadaki lisans sayfasının girdisidir (OST-076; Kılavuz §4 K11).
+accepted = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Unicode-3.0",
+  "Zlib",
+  "CC0-1.0",
+]
+# Not: `deny.toml [graph].targets` ek olarak ana makine hedefini (aarch64-apple-darwin,
+# `flutter test`) içerir; burada yalnız uygulamaya gerçekten gömülen mobil hedefler var
+# (lisans sayfası kullanıcıya giden kodu kapsar; geliştirici makinesi kodu değil).
+targets = [
+  "aarch64-apple-ios",
+  "aarch64-apple-ios-sim",
+  "x86_64-apple-ios",
+  "aarch64-linux-android",
+  "armv7-linux-androideabi",
+  "x86_64-linux-android",
+]
+# Yayımlanmayan kendi crate'imiz (ostinato_native) lisans listesine girmez.
+private = { ignore = true }
+ignore-dev-dependencies = true
+ignore-build-dependencies = true
