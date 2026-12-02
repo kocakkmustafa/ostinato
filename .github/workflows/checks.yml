@@ -213,7 +213,8 @@ jobs:
         # >= 16384; semboller: ağ/soket yasak + dar beyaz liste.
         run: |
           # Tanı: hook runner'ın hangi NDK'sini kullandı (uygulamanın ndkVersion'ı ≠ olabilir).
-          echo "ANDROID_NDK_HOME=${ANDROID_NDK_HOME:-}"; ls "${ANDROID_HOME:-/nonexistent}/ndk" 2>&1 || true
+          echo "ANDROID_NDK_HOME=${ANDROID_NDK_HOME:-}"
+          echo "ANDROID_HOME/ndk: $(ls "${ANDROID_HOME:-/nonexistent}/ndk" 2>&1 | tr '\n' ' ')"
           aab=build/app/outputs/bundle/release/app-release.aab
           tool/check_16kb_pages.sh --name libostinato_native.so "$aab"
           d="$(mktemp -d)"
