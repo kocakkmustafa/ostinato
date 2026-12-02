@@ -781,6 +781,37 @@ void main() {
     await source.dispose();
   });
 
+  // OST-147: audio_input_controller.dart `capture_start_failed` emit satiri
+  // (genel `on Object` yakalayicisi) onceden yalniz yuk altinda, 25 ms'lik
+  // gercek zamanli testlerde TimeoutException yarisiyla kapsaniyordu. Bu test
+  // yaris olmadan, varsayilan 3 sn zaman asimiyla, ayni yolu belirlenimci
+  // olarak calistirir: yerel yakalama baslatmasi PlatformException disinda bir
+  // hatayla duserse denetleyici hala "guncel" iken hata bildirir ve kapatir.
+  test('non-platform native start error is reported and closes capture', () async {
+    final gate = Completer<void>();
+    final channel = _CloseProbeChannel(startGate: gate.future);
+    final source = AudioInputController(
+      channel: channel,
+      requestMicrophonePermission: () async => PermissionStatus.granted,
+    );
+    final statuses = <AudioSurfaceState>[];
+    final sub = source.status.listen(statuses.add);
+    final opening = source.start(sampleRate: 44100);
+    await pumpEventQueue();
+    expect(channel.startCalls, 1);
+    gate.completeError(StateError('native start blew up'));
+    await opening;
+    await pumpEventQueue();
+    expect(
+      statuses.whereType<AudioSetupFailed>().map((s) => s.reason),
+      contains('capture_start_failed'),
+    );
+    expect(channel.stopCalls, greaterThanOrEqualTo(1));
+    expect(channel.running, isFalse);
+    await sub.cancel();
+    await source.dispose();
+  });
+
   test('late native start error cannot clear the close latch', () async {
     final gate = Completer<void>();
     final channel = _CloseProbeChannel(startGate: gate.future);
