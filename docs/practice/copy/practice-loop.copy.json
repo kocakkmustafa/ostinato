@@ -82,10 +82,6 @@
    "tr": "Bu notayı dinle"
   },
   {
-   "en": "I can't hear you clearly: move the phone about 30 cm closer · lower the app volume or use headphones.",
-   "tr": "Seni net duyamıyorum: telefonu 30 cm yaklaştır · uygulama sesini kıs ya da kulaklık tak."
-  },
-  {
    "en": "Close",
    "tr": "Kapat"
   },
@@ -128,10 +124,6 @@
   {
    "en": "Stop",
    "tr": "Durdur"
-  },
-  {
-   "en": "Microphone access is off. You can allow it in Settings.",
-   "tr": "Mikrofon erişimi kapalı. Ayarlar’dan izin verebilirsin."
   },
   {
    "en": "The microphone stopped (the input changed or another app took it). Start again.",
