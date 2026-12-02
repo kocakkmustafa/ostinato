@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "$note": "Lisans politikası (OST-076, karar D-6, Kılavuz §4 K11). Yasak: GPL/AGPL/LGPL ailesi, SSPL, CC-*-NC; sınıflanamayan metin ('bilinmiyor') yasak. İstisna YALNIZ paket@sürüm + gerekçe + tarih satırıdır; aile geneli istisna yoktur. Bu dosya hukuki görüş DEĞİLDİR: 'yasak aile 0, şu kapsamda' bir ölçümdür. Rust yanı: rust/deny.toml (R0, Rust kolu) bu listeyle aynı yasak aileyi taşımalıdır.",
+  "deny": ["GPL-*", "AGPL-*", "LGPL-*", "SSPL-*", "CC-*-NC*"],
+  "unknown_denied": true,
+  "first_party": {
+    "$note": "Birinci taraf paketler (Yula Lab; 'tüm hakları saklıdır'). motion-core paketlerinde kök LICENSE/NOTICE henüz yok (Çekirdek bileti, OST-076 YAP md.10 taslağı); hukuki hak sahibi OST-022'de kesinleşince güncellenir.",
+    "spdx": "LicenseRef-YulaLab-AllRightsReserved",
+    "packages": ["motion_account", "motion_camera", "motion_content", "motion_core", "motion_entitlements",
+                 "motion_platform_signals", "ostinato_audio", "ostinato_posture"]
+  },
+  "notes": [
+    {"package": "gtk", "version": "2.2.0", "spdx": "MPL-2.0",
+     "reason": "MPL-2.0 zayıf copyleft (dosya düzeyi), yasak aile DEĞİL; yalnız Linux masaüstü eklentisi, mobil ikiliye girmez. LICENSE metni 'Secondary License' tanımında GPL/LGPL/AGPL'yi anar: bu atıftır, lisans değildir (check_licenses.classify bunu ayıklar).",
+     "date": "2026-12-02"}
+  ],
+  "accepted_licenserefs": {
+    "LicenseRef-Android-SDK-License": "Google'ın Android SDK Lisansı (POM: 'Android Software Development Kit License'; play-services-*, billing, age-signals). Copyleft DEĞİL, yeniden dağıtımı ikili hâlde Google dağıtır; GPL/AGPL/LGPL ailesi değil. Hukuki görüş değil (OST-018/F-6).",
+    "LicenseRef-Play-Core-SDK-ToS": "Google Play Core SDK Hizmet Şartları (POM: 'Play Core Software Development Kit Terms of Service'; com.google.android.play:core-common). Copyleft DEĞİL. Hukuki görüş değil (OST-018/F-6)."
+  },
+  "exceptions": [
+    {"package": "checker-compat-qual", "version": "2.5.3",
+     "reason": "ÇİFT LİSANS: POM 'GPL-2.0 with the classpath exception' VE 'MIT' sunar; MIT seçilir (yalnız anotasyon kitaplığı, çalışma zamanı kodu yok). GPL seçeneği kullanılmaz.",
+     "date": "2026-12-02"},
+    {"package": "sky_engine", "version": "0.0.0",
+     "reason": "Flutter SDK paketi; LICENSE dosyası Flutter motorunun TOPLU bildirimidir (≈3,8 MB, çok sayıda üçüncü taraf) ve tek lisans olarak sınıflanamaz: çift lisanslı bileşenlerde GPLv2 yalnız alternatif olarak anılır (örn. FreeType 'FTL veya GPLv2'). Motor bileşenlerinin metinleri Flutter'ın NOTICES.Z'sine girer; bileşen bileşen incelenmedi ('doğrulamadım'), release ikilisinde NOTICES.Z sayımıyla doğrulanır (OST-076 adım 6).",
+     "date": "2026-12-02"},
+    {"package": "pose_landmarker_full", "version": "float16/1",
+     "reason": "Model dosyasının lisansı RESMÎ Google kaynağından DOĞRULANAMADI (2026-12-02): resmî belgeler lisans yazmıyor, model kartı PDF'i okunamadı; yalnız üçüncü taraf Hugging Face yansısı 'apache-2.0' diyor. 'doğrulamadım'; hukuk incelemesi OST-018/F-6'da. Yasak aile değil olarak varsayılmaz, açıkça işaretlenir.",
+     "date": "2026-12-02"}
+  ]
+}

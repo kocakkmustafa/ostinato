@@ -1,0 +1,101 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show AssetBundle, rootBundle;
+
+import 'third_party_notices.g.dart';
+
+/// Üçüncü taraf lisans kaydı (OST-076). Flutter, pub paketlerinin ve motorun
+/// metinlerini kendi `LicenseRegistry`sine (NOTICES.Z) koyar; burada onun
+/// KARŞILAMADIĞI parçalar eklenir: yerel Maven/Pod bileşenleri
+/// (`third_party_notices.g.dart`, SBOM'dan üretilir), paketlenmiş yazı tipleri
+/// (OFL §2: metin dosyayla birlikte dağıtılır) ve poz modeli.
+///
+/// Hukuki görüş değildir; envanterdir. Model dosyasının lisansı resmî Google
+/// kaynağından DOĞRULANMADI — metin bunu açıkça söyler, Apache-2.0 varsaymaz.
+const String ostinatoLicensesAppName = 'Ostinato';
+
+/// Dile bağlı olmayan telif satırı (marka + yıl).
+const String ostinatoLicensesLegalese = '© 2026 Yula Lab';
+
+const List<({String name, String asset})> _fontLicenses = [
+  (name: 'Hanken Grotesk (font)', asset: 'assets/fonts/OFL-HankenGrotesk.txt'),
+  (name: 'IBM Plex Mono (font)', asset: 'assets/fonts/OFL-IBMPlexMono.txt'),
+];
+
+const String _modelNotice =
+    'Pose model file assets/models/pose_landmarker_full.v1.task '
+    '(MediaPipe pose_landmarker_full, float16, version 1).\n'
+    'Source: https://storage.googleapis.com/mediapipe-models/pose_landmarker/'
+    'pose_landmarker_full/float16/1/pose_landmarker_full.task\n'
+    'SHA-256: 5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1\n\n'
+    'The license of this model file could not be verified from an official '
+    'Google source. It is not assumed to be Apache-2.0.';
+
+bool _registered = false;
+
+/// Kayıtları bir kez ekler (idempotent). `LicensePage` açılmadan önce çağrılır.
+void registerOstinatoLicenses({AssetBundle? bundle}) {
+  if (_registered) return;
+  _registered = true;
+  final AssetBundle assets = bundle ?? rootBundle;
+  for (final ThirdPartyNotice notice in kThirdPartyNotices) {
+    LicenseRegistry.addLicense(
+      () => Stream<LicenseEntry>.value(
+        LicenseEntryWithLineBreaks(notice.packages, notice.text),
+      ),
+    );
+  }
+  for (final font in _fontLicenses) {
+    LicenseRegistry.addLicense(() async* {
+      yield LicenseEntryWithLineBreaks(
+        <String>[font.name],
+        await assets.loadString(font.asset),
+      );
+    });
+  }
+  LicenseRegistry.addLicense(
+    () => Stream<LicenseEntry>.value(
+      LicenseEntryWithLineBreaks(<String>[
+        'pose_landmarker_full (model)',
+      ], _modelNotice),
+    ),
+  );
+}
+
+/// Yalnız testte: kayıt bayrağını sıfırlar (`LicenseRegistry.reset()` testte çağrılır).
+@visibleForTesting
+void resetOstinatoLicensesFlagForTest() {
+  _registered = false;
+}
+
+/// Ayarlar'daki tek giriş: başlık Flutter'ın yerelleştirilmiş
+/// "Licenses" metnidir (yeni kullanıcı cümlesi eklemez).
+class OstinatoLicensesEntry extends StatelessWidget {
+  const OstinatoLicensesEntry({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final String title = MaterialLocalizations.of(context).licensesPageTitle;
+    return Padding(
+      padding: const EdgeInsets.only(top: 14),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton(
+          key: const Key('ostinato-licenses-entry'),
+          onPressed: () {
+            registerOstinatoLicenses();
+            Navigator.of(context).push<void>(
+              MaterialPageRoute<void>(
+                builder: (_) => const LicensePage(
+                  applicationName: ostinatoLicensesAppName,
+                  applicationLegalese: ostinatoLicensesLegalese,
+                ),
+              ),
+            );
+          },
+          child: Text(title),
+        ),
+      ),
+    );
+  }
+}

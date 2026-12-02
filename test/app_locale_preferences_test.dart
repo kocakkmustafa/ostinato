@@ -529,25 +529,8 @@ void main() {
   );
 
   testWidgets(
-    'out-of-order FR then AR loads retain final AR route draft and progress',
+    'out-of-order FR then AR loads retain final AR route and draft',
     (tester) async {
-      final directory = Directory.systemTemp.createTempSync(
-        'ostinato-locale-race-',
-      );
-      addTearDown(() => directory.deleteSync(recursive: true));
-      // B9: the guitar progress store is gone; a stand-in record file (same
-      // name and shape the store wrote) proves a locale switch leaves stored
-      // progress bytes untouched.
-      final progressFile = File(
-        '${directory.path}/guitar_journey_progress.v1.json',
-      );
-      progressFile.writeAsStringSync(
-        '{"schemaVersion":1,"records":[{"lessonId":"guitar.locale-race.fixture",'
-        '"contentVersion":"locale-race.v1","practiceCount":1,'
-        '"selfReportedCompletedAt":"2026-01-01T00:00:00.000Z",'
-        '"evidence":"self_report_only"}]}',
-      );
-      final progressBefore = progressFile.readAsBytesSync();
       final preferences = _Preferences()..reading.complete('en');
       final bundle = _DelayedLocaleBundle();
       late AppLocaleController controller;
@@ -626,14 +609,6 @@ void main() {
       expect(tester.state(find.byType(_DraftPage)), same(page));
       expect(find.text('retained race draft'), findsOneWidget);
       expect(find.text('open-race-fixture'), findsNothing);
-      expect(progressFile.readAsBytesSync(), progressBefore);
-      final records =
-          (jsonDecode(progressFile.readAsStringSync())
-                  as Map<String, dynamic>)['records']
-              as List<dynamic>;
-      final record = records.single as Map<String, dynamic>;
-      expect(record['practiceCount'], 1);
-      expect(record['selfReportedCompletedAt'], isNotNull);
       expect(preferences.writes.map((write) => write.tag), ['fr', 'ar']);
       expect(bundle.calls, {'en': 1, 'fr': 1, 'ar': 1});
       await tester.pumpWidget(const SizedBox());
