@@ -192,5 +192,76 @@ class PrivacyManifestSummaryTest(unittest.TestCase):
         self.assert_schema_rejected(manifest, "NSPrivacyAccessedAPIType")
 
 
+# OST-168: önceki `\b…\b` desenleri bu gerçek ad biçimlerini KAÇIRIYORDU
+# (kapı yeşil, beyan sessizce yalan). Her örnek ESKİ desenlerle KIRMIZI,
+# yenilerle YEŞİL olmalı; (kategori, örnek kaynak).
+MISSED_BEFORE = [
+    ("FileTimestamp", "final t = f.lastModifiedSync();"),
+    ("FileTimestamp", "final t = f.lastAccessedSync();"),
+    ("FileTimestamp", "let d = attrs[.NSFileModificationDate]"),
+    ("FileTimestamp", "keys: [.contentModificationDateKey]"),
+    ("FileTimestamp", "var st = stat(); lstat(path, &st)"),
+    ("UserDefaults", "final p = SharedPreferencesAsync();"),
+    ("UserDefaults", "final p = await SharedPreferencesWithCache.create();"),
+    ("SystemBootTime", "let t = clock_gettime_nsec_np(CLOCK_UPTIME_RAW)"),
+    ("SystemBootTime", "let t = mach_continuous_time()"),
+    ("DiskSpace", "keys: [.volumeAvailableCapacityForImportantUsageKey]"),
+    ("DiskSpace", "var s = statvfs(); statvfs(path, &s)"),
+    ("DiskSpace", "attrs[.NSFileSystemFreeSize]"),
+    ("ActiveKeyboards", "let m = UITextInputMode.activeInputModes"),
+]
+
+BENIGN = [
+    "setState(() { _stat = 1; });",
+    "final status = response.status(); final stateful = true;",
+    "final lastModifiedBy = 'x'; final volumeLabel = 'y';",
+    "final shared = 'shared preferences are not used';",
+    "final mode = 'UITextInputModeX'.length;",
+]
+
+
+class RequiredReasonPatternTest(unittest.TestCase):
+    """Eksik desen = sessiz yalan beyan; kapı bu adlarda ÖTMELİ, zararsız kodda ÖTMEMELİ."""
+
+    setUp = PrivacyManifestSummaryTest.setUp
+    run_gate = PrivacyManifestSummaryTest.run_gate
+
+    def test_previously_missed_name_forms_now_fire_when_undeclared(self):
+        for category, source in MISSED_BEFORE:
+            with self.subTest(category=category, source=source):
+                result, output = self.run_gate(self.current_manifest, source=source)
+                self.assertEqual(result, 1, output)
+                self.assertIn("P2 (YALAN)", output)
+                self.assertIn(f"NSPrivacyAccessedAPICategory{category}", output)
+
+    def test_declared_category_with_matching_trace_passes(self):
+        for category, source in MISSED_BEFORE:
+            with self.subTest(category=category, source=source):
+                manifest = copy.deepcopy(self.current_manifest)
+                manifest["NSPrivacyAccessedAPITypes"] = [{
+                    "NSPrivacyAccessedAPIType": f"NSPrivacyAccessedAPICategory{category}",
+                    "NSPrivacyAccessedAPITypeReasons": ["CA92.1"],
+                }]
+                result, output = self.run_gate(manifest, source=source)
+                self.assertEqual(result, 0, output)
+
+    def test_benign_code_does_not_fire(self):
+        for source in BENIGN:
+            with self.subTest(source=source):
+                result, output = self.run_gate(self.current_manifest, source=source)
+                self.assertEqual(result, 0, output)
+
+    def test_trace_in_comment_does_not_fire(self):
+        result, output = self.run_gate(
+            self.current_manifest,
+            source="// f.lastModifiedSync() burada KULLANILMIYOR\nvar x = 1;")
+        self.assertEqual(result, 0, output)
+
+    def test_every_category_keeps_at_least_one_trace(self):
+        for category, traces in validator.API_TRACES.items():
+            with self.subTest(category=category):
+                self.assertTrue(traces)
+
+
 if __name__ == "__main__":
     unittest.main()

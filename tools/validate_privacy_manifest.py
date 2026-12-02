@@ -35,21 +35,32 @@ MANIFEST = Path("ios/Runner/PrivacyInfo.xcprivacy")
 #: Apple'ın "required reason" API kategorileri → kodda aranan izler.
 #: Dart ve Swift izleri birlikte; ikisi de aynı pakete giriyor.
 API_TRACES = {
+    # OST-168: desenler `\b…\b` ile bitince `lastModifiedSync` ve
+    # `volumeAvailableCapacityForImportantUsageKey` gibi gerçek ad biçimleri
+    # kaçıyordu (kapı yeşil, beyan sessizce yalan). Önek yakalayan `\w*` ile
+    # genişletildi; her desen için kırmızı/yeşil örnek
+    # tools/test_validate_privacy_manifest.py içinde.
     "NSPrivacyAccessedAPICategoryFileTimestamp": [
-        r"\.lastModified\b", r"\bstatSync\b", r"\.stat\(\)", r"\bFileStat\b",
-        r"\bcreationDate\b", r"\bmodificationDate\b", r"\bgetattrlist\b",
+        r"\.lastModified\w*", r"\.lastAccessed\w*", r"\bstatSync\b", r"\.stat\(\)",
+        r"\bFileStat\b", r"\bcreationDate\w*", r"\bmodificationDate\w*",
+        r"\bgetattrlist\b", r"\bfileModificationDate\b", r"\bNSFile(?:Creation|Modification)Date\b",
+        r"\b(?:content|attribute)ModificationDate(?:Key)?\b", r"\bURLResourceKey\.creationDateKey\b",
+        r"\b(?:f|l)?stat(?:64)?\(", r"\bfgetattrlist\b", r"\bgetattrlistbulk\b",
     ],
     "NSPrivacyAccessedAPICategoryUserDefaults": [
-        r"\bUserDefaults\b", r"\bNSUserDefaults\b", r"\bSharedPreferences\b",
+        r"\bUserDefaults\b", r"\bNSUserDefaults\b", r"\bSharedPreferences\w*",
     ],
     "NSPrivacyAccessedAPICategorySystemBootTime": [
-        r"\bsystemUptime\b", r"\bmach_absolute_time\b",
+        r"\bsystemUptime\b", r"\bmach_absolute_time\b", r"\bmach_continuous_time\b",
+        r"\bclock_gettime_nsec_np\b", r"\bCLOCK_UPTIME_RAW\b", r"\bkern\.boottime\b",
     ],
     "NSPrivacyAccessedAPICategoryDiskSpace": [
-        r"\bvolumeAvailableCapacity\b", r"\bfreeSpace\b", r"\bstatfs\b",
+        r"\bvolumeAvailableCapacity\w*", r"\bvolumeTotalCapacity\w*", r"\bfreeSpace\b",
+        r"\bstatfs\b", r"\bfstatfs\b", r"\bstatvfs\b", r"\bfstatvfs\b",
+        r"\bNSFileSystem(?:FreeSize|Size)\b", r"\bsystemFreeSize\b",
     ],
     "NSPrivacyAccessedAPICategoryActiveKeyboards": [
-        r"\bactiveInputModes\b",
+        r"\bactiveInputModes\b", r"\bUITextInputMode\b",
     ],
 }
 
