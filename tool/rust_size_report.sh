@@ -25,7 +25,7 @@ set -uo pipefail
 
 here="$(cd "$(dirname "$0")/.." && pwd)"
 cmd="${1:-}"
-[ -n "$cmd" ] || { sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+[ -n "$cmd" ] || { awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0" >&2; exit 2; }
 shift
 
 human() { awk -v b="$1" 'BEGIN { printf "%.1f KiB", b / 1024 }'; }

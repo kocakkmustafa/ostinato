@@ -234,9 +234,22 @@ symbols_of() {
       nm="$(find_llvm_nm)" || { echo "HATA: llvm-nm bulunamadı" >&2; return 2; }
       "$nm" -D --undefined-only --just-symbol-name "$f" | sed 's/@.*$//' | sort -u ;;
     macho) # "fat" dosyada mimari başlık satırları ("... (for architecture x):") atılır
-      nm -u -j "$f" | grep -v ':$' | sed 's/^_//' | sort -u ;;
+      nm -u -j "$f" | grep -v -e ':$' -e '^$' | sed 's/^_//' | sort -u ;;
   esac
 }
+
+# $syms üzerinde grep çalıştırır, çıktıyı <değişken> adlı değişkene yazar.
+grep_into() {
+  local __var="$1" __out __rc
+  shift
+  __out="$(printf '%s\n' "$syms" | grep "$@")"
+  __rc=$?
+  [ "$__rc" -le 1 ] || { echo "HATA: grep başarısız (kod $__rc)" >&2; exit 2; }
+  printf -v "$__var" '%s' "$__out"
+}
+
+allowfile=""
+trap 'rm -f "${allowfile:-}"' EXIT
 
 rc=0
 for f in "$@"; do
@@ -254,9 +267,14 @@ for f in "$@"; do
   if [ -z "$(printf '%s' "$allowed" | tr -d '[:space:]')" ]; then
     echo "HATA: $fmt beyaz listesi boş (ölçümle doldurulmadı): $f" >&2; exit 2
   fi
-  banned="$(printf '%s\n' "$syms" | grep -E "$BANNED" || true)"
-  unlisted="$(printf '%s\n' "$syms" | grep -Fxv -f <(printf '%s\n' "$allowed" | sed '/^$/d') || true)"
-  priv="$(printf '%s\n' "$syms" | grep -E "$PRIVACY" || true)"
+  # grep çıkışı: 0 eşleşme · 1 eşleşme yok (normal) · ≥2 grep'in kendi hatası → sessiz geçme.
+  grep_into banned -E "$BANNED"
+  # Süreç ikamesi (<(...)) komut ikamesi içinde kapanır; beyaz liste geçici dosyadan okunur.
+  allowfile="$(mktemp "${TMPDIR:-/tmp}/allowsym.XXXXXX")"
+  printf '%s\n' "$allowed" | sed '/^$/d' >"$allowfile"
+  grep_into unlisted -Fxv -f "$allowfile"
+  rm -f "$allowfile"
+  grep_into priv -E "$PRIVACY"
   echo "== $f [$fmt] ($count tanımsız sembol)"
   if [ -n "$priv" ]; then echo "NOT gizlilik-kategorisi sembolleri (xcprivacy etkisi): $(echo "$priv" | tr '\n' ' ')"; fi
   if [ -n "$banned" ]; then echo "FAIL yasak (ağ/soket) sembol: $(echo "$banned" | tr '\n' ' ')"; rc=1; fi

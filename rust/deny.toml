@@ -38,6 +38,9 @@ allow = [
   "CC0-1.0",
 ]
 confidence-threshold = 0.93
+# İzin listesi bilerek geniş tutulur (gelecek bağımlılıklar için); bu yüzden
+# "license-not-encountered" uyarıları gürültüdür.
+unused-allowed-license = "allow"
 
 [licenses.private]
 # Kendi crate'imizin (ostinato_native) lisansı henüz yok (K11: depolarda lisans

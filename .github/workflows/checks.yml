@@ -79,9 +79,12 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
-          key: rust-hook-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          # Anahtar İŞ ADINI taşır: işler farklı hedefleri derler (gates: yalnız host;
+          # android: 3 ABI; ios: iOS hedefleri) ve aynı anahtarı paylaşırsa ilk biten
+          # iş diğerlerinin önbelleğini yanlış içerikle kaydeder.
+          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
           restore-keys: |
-            rust-hook-${{ runner.os }}-
+            rust-hook-gates-${{ runner.os }}-
 
       - name: Gitar kursu paket bütünlüğü
         run: dart run tool/build_guitar_integrity_manifest.dart --check
@@ -127,7 +130,9 @@ jobs:
   android-release-build:
     name: Android release build — kod yolu kanıtı, İMZALI YAYIN DEĞİL (OST-P0-004)
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    # 18 → 25 (OST-062): hook, 3 ABI için Rust'ı soğuk derler (yerelde user +61 sn);
+    # ilk CI koşusunun gerçek süresi PR açıklamasında.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -163,9 +168,9 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
-          key: rust-hook-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          key: rust-hook-android-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
           restore-keys: |
-            rust-hook-${{ runner.os }}-
+            rust-hook-android-${{ runner.os }}-
 
       - name: Android release build — imzasız, KOD YOLU kanıtı
         # Gerçek keystore kurucuda (~/.secrets/yula/), CI'da YOK.
@@ -178,6 +183,19 @@ jobs:
         # ÜRETMEZ.
         run: flutter build appbundle --release -PallowDebugSigning=true
 
+      - name: Rust .so denetimi — AAB içi (OST-062 · 16 KB hizası + tanımsız semboller)
+        # Gönderilen artefakt üzerinde: uygulamanın kendi NDK'sıyla (build.gradle.kts)
+        # derlenmiş libostinato_native.so. 16 KB: 64-bit ABI'lerde PT_LOAD hizası
+        # >= 16384; semboller: ağ/soket yasak + dar beyaz liste.
+        run: |
+          aab=build/app/outputs/bundle/release/app-release.aab
+          tool/check_16kb_pages.sh --name libostinato_native.so "$aab"
+          d="$(mktemp -d)"
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            unzip -j -o -q "$aab" "base/lib/$abi/libostinato_native.so" -d "$d/$abi"
+          done
+          tool/check_undefined_symbols.sh "$d"/arm64-v8a/libostinato_native.so "$d"/armeabi-v7a/libostinato_native.so "$d"/x86_64/libostinato_native.so
+
       - name: Birleşik release manifest — CAMERA yok (OST-CI-MANIFEST-01)
         # Yukarıdaki derleme processReleaseMainManifest'i zaten koşturdu;
         # ek gradle YOK. Betik yol yoksa 2, CAMERA/zorunlu kamera varsa 1
@@ -187,7 +205,8 @@ jobs:
   ios-release-build:
     name: iOS release build, no-codesign (OST-P0-004)
     runs-on: macos-latest
-    timeout-minutes: 15
+    # 15 → 20 (OST-062): hook iOS hedefleri için Rust'ı soğuk derler.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -222,9 +241,9 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
-          key: rust-hook-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          key: rust-hook-ios-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
           restore-keys: |
-            rust-hook-${{ runner.os }}-
+            rust-hook-ios-${{ runner.os }}-
 
       - name: iOS release build, imzasız
         # `--no-codesign`: CI runner'ında imzalama sertifikası yok ve
@@ -267,14 +286,10 @@ jobs:
           manifest-path: rust/Cargo.toml
           command: check
 
-      - name: Android .so (3 ABI), 16 KB hizası ve sembol beyaz listesi
-        # Runner'daki NDK ($ANDROID_NDK_HOME) ile Flutter'dan bağımsız derlenir;
-        # host'un proc-macro .so'ları değil, yalnız hedef kütüphaneler denetlenir.
-        run: |
-          tool/rust_size_report.sh cargo-android rust/target
-          so="rust/target/aarch64-linux-android/release/libostinato_native.so rust/target/armv7-linux-androideabi/release/libostinato_native.so rust/target/x86_64-linux-android/release/libostinato_native.so"
-          tool/check_16kb_pages.sh $so
-          tool/check_undefined_symbols.sh $so
+      # Android .so denetimleri (16 KB hizası, sembol beyaz listesi) BURADA DEĞİL:
+      # runner'ın varsayılan NDK'sı uygulamanın NDK'sından (build.gradle.kts
+      # ndkVersion) farklı olabilir; denetim, gönderilen ARTEFAKT üzerinde
+      # `android-release-build` işindedir (2. tur gözden geçirme P2).
 
       - uses: subosito/flutter-action@v2
         with:
@@ -300,9 +315,9 @@ jobs:
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
-          key: rust-hook-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          key: rust-hook-r0-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
           restore-keys: |
-            rust-hook-${{ runner.os }}-
+            rust-hook-r0-${{ runner.os }}-
 
       - name: Dart ↔ Rust duman testi (yükleme, saf çağrı, panik → hata)
         run: flutter test test/rust_smoke_test.dart
