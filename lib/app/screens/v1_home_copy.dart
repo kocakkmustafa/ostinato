@@ -9,8 +9,8 @@ abstract final class V1HomeCopy {
     'Gitarı çalarak öğren.',
   );
   static const UiCopy welcomeBody = (
-    'Play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. The v1 programme has 690 lessons across guitar, voice, piano and ear training. Guitar and ear training are open in this release; voice and piano follow.',
-    'Klik ve akan tabla çal; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. v1 programı 690 ders: gitar, ses, piyano ve kulak eğitimi. Bu sürümde gitar ve kulak eğitimi açık; ses ve piyano sırayla eklenecek.',
+    'Play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar and ear training are open in this release.',
+    'Klik ve akan tabla çal; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Bu sürümde gitar ve kulak eğitimi açık.',
   );
   static const UiCopy welcomeNote = (
     'To pass a lesson, at least 80% of its notes need to be correct; then the next lesson opens. The first lessons of each course are free; later lessons need an Ostinato or Motion+ subscription.',
@@ -72,8 +72,8 @@ abstract final class V1HomeCopy {
     'Ölçülü pratik. Akort. Haftalık hedef.',
   );
   static const UiCopy homeIntro = (
-    'Play your next lesson with a click and a scrolling tab; we show what we heard on every note. Ear training is open too; voice and piano courses open in turn.',
-    'Sıradaki dersini klik ve akan tabla çal; her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık; ses ve piyano kursları sırayla açılacak.',
+    'Play your next lesson with a click and a scrolling tab; we show what we heard on every note. Ear training is open too.',
+    'Sıradaki dersini klik ve akan tabla çal; her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık.',
   );
   static const UiCopy guitarCardOpen = (
     'Measured practice open',

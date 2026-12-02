@@ -8,8 +8,8 @@
     },
     {
       "id": "welcomeBody",
-      "en": "Play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. The v1 programme has 690 lessons across guitar, voice, piano and ear training. Guitar and ear training are open in this release; voice and piano follow.",
-      "tr": "Klik ve akan tabla çal; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. v1 programı 690 ders: gitar, ses, piyano ve kulak eğitimi. Bu sürümde gitar ve kulak eğitimi açık; ses ve piyano sırayla eklenecek."
+      "en": "Play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar and ear training are open in this release.",
+      "tr": "Klik ve akan tabla çal; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Bu sürümde gitar ve kulak eğitimi açık."
     },
     {
       "id": "welcomeNote",
@@ -83,8 +83,8 @@
     },
     {
       "id": "homeIntro",
-      "en": "Play your next lesson with a click and a scrolling tab; we show what we heard on every note. Ear training is open too; voice and piano courses open in turn.",
-      "tr": "Sıradaki dersini klik ve akan tabla çal; her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık; ses ve piyano kursları sırayla açılacak."
+      "en": "Play your next lesson with a click and a scrolling tab; we show what we heard on every note. Ear training is open too.",
+      "tr": "Sıradaki dersini klik ve akan tabla çal; her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık."
     },
     {
       "id": "guitarCardOpen",
