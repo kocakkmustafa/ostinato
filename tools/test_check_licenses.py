@@ -4,6 +4,8 @@ import contextlib
 import hashlib
 import io
 import json
+import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -247,45 +249,126 @@ class CliTest(unittest.TestCase):
             self.assertNotEqual(self.run_cli(self.make(d, []), d)[0], 0)
 
 
-class LocalPathLeakTest(unittest.TestCase):
-    """OST-181: üretilmiş lisans dosyaları yerel (ev dizini) yol İÇEREMEZ; kullanıcı adı desen olarak yazılmaz."""
+# Sentetik yollar PARÇALARDAN kurulur: bu dosya kapının kendi taramasında da temiz kalmalı (muafiyet YOK).
+_U = "Us" + "ers"
+_H = "ho" + "me"
+_SECRET = "zzz-secret-" + "name"  # kullanıcı adı yerine geçen sentetik ad; çıktıda ASLA görünmemeli
+SHAPES = {
+    "unix-users": "/" + _U + "/" + _SECRET + "/.cargo/registry/src/x/LICENSE",
+    "unix-home": "/" + _H + "/" + _SECRET + "/.cargo/registry/x",
+    "windows-single": "C:" + "\\" + _U + "\\" + _SECRET + "\\.cargo\\x",
+    "windows-double": "C:" + "\\\\" + _U + "\\\\" + _SECRET + "\\\\.cargo\\\\x",
+    "dashed-users": "-" + _U + "-" + _SECRET + "-proj-scratch",
+    "dashed-home": "-" + _H + "-" + _SECRET + "-proj-scratch",
+}
 
-    def root(self, rust_json=None, sbom=None):
+
+def _git(root, *args):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, env=env)
+
+
+class LocalPathLeakTest(unittest.TestCase):
+    """OST-181/OST-182: izlenen HİÇBİR dosya yerel (ev dizini) yol İÇEREMEZ; kullanıcı adı desen olarak yazılmaz."""
+
+    def repo(self, files=None, add=True, init=True):
+        """Geçici git deposu; `files` {göreli yol: metin|bayt}; add=True ise izlenir (index'e girer)."""
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         r = Path(tmp.name)
-        (r / "rust").mkdir()
-        (r / "sbom").mkdir()
-        if rust_json is not None:
-            (r / "rust" / "third_party_licenses.json").write_text(rust_json, encoding="utf-8")
-        if sbom is not None:
-            (r / "sbom" / "ostinato.cdx.json").write_text(sbom, encoding="utf-8")
+        if init:
+            _git(r, "init", "-q")
+        for rel, body in (files or {}).items():
+            p = r / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            if isinstance(body, bytes):
+                p.write_bytes(body)
+            else:
+                p.write_text(body, encoding="utf-8")
+            if add and init:
+                _git(r, "add", "--", rel)
         return r
 
-    def test_clean_files_are_green(self):
-        r = self.root('{"licenses": [{"id": "MIT", "text": "free of charge"}]}', '{"components": []}')
+    def test_clean_tracked_files_are_green(self):
+        r = self.repo({"README.md": "merhaba\nhttps://example.com/homepage/\n", "lib/a.dart": "var users = 1;\n"})
         self.assertEqual(cl.local_path_leaks(r), [])
 
-    def test_each_home_path_shape_is_red(self):
-        for leak in ("/Users/someone/.cargo/registry/src/x/LICENSE", "/home/someone/.cargo/registry/x",
-                     "C:\\\\Users\\\\someone\\\\.cargo\\\\x", "C:\\Users\\someone\\.cargo\\x"):
-            out = cl.local_path_leaks(self.root('{"source_path": "%s"}' % leak))
-            self.assertEqual(len(out), 1, leak)
-            self.assertIn("rust/third_party_licenses.json", out[0])
+    def test_each_home_path_shape_is_red_in_any_tracked_file(self):
+        for name, leak in SHAPES.items():
+            out = cl.local_path_leaks(self.repo({"docs/not.md": "başlık\n" + leak + "\n"}))
+            self.assertEqual(len(out), 1, name)
+            self.assertTrue(out[0].startswith("docs/not.md:2:"), (name, out[0]))
 
     def test_the_message_never_echoes_the_path(self):
-        out = cl.local_path_leaks(self.root('{"source_path": "/Users/zzz-secret-name/x"}'))
-        self.assertNotIn("zzz-secret-name", " ".join(out))
-        self.assertIn("yerel yol", out[0])
+        for name, leak in SHAPES.items():
+            out = cl.local_path_leaks(self.repo({"x/y.txt": "a " + leak + " b\n"}))
+            joined = " ".join(out)
+            self.assertNotIn(_SECRET, joined, name)
+            self.assertNotIn(leak, joined, name)
+            self.assertIn("yerel yol", joined, name)
 
-    def test_sbom_is_covered_too(self):
-        out = cl.local_path_leaks(self.root('{"licenses": []}', '{"x": "/Users/someone/y"}'))
-        self.assertTrue(out and "sbom/ostinato.cdx.json" in out[0], out)
+    def test_reports_file_line_and_count_only(self):
+        body = "temiz\n" + SHAPES["unix-users"] + " ve " + SHAPES["unix-home"] + "\ntemiz\n" + SHAPES["dashed-home"] + "\n"
+        out = cl.local_path_leaks(self.repo({"a/b.md": body}))
+        self.assertEqual(len(out), 1)
+        self.assertTrue(out[0].startswith("a/b.md:2,4: 3 yerel yol"), out[0])
+
+    def test_every_leaking_file_is_listed_once(self):
+        out = cl.local_path_leaks(self.repo({"a.md": SHAPES["unix-home"], "b/c.txt": SHAPES["dashed-users"],
+                                             "d.md": "temiz"}))
+        self.assertEqual(sorted(o.split(":")[0] for o in out), ["a.md", "b/c.txt"])
+
+    def test_untracked_files_are_not_scanned_but_the_generated_licence_files_always_are(self):
+        r = self.repo({"scratch.md": SHAPES["unix-users"]}, add=False)
+        self.assertEqual(cl.local_path_leaks(r), [])
+        r = self.repo({"sbom/ostinato.cdx.json": '{"x": "%s"}' % SHAPES["unix-users"]}, add=False)
+        out = cl.local_path_leaks(r)
+        self.assertTrue(out and out[0].startswith("sbom/ostinato.cdx.json:1:"), out)
+
+    def test_rust_json_and_sbom_are_covered_too(self):
+        r = self.repo({"rust/third_party_licenses.json": '{"source_path": "%s"}' % SHAPES["unix-home"],
+                       "sbom/ostinato.cdx.json": '{"x": "%s"}' % SHAPES["windows-single"]})
+        self.assertEqual(len(cl.local_path_leaks(r)), 2)
+
+    def test_binary_files_are_skipped(self):
+        r = self.repo({"assets/x.bin": b"\x00\x01" + SHAPES["unix-users"].encode() + b"\x00"})
+        self.assertEqual(cl.local_path_leaks(r), [])
+
+    def test_deleted_or_symlinked_tracked_paths_do_not_crash(self):
+        r = self.repo({"gone.md": "x", "link.md": "y"})
+        (r / "gone.md").unlink()
+        (r / "link.md").unlink()
+        (r / "link.md").symlink_to(r / "nowhere")
+        self.assertEqual(cl.local_path_leaks(r), [])
+
+    def test_a_package_id_that_embeds_a_name_is_a_known_limit(self):
+        # BİLİNEN SINIR: genel desen paket kimliği içindeki adı bulamaz (belgelenmiş; muafiyet değil).
+        r = self.repo({"android/app.gradle": 'applicationId "com.example.' + _SECRET + '.app"\n'})
+        self.assertEqual(cl.local_path_leaks(r), [])
+        self.assertIn("BİLİNEN SINIR", Path(cl.__file__).read_text(encoding="utf-8"))
+
+    def test_a_broken_git_repository_is_red_not_silently_green(self):
+        r = self.repo(init=False)
+        (r / ".git").mkdir()  # geçersiz depo: `git ls-files` başarısız olur
+        out = cl.local_path_leaks(r)
+        self.assertTrue(out and "okunamadı" in out[0], out)
+
+    def test_outside_a_git_repo_only_the_generated_licence_files_are_scanned(self):
+        r = self.repo({"docs/x.md": SHAPES["unix-users"], "sbom/ostinato.cdx.json": SHAPES["unix-home"]}, init=False)
+        out = cl.local_path_leaks(r)
+        self.assertEqual([o.split(":")[0] for o in out], ["sbom/ostinato.cdx.json"])
 
     def test_missing_files_are_not_a_leak(self):
-        self.assertEqual(cl.local_path_leaks(self.root()), [])
+        self.assertEqual(cl.local_path_leaks(self.repo()), [])
 
-    def test_the_committed_files_have_no_local_path(self):
+    def test_the_gate_catches_itself_never(self):
+        # Kapının kendi kaynağı ve bu test dosyası kendi taramasından TEMİZ çıkmalı (desen/yol parçalardan kurulu).
+        here = Path(__file__).resolve()
+        r = self.repo({"tools/check_licenses.py": Path(cl.__file__).read_text(encoding="utf-8"),
+                       "tools/test_check_licenses.py": here.read_text(encoding="utf-8")})
+        self.assertEqual(cl.local_path_leaks(r), [])
+
+    def test_the_tracked_tree_has_no_local_path(self):
         self.assertEqual(cl.local_path_leaks(cl.ROOT), [])
 
     def test_the_generator_template_writes_no_path_fields(self):
@@ -300,14 +383,14 @@ class LocalPathLeakTest(unittest.TestCase):
             (Path(d) / "pubspec.lock").write_text("a", encoding="utf-8")
             (Path(d) / "rust").mkdir()
             (Path(d) / "rust" / "third_party_licenses.json").write_text(
-                '{"source_path": "/Users/someone/x"}', encoding="utf-8")
+                '{"source_path": "%s"}' % SHAPES["unix-users"], encoding="utf-8")
             sbom = {"components": [comp("a", MIT)],
                     "metadata": {"properties": [{"name": "ostinato:input-sha256:pubspec.lock",
                                                  "value": hashlib.sha256(b"a").hexdigest()}]}}
             code, out = CliTest().run_cli(sbom, d)
         self.assertNotEqual(code, 0, out)
         self.assertIn("yerel yol", out)
-        self.assertNotIn("someone", out)
+        self.assertNotIn(_SECRET, out)
 
 
 def cargo_comp(name, licenses=None, version="1.0.0"):
