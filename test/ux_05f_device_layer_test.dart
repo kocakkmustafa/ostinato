@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -169,9 +168,5 @@ void main() {
       }
       await dispose05f(t, rig);
     });
-  });
-
-  test('05f-6: raw audio is not kept by default', () {
-    expect(ostinatoRecordingRetentionOpen, isFalse);
   });
 }

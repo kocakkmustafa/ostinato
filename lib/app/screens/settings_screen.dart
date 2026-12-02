@@ -18,9 +18,7 @@ import '../practice/display/practice_display_copy.dart';
 import '../practice/display/practice_display_preferences.dart';
 import '../practice/own_recording/own_recording_copy.dart';
 import '../practice/own_recording/own_recording_preference.dart';
-import '../practice/own_recording/recording_retention_policy.dart';
 import '../device_accuracy_copy.dart';
-import '../ostinato_release_policy.dart';
 import '../ui_copy.dart';
 import 'settings_copy.dart';
 import 'v1_home_copy.dart';
@@ -63,19 +61,7 @@ class SettingsScreen extends StatelessWidget {
     super.key,
     this.ownRecordingPreference,
     this.practiceDisplay,
-    this.retentionOpen = ostinatoRecordingRetentionOpen,
-    this.audience = RetentionAudience.unknown,
   });
-
-  /// OST-P0-08 flag (closed by default). While false the own-recording card
-  /// is shown for everyone, as before.
-  final bool retentionOpen;
-
-  /// Who is playing. Nothing in the app establishes an age yet, so the
-  /// default is [RetentionAudience.unknown]; with [retentionOpen] true the
-  /// own-recording card is hidden for child and unknown audiences, matching
-  /// [RecordingRetentionPolicy.mayRecordOwnTake].
-  final RetentionAudience audience;
 
   /// FK2 setting store; defaults to the device file.
   final OwnRecordingPreference? ownRecordingPreference;
@@ -207,17 +193,12 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 14),
-              if (RecordingRetentionPolicy.mayRecordOwnTake(
-                retentionOpen: retentionOpen,
-                audience: audience,
-              )) ...<Widget>[
-                OwnRecordingSettingCard(
-                  preference:
-                      ownRecordingPreference ??
-                      const FileOwnRecordingPreference(),
-                ),
-                const SizedBox(height: 14),
-              ],
+              OwnRecordingSettingCard(
+                preference:
+                    ownRecordingPreference ??
+                    const FileOwnRecordingPreference(),
+              ),
+              const SizedBox(height: 14),
               if (display != null) ...<Widget>[
                 PracticeDisplaySettingCard(controller: display),
                 const SizedBox(height: 14),

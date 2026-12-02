@@ -30,7 +30,7 @@ import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/practice/debug/debug_fake_mic_channel.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording.dart';
-import 'package:ostinato/app/practice/own_recording/recording_retention_policy.dart';
+import 'package:ostinato/app/practice/own_recording/recorder_background_guard.dart';
 import 'package:ostinato/app/practice/setup/audio_environment.dart';
 import 'package:ostinato/app/practice/setup/latency_calibration.dart';
 import 'package:ostinato/app/practice/setup/setup_audio_controller.dart';
@@ -223,22 +223,13 @@ void main() {
         expect(guard.total, 0, reason: '${guard.httpClients} ${guard.sockets}');
       },
     );
-    test('OST-P0-08 retention path (policy, background discard, delete all) '
+    test('OST-P0-08 own-take path (seal, background discard, delete all) '
         'opens 0 clients and 0 sockets', () async {
       final tmp = Directory.systemTemp.createTempSync('ost_p0_08_egress');
       addTearDown(() {
         if (tmp.existsSync()) tmp.deleteSync(recursive: true);
       });
       final guard = await _guarded(() async {
-        for (final a in RetentionAudience.values) {
-          for (final p in RecordingPurpose.values) {
-            RecordingRetentionPolicy.decide(
-              purpose: p,
-              audience: a,
-              explicitStorageConsent: true,
-            );
-          }
-        }
         final r = OwnRecorder(temporaryRoot: () async => tmp)..enabled = true;
         final g = RecorderBackgroundGuard(r)..attach();
         r.add(
@@ -319,8 +310,7 @@ void main() {
         containsAll([
           'lib/app/audio/audio_input_controller.dart',
           'lib/app/practice/own_recording/own_recording.dart',
-          'lib/app/practice/own_recording/recording_retention_policy.dart',
-          'lib/app/practice/own_recording/recording_retention_copy.dart',
+          'lib/app/practice/own_recording/recorder_background_guard.dart',
           'packages/ostinato_audio/lib/src/rhythm/latency_estimator.dart',
         ]),
       );
@@ -358,8 +348,6 @@ void main() {
         'lib/app/practice/own_recording/own_take_player.dart',
         'lib/app/practice/own_recording/own_recording_preference.dart',
         'lib/app/practice/own_recording/own_recording.dart',
-        // OST-P0-08B: local encrypted files only (File/Directory); no network.
-        'lib/app/practice/own_recording/encrypted_take_store.dart',
         'lib/app/practice/display/practice_display_preferences.dart',
         'lib/app/practice/setup/setup_profile_store.dart',
         'lib/app/practice/loop/practice_progress_store.dart',

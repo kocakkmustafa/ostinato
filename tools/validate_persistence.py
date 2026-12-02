@@ -159,10 +159,10 @@ def detect(prod_sources):
 #
 # ⚠️ Bu bir MUAFİYET değil, KARAR NOKTASI.
 DECLARED = {
-    "writeCallSites": 18,
+    "writeCallSites": 16,
     "writeFiles": ["age_gate_store.dart", "app_locale_preferences.dart",
                    "app_theme_preferences.dart",
-                   "consent_token_store.dart", "encrypted_take_store.dart",
+                   "consent_token_store.dart",
                    "ghost_store.dart",
                    "onboarding_store.dart",
                    "own_recording.dart", "own_recording_preference.dart",
@@ -175,7 +175,10 @@ DECLARED = {
     "userArtifactFiles": ["live_screen.dart", "review_screen.dart",
                           "session_store.dart"],
     "$why": (
-        "GÜNCEL ENVANTER 2026-12-02 (OST-070b, PR #134): "
+        "GÜNCEL ENVANTER 2026-12-02 (OST-024 bayrak kısmı, B7): "
+        "`encrypted_take_store.dart` (bağlı olmayan şifreli kayıt deposu) "
+        "KALDIRILDI; ölçüm yazma çağrısı 18→16, yazan dosya 17→16. "
+        "ÖNCEKİ ENVANTER 2026-12-02 (OST-070b, PR #134): "
         "`guitar_journey_progress.dart` (yazılı gitar yolu ilerlemesi) KALDIRILDI "
         "(−158 satır); yazma çağrısı 19→18, yazan dosya 18→17. Yeni saklama "
         "davranışı eklenmez, bir yazıcı silinir; aşağıdaki 2026-10-16 satırı "
@@ -394,15 +397,6 @@ WRITE_CLASSES = {
         "tarihi, ülke veya hesap kimliği yazılmaz; sunucu yalnız SHA-256 "
         "özetini tutar. Silinirse akış yeni jetonla baştan başlar; "
         "kullanıcı emeği kaybolmaz."),
-    "encrypted_take_store.dart": (
-        "ŞİFRELİ KULLANICI KAYDI — YAZILDI AMA BAĞLI DEĞİL (OST-P0-08B; "
-        "envanter 2026-12-02, OST-117) — açıkça saklanmak istenen bir turun "
-        "sesi, AES-256-GCM ile şifreli `<id>.take` dosyası; anahtar "
-        "Keychain/Keystore'da. Kodda bu sınıfı çağıran yoktur ve "
-        "`RecordingRetentionPolicy` `persistentArchive`i hâlâ reddeder "
-        "(ham ses diske şifresiz yazılmaz, ağ yok). 2.0'da kalıcı kayıt "
-        "kapsam dışıdır; bağlanırsa bu girdi ve gizlilik beyanı birlikte "
-        "yeniden yazılır."),
     "ghost_store.dart": (
         "KULLANICI DURUMU (OST-UX-05g; envanter 2026-12-02, OST-117) — Hayalet "
         "düzeyi ve sayacı, hesabın kendi dizininde `ghost-screen.v1.json`; "
