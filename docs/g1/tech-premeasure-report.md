@@ -32,7 +32,7 @@ Yorum dürüstlüğü: gerçek-kayıt "hatası" insan icrasının kendi entonasy
 
 ### 1.3 Kapı değerlendirmesi
 
-Eşikler: medyan |¢| ≤25 (çeyrek yarım-ton) · segment-oktav ≤%5 (önselsiz) · p95 ≤60¢. **Sonuç: her üç aday da her koşulda eşiklerin İÇİNDE → SES BACAĞI: ŞARTLI GEÇTİ** (gece protokolü; kurucu onayı sabah retrospektif).
+Eşikler: medyan |¢| ≤25 (çeyrek yarım-ton) · segment-oktav ≤%5 (önselsiz) · p95 ≤60¢. **Sonuç: her üç aday da her koşulda eşiklerin İÇİNDE → SES BACAĞI: ŞARTLI GEÇTİ** (gece protokolü; sabah retrospektif gözden geçirme).
 ⚠️ Dürüstlük notu (DEFTER O-007): eşikler ölçüm analiziyle AYNI oturumda yazıldı (ideali: ölçümden önce ayrı kayıt). Marj o kadar geniş ki (13-19¢ vs 25¢ eşik; %0-2 vs %5) makul hiçbir eşik seçimi sonucu değiştirmez — yine de süreç kusuru olarak kayıtlıdır, sonraki kapılarda eşik ÖNCE yazılacak.
 
 ### 1.4 Kalan ses riskleri (G3'e devreden)
@@ -61,7 +61,7 @@ Gerçek cihaz gerektirir; bu oturumda dürüst ölçüm mümkün değil (simüla
 
 | Parça | Durum |
 |---|---|
-| G1-A veri protokolü | TASARIM HAZIR (`data-collection-protocol.md`) — kurucu onayı + pilot çekim bekliyor |
+| G1-A veri protokolü | TASARIM HAZIR (`data-collection-protocol.md`) — görev emri + pilot çekim bekliyor |
 | G1-B B2B paketi | HAZIR (`teacher-channel-validation.md`) — görüşmeler kurucu-bacağı; eşik önerisi §4.2 onay bekliyor |
 | G1-C ses ön-ölçümü | **ŞARTLI GEÇTİ** (bu rapor §1) |
 | G1-C kamera ön-ölçümü | Protokol hazır; cihaz ölçümü kurucu-bacağı (§2) |

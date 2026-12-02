@@ -38,14 +38,16 @@ jobs:
       - name: Poz modeli (pinli SHA-256 doğrulamalı)
         run: tool/fetch_pose_model.sh
 
-      - name: motion-core erişimi (private repo, salt-okunur)
-        # pubspec.yaml motion_core/motion_camera'yı private bir git
+      - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
+        # Not (2026-12-03): motion-core şu an herkese açık depodur; bu adım
+        # yalnız jeton tanımlıysa çalışır, iş ve kapı davranışı değişmez.
+        # pubspec.yaml motion_core/motion_camera'yı bir git
         # deposundan çekiyor (kocakkmustafa/motion-core). actions/checkout@v4'ün
         # verdiği GITHUB_TOKEN yalnız BU depoya scope'lu, motion-core'u
-        # klonlayamaz (aile emsali: Lissom L-351, Gravita G-266, jablab
-        # JAB-P0-004 — hepsi aynı "could not read Username" hatasını
-        # ölçtü). Secret YOKSA bu adım SESSİZCE atlanır — pub get aynı
-        # yerde kırmızı kalır, YENİ bir bozulma yok. Secret kurucu
+        # klonlayamaz (tarihsel not: depo özel iken aile emsali Lissom L-351,
+        # Gravita G-266, jablab JAB-P0-004 — hepsi aynı "could not read
+        # Username" hatasını ölçtü). Secret YOKSA bu adım SESSİZCE atlanır;
+        # depo herkese açık olduğundan pub get jetonsuz da çalışır. Secret kurucu
         # tarafından GitHub arayüzünden eklenince (salt-okunur deploy-key/
         # PAT, `MOTION_CORE_RO_TOKEN`) bu adım devreye girer, ekstra kod
         # değişikliği GEREKMEZ.
@@ -166,7 +168,7 @@ jobs:
       - name: Poz modeli (pinli SHA-256 doğrulamalı)
         run: tool/fetch_pose_model.sh
 
-      - name: motion-core erişimi (private repo, salt-okunur)
+      - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
         # gates işindeki AYNI adım — gerekçe orada.
         if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
         env:
@@ -245,7 +247,7 @@ jobs:
       - name: Poz modeli (pinli SHA-256 doğrulamalı)
         run: tool/fetch_pose_model.sh
 
-      - name: motion-core erişimi (private repo, salt-okunur)
+      - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
         if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
         env:
           MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
@@ -334,7 +336,7 @@ jobs:
         # taze checkout'ta bu adım olmadan test başlamaz (gates işindeki aynı adım).
         run: tool/fetch_pose_model.sh
 
-      - name: motion-core erişimi (private repo, salt-okunur)
+      - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
         # gates işindeki AYNI adım — gerekçe orada.
         if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
         env:

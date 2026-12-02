@@ -88,7 +88,7 @@ n = tamamlanan görüşme sayısı (hedef ≥6; 5 altında kapı KAPANMAZ, veri 
 - **GÜÇLÜ sinyal → derin yatırım AÇILIR:** görüşmelerin ≥%60'ında S1+S2 birlikte VE ≥3 gerçek pilot taahhüdü (S3) VE ≥1 B2B kapısı (S6).
 - **ORTA sinyal → sınırlı devam:** ≥%60 S1 ama S3<3 → ses-önce hat (pitch/tempo, kamera ertelenir) + pilot arayışı sürer; veri çekimi pilotla sınırlı kalır.
 - **ZAYIF sinyal → PARK:** S1<%50 (problem anlatılamıyor) veya S3=0 → Ostinato bekletilir, kaynak aileye döner (D3 hükmü). Park kriteri de kayda geçer — "biraz daha görüşelim" sürünmesine izin yok.
-Eşikler görüşmeler BAŞLAMADAN kurucu onayına sunulur; görüşme sırasında değiştirilmez (ölçüm dürüstlüğü, 00-AILE §7 ruhu).
+Eşikler görüşmeler BAŞLAMADAN görev emrinde yazılır; görüşme sırasında değiştirilmez (ölçüm dürüstlüğü, 00-AILE §7 ruhu).
 
 ### 4.1 Görüşme not şablonu
 `T-## · tarih · profil (bireysel/kurum/çocuk-ağırlıklı/online) · öğrenci sayısı · S1-S6 puanları · güven itirazı düzeyi · duyulan hata terimleri (ham) · birebir alıntılar (≥2) · zincir referans · takip aksiyonu`

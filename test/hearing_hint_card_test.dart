@@ -1,6 +1,7 @@
 // OST-078: the hint on the real practice screen. The live card names the
-// cause in neutral words and has NO action button (a run in progress cannot
-// open the setup wizard, so a button there would be dead); the permission
+// cause in neutral words. It has an action button only on the two hints that
+// say "stop here and check the setup" (OST-150: the button stops the run and
+// opens the setup), none on the others (it would be dead); the permission
 // hint (run failed) has the one button that works. Real screen, fake capture
 // channel (test/support/ux_05f_rig.dart).
 import 'dart:convert';
@@ -213,7 +214,7 @@ void main() {
 
   group('live card: the cause, in neutral words', () {
     for (final s in _cardScenarios) {
-      testWidgets('${s.hint.name}: text (en, tr) and no action button', (
+      testWidgets('${s.hint.name}: text (en, tr) and only its own button', (
         t,
       ) async {
         for (final tag in ['en', 'tr']) {
@@ -230,20 +231,26 @@ void main() {
             tag == 'en' ? copy.$1 : copy.$2,
             reason: '$tag ${s.hint}',
           );
-          // No dead button: the only control on the card is "close", and the
-          // hint's own action does not exist while a run is going.
+          // No dead button: "close" always; OST-150's one text button only on
+          // the two hints whose text says "stop here and check the setup"
+          // (it stops the run and opens the setup; see
+          // ost_150_ses_kontrolu_eylemi_test.dart). No other kind of button.
           expect(
             find.descendant(of: _card, matching: find.byType(IconButton)),
             findsOneWidget,
           );
+          final withSetup =
+              hearingHintAction(s.hint) == HearingHintAction.openSetup;
+          expect(
+            find.descendant(of: _card, matching: find.byType(TextButton)),
+            withSetup ? findsOneWidget : findsNothing,
+            reason: '$tag ${s.hint}',
+          );
           expect(
             find.descendant(
               of: _card,
-              // Only "close" (an IconButton) may exist: no text, outlined,
-              // elevated or filled button.
               matching: find.byWidgetPredicate(
                 (w) =>
-                    w is TextButton ||
                     w is OutlinedButton ||
                     w is ElevatedButton ||
                     w is FilledButton,

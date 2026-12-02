@@ -347,7 +347,7 @@
   "inference_checks": {
     "ostinato-audio": {
       "exit_code": 0,
-      "cwd": "/Users/mustafakaankocak/Developer/YULAlab-AI/ventures/ostinato/app/packages/ostinato_audio",
+      "cwd": "<repo>/packages/ostinato_audio",
       "tests": [
         "pitch_test.dart",
         "onset_register_test.dart",
@@ -362,7 +362,7 @@
     },
     "ostinato-posture": {
       "exit_code": 0,
-      "cwd": "/Users/mustafakaankocak/Developer/YULAlab-AI/ventures/ostinato/app/packages/ostinato_posture",
+      "cwd": "<repo>/packages/ostinato_posture",
       "tests": [
         "evaluator_test.dart"
       ],

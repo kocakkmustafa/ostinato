@@ -7,7 +7,9 @@ flutter_midi_command*…) üretti ve HİÇBİRİNDE lisans alanı yok; `-t cocoa
 kapsamı tam olarak dağıtılan ikilinin girdileriyle sınırlar ve lisansı kilit sürümünün metninden okur.
 
 Kapsam: pub kilidinin TAMAMI (hosted, git, path, sdk) · iOS CocoaPods (Podfile.lock) · Android Maven
-bileşenleri (Gradle `:app:dependencies --configuration releaseRuntimeClasspath` çıktısı) · MediaPipe model
+bileşenleri (Gradle `:app:dependencies --configuration releaseRuntimeClasspath` çıktısı) · Rust (Cargo)
+crate'leri (rust/Cargo.lock'un tamamı; mobil hedefe girenler rust/third_party_licenses.json'daki cargo-about
+seçimiyle `required`, geri kalanı `excluded` ve lisansı yerel cargo kaynağından; OST-152) · MediaPipe model
 dosyası (SHA-256) · yazı tipleri (OFL). Girdi özetleri `metadata.properties`e yazılır; `check_licenses.py`
 SBOM'un bayatlığını bu özetlerle denetler.
 
@@ -21,6 +23,7 @@ import json
 import plistlib
 import re
 import sys
+import tomllib
 import uuid
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -31,7 +34,9 @@ import check_licenses as cl  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 GRADLE_CACHE = Path.home() / ".gradle" / "caches" / "modules-2" / "files-2.1"
 INPUTS = ["pubspec.lock", "ios/Podfile.lock", "android/app/build.gradle.kts", "android/build.gradle.kts",
-          "android/settings.gradle.kts", "android/gradle.properties"]
+          "android/settings.gradle.kts", "android/gradle.properties",
+          # OST-152: Rust (Cargo) girdileri; lisans seçimi cargo-about çıktısından, izin listesi deny.toml'dan
+          "rust/Cargo.lock", "rust/third_party_licenses.json", "rust/about.toml", "rust/deny.toml"]
 
 
 def input_files(root):
@@ -323,6 +328,133 @@ def read_ios_pods(root):
     return sorted(pods), ack
 
 
+# ── Cargo (Rust; OST-152) ────────────────────────────────────────────────────
+deny_toml_allow = cl.deny_toml_allow
+CARGO_ABOUT_HINT = cl.RUST_JSON_HINT
+
+
+def cargo_lock_packages(text):
+    """rust/Cargo.lock → [{name, version, source|None, checksum|None}] (biçim sabit; TOML ayrıştırıcısı gerekmez).
+
+    `source` yok = yol (path) crate'i, yani kendi crate'imiz."""
+    pkgs = []
+    for block in text.split("[[package]]")[1:]:
+        found = {k: re.search(rf'^{k} = "([^"]*)"', block, re.M) for k in ("name", "version", "source", "checksum")}
+        if not found["name"] or not found["version"]:
+            raise ValueError("Cargo.lock paketi ad/sürüm taşımıyor")
+        pkgs.append({k: (m.group(1) if m else None) for k, m in found.items()})
+    if not pkgs:
+        raise ValueError("Cargo.lock'ta paket yok")
+    return pkgs
+
+
+def about_choices(about):
+    """cargo-about JSON → {(crate, sürüm): {SPDX}}: cargo-about'un crate başına SEÇTİĞİ lisanslar (`licenses[].used_by`)."""
+    out = {}
+    for lic in about.get("licenses", []):
+        for u in lic.get("used_by", []):
+            out.setdefault((u["crate"]["name"], u["crate"]["version"]), set()).add(lic["id"])
+    return out
+
+
+def _spdx_alternatives(expr):
+    """SPDX ifadesi → en üst düzey OR seçenekleri; her seçenek = içindeki tüm kimlikler ('X WITH Y' tek kimlik)."""
+    expr = expr.replace("/", " OR ")
+    alts, depth, cur = [], 0, []
+    for tok in re.findall(r"\(|\)|[^\s()]+", expr):
+        if tok == "(":
+            depth += 1
+        elif tok == ")":
+            depth -= 1
+        if tok == "OR" and depth == 0:
+            alts.append(cur)
+            cur = []
+        else:
+            cur.append(tok)
+    alts.append(cur)
+    out = []
+    for toks in alts:
+        ids, i = [], 0
+        toks = [t for t in toks if t not in ("(", ")", "AND", "OR")]
+        while i < len(toks):
+            if i + 2 < len(toks) and toks[i + 1] == "WITH":
+                ids.append(f"{toks[i]} WITH {toks[i + 2]}")
+                i += 3
+            else:
+                ids.append(toks[i])
+                i += 1
+        out.append(ids)
+    return out
+
+
+def choose_spdx(expr, allow):
+    """Çift/çok lisanslı ifadeden İZİNLİ (rust/deny.toml allow) seçenekleri seç; izinli seçenek yoksa TÜM
+    kimlikler kalır (yasak aile SBOM'da görünür, sessizce izinliye döndürülmez)."""
+    alts = _spdx_alternatives(expr)
+    ok = [a for a in alts if a and all(i in allow for i in a)]
+    return {i for a in (ok or alts) for i in a}
+
+
+def _registry_dirs():
+    return sorted(Path(p) for p in glob.glob(str(Path.home() / ".cargo" / "registry" / "src" / "*")))
+
+
+def cargo_source_licenses(name, version, allow, src_dirs):
+    """Kilit sürümünün kaynağından (yerel cargo kayıt defteri, ağsız) lisans: Cargo.toml `license` ifadesi, yoksa
+    LICENSE dosyası metni. → (kimlikler, bulundu_mu)."""
+    for d in src_dirs:
+        crate_dir = Path(d) / f"{name}-{version}"
+        manifest = crate_dir / "Cargo.toml"
+        if not manifest.is_file():
+            continue
+        pkg = tomllib.loads(manifest.read_text(encoding="utf-8")).get("package", {})
+        if pkg.get("license"):
+            return choose_spdx(pkg["license"], allow), True
+        text = cl.read_license_text(crate_dir)
+        return (cl.classify(text) if text else set()), True
+    return set(), False
+
+
+def cargo_components(lock_text, about, allow, policy, src_dirs):
+    """Cargo.lock'un TAMAMI → CycloneDX bileşenleri + sorunlar.
+
+    Mobil ikiliye girenler cargo-about JSON'unun (rust/about.toml hedefleri) seçtiği lisansla `required`; JSON'da
+    olmayanlar (derleme/host/başka hedef) `excluded` ve lisansı kaynaktan okunur. JSON'daki crate sürümü kilitte
+    yoksa dosya BAYAT'tır (sorun)."""
+    pkgs = cargo_lock_packages(lock_text)
+    chosen = about_choices(about)
+    versions = {}
+    for p in pkgs:
+        versions.setdefault(p["name"], set()).add(p["version"])
+    problems = [f"rust/third_party_licenses.json bayat: {n}@{v} Cargo.lock'ta yok "
+                f"(kilit: {', '.join(sorted(versions.get(n, set()))) or 'yok'}) — {CARGO_ABOUT_HINT}"
+                for (n, v) in sorted(chosen) if v not in versions.get(n, set())]
+    fp = policy.get("first_party") or {}
+    components = []
+    for p in sorted(pkgs, key=lambda x: (x["name"], x["version"])):
+        name, ver = p["name"], p["version"]
+        ref = f"pkg:cargo/{name}@{ver}"
+        c = {"type": "library", "bom-ref": ref, "name": name, "version": ver, "purl": ref, "scope": "required",
+             "properties": [prop("ecosystem", "cargo"), prop("source", p["source"] or "path")]}
+        if p["checksum"]:
+            c["hashes"] = [{"alg": "SHA-256", "content": p["checksum"]}]
+        if p["source"] is None:
+            ids = {fp["spdx"]} if name in fp.get("packages", []) and fp.get("spdx") else set()
+        elif (name, ver) in chosen:
+            ids = chosen[(name, ver)]
+        else:
+            c["scope"] = "excluded"
+            c["properties"] += [prop("mobile-bundle", "not-included"),
+                                prop("excluded-reason", "cargo-about hedef grafında yok (derleme/host/başka hedef)")]
+            ids, found = cargo_source_licenses(name, ver, allow, src_dirs)
+            if not found:
+                problems.append(f"Cargo kaynağı bulunamadı (cargo fetch): {name}@{ver}")
+        if ids:
+            c["licenses"] = lic_entries(ids)
+        components.append(c)
+    return components, problems
+
+
 def build(root, gradle_text, flutter_license_text=""):
     root = Path(root)
     policy = json.loads((root / "tools" / "license_policy.v1.json").read_text(encoding="utf-8"))
@@ -399,6 +531,14 @@ def build(root, gradle_text, flutter_license_text=""):
         if ids:
             c["licenses"] = lic_entries(ids)
         components.append(c)
+
+    # 3b) Rust (Cargo): rust/Cargo.lock'un tamamı; mobil hedefe girenler cargo-about çıktısıyla (OST-152)
+    cargo, cargo_problems = cargo_components(
+        (root / "rust" / "Cargo.lock").read_text(encoding="utf-8"),
+        json.loads((root / "rust" / "third_party_licenses.json").read_text(encoding="utf-8")),
+        deny_toml_allow((root / "rust" / "deny.toml").read_text(encoding="utf-8")), policy, _registry_dirs())
+    components += cargo
+    problems += cargo_problems
 
     # 4) Model + yazı tipleri
     model_sha = re.search(r'^SHA256="([0-9a-f]{64})"', (root / "tool" / "fetch_pose_model.sh").read_text(

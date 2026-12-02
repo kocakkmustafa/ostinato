@@ -1,6 +1,6 @@
 # Ostinato G1-A — Çello+Yay Algılama Veri Toplama Protokolü (v1.1)
 
-**Tarih:** 2026-07-26 (v1.1: kurucu Referans-Kaynağı kararı §6.0 işlendi) · **Statü:** TASARIM — kurucu onayı bekliyor (D3 kapı çıktısının A parçası)
+**Tarih:** 2026-07-26 (v1.1: kurucu Referans-Kaynağı kararı §6.0 işlendi) · **Statü:** TASARIM — görev emri bekliyor (D3 kapı çıktısının A parçası)
 
 > ⚠️ **v1.1 KAPSAM REVİZYONU (katalog §6.0 / M-C-01..04, kurucu kararı — bağlayıcı):** Bu protokolün amacı netleştirildi — iki ayrı veri ihtiyacı vardır ve §6.0 yalnız birini değiştirir:
 > 1. **Nesne-algılama EĞİTİM verisi** (çello/yay/el bbox+keypoint): §6.0 kapsamı DIŞINDA (skorlama referansı değil, model eğitim verisi). **Kendi çekimlerimiz + rıza rejimi AYNEN gerekli** — kamuya açık video kareleriyle ship-edilen detector EĞİTİLMEZ (katalog §0 veri-lisansı kuralı; kurucunun §6.0'da kabul ettiği risk açı-dizisi çıkarımıdır, kare-bazlı model eğitimi değil — sessizce genişletilmedi, OK-8).
@@ -109,7 +109,7 @@ Katmanlı onay — her katman AYRI imza kutusu, varsayılan HAYIR:
 
 ### 5.3 Saklama/silme politikası
 
-- Ham video: şifreli disk (yerel) — birincil; bulut yedeği ancak kurucu onaylı şifreli bucket (harcama kapısı). Erişim: yalnız kurucu.
+- Ham video: şifreli disk (yerel) — birincil; bulut yedeği ancak kurucu onaylı şifreli bucket (yeni para harcaması; kurucu sözü ister). Erişim: yalnız kurucu.
 - Etiket dosyaları + landmark türevleri: ham videodan AYRI yaşar; silme talebinde ham video VE o kişiye ait türevler birlikte imha (consentId üzerinden izlenebilir — manifest bu yüzden `consentId` taşır).
 - İşlem kaydı: `data/CONSENT-LEDGER.md` (append-only): consentId · tarih · kapsam (K1/K2/K3) · durum (aktif/geri-çekildi/imha-tarihi).
 

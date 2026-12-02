@@ -37,7 +37,7 @@ Değişen eski test: `handles show and call the injected callback` (path artık 
 | #10 yazı ölçeği 1.3 | `tur1 #10` x2 (360x640; boş ve dolu Geçmiş) | İlk koşuda yeşil (taşma yok); kırmızı kanıtı yok, kapsama testi | yeşil |
 
 ### Belgelenenler (kod değişikliği yok)
-- **#2** `_admitPaid` yalnız salt-okunur `hasPaidAccess`'i 4 sn ile sınırlar. Ardından `admitV1Lesson` -> core `requirePaidAccess`/`coreGate` içindeki ağ okumasının zaman aşımı Core paketindedir; Core değişikliği ayrı kurucu onayı ister. Bilinen sınır: üye olmayan kullanıcıda `coreGate` okuması takılırsa `_starting` takılı kalabilir. Üretimde `ostinatoHasPaidAccess` fırlatmaz (hatada false); "okuma fırlatır" testi üretimde olmayan yolu sınar, yalnız takılma gerçekçidir. `catch` her istisnayı "doğrulanamadı" diye etiketler (fail-closed; etiket genel).
+- **#2** `_admitPaid` yalnız salt-okunur `hasPaidAccess`'i 4 sn ile sınırlar. Ardından `admitV1Lesson` -> core `requirePaidAccess`/`coreGate` içindeki ağ okumasının zaman aşımı Core paketindedir; Core değişikliği ayrı görev emri ister. Bilinen sınır: üye olmayan kullanıcıda `coreGate` okuması takılırsa `_starting` takılı kalabilir. Üretimde `ostinatoHasPaidAccess` fırlatmaz (hatada false); "okuma fırlatır" testi üretimde olmayan yolu sınar, yalnız takılma gerçekçidir. `catch` her istisnayı "doğrulanamadı" diye etiketler (fail-closed; etiket genel).
 - **#5** ExpansionTile modül başlıkları düğme rolündedir; kapalı modüllerin dersleri ağaçta yoktur (ekran okuyucuda her modülü açmak gerekir). Widget testi yalnız ilk (açık) modülü doğrular.
 - **#7** `statusHeld` kopyası ("HENÜZ GEÇİLEMEZ / CANNOT BE PASSED YET") eski Yol listesinden devralındı, yeni metin değildir.
 - **#8** `_afterRun` store okuma hatasında sessizce eski başlık/öneriyi korur; iki ardışık koşu yarışı testsizdir.
@@ -46,6 +46,6 @@ Değişen eski test: `handles show and call the injected callback` (path artık 
 - **#12** `StageMissKind.timing` ve `suggestSlowDown` artık üretilmiyor (ölü kod, zararsız).
 
 ## Tur 2 notları (reviewer KABUL, cc603e5)
-- Ek A(b) KISMİ: Core `requirePaidAccess`/`coreGate` içindeki ağ okumasının takılması bu bilette karşılanmıyor (NOT_TESTED: `coreGate` okuması takılması). Kabul gerekçesi: stage ücretli dersi yalnız yüklemede `member == true` iken seçer; `_admitPaid` aynı ağ okumasını az önce 4 sn içinde bitirmiş olur; takılma dar bir pencere. Kapatmak için Core değişikliği gerekir (ayrı kurucu onayı); takip işi Motion orchestration'da.
+- Ek A(b) KISMİ: Core `requirePaidAccess`/`coreGate` içindeki ağ okumasının takılması bu bilette karşılanmıyor (NOT_TESTED: `coreGate` okuması takılması). Kabul gerekçesi: stage ücretli dersi yalnız yüklemede `member == true` iken seçer; `_admitPaid` aynı ağ okumasını az önce 4 sn içinde bitirmiş olur; takılma dar bir pencere. Kapatmak için Core değişikliği gerekir (ayrı görev emri); takip işi Motion orchestration'da.
 - `stage-start-unverified` bildirimi (ve mevcut `_notice`) canlı bölge değil: ekran okuyucuya otomatik duyurulmaz; stage genelinde tutarlı, 05h (erişilebilirlik) kapsamına not.
 - `completed` ve tempo yoksa etiket "GEÇTİ" olur (`completed ⊂ passed`); #6 testi metni sabitlemiyor. #10 (yazı 1.3) kapsama testi, sabotaj kanıtı yok; dar dillerde sütunlar kaydırıcı içinde sarar.

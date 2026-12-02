@@ -85,7 +85,7 @@
     "bytes": 29542721,
     "state": "verified_deleted",
     "remainingDownloadedFiles": 0,
-    "receipt": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/download-receipt.json",
+    "receipt": "<holding>/scratch/2026-09-26-motion-courses/ostinato/download-receipt.json",
     "receiptSha256": "c7a0dec6af5d44672f6f415e891ac45461faea0b37017ae616d9e1078e7cf297"
   },
   "scope": "app-local; existing workflow WIP untouched; no core/provider/store/vault/simulator/commit/push/sign/deploy",

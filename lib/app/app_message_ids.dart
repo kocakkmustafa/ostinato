@@ -10844,6 +10844,7 @@ const appMessageIds = <(String, String), String>{
   ("Different note: the right fret on the other string.", "Farklı nota: doğru perde, diğer tel."): "e426ad1a948b739b",
   ("Different: bass note not heard.", "Farklı: bas notası duyulmadı."): "e426d65a38e29543",
   ("D is strummed from string 6. Locate string 4 before the stroke and practise a smaller four-string sweep without forming the chord.", "Re tel 6'dan taranıyor. Hareketten önce tel 4'ü bul; akoru kurmadan küçük dört tel taramasını çalış."): "e42e84e418ef82d4",
+  ("Stop and check the setup", "Durdur ve kurulumu kontrol et"): "e4303632be4de254",
   ("Accuracy ≥ {v0}", "Doğruluk ≥ {v0}"): "e4308bfcfd9feec7",
   ("Finding your break notes", "Geçiş notalarını bulmak"): "e431cb3f789dfe66",
   ("Part 1: three generated two-bar melodies on degrees 1–5 at ♩=70 over the click, each followed by two bars for your answer. Part 2: the Ode to Joy theme in your comfortable range at ♩=90, over an original simple chord accompaniment (I, IV, V). Headphones recommended.", "1. bölüm: ♩=70'te klik üzerinde 1–5. derecelerden üretilmiş üç iki ölçülük ezgi; her birinin ardından cevabın için iki ölçü. 2. bölüm: Neşeye Övgü teması rahat menzilinde ♩=90'da, özgün basit akor eşliğiyle (I, IV, V). Kulaklık önerilir."): "e438e8a6aacb2ae0",
