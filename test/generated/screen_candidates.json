@@ -1,30 +1,51 @@
 {
   "$why": "TÜRETİLDİ — elle yazılmaz. İki bağımsız türetim (AD + YAPI) uzlaştı. Kaynak: tools/gen_screen_candidates.py",
   "candidates": [
+    "CameraHoldScreen",
+    "ComingSoonInstrumentScreen",
     "CourseScreenRoute",
+    "DrillScreen",
+    "FirstThreeMinutesScreen",
+    "GuitarNoteObservationScreen",
     "InstrumentScreenRoute",
     "LessonDemoScreenRoute",
     "LessonLockedScreenRoute",
     "LessonScoredScreenRoute",
     "LibraryScreen",
     "LiveScreenRoute",
+    "MirrorHoldScreen",
     "OnboardingScreen",
+    "OstinatoMembershipPage",
+    "PracticeLoopScreen",
+    "PracticeResultScreen",
     "ReviewScreenRoute",
+    "SelfCheckPart",
     "SettingsScreen",
-    "SetupCheckScreenRoute"
+    "SetupCheckScreenRoute",
+    "SetupWizardScreen",
+    "StageHomeScreen",
+    "TestFlowScreen",
+    "TunerScreen",
+    "V1LessonReaderScreen",
+    "V1PracticeListScreen"
   ],
   "rootSurfaces": [
+    "FirstThreeMinutesScreen",
     "LibraryScreen",
     "OnboardingScreen"
   ],
   "$rootSurfaces": "TÜRETİLDİ — `_OstinatoHomeState` içinde rota KURMADAN `return X(` edilen yüzeyler. Bu bir SAYI değil KURAL: üçüncü bir dal meşruysa sayı kendiliğinden 3 olur; ama bir varışı `root` BEYAN edip burada GÖRÜNMEMEK tanık gereksiniminden kaçmaktır ve kapı öter.",
   "notADestination": {
     "OstinatoApp": "MaterialApp sarmalayıcısı — kullanıcı buraya GİTMEZ, uygulama burada BAŞLAR",
-    "OstinatoHome": "karşılama↔kütüphane ANAHTARI (`home:` içinde durum değiştirir, rota DEĞİL) — kullanıcı ona 'gidemez'"
+    "OstinatoHome": "karşılama↔kütüphane ANAHTARI (`home:` içinde durum değiştirir, rota DEĞİL) — kullanıcı ona 'gidemez'",
+    "AccountStartupFailure": "yalnız `main.dart:73` hata dalında doğar; ayrı widget testi var — dokunarak GİDİLEN bir hedef değil",
+    "OstinatoAudioRoot": "kök sarmalayıcı (`main.dart:49`) — kullanıcı ona gitmez, uygulama onunla başlar",
+    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:142`) — bugünkü ürün yüzeyinde yok"
   },
   "behindCameraGate": {
+    "CameraHoldScreen": "kamera KAPISININ ARKASINDA (DOĞRUDAN) — onu push eden her yer (camera_hold_screen.dart) kamera karesini ZORUNLU tüketir; widget testinde o kapı geçilemez (kare gelmeden sonraki düğme doğmaz)",
     "LiveScreenRoute": "kamera KAPISININ ARKASINDA (DOĞRUDAN) — onu push eden her yer (setup_check_screen.dart) kamera karesini ZORUNLU tüketir; widget testinde o kapı geçilemez (kare gelmeden sonraki düğme doğmaz)",
-    "ReviewScreenRoute": "kamera KAPISININ ARKASINDA (GEÇİŞLİ) — onu push eden her yer ya kareyi zorunlu tüketir (—) ya da KENDİSİ kapının arkasındaki bir ekranı tanımlar (live_screen.dart); zincirin tamamı geçilmeden bu ekran doğmaz"
+    "ReviewScreenRoute": "kamera KAPISININ ARKASINDA (DOĞRUDAN) — onu push eden her yer (live_screen.dart) kamera karesini ZORUNLU tüketir; widget testinde o kapı geçilemez (kare gelmeden sonraki düğme doğmaz)"
   },
   "$behindCameraGate": "TÜRETİLDİ — *onu push eden HER yer ya kareyi ZORUNLU tüketir ya KENDİSİ kapı arkasındaki bir ekranı tanımlar mı?* Yüklem İKİ KEZ düzeltildi. ⑴ 2026-08-13: eski adı `cameraDependency`di ve yüklemi *'ekran kamerayı kendisi kullanıyor'*du; ölçümle çürüdü — `SetupCheckScreenRoute` kamerayı kendisi kurar AMA dokunarak varılır (platform kanalı yokken `camera_session.dart:109` zarifçe düşer). ⑵ 2026-08-14 (O-131, H-1): yüklem TEK SIÇRAMALIK ve ZORUNLULUĞA KÖRDÜ. `live_screen.dart:58` kamerayı yalnız YEDEK kurar (`widget.source ?? CameraPoseSource()`), ama ham eşleşme onu 'kare tüketir' sayıyordu ⇒ `ReviewScreenRoute`un gerekçesi *'onu push eden her yer kare tüketir'* diyordu ve BU CÜMLE YANLIŞTI. Sonucu değil SEBEBİ yanlıştı: Review gerçekten varılamaz, çünkü onu push eden ekran KENDİSİ kapının arkasında — sebep tek adım değil GEÇİŞLİ. Sayı (2) değişmedi; değişen, iki sebebin de artık DOĞRU olması. ⭐ BİR KAPININ SAYISI DOĞRUYKEN GEREKÇESİ YANLIŞSA, O KAPI BUGÜN GEÇER VE YARIN YANLIŞ ŞEYİ KORUR.",
   "$handWrittenIsLowerBound": "(e) Yürüyüşteki ELLE yazılmış rota kimlikleri SİLİNMEZ: türetimin POZİTİF KONTROLÜdür (türetim, zaten bildiğimizi kapsamalı). ⚠️ O küme bir ALT SINIRDIR — ona ekleme yapmak bir envanter güncellemesi DEĞİL, KONTROLÜN TABANINI yükseltmektir."

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:motion_content/motion_content.dart';
 
 import 'app/content.dart';
 import 'app/cue_text.dart';
@@ -212,10 +211,7 @@ class _OstinatoAppState extends State<OstinatoApp> {
         if (snap.hasError) {
           // The library stays closed. Show a useful localized message and a
           // stable support code without exposing raw parser/asset diagnostics.
-          final Object? error = snap.error;
-          final String supportCode = error is ContentException
-              ? 'CONTENT_${error.error.code.name.toUpperCase()}'
-              : 'CONTENT_LOAD';
+          const String supportCode = 'CONTENT_LOAD';
           return MaterialApp(
             debugShowCheckedModeBanner: false,
             theme: OstinatoThemes.light,

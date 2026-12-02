@@ -494,28 +494,12 @@ void main() {
   );
 
   testWidgets(
-    'locale switch preserves the account namespace and disk bytes',
+    'locale switch keeps the account route, navigator and account owner',
     (tester) async {
-      final root = Directory.systemTemp.createTempSync(
-        'ostinato-locale-progress-',
-      );
-      addTearDown(() => root.deleteSync(recursive: true));
       final preferences = _Preferences();
-      // B9: the guitar progress store and screen are gone. A stand-in record
-      // file in the account namespace (same name the store wrote) keeps the
-      // "a locale switch never touches account data" proof, with the form
-      // fixture as the long-lived route.
-      final file = File(
-        '${root.path}/accounts/$_accountA/guitar_journey_progress.v1.json',
-      );
-      file.parent.createSync(recursive: true);
-      file.writeAsStringSync(
-        '{"schemaVersion":1,"records":[{"lessonId":"guitar.locale.fixture",'
-        '"contentVersion":"locale.v1","practiceCount":1,'
-        '"selfReportedCompletedAt":"2026-01-01T00:00:00.000Z",'
-        '"evidence":"self_report_only"}]}',
-      );
-      final bytesBefore = file.readAsBytesSync();
+      // B9 removed the guitar progress store. Production locale code only
+      // reads and writes the app-level ostinato.locale.v1.json file and never
+      // reaches account data, so no "account bytes unchanged" claim is made.
       await tester.pumpWidget(
         AppLocaleHost(
           preferences: preferences,
@@ -538,7 +522,7 @@ void main() {
       await _waitFor(
         tester,
         () => screen.evaluate().isNotEmpty,
-        'The account route must render while its record exists',
+        'The account route must render',
       );
       final state = tester.state(screen);
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
@@ -553,7 +537,6 @@ void main() {
           AccountScope.maybeOf(tester.element(screen))?.currentUserId,
           _accountA,
         );
-        expect(file.readAsBytesSync(), bytesBefore);
       }
       await tester.pumpWidget(const SizedBox());
       expect(tester.takeException(), isNull);

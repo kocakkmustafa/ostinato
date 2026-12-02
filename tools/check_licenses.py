@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Lisans denetimi (OST-076; karar D-6, Kılavuz §4 K11). Yalnız stdlib, AĞSIZ.
+
+İki iş:
+  1. SBOM'daki (CycloneDX) her dağıtılan bileşenin lisansı `tools/license_policy.v1.json`a
+     karşı denetlenir: yasak aile (GPL/AGPL/LGPL/SSPL/CC-*-NC), sınıflanamayan metin
+     ("bilinmiyor") ve gerekçesiz istisna KIRMIZI. İstisna yalnız paket@sürüm + gerekçe + tarih.
+  2. SBOM'un girdi özetleri (`metadata.properties` → `ostinato:input-sha256:<yol>`) depodaki
+     dosyalarla eşleşmeli; eşleşmezse "SBOM bayat: tools/gen_sbom.sh".
+Boş ya da okunamayan SBOM yeşil SAYILMAZ (çıkış 2).
+
+Bileşen biçimi: CycloneDX `components[]`; lisans ya `licenses: [{license: {id|name}}]` /
+`[{expression}]` ya da (üretim ve test için) `licenseText` (LICENSE dosyasının metni; metin
+tabanlı sınıflandırma). Bu bir ÖLÇÜMDÜR, hukuki görüş değildir: "yasak aile 0, şu kapsamda".
+
+Kullanım:
+  python3 tools/check_licenses.py [--sbom sbom/ostinato.cdx.json] [--policy tools/license_policy.v1.json] [--root .]
+  python3 tools/check_licenses.py --inventory   # pubspec.lock × pub önbelleği LICENSE metni → tablo (JSON)
+"""
+import fnmatch
+import hashlib
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DIGEST_PREFIX = "ostinato:input-sha256:"
+HINT = "SBOM bayat: tools/gen_sbom.sh"
+
+
+# ── Metin tabanlı SPDX sınıflandırması ────────────────────────────────────────
+def _norm(text):
+    return re.sub(r"\s+", " ", text.lower())
+
+
+_RESTRICTION = re.compile(
+    r"non-?commercial|commons clause|general public license|affero|\b[la]?gpl(?:v?\d|\b)|server side public")
+
+
+def classify(text):
+    """LICENSE metni → bulunan SPDX kimlikleri kümesi. Boş küme = SINIFLANAMADI ("bilinmiyor")."""
+    t = _norm(text)
+    # MPL-2.0 "Secondary License" tanımı GPL/LGPL/AGPL'yi ANAR; bu bir lisans değil atıftır.
+    t = re.sub(r'"secondary license" means either the gnu general public license.*?or any later versions '
+               r'of those licenses\.', " ", t)
+    found = set()
+    for m in re.finditer(
+            r"gnu (lesser |library |affero )?general public license,? (?:\(?\w+\)? )?version (\d(?:\.\d)?)", t):
+        kind, ver = (m.group(1) or "").strip(), m.group(2)
+        if kind == "affero":
+            found.add(f"AGPL-{ver}" if "." in ver else f"AGPL-{ver}.0")
+        elif kind in ("lesser", "library"):
+            if ver == "2" and kind == "library":
+                found.add("LGPL-2.0")
+            else:
+                found.add(f"LGPL-{ver}" if "." in ver else f"LGPL-{ver}.0")
+        else:
+            found.add(f"GPL-{ver}" if "." in ver else f"GPL-{ver}.0")
+    if "server side public license" in t:
+        found.add("SSPL-1.0")
+    if "creative commons" in t and ("noncommercial" in t or "non-commercial" in t):
+        found.add("CC-BY-NC-4.0")
+    if "mozilla public license" in t and "version 2.0" in t:
+        found.add("MPL-2.0")
+    if "apache license" in t and "version 2.0" in t:
+        found.add("Apache-2.0")
+    if "permission is hereby granted, free of charge" in t:
+        found.add("MIT")
+    if "redistribution and use in source and binary forms" in t:
+        if "neither the name" in t or "names of its contributors" in t or "the name of the copyright holder" in t:
+            found.add("BSD-3-Clause")
+        else:
+            found.add("BSD-2-Clause")
+    if "permission to use, copy, modify, and/or distribute this software for any purpose with or without fee" in t:
+        found.add("ISC")
+    if "free and unencumbered software released into the public domain" in t:
+        found.add("Unlicense")
+    if "cc0 1.0 universal" in t or "creative commons zero" in t:
+        found.add("CC0-1.0")
+    if "sil open font license" in t:
+        found.add("OFL-1.1")
+        found.discard("MIT")  # OFL izin cümlesi ("...copy of the Font Software") MIT değildir
+    if "altered source versions must be plainly marked" in t:
+        found.add("Zlib")
+    if "boost software license" in t:
+        found.add("BSL-1.0")
+    if "creative commons attribution 4.0" in t and "noncommercial" not in t:
+        found.add("CC-BY-4.0")
+    already_denied = any(i.startswith(("GPL-", "AGPL-", "LGPL-", "SSPL-", "CC-BY-NC")) for i in found)
+    if _RESTRICTION.search(t) and not already_denied:
+        # İzinli bir metnin yanında ek kısıt/ikinci lisans (ticari değil, Commons Clause, "or GPL"…):
+        # sessizce MIT/Apache sayılmaz; kabul edilmemiş LicenseRef olarak KIRMIZI verir.
+        found.add("LicenseRef-restricted-text")
+    return found
+
+
+# ── Politika ─────────────────────────────────────────────────────────────────
+def _spdx_tokens(expr):
+    return [x for x in re.split(r"[\s()]+|\bAND\b|\bOR\b|\bWITH\b", expr) if x and x not in ("AND", "OR", "WITH")]
+
+
+def declared_ids(comp):
+    ids = set()
+    for entry in comp.get("licenses") or []:
+        if "expression" in entry:
+            ids.update(_spdx_tokens(entry["expression"]))
+        lic = entry.get("license") or {}
+        for key in ("id", "name"):
+            if lic.get(key):
+                ids.add(lic[key])
+    return ids
+
+
+def _denied(spdx_id, policy):
+    return any(fnmatch.fnmatch(spdx_id.lower(), pat.lower()) for pat in policy.get("deny", []))
+
+
+def _exception_for(comp, policy):
+    for ex in policy.get("exceptions", []):
+        if ex.get("package") == comp.get("name") and ex.get("version") == comp.get("version"):
+            if ex.get("reason") and ex.get("date"):
+                return ex
+    return None
+
+
+def component_ids(comp, policy=None):
+    ids = declared_ids(comp)
+    if comp.get("licenseText"):
+        ids |= classify(comp["licenseText"])
+    fp = (policy or {}).get("first_party") or {}
+    if comp.get("name") in fp.get("packages", []) and fp.get("spdx"):
+        ids.add(fp["spdx"])  # birinci taraf: "tüm hakları saklıdır" bildirimi (LICENSE yoksa da)
+    return ids
+
+
+def violations(components, policy):
+    out = []
+    for comp in components:
+        who = f"{comp.get('name')}@{comp.get('version')}"
+        if _exception_for(comp, policy):
+            continue
+        ids = component_ids(comp, policy)
+        # LicenseRef-* yalnız birinci taraf ya da politikada GEREKÇEYLE kabul edilmişse geçerlidir;
+        # eşlenemeyen ad ("LicenseRef-unmapped:…") sessizce geçmez.
+        fp_ref = (policy.get("first_party") or {}).get("spdx")
+        accepted = set(policy.get("accepted_licenserefs", {})) | ({fp_ref} if fp_ref else set())
+        refs = {i for i in ids if i.startswith("LicenseRef")}
+        rejected = refs - accepted
+        if rejected:
+            out.append(f"bilinmiyor: {who} kabul edilmemiş/eşlenemeyen lisans adı: {', '.join(sorted(rejected))}")
+        spdx_ids = ids - refs
+        if not ids:
+            if policy.get("unknown_denied", True):
+                out.append(f"bilinmiyor: {who} lisansı sınıflanamadı (yasak; istisna paket@sürüm + gerekçe + tarih ister)")
+            continue
+        bad = sorted(i for i in spdx_ids if _denied(i, policy) or _RESTRICTION.search(i.lower()))
+        if bad:
+            out.append(f"yasak lisans: {who} → {', '.join(bad)}")
+    return out
+
+
+# ── Tazelik ──────────────────────────────────────────────────────────────────
+def stale(sbom, root):
+    props = (sbom.get("metadata") or {}).get("properties") or []
+    digests = {p["name"][len(DIGEST_PREFIX):]: p.get("value") for p in props
+               if str(p.get("name", "")).startswith(DIGEST_PREFIX)}
+    if not digests:
+        return [f"{HINT} — SBOM'da girdi özeti yok"]
+    out = []
+    for rel, want in sorted(digests.items()):
+        path = Path(root) / rel
+        if not path.is_file():
+            out.append(f"{rel}: girdi dosyası yok — {HINT}")
+            continue
+        have = hashlib.sha256(path.read_bytes()).hexdigest()
+        if have != want:
+            out.append(f"{rel}: özet SBOM'dakiyle EŞLEŞMİYOR — {HINT}")
+    return out
+
+
+# ── Envanter (pubspec.lock × pub önbelleği; ağsız) ───────────────────────────
+def _lock_packages(lock_path):
+    """pubspec.lock → [(ad, sürüm, kaynak)] (YAML ayrıştırıcısı gerekmez: biçim sabit)."""
+    pkgs, name, src, ver = [], None, None, None
+    for line in Path(lock_path).read_text(encoding="utf-8").splitlines():
+        m = re.match(r"^  ([A-Za-z0-9_]+):$", line)
+        if m:
+            if name:
+                pkgs.append((name, ver, src))
+            name, src, ver = m.group(1), None, None
+        elif re.match(r"^    source: ", line):
+            src = line.split(": ", 1)[1].strip()
+        elif re.match(r'^    version: ', line):
+            ver = line.split(": ", 1)[1].strip().strip('"')
+    if name:
+        pkgs.append((name, ver, src))
+    return pkgs
+
+
+LICENSE_NAMES = ("LICENSE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING", "UNLICENSE", "LICENSE-MIT",
+                 "LICENSE-APACHE", "license", "License", "license.txt")
+
+
+def read_license_text(pkg_dir):
+    pkg_dir = Path(pkg_dir)
+    texts = []
+    for name in LICENSE_NAMES:
+        p = pkg_dir / name
+        if p.is_file():
+            texts.append(p.read_text(encoding="utf-8", errors="replace"))
+    return "\n".join(texts)
+
+
+def inventory(root, package_config=None):
+    """Kilitteki her paketin LICENSE metnini KİLİT SÜRÜMÜNDEN okur → [{name, version, source, spdx}]."""
+    root = Path(root)
+    cfg = Path(package_config or root / ".dart_tool" / "package_config.json")
+    dirs = {}
+    if cfg.is_file():
+        data = json.loads(cfg.read_text(encoding="utf-8"))
+        base = cfg.parent
+        for p in data.get("packages", []):
+            uri = p.get("rootUri", "")
+            if uri.startswith("file://"):
+                path = Path(re.sub(r"^file://", "", uri))
+            else:
+                path = (base / uri).resolve()
+            dirs[p["name"]] = path
+    rows = []
+    for name, ver, src in _lock_packages(root / "pubspec.lock"):
+        path = dirs.get(name)
+        text = read_license_text(path) if path and path.is_dir() else ""
+        if not text and src == "sdk" and path and path.is_dir():
+            # Flutter SDK paketleri kendi LICENSE'ını taşımaz; SDK kökündeki LICENSE (BSD-3-Clause) geçerlidir.
+            for parent in list(path.parents)[:4]:
+                if (parent / "LICENSE").is_file() and (parent / "bin" / "flutter").exists():
+                    text = read_license_text(parent)
+                    break
+        ids = sorted(classify(text)) if text else []
+        rows.append({"name": name, "version": ver, "source": src,
+                     "spdx": ids, "hasText": bool(text)})
+    return rows
+
+
+def main(argv):
+    args = list(argv[1:])
+
+    def opt(flag, default):
+        return args[args.index(flag) + 1] if flag in args else default
+
+    root = Path(opt("--root", ROOT))
+    if "--inventory" in args:
+        rows = inventory(root)
+        print(json.dumps(rows, ensure_ascii=False, indent=1))
+        print(json.dumps(dict(Counter(",".join(r["spdx"]) or "bilinmiyor" for r in rows)),
+                         ensure_ascii=False), file=sys.stderr)
+        return 0
+    sbom_path = Path(opt("--sbom", root / "sbom" / "ostinato.cdx.json"))
+    policy_path = Path(opt("--policy", ROOT / "tools" / "license_policy.v1.json"))
+    try:
+        sbom = json.loads(sbom_path.read_text(encoding="utf-8"))
+        policy = json.loads(policy_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        print(f"⛔ okunamadı ({e.__class__.__name__}): SBOM/politika — yeşil SAYILMAZ; {HINT}")
+        return 2
+    components = sbom.get("components") or []
+    if not components:
+        print(f"⛔ SBOM'da bileşen yok — boş SBOM yeşil SAYILMAZ; {HINT}")
+        return 2
+    bad = violations(components, policy)
+    old = stale(sbom, root)
+    for line in bad + old:
+        print(f"⛔ {line}")
+    if bad or old:
+        print(f"⛔ lisans denetimi KIRMIZI: {len(bad)} politika ihlali · {len(old)} tazelik sorunu")
+        return 1
+    n_exc = len(policy.get("exceptions", []))
+    print(f"✅ lisans denetimi TEMİZ: {len(components)} bileşen, yasak aile 0, bilinmiyor 0, "
+          f"istisna {n_exc} (gerekçeli), SBOM taze")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
