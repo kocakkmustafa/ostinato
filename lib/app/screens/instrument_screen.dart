@@ -9,6 +9,7 @@ import '../ostinato_release_policy.dart';
 import 'coming_soon_instrument_screen.dart';
 import 'course_screen.dart';
 import 'guitar_journey_screen.dart';
+import 'guitar_practice_cards.dart';
 import 'piano_beginner_screen.dart';
 import 'v1_home_copy.dart';
 import '../ui_copy.dart';
