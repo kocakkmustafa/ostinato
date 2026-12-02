@@ -407,7 +407,7 @@ void main() {
 
   test('all fourteen packaged catalogs retain every exact source contract', () {
     expect(ostinatoSupportedLocales, hasLength(14));
-    expect(appMessageIds, hasLength(12054));
+    expect(appMessageIds, hasLength(12058));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
