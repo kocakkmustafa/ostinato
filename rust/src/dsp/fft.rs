@@ -202,7 +202,8 @@ impl DftPlan {
         let mut chirp_im = Vec::with_capacity(n);
         for k in 0..n {
             // k² mod 2N açıyı küçük tutar, büyük k hassasiyet kaybetmez.
-            let sq = k * k % two_n;
+            // u64: 32 bit hedefte (armv7) `k * k` k ≥ 65536 için taşar; Dart tamsayısı 64 bittir.
+            let sq = (k as u64 * k as u64) % two_n as u64;
             let angle = PI * sq as f64 / n as f64;
             chirp_re.push(angle.cos());
             chirp_im.push(angle.sin());

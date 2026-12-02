@@ -235,6 +235,51 @@ fn dft_plan_bins_argument_truncates_and_clamps() {
     assert_eq!(part.1, full.1[..3]);
     let over = plan.transform_real(&x, Some(99)).unwrap();
     assert_eq!(over.0.len(), 10);
+    let none = plan.transform_real(&x, Some(0)).unwrap();
+    assert!(none.0.is_empty() && none.1.is_empty());
+}
+
+/// Gözden geçiren bulgusu: `k*k` 32 bit hedefte (armv7) k ≥ 65536'da taşardı. Burada
+/// N = 70000 (k² > 2³²); 64 bit ana makinede de bin 5 doğrudan toplamla tutmalı.
+#[test]
+fn large_plan_matches_direct_sum_for_single_bins() {
+    let n = 70_000_usize;
+    let x: Vec<f64> = (0..n)
+        .map(|i| (2.0 * std::f64::consts::PI * 5.0 * i as f64 / n as f64).sin())
+        .collect();
+    let (re, im) = DftPlan::new(n)
+        .unwrap()
+        .transform_real(&x, Some(8))
+        .unwrap();
+    for bin in [0_usize, 5] {
+        let (mut dr, mut di) = (0.0_f64, 0.0_f64);
+        for (i, v) in x.iter().enumerate() {
+            let a = -2.0 * std::f64::consts::PI * ((bin * i) % n) as f64 / n as f64;
+            dr += v * a.cos();
+            di += v * a.sin();
+        }
+        let direct = (dr * dr + di * di).sqrt();
+        let got = (re[bin] * re[bin] + im[bin] * im[bin]).sqrt();
+        assert!(
+            (direct - got).abs() < 1e-6 * (1.0 + direct),
+            "bin {bin}: {direct} vs {got}"
+        );
+    }
+}
+
+/// Gözden geçiren bulgusu: sıfırla doldurma yolu (`fft_size > samples.len()`).
+#[test]
+fn magnitude_spectrum_zero_padding_matches_naive_dft() {
+    let x: Vec<f64> = (0..100).map(|i| f64::from(i).cos()).collect();
+    let w = blackman_harris(100);
+    let size = 256;
+    let got = magnitude_spectrum(&x, &w, size).unwrap();
+    assert_eq!(got.len(), size / 2 + 1);
+    let mut padded: Vec<f64> = x.iter().zip(&w).map(|(a, b)| a * b).collect();
+    padded.resize(size, 0.0);
+    let (nre, nim) = naive_dft(&padded);
+    let want = mags(&nre[..size / 2 + 1], &nim[..size / 2 + 1]);
+    assert!(rel_l2(&want, &got) < 1e-9);
 }
 
 #[test]
