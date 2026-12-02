@@ -148,6 +148,46 @@ void main() {
         final take = (await r.seal())!;
         expect(take.lengthSync(), 44 + 48000 * 2);
         r.dispose();
+        // dispose() deletes the take with real file IO; waiting here keeps
+        // that delete from racing tearDown's removal of the folder (OST-147:
+        // the race made `on FileSystemException` in OwnRecorder flip between
+        // covered and not covered from one coverage run to the next).
+        await r.settled;
+        expect(take.existsSync(), isFalse);
+      },
+    );
+
+    test(
+      'a delete the OS refuses never throws; the take is left for sweep()',
+      () async {
+        // Deterministic stand-in for the race above: a folder that cannot be
+        // written makes unlink fail with a PathAccessException, which is a
+        // FileSystemException. (As root the delete would succeed.)
+        if (Platform.isWindows ||
+            Process.runSync('id', ['-u']).stdout.toString().trim() == '0') {
+          markTestSkipped('needs a POSIX non-root user');
+          return;
+        }
+        final r = recorder()..enabled = true;
+        r.add(chunkOf(480));
+        final take = (await r.seal())!;
+        Process.runSync('chmod', ['555', takes.path]);
+        try {
+          await r.discard(); // must complete without an unhandled error
+          await r.settled;
+          expect(r.take, isNull);
+          expect(
+            take.existsSync(),
+            isTrue,
+            reason: 'the OS refused the delete; nothing else removed the file',
+          );
+        } finally {
+          Process.runSync('chmod', ['755', takes.path]);
+        }
+        await r.deleteAll(); // the next lesson's sweep removes the leftover
+        expect(filesOnDisk(), isEmpty);
+        r.dispose();
+        await r.settled;
       },
     );
   });
