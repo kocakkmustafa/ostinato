@@ -55,18 +55,6 @@ void main() {
     }
   }
 
-  Future<void> openPath(WidgetTester t, Rig05f rig) async {
-    t.view.physicalSize = const Size(420, 1800);
-    t.view.devicePixelRatio = 1;
-    addTearDown(t.view.resetPhysicalSize);
-    addTearDown(t.view.resetDevicePixelRatio);
-    await t.pumpWidget(stage(rig));
-    await settle(t);
-    await t.tap(find.byKey(const Key('stage-handle-path')));
-    await settle(t);
-    expect(find.byKey(const Key('stage-path-layer')), findsOneWidget);
-  }
-
   Finder row(String id) =>
       find.byKey(Key('stage-path-lesson-$id'), skipOffstage: false);
 
@@ -80,6 +68,31 @@ void main() {
   }
 
   V1CourseLesson firstOpen() => catalog.units.first.lessons.first;
+
+  Future<void> openPath(WidgetTester t, Rig05f rig) async {
+    t.view.physicalSize = const Size(420, 1800);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+    await t.pumpWidget(stage(rig));
+    await settle(t);
+    await t.tap(find.byKey(const Key('stage-handle-path')));
+    await settle(t);
+    expect(find.byKey(const Key('stage-path-layer')), findsOneWidget);
+    // The rows appear when the layer's own load is done; wait for that (real
+    // time, bounded), not for a fixed number of rounds.
+    for (var i = 0; i < 120 && row(firstOpen().id).evaluate().isEmpty; i++) {
+      await t.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 100)),
+      );
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(
+      row(firstOpen().id),
+      findsOneWidget,
+      reason: 'expected the path rows within ~12 s of real time',
+    );
+  }
 
   V1CourseUnit lockedUnit() =>
       catalog.units.firstWhere((u) => u.requiredGateIds.isNotEmpty);
@@ -163,6 +176,28 @@ void main() {
     expect(buttons, greaterThan(0));
     expect(plain, greaterThan(0));
     sem.dispose();
+    await t.pumpWidget(const SizedBox());
+    await t.runAsync(rig.audio.dispose);
+  });
+
+  testWidgets('a quick second tap does not push a second lesson list', (
+    t,
+  ) async {
+    final rig = Rig05f();
+    await openPath(t, rig);
+    await t.ensureVisible(row(firstOpen().id));
+    await t.pump();
+    // Two taps inside one frame: no rebuild between them.
+    await t.tap(row(firstOpen().id));
+    await t.tap(row(firstOpen().id));
+    await settle(t);
+    await t.binding.handlePopRoute();
+    await settle(t);
+    expect(
+      find.byType(V1PracticeListScreen, skipOffstage: false),
+      findsNothing,
+    );
+    expect(find.byKey(const Key('stage-home')), findsOneWidget);
     await t.pumpWidget(const SizedBox());
     await t.runAsync(rig.audio.dispose);
   });
