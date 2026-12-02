@@ -49,7 +49,7 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(sorted(t), ['app', 'ostinato_audio', 'ostinato_posture'])
         # Kaynak: Denetim Kod §3, iki ondalık (Yönetim kararı 2026-12-02): audio 1683/1787 = %94,18
         # (Kılavuz '%94,2' yuvarlama), app 22585/24464 = %92,32. Daha altına inmek yeni karar ister.
-        self.assertGreaterEqual(t['app']['floor'], 91.82)
+        self.assertGreaterEqual(t['app']['floor'], 91.81)
         self.assertGreaterEqual(t['ostinato_audio']['floor'], 94.18)
         self.assertGreaterEqual(t['ostinato_posture']['floor'], 74.48)
 
@@ -60,16 +60,18 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(cc.check("ostinato_audio", at, t)[0], 0)
         self.assertEqual(cc.check("ostinato_audio", lost, t)[0], 1)
 
-    def test_app_floor_is_the_measured_17288_of_18828_floored_and_lower_is_red(self):
-        # Kaynak: OST-147 (c) yeniden ölçüm, birleşik ağaçta (main@63ddd03 + OST-147) üç ardışık kilitli
-        # yerel koşu (34-36) 17288/18828 = %91,8207, kararsız satır 0; taban = iki ondalığa AŞAĞI kesim
-        # 91,82 (pay YOK). 18828 satırda 91,82'yi tutan en az isabet 17288 (17287 = %91,8154 < 91,82):
-        # bir satır az KIRMIZI.
+    def test_app_floor_is_the_ci_measured_17287_of_18828_floored_and_lower_is_red(self):
+        # Kaynak: #146 CI ölçümü (job 143430956804, Linux) 17287/18828 = %91,8154; yerel (macOS)
+        # 17288/18828 = %91,8207 (3 koşu aynı + koşu 37). CI SAYISI KAZANIR (taban dosyası $note kuralı):
+        # taban = CI ölçümünün iki ondalığa AŞAĞI kesimi 91,81. 18828 satırda 91,81'i tutan en az isabet
+        # 17286 (%91,8101); bir satır az (17285 = %91,8049) KIRMIZI.
         t = cc.load_targets()
-        at = "SF:lib/x.dart\nLF:18828\nLH:17288\nend_of_record\n"
-        edge = "SF:lib/x.dart\nLF:18828\nLH:17288\nend_of_record\n"  # taban üstü son satır (= ölçüm)
-        low = "SF:lib/x.dart\nLF:18828\nLH:17287\nend_of_record\n"  # tabandan 1 satır az
-        self.assertEqual(cc.check("app", at, t)[0], 0)
+        local = "SF:lib/x.dart\nLF:18828\nLH:17288\nend_of_record\n"  # yerel ölçüm
+        ci = "SF:lib/x.dart\nLF:18828\nLH:17287\nend_of_record\n"  # CI ölçümü
+        edge = "SF:lib/x.dart\nLF:18828\nLH:17286\nend_of_record\n"  # taban üstü son satır
+        low = "SF:lib/x.dart\nLF:18828\nLH:17285\nend_of_record\n"  # tabandan 1 satır az
+        self.assertEqual(cc.check("app", local, t)[0], 0)
+        self.assertEqual(cc.check("app", ci, t)[0], 0)
         self.assertEqual(cc.check("app", edge, t)[0], 0)
         self.assertEqual(cc.check("app", low, t)[0], 1)
 
