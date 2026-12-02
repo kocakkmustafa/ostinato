@@ -372,6 +372,10 @@ jobs:
         working-directory: rust
         run: cargo test --locked -p ostinato_parity --test r2_fft -- --nocapture
 
+      - name: R2 yin eşitlik raporu (OST-064; YinPitchSource Dart fixture pencereleri + dal vakaları; çıktı günlükte)
+        working-directory: rust
+        run: cargo test --locked -p ostinato_parity --test r2_yin -- --nocapture
+
       - name: cargo-llvm-cov önbelleği
         id: llvm-cov-cache
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
