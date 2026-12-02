@@ -88,5 +88,62 @@ class RenderTest(unittest.TestCase):
             n.replace_block("işaretçi yok", "NEW")
 
 
+CARGO_SBOM = {"components": [
+    comp("addr2line", "0.27.1", "cargo", ["MIT"]),
+    comp("log", "0.4.35", "cargo", ["MIT"]),
+    comp("unicode-ident", "1.0.27", "cargo", ["Unicode-3.0"]),
+    comp("r-efi", "6.0.0", "cargo", ["Apache-2.0", "MIT"], scope="excluded"),
+    comp("ostinato_native", "0.0.0", "cargo", ["LicenseRef-YulaLab-AllRightsReserved"]),
+]}
+
+
+def lic(ident, text, *crates):
+    return {"id": ident, "text": text, "used_by": [{"crate": {"name": c, "version": v}} for c, v in crates]}
+
+
+ABOUT = {"licenses": [
+    lic("MIT", "Copyright (c) A\nMIT TEXT", ("addr2line", "0.27.1")),
+    lic("MIT", "Copyright (c) A\nMIT TEXT", ("log", "0.4.35")),  # aynı metin: tek grupta birleşir
+    lic("Unicode-3.0", "UNICODE TEXT", ("unicode-ident", "1.0.27")),
+    lic("Apache-2.0", "APACHE TEXT", ("r-efi", "6.0.0")),  # SBOM'da excluded: sayfaya girmez
+]}
+
+
+class CargoNoticeTest(unittest.TestCase):
+    """OST-152: Rust crate'leri NOTICE'a ve uygulama içi lisans kaydına girer."""
+
+    def test_bundled_cargo_crates_are_listed_and_excluded_or_first_party_are_not(self):
+        names = [i["name"] for i in n.bundled(CARGO_SBOM, POLICY)]
+        self.assertEqual(names, ["addr2line", "log", "unicode-ident"])
+        text = n.render_block(n.bundled(CARGO_SBOM, POLICY))
+        self.assertIn("addr2line 0.27.1 (cargo)", text)
+        self.assertIn("## Unicode-3.0", text)
+        self.assertNotIn("r-efi", text)
+
+    def test_rust_groups_carry_the_cargo_about_texts_merged_by_text(self):
+        groups = n.rust_notice_groups(ABOUT, n.bundled(CARGO_SBOM, POLICY))
+        by = {g["key"]: g for g in groups}
+        self.assertEqual(by["cargo-MIT-1"]["packages"], ["addr2line 0.27.1", "log 0.4.35"])
+        self.assertEqual(by["cargo-MIT-1"]["text"], "Copyright (c) A\nMIT TEXT")
+        self.assertEqual(by["cargo-Unicode-3.0-1"]["packages"], ["unicode-ident 1.0.27"])
+        self.assertNotIn("r-efi 6.0.0", sum((g["packages"] for g in groups), []))
+
+    def test_bundled_crate_without_a_text_in_the_about_file_is_an_error(self):
+        about = {"licenses": [lic("MIT", "T", ("addr2line", "0.27.1"))]}
+        with self.assertRaises(ValueError) as cm:
+            n.rust_notice_groups(about, n.bundled(CARGO_SBOM, POLICY))
+        self.assertIn("log 0.4.35", str(cm.exception))
+
+    def test_empty_text_is_an_error_not_a_blank_notice(self):
+        about = {"licenses": [lic("MIT", "  ", ("addr2line", "0.27.1"), ("log", "0.4.35")),
+                              lic("Unicode-3.0", "U", ("unicode-ident", "1.0.27"))]}
+        with self.assertRaises(ValueError):
+            n.rust_notice_groups(about, n.bundled(CARGO_SBOM, POLICY))
+
+    def test_native_groups_do_not_swallow_cargo(self):
+        groups = n.native_groups(n.bundled(CARGO_SBOM, POLICY), {"Apache-2.0": "A", "protobuf": "P", "MIT": "M"})
+        self.assertEqual(groups, [])
+
+
 if __name__ == "__main__":
     unittest.main()
