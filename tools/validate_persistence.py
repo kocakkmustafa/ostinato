@@ -159,12 +159,12 @@ def detect(prod_sources):
 #
 # ⚠️ Bu bir MUAFİYET değil, KARAR NOKTASI.
 DECLARED = {
-    "writeCallSites": 19,
+    "writeCallSites": 18,
     "writeFiles": ["age_gate_store.dart", "app_locale_preferences.dart",
                    "app_theme_preferences.dart",
                    "consent_token_store.dart", "encrypted_take_store.dart",
                    "ghost_store.dart",
-                   "guitar_journey_progress.dart", "onboarding_store.dart",
+                   "onboarding_store.dart",
                    "own_recording.dart", "own_recording_preference.dart",
                    "pose_model.dart", "practice_display_preferences.dart",
                    "practice_progress_store.dart",
@@ -175,6 +175,11 @@ DECLARED = {
     "userArtifactFiles": ["live_screen.dart", "review_screen.dart",
                           "session_store.dart"],
     "$why": (
+        "GÜNCEL ENVANTER 2026-12-02 (OST-070b, PR #134): "
+        "`guitar_journey_progress.dart` (yazılı gitar yolu ilerlemesi) KALDIRILDI "
+        "(−158 satır); yazma çağrısı 19→18, yazan dosya 18→17. Yeni saklama "
+        "davranışı eklenmez, bir yazıcı silinir; aşağıdaki 2026-10-16 satırı "
+        "tarihsel kayıttır. "
         "GÜNCEL ENVANTER 2026-11-02 (FK4 / plan F2.7): "
         "`practice/display/practice_display_preferences.dart` uygulama "
         "düzeyinde `ostinato.practice_display.v1.json` yazar: şema sürümü + "
