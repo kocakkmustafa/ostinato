@@ -693,7 +693,7 @@ void main() {
       final rig = _Rig();
       final progress = _Memory();
       await _boot(t, _stage(rig, progress: progress));
-      final before = (await progress.load()).length;
+      final before = progress.records.length;
       await _play(t);
       expect(rig.controller!.running, isTrue);
       await t.binding.handlePopRoute();
@@ -702,7 +702,7 @@ void main() {
       expect(find.byKey(const Key('stage-run-not-completed')), findsOneWidget);
       expect(find.text(StageCopy.runNotCompleted.$2), findsOneWidget);
       expect(progress.recordCalls, 0);
-      expect((await progress.load()).length, before);
+      expect(progress.records.length, before);
       // The stage is idle again: handles and a fresh Play.
       expect(find.byKey(const Key('stage-handles')), findsOneWidget);
       expect(find.byKey(const Key('practice-start')), findsOneWidget);
@@ -720,7 +720,7 @@ void main() {
       final rig = _Rig();
       final progress = _Memory();
       await _boot(t, _stage(rig, progress: progress));
-      final before = (await progress.load()).length;
+      final before = progress.records.length;
       await _play(t);
       final c = rig.controller!;
       final rng = math.Random(1);
@@ -750,7 +750,7 @@ void main() {
       expect(find.text(StageCopy.runNotCompleted.$2), findsOneWidget);
       await t.pump(const Duration(seconds: 1));
       expect(progress.recordCalls, 0);
-      expect((await progress.load()).length, before);
+      expect(progress.records.length, before);
       expect(find.byType(PracticeResultScreen), findsNothing);
       expect(t.takeException(), isNull);
       await _dispose(t, rig);

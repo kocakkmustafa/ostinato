@@ -14,6 +14,7 @@ Future<void> waitForLocalizedFixture(
   required String languageTag,
   required Finder anchor,
   required String reason,
+  bool settleStage = true,
 }) async {
   bool ready() {
     if (anchor.evaluate().length != 1) return false;
@@ -38,7 +39,9 @@ Future<void> waitForLocalizedFixture(
   );
   // A stage is a skeleton until its stores have read their files (real IO):
   // wait for that as a condition, not for a fixed number of rounds (OST-174).
-  await settleStageLoad(tester);
+  // [settleStage] is false for tests that hold the store's read open on
+  // purpose (the loading skeleton / the 10 s deadline is what they check).
+  if (settleStage) await settleStageLoad(tester);
 }
 
 /// Loads every packaged catalog for the real root bundle once, with real IO,

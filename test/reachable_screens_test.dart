@@ -824,6 +824,9 @@ void main() {
         controllerFactory: rig.factory,
       ),
     );
+    // The practice screen reads its stored progress first (real IO): wait for
+    // "Başla" as a condition, bounded (OST-174), not for a fixed few frames.
+    await waitFor(t, find.byKey(const Key('practice-start')));
     if (await tapIfPossible(t, find.byKey(const Key('practice-start')))) {
       final PracticeSessionController? c = rig.controller;
       expect(
@@ -911,9 +914,11 @@ void main() {
     // Gerçek cihazda hiçbir insan henüz gitmedi (A12).
     // ── (a)(c)(d) SÖZLEŞME: aday = varılan ⊎ VARILAMAYAN ──────────────
     // Aday küme TÜRETİLMİŞ (tools/gen_screen_candidates.py), elle YAZILMAZ.
-    final Map<String, dynamic> gen = jsonDecode(
-      File('test/generated/screen_candidates.json').readAsStringSync(),
-    ) as Map<String, dynamic>;
+    final Map<String, dynamic> gen =
+        jsonDecode(
+              File('test/generated/screen_candidates.json').readAsStringSync(),
+            )
+            as Map<String, dynamic>;
     final Set<String> candidates = (gen['candidates'] as List<dynamic>)
         .cast<String>()
         .toSet();

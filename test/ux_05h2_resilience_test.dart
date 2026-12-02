@@ -224,6 +224,9 @@ Future<void> _boot(
     languageTag: tag,
     anchor: find.byType(StageHomeScreen),
     reason: tag,
+    // A store that holds its read open is the point of those tests.
+    settleStage:
+        progress is! _Hang && !(progress is _Flaky && progress.hangFirst),
   );
   for (var i = 0; i < 6; i++) {
     await t.pump();
