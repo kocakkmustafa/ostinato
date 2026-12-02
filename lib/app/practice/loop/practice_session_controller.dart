@@ -184,6 +184,10 @@ final class PracticeSessionController extends ChangeNotifier {
   _Pending? _judging;
   Future<void>? _closing;
 
+  /// OST-150: the close in [_closing] is a setup stop's; a start that
+  /// overlaps it lets the close's last status event pass first.
+  bool _drainClose = false;
+
   /// Microphone listening time of the last run (first chunk → finish).
   Duration get activeDuration => _activeDuration;
 
@@ -208,15 +212,18 @@ final class PracticeSessionController extends ChangeNotifier {
     // resets (so the close's late `AudioStopped` is still filtered by
     // `_stopping`, never read as the app leaving the foreground).
     final closing = _closing;
+    final drain = _drainClose;
+    _drainClose = false;
     if (closing != null) {
       phase = PracticePhase.starting;
       _notify();
       await closing;
       if (identical(_closing, closing)) _closing = null;
-      // The close's own "stopped" event is still on its way through the
-      // status stream; one turn of the event loop lets it pass while
-      // `_stopping` is still set (a new run resets it below).
-      await Future<void>.delayed(Duration.zero);
+      // After a setup stop the close's own "stopped" event may still be on
+      // its way through the status stream; one turn of the event loop lets
+      // it pass while `_stopping` is still set (a new run resets it below).
+      // (The background pause already waits for its close by itself.)
+      if (drain) await Future<void>.delayed(Duration.zero);
       if (epoch != _runEpoch || _disposed) {
         captureAction?.retire();
         return;
@@ -900,6 +907,7 @@ final class PracticeSessionController extends ChangeNotifier {
     _reset();
     phase = PracticePhase.idle;
     _notify();
+    _drainClose = true;
     final closing = _closing = _closeAudio();
     await closing;
     if (identical(_closing, closing)) _closing = null;
