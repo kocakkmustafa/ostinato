@@ -11,6 +11,7 @@ import 'package:ostinato/app/membership_copy.dart';
 import 'package:ostinato/app/parental_consent/parental_consent_copy.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/display/practice_display_copy.dart';
+import 'package:ostinato/app/practice/loop/hearing_hint_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_rhythm_copy.dart';
 import 'package:ostinato/app/practice/loop/reference_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
@@ -45,6 +46,7 @@ void main() {
     'content/ui/test-flow.json': TestFlowCopy.all,
     'content/ui/camera-lesson.json': CameraLessonCopy.all,
     'content/ui/parental-consent.json': ParentalConsentCopy.all,
+    'content/ui/hearing-hints.json': HearingHintCopy.all,
   };
 
   for (final entry in catalogs.entries) {

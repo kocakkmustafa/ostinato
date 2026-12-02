@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:ostinato_audio/ostinato_audio.dart' show AudioRoute;
+import 'package:permission_handler/permission_handler.dart'
+    show openAppSettings;
 
 import '../../app_locale.dart';
 import '../../app_theme.dart';
@@ -25,10 +28,13 @@ import '../own_recording/own_recording.dart';
 import '../own_recording/own_recording_copy.dart';
 import '../own_recording/own_recording_preference.dart';
 import '../practice_audio_input.dart';
+import '../setup/setup_audio_controller.dart' show RoomNoise, roomNoiseFor;
 import '../setup/setup_profile_store.dart';
 import '../setup/setup_wizard_screen.dart';
 import 'ghost_screen.dart';
 import 'ghost_screen_copy.dart';
+import 'hearing_hint.dart';
+import 'hearing_hint_copy.dart';
 import 'listen_try_fix.dart';
 import 'listen_try_fix_copy.dart';
 import 'metronome_beat_view.dart';
@@ -581,6 +587,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       });
     }
     _failureSeen = failed;
+    // The card keeps the hint it opened with until it closes, so the text
+    // (and its live-region announcement) does not flip while the run goes on.
+    if (!(_c.hearing.setupCardDue && _c.running)) _cardHint = null;
     final scroll = LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
         // Stage only: the normal screen keeps the default (primary) controller.
@@ -729,23 +738,46 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   /// The microphone failure text. In the stage it sits at the top of the
   /// scrolling body (OST-UX-05h1) so the fixed area stays safety line + Play.
   Widget _failureText(BuildContext context) {
+    final denied = _c.failure == 'permission';
+    final message = Text(
+      denied
+          ? uiText(context, HearingHintCopy.permission)
+          : localized(
+              context,
+              'The microphone stopped (the input changed or another app took it). Start again.',
+              'Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat.',
+            ),
+      key: const Key('practice-failure'),
+      style: hankenText(size: 13),
+    );
+    // OST-078: the permission hint's one button (Settings). A live run has no
+    // button (it could not open the setup wizard); in the stage the listening
+    // band already carries the way to Settings, so only the plain screen gets
+    // it. Whatever is shown here works: `openAppSettings` is the platform call.
+    final withAction =
+        denied &&
+        !widget.stageMode &&
+        hearingHintAction(HearingHint.permission) ==
+            HearingHintAction.openSettings;
     final text = Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Text(
-        _c.failure == 'permission'
-            ? localized(
-                context,
-                'Microphone access is off. You can allow it in Settings.',
-                'Mikrofon erişimi kapalı. Ayarlar’dan izin verebilirsin.',
-              )
-            : localized(
-                context,
-                'The microphone stopped (the input changed or another app took it). Start again.',
-                'Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat.',
-              ),
-        key: const Key('practice-failure'),
-        style: hankenText(size: 13),
-      ),
+      child: withAction
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                message,
+                TextButton(
+                  key: const Key('practice-failure-action'),
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                  ),
+                  onPressed: () => unawaited(openAppSettings()),
+                  child: Text(uiText(context, HearingHintCopy.openSettings)),
+                ),
+              ],
+            )
+          : message,
     );
     // Stage: one live-region node (the body may have been scrolled away).
     return widget.stageMode
@@ -1256,33 +1288,64 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     );
   }
 
-  Widget _setupCard(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 8),
-    child: GlassCard(
-      key: const Key('practice-setup-card'),
-      padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              localized(
-                context,
-                "I can't hear you clearly: move the phone about 30 cm closer · lower the app volume or use headphones.",
-                'Seni net duyamıyorum: telefonu 30 cm yaklaştır · uygulama sesini kıs ya da kulaklık tak.',
-              ),
-              style: hankenText(size: 13, height: 1.4),
-            ),
-          ),
-          IconButton(
-            key: const Key('practice-setup-card-close'),
-            tooltip: localized(context, 'Close', 'Kapat'),
-            onPressed: _c.dismissSetupCard,
-            icon: const Icon(Icons.close),
-          ),
-        ],
+  /// The hint the visible setup card opened with (null while no card shows).
+  HearingHint? _cardHint;
+
+  /// The room as the hint logic needs it; `unknown` until the count-in ended.
+  HearingRoom get _hintRoom {
+    final floor = _c.hearing.floorDb;
+    if (floor == null) return HearingRoom.unknown;
+    return roomNoiseFor(floor) == RoomNoise.quiet
+        ? HearingRoom.quiet
+        : HearingRoom.noisy;
+  }
+
+  /// OST-078: the live card names the likely cause in neutral words. It has
+  /// no action button on purpose: a run in progress cannot open the setup
+  /// wizard, so a button here would do nothing (the permission hint, shown
+  /// once the run failed, is the one with a button).
+  Widget _setupCard(BuildContext context) {
+    final route = _c.inputRoute;
+    final hint = _cardHint ??= selectHearingHint(
+      HearingHintInput(
+        recent: _c.hearing.recentUnheard,
+        room: _hintRoom,
+        floorDb: _c.hearing.floorDb,
+        peakLevelDb: _c.hearing.peakLevelDb,
+        headsetInput:
+            route == AudioRoute.wiredHeadset || route == AudioRoute.bluetooth,
       ),
-    ),
-  );
+    );
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: GlassCard(
+        key: const Key('practice-setup-card'),
+        padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+        child: Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                key: const Key('practice-hint-live'),
+                liveRegion: true,
+                container: true,
+                child: Text(
+                  uiText(context, HearingHintCopy.forHint(hint)),
+                  key: const Key('practice-hint-text'),
+                  style: hankenText(size: 13, height: 1.4),
+                ),
+              ),
+            ),
+            IconButton(
+              key: const Key('practice-setup-card-close'),
+              tooltip: localized(context, 'Close', 'Kapat'),
+              onPressed: _c.dismissSetupCard,
+              icon: const Icon(Icons.close),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _micStrip(BuildContext context) {
     final palette = OstinatoPalette.of(context);

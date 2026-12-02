@@ -12,6 +12,7 @@ import '../setup/audio_environment.dart';
 import '../setup/latency_calibration.dart';
 import '../own_recording/own_recording.dart';
 import '../setup/setup_profile_store.dart';
+import 'hearing_hint.dart';
 import 'metronome.dart';
 import 'practice_judge.dart';
 import 'practice_marks.dart';
@@ -594,6 +595,8 @@ final class PracticeSessionController extends ChangeNotifier {
       final at = _attackUs(slice, j);
       if (at == null) return; // nothing played yet: keep listening
       target.consumedUntilUs = at + 50000;
+      // No `short` here: "wait for me" holds the grid, so the tempo hint
+      // ("play them one by one / lower the tempo") would not apply.
       hearing.observe(j, now);
       if (j.mark != PracticeMark.couldNotHear) {
         target.firstDecisive ??= j;
@@ -706,7 +709,13 @@ final class PracticeSessionController extends ChangeNotifier {
     );
     marks = Map.of(marks)
       ..[e.index] = StripMark(mark, observedMidi: j.observedMidi);
-    if (observed) hearing.observe(j, _clock.nowUs(_localUs()) ?? 0);
+    if (observed) {
+      hearing.observe(
+        j,
+        _clock.nowUs(_localUs()) ?? 0,
+        short: isShortNote(e, score.events, _tempo.bpm),
+      );
+    }
   }
 
   void dismissSetupCard() {

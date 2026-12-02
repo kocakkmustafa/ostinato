@@ -12067,6 +12067,15 @@
     "55bbed4c515fa63a": "Too many requests were sent today. Please try again tomorrow.",
     "8df76a80597f7226": "We could not confirm the status just now. If you sent a request, it may have gone through. Please check again later.",
     "df0cf1db48b815d1": "Your parent or guardian approved. You can create your account now.",
-    "43f870c1b952fe9d": "A decision was recorded for this request. An account can’t be created on this device."
+    "43f870c1b952fe9d": "A decision was recorded for this request. An account can’t be created on this device.",
+    "1b69de14b6c12434": "Microphone access is off, so I can't hear you. You can allow it in Settings.",
+    "0b99ac31928993f0": "No sound seems to reach the microphone: make sure nothing covers it · if you like, stop here and check the setup.",
+    "206775105769c98d": "The app's own sound is reaching the microphone: lower the app volume · or use headphones.",
+    "943733e99b563d9c": "Fast or closely spaced notes are hard for me to pick out: play them one by one, clearly · or lower the tempo if you like.",
+    "ca1b083197439a36": "A headset microphone is in use, and the phone's own microphone hears you better · unplug the headset or turn off Bluetooth.",
+    "956f09e87944be2b": "The sound is loud enough to distort: move the phone a little farther away · or play a bit softer.",
+    "b8ddf48c044453bb": "The room is a bit noisy for me: move somewhere quieter · if you like, stop here and check the setup.",
+    "08857de03eb0d3b3": "I'm having trouble hearing the notes start: bring the phone closer to where you play · point its microphone toward the sound.",
+    "d22263fbf0adf9bb": "I can't hear you clearly: bring the phone a little closer · lower the app volume."
   }
 }

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:ostinato_audio/ostinato_audio.dart';
 
+import 'hearing_hint.dart';
 import 'metronome.dart';
 import 'practice_marks.dart';
 import 'practice_score.dart';
@@ -399,8 +400,28 @@ final class HearingMonitor {
   bool get setupCardDue => _cardDue;
   int get consecutiveUnheard => _consecutiveUnheard;
 
+  /// Read-only view of the count-in floor for the hint (OST-078): the hint
+  /// code only reads it, it never feeds a gate.
+  double? get floorDb => roomFloorDb;
+
+  /// Loudest filtered level since the room floor was known (OST-078); null
+  /// before. Only the hint reads it (with [roomFloorDb]); it never changes a
+  /// mark. A learner who has not started playing yet also keeps it low, so the
+  /// hint wording stays a gentle "no sound seems to reach the microphone".
+  double? peakLevelDb;
+
+  final List<HearingObservation> _recent = [];
+
+  /// The last [kHintWindow] unheard notes with their reasons (never
+  /// `skipped`), oldest first; emptied when the card is dismissed.
+  List<HearingObservation> get recentUnheard => List.unmodifiable(_recent);
+
   /// Level of the filtered input in dBFS.
-  void observeLevel(double db) => levelDb = db;
+  void observeLevel(double db) {
+    levelDb = db;
+    final peak = peakLevelDb;
+    if (roomFloorDb != null && (peak == null || db > peak)) peakLevelDb = db;
+  }
 
   /// Floor from the count-in (median chunk level).
   static double floorOf(List<double> levels) {
@@ -420,7 +441,9 @@ final class HearingMonitor {
   /// 0..1 bar height for the strip (−80 dBFS … −20 dBFS).
   double get meter => ((levelDb + 80) / 60).clamp(0.0, 1.0);
 
-  void observe(NoteJudgement j, int nowUs) {
+  /// [short]: the note is short or closely spaced (OST-078; only feeds the
+  /// hint, never the card trigger).
+  void observe(NoteJudgement j, int nowUs, {bool short = false}) {
     if (j.mark == PracticeMark.pending) return;
     if (j.mark == PracticeMark.couldNotHear) {
       if (j.reason == HearingReason.unclear ||
@@ -428,6 +451,10 @@ final class HearingMonitor {
         _unclearAtUs = nowUs;
       }
       if (j.reason == HearingReason.skipped) return;
+      _recent.add(
+        HearingObservation(j.reason ?? HearingReason.unclear, short: short),
+      );
+      if (_recent.length > kHintWindow) _recent.removeAt(0);
       _consecutiveUnheard++;
       _unheard++;
     } else {
@@ -444,6 +471,7 @@ final class HearingMonitor {
 
   void dismissSetupCard(int nowUs) {
     _cardDue = false;
+    _recent.clear();
     _consecutiveUnheard = 0;
     _snoozedUntilUs = nowUs + setupCardSnoozeUs;
   }
