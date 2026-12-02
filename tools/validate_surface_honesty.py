@@ -829,16 +829,6 @@ NETWORK_DEPS_KNOWN_SAFE = {
     "web": "tarayıcı JS-interop bağlamaları — ÖLÇÜLDÜ: bu depoda `web/` dizini YOK, hedef platformlar yalnız android+ios; kullanılsa bile ÇAĞIRAN kod sorumludur ve kanal ① onu yakalar",
     "xdg_directories": "Linux XDG dizin yolları, dosya sistemi — ağ değil",
     "yaml": "YAML ayrıştırma, kendi başına I/O yapmaz",
-    # OST-P0-08B, Motion kararı (⚖️ Karar — OST-P0-08B bekçi sınıflandırması, 2026-11-14).
-    "cryptography": "ÖLÇÜLDÜ 2026-11-14: 2.9.0 saf Dart şifreleme; kaynakta ağ istemcisi yok",
-    "flutter_secure_storage": "ÖLÇÜLDÜ 2026-11-14: 11.2.0 Keychain/Keystore/yerel depo; kaynakta ağ istemcisi yok",
-    "flutter_secure_storage_darwin": "ÖLÇÜLDÜ 2026-11-14: 0.4.3 Keychain köprüsü; kaynakta ağ istemcisi yok",
-    "flutter_secure_storage_linux": "ÖLÇÜLDÜ 2026-11-14: 3.0.3 yerel depo; kaynakta ağ istemcisi yok",
-    "flutter_secure_storage_platform_interface": "ÖLÇÜLDÜ 2026-11-14: 2.1.1 platform sözleşmesi; kaynakta ağ istemcisi yok",
-    "flutter_secure_storage_web": "ÖLÇÜLDÜ 2026-11-14: 2.1.1 web depo; kaynakta ağ istemcisi yok (web sevki yok)",
-    "flutter_secure_storage_windows": "ÖLÇÜLDÜ 2026-11-14: 4.2.2 yerel depo; kaynakta ağ istemcisi yok",
-    "win32": "ÖLÇÜLDÜ 2026-11-14: 6.4.0 Windows API bağlamaları; Winsock (ws2_32) bağlamaları VAR ama yalnız Windows'ta yüklenir: depoda `windows/` yok, hedef yalnız android+ios, lib/ içinde doğrudan çağrı 0, tek çağıran flutter_secure_storage_windows (emsal: `web`)",
-    "ffi_leak_tracker": "ÖLÇÜLDÜ 2026-11-14: 0.1.2 win32'nin bağımlılığı, FFI ayırma izleyici; ağ istemcisi yok",
     # 2026-12-02 (OST-062 R0, Yönetim'in tek seferlik SINIR istisnası): Rust köprüsü.
     # pub-cache `lib/` kaynakları HttpClient/WebSocket/Socket/fetch/package:http
     # için tarandı (Rust kolu + Yönetim, ikisi de ayrı ayrı).
