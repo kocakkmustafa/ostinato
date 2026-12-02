@@ -5,6 +5,7 @@
 // Three levels: the pure action mapping, the controller (`stopForSetup`) and
 // the real practice screen over a fake capture channel
 // (test/support/ux_05f_rig.dart).
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -31,6 +32,7 @@ import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_transport.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording.dart';
+import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -93,6 +95,7 @@ Widget _host(
       progress: Mem05f(),
       seed: 1,
       stageMode: stage,
+      setupStore: MemorySetupProfileStore(),
       controllerFactory: rig.factory,
       openSetup: (context, start) async {
         wizard.opened.add(start);
@@ -313,6 +316,66 @@ void main() {
       },
     );
 
+    test('Play during the close waits for it, no pause', () async {
+      final channel = FakeAudioCaptureChannel();
+      final audio = AudioInputController(
+        channel: channel,
+        requestMicrophonePermission: () async => PermissionStatus.granted,
+        pcmDeliveryTimeout: const Duration(minutes: 5),
+      );
+      var local = 0;
+      final c = PracticeSessionController(
+        score: PracticeScore.parse('E2 F2 G2 F2 | E2 F2 G2 F2'),
+        tempo: PracticeTempo(openBpm: 60, targetBpm: 60),
+        audio: audio,
+        analyzer: (r) async => const NoteJudgement(PracticeMark.correct),
+        localClockUs: () => local,
+      )..metronomeSound = false;
+      var captureUs = 0;
+      Future<void> step() async {
+        channel.pushChunk(
+          Float64List(4800),
+          sampleRate: rate,
+          tNativeUs: captureUs,
+        );
+        captureUs += 100000;
+        local += 100000;
+        await pumpEventQueue();
+        c.tick();
+        await pumpEventQueue();
+      }
+
+      await c.start();
+      for (var i = 0; i < 800 && c.outcomes.length < 2; i++) {
+        await step();
+      }
+      // The stop is under way (not awaited) when Play is pressed.
+      final stopping = c.stopForSetup();
+      expect(c.phase, PracticePhase.idle);
+      final starting = c.start();
+      expect(
+        c.phase,
+        PracticePhase.starting,
+        reason: 'a second Play is locked',
+      );
+      await stopping;
+      await starting;
+      // The close's late "stopped" must not read as the app leaving.
+      await pumpEventQueue();
+      expect(c.phase, isNot(PracticePhase.paused));
+      expect(c.failure, isNull);
+      expect(channel.isRunning, isTrue, reason: 'the new run listens');
+      for (var i = 0; i < 800 && c.outcomes.isEmpty; i++) {
+        await step();
+      }
+      expect(c.outcomes, isNotEmpty, reason: 'the new run judges notes');
+      expect(c.phase, isNot(PracticePhase.paused));
+      expect(c.summary, isNull);
+
+      c.dispose();
+      await audio.dispose();
+    });
+
     test('not running: nothing happens', () async {
       final channel = FakeAudioCaptureChannel();
       final audio = AudioInputController(
@@ -364,6 +427,7 @@ void main() {
       expect(find.byType(PracticeResultScreen), findsNothing);
       expect(_card, findsNothing, reason: 'the old card is gone');
       // Back from the wizard: the run is idle, Play is there and works.
+      await t.pump();
       expect(find.byKey(const Key('practice-start')), findsOneWidget);
       expect(t.takeException(), isNull);
       await _play(t);
@@ -372,6 +436,35 @@ void main() {
       expect(c.hearing.recentUnheard, isEmpty);
       await t.pump();
       expect(_card, findsNothing, reason: 'no card from the old counters');
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('Play is off while the wizard is open, on again after', (
+      t,
+    ) async {
+      final rig = Rig05f();
+      final wizard = _Wizard();
+      final gate = Completer<void>();
+      wizard.whileOpen = () => gate.future;
+      await boot05f(t, _host(rig, wizard), size: _tall);
+      final c = await _live(t, rig);
+      _micSilent(c);
+      await _refresh(t, c);
+      final play = find.byKey(const Key('practice-start'));
+      await t.tap(_setupButton);
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 50));
+      expect(wizard.opened, [SetupStep.room], reason: 'one wizard only');
+      expect(play, findsOneWidget);
+      expect(
+        t.widget<FilledButton>(play).onPressed,
+        isNull,
+        reason: 'no Play while the microphone closes and the wizard is open',
+      );
+      gate.complete();
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 50));
+      expect(t.widget<FilledButton>(play).onPressed, isNotNull);
       await dispose05f(t, rig);
     });
 
@@ -413,6 +506,7 @@ void main() {
           home: PracticeLoopScreen(
             lesson: _lesson(),
             progress: progress,
+            setupStore: MemorySetupProfileStore(),
             seed: 1,
             controllerFactory: rig.factory,
             openSetup: (context, start) async => wizard.opened.add(start),

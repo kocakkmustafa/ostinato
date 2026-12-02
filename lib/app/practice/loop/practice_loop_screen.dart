@@ -1325,14 +1325,15 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   /// starts a fresh run.
   Future<void> _stopAndCheckSetup() async {
     if (_settingUp) return;
-    _settingUp = true;
+    // Play is off for the whole stop (the microphone is still closing).
+    setState(() => _settingUp = true);
     try {
       await _c.stopForSetup();
       if (!mounted) return;
       setState(() => _cardHint = null);
       await _openSetup(SetupStep.room);
     } finally {
-      _settingUp = false;
+      if (mounted) setState(() => _settingUp = false);
     }
   }
 
@@ -1658,7 +1659,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         ],
         FilledButton.icon(
           key: const Key('practice-start'),
-          onPressed: _previewing ? null : _start,
+          onPressed: _previewing || _settingUp ? null : _start,
           icon: const Icon(Icons.play_arrow),
           label: Text(
             widget.stageMode

@@ -203,13 +203,28 @@ final class PracticeSessionController extends ChangeNotifier {
       return;
     }
     final epoch = ++_runEpoch;
+    // A setup stop (OST-150) or a pause may still be closing the microphone:
+    // `starting` locks out a second start, the close finishes, THEN the run
+    // resets (so the close's late `AudioStopped` is still filtered by
+    // `_stopping`, never read as the app leaving the foreground).
+    final closing = _closing;
+    if (closing != null) {
+      phase = PracticePhase.starting;
+      _notify();
+      await closing;
+      if (identical(_closing, closing)) _closing = null;
+      // The close's own "stopped" event is still on its way through the
+      // status stream; one turn of the event loop lets it pass while
+      // `_stopping` is still set (a new run resets it below).
+      await Future<void>.delayed(Duration.zero);
+      if (epoch != _runEpoch || _disposed) {
+        captureAction?.retire();
+        return;
+      }
+    }
     _reset();
     phase = PracticePhase.starting;
     _notify();
-    // A setup stop (OST-150) may still be closing the microphone.
-    final closing = _closing;
-    if (closing != null) await closing;
-    if (epoch != _runEpoch) return;
     await _openCapture(epoch, captureAction);
   }
 
@@ -330,7 +345,7 @@ final class PracticeSessionController extends ChangeNotifier {
     MetronomeAnchor? anchor;
     if (_metronomeSound) {
       final clicks = MetronomeClicks.forSampleRate(sampleRate);
-      _anchorWait = Completer<MetronomeAnchor?>();
+      final waiter = _anchorWait = Completer<MetronomeAnchor?>();
       try {
         await audio.startMetronome(
           MetronomeStreamRequest(
@@ -341,14 +356,16 @@ final class PracticeSessionController extends ChangeNotifier {
             beat: clicks.beat,
           ),
         );
-        anchor = await _anchorWait!.future.timeout(
+        anchor = await waiter.future.timeout(
           anchorTimeout,
           onTimeout: () => null,
         );
       } on Object {
         anchor = null;
       }
-      _anchorWait = null;
+      // Only this run's own waiter: a stale continuation must not clear the
+      // next run's.
+      if (identical(_anchorWait, waiter)) _anchorWait = null;
     }
     if (epoch != _runEpoch || !running) return;
     // The route is read once the clicks play (capture has reported it by
