@@ -263,12 +263,7 @@ class _WelcomeStep extends StatelessWidget {
         borderRadius: 18,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         child: Text(
-          uiText(
-            context,
-            ostinatoMotionPlusOffered
-                ? V1HomeCopy.welcomeNote
-                : V1PaywallCopy.welcomeNoteOstinatoOnly,
-          ),
+          uiText(context, V1PaywallCopy.welcomeNoteOstinatoOnly),
           style: hankenText(
             size: 13.5,
             height: 1.55,

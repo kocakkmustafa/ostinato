@@ -140,27 +140,24 @@ AccountConnection bindMotionAccountRuntime(
           ? () => openParentalConsent(hostContext)
           : null,
       // Core's account page links only to Core's membership page (with
-      // Motion+); while Motion+ is not offered, Settings links to the
+      // Motion+); Ostinato does not offer Motion+, so Settings links to the
       // Ostinato page instead.
-      membershipAvailable:
-          ostinatoPaidFeaturesAvailable && ostinatoMotionPlusOffered,
+      membershipAvailable: false,
       teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     );
   }
 
-  // v1: Core's membership page always shows Motion+, so while Motion+ is not
-  // offered the app opens its own page with the Ostinato plans only. A plan
+  // Core's membership page always shows Motion+, which Ostinato does not
+  // offer, so the app opens its own page with the Ostinato plans only. A plan
   // chosen while signed out is carried across sign-in by [resume].
   final resume = MembershipResume();
-  final WidgetBuilder? membershipPage = ostinatoMotionPlusOffered
-      ? null
-      : (_) => OstinatoMembershipPage(
-          account: runtime.account,
-          accountPageBuilder: accountPage,
-          resume: resume,
-          teenPurchasePolicy: ostinatoTeenPurchasePolicy,
-          parentalConsentOpen: parentalConsentEnabled,
-        );
+  Widget membershipPage(BuildContext _) => OstinatoMembershipPage(
+    account: runtime.account,
+    accountPageBuilder: accountPage,
+    resume: resume,
+    teenPurchasePolicy: ostinatoTeenPurchasePolicy,
+    parentalConsentOpen: parentalConsentEnabled,
+  );
 
   return AccountConnection(
     userId: runtime.userId,
@@ -177,7 +174,7 @@ AccountConnection bindMotionAccountRuntime(
     membershipPageBuilder: ostinatoPaidFeaturesAvailable
         ? membershipPage
         : null,
-    membershipResume: membershipPage == null ? null : resume,
+    membershipResume: resume,
     // Signed out, the app's membership page comes first (plans and prices,
     // then sign-in on purchase); signed in, Core's gate runs unchanged.
     requirePaidAccess: (context) => requireOstinatoPaidAccess(

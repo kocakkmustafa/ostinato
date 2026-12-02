@@ -5,14 +5,6 @@ import 'package:motion_account/motion_account.dart';
 /// the account page, the paid-access gate and the membership page it opens.
 const bool ostinatoPaidFeaturesAvailable = true;
 
-/// Founder decision 2026-11-02: the v1 store submission sells only the two
-/// Ostinato plans (monthly, yearly); Motion+ is neither offered nor mentioned.
-/// While false the app opens its own `OstinatoMembershipPage` (Ostinato
-/// products only) instead of Core's page, which always shows a Motion+
-/// section. A Motion+ right the server already verified still unlocks paid
-/// lessons: entitlement checks are unchanged.
-const bool ostinatoMotionPlusOffered = false;
-
 /// v1 store scope (founder, 2026-11-02): the guitar course (v1, 240 lessons)
 /// is open; voice and piano show "Coming soon". The pre-v1 written courses
 /// (60-lesson guitar journey, ukulele 24, bass 24, voice 22, piano 25) and
@@ -34,13 +26,6 @@ const Set<String> ostinatoOpenInstruments = {'guitar'};
 /// an instrument: it has its own home card. Free scope: level 1
 /// (`ostinatoV1FreeStages`).
 const bool ostinatoEarTrainingOpen = true;
-
-/// Store review 2026-11-02 (screens 06–08): the instrument page carried long
-/// engineering notes (posture-reference catalogue, teacher agreement, engine
-/// history, "what we do not judge", "not here and why"). They stay in the
-/// code and content for development builds; while false the page shows one
-/// short line instead.
-const bool ostinatoEngineeringNotesVisible = false;
 
 /// Live camera practice stays closed in this release (unchanged).
 const bool ostinatoCameraPracticeAvailable = false;
