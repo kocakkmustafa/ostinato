@@ -17,6 +17,7 @@ import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/stage/listening_off_store.dart';
 import 'package:ostinato/app/stage/stage_copy.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
+import 'package:ostinato/app/stage/stage_layer_chrome.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -257,6 +258,17 @@ void main() {
             reason: 'no focusable node outside the layer',
           );
           expect(_focusIsInLayer(t), isTrue, reason: 'focus opened in layer');
+          final closeButton = t.widget<IconButton>(
+            find.descendant(
+              of: find.byKey(const Key('stage-layer-close')),
+              matching: find.byType(IconButton),
+            ),
+          );
+          expect(
+            closeButton.focusNode!.hasPrimaryFocus,
+            isFalse,
+            reason: 'a layer opens on its first real item, not on Close',
+          );
           for (var i = 0; i < 12; i++) {
             await t.sendKeyEvent(LogicalKeyboardKey.tab);
             await t.pump();
@@ -295,5 +307,45 @@ void main() {
 
     expect(await closeCentreFraction('en'), greaterThan(0.5));
     expect(await closeCentreFraction('ar'), lessThan(0.5));
+  });
+
+  testWidgets('StageLayerChrome alone: name, scope and Close wiring', (t) async {
+    final sem = t.ensureSemantics();
+    final scope = FocusScopeNode();
+    final closeFocus = FocusNode();
+    addTearDown(scope.dispose);
+    addTearDown(closeFocus.dispose);
+    var closed = 0;
+    await t.pumpWidget(
+      MaterialApp(
+        home: Material(
+          child: SizedBox(
+            height: 300,
+            child: StageLayerChrome(
+              name: 'Layer name',
+              onClose: () => closed++,
+              scope: scope,
+              closeFocus: closeFocus,
+              child: const Text('body'),
+            ),
+          ),
+        ),
+      ),
+    );
+    final root = t.getSemantics(find.byKey(const Key('stage-layer-root')));
+    expect(root.label, 'Layer name');
+    expect(root.flagsCollection.scopesRoute, isTrue);
+    expect(root.flagsCollection.namesRoute, isTrue);
+    expect(root.getSemanticsData().hasAction(SemanticsAction.dismiss), isTrue);
+    await t.tap(find.byKey(const Key('stage-layer-close')));
+    expect(closed, 1);
+    final close = t.getSemantics(find.byKey(const Key('stage-layer-close')));
+    // ignore: deprecated_member_use
+    final owner = t.binding.pipelineOwner.semanticsOwner!;
+    owner.performAction(close.id, SemanticsAction.tap);
+    owner.performAction(close.id, SemanticsAction.dismiss);
+    owner.performAction(root.id, SemanticsAction.dismiss);
+    expect(closed, 4);
+    sem.dispose();
   });
 }
