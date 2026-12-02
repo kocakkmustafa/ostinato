@@ -47,8 +47,14 @@ LIBRARY = ROOT / "assets" / "content" / "library.json"
 #: · canlı el-biçimi ölçümü yok (el/bilek noktaları var; metrik kurulmadı,
 #:   eğitmen referansı da ayrıca eksik)
 #: · "we only measure angles today" (omuz YÜKSEKLİĞİ metriği yok)
+#: · `open_chords` (O-191, 2026-08-19): aynı olgu başka sözcükle — "These
+#:   posture lessons do not use microphone input either". Ders hâlâ `locked`;
+#:   gerekçe artık "hiç test edilmedi" DEĞİL "ölçüldü ve başarısız (%15,3)"
+#:   diyor, açılma koşulunun ikinci yarısı yine mikrofon girişinin YOKLUĞU.
+#:   Genel bir "microphone" deseni DEĞİL: yalnız bu ürün cümlesi.
 E_MARKERS = re.compile(
-    r"no microphone input|no live hand-shape measurement|only measure angles")
+    r"no microphone input|do not use microphone input|"
+    r"no live hand-shape measurement|only measure angles")
 
 #: `A'` — REFERANS eksikliği: yeni bir HASAT gerekiyor (eşik değil).
 #: Ürünün cümlesi: *"this is a new harvest — not a threshold"*.
@@ -153,6 +159,13 @@ def selftest() -> int:
          None, "İKİ işaret → karar verilmemeli, ötmeli"),
         ({"status": "locked", "lockedReason": "bilinmeyen yeni bir engel"},
          None, "HİÇ işaret → sınıf uydurulmamalı, ötmeli"),
+        ({"status": "locked", "lockedReason": "measured and it failed",
+          "promotionPath": {"unblockedBy": "better data. These posture "
+                            "lessons do not use microphone input either"}},
+         "E", "open_chords'un sözcüğü (O-191): aynı mikrofon olgusu"),
+        ({"status": "locked", "lockedReason":
+          "the microphone path itself is a solved problem"},
+         None, "genel 'microphone' sözü sınıf YARATMAZ — yalnız ürün cümlesi"),
     ]
     for i, (lesson, want, note) in enumerate(cases, 1):
         got, _why = classify(lesson)

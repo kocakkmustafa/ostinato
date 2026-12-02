@@ -69,7 +69,9 @@ def _segment_dir(a, b):
 
 
 def fixtures_for(instrument):
-    lib = os.path.expanduser("~/motion-harvest/ostinato/landmarks")
+    from harvest_source import LIB, MODE, banner  # tembel: sentetik veri yalnız koşarken kurulur (OST-117)
+    print(banner(MODE))
+    lib = str(LIB / "landmarks")
     imap = json.load(open("config/fixture-instrument-map.json", encoding="utf-8"))
     return [f for f in sorted(glob.glob(f"{lib}/*.json"))
             if imap.get(os.path.basename(f).split(".")[0]) == instrument]
