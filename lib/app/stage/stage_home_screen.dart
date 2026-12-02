@@ -91,6 +91,7 @@ class StageHomeScreen extends StatefulWidget {
     this.earScreenBuilder,
     this.tunerOpener,
     this.weeklyGoalLoader,
+    this.weeklyGoalRecorder,
     this.micStatus,
     this.appSettingsOpener,
     this.listeningOffStore,
@@ -126,6 +127,11 @@ class StageHomeScreen extends StatefulWidget {
   /// Reads the weekly goal for the history (null = the account's own
   /// `WeeklyGoalStore`). A failure only hides that one line.
   final Future<WeeklyGoalStatus?> Function()? weeklyGoalLoader;
+
+  /// Records a finished run toward the weekly goal and streak (null = the
+  /// account's own `WeeklyGoalStore`). Tests inject one.
+  final PracticeSessionRecorder Function(String? accountUserId)?
+  weeklyGoalRecorder;
 
   /// Opens the tuner full screen (null = `openTuner`).
   final Future<void> Function(BuildContext context)? tunerOpener;
