@@ -7,7 +7,8 @@
     "$note": "Birinci taraf paketler (Yula Lab; 'tüm hakları saklıdır'). motion-core paketlerinde kök LICENSE/NOTICE henüz yok (Çekirdek bileti, OST-076 YAP md.10 taslağı); hukuki hak sahibi OST-022'de kesinleşince güncellenir.",
     "spdx": "LicenseRef-YulaLab-AllRightsReserved",
     "packages": ["motion_account", "motion_camera", "motion_content", "motion_core", "motion_entitlements",
-                 "motion_platform_signals", "ostinato_audio", "ostinato_posture"]
+                 "motion_platform_signals", "ostinato_audio", "ostinato_posture",
+                 "ostinato_native", "ostinato_parity"]
   },
   "notes": [
     {"package": "gtk", "version": "2.2.0", "spdx": "MPL-2.0",
