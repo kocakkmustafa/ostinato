@@ -3,6 +3,38 @@
 Bu taslak uygulama kodundaki ortak Motion hesabına göredir. App Store Connect
 gizlilik yanıtı ve Google Play Data safety formu henüz gönderilmiş değildir.
 
+## Güncel durum kutusu — 2026-12-02 (OST-088)
+
+Bu kutu aşağıdaki tarihsel bölümlerin yerine geçer; çelişkide kutu geçerlidir.
+`ios/Runner/PrivacyInfo.xcprivacy` (Ostinato `main`) **dokuz** collected tür
+taşır; hepsi `AppFunctionality`, `Linked=true`, `Tracking=false`;
+`NSPrivacyTracking=false`, `NSPrivacyTrackingDomains` boş,
+`NSPrivacyAccessedAPITypes` boş. Taslak ↔ manifest tür farkı: 0 (aşağıdaki tablo
+dokuz satırdır). Kaynak çağrılar çözümlenen `motion_account` /
+`motion_entitlements` / `motion_platform_signals` paketlerindendir (Core kopyası;
+satıştaki sürümün aynı Core'u içerdiği ayrıca doğrulanmadı).
+
+| Manifest türü | Koddaki kaynak çağrı |
+|---|---|
+| `EmailAddress` | `motion_account_client.dart:179-207` (`signUp`/`signUpWithAge`, Supabase Auth) |
+| `Name` | `motion_account_client.dart:365-383` (`saveDisplayName`, en çok 80 karakter, isteğe bağlı) |
+| `UserID` | `motion_account_client.dart:350-360` (profil okuma), `:375-377` (yazım); `motion_trial_gate.dart:37-43` |
+| `OtherDiagnosticData` | Uygulama kodunda yazan çağrı yok; sağlayıcı (Auth/edge) günlüğü, tarihsel ölçüm aşağıda; güncel kapsam doğrulanmadı |
+| `CoarseLocation` | Uygulama konum izni istemez; IP'den türeyen sağlayıcı günlüğü. Ayrıca yaş eşiği için ülke kodu kullanıcıdan istenmez, açık bölge → mağaza hesabı bölgesi → cihaz bölgesi sırasıyla türetilir (`motion_account_page.dart:270-286`; hiçbiri yoksa `null`) ve `p_country` olarak gider (`motion_account_client.dart:428`) |
+| `OtherDataTypes` | Parola hash'i (sağlayıcıda) ve yaş beyanı: doğum ay/yıl `birth_year_month` (`motion_age_policy.dart:76-83`), veli onay durumu `motion_parental_consents.status` (`motion_account_client.dart:395`); veli akışı Ostinato'da kapalı (`lib/app/ostinato_release_policy.dart:103`); satıştaki sürümde yaş beyanı çağrısının (`motion_account_page.dart:720`) bulunup bulunmadığı doğrulanmadı |
+| `PurchaseHistory` | `motion-verify-purchase`: `supabase_server_adapter.dart:24-38` (`verificationData`, `productId`, `transactionId`, mağaza adı); deneme defteri `motion_trial_ledger` (istemci yalnız okur, `motion_trial_gate.dart:36-50`) |
+| `DeviceID` | Yazılı gerekçe depoda yoktur; bu eşleme çıkarımdır: iOS'ta `appTransactionId` üyelik sayfasından `motion-offer-eligibility`'ye gider (`motion_trial_gate.dart:58-67`, `motion_membership_page.dart:79-83`, değer `MotionPlatformSignalsPlugin.swift:33-52`); Android'de `null` döner ve gönderilmez (`MotionPlatformSignalsPlugin.kt:57`). Apple'ın bunu Device ID mi User ID mi saydığı doğrulanmadı |
+| `ProductInteraction` | Yazılı kaynak K16 ilerleme senkronu tasarımıdır (`docs/sync/K16-ilerleme-senkronu.md:169`); senkron bu kodda KAPALI (`ostinatoProgressSyncAvailable = false`, `lib/app/ostinato_release_policy.dart:66-69`) ve ağ çağrısı yok → fazla beyan, güvenli taraf; senkron açılana dek kalsın mı kararı hukuk/Kalite teyidine bağlıdır |
+
+Play eşlemesi (konsol yanıtı değildir): DeviceID yalnız iOS'ta vardır; Android
+kodunda cihaz kimliği gönderilmez, "Device or other IDs" satırı için sağlayıcı
+günlüğü ayrıca değerlendirilir. Ses ve kamera toplanmaz (cihazda işlenir;
+`Info.plist` mikrofon ve kamera cümleleri aynı ilkeyi söyler; Android'de
+CAMERA izni bilinçli olarak kaldırılmıştır, `AndroidManifest.xml`); gerçek ağ
+trafiği ölçülmedi, cihaz testi gerekir. Xcode Privacy Report çıktısı eklenmedi
+(arşiv gerekir; doğrulanmadı). Bu kutu hukuki sebep ya da form beyanı kararı
+değildir; hukuk teyidi OST-018'dedir.
+
 ## Kaynakla uzlaştırma — 2026-10-02
 
 Başlıktaki 2026-09-25 ilk taslak tarihidir; o günün mikrofonsuz kapsamı
@@ -34,6 +66,8 @@ ve Ostinato çalışma zamanı trafiği bu tarihsel makbuzla kabul edilmiş say�
 | Edge isteğine eklenen IP tabanlı ülke/bölge/şehir | `NSPrivacyCollectedDataTypeCoarseLocation` | Aynı hizmetin işletim/güvenlik kaydı; App Functionality, kullanıcıya bağlı, tracking yok; GPS veya kesin konum izni değildir |
 | Parola kimlik doğrulama verisi ve saklanan parola hash'i | `NSPrivacyCollectedDataTypeOtherDataTypes` | Hesap doğrulama; App Functionality, kullanıcıya bağlı, tracking yok |
 | Abonelik satın alma kanıtı ve sunucuda doğrulanan hak kaydı (`motion_entitlements`, Motion+ deneme defteri `motion_trial_ledger`) — 2026-10-26 | `NSPrivacyCollectedDataTypePurchaseHistory` | Satın almanın sunucuda doğrulanması ve erişim; App Functionality, kullanıcıya bağlı, tracking yok |
+| iOS `appTransactionId` (üyelik/deneme uygunluğu için sunucuya gönderilir; Android'de gönderilmez) — 2026-11-02 | `NSPrivacyCollectedDataTypeDeviceID` | Deneme/tanıtım uygunluğu; App Functionality, kullanıcıya bağlı, tracking yok; eşleme çıkarımdır (güncel durum kutusu) |
+| Ürün etkileşimi (ders ilerlemesi senkronu için ayrılmış tür; senkron kapalı) — 2026-11-02 | `NSPrivacyCollectedDataTypeProductInteraction` | App Functionality, kullanıcıya bağlı, tracking yok; `main` kodunda cihaz dışına çıkmıyor; satıştaki 1.0.2 sürümünü okumadım, doğrulamadım (güncel durum kutusu) |
 
 [Supabase Auth](https://supabase.com/docs/guides/auth/password-security)
 parolanın bcrypt hash'ini `auth.users.encrypted_password` alanında tutar;
@@ -44,7 +78,7 @@ tutulan hesap silme makbuzu da güvenlik/hesap verisidir; hash olması tek
 başına anonim veri olduğu anlamına gelmez. IP ve hesap ilişkisinin toplama
 öncesinde kaldırıldığı kanıtlanmadığından bu üç tür `Linked=true` beyan edilir.
 
-2026-10-02 kaynak okumasında manifest e-posta, isteğe bağlı ad, kullanıcı ID'si ve bu üç türden
+2026-10-02 kaynak okumasında (tarihsel; güncel sayı dokuz, durum kutusu) manifest e-posta, isteğe bağlı ad, kullanıcı ID'si ve bu üç türden
 oluşan **altı** collected-data kaydı taşır. Hepsinde
 `NSPrivacyCollectedDataTypePurposeAppFunctionality`, `Linked=true` ve
 `Tracking=false` vardır. Bu, davranış analitiği veya reklam amacı eklendiği
@@ -76,7 +110,11 @@ akışı ve son paket/SDK gizlilik raporu ayrı kabul kapılarıdır.
 İlk sürümün Apple gizlilik manifestinde e-posta, isteğe bağlı ad,
 kullanıcı kimliği ve sağlayıcı tanılama/konum/kimlik doğrulama
 verileri uygulama işlevi için kullanıcıyla bağlantılı, izleme dışı beyan edilir.
-Apple'ın bu altı manifest türü Play'e altı aynı kategori olarak kopyalanmaz.
+Sonradan eklenen satın alma geçmişi (2026-10-26), cihaz kimliği ve ürün etkileşimi
+(2026-11-02) türleri de aynı biçimde beyan edilir; güncel toplam dokuzdur (güncel durum kutusu).
+Aşağıdaki veri tablosu yaş beyanını ve `appTransactionId` kaydını ayrı satır olarak
+göstermez; bunlar yukarıdaki `OtherDataTypes` (yaş beyanı) ve `DeviceID` (`appTransactionId`) satırlarında anılır.
+Apple'ın manifest türleri (güncel sayı dokuz) Play'e aynı sayıda kategori olarak kopyalanmaz.
 Play taslağı hesap alanlarının yanında sağlayıcı verilerini de kapsar;
 aşağıdaki eşleme [Google'ın kendi tür/amaç tanımları](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en)
 üzerinden hazırlanmıştır ve konsol yanıtı değildir.
@@ -90,6 +128,8 @@ aşağıdaki eşleme [Google'ın kendi tür/amaç tanımları](https://support.g
 | IP, user-agent, platform ve Auth/istek güvenlik günlükleri | App info and performance / Diagnostics; Device or other IDs için alan bazlı eşleme açık | Teknik tanılama ile cihaz/tarayıcı tanımlayıcısı ayrımı manuel doğrulanacak; Apple türü tek başına Play seçimi belirlemez |
 | Parola kimlik doğrulama verisi/hash | Personal info / Other info adayı | Proje çıkarımı; Google parola için ayrı tür adlandırmaz, nihai form eşlemesi manuel doğrulanacak |
 | Abonelik satın alma geçmişi (2026-10-26) | Financial info / Purchase history | Ödeme kartı bilgisi uygulamaya/sunucuya gelmez (mağaza işler); yalnız satın alma kanıtı ve hak durumu |
+| Yaş beyanı (doğum ay/yıl) ve mağaza/cihaz bölgesinden türetilen ülke kodu; veli onay durumu (veli akışı Ostinato'da kapalı) | Personal info / Other info adayı | Ülke kullanıcıdan istenmez; satıştaki sürümde çağrının bulunup bulunmadığı ve nihai form eşlemesi doğrulanacak |
+| iOS `appTransactionId` | Device or other IDs adayı (yalnız iOS) | Android'de gönderilmez; Play'de ayrı satır gerekmeyebilir, manuel doğrulanacak |
 
 Hesap alanları için App functionality / Account management; güvenlik günlükleri
 için Fraud prevention, security, and compliance amaçları taslak adaylarıdır.
@@ -100,7 +140,7 @@ ve bu tablo, güncel sunucu davranışı ya da gönderilmiş mağaza formu kanı
 **2026-10-26 güncellemesi:** abonelik satışı ilk sürümde açıktır (kurucu
 kararı 2026-10-23). Satın alma geçmişi Apple manifestine
 `NSPrivacyCollectedDataTypePurchaseHistory` (bağlı, tracking yok, App
-Functionality) olarak eklendi; manifest artık **yedi** collected tür taşır.
+Functionality) olarak eklendi; manifest o tarihte **yedi** collected tür taşıyordu (2026-11-02'de DeviceID ve ProductInteraction eklenerek dokuza çıktı; güncel durum kutusu).
 App Store Connect App Privacy formuna "Purchases" ve Play Data safety'ye
 "Financial info / Purchase history" girişi Yönetim işidir. Yaş beyanı (ay/yıl)
 ve veli onayı kayıtları hesapla bağlı sunucu verisidir; Apple form eşlemesi
@@ -147,10 +187,12 @@ Kaynak kontrolü: `lib/app/audio/audio_input_controller.dart`,
 `ios/Runner/AudioCaptureStreamer.swift`, Android `AudioCaptureStreamer.kt`,
 `lib/app/guitar_journey_progress.dart`, iOS/Android izin dosyaları ve
 `ios/Runner/PrivacyInfo.xcprivacy`. Çözümlenen `motion_account` paketindeki
-`motion_release_policy.dart` değeri `motionPaidFeaturesAvailable=false`;
-satış/üyelik girişleri bu kapıya bağlıdır. Manifestin altı collected türü
-e-posta, ad, kullanıcı ID'si, diğer tanılama,
-yaklaşık konum ve diğer verilerdir; satın alma veya ses collected türü yoktur.
+`motion_release_policy.dart` değeri (2026-10-02 okuması, tarihsel)
+`motionPaidFeaturesAvailable=false` idi; abonelik satışı 2026-10-23 kararıyla açıldı
+(yukarıdaki 2026-10-26 güncellemesi). Güncel manifest dokuz collected tür
+taşır (e-posta, ad, kullanıcı ID'si, diğer tanılama, yaklaşık konum, diğer
+veriler, satın alma geçmişi, cihaz kimliği, ürün etkileşimi); ses collected
+türü yoktur (mikrofon sesi cihazda işlenir, yüklenmez).
 
 ### 2026-10-15 herkese açık silme yönergesi okuması
 
@@ -179,7 +221,7 @@ Kaynak: [Apple privacy manifest](https://developer.apple.com/documentation/Bundl
 ## 2026-10-18 mevcut paket ve herkese açık bağlantı uzlaştırması
 
 `73b05164` kaynağının `1.0.0(4)` Development IPA'sında dokuz privacy manifesti
-bulundu. Uygulamanın altı collected-data türü kaynakla aynıdır; hiçbir manifestte
+bulundu (tarihsel 2026-10-18 okuması). O tarihte uygulamanın altı collected-data türü kaynakla aynıydı; hiçbir manifestte
 tracking veya tracking domain bildirimi yoktur. Required-reason API bildirimleri
 UserDefaults (1C8F.1), FileTimestamp (0A2A.1/C617.1) ve SystemBootTime
 (35F9.1) için ilgili SDK manifestlerinde bulunur. Bu paket okuması çalışma zamanı

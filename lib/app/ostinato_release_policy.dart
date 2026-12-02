@@ -75,7 +75,14 @@ const bool ostinatoProgressSyncAvailable = false;
 /// Closed by default: while false the first launch is exactly the welcome
 /// pages followed by the library. Rollback: set this to false (or revert the
 /// PR); nothing is stored by the flow, so there is nothing to migrate.
-const bool ostinatoFirstThreeMinutesOpen = false;
+///
+/// Device-day define: `bool.fromEnvironment('OSTINATO_DEVDAY_FIRST_MINUTES')`,
+/// default false. Only a device-day profile build may pass
+/// --dart-define=OSTINATO_DEVDAY_FIRST_MINUTES=true;
+/// store/release builds never pass it; main default is false (OST-149).
+const bool ostinatoFirstThreeMinutesOpen = bool.fromEnvironment(
+  'OSTINATO_DEVDAY_FIRST_MINUTES',
+);
 
 /// OST-UX-05b (founder master instruction 2026-11-09, ADR-UX-001): the
 /// stage shell. While true the root after the welcome pages is the stage
@@ -90,6 +97,20 @@ const bool ostinatoFirstThreeMinutesOpen = false;
 /// store/release builds never pass it; main default is false.
 const bool ostinatoStageHomeEnabled = bool.fromEnvironment(
   'OSTINATO_DEVDAY_STAGE_HOME',
+);
+
+/// K-87 Rust port (OST-062 R0 spike, flutter_rust_bridge): gate for any DSP
+/// path that is served by the Rust crate instead of the Dart `ostinato_audio`
+/// engine. Closed by default: while false the app runs the Dart engine exactly
+/// as before and nothing calls into the Rust bridge. No data depends on it, so
+/// rollback is leaving this false (or reverting the PR).
+///
+/// Device-day define: `bool.fromEnvironment('OSTINATO_DEVDAY_RUST_DSP')`,
+/// default false. Only a device-day profile build may pass
+/// --dart-define=OSTINATO_DEVDAY_RUST_DSP=true;
+/// store/release builds never pass it; main default is false.
+const bool ostinatoRustDspEnabled = bool.fromEnvironment(
+  'OSTINATO_DEVDAY_RUST_DSP',
 );
 
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",

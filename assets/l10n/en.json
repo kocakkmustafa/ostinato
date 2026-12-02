@@ -12076,6 +12076,10 @@
     "956f09e87944be2b": "The sound is loud enough to distort: move the phone a little farther away · or play a bit softer.",
     "b8ddf48c044453bb": "The room is a bit noisy for me: move somewhere quieter · if you like, stop here and check the setup.",
     "08857de03eb0d3b3": "I'm having trouble hearing the notes start: bring the phone closer to where you play · point its microphone toward the sound.",
-    "d22263fbf0adf9bb": "I can't hear you clearly: bring the phone a little closer · lower the app volume."
+    "d22263fbf0adf9bb": "I can't hear you clearly: bring the phone a little closer · lower the app volume.",
+    "97786b8f15dbdbd3": "Off by default. When on, your playing in a measured practice run is kept on this device only, as an unencrypted audio file in the app's temporary storage, so you can listen to it on the result screen. It is deleted when you start the next run, leave the lesson or move the app to the background; if the app closes unexpectedly, it is deleted the next time the app opens. It is not uploaded and not used for analysis or training.",
+    "bf6a6d47142c94c5": "Only on this device · deleted when the next run starts, or when you leave the lesson or the app",
+    "a808c712bf953aef": "Stop for pain, numbness or tingling. Audio is processed on this device and not sent. \"Listen to my own recording\" is on: this run is kept on this device as a temporary audio file until the next run starts, until you leave the lesson or move the app to the background, or, after an unexpected close, until the app next opens.",
+    "6d309a32b9cb1aa9": "In measured practice the microphone listens to the notes you play and the rhythms you clap. Audio is processed on this device and is not sent. What you play is not recorded unless you turn on listening back to your own recording; then it is kept only in this device's temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission at your first measured lesson. Without it you can still read the lessons and use the self-checks."
   }
 }
