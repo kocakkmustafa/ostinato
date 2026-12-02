@@ -85,25 +85,32 @@ final class SessionSummary {
 /// D14 (2026-08-16, O-153): "basit geçmiş listesi yeter" — tek satır,
 /// tek kayıt. Hangi DERS olduğunu adlandırmaz (ContentRepository lookup
 /// gerektirirdi, bu ekran onu almıyor); yalnız NE ZAMAN + NE OLDUĞU.
+/// OST-132 (stub for the red run: still the 24-hour reading).
+@visibleForTesting
+({int days, int hours}) reviewAge(DateTime completedAt, DateTime now) {
+  final age = now.difference(completedAt);
+  return (days: age.inDays, hours: age.inHours);
+}
+
 String _lastSessionLine(BuildContext context, PersistedSession s) {
-  final Duration age = DateTime.now().difference(s.completedAt);
-  final String when = age.inDays >= 2
+  final age = reviewAge(s.completedAt, DateTime.now());
+  final String when = age.days >= 2
       ? localized(
           context,
           "{v0} days ago",
           "{v0} gün önce",
-          values: {"v0": age.inDays},
-          pluralCount: age.inDays,
+          values: {"v0": age.days},
+          pluralCount: age.days,
         )
-      : age.inDays == 1
+      : age.days == 1
       ? localized(context, 'Yesterday', 'Dün')
-      : age.inHours >= 1
+      : age.hours >= 1
       ? localized(
           context,
           "{v0}h ago",
           "{v0} saat önce",
-          values: {"v0": age.inHours},
-          pluralCount: age.inHours,
+          values: {"v0": age.hours},
+          pluralCount: age.hours,
         )
       : localized(context, 'Earlier today', 'Bugün daha önce');
   if (s.sampleCount == 0) {
