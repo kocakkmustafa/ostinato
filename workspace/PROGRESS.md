@@ -39,7 +39,7 @@ reviewed/published immutableSHA ve `runtime.passwordRecovery` binder yok;
 WIP/path override tüketilmedi. Yeni camera owned lease/native adoption da
 aynı Core paketinin sonraki consumer işidir.
 
-Kanıt lane'i: `/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-10-01-release-week-dispatch/lanes/ostinato/`.
+Kanıt lane'i: `<holding>/scratch/2026-10-01-release-week-dispatch/lanes/ostinato/`.
 `STATUS.md`, `ACCOUNT-PRIVACY-RECEIPT.json`, `ACCOUNT-RECOVERY-RECEIPT.json`,
 `NATIVE-EXACT-ONE-RECEIPT.json` ve hash'li log/xcresult çıktıları.
 Core/provider/strict-delete UUID echo, güncel signed candidate/current-SHA CI,

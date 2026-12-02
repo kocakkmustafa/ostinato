@@ -117,8 +117,10 @@ void main(List<String> args) async {
         'anlaşma arıyor, o yüzden özel bara gerek kalmadı.',
   };
 
-  final outDir = Directory(
-      '/Users/mustafakaankocak/Documents/YULAlab-AI/ventures/ostinato/app/config/references');
+  // Çıktı dizini: betiğin bulunduğu deponun config/references klasörü
+  // (tools/dart_pilot/bin/ → depo kökü üç düzey yukarıda).
+  final outDir = Directory.fromUri(
+      Platform.script.resolve('../../../config/references'));
   outDir.createSync(recursive: true);
   final outFile = File('${outDir.path}/$want-posture-setup.v1.json');
   outFile.writeAsStringSync(

@@ -272,7 +272,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-00.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-00.wav",
         "startFrame": 12000,
         "referenceMidi": [
           40
@@ -293,7 +293,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-01.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-01.wav",
         "startFrame": 587200,
         "referenceMidi": [
           43
@@ -314,7 +314,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-02.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-02.wav",
         "startFrame": 971850,
         "referenceMidi": [
           45
@@ -335,7 +335,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-03.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-03.wav",
         "startFrame": 1550100,
         "referenceMidi": [
           48
@@ -356,7 +356,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-04.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-04.wav",
         "startFrame": 1933550,
         "referenceMidi": [
           50
@@ -377,7 +377,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-05.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-05.wav",
         "startFrame": 2319400,
         "referenceMidi": [
           52
@@ -398,7 +398,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-06.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-06.wav",
         "startFrame": 2890450,
         "referenceMidi": [
           55
@@ -419,7 +419,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-07.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-07.wav",
         "startFrame": 3276550,
         "referenceMidi": [
           57
@@ -440,7 +440,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-08.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-08.wav",
         "startFrame": 3661650,
         "referenceMidi": [
           59
@@ -461,7 +461,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-09.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-09.wav",
         "startFrame": 7307450,
         "referenceMidi": [
           60
@@ -482,7 +482,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-10.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-10.wav",
         "startFrame": 8075350,
         "referenceMidi": [
           64
@@ -503,7 +503,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-11.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-11.wav",
         "startFrame": 12493400,
         "referenceMidi": [
           69
@@ -524,7 +524,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-12.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-12.wav",
         "startFrame": 13071150,
         "referenceMidi": [
           72
@@ -545,7 +545,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-13.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-13.wav",
         "startFrame": 17293100,
         "referenceMidi": [
           76
@@ -566,7 +566,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-14.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-14.wav",
         "startFrame": 21515850,
         "referenceMidi": [
           79
@@ -587,7 +587,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-15.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-15.wav",
         "startFrame": 21900600,
         "referenceMidi": [
           81
@@ -608,7 +608,7 @@
         "player": "P1",
         "recording": "P1-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-16.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-singlenotes-allsinglenotes-16.wav",
         "startFrame": 25740750,
         "referenceMidi": [
           83
@@ -629,7 +629,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-00.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-00.wav",
         "startFrame": 12350,
         "referenceMidi": [
           40
@@ -650,7 +650,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-01.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-01.wav",
         "startFrame": 590150,
         "referenceMidi": [
           43
@@ -671,7 +671,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-02.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-02.wav",
         "startFrame": 970200,
         "referenceMidi": [
           45
@@ -692,7 +692,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-03.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-03.wav",
         "startFrame": 1545300,
         "referenceMidi": [
           48
@@ -713,7 +713,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-04.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-04.wav",
         "startFrame": 1932000,
         "referenceMidi": [
           50
@@ -734,7 +734,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-05.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-05.wav",
         "startFrame": 2316500,
         "referenceMidi": [
           52
@@ -755,7 +755,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-06.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-06.wav",
         "startFrame": 2893450,
         "referenceMidi": [
           55
@@ -776,7 +776,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-07.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-07.wav",
         "startFrame": 3277800,
         "referenceMidi": [
           57
@@ -797,7 +797,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-08.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-08.wav",
         "startFrame": 3659950,
         "referenceMidi": [
           59
@@ -818,7 +818,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-09.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-09.wav",
         "startFrame": 3851900,
         "referenceMidi": [
           60
@@ -839,7 +839,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-10.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-10.wav",
         "startFrame": 8078200,
         "referenceMidi": [
           64
@@ -860,7 +860,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-11.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-11.wav",
         "startFrame": 12490600,
         "referenceMidi": [
           69
@@ -881,7 +881,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-12.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-12.wav",
         "startFrame": 13068800,
         "referenceMidi": [
           72
@@ -902,7 +902,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-13.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-13.wav",
         "startFrame": 17290950,
         "referenceMidi": [
           76
@@ -923,7 +923,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-14.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-14.wav",
         "startFrame": 21515900,
         "referenceMidi": [
           79
@@ -944,7 +944,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-15.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-15.wav",
         "startFrame": 21899500,
         "referenceMidi": [
           81
@@ -965,7 +965,7 @@
         "player": "P2",
         "recording": "P2-singlenotes-allsinglenotes",
         "kind": "positive",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-16.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P2-singlenotes-allsinglenotes-16.wav",
         "startFrame": 25738350,
         "referenceMidi": [
           83
@@ -986,7 +986,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-00.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-00.wav",
         "startFrame": 13950,
         "referenceMidi": [
           58,
@@ -1009,7 +1009,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-01.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-01.wav",
         "startFrame": 207500,
         "referenceMidi": [
           59,
@@ -1032,7 +1032,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-02.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-02.wav",
         "startFrame": 589200,
         "referenceMidi": [
           61,
@@ -1055,7 +1055,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-03.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-03.wav",
         "startFrame": 780250,
         "referenceMidi": [
           62,
@@ -1078,7 +1078,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-04.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-04.wav",
         "startFrame": 975750,
         "referenceMidi": [
           63,
@@ -1101,7 +1101,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-05.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-05.wav",
         "startFrame": 1165000,
         "referenceMidi": [
           64,
@@ -1124,7 +1124,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-06.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-06.wav",
         "startFrame": 1359900,
         "referenceMidi": [
           65,
@@ -1147,7 +1147,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-07.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-07.wav",
         "startFrame": 1545850,
         "referenceMidi": [
           66,
@@ -1170,7 +1170,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-08.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-08.wav",
         "startFrame": 1740750,
         "referenceMidi": [
           67,
@@ -1193,7 +1193,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-09.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-09.wav",
         "startFrame": 1930200,
         "referenceMidi": [
           68,
@@ -1216,7 +1216,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-10.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-10.wav",
         "startFrame": 2124500,
         "referenceMidi": [
           69,
@@ -1239,7 +1239,7 @@
         "player": "P1",
         "recording": "P1-chords-Set1_maj",
         "kind": "polyphonicNegative",
-        "windowPath": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-11.wav",
+        "windowPath": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/P1-chords-Set1_maj-11.wav",
         "startFrame": 2512100,
         "referenceMidi": [
           56,
@@ -1326,12 +1326,12 @@
     "initialAbortedAttempt": "download-receipt.attempt-1.json; cleaned19files/282338bytes before retry, never observer-evaluated; exact partialP2 network count unavailable, compressed-entry upper bound recorded"
   },
   "cleanup": {
-    "receipt": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/download-receipt.json",
+    "receipt": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/download-receipt.json",
     "receiptSha256": "6030e8753cbc1476c7d0f115883f1cd577f876920517cb4a387ab2e2d733c092",
     "fileCount": 49,
     "verifiedDeletedBytes": 1038704,
     "remainingDownloadedFiles": 0,
-    "initialAbortedReceipt": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/download-receipt.attempt-1.json",
+    "initialAbortedReceipt": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/download-receipt.attempt-1.json",
     "initialAbortedReceiptSha256": "55359469c3c6ea79eda3cb868cd74c0171a34032a66602978c281b1cbe0681a4"
   },
   "verification": {
@@ -1344,37 +1344,37 @@
     "previousFlutter198AndAudio124AcceptancePreservedNotRerun": true,
     "logs": {
       "corpus-tests.log": {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/corpus-tests.log",
+        "path": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/corpus-tests.log",
         "sha256": "c6b9b1f09add0403cc07e90bfdf272129b1ddfa2f8f7675ea8218862f2516371"
       },
       "decoder-tests.log": {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/decoder-tests.log",
+        "path": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/decoder-tests.log",
         "sha256": "2652f4dd73a23460419e4d8382225acb9cef32886dbbef01a0e72cd65c6380fc"
       },
       "tool-analyze.log": {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/tool-analyze.log",
+        "path": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/tool-analyze.log",
         "sha256": "7ac61efeb4ebe58d00f4c440d450a73f1acb2cc08a8eb79441b7a5008e7cd5f5"
       },
       "replay-summary.log": {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/replay-summary.log",
+        "path": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/replay-summary.log",
         "sha256": "99ac0abcb2d1454e5eeac1e38af641da23efe1c56352e21572ecea7523f9310a"
       }
     },
     "artifacts": {
       "freeze.json": {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/freeze.json",
+        "path": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/freeze.json",
         "sha256": "056fb274ccc670f769ecf2bfed9a9ea7d9bbbf7e80f5a3eace5674eaea84ec95"
       },
       "manifest.json": {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/manifest.json",
+        "path": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/manifest.json",
         "sha256": "5f83ae9fa3a32ff0417c36d32c15897227f36bf1cc4db0aa7b5183a246433169"
       },
       "replay.json": {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/replay.json",
+        "path": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/replay.json",
         "sha256": "53e202ee9c909b9bce3c5ee4be081cca72aef8841b55fc0d9d7f1731afebf8e0"
       },
       "network-ranges.json": {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-device-release/note-corpus/network-ranges.json",
+        "path": "<holding>/scratch/2026-09-26-motion-device-release/note-corpus/network-ranges.json",
         "sha256": "e583406165b0f422c0d8ca39844a8eb0e3e926ac7403acf33fa7578b9fc07dc4"
       }
     }

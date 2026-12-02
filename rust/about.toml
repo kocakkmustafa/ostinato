@@ -1,5 +1,6 @@
 # cargo-about yapılandırması (OST-062 R0). Üretim:
-#   cd rust && cargo about generate --format json -o third_party_licenses.json
+#   cd rust && cargo about generate --locked about.json.hbs -o third_party_licenses.json
+# (OST-181: yerleşik `--format json` üretici makinenin ev dizini yollarını da yazardı; about.json.hbs yol yazmaz.)
 # Çıktı uygulamadaki lisans sayfasının girdisidir (OST-076; Kılavuz §4 K11).
 accepted = [
   "MIT",

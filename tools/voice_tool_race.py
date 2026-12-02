@@ -44,7 +44,7 @@ import math
 import sys
 from pathlib import Path
 
-RIG = Path("/Users/mustafakaankocak/motion-worktrees/ostinato-hold-isolator/tools/harvest_rig")
+RIG = Path.home() / "motion-worktrees/ostinato-hold-isolator/tools/harvest_rig"
 sys.path.insert(0, str(RIG))
 from hold_isolator import find_hold_windows  # noqa: E402
 

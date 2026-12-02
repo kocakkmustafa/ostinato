@@ -166,13 +166,13 @@
       "iosSimulator": {
         "state": "passed; final native course smoke rebuilt enum normalization followup",
         "elapsedSeconds": 49.2,
-        "log": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/ios-audio-build.log",
+        "log": "<holding>/scratch/2026-09-26-motion-courses/ostinato/ios-audio-build.log",
         "logSha256": "d4020ebe4185d0177dd475e63eb03ac78ca800082df9c602c6b78ef1e8c937cb"
       },
       "androidDebug": {
         "state": "passed",
         "elapsedSeconds": 39.5,
-        "log": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/android-audio-build.log",
+        "log": "<holding>/scratch/2026-09-26-motion-courses/ostinato/android-audio-build.log",
         "logSha256": "f9e38a4e77d81a309fc0d75a18a85d328907e9fcaca2cb7e73570411bba0f039"
       },
       "owner": "root serial nativebuild; subagent did not boot/build"
@@ -182,14 +182,14 @@
         "state": "passed",
         "buildSeconds": 19.3,
         "testSeconds": 4,
-        "log": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/ios-course-native-final.log",
+        "log": "<holding>/scratch/2026-09-26-motion-courses/ostinato/ios-course-native-final.log",
         "logSha256": "d93a02952d7be60dd79fb6dbc57bff00b32bdad8be21ee9620bceaab116ee90e"
       },
       "androidEmulator": {
         "state": "passed",
         "buildSeconds": 13.1,
         "testSeconds": 6,
-        "log": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/android-course-native.log",
+        "log": "<holding>/scratch/2026-09-26-motion-courses/ostinato/android-course-native.log",
         "logSha256": "e31966bb7e04a470fb5373e5fe8fcc4169ea08cbfe374c1b7858c0d59041d882"
       },
       "actualAssertions": [
@@ -206,12 +206,12 @@
       "testSource": "integration_test/guitar_course_smoke_test.dart",
       "testSourceSha256": "9950e00e5f40a840d6823756c9783ca23642c247755324935b33495067ba891b"
     },
-    "focusedFinalLog": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/audio-final-focused.log",
-    "fullFlutterLog": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/flutter-final-tests.log",
+    "focusedFinalLog": "<holding>/scratch/2026-09-26-motion-courses/ostinato/audio-final-focused.log",
+    "fullFlutterLog": "<holding>/scratch/2026-09-26-motion-courses/ostinato/flutter-final-tests.log",
     "independentReview": {
       "openP1P2": 0,
       "casesPassed": "20 app targeted +13 DSP targeted +1 independent slow-cancel probe before enum alias followup",
-      "receipt": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/quality-review/ostinato-audio-review-receipt.json"
+      "receipt": "<holding>/scratch/2026-09-26-motion-courses/quality-review/ostinato-audio-review-receipt.json"
     },
     "fullFlutterLogSha256": "674dfa023fed31b0676637c7c7f8c6b441d1c7ed8bd1ebc64f25274d2cd540aa"
   },
@@ -226,7 +226,7 @@
     "android/app/src/main/AndroidManifest.xml": "cba155110a79e05ba73fc36fe1acc6a334cb8739b519b3dfd593f7f134cca064"
   },
   "cleanup": {
-    "receipt": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/observation-download-receipt.json",
+    "receipt": "<holding>/scratch/2026-09-26-motion-courses/ostinato/observation-download-receipt.json",
     "receiptSha256": "0c5362581098ebbb87bc4f08b24a40fd48c6f27263fb006f57c4422cd67e915e",
     "fileCount": 16,
     "bytes": 29334966,
@@ -234,7 +234,7 @@
     "remainingDownloadedFiles": 0,
     "files": [
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/00_BN1-129-Eb_solo.jams",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/00_BN1-129-Eb_solo.jams",
         "sourceZip": "https://zenodo.org/records/3371780/files/annotation.zip",
         "entry": "00_BN1-129-Eb_solo.jams",
         "bytes": 950809,
@@ -242,7 +242,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/00_BN1-129-Eb_solo_mic.wav",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/00_BN1-129-Eb_solo_mic.wav",
         "sourceZip": "https://zenodo.org/records/3371780/files/audio_mono-mic.zip",
         "entry": "00_BN1-129-Eb_solo_mic.wav",
         "bytes": 1969056,
@@ -250,7 +250,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/00_SS3-98-C_solo.jams",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/00_SS3-98-C_solo.jams",
         "sourceZip": "https://zenodo.org/records/3371780/files/annotation.zip",
         "entry": "00_SS3-98-C_solo.jams",
         "bytes": 2253770,
@@ -258,7 +258,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/00_SS3-98-C_solo_mic.wav",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/00_SS3-98-C_solo_mic.wav",
         "sourceZip": "https://zenodo.org/records/3371780/files/audio_mono-mic.zip",
         "entry": "00_SS3-98-C_solo_mic.wav",
         "bytes": 3455614,
@@ -266,7 +266,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/01_BN1-129-Eb_solo.jams",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/01_BN1-129-Eb_solo.jams",
         "sourceZip": "https://zenodo.org/records/3371780/files/annotation.zip",
         "entry": "01_BN1-129-Eb_solo.jams",
         "bytes": 509838,
@@ -274,7 +274,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/01_BN1-129-Eb_solo_mic.wav",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/01_BN1-129-Eb_solo_mic.wav",
         "sourceZip": "https://zenodo.org/records/3371780/files/audio_mono-mic.zip",
         "entry": "01_BN1-129-Eb_solo_mic.wav",
         "bytes": 1969056,
@@ -282,7 +282,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/01_SS3-98-C_solo.jams",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/01_SS3-98-C_solo.jams",
         "sourceZip": "https://zenodo.org/records/3371780/files/annotation.zip",
         "entry": "01_SS3-98-C_solo.jams",
         "bytes": 1122191,
@@ -290,7 +290,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/01_SS3-98-C_solo_mic.wav",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/01_SS3-98-C_solo_mic.wav",
         "sourceZip": "https://zenodo.org/records/3371780/files/audio_mono-mic.zip",
         "entry": "01_SS3-98-C_solo_mic.wav",
         "bytes": 3455614,
@@ -298,7 +298,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/04_BN1-129-Eb_solo.jams",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/04_BN1-129-Eb_solo.jams",
         "sourceZip": "https://zenodo.org/records/3371780/files/annotation.zip",
         "entry": "04_BN1-129-Eb_solo.jams",
         "bytes": 546271,
@@ -306,7 +306,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/04_BN1-129-Eb_solo_mic.wav",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/04_BN1-129-Eb_solo_mic.wav",
         "sourceZip": "https://zenodo.org/records/3371780/files/audio_mono-mic.zip",
         "entry": "04_BN1-129-Eb_solo_mic.wav",
         "bytes": 1969056,
@@ -314,7 +314,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/04_SS3-98-C_solo.jams",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/04_SS3-98-C_solo.jams",
         "sourceZip": "https://zenodo.org/records/3371780/files/annotation.zip",
         "entry": "04_SS3-98-C_solo.jams",
         "bytes": 864469,
@@ -322,7 +322,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/04_SS3-98-C_solo_mic.wav",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/04_SS3-98-C_solo_mic.wav",
         "sourceZip": "https://zenodo.org/records/3371780/files/audio_mono-mic.zip",
         "entry": "04_SS3-98-C_solo_mic.wav",
         "bytes": 3455614,
@@ -330,7 +330,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/05_BN1-129-Eb_solo.jams",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/05_BN1-129-Eb_solo.jams",
         "sourceZip": "https://zenodo.org/records/3371780/files/annotation.zip",
         "entry": "05_BN1-129-Eb_solo.jams",
         "bytes": 516763,
@@ -338,7 +338,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/05_BN1-129-Eb_solo_mic.wav",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/05_BN1-129-Eb_solo_mic.wav",
         "sourceZip": "https://zenodo.org/records/3371780/files/audio_mono-mic.zip",
         "entry": "05_BN1-129-Eb_solo_mic.wav",
         "bytes": 1969056,
@@ -346,7 +346,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/05_SS3-98-C_solo.jams",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/05_SS3-98-C_solo.jams",
         "sourceZip": "https://zenodo.org/records/3371780/files/annotation.zip",
         "entry": "05_SS3-98-C_solo.jams",
         "bytes": 872175,
@@ -354,7 +354,7 @@
         "license": "cc-by-4.0"
       },
       {
-        "path": "/Users/mustafakaankocak/Developer/YULAlab-AI/scratch/2026-09-26-motion-courses/ostinato/05_SS3-98-C_solo_mic.wav",
+        "path": "<holding>/scratch/2026-09-26-motion-courses/ostinato/05_SS3-98-C_solo_mic.wav",
         "sourceZip": "https://zenodo.org/records/3371780/files/audio_mono-mic.zip",
         "entry": "05_SS3-98-C_solo_mic.wav",
         "bytes": 3455614,
