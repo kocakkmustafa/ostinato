@@ -98,7 +98,7 @@ Cihaz: iPhone 14 Pro Max (iPhone15,3) · iOS 26.6 · UDID 00008120-001804D83E13C
   BAĞIMSIZ TEYİT — devicectl device info apps:
       Braavolabs  com.braavolabs.mobile        1.0.3  12
       Burun Farkı com.yulalab.burunfarki       1.0.0   8
-      LifeOS      com.mustafakaankocak.lifeos  1.6.0  19
+      LifeOS      <diğer-uygulama-kimliği>     1.6.0  19
       Ostinato    com.yulalab.ostinato         1.0.0   1   ← YENİ
   ⇒ Bu boru hattı bu telefonda daha önce ÜÇ kez çalışmış; Ostinato dördüncü.
 
