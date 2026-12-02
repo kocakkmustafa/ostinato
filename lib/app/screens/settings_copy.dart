@@ -11,12 +11,23 @@ abstract final class SettingsCopy {
     'Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Notalarının yeterli bir kısmı doğru duyulduğunda ders geçilir; gereken oran seviyeyle artar. İzin, ilk ölçümde istenir. Ses bu cihazda işlenir ve yüklenmez; kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek veya uygulamayı arka plana almak mikrofonu kapatır.',
   );
 
-  /// Settings → About this build, after the live-instrument sentence
-  /// ({v0}); followed by [DeviceAccuracyCopy.note].
-  static const UiCopy aboutPosture = (
-    '{v0} Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
-    '{v0} Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanızın altı okunmaz.',
+  /// OST-017: the honest label. All 690 lessons carry `expertPending: true`
+  /// (no music teacher has signed off), so the app never says its content was
+  /// designed, reviewed or approved by experts and says this instead. No time
+  /// word ("yet", "soon"), no number. Also for the course list / reader (the
+  /// interface owner places it there).
+  static const UiCopy expertReviewPending = (
+    'Lesson content is awaiting expert review.',
+    'Ders içeriği uzman incelemesi bekliyor.',
   );
 
-  static const List<UiCopy> all = [micBody, aboutPosture];
+  /// Settings → About this build, after the live-instrument sentence
+  /// ({v0}); followed by [DeviceAccuracyCopy.note]. Carries
+  /// [expertReviewPending] word for word (test-bound, 14 languages).
+  static const UiCopy aboutPosture = (
+    '{v0} Lesson content is awaiting expert review. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
+    '{v0} Ders içeriği uzman incelemesi bekliyor. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanızın altı okunmaz.',
+  );
+
+  static const List<UiCopy> all = [micBody, expertReviewPending, aboutPosture];
 }
