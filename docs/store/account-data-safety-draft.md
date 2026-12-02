@@ -16,12 +16,12 @@ satıştaki sürümün aynı Core'u içerdiği ayrıca doğrulanmadı).
 
 | Manifest türü | Koddaki kaynak çağrı |
 |---|---|
-| `EmailAddress` | `motion_account_client.dart:179-195` (`signUp`/`signUpWithAge`, Supabase Auth) |
+| `EmailAddress` | `motion_account_client.dart:179-207` (`signUp`/`signUpWithAge`, Supabase Auth) |
 | `Name` | `motion_account_client.dart:365-383` (`saveDisplayName`, en çok 80 karakter, isteğe bağlı) |
 | `UserID` | `motion_account_client.dart:350-360` (profil okuma), `:375-377` (yazım); `motion_trial_gate.dart:37-43` |
 | `OtherDiagnosticData` | Uygulama kodunda yazan çağrı yok; sağlayıcı (Auth/edge) günlüğü, tarihsel ölçüm aşağıda; güncel kapsam doğrulanmadı |
 | `CoarseLocation` | Uygulama konum izni istemez; IP'den türeyen sağlayıcı günlüğü. Ayrıca yaş eşiği için ülke kodu kullanıcıdan istenmez, açık bölge → mağaza hesabı bölgesi → cihaz bölgesi sırasıyla türetilir (`motion_account_page.dart:270-286`; hiçbiri yoksa `null`) ve `p_country` olarak gider (`motion_account_client.dart:428`) |
-| `OtherDataTypes` | Parola hash'i (sağlayıcıda) ve yaş beyanı: doğum ay/yıl `birth_year_month` (`motion_age_policy.dart:76-83`), veli onay durumu `motion_parental_consents.status` (`motion_account_client.dart:395`); veli akışı Ostinato'da kapalı (`lib/app/ostinato_release_policy.dart:142`); satıştaki sürümde yaş beyanı çağrısının (`motion_account_page.dart:720`) bulunup bulunmadığı doğrulanmadı |
+| `OtherDataTypes` | Parola hash'i (sağlayıcıda) ve yaş beyanı: doğum ay/yıl `birth_year_month` (`motion_age_policy.dart:76-83`), veli onay durumu `motion_parental_consents.status` (`motion_account_client.dart:395`); veli akışı Ostinato'da kapalı (`lib/app/ostinato_release_policy.dart:103`); satıştaki sürümde yaş beyanı çağrısının (`motion_account_page.dart:720`) bulunup bulunmadığı doğrulanmadı |
 | `PurchaseHistory` | `motion-verify-purchase`: `supabase_server_adapter.dart:24-38` (`verificationData`, `productId`, `transactionId`, mağaza adı); deneme defteri `motion_trial_ledger` (istemci yalnız okur, `motion_trial_gate.dart:36-50`) |
 | `DeviceID` | Yazılı gerekçe depoda yoktur; bu eşleme çıkarımdır: iOS'ta `appTransactionId` üyelik sayfasından `motion-offer-eligibility`'ye gider (`motion_trial_gate.dart:58-67`, `motion_membership_page.dart:79-83`, değer `MotionPlatformSignalsPlugin.swift:33-52`); Android'de `null` döner ve gönderilmez (`MotionPlatformSignalsPlugin.kt:57`). Apple'ın bunu Device ID mi User ID mi saydığı doğrulanmadı |
 | `ProductInteraction` | Yazılı kaynak K16 ilerleme senkronu tasarımıdır (`docs/sync/K16-ilerleme-senkronu.md:169`); senkron bu kodda KAPALI (`ostinatoProgressSyncAvailable = false`, `lib/app/ostinato_release_policy.dart:66-69`) ve ağ çağrısı yok → fazla beyan, güvenli taraf; senkron açılana dek kalsın mı kararı hukuk/Kalite teyidine bağlıdır |
@@ -67,7 +67,7 @@ ve Ostinato çalışma zamanı trafiği bu tarihsel makbuzla kabul edilmiş say�
 | Parola kimlik doğrulama verisi ve saklanan parola hash'i | `NSPrivacyCollectedDataTypeOtherDataTypes` | Hesap doğrulama; App Functionality, kullanıcıya bağlı, tracking yok |
 | Abonelik satın alma kanıtı ve sunucuda doğrulanan hak kaydı (`motion_entitlements`, Motion+ deneme defteri `motion_trial_ledger`) — 2026-10-26 | `NSPrivacyCollectedDataTypePurchaseHistory` | Satın almanın sunucuda doğrulanması ve erişim; App Functionality, kullanıcıya bağlı, tracking yok |
 | iOS `appTransactionId` (üyelik/deneme uygunluğu için sunucuya gönderilir; Android'de gönderilmez) — 2026-11-02 | `NSPrivacyCollectedDataTypeDeviceID` | Deneme/tanıtım uygunluğu; App Functionality, kullanıcıya bağlı, tracking yok; eşleme çıkarımdır (güncel durum kutusu) |
-| Ürün etkileşimi (ders ilerlemesi senkronu için ayrılmış tür; senkron kapalı) — 2026-11-02 | `NSPrivacyCollectedDataTypeProductInteraction` | App Functionality, kullanıcıya bağlı, tracking yok; yayındaki kodda cihaz dışına çıkmıyor (güncel durum kutusu) |
+| Ürün etkileşimi (ders ilerlemesi senkronu için ayrılmış tür; senkron kapalı) — 2026-11-02 | `NSPrivacyCollectedDataTypeProductInteraction` | App Functionality, kullanıcıya bağlı, tracking yok; `main` kodunda cihaz dışına çıkmıyor; satıştaki 1.0.2 sürümünü okumadım, doğrulamadım (güncel durum kutusu) |
 
 [Supabase Auth](https://supabase.com/docs/guides/auth/password-security)
 parolanın bcrypt hash'ini `auth.users.encrypted_password` alanında tutar;
@@ -110,6 +110,10 @@ akışı ve son paket/SDK gizlilik raporu ayrı kabul kapılarıdır.
 İlk sürümün Apple gizlilik manifestinde e-posta, isteğe bağlı ad,
 kullanıcı kimliği ve sağlayıcı tanılama/konum/kimlik doğrulama
 verileri uygulama işlevi için kullanıcıyla bağlantılı, izleme dışı beyan edilir.
+Sonradan eklenen satın alma geçmişi (2026-10-26), cihaz kimliği ve ürün etkileşimi
+(2026-11-02) türleri de aynı biçimde beyan edilir; güncel toplam dokuzdur (güncel durum kutusu).
+Aşağıdaki veri tablosu yaş beyanını ve `appTransactionId` kaydını ayrı satır olarak
+göstermez; bunlar yukarıdaki `OtherDataTypes` (yaş beyanı) ve `DeviceID` (`appTransactionId`) satırlarında anılır.
 Apple'ın manifest türleri (güncel sayı dokuz) Play'e aynı sayıda kategori olarak kopyalanmaz.
 Play taslağı hesap alanlarının yanında sağlayıcı verilerini de kapsar;
 aşağıdaki eşleme [Google'ın kendi tür/amaç tanımları](https://support.google.com/googleplay/android-developer/answer/10787469?hl=en)
