@@ -376,6 +376,36 @@ void main() {
       await audio.dispose();
     });
 
+    test('a second stop abandons the Play that waits for the close', () async {
+      final channel = FakeAudioCaptureChannel();
+      final audio = AudioInputController(
+        channel: channel,
+        requestMicrophonePermission: () async => PermissionStatus.granted,
+        pcmDeliveryTimeout: const Duration(minutes: 5),
+      );
+      var local = 0;
+      final c = PracticeSessionController(
+        score: PracticeScore.parse('E2 F2 G2 F2 | E2 F2 G2 F2'),
+        tempo: PracticeTempo(openBpm: 60, targetBpm: 60),
+        audio: audio,
+        localClockUs: () => local,
+      )..metronomeSound = false;
+      await c.start();
+      local += 100000;
+      final stopping = c.stopForSetup();
+      final starting = c.start();
+      expect(c.phase, PracticePhase.starting);
+      // The learner stops again before the first close is over.
+      final again = c.stopForSetup();
+      await Future.wait([stopping, starting, again]);
+      await pumpEventQueue();
+      expect(c.phase, PracticePhase.idle, reason: 'the waiting Play is gone');
+      expect(c.summary, isNull);
+      expect(channel.isRunning, isFalse);
+      c.dispose();
+      await audio.dispose();
+    });
+
     test('not running: nothing happens', () async {
       final channel = FakeAudioCaptureChannel();
       final audio = AudioInputController(

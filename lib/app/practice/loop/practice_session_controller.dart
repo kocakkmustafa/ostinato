@@ -224,10 +224,8 @@ final class PracticeSessionController extends ChangeNotifier {
       // it pass while `_stopping` is still set (a new run resets it below).
       // (The background pause already waits for its close by itself.)
       if (drain) await Future<void>.delayed(Duration.zero);
-      if (epoch != _runEpoch || _disposed) {
-        captureAction?.retire();
-        return;
-      }
+      // Stopped again or disposed while waiting: this Play is abandoned.
+      if (epoch != _runEpoch || _disposed) return captureAction?.retire();
     }
     _reset();
     phase = PracticePhase.starting;
