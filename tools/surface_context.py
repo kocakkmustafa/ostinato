@@ -15,7 +15,9 @@ def line_numbers(source):
 
     OST-142: the per-literal `source.count('\\n', 0, position)` rescanned the
     prefix every time (quadratic: ~50 s of the gate on a 2 MB catalog). Same
-    answer, O(log n) per query.
+    answer, O(log n) per query. Defined for 0 <= position <= len(source) (every
+    caller passes `match.start()` or a literal start; a negative position had
+    the slice meaning in `count`, which is not reproduced).
     """
     newlines, i = [], source.find('\n')
     while i != -1:

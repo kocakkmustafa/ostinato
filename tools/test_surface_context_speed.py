@@ -103,7 +103,7 @@ class EquivalenceTests(unittest.TestCase):
             self.assertEqual(sc.dart_literals(src), _ref_dart_literals(src), src)
 
     def test_real_files_block_and_lines_match(self):
-        files = sorted(p for p in (ROOT / 'lib' / 'app').glob('*.dart') if 4_000 < p.stat().st_size < 25_000)[:4]
+        files = sorted(p for p in (ROOT / 'lib' / 'app').glob('*.dart') if 1_500 < p.stat().st_size < 40_000)[:4]
         self.assertTrue(files)
         for path in files:
             src = path.read_text(encoding='utf-8')
@@ -120,24 +120,24 @@ class ScalingTests(unittest.TestCase):
                        for i in range(24_000))
         src = "class A {\n  void f() {\n" + body + "  }\n}\n"
         self.assertGreater(len(src), 1_300_000)
-        t0 = time.monotonic()
+        t0 = time.process_time()  # CPU süresi: yüklü koşucuda duvar saati şişmez
         line = sc.line_numbers(src)
         for k in range(0, len(src), len(src) // 3000):
             sc._block(src, k)
             line(k)
             sc._condition_start(src, k)
-        self.assertLess(time.monotonic() - t0, 15.0)
+        self.assertLess(time.process_time() - t0, 15.0)
 
     def test_message_id_scale_is_linear_enough(self):
         # İki katı girdi ≈ iki kat süre (ikinci derece olsaydı ≈ dört kat): kaba doğrusallık denetimi.
         def timed(n):
             src = ''.join(f"  if (a{i}) {{ g(); }}\n" for i in range(n))
-            t0 = time.monotonic()
+            t0 = time.process_time()
             line = sc.line_numbers(src)
             for k in range(0, len(src), max(1, len(src) // 2000)):
                 sc._block(src, k)
                 line(k)
-            return time.monotonic() - t0
+            return time.process_time() - t0
         timed(2000)  # ısınma
         small, big = timed(20_000), timed(80_000)
         self.assertLess(big, max(0.5, small * 12))  # 4× girdi: doğrusal ≈ 4×, ikinci derece ≈ 16×
