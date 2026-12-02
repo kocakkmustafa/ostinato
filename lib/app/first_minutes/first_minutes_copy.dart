@@ -29,11 +29,13 @@ abstract final class FirstMinutesCopy {
     'I have an instrument',
     'Enstrümanım var',
   );
+  // OST-148: the hand-over lands on the stage home when its flag is on and on
+  // the library otherwise, so no sentence here names either place.
   static const UiCopy instrumentBody = (
-    'Go straight to the library and the lessons.',
-    'Doğrudan kütüphaneye ve derslere git.',
+    'Go straight to the lessons.',
+    'Doğrudan derslere git.',
   );
-  static const UiCopy skip = ('Skip to the library', 'Kütüphaneye geç');
+  static const UiCopy skip = ('Skip', 'Atla');
 
   static const UiCopy rhythmTitle = ('Tap along', 'Eşlik et');
   static const UiCopy rhythmIntro = (
@@ -111,12 +113,14 @@ abstract final class FirstMinutesCopy {
     "Played from this session's memory only. Nothing is saved.",
     'Yalnız bu oturumun belleğinden çalınır. Hiçbir şey saklanmaz.',
   );
-  static const UiCopy nextTitle = ('Next five minutes', 'Sonraki beş dakika');
+  // No duration: the starter lesson's data says 8 minutes (OST-148).
+  static const UiCopy nextTitle = ('Next step', 'Sonraki adım');
   static const UiCopy nextBody = (
-    'Open the library and try the starter lesson. It takes about five minutes.',
-    'Kütüphaneyi aç ve başlangıç dersini dene. Yaklaşık beş dakika sürer.',
+    'Try the starter lesson.',
+    'Başlangıç dersini dene.',
   );
-  static const UiCopy openLibrary = ('Open the library', 'Kütüphaneyi aç');
+  // The constant's name stays (screen and tests use it); its words do not.
+  static const UiCopy openLibrary = ('Go to practice', 'Çalışmaya geç');
 
   static const UiCopy voiceExplain = (
     'The clapping lessons in Ear training listen to your claps through the microphone. The app asks your device for permission first. Audio is processed on this device and is not sent.',
@@ -127,8 +131,8 @@ abstract final class FirstMinutesCopy {
     'Mikrofona izin ver',
   );
   static const UiCopy voiceGranted = (
-    'Microphone permission granted. The clapping lessons in Ear training use it; open the library to find them.',
-    'Mikrofon izni verildi. Kulak eğitimindeki alkış dersleri onu kullanır; bulmak için kütüphaneyi aç.',
+    'Microphone permission granted. The clapping lessons in Ear training use it.',
+    'Mikrofon izni verildi. Kulak eğitimindeki alkış dersleri onu kullanır.',
   );
   static const UiCopy voiceDenied = (
     'No problem. The microphone stays off and you can do all of this by tapping.',
@@ -191,4 +195,20 @@ abstract final class FirstMinutesCopy {
     continueTapping,
     back,
   ];
+}
+
+/// OST-148 (decision H-12 c): the one-time explanation for a learner who
+/// updates from 1.0.2 and meets the stage home instead of the library. It names
+/// only what the stage shows: the quoted button names are the existing
+/// `StageCopy` strings, word for word in every language (test-bound). It
+/// promises nothing. Whether and when it shows is the interface owner's.
+abstract final class StageIntroCopy {
+  static const UiCopy title = ('Home has changed', 'Ana ekran değişti');
+  static const UiCopy body = (
+    'Home now opens on the lesson you continue. Tap “Play” to start. Other practice is under “Another practice”, your progress under “My path”, and the metronome and loop under “Tools”.',
+    'Ana ekran artık devam ettiğin dersle açılır. Başlamak için “Çal”a dokun. Diğer çalışmalar “Başka çalış”ta, ilerlemen “Yolum”da, metronom ve döngü “Araçlar”da.',
+  );
+  static const UiCopy dismiss = ('Got it', 'Anladım');
+
+  static const List<UiCopy> all = <UiCopy>[title, body, dismiss];
 }
