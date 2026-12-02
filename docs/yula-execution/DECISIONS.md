@@ -32,10 +32,10 @@ Karar: `README.md` ("ilk motor: çello", "hazırlık aşaması") ve `docs/ostina
 
 ## ADR-004 — Sürüm kaynağı ve düzeltme akışı
 Tarih: 2026-11-08 · Durum: KABUL
-Karar: main `pubspec.yaml` sürümü `1.0.1+10`'dur. Mağaza sürümü `1.0.2+11` yalnız `release/1.0.2`'dedir (`4f399e7`). 1.0.2 düzeltmeleri önce main'e girer, sonra release'e cherry-pick edilir. Kaynak: Ostinato oturum devri 2026-11-05 madde ⑥ (vault `20 Şirketler/Motion/🔄 Oturum Devri 2026-11-05 — Ostinato.md`); uygulama pratiği, kurucu emri değil. Kural uygulanmış: release-only c184e24 ve 7847c54, main'deki 710e6bb ve ce6aabb ile aynı başlıklı cherry-pick'lerdir. Sürüm numarasını değiştirmek açık talimat ister (`AGENTS.md`).
+Karar: main `pubspec.yaml` sürümü `1.0.1+10`'dur. Mağaza sürümü `1.0.2+11` yalnız `release/1.0.2`'dedir (`4f399e7`). 1.0.2 düzeltmeleri önce main'e girer, sonra release'e cherry-pick edilir. Kaynak: Ostinato oturum devri 2026-11-05 madde ⑥ (vault `20 Şirketler/Motion/🔄 Oturum Devri 2026-11-05 — Ostinato.md`); uygulama pratiği, kurucu emri değil. Kural uygulanmış: release-only c184e24 ve 7847c54, main'deki 710e6bb ve ce6aabb ile aynı başlıklı cherry-pick'lerdir. Sürüm numarasını değiştirmek görev emri ister (`AGENTS.md`).
 1. Bilgi: AUDIT-01 U4 ve bazı notlar main için "1.0.0+8" der; bu yanlıştır, gerçek `1.0.1+10`. Düzeltme burada kaydedildi.
 2. Delil: `pubspec.yaml` `version: 1.0.1+10` (origin/main `dfd6114`); `git show origin/release/1.0.2:pubspec.yaml` `1.0.2+11`. main'de olup release'te olmayan 19, release'te olup main'de olmayan 4 commit.
-3. Güvenlik/maliyet: Yanlış build/sürüm numarasıyla gönderim riski azalır; mağaza işleri ayrı kurucu onayında kalır.
+3. Güvenlik/maliyet: Yanlış build/sürüm numarasıyla gönderim riski azalır; mağaza işleri ayrı görev emrinde kalır; 2.0'ın halka açılması kurucu sözü ister.
 4. Geri dönüş: Akış değişirse yeni ADR; release dalına bu PR ile dokunulmaz.
 5. Kullanıcı: Mağazadaki 1.0.2 kullanıcısı; düzeltmeler main'de kaybolmaz.
 

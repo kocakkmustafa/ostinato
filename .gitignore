@@ -52,3 +52,6 @@ android/key.properties
 # olağan `git worktree remove` reddedilir. Sondaki / yalnız GERÇEK dizinleri eşler
 # (yukarıdaki build notuna bak); desen paket altındaki coverage/ klasörlerini de kapsar.
 coverage/
+
+# IDE'nin kişisel oturum durumu (OST-005): izlemeden çıkarıldı, kaynak değil.
+.idea/workspace.xml

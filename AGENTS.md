@@ -20,9 +20,10 @@ Bu bölümler Codex ve diğer kod ajanları içindir; kısa tutulur. Çelişkide
 - Yerel kapılar: `bash tool/install_hooks.sh` commit kancasını kurar (`tools/run_gates.sh --set fast` = CI hızlı kümesi); atlanmaz, `--no-verify`, force push ve bypass yok. Kapı gevşetme (eşik düşürme, `continue-on-error`, `|| true`, `if: false`) yasak; `tools/check_gate_ci_coverage.py` bunu CI'da denetler.
 
 ## Dokunulmaz
-- Sır dosyaları (`.env*`, anahtarlar, `~/.secrets`), imzalama yapılandırması, fiyat/abonelik kimlikleri, Supabase göçleri ve şeması — yalnız açık talimatla.
-- Mağaza meta verisi ve sürüm numarası (`pubspec.yaml` `version`) — yalnız açık talimatla.
-- Motion Core pini (`pubspec.yaml` ve alt paketlerdeki git `ref`) — yalnız açık talimatla; pin güncellemesinde Core PR'ı normal merge commit ile alınır (squash yasak).
+- Sır dosyaları (`.env*`, anahtarlar, `~/.secrets`) açılmaz, yazılmaz; sır işi kurucudadır.
+- İmzalama yapılandırması, fiyat/abonelik kimlikleri, Supabase göçleri ve şeması — yalnız görev emriyle. Fiyat/abonelik değişikliği ve canlı veride geri alınamaz silme kurucu sözü ister.
+- Mağaza meta verisi ve sürüm numarası (`pubspec.yaml` `version`) — yalnız görev emriyle. Mağazaya yazma ve 2.0'ın halka açılması kurucu sözü ister.
+- Motion Core pini (`pubspec.yaml` ve alt paketlerdeki git `ref`) — yalnız görev emriyle; pin güncellemesinde Core PR'ı normal merge commit ile alınır (squash yasak).
 - Kamera ve sürüm bayrakları (`lib/app/ostinato_release_policy.dart`: `ostinatoCameraLessonsOpen`, `ostinatoCameraPracticeAvailable`, `ostinatoMotionPlusOffered`) açılmaz.
-- Kayıtlı ders içeriği ve ders sırası (`content/`) — yalnız açık talimatla.
+- Kayıtlı ders içeriği ve ders sırası (`content/`) — yalnız görev emriyle.
 - Burun Farkı ve Iron Bank projelerine dokunulmaz.
