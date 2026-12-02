@@ -14,6 +14,7 @@ import 'app/membership_resume.dart';
 import 'app/app_theme_preferences.dart';
 import 'app/onboarding_store.dart';
 import 'app/practice/display/practice_display_preferences.dart';
+import 'app/practice/own_recording/own_recording_launch_sweep.dart';
 import 'app/motion_account_bootstrap.dart';
 import 'app/ostinato_identity_gate.dart';
 import 'app/first_minutes/first_three_minutes_screen.dart';
@@ -28,6 +29,7 @@ import 'app/screens/onboarding_screen.dart';
 /// testte. Bir sayı buraya sızarsa test edilemez hâle gelir.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  sweepOwnRecordingOnLaunch();
   final theme = AppThemeController();
   final themeReady = theme.load();
   // FK4: left-handed strip + colour-blind palette, read once at start.

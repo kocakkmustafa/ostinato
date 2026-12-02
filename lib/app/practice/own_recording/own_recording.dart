@@ -11,21 +11,23 @@ typedef TemporaryRoot = Future<Directory> Function();
 
 /// FK2 — "listen to my own recording" (founder, 2026-11-01): off by default.
 /// When on, one practice run is kept in RAM and, once the run has a summary,
-/// written as a WAV into the app's temporary directory so the result screen
-/// can play it. The take is deleted when the next run starts, when the run
-/// fails or is abandoned, and when the lesson screen closes; leftovers from a
-/// crash are swept when a lesson opens. It is never uploaded and never handed
+/// written as a plain (unencrypted) WAV into the app's temporary directory so
+/// the result screen can play it. The take is deleted when the next run
+/// starts, when the run fails or is abandoned, when the lesson screen closes
+/// and when the app leaves the foreground (the background guard). A crash
+/// or force close skips all of these: leftovers are swept when the app starts
+/// and again when a lesson opens. It is never uploaded and never handed
 /// to analysis or training: this file imports no network API, and the judge
 /// reads [CaptureBuffer], not this recorder.
 final class OwnRecorder extends ChangeNotifier {
   OwnRecorder({
-    Future<Directory> Function()? temporaryRoot,
+    TemporaryRoot? temporaryRoot,
     this.maxSeconds = 180,
     @visibleForTesting Future<void> Function(File file)? deleteFile,
   }) : _root = temporaryRoot ?? getTemporaryDirectory,
        _deleteFile = deleteFile ?? _deleteQuietly;
 
-  final Future<Directory> Function() _root;
+  final TemporaryRoot _root;
   final Future<void> Function(File file) _deleteFile;
 
   /// RAM bound: a longer run keeps only its first [maxSeconds].
@@ -48,20 +50,21 @@ final class OwnRecorder extends ChangeNotifier {
   Future<Directory> _folder() async =>
       Directory('${(await _root()).path}/own_recording');
 
-  /// Deletes every take left on disk (a crash skips [discard]). Call before
-  /// the first run; a failure is retried at the next lesson.
-  Future<void> sweep() async {
+  /// Deletes every take left on disk (a crash skips [discard]). Called when a
+  /// lesson opens; a failure is retried at the next start or lesson.
+  Future<void> sweep() => sweepLeftovers(temporaryRoot: _root);
+
+  /// Deletes the own_recording folder under [temporaryRoot] without a recorder
+  /// (app start, before any lesson). Only that sub-folder; never throws.
+  static Future<void> sweepLeftovers({TemporaryRoot? temporaryRoot}) async {
     try {
-      final dir = await _folder();
+      final root = await (temporaryRoot ?? getTemporaryDirectory)();
+      final dir = Directory('${root.path}/own_recording');
       if (await dir.exists()) await dir.delete(recursive: true);
     } on Object {
       // No temporary directory (tests, OS refusal): nothing to sweep.
     }
   }
-
-  /// Deletes the own_recording folder under [temporaryRoot] without a recorder
-  /// (app start, before any lesson). Never throws.
-  static Future<void> sweepLeftovers({TemporaryRoot? temporaryRoot}) async {}
 
   /// A new run: drops the previous take and anything buffered.
   Future<void> reset() => discard();

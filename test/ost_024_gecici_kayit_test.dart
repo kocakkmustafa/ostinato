@@ -163,7 +163,7 @@ void main() {
         'before the first await', () {
       final src = _code('lib/main.dart');
       expect('sweepOwnRecordingOnLaunch('.allMatches(src), hasLength(1));
-      expect('own_recording'.allMatches(src), hasLength(1));
+      expect(RegExp(r"import '.*own_recording").allMatches(src), hasLength(1));
       expect(src.contains('await sweepOwnRecordingOnLaunch'), isFalse);
       final binding = src.indexOf('WidgetsFlutterBinding.ensureInitialized();');
       final call = src.indexOf('sweepOwnRecordingOnLaunch(');
@@ -293,13 +293,21 @@ void main() {
         tester,
         preference: true,
         body: (rec) async {
-          rec.add(_chunk(4800));
-          final sealing = tester.runAsync(rec.seal);
-          await lifecycle(tester, AppLifecycleState.paused);
-          final file = await sealing;
-          await tester.runAsync(() => rec.settled);
+          // The pause arrives while the take is still being written.
+          File? file;
+          await tester.runAsync(() async {
+            rec.add(_chunk(4800));
+            final sealing = rec.seal();
+            tester.binding.handleAppLifecycleStateChanged(
+              AppLifecycleState.paused,
+            );
+            file = await sealing;
+            await rec.settled;
+          });
+          await tester.pump();
           expect(rec.take, isNull);
-          if (file != null) expect(file.existsSync(), isFalse);
+          final sealed = file;
+          if (sealed != null) expect(sealed.existsSync(), isFalse);
           expect(
             takes.existsSync() ? takes.listSync() : const [],
             isEmpty,

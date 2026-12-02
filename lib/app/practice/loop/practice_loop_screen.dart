@@ -27,6 +27,7 @@ import '../../ui_copy.dart';
 import '../own_recording/own_recording.dart';
 import '../own_recording/own_recording_copy.dart';
 import '../own_recording/own_recording_preference.dart';
+import '../own_recording/recorder_background_guard.dart';
 import '../practice_audio_input.dart';
 import '../setup/setup_audio_controller.dart' show RoomNoise, roomNoiseFor;
 import '../setup/setup_profile_store.dart';
@@ -206,6 +207,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   late bool _ranOnce = widget.tuningCardSeen;
   AudioInputController? _ownedAudio;
   OwnRecorder? _ownedRecorder;
+  RecorderBackgroundGuard? _guard;
   late final PracticeSessionController _c = _createController();
   late final Ticker _ticker = createTicker((_) => _c.tick());
   // OST-UX-05h1: the stage's failure text sits at the top of the body; a new
@@ -324,6 +326,8 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _c.addListener(_changed);
+    final ownTake = _c.ownRecorder;
+    if (ownTake != null) _guard = RecorderBackgroundGuard(ownTake)..attach();
     widget.onController?.call(_c);
     unawaited(_loadProfile());
     unawaited(_prepareOwnRecording());
@@ -393,6 +397,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     _bodyScroll.dispose();
     _previewTimer?.cancel();
     _c.removeListener(_changed);
+    _guard?.detach();
     if (widget.listenController == null) _listen.dispose();
     _ticker.dispose();
     unawaited(_c.stop());
