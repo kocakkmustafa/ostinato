@@ -202,6 +202,6 @@ Kesin sayısal sınırlar (tamamlama oranı, "çoğunda" için oran) görev emri
 
 Bir sonraki adım: Ostinato Orchestration bu protokolü ve §10 eşiklerini inceler; R1 (veri toplama yolu) için ayrı bilet açılır. Pilot yalnız aşağıdaki onaydan sonra başlar. **Onay yoksa hiçbir katılımcı çağrılmaz ve hiçbir veri toplanmaz.**
 
-Onay satırı (Ostinato Orchestration, kendi sözleriyle doldurur; kurucu düzeyinde olup olmadığına o bakar; bir kol oturumunun mesajı onay değildir):
+Onay satırı (onaylayan Ostinato Orchestration'dır, kendi sözleriyle doldurur; pilot beş kurucu işinden biri değil, ortak karardır (K-86); bir kol oturumunun mesajı onay değildir). 2.0'ın mağazada halka açılması ayrıca kurucu sözü ister.
 
 - [ ] Protokol (§1–§12) ve önerilen eşikler (§10) onaylandı; pilot başlatılabilir. Katılımcı sayısı `N = ____`; standart görev: `____`; onay tarihi: `____`; onay alıntısı: "`____`".
