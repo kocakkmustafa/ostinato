@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 
+import 'slow_disk.dart';
+
 /// Waits on real asset IO without advancing the fake three-second asset
 /// timeout. Each runAsync callback yields one real event turn, then pump
 /// drains fake-zone continuations and paints the next frame. A one-millisecond
@@ -24,13 +26,19 @@ Future<void> waitForLocalizedFixture(
 
   for (var turn = 0; turn < 200; turn++) {
     await tester.pump();
-    if (ready()) return;
+    if (ready()) break;
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 1)),
     );
   }
-  expect(ready(), isTrue,
-      reason: '$reason: no prepared localized frame after 200 real IO turns');
+  expect(
+    ready(),
+    isTrue,
+    reason: '$reason: no prepared localized frame after 200 real IO turns',
+  );
+  // A stage is a skeleton until its stores have read their files (real IO):
+  // wait for that as a condition, not for a fixed number of rounds (OST-174).
+  await settleStageLoad(tester);
 }
 
 /// Loads every packaged catalog for the real root bundle once, with real IO,

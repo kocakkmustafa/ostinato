@@ -41,6 +41,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'support/fake_practice_audio_port.dart';
 import 'support/localized_widget_ready.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 const _tags = <String>[
@@ -67,19 +68,22 @@ final class _Seeded implements V1PracticeProgress {
   final List<String> ids;
 
   @override
-  Future<Map<String, V1PracticeRecord>> load() async => {
-    for (final id in ids)
-      id: V1PracticeRecord(
-        lessonId: id,
-        runs: 2,
-        bestHeard: .9,
-        bestAccuracy: .85,
-        bestBpm: 60,
-        lastRunAt: DateTime.utc(2026, 11, 1),
-        passedAt: DateTime.utc(2026, 11, 1),
-        passedBpm: 50,
-      ),
-  };
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
+    return {
+      for (final id in ids)
+        id: V1PracticeRecord(
+          lessonId: id,
+          runs: 2,
+          bestHeard: .9,
+          bestAccuracy: .85,
+          bestBpm: 60,
+          lastRunAt: DateTime.utc(2026, 11, 1),
+          passedAt: DateTime.utc(2026, 11, 1),
+          passedBpm: 50,
+        ),
+    };
+  }
 
   @override
   Future<V1PracticeRecord> recordRun(

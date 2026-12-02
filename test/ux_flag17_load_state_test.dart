@@ -20,6 +20,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 const _loadError = 'Çalışman yüklenemedi.';
@@ -40,7 +41,11 @@ final class _Failing implements V1PracticeProgress {
 
 final class _Empty implements V1PracticeProgress {
   @override
-  Future<Map<String, V1PracticeRecord>> load() async => {};
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
+    return {};
+  }
+
   @override
   Future<V1PracticeRecord> recordRun(
     String id,

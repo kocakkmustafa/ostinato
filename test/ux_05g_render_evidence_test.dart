@@ -21,6 +21,7 @@ import 'package:ostinato/app/stage/ghost_store.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 const String _outDir = 'docs/yula-execution/design/evidence/ux-05g';
@@ -141,6 +142,7 @@ void main() {
     for (var i = 0; i < 4; i++) {
       await t.pump();
     }
+    await settleStageLoad(t);
     await t.tap(find.byKey(const Key('stage-shelf-toggle')));
     await t.pump();
     await t.pump();

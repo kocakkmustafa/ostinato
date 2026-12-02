@@ -50,6 +50,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart';
 
 final class _Memory implements V1PracticeProgress {
   _Memory([Map<String, V1PracticeRecord>? seed]) : records = {...?seed};
@@ -61,6 +62,7 @@ final class _Memory implements V1PracticeProgress {
   final Set<int> failLoadCalls = {};
   @override
   Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
     loadCalls++;
     if (failLoadCalls.contains(loadCalls)) throw StateError('read failed');
     return Map.of(records);
@@ -82,7 +84,11 @@ final class _ChecksWith implements V1LessonChecks {
   _ChecksWith(this.checks);
   final Map<String, V1LessonCheck> checks;
   @override
-  Future<Map<String, V1LessonCheck>> load() async => checks;
+  Future<Map<String, V1LessonCheck>> load() async {
+    await slowDisk();
+    return checks;
+  }
+
   @override
   Future<V1LessonCheck> record(
     String lessonId,
@@ -93,7 +99,11 @@ final class _ChecksWith implements V1LessonChecks {
 
 final class _Checks implements V1LessonChecks {
   @override
-  Future<Map<String, V1LessonCheck>> load() async => {};
+  Future<Map<String, V1LessonCheck>> load() async {
+    await slowDisk();
+    return {};
+  }
+
   @override
   Future<V1LessonCheck> record(
     String lessonId,
@@ -2477,9 +2487,8 @@ void main() {
             wrap: (w) => withRepo(
               Builder(
                 builder: (c) => MediaQuery(
-                  data: MediaQuery.of(
-                    c,
-                  ).copyWith(textScaler: const TextScaler.linear(1.3)),
+                  data: MediaQuery.of(c)
+                      .copyWith(textScaler: const TextScaler.linear(1.3)),
                   child: w,
                 ),
               ),

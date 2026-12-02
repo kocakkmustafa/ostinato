@@ -33,13 +33,18 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 final class _Seeded implements V1PracticeProgress {
   _Seeded(this.records);
   final Map<String, V1PracticeRecord> records;
   @override
-  Future<Map<String, V1PracticeRecord>> load() async => Map.of(records);
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
+    return Map.of(records);
+  }
+
   @override
   Future<V1PracticeRecord> recordRun(
     String id,
@@ -246,7 +251,11 @@ void main() {
 
   test('the measure itself: a word wider than its box is reported', () {
     expect(splitWordsOf('Accuracy', 20, 3, 300), ['Accuracy']);
-    expect(splitWordsOf('Accuracy', 20, 3, 20), isEmpty, reason: 'no wider box');
+    expect(
+      splitWordsOf('Accuracy', 20, 3, 20),
+      isEmpty,
+      reason: 'no wider box',
+    );
     expect(splitWordsOf('ab', 200, 1, 300), isEmpty);
   });
 
@@ -295,7 +304,8 @@ void main() {
               expect(
                 _splitWords(p, avail),
                 isEmpty,
-                reason: '"${p.text.toPlainText()}" box ${p.size.width} '
+                reason:
+                    '"${p.text.toPlainText()}" box ${p.size.width} '
                     'of $avail',
               );
             }
@@ -343,7 +353,8 @@ void main() {
             expect(
               _splitWords(p, avail),
               isEmpty,
-              reason: '$phase "${p.text.toPlainText()}" box ${p.size.width} '
+              reason:
+                  '$phase "${p.text.toPlainText()}" box ${p.size.width} '
                   'of $avail',
             );
             for (final m in ['correct', 'differentNote', 'couldNotHear']) {
@@ -423,24 +434,35 @@ void main() {
         findsOneWidget,
       );
       expect(
-        t.getSize(
-          find.ancestor(
-            of: find.byKey(Key('stage-history-heard-$a'), skipOffstage: false),
-            matching: find.byType(SizedBox),
-          ).first,
-        ).width,
+        t
+            .getSize(
+              find
+                  .ancestor(
+                    of: find.byKey(
+                      Key('stage-history-heard-$a'),
+                      skipOffstage: false,
+                    ),
+                    matching: find.byType(SizedBox),
+                  )
+                  .first,
+            )
+            .width,
         76,
       );
       expect(
-        t.getSize(
-          find.ancestor(
-            of: find.byKey(
-              Key('stage-history-accuracy-$a'),
-              skipOffstage: false,
-            ),
-            matching: find.byType(SizedBox),
-          ).first,
-        ).width,
+        t
+            .getSize(
+              find
+                  .ancestor(
+                    of: find.byKey(
+                      Key('stage-history-accuracy-$a'),
+                      skipOffstage: false,
+                    ),
+                    matching: find.byType(SizedBox),
+                  )
+                  .first,
+            )
+            .width,
         84,
       );
       expect(t.takeException(), isNull);

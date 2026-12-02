@@ -32,6 +32,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/slow_disk.dart';
 
 const String _outDir = 'docs/yula-execution/design/evidence/ux-05c';
 final bool _write = Platform.environment['UX_RENDER'] == '1';
@@ -64,7 +65,11 @@ final class _Memory implements V1PracticeProgress {
   _Memory([Map<String, V1PracticeRecord>? seed]) : records = {...?seed};
   final Map<String, V1PracticeRecord> records;
   @override
-  Future<Map<String, V1PracticeRecord>> load() async => Map.of(records);
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
+    return Map.of(records);
+  }
+
   @override
   Future<V1PracticeRecord> recordRun(
     String id,
@@ -76,7 +81,11 @@ final class _Memory implements V1PracticeProgress {
 
 final class _Checks implements V1LessonChecks {
   @override
-  Future<Map<String, V1LessonCheck>> load() async => {};
+  Future<Map<String, V1LessonCheck>> load() async {
+    await slowDisk();
+    return {};
+  }
+
   @override
   Future<V1LessonCheck> record(
     String lessonId,
@@ -205,9 +214,10 @@ void main() {
               catalog: Future<V1CourseCatalog>.value(
                 V1CourseCatalog([
                   for (final f
-                      in Directory(
-                          'content/v1/ear',
-                        ).listSync().whereType<File>().toList()
+                      in Directory('content/v1/ear')
+                          .listSync()
+                          .whereType<File>()
+                          .toList()
                         ..sort((a, b) => a.path.compareTo(b.path)))
                     if (f.path.endsWith('.json'))
                       V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),

@@ -21,10 +21,15 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'practice_host.dart';
+import 'slow_disk.dart';
 
 final class Mem05f implements V1PracticeProgress {
   @override
-  Future<Map<String, V1PracticeRecord>> load() async => {};
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
+    return {};
+  }
+
   @override
   Future<V1PracticeRecord> recordRun(
     String id,
@@ -36,7 +41,11 @@ final class Mem05f implements V1PracticeProgress {
 
 final class Checks05f implements V1LessonChecks {
   @override
-  Future<Map<String, V1LessonCheck>> load() async => {};
+  Future<Map<String, V1LessonCheck>> load() async {
+    await slowDisk();
+    return {};
+  }
+
   @override
   Future<V1LessonCheck> record(
     String lessonId,
@@ -169,6 +178,9 @@ Future<void> boot05f(
   for (var i = 0; i < 4; i++) {
     await t.pump();
   }
+  // The stage is a skeleton until its stores have read their files: wait for
+  // that (a condition, bounded), not for a fixed number of rounds (OST-174).
+  await settleStageLoad(t);
 }
 
 Future<void> play05f(WidgetTester t) async {

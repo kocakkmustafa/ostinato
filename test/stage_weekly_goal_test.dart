@@ -25,6 +25,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 final _score = PracticeScore.parse('E2 F2 G2 F2 | E2 F2 G2 F2');
@@ -78,15 +79,18 @@ final class _Seeded implements V1PracticeProgress {
       V1PracticeRecord(lessonId: id).withRun(s, DateTime.utc(2026, 11, 1));
 
   @override
-  Future<Map<String, V1PracticeRecord>> load() async => {
-    lessonId: V1PracticeRecord(
-      lessonId: lessonId,
-      runs: 1,
-      bestHeard: .9,
-      bestAccuracy: .9,
-      lastRunAt: DateTime.utc(2026, 11, 1),
-    ),
-  };
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
+    return {
+      lessonId: V1PracticeRecord(
+        lessonId: lessonId,
+        runs: 1,
+        bestHeard: .9,
+        bestAccuracy: .9,
+        lastRunAt: DateTime.utc(2026, 11, 1),
+      ),
+    };
+  }
 }
 
 /// Stands in for `WeeklyGoalStore`: keeps what it was handed and can fail.

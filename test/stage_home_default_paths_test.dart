@@ -27,11 +27,16 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 final class _Memory implements V1PracticeProgress {
   @override
-  Future<Map<String, V1PracticeRecord>> load() async => {};
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
+    return {};
+  }
+
   @override
   Future<V1PracticeRecord> recordRun(
     String id,
@@ -42,7 +47,11 @@ final class _Memory implements V1PracticeProgress {
 
 final class _Checks implements V1LessonChecks {
   @override
-  Future<Map<String, V1LessonCheck>> load() async => {};
+  Future<Map<String, V1LessonCheck>> load() async {
+    await slowDisk();
+    return {};
+  }
+
   @override
   Future<V1LessonCheck> record(
     String lessonId,
