@@ -3,7 +3,8 @@
 // open" (the library "Coming soon" line, `ComingSoonInstrumentScreen`, the
 // stage "other practice" layer) stays in `lib/` for 2.x and must stay TESTED
 // (coverage). This helper builds a TEST-ONLY repository: the real
-// `library.json` plus two minimal, course-less `voice` and `piano` entries.
+// `library.json` plus two minimal `voice` and `piano` entries (a one- or
+// two-lesson "Foundations" course each; no measurement or reference data).
 //
 // How: `ContentRepository.load()` reads `rootBundle`; for the duration of that
 // one call the `flutter/assets` channel answers `library.json` with the

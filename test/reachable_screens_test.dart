@@ -1007,7 +1007,7 @@ void main() {
     // 9 → 23 (OST-139, 2026-12-02): aday kümesi 11 → 27'ye yeniden üretildi;
     // 14 yeni ekrana dokunarak gidildi (taban yükselir, düşmez). Toplam
     // taban ve ENJEKSİYONSUZ taban AYRI iddialardır: toplam 23, açılıştan
-    // hiçbir bayrak/sahte bağımlılık OLMADAN varılan 17.
+    // hiçbir bayrak/sahte bağımlılık OLMADAN varılan 16 (OST-016: 17 → 16).
     expect(reached.length, greaterThanOrEqualTo(floorAll),
         reason: 'dokunarak gidilebilen ekran sayısı $floorAll tabanının '
             'altına düştü — ya navigasyon kabuğu kırıldı ya bir ekran ürüne '

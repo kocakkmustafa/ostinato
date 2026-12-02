@@ -68,7 +68,7 @@ void main() {
         reason: '$label taştı (RenderFlex overflow) — gerçek metinle ölçüldü');
   }
 
-  testWidgets('Library — gerçek 3 çalgı kartı taşmadan render olur',
+  testWidgets('Library — gönderilen çalgı kartları taşmadan render olur',
       (WidgetTester t) async {
     await pumpNoOverflow(
         t, LibraryScreen(repo: repo, cueText: cueText), 'Library');

@@ -45,7 +45,7 @@ void main() {
     /// OST-016: voice and piano are not in the shipped `library.json`. The
     /// "instrument whose course is not open" code path stays in `lib/` for 2.x
     /// and is exercised with a TEST-ONLY repository that adds them back as
-    /// course-less entries (see `support/closed_instruments_fixture.dart`).
+    /// minimal entries (see `support/closed_instruments_fixture.dart`).
     Future<void> loadClosed(WidgetTester tester) async {
       repo = (await tester.runAsync(loadRepoWithClosedInstruments))!;
       cue = (await tester.runAsync(CueTextResolver.load))!;

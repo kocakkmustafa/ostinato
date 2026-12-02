@@ -1591,7 +1591,7 @@ void main() {
 
     // The "other instrument → coming soon" branch stays in `lib/` (2.x) and
     // stays tested: a test-only repository adds voice and piano back as
-    // course-less entries (see `support/closed_instruments_fixture.dart`).
+    // minimal entries (see `support/closed_instruments_fixture.dart`).
     testWidgets('criterion 5b: an instrument outside the open list follows '
         'the existing "coming soon" rule (test-only repository)', (t) async {
       final closed = (await t.runAsync(loadRepoWithClosedInstruments))!;
