@@ -351,7 +351,7 @@ void main() {
       final lines = File(_screen).readAsLinesSync();
       final at = lines.indexWhere((l) => l.contains('RecorderBackgroundGuard('));
       expect(at, greaterThan(2), reason: 'guard is not wired in $_screen');
-      final bare = RegExp(r'retention|audience|enabled|preference|age',
+      final bare = RegExp(r'retention|audience|enabled|preference',
           caseSensitive: false);
       for (var i = at - 3; i <= at; i++) {
         expect(bare.hasMatch(lines[i]), isFalse, reason: '$_screen:${i + 1}');

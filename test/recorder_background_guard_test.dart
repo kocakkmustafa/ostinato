@@ -1,5 +1,5 @@
-// RecorderBackgroundGuard in isolation (B7: kept, wired to no screen). The
-// cases moved here unchanged from test/ost_ayar_own_recording_audience_test.dart
+// RecorderBackgroundGuard in isolation (B7: own file; OST-024 wires it to the
+// practice screen, see ost_024_gecici_kayit_test). The cases moved here unchanged from test/ost_ayar_own_recording_audience_test.dart
 // (detach) and test/ost_p0_08_recording_retention_test.dart (background,
 // resumed, lifecycle states).
 import 'dart:io';

@@ -27,7 +27,10 @@ final _retentionAbsence = RegExp(
   caseSensitive: false,
 );
 
-final _numeric = RegExp(r'\d|%|percent|yüzde', caseSensitive: false);
+final _numeric = RegExp(
+  r'\d|[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F]|%|percent|yüzde',
+  caseSensitive: false,
+);
 
 /// A stem of "unexpected (close)" per locale; the translation must carry it.
 const _unexpected = <String, String>{
@@ -147,7 +150,7 @@ void main() {
           if (tag != 'en' && tag != 'tr') {
             expect(text, isNot(e.value.$1), reason: '$tag ${e.key}: English');
           }
-          if (e.key == 'settingBody' || e.key == 'practiceFooterOn') {
+          if (e.key != 'takeNote') {
             expect(text, contains(_unexpected[tag]!), reason: '$tag ${e.key}');
           }
           expect(_numeric.hasMatch(text!), isFalse, reason: '$tag ${e.key}');
