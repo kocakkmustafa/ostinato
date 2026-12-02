@@ -481,6 +481,41 @@ void main() {
       },
     );
 
+    test(
+      'notes waiting behind a stuck analysis come back with their bar',
+      () async {
+        final gate = Completer<NoteJudgement>();
+        var calls = 0;
+        final run = _Run(
+          analyzer: (r) {
+            calls++;
+            return calls == 3
+                ? gate.future
+                : Future.value(const NoteJudgement(PracticeMark.correct));
+          },
+        );
+        final c = run.c;
+        await c.start();
+        // The third note is stuck in analysis; the fourth waits behind it and the
+        // line is already in bar 1 when the app leaves.
+        await run.until(() => c.displayBeat >= 4.5);
+        expect(c.outcomes.map((o) => o.eventIndex), [0, 1]);
+
+        await c.pauseForBackground();
+        gate.complete(const NoteJudgement(PracticeMark.correct));
+        await pumpEventQueue();
+        expect(c.outcomes, hasLength(2), reason: 'late result is not recorded');
+
+        run.away(const Duration(minutes: 1));
+        await c.resumeAfterBackground();
+        expect(c.outcomes, isEmpty, reason: 'bar 0 comes back in full');
+        await run.until(() => c.phase == PracticePhase.finished);
+        expectEachNoteOnce(c);
+        expect(c.outcomes, hasLength(8));
+        await run.close();
+      },
+    );
+
     test('leaving the screen while paused releases everything', () async {
       final run = _Run();
       final c = run.c;
