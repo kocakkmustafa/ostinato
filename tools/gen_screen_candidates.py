@@ -57,7 +57,23 @@ ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "lib"
 OUT = ROOT / "test" / "generated" / "screen_candidates.json"
 
-NAME_RE = re.compile(r"^class ([A-Za-z0-9_]*Screen(?:Route)?)\b", re.M)
+#: Ad deseni: `*Screen`, `*ScreenRoute`, `*Page` (üyelik · onay · tekrar sayfaları)
+#: ve `*Part` (test akışının özel `_SelfCheckPart`ı). OST-117 (2026-12-02): desen
+#: yalnız GENİŞLER — eski küme (`*Screen[Route]`) bunun alt kümesidir. Önde `_`
+#: ve sonda `State` kimlikten atılır (`base_name`), böylece
+#: widget ile onu kuran State AYNI adayı verir.
+NAME_RE = re.compile(
+    r"^class _?([A-Za-z0-9_]*(?:Screen(?:Route)?|Page|Part))\b", re.M)
+
+
+def base_name(name):
+    """`_FooState` → `Foo`, `FooState` → `Foo`, `_Foo` → `Foo`.
+
+    Scaffold'u StatefulWidget'te State kurar; State public de olabilir
+    (`DrillScreenState`), özel de (`_SelfCheckPartState`)."""
+    n = name.lstrip("_")
+    return n[:-5] if n.endswith("State") and len(n) > 5 else n
+
 
 #: Ekran DEĞİL, adıyla dışlanan. Her biri GEREKÇELİ — muafiyet listesi değil,
 #: KARAR listesi. Boş gerekçe kapıyı kırar.
@@ -66,6 +82,19 @@ NOT_A_DESTINATION = {
                    "uygulama burada BAŞLAR",
     "OstinatoHome": "karşılama↔kütüphane ANAHTARI (`home:` içinde durum "
                     "değiştirir, rota DEĞİL) — kullanıcı ona 'gidemez'",
+    # OST-117 (2026-12-02): aşağıdaki beşi Arayüz kolu kod okumasıyla karara
+    # bağladı (koşulmadı); gerekçe satırları onun sözüdür, dosya:satır
+    # kaynaklarıyla. Bayrak değişirse o gün kapı yeniden karar ister.
+    "AccountStartupFailure": "yalnız `main.dart:73` hata dalında doğar; ayrı "
+                             "widget testi var — dokunarak GİDİLEN bir hedef değil",
+    "OstinatoAudioRoot": "kök sarmalayıcı (`main.dart:49`) — kullanıcı ona "
+                         "gitmez, uygulama onunla başlar",
+    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:127`) "
+                           "— bugünkü ürün yüzeyinde yok",
+    "StudyReviewPage": "`ostinatoLegacyWrittenCoursesVisible=false` "
+                       "(`ostinato_release_policy.dart:14`); OST-070 PR 2 ile kalkacak",
+    "RecallLessonPage": "`ostinatoLegacyWrittenCoursesVisible=false` "
+                        "(`ostinato_release_policy.dart:14`); OST-070 PR 2 ile kalkacak",
 }
 
 
@@ -142,7 +171,7 @@ def _pushers(name, src_by_file):
     """Bu ekranı push eden dosyalar → {dosya: ZORUNLU kare tüketiyor mu}."""
     out = {}
     for f, t in src_by_file.items():
-        if re.search(rf"=>\s*{name}\(", strip_dart_comments(t)):
+        if re.search(rf"=>\s*_?{name}\(", strip_dart_comments(t)):
             out[Path(f).name] = mandatory_frame_consumer(t)
     return out
 
@@ -192,7 +221,7 @@ def gate_reasons(candidates, src_by_file):
     defined_in = {}
     for f, t in src_by_file.items():
         for n in NAME_RE.findall(t):
-            defined_in[n] = Path(f).name
+            defined_in[base_name(n)] = Path(f).name
     reasons, gated_files = {}, set()
     for _ in range(len(candidates) + 1):
         grew = False
@@ -289,9 +318,11 @@ def derive():
         by_name |= set(NAME_RE.findall(t))
         for name, body in _class_bodies(t):
             if "Scaffold(" in body:
-                # `_XState` → `X` (StatefulWidget'te Scaffold'u State kurar)
-                base = re.sub(r"^_(.*)State$", r"\1", name)
-                by_structure.add(base)
+                # `_XState` / `XState` → `X` (StatefulWidget'te Scaffold'u
+                # State kurar; State public ya da özel olabilir)
+                by_structure.add(base_name(name))
+    by_name = {base_name(n) for n in by_name}
+    by_name -= set(NOT_A_DESTINATION)
     by_structure -= set(NOT_A_DESTINATION)
     return by_name, by_structure
 
@@ -307,6 +338,25 @@ def selftest() -> int:
                         f"(ölçülmüş vaka: `const`)")
     if _RETURNS.findall("return widget.child;"):
         dead.append("KÖK DESENİ yapıcı-olmayan dönüşü sayıyor (yanlış-pozitif)")
+    # OST-117: ad deseni GENİŞLEDİ (Page/Part) ve State kimlikten atılıyor —
+    # her biri için sentetik ikiz; eski `*Screen[Route]` kümesi bozulmamalı.
+    for src, want in [
+        ("class FooScreen extends X {}", ["FooScreen"]),
+        ("class FooScreenRoute extends X {}", ["FooScreenRoute"]),
+        ("class OstinatoMembershipPage extends X {}", ["OstinatoMembershipPage"]),
+        ("class _SelfCheckPart extends X {}", ["SelfCheckPart"]),
+        ("class FooScreenState extends State<FooScreen> {}", []),
+        ("class Foo extends X {}", []),
+    ]:
+        got = NAME_RE.findall(src)
+        if got != want:
+            dead.append(f"AD DESENİ `{src}` için {got} buldu, {want} "
+                        f"bekleniyordu")
+    for name, want in [("_FooState", "Foo"), ("DrillScreenState", "DrillScreen"),
+                       ("_SelfCheckPart", "SelfCheckPart"), ("State", "State")]:
+        if base_name(name) != want:
+            dead.append(f"base_name({name!r}) = {base_name(name)!r}, "
+                        f"{want!r} bekleniyordu")
     for i, (src, gated, want) in enumerate(_GATE_SAMPLES, 1):
         got = bool(behind_camera_gate("T", src, gated))
         if got != want:
