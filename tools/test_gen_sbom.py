@@ -231,6 +231,16 @@ class SpdxChoiceTest(unittest.TestCase):
             g.deny_toml_allow("[advisories]\nyanked = 'deny'\n")
 
 
+class RealTreeCargoTest(unittest.TestCase):
+    def test_every_path_crate_of_the_real_lock_is_first_party_in_the_policy(self):
+        import json
+        lock = (g.ROOT / "rust" / "Cargo.lock").read_text(encoding="utf-8")
+        policy = json.loads((g.ROOT / "tools" / "license_policy.v1.json").read_text(encoding="utf-8"))
+        own = {p["name"] for p in g.cargo_lock_packages(lock) if p["source"] is None}
+        self.assertTrue(own)
+        self.assertEqual(sorted(own - set(policy["first_party"]["packages"])), [])
+
+
 class CargoComponentsTest(unittest.TestCase):
     def registry(self, files):
         tmp = tempfile.TemporaryDirectory()
