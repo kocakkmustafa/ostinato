@@ -74,7 +74,10 @@ void main() {
         t, LibraryScreen(repo: repo, cueText: cueText), 'Library');
   });
 
-  for (final String id in <String>['guitar', 'voice', 'piano']) {
+  // OST-016 (2.0): library.json carries guitar only (voice and piano left the
+  // shipped data), so the overflow sweep over real content is ['guitar'] —
+  // it was three (4 cases fewer across this and review_gap_section_test).
+  for (final String id in <String>['guitar']) {
     testWidgets(
         '$id — Instrument/Course/her-ders-sınıfı/Live-başlığı GERÇEK metinle taşmadan render olur',
         (WidgetTester t) async {

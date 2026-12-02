@@ -16,6 +16,8 @@ import 'package:ostinato/app/screens/coming_soon_instrument_screen.dart';
 import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 
+import 'support/closed_instruments_fixture.dart';
+
 void main() {
   test('ear training ships: bundled, opened by the release flag', () {
     // Founder 2026-11-03: "first microphone measurement, then open". The
@@ -37,6 +39,15 @@ void main() {
 
     Future<void> load(WidgetTester tester) async {
       repo = (await tester.runAsync(ContentRepository.load))!;
+      cue = (await tester.runAsync(CueTextResolver.load))!;
+    }
+
+    /// OST-016: voice and piano are not in the shipped `library.json`. The
+    /// "instrument whose course is not open" code path stays in `lib/` for 2.x
+    /// and is exercised with a TEST-ONLY repository that adds them back as
+    /// course-less entries (see `support/closed_instruments_fixture.dart`).
+    Future<void> loadClosed(WidgetTester tester) async {
+      repo = (await tester.runAsync(loadRepoWithClosedInstruments))!;
       cue = (await tester.runAsync(CueTextResolver.load))!;
     }
 
@@ -65,13 +76,35 @@ void main() {
       }
       expect(find.textContaining('Ukulele'), findsNothing);
       expect(find.textContaining('Bass'), findsNothing);
-      // Voice and piano keep the v1 "Coming soon" line.
-      expect(find.byKey(const Key('coming-soon-voice')), findsOneWidget);
-      expect(find.byKey(const Key('coming-soon-piano')), findsOneWidget);
+      // OST-016 (2.0): voice and piano are out of the product — no card and
+      // no "Coming soon" line for them. Positive twin: guitar and ear remain.
+      expect(find.byKey(const Key('coming-soon-voice')), findsNothing);
+      expect(find.byKey(const Key('coming-soon-piano')), findsNothing);
       expect(find.byKey(const Key('guitar-card-measured')), findsOneWidget);
       // Ear training has its own card (a course, not an instrument).
       expect(find.byKey(const Key('ear-training-entry')), findsOneWidget);
       expect(find.byKey(const Key('ear-card-next')), findsOneWidget);
+    });
+
+    // The library's "Coming soon" branch stays in `lib/` (2.x) and stays
+    // tested: with a test-only repository that carries closed instruments the
+    // v1 "Coming soon" line shows for them and guitar/ear are unchanged.
+    testWidgets('library: closed instruments keep the Coming soon line '
+        '(test-only repository)', (tester) async {
+      tester.view.physicalSize = const Size(390, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await loadClosed(tester);
+      expect(
+        repo.disciplines.map((d) => d.id),
+        containsAll(<String>['guitar', ...closedInstrumentFixtureIds]),
+      );
+      await tester.pumpWidget(host(LibraryScreen(repo: repo, cueText: cue)));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('coming-soon-voice')), findsOneWidget);
+      expect(find.byKey(const Key('coming-soon-piano')), findsOneWidget);
+      expect(find.byKey(const Key('guitar-card-measured')), findsOneWidget);
+      expect(find.byKey(const Key('ear-training-entry')), findsOneWidget);
     });
 
     testWidgets('guitar page opens the v1 course, not the 60-lesson journey', (
@@ -149,14 +182,13 @@ void main() {
 
     // Store review 2026-11-02 (screens 38–42): voice and piano opened a
     // "Foundations" course of nine posture-reference lessons.
-    for (final id in ['voice', 'piano']) {
-      testWidgets('$id page is a Coming soon page with no lessons', (
-        tester,
-      ) async {
+    for (final id in closedInstrumentFixtureIds) {
+      testWidgets('$id page is a Coming soon page with no lessons '
+          '(test-only repository)', (tester) async {
         tester.view.physicalSize = const Size(390, 3000);
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
-        await load(tester);
+        await loadClosed(tester);
         expect(ostinatoOpenInstruments.contains(id), isFalse);
         await tester.pumpWidget(
           host(
@@ -179,11 +211,12 @@ void main() {
       });
     }
 
-    testWidgets('piano page has no written-course link', (tester) async {
+    testWidgets('piano page has no written-course link '
+        '(test-only repository)', (tester) async {
       tester.view.physicalSize = const Size(390, 3000);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      await load(tester);
+      await loadClosed(tester);
       await tester.pumpWidget(
         host(
           InstrumentScreenRoute(

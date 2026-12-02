@@ -6,6 +6,8 @@ import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 
+import 'support/closed_instruments_fixture.dart';
+
 /// Review'ın "neyi ölçemedik" bölümü — O-044.
 ///
 /// İki iddiayı kilitler:
@@ -34,11 +36,13 @@ void main() {
     addTearDown(b.platformDispatcher.views.first.resetDevicePixelRatio);
   });
 
-  Future<List<String>> pumpReview(WidgetTester t, String id) async {
+  Future<List<String>> pumpReview(WidgetTester t, String id,
+      {ContentRepository? from}) async {
+    final ContentRepository source = from ?? repo;
     final Discipline d =
-        repo.disciplines.firstWhere((Discipline x) => x.id == id);
+        source.disciplines.firstWhere((Discipline x) => x.id == id);
     await t.pumpWidget(ContentRepositoryScope(
-      repo: repo,
+      repo: source,
       cueText: cueText,
       child: MaterialApp(
         home: ReviewScreenRoute(
@@ -74,7 +78,11 @@ void main() {
   // FARKLI" testi TEST GÖVDESİNDE (repo hazırken) canlı listeyi kendi
   // türetiyor: kapsamın tamamını o kolluyor, bu döngü yalnız başlık-sayı
   // iddiasını üç bilinen çalgıda derinlemesine sınıyor.
-  for (final String id in const <String>['guitar', 'voice', 'piano']) {
+  // OST-016 (2.0): library.json carries guitar only (voice and piano left),
+  // so this loop is ['guitar'] (it was three; 2 cases fewer). The "every live
+  // instrument differs" rule below keeps being exercised with >= 2
+  // instruments through a test-only repository.
+  for (final String id in const <String>['guitar']) {
     testWidgets('$id — başlıktaki sayı GERÇEK kalem sayısıyla aynı',
         (WidgetTester t) async {
       final List<String> texts = await pumpReview(t, id);
@@ -102,11 +110,16 @@ void main() {
     // yazılıydı — DÖRDÜNCÜ çalgı eklendiği gün bu test, ürün DOĞRU
     // genişlerken kırmızıya dönecekti. Kural şu: kaç canlı çalgı varsa o
     // kadar FARKLI cümle olmalı; sayı listeden türer.
+    // OST-016: the shipped library has ONE live instrument, so the rule is
+    // exercised on a test-only repository with three (guitar + two closed
+    // ones); the shipped set itself is pinned by the next test.
+    final ContentRepository many =
+        (await t.runAsync(loadRepoWithClosedInstruments))!;
     final List<Discipline> live =
-        repo.disciplines.where((Discipline d) => d.status == 'live').toList();
+        many.disciplines.where((Discipline d) => d.status == 'live').toList();
     final Set<String> seen = <String>{};
     for (final Discipline d in live) {
-      await pumpReview(t, d.id);
+      await pumpReview(t, d.id, from: many);
       seen.add(d.instrumentSpecificGap);
     }
     expect(seen.length, live.length,
@@ -115,6 +128,18 @@ void main() {
     expect(seen.any((String s) => s.isEmpty), isFalse);
     expect(live.length, greaterThan(1),
         reason: 'tek çalgıyla "her çalgıda farklı" iddiası vakum-doğru olur');
+  });
+
+  test('gönderilen kütüphanede canlı çalgılar tam olarak {guitar}', () {
+    // OST-016: açık eşitlik. Bir çalgı eklenirse/çıkarsa bu test KIRMIZI döner
+    // ve yukarıdaki döngü (['guitar']) ile birlikte güncellenmek zorunda.
+    expect(
+      repo.disciplines
+          .where((Discipline d) => d.status == 'live')
+          .map((Discipline d) => d.id)
+          .toSet(),
+      <String>{'guitar'},
+    );
   });
 
   test('her canlı disiplin çalgıya-özel boşluğunu ve KAYNAĞINI taşır', () {

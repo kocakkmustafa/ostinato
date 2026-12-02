@@ -15,6 +15,7 @@ import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/lesson_demo_screen.dart';
 import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
+import 'support/closed_instruments_fixture.dart';
 import 'support/localized_widget_ready.dart';
 
 void main() {
@@ -50,9 +51,32 @@ void main() {
     // v1 (2026-11-01): kartlar ölçülü pratiği ve kapalı kursu Türkçe söyler.
     expect(find.text('Ölçülü pratik. Akort. Haftalık hedef.'), findsOneWidget);
     expect(find.textContaining('Ölçülü pratik açık'), findsOneWidget);
-    expect(find.textContaining('Kapalı · Bu kurs'), findsNWidgets(2));
+    // OST-016 (2.0): voice and piano left the library, so no closed-course
+    // line is shown (it was 2 before). Positive twin: the guitar lines above.
+    expect(find.textContaining('Kapalı · Bu kurs'), findsNothing);
     expect(find.text('ÖLÇÜM'), findsNothing);
     expect(find.text('SCORED'), findsNothing);
+    expect(find.textContaining('GİTAR · REHBER'), findsOneWidget);
+  });
+
+  // The closed-course line stays in `lib/` for 2.x: still checked in Turkish
+  // with a test-only repository that carries two closed instruments.
+  testWidgets('Turkish library shows the closed-course line for closed '
+      'instruments (test-only repository)', (tester) async {
+    final closed = (await tester.runAsync(loadRepoWithClosedInstruments))!;
+    await tester.pumpWidget(
+      ContentRepositoryScope(
+        repo: closed,
+        cueText: cueText,
+        child: MaterialApp(
+          locale: const Locale('tr'),
+          supportedLocales: appSupportedLocales,
+          localizationsDelegates: appLocalizationsDelegates,
+          home: LibraryScreen(repo: closed, cueText: cueText),
+        ),
+      ),
+    );
+    expect(find.textContaining('Kapalı · Bu kurs'), findsNWidgets(2));
     expect(find.textContaining('GİTAR · REHBER'), findsOneWidget);
   });
 
@@ -266,7 +290,18 @@ void main() {
           }
         }
       }
-      expect(entries.length, 67);
+      // OST-016 (2.0): library.json carries guitar only; this was 67 with
+      // voice and piano (44 entries fewer). The Turkish copy for the removed instruments
+      // stays in the catalog for 2.x; the piano hand-limits copy is still
+      // checked below against test-only sources.
+      expect(entries.length, 23);
+      expect(
+        repo.disciplines
+            .where((d) => d.status == 'live')
+            .map((d) => d.id)
+            .toList(),
+        <String>['guitar'],
+      );
       expect(
         entries
             .where(
@@ -316,7 +351,11 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      final discipline = repo.disciplines.firstWhere((d) => d.id == 'piano');
+      // OST-016: piano is not in the shipped library.json any more; its
+      // hand-limits Turkish copy stays in `lib/` for 2.x and stays checked,
+      // bound to the exact English sources in the test-only repository.
+      final closed = (await tester.runAsync(loadRepoWithClosedInstruments))!;
+      final discipline = closed.disciplines.firstWhere((d) => d.id == 'piano');
       final lesson = discipline.lessons.firstWhere(
         (l) => l.id == 'piano.foundations.hands_and_wrists',
       );
