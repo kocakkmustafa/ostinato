@@ -41,7 +41,7 @@
     "OstinatoHome": "karşılama↔kütüphane ANAHTARI (`home:` içinde durum değiştirir, rota DEĞİL) — kullanıcı ona 'gidemez'",
     "AccountStartupFailure": "yalnız `main.dart:73` hata dalında doğar; ayrı widget testi var — dokunarak GİDİLEN bir hedef değil",
     "OstinatoAudioRoot": "kök sarmalayıcı (`main.dart:49`) — kullanıcı ona gitmez, uygulama onunla başlar",
-    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:109`) — bugünkü ürün yüzeyinde yok"
+    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:103`) — bugünkü ürün yüzeyinde yok"
   },
   "behindCameraGate": {
     "LiveScreenRoute": "kamera KAPISININ ARKASINDA (DOĞRUDAN) — onu push eden her yer (setup_check_screen.dart) kamera karesini ZORUNLU tüketir; widget testinde o kapı geçilemez (kare gelmeden sonraki düğme doğmaz)",

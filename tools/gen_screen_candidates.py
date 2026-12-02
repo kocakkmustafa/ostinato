@@ -89,7 +89,7 @@ NOT_A_DESTINATION = {
                              "widget testi var — dokunarak GİDİLEN bir hedef değil",
     "OstinatoAudioRoot": "kök sarmalayıcı (`main.dart:49`) — kullanıcı ona "
                          "gitmez, uygulama onunla başlar",
-    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:109`) "
+    "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:103`) "
                            "— bugünkü ürün yüzeyinde yok",
     # StudyReviewPage ve RecallLessonPage OST-070 PR 2 (#134) ile SİLİNDİ (2026-12-02):
     # artık ekran da değil, kayıt da yok.

@@ -49,11 +49,31 @@ class ReferenceScopeTests(unittest.TestCase):
             "setup['roomFloorDb'] = measured;",
             "final m = {'setup.roomFloorDb': measured};",
             "final s = SetupMeasurements(roomFloorDb: measured);",
+            # Gözden geçiren (2026-12-02) yanlış-negatif örnekleri:
+            "_setup.roomFloorDb = x;",
+            "setup?.roomFloorDb = x;",
+            "setup!.roomFloorDb = x;",
+            "setup.roomFloorDb ??= x;",
+            "setup..roomFloorDb = x;",
+            "setup = setup.copyWith(roomFloorDb: x);",
+            "final s = PostureSetup(roomFloorDb: x);",
+            "SetupMeasurements(a: f(), roomFloorDb: x);",
+            "lastSetup.roomFloorDb = x;",
+            "setup?['roomFloorDb'] = x;",
         ):
             self.assertTrue(produces(src), src)
 
-    def test_a_real_producer_in_the_shell_turns_the_sweep_red(self):
-        # Süpürme düzeyinde sabotaj: kabuğa gerçek bir yazım eklenmiş gibi.
+    def test_other_receivers_and_separate_statements_are_not_producers(self):
+        for src in (
+            "final v = setup?.roomFloorDb ?? 0;",
+            "x = hearing.copyWith(roomFloorDb: y);",
+            "final s = SetupMeasurements(a: 1); final r = Report(roomFloorDb: z);",
+        ):
+            self.assertFalse(produces(src), src)
+
+    def test_a_real_producer_in_shell_text_matches_the_pattern(self):
+        # Kabuk metni düzeyinde sabotaj: lib/ ağacına gerçek bir yazım eklenmiş gibi (süpürmenin
+        # kendisi göreli `lib/` okur; burada yalnız desenin kabuk birleşimi üzerindeki eşleşmesi sınanır).
         from pathlib import Path
         import tempfile
         import os

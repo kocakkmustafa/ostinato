@@ -74,11 +74,16 @@ RUNTIME_REFS = {
         # `setup…['roomFloorDb'] = x`, `'setup.roomFloorDb': x`, `Setup…(…roomFloorDb: x)`.
         # `hearing.roomFloorDb = …`, `roomFloorDb: x` (başka sınıfa bağ), `x ?? roomFloorDb`,
         # `get floorDb => roomFloorDb` ÜRETİCİ DEĞİLDİR (`tools/test_validate_references_scope.py`).
+        # Alıcı adı `…setup…`/`…Setup…` içerir (`_setup`, `lastSetup`, `setup?`/`setup!`, `setup..`);
+        # `??=` ve `copyWith(roomFloorDb: …)` de yazımdır; kurucu çağrısı `PostureSetup(…, roomFloorDb:`
+        # iç içe parantezden geçer (`[^;]` ile ifade sonunda durur). Bilinen sınır: setup nesnesi
+        # `setup` içermeyen bir adla tutuluysa (`m.roomFloorDb = x`) desen göremez.
         "producerPattern": (
-            r"\bsetup\w*\s*\.\s*roomFloorDb\s*=(?!=)"
-            r"|\bsetup\w*\s*\[\s*['\"]roomFloorDb['\"]\s*\]\s*=(?!=)"
+            r"[sS]etup\w*[!?]?\s*\.{1,2}\s*roomFloorDb\s*(?:\?\?)?=(?!=)"
+            r"|[sS]etup\w*[!?]?\s*\[\s*['\"]roomFloorDb['\"]\s*\]\s*(?:\?\?)?=(?!=)"
             r"|['\"]setup\.roomFloorDb['\"]\s*:"
-            r"|\bSetup\w*\s*\([^)]*\broomFloorDb\s*:"
+            r"|[sS]etup\w*[!?]?\s*\.\s*copyWith\s*\([^;]*?\broomFloorDb\s*:"
+            r"|\w*Setup\w*\s*\([^;]*?\broomFloorDb\s*:"
         ),
         "consumer": "packages/ostinato_audio/lib/src/gate/audio_confidence_gate.dart",
     },
