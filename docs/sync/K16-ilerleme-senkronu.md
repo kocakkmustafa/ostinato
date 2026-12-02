@@ -14,6 +14,7 @@ canlı deploy kurucu onayı bekler.
 | Seans geçmişi | `lib/app/session_store.dart` → aynı dizinde `sessions.jsonl` (`v: 1`) | Kamera oturumu özeti (`elapsedSeconds`, `sampleCount`, `outCount`). Kamera pratiği bu sürümde kapalı. |
 | Seri (streak) | **Yok.** | Yalnız son `practicedAt` tutuluyor; gün geçmişi yok. |
 | Ayarlar | `ostinato.theme.v1.json`, `ostinato.locale.v1.json`, `onboarding-v1.done`, `ostinato.age_gate.v1.json` | Cihaz düzeyi, hesapsız kök dizin. |
+| Üyelik cevabı (OST-083) | `lib/app/membership_record_store.dart` → `<AppSupport>/ostinato.membership.v1.json` (`schemaVersion: 1`, `record{userId, app, active, anyActive, verifiedAt}`) | Core'un son sunucu-doğrulamalı cevabı; ağa çıkmaz, ilerleme değildir. Çıkışta, hesap değişiminde ve hesap silmede silinir. |
 | Diğer çalgılar (piyano, bas, ukulele, vokal) | Kalıcı ilerleme yok | Yazılı pratik. |
 
 Kimlik: Motion Core'un ortak hesabı (`motion_account`, pin `145e352`). Supabase

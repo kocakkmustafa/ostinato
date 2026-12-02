@@ -439,6 +439,9 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         }
       });
     } catch (_) {
+      // The store may have charged and the server may have recorded it even
+      // though the check failed here: a remembered "no" must not outlive that.
+      widget.account.invalidateMembershipCache();
       if (!mounted || !_sameUser) return;
       setState(() {
         _busy = false;

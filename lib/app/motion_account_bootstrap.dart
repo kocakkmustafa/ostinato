@@ -8,7 +8,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthState;
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show AuthException, AuthState, FunctionException;
 
 import 'account_connection.dart';
 import 'account_data_directory.dart';
@@ -256,15 +257,24 @@ AccountConnection bindMotionAccountRuntime(
   );
 }
 
-/// Forgets the remembered membership answer, then runs [erase] (local data
-/// removal after a verified account deletion). The answer goes first so a
-/// failing erase can never leave it behind.
+/// Forgets the remembered membership answer around [erase] (local data
+/// removal after a verified account deletion). The forget is started first -
+/// the answer is gone from memory and the file delete is queued before [erase]
+/// runs - but [erase] never waits for the file: Core's erase publishes its
+/// denial and tombstone synchronously on purpose. A failing [erase] still
+/// reaches the caller, after the forget has finished. Core's cache swallows
+/// file errors, so a file that cannot be deleted stays behind bound to the
+/// deleted account's id and never answers for anyone else.
 Future<T> forgetMembershipThen<T>(
   MotionMembershipCache cache,
   Future<T> Function() erase,
 ) async {
-  await cache.clear();
-  return erase();
+  final forgotten = cache.clear();
+  try {
+    return await erase();
+  } finally {
+    await forgotten;
+  }
 }
 
 /// Opens paid content from the last server-verified answer (DEN-KT-03): for a
@@ -296,18 +306,40 @@ Future<bool> paidAccessFromRemembered(
       account.currentUser?.id != userId) {
     return otherwise();
   }
-  unawaited(_verifyInBackground(account));
+  unawaited(_verifyInBackground(account, userId));
   return true;
 }
 
-Future<void> _verifyInBackground(MotionAccountClient account) async {
+Future<void> _verifyInBackground(
+  MotionAccountClient account,
+  String userId,
+) async {
   try {
     // Fresh answers are reused; a stale one asks the server and renews it.
     await account.membershipStatus();
-  } on Object {
-    // Offline or the server is down: the remembered answer stands.
+  } on Object catch (error) {
+    if (_isDefiniteRefusal(error) && account.currentUser?.id == userId) {
+      // The server answered "no / not you" - that is not "unreachable". The
+      // remembered "active" must not keep opening lessons: forget it, so the
+      // NEXT start takes the path the app had before the cache.
+      try {
+        await account.clearMembershipCache();
+      } on Object {
+        // Best effort; the next start asks the server again anyway.
+      }
+    }
+    // Anything else (offline, server down, timeout): the remembered answer
+    // stands until its seven days end.
   }
 }
+
+/// The failures Core itself never answers from the offline grace: a definite
+/// 401/403, a sign-in that no longer holds, and a response that did not verify.
+bool _isDefiniteRefusal(Object error) =>
+    error is AuthException ||
+    error is StateError ||
+    (error is FunctionException &&
+        (error.status == 401 || error.status == 403));
 
 /// Missing or invalid build configuration must never open a guest shell as a
 /// substitute for the required shared account.

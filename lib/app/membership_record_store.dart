@@ -72,13 +72,17 @@ final class OstinatoMembershipRecordStore implements MotionMembershipStore {
   @override
   Future<void> clear() => _inOrder(() async {
     Object? failure;
+    StackTrace? trace;
     for (final file in [_file, _pending]) {
       try {
         if (await file.exists()) await file.delete();
-      } on Object catch (error) {
-        failure ??= error;
+      } on Object catch (error, stack) {
+        if (failure == null) {
+          failure = error;
+          trace = stack;
+        }
       }
     }
-    if (failure != null) throw failure;
+    if (failure != null) Error.throwWithStackTrace(failure, trace!);
   });
 }
