@@ -23,11 +23,12 @@ DART_OUT = ROOT / "lib" / "app" / "licenses" / "third_party_notices.g.dart"
 FIRST_PARTY_REF = "LicenseRef-YulaLab-AllRightsReserved"
 ECOS = ("pub", "cocoapods", "maven", "font")
 
+# Lisans sayfası metni İngilizcedir (lisans metinleri gibi); yüzey dürüstlüğü kapısı 'en' bekler.
 GOOGLE_TERMS_TEXT = (
-    "Bu bileşenler Google'ın kendi SDK şartlarıyla dağıtılır (Android Software Development Kit License ya da "
-    "Google Play Core Software Development Kit Terms of Service). Metinleri Google yayımlar ve ikili hâlde "
-    "Google dağıtır; bu uygulama onları değiştirmez. Şartlar: https://developer.android.com/studio/terms "
-    "ve https://developer.android.com/guide/playcore/license"
+    "These components are distributed under Google's own SDK terms (Android Software Development Kit "
+    "License, or Google Play Core Software Development Kit Terms of Service). Google publishes those "
+    "terms and distributes the binaries; this app does not modify them. Terms: "
+    "https://developer.android.com/studio/terms and https://developer.android.com/guide/playcore/license"
 )
 
 
