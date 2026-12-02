@@ -12080,6 +12080,9 @@
     "97786b8f15dbdbd3": "Varsayılan olarak kapalı. Açıkken ölçülü pratik turunda çaldığın, sonuç ekranında dinleyebilmen için yalnız bu cihazın geçici alanında şifresiz bir ses dosyası olarak tutulur. Sonraki tura başlayınca, dersten çıkınca ya da uygulama arka plana geçince silinir; uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. Yüklenmez; analiz ya da eğitim için kullanılmaz.",
     "bf6a6d47142c94c5": "Yalnız bu cihazda · sonraki tur başlayınca, dersten ya da uygulamadan çıkınca silinir",
     "a808c712bf953aef": "Ağrı, uyuşma ya da karıncalanmada dur. Ses bu cihazda işlenir, gönderilmez. \"Kendi kaydımı dinle\" açık: bu tur, geçici bir ses dosyası olarak bu cihazda tutulur; sonraki tur başlayana, dersten çıkana ya da uygulama arka plana geçene kadar, beklenmedik bir kapanıştan sonra ise uygulama bir sonraki açılana kadar kalır.",
-    "6d309a32b9cb1aa9": "Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni ilk ölçülü derste isteriz. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin."
+    "6d309a32b9cb1aa9": "Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni ilk ölçülü derste isteriz. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.",
+    "5b8399654150300d": "Tur duraklatıldı. Uzakta geçen süre sayılmaz.",
+    "5725c634121545bf": "Bu ölçünün başından sürdür",
+    "d6afd29f1b1cdfbe": "Baştan başla"
   }
 }

@@ -3,6 +3,7 @@ import 'dart:isolate';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleState, WidgetsBinding;
 import 'package:ostinato_audio/ostinato_audio.dart';
 
 import '../../audio/audio_capture_channel.dart';
@@ -265,7 +266,15 @@ final class PracticeSessionController extends ChangeNotifier {
       case AudioSetupFailed(:final reason):
         _fail(reason);
       case AudioStopped():
-        _fail('stopped');
+        // The audio layer closes capture itself when the app leaves the
+        // foreground (inactive, hidden, paused): that is a pause (OST-159),
+        // never a failure.
+        final life = WidgetsBinding.instance.lifecycleState;
+        if (life != null && life != AppLifecycleState.resumed) {
+          unawaited(pauseForBackground());
+        } else {
+          _fail('stopped');
+        }
       case AudioCalibrating(:final route):
         // Route or clock change after the grid exists: the grid is invalid
         // (and so is the route's latency). The first report (unknown →

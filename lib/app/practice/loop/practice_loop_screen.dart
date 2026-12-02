@@ -42,6 +42,7 @@ import 'metronome_beat_view.dart';
 import 'practice_judge.dart';
 import 'practice_marks.dart';
 import 'practice_outcome.dart';
+import 'practice_pause_copy.dart';
 import 'practice_progress_store.dart';
 import 'practice_result_screen.dart';
 import 'practice_rhythm_copy.dart';
@@ -278,8 +279,15 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   }
 
   /// The app left the foreground: the preview is cancelled and no run starts.
+  /// A run in progress PAUSES (OST-159, H-15): the microphone does not listen
+  /// in the background. `inactive` (permission dialog, notification shade)
+  /// keeps the run going: the app is still in the foreground.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      unawaited(_c.pauseForBackground());
+    }
     if (state == AppLifecycleState.resumed || !_previewing) return;
     _previewTimer?.cancel();
     _previewTimer = null;
@@ -1495,8 +1503,65 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     );
   }
 
+  /// OST-159: "Continue" (from the start of the interrupted bar) or "Start
+  /// over" after the run paused in the background. The capture start goes
+  /// through the same microphone-permission gate as a normal start.
+  void _afterPause({required bool restart}) {
+    if (_beginning) return;
+    _beginning = true;
+    unawaited(() async {
+      try {
+        await startPracticeCapture(
+          context,
+          (action) => restart
+              ? _c.restartAfterBackground(captureAction: action)
+              : _c.resumeAfterBackground(captureAction: action),
+        );
+      } finally {
+        _beginning = false;
+      }
+    }());
+  }
+
+  Widget _pausedCard(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            uiText(context, PracticePauseCopy.title),
+            key: const Key('practice-paused-note'),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          key: const Key('practice-resume'),
+          onPressed: () => _afterPause(restart: false),
+          icon: const Icon(Icons.play_arrow),
+          label: Text(
+            uiText(context, PracticePauseCopy.continueBar),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const Key('practice-restart'),
+          onPressed: () => _afterPause(restart: true),
+          icon: const Icon(Icons.restart_alt),
+          label: Text(
+            uiText(context, PracticePauseCopy.startOver),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _primary(BuildContext context) {
     final phase = _c.phase;
+    if (phase == PracticePhase.paused) return _pausedCard(context);
     if (phase == PracticePhase.starting) {
       return Row(
         mainAxisAlignment: MainAxisAlignment.center,

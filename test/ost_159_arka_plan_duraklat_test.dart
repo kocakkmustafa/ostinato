@@ -11,6 +11,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/audio_capture_channel.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
@@ -347,6 +348,39 @@ void main() {
       await c.stop();
       await run.close();
     });
+
+    test(
+      'the audio layer closing capture on inactive pauses, never fails',
+      () async {
+        // The audio layer stops capture itself when the app is not in the
+        // foreground (inactive/hidden/paused) and reports `AudioStopped`; that
+        // used to end the run with the "stopped" failure.
+        final binding = TestWidgetsFlutterBinding.ensureInitialized();
+        addTearDown(
+          () =>
+              binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed),
+        );
+        final run = _Run();
+        final c = run.c;
+        await c.start();
+        await run.until(() => c.outcomes.isNotEmpty);
+
+        binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+        await pumpEventQueue();
+
+        expect(c.phase, PracticePhase.paused);
+        expect(c.failure, isNull);
+        expect(run.channel.isRunning, isFalse);
+
+        binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        run.away(const Duration(minutes: 1));
+        await c.resumeAfterBackground();
+        await run.until(() => c.phase == PracticePhase.finished);
+        expectEachNoteOnce(c);
+        expect(c.outcomes, hasLength(8));
+        await run.close();
+      },
+    );
 
     test('leaving the screen while paused releases everything', () async {
       final run = _Run();
