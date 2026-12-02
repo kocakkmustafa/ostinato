@@ -12076,6 +12076,10 @@
     "956f09e87944be2b": "Ses bozulacak kadar yüksek: telefonu biraz uzaklaştır · ya da biraz daha yumuşak çal.",
     "b8ddf48c044453bb": "Ortam benim için biraz gürültülü: daha sessiz bir yere geç · istersen durdurup kurulumu kontrol et.",
     "08857de03eb0d3b3": "Notaların başladığını duymakta zorlanıyorum: telefonu çaldığın yere yaklaştır · telefonun mikrofonunu sese doğru tut.",
-    "d22263fbf0adf9bb": "Seni net duyamıyorum: telefonu biraz yaklaştır · uygulama sesini kıs."
+    "d22263fbf0adf9bb": "Seni net duyamıyorum: telefonu biraz yaklaştır · uygulama sesini kıs.",
+    "97786b8f15dbdbd3": "Varsayılan olarak kapalı. Açıkken ölçülü pratik turunda çaldığın, sonuç ekranında dinleyebilmen için yalnız bu cihazın geçici alanında şifresiz bir ses dosyası olarak tutulur. Sonraki tura başlayınca, dersten çıkınca ya da uygulama arka plana geçince silinir; uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. Yüklenmez; analiz ya da eğitim için kullanılmaz.",
+    "bf6a6d47142c94c5": "Yalnız bu cihazda · sonraki tur başlayınca, dersten ya da uygulamadan çıkınca silinir",
+    "a808c712bf953aef": "Ağrı, uyuşma ya da karıncalanmada dur. Ses bu cihazda işlenir, gönderilmez. \"Kendi kaydımı dinle\" açık: bu tur, geçici bir ses dosyası olarak bu cihazda tutulur; sonraki tur başlayana, dersten çıkana ya da uygulama arka plana geçene kadar, beklenmedik bir kapanıştan sonra ise uygulama bir sonraki açılana kadar kalır.",
+    "6d309a32b9cb1aa9": "Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni ilk ölçülü derste isteriz. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin."
   }
 }
