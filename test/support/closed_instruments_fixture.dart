@@ -12,7 +12,6 @@
 // and the bundle cache are restored. Nothing under `lib/` or `assets/` changes.
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,7 +33,7 @@ Map<String, dynamic> _closedEntry(
   'displayName': name,
   'status': 'live',
   'rulesetId': id,
-  if (starter != null) 'starterLessonId': starter,
+  'starterLessonId': ?starter,
   'blurb': 'Test fixture: an instrument whose course is not open.',
   'honesty': <String, dynamic>{
     'measured': <String>[],
