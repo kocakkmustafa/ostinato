@@ -174,6 +174,28 @@ fn fft_in_place_known_small_values() {
     assert!(im.iter().all(|v| v.abs() < 1e-15));
 }
 
+/// İşaret sözleşmesi: X_k = Σ x_n e^(−2πikn/N). Altın vakalar yalnız BÜYÜKLÜK
+/// taşıdığından eşlenik (faz işareti ters) bir hata onlarda görünmez (sabotaj S1
+/// bulgusu); bu test re/im'i doğrudan bağlar.
+#[test]
+fn forward_transform_sign_convention_is_pinned() {
+    let (mut re, mut im) = (vec![1.0, 2.0, 3.0, 4.0], vec![0.0; 4]);
+    fft_in_place(&mut re, &mut im).unwrap();
+    let want_re = [10.0, -2.0, -2.0, -2.0];
+    let want_im = [0.0, 2.0, 0.0, -2.0];
+    for k in 0..4 {
+        assert!((re[k] - want_re[k]).abs() < 1e-12, "re[{k}] = {}", re[k]);
+        assert!((im[k] - want_im[k]).abs() < 1e-12, "im[{k}] = {}", im[k]);
+    }
+    // DftPlan (Bluestein, N=3): X1 = −1,5 + 0,866…i
+    let (pre, pim) = DftPlan::new(3)
+        .unwrap()
+        .transform_real(&[1.0, 2.0, 3.0], None)
+        .unwrap();
+    assert!((pre[1] + 1.5).abs() < 1e-12 && (pim[1] - 0.75_f64.sqrt()).abs() < 1e-12);
+    assert!((pre[2] + 1.5).abs() < 1e-12 && (pim[2] + 0.75_f64.sqrt()).abs() < 1e-12);
+}
+
 #[test]
 fn next_power_of_two_table() {
     for (n, p) in [
