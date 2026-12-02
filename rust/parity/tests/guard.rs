@@ -28,7 +28,11 @@ fn every_plan_row_is_present_exactly_once() {
     for (id, gate) in PLAN_GATES {
         let hits: Vec<_> = rows.iter().filter(|r| r.id == *id).collect();
         assert_eq!(hits.len(), 1, "{id} satırı {} kez var", hits.len());
-        assert_eq!(hits[0].plan_gate, Some(*gate), "{id}: plan_gate gömülü tabloyla eşit olmalı");
+        assert_eq!(
+            hits[0].plan_gate,
+            Some(*gate),
+            "{id}: plan_gate gömülü tabloyla eşit olmalı"
+        );
         assert_eq!(plan_gate(id), Some(*gate));
     }
 }
@@ -82,7 +86,10 @@ fn raising_the_embedded_plan_gate_field_is_caught_too() {
 #[test]
 fn removing_a_plan_row_is_caught() {
     let mut v: serde_json::Value = serde_json::from_str(&committed()).unwrap();
-    v["rows"].as_array_mut().unwrap().retain(|r| r["id"] != "onset.frame_index");
+    v["rows"]
+        .as_array_mut()
+        .unwrap()
+        .retain(|r| r["id"] != "onset.frame_index");
     let rows = load_rows(&v.to_string()).unwrap();
     assert_eq!(loosened_rows(&rows), vec!["onset.frame_index".to_owned()]);
 }

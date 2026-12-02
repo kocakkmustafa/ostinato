@@ -38,6 +38,39 @@ tool/check_16kb_pages.sh <so|dizin|apk|aab>
 tool/check_undefined_symbols.sh <so|Mach-O>
 ```
 
+## R1 — eşitlik altyapısı (OST-063): `rust/parity/`
+> **Geliştirici notu (PATH):** `flutter test` her koşuda Rust kancasını çalıştırır ve `rustup`'ı
+> PATH'ten çağırır; yoksa açık hatayla kırılır. Önce: `export PATH="$HOME/.cargo/bin:$PATH"`.
+
+`rust/parity` yalnız **test hedefidir** (uygulama ikilisine bağlanmaz). Dart oracle'ı altın vektöre
+dışa aktarır, Rust aynı girdiyi işler ve fark `tolerances.v1.json`'daki eşikle ölçülür.
+
+| Parça | Ne |
+|---|---|
+| `tool/rust_parity_export.dart` | Dart oracle → `rust/parity/golden/` (f64 LE ikili + `manifest.json`, SHA-256'lı; ≤ 4 MB) |
+| `rust/parity/src/tolerance.rs` | Ölçütler (bağıl L2, mutlak, cent, ULP, tam eşit); NaN/Inf/boş/uzunluk farkı SESSİZ GEÇMEZ |
+| `rust/parity/tolerances.v1.json` | Rust Planı §5.2'nin her satırı: ölçüt, eşik, plan kapısı (tek kaynak) |
+| `rust/parity/src/{golden,harness}.rs` | Altın küme okuyucu (SHA doğrulamalı) + vaka koşucusu |
+| `test/rust_parity/` | Sayım (44 gerçek + 8 sentetik + index), Dart ↔ Dart belirlenimcilik, köprü üzerinden DFT eşitliği |
+
+```sh
+export PATH="$HOME/.cargo/bin:$PATH"
+# Altın kümeyi yeniden üret (Dart oracle davranışı bilerek değiştiyse; ağır iş sarmalayıcısıyla)
+dart run tool/rust_parity_export.dart --out rust/parity/golden
+# Dart ↔ Dart: commit'li küme ile BAYT eşit mi (aynı platformda)
+dart run tool/rust_parity_export.dart --check rust/parity/golden
+# Platformlar arası SAYISAL fark raporu (CI günlüğü, M2); çıkış 0
+dart run tool/rust_parity_export.dart --check rust/parity/golden --report
+# Rust harness'i + ölçüm raporu (M3 libm ULP, M4 DFT bağıl L2, M6 RMS dB)
+(cd rust && cargo test --locked --workspace)
+(cd rust && cargo test --locked -p ostinato_parity --test measure -- --nocapture)
+# Rust satır kapsaması (parity crate ≥ %90): cargo install cargo-llvm-cov --locked; rustup component add llvm-tools-preview
+(cd rust && cargo llvm-cov --locked -p ostinato_parity --summary-only --fail-under-lines 90)
+```
+Kurallar: eşik plan kapısından **gevşetilemez** (`guard.rs`; sıkılaştırma serbest, gevşetme Yönetim +
+Orchestration kararı); altın küme Dart oracle **davranışına** bağlıdır — davranış değişince `--check`
+kırmızı olur, küme yeniden üretilir ve değişiklik gözden geçirilir.
+
 ## Kurallar
 - `flutter_rust_bridge` Rust, Dart ve codegen sürümleri **birebir eşit** (2.13.0).
 - Sıcak yolda `unwrap`/`expect`/dizin erişimi/`panic!` yasak (`[lints.clippy]`); yalnız bilinçli sonda (`panic_probe`) izinli.

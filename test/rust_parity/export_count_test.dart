@@ -26,9 +26,9 @@ const _syntheticIds = <String>[
 ];
 
 List<String> _jsonNames(String dir) => [
-      for (final f in Directory(dir).listSync().whereType<File>())
-        if (f.path.endsWith('.json')) f.uri.pathSegments.last,
-    ]..sort();
+  for (final f in Directory(dir).listSync().whereType<File>())
+    if (f.path.endsWith('.json')) f.uri.pathSegments.last,
+]..sort();
 
 void main() {
   group('sayım (44 gerçek + 8 sentetik + index)', () {
@@ -43,34 +43,42 @@ void main() {
       final names = _jsonNames('fixtures/audio');
       expect(names.length, 9);
       expect(names.contains('index.json'), isTrue);
-      expect(
-        [for (final n in names) if (n != 'index.json') n.replaceAll('.json', '')],
-        _syntheticIds,
-      );
-      final index = jsonDecode(File('fixtures/audio/index.json').readAsStringSync())
-          as Map<String, dynamic>;
-      expect(
-        [for (final e in (index['fixtures'] as List).cast<Map<String, dynamic>>())
-          e['fixtureId']],
-        _syntheticIds,
-      );
+      expect([
+        for (final n in names)
+          if (n != 'index.json') n.replaceAll('.json', ''),
+      ], _syntheticIds);
+      final index =
+          jsonDecode(File('fixtures/audio/index.json').readAsStringSync())
+              as Map<String, dynamic>;
+      expect([
+        for (final e
+            in (index['fixtures'] as List).cast<Map<String, dynamic>>())
+          e['fixtureId'],
+      ], _syntheticIds);
     });
 
     test('dışa aktarım üç kümeyi EKSİKSİZ eşler', () {
       final g = buildGolden();
-      final real = (g.manifest['contracts'] as Map<String, dynamic>)['real'] as List;
-      final synthetic = (g.manifest['synth8'] as List).cast<Map<String, dynamic>>();
+      final real =
+          (g.manifest['contracts'] as Map<String, dynamic>)['real'] as List;
+      final synthetic = (g.manifest['synth8'] as List)
+          .cast<Map<String, dynamic>>();
       final indexNames =
-          ((g.manifest['contracts'] as Map<String, dynamic>)['indexNames'] as List)
+          ((g.manifest['contracts'] as Map<String, dynamic>)['indexNames']
+                  as List)
               .cast<String>();
       expect(real.length, 44);
       expect([for (final s in synthetic) s['id']], _syntheticIds);
       expect(indexNames, _syntheticIds);
       // Her gerçek sözleşme diskteki JSON'un SHA-256'sına bağlı ve WAV yoksa İSİMLİ skipped.
       for (final r in real.cast<Map<String, dynamic>>()) {
-        final bytes = File('fixtures/audio-real/${r['file']}').readAsBytesSync();
+        final bytes = File(
+          'fixtures/audio-real/${r['file']}',
+        ).readAsBytesSync();
         expect(r['sha256'], sha256Hex(bytes), reason: '${r['file']}');
-        final wavPresent = File('fixtures/audio-real/${r['audio']}').existsSync();
+        final wavPresent = File(
+          'fixtures/audio-real/${r['audio']}',
+        ).existsSync();
         expect(
           r['status'],
           wavPresent ? 'contract-only:wav-present' : 'skipped:wav-absent',
@@ -82,13 +90,20 @@ void main() {
 
   group('SHA-256 (saf Dart) bilinen vektörler', () {
     test('boş, "abc" ve çok bloklu', () {
-      expect(sha256Hex(const <int>[]),
-          'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855');
-      expect(sha256Hex(utf8.encode('abc')),
-          'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
       expect(
-        sha256Hex(utf8.encode(
-            'abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq')),
+        sha256Hex(const <int>[]),
+        'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
+      );
+      expect(
+        sha256Hex(utf8.encode('abc')),
+        'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+      );
+      expect(
+        sha256Hex(
+          utf8.encode(
+            'abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq',
+          ),
+        ),
         '248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1',
       );
     });
@@ -96,8 +111,10 @@ void main() {
 
   group('belirlenimcilik (Dart ↔ Dart 0 fark)', () {
     test('iki ardışık üretim bayt bayt aynı', () {
-      final a = buildGolden();
-      final b = buildGolden();
+      // `fresh: true` önbelleği atlar: iki BAĞIMSIZ üretim (aynı nesne değil).
+      final a = buildGolden(fresh: true);
+      final b = buildGolden(fresh: true);
+      expect(identical(a, b), isFalse);
       expect(a.files.keys.toList()..sort(), b.files.keys.toList()..sort());
       for (final k in a.files.keys) {
         expect(sha256Hex(a.files[k]!), sha256Hex(b.files[k]!), reason: k);
@@ -107,38 +124,52 @@ void main() {
 
     test('commit\'li altın küme: aynı platformda yeniden üretimle SHA eşit', () {
       final manifestFile = File('rust/parity/golden/manifest.json');
-      expect(manifestFile.existsSync(), isTrue, reason: 'altın küme commit\'li olmalı');
+      expect(
+        manifestFile.existsSync(),
+        isTrue,
+        reason: 'altın küme commit\'li olmalı',
+      );
       final committed =
           jsonDecode(manifestFile.readAsStringSync()) as Map<String, dynamic>;
       final gen = committed['generator'] as Map<String, dynamic>;
       final g = buildGolden();
-      final samePlatform = gen['os'] == Platform.operatingSystem &&
-          gen['arch'] == hostArch();
+      final samePlatform =
+          gen['os'] == Platform.operatingSystem && gen['arch'] == hostArch();
       // Her koşulda: dosya adları ve örnek sayıları eşit (platform farkı değer
       // üretmez, yapı üretir).
       final listed = [
-        for (final f in (committed['files'] as List).cast<Map<String, dynamic>>())
-          f['path'] as String
+        for (final f
+            in (committed['files'] as List).cast<Map<String, dynamic>>())
+          f['path'] as String,
       ]..sort();
       expect(g.files.keys.toList()..sort(), listed);
       if (!samePlatform) {
         // Platformlar arası SAYISAL fark Rust tarafı harness ve CI `--check
         // --report` ile ölçülür (M2); burada yalnız yapı denetlenir.
-        markTestSkipped('platform ${gen['os']}/${gen['arch']} ≠ burası: '
-            'bayt eşitliği ölçülmez (M2 raporu CI günlüğünde)');
+        markTestSkipped(
+          'platform ${gen['os']}/${gen['arch']} ≠ burası: '
+          'bayt eşitliği ölçülmez (M2 raporu CI günlüğünde)',
+        );
         return;
       }
-      for (final f in (committed['files'] as List).cast<Map<String, dynamic>>()) {
+      for (final f
+          in (committed['files'] as List).cast<Map<String, dynamic>>()) {
         final path = f['path'] as String;
         expect(sha256Hex(g.files[path]!), f['sha256'], reason: path);
         final onDisk = File('rust/parity/golden/$path').readAsBytesSync();
-        expect(Uint8List.fromList(onDisk), g.files[path], reason: '$path diskte bayat');
+        expect(
+          Uint8List.fromList(onDisk),
+          g.files[path],
+          reason: '$path diskte bayat',
+        );
       }
     });
 
     test('altın küme boyutu ≤ 4 MB (Yönetim yanıtı md.5)', () {
       var total = 0;
-      for (final f in Directory('rust/parity/golden').listSync(recursive: true)) {
+      for (final f in Directory(
+        'rust/parity/golden',
+      ).listSync(recursive: true)) {
         if (f is File) total += f.lengthSync();
       }
       expect(total, lessThanOrEqualTo(4 * 1024 * 1024), reason: '$total bayt');

@@ -7,9 +7,7 @@
     clippy::panic
 )]
 
-use ostinato_parity::tolerance::{
-    cents, compare, ulp_distance, Metric, ParityError, Side,
-};
+use ostinato_parity::tolerance::{cents, compare, ulp_distance, Metric, ParityError, Side};
 
 #[test]
 fn abs_metric_reports_max_difference_and_index() {
@@ -48,23 +46,38 @@ fn cents_metric_is_1200_log2_of_ratio() {
     assert!((cents(440.0, 440.0 * 2f64.powf(1.0 / 1200.0)) - 1.0).abs() < 1e-9);
     let c = compare(Metric::Cents, 0.01, &[440.0], &[440.0]).unwrap();
     assert_eq!(c.error, 0.0);
-    let c = compare(Metric::Cents, 0.01, &[440.0], &[440.0 * 2f64.powf(0.5 / 1200.0)]).unwrap();
+    let c = compare(
+        Metric::Cents,
+        0.01,
+        &[440.0],
+        &[440.0 * 2f64.powf(0.5 / 1200.0)],
+    )
+    .unwrap();
     assert!((c.error - 0.5).abs() < 1e-9);
     assert!(!c.pass);
     assert_eq!(
         compare(Metric::Cents, 0.01, &[440.0], &[0.0]),
-        Err(ParityError::NonPositive { index: 0, side: Side::Actual })
+        Err(ParityError::NonPositive {
+            index: 0,
+            side: Side::Actual
+        })
     );
     assert_eq!(
         compare(Metric::Cents, 0.01, &[-1.0], &[440.0]),
-        Err(ParityError::NonPositive { index: 0, side: Side::Expected })
+        Err(ParityError::NonPositive {
+            index: 0,
+            side: Side::Expected
+        })
     );
 }
 
 #[test]
 fn ulp_distance_counts_representable_steps() {
     assert_eq!(ulp_distance(1.0, 1.0), Some(0));
-    assert_eq!(ulp_distance(1.0, f64::from_bits(1.0f64.to_bits() + 3)), Some(3));
+    assert_eq!(
+        ulp_distance(1.0, f64::from_bits(1.0f64.to_bits() + 3)),
+        Some(3)
+    );
     assert_eq!(ulp_distance(0.0, -0.0), Some(0));
     // Sıfırın iki yanı: en küçük normal-altı ± → 2 adım.
     assert_eq!(ulp_distance(f64::from_bits(1), -f64::from_bits(1)), Some(2));
@@ -93,7 +106,13 @@ fn exact_metric_counts_mismatches_and_ignores_threshold() {
     let c = compare(Metric::Exact, 0.0, &[1.0, 2.0, 3.0], &[1.0, 2.0, 3.0]).unwrap();
     assert!(c.pass);
     assert_eq!(c.error, 0.0);
-    let c = compare(Metric::Exact, 0.0, &[1.0, 2.0, 3.0], &[1.0, 2.0 + 1e-15, 4.0]).unwrap();
+    let c = compare(
+        Metric::Exact,
+        0.0,
+        &[1.0, 2.0, 3.0],
+        &[1.0, 2.0 + 1e-15, 4.0],
+    )
+    .unwrap();
     assert!(!c.pass);
     assert_eq!(c.error, 2.0);
     assert_eq!(c.at, 1);
@@ -103,21 +122,40 @@ fn exact_metric_counts_mismatches_and_ignores_threshold() {
 
 #[test]
 fn nan_inf_empty_and_length_mismatch_never_pass_silently() {
-    for m in [Metric::Abs, Metric::RelL2, Metric::Cents, Metric::Ulp, Metric::Exact] {
-        assert_eq!(compare(m, 1.0, &[], &[]), Err(ParityError::Empty), "{m:?} boş");
+    for m in [
+        Metric::Abs,
+        Metric::RelL2,
+        Metric::Cents,
+        Metric::Ulp,
+        Metric::Exact,
+    ] {
+        assert_eq!(
+            compare(m, 1.0, &[], &[]),
+            Err(ParityError::Empty),
+            "{m:?} boş"
+        );
         assert_eq!(
             compare(m, 1.0, &[1.0, 2.0], &[1.0]),
-            Err(ParityError::LengthMismatch { expected: 2, actual: 1 }),
+            Err(ParityError::LengthMismatch {
+                expected: 2,
+                actual: 1
+            }),
             "{m:?} uzunluk"
         );
         assert_eq!(
             compare(m, 1.0, &[1.0, f64::NAN], &[1.0, 2.0]),
-            Err(ParityError::NonFinite { index: 1, side: Side::Expected }),
+            Err(ParityError::NonFinite {
+                index: 1,
+                side: Side::Expected
+            }),
             "{m:?} NaN beklenen"
         );
         assert_eq!(
             compare(m, 1.0, &[1.0, 2.0], &[f64::INFINITY, 2.0]),
-            Err(ParityError::NonFinite { index: 0, side: Side::Actual }),
+            Err(ParityError::NonFinite {
+                index: 0,
+                side: Side::Actual
+            }),
             "{m:?} Inf gerçek"
         );
     }

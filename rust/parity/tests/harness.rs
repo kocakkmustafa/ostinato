@@ -26,8 +26,9 @@ fn golden_dir() -> PathBuf {
 }
 
 fn rows() -> Vec<ostinato_parity::tolerance::Row> {
-    let text = std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("tolerances.v1.json"))
-        .unwrap();
+    let text =
+        std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("tolerances.v1.json"))
+            .unwrap();
     load_rows(&text).unwrap()
 }
 
@@ -80,7 +81,10 @@ fn rust_matches_dart_golden_for_libm_and_dft() {
     let out = run_all(&g, &rows(), &RustSubject).unwrap();
     assert!(out.iter().any(|o| o.kind == "libm"), "libm vakası yok");
     assert!(out.iter().any(|o| o.kind == "dft"), "dft vakası yok");
-    assert!(out.iter().any(|o| o.kind == "dft-error"), "boş girdi vakası yok");
+    assert!(
+        out.iter().any(|o| o.kind == "dft-error"),
+        "boş girdi vakası yok"
+    );
     let bad = failures(&out);
     assert!(bad.is_empty(), "eşitlik bozuldu: {bad:#?}");
 }
@@ -89,14 +93,39 @@ fn rust_matches_dart_golden_for_libm_and_dft() {
 fn sabotage_above_threshold_turns_the_harness_red() {
     let g = Golden::open(&golden_dir()).unwrap();
     // DFT'de 1e-6 bağıl sapma (kapı 1e-9): dft vakaları KIRMIZI olmalı.
-    let out = run_all(&g, &rows(), &Sabotaged { dft_rel: 1e-6, libm_ulps: 0 }).unwrap();
+    let out = run_all(
+        &g,
+        &rows(),
+        &Sabotaged {
+            dft_rel: 1e-6,
+            libm_ulps: 0,
+        },
+    )
+    .unwrap();
     let bad = failures(&out);
-    assert!(bad.iter().any(|o| o.kind == "dft"), "dft sabotajı yakalanmadı");
-    assert!(bad.iter().all(|o| o.kind != "libm"), "libm bozulmadı ama kırmızı");
+    assert!(
+        bad.iter().any(|o| o.kind == "dft"),
+        "dft sabotajı yakalanmadı"
+    );
+    assert!(
+        bad.iter().all(|o| o.kind != "libm"),
+        "libm bozulmadı ama kırmızı"
+    );
     // libm'de 1000 ULP sapma: libm vakaları KIRMIZI olmalı.
-    let out = run_all(&g, &rows(), &Sabotaged { dft_rel: 0.0, libm_ulps: 1000 }).unwrap();
+    let out = run_all(
+        &g,
+        &rows(),
+        &Sabotaged {
+            dft_rel: 0.0,
+            libm_ulps: 1000,
+        },
+    )
+    .unwrap();
     let bad = failures(&out);
-    assert!(bad.iter().any(|o| o.kind == "libm"), "libm sabotajı yakalanmadı");
+    assert!(
+        bad.iter().any(|o| o.kind == "libm"),
+        "libm sabotajı yakalanmadı"
+    );
 }
 
 #[test]
@@ -120,7 +149,10 @@ fn a_tampered_golden_file_is_rejected_by_sha256() {
     let rel = tampered.expect("bozulacak .f64 dosyası bulunamadı");
     let g = Golden::open(&dst).unwrap();
     let id = g.file_id_for_path(rel.to_str().unwrap()).unwrap();
-    assert!(matches!(g.read(&id), Err(GoldenError::Sha256Mismatch { .. })));
+    assert!(matches!(
+        g.read(&id),
+        Err(GoldenError::Sha256Mismatch { .. })
+    ));
 }
 
 fn walk(dir: &Path) -> Vec<PathBuf> {
