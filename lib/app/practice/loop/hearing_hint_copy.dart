@@ -14,40 +14,42 @@ abstract final class HearingHintCopy {
     'Mikrofon erişimi kapalı, bu yüzden seni duyamıyorum. Ayarlar’dan izin verebilirsin.',
   );
   static const UiCopy headsetMic = (
-    "A headset microphone is in use, and the phone's own microphone hears the guitar better · unplug the headset or turn off Bluetooth.",
-    'Kulaklık mikrofonu kullanılıyor; telefonun kendi mikrofonu gitarı daha iyi duyar · kulaklığı çıkar ya da Bluetooth’u kapat.',
+    "A headset microphone is in use, and the phone's own microphone hears you better · unplug the headset or turn off Bluetooth.",
+    'Kulaklık mikrofonu kullanılıyor; telefonun kendi mikrofonu seni daha iyi duyar · kulaklığı çıkar ya da Bluetooth’u kapat.',
   );
   static const UiCopy micSilent = (
     'No sound seems to reach the microphone: make sure nothing covers it · if you like, stop here and check the setup.',
     'Mikrofona ses gelmiyor gibi: üstünü bir şeyin örtmediğinden emin ol · istersen durdurup kurulumu kontrol et.',
   );
   static const UiCopy tooClose = (
-    'The sound is loud enough to distort: move the phone a little farther from the guitar · or play a bit softer.',
-    'Ses bozulacak kadar yüksek: telefonu gitardan biraz uzaklaştır · ya da biraz daha yumuşak çal.',
+    'The sound is loud enough to distort: move the phone a little farther away · or play a bit softer.',
+    'Ses bozulacak kadar yüksek: telefonu biraz uzaklaştır · ya da biraz daha yumuşak çal.',
   );
   static const UiCopy appSound = (
     "The app's own sound is reaching the microphone: lower the app volume · or use headphones.",
     'Uygulamanın kendi sesi mikrofona giriyor: uygulama sesini kıs · ya da kulaklık tak.',
   );
   static const UiCopy noisyRoom = (
-    'The room is a bit noisy for me: move somewhere quieter or reduce the background noise · if you like, stop here and check the setup.',
-    'Ortam benim için biraz gürültülü: daha sessiz bir yere geç ya da arka plan sesini azalt · istersen durdurup kurulumu kontrol et.',
+    'The room is a bit noisy for me: move somewhere quieter · if you like, stop here and check the setup.',
+    'Ortam benim için biraz gürültülü: daha sessiz bir yere geç · istersen durdurup kurulumu kontrol et.',
   );
   static const UiCopy shortNotes = (
     'Fast or closely spaced notes are hard for me to pick out: play them one by one, clearly · or lower the tempo if you like.',
     'Hızlı ya da birbirine yakın notaları ayırt etmek benim için zor: notaları tek tek ve net çal · istersen tempoyu düşür.',
   );
   static const UiCopy tooFar = (
-    "I'm having trouble hearing the notes start: bring the phone closer to the guitar · point its microphone toward the guitar.",
-    'Notaların başladığını duymakta zorlanıyorum: telefonu gitara yaklaştır · mikrofonu gitara doğru tut.',
+    "I'm having trouble hearing the notes start: bring the phone closer to where you play · point its microphone toward the sound.",
+    'Notaların başladığını duymakta zorlanıyorum: telefonu çaldığın yere yaklaştır · telefonun mikrofonunu sese doğru tut.',
   );
   static const UiCopy general = (
-    "I can't hear you clearly: bring the phone a little closer · lower the app volume or use headphones.",
-    'Seni net duyamıyorum: telefonu biraz yaklaştır · uygulama sesini kıs ya da kulaklık tak.',
+    "I can't hear you clearly: bring the phone a little closer · lower the app volume.",
+    'Seni net duyamıyorum: telefonu biraz yaklaştır · uygulama sesini kıs.',
   );
 
-  /// The label of the permission hint's action button.
-  static const UiCopy openSettings = ('Open Settings', 'Ayarlar’ı aç');
+  /// The label of the permission hint's action button. This is the pair the
+  /// app already has for "Open Settings" (see `TunerCopy.openSettings`), so
+  /// it is not part of [all] and has no entry in `hearing-hints.json`.
+  static const UiCopy openSettings = ('Open Settings', 'Ayarları aç');
 
   /// The text for [hint].
   static UiCopy forHint(HearingHint hint) => switch (hint) {
@@ -62,6 +64,7 @@ abstract final class HearingHintCopy {
     HearingHint.general => general,
   };
 
+  /// The nine hint texts, as listed in `content/ui/hearing-hints.json`.
   static const List<UiCopy> all = [
     permission,
     headsetMic,
@@ -72,6 +75,5 @@ abstract final class HearingHintCopy {
     shortNotes,
     tooFar,
     general,
-    openSettings,
   ];
 }

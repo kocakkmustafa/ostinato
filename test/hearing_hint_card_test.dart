@@ -318,6 +318,78 @@ void main() {
       }
     });
 
+    testWidgets('the card keeps its hint while it is open', (t) async {
+      final rig = Rig05f();
+      await boot05f(t, _host(rig), size: _tall);
+      final c = await _live(t, rig);
+      _quiet(c);
+      _feed(c, HearingReason.tooLoud);
+      await _refresh(t, c);
+      expect(t.widget<Text>(_text).data, HearingHintCopy.tooClose.$1);
+      // Eight app-sound notes now fill the whole window and would win a fresh
+      // choice, yet the open card must not flip under the learner.
+      _feed(c, HearingReason.appPlayback, n: 8);
+      await _refresh(t, c);
+      expect(
+        c.hearing.recentUnheard.every(
+          (o) => o.reason == HearingReason.appPlayback,
+        ),
+        isTrue,
+      );
+      expect(t.widget<Text>(_text).data, HearingHintCopy.tooClose.$1);
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('only a headset or Bluetooth input gives the headset hint', (
+      t,
+    ) async {
+      for (final route in AudioRoute.values) {
+        final rig = Rig05f();
+        await boot05f(t, _host(rig), size: _tall);
+        final c = await _live(t, rig);
+        _quiet(c);
+        c.inputRoute = route;
+        _feed(c, HearingReason.noAttack);
+        await _refresh(t, c);
+        final headset =
+            route == AudioRoute.wiredHeadset || route == AudioRoute.bluetooth;
+        expect(
+          t.widget<Text>(_text).data == HearingHintCopy.headsetMic.$1,
+          headset,
+          reason: '$route',
+        );
+        await dispose05f(t, rig);
+      }
+    });
+
+    testWidgets('the room floor is read in learner words (quiet / noisy)', (
+      t,
+    ) async {
+      // roomNoiseFor: up to -55 quiet, up to -45 "a little noisy", above loud.
+      final cases = <(double, HearingReason, HearingHint)>[
+        (-70, HearingReason.noAttack, HearingHint.tooFar),
+        (-50, HearingReason.noAttack, HearingHint.general),
+        (-50, HearingReason.unclear, HearingHint.noisyRoom),
+        (-40, HearingReason.unclear, HearingHint.noisyRoom),
+        (-70, HearingReason.unclear, HearingHint.general),
+      ];
+      for (final (floor, reason, hint) in cases) {
+        final rig = Rig05f();
+        await boot05f(t, _host(rig), size: _tall);
+        final c = await _live(t, rig);
+        c.hearing.roomFloorDb = floor;
+        c.hearing.peakLevelDb = floor + 30;
+        _feed(c, reason);
+        await _refresh(t, c);
+        expect(
+          t.widget<Text>(_text).data,
+          HearingHintCopy.forHint(hint).$1,
+          reason: 'floor $floor, $reason',
+        );
+        await dispose05f(t, rig);
+      }
+    });
+
     testWidgets('stage mode: the card is one live-region node', (t) async {
       final sem = t.ensureSemantics();
       final rig = Rig05f();
@@ -469,20 +541,27 @@ void main() {
       }
     });
 
-    testWidgets('Arabic, text 2.0, 360x640: no overflow, button reachable', (
-      t,
-    ) async {
-      final rig = Rig05f(permission: PermissionStatus.denied);
-      await boot05f(
-        t,
-        _host(rig, tag: 'ar', scale: 2),
-        size: const Size(360, 640),
-      );
-      await _play(t);
-      expect(action, findsOneWidget);
-      await t.ensureVisible(action);
-      expect(t.takeException(), isNull);
-      await dispose05f(t, rig);
-    });
+    for (final tag in ['ar', 'de']) {
+      testWidgets('$tag, text 2.0, 360x640: no overflow, button reachable '
+          'and at least 48 x 48', (t) async {
+        final rig = Rig05f(permission: PermissionStatus.denied);
+        await boot05f(
+          t,
+          _host(rig, tag: tag, scale: 2),
+          size: const Size(360, 640),
+        );
+        await _play(t);
+        expect(action, findsOneWidget);
+        await t.ensureVisible(action);
+        await t.pump();
+        final rect = t.getRect(action);
+        expect(rect.width, greaterThanOrEqualTo(48));
+        expect(rect.height, greaterThanOrEqualTo(48));
+        expect(rect.top, greaterThanOrEqualTo(0));
+        expect(rect.bottom, lessThanOrEqualTo(640));
+        expect(t.takeException(), isNull);
+        await dispose05f(t, rig);
+      });
+    }
   });
 }

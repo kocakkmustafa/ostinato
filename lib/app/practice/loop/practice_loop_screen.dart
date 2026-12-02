@@ -607,6 +607,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       });
     }
     _failureSeen = failed;
+    // The card keeps the hint it opened with until it closes, so the text
+    // (and its live-region announcement) does not flip while the run goes on.
+    if (!(_c.hearing.setupCardDue && _c.running)) _cardHint = null;
     final scroll = LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
         // Stage only: the normal screen keeps the default (primary) controller.
@@ -1310,6 +1313,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     );
   }
 
+  /// The hint the visible setup card opened with (null while no card shows).
+  HearingHint? _cardHint;
+
   /// The room as the hint logic needs it; `unknown` until the count-in ended.
   HearingRoom get _hintRoom {
     final floor = _c.hearing.roomFloorDb;
@@ -1325,7 +1331,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   /// once the run failed, is the one with a button).
   Widget _setupCard(BuildContext context) {
     final route = _c.inputRoute;
-    final hint = selectHearingHint(
+    final hint = _cardHint ??= selectHearingHint(
       HearingHintInput(
         recent: _c.hearing.recentUnheard,
         room: _hintRoom,

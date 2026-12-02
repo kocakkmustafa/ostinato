@@ -12062,14 +12062,13 @@
     "df0cf1db48b815d1": "Orang tua atau walimu sudah menyetujui. Sekarang kamu bisa membuat akunmu.",
     "43f870c1b952fe9d": "Sebuah keputusan telah dicatat untuk permintaan ini. Akun tidak dapat dibuat di perangkat ini.",
     "1b69de14b6c12434": "Akses mikrofon dimatikan, jadi aku tidak bisa mendengarmu. Kamu bisa mengizinkannya di Pengaturan.",
-    "10c05fd6d7c01e2f": "Mikrofon headset sedang dipakai, padahal mikrofon ponsel sendiri lebih baik menangkap gitar · cabut headset atau matikan Bluetooth.",
-    "0b99ac31928993f0": "Sepertinya tidak ada suara yang masuk ke mikrofon: pastikan tidak ada yang menutupinya · kalau mau, berhenti di sini dan periksa penyiapan.",
-    "ba27a9f03ac7166f": "Suaranya cukup keras sampai pecah: jauhkan ponsel sedikit dari gitar · atau mainkan sedikit lebih pelan.",
+    "0b99ac31928993f0": "Sepertinya tidak ada suara yang masuk ke mikrofon: pastikan tidak ada yang menutupinya · kalau mau, berhenti di sini dan periksa persiapan.",
     "206775105769c98d": "Suara aplikasi sendiri masuk ke mikrofon: kecilkan volume aplikasi · atau pakai headphone.",
-    "fd7a82c4f3cd2fe7": "Ruangan ini agak bising bagiku: pindah ke tempat yang lebih tenang atau kurangi kebisingan latar · kalau mau, berhenti di sini dan periksa penyiapan.",
     "943733e99b563d9c": "Nada yang cepat atau rapat sulit kubedakan: mainkan satu per satu dengan jelas · atau turunkan tempo kalau mau.",
-    "bab286bf69cdff21": "Aku kesulitan mendengar awal nada: dekatkan ponsel ke gitar · arahkan mikrofonnya ke gitar.",
-    "2124cbbb84bd4ddf": "Aku tidak mendengarmu dengan jelas: dekatkan ponsel sedikit lagi · kecilkan volume aplikasi atau pakai headphone.",
-    "87ab2253fd1c9ead": "Buka Pengaturan"
+    "ca1b083197439a36": "Mikrofon headset sedang dipakai, sedangkan mikrofon ponsel sendiri lebih baik menangkap suaramu · cabut headset atau matikan Bluetooth.",
+    "956f09e87944be2b": "Suaranya cukup keras sampai pecah: jauhkan ponsel sedikit · atau mainkan sedikit lebih pelan.",
+    "b8ddf48c044453bb": "Ruangan ini agak bising bagiku: pindah ke tempat yang lebih tenang · kalau mau, berhenti di sini dan periksa persiapan.",
+    "08857de03eb0d3b3": "Aku kesulitan mendengar awal nada: dekatkan ponsel ke tempat kamu bermain · arahkan mikrofonnya ke arah suara.",
+    "d22263fbf0adf9bb": "Aku tidak mendengarmu dengan jelas: dekatkan ponsel sedikit lagi · kecilkan volume aplikasi."
   }
 }

@@ -401,6 +401,41 @@ void main() {
       );
       expect(pick(), HearingHint.general);
     });
+    test('too few notes to call anything dominant -> general', () {
+      // The card can reopen after a snooze with one or two new notes.
+      expect(kHintMinNotes, 3);
+      for (final r in [
+        HearingReason.tooLoud,
+        HearingReason.appPlayback,
+        HearingReason.noAttack,
+        HearingReason.unclear,
+      ]) {
+        for (final n in [1, 2]) {
+          expect(
+            pick(
+              room: HearingRoom.noisy,
+              recent: [for (var i = 0; i < n; i++) o(r)],
+            ),
+            HearingHint.general,
+            reason: '$r x$n',
+          );
+        }
+      }
+      expect(
+        pick(
+          recent: [
+            o(HearingReason.noAttack, short: true),
+            o(HearingReason.noAttack, short: true),
+          ],
+        ),
+        HearingHint.general,
+      );
+      // Three are enough.
+      expect(
+        pick(recent: [for (var i = 0; i < 3; i++) o(HearingReason.tooLoud)]),
+        HearingHint.tooClose,
+      );
+    });
     test('only the permission hint has an action (no dead button)', () {
       for (final h in HearingHint.values) {
         expect(
@@ -494,6 +529,21 @@ void main() {
           isFalse,
           reason: en,
         );
+      }
+    });
+
+    test('no hint names an instrument (the card shows in every course)', () {
+      // guitar in every catalog language; "기타" is Korean for guitar.
+      final instrument = RegExp(
+        'guitar|gitar|violão|chitarra|ギター|غيتار|기타|吉他|गिटार',
+        caseSensitive: false,
+      );
+      for (final tag in supportedLanguageTags) {
+        final messages = catalog(tag);
+        for (final pair in HearingHintCopy.all) {
+          final text = messages[appMessageIds[pair]] as String;
+          expect(instrument.hasMatch(text), isFalse, reason: '$tag: $text');
+        }
       }
     });
 

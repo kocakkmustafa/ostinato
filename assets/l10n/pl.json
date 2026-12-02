@@ -12083,14 +12083,13 @@
     "df0cf1db48b815d1": "Twój rodzic lub opiekun wyraził zgodę. Możesz teraz założyć konto.",
     "43f870c1b952fe9d": "Dla tej prośby zapisano decyzję. Na tym urządzeniu nie można utworzyć konta.",
     "1b69de14b6c12434": "Dostęp do mikrofonu jest wyłączony, więc nie mogę cię usłyszeć. Możesz go włączyć w Ustawieniach.",
-    "10c05fd6d7c01e2f": "Używany jest mikrofon zestawu słuchawkowego, a mikrofon samego telefonu lepiej słyszy gitarę · odłącz zestaw albo wyłącz Bluetooth.",
-    "0b99ac31928993f0": "Wygląda na to, że do mikrofonu nie dociera dźwięk: upewnij się, że nic go nie zasłania · jeśli chcesz, zatrzymaj się tutaj i sprawdź konfigurację.",
-    "ba27a9f03ac7166f": "Dźwięk jest tak głośny, że się zniekształca: odsuń telefon trochę od gitary · albo graj trochę ciszej.",
+    "0b99ac31928993f0": "Wygląda na to, że do mikrofonu nie dociera dźwięk: upewnij się, że nic go nie zasłania · jeśli chcesz, zatrzymaj się tutaj i sprawdź ustawienia.",
     "206775105769c98d": "Dźwięk samej aplikacji dociera do mikrofonu: ścisz aplikację · albo użyj słuchawek.",
-    "fd7a82c4f3cd2fe7": "W pomieszczeniu jest dla mnie trochę za głośno: przejdź w cichsze miejsce albo zmniejsz hałas w tle · jeśli chcesz, zatrzymaj się tutaj i sprawdź konfigurację.",
     "943733e99b563d9c": "Szybkie lub bardzo blisko siebie nuty trudno mi rozróżnić: graj je pojedynczo i wyraźnie · albo zwolnij tempo, jeśli chcesz.",
-    "bab286bf69cdff21": "Trudno mi usłyszeć początek nut: przysuń telefon bliżej gitary · skieruj jego mikrofon na gitarę.",
-    "2124cbbb84bd4ddf": "Nie słyszę cię wyraźnie: przysuń telefon trochę bliżej · ścisz aplikację albo użyj słuchawek.",
-    "87ab2253fd1c9ead": "Otwórz Ustawienia"
+    "ca1b083197439a36": "Używany jest mikrofon zestawu słuchawkowego, a mikrofon samego telefonu słyszy cię lepiej · odłącz zestaw albo wyłącz Bluetooth.",
+    "956f09e87944be2b": "Dźwięk jest tak głośny, że się zniekształca: odsuń telefon trochę dalej · albo graj trochę ciszej.",
+    "b8ddf48c044453bb": "W pomieszczeniu jest dla mnie trochę za głośno: przejdź w cichsze miejsce · jeśli chcesz, zatrzymaj się tutaj i sprawdź ustawienia.",
+    "08857de03eb0d3b3": "Trudno mi usłyszeć początek nut: przysuń telefon bliżej miejsca, w którym grasz · skieruj jego mikrofon w stronę dźwięku.",
+    "d22263fbf0adf9bb": "Nie słyszę cię wyraźnie: przysuń telefon trochę bliżej · ścisz aplikację."
   }
 }

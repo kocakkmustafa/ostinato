@@ -595,11 +595,9 @@ final class PracticeSessionController extends ChangeNotifier {
       final at = _attackUs(slice, j);
       if (at == null) return; // nothing played yet: keep listening
       target.consumedUntilUs = at + 50000;
-      hearing.observe(
-        j,
-        now,
-        short: isShortNote(w.event, score.events, _tempo.bpm),
-      );
+      // No `short` here: "wait for me" holds the grid, so the tempo hint
+      // ("play them one by one / lower the tempo") would not apply.
+      hearing.observe(j, now);
       if (j.mark != PracticeMark.couldNotHear) {
         target.firstDecisive ??= j;
       }

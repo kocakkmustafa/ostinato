@@ -8,8 +8,9 @@ import 'practice_score.dart';
 /// the room floor, the loudest level of the run, the input route) and picks
 /// ONE hint. It never changes a note's mark, never reads the engine and never
 /// states an accuracy: every threshold below is a UX trigger, not a claim.
-/// The OST-009 pre-measurement only gave the direction (dense, short and weak
-/// attacks go unheard more often) and is not a product threshold.
+/// That dense, short and weak attacks are harder to hear is the working
+/// assumption behind the hints (OST-009 pre-measurement), not a product
+/// threshold or a measured rate.
 enum HearingHint {
   /// Microphone access is off (the run failed with `permission`).
   permission,
@@ -47,13 +48,18 @@ enum HearingHintAction { none, openSettings }
 /// The room as the hint logic needs it (the caller maps the floor level).
 enum HearingRoom { unknown, quiet, noisy }
 
-/// UX trigger values. Not accuracy claims; reviewed against OST-026 device
-/// data. How many recent unheard notes a hint is chosen from.
+/// UX trigger values. Not accuracy claims; to be checked on a device (D-SES2).
+/// How many recent unheard notes a hint is chosen from.
 const int kHintWindow = 8;
 
 /// A reason (or trait) "dominates" when at least this share of the recent
 /// unheard notes has it.
 const double kHintDominantShare = 0.5;
+
+/// Fewer recent unheard notes than this are too few to call anything
+/// dominant (the card can reopen after a snooze with only one or two new
+/// ones): the hint stays general.
+const int kHintMinNotes = 3;
 
 /// A note or its gap to a neighbour shorter than this (at the current tempo)
 /// counts as "short or closely spaced".
@@ -61,7 +67,7 @@ const int kHintShortNoteMs = 150;
 
 /// The loudest level must be this far above the room floor for the
 /// microphone to count as hearing something (same margin as
-/// `MicStripState.silent`, which is unchanged).
+/// `MicStripState.silent`, which is unchanged). A UX trigger, not a claim.
 const double kHintMicDeafMarginDb = 6;
 
 /// One unheard note, as the hint logic sees it.
@@ -143,9 +149,9 @@ HearingHint selectHearingHint(HearingHintInput input) {
   if (input.micSilent) return HearingHint.micSilent;
   final recent = input.recent;
   // A trait "dominates" when at least kHintDominantShare of the recent
-  // unheard notes has it (never with an empty window).
+  // unheard notes has it (never with fewer than kHintMinNotes of them).
   bool dominant(bool Function(HearingObservation o) has) =>
-      recent.isNotEmpty &&
+      recent.length >= kHintMinNotes &&
       recent.where(has).length >= recent.length * kHintDominantShare;
   bool reasonIs(HearingObservation o, HearingReason a, [HearingReason? b]) =>
       o.reason == a || o.reason == b;

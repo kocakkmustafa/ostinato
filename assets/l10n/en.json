@@ -12069,14 +12069,13 @@
     "df0cf1db48b815d1": "Your parent or guardian approved. You can create your account now.",
     "43f870c1b952fe9d": "A decision was recorded for this request. An account can’t be created on this device.",
     "1b69de14b6c12434": "Microphone access is off, so I can't hear you. You can allow it in Settings.",
-    "10c05fd6d7c01e2f": "A headset microphone is in use, and the phone's own microphone hears the guitar better · unplug the headset or turn off Bluetooth.",
     "0b99ac31928993f0": "No sound seems to reach the microphone: make sure nothing covers it · if you like, stop here and check the setup.",
-    "ba27a9f03ac7166f": "The sound is loud enough to distort: move the phone a little farther from the guitar · or play a bit softer.",
     "206775105769c98d": "The app's own sound is reaching the microphone: lower the app volume · or use headphones.",
-    "fd7a82c4f3cd2fe7": "The room is a bit noisy for me: move somewhere quieter or reduce the background noise · if you like, stop here and check the setup.",
     "943733e99b563d9c": "Fast or closely spaced notes are hard for me to pick out: play them one by one, clearly · or lower the tempo if you like.",
-    "bab286bf69cdff21": "I'm having trouble hearing the notes start: bring the phone closer to the guitar · point its microphone toward the guitar.",
-    "2124cbbb84bd4ddf": "I can't hear you clearly: bring the phone a little closer · lower the app volume or use headphones.",
-    "87ab2253fd1c9ead": "Open Settings"
+    "ca1b083197439a36": "A headset microphone is in use, and the phone's own microphone hears you better · unplug the headset or turn off Bluetooth.",
+    "956f09e87944be2b": "The sound is loud enough to distort: move the phone a little farther away · or play a bit softer.",
+    "b8ddf48c044453bb": "The room is a bit noisy for me: move somewhere quieter · if you like, stop here and check the setup.",
+    "08857de03eb0d3b3": "I'm having trouble hearing the notes start: bring the phone closer to where you play · point its microphone toward the sound.",
+    "d22263fbf0adf9bb": "I can't hear you clearly: bring the phone a little closer · lower the app volume."
   }
 }

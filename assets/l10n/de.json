@@ -12069,14 +12069,13 @@
     "df0cf1db48b815d1": "Deine Eltern oder deine Erziehungsberechtigten haben zugestimmt. Du kannst jetzt dein Konto erstellen.",
     "43f870c1b952fe9d": "Für diese Anfrage wurde eine Entscheidung gespeichert. Auf diesem Gerät kann kein Konto erstellt werden.",
     "1b69de14b6c12434": "Der Mikrofonzugriff ist ausgeschaltet, deshalb kann ich dich nicht hören. Du kannst ihn in den Einstellungen erlauben.",
-    "10c05fd6d7c01e2f": "Ein Headset-Mikrofon wird verwendet, aber das Mikrofon des Telefons hört die Gitarre besser · zieh das Headset ab oder schalte Bluetooth aus.",
     "0b99ac31928993f0": "Am Mikrofon scheint kein Ton anzukommen: Achte darauf, dass nichts es verdeckt · wenn du magst, halte hier an und prüfe die Einrichtung.",
-    "ba27a9f03ac7166f": "Der Ton ist so laut, dass er verzerrt: Halte das Telefon etwas weiter von der Gitarre weg · oder spiel etwas leiser.",
     "206775105769c98d": "Der Ton der App selbst gelangt ins Mikrofon: Stell die Lautstärke der App leiser · oder nutze Kopfhörer.",
-    "fd7a82c4f3cd2fe7": "Der Raum ist für mich etwas laut: Geh an einen ruhigeren Ort oder verringere die Hintergrundgeräusche · wenn du magst, halte hier an und prüfe die Einrichtung.",
-    "943733e99b563d9c": "Schnelle oder dicht aufeinanderfolgende Töne kann ich schwer unterscheiden: Spiel sie einzeln und deutlich · oder senke bei Bedarf das Tempo.",
-    "bab286bf69cdff21": "Ich höre den Anfang der Töne nur schlecht: Halte das Telefon näher an die Gitarre · richte sein Mikrofon auf die Gitarre.",
-    "2124cbbb84bd4ddf": "Ich höre dich nicht deutlich: Halte das Telefon etwas näher · stell die App leiser oder nutze Kopfhörer.",
-    "87ab2253fd1c9ead": "Einstellungen öffnen"
+    "943733e99b563d9c": "Schnelle oder dicht aufeinanderfolgende Töne kann ich nur schwer unterscheiden: Spiel sie einzeln und deutlich · oder senke bei Bedarf das Tempo.",
+    "ca1b083197439a36": "Ein Headset-Mikrofon wird verwendet, aber das Mikrofon des Telefons hört dich besser · zieh das Headset ab oder schalte Bluetooth aus.",
+    "956f09e87944be2b": "Der Ton ist so laut, dass er verzerrt: Halte das Telefon etwas weiter weg · oder spiel etwas leiser.",
+    "b8ddf48c044453bb": "Der Raum ist für mich etwas laut: Geh an einen ruhigeren Ort · wenn du magst, halte hier an und prüfe die Einrichtung.",
+    "08857de03eb0d3b3": "Ich höre den Anfang der Töne nur schlecht: Halte das Telefon näher an die Stelle, an der du spielst · richte sein Mikrofon auf den Klang.",
+    "d22263fbf0adf9bb": "Ich höre dich nicht deutlich: Halte das Telefon etwas näher · stell die App leiser."
   }
 }

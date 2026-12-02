@@ -401,8 +401,9 @@ final class HearingMonitor {
   int get consecutiveUnheard => _consecutiveUnheard;
 
   /// Loudest filtered level since the room floor was known (OST-078); null
-  /// before. With [roomFloorDb] it tells a silent microphone from a quiet
-  /// player: it only reads, it never changes a mark.
+  /// before. Only the hint reads it (with [roomFloorDb]); it never changes a
+  /// mark. A learner who has not started playing yet also keeps it low, so the
+  /// hint wording stays a gentle "no sound seems to reach the microphone".
   double? peakLevelDb;
 
   final List<HearingObservation> _recent = [];
