@@ -151,10 +151,59 @@ def selftest() -> int:
     return 0
 
 
-def main() -> int:
+#: Gerçek ağaçta ayrıştırılması ZORUNLU yazı stili yardımcıları (`ostinato_theme.dart`;
+#: bu kod tabanındaki tek iki tipografi yardımcısı). Biri bulunamazsa tarayıcı
+#: hedefi KAÇIRMIŞTIR (yol, bildirim biçimi ya da yardımcı adı değişti).
+REQUIRED_HELPERS = ("hankenText", "monoText")
+
+#: SENTETİK POZİTİF KONTROL: renk varsayılanı ham hex olan bir `TextStyle`
+#: imzası. İmza taraması bunu İHLAL olarak yakalamıyorsa tarayıcı kördür.
+SYNTHETIC_BAD = "TextStyle _synth({Color c = Color(0xFF123456)}) => TextStyle(color: c);\n"
+SYNTHETIC_GOOD = "TextStyle _synth({Color c = OstinatoColors.ink}) => TextStyle(color: c);\n"
+
+
+def scan_signatures(src: str):
+    """(`TextStyle` DÖNDÜREN bildirimlerin adları, [(satır, ifade, ihlal_mi)]).
+
+    Saf işlev: hem gerçek ağaç hem sentetik kontrol aynı koddan geçer."""
+    names, defaults = set(), []
+    for d in TEXTSTYLE_DECL.finditer(src):
+        names.add(re.search(r"TextStyle\s+(\w+)", d.group(0)).group(1))
+        depth, i, n = 0, d.end() - 1, len(src)
+        while i < n:  # imzanın kapanış parantezini bul
+            if src[i] == "(":
+                depth += 1
+            elif src[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        signature = src[d.end():i]
+        line = src.count("\n", 0, d.start()) + 1
+        for c in COLOR_DEFAULT.finditer(signature):
+            expr = c.group(1).strip()
+            bad = bool(BARE_HEX.search(expr)) and not ALLOWED.search(expr)
+            defaults.append((line, expr, bad))
+    return names, defaults
+
+
+def synthetic_control():
+    """Sorun listesi (boş = tarayıcı canlı): kötü örnek İHLAL, iyi örnek TEMİZ."""
+    problems = []
+    _, bad = scan_signatures(SYNTHETIC_BAD)
+    if not (len(bad) == 1 and bad[0][2]):
+        problems.append("sentetik ham-hex imza İHLAL olarak yakalanmadı")
+    _, good = scan_signatures(SYNTHETIC_GOOD)
+    if not (len(good) == 1 and not good[0][2]):
+        problems.append("sentetik token imzası temiz sayılmadı")
+    return problems
+
+
+def main(lib=None) -> int:
+    lib = LIB if lib is None else Path(lib)
     violations = []
     checked = 0
-    for path in sorted(LIB.rglob("*.dart")):
+    for path in sorted(lib.rglob("*.dart")):
         # Tema dosyasının KENDİSİ token'ları TANIMLAR — hex orada yaşar.
         if path.name == "ostinato_theme.dart":
             continue
@@ -179,25 +228,16 @@ def main() -> int:
     # olarak o dışlamaydı: dosya PALETİ tanımladığı için muaftı, ama aynı
     # dosyadaki imza varsayılanları palet DEĞİL, paletin TÜKETİCİSİDİR.
     defaults_checked = 0
-    for path in sorted(LIB.rglob("*.dart")):
+    helpers_found = set()
+    files_scanned = 0
+    for path in sorted(lib.rglob("*.dart")):
+        files_scanned += 1
         src = strip_comments(path.read_text(encoding="utf-8"))
-        for d in TEXTSTYLE_DECL.finditer(src):
-            depth, i, n = 0, d.end() - 1, len(src)
-            while i < n:  # imzanın kapanış parantezini bul
-                if src[i] == "(":
-                    depth += 1
-                elif src[i] == ")":
-                    depth -= 1
-                    if depth == 0:
-                        break
-                i += 1
-            signature = src[d.end():i]
-            for c in COLOR_DEFAULT.finditer(signature):
-                expr = c.group(1).strip()
-                defaults_checked += 1
-                if not BARE_HEX.search(expr) or ALLOWED.search(expr):
-                    continue
-                line = src.count("\n", 0, d.start()) + 1
+        names, defaults = scan_signatures(src)
+        helpers_found |= names & set(REQUIRED_HELPERS)
+        for line, expr, bad in defaults:
+            defaults_checked += 1
+            if bad:
                 violations.append(
                     f"{path}:{line}: `TextStyle` imzasında metin rengi "
                     f"VARSAYILANI ham hex: {expr[:50]!r}. Çağrıların çoğu "
@@ -205,7 +245,7 @@ def main() -> int:
                     f"rengidir ve çağrı-yeri denetimi onu göremez (O-082).")
 
     # ── Tipografi: ham TextStyle yasak (yardımcıdan geç).
-    for path in sorted(LIB.rglob("*.dart")):
+    for path in sorted(lib.rglob("*.dart")):
         src = strip_comments(path.read_text(encoding="utf-8"))
         for m in RAW_TEXTSTYLE.finditer(src):
             line = src.count("\n", 0, m.start()) + 1
@@ -227,17 +267,35 @@ def main() -> int:
             f"VAKUM: yalnız {checked} metin-rengi çağrısı tarandı "
             f"(beklenen ≥30) — regex ya da yol kırılmış, hüküm GEÇERSİZ")
 
+    # ── İMZA TARAMASININ BOŞLUK DENETİMİ (OST-117, Yönetim kararı 2026-12-02).
+    # Kapı semantiği: "renk varsayılanlı imza SAYISI > 0" yerine (nüfus boşluğu)
+    # POZİTİF KONTROL + HEDEF KAPSAMA; gevşeme yok. Yeşil için üç koşul birden:
+    #   (1) sentetik ham-hex imza İHLAL olarak yakalanır (tarayıcı canlı),
+    #   (2) gerçek ağaçta zorunlu yardımcı imzaları (hankenText + monoText)
+    #       bulunup ayrıştırılır (tarayıcı hedefi kaçırmadı; taranan dosya > 0),
+    #   (3) ham-hex renk varsayılanlı imza 0 (yukarıdaki ihlal listesi).
+    # Gerçek ağaçta renk VARSAYILANLI imza sayısının 0 olması artık meşrudur:
+    # yardımcılar `Color? color` (varsayılansız) taşır, renk çağrı yerinden gelir.
+    for p in synthetic_control():
+        violations.append(f"SENTETİK POZİTİF KONTROL: {p} — tarayıcı kör, hüküm GEÇERSİZ")
+    if files_scanned == 0:
+        violations.append(f"VAKUM: {lib}/ altında hiç .dart dosyası yok — "
+                          f"tarayıcı hedefi kaçırdı")
+    missing = [h for h in REQUIRED_HELPERS if h not in helpers_found]
+    if missing:
+        violations.append(
+            f"VAKUM: yazı stili yardımcı imzası bulunamadı: {', '.join(missing)} "
+            f"(≥{len(REQUIRED_HELPERS)} beklenir) — tarayıcı hedefi kaçırdı")
+
     if violations:
         print(f"⛔ {len(violations)} TOKEN/TİPOGRAFİ İHLALİ:")
         for v in violations:
             print(f"   - {v}")
         return 1
-    if defaults_checked == 0:
-        print("⛔ VAKUM: hiçbir `TextStyle` imzasında renk varsayılanı "
-              "bulunamadı — O-082 geçişi boşa koştu, yeşili anlamsız")
-        return 1
     print(f"✅ renk+tipografi token kapısı TEMİZ — {checked} metin-rengi "
-          f"çağrısı + {defaults_checked} imza VARSAYILANI token'dan geliyor, "
+          f"çağrısı; {len(helpers_found)} yardımcı imzası ayrıştırıldı "
+          f"({', '.join(sorted(helpers_found))}); renk varsayılanlı imza "
+          f"{defaults_checked} (ham hex 0); sentetik pozitif kontrol yakaladı; "
           f"ham `TextStyle` yok")
     return 0
 

@@ -159,19 +159,27 @@ def detect(prod_sources):
 #
 # ⚠️ Bu bir MUAFİYET değil, KARAR NOKTASI.
 DECLARED = {
-    "writeCallSites": 14,
+    "writeCallSites": 18,
     "writeFiles": ["age_gate_store.dart", "app_locale_preferences.dart",
                    "app_theme_preferences.dart",
-                   "guitar_journey_progress.dart", "onboarding_store.dart",
+                   "consent_token_store.dart", "encrypted_take_store.dart",
+                   "ghost_store.dart",
+                   "onboarding_store.dart",
                    "own_recording.dart", "own_recording_preference.dart",
                    "pose_model.dart", "practice_display_preferences.dart",
                    "practice_progress_store.dart",
                    "session_store.dart", "setup_profile_store.dart",
+                   "test_flow_store.dart",
                    "tuner_check_memory.dart", "weekly_goal_store.dart"],
     "userArtifactMayBePersisted": True,
     "userArtifactFiles": ["live_screen.dart", "review_screen.dart",
                           "session_store.dart"],
     "$why": (
+        "GÜNCEL ENVANTER 2026-12-02 (OST-070b, PR #134): "
+        "`guitar_journey_progress.dart` (yazılı gitar yolu ilerlemesi) KALDIRILDI "
+        "(−158 satır); yazma çağrısı 19→18, yazan dosya 18→17. Yeni saklama "
+        "davranışı eklenmez, bir yazıcı silinir; aşağıdaki 2026-10-16 satırı "
+        "tarihsel kayıttır. "
         "GÜNCEL ENVANTER 2026-11-02 (FK4 / plan F2.7): "
         "`practice/display/practice_display_preferences.dart` uygulama "
         "düzeyinde `ostinato.practice_display.v1.json` yazar: şema sürümü + "
@@ -378,6 +386,35 @@ WRITE_CLASSES = {
         "bundle değil YOL istiyor (`resolveFilePath`, dosya varsa yeniden "
         "yazmaz). Kullanıcı üretimi DEĞİL: silinse uygulama onu paketten "
         "yeniden açar, hiçbir bilgi kaybolmaz."),
+    "consent_token_store.dart": (
+        "CİHAZ BEKLEME JETONU (ADR-008 §6-6; envanter 2026-12-02, OST-117) — "
+        "13 yaş altı veli izni akışının rastgele cihaz jetonu "
+        "(`ostinato.parental_consent_token.v1.json`) ve 'ret okundu' notu. "
+        "Jeton rastgeledir ve hiçbir çocuğa ait değildir; e-posta, doğum "
+        "tarihi, ülke veya hesap kimliği yazılmaz; sunucu yalnız SHA-256 "
+        "özetini tutar. Silinirse akış yeni jetonla baştan başlar; "
+        "kullanıcı emeği kaybolmaz."),
+    "encrypted_take_store.dart": (
+        "ŞİFRELİ KULLANICI KAYDI — YAZILDI AMA BAĞLI DEĞİL (OST-P0-08B; "
+        "envanter 2026-12-02, OST-117) — açıkça saklanmak istenen bir turun "
+        "sesi, AES-256-GCM ile şifreli `<id>.take` dosyası; anahtar "
+        "Keychain/Keystore'da. Kodda bu sınıfı çağıran yoktur ve "
+        "`RecordingRetentionPolicy` `persistentArchive`i hâlâ reddeder "
+        "(ham ses diske şifresiz yazılmaz, ağ yok). 2.0'da kalıcı kayıt "
+        "kapsam dışıdır; bağlanırsa bu girdi ve gizlilik beyanı birlikte "
+        "yeniden yazılır."),
+    "ghost_store.dart": (
+        "KULLANICI DURUMU (OST-UX-05g; envanter 2026-12-02, OST-117) — Hayalet "
+        "düzeyi ve sayacı, hesabın kendi dizininde `ghost-screen.v1.json`; "
+        "ses, ölçüm değeri veya ders metni yok; V1PracticeRecord'a, kapıya "
+        "ve eşiklere yazılmaz; okuma sorunu = 'öğrenme düzeyi, öneri yok'. "
+        "Hesap veri silme bu dosyayı da siler. Silinirse düzey baştan başlar."),
+    "test_flow_store.dart": (
+        "KULLANICI ÜRETİMİ (envanter 2026-12-02, OST-117) — bölüm testinde "
+        "ders başına bölüm sonuçları: bölüm sırası, geçti/kaldı ve zaman "
+        "(geçilen bölüm sonradan geri alınmaz). Ses veya ölçüm değeri yok; "
+        "hesabın kendi dizininde, hesap veri silme siler. Silinirse bölüm "
+        "testi ilerlemesi baştan başlar."),
     "session_store.dart": (
         "KULLANICI ÜRETİMİ (D14, 2026-08-16) — her pratik oturumunun "
         "ÖZETİ (ders/çalgı kimliği, süre, bant-içi sayaçları, zaman "
