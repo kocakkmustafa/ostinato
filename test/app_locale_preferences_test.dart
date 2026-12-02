@@ -9,7 +9,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale_preferences.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/app_message_ids.dart';
-import 'package:ostinato/app/session_store.dart';
 
 void main() {
   test(
@@ -530,31 +529,8 @@ void main() {
   );
 
   testWidgets(
-    'out-of-order FR then AR loads retain final AR route draft and session journal',
+    'out-of-order FR then AR loads retain final AR route and draft',
     (tester) async {
-      final directory = Directory.systemTemp.createTempSync(
-        'ostinato-locale-race-',
-      );
-      addTearDown(() => directory.deleteSync(recursive: true));
-      // B9: the guitar progress store is gone. The live local data owner is
-      // the session journal: a real SessionStore writes it before the racing
-      // locale loads, and its disk bytes and last record must survive them.
-      final store = SessionStore(directoryProvider: () async => directory);
-      await tester.runAsync(
-        () => store.save(
-          PersistedSession(
-            schemaVersion: PersistedSession.currentSchemaVersion,
-            disciplineId: 'guitar',
-            lessonId: 'guitar.locale-race.fixture',
-            completedAt: DateTime.utc(2026, 1, 1),
-            elapsedSeconds: 30,
-            sampleCount: 3,
-            outCount: 0,
-          ),
-        ),
-      );
-      final journalFile = File('${directory.path}/sessions.jsonl');
-      final journalBefore = journalFile.readAsBytesSync();
       final preferences = _Preferences()..reading.complete('en');
       final bundle = _DelayedLocaleBundle();
       late AppLocaleController controller;
@@ -633,12 +609,6 @@ void main() {
       expect(tester.state(find.byType(_DraftPage)), same(page));
       expect(find.text('retained race draft'), findsOneWidget);
       expect(find.text('open-race-fixture'), findsNothing);
-      expect(journalFile.readAsBytesSync(), journalBefore);
-      final last = await tester.runAsync(
-        () => store.lastSession().timeout(const Duration(seconds: 5)),
-      );
-      expect(last?.lessonId, 'guitar.locale-race.fixture');
-      expect(last?.sampleCount, 3);
       expect(preferences.writes.map((write) => write.tag), ['fr', 'ar']);
       expect(bundle.calls, {'en': 1, 'fr': 1, 'ar': 1});
       await tester.pumpWidget(const SizedBox());

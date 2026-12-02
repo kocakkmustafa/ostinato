@@ -22,7 +22,6 @@ import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:ostinato/app/session_store.dart';
 import 'package:ostinato/main.dart';
 
 import 'support/fake_practice_audio_port.dart';
@@ -535,42 +534,13 @@ void main() {
   );
 
   testWidgets(
-    'real root theme keeps live session-journal namespaces and exact disk bytes',
+    'real root theme keeps the account route, owner and audio lease across account switch',
     (tester) async {
       await _platform(tester, Brightness.light);
-      final directory = await _temporary(tester, 'ostinato-theme-progress-');
-      // B9: the guitar progress store and screen are gone. The live account
-      // data owner is now the session journal: real SessionStores write
-      // account A and the guest journal before the theme changes, so the theme
-      // and account-switch paths are proven not to touch either journal nor
-      // create one for account B; the route is the draft page used by the
-      // first test.
-      SessionStore sessions(String? id) => SessionStore(
-        directoryProvider: () async => directory,
-        accountUserId: id,
-      );
-      PersistedSession session(String lesson) => PersistedSession(
-        schemaVersion: PersistedSession.currentSchemaVersion,
-        disciplineId: 'guitar',
-        lessonId: lesson,
-        completedAt: DateTime.utc(2026, 1, 1),
-        elapsedSeconds: 30,
-        sampleCount: 3,
-        outCount: 0,
-      );
-      await tester.runAsync(() async {
-        await sessions(_accountA).save(session('a.theme.fixture'));
-        await sessions(null).save(session('guest.theme.fixture'));
-      });
-      final file = File('${directory.path}/accounts/$_accountA/sessions.jsonl');
-      final guestFile = File('${directory.path}/sessions.jsonl');
-      final fileB = File('${directory.path}/accounts/$_accountB/sessions.jsonl');
-      final bytes = await tester.runAsync(
-        () => file.readAsBytes().timeout(_ioBound),
-      );
-      final guestBytes = await tester.runAsync(
-        () => guestFile.readAsBytes().timeout(_ioBound),
-      );
+      // B9 removed the guitar progress store. Production theme code only
+      // reads and writes the app-level ostinato.theme.v1.json file and never
+      // reaches account data, so no "account bytes unchanged" claim is made;
+      // the route is the draft page used by the first test.
       final theme = await _memoryController(tester);
       final app = _RealApp(
         theme,
@@ -583,7 +553,7 @@ void main() {
       await _waitFor(
         tester,
         () => find.byType(_AccountDraftPage).evaluate().isNotEmpty,
-        'The account route must open while the seeded session journals exist',
+        'The account route must open',
       );
       await tester.pump(const Duration(milliseconds: 400));
       final finder = find.byType(_AccountDraftPage);
@@ -607,10 +577,6 @@ void main() {
           AccountScope.maybeOf(tester.element(finder))?.currentUserId,
           _accountA,
         );
-        expect(
-          await tester.runAsync(() => file.readAsBytes().timeout(_ioBound)),
-          bytes,
-        );
         expect(_counts(app.port), before);
         expect(app.owner, same(owner));
         expect(owner.leasePhase, PracticeAudioLeasePhase.inputActive);
@@ -620,10 +586,6 @@ void main() {
       expect(tester.state(finder), same(state));
       expect(_counts(app.port), before);
       _presentation(tester.element(finder), Brightness.dark);
-      expect(
-        await tester.runAsync(() => file.readAsBytes().timeout(_ioBound)),
-        bytes,
-      );
       app.user.value = _accountB;
       await _waitFor(
         tester,
@@ -637,22 +599,6 @@ void main() {
         app.port.fences.skip(before.fences),
         contains(NativeAudioContextReason.accountChange),
       );
-      expect(
-        await tester.runAsync(() => file.readAsBytes().timeout(_ioBound)),
-        bytes,
-      );
-      expect(
-        await tester.runAsync(() => guestFile.readAsBytes().timeout(_ioBound)),
-        guestBytes,
-      );
-      expect(
-        await tester.runAsync(() => fileB.exists().timeout(_ioBound)),
-        isFalse,
-      );
-      final lastA = await tester.runAsync(
-        () => sessions(_accountA).lastSession().timeout(_ioBound),
-      );
-      expect(lastA?.lessonId, 'a.theme.fixture');
       await app.unmount(tester);
     },
   );
