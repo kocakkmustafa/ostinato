@@ -327,7 +327,10 @@ Okuma: **sınıf paydaları ayrıdır.** "Doğru akortlu" oranının paydası ya
 
 **Ön ölçümden gelen genişlikler** (ÖN · görülmüş veri · cihaz değil; tablolar: [`reports/OST-009-on-olcum-2026-12-02.md`](reports/OST-009-on-olcum-2026-12-02.md)):
 
-[ÖN-SAYILAR]
+- **GuitarSet (nota, 60 kayıt, 6 çalgıcı; yoğun solo hatlar):** doğru hedefte doğru %47,9 [%45,9–%49,9] (n = 2397; yarı genişlik %2,0); birleşik yanlış kabul %2,5 [%1,9–%3,2] (59/2397; yarı genişlik %0,7); **izole alt küme n = 40: doğru %55,0 [%39,8–%69,3] (yarı genişlik %14,8)**, yanlış kabul 0/40 → **üst sınır %8,8** (n = 40 ile %5 kanıtlanamaz). Bu, yukarıdaki yarı genişlik tablosunu doğrular: n ≈ 32–40'ta, beklenen oran 0,9 ya da altındaysa yarı genişlik %10'un altına inmez.
+- **GuitarSet onset:** F = 0,733 [0,696–0,770] (küme 60); eşleşenlerde |hata| p95 17,3 ms [16,6–17,9].
+- **Sentetik akort (hücre başına 54 olay, 3 alış):** akortsuz sınıfta (n = 36) yanlış "akortlu" 0/36 → üst sınır %9,6; akortlu sınıfta (n = 18) "akortlu" denen 18/18 → alt sınır %82,4; yani tek alışlı hücrede n = 18/36 ile bu oranlar bile yetersiz veri sınırındadır (§13 tablosu). |hata| p95'in küme bootstrap GA'sı yalnız 3 kümeyle hesaplandığı için **güvenilir değildir**; H1'de blok kümesi (plan §4) bu yüzden zorunludur.
+- **"Duyulamadı" ÖN'de %49,6'dır ve H1'e taşınmaz** (yoğunluk, zayıf atak ve dosya kenarı etkileri; ayrıştırma: ön ölçüm raporu §3.1). B bölümü izole olduğundan ÖN'deki en yakın alt küme (izole, dosya kenarı dışı) n = 27'de %81,5 doğru; H1 beklentisi ÖN'den çıkarılmaz.
 
 **Ek alış kuralı:** yok. Önceki taslaktaki genel "ek alış (T2/T3)" kuralı **kaldırıldı** (H-10: yalnız ana hücreler üç alışlıdır). Tek istisna: plan §8'deki "ana hücrede n < 73" durumunda Orchestration'a sorulur.
 

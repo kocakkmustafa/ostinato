@@ -41,7 +41,7 @@ Düzenek: `tool/ost009/metrics.dart`; sayılar `test/ost009_eval_test.dart` ile 
 ## 5. Eşik önerme kuralı (veri görülmeden sabit)
 Her **destekli** hücre (§6) ve her ölçüt için GA hesaplanır; ölçütün "yönü" şudur:
 - **"En az" ölçütleri** (doğru kabul N1, doğru "akortlu" A4, doğru hüküm A4, tel kilidi A5, ON1 F): önerilen taban = **desteklenen en kötü hücrenin GA ALT sınırı, %5 adımla AŞAĞI yuvarlanmış**.
-- **"En çok" ölçütleri** (\|hata\| p95 A1 ve ON2, ilk okuma süresi A3, ret A2, yanlış kabul N4, yanlış "akortlu" ve yanlış yön A4, yanlış ret N2): önerilen tavan = **desteklenen en kötü hücrenin GA ÜST sınırı, yukarı yuvarlanmış** (adım: cent için 0,5 c; ms için 5 ms; oran için %1 — **bu oran adımı emirde yok, Orchestration onayı bekler**).
+- **"En çok" ölçütleri** (\|hata\| p95 A1 ve ON2, ilk okuma süresi A3, ret A2, yanlış kabul N4, yanlış "akortlu" ve yanlış yön A4, yanlış ret N2, **duyulamadı N3** (kullanılabilirlik göstergesi: hata sayılmaz ve kapıya girmez; yalnız K6'ya "çekimserlik tavanı" önerisi için; Ostinato Yönetim isteği 2026-12-02)): önerilen tavan = **desteklenen en kötü hücrenin GA ÜST sınırı, yukarı yuvarlanmış** (adım: cent için 0,5 c; ms için 5 ms; oran için %1 — **bu oran adımı emirde yok, Orchestration onayı bekler**).
 - Öneri her satırda **dayandığı hücre ve GA ile** yazılır. Kurala uymayan, elle seçilmiş sayı yazılmaz. **Yazılan sayı, hücre n'sinin kanıtlayabildiği sınırı (§8 erişilebilirlik tablosu) aşamaz**: tek alışlı hücrede (B = 32 nota) örneklemin desteklemediği sıkılıkta eşik yazılmaz.
 
 ## 6. Destek kuralı
