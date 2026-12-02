@@ -40,3 +40,10 @@ codegen-units = 1
 # ayıklama bilgisi atılır, sembol tablosu kalır. Android/iOS tarafı ayrıca
 # kendi strip adımını uygular; R0 ikisini de ölçer.
 strip = "debuginfo"
+
+# OST-063 (R1): eşitlik altyapısı `rust/parity` ayrı bir çalışma alanı üyesidir
+# (Rust Planı §3 crate bölünmesine ilk adım). Kök paket (`ostinato_native`) ve
+# `hook/build.dart` `cratePath` DEĞİŞMEZ; parity yalnız test hedefidir.
+[workspace]
+members = [".", "parity"]
+resolver = "2"
