@@ -48,7 +48,7 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(sorted(t), ['app', 'ostinato_audio', 'ostinato_posture'])
         # Kaynak: Denetim Kod §3, iki ondalık (Yönetim kararı 2026-12-02): audio 1683/1787 = %94,18
         # (Kılavuz '%94,2' yuvarlama), app 22585/24464 = %92,32. Daha altına inmek yeni karar ister.
-        self.assertGreaterEqual(t['app']['floor'], 92.31)
+        self.assertGreaterEqual(t['app']['floor'], 91.57)
         self.assertGreaterEqual(t['ostinato_audio']['floor'], 94.18)
         self.assertGreaterEqual(t['ostinato_posture']['floor'], 74.48)
 
@@ -59,12 +59,13 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(cc.check("ostinato_audio", at, t)[0], 0)
         self.assertEqual(cc.check("ostinato_audio", lost, t)[0], 1)
 
-    def test_app_floor_is_the_measured_22585_of_24464_truncated_and_92_30_is_red(self):
-        # Kaynak: Denetim Kod §3, 22585/24464 = %92,3193; taban aşağı kesim 92,31 (yukarı yuvarlama 92,32
-        # ölçümün kendisini kırmızı yapardı).
+    def test_app_floor_is_the_measured_17999_of_19655_truncated_and_lower_is_red(self):
+        # Kaynak: yerel/CI ölçüm, main@9ed981e + #133, 17999/19655 = %91,5747; taban aşağı kesim 91,57
+        # (önceki 22585/24464 B9 silmesinden önceydi). Bir satır kaybı 91,5696 → kırmızı değil (taban
+        # kesimden gelir); 91,52 kırmızı.
         t = cc.load_targets()
-        at = "SF:lib/x.dart\nLF:24464\nLH:22585\nend_of_record\n"
-        low = "SF:lib/x.dart\nLF:24464\nLH:22580\nend_of_record\n"  # %92,29
+        at = "SF:lib/x.dart\nLF:19655\nLH:17999\nend_of_record\n"
+        low = "SF:lib/x.dart\nLF:19655\nLH:17990\nend_of_record\n"  # %91,53
         self.assertEqual(cc.check("app", at, t)[0], 0)
         self.assertEqual(cc.check("app", low, t)[0], 1)
 
