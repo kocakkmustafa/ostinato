@@ -18,9 +18,17 @@ import 'package:ostinato_audio/ostinato_audio.dart';
 
 import 'dsp_test_support.dart';
 
+/// Aynı denetimler iki çalıştırıcıyla koşar: gerçek `Isolate.run` (ürün yolu)
+/// ve satır içi (kapsama yalnız ana isolate'ı görür; gövdeler orada da koşmalı).
 void main() {
-  const analyzer = DartAudioAnalyzer();
+  group('Isolate.run (varsayılan)', () => suite(const DartAudioAnalyzer()));
+  group(
+    'satır içi çalıştırıcı',
+    () => suite(const DartAudioAnalyzer(offMain: inlineRun)),
+  );
+}
 
+void suite(DartAudioAnalyzer analyzer) {
   group('analyzeTuner ↔ analyzeTunerBuffer', () {
     Future<void> same(
       List<double> samples, {

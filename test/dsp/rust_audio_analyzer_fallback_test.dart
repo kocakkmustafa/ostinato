@@ -207,6 +207,15 @@ void main() {
     },
   );
 
+  test('varsayılan yükleyici + native: ana makinede yükleme başarısız olsa da '
+      'olmasa da sonuç yedekten gelir', () async {
+    final fallback = SentinelAnalyzer();
+    final a = RustAudioAnalyzer(fallback: fallback);
+    await expectAllFromSentinel(a);
+    expect(fallback.calls, 5);
+    expect(a.fallbackCount, 5);
+  });
+
   test('yedeğin KENDİ hatası maskelenmez: dışarı çıkar', () async {
     final boom = StateError('yedek de patladı');
     final a = RustAudioAnalyzer(

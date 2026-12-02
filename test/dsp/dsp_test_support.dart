@@ -11,6 +11,7 @@
 // - test/guitar_note_observation_test.dart (measureSessionTuning girdisi),
 // - test/practice_judge_test.dart (take/request),
 // - test/ost_p0_02_sample_rate_test.dart (loopback tıklamalı kayıt).
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -158,6 +159,11 @@ CalibrationRecording recording(Float64List s, int rate) => CalibrationRecording(
   anchorUs: 500000,
   framesPerBeat: calibrationFramesPerBeat(rate),
 );
+
+/// `DartAudioAnalyzer(offMain:)` için satır içi çalıştırıcı: kapsama ölçümü yalnız
+/// ana isolate'ı görür, bu yüzden saf işlev gövdeleri testte burada da koşar.
+Future<R> inlineRun<R>(FutureOr<R> Function() computation) async =>
+    computation();
 
 // --- Alan-alan karşılaştırıcılar ------------------------------------------
 
