@@ -64,6 +64,26 @@ Finder get stageSettled => find.byWidgetPredicate(
   description: 'a settled stage (headline, load error or no-lesson)',
 );
 
+/// After a layer was opened: wait, in real time (bounded), until the "My path"
+/// layer has left its loading view (it reads the stores again). Does nothing
+/// when that layer is not on screen. Condition, not a fixed number of rounds.
+Future<void> settleLayerLoads(WidgetTester t, {int rounds = 120}) async {
+  final loading = find.byKey(const Key('stage-path-loading'));
+  for (var i = 0; i < rounds && loading.evaluate().isNotEmpty; i++) {
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await t.pump(const Duration(milliseconds: 100));
+  }
+  expect(
+    loading,
+    findsNothing,
+    reason:
+        'expected the "My path" layer to finish loading within '
+        '~${rounds / 10} s of real time',
+  );
+}
+
 /// After `pumpWidget`: if a stage is on screen, wait (real time, bounded) for
 /// it to leave its skeleton. Does nothing for other screens.
 Future<void> settleStageLoad(WidgetTester t) async {

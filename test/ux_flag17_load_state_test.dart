@@ -88,6 +88,7 @@ Future<void> _boot(
   for (var i = 0; i < 8; i++) {
     await t.pump();
   }
+  await settleStageLoad(t);
 }
 
 bool _playDisabled(WidgetTester t) =>

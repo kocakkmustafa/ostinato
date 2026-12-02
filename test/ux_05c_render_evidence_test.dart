@@ -214,10 +214,9 @@ void main() {
               catalog: Future<V1CourseCatalog>.value(
                 V1CourseCatalog([
                   for (final f
-                      in Directory('content/v1/ear')
-                          .listSync()
-                          .whereType<File>()
-                          .toList()
+                      in Directory(
+                          'content/v1/ear',
+                        ).listSync().whereType<File>().toList()
                         ..sort((a, b) => a.path.compareTo(b.path)))
                     if (f.path.endsWith('.json'))
                       V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
@@ -243,6 +242,7 @@ void main() {
     for (int i = 0; i < 4; i++) {
       await t.pump();
     }
+    await settleStageLoad(t);
     await t.tap(find.byKey(const Key('stage-handle-other')));
     await t.pumpAndSettle();
     if (state == 'katman') {

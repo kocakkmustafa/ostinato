@@ -255,6 +255,7 @@ Future<void> _boot(WidgetTester t, Widget w) async {
   await t.pump();
   await t.pump();
   await t.pump();
+  await settleStageLoad(t);
 }
 
 Future<void> _play(WidgetTester t) async {
@@ -1421,6 +1422,7 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await t.pump();
       }
+      await settleStageLoad(t);
     }
 
     Future<void> settle(WidgetTester t) async {
@@ -1911,6 +1913,7 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await t.pump();
       }
+      await settleStageLoad(t);
     }
 
     Future<void> settleReads(WidgetTester t) async {
@@ -1918,6 +1921,7 @@ void main() {
         await t.runAsync(() => Future<void>.delayed(Duration.zero));
         await t.pump(const Duration(milliseconds: 100));
       }
+      await settleLayerLoads(t);
     }
 
     Future<void> openPath(WidgetTester t) async {
@@ -2487,8 +2491,9 @@ void main() {
             wrap: (w) => withRepo(
               Builder(
                 builder: (c) => MediaQuery(
-                  data: MediaQuery.of(c)
-                      .copyWith(textScaler: const TextScaler.linear(1.3)),
+                  data: MediaQuery.of(
+                    c,
+                  ).copyWith(textScaler: const TextScaler.linear(1.3)),
                   child: w,
                 ),
               ),

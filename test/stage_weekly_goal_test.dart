@@ -183,6 +183,7 @@ Future<void> _settleReads(WidgetTester t) async {
     await t.runAsync(() => Future<void>.delayed(Duration.zero));
     await t.pump(const Duration(milliseconds: 100));
   }
+  await settleLayerLoads(t);
 }
 
 String _weeklyLine(WidgetTester t) =>

@@ -190,6 +190,7 @@ Widget _scope(Future<bool> Function(BuildContext)? guard, Widget child) =>
 Future<void> _settle(WidgetTester t) async {
   await t.pump();
   await t.pump(const Duration(milliseconds: 500));
+  await settleLayerLoads(t);
 }
 
 Future<void> _toggleShelf(WidgetTester t) async {

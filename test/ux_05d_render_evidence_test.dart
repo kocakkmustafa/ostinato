@@ -257,11 +257,13 @@ void main() {
     for (int i = 0; i < 4; i++) {
       await t.pump();
     }
+    await settleStageLoad(t);
     await t.tap(find.byKey(const Key('stage-handle-path')));
     for (int i = 0; i < 6; i++) {
       await t.runAsync(() => Future<void>.delayed(Duration.zero));
       await t.pump(const Duration(milliseconds: 150));
     }
+    await settleLayerLoads(t);
     final layer = t.getRect(
       find.descendant(
         of: find.byType(GlassLayer),

@@ -175,6 +175,7 @@ Future<void> _settleReads(WidgetTester t) async {
     await t.runAsync(() => Future<void>.delayed(Duration.zero));
     await t.pump(const Duration(milliseconds: 100));
   }
+  await settleLayerLoads(t);
 }
 
 RenderParagraph _paragraph(WidgetTester t, Finder text) =>

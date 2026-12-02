@@ -22,6 +22,7 @@ import 'package:ostinato/app/ui_copy.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 /// (layer, handle key, a key inside the layer, the name the layer shows)
@@ -93,6 +94,7 @@ Future<void> _settle(WidgetTester t) async {
     await t.runAsync(() => Future<void>.delayed(Duration.zero));
     await t.pump(const Duration(milliseconds: 500));
   }
+  await settleLayerLoads(t);
 }
 
 Future<void> _open(WidgetTester t, String handle, String inside) async {
@@ -221,7 +223,10 @@ void main() {
           final node = t.getSemantics(close);
           expect(node.flagsCollection.isButton, isTrue);
           expect(node.label, label);
-          expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+          expect(
+            node.getSemanticsData().hasAction(SemanticsAction.tap),
+            isTrue,
+          );
           expect(
             _withLabel(t, label),
             hasLength(1),
@@ -272,23 +277,29 @@ void main() {
           for (var i = 0; i < 12; i++) {
             await t.sendKeyEvent(LogicalKeyboardKey.tab);
             await t.pump();
-            expect(_focusIsInLayer(t), isTrue, reason: 'Tab #$i left the layer');
+            expect(
+              _focusIsInLayer(t),
+              isTrue,
+              reason: 'Tab #$i left the layer',
+            );
           }
           await down(t, rig);
         });
 
-        testWidgets('tap-target and label guidelines hold with the layer open',
-            (t) async {
-          final sem = t.ensureSemantics();
-          final rig = Rig05f();
-          await _boot(t, rig, catalog, tag: tag);
-          await _open(t, handle, inside);
-          await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
-          await expectLater(t, meetsGuideline(androidTapTargetGuideline));
-          await expectLater(t, meetsGuideline(iOSTapTargetGuideline));
-          sem.dispose();
-          await down(t, rig);
-        });
+        testWidgets(
+          'tap-target and label guidelines hold with the layer open',
+          (t) async {
+            final sem = t.ensureSemantics();
+            final rig = Rig05f();
+            await _boot(t, rig, catalog, tag: tag);
+            await _open(t, handle, inside);
+            await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
+            await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+            await expectLater(t, meetsGuideline(iOSTapTargetGuideline));
+            sem.dispose();
+            await down(t, rig);
+          },
+        );
       });
     }
   }
@@ -309,7 +320,9 @@ void main() {
     expect(await closeCentreFraction('ar'), lessThan(0.5));
   });
 
-  testWidgets('StageLayerChrome alone: name, scope and Close wiring', (t) async {
+  testWidgets('StageLayerChrome alone: name, scope and Close wiring', (
+    t,
+  ) async {
     final sem = t.ensureSemantics();
     final scope = FocusScopeNode();
     final closeFocus = FocusNode();

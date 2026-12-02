@@ -121,6 +121,7 @@ void main() {
     for (var i = 0; i < 4; i++) {
       await t.pump();
     }
+    await settleStageLoad(t);
     await t.tap(find.byKey(const Key('stage-handle-other')));
     await t.pumpAndSettle();
   }
