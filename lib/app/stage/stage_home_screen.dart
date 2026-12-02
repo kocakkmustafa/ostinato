@@ -954,6 +954,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
 
   Widget _earScreen() => V1PracticeListScreen(
     course: 'ear',
+    // The stage's own stores (when injected) like the guitar list: without
+    // them the list opens the device's real stores, whose async failure in a
+    // test lands in whatever case runs at that moment.
+    progressFactory: widget.progressFactory,
+    checksFactory: widget.checksFactory,
+    setupStore: widget.setupStore,
     onSessionFinished: (e) => _recordWeekly(e, PracticeCourse.ear),
   );
 

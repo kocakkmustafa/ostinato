@@ -293,4 +293,32 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await t.runAsync(rig.audio.dispose);
   });
+
+  testWidgets('OST-168: a run finished in the lesson list opened from "My '
+      'path" counts through the same recorder (guitar)', (t) async {
+    final rig = Rig05f();
+    final rec = _Recorder();
+    await boot05f(t, _stage(rig, catalog, rec));
+    await t.tap(find.byKey(const Key('stage-handle-path')));
+    await _settleReads(t);
+    final row = find.byKey(
+      Key('stage-path-lesson-${catalog.units.first.lessons.first.id}'),
+      skipOffstage: false,
+    );
+    await t.ensureVisible(row);
+    await t.pump();
+    await t.tap(row);
+    await _settleReads(t);
+    final cb = t
+        .widget<V1PracticeListScreen>(find.byType(V1PracticeListScreen))
+        .onSessionFinished;
+    expect(cb, isNotNull);
+    cb?.call(_event());
+    await _pumpFew(t);
+    expect(rec.calls, hasLength(1));
+    expect(rec.calls.single.course, PracticeCourse.guitar);
+    expect(rec.calls.single.lessonId, 'gtr-s1-m02-02');
+    await t.pumpWidget(const SizedBox());
+    await t.runAsync(rig.audio.dispose);
+  });
 }
