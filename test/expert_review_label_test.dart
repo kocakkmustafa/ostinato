@@ -20,13 +20,13 @@ const Map<String, String> _expected = {
   'de': 'Die Lektionsinhalte warten auf die Prüfung durch Fachleute.',
   'en': 'Lesson content is awaiting expert review.',
   'es-419': 'El contenido de las lecciones espera la revisión de especialistas.',
-  'fr': 'Le contenu des leçons attend une relecture par des spécialistes.',
+  'fr': "Le contenu des leçons attend d'être examiné par des spécialistes.",
   'hi': 'पाठों की सामग्री विशेषज्ञ समीक्षा की प्रतीक्षा में है।',
   'id': 'Isi pelajaran menunggu tinjauan ahli.',
   'it': 'I contenuti delle lezioni attendono la revisione di esperti.',
-  'ja': 'レッスンの内容は専門家による確認待ちです。',
-  'ko': '레슨 내용은 전문가 검토를 기다리고 있어요.',
-  'pl': 'Treść lekcji czeka na recenzję ekspertów.',
+  'ja': 'レッスンの内容は専門家によるレビュー待ちです。',
+  'ko': '레슨 내용은 전문가 검토를 기다리고 있습니다.',
+  'pl': 'Treść lekcji czeka na ocenę ekspertów.',
   'pt-BR': 'O conteúdo das lições aguarda a revisão de especialistas.',
   'tr': 'Ders içeriği uzman incelemesi bekliyor.',
   'zh-Hans': '课程内容正在等待专家审核。',
@@ -90,11 +90,11 @@ void main() {
 
   // ── No "expert-made" claim anywhere in the app text or the store listing ──
   final claimEn = RegExp(
-    r'(designed|created|written|built|crafted|developed|made|reviewed|approved|checked|vetted|endorsed|verified)\s+(by|with)\s+(\w+\s+)?(experts?|professionals?|teachers?|musicians?|masters?|specialists?)|expert[- ](designed|made|crafted|written|reviewed|approved|built|verified|curated)|(teacher|expert)[- ]approved',
+    r'(designed|created|written|built|crafted|developed|made|reviewed|approved|checked|vetted|endorsed|verified|validated|tested|taught|led|guided|backed|certified|curated|prepared|produced)\s+(by|with)\s+(\w+\s+){0,3}(experts?|professionals?|teachers?|musicians?|masters?|specialists?|educators?|instructors?|coaches|tutors?)|(expert|teacher|educator|instructor|musician)[- ](designed|made|crafted|written|reviewed|approved|built|verified|curated|led|taught|validated|certified|created|vetted)|passed\s+(an?\s+)?expert\s+review',
     caseSensitive: false,
   );
   final claimTr = RegExp(
-    r'uzman(lar)?\s+(tarafından|onaylı|onayladı|tasarladı|hazırladı|inceledi)|uzman(lar)?\s+(tasarımı|onayı)|öğretmen\s+(onaylı|tarafından)|müzisyenlerce|uzmanlarca',
+    r'uzman\w*\s+(\w+\s+)?(tarafından|onaylı|onayladı|tasarladı|hazırladı|inceledi|incelemesinden|kontrolünden|gözünden|onayından|ekip|kadro)|(öğretmen|eğitmen|müzisyen)\w*\s+(\w+\s+)?(tarafından|onaylı|onayladı|hazırladı|tasarladı)|(öğretmen|eğitmen|müzisyen|uzman)lerce|uzmanlarca|uzman(lar)?\s+(tasarımı|onayı)',
     caseSensitive: false,
   );
 
@@ -107,13 +107,19 @@ void main() {
     expect(hits, isEmpty);
   });
 
-  test('no store listing claims expert design, review or approval', () {
+  test('no store listing or store draft claims expert design or approval', () {
     final files = Directory('docs/store')
         .listSync()
         .whereType<File>()
-        .where((f) => RegExp(r'listing(\..+)?\.json$').hasMatch(f.path))
+        .where(
+          (f) =>
+              RegExp(r'listing(\..+)?\.json$').hasMatch(f.path) ||
+              f.path.endsWith('STORE-LISTING-TASLAK.md'),
+        )
         .toList();
-    expect(files, isNotEmpty);
+    // RELEASE-REVIEW.md is an internal review note that says expert approval
+    // is NOT given ("uzman onayı değildir"): not store text, not scanned.
+    expect(files.length, greaterThanOrEqualTo(15));
     final hits = <String>[];
     for (final f in files) {
       final text = f.readAsStringSync();
@@ -125,12 +131,83 @@ void main() {
     expect(hits, isEmpty);
   });
 
-  test('the claim patterns do catch a claim (the scan is not vacuous)', () {
-    expect(claimEn.hasMatch('Lessons designed by expert teachers'), isTrue);
-    expect(claimEn.hasMatch('Expert-reviewed lessons'), isTrue);
-    expect(claimTr.hasMatch('Uzmanlar tarafından hazırlandı'), isTrue);
-    expect(claimTr.hasMatch('öğretmen onaylı dersler'), isTrue);
-    expect(claimEn.hasMatch(_expected['en']!), isFalse);
-    expect(claimTr.hasMatch(_expected['tr']!), isFalse);
+  // The 13 hand-written store listings are not derived from the EN/TR pairs:
+  // none may name experts, teachers or instructors at all, in its own language.
+  const listingWords = <String, String>{
+    // The English file's internal notes say "teachers disagree" about posture
+    // angles (not a claim about our lessons), so "teacher" is not listed here;
+    // the claim patterns above still scan it.
+    'listing.json': r'expert|instructor|professional',
+    'listing.tr-TR.json': r'uzman|öğretmen|eğitmen',
+    'listing.ar.json': r'خبير|خبراء|معلم|مدرب|مدرّس',
+    'listing.de.json': r'Experte|Fachleute|Lehrer|Lehrkr|Trainer',
+    'listing.es-419.json': r'experto|especialista|profesor|maestro|instructor',
+    'listing.fr.json': r'expert|spécialiste|professeur|enseignant|moniteur',
+    'listing.hi.json': r'विशेषज्ञ|शिक्षक|प्रशिक्षक',
+    'listing.id.json': r'\bahli\b|\bguru\b|instruktur|pengajar',
+    'listing.it.json': r'espert|specialist|insegnant|maestr',
+    'listing.ja.json': r'専門家|先生|教師|講師',
+    'listing.ko.json': r'전문가|교사|선생|강사',
+    'listing.pl.json': r'ekspert|specjalist|nauczyc|instruktor',
+    'listing.pt-BR.json': r'especialista|professor|instrutor',
+    'listing.zh-Hans.json': r'专家|老师|教师|导师',
+  };
+  for (final entry in listingWords.entries) {
+    test('${entry.key} names no experts, teachers or instructors', () {
+      final text = File('docs/store/${entry.key}').readAsStringSync();
+      final hit = RegExp(entry.value, caseSensitive: false).firstMatch(text);
+      expect(hit?.group(0), isNull, reason: entry.key);
+    });
+  }
+
+  test('the claim patterns do catch claims (the scan is not vacuous)', () {
+    for (final s in [
+      'Lessons designed by expert teachers',
+      'Expert-reviewed lessons',
+      'Approved by leading music teachers',
+      'Designed by certified music teachers',
+      'Teacher-designed lessons',
+      'Expert-led course',
+      'Taught by experts',
+      'Tested by music educators',
+      'Built by music educators',
+      'Passed an expert review',
+    ]) {
+      expect(claimEn.hasMatch(s), isTrue, reason: s);
+    }
+    for (final s in [
+      'Uzmanlar tarafından hazırlandı',
+      'öğretmen onaylı dersler',
+      'Uzman incelemesinden geçti',
+      'Uzman ekip tarafından tasarlandı',
+      'Eğitmenlerce onaylandı',
+      'Öğretmenlerce hazırlandı',
+      'Uzman eğitmenler tarafından hazırlandı',
+      'Müzik öğretmenleri tarafından onaylı',
+      'Uzman gözünden geçti',
+    ]) {
+      expect(claimTr.hasMatch(s), isTrue, reason: s);
+    }
+  });
+
+  test('the claim patterns leave honest sentences alone', () {
+    for (final s in [
+      _expected['en']!,
+      'Stop rather than try to fix pain by an exercise. Persistent voice problems need appropriate professional advice; individual technique questions can go to a qualified voice teacher.',
+      'A teacher can help choose a starting span.',
+      'Trunk alignment — checked against 7 independent guitar teachers who agree to within 2.24 degrees.',
+      'Seek advice from a qualified healthcare professional.',
+      'Recorded teacher reference range',
+    ]) {
+      expect(claimEn.hasMatch(s), isFalse, reason: s);
+    }
+    for (final s in [
+      _expected['tr']!,
+      'Çalışırken ağrı olursa durun ve bir sağlık uzmanına danışın.',
+      'Sürerse uygun bir uzmana danış.',
+      'Eşikler varsayılandır; müzik öğretmeni incelemesi bekliyor.',
+    ]) {
+      expect(claimTr.hasMatch(s), isFalse, reason: s);
+    }
   });
 }
