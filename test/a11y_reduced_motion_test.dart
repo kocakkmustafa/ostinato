@@ -197,7 +197,12 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(t.binding.hasScheduledFrame, isFalse, reason: 'durağan');
-      expect(find.bySemanticsLabel(RegExp('.+')), findsWidgets);
+      // Durağan hâlde de ekran okuyucu "Yükleniyor" işaretini bulur (varsayılan
+      // dil: İngilizce).
+      final semantics = t.ensureSemantics();
+      await t.pump();
+      expect(find.bySemanticsLabel('Loading…'), findsOneWidget);
+      semantics.dispose();
     });
 
     testWidgets('OstinatoBusyBar: açıkken durağan', (t) async {
@@ -239,6 +244,23 @@ void main() {
             '(disableAnimations dinler): $offenders',
       );
     });
+
+    test(
+      'stage muaf listesi bayat değil: her giriş hâlâ belirsiz gösterge içerir',
+      () {
+        // Ayrı bilet kapanıp dosya düzelince girişin silinmesi gerekir; yoksa bu
+        // test kırılır (muafiyet kendiliğinden eskimez).
+        for (final path in _stageOwned.keys) {
+          final f = File(path);
+          expect(f.existsSync(), isTrue, reason: '$path yok: girişi sil');
+          expect(
+            RegExp(r'CircularProgressIndicator\(').hasMatch(_code(f)),
+            isTrue,
+            reason: '$path artık gösterge içermiyor: _stageOwned girişini sil',
+          );
+        }
+      },
+    );
 
     testWidgets('pratik dışı yüzeyler tek kaynak listesinde', (t) async {
       // Süreli/animasyonlu ilkel kullanan her pratik-dışı dosya
