@@ -410,8 +410,10 @@ void main() {
     // 12066 on main; OST-016 PR-2: +3 (welcomeBody twice: the first PR-2
     // wording stays as an orphan, then the final one; homeIntro once). The
     // old pairs stay as orphans because tool/build_message_ids.py only adds;
-    // OST-137 removes unused ids.
-    expect(appMessageIds, hasLength(12069));
+    // 12071 on main (OST-195 added 2); OST-137 (--prune --clusters A)
+    // removed 348 ids no source spells out (11723); OST-131 adds 7 settings
+    // reset/quarantine ids.
+    expect(appMessageIds, hasLength(11730));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
@@ -532,93 +534,92 @@ void main() {
     },
   );
 
-  testWidgets(
-    'out-of-order FR then AR loads retain final AR route and draft',
-    (tester) async {
-      final preferences = _Preferences()..reading.complete('en');
-      final bundle = _DelayedLocaleBundle();
-      late AppLocaleController controller;
-      final outerLocales = <Locale>[];
-      await tester.pumpWidget(
-        AppLocaleHost(
-          preferences: preferences,
-          translationBundle: bundle,
-          child: Builder(
-            builder: (context) {
-              controller = AppLocaleScope.maybeOf(context)!;
-              outerLocales.add(Localizations.localeOf(context));
-              return MaterialApp(
-                locale: Localizations.localeOf(context),
-                supportedLocales: ostinatoSupportedLocales,
-                localizationsDelegates: [
-                  AppTranslationsDelegate(bundle: bundle),
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                ],
-                home: Builder(
-                  builder: (context) => Scaffold(
-                    body: TextButton(
-                      onPressed: () => Navigator.of(context).push<void>(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const _DraftPage(),
-                        ),
+  testWidgets('out-of-order FR then AR loads retain final AR route and draft', (
+    tester,
+  ) async {
+    final preferences = _Preferences()..reading.complete('en');
+    final bundle = _DelayedLocaleBundle();
+    late AppLocaleController controller;
+    final outerLocales = <Locale>[];
+    await tester.pumpWidget(
+      AppLocaleHost(
+        preferences: preferences,
+        translationBundle: bundle,
+        child: Builder(
+          builder: (context) {
+            controller = AppLocaleScope.maybeOf(context)!;
+            outerLocales.add(Localizations.localeOf(context));
+            return MaterialApp(
+              locale: Localizations.localeOf(context),
+              supportedLocales: ostinatoSupportedLocales,
+              localizationsDelegates: [
+                AppTranslationsDelegate(bundle: bundle),
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              home: Builder(
+                builder: (context) => Scaffold(
+                  body: TextButton(
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const _DraftPage(),
                       ),
-                      child: const Text('open-race-fixture'),
                     ),
+                    child: const Text('open-race-fixture'),
                   ),
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         ),
-      );
-      await tester.pump();
-      expect(bundle.calls['en'], 1);
-      bundle.complete('en');
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('open-race-fixture'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'retained race draft');
-      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
-      final page = tester.state(find.byType(_DraftPage));
-      final frSave = controller.select('fr');
-      await tester.pump();
-      final arSave = controller.select('ar');
-      await tester.pump();
-      expect(bundle.calls.keys, containsAll(['en', 'fr', 'ar']));
-      expect(outerLocales.last, const Locale('en'));
-      preferences.writes.first.completion.complete();
-      await frSave;
-      await tester.pump();
-      preferences.writes.last.completion.complete();
-      await arSave;
-      bundle.complete('ar');
-      await tester.pumpAndSettle();
-      expect(outerLocales.last, const Locale('ar'));
-      bundle.complete('fr');
-      await tester.pumpAndSettle();
-      final field = tester.element(find.byType(TextField));
-      expect(controller.languageTag, 'ar');
-      expect(outerLocales, isNot(contains(const Locale('fr'))));
-      expect(outerLocales.last, const Locale('ar'));
-      expect(Localizations.localeOf(field), const Locale('ar'));
-      expect(AppTranslations.maybeOf(field)?.locale, const Locale('ar'));
-      expect(AppTranslations.maybeOf(field)?.text('Language', 'Dil'), 'اللغة');
-      expect(Directionality.of(field), TextDirection.rtl);
-      expect(
-        tester.state<NavigatorState>(find.byType(Navigator)),
-        same(navigator),
-      );
-      expect(tester.state(find.byType(_DraftPage)), same(page));
-      expect(find.text('retained race draft'), findsOneWidget);
-      expect(find.text('open-race-fixture'), findsNothing);
-      expect(preferences.writes.map((write) => write.tag), ['fr', 'ar']);
-      expect(bundle.calls, {'en': 1, 'fr': 1, 'ar': 1});
-      await tester.pumpWidget(const SizedBox());
-      expect(tester.takeException(), isNull);
-    },
-  );
+      ),
+    );
+    await tester.pump();
+    expect(bundle.calls['en'], 1);
+    bundle.complete('en');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('open-race-fixture'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'retained race draft');
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    final page = tester.state(find.byType(_DraftPage));
+    final frSave = controller.select('fr');
+    await tester.pump();
+    final arSave = controller.select('ar');
+    await tester.pump();
+    expect(bundle.calls.keys, containsAll(['en', 'fr', 'ar']));
+    expect(outerLocales.last, const Locale('en'));
+    preferences.writes.first.completion.complete();
+    await frSave;
+    await tester.pump();
+    preferences.writes.last.completion.complete();
+    await arSave;
+    bundle.complete('ar');
+    await tester.pumpAndSettle();
+    expect(outerLocales.last, const Locale('ar'));
+    bundle.complete('fr');
+    await tester.pumpAndSettle();
+    final field = tester.element(find.byType(TextField));
+    expect(controller.languageTag, 'ar');
+    expect(outerLocales, isNot(contains(const Locale('fr'))));
+    expect(outerLocales.last, const Locale('ar'));
+    expect(Localizations.localeOf(field), const Locale('ar'));
+    expect(AppTranslations.maybeOf(field)?.locale, const Locale('ar'));
+    expect(AppTranslations.maybeOf(field)?.text('Language', 'Dil'), 'اللغة');
+    expect(Directionality.of(field), TextDirection.rtl);
+    expect(
+      tester.state<NavigatorState>(find.byType(Navigator)),
+      same(navigator),
+    );
+    expect(tester.state(find.byType(_DraftPage)), same(page));
+    expect(find.text('retained race draft'), findsOneWidget);
+    expect(find.text('open-race-fixture'), findsNothing);
+    expect(preferences.writes.map((write) => write.tag), ['fr', 'ar']);
+    expect(bundle.calls, {'en': 1, 'fr': 1, 'ar': 1});
+    await tester.pumpWidget(const SizedBox());
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('language updates retain the current route and typed draft', (
     tester,

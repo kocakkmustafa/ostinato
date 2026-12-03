@@ -14,6 +14,7 @@ import 'package:supabase_flutter/supabase_flutter.dart'
 import 'account_connection.dart';
 import 'account_data_directory.dart';
 import 'account_ownership_epoch.dart';
+import 'account_root_files.dart';
 import 'age_gate_store.dart';
 import 'app_locale.dart';
 import 'app_locale_preferences.dart';
@@ -104,6 +105,9 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   final coordinator = AccountDeletionCoordinator.forRoot(supportRoot);
   final ageGate = AgeGateStore(directory: supportRoot);
   final consentTokens = ConsentTokenStore(directory: supportRoot);
+  // OST-044 (C), H-28: finish a restriction marker that account deletion could
+  // not write (fail-closed retry). Never throws, never invents a marker.
+  await settleDeviceRestriction(supportRoot);
   final ageBlocked = await ageGate.read();
   // DEN-KT-03 (OST-083): Ostinato opts into Core's membership cache. The last
   // server-verified answer lives in a file on the device (answer only, no

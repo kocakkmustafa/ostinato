@@ -21,10 +21,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "026413b228a9d16d": {
-      "etiket": "kisit",
-      "gerekce": "destek yok; \"kabul bekleniyor\" durum bildirimi, söz değil"
-    },
     "02bfa399ea5a53d4": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -36,14 +32,6 @@
     "032ef6620567271d": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "03e871028ab01543": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "042569cd3c5139ed": {
-      "etiket": "ders",
-      "gerekce": "lib/app/study_review_content.dart:127 (çalışma-kartı soru/cevabı; öğretim içeriği)"
     },
     "0457eb40f2874e1a": {
       "etiket": "ders",
@@ -93,19 +81,11 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "14191e634c7c5f45": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "1442b994035069b4": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "14466232e1238336": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "1483ce1670acf5cf": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -173,10 +153,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "232fe4a287e6a045": {
-      "etiket": "kisit",
-      "gerekce": "engel metni"
-    },
     "23949b19e0b774f4": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -198,10 +174,6 @@
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "27ab308edb61e587": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "27ae1459bc4ce49a": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -253,10 +225,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "2ef9438b4a4757fb": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "2fafee3326c3264d": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -290,10 +258,6 @@
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "36c022e05a4672b6": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "36eac3ea2c82c512": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -369,10 +333,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "46c390b402c9ee6c": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "4946070c4d71c84c": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -389,10 +349,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "4daa90081d3f5141": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "4dc4ec649a1a9412": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -400,10 +356,6 @@
     "50379b16cb3e91c2": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "503840cca53dc480": {
-      "etiket": "kisit",
-      "gerekce": "not open in this release"
     },
     "50b2e954b53ef2f7": {
       "etiket": "kisit",
@@ -445,10 +397,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "5b1d3648e4f2e700": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "5b75f096e0b8ea7f": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -458,10 +406,6 @@
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "5f2576692dccb917": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "5f7b3c17a141a697": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -521,10 +465,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "65b1965aa434bd3a": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "65c3746e35312a92": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -533,27 +473,15 @@
       "etiket": "kisit",
       "gerekce": "yalnız \"henüz/yet\""
     },
-    "69129b4a864e3911": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "6aff03eef9113152": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "6b1b2aa47b119ab1": {
-      "etiket": "kisit",
-      "gerekce": "ölçülmez, söz yok"
     },
     "6b3cf71abd00a655": {
       "etiket": "kisit",
       "gerekce": "test/v1_course_screen_test.dart:522-526 (held durumu etiketi, \"cannot be passed now\"); lib/app/practice/loop/v1_course_copy.dart:103; \"yet\" yalnız"
     },
     "6c2c63cf5487d260": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "6f213d593a11c10d": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -645,10 +573,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "837326c59ad36b92": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "84e96c1c3f5ad5d3": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -677,23 +601,11 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "8986dec9db2141dd": {
-      "etiket": "kisit",
-      "gerekce": "not wired in this build, söz yok"
-    },
     "8a03a39dce2b8965": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "8a6097dbe8465b73": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "8babe1ca76689169": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "8cae3a05aa05d083": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -714,10 +626,6 @@
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "8ede7010b5b246a9": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "8eea93dd03552434": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -757,10 +665,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "96325fcc00c08610": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "96720e2fa22f8a0c": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -777,10 +681,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "9af7a7330cd67b9d": {
-      "etiket": "kisit",
-      "gerekce": "not been verified, söz yok"
-    },
     "9b31d7bb6052ea18": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -790,14 +690,6 @@
       "gerekce": "No measured lessons in this build"
     },
     "9ba7e5ab32643e68": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "9c05ae5a00b84edf": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "9ca2b132f3ca2b3c": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -821,10 +713,6 @@
       "etiket": "kisit",
       "gerekce": "cannot measure yet yalnız yet"
     },
-    "a2ee86f2a3ee75be": {
-      "etiket": "kisit",
-      "gerekce": "not been verified, söz yok"
-    },
     "a5b97fed2cccfbf0": {
       "etiket": "kisit",
       "gerekce": "eksik ölçüm"
@@ -837,19 +725,7 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "a888cb2ab3ea96c4": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "a91163b17fce53bb": {
-      "etiket": "kisit",
-      "gerekce": "unavailable in this release"
-    },
     "ab15dda8f8830061": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "ac0cc8955ae163c0": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -913,10 +789,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "ba4fac85ae4e7e4f": {
-      "etiket": "kisit",
-      "gerekce": "yalnız \"henüz/yet\" (gerçek telefonda doğrulanmadı)"
-    },
     "bb154a7f4ec12033": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -930,10 +802,6 @@
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "be1d053e0ce0053e": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "bf9ccc33805d6037": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -985,10 +853,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "c3c713ddd837337c": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "c3dd0ec7c3f80c16": {
       "etiket": "kisit",
       "gerekce": "test/drill_heard_test.dart:86-92 (pitchDirection yalnız higher/lower/same); lib/app/drill/drill_generator.dart:885; \"yet\" yalnız"
@@ -1002,10 +866,6 @@
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "c6cd8f2e48939be9": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "c75cba800e45b811": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -1030,10 +890,6 @@
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "cacf58ba473b4279": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "cbb516c28bfd520e": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
@@ -1073,10 +929,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "d3671006de7d2426": {
-      "etiket": "kisit",
-      "gerekce": "engel metni (\"açmayız\" şimdiki karar)"
-    },
     "d42849c8f266dbef": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -1088,10 +940,6 @@
     "d5b7b315db051478": {
       "etiket": "kisit",
       "gerekce": "yalnız \"henüz/yet\""
-    },
-    "d60d05f657793491": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "d677b6116d0f71e4": {
       "etiket": "ders",
@@ -1125,17 +973,9 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "db0a204bbd114a6b": {
-      "etiket": "kisit",
-      "gerekce": "lib/app/practice/loop/v1_practice_list_screen.dart:776-791 (latency==null → metin, aksi halde gecikme gösterilir)"
-    },
     "db9b1ef787e761c2": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "dcc80d521759d7d1": {
-      "etiket": "kisit",
-      "gerekce": "lib/app/practice/loop/practice_rhythm_copy.dart:23; test/practice_rhythm_test.dart:286 \"uncalibrated: steady lag is absorbed...\""
     },
     "dcd0ea41a6d6a576": {
       "etiket": "ders",
@@ -1149,10 +989,6 @@
       "etiket": "kisit",
       "gerekce": "yalnız \"henüz/yet\""
     },
-    "dd9f090b5fd39dad": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "def5721114a6ee53": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -1164,14 +1000,6 @@
     "dfd20f5fe3ed7f0b": {
       "etiket": "kisit",
       "gerekce": "eksik ölçüm"
-    },
-    "e1e89541ff3f695f": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "e1fc96e24d7f7f01": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "e223d6255edff8c0": {
       "etiket": "ders",
@@ -1237,10 +1065,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "f1293ff0aeecfe01": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "f1442f5d66ad39fb": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -1265,14 +1089,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "f4983b080cc3e7c3": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "f4b3fcb7bc25be57": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "f4fa5a1fc0d21a5a": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -1280,10 +1096,6 @@
     "f7524a6170e55577": {
       "etiket": "kisit",
       "gerekce": "eksik ölçüm"
-    },
-    "f76208d1d17f7fa6": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "f90bafc885751253": {
       "etiket": "ders",
@@ -1297,19 +1109,11 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "fb19a47d7fa87709": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
     "fd0b7f05de38deae": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
     "fe6f49649fa0c23d": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "ff62ad67d8b31e96": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },

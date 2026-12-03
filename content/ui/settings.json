@@ -15,6 +15,41 @@
       "id": "aboutPosture",
       "en": "{v0} Lesson content is awaiting expert review. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.",
       "tr": "{v0} Ders içeriği uzman incelemesi bekliyor. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanızın altı okunmaz."
+    },
+    {
+      "id": "progressResetTitle",
+      "en": "Reset lesson progress",
+      "tr": "Ders ilerlemesini sıfırla"
+    },
+    {
+      "id": "progressResetBody",
+      "en": "Removes your lesson progress and self-checks from this device. This cannot be undone. Your account is not affected.",
+      "tr": "Ders ilerlemeni ve öz denetimlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez."
+    },
+    {
+      "id": "progressResetConfirm",
+      "en": "Reset progress",
+      "tr": "İlerlemeyi sıfırla"
+    },
+    {
+      "id": "progressResetCancel",
+      "en": "Cancel",
+      "tr": "Vazgeç"
+    },
+    {
+      "id": "progressResetDone",
+      "en": "Lesson progress reset.",
+      "tr": "Ders ilerlemesi sıfırlandı."
+    },
+    {
+      "id": "progressResetFailed",
+      "en": "Progress could not be reset. Try again.",
+      "tr": "İlerleme sıfırlanamadı. Tekrar dene."
+    },
+    {
+      "id": "progressQuarantined",
+      "en": "Your saved lesson progress could not be read, so the course starts from the beginning. The damaged file stays on this device and is not sent anywhere. You can reset progress in Settings.",
+      "tr": "Kayıtlı ders ilerlemen okunamadı, bu yüzden kurs baştan başlıyor. Hasarlı dosya bu cihazda kalır ve hiçbir yere gönderilmez. İlerlemeyi Ayarlar'dan sıfırlayabilirsin."
     }
   ]
 }
