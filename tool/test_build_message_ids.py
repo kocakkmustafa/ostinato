@@ -77,6 +77,13 @@ class DartLiteralsTest(unittest.TestCase):
         src = '''final a = 'Hi $name!'; final b = 'x ${y} z'; final c = 'a ' '$d'; final e = 'ok';'''
         self.assertEqual(ids.dart_literals(src), {'ok'})
 
+    def test_the_table_file_itself_is_never_a_source(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, 'a_copy.dart').write_text("const a = ('Used', 'Kullanılan');", 'utf-8')
+            Path(tmp, 'table.dart').write_text("const t = {('Dead', 'Ölü'): 'x'};", 'utf-8')
+            lits = ids.dart_root_literals(Path(tmp), exclude=Path(tmp, 'table.dart'))
+        self.assertEqual(lits, {'Used', 'Kullanılan'})
+
     def test_triple_quoted(self) -> None:
         src = "final a = '''line one\nline two''';"
         self.assertIn('line one\nline two', ids.dart_literals(src))
@@ -86,17 +93,22 @@ class PruneTest(unittest.TestCase):
     def setUp(self) -> None:
         self.text = ids.TABLE.read_text('utf-8')
 
-    def test_orphans_are_pairs_in_neither_source(self) -> None:
+    def test_orphans_are_pairs_whose_texts_no_source_spells_out(self) -> None:
         pairs = {('A', 'a'): '1', ('B', 'b'): '2', ('C', 'c'): '3', ('D', 'd'): '4'}
-        json_pairs = {('A', 'a'): '1'}
-        literals = {'B', 'b', 'C'}
-        self.assertEqual(ids.orphans(pairs, json_pairs, literals),
-                         {('C', 'c'): '3', ('D', 'd'): '4'})
+        strings = {'A', 'a', 'B', 'b', 'C'}
+        self.assertEqual(ids.orphans(pairs, strings), {('C', 'c'): '3', ('D', 'd'): '4'})
 
-    def test_both_halves_must_be_spelled_out(self) -> None:
+    def test_halves_may_come_from_different_sources_but_both_must_exist(self) -> None:
+        # EN from a JSON catalog, TR from a Dart map: the pair is composed at run time.
         pairs = {('Same', 'Aynı'): '1'}
-        self.assertEqual(ids.orphans(pairs, {}, {'Same'}), pairs)
-        self.assertEqual(ids.orphans(pairs, {}, {'Same', 'Aynı'}), {})
+        self.assertEqual(ids.orphans(pairs, {'Same'}), pairs)
+        self.assertEqual(ids.orphans(pairs, {'Same', 'Aynı'}), {})
+
+    def test_json_strings_collects_every_string_value(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, 'a.json').write_text(json.dumps(
+                {'x': {'en': 'One', 'tr': 'Bir'}, 'list': ['Two', {'k': 'Three'}], 'n': 3}), 'utf-8')
+            self.assertEqual(ids.json_strings(Path(tmp)), {'One', 'Bir', 'Two', 'Three'})
 
     def test_prune_table_drops_ids_and_keeps_the_rest_reproducible(self) -> None:
         pairs, plural = ids.parse(self.text)
