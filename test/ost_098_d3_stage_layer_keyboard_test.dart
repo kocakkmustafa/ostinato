@@ -195,9 +195,30 @@ void main() {
   ) async {
     final rig = Rig05f();
     await _boot(t, rig, catalog);
+    // Focus on a handle with no layer open: Esc changes nothing on the stage.
+    final handleNode = t
+        .widget<OutlinedButton>(find.byKey(const Key('stage-handle-path')))
+        .focusNode!;
+    handleNode.requestFocus();
+    await t.pump();
+    expect(handleNode.hasPrimaryFocus, isTrue);
+    await _esc(t);
+    expect(find.byType(StageHomeScreen), findsOneWidget);
+    expect(find.byType(GlassLayer), findsNothing);
+    expect(handleNode.hasPrimaryFocus, isTrue, reason: 'Esc moved focus');
+    // Positive control: a dismissible dialog IS closed by Esc (Esc reaches
+    // dialogs normally, with no layer open).
+    final context = t.element(find.byType(StageHomeScreen));
+    showDialog<void>(
+      context: context,
+      builder: (_) => const AlertDialog(content: Text('dismissible')),
+    );
+    await _settle(t);
+    expect(find.text('dismissible'), findsOneWidget);
+    await _esc(t);
+    expect(find.text('dismissible'), findsNothing, reason: 'Esc must reach it');
     // A dialog that Esc must not dismiss (barrierDismissible false), open on
     // top of the stage while no layer is open.
-    final context = t.element(find.byType(StageHomeScreen));
     showDialog<void>(
       context: context,
       barrierDismissible: false,
