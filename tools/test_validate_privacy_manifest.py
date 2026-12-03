@@ -15,6 +15,14 @@ class PrivacyManifestSummaryTest(unittest.TestCase):
     def setUp(self):
         manifest = Path(__file__).resolve().parent.parent / "ios/Runner/PrivacyInfo.xcprivacy"
         self.current_manifest = plistlib.loads(manifest.read_bytes())
+        # OST-058: these tests assume a base manifest WITHOUT required-reason
+        # categories ("undeclared", "empty collection", "benign code"). The real
+        # manifest now declares UserDefaults (CA92.1), so the base is made
+        # explicitly category-less here. Only the test base is isolated; the
+        # gate, its patterns and every assertion are unchanged. The real tree is
+        # still checked by `validate_privacy_manifest.py` itself.
+        self.real_manifest = copy.deepcopy(self.current_manifest)
+        self.current_manifest["NSPrivacyAccessedAPITypes"] = []
 
     def run_gate(self, manifest, source="final x = 1;"):
         in_memory_manifest = Mock()
