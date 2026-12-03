@@ -2,8 +2,8 @@
 // renk tersleme. Her animasyonlu yüzey `disableAnimations` dinler (yüzey
 // listesi × test); `boldText` çizilen yazıyı kalın yapar; `accessibleNavigation`
 // otomatik zamanlı akışı uzatır; fotoğraflı yüzey `invertColors`u dinler ya da
-// gerekçeli listededir. Pratik tarafı (`lib/app/practice/`) bu bilette yok:
-// orası "practice — ayrı iş" listesindedir (aşağıda `_practiceOwned`).
+// `InvertGuard` ile çift terslemeyi geri alır. OST-193: pratik (`lib/app/practice/`)
+// ve sahne yüzeyleri de aynı taramalara girer; eski muafiyet listeleri silindi.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -19,32 +19,6 @@ import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
-
-/// Pratik tarafı (Arayüz-5'in alanı, bu bilette DOKUNULMAZ): yüzey -> neden.
-const Map<String, String> _practiceOwned = <String, String>{
-  'lib/app/practice/loop/metronome_beat_view.dart':
-      'metronom: AnimatedContainer süresi disableAnimations dinlemiyor',
-  'lib/app/practice/loop/practice_loop_screen.dart':
-      'belirsiz ilerleme göstergesi (satır ~1618); Ticker zamanlama içindir, süs değil',
-  'lib/app/practice/loop/v1_practice_list_screen.dart':
-      '2 belirsiz ilerleme göstergesi (yükleme)',
-  'lib/app/practice/camera/mirror_camera.dart':
-      'CameraPreview: invertColors çift terslemesi yok',
-  'lib/app/practice/own_recording/own_take_player.dart':
-      'VideoPlayer: invertColors çift terslemesi yok',
-  'lib/app/practice/loop/practice_tab_strip.dart':
-      'TextPainter etiketi boldText dinlemiyor (doğrulamadım)',
-};
-
-/// Stage katmanı (Arayüz-5'in alanı, bu bilette DOKUNULMAZ; ayrı bilet): kalan
-/// belirsiz göstergeler. Yönetim kararı 2026-12-03.
-const Map<String, String> _stageOwned = <String, String>{
-  'lib/app/stage/path_layer.dart':
-      'satır ~84 CircularProgressIndicator: OstinatoBusy olmalı (ayrı bilet)',
-  'lib/app/stage/stage_home_screen.dart':
-      'satır ~1084 CircularProgressIndicator(strokeWidth: 2): OstinatoBusy '
-      '(strokeWidth: 2) olmalı (ayrı bilet)',
-};
 
 void _features(
   WidgetTester t, {
@@ -70,8 +44,6 @@ Iterable<File> _libFiles() => Directory('lib')
 
 String _code(File f) =>
     f.readAsLinesSync().where((l) => !l.trimLeft().startsWith('//')).join('\n');
-
-bool _practice(File f) => f.path.startsWith('lib/app/practice/');
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -213,16 +185,14 @@ void main() {
       expect(t.binding.hasScheduledFrame, isFalse, reason: 'durağan');
     });
 
-    test('pratik dışı kodda belirsiz ilerleme göstergesi yok', () {
+    test('kodda (pratik ve sahne dahil) belirsiz ilerleme göstergesi yok', () {
       final offenders = <String>[];
       final re = RegExp(r'(Circular|Linear)ProgressIndicator\(');
-      for (final f in _libFiles().where((f) => !_practice(f))) {
+      for (final f in _libFiles()) {
         if (f.path == 'lib/app/design/widgets.dart' ||
             f.path == 'lib/app/design/busy.dart') {
           continue;
         }
-        // Arayüz-5'in alanı (OST-174/178/173): bu bilette dokunulmaz, listede.
-        if (_stageOwned.containsKey(f.path)) continue;
         final src = _code(f);
         for (final m in re.allMatches(src)) {
           var depth = 1, i = m.end;
@@ -245,33 +215,17 @@ void main() {
       );
     });
 
-    test(
-      'stage muaf listesi bayat değil: her giriş hâlâ belirsiz gösterge içerir',
-      () {
-        // Ayrı bilet kapanıp dosya düzelince girişin silinmesi gerekir; yoksa bu
-        // test kırılır (muafiyet kendiliğinden eskimez).
-        for (final path in _stageOwned.keys) {
-          final f = File(path);
-          expect(f.existsSync(), isTrue, reason: '$path yok: girişi sil');
-          expect(
-            RegExp(r'CircularProgressIndicator\(').hasMatch(_code(f)),
-            isTrue,
-            reason: '$path artık gösterge içermiyor: _stageOwned girişini sil',
-          );
-        }
-      },
-    );
-
-    testWidgets('pratik dışı yüzeyler tek kaynak listesinde', (t) async {
-      // Süreli/animasyonlu ilkel kullanan her pratik-dışı dosya
-      // `disableAnimations`/`motionDuration` ile bağlanmış olmalı.
+    testWidgets('tüm yüzeyler (pratik dahil) tek kaynak listesinde', (t) async {
+      // Süreli/animasyonlu ilkel kullanan her dosya (pratik dahil)
+      // `disableAnimations`/`motionDuration` ile bağlanmış olmalı. `Ticker` ve
+      // `Timer` işlev zamanlamasıdır, süs değil: burada aranmaz (OST-193).
       final prim = RegExp(
         r'AnimationController|AnimatedContainer|AnimatedOpacity|AnimatedSwitcher|'
         r'AnimatedPositioned|AnimatedScale|AnimatedCrossFade|TweenAnimationBuilder|'
         r'animateToPage|animateTo\(',
       );
       final unlisted = <String>[];
-      for (final f in _libFiles().where((f) => !_practice(f))) {
+      for (final f in _libFiles()) {
         final src = _code(f);
         if (!prim.hasMatch(src)) continue;
         if (!src.contains('disableAnimations') &&
@@ -370,30 +324,26 @@ void main() {
   });
 
   group('invertColors', () {
-    test('fotoğraflı yüzey invertColors dinler ya da gerekçeli listede', () {
+    test('fotoğraflı yüzey (pratik dahil) invertColors dinler', () {
       final photo = RegExp(
         r'Image\.(asset|network|file|memory)\(|CameraPreview\(|VideoPlayer\(|Texture\(',
       );
       final bare = <String>[];
-      final listed = <String>{};
       for (final f in _libFiles()) {
+        // Yardımcının kendisi ters matrisi tanımlar.
+        if (f.path == 'lib/app/design/invert_guard.dart') continue;
         final src = _code(f);
         if (!photo.hasMatch(src)) continue;
-        if (src.contains('invertColors')) continue;
-        if (_practiceOwned.containsKey(f.path)) {
-          listed.add(f.path);
-        } else {
-          bare.add(f.path);
+        if (src.contains('invertColors') || src.contains('InvertGuard(')) {
+          continue;
         }
+        bare.add(f.path);
       }
       expect(
         bare,
         isEmpty,
         reason: 'invertColors dinlemeyen fotoğraflı yüzey: $bare',
       );
-      for (final p in listed) {
-        expect(_practiceOwned[p], isNotEmpty);
-      }
     });
 
     testWidgets('invertColors açıkken ana yüzeyler çizilir', (t) async {

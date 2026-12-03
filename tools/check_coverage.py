@@ -35,6 +35,18 @@ _HUNK = re.compile(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 # Lcov'da hiç kaydı olmayan (testlerce yüklenmemiş) dosyada koda SAYILMAYAN satırlar.
 _NON_CODE = re.compile(r"^\s*(//.*|[})\];,]*|import .*|export .*|part .*|library .*)$")
 
+# OST-225 (H-29): üretilmiş ileti kimliği haritası. Dosya yalnız const literal tutar (yürütülebilir satır yok),
+# bu yüzden lcov'da hiç `SF:` kaydı olmaz ve eklenen her harita girdisi "kapsanmamış" sayılırdı. Kural DAR:
+# YALNIZ bu yol, YALNIZ dosya lcov'da kaydı yokken, YALNIZ aşağıdaki iki girdi kalıbına uyan eklenen satırlar
+# kod sayılmaz; kapı sayıyı çıktıya açıkça yazar. Kalıplar üreticinin (tool/build_message_ids.py) çıktı
+# biçimine bağlı: kaçışlı dizge dilbilgisi, 16 onaltılık kimlik, tek satır; zincirli/sahte satır uymaz.
+MSGID_MAP_PATH = "lib/app/app_message_ids.dart"
+_STR = r'"(?:[^"\\$]|\\.)*"'  # kaçışsız `$` yok: Dart'ta `${…}` ifade çalıştırır; üretici `$`'ı `\$` yazar
+_MAP_ENTRY = re.compile(
+    rf'^\s*\({_STR},\s*{_STR}\):\s*"[0-9a-f]{{16}}",?$'                        # ("en", "tr"): "kimlik",
+    rf'|^\s*"[0-9a-f]{{16}}":\s*\{{(?:{_STR}:\s*(?:\d+|{_STR})(?:,\s*{_STR}:\s*(?:\d+|{_STR}))*)?\}},?$'  # "kimlik": {...},
+)
+
 
 def parse_lcov(text):
     """{SF: [LF, LH]} — aynı dosya birden çok kayıtta gelirse toplanır."""
@@ -176,11 +188,15 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum):
     Yürütülebilir = lcov'da `DA:` kaydı olan satır; diff'te eklenip DA'sı olmayan satır (yorum, `}`,
     bildirim) sayılmaz. Lcov'da hiç kaydı olmayan dosya (hiçbir test yüklememiş; yeni dosya):
     boş/yorum/`}`/import dışındaki eklenen satırlar KAPSANMAMIŞ sayılır (sessiz yeşil yok).
-    Yalnız `<root>/<prefix>` altındaki `.dart` dosyaları sayılır; test/ ve başka paket yok sayılır."""
+    Yalnız `<root>/<prefix>` altındaki `.dart` dosyaları sayılır; test/ ve başka paket yok sayılır.
+    OST-225 (H-29): `MSGID_MAP_PATH` lcov'da kaydı yokken iki harita girdisi kalıbına uyan eklenen satırlar
+    kod sayılmaz ve mesajda "app_message_ids.dart: N harita satırı kod sayılmadı" diye açıkça yazılır."""
     da = parse_da(lcov_text)
     base = "" if root in (".", "") else root.rstrip("/") + "/"
     cov = tot = 0
     rows = []
+    skipped_map = 0
+
     for path, added in sorted(parse_diff(diff_text).items()):
         if not path.startswith(base) or not path.endswith(".dart"):
             continue
@@ -190,6 +206,11 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum):
         if rel in da:
             code_lines = [(n, da[rel][n] > 0) for n, _ in added if n in da[rel]]
         else:
+            if path == MSGID_MAP_PATH:
+                entries = [n for n, body in added if _MAP_ENTRY.match(body)]
+                skipped_map += len(entries)
+                skip = set(entries)
+                added = [(n, body) for n, body in added if n not in skip]
             code_lines = [(n, False) for n, body in added if not _NON_CODE.match(body)]
         if not code_lines:
             continue
@@ -197,15 +218,19 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum):
         cov, tot = cov + c, tot + len(code_lines)
         miss = [n for n, hit in code_lines if not hit]
         rows.append((path, c, len(code_lines), miss, rel not in da))
+    # Sessiz geçiş yok: sayılmayan harita satırları her çıktıda (yeşil ya da kırmızı) açıkça yazılır.
+    note = (f" · {Path(MSGID_MAP_PATH).name}: {skipped_map} harita satırı kod sayılmadı"
+            if skipped_map else "")
     if tot == 0:
-        return 0, "✅ değişen yürütülebilir satır yok — değişen satır kapsaması uygulanmadı"
+        return 0, f"✅ değişen yürütülebilir satır yok — değişen satır kapsaması uygulanmadı{note}"
     pct = 100.0 * cov / tot
     if pct + 1e-9 < minimum:
         worst = "; ".join(
             f"{p} {c}/{t}{' (lcov kaydı yok)' if nolcov else ''} kapsanmayan satır {m[:8]}"
             for p, c, t, m, nolcov in rows if c < t)
-        return 1, (f"⛔ değişen satır kapsaması %{pct:.2f} < %{minimum:.2f} ({cov}/{tot} satır) — {worst}")
-    return 0, f"✅ değişen satır kapsaması %{pct:.2f} ≥ %{minimum:.2f} ({cov}/{tot} satır, {len(rows)} dosya)"
+        return 1, (f"⛔ değişen satır kapsaması %{pct:.2f} < %{minimum:.2f} ({cov}/{tot} satır) — {worst}{note}")
+    return 0, (f"✅ değişen satır kapsaması %{pct:.2f} ≥ %{minimum:.2f} "
+               f"({cov}/{tot} satır, {len(rows)} dosya){note}")
 
 
 def git_diff(ref, path):
