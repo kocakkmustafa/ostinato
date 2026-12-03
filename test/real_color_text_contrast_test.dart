@@ -262,9 +262,9 @@ void main() {
     ),
   );
 
-  testWidgets('(iii) kenarın ~%33\'ü açık gri bölge: KIRMIZI', (t) async {
+  testWidgets('(iii) kenarın ~%32\'ü açık gri bölge: KIRMIZI', (t) async {
     final handle = t.ensureSemantics();
-    await _pump(t, flat: _darkEnd, text: bandBeside(6));
+    await _pump(t, flat: _darkEnd, text: bandBeside(8));
     final double? worst = await RealColorTextContrastGuideline.worstRatio(
       t,
       find.text('DIL'),
@@ -278,9 +278,9 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('(iv) kenarın ~%11\'i açık gri bölge: GEÇER', (t) async {
+  testWidgets('(iv) kenarın ~%12\'i açık gri bölge: GEÇER', (t) async {
     final handle = t.ensureSemantics();
-    await _pump(t, flat: _darkEnd, text: bandBeside(2));
+    await _pump(t, flat: _darkEnd, text: bandBeside(3));
     final double? worst = await RealColorTextContrastGuideline.worstRatio(
       t,
       find.text('DIL'),

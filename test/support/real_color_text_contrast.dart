@@ -33,7 +33,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final class RealColorTextContrastGuideline extends AccessibilityGuideline {
@@ -248,6 +247,16 @@ _Measured? _measure(Element e, _Shot shot) {
   final RenderObject? ro = e.renderObject;
   if (ro is! RenderBox || !ro.hasSize) return null;
 
+  final double? size = style.fontSize;
+  final bool bold = style.fontWeight == FontWeight.bold;
+  final double effective = size ?? 12.0;
+  final double target =
+      (bold &&
+              effective >= MinimumTextContrastGuideline.kBoldTextMinimumSize) ||
+          effective >= MinimumTextContrastGuideline.kLargeTextMinimumSize
+      ? MinimumTextContrastGuideline.kMinimumRatioLargeText
+      : MinimumTextContrastGuideline.kMinimumRatioNormalText;
+
   final Matrix4 t = ro.getTransformTo(null);
   final Rect outer = MatrixUtils.transformRect(
     t,
@@ -270,6 +279,12 @@ _Measured? _measure(Element e, _Shot shot) {
     <double>[],
     <double>[],
     <double>[],
+  ];
+  final List<Map<int, List<double>>> byPos = <Map<int, List<double>>>[
+    <int, List<double>>{},
+    <int, List<double>>{},
+    <int, List<double>>{},
+    <int, List<double>>{},
   ];
   var pixelWorst = double.infinity;
   var samples = 0;
@@ -300,31 +315,77 @@ _Measured? _measure(Element e, _Shot shot) {
           ? 2
           : 3;
       strips[side].add(rr);
+      // Kenar-hizalı konum (üst/alt: x, sol/sağ: y). Köşe kareleri (kutunun
+      // x/y aralığı dışı) konum kümesine GİRMEZ: yuvarlak köşede görünen sayfa
+      // zemini "kesintisiz bölge" sayılmasın; yine de kenar medyanına girer.
+      final bool horizontal = side < 2;
+      final bool inSpan = horizontal
+          ? cx >= inner.left && cx < inner.right
+          : cy >= inner.top && cy < inner.bottom;
+      if (inSpan) {
+        (byPos[side].putIfAbsent(horizontal ? x : y, () => <double>[])).add(rr);
+      }
       samples++;
     }
   }
   // Halka ekran dışında/boş: ölçülemedi (fail-closed).
   if (samples == 0) return null;
   double? worst;
-  for (final List<double> s in strips) {
+  for (var side = 0; side < 4; side++) {
+    final List<double> s = strips[side];
     if (s.isEmpty) continue;
     s.sort();
     final double median = s[(s.length - 1) ~/ 2]; // alt medyan (muhafazakâr)
-    worst = worst == null ? median : math.min(worst, median);
+    double sideRatio = median;
+    // Ek kural (H-33): kenar uzunluğunun ≥%25'ini KESİNTİSİZ kaplayan düşük
+    // karşıtlık bölgesi KIRMIZI. Konum "düşük": derinlik boyunca (3 px) alt
+    // medyanı eşik altı (1 px'lik çizgi konumu düşürmez, bölge olamaz).
+    final double? run = _longRunRatio(byPos[side], target);
+    if (run != null) sideRatio = math.min(sideRatio, run);
+    worst = worst == null ? sideRatio : math.min(worst, sideRatio);
   }
   if (worst == null) return null;
 
-  final double? size = style.fontSize;
-  final bool bold = style.fontWeight == FontWeight.bold;
-  final double effective = size ?? 12.0;
-  final double target =
-      (bold &&
-              effective >= MinimumTextContrastGuideline.kBoldTextMinimumSize) ||
-          effective >= MinimumTextContrastGuideline.kLargeTextMinimumSize
-      ? MinimumTextContrastGuideline.kMinimumRatioLargeText
-      : MinimumTextContrastGuideline.kMinimumRatioNormalText;
   return _Measured(worst, target, size, pixelWorst);
 }
+
+/// Kenar boyunca ardışık "düşük" konumların en uzun serisi kenar uzunluğunun
+/// [_minRunShare] oranına ulaşıyorsa serinin en kötü konum oranını, yoksa null.
+double? _longRunRatio(Map<int, List<double>> positions, double target) {
+  if (positions.isEmpty) return null;
+  final List<int> keys = positions.keys.toList()..sort();
+  final int span = keys.length;
+  var runLen = 0;
+  var runWorst = double.infinity;
+  int? prev;
+  double? best; // şartı sağlayan en kötü seri oranı
+  void close() {
+    if (runLen > 0 && runLen >= _minRunShare * span) {
+      best = best == null ? runWorst : math.min(best!, runWorst);
+    }
+    runLen = 0;
+    runWorst = double.infinity;
+  }
+
+  for (final int k in keys) {
+    final List<double> v = positions[k]!..sort();
+    final double med = v[(v.length - 1) ~/ 2];
+    final bool low = med - target < RealColorTextContrastGuideline._tolerance;
+    if (prev != null && k != prev + 1) close();
+    if (low) {
+      runLen++;
+      runWorst = math.min(runWorst, med);
+    } else {
+      close();
+    }
+    prev = k;
+  }
+  close();
+  return best;
+}
+
+/// Kenarın bu oranı ve üstünü kesintisiz kaplayan düşük karşıtlık = KIRMIZI.
+const double _minRunShare = 0.25;
 
 double _ratio(Color a, Color b) {
   final double l1 = a.computeLuminance();
