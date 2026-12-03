@@ -328,7 +328,8 @@ class CheckCoverageTest(unittest.TestCase):
     def test_msgid_map_pattern_in_any_other_file_without_lcov_is_still_uncovered(self):
         lc = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
         for other in ("lib/app/other_ids.dart", "lib/app/app_message_ids_copy.dart",
-                      "packages/p/lib/app/app_message_ids.dart"):
+                      "packages/p/lib/app/app_message_ids.dart",
+                      "lib/App/app_message_ids.dart", "lib/app/App_Message_Ids.dart"):  # yol tam eşitlik, büyük/küçük harf dahil
             root = "packages/p" if other.startswith("packages/") else "."
             d = self.added(other, [self.ID_ENTRY, self.PH_ENTRY])
             code, msg = cc.diff_coverage(lc, d, "lib/", root, 80.0)
@@ -350,7 +351,12 @@ class CheckCoverageTest(unittest.TestCase):
                      '  ("a", "b"): "c", doIt();', 'final x = {"v0": 1};',
                      '  ("a", "b"): "00077e394f74e8ae"; evil(); "00077e394f74e8ae",',
                      '  "00077e394f74e8ae": {"v0": 1}; evil(); {"v1": 2},',
-                     '  ("a", "b"): "0007",'):
+                     '  ("a", "b"): "0007",',
+                     '  ("Ready", "Hazır"): "00077e394f74e8ae", // yorum',
+                     '  ("Ready", "Hazır"): "00077e394f74e8ae", ',
+                     '  ("Ready", "Hazır"): "00077E394F74E8AE",',
+                     '  ("${evil()}", "b"): "00077e394f74e8ae",',
+                     '  "00077e394f74e8ae": {"k": "${evil()}"},'):
             d = self.added(self.MAP_PATH, [body])
             code, msg = cc.diff_coverage(lc, d, "lib/", ".", 80.0)
             self.assertEqual(code, 1, body)

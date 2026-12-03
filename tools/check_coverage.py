@@ -41,7 +41,7 @@ _NON_CODE = re.compile(r"^\s*(//.*|[})\];,]*|import .*|export .*|part .*|library
 # kod sayılmaz; kapı sayıyı çıktıya açıkça yazar. Kalıplar üreticinin (tool/build_message_ids.py) çıktı
 # biçimine bağlı: kaçışlı dizge dilbilgisi, 16 onaltılık kimlik, tek satır; zincirli/sahte satır uymaz.
 MSGID_MAP_PATH = "lib/app/app_message_ids.dart"
-_STR = r'"(?:[^"\\]|\\.)*"'
+_STR = r'"(?:[^"\\$]|\\.)*"'  # kaçışsız `$` yok: Dart'ta `${…}` ifade çalıştırır; üretici `$`'ı `\$` yazar
 _MAP_ENTRY = re.compile(
     rf'^\s*\({_STR},\s*{_STR}\):\s*"[0-9a-f]{{16}}",?$'                        # ("en", "tr"): "kimlik",
     rf'|^\s*"[0-9a-f]{{16}}":\s*\{{(?:{_STR}:\s*(?:\d+|{_STR})(?:,\s*{_STR}:\s*(?:\d+|{_STR}))*)?\}},?$'  # "kimlik": {...},
