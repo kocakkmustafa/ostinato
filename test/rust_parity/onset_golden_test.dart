@@ -162,7 +162,8 @@ void main() {
   });
 
   group('onset: Dart testlerinin anlamıyla uyum', () {
-    final f0s = ['65.4', '98', '146.8', '220', '440', '880'];
+    // Yönetim: depo bütçesi için kayıt 3 f0 (alt/orta/üst yazmaç) ve 0,5 s'ye kısaltıldı.
+    final f0s = ['65.4', '146.8', '880'];
     for (final f in f0s) {
       test('sürekli nota $f Hz: onset YOK (O-019)', () {
         final c = _byInput(_list(onset, 'detect'), 'sustain-$f');
@@ -177,7 +178,7 @@ void main() {
         final c = _byInput(_list(onset, 'detect'), 'notes-$f');
         final got = (c['onsets'] as List).cast<List>();
         expect(got.length, 3);
-        const ms = [300, 600, 900];
+        const ms = [200, 450, 700];
         for (var i = 0; i < 3; i++) {
           expect(((got[i][0] as int) / 1000 - ms[i]).abs(), lessThan(15));
         }
