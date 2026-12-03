@@ -683,6 +683,109 @@
       ],
       "metin": "position",
       "gerekce": "Fransızca position, kendi yazımı aynı"
+    },
+    {
+      "anahtar": "ead374b10801f5e9",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "A minor",
+      "gerekce": "Endonezya müzik dilinde akor adı \"A minor\" yaygın ödünç yazım"
+    },
+    {
+      "anahtar": "fd8833910eaec559",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "D minor",
+      "gerekce": "Endonezya müzik dilinde akor adı \"D minor\" yaygın ödünç yazım"
+    },
+    {
+      "anahtar": "1c6ff7b72209748c",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "E minor",
+      "gerekce": "Endonezya müzik dilinde akor adı \"E minor\" yaygın ödünç yazım"
+    },
+    {
+      "anahtar": "10fb471d108b1f10",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "minor",
+      "gerekce": "Endonezya müzik dilinde \"minor\" yaygın ödünç sözcük"
+    },
+    {
+      "anahtar": "69f8f37dd20fce8c",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "fret",
+      "gerekce": "Endonezya gitar dilinde \"fret\" yaygın ödünç sözcük"
+    },
+    {
+      "anahtar": "5e90187ec99940bc",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "Fret {v0}",
+      "gerekce": "Endonezya gitar dilinde \"fret\" yaygın ödünç sözcük (Fret {v0})"
+    },
+    {
+      "anahtar": "b9ecc862b4b4cda8",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "Label",
+      "gerekce": "Endonezyacada \"label\" yerleşik ödünç sözcük"
+    },
+    {
+      "anahtar": "4154a5468501d7b0",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "Level {v0}",
+      "gerekce": "Endonezyacada \"level\" yerleşik ödünç sözcük (Level {v0})"
+    },
+    {
+      "anahtar": "32daac425f054159",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "speaker",
+      "gerekce": "Endonezyacada \"speaker\" yerleşik ödünç sözcük"
+    },
+    {
+      "anahtar": "dfcee4024c2ffeb4",
+      "sinif": "unrun",
+      "diller": [
+        "de",
+        "es-419",
+        "pt-BR"
+      ],
+      "metin": "Slides",
+      "gerekce": "Slides: anadil gözden geçiren olmadan çevrilmez; çeviri adayı",
+      "bilet": "OST-261"
+    },
+    {
+      "anahtar": "a8990d12c5d933b1",
+      "sinif": "unrun",
+      "diller": [
+        "pt-BR"
+      ],
+      "metin": "Double stops",
+      "gerekce": "Double stops: anadil gözden geçiren olmadan çevrilmez; çeviri adayı",
+      "bilet": "OST-261"
     }
   ]
 }
