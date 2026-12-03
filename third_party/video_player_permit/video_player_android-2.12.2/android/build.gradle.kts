@@ -81,6 +81,13 @@ android {
                 // sets the heap size to a size large enough to run the robolectric tests across
                 // multiple SDK levels.
                 it.jvmArgs("-Xmx4G")
+                // OST-249: test-only JVM flag (applies to Test tasks only; it never reaches
+                // compilation, packaging or the shipped code path). Why: on JDK 25 Robolectric
+                // 4.17 cannot reach jdk.internal.access.SharedSecrets (module java.base does not
+                // export it to the unnamed module). When it can go: once the library supports
+                // JDK 25 without this flag (a Robolectric release that does); removal is tracked
+                // by OST-250 or a separate candidate ticket.
+                it.jvmArgs("--add-exports", "java.base/jdk.internal.access=ALL-UNNAMED")
             }
         }
     }
