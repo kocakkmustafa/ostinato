@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app_locale.dart';
 import '../content.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../onboarding_store.dart';
 import '../ostinato_release_policy.dart';
@@ -112,7 +113,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: SafeArea(
           child: Column(
             children: <Widget>[
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               _MetronomeProgress(index: _index, count: _stepCount),
               Expanded(
                 child: PageView(
