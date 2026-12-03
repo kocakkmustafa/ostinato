@@ -20,7 +20,9 @@ import 'package:flutter_test/flutter_test.dart';
 // REF TAM 40-SHA OLMAK ZORUNDA (M-F-263 zeyil-2, M-F-265): pub git ref'lerini
 // çözmez, STRING olarak karşılaştırır; kısaltılmış ref ile aynı paket iki ayrı
 // kaynak sayılır.
-const String _corePin = '145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8';
+// OST-058: core#31 (isteğe bağlı oturum deposu + kayıpsız göç yardımcısı);
+// önceki pin 145e352.
+const String _corePin = '3e932df83f59cc4683e9c099db1ece1eabc09271';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü
