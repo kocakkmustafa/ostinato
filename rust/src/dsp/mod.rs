@@ -8,5 +8,6 @@
 pub mod aligner;
 pub mod fft;
 pub mod gate;
+pub mod onset;
 pub mod pitch_source;
 pub mod yin;
