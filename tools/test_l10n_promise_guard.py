@@ -76,6 +76,12 @@ class YetEquivalentsTightened(unittest.TestCase):
         "इंजन अभी माप नहीं सकता",
         "सिर्फ वही दोहराएँ जो अभी पास नहीं हुआ",
         "अभी तक उपलब्ध नहीं",
+        # hi: kısa olumsuzluk "न"/"मत" ve virgülle bölünen olumsuzluk (gözden geçiren bulgusu)
+        "अभी सुर में न आए तार",
+        "अभी C न बजाएँ",
+        "अभी C मत बजाएँ",
+        "अभी केवल सिम्युलेटेड डेटा, असली फ़ोन पर नहीं",
+        "अभी बाकी है",
         # es / pt / de: olumsuzluk + todavía/aún/ainda, noch kein
         "El motor no puede medir una lección todavía.",
         "O motor não consegue medir uma lição ainda.",
