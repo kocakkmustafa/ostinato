@@ -1,0 +1,137 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:path_provider/path_provider.dart';
+
+import '../account_data_directory.dart';
+import '../account_data_operations.dart';
+import 'ear_weak_points.dart';
+
+/// OST-080 — kulak zayıf nokta kaydı: YALNIZ cihazda, hesap klasöründe
+/// (`accounts/<uuid>/`; misafir kökünde `accountUserId == null`). Dosya:
+/// `{schemaVersion: 1, records: [{lessonId, results: [{at, firstTries,
+/// matched, passed}]}]}` — ders kimliği, sayılar, zaman, geçti bilgisi; soru,
+/// cevap, ses, ad ya da cihaz kimliği YOKTUR. Ağa, Motion Core'a ve sunucuya
+/// çıkmaz. Aynı klasördeki ilerleme dosyalarıyla aynı yedekleme kuralına tabidir
+/// (ayrı bir kural yoktur). "İlerlemeyi sıfırla" ve hesap silme dosyayı siler.
+///
+/// Bozuk, okunamayan ya da bilinmeyen şemalı dosya uygulamayı ÇÖKERTMEZ: boş
+/// sayılır; sonraki kayıt onu yeniden yazar.
+final class EarWeakPointsStore {
+  EarWeakPointsStore({this.directoryProvider, this.accountUserId})
+    : _operations = AccountDataOperations(() async {
+        final root =
+            await (directoryProvider ?? getApplicationSupportDirectory)();
+        return accountDataDirectory(root, accountUserId);
+      });
+
+  static const String fileName = 'v1_ear_weak_points.v1.json';
+
+  /// Testler gerçek `getApplicationSupportDirectory()` yerine geçici dizin verir.
+  final Future<Directory> Function()? directoryProvider;
+
+  /// Null = bu cihazın hesapsız yerel kökü.
+  final String? accountUserId;
+  final AccountDataOperations _operations;
+
+  Future<T> _run<T>(
+    Future<T> Function(File file) operation, {
+    bool writing = false,
+  }) => _operations.run(
+    (directory) => operation(File('${directory.path}/$fileName')),
+    writing: writing,
+  );
+
+  /// Cihaz sıfırlama / hesap silme yolu: dosyayı ve yarım `.tmp` dosyasını siler.
+  Future<void> reset() => _run((file) async {
+    for (final f in [file, File('${file.path}.tmp')]) {
+      if (await f.exists()) await f.delete();
+    }
+  }, writing: true);
+
+  /// Ders kimliği → son sonuçlar. Bozuk/okunamayan dosya → boş (fırlatmaz).
+  Future<Map<String, List<EarDrillResult>>> load() =>
+      _run(_loadQuietly).catchError(
+        (Object _) => <String, List<EarDrillResult>>{},
+      );
+
+  Future<Map<String, List<EarDrillResult>>> _loadQuietly(File file) async {
+    try {
+      if (!await file.exists()) return {};
+      return _parse(await file.readAsString());
+    } on Object {
+      return {};
+    }
+  }
+
+  static Map<String, List<EarDrillResult>> _parse(String text) {
+    final decoded = jsonDecode(text) as Map<String, Object?>;
+    if (decoded['schemaVersion'] != 1) {
+      throw const FormatException('Unsupported ear weak points schema');
+    }
+    final result = <String, List<EarDrillResult>>{};
+    for (final item in decoded['records']! as List<Object?>) {
+      final record = item! as Map<String, Object?>;
+      final lessonId = record['lessonId']! as String;
+      if (lessonId.isEmpty || result.containsKey(lessonId)) {
+        throw const FormatException('Invalid ear weak points record');
+      }
+      result[lessonId] = [
+        for (final r in record['results']! as List<Object?>)
+          EarDrillResult.fromJson(r! as Map<String, Object?>),
+      ];
+    }
+    return result;
+  }
+
+  /// Biten bir kulak alıştırmasını katar. Kulak dışı kurs, geçersiz girdi,
+  /// emekli (silinmiş) hesap ya da yazma hatasında `false` döner; fırlatmaz.
+  Future<bool> record({
+    required String course,
+    required String lessonId,
+    required int firstTries,
+    required int matched,
+    required bool passed,
+    DateTime? at,
+  }) async {
+    if (course != earCourseId) return false;
+    if (lessonId.isEmpty || lessonId.contains('|')) return false;
+    if (firstTries <= 0 || matched < 0 || matched > firstTries) return false;
+    try {
+      return await _run((file) async {
+        final all = await _loadQuietly(file);
+        all[lessonId] = foldEarResult(
+          all[lessonId] ?? const <EarDrillResult>[],
+          EarDrillResult(
+            at: (at ?? DateTime.now()).toUtc(),
+            firstTries: firstTries,
+            matched: matched,
+            passed: passed,
+          ),
+        );
+        await file.parent.create(recursive: true);
+        final body = jsonEncode(<String, Object?>{
+          'schemaVersion': 1,
+          'records': [
+            for (final e in all.entries)
+              <String, Object?>{
+                'lessonId': e.key,
+                'results': [for (final r in e.value) r.toJson()],
+              },
+          ],
+        });
+        final temp = File('${file.path}.tmp');
+        await temp.writeAsString('$body\n', flush: true);
+        await temp.rename(file.path);
+        return true;
+      }, writing: true);
+    } on Object {
+      return false;
+    }
+  }
+
+  /// Zayıf noktalar ([earWeakPoints]); [knownLessonIds] kataloğunda olmayan
+  /// dersleri süzer.
+  Future<List<EarWeakPoint>> weakPoints({Set<String>? knownLessonIds}) async =>
+      earWeakPoints(await load(), knownLessonIds: knownLessonIds);
+}

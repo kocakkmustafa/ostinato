@@ -159,10 +159,11 @@ def detect(prod_sources):
 #
 # ⚠️ Bu bir MUAFİYET değil, KARAR NOKTASI.
 DECLARED = {
-    "writeCallSites": 20,
+    "writeCallSites": 21,
     "writeFiles": ["age_gate_store.dart", "app_locale_preferences.dart",
                    "app_theme_preferences.dart",
                    "consent_token_store.dart",
+                   "ear_weak_points_store.dart",
                    "ghost_store.dart",
                    "membership_record_store.dart",
                    "onboarding_store.dart",
@@ -178,6 +179,11 @@ DECLARED = {
     "userArtifactFiles": ["live_screen.dart", "review_screen.dart",
                           "session_store.dart"],
     "$why": (
+        "GÜNCEL ENVANTER 2026-12-03 (OST-080): `course/ear_weak_points_store.dart` "
+        "(YENİ) kulak alıştırması zayıf nokta kaydını hesap dizinine "
+        "`v1_ear_weak_points.v1.json` olarak yazar; ölçüm yazma çağrısı 20→21, "
+        "yazan dosya 19→20. Yalnız ders kimliği, sayılar, zaman ve geçti bilgisi; "
+        "yalnız cihazda, sunucuya gitmez; sıfırlama ve hesap silmede silinir. "
         "GÜNCEL ENVANTER 2026-12-03 (OST-058, DEN-GV-04 iOS yanı): Supabase "
         "oturumu iOS'ta `NSUserDefaults`'tan (iCloud/iTunes yedeğine giriyordu) "
         "Keychain'e (`first_unlock_this_device`, yedeğe ve başka cihaza "
@@ -349,6 +355,16 @@ WRITE_CLASSES = {
     "app_theme_preferences.dart": (
         "SUNUM TERCİHİ — yalnız şema sürümü ve system/light/dark modu. "
         "Silinirse görünüm sisteme döner; kullanıcı emeği kaybolmaz."),
+    "ear_weak_points_store.dart": (
+        "KULLANICI ÜRETİMİ (OST-080, 2026-12-03) — kulak alıştırması zayıf "
+        "nokta kaydı: ders başına son 3 sonuç; yalnız ders kimliği, ilk "
+        "denemede doğru/toplam sayısı, zaman ve geçti bilgisi. Yalnız kulak "
+        "dersleri yazılır; soru, cevap, ses, ad ya da cihaz kimliği yoktur. "
+        "Hesap dizininde (misafirde yerel kökte) kalır, ağa, Motion Core'a ve "
+        "sunucuya çıkmaz; yedekleme kuralı ilerleme dosyalarıyla aynıdır. "
+        "'İlerlemeyi sıfırla' ve hesap silme dosyayı siler; bozuk dosya boş "
+        "sayılır. Silinirse 'zayıf noktalar' özeti boş başlar; ilerleme "
+        "kilitleri etkilenmez."),
     "guitar_journey_progress.dart": (
         "KULLANICI ÜRETİMİ — yazılı gitar yolunda sürümlü ders kimliği, "
         "görülme/pratik zamanları, pratik sayısı ve öz beyan tamamlama "

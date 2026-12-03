@@ -489,7 +489,9 @@ RETENTION_WRITERS_RECONCILED = {"session_store.dart", "guitar_journey_progress.d
                                 "membership_record_store.dart",
                                 # 2026-12-03 yeniden-ölçüm (OST-058, DEN-GV-04 iOS yanı; H-20): iki yeni yazıcı. `session/ostinato_session_storage.dart` kendisi dosya yazmaz; Supabase oturumunu iOS Keychain/Android Keystore'a yönlendirir ve eski SharedPreferences kaydını bir kez taşır; `session/session_install_guard.dart` yalnız {schemaVersion:1} kurulum işaretini yazar. Oturum jetonu zaten Supabase'indi (yeni veri yok), yedeğe girmeyen daha dar yere taşındı; altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz, altısının False'u değişmez. Testler: test/ostinato_session_storage_test.dart, test/session_install_guard_test.dart.
                                 "ostinato_session_storage.dart",
-                                "session_install_guard.dart"}
+                                "session_install_guard.dart",
+                                # 2026-12-03 yeniden-ölçüm (OST-080, Yönetim kararı; alan listesi okunarak): kulak alıştırması zayıf nokta kaydı — yalnız ders kimliği, ilk denemede doğru/toplam SAYILARI, zaman ve geçti bilgisi (ders başına son 3 sonuç); yalnız kulak dersleri yazılır. Altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz: ses, nota/kare dizisi, soru-cevap, ad, cihaz kimliği YOK; mevcut practice_progress_store.dart'ın sayı sınıfıyla aynı. Altısının False'u değişmez. Yalnız cihazda, ağa çıkmaz; "İlerlemeyi sıfırla" ve hesap silmede silinir. Test: test/ear_weak_points_store_test.dart (tam anahtar kümesi + silme).
+                                "ear_weak_points_store.dart"}
 
 # ── İDDİA ↔ ÖLÇÜM BAĞI (O-102, Gravita `f169ba5`ten doğan kısıt) ─────────
 #
