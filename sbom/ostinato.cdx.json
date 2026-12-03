@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:31e6f4e4-69ae-5927-b027-298913d45aa3",
+ "serialNumber": "urn:uuid:d3dd2bdc-56e6-53c2-bad3-1daaa3933f7f",
  "version": 1,
  "metadata": {
   "component": {
@@ -44,7 +44,7 @@
    },
    {
     "name": "ostinato:input-sha256:rust/Cargo.lock",
-    "value": "9543ab155be44c335a7c6f688597bb51eac694fad095ca3551805ec678709445"
+    "value": "a54676450a7142dbbd24c1c8ed0a09c528ea92baced169e0c1098556462e6932"
    },
    {
     "name": "ostinato:input-sha256:rust/third_party_licenses.json",
@@ -9961,6 +9961,50 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:cargo/block-buffer@0.12.1",
+   "name": "block-buffer",
+   "version": "0.12.1",
+   "purl": "pkg:cargo/block-buffer@0.12.1",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cargo"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:excluded-reason",
+     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:cargo/borsh@1.8.1",
    "name": "borsh",
    "version": "1.8.1",
@@ -10448,6 +10492,50 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:cargo/const-oid@0.10.3",
+   "name": "const-oid",
+   "version": "0.10.3",
+   "purl": "pkg:cargo/const-oid@0.10.3",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cargo"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:excluded-reason",
+     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:cargo/core_detect@1.0.0",
    "name": "core_detect",
    "version": "1.0.0",
@@ -10475,50 +10563,6 @@
     {
      "alg": "SHA-256",
      "content": "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
-    }
-   ],
-   "licenses": [
-    {
-     "license": {
-      "id": "Apache-2.0"
-     }
-    },
-    {
-     "license": {
-      "id": "MIT"
-     }
-    }
-   ]
-  },
-  {
-   "type": "library",
-   "bom-ref": "pkg:cargo/cpufeatures@0.2.17",
-   "name": "cpufeatures",
-   "version": "0.2.17",
-   "purl": "pkg:cargo/cpufeatures@0.2.17",
-   "scope": "excluded",
-   "properties": [
-    {
-     "name": "ostinato:ecosystem",
-     "value": "cargo"
-    },
-    {
-     "name": "ostinato:source",
-     "value": "registry+https://github.com/rust-lang/crates.io-index"
-    },
-    {
-     "name": "ostinato:mobile-bundle",
-     "value": "not-included"
-    },
-    {
-     "name": "ostinato:excluded-reason",
-     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
-    }
-   ],
-   "hashes": [
-    {
-     "alg": "SHA-256",
-     "content": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
     }
    ],
    "licenses": [
@@ -10602,6 +10646,50 @@
     }
    ],
    "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cargo/crypto-common@0.2.2",
+   "name": "crypto-common",
+   "version": "0.2.2",
+   "purl": "pkg:cargo/crypto-common@0.2.2",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cargo"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:excluded-reason",
+     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
     {
      "license": {
       "id": "MIT"
@@ -10726,6 +10814,50 @@
     }
    ],
    "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cargo/digest@0.11.3",
+   "name": "digest",
+   "version": "0.11.3",
+   "purl": "pkg:cargo/digest@0.11.3",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cargo"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:excluded-reason",
+     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
     {
      "license": {
       "id": "MIT"
@@ -11574,6 +11706,50 @@
     }
    ],
    "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cargo/hybrid-array@0.4.15",
+   "name": "hybrid-array",
+   "version": "0.4.15",
+   "purl": "pkg:cargo/hybrid-array@0.4.15",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cargo"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:excluded-reason",
+     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
     {
      "license": {
       "id": "MIT"
@@ -13169,10 +13345,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/sha2@0.10.9",
+   "bom-ref": "pkg:cargo/sha2@0.11.1",
    "name": "sha2",
-   "version": "0.10.9",
-   "purl": "pkg:cargo/sha2@0.10.9",
+   "version": "0.11.1",
+   "purl": "pkg:cargo/sha2@0.11.1",
    "scope": "excluded",
    "properties": [
     {
@@ -13195,7 +13371,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+     "content": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
     }
    ],
    "licenses": [
