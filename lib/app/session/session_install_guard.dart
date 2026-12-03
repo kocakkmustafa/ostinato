@@ -97,7 +97,6 @@ final class SessionInstallGuard {
     }
     if (present) return SessionStorageMode.keychain;
 
-    final bool legacyHasSession;
     try {
       await legacy.initialize();
     } catch (_) {
@@ -105,7 +104,9 @@ final class SessionInstallGuard {
       return SessionStorageMode.legacyOnly;
     }
     try {
-      legacyHasSession = await legacy.hasAccessToken();
+      // Only a doubt check: an unreadable legacy store means "do not touch
+      // anything this launch". Whether it holds a session no longer matters.
+      await legacy.hasAccessToken();
     } catch (_) {
       _emit('legacy_read_failed');
       return SessionStorageMode.legacyOnly;
