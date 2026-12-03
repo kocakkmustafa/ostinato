@@ -250,8 +250,8 @@ void main() {
     () async {
       // Kapının kendi isteğini bir kancayla TUTARIZ (diyalog açıkken): ikinci
       // dokunuş `_pending` yüzünden hiçbir şey yapmaz. (`status()` beklerken
-      // gelen çağrı bu testin kapsamı DIŞI: kapıdaki mevcut yarış, OST-263'ün
-      // konusu değil.)
+      // gelen çağrı ost_266'da sınanır: `_pending` artık status()'tan önce
+      // kurulur.)
       final hold = Completer<PermissionStatus>();
       var gateRequests = 0;
       MicPermissionGate.status = () async => PermissionStatus.denied;

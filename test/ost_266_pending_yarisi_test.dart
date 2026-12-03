@@ -401,4 +401,38 @@ void main() {
       await a;
     },
   );
+
+  test(
+    'erken bırakan A, sonradan kapıyı alan B\'nin kilidini silmez (holding)',
+    () async {
+      // A: kalıcı red → kapıyı start'tan önce bırakır, start yavaş sürer.
+      // B: A'nın start'ı sürerken kapıyı alır (durum artık "denied") ve diyalog
+      // isteğinde bekler. A biterken B'nin kilidini silerse C kapıdan geçip
+      // ikinci bir istek açardı.
+      var statusCalls = 0;
+      MicPermissionGate.status = () async => ++statusCalls == 1
+          ? PermissionStatus.permanentlyDenied
+          : PermissionStatus.denied;
+      final holdB = Completer<PermissionStatus>();
+      var requests = 0;
+      MicPermissionGate.request = () {
+        requests++;
+        return holdB.future;
+      };
+      final releaseA = Completer<void>();
+      final a = gateRun(start: () => releaseA.future);
+      await pumpEventQueue();
+      final b = gateRun(start: () async {});
+      await pumpEventQueue();
+      expect(requests, 1, reason: 'B kapıyı aldı, diyalog isteğinde bekliyor');
+      releaseA.complete();
+      await a;
+      var cStarts = 0;
+      await gateRun(start: () async => cStarts++);
+      expect(requests, 1, reason: 'C, B\'nin kilidine takılır, istek açmaz');
+      expect(cStarts, 0);
+      holdB.complete(PermissionStatus.denied);
+      await b;
+    },
+  );
 }
