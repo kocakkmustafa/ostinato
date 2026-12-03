@@ -178,16 +178,20 @@ Future<void> _quarantine(File file, DateTime at) async {
   }
   final target = File('${file.path}.corrupt-$stamp${next == 1 ? '' : '-$next'}');
   await file.rename(target.path);
-  copies.add((stamp, next, target));
+  // The copy just made always stays; older ones are pruned oldest-first so
+  // that at most [keptCorruptCopies] remain (also if the clock went back).
   copies.sort((a, b) {
     final byDate = a.$1.compareTo(b.$1);
     return byDate != 0 ? byDate : a.$2.compareTo(b.$2);
   });
-  for (final (_, _, old) in copies.take(copies.length - keptCorruptCopies)) {
-    try {
-      await old.delete();
-    } on FileSystemException {
-      // A stuck old copy must not block the course from opening.
+  final surplus = copies.length + 1 - keptCorruptCopies;
+  if (surplus > 0) {
+    for (final (_, _, old) in copies.take(surplus)) {
+      try {
+        await old.delete();
+      } on FileSystemException {
+        // A stuck old copy must not block the course from opening.
+      }
     }
   }
   V1ProgressQuarantineNotice._pending = true;
