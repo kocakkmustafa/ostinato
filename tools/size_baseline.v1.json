@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "OST-127 boyut bütçesi tabanı (H-36 + ek 1). T1 = release/1.0.2+11 (4f399e7f), T2 = main (817e595e). Değerler yerel ölçümdür (source=local, GEÇİCİ); kapı tabanı CI ölçümünden yazılır (CI NDK'si yerelden farklı). Tavan kuraldan yeniden hesaplanır; elle yükseltmek KIRMIZI. İstisna yalnız bugün aşan iOS Runner.app için (H-36). Yerel/H1 ölçülen Android indirme satırları (measured_in=local) CI'da okunmaz; bugünkü T2 değerleri kural tavanını AŞIYOR ve KAYITSIZ: istisna yazılmadı, karar Orchestration'da. Ayrıntı: docs/gates/BOYUT-BUTCE.md.",
+  "note": "OST-127 boyut bütçesi tabanı (H-36 + ek 1). T1 = release/1.0.2+11 (4f399e7f), T2 = main (817e595e). CI okunan satırların T2 değeri CI release işlerinin ölçümüdür (source=ci; PR #273, run 47203147795: Android işi 144599991522, iOS işi 144599992124); T1 ve yerel indirme satırları yerel ölçümdür. Tavan kuraldan yeniden hesaplanır; elle yükseltmek KIRMIZI. İstisna yalnız bugün aşan iOS Runner.app için (H-36). Yerel/H1 ölçülen Android indirme satırları (measured_in=local) CI'da okunmaz; bugünkü T2 değerleri kural tavanını AŞIYOR ve KAYITSIZ: istisna yazılmadı, karar Orchestration'da. Ayrıntı: docs/gates/BOYUT-BUTCE.md.",
   "rows": [
     {
       "id": "android.aab_total",
@@ -9,9 +9,9 @@
       "kind": "total",
       "rule": "t1x1.10",
       "t1_bytes": 109579196,
-      "t2_bytes": 118280420,
+      "t2_bytes": 117959888,
       "ceiling_bytes": 120537116,
-      "source": "local"
+      "source": "ci"
     },
     {
       "id": "android.download_arm64",
@@ -53,9 +53,9 @@
       "kind": "component",
       "rule": "t2x1.10",
       "t1_bytes": 4686747,
-      "t2_bytes": 5343139,
-      "ceiling_bytes": 5877453,
-      "source": "local"
+      "t2_bytes": 5346094,
+      "ceiling_bytes": 5880704,
+      "source": "ci"
     },
     {
       "id": "android.libflutter_arm64",
@@ -66,7 +66,7 @@
       "t1_bytes": 5478870,
       "t2_bytes": 5478870,
       "ceiling_bytes": 6026757,
-      "source": "local"
+      "source": "ci"
     },
     {
       "id": "android.libostinato_native_arm64",
@@ -75,9 +75,9 @@
       "kind": "component",
       "rule": "t2x1.10",
       "t1_bytes": null,
-      "t2_bytes": 229234,
-      "ceiling_bytes": 252158,
-      "source": "local"
+      "t2_bytes": 231093,
+      "ceiling_bytes": 254203,
+      "source": "ci"
     },
     {
       "id": "android.l10n_total",
@@ -86,9 +86,9 @@
       "kind": "frozen",
       "rule": "t2x1.00",
       "t1_bytes": 5487364,
-      "t2_bytes": 7437110,
-      "ceiling_bytes": 7437110,
-      "source": "local"
+      "t2_bytes": 7426548,
+      "ceiling_bytes": 7426548,
+      "source": "ci"
     },
     {
       "id": "android.pose_camera_stack",
@@ -99,7 +99,7 @@
       "t1_bytes": 12668833,
       "t2_bytes": 12668833,
       "ceiling_bytes": 12668833,
-      "source": "local"
+      "source": "ci"
     },
     {
       "id": "ios.runner_app_total",
@@ -108,9 +108,9 @@
       "kind": "total",
       "rule": "t1x1.10",
       "t1_bytes": 78152328,
-      "t2_bytes": 87020925,
+      "t2_bytes": 85994045,
       "ceiling_bytes": 85967561,
-      "source": "local"
+      "source": "ci"
     },
     {
       "id": "ios.ostinato_native_framework",
@@ -119,9 +119,9 @@
       "kind": "component",
       "rule": "t2x1.10",
       "t1_bytes": null,
-      "t2_bytes": 476089,
-      "ceiling_bytes": 523698,
-      "source": "local"
+      "t2_bytes": 494089,
+      "ceiling_bytes": 543498,
+      "source": "ci"
     }
   ],
   "exceptions": [
@@ -130,7 +130,7 @@
       "ticket": "OST-127",
       "reason": "1.0.2'den 2.0'a artış (Dart AOT, Rust framework, l10n); K6 değişmez, istisna tavanı bugünkü T2 (+%0) ve yalnız iner (taban tablosu).",
       "date": "2026-12-03",
-      "ceiling_bytes": 87020925
+      "ceiling_bytes": 85994045
     }
   ]
 }

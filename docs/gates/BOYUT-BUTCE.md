@@ -34,11 +34,11 @@ K6 değişmez. Taban noktaları: T1 = `release/1.0.2+11` (4f399e7f), T2 = `main`
 - **Sınır:** iOS satırı, mağazanın gösterdiği indirme boyutu (App Thinning) DEĞİL, `.app` içinde görünen bayttır; imzasız ölçülemeyen gerçek indirme boyutu ayrı kayıttır (Orchestration mağaza kaydı).
 
 ## Bugünkü durum (T2)
-- `ios.runner_app_total`: T2 (87 020 925) kural tavanını (85 967 561) aşıyor → istisna (OST-127, 2026-12-03), tavan 87 020 925 (+%0). Tavan yalnız iner.
+- `ios.runner_app_total`: T2 (CI ölçümü 85 994 045) kural tavanını (85 967 561) aşıyor (+26 484 bayt) → istisna (OST-127, 2026-12-03), tavan 85 994 045 (+%0). Tavan yalnız iner. (Yerel ölçüm 87 020 925 idi; CI ölçümü esas alındı.)
 - Üç Android indirme satırı (`android.download_arm64`, `_armeabi_v7a`, `_x86_64`) yerel/H1 ölçümüdür (`measured_in: local`); CI'da okunmaz. T2 değerleri kural tavanını aşıyor ve **kayıtsızdır**: istisna YAZILMADI, karar Orchestration'ındır.
 - Poz/kamera yığını T1 ile T2'de aynı (12 668 833): tavan +%0.
 - B4 çelişki kaydı: indirme satırları (`measured_in: local`) için T2 > kural tavanı olduğundan CI kapısı bu satırlara bakmaz; çelişki çözülene dek kayıt burada tutulur.
-- Taban değerlerinin `source` alanı şimdilik `local` (geçici): ilk CI koşusunun ölçümüyle "commit 2" olarak yazılır (CI NDK'si yerelden farklı olabilir).
+- CI'da okunan satırların T2 değeri CI release işlerinin ölçümüdür (`source: ci`; PR #273 koşusu 47203147795, Android işi 144599991522, iOS işi 144599992124): `android.aab_total` 117 959 888 · `libapp_arm64` 5 346 094 · `libflutter_arm64` 5 478 870 · `libostinato_native_arm64` 231 093 · `l10n_total` 7 426 548 · `pose_camera_stack` 12 668 833 · `ios.runner_app_total` 85 994 045 · `ios.ostinato_native_framework` 494 089. T1 ve yerel indirme satırları yerel ölçümdür.
 
 ## Yeniden ölçme ve aşım süreci
 1. Kapı kırmızıysa önce paketi küçültmeyi dene (kullanılmayan varlık, dil katalogları, kod).
