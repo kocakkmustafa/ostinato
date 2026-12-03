@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
@@ -556,6 +557,126 @@ void main() {
     await tester.tap(entry);
     await tester.pumpAndSettle();
     expect(find.text('membership page'), findsOneWidget);
+  });
+
+  // OST-044 (D): the store shortcut hands the platform's own subscription page
+  // to the platform launcher as an EXTERNAL application (never an in-app web
+  // view: useWebView would be true for https in the platform default mode).
+  group('store subscription shortcut opens the store link externally', () {
+    const channel = MethodChannel('plugins.flutter.io/url_launcher');
+    late List<Map<Object?, Object?>> launches;
+    var launchResult = true;
+
+    setUp(() {
+      launches = [];
+      launchResult = true;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            if (call.method != 'launch') return null;
+            launches.add(Map<Object?, Object?>.from(call.arguments as Map));
+            return launchResult;
+          });
+    });
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    });
+
+    void expectExternal(String url) {
+      expect(launches, hasLength(1));
+      expect(launches.single['url'], url);
+      expect(launches.single['useWebView'], isFalse);
+      expect(launches.single['useSafariVC'], isFalse);
+      expect(launches.single['universalLinksOnly'], isFalse);
+    }
+
+    Future<_Account> pumpMembership(
+      WidgetTester tester,
+      TargetPlatform platform,
+    ) async {
+      final account = await _account();
+      tester.view.physicalSize = const Size(390, 2400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(platform: platform),
+          home: OstinatoMembershipPage(
+            account: account,
+            purchaseAdapter: _Store(const []),
+            serverAdapter: _Server(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return account;
+    }
+
+    Future<void> tapManage(WidgetTester tester) async {
+      final manage = find.text('Manage subscription in the store');
+      expect(manage, findsOneWidget);
+      await tester.ensureVisible(manage);
+      await tester.tap(manage);
+      await tester.pumpAndSettle();
+    }
+
+    for (final (platform, url) in [
+      (
+        TargetPlatform.android,
+        'https://play.google.com/store/account/subscriptions',
+      ),
+      (TargetPlatform.iOS, 'https://apps.apple.com/account/subscriptions'),
+    ]) {
+      testWidgets('membership page, $platform: Manage opens $url', (
+        tester,
+      ) async {
+        final account = await pumpMembership(tester, platform);
+        await tapManage(tester);
+        expectExternal(url);
+        expect(
+          find.text('Could not open the store subscription page.'),
+          findsNothing,
+        );
+        await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+        account.supabase.dispose();
+      });
+    }
+
+    testWidgets('membership page: a launcher that refuses shows the notice', (
+      tester,
+    ) async {
+      launchResult = false;
+      final account = await pumpMembership(tester, TargetPlatform.android);
+      await tapManage(tester);
+      expect(launches, hasLength(1));
+      expect(
+        find.text('Could not open the store subscription page.'),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      account.supabase.dispose();
+    });
+
+    testWidgets('the default opener launches the store link externally', (
+      tester,
+    ) async {
+      late BuildContext context;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(platform: TargetPlatform.android),
+          home: Builder(
+            builder: (c) {
+              context = c;
+              return const SizedBox();
+            },
+          ),
+        ),
+      );
+      await openStoreSubscriptions(context);
+      await tester.pump();
+      expectExternal('https://play.google.com/store/account/subscriptions');
+      expect(find.byType(SnackBar), findsNothing);
+    });
   });
 
   test('no user-facing app copy names Motion+ in this release', () {
