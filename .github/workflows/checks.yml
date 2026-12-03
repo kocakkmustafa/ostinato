@@ -275,6 +275,22 @@ jobs:
         # ile çıkar → bu mevcut iş kırılır (yeni zorunlu kontrol açılmadı).
         run: python3 tools/verify_merged_manifest_no_camera.py
 
+      - name: Android JVM birim testleri — Kotlin (OST-129)
+        # android/app/src/test altındaki 6 Kotlin dosyası (111 test) bugüne dek CI'da HİÇ koşmuyordu.
+        # appbundle derlemesinden SONRA: Flutter'ın Gradle sarmalayıcısı ve ısınmış ~/.gradle o zaman hazır.
+        # Hata çıkışı işi kırar (continue-on-error ve hata yutma yok; tools/check_android_unit_results.py
+        # --check-workflow bunu her koşuda denetler). Tanı satırları: CI JDK'sı ve JAVA_HOME ölçülür.
+        run: |
+          java -version 2>&1
+          echo "JAVA_HOME=${JAVA_HOME:-}"
+          cd android
+          ./gradlew :app:testDebugUnitTest --console=plain
+
+      - name: Android birim testi sonuç kapısı — 0 test = KIRMIZI (OST-129)
+        # Gradle test kaynağı bulunamazsa NO-SOURCE ile başarıyla biter: bu adım JUnit XML'i okur ve
+        # kaynak ↔ pin ↔ XML eşliğini (6 sınıf, 111 test, 0 düşük, 0 atlanan) zorlar.
+        run: python3 tools/check_android_unit_results.py --results-dir build/app/test-results/testDebugUnitTest
+
   ios-release-build:
     name: iOS release build, no-codesign (OST-P0-004)
     runs-on: macos-26
