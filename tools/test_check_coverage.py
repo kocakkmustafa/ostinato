@@ -75,14 +75,26 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(cc.check("app", edge, t)[0], 0)
         self.assertEqual(cc.check("app", low, t)[0], 1)
 
-    def test_posture_floor_is_the_measured_73_of_98_and_72_is_red(self):
-        # Kaynak: Denetim Kod §3, duruş paketi 73/98 = %74,4898 (taban 74,48: aşağı kesim; '%74,5' yukarı
-        # yuvarlamaydı ve ölçümün kendisini kırmızı yapardı; eşik düşürme değil).
+    def test_posture_floor_is_the_measured_98_of_98_and_97_is_red(self):
+        # OST-128: duruş paketi 73/98 (%74,49; taban 74,48) → pose_source/surface_state davranış testleriyle
+        # 98/98 (%100,00); taban ölçümün aşağı kesimi 100,0 (yükseltme). Taban − 1 satır KIRMIZI korunur
+        # (eski 73/98 ölçümü artık taban altı ve asgari %80 altıdır: geri dönüş kırmızı).
         t = cc.load_targets()
-        at = "SF:lib/x.dart\nLF:98\nLH:73\nend_of_record\n"
-        lost = "SF:lib/x.dart\nLF:98\nLH:72\nend_of_record\n"
+        at = "SF:lib/x.dart\nLF:98\nLH:98\nend_of_record\n"
+        lost = "SF:lib/x.dart\nLF:98\nLH:97\nend_of_record\n"
+        old = "SF:lib/x.dart\nLF:98\nLH:73\nend_of_record\n"
         self.assertEqual(cc.check("ostinato_posture", at, t)[0], 0)
         self.assertEqual(cc.check("ostinato_posture", lost, t)[0], 1)
+        code, msg = cc.check("ostinato_posture", old, t)
+        self.assertEqual(code, 1)
+        self.assertIn("asgari", msg)  # asgari %80 önce söyler: eski ölçüm artık 'paket asgarisi altı'
+
+    def test_every_package_would_be_red_just_below_80_percent(self):
+        # Asgari kapı gerçek taban dosyasında: %79,9 hiçbir paketi geçirmez, hiçbir paketin tabanı <80 değil.
+        t = cc.load_targets()
+        below = "SF:lib/x.dart\nLF:1000\nLH:799\nend_of_record\n"
+        for name in ("app", "ostinato_audio", "ostinato_posture"):
+            self.assertEqual(cc.check(name, below, t)[0], 1, name)
 
     # ── OST-147 (b): ortak dosyalarda kapsanmayan satır (LF−LH) artmaz ────────
     BASE = (
@@ -198,6 +210,115 @@ class CheckCoverageTest(unittest.TestCase):
     def test_builtin_selftest_passes(self):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(cc.selftest(), 0)
+
+    # ── OST-128: paket asgarisi (%80) + değişen satır kapsaması; taban kuralları YUKARIDA aynen ──
+    def test_package_minimum_is_red_even_when_floor_is_lower(self):
+        # Taban 70, asgari 80: %75 taban üstü ama asgari altı → KIRMIZI ve mesaj asgariyi söyler.
+        t = {"p": {"floor": 70.0, "minimum": 80.0, "prefix": "lib/"}}
+        at75 = "SF:lib/a.dart\nLF:100\nLH:75\nend_of_record\n"
+        at80 = "SF:lib/a.dart\nLF:100\nLH:80\nend_of_record\n"
+        code, msg = cc.check("p", at75, t)
+        self.assertEqual(code, 1)
+        self.assertIn("asgari", msg)
+        self.assertEqual(cc.check("p", at80, t)[0], 0)
+        lost = "SF:lib/a.dart\nLF:100\nLH:79\nend_of_record\n"  # tam asgarinin 1 satır altı
+        self.assertEqual(cc.check("p", lost, t)[0], 1)
+
+    def test_target_without_minimum_keeps_old_behaviour(self):
+        self.assertEqual(cc.check("t", LCOV_80, self.targets(80.0))[0], 0)
+
+    def test_repo_floor_file_has_package_minimum_80_and_posture_is_at_least_80(self):
+        t = cc.load_targets()
+        for name in ("app", "ostinato_audio", "ostinato_posture"):
+            self.assertGreaterEqual(t[name]["minimum"], 80.0, name)
+            self.assertGreaterEqual(t[name]["floor"], t[name]["minimum"], name)
+        self.assertEqual(t["app"]["root"], ".")
+        self.assertEqual(t["ostinato_audio"]["root"], "packages/ostinato_audio")
+        self.assertEqual(t["ostinato_posture"]["root"], "packages/ostinato_posture")
+
+    DIFF = (
+        "diff --git a/lib/a.dart b/lib/a.dart\n--- a/lib/a.dart\n+++ b/lib/a.dart\n"
+        "@@ -3,0 +4,3 @@ x\n+  one();\n+  two();\n+  three();\n"
+        "@@ -20 +22 @@ y\n+  four();\n"
+    )  # a.dart: eklenen satırlar 4,5,6,22
+    LCOV_A = ("SF:lib/a.dart\nDA:4,1\nDA:5,1\nDA:6,0\nDA:22,3\nDA:9,0\nLF:5\nLH:3\nend_of_record\n")
+
+    def test_parse_diff_collects_added_lines_per_file(self):
+        self.assertEqual(cc.parse_diff_added(self.DIFF), {"lib/a.dart": [4, 5, 6, 22]})
+
+    def test_parse_diff_ignores_deletions_and_dev_null(self):
+        gone = ("diff --git a/lib/g.dart b/lib/g.dart\n--- a/lib/g.dart\n+++ /dev/null\n"
+                "@@ -1,5 +0,0 @@\n-a\n-b\n")
+        self.assertEqual(cc.parse_diff_added(gone), {})
+
+    def test_diff_coverage_exactly_80_passes_and_below_is_red(self):
+        # Eklenen yürütülebilir satırlar 4,5,6,22 → 3/4 = %75 (9. satır diff'te değil, sayılmaz).
+        code, msg = cc.diff_coverage(self.LCOV_A, self.DIFF, "lib/", ".", 80.0)
+        self.assertEqual(code, 1)
+        self.assertIn("lib/a.dart", msg)
+        ok = self.LCOV_A.replace("DA:6,0", "DA:6,2")  # 4/4
+        self.assertEqual(cc.diff_coverage(ok, self.DIFF, "lib/", ".", 80.0)[0], 0)
+        five = ("diff --git a/lib/a.dart b/lib/a.dart\n--- a/lib/a.dart\n+++ b/lib/a.dart\n"
+                "@@ -0,0 +1,5 @@\n+1\n+2\n+3\n+4\n+5\n")
+        lc5 = "SF:lib/a.dart\n" + "".join(f"DA:{i},{1 if i < 5 else 0}\n" for i in range(1, 6)) + "end_of_record\n"
+        self.assertEqual(cc.diff_coverage(lc5, five, "lib/", ".", 80.0)[0], 0)  # 4/5 = %80 tam
+        lc5b = lc5.replace("DA:4,1", "DA:4,0")  # 3/5 = %60
+        self.assertEqual(cc.diff_coverage(lc5b, five, "lib/", ".", 80.0)[0], 1)
+
+    def test_diff_coverage_non_executable_added_lines_do_not_count(self):
+        # 4 satır eklendi; lcov yalnız 2'sini yürütülebilir sayıyor (ikisi kapsanmış) → geçer.
+        d = ("diff --git a/lib/a.dart b/lib/a.dart\n--- a/lib/a.dart\n+++ b/lib/a.dart\n"
+             "@@ -0,0 +1,4 @@\n+// not\n+x();\n+}\n+y();\n")
+        lc = "SF:lib/a.dart\nDA:2,1\nDA:4,1\nend_of_record\n"
+        self.assertEqual(cc.diff_coverage(lc, d, "lib/", ".", 80.0)[0], 0)
+
+    def test_diff_coverage_no_executable_changed_lines_is_green_with_note(self):
+        d = ("diff --git a/lib/a.dart b/lib/a.dart\n--- a/lib/a.dart\n+++ b/lib/a.dart\n"
+             "@@ -0,0 +1 @@\n+// yorum\n")
+        code, msg = cc.diff_coverage("SF:lib/a.dart\nDA:1,0\nend_of_record\n".replace("DA:1,0\n", ""), d,
+                                     "lib/", ".", 80.0)
+        self.assertEqual(code, 0)
+        self.assertIn("yürütülebilir", msg)
+
+    def test_diff_coverage_new_file_missing_from_lcov_is_red(self):
+        # Hiçbir test yüklemediği için lcov'da kaydı olmayan yeni dosya: boş/yorum satırları hariç
+        # eklenen kod KAPSANMAMIŞ sayılır (sessiz yeşil yok).
+        d = ("diff --git a/lib/new.dart b/lib/new.dart\n--- /dev/null\n+++ b/lib/new.dart\n"
+             "@@ -0,0 +1,4 @@\n+// başlık\n+\n+void f() {}\n+void g() {}\n")
+        code, msg = cc.diff_coverage("SF:lib/other.dart\nDA:1,1\nend_of_record\n", d, "lib/", ".", 80.0)
+        self.assertEqual(code, 1)
+        self.assertIn("lib/new.dart", msg)
+
+    def test_diff_coverage_maps_package_root_and_ignores_other_paths(self):
+        d = ("diff --git a/packages/p/lib/a.dart b/packages/p/lib/a.dart\n"
+             "--- a/packages/p/lib/a.dart\n+++ b/packages/p/lib/a.dart\n@@ -0,0 +1 @@\n+x();\n"
+             "diff --git a/lib/b.dart b/lib/b.dart\n--- a/lib/b.dart\n+++ b/lib/b.dart\n@@ -0,0 +1 @@\n+y();\n"
+             "diff --git a/packages/p/test/t.dart b/packages/p/test/t.dart\n"
+             "--- a/packages/p/test/t.dart\n+++ b/packages/p/test/t.dart\n@@ -0,0 +1 @@\n+z();\n")
+        lc = "SF:lib/a.dart\nDA:1,0\nend_of_record\n"
+        self.assertEqual(cc.diff_coverage(lc, d, "lib/", "packages/p", 80.0)[0], 1)  # yalnız p/lib/a.dart
+        lc_ok = "SF:lib/a.dart\nDA:1,1\nend_of_record\n"
+        self.assertEqual(cc.diff_coverage(lc_ok, d, "lib/", "packages/p", 80.0)[0], 0)
+
+    def test_cli_diff_flag_runs_gate_and_is_fail_closed_on_git_failure(self):
+        with tempfile.TemporaryDirectory() as d:
+            lcov = Path(d) / "lcov.info"
+            lcov.write_text(self.LCOV_A, encoding="utf-8")
+            floor = Path(d) / "floor.json"
+            floor.write_text(json.dumps({"targets": {"t": {
+                "floor": 10.0, "minimum": 10.0, "prefix": "lib/", "root": "."}}}), encoding="utf-8")
+            old_floor, old_git = cc.FLOOR_FILE, cc.git_diff
+            cc.FLOOR_FILE = floor
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    cc.git_diff = lambda ref, path: self.DIFF
+                    self.assertEqual(cc.main(["check_coverage.py", "t", str(lcov), "--diff", "origin/main"]), 1)
+                    cc.git_diff = lambda ref, path: None  # git başarısız → ölçülemedi
+                    self.assertEqual(cc.main(["check_coverage.py", "t", str(lcov), "--diff", "origin/main"]), 2)
+                    # --diff olmadan aynı girdi yeşil (taban kuralı değişmedi)
+                    self.assertEqual(cc.main(["check_coverage.py", "t", str(lcov)]), 0)
+            finally:
+                cc.FLOOR_FILE, cc.git_diff = old_floor, old_git
 
 
 if __name__ == '__main__':
