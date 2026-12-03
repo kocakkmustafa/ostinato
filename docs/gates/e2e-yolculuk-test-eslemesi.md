@@ -1,6 +1,6 @@
 # OST-126: 9 yolculuk, adım düzeyinde test eşlemesi
 
-Eksik adım sayısı: **1** (63 adım: VAR 49 · VAR (Core) 2 · CİHAZ 4 · ARKA UÇ 7 · EKSİK 1). `integration_test/` hiçbir CI işinde ya da gate'te koşmaz; koşusu cihaz/emülatör turundadır (H1). `integration_test/guitar_course_smoke_test.dart` iki açık kursla (gitar, kulak eğitimi) yeniden yazıldı; kurs ve ders sayısı kaynağı `test/lesson_counts_test.dart` (OST-180).
+Eksik adım sayısı: **1** (64 adım: VAR 50 · VAR (Core) 2 · CİHAZ 4 · ARKA UÇ 7 · EKSİK 1). `integration_test/` hiçbir CI işinde ya da gate'te koşmaz; koşusu cihaz/emülatör turundadır (H1). `integration_test/guitar_course_smoke_test.dart` iki açık kursla (gitar, kulak eğitimi) yeniden yazıldı; kurs ve ders sayısı kaynağı `test/lesson_counts_test.dart` (OST-180).
 
 Tarih: 2026-12-03. Yöntem: yalnız okuma ve grep (flutter/dart çalıştırılmadı). Yollar depo köküne göredir; satır numarası `test(`/`testWidgets(` açılış satırıdır.
 
@@ -58,6 +58,7 @@ Durum anahtarı: VAR (başsız test doğrular) · VAR (Core) (formu Ostinato'nun
 | 7 hesap silme | 7.5 Silinen kimlikle ses kaynağı kapanır, yeni rota açılamaz | VAR | test/account_delete_audio_test.dart:14 — retirement epoch invalidates audio without an identity value change; :53 — late audio open cannot attach after retirement-only boundary; test/account_delete_ownership_test.dart:336 — current confirmed cleanup denies a fresh route before sign-out | Sahte ses portu (`FakePracticeAudioPort`). Yalnız SES: kamera kaynağının silmede kapanması için `test/account_delete*` içinde test yok (gözden geçiren; kamera bayrakları sürümde kapalı, gerçek kamera CİHAZ) — sayıya EKSİK olarak eklenmedi, ayrı not. `:14` ve `:53` silme akışını değil sınır sayacını sınar; kapatma çağrısı yalnız `:53`'te sayılır. |
 | 7 hesap silme | 7.6 Oturum kapanır, silinen hesap yenileme veya yeniden girişle geri açılamaz, misafire dönülür | VAR | test/account_session_identity_test.dart:45 (`currentSession` null); test/account_delete_ownership_test.dart:538 — confirmed UUID denial survives refresh and actual same-A sign-in; test/account_delete_auth_lag_test.dart:20 | Sahte Core aktarımı. |
 | 7 hesap silme | 7.7 Gerçek sunucuda hesabın ve sunucu verisinin silinmesi (edge function) | ARKA UÇ | — | Gerçek/yerel Supabase gerekir; makbuz (`deleted`, `userId`) hep taklit. |
+| 7 hesap silme | 7.8 Silme onayı penceresinde "Manage store subscription" kısayolu mağazanın abonelik sayfasını açar; pencere açık kalır, hiçbir şey silinmez (OST-229) | VAR | test/account_delete_manage_subscription_test.dart — (a)(b) kısayol var, Android Play / iOS App Store bağlantısı; (c) pencere açık, silme isteği ve yerel temizlik yok; (d) açıcı false/atarsa bildirim; (f) ölü sayfanın penceresi mağazayı çağırmaz; (g) 2x yazı + küçük ekran | Core#49 isteğe bağlı geri çağrısı (pin 92a483d); yeni metin yok, bağlantı tek kaynaktan (`storeSubscriptionsUri`). Gerçek mağaza sayfasının açılması ve bildirimin pencere perdesi üstünde okunması CİHAZ (PR'da H1 satırı). Yazıldı, koşuya bağlı: geçtiğini doğrulamadım. |
 | 8 veli izni | 8.1 13 altı beyan: bugünkü sürümde kalıcı engel (izin bayrağı kapalı, veli yüzeyi yok) | VAR | test/parental_consent_test.dart:115 — flag is false; :120 — account page keeps Core defaults: no parent surface, no call; test/age_gate_store_test.dart:18 — an under-13 result persists across a new store instance | |
 | 8 veli izni | 8.2 (Bayrak açık) Veli izni sayfası açılır: cihaz jetonu bir kez üretilir, durum sorulur | VAR | test/parental_consent_test.dart:213 — hand-off opens the page: token, request, locale, ret marker; :343 — token is created once, persisted, and is the only stored data | Sahte Core aktarımı + sahte ağ geçidi. Bayrak sürümde kapalı. Sunucu tarafı yayında değil (dosya başlık notu). |
 | 8 veli izni | 8.3 Veli e-postası girilir, istek gider, "bekliyor" | VAR | test/parental_consent_test.dart:363 — request sends the stored token and parent e-mail, then pending; :213 | Sahte ağ geçidi. |
@@ -96,7 +97,7 @@ Yolculuk başına (VAR / VAR (Core) / CİHAZ / ARKA UÇ / EKSİK):
 | 4 pratik | 6 | 0 | 1 | 0 | 0 |
 | 5 satın alma sandbox | 5 | 0 | 1 | 1 | 0 |
 | 6 geri yükleme | 5 | 0 | 1 | 1 | 0 |
-| 7 hesap silme | 6 | 0 | 0 | 1 | 0 |
+| 7 hesap silme | 7 | 0 | 0 | 1 | 0 |
 | 8 veli izni | 6 | 0 | 0 | 1 | 0 |
 | 9 eşitleme | 5 | 0 | 0 | 1 | 1 |
 
