@@ -78,6 +78,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _next() {
     if (_index < _stepCount - 1) {
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _pages.jumpToPage(_index + 1);
+        return;
+      }
       _pages.animateToPage(
         _index + 1,
         duration: const Duration(milliseconds: 320),
@@ -171,7 +175,10 @@ class _MetronomeProgress extends StatelessWidget {
         for (int i = 0; i < count; i++) ...<Widget>[
           if (i > 0) const SizedBox(width: 7),
           AnimatedContainer(
-            duration: const Duration(milliseconds: 280),
+            duration: motionDuration(
+              context,
+              const Duration(milliseconds: 280),
+            ),
             curve: Curves.easeOutCubic,
             width: 3,
             height: i == index ? 18 : 9,

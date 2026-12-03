@@ -6,18 +6,23 @@
   },
   "appStore": {
     "name": "Ostinato：音乐练习",
-    "subtitle": "从音符到音乐，学吉他",
-    "promotionalText": "探索完整的吉他学习路径：音符、和弦、节奏、旋律和原创结业曲目。按自己的节奏练习，并记录你的进度。",
-    "keywords": "吉他,音乐,练习,钢琴,尤克里里,贝斯,声乐,乐谱,节奏,课程"
+    "subtitle": "逐音聆听的吉他练习",
+    "promotionalText": "共 283 节课和 7 个级别测试，吉他和练耳现已开放。边弹边看每个音的结果：正确、其他音或未听到。",
+    "keywords": "调音器,六线谱,和弦,课程,节奏,入门,自学,电吉他,指弹,练耳"
   },
   "playStore": {
-    "shortDescription": "循序渐进的吉他课程，含课程讲解、练习任务和本机进度记录。"
+    "shortDescription": "283 节课、7 个测试：吉他和练耳。聆听你的演奏并显示结果。"
   },
-  "description": "Ostinato 提供 10 个模块共 60 节原创吉他课，并以 14 种语言提供书面课程说明。从乐器准备和琴弦开始，逐步学习识谱、单音演奏、和弦、节奏、和声和指弹。两首原创结业曲目帮助你综合运用所学技能。每节课都包含讲解、练习任务、自我检查和更简单的选项。\n\n附加的入门课程提供钢琴、尤克里里、贝斯和声乐的书面练习。这些课程不提供关于音符、手指技巧或发声准确度的实时反馈。\n\n阅读原创文字课程，完成练习任务，回顾自己的练习，并从本机课程记录继续学习。你无需登录即可浏览，也可以使用可选的共享 Motion 账户。账户使用你的电子邮件地址、账户 ID 和可选的显示名称；可在应用内删除账户。课程记录保存在设备上，归属于当前访客或账户范围。完成课程并不代表已经掌握。此版本不包含示范视频。\n\n可选的麦克风练习在你授权后，于设备上显示大致的单音观察结果。它不评判准确度或和弦。原始音频不会上传。只有开启“听我自己的录音”时，才会保存在设备上，直到下一轮开始或你离开本课。本课程使用你自己的练习记录；不提供摄像头姿势评分。\n\n前 12 节吉他课以及其他每门课程的前 8 节课免费。后续课程需要可选的自动续订订阅：Ostinato（本应用）或 Motion+（全部五款 Motion 应用），按月或按年，符合条件的新订阅者可享 14 天免费试用。价格在购买前显示于应用内。费用将从你的商店账户扣除。除非你在续订日期前于商店账户设置中取消，否则订阅将自动续订。条款：https://yulalab.com/terms",
+  "description": "Ostinato 是 Yula Lab 推出的吉他练习应用。你弹奏时，它会聆听，并逐音显示它听到了什么。\n\n本版本的 Ostinato 开放 283 节课和 7 个级别测试：吉他 235 节课和 5 个级别测试，练耳 48 节课和 2 个级别测试。\n\n练习方式\n• 跟着节拍器的咔嗒声和滚动的六线谱弹奏。应用在你的手机上聆听，并为每个音标注：正确、其他音或未听到。\n• “未听到”是单独的结果。太轻或被闷住的音，绝不会被算作“其他音”。\n• 每个模块以一节过关课结束，通过后开放下一个模块。对于聆听引擎无法计量的课程（例如和弦），课程会明确说明，你可以通过自查完成，并会标注为自我报告。\n• 先慢后快，用速度阶梯一步步提高速度。打开“等我”后，每个音都会停下来，直到听到为止。\n• 连续记录和每周目标会计入每次计量练习。\n\n练耳\n• 屏幕练习涵盖音程、和弦、音阶、节奏和旋律。每个答案都会在屏幕上检查。\n• 拍手课会跟着节拍器聆听你的拍手。\n• 级别测试分部分进行；只需重做未通过的部分。歌唱不做测量：由你自己检查，并标记为自我报告。\n\n工具\n• 调音器，支持自动、手动和半音阶模式，以及 Drop D、DADGAD 等变调定弦。\n• 设置向导：手机摆放位置、房间噪音、延迟测量和调音。\n• 左手模式和适合色觉差异的配色。结果不只靠颜色，也用形状和符号表示。\n\n你的声音只留在手机上\n声音在设备上分析。任何录音都不会离开手机，我们也不会为训练任何东西而录制学员。“听我自己的录音”默认关闭。开启后，录音只保存在这台设备上，并会在你开始下一轮或离开课程时删除。\n\n会员\n吉他课程第 1 级（39 节课和 1 个级别测试）和练耳第 1 级（24 节课和 1 个级别测试）免费，无需账户。之后的级别需要 Ostinato 会员，提供月度和年度方案。符合条件的新会员可享 14 天免费试用。价格会在购买前显示在商店和应用中。\n费用将从你的 Apple 账户扣除。除非在当前周期结束前至少 24 小时取消，会员将自动续订。你可以在 Apple 账户设置中管理或取消。\n\n使用条款：https://yulalab.com/terms\n隐私政策：https://yulalab.com/privacy/motion",
   "cameraPermissionRationale": {
     "ios": "相机权限用于在需要的课程中检查你的姿势和手的位置。画面仅在本设备上处理，不会保存或上传。",
     "$source": "ios/Runner/zh-Hans.lproj/InfoPlist.strings NSCameraUsageDescription (verbatim). iOS: description present, not requested while camera flags are off; Android: no camera permission (tools:node=remove)."
   },
   "supportUrl": "https://yulalab.com/support",
-  "privacyPolicyUrl": "https://yulalab.com/privacy/motion"
+  "privacyPolicyUrl": "https://yulalab.com/privacy/motion",
+  "$descriptionPlayPaymentParagraph": {
+    "$doc": "description = App Store (ASC) 1.0.3 metni; Play metni yalnız bu paragrafta ayrışır (satır 26). Play yüklenirken o satır bununla değiştirilir. Kaynak: scratch/2026-12-01-ostinato-magaza/1.0.3-aciklama-*-14dil.json (OST-003, Orchestration); anadil incelemesi yok.",
+    "asc": "费用将从你的 Apple 账户扣除。除非在当前周期结束前至少 24 小时取消，会员将自动续订。你可以在 Apple 账户设置中管理或取消。",
+    "play": "费用将从你的 Google Play 账号扣除。会员会自动续订，直到你取消为止。你可以随时在 Google Play 的“订阅”中管理或取消。"
+  }
 }
