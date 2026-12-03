@@ -370,6 +370,10 @@ jobs:
         working-directory: rust
         run: cargo test --locked -p ostinato_parity --test measure -- --nocapture
 
+      - name: R2 fft eşitlik raporu (OST-064; DftPlan + Blackman-Harris bağıl L2, bit eşitliği; çıktı günlükte)
+        working-directory: rust
+        run: cargo test --locked -p ostinato_parity --test r2_fft -- --nocapture
+
       - name: cargo-llvm-cov önbelleği
         id: llvm-cov-cache
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4

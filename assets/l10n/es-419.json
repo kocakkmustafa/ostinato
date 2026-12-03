@@ -12089,6 +12089,7 @@
     "6d309a32b9cb1aa9": "En la práctica medida, el micrófono escucha las notas que tocas y los ritmos que aplaudes. El audio se procesa en este dispositivo y no se envía. Lo que tocas no se graba, salvo que actives escuchar tu propia grabación; en ese caso se guarda solo en el almacenamiento temporal de este dispositivo y se elimina cuando sales de la lección o de la app, o la próxima vez que se abra la app tras un cierre inesperado. Pedimos el permiso en tu primera lección medida. Sin él, igual puedes leer las lecciones y usar las autoevaluaciones.",
     "5b8399654150300d": "Práctica en pausa. El tiempo que estuviste fuera no cuenta.",
     "5725c634121545bf": "Continuar desde el inicio de este compás",
-    "d6afd29f1b1cdfbe": "Empezar de nuevo"
+    "d6afd29f1b1cdfbe": "Empezar de nuevo",
+    "e4303632be4de254": "Detener y revisar la configuración"
   }
 }
