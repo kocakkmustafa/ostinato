@@ -21,24 +21,29 @@ const List<String> _clapIds = <String>[
 ];
 
 /// language → (second rendering that must not appear, the chosen term).
-final Map<String, (RegExp forbidden, RegExp chosen)> _terms =
-    <String, (RegExp, RegExp)>{
-      'de': (RegExp('gehörtraining'), RegExp('gehörbildung')),
-      'fr': (RegExp('entraînement auditif'), RegExp('formation de l’oreille')),
-      'it': (
-        RegExp('allenamento dell’orecchio'),
-        RegExp('educazione dell’orecchio'),
-      ),
-      'pl': (RegExp(r'trening\w* słuchu'), RegExp(r'kształcen\w+ słuchu')),
-      'pt-BR': (RegExp('treino auditivo'), RegExp('percepção musical')),
-      'id': (RegExp('latihan telinga'), RegExp('latihan pendengaran')),
-      'ja': (RegExp('聴音トレーニング'), RegExp('耳のトレーニング')),
-      // OST-254: 练耳 is the music-school name (and the store listing's word);
-      // 听力训练 reads as a language-exam listening drill. A lone "听力" (the
-      // lesson section "听力：…") is a different use and stays allowed.
-      'zh-Hans': (RegExp('听音训练|听力训练'), RegExp('练耳')),
-      'hi': (RegExp('कान प्रशिक्षण'), RegExp('कान (का|के) प्रशिक्षण')),
-    };
+final Map<String, (RegExp forbidden, RegExp chosen)>
+_terms = <String, (RegExp, RegExp)>{
+  'de': (RegExp('gehörtraining'), RegExp('gehörbildung')),
+  'fr': (RegExp('entraînement auditif'), RegExp('formation de l’oreille')),
+  'it': (
+    RegExp('allenamento dell’orecchio'),
+    RegExp('educazione dell’orecchio'),
+  ),
+  'pl': (RegExp(r'trening\w* słuchu'), RegExp(r'kształcen\w+ słuchu')),
+  'pt-BR': (RegExp('treino auditivo'), RegExp('percepção musical')),
+  'id': (RegExp('latihan telinga'), RegExp('latihan pendengaran')),
+  'ja': (RegExp('聴音トレーニング'), RegExp('耳のトレーニング')),
+  // OST-254: 练耳 is the music-school name (and the store listing's word);
+  // 听力训练 reads as a language-exam listening drill. A lone "听力" (the
+  // lesson section "听力：…") is a different use and stays allowed.
+  'zh-Hans': (RegExp('听音训练|听力训练'), RegExp('练耳')),
+  // OST-255 (Orchestration H-40, direction X): the app's word is
+  // "प्रशिक्षण"; the store listing's older "कान की ट्रेनिंग" is a second name.
+  'hi': (
+    RegExp('कान प्रशिक्षण|कान की ट्रेनिंग'),
+    RegExp('कान (का|के) प्रशिक्षण'),
+  ),
+};
 
 /// Apostrophes are compared in their typographic form.
 String _norm(String text) => text.toLowerCase().replaceAll("'", '’');
