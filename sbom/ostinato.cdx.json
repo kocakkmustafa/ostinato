@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:18a3d69e-21f9-5e73-a20b-80dbd124637c",
+ "serialNumber": "urn:uuid:1bfec030-1896-596e-88ba-652bc499fcc7",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "828d2ef68df55e9f72a5f727db9f165ec1886ee9f9da970e53e57373a3383e00"
+    "value": "c4ccb29c1c076e4d51964f6e8719c5767414a3f2aa9210188bb82205df27fdee"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -3114,10 +3114,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/permission_handler@12.0.3",
+   "bom-ref": "pkg:pub/permission_handler@13.0.2",
    "name": "permission_handler",
-   "version": "12.0.3",
-   "purl": "pkg:pub/permission_handler@12.0.3",
+   "version": "13.0.2",
+   "purl": "pkg:pub/permission_handler@13.0.2",
    "scope": "required",
    "properties": [
     {
@@ -3136,7 +3136,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "fe54465bcc62a4564c6e4db337bbaded6c0c0fa6e10487414436d163114784f6"
+     "content": "e6bcecadfe40df6b888141f23cbaf6ba6c3da49fb33f6ff887d060dd48544fbd"
     }
    ],
    "licenses": [
@@ -3149,10 +3149,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/permission_handler_android@13.0.1",
+   "bom-ref": "pkg:pub/permission_handler_android@14.1.1",
    "name": "permission_handler_android",
-   "version": "13.0.1",
-   "purl": "pkg:pub/permission_handler_android@13.0.1",
+   "version": "14.1.1",
+   "purl": "pkg:pub/permission_handler_android@14.1.1",
    "scope": "required",
    "properties": [
     {
@@ -3171,7 +3171,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "1e3bc410ca1bf84662104b100eb126e066cb55791b7451307f9708d4007350e6"
+     "content": "baf93fbf80008c240b2cf5e6d62e9495ea7727fe327444d135c44bfff9af6b6e"
     }
    ],
    "licenses": [

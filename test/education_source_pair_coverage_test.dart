@@ -6,13 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 
-const _courseAssets = <String>[
-  'assets/content/guitar_journey.v1.json',
-  'assets/content/piano_beginner.v1.json',
-  'assets/content/vocal_beginner.v1.json',
-  'assets/content/ukulele_beginner.v1.json',
-  'assets/content/bass_beginner.v1.json',
-];
+const _courseAssets = <String>['assets/content/guitar_journey.v1.json'];
 
 final class _SourcePair {
   const _SourcePair(this.source, this.lessonId, this.pointer, this.en, this.tr);
@@ -72,7 +66,7 @@ Iterable<_SourcePair> _pairs(
 
 void main() {
   test(
-    'every authored five-course pair has an ID and all presentation catalogs',
+    'every authored course pair has an ID and all presentation catalogs',
     () {
       final catalogs = <String, AppTranslations>{
         for (final tag in supportedLanguageTags)
@@ -106,9 +100,14 @@ void main() {
   test(
     'a newly authored unmapped lesson pair is discovered with its lesson ID',
     () {
-      final path = _courseAssets[1];
-      final source =
-          jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+      // In-memory course (the written beginner-course files are removed,
+      // OST-134): the discovery logic is what this negative control proves.
+      const path = 'in-memory-course';
+      final source = <String, dynamic>{
+        'lessons': <Map<String, dynamic>>[
+          <String, dynamic>{'id': 'negative-control-lesson'},
+        ],
+      };
       final first = (source['lessons'] as List).first as Map<String, dynamic>;
       first['teach'] = <String, String>{
         'en': 'EDUCATION COVERAGE NEGATIVE CONTROL: new unmapped instruction.',

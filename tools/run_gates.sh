@@ -164,12 +164,17 @@ if [ "$CI_MODE" -eq 1 ]; then RELEASE_GUARD_CI="--ci"; fi  # CI: boş release/* 
 run "sürüm bekçisi (OST-010)"           python3 -B tools/check_release_version.py $RELEASE_GUARD_CI
 run "sürüm adayı kuralları (OST-219; release/* dalında STORE_BUILDS_JSON ister)" python3 -B tools/check_release_version.py --auto-candidate
 run "sürüm bekçisi öz-testi (OST-010)"  python3 -B -m unittest discover -s tools -p test_check_release_version.py
+run "izin eklentisi sürüm kapısı (OST-223; tam sabit + Android >=14.1.0)" python3 -B tools/check_permission_handler_pin.py
+run "izin eklentisi sürüm kapısı öz-testi (OST-223)" python3 -B -m unittest discover -s tools -p test_check_permission_handler_pin.py
 run "CI sertleştirme bekçisi (OST-089)"  python3 tools/check_workflow_hardening.py
 run "CI sertleştirme bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_workflow_hardening.py
 run "birleşik manifest izin beyaz listesi öz-testi (OST-057)" python3 -B -m unittest discover -s tools -p test_verify_merged_manifest_no_camera.py
 run "MUT-A hijyeni (izlenen dosya kirlenmez)" python3 -B -m unittest discover -s tools -p test_gate_mutation_hygiene.py
 run "hasat fikstürü: yeşil + sabotajda kırmızı" python3 -B -m unittest discover -s tools -p test_harvest_source.py
 run "integration_test sonuç denetleyicisi öz-testi (OST-211)" python3 -B -m unittest discover -s tools -p test_check_integration_result.py
+run "Android birim testi: kaynak ↔ pin eşliği + CI adım bağı (OST-129)" python3 -B tools/check_android_unit_results.py --check-sources --check-workflow
+run "Android birim testi sonuç denetleyicisi öz-testi (OST-129; 0 test = kırmızı)" python3 -B -m unittest discover -s tools -p test_check_android_unit_results.py
+run "native XCTest sonuç denetleyicisi öz-testi (OST-129; H1 sonucu yoksa KANIT BEKLİYOR=3)" python3 -B -m unittest discover -s tools -p test_check_native_xctest_result.py
 run_evidence "integration_test H1 sonucu (OST-211; sonuç yoksa 'SONUÇ YOK — D-KT1 bekleniyor')" python3 -B tools/check_integration_result.py --latest
 run "gizlilik manifesti ↔ kod"       python3 tools/validate_privacy_manifest.py
 run "gizlilik kapısı öz-testi"       python3 tools/validate_privacy_manifest.py --selftest

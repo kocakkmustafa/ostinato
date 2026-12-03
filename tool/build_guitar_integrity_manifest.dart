@@ -8,10 +8,6 @@ import 'package:motion_content/motion_content.dart';
 /// the generated manifest never selects its own inputs or supplied hashes.
 const Map<String, String> courseIntegrityAssets = <String, String>{
   'guitar-course-json': 'assets/content/guitar_journey.v1.json',
-  'piano-course-json': 'assets/content/piano_beginner.v1.json',
-  'ukulele-course-json': 'assets/content/ukulele_beginner.v1.json',
-  'bass-course-json': 'assets/content/bass_beginner.v1.json',
-  'vocal-course-json': 'assets/content/vocal_beginner.v1.json',
 };
 const String _manifestPath = 'assets/motion_content/manifest.json';
 

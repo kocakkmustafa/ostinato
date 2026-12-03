@@ -287,8 +287,35 @@ def check(course):
     return errors
 
 
+def parse_course_json(text):
+    """Parse the course strictly: return (course, problems).
+
+    Duplicate object keys and NaN / Infinity / -Infinity are each a problem
+    (carried over from the removed v2l source checker, which refused both).
+    Plain `json.loads` keeps the last duplicate and accepts the constants.
+    """
+    problems = []
+
+    def pairs(items):
+        value = {}
+        for key, item in items:
+            if key in value:
+                problems.append(f"duplicate JSON key: {key}")
+            value[key] = item
+        return value
+
+    def constant(name):
+        problems.append(f"non-finite JSON number: {name}")
+        return float(name)
+
+    course = json.loads(text, object_pairs_hook=pairs, parse_constant=constant)
+    return course, problems
+
+
 def main():
-    course = json.loads(PATH.read_text())
+    course, parse_errors = parse_course_json(PATH.read_text())
+    if parse_errors:
+        raise SystemExit("\n".join(parse_errors))
     errors = check(course)
     if errors:
         raise SystemExit("\n".join(errors))
