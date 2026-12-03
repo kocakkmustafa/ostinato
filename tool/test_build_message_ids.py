@@ -73,16 +73,20 @@ class DartLiteralsTest(unittest.TestCase):
         src = '''// 'line comment'\n/* "block comment" */\nfinal a = 'real'; // it's fine'''
         self.assertEqual(ids.dart_literals(src), {'real'})
 
-    def test_interpolated_runs_are_dynamic(self) -> None:
-        src = '''final a = 'Hi $name!'; final b = 'x ${y} z'; final c = 'a ' '$d'; final e = 'ok';'''
-        self.assertEqual(ids.dart_literals(src), {'ok'})
+    def test_interpolations_normalise_to_numbered_placeholders(self) -> None:
+        src = '''final a = 'Hi $name!'; final b = 'x ${y.z('q')} z ${w}'; final c = 'a ' '$d'; final e = 'ok';'''
+        self.assertEqual(ids.dart_literals(src), {'Hi {v0}!', 'x {v0} z {v1}', 'a {v0}', 'ok'})
 
-    def test_the_table_file_itself_is_never_a_source(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            Path(tmp, 'a_copy.dart').write_text("const a = ('Used', 'Kullanılan');", 'utf-8')
-            Path(tmp, 'table.dart').write_text("const t = {('Dead', 'Ölü'): 'x'};", 'utf-8')
-            lits = ids.dart_root_literals(Path(tmp), exclude=Path(tmp, 'table.dart'))
-        self.assertEqual(lits, {'Used', 'Kullanılan'})
+    def test_raw_strings_keep_their_dollar(self) -> None:
+        self.assertIn('cost $x', ids.dart_literals("final a = r'cost $x';"))
+
+    def test_multiline_adjacent_with_interpolation(self) -> None:
+        src = "final a = 'Now: $a, '\n    \"fret ${b.fret}\"\n    ' of 12';"
+        self.assertIn('Now: {v0}, fret {v1} of 12', ids.dart_literals(src))
+
+    def test_norm_renumbers_any_placeholder_name_in_order(self) -> None:
+        self.assertEqual(ids.norm('{lessons} of {total}, {lessons}'), '{v0} of {v1}, {v2}')
+        self.assertEqual(ids.norm('plain'), 'plain')
 
     def test_triple_quoted(self) -> None:
         src = "final a = '''line one\nline two''';"
@@ -93,22 +97,74 @@ class PruneTest(unittest.TestCase):
     def setUp(self) -> None:
         self.text = ids.TABLE.read_text('utf-8')
 
-    def test_orphans_are_pairs_whose_texts_no_source_spells_out(self) -> None:
-        pairs = {('A', 'a'): '1', ('B', 'b'): '2', ('C', 'c'): '3', ('D', 'd'): '4'}
-        strings = {'A', 'a', 'B', 'b', 'C'}
-        self.assertEqual(ids.orphans(pairs, strings), {('C', 'c'): '3', ('D', 'd'): '4'})
+    @staticmethod
+    def _tree(files: dict[str, str]) -> tuple[Path, tempfile.TemporaryDirectory]:
+        tmp = tempfile.TemporaryDirectory()
+        for rel, body in files.items():
+            path = Path(tmp.name, rel)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(body, 'utf-8')
+        return Path(tmp.name), tmp
 
-    def test_halves_may_come_from_different_sources_but_both_must_exist(self) -> None:
-        # EN from a JSON catalog, TR from a Dart map: the pair is composed at run time.
-        pairs = {('Same', 'Aynı'): '1'}
-        self.assertEqual(ids.orphans(pairs, {'Same'}), pairs)
-        self.assertEqual(ids.orphans(pairs, {'Same', 'Aynı'}), {})
+    def test_corpora_split_runtime_from_the_rest_and_skip_the_table_and_catalogs(self) -> None:
+        root, tmp = self._tree({
+            'lib/a_copy.dart': "const a = ('Used', 'Kullanılan');",
+            'lib/app/table.dart': "const t = {('Dead', 'Ölü'): 'x'};",
+            'assets/l10n/de.json': json.dumps({'messages': {'k': 'Katalog'}}),
+            'assets/content/c.json': json.dumps({'x': {'en': 'Json', 'tr': 'Yaml'}}),
+            'packages/p/lib/p.dart': "const p = 'Pkg';",
+            'packages/p/test/p_test.dart': "const q = 'PkgTest';",
+            'test/t_test.dart': "const t = 'InTest';",
+            'docs/note.md': 'prose mentioning DocOnly text',
+        })
+        self.addCleanup(tmp.cleanup)
+        files = sorted(str(p.relative_to(root)) for p in root.rglob('*') if p.is_file())
+        runtime, broad = ids.build_corpora(root, files, skip={'lib/app/table.dart'})
+        for text in ('Used', 'Kullanılan', 'Json', 'Yaml', 'Pkg'):
+            self.assertTrue(runtime.has(text), text)
+        for text in ('Dead', 'Katalog', 'PkgTest', 'InTest', 'DocOnly'):
+            self.assertFalse(runtime.has(text), text)
+        for text in ('InTest', 'PkgTest', 'DocOnly'):
+            self.assertTrue(broad.has(text), text)
+        for text in ('Dead', 'Katalog'):
+            self.assertFalse(broad.has(text), text)
 
-    def test_json_strings_collects_every_string_value(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            Path(tmp, 'a.json').write_text(json.dumps(
-                {'x': {'en': 'One', 'tr': 'Bir'}, 'list': ['Two', {'k': 'Three'}], 'n': 3}), 'utf-8')
-            self.assertEqual(ids.json_strings(Path(tmp)), {'One', 'Bir', 'Two', 'Three'})
+    def test_placeholder_pair_composed_by_interpolation_is_not_an_orphan(self) -> None:
+        root, tmp = self._tree({'lib/x.dart': (
+            "final t = ('Now: $a, fret ${b.fret}', 'Şimdi: $a, ${b.fret}. perde');")})
+        self.addCleanup(tmp.cleanup)
+        runtime, broad = ids.build_corpora(root, ['lib/x.dart'], skip=set())
+        pairs = {('Now: {v0}, fret {v1}', 'Şimdi: {v0}, {v1}. perde'): 'p1'}
+        self.assertEqual(ids.classify(pairs, runtime, broad), {k: {} for k in 'ABCD'} | {'D?': {}})
+
+    def test_classify_four_clusters(self) -> None:
+        runtime = ids.Corpus({'Live', 'Canlı', 'Same', 'Yeni', 'Canlı2'})
+        broad = ids.Corpus({'OnlyTest', 'SadeceTest', 'Same', 'OldEnHalf'})
+        pairs = {
+            ('Live', 'Canlı'): 'live',
+            ('Gone', 'Gitti'): 'a1',                      # nowhere, no placeholder
+            ('Gone {v0}', 'Gitti {v0}'): 'b1',            # nowhere, placeholder
+            ('OnlyTest', 'SadeceTest'): 'c1',             # both halves, never at run time
+            ('Same', 'Eski'): 'd1',                       # EN still lives; TR changed
+            ('Same', 'Yeni'): 'newer',                    # the current pair
+            ('OldEnHalf', 'Canlı2'): 'd2',                # TR lives; EN found only in a doc: no successor
+        }
+        got = ids.classify(pairs, runtime, broad)
+        self.assertEqual(got['A'], {('Gone', 'Gitti'): 'a1'})
+        self.assertEqual(got['B'], {('Gone {v0}', 'Gitti {v0}'): 'b1'})
+        self.assertEqual(got['C'], {('OnlyTest', 'SadeceTest'): 'c1'})
+        self.assertEqual(got['D'], {('Same', 'Eski'): ('d1', 'newer')})
+        self.assertEqual(got['D?'], {('OldEnHalf', 'Canlı2'): 'd2'})
+
+    def test_prune_ids_takes_only_approved_clusters_and_never_c(self) -> None:
+        got = {'A': {('a', 'a'): 'a1'}, 'B': {('b', 'b'): 'b1'}, 'C': {('c', 'c'): 'c1'},
+               'D': {('d', 'd'): ('d1', 'n')}, 'D?': {('e', 'e'): 'e1'}}
+        self.assertEqual(ids.prune_ids(got, {'A'}), {'a1'})
+        self.assertEqual(ids.prune_ids(got, {'A', 'D'}), {'a1', 'd1'})
+        with self.assertRaises(ValueError):
+            ids.prune_ids(got, {'C'})
+        with self.assertRaises(ValueError):
+            ids.prune_ids(got, {'D?'})
 
     def test_prune_table_drops_ids_and_keeps_the_rest_reproducible(self) -> None:
         pairs, plural = ids.parse(self.text)
