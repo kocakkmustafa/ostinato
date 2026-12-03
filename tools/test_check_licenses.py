@@ -346,6 +346,39 @@ class LocalPathLeakTest(unittest.TestCase):
             out = cl.local_path_leaks(self.repo({"a.txt": leak + "\n"}))
             self.assertEqual(len(out), 1, leak)
 
+    # OST-196: unix kalıbı harf duyarlılığı. Kanonik yazım (Users, home) HER ZAMAN yakalanır (eskisi gibi, gevşeme yok).
+    # Kanonik olmayan yazım yalnız ev dizini KANITI varsa yakalanır: BÜYÜK HARF kök + ad bölümü, ya da herhangi
+    # harf biçiminde kök + ad bölümü + tipik ev alt dizini. Web/REST yolu ikizleri (kök adı + sıradan segment) geçer.
+    def test_all_caps_home_roots_are_red(self):
+        for leak in ("/" + _U.upper() + "/" + _SECRET + "/x", "x /" + _H.upper() + "/" + _SECRET):
+            out = cl.local_path_leaks(self.repo({"a.txt": leak + "\n"}))
+            self.assertEqual(len(out), 1, leak)
+            self.assertNotIn(_SECRET, " ".join(out))
+
+    def test_any_case_root_with_a_home_subdirectory_is_red(self):
+        for root in (_U.lower(), _U.title(), _H.title(), _H.upper(), _U):
+            for sub in ("Library/Caches", "Documents/x", ".config/y", "Developer/z", "AppData/Local"):
+                leak = "/" + root + "/" + _SECRET + "/" + sub
+                out = cl.local_path_leaks(self.repo({"a.txt": leak + "\n"}))
+                self.assertEqual(len(out), 1, leak)
+
+    def test_web_path_twins_are_not_a_home_path(self):
+        twins = ("GET /" + _U.lower() + "/42/orders", "https://example.com/" + _U.lower() + "/profile",
+                 "route('/" + _H.title() + "/Index')", "/" + _H.title() + "/About", "see /" + _U.lower() + "/me",
+                 "/" + _U.title() + "s/list", "/" + _H.upper() + "PAGE/x", "/" + _U.lower() + "/" + _SECRET,
+                 "GET /" + _U.lower() + "/42/documents", "/" + _U.lower() + "/me/downloads")
+        for twin in twins:
+            self.assertEqual(cl.local_path_leaks(self.repo({"web.md": twin + "\n"})), [], twin)
+
+    def test_canonical_roots_are_still_red_with_any_following_text(self):
+        for leak in ("/" + _U + "/", "/" + _H + "/x", "api /" + _H + "/Index"):
+            self.assertEqual(len(cl.local_path_leaks(self.repo({"a.txt": leak + "\n"}))), 1, leak)
+
+    def test_the_message_for_case_variants_never_echoes_the_path(self):
+        out = cl.local_path_leaks(self.repo({"a.txt": "/" + _U.upper() + "/" + _SECRET + "/Library\n"}))
+        self.assertNotIn(_SECRET, " ".join(out))
+        self.assertNotIn(_U.upper(), " ".join(out))
+
     def test_kebab_case_names_are_not_a_dashed_leak(self):
         r = self.repo({"lib/ui.dart": "const k = 'nav-" + _H + "-icon'; // a-" + _U + "-b\n"})
         self.assertEqual(cl.local_path_leaks(r), [])
