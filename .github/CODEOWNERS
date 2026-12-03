@@ -1,0 +1,28 @@
+# OST-089 (DEN-GV-24). Güvenliğe ve yayına dokunan yollar depo sahibinin gözden geçirmesinden geçer.
+# Sahip: depo sahibinin GitHub tutamacı (kişi adı/e-posta yazılmaz; ekip kurulursa `@org/ekip` ile değişir).
+# Dal koruması "Code owners'tan onay iste" ayarı depo ayarıdır; dosya tek başına zorlamaz.
+
+# CI, sır/açık taraması, bağımlılık güncelleme ve güvenlik politikası
+/.github/                 @kocakkmustafa
+/SECURITY.md              @kocakkmustafa
+/osv-scanner.toml         @kocakkmustafa
+/.gitleaks.toml           @kocakkmustafa
+
+# Kapılar ve araç zinciri (kapıyı gevşetmek burada görünür olur)
+/tools/                   @kocakkmustafa
+/tool/                    @kocakkmustafa
+
+# Yayın, imza ve mağaza yüzeyi
+/android/                 @kocakkmustafa
+/ios/                     @kocakkmustafa
+/docs/store/              @kocakkmustafa
+
+# Bağımlılık kilitleri, SBOM ve lisans bildirimi
+/pubspec.yaml             @kocakkmustafa
+/pubspec.lock             @kocakkmustafa
+/rust/Cargo.lock          @kocakkmustafa
+/sbom/                    @kocakkmustafa
+/NOTICE                   @kocakkmustafa
+
+# Supabase (şema, RLS, edge function)
+/supabase/                @kocakkmustafa

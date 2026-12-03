@@ -104,7 +104,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Material(
                           color: Colors.transparent,
-                          child: InkWell(
+                          child: NavCardInkWell(
                             borderRadius: BorderRadius.circular(20),
                             onTap: () => Navigator.of(context).push(
                               MaterialPageRoute<void>(

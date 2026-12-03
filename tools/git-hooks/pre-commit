@@ -16,4 +16,18 @@ fi
 
 repo_root="$(git rev-parse --show-toplevel)"
 cd "$repo_root"
+
+# OST-130 (DEN-KT-33): kapılar ÇALIŞMA AĞACINI sınar, dizindekini (commit'lenecek olanı) DEĞİL.
+# Hem hazırlanmış hem de sonradan değiştirilmiş (kısmi `git add`) dosyalar varsa sınanan içerik ≠
+# commit'lenen içerik olabilir: sessiz geçmeyiz, UYARIRIZ (engellemeyiz; `git commit -- <yol>` zaten
+# çalışma ağacındaki içeriği commit'ler).
+partial="$(comm -12 <(git diff --name-only | sort) <(git diff --cached --name-only | sort))"
+if [ -n "$partial" ]; then
+  {
+    echo "pre-commit UYARI: kapılar ÇALIŞMA AĞACINI sınar; aşağıdaki dosyalar dizinde (commit'lenecek) olandan FARKLI:"
+    echo "$partial" | sed 's/^/   /'
+    echo "   Commit'lenen içerik sınananla aynı olmayabilir (kısmi hazırlama). Tam hazırla ya da fark kasıtlıysa sürdür."
+  } >&2
+fi
+
 exec bash tools/run_gates.sh --set fast
