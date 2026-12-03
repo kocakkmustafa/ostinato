@@ -16,9 +16,14 @@ const _bob = '00000000-0000-4000-8000-000000000002';
 
 late Directory _root;
 
+// Saat sabit: testler 2026-12-01..05 tarihli kayıtlar yazar; gerçek saatten
+// bağımsız kalsın diye depoya "şimdi" enjekte edilir.
+final DateTime _now = DateTime.utc(2026, 12, 31, 12);
+
 EarWeakPointsStore _store({String? account}) => EarWeakPointsStore(
   directoryProvider: () async => _root,
   accountUserId: account,
+  now: () => _now,
 );
 
 File _file({String? account}) => File(
@@ -114,6 +119,103 @@ void main() {
     expect(await _store(account: _alice).weakPoints(), isNotEmpty);
     expect(await _store(account: _bob).weakPoints(), isEmpty);
     expect(await _store().weakPoints(), isEmpty);
+  });
+
+  group('ders kimliği sınırı (depo kendi girişini doğrular)', () {
+    final longId = 'ear-${'a' * 61}'; // 65 karakter
+    final maxId = 'ear-${'a' * 60}'; // 64 karakter
+    final bads = <String>[
+      'ear',
+      'ear-',
+      'ear--x',
+      'gtr-s1-m01-01',
+      'EAR-s1-m01-01',
+      'ear-S1',
+      'ear s1',
+      'ear-s1/../x',
+      'ear-ünicode',
+      'ear-s1\n',
+      longId,
+    ];
+    for (var i = 0; i < bads.length; i++) {
+      test('yazma reddedilir (#$i)', () async {
+        final s = _store();
+        expect(await _rec(s, 1, 4, lesson: bads[i]), isFalse);
+        expect(_file().existsSync(), isFalse);
+      });
+    }
+
+    test('gerçek katalog kimliği biçimleri kabul edilir', () async {
+      final s = _store();
+      expect(await _rec(s, 1, 4, lesson: 'ear-s1-m01-01'), isTrue);
+      expect(await _rec(s, 1, 4, lesson: maxId), isTrue);
+    });
+
+    test('dosyadaki sınır dışı kimlik dosyayı bozuk sayar (boş, çökmez)', () async {
+      final f = _file()..createSync(recursive: true);
+      f.writeAsStringSync(
+        '{"schemaVersion":1,"records":[{"lessonId":"gtr-x","results":'
+        '[{"at":"2026-12-01T09:00:00.000Z","firstTries":10,"matched":3,"passed":false}]}]}',
+      );
+      expect(await _store().load(), isEmpty);
+      expect(await _rec(_store(), 2, 4), isTrue); // sonraki kayıt onarır
+    });
+  });
+
+  group('gelecek tarihli kayıt pencereyi kilitlemez', () {
+    Future<bool> future(EarWeakPointsStore s, {bool passed = false, int matched = 2}) =>
+        s.record(
+          course: earCourseId,
+          lessonId: 'ear-s1-m01-01',
+          firstTries: 10,
+          matched: matched,
+          passed: passed,
+          at: _now.add(const Duration(days: 400)),
+        );
+
+    test('yazma: gelecekteki "at" şimdiye kırpılır', () async {
+      final s = _store();
+      expect(await future(s, matched: 4), isTrue);
+      final saved = (await s.load())['ear-s1-m01-01']!.single;
+      expect(saved.at, _now);
+    });
+
+    test('kırpılan kayıt sonraki gerçek sonuçları pencereden düşürmez', () async {
+      final s = _store();
+      for (var i = 0; i < 3; i++) {
+        await future(s);
+      }
+      // Gerçek (şimdi) sonuç: geçti. Pencerenin SON sonucu o olmalı → zayıf değil.
+      await s.record(
+        course: earCourseId,
+        lessonId: 'ear-s1-m01-01',
+        firstTries: 10,
+        matched: 9,
+        passed: true,
+        at: _now,
+      );
+      expect(await s.weakPoints(), isEmpty);
+    });
+
+    test('dosyada gelecek tarihli kayıt varsa dosya bozuk sayılır (boş)', () async {
+      final f = _file()..createSync(recursive: true);
+      f.writeAsStringSync(
+        '{"schemaVersion":1,"records":[{"lessonId":"ear-s1-m01-01","results":'
+        '[{"at":"2030-01-01T09:00:00.000Z","firstTries":10,"matched":3,"passed":false}]}]}',
+      );
+      expect(await _store().load(), isEmpty);
+      expect(await _store().weakPoints(), isEmpty);
+    });
+
+    test('küçük saat sapması (1 dakika) hata sayılmaz', () async {
+      final f = _file()..createSync(recursive: true);
+      final at = _now.add(const Duration(minutes: 1)).toIso8601String();
+      f.writeAsStringSync(
+        '{"schemaVersion":1,"records":[{"lessonId":"ear-s1-m01-01","results":'
+        '[{"at":"$at","firstTries":10,"matched":3,"passed":false}]}]}',
+      );
+      expect(await _store().load(), isNotEmpty);
+    });
   });
 
   group('bozuk / okunamayan dosya çökertmez, boş sayılır', () {
