@@ -1,4 +1,5 @@
 import '../../ui_copy.dart';
+import 'v1_course_catalog.dart';
 
 /// Full v1 guitar course copy (course screen + lesson reader). Mirrored in
 /// `content/ui/v1-course.json`; see `test/ui_copy_catalog_test.dart`.
@@ -7,13 +8,25 @@ abstract final class V1CourseCopy {
   static const UiCopy title = ('Guitar course', 'Gitar kursu');
   static const UiCopy earTitle = ('Ear training course', 'Kulak eğitimi kursu');
   static const UiCopy earIntro = (
-    'All {v0} lessons of the ear training course, by level and module. Drills run on the screen and check your answers; clapping lessons listen to your claps. Singing is not measured: you check it yourself and it is saved as self-reported. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
-    'Kulak eğitimi kursunun {v0} dersinin tamamı, seviye ve modüle göre. Alıştırmalar ekranda çalışır ve cevaplarını kontrol eder; alkış dersleri alkışlarını dinler. Şarkı söyleme ölçülmez: kendin kontrol edersin ve kendi beyanı olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
+    'The ear training course has {v0} lessons and {v1} level tests, by level and module. Drills run on the screen and check your answers; clapping lessons listen to your claps. Singing is not measured: you check it yourself and it is saved as self-reported. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
+    'Kulak eğitimi kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Alıştırmalar ekranda çalışır ve cevaplarını kontrol eder; alkış dersleri alkışlarını dinler. Şarkı söyleme ölçülmez: kendin kontrol edersin ve kendi beyanı olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
   );
   static const UiCopy intro = (
-    'All {v0} lessons of the guitar course, by level and module. Measured lessons listen to every note. The others are self-checks: you tick a checklist and the lesson is saved as self-reported, not measured. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
-    'Gitar kursunun {v0} dersinin tamamı, seviye ve modüle göre. Ölçülü dersler her notayı dinler. Diğerleri öz-kontroldür: kontrol listesini işaretlersin, ders ölçülmüş değil kendi beyanı olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
+    'The guitar course has {v0} lessons and {v1} level tests, by level and module. Measured lessons listen to every note. The others are self-checks: you tick a checklist and the lesson is saved as self-reported, not measured. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
+    'Gitar kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Ölçülü dersler her notayı dinler. Diğerleri öz-kontroldür: kontrol listesini işaretlersin, ders ölçülmüş değil kendi beyanı olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
   );
+
+  /// The `{v0}` lessons and `{v1}` level tests of [intro] / [earIntro]
+  /// (decision H-19: "N lessons and M level tests", never one summed total).
+  /// The catalogue length counts the level tests too, so they are split out
+  /// here, from the loaded catalogue (no typed number).
+  static Map<String, Object?> introValues(V1CourseCatalog catalog) {
+    final tests = catalog.units
+        .where((u) => u.isTest)
+        .fold<int>(0, (sum, u) => sum + u.lessons.length);
+    return {'v0': catalog.lessons.length - tests, 'v1': tests};
+  }
+
   static const UiCopy levelTitle = ('Level {v0}', 'Seviye {v0}');
   static const UiCopy levelProgress = (
     '{v0} of {v1} done',
