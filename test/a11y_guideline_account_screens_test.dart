@@ -20,6 +20,7 @@ import 'package:ostinato/app/parental_consent/parental_consent_page.dart';
 import 'package:ostinato/app/screens/guitar_note_observation_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'support/labeled_control_guideline.dart';
 import 'support/localized_widget_ready.dart';
 
 /// Bilinen ürün bulguları: 'ekran/kılavuz' -> açıklama (skip nedeni).
@@ -31,6 +32,7 @@ final Map<String, AccessibilityGuideline Function()> _guidelines =
       'ios-hedef': () => iOSTapTargetGuideline,
       'etiketli-hedef': () => labeledTapTargetGuideline,
       'metin-kontrast': () => textContrastGuideline,
+      'etiketli-kontrol': () => labeledControlGuideline,
     };
 
 const _userId = '11111111-1111-1111-1111-111111111111';

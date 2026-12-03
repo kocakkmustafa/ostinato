@@ -27,6 +27,7 @@ import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'support/labeled_control_guideline.dart';
 import 'support/practice_host.dart';
 
 /// Bilinen ürün bulguları: 'ekran/kılavuz' -> açıklama (skip nedeni).
@@ -38,6 +39,7 @@ final Map<String, AccessibilityGuideline Function()> _guidelines =
       'ios-hedef': () => iOSTapTargetGuideline,
       'etiketli-hedef': () => labeledTapTargetGuideline,
       'metin-kontrast': () => textContrastGuideline,
+      'etiketli-kontrol': () => labeledControlGuideline,
     };
 
 V1Lesson _lesson(String course, String id) => V1Lesson.fromJson(

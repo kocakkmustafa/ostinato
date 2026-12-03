@@ -16,6 +16,7 @@ import 'package:ostinato/app/screens/setup_check_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'fixtures/owned_camera_native_fixture.dart';
+import 'support/labeled_control_guideline.dart';
 
 /// Bilinen ürün bulguları: 'ekran/kılavuz' -> açıklama (skip nedeni).
 const Map<String, String> _findings = <String, String>{};
@@ -26,6 +27,7 @@ final Map<String, AccessibilityGuideline Function()> _guidelines =
       'ios-hedef': () => iOSTapTargetGuideline,
       'etiketli-hedef': () => labeledTapTargetGuideline,
       'metin-kontrast': () => textContrastGuideline,
+      'etiketli-kontrol': () => labeledControlGuideline,
     };
 
 void main() {

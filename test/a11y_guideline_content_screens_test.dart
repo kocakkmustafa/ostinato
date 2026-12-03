@@ -21,6 +21,7 @@ import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import 'support/closed_instruments_fixture.dart';
+import 'support/labeled_control_guideline.dart';
 
 /// Bilinen ürün bulguları: 'ekran/kılavuz' -> açıklama (skip nedeni).
 const Map<String, String> _findings = <String, String>{};
@@ -31,6 +32,7 @@ final Map<String, AccessibilityGuideline Function()> _guidelines =
       'ios-hedef': () => iOSTapTargetGuideline,
       'etiketli-hedef': () => labeledTapTargetGuideline,
       'metin-kontrast': () => textContrastGuideline,
+      'etiketli-kontrol': () => labeledControlGuideline,
     };
 
 typedef _Build = Widget Function(_Ctx c);

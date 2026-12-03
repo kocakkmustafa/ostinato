@@ -52,28 +52,35 @@ final class AppAppearancePicker extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
             child: DropdownButtonHideUnderline(
-              child: DropdownButton<AppThemePreference>(
-                value: controller.preference,
-                isExpanded: true,
-                items: [
-                  DropdownMenuItem(
-                    value: AppThemePreference.system,
-                    child: Text(localized(context, 'System', 'Sistem')),
-                  ),
-                  DropdownMenuItem(
-                    value: AppThemePreference.light,
-                    child: Text(localized(context, 'Light', 'Açık')),
-                  ),
-                  DropdownMenuItem(
-                    value: AppThemePreference.dark,
-                    child: Text(localized(context, 'Dark', 'Koyu')),
-                  ),
-                ],
-                onChanged: controller.loading
-                    ? null
-                    : (value) {
-                        if (value != null) unawaited(controller.select(value));
-                      },
+              // DEN-AE-16: the dropdown node reads only the chosen value
+              // ("System"); the field name is added as its label (same
+              // pattern as the language list in Settings).
+              child: Semantics(
+                label: localized(context, 'Theme', 'Tema'),
+                child: DropdownButton<AppThemePreference>(
+                  value: controller.preference,
+                  isExpanded: true,
+                  items: [
+                    DropdownMenuItem(
+                      value: AppThemePreference.system,
+                      child: Text(localized(context, 'System', 'Sistem')),
+                    ),
+                    DropdownMenuItem(
+                      value: AppThemePreference.light,
+                      child: Text(localized(context, 'Light', 'Açık')),
+                    ),
+                    DropdownMenuItem(
+                      value: AppThemePreference.dark,
+                      child: Text(localized(context, 'Dark', 'Koyu')),
+                    ),
+                  ],
+                  onChanged: controller.loading
+                      ? null
+                      : (value) {
+                          if (value != null)
+                            unawaited(controller.select(value));
+                        },
+                ),
               ),
             ),
           ),
