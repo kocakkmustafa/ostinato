@@ -151,7 +151,13 @@ void main() {
     expect(stops, hasLength(2));
     expect(
       () => expectReachAndOrder(t, stops, 'sabotaj-sıra'),
-      throwsA(isA<TestFailure>()),
+      throwsA(
+        isA<TestFailure>().having(
+          (e) => e.message,
+          'message',
+          contains('okuma sırası bozuk'),
+        ),
+      ),
       reason: 'ters odak sırası okuma sırası denetiminden kaçmamalı',
     );
   });
@@ -172,9 +178,16 @@ void main() {
       ),
     );
     final stops = await tabStops(t);
+    expect(stops, hasLength(1), reason: 'yalnız odak alabilen kart durak olur');
     expect(
       () => expectReachAndOrder(t, stops, 'sabotaj-ulaşım'),
-      throwsA(isA<TestFailure>()),
+      throwsA(
+        isA<TestFailure>().having(
+          (e) => e.message,
+          'message',
+          contains('ulaşmıyor'),
+        ),
+      ),
       reason: 'ulaşılamayan etkileşimli öğe ulaşım denetiminden kaçmamalı',
     );
   });
