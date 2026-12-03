@@ -6,6 +6,7 @@ import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, Session;
 import 'package:url_launcher/url_launcher.dart';
 
+import 'design/busy.dart';
 import 'membership_copy.dart';
 import 'membership_resume.dart';
 import 'ostinato_release_policy.dart';
@@ -496,7 +497,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            if (_busy) const LinearProgressIndicator(),
+            if (_busy) const OstinatoBusyBar(),
             if (_message != null) ...[
               const SizedBox(height: 12),
               Semantics(liveRegion: true, child: Text(_text(_message!))),

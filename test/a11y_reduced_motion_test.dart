@@ -36,6 +36,16 @@ const Map<String, String> _practiceOwned = <String, String>{
       'TextPainter etiketi boldText dinlemiyor (doğrulamadım)',
 };
 
+/// Stage katmanı (Arayüz-5'in alanı, bu bilette DOKUNULMAZ; ayrı bilet): kalan
+/// belirsiz göstergeler. Yönetim kararı 2026-12-03.
+const Map<String, String> _stageOwned = <String, String>{
+  'lib/app/stage/path_layer.dart':
+      'satır ~84 CircularProgressIndicator: OstinatoBusy olmalı (ayrı bilet)',
+  'lib/app/stage/stage_home_screen.dart':
+      'satır ~1084 CircularProgressIndicator(strokeWidth: 2): OstinatoBusy '
+      '(strokeWidth: 2) olmalı (ayrı bilet)',
+};
+
 void _features(
   WidgetTester t, {
   bool disableAnimations = false,
@@ -43,12 +53,13 @@ void _features(
   bool accessibleNavigation = false,
   bool invertColors = false,
 }) {
-  t.platformDispatcher.accessibilityFeaturesTestValue = FakeAccessibilityFeatures(
-    disableAnimations: disableAnimations,
-    boldText: boldText,
-    accessibleNavigation: accessibleNavigation,
-    invertColors: invertColors,
-  );
+  t.platformDispatcher.accessibilityFeaturesTestValue =
+      FakeAccessibilityFeatures(
+        disableAnimations: disableAnimations,
+        boldText: boldText,
+        accessibleNavigation: accessibleNavigation,
+        invertColors: invertColors,
+      );
   addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
 }
 
@@ -57,10 +68,8 @@ Iterable<File> _libFiles() => Directory('lib')
     .whereType<File>()
     .where((f) => f.path.endsWith('.dart'));
 
-String _code(File f) => f
-    .readAsLinesSync()
-    .where((l) => !l.trimLeft().startsWith('//'))
-    .join('\n');
+String _code(File f) =>
+    f.readAsLinesSync().where((l) => !l.trimLeft().startsWith('//')).join('\n');
 
 bool _practice(File f) => f.path.startsWith('lib/app/practice/');
 
@@ -157,8 +166,13 @@ void main() {
       );
       await t.tap(find.text('aç'));
       await t.pump();
+      await t.pump(const Duration(milliseconds: 16));
+      // Rota süresi korunur (Navigator kimliği değişmez) ama görsel dönüşüm
+      // yok: ikinci ekran ilk karede son konumunda.
       expect(find.text('ikinci'), findsOneWidget);
-      expect(t.binding.hasScheduledFrame, isFalse, reason: 'süren animasyon yok');
+      final early = t.getTopLeft(find.text('ikinci'));
+      await t.pumpAndSettle();
+      expect(t.getTopLeft(find.text('ikinci')), early, reason: 'kayma yok');
     });
   });
 
@@ -167,13 +181,20 @@ void main() {
       t,
     ) async {
       _features(t);
-      await t.pumpWidget(host(const Scaffold(body: Center(child: OstinatoBusy()))));
+      await t.pumpWidget(
+        host(const Scaffold(body: Center(child: OstinatoBusy()))),
+      );
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
       _features(t, disableAnimations: true);
       await t.pumpWidget(
-        host(const Scaffold(body: Center(child: OstinatoBusy())), b: Brightness.dark),
+        host(
+          const Scaffold(body: Center(child: OstinatoBusy())),
+          b: Brightness.dark,
+        ),
       );
-      await t.pump();
+      // Açık→koyu tema geçişi 200 ms tema animasyonu çalıştırır (gösterge
+      // değil); bitmesini bekle, sonra gösterge kare planlıyor mu bak.
+      await t.pumpAndSettle();
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(t.binding.hasScheduledFrame, isFalse, reason: 'durağan');
       expect(find.bySemanticsLabel(RegExp('.+')), findsWidgets);
@@ -191,7 +212,12 @@ void main() {
       final offenders = <String>[];
       final re = RegExp(r'(Circular|Linear)ProgressIndicator\(');
       for (final f in _libFiles().where((f) => !_practice(f))) {
-        if (f.path == 'lib/app/design/widgets.dart') continue;
+        if (f.path == 'lib/app/design/widgets.dart' ||
+            f.path == 'lib/app/design/busy.dart') {
+          continue;
+        }
+        // Arayüz-5'in alanı (OST-174/178/173): bu bilette dokunulmaz, listede.
+        if (_stageOwned.containsKey(f.path)) continue;
         final src = _code(f);
         for (final m in re.allMatches(src)) {
           var depth = 1, i = m.end;
@@ -262,16 +288,24 @@ void main() {
         await t.pump();
         final light = <String>[
           for (final r in texts(t))
-            if ((r.text.style?.fontWeight ?? FontWeight.w400).index < 6)
+            if ((r.text.style?.fontWeight ?? FontWeight.w400).value < 600)
               r.text.toPlainText(),
         ];
-        expect(light, isEmpty, reason: 'boldText açıkken kalın olmayan yazı: $light');
+        expect(
+          light,
+          isEmpty,
+          reason: 'boldText açıkken kalın olmayan yazı: $light',
+        );
       });
     }
 
     test('fretboard etiketi boldText ile kalınlaşır (kaynak)', () {
       final src = _code(File('lib/app/drill/drill_screen.dart'));
-      expect(src, contains('boldTextOf'), reason: 'çizim yazısı boldText dinler');
+      expect(
+        src,
+        contains('boldTextOf'),
+        reason: 'çizim yazısı boldText dinler',
+      );
     });
   });
 
@@ -291,7 +325,10 @@ void main() {
           ),
         ),
       );
-      await t.pump();
+      // Kaynak ilk kareyi/durumu ~33 ms sonra yayar; geri sayım metni o zaman
+      // çizilir (Starting durumunda uyarı kartı görünür). 1 sn'lik sayaç
+      // henüz işlemez.
+      await t.pump(const Duration(milliseconds: 100));
     }
 
     testWidgets('varsayılan: 3 sn geri sayım', (t) async {
@@ -327,7 +364,11 @@ void main() {
           bare.add(f.path);
         }
       }
-      expect(bare, isEmpty, reason: 'invertColors dinlemeyen fotoğraflı yüzey: $bare');
+      expect(
+        bare,
+        isEmpty,
+        reason: 'invertColors dinlemeyen fotoğraflı yüzey: $bare',
+      );
       for (final p in listed) {
         expect(_practiceOwned[p], isNotEmpty);
       }
