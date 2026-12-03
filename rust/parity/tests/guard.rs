@@ -175,3 +175,68 @@ fn metrics_in_file_match_the_plan_intent() {
     assert_eq!(by("onset.frame_index"), Metric::Exact);
     assert_eq!(by("latency.samples"), Metric::Abs);
 }
+
+// ───────────────────── R3-3: onset satırları etkin ve kilitli ─────────────────────
+
+fn row_json(id: &str) -> serde_json::Value {
+    let v: serde_json::Value = serde_json::from_str(&committed()).unwrap();
+    v["rows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["id"] == id)
+        .unwrap_or_else(|| panic!("{id} satırı yok"))
+        .clone()
+}
+
+#[test]
+fn r3_onset_rows_are_active_and_carry_a_measured_justification() {
+    for id in [
+        "onset.frame_index",
+        "onset.time_samples",
+        "onset.strength",
+        "onset.rise_db",
+    ] {
+        let r = row_json(id);
+        assert_eq!(r["status"], "active-R3", "{id}: durum");
+        let note = r["note"].as_str().unwrap();
+        assert!(
+            note.chars().count() >= 40,
+            "{id}: satır başına gerekçe (ölçülen en kötü fark) yok"
+        );
+    }
+}
+
+#[test]
+fn new_r3_rows_are_pinned_in_code_and_cannot_loosen() {
+    for id in ["onset.strength", "onset.rise_db"] {
+        assert_eq!(plan_gate(id), Some(1e-9), "{id}: kodda gömülü kapı");
+        assert!(
+            PLAN_METRICS
+                .iter()
+                .any(|(k, m)| *k == id && *m == Metric::Abs),
+            "{id}: ölçüt kodda sabit olmalı"
+        );
+        let r = row_json(id);
+        assert_eq!(r["metric"], "abs");
+        assert!(
+            r["threshold"].as_f64().unwrap() <= 1e-9,
+            "{id}: eşik 1e-9'u aşamaz"
+        );
+        // Gevşetme yakalanır; sıkılaştırma serbest.
+        let rows = load_rows(&with_threshold(id, 1e-8)).unwrap();
+        assert_eq!(loosened_rows(&rows), vec![id.to_owned()], "{id}: gevşetme");
+        let rows = load_rows(&with_threshold(id, 1e-12)).unwrap();
+        assert!(loosened_rows(&rows).is_empty(), "{id}: sıkılaştırma");
+    }
+}
+
+#[test]
+fn removing_a_new_r3_row_is_caught() {
+    for id in ["onset.strength", "onset.rise_db"] {
+        let mut v: serde_json::Value = serde_json::from_str(&committed()).unwrap();
+        v["rows"].as_array_mut().unwrap().retain(|r| r["id"] != id);
+        let rows = load_rows(&v.to_string()).unwrap();
+        assert_eq!(loosened_rows(&rows), vec![id.to_owned()], "{id}");
+    }
+}
