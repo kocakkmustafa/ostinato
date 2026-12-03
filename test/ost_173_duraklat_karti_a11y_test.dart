@@ -47,8 +47,9 @@ Widget _screen(Rig05f rig, {String locale = 'en', double scale = 1}) =>
         GlobalCupertinoLocalizations.delegate,
       ],
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context)
-            .copyWith(textScaler: TextScaler.linear(scale)),
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(scale)),
         child: child!,
       ),
       home: PracticeLoopScreen(
@@ -118,17 +119,16 @@ void main() {
 
   testWidgets('2. the note is a live region', (t) async {
     final handle = t.ensureSemantics();
-    addTearDown(handle.dispose);
     final rig = Rig05f();
     await _openCard(t, rig);
     await _scrollCardIntoView(t);
     final node = t.getSemantics(_note);
-    expect(node.flagsCollection.isLiveRegion, isTrue);
-    expect(
-      node.label,
-      isNotEmpty,
-      reason: 'the live region must say something',
-    );
+    final isLive = node.flagsCollection.isLiveRegion;
+    final label = node.label;
+    // Dispose BEFORE the end-of-test check (a tear-down runs too late).
+    handle.dispose();
+    expect(isLive, isTrue);
+    expect(label, isNotEmpty, reason: 'the live region must say something');
   });
 
   testWidgets('3. focus is on or inside the card when it opens', (t) async {
