@@ -194,6 +194,23 @@ fn golden_rows_discriminate_every_branch() {
     assert_eq!(la("burst-44100", "req30000"), Some(12940));
     assert_eq!(la("burst-44100", "req40000"), Some(3929));
     assert_eq!(la("burst-open-44100", "default-req11025"), Some(30429));
+    // Eşitlik sınırı: 44100 − 30429 = 13671 ⇒ `>=`: tam eşitse seçilir, bir fazlaysa bir önceki.
+    assert_eq!(la("burst-44100", "req13671"), Some(30429));
+    assert_eq!(la("burst-44100", "req13672"), Some(22479));
+    // `_opensLoud` false dalı: sessiz açılan tampona 0 EKLENMEZ (Some(0) olsaydı `opens_loud`
+    // hep true olan mutant sızardı); startLoudWithinDb 60 ⇒ eklenir (eşik parametresi etkili).
+    assert_eq!(la("burst-44100", "req42000-silent-open"), None);
+    assert_eq!(la("burst-44100", "req42000-startLoud60"), Some(0));
+    // `minRiseDb: null` dalı: seviyesi DÜŞEN tepe (−7,97 dB) ancak süzgeç kapalıyken kalır;
+    // 0,56 eşiği 0,57'yi tutar, 0,55'i eler (`None => rise >= 0,5` mutantı yakalanır).
+    assert_eq!(at("noteoff-48k", "delta0.005-default"), vec![63312, 73392]);
+    assert_eq!(
+        at("noteoff-48k", "delta0.005-noRise"),
+        vec![52368, 63312, 73392]
+    );
+    assert_eq!(at("noteoff-48k", "delta0.005-rise0.56"), vec![63312, 69360]);
+    assert!(at("ringing-48k", "delta0.02-default").is_empty());
+    assert_eq!(at("ringing-48k", "delta0.02-noRise"), vec![1392, 4272]);
 }
 
 // ───────────────────────── altın: levelRiseDb ─────────────────────────
