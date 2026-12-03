@@ -154,7 +154,11 @@ void main() {
 
     // Key down, then the operating system's repeats, then key up: ONE tap.
     clockUs = 4 * 750000;
-    await t.sendKeyDownEvent(LogicalKeyboardKey.space);
+    expect(
+      await t.sendKeyDownEvent(LogicalKeyboardKey.space),
+      isTrue,
+      reason: 'the pad must claim Space so nothing else acts on it',
+    );
     await t.pump();
     expect(shownCount(t), countText(1));
     for (var i = 0; i < 5; i++) {
