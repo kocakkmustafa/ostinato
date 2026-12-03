@@ -16,18 +16,18 @@ import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 
 import 'support/labeled_control_guideline.dart';
-import 'support/language_kicker_contrast_exemption.dart';
 import 'support/localized_widget_ready.dart';
+import 'support/real_color_text_contrast.dart';
 
-/// Tek düğüm muafiyeti (ekran düzeyi skip YOK): yalnız `ayarlar-tam [tr]/dark`
-/// × `metin-kontrast` kombinasyonunda `textContrastGuideline` yerine
-/// [LanguageKickerExemptContrastGuideline] koşar; o yalnız anlamsal etiketi tam
-/// "DİL" olan düğümü atlar, ekranın öbür metinleri aynı eşikle denetlenir.
-/// Gerekçe: örnekleyici bu etikette (9,5 dp, 3 harf, gradyan cam zemin) 1,12
-/// buldu; gerçek renklerden oran 9,11 (koyu) / 8,44 (açık) ≥ 4,5 (aşağıdaki
-/// `dil etiketi gerçek renk oranı` testleri). GEÇİCİ: OST-192 (örnekleyici
-/// kusuru) kapanınca bu sabit ve destek dosyası silinir.
-const String _languageKickerExemptId = 'ayarlar-tam [tr]/dark/metin-kontrast';
+/// `ayarlar-tam [tr]/dark` × `metin-kontrast` kombinasyonunda Flutter'ın piksel
+/// örnekleyicisi "DİL" etiketinde (9,5 dp, 3 harf, gradyan cam zemin) 1,12 bulup
+/// yanlış alarm veriyordu (gerçek oran 9,11 koyu / 8,44 açık; aşağıdaki
+/// `dil etiketi gerçek renk oranı` testleri). OST-192: bu kombinasyon
+/// [RealColorTextContrastGuideline] ile koşar (gerçek metin rengi + 4 px halka
+/// en kötü piksel; Flutter'ın kararı yalnız gerçek renkle doğrulanmış metinlerde
+/// geçersiz kılınır). Öbür kombinasyonlar düz `textContrastGuideline` kalır;
+/// atlama/muafiyet YOK.
+const String _realColorContrastId = 'ayarlar-tam [tr]/dark/metin-kontrast';
 
 final class _MemoryPrefs implements AppLocalePreferences {
   String? tag;
@@ -126,9 +126,9 @@ void main() {
     for (final lang in const ['en', 'tr']) {
       for (final g in guidelines.entries) {
         final id = 'ayarlar-tam [$lang]/${b.name}/${g.key}';
-        final narrowExempt = id == _languageKickerExemptId;
+        final realColor = id == _realColorContrastId;
         testWidgets(
-          '$id${narrowExempt ? ' [DİL etiketi muaf, OST-192]' : ''}',
+          '$id${realColor ? ' [gerçek renk ölçümü, OST-192]' : ''}',
           (t) async {
             final handle = t.ensureSemantics();
             await _pumpSettings(t, repo: repo, cue: cue, lang: lang, b: b);
@@ -139,8 +139,8 @@ void main() {
             await expectLater(
               t,
               meetsGuideline(
-                narrowExempt
-                    ? const LanguageKickerExemptContrastGuideline()
+                realColor
+                    ? const RealColorTextContrastGuideline()
                     : g.value(),
               ),
             );
