@@ -3,6 +3,7 @@
 // cihazda karantinaya alınır (ağa gitmez, içerik günlüğe yazılmaz), en yeni 3
 // kopya tutulur. Sıfırlama kurs dosyalarını siler, karantina kopyalarına
 // dokunmaz. İki depo (ilerleme + ders işaretleri) aynı davranışı taşır.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
