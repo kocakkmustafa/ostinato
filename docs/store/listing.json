@@ -1,6 +1,6 @@
 {
   "$doc": "Magaza liste metni TASLAGI — makine-okur kaynak. Insan-okur baglam: docs/store/STORE-LISTING-TASLAK.md. Desen: jablab/app/docs/store/listing.json (aile emsali, M-F-77). Gonderim KURUCU kalemi (B7) — bu dosya yalniz TASLAK, onay bekliyor. SUBMIT edilmiyor.",
-  "$status": "OST-116 (2026-12-03): Bu dosyanın metin alanları 1.0.3 paketidir (OST-198) ve App Store'daki canlı 1.0.2 metninden bilerek farklıdır; canlıya eşitleme 1.0.3 canlıya çıkınca yapılır (OST-003). Canlı 1.0.2 geri okuması 2026-12-02 tarihlidir (scratch listing-v1). supportUrl/privacyPolicyUrl canlı teyidi bekliyor.",
+  "$status": "OST-116 (2026-12-03): Bu dosyanın metin alanları 1.0.3 paketidir (OST-198) ve App Store'daki canlı 1.0.2 metninden bilerek farklıdır; canlıya eşitleme 1.0.3 canlıya çıkınca yapılır (OST-003). Canlı 1.0.2 geri okuması 2026-12-02 tarihlidir (scratch listing-v1). supportUrl/privacyPolicyUrl 2026-12-03 canlı App Store okumasından alındı; adreslerin açıldığı DOĞRULANMADI (site 2026-12-06 11:00'e dek kapalı). Play listing geri okunmadı.",
   "appStore": {
     "name": "Ostinato: Music Practice",
     "subtitle": "Guitar training that listens",
@@ -22,7 +22,15 @@
   },
   "$ageRating": {
     "$why": "Bu blok $ ile taşındı (D6/O-157) — ASC/Play'in yaş-derecesi anketi SERBEST METİN almaz (dropdown/toggle seçimleri), yani `expectedTier`/`rationale` hiçbir zaman kelimesi kelimesine gönderilmeyecek; bu, seçimleri gerekçeleyen İÇ notumuz — `appStore`/`playStore`/`description`/`cameraPermissionRationale`den KATEGORİK olarak farklı (onlar gerçekten sevk edilir).",
-    "expectedTier": "App Store 4+ / Google Play Everyone (PEGI 3) — TAHMIN, nihai sonuc ASC/Play'in kendi sureci",
+    "expectedTier": "GEÇERSİZ — eski tahmin 'App Store 4+ / Google Play Everyone (PEGI 3)' canlı kayıtla çelişir; canlı değer liveReadback20261203'te (2026-12-03 geri okuması). Google Play yaş derecesi OKUNMADI.",
+    "liveReadback20261203": {
+      "kaynak": "App Store Connect geri okuması, 2026-12-03 (yalnız okuma; canlı sürüm 1.0.2)",
+      "beyan": "İçerik soruları hepsi NONE ya da false; tek evet: healthOrWellnessTopics = true",
+      "ageRatingOverride": "THIRTEEN_PLUS",
+      "appStoreAgeRating": "TWELVE_PLUS",
+      "brazilAgeRating": "TWELVE",
+      "not": "12+/13+ farkının nedeni bilinmiyor (okumadan anlaşılamıyor)."
+    },
     "rationale": [
       "Realistic or cartoon violence: NONE — muzik pratigi, rakip/dovus mekanigi yok",
       "Contests / competitive play against others: NONE — cok-oyunculu, siralama, sosyal ozellik yok",
@@ -34,11 +42,20 @@
       "User-generated content / sosyal paylasim: NONE — kamera goruntusu cihazdan hic cikmiyor, yukleme/paylasim ozelligi yok"
     ]
   },
+  "$pricing": {
+    "$why": "Bu blok $ ile taşındı: sevk edilmez, yalnız 2026-12-03 canlı geri okumasının (yalnız okuma) kaydıdır. Okunmayan hiçbir şey yazılmaz.",
+    "liveReadback20261203": {
+      "uygulama": "App Store'da ücretsiz (elle fiyat USA 0, otomatik fiyatlar sıfır)",
+      "apple": "Tek abonelik grubu, 4 ürün: individual aylık ve yıllık APPROVED; motionplus aylık ve yıllık READY_TO_SUBMIT",
+      "play": "İki abonelik ürünü, her biri aylık ve yıllık temel plan: dördü ACTIVE",
+      "okunmadi": "Fiyat tutarı OKUNMADI, yazılmaz; Google Play mağaza metni ve yaş derecesi okunmadı."
+    }
+  },
   "$notClaimed": "No independent skill/mastery outcome, physical-phone performance, clinical suitability, camera form grade or approved AI demonstration is asserted. This local content-preparation draft has not been uploaded.",
   "$claimAuditWhy": "F4/D6 taslagi (2026-08-16, O-156, orkestrator sevki: H-46 uyarinca attach/detach cagrilmadan). JabLab'in $claimAuditWhy'inin 3 dersi ONCEDEN uygulandi (kopyalanmadan ONCE): (1) 'saklanmiyor' KOK-DUZEYINDE kontrol edildi (session_store.dart D14, bugun) — description hem 'video hicbir zaman saklanmaz' hem 'ozet saklanir' ikisini de adiyla soyluyor, JabLab'in ucuncu-yuzey hatasina (description'in kendi ayri kopyasi kontrolsuz kalmasi) dusulmedi cunku BURADA description ILK YAZILDI, sonradan DUZELTILMEDI. (2) 'olculuyor ama gosterilmiyor' sinifi: ses metrikleri config'te TASINIYOR ama description'a HIC girmedi (yukarida $micClaimWhy) — JabLab'in tempo-hatasinin ayni sinifini ONCEDEN onledi. (3) 'MEASURED AND GRADED' asiri-iddiasi: description 'graded'/'scored' kelimesini HIC kullanmiyor, yalniz 'measures'/'reports' — ruleset'in coached_only katmani (voice/piano/guitar'in ucunde de AYNI 8 kol-eklemi) O-164'te TAM dogrulandi VE canli pipeline'in bu eklemleri hic okumadigi ortaya cikti (bkz $measurementDisclosureLine, lesson_demo_screen.dart'in kendi 'not wired' itirafi) — o katman description'a YINE eklenmedi, ama artik EKSIK-oldugu icin degil, YANLIS olacagi icin (JabLab'in tempo-hatasinin ayni sinifi: olculen-ama-gosterilmeyen bir seyi 'watched' demek).",
-  "supportUrl": "https://yulalab.com/support",
-  "privacyPolicyUrl": "https://yulalab.com/privacy/motion",
-  "$urlWhy": "Kurucu karari 2026-08-17 (H-85): supportUrl+privacyPolicyUrl Apple'in ZORUNLU alanlari, bes app ORTAK sayfa kullanir. Sayfalar yulalab.com'da yazildi (/privacy/motion bes app icin ortak politika; /support Motion'i kapsayacak sekilde guncellendi). Deger hat tarafindan SECILMEDI, kurucu karari olarak yazildi.",
+  "supportUrl": "https://yulalab.com/en/support",
+  "privacyPolicyUrl": "https://yulalab.com/en/privacy/motion",
+  "$urlWhy": "OST-116 (2026-12-03): supportUrl/privacyPolicyUrl, App Store Connect'teki canlı 1.0.2 kaydından geri okunan değerlerdir (privacyPolicyUrl dil yollu; supportUrl yalnız tr'de /tr/support, diğer dillerde /en/support). ASC'de hazırlıkta 1.0.3 kaydı ve paket v2'de adres alanı yok; adresler kalıcıdır. Adreslerin açıldığı DOĞRULANMADI (site 2026-12-06 11:00'e dek kapalı). Önceki kayıt (kurucu kararı 2026-08-17, H-85): supportUrl ve privacyPolicyUrl Apple'ın zorunlu alanlarıdır; ortak sayfa yulalab.com/support ve yulalab.com/privacy/motion idi, bu değerler canlı okumayla geçersizdir.",
   "$releasePolicy20260925": "Founder deferred all paid camera sessions and subscription sales in the first release. Provider listings must use only the external fields above; older dollar-prefixed research notes describe deferred capabilities.",
   "$coursePreparation20260926": {
     "status": "historical_2026_10_02_source_not_current_candidate",
