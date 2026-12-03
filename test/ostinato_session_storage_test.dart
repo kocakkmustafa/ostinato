@@ -1,0 +1,190 @@
+// OST-058: the launch-time choice of the Supabase session store, end to end
+// with Core's real MotionMigratingSessionStorage and in-memory fakes (no
+// device). Sentinel session values must never appear in any event code.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:motion_account/motion_account.dart'
+    show MotionMigratingSessionStorage, MotionSessionMigrationOutcome;
+import 'package:ostinato/app/session/ostinato_session_storage.dart';
+import 'package:ostinato/app/session/session_install_guard.dart';
+import 'package:ostinato/app/session/session_secure_store.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show LocalStorage;
+
+const _url = 'https://abcd1234.supabase.co';
+const _key = 'sb-abcd1234-auth-token'; // Supabase's default key for that URL
+const _session =
+    '{"access_token":"SENTINEL-AAA","refresh_token":"SENTINEL-RRR","expires_at":2000}';
+const _leftover =
+    '{"access_token":"SENTINEL-OLD","refresh_token":"SENTINEL-OLDR","expires_at":1000}';
+
+class _Secure implements SessionSecureStore {
+  final Map<String, String> values = {};
+  Object? failWrite;
+
+  @override
+  Future<String?> read(String key) async => values[key];
+
+  @override
+  Future<void> write(String key, String value) async {
+    if (failWrite != null) throw failWrite!;
+    values[key] = value;
+  }
+
+  @override
+  Future<void> delete(String key) async => values.remove(key);
+}
+
+class _Legacy extends LocalStorage {
+  _Legacy(this.key, [this.value]);
+  final String key;
+  String? value;
+
+  @override
+  Future<void> initialize() async {}
+  @override
+  Future<bool> hasAccessToken() async => value != null;
+  @override
+  Future<String?> accessToken() async => value;
+  @override
+  Future<void> persistSession(String s) async => value = s;
+  @override
+  Future<void> removePersistedSession() async => value = null;
+}
+
+class _Marker implements SessionInstallMarkerStore {
+  bool set = false;
+  Object? failSet;
+
+  @override
+  Future<bool> isSet() async => set;
+
+  @override
+  Future<void> markSet() async {
+    if (failSet != null) throw failSet!;
+    set = true;
+  }
+}
+
+void main() {
+  late _Secure secure;
+  late _Marker marker;
+  late _Legacy legacy;
+  late List<String> events;
+  late String? seenKey;
+
+  Future<LocalStorage?> choose({bool platform = true, String url = _url}) =>
+      createOstinatoSessionStorage(
+        supabaseUrl: url,
+        secureStore: secure,
+        marker: marker,
+        secureStorePlatform: platform,
+        legacyFactory: (key) {
+          seenKey = key;
+          legacy = _Legacy(key, legacy.value);
+          return legacy;
+        },
+        onEvent: events.add,
+      );
+
+  setUp(() {
+    secure = _Secure();
+    marker = _Marker();
+    legacy = _Legacy(_key);
+    events = <String>[];
+    seenKey = null;
+  });
+
+  test('platform without a secure store: Supabase default, nothing touched',
+      () async {
+    legacy.value = _session;
+    expect(await choose(platform: false), isNull);
+    expect(marker.set, isFalse);
+    expect(seenKey, isNull);
+    expect(legacy.value, _session);
+  });
+
+  test('empty Supabase URL: Supabase default', () async {
+    expect(await choose(url: ''), isNull);
+    expect(marker.set, isFalse);
+  });
+
+  test('upgrade: session moves to the secure store under the Supabase key, '
+      'then leaves the old place; second launch does nothing', () async {
+    legacy.value = _session;
+    final storage = await choose();
+    expect(storage, isA<MotionMigratingSessionStorage>());
+    expect(seenKey, _key);
+    await storage!.initialize();
+
+    expect(secure.values, {_key: _session});
+    expect(legacy.value, isNull);
+    expect(marker.set, isTrue);
+    expect(await storage.accessToken(), _session);
+
+    // Second launch.
+    final second = await choose();
+    await second!.initialize();
+    expect(secure.values, {_key: _session});
+    expect((second as MotionMigratingSessionStorage).outcome,
+        MotionSessionMigrationOutcome.alreadyMigrated);
+  });
+
+  test('new or re-install: the previous install\'s Keychain session is gone',
+      () async {
+    secure.values[_key] = _leftover;
+    final storage = await choose();
+    expect(storage, isNotNull);
+    await storage!.initialize();
+
+    expect(secure.values, isEmpty);
+    expect(marker.set, isTrue);
+    expect(await storage.hasAccessToken(), isFalse);
+    expect(events, contains('stale_keychain_session_removed'));
+  });
+
+  test('a person signing in after a re-install keeps the new session',
+      () async {
+    secure.values[_key] = _leftover;
+    final storage = (await choose())!;
+    await storage.initialize();
+    await storage.persistSession(_session);
+
+    final next = (await choose())!; // next launch: marker present
+    await next.initialize();
+    expect(await next.accessToken(), _session);
+  });
+
+  test('migration interrupted (secure write fails): the session is NOT lost',
+      () async {
+    legacy.value = _session;
+    secure.failWrite = StateError('platform said SENTINEL-AAA');
+    final storage = await choose();
+    await storage!.initialize();
+
+    expect(
+      (storage as MotionMigratingSessionStorage).outcome,
+      MotionSessionMigrationOutcome.fellBackToLegacy,
+    );
+    expect(legacy.value, _session); // still there
+    expect(await storage.accessToken(), _session); // and still served
+    expect(secure.values, isEmpty);
+  });
+
+  test('marker cannot be written: Supabase default, session untouched',
+      () async {
+    legacy.value = _session;
+    marker.failSet = StateError('disk');
+    expect(await choose(), isNull);
+    expect(legacy.value, _session);
+    expect(secure.values, isEmpty);
+  });
+
+  test('events never carry a session value', () async {
+    legacy.value = _session;
+    secure.failWrite = StateError('platform said SENTINEL-AAA');
+    await (await choose())!.initialize();
+    expect(events, isNotEmpty);
+    for (final e in events) {
+      expect(e, matches(RegExp(r'^[a-z_]+$')));
+    }
+  });
+}
