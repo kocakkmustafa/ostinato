@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:7b5b56c3-6c18-5d15-a3f8-de116f5bc29c",
+ "serialNumber": "urn:uuid:31e6f4e4-69ae-5927-b027-298913d45aa3",
  "version": 1,
  "metadata": {
   "component": {
@@ -28,7 +28,7 @@
    },
    {
     "name": "ostinato:input-sha256:android/app/build.gradle.kts",
-    "value": "77f2ed7efc2c6fbb0b50b4e6c177b779c4db68267b7828a952065093b790047a"
+    "value": "2540c5dc9a2357c91e97abe19dc36f67968caa66ef5ccfd09ffe382e8aa2418d"
    },
    {
     "name": "ostinato:input-sha256:android/build.gradle.kts",
@@ -8534,11 +8534,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.41.0",
+   "bom-ref": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
    "name": "error_prone_annotations",
    "group": "com.google.errorprone",
-   "version": "2.41.0",
-   "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.41.0",
+   "version": "2.50.0",
+   "purl": "pkg:maven/com.google.errorprone/error_prone_annotations@2.50.0",
    "scope": "required",
    "properties": [
     {
@@ -8716,11 +8716,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/com.google.guava/guava@33.5.0-android",
+   "bom-ref": "pkg:maven/com.google.guava/guava@33.7.2-android",
    "name": "guava",
    "group": "com.google.guava",
-   "version": "33.5.0-android",
-   "purl": "pkg:maven/com.google.guava/guava@33.5.0-android",
+   "version": "33.7.2-android",
+   "purl": "pkg:maven/com.google.guava/guava@33.7.2-android",
    "scope": "required",
    "properties": [
     {
@@ -8846,11 +8846,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/com.google.protobuf/protobuf-javalite@4.26.1",
+   "bom-ref": "pkg:maven/com.google.protobuf/protobuf-javalite@4.27.5",
    "name": "protobuf-javalite",
    "group": "com.google.protobuf",
-   "version": "4.26.1",
-   "purl": "pkg:maven/com.google.protobuf/protobuf-javalite@4.26.1",
+   "version": "4.27.5",
+   "purl": "pkg:maven/com.google.protobuf/protobuf-javalite@4.27.5",
    "scope": "required",
    "properties": [
     {
@@ -9449,11 +9449,11 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:maven/org.jspecify/jspecify@1.0.0",
+   "bom-ref": "pkg:maven/org.jspecify/jspecify@1.0.1",
    "name": "jspecify",
    "group": "org.jspecify",
-   "version": "1.0.0",
-   "purl": "pkg:maven/org.jspecify/jspecify@1.0.0",
+   "version": "1.0.1",
+   "purl": "pkg:maven/org.jspecify/jspecify@1.0.1",
    "scope": "required",
    "properties": [
     {

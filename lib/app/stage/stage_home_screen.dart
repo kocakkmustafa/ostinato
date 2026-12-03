@@ -6,6 +6,7 @@ import 'package:flutter/semantics.dart';
 import '../account_connection.dart';
 import '../app_theme.dart';
 import '../course_access.dart';
+import '../design/busy.dart';
 import '../design/glass_layer.dart';
 import '../design/ostinato_theme.dart';
 import '../ostinato_release_policy.dart';
@@ -1081,7 +1082,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               key: Key('stage-loading'),
               width: 24,
               height: 24,
-              child: CircularProgressIndicator(strokeWidth: 2),
+              child: OstinatoBusy(strokeWidth: 2),
             ),
           ),
         ),
