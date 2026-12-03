@@ -139,8 +139,17 @@ void main() {
         File? take;
         Rig? rigOut;
         final guard = await _guarded(() async {
-          final recorder = OwnRecorder(temporaryRoot: () async => tmp)
-            ..enabled = true;
+          // OST-228: the delete runs real file IO after dispose(); a slow disk
+          // (CI) used to outlast `pumpEventQueue()`. A deliberately LATE delete
+          // makes that race certain here, so the test must wait on the work
+          // itself (`recorder.settled`), never on the clock.
+          final recorder = OwnRecorder(
+            temporaryRoot: () async => tmp,
+            deleteFile: (File f) async {
+              await Future<void>.delayed(const Duration(milliseconds: 300));
+              if (await f.exists()) await f.delete();
+            },
+          )..enabled = true;
           final rig = Rig('E2 F2 G2 F2', ownRecorder: recorder);
           rigOut = rig;
           await rig.play(
