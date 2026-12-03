@@ -135,11 +135,10 @@ jobs:
 
       - name: Alt paket test bağımlılıkları
         run: |
-          (cd packages/ostinato_audio && dart pub get)
-          (cd packages/ostinato_posture && dart pub get)
-          # dependency_pin_test compares both resolved Core refs; the pilot
-          # lockfile is generated and is absent from a fresh checkout.
-          (cd tools/dart_pilot && dart pub get)
+          (cd packages/ostinato_audio && dart pub get --enforce-lockfile)
+          (cd packages/ostinato_posture && dart pub get --enforce-lockfile)
+          # test/dependency_pin_test.dart reads the pilot lockfile too.
+          (cd tools/dart_pilot && dart pub get --enforce-lockfile)
 
       - name: Alt paket dart analyze
         # run_gates.sh "dart analyze (audio+postür)" kapısının CI karşılığı.
