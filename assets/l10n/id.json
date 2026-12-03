@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "id",
   "messages": {
+    "74f787f32c326744": "Latihan yang terasa sulit bagimu",
+    "cbeaebfef318d29c": "{v0}: dalam latihan terakhirmu, {v1} dari {v2} benar pada percobaan pertama",
+    "4178d8d6a03ba9bf": "Berlatih lagi",
+    "219ce25cb4039fa8": "Hanya berdasarkan latihan terakhirmu di perangkat ini.",
+    "03a9c9d0305105db": "Berlatih lagi: {v0}",
     "bd578c245c114e29": "Setel ulang kemajuan pelajaran",
     "90b487f4807cc85a": "Menghapus kemajuan pelajaran dan pemeriksaan mandiri Anda dari perangkat ini. Tindakan ini tidak dapat dibatalkan. Akun Anda tidak terpengaruh.",
     "f63ce9239c63f84f": "Setel ulang kemajuan",

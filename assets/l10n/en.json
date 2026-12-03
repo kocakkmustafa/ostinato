@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "en",
   "messages": {
+    "74f787f32c326744": "Exercises you found tricky",
+    "cbeaebfef318d29c": "{v0}: {v1} of {v2} right on the first try in your recent practice",
+    "4178d8d6a03ba9bf": "Practise again",
+    "219ce25cb4039fa8": "Based only on your recent practice on this device.",
+    "03a9c9d0305105db": "Practise again: {v0}",
     "bd578c245c114e29": "Reset lesson progress",
     "90b487f4807cc85a": "Removes your lesson progress and self-checks from this device. This cannot be undone. Your account is not affected.",
     "f63ce9239c63f84f": "Reset progress",

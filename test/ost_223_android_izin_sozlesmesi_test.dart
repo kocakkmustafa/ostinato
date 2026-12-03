@@ -170,21 +170,21 @@ void main() {
     },
   );
 
-  // KEŞFEDİLEN MEVCUT DAVRANIŞ (yükseltmeden bağımsız; Dart kodu aynı): kapı
-  // reddi görünce `start`'ı çağırır (yorumu "no prompt now" der), denetleyici
-  // kendi isteğini yeniden açar. Android'de ilk reddden sonraki istek diyaloğu
-  // GÖSTERİR; yani tek dokunuşta iki diyalog açılır ve iki "izin verme" aynı
-  // dokunuşta kalıcı reddi üretir. Bu test davranışı olduğu gibi kaydeder;
-  // düzeltme bu PR'ın kapsamı dışında (ayrı bilet OST-263); bu bir düzeltme
-  // beklentisi DEĞİL, mevcut davranışın kaydıdır.
+  // OST-263 DÜZELTTİ: bir dokunuş = en çok bir istek. Eskiden bu test mevcut
+  // hatayı kaydediyordu (kapı reddi görünce `start`'ı çağırır, denetleyici
+  // kendi isteğini yeniden açar; Android'de ilk reddden sonraki istek diyaloğu
+  // yeniden gösterir: tek dokunuşta İKİ diyalog ve iki "izin verme" aynı
+  // dokunuşta kalıcı red). Düzeltmeyle beklenti 2→1 SIKILAŞTI: kapı red
+  // sonucunu aynı dokunuşun `start`'ına devreder, denetleyici ikinci istek
+  // açmaz. Ayrıntılı koruma: test/ost_263_tek_dokunus_tek_istek_test.dart.
   test(
-    'karakterizasyon (mevcut davranış, OST-263) · kapı + denetleyici: Android ilk reddinde tek dokunuşta İKİ diyalog',
+    'kapı + denetleyici: Android ilk reddinde tek dokunuşta TEK diyalog (OST-263 düzeltti)',
     () async {
       device.answers.addAll(<bool>[false, false]);
       final states = await tapStart(FakeAudioCaptureChannel());
-      expect(device.dialogs, 2);
-      expect(states.last, isA<AudioPermissionDeniedPermanent>());
-      expect(device.permanent, isTrue);
+      expect(device.dialogs, 1);
+      expect(states.last, isA<AudioPermissionDeniedRetriable>());
+      expect(device.permanent, isFalse);
     },
   );
 

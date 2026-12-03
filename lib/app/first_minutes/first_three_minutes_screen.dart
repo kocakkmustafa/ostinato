@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../app_theme.dart';
 import '../design/ostinato_theme.dart';
@@ -468,9 +469,27 @@ class _ChoiceCard extends StatelessWidget {
 
 /// A large tap area. Touch-down is used, not touch-up, so the time is the
 /// moment of the touch.
+///
+/// OST-098 D2: an external keyboard works too. The FIRST key-down of Space or
+/// Enter is a tap, taken at that moment through the same [onTap] (the same
+/// clock) as a touch; key repeats and key-ups are not taps. Only those keys are
+/// claimed (so the page never scrolls and no other control fires from them);
+/// every other key, Tab and Shift+Tab included, passes through. Scoring is
+/// untouched: the keyboard gets no separate tolerance.
 class _TapPad extends StatelessWidget {
   const _TapPad({required this.onTap});
   final VoidCallback onTap;
+
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    final key = event.logicalKey;
+    if (key != LogicalKeyboardKey.space &&
+        key != LogicalKeyboardKey.enter &&
+        key != LogicalKeyboardKey.numpadEnter) {
+      return KeyEventResult.ignored;
+    }
+    if (event is KeyDownEvent) onTap();
+    return KeyEventResult.handled;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -480,24 +499,30 @@ class _TapPad extends StatelessWidget {
       label: uiText(context, FirstMinutesCopy.tapPadLabel),
       excludeSemantics: true,
       onTap: onTap,
-      child: GestureDetector(
-        key: const Key('fm-tap-pad'),
-        behavior: HitTestBehavior.opaque,
-        onTapDown: (_) => onTap(),
-        child: Container(
-          height: 180,
-          width: double.infinity,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: p.primary,
-            borderRadius: BorderRadius.circular(28),
-          ),
-          child: Text(
-            uiText(context, FirstMinutesCopy.tapPad),
-            style: hankenText(
-              size: 26,
-              weight: FontWeight.w600,
-              color: p.onPrimary,
+      child: FocusRing(
+        borderRadius: BorderRadius.circular(28),
+        child: Focus(
+          onKeyEvent: _onKey,
+          child: GestureDetector(
+            key: const Key('fm-tap-pad'),
+            behavior: HitTestBehavior.opaque,
+            onTapDown: (_) => onTap(),
+            child: Container(
+              height: 180,
+              width: double.infinity,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: p.primary,
+                borderRadius: BorderRadius.circular(28),
+              ),
+              child: Text(
+                uiText(context, FirstMinutesCopy.tapPad),
+                style: hankenText(
+                  size: 26,
+                  weight: FontWeight.w600,
+                  color: p.onPrimary,
+                ),
+              ),
             ),
           ),
         ),

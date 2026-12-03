@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "tr",
   "messages": {
+    "74f787f32c326744": "Zorlandığın alıştırmalar",
+    "cbeaebfef318d29c": "{v0}: son çalışmalarında ilk denemede {v2} sorudan {v1} tanesi doğru",
+    "4178d8d6a03ba9bf": "Yeniden çalış",
+    "219ce25cb4039fa8": "Yalnız bu cihazdaki son çalışmalarına bakar.",
+    "03a9c9d0305105db": "Yeniden çalış: {v0}",
     "bd578c245c114e29": "Ders ilerlemesini sıfırla",
     "90b487f4807cc85a": "Ders ilerlemeni ve öz denetimlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.",
     "f63ce9239c63f84f": "İlerlemeyi sıfırla",

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
+import 'package:ostinato/app/drill/drill_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
@@ -94,9 +95,9 @@ void main() {
     final body = raw('ear-s1-test');
     final practice = body['practice'] as Map<String, dynamic>;
     final sections = practice['sections'] as List<dynamic>;
-    final selfCheck =
-        sections.firstWhere((s) => s['kind'] == 'selfCheck')
-            as Map<String, dynamic>;
+    final selfCheck = sections.firstWhere(
+      (s) => s['kind'] == 'selfCheck',
+    ) as Map<String, dynamic>;
     selfCheck['required'] = true;
     expect(() => V1Lesson.fromJson(body), throwsFormatException);
     selfCheck['required'] = false;
@@ -183,6 +184,38 @@ void main() {
     expect(find.text(TestFlowCopy.resultPassed.$1), findsOneWidget);
     expect(checks.checks[lesson.id]!.evidence, V1CheckEvidence.testPass);
   });
+
+  // OST-080: a level test holds several different drills under ONE lesson id;
+  // their results would pool into one misleading weak-point row, so the drill a
+  // test section opens carries no lesson id and can never write a record.
+  testWidgets(
+    'a test section drill carries no lesson id (no weak-point record)',
+    (tester) async {
+      tester.view.physicalSize = const Size(900, 3000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final lesson = ear('ear-s1-test');
+      final parts = lesson.practice.sections;
+      final flow = _MemoryFlow();
+      // Everything before the last required drill (index 6) is already passed.
+      for (final i in [0, 1, 2, 3, 5]) {
+        await flow.record(lesson.id, i, passed: true);
+      }
+      expect(parts[6].kind, V1SectionKind.drill, reason: 'precondition');
+      await tester.pumpWidget(
+        practiceHost(
+          TestFlowScreen(lesson: lesson, store: flow, checks: _Checks()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('test-flow-continue')));
+      await tester.pumpAndSettle();
+
+      final drill = tester.widget<DrillScreen>(find.byType(DrillScreen));
+      expect(drill.lessonId, isNull);
+      expect(drill.course, isNull);
+    },
+  );
 
   test('a passed test is measured for the gate and listed as passed', () {
     final l = ear('ear-s1-test');

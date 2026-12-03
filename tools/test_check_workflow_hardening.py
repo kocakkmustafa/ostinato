@@ -255,6 +255,75 @@ class WorkflowHardeningTests(unittest.TestCase):
         ok = bad + 'description = "Sahte anahtar örneği içeren test verisi"\n'
         self.assertEqual(sabotage(".gitleaks.toml", "[extend]\nuseDefault = true\n", ok), [])
 
+    # --- OST-269 (H-45): pub önbelleği adımında `restore-keys` yedeği YASAK -------------------------------
+    # Core (motion-core) git pin'i değişince önek yedeği eski ~/.pub-cache'i geri yükler; yeni pin orada yoksa
+    # `flutter pub get --enforce-lockfile` çıkış 65 verir (#274 tanılaması). Yalnız kilit özetleri birebir aynıysa
+    # geri yükleme (tam anahtar) güvenlidir. Pub'la ilgisiz önbelleklerde (rust-hook-*) yedek bu bilette serbest.
+    PUB_STEP = (
+        "      - name: Pub önbelleği\n"
+        "        uses: actions/cache@{sha}\n"
+        "        with:\n"
+        "          path: ~/.pub-cache\n"
+        "          key: pub-${{{{ runner.os }}}}-${{{{ hashFiles('**/pubspec.lock') }}}}\n"
+    )
+    PUB_FALLBACK = "          restore-keys: |\n            pub-${{ runner.os }}-\n"
+    RUST_STEP = (
+        "      - name: Rust hook önbelleği\n"
+        "        uses: actions/cache@{sha}\n"
+        "        with:\n"
+        "          path: .dart_tool/hooks_runner/shared/ostinato\n"
+        "          key: rust-hook-gates-${{{{ runner.os }}}}-${{{{ hashFiles('rust/Cargo.lock') }}}}\n"
+        "          restore-keys: |\n"
+        "            rust-hook-gates-${{{{ runner.os }}}}-\n"
+    )
+
+    def _with_steps(self, *steps):
+        files = dict(GOOD_FILES)
+        files[".github/workflows/checks.yml"] = GOOD_CHECKS + "".join(s.format(sha=SHA) for s in steps)
+        return files
+
+    def test_pub_cache_exact_key_without_fallback_is_green(self):
+        self.assertEqual(run(self._with_steps(self.PUB_STEP)), [])
+
+    def test_pub_cache_with_restore_keys_is_red(self):
+        files = self._with_steps(self.PUB_STEP + self.PUB_FALLBACK.replace("{", "{{").replace("}", "}}"))
+        problems = run(files)
+        self.assertRed(problems, "pub önbelleği")
+        self.assertRed(problems, "restore-keys")
+
+    def test_pub_cache_restore_keys_is_red_in_every_path_spelling(self):
+        fallback = self.PUB_FALLBACK.replace("{", "{{").replace("}", "}}")
+        for old in ("path: ~/.pub-cache\n", "path: '~/.pub-cache'\n", 'path: "~/.pub-cache/"\n',
+                    "path: |\n            ~/.pub-cache\n            ~/.cargo/registry\n"):
+            step = self.PUB_STEP.replace("path: ~/.pub-cache\n", old)
+            self.assertRed(run(self._with_steps(step + fallback)), "restore-keys")
+
+    def test_pub_cache_restore_keys_before_path_is_red(self):
+        step = (
+            "      - name: Pub önbelleği\n"
+            "        uses: actions/cache@{sha}\n"
+            "        with:\n"
+            "          restore-keys: pub-linux-\n"
+            "          key: pub-x\n"
+            "          path: ~/.pub-cache\n"
+        )
+        self.assertRed(run(self._with_steps(step)), "restore-keys")
+
+    def test_restore_keys_of_other_caches_stays_green(self):
+        self.assertEqual(run(self._with_steps(self.RUST_STEP)), [])
+        # bitişik adım: pub adımı yedeksiz, hemen ardındaki Rust adımı yedekli → yedek pub'a SAYILMAZ
+        self.assertEqual(run(self._with_steps(self.PUB_STEP, self.RUST_STEP)), [])
+
+    def test_commented_out_pub_restore_keys_does_not_count(self):
+        step = self.PUB_STEP + "          # restore-keys: |\n          #   pub-${{{{ runner.os }}}}-\n"
+        self.assertEqual(run(self._with_steps(step)), [])
+
+    def test_real_tree_pub_caches_have_no_restore_keys(self):
+        for p in sorted((g.ROOT / ".github" / "workflows").glob("*.yml")):
+            rel = p.relative_to(g.ROOT).as_posix()
+            hits = [m for m in g.check_workflow(rel, p.read_text(encoding="utf-8")) if "restore-keys" in m[1]]
+            self.assertEqual(hits, [], rel)
+
     def test_security_workflow_must_scan_verify_and_see_history(self):
         self.assertRed(sabotage(".github/workflows/security.yml", "gitleaks git .", "echo skip"), "gitleaks")
         self.assertRed(sabotage(".github/workflows/security.yml", "osv-scanner", "tarayici"), "osv-scanner")

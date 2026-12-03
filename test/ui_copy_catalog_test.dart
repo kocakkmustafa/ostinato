@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/course/ear_weak_points_copy.dart';
 import 'package:ostinato/app/device_accuracy_copy.dart';
 import 'package:ostinato/app/drill/drill_copy.dart';
 import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
@@ -51,6 +52,7 @@ void main() {
     'content/ui/hearing-hints.json': HearingHintCopy.all,
     'content/ui/practice-pause.json': PracticePauseCopy.all,
     'content/ui/stage-intro.json': StageIntroCopy.all,
+    'content/ui/ear-weak-points.json': EarWeakPointsCopy.all,
   };
 
   for (final entry in catalogs.entries) {
