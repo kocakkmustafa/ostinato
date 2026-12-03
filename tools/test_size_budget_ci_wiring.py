@@ -6,6 +6,7 @@ beklenen listedir (kapıyı sessizce kapatan bir satır eklemek bu testi kırar,
 görünür bir değişiklik olur); yerel kapı kümesi satırları tam biçimde bulunmalıdır.
 """
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -121,6 +122,15 @@ class RealWiringTest(unittest.TestCase):
     def test_local_gate_set_has_the_four_lines(self):
         self.assertEqual(gate_problems(REAL_GATES), [])
 
+    def test_the_four_gates_are_really_listed_in_the_py_set(self):
+        # Satırların metin olarak durması yetmez: run_gates.sh --list (ölü satır listede yok).
+        listed = subprocess.run(["bash", "tools/run_gates.sh", "--list"], cwd=ROOT,
+                                capture_output=True, text=True, timeout=120, check=True).stdout
+        pairs = {tuple(l.split("\t")) for l in listed.splitlines() if "\t" in l}
+        for line in EXPECTED_GATE_LINES:
+            name = re.match(r'run "([^"]+)"', line).group(1)
+            self.assertIn((name, "py"), pairs)
+
 
 class SabotageTest(unittest.TestCase):
     """Bekçi kendisi ısırıyor mu: her gevşetme/kaybolma biçimi kırmızı olmalı."""
@@ -159,12 +169,19 @@ class SabotageTest(unittest.TestCase):
                     self.assertTrue(step_problems(text, *job))
 
     def test_step_before_the_build_is_red(self):
-        job = ANDROID
-        block = step_block(job_block(REAL_CHECKS, job[0]), STEP_NAME)
-        text = REAL_CHECKS.replace(block, "", 1)
-        text = text.replace("      - run: flutter pub get --enforce-lockfile\n",
-                            "      - run: flutter pub get --enforce-lockfile\n" + block, 1)
-        self.assertTrue(step_problems(text, *job))
+        anchor = "      - run: flutter pub get --enforce-lockfile\n"
+        for job in (ANDROID, IOS):
+            with self.subTest(job=job[0]):
+                jt = job_block(REAL_CHECKS, job[0])
+                block = step_block(jt, STEP_NAME)
+                moved = jt.replace(block, "", 1)
+                self.assertIn(anchor, moved)
+                moved = moved.replace(anchor, anchor + block, 1)
+                text = REAL_CHECKS.replace(jt, moved, 1)
+                problems = step_problems(text, *job)
+                # Tek nedeni SIRA olmalı (adım hâlâ aynı işte ve tam bir kez).
+                self.assertEqual(len(problems), 1, problems)
+                self.assertIn("SONRA", problems[0])
 
     def test_script_sabotage_is_red(self):
         for needle, replacement in (

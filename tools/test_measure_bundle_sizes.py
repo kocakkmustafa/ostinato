@@ -162,6 +162,19 @@ class IosTest(unittest.TestCase):
             with self.assertRaises(mbs.Unreadable):
                 mbs.measure_ios_app(str(app))
 
+    def test_unreadable_subdirectory_is_unreadable_not_a_small_number(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = make_app(tmp)
+            locked = app / "Frameworks" / "Flutter.framework"
+            os.chmod(locked, 0)
+            try:
+                if os.access(locked, os.R_OK | os.X_OK):
+                    self.skipTest("izin kısıtı bu ortamda uygulanamıyor (örn. root)")
+                with self.assertRaises(mbs.Unreadable):
+                    mbs.measure_ios_app(str(app))
+            finally:
+                os.chmod(locked, 0o755)
+
     def test_row_ids_match_the_real_baseline_ci_rows(self):
         data = json.loads(REAL_BASELINE.read_text())
         expected = {r["id"] for r in data["rows"]

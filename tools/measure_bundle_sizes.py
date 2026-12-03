@@ -60,9 +60,13 @@ def measure_aab(path):
     return {"schema": SCHEMA, "platform": "android", "rows": rows}
 
 
+def _walk_error(error):
+    raise Unreadable("Runner.app içinde okunamayan dizin var (ölçüm eksik olurdu)")
+
+
 def _regular_file_bytes(root):
     total = 0
-    for directory, _, files in os.walk(root):
+    for directory, _, files in os.walk(root, onerror=_walk_error):
         for name in files:
             full = os.path.join(directory, name)
             if os.path.islink(full):

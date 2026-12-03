@@ -334,6 +334,68 @@ class CompareToBaseTest(unittest.TestCase):
         lowered["rows"][0]["ceiling_bytes"] = 990
         self.assertEqual(csb.compare_to_base(baseline(), lowered), [])
 
+    def run_main(self, tmp, baseline_obj, measurement_text=None, base_text=None, measurement_arg=None,
+                 base_arg=None):
+        base_path = Path(tmp) / "b.json"
+        base_path.write_text(json.dumps(baseline_obj))
+        args = [sys.executable, "-B", str(SCRIPT), "--baseline", str(base_path)]
+        if measurement_text is not None:
+            (Path(tmp) / "m.json").write_text(measurement_text)
+            args += ["--measurement", str(Path(tmp) / "m.json")]
+        if measurement_arg is not None:
+            args += ["--measurement", measurement_arg]
+        if base_text is not None:
+            (Path(tmp) / "old.json").write_text(base_text)
+            args += ["--base-baseline", str(Path(tmp) / "old.json")]
+        if base_arg is not None:
+            args += ["--base-baseline", base_arg]
+        return subprocess.run(args, capture_output=True, text=True, timeout=60)
+
+    def test_null_or_empty_measurement_argument_is_unreadable_not_green(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for text in ("null", "[]", "{}", "0", "false"):
+                with self.subTest(measurement=text):
+                    result = self.run_main(tmp, baseline(), measurement_text=text)
+                    self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+            result = self.run_main(tmp, baseline(), measurement_arg="")
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+
+    def test_null_empty_or_rowless_base_baseline_is_unreadable_not_green(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for text in ("null", "[]", "{}", '{"schema": 1, "rows": []}', "0"):
+                with self.subTest(base=text):
+                    result = self.run_main(tmp, baseline(), base_text=text)
+                    self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+            result = self.run_main(tmp, baseline(), base_arg="")
+            self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+
+    def test_malformed_baseline_entries_are_red_not_a_traceback(self):
+        for mutate in (
+            lambda b: b["exceptions"][0].__setitem__("row", ["a.over"]),
+            lambda b: b["rows"][0].__setitem__("id", ["a.total"]),
+            lambda b: b["rows"][0].__setitem__("id", {"x": 1}),
+        ):
+            bad = baseline()
+            mutate(bad)
+            with tempfile.TemporaryDirectory() as tmp:
+                result = self.run_main(tmp, bad)
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+        with tempfile.TemporaryDirectory() as tmp:
+            result = self.run_main(tmp, [])
+        self.assertIn(result.returncode, (1, 2), result.stdout + result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
+    def test_exception_ticket_must_look_like_a_ticket(self):
+        for ticket in ("-", "x", "OST-", "ost-1", "OST-1 "):
+            with self.subTest(ticket=ticket):
+                bad = baseline()
+                bad["exceptions"][0]["ticket"] = ticket
+                self.assertIn("EXC_FIELD", codes(csb.validate_baseline(bad)))
+        good = baseline()
+        good["exceptions"][0]["ticket"] = "OST-127"
+        self.assertEqual(csb.validate_baseline(good), [])
+
     def test_changed_fields_are_reported_through_the_command_line(self):
         new = baseline()
         new["rows"][0]["measured_in"] = "local"

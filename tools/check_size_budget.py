@@ -30,6 +30,7 @@ PLATFORMS = ("android", "ios")
 MEASURED_IN = ("ci", "local")
 MIN_REASON = 20
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+TICKET_RE = re.compile(r"^OST-\d+$")
 RATCHET_PERCENT = 95
 
 
@@ -51,13 +52,14 @@ def rule_ceiling(row):
 
 
 def _rows_by_id(baseline):
-    return {r["id"]: r for r in baseline.get("rows", []) if isinstance(r, dict) and "id" in r}
+    return {r["id"]: r for r in baseline.get("rows", [])
+            if isinstance(r, dict) and isinstance(r.get("id"), str)}
 
 
 def _exceptions_by_row(baseline):
     out = {}
     for e in baseline.get("exceptions", []) or []:
-        if isinstance(e, dict) and "row" in e and e["row"] not in out:
+        if isinstance(e, dict) and isinstance(e.get("row"), str) and e["row"] not in out:
             out[e["row"]] = e
     return out
 
@@ -128,9 +130,12 @@ def _validate_exceptions(baseline, rows, problems):
             continue
         rid = exception.get("row")
         label = rid if isinstance(rid, str) else "?"
+        if not isinstance(rid, str):
+            problems.append("EXC_FIELD: istisnada satır (row) bir metin olmalı")
+            continue
         ticket, reason = exception.get("ticket"), exception.get("reason")
-        if not isinstance(ticket, str) or not ticket.strip():
-            problems.append(f"EXC_FIELD: {label}: istisnada bilet yok")
+        if not isinstance(ticket, str) or not TICKET_RE.match(ticket):
+            problems.append(f"EXC_FIELD: {label}: bilet OST-<sayı> biçiminde olmalı")
         if not isinstance(reason, str) or len(reason.strip()) < MIN_REASON:
             problems.append(f"EXC_FIELD: {label}: gerekçe en az {MIN_REASON} karakter olmalı")
         if not _valid_date(exception.get("date")):
@@ -287,13 +292,19 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         baseline = _load_json(args.baseline, "taban")
-        base_baseline = _load_json(args.base_baseline, "önceki taban") if args.base_baseline else None
-        measurement = _load_json(args.measurement, "ölçüm") if args.measurement else None
+        base_baseline = None
+        if args.base_baseline is not None:
+            base_baseline = _load_json(args.base_baseline, "önceki taban")
+            if (not isinstance(base_baseline, dict) or not isinstance(base_baseline.get("rows"), list)
+                    or not _rows_by_id(base_baseline)):
+                raise Unreadable("önceki taban geçerli bir taban değil (satırsız/boş karşılaştırma yeşil sayılmaz)")
+        measurement_given = args.measurement is not None
+        measurement = _load_json(args.measurement, "ölçüm") if measurement_given else None
         problems = validate_baseline(baseline)
         if not problems:
             problems += compare_to_base(base_baseline, baseline)
         notes = []
-        if not problems and measurement is not None:
+        if not problems and measurement_given:
             found, notes = evaluate(baseline, measurement)
             problems += found
     except Unreadable as error:
@@ -305,7 +316,7 @@ def main(argv=None):
         for problem in problems:
             print(f"KIRMIZI {problem}")
         return 1
-    scope = "taban dosyası" if measurement is None else f"{measurement['platform']} ölçümü"
+    scope = "taban dosyası" if not measurement_given else f"{measurement['platform']} ölçümü"
     print(f"BOYUT BÜTÇESİ YEŞİL: {scope}")
     return 0
 
