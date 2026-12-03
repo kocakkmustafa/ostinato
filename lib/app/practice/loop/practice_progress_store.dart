@@ -129,6 +129,25 @@ abstract final class V1ProgressQuarantineNotice {
   static void resetForTest() => _pending = false;
 }
 
+/// OST-227: one-shot, content-free flag that a progress file written by a
+/// NEWER app was found and left untouched (an int schemaVersion above 1). It is
+/// not damage: this flag is separate from [V1ProgressQuarantineNotice], and no
+/// "damaged" text may be shown for it. No screen reads it yet; a notice text
+/// is OST-270.
+abstract final class V1ProgressNewerSchemaNotice {
+  static bool _pending = false;
+
+  /// True once per detection; clears the flag.
+  static bool takePending() {
+    final pending = _pending;
+    _pending = false;
+    return pending;
+  }
+
+  @visibleForTesting
+  static void resetForTest() => _pending = false;
+}
+
 /// Newest copies kept per course file; older `.corrupt-*` copies are deleted
 /// when a new one is made (they are personal data and must stay bounded).
 const int keptCorruptCopies = 3;
