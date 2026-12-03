@@ -16,8 +16,8 @@ class GlassCard extends StatelessWidget {
   /// Elle kopyalanan bir zemin, temanın rengi değişince sessizce bayatlar
   /// ve kapı ölçmediği bir pikseli ölçmeye devam eder.
   static const List<Color> defaultGradient = <Color>[
-    Color(0xEBFFFFFF),
-    Color(0x8FFFFFFF),
+    OstinatoColors.glassStart,
+    OstinatoColors.glassEnd,
   ];
 
   const GlassCard({
@@ -80,7 +80,7 @@ class SkeletonFigurePainter extends CustomPainter {
     this.bandHighDeg,
     this.bandColor,
     this.markerDeg,
-    this.markerColor = const Color(0x662A2533),
+    this.markerColor = OstinatoColors.inkMarker,
     this.dim = false,
   });
 
@@ -110,7 +110,7 @@ class SkeletonFigurePainter extends CustomPainter {
 
     if (bandLowDeg != null && bandHighDeg != null) {
       final Paint wedge = Paint()
-        ..color = bandColor ?? const Color(0x332A2533)
+        ..color = bandColor ?? OstinatoColors.inkWedge
         ..style = PaintingStyle.fill;
       final Path path = Path()..moveTo(_hipMid.dx, _hipMid.dy);
       final Offset p1 = _angle(bandLowDeg!, 150);

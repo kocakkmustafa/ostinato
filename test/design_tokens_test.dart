@@ -1,0 +1,97 @@
+// OST-023 stage 1: spacing, type, radius and motion tokens exist, are small
+// ordered scales built from the values the code base already uses most, and
+// each has a first real use in `lib/` (a token nobody reads is not a token).
+// Migrating the remaining literals is stage 2; this file only pins the
+// definitions and the first uses.
+import 'dart:io';
+
+import 'package:flutter/animation.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/design/ostinato_tokens.dart';
+
+void main() {
+  test('OstinatoSpace: ordered scale of the dominant gaps', () {
+    const List<double> scale = <double>[
+      OstinatoSpace.xs,
+      OstinatoSpace.sm,
+      OstinatoSpace.md,
+      OstinatoSpace.lg,
+      OstinatoSpace.xl,
+    ];
+    expect(scale, <double>[4, 8, 12, 16, 24]);
+    for (int i = 1; i < scale.length; i++) {
+      expect(scale[i], greaterThan(scale[i - 1]));
+    }
+  });
+
+  test('OstinatoType: ordered sizes, never below the 12 sp text floor', () {
+    const List<double> sizes = <double>[
+      OstinatoType.caption,
+      OstinatoType.small,
+      OstinatoType.body,
+      OstinatoType.lead,
+      OstinatoType.title,
+      OstinatoType.heading,
+      OstinatoType.display,
+    ];
+    expect(sizes, <double>[12, 13, 14, 16, 18, 22, 28]);
+    for (int i = 1; i < sizes.length; i++) {
+      expect(sizes[i], greaterThan(sizes[i - 1]));
+    }
+    expect(sizes.first, greaterThanOrEqualTo(12), reason: 'A11Y-06 floor');
+  });
+
+  test('OstinatoRadius: ordered scale and a BorderRadius helper', () {
+    const List<double> radii = <double>[
+      OstinatoRadius.sm,
+      OstinatoRadius.md,
+      OstinatoRadius.lg,
+      OstinatoRadius.xl,
+    ];
+    expect(radii, <double>[8, 12, 16, 22]);
+    for (int i = 1; i < radii.length; i++) {
+      expect(radii[i], greaterThan(radii[i - 1]));
+    }
+    expect(OstinatoRadius.all(OstinatoRadius.md).topLeft.x, 12);
+  });
+
+  test('OstinatoMotion: durations ordered, one shared curve', () {
+    expect(OstinatoMotion.fast, const Duration(milliseconds: 150));
+    expect(OstinatoMotion.base, const Duration(milliseconds: 250));
+    expect(OstinatoMotion.slow, const Duration(milliseconds: 400));
+    expect(OstinatoMotion.fast, lessThan(OstinatoMotion.base));
+    expect(OstinatoMotion.base, lessThan(OstinatoMotion.slow));
+    expect(OstinatoMotion.curve, Curves.easeOutCubic);
+  });
+
+  test(
+    'each token class has a first real use in lib/ (not only its own file)',
+    () {
+      final Map<String, int> uses = <String, int>{
+        'OstinatoSpace.': 0,
+        'OstinatoType.': 0,
+        'OstinatoRadius.': 0,
+        'OstinatoMotion.': 0,
+      };
+      var scanned = 0;
+      for (final FileSystemEntity e in Directory(
+        'lib',
+      ).listSync(recursive: true, followLinks: false)) {
+        if (e is! File || !e.path.endsWith('.dart')) continue;
+        if (e.path.replaceAll(r'\', '/') ==
+            'lib/app/design/ostinato_tokens.dart') {
+          continue;
+        }
+        scanned++;
+        final String src = e.readAsStringSync();
+        for (final String key in uses.keys) {
+          if (src.contains(key)) uses[key] = uses[key]! + 1;
+        }
+      }
+      expect(scanned, greaterThan(100), reason: 'scan covered too few files');
+      for (final MapEntry<String, int> u in uses.entries) {
+        expect(u.value, greaterThanOrEqualTo(1), reason: '${u.key} has no use');
+      }
+    },
+  );
+}

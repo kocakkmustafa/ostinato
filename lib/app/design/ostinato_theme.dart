@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_locale.dart';
+import 'ostinato_tokens.dart';
 
 /// Ostinato'nun görsel kimliği — Claude Design paneli çıktısının (2026-08-05,
 /// proje `4352ea41-…`) sabitleri. Renk/malzeme İCAT edilmedi: panelin ürettiği
@@ -29,12 +30,40 @@ abstract final class OstinatoColors {
   // ("LOCKED" · "WHY IT IS LOCKED" · "WHAT WOULD OPEN IT" · "THE MICROPHONE
   // IS NOT WIRED"), yani dürüst hâlleri ADLANDIRAN metin, uygulamanın en
   // okunmaz metniydi. Görünmeyen bir dürüst hâl, susmakla aynı şeydir.
-  static const Color textMuted = Color(0xFF6D677E);
-  static const Color textFaint = Color(0xFF6E677A);
-  static const Color textMono = Color(0xFF6E667D);
+  //
+  // OST-023 stage 1 (2026-12-03) — ONE source. These constants are now the
+  // light-theme values of `OstinatoPalette.light` (`app_theme.dart` reads them
+  // from here); they had drifted apart (textMuted 6D677E here vs 5F586D in the
+  // palette the app really uses, warnInk 9A5A46 vs 7E4230). The three muted
+  // tones moved 5F586D → 5D566B so the live worst case (voice gradient card)
+  // is 4.66:1, i.e. WCAG 4.5 plus the agreed +0.10 buffer (DEN-AE-18).
+  static const Color textMuted = Color(0xFF5D566B);
+  static const Color textFaint = Color(0xFF5D566B);
+  static const Color textMono = Color(0xFF5D566B);
   static const Color shell = Color(0xFFEDE9F0);
   static const Color surface = Color(0xFFF4F1F6);
-  static const Color warnInk = Color(0xFF9A5A46);
+  static const Color warnInk = Color(0xFF7E4230);
+
+  /// Light glass card fill (top-left → bottom-right).
+  static const Color glassStart = Color(0xEBFFFFFF);
+  static const Color glassEnd = Color(0x8FFFFFFF);
+
+  /// Ink at 40 % / 20 % — body-figure marker and the arm-range wedge.
+  static const Color inkMarker = Color(0x662A2533);
+  static const Color inkWedge = Color(0x332A2533);
+
+  /// Brand spectrum (peach → lilac → mint): the library mark.
+  static const List<Color> brandSpectrum = <Color>[
+    Color(0xFFFFD9BE),
+    Color(0xFFDACDF6),
+    Color(0xFFC4EADB),
+  ];
+
+  /// Camera set-up scene backdrop (dark in both themes).
+  static const List<Color> cameraScene = <Color>[
+    Color(0xFF3A3348),
+    Color(0xFF241F2E),
+  ];
 }
 
 /// Bir çalgının gradyan kimliği — kart yüzeyleri/başlıkları sahiplenir,
@@ -90,7 +119,8 @@ abstract final class InstrumentHues {
     soft: <Color>[Color(0x80FFD9BE), Color(0x57F8C6D4)],
     chip: Color(0xB3FFD9BE),
     band: Color(0x389A4E3E),
-    ink: Color(0xFF8F483A),
+    // OST-023: 8F483A → 8B4638 (4.53 → 4.66 on its own gradients: +0.10 buffer).
+    ink: Color(0xFF8B4638),
   );
   static const InstrumentHue voice = InstrumentHue(
     grad: <Color>[Color(0xF2DACDF6), Color(0xCCC3DDF8)],
@@ -106,7 +136,8 @@ abstract final class InstrumentHues {
     soft: <Color>[Color(0x80C4EADB), Color(0x57C9E3F1)],
     chip: Color(0xBFC4EADB),
     band: Color(0x332E7566),
-    ink: Color(0xFF2B6F60),
+    // OST-023: 2B6F60 → 2A6D5F, the value the live palette already used.
+    ink: Color(0xFF2A6D5F),
   );
 
   static InstrumentHue of(String disciplineId) => switch (disciplineId) {
@@ -226,7 +257,7 @@ Widget ostinatoAppBuilder(BuildContext context, Widget? child) {
 }
 
 TextStyle hankenText({
-  double size = 14,
+  double size = OstinatoType.body,
   FontWeight weight = FontWeight.w400,
   Color? color,
   double? height,

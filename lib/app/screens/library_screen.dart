@@ -84,11 +84,7 @@ class LibraryScreen extends StatelessWidget {
                               gradient: const LinearGradient(
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
-                                colors: <Color>[
-                                  Color(0xFFFFD9BE),
-                                  Color(0xFFDACDF6),
-                                  Color(0xFFC4EADB),
-                                ],
+                                colors: OstinatoColors.brandSpectrum,
                               ),
                             ),
                           ),
