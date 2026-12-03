@@ -308,7 +308,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               );
             }
             if (!catalogSnap.hasData) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(child: OstinatoBusy());
             }
             final catalog = catalogSnap.data!;
             return FutureBuilder<_Progress>(
@@ -317,7 +317,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                 // A reload keeps the previous data on screen (no flash).
                 if (snap.connectionState != ConnectionState.done &&
                     !snap.hasData) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center(child: OstinatoBusy());
                 }
                 final (records, checks) =
                     snap.data ??
@@ -359,7 +359,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                       uiText(
                         context,
                         _ear ? V1CourseCopy.earIntro : V1CourseCopy.intro,
-                        values: {'v0': catalog.lessons.length},
+                        values: V1CourseCopy.introValues(catalog),
                       ),
                       style: hankenText(size: 13, height: 1.45),
                     ),

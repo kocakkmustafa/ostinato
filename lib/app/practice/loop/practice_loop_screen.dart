@@ -1618,7 +1618,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
           const SizedBox(
             width: 18,
             height: 18,
-            child: CircularProgressIndicator(strokeWidth: 2),
+            child: OstinatoBusy(strokeWidth: 2),
           ),
           const SizedBox(width: 10),
           Flexible(

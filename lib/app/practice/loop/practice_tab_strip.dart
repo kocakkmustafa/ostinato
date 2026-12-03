@@ -123,6 +123,7 @@ class PracticeTabStrip extends StatelessWidget {
               guitar: guitar,
               showNoteNames: showNoteNames,
               noteNames: showNoteNames ? _noteNames(context) : const {},
+              bold: MediaQuery.boldTextOf(context),
               theme: theme,
               ink: palette.notationInk,
               paper: palette.notationPaper,
@@ -192,6 +193,7 @@ class TabStripPainter extends CustomPainter {
     required this.guitar,
     this.showNoteNames = false,
     this.noteNames = const {},
+    this.bold = false,
     required this.theme,
     required this.ink,
     required this.paper,
@@ -207,6 +209,10 @@ class TabStripPainter extends CustomPainter {
   final double pixelsPerBeat, nowFraction;
   final bool guitar;
   final bool showNoteNames;
+
+  /// OST-193: the OS "bold text" setting (`MediaQuery.boldTextOf`); the labels
+  /// are drawn on a canvas, so they do not follow it by themselves.
+  final bool bold;
 
   /// Localized names by event index; falls back to the raw pitch name.
   final Map<int, String> noteNames;
@@ -335,7 +341,12 @@ class TabStripPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: text,
-        style: monoText(size: size, color: color, letterSpacing: 0),
+        style: monoText(
+          size: size,
+          weight: bold ? FontWeight.w700 : FontWeight.w500,
+          color: color,
+          letterSpacing: 0,
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -434,5 +445,6 @@ class TabStripPainter extends CustomPainter {
       old.showNoteNames != showNoteNames ||
       !mapEquals(old.noteNames, noteNames) ||
       old.theme != theme ||
+      old.bold != bold ||
       old.pixelsPerBeat != pixelsPerBeat;
 }

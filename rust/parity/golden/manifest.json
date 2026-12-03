@@ -866,7 +866,7 @@
   "schema": "ostinato-parity-onset-1",
   "quantization": "i16: x = k / 32768; oracle nicemli veride koşar",
   "generators": {
-   "burst-v1": "xorshift64* (seed 0 → 0x9E3779B97F4A7C15), birim=(u>>>11)*2^-53; örnek başına noise=2*birim-1; onset örneği=(ms*sr)~/1000 → env=amp; x=(env+0.001)*noise; env*=decay",
+   "burst-v1": "xorshift64* (64 bit sarar; seed 0 → 0x9E3779B97F4A7C15; seed negatif olabilir: Dart int işaretli, Rust u64 olarak yeniden yorumlar); durum x: x^=x>>>12; x^=x<<25; x^=x>>>27; durum=x; çıktı u = x * 0x2545F4914F6CDD1D (çarpımdan ÖNCEKİ x durum olarak saklanır, çarpım yalnız çıktıdır); birim=(u>>>11)*2^-53; örnek başına noise=2*birim-1 ÇEKİLİR (onset olsun olmasın); onset örneği=(ms*sr)~/1000 → env=amp (aynı örneğe düşen birden çok onset TEK sayılır; samples dışı onset örneği yok sayılır); x=(env+0.001)*noise; env*=decay. Yalnız çarpma/toplama: Rust'ta mul_add KULLANILMAZ. sha256F64: f64 dizisinin little-endian baytları; NaN kalıbı 0x7FF8000000000000.",
    "nonfinite-burst-v1": "burst-v1 + x[nanAt]=NaN, x[infAt]=+Inf"
   },
   "inputFileBytes": 1205640,
@@ -3676,6 +3676,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 48000,
+    "sharedCache": false,
     "attacks": [
      4560,
      74832
@@ -3709,6 +3710,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 48000,
+    "sharedCache": false,
     "attacks": [
      4560,
      74832
@@ -3742,6 +3744,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 48000,
+    "sharedCache": false,
     "attacks": [
      4560,
      74832
@@ -3775,6 +3778,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 48000,
+    "sharedCache": false,
     "attacks": [
      4560,
      74832
@@ -3808,6 +3812,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 48000,
+    "sharedCache": false,
     "attacks": [
      4560,
      74832
@@ -3841,6 +3846,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 48000,
+    "sharedCache": false,
     "attacks": [
      4560,
      74832
@@ -3874,6 +3880,7 @@
     "absoluteStartSample": 0,
     "useCache": true,
     "requiredSamples": 48000,
+    "sharedCache": true,
     "attacks": [
      4560,
      74832
@@ -3881,7 +3888,9 @@
     "lastUsable": {
      "required": 48000,
      "value": 4560
-    }
+    },
+    "hits": 260,
+    "misses": 260
    },
    {
     "input": "seq-2",
@@ -3907,6 +3916,7 @@
     "absoluteStartSample": -7,
     "useCache": false,
     "requiredSamples": 48000,
+    "sharedCache": false,
     "attacks": [
      4567,
      74839
@@ -3940,6 +3950,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 480000,
+    "sharedCache": false,
     "attacks": [
      4560,
      74832
@@ -3973,6 +3984,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 13440,
+    "sharedCache": false,
     "attacks": [],
     "lastUsable": {
      "required": 13440,
@@ -4003,6 +4015,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 13440,
+    "sharedCache": false,
     "attacks": [],
     "lastUsable": {
      "required": 13440,
@@ -4033,6 +4046,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 48000,
+    "sharedCache": false,
     "attacks": [],
     "lastUsable": {
      "required": 48000,
@@ -4063,6 +4077,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 48000,
+    "sharedCache": false,
     "attacks": [],
     "lastUsable": {
      "required": 48000,
@@ -4093,6 +4108,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 48000,
+    "sharedCache": false,
     "attacks": [],
     "lastUsable": {
      "required": 48000,
@@ -4123,6 +4139,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 11025,
+    "sharedCache": false,
     "attacks": [
      3929,
      12940,
@@ -4158,6 +4175,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 100,
+    "sharedCache": false,
     "attacks": [],
     "lastUsable": {
      "required": 100,
@@ -4188,6 +4206,7 @@
     "absoluteStartSample": null,
     "useCache": false,
     "requiredSamples": 100,
+    "sharedCache": false,
     "attacks": [],
     "lastUsable": {
      "required": 100,
