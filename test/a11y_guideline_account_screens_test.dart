@@ -168,6 +168,7 @@ void main() {
     await t.pump();
     await t.pump(const Duration(milliseconds: 300));
     expect(t.takeException(), isNull, reason: '$id: kurulum istisnasız');
+    expect(find.byType(Scaffold), findsWidgets, reason: '$id: çizildi');
     await expectLater(t, meetsGuideline(g));
     handle.dispose();
     await t.pumpWidget(const SizedBox());

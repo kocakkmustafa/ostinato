@@ -153,6 +153,7 @@ void main() {
           );
           await drain(t);
           expect(t.takeException(), isNull, reason: '$id: kurulum istisnasız');
+          expect(find.byType(Scaffold), findsWidgets, reason: '$id: çizildi');
           await expectLater(t, meetsGuideline(g.value()));
         } finally {
           handle.dispose();

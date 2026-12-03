@@ -92,7 +92,7 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
   // Özel sınıf; test akışından açılır, bölüm satırına dokunularak.
   'SelfCheckPart': (
     'a11y_guideline_practice_screens_test.dart',
-    'oz-kontrol-bolumu',
+    "Key('test-flow-part-\$i')",
   ),
   // Hesap/üyelik, izin, ilk dakikalar, nota gözlemi, kurulum kontrolü.
   'OstinatoMembershipPage': (

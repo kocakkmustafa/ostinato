@@ -19,7 +19,7 @@ class _LabeledControlGuideline extends AccessibilityGuideline {
 
   @override
   String get description =>
-      'Slider, switch, checkbox and dropdown controls should have a label';
+      'Slider, range slider, switch and checkbox controls should have a name';
 
   @override
   FutureOr<Evaluation> evaluate(WidgetTester tester) {

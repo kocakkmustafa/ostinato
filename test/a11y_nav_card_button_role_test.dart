@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/design/widgets.dart' show NavCardInkWell;
 import 'package:ostinato/app/screens/course_screen.dart';
 import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
@@ -71,6 +72,14 @@ void main() {
   testWidgets('Kütüphane: gezinme kartları button + etiketli', (t) async {
     final handle = t.ensureSemantics();
     await pump(t, LibraryScreen(repo: repo, cueText: cueText));
+    // Kartlar gerçekten var: çalgı kartı, kulak eğitimi, başlangıç satırı.
+    expect(find.byKey(const Key('ear-training-entry')), findsOneWidget);
+    expect(find.byKey(const Key('starter-guitar')), findsOneWidget);
+    expect(
+      find.byType(NavCardInkWell),
+      findsAtLeastNWidgets(3),
+      reason: 'kütüphane: 3 gezinme kartı',
+    );
     expectEveryInkWellIsLabeledButton(t, 'Library');
     handle.dispose();
   });
@@ -79,6 +88,7 @@ void main() {
     final handle = t.ensureSemantics();
     final d = repo.disciplines.firstWhere((x) => x.id == 'guitar');
     await pump(t, InstrumentScreenRoute(discipline: d));
+    expect(find.byType(NavCardInkWell), findsWidgets, reason: 'kurs kartı');
     expectEveryInkWellIsLabeledButton(t, 'Instrument');
     handle.dispose();
   });
@@ -87,6 +97,7 @@ void main() {
     final handle = t.ensureSemantics();
     final d = repo.disciplines.firstWhere((x) => x.id == 'guitar');
     await pump(t, CourseScreenRoute(discipline: d, course: d.courses.first));
+    expect(find.byType(NavCardInkWell), findsWidgets, reason: 'ders satırları');
     expectEveryInkWellIsLabeledButton(t, 'Course');
     handle.dispose();
   });

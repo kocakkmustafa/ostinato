@@ -149,6 +149,7 @@ void main() {
           await t.pump();
           await t.pump();
           expect(t.takeException(), isNull, reason: '$id: kurulum istisnasız');
+          expect(find.byType(Scaffold), findsWidgets, reason: '$id: çizildi');
           await expectLater(t, meetsGuideline(g.value()));
           handle.dispose();
         }, skip: _findings.containsKey(id));
