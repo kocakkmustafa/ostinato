@@ -1,8 +1,8 @@
 // OST-172: "Ear training" is ONE term per language. Nine catalogs named it two
 // ways: the card, course and opening texts (A) against the clapping and
 // microphone texts (B). A is the term of the card label, so B must use A (in
-// de, fr, it, pl, pt-BR, id, ja and zh-Hans it is also the store listing's
-// word; the hi listing uses another word, kept as a separate candidate).
+// de, fr, it, pl, pt-BR, id, ja, zh-Hans and, since OST-255, hi it is also the
+// store listing's word).
 // Only values change; message ids stay (they hash the EN and TR sources,
 // which are untouched).
 import 'dart:convert';
