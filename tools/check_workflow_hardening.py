@@ -42,6 +42,7 @@ güvenlik bildirimi, Dependabot güvenlik güncellemeleri) denetlenemez; bunlar 
 """
 import argparse
 import datetime
+import json
 import re
 import sys
 import tomllib
@@ -54,8 +55,15 @@ except ImportError:  # pragma: no cover - ortam bağımlı
 
 ROOT = Path(__file__).resolve().parent.parent
 
-#: muafiyet süresi üst sınırı (gün): "süreli" muafiyet fiilen süresiz olmasın.
-MAX_EXEMPTION_DAYS = 400
+#: muafiyet süresi üst sınırı (gün): "süreli" muafiyet fiilen süresiz olmasın (karar H-21: ≤ 14 gün).
+MAX_EXEMPTION_DAYS = 14
+#: SERT TAVAN (karar H-21, Orchestration): hiçbir osv muafiyeti bu tarihten sonrasına yazılamaz.
+#: Uzatma YALNIZ Orchestration kararıyla; o zaman bu sabit (ve gerekçesi) değişir.
+EXEMPTION_HARD_CAP = datetime.date(2026, 12, 17)
+#: tek tek danışma kimliği: GHSA-xxxx-xxxx-xxxx ya da CVE-YYYY-N (joker/önek yok).
+ADVISORY_ID = re.compile(r"^(GHSA(-[0-9a-z]{4}){3}|CVE-\d{4}-\d{4,})$")
+REASON_PKG = re.compile(r"\bpaket=([A-Za-z0-9_.-]+):([A-Za-z0-9_.-]+)@([A-Za-z0-9_.+-]+)")
+REASON_TICKET = re.compile(r"\bbilet=(OST-\d+)\b")
 
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
 #: `uses:` anahtarı satır başında (`- uses:`) ya da akış eşlemesinde (`{ uses: … }`), tırnaklı da olabilir.
@@ -276,10 +284,19 @@ def check_toml_exemptions(root, today):
         if osv.get("PackageOverrides"):
             problems.append(("osv-scanner.toml", "`PackageOverrides` yasak (paket tümden muaf tutulamaz; `IgnoredVulns` gerekçeli kullan)"))
         limit = today + datetime.timedelta(days=MAX_EXEMPTION_DAYS)
+        if osv.get("IgnoredVulns"):
+            sbom_path = root / "sbom" / "ostinato.cdx.json"
+            try:
+                purls = {c.get("purl", "") for c in json.loads(sbom_path.read_text(encoding="utf-8")).get("components", [])}
+            except (OSError, ValueError):
+                purls = None
+                problems.append(("osv-scanner.toml", "sbom/ostinato.cdx.json okunamadı: muafiyetin paket@sürüm bağı doğrulanamaz"))
         for e in osv.get("IgnoredVulns", []):
             who = e.get("id", "?")
             if "id" not in e:
                 problems.append(("osv-scanner.toml", "IgnoredVulns girişinde `id` yok"))
+            elif not ADVISORY_ID.match(str(who)):
+                problems.append(("osv-scanner.toml", f"{who}: tek tek danışma kimliği (GHSA-…/CVE-…) olmalı; joker/önek yok"))
             until = e.get("effectiveUntil")
             if "ignoreUntil" in e and until is None:
                 problems.append(("osv-scanner.toml", f"{who}: kullanımdan kalkmış `ignoreUntil`; `effectiveUntil` kullan"))
@@ -287,11 +304,27 @@ def check_toml_exemptions(root, today):
                 problems.append(("osv-scanner.toml", f"{who}: `effectiveUntil` (süreli muafiyet) yok"))
             else:
                 d = until.date() if isinstance(until, datetime.datetime) else until
+                if d < today:
+                    problems.append(("osv-scanner.toml", f"{who}: muafiyet {d} tarihinde DOLDU; girişi sil (düzelt) ya da Orchestration kararıyla uzat"))
                 if d > limit:
                     problems.append(("osv-scanner.toml", f"{who}: `effectiveUntil` {d} bugünden {MAX_EXEMPTION_DAYS} günden uzak"))
+                if EXEMPTION_HARD_CAP is not None and d > EXEMPTION_HARD_CAP:
+                    problems.append(("osv-scanner.toml", f"{who}: `effectiveUntil` {d} sert tavanı ({EXEMPTION_HARD_CAP}) aşıyor"))
             reason = e.get("reason")
             if not (isinstance(reason, str) and len(reason.strip()) >= 20):
                 problems.append(("osv-scanner.toml", f"{who}: dolu `reason` (≥20 karakter) yok"))
+                continue
+            if not re.search(r"[Kk]anıtlanmış [Ee]rişilemez [Dd]eğil|KANITLANMIŞ ERİŞİLEMEZ DEĞİL", reason):
+                problems.append(("osv-scanner.toml", f"{who}: gerekçede zorunlu açıklama yok "
+                                 f"(\"kanıtlanmış erişilemez değil: uygulama kodunda … yol bulunmadı; kütüphane içi yollar doğrulanmadı\")"))
+            if not REASON_TICKET.search(reason):
+                problems.append(("osv-scanner.toml", f"{who}: gerekçede `bilet=OST-…` yok"))
+            pk = REASON_PKG.search(reason)
+            if not pk:
+                problems.append(("osv-scanner.toml", f"{who}: gerekçede `paket=<grup:ad>@<sürüm>` yok (muafiyet pakete+sürüme bağlı olmalı)"))
+            elif purls is not None and f"pkg:maven/{pk.group(1)}/{pk.group(2)}@{pk.group(3)}" not in purls:
+                problems.append(("osv-scanner.toml", f"{who}: `paket={pk.group(1)}:{pk.group(2)}@{pk.group(3)}` SBOM'da yok "
+                                 f"(sürüm değişti ya da bayat muafiyet; yeniden değerlendir)"))
     return problems
 
 

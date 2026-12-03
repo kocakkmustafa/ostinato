@@ -7,7 +7,7 @@ from pathlib import Path
 import check_workflow_hardening as g
 
 #: bugünden 90 gün sonrası: muafiyet süresi "bugüne göre" sınanır, takvim geçince test bayatlamaz.
-UNTIL = (datetime.date.today() + datetime.timedelta(days=90)).isoformat()
+UNTIL = (datetime.date.today() + datetime.timedelta(days=10)).isoformat()
 SHA ="11bd71901bbe5b1630ceea73d27597364c9af683"
 
 GOOD_CHECKS = f"""name: checks
@@ -57,7 +57,10 @@ GOOD_FILES = {
     "SECURITY.md": "# Güvenlik\nGitHub üzerinden bildirin.\n",
     ".gitleaks.toml": '[extend]\nuseDefault = true\n',
     "osv-scanner.toml": ('[[IgnoredVulns]]\nid = "GHSA-aaaa-bbbb-cccc"\neffectiveUntil = ' + UNTIL + '\n'
-                         'reason = "Geçişli bağımlılık; yayın yolu etkilenmiyor, yükseltme bileti açık."\n'),
+                         'reason = "paket=com.example:lib@1.2.3; bilet=OST-186; geçişli bağımlılık. '
+                         'Kanıtlanmış erişilemez değil: uygulama kodunda saldırganın girdi verebileceği yol bulunmadı; '
+                         'kütüphane içi yollar doğrulanmadı."\n'),
+    "sbom/ostinato.cdx.json": '{"components": [{"purl": "pkg:maven/com.example/lib@1.2.3"}]}',
 }
 
 
@@ -86,6 +89,15 @@ def sabotage(rel, old, new):
 
 
 class WorkflowHardeningTests(unittest.TestCase):
+    def setUp(self):
+        # Sert tavan (H-21) gerçek takvime bağlıdır; mini ağaç testleri "bugün+10" kullanır → tavanı kapat.
+        # Tavanın kendisi ayrı testte (test_hard_cap_*) açık sınanır.
+        self._cap = g.EXEMPTION_HARD_CAP
+        g.EXEMPTION_HARD_CAP = None
+
+    def tearDown(self):
+        g.EXEMPTION_HARD_CAP = self._cap
+
     def assertRed(self, problems, needle):
         self.assertTrue(any(needle in p for p in problems), (needle, problems))
 
@@ -155,12 +167,36 @@ class WorkflowHardeningTests(unittest.TestCase):
         self.assertRed(sabotage(".github/CODEOWNERS", "@owner", "kisi@example.com"), "@tutamaç")
 
     def test_osv_exemption_without_reason_or_expiry_is_red(self):
-        self.assertRed(sabotage("osv-scanner.toml", 'reason = "Geçişli bağımlılık; yayın yolu etkilenmiyor, '
-                                'yükseltme bileti açık."', 'reason = "x"'), "reason")
+        files = dict(GOOD_FILES)
+        files["osv-scanner.toml"] = "\n".join(
+            'reason = "x"' if l.startswith("reason") else l for l in files["osv-scanner.toml"].splitlines()) + "\n"
+        self.assertRed(run(files), "reason")
         self.assertRed(sabotage("osv-scanner.toml", f"effectiveUntil = {UNTIL}\n", ""), "effectiveUntil")
         self.assertRed(sabotage("osv-scanner.toml", f"effectiveUntil = {UNTIL}\n", "effectiveUntil = 2099-01-01\n"),
                        "günden uzak")
         self.assertRed(sabotage("osv-scanner.toml", "effectiveUntil", "ignoreUntil"), "ignoreUntil")
+
+    def test_osv_expired_exemption_is_red(self):
+        # H-21 md.2 "tarih geçince adım KIRMIZI": bekçi dolmuş girişi reddeder (osv-scanner'ın kendisi de
+        # tarih geçince açığı yeniden bildirir; yerel kanıt: ost-089/osv-sure-dolunca.txt).
+        past = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
+        self.assertRed(sabotage("osv-scanner.toml", f"effectiveUntil = {UNTIL}\n", f"effectiveUntil = {past}\n"),
+                       "DOLDU")
+
+    def test_hard_cap_is_enforced_and_real_cap_is_h21(self):
+        self.assertEqual(self._cap, datetime.date(2026, 12, 17))
+        g.EXEMPTION_HARD_CAP = datetime.date.today() + datetime.timedelta(days=5)
+        self.assertRed(sabotage("osv-scanner.toml", f"effectiveUntil = {UNTIL}\n",
+                                f"effectiveUntil = {UNTIL}\n"), "sert tavanı")
+
+    def test_osv_exemption_is_bound_to_one_advisory_one_package_one_version(self):
+        for bad in ("GHSA-*", "GHSA-aaaa", "CVE-*", "*"):
+            self.assertRed(sabotage("osv-scanner.toml", "GHSA-aaaa-bbbb-cccc", bad), "tek tek danışma kimliği")
+        # paket@sürüm SBOM'da yoksa (sürüm yükseldi/bayat) kırmızı:
+        self.assertRed(sabotage("osv-scanner.toml", "lib@1.2.3", "lib@9.9.9"), "SBOM'da yok")
+        self.assertRed(sabotage("osv-scanner.toml", "paket=com.example:lib@1.2.3; ", ""), "paket=<grup:ad>@<sürüm>")
+        self.assertRed(sabotage("osv-scanner.toml", "bilet=OST-186; ", ""), "bilet=OST")
+        self.assertRed(sabotage("osv-scanner.toml", "Kanıtlanmış erişilemez değil", "Erişilemez"), "zorunlu açıklama")
 
     def test_osv_package_overrides_and_gitleaksignore_are_red(self):
         self.assertRed(sabotage("osv-scanner.toml", "[[IgnoredVulns]]",
