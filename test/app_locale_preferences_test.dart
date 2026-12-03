@@ -412,8 +412,9 @@ void main() {
     // old pairs stay as orphans because tool/build_message_ids.py only adds;
     // 12071 on main (OST-195 added 2); OST-137 (--prune --clusters A)
     // removed 348 ids no source spells out (11723); OST-131 adds 7 settings
-    // reset/quarantine ids.
-    expect(appMessageIds, hasLength(11730));
+    // reset/quarantine ids (11730); OST-137 (--prune --clusters D) removes 26
+    // older-version ids (11730 - 26 = 11704).
+    expect(appMessageIds, hasLength(11704));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
