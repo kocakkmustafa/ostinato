@@ -279,10 +279,22 @@ class WorkflowWiringTest(unittest.TestCase):
         # Derleme adımının komutunu silmek, testi "derlemeden önce" konumuna iter.
         self.assertRed(self.text.replace(build, "echo bundle-build-removed"), "appbundle")
 
+    def test_only_reordering_the_two_steps_is_red(self):
+        # Yalnız SIRA bozulur (adımlar bire bir aynı): checker adımı Gradle adımından önceye taşınır.
+        text = self.text
+        g = text.index("      - name: Android JVM birim testleri")
+        c = text.index("      - name: Android birim testi sonuç kapısı")
+        end = text.index("\n  ios-release-build:")
+        gradle, checker = text[g:c], text[c:end].rstrip("\n") + "\n\n"
+        moved = text[:g] + checker + gradle.rstrip("\n") + "\n" + text[end:]
+        self.assertNotEqual(moved, text)
+        self.assertRed(moved, "ÖNCE")
+
     def test_checker_step_before_the_gradle_step_is_red(self):
         a, b = ":app:testDebugUnitTest", "check_android_unit_results.py"
-        self.assertLess(self.text.index(a), self.text.index(b))
-        swapped = self.text.replace(a, "@@A@@").replace(b, a).replace("@@A@@", b)
+        text = cau._uncomment(self.text)  # YAML yorumları komut değildir; sırayı gerçek adımlardan ölç
+        self.assertLess(text.index(a), text.index(b))
+        swapped = text.replace(a, "@@A@@").replace(b, a).replace("@@A@@", b)
         self.assertRed(swapped)
 
 

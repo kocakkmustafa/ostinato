@@ -145,6 +145,12 @@ class MainCliTest(unittest.TestCase):
         waiting = self.run_main()[0]
         self.assertEqual(len({green, waiting, 1}), 3)
 
+    def test_summary_claiming_zero_tests_cannot_be_overridden_by_a_passed_leaf_in_the_tree(self):
+        self.write({"totalTestCount": 0, "passedTests": 0, "failedTests": 0, "result": "Passed"})
+        code, out = self.run_main()
+        self.assertEqual(code, 1)
+        self.assertIn("FAIL_NATIVE_TEST_EVIDENCE", out)
+
     def test_malformed_json_exits_one(self):
         self.summary_path.write_text("{not json")
         self.tests_path.write_text("{}")
