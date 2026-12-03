@@ -520,8 +520,8 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
                 values: {'v0': lesson.title.of(context)},
               ),
         key: Key(ear ? 'ear-card-next' : 'guitar-card-measured'),
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
+        // Bilgi metni kırpılmaz: 3,0x yazı ölçeğinde ve uzun dillerde (de, fr,
+        // pl) 2 satır yetmez; kart kaydırılan sütunda, yükseklik serbest.
         style: hankenText(size: 12.5, color: widget.color),
       );
     },

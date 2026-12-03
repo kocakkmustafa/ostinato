@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "locale": "en",
   "messages": {
+    "bd578c245c114e29": "Reset lesson progress",
+    "90b487f4807cc85a": "Removes your lesson progress and self-checks from this device. This cannot be undone. Your account is not affected.",
+    "f63ce9239c63f84f": "Reset progress",
+    "dad8ecb8343080c2": "Cancel",
+    "c89cf5ac47787408": "Lesson progress reset.",
+    "92c8da457f51469d": "Progress could not be reset. Try again.",
+    "7b36a0779d8cc724": "Your saved lesson progress could not be read, so the course starts from the beginning. The damaged file stays on this device and is not sent anywhere. You can reset progress in Settings.",
     "00214a2c61b8d1a2": "Bass",
     "002cece22934f35f": "Link open E4=1/0, G4=1/3, A4=1/5 to A4=1/5, C5=1/8; shift the hand between notes, not by a forced reach.",
     "0044bc1077ff95c1": "{v0} {v1} (beat {v2})",

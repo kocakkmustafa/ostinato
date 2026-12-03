@@ -1,3 +1,4 @@
+import 'dart:async' show TimeoutException;
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -104,6 +105,30 @@ Map<String, int> _placeholderCounts(String source) {
     counts.update(match.group(1)!, (n) => n + 1, ifAbsent: () => 1);
   }
   return counts;
+}
+
+/// OST-102 (DEN-AE-06): a damaged catalog still falls back to the source text,
+/// but the failure is counted and logged. Only the language tag and a fixed
+/// code are kept: never catalog content or exception text.
+abstract final class AppCatalogLoadDiagnostics {
+  static final _failures = <String, int>{};
+  static final _lastCodes = <String, String>{};
+
+  static int get failureCount => _failures.values.fold(0, (a, b) => a + b);
+  static Map<String, int> get failuresByTag => Map.unmodifiable(_failures);
+  static Map<String, String> get lastCodeByTag => Map.unmodifiable(_lastCodes);
+
+  static void _record(String tag, String code) {
+    _failures.update(tag, (n) => n + 1, ifAbsent: () => 1);
+    _lastCodes[tag] = code;
+    debugPrint('catalog_load: $tag $code');
+  }
+
+  @visibleForTesting
+  static void resetForTest() {
+    _failures.clear();
+    _lastCodes.clear();
+  }
 }
 
 /// Presentation-only translations. Canonical course bytes, content revisions
@@ -260,14 +285,33 @@ final class AppTranslationsDelegate
     AssetBundle assets,
     Locale locale,
   ) async {
+    final tag = canonicalLanguageTag(locale);
+    // A missing/invalid asset is cached as an exact source fallback too.
+    // Once prepared, nested Localizations load it synchronously. The fallback
+    // is unchanged (OST-102); the reason is now counted and logged.
+    String raw;
     try {
-      final raw = await assets
-          .loadString('assets/l10n/${canonicalLanguageTag(locale)}.json')
+      raw = await assets
+          .loadString('assets/l10n/$tag.json')
           .timeout(const Duration(seconds: 3));
-      return AppTranslations.fromJson(locale, jsonDecode(raw));
+    } on TimeoutException {
+      AppCatalogLoadDiagnostics._record(tag, 'timeout');
+      return AppTranslations(locale, const {});
     } on Object {
-      // A missing/invalid asset is cached as an exact source fallback too.
-      // Once prepared, nested Localizations load it synchronously.
+      AppCatalogLoadDiagnostics._record(tag, 'unreadable');
+      return AppTranslations(locale, const {});
+    }
+    Object? decoded;
+    try {
+      decoded = jsonDecode(raw);
+    } on Object {
+      AppCatalogLoadDiagnostics._record(tag, 'bad_json');
+      return AppTranslations(locale, const {});
+    }
+    try {
+      return AppTranslations.fromJson(locale, decoded);
+    } on Object {
+      AppCatalogLoadDiagnostics._record(tag, 'invalid_catalog');
       return AppTranslations(locale, const {});
     }
   }

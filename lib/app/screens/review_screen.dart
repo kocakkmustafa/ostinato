@@ -222,7 +222,11 @@ class ReviewScreenRoute extends StatelessWidget {
                       context,
                     ).popUntil((Route<void> r) => r.isFirst),
                   ),
-                  kicker(localized(context, 'Summary', 'ÖZET')),
+                  // Flexible: 3,0x ölçekte uzun dil başlığı (de) komşu 48 px'lik
+                  // iki kutu arasına sığmayınca satıra bölünür, taşmaz.
+                  Flexible(
+                    child: kicker(localized(context, 'Summary', 'ÖZET')),
+                  ),
                   const SizedBox(width: 48),
                 ],
               ),
