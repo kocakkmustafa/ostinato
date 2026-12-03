@@ -295,6 +295,61 @@ void main() {
   );
 
   test(
+    'karakterizasyon · red sonrası kapı "izin verildi" diye işaretlenmez',
+    () async {
+      device.answers.addAll(<bool>[false, false]);
+      await tapStart(FakeAudioCaptureChannel());
+      expect(MicPermissionGate.knownGranted, isFalse);
+      expect(device.granted, isFalse);
+    },
+  );
+
+  test('karakterizasyon · aynı (uzun ömürlü) denetleyici: kalıcı red yapışmaz, '
+      'ayarlardan izin verilince yeniden başlar', () async {
+    final controller = AudioInputController(channel: FakeAudioCaptureChannel());
+    final states = <AudioSurfaceState>[];
+    final sub = controller.status.listen(states.add);
+    device.answers.addAll(<bool>[false, false]);
+    await controller.start(sampleRate: 44100);
+    await controller.start(sampleRate: 44100);
+    await pumpEventQueue();
+    expect(states.last, isA<AudioPermissionDeniedPermanent>());
+    device.grantInSettings();
+    states.clear();
+    await controller.start(sampleRate: 44100);
+    await pumpEventQueue();
+    expect(states.whereType<AudioPermissionDeniedPermanent>(), isEmpty);
+    expect(states.whereType<AudioPermissionDeniedRetriable>(), isEmpty);
+    await sub.cancel();
+    await controller.dispose();
+  });
+
+  test(
+    'karakterizasyon · aynı ilk dakikalar denetleyicisi: kalıcıdan sonra '
+    'ayarlardan izin verilince (ya da "Her seferinde sor") yeniden denenir',
+    () async {
+      device.answers.addAll(<bool>[false, false]);
+      final c = FirstMinutesController();
+      await c.requestVoice();
+      await c.requestVoice();
+      expect(c.voiceOutcome, VoiceOutcome.permanent);
+      device.grantInSettings();
+      await c.requestVoice();
+      expect(c.voiceOutcome, VoiceOutcome.granted);
+
+      // "Her seferinde sor": kalıcı silinir, aynı örnekte diyalog yeniden çıkar.
+      device
+        ..askEveryTime()
+        ..answers.add(true);
+      final dialogs = device.dialogs;
+      await c.requestVoice();
+      expect(device.dialogs, dialogs + 1);
+      expect(c.voiceOutcome, VoiceOutcome.granted);
+      c.dispose();
+    },
+  );
+
+  test(
     'karakterizasyon · iOS: status gerçekten kalıcı verir, kapı istek açmadan başlatır',
     () async {
       var requested = 0;
