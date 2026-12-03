@@ -8,6 +8,7 @@ import 'app/account_connection.dart';
 import 'app/camera_session.dart';
 import 'app/audio/practice_audio_root.dart';
 import 'app/design/app_scope.dart';
+import 'app/design/busy.dart';
 import 'app/app_theme.dart';
 import 'app/design/ostinato_theme.dart' show ostinatoAppBuilder;
 import 'app/membership_resume.dart';
@@ -273,9 +274,7 @@ class _OstinatoAppState extends State<OstinatoApp> {
             supportedLocales: appSupportedLocales,
             localizationsDelegates: appLocalizationsDelegates,
             builder: ostinatoAppBuilder,
-            home: const Scaffold(
-              body: Center(child: CircularProgressIndicator()),
-            ),
+            home: const Scaffold(body: Center(child: OstinatoBusy())),
           );
         }
         final (ContentRepository repo, CueTextResolver cue, bool onboarded) =
