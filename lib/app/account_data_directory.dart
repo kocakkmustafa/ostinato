@@ -54,6 +54,6 @@ Future<void> deleteAccountData(
   return AccountDataOperations.delete(
     directory,
     beforeErase: beforeErase,
-    afterErase: () => eraseDeviceRootPersonalFiles(root),
+    beforeDirectoryDelete: () => eraseDeviceRootPersonalFiles(root),
   );
 }

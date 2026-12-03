@@ -47,7 +47,7 @@ final class AccountDataOperations {
   static Future<void> delete(
     Directory directory, {
     Future<void>? beforeErase,
-    Future<void> Function()? afterErase,
+    Future<void> Function()? beforeDirectoryDelete,
   }) {
     final owner = _owner(directory)..retired = true;
     final existing = owner.eraseAttempt;
@@ -61,10 +61,12 @@ final class AccountDataOperations {
     owner.queue
         .run(() async {
           await prerequisite.wait();
+          // Root-level personal files (OST-044): same queue, same attempt Future.
+          // They go BEFORE the account directory: a deleted directory is no
+          // longer listed by localAccountIds, so a receipt replay could not
+          // finish a cleanup that a crash cut off. The callback never throws.
+          await beforeDirectoryDelete?.call();
           if (await directory.exists()) await directory.delete(recursive: true);
-          // Root-level personal files (OST-044): same queue, same attempt Future,
-          // only after the account directory is gone. The callback never throws.
-          await afterErase?.call();
         })
         .then<void>(
           (_) => attempt.completion.complete(),

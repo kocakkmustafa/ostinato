@@ -241,7 +241,7 @@ void main() {
         var existedDuringCleanup = false;
         await AccountDataOperations.delete(
           account,
-          afterErase: () async {
+          beforeDirectoryDelete: () async {
             existedDuringCleanup = account.existsSync();
           },
         );
