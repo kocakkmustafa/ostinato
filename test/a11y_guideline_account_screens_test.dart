@@ -138,9 +138,10 @@ class _Gateway implements ParentalConsentGateway {
 }
 
 /// OST-216 sabotaj örneği: bilerek kusurlu hesap formu. Alanlar etiketli ama
-/// 12 px'lik, etiketsiz bir düğme var (küçük dokunma hedefi + etiketsiz hedef).
-/// Gerçek formla AYNI metinleri taşır; böylece [_expectSignInForm] /
-/// [_openRegisterForm] doğrulamaları geçer ve kırmızı YALNIZ kılavuzdan gelir.
+/// 12 px'lik, etiketsiz bir düğme var (etiketsiz hedef; `labeledTapTargetGuideline`
+/// ile doğrulanır). Gerçek formla aynı metinleri taşır, ama bu tanık yalnız
+/// `expectRed` ile çalışır; [_expectSignInForm] / [_openRegisterForm]
+/// doğrulamalarından geçirilmez.
 class _DefectiveAccountForm extends StatefulWidget {
   const _DefectiveAccountForm();
   @override
