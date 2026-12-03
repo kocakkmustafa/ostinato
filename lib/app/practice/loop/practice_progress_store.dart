@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 
 import '../../account_data_directory.dart';
@@ -111,11 +112,92 @@ final class V1PracticeRecord {
   }
 }
 
-/// OST-131 (KIRMIZI iskele): one-shot, content-free flag that a progress file
-/// was set aside. Carries no file name, path or content.
+/// OST-131: one-shot, content-free flag that a progress file was set aside.
+/// Carries no file name, path or content; the course list shows one notice
+/// for it and clears the flag.
 abstract final class V1ProgressQuarantineNotice {
-  static bool takePending() => false;
-  static void resetForTest() {}
+  static bool _pending = false;
+
+  /// True once per quarantine event; clears the flag.
+  static bool takePending() {
+    final pending = _pending;
+    _pending = false;
+    return pending;
+  }
+
+  @visibleForTesting
+  static void resetForTest() => _pending = false;
+}
+
+/// Newest copies kept per course file; older `.corrupt-*` copies are deleted
+/// when a new one is made (they are personal data and must stay bounded).
+const int keptCorruptCopies = 3;
+
+/// Reads [file] and parses it. Unreadable files (I/O failure) still throw, so
+/// "retry" stays meaningful. Malformed, wrong-schema or duplicate content is
+/// moved to `<name>.corrupt-YYYY-MM-DD[-n]` next to it (device only, never
+/// uploaded, content never logged) and the course starts empty.
+Future<Map<String, T>> _loadOrQuarantine<T>(
+  File file,
+  DateTime Function()? now,
+  Map<String, T> Function(String text) parse,
+) async {
+  if (!await file.exists()) return {};
+  try {
+    return parse(await file.readAsString());
+  } on FormatException {
+    // Falls through to quarantine (also malformed UTF-8 from readAsString).
+  } on TypeError {
+    // A cast in parsing: wrong shape.
+  } on StateError {
+    // Same family: invalid structure.
+  }
+  await _quarantine(file, (now ?? DateTime.now)());
+  return {};
+}
+
+final RegExp _corruptName = RegExp(r'\.corrupt-(\d{4}-\d{2}-\d{2})(?:-(\d+))?$');
+
+Future<void> _quarantine(File file, DateTime at) async {
+  final u = at.toUtc();
+  String two(int v) => v.toString().padLeft(2, '0');
+  final stamp = '${u.year.toString().padLeft(4, '0')}-${two(u.month)}-${two(u.day)}';
+  final base = file.uri.pathSegments.last;
+  final copies = <(String, int, File)>[];
+  await for (final entry in file.parent.list(followLinks: false)) {
+    if (entry is! File) continue;
+    final name = entry.uri.pathSegments.last;
+    if (!name.startsWith('$base.corrupt-')) continue;
+    final m = _corruptName.firstMatch(name);
+    if (m == null) continue;
+    copies.add((m[1]!, m[2] == null ? 1 : int.parse(m[2]!), entry));
+  }
+  var next = 1;
+  for (final (date, n, _) in copies) {
+    if (date == stamp && n >= next) next = n + 1;
+  }
+  final target = File('${file.path}.corrupt-$stamp${next == 1 ? '' : '-$next'}');
+  await file.rename(target.path);
+  copies.add((stamp, next, target));
+  copies.sort((a, b) {
+    final byDate = a.$1.compareTo(b.$1);
+    return byDate != 0 ? byDate : a.$2.compareTo(b.$2);
+  });
+  for (final (_, _, old) in copies.take(copies.length - keptCorruptCopies)) {
+    try {
+      await old.delete();
+    } on FileSystemException {
+      // A stuck old copy must not block the course from opening.
+    }
+  }
+  V1ProgressQuarantineNotice._pending = true;
+}
+
+/// Deletes a course file and a half-written temp file; `.corrupt-*` stay.
+Future<void> _deleteCourseFile(File file) async {
+  for (final f in [file, File('${file.path}.tmp')]) {
+    if (await f.exists()) await f.delete();
+  }
 }
 
 abstract interface class V1PracticeProgress {
@@ -140,8 +222,9 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
   final DateTime Function()? now;
   final AccountDataOperations _operations;
 
-  /// OST-131 (KIRMIZI iskele): deletes the course file; not implemented yet.
-  Future<void> reset() => throw UnimplementedError('OST-131');
+  /// OST-131: deletes this account's progress file (and a half-written temp
+  /// file). `.corrupt-*` copies stay, bounded by [keptCorruptCopies].
+  Future<void> reset() => _run(_deleteCourseFile, writing: true);
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
@@ -155,23 +238,25 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
   @override
   Future<Map<String, V1PracticeRecord>> load() => _run(_load);
 
-  Future<Map<String, V1PracticeRecord>> _load(File file) async {
-    if (!await file.exists()) return {};
-    final decoded =
-        jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-    if (decoded['schemaVersion'] != 1) {
-      throw const FormatException('Unsupported practice progress schema');
-    }
-    final result = <String, V1PracticeRecord>{};
-    for (final item in decoded['records'] as List<dynamic>) {
-      final r = V1PracticeRecord.fromJson(item as Map<String, dynamic>);
-      if (result.containsKey(r.lessonId) || r.runs < 0) {
-        throw const FormatException('Duplicate or invalid practice record');
-      }
-      result[r.lessonId] = r;
-    }
-    return result;
-  }
+  /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
+  Future<Map<String, V1PracticeRecord>> _load(File file) =>
+      _loadOrQuarantine(file, now, (text) {
+        final decoded = jsonDecode(text) as Map<String, dynamic>;
+        if (decoded['schemaVersion'] != 1) {
+          throw const FormatException('Unsupported practice progress schema');
+        }
+        final result = <String, V1PracticeRecord>{};
+        for (final item in decoded['records'] as List<dynamic>) {
+          final r = V1PracticeRecord.fromJson(item as Map<String, dynamic>);
+          if (result.containsKey(r.lessonId) || r.runs < 0) {
+            throw const FormatException(
+              'Duplicate or invalid practice record',
+            );
+          }
+          result[r.lessonId] = r;
+        }
+        return result;
+      });
 
   @override
   Future<V1PracticeRecord> recordRun(
@@ -293,8 +378,9 @@ final class V1LessonCheckStore implements V1LessonChecks {
   final DateTime Function()? now;
   final AccountDataOperations _operations;
 
-  /// OST-131 (KIRMIZI iskele): deletes the course file; not implemented yet.
-  Future<void> reset() => throw UnimplementedError('OST-131');
+  /// OST-131: deletes this account's lesson-check file (and a half-written
+  /// temp file). `.corrupt-*` copies stay, bounded by [keptCorruptCopies].
+  Future<void> reset() => _run(_deleteCourseFile, writing: true);
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
@@ -307,23 +393,23 @@ final class V1LessonCheckStore implements V1LessonChecks {
   @override
   Future<Map<String, V1LessonCheck>> load() => _run(_load);
 
-  Future<Map<String, V1LessonCheck>> _load(File file) async {
-    if (!await file.exists()) return {};
-    final decoded =
-        jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-    if (decoded['schemaVersion'] != 1) {
-      throw const FormatException('Unsupported lesson check schema');
-    }
-    final result = <String, V1LessonCheck>{};
-    for (final item in decoded['records'] as List<dynamic>) {
-      final c = V1LessonCheck.fromJson(item as Map<String, dynamic>);
-      if (result.containsKey(c.lessonId)) {
-        throw const FormatException('Duplicate lesson check');
-      }
-      result[c.lessonId] = c;
-    }
-    return result;
-  }
+  /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
+  Future<Map<String, V1LessonCheck>> _load(File file) =>
+      _loadOrQuarantine(file, now, (text) {
+        final decoded = jsonDecode(text) as Map<String, dynamic>;
+        if (decoded['schemaVersion'] != 1) {
+          throw const FormatException('Unsupported lesson check schema');
+        }
+        final result = <String, V1LessonCheck>{};
+        for (final item in decoded['records'] as List<dynamic>) {
+          final c = V1LessonCheck.fromJson(item as Map<String, dynamic>);
+          if (result.containsKey(c.lessonId)) {
+            throw const FormatException('Duplicate lesson check');
+          }
+          result[c.lessonId] = c;
+        }
+        return result;
+      });
 
   @override
   Future<V1LessonCheck> record(

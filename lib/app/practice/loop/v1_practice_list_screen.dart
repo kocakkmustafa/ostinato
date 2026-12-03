@@ -10,6 +10,7 @@ import '../../course_access.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
 import '../../ostinato_release_policy.dart';
+import '../../screens/settings_copy.dart';
 import '../../tuner/tuner_check_memory.dart';
 import '../../ui_copy.dart';
 import '../camera/camera_lesson.dart';
@@ -116,9 +117,31 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       _setup.load().catchError((Object _) => SetupProfile.empty);
 
   Future<_Progress> _loadState() async {
-    final records = _progress!.load();
-    final checks = _checks!.load();
-    return (await records, await checks);
+    // OST-131: both futures are observed together; a failure of the second
+    // one while the first is still pending must not become an unhandled
+    // error. The first failure surfaces with its own type and stack.
+    final _Progress loaded;
+    try {
+      loaded = await (_progress!.load(), _checks!.load()).wait;
+    } on ParallelWaitError<Object?, Object?> catch (e) {
+      final errors = e.errors as (AsyncError?, AsyncError?);
+      final first = (errors.$1 ?? errors.$2)!;
+      Error.throwWithStackTrace(first.error, first.stackTrace);
+    }
+    if (V1ProgressQuarantineNotice.takePending()) _announceQuarantine();
+    return loaded;
+  }
+
+  /// One notice per quarantine event (the damaged file stays on the device).
+  void _announceQuarantine() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(uiText(context, SettingsCopy.progressQuarantined)),
+        ),
+      );
+    });
   }
 
   Future<void> _openSetup() async {
