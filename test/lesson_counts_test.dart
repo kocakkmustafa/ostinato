@@ -1,0 +1,90 @@
+// OST-180 (karar H-19): THE definition of "number of lessons".
+//
+//   lessons = lesson files of the course catalogue the user can open in the
+//             app (content/v1/<course>/), WITHOUT the level tests;
+//   tests   = the level-test units (`gtr-s1-test`, `gtr-s4-test-a`, ...);
+//   written as "N lessons + M tests".
+//
+// "My path" journey steps are NOT lessons (they are called steps / modules).
+//
+// One count, three independent ways that must agree:
+//   1. the runtime loader (V1CourseCatalog.load: strict V1Lesson parsing of
+//      every bundled file, through the AssetManifest),
+//   2. the files on disk (name pattern, no parsing),
+//   3. the expected numbers below (the single place a store text, the README
+//      or the listing may take them from; `tool/count_lessons.py` prints the
+//      same numbers with the source commit).
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+
+typedef Counts = ({int lessons, int tests});
+
+/// THE expected counts, per open course.
+const Map<String, Counts> _expected = {
+  'gtr': (lessons: 236, tests: 4),
+  'ear': (lessons: 49, tests: 1),
+};
+
+final RegExp _testFile = RegExp(r'-test(-[ab])?\.json$');
+
+Future<Counts> _loaded(String course) async {
+  final catalog = await V1CourseCatalog.load(course: course);
+  final tests = catalog.units
+      .where((u) => u.isTest)
+      .fold<int>(0, (a, u) => a + u.lessons.length);
+  return (lessons: catalog.lessons.length - tests, tests: tests);
+}
+
+List<String> _fileNames(String course) =>
+    Directory('content/v1/$course')
+        .listSync()
+        .whereType<File>()
+        .map((f) => f.uri.pathSegments.last)
+        .where((n) => n.endsWith('.json'))
+        .toList()
+      ..sort();
+
+Counts _onDisk(String course) {
+  final names = _fileNames(course);
+  final tests = names.where(_testFile.hasMatch).length;
+  return (lessons: names.length - tests, tests: tests);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  for (final course in _expected.keys) {
+    group('course $course', () {
+      test('the runtime loader accepts every bundled lesson file', () async {
+        final catalog = await V1CourseCatalog.load(course: course);
+        expect(catalog.lessons.length, _fileNames(course).length);
+        expect(catalog.lessons.map((l) => l.id).toSet().length,
+            catalog.lessons.length,
+            reason: 'duplicate lesson ids');
+      });
+
+      test('runtime count == files on disk', () async {
+        expect(await _loaded(course), _onDisk(course));
+      });
+
+      test('runtime count == the expected count (N lessons + M tests)',
+          () async {
+        expect(await _loaded(course), _expected[course]);
+      });
+    });
+  }
+
+  test('both open courses together', () async {
+    final gtr = await _loaded('gtr');
+    final ear = await _loaded('ear');
+    expect(
+      (lessons: gtr.lessons + ear.lessons, tests: gtr.tests + ear.tests),
+      (
+        lessons: _expected['gtr']!.lessons + _expected['ear']!.lessons,
+        tests: _expected['gtr']!.tests + _expected['ear']!.tests,
+      ),
+    );
+  });
+}
