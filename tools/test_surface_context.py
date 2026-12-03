@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import validate_surface_honesty as gate
 from surface_context import (
-    arguments, body_side_allowed, dart_hand_context, guarded_dart_contexts,
+    arguments, body_side_allowed, guarded_dart_contexts,
     hand_context, historical_body_report, instructional_promise_word,
     catalog_parity, merged_dart_literals, message_id_map, paired_json_contexts, preference_payload_role,
     translation_text_proof, without_labelled_turkish_quote,
@@ -288,13 +288,6 @@ Text('Microphone is not ' 'wired in this build.');"""
                       'Not right-handed.', 'Right-handed bass is not supported.']:
             self.assertIsNone(hand_context({**right, 'entry': {'en': entry}}))
 
-    def test_dart_diagram_context_depends_on_its_source_and_course_convention(self):
-        source = "class UkuleleDiagrams {} import '../ukulele_beginner.dart'; UkuleleCourse course;"
-        contexts = {'assets/content/ukulele_beginner.v1.json': 'declared_string_convention'}
-        self.assertEqual(dart_hand_context(source, contexts), 'declared_string_convention')
-        self.assertIsNone(dart_hand_context(source, {}))
-        self.assertIsNone(dart_hand_context(source.replace('UkuleleCourse course', ''), contexts))
-
     def test_historical_hand_ambiguity_is_not_an_instruction(self):
         text = ('Kaydedilmiş referans analizinde kayıtlarda sağ ve sol kol '
                 'güvenilir biçimde ayrılmadığı için yanlış tarafı puanlama riski vardır.')
@@ -323,12 +316,12 @@ class GateRegressionTests(unittest.TestCase):
 
     def test_turkish_in_the_english_json_branch_still_fails(self):
         self.assert_rejects(json_strings=self.json_strings + [
-            ('assets/content/piano_beginner.v1.json.lessons[0].teach.en', 'Önce oku ve sonra çal.')],
+            ('assets/content/example_course.v1.json.lessons[0].teach.en', 'Önce oku ve sonra çal.')],
             category='[dil]')
 
     def test_a_valid_turkish_branch_still_checks_future_claims(self):
         self.assert_rejects(json_strings=self.json_strings + [
-            ('assets/content/piano_beginner.v1.json.lessons[0].teach.tr', 'Yakında canlı nota ölçümü eklenecek.')],
+            ('assets/content/example_course.v1.json.lessons[0].teach.tr', 'Yakında canlı nota ölçümü eklenecek.')],
             category='[vaat dili]')
 
     def test_unknown_handedness_still_fails(self):
@@ -347,7 +340,7 @@ class GateRegressionTests(unittest.TestCase):
 
     def test_allowed_first_hand_does_not_hide_a_later_unsupported_limb(self):
         self.assert_rejects(json_strings=self.json_strings + [
-            ('assets/content/piano_beginner.v1.json.lessons[0].teach.en',
+            ('assets/content/example_course.v1.json.lessons[0].teach.en',
              'Put your right hand on the keys and raise your left shoulder.')],
             category='left shoulder')
 
@@ -357,14 +350,6 @@ class GateRegressionTests(unittest.TestCase):
                 contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(gate.main(), 1)
         self.assertIn('[bölme]', out.getvalue())
-
-    def test_english_count_has_english_subdivision_and_turkish_keeps_ve(self):
-        course = json.loads(Path('assets/content/piano_beginner.v1.json').read_text())
-        copy = course['lessons'][7]['recover']
-        self.assertIn('1-and 2-and 3-and 4-and', copy['en'])
-        self.assertNotIn('1-ve', copy['en'])
-        self.assertIn('1-ve', copy['tr'])
-
 
 FORWARDED_LOCALE = """String localized(
   BuildContext context,

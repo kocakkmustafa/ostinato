@@ -39,8 +39,8 @@ void main() {
     'b508d9a0783d080d': 'song title: Au clair de la lune',
     'f1b5cb5cd1b5d621': 'song title: Sakura Sakura',
   };
-  // Single-word fragments of the vocal course (assets/content/
-  // vocal_beginner.v1.json). The voice course is outside 2.0 (OST-016) and
+  // Single-word fragments of the vocal course (its written course file was
+  // removed in OST-134). The voice course is outside 2.0 (OST-016) and
   // the same fragments are English in all 13 other catalogs.
   const outOfScopeVocalFragments = <String, String>{
     '412305e3c40a1a06': 'pause',
