@@ -163,6 +163,8 @@ AccountConnection bindMotionAccountRuntime(
   bool parentalConsentEnabled = ostinatoParentalConsentEnabled,
   ConsentTokenStorage? consentTokenStore,
   @visibleForTesting Stream<AuthState>? ownerAuthChanges,
+  // OST-044 (D), RED STUB: unused until the green commit.
+  @visibleForTesting Future<bool> Function(Uri uri)? openUrl,
 }) {
   final ownership = AccountOwnershipEpoch(
     runtime: runtime,

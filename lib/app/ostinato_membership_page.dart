@@ -24,6 +24,11 @@ List<String> ostinatoOfferedProductIds(TargetPlatform platform) =>
         'com.yulalab.ostinato.individual.yearly',
       ];
 
+/// OST-044 (D), RED STUB: the single source of the store's own subscription
+/// management page; the behavior arrives with the green commit.
+Uri storeSubscriptionsUri(TargetPlatform platform) =>
+    throw UnimplementedError('OST-044 D');
+
 /// Whether a store product is a Motion+ product (same rule as Core's
 /// `FlutterPurchaseAdapter.isMotionPlusProduct`).
 bool isMotionPlusOffer(StoreProductRef offer) =>
