@@ -12,8 +12,9 @@ byte for byte (--check) and can add new pairs from lesson sources.
   python3 tool/build_message_ids.py --prune content/v1 content/ui docs/practice/copy   # OST-137
 
 --prune removes orphan ids from the table and the 14 catalogs. An id is an
-orphan when no JSON source root carries its pair AND the Dart code (--dart,
-default lib/) does not spell out both its EN and TR text. Default runs only
+orphan when its EN or TR text appears in no JSON source root and no Dart
+literal under --dart (default lib/; the table file itself is never a
+source). The two halves may come from different sources. Default runs only
 ever add; --prune is explicit and --dry-run lists without writing.
 
 Plural sources are hand-reviewed and kept verbatim. Adding a pair only adds
@@ -216,22 +217,39 @@ def dart_literals(text: str) -> set[str]:
     return found
 
 
-def dart_root_literals(root: Path) -> set[str]:
+def dart_root_literals(root: Path, exclude: Path | None = None) -> set[str]:
+    """Literals of every .dart file under root, except `exclude` (the table
+    itself spells out every pair and would make every pair look used)."""
     found: set[str] = set()
     for path in sorted(root.rglob('*.dart')):
-        found |= dart_literals(path.read_text('utf-8'))
+        if exclude is None or path.resolve() != exclude.resolve():
+            found |= dart_literals(path.read_text('utf-8'))
+    return found
+
+
+def json_strings(root: Path) -> set[str]:
+    """Every string value in the JSON files under root."""
+    found: set[str] = set()
+    stack: list[object] = [json.loads(p.read_text('utf-8')) for p in sorted(root.rglob('*.json'))]
+    while stack:
+        value = stack.pop()
+        if isinstance(value, str):
+            found.add(value)
+        elif isinstance(value, dict):
+            stack.extend(value.values())
+        elif isinstance(value, list):
+            stack.extend(value)
     return found
 
 
 def orphans(pairs: dict[tuple[str, str], str],
-            json_pairs: dict[tuple[str, str], str],
-            literals: set[str]) -> dict[tuple[str, str], str]:
-    """Table pairs that no JSON source carries and whose EN and TR texts the
-    Dart code does not both spell out (conservative: a pair is only orphaned
-    when nothing in the code can look it up)."""
+            strings: set[str]) -> dict[tuple[str, str], str]:
+    """Table pairs whose EN or TR text no source spells out. The two halves
+    may come from different sources (EN from a JSON catalog, TR from a Dart
+    map: the pair is composed at run time), so the test is conservative: a
+    pair is orphaned only when nothing can possibly look it up."""
     return {pair: mid for pair, mid in pairs.items()
-            if pair not in json_pairs
-            and not (pair[0] in literals and pair[1] in literals)}
+            if not (pair[0] in strings and pair[1] in strings)}
 
 
 PLURAL_ID_RE = re.compile(r'^  "([0-9a-f]{16})": \{', re.M)
@@ -285,10 +303,10 @@ def pending(pairs: dict[tuple[str, str], str], new: dict[tuple[str, str], str]) 
 def prune(text: str, roots: list[Path], dart: Path, dry_run: bool) -> int:
     """List (--dry-run) or remove table pairs nothing in the code can look up."""
     pairs, _ = parse(text)
-    json_pairs: dict[tuple[str, str], str] = {}
+    strings = dart_root_literals(APP / dart, exclude=TABLE)
     for root in roots:
-        json_pairs.update(source_pairs(APP / root))
-    gone = orphans(pairs, json_pairs, dart_root_literals(APP / dart))
+        strings |= json_strings(APP / root)
+    gone = orphans(pairs, strings)
     drop = set(gone.values())
     catalogs = sorted(L10N.glob('*.json'))
     report = {
