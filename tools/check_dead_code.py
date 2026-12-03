@@ -188,8 +188,18 @@ def check(root, exempt_path):
     return problems, summary
 
 
+class ToolOutputError(Exception):
+    """Araç çıktısı ayrıştırılamıyor: ölçülemeyen = kırmızı (çıkış 2), yeşil DEĞİL."""
+
+
+def check_tool_output(root, exempt_path, text):
+    """KIRMIZI İSKELE (OST-123 #240 CI düzeltmesi): henüz hiçbir şeyi yakalamaz."""
+    return []
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--arac-cikti", default=None)
     ap.add_argument("--root", default=str(ROOT), help="taranacak ağaç (varsayılan: depo kökü)")
     ap.add_argument("--exempt", default=None, help="muaf listesi (varsayılan: <root>/tools/dead_code_exempt.v1.json)")
     ap.add_argument("--surum-adayi", action="store_true",

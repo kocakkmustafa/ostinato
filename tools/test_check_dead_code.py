@@ -219,6 +219,72 @@ class ExemptionRulesTests(unittest.TestCase):
             self.assertEqual(g.main(["--root", str(root), "--exempt", str(root / "yok.json")]), 2)
 
 
+def tool_out(*paths, total=None):
+    """dart_code_linter `check-unused-files` konsol çıktısı biçimi (bulgu satırları + toplam)."""
+    lines = [f"Unused file: {p}" for p in paths]
+    lines.append(f"✖ total unused files - {len(paths) if total is None else total}")
+    return "\n".join(lines) + "\n"
+
+
+class ToolCrossCheckTests(unittest.TestCase):
+    """Araç bulgusu ⊆ muaf listesi: iki bağımsız ölçüm birbirini denetler (#240 CI düzeltmesi)."""
+
+    def setUp(self):
+        self.files = {"lib/app/dead.dart": "class Dead {}\n", "lib/app/other.dart": "class O {}\n"}
+
+    def run_cross(self, text, *entries):
+        d, root = tree({**BASE, **self.files})
+        with d:
+            p = exempt_file(root, *entries)
+            return g.check_tool_output(root, p, text)
+
+    def test_tool_findings_inside_the_exemption_list_are_green(self):
+        problems = self.run_cross(tool_out("lib/app/dead.dart"), entry("lib/app/dead.dart"))
+        self.assertEqual(problems, [])
+
+    def test_tool_finding_without_an_exemption_is_red_and_named(self):
+        problems = self.run_cross(tool_out("lib/app/dead.dart"))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("lib/app/dead.dart", problems[0])
+        self.assertIn("muaf listede yok", problems[0])
+
+    def test_tool_finding_on_a_reachable_file_is_red_too(self):
+        problems = self.run_cross(tool_out("lib/app/a.dart"), entry("lib/app/dead.dart"))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("lib/app/a.dart", problems[0])
+
+    def test_absolute_runner_paths_are_normalised(self):
+        problems = self.run_cross(tool_out("/home/runner/work/ostinato/ostinato/lib/app/dead.dart"),
+                                  entry("lib/app/dead.dart"))
+        self.assertEqual(problems, [])
+
+    def test_zero_findings_is_green(self):
+        self.assertEqual(self.run_cross(tool_out()), [])
+
+    def test_count_mismatch_is_red_not_silently_green(self):
+        # Araç 2 dosya dedi ama çıktıdan yalnız biri ayrıştırıldı: biçim değişmiş olabilir.
+        problems = self.run_cross(tool_out("lib/app/dead.dart", total=2), entry("lib/app/dead.dart"))
+        self.assertTrue(any("ayrıştırıl" in p for p in problems), problems)
+
+    def test_output_without_the_total_line_is_unparseable(self):
+        with self.assertRaises(g.ToolOutputError):
+            self.run_cross("Unused file: lib/app/dead.dart\n", entry("lib/app/dead.dart"))
+
+    def test_cli_exit_codes_for_the_cross_check(self):
+        d, root = tree({**BASE, **self.files})
+        with d:
+            p = exempt_file(root, entry("lib/app/dead.dart"), entry("lib/app/other.dart"))
+            ok, bad, junk = root / "ok.txt", root / "bad.txt", root / "junk.txt"
+            ok.write_text(tool_out("lib/app/dead.dart"), encoding="utf-8")
+            bad.write_text(tool_out("lib/app/a.dart"), encoding="utf-8")
+            junk.write_text("beklenmeyen çıktı\n", encoding="utf-8")
+            argv = ["--root", str(root), "--exempt", str(p), "--arac-cikti"]
+            self.assertEqual(g.main(argv + [str(ok)]), 0)
+            self.assertEqual(g.main(argv + [str(bad)]), 1)
+            self.assertEqual(g.main(argv + [str(junk)]), 2)
+            self.assertEqual(g.main(argv + [str(root / "yok.txt")]), 2)
+
+
 class ReleaseCandidateModeTests(unittest.TestCase):
     def test_to_delete_entries_block_a_release_candidate(self):
         files = {"lib/app/dead.dart": "class Dead {}\n"}
