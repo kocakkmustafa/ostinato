@@ -110,9 +110,7 @@ Map<String, int> _placeholderCounts(String source) {
 /// OST-102 (DEN-AE-06): a damaged catalog still falls back to the source text,
 /// but the failure is counted and logged. Only the language tag and a fixed
 /// code are kept: never catalog content or exception text.
-final class AppCatalogLoadDiagnostics {
-  const AppCatalogLoadDiagnostics._();
-
+abstract final class AppCatalogLoadDiagnostics {
   static final _failures = <String, int>{};
   static final _lastCodes = <String, String>{};
 
