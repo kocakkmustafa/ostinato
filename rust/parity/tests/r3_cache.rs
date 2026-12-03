@@ -328,7 +328,7 @@ fn cache_is_cleared_only_when_frame_defining_parameters_change() {
     base.detect_with_cache(window, sr, 0, Some(0), &mut c)
         .unwrap();
     let (h, m) = (c.hits(), c.misses());
-    assert!(c.len() > 0);
+    assert!(!c.is_empty());
     base.detect_with_cache(&x[..100], 44_100, 0, Some(0), &mut c)
         .unwrap();
     assert_eq!(c.len(), 0, "kare sığmasa da _check temizlemeli");
