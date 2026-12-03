@@ -1,23 +1,23 @@
 # OST-126: 9 yolculuk, adım düzeyinde test eşlemesi
 
-Eksik adım sayısı: **3** (63 adım: VAR 49 · CİHAZ 4 · ARKA UÇ 7 · EKSİK 3). `integration_test/` hiçbir CI işinde ya da gate'te koşmaz; koşusu cihaz/emülatör turundadır (H1). `integration_test/guitar_course_smoke_test.dart` iki açık kursla (gitar, kulak eğitimi) yeniden yazıldı; kurs ve ders sayısı kaynağı `test/lesson_counts_test.dart` (OST-180).
+Eksik adım sayısı: **1** (63 adım: VAR 49 · VAR (Core) 2 · CİHAZ 4 · ARKA UÇ 7 · EKSİK 1). `integration_test/` hiçbir CI işinde ya da gate'te koşmaz; koşusu cihaz/emülatör turundadır (H1). `integration_test/guitar_course_smoke_test.dart` iki açık kursla (gitar, kulak eğitimi) yeniden yazıldı; kurs ve ders sayısı kaynağı `test/lesson_counts_test.dart` (OST-180).
 
 Tarih: 2026-12-03. Yöntem: yalnız okuma ve grep (flutter/dart çalıştırılmadı). Yollar depo köküne göredir; satır numarası `test(`/`testWidgets(` açılış satırıdır.
 
-Durum anahtarı: VAR (başsız test doğrular) · CİHAZ (gerçek mikrofon/kamera/StoreKit/Play/Keychain/işletim sistemi, H1) · ARKA UÇ (gerçek sunucu gerekir) · EKSİK (hiçbir test yok).
+Durum anahtarı: VAR (başsız test doğrular) · VAR (Core) (formu Ostinato'nun pinlediği Core sürümündeki test sürer; test Core deposunda, Core CI'ında koşar, bu depoda koşmaz) · CİHAZ (gerçek mikrofon/kamera/StoreKit/Play/Keychain/işletim sistemi, H1) · ARKA UÇ (gerçek sunucu gerekir) · EKSİK (hiçbir test yok).
 "Sahte Core aktarımı": gerçek Core çalışma zamanı + `MockClient` (test/support/account_delete_fixture.dart). "Sahte mağaza": `PurchaseAdapter` taklidi.
 
 | Yolculuk | Adım | Durum | Test (dosya:satır — ad) | Not |
 |---|---|---|---|---|
 | 1 kayıt | 1.1 Misafirken Ayarlar > Hesap sayfasını aç | VAR | test/account_gate_test.dart:26 — guest can browse; account switch resets the shell | Sahte Core: hesap sayfası yerine 'ACCOUNT_PAGE_TEST' kuklası; gerçek kayıt formu açılmıyor. |
 | 1 kayıt | 1.2 Yaş beyanı: 13 altı kalıcı engel | VAR | test/age_gate_store_test.dart:18 — an under-13 result persists across a new store instance; :29 — an unreadable or changed marker stays blocked; test/age_gate_binding_test.dart:12 — bound account page receives ageBlocked=$stored | Beyan formu Core sayfasında; burada yalnız engel işareti ve sayfaya bağlanması doğrulanıyor. |
-| 1 kayıt | 1.3 13+: e-posta ve şifre gir, "Hesap oluştur" dokun (form ve erişilebilirlik) | EKSİK | — | Hiçbir test 13+ kaydı formdan sürmüyor; `signUpBodies` yalnız boş olduğu doğrulanıyor (test/parental_consent_test.dart:120). a11y_guideline_account_screens_test Core hesap sayfasını kapsamıyor. Core deposunda testi olabilir: doğrulamadım (kapsam dışı). |
+| 1 kayıt | 1.3 13+: e-posta ve şifre gir, "Hesap oluştur" dokun (form ve erişilebilirlik) | VAR (Core) | motion-core packages/motion_account/test/age_consent_test.dart:254 — sign-up requires an age first and sends it (e-posta + şifre `enterText`, yardımcı `_openRegister` :633; yaş seçilmeden hata, `2011-03` seçilince kayıt çağrısı); :280 — ülke kaynağı; :305, :365 — 13 yaş altı engeli; :456 — ana makine kalıcı engeli | Pin: motion-core `145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8` (Ostinato pubspec'indeki `motion_account`). Form Core'da sürülüyor; Ostinato'da kopya widget testi yazılmaz. Ostinato'ya özgü kablolama: test/age_gate_binding_test.dart:12. **Erişilebilirlik boşluğu sürüyor:** Core'da form semantics/rehber testi yok (yalnız `runtime_session_proof_test.dart:1762` ensureSemantics) ve test/a11y_guideline_account_screens_test.dart `MotionAccountPage`'i kapsamıyor (bkz. 1.7); bilet OST-216. |
 | 1 kayıt | 1.4 Sunucu hesabı açar, onay e-postası gider, bağlantı (com.yulalab.ostinato://auth/callback) uygulamayı açar | ARKA UÇ | — | Gerçek Supabase, e-posta teslimi ve işletim sistemi derin bağlantısı gerekir. Derin bağlantı için hiçbir test bulamadım. |
 | 1 kayıt | 1.5 Onay sonrası dönüş: kimlik doğrulama kapısı, eski rotalar temizlenir | VAR | test/ostinato_identity_gate_test.dart:338 — selected 14 locales and three cold-start modes reach loading and blocked; test/account_recovery_navigation_test.dart:159 — verification returning before a frame still removes old routes | Sahte Core aktarımı. |
 | 1 kayıt | 1.6 Oturum açıldı: kabuk hesaba göre yenilenir, kütüphane görünür | VAR | test/account_gate_test.dart:26 — guest can browse; account switch resets the shell | Hesap anahtarı `ostinato-account-<uuid>` doğrulanıyor. |
 | 1 kayıt | 1.7 Kayıt ile ilgili ekranlar erişilebilir (hedef boyutu, kontrast, etiket; açık/koyu) | VAR | test/a11y_guideline_account_screens_test.dart:183 — '$id' (ekran `ebeveyn-izni-approved` / `ebeveyn-izni-denied`, tanım :216) | Yalnız veli-izni sayfasındaki 13 altı form kapsanıyor. 13+ Core formu kapsam dışı (bkz. 1.3). Sahte ağ geçidi. |
 | 2 giriş | 2.1 Misafir gezinir (oturum yok) | VAR | test/account_gate_test.dart:26 — guest can browse; account switch resets the shell | |
-| 2 giriş | 2.2 Giriş formu: e-posta ve şifre gir, "Giriş" dokun | EKSİK | — | Giriş yalnız `h.signIn(...)` ile programatik çağrılıyor; form sürülmüyor. Core deposunda testi olabilir: doğrulamadım. |
+| 2 giriş | 2.2 Giriş formu: e-posta ve şifre gir, "Giriş" dokun | VAR (Core) | motion-core packages/motion_account/test/k08_page_unknown_test.dart:31 — "Sign in" `FilledButton`'a dokunur, `account.signIns` sayılır, otomatik yeniden deneme yok; account_localizations_test.dart:345 — Türkçe sayfada "Sign in" dokunuşu; account_page_test.dart:186 — giriş↔kayıt geçişi | Pin: motion-core `145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8`. Ostinato'da `h.signIn(...)` çağrıları programatik kalır (2.3); form Core'da sürülür. Form erişilebilirliği için 1.3 notuna bkz. |
 | 2 giriş | 2.3 Giriş çağrısı Core'dan geçer, uygulama kimlik sınırı yenilenir (aynı hesapla yeniden giriş, jeton yenileme) | VAR | test/account_delete_ownership_test.dart:152 — actual same-token sign-in retires an old page before HTTP dispatch; :664 — ordinary token refresh retains page and starts with refreshed token; test/account_delete_auth_lag_test.dart:20 — pending pre-confirmation sign-in cannot reopen confirmed UUID A | Sahte Core aktarımı. test/account_session_identity_test.dart giriş değil, silme sırasında oturum kimliğini sınar (bkz. 7.1). |
 | 2 giriş | 2.4 Kimlik kapısı: oturum sunucuda doğrulanana dek bekle/engelle, sonra içeriği aç | VAR | test/ostinato_identity_gate_test.dart:338 — selected 14 locales and three cold-start modes reach loading and blocked; :499 — authorized runtime gate and child draft survive actual host presentation changes; :591 — real AppLocaleHost observer follows unsupported then FR and AR OS preferences | Sahte Core aktarımı (MockClient), 14 dil. |
 | 2 giriş | 2.5 Çıkış / hesap değişimi: kabuk sıfırlanır, misafire dönülür, üyelik önbelleği unutulur | VAR | test/account_gate_test.dart:26 — guest can browse; account switch resets the shell; test/membership_cache_wiring_test.dart:254 — signing out forgets the answer, also the file; :263 — another account signing in forgets the first one's answer; :274 — the same account's token refresh keeps the answer | Sahte Core aktarımı. |
@@ -80,34 +80,33 @@ Adım sayısı: 63 (yolculuk başına 7). Sayımlar tablodan awk ile üretildi.
 | Durum | Adım |
 |---|---|
 | VAR | 49 |
+| VAR (Core) | 2 |
 | CİHAZ | 4 |
 | ARKA UÇ | 7 |
-| EKSİK | 3 |
+| EKSİK | 1 |
 | Toplam | 63 |
 
-Yolculuk başına (VAR / CİHAZ / ARKA UÇ / EKSİK):
+Yolculuk başına (VAR / VAR (Core) / CİHAZ / ARKA UÇ / EKSİK):
 
-| Yolculuk | VAR | CİHAZ | ARKA UÇ | EKSİK |
-|---|---|---|---|---|
-| 1 kayıt | 5 | 0 | 1 | 1 |
-| 2 giriş | 5 | 0 | 1 | 1 |
-| 3 ilk ders | 6 | 1 | 0 | 0 |
-| 4 pratik | 6 | 1 | 0 | 0 |
-| 5 satın alma sandbox | 5 | 1 | 1 | 0 |
-| 6 geri yükleme | 5 | 1 | 1 | 0 |
-| 7 hesap silme | 6 | 0 | 1 | 0 |
-| 8 veli izni | 6 | 0 | 1 | 0 |
-| 9 eşitleme | 5 | 0 | 1 | 1 |
+| Yolculuk | VAR | VAR (Core) | CİHAZ | ARKA UÇ | EKSİK |
+|---|---|---|---|---|---|
+| 1 kayıt | 5 | 1 | 0 | 1 | 0 |
+| 2 giriş | 5 | 1 | 0 | 1 | 0 |
+| 3 ilk ders | 6 | 0 | 1 | 0 | 0 |
+| 4 pratik | 6 | 0 | 1 | 0 | 0 |
+| 5 satın alma sandbox | 5 | 0 | 1 | 1 | 0 |
+| 6 geri yükleme | 5 | 0 | 1 | 1 | 0 |
+| 7 hesap silme | 6 | 0 | 0 | 1 | 0 |
+| 8 veli izni | 6 | 0 | 0 | 1 | 0 |
+| 9 eşitleme | 5 | 0 | 0 | 1 | 1 |
 
-EKSİK sayısı yolculuk başına: kayıt 1, giriş 1, eşitleme 1, diğer altısı 0.
+EKSİK sayısı yolculuk başına: eşitleme 1, diğer sekizi 0. VAR (Core): kayıt 1, giriş 1.
 
 ## En yüksek değerli EKSİK adımlar
 
-1. 1.3 Kayıt formu (13+): kullanıcı kaydının ana yolu; yayındaki ilk ve en kritik adım ve hiçbir testi yok (erişilebilirlik dahil). Core hesap sayfasını sürecek bir bağlama testi (fixture hazır: `AccountDeleteFixture` + `signUpBodies`) en ucuz kapanış.
-2. 2.2 Giriş formu: aynı gerekçe; giriş yalnız programatik çağrılıyor. 1.3 ile aynı fixture ile tek PR'da kapanır.
-3. 9.7 Eşitleme durumu ekranı: sürümde kapalı, bu yüzden düşük aciliyet; eşitleme açılmadan önce yazılmalı.
+1. 9.7 Eşitleme durumu ekranı: sürümde kapalı, bu yüzden düşük aciliyet; eşitleme açılmadan önce yazılmalı.
 
-Yalnız 3 EKSİK var; "en çok 5" sınırına ulaşılmadı. Daha büyük risk EKSİK değil, aşağıdaki ARKA UÇ ve CİHAZ boşlukları:
+Yalnız 1 EKSİK var; "en çok 5" sınırına ulaşılmadı. Kayıt/giriş formu adımları (1.3, 2.2) Core testleriyle VAR (Core); açık kalan tek parça formların erişilebilirliği (1.3 notu). Daha büyük risk EKSİK değil, aşağıdaki ARKA UÇ ve CİHAZ boşlukları:
 
 - ARKA UÇ (7): 1.4 gerçek kayıt/e-posta/derin bağlantı, 2.7 gerçek giriş, 5.6 gerçek makbuz doğrulama, 6.6 gerçek geri yükleme eşleşmesi, 7.7 gerçek hesap silme, 8.4 gerçek veli onayı, 9.6 gerçek eşitleme. Yerel Supabase ile bir "sunucu duman" koşusu bunların çoğunu kapatır.
 - CİHAZ (4): 3.7 üretim açılışı ve paket, 4.4 gerçek mikrofon, 5.5 sandbox satın alma, 6.4 gerçek geri yükleme.
