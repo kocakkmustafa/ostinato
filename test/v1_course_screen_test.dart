@@ -18,6 +18,7 @@ import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/tuner/tuner_check_memory.dart';
 
+import 'support/course_file_counts.dart';
 import 'support/practice_host.dart';
 
 Map<String, dynamic> _json(String id) =>
@@ -396,7 +397,17 @@ void main() {
     for (final level in [1, 2, 3, 4]) {
       expect(find.text('Level $level'), findsOneWidget);
     }
-    expect(find.textContaining('All 240 lessons'), findsOneWidget);
+    // OST-195 (H-19): "N lessons and M level tests", the numbers from the
+    // lesson files (test/support), never the catalogue length (it counts tests).
+    final counts = courseFileCounts('gtr');
+    expect(
+      find.textContaining(
+        'The guitar course has ${counts.lessons} lessons and '
+        '${counts.tests} level tests',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('All 240 lessons'), findsNothing);
     expect(find.text('Module 19A · Acoustic track'), findsOneWidget);
     expect(find.text('Level 4 test · Electric track'), findsOneWidget);
     // Module 1 (the next lesson's) is expanded.

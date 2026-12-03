@@ -20,6 +20,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 
+import 'support/course_file_counts.dart';
+
 typedef Counts = ({int lessons, int tests});
 
 /// THE expected counts, per open course.
@@ -35,8 +37,6 @@ const Map<String, Counts> _expected = {
 /// posture lessons", never one summed total.
 const int _postureLessons = 10;
 
-final RegExp _testFile = RegExp(r'-test(-[ab])?\.json$');
-
 Future<Counts> _loaded(String course) async {
   final catalog = await V1CourseCatalog.load(course: course);
   final tests = catalog.units
@@ -45,20 +45,9 @@ Future<Counts> _loaded(String course) async {
   return (lessons: catalog.lessons.length - tests, tests: tests);
 }
 
-List<String> _fileNames(String course) =>
-    Directory('content/v1/$course')
-        .listSync()
-        .whereType<File>()
-        .map((f) => f.uri.pathSegments.last)
-        .where((n) => n.endsWith('.json'))
-        .toList()
-      ..sort();
+List<String> _fileNames(String course) => courseFileNames(course);
 
-Counts _onDisk(String course) {
-  final names = _fileNames(course);
-  final tests = names.where(_testFile.hasMatch).length;
-  return (lessons: names.length - tests, tests: tests);
-}
+Counts _onDisk(String course) => courseFileCounts(course);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
