@@ -484,6 +484,63 @@ class StoreRecordTest(GitReleaseBranchesTest):
             self.write_record(r, bad)
             self.assertEqual(self.run_main(r, env)[0], 2, bad)
 
+    # --- gözden geçiren bulgusu (KAPI GEVŞEDİ): env, kaydın eksiğini kapatıp kırmızıyı yeşile çeviremez -----------
+    def test_record_alone_must_be_complete_env_cannot_fill_an_empty_store(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec(ios=(5,), android=()))  # android boş: tek başına KIRMIZI
+        self.assertEqual(self.run_main(r)[0], 1)
+        env = self.env_file(r, self.rec(read_date="2000-01-01", ios=(), android=(5,)))
+        code, out = self.run_main(r, env)
+        self.assertEqual(code, 1, out)
+        self.assertIn("android için build içermiyor", out)
+
+    def test_env_can_only_raise_the_bar_never_lower_it(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec(ios=(3,), android=(4,)))
+        env = self.env_file(r, self.rec(ios=(), android=()))  # boş env kaydı gevşetmez, yükseltmez
+        self.assertEqual(self.run_main(r, env)[0], 0)
+
+    def test_dangling_symlink_record_is_unreadable_2_not_absent(self):
+        r = self.rel_repo()
+        p = r / RECORD_REL
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.symlink_to(r / "yok.json")  # kopuk bağlantı: "kayıt yok" sayılıp env'e düşmemeli
+        env = self.env_file(r, self.rec())
+        self.assertEqual(self.run_main(r, env)[0], 2)
+        self.assertEqual(self.run_main(r)[0], 2)
+
+    def test_directory_as_record_is_unreadable_2(self):
+        r = self.rel_repo()
+        (r / RECORD_REL).mkdir(parents=True)
+        self.assertEqual(self.run_main(r, self.env_file(r, self.rec()))[0], 2)
+
+    def test_whitespace_only_env_is_treated_as_absent(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec())
+        code, out = self.run_main(r, {"STORE_BUILDS_JSON": "   "})
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("en sıkı", out)
+
+    def test_today_is_the_utc_date(self):
+        self.assertEqual(self._orig_today(), datetime.datetime.now(datetime.timezone.utc).date())
+
+    def test_unicode_digit_and_timestamp_dates_are_unreadable_2(self):
+        r = self.rel_repo()
+        for bad in ("٢٠٢٦-١٢-٠٤", "2026-12-04T00:00:00Z", "2026-12-04\n", " 2026-12-04", "2026-12-04 "):
+            self.write_record(r, self.rec(read_date=bad))
+            self.assertEqual(self.run_main(r)[0], 2, repr(bad))
+
+    def test_explicit_flag_with_a_record_in_the_tree_says_the_record_was_not_read(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec(read_date="2020-01-01"))
+        f = r.parent / (r.name + "-flag2.json")
+        f.write_text(json.dumps({"ios": [3], "android": [4]}), encoding="utf-8")
+        self.addCleanup(lambda: f.unlink(missing_ok=True))
+        code, out = self.run_main(r, extra=("--store-builds", str(f)))
+        self.assertEqual(code, 0, out)  # eski sözleşme: bayrak tarih istemez
+        self.assertIn("açık --store-builds", out)
+        self.assertIn("kayıt okunmadı", out)
+
     # --- açık bayrak eski sözleşmede ---------------------------------------------------------------
     def test_explicit_store_builds_flag_keeps_the_old_contract_without_a_date(self):
         r = self.rel_repo()
