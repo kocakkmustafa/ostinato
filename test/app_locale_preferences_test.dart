@@ -411,8 +411,9 @@ void main() {
     // wording stays as an orphan, then the final one; homeIntro once). The
     // old pairs stay as orphans because tool/build_message_ids.py only adds;
     // 12071 on main (OST-195 added 2); OST-137 (--prune --clusters A)
-    // removed 348 ids no source spells out.
-    expect(appMessageIds, hasLength(11723));
+    // removed 348 ids no source spells out; OST-137 (--prune --clusters D)
+    // removed 26 older-version ids (11723 - 26 = 11697).
+    expect(appMessageIds, hasLength(11697));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
