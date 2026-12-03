@@ -75,7 +75,7 @@ class DartLiteralsTest(unittest.TestCase):
 
     def test_interpolations_normalise_to_numbered_placeholders(self) -> None:
         src = '''final a = 'Hi $name!'; final b = 'x ${y.z('q')} z ${w}'; final c = 'a ' '$d'; final e = 'ok';'''
-        self.assertEqual(ids.dart_literals(src), {'Hi {v0}!', 'x {v0} z {v1}', 'a {v0}', 'ok'})
+        self.assertEqual(ids.dart_literals(src), {'Hi {v0}!', 'x {v0} z {v1}', 'q', 'a {v0}', 'ok'})
 
     def test_literals_inside_an_interpolation_are_found_too(self) -> None:
         src = ("final a = '${localized(c, 'Posture preview.', \"Önizleme.\")} ${localized(c, en, tr)}';"

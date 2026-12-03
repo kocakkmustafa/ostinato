@@ -121,13 +121,15 @@ _ESCAPES = {'n': '\n', 't': '\t', 'r': '\r', 'b': '\b', 'f': '\f', 'v': '\v'}
 _QUOTES = '\'"'
 
 
-def _skip_interpolation(text: str, i: int) -> int:
-    """`i` is just after `${`; return the index after the matching `}`."""
+def _skip_interpolation(text: str, i: int, nested: list[str]) -> int:
+    """`i` is just after `${`; return the index after the matching `}`.
+    String literals inside the expression are code too: they go to `nested`."""
     depth = 1
     while i < len(text) and depth:
         c = text[i]
         if c in _QUOTES or (c == 'r' and text[i + 1:i + 2] in tuple(_QUOTES)):
-            _, i = _read_literal(text, i)
+            value, i = _read_literal(text, i, nested)
+            nested.append(norm(value))
             continue
         depth += (c == '{') - (c == '}')
         i += 1
@@ -145,9 +147,10 @@ def norm(text: str) -> str:
     return _PLACEHOLDER.sub(lambda _m: '{v%d}' % next(count), text)
 
 
-def _read_literal(text: str, i: int) -> tuple[str, int]:
+def _read_literal(text: str, i: int, nested: list[str]) -> tuple[str, int]:
     """Read one Dart string literal at `i`: (decoded value with interpolations
-    as holes, next index)."""
+    as holes, next index). Literals found inside its interpolations are added
+    to `nested`."""
     raw = text[i] == 'r'
     i += raw
     q = text[i]
@@ -177,7 +180,7 @@ def _read_literal(text: str, i: int) -> tuple[str, int]:
                 i += 2
         elif text[i + 1:i + 2] == '{':
             out.append(_HOLE)
-            i = _skip_interpolation(text, i + 2)
+            i = _skip_interpolation(text, i + 2, nested)
         elif re.match(r'[A-Za-z_]', text[i + 1:i + 2]):
             out.append(_HOLE)
             i += 1
@@ -223,7 +226,9 @@ def dart_literals(text: str) -> set[str]:
                     i += 1
         elif c in _QUOTES or (c == 'r' and text[i + 1:i + 2] in tuple(_QUOTES)
                               and not (text[i - 1:i].isalnum() or text[i - 1:i] == '_')):
-            value, i = _read_literal(text, i)
+            nested: list[str] = []
+            value, i = _read_literal(text, i, nested)
+            found.update(nested)
             run.append(value)
         else:
             flush()
