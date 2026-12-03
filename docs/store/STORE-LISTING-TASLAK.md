@@ -2,9 +2,11 @@
 
 Yayıma hazırlanacak TR/EN metinlerin kaynağı [listing.json](listing.json) ve
 [listing.tr-TR.json](listing.tr-TR.json) dosyalarıdır. Güncel dar kurs kapsamı
-**60 ders / 10 modül gitar**; ayrıca piyano16, ukulele18, bas18 ve şan16 yazılı
-başlangıç dersi kaynakta vardır. Bu ek kurslarda canlı nota/teknik doğruluğu
-geribildirimi yoktur. Kurs varlık kimliği ve hashleri JSON kaynak notlarındadır.
+**gitar ve kulak eğitimi: 283 ders ve 7 seviye testi** (H-19 tek tanım; sayım
+`tool/count_lessons.py`), ayrıca kurs sayısına katılmayan 10 duruş dersi.
+Gitar yolculuğu ("Yolum") 10 modül/60 adımdır; adımlar ders sayılmaz. Piyano,
+ses, ukulele ve bas kursları bu sürümde açık değildir. Kurs varlık kimliği ve
+hashleri JSON kaynak notlarındadır (tarihsel bloklar bilerek değiştirilmedi).
 Reviewer adımları, gerçek hesap/restore ayrımı ve paket-privacy uzlaştırması:
 [RELEASE-REVIEW.md](RELEASE-REVIEW.md).
 İsteğe bağlı mikrofonla cihaz üstü yaklaşık tek nota gözlemi vardır; doğruluk/akor puanı veya kamera koçluğu vaadi yoktur. Abonelik satışı ilk sürümde açıktır (paywall A, kurucu kararı 2026-10-23; koşullar JSON açıklamasının son paragrafında).
@@ -45,7 +47,7 @@ yüklenmeyecek. Orkestratör `PASS`ı olmadan submit yok.
 
 ## Güncel ürün sınırı — 2026-09-26
 
-Gitar öğrenme yolunda10 modül/60 özgün TR-EN metin dersi ve yerel, hesap
+Gitar öğrenme yolunda 10 modül/60 özgün TR-EN adım ve yerel, hesap
 kapsamlı öz beyan ilerlemesi vardır. Model/demonstrasyon görselleri üretilmedi.
 İsteğe bağlı tek gitar nota gözlemi, kullanıcı Başlat'a bastığında mikrofon
 izni ister. Ham PCM yalnız geçici cihaz belleğinde işlenir; kaydedilmez ve
