@@ -458,6 +458,79 @@ void main() {
     handle.dispose();
   });
 
+  // H-34 (3): köşe hariç tutma. Dar metin + tam yuvarlak (hap) düğme: üst/alt
+  // kenarda köşe kareleri (3+3 px) kenarın ≥%25'i kadardır; köşe kareleri konum
+  // kümesine girseydi (açık sayfa zemini görünür) yanlış KIRMIZI çıkardı.
+  testWidgets(
+    '(vii) dar metin + hap düğme: köşe kareleri seriye girmez, GEÇER',
+    (t) async {
+      final handle = t.ensureSemantics();
+      await _pump(
+        t,
+        flat: neighbour,
+        text: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
+          decoration: const BoxDecoration(
+            color: _darkEnd,
+            borderRadius: BorderRadius.all(Radius.circular(999)),
+          ),
+          child: const Text(
+            'I',
+            style: TextStyle(fontSize: 10, color: Color(0xFFEDE9FA)),
+          ),
+        ),
+      );
+      final double? worst = await RealColorTextContrastGuideline.worstRatio(
+        t,
+        find.text('I'),
+      );
+      expect(worst, isNotNull);
+      expect(
+        worst!,
+        greaterThanOrEqualTo(4.5),
+        reason: 'köşe yüzünden kırmızı yok',
+      );
+      await expectLater(
+        t,
+        meetsGuideline(const RealColorTextContrastGuideline()),
+      );
+      handle.dispose();
+    },
+  );
+
+  // H-34 (2): aynı metni taşıyan, ÖLÇÜLEMEYEN ikinci düğüm varken Flutter'ın
+  // kırmızısı yutulmaz (ilk düğüm kanıtlı olsa bile).
+  testWidgets('(viii) aynı metinli ölçülmemiş ikinci düğüm KIRMIZI kalır', (
+    t,
+  ) async {
+    final handle = t.ensureSemantics();
+    await _pump(
+      t,
+      gradient: _wide,
+      text: const Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text(
+            'DIL',
+            style: TextStyle(fontSize: 9.5, color: Color(0xFFEDE9FA)),
+          ),
+          Opacity(
+            opacity: .99,
+            child: Text(
+              'DIL',
+              style: TextStyle(fontSize: 9.5, color: Color(0xFF7468B8)),
+            ),
+          ),
+        ],
+      ),
+    );
+    await expectLater(
+      t,
+      doesNotMeetGuideline(const RealColorTextContrastGuideline()),
+    );
+    handle.dispose();
+  });
+
   testWidgets('fail-closed: karışık renkli Text.rich çözümlenmez (null)', (
     t,
   ) async {
