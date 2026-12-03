@@ -81,6 +81,17 @@ void main() {
         ),
       );
       expect(created, isTrue);
+      // The controller drops the token after sign-up, but a failed drop leaves
+      // the file (see createAccount). Recreate that leftover so the deletion's
+      // root cleanup is observable: without it this test cannot tell whether
+      // the cleanup ran at all.
+      await ConsentTokenStore(directory: root).readOrCreate();
+      expect(
+        File(
+          '${root.path}/ostinato.parental_consent_token.v1.json',
+        ).existsSync(),
+        isTrue,
+      );
 
       Directory('${root.path}/accounts/$_user').createSync(recursive: true);
       File(

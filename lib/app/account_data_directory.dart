@@ -45,11 +45,15 @@ Future<void> deleteAccountData(
   Directory root,
   String accountUserId, {
   Future<void>? beforeErase,
-}) async {
+}) {
   final directory = accountDataDirectory(root, accountUserId);
-  await AccountDataOperations.delete(directory, beforeErase: beforeErase);
   // OST-044 (C), H-28: the personal files in the support root go too (the
   // consent token and the age gate answer; an under-13 result stays as the
-  // minimal marker). Never throws, so it cannot fail a finished deletion.
-  await eraseDeviceRootPersonalFiles(root);
+  // minimal marker). They run inside the erase attempt, so callers still get
+  // the one shared Future and the validation error stays synchronous.
+  return AccountDataOperations.delete(
+    directory,
+    beforeErase: beforeErase,
+    afterErase: () => eraseDeviceRootPersonalFiles(root),
+  );
 }

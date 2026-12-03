@@ -13,8 +13,10 @@ final class AccountDataOperations {
 
   static _DirectoryOperations _owner(Directory directory) =>
       _directories.putIfAbsent(
-        directory.absolute.uri.normalizePath().toFilePath()
-            .replaceAll(RegExp(r'/+'), '/'),
+        directory.absolute.uri.normalizePath().toFilePath().replaceAll(
+          RegExp(r'/+'),
+          '/',
+        ),
         _DirectoryOperations.new,
       );
 
@@ -45,6 +47,7 @@ final class AccountDataOperations {
   static Future<void> delete(
     Directory directory, {
     Future<void>? beforeErase,
+    Future<void> Function()? afterErase,
   }) {
     final owner = _owner(directory)..retired = true;
     final existing = owner.eraseAttempt;
@@ -55,16 +58,21 @@ final class AccountDataOperations {
     final attempt = _EraseAttempt();
     owner.eraseAttempt = attempt;
     final prerequisite = _ErasePrerequisite(beforeErase);
-    owner.queue.run(() async {
-      await prerequisite.wait();
-      if (await directory.exists()) await directory.delete(recursive: true);
-    }).then<void>(
-      (_) => attempt.completion.complete(),
-      onError: (Object error, StackTrace stack) {
-        attempt.failed = true;
-        attempt.completion.completeError(error, stack);
-      },
-    );
+    owner.queue
+        .run(() async {
+          await prerequisite.wait();
+          if (await directory.exists()) await directory.delete(recursive: true);
+          // Root-level personal files (OST-044): same queue, same attempt Future,
+          // only after the account directory is gone. The callback never throws.
+          await afterErase?.call();
+        })
+        .then<void>(
+          (_) => attempt.completion.complete(),
+          onError: (Object error, StackTrace stack) {
+            attempt.failed = true;
+            attempt.completion.completeError(error, stack);
+          },
+        );
     return attempt.future;
   }
 }

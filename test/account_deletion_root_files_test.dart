@@ -28,7 +28,11 @@ const _settingsFiles = <String>[
 
 void main() {
   late Directory root;
-  setUp(() => root = Directory.systemTemp.createTempSync('ostinato_ost044_'));
+  var deletions = 0;
+  setUp(() {
+    root = Directory.systemTemp.createTempSync('ostinato_ost044_');
+    deletions = 0;
+  });
   tearDown(() => root.deleteSync(recursive: true));
 
   File ageGate() => File('${root.path}/ostinato.age_gate.v1.json');
@@ -42,9 +46,16 @@ void main() {
     File('${root.path}/accounts/$id/sessions.jsonl').writeAsStringSync('{}\n');
   }
 
+  // One deletion per account id and process: a repeated call for the same id
+  // joins the finished attempt (AccountDataOperations). So the first call in a
+  // test deletes _user and every later call deletes a fresh account id.
   Future<void> deleteAccount() {
-    seedAccount(_user);
-    return deleteAccountData(root, _user);
+    final id = deletions == 0
+        ? _user
+        : '3f2b8a54-0c1d-4e7a-9b66-2d5c1f0a7e${deletions.toRadixString(16).padLeft(2, '0')}';
+    deletions++;
+    seedAccount(id);
+    return deleteAccountData(root, id);
   }
 
   group('age gate marker', () {
@@ -106,6 +117,30 @@ void main() {
       await deleteAccount();
       expect(ageGate().existsSync(), isFalse);
       expect(await AgeGateStore(directory: root).read(), isFalse);
+    });
+
+    test(
+      'an adult file plus a denied token still ends as the marker',
+      () async {
+        final store = ConsentTokenStore(
+          directory: root,
+          generate: () => _token,
+        );
+        await store.readOrCreate();
+        await store.markDenied();
+        ageGate().writeAsStringSync('{"schemaVersion":1,"blocked":false}');
+        await deleteAccount();
+        expect(ageGate().readAsStringSync(), _marker);
+        expect(token().existsSync(), isFalse);
+      },
+    );
+
+    test('an adult answer leaves no temp file behind either', () async {
+      ageGate().writeAsStringSync('{"schemaVersion":1,"blocked":false}');
+      File('${ageGate().path}.tmp').writeAsStringSync('{}');
+      await deleteAccount();
+      expect(ageGate().existsSync(), isFalse);
+      expect(File('${ageGate().path}.tmp').existsSync(), isFalse);
     });
 
     test('no file stays no file (no marker is invented)', () async {
