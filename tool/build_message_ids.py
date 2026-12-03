@@ -38,6 +38,7 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[1]
 TABLE = APP / 'lib' / 'app' / 'app_message_ids.dart'
 L10N = APP / 'assets' / 'l10n'
+APPROVED = APP / 'tools' / 'l10n_promise_approved.v1.json'
 HEADER = ('// Generated from reviewed source pairs; '
           'presentation IDs do not own progress.\n')
 PAIR_RE = re.compile(r'^  \("((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\): "([0-9a-f]{16})",$')
@@ -381,6 +382,21 @@ def prune_catalog(text: str, drop: set[str]) -> str:
     return json.dumps(data, ensure_ascii=False, indent=2) + '\n'
 
 
+def prune_approved(text: str, drop: set[str]) -> str:
+    """tools/l10n_promise_approved.v1.json without the dropped ids: the promise
+    gate fails on an approved hash no catalog carries any more (dead hash)."""
+    data = json.loads(text)
+    for mid in drop:
+        data['approved'].pop(mid, None)
+    return json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+
+
+def dead_approved(text: str, catalog_ids: set[str]) -> set[str]:
+    """Approved-list hashes that no locale catalog carries (the promise gate's
+    "dead hash" check)."""
+    return set(json.loads(text)['approved']) - catalog_ids
+
+
 def check(text: str) -> list[str]:
     pairs, plural = parse(text)
     errors = [f'{mid}: id does not match sha256 of its pair'
@@ -440,13 +456,21 @@ def prune(text: str, clusters: set[str], dry_run: bool) -> int:
     }
     json.dump(report, sys.stdout, ensure_ascii=False, indent=2)
     sys.stdout.write('\n')
-    if dry_run or not drop:
+    if dry_run:
         return 0
-    new_table = prune_table(text, drop)
-    new_catalogs = {c: prune_catalog(c.read_text('utf-8'), drop) for c in catalogs}
-    TABLE.write_text(new_table, 'utf-8')
-    for c, body in new_catalogs.items():
-        c.write_text(body, 'utf-8')
+    approved_text = APPROVED.read_text('utf-8')
+    kept: set[str] = set()
+    for c in catalogs:
+        kept |= json.loads(c.read_text('utf-8'))['messages'].keys()
+    dead = dead_approved(approved_text, kept - drop)
+    if drop:
+        new_catalogs = {c: prune_catalog(c.read_text('utf-8'), drop) for c in catalogs}
+        TABLE.write_text(prune_table(text, drop), 'utf-8')
+        for c, body in new_catalogs.items():
+            c.write_text(body, 'utf-8')
+    if dead:
+        APPROVED.write_text(prune_approved(approved_text, dead), 'utf-8')
+        print(f'approved-list entries removed (dead hashes): {len(dead)}', file=sys.stderr)
     return 0
 
 
