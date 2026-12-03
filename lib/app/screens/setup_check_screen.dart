@@ -416,6 +416,9 @@ class _CameraStage extends StatelessWidget {
     // 2,0x/3,0x yazı ölçeğinde bilgi kutusu kalan yüksekliği aşar (360×640'ta
     // 31–653 px): kamera alanı kendi içeriği kadar (en az) yer alır, sayfa
     // gerekirse kayar. Yer varken eskisi gibi tüm yüksekliği doldurur.
+    // UYARI: IntrinsicHeight, çocuğunun iç boyutunu ölçer; altına LayoutBuilder
+    // ya da platform görünümü (kamera önizlemesi) konursa assert atar. Bu
+    // sütuna öyle bir öğe eklenecekse önce bu sarmalayıcı yeniden düşünülmeli.
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
         child: ConstrainedBox(
