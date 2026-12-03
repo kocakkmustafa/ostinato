@@ -88,9 +88,11 @@ void main() {
     expect(shown, hasLength(2));
   });
 
-  // The closed-course line stays in `lib/` for 2.x: still checked in Turkish
-  // with a test-only repository that carries two closed instruments.
-  testWidgets('Turkish library shows the closed-course line for closed '
+  // OST-057 (1.0.3 c61b191): the library lists only instruments whose course
+  // is open, so a test-only repository that carries two closed instruments
+  // gets NO closed-course line for them (it was 2 before). Positive twin: the
+  // guitar card is still drawn in Turkish.
+  testWidgets('Turkish library shows no closed-course line for closed '
       'instruments (test-only repository)', (tester) async {
     final closed = (await tester.runAsync(loadRepoWithClosedInstruments))!;
     await tester.pumpWidget(
@@ -105,7 +107,7 @@ void main() {
         ),
       ),
     );
-    expect(find.textContaining('Kapalı · Bu kurs'), findsNWidgets(2));
+    expect(find.textContaining('Kapalı · Bu kurs'), findsNothing);
     expect(find.textContaining('GİTAR · REHBER'), findsOneWidget);
   });
 
