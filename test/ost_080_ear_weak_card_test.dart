@@ -115,6 +115,7 @@ void main() {
     V1CourseCatalog? catalog,
     String course = 'ear',
     Key? key,
+    void Function()? onStoreRequested,
   }) async {
     tall(tester);
     await tester.pumpWidget(
@@ -127,7 +128,10 @@ void main() {
           checksFactory: (_) => _NoChecks(),
           setupStore: MemorySetupProfileStore(),
           paidFeaturesAvailable: false,
-          weakPointsStoreFactory: (_) => store(),
+          weakPointsStoreFactory: (_) {
+            onStoreRequested?.call();
+            return store();
+          },
         ),
       ),
     );
@@ -213,9 +217,16 @@ void main() {
   ) async {
     await seedWeak(tester, _lessonA);
     final gtr = await tester.runAsync(() => V1CourseCatalog.load());
-    await pumpList(tester, catalog: gtr, course: 'gtr');
+    var storeRequests = 0;
+    await pumpList(
+      tester,
+      catalog: gtr,
+      course: 'gtr',
+      onStoreRequested: () => storeRequests++,
+    );
     await grace(tester);
     expectNoCardAtAll();
+    expect(storeRequests, 0, reason: 'the ear record must not even be opened');
   });
 
   testWidgets('one weak lesson: card, one row from the record, action, note', (
@@ -289,6 +300,37 @@ void main() {
     await pumpList(tester, key: UniqueKey());
     await grace(tester);
     expectNoCardAtAll();
+  });
+
+  testWidgets('back from a lesson re-reads the record in place', (
+    tester,
+  ) async {
+    await seedWeak(tester, _lessonA);
+    await pumpList(tester);
+    await until(tester, () => find.byKey(_cardKey).evaluate().isNotEmpty);
+
+    // The record goes away while the lesson is open (here: the device reset).
+    final action = find.byKey(const Key('ear-weak-action-$_lessonA'));
+    await tester.ensureVisible(action);
+    await tester.tap(action);
+    await tester.pumpAndSettle();
+    expect(find.byType(V1LessonReaderScreen), findsOneWidget);
+    var resetDone = false;
+    unawaited(
+      ProgressResetSettingCard.resetDevice(
+        null,
+        directoryProvider: () async => root,
+      ).then((_) => resetDone = true),
+    );
+    await until(tester, () => resetDone);
+    expect(resetDone, isTrue, reason: 'the reset never finished');
+
+    Navigator.of(tester.element(find.byType(V1LessonReaderScreen))).pop();
+    await tester.pumpAndSettle();
+    await until(tester, () => find.byKey(_cardKey).evaluate().isEmpty);
+    await grace(tester);
+    expectNoCardAtAll();
+    expect(find.byType(V1PracticeListScreen), findsOneWidget);
   });
 
   group('card widget', () {

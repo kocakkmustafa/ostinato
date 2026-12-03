@@ -353,6 +353,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                         );
                         setState(() {
                           _catalog = next;
+                          _weak = _loadWeak();
                         });
                       },
                       child: Text(localized(context, 'Retry', 'Yeniden dene')),

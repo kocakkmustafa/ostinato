@@ -95,12 +95,12 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       switch (part.kind) {
         V1SectionKind.drill => Navigator.of(context).push<bool>(
           MaterialPageRoute(
-            builder: (_) => DrillScreen(
-              drill: part.drill!,
-              title: part.title.of(context),
-              lessonId: widget.lesson.id,
-              course: widget.lesson.course,
-            ),
+            // OST-080: no `lessonId` here on purpose. A level test holds
+            // several different drills under ONE lesson id; their results
+            // would pool into one misleading "weak point" row, so a test
+            // section leaves no weak-point record.
+            builder: (_) =>
+                DrillScreen(drill: part.drill!, title: part.title.of(context)),
           ),
         ),
         V1SectionKind.clap => _runClap(context, part),
