@@ -161,6 +161,8 @@ run "ölü kod kapısı (OST-123; muafsız ölü dosya = kırmızı)" python3 -B
 run "ölü kod kapısı öz-testi (OST-123; kasıtlı ölü dosyada kırmızı)" python3 -B -m unittest discover -s tools -p test_check_dead_code.py
 run "sürüm bekçisi (OST-010)"           python3 -B tools/check_release_version.py
 run "sürüm bekçisi öz-testi (OST-010)"  python3 -B -m unittest discover -s tools -p test_check_release_version.py
+run "izin eklentisi sürüm kapısı (OST-223; tam sabit + Android >=14.1.0)" python3 -B tools/check_permission_handler_pin.py
+run "izin eklentisi sürüm kapısı öz-testi (OST-223)" python3 -B -m unittest discover -s tools -p test_check_permission_handler_pin.py
 run "CI sertleştirme bekçisi (OST-089)"  python3 tools/check_workflow_hardening.py
 run "CI sertleştirme bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_workflow_hardening.py
 run "birleşik manifest izin beyaz listesi öz-testi (OST-057)" python3 -B -m unittest discover -s tools -p test_verify_merged_manifest_no_camera.py
