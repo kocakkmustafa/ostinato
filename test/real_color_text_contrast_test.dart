@@ -82,6 +82,115 @@ void main() {
     handle.dispose();
   });
 
+  // --- Yöntem değişikliği (kenar-medyanı) denetimleri (Yönetim şartı) ---------
+  // Halka 4 kenara bölünür (kenar başına en fazla 3 px derinlik); kenarın
+  // MEDYANI alınır, 4 kenarın EN KÖTÜSÜ kararı verir. Tek piksel/çizgi uç
+  // değeri (komşu kenarlık) medyanı bozmaz; kenarın TAMAMI düşük karşıtlık
+  // olursa medyan da düşer (gerçek sorun gizlenmez).
+  const Color neighbour = Color(0xFFBEBDC0);
+
+  Widget row(Widget beside) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: <Widget>[
+      const Text(
+        'DIL',
+        style: TextStyle(fontSize: 16, color: Color(0xFFEDE9FA)),
+      ),
+      beside,
+    ],
+  );
+
+  testWidgets('(i) yanda 1 px açık çizgi: kenar-medyanı dışlar, GEÇER', (
+    t,
+  ) async {
+    final handle = t.ensureSemantics();
+    await _pump(
+      t,
+      flat: _darkEnd,
+      text: row(
+        const Row(
+          children: <Widget>[
+            SizedBox(width: 1),
+            // Metin kutusunun 2 px sağında 1 px'lik çizgi (komşu kenarlık).
+            SizedBox(width: 1),
+            SizedBox(width: 1, height: 40, child: ColoredBox(color: neighbour)),
+          ],
+        ),
+      ),
+    );
+    final double? worst = await RealColorTextContrastGuideline.worstRatio(
+      t,
+      find.text('DIL'),
+    );
+    expect(worst, isNotNull);
+    expect(worst!, greaterThanOrEqualTo(4.5), reason: 'tek çizgi zemin değil');
+    await expectLater(
+      t,
+      meetsGuideline(const RealColorTextContrastGuideline()),
+    );
+    handle.dispose();
+  });
+
+  testWidgets('(ii) bir kenarın TAMAMI açık gri: KIRMIZI kalır', (t) async {
+    final handle = t.ensureSemantics();
+    await _pump(
+      t,
+      flat: _darkEnd,
+      text: row(
+        const Row(
+          children: <Widget>[
+            SizedBox(width: 1),
+            SizedBox(width: 8, height: 40, child: ColoredBox(color: neighbour)),
+          ],
+        ),
+      ),
+    );
+    final double? worst = await RealColorTextContrastGuideline.worstRatio(
+      t,
+      find.text('DIL'),
+    );
+    expect(worst, isNotNull);
+    expect(worst!, lessThan(4.5), reason: 'kenarın tamamı düşük karşıtlık');
+    await expectLater(
+      t,
+      doesNotMeetGuideline(const RealColorTextContrastGuideline()),
+    );
+    handle.dispose();
+  });
+
+  testWidgets('gradyan: eski (piksel-en-kötü) ve yeni (kenar-medyanı) yan yana', (
+    t,
+  ) async {
+    final handle = t.ensureSemantics();
+    await _pump(
+      t,
+      gradient: _wide,
+      text: const Text(
+        'DIL',
+        style: TextStyle(fontSize: 9.5, color: Color(0xFFEDE9FA)),
+      ),
+    );
+    final double? old = await RealColorTextContrastGuideline.worstPixelRatio(
+      t,
+      find.text('DIL'),
+    );
+    final double? now = await RealColorTextContrastGuideline.worstRatio(
+      t,
+      find.text('DIL'),
+    );
+    // ignore: avoid_print
+    print(
+      'OST-192 gradyan DIL: eski(piksel-en-kötü)=$old yeni(kenar-medyanı)=$now',
+    );
+    expect(old, isNotNull);
+    expect(now, isNotNull);
+    // Yeni yöntem eskisinden KÖTÜ olamaz ters yönde gevşeme sınırı: medyan ≥
+    // en kötü piksel; ayrıca gradyanda ikisi de eşik üstü kalır.
+    expect(now!, greaterThanOrEqualTo(old!));
+    expect(now, greaterThanOrEqualTo(4.5));
+    handle.dispose();
+  });
+
   testWidgets('kasıtlı düşük kontrast KIRMIZI (kapı gevşemedi)', (t) async {
     final handle = t.ensureSemantics();
     // Metin rengi gradyanın açık ucuna yakın: oran ≈ 1,4 → eşik altı.
