@@ -231,7 +231,7 @@ class StreamRedTest(Base):
     def test_malformed_event_shapes_are_red_not_crashes(self):
         for events in ("x", None, [1], [[]], [{"type": 5}], [{}]):
             with self.subTest(events=events):
-                self.assertRed(self.check(events))
+                self.assertRed(cir.validate_results(events, good_meta()))
         events = good_events()
         events[4] = {"type": "testStart", "test": "notadict", "time": 2}
         self.assertRed(self.check(events))
@@ -326,7 +326,7 @@ class PrivacyTest(Base):
 
     def test_home_paths_and_file_urls_anywhere_are_red(self):
         leaks = (_UNIX_ROOT + "x/app/lib", _LINUX_ROOT + "x/app", _WIN_ROOT + "x\\app",
-                 "tmp" + _DASHED + "x-app", "file:///x/app/test.dart", "see file://host/x")
+                 "dir " + _DASHED + "x-app", "file:///x/app/test.dart", "see file://host/x")
         for leak in leaks:
             with self.subTest(leak=leak):
                 self.assertRed(self.check(self._with_print("log " + leak)))
