@@ -68,9 +68,10 @@ void main() {
   group('InvertGuard', () {
     testWidgets('kapalıyken çocuk olduğu gibi (filtre YOK)', (t) async {
       _features(t);
-      await t.pumpWidget(
-        _host(const InvertGuard(child: SizedBox(key: Key('k')))),
-      );
+      // `const` olmayan kurulum: kurucu satırı çalışma zamanında isabet alsın
+      // (kapsama; const örnek derleme zamanında kurulur).
+      final child = SizedBox(key: Key(['k'].first));
+      await t.pumpWidget(_host(InvertGuard(child: child)));
       expect(find.byType(ColorFiltered), findsNothing);
       expect(find.byKey(const Key('k')), findsOneWidget);
     });
