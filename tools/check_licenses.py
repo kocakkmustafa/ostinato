@@ -201,7 +201,10 @@ def stale(sbom, root):
 #
 # BİLİNEN SINIR: adı içeren PAKET KİMLİĞİ (ör. bir uygulama/paket kimliğinin içinde geçen ad) genel desenle
 # YAKALANAMAZ; bu kapı yalnız ev dizini kalıplarını (unix, Windows, tire-kodlu geçici dizin adı) bulur. Böyle bir
-# sızıntıyı elle gözden geçirme yakalar. Ayrıca: NUL içeren dosyalar (UTF-16 dahil) ikili sayılıp atlanır; kapı
+# sızıntıyı elle gözden geçirme yakalar. Harf biçimi (OST-196): kanonik yazım her zaman; kanonik olmayan yazım
+# yalnız ev dizini kanıtıyla (BÜYÜK HARF kök ya da tipik ev alt dizini). Kanonik olmayan kök + sıradan ad segmenti
+# ("/<kök küçük/Başlık harfli>/<ad>" ve başka kanıt yok) web/REST yolundan ayrılamaz: kapıdan GEÇER (commit-msg
+# kancası `-i` ile daha sıkıdır). Ayrıca: NUL içeren dosyalar (UTF-16 dahil) ikili sayılıp atlanır; kapı
 # indeksi değil ÇALIŞMA AĞACINI okur (CI'da tam checkout); çok kez kaçışlanmış yollar (dört ters bölü) taranmaz.
 #
 # Kapı değeri YANKILAMAZ: çıktı yalnız `dosya:satır[,satır…]` + sayıdır.
@@ -211,12 +214,19 @@ _HOME_DIR_NAMES = ("Us" + "ers", "ho" + "me")  # ev dizini kök adları; parçal
 
 def _local_path_re():
     names = "|".join(_HOME_DIR_NAMES)
-    unix = "/(?:%s)/" % names
+    unix = "/(?:%s)/" % names  # kanonik yazım: HER ZAMAN (eskisi gibi; gevşeme yok)
+    # OST-196 — kanonik olmayan harf biçimi yalnız ev dizini KANITIYLA yakalanır (düz harf duyarsızlık web/REST
+    # yolu "/<kök>/<sıradan segment>" için yanlış alarm verirdi):
+    #   (a) BÜYÜK HARF kök + ad bölümü; (b) herhangi harf biçiminde kök + ad bölümü + tipik ev alt dizini.
+    caps = "/(?:%s)/[^/\\s]" % "|".join(n.upper() for n in _HOME_DIR_NAMES)
+    home_subdirs = r"Library|Documents|Desktop|Downloads|Developer|AppData|Applications|\.[a-z]"
+    # kök harf duyarsız; alt dizin adı BÜYÜK/Başlık harfiyle (REST "/<kök>/42/documents" yolu geçsin)
+    variant = "(?i:/(?:%s)/)[^/\\s\"'`]+/(?:%s)" % (names, home_subdirs)
     windows = r"(?i:[A-Za-z]:\\{1,2}" + _HOME_DIR_NAMES[0] + r"\\{1,2})"  # Windows yolları büyük/küçük harf duyarsız
     # tire-kodlu geçici dizin adı (yolun "/" işaretleri "-" yapılmış hâli); önünde harf/rakam yoksa
     # (kebab-case ad ikinci tireyle "x-home-y" eşleşmesin)
     dashed = "(?<![A-Za-z0-9])-(?:%s)-" % names
-    return re.compile("|".join((unix, windows, dashed))), re.compile(dashed)
+    return re.compile("|".join((unix, caps, variant, windows, dashed))), re.compile(dashed)
 
 
 # İçerik taraması üç kalıpla; dosya ADI yalnız tire-kodlu kalıpla (adda "/<kök>/" yasal bir dizin adı olabilir).
