@@ -50,11 +50,26 @@ const fn case(
     coverage: f64,
     devs: &'static [Dev],
 ) -> Case {
-    Case { name, cfg: None, onsets, beats, matched, total, median, spread, bias, coverage, devs }
+    Case {
+        name,
+        cfg: None,
+        onsets,
+        beats,
+        matched,
+        total,
+        median,
+        spread,
+        bias,
+        coverage,
+        devs,
+    }
 }
 
 const fn case_cfg(cfg: (f64, f64), c: Case) -> Case {
-    Case { cfg: Some(cfg), ..c }
+    Case {
+        cfg: Some(cfg),
+        ..c
+    }
 }
 
 use TimingBias::{Centred as C, Dragging as D, Rushing as R};
@@ -138,7 +153,11 @@ fn aligner(cfg: Option<(f64, f64)>) -> MetronomeAligner {
 
 /// Çift karşılaştırması BİT düzeyinde (−0.0 ≠ +0.0).
 fn same(name: &str, what: &str, got: f64, want: f64) {
-    assert_eq!(got.to_bits(), want.to_bits(), "{name}: {what} {got} vs {want}");
+    assert_eq!(
+        got.to_bits(),
+        want.to_bits(),
+        "{name}: {what} {got} vs {want}"
+    );
 }
 
 fn check_report(name: &str, r: &dsp::aligner::TimingReport, c: &Case) {
@@ -162,7 +181,7 @@ fn aligner_matches_dart_on_scenarios() {
         let r = aligner(c.cfg).align(c.onsets, c.beats);
         check_report(c.name, &r, c);
     }
-    assert_eq!(CASES.len(), 27);
+    assert_eq!(CASES.len(), 31);
 }
 
 /// 50 vuruş × LCG sapması (±100 ms), her yedide bir onset atlanır: Dart özeti ile TAM eşit.
