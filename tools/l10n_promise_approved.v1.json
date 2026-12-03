@@ -521,10 +521,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "6b1b2aa47b119ab1": {
-      "etiket": "kisit",
-      "gerekce": "ölçülmez, söz yok"
-    },
     "6b3cf71abd00a655": {
       "etiket": "kisit",
       "gerekce": "test/v1_course_screen_test.dart:522-526 (held durumu etiketi, \"cannot be passed now\"); lib/app/practice/loop/v1_course_copy.dart:103; \"yet\" yalnız"
@@ -1202,10 +1198,6 @@
       "gerekce": "yalnız \"henüz/yet\""
     },
     "f44f21fc17d34567": {
-      "etiket": "ders",
-      "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "f4983b080cc3e7c3": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
