@@ -163,7 +163,7 @@ AccountConnection bindMotionAccountRuntime(
   bool parentalConsentEnabled = ostinatoParentalConsentEnabled,
   ConsentTokenStorage? consentTokenStore,
   @visibleForTesting Stream<AuthState>? ownerAuthChanges,
-  // OST-044 (D), RED STUB: unused until the green commit.
+  // OST-044 (D): only tests replace the store link opener.
   @visibleForTesting Future<bool> Function(Uri uri)? openUrl,
 }) {
   final ownership = AccountOwnershipEpoch(
@@ -233,6 +233,10 @@ AccountConnection bindMotionAccountRuntime(
         // Ostinato page instead.
         membershipAvailable: false,
         teenPurchasePolicy: ostinatoTeenPurchasePolicy,
+        // OST-044 (D), H-6 (a): shortcut to the store's own subscription
+        // management, the same link as the membership page (one source).
+        onManageSubscription: () =>
+            openStoreSubscriptions(hostContext, open: openUrl),
       ),
     );
   }
