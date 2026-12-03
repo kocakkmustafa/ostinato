@@ -289,6 +289,79 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("lib/new.dart", msg)
 
+    # OST-225 (H-29): üretilmiş ileti kimliği haritası. YALNIZ bu yol, YALNIZ lcov'da kaydı yokken, YALNIZ iki
+    # harita girdisi kalıbına uyan eklenen satırlar kod sayılmaz; kapı sayıyı açıkça yazar.
+    MAP_PATH = "lib/app/app_message_ids.dart"
+    ID_ENTRY = '  ("Ready", "Hazır"): "00077e394f74e8ae",'
+    PH_ENTRY = '  "0044bc1077ff95c1": {"v0": 1, "v1": 1},'
+
+    @staticmethod
+    def added(path, lines, start=10):
+        body = "".join(f"+{ln}\n" for ln in lines)
+        return (f"diff --git a/{path} b/{path}\n--- a/{path}\n+++ b/{path}\n"
+                f"@@ -0,0 +{start},{len(lines)} @@\n{body}")
+
+    def test_msgid_map_entries_without_lcov_record_are_not_code_and_the_gate_says_so(self):
+        d = self.added(self.MAP_PATH, [self.ID_ENTRY, self.ID_ENTRY, self.PH_ENTRY, self.PH_ENTRY])
+        lc = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
+        code, msg = cc.diff_coverage(lc, d, "lib/", ".", 80.0)
+        self.assertEqual(code, 0)
+        self.assertIn("app_message_ids.dart: 4 harita satırı kod sayılmadı", msg)
+
+    def test_msgid_map_note_is_also_printed_when_the_gate_is_red_for_another_file(self):
+        d = (self.added(self.MAP_PATH, [self.ID_ENTRY, self.PH_ENTRY])
+             + self.added("lib/b.dart", ["x();"], start=1))
+        lc = "SF:lib/b.dart\nDA:1,0\nend_of_record\n"
+        code, msg = cc.diff_coverage(lc, d, "lib/", ".", 80.0)
+        self.assertEqual(code, 1)
+        self.assertIn("lib/b.dart", msg)
+        self.assertIn("app_message_ids.dart: 2 harita satırı kod sayılmadı", msg)
+
+    def test_msgid_map_a_non_entry_added_line_in_the_same_file_is_still_uncovered(self):
+        d = self.added(self.MAP_PATH, [self.ID_ENTRY, self.PH_ENTRY, "void f() {}"])
+        lc = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
+        code, msg = cc.diff_coverage(lc, d, "lib/", ".", 80.0)
+        self.assertEqual(code, 1)
+        self.assertIn("0/1", msg)
+        self.assertIn("app_message_ids.dart: 2 harita satırı kod sayılmadı", msg)
+
+    def test_msgid_map_pattern_in_any_other_file_without_lcov_is_still_uncovered(self):
+        lc = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
+        for other in ("lib/app/other_ids.dart", "lib/app/app_message_ids_copy.dart",
+                      "packages/p/lib/app/app_message_ids.dart"):
+            root = "packages/p" if other.startswith("packages/") else "."
+            d = self.added(other, [self.ID_ENTRY, self.PH_ENTRY])
+            code, msg = cc.diff_coverage(lc, d, "lib/", root, 80.0)
+            self.assertEqual(code, 1, other)
+            self.assertNotIn("harita satırı kod sayılmadı", msg, other)
+
+    def test_msgid_map_rule_is_off_once_the_file_has_an_lcov_record(self):
+        # Dosya lcov'a girdi: eski kural geçerli (yalnız DA'lı satırlar), harita istisnası devrede değil.
+        d = self.added(self.MAP_PATH, ["void f() {}", self.ID_ENTRY, self.PH_ENTRY], start=1)
+        lc = f"SF:{self.MAP_PATH}\nDA:1,0\nend_of_record\n"
+        code, msg = cc.diff_coverage(lc, d, "lib/", ".", 80.0)
+        self.assertEqual(code, 1)
+        self.assertIn("0/1", msg)
+        self.assertNotIn("harita satırı kod sayılmadı", msg)
+
+    def test_msgid_map_entry_pattern_is_narrow(self):
+        lc = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
+        for body in ('  ("Ready", "Hazır"): foo(),', '  "xyz": {"v0": 1},', '  "00077e394f74e8ae": run(),',
+                     '  ("a", "b"): "c", doIt();', 'final x = {"v0": 1};',
+                     '  ("a", "b"): "00077e394f74e8ae"; evil(); "00077e394f74e8ae",',
+                     '  "00077e394f74e8ae": {"v0": 1}; evil(); {"v1": 2},',
+                     '  ("a", "b"): "0007",'):
+            d = self.added(self.MAP_PATH, [body])
+            code, msg = cc.diff_coverage(lc, d, "lib/", ".", 80.0)
+            self.assertEqual(code, 1, body)
+            self.assertNotIn("harita satırı kod sayılmadı", msg, body)
+
+    def test_msgid_map_plural_source_entries_use_the_placeholder_shaped_pattern(self):
+        d = self.added(self.MAP_PATH, ['  "1e1a87f93ef87382": {"enOne": "{v0}h ago", "trOne": "{v0} saat önce"},'])
+        code, msg = cc.diff_coverage("SF:lib/other.dart\nDA:1,1\nend_of_record\n", d, "lib/", ".", 80.0)
+        self.assertEqual(code, 0)
+        self.assertIn("app_message_ids.dart: 1 harita satırı kod sayılmadı", msg)
+
     def test_diff_coverage_maps_package_root_and_ignores_other_paths(self):
         d = ("diff --git a/packages/p/lib/a.dart b/packages/p/lib/a.dart\n"
              "--- a/packages/p/lib/a.dart\n+++ b/packages/p/lib/a.dart\n@@ -0,0 +1 @@\n+x();\n"
