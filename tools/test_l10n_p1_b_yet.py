@@ -49,6 +49,13 @@ CASES = [
     ("id", "2ef9438b4a4757fb", "tetap sama, atau tetap tidak pasti", "tetap sama, atau masih belum pasti"),
     ("id", "5f7b3c17a141a697", "tetap sama, atau tetap tidak pasti", "tetap sama, atau masih belum pasti"),
     ("id", "13b1680dac660ea2", "satu bagian tidak lulus", "satu bagian belum lulus"),
+    # gözden geçirenin bulduğu aynı cümle ailesi ("closure has not been confirmed" / "does not exist")
+    ("id", "f4983b080cc3e7c3", "penutupan tidak dikonfirmasi.", "penutupan belum dikonfirmasi."),
+    ("zh-Hans", "f4983b080cc3e7c3", "未确认关闭。没有生成", "尚未确认关闭。没有生成"),
+    ("es-419", "f4983b080cc3e7c3", "no se confirmó su cierre. No se produjo",
+     "aún no se confirmó su cierre. No se produjo"),
+    ("id", "6b1b2aa47b119ab1", "tahap pemetaan menjadi akor tidak ada", "akor belum ada"),
+    ("zh-Hans", "6b1b2aa47b119ab1", "没有步骤将它们映射为一个和弦", "尚无步骤将它们映射为一个和弦"),
 ]
 
 
