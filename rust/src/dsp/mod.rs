@@ -6,3 +6,5 @@
 #![forbid(unsafe_code)]
 
 pub mod fft;
+pub mod pitch_source;
+pub mod yin;

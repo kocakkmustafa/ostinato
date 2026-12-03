@@ -26,6 +26,15 @@ Future<Directory> _fixture() async {
     await file.parent.create(recursive: true);
     await file.writeAsString('{"fixture":0}\n');
   }
+  // OST-087: paketlenen content/v1 dizinleri de üyedir (her biri en az bir dosya).
+  for (final path in const <String>[
+    'content/v1/gtr/fixture.json',
+    'content/v1/ear/fixture.json',
+  ]) {
+    final file = File('${root.path}/$path');
+    await file.parent.create(recursive: true);
+    await file.writeAsString('{"fixture":0}\n');
+  }
   return root;
 }
 
@@ -104,7 +113,7 @@ void main() {
       final bytes = await _seal(root);
       expect(await generator.buildCourseIntegrityManifest(root), bytes);
       final manifest = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
-      expect(manifest['assets'], hasLength(5));
+      expect(manifest['assets'], hasLength(5 + 2)); // 5 kurs + gtr/ear fixture
       for (final asset in manifest['assets'] as List) {
         final source = File('${root.path}/${asset['path']}').readAsBytesSync();
         expect(asset['byteLength'], source.length);

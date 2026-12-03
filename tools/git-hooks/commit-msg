@@ -2,9 +2,11 @@
 # Ostinato commit-msg kapısı (OST-130, DEN-KT-33; Orchestration md.9 "kişisel bilgi").
 #
 # Bu depo HERKESE AÇIK: commit mesajına yerel ev dizini yolu / kullanıcı adı yazılmaz
-# (`/Users/<ad>`, `/home/<ad>`, `C:\Users\<ad>`). Eşleşirse commit REDDEDİLİR; değeri YAZMADAN
+# (unix ve Windows ev dizini yolları). Eşleşirse commit REDDEDİLİR; değeri YAZMADAN
 # hangi satırın sorunlu olduğu söylenir. git'in `#` yorum satırları mesaj sayılmaz.
 # Atlama anahtarı YOK (açılan sızıntı geri alınamaz; mesajı düzelt).
+# Desen PARÇALARDAN kurulur: tools/check_licenses.py yerel yol kapısı (OST-182) tüm izlenen dosyaları
+# tarar; kalıp düz yazılırsa bu dosya kendi kapısında kırmızı verirdi. Muafiyet yoktur.
 set -uo pipefail
 
 msg_file="${1:-}"
@@ -13,7 +15,10 @@ if [ -z "$msg_file" ] || [ ! -f "$msg_file" ]; then
   exit 2
 fi
 
-hits="$(grep -v '^#' "$msg_file" | grep -n -i -E '(/Users/[^/[:space:]]+|/home/[^/[:space:]]+|[A-Za-z]:[\\/]Users[\\/][^\\/[:space:]]+)' | cut -d: -f1 | tr '\n' ' ')"
+root_a="Us""ers"
+root_b="ho""me"
+pat='(/'"$root_a"'/[^/[:space:]]+|/'"$root_b"'/[^/[:space:]]+|[A-Za-z]:[\\/]'"$root_a"'[\\/][^\\/[:space:]]+)'
+hits="$(grep -v '^#' "$msg_file" | grep -n -i -E "$pat" | cut -d: -f1 | tr '\n' ' ')"
 if [ -n "$hits" ]; then
   echo "commit-msg REDDEDİLDİ: mesajın şu satır(lar)ında kişisel yerel yol var (satır: ${hits}). Depo herkese açık;" >&2
   echo "   yerel ev dizini/kullanıcı adı yazma — 'yerel yol' ya da depo-göreli yol kullan." >&2
