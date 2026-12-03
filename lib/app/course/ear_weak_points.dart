@@ -67,6 +67,21 @@ final class EarDrillResult {
   }
 }
 
+/// Katalog ders kimliği biçimi: `ear-` ile başlar, küçük harf/rakam öbekleri
+/// tire ile bağlanır (`ear-s1-m01-01`), en çok [earLessonIdMaxLength] karakter.
+final RegExp _earLessonIdPattern = RegExp(r'^ear(-[a-z0-9]+)+$');
+
+/// Ders kimliği için en çok karakter.
+const int earLessonIdMaxLength = 64;
+
+/// Depo kendi girişini doğrular: serbest metin ya da başka kurs kimliği
+/// dosyaya giremez.
+bool isValidEarLessonId(String id) =>
+    id.length <= earLessonIdMaxLength && _earLessonIdPattern.hasMatch(id);
+
+/// Saat sapması payı: bundan fazla ileri tarihli kayıt bozuk sayılır.
+const Duration earClockSkewTolerance = Duration(minutes: 5);
+
 /// Bir zayıf noktanın pencere toplamı.
 final class EarWeakPoint {
   const EarWeakPoint({

@@ -18,7 +18,7 @@ import 'ear_weak_points.dart';
 /// Bozuk, okunamayan ya da bilinmeyen şemalı dosya uygulamayı ÇÖKERTMEZ: boş
 /// sayılır; sonraki kayıt onu yeniden yazar.
 final class EarWeakPointsStore {
-  EarWeakPointsStore({this.directoryProvider, this.accountUserId})
+  EarWeakPointsStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
         final root =
             await (directoryProvider ?? getApplicationSupportDirectory)();
@@ -32,7 +32,12 @@ final class EarWeakPointsStore {
 
   /// Null = bu cihazın hesapsız yerel kökü.
   final String? accountUserId;
+
+  /// Testler için saat; null = `DateTime.now()`.
+  final DateTime Function()? now;
   final AccountDataOperations _operations;
+
+  DateTime _now() => (now ?? DateTime.now)().toUtc();
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
@@ -58,13 +63,14 @@ final class EarWeakPointsStore {
   Future<Map<String, List<EarDrillResult>>> _loadQuietly(File file) async {
     try {
       if (!await file.exists()) return {};
-      return _parse(await file.readAsString());
+      return _parse(await file.readAsString(), _now());
     } on Object {
       return {};
     }
   }
 
-  static Map<String, List<EarDrillResult>> _parse(String text) {
+  static Map<String, List<EarDrillResult>> _parse(String text, DateTime now) {
+    final latest = now.add(earClockSkewTolerance);
     final decoded = jsonDecode(text) as Map<String, Object?>;
     if (decoded['schemaVersion'] != 1) {
       throw const FormatException('Unsupported ear weak points schema');
@@ -73,13 +79,17 @@ final class EarWeakPointsStore {
     for (final item in decoded['records']! as List<Object?>) {
       final record = item! as Map<String, Object?>;
       final lessonId = record['lessonId']! as String;
-      if (lessonId.isEmpty || result.containsKey(lessonId)) {
+      if (!isValidEarLessonId(lessonId) || result.containsKey(lessonId)) {
         throw const FormatException('Invalid ear weak points record');
       }
       result[lessonId] = [
         for (final r in record['results']! as List<Object?>)
           EarDrillResult.fromJson(r! as Map<String, Object?>),
       ];
+      // Gelecek tarihli kayıt pencereyi kilitlerdi: dosya bozuk sayılır.
+      if (result[lessonId]!.any((r) => r.at.isAfter(latest))) {
+        throw const FormatException('Ear result dated in the future');
+      }
     }
     return result;
   }
@@ -95,15 +105,19 @@ final class EarWeakPointsStore {
     DateTime? at,
   }) async {
     if (course != earCourseId) return false;
-    if (lessonId.isEmpty || lessonId.contains('|')) return false;
+    if (!isValidEarLessonId(lessonId)) return false;
     if (firstTries <= 0 || matched < 0 || matched > firstTries) return false;
     try {
       return await _run((file) async {
         final all = await _loadQuietly(file);
+        // Gelecek tarihli "at" şimdiye kırpılır (saat ileri alınmışsa pencere
+        // kilitlenmesin).
+        final nowUtc = _now();
+        final stamp = (at ?? nowUtc).toUtc();
         all[lessonId] = foldEarResult(
           all[lessonId] ?? const <EarDrillResult>[],
           EarDrillResult(
-            at: (at ?? DateTime.now()).toUtc(),
+            at: stamp.isAfter(nowUtc) ? nowUtc : stamp,
             firstTries: firstTries,
             matched: matched,
             passed: passed,
