@@ -66,10 +66,19 @@ List<String> _uris(String raw) {
   ];
 }
 
-bool _escapes(String path, String uri, String allowedPrefix) {
+bool _escapes(String path, String uri, List<String> allowedPrefixes) {
   final Uri resolved = Uri.parse('file:///r/$path').resolve(uri);
-  return !resolved.path.startsWith('/r/$allowedPrefix');
+  return !allowedPrefixes.any((String p) => resolved.path.startsWith('/r/$p'));
 }
+
+/// Uygulamanın kendi ağacı: kabuk, araç betikleri ve testleri birbirine
+/// göreli import edebilir; `packages/` ve dışarı göreli sızamaz.
+const List<String> _appTree = <String>[
+  'lib/',
+  'tool/',
+  'test/',
+  'integration_test/',
+];
 
 /// [path] depo köküne göre POSIX yolu (ör. `lib/app/x.dart`).
 List<String> _fileViolations(String path, String source) {
@@ -87,11 +96,11 @@ List<String> _fileViolations(String path, String source) {
   if (!app && pkgScope == null && !pilot) return out;
   final String? pkg = pkgScope?.group(1);
   final bool pkgLib = pkgScope?.group(2) == 'lib';
-  final String allowedPrefix = app
-      ? '${appScope.group(1)}/'
+  final List<String> allowedPrefix = app
+      ? (appScope.group(1) == 'lib' ? <String>['lib/'] : _appTree)
       : pilot
-          ? 'tools/dart_pilot/'
-          : (pkgLib ? 'packages/$pkg/lib/' : 'packages/$pkg/');
+          ? <String>['tools/dart_pilot/']
+          : <String>[pkgLib ? 'packages/$pkg/lib/' : 'packages/$pkg/'];
 
   if (pkg != null && !_packageCoreInLib.containsKey(pkg)) {
     out.add('$path: K-D paket sınır kuralı tanımsız ($pkg)');
@@ -338,6 +347,17 @@ void main() {
       green('tools/dart_pilot/bin/a.dart',
           "import 'package:ostinato_audio/ostinato_audio.dart';\n"
               "import 'package:motion_core/motion_core.dart';\n");
+    });
+
+    test('tool/ uygulamanın kendi test/ ağacını göreli import edebilir', () {
+      green('tool/ux_render_test.dart',
+          "import '../test/support/localized_widget_ready.dart';\n");
+      expect(
+        _fileViolations('tool/x.dart',
+            "import '../packages/ostinato_audio/lib/ostinato_audio.dart';\n"),
+        hasLength(1),
+        reason: 'packages/ içine göreli sızma yasak kalır',
+      );
     });
 
     test('yorum satırındaki ve blok yorumdaki import sayılmaz', () {
