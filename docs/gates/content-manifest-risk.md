@@ -30,7 +30,15 @@ dosyaların kayıtla aynı olduğunu doğrular. Yakaladığı şey: **kazara boz
   Ürün riski olarak kayıtlıdır; kabul kararı Yönetim/Orchestration'ındır.
 
 ## İçerik değişince manifest nasıl tazelenir
-1. `main`i dala birleştir (elle birleştirme yok; `manifest.json` çakışırsa çözüm: `main`i al, aşağıdaki komutla yeniden üret).
+1. `main`i dala birleştir (rebase yok). `manifest.json` çakışırsa elle birleştirme YOK: dosyayı `main`deki hâline al ve
+   aşağıdaki komutla yeniden üret (üretilmiş dosyadır; çıktı kanonik bayttır).
 2. Uygulama kökünde: `dart run tool/build_guitar_integrity_manifest.dart --write`
-3. Doğrula: `dart run tool/build_guitar_integrity_manifest.dart --check` ve `flutter test test/content_packaging_manifest_test.dart`.
-4. `manifest.json`ı elle düzenleme; çıktı kanonik bayttır.
+3. Doğrula: `dart run tool/build_guitar_integrity_manifest.dart --check` (CI ve `run_gates.sh` de bu komutu koşar) ve
+   `flutter test test/content_packaging_manifest_test.dart`.
+4. Yeni paketlenen dizin eklenirse hem `pubspec.yaml` hem `packagedContentDirectories` (biri eksikse `--check` kırmızı).
+   `pubspec.yaml`da yalnız düz `- content/v1/<dizin>/` biçimi okunur; tırnaklı, `path:` haritalı, `./` önekli ya da
+   `[...]` biçimi kırmızıdır (görünmeyen paketleme olmasın diye).
+
+Yerel not: `dart run` ve `flutter test` bu depoda Rust derleme kancasını tetikler (ağırdır; `rustup` PATH'te olmalı).
+Makine kısıtlıysa aynı kodu kancasız çalıştırmak için: `dart tool/build_guitar_integrity_manifest.dart --write|--check`
+(`dart run` yerine doğrudan `dart <dosya>`); ya da doğrulamayı CI'a bırak.

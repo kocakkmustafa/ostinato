@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:motion_content/motion_content.dart';
 
 import '../tool/build_guitar_integrity_manifest.dart' as generator;
 
@@ -69,16 +70,21 @@ void main() {
             if (entity is File && !entity.path.endsWith('.DS_Store'))
               entity.path.replaceAll('\\', '/'),
       };
+      final courses = generator.courseIntegrityAssets.values.toSet();
+      final packaged = members.difference(courses);
+      expect(onDisk, isNotEmpty, reason: 'gtr + ear paketlenen dosyalar');
+      // Küme eşitliği (sayı sabiti yok: içerik değişince yalnız manifest
+      // tazelenir): diskte olup manifestte olmayan da, manifestte olup
+      // diskten silinen de kırmızıdır.
       expect(
-        onDisk,
-        hasLength(290),
-        reason: 'gtr + ear paketlenen dosya sayısı',
+        onDisk.difference(packaged),
+        isEmpty,
+        reason: 'manifest dışında paketlenen içerik',
       );
       expect(
-        members.containsAll(onDisk),
-        isTrue,
-        reason:
-            'manifest dışında paketlenen içerik: ${onDisk.difference(members)}',
+        packaged.difference(onDisk),
+        isEmpty,
+        reason: 'diskte olmayan dosya manifestte kalmış',
       );
       expect(
         members.where(
@@ -88,9 +94,104 @@ void main() {
         isEmpty,
         reason: 'paketsiz pno/voc manifestte olmamalı',
       );
-      expect(members.length, 5 + 290);
     },
   );
+
+  test('fixture: members are sorted by path and ids are pkg.<path>', () async {
+    final root = await _root();
+    final bytes = await generator.buildCourseIntegrityManifest(root);
+    final manifest = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+    final packaged = <Map<String, dynamic>>[
+      for (final asset in manifest['assets'] as List)
+        if ((asset['path'] as String).startsWith('content/v1/'))
+          asset as Map<String, dynamic>,
+    ];
+    // Sıralı liste: ear, gtr'den önce gelir (sort kaldırılırsa dizin sırası
+    // gtr, ear olur ve bu test kırmızıdır).
+    expect(await generator.packagedContentFiles(root), <String>[
+      '$_ear/e1.json',
+      '$_gtr/g1.json',
+      '$_gtr/g2.json',
+    ]);
+    expect(packaged.map((a) => a['id']).toSet(), <String>{
+      'pkg.content.v1.ear.e1.json',
+      'pkg.content.v1.gtr.g1.json',
+      'pkg.content.v1.gtr.g2.json',
+    });
+  });
+
+  test('fixture: subdirectories and .DS_Store are not members', () async {
+    final root = await _root();
+    await _write(
+      root,
+      '$_gtr/sub/deep.json',
+      '{"d":1}\n',
+    ); // Flutter paketlemez
+    await _write(root, '$_gtr/.DS_Store', 'x'); // Flutter paketlemez
+    final paths = await _manifestPaths(root);
+    expect(paths.where((p) => p.contains('/sub/')), isEmpty);
+    expect(paths.where((p) => p.contains('.DS_Store')), isEmpty);
+    expect(paths.length, 5 + 3);
+  });
+
+  test(
+    'fixture: a symlink or hidden file in a packaged dir is refused',
+    () async {
+      final root = await _root();
+      final target = File('${root.path}/target.json')
+        ..writeAsStringSync('{}\n');
+      await Link('${root.path}/$_gtr/link.json').create(target.path);
+      await expectLater(
+        generator.buildCourseIntegrityManifest(root),
+        throwsA(isA<ContentException>()),
+      );
+      await Link('${root.path}/$_gtr/link.json').delete();
+      await _write(
+        root,
+        '$_gtr/.hidden.json',
+        '{}\n',
+      ); // yol politikası reddeder
+      await expectLater(
+        generator.buildCourseIntegrityManifest(root),
+        throwsA(isA<ContentException>()),
+      );
+    },
+  );
+
+  test(
+    'pubspec forms the check cannot read are problems, not silent passes',
+    () async {
+      for (final line in <String>[
+        '    - "content/v1/pno/"',
+        '    - path: content/v1/pno/',
+        '    - ./content/v1/pno/',
+        '  assets: [content/v1/pno/]',
+      ]) {
+        final root = await _root();
+        await _write(
+          root,
+          'pubspec.yaml',
+          'flutter:\n  assets:\n    - $_gtr/\n    - $_ear/\n$line\n',
+        );
+        final problems = await generator.pubspecContentProblems(root);
+        expect(
+          problems.join('\n'),
+          contains('cannot read'),
+          reason: 'okunamayan biçim: $line',
+        );
+      }
+    },
+  );
+
+  test('comment lines mentioning content/v1 are ignored', () async {
+    final root = await _root();
+    await _write(
+      root,
+      'pubspec.yaml',
+      'flutter:\n  assets:\n    # content/v1/pno/ is not packaged\n    - $_gtr/\n    - $_ear/\n',
+    );
+    expect(await generator.pubspecContentProblems(root), isEmpty);
+  });
 
   test(
     'fixture: gtr and ear files are members, unpackaged pno/voc are not',

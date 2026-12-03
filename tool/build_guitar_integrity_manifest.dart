@@ -56,12 +56,23 @@ Future<List<String>> pubspecContentProblems(Directory root) async {
   if (!await pubspec.exists()) return <String>['pubspec.yaml is missing'];
   final entry = RegExp(r'^\s*-\s+(content/v1/\S+)\s*(#.*)?$');
   final entries = <String>{};
+  final unrecognized = <String>[];
   for (final line in await pubspec.readAsLines()) {
+    if (line.trimLeft().startsWith('#')) continue; // comment line
     final match = entry.firstMatch(line);
-    if (match != null) entries.add(match.group(1)!);
+    if (match != null) {
+      entries.add(match.group(1)!);
+    } else if (line.contains('content/v1')) {
+      // Quoted, `path:` map, flow-list or `./` forms would bundle content this
+      // check cannot see: refuse them instead of passing silently.
+      unrecognized.add(line.trim());
+    }
   }
   final expected = <String>{for (final d in packagedContentDirectories) '$d/'};
   final problems = <String>[
+    for (final line in unrecognized)
+      'pubspec.yaml line "$line" mentions content/v1 in a form this check '
+          'cannot read (use a plain `- content/v1/<dir>/` asset entry)',
     for (final e in entries.difference(expected))
       'pubspec.yaml lists $e which is not a reviewed packaged directory '
           '(add it to packagedContentDirectories or remove it)',
