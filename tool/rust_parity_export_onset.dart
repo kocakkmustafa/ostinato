@@ -444,6 +444,28 @@ Map<String, dynamic> _onset(_Builder b) {
     detectCase(id, 'abs-neg-hop2', det0, abs: -hop * 2);
     detectCase(id, 'tstart', det0, tStart: 1234567);
   }
+  // R3-2: `round` yarı-eşitliği. 48 kHz'de hop=288, frame=2208: merkez = ofset + i·288 + 1104;
+  // ofset ≡ 3 (mod 6) iken merkez·1e6/48000 TAM `.5` düşer (Dart `round` sıfırdan uzağa).
+  // ofset = (-abs) mod hop → abs=-3 ⇒ 3, abs=-9 ⇒ 9 (ikisi de ≡ 3 mod 6).
+  detectCase('burst-48000', 'abs-neg3', det0, abs: -3);
+  detectCase('burst-48000', 'abs-neg9', det0, abs: -9);
+  // R3-2: refrakter sınırı `tUs - lastTUs < minIntervalUs`. minIntervalUs = ilk iki onset
+  // arası TAM fark `g` iken ikincisi KALIR (`g < g` yanlış), `g + 1` iken DÜŞER.
+  final refractoryBase = det0.detect(
+    byId['burst-48000']!.x,
+    sampleRate: byId['burst-48000']!.sampleRate,
+    tStartUs: 0,
+  );
+  if (refractoryBase.length < 2) {
+    throw StateError('refrakter satırı için burst-48000 ≥ 2 onset vermeli');
+  }
+  final gapUs = refractoryBase[1].tUs - refractoryBase[0].tUs;
+  detectCase('burst-48000', 'interval-eq', OnsetDetector(minIntervalUs: gapUs));
+  detectCase(
+    'burst-48000',
+    'interval-eq+1',
+    OnsetDetector(minIntervalUs: gapUs + 1),
+  );
   for (final (variant, d) in [
     ('frame23', const OnsetDetector(frameMs: 23)),
     ('frame93', const OnsetDetector(frameMs: 93)),
