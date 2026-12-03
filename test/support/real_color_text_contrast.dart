@@ -138,8 +138,9 @@ final class _FlutterMinusProven extends MinimumTextContrastGuideline {
   @override
   bool shouldSkipNode(SemanticsData data) =>
       super.shouldSkipNode(data) ||
-      proven.contains(data.label) ||
-      proven.contains(data.value);
+      // Flutter da yalnız `label.isEmpty ? value : label` metnini sınar; etiket
+      // doluyken `value` ile eşleşme kırmızı bir düğümü yutmasın.
+      proven.contains(data.label.isEmpty ? data.value : data.label);
 }
 
 final class _Shot {
@@ -225,6 +226,11 @@ bool _paintedAltered(Element e) {
   e.visitAncestorElements((Element a) {
     final Widget w = a.widget;
     if ((w is Opacity && w.opacity < 1) ||
+        (w is AnimatedOpacity && w.opacity < 1) ||
+        (w is FadeTransition && w.opacity.value < 1) ||
+        w is SliverOpacity ||
+        w is SliverFadeTransition ||
+        w is ImageFiltered ||
         w is ShaderMask ||
         w is ColorFiltered) {
       altered = true;
