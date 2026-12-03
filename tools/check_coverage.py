@@ -48,6 +48,97 @@ _MAP_ENTRY = re.compile(
 )
 
 
+# OST-231 (H-29 ek): yalnız sabit metin taşıyan elle yazılmış dosya (örn. *_copy.dart: `static const UiCopy` ikilileri
+# ve sabit listeler). Yürütülebilir satırı olmadığı için lcov'a hiç girmez. YOL LİSTESİ YOK: DOSYANIN TAMAMINA bakan
+# bir izin listesi. Dosya lcov'da kaydı yokken ve HER satırı aşağıdaki sabit kalıplardan biriyse eklenen satırlar
+# kod sayılmaz; tanınmayan TEK satır (final, late, get, =>, işlev/yöntem gövdesi, kurucu, çağrı parantezi, dizgede `$`,
+# ...) kuralı o dosya için kapatır — kuşkuda kırmızı. Kural çıktıya her koşuda dosya adını + sayıyı yazar.
+CONST_RULE_LABEL = "sabit metin dosyası"
+_Q = r"""(?:'(?:[^'\\$\n]|\\[^$\n])*'|"(?:[^"\\$\n]|\\[^$\n])*")"""  # tek satırlık dizge; `$` (kaçışlı dahil) yok
+_CONST_IMPORT = re.compile(r"""^(?:import|export|part)\s+(?:'[^'$\\]*'|"[^"$\\]*")(?:\s+(?:as|show|hide)\s+[\w, ]+)?;$""")
+_CONST_CLASS = re.compile(r"^(?:abstract )?(?:final |base )?class [A-Za-z_]\w*\s*\{$")
+_CONST_DECL = re.compile(r"^(?:static )?const (?:(?:[A-Z]\w*|int|double|bool|num)(?:<[\w, ?]+>)? )?[a-z_]\w* =(?P<frag>.+)$")
+_STR_MASK = "\x01"  # maskelenmiş dizge literali; tanımlayıcı/sayı karakteri DEĞİL
+_CONST_FRAGMENT_CHARS = re.compile(r"^[\s\x01\d.,:\-\[\](){}A-Za-z_]*$")
+
+
+def _const_fragment_depth(frag, depth):
+    """Sabit başlatıcı parçası ('static const … = <parça>' ya da iç satır) tanınırsa yeni parantez derinliği, yoksa None.
+
+    Tanınan: dizge literalleri (tek satır, `$` yok), sayılar, tanımlayıcılar/yayma (`...ad`), `true/false/null`,
+    virgül/iki nokta, parantez/köşeli/süslü kümeler, satır sonu `// yorum`. Çağrı parantezi (`ad(`), `=>`, `+`, `?`,
+    `<`, `>`, `;` (yalnız en sonda ve yalnız derinlik 0'a inerken), `..`, ham/üç tırnaklı dizge TANINMAZ."""
+    masked = re.sub(_Q, _STR_MASK, frag)
+    masked = masked.split("//", 1)[0].rstrip()  # dizgeler maskelendi: kalan `//` gerçek satır sonu yorumu
+    ends = masked.endswith(";")
+    if ends:
+        masked = masked[:-1].rstrip()
+    masked = re.sub(r"\bconst\b", " ", masked)
+    if re.search(r"\.\.\.(?![A-Za-z_])", masked):  # yayma yalnız bir tanımlayıcıyla
+        return None
+    masked = masked.replace("...", " ")
+    if not _CONST_FRAGMENT_CHARS.match(masked) or ".." in masked:
+        return None
+    if re.search(r"[\w\x01)\]}]\s*[(\[{]", masked):  # çağrı `ad(`, zincirleme `)(`, dizin `ad[`, `ad {`
+        return None
+    if re.search(r"(?<![\w])\.|\.(?![\w])", masked):  # yalnız `a.b` ve `1.5`; başı/sonu açık nokta yok
+        return None
+    if re.search(r"-(?!\d)", masked):
+        return None
+    if re.search(r"\w\s+\w|\x01\s*\w|\w\s*\x01|\x01\x01", masked):  # yan yana ifade/bildirim, ham/üç tırnaklı dizge
+        return None
+    for ch in masked:
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+            if depth < 0:
+                return None
+    if ends != (depth == 0):  # `;` yalnız derinlik 0'a inen son satırda; derinlik 0'da `;` şart
+        return None
+    return depth
+
+
+def const_text_file(text):
+    """True ⇔ dosyanın HER satırı tanınan sabit kalıp (boş, yorum, import, sınıf başlığı/kapanışı, `static const`
+    bildirimi ve başlatıcı satırları) ve dosyada en az bir `const` bildirimi var; tek tanınmayan satır → False."""
+    depth = classes = decls = 0
+    for raw in text.split("\n"):
+        s = raw.strip()
+        if depth > 0:
+            if not s or s.startswith("//"):
+                continue
+            depth = _const_fragment_depth(s, depth)
+            if depth is None:
+                return False
+            continue
+        if not s or s.startswith("//") or _CONST_IMPORT.match(s):
+            continue
+        if _CONST_CLASS.match(s):
+            classes += 1
+            continue
+        if s == "}" and classes > 0:
+            classes -= 1
+            continue
+        m = _CONST_DECL.match(s)
+        if not m:
+            return False
+        depth = _const_fragment_depth(m.group("frag"), 0)
+        if depth is None:
+            return False
+        decls += 1
+    return depth == 0 and classes == 0 and decls > 0
+
+
+def git_show_head(path):
+    """`git show HEAD:<path>` metni; yoksa/başarısızsa None (kural kapalı = eski fail-closed davranış)."""
+    try:
+        r = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, text=True, check=False)
+    except OSError:
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
 def parse_lcov(text):
     """{SF: [LF, LH]} — aynı dosya birden çok kayıtta gelirse toplanır."""
     files = {}
@@ -182,7 +273,7 @@ def parse_diff_added(text):
     return {p: [n for n, _ in v] for p, v in parse_diff(text).items()}
 
 
-def diff_coverage(lcov_text, diff_text, prefix, root, minimum):
+def diff_coverage(lcov_text, diff_text, prefix, root, minimum, source=None):
     """(çıkış_kodu, mesaj) — OST-128: DEĞİŞEN (eklenen) yürütülebilir satırların kapsaması ≥ minimum.
 
     Yürütülebilir = lcov'da `DA:` kaydı olan satır; diff'te eklenip DA'sı olmayan satır (yorum, `}`,
@@ -190,12 +281,16 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum):
     boş/yorum/`}`/import dışındaki eklenen satırlar KAPSANMAMIŞ sayılır (sessiz yeşil yok).
     Yalnız `<root>/<prefix>` altındaki `.dart` dosyaları sayılır; test/ ve başka paket yok sayılır.
     OST-225 (H-29): `MSGID_MAP_PATH` lcov'da kaydı yokken iki harita girdisi kalıbına uyan eklenen satırlar
-    kod sayılmaz ve mesajda "app_message_ids.dart: N harita satırı kod sayılmadı" diye açıkça yazılır."""
+    kod sayılmaz ve mesajda "app_message_ids.dart: N harita satırı kod sayılmadı" diye açıkça yazılır.
+    OST-231 (H-29 ek): `source(yol)` dosyanın TAMAMINI (HEAD içeriği) verirse ve `const_text_file` onu tamamen
+    sabit metin olarak tanırsa, lcov'da kaydı olmayan o dosyada eklenen satırlar kod sayılmaz ve mesaja
+    "sabit metin dosyası <yol>: N satır kod sayılmadı" yazılır. `source` yok/None dönerse kural kapalı."""
     da = parse_da(lcov_text)
     base = "" if root in (".", "") else root.rstrip("/") + "/"
     cov = tot = 0
     rows = []
     skipped_map = 0
+    const_files = []  # (yol, sayılmayan satır) — kuralın uygulandığı dosyalar
 
     for path, added in sorted(parse_diff(diff_text).items()):
         if not path.startswith(base) or not path.endswith(".dart"):
@@ -211,6 +306,11 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum):
                 skipped_map += len(entries)
                 skip = set(entries)
                 added = [(n, body) for n, body in added if n not in skip]
+            elif source is not None:
+                whole = source(path)
+                if whole is not None and const_text_file(whole):
+                    const_files.append((path, sum(1 for _, body in added if not _NON_CODE.match(body))))
+                    added = []
             code_lines = [(n, False) for n, body in added if not _NON_CODE.match(body)]
         if not code_lines:
             continue
@@ -221,6 +321,7 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum):
     # Sessiz geçiş yok: sayılmayan harita satırları her çıktıda (yeşil ya da kırmızı) açıkça yazılır.
     note = (f" · {Path(MSGID_MAP_PATH).name}: {skipped_map} harita satırı kod sayılmadı"
             if skipped_map else "")
+    note += "".join(f" · {CONST_RULE_LABEL} {p}: {n} satır kod sayılmadı" for p, n in const_files)
     if tot == 0:
         return 0, f"✅ değişen yürütülebilir satır yok — değişen satır kapsaması uygulanmadı{note}"
     pct = 100.0 * cov / tot
@@ -317,7 +418,7 @@ def main(argv):
                   f"değişen satır kapsaması ölçülemedi, yeşil SAYILMAZ")
             return 2
         dcode, dmsg = diff_coverage(new_text, text, spec.get("prefix", "lib/"), root,
-                                    float(spec.get("diff_minimum", DIFF_MINIMUM)))
+                                    float(spec.get("diff_minimum", DIFF_MINIMUM)), source=git_show_head)
         print(dmsg)
         code = 2 if 2 in (code, dcode) else max(code, dcode)
     if base is None:

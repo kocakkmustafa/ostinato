@@ -368,6 +368,170 @@ class CheckCoverageTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("app_message_ids.dart: 1 harita satırı kod sayılmadı", msg)
 
+    # OST-231 (H-29 ek): yalnız sabit metin taşıyan elle yazılmış dosya (örn. *_copy.dart). YOL LİSTESİ YOK;
+    # DOSYANIN TAMAMINA bakan izin listesi: lcov kaydı yok VE her satır tanınan sabit kalıp → eklenen satırlar
+    # kod sayılmaz. Tanınmayan TEK satır kuralı o dosya için kapatır (kuşkuda kırmızı).
+    COPY_PATH = "lib/app/screens/settings_copy.dart"
+    COPY = (
+        "import '../ui_copy.dart';\n"
+        "\n"
+        "/// Settings copy. Mirrored in `content/ui/settings.json`.\n"
+        "abstract final class SettingsCopy {\n"
+        "  /// Mic body.\n"
+        "  static const UiCopy micBody = (\n"
+        "    'In measured practice the microphone listens. It\\'s fine.',\n"
+        "    'Ölçülü pratikte mikrofon dinler.',\n"
+        "  );\n"
+        "\n"
+        "  static const UiCopy pending = ('Awaiting review.', 'İnceleme bekliyor.');\n"
+        "  static const String label = \"Settings\";\n"
+        "  static const int max = 3;\n"
+        "  static const List<UiCopy> all = [micBody, pending];\n"
+        "  static const List<UiCopy> more = [\n"
+        "    ...all, // yayma\n"
+        "    micBody,\n"
+        "  ];\n"
+        "}\n"
+    )
+
+    @staticmethod
+    def whole_file_diff(path, text):
+        return CheckCoverageTest.added(path, text.rstrip("\n").split("\n"), start=1)
+
+    @staticmethod
+    def src(**files):
+        return {k.replace("__", "/"): v for k, v in files.items()}.get
+
+    def run_copy(self, text, lcov="SF:lib/other.dart\nDA:1,1\nend_of_record\n", path=None, diff=None):
+        path = path or self.COPY_PATH
+        diff = diff or self.whole_file_diff(path, text)
+        return cc.diff_coverage(lcov, diff, "lib/", ".", 80.0, source={path: text}.get)
+
+    def test_const_copy_file_without_lcov_record_is_not_code_and_the_gate_lists_file_and_count(self):
+        code, msg = self.run_copy(self.COPY)
+        self.assertEqual(code, 0, msg)
+        self.assertIn(f"sabit metin dosyası {self.COPY_PATH}: ", msg)
+        self.assertIn("satır kod sayılmadı", msg)
+
+    def test_const_copy_note_counts_the_lines_that_would_have_been_counted(self):
+        code, msg = self.run_copy(self.COPY)
+        # 26 satırlık dosyada yorum/boş/kapanış/import dışındaki satırlar sayılırdı; sayı açık yazılır.
+        n = sum(1 for ln in self.COPY.split("\n") if ln and not cc._NON_CODE.match(ln))
+        self.assertIn(f"{self.COPY_PATH}: {n} satır kod sayılmadı", msg)
+
+    ESCAPES = {
+        "final": "  static final UiCopy x = ('a', 'b');",
+        "late": "  late String x;",
+        "getter": "  String get g => 'a';",
+        "arrow": "  static const f = () => 'a';",
+        "method": "  String g() {\n    return 'a';\n  }",
+        "function body": "  void f() {\n  }",
+        "constructor": "  const SettingsCopy();",
+        "const constructor call": "  static const UiCopy x = UiCopy('a', 'b');",
+        "call parenthesis": "  static const x = foo(1);",
+        "call with space": "  static const x = foo (1);",
+        "dollar interpolation": "  static const String s = 'a $b';",
+        "dollar brace": "  static const String s = '${b}';",
+        "escaped dollar": "  static const String s = 'cost \\$5';",
+        "string concat": "  static const String s = 'a' + 'b';",
+        "ternary": "  static const String s = c ? 'a' : 'b';",
+        "cascade": "  static const x = a..b;",
+        "generic literal": "  static const l = <String>['a'];",
+        "raw string": "  static const String s = r'a';",
+        "triple quote": "  static const String s = '''a'''",
+        "block comment": "  /* x */",
+        "typedef": "  typedef Y = (String, String);",
+        "annotation": "  @override",
+        "statement": "  doIt();",
+        "assignment": "  x = 1;",
+        "expression statement": "  foo,",
+        "semicolon inside list": "  static const List<String> l = ['a'; evil()];",
+        "unterminated": "  static const String s = 'a'",
+        "not static const": "  const String s = 'a';  evil();",
+    }
+
+    def with_line(self, line):
+        return self.COPY.replace("  static const int max = 3;\n", "  static const int max = 3;\n" + line + "\n")
+
+    def test_every_escape_form_closes_the_rule_for_the_whole_file(self):
+        for name, line in self.ESCAPES.items():
+            text = self.with_line(line)
+            self.assertFalse(cc.const_text_file(text), name)
+            code, msg = self.run_copy(text)
+            self.assertEqual(code, 1, name)
+            self.assertNotIn("sabit metin dosyası", msg, name)
+
+    def test_const_file_recognizer_accepts_only_the_recognized_shapes(self):
+        self.assertTrue(cc.const_text_file(self.COPY))
+        self.assertFalse(cc.const_text_file(""), "boş dosya taranacak şey değil")
+        self.assertFalse(cc.const_text_file("// yalnız yorum\n"), "kod barındırmayan dosyada kural gereksiz")
+
+    def test_mixed_file_const_plus_one_method_counts_every_non_trivial_line(self):
+        text = self.with_line("  String g() => 'a';")
+        code, msg = self.run_copy(text)
+        self.assertEqual(code, 1)
+        n = sum(1 for ln in text.split("\n") if ln and not cc._NON_CODE.match(ln))
+        self.assertIn(f"0/{n}", msg)
+        self.assertNotIn("sabit metin dosyası", msg)
+
+    def test_the_whole_file_decides_not_only_the_added_lines(self):
+        # Diff yalnız iki sabit satır ekliyor; ama dosyanın başka yerinde yöntem var → kural kapalı.
+        text = self.with_line("  String g() => 'a';")
+        lines = text.split("\n")
+        i = lines.index("  static const int max = 3;") + 1
+        diff = self.added(self.COPY_PATH, lines[i - 2:i], start=i - 1)
+        code, msg = self.run_copy(text, diff=diff)
+        self.assertEqual(code, 1)
+        self.assertNotIn("sabit metin dosyası", msg)
+        # Aynı diff, dosya tamamen sabitken: kural açık.
+        diff = self.added(self.COPY_PATH, self.COPY.split("\n")[11:13], start=12)
+        code, msg = self.run_copy(self.COPY, diff=diff)
+        self.assertEqual(code, 0, msg)
+        self.assertIn("sabit metin dosyası", msg)
+
+    def test_file_with_lcov_record_is_checked_the_old_way(self):
+        lcov = f"SF:{self.COPY_PATH}\nDA:6,0\nend_of_record\n"
+        code, msg = self.run_copy(self.COPY, lcov=lcov)
+        self.assertEqual(code, 1)
+        self.assertIn("0/1", msg)
+        self.assertNotIn("sabit metin dosyası", msg)
+
+    def test_unreadable_source_keeps_the_old_fail_closed_behaviour(self):
+        diff = self.whole_file_diff(self.COPY_PATH, self.COPY)
+        lc = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
+        self.assertEqual(cc.diff_coverage(lc, diff, "lib/", ".", 80.0)[0], 1)  # kaynak verilmedi
+        self.assertEqual(cc.diff_coverage(lc, diff, "lib/", ".", 80.0, source=lambda p: None)[0], 1)
+
+    def test_const_rule_does_not_touch_the_message_id_map_rule_or_other_files(self):
+        d = (self.added(self.MAP_PATH, [self.ID_ENTRY, self.PH_ENTRY])
+             + self.whole_file_diff(self.COPY_PATH, self.COPY))
+        lc = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
+        code, msg = cc.diff_coverage(lc, d, "lib/", ".", 80.0, source={self.COPY_PATH: self.COPY}.get)
+        self.assertEqual(code, 0, msg)
+        self.assertIn("app_message_ids.dart: 2 harita satırı kod sayılmadı", msg)
+        self.assertIn(f"sabit metin dosyası {self.COPY_PATH}: ", msg)
+        # Harita yolu ayrı kural: aynı kaynak sağlansa da sabit-dosya tanıyıcısı onu yutmaz.
+        d = self.added(self.MAP_PATH, ["void f() {}"])
+        src = {self.MAP_PATH: "void f() {}\n"}.get
+        self.assertEqual(cc.diff_coverage(lc, d, "lib/", ".", 80.0, source=src)[0], 1)
+
+    def test_const_rule_names_every_file_it_applied_to(self):
+        other = "lib/app/stage/stage_copy.dart"
+        d = (self.whole_file_diff(self.COPY_PATH, self.COPY) + self.whole_file_diff(other, self.COPY))
+        lc = "SF:lib/other.dart\nDA:1,1\nend_of_record\n"
+        code, msg = cc.diff_coverage(lc, d, "lib/", ".", 80.0, source={self.COPY_PATH: self.COPY, other: self.COPY}.get)
+        self.assertEqual(code, 0, msg)
+        self.assertIn(f"{self.COPY_PATH}: ", msg)
+        self.assertIn(f"{other}: ", msg)
+
+    def test_const_rule_note_is_printed_when_the_gate_is_red_for_another_file(self):
+        d = self.whole_file_diff(self.COPY_PATH, self.COPY) + self.added("lib/b.dart", ["x();"], start=1)
+        lc = "SF:lib/b.dart\nDA:1,0\nend_of_record\n"
+        code, msg = cc.diff_coverage(lc, d, "lib/", ".", 80.0, source={self.COPY_PATH: self.COPY}.get)
+        self.assertEqual(code, 1)
+        self.assertIn("lib/b.dart", msg)
+        self.assertIn("sabit metin dosyası", msg)
+
     def test_diff_coverage_maps_package_root_and_ignores_other_paths(self):
         d = ("diff --git a/packages/p/lib/a.dart b/packages/p/lib/a.dart\n"
              "--- a/packages/p/lib/a.dart\n+++ b/packages/p/lib/a.dart\n@@ -0,0 +1 @@\n+x();\n"
