@@ -146,6 +146,8 @@ run "CI kapsama kapısı öz-testi"     python3 tools/check_gate_ci_coverage.py 
 run "kapsama tabanı öz-testi"        python3 -B -m unittest discover -s tools -p test_check_coverage.py
 run "coverage:ignore bekçisi (OST-145)"  python3 tools/check_coverage_ignore.py
 run "coverage:ignore bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_coverage_ignore.py
+run "CI sertleştirme bekçisi (OST-089)"  python3 tools/check_workflow_hardening.py
+run "CI sertleştirme bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_workflow_hardening.py
 run "MUT-A hijyeni (izlenen dosya kirlenmez)" python3 -B -m unittest discover -s tools -p test_gate_mutation_hygiene.py
 run "hasat fikstürü: yeşil + sabotajda kırmızı" python3 -B -m unittest discover -s tools -p test_harvest_source.py
 run "gizlilik manifesti ↔ kod"       python3 tools/validate_privacy_manifest.py

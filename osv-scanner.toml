@@ -1,0 +1,27 @@
+# OST-089 (DEN-GV-22) · karar H-21 (Orchestration). osv-scanner muafiyetleri.
+#
+# KURALLAR (tools/check_workflow_hardening.py her PR'da denetler; testli):
+#   1. Muafiyet TEK TEK danışma kimliğine (GHSA/CVE) bağlıdır; joker ve paket-geneli muafiyet YOK
+#      (`PackageOverrides` yasak). Aynı pakette YENİ bir danışma çıkarsa muafiyet kapsamaz → adım KIRMIZI.
+#   2. Her giriş `paket=<grup:ad>@<sürüm>` taşır ve bu paket@sürüm sbom/ostinato.cdx.json'da OLMALIDIR:
+#      sürüm değişirse muafiyet bayatlar → bekçi KIRMIZI (yeniden değerlendirme).
+#   3. `effectiveUntil` ≤ 2026-12-17 (sert tavan bekçide) ve bugünden en çok 14 gün sonrası; tarih geçince
+#      osv-scanner açığı yeniden bildirir (adım KIRMIZI) ve bekçi süresi dolmuş girişi reddeder.
+#      Uzatma YALNIZ Orchestration kararıyla (bekçideki tavan o karardan sonra değişir).
+#   4. Gerekçe bir `bilet=OST-…` taşır; düzeltme bileti OST-186 (Gradle kısıtı + SBOM/NOTICE yeniden üretimi,
+#      OST-058 PR'ı birleşince).
+#
+# Kaynak: 2026-12-03 taraması. pub (pubspec.lock x4) ve Cargo.lock'ta açık 0. Yalnız `sbom/ostinato.cdx.json`
+# içindeki iki GEÇİŞLİ Android paketi (releaseRuntimeClasspath) bildirildi. Önem ve erişilebilirlik kaynakları
+# PR gövdesindedir. ZORUNLU AÇIKLAMA (H-21 eki): kanıtlanmış erişilemez değil: uygulama kodunda saldırganın
+# girdi verebileceği yol bulunmadı; kütüphane içi yollar doğrulanmadı (OST-186'da analiz ediliyor).
+
+[[IgnoredVulns]]
+id = "GHSA-xxph-c9ww-hj94"
+effectiveUntil = 2026-12-17
+reason = "paket=com.google.guava:guava@33.5.0-android; bilet=OST-186; CVE-2026-102554, Java readObject ile denetimsiz bellek ayırma; camera_android_camerax doğrudan bağımlılığı; uygulama kodunda ObjectInputStream/Serializable yok. KANITLANMIŞ ERİŞİLEMEZ DEĞİL: uygulama kodunda saldırganın girdi verebileceği yol bulunmadı; kütüphane içi yollar doğrulanmadı (OST-186'da analiz ediliyor). Düzeltme 33.7.2-android (OST-186)."
+
+[[IgnoredVulns]]
+id = "GHSA-735f-pc8j-v9w8"
+effectiveUntil = 2026-12-17
+reason = "paket=com.google.protobuf:protobuf-javalite@4.26.1; bilet=OST-186; CVE-2024-7254, bilinmeyen alanlarda iç içe grup ayrıştırmasında yığın taşması (DoS); com.google.mediapipe:tasks-core 0.10.29 sürümü sabitliyor; uygulamanın protobuf girdisi yalnız paketli SHA-256 sabit .task modeli, ağdan/kullanıcıdan yok. KANITLANMIŞ ERİŞİLEMEZ DEĞİL: uygulama kodunda saldırganın girdi verebileceği yol bulunmadı; kütüphane içi yollar doğrulanmadı (OST-186'da analiz ediliyor). Düzeltme 4.27.5 (OST-186)."
