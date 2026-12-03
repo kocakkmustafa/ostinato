@@ -1,5 +1,5 @@
 //! R2 PR-3 (OST-064): Dart `audio_confidence_gate.dart` ↔ Rust `dsp::gate` BİREBİR port
-//! eşitliği. KIRMIZI önce: `dsp::gate` henüz yok.
+//! eşitliği (kırmızı → yeşil geçmişi PR gövdesinde).
 //!
 //! Dart oracle verisi `scratch/…/ost-064/gate_aligner_oracle.dart` betiğinden (macOS arm64,
 //! Dart 3.13.4); altın JSON/exporter DEĞİŞMEZ. Gate kararı TAM eşit olmalı (eşik 0): 768
