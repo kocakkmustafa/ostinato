@@ -8,6 +8,13 @@ byte for byte (--check) and can add new pairs from lesson sources.
   python3 tool/build_message_ids.py --check
   python3 tool/build_message_ids.py --pending content/v1   # ids not yet in the table
   python3 tool/build_message_ids.py --add content/v1       # add them to the table
+  python3 tool/build_message_ids.py --prune content/v1 content/ui docs/practice/copy --dry-run
+  python3 tool/build_message_ids.py --prune content/v1 content/ui docs/practice/copy   # OST-137
+
+--prune removes orphan ids from the table and the 14 catalogs. An id is an
+orphan when no JSON source root carries its pair AND the Dart code (--dart,
+default lib/) does not spell out both its EN and TR text. Default runs only
+ever add; --prune is explicit and --dry-run lists without writing.
 
 Plural sources are hand-reviewed and kept verbatim. Adding a pair only adds
 its id: translations for the 12 other locales are a separate, reviewed step
@@ -105,6 +112,149 @@ def source_pairs(root: Path) -> dict[tuple[str, str], str]:
     return found
 
 
+_ESCAPES = {'n': '\n', 't': '\t', 'r': '\r', 'b': '\b', 'f': '\f', 'v': '\v'}
+_QUOTES = '\'"'
+
+
+def _skip_interpolation(text: str, i: int) -> int:
+    """`i` is just after `${`; return the index after the matching `}`."""
+    depth = 1
+    while i < len(text) and depth:
+        c = text[i]
+        if c in _QUOTES or (c == 'r' and text[i + 1:i + 2] in tuple(_QUOTES)):
+            _, _, i = _read_literal(text, i)
+            continue
+        depth += (c == '{') - (c == '}')
+        i += 1
+    return i
+
+
+def _read_literal(text: str, i: int) -> tuple[str, bool, int]:
+    """Read one Dart string literal at `i`: (decoded value, interpolated?, next index)."""
+    raw = text[i] == 'r'
+    i += raw
+    q = text[i]
+    triple = text[i:i + 3] == q * 3
+    end = q * 3 if triple else q
+    i += len(end)
+    out: list[str] = []
+    dynamic = False
+    while i < len(text) and not text.startswith(end, i):
+        c = text[i]
+        if raw or c not in '\\$':
+            out.append(c)
+            i += 1
+        elif c == '\\':
+            nxt = text[i + 1:i + 2]
+            if nxt == 'x':
+                out.append(chr(int(text[i + 2:i + 4], 16)))
+                i += 4
+            elif nxt == 'u' and text[i + 2:i + 3] == '{':
+                close = text.index('}', i)
+                out.append(chr(int(text[i + 3:close], 16)))
+                i = close + 1
+            elif nxt == 'u':
+                out.append(chr(int(text[i + 2:i + 6], 16)))
+                i += 6
+            else:
+                out.append(_ESCAPES.get(nxt, nxt))
+                i += 2
+        elif text[i + 1:i + 2] == '{':
+            dynamic = True
+            i = _skip_interpolation(text, i + 2)
+        elif re.match(r'[A-Za-z_]', text[i + 1:i + 2]):
+            dynamic = True
+            i += 2
+        else:
+            out.append(c)
+            i += 1
+    return ''.join(out), dynamic, i + len(end)
+
+
+def dart_literals(text: str) -> set[str]:
+    """Every string a Dart source spells out statically.
+
+    Adjacent literals concatenate; a run with any `$` interpolation is dynamic
+    and dropped; comments are skipped."""
+    found: set[str] = set()
+    run: list[str] = []
+    dynamic = False
+
+    def flush() -> None:
+        nonlocal run, dynamic
+        if run and not dynamic:
+            found.add(''.join(run))
+        run, dynamic = [], False
+
+    i = 0
+    while i < len(text):
+        c = text[i]
+        if c.isspace():
+            i += 1
+        elif text.startswith('//', i):
+            nl = text.find('\n', i)
+            i = len(text) if nl < 0 else nl
+        elif text.startswith('/*', i):
+            depth = 1
+            i += 2
+            while i < len(text) and depth:
+                if text.startswith('/*', i):
+                    depth, i = depth + 1, i + 2
+                elif text.startswith('*/', i):
+                    depth, i = depth - 1, i + 2
+                else:
+                    i += 1
+        elif c in _QUOTES or (c == 'r' and text[i + 1:i + 2] in tuple(_QUOTES)
+                              and not (text[i - 1:i].isalnum() or text[i - 1:i] == '_')):
+            value, dyn, i = _read_literal(text, i)
+            run.append(value)
+            dynamic = dynamic or dyn
+        else:
+            flush()
+            i += 1
+    flush()
+    return found
+
+
+def dart_root_literals(root: Path) -> set[str]:
+    found: set[str] = set()
+    for path in sorted(root.rglob('*.dart')):
+        found |= dart_literals(path.read_text('utf-8'))
+    return found
+
+
+def orphans(pairs: dict[tuple[str, str], str],
+            json_pairs: dict[tuple[str, str], str],
+            literals: set[str]) -> dict[tuple[str, str], str]:
+    """Table pairs that no JSON source carries and whose EN and TR texts the
+    Dart code does not both spell out (conservative: a pair is only orphaned
+    when nothing in the code can look it up)."""
+    return {pair: mid for pair, mid in pairs.items()
+            if pair not in json_pairs
+            and not (pair[0] in literals and pair[1] in literals)}
+
+
+PLURAL_ID_RE = re.compile(r'^  "([0-9a-f]{16})": \{', re.M)
+
+
+def prune_table(text: str, drop: set[str]) -> str:
+    """The table without the dropped ids (placeholders follow the pairs).
+    Plural sources are hand-reviewed: an id kept there is never dropped."""
+    pairs, plural = parse(text)
+    held = drop & set(PLURAL_ID_RE.findall(plural))
+    if held:
+        raise ValueError(f'plural-source ids cannot be pruned: {sorted(held)}')
+    return render({p: m for p, m in pairs.items() if m not in drop}, plural)
+
+
+def prune_catalog(text: str, drop: set[str]) -> str:
+    """A locale catalog without the dropped ids, same JSON layout."""
+    data = json.loads(text)
+    for mid in drop:
+        data['messages'].pop(mid, None)
+    return json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+
+
 def check(text: str) -> list[str]:
     pairs, plural = parse(text)
     errors = [f'{mid}: id does not match sha256 of its pair'
@@ -132,14 +282,53 @@ def pending(pairs: dict[tuple[str, str], str], new: dict[tuple[str, str], str]) 
     return {'newIds': add, 'missingTranslations': missing}
 
 
+def prune(text: str, roots: list[Path], dart: Path, dry_run: bool) -> int:
+    """List (--dry-run) or remove table pairs nothing in the code can look up."""
+    pairs, _ = parse(text)
+    json_pairs: dict[tuple[str, str], str] = {}
+    for root in roots:
+        json_pairs.update(source_pairs(APP / root))
+    gone = orphans(pairs, json_pairs, dart_root_literals(APP / dart))
+    drop = set(gone.values())
+    catalogs = sorted(L10N.glob('*.json'))
+    report = {
+        'tableBefore': len(pairs),
+        'orphans': len(gone),
+        'tableAfter': len(pairs) - len(gone),
+        'dryRun': dry_run,
+        'items': [{'id': mid, 'en': en, 'tr': tr} for (en, tr), mid in
+                  sorted(gone.items(), key=lambda kv: kv[1])],
+        'catalogKeysRemoved': {
+            c.stem: len(drop & json.loads(c.read_text('utf-8'))['messages'].keys())
+            for c in catalogs},
+    }
+    json.dump(report, sys.stdout, ensure_ascii=False, indent=2)
+    sys.stdout.write('\n')
+    if dry_run or not drop:
+        return 0
+    new_table = prune_table(text, drop)
+    new_catalogs = {c: prune_catalog(c.read_text('utf-8'), drop) for c in catalogs}
+    TABLE.write_text(new_table, 'utf-8')
+    for c, body in new_catalogs.items():
+        c.write_text(body, 'utf-8')
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument('--check', action='store_true')
     mode.add_argument('--pending', type=Path)
     mode.add_argument('--add', type=Path)
+    mode.add_argument('--prune', type=Path, nargs='+', metavar='SOURCE_ROOT')
+    ap.add_argument('--dart', type=Path, default=Path('lib'),
+                    help='Dart root scanned for spelled-out pairs (--prune)')
+    ap.add_argument('--dry-run', action='store_true',
+                    help='--prune: list what would go, change nothing')
     args = ap.parse_args(argv)
     text = TABLE.read_text('utf-8')
+    if args.prune:
+        return prune(text, args.prune, args.dart, args.dry_run)
     if args.check:
         errors = check(text)
         for e in errors:
