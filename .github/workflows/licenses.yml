@@ -16,7 +16,7 @@ permissions:
 jobs:
   licenses:
     name: lisans politikası + SBOM tazeliği + NOTICE
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
