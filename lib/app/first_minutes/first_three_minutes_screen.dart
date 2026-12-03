@@ -23,7 +23,12 @@ class FirstThreeMinutesScreen extends StatefulWidget {
     required this.onOpenLibrary,
     this.portBuilder,
     this.nowUs,
+    this.padFocusNode,
   });
+
+  /// Test seam: the focus node of the tap pad (so a test can count focus
+  /// requests). Production leaves it null; the pad then owns its own node.
+  final FocusNode? padFocusNode;
 
   /// Leaves for the existing library (instrument path, skip, next goal).
   final VoidCallback onOpenLibrary;
@@ -278,7 +283,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
             onPressed: () => _c.startRound(_port),
           )
         else ...<Widget>[
-          _TapPad(onTap: _c.tap),
+          _TapPad(onTap: _c.tap, focusNode: widget.padFocusNode),
           _gap(10),
           Text(
             uiText(
@@ -476,9 +481,45 @@ class _ChoiceCard extends StatelessWidget {
 /// claimed (so the page never scrolls and no other control fires from them);
 /// every other key, Tab and Shift+Tab included, passes through. Scoring is
 /// untouched: the keyboard gets no separate tolerance.
-class _TapPad extends StatelessWidget {
-  const _TapPad({required this.onTap});
+///
+/// OST-268: the pad takes focus ONCE, at its first showing (right after
+/// "Start", before the first tap window opens), but only when the round was
+/// started from the keyboard / focus navigation (highlight mode traditional)
+/// or with assistive navigation on. A touch start leaves focus untouched, and
+/// a rebuild never asks again, so a user who moves focus away is not pulled
+/// back. No other "keyboard user" detection, setting or stored flag exists.
+class _TapPad extends StatefulWidget {
+  const _TapPad({required this.onTap, this.focusNode});
   final VoidCallback onTap;
+  final FocusNode? focusNode;
+
+  @override
+  State<_TapPad> createState() => _TapPadState();
+}
+
+class _TapPadState extends State<_TapPad> {
+  FocusNode? _own;
+  FocusNode get _node => widget.focusNode ?? (_own ??= FocusNode());
+  VoidCallback get onTap => widget.onTap;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final keyboard =
+          FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+      if (keyboard || MediaQuery.accessibleNavigationOf(context)) {
+        _node.requestFocus();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _own?.dispose();
+    super.dispose();
+  }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     final key = event.logicalKey;
@@ -502,6 +543,7 @@ class _TapPad extends StatelessWidget {
       child: FocusRing(
         borderRadius: BorderRadius.circular(28),
         child: Focus(
+          focusNode: _node,
           onKeyEvent: _onKey,
           child: GestureDetector(
             key: const Key('fm-tap-pad'),
