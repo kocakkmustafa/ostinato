@@ -29,5 +29,55 @@ abstract final class SettingsCopy {
     '{v0} Ders içeriği uzman incelemesi bekliyor. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanızın altı okunmaz.',
   );
 
-  static const List<UiCopy> all = [micBody, expertReviewPending, aboutPosture];
+  /// OST-131 — Settings → reset lesson progress (card, confirm dialog,
+  /// result) and the one-time notice after a damaged progress file was set
+  /// aside. No promise wording; the dialog says plainly it cannot be undone.
+  static const UiCopy progressResetTitle = (
+    'Reset lesson progress',
+    'Ders ilerlemesini sıfırla',
+  );
+
+  static const UiCopy progressResetBody = (
+    'Removes your lesson progress and self-checks from this device. This cannot be undone. Your account is not affected.',
+    'Ders ilerlemeni ve öz denetimlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.',
+  );
+
+  static const UiCopy progressResetConfirm = (
+    'Reset progress',
+    'İlerlemeyi sıfırla',
+  );
+
+  static const UiCopy progressResetCancel = ('Cancel', 'Vazgeç');
+
+  static const UiCopy progressResetDone = (
+    'Lesson progress reset.',
+    'Ders ilerlemesi sıfırlandı.',
+  );
+
+  static const UiCopy progressResetFailed = (
+    'Progress could not be reset. Try again.',
+    'İlerleme sıfırlanamadı. Tekrar dene.',
+  );
+
+  static const UiCopy progressQuarantined = (
+    'Your saved lesson progress could not be read, so the course starts from the beginning. The damaged file stays on this device and is not sent anywhere. You can reset progress in Settings.',
+    'Kayıtlı ders ilerlemen okunamadı, bu yüzden kurs baştan başlıyor. Hasarlı dosya bu cihazda kalır ve hiçbir yere gönderilmez. İlerlemeyi Ayarlar\'dan sıfırlayabilirsin.',
+  );
+
+  static const List<UiCopy> progressCopy = [
+    progressResetTitle,
+    progressResetBody,
+    progressResetConfirm,
+    progressResetCancel,
+    progressResetDone,
+    progressResetFailed,
+    progressQuarantined,
+  ];
+
+  static const List<UiCopy> all = [
+    micBody,
+    expertReviewPending,
+    aboutPosture,
+    ...progressCopy,
+  ];
 }
