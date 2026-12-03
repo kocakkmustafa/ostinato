@@ -36,6 +36,8 @@ jobs:
     env:
       # İş düzeyi: adım düzeyi `env:` kendi `if:`inde GÖRÜNMEZ (adım hep atlanırdı, DEN-GV-34).
       # Secret tanımsızsa boş gelir ve motion-core erişim adımı atlanır; depo herkese açık.
+      # Bilinen ödünleşim: tanımlanırsa iş düzeyi env, işin TÜM adımlarına (üçüncü taraf eylemler dahil)
+      # görünür; jeton salt-okunur ve yalnız herkese açık motion-core içindir, fork PR'larına secret verilmez.
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)

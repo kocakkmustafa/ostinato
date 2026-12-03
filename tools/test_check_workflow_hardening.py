@@ -1,11 +1,14 @@
 """OST-089: CI sertleştirme bekçisi — yeşil (sertleşmiş mini ağaç + gerçek ağaç) ve her kural için sabotajda kırmızı."""
+import datetime
 import tempfile
 import unittest
 from pathlib import Path
 
 import check_workflow_hardening as g
 
-SHA = "11bd71901bbe5b1630ceea73d27597364c9af683"
+#: bugünden 90 gün sonrası: muafiyet süresi "bugüne göre" sınanır, takvim geçince test bayatlamaz.
+UNTIL = (datetime.date.today() + datetime.timedelta(days=90)).isoformat()
+SHA ="11bd71901bbe5b1630ceea73d27597364c9af683"
 
 GOOD_CHECKS = f"""name: checks
 on:
@@ -53,7 +56,7 @@ GOOD_FILES = {
     ".github/CODEOWNERS": "* @owner\n",
     "SECURITY.md": "# Güvenlik\nGitHub üzerinden bildirin.\n",
     ".gitleaks.toml": '[extend]\nuseDefault = true\n',
-    "osv-scanner.toml": ('[[IgnoredVulns]]\nid = "GHSA-aaaa-bbbb-cccc"\neffectiveUntil = 2027-03-01\n'
+    "osv-scanner.toml": ('[[IgnoredVulns]]\nid = "GHSA-aaaa-bbbb-cccc"\neffectiveUntil = ' + UNTIL + '\n'
                          'reason = "Geçişli bağımlılık; yayın yolu etkilenmiyor, yükseltme bileti açık."\n'),
 }
 
@@ -121,7 +124,7 @@ class WorkflowHardeningTests(unittest.TestCase):
 
     def test_latest_runner_is_red(self):
         self.assertRed(sabotage(".github/workflows/checks.yml", "ubuntu-24.04", "ubuntu-latest"),
-                       "sürüme sabit değil")
+                       "`*-latest` koşucu etiketi")
 
     def test_step_env_not_visible_to_own_if_is_red(self):
         broken = GOOD_CHECKS.replace(
@@ -154,7 +157,61 @@ class WorkflowHardeningTests(unittest.TestCase):
     def test_osv_exemption_without_reason_or_expiry_is_red(self):
         self.assertRed(sabotage("osv-scanner.toml", 'reason = "Geçişli bağımlılık; yayın yolu etkilenmiyor, '
                                 'yükseltme bileti açık."', 'reason = "x"'), "reason")
-        self.assertRed(sabotage("osv-scanner.toml", "effectiveUntil = 2027-03-01\n", ""), "effectiveUntil")
+        self.assertRed(sabotage("osv-scanner.toml", f"effectiveUntil = {UNTIL}\n", ""), "effectiveUntil")
+        self.assertRed(sabotage("osv-scanner.toml", f"effectiveUntil = {UNTIL}\n", "effectiveUntil = 2099-01-01\n"),
+                       "günden uzak")
+        self.assertRed(sabotage("osv-scanner.toml", "effectiveUntil", "ignoreUntil"), "ignoreUntil")
+
+    def test_osv_package_overrides_and_gitleaksignore_are_red(self):
+        self.assertRed(sabotage("osv-scanner.toml", "[[IgnoredVulns]]",
+                                '[[PackageOverrides]]\nname = "x"\nignore = true\n\n[[IgnoredVulns]]'),
+                       "PackageOverrides")
+        files = dict(GOOD_FILES)
+        files[".gitleaksignore"] = "abc:def:1\n"
+        self.assertRed(run(files), ".gitleaksignore")
+
+    def test_allowlist_needs_its_own_description_not_a_neighbours(self):
+        base = 'title = "Başka bir description gibi görünen ama muafiyete ait olmayan başlık"\n'
+        bad = base + '[extend]\nuseDefault = true\n[[allowlists]]\npaths = ["x"]\n'
+        self.assertRed(sabotage(".gitleaks.toml", "[extend]\nuseDefault = true\n", bad), "description")
+
+    def test_invalid_yaml_unquoted_colon_in_name_is_red(self):
+        self.assertRed(sabotage(".github/workflows/security.yml", "- name: osv-scanner\n",
+                                "- name: osv: tarama\n"), "`: `")
+
+    def test_runs_on_non_plain_forms_are_red(self):
+        for bad in ("[ubuntu-24.04]", "${{ matrix.os }}", "{ labels: x }", "[ubuntu-latest]"):
+            self.assertRed(sabotage(".github/workflows/checks.yml", "runs-on: ubuntu-24.04", f"runs-on: {bad}"),
+                           "runs-on")
+        self.assertRed(sabotage(".github/workflows/checks.yml", "    runs-on: ubuntu-24.04\n",
+                                "    runs-on: ubuntu-24.04\n    strategy:\n      matrix:\n        os: [ubuntu-latest]\n"),
+                       "-latest")
+
+    def test_write_permission_flow_and_quoted_forms_are_red(self):
+        for bad in ("{ contents: write }", '"write"', "write-all"):
+            self.assertRed(sabotage(".github/workflows/checks.yml", "    runs-on: ubuntu-24.04\n",
+                                    f"    runs-on: ubuntu-24.04\n    permissions: {bad}\n"), "")
+        self.assertRed(sabotage(".github/workflows/checks.yml", "    runs-on: ubuntu-24.04\n",
+                                '    runs-on: ubuntu-24.04\n    permissions:\n      "contents": "write"\n'),
+                       "yazma izni")
+
+    def test_flow_style_uses_with_tag_is_red(self):
+        self.assertRed(sabotage(".github/workflows/checks.yml", "      - name: erişim\n",
+                                "      - { uses: actions/setup-node@v4 }\n      - name: erişim\n"),
+                       "40 karakterli SHA")
+
+    def test_forbidden_patterns_are_red(self):
+        for add, needle in (("on:\n  pull_request_target:\n", "pull_request_target"),):
+            self.assertRed(sabotage(".github/workflows/checks.yml", "on:\n  pull_request:\n", add), needle)
+        for line, needle in (("        continue-on-error: true\n", "continue-on-error"),
+                             ("        run: echo ok || true\n", "|| true"),
+                             ("        run: curl -s https://x | bash\n", "kabuğa")):
+            self.assertRed(sabotage(".github/workflows/security.yml", "      - name: gitleaks\n",
+                                    "      - name: ekstra\n" + line + "      - name: gitleaks\n"), needle)
+        files = dict(GOOD_FILES)
+        files[".github/workflows/security.yml"] = GOOD_SECURITY.replace(
+            "sha256sum -c -", "sha256sum -c - || true")
+        self.assertRed(run(files), "|| true")
 
     def test_gitleaks_allowlist_without_description_is_red(self):
         bad = '[extend]\nuseDefault = true\n[[allowlists]]\npaths = ["x"]\n'

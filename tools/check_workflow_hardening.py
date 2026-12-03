@@ -27,20 +27,49 @@ Depo dosyaları:
   7. `.github/workflows/security.yml`: osv-scanner ve gitleaks koşar, indirilen ikili SHA-256 ile
      doğrulanır (`sha256sum -c`), gitleaks tam geçmişi görür (`fetch-depth: 0`).
 
-BİLİNEN SINIR (bilinçli kabul): bekçi YAML'ı satır kalıbıyla okur (PyYAML bağımlılığı yok);
-alışılmadık biçimlendirme (akış-stili `{}` eşlemeler, çok satırlı `uses:`) tanınmayabilir ve bu
-durumda kural KIRMIZI verir (sessiz geçmez). Depo AYARLARI (dal koruması, özel güvenlik bildirimi,
-Dependabot güvenlik güncellemeleri) bu dosyada denetlenemez; bunlar depo sahibinin işidir.
+Her iş akışında ayrıca YASAK kalıplar (FORBIDDEN): `pull_request_target`, `continue-on-error`,
+`|| true`, `if: false`, `| sh`, `*-latest`, herhangi bir `: write`. `runs-on` düz ve sürüme sabit bir
+etiket olmalı (liste/matris/ifade yok). TOML muafiyetleri gerçek TOML ayrıştırmasıyla okunur;
+`PackageOverrides` ve `.gitleaksignore` yasak; muafiyet süresi en çok MAX_EXEMPTION_DAYS gün.
+YAML geçerliliği: PyYAML kuruluysa gerçek ayrıştırma, her durumda tırnaksız `name:` içinde `: `
+sezgisi (GitHub geçersiz YAML'ı reddeder ve iş akışı hiç koşmaz).
+
+BİLİNEN SINIR (bilinçli kabul): iş akışı yapısı (adım `if:` ↔ `env:`, `permissions:` bloğu) satır
+kalıbıyla okunur, tam YAML ağacıyla değil; PyYAML yoksa yalnız yukarıdaki sezgiler geçerliliği sınar.
+`# gitleaks:allow` satır içi yorumları ve `curl` ile indirilen ikilinin SHA-256'sının DOĞRU olup
+olmadığı burada denetlenmez (özet, yükseltmede elle tazelenir). Depo AYARLARI (dal koruması, özel
+güvenlik bildirimi, Dependabot güvenlik güncellemeleri) denetlenemez; bunlar depo sahibinin işidir.
 """
 import argparse
+import datetime
 import re
 import sys
+import tomllib
 from pathlib import Path
+
+try:  # PyYAML varsa iş akışları gerçekten ayrıştırılır; yoksa aşağıdaki sezgiler yine koşar.
+    import yaml
+except ImportError:  # pragma: no cover - ortam bağımlı
+    yaml = None
 
 ROOT = Path(__file__).resolve().parent.parent
 
+#: muafiyet süresi üst sınırı (gün): "süreli" muafiyet fiilen süresiz olmasın.
+MAX_EXEMPTION_DAYS = 400
+
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
-USES = re.compile(r"^\s*(?:-\s+)?uses:\s*(\S+)")
+#: `uses:` anahtarı satır başında (`- uses:`) ya da akış eşlemesinde (`{ uses: … }`), tırnaklı da olabilir.
+USES = re.compile(r"""(?:^\s*(?:-\s+)?|[{,]\s*)['"]?uses['"]?\s*:\s*['"]?([^\s'",}]+)""")
+#: tüm iş akışlarında YASAK kalıplar (kapıyı yumuşatma / ek saldırı yüzeyi).
+FORBIDDEN = (
+    (re.compile(r"\bpull_request_target\b"), "`pull_request_target` (güvenilmeyen PR koduna yazma yetkisi)"),
+    (re.compile(r"continue-on-error\s*:\s*(?!false\b)\S"), "`continue-on-error`"),
+    (re.compile(r"\|\|\s*true\b"), "`|| true`"),
+    (re.compile(r"^\s*if\s*:\s*false\s*$"), "`if: false`"),
+    (re.compile(r"\|\s*(ba|z)?sh\b"), "boru ile kabuğa (`| sh`) komut besleme"),
+    (re.compile(r"\b[a-z0-9]+-latest\b"), "`*-latest` koşucu etiketi"),
+    (re.compile(r"""(?:^|[\s{,])['"]?[a-z-]+['"]?\s*:\s*['"]?write(?:-all)?['"]?\s*(?:[,}#]|$)"""), "yazma izni (`: write`)"),
+)
 ENV_REF = re.compile(r"\benv\.([A-Za-z_][A-Za-z0-9_]*)")
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]+")
 OWNER = re.compile(r"^@[A-Za-z0-9-]+(/[A-Za-z0-9_-]+)?$")
@@ -110,13 +139,25 @@ def check_workflow(rel, text):
             problems.append((rel, "`permissions:` altında `contents: read` yok"))
 
     for n, l in lines:
-        if re.match(r"^\s+[a-z-]+\s*:\s*write\s*(#.*)?$", l):
-            problems.append((f"{rel}:{n}", f"yazma izni `{l.strip()}` (muafiyet yok)"))
-        if re.search(r"\bwrite-all\b", l):
-            problems.append((f"{rel}:{n}", "`write-all` izni"))
+        bare = re.sub(r"\s#.*$", "", l)
+        for rx, what in FORBIDDEN:
+            if rx.search(bare):
+                problems.append((f"{rel}:{n}", f"yasak kalıp {what} (muafiyet yok)"))
+
+    # (ayrıştırma) PyYAML varsa gerçek YAML; her durumda: tırnaksız `name:` değerinde `: ` yok
+    # (GitHub bunu geçersiz sayar ve tüm iş akışı hiç koşmaz — security.yml'de yakalandı).
+    if yaml is not None:
+        try:
+            yaml.safe_load(text)
+        except yaml.YAMLError as e:
+            problems.append((rel, f"geçersiz YAML: {str(e).splitlines()[0]}"))
+    for n, l in lines:
+        m = re.match(r"^\s*(?:-\s+)?name:\s+([^'\"\s].*)$", l)
+        if m and re.search(r":(\s|$)", re.sub(r"\s#.*$", "", m.group(1))):
+            problems.append((f"{rel}:{n}", "tırnaksız `name:` değeri `: ` içeriyor (YAML geçersiz; değeri tırnağa al)"))
 
     for n, l in lines:
-        m = USES.match(l)
+        m = USES.search(l)
         if not m:
             continue
         spec = m.group(1).strip("'\"").split("#")[0]
@@ -130,9 +171,9 @@ def check_workflow(rel, text):
             problems.append((f"{rel}:{n}", f"`uses: {spec}` 40 karakterli SHA ile sabit değil (etiket/dal yasak)"))
 
     for n, l in lines:
-        m = re.match(r"^\s*runs-on:\s*(\S+)", l)
-        if m and m.group(1).strip("'\"").endswith("-latest"):
-            problems.append((f"{rel}:{n}", f"`runs-on: {m.group(1)}` sürüme sabit değil"))
+        m = re.match(r"^\s*runs-on:\s*(.*?)\s*(?:#.*)?$", l)
+        if m and not re.fullmatch(r"[a-z0-9.-]+", m.group(1).strip("'\"")):
+            problems.append((f"{rel}:{n}", f"`runs-on: {m.group(1)}` düz, sürüme sabit bir etiket değil (liste/matris/ifade yok)"))
 
     # (4) adım `if:` ↔ env görünürlüğü
     file_env = set()
@@ -184,21 +225,74 @@ def check_workflow(rel, text):
     return problems
 
 
-def toml_blocks(text, header):
-    """`[[header]]` bloklarının gövdeleri (sonraki `[` satırına dek)."""
-    out, cur = [], None
-    for l in text.splitlines():
-        s = l.strip()
-        if s.startswith("#"):
-            continue
-        if re.match(r"^\[\[?[^\]]+\]\]?$", s):
-            cur = [] if s == f"[[{header}]]" else None
-            if cur is not None:
-                out.append(cur)
-            continue
-        if cur is not None:
-            cur.append(s)
+def today():
+    """Test için değiştirilebilir bugün."""
+    return datetime.date.today()
+
+
+def allowlist_tables(node, path=""):
+    """gitleaks yapılandırmasında (iç içe de olsa) her `allowlist`/`allowlists` tablosu: (yol, tablo)."""
+    out = []
+    if isinstance(node, dict):
+        for k, v in node.items():
+            here = f"{path}.{k}" if path else k
+            if k in ("allowlist", "allowlists"):
+                for t in (v if isinstance(v, list) else [v]):
+                    if isinstance(t, dict):
+                        out.append((here, t))
+            out += allowlist_tables(v, here)
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            out += allowlist_tables(v, f"{path}[{i}]")
     return out
+
+
+def check_toml_exemptions(root, today):
+    """`.gitleaks.toml` ve `osv-scanner.toml` muafiyetleri: GERÇEK TOML ayrıştırması (regex değil)."""
+    problems = []
+
+    def load(rel):
+        p = root / rel
+        if not p.is_file():
+            problems.append((rel, "yok"))
+            return None
+        try:
+            return tomllib.loads(p.read_text(encoding="utf-8"))
+        except tomllib.TOMLDecodeError as e:
+            problems.append((rel, f"geçersiz TOML: {e}"))
+            return None
+
+    gl = load(".gitleaks.toml")
+    if gl is not None:
+        for where, table in allowlist_tables(gl):
+            desc = table.get("description")
+            if not (isinstance(desc, str) and len(desc.strip()) >= 8):
+                problems.append((".gitleaks.toml", f"muafiyet `{where}` kendi `description` gerekçesini taşımıyor"))
+    if (root / ".gitleaksignore").exists():
+        problems.append((".gitleaksignore", "var: parmak izi muafiyeti gerekçesiz ve sınırsızdır; `.gitleaks.toml` allowlist (gerekçeli) kullan"))
+
+    osv = load("osv-scanner.toml")
+    if osv is not None:
+        if osv.get("PackageOverrides"):
+            problems.append(("osv-scanner.toml", "`PackageOverrides` yasak (paket tümden muaf tutulamaz; `IgnoredVulns` gerekçeli kullan)"))
+        limit = today + datetime.timedelta(days=MAX_EXEMPTION_DAYS)
+        for e in osv.get("IgnoredVulns", []):
+            who = e.get("id", "?")
+            if "id" not in e:
+                problems.append(("osv-scanner.toml", "IgnoredVulns girişinde `id` yok"))
+            until = e.get("effectiveUntil")
+            if "ignoreUntil" in e and until is None:
+                problems.append(("osv-scanner.toml", f"{who}: kullanımdan kalkmış `ignoreUntil`; `effectiveUntil` kullan"))
+            elif not isinstance(until, (datetime.date, datetime.datetime)):
+                problems.append(("osv-scanner.toml", f"{who}: `effectiveUntil` (süreli muafiyet) yok"))
+            else:
+                d = until.date() if isinstance(until, datetime.datetime) else until
+                if d > limit:
+                    problems.append(("osv-scanner.toml", f"{who}: `effectiveUntil` {d} bugünden {MAX_EXEMPTION_DAYS} günden uzak"))
+            reason = e.get("reason")
+            if not (isinstance(reason, str) and len(reason.strip()) >= 20):
+                problems.append(("osv-scanner.toml", f"{who}: dolu `reason` (≥20 karakter) yok"))
+    return problems
 
 
 def check_repo_files(root):
@@ -216,6 +310,11 @@ def check_repo_files(root):
             problems.append((".github/dependabot.yml", "`version: 2` yok"))
         if not re.search(r'package-ecosystem:\s*["\']?github-actions["\']?\s*$', dep, re.M):
             problems.append((".github/dependabot.yml", "`github-actions` ekosistemi yok (SHA pinleri çürür)"))
+        if yaml is not None:
+            try:
+                yaml.safe_load(dep)
+            except yaml.YAMLError as e:
+                problems.append((".github/dependabot.yml", f"geçersiz YAML: {str(e).splitlines()[0]}"))
         n_eco = len(re.findall(r"package-ecosystem:", dep))
         n_sched = len(re.findall(r"^\s+schedule:\s*$", dep, re.M))
         if n_sched < n_eco:
@@ -242,30 +341,7 @@ def check_repo_files(root):
     elif EMAIL.search(sec):
         problems.append(("SECURITY.md", "e-posta adresi var (rol/GitHub kanalı kullanılır)"))
 
-    gl = read(".gitleaks.toml")
-    if gl is None:
-        problems.append((".gitleaks.toml", "yok"))
-    else:
-        live = "\n".join(l for l in gl.splitlines() if not l.strip().startswith("#"))
-        n_allow = len(re.findall(r"^\s*\[\[?[^\]\n]*allowlist[^\]\n]*\]\]?\s*$", live, re.M | re.I))
-        n_desc = len(re.findall(r"^\s*description\s*=\s*\"[^\"\n]{8,}\"", live, re.M))
-        if n_allow and n_desc < n_allow:
-            problems.append((".gitleaks.toml", f"{n_allow} muafiyet tablosundan {n_desc} tanesinde gerekçe (description) var"))
-
-    osv = read("osv-scanner.toml")
-    if osv is None:
-        problems.append(("osv-scanner.toml", "yok"))
-    else:
-        for blk in toml_blocks(osv, "IgnoredVulns"):
-            body = "\n".join(blk)
-            vid = re.search(r'^id\s*=\s*"([^"]+)"', body, re.M)
-            who = vid.group(1) if vid else "?"
-            if not vid:
-                problems.append(("osv-scanner.toml", "IgnoredVulns girişinde `id` yok"))
-            if not re.search(r"^effectiveUntil\s*=\s*\d{4}-\d{2}-\d{2}", body, re.M):
-                problems.append(("osv-scanner.toml", f"{who}: `effectiveUntil` (süreli muafiyet) yok"))
-            if not re.search(r'^reason\s*=\s*"[^"\n]{20,}"', body, re.M):
-                problems.append(("osv-scanner.toml", f"{who}: dolu `reason` (≥20 karakter) yok"))
+    problems += check_toml_exemptions(root, today())
 
     sy = read(".github/workflows/security.yml")
     if sy is None:
