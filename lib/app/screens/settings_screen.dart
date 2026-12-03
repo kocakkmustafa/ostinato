@@ -290,7 +290,13 @@ class _LanguageSettings extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        kicker(localized(context, "Language", "Dil")),
+        // Başlık kendi genişliğinde (Column.stretch onu tüm satıra yayardı):
+        // anlamsal düğüm yalnız 3 harfi sarar, kontrast örnekleyicisi metin
+        // piksellerini görür (OST-251; görünüm değişmez, yalnız düğüm kutusu).
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: kicker(localized(context, "Language", "Dil")),
+        ),
         const SizedBox(height: 10),
         Semantics(
           label: localized(context, "Language", "Dil"),
