@@ -790,8 +790,10 @@ class _NoticeCard extends StatelessWidget {
         null,
       ),
     };
+    // SingleChildScrollView: 3,0x yazı ölçeğinde başlık + gövde kalan yüksekliği
+    // aşar (360×640'ta 246 px); sığarken ortalı kalır, sığmazsa kaydırılır.
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           key: Key(key),

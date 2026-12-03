@@ -14,6 +14,15 @@ import '../ui_copy.dart';
 import 'test_flow_copy.dart';
 import 'test_flow_store.dart';
 
+/// AppBar başlığı tek satırdır (AppBar kendi `softWrap: false` + üç nokta
+/// stilini uygular) ve uzun dil/büyük yazıda metni KIRPAR. Metin hiç
+/// kırpılmasın diye başlık sığacak kadar küçülür (`scaleDown`; büyütmez).
+Widget _fitTitle(String text) => FittedBox(
+  fit: BoxFit.scaleDown,
+  alignment: AlignmentDirectional.centerStart,
+  child: Text(text),
+);
+
 /// Runs a checkpoint part by part (Yönetim 2026-11-03): each part uses an
 /// existing measured path (drill screen, clapping practice loop) or an
 /// unmeasured self-check (singing). A failed part is repeated alone; results
@@ -116,7 +125,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     final next = _next;
     return Scaffold(
       backgroundColor: palette.surface,
-      appBar: AppBar(title: Text(widget.lesson.title.of(context))),
+      appBar: AppBar(title: _fitTitle(widget.lesson.title.of(context))),
       body: SafeArea(
         child: results == null
             ? const Center(child: OstinatoBusy())
@@ -253,7 +262,7 @@ class _SelfCheckPartState extends State<_SelfCheckPart> {
     final palette = OstinatoPalette.of(context);
     return Scaffold(
       backgroundColor: palette.surface,
-      appBar: AppBar(title: Text(widget.part.title.of(context))),
+      appBar: AppBar(title: _fitTitle(widget.part.title.of(context))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
