@@ -160,8 +160,10 @@ def const_text_file(text):
 def git_show_head(path):
     """`git show HEAD:<path>` metni; yoksa/başarısızsa None (kural kapalı = eski fail-closed davranış)."""
     try:
+        # text=True: evrensel satır sonu (`\r`/`\r\n` → `\n`), yani yorum arkasına gizlenen yalın `\r` yeni satır olur
+        # ve tanınmayan satır olarak kuralı kapatır; UTF-8 dışı bayt çökertmez (errors=replace → kod karakteri tanınmaz).
         r = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, text=True,
-                           encoding="utf-8", errors="replace", newline="", check=False)
+                           encoding="utf-8", errors="replace", check=False)
     except OSError:
         return None
     return r.stdout if r.returncode == 0 else None

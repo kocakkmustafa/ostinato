@@ -3,6 +3,8 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -511,6 +513,27 @@ class CheckCoverageTest(unittest.TestCase):
         }
         for name, inner in ok.items():
             self.assertTrue(cc.const_text_file(self.in_list(*inner)), name)
+
+    def test_git_show_head_really_runs_and_fails_closed(self):
+        # Gözden geçiren (tur 2): newline= anahtarı git_show_head'i her çağrıda çökertiyordu ve hiçbir test gerçek
+        # çağrı yapmıyordu. Burada GERÇEK git show çalışır (testin kendi dosyası HEAD'de var).
+        here = Path(__file__).resolve().parent
+        text = subprocess.run(["git", "-C", str(here), "ls-files", "--error-unmatch", "check_coverage.py"],
+                              capture_output=True, text=True, check=False)
+        self.assertEqual(text.returncode, 0, "önkoşul: tools/check_coverage.py izleniyor")
+        old = Path.cwd()
+        try:
+            os.chdir(here.parent)
+            got = cc.git_show_head("tools/check_coverage.py")
+            self.assertIsInstance(got, str)
+            self.assertIn("def git_show_head", got)
+            self.assertIsNone(cc.git_show_head("tools/yok_boyle_bir_dosya.dart"))
+        finally:
+            os.chdir(old)
+
+    def test_same_line_open_bracket_arms_are_each_rejected(self):
+        for body in ("    a {1},", "    a [1],", "    a (1),", "    'a' {1},", "    ) (1),"):
+            self.assertFalse(cc.const_text_file(self.in_list(body)), body)
 
     def test_remaining_hardening_cases(self):
         self.assertFalse(cc.const_text_file(self.COPY.replace("}\n", "", 1)[: -2]), "kapanmayan sınıf")
