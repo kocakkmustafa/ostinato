@@ -1,0 +1,45 @@
+# Boyut bütçesi kapısı (OST-127 · H-36 + ek 1)
+
+Release paketinin boyutu sessizce şişmesin diye her release derlemesi (Android AAB, iOS Runner.app) ölçülür ve `tools/size_baseline.v1.json` içindeki tavanlarla karşılaştırılır. Aşım ya da okunamayan ölçüm CI işini kırar. Kapı gevşetilmez; sıkılaştırmak (tavan indirmek) serbesttir.
+
+## Parçalar
+| Parça | Görev |
+| --- | --- |
+| `tools/check_size_budget.py` | Taban dosyasını doğrular, tavanı kuraldan yeniden hesaplar, ölçümü tavanla ve (`--base-baseline` ile) main'deki tabanla karşılaştırır. Çıkış 0 yeşil · 1 kırmızı · 2 okunamadı/bozuk/boş. |
+| `tools/measure_bundle_sizes.py` | CI'da zaten üretilen artefaktı ölçüm JSON'una çevirir. Ek derleme yok. |
+| `tools/ci_size_budget.sh` | İki release işinin son adımı: ölç, main'in tabanını al, kapıyı koş. |
+| `tools/size_baseline.v1.json` | Satırlar, tavanlar, `exceptions[]`. |
+| Öz-testler | `test_check_size_budget.py`, `test_measure_bundle_sizes.py`, `test_size_budget_ci_wiring.py` (adım/betik/kapı satırı silinirse kırmızı). Hepsi `run_gates.sh --set py` içindedir. |
+
+## Taban ve kural
+K6 değişmez. Taban noktaları: T1 = `release/1.0.2+11` (4f399e7f), T2 = `main` (817e595e).
+
+| Tür | Kural | Not |
+| --- | --- | --- |
+| toplam (`total`) | T1 × 1,10 (yukarı yuvarla) | bugün aşan toplam satır yalnız geçerli bir istisnayla geçer |
+| bileşen (`component`) | T2 × 1,10 | |
+| donuk (`frozen`) | T2 × 1,00 | l10n katalogları, poz/kamera yığını (mediapipe + model) |
+
+- Tavan her çalıştırmada kuraldan yeniden hesaplanır; dosyadaki `ceiling_bytes` elle değiştirilmişse KIRMIZI.
+- Main'deki tabana göre kayıtsız tavan artışı KIRMIZI; tek izin yeni, geçerli bir istisnadır.
+- İstisna (`exceptions[]`): bilet + gerekçe (≥ 20 karakter) + tarih; tavanı bugünkü T2'yi (+%0) aşamaz ve yalnız iner.
+- Ölçüm satırı eksik, bilinmeyen ya da ölçüm boşsa çıkış 2 (yeşil görünmez).
+- Ölçülen tavan değerinin %95'inin altına inen satır için "RATCHET" notu basılır: tavan düşürülebilir.
+
+## Ölçüm tanımı
+- **Android:** AAB dosya boyutu (`android.aab_total`); bileşenler zip `compress_size` (`unzip -v` ile aynı sayı): `libapp.so`, `libflutter.so`, `libostinato_native.so` (arm64-v8a), l10n katalogları toplamı, poz/kamera yığını.
+- **iOS:** `Runner.app` içindeki düz dosya baytları toplamı (`find -type f` eşdeğeri, sembolik bağlar sayılmaz) ve `ostinato_native.framework`.
+- **Sınır:** iOS satırı, mağazanın gösterdiği indirme boyutu (App Thinning) DEĞİL, `.app` içinde görünen bayttır; imzasız ölçülemeyen gerçek indirme boyutu ayrı kayıttır (Orchestration mağaza kaydı).
+
+## Bugünkü durum (T2)
+- `ios.runner_app_total`: T2 (87 020 925) kural tavanını (85 967 561) aşıyor → istisna (OST-127, 2026-12-03), tavan 87 020 925 (+%0). Tavan yalnız iner.
+- Üç Android indirme satırı (`android.download_arm64`, `_armeabi_v7a`, `_x86_64`) yerel/H1 ölçümüdür (`measured_in: local`); CI'da okunmaz. T2 değerleri kural tavanını aşıyor ve **kayıtsızdır**: istisna YAZILMADI, karar Orchestration'ındır.
+- Poz/kamera yığını T1 ile T2'de aynı (12 668 833): tavan +%0.
+- B4 çelişki kaydı: indirme satırları (`measured_in: local`) için T2 > kural tavanı olduğundan CI kapısı bu satırlara bakmaz; çelişki çözülene dek kayıt burada tutulur.
+- Taban değerlerinin `source` alanı şimdilik `local` (geçici): ilk CI koşusunun ölçümüyle "commit 2" olarak yazılır (CI NDK'si yerelden farklı olabilir).
+
+## Yeniden ölçme ve aşım süreci
+1. Kapı kırmızıysa önce paketi küçültmeyi dene (kullanılmayan varlık, dil katalogları, kod).
+2. Aşım ürün gereğiyse yalnız toplam satır için bir istisna açılır: bilet, gerekçe, tarih, tavan ≤ bugünkü T2. Bileşen/donuk satırlar için istisna yoktur.
+3. Tabanı yenilemek (yeni T1/T2) bir Orchestration kararıdır; elle tavan yükseltmek kırmızıdır.
+4. Ölçüm CI'dan okunur; yerel ölçüm yalnız tahmindir.
