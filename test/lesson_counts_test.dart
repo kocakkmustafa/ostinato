@@ -17,6 +17,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 
 typedef Counts = ({int lessons, int tests});
@@ -26,6 +27,13 @@ const Map<String, Counts> _expected = {
   'gtr': (lessons: 236, tests: 4),
   'ear': (lessons: 49, tests: 1),
 };
+
+/// The posture lessons of `guitar.foundations` (assets/content/library.json):
+/// the user reaches them from the Library (guitar card -> course list) but
+/// they are NOT part of the course catalogue count (Orchestration, H-19
+/// addendum 2026-12-03): outside says "N lessons, M level tests; also 10
+/// posture lessons", never one summed total.
+const int _postureLessons = 11;
 
 final RegExp _testFile = RegExp(r'-test(-[ab])?\.json$');
 
@@ -69,12 +77,44 @@ void main() {
         expect(await _loaded(course), _onDisk(course));
       });
 
+      // "In the file" is not "the user can open it": the course list screen
+      // builds level -> unit -> lesson from the catalogue and has no filter
+      // (no `where`, no hidden availability). Every loaded lesson must sit in
+      // exactly one unit of one level, i.e. in the list.
+      test('every loaded lesson is listed (level -> unit -> lesson)', () async {
+        final catalog = await V1CourseCatalog.load(course: course);
+        final listed = [
+          for (final level in catalog.levels)
+            for (final unit in level.units)
+              for (final lesson in unit.lessons) lesson.id,
+        ];
+        expect(listed.length, catalog.lessons.length);
+        expect(listed.toSet(), catalog.lessons.map((l) => l.id).toSet());
+        // Every unit is either a module or a level test, never both.
+        final testUnits = catalog.units.where((u) => u.isTest);
+        expect(testUnits, isNotEmpty);
+        for (final u in testUnits) {
+          expect(u.module, isNull, reason: u.id);
+        }
+      });
+
       test('runtime count == the expected count (N lessons + M tests)',
           () async {
         expect(await _loaded(course), _expected[course]);
       });
     });
   }
+
+  test('the 10 posture lessons are counted apart, never in the total', () async {
+    final repo = await ContentRepository.load();
+    final guitar = repo.disciplines.singleWhere((d) => d.id == 'guitar');
+    final posture = guitar.courses.expand((c) => c.lessons).toList();
+    expect(posture.length, _postureLessons);
+    // Not one of them is a catalogue lesson (their ids are not in content/v1).
+    final gtr = await V1CourseCatalog.load(course: 'gtr');
+    final ids = gtr.lessons.map((l) => l.id).toSet();
+    expect(posture.where((l) => ids.contains(l.id)), isEmpty);
+  });
 
   test('both open courses together', () async {
     final gtr = await _loaded('gtr');
