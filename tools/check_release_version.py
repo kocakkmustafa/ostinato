@@ -20,8 +20,10 @@ Kurallar (pubspec.yaml `version: X.Y.Z+B`):
      "sürüm adayı değil" satırıyla atlanır (çıkış 0).
   9. (OST-219, KARAR H-42) Mağaza kaydının kaynağı: depoya commit'li `docs/release/store-builds.v1.json`
      (BİRİNCİL; CI'da bunu okur) — `{"read_date": "YYYY-MM-DD", "ios": [...], "android": [...]}`.
-     `STORE_BUILDS_JSON` (ortam değişkeni) İKİNCİL: kayıt dosyası varsa o da okunur ve build listeleri BİRLEŞTİRİLİR
-     (en sıkı değer; env kaydı zayıflatamaz, daha yeni bir kayıt da sessizce ezilmez); kayıt yoksa env tek başına geçerli.
+     `STORE_BUILDS_JSON` (ortam değişkeni) İKİNCİL: kayıt dosyası varsa o da okunur ve YALNIZ build çıtasını
+     YÜKSELTEBİLİR (en sıkı değer); kayıt kendi başına TAMAM olmalıdır (iki mağaza da dolu; eksiği env doldurmaz);
+     env kaydı zayıflatamaz, daha yeni bir kayıt da sessizce ezilmez; kayıt yoksa env tek başına geçerli.
+     Kopuk symlink/dizin "kayıt yok" sayılmaz (okunamadı, çıkış 2); env'e düşülmez.
      `read_date` (UTC) aday kipte ZORUNLU: yok/biçimsiz/GELECEK tarihli → çıkış 2; bugünden 7 günden eskiyse KIRMIZI (1).
      Tarih ve 7 gün kuralı kayıttan gelir (kayıt varsa env'in tarihi kural belirlemez). Bozuk kayıt env'e DÜŞMEZ (2).
      Açık `--store-builds` bayrağı eski sözleşmede kalır (tarih istemez; CI bayrak vermez). Tarih denetimi yalnız
@@ -175,28 +177,30 @@ def parse_read_date(data, label):
 
 
 def read_store_source(root, env):
-    """Aday kipte mağaza kaynağı → (store, read_date, notlar); kaynak hiç yoksa (None, None, []).
+    """Aday kipte mağaza kaynağı → (birincil, ikincil_liste, read_date, notlar); kaynak yoksa (None, [], None, []).
 
-    OST-219 (H-42): depodaki kayıt BİRİNCİL; `STORE_BUILDS_JSON` (env) İKİNCİL. İkisi de varsa build listeleri
-    BİRLEŞTİRİLİR (en sıkı değer) ve tarih/7 gün kuralı kayıttan gelir. Bozuk kayıt env'e düşmez (Unreadable).
+    OST-219 (H-42): depodaki kayıt BİRİNCİL; `STORE_BUILDS_JSON` (env) İKİNCİL. Birincil kendi başına TAMAM olmalı
+    (iki mağaza da dolu; eksiği env kapatamaz); ikincil yalnız build çıtasını YÜKSELTEBİLİR (en sıkı değer).
+    Tarih/7 gün kuralı kayıttan gelir. Bozuk kayıt env'e düşmez (Unreadable); kopuk bağlantı "yok" sayılmaz.
     """
     record = Path(root) / STORE_RECORD_REL
     env_path = (env.get("STORE_BUILDS_JSON") or "").strip()
     notes = []
-    if record.exists():
+    if os.path.lexists(record):  # kopuk symlink da "var" (okunamaz → 2); `exists()` onu "yok" sayıp env'e düşürürdü
         rdata, store = _parse_store(record, STORE_RECORD_REL)
         read_date = parse_read_date(rdata, STORE_RECORD_REL)
+        secondary = []
         if env_path:
             _, env_store = _parse_store(env_path, "STORE_BUILDS_JSON")
-            store = {k: store[k] + env_store[k] for k in ("ios", "android")}
+            secondary.append(env_store)
             notes.append("ℹ️ mağaza kaydı: kayıt birincil + STORE_BUILDS_JSON da okundu, en sıkı değer kullanıldı "
-                         "(tarih ve 7 gün kuralı kayıttan)")
-        return store, read_date, notes
+                         "(tarih ve 7 gün kuralı kayıttan; eksik mağazayı env doldurmaz)")
+        return store, secondary, read_date, notes
     if env_path:
         edata, store = _parse_store(env_path, "STORE_BUILDS_JSON")
         notes.append(f"ℹ️ mağaza kaydı: {STORE_RECORD_REL} yok; ikincil kaynak STORE_BUILDS_JSON kullanıldı")
-        return store, parse_read_date(edata, "STORE_BUILDS_JSON"), notes
-    return None, None, notes
+        return store, [], parse_read_date(edata, "STORE_BUILDS_JSON"), notes
+    return None, [], None, notes
 
 
 def freshness_violation(read_date):
@@ -225,14 +229,21 @@ def violations(version, build, releases, store=None, candidate=False):
             out.append(f"sürüm adayında mağaza geri okuma kanıtı yok ({STORE_RECORD_REL} ya da --store-builds ZORUNLU; "
                        f"K10: mağaza = depo = makbuz)")
     else:
-        for name in ("ios", "android"):
-            builds = store.get(name) or []
-            if not builds:
-                if candidate:
-                    out.append(f"mağaza geri okuması {name} için build içermiyor (sürüm adayında ZORUNLU)")
-                continue
-            if build <= max(builds):
-                out.append(f"build {build} ≤ mağaza {name} son build {max(builds)}; build KESİN büyük olmalı")
+        out += store_violations(build, store, candidate)
+    return out
+
+
+def store_violations(build, store, candidate):
+    """Bir mağaza kaynağına karşı build kuralı (kesin büyük); aday kipte iki mağaza da dolu olmalı."""
+    out = []
+    for name in ("ios", "android"):
+        builds = store.get(name) or []
+        if not builds:
+            if candidate:
+                out.append(f"mağaza geri okuması {name} için build içermiyor (sürüm adayında ZORUNLU)")
+            continue
+        if build <= max(builds):
+            out.append(f"build {build} ≤ mağaza {name} son build {max(builds)}; build KESİN büyük olmalı")
     return out
 
 
@@ -285,17 +296,22 @@ def main(argv):
         # Kaynak (OST-219, H-42): açık bayrak eski sözleşmede (tarih istemez); aday kipte depodaki kayıt BİRİNCİL,
         # STORE_BUILDS_JSON İKİNCİL (ikisi de varsa en sıkı değer; tarih/7 gün kuralı kayıttan).
         flag_path = opt("--store-builds")
-        store, read_date, notes = None, None, []
+        store, secondary, read_date, notes = None, [], None, []
         if flag_path:
             store = load_store_builds(flag_path)
+            if auto and os.path.lexists(root / STORE_RECORD_REL):
+                notes.append(f"ℹ️ açık --store-builds verildi (eski sözleşme, tarih istemez): {STORE_RECORD_REL} "
+                             f"ağaçta var ama kayıt okunmadı")
         elif auto:
-            store, read_date, notes = read_store_source(root, os.environ)
+            store, secondary, read_date, notes = read_store_source(root, os.environ)
     except (Unreadable, OSError) as e:
         print(f"⛔ sürüm bekçisi okunamadı: {e} — yeşil SAYILMAZ")
         return 2
     for line in notes:
         print(line)
     bad = violations(version, build, releases, store, candidate=candidate)
+    for extra in secondary:  # ikincil kaynak yalnız çıtayı yükseltir; eksikliği tamamlamak onun işi değil
+        bad += [m for m in store_violations(build, extra, False) if m not in bad]
     if read_date is not None:
         stale = freshness_violation(read_date)
         if stale:
