@@ -62,8 +62,16 @@ _STR_MASK = "\x01"  # maskelenmiş dizge literali; tanımlayıcı/sayı karakter
 _CONST_FRAGMENT_CHARS = re.compile(r"^[\s\x01\d.,:\-\[\](){}A-Za-z_]*$")
 
 
-def _const_fragment_depth(frag, depth):
-    """Sabit başlatıcı parçası ('static const … = <parça>' ya da iç satır) tanınırsa yeni parantez derinliği, yoksa None.
+_CONST_KEYWORDS = re.compile(
+    # Yalnız ayrılmış sözcükler. `late/get/set/show/hide/part/static/await…` Dart'ta tanımlayıcı olabilir (sabit adı
+    # `late` gibi); tek başına bir ifade kurmazlar — bildirim olarak (`late String x;`, `get`) satır başında DECL'de ve
+    # yan yana kuralıyla (`\w\s+\w`) zaten reddedilir.
+    r"\b(?:if|else|for|while|do|in|is|as|new|throw|return|switch|case|default|var|final|void|this|super|try|"
+    r"catch|with|extends|enum|class|assert|break|continue|rethrow)\b")
+
+
+def _const_fragment_depth(frag, depth, prev=""):
+    """Sabit başlatıcı parçası ('static const … = <parça>' ya da iç satır) tanınırsa (yeni derinlik, son simge), yoksa None.
 
     Tanınan: dizge literalleri (tek satır, `$` yok), sayılar, tanımlayıcılar/yayma (`...ad`), `true/false/null`,
     virgül/iki nokta, parantez/köşeli/süslü kümeler, satır sonu `// yorum`. Çağrı parantezi (`ad(`), `=>`, `+`, `?`,
@@ -81,12 +89,24 @@ def _const_fragment_depth(frag, depth):
         return None
     if re.search(r"[\w\x01)\]}]\s*[(\[{]", masked):  # çağrı `ad(`, zincirleme `)(`, dizin `ad[`, `ad {`
         return None
-    if re.search(r"(?<![\w])\.|\.(?![\w])", masked):  # yalnız `a.b` ve `1.5`; başı/sonu açık nokta yok
+    if re.search(r"(?<![\w])\.|\.(?![\w])", masked):  # yalnız sayı noktası (`1.5`); başı/sonu açık nokta yok
+        return None
+    if re.search(r"[A-Za-z_]\w*\s*\.|\b0[xXbB]", masked):  # `a.b` üye erişimi ve onaltılık/ikili sayı da tanınmaz
         return None
     if re.search(r"-(?!\d)", masked):
         return None
     if re.search(r"\w\s+\w|\x01\s*\w|\w\s*\x01|\x01\x01", masked):  # yan yana ifade/bildirim, ham/üç tırnaklı dizge
         return None
+    if _CONST_KEYWORDS.search(masked):  # `if`, `is`, `await`, `while`… tek başına satırda bile tanınmaz
+        return None
+    core = masked.strip()
+    if core:
+        # SATIRLAR ARASI geçiş: önceki satır bir ifadeyi açık bırakmışsa (tanımlayıcı/sayı/dizge/kapanışla bitiyor) bu
+        # satır yalnız kapanışla başlayabilir (ya da dizge ardından dizge); `(`/`[`/`{` ile ya da tanımlayıcıyla
+        # başlayan satır önceki satırın devamı (çağrı/dizin/koleksiyon-if) olabilir → TANINMAZ.
+        if prev and prev not in ",:([{" and core[0] not in ")]}" and not (prev == "\x01" and core[0] == "\x01"):
+            return None
+        prev = core[-1]
     for ch in masked:
         if ch in "([{":
             depth += 1
@@ -96,36 +116,43 @@ def _const_fragment_depth(frag, depth):
                 return None
     if ends != (depth == 0):  # `;` yalnız derinlik 0'a inen son satırda; derinlik 0'da `;` şart
         return None
-    return depth
+    return depth, prev
 
 
 def const_text_file(text):
     """True ⇔ dosyanın HER satırı tanınan sabit kalıp (boş, yorum, import, sınıf başlığı/kapanışı, `static const`
     bildirimi ve başlatıcı satırları) ve dosyada en az bir `const` bildirimi var; tek tanınmayan satır → False."""
+    if "\r" in text:  # Dart `\r`'yi satır sonu sayar, burada satır bölme saymaz → yorum arkasına kod gizlenebilir
+        return False
     depth = classes = decls = 0
+    prev = ""
     for raw in text.split("\n"):
         s = raw.strip()
         if depth > 0:
             if not s or s.startswith("//"):
                 continue
-            depth = _const_fragment_depth(s, depth)
-            if depth is None:
+            got = _const_fragment_depth(s, depth, prev)
+            if got is None:
                 return False
+            depth, prev = got
             continue
         if not s or s.startswith("//") or _CONST_IMPORT.match(s):
             continue
         if _CONST_CLASS.match(s):
+            if classes > 0:  # iç içe sınıf tanınmaz
+                return False
             classes += 1
             continue
         if s == "}" and classes > 0:
             classes -= 1
             continue
         m = _CONST_DECL.match(s)
-        if not m:
+        if not m or (classes > 0 and not s.startswith("static ")):
             return False
-        depth = _const_fragment_depth(m.group("frag"), 0)
-        if depth is None:
+        got = _const_fragment_depth(m.group("frag"), 0, "")
+        if got is None:
             return False
+        depth, prev = got
         decls += 1
     return depth == 0 and classes == 0 and decls > 0
 
@@ -133,7 +160,8 @@ def const_text_file(text):
 def git_show_head(path):
     """`git show HEAD:<path>` metni; yoksa/başarısızsa None (kural kapalı = eski fail-closed davranış)."""
     try:
-        r = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, text=True, check=False)
+        r = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", newline="", check=False)
     except OSError:
         return None
     return r.stdout if r.returncode == 0 else None

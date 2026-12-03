@@ -461,6 +461,72 @@ class CheckCoverageTest(unittest.TestCase):
             self.assertEqual(code, 1, name)
             self.assertNotIn("sabit metin dosyası", msg, name)
 
+    @classmethod
+    def in_list(cls, *inner):
+        return ("abstract final class C {\n  static const UiCopy a = ('x', 'y');\n"
+                "  static const List<UiCopy> l = [\n" + "\n".join(inner) + "\n  ];\n}\n")
+
+    # Gözden geçiren (tur 1): çağrı/dizin/koleksiyon-if/kapanış, ifadeyi SATIRLARA bölünce sabit sanılıyordu.
+    SPLIT_LINES = {
+        "const ctor call split": ("    UiCopy", "    ('a', 'b'),"),
+        "collection-if split": ("    if", "    (flag)", "    'a',"),
+        "index split": ("    xs", "    [0],"),
+        "closure with loop": ("    ()", "    {", "      while", "      (true)", "      {", "      }", "    },"),
+        "spread call split": ("    ...f", "    (1),"),
+        "map value call split": ("    'a': g", "    (1),"),
+        "is split": ("    a", "    is", "    b,"),
+        "await alone": ("    await", "    f,"),
+        "call after name": ("    foo", "    (1),"),
+        "index after name": ("    foo", "    [1],"),
+        "record then record": ("    (1)", "    (2),"),
+        "string then call": ("    'a'", "    (1),"),
+        "member then call": ("    Foo.bar", "    (1),"),
+        "empty call then block": ("    ()", "    {", "    },"),
+        "string then name": ("    'a'", "    b,"),
+        "name then name": ("    a", "    b,"),
+        "name then string": ("    a", "    'b',"),
+        "closer then open": ("    (1)", "    [2],"),
+        "hidden by CR": ("    'a', // c\r    evil(),",),
+        "keyword alone": ("    in", "    xs,"),
+        "else alone": ("    else", "    'a',"),
+    }
+
+    def test_split_line_forms_do_not_look_const_and_close_the_rule(self):
+        for name, inner in self.SPLIT_LINES.items():
+            text = self.in_list(*inner)
+            self.assertFalse(cc.const_text_file(text), name)
+            code, msg = self.run_copy(text)
+            self.assertEqual(code, 1, name)
+            self.assertNotIn("sabit metin dosyası", msg, name)
+
+    def test_genuine_multiline_const_forms_stay_recognized(self):
+        ok = {
+            "records on lines": ("    (", "      'a',", "      'b',", "    ),", "    ('c', 'd'),"),
+            "strings adjacent across lines": ("    ('a'", "     'b', 'c'),"),
+            "last element without comma": ("    a,", "    ...l"),
+            "nested list": ("    [", "      'a',", "    ],", "    [],"),
+            "map entries": ("    {", "      'k': 'v',", "      'k2': a,", "    },"),
+            "comment lines inside": ("    // note", "    a, // tail", "    // more", "    'b',"),
+            "numbers": ("    1,", "    -2,", "    3.5,"),
+        }
+        for name, inner in ok.items():
+            self.assertTrue(cc.const_text_file(self.in_list(*inner)), name)
+
+    def test_remaining_hardening_cases(self):
+        self.assertFalse(cc.const_text_file(self.COPY.replace("}\n", "", 1)[: -2]), "kapanmayan sınıf")
+        self.assertFalse(cc.const_text_file(self.COPY.replace("static const int max = 3;", "static const int max = a..b;")))
+        self.assertFalse(cc.const_text_file(self.COPY.replace("static const int max = 3;", "static const double max = .5;")))
+        self.assertFalse(cc.const_text_file(self.COPY.replace("static const int max = 3;", "static const int max = -a;")))
+        self.assertFalse(cc.const_text_file(self.COPY.replace("static const int max = 3;", "static const int max = 0x1F;")))
+        self.assertFalse(cc.const_text_file(self.COPY.replace("static const int max = 3;", "static const int max = a.b;")))
+        self.assertFalse(cc.const_text_file(self.in_list("    ...", "    a,")), "yayma yalnız tanımlayıcıyla")
+        self.assertFalse(cc.const_text_file(self.in_list("    ...(a),")), "yayma çağrı/ifade ile")
+        self.assertFalse(cc.const_text_file(self.COPY.replace("  /// Mic body.\n", "  /// Mic body.\n  class Inner {\n  }\n")),
+                         "iç içe sınıf")
+        self.assertFalse(cc.const_text_file(self.COPY.replace("  static const int max = 3;", "  const int max = 3;")),
+                         "sınıf içinde static'siz const")
+        self.assertTrue(cc.const_text_file("const String top = 'a';\n"), "üst düzey const static istemez")
+
     def test_const_file_recognizer_accepts_only_the_recognized_shapes(self):
         self.assertTrue(cc.const_text_file(self.COPY))
         self.assertFalse(cc.const_text_file(""), "boş dosya taranacak şey değil")
