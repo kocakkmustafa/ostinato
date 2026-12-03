@@ -52,3 +52,11 @@ are carried separately. App and vendor Android production files match V2a.
 This integration has source-byte checks only. Historical standalone plugin,
 Robolectric, and Dart results do not validate the combined canonical app.
 Practice acquisition, native video admission, and shipping media remain closed.
+
+OST-249 · 2026-12-03: `video_player_android-2.12.2/android/build.gradle.kts`
+raises the test-only dependency `org.robolectric:robolectric` from 4.16 to 4.17
+(MIT; first release supporting SDK 37) so the vendored JVM unit tests compile
+against the SDK 37 `android.jar` (`cannot access FingerprintManager`). It is a
+`testImplementation` dependency: it does not enter the shipped package, and
+`compileSdk` is unchanged. `UPSTREAM-SHA256.json` stays the original upstream
+inventory; this file now differs from it intentionally.
