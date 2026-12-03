@@ -69,7 +69,9 @@ final class _FailingChecks implements V1LessonChecks {
 
 Future<void> _settleRealIo(WidgetTester t, Finder until) async {
   for (var i = 0; i < 200 && until.evaluate().isEmpty; i++) {
-    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
+    await t.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 5)),
+    );
     await t.pump();
   }
 }
@@ -98,7 +100,8 @@ void main() {
     expect(
       t.takeException(),
       isNull,
-      reason: 'the failing second Future must not surface as an unhandled '
+      reason:
+          'the failing second Future must not surface as an unhandled '
           'error',
     );
     // A load failure keeps the course readable with empty progress.
@@ -160,8 +163,9 @@ void main() {
         findsOneWidget,
       );
       expect(
-        File('${dir.path}/v1_practice_progress.v1.json.corrupt-2026-12-03')
-            .existsSync(),
+        File(
+          '${dir.path}/v1_practice_progress.v1.json.corrupt-2026-12-03',
+        ).existsSync(),
         isTrue,
       );
       expect(
@@ -170,8 +174,9 @@ void main() {
       );
 
       // Reopen the list: files are healthy now, the notice does not return.
-      ScaffoldMessenger.of(t.element(find.byType(Scaffold).first))
-          .removeCurrentSnackBar();
+      ScaffoldMessenger.of(
+        t.element(find.byType(Scaffold).first),
+      ).removeCurrentSnackBar();
       await t.pumpAndSettle();
       await t.pumpWidget(const SizedBox());
       await t.pumpWidget(screen());

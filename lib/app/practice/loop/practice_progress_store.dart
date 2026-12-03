@@ -156,12 +156,15 @@ Future<Map<String, T>> _loadOrQuarantine<T>(
   return {};
 }
 
-final RegExp _corruptName = RegExp(r'\.corrupt-(\d{4}-\d{2}-\d{2})(?:-(\d+))?$');
+final RegExp _corruptName = RegExp(
+  r'\.corrupt-(\d{4}-\d{2}-\d{2})(?:-(\d+))?$',
+);
 
 Future<void> _quarantine(File file, DateTime at) async {
   final u = at.toUtc();
   String two(int v) => v.toString().padLeft(2, '0');
-  final stamp = '${u.year.toString().padLeft(4, '0')}-${two(u.month)}-${two(u.day)}';
+  final stamp =
+      '${u.year.toString().padLeft(4, '0')}-${two(u.month)}-${two(u.day)}';
   final base = file.uri.pathSegments.last;
   final copies = <(String, int, File)>[];
   await for (final entry in file.parent.list(followLinks: false)) {
@@ -176,7 +179,9 @@ Future<void> _quarantine(File file, DateTime at) async {
   for (final (date, n, _) in copies) {
     if (date == stamp && n >= next) next = n + 1;
   }
-  final target = File('${file.path}.corrupt-$stamp${next == 1 ? '' : '-$next'}');
+  final target = File(
+    '${file.path}.corrupt-$stamp${next == 1 ? '' : '-$next'}',
+  );
   await file.rename(target.path);
   // The copy just made always stays; older ones are pruned oldest-first so
   // that at most [keptCorruptCopies] remain (also if the clock went back).
@@ -214,12 +219,15 @@ abstract interface class V1PracticeProgress {
 }
 
 final class V1PracticeProgressStore implements V1PracticeProgress {
-  V1PracticeProgressStore({this.directoryProvider, this.accountUserId, this.now})
-    : _operations = AccountDataOperations(() async {
-        final root =
-            await (directoryProvider ?? getApplicationSupportDirectory)();
-        return accountDataDirectory(root, accountUserId);
-      });
+  V1PracticeProgressStore({
+    this.directoryProvider,
+    this.accountUserId,
+    this.now,
+  }) : _operations = AccountDataOperations(() async {
+         final root =
+             await (directoryProvider ?? getApplicationSupportDirectory)();
+         return accountDataDirectory(root, accountUserId);
+       });
 
   final Future<Directory> Function()? directoryProvider;
   final String? accountUserId;
@@ -253,9 +261,7 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
         for (final item in decoded['records'] as List<dynamic>) {
           final r = V1PracticeRecord.fromJson(item as Map<String, dynamic>);
           if (result.containsKey(r.lessonId) || r.runs < 0) {
-            throw const FormatException(
-              'Duplicate or invalid practice record',
-            );
+            throw const FormatException('Duplicate or invalid practice record');
           }
           result[r.lessonId] = r;
         }

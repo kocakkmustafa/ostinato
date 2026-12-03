@@ -65,11 +65,7 @@ final _specs = <_Spec>[
         now: () => _day,
       ),
     ),
-    const {
-      'lessonId': 'a',
-      'runs': 1,
-      'evidence': 'measured_practice',
-    },
+    const {'lessonId': 'a', 'runs': 1, 'evidence': 'measured_practice'},
   ),
   _Spec(
     'lesson checks',
@@ -119,8 +115,9 @@ void main() {
         expect(file.existsSync(), isFalse, reason: 'bad file moved away');
         expect(corruptCopies(), ['${spec.file}.corrupt-2026-12-03']);
         expect(
-          File('${dir.path}/${spec.file}.corrupt-2026-12-03')
-              .readAsStringSync(),
+          File(
+            '${dir.path}/${spec.file}.corrupt-2026-12-03',
+          ).readAsStringSync(),
           content,
           reason: 'bytes kept untouched on the device',
         );
@@ -162,14 +159,17 @@ void main() {
         await expectQuarantined(_envelope([spec.good, spec.good]));
       });
 
-      test('a valid file is NOT quarantined and the notice stays off', () async {
-        file.writeAsStringSync(_envelope([spec.good]));
-        final loaded = await spec.make(dir).load();
-        expect(loaded, isNotEmpty);
-        expect(file.existsSync(), isTrue);
-        expect(corruptCopies(), isEmpty);
-        expect(V1ProgressQuarantineNotice.takePending(), isFalse);
-      });
+      test(
+        'a valid file is NOT quarantined and the notice stays off',
+        () async {
+          file.writeAsStringSync(_envelope([spec.good]));
+          final loaded = await spec.make(dir).load();
+          expect(loaded, isNotEmpty);
+          expect(file.existsSync(), isTrue);
+          expect(corruptCopies(), isEmpty);
+          expect(V1ProgressQuarantineNotice.takePending(), isFalse);
+        },
+      );
 
       test('a missing file is an empty course, not a quarantine', () async {
         expect(await spec.make(dir).load(), isEmpty);
@@ -200,35 +200,41 @@ void main() {
         );
       });
 
-      test('an unreadable file is an I/O failure: it throws, no quarantine',
-          () async {
-        file.writeAsStringSync(_envelope([spec.good]));
-        await Process.run('chmod', ['000', file.path]);
-        addTearDown(() => Process.run('chmod', ['644', file.path]));
-        final store = spec.make(dir);
-        await expectLater(store.load(), throwsA(isA<FileSystemException>()));
-        expect(corruptCopies(), isEmpty);
-        expect(V1ProgressQuarantineNotice.takePending(), isFalse);
-      }, skip: Platform.environment['USER'] == 'root' ? 'root reads 000' : false);
+      test(
+        'an unreadable file is an I/O failure: it throws, no quarantine',
+        () async {
+          file.writeAsStringSync(_envelope([spec.good]));
+          await Process.run('chmod', ['000', file.path]);
+          addTearDown(() => Process.run('chmod', ['644', file.path]));
+          final store = spec.make(dir);
+          await expectLater(store.load(), throwsA(isA<FileSystemException>()));
+          expect(corruptCopies(), isEmpty);
+          expect(V1ProgressQuarantineNotice.takePending(), isFalse);
+        },
+        skip: Platform.environment['USER'] == 'root' ? 'root reads 000' : false,
+      );
 
-      test('retention: only the newest 3 copies are kept, names stay unique',
-          () async {
-        for (var i = 0; i < 4; i++) {
-          file.writeAsStringSync('{ broken $i');
-          expect(await spec.make(dir).load(), isEmpty);
-        }
-        expect(corruptCopies(), [
-          '${spec.file}.corrupt-2026-12-03-2',
-          '${spec.file}.corrupt-2026-12-03-3',
-          '${spec.file}.corrupt-2026-12-03-4',
-        ]);
-        expect(
-          File('${dir.path}/${spec.file}.corrupt-2026-12-03-4')
-              .readAsStringSync(),
-          '{ broken 3',
-          reason: 'newest copy is the latest bad file',
-        );
-      });
+      test(
+        'retention: only the newest 3 copies are kept, names stay unique',
+        () async {
+          for (var i = 0; i < 4; i++) {
+            file.writeAsStringSync('{ broken $i');
+            expect(await spec.make(dir).load(), isEmpty);
+          }
+          expect(corruptCopies(), [
+            '${spec.file}.corrupt-2026-12-03-2',
+            '${spec.file}.corrupt-2026-12-03-3',
+            '${spec.file}.corrupt-2026-12-03-4',
+          ]);
+          expect(
+            File(
+              '${dir.path}/${spec.file}.corrupt-2026-12-03-4',
+            ).readAsStringSync(),
+            '{ broken 3',
+            reason: 'newest copy is the latest bad file',
+          );
+        },
+      );
 
       test('reset deletes the course file and tmp leftovers only', () async {
         file.writeAsStringSync(_envelope([spec.good]));
@@ -257,8 +263,12 @@ void main() {
           ..createSync(recursive: true);
         final b = Directory('${dir.path}/accounts/$_bob')
           ..createSync(recursive: true);
-        File('${a.path}/${spec.file}').writeAsStringSync(_envelope([spec.good]));
-        File('${b.path}/${spec.file}').writeAsStringSync(_envelope([spec.good]));
+        File(
+          '${a.path}/${spec.file}',
+        ).writeAsStringSync(_envelope([spec.good]));
+        File(
+          '${b.path}/${spec.file}',
+        ).writeAsStringSync(_envelope([spec.good]));
         await spec.make(dir, account: _alice).reset();
         expect(File('${a.path}/${spec.file}').existsSync(), isFalse);
         expect(File('${b.path}/${spec.file}').existsSync(), isTrue);
@@ -283,8 +293,9 @@ void main() {
       final next = await store.recordRun('lesson-1', _summary());
       expect(next.runs, 1);
       expect(
-        File('${dir.path}/v1_practice_progress.v1.json.corrupt-2026-12-03')
-            .existsSync(),
+        File(
+          '${dir.path}/v1_practice_progress.v1.json.corrupt-2026-12-03',
+        ).existsSync(),
         isTrue,
       );
       expect((await store.load()).keys, ['lesson-1']);
