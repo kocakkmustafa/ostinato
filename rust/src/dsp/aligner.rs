@@ -1,9 +1,11 @@
 //! `rhythm/metronome_aligner.dart`'ın BİREBİR portu (OST-064 R2 PR-3).
 //!
 //! Algılanan onset'leri beklenen vuruş zamanlarına eşler. Dart yalnız `Onset.tUs` kullanır;
-//! `Onset` yapısı R3'te (onset) taşınacağından burada onset zamanları `&[i64]` (µs) verilir.
+//! `align` onset zamanlarını `&[i64]` (µs) alır, `align_onsets` (R3-3) `Onset` dilimini kabul eder.
 //! Dart `int` çıkarması VM'de sarar → `wrapping_sub`; sapma `(onset − vuruş) / 1000.0`.
 //! Hata türü yok (Dart fırlatmaz); libm çağrısı yok (yalnız çıkarma, bölme, çarpma, `floor`).
+
+use super::onset::Onset;
 
 /// Notanın vuruşa göre nasıl oturduğu.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -74,6 +76,14 @@ impl MetronomeAligner {
     #[must_use]
     pub fn new(config: AlignerConfig) -> Self {
         Self { config }
+    }
+
+    /// `OnsetDetector` çıktısını doğrudan hizalar (Dart `align(onsets: …)`): yalnız `t_us`
+    /// kullanılır; `align` ile BİREBİR aynıdır (tek doğruluk kaynağı).
+    #[must_use]
+    pub fn align_onsets(&self, onsets: &[Onset], beat_times_us: &[i64]) -> TimingReport {
+        let t_us: Vec<i64> = onsets.iter().map(|o| o.t_us).collect();
+        self.align(&t_us, beat_times_us)
     }
 
     /// Her vuruş sırayla, henüz kullanılmamış en yakın onset'i alır (eşitlikte İLK onset).
