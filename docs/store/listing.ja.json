@@ -1,5 +1,6 @@
 {
   "$doc": "Local translation draft of listing.json (K-6, 2026-10-27): same facts as the EN source at d007b2f, paragraph for paragraph. Not submitted or provider-accepted. Native-speaker, legal and store review remain UNRUN.",
+  "$status": "OST-116 (2026-12-03): Bu dosyanın metin alanları 1.0.3 paketidir (OST-198) ve App Store'daki canlı 1.0.2 metninden bilerek farklıdır; canlıya eşitleme 1.0.3 canlıya çıkınca yapılır (OST-003). Canlı 1.0.2 geri okuması 2026-12-02 tarihlidir (scratch listing-v1). supportUrl/privacyPolicyUrl 2026-12-03 canlı App Store okumasından alındı; adreslerin açıldığı DOĞRULANMADI (site 2026-12-06 11:00'e dek kapalı: Yönetim bilgisi, okuma dosyasında yok). Play listing geri okunmadı.",
   "$storeLocales": {
     "appStoreConnect": "ja",
     "playConsole": "ja-JP"
@@ -18,8 +19,9 @@
     "ios": "カメラへのアクセスは、必要なレッスンで姿勢と手の位置を確認するために使います。映像はこの端末内だけで処理し、保存や送信はしません。",
     "$source": "ios/Runner/ja.lproj/InfoPlist.strings NSCameraUsageDescription (verbatim). iOS: description present, not requested while camera flags are off; Android: no camera permission (tools:node=remove)."
   },
-  "supportUrl": "https://yulalab.com/support",
-  "privacyPolicyUrl": "https://yulalab.com/privacy/motion",
+  "supportUrl": "https://yulalab.com/en/support",
+  "privacyPolicyUrl": "https://yulalab.com/ja/privacy/motion",
+  "$urlWhy": "OST-116 (2026-12-03): supportUrl/privacyPolicyUrl, App Store Connect'teki canlı 1.0.2 kaydından geri okunan değerlerdir (privacyPolicyUrl dil yollu; supportUrl yalnız tr'de /tr/support, diğer dillerde /en/support). ASC'de hazırlıkta 1.0.3 kaydı yok (okuma); paket v2'de adres alanı olmadığı ve adreslerin kalıcı olduğu Orchestration kararıdır (2026-12-03), okuma dosyasında yoktur. Adreslerin açıldığı DOĞRULANMADI (site 2026-12-06 11:00'e dek kapalı: Yönetim bilgisi, bu okumada denenmedi).",
   "$descriptionPlayPaymentParagraph": {
     "$doc": "description = App Store (ASC) 1.0.3 metni; Play metni yalnız bu paragrafta ayrışır (satır 26). Play yüklenirken o satır bununla değiştirilir. Kaynak: scratch/2026-12-01-ostinato-magaza/1.0.3-aciklama-*-14dil.json (OST-003, Orchestration); anadil incelemesi yok.",
     "asc": "お支払いは Apple Account に請求されます。現在の期間が終了する24時間以上前に解約しない限り、メンバーシップは自動更新されます。管理と解約は Apple Account の設定から行えます。",

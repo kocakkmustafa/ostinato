@@ -167,6 +167,9 @@ run "birleşik manifest izin beyaz listesi öz-testi (OST-057)" python3 -B -m un
 run "MUT-A hijyeni (izlenen dosya kirlenmez)" python3 -B -m unittest discover -s tools -p test_gate_mutation_hygiene.py
 run "hasat fikstürü: yeşil + sabotajda kırmızı" python3 -B -m unittest discover -s tools -p test_harvest_source.py
 run "integration_test sonuç denetleyicisi öz-testi (OST-211)" python3 -B -m unittest discover -s tools -p test_check_integration_result.py
+run "Android birim testi: kaynak ↔ pin eşliği + CI adım bağı (OST-129)" python3 -B tools/check_android_unit_results.py --check-sources --check-workflow
+run "Android birim testi sonuç denetleyicisi öz-testi (OST-129; 0 test = kırmızı)" python3 -B -m unittest discover -s tools -p test_check_android_unit_results.py
+run "native XCTest sonuç denetleyicisi öz-testi (OST-129; H1 sonucu yoksa KANIT BEKLİYOR=3)" python3 -B -m unittest discover -s tools -p test_check_native_xctest_result.py
 run_evidence "integration_test H1 sonucu (OST-211; sonuç yoksa 'SONUÇ YOK — D-KT1 bekleniyor')" python3 -B tools/check_integration_result.py --latest
 run "gizlilik manifesti ↔ kod"       python3 tools/validate_privacy_manifest.py
 run "gizlilik kapısı öz-testi"       python3 tools/validate_privacy_manifest.py --selftest
@@ -181,12 +184,17 @@ run "şablon-varlık öz-testi"         python3 tools/validate_template_assets.p
 run "mağaza metni mekanik kısıt (H-78)" python3 tools/validate_store_listing_limits.py
 run "mekanik kısıt kapısı öz-testi"  python3 tools/validate_store_listing_limits.py --selftest
 run "mağaza metni UTF-8 regresyonları" python3 -B -m unittest discover -s tools -p test_validate_store_listing_limits.py
+run "mağaza metni ↔ ders sayımı (OST-209)" python3 tools/validate_store_listing_counts.py
+run "ders sayımı kapısı öz-testi"    python3 tools/validate_store_listing_counts.py --selftest
+run "ders sayımı kapısı testleri (OST-209)" python3 -B -m unittest discover -s tools -p test_validate_store_listing_counts.py
+run "mağaza durum notu + tarihsel belge bekçisi (OST-116)" python3 -B -m unittest discover -s tools -p test_store_ost116_durum.py
 run_heavy "MUT-A (kapılar ısırıyor mu)"     python3 tools/gate_mutation_test.py
 run_heavy "MUT-A log öz-testi (doluyor mu)" python3 tools/gate_mutation_test.py --selftest-log
 run "pozitif ikiz (kapı desenleri)"   bash -c 'python3 tools/validate_surface_honesty.py --selftest && python3 tools/validate_color_tokens.py --selftest'
 run "l10n vaat taraması öz-testi"     python3 -B -m unittest discover -s tools -p test_l10n_promise_guard.py
 run "l10n P1 düzeltme bekçileri (OST-103)" python3 -B -m unittest discover -s tools -p 'test_l10n_p1_*.py'
 run "l10n iade rehberi metni bekçisi (OST-230)" python3 -B -m unittest discover -s tools -p test_l10n_ost230_iade_rehberi.py
+run "l10n P2-A sus belirteci bekçisi (OST-103)" python3 -B -m unittest discover -s tools -p test_l10n_p2_a_rest_belirteci.py
 run "yüzey dürüstlüğü (vaat+yetenek)" python3 tools/validate_surface_honesty.py
 run "yüzey bekçisi hız düzeltmesi (eski=yeni, OST-142)" python3 -B -m unittest discover -s tools -p test_surface_context_speed.py
 run "renk token kapısı öz-testi (pozitif kontrol + hedef kapsama)" python3 -B -m unittest discover -s tools -p test_validate_color_tokens.py

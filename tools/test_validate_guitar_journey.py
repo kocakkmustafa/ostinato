@@ -1,8 +1,54 @@
 import copy
 import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
-from tools.validate_guitar_journey import PATH, check
+from tools import validate_guitar_journey
+from tools.validate_guitar_journey import PATH, check, parse_course_json
+
+
+class StrictParsingTest(unittest.TestCase):
+    """OST-134: the removed v2l checker parsed the guitar course strictly
+    (DUPLICATE_JSON_KEY, NONFINITE_JSON). That check lives here now."""
+
+    def test_shipped_file_parses_clean_and_equal_to_plain_json(self):
+        text = PATH.read_text()
+        course, errors = parse_course_json(text)
+        self.assertEqual(errors, [])
+        self.assertEqual(course, json.loads(text))
+
+    def test_duplicate_key_is_its_own_problem(self):
+        _, errors = parse_course_json('{"a": 1, "a": 2}')
+        self.assertEqual(errors, ["duplicate JSON key: a"])
+
+    def test_nested_duplicate_key_is_caught(self):
+        _, errors = parse_course_json('{"x": [{"k": 1, "k": 2}]}')
+        self.assertEqual(errors, ["duplicate JSON key: k"])
+
+    def test_each_non_finite_constant_is_its_own_problem(self):
+        for constant in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(constant=constant):
+                _, errors = parse_course_json('{"a": %s}' % constant)
+                self.assertEqual(errors, ["non-finite JSON number: %s" % constant])
+
+    def test_problems_add_up(self):
+        _, errors = parse_course_json('{"a": 1, "a": NaN, "b": -Infinity}')
+        self.assertEqual(sorted(errors), sorted([
+            "duplicate JSON key: a",
+            "non-finite JSON number: NaN",
+            "non-finite JSON number: -Infinity",
+        ]))
+
+    def test_main_fails_closed_on_a_bad_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "guitar_journey.v1.json"
+            bad.write_text('{"modules": [], "modules": []}')
+            with mock.patch.object(validate_guitar_journey, "PATH", bad):
+                with self.assertRaises(SystemExit) as raised:
+                    validate_guitar_journey.main()
+        self.assertIn("duplicate JSON key: modules", str(raised.exception))
 
 
 class GuitarJourneyValidationTest(unittest.TestCase):

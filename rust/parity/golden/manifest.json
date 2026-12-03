@@ -1192,6 +1192,41 @@
     "samples": 57600,
     "sha256File": "149a352b94d5bf4d97dbabde09bc6589102cac38c0e11dd1aed6dff9f2960ccc",
     "sha256F64": "570c6bd57d6e841d9a1ba029f63969de33fa45bb8aea84d4195f5a04582e20b0"
+   },
+   {
+    "id": "burst-open-44100",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 44100,
+    "samples": 44100,
+    "onsetsMs": [
+     0,
+     300,
+     520,
+     700
+    ],
+    "decay": 0.9995,
+    "amp": 0.5,
+    "seed": 44100,
+    "sha256F64": "9def6bfaf7ce2b3ecdc461bfcb5fb3113ad26ad58099e949b82833989c90293a"
+   },
+   {
+    "id": "burst-open2-44100",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 44100,
+    "samples": 44100,
+    "onsetsMs": [
+     0,
+     100,
+     300,
+     520,
+     700
+    ],
+    "decay": 0.9995,
+    "amp": 0.5,
+    "seed": 44100,
+    "sha256F64": "f10a85480684338e90be54aef180f05aba9df071d647522b7213f18404dc49ba"
    }
   ],
   "bandEdges": [
@@ -2385,6 +2420,70 @@
     "absoluteStartSample": null,
     "tStartUs": 0,
     "onsets": []
+   },
+   {
+    "input": "burst-open-44100",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      293413,
+      0.46632245398849004
+     ],
+     [
+      509739,
+      0.45350240399818686
+     ],
+     [
+      690011,
+      0.4629193564554882
+     ]
+    ]
+   },
+   {
+    "input": "burst-open2-44100",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      95113,
+      0.2919652820336166
+     ],
+     [
+      293413,
+      0.46742015156481653
+     ],
+     [
+      509739,
+      0.45350240399818686
+     ],
+     [
+      690011,
+      0.4629193564554882
+     ]
+    ]
    },
    {
     "input": "burst-44100",
@@ -4336,6 +4435,879 @@
      "required": 100,
      "value": null
     }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "req30000",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 30000,
+    "sharedCache": false,
+    "attacks": [
+     3929,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 30000,
+     "value": 12940
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "req40000",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 40000,
+    "sharedCache": false,
+    "attacks": [
+     3929,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 40000,
+     "value": 3929
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "rise22",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 22.0,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 11025,
+    "sharedCache": false,
+    "attacks": [
+     3929,
+     22479
+    ],
+    "lastUsable": {
+     "required": 11025,
+     "value": 22479
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "rise44",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 44.0,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 11025,
+    "sharedCache": false,
+    "attacks": [
+     3929
+    ],
+    "lastUsable": {
+     "required": 11025,
+     "value": 3929
+    }
+   },
+   {
+    "input": "burst-open-44100",
+    "variant": "default-req11025",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 11025,
+    "sharedCache": false,
+    "attacks": [
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 11025,
+     "value": 30429
+    }
+   },
+   {
+    "input": "burst-open-44100",
+    "variant": "default-req40000",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 40000,
+    "sharedCache": false,
+    "attacks": [
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 40000,
+     "value": 0
+    }
+   },
+   {
+    "input": "burst-open-44100",
+    "variant": "noBufferStart-req40000",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": false,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 40000,
+    "sharedCache": false,
+    "attacks": [
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 40000,
+     "value": null
+    }
+   },
+   {
+    "input": "burst-open-44100",
+    "variant": "below1-req40000",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": 1.0,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 40000,
+    "sharedCache": false,
+    "attacks": [
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 40000,
+     "value": null
+    }
+   },
+   {
+    "input": "burst-open-44100",
+    "variant": "below3-req40000",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": 3.0,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 40000,
+    "sharedCache": false,
+    "attacks": [
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 40000,
+     "value": 0
+    }
+   },
+   {
+    "input": "burst-open-44100",
+    "variant": "rise44",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 44.0,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 11025,
+    "sharedCache": false,
+    "attacks": [],
+    "lastUsable": {
+     "required": 11025,
+     "value": 0
+    }
+   },
+   {
+    "input": "burst-open-44100",
+    "variant": "abs-cache",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": 0,
+    "useCache": true,
+    "requiredSamples": 40000,
+    "sharedCache": true,
+    "attacks": [
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 40000,
+     "value": 0
+    },
+    "hits": 159,
+    "misses": 159
+   },
+   {
+    "input": "burst-open2-44100",
+    "variant": "default-req40000",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 40000,
+    "sharedCache": false,
+    "attacks": [
+     4194,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 40000,
+     "value": 0
+    }
+   },
+   {
+    "input": "burst-open2-44100",
+    "variant": "noBufferStart-req40000",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": false,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 40000,
+    "sharedCache": false,
+    "attacks": [
+     4194,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 40000,
+     "value": null
+    }
+   },
+   {
+    "input": "burst-open2-44100",
+    "variant": "rel0.9",
+    "config": {
+     "minRelativeStrength": 0.9,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 11025,
+    "sharedCache": false,
+    "attacks": [
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 11025,
+     "value": 30429
+    }
+   },
+   {
+    "input": "burst-open2-44100",
+    "variant": "rel0.6",
+    "config": {
+     "minRelativeStrength": 0.6,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 11025,
+    "sharedCache": false,
+    "attacks": [
+     4194,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 11025,
+     "value": 30429
+    }
+   },
+   {
+    "input": "burst-open2-44100",
+    "variant": "below1-req40000",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": 1.0,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 40000,
+    "sharedCache": false,
+    "attacks": [
+     4194,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 40000,
+     "value": 0
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "req42000-silent-open",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 42000,
+    "sharedCache": false,
+    "attacks": [
+     3929,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 42000,
+     "value": null
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "req42000-startLoud60",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 60.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 42000,
+    "sharedCache": false,
+    "attacks": [
+     3929,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 42000,
+     "value": 0
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "req13671",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 13671,
+    "sharedCache": false,
+    "attacks": [
+     3929,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 13671,
+     "value": 30429
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "req13672",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 13672,
+    "sharedCache": false,
+    "attacks": [
+     3929,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 13672,
+     "value": 22479
+    }
+   },
+   {
+    "input": "noteoff-48k",
+    "variant": "delta0.005-default",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.005,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 13440,
+    "sharedCache": false,
+    "attacks": [
+     63312,
+     73392
+    ],
+    "lastUsable": {
+     "required": 13440,
+     "value": 63312
+    }
+   },
+   {
+    "input": "noteoff-48k",
+    "variant": "delta0.005-noRise",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": null,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.005,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 13440,
+    "sharedCache": false,
+    "attacks": [
+     52368,
+     63312,
+     73392
+    ],
+    "lastUsable": {
+     "required": 13440,
+     "value": 63312
+    }
+   },
+   {
+    "input": "noteoff-48k",
+    "variant": "delta0.005-rise0.56",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.56,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.005,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 13440,
+    "sharedCache": false,
+    "attacks": [
+     63312,
+     69360
+    ],
+    "lastUsable": {
+     "required": 13440,
+     "value": 63312
+    }
+   },
+   {
+    "input": "ringing-48k",
+    "variant": "delta0.02-default",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.02,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "sharedCache": false,
+    "attacks": [],
+    "lastUsable": {
+     "required": 48000,
+     "value": 0
+    }
+   },
+   {
+    "input": "ringing-48k",
+    "variant": "delta0.02-noRise",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": null,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.02,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "sharedCache": false,
+    "attacks": [
+     1392,
+     4272
+    ],
+    "lastUsable": {
+     "required": 48000,
+     "value": 4272
+    }
    }
   ],
   "levelRise": [
@@ -4380,6 +5352,477 @@
     "variant": "onset",
     "index": 4410,
     "db": 45.7265883883147
+   },
+   {
+    "input": "burst-44100",
+    "variant": "attack-3929",
+    "index": 3929,
+    "db": 47.56763662377422
+   },
+   {
+    "input": "burst-44100",
+    "variant": "attack-12940",
+    "index": 12940,
+    "db": 21.983979954409396
+   },
+   {
+    "input": "burst-open-44100",
+    "variant": "start",
+    "index": 0,
+    "db": 140.9495333208972
+   },
+   {
+    "input": "burst-open-44100",
+    "variant": "attack-12940",
+    "index": 12940,
+    "db": 37.95154657735961
+   },
+   {
+    "input": "burst-open2-44100",
+    "variant": "weak-4194",
+    "index": 4194,
+    "db": 3.268730197557897
+   },
+   {
+    "input": "edge-zeros",
+    "variant": "silence",
+    "index": 4000,
+    "db": 0.0
+   },
+   {
+    "input": "burst-44100",
+    "variant": "huge-index",
+    "index": 4611686018427387904,
+    "db": 0.0
+   },
+   {
+    "input": "burst-44100",
+    "variant": "max-int-wraps",
+    "index": 9223372036854775807,
+    "db": 0.0
+   }
+  ],
+  "timing": [
+   {
+    "input": "burst-44100",
+    "variant": "grid4",
+    "tStartUs": 0,
+    "beatTimesUs": [
+     100000,
+     300000,
+     520000,
+     700000
+    ],
+    "matchWindowMs": 150.0,
+    "biasThresholdMs": 15.0,
+    "onsetsUs": [
+     89104,
+     293413,
+     509739,
+     690011
+    ],
+    "report": {
+     "deviations": [
+      {
+       "onsetTUs": 89104,
+       "beatTUs": 100000,
+       "deviationMs": -10.896
+      },
+      {
+       "onsetTUs": 293413,
+       "beatTUs": 300000,
+       "deviationMs": -6.587
+      },
+      {
+       "onsetTUs": 509739,
+       "beatTUs": 520000,
+       "deviationMs": -10.261
+      },
+      {
+       "onsetTUs": 690011,
+       "beatTUs": 700000,
+       "deviationMs": -9.989
+      }
+     ],
+     "matchedBeats": 4,
+     "totalBeats": 4,
+     "medianMs": 10.125,
+     "spreadMs": 1.28125,
+     "bias": "centred",
+     "coverage": 1.0
+    }
+   },
+   {
+    "input": "burst-48000",
+    "variant": "grid4",
+    "tStartUs": 0,
+    "beatTimesUs": [
+     100000,
+     300000,
+     520000,
+     700000
+    ],
+    "matchWindowMs": 150.0,
+    "biasThresholdMs": 15.0,
+    "onsetsUs": [
+     89000,
+     293000,
+     509000,
+     689000
+    ],
+    "report": {
+     "deviations": [
+      {
+       "onsetTUs": 89000,
+       "beatTUs": 100000,
+       "deviationMs": -11.0
+      },
+      {
+       "onsetTUs": 293000,
+       "beatTUs": 300000,
+       "deviationMs": -7.0
+      },
+      {
+       "onsetTUs": 509000,
+       "beatTUs": 520000,
+       "deviationMs": -11.0
+      },
+      {
+       "onsetTUs": 689000,
+       "beatTUs": 700000,
+       "deviationMs": -11.0
+      }
+     ],
+     "matchedBeats": 4,
+     "totalBeats": 4,
+     "medianMs": 11.0,
+     "spreadMs": 1.0,
+     "bias": "centred",
+     "coverage": 1.0
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "grid4-shifted-start",
+    "tStartUs": 250000,
+    "beatTimesUs": [
+     100000,
+     300000,
+     520000,
+     700000
+    ],
+    "matchWindowMs": 150.0,
+    "biasThresholdMs": 15.0,
+    "onsetsUs": [
+     339104,
+     543413,
+     759739,
+     940011
+    ],
+    "report": {
+     "deviations": [
+      {
+       "onsetTUs": 339104,
+       "beatTUs": 300000,
+       "deviationMs": 39.104
+      },
+      {
+       "onsetTUs": 543413,
+       "beatTUs": 520000,
+       "deviationMs": 23.413
+      },
+      {
+       "onsetTUs": 759739,
+       "beatTUs": 700000,
+       "deviationMs": 59.739
+      }
+     ],
+     "matchedBeats": 3,
+     "totalBeats": 4,
+     "medianMs": 39.104,
+     "spreadMs": 18.162999999999997,
+     "bias": "dragging",
+     "coverage": 0.75
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "grid6-unmatched",
+    "tStartUs": 0,
+    "beatTimesUs": [
+     100000,
+     300000,
+     520000,
+     700000,
+     900000,
+     950000
+    ],
+    "matchWindowMs": 150.0,
+    "biasThresholdMs": 15.0,
+    "onsetsUs": [
+     89104,
+     293413,
+     509739,
+     690011
+    ],
+    "report": {
+     "deviations": [
+      {
+       "onsetTUs": 89104,
+       "beatTUs": 100000,
+       "deviationMs": -10.896
+      },
+      {
+       "onsetTUs": 293413,
+       "beatTUs": 300000,
+       "deviationMs": -6.587
+      },
+      {
+       "onsetTUs": 509739,
+       "beatTUs": 520000,
+       "deviationMs": -10.261
+      },
+      {
+       "onsetTUs": 690011,
+       "beatTUs": 700000,
+       "deviationMs": -9.989
+      }
+     ],
+     "matchedBeats": 4,
+     "totalBeats": 6,
+     "medianMs": 10.125,
+     "spreadMs": 1.28125,
+     "bias": "centred",
+     "coverage": 0.6666666666666666
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "grid-early",
+    "tStartUs": 0,
+    "beatTimesUs": [
+     150000,
+     350000,
+     570000,
+     750000
+    ],
+    "matchWindowMs": 150.0,
+    "biasThresholdMs": 15.0,
+    "onsetsUs": [
+     89104,
+     293413,
+     509739,
+     690011
+    ],
+    "report": {
+     "deviations": [
+      {
+       "onsetTUs": 89104,
+       "beatTUs": 150000,
+       "deviationMs": -60.896
+      },
+      {
+       "onsetTUs": 293413,
+       "beatTUs": 350000,
+       "deviationMs": -56.587
+      },
+      {
+       "onsetTUs": 509739,
+       "beatTUs": 570000,
+       "deviationMs": -60.261
+      },
+      {
+       "onsetTUs": 690011,
+       "beatTUs": 750000,
+       "deviationMs": -59.989
+      }
+     ],
+     "matchedBeats": 4,
+     "totalBeats": 4,
+     "medianMs": 60.125,
+     "spreadMs": 1.28125,
+     "bias": "rushing",
+     "coverage": 1.0
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "tight-window",
+    "tStartUs": 0,
+    "beatTimesUs": [
+     100000,
+     300000,
+     520000,
+     700000
+    ],
+    "matchWindowMs": 8.0,
+    "biasThresholdMs": 15.0,
+    "onsetsUs": [
+     89104,
+     293413,
+     509739,
+     690011
+    ],
+    "report": {
+     "deviations": [
+      {
+       "onsetTUs": 293413,
+       "beatTUs": 300000,
+       "deviationMs": -6.587
+      }
+     ],
+     "matchedBeats": 1,
+     "totalBeats": 4,
+     "medianMs": 6.587,
+     "spreadMs": 0.0,
+     "bias": "centred",
+     "coverage": 0.25
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "bias0",
+    "tStartUs": 0,
+    "beatTimesUs": [
+     100000,
+     300000,
+     520000,
+     700000
+    ],
+    "matchWindowMs": 150.0,
+    "biasThresholdMs": 0.0,
+    "onsetsUs": [
+     89104,
+     293413,
+     509739,
+     690011
+    ],
+    "report": {
+     "deviations": [
+      {
+       "onsetTUs": 89104,
+       "beatTUs": 100000,
+       "deviationMs": -10.896
+      },
+      {
+       "onsetTUs": 293413,
+       "beatTUs": 300000,
+       "deviationMs": -6.587
+      },
+      {
+       "onsetTUs": 509739,
+       "beatTUs": 520000,
+       "deviationMs": -10.261
+      },
+      {
+       "onsetTUs": 690011,
+       "beatTUs": 700000,
+       "deviationMs": -9.989
+      }
+     ],
+     "matchedBeats": 4,
+     "totalBeats": 4,
+     "medianMs": 10.125,
+     "spreadMs": 1.28125,
+     "bias": "rushing",
+     "coverage": 1.0
+    }
+   },
+   {
+    "input": "burst-open2-44100",
+    "variant": "grid5",
+    "tStartUs": 0,
+    "beatTimesUs": [
+     0,
+     100000,
+     300000,
+     520000,
+     700000
+    ],
+    "matchWindowMs": 150.0,
+    "biasThresholdMs": 15.0,
+    "onsetsUs": [
+     95113,
+     293413,
+     509739,
+     690011
+    ],
+    "report": {
+     "deviations": [
+      {
+       "onsetTUs": 95113,
+       "beatTUs": 0,
+       "deviationMs": 95.113
+      },
+      {
+       "onsetTUs": 293413,
+       "beatTUs": 300000,
+       "deviationMs": -6.587
+      },
+      {
+       "onsetTUs": 509739,
+       "beatTUs": 520000,
+       "deviationMs": -10.261
+      },
+      {
+       "onsetTUs": 690011,
+       "beatTUs": 700000,
+       "deviationMs": -9.989
+      }
+     ],
+     "matchedBeats": 4,
+     "totalBeats": 5,
+     "medianMs": 10.125,
+     "spreadMs": 28.895000000000003,
+     "bias": "centred",
+     "coverage": 0.8
+    }
+   },
+   {
+    "input": "edge-zeros",
+    "variant": "no-onsets",
+    "tStartUs": 0,
+    "beatTimesUs": [
+     100000,
+     300000,
+     520000,
+     700000
+    ],
+    "matchWindowMs": 150.0,
+    "biasThresholdMs": 15.0,
+    "onsetsUs": [],
+    "report": {
+     "deviations": [],
+     "matchedBeats": 0,
+     "totalBeats": 4,
+     "medianMs": 0.0,
+     "spreadMs": 0.0,
+     "bias": "centred",
+     "coverage": 0.0
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "no-beats",
+    "tStartUs": 0,
+    "beatTimesUs": [],
+    "matchWindowMs": 150.0,
+    "biasThresholdMs": 15.0,
+    "onsetsUs": [
+     89104,
+     293413,
+     509739,
+     690011
+    ],
+    "report": {
+     "deviations": [],
+     "matchedBeats": 0,
+     "totalBeats": 0,
+     "medianMs": 0.0,
+     "spreadMs": 0.0,
+     "bias": "centred",
+     "coverage": 0.0
+    }
    }
   ],
   "anchors": [

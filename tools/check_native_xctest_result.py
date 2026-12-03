@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
-"""Gate xcresulttool test tree + summary against exact intended XCTest paths."""
+"""Gate xcresulttool test tree + summary against exact intended XCTest paths.
+
+Sonuç dosyası H1'de (simülatör/cihaz koşusu, K-89) üretilir; yeri henüz KARARSIZ (Orchestration 2026-12-03:
+depo içi kanıt klasörü mü, H1 scratch çıktısı mı), bu yüzden varsayılan konum YOK: yollar yalnız argümanla gelir.
+
+Çıkış: 0 geçti (PASS_NATIVE_TEST_EVIDENCE) · 1 kırmızı (sonuç var ama kural ihlali / bozuk / yarım dosya) ·
+3 KANIT BEKLİYOR (iki dosya da yok: H1 sonucu henüz gelmedi; yeşil de kırmızı da DEĞİL).
+Çıkış 3 hiçbir kapıda "geçti" sayılmaz; run_gates bu denetleyiciyi koşmaz, yalnız öz-testini (OST-129).
+"""
 import argparse
 import json
 from pathlib import Path
+
+EXIT_AWAITING_EVIDENCE = 3  # KANIT BEKLİYOR: asla geçti değil (OST-211 kalıbı)
 
 
 def _name(value):
@@ -64,12 +74,15 @@ def validate_results(summary, tests, expected):
     return errors
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--summary-json", required=True, type=Path)
     parser.add_argument("--tests-json", required=True, type=Path)
     parser.add_argument("--expected", required=True, action="append")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if not args.summary_json.exists() and not args.tests_json.exists():
+        print("KANIT BEKLİYOR — H1 XCTest sonucu yok (geçti sayılmaz)")
+        return EXIT_AWAITING_EVIDENCE
     try:
         summary = json.loads(args.summary_json.read_text())
         tests = json.loads(args.tests_json.read_text())

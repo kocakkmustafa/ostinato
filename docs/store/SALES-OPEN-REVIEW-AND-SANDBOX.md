@@ -1,4 +1,4 @@
-# Ostinato satış açık ilk sürüm — App Review metni ve sandbox kabul planı (2026-10-23; Core R3 güncellemesi 2026-10-25; Core R4 + OST-K1 2026-10-27)
+# TARİHSEL, GEÇERSİZ — Ostinato satış açık ilk sürüm — App Review metni ve sandbox kabul planı (2026-10-23; Core R3 güncellemesi 2026-10-25; Core R4 + OST-K1 2026-10-27)
 
 Kaynak karar: kullanıcı kararı 23 Ekim, madde 4. Satış beş Motion app'te ilk sürümde açık; app'e özgü abonelik ve Motion+ satılır.
 Bu belge yerel taslaktır. Şunları yetkilendirmez: App Store Connect/Play Console kaydı, ürün oluşturma, fiyat, upload, submit, sandbox satın alma, secret girişi. Sandbox hesabı kullanıcıdan gelir; parola sohbete, repoya veya rapora yazılmaz.

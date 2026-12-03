@@ -1,0 +1,109 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// OST-098 (DEN-AE-14): odak göstergesinin görünürlüğünü ÖLÇER (WCAG 2.4.11 /
+/// 1.4.11 mantığı: odak göstergesi ile komşu renkler arasında ≥ 3:1).
+///
+/// Yöntem: öğe odaksızken ve gerçek yoldan (Tab tuşu; vurgu kipi klavyeye
+/// geçer) odaklıyken iki ekran görüntüsü alınır. Öğenin kenarının iç tarafındaki
+/// 2 px'lik şerit (köşe bölgeleri hariç) incelenir:
+///  - değişim oranı: odaklı piksel ↔ AYNI pikselin odaksız hâli,
+///  - komşu oranı: odaklı piksel ↔ öğenin hemen dışındaki (3 px) odaksız zemin.
+/// İkisinin MEDYANI alınır, sonuç ikisinin küçüğüdür. Medyan: tek piksel uç
+/// değeri sonucu belirlemez (OST-192 dersi). Gösterge çizilmediyse ≈1 çıkar.
+///
+/// Yalnız `test/`; ekran görüntüsü cihaz piksel oranı 1 varsayar.
+Future<double> focusIndicatorContrast(
+  WidgetTester tester,
+  Finder finder,
+) async {
+  final _Shot before = await _capture(tester);
+  final Rect rect = tester.getRect(finder);
+  await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+  await tester.pump();
+  // Vurgu animasyonlarının bitmesi için (InkWell örtüsü ~200 ms).
+  await tester.pump(const Duration(milliseconds: 400));
+  final _Shot after = await _capture(tester);
+
+  const int depth = 2; // iç şerit kalınlığı
+  const int outside = 3; // dış komşu uzaklığı
+  const double corner = 20; // yuvarlak köşe bölgesi hariç
+  final List<double> change = <double>[];
+  final List<double> neighbour = <double>[];
+
+  void sample(int x, int y, int ox, int oy) {
+    final Color f = after.at(x, y);
+    change.add(_ratio(f, before.at(x, y)));
+    neighbour.add(_ratio(f, before.at(ox, oy)));
+  }
+
+  final int l = rect.left.round();
+  final int r = rect.right.round();
+  final int t = rect.top.round();
+  final int b = rect.bottom.round();
+  for (var x = l + corner.round(); x < r - corner.round(); x++) {
+    for (var d = 0; d < depth; d++) {
+      sample(x, t + d, x, t - outside);
+      sample(x, b - 1 - d, x, b - 1 + outside);
+    }
+  }
+  for (var y = t + corner.round(); y < b - corner.round(); y++) {
+    for (var d = 0; d < depth; d++) {
+      sample(l + d, y, l - outside, y);
+      sample(r - 1 - d, y, r - 1 + outside, y);
+    }
+  }
+  return _median(change) < _median(neighbour)
+      ? _median(change)
+      : _median(neighbour);
+}
+
+double _median(List<double> v) {
+  final List<double> s = List<double>.of(v)..sort();
+  return s[(s.length - 1) ~/ 2];
+}
+
+double _ratio(Color a, Color b) {
+  final double l1 = a.computeLuminance();
+  final double l2 = b.computeLuminance();
+  final double hi = l1 > l2 ? l1 : l2;
+  final double lo = l1 > l2 ? l2 : l1;
+  return (hi + .05) / (lo + .05);
+}
+
+final class _Shot {
+  _Shot(this.bytes, this.width);
+  final ByteData bytes;
+  final int width;
+
+  Color at(int x, int y) {
+    final int i = (y * width + x) * 4;
+    return Color.fromARGB(
+      bytes.getUint8(i + 3),
+      bytes.getUint8(i),
+      bytes.getUint8(i + 1),
+      bytes.getUint8(i + 2),
+    );
+  }
+}
+
+Future<_Shot> _capture(WidgetTester tester) async {
+  final RenderView renderView = tester.binding.renderViews.first;
+  final OffsetLayer layer = renderView.debugLayer! as OffsetLayer;
+  late int width;
+  final ByteData? data = await tester.binding.runAsync<ByteData?>(() async {
+    final double ratio = 1 / renderView.flutterView.devicePixelRatio;
+    final ui.Image image = await layer.toImage(
+      renderView.paintBounds,
+      pixelRatio: ratio,
+    );
+    width = image.width;
+    final ByteData? bytes = await image.toByteData();
+    image.dispose();
+    return bytes;
+  });
+  return _Shot(data!, width);
+}
