@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:motion_account/motion_account.dart';
+import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
 
@@ -10,10 +10,13 @@ import 'support/account_delete_fixture.dart';
 
 // OST-044 (D), H-6 (a): the account page offers a shortcut to the store's own
 // subscription management, with the same links as the membership page (one
-// source, OST-077 logic). No new text: Core's translated label is reused. The
-// shortcut inside the delete dialog and the refund guide are separate tickets.
+// source, OST-077 logic). No new text: Core's translated label and notice are
+// reused. The shortcut inside the delete dialog and the refund guide are
+// separate tickets (OST-229, OST-230).
 const _play = 'https://play.google.com/store/account/subscriptions';
 const _apple = 'https://apps.apple.com/account/subscriptions';
+const _label = 'Manage store subscription';
+const _failure = 'Could not open the store subscription page.';
 
 void main() {
   test('store subscription links: one function, two stores', () {
@@ -32,22 +35,31 @@ void main() {
     expect(hits, ['lib/app/ostinato_membership_page.dart']);
   });
 
-  Future<MotionAccountPage> pumpPage(
+  /// Pumps the real account page of a signed-in user. The caller taps the
+  /// visible label; [openUrl] stands in for the store opener.
+  Future<void> pumpPage(
     WidgetTester tester, {
     required TargetPlatform platform,
     required Future<bool> Function(Uri) openUrl,
   }) async {
     final h = (await tester.runAsync(() => AccountDeleteFixture.create()))!;
-    final connection = (await tester.runAsync(
-      () async => bindMotionAccountRuntime(
+    late final AccountConnection connection;
+    await tester.runAsync(() async {
+      connection = bindMotionAccountRuntime(
         h.runtime,
         deletionCoordinator: h.coordinator,
         clearLocalData: (_) async {},
         openUrl: openUrl,
-      ),
-    ))!;
+      );
+    });
     addTearDown(() async {
-      connection.disposeBinding!();
+      await tester.runAsync(() async {
+        // Core runtime.dispose is not idempotent: dispose the binding once and
+        // let the fixture release its client and files without a second call.
+        h.ownership.dispose();
+        connection.disposeBinding!();
+        await h.close(runtimeAlreadyDisposed: true);
+      });
     });
     await tester.pumpWidget(
       MaterialApp(
@@ -56,14 +68,19 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    return tester.widget<MotionAccountPage>(find.byType(MotionAccountPage));
   }
 
-  testWidgets('the account page passes the shortcut and opens the Play link', (
-    tester,
-  ) async {
+  Future<void> tapShortcut(WidgetTester tester) async {
+    final label = find.text(_label);
+    expect(label, findsOneWidget, reason: 'the shortcut is on the page');
+    await tester.ensureVisible(label);
+    await tester.tap(label);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('the shortcut opens the Play link on Android', (tester) async {
     final opened = <Uri>[];
-    final page = await pumpPage(
+    await pumpPage(
       tester,
       platform: TargetPlatform.android,
       openUrl: (uri) async {
@@ -71,16 +88,14 @@ void main() {
         return true;
       },
     );
-    expect(page.onManageSubscription, isNotNull);
-    page.onManageSubscription!();
-    await tester.pumpAndSettle();
+    await tapShortcut(tester);
     expect(opened, [Uri.parse(_play)]);
     expect(find.byType(SnackBar), findsNothing);
   });
 
-  testWidgets('on iOS it opens the App Store link', (tester) async {
+  testWidgets('on iOS the shortcut opens the App Store link', (tester) async {
     final opened = <Uri>[];
-    final page = await pumpPage(
+    await pumpPage(
       tester,
       platform: TargetPlatform.iOS,
       openUrl: (uri) async {
@@ -88,30 +103,31 @@ void main() {
         return true;
       },
     );
-    page.onManageSubscription!();
-    await tester.pumpAndSettle();
+    await tapShortcut(tester);
     expect(opened, [Uri.parse(_apple)]);
   });
 
-  testWidgets('a store that cannot be opened shows a notice, never throws', (
-    tester,
-  ) async {
-    final page = await pumpPage(
+  testWidgets('a store that cannot be opened shows the notice', (tester) async {
+    await pumpPage(
       tester,
       platform: TargetPlatform.android,
       openUrl: (uri) async => false,
     );
-    page.onManageSubscription!();
-    await tester.pumpAndSettle();
-    expect(find.byType(SnackBar), findsOneWidget);
+    expect(find.text(_failure), findsNothing);
+    await tapShortcut(tester);
+    expect(find.text(_failure), findsOneWidget);
+  });
 
-    final thrown = await pumpPage(
+  testWidgets('an opener that throws shows the notice and never throws', (
+    tester,
+  ) async {
+    await pumpPage(
       tester,
       platform: TargetPlatform.android,
       openUrl: (uri) async => throw StateError('no browser'),
     );
-    thrown.onManageSubscription!();
-    await tester.pumpAndSettle();
-    expect(find.byType(SnackBar), findsOneWidget);
+    expect(find.text(_failure), findsNothing);
+    await tapShortcut(tester);
+    expect(find.text(_failure), findsOneWidget);
   });
 }
