@@ -82,7 +82,11 @@ void main() {
     final never = Completer<String>();
     final future = load((_) => never.future);
     await tester.pump(const Duration(seconds: 4));
-    expectFailure(await future, 'timeout');
+    final t = await future;
+    // testWidgets verifies debugPrint is restored right after the body, before
+    // tearDown runs, so hand it back here.
+    debugPrint = original;
+    expectFailure(t, 'timeout');
   });
 
   test('a valid catalog is not a failure and logs nothing', () async {
