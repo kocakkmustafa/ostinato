@@ -24,8 +24,8 @@ typedef Counts = ({int lessons, int tests});
 
 /// THE expected counts, per open course.
 const Map<String, Counts> _expected = {
-  'gtr': (lessons: 236, tests: 4),
-  'ear': (lessons: 49, tests: 1),
+  'gtr': (lessons: 235, tests: 5),
+  'ear': (lessons: 48, tests: 2),
 };
 
 /// The posture lessons of `guitar.foundations` (assets/content/library.json):
@@ -33,7 +33,7 @@ const Map<String, Counts> _expected = {
 /// they are NOT part of the course catalogue count (Orchestration, H-19
 /// addendum 2026-12-03): outside says "N lessons, M level tests; also 10
 /// posture lessons", never one summed total.
-const int _postureLessons = 11;
+const int _postureLessons = 10;
 
 final RegExp _testFile = RegExp(r'-test(-[ab])?\.json$');
 
