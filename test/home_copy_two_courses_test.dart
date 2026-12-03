@@ -89,6 +89,26 @@ final Map<String, RegExp> _promiseWords = {
   'zh-Hans': RegExp('即将|很快|陆续|稍后|之后|将会|将在|逐步|后续|尚未|随后|依次'),
 };
 
+/// "In this release / version / build" per language. Naming the release says
+/// "the others come in another one", an implied promise (Management decision
+/// 2026-12-03, same principle as OST-178): the sentence just says what is open.
+final Map<String, RegExp> _releaseWords = {
+  'tr': RegExp(r'sürüm|\bsürümde\b', caseSensitive: false),
+  'en': RegExp(r'release|version|\bbuild\b', caseSensitive: false),
+  'es-419': RegExp(r'versi[oó]n|lanzamiento', caseSensitive: false),
+  'pt-BR': RegExp(r'vers[ãa]o|lançamento', caseSensitive: false),
+  'de': RegExp(r'Version|Release|Ausgabe', caseSensitive: false),
+  'fr': RegExp(r'version|publication', caseSensitive: false),
+  'ja': RegExp('リリース|バージョン|版'),
+  'ar': RegExp('الإصدار|إصدار|النسخة'),
+  'it': RegExp(r'versione|rilascio', caseSensitive: false),
+  'ko': RegExp('버전|릴리스|이번 판'),
+  'id': RegExp(r'rilis|versi\b', caseSensitive: false),
+  'pl': RegExp('wersj|wydani', caseSensitive: false),
+  'hi': RegExp('रिलीज़|रिलीज|संस्करण|वर्शन'),
+  'zh-Hans': RegExp('版本|发布'),
+};
+
 /// Positive twins: the guitar and the ear-training word in each language.
 const Map<String, (String guitar, String ear)> _openCourseWords = {
   'tr': ('gitar', 'kulak'),
@@ -134,6 +154,7 @@ void main() {
     expect(_closedCourseNames.keys.toSet(), supportedLanguageTags.toSet());
     expect(_promiseWords.keys.toSet(), supportedLanguageTags.toSet());
     expect(_openCourseWords.keys.toSet(), supportedLanguageTags.toSet());
+    expect(_releaseWords.keys.toSet(), supportedLanguageTags.toSet());
   });
 
   for (final tag in supportedLanguageTags) {
@@ -155,6 +176,11 @@ void main() {
       test('$tag ${entry.key}: promises nothing about later or in turn', () {
         final text = _text(tag, entry.value);
         expect(_promiseWords[tag]!.hasMatch(text), isFalse, reason: text);
+      });
+
+      test('$tag ${entry.key}: names no release or version', () {
+        final text = _text(tag, entry.value);
+        expect(_releaseWords[tag]!.hasMatch(text), isFalse, reason: text);
       });
 
       test('$tag ${entry.key}: does not talk about legal assurance', () {
