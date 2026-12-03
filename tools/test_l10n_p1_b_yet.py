@@ -45,6 +45,10 @@ CASES = [
     ("id", "d60d05f657793491", "ketegangannya tidak pasti", "ketegangannya belum pasti"),
     ("id", "8cae3a05aa05d083", "ketegangannya tidak pasti", "ketegangannya belum pasti"),
     ("id", "837326c59ad36b92", "atau tetap tidak pasti", "atau masih belum pasti"),
+    # aynı kaynak cümlenin kardeş anahtarları ("remained uncertain" / "did not pass")
+    ("id", "2ef9438b4a4757fb", "tetap sama, atau tetap tidak pasti", "tetap sama, atau masih belum pasti"),
+    ("id", "5f7b3c17a141a697", "tetap sama, atau tetap tidak pasti", "tetap sama, atau masih belum pasti"),
+    ("id", "13b1680dac660ea2", "satu bagian tidak lulus", "satu bagian belum lulus"),
 ]
 
 
