@@ -249,6 +249,43 @@ void main() {
         expect(account.existsSync(), isFalse);
       },
     );
+
+    // Review #2 m2: the root cleanup succeeded, the directory delete failed
+    // (a read-only parent), then a retry. The failed attempt is replaced, the
+    // root cleanup runs again without harm, and the directory finally goes.
+    test(
+      'root cleanup done, directory delete fails, the retry completes',
+      () async {
+        await AgeGateStore(directory: root).markBlocked();
+        await ConsentTokenStore(
+          directory: root,
+          generate: () => _token,
+        ).readOrCreate();
+        seedAccount(_user);
+        final accounts = Directory('${root.path}/accounts');
+        void chmod(String mode) =>
+            Process.runSync('chmod', [mode, accounts.path]);
+        addTearDown(() => chmod('755'));
+        chmod('555');
+        await expectLater(
+          deleteAccountData(root, _user),
+          throwsA(isA<FileSystemException>()),
+        );
+        expect(token().existsSync(), isFalse, reason: 'root cleanup ran first');
+        expect(ageGate().readAsStringSync(), _marker);
+        chmod('755');
+        await deleteAccountData(root, _user);
+        expect(Directory('${accounts.path}/$_user').existsSync(), isFalse);
+        expect(token().existsSync(), isFalse);
+        expect(ageGate().readAsStringSync(), _marker);
+      },
+      // A superuser ignores the read-only parent, so the failure cannot be made.
+      skip:
+          Platform.isWindows ||
+              Process.runSync('id', ['-u']).stdout.toString().trim() == '0'
+          ? 'cannot make the directory delete fail here'
+          : false,
+    );
   });
 
   group('fail-closed (H-28 add-on A)', () {
