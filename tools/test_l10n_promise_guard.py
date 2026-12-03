@@ -77,8 +77,8 @@ class YetEquivalentsTightened(unittest.TestCase):
         "सिर्फ वही दोहराएँ जो अभी पास नहीं हुआ",
         "अभी तक उपलब्ध नहीं",
         # es / pt / de: olumsuzluk + todavía/aún/ainda, noch kein
-        "El motor no puede medir todavía una lección",
-        "O motor não consegue medir ainda uma lição",
+        "El motor no puede medir una lección todavía.",
+        "O motor não consegue medir uma lição ainda.",
         "Es gibt noch keinen Test",
     )
     MUST_STAY_GREEN = (
@@ -87,6 +87,12 @@ class YetEquivalentsTightened(unittest.TestCase):
         "आप अभी शुरू कर सकते हैं",
         # ar "بعد" = sonra (cümle sonu değil)
         "بعد الدرس تحقق من النتيجة",
+        "دع اليد تنتقل أبعد؛ وتحديد كل وتر مستبعد،",
+        # it/pl/es/pt: "hâlâ / daha" anlamı (henüz DEĞİL)
+        "non su uno che stai ancora imparando",
+        "Zagraj jeszcze raz, nie spiesz się",
+        "no sobre una que aún estás aprendiendo",
+        "não sobre uma que ainda está aprendendo",
     )
 
     def test_henuz_anlamli_kaliplar_yakalanir(self):
