@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "it",
   "messages": {
+    "74f787f32c326744": "Esercizi che hai trovato difficili",
+    "cbeaebfef318d29c": "{v0}: nelle tue ultime sessioni, {v1} su {v2} giusti al primo tentativo",
+    "4178d8d6a03ba9bf": "Esercitati di nuovo",
+    "219ce25cb4039fa8": "Si basa solo sulle tue ultime sessioni su questo dispositivo.",
+    "03a9c9d0305105db": "Esercitati di nuovo: {v0}",
     "bd578c245c114e29": "Reimposta i progressi delle lezioni",
     "90b487f4807cc85a": "Rimuove da questo dispositivo i tuoi progressi nelle lezioni e le tue autoverifiche. L'operazione non può essere annullata. Il tuo account non viene toccato.",
     "f63ce9239c63f84f": "Reimposta i progressi",

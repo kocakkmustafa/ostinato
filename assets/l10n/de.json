@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "de",
   "messages": {
+    "74f787f32c326744": "Übungen, die dir schwerfielen",
+    "cbeaebfef318d29c": "{v0}: In deinen letzten Übungen waren {v1} von {v2} beim ersten Versuch richtig",
+    "4178d8d6a03ba9bf": "Noch einmal üben",
+    "219ce25cb4039fa8": "Bezieht sich nur auf deine letzten Übungen auf diesem Gerät.",
+    "03a9c9d0305105db": "Noch einmal üben: {v0}",
     "bd578c245c114e29": "Lernfortschritt zurücksetzen",
     "90b487f4807cc85a": "Entfernt deinen Lernfortschritt und deine Selbstchecks von diesem Gerät. Das kann nicht rückgängig gemacht werden. Dein Konto bleibt unberührt.",
     "f63ce9239c63f84f": "Fortschritt zurücksetzen",

@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "pl",
   "messages": {
+    "74f787f32c326744": "Ćwiczenia, które sprawiły ci trudność",
+    "cbeaebfef318d29c": "{v0}: poprawne odpowiedzi za pierwszym razem w ostatnich ćwiczeniach: {v1} z {v2}",
+    "4178d8d6a03ba9bf": "Ćwicz jeszcze raz",
+    "219ce25cb4039fa8": "Uwzględnia tylko twoje ostatnie ćwiczenia na tym urządzeniu.",
+    "03a9c9d0305105db": "Ćwicz jeszcze raz: {v0}",
     "bd578c245c114e29": "Zresetuj postępy w lekcjach",
     "90b487f4807cc85a": "Usuwa z tego urządzenia Twoje postępy w lekcjach i samosprawdzenia. Tej operacji nie można cofnąć. Twoje konto pozostaje bez zmian.",
     "f63ce9239c63f84f": "Zresetuj postępy",

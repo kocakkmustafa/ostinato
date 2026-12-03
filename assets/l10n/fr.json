@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "fr",
   "messages": {
+    "74f787f32c326744": "Exercices qui t'ont posé problème",
+    "cbeaebfef318d29c": "{v0} : lors de tes dernières séances, {v1} sur {v2} réussis du premier coup",
+    "4178d8d6a03ba9bf": "Pratiquer à nouveau",
+    "219ce25cb4039fa8": "Se base uniquement sur tes dernières séances sur cet appareil.",
+    "03a9c9d0305105db": "Pratiquer à nouveau : {v0}",
     "bd578c245c114e29": "Réinitialiser la progression",
     "90b487f4807cc85a": "Supprime ta progression et tes auto-vérifications de cet appareil. Cette action est irréversible. Ton compte n'est pas concerné.",
     "f63ce9239c63f84f": "Réinitialiser la progression",
