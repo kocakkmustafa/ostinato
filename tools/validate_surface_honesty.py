@@ -46,7 +46,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from surface_context import (body_side_allowed, dart_hand_context,
+from surface_context import (body_side_allowed,
                              guarded_dart_contexts, hand_context, historical_body_report,
                              instructional_promise_word,
                              merged_dart_literals, paired_json_contexts,
@@ -2044,9 +2044,6 @@ def main() -> int:
             violations.append(f'[dil şeması] {where}: EN/TR çifti eksik veya boş')
         if isinstance(node, dict):
             hand_scopes[asset] = hand_context(node)
-    dart_hands = {file: dart_hand_context(
-        strip_dart_comments(Path(file).read_text()), hand_scopes)
-                  for file in {f for f, _, _ in dart_raw}}
 
     # ── Kural A ──
     reviewed_status = reviewed_status_lines()
@@ -2452,7 +2449,7 @@ def main() -> int:
                 continue          # Historical reference uncertainty, no instruction.
             checked_h += 1
             asset = next((path for path in hand_scopes if where.startswith(path + '.')), None)
-            context = hand_scopes.get(asset) or dart_hands.get(where.split(':', 1)[0])
+            context = hand_scopes.get(asset)
             for match in BODY_SIDE.finditer(sentence):
                 if not body_side_allowed(context, match.group(0)):
                     violations.append(

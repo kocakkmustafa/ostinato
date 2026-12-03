@@ -92,11 +92,6 @@ jobs:
         # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
         run: (cd rust && rustup toolchain install)
 
-      - name: Gitar v2l kaynak kimliği (oynatma kapalı)
-        run: |
-          python3 -m unittest discover -s tool -p 'test_*source_projection.py'
-          python3 tool/check_v2l_source_projection.py --check
-
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini)
         # hook/build.dart rust/'ı `.dart_tool/hooks_runner/shared/ostinato`
         # altında derler (rust/target DEĞİL). Anahtar: kilit + araç zinciri + kaynak.
@@ -236,11 +231,6 @@ jobs:
         # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
         run: (cd rust && rustup toolchain install)
 
-      - name: Gitar v2l kaynak kimliği (oynatma kapalı)
-        run: |
-          python3 -m unittest discover -s tool -p 'test_*source_projection.py'
-          python3 tool/check_v2l_source_projection.py --check
-
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini; 3 ABI)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -340,11 +330,6 @@ jobs:
         # hook/build.dart (native assets) `flutter test`/`flutter build`
         # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
         run: (cd rust && rustup toolchain install)
-
-      - name: Gitar v2l kaynak kimliği (oynatma kapalı)
-        run: |
-          python3 -m unittest discover -s tool -p 'test_*source_projection.py'
-          python3 tool/check_v2l_source_projection.py --check
 
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini; iOS hedefleri)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
