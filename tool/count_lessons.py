@@ -40,12 +40,15 @@ def count_course(folder: Path) -> tuple[int, int, list[str]]:
     """(lessons, tests, problems) of one course folder."""
     lessons = tests = 0
     problems: list[str] = []
+    if not folder.is_dir():
+        return 0, 0, [f'{folder.name}: course folder missing']
     for path in sorted(folder.glob('*.json')):
         try:
-            lesson_id = json.loads(path.read_text('utf-8')).get('id')
+            data = json.loads(path.read_text('utf-8'))
         except (OSError, ValueError) as e:
             problems.append(f'{path.name}: not readable ({e})')
             continue
+        lesson_id = data.get('id') if isinstance(data, dict) else None
         if lesson_id != path.stem:
             problems.append(f'{path.name}: id is {lesson_id!r}, expected {path.stem!r}')
             continue
@@ -57,17 +60,27 @@ def count_course(folder: Path) -> tuple[int, int, list[str]]:
 
 
 def source_commit() -> str:
+    """HEAD, with `-dirty` when the tree differs (the number is then not the commit's)."""
     try:
-        return subprocess.run(
+        head = subprocess.run(
             ['git', '-C', str(APP), 'rev-parse', 'HEAD'],
             capture_output=True, text=True, check=True,
         ).stdout.strip()
+        status = subprocess.run(
+            ['git', '-C', str(APP), 'status', '--porcelain', '--', 'content', 'pubspec.yaml'],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        return head + ('-dirty' if status else '')
     except (OSError, subprocess.CalledProcessError):
         return 'unknown'
 
 
 def measure() -> dict:
-    courses = shipped_courses((APP / 'pubspec.yaml').read_text('utf-8'))
+    try:
+        courses = shipped_courses((APP / 'pubspec.yaml').read_text('utf-8'))
+    except OSError as e:
+        courses = []
+        print(f'SORUN: pubspec.yaml not readable ({e.strerror})', file=sys.stderr)
     per_course: dict[str, dict[str, int]] = {}
     problems: list[str] = []
     for course in courses:
