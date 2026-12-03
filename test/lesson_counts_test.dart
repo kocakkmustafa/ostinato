@@ -57,9 +57,11 @@ void main() {
       test('the runtime loader accepts every bundled lesson file', () async {
         final catalog = await V1CourseCatalog.load(course: course);
         expect(catalog.lessons.length, _fileNames(course).length);
-        expect(catalog.lessons.map((l) => l.id).toSet().length,
-            catalog.lessons.length,
-            reason: 'duplicate lesson ids');
+        expect(
+          catalog.lessons.map((l) => l.id).toSet().length,
+          catalog.lessons.length,
+          reason: 'duplicate lesson ids',
+        );
       });
 
       test('runtime count == files on disk', () async {
@@ -87,13 +89,19 @@ void main() {
         }
       });
 
-      test('runtime count == the expected count (N lessons + M tests)',
-          () async {
-        expect(await _loaded(course), _expected[course],
-            reason: 'Lesson count changed: update _expected here, run '
+      test(
+        'runtime count == the expected count (N lessons + M tests)',
+        () async {
+          expect(
+            await _loaded(course),
+            _expected[course],
+            reason:
+                'Lesson count changed: update _expected here, run '
                 '`python3 tool/count_lessons.py`, then bring the README and '
-                'the store listing to the same numbers (H-19).');
-      });
+                'the store listing to the same numbers (H-19).',
+          );
+        },
+      );
     });
   }
 
@@ -102,25 +110,36 @@ void main() {
         .allMatches(File('pubspec.yaml').readAsStringSync())
         .map((m) => m[1]!)
         .toSet();
-    expect(shipped, _expected.keys.toSet(),
-        reason: 'a course was added to or removed from pubspec assets: '
-            'add it to _expected (and to tool/count_lessons.py output checks)');
+    expect(
+      shipped,
+      _expected.keys.toSet(),
+      reason:
+          'a course was added to or removed from pubspec assets: '
+          'add it to _expected (and to tool/count_lessons.py output checks)',
+    );
   });
 
-  test('the 10 posture lessons are counted apart, never in the total', () async {
-    final repo = await ContentRepository.load();
-    final guitar = repo.disciplines.singleWhere((d) => d.id == 'guitar');
-    expect(guitar.courses.map((c) => c.id), ['guitar.foundations']);
-    final posture = guitar.courses.expand((c) => c.lessons).toList();
-    expect(posture.length, _postureLessons);
-    // The total is the sum of the loaded catalogues only: none of the posture
-    // lessons is in either catalogue (their ids are not in content/v1).
-    for (final course in _expected.keys) {
-      final catalog = await V1CourseCatalog.load(course: course);
-      final ids = catalog.lessons.map((l) => l.id).toSet();
-      expect(posture.where((l) => ids.contains(l.id)), isEmpty, reason: course);
-    }
-  });
+  test(
+    'the 10 posture lessons are counted apart, never in the total',
+    () async {
+      final repo = await ContentRepository.load();
+      final guitar = repo.disciplines.singleWhere((d) => d.id == 'guitar');
+      expect(guitar.courses.map((c) => c.id), ['guitar.foundations']);
+      final posture = guitar.courses.expand((c) => c.lessons).toList();
+      expect(posture.length, _postureLessons);
+      // The total is the sum of the loaded catalogues only: none of the posture
+      // lessons is in either catalogue (their ids are not in content/v1).
+      for (final course in _expected.keys) {
+        final catalog = await V1CourseCatalog.load(course: course);
+        final ids = catalog.lessons.map((l) => l.id).toSet();
+        expect(
+          posture.where((l) => ids.contains(l.id)),
+          isEmpty,
+          reason: course,
+        );
+      }
+    },
+  );
 
   test('both open courses together', () async {
     final gtr = await _loaded('gtr');

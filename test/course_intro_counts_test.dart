@@ -54,43 +54,54 @@ void main() {
   });
 
   for (final tag in _tags) {
-    test('$tag: the sentence names lessons and level tests, from the files', () {
-      final catalog = _catalog(tag);
-      final format = NumberFormat.decimalPattern(intlLocaleName(_locale(tag)));
-      for (final entry in copies.entries) {
-        final counts = courseFileCounts(entry.key);
-        final (en, tr) = entry.value;
-        final text = catalog.text(
-          en,
-          tr,
-          values: {'v0': counts.lessons, 'v1': counts.tests},
+    test(
+      '$tag: the sentence names lessons and level tests, from the files',
+      () {
+        final catalog = _catalog(tag);
+        final format = NumberFormat.decimalPattern(
+          intlLocaleName(_locale(tag)),
         );
-        expect(
-          text,
-          _hasNumber(format.format(counts.lessons)),
-          reason: '$tag ${entry.key}: lessons missing in "$text"',
-        );
-        expect(
-          text,
-          _hasNumber(format.format(counts.tests)),
-          reason: '$tag ${entry.key}: tests missing in "$text"',
-        );
-        // Not the unsubstituted template, and never the old wrong totals.
-        expect(text, isNot(contains('{v')), reason: '$tag ${entry.key}');
-        final total = format.format(counts.lessons + counts.tests);
-        expect(
-          text,
-          isNot(_hasNumber(total)),
-          reason: '$tag ${entry.key}: the summed total must not be written',
-        );
-        // The pair must be in the catalogue: a missing id would fall back to
-        // English outside Turkish and English.
-        if (tag != 'en' && tag != 'tr') {
-          expect(text, isNot(en.replaceAll('{v0}', '${counts.lessons}')
-              .replaceAll('{v1}', '${counts.tests}')),
-              reason: '$tag ${entry.key}: still the English fallback');
+        for (final entry in copies.entries) {
+          final counts = courseFileCounts(entry.key);
+          final (en, tr) = entry.value;
+          final text = catalog.text(
+            en,
+            tr,
+            values: {'v0': counts.lessons, 'v1': counts.tests},
+          );
+          expect(
+            text,
+            _hasNumber(format.format(counts.lessons)),
+            reason: '$tag ${entry.key}: lessons missing in "$text"',
+          );
+          expect(
+            text,
+            _hasNumber(format.format(counts.tests)),
+            reason: '$tag ${entry.key}: tests missing in "$text"',
+          );
+          // Not the unsubstituted template, and never the old wrong totals.
+          expect(text, isNot(contains('{v')), reason: '$tag ${entry.key}');
+          final total = format.format(counts.lessons + counts.tests);
+          expect(
+            text,
+            isNot(_hasNumber(total)),
+            reason: '$tag ${entry.key}: the summed total must not be written',
+          );
+          // The pair must be in the catalogue: a missing id would fall back to
+          // English outside Turkish and English.
+          if (tag != 'en' && tag != 'tr') {
+            expect(
+              text,
+              isNot(
+                en
+                    .replaceAll('{v0}', '${counts.lessons}')
+                    .replaceAll('{v1}', '${counts.tests}'),
+              ),
+              reason: '$tag ${entry.key}: still the English fallback',
+            );
+          }
         }
-      }
-    });
+      },
+    );
   }
 }
