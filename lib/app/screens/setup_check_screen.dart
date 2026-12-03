@@ -204,7 +204,13 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
                     ),
                     onTap: () => Navigator.of(context).pop(),
                   ),
-                  kicker(localized(context, 'Setup check', 'Kurulum denetimi')),
+                  // Flexible: uzun dil başlığı (fr, it, es-419...) iki komşu
+                  // arasına sığmayınca satıra bölünür, taşmaz.
+                  Flexible(
+                    child: kicker(
+                      localized(context, 'Setup check', 'Kurulum denetimi'),
+                    ),
+                  ),
                   const SizedBox(width: 48),
                 ],
               ),
@@ -407,6 +413,20 @@ class _CameraStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 2,0x/3,0x yazı ölçeğinde bilgi kutusu kalan yüksekliği aşar (360×640'ta
+    // 31–653 px): kamera alanı kendi içeriği kadar (en az) yer alır, sayfa
+    // gerekirse kayar. Yer varken eskisi gibi tüm yüksekliği doldurur.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: IntrinsicHeight(child: _column(context)),
+        ),
+      ),
+    );
+  }
+
+  Widget _column(BuildContext context) {
     return Column(
       children: <Widget>[
         Expanded(
