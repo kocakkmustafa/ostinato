@@ -10,7 +10,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import '../tool/l10n_compact/lib/compact_json.dart';
+import '../tool/l10n_compact/compact_json.dart';
 
 List<File> _catalogs() {
   final files = Directory('assets/l10n')
