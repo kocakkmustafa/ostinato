@@ -100,22 +100,36 @@ abstract final class MicPermissionGate {
       await start(mint());
       return;
     }
-    PermissionStatus before;
-    try {
-      before = await status();
-    } on Object {
-      // No plugin (unsupported platform): the old ordering.
-      before = PermissionStatus.granted;
-    }
-    if (before.isGranted) knownGranted = true;
-    if (!mounted()) return;
-    if (before.isGranted || before.isPermanentlyDenied || before.isRestricted) {
-      await start(mint());
-      return;
-    }
+    // OST-266: claim the gate BEFORE awaiting `status()`. A second call that
+    // arrives while `status()` is pending must be dropped here, not slip through
+    // to open its own request or start (two requests at once make Android's
+    // second one fail; two starts double-start). `holding` is true only while
+    // THIS call owns the claim, so the `finally` never clears a later caller's.
     _pending = true;
-    final watch = _LifecycleWatch()..attach();
+    var holding = true;
+    _LifecycleWatch? watch;
     try {
+      PermissionStatus before;
+      try {
+        before = await status();
+      } on Object {
+        // No plugin (unsupported platform): the old ordering.
+        before = PermissionStatus.granted;
+      }
+      if (before.isGranted) knownGranted = true;
+      if (!mounted()) return;
+      if (before.isGranted ||
+          before.isPermanentlyDenied ||
+          before.isRestricted) {
+        // No prompt is shown on this path, and `start` has always run outside
+        // the claim (a tap during a slow `start` is not swallowed): release
+        // before it.
+        _pending = false;
+        holding = false;
+        await start(mint());
+        return;
+      }
+      watch = _LifecycleWatch()..attach();
       final after = await request();
       if (!mounted()) return;
       if (!after.isGranted) {
@@ -143,8 +157,8 @@ abstract final class MicPermissionGate {
       if (!mounted()) return;
       await start(mint());
     } finally {
-      watch.detach();
-      _pending = false;
+      watch?.detach();
+      if (holding) _pending = false;
     }
   }
 }
