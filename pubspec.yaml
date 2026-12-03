@@ -79,7 +79,11 @@ dependencies:
       path: packages/motion_entitlements
       ref: 92a483d0716bd449cd7810c647434a002f490349
 
-  permission_handler: ^12.0.3
+  # Microphone permission (privacy-critical path): exact pin (OST-223).
+  # 13.0.2 pulls permission_handler_android >=14.1.0, where Android `status`
+  # never reports permanentlyDenied (only `request()` does). Guarded by
+  # tools/check_permission_handler_pin.py.
+  permission_handler: 13.0.2
 
   # K8 hand lesson mirror only (founder 2026-11-04): live front-camera
   # preview, no recording, no image stream, no audio. Exact pin; BSD-3-Clause

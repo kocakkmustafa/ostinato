@@ -3,8 +3,11 @@ import 'dart:isolate';
 
 import 'package:flutter/material.dart';
 
+import '../account_connection.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
+import '../course/ear_weak_points.dart';
+import '../course/ear_weak_points_store.dart';
 import '../curriculum/v1_lesson.dart';
 import '../design/ostinato_theme.dart';
 import '../ui_copy.dart';
@@ -30,10 +33,23 @@ class DrillScreen extends StatefulWidget {
     required this.title,
     this.seed,
     this.port,
+    this.lessonId,
+    this.course,
+    this.weakPointsStore,
   });
 
   final V1Drill drill;
   final String title;
+
+  /// OST-080: the lesson this drill belongs to and its course (`ear`/`gtr`).
+  /// A finished set of an EAR lesson leaves one first-try result in the
+  /// device-only [EarWeakPointsStore]; any other course, or no lesson id,
+  /// writes nothing.
+  final String? lessonId;
+  final String? course;
+
+  /// Tests pass a store on a temporary directory; the app uses the account's.
+  final EarWeakPointsStore? weakPointsStore;
 
   /// Tests fix the seed; each new set otherwise draws a fresh one.
   final int? seed;
@@ -131,7 +147,37 @@ class DrillScreenState extends State<DrillScreen> {
     unawaited(_listen.stop());
     _seed++;
     _s = _newSession();
+    _recorded = false;
   });
+
+  /// OST-080: one record per finished set, taken when the result is reached
+  /// (never from `build`, which runs on every redraw). Ear lessons only.
+  bool _recorded = false;
+
+  Future<void> _next() async {
+    unawaited(_listen.stop());
+    setState(_s.next);
+    if (_s.finished) await _recordResult();
+  }
+
+  Future<void> _recordResult() async {
+    final lessonId = widget.lessonId;
+    if (_recorded || widget.course != earCourseId || lessonId == null) return;
+    _recorded = true;
+    final store =
+        widget.weakPointsStore ??
+        EarWeakPointsStore(
+          accountUserId: AccountScope.maybeOf(context)?.currentUserId,
+        );
+    // `record` never throws; a failed write is simply no record.
+    await store.record(
+      course: earCourseId,
+      lessonId: lessonId,
+      firstTries: _s.firstTries,
+      matched: _s.matched,
+      passed: _s.passed,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -300,10 +346,7 @@ class DrillScreenState extends State<DrillScreen> {
           const SizedBox(height: 12),
           FilledButton(
             key: const Key('drill-next'),
-            onPressed: () {
-              unawaited(_listen.stop());
-              setState(_s.next);
-            },
+            onPressed: _next,
             child: Text(
               uiText(context, _s.onLast ? DrillCopy.seeResult : DrillCopy.next),
             ),

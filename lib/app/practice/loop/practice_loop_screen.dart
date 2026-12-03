@@ -646,8 +646,12 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                       final title = lesson.title.of(context);
                       Navigator.of(context).push<bool>(
                         MaterialPageRoute(
-                          builder: (_) =>
-                              DrillScreen(drill: drill, title: title),
+                          builder: (_) => DrillScreen(
+                            drill: drill,
+                            title: title,
+                            lessonId: widget.lesson.id,
+                            course: widget.lesson.course,
+                          ),
                         ),
                       );
                     },

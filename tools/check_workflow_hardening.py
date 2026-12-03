@@ -17,6 +17,10 @@ KURALLAR (her `.github/workflows/*.yml` için; yorum satırları sayılmaz):
   3. `runs-on:` değeri `-latest` ile bitmez (koşucu görüntüsü sürüme sabit).
   4. Adım düzeyinde `if:` içinde `env.X` varsa X iş (ya da dosya) düzeyi `env:`de tanımlıdır:
      aynı adımın kendi `env:`i kendi `if:`inde GÖRÜNMEZ (adım hiç koşmaz, sessizce atlanır).
+  8. (OST-269, karar H-45) Pub önbelleği (`actions/cache`, `path`inde `.pub-cache`/`PUB_CACHE`) adımında
+     `restore-keys` YOK: önek yedeği eski önbelleği geri yükler; Core (motion-core) git pin'i değişince
+     yeni pin orada bulunmaz ve `flutter pub get --enforce-lockfile` çıkış 65 verir. Yalnız kilit özetleri
+     birebir aynıysa (tam anahtar) geri yüklenir. Pub'la ilgisiz önbellekler (ör. rust-hook-*) bu kuralın dışındadır.
 Depo dosyaları:
   5. `.github/dependabot.yml` (version 2, `github-actions` ekosistemi, her giriş `schedule`lı),
      `.github/CODEOWNERS` (yalnız `@tutamaç` sahipleri; e-posta yok), `SECURITY.md` (e-posta yok),
@@ -124,6 +128,56 @@ def env_names(lines, idx, key_indent):
     return names
 
 
+#: pub önbelleği yolu: `~/.pub-cache`, `~/.pub-cache/`, `$PUB_CACHE` (büyük/küçük harf fark etmez).
+PUB_CACHE_PATH = re.compile(r"pub[-_]cache", re.IGNORECASE)
+PATH_KEY = re.compile(r"""(?:^|[\s{,])['"]?path['"]?\s*:\s*(.*)$""")
+RESTORE_KEYS_KEY = re.compile(r"""(?:^|[\s{,])['"]?restore-keys['"]?\s*:""")
+
+
+def steps_of(lines):
+    """Her `steps:` listesinin adımları: [[(no, satır), …], …] (yorum satırları `lines`ta zaten yok)."""
+    out = []
+    for k, (n, l) in enumerate(lines):
+        if re.match(r"^\s*steps\s*:\s*$", l):
+            base = indent_of(l)
+            item_indent, step = None, None
+            for m, s in block_after(lines, k, base):
+                if item_indent is None and s.lstrip().startswith("- "):
+                    item_indent = indent_of(s)
+                if item_indent is not None and indent_of(s) == item_indent and s.lstrip().startswith("- "):
+                    step = []
+                    out.append(step)
+                if step is not None:
+                    step.append((m, s))
+    return out
+
+
+def pub_cache_restore_keys(rel, lines):
+    """Kural 8: pub önbelleği adımında `restore-keys` → [(yer, ileti)]."""
+    problems = []
+    for step in steps_of(lines):
+        if not any(re.search(r"\buses\s*:\s*['\"]?actions/cache\b", s) for _, s in step):
+            continue
+        pub = False
+        for k, (_, s) in enumerate(step):
+            m = PATH_KEY.search(s)
+            if not m:
+                continue
+            value = [m.group(1)]
+            value += [t for _, t in block_after(step, k, indent_of(s))]  # `path: |` blok değeri
+            if PUB_CACHE_PATH.search("\n".join(value)):
+                pub = True
+        if not pub:
+            continue
+        for n, s in step:
+            if RESTORE_KEYS_KEY.search(re.sub(r"\s#.*$", "", s)):
+                problems.append((f"{rel}:{n}",
+                                 "pub önbelleği adımında `restore-keys` yedeği yasak (OST-269/H-45): önek yedeği eski "
+                                 "~/.pub-cache'i geri yükler, Core git pin'i değişince `pub get --enforce-lockfile` "
+                                 "çıkış 65 verir; yalnız tam anahtar (kilit özetleri birebir aynı) geri yükler"))
+    return problems
+
+
 def check_workflow(rel, text):
     """Tek iş akışı dosyası için sorun listesi [(yer, ileti)]."""
     problems = []
@@ -151,6 +205,8 @@ def check_workflow(rel, text):
         for rx, what in FORBIDDEN:
             if rx.search(bare):
                 problems.append((f"{rel}:{n}", f"yasak kalıp {what} (muafiyet yok)"))
+
+    problems += pub_cache_restore_keys(rel, lines)
 
     # (ayrıştırma) PyYAML varsa gerçek YAML; her durumda: tırnaksız `name:` değerinde `: ` yok
     # (GitHub bunu geçersiz sayar ve tüm iş akışı hiç koşmaz — security.yml'de yakalandı).

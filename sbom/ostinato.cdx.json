@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:4af92d79-b539-5320-85c3-db0c1be35fbb",
+ "serialNumber": "urn:uuid:4151d4b4-f981-5028-88f1-52f23a2ec5e8",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "1ab62782d2c26dc6154c0168f9c055be53875df95e77a1446065c5868e8283bc"
+    "value": "5c0966d76b0c29e38ad8ab0a8c80d7a6b08969b438fa06bb5fa3d91ed6da322b"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -60,7 +60,7 @@
    },
    {
     "name": "ostinato:input-sha256:third_party/video_player_permit/video_player_android-2.12.2/android/build.gradle.kts",
-    "value": "f6e15b9ad612d0aefdafaee003984d63774b0916aac4b417d13ccbc32e817f00"
+    "value": "58efee3cdd3fea409402ad6e1a13d0c1ddf9d5e35488f8545e5663e9713bf2a0"
    },
    {
     "name": "ostinato:input-sha256:tool/fetch_pose_model.sh",
@@ -3114,10 +3114,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/permission_handler@12.0.3",
+   "bom-ref": "pkg:pub/permission_handler@13.0.2",
    "name": "permission_handler",
-   "version": "12.0.3",
-   "purl": "pkg:pub/permission_handler@12.0.3",
+   "version": "13.0.2",
+   "purl": "pkg:pub/permission_handler@13.0.2",
    "scope": "required",
    "properties": [
     {
@@ -3136,7 +3136,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "fe54465bcc62a4564c6e4db337bbaded6c0c0fa6e10487414436d163114784f6"
+     "content": "e6bcecadfe40df6b888141f23cbaf6ba6c3da49fb33f6ff887d060dd48544fbd"
     }
    ],
    "licenses": [
@@ -3149,10 +3149,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/permission_handler_android@13.0.1",
+   "bom-ref": "pkg:pub/permission_handler_android@14.1.1",
    "name": "permission_handler_android",
-   "version": "13.0.1",
-   "purl": "pkg:pub/permission_handler_android@13.0.1",
+   "version": "14.1.1",
+   "purl": "pkg:pub/permission_handler_android@14.1.1",
    "scope": "required",
    "properties": [
     {
@@ -3171,7 +3171,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "1e3bc410ca1bf84662104b100eb126e066cb55791b7451307f9708d4007350e6"
+     "content": "baf93fbf80008c240b2cf5e6d62e9495ea7727fe327444d135c44bfff9af6b6e"
     }
    ],
    "licenses": [

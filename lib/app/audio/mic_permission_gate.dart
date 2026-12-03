@@ -31,8 +31,31 @@ abstract final class MicPermissionGate {
 
   static bool _pending = false;
 
+  /// The gate's own non-granted answer, handed to the `start` of the SAME tap
+  /// (OST-263). Set only around that `start` call and cleared in a `finally`,
+  /// so it can never reach a later start.
+  static PermissionStatus? _handoff;
+
+  /// Who wrote [_handoff]; only that call may clear it.
+  static Object? _handoffOwner;
+
   static Future<PermissionStatus> _status() => Permission.microphone.status;
   static Future<PermissionStatus> _request() => Permission.microphone.request();
+
+  /// The capture controller's default permission request. While the gate hands
+  /// over a denial for this tap it returns that answer (consumed once) and asks
+  /// nothing: a tap is at most one request. On Android a request after a first
+  /// denial shows the system dialog again, so asking twice in one tap turned two
+  /// "Don't allow" into a permanent denial. Without a handoff (direct starts)
+  /// it is the plain request.
+  static Future<PermissionStatus> requestForController() {
+    final handed = _handoff;
+    if (handed != null) {
+      _handoff = null;
+      return Future<PermissionStatus>.value(handed);
+    }
+    return Permission.microphone.request();
+  }
 
   @visibleForTesting
   static void resetForTest() {
@@ -42,6 +65,8 @@ abstract final class MicPermissionGate {
     timeout = const Duration(seconds: 4);
     knownGranted = false;
     _pending = false;
+    _handoff = null;
+    _handoffOwner = null;
   }
 
   /// Runs [start] with a capture action for [context]; see the class comment.
@@ -94,8 +119,23 @@ abstract final class MicPermissionGate {
       final after = await request();
       if (!mounted()) return;
       if (!after.isGranted) {
-        // The controller asks again (no prompt now) and shows the denial.
-        await start(mint());
+        // The controller shows the denial from THIS answer; it does not ask
+        // again (a second request would show a second dialog on Android).
+        // First writer wins and only its owner clears it: a second call that
+        // slipped past the gate must not overwrite or wipe this tap's answer.
+        final Object mine = Object();
+        if (_handoff == null) {
+          _handoff = after;
+          _handoffOwner = mine;
+        }
+        try {
+          await start(mint());
+        } finally {
+          if (identical(_handoffOwner, mine)) {
+            _handoff = null;
+            _handoffOwner = null;
+          }
+        }
         return;
       }
       knownGranted = true;
