@@ -120,6 +120,14 @@ List<String> _pubspecAssetEntries(Directory root) {
   return entries;
 }
 
+/// The guitar course JSON must be listed in the pubspec assets exactly once.
+const String _guitarAsset = 'assets/content/guitar_journey.v1.json';
+
+/// RED STUB (OST-134): the two shape checks of the removed v2l checker
+/// (PUBSPEC_ASSET_SECTION, PUBSPEC_EXACT_ASSET for the guitar course) are not
+/// implemented yet, so the synthetic sabotage tests below must fail first.
+List<String> _pubspecShapeProblems(Directory root) => <String>[];
+
 String _noTrailingSlash(String path) =>
     path.endsWith('/') ? path.substring(0, path.length - 1) : path;
 
@@ -303,6 +311,65 @@ void main() {
           '    # - assets/content/media/\n',
     );
     expect(_scan(fine).problems, isEmpty);
+  });
+
+  test('pubspec shape: guitar course listed exactly once, one assets section', () {
+    // Carried over from the removed v2l checker (PUBSPEC_EXACT_ASSET for the
+    // guitar course, PUBSPEC_ASSET_SECTION). Synthetic sabotage in temp trees.
+    const guitarProblem =
+        'pubspec.yaml: PUBSPEC_EXACT_ASSET:$_guitarAsset';
+    const sectionProblem = 'pubspec.yaml: PUBSPEC_ASSET_SECTION';
+
+    final good = _tempTree();
+    _write(
+      good,
+      'pubspec.yaml',
+      'flutter:\n  assets:\n    - assets/l10n/\n    - $_guitarAsset\n',
+    );
+    expect(_pubspecShapeProblems(good), isEmpty);
+
+    final duplicated = _tempTree();
+    _write(
+      duplicated,
+      'pubspec.yaml',
+      'flutter:\n  assets:\n    - $_guitarAsset\n    - $_guitarAsset\n',
+    );
+    expect(_pubspecShapeProblems(duplicated), contains(guitarProblem));
+
+    final missing = _tempTree();
+    _write(
+      missing,
+      'pubspec.yaml',
+      'flutter:\n  assets:\n    - assets/l10n/\n',
+    );
+    expect(_pubspecShapeProblems(missing), contains(guitarProblem));
+
+    final twoAssets = _tempTree();
+    _write(
+      twoAssets,
+      'pubspec.yaml',
+      'flutter:\n  assets:\n    - $_guitarAsset\n  assets:\n    - assets/l10n/\n',
+    );
+    expect(_pubspecShapeProblems(twoAssets), contains(sectionProblem));
+
+    final twoFlutter = _tempTree();
+    _write(
+      twoFlutter,
+      'pubspec.yaml',
+      'flutter:\n  assets:\n    - $_guitarAsset\nflutter:\n  uses-material-design: true\n',
+    );
+    expect(_pubspecShapeProblems(twoFlutter), contains(sectionProblem));
+
+    final noAssets = _tempTree();
+    _write(noAssets, 'pubspec.yaml', 'flutter:\n  uses-material-design: true\n');
+    expect(_pubspecShapeProblems(noAssets), contains(sectionProblem));
+
+    final noFile = _tempTree();
+    expect(_pubspecShapeProblems(noFile), contains(sectionProblem));
+  });
+
+  test('the real pubspec has the expected asset shape', () {
+    expect(_pubspecShapeProblems(Directory.current), isEmpty);
   });
 
   test('the real pubspec lists no broad media folder', () {
