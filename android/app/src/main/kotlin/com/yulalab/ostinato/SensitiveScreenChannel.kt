@@ -42,12 +42,23 @@ object SensitiveScreenChannel {
     if (Build.VERSION.SDK_INT >= 33) {
       activity.setRecentsScreenshotEnabled(!active)
     } else if (active) {
+      secureSetByUs = true
       activity.window.setFlags(
         WindowManager.LayoutParams.FLAG_SECURE,
         WindowManager.LayoutParams.FLAG_SECURE,
       )
-    } else {
+    } else if (secureSetByUs) {
+      // Clear only a flag this channel set; never override another owner's.
+      secureSetByUs = false
       activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
     }
   }
+
+  /** Called when the engine goes away so a dead handler cannot hold the Activity. */
+  fun unregister(engine: FlutterEngine) {
+    MethodChannel(engine.dartExecutor.binaryMessenger, NAME).setMethodCallHandler(null)
+  }
+
+  // Main thread only (channel handler and Activity callbacks).
+  private var secureSetByUs = false
 }

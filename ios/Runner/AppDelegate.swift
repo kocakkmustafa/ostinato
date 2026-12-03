@@ -78,15 +78,22 @@ import video_player_avfoundation
       guard call.method == "read" else { result(FlutterMethodNotImplemented); return }
       result(AudioEnvironmentReport.read())
     }
-    // OST-203: counted "sensitive screen" flag; the cover itself lives in
-    // SceneDelegate. Stores nothing, asks for no permission.
+    // OST-203: counted "sensitive screen" flag; the cover itself is
+    // SensitiveScreenCover below (scene notifications). Stores nothing, asks
+    // for no permission. A (re)created engine starts with the flag off: Dart
+    // re-sends its counted state on the next 0→1 transition.
     sensitiveScreenMethods?.setMethodCallHandler(nil)
+    sensitiveCover.active = false
     sensitiveScreenMethods = FlutterMethodChannel(name: "ostinato/sensitive_screen",
                                                   binaryMessenger: messenger)
     let cover = sensitiveCover
     sensitiveScreenMethods?.setMethodCallHandler { call, result in
-      guard call.method == "setActive", let active = call.arguments as? Bool else {
+      guard call.method == "setActive" else {
         result(FlutterMethodNotImplemented)
+        return
+      }
+      guard let active = call.arguments as? Bool else {
+        result(FlutterError(code: "bad_args", message: "setActive expects a bool", details: nil))
         return
       }
       cover.active = active
@@ -116,6 +123,13 @@ final class SensitiveScreenCover {
       self.show(on: scene)
     })
     tokens.append(center.addObserver(forName: UIScene.didActivateNotification,
+                                     object: nil, queue: .main) { [weak self] note in
+      guard let self = self, let scene = note.object as? UIScene else { return }
+      self.hide(scene)
+    })
+    // A scene that goes away without activating again must not leave a stale
+    // entry (its address could be reused by a later scene).
+    tokens.append(center.addObserver(forName: UIScene.didDisconnectNotification,
                                      object: nil, queue: .main) { [weak self] note in
       guard let self = self, let scene = note.object as? UIScene else { return }
       self.hide(scene)

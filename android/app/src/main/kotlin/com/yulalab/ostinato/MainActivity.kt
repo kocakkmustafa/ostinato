@@ -59,6 +59,7 @@ class MainActivity : FlutterActivity() {
     super.onDestroy()
   }
   override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+    SensitiveScreenChannel.unregister(flutterEngine)
     captureSlot.retireIfEngine(flutterEngine)
     audioBinding?.takeIf { it.engine === flutterEngine }?.let {
       AudioCaptureRuntime.arbiter().closeAllGlobal(it)
