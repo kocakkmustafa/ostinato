@@ -63,5 +63,8 @@ URLs and has no caller. It now throws `IllegalArgumentException` for any
 non-local-file URI and otherwise returns `LocalVideoAsset`. This is defence in
 depth, not a reachable hole closed. `UPSTREAM-SHA256.json` is unchanged. The
 JVM tests were added in `VideoPlayerPluginTest.java`; they were not executed
-locally (the vendor test source set fails to compile on
-`PlatformVideoViewTest.java:48`, a missing `FingerprintManager` class file).
+locally: the vendor test source set does not compile in this environment
+(`cannot access FingerprintManager` at `PlatformVideoViewTest.java:48` and
+`ExoPlayerEventListenerTest.java:138`, both existing `Shadows.shadowOf` calls).
+After this change `VideoPlayerPlugin.java` no longer matches the V2a Android
+production file stated above; the difference is only this patch.
