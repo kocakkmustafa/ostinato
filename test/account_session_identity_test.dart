@@ -39,15 +39,53 @@ Future<void> _expectOtherOwnersPreserved(AccountDeleteFixture h) async {
   expect(await File('${h.root.path}/guest.txt').readAsString(), 'guest-preserved');
 }
 
+/// Alternates real time (file and transport IO) with fake time (widget timers)
+/// until [event] completes. The wait ends on the event itself, so a loaded
+/// machine only makes it slower; [what] names the event if it never arrives.
+Future<void> _pumpUntil(
+  WidgetTester tester,
+  Future<void> event,
+  String what,
+) async {
+  var done = false;
+  Object? failure;
+  event.then<void>(
+    (_) => done = true,
+    onError: (Object error, StackTrace _) {
+      failure = error;
+      done = true;
+    },
+  );
+  final clock = Stopwatch()..start();
+  while (!done) {
+    if (clock.elapsed > const Duration(seconds: 30)) {
+      fail('Never happened within 30 s of real time: $what');
+    }
+    await tester.runAsync(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+    });
+    await tester.pump(const Duration(milliseconds: 5));
+  }
+  if (failure != null) throw failure!;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  // Zero is the plain run. The second run holds every deletion request for a
+  // real 250 ms on both legs, as a loaded machine would: the test must wait on
+  // the actual events, never on a fixed real-time budget.
+  for (final latency in const [Duration.zero, Duration(milliseconds: 250)])
   testWidgets(
-    'same SDK Session and a new wrapper dispatch the captured client and cleanup',
+    latency == Duration.zero
+        ? 'same SDK Session and a new wrapper dispatch the captured client and cleanup'
+        : 'same SDK Session and a new wrapper dispatch the captured client and cleanup '
+              'under ${latency.inMilliseconds} ms real transport latency',
     (tester) async {
       final h = (await tester.runAsync(
         () => AccountDeleteFixture.create(delayed: true),
       ))!;
+      h.transport.realLatency = latency;
       await tester.runAsync(h.seedFiles);
       final session = h.client.auth.currentSession;
       final epoch = h.ownership.revision;
@@ -95,13 +133,11 @@ void main() {
         await tester.tap(find.widgetWithText(FilledButton, 'Delete account'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 400));
-        for (var attempt = 0; attempt < 20; ++attempt) {
-          await tester.runAsync(() async {
-            await Future<void>.delayed(const Duration(milliseconds: 1));
-          });
-          await tester.pump(const Duration(milliseconds: 5));
-          if (h.transport.deleteCalls == 1) break;
-        }
+        await _pumpUntil(
+          tester,
+          h.transport.started.future,
+          'the deletion request reaching the transport',
+        );
         expect(oldClient.deleteCalls, 1);
         expect(newClient.deleteCalls, 0);
         expect(h.transport.deleteCalls, 1);
@@ -110,13 +146,11 @@ void main() {
         expect(newCleanups, 0);
 
         h.transport.confirm();
-        for (var attempt = 0; attempt < 40; ++attempt) {
-          await tester.runAsync(() async {
-            await Future<void>.delayed(const Duration(milliseconds: 1));
-          });
-          await tester.pump(const Duration(milliseconds: 5));
-          if (h.coreDeletesSettled == 1) break;
-        }
+        await _pumpUntil(
+          tester,
+          h.coreDeletesAllSettled,
+          'the confirmed Core deletion settling',
+        );
         expect(h.coreDeletesSettled, 1);
         expect(oldCleanups, 1);
         expect(newCleanups, 0);
@@ -125,14 +159,11 @@ void main() {
       } finally {
         await tester.pumpWidget(const SizedBox());
         h.transport.confirm();
-        for (var attempt = 0;
-            attempt < 40 && h.coreDeletesSettled != h.coreDeleteCalls;
-            ++attempt) {
-          await tester.runAsync(() async {
-            await Future<void>.delayed(const Duration(milliseconds: 1));
-          });
-          await tester.pump(const Duration(milliseconds: 5));
-        }
+        await _pumpUntil(
+          tester,
+          h.coreDeletesAllSettled,
+          'every dispatched Core deletion settling',
+        );
         expect(h.coreDeletesSettled, h.coreDeleteCalls);
         await tester.runAsync(h.close);
       }

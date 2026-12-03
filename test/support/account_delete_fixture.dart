@@ -43,6 +43,17 @@ final class AccountDeleteTransport {
   AccountDeleteTransport({this.delayed = false});
 
   final bool delayed;
+
+  /// Wall-clock (not fake-clock) delay applied to the account-deletion request
+  /// before it is recorded and again before its held response is returned. It
+  /// simulates a loaded machine deterministically: a test that waits on a fixed
+  /// real-time budget instead of on the actual event fails with it.
+  Duration realLatency = Duration.zero;
+
+  Future<void> _loadedMachine() => realLatency == Duration.zero
+      ? Future<void>.value()
+      : Zone.root.run(() => Future<void>.delayed(realLatency));
+
   final started = Completer<void>();
   final response = Completer<http.Response>();
   final List<http.Request> deleteRequests = [];
@@ -83,11 +94,16 @@ final class AccountDeleteTransport {
       return _json(jsonDecode(_session(aliceUuid, 'A-signup')));
     }
     if (request.url.path.endsWith('/motion-delete-account')) {
+      await _loadedMachine();
       deleteRequests.add(request);
       deleteAuthorization = request.headers['Authorization'];
       deleteBody = jsonDecode(request.body) as Map<String, dynamic>;
       if (!started.isCompleted) started.complete();
-      if (delayed) return response.future;
+      if (delayed) {
+        final held = await response.future;
+        await _loadedMachine();
+        return held;
+      }
       return _json(receipt, status: receiptStatus);
     }
     if (request.url.path.endsWith('/motion_was_account_deleted')) {
@@ -199,17 +215,26 @@ final class AccountDeleteFixture {
     operation.then<void>((_) {}, onError: (Object _, StackTrace _) {});
   }
 
+  final List<Future<void>> _coreDeleteSettlements = [];
+
+  /// Completes when every Core delete dispatched so far has settled, success or
+  /// failure. Tests wait on this event, never on a fixed real-time budget.
+  Future<void> get coreDeletesAllSettled =>
+      Future.wait(List<Future<void>>.of(_coreDeleteSettlements));
+
   void _recordDelete(Future<void> operation) {
     ++coreDeleteCalls;
     // Observe both outcomes without creating an unhandled error Future. The
     // caller still receives the original Core operation and its original error.
-    operation.then<void>(
-      (_) {
-        ++coreDeletesSettled;
-      },
-      onError: (Object _, StackTrace _) {
-        ++coreDeletesSettled;
-      },
+    _coreDeleteSettlements.add(
+      operation.then<void>(
+        (_) {
+          ++coreDeletesSettled;
+        },
+        onError: (Object _, StackTrace _) {
+          ++coreDeletesSettled;
+        },
+      ),
     );
   }
 
