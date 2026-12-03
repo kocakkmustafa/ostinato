@@ -79,7 +79,7 @@ dependencies:
       path: packages/motion_entitlements
       ref: 3e932df83f59cc4683e9c099db1ece1eabc09271
 
-  permission_handler: ^12.0.3
+  permission_handler: ^13.0.2
 
   # K8 hand lesson mirror only (founder 2026-11-04): live front-camera
   # preview, no recording, no image stream, no audio. Exact pin; BSD-3-Clause
