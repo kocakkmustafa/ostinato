@@ -8,14 +8,10 @@
 #   3. `effectiveUntil` ≤ 2026-12-17 (sert tavan bekçide) ve bugünden en çok 14 gün sonrası; tarih geçince
 #      osv-scanner açığı yeniden bildirir (adım KIRMIZI) ve bekçi süresi dolmuş girişi reddeder.
 #      Uzatma YALNIZ Orchestration kararıyla (bekçideki tavan o karardan sonra değişir).
-#   4. Gerekçe bir `bilet=OST-…` taşır; düzeltme bileti OST-186 (Gradle kısıtı + SBOM/NOTICE yeniden üretimi,
-#      OST-058 PR'ı birleşince).
+#   4. Gerekçe bir `bilet=OST-…` taşır.
 #
-# Kaynak: 2026-12-03 taraması. pub (pubspec.lock x4) ve Cargo.lock'ta açık 0. Yalnız `sbom/ostinato.cdx.json`
-# içindeki iki GEÇİŞLİ Android paketi (releaseRuntimeClasspath) bildirildi. Önem ve erişilebilirlik kaynakları
-# PR gövdesindedir. ZORUNLU AÇIKLAMA (H-21 eki): kanıtlanmış erişilemez değil: uygulama kodunda saldırganın
-# girdi verebileceği yol bulunmadı; kütüphane içi yollar doğrulanmadı (OST-186'da analiz ediliyor).
-
-# OST-186: iki muafiyet (GHSA-xxph-c9ww-hj94 guava, GHSA-735f-pc8j-v9w8 protobuf-javalite) KALDIRILDI;
+# Tarihçe: 2026-12-03 taramasında yalnız `sbom/ostinato.cdx.json` içindeki iki GEÇİŞLİ Android paketi
+# (releaseRuntimeClasspath) açık bildirmişti; H-21 ile süreli muafiyet verilmişti.
+# OST-186: bu iki muafiyet (GHSA-xxph-c9ww-hj94 guava, GHSA-735f-pc8j-v9w8 protobuf-javalite) KALDIRILDI;
 # Gradle kısıtı guava 33.7.2-android ve protobuf-javalite 4.27.5 çözümlemesini zorlar. Şu an muafiyet YOK;
-# yeni muafiyet yukarıdaki dört kurala uymak zorundadır."
+# yeni muafiyet yukarıdaki dört kurala uymak zorundadır.
