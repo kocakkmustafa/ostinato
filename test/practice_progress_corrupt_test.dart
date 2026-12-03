@@ -301,6 +301,34 @@ void main() {
       expect((await store.load()).keys, ['lesson-1']);
       expect(V1ProgressQuarantineNotice.takePending(), isTrue);
     });
+
+    test('a fully populated record is read, not quarantined', () async {
+      final record = V1PracticeRecord(
+        lessonId: 'a',
+        runs: 2,
+        bestAccuracy: .9,
+        bestHeard: .8,
+        bestBpm: 70,
+        lastRunAt: _day,
+        passedAt: _day,
+        passedBpm: 60,
+        completedAt: _day,
+        completedBpm: 70,
+      );
+      File(
+        '${dir.path}/v1_practice_progress.v1.json',
+      ).writeAsStringSync(_envelope([record.toJson()]));
+      final store = V1PracticeProgressStore(
+        directoryProvider: () async => dir,
+        now: () => _day,
+      );
+      expect((await store.load()).keys, ['a']);
+      expect(V1ProgressQuarantineNotice.takePending(), isFalse);
+      expect(
+        dir.listSync().where((e) => e.path.contains('.corrupt-')),
+        isEmpty,
+      );
+    });
   });
 }
 

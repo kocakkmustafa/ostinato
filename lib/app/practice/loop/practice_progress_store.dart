@@ -173,7 +173,7 @@ Future<void> _quarantine(File file, DateTime at) async {
     if (!name.startsWith('$base.corrupt-')) continue;
     final m = _corruptName.firstMatch(name);
     if (m == null) continue;
-    copies.add((m[1]!, m[2] == null ? 1 : int.parse(m[2]!), entry));
+    copies.add((m[1]!, m[2] == null ? 1 : int.tryParse(m[2]!) ?? 1, entry));
   }
   var next = 1;
   for (final (date, n, _) in copies) {
