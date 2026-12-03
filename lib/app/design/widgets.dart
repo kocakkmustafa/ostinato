@@ -417,13 +417,72 @@ class NavCardInkWell extends StatelessWidget {
   Widget build(BuildContext context) => MergeSemantics(
     child: Semantics(
       button: true,
-      child: InkWell(
+      child: FocusRing(
         borderRadius: borderRadius,
-        onTap: onTap,
-        child: child,
+        child: InkWell(borderRadius: borderRadius, onTap: onTap, child: child),
       ),
     ),
   );
+}
+
+/// Klavye odağı halkası (OST-098, DEN-AE-14): altındaki odaklanabilir öğe
+/// (örn. `InkWell`) klavyeyle odak alınca 3 px'lik `focus` renkli halka çizer.
+/// Temanın `focusColor`ı (α .18) tek başına ≥ 3:1 vermez; halka onu tamamlar.
+///
+/// Yalnız klavye/uzaktan gezinme kipinde (`FocusHighlightMode.traditional`)
+/// görünür: dokunmayla halka çıkmaz. Yerleşimi değiştirmez (ön plan dekorasyonu,
+/// kenar içeride çizilir); odak sırasına katılmaz (`skipTraversal`).
+class FocusRing extends StatefulWidget {
+  const FocusRing({super.key, required this.child, this.borderRadius});
+
+  final Widget child;
+  final BorderRadius? borderRadius;
+
+  @override
+  State<FocusRing> createState() => _FocusRingState();
+}
+
+class _FocusRingState extends State<FocusRing> {
+  bool _focused = false;
+  bool _keyboard =
+      FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+
+  @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addHighlightModeListener(_modeChanged);
+  }
+
+  @override
+  void dispose() {
+    FocusManager.instance.removeHighlightModeListener(_modeChanged);
+    super.dispose();
+  }
+
+  void _modeChanged(FocusHighlightMode mode) {
+    if (!mounted) return;
+    setState(() => _keyboard = mode == FocusHighlightMode.traditional);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final show = _focused && _keyboard;
+    return Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
+      onFocusChange: (focused) => setState(() => _focused = focused),
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: widget.borderRadius,
+          border: show
+              ? Border.all(color: OstinatoPalette.of(context).focus, width: 3)
+              : null,
+        ),
+        child: widget.child,
+      ),
+    );
+  }
 }
 
 /// Birincil eylem düğmesi — koyu, tam-genişlik.
