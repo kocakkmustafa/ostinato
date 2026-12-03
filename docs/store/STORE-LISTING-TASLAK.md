@@ -3,7 +3,7 @@
 Yayıma hazırlanacak TR/EN metinlerin kaynağı [listing.json](listing.json) ve
 [listing.tr-TR.json](listing.tr-TR.json) dosyalarıdır. Güncel dar kurs kapsamı
 **gitar ve kulak eğitimi: 283 ders ve 7 seviye testi** (H-19 tek tanım; sayım
-`tool/count_lessons.py`), ayrıca kurs sayısına katılmayan 10 duruş dersi.
+`tool/count_lessons.py`), ayrıca kurs ders sayısına katılmayan 10 duruş dersi.
 Gitar yolculuğu ("Yolum") 10 modül/60 adımdır; adımlar ders sayılmaz. Piyano,
 ses, ukulele ve bas kursları bu sürümde açık değildir. Kurs varlık kimliği ve
 hashleri JSON kaynak notlarındadır (tarihsel bloklar bilerek değiştirilmedi).
