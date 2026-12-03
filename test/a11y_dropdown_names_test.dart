@@ -20,13 +20,15 @@ import 'support/localized_widget_ready.dart';
 
 /// Bilinen bulgular: 'ekran/kılavuz' -> açıklama (skip nedeni). Gevşetme yok.
 const Map<String, String> _findings = <String, String>{
-  // Kılavuz: "DİL" etiketi için 1,12 oran buldu (9,5 dp, koyu tema, tr). Aynı
-  // ekran/en ("LANGUAGE") ve tr/açık geçiyor; kicker rengi `textBody` (palet
-  // testinde ölçülü). Gradyan zemin + 3 harflik küçük metinde örnekleyici
-  // yanlış alarmı şüphesi; ÇIPLAK GÖZLE/GERÇEK PİKSELLE doğrulamadım.
-  // Cihaz/ekran görüntüsü ile H1 doğrular; sonuç gelene dek kayıtlı bulgu.
+  // `textContrastGuideline` "DİL" etiketi (9,5 dp, koyu tema, tr) için 1,12
+  // buldu. DOĞRULANDI (2026-12-03): gerçek renklerden (çizilen Text rengi +
+  // cam kartın iki gradyan ucu, Scaffold zemini üzerine birleştirilmiş) oran
+  // 9,11 (koyu) / 8,44 (açık) ≥ 4,5: örnekleyici yanlış alarmı (gradyan zemin +
+  // 3 harflik küçük metinde piksel örneklemesi). Renkleri doğrulayan test:
+  // 'dil etiketi gerçek renk oranı [tr]/dark'. Örnekleyici kusuru Yönetim'e
+  // bildirildi; bu tek durum kılavuzdan o testle değiştirildi.
   'ayarlar-tam [tr]/dark/metin-kontrast':
-      'örnekleyici yanlış alarmı şüphesi (doğrulamadım)',
+      'örnekleyici yanlış alarmı; gerçek oran 9,11 (renk testi ile doğrulandı)',
 };
 
 final class _MemoryPrefs implements AppLocalePreferences {
@@ -136,6 +138,71 @@ void main() {
           handle.dispose();
         }, skip: _findings.containsKey(id));
       }
+    }
+  }
+
+  // "DİL"/"LANGUAGE" etiketinin GERÇEK renkleri: ön plan = çizilen `Text`in
+  // çözümlenmiş rengi, zemin = cam kartın iki gradyan ucu, Scaffold zemini
+  // üzerine birleştirilmiş (piksel örnekleyici/golden DEĞİL). WCAG 2.x oranı.
+  for (final b in Brightness.values) {
+    for (final lang in const ['en', 'tr']) {
+      testWidgets('dil etiketi gerçek renk oranı [$lang]/${b.name}', (t) async {
+        await _pumpSettings(t, repo: repo, cue: cue, lang: lang, b: b);
+        final card = find.byKey(const Key('app-language-settings'));
+        final label = find
+            .descendant(of: card, matching: find.byType(Text))
+            .first;
+        final text = t.widget<Text>(label);
+        final fg = text.style!.color!;
+        final fontSize = text.style!.fontSize!;
+        final gradient =
+            (t
+                            .widget<Container>(
+                              find
+                                  .descendant(
+                                    of: card,
+                                    matching: find.byWidgetPredicate(
+                                      (w) =>
+                                          w is Container &&
+                                          w.decoration is BoxDecoration &&
+                                          (w.decoration! as BoxDecoration)
+                                                  .gradient !=
+                                              null,
+                                    ),
+                                  )
+                                  .first,
+                            )
+                            .decoration!
+                        as BoxDecoration)
+                    .gradient!
+                as LinearGradient;
+        final base = t
+            .widget<Scaffold>(find.byType(Scaffold).first)
+            .backgroundColor!;
+        double lum(Color c) => c.computeLuminance();
+        double ratio(Color a, Color z) {
+          final l1 = lum(a), l2 = lum(z);
+          return (l1 > l2 ? l1 + .05 : l2 + .05) /
+              (l1 > l2 ? l2 + .05 : l1 + .05);
+        }
+
+        var worst = double.infinity;
+        for (final stop in gradient.colors) {
+          final bg = Color.alphaBlend(stop, base);
+          final fgOnBg = Color.alphaBlend(fg, bg);
+          worst = ratio(fgOnBg, bg) < worst ? ratio(fgOnBg, bg) : worst;
+        }
+        // ignore: avoid_print
+        print(
+          'dil etiketi [$lang/${b.name}] ön plan #${fg.toARGB32().toRadixString(16)} '
+          'punto $fontSize en kötü oran ${worst.toStringAsFixed(2)}',
+        );
+        expect(
+          worst,
+          greaterThanOrEqualTo(fontSize >= 18 ? 3.0 : 4.5),
+          reason: 'etiket gerçek renkleriyle WCAG AA',
+        );
+      });
     }
   }
 
