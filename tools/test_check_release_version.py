@@ -1,6 +1,7 @@
 """check_release_version: build KESİN büyük, çift benzersiz, mağaza son build'i, aday = geri okuma ZORUNLU (OST-010, H-8)."""
 
 import contextlib
+import datetime
 import io
 import json
 import os
@@ -323,6 +324,183 @@ class AutoCandidateTest(GitReleaseBranchesTest):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             self.assertEqual(crv.main(["x", "--root", str(r)]), 2, buf.getvalue())
+
+
+TODAY = datetime.date(2026, 12, 4)
+RECORD_REL = "docs/release/store-builds.v1.json"
+
+
+class StoreRecordTest(GitReleaseBranchesTest):
+    """OST-219 (H-42): depoya commit'li mağaza kayıt dosyası BİRİNCİL; `read_date` ≤ 7 gün; env ikincil, en sıkı değer.
+
+    Kapsam: yalnız `--auto-candidate` ile aday olunan kip (CI yolu). Açık `--store-builds` bayrağı eski sözleşmede
+    kalır (tarih istemez). Kayıt dosyası yoksa bugünkü sözleşme aynen (KIRMIZI/atlama).
+    """
+
+    run_main = AutoCandidateTest.run_main
+
+    def setUp(self):
+        self._orig_today = getattr(crv, "today", None)
+        crv.today = lambda: TODAY
+
+        def restore():
+            if self._orig_today is None:
+                del crv.today
+            else:
+                crv.today = self._orig_today
+
+        self.addCleanup(restore)
+
+    def rel_repo(self):
+        r = self.repo()
+        self.git(r, "checkout", "-q", "release/1.0.3")  # pubspec 1.0.3+12, aday dal
+        return r
+
+    @staticmethod
+    def rec(read_date="2026-12-04", ios=(3,), android=(4,)):
+        data = {"ios": list(ios), "android": list(android)}
+        if read_date is not None:
+            data["read_date"] = read_date
+        return data
+
+    def write_record(self, r, data):
+        p = r / RECORD_REL
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(data if isinstance(data, str) else json.dumps(data), encoding="utf-8")
+
+    def env_file(self, r, data):
+        p = r.parent / (r.name + "-env.json")
+        p.write_text(data if isinstance(data, str) else json.dumps(data), encoding="utf-8")
+        self.addCleanup(lambda: p.unlink(missing_ok=True))
+        return {"STORE_BUILDS_JSON": str(p)}
+
+    # --- kayıt dosyası birincil -----------------------------------------------------------------
+    def test_record_file_is_primary_without_env_in_candidate_mode(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec())
+        code, out = self.run_main(r)
+        self.assertEqual(code, 0, out)
+
+    def test_pull_request_to_release_branch_uses_the_record_and_its_freshness(self):
+        r = self.repo()
+        self.git(r, "checkout", "-q", "--detach", "main")
+        env = {"GITHUB_REF_NAME": "7/merge", "GITHUB_BASE_REF": "release/1.0.4"}
+        self.write_record(r, self.rec(read_date="2026-11-20"))
+        code, out = self.run_main(r, env)
+        self.assertEqual(code, 1, out)
+        self.assertIn("7 günden eski", out)
+
+    # --- (a) tazelik -----------------------------------------------------------------------------
+    def test_record_older_than_seven_days_is_red_and_names_date_and_age(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec(read_date="2026-11-26"))  # 8 gün
+        code, out = self.run_main(r)
+        self.assertEqual(code, 1, out)
+        self.assertIn("7 günden eski", out)
+        self.assertIn("2026-11-26", out)
+        self.assertIn("8 gün", out)
+
+    def test_record_exactly_seven_days_old_is_green(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec(read_date="2026-11-27"))  # 7 gün
+        self.assertEqual(self.run_main(r)[0], 0)
+
+    def test_future_dated_record_is_unreadable_2(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec(read_date="2026-12-05"))
+        code, out = self.run_main(r)
+        self.assertEqual(code, 2, out)
+        self.assertIn("yeşil SAYILMAZ", out)
+
+    def test_candidate_record_without_or_with_malformed_date_is_unreadable_2(self):
+        r = self.rel_repo()
+        for bad in (None, "2026-13-01", "04.12.2026", "2026-12-4", "", 20261204, ["2026-12-04"], "bugün"):
+            self.write_record(r, self.rec(read_date=bad))
+            self.assertEqual(self.run_main(r)[0], 2, bad)
+
+    def test_stale_record_is_not_checked_on_a_non_candidate_branch(self):
+        r = self.repo()  # main: aday değil
+        self.write_record(r, self.rec(read_date="2020-01-01"))
+        code, out = self.run_main(r)
+        self.assertEqual(code, 0, out)
+        self.assertIn("sürüm adayı değil", out)
+
+    # --- (b) kayıt dosyası yoksa bugünkü sözleşme ----------------------------------------------
+    def test_missing_record_and_env_keeps_todays_red_in_candidate_mode(self):
+        r = self.rel_repo()
+        code, out = self.run_main(r)
+        self.assertEqual(code, 1, out)
+        self.assertIn("geri okuma kanıtı yok", out)
+
+    # --- (c) STORE_BUILDS_JSON ikincil + en sıkı değer ---------------------------------------
+    def test_env_alone_still_works_as_secondary_when_there_is_no_record(self):
+        r = self.rel_repo()
+        env = self.env_file(r, self.rec())
+        self.assertEqual(self.run_main(r, env)[0], 0)
+
+    def test_env_alone_is_held_to_the_same_date_rules(self):
+        r = self.rel_repo()
+        self.assertEqual(self.run_main(r, self.env_file(r, self.rec(read_date="2026-11-26")))[0], 1)
+        self.assertEqual(self.run_main(r, self.env_file(r, self.rec(read_date=None)))[0], 2)
+
+    def test_env_with_a_higher_build_than_the_record_is_red_strictest_wins(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec(ios=(3,), android=(4,)))  # kayıt: aday 12 geçer
+        env = self.env_file(r, self.rec(ios=(3,), android=(12,)))  # env: android 12 → aday 12 ≤ 12 KIRMIZI
+        code, out = self.run_main(r, env)
+        self.assertEqual(code, 1, out)
+        self.assertIn("en sıkı", out)
+
+    def test_record_with_a_higher_build_than_env_is_red_a_newer_record_is_not_overridden(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec(ios=(3,), android=(12,)))
+        env = self.env_file(r, self.rec(ios=(3,), android=(4,)))
+        self.assertEqual(self.run_main(r, env)[0], 1)
+
+    def test_record_and_env_both_fine_is_green_and_says_which_value_was_used(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec())
+        env = self.env_file(r, self.rec(ios=(2,), android=(3,)))
+        code, out = self.run_main(r, env)
+        self.assertEqual(code, 0, out)
+        self.assertIn("kayıt birincil", out)
+        self.assertIn("en sıkı değer kullanıldı", out)
+
+    def test_date_and_seven_day_rule_come_from_the_record_when_both_exist(self):
+        r = self.rel_repo()
+        self.write_record(r, self.rec(read_date="2026-12-04"))
+        env = self.env_file(r, self.rec(read_date="2020-01-01"))  # env tarihi kuralı belirlemez
+        self.assertEqual(self.run_main(r, env)[0], 0)
+        self.write_record(r, self.rec(read_date="2026-11-26"))
+        env = self.env_file(r, self.rec(read_date="2026-12-04"))  # taze env bayat kaydı KURTARMAZ
+        self.assertEqual(self.run_main(r, env)[0], 1)
+
+    def test_unreadable_record_is_2_and_never_falls_back_to_env(self):
+        r = self.rel_repo()
+        env = self.env_file(r, self.rec())
+        for bad in ("{bozuk", '"99"', json.dumps(self.rec(ios=(0,))), json.dumps({"ios": "99", "read_date": "2026-12-04"})):
+            self.write_record(r, bad)
+            self.assertEqual(self.run_main(r, env)[0], 2, bad)
+
+    # --- açık bayrak eski sözleşmede ---------------------------------------------------------------
+    def test_explicit_store_builds_flag_keeps_the_old_contract_without_a_date(self):
+        r = self.rel_repo()
+        f = r.parent / (r.name + "-flag.json")
+        f.write_text(json.dumps({"ios": [3], "android": [4]}), encoding="utf-8")
+        self.addCleanup(f.unlink)
+        code, out = self.run_main(r, extra=("--store-builds", str(f)))
+        self.assertEqual(code, 0, out)
+
+    # --- CI'da çıkış 2 de geçmez --------------------------------------------------------------------
+    def test_run_gates_treats_every_nonzero_exit_of_the_candidate_gate_as_red(self):
+        gates = (Path(__file__).resolve().parent / "run_gates.sh").read_text(encoding="utf-8").splitlines()
+        lines = [l for l in gates if "check_release_version.py --auto-candidate" in l]
+        self.assertEqual(len(lines), 1, lines)
+        # `run` (py kümesi) sıfır olmayan HER çıkışı kırmızı sayar; `run_evidence` yalnız 3'ü "kanıt bekliyor" yapar.
+        self.assertTrue(lines[0].startswith("run "), lines[0])
+        tsv = Path(__file__).resolve().parent / "ci_pending_gates.tsv"
+        pending = tsv.read_text(encoding="utf-8") if tsv.exists() else ""
+        self.assertNotIn("sürüm adayı kuralları", pending)  # bekleyen listede olsa kırmızı CI'ı kırmazdı
 
 
 class ShortNameTest(unittest.TestCase):
