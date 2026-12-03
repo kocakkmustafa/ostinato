@@ -1,0 +1,184 @@
+// OST-192: Flutter'ın `textContrastGuideline` piksel örnekleyicisi gradyan/cam
+// zeminde küçük metinde yanlış alarm veriyor (iki "mod" da zemin tonu → 1,12).
+// `RealColorTextContrastGuideline`: ön plan = çizilen metnin GERÇEK rengi
+// (alfa zemin üstüne bileşik), zemin = metin kutusunun 4 px'lik HALKASI (glif
+// içermez; gradyan/cam bileşik gerçek piksel), oran = halkadaki EN KÖTÜ örnek.
+// Çözümlenemeyen metin (karışık renkli `Text.rich`, renksiz stil) → null
+// (fail-closed: karar Flutter'ın örnekleyicisine kalır, yardımcı "geçti"
+// diyemez). Kapı gevşemez: eşik Flutter'la aynı (4,5; büyük metinde 3,0).
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support/real_color_text_contrast.dart';
+
+const Color _darkEnd = Color(0xFF14102A);
+const Color _lightEnd = Color(0xFF5A4FA0);
+
+Future<void> _pump(
+  WidgetTester t, {
+  required Widget text,
+  Gradient? gradient,
+  Color flat = const Color(0xFF14102A),
+}) async {
+  await t.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        backgroundColor: flat,
+        body: Center(
+          child: Container(
+            key: const Key('zemin'),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(gradient: gradient),
+            child: text,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+double _ratio(Color a, Color b) {
+  final double l1 = a.computeLuminance();
+  final double l2 = b.computeLuminance();
+  final double hi = l1 > l2 ? l1 : l2;
+  final double lo = l1 > l2 ? l2 : l1;
+  return (hi + .05) / (lo + .05);
+}
+
+const LinearGradient _wide = LinearGradient(
+  colors: <Color>[_darkEnd, _lightEnd],
+);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('gradyan zeminde yüksek kontrast: gerçek oran aralıkta, GEÇER', (
+    t,
+  ) async {
+    final handle = t.ensureSemantics();
+    const Color fg = Color(0xFFEDE9FA);
+    await _pump(
+      t,
+      gradient: _wide,
+      text: const Text('DİL', style: TextStyle(fontSize: 9.5, color: fg)),
+    );
+    final double? worst = await RealColorTextContrastGuideline.worstRatio(
+      t,
+      find.text('DİL'),
+    );
+    expect(worst, isNotNull, reason: 'düz renkli Text çözümlenmeli');
+    // Beklenen: koddaki renklerden bağımsız hesap; halka gradyanın bir
+    // dilimini örnekler → iki uç oranının arasında (±0,15).
+    final double atDark = _ratio(fg, _darkEnd);
+    final double atLight = _ratio(fg, _lightEnd);
+    expect(worst!, greaterThanOrEqualTo(atLight - .15));
+    expect(worst, lessThanOrEqualTo(atDark + .15));
+    await expectLater(
+      t,
+      meetsGuideline(const RealColorTextContrastGuideline()),
+    );
+    handle.dispose();
+  });
+
+  testWidgets('kasıtlı düşük kontrast KIRMIZI (kapı gevşemedi)', (t) async {
+    final handle = t.ensureSemantics();
+    // Metin rengi gradyanın açık ucuna yakın: oran ≈ 1,4 → eşik altı.
+    const Color fg = Color(0xFF7468B8);
+    await _pump(
+      t,
+      gradient: _wide,
+      text: const Text('DİL', style: TextStyle(fontSize: 9.5, color: fg)),
+    );
+    final double? worst = await RealColorTextContrastGuideline.worstRatio(
+      t,
+      find.text('DİL'),
+    );
+    expect(worst, isNotNull);
+    expect(worst!, lessThan(4.5));
+    await expectLater(
+      t,
+      doesNotMeetGuideline(const RealColorTextContrastGuideline()),
+    );
+    handle.dispose();
+  });
+
+  testWidgets('alfalı metin rengi bileşik ön planla ölçülür', (t) async {
+    final handle = t.ensureSemantics();
+    const Color solid = Color(0xFFEDE9FA);
+    final Color faded = solid.withValues(alpha: .35);
+    await _pump(
+      t,
+      flat: _darkEnd,
+      text: Text('DİL', style: TextStyle(fontSize: 12, color: faded)),
+    );
+    final double? worst = await RealColorTextContrastGuideline.worstRatio(
+      t,
+      find.text('DİL'),
+    );
+    expect(worst, isNotNull);
+    final Color composite = Color.alphaBlend(faded, _darkEnd);
+    // Ham (alfasız) renkle oran çok yüksek olurdu; bileşikle ölçülmeli.
+    expect(worst!, closeTo(_ratio(composite, _darkEnd), .2));
+    expect(worst, lessThan(_ratio(solid, _darkEnd) - 1));
+    handle.dispose();
+  });
+
+  testWidgets('fail-closed: karışık renkli Text.rich çözümlenmez (null)', (
+    t,
+  ) async {
+    final handle = t.ensureSemantics();
+    await _pump(
+      t,
+      flat: _darkEnd,
+      text: const Text.rich(
+        TextSpan(
+          children: <InlineSpan>[
+            TextSpan(
+              text: 'DI',
+              style: TextStyle(color: Color(0xFFEDE9FA)),
+            ),
+            TextSpan(
+              text: 'L',
+              style: TextStyle(color: Color(0xFF3A3358)),
+            ),
+          ],
+        ),
+        style: TextStyle(fontSize: 12),
+      ),
+    );
+    final double? worst = await RealColorTextContrastGuideline.worstRatio(
+      t,
+      find.byType(Text),
+    );
+    expect(worst, isNull, reason: 'çözümlenemeyen metinde "geçti" denmez');
+    handle.dispose();
+  });
+
+  test('muafiyet dosyası ve sınıfı YOK; atlama listesi eklenmedi', () {
+    expect(
+      File('test/support/language_kicker_contrast_exemption.dart').existsSync(),
+      isFalse,
+      reason: 'OST-192: muafiyet silindi (ölçüm düzeltmesi onun yerini aldı)',
+    );
+    final hits = <String>[];
+    for (final f in Directory('test').listSync(recursive: true)) {
+      if (f is! File || !f.path.endsWith('.dart')) continue;
+      if (f.path.endsWith('real_color_text_contrast_test.dart')) continue;
+      final s = f.readAsStringSync();
+      if (s.contains('LanguageKickerExempt') ||
+          s.contains('_languageKickerExemptId')) {
+        hits.add(f.path);
+      }
+    }
+    expect(hits, isEmpty, reason: 'muafiyet izi kalmamalı: $hits');
+    final helper = File('test/support/real_color_text_contrast.dart');
+    expect(helper.existsSync(), isTrue);
+    expect(
+      helper.readAsStringSync().contains('shouldSkipNode'),
+      isFalse,
+      reason: 'yardımcı atlama listesi taşımaz',
+    );
+  });
+}
