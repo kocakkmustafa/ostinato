@@ -1,0 +1,214 @@
+"""OST-123: ölü kod kapısı — yeşil (erişilebilir + gerekçeli muaf) ve sabotajda kırmızı.
+
+Kasıtlı ölü dosya (yalnız testte kullanılan örnek) muaf listede yoksa kapı KIRMIZI olur; K2 kabulü
+"CI'da tarama adımı kasıtlı ölü dosyada kırmızı". Ağaçlar geçici dizinde kurulur; gerçek ağaç testi
+(`test_real_tree_*`) depodaki muaf listesini sınar.
+"""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import check_dead_code as g
+
+TOOL_VERSION = "4.4.5"
+
+
+def tree(files):
+    d = tempfile.TemporaryDirectory()
+    root = Path(d.name)
+    for rel, text in files.items():
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    return d, root
+
+
+def entry(path, kategori="2x", gerekce="2.x için kalır (H-8/6)", bilet="OST-123", sona="2.x sürümü", **over):
+    e = {"yol": path, "kategori": kategori, "gerekce": gerekce, "bilet": bilet, "sona_erme": sona}
+    e.update(over)
+    return e
+
+
+def exempt_file(root, *entries, surum=TOOL_VERSION):
+    p = root / "tools" / "dead_code_exempt.v1.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({
+        "surum": 1,
+        "arac": {"ad": "dart_code_linter", "surum": surum},
+        "muaf": list(entries),
+    }), encoding="utf-8")
+    return p
+
+
+MAIN = "import 'package:ostinato/app/a.dart';\nvoid main() {}\n"
+BASE = {"lib/main.dart": MAIN, "lib/app/a.dart": "class A {}\n"}
+
+
+def run(files, *entries, surum=TOOL_VERSION):
+    d, root = tree({**BASE, **files})
+    with d:
+        p = exempt_file(root, *entries, surum=surum)
+        return g.check(root, p)
+
+
+class ReachabilityTests(unittest.TestCase):
+    def test_chain_from_main_is_green(self):
+        problems, summary = run({"lib/app/b.dart": "class B {}\n",
+                                 "lib/app/a.dart": "import 'b.dart';\nclass A {}\n"})
+        self.assertEqual(problems, [])
+        self.assertEqual(summary["erisilebilir"], 3)
+
+    def test_export_part_and_conditional_import_edges_are_followed(self):
+        files = {
+            "lib/app/a.dart": ("export 'b.dart';\npart 'c.dart';\n"
+                               "import 'io.dart' if (dart.library.js_interop) 'web.dart';\n"),
+            "lib/app/b.dart": "class B {}\n",
+            "lib/app/c.dart": "part of 'a.dart';\n",
+            "lib/app/io.dart": "class Io {}\n",
+            "lib/app/web.dart": "class Web {}\n",
+        }
+        problems, summary = run(files)
+        self.assertEqual(problems, [])
+        self.assertEqual(summary["erisilebilir"], 6)
+
+    def test_package_and_relative_imports_both_resolve(self):
+        problems, _ = run({"lib/app/a.dart": "import '../x/y.dart';\n",
+                           "lib/x/y.dart": "import 'package:ostinato/x/z.dart';\n",
+                           "lib/x/z.dart": "class Z {}\n"})
+        self.assertEqual(problems, [])
+
+
+class RedFixtureTests(unittest.TestCase):
+    """Kasıtlı ölü dosya → KIRMIZI (kabul: tarama adımı ölü dosyada kırmızı)."""
+
+    def test_test_only_file_is_red_and_named(self):
+        files = {"lib/app/dead.dart": "class Dead {}\n",
+                 "test/dead_test.dart": "import 'package:ostinato/app/dead.dart';\n"}
+        problems, summary = run(files)
+        self.assertEqual(len(problems), 1)
+        self.assertIn("lib/app/dead.dart", problems[0])
+        self.assertIn("yalnız-test", problems[0])
+        self.assertEqual(summary["muafsiz"], ["lib/app/dead.dart"])
+
+    def test_file_used_by_nobody_is_red(self):
+        problems, _ = run({"lib/app/orphan.dart": "class O {}\n"})
+        self.assertEqual(len(problems), 1)
+        self.assertIn("lib/app/orphan.dart", problems[0])
+        self.assertIn("hiçbir yerden", problems[0])
+
+    def test_tool_only_file_is_red_and_says_so(self):
+        problems, _ = run({"lib/app/t.dart": "class T {}\n",
+                           "tool/x.dart": "import 'package:ostinato/app/t.dart';\n"})
+        self.assertEqual(len(problems), 1)
+        self.assertIn("yalnız-araç", problems[0])
+
+    def test_dead_file_is_green_once_exempted_with_reason(self):
+        files = {"lib/app/dead.dart": "class Dead {}\n",
+                 "test/dead_test.dart": "import 'package:ostinato/app/dead.dart';\n"}
+        problems, summary = run(files, entry("lib/app/dead.dart"))
+        self.assertEqual(problems, [])
+        self.assertEqual(summary["muaf_2x"], 1)
+
+    def test_main_itself_is_never_dead(self):
+        problems, _ = run({})
+        self.assertEqual(problems, [])
+
+
+class ExemptionRulesTests(unittest.TestCase):
+    def setUp(self):
+        self.dead = {"lib/app/dead.dart": "class Dead {}\n"}
+
+    def test_stale_entry_for_missing_file_is_red(self):
+        problems, _ = run({}, entry("lib/app/gone.dart"))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("lib/app/gone.dart", problems[0])
+        self.assertIn("dosya yok", problems[0])
+
+    def test_stale_entry_for_reachable_file_is_red(self):
+        problems, _ = run({}, entry("lib/app/a.dart"))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("main'den erişilebilir", problems[0])
+
+    def test_every_field_is_required(self):
+        for field in ("gerekce", "bilet", "sona_erme", "kategori"):
+            e = entry("lib/app/dead.dart")
+            e[field] = "  "
+            problems, _ = run(self.dead, e)
+            self.assertTrue(any(field in p for p in problems), (field, problems))
+
+    def test_ticket_must_look_like_a_ticket(self):
+        problems, _ = run(self.dead, entry("lib/app/dead.dart", bilet="bir gün"))
+        self.assertTrue(any("bilet" in p for p in problems), problems)
+
+    def test_unknown_category_is_red(self):
+        problems, _ = run(self.dead, entry("lib/app/dead.dart", kategori="belki"))
+        self.assertTrue(any("kategori" in p for p in problems), problems)
+
+    def test_duplicate_entry_is_red(self):
+        problems, _ = run(self.dead, entry("lib/app/dead.dart"), entry("lib/app/dead.dart"))
+        self.assertTrue(any("birden çok" in p for p in problems), problems)
+
+    def test_tool_version_missing_is_red(self):
+        problems, _ = run(self.dead, entry("lib/app/dead.dart"), surum="")
+        self.assertTrue(any("araç sürümü" in p for p in problems), problems)
+
+    def test_unreadable_exemption_file_is_exit_2_not_green(self):
+        d, root = tree(dict(BASE))
+        with d:
+            self.assertEqual(g.main(["--root", str(root), "--exempt", str(root / "yok.json")]), 2)
+
+
+class ReleaseCandidateModeTests(unittest.TestCase):
+    def test_to_delete_entries_block_a_release_candidate(self):
+        files = {"lib/app/dead.dart": "class Dead {}\n"}
+        d, root = tree({**BASE, **files})
+        with d:
+            p = exempt_file(root, entry("lib/app/dead.dart", kategori="silinecek", sona="OST-012 birleşince"))
+            self.assertEqual(g.main(["--root", str(root), "--exempt", str(p)]), 0)
+            self.assertEqual(g.main(["--root", str(root), "--exempt", str(p), "--surum-adayi"]), 1)
+
+    def test_2x_exemptions_do_not_block_a_release_candidate(self):
+        d, root = tree({**BASE, "lib/app/dead.dart": "class Dead {}\n"})
+        with d:
+            p = exempt_file(root, entry("lib/app/dead.dart"))
+            self.assertEqual(g.main(["--root", str(root), "--exempt", str(p), "--surum-adayi"]), 0)
+
+
+class CliTests(unittest.TestCase):
+    def test_exit_codes(self):
+        d, root = tree({**BASE, "lib/app/dead.dart": "class Dead {}\n"})
+        with d:
+            p = exempt_file(root)
+            self.assertEqual(g.main(["--root", str(root), "--exempt", str(p)]), 1)
+            p = exempt_file(root, entry("lib/app/dead.dart"))
+            self.assertEqual(g.main(["--root", str(root), "--exempt", str(p)]), 0)
+
+    def test_no_main_dart_is_exit_2_not_green(self):
+        d, root = tree({"README.md": "x\n"})
+        with d:
+            self.assertEqual(g.main(["--root", str(root)]), 2)
+
+
+class RealTreeTests(unittest.TestCase):
+    def test_real_tree_is_green_with_the_committed_exemptions(self):
+        problems, summary = g.check(g.ROOT, g.EXEMPT)
+        self.assertEqual(problems, [])
+        self.assertGreater(summary["erisilebilir"], 100)
+
+    def test_real_exemption_list_names_the_pinned_tool_version(self):
+        data = json.loads(g.EXEMPT.read_text(encoding="utf-8"))
+        self.assertEqual(data["arac"]["ad"], "dart_code_linter")
+        workflow = (g.ROOT / ".github" / "workflows" / "dead-code.yml").read_text(encoding="utf-8")
+        self.assertIn(f"dart pub global activate dart_code_linter {data['arac']['surum']}", workflow)
+
+    def test_real_exemptions_all_carry_reason_ticket_and_end_condition(self):
+        data = json.loads(g.EXEMPT.read_text(encoding="utf-8"))
+        self.assertTrue(data["muaf"])
+        for e in data["muaf"]:
+            for field in ("gerekce", "bilet", "sona_erme", "kategori"):
+                self.assertTrue(str(e.get(field, "")).strip(), (e.get("yol"), field))
+
+
+if __name__ == "__main__":
+    unittest.main()
