@@ -1,0 +1,7 @@
+# OST-089 (DEN-GV-23). gitleaks varsayılan kural kümesi; 2026-12-03 tam geçmiş taraması (910 commit): 0 bulgu.
+# Bu dosyada muafiyet (allowlist) YOKTUR. Gerekirse eklenir; her muafiyet `description` ile gerekçe taşımak
+# ZORUNDADIR (tools/check_workflow_hardening.py denetler) ve sır DEĞERİ buraya yazılmaz (yol ya da kural kimliği).
+title = "Ostinato gitleaks"
+
+[extend]
+useDefault = true

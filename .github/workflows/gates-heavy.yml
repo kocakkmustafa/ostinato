@@ -21,10 +21,11 @@ concurrency:
 jobs:
   mut-a:
     name: MUT-A mutasyon kapıları (run_gates.sh --set heavy)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
 
