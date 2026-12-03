@@ -157,10 +157,13 @@ run "CI kapsama kapısı öz-testi"     python3 tools/check_gate_ci_coverage.py 
 run "kapsama tabanı öz-testi"        python3 -B -m unittest discover -s tools -p test_check_coverage.py
 run "coverage:ignore bekçisi (OST-145)"  python3 tools/check_coverage_ignore.py
 run "coverage:ignore bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_coverage_ignore.py
+run "ölü kod kapısı (OST-123; muafsız ölü dosya = kırmızı)" python3 -B tools/check_dead_code.py
+run "ölü kod kapısı öz-testi (OST-123; kasıtlı ölü dosyada kırmızı)" python3 -B -m unittest discover -s tools -p test_check_dead_code.py
 run "sürüm bekçisi (OST-010)"           python3 -B tools/check_release_version.py
 run "sürüm bekçisi öz-testi (OST-010)"  python3 -B -m unittest discover -s tools -p test_check_release_version.py
 run "CI sertleştirme bekçisi (OST-089)"  python3 tools/check_workflow_hardening.py
 run "CI sertleştirme bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_workflow_hardening.py
+run "birleşik manifest izin beyaz listesi öz-testi (OST-057)" python3 -B -m unittest discover -s tools -p test_verify_merged_manifest_no_camera.py
 run "MUT-A hijyeni (izlenen dosya kirlenmez)" python3 -B -m unittest discover -s tools -p test_gate_mutation_hygiene.py
 run "hasat fikstürü: yeşil + sabotajda kırmızı" python3 -B -m unittest discover -s tools -p test_harvest_source.py
 run "integration_test sonuç denetleyicisi öz-testi (OST-211)" python3 -B -m unittest discover -s tools -p test_check_integration_result.py
@@ -182,6 +185,7 @@ run_heavy "MUT-A (kapılar ısırıyor mu)"     python3 tools/gate_mutation_test
 run_heavy "MUT-A log öz-testi (doluyor mu)" python3 tools/gate_mutation_test.py --selftest-log
 run "pozitif ikiz (kapı desenleri)"   bash -c 'python3 tools/validate_surface_honesty.py --selftest && python3 tools/validate_color_tokens.py --selftest'
 run "l10n vaat taraması öz-testi"     python3 -B -m unittest discover -s tools -p test_l10n_promise_guard.py
+run "l10n P1 düzeltme bekçileri (OST-103)" python3 -B -m unittest discover -s tools -p 'test_l10n_p1_*.py'
 run "yüzey dürüstlüğü (vaat+yetenek)" python3 tools/validate_surface_honesty.py
 run "yüzey bekçisi hız düzeltmesi (eski=yeni, OST-142)" python3 -B -m unittest discover -s tools -p test_surface_context_speed.py
 run "renk token kapısı öz-testi (pozitif kontrol + hedef kapsama)" python3 -B -m unittest discover -s tools -p test_validate_color_tokens.py

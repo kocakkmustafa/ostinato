@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
+
+import 'support/closed_instruments_fixture.dart';
+import 'support/localized_widget_ready.dart';
 
 /// Başlangıç şeridi — TÜRETİLDİĞİNİN testi (DESIGN-AHEAD §1.2, O-117).
 ///
@@ -69,9 +74,64 @@ void main() {
     ),
   );
 
+  // 1.0.3: the strip lists only instruments whose course is open (guitar);
+  // voice and piano have no entry until their courses ship.
   List<Discipline> liveWithStarter() => repo.disciplines
-      .where((Discipline d) => d.status == 'live' && d.starterLesson != null)
+      .where(
+        (Discipline d) =>
+            d.status == 'live' &&
+            d.starterLesson != null &&
+            ostinatoOpenInstruments.contains(d.id),
+      )
       .toList();
+
+  testWidgets('1.0.3: voice and piano have NO starter row, guitar keeps its own', (
+    WidgetTester t,
+  ) async {
+    // Shipped data carries guitar only (OST-016), so voice and piano come from
+    // the test-only repository (closed instruments as live disciplines).
+    final ContentRepository closed =
+        (await t.runAsync(loadRepoWithClosedInstruments))!;
+    await t.pumpWidget(
+      ContentRepositoryScope(
+        repo: closed,
+        cueText: cueText,
+        child: MaterialApp(
+          locale: const Locale('en'),
+          supportedLocales: const <Locale>[Locale('en'), Locale('tr')],
+          home: LibraryScreen(repo: closed, cueText: cueText),
+        ),
+      ),
+    );
+    await t.pump();
+
+    for (final String id in closedInstrumentFixtureIds) {
+      final Discipline d = closed.disciplines.firstWhere(
+        (Discipline x) => x.id == id,
+      );
+      // Control: the discipline is live in the data, so the absence below is
+      // the filter's doing, not missing data.
+      expect(d.status, 'live', reason: id);
+      expect(find.byKey(Key('starter-$id')), findsNothing, reason: id);
+      final Lesson? starter = d.starterLesson;
+      if (starter != null) {
+        expect(
+          find.text(starter.displayName),
+          findsNothing,
+          reason: '$id: its starter lesson title must not appear on the library',
+        );
+      }
+    }
+    // Control that the fixture does resolve a starter lesson for voice (the
+    // piano fixture entry carries none): without the open-instrument filter
+    // the strip would show it.
+    expect(
+      closed.disciplines.firstWhere((Discipline x) => x.id == 'voice')
+          .starterLesson,
+      isNotNull,
+    );
+    expect(find.byKey(const Key('starter-guitar')), findsOneWidget);
+  });
 
   testWidgets('şerit başlığı ve kalem SAYISI canlı disiplinlerden türer', (
     WidgetTester t,
@@ -174,6 +234,59 @@ void main() {
       }
     },
   );
+
+  testWidgets('a scored starter lesson shows the REFERENCE / REFERANS chip', (
+    WidgetTester t,
+  ) async {
+    // The shipped guitar starter is a guide, so this chip is not reached by
+    // shipped data; `validate_starters.py` still allows a scored starter, so
+    // the row must label it. The OST-057 change left this branch untested
+    // (voice/piano starter rows used to cover it).
+    // Warm the packaged catalogs with real IO first: with the app's
+    // localization delegates a cold catalog leaves the first frame empty.
+    await t.runAsync(prepareRootTranslations);
+    final ContentRepository scored = (await t.runAsync(
+      () => loadRepoWithGuitarStarter('guitar.foundations.posture'),
+    ))!;
+    final Lesson starter = scored.disciplines
+        .firstWhere((Discipline d) => d.id == 'guitar')
+        .starterLesson!;
+    // Control: the swapped lesson really is a scored one, and the shipped
+    // starter really is a guide (so the chip below is the new behaviour).
+    expect(starter.kind, LessonKind.scored);
+    expect(
+      repo.disciplines.firstWhere((Discipline d) => d.id == 'guitar')
+          .starterLesson!.kind,
+      LessonKind.guide,
+    );
+    for (final (Locale locale, String chip) in <(Locale, String)>[
+      (const Locale('en'), 'GUITAR · REFERENCE'),
+      (const Locale('tr'), 'GİTAR · REFERANS'),
+    ]) {
+      await t.pumpWidget(
+        ContentRepositoryScope(
+          repo: scored,
+          cueText: cueText,
+          child: MaterialApp(
+            key: ValueKey<String>('scored-${locale.languageCode}'),
+            locale: locale,
+            supportedLocales: appSupportedLocales,
+            localizationsDelegates: appLocalizationsDelegates,
+            home: LibraryScreen(repo: scored, cueText: cueText),
+          ),
+        ),
+      );
+      await t.pump();
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('starter-guitar')),
+          matching: find.text(chip),
+        ),
+        findsOneWidget,
+        reason: '${locale.languageCode}: scored starter chip missing',
+      );
+    }
+  });
 
   testWidgets('şerit gerçek metinle taşmaz', (WidgetTester t) async {
     await t.pumpWidget(harness());

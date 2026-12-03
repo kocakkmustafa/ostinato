@@ -2,7 +2,6 @@
   "$why": "TÜRETİLDİ — elle yazılmaz. İki bağımsız türetim (AD + YAPI) uzlaştı. Kaynak: tools/gen_screen_candidates.py",
   "candidates": [
     "CameraHoldScreen",
-    "ComingSoonInstrumentScreen",
     "CourseScreenRoute",
     "DrillScreen",
     "FirstThreeMinutesScreen",

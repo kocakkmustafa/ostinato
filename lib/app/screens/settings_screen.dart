@@ -1,6 +1,7 @@
 import '../app_appearance_picker.dart';
 import '../app_theme.dart';
 import 'dart:async';
+import 'dart:io' show Directory;
 
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart'
@@ -16,6 +17,7 @@ import '../design/widgets.dart';
 import '../licenses/ostinato_licenses.dart';
 import '../practice/display/practice_display_copy.dart';
 import '../practice/display/practice_display_preferences.dart';
+import '../practice/loop/practice_progress_store.dart';
 import '../practice/own_recording/own_recording_copy.dart';
 import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
@@ -61,7 +63,13 @@ class SettingsScreen extends StatelessWidget {
     super.key,
     this.ownRecordingPreference,
     this.practiceDisplay,
+    this.resetProgress,
   });
+
+  /// OST-131: wipes the signed-in (or local) account's lesson progress and
+  /// self-checks on this device. Defaults to the two device stores; tests
+  /// inject a fake.
+  final Future<void> Function(String? accountUserId)? resetProgress;
 
   /// FK2 setting store; defaults to the device file.
   final OwnRecordingPreference? ownRecordingPreference;
@@ -203,6 +211,8 @@ class SettingsScreen extends StatelessWidget {
                 PracticeDisplaySettingCard(controller: display),
                 const SizedBox(height: 14),
               ],
+              ProgressResetSettingCard(resetProgress: resetProgress),
+              const SizedBox(height: 14),
               _SettingsCard(
                 title: localized(context, 'Sharing', 'Paylaşım'),
                 body: localized(
@@ -458,6 +468,111 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
               style: hankenText(size: 12, color: palette.warnInk),
             ),
           ],
+        ],
+      ),
+    );
+  }
+}
+
+/// OST-131: reset of lesson progress and self-checks on this device, behind a
+/// confirmation that says plainly it cannot be undone. Damaged-file copies
+/// (`.corrupt-*`) are not touched here.
+class ProgressResetSettingCard extends StatelessWidget {
+  const ProgressResetSettingCard({super.key, this.resetProgress});
+
+  final Future<void> Function(String? accountUserId)? resetProgress;
+
+  /// Wipes both course files of [accountUserId] (null = this device's local
+  /// account). [directoryProvider] is for tests; the app uses its support
+  /// directory.
+  static Future<void> resetDevice(
+    String? accountUserId, {
+    Future<Directory> Function()? directoryProvider,
+  }) async {
+    await V1PracticeProgressStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).reset();
+    await V1LessonCheckStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).reset();
+  }
+
+  Future<void> _ask(BuildContext context) async {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final accountUserId = AccountScope.maybeOf(context)?.currentUserId;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(uiText(dialog, SettingsCopy.progressResetTitle)),
+        content: Text(
+          uiText(dialog, SettingsCopy.progressResetBody),
+          key: const Key('progress-reset-body'),
+        ),
+        actions: <Widget>[
+          TextButton(
+            key: const Key('progress-reset-cancel'),
+            autofocus: true,
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(uiText(dialog, SettingsCopy.progressResetCancel)),
+          ),
+          TextButton(
+            key: const Key('progress-reset-confirm'),
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(uiText(dialog, SettingsCopy.progressResetConfirm)),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final copy = context;
+    try {
+      await (resetProgress ?? resetDevice)(accountUserId);
+      if (copy.mounted) {
+        messenger?.showSnackBar(
+          SnackBar(content: Text(uiText(copy, SettingsCopy.progressResetDone))),
+        );
+      }
+    } on Object {
+      if (copy.mounted) {
+        messenger?.showSnackBar(
+          SnackBar(
+            content: Text(uiText(copy, SettingsCopy.progressResetFailed)),
+          ),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = OstinatoPalette.of(context);
+    return Container(
+      key: const Key('settings-progress-reset-card'),
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: palette.controlSurface,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: palette.glassBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Text(
+            uiText(context, SettingsCopy.progressResetTitle),
+            key: const Key('settings-progress-reset-title'),
+            style: hankenText(size: 15, weight: FontWeight.w600),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton(
+            key: const Key('settings-progress-reset'),
+            onPressed: () => _ask(context),
+            child: Text(
+              uiText(context, SettingsCopy.progressResetConfirm),
+              key: const Key('settings-progress-reset-label'),
+            ),
+          ),
         ],
       ),
     );

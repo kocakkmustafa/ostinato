@@ -1,0 +1,69 @@
+name: dead-code
+
+# OST-123 (DEN-KT-28, K2). Ölü kod taraması: dart_code_linter, SÜRÜM SABİT, yalnız bu koşucuda
+# `dart pub global activate` ile kurulur (pubspec/pubspec.lock'a EKLENMEZ; geliştirici makinesine
+# küresel kurulum YOK). Araç bulguları `--no-fatal-unused` ile dosyaya yazılır ve KARAR
+# `tools/check_dead_code.py --arac-cikti` çapraz denetimindedir: araç bulgusu muaf listede değilse
+# KIRMIZI, çıktı ayrıştırılamazsa KIRMIZI (`continue-on-error` YOK, `|| true` YOK; bekçi yasaklar).
+# Asıl kapı yine `tools/check_dead_code.py`dir (run_gates.sh py kümesi, `gates-py` işi; muaf listesi
+# `tools/dead_code_exempt.v1.json`). Ölçüm okunup araç kararlı çıkarsa bu iş checks.yml'ye PR-1b'de
+# taşınır (sıra: OST-124 → Rust R2 PR-2 sonrası). `check-unused-code` yalnız bilgi amaçlıdır.
+# Araç sürümü `tools/dead_code_exempt.v1.json` `arac.surum` ile AYNI olmalı (test_check_dead_code.py sınar).
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  dead-code:
+    name: ölü kod taraması — dart_code_linter 4.4.5 (ölçüm)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    # Jeton YOK (en az yetki): iş, üçüncü taraf bir aracı (dart_code_linter) çalıştırır ve motion-core
+    # herkese açık depodur (checks.yml notu); `pub get` jetonsuz çalışır. Depo yeniden özel olursa bu iş
+    # kırmızı olur ve jeton adımı bilinçli, ayrı bir kararla eklenir.
+    steps:
+      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Pub önbelleği (kilit dosyalarının özetiyle)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-${{ runner.os }}-
+
+      # subosito/flutter-action v2 (SHA ile sabitli; checks.yml ile aynı Flutter sürümü)
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: 3.47.5
+          channel: stable
+
+      - name: Bağımlılıklar (çözümleme için; kilitli)
+        run: flutter pub get --enforce-lockfile
+
+      - name: Tarama aracı (sürüm sabit, yalnız bu koşucuda)
+        run: dart pub global activate dart_code_linter 4.4.5
+
+      # Araç varsayılanı "bulgu = çıkış 1"dir; bu adımda bulgu tek başına kırmızı DEĞİLDİR: karar betiktedir.
+      # Araç çökerse (bulgu dışı hata) adım yine kırmızıdır (`bash -e`; `|| true` YOK).
+      - name: Kullanılmayan dosyalar (araç ölçümü → çıktı dosyaya)
+        run: dart pub global run dart_code_linter:metrics check-unused-files lib --no-fatal-unused > dcl-unused-files.txt
+
+      - name: Araç çıktısı (günlük)
+        run: cat dcl-unused-files.txt
+
+      # İKİ BAĞIMSIZ ÖLÇÜM BİRBİRİNİ DENETLER: araç bulgusu ⊆ muaf listesi, değilse KIRMIZI; çıktı
+      # ayrıştırılamazsa (biçim değişti) çıkış 2 = KIRMIZI. Araç yalnız ilk halkayı bulur (lib içinde kimsenin
+      # içe aktarmadığı dosya); betik main'den erişilemeyen tüm kümeyi bulur (muaf listesi onun ölçümüdür).
+      - name: Çapraz denetim (araç bulgusu ⊆ muaf listesi)
+        run: python3 tools/check_dead_code.py --arac-cikti dcl-unused-files.txt
+
+      - name: Kullanılmayan kod (ölçüm, bilgi amaçlı; kapı değil)
+        run: dart pub global run dart_code_linter:metrics check-unused-code lib --no-fatal-unused

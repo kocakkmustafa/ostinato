@@ -45,10 +45,15 @@ class LibraryScreen extends StatelessWidget {
     final List<Discipline> live = repo.disciplines
         .where((Discipline d) => d.status == 'live')
         .toList();
+    // 1.0.3: only instruments whose course is open get a card or a starter
+    // row. Voice and piano have no entry until their courses ship.
+    final List<Discipline> open = live
+        .where((Discipline d) => ostinatoOpenInstruments.contains(d.id))
+        .toList();
     // Şerit ÜÇ karttan bağımsız türetilir: canlı disiplinin bildirdiği
     // `starterLessonId` çözülebiliyorsa kalem var, çözülemiyorsa YOK.
     final List<(Discipline, Lesson)> starters = <(Discipline, Lesson)>[
-      for (final Discipline d in live)
+      for (final Discipline d in open)
         if (d.starterLesson case final Lesson l) (d, l),
     ];
     return Scaffold(
@@ -215,14 +220,13 @@ class LibraryScreen extends StatelessWidget {
                 const SizedBox(height: 22),
                 kicker(localized(context, 'Your instruments', 'Çalgılarınız')),
                 const SizedBox(height: 11),
-                for (final Discipline d in live) ...<Widget>[
+                for (final Discipline d in open) ...<Widget>[
                   _InstrumentCard(
                     discipline: d,
                     contract: repo.contractOrNull(d.id),
                   ),
                   const SizedBox(height: 11),
-                  // Open courses first: ear training right after guitar,
-                  // before the "Coming soon" instruments.
+                  // Open courses first: ear training right after guitar.
                   if (d.id == 'guitar' && ostinatoEarTrainingOpen) ...<Widget>[
                     const _EarTrainingCard(),
                     const SizedBox(height: 11),
@@ -382,17 +386,8 @@ class _InstrumentCard extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               // v1 (kurucu, 2026-11-01): eğitmen açı çubuğu kalktı. Gitar
-              // ölçülü pratiğe açılır; ses ve piyano "Yakında".
-              if (discipline.id == 'guitar')
-                _MeasuredNextLine(color: hue.ink)
-              else
-                Text(
-                  uiText(context, V1HomeCopy.comingSoon),
-                  key: Key('coming-soon-${discipline.id}'),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: hankenText(size: 12.5, color: hue.ink),
-                ),
+              // ölçülü pratiğe açılır. 1.0.3: ses ve piyano kartları yok.
+              if (discipline.id == 'guitar') _MeasuredNextLine(color: hue.ink),
             ],
           ),
         ),
@@ -525,8 +520,8 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
                 values: {'v0': lesson.title.of(context)},
               ),
         key: Key(ear ? 'ear-card-next' : 'guitar-card-measured'),
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
+        // Bilgi metni kırpılmaz: 3,0x yazı ölçeğinde ve uzun dillerde (de, fr,
+        // pl) 2 satır yetmez; kart kaydırılan sütunda, yükseklik serbest.
         style: hankenText(size: 12.5, color: widget.color),
       );
     },
