@@ -15,6 +15,7 @@ import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
 import '../design/widgets.dart';
 import '../licenses/ostinato_licenses.dart';
+import '../course/ear_weak_points_store.dart';
 import '../practice/display/practice_display_copy.dart';
 import '../practice/display/practice_display_preferences.dart';
 import '../practice/loop/practice_progress_store.dart';
@@ -290,7 +291,13 @@ class _LanguageSettings extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        kicker(localized(context, "Language", "Dil")),
+        // Başlık kendi genişliğinde (Column.stretch onu tüm satıra yayardı):
+        // anlamsal düğüm yalnız 3 harfi sarar, kontrast örnekleyicisi metin
+        // piksellerini görür (OST-251; görünüm değişmez, yalnız düğüm kutusu).
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: kicker(localized(context, "Language", "Dil")),
+        ),
         const SizedBox(height: 10),
         Semantics(
           label: localized(context, "Language", "Dil"),
@@ -494,6 +501,11 @@ class ProgressResetSettingCard extends StatelessWidget {
       directoryProvider: directoryProvider,
     ).reset();
     await V1LessonCheckStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).reset();
+    // OST-080: the local ear weak-point record goes with the progress.
+    await EarWeakPointsStore(
       accountUserId: accountUserId,
       directoryProvider: directoryProvider,
     ).reset();
