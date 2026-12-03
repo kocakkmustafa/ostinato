@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'account_data_operations.dart';
+import 'account_root_files.dart';
 
 final RegExp _canonicalAccountUuid = RegExp(
   r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',
@@ -44,7 +45,11 @@ Future<void> deleteAccountData(
   Directory root,
   String accountUserId, {
   Future<void>? beforeErase,
-}) {
+}) async {
   final directory = accountDataDirectory(root, accountUserId);
-  return AccountDataOperations.delete(directory, beforeErase: beforeErase);
+  await AccountDataOperations.delete(directory, beforeErase: beforeErase);
+  // OST-044 (C), H-28: the personal files in the support root go too (the
+  // consent token and the age gate answer; an under-13 result stays as the
+  // minimal marker). Never throws, so it cannot fail a finished deletion.
+  await eraseDeviceRootPersonalFiles(root);
 }
