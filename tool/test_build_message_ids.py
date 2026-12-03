@@ -199,6 +199,17 @@ class PruneTest(unittest.TestCase):
         self.assertTrue(out.endswith('\n'))
         self.assertEqual(out, json.dumps(json.loads(out), ensure_ascii=False, indent=2) + '\n')
 
+    def test_prune_approved_drops_dead_hashes_and_keeps_format(self) -> None:
+        text = json.dumps({'$why': 'Neden', 'approved': {'a1': {'etiket': 'ders'}, 'b2': {'etiket': 'kisit'}}},
+                          ensure_ascii=False, indent=2) + '\n'
+        out = ids.prune_approved(text, {'a1', 'zz'})
+        self.assertEqual(json.loads(out), {'$why': 'Neden', 'approved': {'b2': {'etiket': 'kisit'}}})
+        self.assertEqual(out, json.dumps(json.loads(out), ensure_ascii=False, indent=2) + '\n')
+
+    def test_checked_in_approved_list_round_trips(self) -> None:
+        text = ids.APPROVED.read_text('utf-8')
+        self.assertEqual(ids.prune_approved(text, set()), text)
+
     def test_every_checked_in_catalog_round_trips(self) -> None:
         for catalog in sorted(ids.L10N.glob('*.json')):
             text = catalog.read_text('utf-8')
