@@ -251,7 +251,14 @@ class DrillScreenState extends State<DrillScreen> {
                 window: window,
                 marks: q.marks,
                 palette: palette,
-                labelStyle: monoText(size: 10, color: palette.textMuted),
+                // CustomPaint yazısı `Text` gibi boldText'e kendiliğinden uymaz.
+                labelStyle: monoText(
+                  size: 10,
+                  weight: MediaQuery.boldTextOf(context)
+                      ? FontWeight.w700
+                      : FontWeight.w500,
+                  color: palette.textMuted,
+                ),
               ),
             ),
           ),

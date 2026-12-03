@@ -267,7 +267,7 @@ class _StarterRow extends StatelessWidget {
     };
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: NavCardInkWell(
         key: Key('starter-${discipline.id}'),
         borderRadius: BorderRadius.circular(16),
         onTap: () => Navigator.of(context).push(
@@ -339,7 +339,7 @@ class _InstrumentCard extends StatelessWidget {
     // discipline metninden türetilen kaba bir konum çizilir (hüküm taşımaz).
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: NavCardInkWell(
         borderRadius: BorderRadius.circular(22),
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
@@ -413,7 +413,7 @@ class _EarTrainingCard extends StatelessWidget {
     final palette = OstinatoPalette.of(context);
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: NavCardInkWell(
         key: const Key('ear-training-entry'),
         borderRadius: BorderRadius.circular(22),
         onTap: () => Navigator.of(context).push(

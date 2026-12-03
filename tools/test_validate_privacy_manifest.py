@@ -15,6 +15,14 @@ class PrivacyManifestSummaryTest(unittest.TestCase):
     def setUp(self):
         manifest = Path(__file__).resolve().parent.parent / "ios/Runner/PrivacyInfo.xcprivacy"
         self.current_manifest = plistlib.loads(manifest.read_bytes())
+        # OST-058: these tests assume a base manifest WITHOUT required-reason
+        # categories ("undeclared", "empty collection", "benign code"). The real
+        # manifest now declares UserDefaults (CA92.1), so the base is made
+        # explicitly category-less here. Only the test base is isolated; the
+        # gate, its patterns and every assertion are unchanged. The real tree is
+        # still checked by `validate_privacy_manifest.py` itself.
+        self.real_manifest = copy.deepcopy(self.current_manifest)
+        self.current_manifest["NSPrivacyAccessedAPITypes"] = []
 
     def run_gate(self, manifest, source="final x = 1;"):
         in_memory_manifest = Mock()
@@ -359,6 +367,39 @@ class TraceSampleHygieneTest(unittest.TestCase):
                         still_caught,
                         f"{victim!r} örneği başka desenle de yakalanıyor: desen gereksiz "
                         f"ya da örnek ayırt edici değil")
+
+
+class RealManifestUserDefaultsDeclarationTest(unittest.TestCase):
+    """OST-058: the FILLED state is pinned too. The shipped manifest declares
+    UserDefaults with CA92.1 because the app's own Dart code names
+    `SharedPreferencesLocalStorage`; if the declaration or the code trace
+    silently goes away, one of these two fails."""
+
+    setUp = PrivacyManifestSummaryTest.setUp
+    run_gate = PrivacyManifestSummaryTest.run_gate
+
+    CATEGORY = "NSPrivacyAccessedAPICategoryUserDefaults"
+
+    def test_real_manifest_declares_user_defaults_with_its_reason(self):
+        entries = {
+            e["NSPrivacyAccessedAPIType"]: e["NSPrivacyAccessedAPITypeReasons"]
+            for e in self.real_manifest["NSPrivacyAccessedAPITypes"]
+        }
+        self.assertEqual(entries, {self.CATEGORY: ["CA92.1"]})
+
+    def test_declaration_plus_code_trace_is_consistent(self):
+        result, output = self.run_gate(
+            self.real_manifest,
+            source="final s = SharedPreferencesLocalStorage(persistSessionKey: k);",
+        )
+        self.assertEqual(result, 0, output)
+        self.assertIn("TUTARLI", output)
+
+    def test_declaration_without_code_trace_is_noise_p3(self):
+        result, output = self.run_gate(self.real_manifest, source="final x = 1;")
+        self.assertEqual(result, 1, output)
+        self.assertIn("P3", output)
+        self.assertIn(self.CATEGORY, output)
 
 
 if __name__ == "__main__":
