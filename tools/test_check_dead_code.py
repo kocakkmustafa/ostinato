@@ -5,9 +5,11 @@ Kasıtlı ölü dosya (yalnız testte kullanılan örnek) muaf listede yoksa kap
 (`test_real_tree_*`) depodaki muaf listesini sınar.
 """
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import check_dead_code as g
 
@@ -76,6 +78,48 @@ class ReachabilityTests(unittest.TestCase):
         problems, _ = run({"lib/app/a.dart": "import '../x/y.dart';\n",
                            "lib/x/y.dart": "import 'package:ostinato/x/z.dart';\n",
                            "lib/x/z.dart": "class Z {}\n"})
+        self.assertEqual(problems, [])
+
+
+class ParsingTests(unittest.TestCase):
+    """Gerçek Dart içe aktarma biçimleri izlenir; yorum/dize içindeki sahte içe aktarma SAYILMAZ."""
+
+    def test_real_import_forms_are_followed(self):
+        files = {
+            "lib/app/a.dart": (
+                "import 'package:ostinato/app/b.dart' show B;\n"
+                "import \"package:ostinato/app/c.dart\" hide Hidden;\n"
+                "import 'd.dart' as d;\n"
+                "import 'e.dart'\n    deferred as e;\n"
+                "import 'package:ostinato/app/f.dart'\n    show\n        F,\n        G;\n"
+                "export 'g.dart' show G;\n"
+            ),
+            **{f"lib/app/{n}.dart": "class X {}\n" for n in "bcdefg"},
+        }
+        problems, summary = run(files)
+        self.assertEqual(problems, [])
+        self.assertEqual(summary["erisilebilir"], 8)
+
+    def test_import_in_line_comment_does_not_count(self):
+        problems, _ = run({"lib/app/a.dart": "// import 'dead.dart';\n/// import 'dead.dart';\nclass A {}\n",
+                           "lib/app/dead.dart": "class D {}\n"})
+        self.assertEqual(len(problems), 1)
+        self.assertIn("lib/app/dead.dart", problems[0])
+
+    def test_import_in_block_comment_does_not_count(self):
+        problems, _ = run({"lib/app/a.dart": "/*\nimport 'dead.dart';\n*/\nclass A {}\n",
+                           "lib/app/dead.dart": "class D {}\n"})
+        self.assertEqual(len(problems), 1)
+        self.assertIn("lib/app/dead.dart", problems[0])
+
+    def test_import_in_triple_quoted_string_does_not_count(self):
+        src = "const s = '''\nimport 'dead.dart';\n''';\nconst t = \"\"\"\nimport 'dead.dart';\n\"\"\";\nclass A {}\n"
+        problems, _ = run({"lib/app/a.dart": src, "lib/app/dead.dart": "class D {}\n"})
+        self.assertEqual(len(problems), 1)
+        self.assertIn("lib/app/dead.dart", problems[0])
+
+    def test_an_import_after_a_comment_still_counts(self):
+        problems, _ = run({"lib/app/a.dart": "// ilk\nimport 'b.dart'; // sonra\n", "lib/app/b.dart": "class B {}\n"})
         self.assertEqual(problems, [])
 
 
@@ -153,6 +197,22 @@ class ExemptionRulesTests(unittest.TestCase):
         problems, _ = run(self.dead, entry("lib/app/dead.dart"), surum="")
         self.assertTrue(any("araç sürümü" in p for p in problems), problems)
 
+    def test_list_only_shrinks_ceiling(self):
+        files = {"lib/app/d1.dart": "class A {}\n", "lib/app/d2.dart": "class B {}\n"}
+        d, root = tree({**BASE, **files})
+        with d:
+            p = exempt_file(root, entry("lib/app/d1.dart"), entry("lib/app/d2.dart"))
+            with mock.patch.object(g, "MUAF_TAVAN", 2):
+                problems, _ = g.check(root, p)
+                self.assertEqual(problems, [])
+            with mock.patch.object(g, "MUAF_TAVAN", 1):
+                problems, _ = g.check(root, p)
+                self.assertTrue(any("tavan" in x for x in problems), problems)
+
+    def test_real_ceiling_equals_the_committed_list_length(self):
+        data = json.loads(g.EXEMPT.read_text(encoding="utf-8"))
+        self.assertLessEqual(len(data["muaf"]), g.MUAF_TAVAN)
+
     def test_unreadable_exemption_file_is_exit_2_not_green(self):
         d, root = tree(dict(BASE))
         with d:
@@ -200,7 +260,9 @@ class RealTreeTests(unittest.TestCase):
         data = json.loads(g.EXEMPT.read_text(encoding="utf-8"))
         self.assertEqual(data["arac"]["ad"], "dart_code_linter")
         workflow = (g.ROOT / ".github" / "workflows" / "dead-code.yml").read_text(encoding="utf-8")
-        self.assertIn(f"dart pub global activate dart_code_linter {data['arac']['surum']}", workflow)
+        self.assertRegex(
+            workflow,
+            rf"(?m)^\s*run:\s*dart pub global activate dart_code_linter {re.escape(data['arac']['surum'])}\s*$")
 
     def test_real_exemptions_all_carry_reason_ticket_and_end_condition(self):
         data = json.loads(g.EXEMPT.read_text(encoding="utf-8"))

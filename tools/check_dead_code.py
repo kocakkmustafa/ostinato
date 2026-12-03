@@ -18,6 +18,10 @@ MUAF LİSTESİ `tools/dead_code_exempt.v1.json` (sürümlü). Her girdi ZORUNLU 
 dosyayı silen ya da bağlayan PR girdiyi de siler. `arac` bloğu CI'da sabitlenen tarama aracının sürümünü taşır
 (`dead-code.yml` aynı sürümü kurar; test eşitliği sınar).
 
+KAPSAM: yalnız kök `lib/` taranır; `packages/*/lib` kendi paketinin işidir (bu kapıda DEĞİL). Muaf listesi
+yalnız küçülür (`MUAF_TAVAN`); bilet numarasının var/açık olduğu burada DENETLENMEZ (yalnız `OST-nnn` biçimi):
+bu, PR gözden geçirmesinin işidir (`/tools/` CODEOWNERS'ta).
+
 KAPI GEVŞEMEZ: muaf eklemek gerekçe + bilet + sona erme koşulu ister, kural ve test bu dosyadadır. Bu kapı yalnız
 SIKILAŞTIRIR; mevcut kapılara (kapsama, `coverage:ignore`, değişen satır) dokunmaz.
 """
@@ -38,6 +42,13 @@ TICKET = re.compile(r"^OST-\d+$")
 #: `import|export|part ... ;` ifadesi (çok satırlı olabilir; koşullu içe aktarma tek ifadedir).
 STATEMENT = re.compile(r"^[ \t]*(?:import|export|part)\b[^;]*;", re.M)
 STRING = re.compile(r"""(['"])(.*?)\1""")
+#: Kod olmayan bölgeler (içe aktarma sayılmaz): üç tırnaklı dize, blok yorum, tam satır yorumu (`//`, `///`).
+TRIPLE = re.compile(r"'''.*?'''|\"\"\".*?\"\"\"", re.S)
+BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.S)
+LINE_COMMENT = re.compile(r"^[ \t]*//.*$", re.M)
+#: Muaf listesinin EN ÇOK uzunluğu (OST-123 PR-1a anındaki 16). Liste yalnız küçülür: yeni muaf için bu sabiti
+#: yükseltmek bir KOD değişikliğidir (tools/ CODEOWNERS'ta, gözden geçirmede görünür); doğrusu sil ya da bağla.
+MUAF_TAVAN = 16
 
 
 class ExemptionFileError(Exception):
@@ -51,8 +62,14 @@ def dart_files(root, top):
     return sorted(p.relative_to(root).as_posix() for p in base.rglob("*.dart"))
 
 
+def strip_noncode(text):
+    """Yorum ve üç tırnaklı dize içindeki sahte `import '...';` ölü dosyayı erişilebilir göstermesin."""
+    return LINE_COMMENT.sub("", BLOCK_COMMENT.sub("", TRIPLE.sub("", text)))
+
+
 def targets(root, rel, text):
     """Bir dosyanın içe aktardığı kök-göreli .dart yolları (dosya varsa)."""
+    text = strip_noncode(text)
     out = []
     for stmt in STATEMENT.finditer(text):
         for _q, uri in STRING.findall(stmt.group(0)):
@@ -127,6 +144,9 @@ def check(root, exempt_path):
     arac = data.get("arac") if isinstance(data.get("arac"), dict) else {}
     if not str(arac.get("surum", "")).strip() or not str(arac.get("ad", "")).strip():
         problems.append("muaf listesi: araç sürümü (arac.ad + arac.surum) yok; CI'da sabitlenen tarama aracı yazılmalı")
+    if len(data["muaf"]) > MUAF_TAVAN:
+        problems.append(f"muaf listesi tavanı aşıldı ({len(data['muaf'])} > {MUAF_TAVAN}): liste yalnız küçülür; "
+                        "yeni muaf yerine dosyayı sil ya da bağla (tavanı yükseltmek kod değişikliğidir)")
     seen = set()
     for i, e in enumerate(data["muaf"]):
         yol = str(e.get("yol", "")).strip() if isinstance(e, dict) else ""

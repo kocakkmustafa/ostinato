@@ -21,9 +21,9 @@ jobs:
     name: ölü kod taraması — dart_code_linter 4.4.5 (ölçüm)
     runs-on: ubuntu-26.04
     timeout-minutes: 25
-    env:
-      # İş düzeyi (adım düzeyi `env:` kendi `if:`inde görünmez; checks.yml'deki gerekçenin aynısı).
-      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
+    # Jeton YOK (en az yetki): iş, üçüncü taraf bir aracı (dart_code_linter) çalıştırır ve motion-core
+    # herkese açık depodur (checks.yml notu); `pub get` jetonsuz çalışır. Depo yeniden özel olursa bu iş
+    # kırmızı olur ve jeton adımı bilinçli, ayrı bir kararla eklenir.
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -43,12 +43,6 @@ jobs:
         with:
           flutter-version: 3.47.5
           channel: stable
-
-      - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
-        # checks.yml'deki adımın aynısı: jeton tanımsızsa atlanır, depo herkese açık.
-        if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
-        run: |
-          git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
 
       - name: Bağımlılıklar (çözümleme için; kilitli)
         run: flutter pub get --enforce-lockfile
