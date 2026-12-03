@@ -496,7 +496,8 @@ public class VideoPlayerPlugin implements FlutterPlugin, AndroidVideoPlayerApi {
     throw new IllegalStateException("Native video permit bridge is not installed");
   }
 
-  private @NonNull VideoAsset videoAssetWithOptions(@NonNull CreationOptions options) {
+  // Package-private only so the JVM test can call it (OST-095); no behavior change.
+  @NonNull VideoAsset videoAssetWithOptions(@NonNull CreationOptions options) {
     final @NonNull String uri = options.getUri();
     if (uri.startsWith("asset:")) {
       return VideoAsset.fromAssetUrl(uri);
