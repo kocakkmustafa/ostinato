@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_data_directory.dart';
+import 'package:ostinato/app/account_data_operations.dart';
 import 'package:ostinato/app/account_root_files.dart';
 import 'package:ostinato/app/age_gate_store.dart';
 import 'package:ostinato/app/parental_consent/consent_token_store.dart';
@@ -225,6 +226,29 @@ void main() {
       expect(token().existsSync(), isFalse);
       expect(ageGate().readAsStringSync(), _marker);
     });
+  });
+
+  group('crash safety (independent review m5)', () {
+    // A deleted account directory is no longer listed by localAccountIds, so a
+    // permanent receipt would not replay the cleanup. The root cleanup must
+    // therefore finish BEFORE the account directory goes: a crash in between
+    // leaves the directory, and the replay runs everything again.
+    test(
+      'the root cleanup runs while the account directory still exists',
+      () async {
+        seedAccount(_user);
+        final account = accountDataDirectory(root, _user);
+        var existedDuringCleanup = false;
+        await AccountDataOperations.delete(
+          account,
+          afterErase: () async {
+            existedDuringCleanup = account.existsSync();
+          },
+        );
+        expect(existedDuringCleanup, isTrue);
+        expect(account.existsSync(), isFalse);
+      },
+    );
   });
 
   group('fail-closed (H-28 add-on A)', () {
