@@ -1,6 +1,7 @@
 import '../app_appearance_picker.dart';
 import '../app_theme.dart';
 import 'dart:async';
+import 'dart:io' show Directory;
 
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart'
@@ -481,9 +482,21 @@ class ProgressResetSettingCard extends StatelessWidget {
 
   final Future<void> Function(String? accountUserId)? resetProgress;
 
-  static Future<void> _resetDevice(String? accountUserId) async {
-    await V1PracticeProgressStore(accountUserId: accountUserId).reset();
-    await V1LessonCheckStore(accountUserId: accountUserId).reset();
+  /// Wipes both course files of [accountUserId] (null = this device's local
+  /// account). [directoryProvider] is for tests; the app uses its support
+  /// directory.
+  static Future<void> resetDevice(
+    String? accountUserId, {
+    Future<Directory> Function()? directoryProvider,
+  }) async {
+    await V1PracticeProgressStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).reset();
+    await V1LessonCheckStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).reset();
   }
 
   Future<void> _ask(BuildContext context) async {
@@ -515,7 +528,7 @@ class ProgressResetSettingCard extends StatelessWidget {
     if (confirmed != true || !context.mounted) return;
     final copy = context;
     try {
-      await (resetProgress ?? _resetDevice)(accountUserId);
+      await (resetProgress ?? resetDevice)(accountUserId);
       if (copy.mounted) {
         messenger?.showSnackBar(
           SnackBar(content: Text(uiText(copy, SettingsCopy.progressResetDone))),

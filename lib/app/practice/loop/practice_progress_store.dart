@@ -192,11 +192,8 @@ Future<void> _quarantine(File file, DateTime at) async {
   final surplus = copies.length + 1 - keptCorruptCopies;
   if (surplus > 0) {
     for (final (_, _, old) in copies.take(surplus)) {
-      try {
-        await old.delete();
-      } on FileSystemException {
-        // A stuck old copy must not block the course from opening.
-      }
+      // A stuck old copy must not block the course from opening.
+      await old.delete().then<void>((_) {}, onError: (Object _) {});
     }
   }
   V1ProgressQuarantineNotice._pending = true;

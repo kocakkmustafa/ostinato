@@ -1,5 +1,7 @@
 // OST-131 — Ayarlar'da ilerleme sıfırlama: onaylı, geri alınamaz uyarılı,
 // 14 dilde katalogdan; vaat ve "yakında" yok. Beklenen EN/TR metinler LITERAL.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
@@ -47,7 +49,7 @@ late CueTextResolver _cues;
 Future<void> _boot(
   WidgetTester t,
   String tag, {
-  required Future<void> Function(String? accountUserId) reset,
+  required Future<void> Function(String? accountUserId)? reset,
 }) async {
   t.view.physicalSize = const Size(420, 4000);
   t.view.devicePixelRatio = 1;
@@ -144,6 +146,30 @@ void main() {
     expect(find.byType(SettingsScreen), findsOneWidget);
     expect(t.takeException(), isNull);
     expect(_enFailed, isNotEmpty);
+  });
+
+  testWidgets('the default reset deletes both device files, nothing else', (
+    t,
+  ) async {
+    final dir = Directory.systemTemp.createTempSync('ost131s');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final progress = File('${dir.path}/v1_practice_progress.v1.json');
+    final checks = File('${dir.path}/v1_lesson_checks.v1.json');
+    final copy = File(
+      '${dir.path}/v1_practice_progress.v1.json.corrupt-2026-12-03',
+    );
+    for (final f in [progress, checks, copy]) {
+      f.writeAsStringSync('{}');
+    }
+    await t.runAsync(
+      () => ProgressResetSettingCard.resetDevice(
+        null,
+        directoryProvider: () async => dir,
+      ),
+    );
+    expect(progress.existsSync(), isFalse);
+    expect(checks.existsSync(), isFalse);
+    expect(copy.existsSync(), isTrue, reason: 'quarantine copies stay');
   });
 
   test('no promise or "soon" wording in the new source copy (EN/TR)', () {
