@@ -8,7 +8,7 @@ import 'package:ostinato/app/flutter_bundle_content_asset_reader.dart';
 
 const String _manifestPath = 'assets/motion_content/manifest.json';
 const String _coursePath = 'assets/content/guitar_journey.v1.json';
-const String _corePin = '145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8';
+const String _corePin = '3e932df83f59cc4683e9c099db1ece1eabc09271';
 // Current reviewed course asset. Any authored course change requires a repin.
 const int _courseByteLength = 1021794;
 const String _courseSha256 =

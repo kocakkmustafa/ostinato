@@ -10,7 +10,6 @@ import 'package:supabase_flutter/supabase_flutter.dart' show LocalStorage;
 const _session = '{"access_token":"SENTINEL-SESSION-5d1c"}';
 
 class _Mem extends LocalStorage {
-  _Mem([this.value]);
   String? value;
   int removeCalls = 0;
   int initializeCalls = 0;
@@ -45,8 +44,7 @@ class _Mem extends LocalStorage {
 }
 
 class _Marker implements SessionInstallMarkerStore {
-  _Marker({this.set = false});
-  bool set;
+  bool set = false;
   int setCalls = 0;
   Object? failRead;
   Object? failSet;

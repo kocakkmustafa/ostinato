@@ -26,6 +26,8 @@ import 'parental_consent/consent_token_store.dart';
 import 'parental_consent/parental_consent_controller.dart';
 import 'parental_consent/parental_consent_page.dart';
 import 'ownership_guarded_account_client.dart';
+import 'session/ostinato_session_storage.dart';
+import 'session/session_install_guard.dart' show SessionInstallMarker;
 
 const _url = String.fromEnvironment('MOTION_SUPABASE_URL');
 const _publishableKey = String.fromEnvironment(
@@ -74,15 +76,25 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         required Future<void> Function(String userId) onDeletedAccount,
         required Future<Iterable<String>> Function() localAccountIds,
         required MotionMembershipCache membershipCache,
-      }) => MotionAccountRuntime.initialize(
-        url: _url,
-        publishableKey: _publishableKey,
-        app: MotionApp.ostinato,
-        emailRedirectTo: _redirect,
-        onDeletedAccount: onDeletedAccount,
-        localAccountIds: localAccountIds,
-        membershipCache: membershipCache,
-      );
+      }) async {
+        // OST-058: the session lives in the Keychain/Keystore-backed store;
+        // null (unsupported platform, or any doubt) keeps Supabase's default.
+        final sessionStorage = await createOstinatoSessionStorage(
+          supabaseUrl: _url,
+          marker: SessionInstallMarker(directory: supportRoot),
+          onEvent: (code) => debugPrint('session_store: $code'),
+        );
+        return MotionAccountRuntime.initialize(
+          url: _url,
+          publishableKey: _publishableKey,
+          app: MotionApp.ostinato,
+          emailRedirectTo: _redirect,
+          onDeletedAccount: onDeletedAccount,
+          localAccountIds: localAccountIds,
+          membershipCache: membershipCache,
+          sessionStorage: sessionStorage,
+        );
+      };
   final runtime = await start(
     onDeletedAccount: (userId) => forgetMembershipThen(
       membershipCache,
