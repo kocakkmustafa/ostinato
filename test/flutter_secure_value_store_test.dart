@@ -39,4 +39,12 @@ void main() {
     expect(ios.accessibility, KeychainAccessibility.first_unlock_this_device);
     expect(ios.synchronizable, isFalse);
   });
+
+  test('Android keeps the plugin default resetOnError (deliberate)', () {
+    // Security review (OST-058): on a Keystore error the plugin clears its own
+    // storage and the person signs in again; with `false` an unrecoverable key
+    // would pin the app to the old store forever. A change must be decided.
+    final android = FlutterSecureValueStore.defaultStorage.aOptions.toMap();
+    expect(android['resetOnError'], 'true');
+  });
 }
