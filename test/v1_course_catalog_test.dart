@@ -408,23 +408,37 @@ void main() {
       expect((await store.load())['a']!.evidence, V1CheckEvidence.tunerCheck);
     });
 
-    test('account directories are separate; bad files fail loudly', () async {
-      final a = V1LessonCheckStore(
-        directoryProvider: () async => dir,
-        accountUserId: '00000000-0000-4000-8000-000000000001',
-      );
-      await a.record('x', V1CheckEvidence.selfReport);
-      final guest = V1LessonCheckStore(directoryProvider: () async => dir);
-      expect(await guest.load(), isEmpty);
-      File('${dir.path}/${V1LessonCheckStore.fileName}').writeAsStringSync(
-        jsonEncode({
-          'schemaVersion': 1,
-          'records': [
-            {'lessonId': 'x', 'evidence': 'measured', 'at': '2026-11-01'},
-          ],
-        }),
-      );
-      expect(guest.load(), throwsFormatException);
-    });
+    // OST-131: a damaged file no longer fails the course; it is set aside
+    // (`.corrupt-<date>`) and the store answers empty. A genuine I/O failure
+    // still throws (see practice_progress_corrupt_test.dart).
+    test(
+      'account directories are separate; bad files are quarantined',
+      () async {
+        final a = V1LessonCheckStore(
+          directoryProvider: () async => dir,
+          accountUserId: '00000000-0000-4000-8000-000000000001',
+        );
+        await a.record('x', V1CheckEvidence.selfReport);
+        final guest = V1LessonCheckStore(directoryProvider: () async => dir);
+        expect(await guest.load(), isEmpty);
+        File('${dir.path}/${V1LessonCheckStore.fileName}').writeAsStringSync(
+          jsonEncode({
+            'schemaVersion': 1,
+            'records': [
+              {'lessonId': 'x', 'evidence': 'measured', 'at': '2026-11-01'},
+            ],
+          }),
+        );
+        expect(await guest.load(), isEmpty);
+        final file = File('${dir.path}/${V1LessonCheckStore.fileName}');
+        expect(file.existsSync(), isFalse, reason: 'bad file moved away');
+        expect(
+          dir.listSync().whereType<File>().where(
+            (f) => f.path.contains('${V1LessonCheckStore.fileName}.corrupt-'),
+          ),
+          hasLength(1),
+        );
+      },
+    );
   });
 }
