@@ -145,10 +145,18 @@ void main() {
           gen['os'] == Platform.operatingSystem && gen['arch'] == hostArch();
       // Her koşulda: dosya adları ve örnek sayıları eşit (platform farkı değer
       // üretmez, yapı üretir).
+      // R3-0: onset i16 girdileri `files` (f64) listesinde değil, `onset.inputs` altında.
+      final onsetFiles = [
+        for (final i
+            in ((committed['onset'] as Map<String, dynamic>)['inputs'] as List)
+                .cast<Map<String, dynamic>>())
+          if (i['kind'] == 'file') i,
+      ];
       final listed = [
         for (final f
             in (committed['files'] as List).cast<Map<String, dynamic>>())
           f['path'] as String,
+        for (final i in onsetFiles) i['file'] as String,
       ]..sort();
       expect(g.files.keys.toList()..sort(), listed);
       if (!samePlatform) {
@@ -160,10 +168,13 @@ void main() {
         );
         return;
       }
-      for (final f
-          in (committed['files'] as List).cast<Map<String, dynamic>>()) {
-        final path = f['path'] as String;
-        expect(sha256Hex(g.files[path]!), f['sha256'], reason: path);
+      for (final (path, sha) in [
+        for (final f
+            in (committed['files'] as List).cast<Map<String, dynamic>>())
+          (f['path'] as String, f['sha256'] as String),
+        for (final i in onsetFiles) (i['file'] as String, i['sha256File'] as String),
+      ]) {
+        expect(sha256Hex(g.files[path]!), sha, reason: path);
         final onDisk = File('rust/parity/golden/$path').readAsBytesSync();
         expect(
           Uint8List.fromList(onDisk),
