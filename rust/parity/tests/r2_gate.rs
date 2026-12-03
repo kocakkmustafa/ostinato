@@ -145,6 +145,19 @@ fn gate_edge_rows_match_dart() {
     assert_eq!(c(Some(440.0), 0.9, -20.0, Some(950_000)), 'o', "E14 attack 50000 tam sınır");
     assert_eq!(c(Some(440.0), 0.9, -20.0, Some(950_001)), 'a', "E15 attack 49999");
     assert_eq!(ev(&gate, good, -60.0, Some(2_000_000), None, 700.0), 'a', "E16 gelecek onset");
+
+    // Geçersiz f0 (Dart oracle gate_aligner_ek.dart): beklenen yoksa hep 'o'; beklenen 440 iken
+    // log(∞)=∞ ve log(0)=−∞ sınır dışı → 'r'; log(NaN) ve log(negatif) NaN → karşılaştırma false → 'o'.
+    for (f0, none, exp440, name) in [
+        (n, 'o', 'o', "E17 f0 NaN"),
+        (f64::INFINITY, 'o', 'r', "E18 f0 inf"),
+        (0.0, 'o', 'r', "E19 f0 0"),
+        (-440.0, 'o', 'o', "E20 f0 negatif"),
+    ] {
+        let r = ok(Some(f0), 0.9, -20.0);
+        assert_eq!(ev(&gate, r, -60.0, None, None, 700.0), none, "{name} beklenen yok");
+        assert_eq!(ev(&gate, r, -60.0, None, Some(440.0), 700.0), exp440, "{name} beklenen 440");
+    }
 }
 
 #[test]

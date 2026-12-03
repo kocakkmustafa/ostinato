@@ -111,6 +111,19 @@ const CASES: &[Case] = &[
         &[(10000, 0, 10.0), (10000, 0, 10.0), (10000, 0, 10.0)]),
     case("A15 negative beats", &[-980000, -520000], &[-1000000, -500000], 2, 2, 20.0, 20.0, C, 1.0,
         &[(-980000, -1000000, 20.0), (-520000, -500000, -20.0)]),
+    // Dart oracle (gate_aligner_ek.dart): geçersiz pencere. NaN → `best_abs > NaN` hep false:
+    // en yakın onset pencere ne kadar uzak olursa olsun eşleşir; ∞ aynı; negatif → hiç eşleşmez.
+    case_cfg((f64::NAN, 15.0),
+        case("N1 window NaN far onset", &[500000], &[0], 1, 1, 500.0, 0.0, D, 1.0,
+            &[(500000, 0, 500.0)])),
+    case_cfg((f64::NAN, 15.0),
+        case("N2 window NaN two onsets", &[200000, 0], &[0, 600000], 2, 2, 200.0, 200.0, R, 1.0,
+            &[(0, 0, 0.0), (200000, 600000, -400.0)])),
+    case_cfg((f64::INFINITY, 15.0),
+        case("N3 window inf", &[9000000], &[0], 1, 1, 9000.0, 0.0, D, 1.0,
+            &[(9000000, 0, 9000.0)])),
+    case_cfg((-1.0, 15.0),
+        case("N4 window negative", &[0], &[0], 0, 1, 0.0, 0.0, C, 0.0, &[])),
 ];
 
 fn aligner(cfg: Option<(f64, f64)>) -> MetronomeAligner {
