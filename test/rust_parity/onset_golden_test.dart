@@ -128,16 +128,34 @@ void main() {
       expect(burst, greaterThanOrEqualTo(7), reason: '7 ses hızı (8k…96k)');
     });
 
-    test('hiçbir vaka sessizce kaybolmadı: dartThrows yalnız isimli vakalarda', () {
+    test('Dart hiçbir vakada istisna atmaz (boş geçmez: NaN/Inf davranışı sabitlenir)', () {
       final throwing = <String>[];
       for (final k in ['detect', 'attacks', 'levelRise']) {
         for (final c in _list(onset, k)) {
           if (c.containsKey('dartThrows')) throwing.add('$k:${c['input']}/${c['variant']}');
         }
       }
-      // Beklenen: yalnız sonlu olmayan (NaN/Inf) girdi vakaları; liste manifestte belgeli.
-      for (final t in throwing) {
-        expect(t, contains('nonfinite'), reason: 'beklenmeyen istisna: $t');
+      // R3-0 ölçümü: Dart'ta HİÇBİR vakada istisna yok. Bu değişirse (oracle değişti)
+      // kırmızı olur ve Rust eşlemesi gözden geçirilmelidir.
+      expect(throwing, isEmpty, reason: 'beklenmeyen Dart istisnası: $throwing');
+      // NaN/Inf'li girdi: Dart fırlatmaz, sonuç üretir (Rust birebir eşler: R3-1).
+      final nf = _byInput(_list(onset, 'detect'), 'edge-nonfinite');
+      expect(nf.containsKey('onsets'), isTrue);
+      expect((nf['onsets'] as List).length, 1);
+    });
+
+    test('generators.burst-v1 Rust için belirsizlik bırakmaz (R3-0b)', () {
+      final spec = (onset['generators'] as Map<String, dynamic>)['burst-v1'] as String;
+      for (final need in [
+        'çarpımdan ÖNCEKİ',
+        'little-endian',
+        '0x7FF8000000000000',
+        'aynı örneğe',
+        'samples dışı',
+        'mul_add',
+        'negatif',
+      ]) {
+        expect(spec, contains(need), reason: 'burst-v1 tanımında eksik: $need');
       }
     });
   });
@@ -232,6 +250,20 @@ void main() {
       final s = _byInput(_list(onset, 'attacks'), 'ringing-48k', 'short');
       expect((s['lastUsable'] as Map)['value'], isNull);
     });
+    test('abs-cache: TEK önbellek paylaşılır, isabet/ıskalama kaydedilir (R3-0b)', () {
+      final c = _byInput(_list(onset, 'attacks'), 'seq-1', 'abs-cache');
+      expect(c['useCache'], isTrue);
+      expect(c['sharedCache'], isTrue);
+      expect(c['hits'], isA<int>());
+      expect(c['misses'], isA<int>());
+      // attacks() önbelleği doldurur, lastUsableAttack() aynı kareleri yeniden kullanır.
+      expect(c['hits'] as int, greaterThan(0));
+      expect(c['misses'] as int, greaterThan(0));
+      // Önbelleksiz karşılığıyla aynı sonuç (E43: önbellekli = önbelleksiz).
+      final plain = _byInput(_list(onset, 'attacks'), 'seq-1');
+      expect(c['attacks'], plain['attacks']);
+      expect(c['lastUsable'], plain['lastUsable']);
+    });
     test('nota-off atak değil: levelRiseDb < -10 dB, atak < 50 ms', () {
       final r = _list(onset, 'levelRise').firstWhere(
         (e) => e['input'] == 'noteoff-48k' && e['variant'] == 'damping',
@@ -243,10 +275,12 @@ void main() {
   });
 
   group('tutarlılık: mevcut fixture çapası', () {
-    test('AF-003 tam uzunluk onsetsUs fixture JSON ile aynı', () {
-      final a = _list(onset, 'anchors').singleWhere((e) => e['id'] == 'AF-003-scale-with-metronome');
-      expect(a['matchesFixture'], isTrue);
-      expect(a['dartOnsetsUs'], a['fixtureOnsetsUs']);
-    });
+    for (final id in ['AF-003-scale-with-metronome', 'AF-005-cello-c2-phone-mic']) {
+      test('$id tam uzunluk onsetsUs fixture JSON ile aynı', () {
+        final a = _list(onset, 'anchors').singleWhere((e) => e['id'] == id);
+        expect(a['matchesFixture'], isTrue);
+        expect(a['dartOnsetsUs'], a['fixtureOnsetsUs']);
+      });
+    }
   });
 }
