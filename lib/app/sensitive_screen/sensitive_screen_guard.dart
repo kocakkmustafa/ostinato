@@ -34,7 +34,7 @@ abstract final class SensitiveScreen {
     // Kanal hatası ekranı bozmamalı; Future hatası da yutulur.
     channel
         .invokeMethod<void>('setActive', active)
-        .then<void>((_) {}, onError: (Object _, StackTrace __) {});
+        .then<void>((_) {}, onError: (Object _, StackTrace _) {});
   }
 }
 

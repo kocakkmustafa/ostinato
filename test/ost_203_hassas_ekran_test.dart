@@ -55,9 +55,8 @@ class _Gateway implements ParentalConsentGateway {
     required String deviceToken,
     required String parentEmail,
     required String locale,
-  }) async => const MotionDeviceConsentStatus(
-    state: MotionParentalConsent.pending,
-  );
+  }) async =>
+      const MotionDeviceConsentStatus(state: MotionParentalConsent.pending);
 
   @override
   Future<MotionDeviceConsentStatus> status(String deviceToken) async =>
@@ -74,9 +73,8 @@ class _Gateway implements ParentalConsentGateway {
 
 Widget _app(Widget home) => MaterialApp(home: home);
 
-Widget _guarded(String label) => SensitiveScreenGuard(
-  child: Scaffold(body: Text(label)),
-);
+Widget _guarded(String label) =>
+    SensitiveScreenGuard(child: Scaffold(body: Text(label)));
 
 void main() {
   late _Calls calls;
@@ -157,9 +155,8 @@ void main() {
   });
 
   testWidgets('semantik ağaç sarmalayıcılı = sarmalayıcısız', (tester) async {
-    Widget body() => const Scaffold(
-      body: Column(children: [Text('Başlık'), TextField()]),
-    );
+    Widget body() =>
+        const Scaffold(body: Column(children: [Text('Başlık'), TextField()]));
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(_app(body()));
     final plain = tester.getSemantics(find.byType(Scaffold)).toStringDeep();
@@ -194,7 +191,10 @@ void main() {
     addTearDown(controller.dispose);
     final key = GlobalKey<NavigatorState>();
     await tester.pumpWidget(
-      MaterialApp(navigatorKey: key, home: const Scaffold(body: Text('ana'))),
+      MaterialApp(
+        navigatorKey: key,
+        home: const Scaffold(body: Text('ana')),
+      ),
     );
     expect(calls.log, isEmpty);
 
