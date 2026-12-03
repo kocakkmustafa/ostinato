@@ -13,6 +13,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tools import check_licenses
 from tools import check_size_budget as csb
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -477,8 +478,8 @@ class CommandLineTest(unittest.TestCase):
             result = self.run_cli("--baseline", b, "--measurement", m)
             text = result.stdout + result.stderr
             self.assertNotIn(tmp, text)
-            self.assertNotIn("/" + "Us" + "ers" + "/", text)
-            self.assertNotIn("/" + "ho" + "me" + "/", text)
+            # Kalıp burada YAZILMAZ: depodaki yerel yol kapısının kendi kalıbı kullanılır.
+            self.assertIsNone(check_licenses.LOCAL_PATH_RE.search(text), text)
 
 
 if __name__ == "__main__":

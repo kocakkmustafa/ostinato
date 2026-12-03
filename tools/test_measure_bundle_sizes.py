@@ -12,6 +12,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
+from tools import check_licenses
 from tools import check_size_budget as csb
 from tools import measure_bundle_sizes as mbs
 
@@ -213,7 +214,8 @@ class CommandLineTest(unittest.TestCase):
             self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
             text = result.stdout + result.stderr
             self.assertNotIn(tmp, text)
-            self.assertNotIn("/" + "Us" + "ers" + "/", text)
+            # Kalıp burada YAZILMAZ: depodaki yerel yol kapısının kendi kalıbı kullanılır.
+            self.assertIsNone(check_licenses.LOCAL_PATH_RE.search(text), text)
             self.assertFalse(out.exists(), "ölçüm okunamadıysa çıktı dosyası yazılmaz")
 
 
