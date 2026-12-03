@@ -93,16 +93,29 @@ final class WeeklyGoalStore implements PracticeSessionRecorder {
         writing: writing,
       );
 
-  WeeklyGoalStatus evaluate(WeeklyGoalData data) => evaluateWeeklyGoal(
-    entries: data.entries,
-    goalChanges: data.goalChanges,
-    today: _clock().day,
-    rules: rules,
-  );
+  /// OST-132: the ONE place the clock is read. Every operation reads it once
+  /// and carries that day through (the entry it records, the goal change it
+  /// stores and the status it reports), so midnight passing between two
+  /// readings, or the clock being set back, can never make one operation
+  /// disagree with itself.
+  LocalDay _today() => _clock().day;
+
+  /// The status of [data] on [today] (default: one reading of the clock).
+  /// Entries dated after [today] (the clock was set back) wait for their day.
+  WeeklyGoalStatus evaluate(WeeklyGoalData data, {LocalDay? today}) =>
+      evaluateWeeklyGoal(
+        entries: data.entries,
+        goalChanges: data.goalChanges,
+        today: today ?? _today(),
+        rules: rules,
+      );
 
   Future<WeeklyGoalData> loadData() => _run(_read);
 
-  Future<WeeklyGoalStatus> load() async => evaluate(await loadData());
+  Future<WeeklyGoalStatus> load() async {
+    final today = _today();
+    return evaluate(await loadData(), today: today);
+  }
 
   Future<WeeklyGoalData> _read(File file) async {
     if (!await file.exists()) return const WeeklyGoalData();
@@ -114,13 +127,14 @@ final class WeeklyGoalStore implements PracticeSessionRecorder {
   Future<WeeklyGoalStatus> _update(
     WeeklyGoalData Function(WeeklyGoalData old, LocalDay today) change,
   ) async {
+    final today = _today();
     final status = await _run((file) async {
-      final next = change(await _read(file), _clock().day);
+      final next = change(await _read(file), today);
       await file.parent.create(recursive: true);
       final temp = File('${file.path}.tmp');
       await temp.writeAsString('${jsonEncode(next.toJson())}\n', flush: true);
       await temp.rename(file.path);
-      return evaluate(next);
+      return evaluate(next, today: today);
     }, writing: true);
     revision.value++;
     return status;

@@ -30,6 +30,7 @@ import 'package:ostinato/app/tuner/tuner_screen.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'support/labeled_control_guideline.dart';
 import 'support/practice_host.dart';
 import 'support/ux_05f_rig.dart';
 
@@ -213,6 +214,8 @@ final Map<String, AccessibilityGuideline Function()> _guidelines =
       'ios-hedef': () => iOSTapTargetGuideline,
       'etiketli-hedef': () => labeledTapTargetGuideline,
       'metin-kontrast': () => textContrastGuideline,
+      // OST-100: Slider/RangeSlider/Switch/onay kutusu (labeledTapTarget görmez).
+      'etiketli-kontrol': () => labeledControlGuideline,
     };
 
 void main() {

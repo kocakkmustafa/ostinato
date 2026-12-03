@@ -237,4 +237,80 @@ void main() {
       expect(line, isNot(contains('40 saniyenin %75')));
     },
   );
+
+  group('OST-132: the last-session line counts calendar days', () {
+    Future<String> lineFor(WidgetTester tester, DateTime completedAt) async {
+      await show(
+        tester,
+        'guitar',
+        const SessionSummary(
+          elapsedSeconds: 30,
+          sampleCount: 100,
+          outCount: 10,
+          history: <double>[3.0],
+        ),
+        previousSession: Future<PersistedSession?>.value(
+          PersistedSession(
+            schemaVersion: PersistedSession.currentSchemaVersion,
+            disciplineId: 'guitar',
+            lessonId: 'guitar.foundations.posture',
+            completedAt: completedAt,
+            elapsedSeconds: 40,
+            sampleCount: 80,
+            outCount: 20,
+          ),
+        ),
+      );
+      await tester.pump();
+      return tester
+          .widget<Text>(find.byKey(const Key('review-last-session-note')))
+          .data!;
+    }
+
+    testWidgets('five calendar days ago', (WidgetTester tester) async {
+      final DateTime now = DateTime.now();
+      final String line = await lineFor(
+        tester,
+        DateTime(now.year, now.month, now.day - 5, 12),
+      );
+      expect(line, startsWith('5 gün önce'));
+    });
+
+    testWidgets('late yesterday is "Dün", even a few minutes ago', (
+      WidgetTester tester,
+    ) async {
+      final DateTime now = DateTime.now();
+      final String line = await lineFor(
+        tester,
+        DateTime(now.year, now.month, now.day - 1, 23, 59),
+      );
+      expect(line, startsWith('Dün'));
+    });
+
+    testWidgets('earlier on the same calendar day', (
+      WidgetTester tester,
+    ) async {
+      final DateTime now = DateTime.now();
+      final String line = await lineFor(
+        tester,
+        DateTime(now.year, now.month, now.day, 0, 0, 1),
+      );
+      if (now.hour == 0) {
+        expect(line, startsWith('Bugün daha önce'));
+      } else {
+        expect(line, matches(RegExp(r'^\d+ saat önce')));
+      }
+    });
+
+    testWidgets('a session dated after now (clock set back) is today', (
+      WidgetTester tester,
+    ) async {
+      final DateTime now = DateTime.now();
+      final String line = await lineFor(
+        tester,
+        DateTime(now.year, now.month, now.day + 1, 12),
+      );
+      expect(line, startsWith('Bugün daha önce'));
+    });
+  });
 }
