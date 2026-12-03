@@ -45,44 +45,6 @@ jobs:
           flutter-version: 3.47.5
           channel: stable
 
-      # GEÇİCİ TANILAMA (OST-229/#274; birleşmeden önce git revert ile çıkar). Salt-okur ve MASKESİZ:
-      # her adım ayrı, bir adım düşerse iş orada durur (tanılama koşusu "geçti" sayılmaz). `env` dökümü ve
-      # jeton yazdırma YOK. Amaç: kırmızı `pub get`in (in_app_purchase* "artık bağımlı değil") nedenini
-      # ayırt etmek. Sıra: (c) önbellek listesi → (b) boş önbellek → (a) geri yüklenen önbellek → (d) deps.
-      - name: GEÇİCİ TANILAMA (c) — geri yüklenen önbellek, git kopyaları
-        run: |
-          PIN=92a483d0716bd449cd7810c647434a002f490349
-          if [ -d "$HOME/.pub-cache/git" ]; then
-            ls -la "$HOME/.pub-cache/git"
-            for d in "$HOME"/.pub-cache/git/*/ "$HOME"/.pub-cache/git/cache/*/; do
-              if [ -d "$d" ]; then
-                echo "-- kopya: $d"
-                if git -C "$d" rev-parse --git-dir > /dev/null 2>&1; then
-                  git -C "$d" rev-parse HEAD
-                  if git -C "$d" cat-file -e "$PIN^{commit}" 2> /dev/null; then
-                    echo "   $PIN bu kopyada VAR; packages/motion_entitlements/pubspec.yaml:"
-                    git -C "$d" show "$PIN:packages/motion_entitlements/pubspec.yaml"
-                  else
-                    echo "   $PIN bu kopyada YOK"
-                  fi
-                else
-                  echo "   git deposu değil (üst dizin)"
-                fi
-              fi
-            done
-          else
-            echo "pub-cache/git yok"
-          fi
-
-      - name: GEÇİCİ TANILAMA (b) — pub get ayrıntılı, BOŞ önbellekle
-        run: PUB_CACHE="$(mktemp -d)" flutter pub get --enforce-lockfile --verbose
-
-      - name: GEÇİCİ TANILAMA (a) — pub get ayrıntılı, geri yüklenen önbellekle
-        run: flutter pub get --enforce-lockfile --verbose
-
-      - name: GEÇİCİ TANILAMA (d) — dart pub deps --json
-        run: dart pub deps --json
-
       - name: Bağımlılıklar (çözümleme için; kilitli)
         run: flutter pub get --enforce-lockfile
 
