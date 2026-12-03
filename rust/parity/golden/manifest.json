@@ -2727,6 +2727,130 @@
     ]
    },
    {
+    "input": "burst-48000",
+    "variant": "abs-neg3",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": -3,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89063,
+      0.4674385904405155
+     ],
+     [
+      293063,
+      0.39430517335892434
+     ],
+     [
+      509063,
+      0.527490020030678
+     ],
+     [
+      689063,
+      0.5040164038494713
+     ]
+    ]
+   },
+   {
+    "input": "burst-48000",
+    "variant": "abs-neg9",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": -9,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89188,
+      0.4712859625271975
+     ],
+     [
+      293188,
+      0.3865397471796879
+     ],
+     [
+      509188,
+      0.53037536371968
+     ],
+     [
+      689188,
+      0.5083667306490532
+     ]
+    ]
+   },
+   {
+    "input": "burst-48000",
+    "variant": "interval-eq",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 204000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89000,
+      0.4653924613730838
+     ],
+     [
+      293000,
+      0.39806185894721113
+     ],
+     [
+      509000,
+      0.5259609423286175
+     ]
+    ]
+   },
+   {
+    "input": "burst-48000",
+    "variant": "interval-eq+1",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 204001,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89000,
+      0.4653924613730838
+     ],
+     [
+      509000,
+      0.5259609423286175
+     ]
+    ]
+   },
+   {
     "input": "burst-44100",
     "variant": "frame23",
     "config": {
