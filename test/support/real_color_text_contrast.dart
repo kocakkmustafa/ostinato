@@ -80,6 +80,9 @@ final class RealColorTextContrastGuideline extends AccessibilityGuideline {
     var own = const Evaluation.pass();
     // Metin → (hepsi gerçek renkle doğrulandı mı).
     final Map<String, bool> verified = <String, bool>{};
+    // H-34: kanıtlı metnin ölçülen kutu boyutları; atlama yalnız o boyuttaki
+    // anlamsal düğümle sınırlı (aynı etiketli başka boyutlu düğüm yutulmaz).
+    final Map<String, List<Size>> provenSizes = <String, List<Size>>{};
     final List<Element> elements = <Element>[
       ...find.byType(Text).hitTestable().evaluate(),
       ...find.byType(EditableText).hitTestable().evaluate(),
@@ -107,6 +110,10 @@ final class RealColorTextContrastGuideline extends AccessibilityGuideline {
         );
       } else {
         verified[text] = verified[text] ?? true;
+        final RenderObject? ro = e.renderObject;
+        if (ro is RenderBox) {
+          (provenSizes[text] ??= <Size>[]).add(ro.size);
+        }
         if (m.pixelWorst - m.target < _tolerance) {
           // Yöntem farkı raporu: eski ölçüm kırmızı verirdi, yeni geçer.
           oldRedNewGreen++;
@@ -131,9 +138,9 @@ final class RealColorTextContrastGuideline extends AccessibilityGuideline {
         .evaluate(tester);
     if (flutter.passed) return flutter;
 
-    final Set<String> proven = <String>{
+    final Map<String, List<Size>> proven = <String, List<Size>>{
       for (final MapEntry<String, bool> e in verified.entries)
-        if (e.value) e.key,
+        if (e.value) e.key: provenSizes[e.key] ?? const <Size>[],
     };
     final Evaluation rest = await _FlutterMinusProven(proven).evaluate(tester);
     return rest; // Flutter'ın başka düğümde kırmızısı varsa AYNEN geçer.
@@ -145,14 +152,27 @@ final class RealColorTextContrastGuideline extends AccessibilityGuideline {
 final class _FlutterMinusProven extends MinimumTextContrastGuideline {
   const _FlutterMinusProven(this.proven);
 
-  final Set<String> proven;
+  final Map<String, List<Size>> proven;
+
+  /// Anlamsal düğüm kutusu ile ölçülen metin kutusu arasındaki boyut payı (px).
+  static const double _sizeSlack = 1.0;
 
   @override
-  bool shouldSkipNode(SemanticsData data) =>
-      super.shouldSkipNode(data) ||
-      // Flutter da yalnız `label.isEmpty ? value : label` metnini sınar; etiket
-      // doluyken `value` ile eşleşme kırmızı bir düğümü yutmasın.
-      proven.contains(data.label.isEmpty ? data.value : data.label);
+  bool shouldSkipNode(SemanticsData data) {
+    if (super.shouldSkipNode(data)) return true;
+    // Flutter da yalnız `label.isEmpty ? value : label` metnini sınar; etiket
+    // doluyken `value` ile eşleşme kırmızı bir düğümü yutmasın.
+    final List<Size>? sizes =
+        proven[data.label.isEmpty ? data.value : data.label];
+    if (sizes == null) return false;
+    // H-34: yalnız ölçülmüş metnin kutusuyla aynı boyuttaki düğüm atlanır.
+    final Size n = data.rect.size;
+    return sizes.any(
+      (Size s) =>
+          (s.width - n.width).abs() <= _sizeSlack &&
+          (s.height - n.height).abs() <= _sizeSlack,
+    );
+  }
 }
 
 final class _Shot {

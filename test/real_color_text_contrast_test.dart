@@ -587,7 +587,7 @@ void main() {
     expect(src.contains("'DİL'"), isFalse, reason: 'sabit etiket yok');
     expect(src.contains('exemptLabel'), isFalse, reason: 'muaf etiket yok');
     expect(
-      RegExp(r'shouldSkipNode[\s\S]{0,200}proven').hasMatch(src),
+      RegExp(r'shouldSkipNode[\s\S]{0,600}proven\[').hasMatch(src),
       isTrue,
       reason: 'atlama yalnız doğrulanmış (proven) kümeyle yapılır',
     );
