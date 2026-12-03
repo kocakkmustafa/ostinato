@@ -26,6 +26,7 @@ import 'parental_consent/consent_token_store.dart';
 import 'parental_consent/parental_consent_controller.dart';
 import 'parental_consent/parental_consent_page.dart';
 import 'ownership_guarded_account_client.dart';
+import 'sensitive_screen/sensitive_screen_guard.dart';
 
 const _url = String.fromEnvironment('MOTION_SUPABASE_URL');
 const _publishableKey = String.fromEnvironment(
@@ -35,12 +36,11 @@ const _redirect = 'com.yulalab.ostinato://auth/callback';
 
 /// Starts Core's runtime. Only tests replace it; production uses
 /// [MotionAccountRuntime.initialize] with the build configuration.
-typedef MotionRuntimeStarter =
-    Future<MotionAccountRuntime> Function({
-      required Future<void> Function(String userId) onDeletedAccount,
-      required Future<Iterable<String>> Function() localAccountIds,
-      required MotionMembershipCache membershipCache,
-    });
+typedef MotionRuntimeStarter = Future<MotionAccountRuntime> Function({
+  required Future<void> Function(String userId) onDeletedAccount,
+  required Future<Iterable<String>> Function() localAccountIds,
+  required MotionMembershipCache membershipCache,
+});
 
 /// The only production account wiring. The common identity comes from Core;
 /// Ostinato removes only its own local history after account deletion.
@@ -154,35 +154,38 @@ AccountConnection bindMotionAccountRuntime(
 
   Widget accountPage(BuildContext hostContext) {
     final pageOwnership = ownership.capturePage();
-    return MotionAccountPage(
-      // Core consults widget.account again after its dialog awaits. An epoch
-      // change must dispose that State before a rebuild supplies a new client;
-      // ordinary same-epoch rebuilds retain form state and the open dialog.
-      key: ValueKey<(AccountOwnershipEpoch, int)>((
-        pageOwnership.owner,
-        pageOwnership.epoch,
-      )),
-      account: OwnershipGuardedAccountClient(
-        delegate: runtime.account,
-        ownership: ownership,
-        pageOwnership: pageOwnership,
+    // OST-203: hesap ekranı görünürken son uygulamalar görüntüsü maskelenir.
+    return SensitiveScreenGuard(
+      child: MotionAccountPage(
+        // Core consults widget.account again after its dialog awaits. An epoch
+        // change must dispose that State before a rebuild supplies a new client;
+        // ordinary same-epoch rebuilds retain form state and the open dialog.
+        key: ValueKey<(AccountOwnershipEpoch, int)>((
+          pageOwnership.owner,
+          pageOwnership.epoch,
+        )),
+        account: OwnershipGuardedAccountClient(
+          delegate: runtime.account,
+          ownership: ownership,
+          pageOwnership: pageOwnership,
+        ),
+        initialPasswordRecovery: runtime.isPasswordRecovery,
+        clearLocalData: clearLocalData,
+        onRetryIdentity: runtime.refreshIdentity,
+        ageBlocked: underAgeBlocked,
+        onAgeBlocked: blockUnderAge,
+        // ADR-008: with the flag closed these stay at Core's defaults, so an
+        // under-13 result is the permanent block exactly as before.
+        underThirteenConsentEnabled: parentalConsentEnabled,
+        onUnderThirteen: parentalConsentEnabled
+            ? () => openParentalConsent(hostContext)
+            : null,
+        // Core's account page links only to Core's membership page (with
+        // Motion+); Ostinato does not offer Motion+, so Settings links to the
+        // Ostinato page instead.
+        membershipAvailable: false,
+        teenPurchasePolicy: ostinatoTeenPurchasePolicy,
       ),
-      initialPasswordRecovery: runtime.isPasswordRecovery,
-      clearLocalData: clearLocalData,
-      onRetryIdentity: runtime.refreshIdentity,
-      ageBlocked: underAgeBlocked,
-      onAgeBlocked: blockUnderAge,
-      // ADR-008: with the flag closed these stay at Core's defaults, so an
-      // under-13 result is the permanent block exactly as before.
-      underThirteenConsentEnabled: parentalConsentEnabled,
-      onUnderThirteen: parentalConsentEnabled
-          ? () => openParentalConsent(hostContext)
-          : null,
-      // Core's account page links only to Core's membership page (with
-      // Motion+); Ostinato does not offer Motion+, so Settings links to the
-      // Ostinato page instead.
-      membershipAvailable: false,
-      teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     );
   }
 
