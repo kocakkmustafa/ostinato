@@ -97,9 +97,43 @@ const List<String> _forbiddenBroadAssets = <String>[
   'assets/content/media/',
 ];
 
-/// RED STUB (OST-134): detection is not implemented yet, so the positive twin
-/// below must fail first.
-List<String> _broadAssetProblems(Directory root) => <String>[];
+/// The entries of the pubspec `flutter: assets:` list (same line shape the
+/// removed v2l checker read: four spaces, a dash, one token, optional comment).
+List<String> _pubspecAssetEntries(Directory root) {
+  final file = File('${root.path}/pubspec.yaml');
+  if (!file.existsSync()) return <String>[];
+  final lines = file.readAsLinesSync();
+  final start = lines.indexOf('  assets:');
+  if (start < 0) return <String>[];
+  final entries = <String>[];
+  final entry = RegExp(r'^\s{4}-\s+(\S+)(?:\s+#.*)?$');
+  for (final line in lines.skip(start + 1)) {
+    if (line.isNotEmpty && !line.startsWith(RegExp(r'\s'))) break;
+    if (line.startsWith('  ') &&
+        !line.startsWith('    ') &&
+        !line.trimLeft().startsWith('#')) {
+      break;
+    }
+    final match = entry.firstMatch(line);
+    if (match != null) entries.add(match.group(1)!);
+  }
+  return entries;
+}
+
+String _noTrailingSlash(String path) =>
+    path.endsWith('/') ? path.substring(0, path.length - 1) : path;
+
+/// Broad media folders listed as pubspec asset entries. A trailing slash or
+/// none is the same folder (stricter than the removed checker, which matched
+/// the slash form only).
+List<String> _broadAssetProblems(Directory root) {
+  final entries = _pubspecAssetEntries(root).map(_noTrailingSlash).toSet();
+  return <String>[
+    for (final broad in _forbiddenBroadAssets)
+      if (entries.contains(_noTrailingSlash(broad)))
+        'pubspec.yaml: broad media asset $broad',
+  ];
+}
 
 String _relative(Directory root, String path) {
   final base = root.absolute.path;
@@ -247,6 +281,17 @@ void main() {
         reason: 'broad entry $broad must be refused',
       );
     }
+    // The same folder without the trailing slash is the same folder.
+    final bare = _tempTree();
+    _write(
+      bare,
+      'pubspec.yaml',
+      'flutter:\n  assets:\n    - assets/content/media\n',
+    );
+    expect(
+      _scan(bare).problems,
+      contains('pubspec.yaml: broad media asset assets/content/media/'),
+    );
     // Positive control: the single manifest file and a trailing comment are
     // fine, and a commented-out broad entry is not an entry.
     final fine = _tempTree();
