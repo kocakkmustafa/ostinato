@@ -1,0 +1,18 @@
+# OST-089 (DEN-GV-22). osv-scanner muafiyetleri: her giriş id + effectiveUntil (süreli) + gerekçe taşır
+# (tools/check_workflow_hardening.py denetler). Süre dolunca muafiyet düşer ve CI kırmızı olur.
+#
+# Kaynak: 2026-12-03 taraması. pub (pubspec.lock x4) ve Cargo.lock'ta açık 0. Yalnız `sbom/ostinato.cdx.json`
+# içindeki iki GEÇİŞLİ Android paketi (releaseRuntimeClasspath) yüksek: uygulamanın build.gradle.kts'inde bu
+# paketler doğrudan bildirilmemiş; hangi Flutter eklentisinden geldikleri ve çağrı yolunun etkilenip
+# etkilenmediği DOĞRULANMADI (eklenti kaynağı okunmadı). Yükseltme (Gradle kısıtı + SBOM yeniden üretimi)
+# SBOM sahibi bilet (OST-058) ile sıralı ayrı iştir; o zamana dek süreli muafiyet.
+
+[[IgnoredVulns]]
+id = "GHSA-xxph-c9ww-hj94"
+effectiveUntil = 2027-02-01
+reason = "com.google.guava:guava 33.5.0-android geçişli: açık, Java seri hâlden çıkarmada (CompactHashMap/Set) denetimsiz bellek ayırma; sömürü için güvenilmeyen Java serileştirilmiş veri okunması gerekir, uygulamanın böyle bir yol taşıyıp taşımadığı doğrulanmadı. Düzeltme 33.7.2-android, SBOM/Gradle işiyle sıralı."
+
+[[IgnoredVulns]]
+id = "GHSA-735f-pc8j-v9w8"
+effectiveUntil = 2027-02-01
+reason = "com.google.protobuf:protobuf-javalite 4.26.1 geçişli: açık, iç içe/bilinmeyen alanlı protobuf iletisi ayrıştırırken hizmet reddi; sömürü için güvenilmeyen protobuf verisi ayrıştırılması gerekir, uygulamanın böyle bir yol taşıyıp taşımadığı doğrulanmadı. Düzeltme 4.27.5, SBOM/Gradle işiyle sıralı."

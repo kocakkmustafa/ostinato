@@ -5,6 +5,12 @@ on:
     branches: ["main"]
   pull_request:
 
+# OST-089 (DEN-GV-21/22): varsayılan GITHUB_TOKEN yalnız okur; hiçbir iş yazma izni istemez.
+# Üçüncü taraf eylemler 40 karakterli SHA'ya sabit, koşucu görüntüleri sürüme sabit
+# (tools/check_workflow_hardening.py her PR'da denetler; gevşetmek kırmızıdır).
+permissions:
+  contents: read
+
 jobs:
   gates:
     name: analyze + app/audio/posture tests (OST-P0-004)
@@ -24,13 +30,19 @@ jobs:
     # py`), MUT-A `gates-heavy.yml`de, Dart/Flutter kapıları BU işin adlı
     # adımlarında. Eşlemeyi `tools/check_gate_ci_coverage.py` her koşuda
     # doğrular (bağsız kapı ve gevşetme kalıbı = kırmızı).
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # 12 → 18 (2026-11-04) → 40 (2026-12-02): kapsama + alt paket analizi.
     timeout-minutes: 40
+    env:
+      # İş düzeyi: adım düzeyi `env:` kendi `if:`inde GÖRÜNMEZ (adım hep atlanırdı, DEN-GV-34).
+      # Secret tanımsızsa boş gelir ve motion-core erişim adımı atlanır; depo herkese açık.
+      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
-      - uses: subosito/flutter-action@v2
+      # subosito/flutter-action v2 (SHA ile sabitli; etiket 2026-12-03'te bu commit'e çözüldü)
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
           flutter-version: 3.47.5
           channel: stable
@@ -51,9 +63,8 @@ jobs:
         # tarafından GitHub arayüzünden eklenince (salt-okunur deploy-key/
         # PAT, `MOTION_CORE_RO_TOKEN`) bu adım devreye girer, ekstra kod
         # değişikliği GEREKMEZ.
+        # `MOTION_CORE_RO_TOKEN` iş düzeyi `env:`den gelir (yukarıda).
         if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
-        env:
-          MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
         run: |
           git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
 
@@ -142,10 +153,11 @@ jobs:
     name: Python kapıları — hızlı küme (run_gates.sh --set py; OST-117)
     # Her PR + main push. Flutter/Dart gerekmez (saf Python kapıları, ~5 dk).
     # Commit kancası (tool/install_hooks.sh) bu kümeyi + Dart kümesini koşar.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           # DEFTER tazeliği kapısı git geçmişini okur (sığ klon = VAKUM).
           fetch-depth: 0
@@ -155,12 +167,17 @@ jobs:
 
   android-release-build:
     name: Android release build — kod yolu kanıtı, İMZALI YAYIN DEĞİL (OST-P0-004)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 18
+    env:
+      # gates işindeki AYNI iş düzeyi env — gerekçe orada.
+      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
-      - uses: subosito/flutter-action@v2
+      # subosito/flutter-action v2 (SHA ile sabitli)
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
           flutter-version: 3.47.5
           channel: stable
@@ -169,10 +186,8 @@ jobs:
         run: tool/fetch_pose_model.sh
 
       - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
-        # gates işindeki AYNI adım — gerekçe orada.
+        # gates işindeki AYNI adım — gerekçe orada (token iş düzeyi `env:`den gelir).
         if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
-        env:
-          MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
         run: |
           git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
 
@@ -234,12 +249,17 @@ jobs:
 
   ios-release-build:
     name: iOS release build, no-codesign (OST-P0-004)
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 15
+    env:
+      # gates işindeki AYNI iş düzeyi env — gerekçe orada.
+      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
-      - uses: subosito/flutter-action@v2
+      # subosito/flutter-action v2 (SHA ile sabitli)
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
           flutter-version: 3.47.5
           channel: stable
@@ -249,8 +269,6 @@ jobs:
 
       - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
         if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
-        env:
-          MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
         run: |
           git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
 
@@ -292,14 +310,18 @@ jobs:
     # Ayrı iş (Rust Planı §4.3): mevcut `gates` işine bindirilmez. Rust Ostinato
     # ürününe BAĞLI değildir; bu iş iskeletin yeşil kaldığını ve maliyetini
     # (süre) gösterir. R0 ölçümü bu işin ilk koşusundan okunur.
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     # Bu iş yalnız okur; üçüncü taraf eylemler tam commit SHA'sına pinli
     # (etiketler 2026-12-02'de çözüldü: rust-cache v2, cargo-deny-action v2).
     permissions:
       contents: read
+    env:
+      # gates işindeki AYNI iş düzeyi env — gerekçe orada.
+      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Rust araç zinciri (rust-toolchain.toml, somut sürüm)
         run: (cd rust && rustup toolchain install)
@@ -326,7 +348,8 @@ jobs:
       # ndkVersion) farklı olabilir; denetim, gönderilen ARTEFAKT üzerinde
       # `android-release-build` işindedir (2. tur gözden geçirme P2).
 
-      - uses: subosito/flutter-action@v2
+      # subosito/flutter-action v2 (SHA ile sabitli)
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
           flutter-version: 3.47.5
           channel: stable
@@ -337,10 +360,8 @@ jobs:
         run: tool/fetch_pose_model.sh
 
       - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
-        # gates işindeki AYNI adım — gerekçe orada.
+        # gates işindeki AYNI adım — gerekçe orada (token iş düzeyi `env:`den gelir).
         if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
-        env:
-          MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
         run: |
           git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
 
