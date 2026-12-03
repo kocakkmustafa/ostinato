@@ -92,6 +92,16 @@ class ValidateBaselineTest(unittest.TestCase):
         self.assertEqual(kinds["android.aab_total"], "total")
         self.assertEqual(kinds["ios.runner_app_total"], "total")
 
+    def test_the_only_registered_exception_is_the_ios_runner_app(self):
+        # H-36: istisna yalnız bugün aşan iOS Runner.app için. Başka aşan satır
+        # çıkarsa istisna yazılmaz, Orchestration'a gidilir (Yönetim 23:12 şart 3).
+        data = json.loads(REAL_BASELINE.read_text())
+        self.assertEqual([e["row"] for e in data["exceptions"]], ["ios.runner_app_total"])
+        exception = data["exceptions"][0]
+        row = next(r for r in data["rows"] if r["id"] == "ios.runner_app_total")
+        self.assertEqual(exception["ceiling_bytes"], row["t2_bytes"])  # +%0
+        self.assertEqual(exception["ticket"], "OST-127")
+
     def test_hand_edited_ceiling_is_refused(self):
         bad = baseline()
         bad["rows"][0]["ceiling_bytes"] = 9999
