@@ -236,6 +236,87 @@ void main() {
     handle.dispose();
   });
 
+  // Gözden geçiren ORTA-2: rengi değiştiren her üst öğe fail-closed olmalı
+  // (bildirilen renk gerçek piksel değildir).
+  for (final MapEntry<String, Widget Function(Widget)> w
+      in <String, Widget Function(Widget)>{
+        'FadeTransition': (Widget c) => FadeTransition(
+          opacity: const AlwaysStoppedAnimation<double>(.5),
+          child: c,
+        ),
+        'AnimatedOpacity': (Widget c) => AnimatedOpacity(
+          opacity: .5,
+          duration: const Duration(milliseconds: 1),
+          child: c,
+        ),
+        'Opacity': (Widget c) => Opacity(opacity: .5, child: c),
+        'ImageFiltered': (Widget c) => ImageFiltered(
+          imageFilter: ColorFilter.mode(
+            const Color(0x80000000),
+            BlendMode.srcOver,
+          ),
+          child: c,
+        ),
+      }.entries) {
+    testWidgets('fail-closed: ${w.key} altındaki metin çözümlenmez (null)', (
+      t,
+    ) async {
+      final handle = t.ensureSemantics();
+      await _pump(
+        t,
+        flat: _darkEnd,
+        text: w.value(
+          const Text(
+            'DIL',
+            style: TextStyle(fontSize: 16, color: Color(0xFFEDE9FA)),
+          ),
+        ),
+      );
+      final double? worst = await RealColorTextContrastGuideline.worstRatio(
+        t,
+        find.text('DIL'),
+      );
+      expect(worst, isNull, reason: '${w.key}: rengi değiştiren üst öğe');
+      handle.dispose();
+    });
+  }
+
+  // Gözden geçiren ORTA-4: doğrulanmış (proven) bir metin, ölçülemeyen düşük
+  // kontrastlı başka metnin kırmızısını yutmamalı.
+  testWidgets('ölçülemeyen düşük kontrastlı metin KIRMIZI kalır', (t) async {
+    final handle = t.ensureSemantics();
+    await _pump(
+      t,
+      flat: _darkEnd,
+      text: const Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          Text('DIL', style: TextStyle(fontSize: 16, color: Color(0xFFEDE9FA))),
+          Text.rich(
+            TextSpan(
+              children: <InlineSpan>[
+                TextSpan(
+                  text: 'AB',
+                  style: TextStyle(color: Color(0xFF2A2545)),
+                ),
+                TextSpan(
+                  text: 'CD',
+                  style: TextStyle(color: Color(0xFF30294F)),
+                ),
+              ],
+            ),
+            style: TextStyle(fontSize: 16),
+          ),
+        ],
+      ),
+    );
+    await expectLater(
+      t,
+      doesNotMeetGuideline(const RealColorTextContrastGuideline()),
+    );
+    handle.dispose();
+  });
+
   testWidgets('fail-closed: karışık renkli Text.rich çözümlenmez (null)', (
     t,
   ) async {
