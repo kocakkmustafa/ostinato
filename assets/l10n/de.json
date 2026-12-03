@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "locale": "de",
   "messages": {
+    "bd578c245c114e29": "Lernfortschritt zurücksetzen",
+    "90b487f4807cc85a": "Entfernt deinen Lernfortschritt und deine Selbstchecks von diesem Gerät. Das kann nicht rückgängig gemacht werden. Dein Konto bleibt unberührt.",
+    "f63ce9239c63f84f": "Fortschritt zurücksetzen",
+    "dad8ecb8343080c2": "Abbrechen",
+    "c89cf5ac47787408": "Lernfortschritt zurückgesetzt.",
+    "92c8da457f51469d": "Der Fortschritt konnte nicht zurückgesetzt werden. Versuche es erneut.",
+    "7b36a0779d8cc724": "Dein gespeicherter Lernfortschritt konnte nicht gelesen werden, daher beginnt der Kurs von vorn. Die beschädigte Datei bleibt auf diesem Gerät und wird nirgendwohin gesendet. Du kannst den Fortschritt in den Einstellungen zurücksetzen.",
     "002cece22934f35f": "Verbinde die leere Saite E4=1/0, G4=1/3, A4=1/5 mit A4=1/5, C5=1/8; versetze die Hand zwischen den Tönen, statt die Spreizung zu erzwingen.",
     "005b157f61ff78eb": "Abschließende Rückschau und nächstes Üben",
     "007f26968dbde1d5": "Summe den kurzen Intervallverlauf und prüfe ihn dann durch Spielen; deine Stimme hilft beim Hören und ist kein bewerteter Tonhöhentest.",
