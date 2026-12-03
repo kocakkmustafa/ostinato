@@ -175,7 +175,9 @@ void main() {
           );
           expect(take!.path, contains('/own_recording/'));
           await rig.close(); // the lesson screen closes
-          await pumpEventQueue();
+          // dispose() starts the delete as real file IO; wait for that work
+          // itself (OST-228), not for the event queue to drain.
+          await recorder.settled;
         });
         expect(rigOut, isNotNull);
         expect(take!.existsSync(), isFalse, reason: 'deleted at session end');
