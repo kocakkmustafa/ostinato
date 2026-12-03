@@ -41,7 +41,7 @@ jobs:
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           # OST-128: "değişen satır kapsaması" adımı `origin/<taban>...HEAD` farkını okur; sığ klonda taban
           # yoktur (adım o zaman KIRMIZI olur, sessiz yeşil vermez). Tam geçmiş bu yüzden.
@@ -187,7 +187,7 @@ jobs:
     timeout-minutes: 25
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           # DEFTER tazeliği kapısı git geçmişini okur (sığ klon = VAKUM).
           fetch-depth: 0
@@ -204,7 +204,7 @@ jobs:
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -294,7 +294,7 @@ jobs:
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -367,7 +367,7 @@ jobs:
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
