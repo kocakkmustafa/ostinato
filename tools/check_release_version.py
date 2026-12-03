@@ -63,7 +63,7 @@ def _git(root, *args):
 
 def _short(name):
     """`origin/release/1.0.3` ve `release/1.0.3` aynı dalın adıdır."""
-    return name.replace("origin/", "", 1)
+    return name[len("origin/"):] if name.startswith("origin/") else name
 
 
 def release_versions_from_git(root):
@@ -168,7 +168,10 @@ def auto_candidate_branch(root):
 
     `OSTINATO_RELEASE_CANDIDATE=1` herhangi bir dalda adayı zorlar (ad: "zorla").
     """
-    if os.environ.get("OSTINATO_RELEASE_CANDIDATE") == "1":
+    forced = os.environ.get("OSTINATO_RELEASE_CANDIDATE", "")
+    if forced not in ("", "0", "1"):
+        raise Unreadable(f"OSTINATO_RELEASE_CANDIDATE={forced!r} geçersiz (yalnız 1 ya da 0)")
+    if forced == "1":
         return "zorla"
     names = []
     try:
@@ -189,7 +192,11 @@ def main(argv):
     candidate = "--release-candidate" in args
     auto = "--auto-candidate" in args
     if auto:
-        branch = auto_candidate_branch(root)
+        try:
+            branch = auto_candidate_branch(root)
+        except Unreadable as e:
+            print(f"⛔ sürüm bekçisi okunamadı: {e} — yeşil SAYILMAZ")
+            return 2
         if not branch:
             print("ℹ️ sürüm adayı değil: aday kuralları (mağaza geri okuma kanıtı) atlandı — release/* dalı değil")
             return 0

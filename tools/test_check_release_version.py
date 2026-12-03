@@ -299,6 +299,38 @@ class AutoCandidateTest(GitReleaseBranchesTest):
         code, out = self.run_main(r, {"OSTINATO_RELEASE_CANDIDATE": "1"})
         self.assertEqual(code, 1, out)
 
+    def test_invalid_force_value_is_2_not_a_silent_skip(self):
+        r = self.repo()
+        for bad in ("true", "yes", "2"):
+            self.assertEqual(self.run_main(r, {"OSTINATO_RELEASE_CANDIDATE": bad})[0], 2, bad)
+        self.assertEqual(self.run_main(r, {"OSTINATO_RELEASE_CANDIDATE": "0"})[0], 0)
+
+    def test_pull_request_targeting_a_release_branch_is_a_candidate(self):
+        r = self.repo()
+        self.git(r, "checkout", "-q", "--detach", "main")  # PR birleşim commit'i gibi: dal yok
+        code, out = self.run_main(r, {"GITHUB_REF_NAME": "7/merge", "GITHUB_BASE_REF": "release/1.0.4"})
+        self.assertEqual(code, 1, out)
+        self.assertIn("geri okuma kanıtı yok", out)
+        code, out = self.run_main(r, {"GITHUB_REF_NAME": "7/merge", "GITHUB_BASE_REF": "main"})
+        self.assertEqual(code, 0, out)
+
+    def test_release_branch_with_build_zero_is_unreadable(self):
+        r = self.repo()
+        self.git(r, "checkout", "-q", "release/1.0.3")
+        (r / "pubspec.yaml").write_text(PUB.format(v="1.0.3+0"), encoding="utf-8")
+        self.git(r, "commit", "-q", "-am", "sifir")
+        self.git(r, "checkout", "-q", "main")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(crv.main(["x", "--root", str(r)]), 2, buf.getvalue())
+
+
+class ShortNameTest(unittest.TestCase):
+    def test_only_a_leading_origin_prefix_is_stripped(self):
+        self.assertEqual(crv._short("origin/release/1.0.3"), "release/1.0.3")
+        self.assertEqual(crv._short("release/1.0.3"), "release/1.0.3")
+        self.assertEqual(crv._short("release/origin/q"), "release/origin/q")
+
 
 if __name__ == "__main__":
     unittest.main()
