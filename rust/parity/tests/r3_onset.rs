@@ -399,6 +399,66 @@ fn degenerate_rates_are_an_explicit_error_not_a_panic_or_hang() {
     }
 }
 
+/// Dart'ta `.round()`/`sublist` istisnası atan yapılandırmalar Rust'ta açık hata (Dart'ta
+/// tanımsız; altın vaka YOK): `bandCount < 1` (b/0 = NaN), sonlu olmayan bant sınırı,
+/// `medianWindow ≤ -2` (`half < 0` → `sublist(lo, hi+1)` aralık hatası; -1/0/1 geçerli).
+#[test]
+fn invalid_config_is_an_explicit_error() {
+    let base = OnsetConfig::default();
+    let x = burst_signal(44_100, 44_100, &[100, 300, 520, 700], 0.9995, 0.5, 44_100);
+    for cfg in [
+        OnsetConfig {
+            band_count: 0,
+            ..base
+        },
+        OnsetConfig {
+            band_count: -3,
+            ..base
+        },
+        OnsetConfig {
+            min_analysis_hz: f64::NAN,
+            ..base
+        },
+        OnsetConfig {
+            max_analysis_hz: f64::INFINITY,
+            ..base
+        },
+        OnsetConfig {
+            min_analysis_hz: 0.0,
+            ..base
+        },
+    ] {
+        let d = OnsetDetector::new(cfg);
+        assert_eq!(
+            d.detect(&x, 44_100, 0, None),
+            Err(OnsetError::BadConfig),
+            "{cfg:?}"
+        );
+        assert!(d.band_edges(44_100).is_empty(), "{cfg:?}");
+    }
+    let with_window = |w: i64| {
+        OnsetDetector::new(OnsetConfig {
+            median_window: w,
+            ..base
+        })
+        .detect(&x, 44_100, 0, None)
+    };
+    assert!(with_window(11).unwrap().len() >= 3, "anlamlı onset yok");
+    // `~/` sıfıra doğru keser: -1 ~/ 2 = 0 → pencere 1, geçerli. (Pencere 1'de eşik = akı +
+    // delta olduğundan oracle'da da onset yoktur: 'median1' vakası.)
+    assert_eq!(with_window(1), Ok(Vec::new()));
+    assert_eq!(with_window(-1), with_window(1));
+    assert_eq!(with_window(0), with_window(1));
+    assert_eq!(with_window(-2), Err(OnsetError::BadConfig));
+    assert_eq!(with_window(-5001), Err(OnsetError::BadConfig));
+    // Akı boşsa (kare sığmaz) Dart da medyana hiç varmaz → boş sonuç, hata yok.
+    let short = OnsetDetector::new(OnsetConfig {
+        median_window: -2,
+        ..base
+    });
+    assert_eq!(short.detect(&x[..1000], 44_100, 0, None), Ok(Vec::new()));
+}
+
 /// Devasa ses hızı + kısa girdi: kare sığmaz → boş sonuç; bellek ayrılmaz, panik yok (Dart da
 /// `dft` yalnız ilk sığan karede kurar).
 #[test]
