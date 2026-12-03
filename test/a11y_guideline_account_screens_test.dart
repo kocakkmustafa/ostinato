@@ -9,7 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
-import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/age_gate_store.dart';
 import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
@@ -176,7 +175,7 @@ void main() {
   }
 
   // Üretim teması (`OstinatoThemes`), açık VE koyu.
-  for (final b in Brightness.values)
+  for (final b in Brightness.values) {
     for (final g in _guidelines.entries) {
       void screen(String name, Future<Widget> Function(WidgetTester) build) {
         final id = '$name/${b.name}/${g.key}';
@@ -254,4 +253,5 @@ void main() {
         handle.dispose();
       });
     }
+  }
 }

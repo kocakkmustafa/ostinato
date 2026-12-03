@@ -77,8 +77,9 @@ final class AppAppearancePicker extends StatelessWidget {
                   onChanged: controller.loading
                       ? null
                       : (value) {
-                          if (value != null)
+                          if (value != null) {
                             unawaited(controller.select(value));
+                          }
                         },
                 ),
               ),

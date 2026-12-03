@@ -119,7 +119,7 @@ void main() {
   }
 
   // Üretim teması (`OstinatoThemes`), açık VE koyu.
-  for (final b in Brightness.values)
+  for (final b in Brightness.values) {
     for (final g in _guidelines.entries) {
       final id = 'kurulum-kontrolu/${b.name}/${g.key}';
       testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
@@ -160,4 +160,5 @@ void main() {
         }
       }, skip: _findings.containsKey(id));
     }
+  }
 }

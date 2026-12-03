@@ -3,7 +3,6 @@
 // "Theme"/"Dil" alan adı ayrıca verilmezse ekran okuyucu kullanıcı neyi seçtiğini
 // bilmez. Test, düğümün okuduğu sözcüklerde alan adını arar. İngilizce ve Türkçe.
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_locale_preferences.dart';
