@@ -177,6 +177,26 @@ def validate_baseline(baseline):
     return problems
 
 
+def _changed_fields(rid, old, new):
+    """Satırın kimlik alanları main'deki taban kaydına göre yalnız SIKILAŞABİLİR.
+
+    platform/kind/rule değişmez; measured_in yalnız local → ci (CI'da okunan satır sayısı
+    artar, azalmaz: `local` satırlar CI'da hiç okunmaz); t1_bytes yalnız iner.
+    """
+    problems = []
+    for field in ("platform", "kind", "rule"):
+        if old.get(field) != new.get(field):
+            problems.append(
+                f"ROW_CHANGED: {rid}: {field} {old.get(field)!r} → {new.get(field)!r} değiştirilemez")
+    if old.get("measured_in") == "ci" and new.get("measured_in") != "ci":
+        problems.append(f"ROW_CHANGED: {rid}: measured_in ci → {new.get('measured_in')!r}: "
+                        f"CI'da okunan satır CI dışına alınamaz")
+    old_t1, new_t1 = old.get("t1_bytes"), new.get("t1_bytes")
+    if _is_bytes(old_t1) and _is_bytes(new_t1) and new_t1 > old_t1:
+        problems.append(f"ROW_CHANGED: {rid}: t1_bytes {old_t1} → {new_t1} yükseltilemez")
+    return problems
+
+
 def compare_to_base(base_baseline, baseline):
     """Yeni tabanı main'deki tabanla karşılaştır: kayıtsız tavan artışı KIRMIZI."""
     if base_baseline is None:
@@ -189,6 +209,7 @@ def compare_to_base(base_baseline, baseline):
         if rid not in new_rows:
             problems.append(f"ROW_REMOVED: {rid}: satır tabandan silinemez")
             continue
+        problems += _changed_fields(rid, old_rows[rid], new_rows[rid])
         try:
             old_eff = effective_ceiling(base_baseline, rid)
             new_eff = effective_ceiling(baseline, rid)

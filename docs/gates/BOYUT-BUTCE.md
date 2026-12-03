@@ -9,7 +9,7 @@ Release paketinin boyutu sessizce şişmesin diye her release derlemesi (Android
 | `tools/measure_bundle_sizes.py` | CI'da zaten üretilen artefaktı ölçüm JSON'una çevirir. Ek derleme yok. |
 | `tools/ci_size_budget.sh` | İki release işinin son adımı: ölç, main'in tabanını al, kapıyı koş. |
 | `tools/size_baseline.v1.json` | Satırlar, tavanlar, `exceptions[]`. |
-| Öz-testler | `test_check_size_budget.py`, `test_measure_bundle_sizes.py`, `test_size_budget_ci_wiring.py` (adım/betik/kapı satırı silinirse kırmızı). Hepsi `run_gates.sh --set py` içindedir. |
+| Öz-testler | `test_check_size_budget.py`, `test_measure_bundle_sizes.py`, `test_size_budget_ci_wiring.py` (katı: iki release adımı yalnız `name` + tek `run` satırı olabilir, `ci_size_budget.sh` komut satırları birebir beklenen listedir, `run_gates.sh` satırları tam biçimde bulunur; koşul/`|| :`/`exit 0`/yorumlama/silme sabotajları kırmızıdır). Hepsi `run_gates.sh --set py` içindedir. |
 
 ## Taban ve kural
 K6 değişmez. Taban noktaları: T1 = `release/1.0.2+11` (4f399e7f), T2 = `main` (817e595e).
@@ -23,7 +23,9 @@ K6 değişmez. Taban noktaları: T1 = `release/1.0.2+11` (4f399e7f), T2 = `main`
 - Tavan her çalıştırmada kuraldan yeniden hesaplanır; dosyadaki `ceiling_bytes` elle değiştirilmişse KIRMIZI.
 - Main'deki tabana göre kayıtsız tavan artışı KIRMIZI; tek izin yeni, geçerli bir istisnadır.
 - İstisna (`exceptions[]`): bilet + gerekçe (≥ 20 karakter) + tarih; tavanı bugünkü T2'yi (+%0) aşamaz ve yalnız iner.
-- Ölçüm satırı eksik, bilinmeyen ya da ölçüm boşsa çıkış 2 (yeşil görünmez).
+- Main'deki tabana göre satırın kimliği yalnız sıkılaşabilir (`ROW_CHANGED`): `platform`/`kind`/`rule` değişmez, `measured_in` yalnız `local → ci` olabilir (CI'da okunan satır CI dışına alınamaz), `t1_bytes` yalnız iner. Satır silinemez (`ROW_REMOVED`).
+- Ölçümde beklenen CI satırı eksikse ya da ölçümde tabanda olmayan satır varsa çıkış 1 (`MISSING_ROW`/`UNKNOWN_ROW`). Ölçüm dosyası yok, bozuk ya da boşsa çıkış 2 (yeşil görünmez).
+- Bilinen sınır: yeni bir istisna kaydı, o satırın dosyadaki `t2_bytes` değeriyle sınırlıdır; `t2_bytes` main'in gerçek ölçümüne bağlanmaz. Bu yüzden her yeni istisna açık bir kayıttır (bilet + gerekçe + tarih) ve PR'da gözden geçirilir.
 - Ölçülen tavan değerinin %95'inin altına inen satır için "RATCHET" notu basılır: tavan düşürülebilir.
 
 ## Ölçüm tanımı

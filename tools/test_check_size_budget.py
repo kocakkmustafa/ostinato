@@ -304,6 +304,49 @@ class CompareToBaseTest(unittest.TestCase):
     def test_no_base_baseline_is_not_an_error(self):
         self.assertEqual(csb.compare_to_base(None, baseline()), [])
 
+    def test_moving_a_ci_row_to_local_is_red(self):
+        # Gözden geçiren deliği: measured_in=local satırlar CI'da hiç okunmuyor.
+        for index in (0, 1, 2, 3, 5):  # a.total, a.over, a.comp, a.frozen, i.total
+            with self.subTest(row=baseline()["rows"][index]["id"]):
+                new = baseline()
+                new["rows"][index]["measured_in"] = "local"
+                self.assertIn("ROW_CHANGED", codes(csb.compare_to_base(baseline(), new)))
+
+    def test_moving_a_local_row_to_ci_is_allowed(self):
+        new = baseline()
+        new["rows"][4]["measured_in"] = "ci"  # a.local → ci: sıkılaştırma
+        self.assertEqual(csb.compare_to_base(baseline(), new), [])
+
+    def test_changing_platform_kind_or_rule_is_red(self):
+        for field, value in (("platform", "ios"), ("kind", "component"), ("rule", "t2x1.10")):
+            with self.subTest(field=field):
+                new = baseline()
+                new["rows"][3][field] = value  # a.frozen
+                self.assertIn("ROW_CHANGED", codes(csb.compare_to_base(baseline(), new)))
+
+    def test_raising_t1_is_red_but_lowering_is_allowed(self):
+        raised = baseline()
+        raised["rows"][0]["t1_bytes"] = 1100
+        raised["rows"][0]["ceiling_bytes"] = 1210
+        self.assertIn("ROW_CHANGED", codes(csb.compare_to_base(baseline(), raised)))
+        lowered = baseline()
+        lowered["rows"][0]["t1_bytes"] = 900
+        lowered["rows"][0]["ceiling_bytes"] = 990
+        self.assertEqual(csb.compare_to_base(baseline(), lowered), [])
+
+    def test_changed_fields_are_reported_through_the_command_line(self):
+        new = baseline()
+        new["rows"][0]["measured_in"] = "local"
+        with tempfile.TemporaryDirectory() as tmp:
+            old_path, new_path = Path(tmp) / "old.json", Path(tmp) / "new.json"
+            old_path.write_text(json.dumps(baseline()))
+            new_path.write_text(json.dumps(new))
+            result = subprocess.run(
+                [sys.executable, "-B", str(SCRIPT), "--baseline", str(new_path),
+                 "--base-baseline", str(old_path)], capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("ROW_CHANGED", result.stdout)
+
 
 class CommandLineTest(unittest.TestCase):
     def run_cli(self, *args):
