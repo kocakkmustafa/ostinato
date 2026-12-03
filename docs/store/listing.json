@@ -1,5 +1,6 @@
 {
   "$doc": "Magaza liste metni TASLAGI — makine-okur kaynak. Insan-okur baglam: docs/store/STORE-LISTING-TASLAK.md. Desen: jablab/app/docs/store/listing.json (aile emsali, M-F-77). Gonderim KURUCU kalemi (B7) — bu dosya yalniz TASLAK, onay bekliyor. SUBMIT edilmiyor.",
+  "$status": "OST-116 (2026-12-03): Bu dosyanın metin alanları 1.0.3 paketidir (OST-198) ve App Store'daki canlı 1.0.2 metninden bilerek farklıdır; canlıya eşitleme 1.0.3 canlıya çıkınca yapılır (OST-003). Canlı 1.0.2 geri okuması 2026-12-02 tarihlidir (scratch listing-v1). supportUrl/privacyPolicyUrl canlı teyidi bekliyor.",
   "appStore": {
     "name": "Ostinato: Music Practice",
     "subtitle": "Guitar training that listens",

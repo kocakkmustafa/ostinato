@@ -1,5 +1,6 @@
 {
   "$doc": "Local translation draft of listing.json (K-6, 2026-10-27): same facts as the EN source at d007b2f, paragraph for paragraph. Not submitted or provider-accepted. Native-speaker, legal and store review remain UNRUN.",
+  "$status": "OST-116 (2026-12-03): Bu dosyanın metin alanları 1.0.3 paketidir (OST-198) ve App Store'daki canlı 1.0.2 metninden bilerek farklıdır; canlıya eşitleme 1.0.3 canlıya çıkınca yapılır (OST-003). Canlı 1.0.2 geri okuması 2026-12-02 tarihlidir (scratch listing-v1). supportUrl/privacyPolicyUrl canlı teyidi bekliyor.",
   "$storeLocales": {
     "appStoreConnect": "ar-SA",
     "playConsole": "ar"
