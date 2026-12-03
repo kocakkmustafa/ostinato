@@ -111,11 +111,13 @@ void main() {
     await _pump(
       t,
       flat: _darkEnd,
-      text: Text('DİL', style: TextStyle(fontSize: 12, color: faded)),
+      // "DIL": noktalı İ'nin mürekkebi kutu dışına taşabilir (halkaya girer);
+      // bu test yalnız alfa bileşimini sınar.
+      text: Text('DIL', style: TextStyle(fontSize: 12, color: faded)),
     );
     final double? worst = await RealColorTextContrastGuideline.worstRatio(
       t,
-      find.text('DİL'),
+      find.text('DIL'),
     );
     expect(worst, isNotNull);
     final Color composite = Color.alphaBlend(faded, _darkEnd);
@@ -175,10 +177,15 @@ void main() {
     expect(hits, isEmpty, reason: 'muafiyet izi kalmamalı: $hits');
     final helper = File('test/support/real_color_text_contrast.dart');
     expect(helper.existsSync(), isTrue);
+    final String src = helper.readAsStringSync();
+    // Atlama YALNIZ gerçek renkle ölçülüp eşik üstü bulunmuş metinler için
+    // (`proven`); sabit etiket / muaf liste taşımaz.
+    expect(src.contains("'DİL'"), isFalse, reason: 'sabit etiket yok');
+    expect(src.contains('exemptLabel'), isFalse, reason: 'muaf etiket yok');
     expect(
-      helper.readAsStringSync().contains('shouldSkipNode'),
-      isFalse,
-      reason: 'yardımcı atlama listesi taşımaz',
+      RegExp(r'shouldSkipNode[\s\S]{0,200}proven').hasMatch(src),
+      isTrue,
+      reason: 'atlama yalnız doğrulanmış (proven) kümeyle yapılır',
     );
   });
 }
