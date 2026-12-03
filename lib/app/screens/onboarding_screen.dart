@@ -180,7 +180,9 @@ class _MetronomeProgress extends StatelessWidget {
               borderRadius: BorderRadius.circular(3),
               color: i <= index
                   ? OstinatoPalette.of(context).ink
-                  : OstinatoPalette.of(context).divider,
+                  // OST-023: `outline` (3.4:1), not `divider` (1.8:1): the
+                  // inactive steps are a UI state indicator (WCAG 1.4.11).
+                  : OstinatoPalette.of(context).outline,
             ),
           ),
         ],
