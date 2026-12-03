@@ -38,11 +38,12 @@ const _redirect = 'com.yulalab.ostinato://auth/callback';
 
 /// Starts Core's runtime. Only tests replace it; production uses
 /// [MotionAccountRuntime.initialize] with the build configuration.
-typedef MotionRuntimeStarter = Future<MotionAccountRuntime> Function({
-  required Future<void> Function(String userId) onDeletedAccount,
-  required Future<Iterable<String>> Function() localAccountIds,
-  required MotionMembershipCache membershipCache,
-});
+typedef MotionRuntimeStarter =
+    Future<MotionAccountRuntime> Function({
+      required Future<void> Function(String userId) onDeletedAccount,
+      required Future<Iterable<String>> Function() localAccountIds,
+      required MotionMembershipCache membershipCache,
+    });
 
 /// The shape of [MotionAccountRuntime.initialize] as [startMotionRuntime] uses
 /// it; tests pass a fake instead of starting Supabase.

@@ -81,6 +81,7 @@ void main() {
 
   setUp(() {
     TestWidgetsFlutterBinding.ensureInitialized();
+    SensitiveScreen.debugReset();
     calls = _Calls()..install();
   });
   tearDown(() {

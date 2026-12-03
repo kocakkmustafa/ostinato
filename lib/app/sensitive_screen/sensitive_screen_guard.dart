@@ -19,6 +19,10 @@ abstract final class SensitiveScreen {
   /// Şu an açık hassas ekran sayısı (test ve tanılama için salt okunur).
   static int get activeCount => _count;
 
+  /// Yalnız testler: bir testin düşmesi sayacı sonraki testlere sızdırmasın.
+  @visibleForTesting
+  static void debugReset() => _count = 0;
+
   static void _enter() {
     _count++;
     if (_count == 1) _send(true);
