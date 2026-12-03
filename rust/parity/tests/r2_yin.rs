@@ -346,6 +346,48 @@ fn config_validation_matches_dart_asserts() {
     assert!(YinConfig::default().expected_hz_prior.is_none());
 }
 
+/// `cmnd[tau] == threshold` TAM eşitliğinde Dart `<` kullanır (eşit olan aday geçmez).
+/// Tamsayı örnekler → aritmetik tam; beklenen değerler Dart `YinPitchSource`'tan
+/// (minHz 10, maxHz 40, threshold 0.5, sr 100). `<=` ile `<` bu iki sinyalde ayrışır
+/// (sabotaj S1'i yakalar).
+#[test]
+fn threshold_comparison_is_strict_on_exact_equality() {
+    let src = YinPitchSource::new(YinConfig {
+        min_hz: 10.0,
+        max_hz: 40.0,
+        threshold: 0.5,
+        ..YinConfig::default()
+    })
+    .unwrap();
+    let to_f64 = |v: &[i32]| v.iter().map(|&s| f64::from(s)).collect::<Vec<f64>>();
+    // Dart: eşitlik adayı geçmez, sonraki çukur da eşiği geçmez → perde yok.
+    let a = to_f64(&[
+        0, 0, -2, 0, 0, 2, -1, -2, 1, -2, 1, 0, -2, 1, 1, 0, 1, 2, 1, -2,
+    ]);
+    let r = src.analyze(&a, 100, 0).unwrap();
+    assert_reading(
+        "E1 equality none",
+        &r,
+        200_000,
+        None,
+        0.0,
+        2.4303804868629446,
+    );
+    // Dart: eşitlik adayı atlanır, tau=9 çukuru seçilir (`<=` tau=6 seçerdi).
+    let b = to_f64(&[
+        1, -1, -1, 2, -2, 2, 2, -1, -1, 2, -2, 0, -1, -1, 2, -1, -1, -1, 0, -1,
+    ]);
+    let r = src.analyze(&b, 100, 0).unwrap();
+    assert_reading(
+        "E2 equality skipped",
+        &r,
+        200_000,
+        Some(11.423321987113434),
+        0.5652951699463327,
+        2.9003461136251794,
+    );
+}
+
 #[test]
 fn pitch_reading_helpers() {
     let r = yin(None)
