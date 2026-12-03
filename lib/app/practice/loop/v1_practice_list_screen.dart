@@ -382,7 +382,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                       uiText(
                         context,
                         _ear ? V1CourseCopy.earIntro : V1CourseCopy.intro,
-                        values: {'v0': catalog.lessons.length},
+                        values: V1CourseCopy.introValues(catalog),
                       ),
                       style: hankenText(size: 13, height: 1.45),
                     ),
