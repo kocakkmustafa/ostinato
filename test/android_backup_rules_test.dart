@@ -13,6 +13,13 @@ const _secureFiles = <String>[
   'FlutterSecureStorageConfiguration:FlutterSecureStorage.xml',
 ];
 
+// OST-197: the older, pre-migration session record and the Supabase PKCE
+// verifier live in the plain shared-preferences file. It must not be backed
+// up either, or a restored device would bring a stale session back. The app
+// keeps no other preference there (only the session code uses
+// shared_preferences), so excluding it costs no setting.
+const _legacySessionFile = 'FlutterSharedPreferences.xml';
+
 String _read(String name) =>
     File('android/app/src/main/res/xml/$name').readAsStringSync();
 
@@ -35,6 +42,14 @@ void expectExcludes(String section, String where) {
   }
 }
 
+void expectExcludesLegacySession(String section, String where) {
+  expect(
+    section.contains('<exclude domain="sharedpref" path="$_legacySessionFile" />'),
+    isTrue,
+    reason: '$where must exclude $_legacySessionFile',
+  );
+}
+
 void main() {
   test('full-backup-content excludes the secure-storage files', () {
     expectExcludes(_section(_read('backup_rules.xml'), 'full-backup-content'),
@@ -45,6 +60,20 @@ void main() {
     final xml = _read('data_extraction_rules.xml');
     expectExcludes(_section(xml, 'cloud-backup'), 'cloud-backup');
     expectExcludes(_section(xml, 'device-transfer'), 'device-transfer');
+  });
+
+  test('full-backup-content excludes the legacy shared-preferences file', () {
+    expectExcludesLegacySession(
+        _section(_read('backup_rules.xml'), 'full-backup-content'),
+        'full-backup-content');
+  });
+
+  test('cloud-backup and device-transfer exclude the legacy shared-preferences file',
+      () {
+    final xml = _read('data_extraction_rules.xml');
+    expectExcludesLegacySession(_section(xml, 'cloud-backup'), 'cloud-backup');
+    expectExcludesLegacySession(
+        _section(xml, 'device-transfer'), 'device-transfer');
   });
 
   test('the manifest points at both rule files', () {

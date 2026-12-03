@@ -13,7 +13,7 @@ const bool ostinatoPaidFeaturesAvailable = true;
 const Set<String> ostinatoOpenInstruments = {'guitar'};
 
 /// Founder decision 2026-11-03 ("first microphone measurement, then open"):
-/// the v1 ear training course (50 lessons) opens once its drills, clapping
+/// the v1 ear training course (48 lessons + 2 level tests) opens once its drills, clapping
 /// lines and part-by-part tests are measured. Ear training is a course, not
 /// an instrument: it has its own home card. Free scope: level 1
 /// (`ostinatoV1FreeStages`).
@@ -23,8 +23,10 @@ const bool ostinatoEarTrainingOpen = true;
 const bool ostinatoCameraPracticeAvailable = false;
 
 /// K8 (founder 2026-11-01, scope approved 2026-11-04): the camera part of
-/// the v1 camera lessons (`camera_lesson.dart`). Opens in 1.0.3; false
-/// keeps 1.0.2 exactly as before (checklist only). Independent of Core's
+/// the v1 camera lessons (`camera_lesson.dart`). Decision B4: the camera is
+/// used only in the two guitar setup lessons, under four conditions; tickets
+/// OST-074 and OST-019. No release is promised here. While false the lessons
+/// stay checklist-only, exactly as before. Independent of Core's
 /// `motionCameraCoachingAvailable` and of the live camera practice above.
 const bool ostinatoCameraLessonsOpen = false;
 
@@ -34,7 +36,7 @@ const bool ostinatoCameraLessonsOpen = false;
 /// "I could not tell this sound apart with confidence" when the signal is
 /// weak), a stepped tempo repeat and a next exercise taken from the kind of
 /// difference. Nothing is judged "wrong"; nothing is recorded or sent.
-/// While false the practice screen and its result are exactly as in 1.0.2.
+/// While false the practice screen and its result are exactly as before.
 /// Rollback: leave this false (or revert the PR); no data depends on it.
 const bool ostinatoListenTryFixRepeatOpen = false;
 
