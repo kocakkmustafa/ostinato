@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "locale": "es-419",
   "messages": {
+    "bd578c245c114e29": "Restablecer el progreso de las lecciones",
+    "90b487f4807cc85a": "Elimina de este dispositivo tu progreso en las lecciones y tus autoverificaciones. Esta acción no se puede deshacer. Tu cuenta no se ve afectada.",
+    "f63ce9239c63f84f": "Restablecer progreso",
+    "dad8ecb8343080c2": "Cancelar",
+    "c89cf5ac47787408": "Se restableció el progreso de las lecciones.",
+    "92c8da457f51469d": "No se pudo restablecer el progreso. Inténtalo de nuevo.",
+    "7b36a0779d8cc724": "No se pudo leer tu progreso guardado en las lecciones, por eso el curso empieza desde el principio. El archivo dañado se queda en este dispositivo y no se envía a ningún lado. Puedes restablecer el progreso en Ajustes.",
     "00214a2c61b8d1a2": "Clave de fa",
     "002cece22934f35f": "Conecta E4=1/0 al aire, G4=1/3, A4=1/5 con A4=1/5, C5=1/8; desplaza la mano entre notas sin forzar el alcance.",
     "0044bc1077ff95c1": "{v0} {v1} (tiempo {v2})",

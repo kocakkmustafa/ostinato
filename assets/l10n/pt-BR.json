@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "locale": "pt-BR",
   "messages": {
+    "bd578c245c114e29": "Redefinir o progresso das lições",
+    "90b487f4807cc85a": "Remove do aparelho o seu progresso nas lições e as suas autoverificações. Isso não pode ser desfeito. Sua conta não é afetada.",
+    "f63ce9239c63f84f": "Redefinir progresso",
+    "dad8ecb8343080c2": "Cancelar",
+    "c89cf5ac47787408": "Progresso das lições redefinido.",
+    "92c8da457f51469d": "Não foi possível redefinir o progresso. Tente novamente.",
+    "7b36a0779d8cc724": "Não foi possível ler o seu progresso salvo nas lições, então o curso recomeça do início. O arquivo danificado fica neste aparelho e não é enviado para lugar nenhum. Você pode redefinir o progresso em Ajustes.",
     "002cece22934f35f": "Ligue E4=1/0 (corda solta), G4=1/3, A4=1/5 a A4=1/5, C5=1/8; desloque a mão entre as notas, sem forçar o alcance.",
     "005b157f61ff78eb": "Revisão final e próxima prática",
     "007f26968dbde1d5": "Cantarole o contorno do intervalo curto e confira tocando; sua voz ajuda a escuta, não é um teste de afinação com nota.",
