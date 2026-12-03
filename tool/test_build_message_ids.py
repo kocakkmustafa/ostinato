@@ -77,6 +77,15 @@ class DartLiteralsTest(unittest.TestCase):
         src = '''final a = 'Hi $name!'; final b = 'x ${y.z('q')} z ${w}'; final c = 'a ' '$d'; final e = 'ok';'''
         self.assertEqual(ids.dart_literals(src), {'Hi {v0}!', 'x {v0} z {v1}', 'a {v0}', 'ok'})
 
+    def test_literals_inside_an_interpolation_are_found_too(self) -> None:
+        src = ("final a = '${localized(c, 'Posture preview.', \"Önizleme.\")} ${localized(c, en, tr)}';"
+               "\nfinal b = 'x ${y ? 'deep ${z('deeper')}' : 'no'} end';")
+        lits = ids.dart_literals(src)
+        for text in ('Posture preview.', 'Önizleme.', 'deeper', 'no'):
+            self.assertIn(text, lits)
+        self.assertIn('{v0} {v1}', lits)
+        self.assertIn('x {v0} end', lits)
+
     def test_raw_strings_keep_their_dollar(self) -> None:
         self.assertIn('cost $x', ids.dart_literals("final a = r'cost $x';"))
 
