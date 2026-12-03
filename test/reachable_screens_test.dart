@@ -308,8 +308,8 @@ void main() {
     // yorumdur, burada KOD'dur. 23 = 17 açılıştan + 6 kapı/bayrak/sahte hesap açılarak.
     const int floorAll = 23;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
-    // "Coming soon" page) is no longer reachable with shipped data: exactly
-    // one screen fewer. The total floor above is unchanged (it still holds).
+    // "Coming soon" page) was no longer reachable with shipped data: exactly
+    // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
     const int floorFromLaunch = 16;
     void noteHost(WidgetTester t, String where, String routeId,
         {String arrival = 'push'}) {
@@ -838,15 +838,9 @@ void main() {
     // sessizce kalamaz.
     // OST-143: `StageHomeScreen` buradan ÇIKTI — üretici `?? const StageHomeScreen()`
     // dalını artık kök sayıyor (`rootSurfaces`) ve ekran aşağıda (B1c) `root` olarak yürünüyor.
-    const Map<String, String> notWalked = <String, String>{
-      // OST-016 (2.0): the screen stays in `lib/` for 2.x but no shipped
-      // instrument uses it (voice/piano left `library.json`), so it cannot be
-      // reached by touch with shipped data. It is still tested: route and
-      // library line in `v1_store_scope_test.dart` (test-only repository).
-      'ComingSoonInstrumentScreen':
-          'no instrument with a closed course in shipped library.json (2.0); '
-          'tested via a test-only repository in v1_store_scope_test.dart',
-    };
+    // OST-224: empty again — `ComingSoonInstrumentScreen` was deleted from
+    // `lib/` (guarded by `no_orphan_coming_soon_screen_test.dart`).
+    const Map<String, String> notWalked = <String, String>{};
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).
     expect(notWalked.keys.toSet().difference(candidates), isEmpty,
@@ -884,9 +878,8 @@ void main() {
       'SetupCheckScreenRoute',
       // ⬆ TABAN YÜKSELTİLDİ (OST-139): 9 → 23. Aşağıdakiler bu yürüyüşte
       // GERÇEK dokunuşla + tanıkla varıldığı ÖLÇÜLDÜ. Açılıştan enjeksiyonsuz:
-      // OST-016: 'ComingSoonInstrumentScreen' left this hand-written floor:
-      // it is no longer reachable with shipped data and is listed in
-      // `notWalked` (with its reason) instead.
+      // OST-016: 'ComingSoonInstrumentScreen' left this hand-written floor
+      // (OST-224: the screen itself is now deleted).
       'TunerScreen',
       'GuitarNoteObservationScreen', 'V1PracticeListScreen',
       'V1LessonReaderScreen', 'DrillScreen', 'SetupWizardScreen',
