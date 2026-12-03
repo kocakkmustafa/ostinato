@@ -194,7 +194,7 @@ class ToolOutputError(Exception):
 
 
 # dart_code_linter 4.4.5 `check-unused-files` gerçek çıktısı (CI günlüğünden, #240):
-#   "⚠ unused file: /home/runner/work/ostinato/ostinato/lib/app/x.dart"  (her bulgu)
+#   "⚠ unused file: <koşucu-kökü>/lib/app/x.dart"  (her bulgu; mutlak yol)
 #   "✖ total unused files - 6"                                           (toplam)
 TOOL_FINDING = re.compile(r"unused file:\s*(\S+\.dart)\s*$", re.IGNORECASE | re.MULTILINE)
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")

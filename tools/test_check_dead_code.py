@@ -254,7 +254,7 @@ class ToolCrossCheckTests(unittest.TestCase):
         self.assertIn("lib/app/a.dart", problems[0])
 
     def test_absolute_runner_paths_are_normalised(self):
-        problems = self.run_cross(tool_out("/home/runner/work/ostinato/ostinato/lib/app/dead.dart"),
+        problems = self.run_cross(tool_out("/srv/ci/work/ostinato/lib/app/dead.dart"),
                                   entry("lib/app/dead.dart"))
         self.assertEqual(problems, [])
 
@@ -262,7 +262,7 @@ class ToolCrossCheckTests(unittest.TestCase):
         # #240 CI günlüğünden birebir biçim: ilerleme göstergesi + ANSI + ⚠/✖ satırları.
         real = ("⠙ Checking unused files...\x1b[2K\r⠹ Checking unused files... 4.0s\x1b[2K\n"
                 "✔ Analysis is completed. Preparing the results: 19.3s\n\n"
-                "⚠ unused file: /home/runner/work/ostinato/ostinato/lib/app/dead.dart\n\n"
+                "⚠ unused file: /srv/ci/work/ostinato/lib/app/dead.dart\n\n"
                 "✖ total unused files - 1\n")
         self.assertEqual(self.run_cross(real, entry("lib/app/dead.dart")), [])
 
