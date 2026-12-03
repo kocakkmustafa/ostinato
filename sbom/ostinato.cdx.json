@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:f735ee32-a02b-5734-85ea-899968092b40",
+ "serialNumber": "urn:uuid:36fd205c-0953-5386-9048-98dd2dc0b61a",
  "version": 1,
  "metadata": {
   "component": {
@@ -60,7 +60,7 @@
    },
    {
     "name": "ostinato:input-sha256:third_party/video_player_permit/video_player_android-2.12.2/android/build.gradle.kts",
-    "value": "f6e15b9ad612d0aefdafaee003984d63774b0916aac4b417d13ccbc32e817f00"
+    "value": "58efee3cdd3fea409402ad6e1a13d0c1ddf9d5e35488f8545e5663e9713bf2a0"
    },
    {
     "name": "ostinato:input-sha256:tool/fetch_pose_model.sh",
