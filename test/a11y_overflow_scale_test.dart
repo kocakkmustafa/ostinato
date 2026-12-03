@@ -10,7 +10,6 @@ import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/screens/coming_soon_instrument_screen.dart';
 import 'package:ostinato/app/screens/course_screen.dart';
 import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/lesson_demo_screen.dart';
@@ -24,7 +23,6 @@ import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
 
-import 'support/closed_instruments_fixture.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
 
@@ -35,9 +33,8 @@ const Map<String, String> _findings = <String, String>{};
 typedef _Build = Widget Function(_Ctx c);
 
 class _Ctx {
-  _Ctx(this.repo, this.closed, this.cue);
+  _Ctx(this.repo, this.cue);
   final ContentRepository repo;
-  final ContentRepository closed;
   final CueTextResolver cue;
 
   Discipline get guitar => repo.disciplines.firstWhere((d) => d.id == 'guitar');
@@ -55,7 +52,6 @@ void main() {
     await prepareRootTranslations();
     ctx = _Ctx(
       await ContentRepository.load(),
-      await loadRepoWithClosedInstruments(),
       await CueTextResolver.load(),
     );
   });
@@ -69,9 +65,6 @@ void main() {
     'kutuphane': (c) => LibraryScreen(repo: c.repo, cueText: c.cue),
     'ayarlar': (c) => const SettingsScreen(),
     'calgi-sayfasi': (c) => InstrumentScreenRoute(discipline: c.guitar),
-    'yakinda-calgi': (c) => ComingSoonInstrumentScreen(
-      discipline: c.closed.disciplines.firstWhere((d) => d.id != 'guitar'),
-    ),
     'kurs': (c) =>
         CourseScreenRoute(discipline: c.guitar, course: c.guitar.courses.first),
     'ders-puanli': (c) => LessonScoredScreenRoute(
