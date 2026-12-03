@@ -5,17 +5,28 @@ import 'package:ostinato/app/account_ownership_epoch.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 
 import 'support/account_delete_fixture.dart';
+import 'support/pump_until.dart';
 
 void main() {
-  for (final sameEpoch in [false, true]) {
+  // Zero is the plain run. The second run holds the deletion request for a real
+  // 250 ms on both legs, as a loaded machine would: the test must wait on the
+  // actual events, never on a fixed real-time budget (OST-240, as OST-220).
+  for (final (latency, sameEpoch) in [
+    for (final latency in const [Duration.zero, Duration(milliseconds: 250)])
+      for (final sameEpoch in [false, true]) (latency, sameEpoch),
+  ]) {
+    final under = latency == Duration.zero
+        ? ''
+        : ' under ${latency.inMilliseconds} ms real transport latency';
     testWidgets(
       sameEpoch
-          ? 'actual bound page same-E rebuild preserves draft and pending dialog'
-          : 'actual bound page rebuild cannot let an E0 dialog spend E1',
+          ? 'actual bound page same-E rebuild preserves draft and pending dialog$under'
+          : 'actual bound page rebuild cannot let an E0 dialog spend E1$under',
       (tester) async {
         final h = (await tester.runAsync(
           () => AccountDeleteFixture.create(delayed: true),
         ))!;
+        h.transport.realLatency = latency;
         final connection = (await tester.runAsync(() async {
           return bindMotionAccountRuntime(
             h.runtime,
@@ -68,12 +79,20 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 400));
           await tester.pump();
-          for (var attempt = 0; attempt < 20; ++attempt) {
-            await tester.runAsync(() async {
-              await Future<void>.delayed(const Duration(milliseconds: 1));
-            });
-            await tester.pump(const Duration(milliseconds: 5));
-            if (h.transport.deleteRequests.isNotEmpty) break;
+          if (sameEpoch) {
+            await pumpUntilEvent(
+              tester,
+              h.transport.started.future,
+              'the same-epoch deletion request reaching the transport',
+            );
+          } else {
+            // Nothing may be dispatched: the decision is the retired E0 page
+            // leaving the tree (a wrong dispatch would end this wait instead).
+            await pumpUntilTrue(
+              tester,
+              () => !oldState.mounted || h.transport.deleteRequests.isNotEmpty,
+              'the retired E0 page leaving the tree',
+            );
           }
           expect(find.byType(AlertDialog), findsNothing);
           // The actual Core request is held before cleanup or final sign-out.
@@ -89,18 +108,13 @@ void main() {
         } finally {
           await tester.pumpWidget(const SizedBox());
           h.transport.confirm();
-          for (
-            var attempt = 0;
-            attempt < 40 &&
-                h.transport.deleteRequests.isNotEmpty &&
-                h.client.auth.currentSession != null;
-            ++attempt
-          ) {
-            await tester.runAsync(() async {
-              await Future<void>.delayed(const Duration(milliseconds: 1));
-            });
-            await tester.pump(const Duration(milliseconds: 5));
-          }
+          await pumpUntilTrue(
+            tester,
+            () =>
+                h.transport.deleteRequests.isEmpty ||
+                h.client.auth.currentSession == null,
+            'the held Core request finishing its local sign-out',
+          );
           if (h.transport.deleteRequests.isNotEmpty) {
             expect(
               h.client.auth.currentSession,
