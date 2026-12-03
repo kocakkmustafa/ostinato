@@ -8,6 +8,17 @@ byte for byte (--check) and can add new pairs from lesson sources.
   python3 tool/build_message_ids.py --check
   python3 tool/build_message_ids.py --pending content/v1   # ids not yet in the table
   python3 tool/build_message_ids.py --add content/v1       # add them to the table
+  python3 tool/build_message_ids.py --prune --dry-run      # list the orphan clusters A/B/C/D/D?
+  python3 tool/build_message_ids.py --prune --clusters A   # OST-137: remove only the approved clusters
+
+--prune looks at every git-tracked text file (the table and the generated
+catalogs excluded): JSON values and Dart literals (interpolations normalised
+to {v0}, {v1}, ...) plus the raw text of other files. A pair is an orphan when
+its EN or TR half cannot be looked up at run time; the halves may come from
+different sources. Clusters: A nowhere, B nowhere with placeholders, C only in
+tests/docs/tooling (never pruned), D one half revised (a current pair exists),
+D? one half revised, no proof (never pruned). Default runs only ever add;
+--prune writes only what --clusters names, and --dry-run lists without writing.
 
 Plural sources are hand-reviewed and kept verbatim. Adding a pair only adds
 its id: translations for the 12 other locales are a separate, reviewed step
@@ -19,6 +30,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -26,6 +38,7 @@ from pathlib import Path
 APP = Path(__file__).resolve().parents[1]
 TABLE = APP / 'lib' / 'app' / 'app_message_ids.dart'
 L10N = APP / 'assets' / 'l10n'
+APPROVED = APP / 'tools' / 'l10n_promise_approved.v1.json'
 HEADER = ('// Generated from reviewed source pairs; '
           'presentation IDs do not own progress.\n')
 PAIR_RE = re.compile(r'^  \("((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"\): "([0-9a-f]{16})",$')
@@ -105,6 +118,285 @@ def source_pairs(root: Path) -> dict[tuple[str, str], str]:
     return found
 
 
+_ESCAPES = {'n': '\n', 't': '\t', 'r': '\r', 'b': '\b', 'f': '\f', 'v': '\v'}
+_QUOTES = '\'"'
+
+
+def _skip_interpolation(text: str, i: int, nested: list[str]) -> int:
+    """`i` is just after `${`; return the index after the matching `}`.
+    String literals inside the expression are code too: they go to `nested`."""
+    depth = 1
+    while i < len(text) and depth:
+        c = text[i]
+        if c in _QUOTES or (c == 'r' and text[i + 1:i + 2] in tuple(_QUOTES)):
+            value, i = _read_literal(text, i, nested)
+            nested.append(norm(value))
+            continue
+        depth += (c == '{') - (c == '}')
+        i += 1
+    return i
+
+
+_HOLE = '\x00'  # stands for one `$x` / `${...}` interpolation until norm() numbers it
+_PLACEHOLDER = re.compile(r'\x00|\{[A-Za-z]\w*\}')
+
+
+def norm(text: str) -> str:
+    """Number every placeholder (`{name}` or a Dart interpolation) {v0}, {v1}, ...
+    in order, so `'$a of ${b.c}'` and `'{v0} of {v1}'` compare equal."""
+    count = iter(range(10_000))
+    return _PLACEHOLDER.sub(lambda _m: '{v%d}' % next(count), text)
+
+
+def _read_literal(text: str, i: int, nested: list[str]) -> tuple[str, int]:
+    """Read one Dart string literal at `i`: (decoded value with interpolations
+    as holes, next index). Literals found inside its interpolations are added
+    to `nested`."""
+    raw = text[i] == 'r'
+    i += raw
+    q = text[i]
+    triple = text[i:i + 3] == q * 3
+    end = q * 3 if triple else q
+    i += len(end)
+    out: list[str] = []
+    while i < len(text) and not text.startswith(end, i):
+        c = text[i]
+        if raw or c not in '\\$':
+            out.append(c)
+            i += 1
+        elif c == '\\':
+            nxt = text[i + 1:i + 2]
+            if nxt == 'x':
+                out.append(chr(int(text[i + 2:i + 4], 16)))
+                i += 4
+            elif nxt == 'u' and text[i + 2:i + 3] == '{':
+                close = text.index('}', i)
+                out.append(chr(int(text[i + 3:close], 16)))
+                i = close + 1
+            elif nxt == 'u':
+                out.append(chr(int(text[i + 2:i + 6], 16)))
+                i += 6
+            else:
+                out.append(_ESCAPES.get(nxt, nxt))
+                i += 2
+        elif text[i + 1:i + 2] == '{':
+            out.append(_HOLE)
+            i = _skip_interpolation(text, i + 2, nested)
+        elif re.match(r'[A-Za-z_]', text[i + 1:i + 2]):
+            out.append(_HOLE)
+            i += 1
+            while re.match(r'\w', text[i:i + 1]):  # Dart: $name stops at the first non-identifier char
+                i += 1
+        else:
+            out.append(c)
+            i += 1
+    return ''.join(out), i + len(end)
+
+
+def dart_literals(text: str) -> set[str]:
+    """Every string a Dart source spells out, placeholders normalised (norm()).
+
+    Adjacent literals concatenate; `$x` / `${...}` interpolations become
+    numbered placeholders; comments are skipped."""
+    found: set[str] = set()
+    run: list[str] = []
+
+    def flush() -> None:
+        nonlocal run
+        if run:
+            found.add(norm(''.join(run)))
+        run = []
+
+    i = 0
+    while i < len(text):
+        c = text[i]
+        if c.isspace():
+            i += 1
+        elif text.startswith('//', i):
+            nl = text.find('\n', i)
+            i = len(text) if nl < 0 else nl
+        elif text.startswith('/*', i):
+            depth = 1
+            i += 2
+            while i < len(text) and depth:
+                if text.startswith('/*', i):
+                    depth, i = depth + 1, i + 2
+                elif text.startswith('*/', i):
+                    depth, i = depth - 1, i + 2
+                else:
+                    i += 1
+        elif c in _QUOTES or (c == 'r' and text[i + 1:i + 2] in tuple(_QUOTES)
+                              and not (text[i - 1:i].isalnum() or text[i - 1:i] == '_')):
+            nested: list[str] = []
+            value, i = _read_literal(text, i, nested)
+            found.update(nested)
+            run.append(value)
+        else:
+            flush()
+            i += 1
+    flush()
+    return found
+
+
+def json_strings(text: str) -> set[str]:
+    """Every string value in a JSON document, placeholders normalised."""
+    found: set[str] = set()
+    stack: list[object] = [json.loads(text)]
+    while stack:
+        value = stack.pop()
+        if isinstance(value, str):
+            found.add(norm(value))
+        elif isinstance(value, dict):
+            stack.extend(value.values())
+        elif isinstance(value, list):
+            stack.extend(value)
+    return found
+
+
+class Corpus:
+    """Texts a part of the repository spells out: whole strings (JSON values,
+    Dart literals; placeholders normalised) plus the raw text of other files."""
+
+    def __init__(self, strings: set[str] | None = None, blob: str = '') -> None:
+        self.strings = strings if strings is not None else set()
+        self.blob = blob
+
+    def has(self, text: str) -> bool:
+        return norm(text) in self.strings or (bool(text) and text in self.blob)
+
+
+# Run-time sources: what the app can look a pair up from. Everything else
+# tracked in git (tests, docs, tooling, native projects) is the "broad" rest.
+_RUNTIME_RE = re.compile(r'^(lib|assets|content|packages/[^/]+/(lib|assets))/')
+_CATALOG_RE = re.compile(r'^assets/l10n/')
+_MAX_BYTES = 30_000_000
+
+
+def build_corpora(root: Path, files: list[str], skip: set[str]) -> tuple[Corpus, Corpus]:
+    """(run-time corpus, everything-else corpus) over the given repo-relative
+    files. The id table, the generated locale catalogs and `skip` are never a
+    source: they spell out every pair and would make every pair look used."""
+    runtime, broad = Corpus(), Corpus()
+    blobs: tuple[list[str], list[str]] = ([], [])
+    for rel in files:
+        path = root / rel
+        if rel in skip or _CATALOG_RE.match(rel) or not path.is_file() or path.stat().st_size > _MAX_BYTES:
+            continue
+        try:
+            body = path.read_text('utf-8')
+        except UnicodeDecodeError:
+            continue  # binary
+        side = 0 if _RUNTIME_RE.match(rel) else 1
+        target = (runtime, broad)[side]
+        if rel.endswith('.dart'):
+            target.strings |= dart_literals(body)
+        elif rel.endswith('.json'):
+            try:
+                target.strings |= json_strings(body)
+            except ValueError:
+                blobs[side].append(body)
+        else:
+            blobs[side].append(body)
+    runtime.blob, broad.blob = '\n'.join(blobs[0]), '\n'.join(blobs[1])
+    return runtime, broad
+
+
+def _has_placeholder(pair: tuple[str, str]) -> bool:
+    return any(_PLACEHOLDER.search(half) for half in pair)
+
+
+def classify(pairs: dict[tuple[str, str], str], runtime: Corpus, broad: Corpus) -> dict[str, dict]:
+    """Sort the table pairs nothing at run time can look up.
+
+    The two halves may come from different sources (EN from a JSON catalog, TR
+    from a Dart map: the pair is composed at run time), so each half is looked
+    up on its own. Pairs whose halves both live at run time are not listed.
+      A   neither half appears anywhere in the repository, no placeholder
+      B   same, with placeholders (also searched normalised)
+      C   both halves appear, but only outside run-time sources (tests, docs, tooling)
+      D   one half lives at run time and a current pair (same live half, the
+          other half live too) exists: {pair: (id, successor id)}
+      D?  one half appears but no current pair proves it was just revised
+    Only A (and, once approved, B and D) may be pruned; C and D? never."""
+    out: dict[str, dict] = {k: {} for k in ('A', 'B', 'C', 'D', 'D?')}
+
+    def anywhere(text: str) -> bool:
+        return runtime.has(text) or broad.has(text)
+
+    by_half = ({}, {})  # live pairs by their EN / TR half
+    for pair, mid in pairs.items():
+        if runtime.has(pair[0]) and runtime.has(pair[1]):
+            by_half[0].setdefault(pair[0], (pair, mid))
+            by_half[1].setdefault(pair[1], (pair, mid))
+    for pair, mid in pairs.items():
+        en, tr = pair
+        if runtime.has(en) and runtime.has(tr):
+            continue
+        if not runtime.has(en) and not runtime.has(tr) and broad.has(en) and broad.has(tr):
+            out['C'][pair] = mid
+        elif not anywhere(en) and not anywhere(tr):
+            out['B' if _has_placeholder(pair) else 'A'][pair] = mid
+        else:
+            heir = None
+            if runtime.has(en):  # EN lives, TR was revised
+                heir = by_half[0].get(en)
+            elif runtime.has(tr):  # TR lives, EN was revised
+                heir = by_half[1].get(tr)
+            if heir and heir[0] != pair:
+                out['D'][pair] = (mid, heir[1])
+            else:
+                out['D?'][pair] = mid
+    return out
+
+
+def prune_ids(classes: dict[str, dict], clusters: set[str]) -> set[str]:
+    """Ids of the approved clusters (A, B, D). C and D? are never prunable."""
+    bad = clusters - {'A', 'B', 'D'}
+    if bad:
+        raise ValueError(f'clusters that cannot be pruned: {sorted(bad)}')
+    drop: set[str] = set()
+    for key in clusters:
+        for value in classes[key].values():
+            drop.add(value[0] if isinstance(value, tuple) else value)
+    return drop
+
+
+PLURAL_ID_RE = re.compile(r'^  "([0-9a-f]{16})": \{', re.M)
+
+
+def prune_table(text: str, drop: set[str]) -> str:
+    """The table without the dropped ids (placeholders follow the pairs).
+    Plural sources are hand-reviewed: an id kept there is never dropped."""
+    pairs, plural = parse(text)
+    held = drop & set(PLURAL_ID_RE.findall(plural))
+    if held:
+        raise ValueError(f'plural-source ids cannot be pruned: {sorted(held)}')
+    return render({p: m for p, m in pairs.items() if m not in drop}, plural)
+
+
+def prune_catalog(text: str, drop: set[str]) -> str:
+    """A locale catalog without the dropped ids, same JSON layout."""
+    data = json.loads(text)
+    for mid in drop:
+        data['messages'].pop(mid, None)
+    return json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+
+
+def prune_approved(text: str, drop: set[str]) -> str:
+    """tools/l10n_promise_approved.v1.json without the dropped ids: the promise
+    gate fails on an approved hash no catalog carries any more (dead hash)."""
+    data = json.loads(text)
+    for mid in drop:
+        data['approved'].pop(mid, None)
+    return json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+
+
+def dead_approved(text: str, catalog_ids: set[str]) -> set[str]:
+    """Approved-list hashes that no locale catalog carries (the promise gate's
+    "dead hash" check)."""
+    return set(json.loads(text)['approved']) - catalog_ids
+
+
 def check(text: str) -> list[str]:
     pairs, plural = parse(text)
     errors = [f'{mid}: id does not match sha256 of its pair'
@@ -132,14 +424,77 @@ def pending(pairs: dict[tuple[str, str], str], new: dict[tuple[str, str], str]) 
     return {'newIds': add, 'missingTranslations': missing}
 
 
+def _tracked_files() -> list[str]:
+    out = subprocess.run(['git', '-C', str(APP), 'ls-files', '-z'], check=True,
+                         capture_output=True, text=True).stdout
+    return [f for f in out.split('\0') if f]
+
+
+def prune(text: str, clusters: set[str], dry_run: bool) -> int:
+    """List (--dry-run) or remove (--clusters) table pairs nothing can look up."""
+    pairs, _ = parse(text)
+    runtime, broad = build_corpora(APP, _tracked_files(), skip={TABLE.relative_to(APP).as_posix()})
+    classes = classify(pairs, runtime, broad)
+    drop = prune_ids(classes, clusters)
+    catalogs = sorted(L10N.glob('*.json'))
+    report: dict = {
+        'tableBefore': len(pairs),
+        'clusterCounts': {k: len(v) for k, v in classes.items()},
+        'selectedClusters': sorted(clusters),
+        'wouldRemove': len(drop),
+        'tableAfter': len(pairs) - len(drop),
+        'dryRun': dry_run,
+        'catalogKeysRemoved': {
+            c.stem: len(drop & json.loads(c.read_text('utf-8'))['messages'].keys())
+            for c in catalogs},
+        'clusters': {
+            key: [{'id': v[0] if isinstance(v, tuple) else v, 'en': en, 'tr': tr,
+                   **({'currentPairId': v[1]} if isinstance(v, tuple) else {})}
+                  for (en, tr), v in sorted(items.items(),
+                                            key=lambda kv: kv[1][0] if isinstance(kv[1], tuple) else kv[1])]
+            for key, items in classes.items()},
+    }
+    json.dump(report, sys.stdout, ensure_ascii=False, indent=2)
+    sys.stdout.write('\n')
+    if dry_run:
+        return 0
+    approved_text = APPROVED.read_text('utf-8')
+    kept: set[str] = set()
+    for c in catalogs:
+        kept |= json.loads(c.read_text('utf-8'))['messages'].keys()
+    dead = dead_approved(approved_text, kept - drop)
+    if drop:
+        new_catalogs = {c: prune_catalog(c.read_text('utf-8'), drop) for c in catalogs}
+        TABLE.write_text(prune_table(text, drop), 'utf-8')
+        for c, body in new_catalogs.items():
+            c.write_text(body, 'utf-8')
+    if dead:
+        APPROVED.write_text(prune_approved(approved_text, dead), 'utf-8')
+        print(f'approved-list entries removed (dead hashes): {len(dead)}', file=sys.stderr)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument('--check', action='store_true')
     mode.add_argument('--pending', type=Path)
     mode.add_argument('--add', type=Path)
+    mode.add_argument('--prune', action='store_true')
+    ap.add_argument('--clusters', default='',
+                    help='--prune: comma list of the approved clusters to remove (A,B,D)')
+    ap.add_argument('--dry-run', action='store_true',
+                    help='--prune: list every cluster, change nothing')
     args = ap.parse_args(argv)
     text = TABLE.read_text('utf-8')
+    if args.prune:
+        clusters = {c for c in args.clusters.split(',') if c}
+        if not args.dry_run and not clusters:
+            ap.error('--prune removes nothing unless --clusters names what to remove (or use --dry-run)')
+        try:
+            return prune(text, clusters, args.dry_run)
+        except ValueError as e:
+            ap.error(str(e))
     if args.check:
         errors = check(text)
         for e in errors:
