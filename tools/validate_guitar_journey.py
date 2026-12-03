@@ -287,9 +287,14 @@ def check(course):
     return errors
 
 
+def parse_course_json(text):
+    """RED STUB (OST-134): strict parsing is not implemented yet."""
+    return json.loads(text), []
+
+
 def main():
-    course = json.loads(PATH.read_text())
-    errors = check(course)
+    course, parse_errors = parse_course_json(PATH.read_text())
+    errors = parse_errors + check(course)
     if errors:
         raise SystemExit("\n".join(errors))
     print("guitar journey valid: 10 modules, 60 original bilingual lessons, 2 capstones")
