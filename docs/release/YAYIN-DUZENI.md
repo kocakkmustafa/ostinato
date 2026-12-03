@@ -24,7 +24,12 @@ Ağsız, yalnız standart kütüphane. Kurallar:
 2. Build, diğer `release/*` dallarının en yüksek build'inden **kesin büyük**.
 3. `--store-builds <json>` verilmişse build, mağaza son build'inin **kesin üstünde** (iOS ve Android ayrı).
 4. `--release-candidate`: sürüm adayında mağaza geri okuma kanıtı **zorunlu**; iki mağazadan biri build içermiyorsa kırmızı.
+5. Build **≥ 1**: pubspec build'i 0 ise kırmızı; mağaza dosyasında ya da `release/*` okumasında 0/negatif build, ya da mağaza değerinin liste olmayıp metin olması ("99") okunamadı sayılır.
+6. `--ci`: `release/*` listesi boşsa çıkış 2 (sığ klon ya da eksik fetch; CI klonu `fetch-depth: 0` ister).
+7. HEAD ile aynı uçta duran **başka** bir `release/*` dalı da sayılır; yalnız HEAD'in kendi dalı kendine karşı sınanmaz.
 Bozuk ya da okunamayan girdi **yeşil sayılmaz** (çıkış 2).
+
+**`release/*` dalında CI mağaza kanıtı ister.** `run_gates.sh` bekçiyi `--auto-candidate` ile de koşar: dal (ya da CI'ın dal değişkenleri) `release/*` ise kural 3-4 kendiliğinden işler ve CI, `STORE_BUILDS_JSON` ortam değişkeninin gösterdiği mağaza geri okuma dosyasını ister. Bu dosyayı merkez oturum, sürüm adayı zamanında salt-okur mağaza okumasından (app-publish) üretir; bekçi ağa çıkmaz. Dosya yoksa kırmızı, okunamıyorsa çıkış 2'dir. `release/*` olmayan dalda adım "sürüm adayı değil" diye görünür biçimde atlanır. Yalnız `main` ve sonraki `release/*` dalları etkilenir; donuk `release/1.0.3` ve önceki dallara bu değişiklikle hiçbir şey gitmez.
 
 `--store-builds` JSON biçimi: `{"ios": [<build>, ...], "android": [<build>, ...]}`. Bu dosyayı salt-okur mağaza okumasından (iOS: derleme listesi; Android: paket listesi) sürüm adayı zamanında merkez oturum üretir; bekçi mağazaya bağlanmaz.
 

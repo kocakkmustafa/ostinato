@@ -166,5 +166,139 @@ class GitReleaseBranchesTest(unittest.TestCase):
                 self.assertEqual(crv.main(["x", "--root", d]), 2)
 
 
+class TightenedInputTest(unittest.TestCase):
+    """OST-219 (1)(2)(3): bozuk/boş girdi yeşil sayılmaz (çıkış 2); build ≥ 1."""
+
+    run_cli = CliTest.run_cli
+    REL = CliTest.REL
+
+    def test_store_value_as_plain_text_is_not_read_char_by_char(self):
+        # {"ios": "99"}: eskiden "9","9" okunup en yüksek build 9 sayılıyordu.
+        pub = PUB.format(v="2.0.0+50")
+        self.assertEqual(self.run_cli(pub, self.REL, store={"ios": "99", "android": [1]})[0], 2)
+        self.assertEqual(self.run_cli(pub, self.REL, store={"ios": [1], "android": "99"})[0], 2)
+        self.assertEqual(self.run_cli(pub, self.REL, store='"99"')[0], 2)
+        self.assertEqual(self.run_cli(pub, self.REL, store="99")[0], 2)
+
+    def test_store_lists_still_work(self):
+        pub = PUB.format(v="2.0.0+50")
+        self.assertEqual(self.run_cli(pub, self.REL, store={"ios": [13, "14"], "android": []})[0], 0)
+
+    def test_zero_or_negative_store_build_is_unreadable(self):
+        pub = PUB.format(v="2.0.0+50")
+        for bad in ({"ios": [0]}, {"ios": [-3]}, {"android": [5, 0]}, {"android": ["-1"]}):
+            self.assertEqual(self.run_cli(pub, self.REL, store=bad)[0], 2, bad)
+
+    def test_pubspec_build_below_one_is_red(self):
+        code, out = self.run_cli(PUB.format(v="2.0.0+0"), [])
+        self.assertEqual(code, 1, out)
+        self.assertIn("build ≥ 1", out)
+
+    def test_zero_or_negative_release_branch_build_is_unreadable(self):
+        pub = PUB.format(v="2.0.0+50")
+        for row in ({"ref": "origin/release/1.0.3", "version": "1.0.3+0"},
+                    {"ref": "origin/release/1.0.3", "version": "1.0.3", "build": -2}):
+            self.assertEqual(self.run_cli(pub, [row])[0], 2, row)
+
+    def test_empty_release_list_in_ci_mode_is_2_not_green(self):
+        pub = PUB.format(v="2.0.0+13")
+        code, out = self.run_cli(pub, [], extra=("--ci",))
+        self.assertEqual(code, 2, out)
+        self.assertIn("yeşil SAYILMAZ", out)
+        self.assertEqual(self.run_cli(pub, [])[0], 0)  # --ci yok: eski davranış
+        self.assertEqual(self.run_cli(pub, self.REL, extra=("--ci",))[0], 0)
+
+
+class SameTipBranchTest(GitReleaseBranchesTest):
+    """OST-219 (4): HEAD ile aynı uçlu BAŞKA release dalı atlanmaz; yalnız kendi dalı atlanır."""
+
+    def refs(self, r):
+        return sorted(x["ref"] for x in crv.release_versions_from_git(r))
+
+    def test_other_release_branch_at_the_same_tip_is_counted(self):
+        r = self.repo()  # main 1.0.1+10; release/1.0.3 farklı uçta
+        self.git(r, "branch", "release/1.0.9")  # main ucuyla AYNI uç, aynı sürüm+build
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(crv.main(["x", "--root", str(r)]), 1, buf.getvalue())
+        self.assertIn("release/1.0.9", buf.getvalue())
+
+    def test_current_branch_is_skipped_but_its_twin_is_counted(self):
+        r = self.repo()
+        self.git(r, "checkout", "-q", "release/1.0.3")
+        self.git(r, "branch", "release/1.0.4")  # release/1.0.3 ile aynı uç
+        self.assertEqual(self.refs(r), ["release/1.0.4"])
+
+    def test_detached_head_with_one_name_at_the_tip_is_itself(self):
+        r = self.repo()
+        self.git(r, "checkout", "-q", "--detach", "release/1.0.3")
+        self.assertEqual(self.refs(r), [])
+
+    def test_detached_head_with_two_names_at_the_tip_counts_both(self):
+        r = self.repo()
+        self.git(r, "branch", "release/1.0.4", "release/1.0.3")
+        self.git(r, "checkout", "-q", "--detach", "release/1.0.3")
+        self.assertEqual(self.refs(r), ["release/1.0.3", "release/1.0.4"])
+
+    def test_origin_twin_of_the_current_branch_is_still_itself(self):
+        r = self.repo()
+        self.git(r, "update-ref", "refs/remotes/origin/release/1.0.3", "release/1.0.3")
+        self.git(r, "checkout", "-q", "release/1.0.3")
+        self.assertEqual(self.refs(r), [])
+
+
+class AutoCandidateTest(GitReleaseBranchesTest):
+    """OST-219 (5): release/* dalında aday kuralları kendiliğinden (STORE_BUILDS_JSON)."""
+
+    def run_main(self, r, env=None, extra=()):
+        # CI'ın dal değişkenleri testi etkilemesin (release/* dalında ya da ona açılan PR'da koşabilir).
+        old = {k: os.environ.get(k) for k in ("STORE_BUILDS_JSON", "OSTINATO_RELEASE_CANDIDATE",
+                                              "GITHUB_REF_NAME", "GITHUB_BASE_REF")}
+        for k in old:
+            os.environ.pop(k, None)
+        os.environ.update(env or {})
+        try:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                code = crv.main(["x", "--root", str(r), "--auto-candidate", *extra])
+            return code, buf.getvalue()
+        finally:
+            for k, v in old.items():
+                os.environ.pop(k, None)
+                if v is not None:
+                    os.environ[k] = v
+
+    def test_non_release_branch_is_skipped_visibly(self):
+        r = self.repo()  # main
+        code, out = self.run_main(r)
+        self.assertEqual(code, 0, out)
+        self.assertIn("sürüm adayı değil", out)
+
+    def test_release_branch_without_store_json_is_red(self):
+        r = self.repo()
+        self.git(r, "checkout", "-q", "release/1.0.3")
+        code, out = self.run_main(r)
+        self.assertEqual(code, 1, out)
+        self.assertIn("geri okuma kanıtı yok", out)
+
+    def test_release_branch_with_good_store_json_is_green_and_stale_is_red(self):
+        r = self.repo()
+        self.git(r, "checkout", "-q", "release/1.0.3")
+        good = r.parent / (r.name + "-good.json")
+        stale = r.parent / (r.name + "-stale.json")
+        good.write_text(json.dumps({"ios": [3], "android": [4]}), encoding="utf-8")
+        stale.write_text(json.dumps({"ios": [3], "android": [12]}), encoding="utf-8")
+        self.addCleanup(good.unlink)
+        self.addCleanup(stale.unlink)
+        self.assertEqual(self.run_main(r, {"STORE_BUILDS_JSON": str(good)})[0], 0)
+        self.assertEqual(self.run_main(r, {"STORE_BUILDS_JSON": str(stale)})[0], 1)
+        self.assertEqual(self.run_main(r, {"STORE_BUILDS_JSON": str(r / "yok.json")})[0], 2)
+
+    def test_env_forces_candidate_on_any_branch(self):
+        r = self.repo()  # main, STORE_BUILDS_JSON yok
+        code, out = self.run_main(r, {"OSTINATO_RELEASE_CANDIDATE": "1"})
+        self.assertEqual(code, 1, out)
+
+
 if __name__ == "__main__":
     unittest.main()
