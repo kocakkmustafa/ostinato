@@ -20,6 +20,12 @@ const Map<String, String> _ownedElsewhere = <String, String>{
 /// Tam yol -> gerekçe. Ölçek testi dosya adıyla görmez ama başka bir yüzeyle
 /// çizilir ya da çizilecek metni yok.
 const Map<String, String> _exempt = <String, String>{
+  'lib/app/screens/guitar_practice_cards.dart':
+      'NoteObservationCard/MeasuredPracticeCard InstrumentScreenRoute içinde '
+      '(instrument_screen.dart:89,99); "calgi-sayfasi" matrisi çizer',
+  'lib/app/licenses/ostinato_licenses.dart':
+      'OstinatoLicensesEntry SettingsScreen içinde (settings_screen.dart:244); '
+      '"ayarlar" matrisi çizer; lisans sayfası Flutter\'ın LicensePage\'i',
   'lib/app/design/widgets.dart':
       'ilkel bileşenler (GlassCard, PrimaryButton...): her matris ekranı çizer',
 };
