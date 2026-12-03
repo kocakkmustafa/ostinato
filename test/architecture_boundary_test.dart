@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 // KIRMIZI olur; kural gevşetilecekse bu dosya bilinçli düzenlenir.
 //
 // KURALLAR
-//  K-A  lib/** (kabuk): Core yalnız beş izinli pakete (account, camera,
+//  K-A  lib/** (kabuk; kökteki tool/ ve integration_test/ dahil): Core yalnız beş izinli pakete (account, camera,
 //       content, core, entitlements) ve yalnız PUBLIC kütüphanesi üzerinden
 //       (`/src/` yok); `ostinato_audio` / `ostinato_posture` yalnız public
 //       barrel'lerinden. Doğrudan `motion_platform_signals` gibi geçişli ya da
@@ -44,18 +44,27 @@ const Set<String> _flutterBoundDartLibs = <String>{
   'dart:js_util',
 };
 
+// Yönerge satır başında YA DA `;` sonrasında olabilir (`import 'a'; import 'b';`
+// tek satırda ikinci import kaçmasın). Yorumlar önce ayıklanır.
 final RegExp _directive = RegExp(
-  r'''^\s*(?:import|export|part)\s+['"]([^'"]+)['"]''',
+  r'''(?:^|;)\s*(?:import|export|part)\s+['"]([^'"]+)['"]''',
   multiLine: true,
 );
+final RegExp _blockComment = RegExp(r'/\*[\s\S]*?\*/');
+// `file:///x` ve `https://` içindeki `//` yorum değildir.
+final RegExp _lineComment = RegExp(r'''(?<![:'"\w/])//[^\n]*''');
 final RegExp _conditional = RegExp(
   r'''if\s*\(\s*dart\.library\.[A-Za-z_.]+(?:\s*==\s*['"][^'"]*['"])?\s*\)\s*['"]([^'"]+)['"]''',
 );
 
-List<String> _uris(String source) => <String>[
-      for (final RegExpMatch m in _directive.allMatches(source)) m.group(1)!,
-      for (final RegExpMatch m in _conditional.allMatches(source)) m.group(1)!,
-    ];
+List<String> _uris(String raw) {
+  final String source =
+      raw.replaceAll(_blockComment, ' ').replaceAll(_lineComment, '');
+  return <String>[
+    for (final RegExpMatch m in _directive.allMatches(source)) m.group(1)!,
+    for (final RegExpMatch m in _conditional.allMatches(source)) m.group(1)!,
+  ];
+}
 
 bool _escapes(String path, String uri, String allowedPrefix) {
   final Uri resolved = Uri.parse('file:///r/$path').resolve(uri);
@@ -67,15 +76,19 @@ List<String> _fileViolations(String path, String source) {
   final List<String> out = <String>[];
   void bad(String uri, String rule) => out.add('$path: $rule → $uri');
 
-  final RegExpMatch? pkgScope =
-      RegExp(r'^packages/([^/]+)/(lib|test|tool|bin)/').firstMatch(path);
-  final bool app = path.startsWith('lib/');
+  final RegExpMatch? pkgScope = RegExp(
+          r'^packages/([^/]+)/(lib|test|tool|bin|example|benchmark)/')
+      .firstMatch(path);
+  // Kabuk tarafı: lib/ ile kökteki tool/ ve integration_test/ (aynı K-A).
+  final RegExpMatch? appScope =
+      RegExp(r'^(lib|tool|integration_test)/').firstMatch(path);
+  final bool app = appScope != null;
   final bool pilot = path.startsWith('tools/dart_pilot/');
   if (!app && pkgScope == null && !pilot) return out;
   final String? pkg = pkgScope?.group(1);
   final bool pkgLib = pkgScope?.group(2) == 'lib';
   final String allowedPrefix = app
-      ? 'lib/'
+      ? '${appScope.group(1)}/'
       : pilot
           ? 'tools/dart_pilot/'
           : (pkgLib ? 'packages/$pkg/lib/' : 'packages/$pkg/');
@@ -162,12 +175,21 @@ Map<String, String> _scan(String root) {
     }
   }
 
-  add(Directory('$root/lib'));
+  for (final String top in <String>['lib', 'tool', 'integration_test']) {
+    add(Directory('$root/$top'));
+  }
   final Directory packages = Directory('$root/packages');
   if (packages.existsSync()) {
     for (final FileSystemEntity p in packages.listSync()) {
       if (p is! Directory) continue;
-      for (final String sub in <String>['lib', 'test', 'tool', 'bin']) {
+      for (final String sub in <String>[
+        'lib',
+        'test',
+        'tool',
+        'bin',
+        'example',
+        'benchmark',
+      ]) {
         add(Directory('${p.path}/$sub'));
       }
     }
@@ -264,6 +286,26 @@ void main() {
           "import 'package:motion_camera/motion_camera.dart';", 'K-C');
     });
 
+    test('kaçırma biçimleri: satır içi ikinci import, yorum içi blok, tool/', () {
+      red(
+          'lib/app/x.dart',
+          "import 'package:ostinato_audio/ostinato_audio.dart'; "
+              "import 'package:motion_platform_signals/x.dart';",
+          'K-A');
+      red(
+          'lib/app/x.dart',
+          "/* eski */ import 'package:ostinato_posture/src/contract.dart';",
+          'K-A');
+      red('tool/replay.dart',
+          "import 'package:ostinato_audio/src/pitch/yin.dart';", 'K-A');
+      red('integration_test/boot_test.dart',
+          "import 'package:motion_core/src/clock.dart';", 'K-A');
+      red('packages/ostinato_audio/example/a.dart',
+          "import 'package:ostinato/app/content.dart';", 'K-C');
+      red('packages/ostinato_audio/benchmark/a.dart',
+          "import 'package:ostinato_posture/ostinato_posture.dart';", 'K-C');
+    });
+
     test('K-D tanımsız paket', () {
       final List<String> v = _fileViolations(
           'packages/ostinato_yeni/lib/a.dart', "import 'dart:async';\n");
@@ -296,6 +338,16 @@ void main() {
       green('tools/dart_pilot/bin/a.dart',
           "import 'package:ostinato_audio/ostinato_audio.dart';\n"
               "import 'package:motion_core/motion_core.dart';\n");
+    });
+
+    test('yorum satırındaki ve blok yorumdaki import sayılmaz', () {
+      green(
+          'lib/app/x.dart',
+          "// import 'package:motion_core/src/clock.dart';\n"
+              "/* import 'package:ostinato_audio/src/pitch/yin.dart'; */\n"
+              "import 'package:motion_core/motion_core.dart'; // not\n");
+      green('tool/replay.dart',
+          "import 'package:ostinato_audio/ostinato_audio.dart';\n");
     });
 
     test('kapsam dışı dosya yok sayılır', () {
