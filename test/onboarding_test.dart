@@ -111,10 +111,8 @@ void main() {
         String t(UiCopy c) => language == 'tr' ? c.$2 : c.$1;
         expect(find.text(t(V1HomeCopy.welcomeTitle)), findsOneWidget);
         expect(find.text(t(V1HomeCopy.welcomeBody)), findsOneWidget);
-        expect(
-          find.textContaining(language == 'tr' ? '690 ders' : '690 lessons'),
-          findsOneWidget,
-        );
+        // OST-016 PR-2: no lesson count, no voice/piano in the welcome body.
+        expect(find.textContaining('690'), findsNothing);
         // v1 submission (2026-11-02): only the Ostinato plans are sold.
         expect(
           find.textContaining(

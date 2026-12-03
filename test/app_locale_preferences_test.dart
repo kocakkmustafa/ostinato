@@ -407,7 +407,11 @@ void main() {
 
   test('all fourteen packaged catalogs retain every exact source contract', () {
     expect(ostinatoSupportedLocales, hasLength(14));
-    expect(appMessageIds, hasLength(12066));
+    // 12066 on main; OST-016 PR-2: +3 (welcomeBody twice: the first PR-2
+    // wording stays as an orphan, then the final one; homeIntro once). The
+    // old pairs stay as orphans because tool/build_message_ids.py only adds;
+    // OST-137 removes unused ids.
+    expect(appMessageIds, hasLength(12069));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
