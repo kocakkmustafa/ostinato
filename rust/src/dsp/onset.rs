@@ -20,6 +20,7 @@
 //! * `medianWindow ≤ -2` (`sublist` aralık hatası; yalnız akı boş değilse), `bandCount = 0`
 //!   (`NaN.round()`, her durumda), `bandCount < 0` (`List.filled(-1)`; yalnız kare varsa),
 //!   sonlu olmayan bant sınırı (`.round()` hatası).
+//!
 //! Bu modül Dart'a AÇILMAZ ve ürün koduna bağlanmaz (R4'te, Ses koluyla).
 
 use std::cmp::Ordering;
