@@ -395,6 +395,35 @@ class GlassIconButton extends StatelessWidget {
   }
 }
 
+/// Gezinme kartı dokunuşu: `InkWell` kendi başına `button` rolü vermez, ekran
+/// okuyucu kartı "düğme" diye söylemez (DEN-AE-13). Kartın metinleri tek
+/// etikette birleşir; rol `button`. Yerleşimi ve dokunuş davranışı `InkWell`
+/// ile aynıdır; üstünde `Material` bulunmalıdır.
+class NavCardInkWell extends StatelessWidget {
+  const NavCardInkWell({
+    super.key,
+    required this.onTap,
+    required this.child,
+    this.borderRadius,
+  });
+
+  final VoidCallback onTap;
+  final Widget child;
+  final BorderRadius? borderRadius;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Semantics(
+      button: true,
+      child: InkWell(
+        borderRadius: borderRadius,
+        onTap: onTap,
+        child: child,
+      ),
+    ),
+  );
+}
+
 /// Birincil eylem düğmesi — koyu, tam-genişlik.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
