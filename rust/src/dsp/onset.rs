@@ -28,6 +28,8 @@ use std::f64::consts::PI;
 
 use super::fft::{DftPlan, DspError};
 
+pub use super::onset_cache::OnsetFrameCache;
+
 /// Algılanan nota başlangıcı (paylaşılan monoton saatte).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Onset {
@@ -191,6 +193,47 @@ impl OnsetDetector {
         t_start_us: i64,
         absolute_start_sample: Option<i64>,
     ) -> Result<Vec<Onset>, OnsetError> {
+        self.detect_inner(
+            samples,
+            sample_rate,
+            t_start_us,
+            absolute_start_sample,
+            None,
+        )
+    }
+
+    /// [`detect`](Self::detect) + kare önbelleği (Dart `cache:`). Önbellek YALNIZ
+    /// `absolute_start_sample` verilmişse kullanılır (Dart `absoluteStartSample == null ? null :
+    /// cache`); verilmezse sonuç `detect` ile aynıdır ve önbelleğe dokunulmaz. Aynı
+    /// `absolute_start_sample` ile önbellekli sonuç önbelleksizle BİT eşittir.
+    ///
+    /// # Errors
+    /// [`detect`](Self::detect) ile aynı.
+    pub fn detect_with_cache(
+        &self,
+        samples: &[f64],
+        sample_rate: i64,
+        t_start_us: i64,
+        absolute_start_sample: Option<i64>,
+        cache: &mut OnsetFrameCache,
+    ) -> Result<Vec<Onset>, OnsetError> {
+        self.detect_inner(
+            samples,
+            sample_rate,
+            t_start_us,
+            absolute_start_sample,
+            Some(cache),
+        )
+    }
+
+    fn detect_inner(
+        &self,
+        samples: &[f64],
+        sample_rate: i64,
+        t_start_us: i64,
+        absolute_start_sample: Option<i64>,
+        cache: Option<&mut OnsetFrameCache>,
+    ) -> Result<Vec<Onset>, OnsetError> {
         let cfg = &self.config;
         let frame_size = self.frame_size_for(sample_rate);
         let hop_size = self.hop_size_for(sample_rate);
@@ -215,7 +258,19 @@ impl OnsetDetector {
         }
         // Dart `((-abs) % hop + hop) % hop` ≡ `(-abs).rem_euclid(hop)` (hop > 0); `-abs` sarar.
         let offset = absolute_start_sample.map_or(0, |a| a.wrapping_neg().rem_euclid(hop_size));
-        let flux = self.spectral_flux(samples, sample_rate, offset)?;
+        // Dart: önbellek yalnız `absoluteStartSample` verilmişse kullanılır.
+        let cache = if absolute_start_sample.is_some() {
+            cache
+        } else {
+            None
+        };
+        let flux = self.spectral_flux(
+            samples,
+            sample_rate,
+            offset,
+            cache,
+            absolute_start_sample.unwrap_or(0),
+        )?;
         if flux.is_empty() {
             return Ok(Vec::new());
         }
@@ -258,6 +313,8 @@ impl OnsetDetector {
         x: &[f64],
         sample_rate: i64,
         offset: i64,
+        mut cache: Option<&mut OnsetFrameCache>,
+        absolute_start: i64,
     ) -> Result<Vec<f64>, OnsetError> {
         let edges = self.try_band_edges(sample_rate)?;
         let frame_size = self.frame_size_for(sample_rate);
@@ -265,19 +322,33 @@ impl OnsetDetector {
         let len = x.len() as i64;
         let mut frames: Vec<Vec<f64>> = Vec::new();
         let mut dft: Option<FrameDft> = None;
+        if let Some(c) = cache.as_deref_mut() {
+            c.check(sample_rate, frame_size, hop_size, self.config.band_count);
+        }
         let mut start = offset;
         while start.saturating_add(frame_size) <= len {
+            // Akışa sabit anahtar: `(abs + start) ~/ hop` (ızgara hop katı; düz `/` sıfıra keser).
+            let key = absolute_start.wrapping_add(start) / hop_size;
+            if let Some(hit) = cache.as_deref_mut().and_then(|c| c.lookup(key)) {
+                frames.push(hit);
+                start = start.saturating_add(hop_size);
+                continue;
+            }
             if dft.is_none() {
                 dft = Some(FrameDft::new(usize::try_from(frame_size).unwrap_or(0))?);
             }
             if let Some(plan) = &dft {
-                frames.push(band_magnitudes(
+                let magnitudes = band_magnitudes(
                     x,
                     usize::try_from(start).unwrap_or(0),
                     &edges,
                     frame_size,
                     plan,
-                )?);
+                )?;
+                if let Some(c) = cache.as_deref_mut() {
+                    c.put(key, magnitudes.clone());
+                }
+                frames.push(magnitudes);
             }
             start = start.saturating_add(hop_size);
         }
