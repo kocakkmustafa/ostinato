@@ -1,7 +1,6 @@
 // OST-016: 2.0 ships guitar only in `library.json` (voice and piano left the
 // product). The code that still handles "an instrument whose course is not
-// open" (the library "Coming soon" line, `ComingSoonInstrumentScreen`, the
-// stage "other practice" layer) stays in `lib/` for 2.x and must stay TESTED
+// open" (the stage "other practice" layer, the closed-instrument route guard) stays in `lib/` for 2.x and must stay TESTED
 // (coverage). This helper builds a TEST-ONLY repository: the real
 // `library.json` plus two minimal `voice` and `piano` entries (a one- or
 // two-lesson "Foundations" course each; no measurement or reference data).
