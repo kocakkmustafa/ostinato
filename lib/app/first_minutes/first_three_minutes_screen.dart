@@ -23,7 +23,12 @@ class FirstThreeMinutesScreen extends StatefulWidget {
     required this.onOpenLibrary,
     this.portBuilder,
     this.nowUs,
+    this.padFocusNode,
   });
+
+  /// Test seam: the focus node of the tap pad (so a test can count focus
+  /// requests). Production leaves it null; the pad then owns its own node.
+  final FocusNode? padFocusNode;
 
   /// Leaves for the existing library (instrument path, skip, next goal).
   final VoidCallback onOpenLibrary;
@@ -278,7 +283,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
             onPressed: () => _c.startRound(_port),
           )
         else ...<Widget>[
-          _TapPad(onTap: _c.tap),
+          _TapPad(onTap: _c.tap, focusNode: widget.padFocusNode),
           _gap(10),
           Text(
             uiText(
@@ -477,8 +482,9 @@ class _ChoiceCard extends StatelessWidget {
 /// every other key, Tab and Shift+Tab included, passes through. Scoring is
 /// untouched: the keyboard gets no separate tolerance.
 class _TapPad extends StatelessWidget {
-  const _TapPad({required this.onTap});
+  const _TapPad({required this.onTap, this.focusNode});
   final VoidCallback onTap;
+  final FocusNode? focusNode;
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     final key = event.logicalKey;
@@ -502,6 +508,7 @@ class _TapPad extends StatelessWidget {
       child: FocusRing(
         borderRadius: BorderRadius.circular(28),
         child: Focus(
+          focusNode: focusNode,
           onKeyEvent: _onKey,
           child: GestureDetector(
             key: const Key('fm-tap-pad'),
