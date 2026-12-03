@@ -119,7 +119,7 @@ void main() {
   /// real file path of [ConsentTokenStore] / [AgeGateStore] stays covered by
   /// the plain tests below (token file content, marker before the result,
   /// damaged file, restart, marker failure).
-  ParentalConsentController _memController() {
+  ParentalConsentController memController() {
     final pc = ParentalConsentController(
       gateway: gw,
       tokenStore: _MemStore(),
@@ -604,7 +604,7 @@ void main() {
 
     testWidgets('page: denied shows the result and no form', (tester) async {
       gw.onStatus = () => _st(MotionParentalConsent.denied);
-      final pc = _memController();
+      final pc = memController();
       await tester.pumpWidget(
         MaterialApp(
           home: ParentalConsentPage(
@@ -622,7 +622,7 @@ void main() {
       tester,
     ) async {
       gw.onStatus = () => _st(MotionParentalConsent.approved);
-      final pc = _memController();
+      final pc = memController();
       await tester.pumpWidget(
         MaterialApp(
           home: ParentalConsentPage(
