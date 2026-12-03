@@ -806,7 +806,6 @@ NETWORK_DEPS_KNOWN_SAFE = {
     "code_assets": "derleme-zamanı native varlık meta-verisi, I/O yok",
     "collection": "saf veri yapısı, I/O yok",
     "crypto": "SHA-256 hesaplama (reference_equivalence kanıt zinciri) — ",
-    "cupertino_icons": "ikon font VARLIĞI (ttf), çalışma zamanı kodu yok — I/O yüzeyi yok",
     "fake_async": "test için zaman simülasyonu, I/O yok",
     "ffi": "native bellek/işlev arayüzü (C interop), ağ değil",
     "flutter": "Flutter SDK",
