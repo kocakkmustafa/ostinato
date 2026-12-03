@@ -14,6 +14,9 @@ import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/design/invert_guard.dart';
 import 'package:ostinato/app/practice/loop/metronome.dart';
 import 'package:ostinato/app/practice/loop/metronome_beat_view.dart';
+import 'package:ostinato/app/practice/loop/practice_score.dart';
+import 'package:ostinato/app/practice/loop/practice_tab_strip.dart';
+import 'package:ostinato/app/practice/loop/practice_visual_theme.dart';
 
 void _features(
   WidgetTester t, {
@@ -201,5 +204,42 @@ void main() {
         );
       },
     );
+  });
+
+  group('sekme şeridi etiketi (boldText)', () {
+    final score = PracticeScore.parse('E2 F2 G2 F2 E2');
+    TabStripPainter painter({required bool bold}) => TabStripPainter(
+      score: score,
+      displayBeat: 0,
+      marks: const {},
+      heldEvent: null,
+      loop: null,
+      pixelsPerBeat: 100,
+      nowFraction: .25,
+      guitar: true,
+      bold: bold,
+      theme: const PracticeVisualTheme(),
+      ink: Colors.black,
+      paper: Colors.white,
+      muted: Colors.grey,
+      now: Colors.blue,
+    );
+
+    test('varsayılan kalın değil; bayrak değişince yeniden çizilir', () {
+      expect(painter(bold: false).bold, isFalse);
+      expect(painter(bold: true).bold, isTrue);
+      expect(
+        painter(bold: true).shouldRepaint(painter(bold: false)),
+        isTrue,
+        reason: 'boldText açılınca şerit yeniden çizilmeli',
+      );
+      expect(painter(bold: true).shouldRepaint(painter(bold: true)), isFalse);
+    });
+
+    test('etiket ağırlığı boldTextOf ile bağlı (kaynak)', () {
+      final src = _code('lib/app/practice/loop/practice_tab_strip.dart');
+      expect(src, contains('MediaQuery.boldTextOf(context)'));
+      expect(src, contains('bold ? FontWeight.w700 : FontWeight.w500'));
+    });
   });
 }
