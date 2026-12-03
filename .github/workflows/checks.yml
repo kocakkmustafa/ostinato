@@ -41,7 +41,7 @@ jobs:
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           # OST-128: "değişen satır kapsaması" adımı `origin/<taban>...HEAD` farkını okur; sığ klonda taban
           # yoktur (adım o zaman KIRMIZI olur, sessiz yeşil vermez). Tam geçmiş bu yüzden.
@@ -51,7 +51,7 @@ jobs:
         # `flutter-action`ın kendi `cache:` girdisi İÇERDE sabitsiz `actions/cache@v5` etiketi çağırır;
         # bu yüzden SHA'lı eylemle burada önbelleklenir. Sürümler pubspec.lock + `--enforce-lockfile` ile
         # zaten sabit: önbellek yalnız indirmeyi kısaltır, çözümü değiştirmez.
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
@@ -102,7 +102,7 @@ jobs:
         # altında derler (rust/target DEĞİL). Anahtar: kilit + araç zinciri + kaynak.
         # İlk koşu soğuk (kaçırma), sonraki koşular sıcak; etkisi ölçülene dek
         # "doğrulanmadı" (OST-062 raporu).
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
           # Anahtar İŞ ADINI taşır: işler farklı hedefleri derler (gates: yalnız host;
@@ -135,11 +135,10 @@ jobs:
 
       - name: Alt paket test bağımlılıkları
         run: |
-          (cd packages/ostinato_audio && dart pub get)
-          (cd packages/ostinato_posture && dart pub get)
-          # dependency_pin_test compares both resolved Core refs; the pilot
-          # lockfile is generated and is absent from a fresh checkout.
-          (cd tools/dart_pilot && dart pub get)
+          (cd packages/ostinato_audio && dart pub get --enforce-lockfile)
+          (cd packages/ostinato_posture && dart pub get --enforce-lockfile)
+          # test/dependency_pin_test.dart reads the pilot lockfile too.
+          (cd tools/dart_pilot && dart pub get --enforce-lockfile)
 
       - name: Alt paket dart analyze
         # run_gates.sh "dart analyze (audio+postür)" kapısının CI karşılığı.
@@ -188,7 +187,7 @@ jobs:
     timeout-minutes: 25
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           # DEFTER tazeliği kapısı git geçmişini okur (sığ klon = VAKUM).
           fetch-depth: 0
@@ -205,10 +204,10 @@ jobs:
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
@@ -243,7 +242,7 @@ jobs:
           python3 tool/check_v2l_source_projection.py --check
 
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini; 3 ABI)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
           key: rust-hook-android-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
@@ -295,10 +294,10 @@ jobs:
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
@@ -332,7 +331,7 @@ jobs:
           python3 tool/check_v2l_source_projection.py --check
 
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini; iOS hedefleri)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
           key: rust-hook-ios-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
@@ -368,10 +367,10 @@ jobs:
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
@@ -423,7 +422,7 @@ jobs:
       - run: flutter pub get --enforce-lockfile
 
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
           key: rust-hook-r0-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
@@ -450,9 +449,21 @@ jobs:
         working-directory: rust
         run: cargo test --locked -p ostinato_parity --test r2_fft -- --nocapture
 
+      - name: R2 yin eşitlik raporu (OST-064; YinPitchSource Dart fixture pencereleri + dal vakaları; çıktı günlükte)
+        working-directory: rust
+        run: cargo test --locked -p ostinato_parity --test r2_yin -- --nocapture
+
+      - name: R2 gate eşitlik raporu (OST-064; AudioConfidenceGate 768 kombinasyon + uç satırlar, TAM eşit; çıktı günlükte)
+        working-directory: rust
+        run: cargo test --locked -p ostinato_parity --test r2_gate -- --nocapture
+
+      - name: R2 aligner eşitlik raporu (OST-064; MetronomeAligner 31 senaryo + LCG serisi, bit eşitliği; çıktı günlükte)
+        working-directory: rust
+        run: cargo test --locked -p ostinato_parity --test r2_aligner -- --nocapture
+
       - name: cargo-llvm-cov önbelleği
         id: llvm-cov-cache
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cargo/bin/cargo-llvm-cov
           key: cargo-llvm-cov-0.9.2-${{ runner.os }}

@@ -1584,6 +1584,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         const SizedBox(height: 12),
         FilledButton.icon(
           key: const Key('practice-resume'),
+          // OST-173: the card replaces the stop button, so focus would be lost;
+          // the primary action takes it when the card opens (presentation only).
+          autofocus: true,
           onPressed: () => _afterPause(restart: false),
           icon: const Icon(Icons.play_arrow),
           label: Text(
@@ -1615,7 +1618,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
           const SizedBox(
             width: 18,
             height: 18,
-            child: CircularProgressIndicator(strokeWidth: 2),
+            child: OstinatoBusy(strokeWidth: 2),
           ),
           const SizedBox(width: 10),
           Flexible(

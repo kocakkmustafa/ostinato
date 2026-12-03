@@ -123,6 +123,7 @@ class PracticeTabStrip extends StatelessWidget {
               guitar: guitar,
               showNoteNames: showNoteNames,
               noteNames: showNoteNames ? _noteNames(context) : const {},
+              bold: MediaQuery.boldTextOf(context),
               theme: theme,
               ink: palette.notationInk,
               paper: palette.notationPaper,
@@ -174,6 +175,13 @@ int? lastMarkedEvent(Map<int, StripMark> marks) {
 }
 
 class TabStripPainter extends CustomPainter {
+  /// Ink alpha of the string lines and the bar lines. OST-023: 0.45/0.35 →
+  /// 0.55/0.52 so both reach WCAG 1.4.11's 3:1 on the notation paper (they
+  /// measured 2.67 and 2.07 in light); the dark paper was already above 3.
+  /// Public so `test/contrast_pairs_test.dart` measures the real value.
+  static const double stringAlpha = .55;
+  static const double barAlpha = .52;
+
   TabStripPainter({
     required this.score,
     required this.displayBeat,
@@ -185,6 +193,7 @@ class TabStripPainter extends CustomPainter {
     required this.guitar,
     this.showNoteNames = false,
     this.noteNames = const {},
+    this.bold = false,
     required this.theme,
     required this.ink,
     required this.paper,
@@ -200,6 +209,10 @@ class TabStripPainter extends CustomPainter {
   final double pixelsPerBeat, nowFraction;
   final bool guitar;
   final bool showNoteNames;
+
+  /// OST-193: the OS "bold text" setting (`MediaQuery.boldTextOf`); the labels
+  /// are drawn on a canvas, so they do not follow it by themselves.
+  final bool bold;
 
   /// Localized names by event index; falls back to the raw pitch name.
   final Map<int, String> noteNames;
@@ -229,7 +242,7 @@ class TabStripPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.drawRect(Offset.zero & size, Paint()..color = paper);
     final line = Paint()
-      ..color = ink.withValues(alpha: .45)
+      ..color = ink.withValues(alpha: stringAlpha)
       ..strokeWidth = 1;
     final l = loop;
     if (l != null) {
@@ -244,7 +257,7 @@ class TabStripPainter extends CustomPainter {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), line);
     }
     final bar = Paint()
-      ..color = ink.withValues(alpha: .35)
+      ..color = ink.withValues(alpha: barAlpha)
       ..strokeWidth = 1.2;
     for (var b = 0; b <= score.barCount; b++) {
       final x = xOf(b * score.beatsPerBar.toDouble(), size.width);
@@ -328,7 +341,12 @@ class TabStripPainter extends CustomPainter {
     final tp = TextPainter(
       text: TextSpan(
         text: text,
-        style: monoText(size: size, color: color, letterSpacing: 0),
+        style: monoText(
+          size: size,
+          weight: bold ? FontWeight.w700 : FontWeight.w500,
+          color: color,
+          letterSpacing: 0,
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -427,5 +445,6 @@ class TabStripPainter extends CustomPainter {
       old.showNoteNames != showNoteNames ||
       !mapEquals(old.noteNames, noteNames) ||
       old.theme != theme ||
+      old.bold != bold ||
       old.pixelsPerBeat != pixelsPerBeat;
 }

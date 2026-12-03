@@ -16,6 +16,11 @@
 //              fixture JSON `measured` bloğuyla karşılaştırılır (fark varsa
 //              fixture'a DOKUNULMAZ, manifestte raporlanır)
 //   seeded/    seed'li SyntheticTone/SyntheticString/PhoneChannel kesitleri (R2/R4)
+//   onset/     (R3-0) onset/AttackLocator altın kümesi: seed'li `burst-v1` üreteci
+//              (girdi depoya girmez, sha256 + beklenen çıktı girer) ve üreteçle
+//              yeniden üretilemeyen sinyaller için i16 nicemli `onset/*.i16`; ayrıntı
+//              `rust_parity_export_onset.dart` başlığında. Altın küme toplam sınırı 4 MB
+//              AYNEN (export_count_test).
 //   contracts  44 gerçek fixture sözleşmesi (JSON SHA-256; WAV yoksa İSİMLİ
 //              `skipped:wav-absent`) + index.json adları
 //
@@ -33,6 +38,9 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:ostinato_audio/ostinato_audio.dart';
+
+// OST-065 R3-0: onset altın kümesi (üreteç + oracle çıktıları) ayrı parça dosyada.
+part 'rust_parity_export_onset.dart';
 
 /// Manifest şeması (Rust `golden.rs` `SCHEMA` ile aynı).
 const goldenSchema = 'ostinato-parity-golden-1';
@@ -707,6 +715,7 @@ Golden buildGolden({bool fresh = false}) {
   _fft(b, cases, r2);
   _synth(b, synth);
   _seeded(b, seeded);
+  final onsetSection = _onset(b);
   final manifest = <String, dynamic>{
     'schema': goldenSchema,
     'generator': {
@@ -721,6 +730,7 @@ Golden buildGolden({bool fresh = false}) {
     'r2Vectors': r2,
     'synth8': synth,
     'seeded': seeded,
+    'onset': onsetSection,
     'contracts': _contracts(),
   };
   final g = Golden(b.files, manifest);

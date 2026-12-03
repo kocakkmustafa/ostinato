@@ -437,7 +437,7 @@ class _CameraStage extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: <Color>[Color(0xFF3A3348), Color(0xFF241F2E)],
+                  colors: OstinatoColors.cameraScene,
                 ),
               ),
               child: Stack(

@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
-    show AuthException, AuthState, FunctionException;
+    show AuthException, AuthState, FunctionException, LocalStorage;
 
 import 'account_connection.dart';
 import 'account_data_directory.dart';
@@ -26,6 +26,9 @@ import 'parental_consent/consent_token_store.dart';
 import 'parental_consent/parental_consent_controller.dart';
 import 'parental_consent/parental_consent_page.dart';
 import 'ownership_guarded_account_client.dart';
+import 'sensitive_screen/sensitive_screen_guard.dart';
+import 'session/ostinato_session_storage.dart';
+import 'session/session_install_guard.dart' show SessionInstallMarker;
 
 const _url = String.fromEnvironment('MOTION_SUPABASE_URL');
 const _publishableKey = String.fromEnvironment(
@@ -41,6 +44,52 @@ typedef MotionRuntimeStarter =
       required Future<Iterable<String>> Function() localAccountIds,
       required MotionMembershipCache membershipCache,
     });
+
+/// The shape of [MotionAccountRuntime.initialize] as [startMotionRuntime] uses
+/// it; tests pass a fake instead of starting Supabase.
+typedef MotionRuntimeInitializer =
+    Future<MotionAccountRuntime> Function({
+      required String url,
+      required String publishableKey,
+      required MotionApp app,
+      required String emailRedirectTo,
+      required Future<void> Function(String userId) onDeletedAccount,
+      required Future<Iterable<String>> Function() localAccountIds,
+      MotionMembershipCache? membershipCache,
+      LocalStorage? sessionStorage,
+    });
+
+/// Session-store events are fixed lowercase codes, never a value (OST-058).
+@visibleForTesting
+void logSessionStoreEvent(String code) => debugPrint('session_store: $code');
+
+/// The production starter (OST-058): the session lives in the
+/// Keychain/Keystore-backed store; null (unsupported platform, empty URL, or
+/// any doubt) keeps Supabase's own default.
+@visibleForTesting
+Future<MotionAccountRuntime> startMotionRuntime({
+  required Directory supportRoot,
+  required Future<void> Function(String userId) onDeletedAccount,
+  required Future<Iterable<String>> Function() localAccountIds,
+  required MotionMembershipCache membershipCache,
+  MotionRuntimeInitializer initialize = MotionAccountRuntime.initialize,
+}) async {
+  final sessionStorage = await createOstinatoSessionStorage(
+    supabaseUrl: _url,
+    marker: SessionInstallMarker(directory: supportRoot),
+    onEvent: logSessionStoreEvent,
+  );
+  return initialize(
+    url: _url,
+    publishableKey: _publishableKey,
+    app: MotionApp.ostinato,
+    emailRedirectTo: _redirect,
+    onDeletedAccount: onDeletedAccount,
+    localAccountIds: localAccountIds,
+    membershipCache: membershipCache,
+    sessionStorage: sessionStorage,
+  );
+}
 
 /// The only production account wiring. The common identity comes from Core;
 /// Ostinato removes only its own local history after account deletion.
@@ -74,11 +123,8 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         required Future<void> Function(String userId) onDeletedAccount,
         required Future<Iterable<String>> Function() localAccountIds,
         required MotionMembershipCache membershipCache,
-      }) => MotionAccountRuntime.initialize(
-        url: _url,
-        publishableKey: _publishableKey,
-        app: MotionApp.ostinato,
-        emailRedirectTo: _redirect,
+      }) => startMotionRuntime(
+        supportRoot: supportRoot,
         onDeletedAccount: onDeletedAccount,
         localAccountIds: localAccountIds,
         membershipCache: membershipCache,
@@ -154,35 +200,38 @@ AccountConnection bindMotionAccountRuntime(
 
   Widget accountPage(BuildContext hostContext) {
     final pageOwnership = ownership.capturePage();
-    return MotionAccountPage(
-      // Core consults widget.account again after its dialog awaits. An epoch
-      // change must dispose that State before a rebuild supplies a new client;
-      // ordinary same-epoch rebuilds retain form state and the open dialog.
-      key: ValueKey<(AccountOwnershipEpoch, int)>((
-        pageOwnership.owner,
-        pageOwnership.epoch,
-      )),
-      account: OwnershipGuardedAccountClient(
-        delegate: runtime.account,
-        ownership: ownership,
-        pageOwnership: pageOwnership,
+    // OST-203: hesap ekranı görünürken son uygulamalar görüntüsü maskelenir.
+    return SensitiveScreenGuard(
+      child: MotionAccountPage(
+        // Core consults widget.account again after its dialog awaits. An epoch
+        // change must dispose that State before a rebuild supplies a new client;
+        // ordinary same-epoch rebuilds retain form state and the open dialog.
+        key: ValueKey<(AccountOwnershipEpoch, int)>((
+          pageOwnership.owner,
+          pageOwnership.epoch,
+        )),
+        account: OwnershipGuardedAccountClient(
+          delegate: runtime.account,
+          ownership: ownership,
+          pageOwnership: pageOwnership,
+        ),
+        initialPasswordRecovery: runtime.isPasswordRecovery,
+        clearLocalData: clearLocalData,
+        onRetryIdentity: runtime.refreshIdentity,
+        ageBlocked: underAgeBlocked,
+        onAgeBlocked: blockUnderAge,
+        // ADR-008: with the flag closed these stay at Core's defaults, so an
+        // under-13 result is the permanent block exactly as before.
+        underThirteenConsentEnabled: parentalConsentEnabled,
+        onUnderThirteen: parentalConsentEnabled
+            ? () => openParentalConsent(hostContext)
+            : null,
+        // Core's account page links only to Core's membership page (with
+        // Motion+); Ostinato does not offer Motion+, so Settings links to the
+        // Ostinato page instead.
+        membershipAvailable: false,
+        teenPurchasePolicy: ostinatoTeenPurchasePolicy,
       ),
-      initialPasswordRecovery: runtime.isPasswordRecovery,
-      clearLocalData: clearLocalData,
-      onRetryIdentity: runtime.refreshIdentity,
-      ageBlocked: underAgeBlocked,
-      onAgeBlocked: blockUnderAge,
-      // ADR-008: with the flag closed these stay at Core's defaults, so an
-      // under-13 result is the permanent block exactly as before.
-      underThirteenConsentEnabled: parentalConsentEnabled,
-      onUnderThirteen: parentalConsentEnabled
-          ? () => openParentalConsent(hostContext)
-          : null,
-      // Core's account page links only to Core's membership page (with
-      // Motion+); Ostinato does not offer Motion+, so Settings links to the
-      // Ostinato page instead.
-      membershipAvailable: false,
-      teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     );
   }
 
