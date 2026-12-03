@@ -114,7 +114,7 @@ Yalnız 1 EKSİK var; "en çok 5" sınırına ulaşılmadı. Kayıt/giriş formu
 ## Doğrulamadığım yerler ve uyarılar
 
 - Core paketi (`motion_account`) kendi testlerini taşıyabilir; kayıt/giriş formu için orada test olup olmadığını doğrulamadım (bu depo dışı). 1.3 ve 2.2 bu depo için EKSİK.
-- `test/practice_flow_test.dart` (eski duruş/kamera `PracticeSessionController`, lib/app/practice/practice_controller.dart) yalnız testten içe aktarılıyor; üretim pratik yolu (lib/app/practice/loop/) değil. Pratik yolculuğunda kanıt sayılmadı.
+- `test/practice_flow_test.dart` ve `lib/app/practice/practice_controller.dart` (eski duruş/kamera `PracticeSessionController`) OST-123 PR-3'te SİLİNDİ: yalnız testten içe aktarılıyordu, üretim pratik yolu `lib/app/practice/loop/` idi. Pratik yolculuğunda kanıt sayılmamıştı.
 - `test/practice_video_*_test.dart` (14 dosya) yerel video oturum sahibinin protokolünü sahte oynatıcı ve portla sınar; üretim kökü video eylemi vermiyor (test/practice_video_session_owner_test.dart:82). Yolculuk adımı değil, yaşam döngüsü koruması olarak sayılmadı; gerçek kamera CİHAZ.
 - `test/account_session_identity_test.dart` kayıt/giriş değil, silme sırasındaki oturum kimliğini sınar; giriş yolculuğunda kanıt olarak yalnız 2.3 notunda anıldı.
 - `test/ostinato_membership_cache_page_test.dart` veli izniyle ilgisiz; 8. yolculukta kullanılmadı.

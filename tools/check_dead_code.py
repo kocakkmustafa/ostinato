@@ -46,9 +46,10 @@ STRING = re.compile(r"""(['"])(.*?)\1""")
 TRIPLE = re.compile(r"'''.*?'''|\"\"\".*?\"\"\"", re.S)
 BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.S)
 LINE_COMMENT = re.compile(r"^[ \t]*//.*$", re.M)
-#: Muaf listesinin EN ÇOK uzunluğu (OST-123 PR-1a anındaki 16). Liste yalnız küçülür: yeni muaf için bu sabiti
-#: yükseltmek bir KOD değişikliğidir (tools/ CODEOWNERS'ta, gözden geçirmede görünür); doğrusu sil ya da bağla.
-MUAF_TAVAN = 16
+#: Muaf listesinin EN ÇOK uzunluğu (PR-1a'da 16; OST-123 PR-3 practice_controller'ı silince 15). Liste yalnız
+#: küçülür: yeni muaf için bu sabiti yükseltmek bir KOD değişikliğidir (tools/ CODEOWNERS'ta, gözden geçirmede
+#: görünür); doğrusu sil ya da bağla. Bir muaf girdisi silinince tavan da o PR'da aşağı çekilir.
+MUAF_TAVAN = 15
 
 
 class ExemptionFileError(Exception):

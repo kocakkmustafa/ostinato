@@ -110,13 +110,6 @@
       "gerekce": "Yalniz flutter_bundle_content_asset_reader_test kullanir; uretimdeki okuyucu dogrulanip dosya silinecek ya da test/support'a tasinacak (OST-123 PR-2).",
       "bilet": "OST-123",
       "sona_erme": "OST-123 PR-2 birlesince girdi silinir"
-    },
-    {
-      "yol": "lib/app/practice/practice_controller.dart",
-      "kategori": "silinecek",
-      "gerekce": "Tek commit f6939223 (OST-P1-001 Step 1); Step 2 hic yapilmadi, uygulama loop/practice_session_controller.dart kullanir; yalniz practice_flow_test kullanir. Karar: SIL (Yonetim 2026-12-03).",
-      "bilet": "OST-123",
-      "sona_erme": "OST-123 PR-3 birlesince dosya ve practice_flow_test silinir, girdi silinir"
     }
   ]
 }
