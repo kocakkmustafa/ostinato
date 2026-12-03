@@ -6,6 +6,8 @@ import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../account_connection.dart';
+import '../../course/ear_weak_points.dart';
+import '../../course/ear_weak_points_store.dart';
 import '../../course_access.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
@@ -18,6 +20,7 @@ import '../camera/camera_lesson_copy.dart';
 import '../setup/latency_calibration.dart';
 import '../setup/setup_profile_store.dart';
 import '../setup/setup_wizard_screen.dart';
+import 'ear_weak_points_card.dart';
 import 'practice_loop_screen.dart';
 import 'practice_outcome.dart';
 import 'practice_progress_store.dart';
@@ -51,7 +54,12 @@ class V1PracticeListScreen extends StatefulWidget {
     this.course = 'gtr',
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.listenTryFixRepeat = ostinatoListenTryFixRepeatOpen,
+    this.weakPointsStoreFactory,
   });
+
+  /// OST-080: the device-only ear record behind the "tricky exercises" card
+  /// (ear course only); tests pass a store on a temporary directory.
+  final EarWeakPointsStore Function(String? accountId)? weakPointsStoreFactory;
 
   /// OST-P0-06: forwarded to every practice screen (release policy flag).
   final bool listenTryFixRepeat;
@@ -109,6 +117,26 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   V1LessonChecks? _checks;
   String? _accountId;
   Future<_Progress>? _state;
+
+  /// OST-080: the ear course's weak points (empty = no card). Never read for
+  /// another course; any read problem is simply "no card".
+  Future<List<EarWeakPoint>>? _weak;
+
+  Future<List<EarWeakPoint>> _loadWeak() async {
+    if (!_ear) return const <EarWeakPoint>[];
+    try {
+      final catalog = await _catalog;
+      final store =
+          widget.weakPointsStoreFactory?.call(_accountId) ??
+          EarWeakPointsStore(accountUserId: _accountId);
+      return await store.weakPoints(
+        knownLessonIds: {for (final l in catalog.lessons) l.id},
+      );
+    } on Object {
+      return const <EarWeakPoint>[];
+    }
+  }
+
   late final SetupProfileStore _setup =
       widget.setupStore ?? FileSetupProfileStore.device;
   late Future<SetupProfile> _profile = _loadProfile();
@@ -171,6 +199,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
           widget.checksFactory?.call(id) ??
           V1LessonCheckStore(accountUserId: id);
       _state = _loadState();
+      _weak = _loadWeak();
       if (widget.startNext && !_startedNext) {
         _startedNext = true;
         unawaited(_openNext());
@@ -207,8 +236,10 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
 
   void _reload() {
     final next = _loadState();
+    final weak = _loadWeak();
     setState(() {
       _state = next;
+      _weak = weak;
     });
   }
 
@@ -411,6 +442,28 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                     const SizedBox(height: 12),
                     _setupCard(context),
                     const SizedBox(height: 8),
+                    FutureBuilder<List<EarWeakPoint>>(
+                      future: _weak,
+                      builder: (context, weakSnap) {
+                        final points = weakSnap.data ?? const <EarWeakPoint>[];
+                        if (points.isEmpty) return const SizedBox.shrink();
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: EarWeakPointsCard(
+                            points: points,
+                            titleOf: (id) =>
+                                catalog.lesson(id)?.lesson.title.of(context) ??
+                                id,
+                            onPractice: (id) {
+                              final lesson = catalog.lesson(id);
+                              if (lesson != null) {
+                                unawaited(_open(catalog, lesson));
+                              }
+                            },
+                          ),
+                        );
+                      },
+                    ),
                     if (catalog.lessons.isEmpty)
                       Text(
                         localized(

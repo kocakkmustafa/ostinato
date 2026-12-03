@@ -52,6 +52,22 @@ void main() {
 
   File recordFile() => File('${root.path}/${EarWeakPointsStore.fileName}');
 
+  /// The stored file read directly and synchronously: the store serialises
+  /// its operations on a queue that lives in the widget test zone, so a store
+  /// read from inside `runAsync` would wait on it forever.
+  Map<String, List<Map<String, Object?>>> readRecord() {
+    final decoded =
+        jsonDecode(recordFile().readAsStringSync()) as Map<String, Object?>;
+    return {
+      for (final r in decoded['records']! as List<Object?>)
+        (r! as Map<String, Object?>)['lessonId']! as String: [
+          for (final x
+              in (r as Map<String, Object?>)['results']! as List<Object?>)
+            x! as Map<String, Object?>,
+        ],
+    };
+  }
+
   setUp(() async {
     root = await Directory.systemTemp.createTemp('ost_080_hook_');
   });
@@ -138,12 +154,12 @@ void main() {
     await _until(tester, () => recordFile().existsSync());
     expect(recordFile().existsSync(), isTrue, reason: 'no record was written');
 
-    final all = await tester.runAsync(() => store().load());
-    expect(all!.keys, [_earLesson]);
+    final all = readRecord();
+    expect(all.keys, [_earLesson]);
     final result = all[_earLesson]!.single;
-    expect(result.firstTries, 10);
-    expect(result.matched, 10);
-    expect(result.passed, isTrue);
+    expect(result['firstTries'], 10);
+    expect(result['matched'], 10);
+    expect(result['passed'], isTrue);
   });
 
   testWidgets('guitar lesson: nothing is written, not even a file', (
@@ -209,11 +225,10 @@ void main() {
     tester.view.physicalSize = const Size(800, 2200);
     await tester.pumpAndSettle();
     await _grace(tester);
-    var all = await tester.runAsync(() => store().load());
-    final first = all![_earLesson]!.single;
-    expect(first.matched, 7);
-    expect(first.firstTries, 10);
-    expect(first.passed, isFalse);
+    final first = readRecord()[_earLesson]!.single;
+    expect(first['matched'], 7);
+    expect(first['firstTries'], 10);
+    expect(first['passed'], isFalse);
 
     // "New set" starts the next record; the second finished set adds exactly one.
     await tester.tap(find.byKey(const Key('drill-new-set')));
@@ -223,11 +238,13 @@ void main() {
       final text = recordFile().readAsStringSync();
       return RegExp('"firstTries"').allMatches(text).length >= 2;
     });
-    all = await tester.runAsync(() => store().load());
-    final results = all![_earLesson]!;
-    expect(results.map((r) => r.matched), unorderedEquals([7, 10]));
+    final results = readRecord()[_earLesson]!;
+    expect(results.map((r) => r['matched']), unorderedEquals([7, 10]));
     await _grace(tester);
-    all = await tester.runAsync(() => store().load());
-    expect(all![_earLesson], hasLength(2), reason: 'exactly one per set');
+    expect(
+      readRecord()[_earLesson],
+      hasLength(2),
+      reason: 'exactly one per set',
+    );
   });
 }

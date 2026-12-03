@@ -2,6 +2,7 @@
 // found tricky" ONLY when the local record has a weak point; with too little
 // data there is no card, no empty-state text and no placeholder. The card
 // adds no promise and no consent; its numbers come from the record.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -274,12 +275,17 @@ void main() {
     await until(tester, () => find.byKey(_cardKey).evaluate().isNotEmpty);
     expect(find.byKey(_cardKey), findsOneWidget);
 
-    await tester.runAsync(
-      () => ProgressResetSettingCard.resetDevice(
+    // The store queue lives in the widget zone: start the reset there and pump
+    // until it is done (awaiting it inside `runAsync` would wait forever).
+    var resetDone = false;
+    unawaited(
+      ProgressResetSettingCard.resetDevice(
         null,
         directoryProvider: () async => root,
-      ),
+      ).then((_) => resetDone = true),
     );
+    await until(tester, () => resetDone);
+    expect(resetDone, isTrue, reason: 'the reset never finished');
     await pumpList(tester, key: UniqueKey());
     await grace(tester);
     expectNoCardAtAll();
@@ -366,11 +372,11 @@ void main() {
           titleOf: (_) => 'C→G',
         ),
       );
-      expect(find.textContaining('⁦C→G⁩'), findsOneWidget);
+      expect(find.textContaining('\u{2066}C→G\u{2069}'), findsOneWidget);
       await tester.pumpWidget(
         host([point(_lessonA, 4, 10)], titleOf: (_) => 'C→G'),
       );
-      expect(find.textContaining('⁦'), findsNothing);
+      expect(find.textContaining('\u{2066}'), findsNothing);
       expect(find.textContaining('C→G'), findsOneWidget);
     });
   });

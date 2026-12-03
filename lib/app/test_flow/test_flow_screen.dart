@@ -95,8 +95,12 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       switch (part.kind) {
         V1SectionKind.drill => Navigator.of(context).push<bool>(
           MaterialPageRoute(
-            builder: (_) =>
-                DrillScreen(drill: part.drill!, title: part.title.of(context)),
+            builder: (_) => DrillScreen(
+              drill: part.drill!,
+              title: part.title.of(context),
+              lessonId: widget.lesson.id,
+              course: widget.lesson.course,
+            ),
           ),
         ),
         V1SectionKind.clap => _runClap(context, part),
