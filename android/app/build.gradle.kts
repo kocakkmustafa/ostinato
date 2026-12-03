@@ -177,6 +177,20 @@ flutter {
 }
 
 dependencies {
+    // OST-186 (karar H-21): two transitive Android components are lifted to
+    // their patched versions by a version CONSTRAINT (it only raises the
+    // resolved version of a component some dependency already brings in; it
+    // adds no dependency of its own and does not touch the pinned MediaPipe
+    // `tasks-vision` 0.10.29, whose POM asks for protobuf-javalite 4.26.1 as a
+    // plain version, not `strictly`).
+    constraints {
+        implementation("com.google.guava:guava:33.7.2-android") {
+            because("GHSA-xxph-c9ww-hj94 (CVE-2026-102554) is fixed in 33.7.2")
+        }
+        implementation("com.google.protobuf:protobuf-javalite:4.27.5") {
+            because("GHSA-735f-pc8j-v9w8 (CVE-2024-7254) is fixed in 4.27.5")
+        }
+    }
     // Pure JVM capture-state fakes; no Android microphone or device required.
     testImplementation("junit:junit:4.13.2")
     // The channel/vendor integration tests exercise the real plugin on a JVM looper.

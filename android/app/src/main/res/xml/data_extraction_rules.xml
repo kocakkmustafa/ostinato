@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- OST-058: same exclusions as backup_rules.xml (Android 12+ cloud backup and device transfer). -->
+<!-- OST-058: same exclusions as backup_rules.xml (Android 12+ cloud backup and device transfer).
+     OST-197: plus `FlutterSharedPreferences.xml` (stale session / PKCE verifier), see backup_rules.xml. -->
 <data-extraction-rules>
     <cloud-backup>
+        <exclude domain="sharedpref" path="FlutterSharedPreferences.xml" />
         <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
         <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
         <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />
@@ -9,6 +11,7 @@
         <exclude domain="file" path="encrypted_takes/" />
     </cloud-backup>
     <device-transfer>
+        <exclude domain="sharedpref" path="FlutterSharedPreferences.xml" />
         <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
         <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
         <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />

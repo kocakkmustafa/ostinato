@@ -331,7 +331,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               );
             }
             if (!catalogSnap.hasData) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(child: OstinatoBusy());
             }
             final catalog = catalogSnap.data!;
             return FutureBuilder<_Progress>(
@@ -340,7 +340,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                 // A reload keeps the previous data on screen (no flash).
                 if (snap.connectionState != ConnectionState.done &&
                     !snap.hasData) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center(child: OstinatoBusy());
                 }
                 final (records, checks) =
                     snap.data ??

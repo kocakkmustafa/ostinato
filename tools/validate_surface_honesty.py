@@ -70,6 +70,9 @@ from surface_context import (body_side_allowed, dart_hand_context,
 # Anlamı regex'lemek bu deliği KAPATMAZ, kapatılmış GÖSTERİR — ki bu
 # deliğin kendisinden kötüdür (`H-23`). Bu yüzden liste GENİŞLETİLMEDİ;
 # yalnız sınırı adıyla yazıldı.
+# (OST-214, 2026-12-03 — Yönetim bileti: bu beyan yerinde durur; yalnız "yet/henüz"
+# karşılıkları, o kelimenin OLUMSUZLUKLA kurduğu kalıplara göre it/pl/ar/hi/es/pt/de
+# için sıkılaştırıldı; anlam regex'lenmedi, sınır yine kelime düzeyindedir.)
 PROMISE_PATTERNS = [
     (r"\byet\b", "yet"),
     (r"\bcoming soon\b", "coming soon"),
@@ -86,18 +89,28 @@ PROMISE_PATTERNS = [
     # listede (hash→ders|kisit) değilse kırmızıdır. Desenler ve eşleştirme
     # mantığı aynı, gevşetme yok. CJK/Arapça/
     # Hintçe'de \b güvenilmez (kelime karakteri/birleşik işaret): düz alt dize.
-    (r"\b(?:noch nicht|demnächst|bald|vorerst)\b", "de: noch nicht/bald"),
-    (r"\b(?:todavía no|aún no|próximamente|pronto|por ahora)\b", "es: aún no/pronto"),
+    # OST-214 (2026-12-03): "yet/henüz" karşılıkları SIKILAŞTI, gevşemedi: eski
+    # alt diziler durur; üstüne it "ancora", pl "jeszcze", ar cümle sonu "بعد",
+    # de "noch kein…/bisher nicht", es "no … todavía/aún", pt "não … ainda"
+    # eklendi; hi "अभी" artık yalnız olumsuzlukla ("henüz" anlamı) — "अभी उपलब्ध"
+    # (şimdi mevcut) vaat değildir.
+    (r"\b(?:noch nicht|noch kein\w*|bisher nicht|bislang nicht|demnächst|bald|vorerst)\b", "de: noch nicht/bald"),
+    (r"\b(?:todavía no|aún no|próximamente|pronto|por ahora)\b|\bno\b[^.!?,;\n]{0,40}\b(?:todavía|aún)(?=[ \t]*(?:[.!?,;\n]|\Z))", "es: aún no/pronto"),
     (r"\b(?:pas encore|bientôt|prochainement|pour l['’]instant|pour le moment)\b", "fr: pas encore/bientôt"),
-    (r"\b(?:non ancora|prossimamente|per ora|presto|in arrivo)\b", "it: non ancora/presto"),
-    (r"\b(?:ainda não|em breve|por enquanto)\b", "pt: ainda não/em breve"),
-    (r"\b(?:jeszcze nie|wkrótce|na razie|niebawem)\b", "pl: jeszcze nie/wkrótce"),
+    # it/pl: "ancora"/"jeszcze" yalnız OLUMSUZLUKLA "henüz"dür ("non può ancora", "ancora non",
+    # "nie potrafi jeszcze"); "stai ancora imparando" / "jeszcze raz" (hâlâ/daha) susar.
+    (r"\b(?:non ancora|ancora non|prossimamente|per ora|presto|in arrivo)\b|\bnon\s+\w+\s+ancora\b", "it: non ancora/presto"),
+    (r"\b(?:ainda não|em breve|por enquanto)\b|\bnão\b[^.!?,;\n]{0,40}\bainda(?=[ \t]*(?:[.!?,;\n]|\Z))", "pt: ainda não/em breve"),
+    (r"\b(?:jeszcze nie|wkrótce|na razie|niebawem)\b|\bnie\s+\w+\s+jeszcze\b", "pl: jeszcze nie/wkrótce"),
     (r"\b(?:belum|segera|sementara ini|akan datang)\b", "id: belum/segera"),
     (r"まだ|近日|今後|今のところ|もうすぐ", "ja: まだ/近日"),
     (r"아직|곧(?!바로)|추후|향후|현재로서는", "ko: 아직/곧"),
     (r"尚未|暂未|还没|即将|敬请期待|暂时", "zh: 尚未/即将"),
-    (r"قريبا|قريباً|قريبًا|حاليا|حالياً|لاحقا|لاحقاً|لم يتوفر بعد", "ar: قريبا/حاليا"),
-    (r"अभी|जल्द ही|फिलहाल|जल्दी ही", "hi: अभी/जल्द"),
+    # ar "بعد" yalnız cümle/yan cümle SONUNDA "henüz"dür ("بعد الدرس" = dersten sonra, susar).
+    (r"قريبا|قريباً|قريبًا|حاليا|حالياً|لاحقا|لاحقاً|لم يتوفر بعد|(?<![؀-ۿ])بعد(?=[ \t]*(?:[.،؛!؟:,;)»\"”'\]]|\n|\Z))", "ar: قريبا/حاليا"),
+    # hi "अभी" yalnız aynı yan cümlede olumsuzlukla (अभी … नहीं, अभी तक … नहीं) ya da "अभी के लिए".
+    # (virgülle bölünen olumsuzluk da sayılır: "अभी केवल X, … पर नहीं"; kısa olumsuzluk न/मत; "अभी बाकी".)
+    (r"अभी(?:\s+तक)?[^.।!?;\n]{0,60}?(?:नहीं|नही|(?<!\S)न(?!\S)|मत)|अभी बाकी|अभी के लिए|जल्द ही|फिलहाल|जल्दी ही", "hi: अभी/जल्द"),
 ]
 
 #: Gözden geçirilmiş ürün-durumu satırları (2026-11-04): dosya + TAM metin.
@@ -1582,6 +1595,14 @@ SELFTEST_SAMPLES = [
     ("vaat dili 19 (14 dil)", _promise("zh: 尚未/即将"), "即将推出"),
     ("vaat dili 20 (14 dil)", _promise("ar: قريبا/حاليا"), "قريبا"),
     ("vaat dili 21 (14 dil)", _promise("hi: अभी/जल्द"), "जल्द ही आ रहा है"),
+    # OST-214: "yet/henüz" anlamlı kalıplar (eski örnekler yukarıda durur).
+    ("vaat dili 13/ancora", _promise("it: non ancora/presto"), "non può ancora misurare"),
+    ("vaat dili 15/jeszcze", _promise("pl: jeszcze nie/wkrótce"), "nie potrafi jeszcze mierzyć"),
+    ("vaat dili 20/بعد", _promise("ar: قريبا/حاليا"), "لا يستطيع القياس بعد"),
+    ("vaat dili 21/अभी+नहीं", _promise("hi: अभी/जल्द"), "इंजन अभी माप नहीं सकता"),
+    ("vaat dili 11/no…todavía", _promise("es: aún no/pronto"), "no puede medir una lección todavía."),
+    ("vaat dili 14/não…ainda", _promise("pt: ainda não/em breve"), "não consegue medir uma lição ainda."),
+    ("vaat dili 10/noch kein", _promise("de: noch nicht/bald"), "Es gibt noch keinen Test"),
     ("yetenek B", CAPABILITY_RULES[0]["mention"], "the microphone reads pitch"),
     ("yetenek B muafiyeti", CAPABILITY_RULES[0]["absence"][0],
      "there is no live microphone here"),
@@ -1656,6 +1677,19 @@ NEGATIVE_SAMPLES = [
      "currently reading 19.2°."),
     ("saklama: eğitmen malzemesi kaydı", RETENTION_CLAIM,
      "The teaching footage our references come from was recorded waist-up."),
+    # OST-214: sıkılaşan desenler "şimdi/sonra" anlamlı sözcüğe bulaşmamalı.
+    ("vaat dili hi: 'अभी' = şimdi", re.compile(_promise("hi: अभी/जल्द"), re.IGNORECASE),
+     "कान की ट्रेनिंग अभी उपलब्ध हैं"),
+    ("vaat dili ar: 'بعد' = sonra", re.compile(_promise("ar: قريبا/حاليا"), re.IGNORECASE),
+     "بعد الدرس تحقق من النتيجة"),
+    ("vaat dili ar: 'أبعد/مستبعد' = uzak/hariç", re.compile(_promise("ar: قريبا/حاليا"), re.IGNORECASE),
+     "دع اليد تنتقل أبعد؛ وتحديد كل وتر مستبعد،"),
+    ("vaat dili it: 'ancora' = hâlâ", re.compile(_promise("it: non ancora/presto"), re.IGNORECASE),
+     "non su uno che stai ancora imparando"),
+    ("vaat dili pl: 'jeszcze' = daha", re.compile(_promise("pl: jeszcze nie/wkrótce"), re.IGNORECASE),
+     "Zagraj jeszcze raz, nie spiesz się"),
+    ("vaat dili es: 'aún' = hâlâ", re.compile(_promise("es: aún no/pronto"), re.IGNORECASE),
+     "no sobre una que aún estás aprendiendo"),
 ]
 
 

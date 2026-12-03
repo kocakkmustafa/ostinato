@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/widgets.dart';
+
+import '../../design/invert_guard.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -98,7 +100,7 @@ final class DeviceMirrorCamera implements MirrorCamera {
   }
 
   @override
-  Widget preview() => CameraPreview(_controller!);
+  Widget preview() => InvertGuard(child: CameraPreview(_controller!));
 
   @override
   Future<void> close() => _closeFuture ??= _close();
