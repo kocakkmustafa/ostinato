@@ -16,20 +16,18 @@ import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 
 import 'support/labeled_control_guideline.dart';
+import 'support/language_kicker_contrast_exemption.dart';
 import 'support/localized_widget_ready.dart';
 
-/// Bilinen bulgular: 'ekran/kılavuz' -> açıklama (skip nedeni). Gevşetme yok.
-const Map<String, String> _findings = <String, String>{
-  // `textContrastGuideline` "DİL" etiketi (9,5 dp, koyu tema, tr) için 1,12
-  // buldu. DOĞRULANDI (2026-12-03): gerçek renklerden (çizilen Text rengi +
-  // cam kartın iki gradyan ucu, Scaffold zemini üzerine birleştirilmiş) oran
-  // 9,11 (koyu) / 8,44 (açık) ≥ 4,5: örnekleyici yanlış alarmı (gradyan zemin +
-  // 3 harflik küçük metinde piksel örneklemesi). Renkleri doğrulayan test:
-  // 'dil etiketi gerçek renk oranı [tr]/dark'. Örnekleyici kusuru Yönetim'e
-  // bildirildi; bu tek durum kılavuzdan o testle değiştirildi.
-  'ayarlar-tam [tr]/dark/metin-kontrast':
-      'örnekleyici yanlış alarmı; gerçek oran 9,11 (renk testi ile doğrulandı)',
-};
+/// Tek düğüm muafiyeti (ekran düzeyi skip YOK): yalnız `ayarlar-tam [tr]/dark`
+/// × `metin-kontrast` kombinasyonunda `textContrastGuideline` yerine
+/// [LanguageKickerExemptContrastGuideline] koşar; o yalnız anlamsal etiketi tam
+/// "DİL" olan düğümü atlar, ekranın öbür metinleri aynı eşikle denetlenir.
+/// Gerekçe: örnekleyici bu etikette (9,5 dp, 3 harf, gradyan cam zemin) 1,12
+/// buldu; gerçek renklerden oran 9,11 (koyu) / 8,44 (açık) ≥ 4,5 (aşağıdaki
+/// `dil etiketi gerçek renk oranı` testleri). GEÇİCİ: OST-192 (örnekleyici
+/// kusuru) kapanınca bu sabit ve destek dosyası silinir.
+const String _languageKickerExemptId = 'ayarlar-tam [tr]/dark/metin-kontrast';
 
 final class _MemoryPrefs implements AppLocalePreferences {
   String? tag;
@@ -128,15 +126,27 @@ void main() {
     for (final lang in const ['en', 'tr']) {
       for (final g in guidelines.entries) {
         final id = 'ayarlar-tam [$lang]/${b.name}/${g.key}';
-        testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
-          t,
-        ) async {
-          final handle = t.ensureSemantics();
-          await _pumpSettings(t, repo: repo, cue: cue, lang: lang, b: b);
-          expect(find.byKey(const Key('app-language-select')), findsOneWidget);
-          await expectLater(t, meetsGuideline(g.value()));
-          handle.dispose();
-        }, skip: _findings.containsKey(id));
+        final narrowExempt = id == _languageKickerExemptId;
+        testWidgets(
+          '$id${narrowExempt ? ' [DİL etiketi muaf, OST-192]' : ''}',
+          (t) async {
+            final handle = t.ensureSemantics();
+            await _pumpSettings(t, repo: repo, cue: cue, lang: lang, b: b);
+            expect(
+              find.byKey(const Key('app-language-select')),
+              findsOneWidget,
+            );
+            await expectLater(
+              t,
+              meetsGuideline(
+                narrowExempt
+                    ? const LanguageKickerExemptContrastGuideline()
+                    : g.value(),
+              ),
+            );
+            handle.dispose();
+          },
+        );
       }
     }
   }
