@@ -36,6 +36,9 @@ abstract final class MicPermissionGate {
   /// so it can never reach a later start.
   static PermissionStatus? _handoff;
 
+  /// Who wrote [_handoff]; only that call may clear it.
+  static Object? _handoffOwner;
+
   static Future<PermissionStatus> _status() => Permission.microphone.status;
   static Future<PermissionStatus> _request() => Permission.microphone.request();
 
@@ -63,6 +66,7 @@ abstract final class MicPermissionGate {
     knownGranted = false;
     _pending = false;
     _handoff = null;
+    _handoffOwner = null;
   }
 
   /// Runs [start] with a capture action for [context]; see the class comment.
@@ -117,11 +121,20 @@ abstract final class MicPermissionGate {
       if (!after.isGranted) {
         // The controller shows the denial from THIS answer; it does not ask
         // again (a second request would show a second dialog on Android).
-        _handoff = after;
+        // First writer wins and only its owner clears it: a second call that
+        // slipped past the gate must not overwrite or wipe this tap's answer.
+        final Object mine = Object();
+        if (_handoff == null) {
+          _handoff = after;
+          _handoffOwner = mine;
+        }
         try {
           await start(mint());
         } finally {
-          _handoff = null;
+          if (identical(_handoffOwner, mine)) {
+            _handoff = null;
+            _handoffOwner = null;
+          }
         }
         return;
       }
