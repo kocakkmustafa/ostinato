@@ -3,6 +3,7 @@
 
     python3 tools/check_dead_code.py                  # kapı: muafsız ölü dosya / bayat muaf = KIRMIZI
     python3 tools/check_dead_code.py --surum-adayi    # + "silinecek" muaf kaldıysa KIRMIZI (2.0 sürüm adayı)
+    python3 tools/check_dead_code.py --arac-cikti DOSYA   # + dart_code_linter bulgusu ⊆ muaf listesi (CI çapraz denetimi)
     python3 tools/check_dead_code.py --root DIR --exempt JSON   # başka ağaç (sabotaj/öz-test)
 
 Ölçüt: `lib/main.dart`'tan `import` / `export` / `part` (koşullu içe aktarmanın TÜM yolları dahil)
@@ -192,14 +193,53 @@ class ToolOutputError(Exception):
     """Araç çıktısı ayrıştırılamıyor: ölçülemeyen = kırmızı (çıkış 2), yeşil DEĞİL."""
 
 
+# dart_code_linter 4.4.5 `check-unused-files` gerçek çıktısı (CI günlüğünden, #240):
+#   "⚠ unused file: /home/runner/work/ostinato/ostinato/lib/app/x.dart"  (her bulgu)
+#   "✖ total unused files - 6"                                           (toplam)
+TOOL_FINDING = re.compile(r"unused file:\s*(\S+\.dart)\s*$", re.IGNORECASE | re.MULTILINE)
+ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+TOOL_TOTAL = re.compile(r"total unused files\s*-\s*(\d+)", re.IGNORECASE)
+
+
+def _tool_rel(raw, root):
+    """Araç yolunu `lib/...` göreli biçime getirir (koşucu mutlak yolu, yerel kök ya da zaten göreli)."""
+    raw = raw.replace("\\", "/")
+    prefix = Path(root).as_posix().rstrip("/") + "/"
+    if raw.startswith(prefix):
+        return raw[len(prefix):]
+    if raw.startswith("lib/"):
+        return raw
+    i = raw.find("/lib/")
+    return raw[i + 1:] if i >= 0 else raw
+
+
 def check_tool_output(root, exempt_path, text):
-    """KIRMIZI İSKELE (OST-123 #240 CI düzeltmesi): henüz hiçbir şeyi yakalamaz."""
-    return []
+    """İki bağımsız ölçümün çapraz denetimi (OST-123 #240): araç bulgusu ⊆ muaf listesi.
+
+    dart_code_linter yalnız İLK HALKAYI bulur (lib içinde kimsenin içe aktarmadığı dosya); bu betik
+    main'den erişilemeyen TÜM kümeyi bulur. Araç bir dosyayı muafsız bulursa (betiğin görmediği bir ölü
+    dosya, ya da betiğin yanlış erişilebilir saydığı bir dosya) KIRMIZI. Çıktı beklenen biçimde değilse
+    (toplam satırı yok) `ToolOutputError`: ölçülemeyen yeşil sayılmaz."""
+    text = ANSI.sub("", text).replace("\r", "\n")  # ilerleme göstergesi/renk kaçışları
+    total = TOOL_TOTAL.search(text)
+    if total is None:
+        raise ToolOutputError("araç çıktısında 'total unused files - N' satırı yok — biçim değişmiş ya da araç çökmüş")
+    found = sorted({_tool_rel(m, root) for m in TOOL_FINDING.findall(text)})
+    problems = []
+    if int(total.group(1)) != len(found):
+        problems.append(f"araç {total.group(1)} dosya dedi, çıktıdan {len(found)} ayrıştırıldı — çıktı biçimi değişmiş olabilir (ölçüm doğrulanamadı)")
+    listed = {e.get("yol") for e in load_exempt(exempt_path)["muaf"] if isinstance(e, dict)}
+    for rel in found:
+        if rel not in listed:
+            problems.append(f"{rel}: araç kullanılmayan buldu ve muaf listede yok — sil, bağla ya da gerekçeli muaf yaz")
+    return problems
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--arac-cikti", default=None)
+    ap.add_argument("--arac-cikti", default=None, metavar="DOSYA",
+                    help="dart_code_linter check-unused-files çıktısı: bulgu ⊆ muaf listesi değilse KIRMIZI "
+                         "(çıktı okunamaz/ayrıştırılamazsa çıkış 2)")
     ap.add_argument("--root", default=str(ROOT), help="taranacak ağaç (varsayılan: depo kökü)")
     ap.add_argument("--exempt", default=None, help="muaf listesi (varsayılan: <root>/tools/dead_code_exempt.v1.json)")
     ap.add_argument("--surum-adayi", action="store_true",
@@ -218,13 +258,24 @@ def main(argv=None):
         return 2
     if args.surum_adayi and s["muaf_silinecek"]:
         problems.append(f"sürüm adayı: {s['muaf_silinecek']} 'silinecek' muaf kaldı — hepsi silinmeden 2.0 adayı olmaz")
+    if args.arac_cikti:
+        try:
+            text = Path(args.arac_cikti).read_text(encoding="utf-8", errors="replace")
+            problems.extend(check_tool_output(root, exempt, text))
+        except OSError as e:
+            print(f"⛔ ölü kod kapısı: araç çıktısı okunamadı ({args.arac_cikti}): {e}")
+            return 2
+        except ToolOutputError as e:
+            print(f"⛔ ölü kod kapısı: {e}")
+            return 2
     if problems:
         print(f"⛔ ölü kod kapısı: {len(problems)} sorun")
         for p in problems:
             print(f"   {p}")
         return 1
     print(f"✅ ölü kod kapısı: {s['erisilebilir']} dosya main'den erişilebilir · {s['olu']} ölü dosyanın hepsi gerekçeli muaf "
-          f"(2.x: {s['muaf_2x']}, silinecek: {s['muaf_silinecek']}) · araç {s['arac']}")
+          f"(2.x: {s['muaf_2x']}, silinecek: {s['muaf_silinecek']}) · araç {s['arac']}"
+          + (" · araç bulgusu ⊆ muaf listesi" if args.arac_cikti else ""))
     return 0
 
 

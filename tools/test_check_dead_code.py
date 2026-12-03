@@ -221,7 +221,7 @@ class ExemptionRulesTests(unittest.TestCase):
 
 def tool_out(*paths, total=None):
     """dart_code_linter `check-unused-files` konsol çıktısı biçimi (bulgu satırları + toplam)."""
-    lines = [f"Unused file: {p}" for p in paths]
+    lines = [f"⚠ unused file: {p}" for p in paths]
     lines.append(f"✖ total unused files - {len(paths) if total is None else total}")
     return "\n".join(lines) + "\n"
 
@@ -258,6 +258,14 @@ class ToolCrossCheckTests(unittest.TestCase):
                                   entry("lib/app/dead.dart"))
         self.assertEqual(problems, [])
 
+    def test_real_ci_log_shape_with_spinner_and_ansi(self):
+        # #240 CI günlüğünden birebir biçim: ilerleme göstergesi + ANSI + ⚠/✖ satırları.
+        real = ("⠙ Checking unused files...\x1b[2K\r⠹ Checking unused files... 4.0s\x1b[2K\n"
+                "✔ Analysis is completed. Preparing the results: 19.3s\n\n"
+                "⚠ unused file: /home/runner/work/ostinato/ostinato/lib/app/dead.dart\n\n"
+                "✖ total unused files - 1\n")
+        self.assertEqual(self.run_cross(real, entry("lib/app/dead.dart")), [])
+
     def test_zero_findings_is_green(self):
         self.assertEqual(self.run_cross(tool_out()), [])
 
@@ -268,7 +276,7 @@ class ToolCrossCheckTests(unittest.TestCase):
 
     def test_output_without_the_total_line_is_unparseable(self):
         with self.assertRaises(g.ToolOutputError):
-            self.run_cross("Unused file: lib/app/dead.dart\n", entry("lib/app/dead.dart"))
+            self.run_cross("⚠ unused file: lib/app/dead.dart\n", entry("lib/app/dead.dart"))
 
     def test_cli_exit_codes_for_the_cross_check(self):
         d, root = tree({**BASE, **self.files})
