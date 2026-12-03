@@ -4,8 +4,9 @@
 Girdi: `flutter test integration_test --machine` çıktısı (`result.jsonl`) + `meta.json`.
 Saf çekirdek: `validate_results(events, meta, expected, expect_commit)`; CLI ince bir sarmalayıcıdır.
 
-Çıkış kodları: 0 yeşil (ya da hiç sonuç yok: "SONUÇ YOK — D-KT1 bekleniyor", ASLA "geçti" değil) ·
-1 kırmızı (kural ihlali) · 2 girdi okunamadı/boş/bozuk (yeşil SAYILMAZ).
+Çıkış kodları: 0 yeşil · 1 kırmızı (kural ihlali) · 2 girdi okunamadı/boş/bozuk (yeşil SAYILMAZ) ·
+3 hiç sonuç yok (`--latest`: "SONUÇ YOK — D-KT1 bekleniyor"; ASLA "geçti" değil, kırmızı da değil: AYRI durum;
+run_gates bunu "kanıt bekliyor" diye ayrı gösterir ve "tüm kapılar yeşil" demez).
 
 Gizlilik (herkese açık depo): çıktı değer YANKILAMAZ (yalnız kural nedeni ve sabit adlar); mutlak yol, ev dizini,
 dosya URL'si, makine/kullanıcı adı görülürse KIRMIZI; meta.json'da cihaz yalnız model + işletim sistemi sürümü.
@@ -17,7 +18,7 @@ import json
 import re
 import socket
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # Beklenen suite listesi KODDA sabittir (JSON dosyası değil). En az iki: guitar_course_smoke_test +
@@ -30,6 +31,15 @@ EXPECTED_SUITES = (
 MIN_EXPECTED_SUITES = 2
 SUPPORTED_PROTOCOL_MAJORS = (0,)  # `flutter test --machine` protokolü; bilinmeyen ana sürümde KIRMIZI
 NO_RESULT = "SONUÇ YOK — D-KT1 bekleniyor"
+EXIT_NO_RESULT = 3  # yeşil de kırmızı da değil: kanıt henüz yok (run_gates ayrı durum olarak gösterir)
+# Zaman makullüğü (yalnız dosya denetiminde, saat verilince): ileri tarihli ya da çok eski `finished`,
+# "en yeni sonuç" seçimini bozabilir (sonraki gerçek koşular hiç denetlenmez) → KIRMIZI.
+EARLIEST_TIME = datetime(2020, 1, 1, tzinfo=timezone.utc)
+FUTURE_SLACK = timedelta(minutes=10)
+# Cihaz modeli serbest metin olmasın (kişi adı/seri no sızıntısı): bilinen marka/aile ile başlamalı.
+# Yeni cihaz ailesi gerekirse buraya eklenir (kırmızı ileti bunu söyler).
+DEVICE_MODEL_PREFIXES = ("Pixel", "Galaxy", "iPhone", "iPad", "SM-", "Redmi", "Xiaomi", "OnePlus", "Samsung",
+                         "Huawei", "Oppo", "Vivo", "Moto", "Nokia", "Xperia", "Realme", "Honor", "Fairphone")
 RESULT_FILE = "result.jsonl"
 META_FILE = "meta.json"
 DEFAULT_EVIDENCE_ROOT = Path(__file__).resolve().parent.parent / "docs" / "evidence" / "integration"
@@ -42,13 +52,17 @@ _ABS_RE = re.compile("|".join((
     "(?i:/(?:%s)/)" % _HOME_NAMES,                      # ev dizini (unix/macOS/linux), harf duyarsız
     r"(?<![A-Za-z0-9])[A-Za-z]:[\\/]",                  # Windows sürücü yolu
     "(?<![A-Za-z0-9])-(?i:%s)-" % _HOME_NAMES,          # tire-kodlu geçici dizin adı
-    "file:" + "/",                                      # dosya URL'si
+    "(?i:file:)" + "[/\\\\／]",                          # dosya URL'si (harf duyarsız; ters/tam genişlikli bölü)
     r"(?<![\w.:/\\-])/[^\s/\"'`]+/[^\s/\"'`]+",         # herhangi mutlak yol (en az iki bölüm)
+    r"(?<![\w.:/\\-])\\+(?i:%s)\\+" % _HOME_NAMES,       # sürücüsüz ters bölülü ev yolu
+    "%%2[fF](?i:%s)%%2[fF]" % _HOME_NAMES,              # yüzde-kodlu ev yolu
+    "／(?i:%s)／" % _HOME_NAMES,                         # tam genişlikli bölülü ev yolu
 )))
 _GENERIC_NAMES = frozenset(("root", "runner", "admin", "localhost", "ubuntu", "github", "docker"))
 _SHA_RE = re.compile(r"[0-9a-f]{40}")
-_PROTOCOL_RE = re.compile(r"(\d+)\.(\d+)(?:\.(\d+))?")
+_PROTOCOL_RE = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")  # üç parça, yalnız ASCII rakam
 _LABEL_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9 ._()+,-]{0,63}")  # cihaz/sürüm etiketi: yol/ayraç karakteri yok
+_OS_RE = re.compile(r"(?:Android|iOS|iPadOS) [0-9]+(?:\.[0-9]+){0,2}(?: \(API [0-9]+\))?")
 
 
 class InputError(Exception):
@@ -140,14 +154,29 @@ def _label_errors(name, value, need_digit=False):
         return [f"meta {name} boş ya da metin değil"]
     if not _LABEL_RE.fullmatch(value):
         return [f"meta {name} yalnız harf/rakam/boşluk/. _ ( ) + , - içerebilir (en çok 64 karakter)"]
-    if re.search(r"[0-9A-Fa-f]{16,}", value.replace("-", "")):
+    if re.search(r"[0-9A-Fa-f]{16,}", re.sub(r"[-.: ]", "", value)):
         return [f"meta {name} cihaz tanıtıcısı (UDID/seri no) gibi görünüyor"]
     if need_digit and not re.search(r"\d", value):
         return [f"meta {name} sürüm numarası içermeli"]
     return []
 
 
-def meta_errors(meta, expect_commit=None):
+def _model_errors(value):
+    errors = _label_errors("device.model", value)
+    if not errors and not value.startswith(DEVICE_MODEL_PREFIXES):
+        errors.append("meta device.model bilinen cihaz marka/ailesiyle başlamıyor (kişi adı ya da seri no sızıntısını "
+                      "önlemek için izin listesi: DEVICE_MODEL_PREFIXES; yeni aile denetleyiciye eklenir)")
+    return errors
+
+
+def _os_errors(value):
+    errors = _label_errors("device.os", value, need_digit=True)
+    if not errors and not _OS_RE.fullmatch(value):
+        errors.append("meta device.os 'Android|iOS|iPadOS <sürüm> [(API n)]' biçiminde olmalı")
+    return errors
+
+
+def meta_errors(meta, expect_commit=None, now=None):
     if not isinstance(meta, dict):
         return ["meta bir nesne olmalı"]
     errors = []
@@ -169,13 +198,16 @@ def meta_errors(meta, expect_commit=None):
     else:
         if set(device) != DEVICE_KEYS:
             errors.append("meta device yalnız model ve os içermeli (UDID/seri no/ad alanı YASAK)")
-        errors += _label_errors("device.model", device.get("model"))
-        errors += _label_errors("device.os", device.get("os"), need_digit=True)
+        errors += _model_errors(device.get("model"))
+        errors += _os_errors(device.get("os"))
     started, finished = _parse_time(meta.get("started")), _parse_time(meta.get("finished"))
     if started is None or finished is None:
         errors.append("meta started/finished saat dilimli ISO-8601 zaman olmalı")
-    elif started > finished:
-        errors.append("meta started, finished'tan sonra olamaz")
+    else:
+        if started > finished:
+            errors.append("meta started, finished'tan sonra olamaz")
+        if now is not None and (finished > now + FUTURE_SLACK or started < EARLIEST_TIME):
+            errors.append("meta zamanı makul değil (ileri tarihli finished ya da 2020 öncesi started; H1 saati yanlış olabilir)")
     errors += _label_errors("flutter", meta.get("flutter"))
     return errors
 
@@ -229,49 +261,55 @@ def _stream_errors(events, expected):
         if e.get("type") != "suite":
             continue
         suite = e.get("suite")
-        if not isinstance(suite, dict) or "id" not in suite or not isinstance(suite.get("path"), str):
-            errors.append("bozuk suite olayı (id ya da path yok)")
+        if (not isinstance(suite, dict) or type(suite.get("id")) is not int
+                or not isinstance(suite.get("path"), str)):
+            errors.append("bozuk suite olayı (tamsayı id ya da path yok)")
             continue
         if suite["id"] in suites:
             dup_suite = True
         suites[suite["id"]] = suite["path"]
     if dup_suite:
         errors.append("aynı suite kimliği birden çok kez tanımlı")
+    if len(set(suites.values())) != len(suites):
+        errors.append("aynı suite yolu birden çok suite kimliğiyle tanımlı")
     unlisted = _count(p for p in suites.values() if p not in expected)
     if unlisted:
         errors.append(f"beklenen listede olmayan suite var ({unlisted}) — yeni dosya listeye eklenmeden yeşil sayılmaz")
 
-    tests, dup_test, skipped_start = {}, False, False
-    for e in events:
+    tests, start_at, dup_test, skipped_start = {}, {}, False, False
+    for index, e in enumerate(events):
         if e.get("type") != "testStart":
             continue
         test = e.get("test")
-        if not isinstance(test, dict) or "id" not in test or not isinstance(test.get("name"), str):
-            errors.append("bozuk testStart olayı (test.id ya da test.name yok)")
+        if (not isinstance(test, dict) or type(test.get("id")) is not int
+                or not isinstance(test.get("name"), str) or not test["name"].strip()):
+            errors.append("bozuk testStart olayı (tamsayı test.id ya da boş olmayan test.name yok)")
             continue
         if test["id"] in tests:
             dup_test = True
         tests[test["id"]] = test
+        start_at[test["id"]] = index
         metadata = test.get("metadata")
-        if isinstance(metadata, dict) and metadata.get("skip") not in (False, None):
-            skipped_start = True
+        if not isinstance(metadata, dict) or metadata.get("skip") is not False or metadata.get("skipReason") is not None:
+            skipped_start = True  # metadata yok/bozuk de aynı: atlanmadığı KANITLANAMADI
     if dup_test:
         errors.append("aynı test kimliği birden çok kez başlamış")
     if skipped_start:
-        errors.append("atlanan (skip) test var")
+        errors.append("atlanan (skip) test var ya da test metadata'sı (skip=false, skipReason=null) eksik/bozuk")
 
     dones, dup_done, unknown_done = {}, False, False
-    for e in events:
+    for index, e in enumerate(events):
         if e.get("type") != "testDone":
             continue
-        if e.get("testID") not in tests:
-            unknown_done = True
+        test_id = e.get("testID")
+        if type(test_id) is not int or test_id not in tests or index < start_at[test_id]:
+            unknown_done = True  # başlamamış, tamsayı olmayan ya da başlamadan ÖNCE biten test
             continue
-        if e["testID"] in dones:
+        if test_id in dones:
             dup_done = True
-        dones[e["testID"]] = e
+        dones[test_id] = e
     if unknown_done:
-        errors.append("başlamamış bir test için testDone olayı var")
+        errors.append("başlamamış (ya da başlamadan önce biten) bir test için testDone olayı var")
     if dup_done:
         errors.append("bir test için birden çok testDone olayı var")
     unfinished = _count(t for t in tests if t not in dones)
@@ -318,7 +356,10 @@ def validate_results(events, meta, expected=EXPECTED_SUITES, expect_commit=None)
     errors = _expected_errors(expected)
     errors += meta_errors(meta, expect_commit)
     errors += _privacy_errors(events, meta)
-    errors += _stream_errors(events, expected if isinstance(expected, (list, tuple)) else ())
+    try:
+        errors += _stream_errors(events, expected if isinstance(expected, (list, tuple)) else ())
+    except (TypeError, KeyError, AttributeError, ValueError):  # beklenmedik biçim: çökme değil KIRMIZI
+        errors.append("olay akışı beklenmeyen biçimde; denetlenemedi (kırmızı sayılır)")
     return errors
 
 
@@ -368,6 +409,7 @@ def audit_dir(directory, expect_commit=None, name_must_match=False):
         print("FAIL_INTEGRATION_RESULT: sonuç ya da meta okunamadı, boş ya da bozuk (çıkış 2; yeşil sayılmaz)")
         return 2
     errors = validate_results(events, meta, expect_commit=expect_commit)
+    errors += [e for e in meta_errors(meta, expect_commit, now=datetime.now(timezone.utc)) if "zamanı makul değil" in e]
     if name_must_match and not (isinstance(meta, dict) and directory.name == meta.get("commit")):
         errors.append("sonuç klasörünün adı meta commit ile aynı olmalı")
     if errors:
@@ -443,7 +485,7 @@ def main(argv=None):
         latest = _latest_dir(args.evidence_root)
         if latest is None:
             print(NO_RESULT)
-            return 0
+            return EXIT_NO_RESULT
         return audit_dir(latest, name_must_match=True)
     return audit_dir(args.result, expect_commit=args.expect_commit)
 

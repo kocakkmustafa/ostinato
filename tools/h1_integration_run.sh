@@ -32,6 +32,15 @@ if [ -e "$out" ]; then
   exit 66
 fi
 mkdir -p "$out"
+# Yarım kalan koşuda yollu ham çıktı (raw.jsonl) ya da meta'sız sonuç depoda KALMAZ (yanlışlıkla commit'lenmesin).
+cleanup() {
+  rm -f "$out/raw.jsonl"
+  if [ ! -f "$out/meta.json" ]; then
+    rm -f "$out/result.jsonl"
+    rmdir "$out" 2>/dev/null || true
+  fi
+}
+trap cleanup EXIT
 
 flutter_version="$(flutter --version --machine | python3 -c 'import json,sys; print(json.load(sys.stdin)["frameworkVersion"])')"
 started="$(date -u +%Y-%m-%dT%H:%M:%SZ)"

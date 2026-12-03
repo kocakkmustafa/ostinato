@@ -9,6 +9,7 @@ import copy
 import io
 import json
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -67,7 +68,7 @@ def good_events():
 
 def good_meta():
     return {"commit": SHA, "dirty": False, "device": {"model": "Pixel 8", "os": "Android 14"},
-            "started": "2026-12-03T08:00:00Z", "finished": "2026-12-03T08:05:00Z", "flutter": "3.38.0"}
+            "started": "2026-12-01T08:00:00Z", "finished": "2026-12-01T08:05:00Z", "flutter": "3.38.0"}
 
 
 def jsonl(events):
@@ -111,7 +112,7 @@ class GreenTest(Base):
         self.assertGreaterEqual(len(cir.EXPECTED_SUITES), 2)
 
     def test_every_integration_test_file_is_in_the_expected_list(self):
-        on_disk = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "integration_test").glob("*_test.dart"))
+        on_disk = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "integration_test").rglob("*_test.dart"))
         self.assertEqual(sorted(cir.EXPECTED_SUITES), on_disk,
                          "yeni integration_test dosyası listeye eklenmeden yeşil sayılmaz")
 
@@ -299,9 +300,9 @@ class MetaRedTest(Base):
                     self.assertRed(self.check(meta=meta))
 
     def test_times_must_be_aware_iso_and_ordered(self):
-        for started, finished in (("", "2026-12-03T08:05:00Z"), ("2026-12-03T08:00:00Z", "yesterday"),
-                                  ("2026-12-03T08:00:00", "2026-12-03T08:05:00"),
-                                  ("2026-12-03T08:10:00Z", "2026-12-03T08:05:00Z"), (None, None)):
+        for started, finished in (("", "2026-12-01T08:05:00Z"), ("2026-12-01T08:00:00Z", "yesterday"),
+                                  ("2026-12-01T08:00:00", "2026-12-01T08:05:00"),
+                                  ("2026-12-01T08:10:00Z", "2026-12-01T08:05:00Z"), (None, None)):
             with self.subTest(started=started, finished=finished):
                 meta = good_meta()
                 meta["started"], meta["finished"] = started, finished
@@ -443,14 +444,15 @@ class CliTest(unittest.TestCase):
                 (root / ".hidden").mkdir()
             with self.subTest(setup=setup):
                 code, out = run_cli("--latest", "--evidence-root", str(root))
-                self.assertEqual(code, 0, out)
+                self.assertEqual(code, cir.EXIT_NO_RESULT, out)  # 3 = AYRI durum: ne yeşil (0) ne kırmızı (1/2)
+                self.assertNotIn(code, (0, 1, 2))
                 self.assertIn(NO_RESULT, out)
                 self.assertIsNone(re.search(r"\bOK\b|PASS", out.upper()), out)
 
     def test_latest_audits_the_newest_result_by_finish_time(self):
         old_meta, new_meta = good_meta(), good_meta()
-        old_meta["finished"] = "2026-12-03T08:05:00Z"
-        new_meta.update(commit=SHA2, started="2026-12-04T08:00:00Z", finished="2026-12-04T08:05:00Z")
+        old_meta.update(started="2026-11-30T08:00:00Z", finished="2026-11-30T08:05:00Z")
+        new_meta.update(commit=SHA2, started="2026-12-01T09:00:00Z", finished="2026-12-01T09:05:00Z")
         bad = good_events()
         bad[5] = e_done(2, result="failure")
         # eski yeşil + yeni kırmızı → kırmızı
@@ -513,8 +515,8 @@ class CliTest(unittest.TestCase):
     def test_emit_meta_writes_a_valid_meta_and_refuses_bad_values(self):
         out = self.tmp / "meta.json"
         args = ["--emit-meta", str(out), "--commit", SHA, "--dirty", "false", "--model", "Pixel 8",
-                "--os", "Android 14", "--started", "2026-12-03T08:00:00Z",
-                "--finished", "2026-12-03T08:05:00Z", "--flutter-version", "3.38.0"]
+                "--os", "Android 14", "--started", "2026-12-01T08:00:00Z",
+                "--finished", "2026-12-01T08:05:00Z", "--flutter-version", "3.38.0"]
         code, text = run_cli(*args)
         self.assertEqual(code, 0, text)
         self.assertEqual(json.loads(out.read_text(encoding="utf-8")), good_meta())
@@ -529,6 +531,139 @@ class CliTest(unittest.TestCase):
                 self.assertFalse(target.exists())
 
 
+class HardeningTest(Base):
+    """Bağımsız gözden geçirenin yeşil geçirdiği girdiler (sıkılaştırma; kapı gevşemedi, daha da sıkı)."""
+
+    def test_testdone_before_teststart_is_red(self):
+        events = good_events()
+        events[4], events[5] = events[5], events[4]  # testDone(2), testStart(2)'den ÖNCE
+        self.assertRed(self.check(events))
+
+    def test_bool_and_non_int_ids_are_red_not_crashes(self):
+        for value in (True, "2", 2.0, [2], None):
+            with self.subTest(value=value):
+                events = good_events()
+                events[4]["test"]["id"] = value
+                self.assertRed(self.check(events))
+                events = good_events()
+                events[5]["testID"] = value
+                self.assertRed(self.check(events))
+        events = good_events()
+        events[1]["suite"]["id"] = True
+        self.assertRed(self.check(events))
+        events = good_events()
+        events[4]["test"]["suiteID"] = [0]  # unhashable: çökme DEĞİL kırmızı
+        self.assertRed(self.check(events))
+
+    def test_same_suite_path_under_two_ids_is_red(self):
+        events = good_events()
+        events[-1:-1] = [e_suite(7, SUITE_A), e_test(8, "extra visible test", 7), e_done(8)]
+        self.assertRed(self.check(events))
+
+    def test_empty_test_name_is_red(self):
+        for name in ("", "   "):
+            events = good_events()
+            events[4]["test"]["name"] = name
+            self.assertRed(self.check(events))
+
+    def test_skip_metadata_must_be_exactly_false_and_null(self):
+        for patch in ({"skip": 0}, {"skip": None}, {"skipReason": "later"}, {"skip": "false"}):
+            with self.subTest(patch=patch):
+                events = good_events()
+                events[4]["test"]["metadata"].update(patch)
+                self.assertRed(self.check(events))
+        events = good_events()
+        del events[4]["test"]["metadata"]
+        self.assertRed(self.check(events))
+
+    def test_protocol_version_needs_three_ascii_parts_without_leading_zeros(self):
+        for version in ("0.1", "00.1.1", "٠.1.1", "0.1.1.1", "0.01.1", " 0.1.1", "0.1.1\n"):
+            with self.subTest(version=version):
+                events = good_events()
+                events[0] = e_start(version)
+                self.assertRed(self.check(events))
+
+    def test_more_path_shapes_are_red(self):
+        leaks = ("dir " + "\\" + "Us" + "ers" + "\\x\\app", "u%2F" + "Us" + "ers%2Fx", "u%2f" + "ho" + "me%2fx",
+                 "FILE:///x/y", "File:/x", "ur" + "／" + "Us" + "ers" + "／x", "see /opt/a/b")
+        for leak in leaks:
+            with self.subTest(leak=leak):
+                self.assertRed(self.check(PrivacyTest._with_print(self, leak)))
+
+    def test_device_model_must_start_with_a_known_family(self):
+        for model in ("Pixel 8", "iPhone 15 Pro", "Galaxy S24", "SM-S918B", "iPad Pro 11"):
+            with self.subTest(model=model):
+                meta = good_meta()
+                meta["device"]["model"] = model
+                self.assertEqual(self.check(meta=meta), [])
+        for model in ("Mustafas-iPhone", "John Smith iPhone", "emulator-5554", "R58M12ABCDE", "My Phone"):
+            with self.subTest(model=model):
+                meta = good_meta()
+                meta["device"]["model"] = model
+                self.assertRed(self.check(meta=meta))
+
+    def test_device_os_must_have_the_version_shape(self):
+        for value in ("Android 14", "iOS 17.5.1", "iPadOS 17", "Android 14 (API 34)"):
+            with self.subTest(value=value):
+                meta = good_meta()
+                meta["device"]["os"] = value
+                self.assertEqual(self.check(meta=meta), [])
+        for value in ("14", "Android", "Android 14 Mustafa", "Windows 11", "Android 14 (API x)", "ios 17"):
+            with self.subTest(value=value):
+                meta = good_meta()
+                meta["device"]["os"] = value
+                self.assertRed(self.check(meta=meta))
+
+    def test_udid_shapes_with_other_separators_are_red(self):
+        for value in ("0000.8110.001A.2B3C.4D5E", "00:00:81:10:00:1A:2B:3C:4D:5E:6F:78", "0123456789ABCDEF0123"):
+            meta = good_meta()
+            meta["device"]["model"] = "Pixel " + value
+            with self.subTest(value=value):
+                self.assertRed(self.check(meta=meta))
+
+    def test_future_or_ancient_time_is_red_in_file_audit_but_pure_validate_stays_clock_free(self):
+        meta = good_meta()
+        meta.update(started="2099-01-01T00:00:00Z", finished="2099-01-01T00:05:00Z")
+        self.assertEqual(self.check(meta=meta), [])  # saf çekirdek saat bilmez
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / SHA
+            write_result(d, good_events(), meta)
+            code, out = run_cli("--result", str(d))
+            self.assertEqual(code, 1, out)
+            self.assertIn("zamanı makul değil", out)
+            ancient = good_meta()
+            ancient.update(started="2001-01-01T00:00:00Z", finished="2001-01-01T00:05:00Z")
+            write_result(d, good_events(), ancient)
+            self.assertEqual(run_cli("--result", str(d))[0], 1)
+
+    def test_future_dated_result_cannot_shadow_later_real_results(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            future = good_meta()
+            future.update(commit=SHA2, started="2099-01-01T00:00:00Z", finished="2099-01-01T00:05:00Z")
+            write_result(Path(tmp) / SHA, good_events(), good_meta())
+            write_result(Path(tmp) / SHA2, good_events(), future)
+            self.assertEqual(run_cli("--latest", "--evidence-root", tmp)[0], 1, "ileri tarihli sonuç kırmızı")
+
+    def test_failures_name_the_reason_not_just_red(self):
+        """assertRed yalnız 'liste boş değil' der; burada neden iletisi sabitlenir (yanlış nedenle kırmızı yakalanır)."""
+        cases = (
+            ("protokol", lambda ev, m: ev.__setitem__(0, e_start("1.0.0"))),
+            ("success olmalı", lambda ev, m: ev.__setitem__(5, e_done(2, result="failure"))),
+            ("skipped", lambda ev, m: ev.__setitem__(5, e_done(2, skipped=True))),
+            ("done olayı", lambda ev, m: ev.pop()),
+            ("dirty", lambda ev, m: m.__setitem__("dirty", True)),
+            ("commit", lambda ev, m: m.__setitem__("commit", "abc")),
+            ("UDID", lambda ev, m: m["device"].__setitem__("model", "00008110-001A2B3C4D5E6F78")),
+            ("mutlak yol", lambda ev, m: ev.insert(-1, {"type": "print", "message": _UNIX_ROOT + "x/y"})),
+        )
+        for needle, mutate in cases:
+            with self.subTest(needle=needle):
+                events, meta = good_events(), good_meta()
+                mutate(events, meta)
+                joined = "\n".join(self.check(events, meta))
+                self.assertIn(needle, joined)
+
+
 class RepoWiringTest(unittest.TestCase):
     def test_run_gates_binds_the_self_test_and_the_latest_audit(self):
         gates = (ROOT / "tools" / "run_gates.sh").read_text(encoding="utf-8")
@@ -541,12 +676,49 @@ class RepoWiringTest(unittest.TestCase):
         self.assertIsNone(HOME_RE.search(script))
         self.assertIn("--emit-meta", script)
         self.assertIn("--sanitize", script)
+        self.assertIn("trap cleanup EXIT", script, "yarım koşuda yollu ham çıktı kalmamalı")
+        self.assertIn('rm -f "$out/raw.jsonl"', script)
+        self.assertIn("set -euo pipefail", script)
         self.assertNotRegex(script.lower(), r"udid|serialno|ro\.serialno|idevice_id")
 
     def test_real_evidence_tree_is_green_or_absent(self):
         code, out = run_cli("--latest")
-        self.assertEqual(code, 0, out)
-        self.assertTrue("PASS_INTEGRATION_RESULT" in out or NO_RESULT in out, out)
+        self.assertIn(code, (0, cir.EXIT_NO_RESULT), out)
+        self.assertEqual("PASS_INTEGRATION_RESULT" in out, code == 0, out)
+        self.assertEqual(NO_RESULT in out, code == cir.EXIT_NO_RESULT, out)
+
+    def test_run_gates_shows_no_result_as_its_own_state_never_green(self):
+        """Yönetim şartı: "SONUÇ YOK" hiçbir yerde geçti/OK sayılmaz; run_gates özetinde AYRI durum (⏳)."""
+        gates = (ROOT / "tools" / "run_gates.sh").read_text(encoding="utf-8")
+        start = gates.index("fail=0\npending_red=0")
+        end = gates.index('\nrun "', gates.index("run_evidence()")) + 1  # ilk GERÇEK kapı satırından ÖNCE kes
+        self.assertLess(end - start, 6000, "yardımcı bölümü kapı listesini içermemeli (gerçek kapı koşmasın)")
+        summary = gates[gates.index("if [ \"$awaiting\" -gt 0 ]"):]
+        self.assertIn("run_evidence \"integration_test H1 sonucu", gates)
+
+        def summarize(*steps):
+            script = ("set -uo pipefail\nSET=py; LIST=0; CI_MODE=1\n_in_set() { return 0; }\n"
+                      + gates[start:end] + "\n".join(steps) + "\nprintf '\\n'\n" + summary)
+            done = subprocess.run(["bash", "-c", script], cwd=ROOT, capture_output=True, text=True, timeout=60)
+            return done.returncode, done.stdout
+
+        code, out = summarize("run_evidence 'kanıtsız' bash -c 'exit 3'")
+        self.assertEqual(code, 0, "kanıt bekleyen kapı CI'ı kırmaz")
+        self.assertIn("⏳ kanıtsız — KANIT BEKLİYOR", out)
+        self.assertIn("⏳ 1 kapı KANIT BEKLİYOR", out)
+        self.assertNotIn("TÜM KAPILAR YEŞİL", out, "kanıt beklerken 'tüm kapılar yeşil' denemez")
+        self.assertNotIn("✅ kanıtsız", out)
+        code, out = summarize("run_evidence 'yeşil' true")
+        self.assertIn("✅ yeşil", out)
+        self.assertIn("TÜM KAPILAR YEŞİL", out)
+        # çıkış 3 YALNIZ run_evidence kapısında ayrı durumdur; sıradan kapıda başarısızlıktır
+        code, out = summarize("run 'sıradan' bash -c 'exit 3'")
+        self.assertEqual(code, 1, out)
+        self.assertIn("⛔ sıradan BAŞARISIZ", out)
+        # run_evidence kapısında gerçek kırmızı (1) hâlâ kırmızı
+        code, out = summarize("run_evidence 'kırmızı' bash -c 'exit 1'")
+        self.assertEqual(code, 1, out)
+        self.assertIn("⛔ kırmızı BAŞARISIZ", out)
 
 
 if __name__ == "__main__":

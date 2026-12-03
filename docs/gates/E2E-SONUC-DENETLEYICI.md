@@ -4,9 +4,12 @@
 AÇILMAZ; denetleyici yalnız H1'in depoya koyduğu sonuç dosyalarını okur. Bu bir **kanıt denetimidir**: koşuyu yapmaz,
 koşunun yapıldığını ve geçtiğini dosyadan doğrular.
 
-**Durum (ilk H1 sonucuna dek).** Sonuç klasörü yokken `run_gates` şunu yazar: `SONUÇ YOK — D-KT1 bekleniyor` (çıkış 0).
-Bu **"geçti" DEĞİLDİR**: cihaz kanıtı henüz yoktur. Kabul "yerelde sentetik olay akışıyla kanıtlandı, gerçek cihazda
-denenmedi, bulutta denenmedi" diye okunur; `--machine` biçimi gerçek H1 sonucuyla doğrulanır.
+**Durum (ilk H1 sonucuna dek).** Sonuç klasörü yokken denetleyici `SONUÇ YOK — D-KT1 bekleniyor` yazar ve **çıkış 3** verir;
+`run_gates` bunu **AYRI durum** olarak gösterir: `⏳ … KANIT BEKLİYOR (yeşil sayılmaz)` + özette `⏳ n kapı KANIT BEKLİYOR`;
+"TÜM KAPILAR YEŞİL" denmez, CI de kırılmaz (çıkış 0). Bu **"geçti" DEĞİLDİR**: cihaz kanıtı henüz yoktur. Çıkış 3 yalnız
+`run_evidence` ile bağlanan kapıda ayrı durumdur; başka bir kapıda 3 sıradan başarısızlıktır (öz-test bunu kilitler).
+Kabul "yerelde sentetik olay akışıyla kanıtlandı, gerçek cihazda denenmedi, bulutta denenmedi" diye okunur; `--machine`
+biçimi gerçek H1 sonucuyla doğrulanır.
 
 ## H1'e verilen tek komut
 ```
@@ -33,12 +36,18 @@ Klasörü commit'lemek H1/Yönetim işidir. Aynı commit için ikinci klasör a�
 - `error` olayı yok; tam bir `done` olayı var, akışın **son** olayı ve `success == true`.
 - `meta.json`: alanlar tam bu altı; `commit` 40 küçük harf SHA (`--expect-commit` verilirse eşit); `dirty` tam `false`;
   `device` yalnız `model` + `os` (ek alan, UDID/seri no biçimli değer YOK); zamanlar saat dilimli ISO-8601, `started ≤ finished`.
+  `model` bilinen marka/aile ile başlamalı (`DEVICE_MODEL_PREFIXES`: Pixel, Galaxy, iPhone, iPad, SM-, …; yeni aile denetleyiciye
+  eklenir); `os` `Android|iOS|iPadOS <sürüm> [(API n)]` biçiminde. Dosya denetiminde `finished` gelecekte (+10 dk'dan fazla) ya da
+  `started` 2020'den önceyse KIRMIZI (yanlış saat, sonraki gerçek koşuları "en yeni" seçiminden gizlemesin).
+- Olay sırası ve tipler: `testDone` kendi `testStart`'ından sonra gelir; test/suite kimlikleri tamsayıdır (bool/metin değil); test adı boş değil;
+  `metadata.skip == false` ve `skipReason == null`; aynı suite yolu iki kimlikle tanımlanamaz; protokol sürümü `a.b.c` (ASCII, başında sıfır yok).
+  Beklenmedik biçim çökme değil KIRMIZI verir.
 - **Gizlilik**: sonuç/meta içinde mutlak yol, ev dizini kökü, tire-kodlu geçici dizin adı, dosya URL'si ya da makine/kullanıcı adı
   (yol parçası olarak) görülürse KIRMIZI. Desenler `tools/check_licenses.py` (OST-182) emsaliyle PARÇALARDAN kurulur.
   Çıktı **değer yankılamaz**: yalnız kural nedeni, sabit suite adları ve sayılar yazılır.
 
 ## Çıkış kodları
-`0` yeşil (ya da `--latest` ile sonuç yok: `SONUÇ YOK — D-KT1 bekleniyor`) · `1` kural ihlali · `2` girdi okunamadı/boş/bozuk (asla yeşil sayılmaz).
+`0` yeşil · `1` kural ihlali · `2` girdi okunamadı/boş/bozuk (asla yeşil sayılmaz) · `3` hiç sonuç yok (`--latest`; `SONUÇ YOK — D-KT1 bekleniyor`; yeşil de kırmızı da değil).
 
 ## Komutlar
 | Komut | Ne yapar |
@@ -54,8 +63,14 @@ denetimi gate'e bağlı değildir.
 ## Sınırlar (dürüstçe)
 - `--machine` olay biçimi Flutter sürümüne bağlıdır; bu depoda yalnız **sentetik** akışla sınandı. İlk gerçek H1 sonucu gelince
   biçim farkı çıkarsa denetleyici KIRMIZI verir (bilinmeyen alan değil, eksik/bozuk zorunlu alan ya da yeni ana protokol sürümü).
-- Cihaz modeli/işletim sistemi H1'in elle verdiği etikettir; denetleyici yalnız biçimini ve UDID/seri no benzerliğini sınar,
-  etiketin doğruluğunu sınayamaz. Sıradan harf-rakam seri numaraları (UDID biçimi dışında) yakalanamaz → H1 yalnız model adı yazar.
+- Cihaz modeli/işletim sistemi H1'in elle verdiği etikettir; denetleyici biçimini, marka/aile ön ekini ve UDID/seri no benzerliğini sınar,
+  etiketin doğruluğunu sınayamaz. Marka ön ekinden sonra serbest kalan kısımda kişi adı ya da kısa harf-rakam seri numarası
+  YAKALANAMAZ (örn. `iPhone <ad>`) → H1 yalnız resmî model adını yazar; ad taşıyan cihaz adı (ayarlardaki ad) kullanılmaz.
+- **Bayatlık sınırı:** `--latest` en yeni sonucun commit'ini bugünkü `HEAD` ile bağlamaz (sonuç klasörü commit'lendiğinde `HEAD` zaten
+  değişir). Eski bir commit'in yeşil sonucu, kod sonradan değişse de yeşil kalır; makbuz/yayın anında `--result … --expect-commit <aday>`
+  kullanılır. Kanıt sahteciliğine karşı da değildir: depoya yazabilen biri dosyayı değiştirebilir (kod incelemesi/CI bunu görür).
+- Yol/ad tespiti bilinen sınır: `abc-<ev-kökü>-ad` (harf bitişik tire-kodlu) ve kök adı olmayan tek bölümlü yollar yakalanmaz
+  (OST-182 kapısıyla aynı bilinçli yanlış-alarm koruması).
 - Makine/kullanıcı adı savunması yalnız denetimi koşturan makinenin adlarını bilir; başka makinede üretilmiş sonuçta yol
   desenleri (yukarıdaki mutlak yol/ev dizini kuralları) asıl korumadır.
 - Denetleyici sonucun **o commit'in** kodundan koştuğunu `commit` + `dirty=false` beyanına dayanarak kabul eder; kriptografik
