@@ -111,6 +111,13 @@ final class V1PracticeRecord {
   }
 }
 
+/// OST-131 (KIRMIZI iskele): one-shot, content-free flag that a progress file
+/// was set aside. Carries no file name, path or content.
+abstract final class V1ProgressQuarantineNotice {
+  static bool takePending() => false;
+  static void resetForTest() {}
+}
+
 abstract interface class V1PracticeProgress {
   Future<Map<String, V1PracticeRecord>> load();
   Future<V1PracticeRecord> recordRun(
@@ -121,7 +128,7 @@ abstract interface class V1PracticeProgress {
 }
 
 final class V1PracticeProgressStore implements V1PracticeProgress {
-  V1PracticeProgressStore({this.directoryProvider, this.accountUserId})
+  V1PracticeProgressStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
         final root =
             await (directoryProvider ?? getApplicationSupportDirectory)();
@@ -130,7 +137,11 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
 
   final Future<Directory> Function()? directoryProvider;
   final String? accountUserId;
+  final DateTime Function()? now;
   final AccountDataOperations _operations;
+
+  /// OST-131 (KIRMIZI iskele): deletes the course file; not implemented yet.
+  Future<void> reset() => throw UnimplementedError('OST-131');
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
@@ -268,7 +279,7 @@ abstract interface class V1LessonChecks {
 /// Sibling of [V1PracticeProgressStore] in the same account directory:
 /// `v1_lesson_checks.v1.json`.
 final class V1LessonCheckStore implements V1LessonChecks {
-  V1LessonCheckStore({this.directoryProvider, this.accountUserId})
+  V1LessonCheckStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
         final root =
             await (directoryProvider ?? getApplicationSupportDirectory)();
@@ -279,7 +290,11 @@ final class V1LessonCheckStore implements V1LessonChecks {
 
   final Future<Directory> Function()? directoryProvider;
   final String? accountUserId;
+  final DateTime Function()? now;
   final AccountDataOperations _operations;
+
+  /// OST-131 (KIRMIZI iskele): deletes the course file; not implemented yet.
+  Future<void> reset() => throw UnimplementedError('OST-131');
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
