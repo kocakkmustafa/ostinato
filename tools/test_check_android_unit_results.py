@@ -1,0 +1,312 @@
+"""OST-129 — Android JVM birim testi sonuç denetleyicisinin öz-testi (ağsız, cihazsız, Gradle'sız, stdlib).
+
+Girdi sentetik JUnit XML'dir (Gradle `testDebugUnitTest` biçimi); gerçek koşu kanıtı CI'dadır.
+Amaç: "0 test koştu" / "bir sınıf düştü" / "bir test atlandı" durumlarının YEŞİL sayılmamasıdır
+(Gradle test kaynağı bulunamayınca bile başarıyla biter; bu denetleyici o vakumu kapatır).
+"""
+import contextlib
+import io
+import re
+import tempfile
+import unittest
+from pathlib import Path
+from xml.sax.saxutils import quoteattr
+
+import check_android_unit_results as cau
+
+ROOT = Path(__file__).resolve().parent.parent
+PKG = "com.yulalab.ostinato"
+CHECKS_YML = ROOT / ".github" / "workflows" / "checks.yml"
+
+
+def suite_xml(cls, count, *, failures=0, errors=0, skipped=0, attr_tests=None, prefix=PKG):
+    """Gradle biçiminde bir <testsuite>: `count` test; ilk `failures` tanesi failure, sonraki `errors` error, sonraki `skipped` skipped."""
+    full = f"{prefix}.{cls}" if prefix else cls
+    cases = []
+    for i in range(count):
+        child = ""
+        if i < failures:
+            child = '<failure message="boom" type="java.lang.AssertionError">trace</failure>'
+        elif i < failures + errors:
+            child = '<error message="boom" type="java.lang.IllegalStateException">trace</error>'
+        elif i < failures + errors + skipped:
+            child = "<skipped/>"
+        cases.append(f'<testcase name="t{i}" classname={quoteattr(full)} time="0.001">{child}</testcase>')
+    tests = count if attr_tests is None else attr_tests
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<testsuite name={quoteattr(full)} tests="{tests}" skipped="{skipped}" failures="{failures}" '
+            f'errors="{errors}" timestamp="2026-12-03T20:00:00" hostname="h" time="0.1">'
+            f'<properties/>{"".join(cases)}<system-out><![CDATA[]]></system-out><system-err><![CDATA[]]></system-err>'
+            f'</testsuite>\n')
+
+
+def write_good(directory, expected=None):
+    for cls, count in (expected or cau.EXPECTED_TESTS).items():
+        (directory / f"TEST-{PKG}.{cls}.xml").write_text(suite_xml(cls, count), encoding="utf-8")
+
+
+def run_cli(*argv):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        code = cau.main(list(argv))
+    return code, out.getvalue()
+
+
+class TempDirCase(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.dir = Path(self._tmp.name)
+
+    def assertRed(self, errors, needle=None):
+        self.assertTrue(errors, "kırmızı beklenirdi ama yeşil çıktı (kapı gevşek)")
+        if needle:
+            self.assertIn(needle, "\n".join(errors))
+
+
+class PinTest(unittest.TestCase):
+    def test_pin_is_exactly_the_six_files_and_111_tests(self):
+        self.assertEqual(len(cau.EXPECTED_TESTS), 6)
+        self.assertEqual(sum(cau.EXPECTED_TESTS.values()), 111)
+        self.assertEqual(cau.EXPECTED_TESTS["PracticeAudioArbiterTest"], 53)
+        self.assertEqual(cau.EXPECTED_TESTS["PracticeAudioArbiterChannelVendorIntegrationTest"], 2)
+
+
+class ResultsGreenTest(TempDirCase):
+    def test_exact_pinned_counts_all_passed_are_accepted(self):
+        write_good(self.dir)
+        self.assertEqual(cau.check_results(self.dir), [])
+        code, out = run_cli("--results-dir", str(self.dir))
+        self.assertEqual(code, 0)
+        self.assertIn("PASS_ANDROID_UNIT_EVIDENCE", out)
+        self.assertIn("tests=111", out)
+
+
+class ResultsRedTest(TempDirCase):
+    def test_missing_directory_is_red_never_green(self):
+        self.assertRed(cau.check_results(self.dir / "yok"))
+        code, out = run_cli("--results-dir", str(self.dir / "yok"))
+        self.assertEqual(code, 2)
+        self.assertIn("FAIL_ANDROID_UNIT_EVIDENCE", out)
+
+    def test_zero_reports_is_red(self):
+        # Gradle "NO-SOURCE" ile başarıyla biter ve XML üretmez: tam da bu vakum.
+        self.assertRed(cau.check_results(self.dir))
+        self.assertEqual(run_cli("--results-dir", str(self.dir))[0], 2)
+
+    def test_zero_test_suites_are_red(self):
+        for cls in cau.EXPECTED_TESTS:
+            (self.dir / f"TEST-{cls}.xml").write_text(suite_xml(cls, 0), encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir))
+        self.assertEqual(run_cli("--results-dir", str(self.dir))[0], 1)
+
+    def test_a_missing_class_is_red(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.PracticeDuplexCaptureTest.xml").unlink()
+        self.assertRed(cau.check_results(self.dir), "PracticeDuplexCaptureTest")
+
+    def test_one_test_fewer_than_pin_is_red(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.AudioCaptureCloseTest.xml").write_text(
+            suite_xml("AudioCaptureCloseTest", 20), encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir), "AudioCaptureCloseTest")
+
+    def test_one_test_more_than_pin_is_red_until_the_pin_is_updated(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.AudioCaptureCloseTest.xml").write_text(
+            suite_xml("AudioCaptureCloseTest", 22), encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir), "AudioCaptureCloseTest")
+
+    def test_failure_is_red(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.PracticeAudioArbiterTest.xml").write_text(
+            suite_xml("PracticeAudioArbiterTest", 53, failures=1), encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir), "PracticeAudioArbiterTest")
+        self.assertEqual(run_cli("--results-dir", str(self.dir))[0], 1)
+
+    def test_error_is_red(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.PracticeAudioArbiterTest.xml").write_text(
+            suite_xml("PracticeAudioArbiterTest", 53, errors=1), encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir), "PracticeAudioArbiterTest")
+
+    def test_skipped_is_red(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.EngineChannelHandlerOwnershipTest.xml").write_text(
+            suite_xml("EngineChannelHandlerOwnershipTest", 6, skipped=1), encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir), "EngineChannelHandlerOwnershipTest")
+
+    def test_lying_suite_attributes_cannot_hide_a_failing_case(self):
+        # Üst düzey öznitelikler "0 failure" derken bir testcase içinde <failure> varsa KIRMIZI.
+        write_good(self.dir)
+        body = suite_xml("PracticeDuplexCaptureTest", 8, failures=1).replace('failures="1"', 'failures="0"')
+        (self.dir / f"TEST-{PKG}.PracticeDuplexCaptureTest.xml").write_text(body, encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir), "PracticeDuplexCaptureTest")
+
+    def test_suite_count_attribute_must_equal_the_testcase_elements(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.PracticeDuplexCaptureTest.xml").write_text(
+            suite_xml("PracticeDuplexCaptureTest", 8, attr_tests=9), encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir), "PracticeDuplexCaptureTest")
+
+    def test_malformed_xml_is_red(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.AudioCaptureCloseTest.xml").write_text("<testsuite", encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir))
+        self.assertEqual(run_cli("--results-dir", str(self.dir))[0], 1)
+
+    def test_class_reported_twice_cannot_double_count_into_the_pin(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.AudioCaptureCloseTest.dup.xml").write_text(
+            suite_xml("AudioCaptureCloseTest", 21), encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir), "AudioCaptureCloseTest")
+
+    def test_unpinned_extra_class_is_red(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.NewSurpriseTest.xml").write_text(
+            suite_xml("NewSurpriseTest", 1), encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir), "NewSurpriseTest")
+
+    def test_simple_class_name_without_package_cannot_stand_in(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.AudioCaptureCloseTest.xml").write_text(
+            suite_xml("AudioCaptureCloseTest", 21, prefix=""), encoding="utf-8")
+        self.assertRed(cau.check_results(self.dir), "AudioCaptureCloseTest")
+
+    def test_output_never_echoes_absolute_paths(self):
+        write_good(self.dir)
+        (self.dir / f"TEST-{PKG}.AudioCaptureCloseTest.xml").write_text("<testsuite", encoding="utf-8")
+        _, out = run_cli("--results-dir", str(self.dir))
+        self.assertNotIn(str(self.dir), out)
+
+    def test_results_dir_is_required_no_default_location(self):
+        with self.assertRaises(SystemExit) as ctx:
+            run_cli()
+        self.assertNotEqual(ctx.exception.code, 0)
+
+
+class SourcePinTest(TempDirCase):
+    def make_tree(self, expected=None):
+        for cls, count in (expected or cau.EXPECTED_TESTS).items():
+            body = f"package {PKG}\n\nclass {cls} {{\n" + "".join(
+                f"  @Test fun t{i}() {{}}\n" for i in range(count)) + "}\n"
+            (self.dir / f"{cls}.kt").write_text(body, encoding="utf-8")
+
+    def test_real_repository_sources_match_the_pin(self):
+        self.assertEqual(cau.check_sources(ROOT / cau.TEST_SOURCE_DIR), [])
+
+    def test_synthetic_matching_tree_is_green(self):
+        self.make_tree()
+        self.assertEqual(cau.check_sources(self.dir), [])
+
+    def test_new_unpinned_test_file_is_red(self):
+        self.make_tree()
+        (self.dir / "FreshTest.kt").write_text(
+            f"package {PKG}\nclass FreshTest {{\n  @Test fun a() {{}}\n}}\n", encoding="utf-8")
+        self.assertRed(cau.check_sources(self.dir), "FreshTest")
+
+    def test_added_test_without_pin_update_is_red(self):
+        self.make_tree()
+        with (self.dir / "PracticeDuplexCaptureTest.kt").open("a", encoding="utf-8") as f:
+            f.write("class Tail { @Test fun extra() {} }\n")
+        self.assertRed(cau.check_sources(self.dir), "PracticeDuplexCaptureTest")
+
+    def test_removed_test_without_pin_update_is_red(self):
+        self.make_tree({**cau.EXPECTED_TESTS, "PracticeDuplexCaptureTest": 7})
+        self.assertRed(cau.check_sources(self.dir), "PracticeDuplexCaptureTest")
+
+    def test_pinned_file_missing_is_red(self):
+        self.make_tree()
+        (self.dir / "AudioCaptureCloseTest.kt").unlink()
+        self.assertRed(cau.check_sources(self.dir), "AudioCaptureCloseTest")
+
+    def test_ignored_test_is_red(self):
+        self.make_tree()
+        with (self.dir / "AudioCaptureCloseTest.kt").open("a", encoding="utf-8") as f:
+            f.write("// @Ignore\n@Ignore class Hidden\n")
+        self.assertRed(cau.check_sources(self.dir), "Ignore")
+
+    def test_file_not_declaring_its_own_class_is_red(self):
+        self.make_tree()
+        (self.dir / "AudioCaptureCloseTest.kt").write_text(
+            f"package {PKG}\nclass SomethingElse {{\n" + "  @Test fun a() {}\n" * 21 + "}\n", encoding="utf-8")
+        self.assertRed(cau.check_sources(self.dir), "AudioCaptureCloseTest")
+
+    def test_missing_source_directory_is_red(self):
+        self.assertRed(cau.check_sources(self.dir / "yok"))
+
+
+class WorkflowWiringTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text = CHECKS_YML.read_text(encoding="utf-8")
+
+    def test_real_workflow_is_wired(self):
+        self.assertEqual(cau.check_workflow(self.text), [])
+
+    def assertRed(self, text, needle=None):
+        problems = cau.check_workflow(text)
+        self.assertTrue(problems, "kırmızı beklenirdi ama workflow yeşil sayıldı")
+        if needle:
+            self.assertIn(needle, "\n".join(problems))
+
+    def test_gradle_step_removed_is_red(self):
+        self.assertRed(self.text.replace(":app:testDebugUnitTest", ":app:assembleDebug"), "testDebugUnitTest")
+
+    def test_checker_step_removed_is_red(self):
+        self.assertRed(self.text.replace("check_android_unit_results.py", "true_placeholder.py"),
+                       "check_android_unit_results.py")
+
+    def test_continue_on_error_on_the_gradle_step_is_red(self):
+        step = re.search(r"(\n      - name: [^\n]*[Bb]irim[^\n]*\n)", self.text)
+        self.assertIsNotNone(step, "birim testi adımı bulunamadı (adı 'birim' içermeli)")
+        self.assertRed(self.text.replace(step.group(1), step.group(1) + "        continue-on-error: true\n"),
+                       "continue-on-error")
+
+    def test_or_true_on_the_gradle_command_is_red(self):
+        self.assertRed(self.text.replace(":app:testDebugUnitTest --console=plain",
+                                         ":app:testDebugUnitTest --console=plain || true"), "|| true")
+
+    def test_conditional_skip_on_a_step_is_red(self):
+        step = re.search(r"(\n      - name: [^\n]*[Bb]irim[^\n]*\n)", self.text)
+        self.assertIsNotNone(step)
+        self.assertRed(self.text.replace(step.group(1),
+                                         step.group(1) + "        if: ${{ github.event_name == 'push' }}\n"), "if:")
+
+    def test_gradle_step_before_the_bundle_build_is_red(self):
+        build = "flutter build appbundle --release -PallowDebugSigning=true"
+        self.assertIn(build, self.text)
+        # Derleme adımının komutunu silmek, testi "derlemeden önce" konumuna iter.
+        self.assertRed(self.text.replace(build, "echo bundle-build-removed"), "appbundle")
+
+    def test_checker_step_before_the_gradle_step_is_red(self):
+        a, b = ":app:testDebugUnitTest", "check_android_unit_results.py"
+        self.assertLess(self.text.index(a), self.text.index(b))
+        swapped = self.text.replace(a, "@@A@@").replace(b, a).replace("@@A@@", b)
+        self.assertRed(swapped)
+
+
+class RunGatesWiringTest(unittest.TestCase):
+    def test_run_gates_runs_the_android_and_xctest_checkers(self):
+        text = (ROOT / "tools" / "run_gates.sh").read_text(encoding="utf-8")
+        for needle in ("check_android_unit_results.py --check-sources --check-workflow",
+                       "test_check_android_unit_results.py",
+                       "test_check_native_xctest_result.py"):
+            self.assertIn(needle, text, f"run_gates.sh {needle!r} satırını taşımıyor")
+
+    def test_the_xctest_checker_documents_the_waiting_exit_code_and_h1_origin(self):
+        text = (ROOT / "tools" / "check_native_xctest_result.py").read_text(encoding="utf-8")
+        self.assertIn("EXIT_AWAITING_EVIDENCE = 3", text)
+        self.assertIn("KANIT BEKLİYOR", text)
+        self.assertIn("H1", text)  # sonuç H1'den argümanla gelir; yokluğu "geçti" sayılmaz
+
+    def test_run_gates_never_runs_the_xctest_checker_itself_only_its_selftest(self):
+        # Konum kararsız: çıkış 3 hiçbir kapıda "geçti" sayılamaz; o yüzden run_gates yalnız öz-testi koşar.
+        for line in (ROOT / "tools" / "run_gates.sh").read_text(encoding="utf-8").splitlines():
+            if "check_native_xctest_result" in line:
+                self.assertIn("test_check_native_xctest_result.py", line)
+                self.assertIn("unittest", line)
+
+
+if __name__ == "__main__":
+    unittest.main()
