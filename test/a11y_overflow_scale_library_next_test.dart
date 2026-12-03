@@ -20,7 +20,6 @@ import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
@@ -41,7 +40,6 @@ void main() {
     });
     final repo = (await t.runAsync(() => ContentRepository.load()))!;
     final cue = (await t.runAsync(() => CueTextResolver.load()))!;
-    SharedPreferences.setMockInitialValues(<String, Object>{});
     // İlerleme/kontrol depoları `getApplicationSupportDirectory` ister; kanal
     // yanıtsızsa yükleme sessizce düşer ve satır hep düz "açık" metni kalır.
     final dir = Directory.systemTemp.createTempSync('ost099_next_');
