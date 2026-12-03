@@ -14,4 +14,4 @@ dependencies:
       ref: 3e932df83f59cc4683e9c099db1ece1eabc09271
       path: packages/motion_core
 dev_dependencies:
-  test: ^1.25.0
+  test: ^1.33.0
