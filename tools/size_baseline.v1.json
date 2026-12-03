@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "OST-127 boyut bütçesi tabanı (H-36 + ek 1). T1 = release/1.0.2+11 (4f399e7f), T2 = main (817e595e). Değerler yerel ölçümdür (source=local, GEÇİCİ); kapı tabanı CI ölçümünden yazılır (CI NDK'si yerelden farklı). Tavan kuraldan yeniden hesaplanır; elle yükseltmek KIRMIZI. Ayrıntı: docs/gates/BOYUT-BUTCE.md.",
+  "note": "OST-127 boyut bütçesi tabanı (H-36 + ek 1). T1 = release/1.0.2+11 (4f399e7f), T2 = main (817e595e). Değerler yerel ölçümdür (source=local, GEÇİCİ); kapı tabanı CI ölçümünden yazılır (CI NDK'si yerelden farklı). Tavan kuraldan yeniden hesaplanır; elle yükseltmek KIRMIZI. İstisna yalnız bugün aşan iOS Runner.app için (H-36). Yerel/H1 ölçülen Android indirme satırları (measured_in=local) CI'da okunmaz; bugünkü T2 değerleri kural tavanını AŞIYOR ve KAYITSIZ: istisna yazılmadı, karar Orchestration'da. Ayrıntı: docs/gates/BOYUT-BUTCE.md.",
   "rows": [
     {
       "id": "android.aab_total",
@@ -125,27 +125,6 @@
     }
   ],
   "exceptions": [
-    {
-      "row": "android.download_arm64",
-      "ticket": "OST-127",
-      "reason": "1.0.2'den 2.0'a artış (l10n, Dart ve Rust kodu); K6 değişmez, istisna tavanı bugünkü T2 (+%0) ve yalnız iner (taban tablosu).",
-      "date": "2026-12-03",
-      "ceiling_bytes": 33970864
-    },
-    {
-      "row": "android.download_armeabi_v7a",
-      "ticket": "OST-127",
-      "reason": "1.0.2'den 2.0'a artış (l10n, Dart ve Rust kodu); K6 değişmez, istisna tavanı bugünkü T2 (+%0) ve yalnız iner (taban tablosu).",
-      "date": "2026-12-03",
-      "ceiling_bytes": 33228242
-    },
-    {
-      "row": "android.download_x86_64",
-      "ticket": "OST-127",
-      "reason": "1.0.2'den 2.0'a artış (l10n, Dart ve Rust kodu); K6 değişmez, istisna tavanı bugünkü T2 (+%0) ve yalnız iner (taban tablosu).",
-      "date": "2026-12-03",
-      "ceiling_bytes": 34787584
-    },
     {
       "row": "ios.runner_app_total",
       "ticket": "OST-127",
