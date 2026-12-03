@@ -6,9 +6,11 @@ import 'ostinato_release_policy.dart';
 
 /// v1 paywall (founder decision 2026-11-02): every lesson of the listed
 /// stages is free, for each v1 course (`gtr`, `ear`); later stages need a
-/// membership. Guitar S1 = modules 1–4 plus `gtr-s1-test` (40 lessons); ear
-/// S1 = 25 lessons. This map is the single place the free scope lives: add or
-/// remove a stage id here and the gate, the list marks and the tests follow.
+/// membership. Guitar S1 = modules 1–4 plus `gtr-s1-test` (40 catalogue
+/// entries, the level test included; not the course's "N lessons and M level
+/// tests" count of decision H-19); ear S1 = 25 catalogue entries. This map is
+/// the single place the free scope lives: add or remove a stage id here and
+/// the gate, the list marks and the tests follow.
 /// A course missing from the map has no free lessons (closed by default).
 const Map<String, Set<String>> ostinatoV1FreeStages = {
   'gtr': {'s1'},
