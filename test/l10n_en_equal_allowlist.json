@@ -273,7 +273,7 @@
     },
     {
       "anahtar": "7e8358c83fd7f326",
-      "sinif": "ad",
+      "sinif": "unrun",
       "diller": [
         "ar",
         "es-419",
@@ -283,7 +283,8 @@
         "pt-BR"
       ],
       "metin": "Hänschen klein (Lightly Row)",
-      "gerekce": "şarkı adı (Hänschen klein), özgün ad + İngilizce açıklama"
+      "gerekce": "Hänschen klein adı özgün kalır; parantezli İngilizce açıklama (Lightly Row) çeviri sorusu, anadil gözden geçiren karar verir",
+      "bilet": "OST-261"
     },
     {
       "anahtar": "bf7fd45a86bf4224",
