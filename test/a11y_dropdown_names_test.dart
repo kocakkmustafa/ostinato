@@ -126,27 +126,13 @@ void main() {
     for (final lang in const ['en', 'tr']) {
       for (final g in guidelines.entries) {
         final id = 'ayarlar-tam [$lang]/${b.name}/${g.key}';
-        final narrowExempt = id == _languageKickerExemptId;
-        testWidgets(
-          '$id${narrowExempt ? ' [DİL etiketi muaf, OST-192]' : ''}',
-          (t) async {
-            final handle = t.ensureSemantics();
-            await _pumpSettings(t, repo: repo, cue: cue, lang: lang, b: b);
-            expect(
-              find.byKey(const Key('app-language-select')),
-              findsOneWidget,
-            );
-            await expectLater(
-              t,
-              meetsGuideline(
-                narrowExempt
-                    ? const LanguageKickerExemptContrastGuideline()
-                    : g.value(),
-              ),
-            );
-            handle.dispose();
-          },
-        );
+        testWidgets(id, (t) async {
+          final handle = t.ensureSemantics();
+          await _pumpSettings(t, repo: repo, cue: cue, lang: lang, b: b);
+          expect(find.byKey(const Key('app-language-select')), findsOneWidget);
+          await expectLater(t, meetsGuideline(g.value()));
+          handle.dispose();
+        });
       }
     }
   }
