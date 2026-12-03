@@ -300,6 +300,74 @@ class CheckCoverageTest(unittest.TestCase):
         lc_ok = "SF:lib/a.dart\nDA:1,1\nend_of_record\n"
         self.assertEqual(cc.diff_coverage(lc_ok, d, "lib/", "packages/p", 80.0)[0], 0)
 
+    def test_diff_coverage_only_counts_dart_files(self):
+        d = ("diff --git a/lib/a.dart b/lib/a.dart\n--- a/lib/a.dart\n+++ b/lib/a.dart\n@@ -0,0 +1 @@\n+x();\n"
+             "diff --git a/lib/data.json b/lib/data.json\n--- a/lib/data.json\n+++ b/lib/data.json\n"
+             "@@ -0,0 +1 @@\n+{}\n")
+        # data.json lcov'da yok ama .dart değil: sayılmaz; a.dart kapsanmış → yeşil.
+        self.assertEqual(cc.diff_coverage("SF:lib/a.dart\nDA:1,1\nend_of_record\n", d, "lib/", ".", 80.0)[0], 0)
+
+    def test_diff_coverage_app_root_does_not_swallow_package_paths(self):
+        d = ("diff --git a/packages/p/lib/a.dart b/packages/p/lib/a.dart\n"
+             "--- a/packages/p/lib/a.dart\n+++ b/packages/p/lib/a.dart\n@@ -0,0 +1 @@\n+x();\n")
+        # app kökü ".": packages/ altı app'in `lib/` önekine girmez (lcov'da kaydı yok diye KIRMIZI olmaz).
+        self.assertEqual(cc.diff_coverage("SF:lib/other.dart\nDA:1,1\nend_of_record\n", d, "lib/", ".", 80.0)[0], 0)
+
+    def test_parse_diff_handles_quoted_paths_and_hunk_body_that_looks_like_headers(self):
+        d = ('diff --git "a/lib/a b.dart" "b/lib/a b.dart"\n--- "a/lib/a b.dart"\n+++ "b/lib/a b.dart"\n'
+             "@@ -0,0 +1,2 @@\n+++ not a header\n+@@ -1 +1 @@ not a hunk\n")
+        self.assertEqual(cc.parse_diff_added(d), {"lib/a b.dart": [1, 2]})
+
+    def test_git_diff_pins_prefixes_and_quoting_against_user_git_config(self):
+        import unittest.mock as mock
+        with mock.patch.object(cc.subprocess, "run") as run:
+            run.return_value = mock.Mock(returncode=0, stdout="x")
+            self.assertEqual(cc.git_diff("origin/main", "."), "x")
+        cmd = run.call_args[0][0]
+        self.assertIn("--src-prefix=a/", cmd)
+        self.assertIn("--dst-prefix=b/", cmd)
+        self.assertIn("core.quotePath=false", cmd)
+        self.assertIn("origin/main...HEAD", cmd)  # üç nokta: merge-base'e göre
+        with mock.patch.object(cc.subprocess, "run") as run:
+            run.return_value = mock.Mock(returncode=128, stdout="")
+            self.assertIsNone(cc.git_diff("origin/yok", "."))  # taban yok → None → 2
+
+    def test_cli_diff_with_non_directory_root_is_not_green(self):
+        with tempfile.TemporaryDirectory() as d:
+            lcov = Path(d) / "lcov.info"
+            lcov.write_text(self.LCOV_A, encoding="utf-8")
+            floor = Path(d) / "floor.json"
+            floor.write_text(json.dumps({"targets": {"t": {
+                "floor": 10.0, "prefix": "lib/", "root": "packages/yok-boyle-paket"}}}), encoding="utf-8")
+            old_floor, old_git = cc.FLOOR_FILE, cc.git_diff
+            cc.FLOOR_FILE = floor
+            cc.git_diff = lambda ref, path: ""  # git "başarılı ama boş" derse bile yanlış kök yeşil vermez
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(cc.main(["check_coverage.py", "t", str(lcov), "--diff", "origin/main"]), 2)
+            finally:
+                cc.FLOOR_FILE, cc.git_diff = old_floor, old_git
+
+    def test_cli_base_and_diff_flags_work_together(self):
+        with tempfile.TemporaryDirectory() as d:
+            lcov, base = Path(d) / "lcov.info", Path(d) / "base.info"
+            lcov.write_text("SF:lib/a.dart\nDA:4,1\nDA:5,1\nDA:6,0\nLF:3\nLH:2\nend_of_record\n", encoding="utf-8")
+            base.write_text("SF:lib/a.dart\nLF:3\nLH:2\nend_of_record\n", encoding="utf-8")
+            floor = Path(d) / "floor.json"
+            floor.write_text(json.dumps({"targets": {"t": {
+                "floor": 10.0, "prefix": "lib/", "root": "."}}}), encoding="utf-8")
+            old_floor, old_git = cc.FLOOR_FILE, cc.git_diff
+            cc.FLOOR_FILE = floor
+            cc.git_diff = lambda ref, path: self.DIFF.replace("+22 @@", "+4 @@")  # a.dart 4,5,6 + 4
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(cc.main(["check_coverage.py", "t", str(lcov),
+                                              "--base", str(base), "--diff", "origin/main"]), 1)  # 2/3 < %80
+                    self.assertEqual(cc.main(["check_coverage.py", "t", str(lcov),
+                                              "--diff", "origin/main", "--base", str(base)]), 1)  # sıra önemsiz
+            finally:
+                cc.FLOOR_FILE, cc.git_diff = old_floor, old_git
+
     def test_cli_diff_flag_runs_gate_and_is_fail_closed_on_git_failure(self):
         with tempfile.TemporaryDirectory() as d:
             lcov = Path(d) / "lcov.info"

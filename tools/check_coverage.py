@@ -143,6 +143,8 @@ def parse_diff(text):
         i += 1
         if ln.startswith("+++ "):
             tgt = ln[4:].strip()
+            if tgt.startswith('"b/') and tgt.endswith('"'):  # git özel karakterli yolu tırnaklar
+                tgt = tgt[1:-1]
             path = tgt[2:] if tgt.startswith("b/") else None  # /dev/null → silinen dosya
             continue
         m = _HUNK.match(ln)
@@ -209,7 +211,10 @@ def diff_coverage(lcov_text, diff_text, prefix, root, minimum):
 def git_diff(ref, path):
     """`git diff -U0 <ref>...HEAD -- <path>` metni; git/ref başarısızsa None (fail-closed: 2)."""
     try:
-        r = subprocess.run(["git", "diff", "-U0", "--no-color", "--no-ext-diff", f"{ref}...HEAD", "--", path],
+        # Önekler ve yol alıntılama SABİTLENİR: kullanıcının git ayarı (diff.noprefix, mnemonicPrefix,
+        # core.quotePath) çıktıyı değiştirip dosyaları sessizce atlatamasın (yerelde yeşil sızıntısı).
+        r = subprocess.run(["git", "-c", "core.quotePath=false", "diff", "-U0", "--no-color", "--no-ext-diff",
+                            "--src-prefix=a/", "--dst-prefix=b/", f"{ref}...HEAD", "--", path],
                            capture_output=True, text=True, check=False)
     except OSError:
         return None
@@ -277,6 +282,10 @@ def main(argv):
     if diff_ref is not None and name in targets:
         spec = targets[name]
         root = spec.get("root", ".")
+        if not Path(root).is_dir():  # yanlış kök hiçbir dosyayla eşleşmez = sessiz yeşil; fail-closed
+            print(f"⛔ {name}: hedefin `root` yolu {root!r} bir dizin değil — değişen satır kapsaması "
+                  f"ölçülemedi (depo kökünden koş), yeşil SAYILMAZ")
+            return 2
         text = git_diff(diff_ref, root)
         if text is None:
             print(f"⛔ {name}: `git diff {diff_ref}...HEAD` alınamadı (taban bulunamadı / sığ klon) — "

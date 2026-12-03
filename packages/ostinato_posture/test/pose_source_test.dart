@@ -63,11 +63,21 @@ void main() {
       await src.dispose();
     });
 
-    test('durdurulmamış-başlamamış kaynakta stop zararsız ve tekrarlanabilir',
-        () async {
+    test('başlamamış kaynakta stop zararsız ve tekrarlanabilir; kaynak yine '
+        'kullanılabilir kalır (stop dispose DEĞİL)', () async {
       final FakePoseSource src = FakePoseSource(<double?>[1.0]);
+      final List<PoseFrame> got = <PoseFrame>[];
+      final StreamSubscription<PoseFrame> sub = src.frames.listen(got.add);
+
       await src.stop();
       await src.stop();
+      src.pushOne();
+      await _settle();
+
+      expect(got, hasLength(1),
+          reason: 'stop akışı kapatmaz; elle itilen kare hâlâ akar');
+      expect(got.single.trunkTiltDeg, 1.0);
+      await sub.cancel();
       await src.dispose();
     });
 
@@ -186,7 +196,8 @@ void main() {
       expect(retriable, isNot(isA<PermissionDeniedPermanent>()));
       expect(permanent, isA<PermissionDeniedPermanent>());
       expect(permanent, isNot(isA<PermissionDeniedRetriable>()));
-      expect(<SurfaceState>[retriable, permanent], everyElement(isA<SurfaceState>()));
+      expect(label(retriable), isNot(label(permanent)),
+          reason: 'yüzey iki hâle iki ayrı eylem sunar: tekrar dene ≠ ayarlar');
     });
 
     test('ölçüm hâli gözlem işaretini yalnız taşıdığı kadar taşır; skor alanı yok',
