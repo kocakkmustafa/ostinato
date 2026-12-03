@@ -144,8 +144,38 @@ void main() {
       expect(first.whereType<AudioPermissionDeniedRetriable>(), isEmpty);
       expect(first.whereType<AudioPermissionDeniedPermanent>(), isEmpty);
       expect(MicPermissionGate.knownGranted, isTrue);
+      // Başarılı yol DEĞİŞMEDİ: kapının isteği + denetleyicinin kendi isteği
+      // (izin verilmiş, diyaloğsuz granted). Devir yalnız RED'de yazılır.
+      expect(device.requestCalls, 2);
       await tap();
       expect(device.dialogs, 1);
+    },
+  );
+
+  test(
+    'devir sızmaz: diyalog açıkken ekran terk edildi (mounted düştü)',
+    () async {
+      var mounted = true;
+      MicPermissionGate.status = () async => PermissionStatus.denied;
+      MicPermissionGate.request = () async {
+        mounted = false; // kullanıcı diyalog açıkken ekrandan çıktı
+        return PermissionStatus.denied;
+      };
+      var started = 0;
+      await MicPermissionGate.run(
+        mounted: () => mounted,
+        mint: () => null,
+        start: (_) async => started++,
+      );
+      expect(started, 0, reason: 'terk edilen ekranda hiçbir şey başlamaz');
+      device.answers.add(true);
+      await startDirect();
+      expect(
+        device.requestCalls,
+        1,
+        reason: 'sonraki bağımsız start GERÇEK isteği açtı (devir kalmadı)',
+      );
+      expect(device.granted, isTrue);
     },
   );
 
@@ -216,10 +246,12 @@ void main() {
   });
 
   test(
-    'devir sızmaz: eşzamanlı ikinci dokunuş devri almaz, istek açmaz',
+    'istek açıkken gelen ikinci dokunuş kapıda elenir (_pending), istek açmaz',
     () async {
       // Kapının kendi isteğini bir kancayla TUTARIZ (diyalog açıkken): ikinci
-      // dokunuş `_pending` yüzünden hiçbir şey yapmaz, devri de almaz.
+      // dokunuş `_pending` yüzünden hiçbir şey yapmaz. (`status()` beklerken
+      // gelen çağrı bu testin kapsamı DIŞI: kapıdaki mevcut yarış, OST-263'ün
+      // konusu değil.)
       final hold = Completer<PermissionStatus>();
       var gateRequests = 0;
       MicPermissionGate.status = () async => PermissionStatus.denied;
@@ -243,6 +275,43 @@ void main() {
       );
     },
   );
+
+  test('devir penceresinde gelen ikinci çağrı devri almaz', () async {
+    device.answers.addAll(<bool>[false]);
+    final controller = AudioInputController(channel: FakeAudioCaptureChannel());
+    final states = <AudioSurfaceState>[];
+    final sub = controller.status.listen(states.add);
+    final windowOpen = Completer<void>();
+    final release = Completer<void>();
+    final first = MicPermissionGate.run(
+      mounted: () => true,
+      mint: () => null,
+      start: (_) async {
+        windowOpen.complete(); // devir artık yazılı
+        await release.future;
+        await controller.start(sampleRate: 44100);
+      },
+    );
+    await windowOpen.future;
+    var secondStarted = 0;
+    await MicPermissionGate.run(
+      mounted: () => true,
+      mint: () => null,
+      start: (_) async => secondStarted++,
+    );
+    expect(secondStarted, 0, reason: 'pencerede ikinci çağrı elenir');
+    release.complete();
+    await first;
+    await pumpEventQueue();
+    expect(states.last, isA<AudioPermissionDeniedRetriable>());
+    expect(
+      device.requestCalls,
+      1,
+      reason: 'yalnız kapının isteği; devir tüketildi',
+    );
+    await sub.cancel();
+    await controller.dispose();
+  });
 
   test(
     'iOS: status kalıcı verir, kapı istek açmadan başlatır (değişmez)',
