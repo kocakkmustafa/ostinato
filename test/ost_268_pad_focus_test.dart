@@ -160,15 +160,19 @@ void main() {
     await openRhythm(t);
     await focusStartByKeyboard(t);
     await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    // The clock stands at a known early value while the pad's first frames
+    // run; it is not moved again until focus has been checked.
+    const startUs = 1000;
+    clockUs = startUs;
     await t.pump();
     await t.pump();
     expect(find.byKey(_pad), findsOneWidget);
     expect(node.hasFocus, isTrue, reason: 'focus did not move to the pad');
     expect(node.requests, 1);
-    // Time order: focus arrived while the clock was still before the window.
-    expect(node.gainedAtUs, isNotNull);
-    expect(clockUs, lessThan(firstWindowUs));
-    expect(node.gainedAtUs!, lessThan(firstWindowUs));
+    // Time order: focus was taken in the pad's first frames (the clock still
+    // read startUs), far before the first tap window can open.
+    expect(node.gainedAtUs, startUs, reason: 'focus came late');
+    expect(startUs, lessThan(firstWindowUs));
     expect(shownCount(t), countText(0));
     // And the window still opens afterwards: a key tap there counts.
     clockUs = firstWindowUs + 10000;
