@@ -17,7 +17,11 @@ canlı deploy görev emri bekler.
 | Üyelik cevabı (OST-083) | `lib/app/membership_record_store.dart` → `<AppSupport>/ostinato.membership.v1.json` (`schemaVersion: 1`, `record{userId, app, active, anyActive, verifiedAt}`) | Core'un son sunucu-doğrulamalı cevabı; ağa çıkmaz, ilerleme değildir. Çıkışta, hesap değişiminde ve hesap silmede silinir. |
 | Diğer çalgılar (piyano, bas, ukulele, vokal) | Kalıcı ilerleme yok | Yazılı pratik. |
 
-Kimlik: Motion Core'un ortak hesabı (`motion_account`, pin `145e352`). Supabase
+Kimlik: Motion Core'un ortak hesabı (`motion_account`, pin `3e932df`). Supabase
+oturumu (OST-058) iOS Keychain'de (`first_unlock_this_device`, yedeğe girmez) ve
+Android Keystore destekli güvenli depoda tutulur; kurulum işareti
+`<AppSupport>/ostinato.session_install.v1.json` (`schemaVersion: 1`, kişisel veri yok).
+Supabase
 Auth, **yalnız e-posta + parola**; Sign in with Apple ve anonim oturum yok.
 Kullanıcı UUID'si `AccountScope.currentUserId` ile gelir ve yerel dosyaları
 `accounts/<uuid>/` altına ayırır (`account_data_directory.dart`). Oturum

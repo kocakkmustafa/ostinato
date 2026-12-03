@@ -5,4 +5,8 @@
 //! Bu modül Dart'a AÇILMAZ ve ürün koduna bağlanmaz (R4'te, Ses koluyla).
 #![forbid(unsafe_code)]
 
+pub mod aligner;
 pub mod fft;
+pub mod gate;
+pub mod pitch_source;
+pub mod yin;

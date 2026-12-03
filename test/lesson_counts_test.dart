@@ -1,0 +1,147 @@
+// OST-180 (karar H-19): THE definition of "number of lessons".
+//
+//   lessons = lesson files of the course catalogue the user can open in the
+//             app (content/v1/<course>/), WITHOUT the level tests;
+//   tests   = the level-test units (`gtr-s1-test`, `gtr-s4-test-a`, ...);
+//   written as "N lessons + M tests".
+//
+// "My path" journey steps are NOT lessons (they are called steps / modules).
+//
+// One count, three independent ways that must agree:
+//   1. the runtime loader (V1CourseCatalog.load: strict V1Lesson parsing of
+//      every bundled file, through the AssetManifest),
+//   2. the files on disk (name pattern, no parsing),
+//   3. the expected numbers below (the single place a store text, the README
+//      or the listing may take them from; `tool/count_lessons.py` prints the
+//      same numbers with the source commit).
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/content.dart';
+import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+
+typedef Counts = ({int lessons, int tests});
+
+/// THE expected counts, per open course.
+const Map<String, Counts> _expected = {
+  'gtr': (lessons: 235, tests: 5),
+  'ear': (lessons: 48, tests: 2),
+};
+
+/// The posture lessons of `guitar.foundations` (assets/content/library.json):
+/// the user reaches them from the Library (guitar card -> course list) but
+/// they are NOT part of the course catalogue count (Orchestration, H-19
+/// addendum 2026-12-03): outside says "N lessons, M level tests; also 10
+/// posture lessons", never one summed total.
+const int _postureLessons = 10;
+
+final RegExp _testFile = RegExp(r'-test(-[ab])?\.json$');
+
+Future<Counts> _loaded(String course) async {
+  final catalog = await V1CourseCatalog.load(course: course);
+  final tests = catalog.units
+      .where((u) => u.isTest)
+      .fold<int>(0, (a, u) => a + u.lessons.length);
+  return (lessons: catalog.lessons.length - tests, tests: tests);
+}
+
+List<String> _fileNames(String course) =>
+    Directory('content/v1/$course')
+        .listSync()
+        .whereType<File>()
+        .map((f) => f.uri.pathSegments.last)
+        .where((n) => n.endsWith('.json'))
+        .toList()
+      ..sort();
+
+Counts _onDisk(String course) {
+  final names = _fileNames(course);
+  final tests = names.where(_testFile.hasMatch).length;
+  return (lessons: names.length - tests, tests: tests);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  for (final course in _expected.keys) {
+    group('course $course', () {
+      test('the runtime loader accepts every bundled lesson file', () async {
+        final catalog = await V1CourseCatalog.load(course: course);
+        expect(catalog.lessons.length, _fileNames(course).length);
+        expect(catalog.lessons.map((l) => l.id).toSet().length,
+            catalog.lessons.length,
+            reason: 'duplicate lesson ids');
+      });
+
+      test('runtime count == files on disk', () async {
+        expect(await _loaded(course), _onDisk(course));
+      });
+
+      // "In the file" is not "the user can open it": the course list screen
+      // builds level -> unit -> lesson from the catalogue and has no filter
+      // (no `where`, no hidden availability). Every loaded lesson must sit in
+      // exactly one unit of one level, i.e. in the list.
+      test('every loaded lesson is listed (level -> unit -> lesson)', () async {
+        final catalog = await V1CourseCatalog.load(course: course);
+        final listed = [
+          for (final level in catalog.levels)
+            for (final unit in level.units)
+              for (final lesson in unit.lessons) lesson.id,
+        ];
+        expect(listed.length, catalog.lessons.length);
+        expect(listed.toSet(), catalog.lessons.map((l) => l.id).toSet());
+        // Every unit is either a module or a level test, never both.
+        final testUnits = catalog.units.where((u) => u.isTest);
+        expect(testUnits, isNotEmpty);
+        for (final u in testUnits) {
+          expect(u.module, isNull, reason: u.id);
+        }
+      });
+
+      test('runtime count == the expected count (N lessons + M tests)',
+          () async {
+        expect(await _loaded(course), _expected[course],
+            reason: 'Lesson count changed: update _expected here, run '
+                '`python3 tool/count_lessons.py`, then bring the README and '
+                'the store listing to the same numbers (H-19).');
+      });
+    });
+  }
+
+  test('the shipped courses (pubspec assets) are exactly the counted ones', () {
+    final shipped = RegExp(r'^\s*-\s+content/v1/([a-z]+)/\s*$', multiLine: true)
+        .allMatches(File('pubspec.yaml').readAsStringSync())
+        .map((m) => m[1]!)
+        .toSet();
+    expect(shipped, _expected.keys.toSet(),
+        reason: 'a course was added to or removed from pubspec assets: '
+            'add it to _expected (and to tool/count_lessons.py output checks)');
+  });
+
+  test('the 10 posture lessons are counted apart, never in the total', () async {
+    final repo = await ContentRepository.load();
+    final guitar = repo.disciplines.singleWhere((d) => d.id == 'guitar');
+    expect(guitar.courses.map((c) => c.id), ['guitar.foundations']);
+    final posture = guitar.courses.expand((c) => c.lessons).toList();
+    expect(posture.length, _postureLessons);
+    // The total is the sum of the loaded catalogues only: none of the posture
+    // lessons is in either catalogue (their ids are not in content/v1).
+    for (final course in _expected.keys) {
+      final catalog = await V1CourseCatalog.load(course: course);
+      final ids = catalog.lessons.map((l) => l.id).toSet();
+      expect(posture.where((l) => ids.contains(l.id)), isEmpty, reason: course);
+    }
+  });
+
+  test('both open courses together', () async {
+    final gtr = await _loaded('gtr');
+    final ear = await _loaded('ear');
+    expect(
+      (lessons: gtr.lessons + ear.lessons, tests: gtr.tests + ear.tests),
+      (
+        lessons: _expected['gtr']!.lessons + _expected['ear']!.lessons,
+        tests: _expected['gtr']!.tests + _expected['ear']!.tests,
+      ),
+    );
+  });
+}
