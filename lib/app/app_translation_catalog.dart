@@ -106,6 +106,18 @@ Map<String, int> _placeholderCounts(String source) {
   return counts;
 }
 
+/// OST-102 (DEN-AE-06): observable catalog load failures. Skeleton only.
+final class AppCatalogLoadDiagnostics {
+  const AppCatalogLoadDiagnostics._();
+
+  static int get failureCount => 0;
+  static Map<String, int> get failuresByTag => const {};
+  static Map<String, String> get lastCodeByTag => const {};
+
+  @visibleForTesting
+  static void resetForTest() {}
+}
+
 /// Presentation-only translations. Canonical course bytes, content revisions
 /// and learner-progress keys are independent of the chosen language.
 final class AppTranslations {
