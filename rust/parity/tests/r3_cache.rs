@@ -321,6 +321,34 @@ fn cache_is_cleared_only_when_frame_defining_parameters_change() {
     base.detect_with_cache(&x[..20_000], 44_100, 0, Some(0), &mut c)
         .unwrap();
     assert_eq!(c.hits(), 0, "ses hızı değişince temizlenmeli");
+
+    // Dart `_check` döngüden ÖNCE çağrılır: kare SIĞMASA da parametre değişimi önbelleği
+    // temizler (sayaçlar korunur).
+    let mut c = OnsetFrameCache::default();
+    base.detect_with_cache(window, sr, 0, Some(0), &mut c)
+        .unwrap();
+    let (h, m) = (c.hits(), c.misses());
+    assert!(c.len() > 0);
+    base.detect_with_cache(&x[..100], 44_100, 0, Some(0), &mut c)
+        .unwrap();
+    assert_eq!(c.len(), 0, "kare sığmasa da _check temizlemeli");
+    assert_eq!((c.hits(), c.misses()), (h, m), "sayaçlar korunur");
+
+    // Dart `_check` `minAnalysisHz`/`maxAnalysisHz`'i İZLEMEZ: bant kenarları bunlara bağlı
+    // olduğu hâlde bayat kareler yeniden kullanılır. Dart davranışı OLDUĞU GİBİ taşınır (biri
+    // "düzeltirse" eşitlik bozulur); bu test o kararı sabitler.
+    let mut c = OnsetFrameCache::default();
+    base.detect_with_cache(window, sr, 0, Some(0), &mut c)
+        .unwrap();
+    let m = c.misses();
+    OnsetDetector::new(OnsetConfig {
+        min_analysis_hz: 50.0,
+        max_analysis_hz: 3000.0,
+        ..OnsetConfig::default()
+    })
+    .detect_with_cache(window, sr, 0, Some(0), &mut c)
+    .unwrap();
+    assert_eq!((c.hits(), c.misses()), (m, m), "min/maxHz izlenmez (Dart)");
 }
 
 /// Çıkarma: yalnız `_put`ta, `key - maxFrames` ve altı silinir (`k <= cut`); `max_frames ≤ 0`
@@ -336,11 +364,17 @@ fn eviction_bounds_the_cache_and_never_changes_results() {
         let mut c = OnsetFrameCache::new(max);
         let got = d.detect_with_cache(window, sr, 0, Some(0), &mut c).unwrap();
         assert_bits_equal(&plain, &got, &format!("max_frames={max}"));
-        assert!(
-            (c.len() as i64) <= max.max(1),
-            "max_frames={max}: {} kare",
-            c.len()
-        );
+        // Tek pencere, anahtarlar artan: `max ≤ 0` HER eklemede kendi karesini de siler (len 0);
+        // `max ≥ 1` iken `key - max` ve altı silindiğinden en çok `max` kare kalır.
+        if max <= 0 {
+            assert_eq!(c.len(), 0, "max_frames={max}: kendi karesini de silmeli");
+        } else {
+            assert!(
+                (c.len() as i64) <= max,
+                "max_frames={max}: {} kare",
+                c.len()
+            );
+        }
     }
 }
 
@@ -358,7 +392,11 @@ fn detect_row<'a>(onset: &'a Value, input: &str, variant: &str) -> &'a Value {
 /// `round` yarı-eşitliği: 48 kHz'de ofset ≡ 3 (mod 6) ise `merkez·1e6/sr` TAM `.5` düşer
 /// (merkez = ofset + i·288 + 1104 ≡ 3 mod 6 ⇒ merkez·125/6 = k + ½). Dart `round` yarıyı
 /// sıfırdan UZAĞA yuvarlar; `round_ties_even` bir µs aşağı düşerdi. Satırların gerçekten
-/// yarı-eşitlik içerdiği oracle zamanlarından yeniden kurularak doğrulanır.
+/// yarı-eşitlik içerdiği oracle zamanlarından yeniden kurularak doğrulanır. Bu test Rust'ı
+/// ÇAĞIRMAZ (altın satırın anlamını sabitler); Rust ≡ Dart karşılaştırmasını `r3_onset.rs`
+/// `detect_matches_every_dart_oracle_case_with_exact_times` manifestteki TÜM detect satırlarında
+/// (bu 4 satır dahil) yapar. `abs-neg9` yarı-eşitlikleri tek µs (…187,5) düştüğü için
+/// `round_ties_even` ile aynı sonucu verir; ayrımı yalnız `abs-neg3` (…062,5 → 063) yapar.
 #[test]
 fn round_half_ties_are_in_the_golden_and_round_away_from_zero() {
     let onset = manifest_onset();
@@ -428,32 +466,35 @@ fn refractory_boundary_rows_pin_strict_less_than() {
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(32))]
 
-    /// Önbellekli ≡ önbelleksiz (BİT), akışa sabit ızgarada, her çıkarma sınırında ve
-    /// tamamen rastgele pencere başlangıçlarında; önbellek `max_frames` ile sınırlı kalır.
+    /// Önbellekli ≡ önbelleksiz (BİT), akışa sabit ızgarada (NEGATİF `absoluteStartSample`
+    /// dahil), her çıkarma sınırında ve rastgele pencere/adım değerlerinde. NOT: `len ≤ max`
+    /// değişmezi burada YOKTUR — Dart'ta da pencere önbellekten geniş ve adım küçükse eski
+    /// anahtarlar yeniden eklenirken `len > max` kalabilir (çıkarma yalnız `k <= key - max`).
     #[test]
     fn cached_equals_uncached_for_random_sliding_windows(
-        x in proptest::collection::vec(-1.0_f64..1.0, 3000..9000),
-        buffer in 1500_usize..3000,
+        x in proptest::collection::vec(-1.0_f64..1.0, 4500..9000),
+        buffer in 2500_usize..4000,
         step in 100_usize..1500,
         max in -2_i64..40,
-        sr in prop::sample::select(vec![8000_i64, 16_000, 22_050]),
+        abs0 in -50_000_i64..50_000,
+        sr in prop::sample::select(vec![8000_i64, 16_000, 22_050, 44_100, 48_000]),
     ) {
         let d = OnsetDetector::default();
         let mut cache = OnsetFrameCache::new(max);
         let mut t = buffer;
         while t <= x.len() {
             let a = t - buffer;
+            let abs = abs0 + a as i64;
             let window = &x[a..t];
-            let plain = d.detect(window, sr, 5, Some(a as i64)).unwrap();
+            let plain = d.detect(window, sr, 5, Some(abs)).unwrap();
             let cached = d
-                .detect_with_cache(window, sr, 5, Some(a as i64), &mut cache)
+                .detect_with_cache(window, sr, 5, Some(abs), &mut cache)
                 .unwrap();
             prop_assert_eq!(plain.len(), cached.len());
             for (p, q) in plain.iter().zip(&cached) {
                 prop_assert_eq!(p.t_us, q.t_us);
                 prop_assert_eq!(p.strength.to_bits(), q.strength.to_bits());
             }
-            prop_assert!((cache.len() as i64) <= max.max(1));
             t += step;
         }
     }
