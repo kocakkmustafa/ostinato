@@ -14,8 +14,15 @@
 // `burst-v1` (Rust birebir yeniden yazar):
 //   rng: xorshift64*  (x ^= x>>>12; x ^= x<<25; x ^= x>>>27; u = x * 0x2545F4914F6CDD1D, 64 bit sarar;
 //        seed 0 → 0x9E3779B97F4A7C15), birim = (u>>>11) * 2^-53  ([0,1) tam f64)
-//   her örnek i: noise = 2*birim - 1 ÇEKİLİR; i bir onset örneğiyse env = amp (onset örneği =
-//        (ms * sampleRate) ~/ 1000); x[i] = (env + 0.001) * noise; env *= decay.
+//   her örnek i: noise = 2*birim - 1 ÇEKİLİR (onset olsun olmasın); i bir onset örneğiyse
+//        env = amp (onset örneği = (ms * sampleRate) ~/ 1000; aynı örneğe düşen birden çok onset
+//        TEK sayılır; `samples` dışı onset örneği yok sayılır); x[i] = (env + 0.001) * noise;
+//        env *= decay.
+//   Ek belirsizlik notları (Rust yazan için):
+//     • rng durumu, çarpımdan ÖNCEKİ x'tir; `x * 0x2545F4914F6CDD1D` yalnız ÇIKTIDIR.
+//     • seed negatif olabilir (Dart int işaretli): Rust aynı 64 biti u64 olarak yeniden yorumlar.
+//     • `sha256F64` = f64 dizisinin little-endian baytları; NaN bit kalıbı 0x7FF8000000000000.
+//     • YALNIZ çarpma/toplama: Rust'ta `mul_add` (FMA) KULLANILMAZ.
 part of 'rust_parity_export.dart';
 
 /// `burst-v1` rastgele sayı üreteci (xorshift64*).
@@ -532,6 +539,9 @@ Map<String, dynamic> _onset(_Builder b) {
       'absoluteStartSample': abs,
       'useCache': useCache,
       'requiredSamples': required,
+      // useCache: attacks() ve lastUsableAttack() TEK önbelleği paylaşır (ikinci çağrı
+      // aynı kareleri yeniden kullanır → hits > 0); isabet/ıskalama kaydedilir.
+      'sharedCache': useCache,
       ..._guard(() {
         final cache = useCache ? OnsetFrameCache() : null;
         final attacks = loc.attacks(
@@ -545,11 +555,13 @@ Map<String, dynamic> _onset(_Builder b) {
           inp.sampleRate,
           requiredSamples: required,
           absoluteStartSample: abs,
-          cache: useCache ? OnsetFrameCache() : null,
+          cache: cache,
         );
         return {
           'attacks': attacks,
           'lastUsable': {'required': required, 'value': last},
+          if (cache != null) 'hits': cache.hits,
+          if (cache != null) 'misses': cache.misses,
         };
       }),
     });
@@ -642,8 +654,14 @@ Map<String, dynamic> _onset(_Builder b) {
     'quantization': 'i16: x = k / 32768; oracle nicemli veride koşar',
     'generators': {
       'burst-v1':
-          'xorshift64* (seed 0 → 0x9E3779B97F4A7C15), birim=(u>>>11)*2^-53; örnek başına '
-          'noise=2*birim-1; onset örneği=(ms*sr)~/1000 → env=amp; x=(env+0.001)*noise; env*=decay',
+          'xorshift64* (64 bit sarar; seed 0 → 0x9E3779B97F4A7C15; seed negatif olabilir: '
+          'Dart int işaretli, Rust u64 olarak yeniden yorumlar); durum x: x^=x>>>12; x^=x<<25; '
+          'x^=x>>>27; durum=x; çıktı u = x * 0x2545F4914F6CDD1D (çarpımdan ÖNCEKİ x durum olarak '
+          'saklanır, çarpım yalnız çıktıdır); birim=(u>>>11)*2^-53; örnek başına noise=2*birim-1 '
+          'ÇEKİLİR (onset olsun olmasın); onset örneği=(ms*sr)~/1000 → env=amp (aynı örneğe '
+          'düşen birden çok onset TEK sayılır; samples dışı onset örneği yok sayılır); '
+          'x=(env+0.001)*noise; env*=decay. Yalnız çarpma/toplama: Rust\'ta mul_add KULLANILMAZ. '
+          'sha256F64: f64 dizisinin little-endian baytları; NaN kalıbı 0x7FF8000000000000.',
       'nonfinite-burst-v1': 'burst-v1 + x[nanAt]=NaN, x[infAt]=+Inf',
     },
     'inputFileBytes': fileBytes,
