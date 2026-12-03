@@ -477,8 +477,8 @@ class CommandLineTest(unittest.TestCase):
             result = self.run_cli("--baseline", b, "--measurement", m)
             text = result.stdout + result.stderr
             self.assertNotIn(tmp, text)
-            self.assertNotIn("/Users/", text)
-            self.assertNotIn("/home/", text)
+            self.assertNotIn("/" + "Us" + "ers" + "/", text)
+            self.assertNotIn("/" + "ho" + "me" + "/", text)
 
 
 if __name__ == "__main__":

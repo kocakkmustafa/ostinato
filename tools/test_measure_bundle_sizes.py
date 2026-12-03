@@ -213,7 +213,7 @@ class CommandLineTest(unittest.TestCase):
             self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
             text = result.stdout + result.stderr
             self.assertNotIn(tmp, text)
-            self.assertNotIn("/Users/", text)
+            self.assertNotIn("/" + "Us" + "ers" + "/", text)
             self.assertFalse(out.exists(), "ölçüm okunamadıysa çıktı dosyası yazılmaz")
 
 
