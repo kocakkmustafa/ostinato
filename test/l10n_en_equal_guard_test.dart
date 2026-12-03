@@ -10,9 +10,27 @@ import 'package:flutter_test/flutter_test.dart';
 /// (`hindi_catalog_script_test.dart`) and is not scanned here.
 ///
 /// Class `unrun` = still waiting for a native-speaker review (OST-261). It is
-/// a visible debt, not a legitimate equality. Its cell count is pinned below
-/// and may only go DOWN: add a row and this test is red.
-const int unrunCellCeiling = 4;
+/// a visible debt, not a legitimate equality.
+///
+/// Ratchet: the cell count of EVERY class and the exact `unrun` cell set are
+/// pinned below. A new untranslated cell (under any class label), a class
+/// switch, or a swapped `unrun` cell turns this test red until these numbers
+/// are edited on purpose in review. Numbers only go DOWN: when a cell gets
+/// translated its row entry goes away and the pinned number is lowered.
+const Map<String, int> pinnedCellCounts = {
+  'ad': 157,
+  'ortak': 75,
+  'vocal': 44,
+  'unrun': 4,
+};
+
+/// `lang:key` cells that wait for a native review (OST-261). Only shrinks.
+const Set<String> pinnedUnrunCells = {
+  'de:dfcee4024c2ffeb4',
+  'es-419:dfcee4024c2ffeb4',
+  'pt-BR:dfcee4024c2ffeb4',
+  'pt-BR:a8990d12c5d933b1',
+};
 
 const _classes = {'ad', 'ortak', 'vocal', 'unrun'};
 final _latinWord = RegExp(r'[A-Za-z]{4,}');
@@ -34,39 +52,54 @@ Set<String> enEqualCells(
 List<String> violations(
   Map<String, dynamic> en,
   Map<String, Map<String, dynamic>> catalogs,
-  List<Map<String, dynamic>> rows,
-) {
+  List<Map<String, dynamic>> rows, {
+  Map<String, int> counts = pinnedCellCounts,
+  Set<String> unrunCells = pinnedUnrunCells,
+}) {
   final out = <String>[];
   final same = enEqualCells(en, catalogs);
-  final listed = <String, String>{}; // cell -> class
-  var unrun = 0;
+  final listed = <String>{};
+  final perClass = <String, int>{for (final c in _classes) c: 0};
+  final unrunSeen = <String>{};
   for (final r in rows) {
     final cls = r['sinif'] as String?;
     final key = r['anahtar'] as String;
+    final langs = (r['diller'] as List).cast<String>();
     if (!_classes.contains(cls)) out.add('$key: bilinmeyen sınıf $cls');
     if (((r['gerekce'] as String?) ?? '').trim().length < 10) {
       out.add('$key: gerekçe yok');
     }
+    if (langs.isEmpty) out.add('$key: boş diller listesi');
+    if (r['metin'] != en[key]) out.add('$key: metin en kaynağıyla uyuşmuyor');
     if (cls == 'unrun' && r['bilet'] != 'OST-261') {
       out.add('$key: unrun satırı bilet atfı (OST-261) ister');
     }
-    for (final l in (r['diller'] as List).cast<String>()) {
+    for (final l in langs) {
       final cell = '$l:$key';
       if (!same.contains(cell)) {
         out.add('$cell: listede ama artık EN ile aynı değil, satırdan çıkar');
       }
-      if (listed.containsKey(cell)) out.add('$cell: iki satırda');
-      listed[cell] = cls ?? '';
-      if (cls == 'unrun') unrun++;
+      if (!listed.add(cell)) out.add('$cell: iki satırda');
+      if (perClass.containsKey(cls)) perClass[cls!] = perClass[cls]! + 1;
+      if (cls == 'unrun') unrunSeen.add(cell);
     }
   }
-  for (final cell in same.difference(listed.keys.toSet())) {
+  for (final cell in same.difference(listed)) {
     out.add('$cell: çevrilmemiş görünüyor, listede yok');
   }
-  if (unrun != unrunCellCeiling) {
+  for (final cell in unrunSeen.difference(unrunCells)) {
+    out.add('$cell: yeni unrun hücresi, sabit kümede yok (yalnız inebilir)');
+  }
+  for (final cell in unrunCells.difference(unrunSeen)) {
     out.add(
-      'unrun hücre sayısı $unrun, sabit $unrunCellCeiling (yalnız inebilir)',
+      '$cell: sabit unrun hücresi artık unrun satırında yok; '
+      'çevrildiyse sabit kümeden ve sayıdan düş',
     );
+  }
+  for (final e in counts.entries) {
+    if (perClass[e.key] != e.value) {
+      out.add('${e.key} hücre sayısı ${perClass[e.key]}, sabit ${e.value}');
+    }
   }
   return out;
 }
@@ -104,81 +137,141 @@ void main() {
       'k1': 'Lesson plan',
       'k2': 'Bluetooth',
       'k3': 'Hello',
+      'k4': 'Metronome',
     };
-    Map<String, Map<String, dynamic>> synCats(Map<String, dynamic> de) => {
-      'de': de,
+    Map<String, Map<String, dynamic>> de(Map<String, dynamic> values) => {
+      'de': values,
     };
-    List<Map<String, dynamic>> synRows({int unrun = 0}) => [
-      {
-        'anahtar': 'k2',
-        'sinif': 'ad',
-        'diller': ['de'],
-        'gerekce': 'marka adı, çevrilmez',
-      },
-      if (unrun > 0)
-        {
-          'anahtar': 'k1',
-          'sinif': 'unrun',
-          'diller': ['de'],
-          'gerekce': 'anadil bekliyor, çeviri adayı',
-          'bilet': 'OST-261',
-        },
-    ];
+    final translated = {
+      'k1': 'Lektionsplan',
+      'k2': 'Bluetooth',
+      'k3': 'Hallo',
+      'k4': 'Metronom',
+    };
+    Map<String, dynamic> row(
+      String key,
+      String cls, {
+      List<String> langs = const ['de'],
+    }) => {
+      'anahtar': key,
+      'sinif': cls,
+      'diller': langs,
+      'metin': synEn[key],
+      'gerekce': 'sentetik gerekçe, yeterince uzun',
+      if (cls == 'unrun') 'bilet': 'OST-261',
+    };
+    // Pinned numbers of the synthetic world: 1 `ad` cell (k2), 1 unrun (k1).
+    const counts = {'ad': 1, 'ortak': 0, 'vocal': 0, 'unrun': 1};
+    const unrun = {'de:k1'};
+    List<String> run(
+      Map<String, dynamic> values,
+      List<Map<String, dynamic>> rows, {
+      Map<String, int> pin = counts,
+      Set<String> pinUnrun = unrun,
+    }) =>
+        violations(synEn, de(values), rows, counts: pin, unrunCells: pinUnrun);
+
+    test('baseline: listed + pinned world is green', () {
+      expect(
+        run(
+          {...translated, 'k1': 'Lesson plan'},
+          [row('k2', 'ad'), row('k1', 'unrun')],
+        ),
+        isEmpty,
+      );
+    });
 
     test('untranslated string outside the list is red', () {
-      final v = violations(
-        synEn,
-        synCats({'k1': 'Lesson plan', 'k2': 'Bluetooth', 'k3': 'Hallo'}),
-        synRows(),
+      final v = run(
+        {...translated, 'k1': 'Lesson plan', 'k4': 'Metronome'},
+        [row('k2', 'ad'), row('k1', 'unrun')],
       );
       expect(
-        v.any((m) => m.contains('de:k1') && m.contains('listede yok')),
+        v.any((m) => m.contains('de:k4') && m.contains('listede yok')),
         isTrue,
       );
     });
 
-    test('translated string needs no entry', () {
-      final v = violations(
-        synEn,
-        synCats({'k1': 'Lektionsplan', 'k2': 'Bluetooth', 'k3': 'Hallo'}),
-        synRows(),
-      );
-      expect(v.where((m) => !m.contains('unrun')), isEmpty);
-    });
-
     test('stale list entry (now translated) is red', () {
-      final v = violations(
-        synEn,
-        synCats({'k1': 'Lektionsplan', 'k2': 'Blauzahn', 'k3': 'Hallo'}),
-        synRows(),
+      final v = run(
+        {...translated, 'k1': 'Lesson plan', 'k2': 'Blauzahn'},
+        [row('k2', 'ad'), row('k1', 'unrun')],
       );
       expect(v.any((m) => m.contains('de:k2') && m.contains('çıkar')), isTrue);
     });
 
-    test('a new unrun row breaks the ceiling (ratchet bites)', () {
-      final v = violations(
-        synEn,
-        synCats({'k1': 'Lesson plan', 'k2': 'Bluetooth', 'k3': 'Hallo'}),
-        synRows(unrun: 1),
+    test('new cell hidden under an `ad` label breaks the class count', () {
+      final v = run(
+        {...translated, 'k1': 'Lesson plan', 'k4': 'Metronome'},
+        [row('k2', 'ad'), row('k1', 'unrun'), row('k4', 'ad')],
       );
-      expect(v.any((m) => m.contains('unrun hücre sayısı 1')), isTrue);
+      expect(v, ['ad hücre sayısı 2, sabit 1']);
     });
 
-    test('row without reason or class is red', () {
-      final v = violations(
-        synEn,
-        synCats({'k1': 'Lektionsplan', 'k2': 'Bluetooth', 'k3': 'Hallo'}),
-        [
-          {
-            'anahtar': 'k2',
-            'sinif': 'serbest',
-            'diller': ['de'],
-            'gerekce': '',
-          },
-        ],
+    test('new unrun row is red (not in the pinned set, count up)', () {
+      final v = run(
+        {...translated, 'k1': 'Lesson plan', 'k4': 'Metronome'},
+        [row('k2', 'ad'), row('k1', 'unrun'), row('k4', 'unrun')],
       );
+      expect(
+        v.any((m) => m.contains('de:k4') && m.contains('yeni unrun')),
+        isTrue,
+      );
+      expect(v.any((m) => m.contains('unrun hücre sayısı 2')), isTrue);
+    });
+
+    test('swapping an unrun cell at the same count is red', () {
+      final v = run(
+        {...translated, 'k1': 'Lektionsplan', 'k4': 'Metronome'},
+        [row('k2', 'ad'), row('k4', 'unrun')],
+      );
+      expect(
+        v.any((m) => m.contains('de:k4') && m.contains('yeni unrun')),
+        isTrue,
+      );
+      expect(
+        v.any((m) => m.contains('de:k1') && m.contains('sabit unrun')),
+        isTrue,
+      );
+    });
+
+    test('moving an unrun cell to another class is red', () {
+      final v = run(
+        {...translated, 'k1': 'Lesson plan'},
+        [row('k2', 'ad'), row('k1', 'ortak')],
+      );
+      expect(
+        v.any((m) => m.contains('de:k1') && m.contains('sabit unrun')),
+        isTrue,
+      );
+      expect(v.any((m) => m.contains('ortak hücre sayısı 1')), isTrue);
+    });
+
+    test('row without class, reason, languages or matching text is red', () {
+      final v = run(translated, [
+        {
+          'anahtar': 'k2',
+          'sinif': 'serbest',
+          'diller': <String>[],
+          'metin': 'başka',
+          'gerekce': '',
+        },
+      ]);
       expect(v.any((m) => m.contains('bilinmeyen sınıf')), isTrue);
       expect(v.any((m) => m.contains('gerekçe yok')), isTrue);
+      expect(v.any((m) => m.contains('boş diller')), isTrue);
+      expect(v.any((m) => m.contains('uyuşmuyor')), isTrue);
+    });
+
+    test('same cell in two rows is red', () {
+      final v = run(
+        {...translated, 'k1': 'Lesson plan'},
+        [row('k2', 'ad'), row('k2', 'ortak'), row('k1', 'unrun')],
+      );
+      expect(
+        v.any((m) => m.contains('de:k2') && m.contains('iki satırda')),
+        isTrue,
+      );
     });
   });
 }
