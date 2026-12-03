@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "pt-BR",
   "messages": {
+    "74f787f32c326744": "Exercícios que foram difíceis para você",
+    "cbeaebfef318d29c": "{v0}: nas suas últimas práticas, {v1} de {v2} estavam certos na primeira tentativa",
+    "4178d8d6a03ba9bf": "Praticar de novo",
+    "219ce25cb4039fa8": "Leva em conta apenas as suas últimas práticas neste dispositivo.",
+    "03a9c9d0305105db": "Praticar de novo: {v0}",
     "bd578c245c114e29": "Redefinir o progresso das lições",
     "90b487f4807cc85a": "Remove do aparelho o seu progresso nas lições e as suas autoverificações. Isso não pode ser desfeito. Sua conta não é afetada.",
     "f63ce9239c63f84f": "Redefinir progresso",

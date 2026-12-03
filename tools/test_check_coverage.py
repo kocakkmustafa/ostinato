@@ -535,6 +535,7 @@ class CheckCoverageTest(unittest.TestCase):
     # yöntem eklenirse) ya da yeni sabit dosya girerse bu test KIRMIZI olur ve liste değişikliği PR'da gözle görülür;
     # kuralı gevşeten ya da yanlışlıkla genişleten bir değişiklik de burada yakalanır.
     CONST_TEXT_FILES = (
+        "lib/app/course/ear_weak_points_copy.dart",
         "lib/app/device_accuracy_copy.dart",
         "lib/app/drill/drill_copy.dart",
         "lib/app/membership_copy.dart",
