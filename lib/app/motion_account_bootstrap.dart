@@ -58,6 +58,10 @@ typedef MotionRuntimeInitializer =
       LocalStorage? sessionStorage,
     });
 
+/// Session-store events are fixed lowercase codes, never a value (OST-058).
+@visibleForTesting
+void logSessionStoreEvent(String code) => debugPrint('session_store: $code');
+
 /// The production starter (OST-058): the session lives in the
 /// Keychain/Keystore-backed store; null (unsupported platform, empty URL, or
 /// any doubt) keeps Supabase's own default.
@@ -72,7 +76,7 @@ Future<MotionAccountRuntime> startMotionRuntime({
   final sessionStorage = await createOstinatoSessionStorage(
     supabaseUrl: _url,
     marker: SessionInstallMarker(directory: supportRoot),
-    onEvent: (code) => debugPrint('session_store: $code'),
+    onEvent: logSessionStoreEvent,
   );
   return initialize(
     url: _url,

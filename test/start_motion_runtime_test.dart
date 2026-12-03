@@ -4,6 +4,7 @@
 // i.e. `sessionStorage` is null.
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
@@ -13,6 +14,15 @@ void main() {
   late Directory dir;
   setUp(() => dir = Directory.systemTemp.createTempSync('ost058_start'));
   tearDown(() => dir.deleteSync(recursive: true));
+
+  test('session-store events are logged as the fixed code only', () {
+    final lines = <String?>[];
+    final original = debugPrint;
+    debugPrint = (String? message, {int? wrapWidth}) => lines.add(message);
+    addTearDown(() => debugPrint = original);
+    logSessionStoreEvent('marker_write_failed');
+    expect(lines, ['session_store: marker_write_failed']);
+  });
 
   test('host without a secure store: Core gets no sessionStorage (default)',
       () async {
