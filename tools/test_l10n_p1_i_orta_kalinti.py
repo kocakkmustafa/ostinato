@@ -1,0 +1,68 @@
+"""OST-103 P1 küme I: P1 çapraz doğrulamasının ORTA kalıntıları (4 hücre; ayrı gözden geçiren ONAY).
+
+- 50379b16cb3e91c2 (mikrofon kapanışı bekleyen durum metni; kaynak "…without starting a new recording."):
+  it "nuova osservazione con il microfono" ve ja "新しいマイク観察" kaynaktaki "recording" terimini bozuyordu →
+  it "nuova registrazione", ja "新しい録音" (katalogun öteki 11 dili "kayıt/capture" karşılığını zaten veriyor).
+- 91d1a448673aff22 (kaynak: "Position linking becomes a large stretch…" = sorun TESPİTİ): ko düz eylem cümlesiydi
+  ("…큰 벌림으로 포지션을 연결합니다") → betim ("…크게 벌리는 동작이 됩니다").
+- b5a6de44a2647f38 hi: "louder" için "ज़्यादा ज़ोर" (güç/baskı okunur) → "ज़्यादा तेज़ आवाज़".
+Bekçi: onaylı hücrede metin TAM olarak onaylı değerdir; eski kalıp YOKTUR. Anadil incelemesi YAPILMADI (UNRUN).
+"""
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+L10N = ROOT / "assets" / "l10n"
+
+
+def _load(lang):
+    return json.loads((L10N / f"{lang}.json").read_text(encoding="utf-8"))["messages"]
+
+
+def _text(value):
+    return value if isinstance(value, str) else " ".join(value.values())
+
+
+# (dil, kimlik) -> (onaylı TAM değer, değerde bulunmaması gereken eski kalıp)
+HUCRE = {
+    ("it", "50379b16cb3e91c2"): (
+        "La chiusura del microfono è ancora in corso oppure manca una conferma finale. "
+        "L’acquisizione resta disattivata. Aggiorna lo stato senza avviare una nuova registrazione.",
+        "osservazione",
+    ),
+    ("ja", "50379b16cb3e91c2"): (
+        "マイクを閉じる処理が続いているか、最終的な完了報告がありません。音声の取得は無効のままです。"
+        "新しい録音を始めずに状態を更新してください。",
+        "マイク観察",
+    ),
+    ("ko", "91d1a448673aff22"): (
+        "포지션 연결이 손을 떼거나 옮기지 않은 채 크게 벌리는 동작이 됩니다.",
+        "연결합니다",
+    ),
+    ("hi", "b5a6de44a2647f38"): (
+        "हर सेटअप में खुले तार की हल्की ध्वनि की तुलना करें; ज़्यादा तेज़ आवाज़ को बेहतर आसन के बराबर न मानें।",
+        "ज़्यादा ज़ोर",
+    ),
+}
+
+
+class OrtaKalinti(unittest.TestCase):
+    def test_kimlikler_katalogda(self):
+        for lang, mid in sorted(HUCRE):
+            with self.subTest(lang=lang, id=mid):
+                self.assertIn(mid, _load(lang), f"{lang}: {mid} katalogda yok")
+
+    def test_onayli_deger(self):
+        for (lang, mid), (deger, _) in sorted(HUCRE.items()):
+            with self.subTest(lang=lang, id=mid):
+                self.assertEqual(_text(_load(lang)[mid]), deger, f"{lang}/{mid}: onaylı değer değil")
+
+    def test_eski_kalip_yok(self):
+        for (lang, mid), (_, bad) in sorted(HUCRE.items()):
+            with self.subTest(lang=lang, id=mid):
+                self.assertNotIn(bad, _text(_load(lang)[mid]), f"{lang}/{mid}: eski kalıp '{bad}'")
+
+
+if __name__ == "__main__":
+    unittest.main()

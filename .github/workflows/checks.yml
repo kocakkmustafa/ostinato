@@ -40,7 +40,7 @@ jobs:
       # görünür; jeton salt-okunur ve yalnız herkese açık motion-core içindir, fork PR'larına secret verilmez.
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           # OST-128: "değişen satır kapsaması" adımı `origin/<taban>...HEAD` farkını okur; sığ klonda taban
@@ -71,7 +71,7 @@ jobs:
         # Not (2026-12-03): motion-core şu an herkese açık depodur; bu adım
         # yalnız jeton tanımlıysa çalışır, iş ve kapı davranışı değişmez.
         # pubspec.yaml motion_core/motion_camera'yı bir git
-        # deposundan çekiyor (kocakkmustafa/motion-core). actions/checkout@v4'ün
+        # deposundan çekiyor (kocakkmustafa/motion-core). actions/checkout'un
         # verdiği GITHUB_TOKEN yalnız BU depoya scope'lu, motion-core'u
         # klonlayamaz (tarihsel not: depo özel iken aile emsali Lissom L-351,
         # Gravita G-266, jablab JAB-P0-004 — hepsi aynı "could not read
@@ -186,7 +186,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           # DEFTER tazeliği kapısı git geçmişini okur (sığ klon = VAKUM).
@@ -203,7 +203,7 @@ jobs:
       # gates işindeki AYNI iş düzeyi env — gerekçe orada.
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
@@ -293,7 +293,7 @@ jobs:
       # gates işindeki AYNI iş düzeyi env — gerekçe orada.
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
@@ -366,7 +366,7 @@ jobs:
       # gates işindeki AYNI iş düzeyi env — gerekçe orada.
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)

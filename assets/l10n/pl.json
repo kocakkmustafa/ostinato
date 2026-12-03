@@ -1989,7 +1989,7 @@
     "bdeecf247e6de479": "Runda ćwiczebna — próg jest mierzony w pełnym przejściu",
     "24776b72bbc4006f": "To nie Twój wynik — mikrofon się zawiesił. Sprawdźmy ustawienia i spróbujmy jeszcze raz.",
     "dd5894be12715ba1": "osiągnięty",
-    "bda34aee58dc3145": "jeszcze nieosiągnięty",
+    "bda34aee58dc3145": "nieosiągnięty",
     "a783fdd361bc032e": "Przejście zostało zatrzymane przed końcem.",
     "94ca2cdcab3acc8c": "Pętla była włączona.",
     "cc1a4842c184c8ed": "„Poczekaj na mnie” było włączone.",
@@ -11740,6 +11740,8 @@
     "5b8399654150300d": "Ćwiczenie wstrzymane. Czas spędzony poza aplikacją nie jest liczony.",
     "5725c634121545bf": "Kontynuuj od początku tego taktu",
     "d6afd29f1b1cdfbe": "Zacznij od nowa",
-    "e4303632be4de254": "Zatrzymaj i sprawdź konfigurację"
+    "e4303632be4de254": "Zatrzymaj i sprawdź konfigurację",
+    "ac1e3e5f99cd2f3c": "Zakupy odbywają się przez App Store lub Google Play, więc o zwrot pieniędzy prosisz w tym sklepie, a o wyniku decyduje sklep. Ta uwaga nie zmienia ceny ani warunków Twojej subskrypcji.",
+    "e61caaf1b554890f": "Poproś o zwrot w sklepie"
   }
 }

@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:d3dd2bdc-56e6-53c2-bad3-1daaa3933f7f",
+ "serialNumber": "urn:uuid:18a3d69e-21f9-5e73-a20b-80dbd124637c",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "5149a589bb2ca00c45c3dfd22ce63a574dc59769b0d134efd624b3b2fd283c1d"
+    "value": "828d2ef68df55e9f72a5f727db9f165ec1886ee9f9da970e53e57373a3383e00"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -824,41 +824,6 @@
     {
      "license": {
       "id": "BSD-3-Clause"
-     }
-    }
-   ]
-  },
-  {
-   "type": "library",
-   "bom-ref": "pkg:pub/cupertino_icons@1.0.9",
-   "name": "cupertino_icons",
-   "version": "1.0.9",
-   "purl": "pkg:pub/cupertino_icons@1.0.9",
-   "scope": "required",
-   "properties": [
-    {
-     "name": "ostinato:ecosystem",
-     "value": "pub"
-    },
-    {
-     "name": "ostinato:source",
-     "value": "hosted"
-    },
-    {
-     "name": "ostinato:dependency-kind",
-     "value": "direct main"
-    }
-   ],
-   "hashes": [
-    {
-     "alg": "SHA-256",
-     "content": "41e005c33bd814be4d3096aff55b1908d419fde52ca656c8c47719ec745873cd"
-    }
-   ],
-   "licenses": [
-    {
-     "license": {
-      "id": "MIT"
      }
     }
    ]
