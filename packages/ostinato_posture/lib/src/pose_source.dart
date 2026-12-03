@@ -32,7 +32,8 @@ abstract interface class PoseSource {
   /// Neden ölçümden AYRI akış: bunlar postür hakkında bir şey söylemez, HATTIN
   /// kendisi hakkında söyler. Değerlendiriciye taşımak, ölçüm mantığını izin
   /// diyalogları hakkında bilgi sahibi yapardı. Kamera bu akışı doldurur;
-  /// sahte kaynak yalnız `Starting` yayar.
+  /// [FakePoseSource] bu akışa HİÇBİR hâl yaymaz (sessizdir: yalnız ölçüm
+  /// kareleri üretir); verilen tek hâli yayan kaynak [StaticStatusSource]tur.
   Stream<SurfaceState> get status;
 
   Future<void> start();

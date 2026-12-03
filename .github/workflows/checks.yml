@@ -42,6 +42,10 @@ jobs:
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          # OST-128: "değişen satır kapsaması" adımı `origin/<taban>...HEAD` farkını okur; sığ klonda taban
+          # yoktur (adım o zaman KIRMIZI olur, sessiz yeşil vermez). Tam geçmiş bu yüzden.
+          fetch-depth: 0
 
       - name: Pub önbelleği (kilit dosyalarının özetiyle; DEN-KT-32)
         # `flutter-action`ın kendi `cache:` girdisi İÇERDE sabitsiz `actions/cache@v5` etiketi çağırır;
@@ -160,6 +164,20 @@ jobs:
         run: |
           (cd packages/ostinato_posture && flutter test --coverage)
           python3 tools/check_coverage.py ostinato_posture packages/ostinato_posture/coverage/lcov.info
+
+      - name: Değişen satır kapsaması (PR; her paket ≥ %80, OST-128)
+        # Yalnız pull_request: taban = PR'ın birleşeceği dal (origin/<base_ref>), fark `origin/<base>...HEAD`
+        # (merge-base'e göre PR'ın eklediği satırlar). main'e push'ta ATLANIR: o commit zaten PR'ında
+        # denetlendi ve push'ta "önceki commit" tabanı güvenilir değil (zorla itme/ilk dal) — atlama bilinçli.
+        # Taban bulunamazsa (git hatası) tools/check_coverage.py 2 verir: KIRMIZI, yeşil sayılmaz.
+        # Paket asgarisi (%80) ve LF−LH/taban kuralları yukarıdaki adımlarda; burası yalnız ekler.
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          python3 tools/check_coverage.py app coverage/lcov.info --diff "origin/${BASE_REF}"
+          python3 tools/check_coverage.py ostinato_audio packages/ostinato_audio/coverage/lcov.info --diff "origin/${BASE_REF}"
+          python3 tools/check_coverage.py ostinato_posture packages/ostinato_posture/coverage/lcov.info --diff "origin/${BASE_REF}"
 
   gates-py:
     name: Python kapıları — hızlı küme (run_gates.sh --set py; OST-117)
