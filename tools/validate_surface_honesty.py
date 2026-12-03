@@ -70,6 +70,9 @@ from surface_context import (body_side_allowed, dart_hand_context,
 # Anlamı regex'lemek bu deliği KAPATMAZ, kapatılmış GÖSTERİR — ki bu
 # deliğin kendisinden kötüdür (`H-23`). Bu yüzden liste GENİŞLETİLMEDİ;
 # yalnız sınırı adıyla yazıldı.
+# (OST-214, 2026-12-03 — Yönetim bileti: bu beyan yerinde durur; yalnız "yet/henüz"
+# karşılıkları, o kelimenin OLUMSUZLUKLA kurduğu kalıplara göre it/pl/ar/hi/es/pt/de
+# için sıkılaştırıldı; anlam regex'lenmedi, sınır yine kelime düzeyindedir.)
 PROMISE_PATTERNS = [
     (r"\byet\b", "yet"),
     (r"\bcoming soon\b", "coming soon"),
@@ -106,7 +109,8 @@ PROMISE_PATTERNS = [
     # ar "بعد" yalnız cümle/yan cümle SONUNDA "henüz"dür ("بعد الدرس" = dersten sonra, susar).
     (r"قريبا|قريباً|قريبًا|حاليا|حالياً|لاحقا|لاحقاً|لم يتوفر بعد|(?<![؀-ۿ])بعد(?=[ \t]*(?:[.،؛!؟:,;)»\"”'\]]|\n|\Z))", "ar: قريبا/حاليا"),
     # hi "अभी" yalnız aynı yan cümlede olumsuzlukla (अभी … नहीं, अभी तक … नहीं) ya da "अभी के लिए".
-    (r"अभी(?:\s+तक)?[^.।!?,;\n]{0,40}?(?:नहीं|नही)|अभी के लिए|जल्द ही|फिलहाल|जल्दी ही", "hi: अभी/जल्द"),
+    # (virgülle bölünen olumsuzluk da sayılır: "अभी केवल X, … पर नहीं"; kısa olumsuzluk न/मत; "अभी बाकी".)
+    (r"अभी(?:\s+तक)?[^.।!?;\n]{0,60}?(?:नहीं|नही|(?<!\S)न(?!\S)|मत)|अभी बाकी|अभी के लिए|जल्द ही|फिलहाल|जल्दी ही", "hi: अभी/जल्द"),
 ]
 
 #: Gözden geçirilmiş ürün-durumu satırları (2026-11-04): dosya + TAM metin.
