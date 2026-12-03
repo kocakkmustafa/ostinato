@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:597e1acc-b78a-5f8c-a7ad-0bbe92eec4e2",
+ "serialNumber": "urn:uuid:7b5b56c3-6c18-5d15-a3f8-de116f5bc29c",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,11 +20,11 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "f5f84a9616cd6d93055b572a4cc99e7071d50d530d62796e08d13753399790a1"
+    "value": "5149a589bb2ca00c45c3dfd22ce63a574dc59769b0d134efd624b3b2fd283c1d"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
-    "value": "394a14f202a6eda43773801ec51bb9c16bc9d38667dab4137810086d886493e7"
+    "value": "d2c1c1d46059424b40619dddf698c641b9f288de2cf7aecd7cc1baac01a73e84"
    },
    {
     "name": "ostinato:input-sha256:android/app/build.gradle.kts",
@@ -970,6 +970,49 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:pub/ffi_leak_tracker@0.1.2",
+   "name": "ffi_leak_tracker",
+   "version": "0.1.2",
+   "purl": "pkg:pub/ffi_leak_tracker@0.1.2",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "4093d4ef9ca06ffe2786e73bfb25e22aa92112b9bb4ec941f11e3e6b61489a97"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:pub/file@7.0.1",
    "name": "file",
    "version": "7.0.1",
@@ -1226,6 +1269,240 @@
     {
      "license": {
       "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage@11.2.0",
+   "name": "flutter_secure_storage",
+   "version": "11.2.0",
+   "purl": "pkg:pub/flutter_secure_storage@11.2.0",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct main"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d4e1fb6b2cb524868929e78dc0282fa000554b22060fb53789dc481c9fc95bb8"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage_darwin@0.4.3",
+   "name": "flutter_secure_storage_darwin",
+   "version": "0.4.3",
+   "purl": "pkg:pub/flutter_secure_storage_darwin@0.4.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a031ceac9b070e62ef183cd7f7d1a8798ebde402d5049f0fe6eb3a51bd797a21"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage_linux@3.0.3",
+   "name": "flutter_secure_storage_linux",
+   "version": "3.0.3",
+   "purl": "pkg:pub/flutter_secure_storage_linux@3.0.3",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "linux"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "caa75bd78f017422912e3a904933113b2428eb79f981ac37acd2dd2a700458ea"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage_platform_interface@2.1.1",
+   "name": "flutter_secure_storage_platform_interface",
+   "version": "2.1.1",
+   "purl": "pkg:pub/flutter_secure_storage_platform_interface@2.1.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "64951127f001f546891c86f414972bf49ef2c4c8a4c92c65f5790cc0c9100045"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage_web@2.1.1",
+   "name": "flutter_secure_storage_web",
+   "version": "2.1.1",
+   "purl": "pkg:pub/flutter_secure_storage_web@2.1.1",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "web"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "073a62b3aeb866ab4ce795f960413948e51e5a42a9b0c8333b6daf5bb3208a1c"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/flutter_secure_storage_windows@4.2.2",
+   "name": "flutter_secure_storage_windows",
+   "version": "4.2.2",
+   "purl": "pkg:pub/flutter_secure_storage_windows@4.2.2",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "471951813a97006d899db4948acc654a4f28c440083ea08178935ce20b173ec1"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
      }
     }
    ]
@@ -4916,6 +5193,49 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:pub/win32@6.4.0",
+   "name": "win32",
+   "version": "6.4.0",
+   "purl": "pkg:pub/win32@6.4.0",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "hosted"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "transitive"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:desktop-only-platforms",
+     "value": "windows"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "a0b93865d5644f11cf6a8c3f6db909f1ec168958b5805f6cc684adea957cd63d"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:pub/xdg_directories@1.1.0",
    "name": "xdg_directories",
    "version": "1.1.0",
@@ -5117,6 +5437,27 @@
    "name": "camera_avfoundation",
    "version": "0.0.1",
    "purl": "pkg:cocoapods/camera_avfoundation@0.0.1",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cocoapods"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cocoapods/flutter_secure_storage_darwin@10.0.0",
+   "name": "flutter_secure_storage_darwin",
+   "version": "10.0.0",
+   "purl": "pkg:cocoapods/flutter_secure_storage_darwin@10.0.0",
    "scope": "required",
    "properties": [
     {
@@ -8068,6 +8409,84 @@
    "group": "com.google.auto.value",
    "version": "1.6.3",
    "purl": "pkg:maven/com.google.auto.value/auto-value-annotations@1.6.3",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+   "name": "jsr305",
+   "group": "com.google.code.findbugs",
+   "version": "3.0.2",
+   "purl": "pkg:maven/com.google.code.findbugs/jsr305@3.0.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.code.gson/gson@2.13.2",
+   "name": "gson",
+   "group": "com.google.code.gson",
+   "version": "2.13.2",
+   "purl": "pkg:maven/com.google.code.gson/gson@2.13.2",
+   "scope": "required",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "maven"
+    },
+    {
+     "name": "ostinato:configuration",
+     "value": "releaseRuntimeClasspath"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.google.crypto.tink/tink-android@1.23.0",
+   "name": "tink-android",
+   "group": "com.google.crypto.tink",
+   "version": "1.23.0",
+   "purl": "pkg:maven/com.google.crypto.tink/tink-android@1.23.0",
    "scope": "required",
    "properties": [
     {

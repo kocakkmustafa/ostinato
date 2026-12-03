@@ -473,7 +473,10 @@ RETENTION_WRITERS_RECONCILED = {"session_store.dart", "guitar_journey_progress.d
                                 # 2026-11-16 yeniden-ölçüm (ADR-008, veli izni; bayrak ostinatoParentalConsentEnabled KAPALI): yalnız rastgele 43 karakterlik cihaz bekleme jetonunu yazar ({schemaVersion, token}); cihaz başına rastgeledir, çocuğa ait kişisel veri ya da ölçüm değildir (ADR-008 §6-6); altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz, altısının False'u değişmez. Test: test/parental_consent_test.dart (yalnız iki anahtar).
                                 "consent_token_store.dart",
                                 # 2026-12-02 yeniden-ölçüm (OST-083, DEN-KT-03; Core üyelik önbelleği, Yönetim SINIR onayı): yalnız Core'un son sunucu-doğrulamalı üyelik CEVABINI yazar ({schemaVersion, record{userId, app, active, anyActive, verifiedAt}}): hesap UUID'si, uygulama adı, iki üyelik bayrağı, doğrulama zamanı; belirteç, makbuz, e-posta, sır YOK; cihazdan çıkmaz, ağ çağrısı eklemez. Altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz, altısının False'u değişmez. Çıkışta, hesap değişiminde ve hesap silmede silinir. Test: test/membership_record_store_test.dart (dosyada tam bu iki katman anahtar kümesi) + test/membership_cache_wiring_test.dart.
-                                "membership_record_store.dart"}
+                                "membership_record_store.dart",
+                                # 2026-12-03 yeniden-ölçüm (OST-058, DEN-GV-04 iOS yanı; H-20): iki yeni yazıcı. `session/ostinato_session_storage.dart` kendisi dosya yazmaz; Supabase oturumunu iOS Keychain/Android Keystore'a yönlendirir ve eski SharedPreferences kaydını bir kez taşır; `session/session_install_guard.dart` yalnız {schemaVersion:1} kurulum işaretini yazar. Oturum jetonu zaten Supabase'indi (yeni veri yok), yedeğe girmeyen daha dar yere taşındı; altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz, altısının False'u değişmez. Testler: test/ostinato_session_storage_test.dart, test/session_install_guard_test.dart.
+                                "ostinato_session_storage.dart",
+                                "session_install_guard.dart"}
 
 # ── İDDİA ↔ ÖLÇÜM BAĞI (O-102, Gravita `f169ba5`ten doğan kısıt) ─────────
 #
@@ -754,6 +757,21 @@ NETWORK_DEPS_KNOWN_SAFE = {
     "convert": "ikili/metin kodlama işlemleri; soket açmaz",
     "dart_jsonwebtoken": "yerel JWT matematiği; ağ taşıyıcısı değil",
     "file": "yerel dosya API soyutlaması; ağ istemcisi değil",
+    # 2026-12-03 (OST-058, H-20 kararı): `flutter_secure_storage` 11.2.0 ailesi
+    # Keychain/Keystore oturum deposu olarak geri geldi. Paket kaynakları
+    # (lib + android/src + darwin + linux + windows) HttpClient/Socket/
+    # WebSocket/URLSession/OkHttp/HttpURLConnection/XMLHttpRequest/package:http
+    # için pub önbelleğindeki KİLİT sürümlerinde tarandı: isabet yok. Yalnız
+    # dar bir tarama; her paketin tüm kaynağı satır satır okunmadı (ilkenin
+    # sınırı yukarıdaki "DÜRÜST SINIR" ile aynı).
+    "flutter_secure_storage": "11.2.0 iOS Keychain/Android Keystore anahtar-değer deposu (OST-058 oturum deposu); kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "flutter_secure_storage_darwin": "0.4.3 Keychain köprüsü; kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "flutter_secure_storage_linux": "3.0.3 libsecret köprüsü; uygulama Linux'a sevk edilmez; kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "flutter_secure_storage_platform_interface": "2.1.1 platform sözleşmesi; I/O yok; kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "flutter_secure_storage_web": "2.1.1 tarayıcı deposu köprüsü; uygulama web'e sevk edilmez; kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "flutter_secure_storage_windows": "4.2.2 Windows kimlik bilgisi deposu köprüsü; uygulama Windows'a sevk edilmez; kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "ffi_leak_tracker": "0.1.2 FFI bellek sızıntısı izleyicisi (flutter_secure_storage geçişli bağımlılığı); kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "win32": "6.4.0 Windows API FFI bağlamaları (flutter_secure_storage_windows geçişli bağımlılığı). DİKKAT: lib/_win32.g.dart winhttp/ws2_32 gibi Windows ağ API'lerinin BAĞLAMALARINI tanımlar; ama bunları çağıran kod yok ve uygulama Windows'a sevk edilmez, bu yüzden ağa çıkamaz (2026-12-03 tarama)",
     "gtk": "Linux pencere/GTK köprüsü; ağ istemcisi değil",
     "json_annotation": "JSON annotation meta-verisi; I/O yok",
     "mime": "medya türü ayrıştırma, I/O yok",
