@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- OST-146: şifreli take deposu (flutter_secure_storage) kaldırıldı; saklama hiç açılmadı.
-     `encrypted_takes/` dışlaması, eski bir geliştirme derlemesinden kalmış dosya geri yüklenmesin diye savunma amaçlı KALDI. -->
+<!-- OST-058: the Supabase session lives in flutter_secure_storage again (Keystore-wrapped
+     key + ciphertext in these preference files). Backed up alone, the ciphertext is
+     undecryptable and the key is device-bound, so none of them may be restored.
+     File names verified in flutter_secure_storage 11.2.0 android sources:
+     data `FlutterSecureStorage`, wrapped key `FlutterSecureKeyStorage`, config
+     `FlutterSecureStorageConfiguration` and `FlutterSecureStorageConfiguration:FlutterSecureStorage`.
+     `encrypted_takes/` stays excluded as a defense (OST-146 removed that store). -->
 <full-backup-content>
+    <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration:FlutterSecureStorage.xml" />
     <exclude domain="file" path="encrypted_takes/" />
 </full-backup-content>

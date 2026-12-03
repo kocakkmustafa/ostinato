@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 
+import '../design/busy.dart';
 import '../sensitive_screen/sensitive_screen_guard.dart';
 import '../ui_copy.dart';
 import 'parental_consent_controller.dart';
@@ -108,8 +109,7 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
     };
     final now = widget.clock();
     final children = <Widget>[
-      if (phase == ConsentPhase.loading || _c.busy)
-        const LinearProgressIndicator(),
+      if (phase == ConsentPhase.loading || _c.busy) const OstinatoBusyBar(),
       if (phase == ConsentPhase.needParentEmail ||
           phase == ConsentPhase.expired ||
           phase == ConsentPhase.pending) ...[
