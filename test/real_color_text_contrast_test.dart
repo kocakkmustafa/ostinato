@@ -294,6 +294,50 @@ void main() {
     handle.dispose();
   });
 
+  // H-34 (1): TOPLAM oran. Dört düşük + bir yüksek (kenara dik 1 px) + dört
+  // düşük konum: en uzun seri kenarın %25'inin altında ama toplam ≥%25 →
+  // KIRMIZI (seriyi 1 px'lik yüksek çizgiyle bölerek kural atlatılamaz).
+  testWidgets('(vi) bölünmüş seri: 4 düşük + 1 yüksek + 4 düşük → KIRMIZI', (
+    t,
+  ) async {
+    final handle = t.ensureSemantics();
+    Widget bar(double h) => SizedBox(
+      width: 8,
+      height: h,
+      child: const ColoredBox(color: neighbour),
+    );
+    await _pump(
+      t,
+      flat: _darkEnd,
+      text: row(
+        SizedBox(
+          width: 9,
+          height: 16,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              const SizedBox(width: 1),
+              Column(
+                children: <Widget>[bar(4), const SizedBox(height: 1), bar(4)],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    final double? worst = await RealColorTextContrastGuideline.worstRatio(
+      t,
+      find.text('DIL'),
+    );
+    expect(worst, isNotNull);
+    expect(worst!, lessThan(4.5), reason: 'toplam düşük konum ≥%25');
+    await expectLater(
+      t,
+      doesNotMeetGuideline(const RealColorTextContrastGuideline()),
+    );
+    handle.dispose();
+  });
+
   testWidgets(
     '(v) karşıtlığı yeterli hap biçimli düğme (yuvarlak köşe): GEÇER',
     (t) async {
