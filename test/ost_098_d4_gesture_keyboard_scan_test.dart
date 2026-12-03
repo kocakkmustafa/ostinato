@@ -14,7 +14,15 @@ import 'package:flutter_test/flutter_test.dart';
 /// file (relative to the app root, '/' separators) → (hits, reason).
 /// Remove an entry when its target gets a keyboard counterpart; never add one
 /// without the owner's decision.
-const Map<String, (int, String)> _allowed = <String, (int, String)>{};
+const Map<String, (int, String)> _allowed = <String, (int, String)>{
+  'lib/app/stage/stage_home_screen.dart': (
+    1,
+    'the stage-layer scrim closes the layer by touch only and is excluded '
+        'from semantics on purpose (OST-097); the keyboard way out is the '
+        "layer's visible Close. Esc / DismissIntent is OST-098 D3; remove "
+        'this entry when D3 lands.',
+  ),
+};
 
 const int _lookBack = 12;
 
