@@ -89,6 +89,18 @@ const Set<String> _skippedDirs = <String>{
 
 const String _selfName = 'b9_asset_chain_guard_test.dart';
 
+/// pubspec asset entries that must never be broad media folders. The removed
+/// v2l checker refused exactly these two (PUBSPEC_BROAD_MEDIA_ASSET); the
+/// single file `assets/motion_content/manifest.json` stays allowed.
+const List<String> _forbiddenBroadAssets = <String>[
+  'assets/motion_content/',
+  'assets/content/media/',
+];
+
+/// RED STUB (OST-134): detection is not implemented yet, so the positive twin
+/// below must fail first.
+List<String> _broadAssetProblems(Directory root) => <String>[];
+
 String _relative(Directory root, String path) {
   final base = root.absolute.path;
   final abs = File(path).absolute.path;
@@ -123,6 +135,7 @@ Iterable<File> _textFiles(Directory root) sync* {
       problems.add('path exists: $p');
     }
   }
+  problems.addAll(_broadAssetProblems(root));
   final scanned = <String>{};
   for (final f in _textFiles(root)) {
     final rel = _relative(root, f.path);
@@ -217,6 +230,40 @@ void main() {
         'tools/surface_context.py: ukulele_beginner.v1.json',
       ]),
     );
+  });
+
+  test('a broad media folder in the pubspec asset list is caught', () {
+    // Carried over from the removed v2l checker (PUBSPEC_BROAD_MEDIA_ASSET).
+    for (final broad in _forbiddenBroadAssets) {
+      final tree = _tempTree();
+      _write(
+        tree,
+        'pubspec.yaml',
+        'flutter:\n  assets:\n    - assets/l10n/\n    - $broad\n',
+      );
+      expect(
+        _scan(tree).problems,
+        contains('pubspec.yaml: broad media asset $broad'),
+        reason: 'broad entry $broad must be refused',
+      );
+    }
+    // Positive control: the single manifest file and a trailing comment are
+    // fine, and a commented-out broad entry is not an entry.
+    final fine = _tempTree();
+    _write(
+      fine,
+      'pubspec.yaml',
+      'flutter:\n  assets:\n    - assets/l10n/\n'
+          '    - assets/motion_content/manifest.json # one file\n'
+          '    # - assets/content/media/\n',
+    );
+    expect(_scan(fine).problems, isEmpty);
+  });
+
+  test('the real pubspec lists no broad media folder', () {
+    expect(_broadAssetProblems(Directory.current), isEmpty);
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    expect(pubspec, contains('assets/motion_content/manifest.json'));
   });
 
   test('the guitar journey file is not part of this removal', () {
