@@ -20,6 +20,16 @@ CASES = {
         ["楽にできてからG"],
         "en/tr: 'only after staged barre contact is comfortable' — sınır düşmüş",
     ),
+    "377578068104e991": (
+        ["楽にできるようになってからに限り、G（3-5-5-4-3-3）"],
+        ["楽にできてからG"],
+        "43b2e86fe5c7079c ile aynı cümle: 'only after staged barre contact is comfortable'",
+    ),
+    "455383604e71426a": (
+        ["楽にできるようになってからに限り、G（3-5-5-4-3-3）"],
+        ["楽にできてからG"],
+        "43b2e86fe5c7079c ile aynı cümle (çok satırlı anahtar)",
+    ),
     "776e8ade6cf7be9c": (
         ["楽にできるようになってからに限り、F 1-3-3-2-1-1"],
         ["楽にできてから、F"],
