@@ -163,6 +163,7 @@ run "sürüm bekçisi (OST-010)"           python3 -B tools/check_release_versio
 run "sürüm bekçisi öz-testi (OST-010)"  python3 -B -m unittest discover -s tools -p test_check_release_version.py
 run "CI sertleştirme bekçisi (OST-089)"  python3 tools/check_workflow_hardening.py
 run "CI sertleştirme bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_workflow_hardening.py
+run "birleşik manifest izin beyaz listesi öz-testi (OST-057)" python3 -B -m unittest discover -s tools -p test_verify_merged_manifest_no_camera.py
 run "MUT-A hijyeni (izlenen dosya kirlenmez)" python3 -B -m unittest discover -s tools -p test_gate_mutation_hygiene.py
 run "hasat fikstürü: yeşil + sabotajda kırmızı" python3 -B -m unittest discover -s tools -p test_harvest_source.py
 run "integration_test sonuç denetleyicisi öz-testi (OST-211)" python3 -B -m unittest discover -s tools -p test_check_integration_result.py
