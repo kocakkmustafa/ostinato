@@ -27,11 +27,7 @@
 mod dsp;
 
 mod common_onset;
-use common_onset::{
-    burst_signal, config_of, f64_sha256, golden_dir, load_inputs, manifest_onset, BurstRng,
-};
-
-use std::collections::{HashMap, HashSet};
+use common_onset::{burst_signal, config_of, f64_sha256, load_inputs, manifest_onset, BurstRng};
 
 use dsp::onset::{Onset, OnsetConfig, OnsetDetector, OnsetError};
 use proptest::prelude::*;
