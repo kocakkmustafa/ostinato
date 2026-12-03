@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
 import '../curriculum/v1_lesson.dart';
+import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
 import '../drill/drill_screen.dart';
 import '../practice/loop/practice_loop_screen.dart';
@@ -118,7 +119,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       appBar: AppBar(title: Text(widget.lesson.title.of(context))),
       body: SafeArea(
         child: results == null
-            ? const Center(child: CircularProgressIndicator())
+            ? const Center(child: OstinatoBusy())
             : ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
