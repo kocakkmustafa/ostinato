@@ -212,7 +212,7 @@ AccountConnection bindMotionAccountRuntime(
     // context does nothing instead of reading a theme that is gone.
     void manageSubscription() {
       if (!hostContext.mounted) return;
-      openStoreSubscriptions(hostContext, open: openUrl).ignore();
+      unawaited(openStoreSubscriptions(hostContext, open: openUrl));
     }
 
     // OST-203: hesap ekranı görünürken son uygulamalar görüntüsü maskelenir.

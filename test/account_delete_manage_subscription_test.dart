@@ -156,7 +156,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(calls, 1);
     expect(find.byType(AlertDialog), findsOneWidget);
-    expect(find.text('Delete account'), findsWidgets);
+    expect(find.widgetWithText(FilledButton, 'Delete account'), findsOneWidget);
     expectNothingDeleted();
     // Cancel still works and the account is still there.
     await tester.tap(find.widgetWithText(TextButton, 'Cancel'));
@@ -236,8 +236,15 @@ void main() {
     navigator.currentState!.removeRoute(pageRoute);
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);
+    expect(
+      find.byType(MotionAccountPage),
+      findsNothing,
+      reason: 'the page is really gone, only its dialog is left',
+    );
     await tester.tap(_dialogShortcut);
     await tester.pumpAndSettle();
+    // Without the mounted guard the closure would read a dead context and the
+    // error would surface here (the call is not swallowed).
     expect(tester.takeException(), isNull);
     expect(opened, isEmpty, reason: 'no store call from a dead page');
     expectNothingDeleted();
