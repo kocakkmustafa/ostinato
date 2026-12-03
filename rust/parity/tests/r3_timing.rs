@@ -90,12 +90,24 @@ fn detect_then_align_matches_every_dart_timing_row_bit_for_bit() {
             want["totalBeats"].as_u64().unwrap(),
             "{what}: total"
         );
-        assert_eq!(got.bias, bias_of(want["bias"].as_str().unwrap()), "{what}: bias");
+        assert_eq!(
+            got.bias,
+            bias_of(want["bias"].as_str().unwrap()),
+            "{what}: bias"
+        );
         let devs = want["deviations"].as_array().unwrap();
         assert_eq!(got.deviations.len(), devs.len(), "{what}: sapma sayısı");
         for (i, (g, w)) in got.deviations.iter().zip(devs).enumerate() {
-            assert_eq!(g.onset_t_us, w["onsetTUs"].as_i64().unwrap(), "{what}: dev[{i}] onset");
-            assert_eq!(g.beat_t_us, w["beatTUs"].as_i64().unwrap(), "{what}: dev[{i}] beat");
+            assert_eq!(
+                g.onset_t_us,
+                w["onsetTUs"].as_i64().unwrap(),
+                "{what}: dev[{i}] onset"
+            );
+            assert_eq!(
+                g.beat_t_us,
+                w["beatTUs"].as_i64().unwrap(),
+                "{what}: dev[{i}] beat"
+            );
             assert_eq!(
                 g.deviation_ms.to_bits(),
                 w["deviationMs"].as_f64().unwrap().to_bits(),
@@ -115,7 +127,10 @@ fn detect_then_align_matches_every_dart_timing_row_bit_for_bit() {
         }
         matched_somewhere |= got.matched_beats > 0;
     }
-    assert!(matched_somewhere, "hiçbir satır eşleşme üretmedi: altın seçici değil");
+    assert!(
+        matched_somewhere,
+        "hiçbir satır eşleşme üretmedi: altın seçici değil"
+    );
 }
 
 #[test]
@@ -130,7 +145,10 @@ fn timing_golden_is_selective() {
             .unwrap_or_else(|| panic!("altın satır yok: burst-44100/{variant}"))["report"]
     };
     // Tüm vuruşlar eşleşir ⇒ kapsama 1; fazladan vuruşlar eşleşmez ⇒ kapsama < 1.
-    assert_eq!(report("grid4")["matchedBeats"], report("grid4")["totalBeats"]);
+    assert_eq!(
+        report("grid4")["matchedBeats"],
+        report("grid4")["totalBeats"]
+    );
     assert!(
         report("grid6-unmatched")["matchedBeats"].as_u64().unwrap()
             < report("grid6-unmatched")["totalBeats"].as_u64().unwrap()
@@ -140,13 +158,14 @@ fn timing_golden_is_selective() {
         report("tight-window")["matchedBeats"].as_u64().unwrap()
             < report("grid4")["matchedBeats"].as_u64().unwrap()
     );
-    // Erken ızgara ⇒ onset'ler vuruştan SONRA ⇒ pozitif (geç) sapma; bias eşik 0 ile "dragging".
-    assert_eq!(report("bias0")["bias"], "dragging");
+    // Onset'ler vuruştan ÖNCE düşer (kare merkezi) ⇒ eşik 0'da "rushing"; kaydırılmış başlangıç
+    // onset'leri vuruştan sonraya iter ⇒ "dragging"; erken ızgara ⇒ büyük sapma, "rushing".
+    assert_eq!(report("bias0")["bias"], "rushing");
+    assert_eq!(report("grid-early")["bias"], "rushing");
+    assert_eq!(report("grid4-shifted-start")["bias"], "dragging");
+    assert_eq!(report("grid4")["bias"], "centred");
     // Onset yok / vuruş yok ⇒ boş rapor.
-    let none = &rows
-        .iter()
-        .find(|r| r["input"] == "edge-zeros")
-        .unwrap()["report"];
+    let none = &rows.iter().find(|r| r["input"] == "edge-zeros").unwrap()["report"];
     assert_eq!(none["matchedBeats"], 0);
     assert_eq!(none["bias"], "centred");
 }
