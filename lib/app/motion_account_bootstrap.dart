@@ -26,6 +26,7 @@ import 'parental_consent/consent_token_store.dart';
 import 'parental_consent/parental_consent_controller.dart';
 import 'parental_consent/parental_consent_page.dart';
 import 'ownership_guarded_account_client.dart';
+import 'sensitive_screen/sensitive_screen_guard.dart';
 import 'session/ostinato_session_storage.dart';
 import 'session/session_install_guard.dart' show SessionInstallMarker;
 
@@ -199,35 +200,38 @@ AccountConnection bindMotionAccountRuntime(
 
   Widget accountPage(BuildContext hostContext) {
     final pageOwnership = ownership.capturePage();
-    return MotionAccountPage(
-      // Core consults widget.account again after its dialog awaits. An epoch
-      // change must dispose that State before a rebuild supplies a new client;
-      // ordinary same-epoch rebuilds retain form state and the open dialog.
-      key: ValueKey<(AccountOwnershipEpoch, int)>((
-        pageOwnership.owner,
-        pageOwnership.epoch,
-      )),
-      account: OwnershipGuardedAccountClient(
-        delegate: runtime.account,
-        ownership: ownership,
-        pageOwnership: pageOwnership,
+    // OST-203: hesap ekranı görünürken son uygulamalar görüntüsü maskelenir.
+    return SensitiveScreenGuard(
+      child: MotionAccountPage(
+        // Core consults widget.account again after its dialog awaits. An epoch
+        // change must dispose that State before a rebuild supplies a new client;
+        // ordinary same-epoch rebuilds retain form state and the open dialog.
+        key: ValueKey<(AccountOwnershipEpoch, int)>((
+          pageOwnership.owner,
+          pageOwnership.epoch,
+        )),
+        account: OwnershipGuardedAccountClient(
+          delegate: runtime.account,
+          ownership: ownership,
+          pageOwnership: pageOwnership,
+        ),
+        initialPasswordRecovery: runtime.isPasswordRecovery,
+        clearLocalData: clearLocalData,
+        onRetryIdentity: runtime.refreshIdentity,
+        ageBlocked: underAgeBlocked,
+        onAgeBlocked: blockUnderAge,
+        // ADR-008: with the flag closed these stay at Core's defaults, so an
+        // under-13 result is the permanent block exactly as before.
+        underThirteenConsentEnabled: parentalConsentEnabled,
+        onUnderThirteen: parentalConsentEnabled
+            ? () => openParentalConsent(hostContext)
+            : null,
+        // Core's account page links only to Core's membership page (with
+        // Motion+); Ostinato does not offer Motion+, so Settings links to the
+        // Ostinato page instead.
+        membershipAvailable: false,
+        teenPurchasePolicy: ostinatoTeenPurchasePolicy,
       ),
-      initialPasswordRecovery: runtime.isPasswordRecovery,
-      clearLocalData: clearLocalData,
-      onRetryIdentity: runtime.refreshIdentity,
-      ageBlocked: underAgeBlocked,
-      onAgeBlocked: blockUnderAge,
-      // ADR-008: with the flag closed these stay at Core's defaults, so an
-      // under-13 result is the permanent block exactly as before.
-      underThirteenConsentEnabled: parentalConsentEnabled,
-      onUnderThirteen: parentalConsentEnabled
-          ? () => openParentalConsent(hostContext)
-          : null,
-      // Core's account page links only to Core's membership page (with
-      // Motion+); Ostinato does not offer Motion+, so Settings links to the
-      // Ostinato page instead.
-      membershipAvailable: false,
-      teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     );
   }
 
