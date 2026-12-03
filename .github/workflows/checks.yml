@@ -454,6 +454,14 @@ jobs:
         working-directory: rust
         run: cargo test --locked -p ostinato_parity --test r2_yin -- --nocapture
 
+      - name: R2 gate eşitlik raporu (OST-064; AudioConfidenceGate 768 kombinasyon + uç satırlar, TAM eşit; çıktı günlükte)
+        working-directory: rust
+        run: cargo test --locked -p ostinato_parity --test r2_gate -- --nocapture
+
+      - name: R2 aligner eşitlik raporu (OST-064; MetronomeAligner 27 senaryo + LCG serisi, bit eşitliği; çıktı günlükte)
+        working-directory: rust
+        run: cargo test --locked -p ostinato_parity --test r2_aligner -- --nocapture
+
       - name: cargo-llvm-cov önbelleği
         id: llvm-cov-cache
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
