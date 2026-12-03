@@ -472,9 +472,66 @@ def _heal_if_needed() -> int:
     return 0
 
 
+def _tree_proof(root):
+    """GERÇEK ağacın koşum öncesi/sonrası kanıtı (OST-130): dokunulan dosyaların özetleri + `git status`
+    özeti + `git diff` parmak izi. Koşum kopyada çalıştığı için üçü de AYNI kalmalıdır."""
+    digests = {f: hashlib.sha256((root / f).read_bytes()).hexdigest()
+               for f in TOUCHED if (root / f).is_file()}
+    st = subprocess.run(["git", "status", "--porcelain", "-z"], capture_output=True, cwd=root).stdout
+    return digests, hashlib.sha256(st).hexdigest(), _git_fingerprint(TOUCHED, cwd=root)
+
+
+def _make_work_copy(root):
+    """İzlenen + izlenmeyen-ama-yok-sayılmayan dosyaların (çalışma ağacı içeriği) geçici KOPYASI.
+    `.git` kopyalanmaz: MUT-A kapıları git kullanmaz; kopyada `git` zaten çalışmaz = gerçek depoya
+    yanlışlıkla yazılamaz."""
+    work = Path(tempfile.mkdtemp(prefix="mutA-copy-"))
+    listed = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                            capture_output=True, check=True, cwd=root).stdout.split(b"\0")
+    for raw in listed:
+        if not raw:
+            continue
+        rel = raw.decode("utf-8")
+        src, dst = root / rel, work / rel
+        if src.is_symlink():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            os.symlink(os.readlink(src), dst)
+        elif src.is_file():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+    return work
+
+
 def main():
-    if _heal_if_needed():
+    """MUT-A'yı GERÇEK ağaca dokunmadan koşturur (OST-130, DEN-KT-36): mutasyonlar geçici KOPYADA
+    uygulanır; süreç öldürülse bile gerçek ağaç bozulmaz. Koşum sonunda gerçek ağacın özet/`git status`/
+    `git diff` kanıtı öncesiyle KARŞILAŞTIRILIR (tutmazsa kırmızı)."""
+    real = Path.cwd()
+    if _heal_if_needed():  # eski (yerinde) sürümün bıraktığı nöbetçi/yedek varsa onar
         return 1
+    global LOG_PATH
+    LOG_PATH = real / ".mutA-log.jsonl"  # kalıcı geçmiş GERÇEK ağaçta (kopya silinir)
+    before = _tree_proof(real)
+    work = _make_work_copy(real)
+    print("MUT-A: mutasyonlar geçici KOPYADA koşar; gerçek ağaca yazılmaz.")
+    try:
+        os.chdir(work)
+        rc = _run_mutations()
+    finally:
+        os.chdir(real)
+        shutil.rmtree(work, ignore_errors=True)
+    after = _tree_proof(real)
+    tree_ok = after == before
+    _log("tree_proof", clean=tree_ok)
+    if tree_ok:
+        print("✅ GERÇEK ağaç kanıtı: dokunulan dosyaların özeti, `git status` ve `git diff` koşum öncesiyle AYNI.")
+    else:
+        print("⛔ GERÇEK ağaç kanıtı TUTMADI: koşum sonrası özet/`git status`/`git diff` öncesinden FARKLI — "
+              "MUT-A gerçek ağaca yazmış olmamalıydı; elle bak.")
+    return rc if tree_ok else 1
+
+
+def _run_mutations():
     # KAYIT en erken mümkün anda (koordinatör sevki 2026-08-12): pid 81734
     # olayında sentinel bulundu ama run_start log'da HİÇ yoktu — süreç
     # backup-kurulumu (copy+digest) SIRASINDA ölmüş olabilir, log satırı ise
@@ -492,8 +549,7 @@ def main():
     for f in TOUCHED:
         shutil.copy(f, backup / Path(f).name)
     before = _digests(TOUCHED)
-    git_before = _git_fingerprint(TOUCHED)
-    git_clean_ok = True
+    git_clean_ok = True  # gerçek ağacın `git` kanıtı main()'de (kopya bir git deposu değildir)
     (BACKUP_DIR / "DIGESTS.json").write_text(json.dumps(before), encoding="utf-8")
 
     rows, unguarded = [], []
@@ -541,12 +597,7 @@ def main():
                 print("     ✅ onarıldı ve doğrulandı")
             else:
                 print("     ⛔ ONARIM BAŞARISIZ — repo BOZUK, elle bakın")
-        # OST-143: `git diff` düzeyinde de koşum öncesi = sonrası (izlenen dosya kirli kalmadı).
-        git_after = _git_fingerprint(TOUCHED)
-        git_clean_ok = git_before is not None and git_after == git_before
-        if not git_clean_ok:
-            print("⛔ MUT-A sonrası izlenen dosyalarda `git diff` KOŞUM ÖNCESİNDEN FARKLI — "
-                  "bir mutasyon/serileştirme çalışma ağacını kirletti: " + ", ".join(TOUCHED))
+        # OST-143 → OST-130: `git diff` düzeyindeki öncesi=sonrası kanıtı artık GERÇEK ağaç için main()'de.
         _log("final_restore", restored=final_restore_ok, via=via, git_clean=git_clean_ok)
         SENTINEL.unlink(missing_ok=True)
         shutil.rmtree(backup, ignore_errors=True)
@@ -557,6 +608,9 @@ def main():
 
     caught = sum(1 for _, _, _, ok in rows if ok)
     print(f"\n{caught}/{len(rows)} mutasyon beklendiği gibi davrandı.")
+    # OST-130 (DEN-KT-36): kapsam sınırı GİZLENMEZ — MUT-A yalnız GATES'teki kapıları ısırır mı diye ölçer.
+    print(f"KAPSAM SINIRI: MUT-A yalnız {len(GATES)} kapıyı mutasyonla sınar ({', '.join(GATES)}); "
+          f"run_gates.sh'taki diğer kapılar bu suitle sınanmaz (onların ısırıp ısırmadığı bu raporda KANITLANMADI).")
     if unguarded:
         print(f"\n🔴 ÜÇÜNCÜ ÇAPASI OLMAYAN {len(unguarded)} İDDİA "
               f"(iki kaynağı birden bozan düzenleme sessizce geçiyor):")

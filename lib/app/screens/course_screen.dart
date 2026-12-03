@@ -188,7 +188,7 @@ class _LessonRow extends StatelessWidget {
           );
     return Material(
       color: Colors.transparent,
-      child: InkWell(
+      child: NavCardInkWell(
         key: Key('lesson-${lesson.id}'),
         borderRadius: BorderRadius.circular(18),
         onTap: () {
