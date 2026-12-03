@@ -862,6 +862,3414 @@
    "seed": 4
   }
  ],
+ "onset": {
+  "schema": "ostinato-parity-onset-1",
+  "quantization": "i16: x = k / 32768; oracle nicemli veride koşar",
+  "generators": {
+   "burst-v1": "xorshift64* (seed 0 → 0x9E3779B97F4A7C15), birim=(u>>>11)*2^-53; örnek başına noise=2*birim-1; onset örneği=(ms*sr)~/1000 → env=amp; x=(env+0.001)*noise; env*=decay",
+   "nonfinite-burst-v1": "burst-v1 + x[nanAt]=NaN, x[infAt]=+Inf"
+  },
+  "inputFileBytes": 1205640,
+  "inputs": [
+   {
+    "id": "burst-8000",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 8000,
+    "samples": 8000,
+    "onsetsMs": [
+     100,
+     300,
+     520,
+     700
+    ],
+    "decay": 0.999,
+    "amp": 0.5,
+    "seed": 8000,
+    "sha256F64": "18c11087ddc3fea47cac17ebb95c0d41a709867be95e05c2004c0b7ee22f5692"
+   },
+   {
+    "id": "burst-16000",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 16000,
+    "samples": 16000,
+    "onsetsMs": [
+     100,
+     300,
+     520,
+     700
+    ],
+    "decay": 0.999,
+    "amp": 0.5,
+    "seed": 16000,
+    "sha256F64": "a04be91e6b705de49584ace1d7e182ef6a5061b006a94abd3787d8736b78d2e6"
+   },
+   {
+    "id": "burst-22050",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 22050,
+    "samples": 22050,
+    "onsetsMs": [
+     100,
+     300,
+     520,
+     700
+    ],
+    "decay": 0.999,
+    "amp": 0.5,
+    "seed": 22050,
+    "sha256F64": "863d39b1813eac6ab748eeada2ac66052189efce42dff85ff51a2bc67b986725"
+   },
+   {
+    "id": "burst-32000",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 32000,
+    "samples": 32000,
+    "onsetsMs": [
+     100,
+     300,
+     520,
+     700
+    ],
+    "decay": 0.9995,
+    "amp": 0.5,
+    "seed": 32000,
+    "sha256F64": "3128ef998ea3c16b9588c4e2e2efd71982058c3fb0d580dd420a7fa260a37616"
+   },
+   {
+    "id": "burst-44100",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 44100,
+    "samples": 44100,
+    "onsetsMs": [
+     100,
+     300,
+     520,
+     700
+    ],
+    "decay": 0.9995,
+    "amp": 0.5,
+    "seed": 44100,
+    "sha256F64": "ed11b7b1aeaa7859c349393cb7c42672b89208e9f99e3aad73ea812fcaa38fa9"
+   },
+   {
+    "id": "burst-48000",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 48000,
+    "samples": 48000,
+    "onsetsMs": [
+     100,
+     300,
+     520,
+     700
+    ],
+    "decay": 0.9995,
+    "amp": 0.5,
+    "seed": 48000,
+    "sha256F64": "7548519e0e2d49d4fb385c0adca1369462d34f901ec872e4f2eba45ebf9ea2f9"
+   },
+   {
+    "id": "burst-96000",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 96000,
+    "samples": 96000,
+    "onsetsMs": [
+     100,
+     300,
+     520,
+     700
+    ],
+    "decay": 0.9995,
+    "amp": 0.5,
+    "seed": 96000,
+    "sha256F64": "b4f0f98ed424741bcfdddcfb3750264aec8fb4e4c5ab7140484b555a4d5132e5"
+   },
+   {
+    "id": "edge-empty",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 44100,
+    "samples": 0,
+    "onsetsMs": [
+     0,
+     20
+    ],
+    "decay": 0.999,
+    "amp": 0.5,
+    "seed": 3,
+    "sha256F64": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "id": "edge-frame",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 44100,
+    "samples": 2029,
+    "onsetsMs": [
+     0,
+     20
+    ],
+    "decay": 0.999,
+    "amp": 0.5,
+    "seed": 3,
+    "sha256F64": "a84f476ca7bad0838aa76dadffc09dd67e4ced5b80bcb1dfc811d81032970f6c"
+   },
+   {
+    "id": "edge-frame-hop-1",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 44100,
+    "samples": 2293,
+    "onsetsMs": [
+     0,
+     20
+    ],
+    "decay": 0.999,
+    "amp": 0.5,
+    "seed": 3,
+    "sha256F64": "7113edd76987ba1eee39d53fa8b3e1365782976e22d8e918dfca737072a23e3f"
+   },
+   {
+    "id": "edge-frame-hop",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 44100,
+    "samples": 2294,
+    "onsetsMs": [
+     0,
+     20
+    ],
+    "decay": 0.999,
+    "amp": 0.5,
+    "seed": 3,
+    "sha256F64": "9a056179efc0bda10e8f1bfd8ae1089b2154142d7fe960ec0948535287979cec"
+   },
+   {
+    "id": "edge-zeros",
+    "kind": "gen",
+    "generator": "zeros",
+    "sampleRate": 44100,
+    "samples": 8820,
+    "sha256F64": "02607efec461e90244f5e92910fd9e08ee09893c0f27f374cf0b0e92bc99500a"
+   },
+   {
+    "id": "edge-dc",
+    "kind": "gen",
+    "generator": "dc",
+    "sampleRate": 44100,
+    "samples": 8820,
+    "value": 0.25,
+    "sha256F64": "019206a3c57f53d9677641026c35fa204ecd4e2420c19d4d984c8d053891611d"
+   },
+   {
+    "id": "edge-impulse",
+    "kind": "gen",
+    "generator": "impulse",
+    "sampleRate": 44100,
+    "samples": 8820,
+    "index": 4410,
+    "value": 1.0,
+    "sha256F64": "23dda34cdbf0596ea50f926488de9c84a44220364f23484415934d65030d963a"
+   },
+   {
+    "id": "edge-nonfinite",
+    "kind": "gen",
+    "generator": "nonfinite-burst-v1",
+    "sampleRate": 44100,
+    "samples": 8820,
+    "onsetsMs": [
+     50,
+     120
+    ],
+    "decay": 0.999,
+    "amp": 0.5,
+    "seed": 5,
+    "nanAt": 3000,
+    "infAt": 5000,
+    "sha256F64": "ff741ebb14849bdd79533d6b26f02bbda09242feff18fbeac25670839ff77057"
+   },
+   {
+    "id": "sustain-65.4",
+    "kind": "file",
+    "file": "onset/sustain-65.4.i16",
+    "sampleRate": 44100,
+    "samples": 22050,
+    "sha256File": "7043fe18c1b45e9c412ab9a94fff8a944fde9f374fcd42e525905dd7a780b82c",
+    "sha256F64": "9610d0b8027531d5fd28cb629aba52e22f74a0702d397f0ea97c59d9163dee2b"
+   },
+   {
+    "id": "sustain-146.8",
+    "kind": "file",
+    "file": "onset/sustain-146.8.i16",
+    "sampleRate": 44100,
+    "samples": 22050,
+    "sha256File": "e72b5e852725444aae7767e65e48fd05f53305d726d6ee01ed7bfda072bba636",
+    "sha256F64": "f9f6710bb5214b27451bdc05607f219fb8dfafb636137d345376bded89140a39"
+   },
+   {
+    "id": "sustain-880",
+    "kind": "file",
+    "file": "onset/sustain-880.i16",
+    "sampleRate": 44100,
+    "samples": 22050,
+    "sha256File": "b67a0e49a6143aaea2185cf68fc178bf3980a43fe36a70c678ec55d466e8763b",
+    "sha256F64": "267a68216b4c193fc79987acfb6f820aada0ea9753b20ed49a9d338d44c44d48"
+   },
+   {
+    "id": "sustainhp-65.4",
+    "kind": "file",
+    "file": "onset/sustainhp-65.4.i16",
+    "sampleRate": 44100,
+    "samples": 22050,
+    "sha256File": "9083f54e3fe4477009fa8ad9906600e52ea5ebb2819d9d6fac59924da4ea6219",
+    "sha256F64": "3b386a4b23e12fed1a3e8e1f71a8279edf5d9f800c283f9ef7efdd577e950d38"
+   },
+   {
+    "id": "notes-65.4",
+    "kind": "file",
+    "file": "onset/notes-65.4.i16",
+    "sampleRate": 44100,
+    "samples": 48510,
+    "sha256File": "55660afe39ff0515cbf23313b6b8630f0053bb41eaac77edf1efad30afd6c10c",
+    "sha256F64": "03657c638f41f11bc86f3a689fd47c19811311e52d625b5ef4f98a79c23c510e"
+   },
+   {
+    "id": "notes-880",
+    "kind": "file",
+    "file": "onset/notes-880.i16",
+    "sampleRate": 44100,
+    "samples": 48510,
+    "sha256File": "09adacac8d4ec6291183a14676119a9a4287d9bfd92f728ea90cf6ed55b7fd3a",
+    "sha256F64": "3d395487487e5481a8002387fa513656426616cfb81dcc90a99b82b82aa6493e"
+   },
+   {
+    "id": "stream-48k",
+    "kind": "file",
+    "file": "onset/stream-48k.i16",
+    "sampleRate": 48000,
+    "samples": 129600,
+    "sha256File": "05e30df0f1ebe64ad466027fe8cd71fffeb9a9c86d9b24156c520c39f251d383",
+    "sha256F64": "ff570b03e417af96b826602e1f7b8e7e9fbd6ff5ce3fc62b205d0e021838075f"
+   },
+   {
+    "id": "seq-1",
+    "kind": "file",
+    "file": "onset/seq-1.i16",
+    "sampleRate": 48000,
+    "samples": 76800,
+    "sha256File": "81766bcb1a692661b8c3efbb8e4561c3b1e7e1024d945a3f74b1fd2c886d613a",
+    "sha256F64": "bf2bc1e0e42775b820a9d717a87c29c0fef3aeedcad3326992546f3290eb726d"
+   },
+   {
+    "id": "seq-2",
+    "kind": "file",
+    "file": "onset/seq-2.i16",
+    "sampleRate": 48000,
+    "samples": 76800,
+    "sha256File": "0c5f9720dc03ec41d06e46cd6fbd4885589e0d3ef608e45ac9c37e148d71c6c9",
+    "sha256F64": "80c231080edb4098d698c8bc189ff412b62f7797fecbd025e3908a65c739537f"
+   },
+   {
+    "id": "noteoff-48k",
+    "kind": "file",
+    "file": "onset/noteoff-48k.i16",
+    "sampleRate": 48000,
+    "samples": 76800,
+    "sha256File": "8343555a04416741abc65603df72fde347596f281a0c32895c431fafcdef69fb",
+    "sha256F64": "0085a9f7eb981e9fec5c4f8408c15a4792d20fe891f131d3e5743da332ecd746"
+   },
+   {
+    "id": "ringing-48k",
+    "kind": "file",
+    "file": "onset/ringing-48k.i16",
+    "sampleRate": 48000,
+    "samples": 57600,
+    "sha256File": "149a352b94d5bf4d97dbabde09bc6589102cac38c0e11dd1aed6dff9f2960ccc",
+    "sha256F64": "570c6bd57d6e841d9a1ba029f63969de33fa45bb8aea84d4195f5a04582e20b0"
+   }
+  ],
+  "bandEdges": [
+   {
+    "sampleRate": 8000,
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 368,
+    "hopSize": 48,
+    "edges": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     13,
+     15,
+     18,
+     22,
+     27,
+     33,
+     40,
+     48,
+     58,
+     70,
+     85,
+     103,
+     125,
+     152,
+     184
+    ],
+    "minHalfMargin": 0.00616196814591774
+   },
+   {
+    "sampleRate": 16000,
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 736,
+    "hopSize": 96,
+    "edges": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     13,
+     15,
+     18,
+     22,
+     27,
+     33,
+     40,
+     48,
+     58,
+     70,
+     85,
+     103,
+     125,
+     152,
+     184
+    ],
+    "minHalfMargin": 0.00616196814591774
+   },
+   {
+    "sampleRate": 22050,
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 1014,
+    "hopSize": 132,
+    "edges": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     13,
+     15,
+     18,
+     22,
+     27,
+     33,
+     40,
+     48,
+     58,
+     70,
+     85,
+     103,
+     125,
+     152,
+     184
+    ],
+    "minHalfMargin": 0.027011964606089123
+   },
+   {
+    "sampleRate": 32000,
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 1472,
+    "hopSize": 192,
+    "edges": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     13,
+     15,
+     18,
+     22,
+     27,
+     33,
+     40,
+     48,
+     58,
+     70,
+     85,
+     103,
+     125,
+     152,
+     184
+    ],
+    "minHalfMargin": 0.00616196814591774
+   },
+   {
+    "sampleRate": 44100,
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 2029,
+    "hopSize": 265,
+    "edges": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     13,
+     15,
+     18,
+     22,
+     27,
+     33,
+     40,
+     48,
+     58,
+     71,
+     85,
+     103,
+     125,
+     152,
+     184
+    ],
+    "minHalfMargin": 0.007738029494205989
+   },
+   {
+    "sampleRate": 48000,
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 2208,
+    "hopSize": 288,
+    "edges": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     13,
+     15,
+     18,
+     22,
+     27,
+     33,
+     40,
+     48,
+     58,
+     70,
+     85,
+     103,
+     125,
+     152,
+     184
+    ],
+    "minHalfMargin": 0.00616196814591774
+   },
+   {
+    "sampleRate": 96000,
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 4416,
+    "hopSize": 576,
+    "edges": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     9,
+     10,
+     13,
+     15,
+     18,
+     22,
+     27,
+     33,
+     40,
+     48,
+     58,
+     70,
+     85,
+     103,
+     125,
+     152,
+     184
+    ],
+    "minHalfMargin": 0.00616196814591774
+   },
+   {
+    "sampleRate": 44100,
+    "variant": "frame23",
+    "config": {
+     "frameMs": 23.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 1014,
+    "hopSize": 265,
+    "edges": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8,
+     9,
+     11,
+     13,
+     16,
+     20,
+     24,
+     29,
+     35,
+     43,
+     52,
+     63,
+     76,
+     92
+    ],
+    "minHalfMargin": 0.00024074948953334285
+   },
+   {
+    "sampleRate": 44100,
+    "variant": "frame93",
+    "config": {
+     "frameMs": 93.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 4101,
+    "hopSize": 265,
+    "edges": [
+     4,
+     5,
+     7,
+     8,
+     10,
+     12,
+     14,
+     17,
+     21,
+     25,
+     31,
+     37,
+     45,
+     55,
+     66,
+     80,
+     97,
+     118,
+     143,
+     173,
+     209,
+     253,
+     307,
+     372
+    ],
+    "minHalfMargin": 0.006553222708245876
+   },
+   {
+    "sampleRate": 44100,
+    "variant": "bands1",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 1,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 2029,
+    "hopSize": 265,
+    "edges": [
+     2,
+     184
+    ],
+    "minHalfMargin": 0.3403628117913833
+   },
+   {
+    "sampleRate": 44100,
+    "variant": "bands256",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 256,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "frameSize": 2029,
+    "hopSize": 265,
+    "edges": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     70,
+     71,
+     72,
+     74,
+     75,
+     76,
+     78,
+     79,
+     80,
+     82,
+     83,
+     85,
+     86,
+     88,
+     90,
+     91,
+     93,
+     95,
+     96,
+     98,
+     100,
+     102,
+     103,
+     105,
+     107,
+     109,
+     111,
+     113,
+     115,
+     117,
+     120,
+     122,
+     124,
+     126,
+     128,
+     131,
+     133,
+     136,
+     138,
+     141,
+     143,
+     146,
+     148,
+     151,
+     154,
+     157,
+     159,
+     162,
+     165,
+     168,
+     171,
+     174,
+     178,
+     181,
+     184
+    ],
+    "minHalfMargin": 0.001160652421351216
+   },
+   {
+    "sampleRate": 44100,
+    "variant": "minGeMax",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 4000.0,
+     "maxAnalysisHz": 40.0
+    },
+    "frameSize": 2029,
+    "hopSize": 265,
+    "edges": [
+     184
+    ],
+    "minHalfMargin": 0.0077380294942202
+   }
+  ],
+  "detect": [
+   {
+    "input": "burst-8000",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89000,
+      0.8138136999928098
+     ],
+     [
+      251000,
+      0.011559804678279106
+     ],
+     [
+      515000,
+      0.18354565376089382
+     ],
+     [
+      701000,
+      0.17814302052415099
+     ]
+    ]
+   },
+   {
+    "input": "burst-16000",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89000,
+      0.6960720431684249
+     ],
+     [
+      293000,
+      0.5831637475358725
+     ],
+     [
+      509000,
+      0.5122771064976871
+     ],
+     [
+      695000,
+      0.40663072320141136
+     ]
+    ]
+   },
+   {
+    "input": "burst-22050",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      88844,
+      0.7084252901673669
+     ],
+     [
+      292381,
+      0.5914840867862644
+     ],
+     [
+      507891,
+      0.5989058405583851
+     ],
+     [
+      693469,
+      0.4538132309235211
+     ]
+    ]
+   },
+   {
+    "input": "burst-32000",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89000,
+      0.7130909207197123
+     ],
+     [
+      293000,
+      0.49361663061647565
+     ],
+     [
+      509000,
+      0.5141779623993493
+     ],
+     [
+      689000,
+      0.4038923949284038
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      0.47568823728029414
+     ],
+     [
+      293413,
+      0.46742015156481653
+     ],
+     [
+      509739,
+      0.45350240399818686
+     ],
+     [
+      690011,
+      0.4629193564554882
+     ]
+    ]
+   },
+   {
+    "input": "burst-48000",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89000,
+      0.4653924613730838
+     ],
+     [
+      293000,
+      0.39806185894721113
+     ],
+     [
+      509000,
+      0.5259609423286175
+     ],
+     [
+      689000,
+      0.5017457560403685
+     ]
+    ]
+   },
+   {
+    "input": "burst-96000",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89000,
+      0.3641080588948268
+     ],
+     [
+      293000,
+      0.3765629246925347
+     ],
+     [
+      509000,
+      0.4348826202597883
+     ],
+     [
+      689000,
+      0.3548519074327877
+     ]
+    ]
+   },
+   {
+    "input": "edge-empty",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "edge-frame",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "edge-frame-hop-1",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "edge-frame-hop",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "edge-zeros",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "edge-dc",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "edge-impulse",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      0.22588818703042823
+     ]
+    ]
+   },
+   {
+    "input": "edge-nonfinite",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      41032,
+      0.48688320585022454
+     ]
+    ]
+   },
+   {
+    "input": "sustain-65.4",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "sustain-146.8",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "sustain-880",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "sustainhp-65.4",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "notes-65.4",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      203277,
+      0.40407278190645035
+     ],
+     [
+      461667,
+      0.07162097395450577
+     ],
+     [
+      708039,
+      0.10908314190952376
+     ]
+    ]
+   },
+   {
+    "input": "notes-880",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      191259,
+      0.21223757016861
+     ],
+     [
+      449649,
+      0.017180021819200295
+     ],
+     [
+      702029,
+      0.0067849500501612064
+     ]
+    ]
+   },
+   {
+    "input": "stream-48k",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89000,
+      0.6254003174199584
+     ],
+     [
+      989000,
+      0.6419189355944447
+     ],
+     [
+      1793000,
+      0.0002660663898436805
+     ],
+     [
+      1889000,
+      0.47839210762884704
+     ]
+    ]
+   },
+   {
+    "input": "seq-1",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      95000,
+      0.2333315087078825
+     ],
+     [
+      1559000,
+      0.24764890676659912
+     ]
+    ]
+   },
+   {
+    "input": "seq-2",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      95000,
+      0.11797103710546691
+     ],
+     [
+      1559000,
+      0.40468884018996687
+     ]
+    ]
+   },
+   {
+    "input": "noteoff-48k",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "ringing-48k",
+    "variant": "default",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "burst-44100",
+    "variant": "abs0",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": 0,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      0.47568823728029414
+     ],
+     [
+      293413,
+      0.46742015156481653
+     ],
+     [
+      509739,
+      0.45350240399818686
+     ],
+     [
+      690011,
+      0.4629193564554882
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "abs-neg7",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": -7,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89263,
+      0.47627110428755143
+     ],
+     [
+      293571,
+      0.46770429056547164
+     ],
+     [
+      509898,
+      0.45821316181620464
+     ],
+     [
+      690170,
+      0.4668422341698524
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "abs-hop3+5",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": 800,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      88991,
+      0.47511689816626823
+     ],
+     [
+      293299,
+      0.46699249262823245
+     ],
+     [
+      509626,
+      0.4499237807927613
+     ],
+     [
+      689898,
+      0.4597371736602207
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "abs-neg-hop2",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": -530,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      0.47568823728029414
+     ],
+     [
+      293413,
+      0.46742015156481653
+     ],
+     [
+      509739,
+      0.45350240399818686
+     ],
+     [
+      690011,
+      0.4629193564554882
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "tstart",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 1234567,
+    "onsets": [
+     [
+      1323671,
+      0.47568823728029414
+     ],
+     [
+      1527980,
+      0.46742015156481653
+     ],
+     [
+      1744306,
+      0.45350240399818686
+     ],
+     [
+      1924578,
+      0.4629193564554882
+     ]
+    ]
+   },
+   {
+    "input": "burst-48000",
+    "variant": "abs0",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": 0,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89000,
+      0.4653924613730838
+     ],
+     [
+      293000,
+      0.39806185894721113
+     ],
+     [
+      509000,
+      0.5259609423286175
+     ],
+     [
+      689000,
+      0.5017457560403685
+     ]
+    ]
+   },
+   {
+    "input": "burst-48000",
+    "variant": "abs-neg7",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": -7,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89146,
+      0.4700548282204729
+     ],
+     [
+      293146,
+      0.3891649046368666
+     ],
+     [
+      509146,
+      0.5294392389470026
+     ],
+     [
+      689146,
+      0.5069447130762865
+     ]
+    ]
+   },
+   {
+    "input": "burst-48000",
+    "variant": "abs-hop3+5",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": 869,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      88896,
+      0.46187063882277146
+     ],
+     [
+      292896,
+      0.4041209802215427
+     ],
+     [
+      508896,
+      0.5232872999963741
+     ],
+     [
+      688896,
+      0.49776298670940705
+     ]
+    ]
+   },
+   {
+    "input": "burst-48000",
+    "variant": "abs-neg-hop2",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": -576,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89000,
+      0.4653924613730838
+     ],
+     [
+      293000,
+      0.39806185894721113
+     ],
+     [
+      509000,
+      0.5259609423286175
+     ],
+     [
+      689000,
+      0.5017457560403685
+     ]
+    ]
+   },
+   {
+    "input": "burst-48000",
+    "variant": "tstart",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 1234567,
+    "onsets": [
+     [
+      1323567,
+      0.4653924613730838
+     ],
+     [
+      1527567,
+      0.39806185894721113
+     ],
+     [
+      1743567,
+      0.5259609423286175
+     ],
+     [
+      1923567,
+      0.5017457560403685
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "frame23",
+    "config": {
+     "frameMs": 23.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      95624,
+      1.0779231164935303
+     ],
+     [
+      299932,
+      0.8563665602062482
+     ],
+     [
+      516259,
+      0.9466390828236938
+     ],
+     [
+      696531,
+      0.9727800656214904
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "frame93",
+    "config": {
+     "frameMs": 93.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      76542,
+      0.04298457975561287
+     ],
+     [
+      280850,
+      0.07504467478092303
+     ],
+     [
+      497177,
+      0.09780659184339363
+     ],
+     [
+      677449,
+      0.07586103186832799
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "median1",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 1,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "burst-44100",
+    "variant": "median4",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 4,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      0.22881873833375943
+     ],
+     [
+      293413,
+      0.09642989551357506
+     ],
+     [
+      509739,
+      0.16084534696736413
+     ],
+     [
+      690011,
+      0.19948889681561183
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "median31",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 31,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      0.5151036201290958
+     ],
+     [
+      293413,
+      0.5015291339367794
+     ],
+     [
+      509739,
+      0.4810983021811755
+     ],
+     [
+      690011,
+      0.4960110642512482
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "median-huge",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 5001,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      0.5226933788568631
+     ],
+     [
+      293413,
+      0.5079787102909255
+     ],
+     [
+      509739,
+      0.48566228307825354
+     ],
+     [
+      690011,
+      0.5011653121629042
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "bands1",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 1,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      1.2169627011053492
+     ],
+     [
+      287404,
+      1.1144404002916817
+     ],
+     [
+      509739,
+      1.1330688582336546
+     ],
+     [
+      690011,
+      1.090597006869524
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "bands256",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 256,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      0.23408524448712625
+     ],
+     [
+      293413,
+      0.3020110993526548
+     ],
+     [
+      515748,
+      0.22430055513005975
+     ],
+     [
+      690011,
+      0.25318805572204417
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "minGeMax",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 4000.0,
+     "maxAnalysisHz": 40.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": []
+   },
+   {
+    "input": "burst-44100",
+    "variant": "delta0",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.0,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      29014,
+      0.0005042357156422655
+     ],
+     [
+      89104,
+      0.5556882372802942
+     ],
+     [
+      173231,
+      0.013173408084015032
+     ],
+     [
+      233322,
+      0.009558652392554533
+     ],
+     [
+      293413,
+      0.5474201515648166
+     ],
+     [
+      359512,
+      0.00627356215740902
+     ],
+     [
+      419603,
+      0.003450819633382775
+     ],
+     [
+      479694,
+      0.001523126791273915
+     ],
+     [
+      545794,
+      0.024302062099313085
+     ],
+     [
+      605884,
+      0.007988132224618541
+     ],
+     [
+      665975,
+      0.0003258389203210947
+     ],
+     [
+      750102,
+      0.014167187585863234
+     ],
+     [
+      810193,
+      0.0037775693991667445
+     ],
+     [
+      864274,
+      0.004190419480740636
+     ],
+     [
+      924365,
+      0.00020965549349557405
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "interval0",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 0,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      0.47568823728029414
+     ],
+     [
+      293413,
+      0.46742015156481653
+     ],
+     [
+      509739,
+      0.45350240399818686
+     ],
+     [
+      690011,
+      0.4629193564554882
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "interval200ms",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 200000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      89104,
+      0.47568823728029414
+     ],
+     [
+      293413,
+      0.46742015156481653
+     ],
+     [
+      509739,
+      0.45350240399818686
+     ]
+    ]
+   },
+   {
+    "input": "burst-44100",
+    "variant": "hop3ms",
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 3.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      88855,
+      0.04365160445012839
+     ],
+     [
+      289399,
+      0.08060413929204324
+     ],
+     [
+      510896,
+      0.04952332974838114
+     ],
+     [
+      690488,
+      0.0488605070433864
+     ]
+    ]
+   },
+   {
+    "input": "notes-880",
+    "variant": "frame23",
+    "config": {
+     "frameMs": 23.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      197778,
+      0.5158652679673751
+     ],
+     [
+      450159,
+      0.10389429273987592
+     ],
+     [
+      702540,
+      0.08735591304669034
+     ]
+    ]
+   },
+   {
+    "input": "notes-880",
+    "variant": "frame93",
+    "config": {
+     "frameMs": 93.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "absoluteStartSample": null,
+    "tStartUs": 0,
+    "onsets": [
+     [
+      172687,
+      0.012600090989226959
+     ]
+    ]
+   }
+  ],
+  "sliding": [
+   {
+    "input": "stream-48k",
+    "bufferSamples": 38400,
+    "stepSamples": 9600,
+    "config": {
+     "frameMs": 46.0,
+     "hopMs": 6.0,
+     "medianWindow": 11,
+     "deltaAboveMedian": 0.08,
+     "minIntervalUs": 50000,
+     "bandCount": 24,
+     "minAnalysisHz": 40.0,
+     "maxAnalysisHz": 4000.0
+    },
+    "windows": [
+     {
+      "startSample": 0,
+      "onsets": [
+       [
+        89000,
+        0.6254003174199584
+       ]
+      ]
+     },
+     {
+      "startSample": 9600,
+      "onsets": []
+     },
+     {
+      "startSample": 19200,
+      "onsets": [
+       [
+        589000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 28800,
+      "onsets": [
+       [
+        389000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 38400,
+      "onsets": [
+       [
+        189000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 48000,
+      "onsets": []
+     },
+     {
+      "startSample": 57600,
+      "onsets": [
+       [
+        593000,
+        0.0002660663898436805
+       ],
+       [
+        689000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 67200,
+      "onsets": [
+       [
+        393000,
+        0.0002660663898436805
+       ],
+       [
+        489000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 76800,
+      "onsets": [
+       [
+        193000,
+        0.0002660663898436805
+       ],
+       [
+        289000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 86400,
+      "onsets": [
+       [
+        89000,
+        0.47839210762884704
+       ]
+      ]
+     }
+    ],
+    "cachedEqualsPlain": true,
+    "hits": 834,
+    "misses": 426
+   }
+  ],
+  "cache": [
+   {
+    "input": "stream-48k",
+    "variant": "maxFrames-16",
+    "bufferSamples": 38400,
+    "stepSamples": 9600,
+    "maxFrames": 16,
+    "windows": [
+     {
+      "startSample": 0,
+      "onsets": [
+       [
+        89000,
+        0.6254003174199584
+       ]
+      ]
+     },
+     {
+      "startSample": 9600,
+      "onsets": []
+     },
+     {
+      "startSample": 19200,
+      "onsets": [
+       [
+        589000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 28800,
+      "onsets": [
+       [
+        389000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 38400,
+      "onsets": [
+       [
+        189000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 48000,
+      "onsets": []
+     },
+     {
+      "startSample": 57600,
+      "onsets": [
+       [
+        593000,
+        0.0002660663898436805
+       ],
+       [
+        689000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 67200,
+      "onsets": [
+       [
+        393000,
+        0.0002660663898436805
+       ],
+       [
+        489000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 76800,
+      "onsets": [
+       [
+        193000,
+        0.0002660663898436805
+       ],
+       [
+        289000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 86400,
+      "onsets": [
+       [
+        89000,
+        0.47839210762884704
+       ]
+      ]
+     }
+    ],
+    "cachedEqualsPlain": true,
+    "hits": 144,
+    "misses": 1116
+   },
+   {
+    "input": "stream-48k",
+    "variant": "maxFrames-1",
+    "bufferSamples": 38400,
+    "stepSamples": 9600,
+    "maxFrames": 1,
+    "windows": [
+     {
+      "startSample": 0,
+      "onsets": [
+       [
+        89000,
+        0.6254003174199584
+       ]
+      ]
+     },
+     {
+      "startSample": 9600,
+      "onsets": []
+     },
+     {
+      "startSample": 19200,
+      "onsets": [
+       [
+        589000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 28800,
+      "onsets": [
+       [
+        389000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 38400,
+      "onsets": [
+       [
+        189000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 48000,
+      "onsets": []
+     },
+     {
+      "startSample": 57600,
+      "onsets": [
+       [
+        593000,
+        0.0002660663898436805
+       ],
+       [
+        689000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 67200,
+      "onsets": [
+       [
+        393000,
+        0.0002660663898436805
+       ],
+       [
+        489000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 76800,
+      "onsets": [
+       [
+        193000,
+        0.0002660663898436805
+       ],
+       [
+        289000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 86400,
+      "onsets": [
+       [
+        89000,
+        0.47839210762884704
+       ]
+      ]
+     }
+    ],
+    "cachedEqualsPlain": true,
+    "hits": 9,
+    "misses": 1251
+   },
+   {
+    "input": "stream-48k",
+    "variant": "param-change",
+    "bufferSamples": 38400,
+    "stepSamples": 9600,
+    "maxFrames": 1024,
+    "windows": [
+     {
+      "startSample": 0,
+      "onsets": [
+       [
+        89000,
+        0.6254003174199584
+       ]
+      ]
+     },
+     {
+      "startSample": 9600,
+      "onsets": []
+     },
+     {
+      "startSample": 19200,
+      "onsets": [
+       [
+        589000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 28800,
+      "onsets": [
+       [
+        389000,
+        0.7056782585872444
+       ]
+      ]
+     },
+     {
+      "startSample": 38400,
+      "onsets": [
+       [
+        189000,
+        0.6419189355944447
+       ]
+      ]
+     },
+     {
+      "startSample": 48000,
+      "onsets": []
+     },
+     {
+      "startSample": 57600,
+      "onsets": [
+       [
+        593000,
+        0.0002660663898436805
+       ],
+       [
+        689000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 67200,
+      "onsets": [
+       [
+        489000,
+        0.5613503896733953
+       ]
+      ]
+     },
+     {
+      "startSample": 76800,
+      "onsets": [
+       [
+        193000,
+        0.0002660663898436805
+       ],
+       [
+        289000,
+        0.47839210762884704
+       ]
+      ]
+     },
+     {
+      "startSample": 86400,
+      "onsets": [
+       [
+        89000,
+        0.5613503896733953
+       ]
+      ]
+     }
+    ],
+    "cachedEqualsPlain": true,
+    "hits": 0,
+    "misses": 1260
+   }
+  ],
+  "attacks": [
+   {
+    "input": "seq-1",
+    "variant": "default",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "attacks": [
+     4560,
+     74832
+    ],
+    "lastUsable": {
+     "required": 48000,
+     "value": 4560
+    }
+   },
+   {
+    "input": "seq-2",
+    "variant": "default",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "attacks": [
+     4560,
+     74832
+    ],
+    "lastUsable": {
+     "required": 48000,
+     "value": 4560
+    }
+   },
+   {
+    "input": "seq-1",
+    "variant": "noBufferStart",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": false,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "attacks": [
+     4560,
+     74832
+    ],
+    "lastUsable": {
+     "required": 48000,
+     "value": 4560
+    }
+   },
+   {
+    "input": "seq-1",
+    "variant": "maxBelow6",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": 6.0,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "attacks": [
+     4560,
+     74832
+    ],
+    "lastUsable": {
+     "required": 48000,
+     "value": 4560
+    }
+   },
+   {
+    "input": "seq-1",
+    "variant": "noRise",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": null,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "attacks": [
+     4560,
+     74832
+    ],
+    "lastUsable": {
+     "required": 48000,
+     "value": 4560
+    }
+   },
+   {
+    "input": "seq-1",
+    "variant": "strong0.5",
+    "config": {
+     "minRelativeStrength": 0.5,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "attacks": [
+     4560,
+     74832
+    ],
+    "lastUsable": {
+     "required": 48000,
+     "value": 4560
+    }
+   },
+   {
+    "input": "seq-1",
+    "variant": "abs-cache",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": 0,
+    "useCache": true,
+    "requiredSamples": 48000,
+    "attacks": [
+     4560,
+     74832
+    ],
+    "lastUsable": {
+     "required": 48000,
+     "value": 4560
+    }
+   },
+   {
+    "input": "seq-2",
+    "variant": "abs-neg7",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": -7,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "attacks": [
+     4567,
+     74839
+    ],
+    "lastUsable": {
+     "required": 48000,
+     "value": 4567
+    }
+   },
+   {
+    "input": "seq-1",
+    "variant": "required-huge",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 480000,
+    "attacks": [
+     4560,
+     74832
+    ],
+    "lastUsable": {
+     "required": 480000,
+     "value": null
+    }
+   },
+   {
+    "input": "noteoff-48k",
+    "variant": "default",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 13440,
+    "attacks": [],
+    "lastUsable": {
+     "required": 13440,
+     "value": 0
+    }
+   },
+   {
+    "input": "noteoff-48k",
+    "variant": "noRise",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": null,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 13440,
+    "attacks": [],
+    "lastUsable": {
+     "required": 13440,
+     "value": 0
+    }
+   },
+   {
+    "input": "ringing-48k",
+    "variant": "default",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "attacks": [],
+    "lastUsable": {
+     "required": 48000,
+     "value": 0
+    }
+   },
+   {
+    "input": "ringing-48k",
+    "variant": "short",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": 24000,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "attacks": [],
+    "lastUsable": {
+     "required": 48000,
+     "value": null
+    }
+   },
+   {
+    "input": "ringing-48k",
+    "variant": "noBufferStart",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": false,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 48000,
+    "attacks": [],
+    "lastUsable": {
+     "required": 48000,
+     "value": 0
+    }
+   },
+   {
+    "input": "burst-44100",
+    "variant": "default",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 11025,
+    "attacks": [
+     3929,
+     12940,
+     22479,
+     30429
+    ],
+    "lastUsable": {
+     "required": 11025,
+     "value": 30429
+    }
+   },
+   {
+    "input": "edge-zeros",
+    "variant": "default",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 100,
+    "attacks": [],
+    "lastUsable": {
+     "required": 100,
+     "value": 0
+    }
+   },
+   {
+    "input": "edge-empty",
+    "variant": "default",
+    "config": {
+     "minRelativeStrength": 0.2,
+     "minRiseDb": 0.5,
+     "bufferStartCandidate": true,
+     "startLoudWithinDb": 6.0,
+     "maxBelowLoudestDb": null,
+     "detector": {
+      "frameMs": 46.0,
+      "hopMs": 6.0,
+      "medianWindow": 11,
+      "deltaAboveMedian": 0.08,
+      "minIntervalUs": 50000,
+      "bandCount": 24,
+      "minAnalysisHz": 40.0,
+      "maxAnalysisHz": 4000.0
+     }
+    },
+    "prefixSamples": null,
+    "absoluteStartSample": null,
+    "useCache": false,
+    "requiredSamples": 100,
+    "attacks": [],
+    "lastUsable": {
+     "required": 100,
+     "value": null
+    }
+   }
+  ],
+  "levelRise": [
+   {
+    "input": "noteoff-48k",
+    "variant": "damping",
+    "index": 52800,
+    "db": -10.283442157203616
+   },
+   {
+    "input": "noteoff-48k",
+    "variant": "start",
+    "index": 0,
+    "db": 135.650633228822
+   },
+   {
+    "input": "noteoff-48k",
+    "variant": "near-end",
+    "index": 76700,
+    "db": -109.00370774750351
+   },
+   {
+    "input": "noteoff-48k",
+    "variant": "negative",
+    "index": -5000,
+    "db": 143.9615796266528
+   },
+   {
+    "input": "noteoff-48k",
+    "variant": "past-end",
+    "index": 76810,
+    "db": -109.11955780742349
+   },
+   {
+    "input": "seq-1",
+    "variant": "pluck",
+    "index": 4800,
+    "db": 2.5755260943693834
+   },
+   {
+    "input": "burst-44100",
+    "variant": "onset",
+    "index": 4410,
+    "db": 45.7265883883147
+   }
+  ],
+  "anchors": [
+   {
+    "id": "AF-003-scale-with-metronome",
+    "sampleRate": 44100,
+    "samples": 141120,
+    "dartOnsetsUs": [
+     491712,
+     990465,
+     1489218,
+     1993980,
+     2492732
+    ],
+    "fixtureOnsetsUs": [
+     491712,
+     990465,
+     1489218,
+     1993980,
+     2492732
+    ],
+    "matchesFixture": true
+   },
+   {
+    "id": "AF-005-cello-c2-phone-mic",
+    "sampleRate": 44100,
+    "samples": 132300,
+    "dartOnsetsUs": [],
+    "fixtureOnsetsUs": [],
+    "matchesFixture": true
+   }
+  ]
+ },
  "contracts": {
   "real": [
    {
