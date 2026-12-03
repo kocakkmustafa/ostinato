@@ -1,8 +1,8 @@
 // OST-172: "Ear training" is ONE term per language. Nine catalogs named it two
 // ways: the card, course and opening texts (A) against the clapping and
 // microphone texts (B). A is the term of the card label, so B must use A (in
-// de, fr, it, pl, pt-BR, id and ja it is also the store listing's word; the
-// zh-Hans and hi listings use other words, kept as separate candidates).
+// de, fr, it, pl, pt-BR, id, ja and zh-Hans it is also the store listing's
+// word; the hi listing uses another word, kept as a separate candidate).
 // Only values change; message ids stay (they hash the EN and TR sources,
 // which are untouched).
 import 'dart:convert';
@@ -33,7 +33,10 @@ final Map<String, (RegExp forbidden, RegExp chosen)> _terms =
       'pt-BR': (RegExp('treino auditivo'), RegExp('percepção musical')),
       'id': (RegExp('latihan telinga'), RegExp('latihan pendengaran')),
       'ja': (RegExp('聴音トレーニング'), RegExp('耳のトレーニング')),
-      'zh-Hans': (RegExp('听音训练'), RegExp('听力训练')),
+      // OST-254: 练耳 is the music-school name (and the store listing's word);
+      // 听力训练 reads as a language-exam listening drill. A lone "听力" (the
+      // lesson section "听力：…") is a different use and stays allowed.
+      'zh-Hans': (RegExp('听音训练|听力训练'), RegExp('练耳')),
       'hi': (RegExp('कान प्रशिक्षण'), RegExp('कान (का|के) प्रशिक्षण')),
     };
 
