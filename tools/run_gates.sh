@@ -91,6 +91,11 @@ fi
 
 fail=0
 pending_red=0
+# Kanıt bekleyen kapılar (OST-211, Yönetim kararı 2026-12-03): çıkış 3 = "SONUÇ YOK — D-KT1 bekleniyor".
+# Bu ne yeşildir ne kırmızı: AYRI durum (⏳), "tüm kapılar yeşil" DEMEZ, CI'ı kırmaz. Yalnız `run_evidence`
+# ile bağlanan kapılar için geçerlidir; başka kapıda 3 normal başarısızlıktır.
+awaiting=0
+await_ok=0
 # Bekleyen kapılar (OST-117, Yönetim kararı 2026-12-02): ürün-durumu kırmızısı olup sahibi
 # bilet açılmış kapılar `tools/ci_pending_gates.tsv`de ADIYLA ve BİLETİYLE yazılır
 # (ad<TAB>bilet<TAB>neden). Kırmızılıkları GİZLENMEZ (⏸ satırı + özet), yalnız bu PR'da CI'ı
@@ -110,7 +115,12 @@ _run_in() {  # $1 = küme, $2 = ad, geri kalanı komut
   printf '\n──── %s  [%s]\n' "$name" "$grp"
   local ticket
   ticket="$(_pending_ticket "$name")"
-  if "$@"; then
+  local rc=0
+  "$@" || rc=$?
+  if [ "$rc" -eq 3 ] && [ "$await_ok" -eq 1 ] && [ -z "$ticket" ]; then
+    printf '   ⏳ %s — KANIT BEKLİYOR (yeşil sayılmaz)\n' "$name"
+    awaiting=$((awaiting + 1))
+  elif [ "$rc" -eq 0 ]; then
     if [ -n "$ticket" ]; then
       # Bekleyen listede ama YEŞİL: liste bayat — kapı artık normal kapı olmalı.
       printf '   ⛔ %s bekleyen listede (%s) ama YEŞİL — tools/ci_pending_gates.tsv satırını SİL\n' "$name" "$ticket"
@@ -130,6 +140,7 @@ _run_in() {  # $1 = küme, $2 = ad, geri kalanı komut
 run()       { local n="$1"; shift; _run_in py "$n" "$@"; }
 run_dart()  { local n="$1"; shift; _run_in dart "$n" "$@"; }
 run_heavy() { local n="$1"; shift; _run_in heavy "$n" "$@"; }
+run_evidence() { local n="$1"; shift; await_ok=1; _run_in py "$n" "$@"; await_ok=0; }  # py kümesi; çıkış 3 = kanıt bekliyor
 
 run "ruleset şeması + linter"        python3 tools/validate_ruleset.py
 run "kütüphane dürüstlük kuralları"  python3 tools/validate_library.py
@@ -152,6 +163,8 @@ run "CI sertleştirme bekçisi (OST-089)"  python3 tools/check_workflow_hardenin
 run "CI sertleştirme bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_workflow_hardening.py
 run "MUT-A hijyeni (izlenen dosya kirlenmez)" python3 -B -m unittest discover -s tools -p test_gate_mutation_hygiene.py
 run "hasat fikstürü: yeşil + sabotajda kırmızı" python3 -B -m unittest discover -s tools -p test_harvest_source.py
+run "integration_test sonuç denetleyicisi öz-testi (OST-211)" python3 -B -m unittest discover -s tools -p test_check_integration_result.py
+run_evidence "integration_test H1 sonucu (OST-211; sonuç yoksa 'SONUÇ YOK — D-KT1 bekleniyor')" python3 -B tools/check_integration_result.py --latest
 run "gizlilik manifesti ↔ kod"       python3 tools/validate_privacy_manifest.py
 run "gizlilik kapısı öz-testi"       python3 tools/validate_privacy_manifest.py --selftest
 run "release imzası (sessiz düşme)"  python3 tools/validate_release_signing.py
@@ -212,10 +225,13 @@ printf '\n═══════════════════════�
 if [ "$pending_red" -gt 0 ]; then
   printf '⏸ %s BEKLEYEN kapı KIRMIZI (bilet sahipli, tools/ci_pending_gates.tsv) — bunlar yeşil sayılmaz\n' "$pending_red"
 fi
-if [ "$fail" -eq 0 ] && [ "$pending_red" -eq 0 ]; then
+if [ "$awaiting" -gt 0 ]; then
+  printf '⏳ %s kapı KANIT BEKLİYOR (SONUÇ YOK — D-KT1 bekleniyor) — bunlar yeşil sayılmaz\n' "$awaiting"
+fi
+if [ "$fail" -eq 0 ] && [ "$pending_red" -eq 0 ] && [ "$awaiting" -eq 0 ]; then
   printf '✅ TÜM KAPILAR YEŞİL\n'
 elif [ "$fail" -eq 0 ]; then
-  printf '✅ yeşil olması GEREKEN tüm kapılar yeşil — %s bekleyen kapı biletli kırmızı\n' "$pending_red"
+  printf '✅ çalışan kapılar yeşil — %s bekleyen kapı biletli kırmızı, %s kapı kanıt bekliyor\n' "$pending_red" "$awaiting"
 else
   printf '⛔ EN AZ BİR KAPI KIRMIZI — yukarıda adıyla yazılı\n'
 fi
