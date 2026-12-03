@@ -112,6 +112,73 @@ void main() {
     },
   );
 
+  // SABOTAJ KANITI: kilit testinin gerçekten koruduğunu gösterir. Bellekte
+  // (test-içi) iki bozuk ekran: okuma sırasını tersine çeviren sayısal odak
+  // sırası ve odak alamayan (canRequestFocus:false) kart. Yardımcı denetim
+  // ikisinde de KIRMIZI vermeli (TestFailure fırlatır).
+  Widget card(Key k, {bool focusable = true}) => Material(
+    child: InkWell(
+      key: k,
+      canRequestFocus: focusable,
+      onTap: () {},
+      child: const SizedBox(height: 48, width: 200, child: Text('Kart')),
+    ),
+  );
+
+  testWidgets('sabotaj: okuma sırasını bozan düzen KIRMIZI verir', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: FocusTraversalGroup(
+            policy: OrderedTraversalPolicy(),
+            child: Column(
+              children: <Widget>[
+                FocusTraversalOrder(
+                  order: const NumericFocusOrder(2),
+                  child: card(const Key('ust')),
+                ),
+                FocusTraversalOrder(
+                  order: const NumericFocusOrder(1),
+                  child: card(const Key('alt')),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    final stops = await tabStops(t);
+    expect(stops, hasLength(2));
+    expect(
+      () => expectReachAndOrder(t, stops, 'sabotaj-sıra'),
+      throwsA(isA<TestFailure>()),
+      reason: 'ters odak sırası okuma sırası denetiminden kaçmamalı',
+    );
+  });
+
+  testWidgets('sabotaj: odak alamayan kart (ulaşılamaz) KIRMIZI verir', (
+    t,
+  ) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Column(
+            children: <Widget>[
+              card(const Key('a')),
+              card(const Key('b'), focusable: false),
+            ],
+          ),
+        ),
+      ),
+    );
+    final stops = await tabStops(t);
+    expect(
+      () => expectReachAndOrder(t, stops, 'sabotaj-ulaşım'),
+      throwsA(isA<TestFailure>()),
+      reason: 'ulaşılamayan etkileşimli öğe ulaşım denetiminden kaçmamalı',
+    );
+  });
+
   testWidgets('Odaktaki gezinme kartı Enter ve Space ile etkinleşir', (
     t,
   ) async {
