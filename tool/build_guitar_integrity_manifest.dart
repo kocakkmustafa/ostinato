@@ -15,6 +15,16 @@ const Map<String, String> courseIntegrityAssets = <String, String>{
 };
 const String _manifestPath = 'assets/motion_content/manifest.json';
 
+/// KIRMIZI AŞAMASI İSKELETİ (OST-087): henüz kullanılmıyor.
+const List<String> packagedContentDirectories = <String>[
+  'content/v1/gtr',
+  'content/v1/ear',
+];
+
+/// KIRMIZI AŞAMASI İSKELETİ (OST-087): henüz denetlemiyor.
+Future<List<String>> pubspecContentProblems(Directory root) async =>
+    <String>[];
+
 /// Generates the canonical integrity envelope for all reviewed authored courses.
 /// Lesson semantics stay in the course JSON, rather than being copied here.
 Future<void> main(List<String> arguments) =>
