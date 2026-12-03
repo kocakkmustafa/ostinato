@@ -15,10 +15,18 @@ Kurallar (pubspec.yaml `version: X.Y.Z+B`):
   6. (OST-219) `--ci`: release/* listesi BOŞSA çıkış 2 (sığ klon/eksik fetch; "kontrol edilecek bir şey yok" değil).
   7. (OST-219) HEAD ile aynı uçlu BAŞKA release dalı sayılır; yalnız HEAD'in kendi dalı atlanır.
   8. (OST-219) `--auto-candidate`: dal (ya da CI'ın GITHUB_REF_NAME / GITHUB_BASE_REF'i) `release/*` ise
-     (ya da OSTINATO_RELEASE_CANDIDATE=1) kural 3-4 kendiliğinden: `--release-candidate` + mağaza dosyası
-     `STORE_BUILDS_JSON` ortam değişkeninden; değişken yoksa KIRMIZI (kanıt şart), dosya okunamazsa 2.
-     release/* olmayan dalda görünür "sürüm adayı değil" satırıyla atlanır (çıkış 0).
-Bu bir kapıdır: değeri yalnız sürüm numaralarıdır, kişisel bilgi yazmaz.
+     (ya da OSTINATO_RELEASE_CANDIDATE=1) kural 3-4 kendiliğinden: `--release-candidate` + mağaza kaydı.
+     Kayıt yoksa KIRMIZI (kanıt şart; bugünkü sözleşme), okunamıyorsa 2. release/* olmayan dalda görünür
+     "sürüm adayı değil" satırıyla atlanır (çıkış 0).
+  9. (OST-219, KARAR H-42) Mağaza kaydının kaynağı: depoya commit'li `docs/release/store-builds.v1.json`
+     (BİRİNCİL; CI'da bunu okur) — `{"read_date": "YYYY-MM-DD", "ios": [...], "android": [...]}`.
+     `STORE_BUILDS_JSON` (ortam değişkeni) İKİNCİL: kayıt dosyası varsa o da okunur ve build listeleri BİRLEŞTİRİLİR
+     (en sıkı değer; env kaydı zayıflatamaz, daha yeni bir kayıt da sessizce ezilmez); kayıt yoksa env tek başına geçerli.
+     `read_date` (UTC) aday kipte ZORUNLU: yok/biçimsiz/GELECEK tarihli → çıkış 2; bugünden 7 günden eskiyse KIRMIZI (1).
+     Tarih ve 7 gün kuralı kayıttan gelir (kayıt varsa env'in tarihi kural belirlemez). Bozuk kayıt env'e DÜŞMEZ (2).
+     Açık `--store-builds` bayrağı eski sözleşmede kalır (tarih istemez; CI bayrak vermez). Tarih denetimi yalnız
+     `--auto-candidate` ile aday olunan kipte; aday olmayan dalda kayıt okunmaz.
+Bu bir kapıdır: değeri yalnız sürüm numaraları ve okuma tarihidir, kişisel bilgi yazmaz.
 
 Kullanım:
   python3 tools/check_release_version.py [--root .] [--store-builds yol.json] [--release-candidate]
@@ -26,6 +34,7 @@ Kullanım:
                                          [--ci] [--auto-candidate]
 Çıkış: 0 temiz · 1 ihlal · 2 okunamadı (yeşil SAYILMAZ).
 """
+import datetime
 import json
 import os
 import re
@@ -34,6 +43,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+#: depoya commit'li mağaza geri okuma kaydı (OST-219, H-42); `--root`a göre.
+STORE_RECORD_REL = "docs/release/store-builds.v1.json"
+#: aday kipte kaydın en çok bu kadar gün eski olmasına izin verilir (7 gün YEŞİL, 8 gün KIRMIZI).
+MAX_READ_AGE_DAYS = 7
+READ_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 VERSION_RE = re.compile(r"^version:\s*(\d+\.\d+\.\d+)\+(\d+)\s*$", re.M)
 _GIT_ENV_DROP = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR")
 
@@ -113,8 +127,8 @@ def load_release_versions(path):
     return out
 
 
-def load_store_builds(path):
-    """{"ios": [...], "android": [...]} → {"ios": [int], "android": [int]}; bozuk girdi Unreadable.
+def _parse_store(path, label):
+    """Mağaza JSON'u → (data, {"ios": [int], "android": [int]}); bozuk girdi Unreadable.
 
     OST-219 (1)(2): her mağaza değeri LİSTE olmalı (metin "99" eskiden karakter karakter 9,9 okunuyordu)
     ve her build ≥ 1 olmalı (0/negatif geçersiz); aksi okunamadı sayılır, yeşil olmaz.
@@ -131,9 +145,67 @@ def load_store_builds(path):
             out[store] = [int(str(b).strip()) for b in raw]
             if any(b < 1 for b in out[store]):
                 raise ValueError(f"{store} build ≥ 1 olmalı")
-        return out
+        return data, out
     except (OSError, ValueError, TypeError, AttributeError) as e:
-        raise Unreadable(f"--store-builds okunamadı ({e.__class__.__name__}: {e})")
+        raise Unreadable(f"{label} okunamadı ({e.__class__.__name__}: {e})")
+
+
+def load_store_builds(path):
+    """{"ios": [...], "android": [...]} → {"ios": [int], "android": [int]} (açık `--store-builds`; tarih istemez)."""
+    return _parse_store(path, "--store-builds")[1]
+
+
+def today():
+    """Bugün (UTC). Testte değiştirilebilir."""
+    return datetime.datetime.now(datetime.timezone.utc).date()
+
+
+def parse_read_date(data, label):
+    """Kaydın `read_date`'i (YYYY-MM-DD) → date. Yok/biçimsiz/GELECEK tarihli → Unreadable (yeşil sayılmaz)."""
+    raw = data.get("read_date")
+    if not isinstance(raw, str) or not READ_DATE_RE.match(raw):
+        raise Unreadable(f"{label}: `read_date` (YYYY-MM-DD) yok ya da biçimsiz — aday kipte zorunlu")
+    try:
+        d = datetime.date.fromisoformat(raw)
+    except ValueError:
+        raise Unreadable(f"{label}: `read_date` {raw!r} geçerli bir tarih değil")
+    if d > today():
+        raise Unreadable(f"{label}: `read_date` {raw} gelecekte (bugün {today().isoformat()}) — saat/biçim hatası olabilir")
+    return d
+
+
+def read_store_source(root, env):
+    """Aday kipte mağaza kaynağı → (store, read_date, notlar); kaynak hiç yoksa (None, None, []).
+
+    OST-219 (H-42): depodaki kayıt BİRİNCİL; `STORE_BUILDS_JSON` (env) İKİNCİL. İkisi de varsa build listeleri
+    BİRLEŞTİRİLİR (en sıkı değer) ve tarih/7 gün kuralı kayıttan gelir. Bozuk kayıt env'e düşmez (Unreadable).
+    """
+    record = Path(root) / STORE_RECORD_REL
+    env_path = (env.get("STORE_BUILDS_JSON") or "").strip()
+    notes = []
+    if record.exists():
+        rdata, store = _parse_store(record, STORE_RECORD_REL)
+        read_date = parse_read_date(rdata, STORE_RECORD_REL)
+        if env_path:
+            _, env_store = _parse_store(env_path, "STORE_BUILDS_JSON")
+            store = {k: store[k] + env_store[k] for k in ("ios", "android")}
+            notes.append("ℹ️ mağaza kaydı: kayıt birincil + STORE_BUILDS_JSON da okundu, en sıkı değer kullanıldı "
+                         "(tarih ve 7 gün kuralı kayıttan)")
+        return store, read_date, notes
+    if env_path:
+        edata, store = _parse_store(env_path, "STORE_BUILDS_JSON")
+        notes.append(f"ℹ️ mağaza kaydı: {STORE_RECORD_REL} yok; ikincil kaynak STORE_BUILDS_JSON kullanıldı")
+        return store, parse_read_date(edata, "STORE_BUILDS_JSON"), notes
+    return None, None, notes
+
+
+def freshness_violation(read_date):
+    """Kayıt 7 günden eskiyse ihlal metni, değilse None."""
+    age = (today() - read_date).days
+    if age > MAX_READ_AGE_DAYS:
+        return (f"mağaza okuması {age} gün önce ({read_date.isoformat()}): {MAX_READ_AGE_DAYS} günden eski; "
+                f"mağazayı salt-okur yeniden okut ve kaydı tazele")
+    return None
 
 
 def violations(version, build, releases, store=None, candidate=False):
@@ -150,7 +222,8 @@ def violations(version, build, releases, store=None, candidate=False):
         out.append(f"build {build} ≤ release/* en yüksek build {top} ({who}); build KESİN büyük olmalı")
     if store is None:
         if candidate:
-            out.append("sürüm adayında mağaza geri okuma kanıtı yok (--store-builds ZORUNLU; K10: mağaza = depo = makbuz)")
+            out.append(f"sürüm adayında mağaza geri okuma kanıtı yok ({STORE_RECORD_REL} ya da --store-builds ZORUNLU; "
+                       f"K10: mağaza = depo = makbuz)")
     else:
         for name in ("ios", "android"):
             builds = store.get(name) or []
@@ -209,12 +282,24 @@ def main(argv):
             # OST-219 (3): CI'da boş release/* listesi "kontrol edilecek bir şey yok" DEĞİL, sığ klon/eksik
             # fetch olabilir → yeşil SAYILMAZ (CI klonu fetch-depth 0 olmalı).
             raise Unreadable("--ci: release/* dalı bulunamadı (sığ klon ya da fetch eksik olabilir)")
-        sb_path = opt("--store-builds") or ((os.environ.get("STORE_BUILDS_JSON") or None) if auto else None)
-        store = load_store_builds(sb_path) if sb_path else None
+        # Kaynak (OST-219, H-42): açık bayrak eski sözleşmede (tarih istemez); aday kipte depodaki kayıt BİRİNCİL,
+        # STORE_BUILDS_JSON İKİNCİL (ikisi de varsa en sıkı değer; tarih/7 gün kuralı kayıttan).
+        flag_path = opt("--store-builds")
+        store, read_date, notes = None, None, []
+        if flag_path:
+            store = load_store_builds(flag_path)
+        elif auto:
+            store, read_date, notes = read_store_source(root, os.environ)
     except (Unreadable, OSError) as e:
         print(f"⛔ sürüm bekçisi okunamadı: {e} — yeşil SAYILMAZ")
         return 2
+    for line in notes:
+        print(line)
     bad = violations(version, build, releases, store, candidate=candidate)
+    if read_date is not None:
+        stale = freshness_violation(read_date)
+        if stale:
+            bad.append(stale)
     for line in bad:
         print(f"⛔ {line}")
     if bad:

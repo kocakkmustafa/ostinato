@@ -287,8 +287,10 @@ class AutoCandidateTest(GitReleaseBranchesTest):
         self.git(r, "checkout", "-q", "release/1.0.3")
         good = r.parent / (r.name + "-good.json")
         stale = r.parent / (r.name + "-stale.json")
-        good.write_text(json.dumps({"ios": [3], "android": [4]}), encoding="utf-8")
-        stale.write_text(json.dumps({"ios": [3], "android": [12]}), encoding="utf-8")
+        # H-42: aday kipte env kaynağı da `read_date` taşır (tarihsiz = 2; bkz. StoreRecordTest).
+        day = crv.today().isoformat()
+        good.write_text(json.dumps({"read_date": day, "ios": [3], "android": [4]}), encoding="utf-8")
+        stale.write_text(json.dumps({"read_date": day, "ios": [3], "android": [12]}), encoding="utf-8")
         self.addCleanup(good.unlink)
         self.addCleanup(stale.unlink)
         self.assertEqual(self.run_main(r, {"STORE_BUILDS_JSON": str(good)})[0], 0)

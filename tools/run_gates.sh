@@ -162,7 +162,7 @@ run "ölü kod kapısı öz-testi (OST-123; kasıtlı ölü dosyada kırmızı)"
 RELEASE_GUARD_CI=""
 if [ "$CI_MODE" -eq 1 ]; then RELEASE_GUARD_CI="--ci"; fi  # CI: boş release/* listesi = sığ klon = yeşil DEĞİL (OST-219)
 run "sürüm bekçisi (OST-010)"           python3 -B tools/check_release_version.py $RELEASE_GUARD_CI
-run "sürüm adayı kuralları (OST-219; release/* dalında STORE_BUILDS_JSON ister)" python3 -B tools/check_release_version.py --auto-candidate
+run "sürüm adayı kuralları (OST-219/H-42; release/* dalında commit'li mağaza kaydı ≤ 7 gün ister)" python3 -B tools/check_release_version.py --auto-candidate
 run "sürüm bekçisi öz-testi (OST-010)"  python3 -B -m unittest discover -s tools -p test_check_release_version.py
 run "izin eklentisi sürüm kapısı (OST-223; tam sabit + Android >=14.1.0)" python3 -B tools/check_permission_handler_pin.py
 run "izin eklentisi sürüm kapısı öz-testi (OST-223)" python3 -B -m unittest discover -s tools -p test_check_permission_handler_pin.py
