@@ -16,12 +16,6 @@
 # PR gövdesindedir. ZORUNLU AÇIKLAMA (H-21 eki): kanıtlanmış erişilemez değil: uygulama kodunda saldırganın
 # girdi verebileceği yol bulunmadı; kütüphane içi yollar doğrulanmadı (OST-186'da analiz ediliyor).
 
-[[IgnoredVulns]]
-id = "GHSA-xxph-c9ww-hj94"
-effectiveUntil = 2026-12-17
-reason = "paket=com.google.guava:guava@33.5.0-android; bilet=OST-186; CVE-2026-102554, Java readObject ile denetimsiz bellek ayırma; camera_android_camerax doğrudan bağımlılığı; uygulama kodunda ObjectInputStream/Serializable yok. KANITLANMIŞ ERİŞİLEMEZ DEĞİL: uygulama kodunda saldırganın girdi verebileceği yol bulunmadı; kütüphane içi yollar doğrulanmadı (OST-186'da analiz ediliyor). Düzeltme 33.7.2-android (OST-186)."
-
-[[IgnoredVulns]]
-id = "GHSA-735f-pc8j-v9w8"
-effectiveUntil = 2026-12-17
-reason = "paket=com.google.protobuf:protobuf-javalite@4.26.1; bilet=OST-186; CVE-2024-7254, bilinmeyen alanlarda iç içe grup ayrıştırmasında yığın taşması (DoS); com.google.mediapipe:tasks-core 0.10.29 sürümü sabitliyor; uygulamanın protobuf girdisi yalnız paketli SHA-256 sabit .task modeli, ağdan/kullanıcıdan yok. KANITLANMIŞ ERİŞİLEMEZ DEĞİL: uygulama kodunda saldırganın girdi verebileceği yol bulunmadı; kütüphane içi yollar doğrulanmadı (OST-186'da analiz ediliyor). Düzeltme 4.27.5 (OST-186)."
+# OST-186: iki muafiyet (GHSA-xxph-c9ww-hj94 guava, GHSA-735f-pc8j-v9w8 protobuf-javalite) KALDIRILDI;
+# Gradle kısıtı guava 33.7.2-android ve protobuf-javalite 4.27.5 çözümlemesini zorlar. Şu an muafiyet YOK;
+# yeni muafiyet yukarıdaki dört kurala uymak zorundadır."
