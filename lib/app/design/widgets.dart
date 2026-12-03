@@ -470,7 +470,11 @@ class _FocusRingState extends State<FocusRing> {
     return Focus(
       canRequestFocus: false,
       skipTraversal: true,
-      onFocusChange: (focused) => setState(() => _focused = focused),
+      // Anlamsal ağaca ek `focusable` katmanı koymaz (InkWell'inki geçerli).
+      includeSemantics: false,
+      onFocusChange: (focused) {
+        if (mounted) setState(() => _focused = focused);
+      },
       child: DecoratedBox(
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(

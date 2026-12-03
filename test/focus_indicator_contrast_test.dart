@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/design/widgets.dart' show NavCardInkWell;
@@ -35,6 +36,42 @@ void main() {
     );
     await t.pump();
   }
+
+  // Halka odak SIRASINA durak eklemez: iki kartta iki Tab = ikinci kart.
+  testWidgets('FocusRing Tab sırasına fazladan durak eklemez', (t) async {
+    final p = OstinatoPalette.light;
+    Widget card(Key k) => Material(
+      color: p.surface,
+      child: NavCardInkWell(
+        key: k,
+        onTap: () {},
+        child: const SizedBox(height: 48, child: Center(child: Text('K'))),
+      ),
+    );
+    await pump(
+      t,
+      Brightness.light,
+      Column(children: <Widget>[card(const Key('a')), card(const Key('b'))]),
+    );
+    // Birincil odak hangi kartın içinde?
+    bool primaryIn(Key k) {
+      final ctx = FocusManager.instance.primaryFocus?.context;
+      if (ctx == null) return false;
+      var found = false;
+      ctx.visitAncestorElements((e) {
+        if (e.widget.key == k) found = true;
+        return !found;
+      });
+      return found;
+    }
+
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.pump();
+    expect(primaryIn(const Key('a')), isTrue);
+    await t.sendKeyEvent(LogicalKeyboardKey.tab);
+    await t.pump();
+    expect(primaryIn(const Key('b')), isTrue);
+  });
 
   for (final b in Brightness.values) {
     testWidgets('NavCardInkWell odak göstergesi ≥ 3:1 [${b.name}]', (t) async {
