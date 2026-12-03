@@ -376,7 +376,17 @@ void main() {
             () => tester.tap(
               inPage(find.widgetWithText(FilledButton, 'Create account')),
             ),
-            until: () => h.transport.consentRequests.length >= 2,
+            // The second status read has arrived AND the flow is over (the
+            // create button is enabled again: the controller is not busy), so
+            // the "token kept" assertion below cannot race an in-flight call.
+            until: () {
+              if (h.transport.consentRequests.length < 2) return false;
+              final button = inPage(
+                find.widgetWithText(FilledButton, 'Create account'),
+              );
+              return button.evaluate().isNotEmpty &&
+                  tester.widget<FilledButton>(button).onPressed != null;
+            },
           );
           // Core re-reads the approval for this token right before sign-up. The
           // fixture's auth client has no PKCE storage, so the sign-up call itself
