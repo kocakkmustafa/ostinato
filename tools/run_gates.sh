@@ -175,7 +175,9 @@ run "canlı yüzey sözleşmesi"       python3 tools/gen_posture_contract.py --c
 run "canlı ses sözleşmesi"          python3 tools/gen_audio_contract.py --check
 run "eşik türetimi (artefakt↔config)" python3 tools/derive_posture_thresholds.py --check
 run "gözlem işareti sözleşmesi"     python3 tools/validate_observation_cues.py
-run "uzman-bekleyen envanteri"        python3 tools/gen_expert_inventory.py
+run "uzman-bekleyen envanteri"        python3 tools/gen_expert_inventory.py --check
+run "uzman envanteri --check öz-testi (yazma 0)" python3 -B -m unittest discover -s tools -p test_gen_expert_inventory.py
+run "git kancaları (çalışma ağacı uyarısı, kişisel yol)" python3 -B -m unittest discover -s tools -p test_git_hooks.py
 run "placeholder kaydı"               python3 tools/gen_placeholder_register.py --check
 run "gezilebilirlik aday kümesi"     python3 tools/gen_screen_candidates.py --check
 run "aday-kümesi öz-testi"           python3 tools/gen_screen_candidates.py --selftest

@@ -26,7 +26,13 @@ from pathlib import Path
 RULESETS = Path("config/rulesets")
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    check = "--check" in argv
+    unknown = [a for a in argv if a != "--check"]
+    if unknown:
+        print(f"bilinmeyen bayrak: {unknown} (yalnız --check)", file=sys.stderr)
+        return 2
     pending, aspirational, settled = [], [], []
     for f in sorted(RULESETS.glob("*.json")):
         cfg = json.loads(f.read_text(encoding="utf-8"))
@@ -56,8 +62,23 @@ def main() -> int:
         "settledCount": len(settled),
     }
     dest = Path("docs/g1/uzman-turu-envanteri.json")
+    text = json.dumps(out, ensure_ascii=False, indent=1) + "\n"
+
+    if check:
+        # OST-130 (DEN-KT-33): kapı/kanca modu YALNIZ OKUR ve KARŞILAŞTIRIR; izlenen dosyaya yazmaz
+        # (mtime bile değişmez, `git status` kirlenmez). Yenileme elle: `python3 tools/gen_expert_inventory.py`.
+        have = dest.read_bytes() if dest.is_file() else None
+        if have == text.encode("utf-8"):
+            print(f"✅ uzman envanteri güncel ({dest}): {len(pending)} bekleyen · {len(aspirational)} "
+                  f"mühendislik borcu · {len(settled)} bayraksız")
+            return 0
+        why = "YOK" if have is None else "config/rulesets bayraklarından türetilenle FARKLI (bayat)"
+        print(f"⛔ uzman envanteri {why}: {dest}\n"
+              f"   Yenile (elle, kapı yazmaz): python3 tools/gen_expert_inventory.py  → farkı commit'e ekle")
+        return 1
+
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    dest.write_text(text, encoding="utf-8")
 
     print(f"UZMAN TURU ENVANTERİ (üretildi: {dest})\n")
     print(f"🟡 Uzmana SORULACAK — eşik doğrulaması bekleyen {len(pending)} kod:")
