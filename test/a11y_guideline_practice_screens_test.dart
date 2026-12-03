@@ -1,12 +1,14 @@
 // OST-100 (DEN-AE-16): çalışma/pratik tarafı ekranlara dört erişilebilirlik
-// kılavuzu. Üretim teması (`practiceHost` = `ostinatoTheme()`), gerçek v1 içerik
+// kılavuzu. Üretim teması (`OstinatoThemes`, açık ve koyu), gerçek v1 içerik
 // dosyaları. Sahte kaynaklar yalnız ses/kamera kapısını kapatır; ekran kodu
 // gerçektir. Bulgu çıkarsa `_findings` içine literal açıklamayla yazılır.
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/audio/audio_capture_channel.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
@@ -28,7 +30,6 @@ import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/labeled_control_guideline.dart';
-import 'support/practice_host.dart';
 
 /// Bilinen ürün bulguları: 'ekran/kılavuz' -> açıklama (skip nedeni).
 const Map<String, String> _findings = <String, String>{};
@@ -107,6 +108,19 @@ AudioInputController _audio() => AudioInputController(
 
 typedef _Build = Widget Function();
 
+/// `practiceHost` ile aynı yerelleştirme, ama üretim teması (açık/koyu).
+Widget _host(Brightness b, Widget home) => MaterialApp(
+  theme: OstinatoThemes.forBrightness(b),
+  locale: const Locale('en'),
+  supportedLocales: const [Locale('en'), Locale('tr')],
+  localizationsDelegates: const [
+    GlobalMaterialLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+  ],
+  home: home,
+);
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -172,22 +186,25 @@ void main() {
     ),
   };
 
-  for (final s in screens.entries) {
-    for (final g in _guidelines.entries) {
-      final id = '${s.key}/${g.key}';
-      testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
-        t,
-      ) async {
-        final handle = t.ensureSemantics();
-        await t.pumpWidget(practiceHost(s.value()));
-        await t.pump();
-        await t.pump(const Duration(milliseconds: 300));
-        expect(t.takeException(), isNull, reason: '$id: kurulum istisnasız');
-        await expectLater(t, meetsGuideline(g.value()));
-        handle.dispose();
-        await t.pumpWidget(const SizedBox());
-        await t.pump();
-      }, skip: _findings.containsKey(id));
+  // Üretim teması (`OstinatoThemes`), açık VE koyu.
+  for (final b in Brightness.values) {
+    for (final s in screens.entries) {
+      for (final g in _guidelines.entries) {
+        final id = '${s.key}/${b.name}/${g.key}';
+        testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
+          t,
+        ) async {
+          final handle = t.ensureSemantics();
+          await t.pumpWidget(_host(b, s.value()));
+          await t.pump();
+          await t.pump(const Duration(milliseconds: 300));
+          expect(t.takeException(), isNull, reason: '$id: kurulum istisnasız');
+          await expectLater(t, meetsGuideline(g.value()));
+          handle.dispose();
+          await t.pumpWidget(const SizedBox());
+          await t.pump();
+        }, skip: _findings.containsKey(id));
+      }
     }
   }
 }

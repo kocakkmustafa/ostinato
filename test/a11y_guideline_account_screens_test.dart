@@ -11,7 +11,7 @@ import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/age_gate_store.dart';
-import 'package:ostinato/app/design/ostinato_theme.dart';
+import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:ostinato/app/parental_consent/consent_token_store.dart';
@@ -121,9 +121,8 @@ class _Gateway implements ParentalConsentGateway {
     required String deviceToken,
     required String parentEmail,
     required String locale,
-  }) async => const MotionDeviceConsentStatus(
-    state: MotionParentalConsent.pending,
-  );
+  }) async =>
+      const MotionDeviceConsentStatus(state: MotionParentalConsent.pending);
   @override
   Future<MotionDeviceConsentStatus> status(String deviceToken) async =>
       MotionDeviceConsentStatus(state: state);
@@ -155,11 +154,14 @@ void main() {
     WidgetTester t,
     String id,
     AccessibilityGuideline g,
+    Brightness b,
     Widget home,
   ) async {
     final handle = t.ensureSemantics();
     await t.runAsync(() async {
-      await t.pumpWidget(MaterialApp(theme: ostinatoTheme(), home: home));
+      await t.pumpWidget(
+        MaterialApp(theme: OstinatoThemes.forBrightness(b), home: home),
+      );
       await Future<void>.delayed(const Duration(milliseconds: 250));
     });
     await t.pump();
@@ -171,69 +173,71 @@ void main() {
     await t.pump();
   }
 
-  for (final g in _guidelines.entries) {
-    void screen(String name, Future<Widget> Function(WidgetTester) build) {
-      final id = '$name/${g.key}';
-      testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
-        t,
-      ) async {
-        final home = await t.runAsync(() => build(t));
-        await guideline(t, id, g.value(), home!);
-      }, skip: _findings.containsKey(id));
-    }
+  // Üretim teması (`OstinatoThemes`), açık VE koyu.
+  for (final b in Brightness.values)
+    for (final g in _guidelines.entries) {
+      void screen(String name, Future<Widget> Function(WidgetTester) build) {
+        final id = '$name/${b.name}/${g.key}';
+        testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
+          t,
+        ) async {
+          final home = await t.runAsync(() => build(t));
+          await guideline(t, id, g.value(), b, home!);
+        }, skip: _findings.containsKey(id));
+      }
 
-    screen('uyelik-teklif', (t) async {
-      final account = await _account(active: false);
-      return OstinatoMembershipPage(
-        account: account,
-        purchaseAdapter: _Store([
-          _ios('com.yulalab.ostinato.individual.monthly'),
-          _ios('com.yulalab.ostinato.individual.yearly'),
-        ]),
-        serverAdapter: _Server(),
-      );
-    });
-
-    screen('uyelik-aktif', (t) async {
-      final account = await _account(active: true);
-      return OstinatoMembershipPage(
-        account: account,
-        purchaseAdapter: _Store(const []),
-        serverAdapter: _Server(),
-      );
-    });
-
-    for (final state in const [
-      MotionParentalConsent.approved,
-      MotionParentalConsent.denied,
-    ]) {
-      screen('ebeveyn-izni-${state.name}', (t) async {
-        final dir = Directory.systemTemp.createTempSync('ost-a11y-consent-');
-        addTearDown(() => dir.deleteSync(recursive: true));
-        final c = ParentalConsentController(
-          gateway: _Gateway(state),
-          tokenStore: ConsentTokenStore(directory: dir),
-          markBlocked: () => AgeGateStore(directory: dir).markBlocked(),
-          locale: 'tr',
-        );
-        addTearDown(c.dispose);
-        return ParentalConsentPage(
-          controller: c,
-          clock: () => DateTime(2026, 11, 16),
-          countryCode: 'tr',
+      screen('uyelik-teklif', (t) async {
+        final account = await _account(active: false);
+        return OstinatoMembershipPage(
+          account: account,
+          purchaseAdapter: _Store([
+            _ios('com.yulalab.ostinato.individual.monthly'),
+            _ios('com.yulalab.ostinato.individual.yearly'),
+          ]),
+          serverAdapter: _Server(),
         );
       });
+
+      screen('uyelik-aktif', (t) async {
+        final account = await _account(active: true);
+        return OstinatoMembershipPage(
+          account: account,
+          purchaseAdapter: _Store(const []),
+          serverAdapter: _Server(),
+        );
+      });
+
+      for (final state in const [
+        MotionParentalConsent.approved,
+        MotionParentalConsent.denied,
+      ]) {
+        screen('ebeveyn-izni-${state.name}', (t) async {
+          final dir = Directory.systemTemp.createTempSync('ost-a11y-consent-');
+          addTearDown(() => dir.deleteSync(recursive: true));
+          final c = ParentalConsentController(
+            gateway: _Gateway(state),
+            tokenStore: ConsentTokenStore(directory: dir),
+            markBlocked: () => AgeGateStore(directory: dir).markBlocked(),
+            locale: 'tr',
+          );
+          addTearDown(c.dispose);
+          return ParentalConsentPage(
+            controller: c,
+            clock: () => DateTime(2026, 11, 16),
+            countryCode: 'tr',
+          );
+        });
+      }
+
+      screen(
+        'ilk-uc-dakika',
+        (t) async => FirstThreeMinutesScreen(
+          onOpenLibrary: () {},
+          portBuilder: (_) => null,
+          nowUs: () => 0,
+        ),
+      );
+
+      screen('nota-gozlemi', (t) async => const GuitarNoteObservationScreen());
     }
-
-    screen(
-      'ilk-uc-dakika',
-      (t) async => FirstThreeMinutesScreen(
-        onOpenLibrary: () {},
-        portBuilder: (_) => null,
-        nowUs: () => 0,
-      ),
-    );
-
-    screen('nota-gozlemi', (t) async => const GuitarNoteObservationScreen());
-  }
 }

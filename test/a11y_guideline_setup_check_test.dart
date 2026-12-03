@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/camera_pose_source.dart';
 import 'package:ostinato/app/camera_session.dart';
 import 'package:ostinato/app/content.dart';
@@ -117,42 +118,46 @@ void main() {
     resetCameraSessionForTesting();
   }
 
-  for (final g in _guidelines.entries) {
-    final id = 'kurulum-kontrolu/${g.key}';
-    testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (t) async {
-      final handle = t.ensureSemantics();
-      try {
-        final live = CameraPoseSource(
-          controller: native.controller,
-          resolveModelPath: () async => '/synthetic/setup.task',
-          requestPermission: () async => PermissionStatus.granted,
-        );
-        sources.add(live);
-        await t.pumpWidget(
-          ContentRepositoryScope(
-            repo: repo,
-            cueText: cue,
-            child: MaterialApp(
-              theme: ostinatoTheme(),
-              home: SetupCheckScreenRoute(
-                discipline: guitar,
-                lesson: guitar.starterLesson ?? guitar.lessons.first,
-                hue: InstrumentHues.guitar,
-                controller: native.controller,
-                resolveModelPath: () async => '/synthetic/setup.task',
-                requestPermission: () async => PermissionStatus.granted,
-                liveSource: live,
+  // Üretim teması (`OstinatoThemes`), açık VE koyu.
+  for (final b in Brightness.values)
+    for (final g in _guidelines.entries) {
+      final id = 'kurulum-kontrolu/${b.name}/${g.key}';
+      testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
+        t,
+      ) async {
+        final handle = t.ensureSemantics();
+        try {
+          final live = CameraPoseSource(
+            controller: native.controller,
+            resolveModelPath: () async => '/synthetic/setup.task',
+            requestPermission: () async => PermissionStatus.granted,
+          );
+          sources.add(live);
+          await t.pumpWidget(
+            ContentRepositoryScope(
+              repo: repo,
+              cueText: cue,
+              child: MaterialApp(
+                theme: OstinatoThemes.forBrightness(b),
+                home: SetupCheckScreenRoute(
+                  discipline: guitar,
+                  lesson: guitar.starterLesson ?? guitar.lessons.first,
+                  hue: InstrumentHues.guitar,
+                  controller: native.controller,
+                  resolveModelPath: () async => '/synthetic/setup.task',
+                  requestPermission: () async => PermissionStatus.granted,
+                  liveSource: live,
+                ),
               ),
             ),
-          ),
-        );
-        await drain(t);
-        expect(t.takeException(), isNull, reason: '$id: kurulum istisnasız');
-        await expectLater(t, meetsGuideline(g.value()));
-      } finally {
-        handle.dispose();
-        await cleanup(t);
-      }
-    }, skip: _findings.containsKey(id));
-  }
+          );
+          await drain(t);
+          expect(t.takeException(), isNull, reason: '$id: kurulum istisnasız');
+          await expectLater(t, meetsGuideline(g.value()));
+        } finally {
+          handle.dispose();
+          await cleanup(t);
+        }
+      }, skip: _findings.containsKey(id));
+    }
 }

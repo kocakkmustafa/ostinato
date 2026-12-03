@@ -1,12 +1,13 @@
 // OST-100 (DEN-AE-16): içerik tabanlı ekranlara dört erişilebilirlik kılavuzu
 // (android/iOS hedef boyutu, etiketli hedef, metin kontrastı). Üretim teması
-// (`ostinatoTheme()`) ve gerçek `library.json` ile. Bulgu çıkarsa `_findings`
+// (`OstinatoThemes`, açık ve koyu) ve gerçek `library.json` ile. Bulgu çıkarsa `_findings`
 // içine literal açıklamayla yazılır ve ayrı bilete bağlanır; kılavuz gevşetilmez.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/coming_soon_instrument_screen.dart';
@@ -45,9 +46,8 @@ class _Ctx {
 
   Discipline get guitar => repo.disciplines.firstWhere((d) => d.id == 'guitar');
   InstrumentHue get hue => InstrumentHues.of('guitar');
-  Lesson lesson(LessonKind kind) => guitar.courses
-      .expand((c) => c.lessons)
-      .firstWhere((l) => l.kind == kind);
+  Lesson lesson(LessonKind kind) =>
+      guitar.courses.expand((c) => c.lessons).firstWhere((l) => l.kind == kind);
 }
 
 void main() {
@@ -113,26 +113,32 @@ void main() {
     ),
   };
 
-  for (final s in screens.entries) {
-    for (final g in _guidelines.entries) {
-      final id = '${s.key}/${g.key}';
-      testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
-        t,
-      ) async {
-        final handle = t.ensureSemantics();
-        await t.pumpWidget(
-          ContentRepositoryScope(
-            repo: ctx.repo,
-            cueText: ctx.cue,
-            child: MaterialApp(theme: ostinatoTheme(), home: s.value(ctx)),
-          ),
-        );
-        await t.pump();
-        await t.pump();
-        expect(t.takeException(), isNull, reason: '$id: kurulum istisnasız');
-        await expectLater(t, meetsGuideline(g.value()));
-        handle.dispose();
-      }, skip: _findings.containsKey(id));
+  // Üretim teması (`OstinatoThemes`), açık VE koyu: kullanıcı ikisini de seçer.
+  for (final b in Brightness.values) {
+    for (final s in screens.entries) {
+      for (final g in _guidelines.entries) {
+        final id = '${s.key}/${b.name}/${g.key}';
+        testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
+          t,
+        ) async {
+          final handle = t.ensureSemantics();
+          await t.pumpWidget(
+            ContentRepositoryScope(
+              repo: ctx.repo,
+              cueText: ctx.cue,
+              child: MaterialApp(
+                theme: OstinatoThemes.forBrightness(b),
+                home: s.value(ctx),
+              ),
+            ),
+          );
+          await t.pump();
+          await t.pump();
+          expect(t.takeException(), isNull, reason: '$id: kurulum istisnasız');
+          await expectLater(t, meetsGuideline(g.value()));
+          handle.dispose();
+        }, skip: _findings.containsKey(id));
+      }
     }
   }
 
@@ -170,32 +176,34 @@ void main() {
   });
 
   // Canlı ekran kamera kaynağı gerektirir; sahte kaynak + geri sayım atlanır.
-  for (final g in _guidelines.entries) {
-    testWidgets('canli/${g.key}', (t) async {
-      final handle = t.ensureSemantics();
-      final src = FakePoseSource(<double?>[3.0]);
-      await t.pumpWidget(
-        ContentRepositoryScope(
-          repo: ctx.repo,
-          cueText: ctx.cue,
-          child: MaterialApp(
-            theme: ostinatoTheme(),
-            home: LiveScreenRoute(
-              discipline: ctx.guitar,
-              lesson: ctx.lesson(LessonKind.scored),
-              hue: ctx.hue,
-              source: src,
-              skipCountdown: true,
+  for (final b in Brightness.values) {
+    for (final g in _guidelines.entries) {
+      testWidgets('canli/${b.name}/${g.key}', (t) async {
+        final handle = t.ensureSemantics();
+        final src = FakePoseSource(<double?>[3.0]);
+        await t.pumpWidget(
+          ContentRepositoryScope(
+            repo: ctx.repo,
+            cueText: ctx.cue,
+            child: MaterialApp(
+              theme: OstinatoThemes.forBrightness(b),
+              home: LiveScreenRoute(
+                discipline: ctx.guitar,
+                lesson: ctx.lesson(LessonKind.scored),
+                hue: ctx.hue,
+                source: src,
+                skipCountdown: true,
+              ),
             ),
           ),
-        ),
-      );
-      await t.pump();
-      await t.pump();
-      expect(t.takeException(), isNull);
-      await expectLater(t, meetsGuideline(g.value()));
-      handle.dispose();
-      await src.dispose();
-    });
+        );
+        await t.pump();
+        await t.pump();
+        expect(t.takeException(), isNull);
+        await expectLater(t, meetsGuideline(g.value()));
+        handle.dispose();
+        await src.dispose();
+      });
+    }
   }
 }
