@@ -177,9 +177,10 @@ void main() {
   // kendi isteğini yeniden açar. Android'de ilk reddden sonraki istek diyaloğu
   // GÖSTERİR; yani tek dokunuşta iki diyalog açılır ve iki "izin verme" aynı
   // dokunuşta kalıcı reddi üretir. Bu test davranışı olduğu gibi kaydeder;
-  // düzeltme bu PR'ın kapsamı dışında (ayrı bilet adayı, Yönetim'e yazıldı).
+  // düzeltme bu PR'ın kapsamı dışında (ayrı bilet OST-263); bu bir düzeltme
+  // beklentisi DEĞİL, mevcut davranışın kaydıdır.
   test(
-    'karakterizasyon · kapı + denetleyici: Android ilk reddinde tek dokunuşta İKİ diyalog',
+    'karakterizasyon (mevcut davranış, OST-263) · kapı + denetleyici: Android ilk reddinde tek dokunuşta İKİ diyalog',
     () async {
       device.answers.addAll(<bool>[false, false]);
       final states = await tapStart(FakeAudioCaptureChannel());
