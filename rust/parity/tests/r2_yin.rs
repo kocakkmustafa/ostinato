@@ -388,6 +388,66 @@ fn threshold_comparison_is_strict_on_exact_equality() {
     );
 }
 
+/// Sabotaj turunda mevcut vakaların göremediği sınırlar; beklenenler Dart
+/// `YinPitchSource`'tan (`yin_mutant_vakalari.dart`). Her vaka bir mutantı ayırır.
+#[test]
+fn boundary_cases_pinned_against_dart() {
+    let s440 = sine(440.0, SR, 4096, 0.5);
+    // Oktav yakalama toleransı 100 cent: sapma ≈124 cent → yakalanmaz (150 olsa yakalanırdı).
+    let r = yin(Some(204.7)).analyze(&s440, SR, 0).unwrap();
+    assert_reading(
+        "C16 snap tolerance upper",
+        &r,
+        92_880,
+        None,
+        0.9999002567651912,
+        -9.023085221358645,
+    );
+    // Sapma ≈60 cent → yakalanır (50 olsaydı yakalanmazdı).
+    let r = yin(Some(212.6)).analyze(&s440, SR, 0).unwrap();
+    assert_reading(
+        "C17 snap tolerance lower",
+        &r,
+        92_880,
+        Some(220.00910781470293),
+        0.9999002567651912,
+        -9.023085221358645,
+    );
+    // tau_max = ceil(sr/min_hz): 55 Hz'lik sinüs ≈ 801.8 gecikmede; floor(801) olsaydı bulunurdu.
+    let r = yin(None)
+        .analyze(&sine(55.0, SR, 4096, 0.5), SR, 0)
+        .unwrap();
+    assert_reading(
+        "C19 tau_max ceil",
+        &r,
+        92_880,
+        None,
+        0.9999990698639349,
+        -9.098019945624367,
+    );
+    // tau_min = max(2, ..): sr/max_hz < 2 iken tau_max (=2) <= tau_min (=2) → erken çıkış.
+    let r = yin(None)
+        .analyze(&[1.0, -1.0, 1.0, -1.0, 1.0], 2000, 0)
+        .unwrap();
+    assert_reading("C18b tau_min floor of two", &r, 2_500, None, 0.0, 0.0);
+    // f0 == önsel TAM, tolerans 0 → cents 0; `>` ile geçer (`>=` olsaydı elenirdi).
+    let exact = YinPitchSource::new(YinConfig {
+        expected_hz_prior: Some(440.01821562940586),
+        prior_tolerance_cents: 0.0,
+        ..YinConfig::default()
+    })
+    .unwrap();
+    let r = exact.analyze(&s440, SR, 0).unwrap();
+    assert_reading(
+        "C20b prior tolerance strict",
+        &r,
+        92_880,
+        Some(440.01821562940586),
+        0.9999002567651912,
+        -9.023085221358645,
+    );
+}
+
 #[test]
 fn pitch_reading_helpers() {
     let r = yin(None)
