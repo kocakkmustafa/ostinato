@@ -84,15 +84,22 @@ final class RealColorTextContrastGuideline extends AccessibilityGuideline {
       ...find.byType(Text).hitTestable().evaluate(),
       ...find.byType(EditableText).hitTestable().evaluate(),
     ];
+    var measured = 0;
+    var unresolved = 0;
+    var oldRedNewGreen = 0;
+    var newRed = 0;
     for (final Element e in elements) {
       final String text = _textOf(e);
       if (text.trim().isEmpty) continue;
       final _Measured? m = _measure(e, shot);
       if (m == null) {
+        unresolved++;
         verified[text] = false;
         continue;
       }
+      measured++;
       if (m.ratio - m.target < _tolerance) {
+        newRed++;
         own += Evaluation.fail(
           'Gerçek renk oranı ${m.ratio.toStringAsFixed(2)} < ${m.target} '
           '("$text", punto ${m.fontSize}); 4 kenarın en kötü kenar-medyanı '
@@ -102,6 +109,7 @@ final class RealColorTextContrastGuideline extends AccessibilityGuideline {
         verified[text] = verified[text] ?? true;
         if (m.pixelWorst - m.target < _tolerance) {
           // Yöntem farkı raporu: eski ölçüm kırmızı verirdi, yeni geçer.
+          oldRedNewGreen++;
           // ignore: avoid_print
           print(
             'OST-192 yöntem farkı: "$text" punto ${m.fontSize} '
@@ -112,6 +120,11 @@ final class RealColorTextContrastGuideline extends AccessibilityGuideline {
         }
       }
     }
+    // ignore: avoid_print
+    print(
+      'OST-192 ekran özeti: ölçülen=$measured çözümlenemeyen=$unresolved '
+      'eski-kırmızı→yeni-yeşil=$oldRedNewGreen yeni-kırmızı=$newRed',
+    );
     if (!own.passed) return own;
 
     final Evaluation flutter = await const MinimumTextContrastGuideline()
