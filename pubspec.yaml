@@ -106,7 +106,7 @@ dependencies:
 dev_dependencies:
   http: 1.6.0
   # K8 mirror tests swap the camera platform; same version camera 0.12.2 locks.
-  camera_platform_interface: 2.15.0
+  camera_platform_interface: 2.15.1
   integration_test:
     sdk: flutter
   flutter_test:
