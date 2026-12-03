@@ -95,8 +95,13 @@ impl PitchSource for YinPitchSource {
             rms_db,
         };
 
-        let tau_min = ((sr / cfg.max_hz).floor() as i64).max(2);
-        let tau_max = ((n / 2) as i64).min((sr / cfg.min_hz).ceil() as i64);
+        // Dart: `(sr / hz).floor()/ceil()` sonsuzda UnsupportedError (denormal min/max Hz).
+        let (hi_lag, lo_lag) = (sr / cfg.max_hz, sr / cfg.min_hz);
+        if !hi_lag.is_finite() || !lo_lag.is_finite() {
+            return Err(DspError::NotFinite);
+        }
+        let tau_min = (hi_lag.floor() as i64).max(2);
+        let tau_max = ((n / 2) as i64).min(lo_lag.ceil() as i64);
         if tau_max <= tau_min {
             // Pencere, kabul ettiğimiz en düşük notanın iki periyodunu tutmaya yetmiyor.
             return Ok(reading(None, 0.0));

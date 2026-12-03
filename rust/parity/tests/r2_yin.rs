@@ -309,6 +309,20 @@ fn rust_yin_rejects_where_dart_throws() {
     );
     // Önsel yalnız bir f0 bulunduğunda kullanılır: sessizlikte hata YOK (Dart da atmaz).
     assert!(yin(Some(0.0)).analyze(&vec![0.0; 4096], SR, 0).is_ok());
+    // Dart: `(sr / hz).floor()/ceil()` sonsuzda UnsupportedError (denormal min/max Hz;
+    // boş pencerede de). Sonlu ama çok büyük değer hata VERMEZ (Dart OK, f0 440.018…).
+    let denormal = |min_hz: f64, max_hz: f64| {
+        YinPitchSource::new(YinConfig {
+            min_hz,
+            max_hz,
+            ..YinConfig::default()
+        })
+        .unwrap()
+    };
+    assert!(denormal(1e-310, 1200.0).analyze(&s440, SR, 0).is_err());
+    assert!(denormal(1e-320, 1e-310).analyze(&s440, SR, 0).is_err());
+    assert!(denormal(1e-310, 1200.0).analyze(&[], SR, 0).is_err());
+    assert!(denormal(1e-300, 1200.0).analyze(&s440, SR, 0).is_ok());
 }
 
 #[test]
