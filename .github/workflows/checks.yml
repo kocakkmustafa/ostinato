@@ -41,6 +41,17 @@ jobs:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
+      - name: Pub önbelleği (kilit dosyalarının özetiyle; DEN-KT-32)
+        # `flutter-action`ın kendi `cache:` girdisi İÇERDE sabitsiz `actions/cache@v5` etiketi çağırır;
+        # bu yüzden SHA'lı eylemle burada önbelleklenir. Sürümler pubspec.lock + `--enforce-lockfile` ile
+        # zaten sabit: önbellek yalnız indirmeyi kısaltır, çözümü değiştirmez.
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-${{ runner.os }}-
+
       # subosito/flutter-action v2 (SHA ile sabitli; etiket 2026-12-03'te bu commit'e çözüldü)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
@@ -176,6 +187,14 @@ jobs:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
+      - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-${{ runner.os }}-
+
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
@@ -258,6 +277,14 @@ jobs:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
+      - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-${{ runner.os }}-
+
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
@@ -322,6 +349,14 @@ jobs:
     steps:
       # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+          restore-keys: |
+            pub-${{ runner.os }}-
 
       - name: Rust araç zinciri (rust-toolchain.toml, somut sürüm)
         run: (cd rust && rustup toolchain install)
