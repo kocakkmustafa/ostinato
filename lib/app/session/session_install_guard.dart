@@ -55,8 +55,10 @@ final class SessionInstallMarker implements SessionInstallMarkerStore {
 ///
 /// * marker present: this install already ran the store; Keychain is the
 ///   authority.
-/// * marker absent, old session in the legacy store: an UPGRADE. Write the
-///   marker, keep everything; the migration moves the session afterwards.
+/// * marker absent, old session in the legacy store: an UPGRADE. Delete any
+///   leftover Keychain session (this build never ran here, so it is the previous
+///   install's), write the marker; the legacy session stays and the migration
+///   moves it afterwards.
 /// * marker absent, no old session: a NEW or RE-install. Delete any leftover
 ///   Keychain session, then write the marker.
 ///
@@ -109,22 +111,23 @@ final class SessionInstallGuard {
       return SessionStorageMode.legacyOnly;
     }
 
-    if (!legacyHasSession) {
-      // New or re-install: a Keychain session here is the previous install's.
-      try {
-        await primary.initialize();
-      } catch (_) {
-        _emit('keychain_unavailable');
-        return SessionStorageMode.legacyOnly;
-      }
-      try {
-        final leftover = await primary.hasAccessToken();
-        await primary.removePersistedSession();
-        if (leftover) _emit('stale_keychain_session_removed');
-      } catch (_) {
-        _emit('keychain_purge_failed');
-        return SessionStorageMode.legacyOnly;
-      }
+    // The marker is absent, so this build never ran in this install: a Keychain
+    // session found now is the previous install's, whether this is an upgrade
+    // (the old session sits in the legacy store and is moved afterwards) or a
+    // new/re-install. Delete it before the Keychain is used.
+    try {
+      await primary.initialize();
+    } catch (_) {
+      _emit('keychain_unavailable');
+      return SessionStorageMode.legacyOnly;
+    }
+    try {
+      final leftover = await primary.hasAccessToken();
+      await primary.removePersistedSession();
+      if (leftover) _emit('stale_keychain_session_removed');
+    } catch (_) {
+      _emit('keychain_purge_failed');
+      return SessionStorageMode.legacyOnly;
     }
 
     try {

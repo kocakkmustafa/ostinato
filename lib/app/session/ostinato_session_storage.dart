@@ -29,14 +29,19 @@ Future<LocalStorage?> createOstinatoSessionStorage({
   @visibleForTesting LocalStorage Function(String key)? legacyFactory,
   void Function(String code)? onEvent,
 }) async {
-  final supported = secureStorePlatform ?? (Platform.isIOS || Platform.isAndroid);
+  final supported =
+      secureStorePlatform ??
+      (!kIsWeb && (Platform.isIOS || Platform.isAndroid));
   if (!supported || supabaseUrl.isEmpty) return null;
 
   final key = motionLegacySessionKey(supabaseUrl);
   final legacy = legacyFactory != null
       ? legacyFactory(key)
       : SharedPreferencesLocalStorage(persistSessionKey: key);
-  final primary = KeychainSessionStorage(store: secureStore, persistSessionKey: key);
+  final primary = KeychainSessionStorage(
+    store: secureStore,
+    persistSessionKey: key,
+  );
 
   final mode = await SessionInstallGuard(
     marker: marker,

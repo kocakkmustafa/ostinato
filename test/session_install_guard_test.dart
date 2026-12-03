@@ -96,50 +96,61 @@ void main() {
   });
 
   group('marker absent + old session in legacy = upgrade', () {
-    test('keep both, write the marker, allow the Keychain (migration follows)',
-        () async {
-      legacy.value = _session;
-      keychain.value = null;
-      expect(await guard().decide(), SessionStorageMode.keychain);
-      expect(marker.set, isTrue);
-      expect(legacy.value, _session); // the migration, not the guard, moves it
-      expect(keychain.value, isNull);
-    });
+    test(
+      'keep both, write the marker, allow the Keychain (migration follows)',
+      () async {
+        legacy.value = _session;
+        keychain.value = null;
+        expect(await guard().decide(), SessionStorageMode.keychain);
+        expect(marker.set, isTrue);
+        expect(
+          legacy.value,
+          _session,
+        ); // the migration, not the guard, moves it
+        expect(keychain.value, isNull);
+      },
+    );
 
     // Security review (OST-058): this build never ran before, so a Keychain
     // session found now is a leftover of a previous install, not this one's.
-    test('a leftover Keychain session is purged on upgrade, legacy is kept',
-        () async {
-      legacy.value = _session;
-      keychain.value = '{"access_token":"SENTINEL-OLD-INSTALL"}';
-      expect(await guard().decide(), SessionStorageMode.keychain);
-      expect(keychain.value, isNull);
-      expect(keychain.removeCalls, 1);
-      expect(legacy.value, _session);
-      expect(marker.set, isTrue);
-      expect(events, contains('stale_keychain_session_removed'));
-    });
+    test(
+      'a leftover Keychain session is purged on upgrade, legacy is kept',
+      () async {
+        legacy.value = _session;
+        keychain.value = '{"access_token":"SENTINEL-OLD-INSTALL"}';
+        expect(await guard().decide(), SessionStorageMode.keychain);
+        expect(keychain.value, isNull);
+        expect(keychain.removeCalls, 1);
+        expect(legacy.value, _session);
+        expect(marker.set, isTrue);
+        expect(events, contains('stale_keychain_session_removed'));
+      },
+    );
 
-    test('upgrade: Keychain purge fails: legacy only, NO marker, legacy kept',
-        () async {
-      legacy.value = _session;
-      keychain.value = _session;
-      keychain.failRemove = StateError('locked');
-      expect(await guard().decide(), SessionStorageMode.legacyOnly);
-      expect(marker.set, isFalse);
-      expect(legacy.value, _session);
-      expect(events, contains('keychain_purge_failed'));
-    });
+    test(
+      'upgrade: Keychain purge fails: legacy only, NO marker, legacy kept',
+      () async {
+        legacy.value = _session;
+        keychain.value = _session;
+        keychain.failRemove = StateError('locked');
+        expect(await guard().decide(), SessionStorageMode.legacyOnly);
+        expect(marker.set, isFalse);
+        expect(legacy.value, _session);
+        expect(events, contains('keychain_purge_failed'));
+      },
+    );
 
-    test('upgrade: Keychain cannot initialize: legacy only, NO marker',
-        () async {
-      legacy.value = _session;
-      keychain.failInitialize = StateError('no keychain');
-      expect(await guard().decide(), SessionStorageMode.legacyOnly);
-      expect(marker.set, isFalse);
-      expect(legacy.value, _session);
-      expect(events, contains('keychain_unavailable'));
-    });
+    test(
+      'upgrade: Keychain cannot initialize: legacy only, NO marker',
+      () async {
+        legacy.value = _session;
+        keychain.failInitialize = StateError('no keychain');
+        expect(await guard().decide(), SessionStorageMode.legacyOnly);
+        expect(marker.set, isFalse);
+        expect(legacy.value, _session);
+        expect(events, contains('keychain_unavailable'));
+      },
+    );
 
     test('marker cannot be written: legacy only, session kept', () async {
       legacy.value = _session;
@@ -151,29 +162,36 @@ void main() {
   });
 
   group('marker absent + no legacy session = new or re-install', () {
-    test('a leftover Keychain session is deleted, then the marker is written',
-        () async {
-      keychain.value = _session;
-      expect(await guard().decide(), SessionStorageMode.keychain);
-      expect(keychain.value, isNull);
-      expect(marker.set, isTrue);
-      expect(events, contains('stale_keychain_session_removed'));
-    });
+    test(
+      'a leftover Keychain session is deleted, then the marker is written',
+      () async {
+        keychain.value = _session;
+        expect(await guard().decide(), SessionStorageMode.keychain);
+        expect(keychain.value, isNull);
+        expect(marker.set, isTrue);
+        expect(events, contains('stale_keychain_session_removed'));
+      },
+    );
 
-    test('fresh install, nothing there: marker written, no event noise', () async {
-      expect(await guard().decide(), SessionStorageMode.keychain);
-      expect(marker.set, isTrue);
-      expect(keychain.removeCalls, 1);
-    });
+    test(
+      'fresh install, nothing there: marker written, no event noise',
+      () async {
+        expect(await guard().decide(), SessionStorageMode.keychain);
+        expect(marker.set, isTrue);
+        expect(keychain.removeCalls, 1);
+      },
+    );
 
-    test('Keychain purge fails: legacy only, NO marker, retried next launch',
-        () async {
-      keychain.value = _session;
-      keychain.failRemove = StateError('locked');
-      expect(await guard().decide(), SessionStorageMode.legacyOnly);
-      expect(marker.set, isFalse);
-      expect(events, contains('keychain_purge_failed'));
-    });
+    test(
+      'Keychain purge fails: legacy only, NO marker, retried next launch',
+      () async {
+        keychain.value = _session;
+        keychain.failRemove = StateError('locked');
+        expect(await guard().decide(), SessionStorageMode.legacyOnly);
+        expect(marker.set, isFalse);
+        expect(events, contains('keychain_purge_failed'));
+      },
+    );
 
     test('Keychain store cannot initialize: legacy only, NO marker', () async {
       keychain.failInitialize = StateError('no keychain');
@@ -216,16 +234,18 @@ void main() {
       expect(events, contains('marker_read_failed'));
     });
 
-    test('marker unreadable: an existing Keychain session stays untouched',
-        () async {
-      keychain.value = _session;
-      legacy.value = _session;
-      marker.failRead = StateError('disk');
-      final mode = await guard().decide();
-      expect(mode, SessionStorageMode.legacyOnly);
-      expect(keychain.value, _session);
-      expect(keychain.removeCalls, 0);
-    });
+    test(
+      'marker unreadable: an existing Keychain session stays untouched',
+      () async {
+        keychain.value = _session;
+        legacy.value = _session;
+        marker.failRead = StateError('disk');
+        final mode = await guard().decide();
+        expect(mode, SessionStorageMode.legacyOnly);
+        expect(keychain.value, _session);
+        expect(keychain.removeCalls, 0);
+      },
+    );
   });
 
   test('events are fixed codes, never a session value', () async {

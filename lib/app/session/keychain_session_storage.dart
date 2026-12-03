@@ -30,8 +30,10 @@ final class KeychainSessionStorage extends LocalStorage {
       _guard('read', () => _store.read(persistSessionKey));
 
   @override
-  Future<void> persistSession(String persistSessionString) =>
-      _guard('write', () => _store.write(persistSessionKey, persistSessionString));
+  Future<void> persistSession(String persistSessionString) => _guard(
+    'write',
+    () => _store.write(persistSessionKey, persistSessionString),
+  );
 
   @override
   Future<void> removePersistedSession() =>
