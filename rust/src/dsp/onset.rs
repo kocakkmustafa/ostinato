@@ -9,10 +9,17 @@
 //! * `List<double>.sort()` NaN'ı en büyük, `-0.0`'ı `0.0`'dan küçük sayar ve NaN'ın işaret
 //!   bitine bakmaz ([`dart_cmp`]; x86'da `0.0/0.0` işaret bitli NaN üretir).
 //!
-//! **Dart'ta tanımsız girişler** (Rust'ta açık hata, panik/asılma yok; altın vaka YOKTUR, Dart
-//! `% 0` istisnası atar ya da `start += 0` ile SONSUZ DÖNER): `sampleRate ≤ 0`, `hopSize = 0`,
-//! `frameSize = 0`, `medianWindow ≤ -2` (Dart `sublist` aralık hatası), `bandCount < 1`,
-//! sonlu olmayan bant sınırı (Dart `.round()` hatası). Bu BİLİNÇLİ bir sapmadır.
+//! **Dart'ta istisna/sonsuz döngü veren girişler** (altın vaka YOKTUR — Dart oracle koşamaz;
+//! Rust'ta açık hata, panik/asılma yok; Dart `[]` dönüyorsa Rust da `Ok(boş)` döner):
+//! * `sampleRate ≤ 0` ve `frameSize ≤ 0`: Dart her girdide atar (`bandEdges`'te `NaN.round()`;
+//!   ilk karede `DftPlan(n ≤ 0)` `ArgumentError`) → `Err`. SONSUZ DÖNGÜ DEĞİLDİR;
+//! * `hopSize ≤ 0`: `absoluteStartSample` verilmişse `% 0` istisnası → `Err`; verilmemişse
+//!   döngü yalnız `frameSize ≤ girdi` iken girer (hop = 0: SONSUZ DÖNGÜ, hop < 0: dizin hatası)
+//!   → `Err`; girdi pencereden kısaysa Dart `[]` döner → `Ok(boş)`. (`hop < 0` ∧ `abs` verilmiş
+//!   köşesi Dart'ta belgesizdir; Rust `Err` verir — bilinçli sapma);
+//! * `medianWindow ≤ -2` (`sublist` aralık hatası; yalnız akı boş değilse), `bandCount = 0`
+//!   (`NaN.round()`, her durumda), `bandCount < 0` (`List.filled(-1)`; yalnız kare varsa),
+//!   sonlu olmayan bant sınırı (`.round()` hatası).
 //! Bu modül Dart'a AÇILMAZ ve ürün koduna bağlanmaz (R4'te, Ses koluyla).
 
 use std::cmp::Ordering;
@@ -129,7 +136,8 @@ impl OnsetDetector {
     }
 
     /// Her bandı sınırlayan doğrusal bin indeksleri (aynı bine çöken bantlar birleştirilir).
-    /// Geçersiz ses hızı/ayarda boş döner (Dart'ta tanımsız); ayrıntı için `detect`.
+    /// Geçersiz ses hızı/ayarda boş döner (Dart atar; `bandCount < 0`'da Dart da `[]` döner —
+    /// ikisi ayırt edilemez; R4 çağırıcısı hata ayrımı gerektirirse `Result` sürümü eklenir).
     #[must_use]
     pub fn band_edges(&self, sample_rate: i64) -> Vec<usize> {
         self.try_band_edges(sample_rate).unwrap_or_default()
@@ -141,8 +149,10 @@ impl OnsetDetector {
         if frame_size <= 0 {
             return Err(OnsetError::DegenerateFrame);
         }
-        if cfg.band_count < 1 {
-            return Err(OnsetError::BadConfig);
+        // Dart: `bandCount < 0` döngüye girmez → `edges = []` (atış ilk karede, bkz.
+        // `band_magnitudes`); `bandCount = 0`: `0/0 = NaN` → aşağıda sonlu değil → hata.
+        if cfg.band_count < 0 {
+            return Ok(Vec::new());
         }
         let bin_hz = sample_rate as f64 / frame_size as f64;
         let nyquist_bin = frame_size / 2;
@@ -170,8 +180,8 @@ impl OnsetDetector {
     /// arabellek başına değil akışa sabit (hop katları) ızgaraya oturur.
     ///
     /// # Errors
-    /// Ses hızı ≤ 0 ya da pencere/adım 0 ise [`OnsetError::DegenerateFrame`] (Dart'ta
-    /// tanımsız); geçersiz ayarda [`OnsetError::BadConfig`]; çok büyük pencerede
+    /// Dart'ın atacağı ya da sonsuz döneceği her durumda (modül belgesindeki liste):
+    /// ses hızı/pencere/adım geçersizse [`OnsetError::DegenerateFrame`]; geçersiz ayarda [`OnsetError::BadConfig`]; çok büyük pencerede
     /// [`OnsetError::Plan`].
     pub fn detect(
         &self,
@@ -183,8 +193,24 @@ impl OnsetDetector {
         let cfg = &self.config;
         let frame_size = self.frame_size_for(sample_rate);
         let hop_size = self.hop_size_for(sample_rate);
-        if sample_rate <= 0 || frame_size <= 0 || hop_size <= 0 {
+        // Dart: `sampleRate ≤ 0` ya da `frameSize ≤ 0` her durumda istisna (`NaN.round()` /
+        // `DftPlan(n ≤ 0)` `ArgumentError`).
+        if sample_rate <= 0 || frame_size <= 0 {
             return Err(OnsetError::DegenerateFrame);
+        }
+        if hop_size <= 0 {
+            // `absoluteStartSample` verilmişse Dart `% 0` istisnası atar.
+            if absolute_start_sample.is_some() {
+                return Err(OnsetError::DegenerateFrame);
+            }
+            // Dart `bandEdges`'i döngüden ÖNCE hesaplar; döngü yalnız `frame ≤ girdi` iken girer:
+            // girmezse `[]`, girerse hop=0 sonsuz döngü / hop<0 dizin hatası → açık hata.
+            self.try_band_edges(sample_rate)?;
+            return if (samples.len() as i64) < frame_size {
+                Ok(Vec::new())
+            } else {
+                Err(OnsetError::DegenerateFrame)
+            };
         }
         // Dart `((-abs) % hop + hop) % hop` ≡ `(-abs).rem_euclid(hop)` (hop > 0); `-abs` sarar.
         let offset = absolute_start_sample.map_or(0, |a| a.wrapping_neg().rem_euclid(hop_size));
@@ -294,6 +320,10 @@ fn band_magnitudes(
     frame_size: i64,
     dft: &FrameDft,
 ) -> Result<Vec<f64>, OnsetError> {
+    // Dart `List.filled(edges.length - 1 = -1)` `RangeError` (yalnız `bandCount < 0`).
+    if edges.is_empty() {
+        return Err(OnsetError::BadConfig);
+    }
     let bands = edges.len().saturating_sub(1);
     let mut out = vec![0.0_f64; bands];
     let last = edges.last().copied().unwrap_or(0);
