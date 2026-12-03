@@ -531,6 +531,69 @@ class CheckCoverageTest(unittest.TestCase):
         finally:
             os.chdir(old)
 
+    # OST-235: "sabit metin dosyası" kuralının (OST-231) lib/ ANLIK GÖRÜNTÜSÜ. Bir dosya sabitlikten çıkarsa (örn. içine
+    # yöntem eklenirse) ya da yeni sabit dosya girerse bu test KIRMIZI olur ve liste değişikliği PR'da gözle görülür;
+    # kuralı gevşeten ya da yanlışlıkla genişleten bir değişiklik de burada yakalanır.
+    CONST_TEXT_FILES = (
+        "lib/app/device_accuracy_copy.dart",
+        "lib/app/drill/drill_copy.dart",
+        "lib/app/membership_copy.dart",
+        "lib/app/parental_consent/parental_consent_copy.dart",
+        "lib/app/practice/camera/camera_lesson_copy.dart",
+        "lib/app/practice/loop/ghost_screen_copy.dart",
+        "lib/app/practice/loop/listen_try_fix_copy.dart",
+        "lib/app/practice/loop/practice_pause_copy.dart",
+        "lib/app/practice/loop/practice_rhythm_copy.dart",
+        "lib/app/practice/loop/reference_copy.dart",
+        "lib/app/practice/loop/tempo_ladder_copy.dart",
+        "lib/app/practice/loop/v1_paywall_copy.dart",
+        "lib/app/practice/own_recording/own_recording_copy.dart",
+        "lib/app/retention/retention_copy.dart",
+        "lib/app/screens/settings_copy.dart",
+        "lib/app/screens/v1_home_copy.dart",
+        "lib/app/test_flow/test_flow_copy.dart",
+        "lib/app/tuner/tuner_copy.dart",
+    )
+
+    @staticmethod
+    def const_text_files_under(root):
+        """`root/lib` altındaki `.dart` dosyalarından `const_text_file` True verenler (depo köküne göre, sıralı)."""
+        root = Path(root)
+        return sorted(
+            p.relative_to(root).as_posix()
+            for p in (root / "lib").rglob("*.dart")
+            if cc.const_text_file(p.read_text(encoding="utf-8", errors="replace"))
+        )
+
+    def test_const_text_file_snapshot_of_lib_matches_the_expected_list(self):
+        root = Path(__file__).resolve().parent.parent
+        got = self.const_text_files_under(root)
+        want = sorted(self.CONST_TEXT_FILES)
+        self.assertEqual(
+            got, want,
+            f"sabit metin dosyası listesi değişti. Eklenen: {sorted(set(got) - set(want))} · "
+            f"çıkan: {sorted(set(want) - set(got))}. Kasıtlıysa CONST_TEXT_FILES'ı güncelle ve yeni dosyanın YALNIZ "
+            f"sabit metin taşıdığını PR'da göster; kasıtsızsa kuralı bozan (ya da dosyayı sabitlikten çıkaran) "
+            f"değişikliği düzelt.")
+
+    def test_snapshot_helper_sees_a_file_leave_and_a_file_join_in_a_scratch_tree(self):
+        # Sabotaj GERÇEK lib/ üzerinde değil, geçici ağaçta: dosya sabitlikten çıkınca listeden düşer, yeni salt-metin
+        # dosya girince listeye eklenir (anlık görüntü testinin kırmızı vermesinin dayanağı).
+        text = "abstract final class C {\n  static const String a = 'x';\n}\n"
+        with tempfile.TemporaryDirectory() as d:
+            lib = Path(d) / "lib" / "app"
+            lib.mkdir(parents=True)
+            (lib / "one_copy.dart").write_text(text, encoding="utf-8")
+            (lib / "two_copy.dart").write_text(text, encoding="utf-8")
+            self.assertEqual(self.const_text_files_under(d), ["lib/app/one_copy.dart", "lib/app/two_copy.dart"])
+            (lib / "two_copy.dart").write_text(
+                text.replace("}\n", "  String get g => 'y';\n}\n"), encoding="utf-8")
+            self.assertEqual(self.const_text_files_under(d), ["lib/app/one_copy.dart"], "yöntem eklenince düşer")
+            (lib / "three_copy.dart").write_text(text, encoding="utf-8")
+            self.assertEqual(self.const_text_files_under(d),
+                             ["lib/app/one_copy.dart", "lib/app/three_copy.dart"], "yeni salt-metin dosya girer")
+            self.assertEqual(self.const_text_files_under(Path(d) / "yok"), [], "lib yoksa boş (çökmez)")
+
     def test_same_line_open_bracket_arms_are_each_rejected(self):
         for body in ("    a {1},", "    a [1],", "    a (1),", "    'a' {1},", "    ) (1),"):
             self.assertFalse(cc.const_text_file(self.in_list(body)), body)
