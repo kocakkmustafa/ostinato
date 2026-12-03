@@ -433,12 +433,14 @@ void main() {
       );
     });
 
+    // Not: Flutter, görünüm kenarına değen düğümleri atlar; küçük hedef bu
+    // yüzden ORTADA durur (kenarda kırmızı olmaz, tanık boş kalırdı).
     testWidgets('12 px hedef → android-hedef kırmızı', (t) async {
       await expectRed(
         t,
         Scaffold(
           body: Align(
-            alignment: Alignment.topLeft,
+            alignment: Alignment.center,
             child: Semantics(
               label: 'küçük',
               button: true,
@@ -456,7 +458,7 @@ void main() {
         t,
         Scaffold(
           body: Align(
-            alignment: Alignment.topLeft,
+            alignment: Alignment.center,
             child: Semantics(
               label: 'küçük',
               button: true,
