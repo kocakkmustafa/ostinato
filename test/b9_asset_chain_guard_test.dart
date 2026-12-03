@@ -123,10 +123,26 @@ List<String> _pubspecAssetEntries(Directory root) {
 /// The guitar course JSON must be listed in the pubspec assets exactly once.
 const String _guitarAsset = 'assets/content/guitar_journey.v1.json';
 
-/// RED STUB (OST-134): the two shape checks of the removed v2l checker
-/// (PUBSPEC_ASSET_SECTION, PUBSPEC_EXACT_ASSET for the guitar course) are not
-/// implemented yet, so the synthetic sabotage tests below must fail first.
-List<String> _pubspecShapeProblems(Directory root) => <String>[];
+/// The two shape checks of the removed v2l checker: one `flutter:` line and one
+/// `  assets:` line (PUBSPEC_ASSET_SECTION), and the guitar course listed in
+/// that assets list exactly once (PUBSPEC_EXACT_ASSET). A missing pubspec fails
+/// both.
+List<String> _pubspecShapeProblems(Directory root) {
+  final file = File('${root.path}/pubspec.yaml');
+  final lines = file.existsSync() ? file.readAsLinesSync() : <String>[];
+  final problems = <String>[];
+  if (lines.where((l) => l == 'flutter:').length != 1 ||
+      lines.where((l) => l == '  assets:').length != 1) {
+    problems.add('pubspec.yaml: PUBSPEC_ASSET_SECTION');
+  }
+  final guitarCount = _pubspecAssetEntries(
+    root,
+  ).where((e) => e == _guitarAsset).length;
+  if (guitarCount != 1) {
+    problems.add('pubspec.yaml: PUBSPEC_EXACT_ASSET:$_guitarAsset');
+  }
+  return problems;
+}
 
 String _noTrailingSlash(String path) =>
     path.endsWith('/') ? path.substring(0, path.length - 1) : path;
