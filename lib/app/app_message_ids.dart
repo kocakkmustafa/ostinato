@@ -8038,6 +8038,7 @@ const appMessageIds = <(String, String), String>{
   ("Shenandoah", "Shenandoah"): "a84f6dd9e770b379",
   ("Play only the right hand going up at ♩=50, and say the first note of each group aloud.", "♩=50'de yalnız sağ elle çıkışı çal ve her grubun ilk notasını sesli söyle."): "a8516e535d7022c6",
   ("Start on your comfortable 1 (do), slide up to 3 (mi) and back down without stopping the sound. Two whole steps is a small, easy distance.", "Rahat 1'inden (do) başla, sesi kesmeden 3'e (mi) çık ve geri in. İki tam ses küçük ve rahat bir mesafedir."): "a85ceb5f74a0c34e",
+  ("Play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar and ear training are open.", "Klik ve akan tabla çal; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar ve kulak eğitimi açık."): "a85faf5705a70761",
   ("Keep each motion small: just past the string, no further.", "Her hareketi küçük tut: telin hemen ötesine kadar, daha fazla değil."): "a867c616203634eb",
   ("Warm-up routine 2", "Isınma rutini 2"): "a8736ba2b25e0a3d",
   ("C3 E3 G3 E3 | F3 A3 C4 A3 | G3 B3 D4 B3 | C3 E3 G3 E3 with one pedal per bar, piano synthesis at ♩=60 and ♩=40; the pedal change points are marked on screen.", "Do3 Mi3 Sol3 Mi3 | Fa3 La3 Do4 La3 | Sol3 Si3 Re4 Si3 | Do3 Mi3 Sol3 Mi3, ölçü başına bir pedal, piyano sentezi, ♩=60 ve ♩=40; pedal değişim yerleri ekranda işaretli."): "a874d32107311a8d",
