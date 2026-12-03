@@ -371,7 +371,9 @@ double? _longRunRatio(Map<int, List<double>> positions, double target) {
   var runLen = 0;
   var runWorst = double.infinity;
   int? prev;
-  double? best; // şartı sağlayan en kötü seri oranı
+  var lowTotal = 0; // H-34: kenardaki TOPLAM düşük konum (seri bölünse de)
+  var lowWorst = double.infinity;
+  double? best; // şartı sağlayan en kötü seri/toplam oranı
   void close() {
     if (runLen > 0 && runLen >= _minRunShare * span) {
       best = best == null ? runWorst : math.min(best!, runWorst);
@@ -387,17 +389,24 @@ double? _longRunRatio(Map<int, List<double>> positions, double target) {
     if (prev != null && k != prev + 1) close();
     if (low) {
       runLen++;
+      lowTotal++;
       runWorst = math.min(runWorst, med);
+      lowWorst = math.min(lowWorst, med);
     } else {
       close();
     }
     prev = k;
   }
   close();
+  // Toplam kural: kesintisiz olmasa da düşük konumlar kenarın ≥%25'iyse KIRMIZI.
+  if (lowTotal > 0 && lowTotal >= _minRunShare * span) {
+    best = best == null ? lowWorst : math.min(best!, lowWorst);
+  }
   return best;
 }
 
-/// Kenarın bu oranı ve üstünü kesintisiz kaplayan düşük karşıtlık = KIRMIZI.
+/// Kenarın bu oranı ve üstünü (kesintisiz seri YA DA toplam) kaplayan düşük
+/// karşıtlık = KIRMIZI.
 const double _minRunShare = 0.25;
 
 double _ratio(Color a, Color b) {
