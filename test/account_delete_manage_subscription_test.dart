@@ -204,6 +204,10 @@ void main() {
         home: MotionAccountPage(
           account: h.runtime.account,
           clearLocalData: (_) async {},
+          // As in production (bindMotionAccountRuntime): Core's default (true)
+          // starts a membership check whose 10 s deadline timer outlives the
+          // test ("Timer is still pending", seen at c2 and c4 of OST-229).
+          membershipAvailable: false,
           onManageSubscription: () => opened.add(Uri()),
         ),
       ),
