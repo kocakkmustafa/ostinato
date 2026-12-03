@@ -75,7 +75,7 @@ void main() {
   // Zero is the plain run. The second run holds every deletion request for a
   // real 250 ms on both legs, as a loaded machine would: the test must wait on
   // the actual events, never on a fixed real-time budget.
-  for (final latency in const [Duration.zero, Duration(milliseconds: 250)])
+  for (final latency in const [Duration.zero, Duration(milliseconds: 250)]) {
   testWidgets(
     latency == Duration.zero
         ? 'same SDK Session and a new wrapper dispatch the captured client and cleanup'
@@ -169,6 +169,7 @@ void main() {
       }
     },
   );
+  }
 
   for (final replacement in [
     'same-token initialSession',
