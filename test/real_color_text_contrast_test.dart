@@ -236,6 +236,103 @@ void main() {
     handle.dispose();
   });
 
+  // --- Ek kural (Orchestration H-33): kenar uzunluğunun ≥%25'ini KESİNTİSİZ
+  // kaplayan düşük karşıtlık bölgesi KIRMIZI (medyan kenarın yarısından azını
+  // kaplayan açık bölgeyi gizleyemesin). Konum "düşük" sayılır: o konumun
+  // derinlik boyunca (3 px) medyanı eşik altı. Kenar-hizalı aralık: üst/alt için
+  // kutunun x aralığı, sol/sağ için y aralığı; ring KÖŞE kareleri bu kuraldan
+  // hariç (yuvarlak köşede zemin görünür; köşe karesi ≤3×3 px, kenarın <%25'i
+  // olduğundan "köşe bahanesiyle" gizlenebilecek yer önemsizdir, yine de kenar
+  // medyanına girer).
+  Widget bandBeside(double bandHeight) => row(
+    SizedBox(
+      width: 9,
+      height: 16,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          const SizedBox(width: 1),
+          SizedBox(
+            width: 8,
+            height: bandHeight,
+            child: const ColoredBox(color: neighbour),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  testWidgets('(iii) kenarın ~%33\'ü açık gri bölge: KIRMIZI', (t) async {
+    final handle = t.ensureSemantics();
+    await _pump(t, flat: _darkEnd, text: bandBeside(6));
+    final double? worst = await RealColorTextContrastGuideline.worstRatio(
+      t,
+      find.text('DIL'),
+    );
+    expect(worst, isNotNull);
+    expect(worst!, lessThan(4.5), reason: '≥%25 kesintisiz düşük karşıtlık');
+    await expectLater(
+      t,
+      doesNotMeetGuideline(const RealColorTextContrastGuideline()),
+    );
+    handle.dispose();
+  });
+
+  testWidgets('(iv) kenarın ~%11\'i açık gri bölge: GEÇER', (t) async {
+    final handle = t.ensureSemantics();
+    await _pump(t, flat: _darkEnd, text: bandBeside(2));
+    final double? worst = await RealColorTextContrastGuideline.worstRatio(
+      t,
+      find.text('DIL'),
+    );
+    expect(worst, isNotNull);
+    expect(worst!, greaterThanOrEqualTo(4.5), reason: '<%25 kesintisiz');
+    await expectLater(
+      t,
+      meetsGuideline(const RealColorTextContrastGuideline()),
+    );
+    handle.dispose();
+  });
+
+  testWidgets(
+    '(v) karşıtlığı yeterli hap biçimli düğme (yuvarlak köşe): GEÇER',
+    (t) async {
+      final handle = t.ensureSemantics();
+      // Dar dolgu: metin halkası yuvarlak köşeye kadar iner, köşe karelerinde
+      // açık sayfa zemini görünür; yine de yanlış KIRMIZI olmamalı.
+      await _pump(
+        t,
+        flat: neighbour,
+        text: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          decoration: const BoxDecoration(
+            color: _darkEnd,
+            borderRadius: BorderRadius.all(Radius.circular(999)),
+          ),
+          child: const Text(
+            'DIL',
+            style: TextStyle(fontSize: 16, color: Color(0xFFEDE9FA)),
+          ),
+        ),
+      );
+      final double? worst = await RealColorTextContrastGuideline.worstRatio(
+        t,
+        find.text('DIL'),
+      );
+      expect(worst, isNotNull);
+      expect(
+        worst!,
+        greaterThanOrEqualTo(4.5),
+        reason: 'köşe yüzünden kırmızı yok',
+      );
+      await expectLater(
+        t,
+        meetsGuideline(const RealColorTextContrastGuideline()),
+      );
+      handle.dispose();
+    },
+  );
+
   // Gözden geçiren ORTA-2: rengi değiştiren her üst öğe fail-closed olmalı
   // (bildirilen renk gerçek piksel değildir).
   for (final MapEntry<String, Widget Function(Widget)> w
