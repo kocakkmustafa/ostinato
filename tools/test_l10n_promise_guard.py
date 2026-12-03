@@ -54,5 +54,51 @@ class L10nPromiseGuard(unittest.TestCase):
             gate.l10n_promise_violations(catalogs, gate.L10N_PROMISE_APPROVED), [])
 
 
+def _foreign_hit(text):
+    return gate.l10n_promise_hits({"xx": {"k": text}}) != {}
+
+
+class YetEquivalentsTightened(unittest.TestCase):
+    """OST-214: "yet/henüz" anlamlı kalıplar 14 dilde yakalanır; sıkılaşma
+    yalnız yönde (eski örnekler öz-testte durur), "şimdi" anlamlı sözcük susar."""
+
+    MUST_CATCH = (
+        # it: "ancora" (non può ancora / ancora non)
+        "Il motore non può ancora misurare una lezione",
+        "Ancora non disponibile",
+        # pl: "jeszcze" (nie potrafi jeszcze / jeszcze nie)
+        "Silnik nie potrafi jeszcze zmierzyć lekcji",
+        "Część, której jeszcze nie zaliczyłeś",
+        # ar: cümle sonu "بعد" (henüz)
+        "لا يستطيع المحرك قياس الدرس بعد",
+        "الجزء الذي لم تجتزه بعد.",
+        # hi: "अभी" + olumsuzluk (henüz anlamlı)
+        "इंजन अभी माप नहीं सकता",
+        "सिर्फ वही दोहराएँ जो अभी पास नहीं हुआ",
+        "अभी तक उपलब्ध नहीं",
+        # es / pt / de: olumsuzluk + todavía/aún/ainda, noch kein
+        "El motor no puede medir todavía una lección",
+        "O motor não consegue medir ainda uma lição",
+        "Es gibt noch keinen Test",
+    )
+    MUST_STAY_GREEN = (
+        # hi "अभी" = şimdi (henüz DEĞİL)
+        "कान की ट्रेनिंग अभी उपलब्ध हैं",
+        "आप अभी शुरू कर सकते हैं",
+        # ar "بعد" = sonra (cümle sonu değil)
+        "بعد الدرس تحقق من النتيجة",
+    )
+
+    def test_henuz_anlamli_kaliplar_yakalanir(self):
+        for text in self.MUST_CATCH:
+            with self.subTest(text=text):
+                self.assertTrue(_foreign_hit(text), text)
+
+    def test_simdi_anlamli_sozcuk_yesil(self):
+        for text in self.MUST_STAY_GREEN:
+            with self.subTest(text=text):
+                self.assertFalse(_foreign_hit(text), text)
+
+
 if __name__ == "__main__":
     unittest.main()
