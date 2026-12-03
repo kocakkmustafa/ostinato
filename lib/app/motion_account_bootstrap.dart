@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
-    show AuthException, AuthState, FunctionException;
+    show AuthException, AuthState, FunctionException, LocalStorage;
 
 import 'account_connection.dart';
 import 'account_data_directory.dart';
@@ -44,6 +44,48 @@ typedef MotionRuntimeStarter =
       required MotionMembershipCache membershipCache,
     });
 
+/// The shape of [MotionAccountRuntime.initialize] as [startMotionRuntime] uses
+/// it; tests pass a fake instead of starting Supabase.
+typedef MotionRuntimeInitializer =
+    Future<MotionAccountRuntime> Function({
+      required String url,
+      required String publishableKey,
+      required MotionApp app,
+      required String emailRedirectTo,
+      required Future<void> Function(String userId) onDeletedAccount,
+      required Future<Iterable<String>> Function() localAccountIds,
+      MotionMembershipCache? membershipCache,
+      LocalStorage? sessionStorage,
+    });
+
+/// The production starter (OST-058): the session lives in the
+/// Keychain/Keystore-backed store; null (unsupported platform, empty URL, or
+/// any doubt) keeps Supabase's own default.
+@visibleForTesting
+Future<MotionAccountRuntime> startMotionRuntime({
+  required Directory supportRoot,
+  required Future<void> Function(String userId) onDeletedAccount,
+  required Future<Iterable<String>> Function() localAccountIds,
+  required MotionMembershipCache membershipCache,
+  MotionRuntimeInitializer initialize = MotionAccountRuntime.initialize,
+}) async {
+  final sessionStorage = await createOstinatoSessionStorage(
+    supabaseUrl: _url,
+    marker: SessionInstallMarker(directory: supportRoot),
+    onEvent: (code) => debugPrint('session_store: $code'),
+  );
+  return initialize(
+    url: _url,
+    publishableKey: _publishableKey,
+    app: MotionApp.ostinato,
+    emailRedirectTo: _redirect,
+    onDeletedAccount: onDeletedAccount,
+    localAccountIds: localAccountIds,
+    membershipCache: membershipCache,
+    sessionStorage: sessionStorage,
+  );
+}
+
 /// The only production account wiring. The common identity comes from Core;
 /// Ostinato removes only its own local history after account deletion.
 Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
@@ -76,25 +118,12 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         required Future<void> Function(String userId) onDeletedAccount,
         required Future<Iterable<String>> Function() localAccountIds,
         required MotionMembershipCache membershipCache,
-      }) async {
-        // OST-058: the session lives in the Keychain/Keystore-backed store;
-        // null (unsupported platform, or any doubt) keeps Supabase's default.
-        final sessionStorage = await createOstinatoSessionStorage(
-          supabaseUrl: _url,
-          marker: SessionInstallMarker(directory: supportRoot),
-          onEvent: (code) => debugPrint('session_store: $code'),
-        );
-        return MotionAccountRuntime.initialize(
-          url: _url,
-          publishableKey: _publishableKey,
-          app: MotionApp.ostinato,
-          emailRedirectTo: _redirect,
-          onDeletedAccount: onDeletedAccount,
-          localAccountIds: localAccountIds,
-          membershipCache: membershipCache,
-          sessionStorage: sessionStorage,
-        );
-      };
+      }) => startMotionRuntime(
+        supportRoot: supportRoot,
+        onDeletedAccount: onDeletedAccount,
+        localAccountIds: localAccountIds,
+        membershipCache: membershipCache,
+      );
   final runtime = await start(
     onDeletedAccount: (userId) => forgetMembershipThen(
       membershipCache,
