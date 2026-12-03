@@ -135,7 +135,7 @@ void main() {
       // OST-227: an INT schemaVersion above 1 is a newer app's file and is
       // left untouched (test/practice_progress_newer_schema_test.dart). Every
       // other unsupported schemaVersion is still damage and still quarantined.
-      for (final schema in <Object?>[0, -1, '2', 2.5, null]) {
+      for (final schema in <Object?>[0, -1, '2', 2.5, 2.0, true, null]) {
         test(
           'unsupported schemaVersion ${jsonEncode(schema)} is quarantined',
           () async {
