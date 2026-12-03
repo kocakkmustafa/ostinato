@@ -368,39 +368,96 @@ fn oracle_is_self_consistent_for_abs0_and_tstart() {
 
 // ───────────────────────── Dart'ta tanımsız girişler (bilinçli sapma) ─────────────────────────
 
-/// Plan §5-10: Dart'ta `hopSize = 0` ya da `sampleRate ≤ 0` `% 0` istisnası ya da SONSUZ
-/// DÖNGÜ demektir (Dart oracle koşulamaz → altın vaka YOK). Rust'ta panik/asılma YASAK:
-/// açık hata. Bu BİLİNÇLİ sapma PR gövdesinde "Dart'ta tanımsız" diye yazılır.
+/// Plan §5-10 (gözden geçiren düzeltmesi: Dart'ın GERÇEK davranışı, kaynak kodundan):
+/// * `sampleRate ≤ 0` her durumda istisna (sr=0: `bandEdges`'te `NaN.round()`; sr<0 ya da
+///   `frameSize ≤ 0`: ilk karede `DftPlan(n ≤ 0)` `ArgumentError`) → Rust `Err`;
+/// * `hopSize ≤ 0` ∧ `frameSize ≥ 1`: `absoluteStartSample` verilirse `% 0` istisnası → `Err`;
+///   verilmezse döngü yalnız `frame ≤ girdi` iken girer (hop=0: SONSUZ DÖNGÜ, hop<0: dizin
+///   hatası → `Err`); girdi pencereden kısaysa döngü hiç girmez ve Dart `[]` döner → `Ok(boş)`.
+///
+/// Dart oracle sonsuz döngü/istisna vakalarını koşamaz → altın vaka YOK; Rust'ta panik/asılma
+/// YASAK. (`hop<0` ∧ `abs` verilmiş köşesi Dart'ta belgesiz; Rust `Err` verir, PR gövdesinde.)
 #[test]
-fn degenerate_rates_are_an_explicit_error_not_a_panic_or_hang() {
+fn degenerate_rates_match_dart_error_or_empty_and_never_panic_or_hang() {
     let x = vec![0.25_f64; 200];
-    // sr=83 → hop=round(0.498)=0; sr=84 → hop=round(0.504)=1 (geçerli sınır).
-    for sr in [i64::MIN, -48_000, -1, 0, 1, 2, 83] {
+    let d = OnsetDetector::default();
+    // sr ≤ 0 ya da frame ≤ 0 (sr 1..10): her girdi, her abs → Err.
+    for sr in [i64::MIN, -48_000, -1, 0, 1, 2, 10] {
         for abs in [None, Some(0), Some(-7), Some(1_000_003)] {
-            let e = OnsetDetector::default().detect(&x, sr, 0, abs);
-            assert_eq!(e, Err(OnsetError::DegenerateFrame), "sr={sr} abs={abs:?}");
-            let e = OnsetDetector::default().detect(&[], sr, 0, abs);
-            assert_eq!(
-                e,
-                Err(OnsetError::DegenerateFrame),
-                "boş girdi sr={sr} abs={abs:?}"
-            );
+            for input in [&x[..], &[][..]] {
+                assert_eq!(
+                    d.detect(input, sr, 0, abs),
+                    Err(OnsetError::DegenerateFrame),
+                    "sr={sr} abs={abs:?} len={}",
+                    input.len()
+                );
+            }
         }
     }
-    assert!(OnsetDetector::default().detect(&x, 84, 0, None).is_ok());
-    // hop_ms ≤ 0 ya da NaN yapılandırma da aynı: sıfır adım asılma demektir.
+    // sr=11: frame=1, hop=0; sr=83: frame=4, hop=0 (sr=84 → hop=1 geçerli sınır).
+    for (sr, frame) in [(11_i64, 1_usize), (83, 4)] {
+        assert_eq!(
+            (d.frame_size_for(sr), d.hop_size_for(sr)),
+            (frame as i64, 0)
+        );
+        for abs in [Some(0), Some(-7), Some(1_000_003)] {
+            // abs verilmiş: `% 0` → Err (girdi boş olsa da).
+            for input in [&x[..], &[][..]] {
+                assert_eq!(
+                    d.detect(input, sr, 0, abs),
+                    Err(OnsetError::DegenerateFrame),
+                    "sr={sr} abs={abs:?}"
+                );
+            }
+        }
+        // abs yok: girdi ≥ pencere → sonsuz döngü (Dart) → Err; girdi < pencere → `[]`.
+        assert_eq!(
+            d.detect(&x, sr, 0, None),
+            Err(OnsetError::DegenerateFrame),
+            "sr={sr}"
+        );
+        assert_eq!(d.detect(&[], sr, 0, None), Ok(Vec::new()), "sr={sr}");
+        assert_eq!(
+            d.detect(&x[..frame - 1], sr, 0, None),
+            Ok(Vec::new()),
+            "sr={sr}"
+        );
+        assert_eq!(
+            d.detect(&x[..frame], sr, 0, None),
+            Err(OnsetError::DegenerateFrame),
+            "sr={sr}: girdi = pencere"
+        );
+    }
+    assert!(d.detect(&x, 84, 0, None).is_ok());
+    // hop_ms ≤ 0 / NaN / çok küçük: aynı kural (sr=44,1 kHz → frame=2029).
+    let long = vec![0.25_f64; 3000];
     for hop_ms in [0.0, -6.0, f64::NAN, 0.0001] {
         let cfg = OnsetConfig {
             hop_ms,
             ..OnsetConfig::default()
         };
-        let e = OnsetDetector::new(cfg).detect(&x, 44_100, 0, None);
-        assert_eq!(e, Err(OnsetError::DegenerateFrame), "hop_ms={hop_ms}");
+        let d = OnsetDetector::new(cfg);
+        assert_eq!(
+            d.detect(&long, 44_100, 0, None),
+            Err(OnsetError::DegenerateFrame),
+            "hop_ms={hop_ms}: girdi ≥ pencere"
+        );
+        assert_eq!(
+            d.detect(&x, 44_100, 0, None),
+            Ok(Vec::new()),
+            "hop_ms={hop_ms}: girdi < pencere"
+        );
+        assert_eq!(
+            d.detect(&x, 44_100, 0, Some(5)),
+            Err(OnsetError::DegenerateFrame),
+            "hop_ms={hop_ms}: abs verilmiş"
+        );
     }
 }
 
 /// Dart'ta `.round()`/`sublist` istisnası atan yapılandırmalar Rust'ta açık hata (Dart'ta
-/// tanımsız; altın vaka YOK): `bandCount < 1` (b/0 = NaN), sonlu olmayan bant sınırı,
+/// tanımsız; altın vaka YOK): `bandCount = 0` (b/0 = NaN), `bandCount < 0` (kare varsa
+/// `List.filled(-1)`), sonlu olmayan bant sınırı,
 /// `medianWindow ≤ -2` (`half < 0` → `sublist(lo, hi+1)` aralık hatası; -1/0/1 geçerli).
 #[test]
 fn invalid_config_is_an_explicit_error() {
@@ -436,6 +493,22 @@ fn invalid_config_is_an_explicit_error() {
         );
         assert!(d.band_edges(44_100).is_empty(), "{cfg:?}");
     }
+    // Kare yoksa (kısa girdi): bandCount < 0 Dart'ta ATMAZ (`edges=[]`; `List.filled(-1)`
+    // yalnız ilk karede) → Ok(boş); bandCount = 0 ise `bandEdges`'te `NaN.round()` HEP atar.
+    let tiny = &x[..1000];
+    let neg = OnsetDetector::new(OnsetConfig {
+        band_count: -3,
+        ..base
+    });
+    assert_eq!(neg.detect(tiny, 44_100, 0, None), Ok(Vec::new()));
+    let zero = OnsetDetector::new(OnsetConfig {
+        band_count: 0,
+        ..base
+    });
+    assert_eq!(
+        zero.detect(tiny, 44_100, 0, None),
+        Err(OnsetError::BadConfig)
+    );
     let with_window = |w: i64| {
         OnsetDetector::new(OnsetConfig {
             median_window: w,
@@ -519,6 +592,18 @@ proptest! {
         for (p, q) in base.iter().zip(&a) {
             prop_assert_eq!(p.t_us + t0, q.t_us);
             prop_assert_eq!(p.strength.to_bits(), q.strength.to_bits());
+        }
+
+        // Izgara ofseti hop periyodiktir: `abs` ile `abs + hop` aynı kareleri üretir.
+        if let Some(start) = abs {
+            let moved = d
+                .detect(&x, sr, t0, Some(start + d.hop_size_for(sr)))
+                .unwrap();
+            prop_assert_eq!(moved.len(), a.len());
+            for (p, q) in moved.iter().zip(&a) {
+                prop_assert_eq!(p.t_us, q.t_us);
+                prop_assert_eq!(p.strength.to_bits(), q.strength.to_bits());
+            }
         }
 
         let min_gap = OnsetConfig::default().min_interval_us;
