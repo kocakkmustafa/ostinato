@@ -429,9 +429,15 @@ void main() {
             ],
           }),
         );
+        V1ProgressQuarantineNotice.resetForTest();
         expect(await guest.load(), isEmpty);
         final file = File('${dir.path}/${V1LessonCheckStore.fileName}');
         expect(file.existsSync(), isFalse, reason: 'bad file moved away');
+        expect(
+          V1ProgressQuarantineNotice.takePending(),
+          isTrue,
+          reason: 'not silent: the learner gets a visible notice',
+        );
         expect(
           dir.listSync().whereType<File>().where(
             (f) => f.path.contains('${V1LessonCheckStore.fileName}.corrupt-'),
