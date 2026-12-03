@@ -686,6 +686,50 @@ Map<String, dynamic> _onset(_Builder b) {
     40000,
   );
 
+  // R3-3 (gözden geçiren orta bulguları): `_opensLoud` false dalı, `startLoudWithinDb`,
+  // `requiredSamples` eşitlik sınırı ve `minRiseDb: null` dalı ayrı satırlarla bağlanır.
+  // burst-44100 sessiz açılır (ilk 50 ms ≈ -64,7 dB; en yüksek kare ≈ -14,7 dB): tampon başı
+  // adayı EKLENMEMELİ; startLoudWithinDb 60 ise eklenir.
+  attackCase('burst-44100', 'req42000-silent-open', loc0, 42000);
+  attackCase(
+    'burst-44100',
+    'req42000-startLoud60',
+    const AttackLocator(startLoudWithinDb: 60),
+    42000,
+  );
+  // 44100 − 30429 = 13671: gereken örnek sayısı TAM eşitse seçilir (>=), bir fazlaysa seçilmez.
+  attackCase('burst-44100', 'req13671', loc0, 13671);
+  attackCase('burst-44100', 'req13672', loc0, 13672);
+  // Düşük eşikli algılayıcı: seviyesi DÜŞEN/zayıf yükselen tepeler de algılanır ⇒ minRiseDb
+  // süzgeci (varsayılan 0,5; null; 0,56 = 0,57 ile 0,55 arasında) sonucu gerçekten değiştirir.
+  const detLow = OnsetDetector(deltaAboveMedian: 0.005);
+  attackCase(
+    'noteoff-48k',
+    'delta0.005-default',
+    const AttackLocator(detector: detLow),
+    (0.28 * sr48).round(),
+  );
+  attackCase(
+    'noteoff-48k',
+    'delta0.005-noRise',
+    const AttackLocator(detector: detLow, minRiseDb: null),
+    (0.28 * sr48).round(),
+  );
+  attackCase(
+    'noteoff-48k',
+    'delta0.005-rise0.56',
+    const AttackLocator(detector: detLow, minRiseDb: 0.56),
+    (0.28 * sr48).round(),
+  );
+  const detMid = OnsetDetector(deltaAboveMedian: 0.02);
+  attackCase('ringing-48k', 'delta0.02-default', const AttackLocator(detector: detMid), sr48);
+  attackCase(
+    'ringing-48k',
+    'delta0.02-noRise',
+    const AttackLocator(detector: detMid, minRiseDb: null),
+    sr48,
+  );
+
   final levelRows = <Map<String, dynamic>>[];
   void level(String input, String variant, int index) {
     final inp = byId[input]!;

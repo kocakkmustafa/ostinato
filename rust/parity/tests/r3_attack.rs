@@ -28,14 +28,11 @@ mod dsp;
 
 mod common_onset;
 
-use common_onset::{config_of, load_inputs, manifest_onset};
+use common_onset::{config_of, load_inputs, manifest_onset, tolerance};
 use dsp::attack_locator::{dart_max, AttackConfig, AttackLocator};
 use dsp::onset::{OnsetConfig, OnsetError, OnsetFrameCache};
 use proptest::prelude::*;
 use serde_json::Value;
-
-/// `onset.rise_db` tolerans satırı (Yönetim onaylı yeni satır; 1e-9'dan GEVŞEK olamaz).
-const RISE_DB_ABS: f64 = 1e-9;
 
 fn locator_of(row: &Value) -> AttackLocator {
     let c = &row["config"];
@@ -219,6 +216,8 @@ fn level_rise_db_matches_dart_within_the_rise_db_row() {
     let inputs = load_inputs(&onset);
     let rows = onset["levelRise"].as_array().unwrap();
     assert!(rows.len() >= 15, "levelRise satır sayısı: {}", rows.len());
+    // `onset.rise_db` tolerans satırı (tolerances.v1.json; guard.rs 1e-9'dan gevşemesini engeller).
+    let rise_db_abs = tolerance("onset.rise_db");
     let mut worst = 0.0_f64;
     for row in rows {
         let what = label(row);
@@ -231,14 +230,14 @@ fn level_rise_db_matches_dart_within_the_rise_db_row() {
             let d = (got - want).abs();
             worst = worst.max(d);
             assert!(
-                d <= RISE_DB_ABS,
-                "{what}: |Δ|={d:e} > {RISE_DB_ABS:e} (got {got} want {want})"
+                d <= rise_db_abs,
+                "{what}: |Δ|={d:e} > {rise_db_abs:e} (got {got} want {want})"
             );
         } else {
             assert_eq!(got, want, "{what}");
         }
     }
-    eprintln!("onset.rise_db en kötü |Δ| = {worst:e} (eşik {RISE_DB_ABS:e})");
+    eprintln!("onset.rise_db en kötü |Δ| = {worst:e} (eşik {rise_db_abs:e})");
 }
 
 #[test]

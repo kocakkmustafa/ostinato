@@ -184,3 +184,15 @@ pub fn config_of(v: &Value) -> OnsetConfig {
         max_analysis_hz: v["maxAnalysisHz"].as_f64().unwrap(),
     }
 }
+
+/// `tolerances.v1.json` satırının eşiği (tek kaynak): testler eşiği KENDİ sabitinden almaz; dosyadaki
+/// satır gevşerse/değişirse test de onu izler, `guard.rs` gevşemeyi ayrıca yakalar.
+pub fn tolerance(id: &str) -> f64 {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tolerances.v1.json");
+    let text = std::fs::read_to_string(path).unwrap();
+    let rows = ostinato_parity::tolerance::load_rows(&text).unwrap();
+    rows.iter()
+        .find(|r| r.id == id)
+        .unwrap_or_else(|| panic!("tolerans satırı yok: {id}"))
+        .threshold
+}

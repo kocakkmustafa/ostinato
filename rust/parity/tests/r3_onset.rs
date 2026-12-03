@@ -27,14 +27,13 @@
 mod dsp;
 
 mod common_onset;
-use common_onset::{burst_signal, config_of, f64_sha256, load_inputs, manifest_onset, BurstRng};
+use common_onset::{
+    burst_signal, config_of, f64_sha256, load_inputs, manifest_onset, tolerance, BurstRng,
+};
 
 use dsp::onset::{Onset, OnsetConfig, OnsetDetector, OnsetError};
 use proptest::prelude::*;
 use serde_json::Value;
-
-/// `onset.strength` tolerans satırı (plan §9-3; Yönetim onaylı yeni satır).
-const STRENGTH_ABS: f64 = 1e-9;
 
 fn label(row: &Value) -> String {
     format!(
@@ -136,6 +135,8 @@ fn detect_matches_every_dart_oracle_case_with_exact_times() {
     let inputs = load_inputs(&onset);
     let rows = onset["detect"].as_array().unwrap();
     assert!(rows.len() >= 50, "vaka sayısı: {}", rows.len());
+    // `onset.strength` tolerans satırı (tolerances.v1.json; guard.rs 1e-9'dan gevşemesini engeller).
+    let strength_abs = tolerance("onset.strength");
     let mut worst = 0.0_f64;
     let mut total_onsets = 0_usize;
     for row in rows {
@@ -152,7 +153,7 @@ fn detect_matches_every_dart_oracle_case_with_exact_times() {
         for (i, (g, w)) in got.iter().zip(want).enumerate() {
             assert_eq!(g.t_us, w[0].as_i64().unwrap(), "{l}: onset {i} t_us");
             let diff = (g.strength - w[1].as_f64().unwrap()).abs();
-            assert!(diff <= STRENGTH_ABS, "{l}: onset {i} strength Δ={diff:e}");
+            assert!(diff <= strength_abs, "{l}: onset {i} strength Δ={diff:e}");
             worst = worst.max(diff);
         }
         total_onsets += got.len();
