@@ -13,7 +13,7 @@ if [ -z "$msg_file" ] || [ ! -f "$msg_file" ]; then
   exit 2
 fi
 
-hits="$(grep -v '^#' "$msg_file" | grep -n -E '(/Users/[^/[:space:]]+|/home/[^/[:space:]]+|[A-Za-z]:\\Users\\[^\\[:space:]]+)' | cut -d: -f1 | tr '\n' ' ')"
+hits="$(grep -v '^#' "$msg_file" | grep -n -i -E '(/Users/[^/[:space:]]+|/home/[^/[:space:]]+|[A-Za-z]:[\\/]Users[\\/][^\\/[:space:]]+)' | cut -d: -f1 | tr '\n' ' ')"
 if [ -n "$hits" ]; then
   echo "commit-msg REDDEDİLDİ: mesajın şu satır(lar)ında kişisel yerel yol var (satır: ${hits}). Depo herkese açık;" >&2
   echo "   yerel ev dizini/kullanıcı adı yazma — 'yerel yol' ya da depo-göreli yol kullan." >&2

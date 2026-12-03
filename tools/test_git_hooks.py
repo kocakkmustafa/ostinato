@@ -71,7 +71,8 @@ class HooksTest(unittest.TestCase):
         self.assertNotIn("GATES:", r.stdout)
 
     def test_commit_msg_rejects_local_home_paths(self):
-        for bad in ("fix: /Users/biri/Developer/x içinden", "log /home/biri/proje", "C:\\Users\\biri\\x"):
+        for bad in ("fix: /Users/biri/Developer/x içinden", "log /home/biri/proje", "C:\\Users\\biri\\x",
+                    "log /USERS/biri/x", "log C:/Users/biri/x"):
             r = self.commit_msg(bad + "\n")
             self.assertEqual(r.returncode, 1, (bad, r.stdout, r.stderr))
             self.assertIn("kişisel", r.stdout + r.stderr)
