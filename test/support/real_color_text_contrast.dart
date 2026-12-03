@@ -11,7 +11,11 @@
 //    zemin üstüne bileşik),
 //  - zemin = metin kutusunun 4 px'lik HALKASI (kutu dışı, glif içermez;
 //    gradyan/cam bileşik gerçek piksel),
-//  - oran = halkadaki EN KÖTÜ örnek (ortalama/mod yok; kasıtlı muhafazakâr),
+//  - oran = halka 4 kenar şeridine bölünür (derinlik 3 px), kenar başına
+//    MEDYAN, 4 kenarın EN KÖTÜSÜ (ortalama/mod yok). İlk sürüm halkadaki tek
+//    en kötü pikseli alıyordu; komşu 1 px kenarlık/ikon yanlış alarm verdi
+//    (Yönetim kararı 2026-12-03: kenar-medyanı; kenarın TAMAMI düşük
+//    karşıtlıksa yine kırmızı),
 //  - eşik = Flutter'la AYNI (4,5; büyük/kalın metinde 3,0; tolerans −0,01).
 //
 // KAPI GEVŞEMEZ:
@@ -43,9 +47,22 @@ final class RealColorTextContrastGuideline extends AccessibilityGuideline {
   String get description =>
       'Text contrast from real text colour vs. the 4 px ring around the text';
 
-  /// [finder]'ın eşleştirdiği metinlerin halka örneğindeki EN KÖTÜ oranı.
-  /// Herhangi biri çözümlenemezse null (fail-closed).
-  static Future<double?> worstRatio(WidgetTester tester, Finder finder) async {
+  /// [finder]'ın eşleştirdiği metinlerin KARAR oranı: halkanın 4 kenar
+  /// şeridinin medyanlarının EN KÖTÜSÜ. Herhangi biri çözümlenemezse null
+  /// (fail-closed).
+  static Future<double?> worstRatio(WidgetTester tester, Finder finder) =>
+      _worst(tester, finder, (_Measured m) => m.ratio);
+
+  /// ESKİ ölçüm (halkadaki tek en kötü piksel). Karar için KULLANILMAZ;
+  /// yöntem değişikliğini yan yana raporlamak içindir.
+  static Future<double?> worstPixelRatio(WidgetTester tester, Finder finder) =>
+      _worst(tester, finder, (_Measured m) => m.pixelWorst);
+
+  static Future<double?> _worst(
+    WidgetTester tester,
+    Finder finder,
+    double Function(_Measured) pick,
+  ) async {
     final List<Element> elements = finder.evaluate().toList();
     if (elements.isEmpty) return null;
     final _Shot shot = await _capture(tester);
@@ -53,7 +70,7 @@ final class RealColorTextContrastGuideline extends AccessibilityGuideline {
     for (final Element e in elements) {
       final _Measured? m = _measure(e, shot);
       if (m == null) return null;
-      worst = worst == null ? m.ratio : math.min(worst, m.ratio);
+      worst = worst == null ? pick(m) : math.min(worst, pick(m));
     }
     return worst;
   }
@@ -79,10 +96,21 @@ final class RealColorTextContrastGuideline extends AccessibilityGuideline {
       if (m.ratio - m.target < _tolerance) {
         own += Evaluation.fail(
           'Gerçek renk oranı ${m.ratio.toStringAsFixed(2)} < ${m.target} '
-          '("$text", punto ${m.fontSize}); en kötü halka örneği.',
+          '("$text", punto ${m.fontSize}); 4 kenarın en kötü kenar-medyanı '
+          '(eski tek-piksel ölçümü: ${m.pixelWorst.toStringAsFixed(2)}).',
         );
       } else {
         verified[text] = verified[text] ?? true;
+        if (m.pixelWorst - m.target < _tolerance) {
+          // Yöntem farkı raporu: eski ölçüm kırmızı verirdi, yeni geçer.
+          // ignore: avoid_print
+          print(
+            'OST-192 yöntem farkı: "$text" punto ${m.fontSize} '
+            'eski(piksel-en-kötü)=${m.pixelWorst.toStringAsFixed(2)} '
+            'yeni(kenar-medyanı)=${m.ratio.toStringAsFixed(2)} '
+            'eşik ${m.target}',
+          );
+        }
       }
     }
     if (!own.passed) return own;
@@ -122,8 +150,13 @@ final class _Shot {
 }
 
 final class _Measured {
-  _Measured(this.ratio, this.target, this.fontSize);
+  _Measured(this.ratio, this.target, this.fontSize, this.pixelWorst);
+
+  /// Karar oranı: 4 kenarın kenar-medyanlarının EN KÖTÜSÜ.
   final double ratio;
+
+  /// ESKİ ölçüm (halkadaki tek en kötü piksel); yalnız raporlama içindir.
+  final double pixelWorst;
   final double target;
   final double? fontSize;
 }
@@ -221,7 +254,18 @@ _Measured? _measure(Element e, _Shot shot) {
     ro.paintBounds.inflate(RealColorTextContrastGuideline._guard),
   );
 
-  var worst = double.infinity;
+  // Halka 4 kenar şeridine bölünür (üst, alt [köşeler dahil], sol, sağ; derinlik
+  // = halka − koruma = 3 px). Kenar başına MEDYAN, karar 4 kenarın EN KÖTÜSÜ:
+  // tek çizgi/piksel uç değeri (komşu kenarlık) medyanı bozmaz, kenarın
+  // TAMAMI düşük karşıtlıksa medyan da düşer. Eski ölçüm (halkadaki tek en kötü
+  // piksel) yalnız raporlama için `pixelWorst`te tutulur.
+  final List<List<double>> strips = <List<double>>[
+    <double>[],
+    <double>[],
+    <double>[],
+    <double>[],
+  ];
+  var pixelWorst = double.infinity;
   var samples = 0;
   final int x0 = math.max(0, outer.left.floor());
   final int x1 = math.min(shot.width, outer.right.ceil());
@@ -238,12 +282,31 @@ _Measured? _measure(Element e, _Shot shot) {
         shot.bytes.getUint8(i + 2),
       );
       final Color composed = Color.alphaBlend(fg, bg);
-      worst = math.min(worst, _ratio(composed, bg));
+      final double rr = _ratio(composed, bg);
+      pixelWorst = math.min(pixelWorst, rr);
+      final double cx = x + .5;
+      final double cy = y + .5;
+      final int side = cy < inner.top
+          ? 0
+          : cy >= inner.bottom
+          ? 1
+          : cx < inner.left
+          ? 2
+          : 3;
+      strips[side].add(rr);
       samples++;
     }
   }
   // Halka ekran dışında/boş: ölçülemedi (fail-closed).
   if (samples == 0) return null;
+  double? worst;
+  for (final List<double> s in strips) {
+    if (s.isEmpty) continue;
+    s.sort();
+    final double median = s[(s.length - 1) ~/ 2]; // alt medyan (muhafazakâr)
+    worst = worst == null ? median : math.min(worst, median);
+  }
+  if (worst == null) return null;
 
   final double? size = style.fontSize;
   final bool bold = style.fontWeight == FontWeight.bold;
@@ -254,7 +317,7 @@ _Measured? _measure(Element e, _Shot shot) {
           effective >= MinimumTextContrastGuideline.kLargeTextMinimumSize
       ? MinimumTextContrastGuideline.kMinimumRatioLargeText
       : MinimumTextContrastGuideline.kMinimumRatioNormalText;
-  return _Measured(worst, target, size);
+  return _Measured(worst, target, size, pixelWorst);
 }
 
 double _ratio(Color a, Color b) {
