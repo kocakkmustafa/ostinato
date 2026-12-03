@@ -1,0 +1,122 @@
+{
+  "surum": 1,
+  "aciklama": "OST-123 (DEN-KT-28, K2): lib/main.dart'tan erisilemeyen dosyalarin gerekceli muaf listesi. Kural ve alanlar tools/check_dead_code.py'dedir. kategori '2x' = 2.x icin kalir, 2.0 paketine girmez (H-8/6); 'silinecek' = bir bilet silecek (gecici; surum adayinda 0 olmali). Bayat girdi (dosya yok / main'den erisilebilir) kirmizidir: dosyayi silen ya da baglayan PR girdiyi de siler.",
+  "arac": {
+    "ad": "dart_code_linter",
+    "surum": "4.4.5"
+  },
+  "muaf": [
+    {
+      "yol": "lib/app/piano/hand_source.dart",
+      "kategori": "2x",
+      "gerekce": "Piyano el izleme yolu 2.x icin kalir, 2.0 paketine girmez (H-8/6); yalniz piano_hand_adapter_test kullanir.",
+      "bilet": "OST-123",
+      "sona_erme": "2.x piyano baglama bileti acilinca bu girdi o biletle degistirilir; baglaninca ya da silinince girdi silinir"
+    },
+    {
+      "yol": "lib/app/piano/piano_hand_observer.dart",
+      "kategori": "2x",
+      "gerekce": "Piyano el izleme yolu 2.x icin kalir, 2.0 paketine girmez (H-8/6); yalniz piano_hand_adapter_test kullanir.",
+      "bilet": "OST-123",
+      "sona_erme": "2.x piyano baglama bileti acilinca bu girdi o biletle degistirilir; baglaninca ya da silinince girdi silinir"
+    },
+    {
+      "yol": "lib/app/piano/piano_hand_session.dart",
+      "kategori": "2x",
+      "gerekce": "Piyano oturum yolu 2.x icin kalir, 2.0 paketine girmez (H-8/6); yalniz practice_duplex_session_test kullanir.",
+      "bilet": "OST-123",
+      "sona_erme": "2.x piyano baglama bileti acilinca bu girdi o biletle degistirilir; baglaninca ya da silinince girdi silinir"
+    },
+    {
+      "yol": "lib/app/audio/practice_cue.dart",
+      "kategori": "2x",
+      "gerekce": "Ses/piyano duplex oturum ipucu 2.x icin kalir, 2.0 paketine girmez (H-8/6); yalniz practice_duplex_session_test kullanir.",
+      "bilet": "OST-123",
+      "sona_erme": "2.x ses/piyano baglama bileti acilinca bu girdi o biletle degistirilir; baglaninca ya da silinince girdi silinir"
+    },
+    {
+      "yol": "lib/src/dsp/audio_analyzer.dart",
+      "kategori": "2x",
+      "gerekce": "K-87 Rust DSP portu: Rust'a gecen analiz yolu, ostinatoRustDspEnabled kapali; uygulamaya R2 PR-2 baglar (OST-062/OST-064).",
+      "bilet": "OST-062",
+      "sona_erme": "Rust R2 PR-2 (analiz yolu main'e baglaninca) girdi silinir"
+    },
+    {
+      "yol": "lib/src/dsp/rust_audio_analyzer.dart",
+      "kategori": "2x",
+      "gerekce": "K-87 Rust DSP portu: Rust analiz sarmalayicisi, ostinatoRustDspEnabled kapali; uygulamaya R2 PR-2 baglar.",
+      "bilet": "OST-062",
+      "sona_erme": "Rust R2 PR-2 (analiz yolu main'e baglaninca) girdi silinir"
+    },
+    {
+      "yol": "lib/src/rust/api.dart",
+      "kategori": "2x",
+      "gerekce": "flutter_rust_bridge uretilmis kopru dosyasi (K-87); el yazisi degil, Rust R2 PR-2 baglayana dek main'den erisilemez.",
+      "bilet": "OST-062",
+      "sona_erme": "Rust R2 PR-2 (kopru main'e baglaninca) girdi silinir"
+    },
+    {
+      "yol": "lib/src/rust/frb_generated.dart",
+      "kategori": "2x",
+      "gerekce": "flutter_rust_bridge uretilmis kopru dosyasi (K-87); Rust R2 PR-2 baglayana dek main'den erisilemez.",
+      "bilet": "OST-062",
+      "sona_erme": "Rust R2 PR-2 (kopru main'e baglaninca) girdi silinir"
+    },
+    {
+      "yol": "lib/src/rust/frb_generated.io.dart",
+      "kategori": "2x",
+      "gerekce": "flutter_rust_bridge uretilmis kopru dosyasi (K-87, frb_generated.dart'in kosullu io kolu); Rust R2 PR-2 baglayana dek main'den erisilemez.",
+      "bilet": "OST-062",
+      "sona_erme": "Rust R2 PR-2 (kopru main'e baglaninca) girdi silinir"
+    },
+    {
+      "yol": "lib/app/practice/own_recording/own_recording_audience.dart",
+      "kategori": "2x",
+      "gerekce": "Saf yas bandi kurali; OST-085 yas kapisi ona baglanacak (dosya belgesi: 'not wired to the product yet'); yalniz ost_024_gecici_kayit_test kullanir.",
+      "bilet": "OST-085",
+      "sona_erme": "OST-085 yas kapisini baglayinca girdi silinir"
+    },
+    {
+      "yol": "lib/app/sync/lesson_progress_sync.dart",
+      "kategori": "silinecek",
+      "gerekce": "Eski ilerleme esitleme kodu: main'den erisilemez, tek tuketici test/progress_sync_test.dart; yeniden tasarim OST-012'de, eski kod orada silinir.",
+      "bilet": "OST-012",
+      "sona_erme": "OST-012 birlesince dosya ve progress_sync_test silinir, girdi silinir"
+    },
+    {
+      "yol": "lib/app/sync/progress_sync_adapter.dart",
+      "kategori": "silinecek",
+      "gerekce": "Eski ilerleme esitleme kodu: main'den erisilemez, tek tuketici test/progress_sync_test.dart; yeniden tasarim OST-012'de.",
+      "bilet": "OST-012",
+      "sona_erme": "OST-012 birlesince dosya ve progress_sync_test silinir, girdi silinir"
+    },
+    {
+      "yol": "lib/app/sync/progress_sync_engine.dart",
+      "kategori": "silinecek",
+      "gerekce": "Eski ilerleme esitleme kodu: main'den erisilemez, tek tuketici test/progress_sync_test.dart; yeniden tasarim OST-012'de.",
+      "bilet": "OST-012",
+      "sona_erme": "OST-012 birlesince dosya ve progress_sync_test silinir, girdi silinir"
+    },
+    {
+      "yol": "lib/app/guitar_journey_progress.dart",
+      "kategori": "silinecek",
+      "gerekce": "GuitarProgressAction yalniz lib/app/sync/ icinde ve progress_sync_test'te kullanilir; eski esitleme koduyla birlikte silinir.",
+      "bilet": "OST-012",
+      "sona_erme": "OST-012 birlesince sync/ ile birlikte silinir, girdi silinir"
+    },
+    {
+      "yol": "lib/app/flutter_bundle_content_asset_reader.dart",
+      "kategori": "silinecek",
+      "gerekce": "Yalniz flutter_bundle_content_asset_reader_test kullanir; uretimdeki okuyucu dogrulanip dosya silinecek ya da test/support'a tasinacak (OST-123 PR-2).",
+      "bilet": "OST-123",
+      "sona_erme": "OST-123 PR-2 birlesince girdi silinir"
+    },
+    {
+      "yol": "lib/app/practice/practice_controller.dart",
+      "kategori": "silinecek",
+      "gerekce": "Tek commit f6939223 (OST-P1-001 Step 1); Step 2 hic yapilmadi, uygulama loop/practice_session_controller.dart kullanir; yalniz practice_flow_test kullanir. Karar: SIL (Yonetim 2026-12-03).",
+      "bilet": "OST-123",
+      "sona_erme": "OST-123 PR-3 birlesince dosya ve practice_flow_test silinir, girdi silinir"
+    }
+  ]
+}

@@ -1,17 +1,200 @@
 #!/usr/bin/env python3
-"""Ölü kod kapısı (OST-123 · DEN-KT-28 · K2) — KIRMIZI iskele: henüz hiçbir şeyi yakalamaz."""
+"""Ölü kod kapısı (OST-123 · DEN-KT-28 · K2 "ölü kod 0": kullanılmayan dosya, yalnız-test dosya).
+
+    python3 tools/check_dead_code.py                  # kapı: muafsız ölü dosya / bayat muaf = KIRMIZI
+    python3 tools/check_dead_code.py --surum-adayi    # + "silinecek" muaf kaldıysa KIRMIZI (2.0 sürüm adayı)
+    python3 tools/check_dead_code.py --root DIR --exempt JSON   # başka ağaç (sabotaj/öz-test)
+
+Ölçüt: `lib/main.dart`'tan `import` / `export` / `part` (koşullu içe aktarmanın TÜM yolları dahil)
+grafiğiyle ERİŞİLEMEYEN her `lib/**/*.dart` dosyası ölüdür. Üç tür söylenir: yalnız-test (test/ kullanır),
+yalnız-araç (tool/ ya da integration_test/ kullanır), hiçbir yerden (kullanan yok). Bayraklar `const bool`
+olduğundan içe aktarmayı koşullamaz: kapalı bayrak arkasındaki kod burada ERİŞİLEBİLİR sayılır (kapalı bayrak
+arkası kod payı ayrı bir ölçümdür, OST-123 PR-5). Dosya içi kullanılmayan kod (kullanılmayan dışa aktarım)
+bu kapının işi DEĞİL: dart_code_linter `check-unused-code` ile ölçülür (`.github/workflows/dead-code.yml`).
+
+MUAF LİSTESİ `tools/dead_code_exempt.v1.json` (sürümlü). Her girdi ZORUNLU olarak: `yol`, `kategori`
+(`2x` = 2.x için kalır, 2.0 paketine girmez, H-8/6 · `silinecek` = bir bilet silecek, geçici), `gerekce`, `bilet`
+(OST-nnn), `sona_erme` (hangi koşulda girdi biter). Bayat girdi (dosya yok ya da main'den erişilebilir) KIRMIZIdır:
+dosyayı silen ya da bağlayan PR girdiyi de siler. `arac` bloğu CI'da sabitlenen tarama aracının sürümünü taşır
+(`dead-code.yml` aynı sürümü kurar; test eşitliği sınar).
+
+KAPI GEVŞEMEZ: muaf eklemek gerekçe + bilet + sona erme koşulu ister, kural ve test bu dosyadadır. Bu kapı yalnız
+SIKILAŞTIRIR; mevcut kapılara (kapsama, `coverage:ignore`, değişen satır) dokunmaz.
+"""
+import argparse
+import json
+import posixpath
+import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EXEMPT = ROOT / "tools" / "dead_code_exempt.v1.json"
+ENTRY = "lib/main.dart"
+PKG = "ostinato"
+CATEGORIES = ("2x", "silinecek")
+FIELDS = ("gerekce", "bilet", "sona_erme", "kategori")
+TICKET = re.compile(r"^OST-\d+$")
+#: `import|export|part ... ;` ifadesi (çok satırlı olabilir; koşullu içe aktarma tek ifadedir).
+STATEMENT = re.compile(r"^[ \t]*(?:import|export|part)\b[^;]*;", re.M)
+STRING = re.compile(r"""(['"])(.*?)\1""")
+
+
+class ExemptionFileError(Exception):
+    """Muaf listesi okunamıyor/ayrıştırılamıyor: ölçülemeyen = kırmızı (çıkış 2), yeşil DEĞİL."""
+
+
+def dart_files(root, top):
+    base = root / top
+    if not base.is_dir():
+        return []
+    return sorted(p.relative_to(root).as_posix() for p in base.rglob("*.dart"))
+
+
+def targets(root, rel, text):
+    """Bir dosyanın içe aktardığı kök-göreli .dart yolları (dosya varsa)."""
+    out = []
+    for stmt in STATEMENT.finditer(text):
+        for _q, uri in STRING.findall(stmt.group(0)):
+            if not uri.endswith(".dart") or uri.startswith("dart:"):
+                continue
+            if uri.startswith("package:"):
+                if not uri.startswith(f"package:{PKG}/"):
+                    continue
+                dest = "lib/" + uri[len(f"package:{PKG}/"):]
+            elif ":" in uri:
+                continue
+            else:
+                dest = posixpath.normpath(posixpath.join(posixpath.dirname(rel), uri))
+            if (root / dest).is_file():
+                out.append(dest)
+    return out
+
+
+def read(root, rel):
+    return (root / rel).read_text(encoding="utf-8-sig", errors="replace")
+
+
+def reach(root, starts, universe):
+    """`starts`tan içe aktarma grafiğiyle erişilen, `universe` içindeki dosyalar."""
+    seen, stack = set(), [s for s in starts if s in universe]
+    while stack:
+        cur = stack.pop()
+        if cur in seen:
+            continue
+        seen.add(cur)
+        for dest in targets(root, cur, read(root, cur)):
+            if dest in universe and dest not in seen:
+                stack.append(dest)
+    return seen
+
+
+def direct_uses_of_lib(root, top, lib):
+    used = set()
+    for rel in dart_files(root, top):
+        used.update(d for d in targets(root, rel, read(root, rel)) if d in lib)
+    return used
+
+
+def classify(root, lib, reached):
+    """ölü dosya → 'yalnız-test' | 'yalnız-araç' | 'hiçbir yerden'."""
+    tests = reach(root, sorted(direct_uses_of_lib(root, "test", lib)), lib)
+    tools = reach(root, sorted(direct_uses_of_lib(root, "tool", lib) | direct_uses_of_lib(root, "integration_test", lib)), lib)
+    kinds = {}
+    for rel in lib - reached:
+        kinds[rel] = "yalnız-test" if rel in tests else "yalnız-araç" if rel in tools else "hiçbir yerden"
+    return kinds
+
+
+def load_exempt(path):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise ExemptionFileError(f"muaf listesi okunamadı ({path}): {e}") from e
+    if not isinstance(data, dict) or not isinstance(data.get("muaf"), list):
+        raise ExemptionFileError(f"muaf listesi biçimi yanlış ({path}): 'muaf' dizisi yok")
+    return data
 
 
 def check(root, exempt_path):
-    return [], {"erisilebilir": 0, "muafsiz": [], "muaf_2x": 0, "muaf_silinecek": 0}
+    """→ (problemler [str], özet {erisilebilir, muafsiz, muaf_2x, muaf_silinecek})."""
+    root = Path(root)
+    data = load_exempt(exempt_path)
+    lib = set(dart_files(root, "lib"))
+    reached = reach(root, [ENTRY], lib)
+    dead = classify(root, lib, reached)
+    problems, valid = [], {}
+    arac = data.get("arac") if isinstance(data.get("arac"), dict) else {}
+    if not str(arac.get("surum", "")).strip() or not str(arac.get("ad", "")).strip():
+        problems.append("muaf listesi: araç sürümü (arac.ad + arac.surum) yok; CI'da sabitlenen tarama aracı yazılmalı")
+    seen = set()
+    for i, e in enumerate(data["muaf"]):
+        yol = str(e.get("yol", "")).strip() if isinstance(e, dict) else ""
+        if not yol:
+            problems.append(f"muaf girdisi #{i + 1}: 'yol' yok")
+            continue
+        if yol in seen:
+            problems.append(f"{yol}: muaf listede birden çok girdi var")
+            continue
+        seen.add(yol)
+        bad = False
+        for field in FIELDS:
+            if not str(e.get(field, "")).strip():
+                problems.append(f"{yol}: muaf girdide '{field}' boş (gerekçe + bilet + sona erme koşulu + kategori zorunlu)")
+                bad = True
+        if str(e.get("bilet", "")).strip() and not TICKET.match(str(e["bilet"]).strip()):
+            problems.append(f"{yol}: 'bilet' OST-nnn biçiminde olmalı ({e['bilet']!r})")
+            bad = True
+        if str(e.get("kategori", "")).strip() and e["kategori"] not in CATEGORIES:
+            problems.append(f"{yol}: 'kategori' {CATEGORIES} içinden biri olmalı ({e['kategori']!r})")
+            bad = True
+        if yol not in lib:
+            problems.append(f"{yol}: bayat muaf — dosya yok (dosyayı silen PR girdiyi de siler)")
+        elif yol in reached:
+            problems.append(f"{yol}: bayat muaf — dosya main'den erişilebilir (bağlayan PR girdiyi de siler)")
+        elif not bad:
+            valid[yol] = e["kategori"]
+    muafsiz = sorted(rel for rel in dead if rel not in seen)
+    for rel in muafsiz:
+        problems.append(f"{rel}: ölü dosya ({dead[rel]}) ve muaf listede yok — sil, bağla ya da gerekçeli muaf yaz")
+    summary = {
+        "erisilebilir": len(reached),
+        "muafsiz": muafsiz,
+        "muaf_2x": sum(1 for k in valid.values() if k == "2x"),
+        "muaf_silinecek": sum(1 for k in valid.values() if k == "silinecek"),
+        "olu": len(dead),
+        "arac": f"{arac.get('ad', '?')} {arac.get('surum', '?')}",
+    }
+    return problems, summary
 
 
 def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--root", default=str(ROOT), help="taranacak ağaç (varsayılan: depo kökü)")
+    ap.add_argument("--exempt", default=None, help="muaf listesi (varsayılan: <root>/tools/dead_code_exempt.v1.json)")
+    ap.add_argument("--surum-adayi", action="store_true",
+                    help="2.0 sürüm adayı kipi: 'silinecek' kategorisinde muaf kaldıysa kırmızı")
+    args = ap.parse_args(argv)
+    root = Path(args.root).resolve()
+    if not (root / ENTRY).is_file():
+        # Fail-closed: yanlış --root ya da lib/main.dart yok sessizce yeşil sayılmaz.
+        print(f"⛔ ölü kod kapısı: {root / ENTRY} yok — erişilebilirlik ölçülemez (kök yanlış?)")
+        return 2
+    exempt = Path(args.exempt) if args.exempt else root / "tools" / "dead_code_exempt.v1.json"
+    try:
+        problems, s = check(root, exempt)
+    except ExemptionFileError as e:
+        print(f"⛔ ölü kod kapısı: {e}")
+        return 2
+    if args.surum_adayi and s["muaf_silinecek"]:
+        problems.append(f"sürüm adayı: {s['muaf_silinecek']} 'silinecek' muaf kaldı — hepsi silinmeden 2.0 adayı olmaz")
+    if problems:
+        print(f"⛔ ölü kod kapısı: {len(problems)} sorun")
+        for p in problems:
+            print(f"   {p}")
+        return 1
+    print(f"✅ ölü kod kapısı: {s['erisilebilir']} dosya main'den erişilebilir · {s['olu']} ölü dosyanın hepsi gerekçeli muaf "
+          f"(2.x: {s['muaf_2x']}, silinecek: {s['muaf_silinecek']}) · araç {s['arac']}")
     return 0
 
 
