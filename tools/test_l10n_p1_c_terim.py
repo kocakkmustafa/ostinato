@@ -30,6 +30,17 @@ CASES = [
      "korrigiere nur wenig, wenn"),
     ("id", "a9ed087491bcca84", "menolak akor lain berdasarkan namanya", "dengan menyebut alasannya"),
     ("ko", "a9ed087491bcca84", "2026-08-04까지는", "2026-08-04 전에는"),
+    # aynı kaynak cümlenin kardeş anahtarları
+    ("ja", "9c57a0973736795d", "三度だけが変わるのに、すべての音を動かしています", "全音を動かしています"),
+    ("ja", "e5fc83f8deeed8ae", "六つの音のうち、書かれた音名を四つ選び", "紙に書いて"),
+    ("zh-Hans", "26cc2a6e2e5a3743", "更简单的局部和弦指法", "局部配音"),
+    ("zh-Hans", "455383604e71426a", "更简单的局部和弦指法", "局部配音"),
+    ("de", "1a76519694043f9e", "korrigiere nur dann ein wenig, wenn sich der Wirbel frei bewegen lässt",
+     "korrigiere nur wenig, wenn"),
+    ("de", "c7f5c382f84e0d12", "korrigiere nur dann ein wenig, wenn sich der Wirbel frei bewegen lässt",
+     "korrigiere nur wenig, wenn"),
+    ("ko", "0f674cd94797c041", "2026-08-04까지는", "2026-08-04 전에는"),
+    ("ko", "6b1b2aa47b119ab1", "2026-08-04까지는", "2026-08-04 전에는"),
 ]
 
 
