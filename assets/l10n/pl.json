@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "locale": "pl",
   "messages": {
+    "bd578c245c114e29": "Zresetuj postępy w lekcjach",
+    "90b487f4807cc85a": "Usuwa z tego urządzenia Twoje postępy w lekcjach i samosprawdzenia. Tej operacji nie można cofnąć. Twoje konto pozostaje bez zmian.",
+    "f63ce9239c63f84f": "Zresetuj postępy",
+    "dad8ecb8343080c2": "Anuluj",
+    "c89cf5ac47787408": "Postępy w lekcjach zostały zresetowane.",
+    "92c8da457f51469d": "Nie udało się zresetować postępów. Spróbuj ponownie.",
+    "7b36a0779d8cc724": "Nie udało się odczytać zapisanych postępów w lekcjach, więc kurs zaczyna się od początku. Uszkodzony plik zostaje na tym urządzeniu i nie jest nigdzie wysyłany. Postępy możesz zresetować w Ustawieniach.",
     "00214a2c61b8d1a2": "Klucz basowy",
     "002cece22934f35f": "Połącz otwarte E4=1/0, G4=1/3, A4=1/5 z A4=1/5, C5=1/8; przesuwaj dłoń między nutami, zamiast wymuszać rozciągnięcie.",
     "0044bc1077ff95c1": "{v0} {v1} (miara {v2})",

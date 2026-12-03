@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "locale": "tr",
   "messages": {
+    "bd578c245c114e29": "Ders ilerlemesini sıfırla",
+    "90b487f4807cc85a": "Ders ilerlemeni ve öz denetimlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.",
+    "f63ce9239c63f84f": "İlerlemeyi sıfırla",
+    "dad8ecb8343080c2": "Vazgeç",
+    "c89cf5ac47787408": "Ders ilerlemesi sıfırlandı.",
+    "92c8da457f51469d": "İlerleme sıfırlanamadı. Tekrar dene.",
+    "7b36a0779d8cc724": "Kayıtlı ders ilerlemen okunamadı, bu yüzden kurs baştan başlıyor. Hasarlı dosya bu cihazda kalır ve hiçbir yere gönderilmez. İlerlemeyi Ayarlar'dan sıfırlayabilirsin.",
     "00214a2c61b8d1a2": "Fa",
     "002cece22934f35f": "Açık Mi4=1/0, Sol4=1/3, La4=1/5'i La4=1/5, Do5=1/8'e bağla; eli zorla uzatmak yerine notalar arasında taşı.",
     "0044bc1077ff95c1": "{v0} {v1} (vuruş {v2})",

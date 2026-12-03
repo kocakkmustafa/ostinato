@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "locale": "id",
   "messages": {
+    "bd578c245c114e29": "Setel ulang kemajuan pelajaran",
+    "90b487f4807cc85a": "Menghapus kemajuan pelajaran dan pemeriksaan mandiri Anda dari perangkat ini. Tindakan ini tidak dapat dibatalkan. Akun Anda tidak terpengaruh.",
+    "f63ce9239c63f84f": "Setel ulang kemajuan",
+    "dad8ecb8343080c2": "Batal",
+    "c89cf5ac47787408": "Kemajuan pelajaran disetel ulang.",
+    "92c8da457f51469d": "Kemajuan tidak dapat disetel ulang. Coba lagi.",
+    "7b36a0779d8cc724": "Kemajuan pelajaran Anda yang tersimpan tidak dapat dibaca, jadi kursus dimulai dari awal. File yang rusak tetap berada di perangkat ini dan tidak dikirim ke mana pun. Anda dapat menyetel ulang kemajuan di Pengaturan.",
     "00214a2c61b8d1a2": "Kunci fa",
     "002cece22934f35f": "Hubungkan E4=1/0 senar terbuka, G4=1/3, A4=1/5 dengan A4=1/5, C5=1/8; pindahkan tangan di antara nada, bukan dengan memaksakan jangkauan.",
     "0044bc1077ff95c1": "{v0} {v1} (ketukan {v2})",
