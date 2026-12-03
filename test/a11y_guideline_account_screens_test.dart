@@ -13,6 +13,8 @@ import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/age_gate_store.dart';
 import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
+import 'package:ostinato/app/motion_account_bootstrap.dart'
+    show AccountStartupFailure;
 import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:ostinato/app/parental_consent/consent_token_store.dart';
 import 'package:ostinato/app/parental_consent/parental_consent_controller.dart';
@@ -239,5 +241,17 @@ void main() {
       );
 
       screen('nota-gozlemi', (t) async => const GuitarNoteObservationScreen());
+
+      // Kendi MaterialApp'ini kurar; açık/koyu sistem parlaklığına göre seçer.
+      testWidgets('hesap-baslatma-hatasi/${b.name}/${g.key}', (t) async {
+        final handle = t.ensureSemantics();
+        t.platformDispatcher.platformBrightnessTestValue = b;
+        addTearDown(t.platformDispatcher.clearPlatformBrightnessTestValue);
+        await t.pumpWidget(const AccountStartupFailure());
+        await t.pump();
+        expect(t.takeException(), isNull);
+        await expectLater(t, meetsGuideline(g.value()));
+        handle.dispose();
+      });
     }
 }

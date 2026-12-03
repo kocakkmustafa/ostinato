@@ -207,4 +207,43 @@ void main() {
       }
     }
   }
+
+  // Öz-kontrol bölümü (`SelfCheckPart`, test akışının içinden açılır): bölüm
+  // satırına dokunulur, onay kutulu sayfa açılır.
+  for (final b in Brightness.values) {
+    for (final g in _guidelines.entries) {
+      final id = 'oz-kontrol-bolumu/${b.name}/${g.key}';
+      testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
+        t,
+      ) async {
+        final handle = t.ensureSemantics();
+        final lesson = _lesson('ear', 'ear-s2-m08-06');
+        final i = lesson.practice.sections.indexWhere(
+          (p) => p.kind == V1SectionKind.selfCheck,
+        );
+        expect(i, isNonNegative, reason: 'derste öz-kontrol bölümü var');
+        await t.pumpWidget(
+          _host(
+            b,
+            TestFlowScreen(lesson: lesson, store: _Flow(), checks: _Checks()),
+          ),
+        );
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 300));
+        await t.ensureVisible(find.byKey(Key('test-flow-part-$i')));
+        await t.tap(find.byKey(Key('test-flow-part-$i')));
+        await t.pumpAndSettle();
+        expect(
+          find.byType(CheckboxListTile),
+          findsWidgets,
+          reason: 'öz-kontrol sayfası açıldı',
+        );
+        expect(t.takeException(), isNull, reason: '$id: istisnasız');
+        await expectLater(t, meetsGuideline(g.value()));
+        handle.dispose();
+        await t.pumpWidget(const SizedBox());
+        await t.pump();
+      }, skip: _findings.containsKey(id));
+    }
+  }
 }

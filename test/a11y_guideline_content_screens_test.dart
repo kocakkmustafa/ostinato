@@ -19,6 +19,7 @@ import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
+import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import 'support/closed_instruments_fixture.dart';
@@ -105,6 +106,19 @@ void main() {
         outCount: 10,
         history: <double>[3.0],
       ),
+    ),
+    // Kök anahtar: karşılama tamamsa kütüphane, değilse karşılama.
+    'ana-kok-kutuphane': (c) => OstinatoHome(
+      repo: c.repo,
+      cueText: c.cue,
+      store: InMemoryOnboardingStore(),
+      alreadyOnboarded: true,
+    ),
+    'ana-kok-karsilama': (c) => OstinatoHome(
+      repo: c.repo,
+      cueText: c.cue,
+      store: InMemoryOnboardingStore(),
+      alreadyOnboarded: false,
     ),
     'karsilama': (c) => OnboardingScreen(
       repo: c.repo,
