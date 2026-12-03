@@ -6,6 +6,8 @@ import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 
+import 'support/closed_instruments_fixture.dart';
+
 /// Başlangıç şeridi — TÜRETİLDİĞİNİN testi (DESIGN-AHEAD §1.2, O-117).
 ///
 /// ⚠️ Bu dosyanın kendi tuzağı: beklenen üç dersi BURAYA yazmak, kimliği
@@ -84,24 +86,48 @@ void main() {
   testWidgets('1.0.3: voice and piano have NO starter row, guitar keeps its own', (
     WidgetTester t,
   ) async {
-    await t.pumpWidget(harness());
+    // Shipped data carries guitar only (OST-016), so voice and piano come from
+    // the test-only repository (closed instruments as live disciplines).
+    final ContentRepository closed =
+        (await t.runAsync(loadRepoWithClosedInstruments))!;
+    await t.pumpWidget(
+      ContentRepositoryScope(
+        repo: closed,
+        cueText: cueText,
+        child: MaterialApp(
+          locale: const Locale('en'),
+          supportedLocales: const <Locale>[Locale('en'), Locale('tr')],
+          home: LibraryScreen(repo: closed, cueText: cueText),
+        ),
+      ),
+    );
     await t.pump();
 
-    for (final String id in <String>['voice', 'piano']) {
-      final Discipline d = repo.disciplines.firstWhere(
+    for (final String id in closedInstrumentFixtureIds) {
+      final Discipline d = closed.disciplines.firstWhere(
         (Discipline x) => x.id == id,
       );
-      // Control: the data still resolves a starter lesson, so the absence
-      // below is the filter's doing, not missing data.
+      // Control: the discipline is live in the data, so the absence below is
+      // the filter's doing, not missing data.
       expect(d.status, 'live', reason: id);
-      expect(d.starterLesson, isNotNull, reason: id);
       expect(find.byKey(Key('starter-$id')), findsNothing, reason: id);
-      expect(
-        find.text(d.starterLesson!.displayName),
-        findsNothing,
-        reason: '$id: its starter lesson title must not appear on the library',
-      );
+      final Lesson? starter = d.starterLesson;
+      if (starter != null) {
+        expect(
+          find.text(starter.displayName),
+          findsNothing,
+          reason: '$id: its starter lesson title must not appear on the library',
+        );
+      }
     }
+    // Control that the fixture does resolve a starter lesson for voice (the
+    // piano fixture entry carries none): without the open-instrument filter
+    // the strip would show it.
+    expect(
+      closed.disciplines.firstWhere((Discipline x) => x.id == 'voice')
+          .starterLesson,
+      isNotNull,
+    );
     expect(find.byKey(const Key('starter-guitar')), findsOneWidget);
   });
 

@@ -85,9 +85,10 @@ void main() {
       for (final id in ['voice', 'piano']) {
         expect(find.byKey(Key('coming-soon-$id')), findsNothing, reason: id);
         expect(find.byKey(Key('starter-$id')), findsNothing, reason: id);
-        final d = repo.disciplines.firstWhere((d) => d.id == id);
-        expect(find.text(d.displayName), findsNothing, reason: id);
-        expect(find.text(d.displayName.toUpperCase()), findsNothing);
+        // Shipped data no longer carries voice/piano (OST-016): the discipline
+        // is absent, so there is no display name to look for. The closed-
+        // instrument names are checked with the test-only repository below.
+        expect(repo.disciplines.where((d) => d.id == id), isEmpty, reason: id);
       }
       expect(find.byKey(const Key('starter-guitar')), findsOneWidget);
       expect(find.textContaining('Coming soon'), findsNothing);
