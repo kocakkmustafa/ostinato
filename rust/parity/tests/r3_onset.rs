@@ -160,9 +160,11 @@ fn read_i16_file(spec: &Value) -> Vec<f64> {
         spec["samples"].as_u64().unwrap() as usize * 2,
         "{rel}: bayt uzunluğu"
     );
-    bytes
-        .chunks_exact(2)
-        .map(|c| f64::from(i16::from_le_bytes([c[0], c[1]])) / 32768.0)
+    // Uzunluk yukarıda `örnek × 2` doğrulandı: artık parça kalmaz.
+    let (pairs, _) = bytes.as_chunks::<2>();
+    pairs
+        .iter()
+        .map(|c| f64::from(i16::from_le_bytes(*c)) / 32768.0)
         .collect()
 }
 
