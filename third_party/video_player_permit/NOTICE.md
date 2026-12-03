@@ -52,3 +52,16 @@ are carried separately. App and vendor Android production files match V2a.
 This integration has source-byte checks only. Historical standalone plugin,
 Robolectric, and Dart results do not validate the combined canonical app.
 Practice acquisition, native video admission, and shipping media remain closed.
+
+## Android local-file-only asset factory · 2026-12-03 (OST-095)
+
+`VideoPlayerPlugin.java` (`video_player_android`): the shared predicate
+`isLocalFilePath` (absolute path starting with a single `/`, no NUL) now guards
+both the live `createForPlatformView` gate (behavior unchanged) and
+`videoAssetWithOptions`, which previously opened `asset:`, `rtsp:` and remote
+URLs and has no caller. It now throws `IllegalArgumentException` for any
+non-local-file URI and otherwise returns `LocalVideoAsset`. This is defence in
+depth, not a reachable hole closed. `UPSTREAM-SHA256.json` is unchanged. The
+JVM tests were added in `VideoPlayerPluginTest.java`; they were not executed
+locally (the vendor test source set fails to compile on
+`PlatformVideoViewTest.java:48`, a missing `FingerprintManager` class file).

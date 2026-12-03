@@ -314,7 +314,7 @@ public class VideoPlayerPlugin implements FlutterPlugin, AndroidVideoPlayerApi {
     }
     ensureNoOutstandingClaims();
     final String uri = options.getUri();
-    if (!uri.startsWith("/") || uri.startsWith("//") || uri.indexOf('\0') >= 0 ||
+    if (!isLocalFilePath(uri) ||
         options.getFormatHint() != null || !options.getHttpHeaders().isEmpty() ||
         options.getUserAgent() != null) {
       throw new IllegalArgumentException("Permitted native video requires a local file path");
@@ -496,32 +496,24 @@ public class VideoPlayerPlugin implements FlutterPlugin, AndroidVideoPlayerApi {
     throw new IllegalStateException("Native video permit bridge is not installed");
   }
 
-  // Package-private only so the JVM test can call it (OST-095); no behavior change.
+  /**
+   * Whether {@code uri} is an absolute local file path: starts with a single "/" and holds no NUL.
+   * Every other form (file:, content:, http(s):, asset:, rtsp:, //host, relative, empty) is not a
+   * local file path. The live gate and {@link #videoAssetWithOptions} share this one predicate
+   * (OST-095).
+   */
+  static boolean isLocalFilePath(@NonNull String uri) {
+    return uri.startsWith("/") && !uri.startsWith("//") && uri.indexOf('\0') < 0;
+  }
+
+  // Package-private only so the JVM test can call it (OST-095). Admits a local file path only; the
+  // upstream asset, rtsp and remote-URL branches are intentionally not reachable in this fork.
   @NonNull VideoAsset videoAssetWithOptions(@NonNull CreationOptions options) {
     final @NonNull String uri = options.getUri();
-    if (uri.startsWith("asset:")) {
-      return VideoAsset.fromAssetUrl(uri);
-    } else if (uri.startsWith("rtsp:")) {
-      return VideoAsset.fromRtspUrl(uri);
-    } else {
-      VideoAsset.StreamingFormat streamingFormat = VideoAsset.StreamingFormat.UNKNOWN;
-      PlatformVideoFormat formatHint = options.getFormatHint();
-      if (formatHint != null) {
-        switch (formatHint) {
-          case SS:
-            streamingFormat = VideoAsset.StreamingFormat.SMOOTH;
-            break;
-          case DASH:
-            streamingFormat = VideoAsset.StreamingFormat.DYNAMIC_ADAPTIVE;
-            break;
-          case HLS:
-            streamingFormat = VideoAsset.StreamingFormat.HTTP_LIVE;
-            break;
-        }
-      }
-      return VideoAsset.fromRemoteUrl(
-          uri, streamingFormat, options.getHttpHeaders(), options.getUserAgent());
+    if (!isLocalFilePath(uri)) {
+      throw new IllegalArgumentException("Permitted native video requires a local file path");
     }
+    return new LocalVideoAsset(uri);
   }
 
   private void registerPlayerInstance(VideoPlayer player, long id, BinaryMessenger messenger) {
