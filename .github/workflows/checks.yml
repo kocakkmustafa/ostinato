@@ -299,7 +299,7 @@ jobs:
       - name: Android birim testi sonuç kapısı — 0 test = KIRMIZI (OST-129)
         # Gradle test kaynağı bulunamazsa NO-SOURCE ile başarıyla biter: bu adım JUnit XML'i okur ve
         # kaynak ↔ pin ↔ XML eşliğini (6 sınıf, 111 test, 0 düşük, 0 atlanan) zorlar.
-        run: python3 tools/check_android_unit_results.py --results-dir android/app/build/test-results/testDebugUnitTest
+        run: python3 tools/check_android_unit_results.py --results-dir build/app/test-results/testDebugUnitTest
 
   ios-release-build:
     name: iOS release build, no-codesign (OST-P0-004)

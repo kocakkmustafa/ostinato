@@ -7,7 +7,7 @@ sessizce 0'a düşmesi yeşil görünürdü. Bu denetleyici CI'da Gradle adımı
   kaynak (src/test/**/*.kt `@Test` sayısı)  ==  PİN (EXPECTED_TESTS)  ==  JUnit XML (testcase sayısı)
 
 Modlar (en az biri şart; varsayılan sonuç konumu YOK, yol argümanla verilir):
-  --results-dir <dizin>   JUnit XML dizini (CI: android/app/build/test-results/testDebugUnitTest)
+  --results-dir <dizin>   JUnit XML dizini (CI: build/app/test-results/testDebugUnitTest)
   --check-sources         kaynak ↔ pin eşliği (run_gates py kümesi; Gradle gerekmez)
   --check-workflow        checks.yml `android-release-build` işinde iki adımın bağlı olduğunu ve gevşetilmediğini denetler
 
@@ -27,7 +27,9 @@ PACKAGE = "com.yulalab.ostinato"
 TEST_SOURCE_DIR = "android/app/src/test/kotlin/com/yulalab/ostinato"
 WORKFLOW = ".github/workflows/checks.yml"
 JOB = "android-release-build"
-RESULTS_DIR_IN_CI = "android/app/build/test-results/testDebugUnitTest"
+# android/build.gradle.kts kök build dizinini `../../build` (= <depo>/build) yapar, :app → <depo>/build/app
+# (CI'ın appbundle yolu da build/app/outputs/...). Bu yüzden sonuçlar android/app/build altında DEĞİL.
+RESULTS_DIR_IN_CI = "build/app/test-results/testDebugUnitTest"
 
 # PİN (kodda sabit; JSON değil): sınıf → test sayısı. Toplam 111 (2026-12-03, origin/main 565ed2e3'ten ölçüldü).
 EXPECTED_TESTS = {
@@ -112,7 +114,7 @@ def check_results(results_dir):
 # ── Kaynak ↔ pin ─────────────────────────────────────────────────────────────
 _BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.S)
 _LINE_COMMENT = re.compile(r"//[^\n]*")
-_TEST = re.compile(r"(?<![\w@])@Test\b")
+_TEST = re.compile(r"(?<![\w@])@(?:org\.junit\.)?Test\b")
 _SKIP_ANNOTATION = re.compile(r"(?<![\w@])@(Ignore|Disabled)\b")
 
 
@@ -163,28 +165,46 @@ def _steps(job_text):
     return [p for p in parts if p.startswith("      - ")]
 
 
+_IF_KEY = re.compile(r"(?m)^\s*(?:-\s+)?['\"]?if['\"]?\s*:")
+_COE = re.compile(r"continue-on-error\s*:\s*(?!false\b)\S")
+_SWALLOW = (
+    (re.compile(r"\|\|"), "`||` (|| true / hata yutma)"),
+    (re.compile(r";\s*(?:true|exit\s+0|:)(?=\s|$)"), "`; true` / `; exit 0` (hata yutma)"),
+    (re.compile(r"\bset\s+\+e\b"), "`set +e` (hata yutma)"),
+    (re.compile(r"\|\s*(?:cat|tee|true)\b"), "boru ile çıkış kodu maskeleme (| cat / | tee / | true)"),
+    (re.compile(r"(?m)^\s*(?:-\s+)?shell\s*:"), "özel `shell:` (-e/pipefail kalkabilir)"),
+    (re.compile(r"(?<![\w-])-x\s+\S+"), "Gradle `-x` ile görev dışlama"),
+    (re.compile(r"--exclude-task|--dry-run|--tests\b|--offline"), "Gradle filtre/dışlama/kuru koşu bayrağı"),
+)
+
+
 def check_workflow(text):
     job = _job_block(_uncomment(text), JOB)
     if job is None:
         return [f"checks.yml `{JOB}` işi yok"]
     steps = _steps(job)
     problems = []
+    head = job.split("\n      - ", 1)[0] if steps else job  # iş düzeyi satırlar (adım listesinden önce)
+    if _COE.search(head):
+        problems.append("iş düzeyinde continue-on-error (tüm testleri gevşetir)")
+    if _IF_KEY.search(head):
+        problems.append("iş düzeyinde `if:` (tüm işi atlatabilir)")
 
-    def first(fragment):
+    def first(pattern):
         for i, s in enumerate(steps):
-            if fragment in s:
+            if re.search(pattern, s):
                 return i
         return None
 
-    build = first("flutter build appbundle")
-    gradle = first(":app:testDebugUnitTest")
-    checker = first("tools/check_android_unit_results.py")
+    build = first(r"flutter build appbundle")
+    gradle = first(r"\./gradlew\s+:app:testDebugUnitTest\b")
+    checker = first(r"python3\s+tools/check_android_unit_results\.py\b")
     if build is None:
         problems.append("appbundle derleme adımı yok (testler ondan SONRA koşmalı: gradlew o zaman var)")
     if gradle is None:
-        problems.append("`:app:testDebugUnitTest` adımı yok (111 Kotlin testi CI'da koşmuyor)")
+        problems.append("gerçek `./gradlew :app:testDebugUnitTest` çağrısı yok (111 Kotlin testi CI'da koşmuyor)")
     if checker is None:
-        problems.append("`tools/check_android_unit_results.py` adımı yok (0-test vakumu açık)")
+        problems.append("`python3 tools/check_android_unit_results.py` adımı yok (0-test vakumu açık)")
     elif f"--results-dir {RESULTS_DIR_IN_CI}" not in steps[checker]:
         problems.append(f"denetleyici `--results-dir {RESULTS_DIR_IN_CI}` ile çağrılmıyor")
     if build is not None and gradle is not None and gradle <= build:
@@ -195,14 +215,13 @@ def check_workflow(text):
         if idx is None:
             continue
         step = steps[idx]
-        if re.search(r"continue-on-error\s*:\s*(?!false\b)\S", step):
+        if _COE.search(step):
             problems.append(f"{label}: continue-on-error (kapı gevşetme)")
-        if "||" in step:
-            problems.append(f"{label}: `||` (|| true / hata yutma) yasak")
-        if re.search(r"(?m)^\s+if\s*:", step):
+        if _IF_KEY.search(step):
             problems.append(f"{label}: koşullu `if:` (atlama) yasak")
-        if re.search(r"(?<![\w-])-x\s+\S*test", step, re.I):
-            problems.append(f"{label}: Gradle `-x` ile test görevi dışlanmış")
+        for rx, what in _SWALLOW:
+            if rx.search(step):
+                problems.append(f"{label}: {what}")
     return problems
 
 

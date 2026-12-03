@@ -211,6 +211,12 @@ class SourcePinTest(TempDirCase):
             f.write("class Tail { @Test fun extra() {} }\n")
         self.assertRed(cau.check_sources(self.dir), "PracticeDuplexCaptureTest")
 
+    def test_fully_qualified_test_annotation_is_counted(self):
+        self.make_tree()
+        with (self.dir / "PracticeDuplexCaptureTest.kt").open("a", encoding="utf-8") as f:
+            f.write("class Tail2 {\n  @org.junit.Test fun extra() {}\n}\n")
+        self.assertRed(self.dir and cau.check_sources(self.dir), "PracticeDuplexCaptureTest")
+
     def test_removed_test_without_pin_update_is_red(self):
         self.make_tree({**cau.EXPECTED_TESTS, "PracticeDuplexCaptureTest": 7})
         self.assertRed(cau.check_sources(self.dir), "PracticeDuplexCaptureTest")
@@ -278,6 +284,46 @@ class WorkflowWiringTest(unittest.TestCase):
         self.assertIn(build, self.text)
         # Derleme adımının komutunu silmek, testi "derlemeden önce" konumuna iter.
         self.assertRed(self.text.replace(build, "echo bundle-build-removed"), "appbundle")
+
+    def test_results_dir_follows_the_gradle_build_dir_redirect(self):
+        # android/build.gradle.kts kök build dizinini <depo>/build yapar; :app → build/app (appbundle yolu da öyle).
+        gradle = (ROOT / "android" / "build.gradle.kts").read_text(encoding="utf-8")
+        self.assertIn('.dir("../../build")', gradle)
+        self.assertEqual(cau.RESULTS_DIR_IN_CI, "build/app/test-results/testDebugUnitTest")
+        self.assertIn("build/app/outputs/bundle/release/app-release.aab", self.text)
+        self.assertIn(f"--results-dir {cau.RESULTS_DIR_IN_CI}", self.text)
+
+    def test_reading_the_wrong_results_dir_is_red(self):
+        wrong = self.text.replace(f"--results-dir {cau.RESULTS_DIR_IN_CI}",
+                                  "--results-dir android/app/build/test-results/testDebugUnitTest")
+        self.assertRed(wrong, "--results-dir")
+
+    def test_echo_mentioning_the_task_is_not_a_gradle_call(self):
+        self.assertRed(self.text.replace("./gradlew :app:testDebugUnitTest --console=plain",
+                                         "echo :app:testDebugUnitTest"), "gerçek")
+
+    def test_step_level_if_as_first_key_is_red(self):
+        name = "      - name: Android birim testi sonuç kapısı"
+        self.assertIn(name, self.text)
+        self.assertRed(self.text.replace(
+            name, "      - if: ${{ false }}\n        name: Android birim testi sonuç kapısı"), "if:")
+
+    def test_job_level_continue_on_error_or_if_is_red(self):
+        job = "  android-release-build:\n"
+        self.assertIn(job, self.text)
+        self.assertRed(self.text.replace(job, job + "    continue-on-error: true\n"), "iş düzeyinde")
+        self.assertRed(self.text.replace(job, job + "    if: ${{ false }}\n"), "iş düzeyinde")
+
+    def test_error_swallowing_and_task_filtering_variants_are_red(self):
+        cmd = "./gradlew :app:testDebugUnitTest --console=plain"
+        for suffix in ("; true", "; exit 0", " | cat", " | tee out.txt", " -x test", " --tests Foo",
+                       " --exclude-task test", " --dry-run", " --offline"):
+            with self.subTest(suffix=suffix):
+                self.assertRed(self.text.replace(cmd, cmd + suffix))
+        self.assertRed(self.text.replace("cd android\n", "set +e\n          cd android\n"), "set +e")
+        name = "      - name: Android JVM birim testleri — Kotlin (OST-129)\n"
+        self.assertIn(name, self.text)
+        self.assertRed(self.text.replace(name, name + "        shell: bash {0}\n"), "shell")
 
     def test_only_reordering_the_two_steps_is_red(self):
         # Yalnız SIRA bozulur (adımlar bire bir aynı): checker adımı Gradle adımından önceye taşınır.
