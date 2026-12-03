@@ -122,19 +122,25 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
     // didChangeDependencies()'e taşındı.
     if (widget.skipCountdown) {
       _elapsed.start();
-    } else {
-      _countdownTimer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
-        if (!mounted) return;
-        setState(() {
-          _countdown--;
-          if (_countdown <= 0) {
-            _counting = false;
-            _elapsed.start();
-            t.cancel();
-          }
-        });
-      });
     }
+    // Geri sayım zamanlayıcısı didChangeDependencies()'te kurulur: süre
+    // `MediaQuery.accessibleNavigationOf` (context) okur.
+  }
+
+  /// Ekran okuyucu / anahtar gezinmesi açıkken 3 sn yetmez: 8 sn.
+  void _startCountdown() {
+    _countdown = MediaQuery.accessibleNavigationOf(context) ? 8 : 3;
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
+      if (!mounted) return;
+      setState(() {
+        _countdown--;
+        if (_countdown <= 0) {
+          _counting = false;
+          _elapsed.start();
+          t.cancel();
+        }
+      });
+    });
   }
 
   @override
@@ -142,6 +148,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
     super.didChangeDependencies();
     if (_contextReady) return;
     _contextReady = true;
+    if (!widget.skipCountdown) _startCountdown();
     _accountUserId = AccountScope.maybeOf(context)?.currentUserId;
 
     final ContentRepositoryScope scope = ContentRepositoryScope.of(context);
@@ -783,8 +790,10 @@ class _NoticeCard extends StatelessWidget {
         null,
       ),
     };
+    // SingleChildScrollView: 3,0x yazı ölçeğinde başlık + gövde kalan yüksekliği
+    // aşar (360×640'ta 246 px); sığarken ortalı kalır, sığmazsa kaydırılır.
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           key: Key(key),

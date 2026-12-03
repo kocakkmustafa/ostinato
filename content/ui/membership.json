@@ -1,10 +1,20 @@
 {
-  "$about": "Ostinato membership page copy (lib/app/membership_copy.dart): the reason shown when a signed-out user chooses a plan or restores purchases. All 14 catalogs carry these pairs.",
+  "$about": "Ostinato membership page copy (lib/app/membership_copy.dart): the reason shown when a signed-out user chooses a plan or restores purchases, and the store refund guide (OST-230). All 14 catalogs carry these pairs.",
   "messages": [
     {
       "id": "signInFirst",
       "en": "Sign in or create an account first: your membership is tied to your account, so it works on every device where you sign in.",
       "tr": "Önce giriş yap ya da hesap oluştur: üyeliğin hesabına bağlıdır, böylece giriş yaptığın her cihazda geçerli olur."
+    },
+    {
+      "id": "refundGuide",
+      "en": "Purchases are made through the App Store or Google Play, so refund requests are made in that store and the store decides the outcome. This note does not change the price or the terms of your plan.",
+      "tr": "Satın alma App Store ya da Google Play üzerinden yapıldığı için iade isteği de o mağazada yapılır; sonucu mağaza belirler. Bu not fiyatı ya da abonelik koşullarını değiştirmez."
+    },
+    {
+      "id": "refundLink",
+      "en": "Request a refund in the store",
+      "tr": "Mağazada iade iste"
     }
   ]
 }

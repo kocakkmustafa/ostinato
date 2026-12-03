@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_locale.dart';
 import '../app_theme.dart';
+import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
 import '../drill/drill_copy.dart';
 import '../practice/loop/v1_course_catalog.dart';
@@ -81,7 +82,7 @@ class _PathLayerState extends State<PathLayer> {
         return const SizedBox(
           key: Key('stage-path-loading'),
           height: 96,
-          child: Center(child: CircularProgressIndicator()),
+          child: Center(child: OstinatoBusy()),
         );
       }
       if (snap.hasError || snap.data == null) return _failed(context);

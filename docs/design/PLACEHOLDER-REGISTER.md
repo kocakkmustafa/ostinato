@@ -6,7 +6,7 @@
 
 ## asset — görsel/foto (1)
 
-- **`lib/app/screens/setup_check_screen.dart:498`**
+- **`lib/app/screens/setup_check_screen.dart:521`**
   KAMERA ÖNİZLEMESİ YOK — bu ekran kadraj rehberi olarak canlı görüntü yerine yukarıdaki STATİK iskeleti çiziyor. Sınıf: ERTELENMİŞ (yapılabilir, biz yapmadık) — `Texture(`/`textureId`/`registrar.textures` ölçüldü: sevk edilen kodda SIFIR; pozitif kontrol `motion_camera| CameraSession` 8 satır, yani kamerayı GERÇEKTEN kullanıyoruz, göstermiyoruz. unblocked by: `motion_camera`nın `registrar.textures` yolunun bu ekrana bağlanması (JabLab `skeleton_overlay.dart` ile AYNI sınıf ve AYNI pin — iki hattın farklı sınıflandırması tek kısıtı iki şeymiş gibi okuturdu). source-only: kullanıcıya "kameranı göstermiyoruz" diyen bir cümle YOK. ⚠️ DÜZELTME (O-109, ölçümle): önceki not "kişi kendi kadrajını göremiyor, yalnız 'kalçandan omzuna görünmelisin' okuyor" diyordu. O cümle YALNIZ `_Stage.starting`i okuyup GENELLEMİŞTİ. Ölçüldü: poz akışı bu ekranda CANLI (`_camera.frames().listen(_onEnvelope)`) ve kalite sinyali zaten durum makinesini SÜRÜYOR — kullanıcı onayı ve adlı teşhisi ZATEN alıyor: · `_Stage.ok`           → "Frame and light look right. Hold still…" · `_Stage.framingError` → "Your hips are outside the frame." (HANGİ landmark eksik, adıyla) · `_Stage.lowLight`     → "Landmark confidence is below what we measure" Yani eksik olan GÖRÜNTÜ; ONAY değil. Kullanıcının ihtiyacı olan "seni görüyorum" bugünkü kodla SÖYLENİYOR. ⛔ Sınır: bu üç hâl gerçek cihazda HİÇ doğrulanmadı (yayın engeli ⑩) — kod-gerçeği var, cihaz-gerçeği yok. closedPaths: ["kullanıcıya 'kadrajını göremiyorsun' cümlesi yazmak — ÖLÇÜLDÜ ve ELENDİ (O-109): poz akışı bu ekranda CANLI ve kullanıcı ZATEN adlı teşhis alıyor (`_Stage.framingError` HANGİ landmark eksik diyor · `_Stage.lowLight` güven eşiğini söylüyor · `_Stage.ok` onaylıyor). Eksik olan GÖRÜNTÜ, ONAY değil; cümle GÜRÜLTÜ olurdu. Bir eksiği bildirmek, ardındaki ihtiyaç zaten karşılanıyorsa dürüstlük değildir."]
 
 ## copy — metin (0)
@@ -30,9 +30,9 @@ _Kayıtlı kalem yok._
 
 ## flow — kapalı adım (3)
 
-- **`lib/app/screens/onboarding_screen.dart:39`**
+- **`lib/app/screens/onboarding_screen.dart:40`**
   yaş bandı / vasi onayı (O4) — bu akışta YOK. unblocked by: çocuk rejiminin tasarlanıp tasarlanmayacağına dair kurucu kararı; karar "evet" olursa kapı BURAYA girer (karşılamadan sonra, kütüphaneden önce), çünkü akışı durdurabilecek tek nokta burasıdır. source-only: adım AKIŞTA HİÇ YOK — var olmayan bir adımın kullanıcı cümlesi de olamaz; çocuk rejimi tasarlanırsa yüzey O ZAMAN doğar. closedPaths: none-known
-- **`lib/app/screens/settings_screen.dart:29`**
+- **`lib/app/screens/settings_screen.dart:31`**
   çocuk rejimi (ayrı akış/izin/UI) bu ekranda YOK — unblocked by: kurucu ürün kararı (tasarlanıp tasarlanmayacağı bile henüz KARARLAŞTIRILMADI, bu yüzden burada bir toggle/iskele de YOK — var olmayan bir karara sahte bir yer tutucu inşa etmek kendisi bir taklit olurdu). source-only: ekranda çocuk rejimine dair kullanıcı cümlesi YOK ve olmamalı — olmayan bir rejimi anlatmak onu varmış gibi gösterirdi. closedPaths: none-known / Canlı çalgı cümlesi — SAYI ve ADLAR `library.json`dan TÜRER. / Elle yazılmış bir "üç çalgı" cümlesi, dördüncüsü eklendiği gün sessizce / yanlış olur ve hiçbir test kırılmaz (O-068).
-- **`lib/app/screens/setup_check_screen.dart:528`**
+- **`lib/app/screens/setup_check_screen.dart:551`**
   oda gürültü-tabanı yakalama adımı KAPALI — tasarım 3-5sn sessizlik ölçen bir kalibrasyon gösterir, bu ekran onun yerine dürüst bir "henüz yok" kartı gösterir (aşağıda). unblocked by: gerçek bir mikrofon-giriş eklentisi `ostinato_audio`nun var olan `AudioConfidenceGate`ine bağlanıp bu ekranın state machine'ine (_Stage.room) gerçek bir örnekleme/geri-sayım aşaması eklenince. closedPaths: none-known user-surface: setup-room-gap-body (O-107: bu beyanın KULLANICI cümlesi silinse iki kapı da yeşil kalıyordu — sabotajla ölçüldü; artık `validate_placeholder_surface.py` onu koruyor.)

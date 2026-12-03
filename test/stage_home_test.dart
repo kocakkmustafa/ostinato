@@ -41,7 +41,6 @@ import 'package:ostinato/app/stage/stage_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:ostinato/app/stage/stage_layers.dart';
 import 'package:ostinato/app/design/app_scope.dart' as scope;
-import 'package:ostinato/app/screens/coming_soon_instrument_screen.dart';
 import 'package:ostinato/app/stage/tool_shelf.dart';
 import 'package:ostinato/app/tuner/session_tuning_gate.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
@@ -1589,11 +1588,11 @@ void main() {
       await _dispose(t, rig);
     });
 
-    // The "other instrument → coming soon" branch stays in `lib/` (2.x) and
-    // stays tested: a test-only repository adds voice and piano back as
-    // minimal entries (see `support/closed_instruments_fixture.dart`).
-    testWidgets('criterion 5b: an instrument outside the open list follows '
-        'the existing "coming soon" rule (test-only repository)', (t) async {
+    // The "other instrument" guard stays in `lib/` (2.x) and stays tested: a
+    // test-only repository adds voice and piano back as minimal entries (see
+    // `support/closed_instruments_fixture.dart`).
+    testWidgets('criterion 5b: an instrument outside the open list renders '
+        'no page and no "Coming soon" text (test-only repository)', (t) async {
       final closed = (await t.runAsync(loadRepoWithClosedInstruments))!;
       Widget withClosed(Widget w) => scope.ContentRepositoryScope(
         repo: closed,
@@ -1621,7 +1620,11 @@ void main() {
       await t.ensureVisible(find.byKey(Key('stage-instr-${d.id}')));
       await t.tap(find.byKey(Key('stage-instr-${d.id}')));
       await settle(t);
-      expect(find.byType(ComingSoonInstrumentScreen), findsOneWidget);
+      // 1.0.3: the "Coming soon" page is gone; the route guard renders
+      // nothing (no page, no lessons, no "Coming soon" text).
+      expect(find.textContaining('Coming soon'), findsNothing);
+      expect(find.textContaining('Yakında'), findsNothing);
+      expect(find.byKey(Key('coming-soon-page-${d.id}')), findsNothing);
       await t.binding.handlePopRoute();
       await settle(t);
       // Guitar: the stage is already on it; the layer just closes.

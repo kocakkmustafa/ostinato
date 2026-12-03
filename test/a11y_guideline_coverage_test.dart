@@ -30,10 +30,6 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_content_screens_test.dart',
     'InstrumentScreenRoute(',
   ),
-  'ComingSoonInstrumentScreen': (
-    'a11y_guideline_content_screens_test.dart',
-    'ComingSoonInstrumentScreen(',
-  ),
   'CourseScreenRoute': (
     'a11y_guideline_content_screens_test.dart',
     'CourseScreenRoute(',

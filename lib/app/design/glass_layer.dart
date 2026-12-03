@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../app_theme.dart';
+import 'ostinato_tokens.dart';
 
 /// OST-UX-05a: the glass core (04-design.md ADR-UX-001, section 6).
 ///
@@ -291,7 +292,7 @@ class _GlassLayerState extends State<GlassLayer> {
           child: TweenAnimationBuilder<double>(
             tween: Tween<double>(begin: 0, end: 1),
             duration: instant ? Duration.zero : GlassLayerConfig.transition,
-            curve: Curves.easeOutCubic,
+            curve: OstinatoMotion.curve,
             builder: (context, t, child) => Opacity(
               opacity: t,
               child: Transform.translate(

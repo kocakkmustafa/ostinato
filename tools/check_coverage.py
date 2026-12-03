@@ -23,11 +23,150 @@ Fail-closed: lcov yok / boş / hedefte eşleşen dosya yok → çıkış 2 (yeş
 Çıkış: 0 tamam · 1 taban altı · 2 ölçülemedi.
 """
 import json
+import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 FLOOR_FILE = Path(__file__).resolve().parent / "coverage_floor.v1.json"
+DIFF_MINIMUM = 80.0  # OST-128: değişen yürütülebilir satırların kapsaması (hedefte `diff_minimum` ile artırılabilir)
+_HUNK = re.compile(r"^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+# Lcov'da hiç kaydı olmayan (testlerce yüklenmemiş) dosyada koda SAYILMAYAN satırlar.
+_NON_CODE = re.compile(r"^\s*(//.*|[})\];,]*|import .*|export .*|part .*|library .*)$")
+
+# OST-225 (H-29): üretilmiş ileti kimliği haritası. Dosya yalnız const literal tutar (yürütülebilir satır yok),
+# bu yüzden lcov'da hiç `SF:` kaydı olmaz ve eklenen her harita girdisi "kapsanmamış" sayılırdı. Kural DAR:
+# YALNIZ bu yol, YALNIZ dosya lcov'da kaydı yokken, YALNIZ aşağıdaki iki girdi kalıbına uyan eklenen satırlar
+# kod sayılmaz; kapı sayıyı çıktıya açıkça yazar. Kalıplar üreticinin (tool/build_message_ids.py) çıktı
+# biçimine bağlı: kaçışlı dizge dilbilgisi, 16 onaltılık kimlik, tek satır; zincirli/sahte satır uymaz.
+MSGID_MAP_PATH = "lib/app/app_message_ids.dart"
+_STR = r'"(?:[^"\\$]|\\.)*"'  # kaçışsız `$` yok: Dart'ta `${…}` ifade çalıştırır; üretici `$`'ı `\$` yazar
+_MAP_ENTRY = re.compile(
+    rf'^\s*\({_STR},\s*{_STR}\):\s*"[0-9a-f]{{16}}",?$'                        # ("en", "tr"): "kimlik",
+    rf'|^\s*"[0-9a-f]{{16}}":\s*\{{(?:{_STR}:\s*(?:\d+|{_STR})(?:,\s*{_STR}:\s*(?:\d+|{_STR}))*)?\}},?$'  # "kimlik": {...},
+)
+
+
+# OST-231 (H-29 ek): yalnız sabit metin taşıyan elle yazılmış dosya (örn. *_copy.dart: `static const UiCopy` ikilileri
+# ve sabit listeler). Yürütülebilir satırı olmadığı için lcov'a hiç girmez. YOL LİSTESİ YOK: DOSYANIN TAMAMINA bakan
+# bir izin listesi. Dosya lcov'da kaydı yokken ve HER satırı aşağıdaki sabit kalıplardan biriyse eklenen satırlar
+# kod sayılmaz; tanınmayan TEK satır (final, late, get, =>, işlev/yöntem gövdesi, kurucu, çağrı parantezi, dizgede `$`,
+# ...) kuralı o dosya için kapatır — kuşkuda kırmızı. Kural çıktıya her koşuda dosya adını + sayıyı yazar.
+CONST_RULE_LABEL = "sabit metin dosyası"
+_Q = r"""(?:'(?:[^'\\$\n]|\\[^$\n])*'|"(?:[^"\\$\n]|\\[^$\n])*")"""  # tek satırlık dizge; `$` (kaçışlı dahil) yok
+_CONST_IMPORT = re.compile(r"""^(?:import|export|part)\s+(?:'[^'$\\]*'|"[^"$\\]*")(?:\s+(?:as|show|hide)\s+[\w, ]+)?;$""")
+_CONST_CLASS = re.compile(r"^(?:abstract )?(?:final |base )?class [A-Za-z_]\w*\s*\{$")
+_CONST_DECL = re.compile(r"^(?:static )?const (?:(?:[A-Z]\w*|int|double|bool|num)(?:<[\w, ?]+>)? )?[a-z_]\w* =(?P<frag>.+)$")
+_STR_MASK = "\x01"  # maskelenmiş dizge literali; tanımlayıcı/sayı karakteri DEĞİL
+_CONST_FRAGMENT_CHARS = re.compile(r"^[\s\x01\d.,:\-\[\](){}A-Za-z_]*$")
+
+
+_CONST_KEYWORDS = re.compile(
+    # Yalnız ayrılmış sözcükler. `late/get/set/show/hide/part/static/await…` Dart'ta tanımlayıcı olabilir (sabit adı
+    # `late` gibi); tek başına bir ifade kurmazlar — bildirim olarak (`late String x;`, `get`) satır başında DECL'de ve
+    # yan yana kuralıyla (`\w\s+\w`) zaten reddedilir.
+    r"\b(?:if|else|for|while|do|in|is|as|new|throw|return|switch|case|default|var|final|void|this|super|try|"
+    r"catch|with|extends|enum|class|assert|break|continue|rethrow)\b")
+
+
+def _const_fragment_depth(frag, depth, prev=""):
+    """Sabit başlatıcı parçası ('static const … = <parça>' ya da iç satır) tanınırsa (yeni derinlik, son simge), yoksa None.
+
+    Tanınan: dizge literalleri (tek satır, `$` yok), sayılar, tanımlayıcılar/yayma (`...ad`), `true/false/null`,
+    virgül/iki nokta, parantez/köşeli/süslü kümeler, satır sonu `// yorum`. Çağrı parantezi (`ad(`), `=>`, `+`, `?`,
+    `<`, `>`, `;` (yalnız en sonda ve yalnız derinlik 0'a inerken), `..`, ham/üç tırnaklı dizge TANINMAZ."""
+    masked = re.sub(_Q, _STR_MASK, frag)
+    masked = masked.split("//", 1)[0].rstrip()  # dizgeler maskelendi: kalan `//` gerçek satır sonu yorumu
+    ends = masked.endswith(";")
+    if ends:
+        masked = masked[:-1].rstrip()
+    masked = re.sub(r"\bconst\b", " ", masked)
+    if re.search(r"\.\.\.(?![A-Za-z_])", masked):  # yayma yalnız bir tanımlayıcıyla
+        return None
+    masked = masked.replace("...", " ")
+    if not _CONST_FRAGMENT_CHARS.match(masked) or ".." in masked:
+        return None
+    if re.search(r"[\w\x01)\]}]\s*[(\[{]", masked):  # çağrı `ad(`, zincirleme `)(`, dizin `ad[`, `ad {`
+        return None
+    if re.search(r"(?<![\w])\.|\.(?![\w])", masked):  # yalnız sayı noktası (`1.5`); başı/sonu açık nokta yok
+        return None
+    if re.search(r"[A-Za-z_]\w*\s*\.|\b0[xXbB]", masked):  # `a.b` üye erişimi ve onaltılık/ikili sayı da tanınmaz
+        return None
+    if re.search(r"-(?!\d)", masked):
+        return None
+    if re.search(r"\w\s+\w|\x01\s*\w|\w\s*\x01|\x01\x01", masked):  # yan yana ifade/bildirim, ham/üç tırnaklı dizge
+        return None
+    if _CONST_KEYWORDS.search(masked):  # `if`, `is`, `await`, `while`… tek başına satırda bile tanınmaz
+        return None
+    core = masked.strip()
+    if core:
+        # SATIRLAR ARASI geçiş: önceki satır bir ifadeyi açık bırakmışsa (tanımlayıcı/sayı/dizge/kapanışla bitiyor) bu
+        # satır yalnız kapanışla başlayabilir (ya da dizge ardından dizge); `(`/`[`/`{` ile ya da tanımlayıcıyla
+        # başlayan satır önceki satırın devamı (çağrı/dizin/koleksiyon-if) olabilir → TANINMAZ.
+        if prev and prev not in ",:([{" and core[0] not in ")]}" and not (prev == "\x01" and core[0] == "\x01"):
+            return None
+        prev = core[-1]
+    for ch in masked:
+        if ch in "([{":
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+            if depth < 0:
+                return None
+    if ends != (depth == 0):  # `;` yalnız derinlik 0'a inen son satırda; derinlik 0'da `;` şart
+        return None
+    return depth, prev
+
+
+def const_text_file(text):
+    """True ⇔ dosyanın HER satırı tanınan sabit kalıp (boş, yorum, import, sınıf başlığı/kapanışı, `static const`
+    bildirimi ve başlatıcı satırları) ve dosyada en az bir `const` bildirimi var; tek tanınmayan satır → False."""
+    if "\r" in text:  # Dart `\r`'yi satır sonu sayar, burada satır bölme saymaz → yorum arkasına kod gizlenebilir
+        return False
+    depth = classes = decls = 0
+    prev = ""
+    for raw in text.split("\n"):
+        s = raw.strip()
+        if depth > 0:
+            if not s or s.startswith("//"):
+                continue
+            got = _const_fragment_depth(s, depth, prev)
+            if got is None:
+                return False
+            depth, prev = got
+            continue
+        if not s or s.startswith("//") or _CONST_IMPORT.match(s):
+            continue
+        if _CONST_CLASS.match(s):
+            if classes > 0:  # iç içe sınıf tanınmaz
+                return False
+            classes += 1
+            continue
+        if s == "}" and classes > 0:
+            classes -= 1
+            continue
+        m = _CONST_DECL.match(s)
+        if not m or (classes > 0 and not s.startswith("static ")):
+            return False
+        got = _const_fragment_depth(m.group("frag"), 0, "")
+        if got is None:
+            return False
+        depth, prev = got
+        decls += 1
+    return depth == 0 and classes == 0 and decls > 0
+
+
+def git_show_head(path):
+    """`git show HEAD:<path>` metni; yoksa/başarısızsa None (kural kapalı = eski fail-closed davranış)."""
+    try:
+        # text=True: evrensel satır sonu (`\r`/`\r\n` → `\n`), yani yorum arkasına gizlenen yalın `\r` yeni satır olur
+        # ve tanınmayan satır olarak kuralı kapatır; UTF-8 dışı bayt çökertmez (errors=replace → kod karakteri tanınmaz).
+        r = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", check=False)
+    except OSError:
+        return None
+    return r.stdout if r.returncode == 0 else None
 
 
 def parse_lcov(text):
@@ -67,6 +206,11 @@ def check(name, lcov_text, targets):
         return 2, (f"⛔ {name}: lcov'da {spec.get('prefix', 'lib/')!r} önekli satır yok — "
                    f"ölçülemedi (boş/yanlış dosya yeşil SAYILMAZ)")
     floor = float(spec["floor"])
+    # OST-128: paket asgarisi (taban kuralının ÜSTÜNE eklenir; taban gevşemez). Alan yoksa uygulanmaz.
+    minimum = spec.get("minimum")
+    if minimum is not None and pct + 1e-9 < float(minimum):
+        return 1, (f"⛔ {name}: kapsama %{pct:.2f} < paket asgarisi %{float(minimum):.2f} "
+                   f"({lh}/{lf} satır, {n} dosya) — asgari altı")
     # Taban 0,1 hassasiyetinde yazılır; ölçüm aşağı yuvarlanmış tabana karşı karşılaştırılır.
     if pct + 1e-9 < floor:
         return 1, (f"⛔ {name}: kapsama %{pct:.2f} < taban %{floor:.2f} "
@@ -105,6 +249,132 @@ def common_loss(base_text, new_text, prefix):
                    f"{lines}{more}"), bad
     return 0, (f"✅ ortak dosyalarda kapsanmayan satır artmadı ({len(common)} ortak dosya, "
                f"{deleted} silinen dosya hariç)"), []
+
+
+def parse_da(text):
+    """{SF: {satır: isabet}} — kaydı olan dosya DA'sız olsa da anahtar olur (dosya 'bilinir')."""
+    files = {}
+    cur = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if line.startswith("SF:"):
+            cur = files.setdefault(line[3:], {})
+        elif line.startswith("DA:") and cur is not None:
+            n, _, hits = line[3:].partition(",")
+            hits = hits.split(",")[0]
+            cur[int(n)] = cur.get(int(n), 0) + int(hits)
+        elif line == "end_of_record":
+            cur = None
+    return files
+
+
+def parse_diff(text):
+    """{yol: [(satır_no, içerik)]} — `git diff -U0` çıktısındaki EKLENEN satırlar (silinenler yok)."""
+    out, path, lines, i = {}, None, text.splitlines(), 0
+    while i < len(lines):
+        ln = lines[i]
+        i += 1
+        if ln.startswith("+++ "):
+            tgt = ln[4:].strip()
+            if tgt.startswith('"b/') and tgt.endswith('"'):  # git özel karakterli yolu tırnaklar
+                tgt = tgt[1:-1]
+            path = tgt[2:] if tgt.startswith("b/") else None  # /dev/null → silinen dosya
+            continue
+        m = _HUNK.match(ln)
+        if not m or path is None:
+            continue
+        rem_del = int(m.group(1)) if m.group(1) is not None else 1
+        start = int(m.group(2))
+        rem_add = int(m.group(3)) if m.group(3) is not None else 1
+        no = start
+        while (rem_del or rem_add) and i < len(lines):
+            body = lines[i]
+            i += 1
+            if body.startswith("-") and rem_del:
+                rem_del -= 1
+            elif body.startswith("+") and rem_add:
+                out.setdefault(path, []).append((no, body[1:]))
+                no += 1
+                rem_add -= 1
+    return out
+
+
+def parse_diff_added(text):
+    return {p: [n for n, _ in v] for p, v in parse_diff(text).items()}
+
+
+def diff_coverage(lcov_text, diff_text, prefix, root, minimum, source=None):
+    """(çıkış_kodu, mesaj) — OST-128: DEĞİŞEN (eklenen) yürütülebilir satırların kapsaması ≥ minimum.
+
+    Yürütülebilir = lcov'da `DA:` kaydı olan satır; diff'te eklenip DA'sı olmayan satır (yorum, `}`,
+    bildirim) sayılmaz. Lcov'da hiç kaydı olmayan dosya (hiçbir test yüklememiş; yeni dosya):
+    boş/yorum/`}`/import dışındaki eklenen satırlar KAPSANMAMIŞ sayılır (sessiz yeşil yok).
+    Yalnız `<root>/<prefix>` altındaki `.dart` dosyaları sayılır; test/ ve başka paket yok sayılır.
+    OST-225 (H-29): `MSGID_MAP_PATH` lcov'da kaydı yokken iki harita girdisi kalıbına uyan eklenen satırlar
+    kod sayılmaz ve mesajda "app_message_ids.dart: N harita satırı kod sayılmadı" diye açıkça yazılır.
+    OST-231 (H-29 ek): `source(yol)` dosyanın TAMAMINI (HEAD içeriği) verirse ve `const_text_file` onu tamamen
+    sabit metin olarak tanırsa, lcov'da kaydı olmayan o dosyada eklenen satırlar kod sayılmaz ve mesaja
+    "sabit metin dosyası <yol>: N satır kod sayılmadı" yazılır. `source` yok/None dönerse kural kapalı."""
+    da = parse_da(lcov_text)
+    base = "" if root in (".", "") else root.rstrip("/") + "/"
+    cov = tot = 0
+    rows = []
+    skipped_map = 0
+    const_files = []  # (yol, sayılmayan satır) — kuralın uygulandığı dosyalar
+
+    for path, added in sorted(parse_diff(diff_text).items()):
+        if not path.startswith(base) or not path.endswith(".dart"):
+            continue
+        rel = path[len(base):]
+        if not rel.startswith(prefix):
+            continue
+        if rel in da:
+            code_lines = [(n, da[rel][n] > 0) for n, _ in added if n in da[rel]]
+        else:
+            if path == MSGID_MAP_PATH:
+                entries = [n for n, body in added if _MAP_ENTRY.match(body)]
+                skipped_map += len(entries)
+                skip = set(entries)
+                added = [(n, body) for n, body in added if n not in skip]
+            elif source is not None:
+                whole = source(path)
+                if whole is not None and const_text_file(whole):
+                    const_files.append((path, sum(1 for _, body in added if not _NON_CODE.match(body))))
+                    added = []
+            code_lines = [(n, False) for n, body in added if not _NON_CODE.match(body)]
+        if not code_lines:
+            continue
+        c = sum(1 for _, hit in code_lines if hit)
+        cov, tot = cov + c, tot + len(code_lines)
+        miss = [n for n, hit in code_lines if not hit]
+        rows.append((path, c, len(code_lines), miss, rel not in da))
+    # Sessiz geçiş yok: sayılmayan harita satırları her çıktıda (yeşil ya da kırmızı) açıkça yazılır.
+    note = (f" · {Path(MSGID_MAP_PATH).name}: {skipped_map} harita satırı kod sayılmadı"
+            if skipped_map else "")
+    note += "".join(f" · {CONST_RULE_LABEL} {p}: {n} satır kod sayılmadı" for p, n in const_files)
+    if tot == 0:
+        return 0, f"✅ değişen yürütülebilir satır yok — değişen satır kapsaması uygulanmadı{note}"
+    pct = 100.0 * cov / tot
+    if pct + 1e-9 < minimum:
+        worst = "; ".join(
+            f"{p} {c}/{t}{' (lcov kaydı yok)' if nolcov else ''} kapsanmayan satır {m[:8]}"
+            for p, c, t, m, nolcov in rows if c < t)
+        return 1, (f"⛔ değişen satır kapsaması %{pct:.2f} < %{minimum:.2f} ({cov}/{tot} satır) — {worst}{note}")
+    return 0, (f"✅ değişen satır kapsaması %{pct:.2f} ≥ %{minimum:.2f} "
+               f"({cov}/{tot} satır, {len(rows)} dosya){note}")
+
+
+def git_diff(ref, path):
+    """`git diff -U0 <ref>...HEAD -- <path>` metni; git/ref başarısızsa None (fail-closed: 2)."""
+    try:
+        # Önekler ve yol alıntılama SABİTLENİR: kullanıcının git ayarı (diff.noprefix, mnemonicPrefix,
+        # core.quotePath) çıktıyı değiştirip dosyaları sessizce atlatamasın (yerelde yeşil sızıntısı).
+        r = subprocess.run(["git", "-c", "core.quotePath=false", "diff", "-U0", "--no-color", "--no-ext-diff",
+                            "--src-prefix=a/", "--dst-prefix=b/", f"{ref}...HEAD", "--", path],
+                           capture_output=True, text=True, check=False)
+    except OSError:
+        return None
+    return r.stdout if r.returncode == 0 else None
 
 
 def load_targets(path=None):
@@ -146,9 +416,14 @@ def main(argv):
     if argv[1:] == ["--selftest"]:
         return selftest()
     base = None
+    diff_ref = None
     args = argv[1:]
-    if len(args) == 4 and args[2] == "--base":
-        base, args = Path(args[3]), args[:2]
+    while len(args) >= 4 and args[2] in ("--base", "--diff"):
+        if args[2] == "--base":
+            base = Path(args[3])
+        else:
+            diff_ref = args[3]
+        args = args[:2] + args[4:]
     if len(args) != 2:
         print(__doc__)
         return 2
@@ -160,6 +435,22 @@ def main(argv):
     new_text = lcov.read_text(encoding="utf-8", errors="replace")
     code, msg = check(name, new_text, targets)
     print(msg)
+    if diff_ref is not None and name in targets:
+        spec = targets[name]
+        root = spec.get("root", ".")
+        if not Path(root).is_dir():  # yanlış kök hiçbir dosyayla eşleşmez = sessiz yeşil; fail-closed
+            print(f"⛔ {name}: hedefin `root` yolu {root!r} bir dizin değil — değişen satır kapsaması "
+                  f"ölçülemedi (depo kökünden koş), yeşil SAYILMAZ")
+            return 2
+        text = git_diff(diff_ref, root)
+        if text is None:
+            print(f"⛔ {name}: `git diff {diff_ref}...HEAD` alınamadı (taban bulunamadı / sığ klon) — "
+                  f"değişen satır kapsaması ölçülemedi, yeşil SAYILMAZ")
+            return 2
+        dcode, dmsg = diff_coverage(new_text, text, spec.get("prefix", "lib/"), root,
+                                    float(spec.get("diff_minimum", DIFF_MINIMUM)), source=git_show_head)
+        print(dmsg)
+        code = 2 if 2 in (code, dcode) else max(code, dcode)
     if base is None:
         return code
     if name not in targets:  # check() zaten 2 verdi

@@ -1,23 +1,30 @@
 {
   "$doc": "Local translation draft of listing.json (K-6, 2026-10-27): same facts as the EN source at d007b2f, paragraph for paragraph. Not submitted or provider-accepted. Native-speaker, legal and store review remain UNRUN.",
+  "$status": "OST-116 (2026-12-03): Bu dosyanın metin alanları 1.0.3 paketidir (OST-198) ve App Store'daki canlı 1.0.2 metninden bilerek farklıdır; canlıya eşitleme 1.0.3 canlıya çıkınca yapılır (OST-003). Canlı 1.0.2 geri okuması 2026-12-02 tarihlidir (scratch listing-v1). supportUrl/privacyPolicyUrl 2026-12-03 canlı App Store okumasından alındı; adreslerin açıldığı DOĞRULANMADI (site 2026-12-06 11:00'e dek kapalı: Yönetim bilgisi, okuma dosyasında yok). Play listing geri okunmadı.",
   "$storeLocales": {
     "appStoreConnect": "ko",
     "playConsole": "ko-KR"
   },
   "appStore": {
     "name": "Ostinato: 음악 연습",
-    "subtitle": "음표에서 음악까지, 기타",
-    "promotionalText": "음표, 코드, 리듬, 멜로디, 오리지널 마무리 연주까지 기타 학습 과정을 경험하세요. 내 속도에 맞춰 연습하고 진도를 기록하세요.",
-    "keywords": "기타,음악,연습,피아노,우쿨렐레,베이스,보컬,악보,리듬,레슨"
+    "subtitle": "한 음씩 들어 주는 기타 연습",
+    "promotionalText": "레슨 283개와 레벨 테스트 7개, 기타와 청음 훈련은 지금 공개 중입니다. 연주하면 음마다 '맞음', '다른 음', '듣지 못함'으로 표시됩니다.",
+    "keywords": "튜너,타브악보,코드,레슨,템포,초보,독학,일렉,어쿠스틱,청음"
   },
   "playStore": {
-    "shortDescription": "레슨, 연습 과제, 기기 내 진도 기록을 갖춘 단계별 기타 코스."
+    "shortDescription": "레슨 283개, 테스트 7개: 기타와 청음 훈련. 연주하는 음을 듣고 표시합니다."
   },
-  "description": "Ostinato는 10개 모듈에 걸친 60개의 오리지널 기타 레슨과 14개 언어로 된 글 형식의 코스 설명을 제공합니다. 악기 준비와 줄부터 시작해 악보 읽기, 단음 연주, 코드, 리듬, 화성, 핑거스타일로 실력을 쌓아 가세요. 두 개의 오리지널 마무리 연주가 배운 기술을 하나로 묶도록 돕습니다. 각 레슨에는 설명, 연습 과제, 자가 점검, 더 쉬운 선택지가 포함됩니다.\n\n추가 입문 코스에서는 피아노, 우쿨렐레, 베이스, 보컬 연습을 글로 제공합니다. 이 코스들에서는 음, 손가락 기술, 발성 정확도에 대한 실시간 피드백을 제공하지 않습니다.\n\n오리지널 텍스트 레슨을 읽고, 연습 과제를 따라 하고, 자신의 연습을 돌아보며, 기기에 저장된 레슨 기록에서 이어서 학습하세요. 로그인하지 않고도 둘러볼 수 있으며, 선택 사항인 공용 Motion 계정을 사용할 수 있습니다. 계정은 이메일 주소, 계정 ID, 선택 사항인 표시 이름을 사용하며, 앱에서 계정을 삭제할 수 있습니다. 코스 기록은 현재 게스트 또는 계정 범위 안에서 기기에 남습니다. 레슨 완료가 숙달을 증명하지는 않습니다. 이번 버전에는 시연 동영상이 포함되어 있지 않습니다.\n\n선택 사항인 마이크 연습은 권한을 허용한 뒤 기기에서 대략적인 단음 관찰 결과를 보여 줍니다. 정확도나 코드를 채점하지 않습니다. 원본 오디오는 업로드되지 않습니다. “내 녹음 듣기”를 켠 경우에만 다음 연습을 시작하거나 레슨을 나갈 때까지 기기에 보관됩니다. 이 코스는 본인의 연습 기록을 사용하며, 카메라 자세 점수는 제공되지 않습니다.\n\n처음 12개의 기타 레슨과 다른 각 코스의 처음 8개 레슨은 무료입니다. 이후 레슨에는 선택 사항인 자동 갱신 구독이 필요합니다: Ostinato(이 앱) 또는 Motion+(Motion 앱 5개 전체), 월간 또는 연간이며 자격을 갖춘 신규 구독자에게는 14일 무료 체험이 제공됩니다. 가격은 구매 전에 앱에 표시됩니다. 결제는 스토어 계정으로 청구됩니다. 갱신일 전에 스토어 계정 설정에서 취소하지 않으면 구독이 자동으로 갱신됩니다. 약관: https://yulalab.com/terms",
+  "description": "Ostinato는 Yula Lab의 기타 연습 앱입니다. 연주하는 동안 소리를 듣고, 무엇을 들었는지 음 하나하나 보여 줍니다.\n\n이번 버전의 Ostinato에서는 레슨 283개와 레벨 테스트 7개를 이용할 수 있습니다: 기타 레슨 235개와 레벨 테스트 5개, 청음 훈련 레슨 48개와 레벨 테스트 2개.\n\n연습 방식\n• 클릭과 흘러가는 타브 악보에 맞춰 연주하세요. 앱이 휴대폰에서 소리를 듣고 각 음을 '맞음', '다른 음', '듣지 못함'으로 표시합니다.\n• '듣지 못함'은 별도의 결과입니다. 너무 작거나 뮤트된 음은 절대 '다른 음'으로 계산되지 않습니다.\n• 각 모듈은 다음 모듈을 여는 관문 레슨으로 끝납니다. 듣기 엔진이 측정할 수 없는 레슨(예: 코드)은 이를 분명히 알리고, 자가 보고로 표시되는 자기 점검으로 마무리합니다.\n• 천천히 시작해 템포 사다리로 템포를 한 단계씩 올리세요. '기다려 주기'를 켜면 음이 들릴 때까지 각 음에서 멈춥니다.\n• 연속 기록과 주간 목표는 모든 측정 연습을 집계합니다.\n\n청음 훈련\n• 음정, 화음, 음계, 리듬, 선율을 다루는 화면 드릴. 답은 화면에서 바로 확인됩니다.\n• 손뼉 레슨은 클릭에 맞춘 손뼉 소리를 듣습니다.\n• 레벨 테스트는 파트별로 진행되며, 통과하지 못한 파트만 다시 하면 됩니다. 노래는 측정하지 않습니다. 직접 확인하며 자가 보고로 표시됩니다.\n\n도구\n• 자동, 수동, 크로매틱 모드를 갖춘 튜너. Drop D, DADGAD 같은 변칙 튜닝도 지원합니다.\n• 설정 마법사: 휴대폰 위치, 방 소음, 지연 측정, 튜닝.\n• 왼손잡이용 보기와 색각 이상을 배려한 색상. 결과는 색뿐 아니라 모양과 기호로도 표시됩니다.\n\n소리는 휴대폰 안에만\n소리는 기기에서 분석됩니다. 녹음이 휴대폰 밖으로 나가지 않으며, 무언가를 학습시키려고 학생을 녹음하지도 않습니다. '내 녹음 듣기'는 기본적으로 꺼져 있습니다. 켜면 녹음은 이 기기에만 남고, 다음 회차를 시작하거나 레슨을 나가면 삭제됩니다.\n\n멤버십\n기타 과정 레벨 1(레슨 39개와 레벨 테스트 1개)과 청음 훈련 레벨 1(레슨 24개와 레벨 테스트 1개)은 무료이며 계정이 필요 없습니다. 이후 레벨은 월간 및 연간 플랜이 있는 Ostinato 멤버십이 필요합니다. 자격이 되는 신규 회원은 14일 무료 체험을 이용할 수 있습니다. 가격은 구매 전에 스토어와 앱에 표시됩니다.\n결제는 Apple 계정으로 청구됩니다. 현재 기간이 끝나기 최소 24시간 전에 해지하지 않으면 멤버십이 자동으로 갱신됩니다. Apple 계정 설정에서 관리하거나 해지할 수 있습니다.\n\n이용 약관: https://yulalab.com/terms\n개인정보 처리방침: https://yulalab.com/privacy/motion",
   "cameraPermissionRationale": {
     "ios": "카메라 접근 권한은 요청하는 레슨에서 자세와 손 위치를 확인하는 데 사용됩니다. 영상은 이 기기에서만 처리되며 저장하거나 업로드하지 않습니다.",
     "$source": "ios/Runner/ko.lproj/InfoPlist.strings NSCameraUsageDescription (verbatim). iOS: description present, not requested while camera flags are off; Android: no camera permission (tools:node=remove)."
   },
-  "supportUrl": "https://yulalab.com/support",
-  "privacyPolicyUrl": "https://yulalab.com/privacy/motion"
+  "supportUrl": "https://yulalab.com/en/support",
+  "privacyPolicyUrl": "https://yulalab.com/ko/privacy/motion",
+  "$urlWhy": "OST-116 (2026-12-03): supportUrl/privacyPolicyUrl, App Store Connect'teki canlı 1.0.2 kaydından geri okunan değerlerdir (privacyPolicyUrl dil yollu; supportUrl yalnız tr'de /tr/support, diğer dillerde /en/support). ASC'de hazırlıkta 1.0.3 kaydı yok (okuma); paket v2'de adres alanı olmadığı ve adreslerin kalıcı olduğu Orchestration kararıdır (2026-12-03), okuma dosyasında yoktur. Adreslerin açıldığı DOĞRULANMADI (site 2026-12-06 11:00'e dek kapalı: Yönetim bilgisi, bu okumada denenmedi).",
+  "$descriptionPlayPaymentParagraph": {
+    "$doc": "description = App Store (ASC) 1.0.3 metni; Play metni yalnız bu paragrafta ayrışır (satır 26). Play yüklenirken o satır bununla değiştirilir. Kaynak: scratch/2026-12-01-ostinato-magaza/1.0.3-aciklama-*-14dil.json (OST-003, Orchestration); anadil incelemesi yok.",
+    "asc": "결제는 Apple 계정으로 청구됩니다. 현재 기간이 끝나기 최소 24시간 전에 해지하지 않으면 멤버십이 자동으로 갱신됩니다. Apple 계정 설정에서 관리하거나 해지할 수 있습니다.",
+    "play": "결제는 Google Play 계정으로 청구됩니다. 멤버십은 해지할 때까지 자동으로 갱신됩니다. Google Play의 '정기 결제'에서 언제든 관리하거나 해지할 수 있습니다."
+  }
 }

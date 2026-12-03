@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
 import '../curriculum/v1_lesson.dart';
+import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
 import '../drill/drill_screen.dart';
 import '../practice/loop/practice_loop_screen.dart';
@@ -12,6 +13,15 @@ import '../practice/loop/practice_progress_store.dart';
 import '../ui_copy.dart';
 import 'test_flow_copy.dart';
 import 'test_flow_store.dart';
+
+/// AppBar başlığı tek satırdır (AppBar kendi `softWrap: false` + üç nokta
+/// stilini uygular) ve uzun dil/büyük yazıda metni KIRPAR. Metin hiç
+/// kırpılmasın diye başlık sığacak kadar küçülür (`scaleDown`; büyütmez).
+Widget _fitTitle(String text) => FittedBox(
+  fit: BoxFit.scaleDown,
+  alignment: AlignmentDirectional.centerStart,
+  child: Text(text),
+);
 
 /// Runs a checkpoint part by part (Yönetim 2026-11-03): each part uses an
 /// existing measured path (drill screen, clapping practice loop) or an
@@ -115,10 +125,10 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     final next = _next;
     return Scaffold(
       backgroundColor: palette.surface,
-      appBar: AppBar(title: Text(widget.lesson.title.of(context))),
+      appBar: AppBar(title: _fitTitle(widget.lesson.title.of(context))),
       body: SafeArea(
         child: results == null
-            ? const Center(child: CircularProgressIndicator())
+            ? const Center(child: OstinatoBusy())
             : ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
@@ -252,7 +262,7 @@ class _SelfCheckPartState extends State<_SelfCheckPart> {
     final palette = OstinatoPalette.of(context);
     return Scaffold(
       backgroundColor: palette.surface,
-      appBar: AppBar(title: Text(widget.part.title.of(context))),
+      appBar: AppBar(title: _fitTitle(widget.part.title.of(context))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [

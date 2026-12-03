@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app_locale.dart';
 import '../content.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../onboarding_store.dart';
 import '../ostinato_release_policy.dart';
@@ -78,6 +79,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   void _next() {
     if (_index < _stepCount - 1) {
+      if (MediaQuery.disableAnimationsOf(context)) {
+        _pages.jumpToPage(_index + 1);
+        return;
+      }
       _pages.animateToPage(
         _index + 1,
         duration: const Duration(milliseconds: 320),
@@ -112,7 +117,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: SafeArea(
           child: Column(
             children: <Widget>[
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               _MetronomeProgress(index: _index, count: _stepCount),
               Expanded(
                 child: PageView(
@@ -171,7 +176,10 @@ class _MetronomeProgress extends StatelessWidget {
         for (int i = 0; i < count; i++) ...<Widget>[
           if (i > 0) const SizedBox(width: 7),
           AnimatedContainer(
-            duration: const Duration(milliseconds: 280),
+            duration: motionDuration(
+              context,
+              const Duration(milliseconds: 280),
+            ),
             curve: Curves.easeOutCubic,
             width: 3,
             height: i == index ? 18 : 9,
@@ -179,7 +187,9 @@ class _MetronomeProgress extends StatelessWidget {
               borderRadius: BorderRadius.circular(3),
               color: i <= index
                   ? OstinatoPalette.of(context).ink
-                  : OstinatoPalette.of(context).divider,
+                  // OST-023: `outline` (3.4:1), not `divider` (1.8:1): the
+                  // inactive steps are a UI state indicator (WCAG 1.4.11).
+                  : OstinatoPalette.of(context).outline,
             ),
           ),
         ],

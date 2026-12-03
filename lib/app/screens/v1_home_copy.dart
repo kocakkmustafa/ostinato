@@ -9,8 +9,8 @@ abstract final class V1HomeCopy {
     'Gitarı çalarak öğren.',
   );
   static const UiCopy welcomeBody = (
-    'Play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. The v1 programme has 690 lessons across guitar, voice, piano and ear training. Guitar and ear training are open in this release; voice and piano follow.',
-    'Klik ve akan tabla çal; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. v1 programı 690 ders: gitar, ses, piyano ve kulak eğitimi. Bu sürümde gitar ve kulak eğitimi açık; ses ve piyano sırayla eklenecek.',
+    'Play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar and ear training are open.',
+    'Klik ve akan tabla çal; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar ve kulak eğitimi açık.',
   );
   static const UiCopy welcomeNote = (
     'To pass a lesson, at least 80% of its notes need to be correct; then the next lesson opens. The first lessons of each course are free; later lessons need an Ostinato or Motion+ subscription.',
@@ -72,8 +72,8 @@ abstract final class V1HomeCopy {
     'Ölçülü pratik. Akort. Haftalık hedef.',
   );
   static const UiCopy homeIntro = (
-    'Play your next lesson with a click and a scrolling tab; we show what we heard on every note. Ear training is open too; voice and piano courses open in turn.',
-    'Sıradaki dersini klik ve akan tabla çal; her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık; ses ve piyano kursları sırayla açılacak.',
+    'Play your next lesson with a click and a scrolling tab; we show what we heard on every note. Ear training is open too.',
+    'Sıradaki dersini klik ve akan tabla çal; her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık.',
   );
   static const UiCopy guitarCardOpen = (
     'Measured practice open',
@@ -97,14 +97,15 @@ abstract final class V1HomeCopy {
     'Kapalı · Bu kurs bu sürümde açık değil.',
   );
 
-  /// What the voice course will cover; shown on its "Coming soon" page
-  /// while voice is not in `ostinatoOpenInstruments` (docs/v1-curriculum).
+  /// What the voice course will cover (docs/v1-curriculum). No screen shows
+  /// it since OST-224 deleted the "Coming soon" page; the string stays because
+  /// `content/ui/v1-home.json` (catalog, OST-137) is paired with it.
   static const UiCopy comingSoonVoice = (
     'The voice course will cover a comfortable, healthy start, pitch matching, scales and range, intervals, rhythm and sight-singing, and first songs.',
     'Ses kursu rahat ve sağlıklı bir başlangıç, perde eşleştirme, gamlar ve menzil, aralıklar, ritim ve deşifre ile ilk şarkıları kapsayacak.',
   );
 
-  /// What the piano course will cover; shown on its "Coming soon" page.
+  /// What the piano course will cover; unused by any screen (see voice above).
   static const UiCopy comingSoonPiano = (
     'The piano course will cover seating and hand shape, reading both clefs, rhythm, scales and triads, playing with both hands, accompaniment patterns and first pieces.',
     'Piyano kursu oturuş ve el şekli, iki anahtarda okuma, ritim, gamlar ve üçlüler, iki elle çalma, eşlik kalıpları ve ilk eserleri kapsayacak.',

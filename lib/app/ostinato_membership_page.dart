@@ -6,6 +6,7 @@ import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, Session;
 import 'package:url_launcher/url_launcher.dart';
 
+import 'design/busy.dart';
 import 'membership_copy.dart';
 import 'membership_resume.dart';
 import 'ostinato_release_policy.dart';
@@ -22,6 +23,41 @@ List<String> ostinatoOfferedProductIds(TargetPlatform platform) =>
         'com.yulalab.ostinato.individual.monthly',
         'com.yulalab.ostinato.individual.yearly',
       ];
+
+/// The store's own subscription management page (App Store / Google Play), the
+/// single source of this link for the membership page (OST-077 logic) and the
+/// account page shortcut (OST-044 D, H-6 a).
+Uri storeSubscriptionsUri(TargetPlatform platform) => Uri.parse(
+  platform == TargetPlatform.android
+      ? 'https://play.google.com/store/account/subscriptions'
+      : 'https://apps.apple.com/account/subscriptions',
+);
+
+/// Opens [storeSubscriptionsUri] for the theme's platform from the account
+/// page. A store or browser that cannot be opened shows Core's translated
+/// notice; it never throws. [open] is replaced only by tests.
+Future<void> openStoreSubscriptions(
+  BuildContext context, {
+  Future<bool> Function(Uri uri)? open,
+}) async {
+  // Everything read from the context happens before the await.
+  final uri = storeSubscriptionsUri(Theme.of(context).platform);
+  final failure = MotionAccountLocalizations.of(
+    context,
+  ).text(MotionAccountString.storeSubscriptionOpenFailed);
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  var opened = false;
+  try {
+    opened = await (open ?? _launchExternal)(uri);
+  } catch (_) {
+    // The store app or a browser may be unavailable on this device.
+  }
+  if (opened) return;
+  messenger?.showSnackBar(SnackBar(content: Text(failure)));
+}
+
+Future<bool> _launchExternal(Uri uri) =>
+    launchUrl(uri, mode: LaunchMode.externalApplication);
 
 /// Whether a store product is a Motion+ product (same rule as Core's
 /// `FlutterPurchaseAdapter.isMotionPlusProduct`).
@@ -489,14 +525,13 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   @override
   Widget build(BuildContext context) {
     final appName = _appId[0].toUpperCase() + _appId.substring(1);
-    final android = Theme.of(context).platform == TargetPlatform.android;
     return Scaffold(
       appBar: AppBar(title: Text(_text(MotionAccountString.membershipTitle))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            if (_busy) const LinearProgressIndicator(),
+            if (_busy) const OstinatoBusyBar(),
             if (_message != null) ...[
               const SizedBox(height: 12),
               Semantics(liveRegion: true, child: Text(_text(_message!))),
@@ -536,11 +571,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
             ),
             TextButton(
               onPressed: () => _open(
-                Uri.parse(
-                  android
-                      ? 'https://play.google.com/store/account/subscriptions'
-                      : 'https://apps.apple.com/account/subscriptions',
-                ),
+                storeSubscriptionsUri(Theme.of(context).platform),
                 MotionAccountString.storeSubscriptionOpenFailed,
               ),
               child: Text(_text(MotionAccountString.manageInStore)),
