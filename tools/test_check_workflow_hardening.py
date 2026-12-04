@@ -17,6 +17,7 @@ permissions:
   contents: read
 jobs:
   gates:
+    name: gates
     runs-on: ubuntu-24.04
     env:
       MOTION_CORE_RO_TOKEN: ${{{{ secrets.MOTION_CORE_RO_TOKEN }}}}
@@ -35,6 +36,7 @@ permissions:
   contents: read
 jobs:
   scan:
+    name: scan
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@{SHA}
@@ -479,7 +481,7 @@ class WorkflowHardeningTests(unittest.TestCase):
     def test_android_job_without_gradle_cache_step_is_red(self):
         files = dict(GOOD_FILES)
         files[".github/workflows/checks.yml"] = GOOD_CHECKS + (
-            "  android-release-build:\n    runs-on: ubuntu-24.04\n    steps:\n"
+            "  android-release-build:\n    name: android-release-build\n    runs-on: ubuntu-24.04\n    steps:\n"
             "      - uses: actions/checkout@" + SHA + "\n")
         self.assertRed(run(files), "android-release-build")
         files[".github/workflows/checks.yml"] += self.GRADLE_STEP.format(sha=SHA)
@@ -532,6 +534,100 @@ class WorkflowHardeningTests(unittest.TestCase):
         self.assertRed(sabotage(".github/workflows/security.yml", "osv-scanner", "tarayici"), "osv-scanner")
         self.assertRed(sabotage(".github/workflows/security.yml", "sha256sum -c", "echo"), "SHA-256")
         self.assertRed(sabotage(".github/workflows/security.yml", "fetch-depth: 0", "fetch-depth: 1"), "fetch-depth")
+
+    # --- OST-256 (a), KARAR H-41/H-50: her işin görünen adı = iş anahtarı, sabit kısa ad (kural "iş adı") -----------
+    # Neden: görünen ad bilet/sürüm numarası taşırsa ad değişince zorunlu-kontrol bağlamı kırılır. Ad = iş anahtarı:
+    # küçük harf, ASCII, en çok 24 karakter, tırnaksız tek biçim. Kural TÜM işlere uygulanır (PR'da koşmayan `mut-a` dahil).
+    # Testler kural numarasına değil iletiye (`iş adı:`) bağlıdır (OST-267 ile numara çakışması: kim önce birleşirse).
+    EXPECTED_JOBS = {
+        ".github/workflows/checks.yml": {"gates", "gates-py", "android-release-build", "ios-release-build", "rust-r0"},
+        ".github/workflows/licenses.yml": {"licenses"},
+        ".github/workflows/security.yml": {"osv", "gitleaks"},
+        ".github/workflows/dead-code.yml": {"dead-code"},
+        ".github/workflows/gates-heavy.yml": {"mut-a"},
+    }
+
+    def _named(self, old, new):
+        return sabotage(".github/workflows/checks.yml", old, new)
+
+    def test_real_tree_every_job_has_its_key_as_name(self):
+        # Ne eksik ne fazla iş: boş tarama yeşil sayılmasın (10 iş / 5 dosya).
+        seen = {}
+        for p in sorted((g.ROOT / ".github" / "workflows").glob("*.yml")):
+            rel = p.relative_to(g.ROOT).as_posix()
+            text = p.read_text(encoding="utf-8")
+            self.assertEqual(g.job_name_problems(rel, text), [], rel)
+            seen[rel] = set(g.job_names(text))
+        self.assertEqual(seen, self.EXPECTED_JOBS)
+        for rel in self.EXPECTED_JOBS:
+            names = g.job_names((g.ROOT / rel).read_text(encoding="utf-8"))
+            for key, values in names.items():
+                self.assertEqual(values, [key], (rel, key))
+
+    def test_job_without_name_is_red(self):
+        self.assertRed(self._named("  gates:\n    name: gates\n", "  gates:\n"), "iş adı:")
+
+    def test_job_name_with_ticket_version_or_text_is_red(self):
+        for bad in ("gates (OST-123)", "gates 4.4.5", "analyze + testler", "Gates", "gates_",
+                    "g" * 25, "-gates", "gates: x"):
+            problems = self._named("    name: gates\n", f"    name: {bad}\n")
+            self.assertRed(problems, "iş adı:")
+
+    def test_job_key_itself_must_be_a_short_lowercase_name(self):
+        # Ad = anahtar olsa bile biçim kuralı geçerli: büyük harf, alt çizgi, 25+ karakter anahtar kırmızı.
+        for key in ("Gates", "gates_py", "g" * 25, "-gates"):
+            problems = self._named("  gates:\n    name: gates\n", f"  {key}:\n    name: {key}\n")
+            self.assertRed(problems, "iş adı:")
+        self.assertEqual(self._named("  gates:\n    name: gates\n", "  " + "g" * 24 + ":\n    name: " + "g" * 24 + "\n"), [])
+
+    def test_job_name_must_equal_the_job_key(self):
+        self.assertRed(self._named("    name: gates\n", "    name: gates-py\n"), "iş adı:")
+        self.assertRed(self._named("    name: gates\n", "    name: kapilar\n"), "iş adı:")
+
+    def test_job_name_matching_its_key_is_green(self):
+        self.assertEqual(self._named("    name: gates\n", "    name: gates   # açıklama\n"), [])
+
+    def test_quoted_job_name_is_red(self):
+        # Tek biçim: tırnaksız. Tırnaklı ad (eşit olsa bile) ihlal: iki yazım iki ayrı denetim yolu demek.
+        for quoted in ('"gates"', "'gates'"):
+            self.assertRed(self._named("    name: gates\n", f"    name: {quoted}\n"), "iş adı:")
+
+    def test_duplicate_job_name_line_is_red(self):
+        self.assertRed(self._named("    name: gates\n", "    name: gates\n    name: gates\n"), "iş adı:")
+
+    def test_step_level_name_is_not_a_job_name(self):
+        # Adım düzeyi `- name:` (6 boşluk) iş adı SAYILMAZ: adsız işe adım adı eklemek kuralı karşılamaz.
+        problems = self._named("  gates:\n    name: gates\n    runs-on: ubuntu-24.04\n",
+                               "  gates:\n    runs-on: ubuntu-24.04\n")
+        self.assertRed(problems, "iş adı:")
+        files = dict(GOOD_FILES)
+        files[".github/workflows/checks.yml"] = GOOD_CHECKS.replace("    name: gates\n", "") \
+            + "      - name: gates\n        run: echo ok\n"
+        self.assertRed(run(files), "iş adı:")
+
+    def test_name_inside_nested_block_is_not_a_job_name(self):
+        nested = GOOD_CHECKS.replace("    name: gates\n", "") + "    strategy:\n      name: gates\n"
+        files = dict(GOOD_FILES)
+        files[".github/workflows/checks.yml"] = nested
+        self.assertRed(run(files), "iş adı:")
+
+    def test_commented_out_job_name_does_not_count(self):
+        self.assertRed(self._named("    name: gates\n", "    # name: gates\n"), "iş adı:")
+
+    def test_unrecognised_job_key_form_is_red(self):
+        # Tırnaklı iş anahtarı satır kalıbının dışında kalıp sessizce atlanamaz.
+        self.assertRed(self._named("  gates:\n    name: gates\n", '  "gates":\n    name: gates\n'), "iş adı:")
+
+    def test_rule_applies_to_every_job_in_every_workflow_file(self):
+        # İkinci iş adsız → yalnız o iş kırmızı; iş akışı dosyasındaki ilk iş yeşil kalır.
+        files = dict(GOOD_FILES)
+        files[".github/workflows/checks.yml"] = GOOD_CHECKS + "  ek-is:\n    runs-on: ubuntu-24.04\n    steps:\n      - run: echo\n"
+        problems = run(files)
+        self.assertRed(problems, "iş adı: `ek-is`")
+        self.assertFalse(any("iş adı: `gates`" in p for p in problems), problems)
+        files = dict(GOOD_FILES)
+        files[".github/workflows/security.yml"] = GOOD_SECURITY.replace("    name: scan\n", "")
+        self.assertRed(run(files), "security.yml")
 
 
 if __name__ == "__main__":
