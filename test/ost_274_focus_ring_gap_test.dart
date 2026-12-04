@@ -322,6 +322,7 @@ int _semanticsCount(WidgetTester t) {
     });
   }
 
+  // ignore: deprecated_member_use
   walk(t.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!);
   return n;
 }

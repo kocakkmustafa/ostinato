@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show BoxParentData, RenderShiftedBox;
 
 import 'ostinato_theme.dart';
 import '../app_theme.dart';
@@ -486,6 +487,99 @@ class _FocusRingState extends State<FocusRing> {
         child: widget.child,
       ),
     );
+  }
+}
+
+/// OST-274: odak halkası komşu metni örtmesin. [FocusRing] 3 px'i öğenin
+/// İÇİNDE çizer; öğe kenarında içerik 0 px'teyse halka ilk/son harfi örter.
+/// Çözüm yalnız YATAY ve yerleşimi kaydırmaz: `FocusBleed(child: FocusRing(
+/// child: InkWell(child: FocusBleed.inset(içerik))))` — öğe (InkWell + halka)
+/// sağa ve sola [extent] px dışa büyür, içerik [extent] px dolguyla AYNI piksel
+/// konumunda kalır. Halka hâlâ öğenin içindedir (D5 ölçüsü aynı); metinle halka
+/// iç kenarı arası `extent − 3` px olur.
+///
+/// Kendi boyutu çocuğun boyutundan yatayda 2 × [extent] küçüktür: üst öğe için
+/// düzen eskisiyle aynıdır. Dokunma alanı eski dikdörtgenle aynıdır (dışa taşan
+/// bant dokunmaya katılmaz, yani küçülme de büyüme de yok); anlam (semantics)
+/// dikdörtgeni yatayda en çok 2 × [extent] genişler. Dikeyde hiçbir şey
+/// değişmez (satırlar bitişik; dikey taşma komşunun üstüne biner). Çizim
+/// kırpılmaz: taşan bant için üst öğede en az [extent] px boşluk bulunmalıdır.
+class FocusBleed extends StatelessWidget {
+  const FocusBleed({super.key, required this.child});
+
+  final Widget child;
+
+  /// Taşma payı: halka (3 px) + ≥ 2 px boşluk.
+  static const double extent = 5;
+
+  /// [FocusBleed] içindeki öğenin (`InkWell`) çocuğuna yatay dolgu: içerik
+  /// eski konumunda kalır.
+  static Widget inset(Widget content) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: extent),
+    child: content,
+  );
+
+  @override
+  Widget build(BuildContext context) => _FocusBleedBox(child: child);
+}
+
+class _FocusBleedBox extends SingleChildRenderObjectWidget {
+  const _FocusBleedBox({required super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderFocusBleed();
+}
+
+class _RenderFocusBleed extends RenderShiftedBox {
+  _RenderFocusBleed() : super(null);
+
+  static const double _b = FocusBleed.extent;
+
+  @override
+  void performLayout() {
+    final c = constraints;
+    final child = this.child!;
+    child.layout(
+      BoxConstraints(
+        minWidth: c.minWidth + 2 * _b,
+        maxWidth: c.hasBoundedWidth ? c.maxWidth + 2 * _b : double.infinity,
+        minHeight: c.minHeight,
+        maxHeight: c.maxHeight,
+      ),
+      parentUsesSize: true,
+    );
+    size = c.constrain(Size(child.size.width - 2 * _b, child.size.height));
+    (child.parentData! as BoxParentData).offset = const Offset(-_b, 0);
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) =>
+      math.max(0, (child?.getMinIntrinsicWidth(height) ?? 0) - 2 * _b);
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      math.max(0, (child?.getMaxIntrinsicWidth(height) ?? 0) - 2 * _b);
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      child?.getMinIntrinsicHeight(width + 2 * _b) ?? 0;
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      child?.getMaxIntrinsicHeight(width + 2 * _b) ?? 0;
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final c = constraints;
+    final s = child!.getDryLayout(
+      BoxConstraints(
+        minWidth: c.minWidth + 2 * _b,
+        maxWidth: c.hasBoundedWidth ? c.maxWidth + 2 * _b : double.infinity,
+        minHeight: c.minHeight,
+        maxHeight: c.maxHeight,
+      ),
+    );
+    return c.constrain(Size(s.width - 2 * _b, s.height));
   }
 }
 
