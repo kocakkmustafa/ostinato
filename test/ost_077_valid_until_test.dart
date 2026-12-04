@@ -21,6 +21,7 @@ import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/course_access.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -317,5 +318,47 @@ void main() {
       findsOneWidget,
     );
     await down(t, a);
+  });
+
+  group('v1CommonFreeLevel (free-scope line source)', () {
+    test('the shipped map: one common free level', () {
+      expect(v1CommonFreeLevel(paidFeaturesAvailable: true), 1);
+    });
+    test('sales closed or no course: no level', () {
+      expect(v1CommonFreeLevel(paidFeaturesAvailable: false), isNull);
+      expect(
+        v1CommonFreeLevel(paidFeaturesAvailable: true, freeStages: const {}),
+        isNull,
+      );
+    });
+    test('courses that disagree: no level', () {
+      expect(
+        v1CommonFreeLevel(
+          paidFeaturesAvailable: true,
+          freeStages: const {
+            'gtr': {'s1'},
+            'ear': {'s2'},
+          },
+        ),
+        isNull,
+      );
+    });
+    test('a course with two free stages, none, or a bad id: no level', () {
+      for (final stages in const [
+        {'s1', 's2'},
+        <String>{},
+        {'s'},
+        {'x1'},
+      ]) {
+        expect(
+          v1CommonFreeLevel(
+            paidFeaturesAvailable: true,
+            freeStages: {'gtr': stages},
+          ),
+          isNull,
+          reason: '$stages',
+        );
+      }
+    });
   });
 }
