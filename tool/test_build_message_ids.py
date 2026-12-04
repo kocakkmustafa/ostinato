@@ -401,11 +401,11 @@ class IdsFilePruneTest(unittest.TestCase):
                       '--ids-file', str(self._ids_file('a1', 'b1')))
 
     def test_cluster_c_id_is_never_pruned_even_with_every_cluster_selected(self) -> None:
-        self._refused('cluster C', '--prune', '--clusters', 'A,B,D', '--ids-file',
+        self._refused('cluster C (never pruned)', '--prune', '--clusters', 'A,B,D', '--ids-file',
                       str(self._ids_file('a1', 'c1')))
 
     def test_cluster_d_question_id_is_never_pruned(self) -> None:
-        self._refused('cluster D?', '--prune', '--clusters', 'A,B,D', '--ids-file',
+        self._refused('cluster D? (never pruned)', '--prune', '--clusters', 'A,B,D', '--ids-file',
                       str(self._ids_file('q1')))
 
     def test_duplicate_id_is_refused(self) -> None:
