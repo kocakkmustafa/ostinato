@@ -33,6 +33,15 @@ Uri storeSubscriptionsUri(TargetPlatform platform) => Uri.parse(
       : 'https://apps.apple.com/account/subscriptions',
 );
 
+/// The store's own refund request page (OST-077, OST-230 note): Apple's
+/// "report a problem" page, Google Play's refund help page. A purchase is made
+/// in the store, so the refund is asked there; the store decides the outcome.
+Uri storeRefundUri(TargetPlatform platform) => Uri.parse(
+  platform == TargetPlatform.android
+      ? 'https://support.google.com/googleplay/answer/2479637'
+      : 'https://reportaproblem.apple.com/',
+);
+
 /// Opens [storeSubscriptionsUri] for the theme's platform from the account
 /// page. A store or browser that cannot be opened shows Core's translated
 /// notice; it never throws. [open] is replaced only by tests.
@@ -591,6 +600,17 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
               child: Text(_text(MotionAccountString.privacyPolicyTitle)),
             ),
             Text(_text(MotionAccountString.subscriptionDisclosure)),
+            // OST-077 / OST-230: refunds are asked in the store; information
+            // only, it changes neither the price nor the plan terms.
+            Text(uiText(context, MembershipCopy.refundGuide)),
+            TextButton(
+              key: const Key('ostinato-refund-link'),
+              onPressed: () => _open(
+                storeRefundUri(Theme.of(context).platform),
+                MotionAccountString.linkOpenFailed,
+              ),
+              child: Text(uiText(context, MembershipCopy.refundLink)),
+            ),
           ],
         ),
       ),
