@@ -197,7 +197,8 @@ class PruneTest(unittest.TestCase):
         out = ids.prune_catalog(text, {'b2', 'zz'})
         self.assertEqual(json.loads(out)['messages'], {'a1': 'Eins', 'c3': 'Drei'})
         self.assertTrue(out.endswith('\n'))
-        self.assertEqual(out, json.dumps(json.loads(out), ensure_ascii=False, indent=2) + '\n')
+        # OST-272 (H-48): katalog biçimi artık satır başına bir mesaj, girintisiz.
+        self.assertEqual(out, ids.dump_catalog(json.loads(out)))
 
     def test_prune_approved_drops_dead_hashes_and_keeps_format(self) -> None:
         text = json.dumps({'$why': 'Neden', 'approved': {'a1': {'etiket': 'ders'}, 'b2': {'etiket': 'kisit'}}},
