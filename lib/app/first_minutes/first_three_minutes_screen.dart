@@ -426,43 +426,49 @@ class _ChoiceCard extends StatelessWidget {
       onTap: onTap,
       child: Material(
         color: Colors.transparent,
-        child: InkWell(
+        child: FocusRing(
           borderRadius: BorderRadius.circular(18),
-          onTap: onTap,
-          child: Ink(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: p.controlSurface,
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: p.glassBorder),
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 56),
-              child: Row(
-                children: <Widget>[
-                  Icon(icon, size: 28, color: p.ink),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          title,
-                          style: hankenText(size: 17, weight: FontWeight.w600),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          body,
-                          style: hankenText(
-                            size: 13.5,
-                            height: 1.45,
-                            color: p.textBody,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(18),
+            onTap: onTap,
+            child: Ink(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: p.controlSurface,
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: p.glassBorder),
+              ),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 56),
+                child: Row(
+                  children: <Widget>[
+                    Icon(icon, size: 28, color: p.ink),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: <Widget>[
+                          Text(
+                            title,
+                            style: hankenText(
+                              size: 17,
+                              weight: FontWeight.w600,
+                            ),
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 4),
+                          Text(
+                            body,
+                            style: hankenText(
+                              size: 13.5,
+                              height: 1.45,
+                              color: p.textBody,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
