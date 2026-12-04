@@ -1,9 +1,17 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_locale.dart';
+import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/audio/mic_permission_gate.dart';
+import 'package:ostinato/app/design/widgets.dart';
 import 'package:ostinato/app/first_minutes/first_minutes_controller.dart';
+import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
+import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
+
+import 'support/localized_widget_ready.dart';
 
 /// OST-276: ilk dakikalar akışında mikrofon izin DURUMU sorgusu takılmamalı.
 ///
@@ -83,7 +91,7 @@ void main() {
     await tester.pump(timeoutPlus);
     expect(c.voiceBusy, isFalse);
     expect(rig.statusCalls, 1);
-    c.voiceOutcome = VoiceOutcome.none; // ekran düğmeyi yeniden gösterirse
+    c.chooseVoice(); // ekran: Geri → "Use your voice" (sonuç none)
     unawaited(c.requestVoice());
     await tester.pump();
     expect(rig.statusCalls, 2, reason: 'kilit yok: taze sorgu');
@@ -146,6 +154,51 @@ void main() {
       await tester.pump();
       expect(c.voiceOutcome, VoiceOutcome.granted);
       expect(rig.requestCalls, 1);
+    },
+  );
+  testWidgets(
+    'ekran: zaman aşımında mevcut "reddedildi" metni + devam düğmesi, '
+    'Geri ile taze sorgu',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          supportedLocales: appSupportedLocales,
+          localizationsDelegates: appLocalizationsDelegates,
+          theme: OstinatoThemes.forBrightness(Brightness.light),
+          home: FirstThreeMinutesScreen(
+            onOpenLibrary: () {},
+            portBuilder: (_) => null,
+          ),
+        ),
+      );
+      await waitForLocalizedFixture(
+        tester,
+        languageTag: 'en',
+        anchor: find.byKey(const Key('fm-choice-title')),
+        reason: 'first minutes',
+      );
+      await tester.tap(find.byKey(const Key('fm-choice-voice')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('fm-voice-allow')));
+      await tester.pump();
+      expect(rig.statusCalls, 1);
+      await tester.pump(timeoutPlus);
+      expect(find.byKey(const Key('fm-voice-fallback')), findsOneWidget);
+      expect(
+        find.text(FirstMinutesCopy.voiceDenied.$1),
+        findsOneWidget,
+        reason: 'mevcut metin, yeni metin yok',
+      );
+      expect(rig.requestCalls, 0);
+      await tester.tap(find.byKey(const Key('first-minutes-back')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('fm-choice-voice')));
+      await tester.pump();
+      final allow = tester.widget<PrimaryButton>(
+        find.byKey(const Key('fm-voice-allow')),
+      );
+      expect(allow.onPressed, isNotNull, reason: 'düğme kilitli kalmadı');
     },
   );
 }
