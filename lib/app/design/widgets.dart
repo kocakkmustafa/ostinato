@@ -535,19 +535,19 @@ class _RenderFocusBleed extends RenderShiftedBox {
 
   static const double _b = FocusBleed.extent;
 
+  /// Çocuğa verilen kısıt: yatayda 2 × [FocusBleed.extent] geniş, dikeyde aynı.
+  static BoxConstraints _inner(BoxConstraints c) => BoxConstraints(
+    minWidth: c.minWidth + 2 * _b,
+    maxWidth: c.hasBoundedWidth ? c.maxWidth + 2 * _b : double.infinity,
+    minHeight: c.minHeight,
+    maxHeight: c.maxHeight,
+  );
+
   @override
   void performLayout() {
     final c = constraints;
     final child = this.child!;
-    child.layout(
-      BoxConstraints(
-        minWidth: c.minWidth + 2 * _b,
-        maxWidth: c.hasBoundedWidth ? c.maxWidth + 2 * _b : double.infinity,
-        minHeight: c.minHeight,
-        maxHeight: c.maxHeight,
-      ),
-      parentUsesSize: true,
-    );
+    child.layout(_inner(c), parentUsesSize: true);
     size = c.constrain(Size(child.size.width - 2 * _b, child.size.height));
     (child.parentData! as BoxParentData).offset = const Offset(-_b, 0);
   }
@@ -570,17 +570,15 @@ class _RenderFocusBleed extends RenderShiftedBox {
 
   @override
   Size computeDryLayout(BoxConstraints constraints) {
-    final c = constraints;
-    final s = child!.getDryLayout(
-      BoxConstraints(
-        minWidth: c.minWidth + 2 * _b,
-        maxWidth: c.hasBoundedWidth ? c.maxWidth + 2 * _b : double.infinity,
-        minHeight: c.minHeight,
-        maxHeight: c.maxHeight,
-      ),
-    );
-    return c.constrain(Size(s.width - 2 * _b, s.height));
+    final s = child!.getDryLayout(_inner(constraints));
+    return constraints.constrain(Size(s.width - 2 * _b, s.height));
   }
+
+  @override
+  double? computeDryBaseline(
+    BoxConstraints constraints,
+    TextBaseline baseline,
+  ) => child?.getDryBaseline(_inner(constraints), baseline);
 }
 
 /// Birincil eylem düğmesi — koyu, tam-genişlik.
