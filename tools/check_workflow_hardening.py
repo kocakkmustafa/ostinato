@@ -21,6 +21,12 @@ KURALLAR (her `.github/workflows/*.yml` için; yorum satırları sayılmaz):
      `restore-keys` YOK: önek yedeği eski önbelleği geri yükler; Core (motion-core) git pin'i değişince
      yeni pin orada bulunmaz ve `flutter pub get --enforce-lockfile` çıkış 65 verir. Yalnız kilit özetleri
      birebir aynıysa (tam anahtar) geri yüklenir. Pub'la ilgisiz önbellekler (ör. rust-hook-*) bu kuralın dışındadır.
+  9. (OST-267) Gradle önbelleği (`actions/cache`, `path`inde `.gradle`) adımında `restore-keys` YOK (aynı ders: önek
+     yedeği bayat bağımlılık geri yükler); `key` Gradle sarmalayıcı özelliklerini, `pubspec.lock`'u, `*.gradle.kts`'yi ve
+     (iş akışında varsa) Flutter sürümünü kapsar; `android-release-build` işi böyle bir adım taşır.
+ 10. (OST-267 + EK ŞART) `tools/ci_net_retry.py` YALNIZ salt bağımlılık çözme (ön-çözme, `ciResolveAll`) adımında kullanılır;
+     appbundle/derleme/test komutları (flutter build/test, :app:…, assemble*, bundle*) bu sarmalayıcıyla SARILMAZ:
+     yeniden deneme test ya da derleme kırmızısını yeşile çeviremesin.
 Depo dosyaları:
   5. `.github/dependabot.yml` (version 2, `github-actions` ekosistemi, her giriş `schedule`lı),
      `.github/CODEOWNERS` (yalnız `@tutamaç` sahipleri; e-posta yok), `SECURITY.md` (e-posta yok),
@@ -181,6 +187,84 @@ def pub_cache_restore_keys(rel, lines):
     return problems
 
 
+GRADLE_PATH = re.compile(r"\.gradle\b")
+FLUTTER_VERSION = re.compile(r"""flutter-version\s*:\s*['"]?([0-9][^\s'"#]*)""")
+KEY_KEY = re.compile(r"""(?:^|[\s{,])['"]?key['"]?\s*:\s*(.*)$""")
+
+
+def _cache_steps(lines, path_rx):
+    """`actions/cache` adımları (yolu path_rx'e uyan): [[(no, satır), …], …]."""
+    out = []
+    for step in steps_of(lines):
+        if not any(re.search(r"\buses\s*:\s*['\"]?actions/cache\b", s) for _, s in step):
+            continue
+        for k, (_, s) in enumerate(step):
+            m = PATH_KEY.search(s)
+            if m and path_rx.search("\n".join([m.group(1)] + [t for _, t in block_after(step, k, indent_of(s))])):
+                out.append(step)
+                break
+    return out
+
+
+def gradle_cache(rel, lines):
+    """Kural 9: Gradle önbelleği — yedek yok, anahtar kapsamı tam, android işinde var → [(yer, ileti)]."""
+    problems = []
+    versions = [m.group(1) for _, l in lines for m in [FLUTTER_VERSION.search(l)] if m]
+    for step in _cache_steps(lines, GRADLE_PATH):
+        for n, s in step:
+            if RESTORE_KEYS_KEY.search(re.sub(r"\s#.*$", "", s)):
+                problems.append((f"{rel}:{n}", "Gradle önbelleği adımında `restore-keys` yedeği yasak (OST-267): önek "
+                                 "yedeği bayat bağımlılık geri yükler; yalnız tam anahtar geri yükler"))
+        key = " ".join(m.group(1) for _, s in step for m in [KEY_KEY.search(s)] if m)
+        where = f"{rel}:{step[0][0]}"
+        for need, why in (("gradle-wrapper.properties", "Gradle sürümü"), ("pubspec.lock", "bağımlılık kilidi"),
+                          (".gradle.kts", "`*.gradle.kts` derleme betikleri")):
+            if need not in key:
+                problems.append((where, f"Gradle önbelleği `key`i `{need}` ({why}) kapsamıyor: bayat önbellek yeni "
+                                 "sürümde yanlış geri yüklenir"))
+        for v in versions[:1]:
+            if v not in key:
+                problems.append((where, f"Gradle önbelleği `key`i Flutter sürümünü (`{v}`) içermiyor: SDK değişince "
+                                 "önbellek tazelenmez"))
+    for k, (n, l) in enumerate(lines):
+        if re.match(r"^  android-release-build:\s*$", l):
+            if not _cache_steps(block_after(lines, k, 2), GRADLE_PATH):
+                problems.append((f"{rel}:{n}", "`android-release-build` işinde Gradle önbellek adımı yok (OST-267)"))
+    return problems
+
+
+#: Derleme/test komut kalıpları: `ci_net_retry` ile AYNI adımda bulunamaz.
+BUILD_OR_TEST = re.compile(r"flutter\s+(?:build|test)\b|appbundle|:app:|\bassemble\w*|\bbundle\w*|testDebugUnitTest|"
+                           r"\bconnectedAndroidTest\b")
+
+
+RESOLVE_COMMAND = re.compile(r"python3 tools/ci_net_retry\.py -- android/gradlew -p android "
+                             r"-I \.\./tools/ci_resolve_all\.init\.gradle\.kts ciResolveAll --console=plain")
+
+
+def ci_net_retry_scope(rel, lines):
+    """Kural 10: `ci_net_retry` yalnız `ciResolveAll` ön-çözme adımında; derleme/test adımında YOK → [(yer, ileti)]."""
+    problems = []
+    for step in steps_of(lines):
+        body = "\n".join(re.sub(r"\s#.*$", "", s) for _, s in step)
+        if "ci_net_retry" not in body:
+            continue
+        where = f"{rel}:{step[0][0]}"
+        # İzin listesi: sarılan komut TAM bu çözme komutudur (ek hedef/sözcük yok: `ciResolveAll build` vb. geçmez).
+        for line in body.splitlines():
+            if "ci_net_retry" in line and not RESOLVE_COMMAND.fullmatch(line.strip()):
+                problems.append((where, "`ci_net_retry` yalnız ön-çözme komutunu sarar: tam olarak "
+                                 "`python3 tools/ci_net_retry.py -- android/gradlew -p android -I "
+                                 "../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain` (ek hedef/sözcük yok)"))
+        if "ciResolveAll" not in body:
+            problems.append((where, "`ci_net_retry` yalnız ön-çözme adımında (`ciResolveAll`) kullanılır; bu adım "
+                             "ön-çözme değil (yeniden deneme derleme/test kırmızısını yeşile çevirmemeli)"))
+        if BUILD_OR_TEST.search(body):
+            problems.append((where, "`ci_net_retry` appbundle/derleme/test komutunu SARAMAZ; yalnız ön-çözme adımında "
+                             "kullanılır (yeniden deneme kırmızıyı yeşile çevirmemeli)"))
+    return problems
+
+
 def check_workflow(rel, text):
     """Tek iş akışı dosyası için sorun listesi [(yer, ileti)]."""
     problems = []
@@ -210,6 +294,8 @@ def check_workflow(rel, text):
                 problems.append((f"{rel}:{n}", f"yasak kalıp {what} (muafiyet yok)"))
 
     problems += pub_cache_restore_keys(rel, lines)
+    problems += gradle_cache(rel, lines)
+    problems += ci_net_retry_scope(rel, lines)
 
     # (ayrıştırma) PyYAML varsa gerçek YAML; her durumda: tırnaksız `name:` değerinde `: ` yok
     # (GitHub bunu geçersiz sayar ve tüm iş akışı hiç koşmaz — security.yml'de yakalandı).
