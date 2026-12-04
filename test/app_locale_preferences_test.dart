@@ -419,8 +419,9 @@ void main() {
     // OST-270 adds 1 (SettingsCopy.progressNewerVersion, the "newer version
     // wrote your progress" notice): 11711 + 1 = 11712; OST-279 PR-1
     // (--prune --clusters A --ids-file tool/ost279/dilim-1.ids.json) removes
-    // 335 ids no source spells out: 11712 - 335 = 11377.
-    expect(appMessageIds, hasLength(11377));
+    // 335 ids no source spells out: 11712 - 335 = 11377; OST-077 adds 1
+    // (MembershipCopy.validUntil, "valid until {date}"): 11377 + 1 = 11378.
+    expect(appMessageIds, hasLength(11378));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
