@@ -198,7 +198,8 @@ class PruneTest(unittest.TestCase):
         self.assertEqual(json.loads(out)['messages'], {'a1': 'Eins', 'c3': 'Drei'})
         self.assertTrue(out.endswith('\n'))
         # OST-272 (H-48): katalog biçimi artık satır başına bir mesaj, girintisiz.
-        self.assertEqual(out, ids.dump_catalog(json.loads(out)))
+        self.assertEqual(out, json.dumps(json.loads(out), ensure_ascii=False, indent=0,
+                                         separators=(',', ':')) + '\n')
 
     def test_prune_approved_drops_dead_hashes_and_keeps_format(self) -> None:
         text = json.dumps({'$why': 'Neden', 'approved': {'a1': {'etiket': 'ders'}, 'b2': {'etiket': 'kisit'}}},
@@ -234,7 +235,10 @@ class PruneTest(unittest.TestCase):
 
     def test_prune_catalog_keeps_non_ascii_unescaped(self) -> None:
         text = json.dumps({'messages': {'a1': 'Merhaba şğı 日本語'}}, ensure_ascii=False) + '\n'
-        self.assertIn('"a1":"Merhaba şğı 日本語"', ids.prune_catalog(text, set()))
+        out = ids.prune_catalog(text, set())
+        self.assertIn('Merhaba şğı 日本語', out)  # ayırıcıdan bağımsız: \u kaçışı yok
+        self.assertNotIn('\\u', out)
+        self.assertIn('"a1":"Merhaba şğı 日本語"', out)
 
     def test_checked_in_catalogs_use_one_message_per_line_format(self) -> None:
         catalogs = sorted(ids.L10N.glob('*.json'))
