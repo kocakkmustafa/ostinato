@@ -1,9 +1,11 @@
 // OST-098 D6 — keyboard reach and order on the stage root, the practice screen
 // and the result screen. Tab, round and round from the first stop, must reach
-// EVERY enabled interactive widget on the surface (a stop "covers" a widget
-// when the focus rectangle and the widget overlap, so a Switch inside a
-// focusable list tile is covered by the tile), and the order of the stops is
-// locked: today's order is the expected order. A copy change that renames a
+// EVERY enabled interactive widget on the surface (a widget is reached when the
+// focused node at some stop is ITS OWN, not a descendant button's; a Switch
+// inside a focusable list tile counts through the tile, which toggles it), and
+// the order of the stops
+// is locked: today's order is the expected order. Scope: default state of each
+// surface, English copy, forward Tab only. A copy change that renames a
 // text label is a conscious edit of the list below. Test only; lib is
 // untouched. The two sabotage tests show the walker turns RED on a surface
 // with an unreachable target and on a reversed order.
@@ -34,9 +36,9 @@ import 'support/localized_widget_ready.dart';
 import 'support/ux_05f_rig.dart';
 
 /// One Tab stop: a readable label (nearest string key, else the text inside the
-/// focus rectangle, else a tooltip or an icon) and the enabled interactive
-/// widgets the stop covers.
-typedef _Stop = ({String label, Set<Element> covers});
+/// focus rectangle, else a tooltip or an icon) and the interactive widgets that
+/// own the focused node.
+typedef _Stop = ({String label, Set<Element> owners});
 typedef _Walk = ({List<_Stop> stops, List<String> unreached, bool wrapped});
 
 bool _interactive(Widget w) =>
@@ -119,25 +121,61 @@ Future<_Walk> _walk(WidgetTester t, {int max = 90}) async {
       wrapped = true;
       break;
     }
-    final r = node.rect;
-    final covers = <Element>{
-      for (final e in _interactives())
-        if (_rectOf(e).inflate(1).contains(r.center) ||
-            r.inflate(1).contains(_rectOf(e).center))
-          e,
-    };
     firstLabel ??= label;
-    stops.add((label: label, covers: covers));
+    stops.add((label: label, owners: _owners(node)));
   }
-  final reached = <Element>{for (final s in stops) ...s.covers};
+  final reached = <Element>{for (final s in stops) ...s.owners};
   return (
     stops: stops,
     unreached: <String>[
       for (final e in _interactives())
-        if (!reached.contains(e)) _describe(e),
+        if (!_isReached(e, reached)) _describe(e),
     ],
     wrapped: wrapped,
   );
+}
+
+/// The interactive widgets that OWN the focused node: walking up from the node,
+/// the first InkWell and what wraps it up to (not including) the next InkWell
+/// (a Material button is an InkWell inside a ButtonStyleButton). An outer card
+/// whose own focus is off (canRequestFocus: false) is therefore never counted
+/// just because a focusable button sits inside it.
+Set<Element> _owners(FocusNode node) {
+  final owners = <Element>{};
+  final ctx = node.context;
+  if (ctx == null) return owners;
+  var inks = 0;
+  var depth = 0;
+  (ctx as Element).visitAncestorElements((a) {
+    if (_interactive(a.widget)) {
+      if (a.widget is InkWell) {
+        if (inks == 1) return false;
+        inks++;
+      }
+      owners.add(a);
+    }
+    return ++depth < 60;
+  });
+  return owners;
+}
+
+/// Reached = some stop's focus node was owned by it. The one exception is a
+/// Switch inside a focusable tile (a list tile): Tab stops on the tile, which
+/// toggles it, so the tile counts for the Switch.
+bool _isReached(Element e, Set<Element> reached) {
+  if (reached.contains(e)) return true;
+  if (e.widget is Switch) {
+    Element? tile;
+    e.visitAncestorElements((a) {
+      if (a.widget is InkWell) {
+        tile = a;
+        return false;
+      }
+      return true;
+    });
+    return tile != null && reached.contains(tile);
+  }
+  return false;
 }
 
 void _expectSurface(String name, _Walk w, List<String> expected) {
@@ -362,6 +400,31 @@ void main() {
     final w = await _walk(t, max: 6);
     expect(w.unreached, hasLength(1));
     expect(w.unreached.single, contains('key=b'));
+  });
+
+  testWidgets('sabotage: a card that cannot take focus is reported even with '
+      'a focusable button inside it', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        home: Material(
+          child: InkWell(
+            key: const ValueKey<String>('card'),
+            canRequestFocus: false,
+            onTap: () {},
+            child: Center(
+              child: ElevatedButton(
+                key: const ValueKey<String>('inner'),
+                onPressed: () {},
+                child: const Text('inner'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final w = await _walk(t, max: 6);
+    expect(w.unreached, hasLength(1));
+    expect(w.unreached.single, contains('key=card'));
   });
 
   testWidgets('sabotage: a reversed numeric focus order is seen', (t) async {
