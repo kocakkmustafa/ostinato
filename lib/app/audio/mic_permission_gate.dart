@@ -24,6 +24,9 @@ abstract final class MicPermissionGate {
   static Duration quiet = const Duration(milliseconds: 800);
   static Duration timeout = const Duration(seconds: 4);
 
+  /// OST-271: how long the gate waits for `status()` (taslak: henüz uygulanmadı).
+  static Duration statusTimeout = const Duration(seconds: 3);
+
   /// Set once a grant is seen. iOS and Android end the process when the
   /// microphone permission is revoked, so it cannot go stale; while set, a
   /// tap mints and starts synchronously, exactly as before this gate.
@@ -63,6 +66,7 @@ abstract final class MicPermissionGate {
     request = _request;
     quiet = const Duration(milliseconds: 800);
     timeout = const Duration(seconds: 4);
+    statusTimeout = const Duration(seconds: 3);
     knownGranted = false;
     _pending = false;
     _handoff = null;
