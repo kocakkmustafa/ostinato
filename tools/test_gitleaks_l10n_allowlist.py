@@ -228,5 +228,40 @@ class Mutations(unittest.TestCase):
         self.assertCaught(CONFIG_TEXT.replace(m.group(0), ""), "condition AND kaldırıldı (varsayılan OR)")
 
 
+class ProcessHygiene(unittest.TestCase):
+    """CI olayı (#291 e225706b): test geçti ama iş "orphan processes" sonrası takıldı ve zaman aşımıyla İPTAL oldu.
+    Test, başlattığı hiçbir süreci (git, gitleaks, otomatik bakım/arka plan işleri) arkada BIRAKMAMALI; bırakırsa bulup
+    öldürür ve kırmızı olur (işi sessizce asmasın, nedeni görünsün)."""
+
+    def test_subprocess_environment_disables_background_git_work(self):
+        env = module_env()
+        pairs = {env[f"GIT_CONFIG_KEY_{i}"]: env[f"GIT_CONFIG_VALUE_{i}"] for i in range(int(env["GIT_CONFIG_COUNT"]))}
+        self.assertEqual(pairs.get("gc.auto"), "0")
+        self.assertEqual(pairs.get("maintenance.auto"), "false")
+        self.assertEqual(pairs.get("core.fsmonitor"), "false")
+        self.assertEqual(env.get("GIT_TERMINAL_PROMPT"), "0")
+
+    def test_stray_process_detector_sees_a_detached_process_in_the_temp_dir(self):
+        """Dedektörün kendisi kör olmasın: temp dizinini komut satırında taşıyan, oturumdan ayrılmış bir süreç bulunmalı."""
+        with tempfile.TemporaryDirectory() as tmp:
+            real = os.path.realpath(tmp)
+            p = subprocess.Popen(["python3", "-c", "import time; time.sleep(60)", real], start_new_session=True,
+                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            try:
+                found = stray_processes(real)
+                self.assertIn(p.pid, [pid for pid, _ in found], f"dedektör ayrılmış süreci görmedi: {found}")
+            finally:
+                p.kill()
+                p.wait()
+            self.assertEqual([pid for pid, _ in stray_processes(real) if pid == p.pid], [])
+
+    def test_scan_leaves_no_process_behind(self):
+        """Gerçek tarama (git init/commit + gitleaks) sonrası temp dizinine bağlı süreç kalmaz."""
+        before = set(pid for pid, _ in stray_processes(tempfile.gettempdir()))
+        self.assertEqual(scan({"assets/l10n/pos.json": fixtures()["assets/l10n/pos.json"][0]}, CONFIG_TEXT), [])
+        left = [(pid, cmd) for pid, cmd in stray_processes(tempfile.gettempdir()) if pid not in before]
+        self.assertEqual(left, [], f"testten artık süreç kaldı: {left}")
+
+
 if __name__ == "__main__":
     unittest.main()
