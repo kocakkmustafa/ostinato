@@ -1,0 +1,33 @@
+name: commit-kimligi
+
+# OST-280 (KARAR H-54). PR'ın GETİRDİĞİ her commit'in yazar VE işleyen adresi
+# .github/commit-kimligi-izinli.txt'te (yalnız noreply adresleri) değilse KIRMIZI.
+# Yalnız Python stdlib + git; üçüncü taraf eylem yok. Var olan geçmişe bakmaz (base..head).
+# Liste PR TABANINDAN okunur (PR kendi listesini gevşetemez); tabanda yoksa önyükleme (günlükte yazar).
+# Dependabot PR'larında bu kontrol bilerek kırmızıdır (H-49).
+# ARTIK RİSK: pull_request işinde iş akışı ve betik PR başından koşar; PR kapıyı kendi içinde
+# değiştirebilir. Bunu kural seti (zorunlu kontrol) ve gözden geçiren karşılar.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  commit-kimligi:
+    name: commit-kimligi
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          # base..head aralığı ve tabandaki liste için tam geçmiş gerekir (merge-base derinliği bilinmez).
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: PR'ın getirdiği commit'lerin kimliği
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 tools/check_commit_identity.py --base "$BASE" --head "$HEAD"
