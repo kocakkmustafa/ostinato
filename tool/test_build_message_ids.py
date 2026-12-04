@@ -271,5 +271,206 @@ class PruneTest(unittest.TestCase):
         self.assertEqual(ids.prune_approved(text, set()), text)
 
 
+class IdsFilePruneTest(unittest.TestCase):
+    """OST-279 PR-0: `--prune --ids-file` removes only the listed ids of the
+    SELECTED clusters. A mini repository (temp table, catalogs, approved list)
+    with the corpora faked so every cluster exists; the real files are never
+    touched."""
+
+    LIVE = ('Live', 'Canlı')
+    PAIRS = {
+        'a1': ('Gone', 'Gitti'),                     # A
+        'a2': ('Gone2', 'Gitti2'),                   # A
+        'b1': ('Gone {v0}', 'Gitti {v0}'),           # B
+        'c1': ('OnlyTest', 'SadeceTest'),            # C
+        'd1': ('Same', 'Eski'),                      # D (heir below)
+        'q1': ('OldEn', 'Canlı2'),                   # D?
+        'live': ('Live', 'Canlı'),
+        'heir': ('Same', 'Yeni'),
+    }
+
+    def setUp(self) -> None:
+        import contextlib
+        import io
+        from unittest import mock
+        self._contextlib, self._io = contextlib, io
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.id_of = {k: ids.message_id(*p) for k, p in self.PAIRS.items()}
+        plural = ids.parse(ids.TABLE.read_text('utf-8'))[1]
+        table = self.root / 'lib' / 'app' / 'app_message_ids.dart'
+        table.parent.mkdir(parents=True)
+        table.write_text(ids.render({p: self.id_of[k] for k, p in self.PAIRS.items()}, plural), 'utf-8')
+        l10n = self.root / 'assets' / 'l10n'
+        l10n.mkdir(parents=True)
+        for tag in ('de', 'en'):
+            messages = {self.id_of[k]: f'{tag}-{k}' for k in self.PAIRS}
+            (l10n / f'{tag}.json').write_text(
+                ids.dump_catalog({'schemaVersion': 1, 'locale': tag, 'messages': messages}), 'utf-8')
+        approved = self.root / 'approved.json'
+        approved.write_text(json.dumps({'approved': {self.id_of['a1']: {'etiket': 'ders'}}},
+                                       ensure_ascii=False, indent=2) + '\n', 'utf-8')
+        runtime = ids.Corpus({'Live', 'Canlı', 'Same', 'Yeni', 'Canlı2'})
+        broad = ids.Corpus({'OnlyTest', 'SadeceTest', 'Same', 'OldEn'})
+        for target, value in (('TABLE', table), ('L10N', l10n), ('APPROVED', approved),
+                              ('APP', self.root)):
+            p = mock.patch.object(ids, target, value)
+            p.start()
+            self.addCleanup(p.stop)
+        for name, value in (('build_corpora', lambda *a, **k: (runtime, broad)),
+                            ('_tracked_files', lambda: [])):
+            p = mock.patch.object(ids, name, value)
+            p.start()
+            self.addCleanup(p.stop)
+        self.table, self.l10n, self.approved = table, l10n, approved
+
+    # -- helpers -----------------------------------------------------------
+    def _snapshot(self) -> dict[str, bytes]:
+        files = [self.table, self.approved, *sorted(self.l10n.glob('*.json'))]
+        return {f.name: f.read_bytes() for f in files}
+
+    def _write(self, body: str) -> Path:
+        path = self.root / 'ids.json'
+        path.write_text(body, 'utf-8')
+        return path
+
+    def _ids_file(self, *keys: str) -> Path:
+        return self._write(json.dumps([self.id_of[k] for k in keys]))
+
+    def _run(self, *argv: str) -> tuple[int, str, str]:
+        out, err = self._io.StringIO(), self._io.StringIO()
+        code = 0
+        with self._contextlib.redirect_stdout(out), self._contextlib.redirect_stderr(err):
+            try:
+                code = ids.main(list(argv))
+            except SystemExit as e:
+                code = e.code if isinstance(e.code, int) else 1
+        return code, out.getvalue(), err.getvalue()
+
+    def _table_ids(self) -> set[str]:
+        return set(ids.parse(self.table.read_text('utf-8'))[0].values())
+
+    def _refused(self, message: str, *argv: str) -> None:
+        before = self._snapshot()
+        code, _out, err = self._run(*argv)
+        self.assertNotEqual(code, 0, argv)
+        self.assertIn(message, err)
+        self.assertEqual(self._snapshot(), before, 'a refused run writes nothing')
+
+    # -- tests -------------------------------------------------------------
+    def test_fixture_has_every_cluster(self) -> None:
+        got = ids.classify(ids.parse(self.table.read_text('utf-8'))[0], *ids.build_corpora())
+        self.assertEqual({k: sorted(v.values(), key=str) for k, v in got.items() if k != 'D'},
+                         {'A': sorted([self.id_of['a1'], self.id_of['a2']]),
+                          'B': [self.id_of['b1']], 'C': [self.id_of['c1']],
+                          'D?': [self.id_of['q1']]})
+        self.assertEqual(list(got['D'].values()), [(self.id_of['d1'], self.id_of['heir'])])
+
+    def test_subset_of_the_selected_cluster_is_pruned_intersection_not_union(self) -> None:
+        code, _out, _err = self._run('--prune', '--clusters', 'A', '--ids-file',
+                                     str(self._ids_file('a1')))
+        self.assertEqual(code, 0)
+        self.assertEqual(self._table_ids(), set(self.id_of.values()) - {self.id_of['a1']})
+        for catalog in self.l10n.glob('*.json'):
+            messages = json.loads(catalog.read_text('utf-8'))['messages']
+            self.assertNotIn(self.id_of['a1'], messages, catalog.name)
+            self.assertEqual(len(messages), len(self.PAIRS) - 1, catalog.name)
+            self.assertIn(self.id_of['a2'], messages, 'a2 is cluster A but not listed: stays')
+        self.assertEqual(json.loads(self.approved.read_text('utf-8'))['approved'], {},
+                         'the dead approved hash of the pruned id goes too')
+
+    def test_catalog_layout_stays_one_message_per_line_after_a_subset_prune(self) -> None:
+        code, _o, _e = self._run('--prune', '--clusters', 'A', '--ids-file',
+                                 str(self._ids_file('a2')))
+        self.assertEqual(code, 0)
+        for catalog in self.l10n.glob('*.json'):
+            text = catalog.read_text('utf-8')
+            self.assertNotIn(self.id_of['a2'], json.loads(text)['messages'], catalog.name)
+            self.assertEqual(text, ids.dump_catalog(json.loads(text)), catalog.name)
+
+    def test_two_clusters_and_several_ids(self) -> None:
+        code, _o, _e = self._run('--prune', '--clusters', 'A,B,D', '--ids-file',
+                                 str(self._ids_file('a2', 'b1', 'd1')))
+        self.assertEqual(code, 0)
+        self.assertEqual(self._table_ids(),
+                         set(self.id_of.values()) - {self.id_of[k] for k in ('a2', 'b1', 'd1')})
+
+    def test_id_outside_the_selected_clusters_is_refused(self) -> None:
+        self._refused('not in the selected clusters', '--prune', '--clusters', 'A',
+                      '--ids-file', str(self._ids_file('a1', 'b1')))
+
+    def test_cluster_c_id_is_never_pruned_even_with_every_cluster_selected(self) -> None:
+        self._refused('cluster C', '--prune', '--clusters', 'A,B,D', '--ids-file',
+                      str(self._ids_file('a1', 'c1')))
+
+    def test_cluster_d_question_id_is_never_pruned(self) -> None:
+        self._refused('cluster D?', '--prune', '--clusters', 'A,B,D', '--ids-file',
+                      str(self._ids_file('q1')))
+
+    def test_duplicate_id_is_refused(self) -> None:
+        self._refused('duplicate', '--prune', '--clusters', 'A', '--ids-file',
+                      str(self._ids_file('a1', 'a1')))
+
+    def test_unknown_id_is_refused(self) -> None:
+        path = self._write(json.dumps(['0123456789abcdef']))
+        self._refused('unknown id', '--prune', '--clusters', 'A', '--ids-file', str(path))
+
+    def test_broken_files_are_refused(self) -> None:
+        cases = {
+            'empty': ('[]', 'empty'),
+            'zero bytes': ('', 'not valid JSON'),
+            'not json': ('{oops', 'not valid JSON'),
+            'object': ('{"ids": []}', 'must be a JSON array'),
+            'number': ('[1]', 'not a 16-digit hex id'),
+            'short hex': ('["abc"]', 'not a 16-digit hex id'),
+            'upper hex': ('["0123456789ABCDEF"]', 'not a 16-digit hex id'),
+        }
+        for name, (body, message) in cases.items():
+            with self.subTest(name):
+                self._refused(message, '--prune', '--clusters', 'A', '--ids-file',
+                              str(self._write(body)))
+
+    def test_missing_file_is_refused(self) -> None:
+        self._refused('cannot read', '--prune', '--clusters', 'A', '--ids-file',
+                      str(self.root / 'nope.json'))
+
+    def test_ids_file_needs_clusters(self) -> None:
+        self._refused('needs --clusters', '--prune', '--ids-file', str(self._ids_file('a1')))
+
+    def test_without_ids_file_the_old_behaviour_is_the_same(self) -> None:
+        code, _o, _e = self._run('--prune', '--clusters', 'A')
+        self.assertEqual(code, 0)
+        self.assertEqual(self._table_ids(),
+                         set(self.id_of.values()) - {self.id_of['a1'], self.id_of['a2']})
+        before = self._snapshot()
+        code, _o, err = self._run('--prune')
+        self.assertNotEqual(code, 0)
+        self.assertIn('--prune removes nothing unless', err)
+        self.assertEqual(self._snapshot(), before)
+
+    def test_dry_run_with_ids_file_reports_and_writes_nothing(self) -> None:
+        before = self._snapshot()
+        code, out, _e = self._run('--prune', '--dry-run', '--clusters', 'A', '--ids-file',
+                                  str(self._ids_file('a1')))
+        self.assertEqual(code, 0)
+        self.assertEqual(self._snapshot(), before)
+        report = json.loads(out)
+        self.assertEqual((report['dryRun'], report['wouldRemove'], report['selectedClusters']),
+                         (True, 1, ['A']))
+        self.assertEqual(report['tableAfter'], len(self.PAIRS) - 1)
+
+    def test_dry_run_still_validates_the_ids_file(self) -> None:
+        self._refused('not in the selected clusters', '--prune', '--dry-run', '--clusters', 'A',
+                      '--ids-file', str(self._ids_file('b1')))
+
+    def test_select_ids_is_the_intersection(self) -> None:
+        classes = {'A': {('a', 'a'): 'a1', ('x', 'x'): 'a2'}, 'B': {}, 'C': {('c', 'c'): 'c1'},
+                   'D': {}, 'D?': {}}
+        self.assertEqual(ids.select_ids(classes, {'A'}, ['a1']), {'a1'})
+        with self.assertRaises(ValueError):
+            ids.select_ids(classes, {'A'}, ['c1'])
+
+
 if __name__ == '__main__':
     unittest.main()
