@@ -426,6 +426,36 @@ def check_toml_exemptions(root, today):
     return problems
 
 
+GITLEAKS_L10N_TEST = "tools/test_gitleaks_l10n_allowlist.py"
+
+
+def gitleaks_l10n_test_step_problems(live):
+    """OST-272 (H-51): l10n muafiyetini sınayan test CI'da ATLANMADAN koşar. gitleaks ikilisi yalnız security.yml
+    `gitleaks` işinde vardır (gates-py'de yoktur; orada test atlanır) → yetkili koşu burasıdır: taramadan SONRA ayrı adım,
+    `GITLEAKS_BIN` (indirilen ikili) ve `GITLEAKS_REQUIRED: "1"` (ikili yoksa KIRMIZI, atlama yok). `live` = yorumsuz metin."""
+    where = ".github/workflows/security.yml"
+    lines = live.splitlines()
+    idx = next((i for i, l in enumerate(lines) if GITLEAKS_L10N_TEST in l), None)
+    if idx is None:
+        return [(where, f"gitleaks l10n muafiyet testi CI'da koşmuyor (`{GITLEAKS_L10N_TEST}` adımı yok)")]
+    start = idx
+    while start > 0 and not re.match(r"^\s*-\s", lines[start]):
+        start -= 1
+    end = idx + 1
+    while end < len(lines) and not re.match(r"^\s*-\s", lines[end]):
+        end += 1
+    step = "\n".join(lines[start:end])
+    out = []
+    scan_at = next((i for i, l in enumerate(lines) if re.search(r"gitleaks\s+(git|detect)\b", l)), None)
+    if scan_at is not None and start < scan_at:
+        out.append((where, "gitleaks l10n muafiyet testi gitleaks taramasından SONRA ayrı adım olarak koşmalı"))
+    if not re.search(r"GITLEAKS_REQUIRED:\s*[\"']?1[\"']?\s*$", step, re.M):
+        out.append((where, "gitleaks l10n muafiyet testi adımında `GITLEAKS_REQUIRED: \"1\"` yok (ikili yoksa ATLAR, KIRMIZI olmaz)"))
+    if not re.search(r"GITLEAKS_BIN:\s*\S*gitleaks\S*\s*$", step, re.M):
+        out.append((where, "gitleaks l10n muafiyet testi adımında `GITLEAKS_BIN` (indirilen ikili) yok"))
+    return out
+
+
 def check_repo_files(root):
     problems = []
 
@@ -485,6 +515,7 @@ def check_repo_files(root):
                           (r"fetch-depth:\s*0\b", "gitleaks tam geçmişi görmüyor (fetch-depth: 0 yok)")):
             if not re.search(need, live):
                 problems.append((".github/workflows/security.yml", why))
+        problems += gitleaks_l10n_test_step_problems(live)
     return problems
 
 
