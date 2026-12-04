@@ -417,8 +417,10 @@ void main() {
     // refundLink): 11704 + 2 = 11706; OST-080 adds the 5 ear weak-point card
     // pairs (EarWeakPointsCopy; commit 815f2651): 11706 + 5 = 11711;
     // OST-270 adds 1 (SettingsCopy.progressNewerVersion, the "newer version
-    // wrote your progress" notice): 11711 + 1 = 11712.
-    expect(appMessageIds, hasLength(11712));
+    // wrote your progress" notice): 11711 + 1 = 11712; OST-279 PR-1
+    // (--prune --clusters A --ids-file tool/ost279/dilim-1.ids.json) removes
+    // 335 ids no source spells out: 11712 - 335 = 11377.
+    expect(appMessageIds, hasLength(11377));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
