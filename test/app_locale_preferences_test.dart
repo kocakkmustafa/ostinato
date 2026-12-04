@@ -415,8 +415,10 @@ void main() {
     // reset/quarantine ids (11730); OST-137 (--prune --clusters D) removes 26
     // older-version ids (11730 - 26 = 11704); OST-230 adds 2 (refundGuide,
     // refundLink): 11704 + 2 = 11706; OST-080 adds the 5 ear weak-point card
-    // pairs (EarWeakPointsCopy; commit 815f2651): 11706 + 5 = 11711.
-    expect(appMessageIds, hasLength(11711));
+    // pairs (EarWeakPointsCopy; commit 815f2651): 11706 + 5 = 11711;
+    // OST-270 adds 1 (SettingsCopy.progressNewerVersion, the "newer version
+    // wrote your progress" notice): 11711 + 1 = 11712.
+    expect(appMessageIds, hasLength(11712));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
