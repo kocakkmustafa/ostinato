@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "OST-127 boyut bütçesi tabanı (H-36 + ek 1). T1 = release/1.0.2+11 (4f399e7f), T2 = main (817e595e). CI okunan satırların T2 değeri CI release işlerinin ölçümüdür (source=ci). l10n_total ve ios.runner_app_total T2 değerleri H-48 kompakt katalog biçimi sonrası CI ölçümüyle aşağı çekildi (PR #273, run 47245268163: Android işi 144746833156, iOS işi 144746833085); diğer CI satırlarının T2 değeri önceki CI ölçümünde (run 47203147795) kaldı, hepsi tavan altında. T1 ve yerel indirme satırları yerel ölçümdür. Tavan kuraldan yeniden hesaplanır; elle yükseltmek KIRMIZI. iOS Runner.app artık kural tavanının altında; istisna kaydı yok. Yerel/H1 ölçülen Android indirme satırları (measured_in=local) CI'da okunmaz; bugünkü T2 değerleri kural tavanını AŞIYOR ve KAYITSIZ: istisna yazılmadı, karar Orchestration'da. Ayrıntı: docs/gates/BOYUT-BUTCE.md.",
+  "note": "OST-127 boyut bütçesi tabanı (H-36 + ek 1). T1 = release/1.0.2+11 (4f399e7f), T2 = main (817e595e). CI okunan satırların T2 değeri CI release işlerinin ölçümüdür (source=ci). l10n_total ve ios.runner_app_total T2 değerleri H-48 kompakt katalog biçimi sonrası CI ölçümüyle aşağı çekildi (PR #273, run 47250078413, head 5c0ecc2e, #295 dahil: Android işi 144763269926, iOS işi 144763270461); diğer CI satırlarının T2 değeri önceki CI ölçümünde (run 47203147795) kaldı, hepsi tavan altında. T1 ve yerel indirme satırları yerel ölçümdür. Tavan kuraldan yeniden hesaplanır; elle yükseltmek KIRMIZI. iOS Runner.app artık kural tavanının altında; istisna kaydı yok. Yerel/H1 ölçülen Android indirme satırları (measured_in=local) CI'da okunmaz; bugünkü T2 değerleri kural tavanını AŞIYOR ve KAYITSIZ: istisna yazılmadı, karar Orchestration'da. Ayrıntı: docs/gates/BOYUT-BUTCE.md.",
   "rows": [
     {
       "id": "android.aab_total",
@@ -86,8 +86,8 @@
       "kind": "frozen",
       "rule": "t2x1.00",
       "t1_bytes": 5487364,
-      "t2_bytes": 7371738,
-      "ceiling_bytes": 7371738,
+      "t2_bytes": 7372919,
+      "ceiling_bytes": 7372919,
       "source": "ci"
     },
     {
@@ -108,7 +108,7 @@
       "kind": "total",
       "rule": "t1x1.10",
       "t1_bytes": 78152328,
-      "t2_bytes": 85193973,
+      "t2_bytes": 85197184,
       "ceiling_bytes": 85967561,
       "source": "ci"
     },

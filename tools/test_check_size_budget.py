@@ -95,16 +95,17 @@ class ValidateBaselineTest(unittest.TestCase):
 
     def test_the_real_baseline_needs_no_exception_after_compact_l10n(self):
         # H-36 istisnası yalnız iOS Runner.app aşarken vardı; H-48 kompakt katalog
-        # biçimi sonrası CI ölçümü (85193973) kural tavanının (T1×1,10) altındadır,
+        # biçimi sonrası CI ölçümü (85197184) kural tavanının (T1×1,10) altındadır,
         # bu yüzden kayıt silindi. Yeni aşan satır çıkarsa istisna elle yazılmaz,
         # Orchestration'a gidilir (Yönetim 23:12 şart 3).
         data = json.loads(REAL_BASELINE.read_text())
         self.assertEqual(data["exceptions"], [])
         row = next(r for r in data["rows"] if r["id"] == "ios.runner_app_total")
-        self.assertEqual(row["t2_bytes"], 85193973)
+        self.assertEqual(row["t2_bytes"], 85197184)
         self.assertLessEqual(row["t2_bytes"], csb.rule_ceiling(row))
         l10n = next(r for r in data["rows"] if r["id"] == "android.l10n_total")
-        self.assertEqual((l10n["t2_bytes"], l10n["ceiling_bytes"]), (7371738, 7371738))
+        self.assertEqual((l10n["t2_bytes"], l10n["ceiling_bytes"]), (7372919, 7372919))
+        self.assertLess(l10n["ceiling_bytes"], 7426548)  # #273 öncesi ana dal tabanından düşük
 
     def test_hand_edited_ceiling_is_refused(self):
         bad = baseline()
