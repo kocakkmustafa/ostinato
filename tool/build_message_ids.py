@@ -10,6 +10,7 @@ byte for byte (--check) and can add new pairs from lesson sources.
   python3 tool/build_message_ids.py --add content/v1       # add them to the table
   python3 tool/build_message_ids.py --prune --dry-run      # list the orphan clusters A/B/C/D/D?
   python3 tool/build_message_ids.py --prune --clusters A   # OST-137: remove only the approved clusters
+  python3 tool/build_message_ids.py --prune --clusters A --ids-file ids.json   # OST-279: only the listed ids
 
 --prune looks at every git-tracked text file (the table and the generated
 catalogs excluded): JSON values and Dart literals (interpolations normalised
@@ -361,6 +362,57 @@ def prune_ids(classes: dict[str, dict], clusters: set[str]) -> set[str]:
     return drop
 
 
+ID_RE = re.compile(r'^[0-9a-f]{16}$')
+
+
+def load_ids_file(path: Path) -> list[str]:
+    """--ids-file: a JSON array of message ids (16 lowercase hex digits each).
+    Unreadable, not JSON, not an array, empty, a bad entry or a duplicate is an
+    error: a slice that cannot be read exactly must not prune anything."""
+    try:
+        raw = path.read_text('utf-8')
+    except (OSError, UnicodeDecodeError) as e:
+        raise ValueError(f'ids-file: cannot read {path}: {e}') from e
+    try:
+        data = json.loads(raw)
+    except ValueError as e:
+        raise ValueError(f'ids-file is not valid JSON: {e}') from e
+    if not isinstance(data, list):
+        raise ValueError('ids-file must be a JSON array of ids')
+    if not data:
+        raise ValueError('ids-file is empty')
+    bad = [x for x in data if not (isinstance(x, str) and ID_RE.match(x))]
+    if bad:
+        raise ValueError(f'ids-file entry {bad[0]!r} is not a 16-digit hex id')
+    dup = sorted({x for x in data if data.count(x) > 1})
+    if dup:
+        raise ValueError(f'ids-file lists a duplicate id: {dup}')
+    return data
+
+
+def select_ids(classes: dict[str, dict], clusters: set[str], wanted: list[str]) -> set[str]:
+    """The listed ids, which must ALL belong to the selected clusters (A, B, D).
+    An id of C or D? (never pruned), of an unselected cluster, or of no orphan
+    cluster at all is an error: nothing is dropped on a partial match."""
+    allowed = prune_ids(classes, clusters)  # also refuses C and D? as a cluster
+    owner: dict[str, str] = {}
+    for key, items in classes.items():
+        for value in items.values():
+            owner[value[0] if isinstance(value, tuple) else value] = key
+    errors = []
+    for mid in wanted:
+        key = owner.get(mid)
+        if key in ('C', 'D?'):
+            errors.append(f'id {mid} is in cluster {key} (never pruned)')
+        elif key is None:
+            errors.append(f'unknown id {mid} (not an orphan listed by --dry-run)')
+        elif mid not in allowed:
+            errors.append(f'id {mid} is in cluster {key}, not in the selected clusters {sorted(clusters)}')
+    if errors:
+        raise ValueError('; '.join(errors))
+    return set(wanted)
+
+
 PLURAL_ID_RE = re.compile(r'^  "([0-9a-f]{16})": \{', re.M)
 
 
@@ -439,12 +491,15 @@ def _tracked_files() -> list[str]:
     return [f for f in out.split('\0') if f]
 
 
-def prune(text: str, clusters: set[str], dry_run: bool) -> int:
-    """List (--dry-run) or remove (--clusters) table pairs nothing can look up."""
+def prune(text: str, clusters: set[str], dry_run: bool, ids_file: Path | None = None) -> int:
+    """List (--dry-run) or remove (--clusters) table pairs nothing can look up.
+    With `ids_file` only its ids are removed (OST-279): all must belong to the
+    selected clusters, checked before anything is written."""
+    wanted = load_ids_file(ids_file) if ids_file is not None else None
     pairs, _ = parse(text)
     runtime, broad = build_corpora(APP, _tracked_files(), skip={TABLE.relative_to(APP).as_posix()})
     classes = classify(pairs, runtime, broad)
-    drop = prune_ids(classes, clusters)
+    drop = prune_ids(classes, clusters) if wanted is None else select_ids(classes, clusters, wanted)
     catalogs = sorted(L10N.glob('*.json'))
     report: dict = {
         'tableBefore': len(pairs),
@@ -494,14 +549,21 @@ def main(argv: list[str] | None = None) -> int:
                     help='--prune: comma list of the approved clusters to remove (A,B,D)')
     ap.add_argument('--dry-run', action='store_true',
                     help='--prune: list every cluster, change nothing')
+    ap.add_argument('--ids-file', type=Path,
+                    help='--prune: JSON array of ids; only those are removed, and all must '
+                         'belong to the --clusters named (a slice of an approved cluster)')
     args = ap.parse_args(argv)
     text = TABLE.read_text('utf-8')
+    if args.ids_file is not None and not args.prune:
+        ap.error('--ids-file only works with --prune')
     if args.prune:
         clusters = {c for c in args.clusters.split(',') if c}
+        if args.ids_file is not None and not clusters:
+            ap.error('--ids-file needs --clusters: the clusters its ids must belong to')
         if not args.dry_run and not clusters:
             ap.error('--prune removes nothing unless --clusters names what to remove (or use --dry-run)')
         try:
-            return prune(text, clusters, args.dry_run)
+            return prune(text, clusters, args.dry_run, args.ids_file)
         except ValueError as e:
             ap.error(str(e))
     if args.check:
