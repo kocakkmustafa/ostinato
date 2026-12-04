@@ -9,6 +9,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'audio_capture_channel.dart';
 import 'audio_continuity.dart';
 import 'audio_route_state.dart';
+import 'mic_permission_gate.dart';
 import 'practice_audio_root.dart';
 
 AudioSurfaceState audioPermissionState(PermissionStatus perm) =>
@@ -115,7 +116,8 @@ final class AudioInputController implements AudioSource {
        _nativeCallTimeout = nativeCallTimeout,
        _pcmDeliveryTimeout = pcmDeliveryTimeout,
        _requestPermission =
-           requestMicrophonePermission ?? Permission.microphone.request;
+           requestMicrophonePermission ??
+           MicPermissionGate.requestForController;
 
   final AudioCaptureChannel _channel;
   final AudioRingBuffer _ring;

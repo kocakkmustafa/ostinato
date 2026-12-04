@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "pt-BR",
   "messages": {
+    "74f787f32c326744": "Exercícios que foram difíceis para você",
+    "cbeaebfef318d29c": "{v0}: nas suas últimas práticas, {v1} de {v2} estavam certos na primeira tentativa",
+    "4178d8d6a03ba9bf": "Praticar de novo",
+    "219ce25cb4039fa8": "Leva em conta apenas as suas últimas práticas neste dispositivo.",
+    "03a9c9d0305105db": "Praticar de novo: {v0}",
     "bd578c245c114e29": "Redefinir o progresso das lições",
     "90b487f4807cc85a": "Remove do aparelho o seu progresso nas lições e as suas autoverificações. Isso não pode ser desfeito. Sua conta não é afetada.",
     "f63ce9239c63f84f": "Redefinir progresso",
@@ -1109,7 +1114,7 @@
     "e9e944d83e113be5": "Consigo terminar 12 compassos, identificar os compassos 5 e 9, mirar uma fundamental de acorde intencionalmente e tocar uma frase novamente quando solicitado.",
     "e9f5b8b6e7077b67": "Consigo explicar as alturas inicial/final de um slide e comparar uma técnica opcional com uma referência tocada com palheta, sem afirmar que um sensor verificou o bend.",
     "ea03782fb67072b8": "Trocas no início do compasso",
-    "ea7be99761679d70": "Permissão do microfone concedida. As lições de palmas do Treino auditivo a usam.",
+    "ea7be99761679d70": "Permissão do microfone concedida. As lições de palmas da percepção musical a usam.",
     "eab34f95cbdb3cc8": "Primeiro, lembre a ordem da tarefa anterior ou sua ideia principal sem olhar os detalhes. Depois reabra as instruções e confira; pratique apenas se for adequado. Tarefa de revisão: Compare Em a E 0-2-2-1-0-0, conferindo G3 versus G#3 na corda 3. Anote o que lembrou e o que precisou de ajuda; ajuste o intervalo ao seu tempo disponível e conforto.",
     "eac7cb878d2490a1": "Cantarole as fundamentais do baixo ao longo da forma e ouça o acorde V no compasso 9.",
     "ead374b10801f5e9": "A menor",
@@ -1975,7 +1980,7 @@
     "bdeecf247e6de479": "Rodada de prática — o critério é medido em uma execução completa",
     "24776b72bbc4006f": "Não é a sua pontuação — o microfone travou. Vamos conferir a preparação e tentar de novo.",
     "dd5894be12715ba1": "atingido",
-    "bda34aee58dc3145": "ainda não atingido",
+    "bda34aee58dc3145": "não atingido",
     "a783fdd361bc032e": "A execução foi interrompida antes do fim.",
     "94ca2cdcab3acc8c": "O loop estava ligado.",
     "cc1a4842c184c8ed": "“Esperar por mim” estava ligado.",
@@ -8343,8 +8348,8 @@
     "f811f68a65af090b": "Ouvir a tentativa 1",
     "fbd7b7fd664642c1": "Sem problema. O microfone continua desligado e você pode fazer tudo isso tocando.",
     "72280b163fae1e4a": "Lições de palmas com o microfone",
-    "c0912afcdc439d4c": "As lições de palmas do Treino auditivo ouvem pelo microfone. Primeiro pedimos permissão.",
-    "c2c8b0d7035c83ac": "As lições de palmas do Treino auditivo ouvem as suas palmas pelo microfone. O app pede permissão ao seu dispositivo primeiro. O áudio é processado neste dispositivo e não é enviado.",
+    "c0912afcdc439d4c": "As lições de palmas da percepção musical ouvem pelo microfone. Primeiro pedimos permissão.",
+    "c2c8b0d7035c83ac": "As lições de palmas da percepção musical ouvem as suas palmas pelo microfone. O app pede permissão ao seu dispositivo primeiro. O áudio é processado neste dispositivo e não é enviado.",
     "f94d09a6b6e63a55": "O microfone está desligado para este app. Em alguns dispositivos, uma primeira recusa permanece até você mudá-la nas configurações do dispositivo. Tocar funciona sem ele.",
     "9072cd2ec94a7a9d": "Os seus toques foram constantes de um tempo para o outro.",
     "fbe949384fb519fd": "Os seus toques variaram um pouco de um tempo para o outro. Acontece com toda mão.",
@@ -11726,6 +11731,8 @@
     "5b8399654150300d": "Prática em pausa. O tempo em que você esteve fora não conta.",
     "5725c634121545bf": "Continuar do início deste compasso",
     "d6afd29f1b1cdfbe": "Começar de novo",
-    "e4303632be4de254": "Parar e conferir a preparação"
+    "e4303632be4de254": "Parar e conferir a preparação",
+    "ac1e3e5f99cd2f3c": "As compras são feitas pela App Store ou pelo Google Play, então o pedido de reembolso é feito nessa loja, e quem decide o resultado é a loja. Esta nota não altera o preço nem as condições da sua assinatura.",
+    "e61caaf1b554890f": "Pedir reembolso na loja"
   }
 }

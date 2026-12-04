@@ -372,6 +372,22 @@ Map<String, dynamic> _onset(_Builder b) {
     seed: 9,
   );
   addFile('ringing-48k', sr48, ring.sublist(sr48, sr48 + (1.2 * sr48).round()));
+  // R3-3: tampon başında YÜKSEK açılan burst'ler (`bufferStartCandidate` / `maxBelowLoudestDb` /
+  // `minRelativeStrength` dallarını ayıran satırlar için; yalnız onsetsMs değişir, üreteç aynı).
+  for (final (id, on) in [
+    ('burst-open-44100', [0, 300, 520, 700]),
+    ('burst-open2-44100', [0, 100, 300, 520, 700]),
+  ]) {
+    addGen(id, {
+      'generator': 'burst-v1',
+      'sampleRate': 44100,
+      'samples': 44100,
+      'onsetsMs': on,
+      'decay': 0.9995,
+      'amp': 0.5,
+      'seed': 44100,
+    });
+  }
 
   final byId = {for (final i in inputs) i.id: i};
 
@@ -444,6 +460,28 @@ Map<String, dynamic> _onset(_Builder b) {
     detectCase(id, 'abs-neg-hop2', det0, abs: -hop * 2);
     detectCase(id, 'tstart', det0, tStart: 1234567);
   }
+  // R3-2: `round` yarı-eşitliği. 48 kHz'de hop=288, frame=2208: merkez = ofset + i·288 + 1104;
+  // ofset ≡ 3 (mod 6) iken merkez·1e6/48000 TAM `.5` düşer (Dart `round` sıfırdan uzağa).
+  // ofset = (-abs) mod hop → abs=-3 ⇒ 3, abs=-9 ⇒ 9 (ikisi de ≡ 3 mod 6).
+  detectCase('burst-48000', 'abs-neg3', det0, abs: -3);
+  detectCase('burst-48000', 'abs-neg9', det0, abs: -9);
+  // R3-2: refrakter sınırı `tUs - lastTUs < minIntervalUs`. minIntervalUs = ilk iki onset
+  // arası TAM fark `g` iken ikincisi KALIR (`g < g` yanlış), `g + 1` iken DÜŞER.
+  final refractoryBase = det0.detect(
+    byId['burst-48000']!.x,
+    sampleRate: byId['burst-48000']!.sampleRate,
+    tStartUs: 0,
+  );
+  if (refractoryBase.length < 2) {
+    throw StateError('refrakter satırı için burst-48000 ≥ 2 onset vermeli');
+  }
+  final gapUs = refractoryBase[1].tUs - refractoryBase[0].tUs;
+  detectCase('burst-48000', 'interval-eq', OnsetDetector(minIntervalUs: gapUs));
+  detectCase(
+    'burst-48000',
+    'interval-eq+1',
+    OnsetDetector(minIntervalUs: gapUs + 1),
+  );
   for (final (variant, d) in [
     ('frame23', const OnsetDetector(frameMs: 23)),
     ('frame93', const OnsetDetector(frameMs: 93)),
@@ -587,6 +625,111 @@ Map<String, dynamic> _onset(_Builder b) {
   attackCase('edge-zeros', 'default', loc0, 100);
   attackCase('edge-empty', 'default', loc0, 100);
 
+  // R3-3: seçiciliği olan satırlar (mevcut satırların çoğu tüm ayarlarda AYNI sonucu veriyordu;
+  // bunlar her bayrağı/eşiği bir sonuç farkına bağlar).
+  attackCase('burst-44100', 'req30000', loc0, 30000);
+  attackCase('burst-44100', 'req40000', loc0, 40000);
+  attackCase('burst-44100', 'rise22', const AttackLocator(minRiseDb: 22), 11025);
+  attackCase('burst-44100', 'rise44', const AttackLocator(minRiseDb: 44), 11025);
+  attackCase('burst-open-44100', 'default-req11025', loc0, 11025);
+  attackCase('burst-open-44100', 'default-req40000', loc0, 40000);
+  attackCase(
+    'burst-open-44100',
+    'noBufferStart-req40000',
+    const AttackLocator(bufferStartCandidate: false),
+    40000,
+  );
+  attackCase(
+    'burst-open-44100',
+    'below1-req40000',
+    const AttackLocator(maxBelowLoudestDb: 1),
+    40000,
+  );
+  attackCase(
+    'burst-open-44100',
+    'below3-req40000',
+    const AttackLocator(maxBelowLoudestDb: 3),
+    40000,
+  );
+  attackCase('burst-open-44100', 'rise44', const AttackLocator(minRiseDb: 44), 11025);
+  attackCase(
+    'burst-open-44100',
+    'abs-cache',
+    loc0,
+    40000,
+    abs: 0,
+    useCache: true,
+  );
+  attackCase('burst-open2-44100', 'default-req40000', loc0, 40000);
+  attackCase(
+    'burst-open2-44100',
+    'noBufferStart-req40000',
+    const AttackLocator(bufferStartCandidate: false),
+    40000,
+  );
+  attackCase(
+    'burst-open2-44100',
+    'rel0.9',
+    const AttackLocator(minRelativeStrength: 0.9),
+    11025,
+  );
+  attackCase(
+    'burst-open2-44100',
+    'rel0.6',
+    const AttackLocator(minRelativeStrength: 0.6),
+    11025,
+  );
+  attackCase(
+    'burst-open2-44100',
+    'below1-req40000',
+    const AttackLocator(maxBelowLoudestDb: 1),
+    40000,
+  );
+
+  // R3-3 (gözden geçiren orta bulguları): `_opensLoud` false dalı, `startLoudWithinDb`,
+  // `requiredSamples` eşitlik sınırı ve `minRiseDb: null` dalı ayrı satırlarla bağlanır.
+  // burst-44100 sessiz açılır (ilk 50 ms ≈ -64,7 dB; en yüksek kare ≈ -14,7 dB): tampon başı
+  // adayı EKLENMEMELİ; startLoudWithinDb 60 ise eklenir.
+  attackCase('burst-44100', 'req42000-silent-open', loc0, 42000);
+  attackCase(
+    'burst-44100',
+    'req42000-startLoud60',
+    const AttackLocator(startLoudWithinDb: 60),
+    42000,
+  );
+  // 44100 − 30429 = 13671: gereken örnek sayısı TAM eşitse seçilir (>=), bir fazlaysa seçilmez.
+  attackCase('burst-44100', 'req13671', loc0, 13671);
+  attackCase('burst-44100', 'req13672', loc0, 13672);
+  // Düşük eşikli algılayıcı: seviyesi DÜŞEN/zayıf yükselen tepeler de algılanır ⇒ minRiseDb
+  // süzgeci (varsayılan 0,5; null; 0,56 = 0,57 ile 0,55 arasında) sonucu gerçekten değiştirir.
+  const detLow = OnsetDetector(deltaAboveMedian: 0.005);
+  attackCase(
+    'noteoff-48k',
+    'delta0.005-default',
+    const AttackLocator(detector: detLow),
+    (0.28 * sr48).round(),
+  );
+  attackCase(
+    'noteoff-48k',
+    'delta0.005-noRise',
+    const AttackLocator(detector: detLow, minRiseDb: null),
+    (0.28 * sr48).round(),
+  );
+  attackCase(
+    'noteoff-48k',
+    'delta0.005-rise0.56',
+    const AttackLocator(detector: detLow, minRiseDb: 0.56),
+    (0.28 * sr48).round(),
+  );
+  const detMid = OnsetDetector(deltaAboveMedian: 0.02);
+  attackCase('ringing-48k', 'delta0.02-default', const AttackLocator(detector: detMid), sr48);
+  attackCase(
+    'ringing-48k',
+    'delta0.02-noRise',
+    const AttackLocator(detector: detMid, minRiseDb: null),
+    sr48,
+  );
+
   final levelRows = <Map<String, dynamic>>[];
   void level(String input, String variant, int index) {
     final inp = byId[input]!;
@@ -609,6 +752,64 @@ Map<String, dynamic> _onset(_Builder b) {
   level('noteoff-48k', 'past-end', byId['noteoff-48k']!.x.length + 10);
   level('seq-1', 'pluck', (0.1 * sr48).round());
   level('burst-44100', 'onset', 4410);
+  // R3-3
+  level('burst-44100', 'attack-3929', 3929);
+  level('burst-44100', 'attack-12940', 12940);
+  level('burst-open-44100', 'start', 0);
+  level('burst-open-44100', 'attack-12940', 12940);
+  level('burst-open2-44100', 'weak-4194', 4194);
+  level('edge-zeros', 'silence', 4000);
+  level('burst-44100', 'huge-index', 1 << 62);
+  level('burst-44100', 'max-int-wraps', 0x7FFFFFFFFFFFFFFF);
+
+  // ── R3-3: uçtan uca detect → MetronomeAligner (Dart'ın GERÇEK TimingReport'u) ──
+  final timingRows = <Map<String, dynamic>>[];
+  void timing(
+    String input,
+    String variant,
+    List<int> beatsUs, {
+    MetronomeAligner aligner = const MetronomeAligner(),
+    int tStartUs = 0,
+  }) {
+    final inp = byId[input]!;
+    final onsets = det0.detect(inp.x, sampleRate: inp.sampleRate, tStartUs: tStartUs);
+    final r = aligner.align(onsets: onsets, beatTimesUs: beatsUs);
+    timingRows.add({
+      'input': input,
+      'variant': variant,
+      'tStartUs': tStartUs,
+      'beatTimesUs': beatsUs,
+      'matchWindowMs': aligner.matchWindowMs,
+      'biasThresholdMs': aligner.biasThresholdMs,
+      'onsetsUs': [for (final o in onsets) o.tUs],
+      'report': {
+        'deviations': [
+          for (final d in r.deviations)
+            {'onsetTUs': d.onsetTUs, 'beatTUs': d.beatTUs, 'deviationMs': d.deviationMs},
+        ],
+        'matchedBeats': r.matchedBeats,
+        'totalBeats': r.totalBeats,
+        'medianMs': r.medianMs,
+        'spreadMs': r.spreadMs,
+        'bias': r.bias.name,
+        'coverage': r.coverage,
+      },
+    });
+  }
+
+  // Nominal ızgara: vuruşlar 100/300/520/700 ms (üretecin onset anları); algılanan onset'ler
+  // merkez kare ofsetiyle biraz GEÇ düşer ⇒ ölçülebilir sapma.
+  const grid4 = [100000, 300000, 520000, 700000];
+  timing('burst-44100', 'grid4', grid4);
+  timing('burst-48000', 'grid4', grid4);
+  timing('burst-44100', 'grid4-shifted-start', grid4, tStartUs: 250000);
+  timing('burst-44100', 'grid6-unmatched', [100000, 300000, 520000, 700000, 900000, 950000]);
+  timing('burst-44100', 'grid-early', [150000, 350000, 570000, 750000]);
+  timing('burst-44100', 'tight-window', grid4, aligner: const MetronomeAligner(matchWindowMs: 8));
+  timing('burst-44100', 'bias0', grid4, aligner: const MetronomeAligner(biasThresholdMs: 0));
+  timing('burst-open2-44100', 'grid5', [0, 100000, 300000, 520000, 700000]);
+  timing('edge-zeros', 'no-onsets', grid4);
+  timing('burst-44100', 'no-beats', const []);
 
   // ── çapa: tam uzunluk (nicemsiz) AF-003/AF-005 onsetsUs ↔ fixture JSON ──
   final anchors = <Map<String, dynamic>>[];
@@ -672,6 +873,7 @@ Map<String, dynamic> _onset(_Builder b) {
     'cache': cacheRows,
     'attacks': attackRows,
     'levelRise': levelRows,
+    'timing': timingRows,
     'anchors': anchors,
   };
 }

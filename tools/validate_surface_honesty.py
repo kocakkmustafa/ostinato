@@ -46,7 +46,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from surface_context import (body_side_allowed, dart_hand_context,
+from surface_context import (body_side_allowed,
                              guarded_dart_contexts, hand_context, historical_body_report,
                              instructional_promise_word,
                              merged_dart_literals, paired_json_contexts,
@@ -489,7 +489,9 @@ RETENTION_WRITERS_RECONCILED = {"session_store.dart", "guitar_journey_progress.d
                                 "membership_record_store.dart",
                                 # 2026-12-03 yeniden-ölçüm (OST-058, DEN-GV-04 iOS yanı; H-20): iki yeni yazıcı. `session/ostinato_session_storage.dart` kendisi dosya yazmaz; Supabase oturumunu iOS Keychain/Android Keystore'a yönlendirir ve eski SharedPreferences kaydını bir kez taşır; `session/session_install_guard.dart` yalnız {schemaVersion:1} kurulum işaretini yazar. Oturum jetonu zaten Supabase'indi (yeni veri yok), yedeğe girmeyen daha dar yere taşındı; altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz, altısının False'u değişmez. Testler: test/ostinato_session_storage_test.dart, test/session_install_guard_test.dart.
                                 "ostinato_session_storage.dart",
-                                "session_install_guard.dart"}
+                                "session_install_guard.dart",
+                                # 2026-12-03 yeniden-ölçüm (OST-080, Yönetim kararı; alan listesi okunarak): kulak alıştırması zayıf nokta kaydı — yalnız ders kimliği, ilk denemede doğru/toplam SAYILARI, zaman ve geçti bilgisi (ders başına son 3 sonuç); yalnız kulak dersleri yazılır. Altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz: ses, nota/kare dizisi, soru-cevap, ad, cihaz kimliği YOK; mevcut practice_progress_store.dart'ın sayı sınıfıyla aynı. Altısının False'u değişmez. Yalnız cihazda, ağa çıkmaz; "İlerlemeyi sıfırla" ve hesap silmede silinir. Test: test/ear_weak_points_store_test.dart (tam anahtar kümesi + silme).
+                                "ear_weak_points_store.dart"}
 
 # ── İDDİA ↔ ÖLÇÜM BAĞI (O-102, Gravita `f169ba5`ten doğan kısıt) ─────────
 #
@@ -806,7 +808,6 @@ NETWORK_DEPS_KNOWN_SAFE = {
     "code_assets": "derleme-zamanı native varlık meta-verisi, I/O yok",
     "collection": "saf veri yapısı, I/O yok",
     "crypto": "SHA-256 hesaplama (reference_equivalence kanıt zinciri) — ",
-    "cupertino_icons": "ikon font VARLIĞI (ttf), çalışma zamanı kodu yok — I/O yüzeyi yok",
     "fake_async": "test için zaman simülasyonu, I/O yok",
     "ffi": "native bellek/işlev arayüzü (C interop), ağ değil",
     "flutter": "Flutter SDK",
@@ -2043,9 +2044,6 @@ def main() -> int:
             violations.append(f'[dil şeması] {where}: EN/TR çifti eksik veya boş')
         if isinstance(node, dict):
             hand_scopes[asset] = hand_context(node)
-    dart_hands = {file: dart_hand_context(
-        strip_dart_comments(Path(file).read_text()), hand_scopes)
-                  for file in {f for f, _, _ in dart_raw}}
 
     # ── Kural A ──
     reviewed_status = reviewed_status_lines()
@@ -2451,7 +2449,7 @@ def main() -> int:
                 continue          # Historical reference uncertainty, no instruction.
             checked_h += 1
             asset = next((path for path in hand_scopes if where.startswith(path + '.')), None)
-            context = hand_scopes.get(asset) or dart_hands.get(where.split(':', 1)[0])
+            context = hand_scopes.get(asset)
             for match in BODY_SIDE.finditer(sentence):
                 if not body_side_allowed(context, match.group(0)):
                     violations.append(

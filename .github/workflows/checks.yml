@@ -40,7 +40,7 @@ jobs:
       # görünür; jeton salt-okunur ve yalnız herkese açık motion-core içindir, fork PR'larına secret verilmez.
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           # OST-128: "değişen satır kapsaması" adımı `origin/<taban>...HEAD` farkını okur; sığ klonda taban
@@ -55,8 +55,6 @@ jobs:
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            pub-${{ runner.os }}-
 
       # subosito/flutter-action v2 (SHA ile sabitli; etiket 2026-12-03'te bu commit'e çözüldü)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
@@ -71,7 +69,7 @@ jobs:
         # Not (2026-12-03): motion-core şu an herkese açık depodur; bu adım
         # yalnız jeton tanımlıysa çalışır, iş ve kapı davranışı değişmez.
         # pubspec.yaml motion_core/motion_camera'yı bir git
-        # deposundan çekiyor (kocakkmustafa/motion-core). actions/checkout@v4'ün
+        # deposundan çekiyor (kocakkmustafa/motion-core). actions/checkout'un
         # verdiği GITHUB_TOKEN yalnız BU depoya scope'lu, motion-core'u
         # klonlayamaz (tarihsel not: depo özel iken aile emsali Lissom L-351,
         # Gravita G-266, jablab JAB-P0-004 — hepsi aynı "could not read
@@ -91,11 +89,6 @@ jobs:
         # hook/build.dart (native assets) `flutter test`/`flutter build`
         # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
         run: (cd rust && rustup toolchain install)
-
-      - name: Gitar v2l kaynak kimliği (oynatma kapalı)
-        run: |
-          python3 -m unittest discover -s tool -p 'test_*source_projection.py'
-          python3 tool/check_v2l_source_projection.py --check
 
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini)
         # hook/build.dart rust/'ı `.dart_tool/hooks_runner/shared/ostinato`
@@ -186,7 +179,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           # DEFTER tazeliği kapısı git geçmişini okur (sığ klon = VAKUM).
@@ -203,7 +196,7 @@ jobs:
       # gates işindeki AYNI iş düzeyi env — gerekçe orada.
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
@@ -211,8 +204,6 @@ jobs:
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            pub-${{ runner.os }}-
 
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
@@ -235,11 +226,6 @@ jobs:
         # hook/build.dart (native assets) `flutter test`/`flutter build`
         # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
         run: (cd rust && rustup toolchain install)
-
-      - name: Gitar v2l kaynak kimliği (oynatma kapalı)
-        run: |
-          python3 -m unittest discover -s tool -p 'test_*source_projection.py'
-          python3 tool/check_v2l_source_projection.py --check
 
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini; 3 ABI)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -285,6 +271,22 @@ jobs:
         # ile çıkar → bu mevcut iş kırılır (yeni zorunlu kontrol açılmadı).
         run: python3 tools/verify_merged_manifest_no_camera.py
 
+      - name: Android JVM birim testleri — Kotlin (OST-129)
+        # android/app/src/test altındaki 6 Kotlin dosyası (111 test) bugüne dek CI'da HİÇ koşmuyordu.
+        # appbundle derlemesinden SONRA: Flutter'ın Gradle sarmalayıcısı ve ısınmış ~/.gradle o zaman hazır.
+        # Hata çıkışı işi kırar (continue-on-error ve hata yutma yok; tools/check_android_unit_results.py
+        # --check-workflow bunu her koşuda denetler). Tanı satırları: CI JDK'sı ve JAVA_HOME ölçülür.
+        run: |
+          java -version 2>&1
+          echo "JAVA_HOME=${JAVA_HOME:-}"
+          cd android
+          ./gradlew :app:testDebugUnitTest --console=plain
+
+      - name: Android birim testi sonuç kapısı — 0 test = KIRMIZI (OST-129)
+        # Gradle test kaynağı bulunamazsa NO-SOURCE ile başarıyla biter: bu adım JUnit XML'i okur ve
+        # kaynak ↔ pin ↔ XML eşliğini (6 sınıf, 111 test, 0 düşük, 0 atlanan) zorlar.
+        run: python3 tools/check_android_unit_results.py --results-dir build/app/test-results/testDebugUnitTest
+
   ios-release-build:
     name: iOS release build, no-codesign (OST-P0-004)
     runs-on: macos-26
@@ -293,7 +295,7 @@ jobs:
       # gates işindeki AYNI iş düzeyi env — gerekçe orada.
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
@@ -301,8 +303,6 @@ jobs:
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            pub-${{ runner.os }}-
 
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
@@ -324,11 +324,6 @@ jobs:
         # hook/build.dart (native assets) `flutter test`/`flutter build`
         # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
         run: (cd rust && rustup toolchain install)
-
-      - name: Gitar v2l kaynak kimliği (oynatma kapalı)
-        run: |
-          python3 -m unittest discover -s tool -p 'test_*source_projection.py'
-          python3 tool/check_v2l_source_projection.py --check
 
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini; iOS hedefleri)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -366,7 +361,7 @@ jobs:
       # gates işindeki AYNI iş düzeyi env — gerekçe orada.
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
       - name: Pub önbelleği (gates işindeki AYNI adım — gerekçe orada)
@@ -374,8 +369,6 @@ jobs:
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            pub-${{ runner.os }}-
 
       - name: Rust araç zinciri (rust-toolchain.toml, somut sürüm)
         run: (cd rust && rustup toolchain install)

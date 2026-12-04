@@ -1,5 +1,6 @@
 {
   "$doc": "Türkçe mağaza metni taslağı. Gönderim ve sağlayıcı onayı yapılmadı. İngilizce kaynak: listing.json.",
+  "$status": "OST-116 (2026-12-03): Bu dosyanın metin alanları 1.0.3 paketidir (OST-198) ve App Store'daki canlı 1.0.2 metninden bilerek farklıdır; canlıya eşitleme 1.0.3 canlıya çıkınca yapılır (OST-003). Canlı 1.0.2 geri okuması 2026-12-02 tarihlidir (scratch listing-v1). supportUrl/privacyPolicyUrl 2026-12-03 canlı App Store okumasından alındı; adreslerin açıldığı DOĞRULANMADI (site 2026-12-06 11:00'e dek kapalı: Yönetim bilgisi, okuma dosyasında yok). Play listing geri okunmadı.",
   "appStore": {
     "name": "Ostinato: Müzik Pratiği",
     "subtitle": "Seni dinleyen gitar eğitimi",
@@ -14,8 +15,9 @@
     "ios": "Kamera erişimi, isteyen derslerde duruşunu ve el konumunu kontrol etmek içindir. Görüntü yalnız bu cihazda işlenir; kaydedilmez ve yüklenmez."
   },
   "$releasePolicy20260925": "Founder deferred all paid camera sessions and subscription sales in the first release. Provider listings must use only the external fields above; older dollar-prefixed research notes describe deferred capabilities.",
-  "supportUrl": "https://yulalab.com/support",
-  "privacyPolicyUrl": "https://yulalab.com/privacy/motion",
+  "supportUrl": "https://yulalab.com/tr/support",
+  "privacyPolicyUrl": "https://yulalab.com/tr/privacy/motion",
+  "$urlWhy": "OST-116 (2026-12-03): supportUrl/privacyPolicyUrl, App Store Connect'teki canlı 1.0.2 kaydından geri okunan değerlerdir (privacyPolicyUrl dil yollu; supportUrl yalnız tr'de /tr/support, diğer dillerde /en/support). ASC'de hazırlıkta 1.0.3 kaydı yok (okuma); paket v2'de adres alanı olmadığı ve adreslerin kalıcı olduğu Orchestration kararıdır (2026-12-03), okuma dosyasında yoktur. Adreslerin açıldığı DOĞRULANMADI (site 2026-12-06 11:00'e dek kapalı: Yönetim bilgisi, bu okumada denenmedi).",
   "$coursePreparation20260926": {
     "status": "historical_2026_10_02_source_not_current_candidate",
     "asset": "assets/content/guitar_journey.v1.json",

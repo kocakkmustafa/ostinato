@@ -42,7 +42,7 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_account
-      ref: 3e932df83f59cc4683e9c099db1ece1eabc09271
+      ref: 92a483d0716bd449cd7810c647434a002f490349
   ostinato_posture:
     path: packages/ostinato_posture
   # OST-P0-002 (2026-08-19): şimdiye kadar `ostinato_audio` yalnız KENDİ
@@ -59,27 +59,31 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_core
-      ref: 3e932df83f59cc4683e9c099db1ece1eabc09271
+      ref: 92a483d0716bd449cd7810c647434a002f490349
   # Flutter bundle bytes are checked by the same pinned Core content contract.
   # Production manifests and media playback remain separate acceptance gates.
   motion_content:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_content
-      ref: 3e932df83f59cc4683e9c099db1ece1eabc09271
+      ref: 92a483d0716bd449cd7810c647434a002f490349
   motion_camera:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
-      ref: 3e932df83f59cc4683e9c099db1ece1eabc09271
+      ref: 92a483d0716bd449cd7810c647434a002f490349
       path: packages/motion_camera
   # Core R1+ lesson lock (isLessonUnlocked); same pin as motion_account.
   motion_entitlements:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_entitlements
-      ref: 3e932df83f59cc4683e9c099db1ece1eabc09271
+      ref: 92a483d0716bd449cd7810c647434a002f490349
 
-  permission_handler: ^12.0.3
+  # Microphone permission (privacy-critical path): exact pin (OST-223).
+  # 13.0.2 pulls permission_handler_android >=14.1.0, where Android `status`
+  # never reports permanentlyDenied (only `request()` does). Guarded by
+  # tools/check_permission_handler_pin.py.
+  permission_handler: 13.0.2
 
   # K8 hand lesson mirror only (founder 2026-11-04): live front-camera
   # preview, no recording, no image stream, no audio. Exact pin; BSD-3-Clause
@@ -96,10 +100,6 @@ dependencies:
   # store instead of NSUserDefaults / SharedPreferences. Removed in OST-146
   # (no user then); back for the session store. Newest stable, not retracted.
   flutter_secure_storage: ^11.2.0
-
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
   # OST-062 (R0): Rust köprüsü. Dart/Rust/codegen sürümü BİREBİR eşit (2.13.0).
   flutter_rust_bridge: 2.13.0
   flutter_rust_bridge_hooks: 2.13.0
@@ -161,11 +161,6 @@ flutter:
     # drills, clapping lines and the part-by-part test flow.
     - content/v1/ear/
     - assets/motion_content/manifest.json
-    # Code-pinned source membership for closed QA; the shipping media slot is empty.
-    - assets/motion_content/ostinato_source_pins_v2k.json
-    # Exact v2l source identities only; these assets contain no playable media.
-    - assets/motion_content/ostinato.source-slice.v1.json
-    - assets/motion_content/ostinato.source-projection.v1.json
     - assets/config/guitar-observation.v2.json
     # OFL lisans metinleri — paketlenmiş font DOSYALARIYLA BİRLİKTE dağıtılmak
     # OFL §2'nin şartı (D1, H-34/H-40 bağı: google_fonts kalktı, yazı tipleri

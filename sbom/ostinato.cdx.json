@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:31e6f4e4-69ae-5927-b027-298913d45aa3",
+ "serialNumber": "urn:uuid:4151d4b4-f981-5028-88f1-52f23a2ec5e8",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "5149a589bb2ca00c45c3dfd22ce63a574dc59769b0d134efd624b3b2fd283c1d"
+    "value": "5c0966d76b0c29e38ad8ab0a8c80d7a6b08969b438fa06bb5fa3d91ed6da322b"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -44,7 +44,7 @@
    },
    {
     "name": "ostinato:input-sha256:rust/Cargo.lock",
-    "value": "9543ab155be44c335a7c6f688597bb51eac694fad095ca3551805ec678709445"
+    "value": "a54676450a7142dbbd24c1c8ed0a09c528ea92baced169e0c1098556462e6932"
    },
    {
     "name": "ostinato:input-sha256:rust/third_party_licenses.json",
@@ -60,7 +60,7 @@
    },
    {
     "name": "ostinato:input-sha256:third_party/video_player_permit/video_player_android-2.12.2/android/build.gradle.kts",
-    "value": "f6e15b9ad612d0aefdafaee003984d63774b0916aac4b417d13ccbc32e817f00"
+    "value": "58efee3cdd3fea409402ad6e1a13d0c1ddf9d5e35488f8545e5663e9713bf2a0"
    },
    {
     "name": "ostinato:input-sha256:tool/fetch_pose_model.sh",
@@ -824,41 +824,6 @@
     {
      "license": {
       "id": "BSD-3-Clause"
-     }
-    }
-   ]
-  },
-  {
-   "type": "library",
-   "bom-ref": "pkg:pub/cupertino_icons@1.0.9",
-   "name": "cupertino_icons",
-   "version": "1.0.9",
-   "purl": "pkg:pub/cupertino_icons@1.0.9",
-   "scope": "required",
-   "properties": [
-    {
-     "name": "ostinato:ecosystem",
-     "value": "pub"
-    },
-    {
-     "name": "ostinato:source",
-     "value": "hosted"
-    },
-    {
-     "name": "ostinato:dependency-kind",
-     "value": "direct main"
-    }
-   ],
-   "hashes": [
-    {
-     "alg": "SHA-256",
-     "content": "41e005c33bd814be4d3096aff55b1908d419fde52ca656c8c47719ec745873cd"
-    }
-   ],
-   "licenses": [
-    {
-     "license": {
-      "id": "MIT"
      }
     }
    ]
@@ -3149,10 +3114,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/permission_handler@12.0.3",
+   "bom-ref": "pkg:pub/permission_handler@13.0.2",
    "name": "permission_handler",
-   "version": "12.0.3",
-   "purl": "pkg:pub/permission_handler@12.0.3",
+   "version": "13.0.2",
+   "purl": "pkg:pub/permission_handler@13.0.2",
    "scope": "required",
    "properties": [
     {
@@ -3171,7 +3136,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "fe54465bcc62a4564c6e4db337bbaded6c0c0fa6e10487414436d163114784f6"
+     "content": "e6bcecadfe40df6b888141f23cbaf6ba6c3da49fb33f6ff887d060dd48544fbd"
     }
    ],
    "licenses": [
@@ -3184,10 +3149,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/permission_handler_android@13.0.1",
+   "bom-ref": "pkg:pub/permission_handler_android@14.1.1",
    "name": "permission_handler_android",
-   "version": "13.0.1",
-   "purl": "pkg:pub/permission_handler_android@13.0.1",
+   "version": "14.1.1",
+   "purl": "pkg:pub/permission_handler_android@14.1.1",
    "scope": "required",
    "properties": [
     {
@@ -3206,7 +3171,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "1e3bc410ca1bf84662104b100eb126e066cb55791b7451307f9708d4007350e6"
+     "content": "baf93fbf80008c240b2cf5e6d62e9495ea7727fe327444d135c44bfff9af6b6e"
     }
    ],
    "licenses": [
@@ -9961,6 +9926,50 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:cargo/block-buffer@0.12.1",
+   "name": "block-buffer",
+   "version": "0.12.1",
+   "purl": "pkg:cargo/block-buffer@0.12.1",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cargo"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:excluded-reason",
+     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:cargo/borsh@1.8.1",
    "name": "borsh",
    "version": "1.8.1",
@@ -10448,6 +10457,50 @@
   },
   {
    "type": "library",
+   "bom-ref": "pkg:cargo/const-oid@0.10.3",
+   "name": "const-oid",
+   "version": "0.10.3",
+   "purl": "pkg:cargo/const-oid@0.10.3",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cargo"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:excluded-reason",
+     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
    "bom-ref": "pkg:cargo/core_detect@1.0.0",
    "name": "core_detect",
    "version": "1.0.0",
@@ -10475,50 +10528,6 @@
     {
      "alg": "SHA-256",
      "content": "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
-    }
-   ],
-   "licenses": [
-    {
-     "license": {
-      "id": "Apache-2.0"
-     }
-    },
-    {
-     "license": {
-      "id": "MIT"
-     }
-    }
-   ]
-  },
-  {
-   "type": "library",
-   "bom-ref": "pkg:cargo/cpufeatures@0.2.17",
-   "name": "cpufeatures",
-   "version": "0.2.17",
-   "purl": "pkg:cargo/cpufeatures@0.2.17",
-   "scope": "excluded",
-   "properties": [
-    {
-     "name": "ostinato:ecosystem",
-     "value": "cargo"
-    },
-    {
-     "name": "ostinato:source",
-     "value": "registry+https://github.com/rust-lang/crates.io-index"
-    },
-    {
-     "name": "ostinato:mobile-bundle",
-     "value": "not-included"
-    },
-    {
-     "name": "ostinato:excluded-reason",
-     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
-    }
-   ],
-   "hashes": [
-    {
-     "alg": "SHA-256",
-     "content": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280"
     }
    ],
    "licenses": [
@@ -10602,6 +10611,50 @@
     }
    ],
    "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cargo/crypto-common@0.2.2",
+   "name": "crypto-common",
+   "version": "0.2.2",
+   "purl": "pkg:cargo/crypto-common@0.2.2",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cargo"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:excluded-reason",
+     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
     {
      "license": {
       "id": "MIT"
@@ -10726,6 +10779,50 @@
     }
    ],
    "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cargo/digest@0.11.3",
+   "name": "digest",
+   "version": "0.11.3",
+   "purl": "pkg:cargo/digest@0.11.3",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cargo"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:excluded-reason",
+     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
     {
      "license": {
       "id": "MIT"
@@ -11574,6 +11671,50 @@
     }
    ],
    "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:cargo/hybrid-array@0.4.15",
+   "name": "hybrid-array",
+   "version": "0.4.15",
+   "purl": "pkg:cargo/hybrid-array@0.4.15",
+   "scope": "excluded",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "cargo"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+     "name": "ostinato:mobile-bundle",
+     "value": "not-included"
+    },
+    {
+     "name": "ostinato:excluded-reason",
+     "value": "cargo-about hedef grafında yok (derleme/host/başka hedef)"
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    },
     {
      "license": {
       "id": "MIT"
@@ -13169,10 +13310,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/sha2@0.10.9",
+   "bom-ref": "pkg:cargo/sha2@0.11.1",
    "name": "sha2",
-   "version": "0.10.9",
-   "purl": "pkg:cargo/sha2@0.10.9",
+   "version": "0.11.1",
+   "purl": "pkg:cargo/sha2@0.11.1",
    "scope": "excluded",
    "properties": [
     {
@@ -13195,7 +13336,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+     "content": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
     }
    ],
    "licenses": [

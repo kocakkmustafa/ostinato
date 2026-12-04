@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "tr",
   "messages": {
+    "74f787f32c326744": "Zorlandığın alıştırmalar",
+    "cbeaebfef318d29c": "{v0}: son çalışmalarında ilk denemede {v2} sorudan {v1} tanesi doğru",
+    "4178d8d6a03ba9bf": "Yeniden çalış",
+    "219ce25cb4039fa8": "Yalnız bu cihazdaki son çalışmalarına bakar.",
+    "03a9c9d0305105db": "Yeniden çalış: {v0}",
     "bd578c245c114e29": "Ders ilerlemesini sıfırla",
     "90b487f4807cc85a": "Ders ilerlemeni ve öz denetimlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.",
     "f63ce9239c63f84f": "İlerlemeyi sıfırla",
@@ -11726,6 +11731,8 @@
     "5b8399654150300d": "Tur duraklatıldı. Uzakta geçen süre sayılmaz.",
     "5725c634121545bf": "Bu ölçünün başından sürdür",
     "d6afd29f1b1cdfbe": "Baştan başla",
-    "e4303632be4de254": "Durdur ve kurulumu kontrol et"
+    "e4303632be4de254": "Durdur ve kurulumu kontrol et",
+    "ac1e3e5f99cd2f3c": "Satın alma App Store ya da Google Play üzerinden yapıldığı için iade isteği de o mağazada yapılır; sonucu mağaza belirler. Bu not fiyatı ya da abonelik koşullarını değiştirmez.",
+    "e61caaf1b554890f": "Mağazada iade iste"
   }
 }

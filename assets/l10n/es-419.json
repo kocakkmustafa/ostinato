@@ -2,6 +2,11 @@
   "schemaVersion": 1,
   "locale": "es-419",
   "messages": {
+    "74f787f32c326744": "Ejercicios que se te hicieron difíciles",
+    "cbeaebfef318d29c": "{v0}: en tus últimas prácticas, {v1} de {v2} salieron bien al primer intento",
+    "4178d8d6a03ba9bf": "Practicar de nuevo",
+    "219ce25cb4039fa8": "Solo tiene en cuenta tus últimas prácticas en este dispositivo.",
+    "03a9c9d0305105db": "Practicar de nuevo: {v0}",
     "bd578c245c114e29": "Restablecer el progreso de las lecciones",
     "90b487f4807cc85a": "Elimina de este dispositivo tu progreso en las lecciones y tus autoverificaciones. Esta acción no se puede deshacer. Tu cuenta no se ve afectada.",
     "f63ce9239c63f84f": "Restablecer progreso",
@@ -11726,6 +11731,8 @@
     "5b8399654150300d": "Práctica en pausa. El tiempo que estuviste fuera no cuenta.",
     "5725c634121545bf": "Continuar desde el inicio de este compás",
     "d6afd29f1b1cdfbe": "Empezar de nuevo",
-    "e4303632be4de254": "Detener y revisar la configuración"
+    "e4303632be4de254": "Detener y revisar la configuración",
+    "ac1e3e5f99cd2f3c": "Las compras se hacen a través de App Store o Google Play, así que el reembolso se solicita en esa tienda y la tienda decide el resultado. Esta nota no cambia el precio ni las condiciones de tu suscripción.",
+    "e61caaf1b554890f": "Solicitar reembolso en la tienda"
   }
 }

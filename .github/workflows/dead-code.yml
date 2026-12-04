@@ -26,7 +26,7 @@ jobs:
     # herkese açık depodur (checks.yml notu); `pub get` jetonsuz çalışır. Depo yeniden özel olursa bu iş
     # kırmızı olur ve jeton adımı bilinçli, ayrı bir kararla eklenir.
     steps:
-      # actions/checkout v4.2.2 (40 karakterlik SHA ile sabitli)
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -36,8 +36,6 @@ jobs:
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            pub-${{ runner.os }}-
 
       # subosito/flutter-action v2 (SHA ile sabitli; checks.yml ile aynı Flutter sürümü)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2

@@ -147,8 +147,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final drill = _l.lesson.practice.anyDrill!;
     final passed = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) =>
-            DrillScreen(drill: drill, title: _l.lesson.title.of(context)),
+        builder: (_) => DrillScreen(
+          drill: drill,
+          title: _l.lesson.title.of(context),
+          lessonId: _l.lesson.id,
+          course: _l.lesson.course,
+        ),
       ),
     );
     if (passed != true || !mounted) return;

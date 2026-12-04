@@ -1,0 +1,792 @@
+{
+  "aciklama": "EN==hedef bekçisi izinli listesi (OST-260). Her satır: anahtar + diller + sınıf + gerekçe. Sınıflar: ad (özel ad/akort/parça adı), ortak (dilin kendi yazımı da aynı olan sözcük), vocal (ses kursu, 2.0 dışı), unrun (anadil bekliyor, bilet atıflı; sayısı testte SABİT, yalnız inebilir). hi kapsam dışı (test/hindi_catalog_script_test.dart).",
+  "satirlar": [
+    {
+      "anahtar": "86d7384c1970800e",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "zh-Hans"
+      ],
+      "metin": "Bluetooth",
+      "gerekce": "marka adı (Bluetooth)"
+    },
+    {
+      "anahtar": "d154317f0cc9d76a",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "zh-Hans"
+      ],
+      "metin": "DADGAD",
+      "gerekce": "akort adı (DADGAD), çevrilmez"
+    },
+    {
+      "anahtar": "b7bd572fc3446248",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pl",
+        "pt-BR",
+        "zh-Hans"
+      ],
+      "metin": "Drop D",
+      "gerekce": "akort adı (Drop D), çevrilmez"
+    },
+    {
+      "anahtar": "b3e60cdc0c5fa501",
+      "sinif": "ad",
+      "diller": [
+        "de",
+        "fr",
+        "id",
+        "it",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "Open G",
+      "gerekce": "akort adı (Open G), çevrilmez"
+    },
+    {
+      "anahtar": "642df02bb33f3cc3",
+      "sinif": "ad",
+      "diller": [
+        "de",
+        "it"
+      ],
+      "metin": "Blues in E",
+      "gerekce": "parça adı (Blues in E), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "646c31d360a68bb0",
+      "sinif": "ad",
+      "diller": [
+        "de",
+        "it"
+      ],
+      "metin": "Musette in D",
+      "gerekce": "parça adı (Musette in D), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "909d6102558fc3b9",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "zh-Hans"
+      ],
+      "metin": "The Water Is Wide",
+      "gerekce": "şarkı adı (The Water Is Wide), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "b508d9a0783d080d",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "Au clair de la lune",
+      "gerekce": "şarkı adı (Au clair de la lune), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "a84f6dd9e770b379",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "Shenandoah",
+      "gerekce": "şarkı adı (Shenandoah), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "073fddebda9b2aad",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ko",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "Caro mio ben",
+      "gerekce": "şarkı adı (Caro mio ben), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "1124bbc9a3e4b553",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ko",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "De Colores",
+      "gerekce": "şarkı adı (De Colores), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "1312e29c7c6404eb",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ko",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "God Rest You Merry, Gentlemen",
+      "gerekce": "şarkı adı (God Rest You Merry, Gentlemen), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "c71a5b7140ec16db",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pl",
+        "pt-BR",
+        "zh-Hans"
+      ],
+      "metin": "Londonderry Air",
+      "gerekce": "şarkı adı (Londonderry Air), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "f1b5cb5cd1b5d621",
+      "sinif": "ad",
+      "diller": [
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "Sakura Sakura",
+      "gerekce": "şarkı adı (Sakura Sakura), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "d5c5016603b3460d",
+      "sinif": "ad",
+      "diller": [
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "Greensleeves",
+      "gerekce": "şarkı adı (Greensleeves), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "8449988061723da6",
+      "sinif": "ad",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "id",
+        "it",
+        "pt-BR"
+      ],
+      "metin": "Brahms: Wiegenlied",
+      "gerekce": "eser adı (Brahms: Wiegenlied), besteci + özgün ad"
+    },
+    {
+      "anahtar": "1c5b9aae4ab17e79",
+      "sinif": "ad",
+      "diller": [
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pt-BR"
+      ],
+      "metin": "Early One Morning",
+      "gerekce": "şarkı adı (Early One Morning), özgün adıyla yazılır"
+    },
+    {
+      "anahtar": "7e8358c83fd7f326",
+      "sinif": "unrun",
+      "diller": [
+        "ar",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pt-BR"
+      ],
+      "metin": "Hänschen klein (Lightly Row)",
+      "gerekce": "Hänschen klein adı özgün kalır; parantezli İngilizce açıklama (Lightly Row) çeviri sorusu, anadil gözden geçiren karar verir",
+      "bilet": "OST-261"
+    },
+    {
+      "anahtar": "bf7fd45a86bf4224",
+      "sinif": "ad",
+      "diller": [
+        "de",
+        "es-419",
+        "id",
+        "it",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "Schubert: Heidenröslein",
+      "gerekce": "eser adı (Schubert: Heidenröslein), besteci + özgün ad"
+    },
+    {
+      "anahtar": "5d182fd455a953d7",
+      "sinif": "ad",
+      "diller": [
+        "de",
+        "es-419",
+        "id",
+        "it",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "Schumann: Melodie",
+      "gerekce": "eser adı (Schumann: Melodie), besteci + özgün ad"
+    },
+    {
+      "anahtar": "1f096139b8f8dcca",
+      "sinif": "ad",
+      "diller": [
+        "de",
+        "es-419",
+        "id",
+        "it",
+        "pt-BR"
+      ],
+      "metin": "Mozart: Komm, lieber Mai",
+      "gerekce": "eser adı (Mozart: Komm, lieber Mai), besteci + özgün ad"
+    },
+    {
+      "anahtar": "f3ed79520fed8116",
+      "sinif": "vocal",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "zh-Hans"
+      ],
+      "metin": "Take",
+      "gerekce": "ses kursu tek sözcük parçası (Take); ses kursu 2.0 dışı (OST-016), tr hariç 12 katalogda aynı (11 hedef + hi)"
+    },
+    {
+      "anahtar": "be0112f9795f9ccc",
+      "sinif": "vocal",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "zh-Hans"
+      ],
+      "metin": "here",
+      "gerekce": "ses kursu tek sözcük parçası (here); ses kursu 2.0 dışı (OST-016), tr hariç 12 katalogda aynı (11 hedef + hi)"
+    },
+    {
+      "anahtar": "412305e3c40a1a06",
+      "sinif": "vocal",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "zh-Hans"
+      ],
+      "metin": "pause",
+      "gerekce": "ses kursu tek sözcük parçası (pause); ses kursu 2.0 dışı (OST-016), tr hariç 12 katalogda aynı (11 hedef + hi)"
+    },
+    {
+      "anahtar": "6317c03d6c5829c2",
+      "sinif": "vocal",
+      "diller": [
+        "ar",
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "ja",
+        "ko",
+        "pl",
+        "pt-BR",
+        "zh-Hans"
+      ],
+      "metin": "small",
+      "gerekce": "ses kursu tek sözcük parçası (small); ses kursu 2.0 dışı (OST-016), tr hariç 12 katalogda aynı (11 hedef + hi)"
+    },
+    {
+      "anahtar": "f636325c61834fb1",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "Vibrato",
+      "gerekce": "müzik terimi Vibrato, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "b59dc911247e7734",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pl"
+      ],
+      "metin": "Tempo",
+      "gerekce": "müzik terimi Tempo (İtalyanca kökenli), bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "ac5472cbf8875649",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "es-419",
+        "fr",
+        "id",
+        "it",
+        "pl"
+      ],
+      "metin": "Tempo ♩={v0} → ♩={v1}",
+      "gerekce": "müzik terimi Tempo + simgeler, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "264dfc4a452bb5b4",
+      "sinif": "ortak",
+      "diller": [
+        "fr",
+        "id",
+        "it",
+        "pl"
+      ],
+      "metin": "Tempo {v0} bpm",
+      "gerekce": "müzik terimi Tempo + bpm, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "2267b613fbe1e140",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "id",
+        "it",
+        "pl",
+        "pt-BR"
+      ],
+      "metin": "Ukulele",
+      "gerekce": "çalgı adı Ukulele, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "d8aa046ba86b1d7c",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "fr",
+        "it",
+        "pl"
+      ],
+      "metin": "Auto",
+      "gerekce": "yerleşik sözcük Auto, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "4a6b3cdbb4a185c2",
+      "sinif": "ortak",
+      "diller": [
+        "es-419",
+        "fr",
+        "id",
+        "pt-BR"
+      ],
+      "metin": "Piano",
+      "gerekce": "çalgı adı Piano, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "2e2c26c6a384975c",
+      "sinif": "ortak",
+      "diller": [
+        "es-419",
+        "id",
+        "pt-BR"
+      ],
+      "metin": "Manual",
+      "gerekce": "yerleşik sözcük Manual, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "18a78dedb6eae5b9",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "fr",
+        "it"
+      ],
+      "metin": "Standard",
+      "gerekce": "yerleşik sözcük Standard (akort/ayar), bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "c971d338a8be9d85",
+      "sinif": "ortak",
+      "diller": [
+        "es-419",
+        "fr",
+        "pt-BR"
+      ],
+      "metin": "cents",
+      "gerekce": "ölçü birimi cents, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "241ed889487870d2",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "fr"
+      ],
+      "metin": "Pause",
+      "gerekce": "yerleşik sözcük Pause, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "56a0e5bb2762eda5",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "pl"
+      ],
+      "metin": "Start",
+      "gerekce": "yerleşik sözcük Start, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "0e986037a7ebffd5",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "pl"
+      ],
+      "metin": "System",
+      "gerekce": "yerleşik sözcük System, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "4c51609f0a78c4ee",
+      "sinif": "ortak",
+      "diller": [
+        "de",
+        "fr"
+      ],
+      "metin": "Timing",
+      "gerekce": "yerleşik sözcük Timing, bu dillerde aynı yazılır"
+    },
+    {
+      "anahtar": "c82988b65e4aadaa",
+      "sinif": "ortak",
+      "diller": [
+        "it"
+      ],
+      "metin": "Account",
+      "gerekce": "İtalyancada yerleşik ödünç sözcük Account"
+    },
+    {
+      "anahtar": "443b32cc6a0b45a3",
+      "sinif": "ortak",
+      "diller": [
+        "de"
+      ],
+      "metin": "Bass",
+      "gerekce": "Almanca Bass (bas), kendi yazımı aynı"
+    },
+    {
+      "anahtar": "12dca09a2a88cf11",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "GUIDE",
+      "gerekce": "Fransızca guide, kendi yazımı aynı (büyük harfli başlık)"
+    },
+    {
+      "anahtar": "41fb99cf6ac3bddc",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "Microphone",
+      "gerekce": "Fransızca microphone, kendi yazımı aynı"
+    },
+    {
+      "anahtar": "b2f1d99de25b0e9a",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "Module {v0}",
+      "gerekce": "Fransızca module, kendi yazımı aynı"
+    },
+    {
+      "anahtar": "ce452998f1522538",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "Notation",
+      "gerekce": "Fransızca notation, kendi yazımı aynı"
+    },
+    {
+      "anahtar": "74ce2d858330e01e",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "Observation",
+      "gerekce": "Fransızca observation, kendi yazımı aynı"
+    },
+    {
+      "anahtar": "1c4107a8ed439d70",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "POSTURE",
+      "gerekce": "Fransızca posture, kendi yazımı aynı (büyük harfli başlık)"
+    },
+    {
+      "anahtar": "69efe722c1567caf",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "Placement",
+      "gerekce": "Fransızca placement, kendi yazımı aynı"
+    },
+    {
+      "anahtar": "2d0164254d2e6d91",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "Prototype",
+      "gerekce": "Fransızca prototype, kendi yazımı aynı"
+    },
+    {
+      "anahtar": "5e01968e74a402e3",
+      "sinif": "ortak",
+      "diller": [
+        "it"
+      ],
+      "metin": "Stop",
+      "gerekce": "İtalyancada yerleşik ödünç sözcük Stop"
+    },
+    {
+      "anahtar": "4cd9dc197f93365c",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "octave",
+      "gerekce": "Fransızca octave, kendi yazımı aynı"
+    },
+    {
+      "anahtar": "96f5daa79331069c",
+      "sinif": "ortak",
+      "diller": [
+        "fr"
+      ],
+      "metin": "position",
+      "gerekce": "Fransızca position, kendi yazımı aynı"
+    },
+    {
+      "anahtar": "ead374b10801f5e9",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "A minor",
+      "gerekce": "Endonezya müzik dilinde akor adı \"A minor\" yaygın ödünç yazım"
+    },
+    {
+      "anahtar": "fd8833910eaec559",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "D minor",
+      "gerekce": "Endonezya müzik dilinde akor adı \"D minor\" yaygın ödünç yazım"
+    },
+    {
+      "anahtar": "1c6ff7b72209748c",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "E minor",
+      "gerekce": "Endonezya müzik dilinde akor adı \"E minor\" yaygın ödünç yazım"
+    },
+    {
+      "anahtar": "10fb471d108b1f10",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "minor",
+      "gerekce": "Endonezya müzik dilinde \"minor\" yaygın ödünç sözcük"
+    },
+    {
+      "anahtar": "69f8f37dd20fce8c",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "fret",
+      "gerekce": "Endonezya gitar dilinde \"fret\" yaygın ödünç sözcük"
+    },
+    {
+      "anahtar": "5e90187ec99940bc",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "Fret {v0}",
+      "gerekce": "Endonezya gitar dilinde \"fret\" yaygın ödünç sözcük (Fret {v0})"
+    },
+    {
+      "anahtar": "b9ecc862b4b4cda8",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "Label",
+      "gerekce": "Endonezyacada \"label\" yerleşik ödünç sözcük"
+    },
+    {
+      "anahtar": "4154a5468501d7b0",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "Level {v0}",
+      "gerekce": "Endonezyacada \"level\" yerleşik ödünç sözcük (Level {v0})"
+    },
+    {
+      "anahtar": "32daac425f054159",
+      "sinif": "ortak",
+      "diller": [
+        "id"
+      ],
+      "metin": "speaker",
+      "gerekce": "Endonezyacada \"speaker\" yerleşik ödünç sözcük"
+    },
+    {
+      "anahtar": "dfcee4024c2ffeb4",
+      "sinif": "unrun",
+      "diller": [
+        "de",
+        "es-419",
+        "pt-BR"
+      ],
+      "metin": "Slides",
+      "gerekce": "Slides: anadil gözden geçiren olmadan çevrilmez; çeviri adayı",
+      "bilet": "OST-261"
+    },
+    {
+      "anahtar": "a8990d12c5d933b1",
+      "sinif": "unrun",
+      "diller": [
+        "pt-BR"
+      ],
+      "metin": "Double stops",
+      "gerekce": "Double stops: anadil gözden geçiren olmadan çevrilmez; çeviri adayı",
+      "bilet": "OST-261"
+    }
+  ]
+}
