@@ -197,7 +197,9 @@ class PruneTest(unittest.TestCase):
         out = ids.prune_catalog(text, {'b2', 'zz'})
         self.assertEqual(json.loads(out)['messages'], {'a1': 'Eins', 'c3': 'Drei'})
         self.assertTrue(out.endswith('\n'))
-        self.assertEqual(out, json.dumps(json.loads(out), ensure_ascii=False, indent=2) + '\n')
+        # OST-272 (H-48): katalog biçimi artık satır başına bir mesaj, girintisiz.
+        self.assertEqual(out, json.dumps(json.loads(out), ensure_ascii=False, indent=0,
+                                         separators=(',', ':')) + '\n')
 
     def test_prune_approved_drops_dead_hashes_and_keeps_format(self) -> None:
         text = json.dumps({'$why': 'Neden', 'approved': {'a1': {'etiket': 'ders'}, 'b2': {'etiket': 'kisit'}}},
@@ -218,6 +220,55 @@ class PruneTest(unittest.TestCase):
         for catalog in sorted(ids.L10N.glob('*.json')):
             text = catalog.read_text('utf-8')
             self.assertEqual(ids.prune_catalog(text, set()), text, catalog.name)
+
+    # OST-272 (KARAR H-48): paket çıktısı küçülsün diye katalog biçimi "satır başına bir
+    # mesaj, girintisiz ve boşluksuz" (indent=0 + separators=(',',':'), sonda tek \n).
+    # Tam tek satır DEĞİL: satır tabanlı diff/blame korunur.
+    ONE_PER_LINE = ('{\n"schemaVersion":1,\n"locale":"de",\n"messages":{\n'
+                    '"a1":"Eins",\n"c3":"Drei"\n}\n}\n')
+
+    def test_prune_catalog_writes_one_message_per_line_without_indent(self) -> None:
+        text = json.dumps({'schemaVersion': 1, 'locale': 'de',
+                           'messages': {'a1': 'Eins', 'b2': 'Zwei', 'c3': 'Drei'}},
+                          ensure_ascii=False, indent=2) + '\n'
+        self.assertEqual(ids.prune_catalog(text, {'b2'}), self.ONE_PER_LINE)
+
+    def test_prune_catalog_keeps_non_ascii_unescaped(self) -> None:
+        text = json.dumps({'messages': {'a1': 'Merhaba şğı 日本語'}}, ensure_ascii=False) + '\n'
+        out = ids.prune_catalog(text, set())
+        self.assertIn('Merhaba şğı 日本語', out)  # ayırıcıdan bağımsız: \u kaçışı yok
+        self.assertNotIn('\\u', out)
+        self.assertIn('"a1":"Merhaba şğı 日本語"', out)
+
+    def test_checked_in_catalogs_use_one_message_per_line_format(self) -> None:
+        catalogs = sorted(ids.L10N.glob('*.json'))
+        self.assertEqual(len(catalogs), 14)
+        for catalog in catalogs:
+            text = catalog.read_text('utf-8')
+            self.assertEqual(
+                text,
+                json.dumps(json.loads(text), ensure_ascii=False, indent=0,
+                           separators=(',', ':')) + '\n',
+                catalog.name)
+            lines = text.split('\n')
+            self.assertGreater(len(lines), 100, f'{catalog.name}: tek satır olmamalı')
+            self.assertFalse([n for n, l in enumerate(lines, 1) if l[:1] in (' ', '\t')],
+                             f'{catalog.name}: girinti kalmamalı')
+            self.assertTrue(text.endswith('}\n') and not text.endswith('\n\n'), catalog.name)
+
+    def test_catalog_writer_keeps_content_and_key_order_for_every_catalog(self) -> None:
+        for catalog in sorted(ids.L10N.glob('*.json')):
+            text = catalog.read_text('utf-8')
+            before, after = json.loads(text), json.loads(ids.prune_catalog(text, set()))
+            self.assertEqual(after, before, catalog.name)
+            self.assertEqual(list(after), list(before), catalog.name)
+            self.assertEqual(list(after['messages']), list(before['messages']), catalog.name)
+
+    def test_promise_approved_file_stays_indented(self) -> None:
+        # KARAR H-48: yalnız pakete giren 14 dil dosyası sıkışır; onaylı liste paketlenmez.
+        text = ids.APPROVED.read_text('utf-8')
+        self.assertTrue(text.startswith('{\n  "'), 'l10n_promise_approved.v1.json girintili kalır')
+        self.assertEqual(ids.prune_approved(text, set()), text)
 
 
 if __name__ == '__main__':
