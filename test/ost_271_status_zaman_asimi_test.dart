@@ -229,6 +229,18 @@ void main() {
     expect(MicPermissionGate.knownGranted, isTrue);
   });
 
+  testWidgets('eklentinin KENDİ TimeoutException\'ı da denied sayılır '
+      '(eklentisiz-platform granted dalına düşmez)', (tester) async {
+    MicPermissionGate.status = () =>
+        Future<PermissionStatus>.error(TimeoutException('eklenti'));
+    unawaited(rig.tap());
+    await tester.pump();
+    expect(rig.starts, 1);
+    expect(rig.handed, <PermissionStatus>[PermissionStatus.denied]);
+    expect(rig.pluginRequests, 0);
+    expect(MicPermissionGate.knownGranted, isFalse);
+  });
+
   testWidgets('zaman aşımında widget yok (mounted=false): start çağrılmaz, '
       'kapı yine bırakılır', (tester) async {
     rig.mounted = false;
