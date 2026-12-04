@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../design/ostinato_theme.dart';
-import '../design/widgets.dart' show FocusRing;
+import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../practice/setup/setup_audio_controller.dart';
 import '../practice/setup/setup_profile_store.dart';
 import '../ui_copy.dart';
@@ -191,34 +191,41 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
     label: hint == null ? label : '$label, $hint',
     onTap: () => _go(onTap),
     excludeSemantics: true,
-    child: FocusRing(
-      child: InkWell(
-        key: Key(key),
-        onTap: () => _go(onTap),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
-          // OST-UX-05h1: the label keeps its natural width; only the hint
-          // wraps, and it never takes more than 40% of the row.
-          child: LayoutBuilder(
-            builder: (context, box) => Row(
-              children: <Widget>[
-                Icon(icon, size: 20),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    label,
-                    style: hankenText(size: 15, weight: FontWeight.w500),
-                  ),
+    // OST-274: halka metni örtmesin; içerik yerinde (FocusBleed).
+    child: FocusBleed(
+      child: FocusRing(
+        child: InkWell(
+          key: Key(key),
+          onTap: () => _go(onTap),
+          child: FocusBleed.inset(
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              // OST-UX-05h1: the label keeps its natural width; only the hint
+              // wraps, and it never takes more than 40% of the row.
+              child: LayoutBuilder(
+                builder: (context, box) => Row(
+                  children: <Widget>[
+                    Icon(icon, size: 20),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: hankenText(size: 15, weight: FontWeight.w500),
+                      ),
+                    ),
+                    if (hint != null) ...<Widget>[
+                      const SizedBox(width: 8),
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: box.maxWidth * 0.4,
+                        ),
+                        child: Text(hint, style: hankenText(size: 13)),
+                      ),
+                    ],
+                    const Icon(Icons.chevron_right),
+                  ],
                 ),
-                if (hint != null) ...<Widget>[
-                  const SizedBox(width: 8),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: box.maxWidth * 0.4),
-                    child: Text(hint, style: hankenText(size: 13)),
-                  ),
-                ],
-                const Icon(Icons.chevron_right),
-              ],
+              ),
             ),
           ),
         ),
