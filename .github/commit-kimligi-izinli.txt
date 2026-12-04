@@ -1,0 +1,8 @@
+# OST-280 (KARAR H-54). PR'ın getirdiği commit'lerde izinli commit kimlikleri.
+# Biçim: <rol> <adres>   rol = yazar | isleyen | ikisi   (satır başına bir adres; # yorum).
+# YALNIZ noreply adresleri (…@users.noreply.github.com ya da noreply@github.com): kişisel adres yasak,
+# tools/check_commit_identity.py başka biçimi reddeder. Liste PR TABANINDAN okunur; değişiklik
+# birleşince geçerli olur. Co-Authored-By satırı kimlik sayılmaz.
+ikisi 108697339+kocakkmustafa@users.noreply.github.com
+# GitHub web birleşimi / "dalı güncelle": işleyen GitHub'ın birleşim kimliğidir.
+isleyen noreply@github.com

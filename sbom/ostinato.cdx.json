@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:1cb1ae36-cf05-593b-b7b5-90aa151118c4",
+ "serialNumber": "urn:uuid:092737d3-6b7b-51b0-882a-278f8b33b414",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "5c0966d76b0c29e38ad8ab0a8c80d7a6b08969b438fa06bb5fa3d91ed6da322b"
+    "value": "e56e83ab01107b05f96a0d505c4e80ab854b3315a5d126d9387b876e4344f103"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -472,10 +472,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/camera_platform_interface@2.15.0",
+   "bom-ref": "pkg:pub/camera_platform_interface@2.15.1",
    "name": "camera_platform_interface",
-   "version": "2.15.0",
-   "purl": "pkg:pub/camera_platform_interface@2.15.0",
+   "version": "2.15.1",
+   "purl": "pkg:pub/camera_platform_interface@2.15.1",
    "scope": "required",
    "properties": [
     {
@@ -494,7 +494,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "b3083b183ef1daa408d5f0c98c8c7ac0325b490695fb4557ff4210fcf04c5984"
+     "content": "c22b8403d7925c6cc6a37fc0cf01f645c1400bdfb0e765f81373a3ac080d93e3"
     }
    ],
    "licenses": [

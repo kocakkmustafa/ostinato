@@ -69,25 +69,41 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
     super.dispose();
   }
 
-  Future<void> _read() async {
+  /// The newest read; an older read that answers late is dropped (a hung
+  /// microphone query must not overwrite a fresher answer).
+  int _readSeq = 0;
+
+  /// OST-278: the two facts are read and shown independently. A microphone
+  /// query that never answers (platform channel) must not keep the stored
+  /// room line empty. No timeout and no second query: a late answer only
+  /// refreshes the microphone line (read only, nothing is asked, nothing is
+  /// ever treated as "allowed" without the platform saying so).
+  Future<void> _read() {
+    final seq = ++_readSeq;
+    return Future.wait<void>(<Future<void>>[_readMic(seq), _readNoise(seq)]);
+  }
+
+  Future<void> _readMic(int seq) async {
     PermissionStatus? mic;
-    RoomNoise? noise;
     try {
       mic = await widget.micStatus();
     } on Object {
       mic = null;
     }
+    if (!mounted || seq != _readSeq) return;
+    setState(() => _mic = mic);
+  }
+
+  Future<void> _readNoise(int seq) async {
+    RoomNoise? noise;
     try {
       final room = (await widget.profile()).room;
       if (room != null) noise = roomNoiseFor(room.floorDb);
     } on Object {
       noise = null;
     }
-    if (!mounted) return;
-    setState(() {
-      _mic = mic;
-      _noise = noise;
-    });
+    if (!mounted || seq != _readSeq) return;
+    setState(() => _noise = noise);
   }
 
   @override
