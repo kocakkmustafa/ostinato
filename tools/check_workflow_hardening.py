@@ -26,6 +26,9 @@ Depo dosyaları:
      `.github/CODEOWNERS` (yalnız `@tutamaç` sahipleri; e-posta yok), `SECURITY.md` (e-posta yok),
      `.gitleaks.toml`, `osv-scanner.toml`.
   6. `.gitleaks.toml`: her muafiyet (`allowlist`) bir `description` taşır (gerekçesiz muafiyet yok).
+     (OST-272, H-51) Muafiyet sayısı TAM 1 ve alanları sabit: kök `[[allowlists]]`, `condition = "AND"`,
+     `targetRules = ["generic-api-key"]`, `paths = ['^assets/l10n/[^/]+\\.json$']`, `regexTarget = "secret"`,
+     `regexes = ['^[0-9a-f]{16}$']`; başka alan/bölüm yok, `extend` yalnız `useDefault = true`. Genişletme = KIRMIZI.
      `osv-scanner.toml`: her `[[IgnoredVulns]]` `id` + `effectiveUntil` + dolu `reason` taşır
      (süresiz ve gerekçesiz muafiyet yok).
   7. `.github/workflows/security.yml`: osv-scanner ve gitleaks koşar, indirilen ikili SHA-256 ile
@@ -311,6 +314,43 @@ def allowlist_tables(node, path=""):
     return out
 
 
+#: OST-272 (KARAR H-48 + H-51): `.gitleaks.toml`daki TEK izinli muafiyet (description hariç her alan SABİT). Sıkışık l10n
+#: katalogunda bir sonraki mesaj kimliği (16 haneli onaltılık) `generic-api-key`e takılıyordu; muafiyet iki koşulun BİRLİKTE
+#: sağlanmasıdır: yol yalnız `assets/l10n/<tag>.json` VE yakalanan değerin TAMAMI `^[0-9a-f]{16}$`.
+GITLEAKS_L10N_EXEMPTION = {
+    "condition": "AND",
+    "targetRules": ["generic-api-key"],
+    "paths": [r"^assets/l10n/[^/]+\.json$"],
+    "regexTarget": "secret",
+    "regexes": ["^[0-9a-f]{16}$"],
+}
+
+
+def gitleaks_l10n_exemption_problems(gl, tables):
+    """`.gitleaks.toml`: muafiyet sayısı tam 1; kök `[[allowlists]]`; alanlar `GITLEAKS_L10N_EXEMPTION` ile birebir;
+    başka alan/bölüm yok; `extend` yalnız `useDefault = true` (kural kapatma yok). Genişletme = KIRMIZI."""
+    out = []
+    if len(tables) != 1:
+        out.append((".gitleaks.toml", f"gitleaks muafiyet sayısı tam 1 olmalı (l10n kimlik muafiyeti, OST-272/H-51); bulunan: {len(tables)}"))
+    for where, table in tables:
+        if where != "allowlists":
+            out.append((".gitleaks.toml", f"gitleaks l10n muafiyeti kök `[[allowlists]]` tablosu olmalı; bulunan: `{where}`"))
+            continue
+        for key, want in GITLEAKS_L10N_EXEMPTION.items():
+            if table.get(key) != want:
+                out.append((".gitleaks.toml", f"gitleaks l10n muafiyeti `{key}` beklenen değerden farklı "
+                                              f"(beklenen {want!r}, bulunan {table.get(key)!r})"))
+        extra = sorted(set(table) - set(GITLEAKS_L10N_EXEMPTION) - {"description"})
+        if extra:
+            out.append((".gitleaks.toml", f"gitleaks l10n muafiyetinde beklenmeyen alan: {', '.join(extra)}"))
+    if gl.get("extend") != {"useDefault": True}:
+        out.append((".gitleaks.toml", "`extend` yalnız `useDefault = true` olmalı (disabledRules/path/useDefault=false yok: kural kapatma yasak)"))
+    extra_top = sorted(set(gl) - {"title", "extend", "allowlists"})
+    if extra_top:
+        out.append((".gitleaks.toml", f"beklenmeyen üst düzey bölüm: {', '.join(extra_top)} (özel kural/küresel muafiyet yok)"))
+    return out
+
+
 def check_toml_exemptions(root, today):
     """`.gitleaks.toml` ve `osv-scanner.toml` muafiyetleri: GERÇEK TOML ayrıştırması (regex değil)."""
     problems = []
@@ -328,10 +368,12 @@ def check_toml_exemptions(root, today):
 
     gl = load(".gitleaks.toml")
     if gl is not None:
-        for where, table in allowlist_tables(gl):
+        tables = allowlist_tables(gl)
+        for where, table in tables:
             desc = table.get("description")
             if not (isinstance(desc, str) and len(desc.strip()) >= 8):
                 problems.append((".gitleaks.toml", f"muafiyet `{where}` kendi `description` gerekçesini taşımıyor"))
+        problems += gitleaks_l10n_exemption_problems(gl, tables)
     if (root / ".gitleaksignore").exists():
         problems.append((".gitleaksignore", "var: parmak izi muafiyeti gerekçesiz ve sınırsızdır; `.gitleaks.toml` allowlist (gerekçeli) kullan"))
 
@@ -382,6 +424,41 @@ def check_toml_exemptions(root, today):
                 problems.append(("osv-scanner.toml", f"{who}: `paket={pk.group(1)}:{pk.group(2)}@{pk.group(3)}` SBOM'da yok "
                                  f"(sürüm değişti ya da bayat muafiyet; yeniden değerlendir)"))
     return problems
+
+
+GITLEAKS_L10N_TEST = "tools/test_gitleaks_l10n_allowlist.py"
+
+
+def gitleaks_l10n_test_step_problems(live):
+    """OST-272 (H-51): l10n muafiyetini sınayan test CI'da ATLANMADAN koşar. gitleaks ikilisi yalnız security.yml
+    `gitleaks` işinde vardır (gates-py'de yoktur; orada test atlanır) → yetkili koşu burasıdır: taramadan SONRA ayrı adım,
+    `GITLEAKS_BIN` (indirilen ikili) ve `GITLEAKS_REQUIRED: "1"` (ikili yoksa KIRMIZI, atlama yok). `live` = yorumsuz metin."""
+    where = ".github/workflows/security.yml"
+    lines = live.splitlines()
+    idx = next((i for i, l in enumerate(lines) if GITLEAKS_L10N_TEST in l), None)
+    if idx is None:
+        return [(where, f"gitleaks l10n muafiyet testi CI'da koşmuyor (`{GITLEAKS_L10N_TEST}` adımı yok)")]
+    start = idx
+    while start > 0 and not re.match(r"^\s*-\s", lines[start]):
+        start -= 1
+    end = idx + 1
+    while end < len(lines) and not re.match(r"^\s*-\s", lines[end]):
+        end += 1
+    step = "\n".join(lines[start:end])
+    out = []
+    scan_at = next((i for i, l in enumerate(lines) if re.search(r"gitleaks\s+(git|detect)\b", l)), None)
+    if scan_at is not None and start < scan_at:
+        out.append((where, "gitleaks l10n muafiyet testi gitleaks taramasından SONRA ayrı adım olarak koşmalı"))
+    if not re.search(r"GITLEAKS_REQUIRED:\s*[\"']?1[\"']?\s*$", step, re.M):
+        out.append((where, "gitleaks l10n muafiyet testi adımında `GITLEAKS_REQUIRED: \"1\"` yok (ikili yoksa ATLAR, KIRMIZI olmaz)"))
+    if not re.search(r"GITLEAKS_BIN:\s*[\"']?\./gitleaks[\"']?\s*$", step, re.M):
+        out.append((where, "gitleaks l10n muafiyet testi adımında `GITLEAKS_BIN: ./gitleaks` (indirilen ikili) yok"))
+    # Adım var ama fiilen etkisiz olmasın (gözden geçiren bulgusu): koşul yok, `run` tam bu komut.
+    if re.search(r"^\s*(?:-\s+)?if\s*:", step, re.M):
+        out.append((where, "gitleaks l10n muafiyet testi adımında `if:` koşulu olamaz (adım her koşuda çalışmalı)"))
+    if not re.search(rf"^\s*run:\s*python3 {re.escape(GITLEAKS_L10N_TEST)}\s*$", step, re.M):
+        out.append((where, f"gitleaks l10n muafiyet testi adımının `run` satırı tam `python3 {GITLEAKS_L10N_TEST}` olmalı"))
+    return out
 
 
 def check_repo_files(root):
@@ -443,6 +520,7 @@ def check_repo_files(root):
                           (r"fetch-depth:\s*0\b", "gitleaks tam geçmişi görmüyor (fetch-depth: 0 yok)")):
             if not re.search(need, live):
                 problems.append((".github/workflows/security.yml", why))
+        problems += gitleaks_l10n_test_step_problems(live)
     return problems
 
 
