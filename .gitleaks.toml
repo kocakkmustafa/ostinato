@@ -10,8 +10,10 @@ useDefault = true
 # bir sözcükle biterse bir SONRAKİ satırın 16 haneli onaltılık mesaj kimliği `generic-api-key` kuralınca sır sanılıyordu
 # (#291: 6 yanlış pozitif). Muafiyet iki koşulun BİRLİKTE sağlanmasıdır (condition = "AND"): yol yalnız `assets/l10n/<tag>.json`
 # (alt dizin yok) VE yakalanan değerin TAMAMI `^[0-9a-f]{16}$`. Yalnız `generic-api-key`; başka hiçbir kural muaf değil.
-# Bilinen kalan risk: tam 16 haneli küçük onaltılık gerçek bir sır, l10n kataloğunda, "key/api" ile biten bir metnin hemen
-# ardında olursa bu kuralla yakalanmaz. Sınama: tools/test_gitleaks_l10n_allowlist.py (CI: security.yml `gitleaks` işi).
+# Bilinen kalan risk: tam 16 haneli küçük onaltılık gerçek bir sır, bir l10n kataloğunda, `generic-api-key` ile yakalanacak
+# bir yerde (ör. "key/api" ile biten bir metnin hemen ardında ya da anahtar adı kendisi key/api olan bir girdide) olursa bu
+# kuralla yakalanmaz; diğer tüm kurallar kataloglarda da aktif. Sınama: tools/test_gitleaks_l10n_allowlist.py
+# (CI: security.yml `gitleaks` işi).
 [[allowlists]]
 description = "l10n katalogları: sıkışık biçimde bir sonraki mesaj kimliği (16 haneli onaltılık) generic-api-key sanılıyor (OST-272, H-51)"
 condition = "AND"

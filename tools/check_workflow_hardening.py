@@ -451,8 +451,13 @@ def gitleaks_l10n_test_step_problems(live):
         out.append((where, "gitleaks l10n muafiyet testi gitleaks taramasından SONRA ayrı adım olarak koşmalı"))
     if not re.search(r"GITLEAKS_REQUIRED:\s*[\"']?1[\"']?\s*$", step, re.M):
         out.append((where, "gitleaks l10n muafiyet testi adımında `GITLEAKS_REQUIRED: \"1\"` yok (ikili yoksa ATLAR, KIRMIZI olmaz)"))
-    if not re.search(r"GITLEAKS_BIN:\s*\S*gitleaks\S*\s*$", step, re.M):
-        out.append((where, "gitleaks l10n muafiyet testi adımında `GITLEAKS_BIN` (indirilen ikili) yok"))
+    if not re.search(r"GITLEAKS_BIN:\s*[\"']?\./gitleaks[\"']?\s*$", step, re.M):
+        out.append((where, "gitleaks l10n muafiyet testi adımında `GITLEAKS_BIN: ./gitleaks` (indirilen ikili) yok"))
+    # Adım var ama fiilen etkisiz olmasın (gözden geçiren bulgusu): koşul yok, `run` tam bu komut.
+    if re.search(r"^\s*(?:-\s+)?if\s*:", step, re.M):
+        out.append((where, "gitleaks l10n muafiyet testi adımında `if:` koşulu olamaz (adım her koşuda çalışmalı)"))
+    if not re.search(rf"^\s*run:\s*python3 {re.escape(GITLEAKS_L10N_TEST)}\s*$", step, re.M):
+        out.append((where, f"gitleaks l10n muafiyet testi adımının `run` satırı tam `python3 {GITLEAKS_L10N_TEST}` olmalı"))
     return out
 
 

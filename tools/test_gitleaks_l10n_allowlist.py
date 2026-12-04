@@ -13,7 +13,9 @@ yazılmaz: sahte değerler burada, çalışma anında, sabit tohumlu üreteçle 
   (iii) kimlik biçimine uymayan değer (büyük harf 16 hane · 17 hane · karışık harf) "key" sonrasında YİNE yakalanır
   (iv)  yol sabit: alt dizin ve başka klasör muaf DEĞİL
   (v)   pozitif ikiz: aynı fikstürler muafiyetsiz (yalnız varsayılan kurallar) yapılandırmada HEPSİ yakalanır → testin kendisi kör değil
-  (vi)  mutasyon: muafiyet silinirse / regex uçları kalkarsa / yol genişlerse / condition kalkarsa / alt dizine izin verilirse test KIRMIZI olur
+  (vi)  mutasyon: muafiyet silinirse / regex uçları ya da yol uçları (^ $) kalkarsa / yol genişlerse / condition kalkarsa /
+        alt dizine izin verilirse test KIRMIZI olur. (`targetRules` ve `regexTarget` alanlarını DAVRANIŞ olarak bu test sınamaz
+        — başka kural 16 haneli onaltılık bir değer yakalamıyor; o alanları `tools/check_workflow_hardening.py` birebir sabitler.)
 
 İkili: GITLEAKS_BIN ortam değişkeni, yoksa PATH'teki `gitleaks`. Yoksa yerelde ATLANIR; CI'da (security.yml `gitleaks` işi)
 GITLEAKS_REQUIRED=1 verilir ve ikili yoksa ATLANMAZ, KIRMIZIDIR.
@@ -101,6 +103,8 @@ def fixtures():
     out["assets/l10n/sub/pos.json"] = (pos_text, "yakalanir")
     out["assets/other/pos.json"] = (pos_text, "yakalanir")
     out["lib/pos.json"] = (pos_text, "yakalanir")
+    out["assets/l10n/pos.json.bak"] = (pos_text, "yakalanir")      # yol sonu ($) sabit: başka uzantı muaf değil
+    out["vendor/assets/l10n/pos.json"] = (pos_text, "yakalanir")   # yol başı (^) sabit: ön ek muaf değil
     return out
 
 
@@ -211,6 +215,12 @@ class Mutations(unittest.TestCase):
 
     def test_allowing_subdirectories_lets_nested_files_escape(self):
         self.assertCaught(CONFIG_TEXT.replace("[^/]+", ".+"), "alt dizine izin verildi")
+
+    def test_removing_path_end_anchor_lets_other_extensions_escape(self):
+        self.assertCaught(CONFIG_TEXT.replace("\\.json$'''", "\\.json'''"), "paths sonundaki $ kaldırıldı")
+
+    def test_removing_path_start_anchor_lets_prefixed_paths_escape(self):
+        self.assertCaught(CONFIG_TEXT.replace("'''^assets/l10n", "'''assets/l10n"), "paths başındaki ^ kaldırıldı")
 
     def test_dropping_condition_and_lets_either_match_exempt(self):
         m = re.search(r'^condition\s*=\s*"AND"\s*\n', CONFIG_TEXT, re.M)
