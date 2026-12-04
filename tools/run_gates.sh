@@ -159,7 +159,10 @@ run "coverage:ignore bekçisi (OST-145)"  python3 tools/check_coverage_ignore.py
 run "coverage:ignore bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_coverage_ignore.py
 run "ölü kod kapısı (OST-123; muafsız ölü dosya = kırmızı)" python3 -B tools/check_dead_code.py
 run "ölü kod kapısı öz-testi (OST-123; kasıtlı ölü dosyada kırmızı)" python3 -B -m unittest discover -s tools -p test_check_dead_code.py
-run "sürüm bekçisi (OST-010)"           python3 -B tools/check_release_version.py
+RELEASE_GUARD_CI=""
+if [ "$CI_MODE" -eq 1 ]; then RELEASE_GUARD_CI="--ci"; fi  # CI: boş release/* listesi = sığ klon = yeşil DEĞİL (OST-219)
+run "sürüm bekçisi (OST-010)"           python3 -B tools/check_release_version.py $RELEASE_GUARD_CI
+run "sürüm adayı kuralları (OST-219/H-42; release/* dalında commit'li mağaza kaydı ≤ 7 gün ister)" python3 -B tools/check_release_version.py --auto-candidate
 run "sürüm bekçisi öz-testi (OST-010)"  python3 -B -m unittest discover -s tools -p test_check_release_version.py
 run "boyut bütçesi tabanı geçerli (OST-127; tavan kuraldan yeniden hesaplanır)" python3 -B tools/check_size_budget.py --baseline tools/size_baseline.v1.json
 run "boyut bütçesi denetleyici öz-testi (OST-127)" python3 -B -m unittest discover -s tools -p test_check_size_budget.py

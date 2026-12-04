@@ -43,36 +43,50 @@ class StageLayerChrome extends StatelessWidget {
       namesRoute: true,
       label: name,
       onDismiss: onClose,
-      child: FocusScope(
-        node: scope,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: <Widget>[
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(end: 8, top: 4),
-                child: Semantics(
-                  key: const Key('stage-layer-close'),
-                  container: true,
-                  excludeSemantics: true,
-                  button: true,
-                  label: label,
-                  onTap: onClose,
-                  onDismiss: onClose,
-                  child: SizedBox.square(
-                    dimension: 48,
-                    child: IconButton(
-                      focusNode: closeFocus,
-                      onPressed: onClose,
-                      icon: const Icon(Icons.close),
+      // OST-098 D3: Esc (the framework's default DismissIntent shortcut)
+      // closes the layer while focus is inside it, like Close. Nothing else is
+      // bound here, so with no layer open (or focus in another route) Esc is
+      // untouched.
+      child: Actions(
+        actions: <Type, Action<Intent>>{
+          DismissIntent: CallbackAction<DismissIntent>(
+            onInvoke: (_) {
+              onClose();
+              return null;
+            },
+          ),
+        },
+        child: FocusScope(
+          node: scope,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 8, top: 4),
+                  child: Semantics(
+                    key: const Key('stage-layer-close'),
+                    container: true,
+                    excludeSemantics: true,
+                    button: true,
+                    label: label,
+                    onTap: onClose,
+                    onDismiss: onClose,
+                    child: SizedBox.square(
+                      dimension: 48,
+                      child: IconButton(
+                        focusNode: closeFocus,
+                        onPressed: onClose,
+                        icon: const Icon(Icons.close),
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            Expanded(child: child),
-          ],
+              Expanded(child: child),
+            ],
+          ),
         ),
       ),
     );

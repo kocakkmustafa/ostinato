@@ -1,7 +1,23 @@
-# OST-089 (DEN-GV-23). gitleaks varsayılan kural kümesi; 2026-12-03 tam geçmiş taraması (910 commit): 0 bulgu.
-# Bu dosyada muafiyet (allowlist) YOKTUR. Gerekirse eklenir; her muafiyet `description` ile gerekçe taşımak
-# ZORUNDADIR (tools/check_workflow_hardening.py denetler) ve sır DEĞERİ buraya yazılmaz (yol ya da kural kimliği).
+# OST-089 (DEN-GV-23). gitleaks varsayılan kural kümesi.
+# Bu dosyada TEK muafiyet vardır (aşağıda); başkası eklenemez: tools/check_workflow_hardening.py muafiyet sayısını (tam 1)
+# ve her alanını sabitler, genişletilirse KIRMIZI olur. Sır DEĞERİ buraya yazılmaz (yol ya da kural kimliği).
 title = "Ostinato gitleaks"
 
 [extend]
 useDefault = true
+
+# OST-272 (KARAR H-48 + H-51). 14 dil kataloğu "satır başına bir mesaj, girintisiz" yazılır; bir metin satırı `key`/`api` gibi
+# bir sözcükle biterse bir SONRAKİ satırın 16 haneli onaltılık mesaj kimliği `generic-api-key` kuralınca sır sanılıyordu
+# (#291: 6 yanlış pozitif). Muafiyet iki koşulun BİRLİKTE sağlanmasıdır (condition = "AND"): yol yalnız `assets/l10n/<tag>.json`
+# (alt dizin yok) VE yakalanan değerin TAMAMI `^[0-9a-f]{16}$`. Yalnız `generic-api-key`; başka hiçbir kural muaf değil.
+# Bilinen kalan risk: tam 16 haneli küçük onaltılık gerçek bir sır, bir l10n kataloğunda, `generic-api-key` ile yakalanacak
+# bir yerde (ör. "key/api" ile biten bir metnin hemen ardında ya da anahtar adı kendisi key/api olan bir girdide) olursa bu
+# kuralla yakalanmaz; diğer tüm kurallar kataloglarda da aktif. Sınama: tools/test_gitleaks_l10n_allowlist.py
+# (CI: security.yml `gitleaks` işi).
+[[allowlists]]
+description = "l10n katalogları: sıkışık biçimde bir sonraki mesaj kimliği (16 haneli onaltılık) generic-api-key sanılıyor (OST-272, H-51)"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ['''^assets/l10n/[^/]+\.json$''']
+regexTarget = "secret"
+regexes = ['''^[0-9a-f]{16}$''']

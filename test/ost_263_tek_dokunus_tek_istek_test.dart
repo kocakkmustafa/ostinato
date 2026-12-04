@@ -250,8 +250,8 @@ void main() {
     () async {
       // Kapının kendi isteğini bir kancayla TUTARIZ (diyalog açıkken): ikinci
       // dokunuş `_pending` yüzünden hiçbir şey yapmaz. (`status()` beklerken
-      // gelen çağrı bu testin kapsamı DIŞI: kapıdaki mevcut yarış, OST-263'ün
-      // konusu değil.)
+      // gelen çağrı ost_266'da sınanır: `_pending` artık status()'tan önce
+      // kurulur.)
       final hold = Completer<PermissionStatus>();
       var gateRequests = 0;
       MicPermissionGate.status = () async => PermissionStatus.denied;
@@ -313,54 +313,12 @@ void main() {
     await controller.dispose();
   });
 
-  test(
-    'yarış: iki çağrı status() beklemesinden geçse de B, A\'nın devrini silemez',
-    () async {
-      // OST-266 yarışı (iki çağrı `_pending` kurulmadan kapıdan geçer) bu PR'da
-      // DÜZELTİLMEDİ; burada yalnız B'nin `finally`'sinin A'nın devrini silmediği
-      // (A yeniden sormadığı) sabitlenir. B'nin start'ı hemen döner (denetleyici
-      // `capture_owner_busy` gibi).
-      var statusCalls = 0;
-      final bothInStatus = Completer<void>();
-      MicPermissionGate.status = () async {
-        if (++statusCalls == 2) bothInStatus.complete();
-        await bothInStatus.future;
-        return PermissionStatus.denied;
-      };
-      MicPermissionGate.request = () async => PermissionStatus.denied;
-      final controller = AudioInputController(
-        channel: FakeAudioCaptureChannel(),
-      );
-      final states = <AudioSurfaceState>[];
-      final sub = controller.status.listen(states.add);
-      final releaseA = Completer<void>();
-      final a = MicPermissionGate.run(
-        mounted: () => true,
-        mint: () => null,
-        start: (_) async {
-          await releaseA.future;
-          await controller.start(sampleRate: 44100);
-        },
-      );
-      final b = MicPermissionGate.run(
-        mounted: () => true,
-        mint: () => null,
-        start: (_) async {},
-      );
-      await b;
-      releaseA.complete();
-      await a;
-      await pumpEventQueue();
-      expect(
-        device.requestCalls,
-        0,
-        reason: 'A devri tüketti, yeniden sormadı',
-      );
-      expect(states.last, isA<AudioPermissionDeniedRetriable>());
-      await sub.cancel();
-      await controller.dispose();
-    },
-  );
+  // OST-266 KAPATTI: `_pending` artık `status()`'tan ÖNCE kurulur; bu dosyadaki
+  // "iki çağrı status() beklemesinden geçse de B, A'nın devrini silemez" testi
+  // (B'nin `status()`'a girdiği yarışı sabitliyordu) kaldırıldı; YERİNE daha güçlü
+  // değişmez: test/ost_266_pending_yarisi_test.dart "status() beklerken ikinci
+  // çağrı ne istek açar ne A'nın devrine dokunur" (B status()'a girmez, istek ve
+  // start yok, A devri tüketir, denetleyici yeniden sormaz, tek Retriable).
 
   test(
     'iOS: status kalıcı verir, kapı istek açmadan başlatır (değişmez)',
