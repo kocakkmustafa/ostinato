@@ -56,3 +56,12 @@ jobs:
 
       - name: "Sır taraması (bulunan değer günlüğe yazılmaz: --redact)"
         run: ./gitleaks git --no-banner --redact --config .gitleaks.toml --exit-code 1 .
+
+      # OST-272 (H-51): .gitleaks.toml'daki TEK l10n muafiyetinin (yalnız generic-api-key, yalnız assets/l10n/<tag>.json VE değer
+      # `^[0-9a-f]{16}$`) gerçek bir sırrı saklamadığını gerçek gitleaks ikilisiyle sınar. gitleaks ikilisi yalnız bu işte var
+      # (gates-py'de yok: orada bu test atlanır) → YETKİLİ KOŞU BURASIDIR. GITLEAKS_REQUIRED=1: ikili yoksa ATLAMAZ, KIRMIZI olur.
+      - name: "l10n muafiyet testi (yetkili koşu; ikili yoksa KIRMIZI)"
+        env:
+          GITLEAKS_BIN: ./gitleaks
+          GITLEAKS_REQUIRED: "1"
+        run: python3 tools/test_gitleaks_l10n_allowlist.py
