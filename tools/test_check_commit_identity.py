@@ -184,6 +184,13 @@ class T(unittest.TestCase):
     def test_bos_aralik_gecer(self):
         self.assertEqual(run_cli(self.r, self.base, self.base)[0], 0)
 
+    # .mailmap ile izinsiz adres izinliymiş gibi gösterilemez (`%ae` ham adres; `%aE` mailmap'lidir)
+    def test_mailmap_maskeleyemez(self):
+        h = self.r.commit(ae=KISISEL, ce=KISISEL, files={".mailmap": f"Iyi <{OK}> <{KISISEL}>\n"})
+        rc, out = run_cli(self.r, self.base, h)
+        self.assertEqual(rc, 1, out)
+        self.assertIn(KISISEL, out)
+
     def test_buyuk_kucuk_harf(self):
         h = self.r.commit(ae=OK.upper(), ce=OK.upper())
         self.assertEqual(run_cli(self.r, self.base, h)[0], 0)
