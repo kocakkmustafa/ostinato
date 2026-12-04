@@ -216,6 +216,42 @@ void main() {
     await down(t, a);
   });
 
+  // Large text and right-to-left: the note wraps, the button stays reachable,
+  // nothing overflows.
+  for (final tag in ['en', 'ar']) {
+    testWidgets('$tag at 2x text: no overflow, link still reachable', (
+      t,
+    ) async {
+      final account = await _account();
+      t.view.physicalSize = const Size(360, 640);
+      t.view.devicePixelRatio = 1;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(
+        MaterialApp(
+          locale: Locale(tag),
+          supportedLocales: appSupportedLocales,
+          localizationsDelegates: appLocalizationsDelegates,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: OstinatoMembershipPage(
+            account: account,
+            purchaseAdapter: _Store(),
+            serverAdapter: _Server(),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(link, 300);
+      expect(link, findsOneWidget);
+      expect(t.takeException(), isNull);
+      await down(t, account);
+    });
+  }
+
   // The 14 packaged languages already carry both texts (no new id).
   test('both texts exist in all 14 catalogs and nothing new was added', () {
     expect(ostinatoSupportedLocales, hasLength(14));
