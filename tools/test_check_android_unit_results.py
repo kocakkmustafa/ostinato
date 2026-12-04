@@ -344,11 +344,96 @@ class WorkflowWiringTest(unittest.TestCase):
         self.assertRed(swapped)
 
 
+class PreResolveWiringTest(unittest.TestCase):
+    """OST-267 (+ EK ŞART): ağ yeniden denemesi YALNIZ ayrı ön-çözme adımında; derleme/test komutu SARILMAZ.
+
+    Soru: "yeniden deneme test/derleme kırmızısını yeşile çevirebilir mi?" Yapı gereği hayır: appbundle ve JVM testi
+    adımları TEK kez koşar (sarmalayıcı yok); yeniden denenen tek şey salt çözme görevidir (`ciResolveAll`: derleme/test yok).
+    """
+    STEP_NAME = "      - name: Gradle bağımlılıkları ön-çözme"
+    INIT = ROOT / "tools" / "ci_resolve_all.init.gradle.kts"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.text = CHECKS_YML.read_text(encoding="utf-8")
+
+    def step(self):
+        i = self.text.find(self.STEP_NAME)
+        self.assertGreaterEqual(i, 0, "ön-çözme adımı yok (adı 'Gradle bağımlılıkları ön-çözme' ile başlamalı)")
+        j = self.text.index("\n      - ", i + 10)
+        return self.text[i:j + 1]
+
+    def assertRed(self, text, needle):
+        problems = cau.check_workflow(text)
+        self.assertIn(needle, "\n".join(problems))
+
+    def test_real_workflow_has_pre_resolve_before_the_bundle_build(self):
+        step = self.step()
+        self.assertIn("python3 tools/ci_net_retry.py --", step)
+        self.assertIn("ciResolveAll", step)
+        self.assertLess(self.text.index(self.STEP_NAME), self.text.index("flutter build appbundle"))
+        self.assertEqual(cau.check_workflow(self.text), [])
+
+    def test_removing_the_pre_resolve_step_is_red(self):
+        self.assertRed(self.text.replace(self.step(), ""), "ön-çözme")
+
+    def test_pre_resolve_after_the_bundle_build_is_red(self):
+        step = self.step()
+        moved = self.text.replace(step, "")
+        anchor = "      - name: Rust .so denetimi"
+        self.assertIn(anchor, moved)
+        self.assertRed(moved.replace(anchor, step + anchor), "ÖNCE")
+
+    def test_retry_wrapper_on_the_build_or_test_command_is_red(self):
+        build = "run: flutter build appbundle --release -PallowDebugSigning=true"
+        self.assertIn(build, self.text)
+        self.assertRed(self.text.replace(build, "run: python3 tools/ci_net_retry.py -- flutter build appbundle --release "
+                                                "-PallowDebugSigning=true"), "SARILAMAZ")
+        test = "./gradlew :app:testDebugUnitTest --console=plain"
+        self.assertRed(self.text.replace(test, "python3 ../tools/ci_net_retry.py -- " + test), "SARILAMAZ")
+
+    def test_pre_resolve_without_retry_or_without_resolve_task_is_red(self):
+        step = self.step()
+        self.assertRed(self.text.replace(step, step.replace("python3 tools/ci_net_retry.py -- ", "")), "ci_net_retry")
+        self.assertRed(self.text.replace(step, step.replace("ciResolveAll", "tasks")), "ciResolveAll")
+
+    def test_pre_resolve_must_not_swallow_errors_or_be_conditional(self):
+        step = self.step()
+        for bad, needle in ((step.rstrip("\n") + " || true\n", "||"),
+                            (step.replace("        run:", "        continue-on-error: true\n        run:", 1), "continue-on-error"),
+                            (step.replace("        run:", "        if: ${{ always() }}\n        run:", 1), "if:"),
+                            (step.rstrip("\n") + "\n          set +e\n", "set +e")):
+            with self.subTest(needle=needle):
+                self.assertRed(self.text.replace(step, bad), needle)
+
+    def test_pre_resolve_must_not_build_or_test(self):
+        step = self.step()
+        self.assertRed(self.text.replace(step, step.rstrip("\n") + "\n          android/gradlew -p android :app:assembleDebug\n"),
+                       "derleme/test")
+
+    def test_init_script_resolves_without_leniency_or_error_swallowing(self):
+        text = self.INIT.read_text(encoding="utf-8")
+        self.assertEqual(cau.check_init_script(text), [])
+        self.assertIn("ciResolveAll", text)
+        for bad in ("val x = runCatching { 1 }", "try { 1 } catch (e: Exception) { }", "lenientConfiguration",
+                    "isLenient = true", "isTransitive = false"):
+            with self.subTest(bad=bad):
+                self.assertTrue(cau.check_init_script(text + "\n" + bad + "\n"), bad)
+        self.assertTrue(cau.check_init_script("// boş"), "ciResolveAll tanımı olmayan betik kırmızı olmalı")
+
+    def test_init_script_covers_debug_release_and_unit_test_classpaths(self):
+        text = self.INIT.read_text(encoding="utf-8")
+        for name in ("debugCompileClasspath", "debugRuntimeClasspath", "releaseCompileClasspath",
+                     "releaseRuntimeClasspath", "debugUnitTestCompileClasspath", "debugUnitTestRuntimeClasspath"):
+            self.assertIn(name, text)
+
+
 class RunGatesWiringTest(unittest.TestCase):
     def test_run_gates_runs_the_android_and_xctest_checkers(self):
         text = (ROOT / "tools" / "run_gates.sh").read_text(encoding="utf-8")
         for needle in ("check_android_unit_results.py --check-sources --check-workflow",
                        "test_check_android_unit_results.py",
+                       "test_ci_net_retry.py",
                        "test_check_native_xctest_result.py"):
             self.assertIn(needle, text, f"run_gates.sh {needle!r} satırını taşımıyor")
 
