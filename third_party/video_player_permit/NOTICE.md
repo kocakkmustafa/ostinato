@@ -60,3 +60,14 @@ against the SDK 37 `android.jar` (`cannot access FingerprintManager`). It is a
 `testImplementation` dependency: it does not enter the shipped package, and
 `compileSdk` is unchanged. `UPSTREAM-SHA256.json` stays the original upstream
 inventory; this file now differs from it intentionally.
+
+OST-257 · 2026-12-04: test-only fixes in two vendored JVM tests so they match
+what the production code does (no product file changes, no test removed,
+skipped or ignored). `PlatformVideoViewTest.java`: three tests that dispose the
+view now install a holder with a surface (`installHolder`), because Robolectric's
+`FakeSurfaceHolder.getSurface()` returns null in 4.16 and 4.17 and the view's
+dispose path fails closed on a null surface on purpose.
+`VideoPlayerPluginTest.java` (`fencedClaimIsDeniedBeforeEventBindingOrExoCreation`):
+`never(... any())` also matched the null handler of the cleanup's unbind; it is
+now `never(... notNull())` plus a positive `isNull()` check. Both files now
+differ from `UPSTREAM-SHA256.json` intentionally.

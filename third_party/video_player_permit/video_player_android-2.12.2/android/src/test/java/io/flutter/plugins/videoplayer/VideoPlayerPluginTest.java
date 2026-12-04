@@ -849,8 +849,12 @@ public class VideoPlayerPluginTest {
     }
     assertEquals(1, releases.get());
     assertEquals(0, getPermitRecords().size());
-    verify(mockBinaryMessenger, never()).setMessageHandler(
-        startsWith("dev.flutter.pigeon.video_player_android.VideoEventChannel."), any());
+    final String eventChannel = "dev.flutter.pigeon.video_player_android.VideoEventChannel.";
+    // Nothing may be BOUND (a non-null handler) before the claim is checked. any() would also
+    // match the null handler of the cleanup's unbind, which is wanted, so it is checked below.
+    verify(mockBinaryMessenger, never()).setMessageHandler(startsWith(eventChannel), notNull());
+    // The failed creation still closes its channel: a null handler is installed.
+    verify(mockBinaryMessenger, atLeastOnce()).setMessageHandler(startsWith(eventChannel), isNull());
   }
 
   @Test
