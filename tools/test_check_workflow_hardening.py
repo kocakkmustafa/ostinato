@@ -49,13 +49,24 @@ jobs:
         run: gitleaks git .
 """
 
+#: OST-272 (KARAR H-48 + H-51): .gitleaks.toml'daki TEK izinli muafiyet (l10n katalog kimliği yanlış pozitifi).
+F_BLOCK = """[[allowlists]]
+description = "l10n katalogları: sıkışık biçimde bir sonraki mesaj kimliği generic-api-key sanılıyor (OST-272, H-51)"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ['''^assets/l10n/[^/]+\\.json$''']
+regexTarget = "secret"
+regexes = ['''^[0-9a-f]{16}$''']
+"""
+GITLEAKS_TOML = '[extend]\nuseDefault = true\n' + F_BLOCK
+
 GOOD_FILES = {
     ".github/workflows/checks.yml": GOOD_CHECKS,
     ".github/workflows/security.yml": GOOD_SECURITY,
     ".github/dependabot.yml": 'version: 2\nupdates:\n  - package-ecosystem: "github-actions"\n    directory: "/"\n    schedule:\n      interval: "weekly"\n',
     ".github/CODEOWNERS": "* @owner\n",
     "SECURITY.md": "# Güvenlik\nGitHub üzerinden bildirin.\n",
-    ".gitleaks.toml": '[extend]\nuseDefault = true\n',
+    ".gitleaks.toml": GITLEAKS_TOML,
     "osv-scanner.toml": ('[[IgnoredVulns]]\nid = "GHSA-aaaa-bbbb-cccc"\neffectiveUntil = ' + UNTIL + '\n'
                          'reason = "paket=com.example:lib@1.2.3; bilet=OST-186; geçişli bağımlılık. '
                          'Kanıtlanmış erişilemez değil: uygulama kodunda saldırganın girdi verebileceği yol bulunmadı; '
@@ -252,8 +263,59 @@ class WorkflowHardeningTests(unittest.TestCase):
     def test_gitleaks_allowlist_without_description_is_red(self):
         bad = '[extend]\nuseDefault = true\n[[allowlists]]\npaths = ["x"]\n'
         self.assertRed(sabotage(".gitleaks.toml", "[extend]\nuseDefault = true\n", bad), "gerekçe")
+        # gerekçeli ikinci muafiyet de KIRMIZI: sayı tam 1 (OST-272, H-51) — gerekçe tek başına yetmez
         ok = bad + 'description = "Sahte anahtar örneği içeren test verisi"\n'
-        self.assertEqual(sabotage(".gitleaks.toml", "[extend]\nuseDefault = true\n", ok), [])
+        self.assertRed(sabotage(".gitleaks.toml", "[extend]\nuseDefault = true\n", ok), "tam 1")
+
+    # --- OST-272 (H-51): l10n muafiyeti TEK ve DAR; genişletilirse KIRMIZI (testler iletiye bağlı, kural numarasına değil) ---
+    def toml(self, text):
+        files = dict(GOOD_FILES)
+        files[".gitleaks.toml"] = text
+        return run(files)
+
+    def test_gitleaks_l10n_exemption_exact_form_is_green(self):
+        self.assertEqual(self.toml(GITLEAKS_TOML), [])
+
+    def test_gitleaks_exemption_count_must_be_exactly_one(self):
+        self.assertRed(self.toml('[extend]\nuseDefault = true\n'), "tam 1")            # sıfır
+        self.assertRed(self.toml(GITLEAKS_TOML + "\n" + F_BLOCK), "tam 1")             # iki (aynı)
+        second = F_BLOCK.replace("^assets/l10n", "^other")
+        self.assertRed(self.toml(GITLEAKS_TOML + "\n" + second), "tam 1")              # iki (farklı)
+        self.assertRed(self.toml(GITLEAKS_TOML + '\n[allowlist]\ndescription = "küresel muafiyet gerekçesi"\npaths = ["x"]\n'),
+                       "tam 1")                                                         # küresel [allowlist]
+
+    def test_gitleaks_exemption_must_be_root_allowlists_table(self):
+        nested = ('[extend]\nuseDefault = true\n[[rules]]\nid = "x"\nregex = "y"\n[[rules.allowlists]]\n'
+                  + F_BLOCK.split("\n", 1)[1])
+        problems = self.toml(nested)
+        self.assertTrue(any("kök" in p or "beklenmeyen üst düzey" in p for p in problems), problems)
+
+    def test_every_field_of_the_exemption_is_pinned(self):
+        cases = {
+            "`paths`": [("^assets/l10n/[^/]+\\.json$", ".*"),                  # her yol
+                        ("^assets/l10n/[^/]+\\.json$", "^assets/l10n/.+\\.json$"),  # alt dizin
+                        ("^assets/l10n/[^/]+\\.json$", "assets/l10n/[^/]+\\.json")],  # uçlar kalktı
+            "`regexes`": [("^[0-9a-f]{16}$", "[0-9a-f]{16}"),                  # uçlar kalktı
+                          ("^[0-9a-f]{16}$", "^[0-9a-f]{16,}$"),               # 17+ hane
+                          ("^[0-9a-f]{16}$", "^[0-9a-fA-F]{16}$"),             # büyük harf
+                          ("^[0-9a-f]{16}$", ".*")],
+            "`targetRules`": [('["generic-api-key"]', '["generic-api-key", "aws-access-token"]'),
+                              ('["generic-api-key"]', '[]')],
+            "`condition`": [('condition = "AND"', 'condition = "OR"'), ('condition = "AND"\n', "")],
+            "`regexTarget`": [('regexTarget = "secret"', 'regexTarget = "line"'), ('regexTarget = "secret"\n', "")],
+        }
+        for needle, edits in cases.items():
+            for old, new in edits:
+                self.assertIn(old, GITLEAKS_TOML, old)
+                self.assertRed(self.toml(GITLEAKS_TOML.replace(old, new)), needle)
+
+    def test_gitleaks_exemption_extra_fields_and_sections_are_red(self):
+        for extra in ('commits = ["abc"]\n', 'stopwords = ["x"]\n', 'regexTarget = "secret"\nfoo = 1\n'):
+            self.assertRed(self.toml(GITLEAKS_TOML + extra), "beklenmeyen alan")
+        self.assertRed(self.toml(GITLEAKS_TOML.replace("useDefault = true", "useDefault = true\ndisabledRules = ['generic-api-key']")),
+                       "extend")
+        self.assertRed(self.toml(GITLEAKS_TOML.replace("useDefault = true", "useDefault = false")), "extend")
+        self.assertRed(self.toml(GITLEAKS_TOML + '\n[[rules]]\nid = "x"\nregex = "y"\n'), "üst düzey")
 
     # --- OST-269 (H-45): pub önbelleği adımında `restore-keys` yedeği YASAK -------------------------------
     # Core (motion-core) git pin'i değişince önek yedeği eski ~/.pub-cache'i geri yükler; yeni pin orada yoksa
