@@ -374,12 +374,21 @@ def prune_table(text: str, drop: set[str]) -> str:
     return render({p: m for p, m in pairs.items() if m not in drop}, plural)
 
 
+def dump_catalog(data: dict) -> str:
+    """The one writer for assets/l10n/<tag>.json (OST-272, KARAR H-48): one message
+    per line, no indent and no spaces (indent=0, compact separators), a single final
+    newline. The 14 catalogs ship inside the app, so every byte counts; whole-file
+    single line is NOT used, so line-based diff and blame keep working. Key order
+    and non-ASCII text are kept as they are."""
+    return json.dumps(data, ensure_ascii=False, indent=0, separators=(',', ':')) + '\n'
+
+
 def prune_catalog(text: str, drop: set[str]) -> str:
-    """A locale catalog without the dropped ids, same JSON layout."""
+    """A locale catalog without the dropped ids, in the catalog layout (dump_catalog)."""
     data = json.loads(text)
     for mid in drop:
         data['messages'].pop(mid, None)
-    return json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+    return dump_catalog(data)
 
 
 def prune_approved(text: str, drop: set[str]) -> str:

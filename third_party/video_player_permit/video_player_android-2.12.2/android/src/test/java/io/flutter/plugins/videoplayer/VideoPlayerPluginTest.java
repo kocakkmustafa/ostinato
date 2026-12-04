@@ -989,4 +989,75 @@ public class VideoPlayerPluginTest {
         channel -> channel.contains("VideoPlayerInstanceApi.") ||
             channel.contains("VideoEventChannel.")));
   }
+
+  // OST-095: only a local file path may reach any native video asset.
+
+  private static final String[] NON_FILE_URIS = {
+    "file:///data/lesson.mp4",
+    "FILE:///data/lesson.mp4",
+    "content://media/external/video/1",
+    "http://example.invalid/lesson.mp4",
+    "https://example.invalid/lesson.mp4",
+    "asset:///lesson.mp4",
+    "rtsp://example.invalid/stream",
+    "//host/share/lesson.mp4",
+    "",
+    "lesson.mp4",
+    "./lesson.mp4",
+    "/data/lesson\u0000.mp4",
+  };
+
+  private CreationOptions optionsFor(String uri) {
+    return new CreationOptions(
+        uri,
+        null,
+        new HashMap<>(),
+        null,
+        null,
+        new VideoPermitMessage("0123456789abcdef0123456789abcdef", 1, 0,
+            "fedcba9876543210fedcba9876543210", 1),
+        false);
+  }
+
+  @Test
+  public void liveCreateRejectsEveryNonFileUriBeforeAnyNativeEffect() {
+    final AtomicBoolean claimEntered = new AtomicBoolean();
+    plugin.installPermitBridge(mockBinaryMessenger, new VideoPermitBridge() {
+      @Override
+      public boolean withClaimedVideoCreation(VideoPermitClaim claim, Runnable create) {
+        claimEntered.set(true);
+        create.run();
+        return true;
+      }
+
+      @Override
+      public boolean isCurrentClaim(VideoPermitClaim claim) { return true; }
+
+      @Override
+      public boolean releaseVideoPlayer(VideoPermitClaim claim) { return true; }
+    });
+    try (MockedStatic<PlatformViewVideoPlayer> mocked =
+        mockStatic(PlatformViewVideoPlayer.class)) {
+      for (final String uri : NON_FILE_URIS) {
+        assertThrows(uri, IllegalArgumentException.class,
+            () -> plugin.createForPlatformView(optionsFor(uri)));
+      }
+      assertFalse(claimEntered.get());
+      mocked.verifyNoInteractions();
+    }
+  }
+
+  @Test
+  public void assetFactoryRejectsEveryNonFileUri() {
+    for (final String uri : NON_FILE_URIS) {
+      assertThrows(uri, IllegalArgumentException.class,
+          () -> plugin.videoAssetWithOptions(optionsFor(uri)));
+    }
+  }
+
+  @Test
+  public void assetFactoryAcceptsAnAbsoluteLocalPathAsALocalAsset() {
+    assertTrue(plugin.videoAssetWithOptions(optionsFor("/data/lesson.mp4"))
+        instanceof LocalVideoAsset);
+  }
 }
