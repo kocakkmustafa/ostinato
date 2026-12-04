@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
 import '../design/ostinato_theme.dart';
+import '../design/widgets.dart' show FocusRing;
 import '../practice/loop/metronome_beat_view.dart';
 import '../practice/loop/practice_session_controller.dart';
 import '../practice/loop/reference_listen.dart';
@@ -68,23 +69,28 @@ class ToolShelf extends StatelessWidget {
           Semantics(
             button: true,
             expanded: open,
-            child: InkWell(
-              key: const Key('stage-shelf-toggle'),
-              onTap: onToggle,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          uiText(context, StageCopy.tools),
-                          style: hankenText(size: 14, weight: FontWeight.w500),
+            child: FocusRing(
+              child: InkWell(
+                key: const Key('stage-shelf-toggle'),
+                onTap: onToggle,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            uiText(context, StageCopy.tools),
+                            style: hankenText(
+                              size: 14,
+                              weight: FontWeight.w500,
+                            ),
+                          ),
                         ),
-                      ),
-                      Icon(open ? Icons.expand_more : Icons.chevron_right),
-                    ],
+                        Icon(open ? Icons.expand_more : Icons.chevron_right),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -186,19 +192,21 @@ class ToolShelf extends StatelessWidget {
                   label: uiText(context, StageCopy.help),
                   onTap: onHelp,
                   excludeSemantics: true,
-                  child: InkWell(
-                    onTap: onHelp,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(minHeight: 48),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: Text(
-                            uiText(context, StageCopy.help),
-                            style: hankenText(
-                              size: 14,
-                              weight: FontWeight.w500,
+                  child: FocusRing(
+                    child: InkWell(
+                      onTap: onHelp,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Text(
+                              uiText(context, StageCopy.help),
+                              style: hankenText(
+                                size: 14,
+                                weight: FontWeight.w500,
+                              ),
                             ),
                           ),
                         ),
@@ -254,25 +262,27 @@ class ToolShelf extends StatelessWidget {
               label: uiText(context, _levelCopy(l)),
               onTap: () => onGhostSelect?.call(l),
               excludeSemantics: true,
-              child: InkWell(
-                onTap: () => onGhostSelect?.call(l),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 48),
-                  child: Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          uiText(context, _levelCopy(l)),
-                          style: hankenText(
-                            size: 14,
-                            weight: l == g.level
-                                ? FontWeight.w700
-                                : FontWeight.w500,
+              child: FocusRing(
+                child: InkWell(
+                  onTap: () => onGhostSelect?.call(l),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Row(
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            uiText(context, _levelCopy(l)),
+                            style: hankenText(
+                              size: 14,
+                              weight: l == g.level
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                            ),
                           ),
                         ),
-                      ),
-                      if (l == g.level) const Icon(Icons.check, size: 18),
-                    ],
+                        if (l == g.level) const Icon(Icons.check, size: 18),
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -1041,32 +1041,37 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                             'Timing is shown only after latency calibration.',
                             'Zamanlama yalnız gecikme kalibrasyonundan sonra gösterilir.',
                           ),
-                          child: InkWell(
-                            onTap: _c.running
-                                ? null
-                                : () =>
-                                      unawaited(_openSetup(SetupStep.latency)),
-                            // DEN-AE-12: the text stays as it is; only the
-                            // touch area grows to 48 dp (Android) / 44 pt (iOS).
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(
-                                minWidth: 48,
-                                minHeight: 48,
-                              ),
-                              child: Align(
-                                alignment: AlignmentDirectional.centerEnd,
-                                widthFactor: 1,
-                                child: Text(
-                                  localized(
-                                    context,
-                                    'Calibrate for timing',
-                                    'Zamanlama için kalibrasyon yap',
-                                  ),
-                                  key: const Key('practice-calibration-badge'),
-                                  textAlign: TextAlign.end,
-                                  style: monoText(
-                                    size: 10,
-                                    color: palette.textMuted,
+                          child: FocusRing(
+                            child: InkWell(
+                              onTap: _c.running
+                                  ? null
+                                  : () => unawaited(
+                                      _openSetup(SetupStep.latency),
+                                    ),
+                              // DEN-AE-12: the text stays as it is; only the
+                              // touch area grows to 48 dp (Android) / 44 pt (iOS).
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  minWidth: 48,
+                                  minHeight: 48,
+                                ),
+                                child: Align(
+                                  alignment: AlignmentDirectional.centerEnd,
+                                  widthFactor: 1,
+                                  child: Text(
+                                    localized(
+                                      context,
+                                      'Calibrate for timing',
+                                      'Zamanlama için kalibrasyon yap',
+                                    ),
+                                    key: const Key(
+                                      'practice-calibration-badge',
+                                    ),
+                                    textAlign: TextAlign.end,
+                                    style: monoText(
+                                      size: 10,
+                                      color: palette.textMuted,
+                                    ),
                                   ),
                                 ),
                               ),

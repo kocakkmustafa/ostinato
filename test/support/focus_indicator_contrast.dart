@@ -36,10 +36,16 @@ Future<double> focusIndicatorContrast(
 /// odaklanır; "odaklı" görüntü klavye vurgu kipinde, "odaksız" görüntü AYNI
 /// odak ve kaydırma konumunda dokunma vurgu kipinde alınır (odak yerinde
 /// kalır). Böylece odaklanınca olan kaydırma iki görüntüyü kaydırmaz.
+///
+/// [outerSkip]: öğenin KENDİ çerçevesi varsa (ör. 1 px kontur) halkanın en dış
+/// [outerSkip] piksel satırı o konturun üstüne biner ve "odaksız" kıyas rengi
+/// kontur olur; bu satırlar ölçüm şeridinden çıkarılır (şerit hep 2 px; komşu
+/// kıyası öğenin dışındaki zeminle aynen sürer). Varsayılan 0 = D0 ile aynı.
 Future<double> focusIndicatorContrastFocused(
   WidgetTester tester,
   Finder finder, {
   required Future<void> Function() focus,
+  int outerSkip = 0,
 }) async {
   await focus();
   addTearDown(
@@ -58,7 +64,7 @@ Future<double> focusIndicatorContrastFocused(
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));
   final _Shot before = await _capture(tester);
-  return _contrast(before, after, rect);
+  return _contrast(before, after, rect, outerSkip: outerSkip);
 }
 
 /// Tab'a, birincil odak [finder]'ın öğesinin içine düşene dek basar (en çok
@@ -84,7 +90,7 @@ Future<void> tabUntilFocusIn(
   fail('Tab $max basışta hedefe ulaşmadı: $finder');
 }
 
-double _contrast(_Shot before, _Shot after, Rect rect) {
+double _contrast(_Shot before, _Shot after, Rect rect, {int outerSkip = 0}) {
   const int depth = 2; // iç şerit kalınlığı
   const int outside = 3; // dış komşu uzaklığı
   const double corner = 20; // yuvarlak köşe bölgesi hariç
@@ -102,13 +108,13 @@ double _contrast(_Shot before, _Shot after, Rect rect) {
   final int t = rect.top.round();
   final int b = rect.bottom.round();
   for (var x = l + corner.round(); x < r - corner.round(); x++) {
-    for (var d = 0; d < depth; d++) {
+    for (var d = outerSkip; d < outerSkip + depth; d++) {
       sample(x, t + d, x, t - outside);
       sample(x, b - 1 - d, x, b - 1 + outside);
     }
   }
   for (var y = t + corner.round(); y < b - corner.round(); y++) {
-    for (var d = 0; d < depth; d++) {
+    for (var d = outerSkip; d < outerSkip + depth; d++) {
       sample(l + d, y, l - outside, y);
       sample(r - 1 - d, y, r - 1 + outside, y);
     }
