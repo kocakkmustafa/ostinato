@@ -53,6 +53,22 @@ This integration has source-byte checks only. Historical standalone plugin,
 Robolectric, and Dart results do not validate the combined canonical app.
 Practice acquisition, native video admission, and shipping media remain closed.
 
+## Android local-file-only asset factory · 2026-12-03 (OST-095)
+
+`VideoPlayerPlugin.java` (`video_player_android`): the shared predicate
+`isLocalFilePath` (absolute path starting with a single `/`, no NUL) now guards
+both the live `createForPlatformView` gate (behavior unchanged) and
+`videoAssetWithOptions`, which previously opened `asset:`, `rtsp:` and remote
+URLs and has no caller. It now throws `IllegalArgumentException` for any
+non-local-file URI and otherwise returns `LocalVideoAsset`. This is defence in
+depth, not a reachable hole closed. `UPSTREAM-SHA256.json` is unchanged. The
+JVM tests were added in `VideoPlayerPluginTest.java` (three tests). They ran
+locally on 2026-12-04 together with the other vendored JVM tests once the test
+dependency was raised (OST-249, below): 130/130 passed, and the two asset
+factory tests fail against the previous `videoAssetWithOptions`.
+After this change `VideoPlayerPlugin.java` no longer matches the V2a Android
+production file stated above; the difference is only this patch.
+
 OST-249 · 2026-12-03: `video_player_android-2.12.2/android/build.gradle.kts`
 raises the test-only dependency `org.robolectric:robolectric` from 4.16 to 4.17
 (MIT; first release supporting SDK 37) so the vendored JVM unit tests compile
