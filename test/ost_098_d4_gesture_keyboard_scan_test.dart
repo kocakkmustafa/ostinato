@@ -17,10 +17,9 @@ import 'package:flutter_test/flutter_test.dart';
 const Map<String, (int, String)> _allowed = <String, (int, String)>{
   'lib/app/stage/stage_home_screen.dart': (
     1,
-    'the stage-layer scrim closes the layer by touch only and is excluded '
-        'from semantics on purpose (OST-097); the keyboard way out is the '
-        "layer's visible Close. Esc / DismissIntent is OST-098 D3; remove "
-        'this entry when D3 lands.',
+    'keyboard counterpart: Esc / DismissIntent on the stage layer (D3, #285) '
+        "plus the layer's visible Close; the scrim itself is touch-only on "
+        'purpose and excluded from semantics (OST-097).',
   ),
 };
 
