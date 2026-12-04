@@ -481,7 +481,7 @@ class WorkflowHardeningTests(unittest.TestCase):
     def test_android_job_without_gradle_cache_step_is_red(self):
         files = dict(GOOD_FILES)
         files[".github/workflows/checks.yml"] = GOOD_CHECKS + (
-            "  android-release-build:\n    runs-on: ubuntu-24.04\n    steps:\n"
+            "  android-release-build:\n    name: android-release-build\n    runs-on: ubuntu-24.04\n    steps:\n"
             "      - uses: actions/checkout@" + SHA + "\n")
         self.assertRed(run(files), "android-release-build")
         files[".github/workflows/checks.yml"] += self.GRADLE_STEP.format(sha=SHA)
@@ -572,6 +572,13 @@ class WorkflowHardeningTests(unittest.TestCase):
                     "g" * 25, "-gates", "gates: x"):
             problems = self._named("    name: gates\n", f"    name: {bad}\n")
             self.assertRed(problems, "iş adı:")
+
+    def test_job_key_itself_must_be_a_short_lowercase_name(self):
+        # Ad = anahtar olsa bile biçim kuralı geçerli: büyük harf, alt çizgi, 25+ karakter anahtar kırmızı.
+        for key in ("Gates", "gates_py", "g" * 25, "-gates"):
+            problems = self._named("  gates:\n    name: gates\n", f"  {key}:\n    name: {key}\n")
+            self.assertRed(problems, "iş adı:")
+        self.assertEqual(self._named("  gates:\n    name: gates\n", "  " + "g" * 24 + ":\n    name: " + "g" * 24 + "\n"), [])
 
     def test_job_name_must_equal_the_job_key(self):
         self.assertRed(self._named("    name: gates\n", "    name: gates-py\n"), "iş adı:")

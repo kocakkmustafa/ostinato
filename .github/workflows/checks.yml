@@ -12,8 +12,10 @@ permissions:
   contents: read
 
 jobs:
+  # Dart/Flutter kapıları: analyze + app/audio/posture testleri (OST-P0-004).
+  # Görünen kontrol adı = iş anahtarı (OST-256, KARAR H-41); açıklama yorumda.
   gates:
-    name: analyze + app/audio/posture tests (OST-P0-004)
+    name: gates
     # Bu iş 2026-08-19'a kadar hiç yoktu — repo hiçbir CI koşturmuyordu
     # (roadmap baseline'ında adıyla kayıtlı). Yapı jablab/gravita/lissom'un
     # `.github/workflows/checks.yml`sinden ADAPTE edildi, icat edilmedi —
@@ -172,8 +174,9 @@ jobs:
           python3 tools/check_coverage.py ostinato_audio packages/ostinato_audio/coverage/lcov.info --diff "origin/${BASE_REF}"
           python3 tools/check_coverage.py ostinato_posture packages/ostinato_posture/coverage/lcov.info --diff "origin/${BASE_REF}"
 
+  # Python kapıları — hızlı küme (run_gates.sh --set py; OST-117).
   gates-py:
-    name: Python kapıları — hızlı küme (run_gates.sh --set py; OST-117)
+    name: gates-py
     # Her PR + main push. Flutter/Dart gerekmez (saf Python kapıları, ~5 dk).
     # Commit kancası (tool/install_hooks.sh) bu kümeyi + Dart kümesini koşar.
     runs-on: ubuntu-26.04
@@ -188,8 +191,9 @@ jobs:
       - name: Python kapıları (CI kipi, HOME ve build bağlantısı yok)
         run: bash tools/run_gates.sh --set py --ci
 
+  # Android release build — kod yolu kanıtı, İMZALI YAYIN DEĞİL (OST-P0-004).
   android-release-build:
-    name: Android release build — kod yolu kanıtı, İMZALI YAYIN DEĞİL (OST-P0-004)
+    name: android-release-build
     runs-on: ubuntu-26.04
     timeout-minutes: 18
     env:
@@ -327,8 +331,9 @@ jobs:
       - name: Gradle önbellek boyutu (OST-267 — kayıt öncesi ölçüm, MB)
         run: du -sm ~/.gradle/caches/modules-2 ~/.gradle/wrapper/dists
 
+  # iOS release build, no-codesign (OST-P0-004).
   ios-release-build:
-    name: iOS release build, no-codesign (OST-P0-004)
+    name: ios-release-build
     runs-on: macos-26
     timeout-minutes: 15
     env:
@@ -386,8 +391,9 @@ jobs:
         # sembolleri bilgi satırı olarak basılır).
         run: tool/check_undefined_symbols.sh build/ios/iphoneos/Runner.app/Frameworks/ostinato_native.framework/ostinato_native
 
+  # Rust R0 — fmt, clippy, test, deny, .so kapıları, Dart duman testi (OST-062).
   rust-r0:
-    name: Rust R0 — fmt, clippy, test, deny, .so kapıları, Dart duman testi (OST-062)
+    name: rust-r0
     # Ayrı iş (Rust Planı §4.3): mevcut `gates` işine bindirilmez. Rust Ostinato
     # ürününe BAĞLI değildir; bu iş iskeletin yeşil kaldığını ve maliyetini
     # (süre) gösterir. R0 ölçümü bu işin ilk koşusundan okunur.
