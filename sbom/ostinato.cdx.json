@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:4151d4b4-f981-5028-88f1-52f23a2ec5e8",
+ "serialNumber": "urn:uuid:1cb1ae36-cf05-593b-b7b5-90aa151118c4",
  "version": 1,
  "metadata": {
   "component": {
@@ -44,7 +44,7 @@
    },
    {
     "name": "ostinato:input-sha256:rust/Cargo.lock",
-    "value": "a54676450a7142dbbd24c1c8ed0a09c528ea92baced169e0c1098556462e6932"
+    "value": "fd2cfed107201eb3106143699f4a4f36cc5ee5889f36e2a2c0cf1dfbda64bbf2"
    },
    {
     "name": "ostinato:input-sha256:rust/third_party_licenses.json",
@@ -13310,10 +13310,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/sha2@0.11.1",
+   "bom-ref": "pkg:cargo/sha2@0.11.3",
    "name": "sha2",
-   "version": "0.11.1",
-   "purl": "pkg:cargo/sha2@0.11.1",
+   "version": "0.11.3",
+   "purl": "pkg:cargo/sha2@0.11.3",
    "scope": "excluded",
    "properties": [
     {
@@ -13336,7 +13336,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+     "content": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
     }
    ],
    "licenses": [
