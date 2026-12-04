@@ -4274,6 +4274,7 @@ const appMessageIds = <(String, String), String>{
   ("Play open string 5 (A2) in swung eighths for four bars with the click: down on the long note, up on the short one. The app measures the swing ratio of each pair.", "Açık 5. teli (La2) klikle dört ölçü swing'li sekizliklerle çal: uzun notada aşağı, kısa notada yukarı. Uygulama her çiftin swing oranını ölçer."): "5d324f0aa4d1560d",
   ("Sing 3-2-1 first, then 5-4-3-2-1. For the top line, start with 8-7 only.", "Önce 3-2-1'i söyle, sonra 5-4-3-2-1'i. Üst dizide önce yalnız 8-7 ile başla."): "5d34627d2618ad91",
   ("Listen. Which chord quality was it?", "Dinle. Akorun rengi hangisiydi?"): "5d3a3a5dd664d6c0",
+  ("Your saved progress was written by a newer version of the app, so this version does not show it and does not save new progress. Your saved file is left as it is.", "Kayıtlı ilerlemen uygulamanın daha yeni bir sürümü tarafından yazılmış; bu sürüm onu göstermiyor ve yeni ilerlemeni kaydetmiyor. Kayıtlı dosyan olduğu gibi duruyor."): "5d413521a5eb7b3c",
   ("Before you sing, play the comparison note in your octave, then match that.", "Söylemeden önce karşılaştırma notasını kendi oktavında dinle, sonra onu eşleştir."): "5d4734bd258166df",
   ("Recall: only the beat is shown", "Hatırla: yalnız vuruş görünür"): "5d4cc66684202659",
   ("Turn back at 5: sing 1 to 5 and back down. Add ♭6, ♭7 and 8 when they feel easy.", "5'te geri dön: 1'den 5'e çık ve in. ♭6, ♭7 ve 8 kolay gelince ekle."): "5d5ddecafd41f29f",

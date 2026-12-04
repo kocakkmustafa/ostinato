@@ -156,8 +156,24 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       final first = (errors.$1 ?? errors.$2)!;
       Error.throwWithStackTrace(first.error, first.stackTrace);
     }
+    // OST-270: a file written by a NEWER app is not damage; it gets its own
+    // notice (queued first) and the "damaged" text is never used for it.
+    if (V1ProgressNewerSchemaNotice.takePending()) _announceNewerSchema();
     if (V1ProgressQuarantineNotice.takePending()) _announceQuarantine();
     return loaded;
+  }
+
+  /// OST-270: says progress is not saved in this version (long enough to read).
+  void _announceNewerSchema() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 10),
+          content: Text(uiText(context, SettingsCopy.progressNewerVersion)),
+        ),
+      );
+    });
   }
 
   /// One notice per quarantine event (the damaged file stays on the device).
