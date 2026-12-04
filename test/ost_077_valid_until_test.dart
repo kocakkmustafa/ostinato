@@ -20,7 +20,6 @@ import 'package:http/testing.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:ostinato/app/app_locale.dart';
-import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/course_access.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
