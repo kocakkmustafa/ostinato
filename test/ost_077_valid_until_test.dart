@@ -118,10 +118,11 @@ Future<(_Account, List<http.Request>)> _account({
 }
 
 _Handler _rows(List<Map<String, Object?>> rows) =>
-    (_) async => http.Response(
+    (request) async => http.Response(
       jsonEncode(rows),
       200,
       headers: {'content-type': 'application/json; charset=utf-8'},
+      request: request,
     );
 
 Map<String, Object?> _row(
@@ -196,7 +197,7 @@ void main() {
     final r = calls.single;
     expect(r.method, 'GET');
     expect(r.url.queryParameters['select'], 'app_id,state,expires_at');
-    expect(r.url.queryParameters['app_id'], 'in.(ostinato,motion_plus)');
+    expect(r.url.queryParameters['app_id'], 'in.("ostinato","motion_plus")');
     // The closed column and any user filter stay out (RLS scopes the rows).
     expect(r.url.toString(), isNot(contains('original_transaction_id')));
     expect(r.url.queryParameters.containsKey('user_id'), isFalse);
