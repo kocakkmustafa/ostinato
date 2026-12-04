@@ -104,7 +104,8 @@ class ValidateBaselineTest(unittest.TestCase):
         self.assertEqual(row["t2_bytes"], 85197184)
         self.assertLessEqual(row["t2_bytes"], csb.rule_ceiling(row))
         l10n = next(r for r in data["rows"] if r["id"] == "android.l10n_total")
-        self.assertEqual((l10n["t2_bytes"], l10n["ceiling_bytes"]), (7372919, 7372919))
+        # H-53 md.7: OST-077 PR-2 validUntil (+472 bayt; koşu 47258697199 / iş 144792460211)
+        self.assertEqual((l10n["t2_bytes"], l10n["ceiling_bytes"]), (7373391, 7373391))
         self.assertLess(l10n["ceiling_bytes"], 7426548)  # #273 öncesi ana dal tabanından düşük
 
     def test_hand_edited_ceiling_is_refused(self):
