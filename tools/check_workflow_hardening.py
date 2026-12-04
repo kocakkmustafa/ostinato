@@ -235,6 +235,10 @@ BUILD_OR_TEST = re.compile(r"flutter\s+(?:build|test)\b|appbundle|:app:|\bassemb
                            r"\bconnectedAndroidTest\b")
 
 
+RESOLVE_COMMAND = re.compile(r"python3 tools/ci_net_retry\.py -- android/gradlew -p android "
+                             r"-I \.\./tools/ci_resolve_all\.init\.gradle\.kts ciResolveAll --console=plain")
+
+
 def ci_net_retry_scope(rel, lines):
     """Kural 10: `ci_net_retry` yalnız `ciResolveAll` ön-çözme adımında; derleme/test adımında YOK → [(yer, ileti)]."""
     problems = []
@@ -243,6 +247,12 @@ def ci_net_retry_scope(rel, lines):
         if "ci_net_retry" not in body:
             continue
         where = f"{rel}:{step[0][0]}"
+        # İzin listesi: sarılan komut TAM bu çözme komutudur (ek hedef/sözcük yok: `ciResolveAll build` vb. geçmez).
+        for line in body.splitlines():
+            if "ci_net_retry" in line and not RESOLVE_COMMAND.fullmatch(line.strip()):
+                problems.append((where, "`ci_net_retry` yalnız ön-çözme komutunu sarar: tam olarak "
+                                 "`python3 tools/ci_net_retry.py -- android/gradlew -p android -I "
+                                 "../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain` (ek hedef/sözcük yok)"))
         if "ciResolveAll" not in body:
             problems.append((where, "`ci_net_retry` yalnız ön-çözme adımında (`ciResolveAll`) kullanılır; bu adım "
                              "ön-çözme değil (yeniden deneme derleme/test kırmızısını yeşile çevirmemeli)"))

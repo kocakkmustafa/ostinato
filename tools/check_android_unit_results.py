@@ -185,6 +185,9 @@ _INIT_FORBIDDEN = (
     (re.compile(r"\btry\b|\bcatch\b"), "`try`/`catch` (hata yutma)"),
     (re.compile(r"(?i)lenient"), "`lenient` çözme (çözülemeyeni sessizce atlar)"),
     (re.compile(r"isTransitive\s*=\s*false"), "`isTransitive = false` (geçişli bağımlılıklar çözülmez)"),
+    # İzin listesi yerine: görev derleme/test koşturmasın (başka göreve bağlanma, süreç başlatma yok).
+    (re.compile(r"\b(?:dependsOn|finalizedBy|mustRunAfter|shouldRunAfter)\b"), "başka göreve bağlanma (derleme/test koşturabilir)"),
+    (re.compile(r"\bexec\b|\bExec\b|ProcessBuilder|Runtime\.getRuntime"), "süreç başlatma (derleme/test koşturabilir)"),
 )
 
 

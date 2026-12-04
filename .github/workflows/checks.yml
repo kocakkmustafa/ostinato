@@ -268,9 +268,9 @@ jobs:
         # derlemeden ÖNCE Gradle koşabilmek için SDK şablonundan kopyalanır (gradle-wrapper.properties repoda, ezilmez).
         run: |
           flutter_root="${FLUTTER_ROOT:-$(dirname "$(dirname "$(command -v flutter)")")}"
-          cp -R "$flutter_root/bin/cache/artifacts/gradle_wrapper/." android/
+          cp -Rn "$flutter_root/bin/cache/artifacts/gradle_wrapper/." android/
           chmod +x android/gradlew
-          python3 tools/ci_net_retry.py -- android/gradlew -p android -I tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain
+          python3 tools/ci_net_retry.py -- android/gradlew -p android -I ../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain
 
       - name: Android release build — imzasız, KOD YOLU kanıtı
         # Gerçek keystore kurucuda (~/.secrets/yula/), CI'da YOK.

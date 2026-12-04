@@ -347,7 +347,7 @@ class WorkflowHardeningTests(unittest.TestCase):
     RESOLVE_STEP = (
         "      - name: Gradle bağımlılıkları ön-çözme\n"
         "        run: |\n"
-        "          python3 tools/ci_net_retry.py -- android/gradlew -p android -I tools/ci_resolve_all.init.gradle.kts ciResolveAll\n"
+        "          python3 tools/ci_net_retry.py -- android/gradlew -p android -I ../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain\n"
     )
 
     def _gradle(self, *extra, step=None):
@@ -397,6 +397,16 @@ class WorkflowHardeningTests(unittest.TestCase):
     def test_ci_net_retry_wrapping_resolve_plus_build_in_one_step_is_red(self):
         step = self.RESOLVE_STEP + "          flutter build appbundle --release\n"
         self.assertRed(run(self._with_steps(step)), "ön-çözme")
+
+    def test_ci_net_retry_is_allow_listed_to_the_exact_resolve_command(self):
+        # Hakem bulgusu: kara liste `ciResolveAll build` / `dart test` / sahte echo'yu kaçırırdı.
+        base = "python3 tools/ci_net_retry.py -- android/gradlew -p android -I ../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain"
+        for bad in (base + " build", base + " test", base + " lint", base + " --continue",
+                    "python3 tools/ci_net_retry.py -- gradle build ciResolveAll",
+                    "python3 tools/ci_net_retry.py -- dart test # ciResolveAll\n          echo ciResolveAll",
+                    base.replace("android/gradlew", "./gradlew")):
+            step = "      - name: ekstra\n        run: |\n          " + bad + "\n"
+            self.assertRed(run(self._with_steps(step)), "ön-çözme")
 
     def test_ci_net_retry_without_resolve_task_is_red(self):
         step = ("      - name: ekstra\n        run: python3 tools/ci_net_retry.py -- android/gradlew -p android tasks\n")

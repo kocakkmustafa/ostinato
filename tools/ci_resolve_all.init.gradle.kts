@@ -11,6 +11,13 @@
 // (#283 testin classpath'inde düştü). Hata yutulmaz: çözülemeyen bir kalem görevi (ve adımı) KIRMIZI yapar.
 // KAPSAM SINIRI: AGP'nin görev içinde oluşturduğu geçici yapılandırmalar (aapt2, R8, lint vb.) adla sayılamaz;
 // onları ilk başarılı derleme önbelleğe yazar.
+//
+// Not (yerel koşu 2026-12-04): düz `configuration.resolve()` Android'de "variant ambiguity" ile düşer (artifactType
+// istenmediği için); AGP'nin kendi yaptığı gibi `artifactType=android-classes-jar` görünümüyle çözülür. Yalnız dış modüller
+// (proje bağımlılıkları değil: onların çıktısı derlemeden gelir, ön-çözmede olmaz).
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.attributes.Attribute
+
 allprojects {
     tasks.register("ciResolveAll") {
         group = "ci"
@@ -32,12 +39,17 @@ allprojects {
                     missing.add(name)
                     continue
                 }
-                println("ciResolveAll ${project.path}: $name çözülüyor (${configuration.resolve().size} dosya)")
+                val view = configuration.incoming.artifactView {
+                    attributes { attribute(Attribute.of("artifactType", String::class.java), "android-classes-jar") }
+                    componentFilter { it is ModuleComponentIdentifier }
+                }
+                println("ciResolveAll ${project.path}: $name çözülüyor (${view.files.files.size} dosya)")
                 resolved++
             }
             println("ciResolveAll ${project.path}: $resolved yapılandırma çözüldü, bulunamayan: $missing")
             if (project.path == ":app") {
-                check(resolved > 0) { "ciResolveAll :app üzerinde hiçbir yapılandırma çözemedi (AGP adları değişmiş olabilir): $missing" }
+                // Altısı da zorunlu: bir ad AGP'de değişirse sessizce eksik kalmasın (#283 testin classpath'inde düştü).
+                check(missing.isEmpty()) { "ciResolveAll :app üzerinde çözülemeyen/bulunamayan yapılandırma (AGP adları değişmiş olabilir): $missing" }
             }
         }
     }

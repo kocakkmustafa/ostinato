@@ -374,6 +374,12 @@ class PreResolveWiringTest(unittest.TestCase):
         self.assertLess(self.text.index(self.STEP_NAME), self.text.index("flutter build appbundle"))
         self.assertEqual(cau.check_workflow(self.text), [])
 
+    def test_init_script_path_resolves_from_the_android_project_dir(self):
+        # Yerel koşuda yakalandı: `-p android` ile `-I` yolu PROJE dizinine göredir (android/tools/… yok → Gradle düşer).
+        m = re.search(r"-p android -I (\S+) ciResolveAll", self.step())
+        self.assertIsNotNone(m, "ön-çözme adımında `-p android -I <betik> ciResolveAll` yok")
+        self.assertTrue((ROOT / "android" / m.group(1)).resolve().is_file(), m.group(1))
+
     def test_removing_the_pre_resolve_step_is_red(self):
         self.assertRed(self.text.replace(self.step(), ""), "ön-çözme")
 
@@ -416,10 +422,17 @@ class PreResolveWiringTest(unittest.TestCase):
         self.assertEqual(cau.check_init_script(text), [])
         self.assertIn("ciResolveAll", text)
         for bad in ("val x = runCatching { 1 }", "try { 1 } catch (e: Exception) { }", "lenientConfiguration",
-                    "isLenient = true", "isTransitive = false"):
+                    "isLenient = true", "isTransitive = false", 'tasks.named("test").dependsOn("x")',
+                    "finalizedBy(tasks.named(\"build\"))", "exec { commandLine(\"./gradlew\") }"):
             with self.subTest(bad=bad):
                 self.assertTrue(cau.check_init_script(text + "\n" + bad + "\n"), bad)
         self.assertTrue(cau.check_init_script("// boş"), "ciResolveAll tanımı olmayan betik kırmızı olmalı")
+
+    def test_init_script_requires_all_six_configurations_on_app(self):
+        # Hakem bulgusu: yalnız `resolved > 0` ise bir AGP yeniden adlandırması sessizce kapsam kaybettirir.
+        text = self.INIT.read_text(encoding="utf-8")
+        self.assertIn("check(missing.isEmpty())", text)
+        self.assertNotIn("check(resolved > 0)", text)
 
     def test_init_script_covers_debug_release_and_unit_test_classpaths(self):
         text = self.INIT.read_text(encoding="utf-8")
