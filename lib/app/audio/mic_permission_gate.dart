@@ -17,12 +17,22 @@ import 'practice_audio_root.dart';
 /// [quiet]; minting still goes through the owner's own checks (same top route,
 /// identity and foreground). If the app reached the background while the
 /// prompt was up, or the widget is gone, nothing starts: the learner taps
-/// again. Denials take the old path so the controller reports them.
+/// again. Denials take the old path so the controller reports them. If the
+/// status query itself never returns (OST-271), the claim is released after
+/// [statusTimeout] and the tap ends as a retriable denial; a late answer is
+/// ignored.
 abstract final class MicPermissionGate {
   static Future<PermissionStatus> Function() status = _status;
   static Future<PermissionStatus> Function() request = _request;
   static Duration quiet = const Duration(milliseconds: 800);
   static Duration timeout = const Duration(seconds: 4);
+
+  /// OST-271: how long the gate waits for `status()`. The plugin answers in
+  /// milliseconds (one synchronous platform call); a channel that never
+  /// answers must not keep the claim forever. On expiry nothing starts
+  /// without permission: the tap ends as a retriable denial. 3 s matches the
+  /// audio controller's native-call bound and stays under [timeout].
+  static Duration statusTimeout = const Duration(seconds: 3);
 
   /// Set once a grant is seen. iOS and Android end the process when the
   /// microphone permission is revoked, so it cannot go stale; while set, a
@@ -63,6 +73,7 @@ abstract final class MicPermissionGate {
     request = _request;
     quiet = const Duration(milliseconds: 800);
     timeout = const Duration(seconds: 4);
+    statusTimeout = const Duration(seconds: 3);
     knownGranted = false;
     _pending = false;
     _handoff = null;
@@ -110,14 +121,29 @@ abstract final class MicPermissionGate {
     _LifecycleWatch? watch;
     try {
       PermissionStatus before;
+      var statusTimedOut = false;
       try {
-        before = await status();
+        before = await status().timeout(statusTimeout);
+      } on TimeoutException {
+        // OST-271: the platform channel never answered. This MUST be caught
+        // before the `on Object` below: that branch means "no plugin" and
+        // grants. A timeout is the opposite: safe side = denied, so nothing
+        // starts without permission. A late answer is ignored (nobody reads it).
+        statusTimedOut = true;
+        before = PermissionStatus.denied;
       } on Object {
         // No plugin (unsupported platform): the old ordering.
         before = PermissionStatus.granted;
       }
       if (before.isGranted) knownGranted = true;
       if (!mounted()) return;
+      if (statusTimedOut) {
+        // No `request()` (no second window) and no lifecycle watch: the
+        // controller reports the existing retriable denial from this answer.
+        // The claim is released by the `finally` below.
+        await _startWithDenial(PermissionStatus.denied, mint, start);
+        return;
+      }
       if (before.isGranted ||
           before.isPermanentlyDenied ||
           before.isRestricted) {
@@ -135,21 +161,7 @@ abstract final class MicPermissionGate {
       if (!after.isGranted) {
         // The controller shows the denial from THIS answer; it does not ask
         // again (a second request would show a second dialog on Android).
-        // First writer wins and only its owner clears it: a second call that
-        // slipped past the gate must not overwrite or wipe this tap's answer.
-        final Object mine = Object();
-        if (_handoff == null) {
-          _handoff = after;
-          _handoffOwner = mine;
-        }
-        try {
-          await start(mint());
-        } finally {
-          if (identical(_handoffOwner, mine)) {
-            _handoff = null;
-            _handoffOwner = null;
-          }
-        }
+        await _startWithDenial(after, mint, start);
         return;
       }
       knownGranted = true;
@@ -159,6 +171,31 @@ abstract final class MicPermissionGate {
     } finally {
       watch?.detach();
       if (holding) _pending = false;
+    }
+  }
+
+  /// Runs `start` with the gate's own non-granted [answer] handed to the SAME
+  /// tap (OST-263). First writer wins and only its owner clears it: a second
+  /// call that slipped past the gate must not overwrite or wipe this tap's
+  /// answer. Shared by the denial path (after `request()`) and the
+  /// `status()` timeout path (OST-271).
+  static Future<void> _startWithDenial(
+    PermissionStatus answer,
+    PracticeAudioCaptureAction? Function() mint,
+    Future<void> Function(PracticeAudioCaptureAction? action) start,
+  ) async {
+    final Object mine = Object();
+    if (_handoff == null) {
+      _handoff = answer;
+      _handoffOwner = mine;
+    }
+    try {
+      await start(mint());
+    } finally {
+      if (identical(_handoffOwner, mine)) {
+        _handoff = null;
+        _handoffOwner = null;
+      }
     }
   }
 }
