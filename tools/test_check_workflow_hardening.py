@@ -47,6 +47,11 @@ jobs:
           ./osv-scanner scan -r .
       - name: gitleaks
         run: gitleaks git .
+      - name: l10n muafiyet testi
+        env:
+          GITLEAKS_BIN: ./gitleaks
+          GITLEAKS_REQUIRED: "1"
+        run: python3 tools/test_gitleaks_l10n_allowlist.py
 """
 
 #: OST-272 (KARAR H-48 + H-51): .gitleaks.toml'daki TEK izinli muafiyet (l10n katalog kimliği yanlış pozitifi).
@@ -316,6 +321,35 @@ class WorkflowHardeningTests(unittest.TestCase):
                        "extend")
         self.assertRed(self.toml(GITLEAKS_TOML.replace("useDefault = true", "useDefault = false")), "extend")
         self.assertRed(self.toml(GITLEAKS_TOML + '\n[[rules]]\nid = "x"\nregex = "y"\n'), "üst düzey")
+
+    # --- OST-272 (H-51): l10n muafiyet testi CI'da ATLANMADAN koşar (gitleaks ikilisi yalnız security.yml `gitleaks` işinde) ---
+    STEP = ("      - name: l10n muafiyet testi\n        env:\n          GITLEAKS_BIN: ./gitleaks\n"
+            "          GITLEAKS_REQUIRED: \"1\"\n        run: python3 tools/test_gitleaks_l10n_allowlist.py\n")
+
+    def test_gitleaks_l10n_test_step_is_required_in_ci(self):
+        self.assertRed(sabotage(".github/workflows/security.yml", self.STEP, ""), "muafiyet testi")
+
+    def test_gitleaks_l10n_test_step_must_come_after_the_scan(self):
+        scan_step = "      - name: gitleaks\n        run: gitleaks git .\n"
+        self.assertRed(sabotage(".github/workflows/security.yml", scan_step + self.STEP, self.STEP + scan_step), "SONRA")
+
+    def test_gitleaks_l10n_test_step_must_fail_when_binary_is_missing(self):
+        self.assertRed(sabotage(".github/workflows/security.yml", "          GITLEAKS_REQUIRED: \"1\"\n", ""),
+                       "GITLEAKS_REQUIRED")
+        self.assertRed(sabotage(".github/workflows/security.yml", "GITLEAKS_REQUIRED: \"1\"", "GITLEAKS_REQUIRED: \"0\""),
+                       "GITLEAKS_REQUIRED")
+        self.assertRed(sabotage(".github/workflows/security.yml", "          GITLEAKS_BIN: ./gitleaks\n", ""), "GITLEAKS_BIN")
+
+    def test_gitleaks_l10n_test_step_cannot_be_swallowed(self):
+        run_line = "        run: python3 tools/test_gitleaks_l10n_allowlist.py\n"
+        self.assertRed(sabotage(".github/workflows/security.yml", run_line, run_line.rstrip("\n") + " || true\n"), "|| true")
+        self.assertRed(sabotage(".github/workflows/security.yml", run_line, "        continue-on-error: true\n" + run_line),
+                       "continue-on-error")
+
+    def test_commented_out_gitleaks_l10n_test_step_does_not_count(self):
+        commented = "".join("      # " + l.lstrip() + "\n" if i == 0 else "      # " + l.lstrip() + "\n"
+                            for i, l in enumerate(self.STEP.splitlines()))
+        self.assertRed(sabotage(".github/workflows/security.yml", self.STEP, commented), "muafiyet testi")
 
     # --- OST-269 (H-45): pub önbelleği adımında `restore-keys` yedeği YASAK -------------------------------
     # Core (motion-core) git pin'i değişince önek yedeği eski ~/.pub-cache'i geri yükler; yeni pin orada yoksa
