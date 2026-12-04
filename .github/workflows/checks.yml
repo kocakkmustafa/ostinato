@@ -235,6 +235,43 @@ jobs:
           restore-keys: |
             rust-hook-android-${{ runner.os }}-
 
+      - name: Gradle önbelleği (OST-267 — YALNIZ tam anahtar, restore-keys YOK)
+        id: gradle-cache
+        # Gradle sürümü (sarmalayıcı özelliği) + kilit + *.gradle.kts + Flutter sürümü anahtarda; biri değişince önbellek
+        # YENİDEN kurulur. Önek yedeği (restore-keys) bilerek yok: bayat bağımlılık geri yükler (OST-269/H-45 dersi;
+        # tools/check_workflow_hardening.py kural 9 bunu her koşuda denetler). Yalnız indirilen bağımlılıklar ve Gradle
+        # dağıtımı saklanır (derleme çıktısı değil).
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-flutter-3.47.5-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/**/*.gradle.kts', 'android/gradle.properties', '**/pubspec.lock') }}
+
+      - name: Gradle önbelleği durumu (ıska/isabet günlüğü)
+        env:
+          GRADLE_CACHE_HIT: ${{ steps.gradle-cache.outputs.cache-hit }}
+        run: |
+          echo "gradle-cache-hit=${GRADLE_CACHE_HIT:-false}"
+          if [ -d ~/.gradle/caches/modules-2 ]; then
+            du -sm ~/.gradle/caches/modules-2 ~/.gradle/wrapper/dists
+          else
+            echo "gradle önbelleği boş (ıska): bu koşu dolduracak"
+          fi
+
+      - name: Gradle bağımlılıkları ön-çözme (OST-267 — YALNIZ bu adım ağ hatasında yeniden dener)
+        # Paket sunucusunun 429/5xx'i derleme ve testi rastgele kırıyordu (#278, #283). Bağımlılıklar (derleme VE test
+        # classpath'i) önce BURADA, derleme/test komutu OLMAYAN salt çözme görevinde indirilir; yeniden deneme yalnız
+        # burada, yalnız ağ belirtisinde ve test/derleme işareti yokken (tools/ci_net_retry.py). appbundle ve JVM test
+        # adımları TEK kez koşar: yeniden deneme onların kırmızısını yeşile ÇEVİREMEZ (kural 10 denetler).
+        # android/gradlew git'te yok (android/.gitignore); Flutter yalnız `flutter build` sırasında enjekte eder:
+        # derlemeden ÖNCE Gradle koşabilmek için SDK şablonundan kopyalanır (gradle-wrapper.properties repoda, ezilmez).
+        run: |
+          flutter_root="${FLUTTER_ROOT:-$(dirname "$(dirname "$(command -v flutter)")")}"
+          cp -R "$flutter_root/bin/cache/artifacts/gradle_wrapper/." android/
+          chmod +x android/gradlew
+          python3 tools/ci_net_retry.py -- android/gradlew -p android -I tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain
+
       - name: Android release build — imzasız, KOD YOLU kanıtı
         # Gerçek keystore kurucuda (~/.secrets/yula/), CI'da YOK.
         # `-PallowDebugSigning` android/app/build.gradle.kts'in KENDİ kaçış
@@ -286,6 +323,9 @@ jobs:
         # Gradle test kaynağı bulunamazsa NO-SOURCE ile başarıyla biter: bu adım JUnit XML'i okur ve
         # kaynak ↔ pin ↔ XML eşliğini (6 sınıf, 111 test, 0 düşük, 0 atlanan) zorlar.
         run: python3 tools/check_android_unit_results.py --results-dir build/app/test-results/testDebugUnitTest
+
+      - name: Gradle önbellek boyutu (OST-267 — kayıt öncesi ölçüm, MB)
+        run: du -sm ~/.gradle/caches/modules-2 ~/.gradle/wrapper/dists
 
   ios-release-build:
     name: iOS release build, no-codesign (OST-P0-004)

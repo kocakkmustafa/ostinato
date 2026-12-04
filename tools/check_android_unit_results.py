@@ -178,8 +178,30 @@ _SWALLOW = (
 )
 
 
+_BUILD_OR_TEST = re.compile(r"flutter\s+(?:build|test)\b|appbundle|:app:|\bassemble\w*|\bbundle\w*|testDebugUnitTest")
+INIT_SCRIPT = "tools/ci_resolve_all.init.gradle.kts"
+_INIT_FORBIDDEN = (
+    (re.compile(r"\brunCatching\b"), "`runCatching` (hata yutma)"),
+    (re.compile(r"\btry\b|\bcatch\b"), "`try`/`catch` (hata yutma)"),
+    (re.compile(r"(?i)lenient"), "`lenient` çözme (çözülemeyeni sessizce atlar)"),
+    (re.compile(r"isTransitive\s*=\s*false"), "`isTransitive = false` (geçişli bağımlılıklar çözülmez)"),
+)
+
+
+def check_init_script(text):
+    """`ciResolveAll` init betiği: yalnız çözme; hata yutmaz, gevşek çözme yok."""
+    code = _code(text)
+    problems = []
+    if "ciResolveAll" not in code:
+        problems.append("init betiği `ciResolveAll` görevini tanımlamıyor")
+    for rx, what in _INIT_FORBIDDEN:
+        if rx.search(code):
+            problems.append(f"init betiği: {what}")
+    return problems
+
+
 def check_workflow(text):
-    job = _job_block(_uncomment(text), JOB)
+    job =_job_block(_uncomment(text), JOB)
     if job is None:
         return [f"checks.yml `{JOB}` işi yok"]
     steps = _steps(job)
@@ -209,6 +231,28 @@ def check_workflow(text):
         problems.append(f"denetleyici `--results-dir {RESULTS_DIR_IN_CI}` ile çağrılmıyor")
     if build is not None and gradle is not None and gradle <= build:
         problems.append("`testDebugUnitTest` adımı appbundle derlemesinden ÖNCE")
+    # OST-267 (+ EK ŞART): ağ yeniden denemesi YALNIZ ayrı ön-çözme adımında; derleme ve test adımları TEK kez koşar.
+    resolve = first(r"\bciResolveAll\b")
+    if resolve is None:
+        problems.append("ön-çözme adımı (`ciResolveAll`) yok (OST-267: paket sunucusu 429'u derleme/testi kırar)")
+    else:
+        step = steps[resolve]
+        if "ci_net_retry" not in step:
+            problems.append("ön-çözme adımı `tools/ci_net_retry.py` ile yeniden denemiyor (ci_net_retry yok)")
+        if build is not None and resolve >= build:
+            problems.append("ön-çözme adımı appbundle derlemesinden ÖNCE olmalı")
+        if _BUILD_OR_TEST.search(step):
+            problems.append("ön-çözme adımı derleme/test koşturuyor (yalnız `ciResolveAll` çözme görevi olmalı)")
+        if _COE.search(step):
+            problems.append("ön-çözme adımı: continue-on-error (kapı gevşetme)")
+        if _IF_KEY.search(step):
+            problems.append("ön-çözme adımı: koşullu `if:` (atlama) yasak")
+        for rx, what in _SWALLOW:
+            if rx.search(step):
+                problems.append(f"ön-çözme adımı: {what}")
+    for label, idx in (("appbundle derleme adımı", build), ("Gradle test adımı", gradle)):
+        if idx is not None and "ci_net_retry" in steps[idx]:
+            problems.append(f"{label} `ci_net_retry` ile SARILAMAZ (yeniden deneme test/derleme kırmızısını yeşile çevirmemeli)")
     if gradle is not None and checker is not None and checker <= gradle:
         problems.append("sonuç denetleyicisi Gradle adımından ÖNCE (ya da aynı adımda)")
     for label, idx in (("Gradle test adımı", gradle), ("sonuç denetleyici adımı", checker)):
@@ -248,6 +292,10 @@ def main(argv=None):
             problems = check_workflow(path.read_text(encoding="utf-8"))
         except OSError:
             problems = ["checks.yml okunamadı"]
+        try:
+            problems += check_init_script((ROOT / INIT_SCRIPT).read_text(encoding="utf-8"))
+        except OSError:
+            problems.append(f"{INIT_SCRIPT} okunamadı")
         for e in problems:
             print(f"FAIL_ANDROID_UNIT_WORKFLOW: {e}")
         if not problems:

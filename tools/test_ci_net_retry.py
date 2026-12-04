@@ -56,6 +56,11 @@ class ClassifyTest(unittest.TestCase):
             self.assertTrue(ok, text)
             self.assertTrue(why, "neden satırı boş olamaz")
 
+    def test_gradle_task_failed_line_is_not_a_test_marker(self):
+        # Ön-çözme görevi 429'da `> Task :ciResolveAll FAILED` yazar; bu test kırmızısı DEĞİL, yeniden denenmelidir.
+        text = "> Task :ciResolveAll FAILED\n\nFAILURE: Build failed with an exception.\n" + E429
+        self.assertTrue(r.classify(text)[0])
+
     def test_permanent_4xx_and_unrelated_failures_are_not_retriable(self):
         for text in (E404, "Received status code 401 from server", "Received status code 403 from server",
                      "FAILURE: Build failed with an exception.\n* What went wrong: bir şey", ""):
