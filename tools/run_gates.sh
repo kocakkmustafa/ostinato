@@ -164,6 +164,10 @@ if [ "$CI_MODE" -eq 1 ]; then RELEASE_GUARD_CI="--ci"; fi  # CI: boş release/* 
 run "sürüm bekçisi (OST-010)"           python3 -B tools/check_release_version.py $RELEASE_GUARD_CI
 run "sürüm adayı kuralları (OST-219/H-42; release/* dalında commit'li mağaza kaydı ≤ 7 gün ister)" python3 -B tools/check_release_version.py --auto-candidate
 run "sürüm bekçisi öz-testi (OST-010)"  python3 -B -m unittest discover -s tools -p test_check_release_version.py
+run "boyut bütçesi tabanı geçerli (OST-127; tavan kuraldan yeniden hesaplanır)" python3 -B tools/check_size_budget.py --baseline tools/size_baseline.v1.json
+run "boyut bütçesi denetleyici öz-testi (OST-127)" python3 -B -m unittest discover -s tools -p test_check_size_budget.py
+run "boyut ölçüm çıkarıcı öz-testi (OST-127)" python3 -B -m unittest discover -s tools -p test_measure_bundle_sizes.py
+run "boyut bütçesi CI bağlama bekçisi (OST-127)" python3 -B -m unittest discover -s tools -p test_size_budget_ci_wiring.py
 run "izin eklentisi sürüm kapısı (OST-223; tam sabit + Android >=14.1.0)" python3 -B tools/check_permission_handler_pin.py
 run "izin eklentisi sürüm kapısı öz-testi (OST-223)" python3 -B -m unittest discover -s tools -p test_check_permission_handler_pin.py
 run "CI sertleştirme bekçisi (OST-089)"  python3 tools/check_workflow_hardening.py

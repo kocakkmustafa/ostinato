@@ -308,6 +308,12 @@ jobs:
         # ile çıkar → bu mevcut iş kırılır (yeni zorunlu kontrol açılmadı).
         run: python3 tools/verify_merged_manifest_no_camera.py
 
+      - name: Boyut bütçesi (OST-127)
+        # Ek derleme YOK: yukarıda üretilen AAB ölçülür (zip sıkışık bayt) ve
+        # tools/size_baseline.v1.json tavanlarıyla karşılaştırılır. Aşım ya da
+        # okunamayan ölçüm bu işi kırar; gevşetme kalıbı yok.
+        run: tools/ci_size_budget.sh android build/app/outputs/bundle/release/app-release.aab
+
       - name: Android JVM birim testleri — Kotlin (OST-129)
         # android/app/src/test altındaki 6 Kotlin dosyası (111 test) bugüne dek CI'da HİÇ koşmuyordu.
         # appbundle derlemesinden SONRA: Flutter'ın Gradle sarmalayıcısı ve ısınmış ~/.gradle o zaman hazır.
@@ -385,6 +391,12 @@ jobs:
         # ağ/soket sembolü yasak + dar Mach-O beyaz listesi (gizlilik-kategorisi
         # sembolleri bilgi satırı olarak basılır).
         run: tool/check_undefined_symbols.sh build/ios/iphoneos/Runner.app/Frameworks/ostinato_native.framework/ostinato_native
+
+      - name: Boyut bütçesi (OST-127)
+        # Ek derleme YOK: yukarıda üretilen Runner.app ölçülür (düz dosya
+        # baytı, `find -type f` eşdeğeri) ve tools/size_baseline.v1.json
+        # tavanlarıyla karşılaştırılır. Aşım ya da okunamayan ölçüm işi kırar.
+        run: tools/ci_size_budget.sh ios build/ios/iphoneos/Runner.app
 
   rust-r0:
     name: Rust R0 — fmt, clippy, test, deny, .so kapıları, Dart duman testi (OST-062)
