@@ -486,5 +486,301 @@ class CommandLineTest(unittest.TestCase):
             self.assertIsNone(check_licenses.LOCAL_PATH_RE.search(text), text)
 
 
+# ── OST-283 (KARAR H-56): android.l10n_total için kayıtlı yenileme (`renewals[]`) ─────────────────
+# Var olan testlerin hiçbiri değişmez; aşağıdaki sınıflar YALNIZ eklenmiştir.
+L10N = "android.l10n_total"
+L10N_OLD = 7372919
+L10N_STEP = 472  # #307'de görülen artış (kayıt başına %1 sınırının çok altında)
+
+
+_UNSET = object()
+
+
+def rn_baseline(t2=L10N_OLD, renewals=_UNSET, **extra):
+    b = baseline()
+    b["rows"].append(row(L10N, "frozen", "t2x1.00", 5487364, t2, t2))
+    if renewals is not _UNSET:
+        b["renewals"] = renewals
+    b.update(extra)
+    return b
+
+
+def rec(prev=L10N_OLD, new=L10N_OLD + L10N_STEP, **kw):
+    r = {"row": L10N, "decision": "H-56", "ticket": "OST-283",
+         "reason": "H-53 md.7 dil tabanı artışı (OST-077 PR-2)", "date": "2026-12-04",
+         "previous_bytes": prev, "new_bytes": new, "ci_run": 47262487949, "ci_job": 144805068496}
+    r.update(kw)
+    return r
+
+
+def rn_pair(**kw):
+    """(main tabanı, geçerli yenilemeli PR tabanı)."""
+    return rn_baseline(), rn_baseline(t2=L10N_OLD + L10N_STEP, renewals=[rec()], **kw)
+
+
+def rn_measurement(value=L10N_OLD + L10N_STEP, platform="android", **rows):
+    return measurement(platform=platform, **{L10N: value}, **rows)
+
+
+class RenewalValidateTest(unittest.TestCase):
+    """O1/E3: kayıt kuralları dosyadaki BÜTÜN kayıtlarda, önceki taban OLMADAN da geçerlidir."""
+
+    def test_the_renewable_row_list_is_locked_to_exactly_one_item(self):
+        self.assertEqual(csb.RENEWABLE_ROWS, ("android.l10n_total",))
+        self.assertEqual(csb.RENEWAL_MAX_PERCENT, 1)
+
+    def test_valid_record_is_clean_and_no_key_means_no_records(self):
+        self.assertEqual(csb.validate_baseline(rn_baseline(t2=L10N_OLD + L10N_STEP, renewals=[rec()])), [])
+        self.assertEqual(csb.validate_baseline(rn_baseline()), [])
+
+    def test_renewals_must_be_a_list_of_objects(self):
+        for bad in ({}, "x", None, 5, [1], [None], ["x"], [[]]):
+            self.assertIn("RENEWAL_FIELD", codes(csb.validate_baseline(rn_baseline(renewals=bad))), repr(bad))
+
+    def test_missing_or_extra_field_is_red(self):
+        missing = rec()
+        del missing["ci_job"]
+        for bad in (missing, rec(extra="x")):
+            self.assertIn("RENEWAL_FIELD", codes(csb.validate_baseline(rn_baseline(renewals=[bad]))))
+
+    def test_only_the_l10n_row_may_be_renewed(self):
+        for rid in ("android.aab_total", "a.frozen", "a.comp", "android.pose_camera_stack", "yok.satir"):
+            self.assertIn("RENEWAL_ROW", codes(csb.validate_baseline(rn_baseline(renewals=[rec(row=rid)]))), rid)
+
+    def test_each_field_is_checked(self):
+        bad_fields = [
+            {"decision": "56"}, {"decision": "H-"}, {"decision": 56}, {"ticket": "283"}, {"ticket": "OST-x"},
+            {"reason": "x" * 19}, {"reason": "   " + "x" * 10 + "   "}, {"reason": None},
+            {"date": "2026-13-01"}, {"date": "04-12-2026"}, {"date": 20261204},
+            {"previous_bytes": "1"}, {"previous_bytes": 0}, {"previous_bytes": True}, {"previous_bytes": 1.5},
+            {"new_bytes": "1"}, {"new_bytes": 0}, {"new_bytes": None},
+            {"ci_run": 0}, {"ci_run": "1"}, {"ci_run": True}, {"ci_job": -1}, {"ci_job": None}, {"ci_job": 2.0},
+        ]
+        for patch in bad_fields:
+            problems = csb.validate_baseline(rn_baseline(renewals=[rec(**patch)]))
+            self.assertIn("RENEWAL_FIELD", codes(problems), repr(patch))
+
+    def test_a_renewal_must_increase(self):
+        for new in (L10N_OLD, L10N_OLD - 1):
+            self.assertIn("RENEWAL_FIELD", codes(csb.validate_baseline(rn_baseline(renewals=[rec(new=new)]))))
+
+    def test_one_percent_limit_is_exact(self):
+        limit = L10N_OLD // 100  # artış*100 ≤ önceki → en çok 73 729
+        ok = rn_baseline(t2=L10N_OLD + limit, renewals=[rec(new=L10N_OLD + limit)])
+        self.assertEqual(csb.validate_baseline(ok), [])
+        over = rn_baseline(t2=L10N_OLD + limit + 1, renewals=[rec(new=L10N_OLD + limit + 1)])
+        self.assertIn("RENEWAL_OVER_LIMIT", codes(csb.validate_baseline(over)))
+
+    def test_rules_apply_to_all_records_not_only_the_new_one_without_a_base_baseline(self):
+        older_bad = rec(reason="kısa", new=L10N_OLD + 100)
+        newer_ok = rec(prev=L10N_OLD + 100, new=L10N_OLD + 100 + L10N_STEP)
+        problems = csb.validate_baseline(rn_baseline(t2=L10N_OLD + 100 + L10N_STEP, renewals=[older_bad, newer_ok]))
+        self.assertIn("RENEWAL_FIELD", codes(problems))
+        too_big_old = rec(new=L10N_OLD + L10N_OLD // 100 + 5)
+        newer = rec(prev=too_big_old["new_bytes"], new=too_big_old["new_bytes"] + 10)
+        problems = csb.validate_baseline(rn_baseline(t2=newer["new_bytes"], renewals=[too_big_old, newer]))
+        self.assertIn("RENEWAL_OVER_LIMIT", codes(problems))
+
+    def test_unknown_top_level_keys_are_still_ignored(self):
+        self.assertEqual(csb.validate_baseline(rn_baseline(bilinmeyen_anahtar={"x": 1})), [])
+        self.assertEqual(
+            csb.validate_baseline(rn_baseline(t2=L10N_OLD + L10N_STEP, renewals=[rec()], bilinmeyen=[1])), [])
+
+
+class RenewalCompareTest(unittest.TestCase):
+    def compare(self, base, new):
+        return csb.compare_to_base(base, new)
+
+    def test_a_valid_single_renewal_is_the_allowed_raise(self):
+        self.assertEqual(self.compare(*rn_pair()), [])
+
+    def test_raise_without_a_record_is_red_as_before(self):
+        base = rn_baseline()
+        self.assertIn("CEILING_RAISED", codes(self.compare(base, rn_baseline(t2=L10N_OLD + L10N_STEP))))
+
+    def test_record_without_a_raise_is_red(self):
+        base = rn_baseline()
+        same = rn_baseline(renewals=[rec()])
+        self.assertIn("RENEWAL_WITHOUT_RAISE", codes(self.compare(base, same)))
+        lower = rn_baseline(t2=L10N_OLD - 10, renewals=[rec()])
+        self.assertIn("RENEWAL_WITHOUT_RAISE", codes(self.compare(base, lower)))
+
+    def test_lowering_needs_no_record(self):
+        self.assertEqual(self.compare(rn_baseline(), rn_baseline(t2=L10N_OLD - 1000)), [])
+
+    def test_previous_bytes_must_be_the_current_main_ceiling(self):
+        base = rn_baseline()
+        new = rn_baseline(t2=L10N_OLD + L10N_STEP, renewals=[rec(prev=L10N_OLD - 1, new=L10N_OLD + L10N_STEP)])
+        self.assertIn("RENEWAL_PREVIOUS", codes(self.compare(base, new)))
+
+    def test_new_bytes_must_equal_the_new_t2_and_ceiling(self):
+        base = rn_baseline()
+        for new_bytes in (L10N_OLD + L10N_STEP - 1, L10N_OLD + L10N_STEP + 1):
+            new = rn_baseline(t2=L10N_OLD + L10N_STEP, renewals=[rec(new=new_bytes)])
+            self.assertIn("RENEWAL_NEW", codes(self.compare(base, new)), new_bytes)
+
+    def test_exactly_one_new_record_per_pr(self):
+        base = rn_baseline()
+        r1 = rec()
+        r2 = rec(prev=r1["new_bytes"], new=r1["new_bytes"] + 10, ticket="OST-284")
+        new = rn_baseline(t2=r2["new_bytes"], renewals=[r1, r2])
+        self.assertIn("RENEWAL_COUNT", codes(self.compare(base, new)))
+
+    def test_old_records_must_stay_identical_and_in_order_and_not_be_removed(self):
+        r1 = rec()
+        r2 = rec(prev=r1["new_bytes"], new=r1["new_bytes"] + 10, ticket="OST-284", ci_job=1)
+        base = rn_baseline(t2=r2["new_bytes"], renewals=[r1, r2])
+        r3 = rec(prev=r2["new_bytes"], new=r2["new_bytes"] + 10, ticket="OST-285")
+        changed = dict(r1, reason="değiştirilmiş gerekçe, yirmi karakteri geçer")
+        for old in ([changed, r2], [r2, r1], [r2]):
+            new = rn_baseline(t2=r3["new_bytes"], renewals=[*old, r3][:3])
+            found = codes(self.compare(base, new))
+            self.assertTrue({"RENEWAL_HISTORY_CHANGED", "RENEWAL_REMOVED"} & set(found), (old, found))
+        good = rn_baseline(t2=r3["new_bytes"], renewals=[r1, r2, r3])
+        self.assertEqual(self.compare(base, good), [])
+        self.assertIn("RENEWAL_REMOVED", codes(self.compare(base, rn_baseline(t2=r2["new_bytes"], renewals=[r1]))))
+        self.assertIn("RENEWAL_REMOVED", codes(self.compare(base, rn_baseline(t2=r2["new_bytes"]))))
+
+    def test_a_main_baseline_without_the_renewals_key_accepts_the_first_record(self):
+        base = rn_baseline()
+        self.assertNotIn("renewals", base)
+        self.assertEqual(self.compare(base, rn_baseline(t2=L10N_OLD + L10N_STEP, renewals=[rec()])), [])
+
+    def test_other_rows_still_cannot_be_raised_even_with_a_renewal(self):
+        base, new = rn_pair()
+        for r in new["rows"]:
+            if r["id"] == "a.frozen":
+                r["t2_bytes"] = r["ceiling_bytes"] = 501
+        self.assertIn("CEILING_RAISED", codes(self.compare(base, new)))
+
+    def test_total_row_ceilings_do_not_change_through_a_renewal(self):
+        base, new = rn_pair()
+        for r in new["rows"]:
+            if r["id"] == "a.total":
+                r["t1_bytes"] = 1001
+                r["ceiling_bytes"] = csb.rule_ceiling(r)
+        self.assertIn("CEILING_RAISED", codes(self.compare(base, new)))
+
+
+class RenewalMeasurementTest(unittest.TestCase):
+    def exact(self, value, platform="android"):
+        _, new = rn_pair()
+        records = csb.new_renewals(rn_baseline(), new)
+        return csb.renewal_exactness(new, rn_measurement(value, platform), records)
+
+    def test_equal_measurement_prints_the_single_proof_line(self):
+        problems, notes = self.exact(L10N_OLD + L10N_STEP)
+        self.assertEqual(problems, [])
+        self.assertEqual(notes, [f"RENEWAL EXACT android.l10n_total ölçüm={L10N_OLD + L10N_STEP} "
+                                 f"new_bytes={L10N_OLD + L10N_STEP}"])
+
+    def test_no_slack_in_either_direction(self):
+        for value in (L10N_OLD + L10N_STEP - 1, L10N_OLD + L10N_STEP + 1, L10N_OLD):
+            problems, notes = self.exact(value)
+            self.assertIn("RENEWAL_NOT_EXACT", codes(problems), value)
+            self.assertEqual(notes, [])
+
+    def test_missing_l10n_row_in_the_android_measurement_is_red(self):
+        _, new = rn_pair()
+        records = csb.new_renewals(rn_baseline(), new)
+        m = rn_measurement()
+        del m["rows"][L10N]
+        problems, notes = csb.renewal_exactness(new, m, records)
+        self.assertEqual(codes(problems), ["RENEWAL_NOT_MEASURED"])
+        self.assertEqual(notes, [])
+
+    def test_ios_measurement_prints_one_info_line_and_no_proof(self):
+        problems, notes = self.exact(1, platform="ios")
+        self.assertEqual(problems, [])
+        self.assertEqual(len(notes), 1)
+        self.assertTrue(notes[0].startswith("RENEWAL BİLGİ:"))
+        self.assertIn("Android işinde denetlenir", notes[0])
+        self.assertNotIn("RENEWAL EXACT", notes[0])
+
+    def test_no_new_record_means_no_lines(self):
+        _, new = rn_pair()
+        self.assertEqual(csb.new_renewals(new, new), [])
+        self.assertEqual(csb.renewal_exactness(new, rn_measurement(), []), ([], []))
+
+
+class RenewalCommandLineTest(unittest.TestCase):
+    def run_cli(self, *args):
+        return subprocess.run([sys.executable, "-B", str(SCRIPT), *args], capture_output=True, text=True, timeout=120)
+
+    def files(self, tmp, **data):
+        out = {}
+        for name, value in data.items():
+            path = Path(tmp) / f"{name}.json"
+            path.write_text(json.dumps(value))
+            out[name] = str(path)
+        return out
+
+    def test_equal_measurement_is_green_and_prints_the_proof_line(self):
+        base, new = rn_pair()
+        with tempfile.TemporaryDirectory() as tmp:
+            f = self.files(tmp, base=base, new=new, m=rn_measurement())
+            r = self.run_cli("--baseline", f["new"], "--measurement", f["m"], "--base-baseline", f["base"])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn(f"RENEWAL EXACT android.l10n_total ölçüm={L10N_OLD + L10N_STEP} new_bytes={L10N_OLD + L10N_STEP}",
+                      r.stdout)
+
+    def test_padded_or_missing_measurement_is_red(self):
+        base, new = rn_pair()
+        with tempfile.TemporaryDirectory() as tmp:
+            for value in (L10N_OLD + L10N_STEP - 1, L10N_OLD + L10N_STEP + 1):
+                f = self.files(tmp, base=base, new=new, m=rn_measurement(value))
+                r = self.run_cli("--baseline", f["new"], "--measurement", f["m"], "--base-baseline", f["base"])
+                self.assertEqual(r.returncode, 1, r.stdout)
+                self.assertIn("RENEWAL_NOT_EXACT", r.stdout)
+            m = rn_measurement()
+            del m["rows"][L10N]
+            f = self.files(tmp, base=base, new=new, m=m)
+            r = self.run_cli("--baseline", f["new"], "--measurement", f["m"], "--base-baseline", f["base"])
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("RENEWAL_NOT_MEASURED", r.stdout)
+
+    def test_ios_run_is_green_structurally_and_says_equality_is_checked_elsewhere(self):
+        base, new = rn_pair()
+        with tempfile.TemporaryDirectory() as tmp:
+            f = self.files(tmp, base=base, new=new, m=measurement(platform="ios", **{"i.total": 3000}))
+            r = self.run_cli("--baseline", f["new"], "--measurement", f["m"], "--base-baseline", f["base"])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("Android işinde denetlenir", r.stdout)
+        self.assertNotIn("RENEWAL EXACT", r.stdout)
+
+    def test_baseline_only_run_prints_neither_proof_nor_info(self):
+        base, new = rn_pair()
+        with tempfile.TemporaryDirectory() as tmp:
+            f = self.files(tmp, base=base, new=new)
+            r = self.run_cli("--baseline", f["new"], "--base-baseline", f["base"])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("RENEWAL", r.stdout)
+
+    def test_a_later_pr_without_a_new_record_uses_the_ordinary_rule(self):
+        _, new = rn_pair()
+        with tempfile.TemporaryDirectory() as tmp:
+            f = self.files(tmp, base=new, new=new, m=rn_measurement(L10N_OLD + 5))
+            r = self.run_cli("--baseline", f["new"], "--measurement", f["m"], "--base-baseline", f["base"])
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("RENEWAL", r.stdout)
+
+    def test_bad_records_are_red_even_without_a_base_baseline(self):
+        bad = rn_baseline(t2=L10N_OLD + L10N_OLD // 100 + 1, renewals=[rec(new=L10N_OLD + L10N_OLD // 100 + 1)])
+        with tempfile.TemporaryDirectory() as tmp:
+            f = self.files(tmp, bad=bad)
+            r = self.run_cli("--baseline", f["bad"])
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("RENEWAL_OVER_LIMIT", r.stdout)
+
+    def test_non_numeric_l10n_measurement_is_unreadable(self):
+        base, new = rn_pair()
+        m = rn_measurement()
+        m["rows"][L10N] = "7373391"
+        with tempfile.TemporaryDirectory() as tmp:
+            f = self.files(tmp, base=base, new=new, m=m)
+            r = self.run_cli("--baseline", f["new"], "--measurement", f["m"], "--base-baseline", f["base"])
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
