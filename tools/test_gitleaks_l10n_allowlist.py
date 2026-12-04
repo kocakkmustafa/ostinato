@@ -26,6 +26,7 @@ import os
 import random
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
 import unittest
@@ -110,17 +111,84 @@ def fixtures():
 
 # --- gitleaks çalıştırıcı ------------------------------------------------------------------------------------------
 
-GIT_ENV = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+#: Alt süreç ortamı: git'in arka plana geçebilen işleri (otomatik bakım/gc, fsmonitor) KAPALI; komut istemi yok.
+#: (CI olayı #291 e225706b: test geçti ama iş "orphan processes" sonrası takıldı.) gitleaks'in kendi `git log` çocukları da bunu miras alır.
+GIT_ENV = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull,
+           "GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_COUNT": "3",
+           "GIT_CONFIG_KEY_0": "gc.auto", "GIT_CONFIG_VALUE_0": "0",
+           "GIT_CONFIG_KEY_1": "maintenance.auto", "GIT_CONFIG_VALUE_1": "false",
+           "GIT_CONFIG_KEY_2": "core.fsmonitor", "GIT_CONFIG_VALUE_2": "false"}
+TIMEOUT = 120          # sn; her alt süreç için
+TMP_PREFIX = "ostinato-gl-l10n-"   # bu testin geçici dizinleri: artık süreç taramasının benzersiz işareti
+
+
+def module_env():
+    return GIT_ENV
+
+
+def kill_group(pgid):
+    try:
+        os.killpg(pgid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pass
+
+
+def run_cmd(cmd):
+    """Alt süreç: stdin kapalı, kendi süreç grubunda, ZAMAN AŞIMLI; bitince (ve aşımda) grubun kalanı öldürülür.
+    Dönüş: (çıkış kodu, stdout, stderr). Aşımda sessizce asılmaz: AssertionError."""
+    p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                         env=GIT_ENV, start_new_session=True)
+    try:
+        out, err = p.communicate(timeout=TIMEOUT)
+    except subprocess.TimeoutExpired:
+        kill_group(p.pid)
+        p.communicate()
+        raise AssertionError(f"alt süreç {TIMEOUT} sn içinde bitmedi (öldürüldü): {' '.join(map(str, cmd[:6]))}")
+    finally:
+        kill_group(p.pid)
+    return p.returncode, out, err
+
+
+def stray_processes(marker):
+    """Komut satırında ya da çalışma dizininde `marker` geçen canlı süreçler [(pid, komut)] (bu süreç hariç).
+    Linux'ta /proc (cwd + cmdline), her yerde `ps`; arka plana kaçmış süreçler de görünür."""
+    me = os.getpid()
+    found = {}
+    proc = Path("/proc")
+    if proc.is_dir():
+        for d in proc.iterdir():
+            if not d.name.isdigit() or int(d.name) == me:
+                continue
+            try:
+                cwd = os.readlink(d / "cwd")
+                cmd = (d / "cmdline").read_bytes().replace(b"\0", b" ").decode(errors="replace").strip()
+            except OSError:
+                continue
+            if marker in cwd or marker in cmd:
+                found[int(d.name)] = cmd or f"(cwd {cwd})"
+    try:
+        r = subprocess.run(["ps", "-A", "-o", "pid=,command="], capture_output=True, text=True, timeout=30,
+                           stdin=subprocess.DEVNULL)
+        for line in r.stdout.splitlines():
+            pid, _, cmd = line.strip().partition(" ")
+            if pid.isdigit() and int(pid) != me and marker in cmd and not cmd.startswith("ps -A -o"):
+                found.setdefault(int(pid), cmd.strip())
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return sorted(found.items())
 
 
 def git(repo, *args):
-    subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
-                    "-C", str(repo), *args], check=True, capture_output=True, env=GIT_ENV)
+    code, _, err = run_cmd(["git", "-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false",
+                            "-C", str(repo), *args])
+    if code != 0:
+        raise AssertionError(f"git {' '.join(args[:2])} çıkış {code}: {err[-300:]}")
 
 
 def scan(files, config_text):
-    """`files` {yol: metin} → geçici git deposu (tek commit) → gitleaks git → [(RuleID, File)]."""
-    with tempfile.TemporaryDirectory() as tmp:
+    """`files` {yol: metin} → geçici git deposu (tek commit) → gitleaks git → [(RuleID, File)].
+    Çıkışta temp dizinine bağlı artık süreç kalmışsa öldürülür VE test KIRMIZI olur (işi sessizce asmasın)."""
+    with tempfile.TemporaryDirectory(prefix=TMP_PREFIX) as tmp:
         repo = Path(tmp) / "repo"
         repo.mkdir()
         git(repo, "init", "-q")
@@ -133,12 +201,19 @@ def scan(files, config_text):
         cfg = Path(tmp) / "gitleaks.toml"
         cfg.write_text(config_text, encoding="utf-8")
         report = Path(tmp) / "rapor.json"
-        r = subprocess.run([GITLEAKS, "git", "--no-banner", "--redact", "--exit-code", "0", "--config", str(cfg),
-                            "--report-format", "json", "--report-path", str(report), str(repo)],
-                           capture_output=True, text=True, env=GIT_ENV)
-        if r.returncode != 0:
-            raise AssertionError(f"gitleaks çalışamadı (çıkış {r.returncode}): {r.stderr[-400:]}")
+        code, _, err = run_cmd([GITLEAKS, "git", "--no-banner", "--redact", "--exit-code", "0", "--config", str(cfg),
+                                "--report-format", "json", "--report-path", str(report), str(repo)])
+        if code != 0:
+            raise AssertionError(f"gitleaks çalışamadı (çıkış {code}): {err[-400:]}")
         findings = json.loads(report.read_text(encoding="utf-8")) if report.is_file() else []
+        stray = stray_processes(os.path.realpath(tmp))
+        for pid, _ in stray:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except OSError:
+                pass
+        if stray:
+            raise AssertionError(f"tarama sonrası temp dizinine bağlı artık süreç kaldı (öldürüldü): {stray}")
         return [(f["RuleID"], f["File"]) for f in findings]
 
 
@@ -243,7 +318,7 @@ class ProcessHygiene(unittest.TestCase):
 
     def test_stray_process_detector_sees_a_detached_process_in_the_temp_dir(self):
         """Dedektörün kendisi kör olmasın: temp dizinini komut satırında taşıyan, oturumdan ayrılmış bir süreç bulunmalı."""
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(prefix=TMP_PREFIX) as tmp:
             real = os.path.realpath(tmp)
             p = subprocess.Popen(["python3", "-c", "import time; time.sleep(60)", real], start_new_session=True,
                                  stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -257,9 +332,8 @@ class ProcessHygiene(unittest.TestCase):
 
     def test_scan_leaves_no_process_behind(self):
         """Gerçek tarama (git init/commit + gitleaks) sonrası temp dizinine bağlı süreç kalmaz."""
-        before = set(pid for pid, _ in stray_processes(tempfile.gettempdir()))
         self.assertEqual(scan({"assets/l10n/pos.json": fixtures()["assets/l10n/pos.json"][0]}, CONFIG_TEXT), [])
-        left = [(pid, cmd) for pid, cmd in stray_processes(tempfile.gettempdir()) if pid not in before]
+        left = stray_processes(TMP_PREFIX)   # bu testin benzersiz geçici dizin önekini taşıyan süreç kalmamalı
         self.assertEqual(left, [], f"testten artık süreç kaldı: {left}")
 
 
