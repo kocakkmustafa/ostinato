@@ -26,6 +26,9 @@ Depo dosyaları:
      `.github/CODEOWNERS` (yalnız `@tutamaç` sahipleri; e-posta yok), `SECURITY.md` (e-posta yok),
      `.gitleaks.toml`, `osv-scanner.toml`.
   6. `.gitleaks.toml`: her muafiyet (`allowlist`) bir `description` taşır (gerekçesiz muafiyet yok).
+     (OST-272, H-51) Muafiyet sayısı TAM 1 ve alanları sabit: kök `[[allowlists]]`, `condition = "AND"`,
+     `targetRules = ["generic-api-key"]`, `paths = ['^assets/l10n/[^/]+\\.json$']`, `regexTarget = "secret"`,
+     `regexes = ['^[0-9a-f]{16}$']`; başka alan/bölüm yok, `extend` yalnız `useDefault = true`. Genişletme = KIRMIZI.
      `osv-scanner.toml`: her `[[IgnoredVulns]]` `id` + `effectiveUntil` + dolu `reason` taşır
      (süresiz ve gerekçesiz muafiyet yok).
   7. `.github/workflows/security.yml`: osv-scanner ve gitleaks koşar, indirilen ikili SHA-256 ile
@@ -311,6 +314,43 @@ def allowlist_tables(node, path=""):
     return out
 
 
+#: OST-272 (KARAR H-48 + H-51): `.gitleaks.toml`daki TEK izinli muafiyet (description hariç her alan SABİT). Sıkışık l10n
+#: katalogunda bir sonraki mesaj kimliği (16 haneli onaltılık) `generic-api-key`e takılıyordu; muafiyet iki koşulun BİRLİKTE
+#: sağlanmasıdır: yol yalnız `assets/l10n/<tag>.json` VE yakalanan değerin TAMAMI `^[0-9a-f]{16}$`.
+GITLEAKS_L10N_EXEMPTION = {
+    "condition": "AND",
+    "targetRules": ["generic-api-key"],
+    "paths": [r"^assets/l10n/[^/]+\.json$"],
+    "regexTarget": "secret",
+    "regexes": ["^[0-9a-f]{16}$"],
+}
+
+
+def gitleaks_l10n_exemption_problems(gl, tables):
+    """`.gitleaks.toml`: muafiyet sayısı tam 1; kök `[[allowlists]]`; alanlar `GITLEAKS_L10N_EXEMPTION` ile birebir;
+    başka alan/bölüm yok; `extend` yalnız `useDefault = true` (kural kapatma yok). Genişletme = KIRMIZI."""
+    out = []
+    if len(tables) != 1:
+        out.append((".gitleaks.toml", f"gitleaks muafiyet sayısı tam 1 olmalı (l10n kimlik muafiyeti, OST-272/H-51); bulunan: {len(tables)}"))
+    for where, table in tables:
+        if where != "allowlists":
+            out.append((".gitleaks.toml", f"gitleaks l10n muafiyeti kök `[[allowlists]]` tablosu olmalı; bulunan: `{where}`"))
+            continue
+        for key, want in GITLEAKS_L10N_EXEMPTION.items():
+            if table.get(key) != want:
+                out.append((".gitleaks.toml", f"gitleaks l10n muafiyeti `{key}` beklenen değerden farklı "
+                                              f"(beklenen {want!r}, bulunan {table.get(key)!r})"))
+        extra = sorted(set(table) - set(GITLEAKS_L10N_EXEMPTION) - {"description"})
+        if extra:
+            out.append((".gitleaks.toml", f"gitleaks l10n muafiyetinde beklenmeyen alan: {', '.join(extra)}"))
+    if gl.get("extend") != {"useDefault": True}:
+        out.append((".gitleaks.toml", "`extend` yalnız `useDefault = true` olmalı (disabledRules/path/useDefault=false yok: kural kapatma yasak)"))
+    extra_top = sorted(set(gl) - {"title", "extend", "allowlists"})
+    if extra_top:
+        out.append((".gitleaks.toml", f"beklenmeyen üst düzey bölüm: {', '.join(extra_top)} (özel kural/küresel muafiyet yok)"))
+    return out
+
+
 def check_toml_exemptions(root, today):
     """`.gitleaks.toml` ve `osv-scanner.toml` muafiyetleri: GERÇEK TOML ayrıştırması (regex değil)."""
     problems = []
@@ -328,10 +368,12 @@ def check_toml_exemptions(root, today):
 
     gl = load(".gitleaks.toml")
     if gl is not None:
-        for where, table in allowlist_tables(gl):
+        tables = allowlist_tables(gl)
+        for where, table in tables:
             desc = table.get("description")
             if not (isinstance(desc, str) and len(desc.strip()) >= 8):
                 problems.append((".gitleaks.toml", f"muafiyet `{where}` kendi `description` gerekçesini taşımıyor"))
+        problems += gitleaks_l10n_exemption_problems(gl, tables)
     if (root / ".gitleaksignore").exists():
         problems.append((".gitleaksignore", "var: parmak izi muafiyeti gerekçesiz ve sınırsızdır; `.gitleaks.toml` allowlist (gerekçeli) kullan"))
 

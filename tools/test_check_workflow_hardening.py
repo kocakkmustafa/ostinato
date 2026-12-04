@@ -310,7 +310,7 @@ class WorkflowHardeningTests(unittest.TestCase):
                 self.assertRed(self.toml(GITLEAKS_TOML.replace(old, new)), needle)
 
     def test_gitleaks_exemption_extra_fields_and_sections_are_red(self):
-        for extra in ('commits = ["abc"]\n', 'stopwords = ["x"]\n', 'regexTarget = "secret"\nfoo = 1\n'):
+        for extra in ('commits = ["abc"]\n', 'stopwords = ["x"]\n', 'foo = 1\n'):
             self.assertRed(self.toml(GITLEAKS_TOML + extra), "beklenmeyen alan")
         self.assertRed(self.toml(GITLEAKS_TOML.replace("useDefault = true", "useDefault = true\ndisabledRules = ['generic-api-key']")),
                        "extend")
