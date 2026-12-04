@@ -43,7 +43,7 @@ K6 değişmez. Taban noktaları: T1 = `release/1.0.2+11` (4f399e7f), T2 = `main`
 ## Yenileme kaydı: `android.l10n_total` (OST-283 · KARAR H-56)
 Dil katalogları donuk satırdır (T2 × 1,00); yeni dil/metin kaçınılmaz olarak tabanı büyütebilir. Elle tavan yükseltmek KIRMIZI kalır; tek ek yol, YALNIZ `android.l10n_total` için `renewals[]` kaydıdır. Satır listesi kapı kodunda sabittir (`RENEWABLE_ROWS`, testle tam bir öğeye kilitli); poz/kamera yığını ve öbür satırlara yol yoktur.
 - **Yenileme yolu toplam satır tavanlarını DEĞİŞTİRMEZ**: `android.aab_total` ve diğer toplam satırların tavanları birikimli artışın üst sınırı olmaya devam eder.
-- **Her yenileme ayrı bir karar numarası ister** (`decision: H-<n>`, ayrıca `ticket: OST-<n>`).
+- **Her kayıt dayandığı kararın numarasını taşır** (`decision: H-<n>`, ayrıca `ticket: OST-<n>`). Kullanıcıya görünen metin ekleyen PR'lar için kalıcı karar H-53'tür (uygulanışı H-56). Başka her neden (yeni dil, biçim değişikliği, toplu içerik aktarımı, %1'i aşan artış) ayrı bir Orchestration kararı ister. Ayrı gözden geçiren, artışın yalnız o PR'ın eklediği metinlerden geldiğini doğrular.
 - **Kaydı getiren PR'ın ilk koşusu ölçümü öğrenmek için KIRMIZI olur**: Android işi ölçümü günlüğe basar, kayıt o değerle yazılır. Bu beklenen akıştır ve kırmızıyken birleşme yoktur.
 
 Kayıt alanları (hepsi zorunlu, başka alan yok): `row`, `decision`, `ticket`, `reason` (≥ 20 karakter), `date` (gerçek YYYY-MM-DD), `previous_bytes`, `new_bytes`, `ci_run`, `ci_job`. `renewals[]` yalnız eklemedir.
@@ -56,5 +56,5 @@ Kayıt alanları (hepsi zorunlu, başka alan yok): `row`, `decision`, `ticket`, 
 ## Yeniden ölçme ve aşım süreci
 1. Kapı kırmızıysa önce paketi küçültmeyi dene (kullanılmayan varlık, dil katalogları, kod).
 2. Aşım ürün gereğiyse yalnız toplam satır için bir istisna açılır: bilet, gerekçe, tarih, tavan ≤ bugünkü T2. Bileşen/donuk satırlar için istisna yoktur.
-3. Tabanı yenilemek (yeni T1/T2) bir Orchestration kararıdır; elle tavan yükseltmek kırmızıdır. Tek istisna mekanizma: yalnız `android.l10n_total` için, ayrı karar numaralı, kayıt başına en çok %1 artışlı, PR başına tek ve pay bırakmayan (CI ölçümüne bire bir eşit) `renewals[]` kaydı ("Yenileme kaydı" bölümü); farkı birleşmeden önce Orchestration okur. Tabanı AŞAĞI indirmek kayıt istemez.
+3. Tabanı yenilemek (yeni T1/T2) bir Orchestration kararıdır; elle tavan yükseltmek kırmızıdır. Tek istisna mekanizma: yalnız `android.l10n_total` için, karar numarası taşıyan, kayıt başına en çok %1 artışlı, PR başına tek ve pay bırakmayan (CI ölçümüne bire bir eşit) `renewals[]` kaydı ("Yenileme kaydı" bölümü); farkı birleşmeden önce Orchestration okur. Tabanı AŞAĞI indirmek kayıt istemez.
 4. Ölçüm CI'dan okunur; yerel ölçüm yalnız tahmindir.
