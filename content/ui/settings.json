@@ -50,6 +50,11 @@
       "id": "progressQuarantined",
       "en": "Your saved lesson progress could not be read, so the course starts from the beginning. The damaged file stays on this device and is not sent anywhere. You can reset progress in Settings.",
       "tr": "Kayıtlı ders ilerlemen okunamadı, bu yüzden kurs baştan başlıyor. Hasarlı dosya bu cihazda kalır ve hiçbir yere gönderilmez. İlerlemeyi Ayarlar'dan sıfırlayabilirsin."
+    },
+    {
+      "id": "progressNewerVersion",
+      "en": "Your saved progress was written by a newer version of the app, so this version does not show it and does not save new progress. Your saved file is left as it is.",
+      "tr": "Kayıtlı ilerlemen uygulamanın daha yeni bir sürümü tarafından yazılmış; bu sürüm onu göstermiyor ve yeni ilerlemeni kaydetmiyor. Kayıtlı dosyan olduğu gibi duruyor."
     }
   ]
 }

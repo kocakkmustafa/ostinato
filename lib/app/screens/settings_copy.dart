@@ -64,6 +64,14 @@ abstract final class SettingsCopy {
     'Kayıtlı ders ilerlemen okunamadı, bu yüzden kurs baştan başlıyor. Hasarlı dosya bu cihazda kalır ve hiçbir yere gönderilmez. İlerlemeyi Ayarlar\'dan sıfırlayabilirsin.',
   );
 
+  /// OST-270: the one-time notice when the saved progress was written by a
+  /// NEWER version of the app (OST-227). It is not damage, so it never says
+  /// "damaged" or "could not be read"; it only states what this version does.
+  static const UiCopy progressNewerVersion = (
+    'Your saved progress was written by a newer version of the app, so this version does not show it and does not save new progress. Your saved file is left as it is.',
+    'Kayıtlı ilerlemen uygulamanın daha yeni bir sürümü tarafından yazılmış; bu sürüm onu göstermiyor ve yeni ilerlemeni kaydetmiyor. Kayıtlı dosyan olduğu gibi duruyor.',
+  );
+
   static const List<UiCopy> progressCopy = [
     progressResetTitle,
     progressResetBody,
@@ -72,6 +80,7 @@ abstract final class SettingsCopy {
     progressResetDone,
     progressResetFailed,
     progressQuarantined,
+    progressNewerVersion,
   ];
 
   static const List<UiCopy> all = [
