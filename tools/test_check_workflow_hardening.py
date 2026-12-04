@@ -346,6 +346,16 @@ class WorkflowHardeningTests(unittest.TestCase):
         self.assertRed(sabotage(".github/workflows/security.yml", run_line, "        continue-on-error: true\n" + run_line),
                        "continue-on-error")
 
+    def test_gitleaks_l10n_test_step_cannot_be_neutralised(self):
+        """Gözden geçiren bulgusu (orta): adım var ama fiilen etkisiz (koşul, yankı, geçersiz ikili yolu) → KIRMIZI."""
+        sec = ".github/workflows/security.yml"
+        run_line = "        run: python3 tools/test_gitleaks_l10n_allowlist.py\n"
+        self.assertRed(sabotage(sec, run_line, "        if: ${{ false }}\n" + run_line), "`if:`")
+        self.assertRed(sabotage(sec, run_line, "        if: github.event_name == 'push'\n" + run_line), "`if:`")
+        self.assertRed(sabotage(sec, run_line, "        run: echo tools/test_gitleaks_l10n_allowlist.py\n"), "`run`")
+        self.assertRed(sabotage(sec, run_line, "        run: python3 -c pass # tools/test_gitleaks_l10n_allowlist.py\n"), "`run`")
+        self.assertRed(sabotage(sec, "GITLEAKS_BIN: ./gitleaks", "GITLEAKS_BIN: /nonexistent/gitleaks"), "GITLEAKS_BIN")
+
     def test_commented_out_gitleaks_l10n_test_step_does_not_count(self):
         commented = "".join("      # " + l.lstrip() + "\n" if i == 0 else "      # " + l.lstrip() + "\n"
                             for i, l in enumerate(self.STEP.splitlines()))
