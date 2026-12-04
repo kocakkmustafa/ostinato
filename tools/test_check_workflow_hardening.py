@@ -430,6 +430,103 @@ class WorkflowHardeningTests(unittest.TestCase):
             hits = [m for m in g.check_workflow(rel, p.read_text(encoding="utf-8")) if "restore-keys" in m[1]]
             self.assertEqual(hits, [], rel)
 
+    # --- OST-267: Gradle önbelleği (kural 9) ve ağ yeniden denemesi YALNIZ ön-çözme adımında (kural 10) ---------
+    # Önbellek: tam anahtar (restore-keys YOK; OST-269/H-45 dersi: önek yedeği bayat bağımlılık geri yükler), anahtar
+    # Gradle sarmalayıcı sürümü + kilit + .kts + Flutter sürümünü kapsar. Yeniden deneme: derleme/test komutu SARILMAZ;
+    # yalnız `ciResolveAll` ön-çözme adımında (test/derleme kırmızısı yeşile dönemesin).
+    GRADLE_STEP = (
+        "      - name: Gradle önbelleği\n"
+        "        uses: actions/cache@{sha}\n"
+        "        with:\n"
+        "          path: |\n"
+        "            ~/.gradle/caches/modules-2\n"
+        "            ~/.gradle/wrapper/dists\n"
+        "          key: gradle-${{{{ runner.os }}}}-flutter-3.47.5-${{{{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', "
+        "'android/**/*.gradle.kts', 'android/gradle.properties', '**/pubspec.lock') }}}}\n"
+    )
+    FLUTTER_STEP = (
+        "      - uses: subosito/flutter-action@{sha}\n"
+        "        with:\n"
+        "          flutter-version: 3.47.5\n"
+        "          channel: stable\n"
+    )
+    RESOLVE_STEP = (
+        "      - name: Gradle bağımlılıkları ön-çözme\n"
+        "        run: |\n"
+        "          python3 tools/ci_net_retry.py -- android/gradlew -p android -I ../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain\n"
+    )
+
+    def _gradle(self, *extra, step=None):
+        return run(self._with_steps(self.FLUTTER_STEP, step or self.GRADLE_STEP, *extra))
+
+    def test_gradle_cache_exact_key_is_green(self):
+        self.assertEqual(self._gradle(), [])
+
+    def test_gradle_cache_with_restore_keys_is_red(self):
+        fallback = "          restore-keys: |\n            gradle-${{{{ runner.os }}}}-\n"
+        for path_spelling in ("~/.gradle/caches/modules-2", "~/.gradle/wrapper/dists", "~/.gradle"):
+            step = self.GRADLE_STEP.replace("~/.gradle/caches/modules-2", path_spelling) + fallback
+            problems = self._gradle(step=step)
+            self.assertRed(problems, "Gradle önbelleği")
+            self.assertRed(problems, "restore-keys")
+
+    def test_gradle_cache_key_must_cover_wrapper_lock_kts_and_flutter_version(self):
+        for drop in ("android/gradle/wrapper/gradle-wrapper.properties", "**/pubspec.lock", "android/**/*.gradle.kts",
+                     "flutter-3.47.5"):
+            step = self.GRADLE_STEP.replace(drop, "x")
+            self.assertRed(self._gradle(step=step), drop.split("/")[-1].replace("flutter-", ""))
+
+    def test_android_job_without_gradle_cache_step_is_red(self):
+        files = dict(GOOD_FILES)
+        files[".github/workflows/checks.yml"] = GOOD_CHECKS + (
+            "  android-release-build:\n    runs-on: ubuntu-24.04\n    steps:\n"
+            "      - uses: actions/checkout@" + SHA + "\n")
+        self.assertRed(run(files), "android-release-build")
+        files[".github/workflows/checks.yml"] += self.GRADLE_STEP.format(sha=SHA)
+        self.assertEqual(run(files), [])
+
+    def test_real_tree_gradle_cache_is_exact_key_only(self):
+        text = (g.ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8")
+        self.assertIn(".gradle/caches/modules-2", text, "android işinde Gradle önbellek adımı yok")
+        self.assertEqual([m for m in g.check_workflow(".github/workflows/checks.yml", text) if "Gradle" in m[1]], [])
+
+    def test_ci_net_retry_on_the_resolve_step_is_green(self):
+        self.assertEqual(run(self._with_steps(self.RESOLVE_STEP)), [])
+
+    def test_ci_net_retry_on_build_or_test_steps_is_red(self):
+        for cmd in ("flutter build appbundle --release -PallowDebugSigning=true",
+                    "cd android; ./gradlew :app:testDebugUnitTest --console=plain",
+                    "flutter test", "./gradlew assembleRelease", "./gradlew :app:bundleRelease"):
+            step = ("      - name: ekstra\n        run: python3 tools/ci_net_retry.py -- " + cmd + "\n")
+            self.assertRed(run(self._with_steps(step)), "ön-çözme")
+
+    def test_ci_net_retry_wrapping_resolve_plus_build_in_one_step_is_red(self):
+        step = self.RESOLVE_STEP + "          flutter build appbundle --release\n"
+        self.assertRed(run(self._with_steps(step)), "ön-çözme")
+
+    def test_ci_net_retry_is_allow_listed_to_the_exact_resolve_command(self):
+        # Hakem bulgusu: kara liste `ciResolveAll build` / `dart test` / sahte echo'yu kaçırırdı.
+        base = "python3 tools/ci_net_retry.py -- android/gradlew -p android -I ../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain"
+        for bad in (base + " build", base + " test", base + " lint", base + " --continue",
+                    "python3 tools/ci_net_retry.py -- gradle build ciResolveAll",
+                    "python3 tools/ci_net_retry.py -- dart test # ciResolveAll\n          echo ciResolveAll",
+                    base.replace("android/gradlew", "./gradlew")):
+            step = "      - name: ekstra\n        run: |\n          " + bad + "\n"
+            self.assertRed(run(self._with_steps(step)), "ön-çözme")
+
+    def test_ci_net_retry_without_resolve_task_is_red(self):
+        step = ("      - name: ekstra\n        run: python3 tools/ci_net_retry.py -- android/gradlew -p android tasks\n")
+        self.assertRed(run(self._with_steps(step)), "ciResolveAll")
+
+    def test_ci_net_retry_in_a_comment_does_not_count(self):
+        step = "      - name: ekstra\n        run: |\n          # python3 tools/ci_net_retry.py -- flutter build appbundle\n          echo ok\n"
+        self.assertEqual(run(self._with_steps(step)), [])
+
+    def test_real_tree_ci_net_retry_only_in_pre_resolve(self):
+        text = (g.ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8")
+        self.assertIn("ci_net_retry.py", text, "ön-çözme adımı yok")
+        self.assertEqual([m for m in g.check_workflow(".github/workflows/checks.yml", text) if "ön-çözme" in m[1]], [])
+
     def test_security_workflow_must_scan_verify_and_see_history(self):
         self.assertRed(sabotage(".github/workflows/security.yml", "gitleaks git .", "echo skip"), "gitleaks")
         self.assertRed(sabotage(".github/workflows/security.yml", "osv-scanner", "tarayici"), "osv-scanner")
