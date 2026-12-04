@@ -26,6 +26,8 @@ class DersKoku(unittest.TestCase):
     def test_ko_rakip_kok_yok(self):
         ko = read(L10N / "ko.json")
         self.assertEqual(ko.count(KO_ESKI_KOK), 0, "ko.json'da ders anlamlı 수업 kalmamalı")
+        # Varlık denetimi (sayım tabanı DEĞİL): kök tümden kaybolmamalı.
+        self.assertGreater(ko.count(KO_YENI_KOK), 0, "ko.json'da 레슨 kökü en az 1 kez geçmeli")
 
     def test_ko_cogul_alt_satiri(self):
         # {v0} · {v1}분 · 수업 {v2}개  ->  레슨 {v2}개
@@ -42,6 +44,8 @@ class DersKoku(unittest.TestCase):
         ja = read(L10N / "ja.json")
         self.assertEqual(ja.count("授業"), 0)
         self.assertEqual(ja.count("講座"), 0)
+        # Varlık denetimi (sayım tabanı DEĞİL): kök tümden kaybolmamalı.
+        self.assertGreater(ja.count("レッスン"), 0, "ja.json'da レッスン kökü en az 1 kez geçmeli")
 
     def test_magaza_ve_plist_rakipsiz(self):
         for rel, bad in (
