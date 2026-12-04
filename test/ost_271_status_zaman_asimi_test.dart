@@ -241,6 +241,8 @@ void main() {
     unawaited(rig.tap());
     await tester.pump();
     expect(rig.statusCalls, 2, reason: 'kapı kilitli kalmadı');
+    await tester.pump(timeoutPlus); // ikinci sorgu da süre dolunca biter
+    expect(rig.starts, 1);
   });
 
   testWidgets('devir sahipliği: zaman aşımı start\'ı sürerken gelen ikinci '
@@ -273,5 +275,7 @@ void main() {
     unawaited(rig.tap());
     await tester.pump();
     expect(rig.statusCalls, 2, reason: 'sonraki dokunuş taze status ile');
+    await tester.pump(timeoutPlus); // ikinci sorgu da süre dolunca biter
+    expect(rig.starts, 2);
   });
 }
