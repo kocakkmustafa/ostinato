@@ -33,6 +33,14 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 TICKET_RE = re.compile(r"^OST-\d+$")
 RATCHET_PERCENT = 95
 
+# OST-283 (KARAR H-56): kayıtlı yenileme (`renewals[]`) YALNIZ bu satır için. Liste kapı kodunda SABİT
+# (testle tam bir öğeye kilitli); tavan artışı = kayıt başına en çok %1 ve PR başına tam bir yeni kayıt.
+RENEWABLE_ROWS = ("android.l10n_total",)
+RENEWAL_MAX_PERCENT = 1
+RENEWAL_FIELDS = ("row", "decision", "ticket", "reason", "date",
+                  "previous_bytes", "new_bytes", "ci_run", "ci_job")
+DECISION_RE = re.compile(r"^H-\d+$")
+
 
 class Unreadable(Exception):
     """Girdi okunamadı/bozuk/boş: yeşil sayılmaz (çıkış 2)."""
@@ -164,6 +172,52 @@ def _validate_exceptions(baseline, rows, problems):
                 pass
 
 
+def _renewals_of(baseline):
+    """`renewals` listesi; anahtar yok ya da liste değilse boş (liste olmayanı validate_baseline reddeder)."""
+    value = baseline.get("renewals", []) if isinstance(baseline, dict) else []
+    return value if isinstance(value, list) else []
+
+
+def _validate_renewals(baseline, rows, problems):
+    """Dosyadaki BÜTÜN yenileme kayıtlarının alan kuralları ve %1 sınırı (yeni/eski ayrımı yok; önceki taban gerekmez)."""
+    if "renewals" not in baseline:
+        return
+    records = baseline["renewals"]
+    if not isinstance(records, list):
+        problems.append("RENEWAL_FIELD: renewals bir liste olmalı")
+        return
+    for index, record in enumerate(records, 1):
+        label = f"renewals[{index}]"
+        if not isinstance(record, dict):
+            problems.append(f"RENEWAL_FIELD: {label} bir nesne değil")
+            continue
+        if set(record) != set(RENEWAL_FIELDS):
+            problems.append(f"RENEWAL_FIELD: {label}: alanlar tam olarak {', '.join(RENEWAL_FIELDS)} olmalı")
+            continue
+        rid = record["row"]
+        if not isinstance(rid, str) or rid not in RENEWABLE_ROWS or rid not in rows:
+            problems.append(f"RENEWAL_ROW: {label}: yenileme yalnız {', '.join(RENEWABLE_ROWS)} için ve tabanda var olan satıra yapılır")
+        if not isinstance(record["decision"], str) or not DECISION_RE.match(record["decision"]):
+            problems.append(f"RENEWAL_FIELD: {label}: karar H-<sayı> biçiminde olmalı")
+        if not isinstance(record["ticket"], str) or not TICKET_RE.match(record["ticket"]):
+            problems.append(f"RENEWAL_FIELD: {label}: bilet OST-<sayı> biçiminde olmalı")
+        if not isinstance(record["reason"], str) or len(record["reason"].strip()) < MIN_REASON:
+            problems.append(f"RENEWAL_FIELD: {label}: gerekçe en az {MIN_REASON} karakter olmalı")
+        if not _valid_date(record["date"]):
+            problems.append(f"RENEWAL_FIELD: {label}: tarih YYYY-MM-DD ve gerçek olmalı")
+        for field in ("previous_bytes", "new_bytes", "ci_run", "ci_job"):
+            if not _is_bytes(record[field]):
+                problems.append(f"RENEWAL_FIELD: {label}: {field} pozitif tamsayı olmalı")
+        previous, new = record["previous_bytes"], record["new_bytes"]
+        if _is_bytes(previous) and _is_bytes(new):
+            if new <= previous:
+                problems.append(f"RENEWAL_FIELD: {label}: new_bytes {new} previous_bytes {previous} değerinden büyük olmalı")
+            elif (new - previous) * 100 > previous * RENEWAL_MAX_PERCENT:
+                problems.append(
+                    f"RENEWAL_OVER_LIMIT: {label}: artış {new - previous} bayt, önceki değerin "
+                    f"%{RENEWAL_MAX_PERCENT}'ini ({previous * RENEWAL_MAX_PERCENT // 100}) aşıyor")
+
+
 def validate_baseline(baseline):
     """Taban dosyasının iç tutarlılığı. Boş liste = temiz."""
     problems = []
@@ -179,6 +233,7 @@ def validate_baseline(baseline):
     for row in rows:
         _validate_row(row, seen, problems)
     _validate_exceptions(baseline, _rows_by_id(baseline), problems)
+    _validate_renewals(baseline, _rows_by_id(baseline), problems)
     return problems
 
 
@@ -210,6 +265,18 @@ def compare_to_base(base_baseline, baseline):
     old_rows, new_rows = _rows_by_id(base_baseline), _rows_by_id(baseline)
     old_exceptions = _exceptions_by_row(base_baseline)
     new_exceptions = _exceptions_by_row(baseline)
+    # OST-283: yenileme kayıtları yalnız ekleme; eski kayıtlar bire bir aynı ve aynı sırada; PR başına en çok bir yeni kayıt.
+    old_renewals, new_renewal_list = _renewals_of(base_baseline), _renewals_of(baseline)
+    added = []
+    if len(new_renewal_list) < len(old_renewals):
+        problems.append("RENEWAL_REMOVED: eski yenileme kaydı silinemez (renewals[] yalnız ekleme)")
+    elif new_renewal_list[:len(old_renewals)] != old_renewals:
+        problems.append("RENEWAL_HISTORY_CHANGED: eski yenileme kayıtları bire bir aynı ve aynı sırada olmalı")
+    else:
+        added = new_renewal_list[len(old_renewals):]
+        if len(added) > 1:
+            problems.append(f"RENEWAL_COUNT: PR başına tam bir yeni yenileme kaydı; {len(added)} eklendi")
+    renewal_used = False
     for rid in old_rows:
         if rid not in new_rows:
             problems.append(f"ROW_REMOVED: {rid}: satır tabandan silinemez")
@@ -226,10 +293,66 @@ def compare_to_base(base_baseline, baseline):
         brand_new_exception = rid in new_exceptions and rid not in old_exceptions
         if brand_new_exception:
             continue  # tek izin: yeni ve (validate_baseline ile) geçerli istisna kaydı
+        if (rid in RENEWABLE_ROWS and len(added) == 1 and isinstance(added[0], dict)
+                and added[0].get("row") == rid):
+            # İkinci izin (H-56): tam bir yeni yenileme kaydı. Alan/%1 kuralları validate_baseline'da.
+            renewal_used = True
+            record = added[0]
+            if record.get("previous_bytes") != old_eff:
+                problems.append(
+                    f"RENEWAL_PREVIOUS: {rid}: previous_bytes {record.get('previous_bytes')!r} ≠ "
+                    f"ana daldaki geçerli tavan {old_eff}")
+            if record.get("new_bytes") != new_eff or new_rows[rid].get("t2_bytes") != new_eff:
+                problems.append(
+                    f"RENEWAL_NEW: {rid}: new_bytes {record.get('new_bytes')!r} yeni t2 "
+                    f"{new_rows[rid].get('t2_bytes')!r} ve yeni tavan {new_eff} ile bire bir eşit olmalı")
+            continue
         problems.append(
             f"CEILING_RAISED: {rid}: tavan {old_eff} → {new_eff} yükseltildi; "
             f"kayıtsız artış yasak (yeni istisna kaydı gerekir, var olan istisna yükseltilemez)")
+    if len(added) == 1 and not renewal_used:
+        problems.append("RENEWAL_WITHOUT_RAISE: yeni yenileme kaydı var ama kayıtlı satırın tavanı artmadı")
     return problems
+
+
+def new_renewals(base_baseline, baseline):
+    """Önceki tabana göre EKLENEN yenileme kayıtları (geçmiş bozuksa ya da ekleme yoksa boş)."""
+    old, new = _renewals_of(base_baseline), _renewals_of(baseline)
+    if len(new) <= len(old) or new[:len(old)] != old:
+        return []
+    return new[len(old):]
+
+
+def renewal_exactness(baseline, measurement, records):
+    """H-56 şart 3 (PAY YOK) ve E1/E2/O2: yeni kayıt getiren PR'da CI ölçümü new_bytes'a BİRE BİR eşit olmalı.
+
+    Satırın platformunun ölçümünde denetlenir; başka platformun işi yalnız bir bilgi satırı basar.
+    → (sorunlar, notlar)
+    """
+    problems, notes = [], []
+    rows = _rows_by_id(baseline)
+    informed = False
+    for record in records:
+        rid = record["row"]
+        platform = rows.get(rid, {}).get("platform")
+        if measurement["platform"] != platform:
+            if not informed:
+                notes.append(
+                    f"RENEWAL BİLGİ: bire bir eşitlik bu işte DEĞİL, {str(platform).capitalize()} işinde denetlenir "
+                    f"({measurement['platform']} ölçümü yalnız yapısal denetimi koşar)")
+                informed = True
+            continue
+        value = measurement["rows"].get(rid)
+        if not _is_bytes(value):
+            problems.append(
+                f"RENEWAL_NOT_MEASURED: {rid}: yeni yenileme kaydı varken {platform} ölçümünde satır yok ya da okunamadı")
+        elif value != record["new_bytes"]:
+            problems.append(
+                f"RENEWAL_NOT_EXACT: {rid}: CI ölçümü {value} ≠ new_bytes {record['new_bytes']} "
+                f"(pay yok: bire bir eşit olmalı)")
+        else:
+            notes.append(f"RENEWAL EXACT {rid} ölçüm={value} new_bytes={record['new_bytes']}")
+    return problems, notes
 
 
 def _check_measurement(measurement):
@@ -307,6 +430,12 @@ def main(argv=None):
         if not problems and measurement_given:
             found, notes = evaluate(baseline, measurement)
             problems += found
+            if base_baseline is not None:
+                added = new_renewals(base_baseline, baseline)
+                if added:
+                    found, extra_notes = renewal_exactness(baseline, measurement, added)
+                    problems += found
+                    notes += extra_notes
     except Unreadable as error:
         print(f"OKUNAMADI: {error} (yeşil sayılmaz)", file=sys.stderr)
         return 2
