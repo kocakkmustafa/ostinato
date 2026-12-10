@@ -22,6 +22,10 @@ String chord(String symbol) {
 }
 
 void main() {
+  test('KASITLI KIRMIZI — birleştirilmez (OST-256 zorunlu kapı sınaması)', () {
+    expect(1, 2, reason: 'bilerek başarısız: gates kırmızı olmalı');
+  });
+
   test('spelling follows letters', () {
     expect(scale('G'), 'G A B C D E F#');
     expect(scale('F'), 'F G A Bb C D E');
