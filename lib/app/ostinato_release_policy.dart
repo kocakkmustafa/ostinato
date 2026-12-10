@@ -8,13 +8,14 @@ const bool ostinatoPaidFeaturesAvailable = true;
 /// v1 store scope (founder, 2026-11-02; store review screens 38–42): only
 /// these instruments open their course in this release. Any other
 /// instrument page (voice, piano) is a simple "Coming soon" page that says
-/// what the course will cover and opens no lessons; the earlier posture
-/// reference "Foundations" courses are not reachable from it.
+/// what the course will cover and opens no lessons. Their lesson files stay
+/// in `content/v1/voc` and `content/v1/pno` as the 2.1 source: not bundled
+/// (not in pubspec assets), not counted by `tool/count_lessons.py`.
 const Set<String> ostinatoOpenInstruments = {'guitar'};
 
 /// Founder decision 2026-11-03 ("first microphone measurement, then open"):
-/// the v1 ear training course (48 lessons + 2 level tests) opens once its drills, clapping
-/// lines and part-by-part tests are measured. Ear training is a course, not
+/// the v1 ear training course (48 lessons + 2 level tests; `tool/count_lessons.py`) opens once its drills,
+/// clapping lines and part-by-part tests are measured. Ear training is a course, not
 /// an instrument: it has its own home card. Free scope: level 1
 /// (`ostinatoV1FreeStages`).
 const bool ostinatoEarTrainingOpen = true;
@@ -66,8 +67,9 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
     MotionTeenPurchasePolicy.storeFamilyControls;
 
 /// K16 progress sync (founder decision 2026-11-01: in v1, local-first). Closed
-/// until the schema, identity and store-label changes are approved; nothing
-/// reads `lib/app/sync/` yet and no network call exists for it.
+/// until the schema, identity and store-label changes are approved;
+/// `lib/app/sync/` holds the engine and adapter behind this flag, nothing in
+/// the app wires them while it is false, and no network call is made.
 const bool ostinatoProgressSyncAvailable = false;
 
 /// OST-P0-05 (founder master instruction 2026-11-08, section 7.4): the "first

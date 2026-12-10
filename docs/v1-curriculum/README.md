@@ -19,7 +19,7 @@ Bu klasör yalnız **plan ve sözleşme** içerir: ders gövde metni, uygulama k
 | **Toplam** | | **~690** | **690** | **671** | **120** | **570** |
 
 - Sayılar hedefle **birebir** aynı. Tek sapma kavramsal: gitarda "yazılan" (240) ile "öğrencinin gördüğü" (221) farklı, çünkü S4'te iki kol ayrı yazıldı. Gerekçe `10-gitar.md` başında.
-- 15 seviye testi ders sayısına dahil (gitar 5, ses 4, piyano 3, kulak 2). Yerleştirme testi dahil değil.
+- 14 seviye testi ders sayısına dahil (gitar 5, ses 4, piyano 3, kulak 2). Yerleştirme testi dahil değil.
 - Mevcut 107 yazılı dersin 76'sı yeniden kullanıldı, 28'i revize edildi, 3'ü emekli. Kamera kurslarının 28 dersinin 20'si S1 kurulum derslerine birleşti, 8'i emekli.
 
 ## Ölçüm dağılımı
@@ -44,7 +44,7 @@ Mikrofonla ölçülen ders oranı **%93** (643/690). Motor adımlarına göre d�
 | [20-ses.md](20-ses.md) | Ses S1–S4, 240 ders |
 | [30-piyano.md](30-piyano.md) | Piyano S1–S3, 160 ders, "tek yeni nota" kuralı |
 | [40-kulak-muzisyenlik.md](40-kulak-muzisyenlik.md) | Kulak & Müzisyenlik S1–S2, 50 ders, çalgı kurslarına bağlantılar |
-| [50-seviye-ve-yerlestirme-testleri.md](50-seviye-ve-yerlestirme-testleri.md) | 15 seviye testi ve yerleştirme testi |
+| [50-seviye-ve-yerlestirme-testleri.md](50-seviye-ve-yerlestirme-testleri.md) | 14 seviye testi ve yerleştirme testi |
 | [60-kamu-mali-repertuvar.md](60-kamu-mali-repertuvar.md) | Kamu malı eser listesi, besteci yaşam yılları, edisyon uyarıları |
 | [70-motor-bagimliligi.md](70-motor-bagimliligi.md) | Motor adımı başına ders sayısı, gecikme senaryoları, motor gereksinimleri |
 | [80-mevcut-ders-eslemesi.md](80-mevcut-ders-eslemesi.md) | Mevcut 135 dersin (107 yazılı + 28 kamera) R/V/X eşlemesi |

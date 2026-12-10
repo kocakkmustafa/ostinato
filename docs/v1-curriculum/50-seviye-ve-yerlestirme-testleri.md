@@ -1,6 +1,6 @@
 # Seviye testleri ve yerleştirme testi (v1)
 
-**Kapsam:** 15 seviye testi (gitar 5 — S4 iki kol, ses 4, piyano 3, kulak 2) ve 4 kurs için yerleştirme testi.
+**Kapsam:** 14 seviye testi (gitar 5 — S4 iki kol, ses 4, piyano 3, kulak 2) ve 4 kurs için yerleştirme testi.
 Seviye testleri ders sayısına dahildir (her biri bir ders satırı). Yerleştirme testi kurs dışıdır, sayılmaz.
 
 Sınav kurumlarının (ABRSM, RSL, Trinity, RCM) yapısından yalnız **bileşen fikri** alındı (teknik + parça + okuma + kulak). Metin, parça listesi ve puanlama kopyalanmadı. "Grade eşdeğeri" iddiası yok.
