@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "e56e83ab01107b05f96a0d505c4e80ab854b3315a5d126d9387b876e4344f103"
+    "value": "caab1d09e1f9881d9cf1121ae5cb0a1df4e5f4389b67218f561a8cd8e6a91b16"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
