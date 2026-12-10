@@ -6,11 +6,13 @@ import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, Session;
 import 'package:url_launcher/url_launcher.dart';
 
+import 'course_access.dart';
 import 'design/busy.dart';
 import 'membership_copy.dart';
 import 'membership_resume.dart';
 import 'ostinato_release_policy.dart';
 import 'parental_consent/purchase_rule.dart';
+import 'practice/loop/v1_paywall_copy.dart';
 import 'ui_copy.dart';
 
 /// The Ostinato plans this build sells: one subscription, monthly and yearly.
@@ -72,6 +74,28 @@ Future<bool> _launchExternal(Uri uri) =>
 /// `FlutterPurchaseAdapter.isMotionPlusProduct`).
 bool isMotionPlusOffer(StoreProductRef offer) =>
     FlutterPurchaseAdapter.isMotionPlusProduct(offer.productId);
+
+/// The date an active membership is valid until, from the member's own
+/// `motion_entitlements` rows (OST-077). Only `active` rows count: `grace`,
+/// `expired` and `revoked` rows show no date, and neither does a date that the
+/// device clock says is already past. The clock only HIDES a date; it never
+/// decides access (that stays the server's `membershipStatus()`). Several
+/// rows (Ostinato and Motion+ scopes): the latest date. Null when none fits;
+/// a missing or unreadable date is never replaced by an invented one.
+DateTime? ostinatoValidUntil(
+  Iterable<Map<String, dynamic>> rows,
+  DateTime now,
+) {
+  DateTime? latest;
+  for (final row in rows) {
+    if (row['state'] != 'active') continue;
+    final raw = row['expires_at'];
+    final at = raw is String ? DateTime.tryParse(raw) : null;
+    if (at == null || !at.isAfter(now)) continue;
+    if (latest == null || at.isAfter(latest)) latest = at;
+  }
+  return latest;
+}
 
 /// Ostinato's membership page for the v1 store build: Core's
 /// `MotionMembershipPage` flow (status, offers, purchase, server
@@ -137,6 +161,9 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   bool _consentRequired = false;
   bool _storeFamilyControls = false;
   MotionAccountString? _message;
+
+  /// Valid-until date of an active membership (OST-077); null = not shown.
+  DateTime? _validUntil;
 
   String get _appId => widget.account.app.name;
   bool get _signedOut => _openingUserId == null;
@@ -254,11 +281,13 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       if (!mounted || !_sameUser) return;
       setState(() {
         _active = status.active;
+        if (!status.active) _validUntil = null;
         _offers = [
           for (final o in offers)
             if (!isMotionPlusOffer(o)) o,
         ];
       });
+      if (status.active) unawaited(_loadValidUntil());
       _resumeAfterLoad = true;
     } catch (_) {
       if (!mounted || !_sameUser) return;
@@ -276,6 +305,28 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   }
 
   bool _resumeAfterLoad = false;
+
+  /// Reads the member's OWN entitlement rows, read-only: RLS keeps rows to
+  /// `user_id = auth.uid()` and the client column grant covers exactly
+  /// `app_id, state, expires_at` here (`original_transaction_id` is closed to
+  /// the client, so it is never asked for). A failed, refused or slow read
+  /// shows no date and changes nothing else on the page.
+  Future<void> _loadValidUntil() async {
+    final userId = _openingUserId;
+    DateTime? found;
+    try {
+      final rows = await widget.account.supabase
+          .from('motion_entitlements')
+          .select('app_id,state,expires_at')
+          .inFilter('app_id', const ['ostinato', 'motion_plus'])
+          .timeout(const Duration(seconds: 6));
+      found = ostinatoValidUntil(rows, DateTime.now());
+    } catch (_) {
+      found = null;
+    }
+    if (!mounted || !_sameUser || _openingUserId != userId) return;
+    setState(() => _validUntil = found);
+  }
 
   /// The step chosen on this page before a sign-in that did not reset
   /// navigation (the page stayed open).
@@ -479,6 +530,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
           _active = true;
           _offers = const [];
           _message = MotionAccountString.membershipActive;
+          unawaited(_loadValidUntil());
         } else {
           _message = MotionAccountString.purchaseNotVerified;
         }
@@ -549,9 +601,22 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
               Text(_text(MotionAccountString.signInFirst))
             else if (_consentRequired)
               Text(_text(MotionAccountString.parentalConsentNeeded))
-            else if (_active)
-              Text(_text(MotionAccountString.yourMembershipActive))
-            else if (!_busy && _offers.isEmpty)
+            else if (_active) ...[
+              Text(_text(MotionAccountString.yourMembershipActive)),
+              if (_validUntil != null)
+                Text(
+                  uiText(
+                    context,
+                    MembershipCopy.validUntil,
+                    values: {
+                      'v0': MaterialLocalizations.of(
+                        context,
+                      ).formatMediumDate(_validUntil!.toLocal()),
+                    },
+                  ),
+                  key: const Key('ostinato-membership-valid-until'),
+                ),
+            ] else if (!_busy && _offers.isEmpty)
               Text(_text(MotionAccountString.storeMembershipsUnavailable))
             else ...[
               Text(
@@ -561,6 +626,15 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               Text(_text(MotionAccountString.guidedBenefit)),
+              if (v1CommonFreeLevel() case final level?)
+                Text(
+                  uiText(
+                    context,
+                    V1PaywallCopy.freeScope,
+                    values: {'v0': level},
+                  ),
+                  key: const Key('ostinato-membership-free-scope'),
+                ),
               for (final offer in _offers) _offer(offer),
               const SizedBox(height: 12),
               Text(_text(MotionAccountString.autoRenewTerms)),

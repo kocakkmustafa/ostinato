@@ -18,8 +18,9 @@ permissions:
   contents: read
 
 jobs:
+  # osv-scanner (pub, Cargo, SBOM'daki Maven/CocoaPods kilitleri).
   osv:
-    name: osv-scanner (pub, Cargo, SBOM'daki Maven/CocoaPods kilitleri)
+    name: osv
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
@@ -37,8 +38,9 @@ jobs:
       - name: Açık taraması (muafiyetler osv-scanner.toml'da gerekçeli ve süreli)
         run: ./osv-scanner scan -r --config=osv-scanner.toml .
 
+  # gitleaks (tüm git geçmişi).
   gitleaks:
-    name: gitleaks (tüm git geçmişi)
+    name: gitleaks
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:

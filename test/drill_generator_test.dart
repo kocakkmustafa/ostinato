@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_theory.dart';
+import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 
 V1Lesson lesson(String id) => V1Lesson.fromJson(
   jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync()),
@@ -134,12 +135,31 @@ void main() {
     );
   });
 
+  // YENİ-5: the three guitar lessons whose set needs art, audio or glyphs are
+  // an explicit, reasoned exception list; each has its own named test.
+  // Honest state: the generator refuses them and the lesson shows no drill
+  // (drillReady false) instead of promising one.
+  const unsupportedLessons = <String, String>{
+    'gtr-s1-m01-01': 'guitar parts illustration',
+    'gtr-s1-test': 'open strings by ear',
+    'gtr-s2-m07-08': 'repeat-sign glyphs',
+  };
+  final catalog = V1CourseCatalog([
+    for (final f in Directory('content/v1/gtr').listSync())
+      if (f is File && f.path.endsWith('.json'))
+        V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
+  ]);
+  for (final MapEntry(key: id, value: why) in unsupportedLessons.entries) {
+    test('$id ($why): drill closed, no drill promised in the UI', () {
+      final drill = lesson(id).practice.drill!;
+      expect(supportsDrill(drill), isFalse, reason: id);
+      expect(() => generateDrill(drill, seed: 1), throwsUnsupportedError);
+      expect(catalog.lessons.firstWhere((l) => l.id == id).drillReady, isFalse);
+    });
+  }
+
   test('sets needing art, audio or a keyboard stay closed', () {
-    for (final id in [
-      'gtr-s1-m01-01', // guitar parts illustration
-      'gtr-s1-test', // open strings by ear
-      'gtr-s2-m07-08', // repeat-sign glyphs
-    ]) {
+    for (final id in unsupportedLessons.keys) {
       final drill = lesson(id).practice.drill!;
       expect(supportsDrill(drill), isFalse, reason: id);
       expect(() => generateDrill(drill, seed: 1), throwsUnsupportedError);

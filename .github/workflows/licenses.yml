@@ -14,8 +14,9 @@ permissions:
   contents: read
 
 jobs:
+  # Lisans politikası + SBOM tazeliği + NOTICE.
   licenses:
-    name: lisans politikası + SBOM tazeliği + NOTICE
+    name: licenses
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:

@@ -86,8 +86,8 @@
       "kind": "frozen",
       "rule": "t2x1.00",
       "t1_bytes": 5487364,
-      "t2_bytes": 6971327,
-      "ceiling_bytes": 6971327,
+      "t2_bytes": 6971838,
+      "ceiling_bytes": 6971838,
       "source": "ci"
     },
     {
@@ -124,5 +124,18 @@
       "source": "ci"
     }
   ],
-  "exceptions": []
+  "exceptions": [],
+  "renewals": [
+    {
+      "row": "android.l10n_total",
+      "decision": "H-53",
+      "ticket": "OST-077",
+      "reason": "OST-077 PR-2: üyelik geçerlilik tarihi (validUntil) metni, 14 katalogda tek yeni satır",
+      "date": "2026-12-04",
+      "previous_bytes": 6971327,
+      "new_bytes": 6971838,
+      "ci_run": 47270313701,
+      "ci_job": 144831049147
+    }
+  ]
 }

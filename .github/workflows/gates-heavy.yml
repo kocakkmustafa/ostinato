@@ -19,8 +19,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # MUT-A mutasyon kapıları (run_gates.sh --set heavy). PR'da KOŞMAZ (yalnız main push + cron + elle):
+  # zorunlu PR kontrol listesine GİRMEZ.
   mut-a:
-    name: MUT-A mutasyon kapıları (run_gates.sh --set heavy)
+    name: mut-a
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
