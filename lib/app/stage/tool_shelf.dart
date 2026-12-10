@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
 import '../design/ostinato_theme.dart';
-import '../design/widgets.dart' show FocusRing;
+import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../practice/loop/metronome_beat_view.dart';
 import '../practice/loop/practice_session_controller.dart';
 import '../practice/loop/reference_listen.dart';
@@ -262,26 +262,31 @@ class ToolShelf extends StatelessWidget {
               label: uiText(context, _levelCopy(l)),
               onTap: () => onGhostSelect?.call(l),
               excludeSemantics: true,
-              child: FocusRing(
-                child: InkWell(
-                  onTap: () => onGhostSelect?.call(l),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 48),
-                    child: Row(
-                      children: <Widget>[
-                        Expanded(
-                          child: Text(
-                            uiText(context, _levelCopy(l)),
-                            style: hankenText(
-                              size: 14,
-                              weight: l == g.level
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
+              // OST-274: halka metni örtmesin; içerik yerinde (FocusBleed).
+              child: FocusBleed(
+                child: FocusRing(
+                  child: InkWell(
+                    onTap: () => onGhostSelect?.call(l),
+                    child: FocusBleed.inset(
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 48),
+                        child: Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: Text(
+                                uiText(context, _levelCopy(l)),
+                                style: hankenText(
+                                  size: 14,
+                                  weight: l == g.level
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                ),
+                              ),
                             ),
-                          ),
+                            if (l == g.level) const Icon(Icons.check, size: 18),
+                          ],
                         ),
-                        if (l == g.level) const Icon(Icons.check, size: 18),
-                      ],
+                      ),
                     ),
                   ),
                 ),

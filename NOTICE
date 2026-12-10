@@ -174,7 +174,7 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - camera_android_camerax 0.7.6+1 (pub)
 - camera_avfoundation 0.0.1 (cocoapods)
 - camera_avfoundation 0.11.1 (pub)
-- camera_platform_interface 2.15.0 (pub)
+- camera_platform_interface 2.15.1 (pub)
 - characters 1.4.1 (pub)
 - code_assets 1.2.1 (pub)
 - collection 1.19.1 (pub)

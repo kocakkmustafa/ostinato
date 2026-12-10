@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:4151d4b4-f981-5028-88f1-52f23a2ec5e8",
+ "serialNumber": "urn:uuid:092737d3-6b7b-51b0-882a-278f8b33b414",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "5c0966d76b0c29e38ad8ab0a8c80d7a6b08969b438fa06bb5fa3d91ed6da322b"
+    "value": "e56e83ab01107b05f96a0d505c4e80ab854b3315a5d126d9387b876e4344f103"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -44,7 +44,7 @@
    },
    {
     "name": "ostinato:input-sha256:rust/Cargo.lock",
-    "value": "a54676450a7142dbbd24c1c8ed0a09c528ea92baced169e0c1098556462e6932"
+    "value": "fd2cfed107201eb3106143699f4a4f36cc5ee5889f36e2a2c0cf1dfbda64bbf2"
    },
    {
     "name": "ostinato:input-sha256:rust/third_party_licenses.json",
@@ -472,10 +472,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/camera_platform_interface@2.15.0",
+   "bom-ref": "pkg:pub/camera_platform_interface@2.15.1",
    "name": "camera_platform_interface",
-   "version": "2.15.0",
-   "purl": "pkg:pub/camera_platform_interface@2.15.0",
+   "version": "2.15.1",
+   "purl": "pkg:pub/camera_platform_interface@2.15.1",
    "scope": "required",
    "properties": [
     {
@@ -494,7 +494,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "b3083b183ef1daa408d5f0c98c8c7ac0325b490695fb4557ff4210fcf04c5984"
+     "content": "c22b8403d7925c6cc6a37fc0cf01f645c1400bdfb0e765f81373a3ac080d93e3"
     }
    ],
    "licenses": [
@@ -13310,10 +13310,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/sha2@0.11.1",
+   "bom-ref": "pkg:cargo/sha2@0.11.3",
    "name": "sha2",
-   "version": "0.11.1",
-   "purl": "pkg:cargo/sha2@0.11.1",
+   "version": "0.11.3",
+   "purl": "pkg:cargo/sha2@0.11.3",
    "scope": "excluded",
    "properties": [
     {
@@ -13336,7 +13336,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+     "content": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
     }
    ],
    "licenses": [

@@ -541,6 +541,7 @@ class WorkflowHardeningTests(unittest.TestCase):
     # Testler kural numarasına değil iletiye (`iş adı:`) bağlıdır (OST-267 ile numara çakışması: kim önce birleşirse).
     EXPECTED_JOBS = {
         ".github/workflows/checks.yml": {"gates", "gates-py", "android-release-build", "ios-release-build", "rust-r0"},
+        ".github/workflows/commit-kimligi.yml": {"commit-kimligi"},
         ".github/workflows/licenses.yml": {"licenses"},
         ".github/workflows/security.yml": {"osv", "gitleaks"},
         ".github/workflows/dead-code.yml": {"dead-code"},
@@ -551,7 +552,7 @@ class WorkflowHardeningTests(unittest.TestCase):
         return sabotage(".github/workflows/checks.yml", old, new)
 
     def test_real_tree_every_job_has_its_key_as_name(self):
-        # Ne eksik ne fazla iş: boş tarama yeşil sayılmasın (10 iş / 5 dosya).
+        # Ne eksik ne fazla iş: boş tarama yeşil sayılmasın (11 iş / 6 dosya).
         seen = {}
         for p in sorted((g.ROOT / ".github" / "workflows").glob("*.yml")):
             rel = p.relative_to(g.ROOT).as_posix()
