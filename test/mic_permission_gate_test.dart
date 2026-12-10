@@ -126,4 +126,37 @@ void main() {
     await tap();
     expect(log, ['mint', 'start']);
   });
+
+  test(
+    'YENI-42: a PlatformException from status is a denial, not a grant',
+    () async {
+      MicPermissionGate.status = () =>
+          Future.error(PlatformException(code: 'permission_error'));
+      PermissionStatus? handed;
+      await MicPermissionGate.run(
+        mounted: () => mounted,
+        mint: () {
+          log.add('mint');
+          return null;
+        },
+        start: (_) async {
+          log.add('start');
+          // With no handoff the controller would ask the (absent) plugin: that
+          // is the old grant path, recorded here as "granted".
+          handed = await MicPermissionGate.requestForController().catchError(
+            (_) => PermissionStatus.granted,
+          );
+        },
+      );
+      expect(MicPermissionGate.knownGranted, isFalse);
+      expect(
+        handed,
+        PermissionStatus.denied,
+        reason: 'the controller reports it',
+      );
+      expect(log, ['mint', 'start'], reason: 'no second prompt');
+      await tap();
+      expect(log.where((e) => e == 'request'), isEmpty);
+    },
+  );
 }
