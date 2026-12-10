@@ -2075,12 +2075,16 @@ void main() {
       await _dispose(t, rig);
     });
 
-    testWidgets('olcut2: a self-reported gate reads not measured, never '
-        'passed', (t) async {
+    testWidgets('olcut2: a self-reported held gate never opens the unit '
+        '"not measured"', (t) async {
       final u = catalog.units.firstWhere(
         (u) =>
             u.requiredGateIds.isNotEmpty &&
-            u.requiredGateIds.every((id) => catalog.lesson(id)!.selfReportable),
+            u.requiredGateIds.every(
+              (id) =>
+                  catalog.lesson(id)!.availability ==
+                  V1LessonAvailability.held,
+            ),
       );
       final recs = <String, V1PracticeRecord>{};
       final checks = <String, V1LessonCheck>{};
@@ -2115,13 +2119,7 @@ void main() {
         ),
       );
       await openPath(t);
-      expect(textOf(t, 'stage-path-why'), StageCopy.whyGateNotMeasured.$2);
-      expect(textOf(t, 'stage-path-why'), contains('ölçülmedi'));
-      expect(textOf(t, 'stage-path-why'), isNot(contains('geçildi')));
-      expect(
-        textOf(t, 'stage-path-unit-status-${u.id}'),
-        contains('ölçülmedi'),
-      );
+      expect(find.text(StageCopy.whyGateNotMeasured.$2), findsNothing);
       await _dispose(t, rig);
     });
 

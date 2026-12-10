@@ -418,6 +418,12 @@ final class V1CourseState {
         check.evidence == V1CheckEvidence.testPass) {
       return V1GateClear.measured;
     }
+    // A bare self-report on a held lesson is not a measurement: it never
+    // clears a gate (a unit is not opened by an unmeasured lesson).
+    if (l.availability == V1LessonAvailability.held &&
+        check.evidence == V1CheckEvidence.selfReport) {
+      return V1GateClear.none;
+    }
     return l.selfReportable ? V1GateClear.selfReported : V1GateClear.none;
   }
 
