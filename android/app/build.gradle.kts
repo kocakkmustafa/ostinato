@@ -212,7 +212,8 @@ dependencies {
     // The channel/vendor integration tests exercise the real plugin on a JVM looper.
     testImplementation("org.mockito:mockito-core:5.23.0")
     testImplementation("org.robolectric:robolectric:4.17")
-    // OST-288: robolectric:4.17 + targetSdk 37 → bu android-all sürümü (DefaultSdkProvider SDK 37 girdisi).
-    // Robolectric yükseltilirse bu sürüm de değişir; test "cache miss" ile kırılırsa buraya bak.
-    "robolectricAndroidAll"("org.robolectric:android-all-instrumented:17-robolectric-15733970-i7")
+    // OST-288: testler @Config'siz ve manifestsiz koşar; Robolectric 4.17 SDK 23'ü seçer (CI + yerel ölçüm 2026-12-11:
+    // "android-all-instrumented-6.0.1_r3-robolectric-r1-i7.jar"). Robolectric ya da SDK seçimi değişirse bu sürüm de değişir;
+    // hata "Unable to locate dependency" ise istenen dosya adı günlükte yazar.
+    "robolectricAndroidAll"("org.robolectric:android-all-instrumented:6.0.1_r3-robolectric-r1-i7")
 }
