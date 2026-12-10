@@ -41,6 +41,26 @@ int? v1FreeLevel(String course) {
   return int.tryParse(stages.single.substring(1));
 }
 
+/// The one free level number EVERY course agrees on (OST-077: the free-scope
+/// line on the membership page, which belongs to no single course). Null when
+/// sales are closed, there is no course, a course's free scope is not exactly
+/// one stage, or the courses differ: then the line is not shown.
+int? v1CommonFreeLevel({
+  bool paidFeaturesAvailable = ostinatoPaidFeaturesAvailable,
+  Map<String, Set<String>> freeStages = ostinatoV1FreeStages,
+}) {
+  if (!paidFeaturesAvailable || freeStages.isEmpty) return null;
+  int? common;
+  for (final stages in freeStages.values) {
+    if (stages.length != 1) return null;
+    final id = stages.single;
+    final level = id.startsWith('s') ? int.tryParse(id.substring(1)) : null;
+    if (level == null || (common != null && common != level)) return null;
+    common = level;
+  }
+  return common;
+}
+
 /// Admits opening a v1 lesson: free lessons open at once (no account
 /// needed); a paid one goes through the account's paid-access guard (Core:
 /// sign-in, server membership check, then the membership page). Independent

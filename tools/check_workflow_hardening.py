@@ -27,6 +27,10 @@ KURALLAR (her `.github/workflows/*.yml` için; yorum satırları sayılmaz):
  10. (OST-267 + EK ŞART) `tools/ci_net_retry.py` YALNIZ salt bağımlılık çözme (ön-çözme, `ciResolveAll`) adımında kullanılır;
      appbundle/derleme/test komutları (flutter build/test, :app:…, assemble*, bundle*) bu sarmalayıcıyla SARILMAZ:
      yeniden deneme test ya da derleme kırmızısını yeşile çeviremesin.
+ 11. (OST-256 a, KARAR H-41/H-50) HER işin (PR'da koşmayan `mut-a` dahil) iş düzeyinde TEK `name:` satırı var; değeri
+     tırnaksız, iş anahtarına EŞİT ve `[a-z0-9][a-z0-9-]{0,23}` biçimli: görünen kontrol adı bilet/sürüm/boşluk
+     taşımaz, ad değişince zorunlu-kontrol bağlamı kırılmaz. Adım düzeyi `- name:` iş adı SAYILMAZ; `jobs:` altında
+     tanınmayan iş anahtarı biçimi (ör. tırnaklı) kırmızıdır. Açıklayıcı metin iş üstüne YAML yorumu olarak yazılır.
 Depo dosyaları:
   5. `.github/dependabot.yml` (version 2, `github-actions` ekosistemi, her giriş `schedule`lı),
      `.github/CODEOWNERS` (yalnız `@tutamaç` sahipleri; e-posta yok), `SECURITY.md` (e-posta yok),
@@ -265,6 +269,66 @@ def ci_net_retry_scope(rel, lines):
     return problems
 
 
+#: Sabit kısa iş adı: küçük harf/rakam/tire, en çok 24 karakter (görünen ad = iş anahtarı; bilet/sürüm/boşluk yok).
+JOB_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,23}$")
+JOB_KEY_LINE = re.compile(r"^  ([A-Za-z0-9_-]+):\s*$")
+JOB_NAME_LINE = re.compile(r"^    name:(?:\s+(.*))?$")
+
+
+def _job_blocks(lines):
+    """`jobs:` altındaki işler: ([(anahtar, [(no, satır)])], [(no, tanınmayan iş düzeyi satırı)])."""
+    start = next((k for k, (_, l) in enumerate(lines) if re.match(r"^jobs:\s*$", l)), None)
+    jobs, unknown, cur = [], [], None
+    if start is None:
+        return jobs, unknown
+    for n, l in lines[start + 1:]:
+        if indent_of(l) == 0:
+            break  # `jobs:` bitti (sonraki üst düzey anahtar)
+        if indent_of(l) == 2:
+            m = JOB_KEY_LINE.match(l)
+            if m:
+                cur = (m.group(1), [])
+                jobs.append(cur)
+            else:
+                cur = None
+                unknown.append((n, l.strip()))
+        elif cur is not None:
+            cur[1].append((n, l))
+    return jobs, unknown
+
+
+def job_names(text):
+    """{iş_anahtarı: [ham `name:` değerleri]} — yalnız iş düzeyi (4 boşluk) `name:`; adım/iç içe `name:` sayılmaz."""
+    out = {}
+    jobs, _ = _job_blocks(code_lines(text))
+    for key, body in jobs:
+        out[key] = [re.sub(r"\s#.*$", "", m.group(1) or "").strip()
+                    for _, l in body if indent_of(l) == 4 for m in [JOB_NAME_LINE.match(l)] if m]
+    return out
+
+
+def job_name_problems(rel, text):
+    """Kural 11 (OST-256 a, H-41/H-50): her işte iş düzeyi TEK `name:`; değer tırnaksız, iş anahtarına EŞİT ve
+    `JOB_NAME` biçiminde (bilet/sürüm/boşluk/büyük harf yok) → [(yer, ileti)]."""
+    problems = []
+    _, unknown = _job_blocks(code_lines(text))
+    for n, shown in unknown:
+        problems.append((f"{rel}:{n}", f"iş adı: iş anahtarı satırı tanınmadı (`{shown}`): `jobs:` altında tırnaksız "
+                         f"`anahtar:` biçimi gerekir (aksi hâlde iş adı denetimi atlanır)"))
+    for key, values in job_names(text).items():
+        if len(values) != 1:
+            problems.append((rel, f"iş adı: `{key}` işinde iş düzeyi `name:` "
+                             f"{'yok' if not values else 'birden çok'} (tam bir tane gerekir; görünen ad iş anahtarına "
+                             f"eşit olmalı: `name: {key}`)"))
+            continue
+        value = values[0]
+        if not JOB_NAME.fullmatch(value) or value != key:
+            problems.append((rel, f"iş adı: `{key}` işinin `name: {value}` değeri iş anahtarına eşit, tırnaksız ve "
+                             f"`[a-z0-9][a-z0-9-]{{0,23}}` biçiminde olmalı (bilet/sürüm/boşluk/büyük harf/tırnak yok; "
+                             f"beklenen `name: {key}`)"))
+    return problems
+
+
 def check_workflow(rel, text):
     """Tek iş akışı dosyası için sorun listesi [(yer, ileti)]."""
     problems = []
@@ -296,6 +360,7 @@ def check_workflow(rel, text):
     problems += pub_cache_restore_keys(rel, lines)
     problems += gradle_cache(rel, lines)
     problems += ci_net_retry_scope(rel, lines)
+    problems += job_name_problems(rel, text)
 
     # (ayrıştırma) PyYAML varsa gerçek YAML; her durumda: tırnaksız `name:` değerinde `: ` yok
     # (GitHub bunu geçersiz sayar ve tüm iş akışı hiç koşmaz — security.yml'de yakalandı).
