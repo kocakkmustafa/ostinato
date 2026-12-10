@@ -198,6 +198,7 @@ run "mağaza metni UTF-8 regresyonları" python3 -B -m unittest discover -s tool
 run "mağaza metni ↔ ders sayımı (OST-209)" python3 tools/validate_store_listing_counts.py
 run "ders sayımı kapısı öz-testi"    python3 tools/validate_store_listing_counts.py --selftest
 run "ders sayımı kapısı testleri (OST-209)" python3 -B -m unittest discover -s tools -p test_validate_store_listing_counts.py
+run "pratik edilebilir ders sayımı testleri (YENİ-43)" python3 -B -m unittest tools/test_count_practicable.py
 run "mağaza durum notu + tarihsel belge bekçisi (OST-116)" python3 -B -m unittest discover -s tools -p test_store_ost116_durum.py
 run_heavy "MUT-A (kapılar ısırıyor mu)"     python3 tools/gate_mutation_test.py
 run_heavy "MUT-A log öz-testi (doluyor mu)" python3 tools/gate_mutation_test.py --selftest-log
