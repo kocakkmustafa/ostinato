@@ -18,8 +18,9 @@ permissions:
   contents: read
 
 jobs:
+  # Ölü kod taraması — dart_code_linter (sürüm bu dosyada ve tools/dead_code_exempt.v1.json'da; ölçüm).
   dead-code:
-    name: ölü kod taraması — dart_code_linter 4.4.5 (ölçüm)
+    name: dead-code
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     # Jeton YOK (en az yetki): iş, üçüncü taraf bir aracı (dart_code_linter) çalıştırır ve motion-core
