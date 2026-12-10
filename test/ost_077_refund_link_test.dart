@@ -268,7 +268,7 @@ void main() {
       }
     }
     // OST-230 added exactly these three; OST-077 PR-1 adds none.
-    expect(MembershipCopy.all, hasLength(3));
+    expect(MembershipCopy.all, hasLength(4));
   });
 
   for (final tag in ['tr', 'ar', 'de', 'ja']) {

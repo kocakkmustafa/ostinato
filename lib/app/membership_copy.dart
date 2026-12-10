@@ -24,5 +24,19 @@ abstract final class MembershipCopy {
     'Mağazada iade iste',
   );
 
-  static const List<UiCopy> all = [signInFirst, refundGuide, refundLink];
+  /// Date an active membership is valid until (OST-077). `{v0}` is a date in
+  /// the locale's own format, never a time. It says "valid until", not that
+  /// the plan renews: the server keeps no auto-renew flag, so nothing here
+  /// promises a renewal (the store terms below it say how renewal works).
+  static const UiCopy validUntil = (
+    'Your membership is valid until {v0}.',
+    'Üyeliğin {v0} tarihine kadar geçerli.',
+  );
+
+  static const List<UiCopy> all = [
+    signInFirst,
+    refundGuide,
+    refundLink,
+    validUntil,
+  ];
 }
