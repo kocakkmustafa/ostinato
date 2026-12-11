@@ -164,3 +164,15 @@ final class CrashReporter {
     };
   }
 }
+
+/// Placeholder until the production sender is approved (surface-honesty rule
+/// J): sends nothing. With [DeniedCrashReportConsent] nothing reaches it anyway.
+final class NoNetworkCrashReportSender implements CrashReportSender {
+  const NoNetworkCrashReportSender();
+  @override
+  Future<void> send(
+    Uri endpoint,
+    Map<String, String> headers,
+    String body,
+  ) async {}
+}

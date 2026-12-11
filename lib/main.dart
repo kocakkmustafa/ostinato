@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
 import 'app/content.dart';
@@ -6,6 +8,8 @@ import 'app/app_locale.dart';
 import 'app/app_locale_preferences.dart';
 import 'app/account_connection.dart';
 import 'app/camera_session.dart';
+import 'app/crash_report/crash_report.dart';
+import 'app/crash_report/crash_report_restriction.dart';
 import 'app/audio/practice_audio_root.dart';
 import 'app/design/app_scope.dart';
 import 'app/design/busy.dart';
@@ -30,6 +34,17 @@ import 'app/screens/onboarding_screen.dart';
 /// testte. Bir sayı buraya sızarsa test edilemez hâle gelir.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // D-5 (OST-007): consent is off and the sender sends nothing until the
+  // production sender is approved; the hooks are in place and tested.
+  final crashReporter = CrashReporter(
+    consent: const DeniedCrashReportConsent(),
+    isRestricted: deviceIsRestricted,
+    sender: const NoNetworkCrashReportSender(),
+    endpoint: Uri(),
+    appVersion: '2.0.0',
+    platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+    deviceToken: newCrashDeviceToken(),
+  )..install();
   sweepOwnRecordingOnLaunch();
   final theme = AppThemeController();
   final themeReady = theme.load();
@@ -66,7 +81,8 @@ Future<void> main() async {
         ),
       ),
     );
-  } on Object {
+  } on Object catch (error, stack) {
+    crashReporter.reportStartupFailure(error, stack);
     await themeReady;
     runApp(
       AppThemeHost(
