@@ -110,6 +110,20 @@
       "gerekce": "Yalniz flutter_bundle_content_asset_reader_test kullanir; uretimdeki okuyucu dogrulanip dosya silinecek ya da test/support'a tasinacak (OST-123 PR-2).",
       "bilet": "OST-123",
       "sona_erme": "OST-123 PR-2 birlesince girdi silinir"
+    },
+    {
+      "yol": "lib/app/crash_report/crash_report.dart",
+      "kategori": "2x",
+      "gerekce": "OST-007 istemci kancasi kutuphanesi; yalniz test kullanir. Uretim HTTP gondericisi ve main.dart kablolamasi yuzey-durustluk kapisi (Kural J: 'cihazdan cikmiyor' diyen 5 yuzey) kararini bekler; rizasi da yok (varsayilan kapali).",
+      "bilet": "OST-007",
+      "sona_erme": "Kablolama PR'i birlesince bu girdi silinir"
+    },
+    {
+      "yol": "lib/app/crash_report/crash_report_restriction.dart",
+      "kategori": "2x",
+      "gerekce": "OST-007 istemci kancasi kutuphanesi; yalniz test kullanir. Uretim HTTP gondericisi ve main.dart kablolamasi yuzey-durustluk kapisi (Kural J: 'cihazdan cikmiyor' diyen 5 yuzey) kararini bekler; rizasi da yok (varsayilan kapali).",
+      "bilet": "OST-007",
+      "sona_erme": "Kablolama PR'i birlesince bu girdi silinir"
     }
   ]
 }
