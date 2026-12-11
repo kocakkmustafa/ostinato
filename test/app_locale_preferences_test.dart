@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale_preferences.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/app_message_ids.dart';
+import 'support/l10n_union.dart';
 
 void main() {
   test(
@@ -429,7 +430,7 @@ void main() {
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
-      final raw = jsonDecode(File('assets/l10n/$tag.json').readAsStringSync());
+      final raw = l10nJson(tag);
       final translated = AppTranslations.fromJson(locale, raw);
       expect(translated.messages.keys.toSet(), ids, reason: tag);
       for (final pair in appMessageIds.entries) {

@@ -149,7 +149,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-    # YENİ-13: tek tek sayılır (dizin girdisi YOK): 14 ortak + 14 gtr + 14 ear. Kurs dosyaları
+    # YENİ-13: tek tek sayılır (dizin girdisi YOK): 14 ortak (en/tr tam) + 12 gtr + 12 ear. Kurs dosyaları
     # assets/l10n/<dil>.<kurs>.json düz yolundadır (gitleaks izin listesi bu kalıbı kapsar);
     # voc/pno LİSTELENMEZ (2.1 kaynağı, pakete girmez).
     - path: assets/l10n/ar.json
@@ -200,9 +200,6 @@ flutter:
     - path: assets/l10n/de.gtr.json
       transformers:
         - package: l10n_compact
-    - path: assets/l10n/en.gtr.json
-      transformers:
-        - package: l10n_compact
     - path: assets/l10n/es-419.gtr.json
       transformers:
         - package: l10n_compact
@@ -230,9 +227,6 @@ flutter:
     - path: assets/l10n/pt-BR.gtr.json
       transformers:
         - package: l10n_compact
-    - path: assets/l10n/tr.gtr.json
-      transformers:
-        - package: l10n_compact
     - path: assets/l10n/zh-Hans.gtr.json
       transformers:
         - package: l10n_compact
@@ -240,9 +234,6 @@ flutter:
       transformers:
         - package: l10n_compact
     - path: assets/l10n/de.ear.json
-      transformers:
-        - package: l10n_compact
-    - path: assets/l10n/en.ear.json
       transformers:
         - package: l10n_compact
     - path: assets/l10n/es-419.ear.json
@@ -270,9 +261,6 @@ flutter:
       transformers:
         - package: l10n_compact
     - path: assets/l10n/pt-BR.ear.json
-      transformers:
-        - package: l10n_compact
-    - path: assets/l10n/tr.ear.json
       transformers:
         - package: l10n_compact
     - path: assets/l10n/zh-Hans.ear.json

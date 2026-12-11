@@ -276,6 +276,9 @@ final class AppTranslationsDelegate
   /// Courses with a packaged language file (`assets/l10n/<tag>.<course>.json`).
   static const shippedCourseCatalogs = {'gtr', 'ear'};
 
+  /// en and tr catalogs stay whole (surface-honesty parity gate): no course files.
+  static const wholeCatalogTags = {'en', 'tr'};
+
   /// Courses whose catalog files were requested through [ensureCourse].
   @visibleForTesting
   static Set<String> requestedCourses({AssetBundle? bundle}) =>
@@ -302,6 +305,7 @@ final class AppTranslationsDelegate
     String tag,
     String course,
   ) {
+    if (wholeCatalogTags.contains(tag)) return Future.value();
     return state.inFlight.putIfAbsent('$tag/$course', () async {
       final overlay = state.overlays[tag]!;
       Object? decoded;

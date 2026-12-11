@@ -242,9 +242,9 @@ class PruneTest(unittest.TestCase):
 
     def test_checked_in_catalogs_use_one_message_per_line_format(self) -> None:
         catalogs = sorted(ids.L10N.glob('*.json'))
-        # YENİ-13: 14 main catalogs + 14 files each for gtr, ear, voc, pno (assets/l10n/<tag>.<course>.json)
+        # YENİ-13: 14 main catalogs + 12 files each (en/tr stay whole) for gtr, ear, voc, pno (assets/l10n/<tag>.<course>.json)
         self.assertEqual(len([c for c in catalogs if '.' not in c.stem]), 14)
-        self.assertEqual(len(catalogs), 70)
+        self.assertEqual(len(catalogs), 62)
         for catalog in catalogs:
             text = catalog.read_text('utf-8')
             self.assertEqual(

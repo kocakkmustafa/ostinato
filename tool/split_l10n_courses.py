@@ -21,6 +21,8 @@ Ownership is derived, nothing is listed by hand:
     catalog (a screen of the other course may show them).
 An id owned only by voc and pno is written to both files (each file stands alone).
 
+  en.json and tr.json stay WHOLE (surface-honesty catalog parity gate); no en/tr course files.
+
   python3 tool/split_l10n_courses.py            # (re)write the main + course files
   python3 tool/split_l10n_courses.py --check    # exit 1 when the files differ from the derivation
   python3 tool/split_l10n_courses.py --report   # counts only
@@ -45,6 +47,9 @@ L10N = bmi.L10N
 CONTENT = APP / 'content' / 'v1'
 COURSES = ('gtr', 'ear', 'voc', 'pno')
 SHIPPED = ('gtr', 'ear')
+# en and tr stay whole: tools/validate_surface_honesty.py ("catalog parity") wants every
+# id in assets/l10n/en.json and tr.json, so only the other 12 languages are split.
+WHOLE = ('en', 'tr')
 TAGS = ('ar', 'de', 'en', 'es-419', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'pl',
         'pt-BR', 'tr', 'zh-Hans')
 
@@ -114,6 +119,9 @@ def derive(table_text: str | None = None) -> dict[Path, str]:
         for k, v in everything.items():
             if k not in home and k not in main_msgs:
                 main_msgs[k] = v
+        if tag in WHOLE:
+            files[L10N / f'{tag}.json'] = bmi.dump_catalog({**main_data, 'messages': everything})
+            continue
         files[L10N / f'{tag}.json'] = bmi.dump_catalog({**main_data, 'messages': main_msgs})
         for course in COURSES:
             ids = sorted((k for k in everything if course in home.get(k, ())),
@@ -133,17 +141,24 @@ def main(argv: list[str] | None = None) -> int:
     files = derive()
     if a.report:
         for course in COURSES:
-            n = len(json.loads(files[L10N / f'en.{course}.json'])['messages'])
+            n = len(json.loads(files[L10N / f'de.{course}.json'])['messages'])
             print(f'{course}: {n} ids')
-        print(f"main: {len(json.loads(files[L10N / 'en.json'])['messages'])} ids")
+        print(f"main (de): {len(json.loads(files[L10N / 'de.json'])['messages'])} ids; en/tr whole")
         return 0
+    # en/tr course files from the first split attempt are obsolete.
+    obsolete = [L10N / f'{t}.{c}.json' for t in WHOLE for c in COURSES
+                if (L10N / f'{t}.{c}.json').exists()]
     stale = [p for p, text in files.items()
              if not p.exists() or p.read_text('utf-8') != text]
     if a.check:
         for p in stale:
             print(f'{p.relative_to(APP)}: differs from the derivation; run tool/split_l10n_courses.py',
                   file=sys.stderr)
-        return 1 if stale else 0
+        for p in obsolete:
+            print(f'{p.relative_to(APP)}: obsolete (en/tr stay whole)', file=sys.stderr)
+        return 1 if (stale or obsolete) else 0
+    for p in obsolete:
+        p.unlink()
     for p in stale:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(files[p], 'utf-8')

@@ -27,6 +27,7 @@ import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/ux_05f_rig.dart';
+import 'support/l10n_union.dart';
 
 const _lri = '\u2066', _pdi = '\u2069', _fsi = '\u2068';
 bool _isControl(int unit) => unit >= 0x2066 && unit <= 0x2069;
@@ -81,7 +82,7 @@ List<String> _outputs(AppTranslations ar, String id, (String, String) pair) {
 }
 
 AppTranslations _load(String tag) {
-  final json = jsonDecode(File('assets/l10n/$tag.json').readAsStringSync());
+  final json = l10nJson(tag);
   return AppTranslations.fromJson(localeForLanguageTag(tag), json);
 }
 

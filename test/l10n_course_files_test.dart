@@ -22,20 +22,24 @@ class _DiskBundle extends CachingAssetBundle {
   }
 }
 
-Map<String, dynamic> _golden() => jsonDecode(
-  File('test/fixtures/l10n_course_golden.v1.json').readAsStringSync(),
-) as Map<String, dynamic>;
+Map<String, dynamic> _golden() =>
+    jsonDecode(
+          File('test/fixtures/l10n_course_golden.v1.json').readAsStringSync(),
+        )
+        as Map<String, dynamic>;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final golden = _golden();
   final samples = (golden['samples'] as List).cast<Map<String, dynamic>>();
   final translations = golden['translations'] as Map<String, dynamic>;
-  final mainDe = (jsonDecode(File('assets/l10n/de.json').readAsStringSync())
-      as Map<String, dynamic>)['messages'] as Map<String, dynamic>;
+  final mainDe =
+      (jsonDecode(File('assets/l10n/de.json').readAsStringSync())
+              as Map<String, dynamic>)['messages']
+          as Map<String, dynamic>;
   Map<String, dynamic> courseOnly(String course) => samples.firstWhere(
-        (s) => s['course'] == course && !mainDe.containsKey(s['id']),
-      );
+    (s) => s['course'] == course && !mainDe.containsKey(s['id']),
+  );
 
   test('the main catalog carries no voc/pno lesson text', () {
     final main =
@@ -59,7 +63,11 @@ void main() {
     // A title another run-time source spells out (e.g. "The bass clef") stays
     // in the main catalog; the exact derivation is tools/test_l10n_course_split.py.
     expect(total, greaterThan(100));
-    expect(inMain, lessThan(5), reason: '$inMain of $total voc/pno titles in main');
+    expect(
+      inMain,
+      lessThan(5),
+      reason: '$inMain of $total voc/pno titles in main',
+    );
   });
 
   for (final tag in supportedLanguageTags) {
@@ -84,7 +92,7 @@ void main() {
   }
 
   test(
-    'the packaged asset list has the 14 main + gtr + ear files and no voc/pno',
+    'the packaged asset list has 14 main + 12 gtr + 12 ear files (en/tr whole) and no voc/pno',
     () async {
       final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
       final l10n = manifest
@@ -95,10 +103,16 @@ void main() {
         l10n.where((a) => a.endsWith('.voc.json') || a.endsWith('.pno.json')),
         isEmpty,
       );
-      expect(l10n.length, 3 * supportedLanguageTags.length);
+      expect(l10n.length, 14 + 2 * 12);
       for (final tag in supportedLanguageTags) {
+        final whole = tag == 'en' || tag == 'tr';
         for (final suffix in ['', '.gtr', '.ear']) {
-          expect(l10n, contains('assets/l10n/$tag$suffix.json'));
+          final path = 'assets/l10n/$tag$suffix.json';
+          if (whole && suffix.isNotEmpty) {
+            expect(l10n, isNot(contains(path)));
+          } else {
+            expect(l10n, contains(path));
+          }
         }
       }
     },
@@ -132,8 +146,9 @@ void main() {
     () async {
       AppCatalogLoadDiagnostics.resetForTest();
       final bundle = _DiskBundle()..missing.add('assets/l10n/ja.gtr.json');
-      final t = await AppTranslationsDelegate(bundle: bundle)
-          .load(localeForLanguageTag('ja'));
+      final t = await AppTranslationsDelegate(
+        bundle: bundle,
+      ).load(localeForLanguageTag('ja'));
       await AppTranslationsDelegate.ensureCourse('gtr', bundle: bundle);
       final gtr = courseOnly('gtr');
       expect(t.text(gtr['en'] as String, gtr['tr'] as String), gtr['en']);
@@ -146,8 +161,9 @@ void main() {
     () async {
       final bundle = _DiskBundle();
       await AppTranslationsDelegate.ensureCourse('ear', bundle: bundle);
-      final t = await AppTranslationsDelegate(bundle: bundle)
-          .load(localeForLanguageTag('fr'));
+      final t = await AppTranslationsDelegate(
+        bundle: bundle,
+      ).load(localeForLanguageTag('fr'));
       final ear = courseOnly('ear');
       expect(
         t.text(ear['en'] as String, ear['tr'] as String),

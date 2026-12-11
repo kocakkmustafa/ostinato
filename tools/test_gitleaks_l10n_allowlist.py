@@ -160,8 +160,8 @@ class RealCatalogs(unittest.TestCase):
     def test_real_catalogs_have_no_generic_api_key_finding(self):
         """(i) Paketteki 14 katalog (CI taramasının gördüğü biçimde): bugün KIRMIZI, muafiyetle YEŞİL."""
         cats = sorted((ROOT / "assets" / "l10n").glob("*.json"))
-        # YENİ-13: 14 ortak katalog + 14 x (gtr, ear, voc, pno) kurs dosyası; hepsi DÜZ yolda (muafiyet kalıbı).
-        self.assertEqual(len(cats), 70, "dil kataloğu + kurs dosyası sayısı 70 olmalı")
+        # YENİ-13: 14 ortak katalog + 12 x (gtr, ear, voc, pno), en/tr tam kurs dosyası; hepsi DÜZ yolda (muafiyet kalıbı).
+        self.assertEqual(len(cats), 62, "dil kataloğu + kurs dosyası sayısı 62 olmalı")
         files = {f"assets/l10n/{p.name}": p.read_text(encoding="utf-8") for p in cats}
         hits = [(rule, f) for rule, f in scan(files, CONFIG_TEXT)]
         self.assertEqual([h for h in hits if h[0] == "generic-api-key"], [], f"katalogda generic-api-key bulgusu: {hits}")

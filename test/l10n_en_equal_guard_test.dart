@@ -117,9 +117,10 @@ void main() {
   // judges the union, like the old single catalog.
   Map<String, dynamic> catalog(String tag) => {
     for (final suffix in ['', '.gtr', '.ear', '.voc', '.pno'])
-      ...(jsonDecode(File('assets/l10n/$tag$suffix.json').readAsStringSync())
-              as Map<String, dynamic>)['messages']
-          as Map<String, dynamic>,
+      if (suffix.isEmpty || File('assets/l10n/$tag$suffix.json').existsSync())
+        ...(jsonDecode(File('assets/l10n/$tag$suffix.json').readAsStringSync())
+                as Map<String, dynamic>)['messages']
+            as Map<String, dynamic>,
   };
 
   final en = catalog('en');
@@ -127,7 +128,8 @@ void main() {
     for (final f in Directory('assets/l10n').listSync())
       if (f is File &&
           f.path.endsWith('.json') &&
-          f.uri.pathSegments.last.split('.').length == 2) // YENİ-13: not <tag>.<course>.json
+          f.uri.pathSegments.last.split('.').length ==
+              2) // YENİ-13: not <tag>.<course>.json
         f.uri.pathSegments.last.replaceAll('.json', ''),
   ]..sort();
   final targets = tags.where((t) => !{'en', 'tr', 'hi'}.contains(t)).toList();

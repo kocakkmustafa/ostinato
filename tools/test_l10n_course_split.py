@@ -14,6 +14,8 @@ import split_l10n_courses as split  # noqa: E402
 
 TAGS = ['ar', 'de', 'en', 'es-419', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'tr', 'zh-Hans']
 
+SPLIT = [t for t in TAGS if t not in ('en', 'tr')]  # en/tr stay whole: validate_surface_honesty parity gate
+
 
 def ids(course):
     return set(bmi.source_pairs(ROOT / 'content' / 'v1' / course).values())
@@ -26,7 +28,7 @@ class CourseSplit(unittest.TestCase):
         # ids another run-time source spells out (e.g. 'The bass clef') stay in the main catalog
         only = (ids('voc') | ids('pno')) - shipped - split.runtime_used_ids(table)
         self.assertGreater(len(only), 5000)
-        for tag in TAGS:
+        for tag in SPLIT:
             main = json.loads((ROOT / 'assets/l10n' / f'{tag}.json').read_text('utf-8'))['messages']
             self.assertEqual(only & main.keys(), set(), tag)
 
@@ -39,13 +41,17 @@ class CourseSplit(unittest.TestCase):
         pub = (ROOT / 'pubspec.yaml').read_text('utf-8')
         paths = re.findall(r'^\s+- path: (assets/l10n/\S+)$', pub, re.M)
         for c in ('voc', 'pno'):
-            self.assertTrue((ROOT / 'assets/l10n' / f'en.{c}.json').exists())
+            self.assertTrue((ROOT / 'assets/l10n' / f'de.{c}.json').exists())
             self.assertEqual([p for p in paths if f'.{c}.' in p], [])
+        for t in ('en', 'tr'):  # whole catalogs: no course files at all
+            for c in ('gtr', 'ear', 'voc', 'pno'):
+                self.assertFalse((ROOT / 'assets/l10n' / f'{t}.{c}.json').exists(), (t, c))
         # no directory entry: every packaged l10n file is counted one by one
         self.assertFalse([p for p in paths if p.endswith('/')], paths)
-        want = {f'assets/l10n/{t}{s}.json' for t in TAGS for s in ('', '.gtr', '.ear')}
+        want = {f'assets/l10n/{t}.json' for t in TAGS} | {
+            f'assets/l10n/{t}{s}.json' for t in SPLIT for s in ('.gtr', '.ear')}
         self.assertEqual(set(paths), want)
-        self.assertEqual(len(paths), 42)
+        self.assertEqual(len(paths), 38)
         for p in paths:
             self.assertRegex(p, r'^assets/l10n/[^/]+\.json$')  # the flat path .gitleaks.toml covers
 
@@ -53,7 +59,8 @@ class CourseSplit(unittest.TestCase):
         base = json.loads((ROOT / 'test/fixtures/l10n_union_baseline.v1.json').read_text('utf-8'))['tags']
         for tag in TAGS:
             union = {}
-            for f in [f'{tag}.json', *(f'{tag}.{c}.json' for c in ('gtr', 'ear', 'voc', 'pno'))]:
+            for f in [f'{tag}.json', *(f'{tag}.{c}.json' for c in ('gtr', 'ear', 'voc', 'pno')
+                                       if tag in SPLIT)]:
                 part = json.loads((ROOT / 'assets/l10n' / f).read_text('utf-8'))['messages']
                 self.assertEqual({k for k in part if k in union and union[k] != part[k]}, set(), f)
                 union.update(part)
@@ -64,13 +71,17 @@ class CourseSplit(unittest.TestCase):
     def test_course_files_have_no_untranslated_values(self):
         terms = set(json.loads((ROOT / 'test/fixtures/l10n_course_terms.v1.json').read_text('utf-8'))['terms'])
         for course in ('gtr', 'ear'):  # shipped in 2.0; voc/pno are 2.1 source, gated when they ship
-            en = json.loads((ROOT / 'assets/l10n' / f'en.{course}.json').read_text('utf-8'))['messages']
-            for tag in TAGS:
-                if tag == 'en':
-                    continue
+            en = json.loads((ROOT / 'assets/l10n/en.json').read_text('utf-8'))['messages']
+            for tag in SPLIT:
                 msgs = json.loads((ROOT / 'assets/l10n' / f'{tag}.{course}.json').read_text('utf-8'))['messages']
                 same = sorted(v for k, v in msgs.items() if en.get(k) == v and v not in terms)
                 self.assertEqual(same, [], f'{tag}.{course}: untranslated (same as en) and not in the term list')
+
+    def test_en_tr_stay_whole_for_the_surface_honesty_gate(self):
+        ids_all = set(bmi.source_pairs(ROOT / 'content' / 'v1' / 'gtr').values())
+        for tag in ('en', 'tr'):
+            msgs = json.loads((ROOT / 'assets/l10n' / f'{tag}.json').read_text('utf-8'))['messages']
+            self.assertLessEqual(ids_all, msgs.keys(), tag)
 
     def test_pending_counts_course_files(self):
         out = subprocess.run([sys.executable, str(ROOT / 'tool/build_message_ids.py'),

@@ -331,6 +331,8 @@ def sync(root: Path, manifest: bool = True, message_ids: bool = True) -> None:
             path.write_text(text, 'utf-8')
     if message_ids:
         _run(root, ['python3', 'tool/build_message_ids.py', '--add', 'content/v1'])
+        # YENİ-13: file the lesson text into the per-course language files (12 languages; en/tr stay whole)
+        _run(root, ['python3', 'tool/split_l10n_courses.py'])
     if manifest:
         _run(root, ['dart', 'tool/build_guitar_integrity_manifest.dart', '--write'])
 
@@ -365,6 +367,10 @@ def check(root: Path, manifest: bool = False, message_ids: bool = False) -> list
         new = json.loads(out).get('newIds') or {}
         if new:
             problems.append(f'message ids: {len(new)} lesson text pair(s) not in the table; run sync')
+        try:
+            _run(root, ['python3', 'tool/split_l10n_courses.py', '--check'])
+        except ToolError as e:
+            problems.append(f'l10n course files stale; run sync\n{e}')
     if manifest:
         try:
             _run(root, ['dart', 'tool/build_guitar_integrity_manifest.dart', '--check'])

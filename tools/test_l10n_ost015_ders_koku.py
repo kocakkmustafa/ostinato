@@ -22,26 +22,31 @@ def read(p):
     return Path(p).read_text(encoding="utf-8")
 
 
+def read_all(tag):
+    # YENİ-13: ana katalog + <tag>.<kurs>.json (ders metni kurs dosyalarında)
+    return "".join(read(q) for q in [L10N / f"{tag}.json", *sorted(L10N.glob(f"{tag}.*.json"))])
+
+
 class DersKoku(unittest.TestCase):
     def test_ko_rakip_kok_yok(self):
-        ko = read(L10N / "ko.json")
+        ko = read_all("ko")
         self.assertEqual(ko.count(KO_ESKI_KOK), 0, "ko.json'da ders anlamlı 수업 kalmamalı")
         # Varlık denetimi (sayım tabanı DEĞİL): kök tümden kaybolmamalı.
         self.assertGreater(ko.count(KO_YENI_KOK), 0, "ko.json'da 레슨 kökü en az 1 kez geçmeli")
 
     def test_ko_cogul_alt_satiri(self):
         # {v0} · {v1}분 · 수업 {v2}개  ->  레슨 {v2}개
-        ko = read(L10N / "ko.json")
+        ko = read_all("ko")
         self.assertIn("{v0} · {v1}분 · 레슨 {v2}개", ko)
 
     def test_ko_ekler_degismedi(self):
         # 수업 ve 레슨 ikisi de ünsüz sonlu: ek şekilleri aynı kalır; örnek kalıplar
-        ko = read(L10N / "ko.json")
+        ko = read_all("ko")
         for s in ("레슨으로 돌아가", "레슨을 계속할 수 있습", "레슨처럼", "레슨입니다", "49–50레슨까지"):
             self.assertIn(s, ko, s)
 
     def test_ja_tek_kok(self):
-        ja = read(L10N / "ja.json")
+        ja = read_all("ja")
         self.assertEqual(ja.count("授業"), 0)
         self.assertEqual(ja.count("講座"), 0)
         # Varlık denetimi (sayım tabanı DEĞİL): kök tümden kaybolmamalı.

@@ -18,6 +18,7 @@ import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/ui_copy.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/l10n_union.dart';
 
 final class _NoChecks implements V1LessonChecks {
   @override
@@ -40,10 +41,7 @@ List<V1Lesson> _bundled() => [
       V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
 ];
 
-Map<String, dynamic> _catalog(String tag) =>
-    (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
-            as Map<String, dynamic>)['messages']
-        as Map<String, dynamic>;
+Map<String, dynamic> _catalog(String tag) => l10nMessages(tag);
 
 const _banners = <V1LessonAvailability, UiCopy>{
   V1LessonAvailability.selfCheck: V1CourseCopy.bannerSelfCheck,

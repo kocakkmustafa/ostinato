@@ -14,7 +14,11 @@ L10N = ROOT / "assets" / "l10n"
 
 
 def _load(lang):
-    return json.loads((L10N / f"{lang}.json").read_text(encoding="utf-8"))["messages"]
+    # YENİ-13: lesson text lives in assets/l10n/<lang>.<course>.json next to the main catalog.
+    out = {}
+    for p in [L10N / f"{lang}.json", *sorted(L10N.glob(f"{lang}.*.json"))]:
+        out.update(json.loads(p.read_text(encoding="utf-8"))["messages"])
+    return out
 
 
 def _text(value):
