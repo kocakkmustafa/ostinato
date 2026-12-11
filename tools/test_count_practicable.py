@@ -74,8 +74,12 @@ class RepoCountTest(unittest.TestCase):
         r = cp.measure(ROOT)
         self.assertEqual({k: c['practicable'] for k, c in r['courses'].items()}, EXPECTED)
         self.assertEqual(r['total']['practicable'], sum(EXPECTED.values()))
-        self.assertEqual(r['courses']['gtr']['files'], 240)
-        self.assertEqual(r['courses']['ear']['files'], 50)
+        # YENİ-11: file counts come from the generated lesson_counts.v1.json
+        # (tool/lesson_tool.py sync), not from literals.
+        import json
+        gen = json.loads((ROOT / 'content' / 'meta' / 'lesson_counts.v1.json').read_text('utf-8'))['courses']
+        for course in ('gtr', 'ear'):
+            self.assertEqual(r['courses'][course]['files'], gen[course]['lessons'] + gen[course]['tests'])
 
 
 if __name__ == '__main__':

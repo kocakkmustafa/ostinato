@@ -28,7 +28,9 @@ def sandbox() -> Path:
     root = Path(tempfile.mkdtemp(prefix='lesson-tool-'))
     shutil.copytree(APP / 'docs' / 'v1-curriculum', root / 'docs' / 'v1-curriculum')
     shutil.copytree(APP / 'content' / 'v1', root / 'content' / 'v1')
+    shutil.copytree(APP / 'content' / 'meta', root / 'content' / 'meta')
     shutil.copy(APP / 'pubspec.yaml', root / 'pubspec.yaml')
+    shutil.copytree(APP / 'docs' / 'store', root / 'docs' / 'store', ignore=shutil.ignore_patterns('*.md', 'feature-graphics', 'icon-candidates', 'screenshots'))
     (root / 'lib' / 'app').mkdir(parents=True)
     shutil.copy(APP / 'lib' / 'app' / 'course_access.dart', root / 'lib' / 'app' / 'course_access.dart')
     (root / 'lib' / 'app' / 'curriculum').mkdir()
@@ -62,11 +64,15 @@ class LessonToolTest(unittest.TestCase):
         lt.sync(self.root, manifest=False, message_ids=False)
         pin = json.loads((self.root / 'docs/v1-curriculum/counts.v1.json').read_text('utf-8'))
         self.assertEqual(pin['lessons']['gtr'], pin_before['lessons']['gtr'] + 1)
-        exp = json.loads((self.root / 'content/v1/lesson_counts.v1.json').read_text('utf-8'))
+        exp = json.loads((self.root / 'content/meta/lesson_counts.v1.json').read_text('utf-8'))
         self.assertEqual(exp['courses']['gtr'], {'lessons': before['lessons'] + 1, 'tests': before['tests']})
         doc = (self.root / 'docs/v1-curriculum/70-motor-bagimliligi.md').read_text('utf-8')
         self.assertTrue(doc.startswith(f"# Motor bağımlılık özeti (v1, {pin_before['lessons']['total'] + 1} ders)"))
         self.assertEqual(lt.check(self.root), [])
+        # the 14 store listings follow the new counts (OST-209 gate stays strict)
+        store = self.root / 'docs' / 'store'
+        self.assertEqual(len(list(store.glob('listing*.json'))), 14)
+        self.assertIn(str(before['lessons'] + 1 + 48), (store / 'listing.json').read_text('utf-8'))
 
     def test_check_flags_stale_derived_files(self) -> None:
         lt.add_lesson(self.root, SPEC)  # no sync
