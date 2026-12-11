@@ -57,7 +57,7 @@ void main() {
       expect(ids.last, 'gtr-s4-test-b');
     });
 
-    test('units: modules, tracks and level tests; the last lesson gates', () {
+    test('units: modules, tracks and level tests; the last non-drill-only lesson gates', () {
       final s1 = catalog.levels.first.units.map((u) => u.id);
       expect(s1, [
         'gtr-s1-m01',
@@ -66,7 +66,7 @@ void main() {
         'gtr-s1-m04',
         'gtr-s1-test',
       ]);
-      expect(catalog.unit('gtr-s1-m02')!.gate.id, 'gtr-s1-m02-11');
+      expect(catalog.unit('gtr-s1-m02')!.gate.id, 'gtr-s1-m02-10');
       expect(catalog.unit('gtr-s1-test')!.isTest, isTrue);
       expect(catalog.unit('gtr-s4-m19a')!.track, 'a');
       expect(catalog.unit('gtr-s4-test-b')!.track, 'b');
@@ -219,7 +219,7 @@ void main() {
       // The gate is the last lesson of the previous module (read, not typed:
       // adding a lesson to a module moves it).
       expect(gates('gtr-s1-m02'), [catalog.unit('gtr-s1-m01')!.gate.id]);
-      expect(gates('gtr-s1-test'), ['gtr-s1-m04-12']);
+      expect(gates('gtr-s1-test'), ['gtr-s1-m04-11']);
       expect(gates('gtr-s2-m05'), ['gtr-s1-test']);
       expect(gates('gtr-s4-m15'), ['gtr-s3-test']);
     });
