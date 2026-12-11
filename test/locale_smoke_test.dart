@@ -56,7 +56,7 @@ void main() {
     expect(find.textContaining('Kapalı · Bu kurs'), findsNothing);
     expect(find.text('ÖLÇÜM'), findsNothing);
     expect(find.text('SCORED'), findsNothing);
-    expect(find.textContaining('GİTAR · REHBER'), findsOneWidget);
+    expect(find.textContaining('GİTAR · REFERANS'), findsOneWidget);
   });
 
   // OST-016: `catalogName` keeps its voice/piano "arms" wording rule for 2.x
@@ -108,7 +108,7 @@ void main() {
       ),
     );
     expect(find.textContaining('Kapalı · Bu kurs'), findsNothing);
-    expect(find.textContaining('GİTAR · REHBER'), findsOneWidget);
+    expect(find.textContaining('GİTAR · REFERANS'), findsOneWidget);
   });
 
   testWidgets('Turkish onboarding uses translated claims and controls', (

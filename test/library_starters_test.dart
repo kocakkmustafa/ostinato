@@ -235,6 +235,35 @@ void main() {
     },
   );
 
+  testWidgets(
+    'YENI-41: while camera lessons are closed, the opening starter is not a '
+    'camera lesson',
+    (WidgetTester t) async {
+      // Control: the camera lessons really are closed in this build.
+      expect(ostinatoCameraLessonsOpen, isFalse);
+      expect(ostinatoCameraPracticeAvailable, isFalse);
+      for (final Discipline d in liveWithStarter()) {
+        final Lesson starter = d.starterLesson!;
+        // `focus == 'setup'` is the camera-setup class (`camera_lesson.dart`).
+        expect(
+          starter.focus,
+          isNot('setup'),
+          reason: '${d.id}: the starter is a camera setup lesson',
+        );
+        expect(starter.kind, LessonKind.scored, reason: '${d.id}: not open');
+        await t.pumpWidget(harness(appKey: ValueKey<String>('cam-${d.id}')));
+        await t.pump();
+        await t.ensureVisible(find.byKey(Key('starter-${d.id}')));
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(Key('starter-${d.id}')));
+        await t.pumpAndSettle();
+        // The opened screen is the starter's own, and it is not a camera one.
+        expect(find.text(starter.displayName), findsWidgets);
+        expect(find.textContaining('Camera and space'), findsNothing);
+      }
+    },
+  );
+
   testWidgets('a scored starter lesson shows the REFERENCE / REFERANS chip', (
     WidgetTester t,
   ) async {
@@ -246,18 +275,18 @@ void main() {
     // localization delegates a cold catalog leaves the first frame empty.
     await t.runAsync(prepareRootTranslations);
     final ContentRepository scored = (await t.runAsync(
-      () => loadRepoWithGuitarStarter('guitar.foundations.posture'),
+      () => loadRepoWithGuitarStarter('guitar.foundations.teacher_range'),
     ))!;
     final Lesson starter = scored.disciplines
         .firstWhere((Discipline d) => d.id == 'guitar')
         .starterLesson!;
-    // Control: the swapped lesson really is a scored one, and the shipped
-    // starter really is a guide (so the chip below is the new behaviour).
+    // Control: the swapped lesson really is a scored one, and it is a
+    // different lesson from the shipped starter (YENI-41: also scored).
     expect(starter.kind, LessonKind.scored);
     expect(
       repo.disciplines.firstWhere((Discipline d) => d.id == 'guitar')
-          .starterLesson!.kind,
-      LessonKind.guide,
+          .starterLesson!.id,
+      isNot(starter.id),
     );
     for (final (Locale locale, String chip) in <(Locale, String)>[
       (const Locale('en'), 'GUITAR · REFERENCE'),
