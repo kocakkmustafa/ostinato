@@ -10,6 +10,8 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 
+import 'support/course_file_counts.dart';
+
 List<V1Lesson> bundled() => [
   for (final f in Directory('content/v1/gtr').listSync())
     if (f is File && f.path.endsWith('.json'))
@@ -46,7 +48,8 @@ void main() {
 
   group('catalog', () {
     test('every guitar lesson is in the course, in id order', () {
-      expect(catalog.lessons, hasLength(240));
+      final counts = courseFileCounts('gtr');
+      expect(catalog.lessons, hasLength(counts.lessons + counts.tests));
       final ids = catalog.orderedIds;
       expect(ids, [...ids]..sort());
       expect(catalog.levels.map((l) => l.level), [1, 2, 3, 4]);
@@ -213,7 +216,9 @@ void main() {
 
     test('previous unit gate; level test after the last module', () {
       expect(gates('gtr-s1-m01'), isEmpty);
-      expect(gates('gtr-s1-m02'), ['gtr-s1-m01-08']);
+      // The gate is the last lesson of the previous module (read, not typed:
+      // adding a lesson to a module moves it).
+      expect(gates('gtr-s1-m02'), [catalog.unit('gtr-s1-m01')!.gate.id]);
       expect(gates('gtr-s1-test'), ['gtr-s1-m04-11']);
       expect(gates('gtr-s2-m05'), ['gtr-s1-test']);
       expect(gates('gtr-s4-m15'), ['gtr-s3-test']);
@@ -228,6 +233,9 @@ void main() {
   });
 
   group('unlocks', () {
+    // The gate of module 1 is read from the catalog: adding a lesson to the
+    // module moves it (YENİ-11), so it is never typed here.
+    final m01Gate = catalog.unit('gtr-s1-m01')!.gate.id;
     V1CourseState state({
       Map<String, V1PracticeRecord> records = const {},
       Map<String, V1LessonCheck> checks = const {},
@@ -246,14 +254,14 @@ void main() {
     });
 
     test('a measured gate pass opens the next module as measured', () {
-      final s = state(records: {'gtr-s1-m01-08': passed('gtr-s1-m01-08')});
+      final s = state(records: {m01Gate: passed(m01Gate)});
       expect(s.units['gtr-s1-m02'], V1UnitOpen.open);
       expect(s.units['gtr-s1-m03'], V1UnitOpen.locked);
     });
 
     test('M03 checkpoint is measured: only a measured pass opens M04', () {
       final records = {
-        for (final id in ['gtr-s1-m01-08', 'gtr-s1-m02-10']) id: passed(id),
+        for (final id in [m01Gate, 'gtr-s1-m02-10']) id: passed(id),
       };
       final gate = catalog.lesson('gtr-s1-m03-10')!;
       var s = state(records: records, checks: {gate.id: self(gate.id)});
@@ -265,7 +273,7 @@ void main() {
 
     test('a self-report never clears a measurable gate', () {
       final s = state(
-        records: {'gtr-s1-m01-08': passed('gtr-s1-m01-08')},
+        records: {m01Gate: passed(m01Gate)},
         checks: {'gtr-s1-m02-10': self('gtr-s1-m02-10')},
       );
       expect(s.gateClear(catalog.lesson('gtr-s1-m02-10')!), V1GateClear.none);
@@ -278,7 +286,7 @@ void main() {
 
     test('held gate: a self-report alone does not open the next module', () {
       final records = {
-        for (final id in ['gtr-s1-m01-08', 'gtr-s1-m02-10', 'gtr-s1-m03-10'])
+        for (final id in [m01Gate, 'gtr-s1-m02-10', 'gtr-s1-m03-10'])
           id: passed(id),
       };
       var s = state(records: records);
@@ -332,7 +340,7 @@ void main() {
         },
       );
       expect(s.next!.id, 'gtr-s1-m01-03');
-      expect(s.unitProgress(catalog.unit('gtr-s1-m01')!), (2, 8));
+      expect(s.unitProgress(catalog.unit('gtr-s1-m01')!), (2, 9));
       expect(
         s.status(catalog.lesson('gtr-s1-m01-01')!),
         V1LessonStatus.selfReported,
