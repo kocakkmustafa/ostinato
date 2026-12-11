@@ -61,7 +61,7 @@ jobs:
       # subosito/flutter-action v2 (SHA ile sabitli; etiket 2026-12-03'te bu commit'e çözüldü)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
-          flutter-version: 3.47.5
+          flutter-version: 3.47.9
           channel: stable
 
       - name: Poz modeli (pinli SHA-256 doğrulamalı)
@@ -212,7 +212,7 @@ jobs:
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
-          flutter-version: 3.47.5
+          flutter-version: 3.47.9
           channel: stable
 
       - name: Poz modeli (pinli SHA-256 doğrulamalı)
@@ -250,7 +250,7 @@ jobs:
           path: |
             ~/.gradle/caches/modules-2
             ~/.gradle/wrapper/dists
-          key: gradle-${{ runner.os }}-flutter-3.47.5-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/**/*.gradle.kts', 'android/gradle.properties', '**/pubspec.lock') }}
+          key: gradle-${{ runner.os }}-flutter-3.47.9-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/**/*.gradle.kts', 'android/gradle.properties', '**/pubspec.lock') }}
 
       - name: Gradle önbelleği durumu (ıska/isabet günlüğü)
         env:
@@ -358,7 +358,7 @@ jobs:
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
-          flutter-version: 3.47.5
+          flutter-version: 3.47.9
           channel: stable
 
       - name: Poz modeli (pinli SHA-256 doğrulamalı)
@@ -456,7 +456,7 @@ jobs:
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
-          flutter-version: 3.47.5
+          flutter-version: 3.47.9
           channel: stable
 
       - name: Poz modeli (pinli SHA-256 doğrulamalı)

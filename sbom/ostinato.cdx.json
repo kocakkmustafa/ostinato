@@ -40,7 +40,7 @@
    },
    {
     "name": "ostinato:input-sha256:android/gradle.properties",
-    "value": "f1b0f48087300a316e18f4bbc68ad75c670f2fcf8a5c707777041d8e7f1dacdd"
+    "value": "f843892528dcc7f55f383385db967191175a3167fdcb5beae2b6994dc8985a04"
    },
    {
     "name": "ostinato:input-sha256:rust/Cargo.lock",
