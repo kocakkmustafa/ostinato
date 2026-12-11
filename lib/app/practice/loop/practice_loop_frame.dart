@@ -2,7 +2,6 @@ import '../../design/ostinato_theme.dart';
 import 'practice_loop_chrome.dart';
 import 'practice_session_controller.dart';
 import 'package:flutter/material.dart';
-import '../../app_theme.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../drill/drill_copy.dart';
 import '../../drill/drill_screen.dart';
@@ -71,10 +70,10 @@ class PracticeTuningCard extends StatelessWidget {
   }
 }
 
-/// The screen frame. In the stage the Play button is a fixed area under the
+/// The screen body (the Scaffold stays in the screen). In the stage the Play button is a fixed area under the
 /// scrolling body (OST-UX-05b2), so it is on the first screen at every size.
-class PracticeLoopFrame extends StatelessWidget {
-  const PracticeLoopFrame({
+class PracticeLoopBody extends StatelessWidget {
+  const PracticeLoopBody({
     super.key,
     required this.stageMode,
     required this.scroll,
@@ -89,45 +88,41 @@ class PracticeLoopFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = OstinatoPalette.of(context);
-    return Scaffold(
-      backgroundColor: palette.surface,
-      body: SafeArea(
-        // OST-UX-05b2: in the stage the Play button is a fixed area under the
-        // scrolling body, so it is on the first screen at every size.
-        child: stageMode
-            ? LayoutBuilder(
-                builder: (context, box) => Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(child: scroll),
-                    // OST-UX-05h1: the fixed area is only the safety line and
-                    // Play (the failure text lives in the body). It is whole
-                    // unless even 85% of the height cannot hold it (landscape);
-                    // then it scrolls from the bottom so Play stays in view.
-                    ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxHeight: box.maxHeight * 0.85,
-                      ),
-                      child: SingleChildScrollView(
-                        // Reversed: if it ever scrolls, Play stays in view.
-                        reverse: true,
-                        padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            safetyLine,
-                            const SizedBox(height: 4),
-                            primary,
-                          ],
-                        ),
+    return SafeArea(
+      // OST-UX-05b2: in the stage the Play button is a fixed area under the
+      // scrolling body, so it is on the first screen at every size.
+      child: stageMode
+          ? LayoutBuilder(
+              builder: (context, box) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: scroll),
+                  // OST-UX-05h1: the fixed area is only the safety line and
+                  // Play (the failure text lives in the body). It is whole
+                  // unless even 85% of the height cannot hold it (landscape);
+                  // then it scrolls from the bottom so Play stays in view.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: box.maxHeight * 0.85,
+                    ),
+                    child: SingleChildScrollView(
+                      // Reversed: if it ever scrolls, Play stays in view.
+                      reverse: true,
+                      padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          safetyLine,
+                          const SizedBox(height: 4),
+                          primary,
+                        ],
                       ),
                     ),
-                  ],
-                ),
-              )
-            : scroll,
-      ),
+                  ),
+                ],
+              ),
+            )
+          : scroll,
     );
   }
 }

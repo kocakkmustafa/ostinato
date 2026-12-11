@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 
 import '../../audio/audio_input_controller.dart';
 import '../../curriculum/v1_lesson.dart';
+import '../../app_theme.dart';
 import '../../drill/drill_generator.dart';
 import '../../ostinato_release_policy.dart';
 import '../../stage/ghost_policy.dart' show GhostLevel;
@@ -585,11 +586,14 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         ),
       ),
     );
-    return PracticeLoopFrame(
-      stageMode: widget.stageMode,
-      scroll: scroll,
-      safetyLine: PracticeSafetyLine(c: _c),
-      primary: _primary(),
+    return Scaffold(
+      backgroundColor: OstinatoPalette.of(context).surface,
+      body: PracticeLoopBody(
+        stageMode: widget.stageMode,
+        scroll: scroll,
+        safetyLine: PracticeSafetyLine(c: _c),
+        primary: _primary(),
+      ),
     );
   }
 }
