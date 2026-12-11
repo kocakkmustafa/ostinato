@@ -118,23 +118,22 @@ void main() {
     },
   );
 
-  test('a course file is read only when its course opens', () async {
+  test('shipped course files load with the language; voc/pno never', () async {
     final bundle = _DiskBundle();
     final delegate = AppTranslationsDelegate(bundle: bundle);
     final t = await delegate.load(localeForLanguageTag('de'));
     final gtr = courseOnly('gtr');
-    expect(bundle.requested.where((p) => p.endsWith('.gtr.json')), isEmpty);
+    expect(bundle.requested, contains('assets/l10n/de.gtr.json'));
+    expect(bundle.requested, contains('assets/l10n/de.ear.json'));
     expect(
       bundle.requested.where(
         (p) => p.endsWith('.voc.json') || p.endsWith('.pno.json'),
       ),
       isEmpty,
     );
-    // Not opened yet: source text, no crash.
-    expect(t.text(gtr['en'] as String, gtr['tr'] as String), gtr['en']);
-    await AppTranslationsDelegate.ensureCourse('gtr', bundle: bundle);
-    expect(bundle.requested, contains('assets/l10n/de.gtr.json'));
-    expect(bundle.requested.where((p) => p.endsWith('.ear.json')), isEmpty);
+    // ensureCourse is a no-op for loaded/unshipped courses.
+    await AppTranslationsDelegate.ensureCourse('pno', bundle: bundle);
+    expect(bundle.requested.where((p) => p.endsWith('.pno.json')), isEmpty);
     expect(
       t.text(gtr['en'] as String, gtr['tr'] as String),
       (translations['de'] as Map)[gtr['id']],
@@ -152,7 +151,7 @@ void main() {
       await AppTranslationsDelegate.ensureCourse('gtr', bundle: bundle);
       final gtr = courseOnly('gtr');
       expect(t.text(gtr['en'] as String, gtr['tr'] as String), gtr['en']);
-      expect(AppCatalogLoadDiagnostics.failuresByTag['ja'], 1);
+      expect(AppCatalogLoadDiagnostics.failuresByTag['ja'], 2) // load + ensureCourse retry;
     },
   );
 
