@@ -47,9 +47,4 @@ Future<void> prepareRootTranslations() async {
       throw StateError('Packaged catalog $tag did not load');
     }
   }
-  // YENİ-13: lesson text lives in per-course files, opened when a course opens;
-  // open the shipped ones with real IO so the screens find them ready.
-  for (final course in AppTranslationsDelegate.shippedCourseCatalogs) {
-    await AppTranslationsDelegate.ensureCourse(course);
-  }
 }

@@ -306,13 +306,14 @@ final class AppTranslationsDelegate
     String course,
   ) {
     if (wholeCatalogTags.contains(tag)) return Future.value();
-    return state.inFlight.putIfAbsent('$tag/$course', () async {
+    final key = '$tag/$course';
+    return state.inFlight.putIfAbsent(key, () async {
       final overlay = state.overlays[tag]!;
       Object? decoded;
       try {
         decoded = jsonDecode(
           await assets
-              .loadString('assets/l10n/$tag.$course.json')
+              .loadString('assets/l10n/$tag.$course.json', cache: false)
               .timeout(const Duration(seconds: 3)),
         );
         final parsed = AppTranslations.fromJson(
@@ -322,8 +323,10 @@ final class AppTranslationsDelegate
         overlay.addAll(parsed.messages);
       } on TimeoutException {
         AppCatalogLoadDiagnostics._record(tag, 'timeout');
+        state.inFlight.remove(key); // the next call retries
       } on Object {
         AppCatalogLoadDiagnostics._record(tag, 'course_unreadable');
+        state.inFlight.remove(key);
       }
     });
   }
@@ -343,8 +346,13 @@ final class AppTranslationsDelegate
         final state = _stateOf(assets);
         final overlay = state.overlays[tag] ??= <String, Object>{};
         final value = AppTranslations(base.locale, base.messages, overlay);
-        for (final course in state.requested.toList()) {
-          await _loadCourseFile(assets, state, tag, course);
+        // Shipped courses load with their language: no screen path depends on
+        // a run-time ensureCourse call (voc/pno are never packaged).
+        // A language whose main catalog failed stays on source text, no more reads.
+        if (base.messages.isNotEmpty) {
+          for (final course in {...shippedCourseCatalogs, ...state.requested}) {
+            await _loadCourseFile(assets, state, tag, course);
+          }
         }
         ready[tag] = value;
         pending.remove(tag);
