@@ -260,21 +260,16 @@ void main() {
     });
 
     test('M03 checkpoint is measured: only a measured pass opens M04', () {
+      String gateOf(String unit) => catalog.unit(unit)!.gate.id;
       final records = {
-        for (final id in [m01Gate, 'gtr-s1-m02-10', 'gtr-s1-m02-11'])
-          id: passed(id),
+        for (final id in [m01Gate, gateOf('gtr-s1-m02')]) id: passed(id),
       };
-      final gate = catalog.lesson('gtr-s1-m03-10')!;
+      final gate = catalog.unit('gtr-s1-m03')!.gate;
+      expect(gate.availability, V1LessonAvailability.measured);
       var s = state(records: records, checks: {gate.id: self(gate.id)});
       expect(s.gateClear(gate), V1GateClear.none);
       expect(s.units['gtr-s1-m04'], V1UnitOpen.locked);
-      s = state(
-        records: {
-          ...records,
-          gate.id: passed(gate.id),
-          'gtr-s1-m03-11': passed('gtr-s1-m03-11'),
-        },
-      );
+      s = state(records: {...records, gate.id: passed(gate.id)});
       expect(s.units['gtr-s1-m04'], V1UnitOpen.open);
     });
 
@@ -293,17 +288,12 @@ void main() {
 
     test('held gate: a self-report alone does not open the next module', () {
       final records = {
-        for (final id in [
-          m01Gate,
-          'gtr-s1-m02-10',
-          'gtr-s1-m02-11',
-          'gtr-s1-m03-10',
-          'gtr-s1-m03-11',
-        ])
-          id: passed(id),
+        for (final u in ['gtr-s1-m01', 'gtr-s1-m02', 'gtr-s1-m03'])
+          catalog.unit(u)!.gate.id: passed(catalog.unit(u)!.gate.id),
       };
       var s = state(records: records);
-      final held = catalog.lesson('gtr-s1-m04-11')!;
+      final held = catalog.unit('gtr-s1-m04')!.gate;
+      expect(held.availability, V1LessonAvailability.held);
       expect(s.units['gtr-s1-m04'], V1UnitOpen.open);
       expect(s.status(held), V1LessonStatus.held);
       expect(s.units['gtr-s1-test'], V1UnitOpen.locked);
@@ -314,6 +304,31 @@ void main() {
       expect(s.isOpen('gtr-s1-test'), isFalse);
       expect(s.units['gtr-s2-m05'], V1UnitOpen.locked);
     });
+
+    test(
+      'no unit is gated by a closed-drill lesson cleared by self-report',
+      () {
+        // A drill-only lesson whose drill this build cannot run (drillSoon,
+        // not drillReady) has no measurement: as a gate its own self-report
+        // would open the next unit. Every course, every unit.
+        for (final c in ['gtr', 'ear']) {
+          final cat = c == 'gtr'
+              ? catalog
+              : V1CourseCatalog([
+                  for (final f in Directory('content/v1/ear').listSync())
+                    if (f is File && f.path.endsWith('.json'))
+                      V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
+                ], course: 'ear');
+          for (final u in cat.units) {
+            final g = u.gate;
+            final closedDrill =
+                g.availability == V1LessonAvailability.drillSoon &&
+                !g.drillReady;
+            expect(closedDrill, isFalse, reason: '${u.id} gate ${g.id}');
+          }
+        }
+      },
+    );
 
     test('S4 track stays locked on a self-reported held M15 alone', () {
       final s = state(
