@@ -426,8 +426,8 @@ void main() {
     // (tool/ost279/dilim-2.ids.json): 11378 - 101 + 11 (YENI-11 ornek ders) = 11288.
     // OST-279 slice 3: 1 more cluster-A orphan id (tool/ost279/dilim-3.ids.json;
     // 2 ids stay: pinned by tools/test_l10n_p1_g_terim_ja_zh.py): 11288 - 1 = 11287.
-    // YENI-14: 10 pilot lessons add 100 new text pairs: 11287 + 100 = 11387.
-    expect(appMessageIds, hasLength(11387));
+    // YENI-14: 10 pilot lessons add 100 new text pairs: 11287 + 100 - 2 + 1 = 11386.
+    expect(appMessageIds, hasLength(11386));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

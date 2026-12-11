@@ -48,7 +48,7 @@
       "levelDefault": false,
       "text": {
         "en": "At least 10 of 12 answers correct.",
-        "tr": "12 cevabın en az 10'i doğru."
+        "tr": "12 cevabın en az 10'u doğru."
       },
       "minCorrect": 10
     },

@@ -48,7 +48,7 @@
       "levelDefault": false,
       "text": {
         "en": "At least 7 of 8 answers correct.",
-        "tr": "8 cevabın en az 7'i doğru."
+        "tr": "8 cevabın en az 7'si doğru."
       },
       "minCorrect": 7
     },
