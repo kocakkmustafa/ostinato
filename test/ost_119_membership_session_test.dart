@@ -178,7 +178,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(store.completed, hasLength(1));
-      await hub.dispose();
+      hub.dispose();
       client.dispose();
     },
   );
