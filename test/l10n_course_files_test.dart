@@ -151,7 +151,8 @@ void main() {
       await AppTranslationsDelegate.ensureCourse('gtr', bundle: bundle);
       final gtr = courseOnly('gtr');
       expect(t.text(gtr['en'] as String, gtr['tr'] as String), gtr['en']);
-      expect(AppCatalogLoadDiagnostics.failuresByTag['ja'], 2) // load + ensureCourse retry;
+      // load + the ensureCourse retry
+      expect(AppCatalogLoadDiagnostics.failuresByTag['ja'], 2);
     },
   );
 

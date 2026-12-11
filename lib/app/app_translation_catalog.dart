@@ -313,7 +313,7 @@ final class AppTranslationsDelegate
       try {
         decoded = jsonDecode(
           await assets
-              .loadString('assets/l10n/$tag.$course.json')
+              .loadString('assets/l10n/$tag.$course.json', cache: false)
               .timeout(const Duration(seconds: 3)),
         );
         final parsed = AppTranslations.fromJson(
@@ -348,8 +348,11 @@ final class AppTranslationsDelegate
         final value = AppTranslations(base.locale, base.messages, overlay);
         // Shipped courses load with their language: no screen path depends on
         // a run-time ensureCourse call (voc/pno are never packaged).
-        for (final course in {...shippedCourseCatalogs, ...state.requested}) {
-          await _loadCourseFile(assets, state, tag, course);
+        // A language whose main catalog failed stays on source text, no more reads.
+        if (base.messages.isNotEmpty) {
+          for (final course in {...shippedCourseCatalogs, ...state.requested}) {
+            await _loadCourseFile(assets, state, tag, course);
+          }
         }
         ready[tag] = value;
         pending.remove(tag);
