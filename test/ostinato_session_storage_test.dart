@@ -64,6 +64,11 @@ class _Marker implements SessionInstallMarkerStore {
   }
 }
 
+class _ThrowingMarker extends _Marker {
+  @override
+  Future<bool> isSet() async => throw StateError('unreadable');
+}
+
 void main() {
   late _Secure secure;
   late _Marker marker;
@@ -169,13 +174,43 @@ void main() {
     expect(secure.values, isEmpty);
   });
 
-  test('marker cannot be written: Supabase default, session untouched',
+  test('marker cannot be written: not the Supabase default, session untouched',
       () async {
     legacy.value = _session;
     marker.failSet = StateError('disk');
-    expect(await choose(), isNull);
+    expect(await choose(), isNotNull);
     expect(legacy.value, _session);
     expect(secure.values, isEmpty);
+  });
+
+  test('YENİ-16: doubt never falls back to the plain SDK store; a session '
+      'written in that launch reaches no plain store', () async {
+    legacy.value = _session;
+    marker.failSet = StateError('disk');
+    final storage = await choose();
+    // Null would hand Supabase its own SharedPreferences store.
+    expect(storage, isNotNull);
+    await storage!.initialize();
+    await storage.persistSession(_leftover);
+
+    expect(legacy.value, _session); // plain store: neither read nor written
+    expect(secure.values, isEmpty); // and the vault is not trusted either
+    expect(events, contains('marker_write_failed'));
+  });
+
+  test('YENİ-16: unreadable marker also yields a non-plain store', () async {
+    marker = _ThrowingMarker();
+    final storage = await choose();
+    expect(storage, isNotNull);
+    await storage!.initialize();
+    expect(await storage.hasAccessToken(), isFalse);
+    await storage.persistSession(_session);
+    expect(legacy.value, isNull);
+    expect(await storage.hasAccessToken(), isTrue);
+    expect(await storage.accessToken(), _session);
+    await storage.removePersistedSession();
+    expect(await storage.hasAccessToken(), isFalse);
+    expect(await storage.accessToken(), isNull);
   });
 
   test('events never carry a session value', () async {
