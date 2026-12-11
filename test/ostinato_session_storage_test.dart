@@ -174,11 +174,11 @@ void main() {
     expect(secure.values, isEmpty);
   });
 
-  test('marker cannot be written: Supabase default, session untouched',
+  test('marker cannot be written: not the Supabase default, session untouched',
       () async {
     legacy.value = _session;
     marker.failSet = StateError('disk');
-    expect(await choose(), isNull);
+    expect(await choose(), isNotNull);
     expect(legacy.value, _session);
     expect(secure.values, isEmpty);
   });
