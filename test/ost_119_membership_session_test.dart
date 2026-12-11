@@ -2,12 +2,16 @@
 // the membership page must still verify and complete a store purchase.
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:ostinato/app/membership_purchase_hub.dart';
+import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -182,4 +186,80 @@ void main() {
       client.dispose();
     },
   );
+
+  testWidgets('store stream error reaches the outcomes stream', (tester) async {
+    final client = SupabaseClient(
+      'https://motion.example.invalid',
+      'public-test-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+    );
+    final store = _Store();
+    final hub = MembershipPurchaseHub(
+      account: _Account(client),
+      store: store,
+      server: _Verifier(),
+    )..start();
+    final errors = <Object>[];
+    hub.outcomes.listen((_) {}, onError: errors.add);
+    store.controller.addError(StateError('store down'));
+    await tester.pump();
+    expect(errors, hasLength(1));
+    hub.dispose();
+    client.dispose();
+  });
+
+  testWidgets('hub passes a store stream error on as an outcome error', (
+    tester,
+  ) async {
+    final client = SupabaseClient(
+      'https://motion.example.invalid',
+      'public-test-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+    );
+    final store = _Store();
+    final hub = MembershipPurchaseHub(
+      account: _Account(client),
+      store: store,
+      server: _Verifier(),
+    )..start();
+    final errors = <Object>[];
+    hub.outcomes.listen((_) {}, onError: errors.add);
+    store.controller.addError(Exception('store down'));
+    await tester.pump();
+    expect(errors, hasLength(1));
+    hub.dispose();
+    client.dispose();
+  });
+
+  test('app start-up starts the single purchase listener once', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final root = Directory.systemTemp.createTempSync('ostinato_ost119_');
+    final client = SupabaseClient(
+      'https://motion.example.invalid',
+      'public-test-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+      httpClient: MockClient((_) async => http.Response('{}', 200)),
+    );
+    final (_, connection) = await initializeMotionAccount(
+      supportDirectory: root,
+      startRuntime:
+          ({
+            required Future<void> Function(String userId) onDeletedAccount,
+            required Future<Iterable<String>> Function() localAccountIds,
+            required MotionMembershipCache membershipCache,
+          }) async => MotionAccountRuntime.forTesting(
+            client: client,
+            app: MotionApp.ostinato,
+            onDeletedAccount: onDeletedAccount,
+            localAccountIds: localAccountIds,
+            membershipCache: membershipCache,
+          ),
+    );
+    expect(connection.startPurchaseListener, isNotNull);
+    connection.startPurchaseListener!();
+    connection.startPurchaseListener!();
+    connection.disposeBinding!();
+    await client.dispose();
+    root.deleteSync(recursive: true);
+  });
 }

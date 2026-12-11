@@ -171,6 +171,9 @@ AccountConnection bindMotionAccountRuntime(
   @visibleForTesting Stream<AuthState>? ownerAuthChanges,
   // OST-044 (D): only tests replace the store link opener.
   @visibleForTesting Future<bool> Function(Uri uri)? openUrl,
+  // OST-119 (b): only tests replace the store and the server check.
+  @visibleForTesting PurchaseAdapter? purchaseAdapter,
+  @visibleForTesting ServerAdapter? purchaseServer,
 }) {
   final ownership = AccountOwnershipEpoch(
     runtime: runtime,
@@ -266,11 +269,15 @@ AccountConnection bindMotionAccountRuntime(
   MembershipPurchaseHub? purchaseHub;
   MembershipPurchaseHub hub() => purchaseHub ??= MembershipPurchaseHub(
     account: runtime.account,
-    store: FlutterPurchaseAdapter(
-      appId: runtime.account.app.name,
-      currentUserId: () => runtime.account.currentUser?.id,
-    ),
-    server: SupabasePurchaseServerAdapter(runtime.account.supabase),
+    store:
+        purchaseAdapter ??
+        FlutterPurchaseAdapter(
+          appId: runtime.account.app.name,
+          currentUserId: () => runtime.account.currentUser?.id,
+        ),
+    server:
+        purchaseServer ??
+        SupabasePurchaseServerAdapter(runtime.account.supabase),
   );
   Widget membershipPage(BuildContext _) => OstinatoMembershipPage(
     account: runtime.account,
