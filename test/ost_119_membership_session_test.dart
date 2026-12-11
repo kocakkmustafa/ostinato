@@ -1,4 +1,4 @@
-// OST-119 (a): a token refresh gives the same account a new Session object;
+// OST-119 (a)+(b): a token refresh gives the same account a new Session object;
 // the membership page must still verify and complete a store purchase.
 import 'dart:async';
 import 'dart:convert';
@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
+import 'package:ostinato/app/membership_purchase_hub.dart';
 import 'package:ostinato/app/ostinato_membership_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -136,6 +137,48 @@ void main() {
 
       expect(store.completed, hasLength(1));
       await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      client.dispose();
+    },
+  );
+
+  testWidgets(
+    'late Ask-to-Buy purchase after the membership page closed is still completed by the root listener',
+    (tester) async {
+      final client = SupabaseClient(
+        'https://motion.example.invalid',
+        'public-test-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+      );
+      await client.auth.setInitialSession(_session('token-1'));
+      final store = _Store();
+      final account = _Account(client);
+      // The app root owns the one listener, not the page.
+      final hub = MembershipPurchaseHub(
+        account: account,
+        store: store,
+        server: _Verifier(),
+      )..start();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(platform: TargetPlatform.iOS),
+          home: OstinatoMembershipPage(account: account, purchaseHub: hub),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // The user leaves; the parent approves later (pending -> purchased).
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      store.controller.add(
+        const StorePurchaseUpdate(
+          kind: StorePurchaseKind.pending,
+          localHandle: 'handle-1',
+        ),
+      );
+      store.controller.add(_update());
+      await tester.pumpAndSettle();
+
+      expect(store.completed, hasLength(1));
+      await hub.dispose();
       client.dispose();
     },
   );
