@@ -443,13 +443,13 @@ class WorkflowHardeningTests(unittest.TestCase):
         "          path: |\n"
         "            ~/.gradle/caches/modules-2\n"
         "            ~/.gradle/wrapper/dists\n"
-        "          key: gradle-${{{{ runner.os }}}}-flutter-3.47.5-${{{{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', "
+        "          key: gradle-${{{{ runner.os }}}}-flutter-3.47.9-${{{{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', "
         "'android/**/*.gradle.kts', 'android/gradle.properties', '**/pubspec.lock') }}}}\n"
     )
     FLUTTER_STEP = (
         "      - uses: subosito/flutter-action@{sha}\n"
         "        with:\n"
-        "          flutter-version: 3.47.5\n"
+        "          flutter-version: 3.47.9\n"
         "          channel: stable\n"
     )
     RESOLVE_STEP = (
@@ -474,7 +474,7 @@ class WorkflowHardeningTests(unittest.TestCase):
 
     def test_gradle_cache_key_must_cover_wrapper_lock_kts_and_flutter_version(self):
         for drop in ("android/gradle/wrapper/gradle-wrapper.properties", "**/pubspec.lock", "android/**/*.gradle.kts",
-                     "flutter-3.47.5"):
+                     "flutter-3.47.9"):
             step = self.GRADLE_STEP.replace(drop, "x")
             self.assertRed(self._gradle(step=step), drop.split("/")[-1].replace("flutter-", ""))
 
