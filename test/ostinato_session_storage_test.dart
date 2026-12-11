@@ -203,8 +203,14 @@ void main() {
     final storage = await choose();
     expect(storage, isNotNull);
     await storage!.initialize();
+    expect(await storage.hasAccessToken(), isFalse);
     await storage.persistSession(_session);
     expect(legacy.value, isNull);
+    expect(await storage.hasAccessToken(), isTrue);
+    expect(await storage.accessToken(), _session);
+    await storage.removePersistedSession();
+    expect(await storage.hasAccessToken(), isFalse);
+    expect(await storage.accessToken(), isNull);
   });
 
   test('events never carry a session value', () async {
