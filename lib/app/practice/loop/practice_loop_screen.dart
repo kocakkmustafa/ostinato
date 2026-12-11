@@ -646,8 +646,12 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                       final title = lesson.title.of(context);
                       Navigator.of(context).push<bool>(
                         MaterialPageRoute(
-                          builder: (_) =>
-                              DrillScreen(drill: drill, title: title),
+                          builder: (_) => DrillScreen(
+                            drill: drill,
+                            title: title,
+                            lessonId: widget.lesson.id,
+                            course: widget.lesson.course,
+                          ),
                         ),
                       );
                     },
@@ -1037,32 +1041,42 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                             'Timing is shown only after latency calibration.',
                             'Zamanlama yalnız gecikme kalibrasyonundan sonra gösterilir.',
                           ),
-                          child: InkWell(
-                            onTap: _c.running
-                                ? null
-                                : () =>
-                                      unawaited(_openSetup(SetupStep.latency)),
-                            // DEN-AE-12: the text stays as it is; only the
-                            // touch area grows to 48 dp (Android) / 44 pt (iOS).
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(
-                                minWidth: 48,
-                                minHeight: 48,
-                              ),
-                              child: Align(
-                                alignment: AlignmentDirectional.centerEnd,
-                                widthFactor: 1,
-                                child: Text(
-                                  localized(
-                                    context,
-                                    'Calibrate for timing',
-                                    'Zamanlama için kalibrasyon yap',
-                                  ),
-                                  key: const Key('practice-calibration-badge'),
-                                  textAlign: TextAlign.end,
-                                  style: monoText(
-                                    size: 10,
-                                    color: palette.textMuted,
+                          // OST-274: halka metni örtmesin; içerik yerinde.
+                          child: FocusBleed(
+                            child: FocusRing(
+                              child: InkWell(
+                                onTap: _c.running
+                                    ? null
+                                    : () => unawaited(
+                                        _openSetup(SetupStep.latency),
+                                      ),
+                                // DEN-AE-12: the text stays as it is; only the
+                                // touch area grows to 48 dp (Android) / 44 pt (iOS).
+                                child: FocusBleed.inset(
+                                  ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      minWidth: 48,
+                                      minHeight: 48,
+                                    ),
+                                    child: Align(
+                                      alignment: AlignmentDirectional.centerEnd,
+                                      widthFactor: 1,
+                                      child: Text(
+                                        localized(
+                                          context,
+                                          'Calibrate for timing',
+                                          'Zamanlama için kalibrasyon yap',
+                                        ),
+                                        key: const Key(
+                                          'practice-calibration-badge',
+                                        ),
+                                        textAlign: TextAlign.end,
+                                        style: monoText(
+                                          size: 10,
+                                          color: palette.textMuted,
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),

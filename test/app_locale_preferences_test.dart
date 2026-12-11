@@ -414,8 +414,16 @@ void main() {
     // removed 348 ids no source spells out (11723); OST-131 adds 7 settings
     // reset/quarantine ids (11730); OST-137 (--prune --clusters D) removes 26
     // older-version ids (11730 - 26 = 11704); OST-230 adds 2 (refundGuide,
-    // refundLink): 11704 + 2 = 11706.
-    expect(appMessageIds, hasLength(11706));
+    // refundLink): 11704 + 2 = 11706; OST-080 adds the 5 ear weak-point card
+    // pairs (EarWeakPointsCopy; commit 815f2651): 11706 + 5 = 11711;
+    // OST-270 adds 1 (SettingsCopy.progressNewerVersion, the "newer version
+    // wrote your progress" notice): 11711 + 1 = 11712; OST-279 PR-1
+    // (--prune --clusters A --ids-file tool/ost279/dilim-1.ids.json) removes
+    // 335 ids no source spells out: 11712 - 335 = 11377; OST-077 adds 1
+    // (MembershipCopy.validUntil, "valid until {date}"): 11377 + 1 = 11378.
+    // OST-279 slice 2: 101 more ids whose old text was removed with its source
+    // (tool/ost279/dilim-2.ids.json): 11378 - 101 = 11277.
+    expect(appMessageIds, hasLength(11277));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

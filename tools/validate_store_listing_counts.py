@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OST-209: mağaza metnindeki ders/test sayısı, ders sayımının TEK kaynağıyla eşleşmeli.
+"""OST-209 + YENİ-12: mağaza metnindeki ders/test sayısı, ders sayımının TEK kaynağıyla eşleşmeli.
 
 ## Neden var
 
@@ -10,6 +10,13 @@ bu kapı her koşuda ONDAN hesaplar, burada sabit sayı tutulmaz.
 
     python3 tools/validate_store_listing_counts.py            # 14 dil gerçek dosyalarla
     python3 tools/validate_store_listing_counts.py --selftest # sabotaj + vakum
+
+## README (YENİ-12)
+
+`README.md` ders/test sayısını elle taşıyamaz: `check_prose` beklenen [toplam ders, toplam test]
+dizisini sırayla arar, toplam derse yakın eski sayıyı kırmızı sayar. Ders ve test ayrı yayımlanır
+(H-19: tek toplam yazılmaz). Site metni (K-70) bu depoda değil `yulalab-com` deposundadır; orada
+elle sayı yazmama kuralı o depoda ayrı bekçi ister (bu PR'a dahil değil).
 
 ## Ne okunur
 
@@ -55,6 +62,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import validate_store_listing_limits as limits  # noqa: E402
 
 STORE_DIR = ROOT / "docs" / "store"
+README_PATH = ROOT / "README.md"
 COUNTER_PATH = ROOT / "tool" / "count_lessons.py"
 MIN_LANGUAGES = 14
 MIN_CLAIM = 3        # 1 ve 2 gürültü: kelime biçimleri ("bir", "اختباران")
@@ -182,6 +190,28 @@ def check_field_classification(fields) -> list[str]:
     return errors
 
 
+def check_prose(text: str, measured: dict, where: str) -> list[str]:
+    """YENİ-12: serbest metin (README) ders/test sayısını elle taşıyamaz.
+
+    Beklenen dizi [toplam ders, toplam test] metinde ≥3 tamsayılar içinde sırayla bulunmalı;
+    toplam derse ±NEAR içinde ama eşit olmayan tamsayı kırmızı (eski sayı). Başka sayılar
+    (duruş dersi, adım, dosya, dil) serbesttir.
+    """
+    expected = expected_sequences(measured)["total"]
+    values = claim_numbers(text)
+    if not is_subsequence(expected, values):
+        return [f"{where}: beklenen {expected} sırayla bulunamadı; metinde {values}"]
+    errors: list[str] = []
+    for v in values:
+        if v in expected:
+            continue
+        for e in expected:
+            if e >= NEAR_MIN_EXPECTED and abs(v - e) <= NEAR:
+                errors.append(f"{where}: {v} sayısı beklenen {e}'e yakın ama eşit değil (eski sayı mı?)")
+                break
+    return errors
+
+
 def check_all(listings: dict[str, dict], measured: dict) -> list[str]:
     errors = check_measurement(measured)
     if len(listings) < MIN_LANGUAGES:
@@ -191,6 +221,12 @@ def check_all(listings: dict[str, dict], measured: dict) -> list[str]:
     for lang in sorted(listings):
         errors += check_listing(listings[lang], measured, lang)
     return errors
+
+
+def check_readme(measured: dict) -> list[str]:
+    if not README_PATH.is_file():
+        return ["README.md yok (kapı kör olmasın)"]
+    return check_prose(README_PATH.read_text("utf-8"), measured, "README.md")
 
 
 def load_listings() -> dict[str, dict]:
@@ -244,6 +280,8 @@ def main() -> int:
     measured = measure()
     listings = load_listings()
     errors += check_all(listings, measured)
+    if not errors:
+        errors += check_readme(measured)
     if errors:
         for e in errors:
             print(f"⛔ {e}")
@@ -251,7 +289,7 @@ def main() -> int:
         return 1
     seqs = expected_sequences(measured)
     print(
-        f"✅ mağaza metni ↔ ders sayımı: {len(listings)} dil, toplam {measured['total'][0]} ders + "
+        f"✅ mağaza metni + README ↔ ders sayımı: {len(listings)} dil, toplam {measured['total'][0]} ders + "
         f"{measured['total'][1]} test, description {seqs['full']}"
     )
     return 0

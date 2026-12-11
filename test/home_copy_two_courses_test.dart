@@ -124,7 +124,7 @@ const Map<String, (String guitar, String ear)> _openCourseWords = {
   'id': ('gitar', 'pendengaran'),
   'pl': ('gitara', 'słuchu'),
   'hi': ('गिटार', 'कान'),
-  'zh-Hans': ('吉他', '听力'),
+  'zh-Hans': ('吉他', '练耳'),
 };
 
 // Latin, Arabic-Indic, Extended Arabic-Indic, Devanagari and full-width digits.
@@ -186,8 +186,10 @@ void main() {
       test('$tag ${entry.key}: does not talk about legal assurance', () {
         final text = _text(tag, entry.value);
         expect(
-          RegExp(r'legal|légal|yasal|güvence|hukuk|juríd|jurid|juridi|rechtlich|garant|法的|법적|hukum|\bprawn|कानूनी|法律|قانون', caseSensitive: false)
-              .hasMatch(text),
+          RegExp(
+            r'legal|légal|yasal|güvence|hukuk|juríd|jurid|juridi|rechtlich|garant|法的|법적|hukum|\bprawn|कानूनी|法律|قانون',
+            caseSensitive: false,
+          ).hasMatch(text),
           isFalse,
           reason: text,
         );
@@ -244,8 +246,14 @@ void main() {
       'retention.json#voiceRestNote':
           'OST-178 (UI owner): voice rest day sentence, open ticket',
     };
-    final enName = RegExp(r'\bvoice (course|rest)|\bpiano\b', caseSensitive: false);
-    final trName = RegExp(r'\bses (kursu|dinlenme)|piyano', caseSensitive: false);
+    final enName = RegExp(
+      r'\bvoice (course|rest)|\bpiano\b',
+      caseSensitive: false,
+    );
+    final trName = RegExp(
+      r'\bses (kursu|dinlenme)|piyano',
+      caseSensitive: false,
+    );
 
     Map<String, String> hits() {
       final out = <String, String>{};

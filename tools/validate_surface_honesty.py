@@ -46,7 +46,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from surface_context import (body_side_allowed, dart_hand_context,
+from surface_context import (body_side_allowed,
                              guarded_dart_contexts, hand_context, historical_body_report,
                              instructional_promise_word,
                              merged_dart_literals, paired_json_contexts,
@@ -757,7 +757,7 @@ NETWORK_DEPS_KNOWN_SAFE = {
     "camera": "0.12.2 ön kamera önizleme denetleyicisi; kaynakta ağ istemcisi yok (2026-11-04 tarama)",
     "camera_android_camerax": "0.7.6+1 CameraX köprüsü; kaynakta ağ istemcisi yok (2026-11-04 tarama)",
     "camera_avfoundation": "0.11.1 AVFoundation köprüsü; kaynakta ağ istemcisi yok, gizlilik manifesti boş (2026-11-04)",
-    "camera_platform_interface": "2.15.0 kamera platform sözleşmesi; I/O yok",
+    "camera_platform_interface": "2.15.1 kamera platform sözleşmesi; I/O yok (2026-12-04 tarama)",
     "camera_web": "0.3.5+7 tarayıcı getUserMedia katmanı; uygulama web'e sevk edilmez, ağ istemcisi yok",
     "cross_file": "0.3.5+5 XFile soyutlaması; yalnız web tipi blob: URL'sini yerel XMLHttpRequest ile okur — web sevki yok, ayna XFile üretmez",
     "flutter_plugin_android_lifecycle": "2.0.35 Android Lifecycle erişim köprüsü; I/O yok",
@@ -2044,9 +2044,6 @@ def main() -> int:
             violations.append(f'[dil şeması] {where}: EN/TR çifti eksik veya boş')
         if isinstance(node, dict):
             hand_scopes[asset] = hand_context(node)
-    dart_hands = {file: dart_hand_context(
-        strip_dart_comments(Path(file).read_text()), hand_scopes)
-                  for file in {f for f, _, _ in dart_raw}}
 
     # ── Kural A ──
     reviewed_status = reviewed_status_lines()
@@ -2452,7 +2449,7 @@ def main() -> int:
                 continue          # Historical reference uncertainty, no instruction.
             checked_h += 1
             asset = next((path for path in hand_scopes if where.startswith(path + '.')), None)
-            context = hand_scopes.get(asset) or dart_hands.get(where.split(':', 1)[0])
+            context = hand_scopes.get(asset)
             for match in BODY_SIDE.finditer(sentence):
                 if not body_side_allowed(context, match.group(0)):
                     violations.append(

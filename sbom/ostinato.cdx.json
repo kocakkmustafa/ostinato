@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:18a3d69e-21f9-5e73-a20b-80dbd124637c",
+ "serialNumber": "urn:uuid:5a25d5eb-10fe-5427-ab82-ccf844664642",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "828d2ef68df55e9f72a5f727db9f165ec1886ee9f9da970e53e57373a3383e00"
+    "value": "caab1d09e1f9881d9cf1121ae5cb0a1df4e5f4389b67218f561a8cd8e6a91b16"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -28,7 +28,7 @@
    },
    {
     "name": "ostinato:input-sha256:android/app/build.gradle.kts",
-    "value": "2540c5dc9a2357c91e97abe19dc36f67968caa66ef5ccfd09ffe382e8aa2418d"
+    "value": "6322ac7140e21703a11b90d0841c114fe9dbeac636537ed9d107084a7e2753cc"
    },
    {
     "name": "ostinato:input-sha256:android/build.gradle.kts",
@@ -40,11 +40,11 @@
    },
    {
     "name": "ostinato:input-sha256:android/gradle.properties",
-    "value": "f1b0f48087300a316e18f4bbc68ad75c670f2fcf8a5c707777041d8e7f1dacdd"
+    "value": "f843892528dcc7f55f383385db967191175a3167fdcb5beae2b6994dc8985a04"
    },
    {
     "name": "ostinato:input-sha256:rust/Cargo.lock",
-    "value": "a54676450a7142dbbd24c1c8ed0a09c528ea92baced169e0c1098556462e6932"
+    "value": "10e8ed1e9ebebac7fa16ba39b786c7c322abf87068d6beeaf22c1f87383e9618"
    },
    {
     "name": "ostinato:input-sha256:rust/third_party_licenses.json",
@@ -60,7 +60,7 @@
    },
    {
     "name": "ostinato:input-sha256:third_party/video_player_permit/video_player_android-2.12.2/android/build.gradle.kts",
-    "value": "f6e15b9ad612d0aefdafaee003984d63774b0916aac4b417d13ccbc32e817f00"
+    "value": "58efee3cdd3fea409402ad6e1a13d0c1ddf9d5e35488f8545e5663e9713bf2a0"
    },
    {
     "name": "ostinato:input-sha256:tool/fetch_pose_model.sh",
@@ -472,10 +472,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/camera_platform_interface@2.15.0",
+   "bom-ref": "pkg:pub/camera_platform_interface@2.15.1",
    "name": "camera_platform_interface",
-   "version": "2.15.0",
-   "purl": "pkg:pub/camera_platform_interface@2.15.0",
+   "version": "2.15.1",
+   "purl": "pkg:pub/camera_platform_interface@2.15.1",
    "scope": "required",
    "properties": [
     {
@@ -494,7 +494,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "b3083b183ef1daa408d5f0c98c8c7ac0325b490695fb4557ff4210fcf04c5984"
+     "content": "c22b8403d7925c6cc6a37fc0cf01f645c1400bdfb0e765f81373a3ac080d93e3"
     }
    ],
    "licenses": [
@@ -3114,10 +3114,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/permission_handler@12.0.3",
+   "bom-ref": "pkg:pub/permission_handler@13.0.2",
    "name": "permission_handler",
-   "version": "12.0.3",
-   "purl": "pkg:pub/permission_handler@12.0.3",
+   "version": "13.0.2",
+   "purl": "pkg:pub/permission_handler@13.0.2",
    "scope": "required",
    "properties": [
     {
@@ -3136,7 +3136,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "fe54465bcc62a4564c6e4db337bbaded6c0c0fa6e10487414436d163114784f6"
+     "content": "e6bcecadfe40df6b888141f23cbaf6ba6c3da49fb33f6ff887d060dd48544fbd"
     }
    ],
    "licenses": [
@@ -3149,10 +3149,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/permission_handler_android@13.0.1",
+   "bom-ref": "pkg:pub/permission_handler_android@14.1.1",
    "name": "permission_handler_android",
-   "version": "13.0.1",
-   "purl": "pkg:pub/permission_handler_android@13.0.1",
+   "version": "14.1.1",
+   "purl": "pkg:pub/permission_handler_android@14.1.1",
    "scope": "required",
    "properties": [
     {
@@ -3171,7 +3171,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "1e3bc410ca1bf84662104b100eb126e066cb55791b7451307f9708d4007350e6"
+     "content": "baf93fbf80008c240b2cf5e6d62e9495ea7727fe327444d135c44bfff9af6b6e"
     }
    ],
    "licenses": [
@@ -13266,10 +13266,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/serde_json@1.0.154",
+   "bom-ref": "pkg:cargo/serde_json@1.0.157",
    "name": "serde_json",
-   "version": "1.0.154",
-   "purl": "pkg:cargo/serde_json@1.0.154",
+   "version": "1.0.157",
+   "purl": "pkg:cargo/serde_json@1.0.157",
    "scope": "excluded",
    "properties": [
     {
@@ -13292,7 +13292,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
+     "content": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
     }
    ],
    "licenses": [
@@ -13310,10 +13310,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:cargo/sha2@0.11.1",
+   "bom-ref": "pkg:cargo/sha2@0.11.3",
    "name": "sha2",
-   "version": "0.11.1",
-   "purl": "pkg:cargo/sha2@0.11.1",
+   "version": "0.11.3",
+   "purl": "pkg:cargo/sha2@0.11.3",
    "scope": "excluded",
    "properties": [
     {
@@ -13336,7 +13336,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+     "content": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
     }
    ],
    "licenses": [

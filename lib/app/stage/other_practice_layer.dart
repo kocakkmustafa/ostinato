@@ -4,6 +4,7 @@ import '../app_locale.dart';
 import '../design/ostinato_theme.dart';
 import '../content.dart';
 import '../design/app_scope.dart';
+import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../ostinato_release_policy.dart';
 import '../screens/instrument_screen.dart';
 import '../screens/v1_home_copy.dart';
@@ -104,25 +105,32 @@ class OtherPracticeLayer extends StatelessWidget {
   Widget _row(String key, String label, VoidCallback onTap, {IconData? icon}) =>
       Semantics(
         button: true,
-        child: InkWell(
-          key: Key(key),
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 48),
-            child: Row(
-              children: <Widget>[
-                if (icon != null) ...<Widget>[
-                  Icon(icon, size: 20),
-                  const SizedBox(width: 8),
-                ],
-                Expanded(
-                  child: Text(
-                    label,
-                    style: hankenText(size: 15, weight: FontWeight.w500),
+        // OST-274: halka metni örtmesin; içerik yerinde (FocusBleed).
+        child: FocusBleed(
+          child: FocusRing(
+            child: InkWell(
+              key: Key(key),
+              onTap: onTap,
+              child: FocusBleed.inset(
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Row(
+                    children: <Widget>[
+                      if (icon != null) ...<Widget>[
+                        Icon(icon, size: 20),
+                        const SizedBox(width: 8),
+                      ],
+                      Expanded(
+                        child: Text(
+                          label,
+                          style: hankenText(size: 15, weight: FontWeight.w500),
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right),
+                    ],
                   ),
                 ),
-                const Icon(Icons.chevron_right),
-              ],
+              ),
             ),
           ),
         ),

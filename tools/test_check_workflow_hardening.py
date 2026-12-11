@@ -17,6 +17,7 @@ permissions:
   contents: read
 jobs:
   gates:
+    name: gates
     runs-on: ubuntu-24.04
     env:
       MOTION_CORE_RO_TOKEN: ${{{{ secrets.MOTION_CORE_RO_TOKEN }}}}
@@ -35,6 +36,7 @@ permissions:
   contents: read
 jobs:
   scan:
+    name: scan
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@{SHA}
@@ -47,7 +49,23 @@ jobs:
           ./osv-scanner scan -r .
       - name: gitleaks
         run: gitleaks git .
+      - name: l10n muafiyet testi
+        env:
+          GITLEAKS_BIN: ./gitleaks
+          GITLEAKS_REQUIRED: "1"
+        run: python3 tools/test_gitleaks_l10n_allowlist.py
 """
+
+#: OST-272 (KARAR H-48 + H-51): .gitleaks.toml'daki TEK izinli muafiyet (l10n katalog kimliği yanlış pozitifi).
+F_BLOCK = """[[allowlists]]
+description = "l10n katalogları: sıkışık biçimde bir sonraki mesaj kimliği generic-api-key sanılıyor (OST-272, H-51)"
+condition = "AND"
+targetRules = ["generic-api-key"]
+paths = ['''^assets/l10n/[^/]+\\.json$''']
+regexTarget = "secret"
+regexes = ['''^[0-9a-f]{16}$''']
+"""
+GITLEAKS_TOML = '[extend]\nuseDefault = true\n' + F_BLOCK
 
 GOOD_FILES = {
     ".github/workflows/checks.yml": GOOD_CHECKS,
@@ -55,7 +73,7 @@ GOOD_FILES = {
     ".github/dependabot.yml": 'version: 2\nupdates:\n  - package-ecosystem: "github-actions"\n    directory: "/"\n    schedule:\n      interval: "weekly"\n',
     ".github/CODEOWNERS": "* @owner\n",
     "SECURITY.md": "# Güvenlik\nGitHub üzerinden bildirin.\n",
-    ".gitleaks.toml": '[extend]\nuseDefault = true\n',
+    ".gitleaks.toml": GITLEAKS_TOML,
     "osv-scanner.toml": ('[[IgnoredVulns]]\nid = "GHSA-aaaa-bbbb-cccc"\neffectiveUntil = ' + UNTIL + '\n'
                          'reason = "paket=com.example:lib@1.2.3; bilet=OST-186; geçişli bağımlılık. '
                          'Kanıtlanmış erişilemez değil: uygulama kodunda saldırganın girdi verebileceği yol bulunmadı; '
@@ -252,14 +270,365 @@ class WorkflowHardeningTests(unittest.TestCase):
     def test_gitleaks_allowlist_without_description_is_red(self):
         bad = '[extend]\nuseDefault = true\n[[allowlists]]\npaths = ["x"]\n'
         self.assertRed(sabotage(".gitleaks.toml", "[extend]\nuseDefault = true\n", bad), "gerekçe")
+        # gerekçeli ikinci muafiyet de KIRMIZI: sayı tam 1 (OST-272, H-51) — gerekçe tek başına yetmez
         ok = bad + 'description = "Sahte anahtar örneği içeren test verisi"\n'
-        self.assertEqual(sabotage(".gitleaks.toml", "[extend]\nuseDefault = true\n", ok), [])
+        self.assertRed(sabotage(".gitleaks.toml", "[extend]\nuseDefault = true\n", ok), "tam 1")
+
+    # --- OST-272 (H-51): l10n muafiyeti TEK ve DAR; genişletilirse KIRMIZI (testler iletiye bağlı, kural numarasına değil) ---
+    def toml(self, text):
+        files = dict(GOOD_FILES)
+        files[".gitleaks.toml"] = text
+        return run(files)
+
+    def test_gitleaks_l10n_exemption_exact_form_is_green(self):
+        self.assertEqual(self.toml(GITLEAKS_TOML), [])
+
+    def test_gitleaks_exemption_count_must_be_exactly_one(self):
+        self.assertRed(self.toml('[extend]\nuseDefault = true\n'), "tam 1")            # sıfır
+        self.assertRed(self.toml(GITLEAKS_TOML + "\n" + F_BLOCK), "tam 1")             # iki (aynı)
+        second = F_BLOCK.replace("^assets/l10n", "^other")
+        self.assertRed(self.toml(GITLEAKS_TOML + "\n" + second), "tam 1")              # iki (farklı)
+        self.assertRed(self.toml(GITLEAKS_TOML + '\n[allowlist]\ndescription = "küresel muafiyet gerekçesi"\npaths = ["x"]\n'),
+                       "tam 1")                                                         # küresel [allowlist]
+
+    def test_gitleaks_exemption_must_be_root_allowlists_table(self):
+        nested = ('[extend]\nuseDefault = true\n[[rules]]\nid = "x"\nregex = "y"\n[[rules.allowlists]]\n'
+                  + F_BLOCK.split("\n", 1)[1])
+        problems = self.toml(nested)
+        self.assertTrue(any("kök" in p or "beklenmeyen üst düzey" in p for p in problems), problems)
+
+    def test_every_field_of_the_exemption_is_pinned(self):
+        cases = {
+            "`paths`": [("^assets/l10n/[^/]+\\.json$", ".*"),                  # her yol
+                        ("^assets/l10n/[^/]+\\.json$", "^assets/l10n/.+\\.json$"),  # alt dizin
+                        ("^assets/l10n/[^/]+\\.json$", "assets/l10n/[^/]+\\.json")],  # uçlar kalktı
+            "`regexes`": [("^[0-9a-f]{16}$", "[0-9a-f]{16}"),                  # uçlar kalktı
+                          ("^[0-9a-f]{16}$", "^[0-9a-f]{16,}$"),               # 17+ hane
+                          ("^[0-9a-f]{16}$", "^[0-9a-fA-F]{16}$"),             # büyük harf
+                          ("^[0-9a-f]{16}$", ".*")],
+            "`targetRules`": [('["generic-api-key"]', '["generic-api-key", "aws-access-token"]'),
+                              ('["generic-api-key"]', '[]')],
+            "`condition`": [('condition = "AND"', 'condition = "OR"'), ('condition = "AND"\n', "")],
+            "`regexTarget`": [('regexTarget = "secret"', 'regexTarget = "line"'), ('regexTarget = "secret"\n', "")],
+        }
+        for needle, edits in cases.items():
+            for old, new in edits:
+                self.assertIn(old, GITLEAKS_TOML, old)
+                self.assertRed(self.toml(GITLEAKS_TOML.replace(old, new)), needle)
+
+    def test_gitleaks_exemption_extra_fields_and_sections_are_red(self):
+        for extra in ('commits = ["abc"]\n', 'stopwords = ["x"]\n', 'foo = 1\n'):
+            self.assertRed(self.toml(GITLEAKS_TOML + extra), "beklenmeyen alan")
+        self.assertRed(self.toml(GITLEAKS_TOML.replace("useDefault = true", "useDefault = true\ndisabledRules = ['generic-api-key']")),
+                       "extend")
+        self.assertRed(self.toml(GITLEAKS_TOML.replace("useDefault = true", "useDefault = false")), "extend")
+        self.assertRed(self.toml(GITLEAKS_TOML + '\n[[rules]]\nid = "x"\nregex = "y"\n'), "üst düzey")
+
+    # --- OST-272 (H-51): l10n muafiyet testi CI'da ATLANMADAN koşar (gitleaks ikilisi yalnız security.yml `gitleaks` işinde) ---
+    STEP = ("      - name: l10n muafiyet testi\n        env:\n          GITLEAKS_BIN: ./gitleaks\n"
+            "          GITLEAKS_REQUIRED: \"1\"\n        run: python3 tools/test_gitleaks_l10n_allowlist.py\n")
+
+    def test_gitleaks_l10n_test_step_is_required_in_ci(self):
+        self.assertRed(sabotage(".github/workflows/security.yml", self.STEP, ""), "muafiyet testi")
+
+    def test_gitleaks_l10n_test_step_must_come_after_the_scan(self):
+        scan_step = "      - name: gitleaks\n        run: gitleaks git .\n"
+        self.assertRed(sabotage(".github/workflows/security.yml", scan_step + self.STEP, self.STEP + scan_step), "SONRA")
+
+    def test_gitleaks_l10n_test_step_must_fail_when_binary_is_missing(self):
+        self.assertRed(sabotage(".github/workflows/security.yml", "          GITLEAKS_REQUIRED: \"1\"\n", ""),
+                       "GITLEAKS_REQUIRED")
+        self.assertRed(sabotage(".github/workflows/security.yml", "GITLEAKS_REQUIRED: \"1\"", "GITLEAKS_REQUIRED: \"0\""),
+                       "GITLEAKS_REQUIRED")
+        self.assertRed(sabotage(".github/workflows/security.yml", "          GITLEAKS_BIN: ./gitleaks\n", ""), "GITLEAKS_BIN")
+
+    def test_gitleaks_l10n_test_step_cannot_be_swallowed(self):
+        run_line = "        run: python3 tools/test_gitleaks_l10n_allowlist.py\n"
+        self.assertRed(sabotage(".github/workflows/security.yml", run_line, run_line.rstrip("\n") + " || true\n"), "|| true")
+        self.assertRed(sabotage(".github/workflows/security.yml", run_line, "        continue-on-error: true\n" + run_line),
+                       "continue-on-error")
+
+    def test_gitleaks_l10n_test_step_cannot_be_neutralised(self):
+        """Gözden geçiren bulgusu (orta): adım var ama fiilen etkisiz (koşul, yankı, geçersiz ikili yolu) → KIRMIZI."""
+        sec = ".github/workflows/security.yml"
+        run_line = "        run: python3 tools/test_gitleaks_l10n_allowlist.py\n"
+        self.assertRed(sabotage(sec, run_line, "        if: ${{ false }}\n" + run_line), "`if:`")
+        self.assertRed(sabotage(sec, run_line, "        if: github.event_name == 'push'\n" + run_line), "`if:`")
+        self.assertRed(sabotage(sec, run_line, "        run: echo tools/test_gitleaks_l10n_allowlist.py\n"), "`run`")
+        self.assertRed(sabotage(sec, run_line, "        run: python3 -c pass # tools/test_gitleaks_l10n_allowlist.py\n"), "`run`")
+        self.assertRed(sabotage(sec, "GITLEAKS_BIN: ./gitleaks", "GITLEAKS_BIN: /nonexistent/gitleaks"), "GITLEAKS_BIN")
+
+    def test_commented_out_gitleaks_l10n_test_step_does_not_count(self):
+        commented = "".join("      # " + l.lstrip() + "\n" if i == 0 else "      # " + l.lstrip() + "\n"
+                            for i, l in enumerate(self.STEP.splitlines()))
+        self.assertRed(sabotage(".github/workflows/security.yml", self.STEP, commented), "muafiyet testi")
+
+    # --- OST-269 (H-45): pub önbelleği adımında `restore-keys` yedeği YASAK -------------------------------
+    # Core (motion-core) git pin'i değişince önek yedeği eski ~/.pub-cache'i geri yükler; yeni pin orada yoksa
+    # `flutter pub get --enforce-lockfile` çıkış 65 verir (#274 tanılaması). Yalnız kilit özetleri birebir aynıysa
+    # geri yükleme (tam anahtar) güvenlidir. Pub'la ilgisiz önbelleklerde (rust-hook-*) yedek bu bilette serbest.
+    PUB_STEP = (
+        "      - name: Pub önbelleği\n"
+        "        uses: actions/cache@{sha}\n"
+        "        with:\n"
+        "          path: ~/.pub-cache\n"
+        "          key: pub-${{{{ runner.os }}}}-${{{{ hashFiles('**/pubspec.lock') }}}}\n"
+    )
+    PUB_FALLBACK = "          restore-keys: |\n            pub-${{ runner.os }}-\n"
+    RUST_STEP = (
+        "      - name: Rust hook önbelleği\n"
+        "        uses: actions/cache@{sha}\n"
+        "        with:\n"
+        "          path: .dart_tool/hooks_runner/shared/ostinato\n"
+        "          key: rust-hook-gates-${{{{ runner.os }}}}-${{{{ hashFiles('rust/Cargo.lock') }}}}\n"
+        "          restore-keys: |\n"
+        "            rust-hook-gates-${{{{ runner.os }}}}-\n"
+    )
+
+    def _with_steps(self, *steps):
+        files = dict(GOOD_FILES)
+        files[".github/workflows/checks.yml"] = GOOD_CHECKS + "".join(s.format(sha=SHA) for s in steps)
+        return files
+
+    def test_pub_cache_exact_key_without_fallback_is_green(self):
+        self.assertEqual(run(self._with_steps(self.PUB_STEP)), [])
+
+    def test_pub_cache_with_restore_keys_is_red(self):
+        files = self._with_steps(self.PUB_STEP + self.PUB_FALLBACK.replace("{", "{{").replace("}", "}}"))
+        problems = run(files)
+        self.assertRed(problems, "pub önbelleği")
+        self.assertRed(problems, "restore-keys")
+
+    def test_pub_cache_restore_keys_is_red_in_every_path_spelling(self):
+        fallback = self.PUB_FALLBACK.replace("{", "{{").replace("}", "}}")
+        for old in ("path: ~/.pub-cache\n", "path: '~/.pub-cache'\n", 'path: "~/.pub-cache/"\n',
+                    "path: |\n            ~/.pub-cache\n            ~/.cargo/registry\n"):
+            step = self.PUB_STEP.replace("path: ~/.pub-cache\n", old)
+            self.assertRed(run(self._with_steps(step + fallback)), "restore-keys")
+
+    def test_pub_cache_restore_keys_before_path_is_red(self):
+        step = (
+            "      - name: Pub önbelleği\n"
+            "        uses: actions/cache@{sha}\n"
+            "        with:\n"
+            "          restore-keys: pub-linux-\n"
+            "          key: pub-x\n"
+            "          path: ~/.pub-cache\n"
+        )
+        self.assertRed(run(self._with_steps(step)), "restore-keys")
+
+    def test_restore_keys_of_other_caches_stays_green(self):
+        self.assertEqual(run(self._with_steps(self.RUST_STEP)), [])
+        # bitişik adım: pub adımı yedeksiz, hemen ardındaki Rust adımı yedekli → yedek pub'a SAYILMAZ
+        self.assertEqual(run(self._with_steps(self.PUB_STEP, self.RUST_STEP)), [])
+
+    def test_commented_out_pub_restore_keys_does_not_count(self):
+        step = self.PUB_STEP + "          # restore-keys: |\n          #   pub-${{{{ runner.os }}}}-\n"
+        self.assertEqual(run(self._with_steps(step)), [])
+
+    def test_real_tree_pub_caches_have_no_restore_keys(self):
+        for p in sorted((g.ROOT / ".github" / "workflows").glob("*.yml")):
+            rel = p.relative_to(g.ROOT).as_posix()
+            hits = [m for m in g.check_workflow(rel, p.read_text(encoding="utf-8")) if "restore-keys" in m[1]]
+            self.assertEqual(hits, [], rel)
+
+    # --- OST-267: Gradle önbelleği (kural 9) ve ağ yeniden denemesi YALNIZ ön-çözme adımında (kural 10) ---------
+    # Önbellek: tam anahtar (restore-keys YOK; OST-269/H-45 dersi: önek yedeği bayat bağımlılık geri yükler), anahtar
+    # Gradle sarmalayıcı sürümü + kilit + .kts + Flutter sürümünü kapsar. Yeniden deneme: derleme/test komutu SARILMAZ;
+    # yalnız `ciResolveAll` ön-çözme adımında (test/derleme kırmızısı yeşile dönemesin).
+    GRADLE_STEP = (
+        "      - name: Gradle önbelleği\n"
+        "        uses: actions/cache@{sha}\n"
+        "        with:\n"
+        "          path: |\n"
+        "            ~/.gradle/caches/modules-2\n"
+        "            ~/.gradle/wrapper/dists\n"
+        "          key: gradle-${{{{ runner.os }}}}-flutter-3.47.9-${{{{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', "
+        "'android/**/*.gradle.kts', 'android/gradle.properties', '**/pubspec.lock') }}}}\n"
+    )
+    FLUTTER_STEP = (
+        "      - uses: subosito/flutter-action@{sha}\n"
+        "        with:\n"
+        "          flutter-version: 3.47.9\n"
+        "          channel: stable\n"
+    )
+    RESOLVE_STEP = (
+        "      - name: Gradle bağımlılıkları ön-çözme\n"
+        "        run: |\n"
+        "          python3 tools/ci_net_retry.py -- android/gradlew -p android -I ../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain\n"
+    )
+
+    def _gradle(self, *extra, step=None):
+        return run(self._with_steps(self.FLUTTER_STEP, step or self.GRADLE_STEP, *extra))
+
+    def test_gradle_cache_exact_key_is_green(self):
+        self.assertEqual(self._gradle(), [])
+
+    def test_gradle_cache_with_restore_keys_is_red(self):
+        fallback = "          restore-keys: |\n            gradle-${{{{ runner.os }}}}-\n"
+        for path_spelling in ("~/.gradle/caches/modules-2", "~/.gradle/wrapper/dists", "~/.gradle"):
+            step = self.GRADLE_STEP.replace("~/.gradle/caches/modules-2", path_spelling) + fallback
+            problems = self._gradle(step=step)
+            self.assertRed(problems, "Gradle önbelleği")
+            self.assertRed(problems, "restore-keys")
+
+    def test_gradle_cache_key_must_cover_wrapper_lock_kts_and_flutter_version(self):
+        for drop in ("android/gradle/wrapper/gradle-wrapper.properties", "**/pubspec.lock", "android/**/*.gradle.kts",
+                     "flutter-3.47.9"):
+            step = self.GRADLE_STEP.replace(drop, "x")
+            self.assertRed(self._gradle(step=step), drop.split("/")[-1].replace("flutter-", ""))
+
+    def test_android_job_without_gradle_cache_step_is_red(self):
+        files = dict(GOOD_FILES)
+        files[".github/workflows/checks.yml"] = GOOD_CHECKS + (
+            "  android-release-build:\n    name: android-release-build\n    runs-on: ubuntu-24.04\n    steps:\n"
+            "      - uses: actions/checkout@" + SHA + "\n")
+        self.assertRed(run(files), "android-release-build")
+        files[".github/workflows/checks.yml"] += self.GRADLE_STEP.format(sha=SHA)
+        self.assertEqual(run(files), [])
+
+    def test_real_tree_gradle_cache_is_exact_key_only(self):
+        text = (g.ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8")
+        self.assertIn(".gradle/caches/modules-2", text, "android işinde Gradle önbellek adımı yok")
+        self.assertEqual([m for m in g.check_workflow(".github/workflows/checks.yml", text) if "Gradle" in m[1]], [])
+
+    def test_ci_net_retry_on_the_resolve_step_is_green(self):
+        self.assertEqual(run(self._with_steps(self.RESOLVE_STEP)), [])
+
+    def test_ci_net_retry_on_build_or_test_steps_is_red(self):
+        for cmd in ("flutter build appbundle --release -PallowDebugSigning=true",
+                    "cd android; ./gradlew :app:testDebugUnitTest --console=plain",
+                    "flutter test", "./gradlew assembleRelease", "./gradlew :app:bundleRelease"):
+            step = ("      - name: ekstra\n        run: python3 tools/ci_net_retry.py -- " + cmd + "\n")
+            self.assertRed(run(self._with_steps(step)), "ön-çözme")
+
+    def test_ci_net_retry_wrapping_resolve_plus_build_in_one_step_is_red(self):
+        step = self.RESOLVE_STEP + "          flutter build appbundle --release\n"
+        self.assertRed(run(self._with_steps(step)), "ön-çözme")
+
+    def test_ci_net_retry_is_allow_listed_to_the_exact_resolve_command(self):
+        # Hakem bulgusu: kara liste `ciResolveAll build` / `dart test` / sahte echo'yu kaçırırdı.
+        base = "python3 tools/ci_net_retry.py -- android/gradlew -p android -I ../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain"
+        for bad in (base + " build", base + " test", base + " lint", base + " --continue",
+                    "python3 tools/ci_net_retry.py -- gradle build ciResolveAll",
+                    "python3 tools/ci_net_retry.py -- dart test # ciResolveAll\n          echo ciResolveAll",
+                    base.replace("android/gradlew", "./gradlew")):
+            step = "      - name: ekstra\n        run: |\n          " + bad + "\n"
+            self.assertRed(run(self._with_steps(step)), "ön-çözme")
+
+    def test_ci_net_retry_without_resolve_task_is_red(self):
+        step = ("      - name: ekstra\n        run: python3 tools/ci_net_retry.py -- android/gradlew -p android tasks\n")
+        self.assertRed(run(self._with_steps(step)), "ciResolveAll")
+
+    def test_ci_net_retry_in_a_comment_does_not_count(self):
+        step = "      - name: ekstra\n        run: |\n          # python3 tools/ci_net_retry.py -- flutter build appbundle\n          echo ok\n"
+        self.assertEqual(run(self._with_steps(step)), [])
+
+    def test_real_tree_ci_net_retry_only_in_pre_resolve(self):
+        text = (g.ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8")
+        self.assertIn("ci_net_retry.py", text, "ön-çözme adımı yok")
+        self.assertEqual([m for m in g.check_workflow(".github/workflows/checks.yml", text) if "ön-çözme" in m[1]], [])
 
     def test_security_workflow_must_scan_verify_and_see_history(self):
         self.assertRed(sabotage(".github/workflows/security.yml", "gitleaks git .", "echo skip"), "gitleaks")
         self.assertRed(sabotage(".github/workflows/security.yml", "osv-scanner", "tarayici"), "osv-scanner")
         self.assertRed(sabotage(".github/workflows/security.yml", "sha256sum -c", "echo"), "SHA-256")
         self.assertRed(sabotage(".github/workflows/security.yml", "fetch-depth: 0", "fetch-depth: 1"), "fetch-depth")
+
+    # --- OST-256 (a), KARAR H-41/H-50: her işin görünen adı = iş anahtarı, sabit kısa ad (kural "iş adı") -----------
+    # Neden: görünen ad bilet/sürüm numarası taşırsa ad değişince zorunlu-kontrol bağlamı kırılır. Ad = iş anahtarı:
+    # küçük harf, ASCII, en çok 24 karakter, tırnaksız tek biçim. Kural TÜM işlere uygulanır (PR'da koşmayan `mut-a` dahil).
+    # Testler kural numarasına değil iletiye (`iş adı:`) bağlıdır (OST-267 ile numara çakışması: kim önce birleşirse).
+    EXPECTED_JOBS = {
+        ".github/workflows/checks.yml": {"gates", "gates-py", "android-release-build", "ios-release-build", "rust-r0"},
+        ".github/workflows/commit-kimligi.yml": {"commit-kimligi"},
+        ".github/workflows/licenses.yml": {"licenses"},
+        ".github/workflows/security.yml": {"osv", "gitleaks"},
+        ".github/workflows/dead-code.yml": {"dead-code"},
+        ".github/workflows/gates-heavy.yml": {"mut-a"},
+    }
+
+    def _named(self, old, new):
+        return sabotage(".github/workflows/checks.yml", old, new)
+
+    def test_real_tree_every_job_has_its_key_as_name(self):
+        # Ne eksik ne fazla iş: boş tarama yeşil sayılmasın (11 iş / 6 dosya).
+        seen = {}
+        for p in sorted((g.ROOT / ".github" / "workflows").glob("*.yml")):
+            rel = p.relative_to(g.ROOT).as_posix()
+            text = p.read_text(encoding="utf-8")
+            self.assertEqual(g.job_name_problems(rel, text), [], rel)
+            seen[rel] = set(g.job_names(text))
+        self.assertEqual(seen, self.EXPECTED_JOBS)
+        for rel in self.EXPECTED_JOBS:
+            names = g.job_names((g.ROOT / rel).read_text(encoding="utf-8"))
+            for key, values in names.items():
+                self.assertEqual(values, [key], (rel, key))
+
+    def test_job_without_name_is_red(self):
+        self.assertRed(self._named("  gates:\n    name: gates\n", "  gates:\n"), "iş adı:")
+
+    def test_job_name_with_ticket_version_or_text_is_red(self):
+        for bad in ("gates (OST-123)", "gates 4.4.5", "analyze + testler", "Gates", "gates_",
+                    "g" * 25, "-gates", "gates: x"):
+            problems = self._named("    name: gates\n", f"    name: {bad}\n")
+            self.assertRed(problems, "iş adı:")
+
+    def test_job_key_itself_must_be_a_short_lowercase_name(self):
+        # Ad = anahtar olsa bile biçim kuralı geçerli: büyük harf, alt çizgi, 25+ karakter anahtar kırmızı.
+        for key in ("Gates", "gates_py", "g" * 25, "-gates"):
+            problems = self._named("  gates:\n    name: gates\n", f"  {key}:\n    name: {key}\n")
+            self.assertRed(problems, "iş adı:")
+        self.assertEqual(self._named("  gates:\n    name: gates\n", "  " + "g" * 24 + ":\n    name: " + "g" * 24 + "\n"), [])
+
+    def test_job_name_must_equal_the_job_key(self):
+        self.assertRed(self._named("    name: gates\n", "    name: gates-py\n"), "iş adı:")
+        self.assertRed(self._named("    name: gates\n", "    name: kapilar\n"), "iş adı:")
+
+    def test_job_name_matching_its_key_is_green(self):
+        self.assertEqual(self._named("    name: gates\n", "    name: gates   # açıklama\n"), [])
+
+    def test_quoted_job_name_is_red(self):
+        # Tek biçim: tırnaksız. Tırnaklı ad (eşit olsa bile) ihlal: iki yazım iki ayrı denetim yolu demek.
+        for quoted in ('"gates"', "'gates'"):
+            self.assertRed(self._named("    name: gates\n", f"    name: {quoted}\n"), "iş adı:")
+
+    def test_duplicate_job_name_line_is_red(self):
+        self.assertRed(self._named("    name: gates\n", "    name: gates\n    name: gates\n"), "iş adı:")
+
+    def test_step_level_name_is_not_a_job_name(self):
+        # Adım düzeyi `- name:` (6 boşluk) iş adı SAYILMAZ: adsız işe adım adı eklemek kuralı karşılamaz.
+        problems = self._named("  gates:\n    name: gates\n    runs-on: ubuntu-24.04\n",
+                               "  gates:\n    runs-on: ubuntu-24.04\n")
+        self.assertRed(problems, "iş adı:")
+        files = dict(GOOD_FILES)
+        files[".github/workflows/checks.yml"] = GOOD_CHECKS.replace("    name: gates\n", "") \
+            + "      - name: gates\n        run: echo ok\n"
+        self.assertRed(run(files), "iş adı:")
+
+    def test_name_inside_nested_block_is_not_a_job_name(self):
+        nested = GOOD_CHECKS.replace("    name: gates\n", "") + "    strategy:\n      name: gates\n"
+        files = dict(GOOD_FILES)
+        files[".github/workflows/checks.yml"] = nested
+        self.assertRed(run(files), "iş adı:")
+
+    def test_commented_out_job_name_does_not_count(self):
+        self.assertRed(self._named("    name: gates\n", "    # name: gates\n"), "iş adı:")
+
+    def test_unrecognised_job_key_form_is_red(self):
+        # Tırnaklı iş anahtarı satır kalıbının dışında kalıp sessizce atlanamaz.
+        self.assertRed(self._named("  gates:\n    name: gates\n", '  "gates":\n    name: gates\n'), "iş adı:")
+
+    def test_rule_applies_to_every_job_in_every_workflow_file(self):
+        # İkinci iş adsız → yalnız o iş kırmızı; iş akışı dosyasındaki ilk iş yeşil kalır.
+        files = dict(GOOD_FILES)
+        files[".github/workflows/checks.yml"] = GOOD_CHECKS + "  ek-is:\n    runs-on: ubuntu-24.04\n    steps:\n      - run: echo\n"
+        problems = run(files)
+        self.assertRed(problems, "iş adı: `ek-is`")
+        self.assertFalse(any("iş adı: `gates`" in p for p in problems), problems)
+        files = dict(GOOD_FILES)
+        files[".github/workflows/security.yml"] = GOOD_SECURITY.replace("    name: scan\n", "")
+        self.assertRed(run(files), "security.yml")
 
 
 if __name__ == "__main__":

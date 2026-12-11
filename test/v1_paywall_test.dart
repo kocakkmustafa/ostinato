@@ -130,13 +130,13 @@ void main() {
         V1PracticeListScreen(
           catalog: Future.value(course),
           progressFactory: (_) => _NoProgress(),
-          // The S1 test cleared by self-check opens module 5 "not measured".
+          // The S1 test passed (measured) opens module 5.
           checksFactory: (_) => _Checks(
             checks ??
                 {
                   'gtr-s1-test': V1LessonCheck(
                     lessonId: 'gtr-s1-test',
-                    evidence: V1CheckEvidence.selfReport,
+                    evidence: V1CheckEvidence.testPass,
                     at: DateTime.utc(2026, 11, 2),
                   ),
                 },
@@ -207,7 +207,7 @@ void main() {
       final state = V1CourseState(course, const {}, {
         'gtr-s1-test': V1LessonCheck(
           lessonId: 'gtr-s1-test',
-          evidence: V1CheckEvidence.selfReport,
+          evidence: V1CheckEvidence.testPass,
           at: DateTime.utc(2026, 11, 2),
         ),
       });

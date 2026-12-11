@@ -18,8 +18,9 @@ permissions:
   contents: read
 
 jobs:
+  # osv-scanner (pub, Cargo, SBOM'daki Maven/CocoaPods kilitleri).
   osv:
-    name: osv-scanner (pub, Cargo, SBOM'daki Maven/CocoaPods kilitleri)
+    name: osv
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
@@ -37,8 +38,9 @@ jobs:
       - name: Açık taraması (muafiyetler osv-scanner.toml'da gerekçeli ve süreli)
         run: ./osv-scanner scan -r --config=osv-scanner.toml .
 
+  # gitleaks (tüm git geçmişi).
   gitleaks:
-    name: gitleaks (tüm git geçmişi)
+    name: gitleaks
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
@@ -56,3 +58,12 @@ jobs:
 
       - name: "Sır taraması (bulunan değer günlüğe yazılmaz: --redact)"
         run: ./gitleaks git --no-banner --redact --config .gitleaks.toml --exit-code 1 .
+
+      # OST-272 (H-51): .gitleaks.toml'daki TEK l10n muafiyetinin (yalnız generic-api-key, yalnız assets/l10n/<tag>.json VE değer
+      # `^[0-9a-f]{16}$`) gerçek bir sırrı saklamadığını gerçek gitleaks ikilisiyle sınar. gitleaks ikilisi yalnız bu işte var
+      # (gates-py'de yok: orada bu test atlanır) → YETKİLİ KOŞU BURASIDIR. GITLEAKS_REQUIRED=1: ikili yoksa ATLAMAZ, KIRMIZI olur.
+      - name: "l10n muafiyet testi (yetkili koşu; ikili yoksa KIRMIZI)"
+        env:
+          GITLEAKS_BIN: ./gitleaks
+          GITLEAKS_REQUIRED: "1"
+        run: python3 tools/test_gitleaks_l10n_allowlist.py

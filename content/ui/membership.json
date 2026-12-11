@@ -1,5 +1,5 @@
 {
-  "$about": "Ostinato membership page copy (lib/app/membership_copy.dart): the reason shown when a signed-out user chooses a plan or restores purchases, and the store refund guide (OST-230). All 14 catalogs carry these pairs.",
+  "$about": "Ostinato membership page copy (lib/app/membership_copy.dart): the reason shown when a signed-out user chooses a plan or restores purchases, and the store refund guide (OST-230), and the date an active membership is valid until (OST-077). All 14 catalogs carry these pairs.",
   "messages": [
     {
       "id": "signInFirst",
@@ -15,6 +15,11 @@
       "id": "refundLink",
       "en": "Request a refund in the store",
       "tr": "Mağazada iade iste"
+    },
+    {
+      "id": "validUntil",
+      "en": "Your membership is valid until {v0}.",
+      "tr": "Üyeliğin {v0} tarihine kadar geçerli."
     }
   ]
 }

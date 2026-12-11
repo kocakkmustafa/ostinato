@@ -12,8 +12,10 @@ permissions:
   contents: read
 
 jobs:
+  # Dart/Flutter kapıları: analyze + app/audio/posture testleri (OST-P0-004).
+  # Görünen kontrol adı = iş anahtarı (OST-256, KARAR H-41); açıklama yorumda.
   gates:
-    name: analyze + app/audio/posture tests (OST-P0-004)
+    name: gates
     # Bu iş 2026-08-19'a kadar hiç yoktu — repo hiçbir CI koşturmuyordu
     # (roadmap baseline'ında adıyla kayıtlı). Yapı jablab/gravita/lissom'un
     # `.github/workflows/checks.yml`sinden ADAPTE edildi, icat edilmedi —
@@ -55,13 +57,11 @@ jobs:
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            pub-${{ runner.os }}-
 
       # subosito/flutter-action v2 (SHA ile sabitli; etiket 2026-12-03'te bu commit'e çözüldü)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
-          flutter-version: 3.47.5
+          flutter-version: 3.47.9
           channel: stable
 
       - name: Poz modeli (pinli SHA-256 doğrulamalı)
@@ -92,11 +92,6 @@ jobs:
         # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
         run: (cd rust && rustup toolchain install)
 
-      - name: Gitar v2l kaynak kimliği (oynatma kapalı)
-        run: |
-          python3 -m unittest discover -s tool -p 'test_*source_projection.py'
-          python3 tool/check_v2l_source_projection.py --check
-
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini)
         # hook/build.dart rust/'ı `.dart_tool/hooks_runner/shared/ostinato`
         # altında derler (rust/target DEĞİL). Anahtar: kilit + araç zinciri + kaynak.
@@ -119,8 +114,19 @@ jobs:
         run: |
           python3 -m unittest discover -s tool -p 'test_curriculum_lint.py'
           python3 tool/curriculum_lint.py --check
+          python3 -m unittest discover -s tool -p 'test_lesson_tool.py'
+          python3 tool/lesson_tool.py check
           python3 -m unittest discover -s tool -p 'test_build_message_ids.py'
           python3 tool/build_message_ids.py --check
+
+      # YENİ-11: PR'ın eklediği her ders için altı kanıt (sayım, erişim, alıştırma, hak, etiket,
+      # dil); çıktı iş günlüğünde, çıkış kodu kanıtlara bağlı. Aday SHA = bu işin HEAD'i
+      # (imza yok: imzalı aday Evre 4'te).
+      - name: Yeni ders kanıtı (evidence)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 tool/lesson_tool.py evidence --added-since "origin/$BASE_REF" --sha "$(git rev-parse HEAD)"
 
       - name: Gizlilik beyanı ve kanıt özeti
         run: |
@@ -179,8 +185,9 @@ jobs:
           python3 tools/check_coverage.py ostinato_audio packages/ostinato_audio/coverage/lcov.info --diff "origin/${BASE_REF}"
           python3 tools/check_coverage.py ostinato_posture packages/ostinato_posture/coverage/lcov.info --diff "origin/${BASE_REF}"
 
+  # Python kapıları — hızlı küme (run_gates.sh --set py; OST-117).
   gates-py:
-    name: Python kapıları — hızlı küme (run_gates.sh --set py; OST-117)
+    name: gates-py
     # Her PR + main push. Flutter/Dart gerekmez (saf Python kapıları, ~5 dk).
     # Commit kancası (tool/install_hooks.sh) bu kümeyi + Dart kümesini koşar.
     runs-on: ubuntu-26.04
@@ -195,8 +202,9 @@ jobs:
       - name: Python kapıları (CI kipi, HOME ve build bağlantısı yok)
         run: bash tools/run_gates.sh --set py --ci
 
+  # Android release build — kod yolu kanıtı, İMZALI YAYIN DEĞİL (OST-P0-004).
   android-release-build:
-    name: Android release build — kod yolu kanıtı, İMZALI YAYIN DEĞİL (OST-P0-004)
+    name: android-release-build
     runs-on: ubuntu-26.04
     timeout-minutes: 18
     env:
@@ -211,13 +219,11 @@ jobs:
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            pub-${{ runner.os }}-
 
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
-          flutter-version: 3.47.5
+          flutter-version: 3.47.9
           channel: stable
 
       - name: Poz modeli (pinli SHA-256 doğrulamalı)
@@ -236,11 +242,6 @@ jobs:
         # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
         run: (cd rust && rustup toolchain install)
 
-      - name: Gitar v2l kaynak kimliği (oynatma kapalı)
-        run: |
-          python3 -m unittest discover -s tool -p 'test_*source_projection.py'
-          python3 tool/check_v2l_source_projection.py --check
-
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini; 3 ABI)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -248,6 +249,43 @@ jobs:
           key: rust-hook-android-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
           restore-keys: |
             rust-hook-android-${{ runner.os }}-
+
+      - name: Gradle önbelleği (OST-267 — YALNIZ tam anahtar, restore-keys YOK)
+        id: gradle-cache
+        # Gradle sürümü (sarmalayıcı özelliği) + kilit + *.gradle.kts + Flutter sürümü anahtarda; biri değişince önbellek
+        # YENİDEN kurulur. Önek yedeği (restore-keys) bilerek yok: bayat bağımlılık geri yükler (OST-269/H-45 dersi;
+        # tools/check_workflow_hardening.py kural 9 bunu her koşuda denetler). Yalnız indirilen bağımlılıklar ve Gradle
+        # dağıtımı saklanır (derleme çıktısı değil).
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-flutter-3.47.9-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/**/*.gradle.kts', 'android/gradle.properties', '**/pubspec.lock') }}
+
+      - name: Gradle önbelleği durumu (ıska/isabet günlüğü)
+        env:
+          GRADLE_CACHE_HIT: ${{ steps.gradle-cache.outputs.cache-hit }}
+        run: |
+          echo "gradle-cache-hit=${GRADLE_CACHE_HIT:-false}"
+          if [ -d ~/.gradle/caches/modules-2 ]; then
+            du -sm ~/.gradle/caches/modules-2 ~/.gradle/wrapper/dists
+          else
+            echo "gradle önbelleği boş (ıska): bu koşu dolduracak"
+          fi
+
+      - name: Gradle bağımlılıkları ön-çözme (OST-267 — YALNIZ bu adım ağ hatasında yeniden dener)
+        # Paket sunucusunun 429/5xx'i derleme ve testi rastgele kırıyordu (#278, #283). Bağımlılıklar (derleme VE test
+        # classpath'i) önce BURADA, derleme/test komutu OLMAYAN salt çözme görevinde indirilir; yeniden deneme yalnız
+        # burada, yalnız ağ belirtisinde ve test/derleme işareti yokken (tools/ci_net_retry.py). appbundle ve JVM test
+        # adımları TEK kez koşar: yeniden deneme onların kırmızısını yeşile ÇEVİREMEZ (kural 10 denetler).
+        # android/gradlew git'te yok (android/.gitignore); Flutter yalnız `flutter build` sırasında enjekte eder:
+        # derlemeden ÖNCE Gradle koşabilmek için SDK şablonundan kopyalanır (gradle-wrapper.properties repoda, ezilmez).
+        run: |
+          flutter_root="${FLUTTER_ROOT:-$(dirname "$(dirname "$(command -v flutter)")")}"
+          cp -Rn "$flutter_root/bin/cache/artifacts/gradle_wrapper/." android/
+          chmod +x android/gradlew
+          python3 tools/ci_net_retry.py -- android/gradlew -p android -I ../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain
 
       - name: Android release build — imzasız, KOD YOLU kanıtı
         # Gerçek keystore kurucuda (~/.secrets/yula/), CI'da YOK.
@@ -285,8 +323,34 @@ jobs:
         # ile çıkar → bu mevcut iş kırılır (yeni zorunlu kontrol açılmadı).
         run: python3 tools/verify_merged_manifest_no_camera.py
 
+      - name: Boyut bütçesi (OST-127)
+        # Ek derleme YOK: yukarıda üretilen AAB ölçülür (zip sıkışık bayt) ve
+        # tools/size_baseline.v1.json tavanlarıyla karşılaştırılır. Aşım ya da
+        # okunamayan ölçüm bu işi kırar; gevşetme kalıbı yok.
+        run: tools/ci_size_budget.sh android build/app/outputs/bundle/release/app-release.aab
+
+      - name: Android JVM birim testleri — Kotlin (OST-129)
+        # android/app/src/test altındaki 6 Kotlin dosyası (111 test) bugüne dek CI'da HİÇ koşmuyordu.
+        # appbundle derlemesinden SONRA: Flutter'ın Gradle sarmalayıcısı ve ısınmış ~/.gradle o zaman hazır.
+        # Hata çıkışı işi kırar (continue-on-error ve hata yutma yok; tools/check_android_unit_results.py
+        # --check-workflow bunu her koşuda denetler). Tanı satırları: CI JDK'sı ve JAVA_HOME ölçülür.
+        run: |
+          java -version 2>&1
+          echo "JAVA_HOME=${JAVA_HOME:-}"
+          cd android
+          ./gradlew :app:testDebugUnitTest --console=plain
+
+      - name: Android birim testi sonuç kapısı — 0 test = KIRMIZI (OST-129)
+        # Gradle test kaynağı bulunamazsa NO-SOURCE ile başarıyla biter: bu adım JUnit XML'i okur ve
+        # kaynak ↔ pin ↔ XML eşliğini (6 sınıf, 111 test, 0 düşük, 0 atlanan) zorlar.
+        run: python3 tools/check_android_unit_results.py --results-dir build/app/test-results/testDebugUnitTest
+
+      - name: Gradle önbellek boyutu (OST-267 — kayıt öncesi ölçüm, MB)
+        run: du -sm ~/.gradle/caches/modules-2 ~/.gradle/wrapper/dists
+
+  # iOS release build, no-codesign (OST-P0-004).
   ios-release-build:
-    name: iOS release build, no-codesign (OST-P0-004)
+    name: ios-release-build
     runs-on: macos-26
     timeout-minutes: 15
     env:
@@ -301,13 +365,11 @@ jobs:
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            pub-${{ runner.os }}-
 
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
-          flutter-version: 3.47.5
+          flutter-version: 3.47.9
           channel: stable
 
       - name: Poz modeli (pinli SHA-256 doğrulamalı)
@@ -324,11 +386,6 @@ jobs:
         # hook/build.dart (native assets) `flutter test`/`flutter build`
         # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
         run: (cd rust && rustup toolchain install)
-
-      - name: Gitar v2l kaynak kimliği (oynatma kapalı)
-        run: |
-          python3 -m unittest discover -s tool -p 'test_*source_projection.py'
-          python3 tool/check_v2l_source_projection.py --check
 
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini; iOS hedefleri)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -351,8 +408,15 @@ jobs:
         # sembolleri bilgi satırı olarak basılır).
         run: tool/check_undefined_symbols.sh build/ios/iphoneos/Runner.app/Frameworks/ostinato_native.framework/ostinato_native
 
+      - name: Boyut bütçesi (OST-127)
+        # Ek derleme YOK: yukarıda üretilen Runner.app ölçülür (düz dosya
+        # baytı, `find -type f` eşdeğeri) ve tools/size_baseline.v1.json
+        # tavanlarıyla karşılaştırılır. Aşım ya da okunamayan ölçüm işi kırar.
+        run: tools/ci_size_budget.sh ios build/ios/iphoneos/Runner.app
+
+  # Rust R0 — fmt, clippy, test, deny, .so kapıları, Dart duman testi (OST-062).
   rust-r0:
-    name: Rust R0 — fmt, clippy, test, deny, .so kapıları, Dart duman testi (OST-062)
+    name: rust-r0
     # Ayrı iş (Rust Planı §4.3): mevcut `gates` işine bindirilmez. Rust Ostinato
     # ürününe BAĞLI değildir; bu iş iskeletin yeşil kaldığını ve maliyetini
     # (süre) gösterir. R0 ölçümü bu işin ilk koşusundan okunur.
@@ -374,8 +438,6 @@ jobs:
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            pub-${{ runner.os }}-
 
       - name: Rust araç zinciri (rust-toolchain.toml, somut sürüm)
         run: (cd rust && rustup toolchain install)
@@ -405,7 +467,7 @@ jobs:
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
-          flutter-version: 3.47.5
+          flutter-version: 3.47.9
           channel: stable
 
       - name: Poz modeli (pinli SHA-256 doğrulamalı)

@@ -18,8 +18,9 @@ permissions:
   contents: read
 
 jobs:
+  # Ölü kod taraması — dart_code_linter (sürüm bu dosyada ve tools/dead_code_exempt.v1.json'da; ölçüm).
   dead-code:
-    name: ölü kod taraması — dart_code_linter 4.4.5 (ölçüm)
+    name: dead-code
     runs-on: ubuntu-26.04
     timeout-minutes: 25
     # Jeton YOK (en az yetki): iş, üçüncü taraf bir aracı (dart_code_linter) çalıştırır ve motion-core
@@ -36,13 +37,11 @@ jobs:
         with:
           path: ~/.pub-cache
           key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-          restore-keys: |
-            pub-${{ runner.os }}-
 
       # subosito/flutter-action v2 (SHA ile sabitli; checks.yml ile aynı Flutter sürümü)
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
-          flutter-version: 3.47.5
+          flutter-version: 3.47.9
           channel: stable
 
       - name: Bağımlılıklar (çözümleme için; kilitli)

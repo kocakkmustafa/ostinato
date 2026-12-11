@@ -85,7 +85,7 @@ final _specs = <_Spec>[
   ),
 ];
 
-String _envelope(List<Object?> records, {int schema = 1}) =>
+String _envelope(List<Object?> records, {Object? schema = 1}) =>
     jsonEncode({'schemaVersion': schema, 'records': records});
 
 void main() {
@@ -132,8 +132,24 @@ void main() {
         await expectQuarantined('[1,2,3]');
       });
 
-      test('unsupported schemaVersion is quarantined', () async {
-        await expectQuarantined(_envelope([spec.good], schema: 2));
+      // OST-227: an INT schemaVersion above 1 is a newer app's file and is
+      // left untouched (test/practice_progress_newer_schema_test.dart). Every
+      // other unsupported schemaVersion is still damage and still quarantined.
+      for (final schema in <Object?>[0, -1, '2', 2.5, 2.0, true, null]) {
+        test(
+          'unsupported schemaVersion ${jsonEncode(schema)} is quarantined',
+          () async {
+            await expectQuarantined(_envelope([spec.good], schema: schema));
+          },
+        );
+      }
+
+      test('missing schemaVersion is quarantined', () async {
+        await expectQuarantined(
+          jsonEncode({
+            'records': [spec.good],
+          }),
+        );
       });
 
       test('records is not a list', () async {

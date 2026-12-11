@@ -174,7 +174,9 @@ void main() {
 
   test('no promise or "soon" wording in the new source copy (EN/TR)', () {
     final pairs = SettingsCopy.progressCopy;
-    expect(pairs, hasLength(7));
+    // 7 + OST-270's progressNewerVersion: the new text is under the same
+    // no-promise scan (the list grows by one; the scan is not loosened).
+    expect(pairs, hasLength(8));
     final forbidden = RegExp(
       r'\b(soon|coming|will|guarantee|forever)\b|yakında|garanti|sonsuza',
       caseSensitive: false,

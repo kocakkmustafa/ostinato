@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "note": "OST-127 boyut bütçesi tabanı (H-36 + ek 1). T1 = release/1.0.2+11 (4f399e7f), T2 = main (817e595e). CI okunan satırların T2 değeri CI release işlerinin ölçümüdür (source=ci). l10n_total ve ios.runner_app_total T2 değerleri H-48 kompakt katalog biçimi sonrası CI ölçümüyle aşağı çekildi (PR #273, run 47250078413, head 5c0ecc2e, #295 dahil: Android işi 144763269926, iOS işi 144763270461); diğer CI satırlarının T2 değeri önceki CI ölçümünde (run 47203147795) kaldı, hepsi tavan altında. T1 ve yerel indirme satırları yerel ölçümdür. Tavan kuraldan yeniden hesaplanır; elle yükseltmek KIRMIZI. iOS Runner.app artık kural tavanının altında; istisna kaydı yok. Yerel/H1 ölçülen Android indirme satırları (measured_in=local) CI'da okunmaz; bugünkü T2 değerleri kural tavanını AŞIYOR ve KAYITSIZ: istisna yazılmadı, karar Orchestration'da. Ayrıntı: docs/gates/BOYUT-BUTCE.md.",
+  "rows": [
+    {
+      "id": "android.aab_total",
+      "platform": "android",
+      "measured_in": "ci",
+      "kind": "total",
+      "rule": "t1x1.10",
+      "t1_bytes": 109579196,
+      "t2_bytes": 117959888,
+      "ceiling_bytes": 120537116,
+      "source": "ci"
+    },
+    {
+      "id": "android.download_arm64",
+      "platform": "android",
+      "measured_in": "local",
+      "kind": "total",
+      "rule": "t1x1.10",
+      "t1_bytes": 30790719,
+      "t2_bytes": 33970864,
+      "ceiling_bytes": 33869791,
+      "source": "local"
+    },
+    {
+      "id": "android.download_armeabi_v7a",
+      "platform": "android",
+      "measured_in": "local",
+      "kind": "total",
+      "rule": "t1x1.10",
+      "t1_bytes": 29992858,
+      "t2_bytes": 33228242,
+      "ceiling_bytes": 32992144,
+      "source": "local"
+    },
+    {
+      "id": "android.download_x86_64",
+      "platform": "android",
+      "measured_in": "local",
+      "kind": "total",
+      "rule": "t1x1.10",
+      "t1_bytes": 31594326,
+      "t2_bytes": 34787584,
+      "ceiling_bytes": 34753759,
+      "source": "local"
+    },
+    {
+      "id": "android.libapp_arm64",
+      "platform": "android",
+      "measured_in": "ci",
+      "kind": "component",
+      "rule": "t2x1.10",
+      "t1_bytes": 4686747,
+      "t2_bytes": 5346094,
+      "ceiling_bytes": 5880704,
+      "source": "ci"
+    },
+    {
+      "id": "android.libflutter_arm64",
+      "platform": "android",
+      "measured_in": "ci",
+      "kind": "component",
+      "rule": "t2x1.10",
+      "t1_bytes": 5478870,
+      "t2_bytes": 5478870,
+      "ceiling_bytes": 6026757,
+      "source": "ci"
+    },
+    {
+      "id": "android.libostinato_native_arm64",
+      "platform": "android",
+      "measured_in": "ci",
+      "kind": "component",
+      "rule": "t2x1.10",
+      "t1_bytes": null,
+      "t2_bytes": 231093,
+      "ceiling_bytes": 254203,
+      "source": "ci"
+    },
+    {
+      "id": "android.l10n_total",
+      "platform": "android",
+      "measured_in": "ci",
+      "kind": "frozen",
+      "rule": "t2x1.00",
+      "t1_bytes": 5487364,
+      "t2_bytes": 6971838,
+      "ceiling_bytes": 6971838,
+      "source": "ci"
+    },
+    {
+      "id": "android.pose_camera_stack",
+      "platform": "android",
+      "measured_in": "ci",
+      "kind": "frozen",
+      "rule": "t2x1.00",
+      "t1_bytes": 12668833,
+      "t2_bytes": 12668833,
+      "ceiling_bytes": 12668833,
+      "source": "ci"
+    },
+    {
+      "id": "ios.runner_app_total",
+      "platform": "ios",
+      "measured_in": "ci",
+      "kind": "total",
+      "rule": "t1x1.10",
+      "t1_bytes": 78152328,
+      "t2_bytes": 85197184,
+      "ceiling_bytes": 85967561,
+      "source": "ci"
+    },
+    {
+      "id": "ios.ostinato_native_framework",
+      "platform": "ios",
+      "measured_in": "ci",
+      "kind": "component",
+      "rule": "t2x1.10",
+      "t1_bytes": null,
+      "t2_bytes": 494089,
+      "ceiling_bytes": 543498,
+      "source": "ci"
+    }
+  ],
+  "exceptions": [],
+  "renewals": [
+    {
+      "row": "android.l10n_total",
+      "decision": "H-53",
+      "ticket": "OST-077",
+      "reason": "OST-077 PR-2: üyelik geçerlilik tarihi (validUntil) metni, 14 katalogda tek yeni satır",
+      "date": "2026-12-04",
+      "previous_bytes": 6971327,
+      "new_bytes": 6971838,
+      "ci_run": 47270313701,
+      "ci_job": 144831049147
+    }
+  ]
+}

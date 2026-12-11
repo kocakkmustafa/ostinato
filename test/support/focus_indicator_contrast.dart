@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// OST-098 (DEN-AE-14): odak göstergesinin görünürlüğünü ÖLÇER (WCAG 2.4.11 /
@@ -27,7 +28,69 @@ Future<double> focusIndicatorContrast(
   // Vurgu animasyonlarının bitmesi için (InkWell örtüsü ~200 ms).
   await tester.pump(const Duration(milliseconds: 400));
   final _Shot after = await _capture(tester);
+  return _contrast(before, after, rect);
+}
 
+/// OST-098 D5: [focusIndicatorContrast]'ın, hedefe birden çok Tab ile gidilen
+/// ya da kaydırmalı yüzeylerde kullanılan türü. Önce [focus] ile hedef
+/// odaklanır; "odaklı" görüntü klavye vurgu kipinde, "odaksız" görüntü AYNI
+/// odak ve kaydırma konumunda dokunma vurgu kipinde alınır (odak yerinde
+/// kalır). Böylece odaklanınca olan kaydırma iki görüntüyü kaydırmaz.
+///
+/// [outerSkip]: öğenin KENDİ çerçevesi varsa (ör. 1 px kontur) halkanın en dış
+/// [outerSkip] piksel satırı o konturun üstüne biner ve "odaksız" kıyas rengi
+/// kontur olur; bu satırlar ölçüm şeridinden çıkarılır (şerit hep 2 px; komşu
+/// kıyası öğenin dışındaki zeminle aynen sürer). Varsayılan 0 = D0 ile aynı.
+Future<double> focusIndicatorContrastFocused(
+  WidgetTester tester,
+  Finder finder, {
+  required Future<void> Function() focus,
+  int outerSkip = 0,
+}) async {
+  await focus();
+  addTearDown(
+    () => FocusManager.instance.highlightStrategy =
+        FocusHighlightStrategy.automatic,
+  );
+  FocusManager.instance.highlightStrategy =
+      FocusHighlightStrategy.alwaysTraditional;
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+  final _Shot after = await _capture(tester);
+  final Rect rect = tester.getRect(finder);
+  // Odak yerinde kalır (kaydırma değişmez); vurgu kipi dokunmaya çevrilince
+  // halka ve temanın örtüsü çizilmez.
+  FocusManager.instance.highlightStrategy = FocusHighlightStrategy.alwaysTouch;
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 400));
+  final _Shot before = await _capture(tester);
+  return _contrast(before, after, rect, outerSkip: outerSkip);
+}
+
+/// Tab'a, birincil odak [finder]'ın öğesinin içine düşene dek basar (en çok
+/// [max] kez). Ulaşılamazsa başarısız olur: hedef Tab ile erişilemezdir.
+Future<void> tabUntilFocusIn(
+  WidgetTester tester,
+  Finder finder, {
+  int max = 80,
+}) async {
+  final Element target = tester.element(finder);
+  for (var i = 0; i < max; i++) {
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    final BuildContext? ctx = FocusManager.instance.primaryFocus?.context;
+    if (ctx == null) continue;
+    var inside = false;
+    (ctx as Element).visitAncestorElements((Element e) {
+      if (identical(e, target)) inside = true;
+      return !inside;
+    });
+    if (inside) return;
+  }
+  fail('Tab $max basışta hedefe ulaşmadı: $finder');
+}
+
+double _contrast(_Shot before, _Shot after, Rect rect, {int outerSkip = 0}) {
   const int depth = 2; // iç şerit kalınlığı
   const int outside = 3; // dış komşu uzaklığı
   const double corner = 20; // yuvarlak köşe bölgesi hariç
@@ -45,13 +108,13 @@ Future<double> focusIndicatorContrast(
   final int t = rect.top.round();
   final int b = rect.bottom.round();
   for (var x = l + corner.round(); x < r - corner.round(); x++) {
-    for (var d = 0; d < depth; d++) {
+    for (var d = outerSkip; d < outerSkip + depth; d++) {
       sample(x, t + d, x, t - outside);
       sample(x, b - 1 - d, x, b - 1 + outside);
     }
   }
   for (var y = t + corner.round(); y < b - corner.round(); y++) {
-    for (var d = 0; d < depth; d++) {
+    for (var d = outerSkip; d < outerSkip + depth; d++) {
       sample(l + d, y, l - outside, y);
       sample(r - 1 - d, y, r - 1 + outside, y);
     }
@@ -79,8 +142,13 @@ final class _Shot {
   final ByteData bytes;
   final int width;
 
+  /// Görüntü dışına taşan koordinat en yakın kenar pikseline sıkıştırılır
+  /// (tam genişlikteki satırların dış komşusu ekran dışında kalır).
   Color at(int x, int y) {
-    final int i = (y * width + x) * 4;
+    final int height = bytes.lengthInBytes ~/ 4 ~/ width;
+    final int cx = x < 0 ? 0 : (x >= width ? width - 1 : x);
+    final int cy = y < 0 ? 0 : (y >= height ? height - 1 : y);
+    final int i = (cy * width + cx) * 4;
     return Color.fromARGB(
       bytes.getUint8(i + 3),
       bytes.getUint8(i),

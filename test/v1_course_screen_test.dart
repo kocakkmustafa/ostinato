@@ -509,8 +509,8 @@ void main() {
     expect(find.text('Open · 1 of 8 done'), findsOneWidget);
   });
 
-  testWidgets('held checkpoint: practised as self-check, next module opens '
-      '"not measured"', (tester) async {
+  testWidgets('held checkpoint: practised as self-check, next module stays '
+      'locked', (tester) async {
     _tall(tester);
     final progress = _MemoryProgress();
     for (final id in ['gtr-s1-m01-08', 'gtr-s1-m02-10', 'gtr-s1-m03-10']) {
@@ -562,15 +562,12 @@ void main() {
           .data,
       'PRACTISED · SELF-REPORTED · NOT MEASURED',
     );
-    // The level test after M04 opens, labelled "not measured".
+    // A self-report on a held lesson does not open the level test.
     final testStatus = find.byKey(
       const Key('v1-course-unit-status-gtr-s1-test'),
     );
     await tester.scrollUntilVisible(testStatus, 300);
-    expect(
-      tester.widget<Text>(testStatus).data,
-      'Open · not measured · 0 of 1 done',
-    );
+    expect(tester.widget<Text>(testStatus).data, isNot(contains('Open')));
   });
 
   testWidgets('tuner lesson: only an all-in-tune tuner check completes it', (

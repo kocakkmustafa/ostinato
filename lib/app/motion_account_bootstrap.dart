@@ -65,8 +65,8 @@ typedef MotionRuntimeInitializer =
 void logSessionStoreEvent(String code) => debugPrint('session_store: $code');
 
 /// The production starter (OST-058): the session lives in the
-/// Keychain/Keystore-backed store; null (unsupported platform, empty URL, or
-/// any doubt) keeps Supabase's own default.
+/// Keychain/Keystore-backed store; null (unsupported platform or empty URL)
+/// keeps Supabase's own default. Any doubt yields an in-memory store instead.
 @visibleForTesting
 Future<MotionAccountRuntime> startMotionRuntime({
   required Directory supportRoot,
@@ -206,6 +206,15 @@ AccountConnection bindMotionAccountRuntime(
 
   Widget accountPage(BuildContext hostContext) {
     final pageOwnership = ownership.capturePage();
+    // OST-044 (D), H-6 (a) and OST-229: shortcut to the store's own
+    // subscription management, the same link as the membership page (one
+    // source). The deletion dialog can outlive its page, so a dead host
+    // context does nothing instead of reading a theme that is gone.
+    void manageSubscription() {
+      if (!hostContext.mounted) return;
+      unawaited(openStoreSubscriptions(hostContext, open: openUrl));
+    }
+
     // OST-203: hesap ekranı görünürken son uygulamalar görüntüsü maskelenir.
     return SensitiveScreenGuard(
       child: MotionAccountPage(
@@ -237,10 +246,11 @@ AccountConnection bindMotionAccountRuntime(
         // Ostinato page instead.
         membershipAvailable: false,
         teenPurchasePolicy: ostinatoTeenPurchasePolicy,
-        // OST-044 (D), H-6 (a): shortcut to the store's own subscription
-        // management, the same link as the membership page (one source).
-        onManageSubscription: () =>
-            openStoreSubscriptions(hostContext, open: openUrl),
+        onManageSubscription: manageSubscription,
+        // OST-229: same closure inside the deletion dialog (deleting the
+        // account does not cancel a store subscription); the two places
+        // cannot drift apart.
+        onManageSubscriptionInDeleteDialog: manageSubscription,
       ),
     );
   }

@@ -4,6 +4,7 @@ import '../app_locale.dart';
 import '../app_theme.dart';
 import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
+import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../drill/drill_copy.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_course_copy.dart';
@@ -326,7 +327,15 @@ class _PathLayerState extends State<PathLayer> {
     Widget wrap(Widget row) => tappable
         ? Semantics(
             button: true,
-            child: InkWell(onTap: () => open(l.id), child: row),
+            // OST-274: halka metni örtmesin; içerik yerinde (FocusBleed).
+            child: FocusBleed(
+              child: FocusRing(
+                child: InkWell(
+                  onTap: () => open(l.id),
+                  child: FocusBleed.inset(row),
+                ),
+              ),
+            ),
           )
         : row;
     return MergeSemantics(

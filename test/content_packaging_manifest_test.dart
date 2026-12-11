@@ -131,7 +131,7 @@ void main() {
     final paths = await _manifestPaths(root);
     expect(paths.where((p) => p.contains('/sub/')), isEmpty);
     expect(paths.where((p) => p.contains('.DS_Store')), isEmpty);
-    expect(paths.length, 5 + 3);
+    expect(paths.length, 1 + 3); // 1 yazılı kurs (gitar) + 3 paketli dosya
   });
 
   test(
@@ -210,7 +210,7 @@ void main() {
         paths.where((p) => p.contains('/pno/') || p.contains('/voc/')),
         isEmpty,
       );
-      expect(paths.length, 5 + 3);
+      expect(paths.length, 1 + 3); // 1 yazılı kurs (gitar) + 3 paketli dosya
     },
   );
 
