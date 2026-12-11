@@ -53,6 +53,17 @@ val hasReleaseKeystore = keystorePropertiesFile.exists()
 val allowDebugSigning: Boolean =
     (project.findProperty("allowDebugSigning") as String?) == "true"
 
+// OST-288: android-all jar'ını Gradle önbelleğinden sabit bir dizine kopyalar (Robolectric'in beklediği dosya adıyla).
+val robolectricAndroidAll by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+}
+val robolectricDir = layout.buildDirectory.dir("robolectric-deps")
+tasks.register<Copy>("prepareRobolectricAndroidAll") {
+    from(robolectricAndroidAll)
+    into(robolectricDir)
+}
+
 android {
     namespace = "com.yulalab.ostinato"
     compileSdk = 37
@@ -116,6 +127,11 @@ android {
         unitTests {
             all {
                 it.jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED")
+                // OST-288: Robolectric `android-all` jar'ı test anında Maven'dan indirilmesin; Gradle bağımlılığı
+                // olarak çözülür (~/.gradle önbelleği + ciResolveAll ön-çözmesi) ve çevrimdışı modda okunur.
+                it.dependsOn("prepareRobolectricAndroidAll")
+                it.systemProperty("robolectric.offline", "true")
+                it.systemProperty("robolectric.dependency.dir", robolectricDir.get().asFile.absolutePath)
             }
         }
     }
@@ -196,4 +212,8 @@ dependencies {
     // The channel/vendor integration tests exercise the real plugin on a JVM looper.
     testImplementation("org.mockito:mockito-core:5.23.0")
     testImplementation("org.robolectric:robolectric:4.17")
+    // OST-288: testler @Config'siz ve manifestsiz koşar; Robolectric 4.17 SDK 23'ü seçer (CI + yerel ölçüm 2026-12-11:
+    // "android-all-instrumented-6.0.1_r3-robolectric-r1-i7.jar"). Robolectric ya da SDK seçimi değişirse bu sürüm de değişir;
+    // hata "Unable to locate dependency" ise istenen dosya adı günlükte yazar.
+    "robolectricAndroidAll"("org.robolectric:android-all-instrumented:6.0.1_r3-robolectric-r1-i7")
 }
