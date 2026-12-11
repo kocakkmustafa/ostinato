@@ -60,7 +60,11 @@ CASES = [
 
 
 def _load(tag):
-    return json.loads((L10N / f"{tag}.json").read_text(encoding="utf-8"))["messages"]
+    # YENİ-13: lesson text lives in assets/l10n/<tag>.<course>.json next to the main catalog.
+    out = {}
+    for p in [L10N / f"{tag}.json", *sorted(L10N.glob(f"{tag}.*.json"))]:
+        out.update(json.loads(p.read_text(encoding="utf-8"))["messages"])
+    return out
 
 
 class YetEklenmemeli(unittest.TestCase):

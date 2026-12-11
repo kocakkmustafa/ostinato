@@ -478,9 +478,14 @@ def pending(pairs: dict[tuple[str, str], str], new: dict[tuple[str, str], str]) 
     missing = {}
     for catalog in sorted(L10N.glob('*.json')):
         locale = catalog.stem
+        if '.' in locale:  # YENİ-13: <tag>.<course>.json is not a language
+            continue
         if locale in ('en', 'tr'):
             continue
-        have = json.loads(catalog.read_text('utf-8'))['messages']
+        have = dict(json.loads(catalog.read_text('utf-8'))['messages'])
+        # YENİ-13: lesson text lives in assets/l10n/<tag>.<course>.json
+        for course_file in sorted(L10N.glob(f'{locale}.*.json')):
+            have.update(json.loads(course_file.read_text('utf-8'))['messages'])
         missing[locale] = sorted(wanted - have.keys())
     return {'newIds': add, 'missingTranslations': missing}
 

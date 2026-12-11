@@ -113,15 +113,21 @@ List<String> violations(
 }
 
 void main() {
-  Map<String, dynamic> catalog(String tag) =>
-      (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+  // YENİ-13: lesson text lives in assets/l10n/<tag>.<course>.json; the guard
+  // judges the union, like the old single catalog.
+  Map<String, dynamic> catalog(String tag) => {
+    for (final suffix in ['', '.gtr', '.ear', '.voc', '.pno'])
+      ...(jsonDecode(File('assets/l10n/$tag$suffix.json').readAsStringSync())
               as Map<String, dynamic>)['messages']
-          as Map<String, dynamic>;
+          as Map<String, dynamic>,
+  };
 
   final en = catalog('en');
   final tags = [
     for (final f in Directory('assets/l10n').listSync())
-      if (f is File && f.path.endsWith('.json'))
+      if (f is File &&
+          f.path.endsWith('.json') &&
+          f.uri.pathSegments.last.split('.').length == 2) // YENİ-13: not <tag>.<course>.json
         f.uri.pathSegments.last.replaceAll('.json', ''),
   ]..sort();
   final targets = tags.where((t) => !{'en', 'tr', 'hi'}.contains(t)).toList();

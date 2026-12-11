@@ -149,7 +149,133 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-    - path: assets/l10n/
+    # YENİ-13: tek tek sayılır (dizin girdisi YOK): 14 ortak + 14 gtr + 14 ear. Kurs dosyaları
+    # assets/l10n/<dil>.<kurs>.json düz yolundadır (gitleaks izin listesi bu kalıbı kapsar);
+    # voc/pno LİSTELENMEZ (2.1 kaynağı, pakete girmez).
+    - path: assets/l10n/ar.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/de.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/en.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/es-419.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/fr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/hi.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/id.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/it.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ja.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ko.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pl.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pt-BR.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/tr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/zh-Hans.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ar.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/de.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/en.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/es-419.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/fr.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/hi.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/id.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/it.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ja.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ko.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pl.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pt-BR.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/tr.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/zh-Hans.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ar.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/de.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/en.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/es-419.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/fr.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/hi.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/id.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/it.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ja.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ko.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pl.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pt-BR.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/tr.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/zh-Hans.ear.json
       transformers:
         - package: l10n_compact
     # Sözleşme ve kütüphane ÜRETİLEN varlıklardır (tools/gen_posture_contract.py

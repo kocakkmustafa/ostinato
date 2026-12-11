@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../app_locale.dart';
+import '../../app_translation_catalog.dart' show AppTranslationsDelegate;
 import '../../app_theme.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../account_connection.dart';
@@ -113,6 +114,15 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   late Future<V1CourseCatalog> _catalog =
       widget.catalog ?? V1CourseCatalog.load(course: widget.course);
   bool get _ear => widget.course == 'ear';
+
+  /// YENİ-13: the course's language file opens when the course opens.
+  @override
+  void initState() {
+    super.initState();
+    AppTranslationsDelegate.ensureCourse(widget.course).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
   V1PracticeProgress? _progress;
   V1LessonChecks? _checks;
   String? _accountId;

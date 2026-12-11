@@ -67,7 +67,7 @@ LINK_ID = mid(EN_LINK, TR_LINK)
 
 class IadeRehberi(unittest.TestCase):
     def test_14_dil(self):
-        tags = sorted(p.stem for p in L10N.glob("*.json"))
+        tags = sorted(p.stem for p in L10N.glob("*.json") if "." not in p.stem)
         self.assertEqual(sorted(TEXTS), tags)
 
     def test_dart_kaynagi(self):
