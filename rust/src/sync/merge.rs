@@ -2,6 +2,11 @@
 //!
 //! Sıra anahtarı: `(nesil, updated_at, cihaz, silindi, yük)`. Bu tam bir
 //! sıra olduğundan birleştirme = `max`: değişmeli, birleşmeli, idempotent.
+//!
+//! Bilinen ödünler (kasıtlı LWW): AYNI nesilde mezardan daha yeni `updated_at`
+//! taşıyan canlı yazma mezarı yener (ilerleme geri gelir). Saat kayması riski:
+//! aynı nesilde ileri tarihli bir yazma kalıcı kazanır; üst nesil ise geri
+//! saatle de kazanır (nesil saatten önce gelir).
 
 use std::collections::BTreeMap;
 
@@ -296,5 +301,31 @@ mod tests {
         );
         // Mezar taşı da korunur (sonradan gelen eski yazmayı engellemek için).
         assert!(r.get("bas", "l1").unwrap().deleted);
+    }
+
+    #[test]
+    fn ayni_nesilde_daha_yeni_canli_yazma_mezari_yener() {
+        let t = ledger("a", vec![tomb("k", "l", 1, 10, "d1")]);
+        let w = ledger("a", vec![entry("k", "l", 1, 11, "d2", 3)]);
+        for r in [m(&t, &w), m(&w, &t)] {
+            let e = r.get("k", "l").unwrap();
+            assert!(!e.deleted);
+            assert_eq!(e.payload.runs, 3);
+        }
+    }
+
+    #[test]
+    fn tam_esitlikte_silindi_ve_yuk_bag_bozmasi_sirasiz() {
+        let t = tomb("k", "l", 1, 10, "d");
+        let w = entry("k", "l", 1, 10, "d", 4);
+        let (a, b) = (ledger("a", vec![t.clone()]), ledger("a", vec![w.clone()]));
+        assert_eq!(m(&a, &b), m(&b, &a));
+        assert!(m(&a, &b).get("k", "l").unwrap().deleted);
+        let (x, y) = (
+            ledger("a", vec![entry("k", "l", 1, 10, "d", 1)]),
+            ledger("a", vec![entry("k", "l", 1, 10, "d", 2)]),
+        );
+        assert_eq!(m(&x, &y), m(&y, &x));
+        assert_eq!(m(&x, &y).get("k", "l").unwrap().payload.runs, 2);
     }
 }
