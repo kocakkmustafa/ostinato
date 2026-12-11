@@ -40,7 +40,7 @@ Mikrofonla ölçülen ders oranı **%93** (643/690). Motor adımlarına göre d�
 | Dosya | İçerik |
 |---|---|
 | [00-ders-format-sozlesmesi.md](00-ders-format-sozlesmesi.md) | Ders format sözleşmesi: alanlar, ölçüm türleri, motor adımları, üç sonuç, geçiş ölçütleri, referans ses, güvenlik kodları, ön koşul, gizlilik |
-| [10-gitar.md](10-gitar.md) | Gitar S1–S4, 240 ders |
+| [10-gitar.md](10-gitar.md) | Gitar S1–S4, 241 ders |
 | [20-ses.md](20-ses.md) | Ses S1–S4, 240 ders |
 | [30-piyano.md](30-piyano.md) | Piyano S1–S3, 160 ders, "tek yeni nota" kuralı |
 | [40-kulak-muzisyenlik.md](40-kulak-muzisyenlik.md) | Kulak & Müzisyenlik S1–S2, 50 ders, çalgı kurslarına bağlantılar |

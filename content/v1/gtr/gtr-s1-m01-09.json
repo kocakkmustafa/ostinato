@@ -1,0 +1,86 @@
+{
+  "id": "gtr-s1-m01-09",
+  "title": {
+    "en": "Caring for the guitar",
+    "tr": "Gitarın bakımı"
+  },
+  "goal": {
+    "en": "Puts the daily care steps of the guitar in order.",
+    "tr": "Gitarın günlük bakım adımlarını sıraya koyar."
+  },
+  "explanation": [
+    {
+      "en": "Wipe the strings and the neck with a dry cloth after you play.",
+      "tr": "Çaldıktan sonra telleri ve sapı kuru bir bezle sil."
+    },
+    {
+      "en": "Keep the guitar in its case, away from heat and damp.",
+      "tr": "Gitarı sıcaktan ve nemden uzakta, kılıfında sakla."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Put 5 care steps in the right order on the screen.",
+      "tr": "Ekranda 5 bakım adımını doğru sıraya koy."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 4 of 5 answers correct.",
+        "tr": "5 cevabın en az 4'i doğru."
+      },
+      "minCorrect": 4
+    },
+    "drill": {
+      "type": "ordering",
+      "count": 5,
+      "params": {
+        "items": [
+          "wipe_strings",
+          "loosen_strings_for_travel",
+          "case",
+          "humidity",
+          "check_tuning"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different order: tuning before wiping.",
+        "tr": "Farklı sıra: silmeden önce akort."
+      },
+      "fix": {
+        "en": "Wipe first so dirt does not stay on the strings, then check the tuning.",
+        "tr": "Önce sil ki kir tellerde kalmasın, sonra akortu kontrol et."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Learn two steps at a time and add the next pair.",
+    "tr": "Adımları ikişer ikişer öğren ve sıradaki çifti ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

@@ -102,19 +102,16 @@ void main() {
         }
       });
 
-      test(
-        'runtime count == the expected count (N lessons + M tests)',
-        () async {
-          expect(
-            await _loaded(course),
-            _expected[course],
-            reason:
-                'Lesson count changed: run `python3 tool/lesson_tool.py sync` '
-                '(rewrites lesson_counts.v1.json), then `python3 tool/count_lessons.py`, then bring the README and '
-                'the store listing to the same numbers (H-19).',
-          );
-        },
-      );
+      test('runtime count == the expected count (N lessons + M tests)', () async {
+        expect(
+          await _loaded(course),
+          _expected[course],
+          reason:
+              'Lesson count changed: run `python3 tool/lesson_tool.py sync` '
+              '(rewrites lesson_counts.v1.json), then `python3 tool/count_lessons.py`, then bring the README and '
+              'the store listing to the same numbers (H-19).',
+        );
+      });
     });
   }
 
