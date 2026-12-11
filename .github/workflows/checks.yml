@@ -116,6 +116,15 @@ jobs:
           python3 tool/curriculum_lint.py --check
           python3 -m unittest discover -s tool -p 'test_lesson_tool.py'
           python3 tool/lesson_tool.py check
+
+      # YENİ-11: PR'ın eklediği her ders için altı kanıt (sayım, erişim, alıştırma, hak, etiket,
+      # dil); çıktı iş günlüğünde, çıkış kodu kanıtlara bağlı. Aday SHA = bu işin HEAD'i
+      # (imza yok: imzalı aday Evre 4'te).
+      - name: Yeni ders kanıtı (evidence)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python3 tool/lesson_tool.py evidence --added-since "origin/$BASE_REF" --sha "$(git rev-parse HEAD)"
           python3 -m unittest discover -s tool -p 'test_build_message_ids.py'
           python3 tool/build_message_ids.py --check
 

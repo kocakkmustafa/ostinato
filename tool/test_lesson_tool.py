@@ -13,7 +13,7 @@ import lesson_tool as lt  # noqa: E402
 APP = Path(__file__).resolve().parents[1]
 
 SPEC = dict(
-    id='gtr-s1-m01-09', title_en='Caring for the guitar', title_tr='Gitarın bakımı',
+    id='gtr-s1-m02-11', title_en='Caring for the guitar', title_tr='Gitarın bakımı',
     goal_en='Puts the care steps in order.', goal_tr='Bakım adımlarını sıraya koyar.',
     task_en='Put 5 care steps in order.', task_tr='5 bakım adımını sıraya koy.',
     measure='D', steps='A0', refs='—', drill_type='ordering', drill_count=5,
@@ -45,22 +45,27 @@ class LessonToolTest(unittest.TestCase):
         self.assertEqual(lt.check(self.root), [])
 
     def test_add_writes_lesson_row_headings_and_derived_counts(self) -> None:
+        # Numbers are relative to the tree copied into the sandbox, so adding the
+        # example lesson to the real repo never breaks this test.
+        before = lt.expected_counts(self.root)['courses']['gtr']
+        pin_before = json.loads((self.root / 'docs/v1-curriculum/counts.v1.json').read_text('utf-8'))
         lt.add_lesson(self.root, SPEC)
-        body = json.loads((self.root / 'content/v1/gtr/gtr-s1-m01-09.json').read_text('utf-8'))
+        body = json.loads((self.root / 'content/v1/gtr/gtr-s1-m02-11.json').read_text('utf-8'))
         self.assertEqual(body['title'], {'en': 'Caring for the guitar', 'tr': 'Gitarın bakımı'})
         self.assertEqual(body['practice']['drill']['type'], 'ordering')
         self.assertEqual(body['fallback'], 'noEngine')
         plan = (self.root / 'docs/v1-curriculum/10-gitar.md').read_text('utf-8')
-        self.assertIn('| gtr-s1-m01-09 | Caring for the guitar / Gitarın bakımı |', plan)
-        self.assertIn('## S1 — Temel (41)', plan)
-        self.assertIn('(9)', plan.split('### M02')[0])
+        self.assertIn('| gtr-s1-m02-11 | Caring for the guitar / Gitarın bakımı |', plan)
+        self.assertRegex(plan, rf'## S1 — Temel \({41 if "m01-09" not in plan else 42}\)')
+        m02 = next(l for l in plan.splitlines() if l.startswith('### M02 '))
+        self.assertTrue(m02.endswith('(11)'), m02)
         lt.sync(self.root, manifest=False, message_ids=False)
         pin = json.loads((self.root / 'docs/v1-curriculum/counts.v1.json').read_text('utf-8'))
-        self.assertEqual(pin['lessons']['gtr'], 241)
+        self.assertEqual(pin['lessons']['gtr'], pin_before['lessons']['gtr'] + 1)
         exp = json.loads((self.root / 'content/v1/lesson_counts.v1.json').read_text('utf-8'))
-        self.assertEqual(exp['courses']['gtr'], {'lessons': 236, 'tests': 5})
+        self.assertEqual(exp['courses']['gtr'], {'lessons': before['lessons'] + 1, 'tests': before['tests']})
         doc = (self.root / 'docs/v1-curriculum/70-motor-bagimliligi.md').read_text('utf-8')
-        self.assertTrue(doc.startswith('# Motor bağımlılık özeti (v1, 691 ders)'))
+        self.assertTrue(doc.startswith(f"# Motor bağımlılık özeti (v1, {pin_before['lessons']['total'] + 1} ders)"))
         self.assertEqual(lt.check(self.root), [])
 
     def test_check_flags_stale_derived_files(self) -> None:
@@ -72,9 +77,9 @@ class LessonToolTest(unittest.TestCase):
 
     def test_add_refuses_duplicate_and_bad_id(self) -> None:
         with self.assertRaises(lt.ToolError):
-            lt.add_lesson(self.root, {**SPEC, 'id': 'gtr-s1-m01-08'})
+            lt.add_lesson(self.root, {**SPEC, 'id': 'gtr-s1-m02-10'})
         with self.assertRaises(lt.ToolError):
-            lt.add_lesson(self.root, {**SPEC, 'id': 'gtr-s1-m01-11'})  # gap in module
+            lt.add_lesson(self.root, {**SPEC, 'id': 'gtr-s1-m02-13'})  # gap in module
 
     def test_add_refuses_banned_word(self) -> None:
         with self.assertRaises(lt.ToolError):
@@ -83,13 +88,26 @@ class LessonToolTest(unittest.TestCase):
     def test_evidence_is_bound_to_sha_and_covers_six_proofs(self) -> None:
         lt.add_lesson(self.root, SPEC)
         lt.sync(self.root, manifest=False, message_ids=False)
-        ev = lt.evidence(self.root, 'gtr-s1-m01-09', sha='a' * 40)
+        ev = lt.evidence(self.root, 'gtr-s1-m02-11', sha='a' * 40)
         self.assertEqual(ev['sha'], 'a' * 40)
         self.assertEqual(set(ev['proofs']), {'count', 'access', 'practice', 'entitlement', 'label', 'language'})
         self.assertEqual(ev['proofs']['entitlement']['free'], True)  # S1 is free
         self.assertEqual(ev['proofs']['access']['availability'], 'open')
         self.assertEqual(ev['proofs']['practice']['drill'], 'ordering')
         self.assertEqual(ev['proofs']['language']['locales'], ['en', 'tr'])
+        self.assertTrue(ev['ok'])
+        self.assertTrue(all(p['ok'] for p in ev['proofs'].values()))
+
+    def test_evidence_fails_when_any_proof_fails(self) -> None:
+        lt.add_lesson(self.root, {**SPEC, 'drill_type': 'not_a_drill'})
+        lt.sync(self.root, manifest=False, message_ids=False)
+        ev = lt.evidence(self.root, 'gtr-s1-m02-11', sha='b' * 40)
+        self.assertFalse(ev['proofs']['practice']['ok'])
+        self.assertFalse(ev['ok'])
+        # entitlement: a course the free-scope map does not know is a failed proof
+        (self.root / 'lib/app/course_access.dart').write_text(
+            (self.root / 'lib/app/course_access.dart').read_text('utf-8').replace("'gtr': {'s1'},", ''), 'utf-8')
+        self.assertFalse(lt.evidence(self.root, 'gtr-s1-m02-11', sha='b' * 40)['proofs']['entitlement']['ok'])
 
     def test_cli_help_runs(self) -> None:
         r = subprocess.run([sys.executable, str(APP / 'tool' / 'lesson_tool.py'), '--help'],

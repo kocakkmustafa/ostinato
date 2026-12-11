@@ -354,9 +354,7 @@ def evidence(root: Path, lid: str, sha: str) -> dict:
     table = table_p.read_text('utf-8') if table_p.exists() else None
     mids = [hashlib.sha256((en + '\0' + tr).encode()).hexdigest()[:16] for en, tr in pairs]
     banned = lint._banned_words(body)
-    return {
-        'lesson': lid, 'sha': sha,
-        'proofs': {
+    proofs = {
             'count': {'course': course, 'expected': exp, 'onDisk': {'lessons': on_disk[0], 'tests': on_disk[1]},
                       'matches': exp == {'lessons': on_disk[0], 'tests': on_disk[1]}, 'planRows': len([x for x in lessons if x.course == course])},
             'access': {'availability': 'held' if body['fallback'] == 'held' else 'open',
@@ -370,8 +368,20 @@ def evidence(root: Path, lid: str, sha: str) -> dict:
                       'registered': None if table is None else sum(1 for i in mids if i in table)},
             'language': {'locales': LOCALES, 'complete': all(en.strip() and tr.strip() for en, tr in pairs),
                          'bannedWords': banned},
-        },
     }
+    p = proofs
+    p['count']['ok'] = bool(p['count']['matches']) and f'{lid}.json' in [f.name for f in (root / 'content' / 'v1' / course).glob('*.json')]
+    p['access']['ok'] = p['access']['availability'] in ('open', 'held')
+    p['practice']['ok'] = p['practice']['drillTypeKnown'] is not False and bool(p['practice']['measurement'])
+    p['entitlement']['ok'] = course in _free_stages(root)
+    p['label']['ok'] = p['label']['registered'] in (None, len(mids))
+    p['language']['ok'] = bool(p['language']['complete']) and not banned
+    return {'lesson': lid, 'sha': sha, 'ok': all(v['ok'] for v in p.values()), 'proofs': p}
+
+
+def added_lessons(root: Path, base: str) -> list[str]:
+    out = _run(root, ['git', 'diff', '--name-only', '--diff-filter=A', f'{base}...HEAD', '--', 'content/v1'])
+    return sorted(Path(f).stem for f in out.splitlines() if re.fullmatch(r'content/v1/[a-z]+/[a-z]+-s\d-.*\.json', f))
 
 
 # ---------------------------------------------------------------- CLI
@@ -385,7 +395,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser('sync')
     sub.add_parser('check')
     e = sub.add_parser('evidence')
-    e.add_argument('id')
+    e.add_argument('id', nargs='?', help='lesson id (omit with --added-since)')
+    e.add_argument('--added-since', metavar='REF', help='run for every lesson file added since REF (CI)')
     e.add_argument('--sha', required=True, help='the candidate SHA; must equal HEAD and the tree must be clean')
     a = ap.parse_args(argv)
     try:
@@ -394,6 +405,8 @@ def main(argv: list[str] | None = None) -> int:
             print('\n'.join(changed))
             if not a.no_sync:
                 sync(APP)
+            tot = sum(c['lessons'] + c['tests'] for c in expected_counts(APP)['courses'].values())
+            print(f'lessons+tests now {tot}: set _pinnedLessonsPlusTests in test/lesson_counts_test.dart to {tot}')
         elif a.cmd == 'sync':
             sync(APP)
         elif a.cmd == 'check':
@@ -404,10 +417,17 @@ def main(argv: list[str] | None = None) -> int:
             head, dirty = head_sha(APP)
             if a.sha != head or dirty:
                 raise ToolError(f'candidate {a.sha} is not HEAD {head} or the tree is dirty; commit first')
-            ev = evidence(APP, a.id, head)
-            print(json.dumps(ev, ensure_ascii=False, indent=2))
-            return 0 if ev['proofs']['count']['matches'] and ev['proofs']['language']['complete'] \
-                and not ev['proofs']['language']['bannedWords'] else 1
+            ids = added_lessons(APP, a.added_since) if a.added_since else [a.id]
+            if not ids or ids == [None]:
+                print(f'evidence: no lesson added since {a.added_since}; nothing to prove' if a.added_since
+                      else 'SORUN: give a lesson id or --added-since', file=sys.stderr if not a.added_since else sys.stdout)
+                return 0 if a.added_since else 1
+            bad = 0
+            for lid in ids:
+                ev = evidence(APP, lid, head)
+                print(json.dumps(ev, ensure_ascii=False, indent=2))
+                bad += 0 if ev['ok'] else 1
+            return 1 if bad else 0
     except (ToolError, OSError, KeyError, json.JSONDecodeError) as err:
         print(f'SORUN: {err}', file=sys.stderr)
         return 1
