@@ -291,14 +291,6 @@ void main() {
             ),
           );
         }
-        for (var i = 0; i < discipline.comingSoon.length; i++) {
-          entries.add(
-            MapEntry(
-              '${discipline.id}.comingSoon.$i',
-              discipline.comingSoon[i],
-            ),
-          );
-        }
         for (var i = 0; i < discipline.outOfScopeDerived.length; i++) {
           entries.add(
             MapEntry(
@@ -325,7 +317,8 @@ void main() {
       // voice and piano (44 entries fewer). The Turkish copy for the removed instruments
       // stays in the catalog for 2.x; the piano hand-limits copy is still
       // checked below against test-only sources.
-      expect(entries.length, 23);
+      // YENI-19: the 3 guitar "coming soon" entries are gone (23 -> 20).
+      expect(entries.length, 20);
       expect(
         repo.disciplines
             .where((d) => d.status == 'live')
