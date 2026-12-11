@@ -506,7 +506,11 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
   Widget build(BuildContext context) => FutureBuilder<V1Lesson?>(
     future: _next,
     builder: (context, snap) {
-      final lesson = snap.data;
+      // FutureBuilder yeni future'a geçince önceki hesabın verisini tutar;
+      // yeni hesabın yüklemesi bitmeden onun ders adı gösterilmez.
+      final lesson = snap.connectionState == ConnectionState.done
+          ? snap.data
+          : null;
       final ear = widget.course == 'ear';
       return Text(
         lesson == null
