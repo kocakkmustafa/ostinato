@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -91,8 +90,9 @@ void main() {
 
   test('kasıtlı hata: doğru gövdeyle tam 1 istek', () async {
     final sender = _FakeSender();
-    await _reporter(sender)
-        .report(StateError('boom'), StackTrace.fromString(_stack));
+    await _reporter(
+      sender,
+    ).report(StateError('boom'), StackTrace.fromString(_stack));
     expect(sender.sent, hasLength(1));
     final body = jsonDecode(sender.sent.single.body) as Map<String, dynamic>;
     expect(body.keys.toSet(), {
@@ -122,44 +122,47 @@ void main() {
     ]);
   });
 
-  test('süzgeç kişisel veriyi siler: e-posta, yol, dosya adı, kullanıcı kimliği, jeton yok', () async {
-    final sender = _FakeSender();
-    final stack = StackTrace.fromString('''
+  test(
+    'süzgeç kişisel veriyi siler: e-posta, yol, dosya adı, kullanıcı kimliği, jeton yok',
+    () async {
+      final sender = _FakeSender();
+      final stack = StackTrace.fromString('''
 #0      load_ada@example.com (package:ostinato/app/a.dart:1:1)
 #1      fetch (package:ostinato/app/user_11111111-1111-4111-8111-111111111111.dart:2:2)
 #2      go_eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9abcdef (package:ostinato/app/b.dart:3:3)
 #3      ok (package:ostinato/app/c.dart:4:4)
 #4      rec (file:///Users/ada/Library/take_01.wav:5:5)
 ''');
-    await _reporter(sender).report(
-      SecretFormatException(
-        'ada@example.com token=eyJhbGciOiJIUzI1NiJ9 /Users/ada/take.wav',
-      ),
-      stack,
-    );
-    final raw = sender.sent.single.body;
-    for (final leak in [
-      'ada',
-      '@',
-      'example',
-      'eyJ',
-      '/Users',
-      '.wav',
-      'take_01',
-      '1111-4111',
-      'token=',
-      'file://',
-    ]) {
-      expect(raw.contains(leak), isFalse, reason: leak);
-    }
-    final body = jsonDecode(raw) as Map<String, dynamic>;
-    expect(body['errorClass'], 'SecretFormatException');
-    expect((body['frames'] as List).single, {
-      'file': 'package:ostinato/app/c.dart',
-      'line': 4,
-      'fn': 'ok',
-    });
-  });
+      await _reporter(sender).report(
+        SecretFormatException(
+          'ada@example.com token=eyJhbGciOiJIUzI1NiJ9 /Users/ada/take.wav',
+        ),
+        stack,
+      );
+      final raw = sender.sent.single.body;
+      for (final leak in [
+        'ada',
+        '@',
+        'example',
+        'eyJ',
+        '/Users',
+        '.wav',
+        'take_01',
+        '1111-4111',
+        'token=',
+        'file://',
+      ]) {
+        expect(raw.contains(leak), isFalse, reason: leak);
+      }
+      final body = jsonDecode(raw) as Map<String, dynamic>;
+      expect(body['errorClass'], 'SecretFormatException');
+      expect((body['frames'] as List).single, {
+        'file': 'package:ostinato/app/c.dart',
+        'line': 4,
+        'fn': 'ok',
+      });
+    },
+  );
 
   test(
     'ses/kişisel veri yok: ileti metni ve ham yığın gövdede bulunmaz',
@@ -179,31 +182,34 @@ void main() {
     },
   );
 
-  test('FlutterError.onError ve PlatformDispatcher.onError kancaları rıza varken 1 istek yollar', () async {
-    final sender = _FakeSender();
-    final reporter = _reporter(sender);
-    final savedFlutter = FlutterError.onError;
-    final savedDispatcher = PlatformDispatcher.instance.onError;
-    var previousCalls = 0;
-    FlutterError.onError = (_) => previousCalls++;
-    final restore = reporter.install();
-    FlutterError.onError!(
-      FlutterErrorDetails(
-        exception: StateError('a'),
-        stack: StackTrace.fromString(_stack),
-      ),
-    );
-    PlatformDispatcher.instance.onError!(
-      StateError('b'),
-      StackTrace.fromString(_stack),
-    );
-    await Future<void>.delayed(Duration.zero);
-    expect(sender.sent, hasLength(2));
-    expect(previousCalls, 1, reason: 'önceki işleyici korunur');
-    restore();
-    FlutterError.onError = savedFlutter;
-    PlatformDispatcher.instance.onError = savedDispatcher;
-  });
+  test(
+    'FlutterError.onError ve PlatformDispatcher.onError kancaları rıza varken 1 istek yollar',
+    () async {
+      final sender = _FakeSender();
+      final reporter = _reporter(sender);
+      final savedFlutter = FlutterError.onError;
+      final savedDispatcher = PlatformDispatcher.instance.onError;
+      var previousCalls = 0;
+      FlutterError.onError = (_) => previousCalls++;
+      final restore = reporter.install();
+      FlutterError.onError!(
+        FlutterErrorDetails(
+          exception: StateError('a'),
+          stack: StackTrace.fromString(_stack),
+        ),
+      );
+      PlatformDispatcher.instance.onError!(
+        StateError('b'),
+        StackTrace.fromString(_stack),
+      );
+      await Future<void>.delayed(Duration.zero);
+      expect(sender.sent, hasLength(2));
+      expect(previousCalls, 1, reason: 'önceki işleyici korunur');
+      restore();
+      FlutterError.onError = savedFlutter;
+      PlatformDispatcher.instance.onError = savedDispatcher;
+    },
+  );
 
   test('açılış hatası kancası: rıza kapalıyken 0, açıkken 1 istek', () async {
     final off = _FakeSender();
@@ -213,8 +219,9 @@ void main() {
     ).reportStartupFailure(StateError('x'), StackTrace.fromString(_stack));
     expect(off.sent, isEmpty);
     final on = _FakeSender();
-    await _reporter(on)
-        .reportStartupFailure(StateError('x'), StackTrace.fromString(_stack));
+    await _reporter(
+      on,
+    ).reportStartupFailure(StateError('x'), StackTrace.fromString(_stack));
     expect(on.sent, hasLength(1));
   });
 
