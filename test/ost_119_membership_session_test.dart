@@ -1,0 +1,142 @@
+// OST-119 (a): a token refresh gives the same account a new Session object;
+// the membership page must still verify and complete a store purchase.
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:motion_account/motion_account.dart';
+import 'package:motion_entitlements/motion_entitlements.dart';
+import 'package:ostinato/app/ostinato_membership_page.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+const _userId = '11111111-1111-1111-1111-111111111111';
+const _monthly = 'com.yulalab.ostinato.individual.monthly';
+
+String _session(String token) => jsonEncode({
+  'access_token': token,
+  'token_type': 'bearer',
+  'user': {
+    'id': _userId,
+    'aud': 'authenticated',
+    'created_at': '2026-09-24T00:00:00Z',
+    'app_metadata': <String, dynamic>{},
+  },
+});
+
+const _adult = MotionAgeStatus(
+  declaration: MotionAgeDeclaration(
+    birthYear: 1990,
+    birthMonth: 1,
+    countryCode: 'TR',
+    policyVersion: MotionAgePolicy.version,
+  ),
+  consent: MotionParentalConsent.none,
+);
+
+class _Store implements PurchaseAdapter {
+  final controller = StreamController<StorePurchaseUpdate>.broadcast();
+  final completed = <StorePurchaseUpdate>[];
+
+  @override
+  Stream<StorePurchaseUpdate> get updates => controller.stream;
+
+  @override
+  Future<List<StoreProductRef>> fetchProducts(List<String> ids) async => [
+    const StoreProductRef(
+      productId: _monthly,
+      platform: StorePlatform.ios,
+      planId: 'monthly',
+      localizedPrice: '149,99',
+    ),
+  ];
+
+  @override
+  Future<void> startPurchase(StoreProductRef offer) async {}
+
+  @override
+  Future<void> restore() async {}
+
+  @override
+  Future<void> complete(StorePurchaseUpdate update) async =>
+      completed.add(update);
+}
+
+class _Verifier implements ServerAdapter {
+  @override
+  Future<EntitlementStatus?> verify(StorePurchaseEvidence evidence) async =>
+      EntitlementStatus(
+        state: PurchaseState.entitled,
+        userId: _userId,
+        appId: 'ostinato',
+        productId: evidence.productId,
+        lastVerifiedAt: DateTime.now(),
+        expiresAt: DateTime.now().add(const Duration(days: 30)),
+        source: EntitlementSource.server,
+      );
+}
+
+class _Account extends MotionAccountClient {
+  _Account(SupabaseClient client)
+    : super(
+        supabase: client,
+        app: MotionApp.ostinato,
+        emailRedirectTo: 'com.yulalab.ostinato://auth/callback',
+      );
+
+  @override
+  Future<MotionMembershipStatus> membershipStatus() async =>
+      const MotionMembershipStatus(active: false, anyActive: false);
+
+  @override
+  Future<MotionAgeStatus> ageStatus() async => _adult;
+}
+
+StorePurchaseUpdate _update() => const StorePurchaseUpdate(
+  kind: StorePurchaseKind.purchased,
+  localHandle: 'handle-1',
+  evidence: StorePurchaseEvidence(
+    platform: StorePlatform.ios,
+    originatingAppId: 'ostinato',
+    productId: _monthly,
+    verificationData: 'proof',
+  ),
+);
+
+void main() {
+  testWidgets(
+    'token refresh (new Session, same userId) does not skip purchase complete()',
+    (tester) async {
+      final client = SupabaseClient(
+        'https://motion.example.invalid',
+        'public-test-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+      );
+      await client.auth.setInitialSession(_session('token-1'));
+      final store = _Store();
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: ThemeData(platform: TargetPlatform.iOS),
+          home: OstinatoMembershipPage(
+            account: _Account(client),
+            purchaseAdapter: store,
+            serverAdapter: _Verifier(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final before = client.auth.currentSession;
+      await client.auth.setInitialSession(_session('token-2'));
+      expect(identical(client.auth.currentSession, before), isFalse);
+      expect(client.auth.currentUser?.id, _userId);
+
+      store.controller.add(_update());
+      await tester.pumpAndSettle();
+
+      expect(store.completed, hasLength(1));
+      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      client.dispose();
+    },
+  );
+}
