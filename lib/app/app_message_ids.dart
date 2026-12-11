@@ -4152,6 +4152,7 @@ const appMessageIds = <(String, String), String>{
   ("Do blended into one sound with the drone.", "Do dronla tek bir ses gibi kaynaştı."): "5d9da21b2735c139",
   ("For Dmaj7, lay finger 1 flat across strings 3 to 1 at fret 2 instead of using three fingers.", "Dmaj7'de üç parmak yerine 1. parmağı 2. perdede 3.–1. tellerin üstüne yatır."): "5d9dda2e6c0815a6",
   ("right", "sağ"): "5d9f1039e6dab48b",
+  ("Loosen the strings a little if you will not play for a long time.", "Uzun süre çalmayacaksan telleri biraz gevşet."): "5dafdbb99c2a65d0",
   ("The progression is in C: C | Am | F | G | C | Am | Dm | G | F | B♭ | C | Am | Dm | G | C | C.", "İlerleme Do majördedir: C | Am | F | G | C | Am | Dm | G | F | B♭ | C | Am | Dm | G | C | C."): "5db06f1fc6185edc",
   ("Limit a trial to three selected notes plus a rest and mark one intentional target note.", "Denemeyi seçilen üç nota ve bir susla sınırla; bilinçli hedef notayı işaretle."): "5db2c3ae7bdcd616",
   ("The spaces from bottom to top are A2, C3, E3 and G3.", "Aralıklar aşağıdan yukarıya La2, Do3, Mi3 ve Sol3'tür."): "5dbc2d2efc08fbbb",
