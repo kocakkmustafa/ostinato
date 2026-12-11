@@ -2,6 +2,8 @@
 
   python3 tool/count_lessons.py            # human line per course + total
   python3 tool/count_lessons.py --json     # the same, machine readable
+  python3 tool/count_lessons.py --practicable  # plus the practicable count (YENİ-43,
+                                           # tool/count_practicable.py)
 
 "Lesson" = a lesson file of the course catalogue the user can open
 (content/v1/<course>/<id>.json) WITHOUT the level tests; the level tests
@@ -100,6 +102,24 @@ def measure() -> dict:
 
 def main(argv: list[str]) -> int:
     result = measure()
+    if '--practicable' in argv:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            'count_practicable', Path(__file__).with_name('count_practicable.py'))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        practicable = mod.measure()
+        if '--json' in argv:
+            result = {**result, 'practicable': practicable['courses']}
+        else:
+            for course, c in result['courses'].items():
+                print(f"{course}: {c['lessons']} ders + {c['tests']} test")
+            t = result['total']
+            print(f"toplam: {t['lessons']} ders + {t['tests']} test · SHA {result['sourceCommit']}")
+            print('\n'.join(mod.format_human(practicable)))
+            for p in result['problems']:
+                print(f'SORUN: {p}', file=sys.stderr)
+            return 1 if result['problems'] or not result['courses'] else 0
     if '--json' in argv:
         json.dump(result, sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write('\n')
