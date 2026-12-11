@@ -66,7 +66,7 @@ void main() {
         'gtr-s1-m04',
         'gtr-s1-test',
       ]);
-      expect(catalog.unit('gtr-s1-m02')!.gate.id, 'gtr-s1-m02-10');
+      expect(catalog.unit('gtr-s1-m02')!.gate.id, 'gtr-s1-m02-11');
       expect(catalog.unit('gtr-s1-test')!.isTest, isTrue);
       expect(catalog.unit('gtr-s4-m19a')!.track, 'a');
       expect(catalog.unit('gtr-s4-test-b')!.track, 'b');
@@ -219,7 +219,7 @@ void main() {
       // The gate is the last lesson of the previous module (read, not typed:
       // adding a lesson to a module moves it).
       expect(gates('gtr-s1-m02'), [catalog.unit('gtr-s1-m01')!.gate.id]);
-      expect(gates('gtr-s1-test'), ['gtr-s1-m04-11']);
+      expect(gates('gtr-s1-test'), ['gtr-s1-m04-12']);
       expect(gates('gtr-s2-m05'), ['gtr-s1-test']);
       expect(gates('gtr-s4-m15'), ['gtr-s3-test']);
     });
@@ -261,13 +261,20 @@ void main() {
 
     test('M03 checkpoint is measured: only a measured pass opens M04', () {
       final records = {
-        for (final id in [m01Gate, 'gtr-s1-m02-10']) id: passed(id),
+        for (final id in [m01Gate, 'gtr-s1-m02-10', 'gtr-s1-m02-11'])
+          id: passed(id),
       };
       final gate = catalog.lesson('gtr-s1-m03-10')!;
       var s = state(records: records, checks: {gate.id: self(gate.id)});
       expect(s.gateClear(gate), V1GateClear.none);
       expect(s.units['gtr-s1-m04'], V1UnitOpen.locked);
-      s = state(records: {...records, gate.id: passed(gate.id)});
+      s = state(
+        records: {
+          ...records,
+          gate.id: passed(gate.id),
+          'gtr-s1-m03-11': passed('gtr-s1-m03-11'),
+        },
+      );
       expect(s.units['gtr-s1-m04'], V1UnitOpen.open);
     });
 
@@ -286,7 +293,13 @@ void main() {
 
     test('held gate: a self-report alone does not open the next module', () {
       final records = {
-        for (final id in [m01Gate, 'gtr-s1-m02-10', 'gtr-s1-m03-10'])
+        for (final id in [
+          m01Gate,
+          'gtr-s1-m02-10',
+          'gtr-s1-m02-11',
+          'gtr-s1-m03-10',
+          'gtr-s1-m03-11',
+        ])
           id: passed(id),
       };
       var s = state(records: records);
@@ -340,7 +353,7 @@ void main() {
         },
       );
       expect(s.next!.id, 'gtr-s1-m01-03');
-      expect(s.unitProgress(catalog.unit('gtr-s1-m01')!), (2, 9));
+      expect(s.unitProgress(catalog.unit('gtr-s1-m01')!), (2, 10));
       expect(
         s.status(catalog.lesson('gtr-s1-m01-01')!),
         V1LessonStatus.selfReported,
