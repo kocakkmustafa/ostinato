@@ -281,6 +281,7 @@ void main() {
   });
 
   group('screens (ar): the tempo mark reads ♩ = 6 0', () {
+    setUpAll(prepareRootTranslations);
     testWidgets('practice screen: practice-tempo-label', (t) async {
       final rig = Rig05f();
       await boot05f(
