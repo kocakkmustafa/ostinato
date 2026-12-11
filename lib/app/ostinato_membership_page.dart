@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, Session;
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthState;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'course_access.dart';
@@ -153,7 +153,6 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   // The account this page acts for: the one signed in when it opened, or
   // the one the user signs in to from this page. Null while signed out.
   String? _openingUserId;
-  Session? _openingSession;
   List<StoreProductRef> _offers = const [];
   bool _busy = true;
   bool _active = false;
@@ -170,14 +169,12 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   bool get _sameUser =>
       !_authStreamFailed &&
       _openingUserId != null &&
-      identical(widget.account.supabase.auth.currentSession, _openingSession) &&
       widget.account.currentUser?.id == _openingUserId;
 
   @override
   void initState() {
     super.initState();
     _openingUserId = widget.account.currentUser?.id;
-    _openingSession = widget.account.supabase.auth.currentSession;
     // No Motion+ trial gate: no Motion+ product is requested on this page.
     _store =
         widget.purchaseAdapter ??
@@ -425,8 +422,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     _localIntent = intent;
     setState(() {
       _openingUserId = widget.account.currentUser!.id;
-      _openingSession = widget.account.supabase.auth.currentSession;
-      _offers = const [];
+        _offers = const [];
       _message = null;
     });
     await _load();
