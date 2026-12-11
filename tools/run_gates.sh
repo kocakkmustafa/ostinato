@@ -206,6 +206,8 @@ run "pozitif ikiz (kapı desenleri)"   bash -c 'python3 tools/validate_surface_h
 run "l10n vaat taraması öz-testi"     python3 -B -m unittest discover -s tools -p test_l10n_promise_guard.py
 run "l10n P1 düzeltme bekçileri (OST-103)" python3 -B -m unittest discover -s tools -p 'test_l10n_p1_*.py'
 run "l10n iade rehberi metni bekçisi (OST-230)" python3 -B -m unittest discover -s tools -p test_l10n_ost230_iade_rehberi.py
+run "l10n yeni sürüm bildirimi bekçisi (OST-270; YENİ-58)" python3 -B -m unittest discover -s tools -p test_l10n_ost270_yeni_surum.py
+run "l10n üyelik geçerlilik metni bekçisi (OST-077; YENİ-58)" python3 -B -m unittest discover -s tools -p test_l10n_ost077_gecerlilik.py
 run "l10n P2-A sus belirteci bekçisi (OST-103)" python3 -B -m unittest discover -s tools -p test_l10n_p2_a_rest_belirteci.py
 run "l10n ders kökü kalıcı kuralları (OST-015/OST-284)" python3 -B -m unittest discover -s tools -p test_l10n_ost015_ders_koku.py
 run "yüzey dürüstlüğü (vaat+yetenek)" python3 tools/validate_surface_honesty.py
