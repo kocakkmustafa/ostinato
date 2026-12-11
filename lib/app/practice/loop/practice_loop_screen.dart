@@ -2,65 +2,38 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:ostinato_audio/ostinato_audio.dart' show AudioRoute;
-import 'package:permission_handler/permission_handler.dart'
-    show openAppSettings;
 
-import '../../app_locale.dart';
-import '../../app_theme.dart';
 import '../../audio/audio_input_controller.dart';
-import '../../bidi_notation.dart';
 import '../../curriculum/v1_lesson.dart';
-import '../../design/ostinato_theme.dart';
-import '../../design/widgets.dart';
-import '../../drill/drill_copy.dart';
 import '../../drill/drill_generator.dart';
-import '../../drill/drill_screen.dart';
-import '../../tuner/session_tuning_gate.dart';
-import '../../tuner/tuner_screen.dart';
-import '../../tuner/tunings.dart';
 import '../../ostinato_release_policy.dart';
-import '../../stage/ghost_policy.dart' show GhostItem, GhostLevel, GhostPolicy;
-import '../../stage/ghost_level_copy.dart';
-import '../../stage/stage_copy.dart';
-import '../../ui_copy.dart';
+import '../../stage/ghost_policy.dart' show GhostLevel;
 import '../own_recording/own_recording.dart';
-import '../own_recording/own_recording_copy.dart';
 import '../own_recording/own_recording_preference.dart';
 import '../own_recording/recorder_background_guard.dart';
 import '../practice_audio_input.dart';
-import '../setup/setup_audio_controller.dart' show RoomNoise, roomNoiseFor;
 import '../setup/setup_profile_store.dart';
 import '../setup/setup_wizard_screen.dart';
 import 'ghost_screen.dart';
-import 'ghost_screen_copy.dart';
 import 'hearing_hint.dart';
-import 'hearing_hint_copy.dart';
-import 'listen_try_fix.dart';
-import 'listen_try_fix_copy.dart';
-import 'metronome_beat_view.dart';
-import 'practice_judge.dart';
-import 'practice_marks.dart';
+import 'practice_loop_chrome.dart';
+import 'practice_loop_controller_factory.dart';
+import 'practice_loop_frame.dart';
+import 'practice_loop_ghost_panel.dart';
+import 'practice_loop_guides.dart';
+import 'practice_loop_hints.dart';
+import 'practice_loop_mic_strip.dart';
+import 'practice_loop_result_flow.dart';
+import 'practice_loop_settings_panel.dart';
+import 'practice_loop_strip_area.dart';
 import 'practice_outcome.dart';
-import 'practice_pause_copy.dart';
 import 'practice_progress_store.dart';
-import 'practice_result_screen.dart';
-import 'practice_rhythm_copy.dart';
 import 'practice_score.dart';
 import 'practice_session_controller.dart';
-import 'practice_tab_strip.dart';
 import 'practice_tempo_ladder.dart';
 import 'practice_transport.dart';
-import 'practice_visual_theme.dart';
 import 'reference_listen.dart';
-import 'reference_listen_bar.dart';
-import 'tempo_ladder_copy.dart';
 import 'v1_practice_catalog.dart';
-
-part 'practice_loop_screen_build.dart';
-part 'practice_loop_screen_panels.dart';
-part 'practice_loop_screen_result.dart';
-part 'practice_loop_screen_setup.dart';
 
 /// What the practice screen hands back to the lesson list.
 enum PracticeExit { closed, openNextLesson }
@@ -234,45 +207,13 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   bool _ghostOn = false;
   GhostState _ghost = const GhostState();
 
-  /// The guides drawn now: all of them unless the ghost screen is on.
-  Set<Guide> get _guides {
-    if (widget.ghostScreen && _ghostOn) {
-      return GhostScreenPolicy.visible(_ghost);
-    }
-    final level = widget.ghostLevel;
-    // Rhythm-only lines never enter the Ghost (ADR 2026-11-12).
-    if (level == null || _score.isRhythmOnly) {
-      return Set.of(Guide.values);
-    }
-    final items = GhostPolicy.itemsFor(level);
-    return <Guide>{
-      Guide.referenceAudio,
-      if (items.contains(GhostItem.notation) || items.contains(GhostItem.tab))
-        Guide.notation,
-      if (items.contains(GhostItem.beat)) Guide.beatVisual,
-    };
-  }
-
-  /// The stage's help level hides the line (no "Show guides" switch exists
-  /// there, so the older hidden-line text would promise something absent).
-  bool get _stepHidesLine =>
-      widget.ghostLevel != null &&
-      !_score.isRhythmOnly &&
-      !(widget.ghostScreen && _ghostOn) &&
-      !_previewing &&
-      !_guides.contains(Guide.notation);
-
-  /// OST-UX-05g3: the Learning step's note-name label above each mark.
-  bool get _showNoteNames =>
-      widget.ghostLevel == GhostLevel.learn &&
-      !_score.isRhythmOnly &&
-      !(widget.ghostScreen && _ghostOn);
-
-  /// OST-UX-05g3: Recalling shows the hidden line for a fixed 3 s after Start.
-  bool get _previewWanted =>
-      widget.ghostLevel == GhostLevel.recall &&
-      !_score.isRhythmOnly &&
-      !(widget.ghostScreen && _ghostOn);
+  PracticeGuideView get _view => PracticeGuideView(
+    level: widget.ghostLevel,
+    ghostScreenOn: widget.ghostScreen && _ghostOn,
+    ghost: _ghost,
+    score: _score,
+    previewing: _previewing,
+  );
 
   bool _previewing = false;
   Timer? _previewTimer;
@@ -314,26 +255,17 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   PracticeSessionController _createController() {
     final factory = widget.controllerFactory;
     if (factory != null) return factory(_score, _initialTempo, _criteria);
-    final audio = _ownedAudio = createPracticeAudioInput(
-      // Debug fake microphone only (`--dart-define=OSTINATO_FAKE_MIC`).
-      lesson: () => (
-        score: _score,
-        countInBeats: _c.plan?.countInBeats ?? _score.beatsPerBar,
-        loop: _c.loopRange,
-        heldMidi: _c.heldEvent == null
-            ? null
-            : _score.events[_c.heldEvent!].midi,
-      ),
-    );
-    return PracticeSessionController(
+    final live = createLivePracticeController(
       score: _score,
       tempo: _initialTempo,
-      audio: audio,
       freeTempo: _freeTempo,
       criteria: _criteria,
       setup: _setup,
-      ownRecorder: _ownedRecorder = OwnRecorder(),
+      current: () => _c,
     );
+    _ownedAudio = live.audio;
+    _ownedRecorder = live.recorder;
+    return live.controller;
   }
 
   @override
@@ -368,16 +300,6 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       p = null;
     }
     if (mounted) setState(() => _profile = p);
-  }
-
-  /// Timing is judged and shown: the run's own route when a run exists,
-  /// otherwise the last measured route of this phone.
-  bool get _timingReady {
-    // Free tempo has no click, so timing is never judged: nothing to ask.
-    if (_freeTempo) return true;
-    if (_c.timeline != null) return _c.timingCalibrated;
-    final p = _profile;
-    return p != null && p.latencyFor(p.lastRoute) != null;
   }
 
   Future<void> _openSetup(SetupStep start) async {
@@ -446,7 +368,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   }
 
   void _beginOrPreview() {
-    if (!_previewWanted) {
+    if (!_view.previewWanted) {
       _begin(); // exactly main's path
       return;
     }
@@ -498,9 +420,176 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   /// second wizard).
   bool _settingUp = false;
 
-  /// The view extensions (part files) cannot call the protected `setState`.
-  void _update(VoidCallback fn) => setState(fn);
+  /// OST-150: the live card's button. The run STOPS and is reset (no summary,
+  /// no result page, no weekly credit; the microphone closes because the
+  /// wizard needs it), the wizard opens at its room step, and back here Play
+  /// starts a fresh run.
+  Future<void> _stopAndCheckSetup() async {
+    if (_settingUp) return;
+    // Play is off for the whole stop (the microphone is still closing).
+    setState(() => _settingUp = true);
+    try {
+      await _c.stopForSetup();
+      if (!mounted) return;
+      setState(() => _cardHint = null);
+      await _openSetup(SetupStep.room);
+    } finally {
+      if (mounted) setState(() => _settingUp = false);
+    }
+  }
+
+  /// OST-078: the live card names the likely cause in neutral words. OST-150:
+  /// the two hints whose text says "stop here and check the setup" (silent
+  /// microphone, noisy room) carry that button on the plain screen; the other
+  /// hints have none (it would do nothing). In the stage the listening band
+  /// owns the way to the setup, so the card has no button there.
+  Widget _setupCard() {
+    final hint = _cardHint ??= practiceSetupCardHint(_c);
+    return PracticeSetupCard(
+      c: _c,
+      hint: hint,
+      withSetup:
+          !widget.stageMode &&
+          hearingHintAction(hint) == HearingHintAction.openSetup,
+      onStopAndCheckSetup: () => unawaited(_stopAndCheckSetup()),
+    );
+  }
+
+  Future<void> _showResult() => PracticeResultFlow(
+    c: _c,
+    screen: widget,
+    score: _score,
+    tempoLadder: _ladder,
+    freeTempo: _freeTempo,
+    ghostOn: () => _ghostOn,
+    ghost: () => _ghost,
+    onGhost: (g) => setState(() => _ghost = g),
+    fixAnchor: () => _fixAnchorBpm,
+    onFixAnchor: (v) => _fixAnchorBpm = v,
+    openSetup: _openSetup,
+  ).run(context);
+
+  /// OST-159: "Continue" (from the start of the interrupted bar) or "Start
+  /// over" after the run paused in the background. The capture start goes
+  /// through the same microphone-permission gate as a normal start.
+  void _afterPause(bool restart) {
+    if (_beginning) return;
+    _beginning = true;
+    unawaited(() async {
+      try {
+        await startPracticeCapture(
+          context,
+          (action) => restart
+              ? _c.restartAfterBackground(captureAction: action)
+              : _c.resumeAfterBackground(captureAction: action),
+        );
+      } finally {
+        _beginning = false;
+      }
+    }());
+  }
+
+  Widget _primary() => PracticePrimary(
+    c: _c,
+    score: _score,
+    guides: _view.guides,
+    listen: _listen,
+    stageMode: widget.stageMode,
+    startDisabled: _previewing || _settingUp,
+    onStart: _start,
+    onAfterPause: _afterPause,
+  );
 
   @override
-  Widget build(BuildContext context) => _buildView(context);
+  Widget build(BuildContext context) {
+    final lesson = widget.lesson;
+    final failed = _c.phase == PracticePhase.failed;
+    if (widget.stageMode && failed && !_failureSeen) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _bodyScroll.hasClients) _bodyScroll.jumpTo(0);
+      });
+    }
+    _failureSeen = failed;
+    // The card keeps the hint it opened with until it closes, so the text
+    // (and its live-region announcement) does not flip while the run goes on.
+    if (!(_c.hearing.setupCardDue && _c.running)) _cardHint = null;
+    final scroll = LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        // Stage only: the normal screen keeps the default (primary) controller.
+        controller: widget.stageMode ? _bodyScroll : null,
+        padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: (box.maxHeight - 26).clamp(0.0, double.infinity),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              PracticeLoopHeader(
+                c: _c,
+                lesson: lesson,
+                drill: _drill,
+                freeTempo: _freeTempo,
+                stageMode: widget.stageMode,
+                showTuningCard: !_ranOnce && widget.lesson.course == 'gtr',
+              ),
+              if (_c.canEditSettings)
+                PracticeSettingsPanel(
+                  c: _c,
+                  score: _score,
+                  ladder: _ladder,
+                  freeTempo: _freeTempo,
+                  stageMode: widget.stageMode,
+                  onLadderEnabled: (v) => setState(() => _ladder.enabled = v),
+                ),
+              if (_c.hearing.setupCardDue && _c.running) _setupCard(),
+              if (widget.ghostScreen)
+                PracticeGhostPanel(
+                  ghostOn: _ghostOn,
+                  ghost: _ghost,
+                  onToggle: (v) => setState(() => _ghostOn = v),
+                  onGhost: (g) => setState(() => _ghost = g),
+                ),
+              PracticeStripArea(
+                c: _c,
+                score: _score,
+                guides: _view.guides,
+                timingReady: practiceTimingReady(
+                  c: _c,
+                  freeTempo: _freeTempo,
+                  profile: _profile,
+                ),
+                stepHidesLine: _view.stepHidesLine,
+                previewing: _previewing,
+                previewWanted: _view.previewWanted,
+                showNoteNames: _view.showNoteNames,
+                onCalibrate: () => unawaited(_openSetup(SetupStep.latency)),
+              ),
+              if (_c.heldEvent != null) PracticeWaitHelp(c: _c),
+              const SizedBox(height: 10),
+              PracticeMicStrip(
+                c: _c,
+                rhythm: _criteria.rhythm,
+                listeningOff: widget.listeningOff,
+              ),
+              if (!widget.stageMode) ...[
+                const SizedBox(height: 12),
+                _primary(),
+              ],
+              if (!widget.stageMode) ...[
+                const SizedBox(height: 10),
+                PracticeSafetyLine(c: _c),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+    return PracticeLoopFrame(
+      stageMode: widget.stageMode,
+      scroll: scroll,
+      safetyLine: PracticeSafetyLine(c: _c),
+      primary: _primary(),
+    );
+  }
 }

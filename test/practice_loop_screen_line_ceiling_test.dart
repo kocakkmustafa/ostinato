@@ -7,13 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 const _ceiling = 600;
 
 void main() {
-  test('every practice_loop_screen*.dart file stays within $_ceiling lines', () {
+  test('every practice_loop_*.dart file stays within $_ceiling lines', () {
     final files = Directory('lib/app/practice/loop')
         .listSync()
         .whereType<File>()
         .where((f) {
           final name = f.path.split('/').last;
-          return name.startsWith('practice_loop_screen') &&
+          return name.startsWith('practice_loop_') &&
               name.endsWith('.dart');
         })
         .toList();
