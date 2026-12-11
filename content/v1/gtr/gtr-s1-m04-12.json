@@ -1,0 +1,94 @@
+{
+  "id": "gtr-s1-m04-12",
+  "title": {
+    "en": "Name the chord diagram",
+    "tr": "Akor şemasını adlandır"
+  },
+  "goal": {
+    "en": "Names Em, Am and D from their chord diagrams.",
+    "tr": "Em, Am ve D akorlarını şemalarından adlandırır."
+  },
+  "explanation": [
+    {
+      "en": "In a chord diagram, vertical lines are strings, with string 6 on the left. Dots are fingers.",
+      "tr": "Akor şemasında dikey çizgiler teldir; 6. tel solda. Noktalar parmaklardır."
+    },
+    {
+      "en": "Count the dots first, then see which strings they sit on.",
+      "tr": "Önce noktaları say, sonra hangi tellerde olduklarına bak."
+    },
+    {
+      "en": "Em: two dots on strings 5 and 4, fret 2.",
+      "tr": "Em: 5. ve 4. tellerde, 2. perdede iki nokta."
+    },
+    {
+      "en": "Am: three dots on strings 4, 3 and 2. D: three dots on strings 3, 2 and 1.",
+      "tr": "Am: 4., 3. ve 2. tellerde üç nokta. D: 3., 2. ve 1. tellerde üç nokta."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on the screen: name the chord shown in each diagram.",
+      "tr": "Ekranda 8 soruyu yanıtla: her şemada gösterilen akorun adını söyle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'i doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 8,
+      "params": {
+        "set": "open_chord_names",
+        "diagram": "chord",
+        "chords": [
+          "Em",
+          "Am",
+          "D"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: Em named as Am.",
+        "tr": "Farklı cevap: Em, Am diye adlandırılmış."
+      },
+      "fix": {
+        "en": "Em has two dots, on strings 5 and 4. Am has three dots, on strings 4, 3 and 2.",
+        "tr": "Em'de iki nokta var: 5. ve 4. tellerde. Am'de üç nokta var: 4., 3. ve 2. tellerde."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Name only Em and Am first, then add D.",
+    "tr": "Önce yalnız Em ve Am'yi adlandır, sonra D'yi ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

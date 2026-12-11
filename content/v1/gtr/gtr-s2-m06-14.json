@@ -1,0 +1,101 @@
+{
+  "id": "gtr-s2-m06-14",
+  "title": {
+    "en": "Strum arrows to pattern names",
+    "tr": "Vuruş okları ve kalıp adları"
+  },
+  "goal": {
+    "en": "Matches strum arrows to pattern names.",
+    "tr": "Vuruş oklarını kalıp adlarıyla eşleştirir."
+  },
+  "explanation": [
+    {
+      "en": "A down arrow is a down strum. An up arrow is an up strum.",
+      "tr": "Aşağı ok aşağı vuruştur. Yukarı ok yukarı vuruştur."
+    },
+    {
+      "en": "A pattern name lists the strums in order: D is down, U is up.",
+      "tr": "Kalıp adı vuruşları sırayla sayar: D aşağı, U yukarı."
+    },
+    {
+      "en": "A dash is a gap: the hand still moves but misses the strings.",
+      "tr": "Çizgi bir boşluktur: el yine hareket eder ama tellere değmez."
+    },
+    {
+      "en": "Count the arrows first, then look for the gaps.",
+      "tr": "Önce okları say, sonra boşlukları ara."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on the screen: match each row of strum arrows to its pattern name.",
+      "tr": "Ekranda 8 soruyu yanıtla: her vuruş oku dizisini kalıp adıyla eşleştir."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'i doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "symbol_match",
+      "count": 8,
+      "params": {
+        "set": "strum_arrows_to_names",
+        "choices": [
+          "all_down",
+          "down_up_eighths",
+          "d_du_udu"
+        ],
+        "situations": [
+          "four_down_arrows",
+          "one_down_arrow_per_beat",
+          "eight_alternating_arrows",
+          "down_up_arrows_each_beat",
+          "arrows_with_two_gaps",
+          "d_du_udu_arrows"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: a pattern with gaps matched to all down strums.",
+        "tr": "Farklı cevap: boşluklu kalıp hep aşağı vuruşla eşleşmiş."
+      },
+      "fix": {
+        "en": "Look for gaps between the arrows. An all-down pattern has none.",
+        "tr": "Oklar arasındaki boşluklara bak. Hep aşağı kalıpta boşluk yoktur."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Start with two names, then add the third.",
+    "tr": "İki adla başla, sonra üçüncüyü ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

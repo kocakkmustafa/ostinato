@@ -1,0 +1,101 @@
+{
+  "id": "gtr-s2-m07-11",
+  "title": {
+    "en": "Sus, 7th and add9 symbols",
+    "tr": "Sus, 7 ve add9 simgeleri"
+  },
+  "goal": {
+    "en": "Reads sus, 7 and add9 in a chord symbol.",
+    "tr": "Akor simgesindeki sus, 7 ve add9'u okur."
+  },
+  "explanation": [
+    {
+      "en": "The part after the chord letter names the colour: sus, 7 or add9.",
+      "tr": "Akor harfinden sonraki kısım rengi söyler: sus, 7 ya da add9."
+    },
+    {
+      "en": "Sus means suspended. The third gives way to the second or fourth: Asus2, Dsus4.",
+      "tr": "Sus askı demektir. Üçlü yerini ikiliye ya da dörtlüye bırakır: Asus2, Dsus4."
+    },
+    {
+      "en": "A plain 7 is a dominant seventh: E7, A7.",
+      "tr": "Yalın 7 dominant yedilidir: E7, A7."
+    },
+    {
+      "en": "Add9 keeps the third and adds one more note: Cadd9.",
+      "tr": "Add9 üçlüyü korur ve bir nota daha ekler: Cadd9."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on the screen: match each chord symbol to sus, seventh or add9.",
+      "tr": "Ekranda 8 soruyu yanıtla: her akor simgesini sus, yedili ya da add9 ile eşleştir."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'i doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "symbol_match",
+      "count": 8,
+      "params": {
+        "set": "chord_symbol_suffix",
+        "choices": [
+          "suspended",
+          "dominant_seventh",
+          "added_ninth"
+        ],
+        "situations": [
+          "d_sus4",
+          "a_sus2",
+          "e7",
+          "a7",
+          "c_add9",
+          "g_add9"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: add9 matched to a suspended chord.",
+        "tr": "Farklı cevap: add9 askılı akorla eşleşmiş."
+      },
+      "fix": {
+        "en": "Sus replaces the third. Add9 keeps the third.",
+        "tr": "Sus üçlüyü değiştirir. Add9 üçlüyü korur."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Learn one symbol at a time, then mix them.",
+    "tr": "Simgeleri tek tek öğren, sonra karıştır."
+  },
+  "minutes": 5,
+  "expertPending": true
+}
