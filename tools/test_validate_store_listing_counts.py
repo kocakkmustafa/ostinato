@@ -134,6 +134,45 @@ class StoreListingCountsTest(unittest.TestCase):
         fields[('appStore', 'newField')] = None
         self.assertTrue(gate.check_field_classification(fields))
 
+    # YENİ-12: README elle sayı yazamaz; aynı tek kaynaktan (tool/count_lessons.py) doğrulanır.
+    README_GOOD = (
+        'Uygulama: iki kursta 283 ders ve 7 seviye testi; ayrıca 10 duruş dersi, 60 adım, '
+        '400 dosya, 14 dil.'
+    )
+
+    def test_readme_matching_count_is_green(self):
+        self.assertEqual(gate.check_prose(self.README_GOOD, MEASURED, 'README.md'), [])
+
+    def test_readme_hand_written_wrong_lesson_count_is_red(self):
+        errs = gate.check_prose(self.README_GOOD.replace('283', '240'), MEASURED, 'README.md')
+        self.assertTrue(any('README.md' in e for e in errs), errs)
+
+    def test_readme_near_miss_lesson_count_is_red(self):
+        errs = gate.check_prose(self.README_GOOD.replace('283', '285'), MEASURED, 'README.md')
+        self.assertTrue(errs)
+
+    def test_readme_wrong_test_count_is_red(self):
+        self.assertTrue(gate.check_prose(self.README_GOOD.replace(' 7 seviye', ' 8 seviye'), MEASURED, 'README.md'))
+
+    def test_readme_without_count_is_red(self):
+        self.assertTrue(gate.check_prose('Sayı yok.', MEASURED, 'README.md'))
+
+    def test_readme_changes_with_measurement(self):
+        moved = dict(MEASURED, total=(284, 7))
+        self.assertTrue(gate.check_prose(self.README_GOOD, moved, 'README.md'))
+
+    def test_real_readme_matches_the_lesson_counter(self):
+        measured = gate.measure()
+        text = gate.README_PATH.read_text('utf-8')
+        self.assertEqual(gate.check_prose(text, measured, 'README.md'), [])
+
+    def test_lessons_and_tests_are_published_separately(self):
+        measured = gate.measure()
+        lessons, tests = measured['total']
+        self.assertGreater(lessons, 0)
+        self.assertGreater(tests, 0)
+        self.assertEqual(gate.expected_sequences(measured)['total'][:2], [lessons, tests])
+
     def test_selftest_passes(self):
         self.assertEqual(gate.self_test(), 0)
 
