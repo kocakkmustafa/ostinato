@@ -48,7 +48,7 @@ final Map<String, Counts> _expected = () {
 /// on its own it cannot notice a lesson that appeared or vanished by accident.
 /// This literal can: adding or removing a lesson changes it in the same
 /// reviewed diff (`python3 tool/lesson_tool.py new` prints the new total).
-const int _pinnedLessonsPlusTests = 290;
+const int _pinnedLessonsPlusTests = 291;
 
 /// The posture lessons of `guitar.foundations` (assets/content/library.json):
 /// the user reaches them from the Library (guitar card -> course list) but
