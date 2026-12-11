@@ -135,7 +135,7 @@ class TurkishSuffixTests(unittest.TestCase):
     def test_drill_pass_text_uses_suffix(self) -> None:
         for count, need, tail in ((8, 7, "7'si"), (5, 4, "4'ü"), (12, 6, "6'sı"), (10, 9, "9'u")):
             spec = dict(SPEC, drill_count=count, min_correct=need)
-            row = types.SimpleNamespace(id=SPEC['id'], measure=['D'], steps=['A0'], refs=['—'])
+            row = types.SimpleNamespace(id=SPEC['id'], measure=['D'], steps=['A0'], refs=['—'], course='gtr', gate='')
             tr = lt._lesson_body(spec, row)['practice']['pass']['text']['tr']
             self.assertIn(f'en az {tail} doğru', tr)
 
