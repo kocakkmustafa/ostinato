@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -131,8 +132,18 @@ abstract final class MicPermissionGate {
         // starts without permission. A late answer is ignored (nobody reads it).
         statusTimedOut = true;
         before = PermissionStatus.denied;
+      } on PlatformException {
+        // YENI-42: the plugin is there but the platform call failed. That is
+        // not a grant: safe side = denied, handled like the timeout below
+        // (the controller reports the retriable denial; no `request()`).
+        statusTimedOut = true;
+        before = PermissionStatus.denied;
+      } on MissingPluginException {
+        // No plugin (headless test, desktop without the plugin): the old
+        // ordering.
+        before = PermissionStatus.granted;
       } on Object {
-        // No plugin (unsupported platform): the old ordering.
+        // Any other error keeps the pre-YENI-42 behaviour (OST-266 pins it).
         before = PermissionStatus.granted;
       }
       if (before.isGranted) knownGranted = true;
