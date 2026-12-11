@@ -155,3 +155,15 @@ Hangi derslerin bu gruba girdiğini test listeler. Motor tarafı (A2'de legato/b
    - örneklem okuması: dersin %10'u, en az 3 ders;
    - rapor satırı: `scratch/2026-10-23-ekip-dagitimi/raporlar/ostinato.tr.md`.
 5. Açık sorulara bağlı dersler (`README.md` "Açık sorular") kurucu kararına kadar yazılmaz.
+
+### 4.1 Tek komutla yeni ders (YENİ-11)
+
+Yeni bir modül dersi artık elle ≈9 yere yazılmaz. Bir spec JSON'u (alanlar: `tool/lesson_tool.py` başı ve örnek: `tool/test_lesson_tool.py` içindeki `SPEC`) yazılır:
+
+```
+python3 tool/lesson_tool.py new spec.json      # ders dosyası + plan satırı + modül/seviye başlık sayısı, sonra sync
+python3 tool/lesson_tool.py check              # türetilmiş her dosya güncel mi (CI'da koşar)
+python3 tool/lesson_tool.py evidence <id> --sha <HEAD>   # sayım, erişim, alıştırma, hak, etiket, dil kanıtı; tek SHA'ya bağlı
+```
+
+Elle yazılmayan (üretilen): `counts.v1.json`, `content/v1/lesson_counts.v1.json` (`test/lesson_counts_test.dart` buradan okur), `70-motor-bagimliligi.md`'nin sayı tabloları ve toplamları, gitar bütünlük manifesti, mesaj kimlik tablosu. Modül sonu dışında bir yere ya da seviye testine ders eklemek, ya da 70'in düz yazı yorumlarını (Okuma paragrafları) güncellemek hâlâ elle yapılır.

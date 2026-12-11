@@ -114,6 +114,8 @@ jobs:
         run: |
           python3 -m unittest discover -s tool -p 'test_curriculum_lint.py'
           python3 tool/curriculum_lint.py --check
+          python3 -m unittest discover -s tool -p 'test_lesson_tool.py'
+          python3 tool/lesson_tool.py check
           python3 -m unittest discover -s tool -p 'test_build_message_ids.py'
           python3 tool/build_message_ids.py --check
 

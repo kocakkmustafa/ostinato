@@ -1,0 +1,101 @@
+"""YENİ-11: tool/lesson_tool.py — one command adds a lesson and every derived number follows."""
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import lesson_tool as lt  # noqa: E402
+
+APP = Path(__file__).resolve().parents[1]
+
+SPEC = dict(
+    id='gtr-s1-m01-09', title_en='Caring for the guitar', title_tr='Gitarın bakımı',
+    goal_en='Puts the care steps in order.', goal_tr='Bakım adımlarını sıraya koyar.',
+    task_en='Put 5 care steps in order.', task_tr='5 bakım adımını sıraya koy.',
+    measure='D', steps='A0', refs='—', drill_type='ordering', drill_count=5,
+    drill_params={'set': 'guitar_care'}, minutes=5,
+    explanation=[{'en': 'Wipe the strings after playing.', 'tr': 'Çaldıktan sonra telleri sil.'}],
+    common_errors=[{'error': {'en': 'Different order: tuning before wiping.', 'tr': 'Farklı sıra: silmeden önce akort.'}, 'fix': {'en': 'Wipe first, then tune.', 'tr': 'Önce sil, sonra akort et.'}}],
+    adaptation={'en': 'Do two steps at a time.', 'tr': 'Adımları ikişer ikişer yap.'},
+)
+
+
+def sandbox() -> Path:
+    root = Path(tempfile.mkdtemp(prefix='lesson-tool-'))
+    shutil.copytree(APP / 'docs' / 'v1-curriculum', root / 'docs' / 'v1-curriculum')
+    shutil.copytree(APP / 'content' / 'v1', root / 'content' / 'v1')
+    shutil.copy(APP / 'pubspec.yaml', root / 'pubspec.yaml')
+    (root / 'lib' / 'app').mkdir(parents=True)
+    shutil.copy(APP / 'lib' / 'app' / 'course_access.dart', root / 'lib' / 'app' / 'course_access.dart')
+    (root / 'lib' / 'app' / 'curriculum').mkdir()
+    shutil.copy(APP / 'lib' / 'app' / 'curriculum' / 'v1_lesson.dart', root / 'lib' / 'app' / 'curriculum' / 'v1_lesson.dart')
+    return root
+
+
+class LessonToolTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.root = sandbox()
+        self.addCleanup(shutil.rmtree, self.root, True)
+
+    def test_repo_is_consistent_before_adding(self) -> None:
+        self.assertEqual(lt.check(self.root), [])
+
+    def test_add_writes_lesson_row_headings_and_derived_counts(self) -> None:
+        lt.add_lesson(self.root, SPEC)
+        body = json.loads((self.root / 'content/v1/gtr/gtr-s1-m01-09.json').read_text('utf-8'))
+        self.assertEqual(body['title'], {'en': 'Caring for the guitar', 'tr': 'Gitarın bakımı'})
+        self.assertEqual(body['practice']['drill']['type'], 'ordering')
+        self.assertEqual(body['fallback'], 'noEngine')
+        plan = (self.root / 'docs/v1-curriculum/10-gitar.md').read_text('utf-8')
+        self.assertIn('| gtr-s1-m01-09 | Caring for the guitar / Gitarın bakımı |', plan)
+        self.assertIn('## S1 — Temel (41)', plan)
+        self.assertIn('(9)', plan.split('### M02')[0])
+        lt.sync(self.root, manifest=False, message_ids=False)
+        pin = json.loads((self.root / 'docs/v1-curriculum/counts.v1.json').read_text('utf-8'))
+        self.assertEqual(pin['lessons']['gtr'], 241)
+        exp = json.loads((self.root / 'content/v1/lesson_counts.v1.json').read_text('utf-8'))
+        self.assertEqual(exp['courses']['gtr'], {'lessons': 236, 'tests': 5})
+        doc = (self.root / 'docs/v1-curriculum/70-motor-bagimliligi.md').read_text('utf-8')
+        self.assertTrue(doc.startswith('# Motor bağımlılık özeti (v1, 691 ders)'))
+        self.assertEqual(lt.check(self.root), [])
+
+    def test_check_flags_stale_derived_files(self) -> None:
+        lt.add_lesson(self.root, SPEC)  # no sync
+        problems = '\n'.join(lt.check(self.root))
+        self.assertIn('counts.v1.json', problems)
+        self.assertIn('lesson_counts.v1.json', problems)
+        self.assertIn('70-motor', problems)
+
+    def test_add_refuses_duplicate_and_bad_id(self) -> None:
+        with self.assertRaises(lt.ToolError):
+            lt.add_lesson(self.root, {**SPEC, 'id': 'gtr-s1-m01-08'})
+        with self.assertRaises(lt.ToolError):
+            lt.add_lesson(self.root, {**SPEC, 'id': 'gtr-s1-m01-11'})  # gap in module
+
+    def test_add_refuses_banned_word(self) -> None:
+        with self.assertRaises(lt.ToolError):
+            lt.add_lesson(self.root, {**SPEC, 'task_en': 'Mark the wrong step.'})
+
+    def test_evidence_is_bound_to_sha_and_covers_six_proofs(self) -> None:
+        lt.add_lesson(self.root, SPEC)
+        lt.sync(self.root, manifest=False, message_ids=False)
+        ev = lt.evidence(self.root, 'gtr-s1-m01-09', sha='a' * 40)
+        self.assertEqual(ev['sha'], 'a' * 40)
+        self.assertEqual(set(ev['proofs']), {'count', 'access', 'practice', 'entitlement', 'label', 'language'})
+        self.assertEqual(ev['proofs']['entitlement']['free'], True)  # S1 is free
+        self.assertEqual(ev['proofs']['access']['availability'], 'open')
+        self.assertEqual(ev['proofs']['practice']['drill'], 'ordering')
+        self.assertEqual(ev['proofs']['language']['locales'], ['en', 'tr'])
+
+    def test_cli_help_runs(self) -> None:
+        r = subprocess.run([sys.executable, str(APP / 'tool' / 'lesson_tool.py'), '--help'],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0)
+
+
+if __name__ == '__main__':
+    unittest.main()
