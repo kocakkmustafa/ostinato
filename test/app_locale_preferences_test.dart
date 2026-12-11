@@ -763,7 +763,14 @@ final class _DelayedLocaleBundle extends CachingAssetBundle {
 
   @override
   Future<String> loadString(String key, {bool cache = true}) {
-    final tag = key.split('/').last.split('.').first;
+    final parts = key.split('/').last.split('.');
+    final tag = parts.first;
+    // Per-course files (`<tag>.<course>.json`) are empty overlays here.
+    if (parts.length > 2) {
+      return Future.value(
+        jsonEncode({'schemaVersion': 1, 'locale': tag, 'messages': {}}),
+      );
+    }
     calls.update(tag, (count) => count + 1, ifAbsent: () => 1);
     return pending.putIfAbsent(tag, Completer<String>.new).future;
   }
