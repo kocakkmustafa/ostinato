@@ -26,13 +26,13 @@ import 'support/course_file_counts.dart';
 typedef Counts = ({int lessons, int tests});
 
 /// THE expected counts, per open course. YENİ-11: no longer a literal here;
-/// `content/v1/lesson_counts.v1.json` is written by `tool/lesson_tool.py sync`
+/// `content/meta/lesson_counts.v1.json` is written by `tool/lesson_tool.py sync`
 /// (and `check` fails in CI when it is stale), so adding a lesson never means
 /// editing this test. It is still the third, independent leg of the check: the
 /// runtime loader and the files on disk are compared to it.
 final Map<String, Counts> _expected = () {
   final json =
-      jsonDecode(File('content/v1/lesson_counts.v1.json').readAsStringSync())
+      jsonDecode(File('content/meta/lesson_counts.v1.json').readAsStringSync())
           as Map<String, dynamic>;
   return {
     for (final e in (json['courses'] as Map<String, dynamic>).entries)

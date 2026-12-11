@@ -166,4 +166,4 @@ python3 tool/lesson_tool.py check              # türetilmiş her dosya güncel 
 python3 tool/lesson_tool.py evidence <id> --sha <HEAD>   # sayım, erişim, alıştırma, hak, etiket, dil kanıtı; tek SHA'ya bağlı
 ```
 
-Elle yazılmayan (üretilen): `counts.v1.json`, `content/v1/lesson_counts.v1.json` (`test/lesson_counts_test.dart` buradan okur), `70-motor-bagimliligi.md`'nin sayı tabloları ve toplamları, gitar bütünlük manifesti, mesaj kimlik tablosu. Modül sonu dışında bir yere ya da seviye testine ders eklemek, ya da 70'in düz yazı yorumlarını (Okuma paragrafları) güncellemek hâlâ elle yapılır.
+Elle yazılmayan (üretilen): `counts.v1.json`, `content/meta/lesson_counts.v1.json` (`test/lesson_counts_test.dart` buradan okur), `70-motor-bagimliligi.md`'nin sayı tabloları ve toplamları, gitar bütünlük manifesti, mesaj kimlik tablosu. Modül sonu dışında bir yere ya da seviye testine ders eklemek, ya da 70'in düz yazı yorumlarını (Okuma paragrafları) güncellemek hâlâ elle yapılır.

@@ -12,8 +12,8 @@ Now the lesson spec (a small JSON) is the only thing you write:
   python3 tool/lesson_tool.py check             # every derived file must equal what sync writes
   python3 tool/lesson_tool.py evidence <id> --sha <HEAD>   # six proofs, bound to one SHA
 
-Derived (never edited by hand): docs/v1-curriculum/counts.v1.json,
-content/v1/lesson_counts.v1.json (read by test/lesson_counts_test.dart),
+Derived (never edited by hand): docs/v1-curriculum/counts.v1.json, the lesson/test numbers in the 14 store listings (docs/store/listing*.json),
+content/meta/lesson_counts.v1.json (read by test/lesson_counts_test.dart),
 the derived tables and totals of 70-motor-bagimliligi.md, the guitar integrity
 manifest (dart generator) and the message-id table (build_message_ids.py --add).
 Spec format: see SPEC_FIELDS below and docs/v1-curriculum/90-ders-yazim-kilavuzu.md §4.
@@ -49,7 +49,7 @@ SPEC_FIELDS = ('id title_en title_tr goal_en goal_tr task_en task_tr measure ste
                'min_correct brief legacy)').split()
 DOC70 = 'docs/v1-curriculum/70-motor-bagimliligi.md'
 PIN = 'docs/v1-curriculum/counts.v1.json'
-EXPECTED = 'content/v1/lesson_counts.v1.json'
+EXPECTED = 'content/meta/lesson_counts.v1.json'
 COURSE_FILES = lint.COURSE_FILES
 LOCALES = ['en', 'tr']
 
@@ -252,12 +252,83 @@ def doc70_text(root: Path) -> str:
     return '\n'.join(out) + '\n'
 
 
+def _store():
+    spec = importlib.util.spec_from_file_location('validate_store_listing_counts', APP / 'tools' / 'validate_store_listing_counts.py')
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules['validate_store_listing_counts'] = mod
+    sys.path.insert(0, str(APP / 'tools'))
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _measured(root: Path) -> dict:
+    exp = expected_counts(root)['courses']
+    level1 = {}
+    for c in exp:
+        n = t = 0
+        for f in sorted((root / 'content' / 'v1' / c).glob(f'{c}-s1-*.json')):
+            if counting.TEST_FILE.search(f.name):
+                t += 1
+            else:
+                n += 1
+        level1[c] = (n, t)
+    return {'total': (sum(v['lessons'] for v in exp.values()), sum(v['tests'] for v in exp.values())),
+            'courses': {c: (v['lessons'], v['tests']) for c, v in exp.items()}, 'level1': level1, 'problems': []}
+
+
+def store_listing_texts(root: Path) -> dict[Path, str]:
+    """The 14 store listings with their lesson/test numbers brought to the measured counts.
+
+    Only the first numbers of the sequenced fields are replaced, in place, and only when
+    the old number is within the gate's near band (a different structure is left to a
+    human). The result must pass tools/validate_store_listing_counts.py."""
+    vs = _store()
+    measured = _measured(root)
+    seqs = vs.expected_sequences(measured)
+    out: dict[Path, str] = {}
+    store_dir = root / 'docs' / 'store'
+    if not store_dir.is_dir():
+        return out
+    for path in (store_dir / 'listing.json', *sorted(store_dir.glob('listing.*.json'))):
+        listing = json.loads(path.read_text('utf-8'))
+        for (block, name), kind in vs.SEQUENCED.items():
+            holder = listing if block is None else listing.get(block, {})
+            text = holder.get(name)
+            if not isinstance(text, str):
+                continue
+            expected = seqs[kind]
+            matches = [m for m in re.finditer(r'\d+', text) if int(m[0]) >= vs.MIN_CLAIM]
+            pieces, last, i = [], 0, 0
+            for new in expected:
+                # first later number equal to the expected one, or (for big ones) inside the gate's near band
+                while i < len(matches):
+                    old = int(matches[i][0])
+                    if old == new or (new >= vs.NEAR_MIN_EXPECTED and abs(old - new) <= vs.NEAR):
+                        break
+                    i += 1
+                else:
+                    raise ToolError(f'{path.name}: {name}: no number near {new}; edit by hand')
+                m = matches[i]
+                pieces += [text[last:m.start()], str(new)]
+                last = m.end()
+                i += 1
+            holder[name] = ''.join(pieces) + text[last:]
+        errors = vs.check_listing(listing, measured, path.name)
+        if errors:
+            raise ToolError('\n'.join(errors))
+        out[path] = json.dumps(listing, ensure_ascii=False, indent=2) + '\n'
+    return out
+
+
 def sync(root: Path, manifest: bool = True, message_ids: bool = True) -> None:
     lessons = _lessons(root)
     lint.check_content(lessons, root / 'content' / 'v1')
     (root / PIN).write_text(pin_text(root), 'utf-8')
     (root / EXPECTED).write_text(expected_text(root), 'utf-8')
     (root / DOC70).write_text(doc70_text(root), 'utf-8')
+    for path, text in store_listing_texts(root).items():
+        if path.read_text('utf-8') != text:
+            path.write_text(text, 'utf-8')
     if message_ids:
         _run(root, ['python3', 'tool/build_message_ids.py', '--add', 'content/v1'])
     if manifest:
@@ -283,6 +354,12 @@ def check(root: Path, manifest: bool = False, message_ids: bool = False) -> list
         if not p.exists() or p.read_text('utf-8') != want:
             name = {PIN: 'counts.v1.json', EXPECTED: 'lesson_counts.v1.json', DOC70: '70-motor tables'}[rel]
             problems.append(f'{rel}: stale ({name}); run `python3 tool/lesson_tool.py sync`')
+    try:
+        for path, text in store_listing_texts(root).items():
+            if path.read_text('utf-8') != text:
+                problems.append(f'{path.relative_to(root)}: store listing numbers stale; run sync')
+    except ToolError as e:
+        problems.append(f'store listing: {e}')
     if message_ids:
         out = _run(root, ['python3', 'tool/build_message_ids.py', '--pending', 'content/v1'])
         new = json.loads(out).get('newIds') or {}
