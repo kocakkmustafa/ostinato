@@ -67,8 +67,8 @@ typedef MotionRuntimeInitializer =
 void logSessionStoreEvent(String code) => debugPrint('session_store: $code');
 
 /// The production starter (OST-058): the session lives in the
-/// Keychain/Keystore-backed store; null (unsupported platform, empty URL, or
-/// any doubt) keeps Supabase's own default.
+/// Keychain/Keystore-backed store; null (unsupported platform or empty URL)
+/// keeps Supabase's own default. Any doubt yields an in-memory store instead.
 @visibleForTesting
 Future<MotionAccountRuntime> startMotionRuntime({
   required Directory supportRoot,
