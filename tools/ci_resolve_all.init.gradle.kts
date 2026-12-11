@@ -46,6 +46,11 @@ allprojects {
                 println("ciResolveAll ${project.path}: $name çözülüyor (${view.files.files.size} dosya)")
                 resolved++
             }
+            // OST-288: Robolectric android-all jar'ı (düz jar; artifactType görünümü gerekmez). :app dışında yoktur.
+            project.configurations.findByName("robolectricAndroidAll")?.let {
+                println("ciResolveAll ${project.path}: robolectricAndroidAll çözülüyor (${it.resolve().size} dosya)")
+                resolved++
+            }
             println("ciResolveAll ${project.path}: $resolved yapılandırma çözüldü, bulunamayan: $missing")
             if (project.path == ":app") {
                 // Altısı da zorunlu: bir ad AGP'de değişirse sessizce eksik kalmasın (#283 testin classpath'inde düştü).
