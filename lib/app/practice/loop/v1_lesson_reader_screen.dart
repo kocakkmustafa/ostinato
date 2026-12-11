@@ -91,6 +91,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       if (mounted) setState(() {});
     });
   }
+
   late final List<bool> _ticks = List.filled(_itemCount, false);
   bool _saving = false;
   bool _saveFailed = false;
@@ -104,6 +105,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   /// F2.6: a `D` lesson whose drill this build can generate.
   bool get _hasDrill => _l.drillReady || _cameraDrill;
+
+  /// YENİ-14: a drill-only lesson (measurement all `D`) whose drill this build
+  /// cannot generate. Its task text describes on-screen questions, which
+  /// contradicts the banner, so the task section is hidden.
+  bool get _taskContradictsBanner =>
+      _l.availability == V1LessonAvailability.drillSoon &&
+      !_hasDrill &&
+      _l.lesson.practice.measurement.every((c) => c == 'D');
 
   /// K8: the question part of a camera lesson (finger numbers). Passing it
   /// is one half of the lesson; the checklist is the other, so it does not
@@ -390,20 +399,21 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   child: Text('• ${point.of(context)}', style: body),
                 ),
             ]),
-            section(uiText(context, V1CourseCopy.readerTask), [
-              Text(lesson.practice.task.of(context), style: body),
-              if (tempo != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  uiText(
-                    context,
-                    V1CourseCopy.readerTempo,
-                    values: {'v0': tempo.open, 'v1': tempo.target},
+            if (!_taskContradictsBanner)
+              section(uiText(context, V1CourseCopy.readerTask), [
+                Text(lesson.practice.task.of(context), style: body),
+                if (tempo != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    uiText(
+                      context,
+                      V1CourseCopy.readerTempo,
+                      values: {'v0': tempo.open, 'v1': tempo.target},
+                    ),
+                    style: monoText(size: 11, color: palette.textMono),
                   ),
-                  style: monoText(size: 11, color: palette.textMono),
-                ),
-              ],
-            ]),
+                ],
+              ]),
             if (_hasTestFlow)
               section(uiText(context, TestFlowCopy.title), [
                 FilledButton.icon(
