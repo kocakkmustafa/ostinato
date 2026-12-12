@@ -1,7 +1,7 @@
 """OST-103 P1 küme G: ja ve zh-Hans terim hataları (kaynak en ile eşleştirildi; ayrı gözden geçiren ONAY).
 
 ja: "全音" (tam ton aralığı) kaynaktaki "every melody note" yerine; "全音階" (diatonik) kaynaktaki "complete scale"
-yerine; "一弦" ("1. tel") kaynaktaki genel "one string" yerine (a87d4e25 aynı cümlede "1弦" ile karışır).
+yerine; "一弦" ("1. tel") kaynaktaki genel "one string" yerine (a87d4e25 ve b6d5044c kimlikleri uygulamada kullanılmadığı için YENİ-55'te bekçiden çıkarıldı ve budandı).
 zh-Hans: "配音" (dublaj/seslendirme) kaynaktaki akor "voicing" yerine → "按法" (katalogda aynı kavram zaten "按法").
 Meşru "全音" (tam ton) ve "一弦ずつ/一弦分" kalıpları bu bekçinin KAPSAMI DIŞINDADIR. Anadil incelemesi YAPILMADI (UNRUN).
 """
@@ -27,8 +27,6 @@ GEREKEN = {
     ("ja", "a58388f11848dd03"): "旋律のすべての音を覆っています",
     ("ja", "2a4772580297fb9f"): "音階全体を弾き直す前に",
     ("ja", "318685d29d560430"): "音階全体を弾き直す前に",
-    ("ja", "a87d4e25ae096884"): "1本の弦を軽く弾きましょう",
-    ("ja", "b6d5044cdf15464d"): "1本の弦をそれ専用のペグまで",
     ("ja", "103975ee48108de7"): "1本の弦だけを狙う操作",
     ("ja", "3029f1d7f9d98e9f"): "変化する1本の弦だけで",
     ("zh-Hans", "6ba2f75bc59c55ba"): "更小、更舒适的按法",
@@ -41,8 +39,6 @@ YASAK = {
     ("ja", "a58388f11848dd03"): "旋律の全音",
     ("ja", "2a4772580297fb9f"): "全音階",
     ("ja", "318685d29d560430"): "全音階",
-    ("ja", "a87d4e25ae096884"): "一弦を軽く",
-    ("ja", "b6d5044cdf15464d"): "一弦をそのペグ",
     ("ja", "103975ee48108de7"): "一弦だけ",
     ("ja", "3029f1d7f9d98e9f"): "一弦だけ",
     ("zh-Hans", "6ba2f75bc59c55ba"): "配音",
