@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"en",
 "messages":{
+"e2746c10286291ad":"The on-screen questions in this task are not available in this version. Do the rest of the task.",
 "1754ee821dc9b72e":"Part 4, Travis: a new 16-bar Travis piece with chord changes at ♩=72. Part 5, study: a public-domain study by Sor or Carcassi, in the Ostinato engraving.",
 "74f787f32c326744":"Exercises you found tricky",
 "cbeaebfef318d29c":"{v0}: {v1} of {v2} right on the first try in your recent practice",

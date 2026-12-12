@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"fr",
 "messages":{
+"e2746c10286291ad":"Les questions à l'écran de cette tâche ne sont pas disponibles dans cette version. Fais le reste de la tâche.",
 "74f787f32c326744":"Exercices qui t'ont posé problème",
 "cbeaebfef318d29c":"{v0} : lors de tes dernières séances, {v1} sur {v2} réussis du premier coup",
 "4178d8d6a03ba9bf":"Pratiquer à nouveau",

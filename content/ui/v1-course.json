@@ -267,6 +267,11 @@
       "tr": "Bu dersin ekran alıştırması yok. Dersi oku ve kendini kontrol et; tamamlaman kendi beyanı olarak kaydedilir."
     },
     {
+      "id": "taskDrillClosed",
+      "en": "The on-screen questions in this task are not available in this version. Do the rest of the task.",
+      "tr": "Bu görevdeki ekran soruları bu sürümde yok. Görevin geri kalanını yap."
+    },
+    {
       "id": "bannerHeld",
       "en": "This checkpoint needs measurement, which is not in this build yet, so it cannot be passed now. Practise it and mark it as a self-check: the next module then opens, labelled not measured.",
       "tr": "Bu geçiş dersi ölçüm ister; ölçüm bu sürümde henüz yok, bu yüzden şimdi geçilemez. Çalış ve öz-kontrolle işaretle: sonraki modül \"ölçülmedi\" etiketiyle açılır."

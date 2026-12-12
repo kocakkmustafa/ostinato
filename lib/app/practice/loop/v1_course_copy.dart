@@ -186,6 +186,13 @@ abstract final class V1CourseCopy {
     'This lesson has no on-screen exercise. Read the lesson and check yourself; your completion is saved as self-reported.',
     'Bu dersin ekran alıştırması yok. Dersi oku ve kendini kontrol et; tamamlaman kendi beyanı olarak kaydedilir.',
   );
+
+  /// YENİ-59: shown above the task of a mixed lesson whose drill is closed;
+  /// the task text still names the on-screen questions of its first part.
+  static const UiCopy taskDrillClosed = (
+    'The on-screen questions in this task are not available in this version. Do the rest of the task.',
+    'Bu görevdeki ekran soruları bu sürümde yok. Görevin geri kalanını yap.',
+  );
   static const UiCopy bannerHeld = (
     'This checkpoint needs measurement, which is not in this build yet, so it cannot be passed now. Practise it and mark it as a self-check: the next module then opens, labelled not measured.',
     'Bu geçiş dersi ölçüm ister; ölçüm bu sürümde henüz yok, bu yüzden şimdi geçilemez. Çalış ve öz-kontrolle işaretle: sonraki modül "ölçülmedi" etiketiyle açılır.',
@@ -319,6 +326,7 @@ abstract final class V1CourseCopy {
     bannerSelfCheckLesson,
     bannerCamera,
     bannerDrill,
+    taskDrillClosed,
     bannerHeld,
     bannerTuner,
     reasonChords,

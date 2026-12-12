@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"id",
 "messages":{
+"e2746c10286291ad":"Pertanyaan di layar dalam tugas ini tidak tersedia di versi ini. Kerjakan bagian tugas lainnya.",
 "74f787f32c326744":"Latihan yang terasa sulit bagimu",
 "cbeaebfef318d29c":"{v0}: dalam latihan terakhirmu, {v1} dari {v2} benar pada percobaan pertama",
 "4178d8d6a03ba9bf":"Berlatih lagi",
