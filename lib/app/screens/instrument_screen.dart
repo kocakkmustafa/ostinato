@@ -135,7 +135,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                                       // Bugün "Foundations" (kısa) ama sabit
                                       // genişlikli chevron'un yanında Expanded
                                       // olmadan aynı taşma sınıfı bekliyor
-                                      // (bkz. live_screen.dart başlık düzeltmesi).
+                                      // (bkz. kaldırılan canlı ekran başlık düzeltmesi).
                                       Expanded(
                                         child: Text(
                                           catalogName(

@@ -266,8 +266,7 @@ void main() {
     );
     expect(find.text('ÖLÇÜMÜN DAYANDIĞI ARALIK'), findsOneWidget);
     expect(find.textContaining('gitar eğitmeni'), findsOneWidget);
-    expect(find.text('BAŞLAMADAN ÖNCE'), findsOneWidget);
-    expect(find.text('Kurulum denetimini başlat'), findsOneWidget);
+    expect(find.text('Kurulum denetimini başlat'), findsNothing);
     expect(find.text('What you’re measured against'), findsNothing);
   });
 

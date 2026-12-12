@@ -366,7 +366,7 @@ class _InstrumentCard extends StatelessWidget {
                 children: <Widget>[
                   // Bugün "Guitar/Voice/Piano" (kısa) ama sabit genişlikli
                   // chevron'un yanında Expanded olmadan aynı taşma sınıfı
-                  // bekliyor (bkz. live_screen.dart başlık düzeltmesi).
+                  // bekliyor (bkz. kaldırılan canlı ekran başlık düzeltmesi).
                   Expanded(
                     child: Text(
                       catalogName(

@@ -16,12 +16,10 @@ import 'package:ostinato/app/screens/lesson_demo_screen.dart';
 import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
-import 'package:ostinato_posture/ostinato_posture.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
@@ -50,10 +48,7 @@ void main() {
   setUpAll(() async {
     await loadRealFonts();
     await prepareRootTranslations();
-    ctx = _Ctx(
-      await ContentRepository.load(),
-      await CueTextResolver.load(),
-    );
+    ctx = _Ctx(await ContentRepository.load(), await CueTextResolver.load());
   });
 
   setUp(() {
@@ -109,12 +104,6 @@ void main() {
       repo: c.repo,
       store: InMemoryOnboardingStore(),
       onFinished: () {},
-    ),
-    'canli': (c) => LiveScreenRoute(
-      discipline: c.guitar,
-      lesson: c.lesson(LessonKind.scored),
-      hue: c.hue,
-      source: FakePoseSource(<double?>[3.0]),
     ),
   };
 

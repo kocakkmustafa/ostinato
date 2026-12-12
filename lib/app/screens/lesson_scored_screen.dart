@@ -3,12 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import '../content.dart';
-import '../account_connection.dart';
 import '../app_locale.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
 import '../design/widgets.dart';
-import 'setup_check_screen.dart';
 
 /// Skorlu/guide ders — ölçüm oturumundan ÖNCEKİ bilgi ekranı. Guide sınıfı
 /// (`focus == 'setup'`) ölçüm iddiası TAŞIMAZ; bant kartı yalnız skorlu
@@ -175,72 +173,44 @@ class LessonScoredScreenRoute extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
               ],
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 16,
-                ),
-                decoration: BoxDecoration(
-                  color: OstinatoPalette.of(context).controlSurface,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: OstinatoPalette.of(context).glassBorder,
+              // The live camera practice that followed this page is gone
+              // (OST-074); the page is information only, so a guide lesson
+              // keeps its one-line note and nothing starts from here.
+              if (isGuide)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 16,
+                  ),
+                  decoration: BoxDecoration(
+                    color: OstinatoPalette.of(context).controlSurface,
+                    borderRadius: BorderRadius.circular(18),
+                    border: Border.all(
+                      color: OstinatoPalette.of(context).glassBorder,
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      kicker(
+                        localized(
+                          context,
+                          'Before you start',
+                          'Başlamadan önce',
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        localized(
+                          context,
+                          'This lesson is instruction only — it makes no measurement claim.',
+                          'Bu ders yalnız yönlendirme sunar; ölçüm iddiası taşımaz.',
+                        ),
+                        style: hankenText(size: 13.5, height: 1.55),
+                      ),
+                    ],
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    kicker(
-                      localized(context, 'Before you start', 'Başlamadan önce'),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      isGuide
-                          ? localized(
-                              context,
-                              'This lesson is instruction only — it makes no measurement claim.',
-                              'Bu ders yalnız yönlendirme sunar; ölçüm iddiası taşımaz.',
-                            )
-                          : localized(
-                              context,
-                              'A setup check runs first: your frame and the light. Measuring does not begin until both pass.',
-                              'Önce kadraj ve ışık denetlenir. İkisi de uygun olmadan ölçüm başlamaz.',
-                            ),
-                      style: hankenText(size: 13.5, height: 1.55),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 20),
-              PrimaryButton(
-                label: isGuide
-                    ? localized(context, 'Continue', 'Devam et')
-                    : localized(
-                        context,
-                        'Begin the setup check',
-                        'Kurulum denetimini başlat',
-                      ),
-                onPressed: () async {
-                  // Camera setup and measurement follow the camera gate, not
-                  // the subscription gate: closed in this release for members
-                  // too. Production always binds an account connection; only
-                  // test shells run without one.
-                  final guard = AccountScope.maybeOf(
-                    context,
-                  )?.connection?.requireCameraAccess;
-                  if (guard != null && !await guard(context)) return;
-                  if (!context.mounted) return;
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => SetupCheckScreenRoute(
-                        discipline: discipline,
-                        lesson: lesson,
-                        hue: hue,
-                      ),
-                    ),
-                  );
-                },
-              ),
             ],
           ),
         ),

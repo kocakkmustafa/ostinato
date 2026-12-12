@@ -11,7 +11,6 @@
     "LessonLockedScreenRoute",
     "LessonScoredScreenRoute",
     "LibraryScreen",
-    "LiveScreenRoute",
     "MirrorHoldScreen",
     "OnboardingScreen",
     "OstinatoMembershipPage",
@@ -20,7 +19,6 @@
     "ReviewScreenRoute",
     "SelfCheckPart",
     "SettingsScreen",
-    "SetupCheckScreenRoute",
     "SetupWizardScreen",
     "StageHomeScreen",
     "TestFlowScreen",
@@ -42,10 +40,7 @@
     "OstinatoAudioRoot": "kök sarmalayıcı (`main.dart:49`) — kullanıcı ona gitmez, uygulama onunla başlar",
     "ParentalConsentPage": "bayrak KAPALI (`ostinato_release_policy.dart:103`) — bugünkü ürün yüzeyinde yok"
   },
-  "behindCameraGate": {
-    "LiveScreenRoute": "kamera KAPISININ ARKASINDA (DOĞRUDAN) — onu push eden her yer (setup_check_screen.dart) kamera karesini ZORUNLU tüketir; widget testinde o kapı geçilemez (kare gelmeden sonraki düğme doğmaz)",
-    "ReviewScreenRoute": "kamera KAPISININ ARKASINDA (DOĞRUDAN) — onu push eden her yer (live_screen.dart) kamera karesini ZORUNLU tüketir; widget testinde o kapı geçilemez (kare gelmeden sonraki düğme doğmaz)"
-  },
+  "behindCameraGate": {},
   "$behindCameraGate": "TÜRETİLDİ — *onu push eden HER yer ya kareyi ZORUNLU tüketir ya KENDİSİ kapı arkasındaki bir ekranı tanımlar mı?* Yüklem İKİ KEZ düzeltildi. ⑴ 2026-08-13: eski adı `cameraDependency`di ve yüklemi *'ekran kamerayı kendisi kullanıyor'*du; ölçümle çürüdü — `SetupCheckScreenRoute` kamerayı kendisi kurar AMA dokunarak varılır (platform kanalı yokken `camera_session.dart:109` zarifçe düşer). ⑵ 2026-08-14 (O-131, H-1): yüklem TEK SIÇRAMALIK ve ZORUNLULUĞA KÖRDÜ. `live_screen.dart:58` kamerayı yalnız YEDEK kurar (`widget.source ?? CameraPoseSource()`), ama ham eşleşme onu 'kare tüketir' sayıyordu ⇒ `ReviewScreenRoute`un gerekçesi *'onu push eden her yer kare tüketir'* diyordu ve BU CÜMLE YANLIŞTI. Sonucu değil SEBEBİ yanlıştı: Review gerçekten varılamaz, çünkü onu push eden ekran KENDİSİ kapının arkasında — sebep tek adım değil GEÇİŞLİ. Sayı (2) değişmedi; değişen, iki sebebin de artık DOĞRU olması. ⭐ BİR KAPININ SAYISI DOĞRUYKEN GEREKÇESİ YANLIŞSA, O KAPI BUGÜN GEÇER VE YARIN YANLIŞ ŞEYİ KORUR.",
   "$handWrittenIsLowerBound": "(e) Yürüyüşteki ELLE yazılmış rota kimlikleri SİLİNMEZ: türetimin POZİTİF KONTROLÜdür (türetim, zaten bildiğimizi kapsamalı). ⚠️ O küme bir ALT SINIRDIR — ona ekleme yapmak bir envanter güncellemesi DEĞİL, KONTROLÜN TABANINI yükseltmektir."
 }

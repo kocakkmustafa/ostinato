@@ -249,7 +249,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                 // unblocked by: motion_core'daki StandardJoints.leftElbow/
                 // rightElbow CameraPostureAdapter'a bağlanıp gerçek zamanlı
                 // bir açı üretilince (canlı kamera pratiği
-                // `ostinatoCameraPracticeAvailable` şimdilik kapalı).
+                // kaldırıldı, OST-074).
                 // closedPaths: none-known
                 // user-surface: demo-live-gap-note
                 child: Row(

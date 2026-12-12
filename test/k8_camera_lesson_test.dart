@@ -161,7 +161,6 @@ void main() {
   group('flag closed: today\'s camera lessons are unchanged', () {
     test('release gates are closed', () {
       expect(motionCameraCoachingAvailable, isFalse, reason: 'Core pin');
-      expect(ostinatoCameraPracticeAvailable, isFalse);
       expect(ostinatoCameraLessonsOpen, isFalse, reason: 'opens in 1.0.3');
     });
 
