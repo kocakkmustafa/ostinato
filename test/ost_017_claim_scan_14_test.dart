@@ -58,7 +58,7 @@ final Map<String, RegExp> _claims = {
     caseSensitive: false,
   ),
   'zh-Hans': RegExp(
-    r'(专家|老师|教师|导师)(设计|制作|审核通过|审定|编写|研发|把关)|由(\S{0,4})(专家|老师|教师)\S{0,3}(设计|制作|编写|审核|审定)',
+    r'(专家|老师|教师|导师)(设计|制作|审核通过|审定|编写|研发|把关)|由(?!于)(\S{0,4})(专家|老师|教师)\S{0,3}(设计|制作|编写|审核|审定)',
   ),
 };
 
@@ -80,10 +80,50 @@ const Map<String, String> _claimExample = {
   'zh-Hans': '专家设计的课程',
 };
 
-Map<String, dynamic> _messages(String tag) =>
-    (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+/// Every `*.json` file in assets/l10n, listed from the directory.
+List<String> _l10nJsonFiles() => [
+  for (final e in Directory('assets/l10n').listSync())
+    if (e is File && e.path.endsWith('.json')) e.path,
+]..sort();
+
+/// The language tag a catalog file belongs to: `<tag>.json` or
+/// `<tag>.<kind>.json` (tags hold no dots).
+String _tagOf(String path) => path.split('/').last.split('.').first;
+
+/// The files the claim scan reads for a language: main plus every
+/// sub-catalog (any kind) found in the directory.
+List<String> _scanFiles(String tag) => [
+  for (final f in _l10nJsonFiles())
+    if (_tagOf(f) == tag) f,
+];
+
+/// All string values, descending into nested objects and lists (plural/ICU).
+Iterable<String> _flatten(Object? v) sync* {
+  if (v is String) {
+    yield v;
+  } else if (v is Map) {
+    for (final x in v.values) {
+      yield* _flatten(x);
+    }
+  } else if (v is List) {
+    for (final x in v) {
+      yield* _flatten(x);
+    }
+  }
+}
+
+Map<String, dynamic> _fileMessages(String path) =>
+    (jsonDecode(File(path).readAsStringSync())
             as Map<String, dynamic>)['messages']
         as Map<String, dynamic>;
+
+Map<String, dynamic> _messages(String tag) =>
+    _fileMessages('assets/l10n/$tag.json');
+
+/// Every string the scan reads for [tag] (main plus sub-catalogs).
+List<String> _scanStrings(String tag) => [
+  for (final f in _scanFiles(tag)) ..._flatten(_fileMessages(f)),
+];
 
 /// Extra natural claim sentences (ar, ja, zh-Hans) the scan must catch.
 const Map<String, List<String>> _moreClaims = {
@@ -101,16 +141,41 @@ const Map<String, List<String>> _moreClaims = {
 const Map<String, List<String>> _honest = {
   'ar': ['محتوى الدروس بانتظار مراجعة الخبراء.', 'بانتظار مراجعة المعلمين'],
   'ja': ['レッスンの内容は専門家によるレビュー待ちです。', '専門家のレビュー待ち'],
-  'zh-Hans': ['课程内容正在等待专家审核。', '等待老师审核'],
+  'zh-Hans': ['课程内容正在等待专家审核。', '等待老师审核', '由于专家建议，课程已更新。', '由于专家建议审核流程调整'],
 };
 
 /// Minimum string messages a language catalog must hold, so an empty or
 /// truncated catalog cannot give a false green.
 const int _minMessagesPerLanguage = 1000;
 
+/// Floor for strings read from all sub-catalogs together.
+const int _minSubTexts = 100000; // 110172 on 2026-12-12
+
 void main() {
   test('the repo supports exactly 14 languages', () {
     expect(supportedLanguageTags.length, 14);
+  });
+
+  test('the scan input equals the catalog files found on disk', () {
+    final onDisk = _l10nJsonFiles();
+    final scanned = [
+      for (final tag in supportedLanguageTags) ..._scanFiles(tag),
+    ]..sort();
+    // No catalog file may belong to an unsupported/unknown tag.
+    for (final f in onDisk) {
+      expect(supportedLanguageTags, contains(_tagOf(f)), reason: f);
+    }
+    expect(scanned, onDisk);
+    final subFiles = onDisk.where(
+      (f) => f.split('/').last.split('.').length > 2,
+    );
+    final subTexts = subFiles.fold<int>(
+      0,
+      (n, f) => n + _flatten(_fileMessages(f)).length,
+    );
+    // 14 main + 48 sub-catalogs today; the floors guard against dropping files.
+    expect(subFiles.length, greaterThanOrEqualTo(48));
+    expect(subTexts, greaterThanOrEqualTo(_minSubTexts));
   });
 
   test('the scan reads a non-empty catalog in every language', () {
@@ -166,8 +231,7 @@ void main() {
       test('no app text claims expert or teacher design or approval', () {
         final hits = <String>[];
         var scanned = 0;
-        for (final v in _messages(tag).values) {
-          if (v is! String) continue;
+        for (final v in _scanStrings(tag)) {
           scanned++;
           if (_claims[tag]!.hasMatch(v)) hits.add(v);
         }
