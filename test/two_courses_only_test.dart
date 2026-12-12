@@ -34,11 +34,19 @@ List<String> _pubspecAssetLines() {
   final start = lines.indexWhere((l) => l.trim() == 'assets:');
   expect(start, greaterThan(-1), reason: 'pubspec has no assets: block');
   final out = <String>[];
+  int? itemIndent;
   for (final line in lines.skip(start + 1)) {
     final t = line.trim();
     if (t.isEmpty || t.startsWith('#')) continue;
-    if (!t.startsWith('- ')) break;
-    out.add(t.substring(2).trim());
+    final indent = line.length - line.trimLeft().length;
+    itemIndent ??= indent;
+    // Deeper lines belong to a map entry (e.g. `transformers:`); skip them.
+    if (indent > itemIndent) continue;
+    if (indent < itemIndent || !t.startsWith('- ')) break;
+    var entry = t.substring(2).trim();
+    // Map form `- path: <asset>` (asset transformers) counts as that path.
+    if (entry.startsWith('path: ')) entry = entry.substring(6).trim();
+    out.add(entry);
   }
   return out;
 }
@@ -146,28 +154,31 @@ void main() {
           closedNames = [name('Voice', 'Ses'), name('Piano', 'Piyano')];
         });
 
-        test('derived sentence for the real live set names guitar only', () async {
-          final repo = await ContentRepository.load();
-          final live = repo.disciplines
-              .where((d) => d.status == 'live')
-              .toList();
-          expect(live, isNotEmpty);
-          final text = tr.text(
-            english,
-            turkish,
-            values: {'v0': live.length, 'v1': guitarName},
-            pluralCount: live.length,
-          );
-          expect(live.length, 1);
-          expect(text, contains(guitarName));
-          for (final closed in closedNames) {
-            expect(
-              text.contains(closed),
-              isFalse,
-              reason: '$tag About card still names "$closed": $text',
+        test(
+          'derived sentence for the real live set names guitar only',
+          () async {
+            final repo = await ContentRepository.load();
+            final live = repo.disciplines
+                .where((d) => d.status == 'live')
+                .toList();
+            expect(live, isNotEmpty);
+            final text = tr.text(
+              english,
+              turkish,
+              values: {'v0': live.length, 'v1': guitarName},
+              pluralCount: live.length,
             );
-          }
-        });
+            expect(live.length, 1);
+            expect(text, contains(guitarName));
+            for (final closed in closedNames) {
+              expect(
+                text.contains(closed),
+                isFalse,
+                reason: '$tag About card still names "$closed": $text',
+              );
+            }
+          },
+        );
 
         test('singular: the count 1 sentence uses the singular form', () {
           final one = tr.text(
