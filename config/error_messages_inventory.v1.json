@@ -1,0 +1,441 @@
+{
+ "$about": "YENİ-22 · kullanıcıya görünen hata iletileri envanteri: her ileti NE OLDU (what) ve NE YAPMALI (action) parçasını İngilizce metninde taşır; 14 temel dilin hepsinde bulunur. Sınıflar: ağ, abonelik, mikrofon (ses/izin/kapanış/duyulamadı), hesap. Kamera iletileri kapsam dışı (OST-074). Ders metni ve pedagojik \"error\" sözcüğü hata iletisi değildir. Hesap/üyelik metinlerinin bir kısmı motion-core MotionAccountLocalizations içindedir; bu depoda değildir. Sınanır: test/error_messages_inventory_test.dart.",
+ "schemaVersion": "ostinato-error-messages-1",
+ "classes": [
+  "network",
+  "subscription",
+  "microphone",
+  "account"
+ ],
+ "messages": [
+  {
+   "class": "microphone",
+   "id": "4f15bc13f3080b3a",
+   "sources": [
+    "lib/app/audio/practice_audio_root.dart"
+   ],
+   "what": "Audio shutdown could not be confirmed",
+   "action": "Tap “Retry shutdown”"
+  },
+  {
+   "class": "microphone",
+   "id": "a20816759d95765f",
+   "sources": [
+    "lib/app/audio/practice_audio_root.dart"
+   ],
+   "what": "A previous device reply is still pending",
+   "action": "Wait a moment"
+  },
+  {
+   "class": "microphone",
+   "id": "c155f4d98befedfb",
+   "sources": [
+    "lib/app/practice/own_recording/own_recording_copy.dart"
+   ],
+   "what": "The recording could not be played",
+   "action": "to try again"
+  },
+  {
+   "class": "microphone",
+   "id": "cea0ad6272b67875",
+   "sources": [
+    "lib/app/tuner/tuner_copy.dart",
+    "lib/app/practice/setup/setup_wizard_screen.dart"
+   ],
+   "what": "Microphone access is off",
+   "action": "allow it in Settings"
+  },
+  {
+   "class": "microphone",
+   "id": "1b69de14b6c12434",
+   "sources": [
+    "lib/app/practice/loop/hearing_hint_copy.dart"
+   ],
+   "what": "Microphone access is off",
+   "action": "allow it in Settings"
+  },
+  {
+   "class": "microphone",
+   "id": "8c3400426e2fc91a",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Microphone access is off",
+   "action": "allow it in Settings"
+  },
+  {
+   "class": "microphone",
+   "id": "b14967c037542787",
+   "sources": [
+    "lib/app/stage/stage_copy.dart"
+   ],
+   "what": "The microphone is not allowed",
+   "action": "allow it in Settings"
+  },
+  {
+   "class": "microphone",
+   "id": "f94d09a6b6e63a55",
+   "sources": [
+    "lib/app/first_minutes/first_minutes_copy.dart"
+   ],
+   "what": "The microphone is off for this app",
+   "action": "change it in your device settings"
+  },
+  {
+   "class": "microphone",
+   "id": "2dee98445e5577c0",
+   "sources": [
+    "lib/app/tuner/tuner_copy.dart"
+   ],
+   "what": "Microphone permission was declined",
+   "action": "retry only if you choose"
+  },
+  {
+   "class": "microphone",
+   "id": "16717dd6eda6d21d",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Microphone permission was declined",
+   "action": "retry only if you choose"
+  },
+  {
+   "class": "microphone",
+   "id": "836f7f64e1185d85",
+   "sources": [
+    "lib/app/tuner/tuner_copy.dart"
+   ],
+   "what": "supports the built-in microphone only",
+   "action": "Change the input"
+  },
+  {
+   "class": "microphone",
+   "id": "322775b9ca5cca5d",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "supports the built-in microphone only",
+   "action": "Change the input"
+  },
+  {
+   "class": "microphone",
+   "id": "995a1ffabe062a67",
+   "sources": [
+    "lib/app/tuner/tuner_copy.dart"
+   ],
+   "what": "The microphone stopped or could not open",
+   "action": "Retry when the control enables"
+  },
+  {
+   "class": "microphone",
+   "id": "233a4077cba8e1ac",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Note observation stopped or could not open",
+   "action": "retry if the control enables"
+  },
+  {
+   "class": "microphone",
+   "id": "f9565c583112a18f",
+   "sources": [
+    "lib/app/practice/setup/setup_wizard_screen.dart"
+   ],
+   "what": "The microphone stopped",
+   "action": "Start again"
+  },
+  {
+   "class": "microphone",
+   "id": "4091878de40f83f7",
+   "sources": [
+    "lib/app/tuner/tuner_copy.dart"
+   ],
+   "what": "Could not measure",
+   "action": "play the string once more"
+  },
+  {
+   "class": "microphone",
+   "id": "591b6a1959b357bf",
+   "sources": [
+    "lib/app/practice/setup/setup_wizard_screen.dart"
+   ],
+   "what": "The clicks could not be played",
+   "action": "Try again"
+  },
+  {
+   "class": "microphone",
+   "id": "4062eb1828141420",
+   "sources": [
+    "lib/app/practice/setup/setup_wizard_screen.dart"
+   ],
+   "what": "clicks",
+   "action": "Turn the volume up and try again"
+  },
+  {
+   "class": "microphone",
+   "id": "5d04f37313b889a5",
+   "sources": [
+    "lib/app/practice/setup/setup_wizard_screen.dart"
+   ],
+   "what": "The clicks arrived at different delays",
+   "action": "Keep the phone still"
+  },
+  {
+   "class": "microphone",
+   "id": "94ee05fe0da186d9",
+   "sources": [
+    "lib/app/practice/loop/reference_copy.dart"
+   ],
+   "what": "The reference can’t play right now",
+   "action": "Stop other audio and try again"
+  },
+  {
+   "class": "microphone",
+   "id": "24776b72bbc4006f",
+   "sources": [
+    "lib/app/practice/loop/practice_result_screen.dart"
+   ],
+   "what": "the microphone got stuck",
+   "action": "try again"
+  },
+  {
+   "class": "microphone",
+   "id": "7d9f301037a81443",
+   "sources": [
+    "lib/app/first_minutes/first_minutes_copy.dart"
+   ],
+   "what": "I could not measure this one",
+   "action": "Try again whenever you like"
+  },
+  {
+   "class": "microphone",
+   "id": "75a306f24f8a26af",
+   "sources": [
+    "lib/app/first_minutes/first_minutes_copy.dart"
+   ],
+   "what": "I could not compare the two tries",
+   "action": "Try again whenever you like"
+  },
+  {
+   "class": "microphone",
+   "id": "55bc207b6b5da77b",
+   "sources": [
+    "lib/app/first_minutes/first_minutes_copy.dart"
+   ],
+   "what": "The beat cannot play right now",
+   "action": "Stop other audio and try again"
+  },
+  {
+   "class": "microphone",
+   "id": "0459e315834bbd45",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Audio analysis did not finish in time",
+   "action": "retry when the control enables"
+  },
+  {
+   "class": "microphone",
+   "id": "4daa90081d3f5141",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Audio analysis did not finish in time",
+   "action": "You can continue the course"
+  },
+  {
+   "class": "microphone",
+   "id": "117765c9ad6da940",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Microphone closure could not be confirmed",
+   "action": "close the app"
+  },
+  {
+   "class": "microphone",
+   "id": "ccf8681123d0bebc",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "microphone stop request finished",
+   "action": "close the app"
+  },
+  {
+   "class": "microphone",
+   "id": "f4983b080cc3e7c3",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "closure has not been confirmed",
+   "action": "You can continue the course"
+  },
+  {
+   "class": "microphone",
+   "id": "3b851cbef7a4343f",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Another microphone attempt still reports running",
+   "action": "refresh its status"
+  },
+  {
+   "class": "microphone",
+   "id": "62de5b04f98b0dc0",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "A previous microphone attempt still reports running",
+   "action": "Request its closure"
+  },
+  {
+   "class": "microphone",
+   "id": "50379b16cb3e91c2",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Microphone close is still in progress",
+   "action": "Refresh status"
+  },
+  {
+   "class": "microphone",
+   "id": "861150c6072b4144",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Microphone closure needs an explicit retry",
+   "action": "explicit retry"
+  },
+  {
+   "class": "microphone",
+   "id": "902333b0e23d36de",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "closure has not been confirmed",
+   "action": "refresh the microphone status"
+  },
+  {
+   "class": "microphone",
+   "id": "b88f3859611f68dc",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Microphone close status is unknown",
+   "action": "Refresh the microphone status"
+  },
+  {
+   "class": "microphone",
+   "id": "a47edcb5e18dd593",
+   "sources": [
+    "lib/app/screens/guitar_note_observation_screen.dart"
+   ],
+   "what": "Observation could not load",
+   "action": "open this screen again"
+  },
+  {
+   "class": "subscription",
+   "id": "0116ef5cd90609ec",
+   "sources": [
+    "lib/app/course_access.dart"
+   ],
+   "what": "the account service is unavailable right now",
+   "action": "Try again in a moment"
+  },
+  {
+   "class": "subscription",
+   "id": "712b09c063e07feb",
+   "sources": [
+    "lib/app/stage/stage_copy.dart"
+   ],
+   "what": "The membership could not be checked just now",
+   "action": "Tap Play to try again"
+  },
+  {
+   "class": "subscription",
+   "id": "8c35a3bffb5f6829",
+   "sources": [
+    "lib/app/membership_copy.dart"
+   ],
+   "what": "your membership is tied to your account",
+   "action": "Sign in or create an account"
+  },
+  {
+   "class": "account",
+   "id": "8bb8a10371678449",
+   "sources": [
+    "lib/app/motion_account_bootstrap.dart"
+   ],
+   "what": "Sign-in is unavailable in this build",
+   "action": "try an updated version"
+  },
+  {
+   "class": "account",
+   "id": "55bbed4c515fa63a",
+   "sources": [
+    "lib/app/parental_consent/parental_consent_copy.dart"
+   ],
+   "what": "Too many requests were sent today",
+   "action": "try again tomorrow"
+  },
+  {
+   "class": "network",
+   "id": "8df76a80597f7226",
+   "sources": [
+    "lib/app/parental_consent/parental_consent_copy.dart"
+   ],
+   "what": "We could not confirm the status just now",
+   "action": "check again later"
+  }
+ ],
+ "notErrors": [
+  {
+   "id": "0d1b41aaac6b5121",
+   "reason": "yerel ayar kaydı; dört sınıf dışı"
+  },
+  {
+   "id": "3fefc086d200355c",
+   "reason": "durum etiketi; yönlendirme yanındaki satırda (4091878d)"
+  },
+  {
+   "id": "5100f2b4691a5b29",
+   "reason": "\"duyulamadı\" durum etiketi; ileti değil"
+  },
+  {
+   "id": "4e1f506ce6447630",
+   "reason": "\"duyulamadı\" durum etiketi; ileti değil"
+  },
+  {
+   "id": "3caf2aa9ac6ebeac",
+   "reason": "\"duyulamadı\" durum etiketi; ileti değil"
+  },
+  {
+   "id": "d22263fbf0adf9bb",
+   "reason": "duyma ipucu; eylemi metinde (yakınlaştır, sesi kıs); sınıf dışı ipucu"
+  },
+  {
+   "id": "be2d82ed3c712680",
+   "reason": "durum bildirimi; hata değil"
+  },
+  {
+   "id": "c0ca41654e6e1071",
+   "reason": "yerel yükleme hatası; dört sınıf dışı"
+  },
+  {
+   "id": "9f978090559f3086",
+   "reason": "yerel yükleme hatası; dört sınıf dışı"
+  },
+  {
+   "id": "e95988caccee0130",
+   "reason": "ölçüt açıklaması; hata değil"
+  },
+  {
+   "id": "9d90cd87ab628359",
+   "reason": "yerel kayıt hatası; dört sınıf dışı"
+  },
+  {
+   "id": "43f870c1b952fe9d",
+   "reason": "ebeveyn kararı bildirimi; kullanıcının atabileceği adım yok"
+  }
+ ]
+}

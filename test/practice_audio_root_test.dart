@@ -615,7 +615,9 @@ void main() {
       addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
       await tester.pumpAndSettle();
       expect(
-        find.text('Ses kaynağının kapandığı doğrulanamadı.'),
+        find.text(
+          'Ses kaynağının kapandığı doğrulanamadı. “Kapanmayı yeniden dene”ye dokun.',
+        ),
         findsOneWidget,
       );
       expect(find.text('Kapanmayı yeniden dene'), findsOneWidget);

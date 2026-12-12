@@ -45,12 +45,23 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
   bool get _playing => _player?.value.isPlaying ?? false;
 
   Future<void> _toggle() async {
+    if (_failed) setState(() => _failed = false);
     try {
       var player = _player;
       if (player == null) {
-        player = _player = VideoPlayerController.file(widget.take)
+        final fresh = VideoPlayerController.file(widget.take)
           ..addListener(_changed);
-        await player.initialize();
+        _player = fresh;
+        try {
+          await fresh.initialize();
+        } on Object {
+          // A failed controller is not reused: the next "Listen" starts clean.
+          fresh.removeListener(_changed);
+          _player = null;
+          unawaited(fresh.dispose());
+          rethrow;
+        }
+        player = fresh;
       }
       if (player.value.isPlaying) {
         await player.pause();
@@ -97,7 +108,7 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
           const SizedBox(height: 10),
           OutlinedButton(
             key: const Key('own-take-toggle'),
-            onPressed: _failed ? null : _toggle,
+            onPressed: _toggle,
             child: Text(
               uiText(
                 context,

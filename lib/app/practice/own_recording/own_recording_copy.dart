@@ -23,8 +23,8 @@ abstract final class OwnRecordingCopy {
   static const UiCopy listen = ('Listen', 'Dinle');
   static const UiCopy pause = ('Pause', 'Duraklat');
   static const UiCopy playFailed = (
-    'The recording could not be played.',
-    'Kayıt çalınamadı.',
+    'The recording could not be played. Tap “Listen” to try again.',
+    'Kayıt çalınamadı. Tekrar denemek için “Dinle”ye dokun.',
   );
 
   /// The practice screen's footer while the setting is on; off, the footer
