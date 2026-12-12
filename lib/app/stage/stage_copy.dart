@@ -162,7 +162,7 @@ abstract final class StageCopy {
   );
 
   /// Pairs that need a new message id (not yet in the table).
-  static const List<UiCopy> newPairs = <UiCopy>[
+  static const List<UiCopy> newPairs = [
     justStarting,
     tools,
     metronome,
@@ -202,7 +202,7 @@ abstract final class StageCopy {
     loadFailed,
   ];
 
-  static const List<UiCopy> all = <UiCopy>[
+  static const List<UiCopy> all = [
     play,
     handleOther,
     handlePath,

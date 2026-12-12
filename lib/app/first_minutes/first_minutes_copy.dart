@@ -148,7 +148,7 @@ abstract final class FirstMinutesCopy {
   );
   static const UiCopy back = ('Back', 'Geri');
 
-  static const List<UiCopy> all = <UiCopy>[
+  static const List<UiCopy> all = [
     choiceTitle,
     choiceHint,
     tapTitle,
@@ -210,5 +210,5 @@ abstract final class StageIntroCopy {
   );
   static const UiCopy dismiss = ('Got it', 'Anladım');
 
-  static const List<UiCopy> all = <UiCopy>[title, body, dismiss];
+  static const List<UiCopy> all = [title, body, dismiss];
 }
