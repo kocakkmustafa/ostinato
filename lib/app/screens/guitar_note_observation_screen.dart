@@ -137,8 +137,8 @@ class _GuitarNoteObservationScreenState
     if (!controller.isActive && !controller.captureGateReady) {
       return localized(
         context,
-        'Microphone close status is unknown. Capture remains disabled until a native close readback is available.',
-        'Mikrofonun kapanma durumu bilinmiyor. Native kapanma durumu doğrulanana kadar yakalama kapalı kalır.',
+        'Microphone close status is unknown. Capture remains disabled until a native close readback is available. Refresh the microphone status.',
+        'Mikrofonun kapanma durumu bilinmiyor. Native kapanma durumu doğrulanana kadar yakalama kapalı kalır. Mikrofon durumunu yenile.',
       );
     }
     if (controller.captureStopFailed) {
@@ -162,8 +162,8 @@ class _GuitarNoteObservationScreenState
         ),
         _ => localized(
           context,
-          'Requesting microphone stop; closure has not been confirmed. Observation cannot restart while the stop request is pending.',
-          'Mikrofonun durdurulması isteniyor; kapatıldığı doğrulanmadı. Durdurma isteği beklerken gözlem yeniden başlatılamaz.',
+          'Requesting microphone stop; closure has not been confirmed. Observation cannot restart while the stop request is pending. Wait, then refresh the microphone status.',
+          'Mikrofonun durdurulması isteniyor; kapatıldığı doğrulanmadı. Durdurma isteği beklerken gözlem yeniden başlatılamaz. Bekle, sonra mikrofon durumunu yenile.',
         ),
       };
     }
@@ -215,8 +215,8 @@ class _GuitarNoteObservationScreenState
       ),
       NoteObservationPhase.permissionDeniedPermanent => localized(
         context,
-        'Microphone access is disabled in Settings. You can continue the course without it.',
-        'Mikrofon erişimi Ayarlar’da kapalı. Kursa mikrofonsuz devam edebilirsin.',
+        'Microphone access is off. You can allow it in Settings, or continue the course without it.',
+        'Mikrofon erişimi kapalı. Ayarlar’dan izin verebilir ya da kursa mikrofonsuz devam edebilirsin.',
       ),
       NoteObservationPhase.unsupportedInput => localized(
         context,
@@ -363,8 +363,8 @@ class _GuitarNoteObservationScreenState
                       _loadingFailed
                           ? localized(
                               context,
-                              'Observation could not load. The course is still available.',
-                              'Gözlem yüklenemedi. Kurs kullanılabilir.',
+                              'Observation could not load. The course is still available. Go back and open this screen again.',
+                              'Gözlem yüklenemedi. Kurs kullanılabilir. Geri dönüp bu ekranı yeniden aç.',
                             )
                           : controller == null
                           ? localized(context, 'Loading…', 'Yükleniyor…')

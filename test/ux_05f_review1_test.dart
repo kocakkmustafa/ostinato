@@ -86,7 +86,8 @@ void main() {
       expect(
         find.text(
           'Mikrofon izni verilmediği için ölçüm yapılmıyor. '
-          'Metronom ve referans çalışır; akortçu mikrofon ister.',
+          'Metronom ve referans çalışır; akortçu mikrofon ister. '
+          'Ayarlar’dan izin verebilirsin.',
         ),
         findsOneWidget,
       );
@@ -101,7 +102,8 @@ void main() {
       expect(
         find.text(
           'The microphone is not allowed, so nothing is measured. '
-          'The metronome and the reference work; the tuner needs the microphone.',
+          'The metronome and the reference work; the tuner needs the microphone. '
+          'You can allow it in Settings.',
         ),
         findsOneWidget,
       );
