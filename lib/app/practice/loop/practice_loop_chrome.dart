@@ -1,0 +1,290 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart'
+    show openAppSettings;
+import '../../app_locale.dart';
+import '../../app_theme.dart';
+import '../../bidi_notation.dart';
+import '../../curriculum/v1_lesson.dart';
+import '../../design/ostinato_theme.dart';
+import '../../design/widgets.dart';
+import '../../ui_copy.dart';
+import '../own_recording/own_recording_copy.dart';
+import 'ghost_screen.dart';
+import 'hearing_hint.dart';
+import 'hearing_hint_copy.dart';
+import 'practice_pause_copy.dart';
+import 'practice_score.dart';
+import 'practice_session_controller.dart';
+import 'reference_listen.dart';
+import 'reference_listen_bar.dart';
+
+/// The safety / privacy line above Play. Text and meaning unchanged.
+class PracticeSafetyLine extends StatelessWidget {
+  const PracticeSafetyLine({super.key, required this.c});
+
+  final PracticeSessionController c;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = OstinatoPalette.of(context);
+    // With the own-recording setting on, this run IS kept on the device, so
+    // the "nothing is recorded" line would be false.
+    return Text(
+      c.ownRecorder?.enabled ?? false
+          ? uiText(context, OwnRecordingCopy.practiceFooterOn)
+          : localized(
+              context,
+              'Stop for pain, numbness or tingling. Audio stays in memory on this device; nothing is recorded or sent.',
+              'Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
+            ),
+      style: hankenText(size: 11.5, color: palette.textMuted, height: 1.4),
+    );
+  }
+}
+
+/// The microphone failure text (and its Settings button on the plain screen).
+class PracticeFailureText extends StatelessWidget {
+  const PracticeFailureText({
+    super.key,
+    required this.c,
+    required this.stageMode,
+  });
+
+  final PracticeSessionController c;
+  final bool stageMode;
+
+  @override
+  Widget build(BuildContext context) {
+    final denied = c.failure == 'permission';
+    final message = Text(
+      denied
+          ? uiText(context, HearingHintCopy.permission)
+          : localized(
+              context,
+              'The microphone stopped (the input changed or another app took it). Start again.',
+              'Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat.',
+            ),
+      key: const Key('practice-failure'),
+      style: hankenText(size: 13),
+    );
+    // OST-078: the permission hint's one button (Settings). A live run has no
+    // button (it could not open the setup wizard); in the stage the listening
+    // band already carries the way to Settings, so only the plain screen gets
+    // it. Whatever is shown here works: `openAppSettings` is the platform call.
+    final withAction =
+        denied &&
+        !stageMode &&
+        hearingHintAction(HearingHint.permission) ==
+            HearingHintAction.openSettings;
+    final text = Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: withAction
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                message,
+                TextButton(
+                  key: const Key('practice-failure-action'),
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(48, 48),
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                  ),
+                  onPressed: () => unawaited(openAppSettings()),
+                  child: Text(uiText(context, HearingHintCopy.openSettings)),
+                ),
+              ],
+            )
+          : message,
+    );
+    // Stage: one live-region node (the body may have been scrolled away).
+    return stageMode
+        ? Semantics(liveRegion: true, container: true, child: text)
+        : text;
+  }
+}
+
+/// Back button, lesson title and the tempo label.
+class PracticeTopBar extends StatelessWidget {
+  const PracticeTopBar({
+    super.key,
+    required this.c,
+    required this.lesson,
+    required this.freeTempo,
+    required this.stageMode,
+  });
+
+  final PracticeSessionController c;
+  final V1Lesson lesson;
+  final bool freeTempo;
+  final bool stageMode;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = c.tempo;
+    return Row(
+      children: [
+        if (!stageMode) ...[
+          GlassIconButton(
+            icon: '‹',
+            semanticLabel: localized(context, 'Back', 'Geri'),
+            onTap: () => Navigator.of(context).maybePop(),
+          ),
+          const SizedBox(width: 12),
+        ],
+        Expanded(
+          child: Text(
+            lesson.title.of(context),
+            style: hankenText(size: 17, weight: FontWeight.w600),
+          ),
+        ),
+        if (!freeTempo)
+          Text(
+            ltrNotation(context, '♩=${t.bpm}/${t.targetBpm}'),
+            key: const Key('practice-tempo-label'),
+            style: monoText(size: 12, letterSpacing: .4),
+          ),
+      ],
+    );
+  }
+}
+
+/// OST-159: Continue / Start over after a background pause.
+class PracticePausedCard extends StatelessWidget {
+  const PracticePausedCard({super.key, required this.onAfterPause});
+
+  final void Function(bool restart) onAfterPause;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          liveRegion: true,
+          child: Text(
+            uiText(context, PracticePauseCopy.title),
+            key: const Key('practice-paused-note'),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const SizedBox(height: 12),
+        FilledButton.icon(
+          key: const Key('practice-resume'),
+          // OST-173: the card replaces the stop button, so focus would be lost;
+          // the primary action takes it when the card opens (presentation only).
+          autofocus: true,
+          onPressed: () => onAfterPause(false),
+          icon: const Icon(Icons.play_arrow),
+          label: Text(
+            uiText(context, PracticePauseCopy.continueBar),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const Key('practice-restart'),
+          onPressed: () => onAfterPause(true),
+          icon: const Icon(Icons.restart_alt),
+          label: Text(
+            uiText(context, PracticePauseCopy.startOver),
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// The one primary action: Start, Stop, the paused card or the busy row.
+class PracticePrimary extends StatelessWidget {
+  const PracticePrimary({
+    super.key,
+    required this.c,
+    required this.score,
+    required this.guides,
+    required this.listen,
+    required this.stageMode,
+    required this.startDisabled,
+    required this.onStart,
+    required this.onAfterPause,
+  });
+
+  final PracticeSessionController c;
+  final PracticeScore score;
+  final Set<Guide> guides;
+  final ReferenceListenController listen;
+  final bool stageMode;
+  final bool startDisabled;
+  final VoidCallback onStart;
+  final void Function(bool restart) onAfterPause;
+
+  @override
+  Widget build(BuildContext context) {
+    final phase = c.phase;
+    if (phase == PracticePhase.paused) {
+      return PracticePausedCard(onAfterPause: onAfterPause);
+    }
+    if (phase == PracticePhase.starting) {
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const SizedBox(
+            width: 18,
+            height: 18,
+            child: OstinatoBusy(strokeWidth: 2),
+          ),
+          const SizedBox(width: 10),
+          Flexible(
+            child: Text(
+              localized(
+                context,
+                'Opening the microphone…',
+                'Mikrofon açılıyor…',
+              ),
+            ),
+          ),
+        ],
+      );
+    }
+    if (phase == PracticePhase.running) {
+      return FilledButton.icon(
+        key: const Key('practice-stop'),
+        onPressed: () => unawaited(c.stop()),
+        icon: const Icon(Icons.stop),
+        label: Text(
+          c.loopBars != null
+              ? localized(context, 'Finish', 'Bitir')
+              : localized(context, 'Stop', 'Durdur'),
+        ),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (phase == PracticePhase.failed && !stageMode)
+          PracticeFailureText(c: c, stageMode: stageMode),
+        if (!stageMode &&
+            (score.hasPitches || score.isRhythmOnly) &&
+            guides.contains(Guide.referenceAudio)) ...[
+          ReferenceListenBar(
+            controller: listen,
+            score: score,
+            tempos: [c.tempo.bpm],
+          ),
+          const SizedBox(height: 10),
+        ],
+        FilledButton.icon(
+          key: const Key('practice-start'),
+          onPressed: startDisabled ? null : onStart,
+          icon: const Icon(Icons.play_arrow),
+          label: Text(
+            stageMode
+                ? localized(context, 'Play', 'Çal')
+                : localized(context, 'Start', 'Başlat'),
+          ),
+        ),
+      ],
+    );
+  }
+}

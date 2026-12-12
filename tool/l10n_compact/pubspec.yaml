@@ -1,0 +1,7 @@
+name: l10n_compact
+description: OST-246 asset transformer; packs the readable l10n catalogs into the compact one-line form (first party, no dependencies).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0

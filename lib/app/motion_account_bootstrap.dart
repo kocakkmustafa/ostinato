@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
+import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show AuthException, AuthState, FunctionException, LocalStorage;
@@ -18,6 +19,7 @@ import 'account_root_files.dart';
 import 'age_gate_store.dart';
 import 'app_locale.dart';
 import 'app_locale_preferences.dart';
+import 'membership_purchase_hub.dart';
 import 'membership_record_store.dart';
 import 'membership_resume.dart';
 import 'ostinato_membership_page.dart';
@@ -169,6 +171,9 @@ AccountConnection bindMotionAccountRuntime(
   @visibleForTesting Stream<AuthState>? ownerAuthChanges,
   // OST-044 (D): only tests replace the store link opener.
   @visibleForTesting Future<bool> Function(Uri uri)? openUrl,
+  // OST-119 (b): only tests replace the store and the server check.
+  @visibleForTesting PurchaseAdapter? purchaseAdapter,
+  @visibleForTesting ServerAdapter? purchaseServer,
 }) {
   final ownership = AccountOwnershipEpoch(
     runtime: runtime,
@@ -259,8 +264,24 @@ AccountConnection bindMotionAccountRuntime(
   // offer, so the app opens its own page with the Ostinato plans only. A plan
   // chosen while signed out is carried across sign-in by [resume].
   final resume = MembershipResume();
+  // OST-119 (b): one purchase listener for the whole app, created on first
+  // use (launch or first membership page) and closed with the binding.
+  MembershipPurchaseHub? purchaseHub;
+  MembershipPurchaseHub hub() => purchaseHub ??= MembershipPurchaseHub(
+    account: runtime.account,
+    store:
+        purchaseAdapter ??
+        FlutterPurchaseAdapter(
+          appId: runtime.account.app.name,
+          currentUserId: () => runtime.account.currentUser?.id,
+        ),
+    server:
+        purchaseServer ??
+        SupabasePurchaseServerAdapter(runtime.account.supabase),
+  );
   Widget membershipPage(BuildContext _) => OstinatoMembershipPage(
     account: runtime.account,
+    purchaseHub: hub(),
     accountPageBuilder: accountPage,
     resume: resume,
     teenPurchasePolicy: ostinatoTeenPurchasePolicy,
@@ -275,6 +296,7 @@ AccountConnection bindMotionAccountRuntime(
     disposeBinding: () {
       if (disposed) return;
       disposed = true;
+      purchaseHub?.dispose();
       ownership.dispose();
       runtime.dispose();
     },
@@ -283,6 +305,9 @@ AccountConnection bindMotionAccountRuntime(
         ? membershipPage
         : null,
     membershipResume: resume,
+    startPurchaseListener: ostinatoPaidFeaturesAvailable
+        ? () => hub().start()
+        : null,
     // Signed out, the app's membership page comes first (plans and prices,
     // then sign-in on purchase); signed in, Core's gate runs unchanged.
     // A signed-in account whose last server-verified answer is "active" (and
