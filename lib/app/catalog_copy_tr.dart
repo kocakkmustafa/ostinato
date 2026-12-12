@@ -63,9 +63,6 @@ const Map<String, String> _sourceFingerprints = <String, String>{
   'guitar.notMeasured.5': '352:4198ff19:1184ba8b',
   'guitar.instrumentSpecificGap': '212:11083d49:9ecae67',
   'guitar.outOfScopeDerived.0': '232:602ee866:a7abc95',
-  'guitar.comingSoon.0': '171:5d3069f7:4077bac0',
-  'guitar.comingSoon.1': '615:25fad7fa:17b39b4b',
-  'guitar.comingSoon.2': '360:a9b43ca:1e807f7b',
   'guitar.foundations.arms.demoOnlyReason': '394:62fa8f4a:74ee8013',
   'guitar.foundations.arms.blockedBy': '214:1118824e:1f7a6f3f',
   'guitar.foundations.arms.unblockedBy': '195:19a46a33:4a58e818',
@@ -89,9 +86,6 @@ const Map<String, String> _sourceFingerprints = <String, String>{
   'voice.instrumentSpecificGap': '147:6caffff5:48bc624d',
   'voice.outOfScopeDerived.0': '205:84ce972:472a1a29',
   'voice.outOfScopeDerived.1': '214:1e0f51c6:66d94918',
-  'voice.comingSoon.0': '182:e75575b:26c35e91',
-  'voice.comingSoon.1': '70:3b4c5bf4:4581580e',
-  'voice.comingSoon.2': '126:9f3ed8b:134e2d2c',
   'voice.foundations.sustained_note.lockedReason': '456:41d7746b:643800c4',
   'voice.foundations.sustained_note.unblockedBy': '378:399e958d:68d54c3b',
   'voice.foundations.arms.demoOnlyReason': '394:62fa8f4a:74ee8013',
@@ -112,9 +106,6 @@ const Map<String, String> _sourceFingerprints = <String, String>{
   'piano.instrumentSpecificGap': '194:2409879:69dddf93',
   'piano.outOfScopeDerived.0': '222:7bbd284a:5c9a973d',
   'piano.outOfScopeDerived.1': '223:3af6178d:398e2cb',
-  'piano.comingSoon.0': '157:3ba5362d:77c6b702',
-  'piano.comingSoon.1': '219:5052debd:11a4e94d',
-  'piano.comingSoon.2': '136:1b944f84:37428606',
   'piano.foundations.five_finger.lockedReason': '407:5e1d6bf0:791afabb',
   'piano.foundations.five_finger.unblockedBy': '388:57643345:7fff207b',
   'piano.foundations.arms.demoOnlyReason': '394:62fa8f4a:74ee8013',
@@ -145,12 +136,6 @@ const Map<String, String> _turkishCopy = <String, String>{
       'Bu sekiz akorun dışındakiler adlandırılmaz. Önceden çalınan bir Si bemol 29 pencerenin 28’inde güvenle Re minör diye raporlanıyordu. Motor artık alıştırma dışındaki akorları da değerlendirir ve sonuç derste öğretilen sekiz akordan değilse reddeder.',
   'guitar.instrumentSpecificGap':
       'Gitarın sapındaki parmaklarınız ve kalçalarınızın altı değerlendirilmez. Kalçalarınızı kadrajda tutan mesafede bir parmak ucu yalnızca birkaç piksel genişliğindedir; referansımızın dayandığı eğitim görüntüleri de belden yukarı çekilmiştir.',
-  'guitar.comingSoon.0':
-      'Pena zamanlamasını puanlamak için hem vuruştaki altı nota başlangıcını tek akora bağlayan adım hem de ritim hatasına ilişkin eğitmen verisi eksiktir.',
-  'guitar.comingSoon.1':
-      'Dirsek ve önkol açısını puanlamak doğru olmaz: ölçülen yedi eğitmen arasında 39–105° fark vardır; bu stil ve kamera açısı farkıdır. Kaydedilmiş referans analizinde omuz ve üst kol açılarında uyum gövde kadar yakındır, ancak kayıtlarda sağ ve sol kol güvenilir biçimde ayrılmadığı için yanlış tarafı puanlama riski vardır. Bunlar kaydedilmiş eğitmen referanslarının tarihsel bulgularıdır. Bu sürüm duruşunuzu ölçmez veya puanlamaz.',
-  'guitar.comingSoon.2':
-      'Adlandırılmış duruş uyarısının eşiği referanstan türetilmiştir (14°), ancak bir ölçümün düzeltme önerisi olarak söylenip söylenemeyeceği için yaptırılmamış bir hareket bilimi incelemesi gerekir.',
   'guitar.outOfScopeDerived.0':
       'Hataları yavaş ve bilinçli çalışmak yerine tekrar etmek kapsam dışındadır. Dört bağımsız eğitim kaynağı bunu anar; kamera bunu göremez. İzliyormuş gibi davranmıyoruz.',
   'guitar.foundations.foot_support.lockedReason':
@@ -194,12 +179,6 @@ const Map<String, String> _turkishCopy = <String, String>{
       'Nefes desteği, gırtlak konumu ve dil kökü kamera tarafından görülemez. Hata sözlüğümüzde yer alırlar ama bilinçli olarak ürün kapsamı dışındadır.',
   'voice.instrumentSpecificGap':
       'Perde ve ses uzatma değerlendirilmez. Motor çalıştırıldı ve ölçüldü, ancak yalnızca gerçek çello sesinde; gerçek bir şan sesinde veya odanızda canlı olarak hiç doğrulanmadı.',
-  'voice.comingSoon.0':
-      'Kilitli diz veya kalkık çene uyarısı için eğitmenlerin kullandığı hata adlarına karşılık gelen diz ve baş noktaları gerekir. Bu yeni görüntü toplama işidir; yalnız yeni eşik belirlemek yetmez.',
-  'voice.comingSoon.1':
-      'Vibrato puanlanmaz: doğru hızı belirleyecek eğitmen verisi yok.',
-  'voice.comingSoon.2':
-      'Perde ve uzatma puanlaması yok: motor gerçek bir şan kaydında doğrulanmadı (Uzatılmış nota dersi).',
   'voice.outOfScopeDerived.0':
       'Yüksek gırtlak konumu ve boğaz gerginliği bilinçli olarak kapsam dışındadır. İki bağımsız eğitim kaynağı bunları anar; kamera göremez. İzliyormuş gibi davranmıyoruz.',
   'voice.outOfScopeDerived.1':
@@ -241,12 +220,6 @@ const Map<String, String> _turkishCopy = <String, String>{
       'Tabure yüksekliği, pedal kullanımı, tuşe eşitliği ve nota okuma ya eksik araçlara bağlıdır ya da kameranın görebileceği şeyler değildir.',
   'piano.instrumentSpecificGap':
       'Bilek, parmak ve el biçimi. Poz modeli bilekleri ve kaba el noktalarını içerir; ancak Ostinato’da canlı el biçimi ölçümü ve eğitmen referansı yoktur. Bu yüzden bileğin çökmesini değerlendiremez.',
-  'piano.comingSoon.0':
-      'Nota zamanlamasını puanlamak için ritimden sapma hakkında eğitmen verisi ve motorun eşitsiz zamanlama yanlılığının düzeltilmesi gerekir.',
-  'piano.comingSoon.1':
-      'Bilek çökmesi, düz parmaklar ve el biçimi için kurulmamış bir el biçimi ölçümü ve toplanmamış eğitmen referansı gerekir; mevcut poz noktaları parmak eklemlerini çözmez.',
-  'piano.comingSoon.2':
-      'Piyano eğitmenlerinin en sık adlandırdığı omuz gerginliği için mevcut olmayan omuz yüksekliği ölçümü ve ona ait referans istatistiği gerekir.',
   'piano.outOfScopeDerived.0':
       'Nota adlarını ezberleyip gerçek nota okumaya dayanmamak bilinçli olarak kapsam dışındadır. Dört bağımsız eğitim kaynağı bunu anar; kamera göremez. İzliyormuş gibi davranmıyoruz.',
   'piano.outOfScopeDerived.1':
