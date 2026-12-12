@@ -85,7 +85,63 @@ Map<String, dynamic> _messages(String tag) =>
             as Map<String, dynamic>)['messages']
         as Map<String, dynamic>;
 
+/// Extra natural claim sentences (ar, ja, zh-Hans) the scan must catch.
+const Map<String, List<String>> _moreClaims = {
+  'ar': [
+    'دروس صممها خبراء الموسيقى',
+    'تم اعتماد الدروس من قبل المعلمين',
+    'أعدها معلمون محترفون',
+    'دروس صُمّمت بواسطة خبراء',
+  ],
+  'ja': ['専門家が設計したレッスン', '専門家による監修のレッスン', '先生が作成したコース', '講師監修のカリキュラム'],
+  'zh-Hans': ['专家设计的课程', '由专家团队制作的课程', '老师审核通过的内容', '课程由老师编写'],
+};
+
+/// Honest "awaiting expert review" sentences the scan must NOT catch.
+const Map<String, List<String>> _honest = {
+  'ar': ['محتوى الدروس بانتظار مراجعة الخبراء.', 'بانتظار مراجعة المعلمين'],
+  'ja': ['レッスンの内容は専門家によるレビュー待ちです。', '専門家のレビュー待ち'],
+  'zh-Hans': ['课程内容正在等待专家审核。', '等待老师审核'],
+};
+
+/// Minimum string messages a language catalog must hold, so an empty or
+/// truncated catalog cannot give a false green.
+const int _minMessagesPerLanguage = 1000;
+
 void main() {
+  test('the repo supports exactly 14 languages', () {
+    expect(supportedLanguageTags.length, 14);
+  });
+
+  test('the scan reads a non-empty catalog in every language', () {
+    var total = 0;
+    for (final tag in supportedLanguageTags) {
+      final n = _messages(tag).values.whereType<String>().length;
+      expect(
+        n,
+        greaterThanOrEqualTo(_minMessagesPerLanguage),
+        reason: '$tag has only $n strings',
+      );
+      total += n;
+    }
+    expect(total, greaterThan(0));
+  });
+
+  for (final tag in ['ar', 'ja', 'zh-Hans']) {
+    group('$tag claim patterns', () {
+      for (final c in _moreClaims[tag]!) {
+        test('catches claim: $c', () {
+          expect(_claims[tag]!.hasMatch(c), isTrue);
+        });
+      }
+      for (final h in _honest[tag]!) {
+        test('does not catch honest: $h', () {
+          expect(_claims[tag]!.hasMatch(h), isFalse);
+        });
+      }
+    });
+  }
+
   test('a pattern and a claim example exist for every language', () {
     expect(_claims.keys.toSet(), supportedLanguageTags.toSet());
     expect(_claimExample.keys.toSet(), supportedLanguageTags.toSet());
@@ -109,9 +165,13 @@ void main() {
 
       test('no app text claims expert or teacher design or approval', () {
         final hits = <String>[];
+        var scanned = 0;
         for (final v in _messages(tag).values) {
-          if (v is String && _claims[tag]!.hasMatch(v)) hits.add(v);
+          if (v is! String) continue;
+          scanned++;
+          if (_claims[tag]!.hasMatch(v)) hits.add(v);
         }
+        expect(scanned, greaterThanOrEqualTo(_minMessagesPerLanguage));
         expect(hits, isEmpty);
       });
     });
