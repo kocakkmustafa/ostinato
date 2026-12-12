@@ -19,8 +19,8 @@
       "tr": "3. bölüm, okuma: birinci pozisyonda yeni bir sekiz ölçülük dizi, ♩=66."
     },
     {
-      "en": "Part 4, Travis: a new 16-bar Travis piece with chord changes at ♩=72. Part 5, study: a public-domain study by Sor, Carcassi or Aguado, in the Ostinato engraving.",
-      "tr": "4. bölüm, Travis: akor geçişli yeni bir 16 ölçülük Travis parçası, ♩=72. 5. bölüm, etüt: Sor, Carcassi ya da Aguado'dan kamu malı bir etüt, Ostinato dizgisiyle."
+      "en": "Part 4, Travis: a new 16-bar Travis piece with chord changes at ♩=72. Part 5, study: a public-domain study by Sor or Carcassi, in the Ostinato engraving.",
+      "tr": "4. bölüm, Travis: akor geçişli yeni bir 16 ölçülük Travis parçası, ♩=72. 5. bölüm, etüt: Sor ya da Carcassi'den kamu malı bir etüt, Ostinato dizgisiyle."
     },
     {
       "en": "Every attempt uses new material, and you can take the parts in separate sessions.",
@@ -80,7 +80,7 @@
     "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
     "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla, sonra yalnız o bölümü yeniden dene."
   },
-  "repertoire": "Part 5 pool: Fernando Sor (1778–1839), Introduction à l'étude de la guitare, Op. 60 (Paris first edition, 1837); Matteo Carcassi (1792–1853), Méthode complète, Op. 59 (Paris first edition, 1836); Dionisio Aguado (1784–1849), Nuevo método para guitarra (Madrid, 1843). Public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
+  "repertoire": "Part 5 pool: Fernando Sor (1778–1839), Introduction à l'étude de la guitare, Op. 60 (Paris first edition, 1837); Matteo Carcassi (1792–1853), Méthode complète, Op. 59 (Paris first edition, 1836). Public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
   "minutes": 15,
   "expertPending": true
 }
