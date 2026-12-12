@@ -538,6 +538,7 @@ class CheckCoverageTest(unittest.TestCase):
         "lib/app/course/ear_weak_points_copy.dart",
         "lib/app/device_accuracy_copy.dart",
         "lib/app/drill/drill_copy.dart",
+        "lib/app/first_minutes/first_minutes_copy.dart",
         "lib/app/membership_copy.dart",
         "lib/app/parental_consent/parental_consent_copy.dart",
         "lib/app/practice/camera/camera_lesson_copy.dart",
@@ -552,6 +553,7 @@ class CheckCoverageTest(unittest.TestCase):
         "lib/app/retention/retention_copy.dart",
         "lib/app/screens/settings_copy.dart",
         "lib/app/screens/v1_home_copy.dart",
+        "lib/app/stage/stage_copy.dart",
         "lib/app/test_flow/test_flow_copy.dart",
         "lib/app/tuner/tuner_copy.dart",
     )
