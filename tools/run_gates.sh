@@ -216,6 +216,7 @@ run "renk token kapısı öz-testi (pozitif kontrol + hedef kapsama)" python3 -B
 run "renk token kapısı"               python3 tools/validate_color_tokens.py
 run "layout token tavanı öz-testi (OST-108)" python3 -B -m unittest discover -s tools -p test_validate_layout_tokens.py
 run "layout token tavanı (aralık/yazı/yarıçap, ratchet)" python3 tools/validate_layout_tokens.py
+run "kapsam-dışı üretici öz-testi (YENİ-53)" python3 -B -m unittest discover -s tools -p test_gen_out_of_scope.py
 run "kapsam-dışı listesi (türetim)"   python3 tools/gen_out_of_scope.py --check
 run "öksüz-anahtar + şema sürümü"     python3 tools/validate_orphan_keys.py
 run "canlı yüzey sözleşmesi"       python3 tools/gen_posture_contract.py --check
