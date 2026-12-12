@@ -123,6 +123,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       if (mounted) setState(() {});
     });
   }
+
   V1PracticeProgress? _progress;
   V1LessonChecks? _checks;
   String? _accountId;
@@ -256,7 +257,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   Future<void> _openNext() async {
     final state = await _courseState();
     if (!mounted || state == null) return;
-    final next = state.next;
+    final next = state.startNext;
     if (next != null) await _open(state.catalog, next);
   }
 
@@ -319,14 +320,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
 
   /// Returns whether the learner asked for the next lesson.
   Future<bool> _openPractice(V1Lesson lesson, bool hasNext) async {
-    // "Choose a lesson → setup → play": the wizard comes first until it has
-    // been gone through once (every step done or skipped).
-    final visited = (await _profile).visited;
-    if (!mounted) return false;
-    if (!visited) {
-      await _openSetup();
-      if (!mounted) return false;
-    }
+    // YENİ-20: no wizard in front of the first measured lesson. Setup stays
+    // reachable inside the lesson (PracticeLoopScreen's own setup entry) and
+    // from the list's setup line; defaults apply until then.
     final progress = _progress!;
     final exit = await Navigator.of(context).push<PracticeExit>(
       MaterialPageRoute(

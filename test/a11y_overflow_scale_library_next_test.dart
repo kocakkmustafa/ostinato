@@ -89,7 +89,7 @@ void main() {
           catalog,
           <String, V1PracticeRecord>{},
           <String, V1LessonCheck>{},
-        ).next?.lesson;
+        ).startNext?.lesson;
         final title = next?.title.of(t.element(line));
         if (title == null || !shown.contains(title)) {
           failures.add(

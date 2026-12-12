@@ -334,8 +334,8 @@ void main() {
     await t.pump();
     note(t, '1 Onboarding', 'OnboardingScreen', arrival: 'root');
 
-    // Karşılamayı GERÇEK dokunuşlarla geç (3 perde — KATI'da +0).
-    for (int i = 0; i < 3; i++) {
+    // Karşılamayı GERÇEK dokunuşla geç (YENİ-20: tek perde).
+    for (int i = 0; i < 1; i++) {
       await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
     }
     note(t, '2 Library', 'LibraryScreen', arrival: 'root');
@@ -428,26 +428,22 @@ void main() {
           await goBack(t);
         }
         await waitFor(t, find.text('Guitar course'));
-        // Ölçülü ders → önce kurulum sihirbazı (`:129`), sonra pratik (`:255`).
+        // YENİ-20: ölçülü ders doğrudan pratiğe açılır (kurulum sihirbazı
+        // dersin önünü kesmez); sihirbaz listedeki Kurulum satırından açılır.
         if (await tapIfPossible(
                 t, find.byKey(const Key('v1-practice-gtr-s1-m01-07'))) &&
+            await waitFor(t, find.byKey(const Key('practice-start')))) {
+          note(t, '16 V1 list/measured → practice', 'PracticeLoopScreen');
+          requireSubstance(t, 'PracticeLoop', 'Fret without squeezing');
+          await goBack(t);
+        }
+        await waitFor(t, find.text('Guitar course'));
+        if (await tapIfPossible(t, find.byKey(const Key('v1-practice-setup'))) &&
             await waitFor(t, find.byKey(const Key('setup-step-label')))) {
-          note(t, '15 V1 list/measured → setup', 'SetupWizardScreen');
+          note(t, '15 V1 list/setup row → setup', 'SetupWizardScreen');
           requireSubstance(
               t, 'SetupWizard', 'Audio stays in memory on this device');
-          // "Atla" asenkron yazar (depo) — her dokunuştan sonra gerçek zaman.
-          for (int i = 0; i < 8 && find.byKey(const Key('setup-skip')).evaluate().isNotEmpty; i++) {
-            await tapIfPossible(t, find.byKey(const Key('setup-skip')));
-            await t.runAsync(
-                () => Future<void>.delayed(const Duration(milliseconds: 100)));
-            await t.pump(const Duration(milliseconds: 300));
-          }
-          await tapIfPossible(t, find.byKey(const Key('setup-primary')));
-          if (await waitFor(t, find.byKey(const Key('practice-start')))) {
-            note(t, '16 V1 list/measured → practice', 'PracticeLoopScreen');
-            requireSubstance(t, 'PracticeLoop', 'Fret without squeezing');
-            await goBack(t);
-          }
+          await goBack(t);
         }
         await waitFor(t, find.text('Guitar course'));
         await goBack(t);
@@ -545,9 +541,7 @@ void main() {
           firstThreeMinutesOpen: true,
           firstMinutesPortBuilder: (BuildContext _) => null,
         ));
-    for (int i = 0; i < 3; i++) {
-      await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
-    }
+    await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
     if (find.byKey(const Key('fm-choice-title')).evaluate().isNotEmpty) {
       noteHost(t, '18 FirstThreeMinutes (bayrak AÇIK)', 'FirstThreeMinutesScreen',
           arrival: 'root');

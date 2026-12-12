@@ -17,31 +17,6 @@
       "tr": "Bir dersi geçmek için notaların en az %80’i doğru olmalı; o zaman sıradaki ders açılır. Her kursun ilk dersleri ücretsizdir; sonraki dersler Ostinato veya Motion+ aboneliği gerektirir."
     },
     {
-      "id": "scopeTitle",
-      "en": "What’s inside",
-      "tr": "Neler var?"
-    },
-    {
-      "id": "scopePractice",
-      "en": "Measured practice — click, scrolling tab, feedback on every note.",
-      "tr": "Ölçülü pratik — klik, akan tab, nota başına geri bildirim."
-    },
-    {
-      "id": "scopeEar",
-      "en": "Ear training — on-screen drills, clapping with the click and part-by-part tests.",
-      "tr": "Kulak eğitimi — ekran alıştırmaları, klikle alkış ve bölüm bölüm testler."
-    },
-    {
-      "id": "scopeSetup",
-      "en": "Setup wizard — latency check, room noise, tuning.",
-      "tr": "Kurulum sihirbazı — gecikme ölçümü, oda sesi, akort."
-    },
-    {
-      "id": "scopeStreak",
-      "en": "Streak and weekly goal — every measured practice counts.",
-      "tr": "Seri ve haftalık hedef — her ölçülü pratik sayılır."
-    },
-    {
       "id": "micTitle",
       "en": "Microphone",
       "tr": "Mikrofon"

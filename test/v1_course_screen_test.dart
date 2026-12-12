@@ -159,77 +159,86 @@ void _tall(WidgetTester tester) {
 void main() {
   final course = V1CourseCatalog(bundled());
 
-  testWidgets('measured: module lock, setup once, a gate pass opens the '
-      'next module and its first lesson', (tester) async {
-    _tall(tester);
-    final progress = _MemoryProgress();
-    final catalog = V1CourseCatalog([
-      measuredAs('gtr-s1-m01-08'),
-      measuredAs('gtr-s1-m02-01'),
-      measuredAs('gtr-s1-m02-02'),
-    ]);
-    final opened = <String>[];
-    final setupOpened = <int>[];
-    final setup = MemorySetupProfileStore();
-    await tester.pumpWidget(
-      practiceHost(
-        V1PracticeListScreen(
-          catalog: Future.value(catalog),
-          progressFactory: (_) => progress,
-          checksFactory: (_) => _MemoryChecks(),
-          setupStore: setup,
-          openSetup: (_) async {
-            setupOpened.add(1);
-            final skip = SetupStepRecord(
-              SetupStepState.skipped,
-              DateTime.utc(2026, 11, 1),
-            );
-            await setup.update(
-              (p) => p.copyWith(
-                placement: skip,
-                roomStep: skip,
-                latencyStep: skip,
-                tuningStep: skip,
-              ),
-            );
-          },
-          practiceScreenBuilder: (l, p, hasNext) => _FakePractice(
-            onOpen: () => opened.add(l.id),
-            pass: () => p.recordRun(l.id, _passing()),
+  testWidgets(
+    'measured: module lock, no wizard in front, a gate pass opens the '
+    'next module and its first lesson',
+    (tester) async {
+      _tall(tester);
+      final progress = _MemoryProgress();
+      final catalog = V1CourseCatalog([
+        measuredAs('gtr-s1-m01-08'),
+        measuredAs('gtr-s1-m02-01'),
+        measuredAs('gtr-s1-m02-02'),
+      ]);
+      final opened = <String>[];
+      final setupOpened = <int>[];
+      final setup = MemorySetupProfileStore();
+      await tester.pumpWidget(
+        practiceHost(
+          V1PracticeListScreen(
+            catalog: Future.value(catalog),
+            progressFactory: (_) => progress,
+            checksFactory: (_) => _MemoryChecks(),
+            setupStore: setup,
+            openSetup: (_) async {
+              setupOpened.add(1);
+              final skip = SetupStepRecord(
+                SetupStepState.skipped,
+                DateTime.utc(2026, 11, 1),
+              );
+              await setup.update(
+                (p) => p.copyWith(
+                  placement: skip,
+                  roomStep: skip,
+                  latencyStep: skip,
+                  tuningStep: skip,
+                ),
+              );
+            },
+            practiceScreenBuilder: (l, p, hasNext) => _FakePractice(
+              onOpen: () => opened.add(l.id),
+              pass: () => p.recordRun(l.id, _passing()),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Guitar course'), findsOneWidget);
-    expect(
-      find.text('Locked · clear the checkpoint before'),
-      findsOneWidget,
-      reason: 'module 2 waits for the module 1 gate',
-    );
-    await tester.tap(find.byKey(const Key('v1-course-unit-gtr-s1-m02')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('v1-practice-gtr-s1-m02-01')));
-    await tester.pumpAndSettle();
-    expect(opened, isEmpty, reason: 'a locked lesson does not open');
-    expect(find.text('Measured'), findsNWidgets(3));
-    await tester.tap(find.byKey(const Key('v1-practice-gtr-s1-m01-08')));
-    await tester.pumpAndSettle();
-    expect(setupOpened, [1]);
-    await tester.tap(find.text('pass'));
-    await tester.pumpAndSettle();
-    expect(opened, ['gtr-s1-m01-08', 'gtr-s1-m02-01']);
-    await tester.tap(find.text('close'));
-    await tester.pumpAndSettle();
-    expect(find.text('COMPLETED · ♩=60'), findsOneWidget);
-    expect(find.text('Open · 0 of 2 done'), findsOneWidget);
-    // Inside an open module there is no lock.
-    expect(find.text('OPEN'), findsNWidgets(2));
-    await tester.tap(find.byKey(const Key('v1-practice-gtr-s1-m02-02')));
-    await tester.pumpAndSettle();
-    expect(opened.last, 'gtr-s1-m02-02');
-    expect(setupOpened, [1], reason: 'the wizard runs first only once');
-  });
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Guitar course'), findsOneWidget);
+      expect(
+        find.text('Locked · clear the checkpoint before'),
+        findsOneWidget,
+        reason: 'module 2 waits for the module 1 gate',
+      );
+      await tester.tap(find.byKey(const Key('v1-course-unit-gtr-s1-m02')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('v1-practice-gtr-s1-m02-01')));
+      await tester.pumpAndSettle();
+      expect(opened, isEmpty, reason: 'a locked lesson does not open');
+      expect(find.text('Measured'), findsNWidgets(3));
+      await tester.tap(find.byKey(const Key('v1-practice-gtr-s1-m01-08')));
+      await tester.pumpAndSettle();
+      expect(
+        setupOpened,
+        isEmpty,
+        reason:
+            'YENİ-20: the wizard no longer stands in front of a measured '
+            'lesson',
+      );
+      await tester.tap(find.text('pass'));
+      await tester.pumpAndSettle();
+      expect(opened, ['gtr-s1-m01-08', 'gtr-s1-m02-01']);
+      await tester.tap(find.text('close'));
+      await tester.pumpAndSettle();
+      expect(find.text('COMPLETED · ♩=60'), findsOneWidget);
+      expect(find.text('Open · 0 of 2 done'), findsOneWidget);
+      // Inside an open module there is no lock.
+      expect(find.text('OPEN'), findsNWidgets(2));
+      await tester.tap(find.byKey(const Key('v1-practice-gtr-s1-m02-02')));
+      await tester.pumpAndSettle();
+      expect(opened.last, 'gtr-s1-m02-02');
+      expect(setupOpened, isEmpty);
+    },
+  );
 
   testWidgets('"Next" chip: the "Start next lesson" lesson, others tappable', (
     tester,
@@ -356,9 +365,13 @@ void main() {
     expect(opened, ['gtr-s1-m02-01'], reason: 'opens once, not on return');
   });
 
-  testWidgets('"Start next lesson" on a fresh course opens the reader of the '
-      'first lesson', (tester) async {
+  testWidgets('"Start next lesson" on a fresh course opens the first measured '
+      'lesson, not the first reading lesson (YENİ-20)', (tester) async {
     _tall(tester);
+    final opened = <String>[];
+    final firstMeasured = course.lessons.firstWhere(
+      (l) => l.availability == V1LessonAvailability.measured,
+    );
     await tester.pumpWidget(
       practiceHost(
         V1PracticeListScreen(
@@ -366,19 +379,36 @@ void main() {
           catalog: Future.value(course),
           progressFactory: (_) => _MemoryProgress(),
           checksFactory: (_) => _MemoryChecks(),
-          setupStore: _visitedSetup(),
+          setupStore: MemorySetupProfileStore(),
+          practiceScreenBuilder: (l, p, hasNext) => _FakePractice(
+            onOpen: () => opened.add(l.id),
+            pass: () => p.recordRun(l.id, _passing()),
+          ),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(V1LessonReaderScreen), findsOneWidget);
-    expect(
-      find.text(
-        course.lesson('gtr-s1-m01-01')!.lesson.title.en,
-        skipOffstage: false,
-      ),
-      findsWidgets,
+    expect(find.byType(V1LessonReaderScreen), findsNothing);
+    expect(opened, [firstMeasured.id]);
+    expect(firstMeasured.id, isNot('gtr-s1-m01-01'));
+  });
+
+  test('startNext: fresh install goes to the first measured lesson, any '
+      'progress returns to course order', () {
+    final fresh = V1CourseState(course, {}, {});
+    final first = course.lessons.firstWhere(
+      (l) => l.availability == V1LessonAvailability.measured,
     );
+    expect(fresh.startNext?.id, first.id);
+    expect(fresh.next?.id, 'gtr-s1-m01-01', reason: 'course order unchanged');
+    final withCheck = V1CourseState(course, {}, {
+      'gtr-s1-m01-01': V1LessonCheck(
+        lessonId: 'gtr-s1-m01-01',
+        evidence: V1CheckEvidence.selfReport,
+        at: DateTime.utc(2026, 12, 13),
+      ),
+    });
+    expect(withCheck.startNext?.id, withCheck.next?.id);
   });
 
   testWidgets('full course: levels, modules and honest chips', (tester) async {

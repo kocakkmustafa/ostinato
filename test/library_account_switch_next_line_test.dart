@@ -44,7 +44,7 @@ void main() {
       catalog,
       <String, V1PracticeRecord>{},
       <String, V1LessonCheck>{},
-    ).next!.lesson;
+    ).startNext!.lesson;
     // Hesap A ilk dersi bitirmiş: onun sıradaki dersi başkadır.
     await t.runAsync(
       () => V1LessonCheckStore(
@@ -58,7 +58,7 @@ void main() {
       catalog,
       <String, V1PracticeRecord>{},
       aChecks,
-    ).next!.lesson;
+    ).startNext!.lesson;
 
     Widget host(String id) => AccountScope(
       connection: null,
