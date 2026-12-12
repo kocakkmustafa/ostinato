@@ -772,6 +772,7 @@ NETWORK_DEPS_KNOWN_SAFE = {
     "convert": "ikili/metin kodlama işlemleri; soket açmaz",
     "dart_jsonwebtoken": "yerel JWT matematiği; ağ taşıyıcısı değil",
     "file": "yerel dosya API soyutlaması; ağ istemcisi değil",
+    "l10n_compact": "0.1.0 OST-246 birinci taraf asset dönüştürücüsü (dev_dependencies, tool/l10n_compact); derleme zamanında dart:io ile yalnız stdin/stdout/yerel dosya okur; HttpClient/Socket/WebSocket yok, uygulamaya sevk edilmez (2026-12-11 tarama)",
     # 2026-12-03 (OST-058, H-20 kararı): `flutter_secure_storage` 11.2.0 ailesi
     # Keychain/Keystore oturum deposu olarak geri geldi. Paket kaynakları
     # (lib + android/src + darwin + linux + windows) HttpClient/Socket/

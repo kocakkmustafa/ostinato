@@ -92,24 +92,6 @@ abstract final class V1HomeCopy {
     'Ear training open · next lesson: {v0}',
     'Kulak eğitimi açık · sıradaki ders: {v0}',
   );
-  static const UiCopy comingSoon = (
-    'Closed · This course is not open in this build.',
-    'Kapalı · Bu kurs bu sürümde açık değil.',
-  );
-
-  /// What the voice course will cover (docs/v1-curriculum). No screen shows
-  /// it since OST-224 deleted the "Coming soon" page; the string stays because
-  /// `content/ui/v1-home.json` (catalog, OST-137) is paired with it.
-  static const UiCopy comingSoonVoice = (
-    'The voice course will cover a comfortable, healthy start, pitch matching, scales and range, intervals, rhythm and sight-singing, and first songs.',
-    'Ses kursu rahat ve sağlıklı bir başlangıç, perde eşleştirme, gamlar ve menzil, aralıklar, ritim ve deşifre ile ilk şarkıları kapsayacak.',
-  );
-
-  /// What the piano course will cover; unused by any screen (see voice above).
-  static const UiCopy comingSoonPiano = (
-    'The piano course will cover seating and hand shape, reading both clefs, rhythm, scales and triads, playing with both hands, accompaniment patterns and first pieces.',
-    'Piyano kursu oturuş ve el şekli, iki anahtarda okuma, ritim, gamlar ve üçlüler, iki elle çalma, eşlik kalıpları ve ilk eserleri kapsayacak.',
-  );
   static const UiCopy measuredTitle = ('Measured practice', 'Ölçülü pratik');
   static const UiCopy measuredBody = (
     'Play with a click and a scrolling tab; every note is marked correct, different note or couldn’t hear. With 80% of notes correct, the next lesson opens.',
@@ -148,9 +130,6 @@ abstract final class V1HomeCopy {
     earCardTitle,
     earCardOpen,
     earCardNext,
-    comingSoon,
-    comingSoonVoice,
-    comingSoonPiano,
     measuredTitle,
     measuredBody,
     startNext,

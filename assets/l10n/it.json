@@ -1394,7 +1394,6 @@
 "53c09000bc03d5d9":"Se la gola si stringe, torna al volume del parlato ed esercita solo l'affievolimento; una gamma di volume più piccola va bene.",
 "59bd1f06d46ddaa8":"Il tuo riscaldamento e i segnali per fermarti",
 "43e5a07f899ecf51":"Mappa una breve melodia a tua scelta",
-"e3e7345e0bb83651":"La settima",
 "b17b63ccf42baffe":"Le lezioni 1–{v0} sono gratuite. Le successive richiedono un abbonamento Ostinato o Motion+; i tuoi registri di avanzamento restano sempre visibili.",
 "cebdd1905c0acfe3":"Questa lezione richiede un abbonamento e il servizio account non è disponibile al momento.",
 "ba4af611303e98c1":"Prima accorda: le note tenute suonano a più di 30 cent dalla nota più vicina, quindi i nomi delle note sono nascosti. Accorda con un accordatore esterno, poi lascia suonare una corda a vuoto.",
@@ -11299,6 +11298,17 @@
 "ac1e3e5f99cd2f3c":"Gli acquisti passano dall'App Store o da Google Play, quindi la richiesta di rimborso si fa in quello store e a decidere l'esito è lo store. Questa nota non cambia il prezzo né le condizioni del tuo abbonamento.",
 "e61caaf1b554890f":"Richiedi un rimborso nello store",
 "5d413521a5eb7b3c":"I tuoi progressi salvati sono stati scritti da una versione più recente dell'app, quindi questa versione non li mostra e non salva nuovi progressi. Il tuo file salvato resta così com'è.",
-"18ac90cd63420e15":"L’abbonamento è valido fino al {v0}."
+"18ac90cd63420e15":"L’abbonamento è valido fino al {v0}.",
+"f2669b2c480c76c5":"La cura della chitarra",
+"813528c06a7405c9":"Mette in ordine i passaggi della cura quotidiana della chitarra.",
+"bd9ddda1908cb410":"Dopo aver suonato, pulisci le corde e il manico con un panno asciutto.",
+"9b89a00b2dcc2977":"Tieni la chitarra nella custodia, lontano da calore e umidità.",
+"5dafdbb99c2a65d0":"Allenta un po' le corde se non suoni per molto tempo.",
+"b972cd6ddd10b534":"Nessun audio di riferimento.",
+"85cd043f4ee1ccaa":"Metti sullo schermo i 5 passaggi di cura nell'ordine giusto.",
+"a801258f63e792ed":"Almeno 4 risposte su 5 corrette.",
+"48c4a5c2def8f890":"Ordine diverso: accordare prima di pulire.",
+"5f86212707b100ce":"Prima pulisci, così lo sporco non resta sulle corde, poi controlla l'accordatura.",
+"67d0bbdffeb2d64e":"Impara due passaggi alla volta e aggiungi la coppia successiva."
 }
 }
