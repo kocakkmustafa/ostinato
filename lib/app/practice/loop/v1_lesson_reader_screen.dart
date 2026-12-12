@@ -116,6 +116,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       !_hasDrill &&
       _l.lesson.practice.measurement.every((c) => c == 'D');
 
+  /// YENİ-59: a mixed lesson (measurement beyond `D`) whose drill is closed.
+  /// Its task still names on-screen questions, so a note says to skip them.
+  bool get _taskNamesClosedDrill =>
+      _l.availability == V1LessonAvailability.drillSoon &&
+      !_hasDrill &&
+      !_taskContradictsBanner &&
+      _l.lesson.practice.measurement.contains('D');
+
   /// K8: the question part of a camera lesson (finger numbers). Passing it
   /// is one half of the lesson; the checklist is the other, so it does not
   /// complete the lesson on its own.
@@ -213,7 +221,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     // Ear training: no instrument in hand, nothing that rings.
     if (_l.lesson.course == 'ear') {
       return [
-        (V1CourseCopy.earTaskDone, const {}),
+        // The task is hidden on a drill-only lesson; do not point at it.
+        if (!_taskContradictsBanner) (V1CourseCopy.earTaskDone, const {}),
         if (_l.availability == V1LessonAvailability.drillSoon)
           (V1CourseCopy.earExplain, const {})
         else
@@ -223,9 +232,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       ];
     }
     if (_l.availability == V1LessonAvailability.drillSoon) {
-      return const [
-        (V1CourseCopy.genericTaskDone, {}),
-        (V1CourseCopy.genericExplain, {}),
+      return [
+        if (!_taskContradictsBanner) (V1CourseCopy.genericTaskDone, const {}),
+        (V1CourseCopy.genericExplain, const {}),
       ];
     }
     return [
@@ -417,6 +426,13 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
             ]),
             if (!_taskContradictsBanner)
               section(uiText(context, V1CourseCopy.readerTask), [
+                if (_taskNamesClosedDrill) ...[
+                  Text(
+                    uiText(context, V1CourseCopy.taskDrillClosed),
+                    style: body.copyWith(fontStyle: FontStyle.italic),
+                  ),
+                  const SizedBox(height: 4),
+                ],
                 Text(lesson.practice.task.of(context), style: body),
                 if (tempo != null) ...[
                   const SizedBox(height: 4),

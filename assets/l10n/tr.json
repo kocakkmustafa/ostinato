@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"tr",
 "messages":{
+"e2746c10286291ad":"Bu görevdeki ekran soruları bu sürümde yok. Görevin geri kalanını yap.",
 "74f787f32c326744":"Zorlandığın alıştırmalar",
 "cbeaebfef318d29c":"{v0}: son çalışmalarında ilk denemede {v2} sorudan {v1} tanesi doğru",
 "4178d8d6a03ba9bf":"Yeniden çalış",

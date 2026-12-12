@@ -18,7 +18,7 @@ import 'support/localized_widget_ready.dart';
 
 const _closedNote =
     'The on-screen questions in this task are not available in this version. '
-    'Do only the playing or singing part.';
+    'Do the rest of the task.';
 
 final class _NoChecks implements V1LessonChecks {
   @override
@@ -61,7 +61,11 @@ Future<void> _open(WidgetTester tester, V1CourseLesson lesson) async {
       locale: const Locale('en'),
       supportedLocales: appSupportedLocales,
       localizationsDelegates: appLocalizationsDelegates,
-      home: V1LessonReaderScreen(lesson: lesson, checks: _NoChecks()),
+      home: V1LessonReaderScreen(
+        key: ValueKey(lesson.id),
+        lesson: lesson,
+        checks: _NoChecks(),
+      ),
     ),
   );
   await tester.pumpAndSettle();
