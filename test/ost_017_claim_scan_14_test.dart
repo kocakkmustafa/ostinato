@@ -58,7 +58,7 @@ final Map<String, RegExp> _claims = {
     caseSensitive: false,
   ),
   'zh-Hans': RegExp(
-    r'(专家|老师|教师|导师)(设计|制作|审核通过|审定|编写|研发|把关)|由(\S{0,4})(专家|老师|教师)\S{0,3}(设计|制作|编写|审核|审定)',
+    r'(专家|老师|教师|导师)(设计|制作|审核通过|审定|编写|研发|把关)|由(?!于)(\S{0,4})(专家|老师|教师)\S{0,3}(设计|制作|编写|审核|审定)',
   ),
 };
 
@@ -90,8 +90,11 @@ List<String> _subCatalogsOnDisk(String tag) => [
       'assets/l10n/$tag.$k.json',
 ];
 
-/// The files the claim scan reads for a language (main catalog only, so far).
-List<String> _scanFiles(String tag) => ['assets/l10n/$tag.json'];
+/// The files the claim scan reads for a language: main plus sub-catalogs.
+List<String> _scanFiles(String tag) => [
+  'assets/l10n/$tag.json',
+  ..._subCatalogsOnDisk(tag),
+];
 
 Map<String, dynamic> _fileMessages(String path) =>
     (jsonDecode(File(path).readAsStringSync())
@@ -123,7 +126,7 @@ const Map<String, List<String>> _moreClaims = {
 const Map<String, List<String>> _honest = {
   'ar': ['محتوى الدروس بانتظار مراجعة الخبراء.', 'بانتظار مراجعة المعلمين'],
   'ja': ['レッスンの内容は専門家によるレビュー待ちです。', '専門家のレビュー待ち'],
-  'zh-Hans': ['课程内容正在等待专家审核。', '等待老师审核'],
+  'zh-Hans': ['课程内容正在等待专家审核。', '等待老师审核', '由于专家建议，课程已更新。', '由于专家建议审核流程调整'],
 };
 
 /// Minimum string messages a language catalog must hold, so an empty or
