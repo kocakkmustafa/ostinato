@@ -356,7 +356,7 @@ class _FactRow extends StatelessWidget {
         const SizedBox(width: 10),
         // Expanded ŞART: sayı sabit genişlikte, etiket gerçek metinle
         // uzuyor. Bu satır sınıfı bu kod tabanında daha önce taştı
-        // (`library_screen.dart` başlığı, `live_screen.dart` başlığı).
+        // (`library_screen.dart` başlığı, `kaldırılan canlı ekran` başlığı).
         Expanded(
           child: Padding(
             padding: const EdgeInsets.only(top: 3),

@@ -50,10 +50,6 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_content_screens_test.dart',
     'ReviewScreenRoute(',
   ),
-  'LiveScreenRoute': (
-    'a11y_guideline_content_screens_test.dart',
-    'LiveScreenRoute(',
-  ),
   'OnboardingScreen': (
     'a11y_guideline_content_screens_test.dart',
     'OnboardingScreen(',
@@ -110,10 +106,6 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
   'AccountStartupFailure': (
     'a11y_guideline_account_screens_test.dart',
     'AccountStartupFailure(',
-  ),
-  'SetupCheckScreenRoute': (
-    'a11y_guideline_setup_check_test.dart',
-    'SetupCheckScreenRoute(',
   ),
 };
 

@@ -12,13 +12,10 @@ import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
-import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/design/widgets.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
-import 'package:ostinato_posture/ostinato_posture.dart';
 
 void _features(
   WidgetTester t, {
@@ -282,44 +279,6 @@ void main() {
         contains('boldTextOf'),
         reason: 'çizim yazısı boldText dinler',
       );
-    });
-  });
-
-  group('accessibleNavigation', () {
-    Future<void> live(WidgetTester t) async {
-      final src = FakePoseSource(<double?>[3.0]);
-      final d = repo.disciplines.firstWhere((x) => x.id == 'guitar');
-      await t.pumpWidget(
-        host(
-          LiveScreenRoute(
-            discipline: d,
-            lesson: d.lessons.firstWhere(
-              (l) => l.id == 'guitar.foundations.posture',
-            ),
-            hue: InstrumentHues.guitar,
-            source: src,
-          ),
-        ),
-      );
-      // Kaynak ilk kareyi/durumu ~33 ms sonra yayar; geri sayım metni o zaman
-      // çizilir (Starting durumunda uyarı kartı görünür). 1 sn'lik sayaç
-      // henüz işlemez.
-      await t.pump(const Duration(milliseconds: 100));
-    }
-
-    testWidgets('varsayılan: 3 sn geri sayım', (t) async {
-      _features(t);
-      await live(t);
-      expect(find.text('3'), findsOneWidget);
-      await t.pumpWidget(const SizedBox());
-    });
-
-    testWidgets('ekran okuyucu/anahtar gezinmesi: geri sayım uzar', (t) async {
-      _features(t, accessibleNavigation: true);
-      await live(t);
-      expect(find.text('3'), findsNothing, reason: '3 sn yetmez');
-      expect(find.text('8'), findsOneWidget, reason: '8 sn geri sayım');
-      await t.pumpWidget(const SizedBox());
     });
   });
 

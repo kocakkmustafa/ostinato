@@ -85,53 +85,57 @@ void main() {
       )
       .toList();
 
-  testWidgets('1.0.3: voice and piano have NO starter row, guitar keeps its own', (
-    WidgetTester t,
-  ) async {
-    // Shipped data carries guitar only (OST-016), so voice and piano come from
-    // the test-only repository (closed instruments as live disciplines).
-    final ContentRepository closed =
-        (await t.runAsync(loadRepoWithClosedInstruments))!;
-    await t.pumpWidget(
-      ContentRepositoryScope(
-        repo: closed,
-        cueText: cueText,
-        child: MaterialApp(
-          locale: const Locale('en'),
-          supportedLocales: const <Locale>[Locale('en'), Locale('tr')],
-          home: LibraryScreen(repo: closed, cueText: cueText),
+  testWidgets(
+    '1.0.3: voice and piano have NO starter row, guitar keeps its own',
+    (WidgetTester t) async {
+      // Shipped data carries guitar only (OST-016), so voice and piano come from
+      // the test-only repository (closed instruments as live disciplines).
+      final ContentRepository closed = (await t.runAsync(
+        loadRepoWithClosedInstruments,
+      ))!;
+      await t.pumpWidget(
+        ContentRepositoryScope(
+          repo: closed,
+          cueText: cueText,
+          child: MaterialApp(
+            locale: const Locale('en'),
+            supportedLocales: const <Locale>[Locale('en'), Locale('tr')],
+            home: LibraryScreen(repo: closed, cueText: cueText),
+          ),
         ),
-      ),
-    );
-    await t.pump();
-
-    for (final String id in closedInstrumentFixtureIds) {
-      final Discipline d = closed.disciplines.firstWhere(
-        (Discipline x) => x.id == id,
       );
-      // Control: the discipline is live in the data, so the absence below is
-      // the filter's doing, not missing data.
-      expect(d.status, 'live', reason: id);
-      expect(find.byKey(Key('starter-$id')), findsNothing, reason: id);
-      final Lesson? starter = d.starterLesson;
-      if (starter != null) {
-        expect(
-          find.text(starter.displayName),
-          findsNothing,
-          reason: '$id: its starter lesson title must not appear on the library',
+      await t.pump();
+
+      for (final String id in closedInstrumentFixtureIds) {
+        final Discipline d = closed.disciplines.firstWhere(
+          (Discipline x) => x.id == id,
         );
+        // Control: the discipline is live in the data, so the absence below is
+        // the filter's doing, not missing data.
+        expect(d.status, 'live', reason: id);
+        expect(find.byKey(Key('starter-$id')), findsNothing, reason: id);
+        final Lesson? starter = d.starterLesson;
+        if (starter != null) {
+          expect(
+            find.text(starter.displayName),
+            findsNothing,
+            reason:
+                '$id: its starter lesson title must not appear on the library',
+          );
+        }
       }
-    }
-    // Control that the fixture does resolve a starter lesson for voice (the
-    // piano fixture entry carries none): without the open-instrument filter
-    // the strip would show it.
-    expect(
-      closed.disciplines.firstWhere((Discipline x) => x.id == 'voice')
-          .starterLesson,
-      isNotNull,
-    );
-    expect(find.byKey(const Key('starter-guitar')), findsOneWidget);
-  });
+      // Control that the fixture does resolve a starter lesson for voice (the
+      // piano fixture entry carries none): without the open-instrument filter
+      // the strip would show it.
+      expect(
+        closed.disciplines
+            .firstWhere((Discipline x) => x.id == 'voice')
+            .starterLesson,
+        isNotNull,
+      );
+      expect(find.byKey(const Key('starter-guitar')), findsOneWidget);
+    },
+  );
 
   testWidgets('şerit başlığı ve kalem SAYISI canlı disiplinlerden türer', (
     WidgetTester t,
@@ -235,41 +239,40 @@ void main() {
     },
   );
 
-  testWidgets(
-    'YENI-19: serit kapali kamera dersini acmiyor',
-    (WidgetTester t) async {
-      expect(ostinatoCameraLessonsOpen, isFalse);
-      for (final Discipline d in liveWithStarter()) {
-        final Lesson starter = d.starterLesson!;
-        // Kamera dersi sinifi: kurulum (`setup`) dersi ya da kapali kamera
-        // yoluna dayanan odak. Serit bunlardan birini baslangic yapamaz.
-        expect(
-          starter.id,
-          isNot('guitar.foundations.camera_space'),
-          reason: '${d.id}: serit kapali kamera dersini gosteriyor',
-        );
-        final _PushWitness witness = _PushWitness();
-        await t.pumpWidget(
-          harness(
-            observers: <NavigatorObserver>[witness],
-            appKey: ValueKey<String>('yeni19-${d.id}'),
-          ),
-        );
-        await t.pump();
-        witness.pushes.clear();
-        await t.ensureVisible(find.byKey(Key('starter-${d.id}')));
-        await t.pumpAndSettle();
-        await t.tap(find.byKey(Key('starter-${d.id}')));
-        await t.pumpAndSettle();
-        expect(witness.pushes.length, 1);
-        // Acilan ekranda kamera baslatma yolu yok.
-        expect(find.textContaining('Camera and space'), findsNothing);
-        expect(find.textContaining('Kamera ve alan'), findsNothing);
-        expect(find.byIcon(Icons.videocam), findsNothing);
-        expect(find.byIcon(Icons.camera_alt), findsNothing);
-      }
-    },
-  );
+  testWidgets('YENI-19: serit kapali kamera dersini acmiyor', (
+    WidgetTester t,
+  ) async {
+    expect(ostinatoCameraLessonsOpen, isFalse);
+    for (final Discipline d in liveWithStarter()) {
+      final Lesson starter = d.starterLesson!;
+      // Kamera dersi sinifi: kurulum (`setup`) dersi ya da kapali kamera
+      // yoluna dayanan odak. Serit bunlardan birini baslangic yapamaz.
+      expect(
+        starter.id,
+        isNot('guitar.foundations.camera_space'),
+        reason: '${d.id}: serit kapali kamera dersini gosteriyor',
+      );
+      final _PushWitness witness = _PushWitness();
+      await t.pumpWidget(
+        harness(
+          observers: <NavigatorObserver>[witness],
+          appKey: ValueKey<String>('yeni19-${d.id}'),
+        ),
+      );
+      await t.pump();
+      witness.pushes.clear();
+      await t.ensureVisible(find.byKey(Key('starter-${d.id}')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(Key('starter-${d.id}')));
+      await t.pumpAndSettle();
+      expect(witness.pushes.length, 1);
+      // Acilan ekranda kamera baslatma yolu yok.
+      expect(find.textContaining('Camera and space'), findsNothing);
+      expect(find.textContaining('Kamera ve alan'), findsNothing);
+      expect(find.byIcon(Icons.videocam), findsNothing);
+      expect(find.byIcon(Icons.camera_alt), findsNothing);
+    }
+  });
 
   testWidgets(
     'YENI-41: while camera lessons are closed, the opening starter is not a '
@@ -277,7 +280,6 @@ void main() {
     (WidgetTester t) async {
       // Control: the camera lessons really are closed in this build.
       expect(ostinatoCameraLessonsOpen, isFalse);
-      expect(ostinatoCameraPracticeAvailable, isFalse);
       for (final Discipline d in liveWithStarter()) {
         final Lesson starter = d.starterLesson!;
         // `focus == 'setup'` is the camera-setup class (`camera_lesson.dart`).
@@ -320,8 +322,10 @@ void main() {
     // different lesson from the shipped starter (YENI-41: also scored).
     expect(starter.kind, LessonKind.scored);
     expect(
-      repo.disciplines.firstWhere((Discipline d) => d.id == 'guitar')
-          .starterLesson!.id,
+      repo.disciplines
+          .firstWhere((Discipline d) => d.id == 'guitar')
+          .starterLesson!
+          .id,
       isNot(starter.id),
     );
     for (final (Locale locale, String chip) in <(Locale, String)>[

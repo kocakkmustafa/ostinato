@@ -15,11 +15,9 @@ import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/lesson_demo_screen.dart';
 import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
-import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
-import 'package:ostinato_posture/ostinato_posture.dart';
 
 import 'support/labeled_control_guideline.dart';
 
@@ -53,10 +51,7 @@ void main() {
 
   late _Ctx ctx;
   setUpAll(() async {
-    ctx = _Ctx(
-      await ContentRepository.load(),
-      await CueTextResolver.load(),
-    );
+    ctx = _Ctx(await ContentRepository.load(), await CueTextResolver.load());
   });
 
   setUp(() {
@@ -182,36 +177,4 @@ void main() {
     );
     handle.dispose();
   });
-
-  // Canlı ekran kamera kaynağı gerektirir; sahte kaynak + geri sayım atlanır.
-  for (final b in Brightness.values) {
-    for (final g in _guidelines.entries) {
-      testWidgets('canli/${b.name}/${g.key}', (t) async {
-        final handle = t.ensureSemantics();
-        final src = FakePoseSource(<double?>[3.0]);
-        await t.pumpWidget(
-          ContentRepositoryScope(
-            repo: ctx.repo,
-            cueText: ctx.cue,
-            child: MaterialApp(
-              theme: OstinatoThemes.forBrightness(b),
-              home: LiveScreenRoute(
-                discipline: ctx.guitar,
-                lesson: ctx.lesson(LessonKind.scored),
-                hue: ctx.hue,
-                source: src,
-                skipCountdown: true,
-              ),
-            ),
-          ),
-        );
-        await t.pump();
-        await t.pump();
-        expect(t.takeException(), isNull);
-        await expectLater(t, meetsGuideline(g.value()));
-        handle.dispose();
-        await src.dispose();
-      });
-    }
-  }
 }

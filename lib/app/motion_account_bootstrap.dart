@@ -345,7 +345,7 @@ AccountConnection bindMotionAccountRuntime(
       account: runtime.account,
       accountPageBuilder: accountPage,
       membershipPageBuilder: membershipPage,
-      cameraCoachingAvailable: ostinatoCameraPracticeAvailable,
+      cameraCoachingAvailable: false,
       teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     ),
   );

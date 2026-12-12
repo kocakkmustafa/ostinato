@@ -8,7 +8,6 @@ import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:ostinato/app/screens/setup_check_screen.dart';
 import 'package:ostinato/main.dart';
 
 void main() {
@@ -71,7 +70,7 @@ void main() {
     expect(find.byType(LibraryScreen), findsOneWidget);
   });
 
-  Future<void> tapSetupCheck(
+  Future<void> openScoredLesson(
     WidgetTester tester,
     AccountConnection? connection,
   ) async {
@@ -97,20 +96,17 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    final start = find.text('Begin the setup check');
-    await tester.ensureVisible(start);
-    await tester.tap(start);
-    await tester.pumpAndSettle();
+    expect(find.text('Begin the setup check'), findsNothing);
   }
 
   testWidgets(
-    'camera gate keeps setup check closed and never asks for a subscription',
+    'the scored lesson page starts no camera flow and asks for nothing',
     (tester) async {
       final userId = ValueNotifier<String?>(first);
       addTearDown(userId.dispose);
       var paidCalls = 0;
       var cameraCalls = 0;
-      await tapSetupCheck(
+      await openScoredLesson(
         tester,
         AccountConnection(
           userId: userId,
@@ -126,9 +122,8 @@ void main() {
         ),
       );
 
-      expect(cameraCalls, 1);
+      expect(cameraCalls, 0);
       expect(paidCalls, 0);
-      expect(find.byType(SetupCheckScreenRoute), findsNothing);
       expect(find.byType(LessonScoredScreenRoute), findsOneWidget);
     },
   );

@@ -48,6 +48,7 @@ import 'support/ux_05f_rig.dart';
 /// da geçebilir; rota olayı geçemez.
 class _RouteWitness extends NavigatorObserver {
   final List<String> pushed = <String>[];
+
   /// ⚠️ `settings.name` bu uygulamada BOŞ: rotalar `MaterialPageRoute` ile
   /// ADSIZ push ediliyor. Tanık bu yüzden ADI değil OLAYI sayar — kaç kez
   /// gerçek bir navigasyon sınırı geçildiğini. Ad beklemek, tanığı sessizce
@@ -55,6 +56,7 @@ class _RouteWitness extends NavigatorObserver {
   void _note(Route<dynamic>? r) {
     if (r is PageRoute) pushed.add(r.settings.name ?? '(adsız)');
   }
+
   @override
   void didPush(Route<dynamic> route, Route<dynamic>? previous) => _note(route);
   @override
@@ -66,11 +68,14 @@ class _RouteWitness extends NavigatorObserver {
 /// yazmaz; yazmaya kalkarsa test bunu ÖĞRENİR (sessiz yutmaz).
 final class _NoChecks implements V1LessonChecks {
   @override
-  Future<Map<String, V1LessonCheck>> load() async => const <String, V1LessonCheck>{};
+  Future<Map<String, V1LessonCheck>> load() async =>
+      const <String, V1LessonCheck>{};
   @override
-  Future<V1LessonCheck> record(String lessonId, V1CheckEvidence evidence,
-          {DateTime? at}) =>
-      throw StateError('ev sahibi yürüyüş ders işareti yazmamalı');
+  Future<V1LessonCheck> record(
+    String lessonId,
+    V1CheckEvidence evidence, {
+    DateTime? at,
+  }) => throw StateError('ev sahibi yürüyüş ders işareti yazmamalı');
 }
 
 final class _NoFlow implements TestFlowProgress {
@@ -78,9 +83,12 @@ final class _NoFlow implements TestFlowProgress {
   Future<Map<int, TestSectionResult>> load(String lessonId) async =>
       const <int, TestSectionResult>{};
   @override
-  Future<TestSectionResult> record(String lessonId, int index,
-          {required bool passed, DateTime? at}) =>
-      throw StateError('ev sahibi yürüyüş test bölümü yazmamalı');
+  Future<TestSectionResult> record(
+    String lessonId,
+    int index, {
+    required bool passed,
+    DateTime? at,
+  }) => throw StateError('ev sahibi yürüyüş test bölümü yazmamalı');
 }
 
 /// Ayna kamerası: önizleme çizer, kare OKUMAZ (ürünün kendi sözleşmesi:
@@ -122,11 +130,11 @@ final class _MembershipServer implements ServerAdapter {
 
 final class _FakeAccount extends MotionAccountClient {
   _FakeAccount(SupabaseClient client)
-      : super(
-          supabase: client,
-          app: MotionApp.ostinato,
-          emailRedirectTo: 'com.yulalab.ostinato://auth/callback',
-        );
+    : super(
+        supabase: client,
+        app: MotionApp.ostinato,
+        emailRedirectTo: 'com.yulalab.ostinato://auth/callback',
+      );
   @override
   Future<bool> hasActiveMembership() async => false;
   @override
@@ -153,8 +161,9 @@ void main() {
     addTearDown(b.platformDispatcher.views.first.resetDevicePixelRatio);
   });
 
-  testWidgets('açılıştan başlayarak DOKUNARAK kaç ekrana gidilebiliyor',
-      (WidgetTester t) async {
+  testWidgets('açılıştan başlayarak DOKUNARAK kaç ekrana gidilebiliyor', (
+    WidgetTester t,
+  ) async {
     final Set<String> reached = <String>{};
     final List<String> log = <String>[];
 
@@ -167,9 +176,13 @@ void main() {
       final Iterable<String> texts = t
           .widgetList<Text>(find.byType(Text))
           .map((Text w) => w.data ?? '');
-      expect(texts.any((String x) => x.contains(must)), isTrue,
-          reason: '$where ekranına ULAŞILDI ama ÖZÜ yok — kabuk çizilmiş, '
-              'içerik boş (ulaşmak ≠ çalışmak)');
+      expect(
+        texts.any((String x) => x.contains(must)),
+        isTrue,
+        reason:
+            '$where ekranına ULAŞILDI ama ÖZÜ yok — kabuk çizilmiş, '
+            'içerik boş (ulaşmak ≠ çalışmak)',
+      );
     }
 
     /// ⚖️ SAYAÇ ROTA-KİMLİĞİNE BAĞLI (O-106, koordinatör hükmü 2026-08-12).
@@ -201,19 +214,22 @@ void main() {
     // (`pushReplacement` bile değil). Onlar için üçüncü bir sessiz hâl
     // BIRAKILMAZ: `arrival` türü ADIYLA beyan edilir (`push` | `root`).
     final Map<String, String> arrivalKind = <String, String>{};
-    final List<String> arrivals = <String>[];  // her VARIŞ (üye değil)
-    void note(WidgetTester t, String where, String routeId,
-        {String arrival = 'push'}) {
+    final List<String> arrivals = <String>[]; // her VARIŞ (üye değil)
+    void note(
+      WidgetTester t,
+      String where,
+      String routeId, {
+      String arrival = 'push',
+    }) {
       arrivalKind[routeId] = arrival;
       arrivals.add(arrival);
-      final String name = t
-          .widget<Scaffold>(find.byType(Scaffold).first)
-          .key
-          ?.toString() ??
-          '';
+      final String name =
+          t.widget<Scaffold>(find.byType(Scaffold).first).key?.toString() ?? '';
       reached.add(routeId);
-      log.add('$where → $routeId ($arrival)'
-          '${name.isEmpty ? '' : ' [$name]'}');
+      log.add(
+        '$where → $routeId ($arrival)'
+        '${name.isEmpty ? '' : ' [$name]'}',
+      );
     }
 
     /// Gerçekten DOKUNULABİLİR mi? `find` yetmez — `tap` boşluğa inerse
@@ -233,7 +249,7 @@ void main() {
       try {
         await t.tap(f.first, warnIfMissed: true);
       } on Object {
-        return false;      // tap boşluğa indi → GERÇEKTEN dokunulamıyor
+        return false; // tap boşluğa indi → GERÇEKTEN dokunulamıyor
       }
       await t.pump();
       await t.pump(const Duration(milliseconds: 500));
@@ -245,7 +261,8 @@ void main() {
     Future<bool> waitFor(WidgetTester t, Finder f) async {
       for (int i = 0; i < 100 && f.evaluate().isEmpty; i++) {
         await t.runAsync(
-            () => Future<void>.delayed(const Duration(milliseconds: 50)));
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
         await t.pump();
       }
       await t.pump(const Duration(milliseconds: 100));
@@ -257,8 +274,12 @@ void main() {
     Future<bool> reveal(WidgetTester t, Finder f) async {
       if (f.evaluate().isNotEmpty) return true;
       try {
-        await t.scrollUntilVisible(f, 300,
-            scrollable: find.byType(Scrollable).first, maxScrolls: 60);
+        await t.scrollUntilVisible(
+          f,
+          300,
+          scrollable: find.byType(Scrollable).first,
+          maxScrolls: 60,
+        );
       } on Object {
         return false;
       }
@@ -285,19 +306,26 @@ void main() {
     /// Her ev sahibi uygulamanın İLK rotası tanığa bir `didPush` olarak
     /// düşer ama bir VARIŞ değildir; sonda tanık toplamından düşülür.
     int hostRoots = 0;
-    Future<void> hostApp(WidgetTester t, Widget home,
-        {Widget Function(Widget)? above}) async {
+    Future<void> hostApp(
+      WidgetTester t,
+      Widget home, {
+      Widget Function(Widget)? above,
+    }) async {
       hostRoots++;
       // Önceki ev sahibinin Element/State/rota yığını YENİDEN KULLANILMASIN.
       await t.pumpWidget(const SizedBox());
-      await t.pumpWidget(ContentRepositoryScope(
-        repo: repo,
-        cueText: cueText,
-        child: (above ?? (Widget w) => w)(MaterialApp(
-          navigatorObservers: <NavigatorObserver>[witness],
-          home: home,
-        )),
-      ));
+      await t.pumpWidget(
+        ContentRepositoryScope(
+          repo: repo,
+          cueText: cueText,
+          child: (above ?? (Widget w) => w)(
+            MaterialApp(
+              navigatorObservers: <NavigatorObserver>[witness],
+              home: home,
+            ),
+          ),
+        ),
+      );
       await t.pump();
     }
 
@@ -306,31 +334,38 @@ void main() {
     final Set<String> viaHost = <String>{};
     // TABANLAR (OST-139): sonda `expect`lenir; yazıldığı yerde sayılar
     // yorumdur, burada KOD'dur. 23 = 17 açılıştan + 6 kapı/bayrak/sahte hesap açılarak.
-    const int floorAll = 23;
+    const int floorAll =
+        22; // OST-074: SetupCheckScreenRoute kaldırıldı (23 → 22)
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
     // "Coming soon" page) was no longer reachable with shipped data: exactly
     // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
-    const int floorFromLaunch = 16;
-    void noteHost(WidgetTester t, String where, String routeId,
-        {String arrival = 'push'}) {
+    const int floorFromLaunch = 15; // OST-074: 16 → 15
+    void noteHost(
+      WidgetTester t,
+      String where,
+      String routeId, {
+      String arrival = 'push',
+    }) {
       viaHost.add(routeId);
       note(t, where, routeId, arrival: arrival);
     }
 
     hostRoots++; // aşağıdaki ilk pumpWidget (açılış)
-    await t.pumpWidget(ContentRepositoryScope(
-      repo: repo,
-      cueText: cueText,
-      child: MaterialApp(
-        navigatorObservers: <NavigatorObserver>[witness],
-        home: OstinatoHome(
-          repo: repo,
-          cueText: cueText,
-          store: InMemoryOnboardingStore(),
-          alreadyOnboarded: false,
+    await t.pumpWidget(
+      ContentRepositoryScope(
+        repo: repo,
+        cueText: cueText,
+        child: MaterialApp(
+          navigatorObservers: <NavigatorObserver>[witness],
+          home: OstinatoHome(
+            repo: repo,
+            cueText: cueText,
+            store: InMemoryOnboardingStore(),
+            alreadyOnboarded: false,
+          ),
         ),
       ),
-    ));
+    );
     await t.pump();
     note(t, '1 Onboarding', 'OnboardingScreen', arrival: 'root');
 
@@ -349,7 +384,11 @@ void main() {
       note(t, '3 Settings', 'SettingsScreen');
       // OST-016 (2.0): one live instrument → the singular catalog form
       // ("1 instrument preview …"; was "3 instrument previews …").
-      requireSubstance(t, 'Settings', '1 instrument preview in the posture catalogue: Guitar');
+      requireSubstance(
+        t,
+        'Settings',
+        '1 instrument preview in the posture catalogue: Guitar',
+      );
       await tapIfPossible(t, find.text('‹'));
       await t.pump(const Duration(milliseconds: 400));
     }
@@ -377,7 +416,9 @@ void main() {
         await waitFor(t, find.text('Ear training course'))) {
       note(t, '13b Library/ear course', 'V1PracticeListScreen');
       if (await tapIfPossible(
-              t, find.byKey(const Key('v1-practice-ear-s1-m01-03'))) &&
+            t,
+            find.byKey(const Key('v1-practice-ear-s1-m01-03')),
+          ) &&
           await waitFor(t, find.byKey(const Key('v1-reader-drill')))) {
         note(t, '14b ear list/drill lesson', 'V1LessonReaderScreen');
         requireSubstance(t, 'V1LessonReader/ear', 'Faster or slower?');
@@ -398,48 +439,74 @@ void main() {
 
     // ⭐ Kurulum kontrolüne YALNIZ BİR KEZ girilir: aynı ekrana ikinci varış
     // sayıyı değiştirmez (küme), yalnız yürüyüşü uzatır.
-    bool setupVisited = false;
 
     // Çalgı → Kurs → Ders sınıfları
     if (await tapIfPossible(t, find.text('Guitar'))) {
       note(t, '4 Instrument', 'InstrumentScreenRoute');
       // Store build (2026-11-02): one short line.
-      requireSubstance(t, 'Instrument', 'Measured practice. Tuner. Weekly goal.');
+      requireSubstance(
+        t,
+        'Instrument',
+        'Measured practice. Tuner. Weekly goal.',
+      );
       // ── OST-139: gitar sayfasındaki kartlar ──────────────────────────
       if (await tapIfPossible(
-          t, find.byKey(const Key('guitar-note-observation-entry')))) {
+        t,
+        find.byKey(const Key('guitar-note-observation-entry')),
+      )) {
         note(t, '12 Guitar/noteObservation', 'GuitarNoteObservationScreen');
-        requireSubstance(t, 'GuitarNoteObservation',
-            'Approximate note observation');
+        requireSubstance(
+          t,
+          'GuitarNoteObservation',
+          'Approximate note observation',
+        );
         await tapIfPossible(t, find.text('‹'));
         await t.pump(const Duration(milliseconds: 400));
       }
       if (await tapIfPossible(
-          t, find.byKey(const Key('guitar-course-entry')))) {
+        t,
+        find.byKey(const Key('guitar-course-entry')),
+      )) {
         note(t, '13 Guitar/v1 course', 'V1PracticeListScreen');
         await waitFor(t, find.text('Guitar course'));
         requireSubstance(t, 'V1PracticeList', 'Guitar course');
         // Tuner dersi → ders okuyucu (`v1_practice_list_screen.dart:219`).
         if (await tapIfPossible(
-                t, find.byKey(const Key('v1-practice-gtr-s1-m01-04'))) &&
+              t,
+              find.byKey(const Key('v1-practice-gtr-s1-m01-04')),
+            ) &&
             await waitFor(t, find.byKey(const Key('v1-reader-banner')))) {
           note(t, '14 V1 list/tuner lesson', 'V1LessonReaderScreen');
-          requireSubstance(t, 'V1LessonReader', 'Standard tuning with the tuner');
+          requireSubstance(
+            t,
+            'V1LessonReader',
+            'Standard tuning with the tuner',
+          );
           await goBack(t);
         }
         await waitFor(t, find.text('Guitar course'));
         // Ölçülü ders → önce kurulum sihirbazı (`:129`), sonra pratik (`:255`).
         if (await tapIfPossible(
-                t, find.byKey(const Key('v1-practice-gtr-s1-m01-07'))) &&
+              t,
+              find.byKey(const Key('v1-practice-gtr-s1-m01-07')),
+            ) &&
             await waitFor(t, find.byKey(const Key('setup-step-label')))) {
           note(t, '15 V1 list/measured → setup', 'SetupWizardScreen');
           requireSubstance(
-              t, 'SetupWizard', 'Audio stays in memory on this device');
+            t,
+            'SetupWizard',
+            'Audio stays in memory on this device',
+          );
           // "Atla" asenkron yazar (depo) — her dokunuştan sonra gerçek zaman.
-          for (int i = 0; i < 8 && find.byKey(const Key('setup-skip')).evaluate().isNotEmpty; i++) {
+          for (
+            int i = 0;
+            i < 8 && find.byKey(const Key('setup-skip')).evaluate().isNotEmpty;
+            i++
+          ) {
             await tapIfPossible(t, find.byKey(const Key('setup-skip')));
             await t.runAsync(
-                () => Future<void>.delayed(const Duration(milliseconds: 100)));
+              () => Future<void>.delayed(const Duration(milliseconds: 100)),
+            );
             await t.pump(const Duration(milliseconds: 300));
           }
           await tapIfPossible(t, find.byKey(const Key('setup-primary')));
@@ -452,24 +519,32 @@ void main() {
         await waitFor(t, find.text('Guitar course'));
         await goBack(t);
       }
-      final Discipline g =
-          repo.disciplines.firstWhere((Discipline d) => d.id == 'guitar');
+      final Discipline g = repo.disciplines.firstWhere(
+        (Discipline d) => d.id == 'guitar',
+      );
       if (await tapIfPossible(t, find.text(g.courses.first.displayName))) {
         note(t, '5 Course', 'CourseScreenRoute');
-        requireSubstance(t, 'Course',
-            'Set up your space, read the guitar posture references, and learn which eight open chords the notes describe.');
+        requireSubstance(
+          t,
+          'Course',
+          'Set up your space, read the guitar posture references, and learn which eight open chords the notes describe.',
+        );
         for (final MapEntry<LessonKind, (String, String)> e
             in <LessonKind, (String, String)>{
-          // ⚠️ KİMLİKLER `course_screen.dart:100-104`ten ÖLÇÜLDÜ:
-          //   locked → LessonLockedScreenRoute · demoOnly → LessonDemoScreenRoute
-          //   guide VEYA scored → LessonScoredScreenRoute  (AYNI ROTA)
-          LessonKind.guide: ('6 Lesson/guide', 'LessonScoredScreenRoute'),
-          LessonKind.scored: ('6 Lesson/scored', 'LessonScoredScreenRoute'),
-          LessonKind.demoOnly: ('7 Lesson/demoOnly', 'LessonDemoScreenRoute'),
-          LessonKind.locked: ('8 Lesson/locked', 'LessonLockedScreenRoute'),
-        }.entries) {
-          final Iterable<Lesson> match =
-              g.courses.first.lessons.where((Lesson l) => l.kind == e.key);
+              // ⚠️ KİMLİKLER `course_screen.dart:100-104`ten ÖLÇÜLDÜ:
+              //   locked → LessonLockedScreenRoute · demoOnly → LessonDemoScreenRoute
+              //   guide VEYA scored → LessonScoredScreenRoute  (AYNI ROTA)
+              LessonKind.guide: ('6 Lesson/guide', 'LessonScoredScreenRoute'),
+              LessonKind.scored: ('6 Lesson/scored', 'LessonScoredScreenRoute'),
+              LessonKind.demoOnly: (
+                '7 Lesson/demoOnly',
+                'LessonDemoScreenRoute',
+              ),
+              LessonKind.locked: ('8 Lesson/locked', 'LessonLockedScreenRoute'),
+            }.entries) {
+          final Iterable<Lesson> match = g.courses.first.lessons.where(
+            (Lesson l) => l.kind == e.key,
+          );
           if (match.isEmpty) continue;
           final String lessonTitle = match.first.id == 'guitar.foundations.arms'
               ? 'Holding the guitar — posture reference'
@@ -478,40 +553,14 @@ void main() {
             note(t, e.value.$1, e.value.$2);
             // Ders ekranının ÖZÜ: kilitli ise gerekçesi, açık ise neye
             // karşı ölçüldüğü. İkisi de yoksa ekran boş kabuktur.
-            requireSubstance(t, e.value.$1,
-                match.first.kind == LessonKind.locked
-                    ? match.first.lockedReason!.split('.').first
-                    : lessonTitle);
-            // ⭐ KURULUM KONTROLÜ — 2026-08-13'te ÖLÇÜLDÜ, VARILIYOR (O-121).
-            //
-            // 🔴 Burada YILLARCA duracak bir yanlış vardı: aşağıdaki (c)
-            // bloğu `SetupCheckScreenRoute`u *"kamera kurar, widget testinde
-            // ekran ASILI KALIR"* diye dışlıyordu. Bir prob bunu çürüttü —
-            // `camera_session.dart:109` `on Object catch` eksik platform
-            // kanalını `CameraStartFailed`e çevirir; ekran asılmaz, ilk
-            // perdesini çizer ve tanık push'u GÖRÜR.
-            //
-            // ⚠️ Ve asıl ders yürüyüşteydi, yüklemde değil: bu düğmeye HİÇ
-            // BASILMIYORDU. İki taraf (yürüyüş ↔ kaynak beklentisi) ölçümle
-            // değil İHMALLE uzlaşıyordu.
-            // > ***BİR DENETİMİN İKİ TARAFI DA AYNI ŞEYİ DENEMİYORSA,
-            // > UZLAŞMALARI BİR ÖLÇÜM DEĞİL BİR SESSİZLİKTİR.***
-            if (!setupVisited &&
-                (match.first.kind == LessonKind.guide ||
-                    match.first.kind == LessonKind.scored)) {
-              final Finder go =
-                  find.text('Begin the setup check').evaluate().isNotEmpty
-                      ? find.text('Begin the setup check')
-                      : find.text('Continue');
-              if (await tapIfPossible(t, go)) {
-                setupVisited = true;
-                note(t, '9 SetupCheck (dersten)', 'SetupCheckScreenRoute');
-                requireSubstance(t, 'SetupCheck', 'Find your frame');
-                // Ürünün KENDİ kapatma kontrolü — '✕', `BackButton` değil.
-                await tapIfPossible(t, find.text('✕'));
-                await t.pump(const Duration(milliseconds: 400));
-              }
-            }
+            requireSubstance(
+              t,
+              e.value.$1,
+              match.first.kind == LessonKind.locked
+                  ? match.first.lockedReason!.split('.').first
+                  : lessonTitle,
+            );
+            // Kurulum kontrolü ekranı kaldırıldı (OST-074): dersten kamera akışı yok.
             // ⚠️ `t.pageBack()` KULLANILAMAZ: geri düğmesi standart
             // `BackButton` değil, `GlassIconButton` (metin glifi) — yani
             // ÜRÜNÜN kendi kontrolü. Kullanıcı ona basar; test de basmalı.
@@ -536,21 +585,26 @@ void main() {
     // yoktur. `OstinatoHome` bayrağı parametre alır (main.dart:374);
     // BAYRAK AÇIK bir derlemede karşılamadan sonra kök yüzey budur.
     await hostApp(
-        t,
-        OstinatoHome(
-          repo: repo,
-          cueText: cueText,
-          store: InMemoryOnboardingStore(),
-          alreadyOnboarded: false,
-          firstThreeMinutesOpen: true,
-          firstMinutesPortBuilder: (BuildContext _) => null,
-        ));
+      t,
+      OstinatoHome(
+        repo: repo,
+        cueText: cueText,
+        store: InMemoryOnboardingStore(),
+        alreadyOnboarded: false,
+        firstThreeMinutesOpen: true,
+        firstMinutesPortBuilder: (BuildContext _) => null,
+      ),
+    );
     for (int i = 0; i < 3; i++) {
       await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
     }
     if (find.byKey(const Key('fm-choice-title')).evaluate().isNotEmpty) {
-      noteHost(t, '18 FirstThreeMinutes (bayrak AÇIK)', 'FirstThreeMinutesScreen',
-          arrival: 'root');
+      noteHost(
+        t,
+        '18 FirstThreeMinutes (bayrak AÇIK)',
+        'FirstThreeMinutesScreen',
+        arrival: 'root',
+      );
       requireSubstance(t, 'FirstThreeMinutes', 'How do you want to start?');
       await tapIfPossible(t, find.byKey(const Key('fm-skip')));
       await t.pump(const Duration(milliseconds: 400));
@@ -561,16 +615,22 @@ void main() {
     // bir derlemede, karşılamadan sonra, `stageHomeBuilder` verilmezse kök yüzey
     // `?? const StageHomeScreen()`dir (OST-143: üretici bunu artık kök sayar).
     await hostApp(
-        t,
-        OstinatoHome(
-          repo: repo,
-          cueText: cueText,
-          store: InMemoryOnboardingStore(),
-          alreadyOnboarded: true,
-          stageHomeOpen: true,
-        ));
+      t,
+      OstinatoHome(
+        repo: repo,
+        cueText: cueText,
+        store: InMemoryOnboardingStore(),
+        alreadyOnboarded: true,
+        stageHomeOpen: true,
+      ),
+    );
     if (find.byType(StageHomeScreen).evaluate().isNotEmpty) {
-      noteHost(t, '22 StageHome (bayrak AÇIK)', 'StageHomeScreen', arrival: 'root');
+      noteHost(
+        t,
+        '22 StageHome (bayrak AÇIK)',
+        'StageHomeScreen',
+        arrival: 'root',
+      );
     }
     // Gerçek StageHome `_loadBounded` ile `stageLoadTimeout` (10 sn) zamanlayıcısı kurar; bu
     // sahte-zamanlı yürüyüşte yükleme sonucu beklenmez, zamanlayıcı BOŞALTILIR (yoksa test
@@ -615,11 +675,13 @@ void main() {
     );
     if (await tapIfPossible(t, find.text('⚙')) &&
         await reveal(t, find.byKey(const Key('settings-membership'))) &&
-        await tapIfPossible(
-            t, find.byKey(const Key('settings-membership')))) {
+        await tapIfPossible(t, find.byKey(const Key('settings-membership')))) {
       await waitFor(t, find.text('Restore purchases'));
-      noteHost(t, '23 Settings → Membership (sahte hesap)',
-          'OstinatoMembershipPage');
+      noteHost(
+        t,
+        '23 Settings → Membership (sahte hesap)',
+        'OstinatoMembershipPage',
+      );
       requireSubstance(t, 'Membership', 'Restore purchases');
     }
     await t.pumpWidget(const SizedBox());
@@ -630,15 +692,17 @@ void main() {
     // (`ear-s1-test`) modül geçiş kapısının ARKASINDADIR: kapı açılmadan
     // listede dokunulamaz ve okuyucunun `testFlow` deposu listeden
     // verilemez. Okuyucu bu yüzden doğrudan, gerçek ders içeriğiyle kurulur.
-    final V1CourseCatalog earCatalog =
-        (await t.runAsync(() => V1CourseCatalog.load(course: 'ear')))!;
+    final V1CourseCatalog earCatalog = (await t.runAsync(
+      () => V1CourseCatalog.load(course: 'ear'),
+    ))!;
     await hostApp(
-        t,
-        V1LessonReaderScreen(
-          lesson: earCatalog.lesson('ear-s1-test')!,
-          checks: _NoChecks(),
-          testFlow: _NoFlow(),
-        ));
+      t,
+      V1LessonReaderScreen(
+        lesson: earCatalog.lesson('ear-s1-test')!,
+        checks: _NoChecks(),
+        testFlow: _NoFlow(),
+      ),
+    );
     await waitFor(t, find.byKey(const Key('v1-reader-banner')));
     if (await reveal(t, find.byKey(const Key('v1-reader-test-flow'))) &&
         await tapIfPossible(t, find.byKey(const Key('v1-reader-test-flow')))) {
@@ -667,16 +731,18 @@ void main() {
     // yer kare ZORUNLU tüketir") ekranın KENDİSİ için fazla geniş: kare yalnız
     // sonraki düğmeleri doğurur. OST-143: gerekçe üreticiden kalktı; ekran aşağıda
     // (B3b) `v1-reader-camera` dokunuşuyla yürünüyor.
-    final V1CourseCatalog gtrCatalog =
-        (await t.runAsync(() => V1CourseCatalog.load(course: 'gtr')))!;
+    final V1CourseCatalog gtrCatalog = (await t.runAsync(
+      () => V1CourseCatalog.load(course: 'gtr'),
+    ))!;
     await hostApp(
-        t,
-        V1LessonReaderScreen(
-          lesson: gtrCatalog.lesson('gtr-s1-m01-03')!,
-          checks: _NoChecks(),
-          cameraLessonsOpen: true,
-          mirrorCamera: _ScriptMirror.new,
-        ));
+      t,
+      V1LessonReaderScreen(
+        lesson: gtrCatalog.lesson('gtr-s1-m01-03')!,
+        checks: _NoChecks(),
+        cameraLessonsOpen: true,
+        mirrorCamera: _ScriptMirror.new,
+      ),
+    );
     await waitFor(t, find.byKey(const Key('v1-reader-banner')));
     if (await reveal(t, find.byKey(const Key('v1-reader-mirror'))) &&
         await tapIfPossible(t, find.byKey(const Key('v1-reader-mirror')))) {
@@ -692,12 +758,13 @@ void main() {
     // arkasında" gerekçesi kalktı; ekran AÇILIYOR ("Opening the camera…", ölçüldü) ve burada
     // `v1-reader-camera` GERÇEK dokunuşuyla yürünür (kare yalnız sonraki düğmeleri doğurur).
     await hostApp(
-        t,
-        V1LessonReaderScreen(
-          lesson: gtrCatalog.lesson('gtr-s1-m01-02')!,
-          checks: _NoChecks(),
-          cameraLessonsOpen: true,
-        ));
+      t,
+      V1LessonReaderScreen(
+        lesson: gtrCatalog.lesson('gtr-s1-m01-02')!,
+        checks: _NoChecks(),
+        cameraLessonsOpen: true,
+      ),
+    );
     await waitFor(t, find.byKey(const Key('v1-reader-banner')));
     if (await reveal(t, find.byKey(const Key('v1-reader-camera'))) &&
         await tapIfPossible(t, find.byKey(const Key('v1-reader-camera')))) {
@@ -713,27 +780,35 @@ void main() {
     // `PracticeResultScreen`i iter. Dokunulan şey "Başla"dır, sonuç ekranı
     // enjekte edilmez.
     final Rig05f rig = Rig05f();
-    final V1Lesson loopLesson = V1Lesson.fromJson(jsonDecode(
-        File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync())
-        as Map<String, dynamic>);
+    final V1Lesson loopLesson = V1Lesson.fromJson(
+      jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync())
+          as Map<String, dynamic>,
+    );
     final TestWidgetsFlutterBinding bind =
         TestWidgetsFlutterBinding.ensureInitialized();
     bind.platformDispatcher.views.first.physicalSize = const Size(420, 1600);
     await hostApp(
-        t,
-        PracticeLoopScreen(
-          lesson: loopLesson,
-          progress: Mem05f(),
-          controllerFactory: rig.factory,
-        ));
+      t,
+      PracticeLoopScreen(
+        lesson: loopLesson,
+        progress: Mem05f(),
+        controllerFactory: rig.factory,
+      ),
+    );
     if (await tapIfPossible(t, find.byKey(const Key('practice-start')))) {
       final PracticeSessionController? c = rig.controller;
-      expect(c, isNotNull,
-          reason: '"Başla"ya basıldı ama koşu denetçisi kurulmadı');
+      expect(
+        c,
+        isNotNull,
+        reason: '"Başla"ya basıldı ama koşu denetçisi kurulmadı',
+      );
       int tn = 0;
       for (int i = 0; i < 300 && c!.phase != PracticePhase.finished; i++) {
-        rig.channel
-            .pushChunk(Float64List(4800), sampleRate: 48000, tNativeUs: tn);
+        rig.channel.pushChunk(
+          Float64List(4800),
+          sampleRate: 48000,
+          tNativeUs: tn,
+        );
         tn += 100000;
         rig.local = tn;
         await t.pump();
@@ -761,23 +836,29 @@ void main() {
       print('   $l');
     }
     // ignore: avoid_print
-    print('   → KATI SAYI (bu yürüyüşte): ${reached.length}'
-        '  [${log.length} varış / ${reached.length} AYRI ROTA]');
+    print(
+      '   → KATI SAYI (bu yürüyüşte): ${reached.length}'
+      '  [${log.length} varış / ${reached.length} AYRI ROTA]',
+    );
     // ignore: avoid_print
-    print('     └ açılıştan ENJEKSİYONSUZ: ${reached.difference(viaHost).length}'
-        ' · kapı/bayrak testten AÇILARAK (Faz B): ${viaHost.length}'
-        ' ${viaHost.toList()..sort()}');
+    print(
+      '     └ açılıştan ENJEKSİYONSUZ: ${reached.difference(viaHost).length}'
+      ' · kapı/bayrak testten AÇILARAK (Faz B): ${viaHost.length}'
+      ' ${viaHost.toList()..sort()}',
+    );
     // ⚖️ SAYININ YANINDA SEBEBİ (koordinatör hükmü O-106): sayı 9→8'e
     // DÜŞMEDİ; 9 hiç DOĞRU DEĞİLDİ. Eski sayaç ETİKET DİZGESİ topluyordu,
     // yazılı KATI kural ise AYRI ROTA sayar — `guide` ve `scored` aynı
     // rotaya gider (`LessonScoredScreenRoute`). Birim değişti, yön değil.
     // ignore: avoid_print
-    print('   ⚠️ eşik >= $floorAll (enjeksiyonsuz >= $floorFromLaunch) · '
-        'bugünkü sayı ${reached.length} (enjeksiyonsuz '
-        '${reached.difference(viaHost).length}) → KAPI TAM TABANDA, SIFIR '
-        'PAY: tek bir rota kaybı kırmızıya düşürür. Bu bir kusur değil, '
-        'DÜRÜST HÂL — payı olmayan bir eşiği "geçti" diye okumak '
-        'yanıltıcı olurdu.\n');
+    print(
+      '   ⚠️ eşik >= $floorAll (enjeksiyonsuz >= $floorFromLaunch) · '
+      'bugünkü sayı ${reached.length} (enjeksiyonsuz '
+      '${reached.difference(viaHost).length}) → KAPI TAM TABANDA, SIFIR '
+      'PAY: tek bir rota kaybı kırmızıya düşürür. Bu bir kusur değil, '
+      'DÜRÜST HÂL — payı olmayan bir eşiği "geçti" diye okumak '
+      'yanıltıcı olurdu.\n',
+    );
 
     // ⚠️ YÜRÜNEMEYEN EKRANLAR ve SEBEBİ — sayının yanına yazılmazsa
     // "23 ekran" iddiası GEVŞEK okuma olur. Kaynak iki ayrı yerdir:
@@ -801,11 +882,14 @@ void main() {
     // Gerçek cihazda hiçbir insan henüz gitmedi (A12).
     // ── (a)(c)(d) SÖZLEŞME: aday = varılan ⊎ VARILAMAYAN ──────────────
     // Aday küme TÜRETİLMİŞ (tools/gen_screen_candidates.py), elle YAZILMAZ.
-    final Map<String, dynamic> gen = jsonDecode(
-        File('test/generated/screen_candidates.json').readAsStringSync())
-        as Map<String, dynamic>;
-    final Set<String> candidates =
-        (gen['candidates'] as List<dynamic>).cast<String>().toSet();
+    final Map<String, dynamic> gen =
+        jsonDecode(
+              File('test/generated/screen_candidates.json').readAsStringSync(),
+            )
+            as Map<String, dynamic>;
+    final Set<String> candidates = (gen['candidates'] as List<dynamic>)
+        .cast<String>()
+        .toSet();
     final Map<String, dynamic> reasons =
         (gen['behindCameraGate'] as Map<String, dynamic>);
     // ⚖️ (d) BEKLENTİ KAYNAKTAN TÜRETİLİR — FARKTAN DEĞİL (O-115).
@@ -840,26 +924,44 @@ void main() {
     // dalını artık kök sayıyor (`rootSurfaces`) ve ekran aşağıda (B1c) `root` olarak yürünüyor.
     // OST-224: empty again — `ComingSoonInstrumentScreen` was deleted from
     // `lib/` (guarded by `no_orphan_coming_soon_screen_test.dart`).
-    const Map<String, String> notWalked = <String, String>{};
+    const Map<String, String> notWalked = <String, String>{
+      // OST-074: its only pusher (the live camera screen) was removed; the
+      // result page and its tests are dead code, deleted in a follow-up.
+      'ReviewScreenRoute':
+          'no screen pushes it since the live camera practice was removed '
+          '(OST-074); deletion is a follow-up',
+    };
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).
-    expect(notWalked.keys.toSet().difference(candidates), isEmpty,
-        reason: '`notWalked` BAYAT: aday kümesinde olmayan giriş var — ekran '
-            'kaynaktan silinmiş ya da yeniden adlanmış; girişi güncelle');
+    expect(
+      notWalked.keys.toSet().difference(candidates),
+      isEmpty,
+      reason:
+          '`notWalked` BAYAT: aday kümesinde olmayan giriş var — ekran '
+          'kaynaktan silinmiş ya da yeniden adlanmış; girişi güncelle',
+    );
     for (final MapEntry<String, String> e in notWalked.entries) {
-      expect(e.value.trim(), isNotEmpty,
-          reason: '`notWalked[${e.key}]` sebepsiz — sebepsiz dışlama '
-              'denetimi "tanım" yapar');
+      expect(
+        e.value.trim(),
+        isNotEmpty,
+        reason:
+            '`notWalked[${e.key}]` sebepsiz — sebepsiz dışlama '
+            'denetimi "tanım" yapar',
+      );
     }
-    expect(notWalked.keys.toSet().intersection(reasons.keys.toSet()), isEmpty,
-        reason: '`notWalked` ile `behindCameraGate` ÇİFT KAYIT: bir ekranın '
-            'tek bir sebebi olmalı');
+    expect(
+      notWalked.keys.toSet().intersection(reasons.keys.toSet()),
+      isEmpty,
+      reason:
+          '`notWalked` ile `behindCameraGate` ÇİFT KAYIT: bir ekranın '
+          'tek bir sebebi olmalı',
+    );
     final Set<String> expectedUnreachable = candidates
-        .where((String c) =>
-            reasons.containsKey(c) || notWalked.containsKey(c))
+        .where((String c) => reasons.containsKey(c) || notWalked.containsKey(c))
         .toSet();
-    final Set<String> expectedReachable =
-        candidates.difference(expectedUnreachable);
+    final Set<String> expectedReachable = candidates.difference(
+      expectedUnreachable,
+    );
     final Set<String> unreached = candidates.difference(reached);
     // (e) ELLE KÜME SİLİNMEZ — türetimin POZİTİF KONTROLÜ.
     // Türetim, zaten BİLDİĞİMİZİ kapsamalı; kapsamıyorsa desen kördür.
@@ -874,8 +976,6 @@ void main() {
       'InstrumentScreenRoute', 'CourseScreenRoute',
       'LessonScoredScreenRoute', 'LessonDemoScreenRoute',
       'LessonLockedScreenRoute',
-      // ⬆ TABAN YÜKSELTİLDİ (O-121): dokunarak varıldığı ÖLÇÜLDÜ.
-      'SetupCheckScreenRoute',
       // ⬆ TABAN YÜKSELTİLDİ (OST-139): 9 → 23. Aşağıdakiler bu yürüyüşte
       // GERÇEK dokunuşla + tanıkla varıldığı ÖLÇÜLDÜ. Açılıştan enjeksiyonsuz:
       // OST-016: 'ComingSoonInstrumentScreen' left this hand-written floor
@@ -888,58 +988,85 @@ void main() {
       'FirstThreeMinutesScreen', 'TestFlowScreen', 'SelfCheckPart',
       'MirrorHoldScreen', 'PracticeResultScreen', 'OstinatoMembershipPage',
     };
-    expect(handWritten.difference(candidates), isEmpty,
-        reason: '(e) TÜRETİM, elle bilinen kümeyi KAPSAMIYOR — desen kör: '
-            'elle liste bir ALT SINIRDIR ve türetim onun altına düşemez');
+    expect(
+      handWritten.difference(candidates),
+      isEmpty,
+      reason:
+          '(e) TÜRETİM, elle bilinen kümeyi KAPSAMIYOR — desen kör: '
+          'elle liste bir ALT SINIRDIR ve türetim onun altına düşemez',
+    );
     // ignore: avoid_print
     print('\n═══ (c) ADAY OLUP VARILAMAYAN — KATI\'ya girmez, KAYBOLMAZ ═══');
     for (final String u in unreached.toList()..sort()) {
       // ignore: avoid_print
-      print('   ⛔ $u\n        sebep: ${reasons[u] ?? notWalked[u] ?? '🔴 SEBEP YOK'}');
+      print(
+        '   ⛔ $u\n        sebep: ${reasons[u] ?? notWalked[u] ?? '🔴 SEBEP YOK'}',
+      );
     }
     // Choreia kuralı: SEBEPSİZ dışlama, denetimi yeniden TANIMA çevirir.
     for (final String u in unreached) {
-      expect(reasons.containsKey(u) || notWalked.containsKey(u), isTrue,
-          reason: '$u varılamıyor ama SEBEBİ türetilemedi — sebepsiz bir '
-              'dışlama, denetimi "tanım" hâline getirir (varılamayanı '
-              'varılamaz diye tanımlamak)');
+      expect(
+        reasons.containsKey(u) || notWalked.containsKey(u),
+        isTrue,
+        reason:
+            '$u varılamıyor ama SEBEBİ türetilemedi — sebepsiz bir '
+            'dışlama, denetimi "tanım" hâline getirir (varılamayanı '
+            'varılamaz diye tanımlamak)',
+      );
     }
     // ignore: avoid_print
-    print('   → aday ${candidates.length} = varılan ${reached.length}'
-        ' ⊎ varılamayan ${unreached.length}');
+    print(
+      '   → aday ${candidates.length} = varılan ${reached.length}'
+      ' ⊎ varılamayan ${unreached.length}',
+    );
     // ignore: avoid_print
-    print('   (e) elle küme ${handWritten.length} ⊆ türetim '
-        '${candidates.length} — ALT SINIR, taban yükseltilebilir\n');
+    print(
+      '   (e) elle küme ${handWritten.length} ⊆ türetim '
+      '${candidates.length} — ALT SINIR, taban yükseltilebilir\n',
+    );
     // (d) BÖLME ASSERT'İ — Lissom'un vakası: eksik yürünen bir yürüyüş
     // "0 kusur" diye DOĞRU sonucu YANLIŞ sebeple basar.
     // GERÇEK DENETİM: yürüyüş (taraf 1) ↔ kaynak beklentisi (taraf 2)
-    expect(reached, expectedReachable,
-        reason: 'YÜRÜYÜŞ ile KAYNAK BEKLENTİSİ ayrıştı. Fazladan varılan = '
-            'kamera bağımlısı sanılan bir ekrana varıldı (beklenti yanlış); '
-            'eksik = kamerasız bir ekrana VARILAMADI → NAVİGASYON '
-            'REGRESYONU. İki taraf AYRI kaynaktan okunuyor, bu yüzden bu '
-            'assert tanım değil DENETİMDİR.');
-    expect(unreached, expectedUnreachable,
-        reason: 'varılamayanlar, kaynaktan türetilen beklentiyle eşleşmiyor');
-    expect(reached.difference(candidates), isEmpty,
-        reason: 'yürüyüş aday kümesinde OLMAYAN bir ekrana vardı — aday '
-            'kümesi bayat, `gen_screen_candidates.py` yeniden koşmalı');
+    expect(
+      reached,
+      expectedReachable,
+      reason:
+          'YÜRÜYÜŞ ile KAYNAK BEKLENTİSİ ayrıştı. Fazladan varılan = '
+          'kamera bağımlısı sanılan bir ekrana varıldı (beklenti yanlış); '
+          'eksik = kamerasız bir ekrana VARILAMADI → NAVİGASYON '
+          'REGRESYONU. İki taraf AYRI kaynaktan okunuyor, bu yüzden bu '
+          'assert tanım değil DENETİMDİR.',
+    );
+    expect(
+      unreached,
+      expectedUnreachable,
+      reason: 'varılamayanlar, kaynaktan türetilen beklentiyle eşleşmiyor',
+    );
+    expect(
+      reached.difference(candidates),
+      isEmpty,
+      reason:
+          'yürüyüş aday kümesinde OLMAYAN bir ekrana vardı — aday '
+          'kümesi bayat, `gen_screen_candidates.py` yeniden koşmalı',
+    );
     // (b) YÜRÜYÜŞ TANIĞI — ölçüm, iddia değil.
     // ignore: avoid_print
-    print('   (b) tanık: ${witness.pushed.length} gerçek rota push\'u '
-        '(navigasyon SINIRI geçildi; sayfa-içi durum değişimi buraya '
-        'düşmez)\n');
+    print(
+      '   (b) tanık: ${witness.pushed.length} gerçek rota push\'u '
+      '(navigasyon SINIRI geçildi; sayfa-içi durum değişimi buraya '
+      'düşmez)\n',
+    );
     // ⚠️ ÜYE değil VARIŞ sayılır: `LessonScoredScreenRoute`a İKİ kez varılır
     // (guide + scored) ve her varış ayrı bir push olayıdır. Üye sayısıyla
     // karşılaştırmak, tanık gereksinimini SESSİZCE düşürürdü.
-    final int pushArrivals =
-        arrivals.where((String k) => k == 'push').length;
-    final int rootArrivals =
-        arrivals.where((String k) => k == 'root').length;
-    final int pushMembers =
-        arrivalKind.values.where((String k) => k == 'push').length;
-    final int rootMembers =
-        arrivalKind.values.where((String k) => k == 'root').length;
+    final int pushArrivals = arrivals.where((String k) => k == 'push').length;
+    final int rootArrivals = arrivals.where((String k) => k == 'root').length;
+    final int pushMembers = arrivalKind.values
+        .where((String k) => k == 'push')
+        .length;
+    final int rootMembers = arrivalKind.values
+        .where((String k) => k == 'root')
+        .length;
     // 🔴 KÖK VARIŞ SINIRI — sabotajla ölçüldü (O-115): bir üyeyi `root`
     // beyan etmek tanık gereksinimini DÜŞÜRÜYORDU, yani yanlış bir beyan
     // sessizce geçiyordu.
@@ -958,37 +1085,52 @@ void main() {
     // kodlu; buraya KÜME olarak iner — sayı değil, KİMLİK bağlanır. Beyanı
     // `root` olup kaynakta kök OLMAYAN bir varış, tanık gereksiniminden
     // kaçmış demektir ve kapı öter.
-    final Set<String> rootSurfaces =
-        (gen['rootSurfaces'] as List<dynamic>).cast<String>().toSet();
+    final Set<String> rootSurfaces = (gen['rootSurfaces'] as List<dynamic>)
+        .cast<String>()
+        .toSet();
     final Set<String> declaredRoot = arrivalKind.entries
         .where((MapEntry<String, String> e) => e.value == 'root')
         .map((MapEntry<String, String> e) => e.key)
         .toSet();
-    expect(declaredRoot, rootSurfaces,
-        reason: '(b) `root` BEYAN edilen varışlar ($declaredRoot), kaynaktan '
-            'türetilen kök yüzeylerle ($rootSurfaces) eşleşmiyor. FAZLA = bir '
-            'üyelik `root` beyan edilerek TANIK GEREKSİNİMİNDEN kaçtı; EKSİK '
-            '= kaynakta kök olan bir yüzeye bu yürüyüşte VARILMADI. Sayı '
-            'değil KİMLİK bağlıdır: üçüncü bir kök dal eklemek kaynağı '
-            'değiştirir ve beklenti onu KENDİLİĞİNDEN izler');
+    expect(
+      declaredRoot,
+      rootSurfaces,
+      reason:
+          '(b) `root` BEYAN edilen varışlar ($declaredRoot), kaynaktan '
+          'türetilen kök yüzeylerle ($rootSurfaces) eşleşmiyor. FAZLA = bir '
+          'üyelik `root` beyan edilerek TANIK GEREKSİNİMİNDEN kaçtı; EKSİK '
+          '= kaynakta kök olan bir yüzeye bu yürüyüşte VARILMADI. Sayı '
+          'değil KİMLİK bağlıdır: üçüncü bir kök dal eklemek kaynağı '
+          'değiştirir ve beklenti onu KENDİLİĞİNDEN izler',
+    );
     // OST-139: ev sahibi uygulamaların İLK rotaları bir VARIŞ değildir; tanık
     // toplamından DÜŞÜLÜR (önceki hâl tek ilk rotayı fazladan sayıyordu —
     // sıkılaştırma, gevşetme değil).
     final int pushEvents = witness.pushed.length - hostRoots;
     // ignore: avoid_print
-    print('   (b) üyelik başına tanık: $pushArrivals push VARIŞI ↔ '
-        '$pushEvents tanık olayı (${witness.pushed.length} - $hostRoots ev '
-        'sahibi ilk rotası) · $pushMembers push-üyesi · '
-        '$rootArrivals kök varış / $rootMembers kök üye '
-        '(KAYNAKTAN türetildi: ${rootSurfaces.toList()..sort()})\n');
-    expect(pushEvents, greaterThanOrEqualTo(pushArrivals),
-        reason: '(b) `push` beyan eden $pushArrivals VARIŞ var ama tanık '
-            'yalnız $pushEvents olay gördü (ev sahibi ilk rotaları düşüldü) — bir varış TANIKSIZ '
-            'kuruldu. Bir TOPLAM hiçbir üyenin kanıtı değildir; üyelik testin '
-            'kendi iddiasıyla değil TANIKLA kurulur');
-    expect(arrivalKind.keys.toSet(), reached,
-        reason: '(b) her varışın türü (push|root) beyan edilmeli — beyansız '
-            'bir varış ÜÇÜNCÜ SESSİZ HÂLdir');
+    print(
+      '   (b) üyelik başına tanık: $pushArrivals push VARIŞI ↔ '
+      '$pushEvents tanık olayı (${witness.pushed.length} - $hostRoots ev '
+      'sahibi ilk rotası) · $pushMembers push-üyesi · '
+      '$rootArrivals kök varış / $rootMembers kök üye '
+      '(KAYNAKTAN türetildi: ${rootSurfaces.toList()..sort()})\n',
+    );
+    expect(
+      pushEvents,
+      greaterThanOrEqualTo(pushArrivals),
+      reason:
+          '(b) `push` beyan eden $pushArrivals VARIŞ var ama tanık '
+          'yalnız $pushEvents olay gördü (ev sahibi ilk rotaları düşüldü) — bir varış TANIKSIZ '
+          'kuruldu. Bir TOPLAM hiçbir üyenin kanıtı değildir; üyelik testin '
+          'kendi iddiasıyla değil TANIKLA kurulur',
+    );
+    expect(
+      arrivalKind.keys.toSet(),
+      reached,
+      reason:
+          '(b) her varışın türü (push|root) beyan edilmeli — beyansız '
+          'bir varış ÜÇÜNCÜ SESSİZ HÂLdir',
+    );
     // ⚖️ SAYI EŞİĞİ NEDEN HÂLÂ VAR — küme eşitliği varken gereksiz DEĞİL.
     // `expect(reached, expectedReachable)` iki tarafı karşılaştırır; ama bir
     // ekran KAYNAKTAN silinirse aday küme de, beklenti de, yürüyüş de birlikte
@@ -1001,14 +1143,21 @@ void main() {
     // 14 yeni ekrana dokunarak gidildi (taban yükselir, düşmez). Toplam
     // taban ve ENJEKSİYONSUZ taban AYRI iddialardır: toplam 23, açılıştan
     // hiçbir bayrak/sahte bağımlılık OLMADAN varılan 16 (OST-016: 17 → 16).
-    expect(reached.length, greaterThanOrEqualTo(floorAll),
-        reason: 'dokunarak gidilebilen ekran sayısı $floorAll tabanının '
-            'altına düştü — ya navigasyon kabuğu kırıldı ya bir ekran ürüne '
-            'sessizce veda etti');
-    expect(reached.difference(viaHost).length,
-        greaterThanOrEqualTo(floorFromLaunch),
-        reason: 'AÇILIŞTAN, bayraksız ve sahte bağımlılıksız dokunarak '
-            'varılan ekran sayısı $floorFromLaunch tabanının altına düştü '
-            '(Faz B ekranları bu sayıya girmez)');
+    expect(
+      reached.length,
+      greaterThanOrEqualTo(floorAll),
+      reason:
+          'dokunarak gidilebilen ekran sayısı $floorAll tabanının '
+          'altına düştü — ya navigasyon kabuğu kırıldı ya bir ekran ürüne '
+          'sessizce veda etti',
+    );
+    expect(
+      reached.difference(viaHost).length,
+      greaterThanOrEqualTo(floorFromLaunch),
+      reason:
+          'AÇILIŞTAN, bayraksız ve sahte bağımlılıksız dokunarak '
+          'varılan ekran sayısı $floorFromLaunch tabanının altına düştü '
+          '(Faz B ekranları bu sayıya girmez)',
+    );
   });
 }

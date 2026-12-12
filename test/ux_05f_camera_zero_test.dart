@@ -42,7 +42,6 @@ void main() {
   });
 
   test('05f-3a: the camera flags ship closed', () {
-    expect(ostinatoCameraPracticeAvailable, isFalse);
     expect(ostinatoCameraLessonsOpen, isFalse);
   });
 

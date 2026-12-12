@@ -162,7 +162,7 @@ class ReviewScreenRoute extends StatelessWidget {
   /// YOKLUĞU, bilinmeyen bir değer DEĞİL, gerçek bir hâl (H-20 dersi:
   /// bu iki durum ekranda AYRI çizilmeli, "0" ile "hiç yok" aynı kutuya
   /// düşmemeli). H-45 (O-154): `Future` — bu ekran artık kendi depo
-  /// okumasını BEKLEMEDEN doğar (`live_screen.dart`), okuma bittiğinde
+  /// okumasını BEKLEMEDEN doğar (`kaldırılan canlı ekran`), okuma bittiğinde
   /// `FutureBuilder` kartı SONRADAN çizer; hata ile biterse kart hiç
   /// çizilmez (çökme yok, yalnız sessiz eksiklik — kabul edilen sınır
   /// aynı: geçmiş kartı SONUÇ yüzeyinin bir eklentisi, önkoşulu değil).

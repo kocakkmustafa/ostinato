@@ -20,15 +20,12 @@ const Set<String> ostinatoOpenInstruments = {'guitar'};
 /// (`ostinatoV1FreeStages`).
 const bool ostinatoEarTrainingOpen = true;
 
-/// Live camera practice stays closed in this release (unchanged).
-const bool ostinatoCameraPracticeAvailable = false;
-
 /// K8 (founder 2026-11-01, scope approved 2026-11-04): the camera part of
 /// the v1 camera lessons (`camera_lesson.dart`). Decision B4: the camera is
 /// used only in the two guitar setup lessons, under four conditions; tickets
 /// OST-074 and OST-019. No release is promised here. While false the lessons
 /// stay checklist-only, exactly as before. Independent of Core's
-/// `motionCameraCoachingAvailable` and of the live camera practice above.
+/// `motionCameraCoachingAvailable`.
 const bool ostinatoCameraLessonsOpen = false;
 
 /// OST-P0-06 (founder, 2026-11-08, "Dört ürün ana talimatı" §7.1–§7.4):
