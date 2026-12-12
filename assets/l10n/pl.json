@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"pl",
 "messages":{
+"e2746c10286291ad":"Pytania na ekranie z tego zadania nie są dostępne w tej wersji. Wykonaj resztę zadania.",
 "74f787f32c326744":"Ćwiczenia, które sprawiły ci trudność",
 "cbeaebfef318d29c":"{v0}: poprawne odpowiedzi za pierwszym razem w ostatnich ćwiczeniach: {v1} z {v2}",
 "4178d8d6a03ba9bf":"Ćwicz jeszcze raz",

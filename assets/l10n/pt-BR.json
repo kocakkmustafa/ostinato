@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"pt-BR",
 "messages":{
+"e2746c10286291ad":"As perguntas na tela desta tarefa não estão disponíveis nesta versão. Faça o resto da tarefa.",
 "74f787f32c326744":"Exercícios que foram difíceis para você",
 "cbeaebfef318d29c":"{v0}: nas suas últimas práticas, {v1} de {v2} estavam certos na primeira tentativa",
 "4178d8d6a03ba9bf":"Praticar de novo",

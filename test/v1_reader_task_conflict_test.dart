@@ -16,6 +16,10 @@ import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 
 import 'support/localized_widget_ready.dart';
 
+const _closedNote =
+    'The on-screen questions in this task are not available in this version. '
+    'Do the rest of the task.';
+
 final class _NoChecks implements V1LessonChecks {
   @override
   Future<Map<String, V1LessonCheck>> load() async => const {};
@@ -57,7 +61,11 @@ Future<void> _open(WidgetTester tester, V1CourseLesson lesson) async {
       locale: const Locale('en'),
       supportedLocales: appSupportedLocales,
       localizationsDelegates: appLocalizationsDelegates,
-      home: V1LessonReaderScreen(lesson: lesson, checks: _NoChecks()),
+      home: V1LessonReaderScreen(
+        key: ValueKey(lesson.id),
+        lesson: lesson,
+        checks: _NoChecks(),
+      ),
     ),
   );
   await tester.pumpAndSettle();
@@ -106,14 +114,87 @@ void main() {
     expect(find.text(lesson.lesson.practice.task.en), findsOneWidget);
   });
 
-  test('affected lessons (listing)', () {
-    final ids = [
-      for (final l in all)
-        if (_closedDrill(l) && _onlyD(l) && l.lesson.practice.anyDrill != null)
-          l.id,
-    ];
-    // ignore: avoid_print
-    print('AFFECTED ${ids.length}: ${ids.join(' ')}');
-    expect(ids, isNotEmpty);
+  // The ids below are the lessons this fix is about; the counts are pinned so
+  // that any change to the set (new lesson, drill opened) breaks the test.
+  final onlyDClosed = [
+    for (final l in all)
+      if (_closedDrill(l) && _onlyD(l) && l.lesson.practice.anyDrill != null) l,
+  ];
+  final mixedClosed = [
+    for (final l in all)
+      if (_closedDrill(l) &&
+          !_onlyD(l) &&
+          l.lesson.practice.measurement.contains('D') &&
+          l.lesson.practice.anyDrill != null)
+        l,
+  ];
+
+  test('closed-drill lesson sets are pinned (18 D-only, 13 mixed)', () {
+    expect(onlyDClosed, hasLength(18));
+    expect(mixedClosed, hasLength(13));
+  });
+
+  testWidgets(
+    'all 18 closed-drill D-only lessons: no task, no task self-check',
+    (tester) async {
+      for (final lesson in onlyDClosed) {
+        await _open(tester, lesson);
+        final reason = lesson.id;
+        expect(
+          find.text(V1CourseCopy.readerTask.$1),
+          findsNothing,
+          reason: reason,
+        );
+        expect(
+          find.text(lesson.lesson.practice.task.en),
+          findsNothing,
+          reason: reason,
+        );
+        expect(_banner(tester), V1CourseCopy.bannerDrill.$1, reason: reason);
+        // The self-check must not refer to a task that is not shown.
+        expect(
+          find.text(V1CourseCopy.genericTaskDone.$1),
+          findsNothing,
+          reason: reason,
+        );
+        expect(
+          find.text(V1CourseCopy.earTaskDone.$1),
+          findsNothing,
+          reason: reason,
+        );
+      }
+    },
+  );
+
+  testWidgets('all 13 closed-drill mixed lessons: playing task kept, '
+      'screen-question part flagged as unavailable', (tester) async {
+    for (final lesson in mixedClosed) {
+      await _open(tester, lesson);
+      final reason = lesson.id;
+      expect(
+        find.text(V1CourseCopy.readerTask.$1),
+        findsOneWidget,
+        reason: reason,
+      );
+      expect(
+        find.text(lesson.lesson.practice.task.en),
+        findsOneWidget,
+        reason: reason,
+      );
+      expect(find.text(_closedNote), findsOneWidget, reason: reason);
+      expect(_banner(tester), V1CourseCopy.bannerDrill.$1, reason: reason);
+    }
+  });
+
+  testWidgets('open-drill mixed lesson: no closed-drill note', (tester) async {
+    final lesson = all.firstWhere(
+      (l) =>
+          l.drillReady &&
+          !_onlyD(l) &&
+          l.lesson.practice.measurement.contains('D'),
+    );
+    await _open(tester, lesson);
+    expect(find.text(_closedNote), findsNothing);
+    expect(find.text(lesson.lesson.practice.task.en), findsOneWidget);
   });
 }

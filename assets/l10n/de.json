@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"de",
 "messages":{
+"e2746c10286291ad":"Die Fragen auf dem Bildschirm in dieser Aufgabe sind in dieser Version nicht verfügbar. Mach den Rest der Aufgabe.",
 "74f787f32c326744":"Übungen, die dir schwerfielen",
 "cbeaebfef318d29c":"{v0}: In deinen letzten Übungen waren {v1} von {v2} beim ersten Versuch richtig",
 "4178d8d6a03ba9bf":"Noch einmal üben",

@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"tr",
 "messages":{
+"e2746c10286291ad":"Bu görevdeki ekran soruları bu sürümde yok. Görevin geri kalanını yap.",
 "1754ee821dc9b72e":"4. bölüm, Travis: akor geçişli yeni bir 16 ölçülük Travis parçası, ♩=72. 5. bölüm, etüt: Sor ya da Carcassi'den kamu malı bir etüt, Ostinato dizgisiyle.",
 "74f787f32c326744":"Zorlandığın alıştırmalar",
 "cbeaebfef318d29c":"{v0}: son çalışmalarında ilk denemede {v2} sorudan {v1} tanesi doğru",

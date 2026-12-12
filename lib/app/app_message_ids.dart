@@ -10165,6 +10165,7 @@ const appMessageIds = <(String, String), String>{
   ("That is a major third. Fa sits just above mi; reach a half step higher.", "Bu büyük üçlü olur. Fa, mi'nin hemen üstündedir; yarım ses daha uzan."): "e272c759cfb38f27",
   ("Saving theme preference…", "Tema tercihi kaydediliyor…"): "e27331aef8bf5f09",
   ("Different note, ♭5 a semitone high.", "Farklı nota: ♭5 yarım ses yüksek."): "e273d5c906fe1451",
+  ("The on-screen questions in this task are not available in this version. Do the rest of the task.", "Bu görevdeki ekran soruları bu sürümde yok. Görevin geri kalanını yap."): "e2746c10286291ad",
   ("Step {v0} of 4 · {v1}", "Adım {v0}/4 · {v1}"): "e27a1ca7b94da179",
   ("Sing at ♩=50 and loop bars 1–2 until each note lands on its click, then add bars 3–4.", "♩=50'de söyle ve her nota klikine oturana kadar 1–2. ölçüleri döngüle, sonra 3–4. ölçüleri ekle."): "e27d4fc29c8f998a",
   ("Play two notes first, root and fifth together, then add the third.", "Önce iki notayı, kök ve beşliyi birlikte çal, sonra üçlüyü ekle."): "e291297ad53c566c",
