@@ -125,11 +125,7 @@ void main() {
         expect(find.textContaining('Motion+'), findsNothing);
         expect(find.textContaining('does not grade'), findsNothing);
         expect(find.textContaining('puanlamaz'), findsNothing);
-        await tester.tap(find.byKey(const Key('onboarding-primary')));
-        await settle(tester);
-        expect(find.text(t(V1HomeCopy.scopePractice)), findsOneWidget);
-        await tester.tap(find.byKey(const Key('onboarding-primary')));
-        await settle(tester);
+        // YENİ-20: tek perde; veri ve sağlık beyanları aynı ekranda.
         expect(find.text(t(V1HomeCopy.cameraBody)), findsOneWidget);
         expect(find.text(t(V1HomeCopy.micBody)), findsOneWidget);
         // Store review 2026-11-02 (screen 03): sync is closed in this
@@ -139,7 +135,9 @@ void main() {
         expect(find.text(t(V1HomeCopy.progressBody)), findsNothing);
         expect(
           find.textContaining(
-            language == 'tr' ? 'kamera izni istemez' : 'does not ask for camera',
+            language == 'tr'
+                ? 'kamera izni istemez'
+                : 'does not ask for camera',
           ),
           findsNothing,
         );
@@ -217,36 +215,36 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
-    testWidgets('üç adım geçilir, işaret KAYDEDİLİR, kütüphane açılır', (
-      WidgetTester t,
-    ) async {
-      final InMemoryOnboardingStore store = InMemoryOnboardingStore();
-      await boot(t, store);
+    testWidgets(
+      'tek perde: tek dokunuşla işaret KAYDEDİLİR, kütüphane açılır',
+      (WidgetTester t) async {
+        final InMemoryOnboardingStore store = InMemoryOnboardingStore();
+        await boot(t, store);
 
-      expect(find.byKey(const Key('onboarding-welcome-title')), findsOneWidget);
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await settle(t);
-      expect(find.byKey(const Key('onboarding-scope-title')), findsOneWidget);
+        expect(
+          find.byKey(const Key('onboarding-welcome-title')),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('onboarding-scope-title')), findsNothing);
+        expect(
+          find.byKey(const Key('onboarding-sensors-title')),
+          findsOneWidget,
+        );
+        expect(
+          store.markCalls,
+          0,
+          reason: 'işaret ancak kullanıcı akışı kapatınca yazılmalı',
+        );
 
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await settle(t);
-      expect(find.byKey(const Key('onboarding-sensors-title')), findsOneWidget);
-      expect(
-        store.markCalls,
-        0,
-        reason:
-            'son adıma VARMAK bitirmek değildir — işaret ancak '
-            'kullanıcı akışı kapatınca yazılmalı',
-      );
+        await t.tap(find.byKey(const Key('onboarding-primary')));
+        await settle(t);
 
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await settle(t);
-
-      expect(store.markCalls, 1);
-      expect(find.byType(LibraryScreen), findsOneWidget);
-      expect(find.byType(OnboardingScreen), findsNothing);
-      expect(t.takeException(), isNull);
-    });
+        expect(store.markCalls, 1);
+        expect(find.byType(LibraryScreen), findsOneWidget);
+        expect(find.byType(OnboardingScreen), findsNothing);
+        expect(t.takeException(), isNull);
+      },
+    );
 
     testWidgets(
       'depo YAZAMASA bile aynı oturumda karşılama tekrar GÖSTERİLMEZ',
@@ -255,10 +253,8 @@ void main() {
         // (bilerek — bkz. gerekçesi). O durumda bile bu oturumda kullanıcı
         // akışa geri düşmemeli.
         await boot(t, _DeafStore());
-        for (int i = 0; i < 3; i++) {
-          await t.tap(find.byKey(const Key('onboarding-primary')));
-          await settle(t);
-        }
+        await t.tap(find.byKey(const Key('onboarding-primary')));
+        await settle(t);
         expect(find.byType(LibraryScreen), findsOneWidget);
         expect(t.takeException(), isNull);
       },
@@ -266,52 +262,52 @@ void main() {
   });
 
   group('içerik adımı', () {
-    // v1 (kurucu, 2026-11-01): eski duruş kataloğu sayıları kalktı; adım
-    // bugün uygulamada olan dört şeyi sayar.
-    testWidgets('dört v1 satırı, duruş kataloğu sayısı yok', (
+    // YENİ-20: kapsam perdesi kalktı; karşılama kapsam satırı taşımaz.
+    testWidgets('kapsam satırları yok, duruş kataloğu sayısı yok', (
       WidgetTester t,
     ) async {
       await boot(t, InMemoryOnboardingStore());
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await settle(t);
       for (final key in [
         'onboarding-fact-practice',
         'onboarding-fact-setup',
         'onboarding-fact-streak',
+        'onboarding-fact-written',
+        'onboarding-fact-locked',
       ]) {
-        expect(find.byKey(Key(key)), findsOneWidget, reason: key);
+        expect(find.byKey(Key(key)), findsNothing, reason: key);
       }
-      // v1 store build: the pre-v1 written lessons are not linked, so the
-      // scope list does not promise them.
-      // B9: the written-lessons promise (and its copy) is removed outright.
-      expect(find.byKey(const Key('onboarding-fact-written')), findsNothing);
       expect(find.textContaining('Written lessons'), findsNothing);
       expect(find.textContaining('Yazılı dersler'), findsNothing);
-      expect(find.textContaining('posture'), findsNothing);
-      expect(find.byKey(const Key('onboarding-fact-locked')), findsNothing);
     });
   });
 
   group('dürüstlük sınırları', () {
-    testWidgets('üç adımın hiçbiri 375×812de TAŞMAZ', (WidgetTester t) async {
+    testWidgets('karşılama perdesi 375×812de TAŞMAZ', (WidgetTester t) async {
       await boot(t, InMemoryOnboardingStore());
-      for (int step = 0; step < 3; step++) {
-        expect(t.takeException(), isNull);
-        if (step < 2) {
-          await t.tap(find.byKey(const Key('onboarding-primary')));
-          await settle(t);
-        }
-      }
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('yasal metinler karşılama ekranında, ek dokunuşsuz', (
+      WidgetTester t,
+    ) async {
+      await boot(t, InMemoryOnboardingStore());
+      bool shown(String en, String tr) =>
+          t.widgetList<Text>(find.byType(Text)).any((Text w) {
+            final String d = (w.data ?? '').toLowerCase();
+            return d == en.toLowerCase() || d == tr.toLowerCase();
+          });
+      expect(
+        shown('Sensors and your data', 'Sensörler ve verileriniz'),
+        isTrue,
+      );
+      expect(shown('Not a medical tool', 'Tıbbi araç değil'), isTrue);
+      expect(find.textContaining('does not diagnose or treat'), findsOneWidget);
     });
 
     testWidgets('mikrofon kartı beyanla uyumlu konuşur', (
       WidgetTester t,
     ) async {
       await boot(t, InMemoryOnboardingStore());
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await settle(t);
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await settle(t);
 
       final String mic = t
           .widgetList<Text>(
@@ -367,10 +363,6 @@ void main() {
       WidgetTester t,
     ) async {
       await boot(t, InMemoryOnboardingStore());
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await settle(t);
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await settle(t);
 
       final String text = t
           .widgetList<Text>(

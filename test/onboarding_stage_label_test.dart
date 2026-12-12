@@ -96,12 +96,7 @@ void main() {
       anchor: find.byKey(const Key('onboarding-primary')),
       reason: 'onboarding',
     );
-    for (var i = 0; i < 2; i++) {
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await t.pump();
-      await t.pump();
-      await t.pump(const Duration(milliseconds: 400));
-    }
+    // YENİ-20: tek perde; düğme ilk ekranda zaten son düğmedir.
     expect(find.byKey(const Key('onboarding-sensors-title')), findsOneWidget);
   }
 

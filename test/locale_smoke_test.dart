@@ -127,11 +127,8 @@ void main() {
       ),
     );
     expect(find.text('Gitarı çalarak öğren.'), findsOneWidget);
-    expect(find.text('Devam et'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('onboarding-primary')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('onboarding-primary')));
-    await tester.pumpAndSettle();
+    // YENİ-20: tek perde; son düğme ve sensör bölümü aynı ekranda.
+    expect(find.text('Kütüphaneyi aç'), findsOneWidget);
     expect(find.text('Hangi izni isteyeceğiz?'), findsOneWidget);
   });
 

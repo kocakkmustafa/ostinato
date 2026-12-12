@@ -538,6 +538,23 @@ final class V1CourseState {
     return null;
   }
 
+  /// YENİ-20: "Start next lesson" on a fresh install (no run, no check yet)
+  /// goes straight to the first open measured lesson; the reading and tuner
+  /// lessons stay in the list, in course order, for later. Once there is any
+  /// progress this is [next].
+  V1CourseLesson? get startNext {
+    if (records.isEmpty && checks.isEmpty) {
+      for (final l in catalog.lessons) {
+        if (l.availability == V1LessonAvailability.measured &&
+            isOpen(l.id) &&
+            !isDone(l)) {
+          return l;
+        }
+      }
+    }
+    return next;
+  }
+
   /// Done / total lessons in a unit.
   (int, int) unitProgress(V1CourseUnit u) =>
       (u.lessons.where(isDone).length, u.lessons.length);

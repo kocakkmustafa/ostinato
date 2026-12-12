@@ -494,8 +494,8 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
         accountUserId: accountId,
       ).load();
       final checks = await V1LessonCheckStore(accountUserId: accountId).load();
-      // Same pick as "Start next lesson": first open lesson not done.
-      return V1CourseState(catalog, records, checks).next?.lesson;
+      // Same pick as "Start next lesson".
+      return V1CourseState(catalog, records, checks).startNext?.lesson;
     } on Object {
       // Fall back to the plain line.
     }

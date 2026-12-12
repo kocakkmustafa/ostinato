@@ -16,26 +16,6 @@ abstract final class V1HomeCopy {
     'To pass a lesson, at least 80% of its notes need to be correct; then the next lesson opens. The first lessons of each course are free; later lessons need an Ostinato or Motion+ subscription.',
     'Bir dersi geçmek için notaların en az %80’i doğru olmalı; o zaman sıradaki ders açılır. Her kursun ilk dersleri ücretsizdir; sonraki dersler Ostinato veya Motion+ aboneliği gerektirir.',
   );
-  static const UiCopy scopeTitle = (
-    'What’s inside',
-    'Neler var?',
-  );
-  static const UiCopy scopePractice = (
-    'Measured practice — click, scrolling tab, feedback on every note.',
-    'Ölçülü pratik — klik, akan tab, nota başına geri bildirim.',
-  );
-  static const UiCopy scopeEar = (
-    'Ear training — on-screen drills, clapping with the click and part-by-part tests.',
-    'Kulak eğitimi — ekran alıştırmaları, klikle alkış ve bölüm bölüm testler.',
-  );
-  static const UiCopy scopeSetup = (
-    'Setup wizard — latency check, room noise, tuning.',
-    'Kurulum sihirbazı — gecikme ölçümü, oda sesi, akort.',
-  );
-  static const UiCopy scopeStreak = (
-    'Streak and weekly goal — every measured practice counts.',
-    'Seri ve haftalık hedef — her ölçülü pratik sayılır.',
-  );
   static const UiCopy micTitle = (
     'Microphone',
     'Mikrofon',
@@ -111,11 +91,6 @@ abstract final class V1HomeCopy {
     welcomeTitle,
     welcomeBody,
     welcomeNote,
-    scopeTitle,
-    scopePractice,
-    scopeEar,
-    scopeSetup,
-    scopeStreak,
     micTitle,
     micBody,
     cameraTitle,

@@ -80,42 +80,13 @@ void main() {
       onFinished: () {},
     );
 
-    PageController pages(WidgetTester t) =>
-        t.widget<PageView>(find.byType(PageView)).controller!;
-
-    testWidgets('açıkken sayfa tek karede değişir', (t) async {
+    // YENİ-20: karşılama tek perde; kayan sayfa ve gösterge çubukları
+    // kalktı, azaltılmış hareket için ayrı bir geçiş kalmadı.
+    testWidgets('tek perde: kayan sayfa ve gösterge çubuğu yok', (t) async {
       _features(t, disableAnimations: true);
       await t.pumpWidget(host(onboarding()));
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await t.pump();
-      expect(pages(t).page, 1.0, reason: 'tek karede ikinci sayfa');
-    });
-
-    testWidgets('kontrol: kapalıyken sayfa kayar (tek karede bitmez)', (
-      t,
-    ) async {
-      _features(t);
-      await t.pumpWidget(host(onboarding()));
-      await t.tap(find.byKey(const Key('onboarding-primary')));
-      await t.pump();
-      await t.pump(const Duration(milliseconds: 50));
-      expect(pages(t).page, lessThan(1.0), reason: 'animasyon sürüyor');
-      await t.pumpAndSettle();
-      expect(pages(t).page, 1.0);
-    });
-
-    testWidgets('adım göstergesi çubukları anında değişir', (t) async {
-      _features(t, disableAnimations: true);
-      await t.pumpWidget(host(onboarding()));
-      final bars = find.byType(AnimatedContainer);
-      expect(bars, findsWidgets);
-      for (final e in bars.evaluate()) {
-        expect(
-          (e.widget as AnimatedContainer).duration,
-          Duration.zero,
-          reason: 'gösterge çubuğu süresi sıfır',
-        );
-      }
+      expect(find.byType(PageView), findsNothing);
+      expect(find.byType(AnimatedContainer), findsNothing);
     });
   });
 
