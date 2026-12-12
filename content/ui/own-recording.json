@@ -38,8 +38,8 @@
     },
     {
       "id": "playFailed",
-      "en": "The recording could not be played.",
-      "tr": "Kayıt çalınamadı."
+      "en": "The recording could not be played. Tap “Listen” to try again.",
+      "tr": "Kayıt çalınamadı. Tekrar denemek için “Dinle”ye dokun."
     },
     {
       "id": "practiceFooterOn",

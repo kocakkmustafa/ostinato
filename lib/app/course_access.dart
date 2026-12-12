@@ -84,8 +84,8 @@ Future<bool> _requirePaidAccess(BuildContext context) async {
         content: Text(
           localized(
             context,
-            'This lesson needs a subscription, and the account service is unavailable right now.',
-            'Bu ders abonelik gerektirir; hesap hizmeti şu anda kullanılamıyor.',
+            'This lesson needs a subscription, and the account service is unavailable right now. Try again in a moment.',
+            'Bu ders abonelik gerektirir; hesap hizmeti şu anda kullanılamıyor. Birazdan tekrar dene.',
           ),
         ),
       ),
