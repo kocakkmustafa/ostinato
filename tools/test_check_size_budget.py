@@ -106,7 +106,9 @@ class ValidateBaselineTest(unittest.TestCase):
         l10n = next(r for r in data["rows"] if r["id"] == "android.l10n_total")
         # H-56/OST-279 PR-1: budama sonrası CI ölçümü (koşu 47264975732 / iş 144813267097)
         # H-53/H-56 yenileme kaydı: OST-077 PR-2 validUntil (koşu 47270313701 / iş 144831049147)
-        self.assertEqual((l10n["t2_bytes"], l10n["ceiling_bytes"]), (6971838, 6971838))
+        # OST-279 dilim-2 budama: CI ölçümü (koşu 48701737613 / iş 149702758213), tabana bire bir, pay yok
+        # OST-279 dilim-3 + YENI-11 son ağaç: CI ölçümü (koşu 48773050464 / iş 149941830080) 6821159, main 6971838'in altında
+        self.assertEqual((l10n["t2_bytes"], l10n["ceiling_bytes"]), (6821159, 6821159))
         self.assertLess(l10n["ceiling_bytes"], 7426548)  # #273 öncesi ana dal tabanından düşük
 
     def test_hand_edited_ceiling_is_refused(self):

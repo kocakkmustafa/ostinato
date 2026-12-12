@@ -10139,7 +10139,6 @@ const appMessageIds = <(String, String), String>{
   ("Many blues lyrics follow the lines: line 1 states an idea, line 2 repeats it, line 3 answers it.", "Pek çok blues sözü satırları izler: 1. satır bir fikir söyler, 2. satır onu tekrarlar, 3. satır ona cevap verir."): "e3c34cc79bb46529",
   ("The thumb's G3 is too faint at speed. Keep it light but take it to the bottom of the key.", "Hızda başparmağın Sol3'ü çok zayıf. Hafif tut ama tuşun dibine kadar indir."): "e3d1346288a2c33d",
   ("One-minute changes: the method", "Bir dakika geçişleri: yöntem"): "e3d163a9eabac10d",
-  ("A seventh", "La yedi"): "e3e7345e0bb83651",
   ("The original four-bar bass line, with a click, at ♩=70 and at ♩=50, piano synthesis.", "Özgün dört ölçülük bas çizgisi, klikle, ♩=70 ve ♩=50, piyano sentezi."): "e3e8406a8a1fdeac",
   ("A fingertip blocks a required open string.", "Parmak ucu gerekli açık teli kapatıyor."): "e3ead6e4c8d2c60d",
   ("I can name the five note names and play the line without adding outside notes.", "Beş nota adını söyleyip diziyi dışarıdan nota eklemeden çalabiliyorum."): "e3edf98d827fc333",
