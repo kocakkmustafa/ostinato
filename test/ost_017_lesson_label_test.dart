@@ -87,36 +87,76 @@ void main() {
       V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
   ]);
 
-  for (final tag in ['en', 'ar', 'de']) {
+  Future<void> pumpReader(
+    WidgetTester tester,
+    String tag,
+    V1CourseLesson lesson,
+  ) async {
+    tester.view.physicalSize = const Size(800, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: localeForLanguageTag(tag),
+        supportedLocales: appSupportedLocales,
+        localizationsDelegates: appLocalizationsDelegates,
+        home: V1LessonReaderScreen(lesson: lesson, checks: _NoChecks()),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  const labelKey = Key('v1-reader-expert-pending');
+
+  test('the repo supports exactly 14 languages', () {
+    expect(supportedLanguageTags.length, 14);
+  });
+
+  for (final tag in supportedLanguageTags) {
     testWidgets('lesson reader shows the expert-review label ($tag)', (
       tester,
     ) async {
-      tester.view.physicalSize = const Size(800, 4000);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        MaterialApp(
-          locale: localeForLanguageTag(tag),
-          supportedLocales: appSupportedLocales,
-          localizationsDelegates: appLocalizationsDelegates,
-          home: V1LessonReaderScreen(
-            lesson: catalog.lessons.first,
-            checks: _NoChecks(),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      final finder = find.byKey(const Key('v1-reader-expert-pending'));
+      await pumpReader(tester, tag, catalog.lessons.first);
+      final finder = find.byKey(labelKey);
       expect(finder, findsOneWidget);
       final shown = tester.widget<Text>(finder).data!;
       final expected = tag == 'en'
           ? SettingsCopy.expertReviewPending.$1
+          : tag == 'tr'
+          ? SettingsCopy.expertReviewPending.$2
           : _catalog(tag)[appMessageIds[SettingsCopy.expertReviewPending]]
                 as String;
       expect(shown, expected);
+      expect(shown.trim(), isNotEmpty);
       if (tag == 'ar') {
         expect(Directionality.of(tester.element(finder)), TextDirection.rtl);
       }
     });
   }
+
+  testWidgets('lesson reader hides the label when expertPending is false', (
+    tester,
+  ) async {
+    // Fictional lesson built in the test: a real lesson's JSON with the flag
+    // flipped; no content file is touched.
+    final json =
+        jsonDecode(_lessonFiles().first.readAsStringSync())
+            as Map<String, dynamic>;
+    expect(json['expertPending'], true);
+    json['expertPending'] = false;
+    final base = catalog.lessons.first;
+    final reviewed = V1CourseLesson(
+      lesson: V1Lesson.fromJson(json),
+      availability: base.availability,
+      reason: base.reason,
+      unitId: base.unitId,
+    );
+    expect(reviewed.lesson.expertPending, isFalse);
+    await pumpReader(tester, 'en', reviewed);
+    expect(find.byKey(labelKey), findsNothing);
+    expect(find.text(SettingsCopy.expertReviewPending.$1), findsNothing);
+    // Control: the same lesson with the flag on does show it.
+    await pumpReader(tester, 'en', catalog.lessons.first);
+    expect(find.byKey(labelKey), findsOneWidget);
+  });
 }
