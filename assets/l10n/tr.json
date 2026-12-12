@@ -2,6 +2,7 @@
 "schemaVersion":1,
 "locale":"tr",
 "messages":{
+"1754ee821dc9b72e":"4. bölüm, Travis: akor geçişli yeni bir 16 ölçülük Travis parçası, ♩=72. 5. bölüm, etüt: Sor ya da Carcassi'den kamu malı bir etüt, Ostinato dizgisiyle.",
 "74f787f32c326744":"Zorlandığın alıştırmalar",
 "cbeaebfef318d29c":"{v0}: son çalışmalarında ilk denemede {v2} sorudan {v1} tanesi doğru",
 "4178d8d6a03ba9bf":"Yeniden çalış",
@@ -2466,7 +2467,6 @@
 "123584be4bdcbeff":"60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri duyulduğunda geçiş sayılır. 1. ve 2. parmağı baştan sona basılı tut.",
 "124c5f9b08f2023e":"2. bölüm, kulaktan: üç yeni üç notalık motif, her biri için en fazla 3 deneme.",
 "125940f2620b6c38":"Vurgulu vuruşlar acele etti. Farkı küçült ve sayımı eşit tut.",
-"127fc8b89dafb5a4":"4. bölüm, Travis: akor geçişli yeni bir 16 ölçülük Travis parçası, ♩=72. 5. bölüm, etüt: Sor, Carcassi ya da Aguado'dan kamu malı bir etüt, Ostinato dizgisiyle.",
 "128619fb8bc3718a":"9. ölçüye geç girdin. 8. ve 9. ölçüyü ♩=60'ta döngüle, sonra bütün biçime dön.",
 "128d994909c351b3":"Farklı nota, bir tam ses alçak.",
 "128fe61a896e65c6":"3. parmak yalnız bas Do3 için gerekir. C ölçüsündeki son başparmak notasından hemen sonra onu Am'ye taşı.",
