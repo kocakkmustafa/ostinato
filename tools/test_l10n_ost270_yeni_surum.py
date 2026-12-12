@@ -3,7 +3,7 @@
 Kaynak çift en+tr; kimlik = sha256(en + NUL + tr)[:16] (üretici: build_message_ids.py --add content/ui).
 Bekçi: (1) çift lib/app/screens/settings_copy.dart'ta ve content/ui/settings.json aynasında; (2) kimlik
 lib/app/app_message_ids.dart haritasında; (3) 14 katalogun her birinde BEKLENEN metin birebir;
-(4) katalog dosyaları H-48 biçiminde ve yeni anahtar messages'ın SONUNDA (sıra korunur);
+(4) katalog dosyaları H-48 biçiminde (satır başına bir mesaj; konum şartı YENİ-58 ile kalktı);
 (5) hiçbir dilde vaat/henüz sözcüğü ve "bozuk/hasarlı/okunamadı" anlamı yok; sayı/yer tutucu yok.
 Anadil incelemesi YAPILMADI (UNRUN; OST-261 ailesi). Onay listesine EKLENMEZ.
 """
@@ -91,16 +91,25 @@ class YeniSurum(unittest.TestCase):
             msgs = json.loads((L10N / f"{tag}.json").read_text(encoding="utf-8"))["messages"]
             self.assertEqual(msgs.get(ID), text, tag)
 
-    def test_yeni_anahtar_sonda_ve_tek_satir(self):
-        """H-48 biçimi: satır başına bir mesaj, girintisiz, ayraç boşluksuz; yeni anahtar messages'ın sonunda."""
+    def test_tek_satir_h48(self):
+        """H-48 biçimi: satır başına bir mesaj, girintisiz, ayraç boşluksuz.
+
+        YENİ-58: eski "anahtar messages'ın SONUNDA" koşulu yalnız OST-270 eklendiği an için doğruydu; sonraki
+        eklemeler (OST-077 `18ac90cd63420e15`) anahtarı meşru olarak sondan bir öncekine itti. Konum yerine
+        satırın yapısı sınanır: sonraki satır "}" ise virgülsüz, değilse virgüllü ve bir mesaj satırı.
+        """
         for tag, text in TEXTS.items():
             lines = (L10N / f"{tag}.json").read_text(encoding="utf-8").split("\n")
             hit = [i for i, l in enumerate(lines) if l.startswith(f'"{ID}":')]
             self.assertEqual(len(hit), 1, tag)
             line = lines[hit[0]]
             self.assertEqual(line.rstrip(","), json.dumps({ID: text}, ensure_ascii=False, separators=(",", ":"))[1:-1], tag)
-            self.assertFalse(line.endswith(","), f"{tag}: son anahtar virgülsüz")
-            self.assertEqual(lines[hit[0] + 1], "}", f"{tag}: anahtar messages'ın sonunda")
+            nxt = lines[hit[0] + 1]
+            if nxt == "}":
+                self.assertFalse(line.endswith(","), f"{tag}: son anahtar virgülsüz")
+            else:
+                self.assertTrue(line.endswith(","), f"{tag}: ara anahtar virgüllü")
+                self.assertRegex(nxt, r'^"[0-9a-f]{16}":"', f"{tag}: sonraki satır da H-48 mesaj satırı")
 
     def test_vaat_yok(self):
         self.assertIsNone(YASAK_EN.search(EN))
