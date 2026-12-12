@@ -83,7 +83,7 @@ const Map<String, String> _claimExample = {
 /// Sub-catalog suffixes found on disk next to the main catalog.
 const List<String> _subKinds = ['gtr', 'ear', 'pno', 'voc'];
 
-/// Sub-catalog files (assets/l10n/<tag>.<kind>.json) that exist on disk.
+/// Sub-catalog files (`assets/l10n/<tag>.<kind>.json`) that exist on disk.
 List<String> _subCatalogsOnDisk(String tag) => [
   for (final k in _subKinds)
     if (File('assets/l10n/$tag.$k.json').existsSync())
