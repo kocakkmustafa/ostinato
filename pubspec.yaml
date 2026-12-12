@@ -83,7 +83,7 @@ dependencies:
   # 13.0.2 pulls permission_handler_android >=14.1.0, where Android `status`
   # never reports permanentlyDenied (only `request()` does). Guarded by
   # tools/check_permission_handler_pin.py.
-  permission_handler: 13.0.2
+  permission_handler: 13.1.1
 
   # K8 hand lesson mirror only (founder 2026-11-04): live front-camera
   # preview, no recording, no image stream, no audio. Exact pin; BSD-3-Clause
