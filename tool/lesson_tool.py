@@ -121,6 +121,27 @@ def add_lesson(root: Path, s: dict) -> list[str]:
     return [str(plan_file.relative_to(root)), str(out.relative_to(root))]
 
 
+# 3rd-person possessive vowel by how the number's last word is read (YENİ-56).
+# After a consonant: -i/-ı/-u/-ü; after a vowel (iki, altı, yedi, yirmi, elli): -si/-sı/-su/-sü.
+_POSS_UNITS = {1: 'i', 2: 'si', 3: 'ü', 4: 'ü', 5: 'i', 6: 'sı', 7: 'si', 8: 'i', 9: 'u'}
+_POSS_TENS = {1: 'u', 2: 'si', 3: 'u', 4: 'ı', 5: 'si', 6: 'ı', 7: 'i', 8: 'i', 9: 'ı'}
+
+
+def tr_poss(n: int) -> str:
+    """'7' -> "7'si": number + apostrophe + possessive suffix for the last spoken word (0..999)."""
+    if not 0 <= n <= 999:
+        raise ValueError(f'tr_poss supports 0..999, got {n}')
+    if n % 10:
+        suf = _POSS_UNITS[n % 10]
+    elif n % 100:
+        suf = _POSS_TENS[n // 10 % 10]
+    elif n:
+        suf = 'ü'  # yüz
+    else:
+        suf = 'ı'  # sıfır
+    return f"{n}'{suf}"
+
+
 def _lesson_body(s: dict, row) -> dict:
     metered = any(c.startswith('M') for c in row.measure)
     refs = [r for r in row.refs if r in lint.REF and r != '—']
@@ -135,7 +156,7 @@ def _lesson_body(s: dict, row) -> dict:
         need = int(s.get('min_correct', max(1, count - 1)))
         practice['pass'] = {'levelDefault': False, 'text': {
             'en': f'At least {need} of {count} answers correct.',
-            'tr': f"{count} cevabın en az {need}'i doğru."}, 'minCorrect': need}
+            'tr': f'{count} cevabın en az {tr_poss(need)} doğru.'}, 'minCorrect': need}
         practice['drill'] = {'type': s['drill_type'], 'count': count, 'params': s.get('drill_params', {})}
     else:
         practice['pass'] = {'levelDefault': True}

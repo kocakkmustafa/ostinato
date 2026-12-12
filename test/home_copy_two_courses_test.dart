@@ -235,10 +235,6 @@ void main() {
     // voice or piano course, with the reason it may stay. A new hit fails the
     // test; a listed hit that disappears fails it too (remove it here).
     const known = <String, String>{
-      'v1-home.json#comingSoonVoice':
-          'dead code path: "Coming soon" page, unreachable while voice is closed',
-      'v1-home.json#comingSoonPiano':
-          'dead code path: "Coming soon" page, unreachable while piano is closed',
       'v1-course.json#reasonPiano':
           'reason text of the closed piano course, unreachable while it is closed',
       'retention.json#voiceRest':
