@@ -428,7 +428,9 @@ void main() {
     // 2 ids stay: pinned by tools/test_l10n_p1_g_terim_ja_zh.py): 11288 - 1 = 11287.
     // YENI-14: 10 pilot lessons add 100 new text pairs: 11287 + 100 - 2 + 1 = 11386.
     // YENI-59 adds 1 (V1CourseCopy.taskDrillClosed): 11386 + 1 = 11387.
-    expect(appMessageIds, hasLength(11387));
+    // YENI-55 prunes the 12 remaining cluster-A orphans (2 were pinned by the
+    // OST-103 ja guard, 10 left from the 2026-11-15 neutralisation): 11387 - 12 = 11375.
+    expect(appMessageIds, hasLength(11375));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

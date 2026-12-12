@@ -216,6 +216,14 @@ class PruneTest(unittest.TestCase):
         text = ids.APPROVED.read_text('utf-8')
         self.assertEqual(ids.prune_approved(text, set()), text)
 
+    def test_checked_in_table_has_no_cluster_a_orphan(self) -> None:
+        """YENİ-55: OST-279 küme A (hiçbir yerde geçmeyen kimlik) 0 olmalı."""
+        pairs, _ = ids.parse(ids.TABLE.read_text('utf-8'))
+        runtime, broad = ids.build_corpora(
+            ids.APP, ids._tracked_files(), skip={ids.TABLE.relative_to(ids.APP).as_posix()})
+        orphans = sorted(ids.classify(pairs, runtime, broad)['A'].values())
+        self.assertEqual(orphans, [])
+
     def test_every_checked_in_catalog_round_trips(self) -> None:
         for catalog in sorted(ids.L10N.glob('*.json')):
             text = catalog.read_text('utf-8')
