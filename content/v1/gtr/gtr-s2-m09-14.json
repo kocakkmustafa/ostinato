@@ -1,0 +1,105 @@
+{
+  "id": "gtr-s2-m09-14",
+  "title": {
+    "en": "Natural notes on strings 4 and 3",
+    "tr": "4. ve 3. telde doğal notalar"
+  },
+  "goal": {
+    "en": "Names natural notes on strings 4 and 3.",
+    "tr": "4. ve 3. teldeki doğal notaları adlandırır."
+  },
+  "explanation": [
+    {
+      "en": "String 4 is D and string 3 is G.",
+      "tr": "4. tel Re, 3. tel Sol."
+    },
+    {
+      "en": "Natural notes run A B C D E F G. E–F and B–C are half steps.",
+      "tr": "Doğal notalar La Si Do Re Mi Fa Sol diye gider. Mi–Fa ve Si–Do yarım sestir."
+    },
+    {
+      "en": "String 4: E at fret 2, F at fret 3, G at fret 5, A at fret 7.",
+      "tr": "4. tel: Mi 2. perde, Fa 3. perde, Sol 5. perde, La 7. perde."
+    },
+    {
+      "en": "String 3: A at fret 2, B at fret 4, C at fret 5, D at fret 7.",
+      "tr": "3. tel: La 2. perde, Si 4. perde, Do 5. perde, Re 7. perde."
+    },
+    {
+      "en": "Fret 5 on string 4 sounds like open string 3: G.",
+      "tr": "4. telde 5. perde açık 3. telle aynı sesi verir: Sol."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on the screen: name the natural note marked on string 4 or 3.",
+      "tr": "Ekranda 8 soruyu yanıtla: 4. ya da 3. telde işaretli doğal notanın adını söyle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "note_name",
+      "count": 8,
+      "params": {
+        "diagram": "fretboard",
+        "strings": [
+          4,
+          3
+        ],
+        "frets": [
+          0,
+          7
+        ],
+        "clef": "treble",
+        "range": [
+          "D3",
+          "D4"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: E named as F.",
+        "tr": "Farklı cevap: Mi, Fa diye adlandırılmış."
+      },
+      "fix": {
+        "en": "On string 4, E is at fret 2. F is a half step higher, at fret 3.",
+        "tr": "4. telde Mi 2. perdededir. Fa bir yarım ses yukarıda, 3. perdededir."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Practise one string first, then mix both.",
+    "tr": "Önce tek tel çalış, sonra ikisini karıştır."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

@@ -99,7 +99,11 @@ final class V1CourseLesson {
 }
 
 /// A module (`gtr-s1-m02`), a track module (`gtr-s4-m19a`) or a level test
-/// (`gtr-s1-test`, `gtr-s4-test-a`). Its last lesson is its gate (§6.4).
+/// (`gtr-s1-test`, `gtr-s4-test-a`). Its gate (§6.4) is its last lesson that is
+/// not a drill-only lesson ([V1LessonAvailability.drillSoon]): such a lesson
+/// has no measurement, so as a gate its own self-report would open the next
+/// unit (YENİ-14: pilot lessons were appended after the old gates). A unit
+/// made only of drill-only lessons keeps its last lesson.
 final class V1CourseUnit {
   const V1CourseUnit({
     required this.id,
@@ -124,7 +128,10 @@ final class V1CourseUnit {
   final List<String> requiredGateIds;
 
   bool get isTest => module == null;
-  V1CourseLesson get gate => lessons.last;
+  V1CourseLesson get gate => lessons.lastWhere(
+    (l) => l.availability != V1LessonAvailability.drillSoon,
+    orElse: () => lessons.last,
+  );
 }
 
 final class V1CourseLevel {
@@ -249,7 +256,18 @@ final class V1CourseCatalog {
     String? previousUnit,
     String course,
   ) {
-    String? gateOf(String unitId) => byUnit[unitId]?.last.id;
+    // Same rule as [V1CourseUnit.gate].
+    String? gateOf(String unitId) {
+      final ls = byUnit[unitId];
+      if (ls == null) return null;
+      return ls
+          .lastWhere(
+            (l) => classify(l).$1 != V1LessonAvailability.drillSoon,
+            orElse: () => ls.last,
+          )
+          .id;
+    }
+
     if (module != null && track != null) {
       if (first.prerequisites.isNotEmpty) return first.prerequisites;
       return [

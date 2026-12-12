@@ -15,6 +15,7 @@ import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 
+import 'support/course_file_counts.dart';
 import 'support/paid_access_scope.dart';
 import 'support/practice_host.dart';
 
@@ -94,12 +95,17 @@ void main() {
     expect(isFreeV1Lesson('guitar.lesson.1'), isFalse, reason: 'not v1');
   });
 
-  test('bundled courses: 40 free guitar lessons, 25 free ear lessons', () {
+  test('bundled courses: 45 free guitar lessons, 25 free ear lessons', () {
     final gtr = _ids('gtr');
     final ear = _ids('ear');
-    expect(gtr, hasLength(240));
-    expect(ear, hasLength(50));
-    expect(gtr.where(isFreeV1Lesson), hasLength(40));
+    // Counts come from the files (YENİ-11): adding a lesson never edits this test.
+    final gtrCounts = courseFileCounts('gtr');
+    final earCounts = courseFileCounts('ear');
+    expect(gtr, hasLength(gtrCounts.lessons + gtrCounts.tests));
+    expect(ear, hasLength(earCounts.lessons + earCounts.tests));
+    // Hand-typed on purpose (YENİ-11 review): a stage-1 lesson added by accident
+    // would be given away for free; adding one deliberately updates this line.
+    expect(gtr.where(isFreeV1Lesson), hasLength(45));
     expect(ear.where(isFreeV1Lesson), hasLength(25));
     for (final id in gtr.followedBy(ear)) {
       expect(isFreeV1Lesson(id), id.contains('-s1-'), reason: id);

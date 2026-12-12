@@ -237,7 +237,7 @@ void main() {
     _tall(tester);
     final progress = _MemoryProgress();
     final checks = _MemoryChecks();
-    for (final id in ['gtr-s1-m01-08', 'gtr-s1-m02-10']) {
+    for (final id in ['gtr-s1-m01-08', 'gtr-s1-m02-11']) {
       await progress.recordRun(id, _passing());
     }
     // M01 and M02 done otherwise too: the next lesson is M03's first.
@@ -424,7 +424,7 @@ void main() {
       'Self-check · no mic feedback in this lesson',
     );
     expect(chip('gtr-s1-m01-07'), 'Measured');
-    expect(find.text('Open · 0 of 8 done'), findsOneWidget);
+    expect(find.text('Open · 0 of 10 done'), findsOneWidget);
     // Module 4 is locked; its chord lessons are self-checks and its gate is
     // held.
     await tester.tap(find.byKey(const Key('v1-course-unit-gtr-s1-m04')));
@@ -506,14 +506,21 @@ void main() {
           .data,
       'DONE · SELF-REPORTED',
     );
-    expect(find.text('Open · 1 of 8 done'), findsOneWidget);
+    expect(find.text('Open · 1 of 10 done'), findsOneWidget);
   });
 
   testWidgets('held checkpoint: practised as self-check, next module stays '
       'locked', (tester) async {
     _tall(tester);
     final progress = _MemoryProgress();
-    for (final id in ['gtr-s1-m01-08', 'gtr-s1-m02-10', 'gtr-s1-m03-10']) {
+    for (final id in [
+      'gtr-s1-m01-08',
+      'gtr-s1-m01-10',
+      'gtr-s1-m02-10',
+      'gtr-s1-m02-11',
+      'gtr-s1-m03-10',
+      'gtr-s1-m03-11',
+    ]) {
       await progress.recordRun(id, _passing());
     }
     final checks = _MemoryChecks();

@@ -1,0 +1,96 @@
+{
+  "id": "gtr-s1-m02-11",
+  "title": {
+    "en": "TAB number or note name",
+    "tr": "Tab sayısı mı nota adı mı"
+  },
+  "goal": {
+    "en": "Tells a TAB fret number from a note name.",
+    "tr": "Tab perde sayısını nota adından ayırt eder."
+  },
+  "explanation": [
+    {
+      "en": "A TAB line is a string. A number on it is the fret to press; 0 is the open string.",
+      "tr": "Tab çizgisi bir teldir. Üzerindeki sayı basılacak perdedir; 0 açık teldir."
+    },
+    {
+      "en": "A note name is a name such as E or G. It names the sound, not the place.",
+      "tr": "Nota adı Mi ya da Sol gibi bir addır. Yeri değil, sesi adlandırır."
+    },
+    {
+      "en": "TAB tells you where to play. A note name tells you what you hear.",
+      "tr": "Tab nerede çalacağını söyler. Nota adı ne duyacağını söyler."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on the screen: is each item a TAB number or a note name?",
+      "tr": "Ekranda 8 soruyu yanıtla: her öğe bir tab sayısı mı, nota adı mı?"
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "symbol_match",
+      "count": 8,
+      "params": {
+        "set": "tab_or_note_name",
+        "choices": [
+          "tab_number",
+          "note_name"
+        ],
+        "situations": [
+          "three_on_the_lowest_line",
+          "e_in_the_staff",
+          "zero_on_a_string_line",
+          "g_named_in_a_song_sheet",
+          "two_on_the_fifth_line",
+          "a_in_the_chord_text"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: a note name called a TAB number.",
+        "tr": "Farklı cevap: nota adına tab sayısı denmiş."
+      },
+      "fix": {
+        "en": "A number on a string line is TAB. A name such as E or G is a note.",
+        "tr": "Tel çizgisi üstündeki sayı tabdır. Mi ya da Sol gibi ad notadır."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Sort five items first, then add three more.",
+    "tr": "Önce beş öğeyi ayır, sonra üç öğe daha ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

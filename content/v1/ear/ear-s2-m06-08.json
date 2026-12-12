@@ -1,0 +1,94 @@
+{
+  "id": "ear-s2-m06-08",
+  "title": {
+    "en": "Hearing P4 and m3",
+    "tr": "T4 ve K3'ü duymak"
+  },
+  "goal": {
+    "en": "Tells a perfect fourth from a minor third by ear.",
+    "tr": "Tam dörtlüyü küçük üçlüden kulaktan ayırt eder."
+  },
+  "explanation": [
+    {
+      "en": "An interval is the distance between two notes. Here the two notes play one after the other, going up.",
+      "tr": "Aralık iki nota arasındaki uzaklıktır. Burada iki nota art arda, yukarı doğru çalar."
+    },
+    {
+      "en": "A minor third (m3) is three half steps: do to mi♭. It is a half step smaller than M3.",
+      "tr": "Küçük üçlü (K3) üç yarım sestir: do'dan mi♭'ye. Büyük üçlüden yarım ses küçüktür."
+    },
+    {
+      "en": "A perfect fourth (P4) is five half steps: do to fa.",
+      "tr": "Tam dörtlü (T4) beş yarım sestir: do'dan fa'ya."
+    },
+    {
+      "en": "To check, step up in your head: do-re-mi-fa. Reach the second note on step three and it is a third; on step four, a fourth.",
+      "tr": "Kontrol için içinden basamakla: do-re-mi-fa. İkinci notaya üçüncü basamakta varıyorsan üçlü, dördüncüde varıyorsan dörtlüdür."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Hear the two notes and choose: perfect fourth or minor third. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
+      "tr": "İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 10 of 12 answers correct.",
+        "tr": "12 cevabın en az 10'u doğru."
+      },
+      "minCorrect": 10
+    },
+    "drill": {
+      "type": "interval_name",
+      "count": 12,
+      "params": {
+        "intervals": [
+          "P4",
+          "m3"
+        ],
+        "direction": "ascending",
+        "cadence": false,
+        "range": "C3-C5"
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: P4 chosen for m3.",
+        "tr": "Farklı cevap: K3 yerine T4 seçildi."
+      },
+      "fix": {
+        "en": "Step through it: do-re-mi is three notes. If the second note comes on step three, it is a third.",
+        "tr": "Basamakla: do-re-mi üç notadır. İkinci nota üçüncü basamaktaysa bu bir üçlüdür."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Replay the pair, then sing do-mi♭ and do-fa in your head to compare.",
+    "tr": "Çifti yeniden dinle; ardından içinden do-mi♭ ve do-fa'yı söyleyip karşılaştır."
+  },
+  "minutes": 8,
+  "expertPending": true
+}

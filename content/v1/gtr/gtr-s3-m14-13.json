@@ -1,0 +1,103 @@
+{
+  "id": "gtr-s3-m14-13",
+  "title": {
+    "en": "Triad quality of ii, iii, vii in a major key",
+    "tr": "Majör tonda ii, iii ve vii'nin rengi"
+  },
+  "goal": {
+    "en": "Names the triad quality of ii, iii and vii.",
+    "tr": "ii, iii ve vii üçlülerinin rengini söyler."
+  },
+  "explanation": [
+    {
+      "en": "Build a triad on each note of a major scale, using only scale notes.",
+      "tr": "Majör gamın her notasına yalnız gam notalarıyla bir üçlü kur."
+    },
+    {
+      "en": "A capital numeral is major. A small numeral is minor.",
+      "tr": "Büyük harfli rakam majör, küçük harfli rakam minördür."
+    },
+    {
+      "en": "ii and iii are minor. vii is diminished.",
+      "tr": "ii ve iii minördür. vii eksiktir."
+    },
+    {
+      "en": "In C: ii is Dm, iii is Em, vii is Bdim.",
+      "tr": "Do'da: ii Dm, iii Em, vii Bdim."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on the screen: is the triad on ii, iii or vii minor or diminished?",
+      "tr": "Ekranda 8 soruyu yanıtla: ii, iii ya da vii üzerindeki üçlü minör mü, eksik mi?"
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "triad_quality",
+      "count": 8,
+      "params": {
+        "qualities": [
+          "minor",
+          "diminished"
+        ],
+        "inversions": false,
+        "display": "roman_numeral",
+        "degrees": [
+          "ii",
+          "iii",
+          "vii"
+        ],
+        "keys": [
+          "C",
+          "G",
+          "D"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: vii matched to minor.",
+        "tr": "Farklı cevap: vii minörle eşleşmiş."
+      },
+      "fix": {
+        "en": "In a major key only vii is diminished. ii and iii are minor.",
+        "tr": "Majör tonda yalnız vii eksiktir. ii ve iii minördür."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Practise in C first, then add G and D.",
+    "tr": "Önce Do'da çalış, sonra Sol ve Re'yi ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

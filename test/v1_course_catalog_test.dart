@@ -10,6 +10,8 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 
+import 'support/course_file_counts.dart';
+
 List<V1Lesson> bundled() => [
   for (final f in Directory('content/v1/gtr').listSync())
     if (f is File && f.path.endsWith('.json'))
@@ -46,7 +48,8 @@ void main() {
 
   group('catalog', () {
     test('every guitar lesson is in the course, in id order', () {
-      expect(catalog.lessons, hasLength(240));
+      final counts = courseFileCounts('gtr');
+      expect(catalog.lessons, hasLength(counts.lessons + counts.tests));
       final ids = catalog.orderedIds;
       expect(ids, [...ids]..sort());
       expect(catalog.levels.map((l) => l.level), [1, 2, 3, 4]);
@@ -54,7 +57,7 @@ void main() {
       expect(ids.last, 'gtr-s4-test-b');
     });
 
-    test('units: modules, tracks and level tests; the last lesson gates', () {
+    test('units: modules, tracks and level tests; the last non-drill-only lesson gates', () {
       final s1 = catalog.levels.first.units.map((u) => u.id);
       expect(s1, [
         'gtr-s1-m01',
@@ -213,7 +216,9 @@ void main() {
 
     test('previous unit gate; level test after the last module', () {
       expect(gates('gtr-s1-m01'), isEmpty);
-      expect(gates('gtr-s1-m02'), ['gtr-s1-m01-08']);
+      // The gate is the last lesson of the previous module (read, not typed:
+      // adding a lesson to a module moves it).
+      expect(gates('gtr-s1-m02'), [catalog.unit('gtr-s1-m01')!.gate.id]);
       expect(gates('gtr-s1-test'), ['gtr-s1-m04-11']);
       expect(gates('gtr-s2-m05'), ['gtr-s1-test']);
       expect(gates('gtr-s4-m15'), ['gtr-s3-test']);
@@ -228,6 +233,9 @@ void main() {
   });
 
   group('unlocks', () {
+    // The gate of module 1 is read from the catalog: adding a lesson to the
+    // module moves it (YENİ-11), so it is never typed here.
+    final m01Gate = catalog.unit('gtr-s1-m01')!.gate.id;
     V1CourseState state({
       Map<String, V1PracticeRecord> records = const {},
       Map<String, V1LessonCheck> checks = const {},
@@ -246,16 +254,18 @@ void main() {
     });
 
     test('a measured gate pass opens the next module as measured', () {
-      final s = state(records: {'gtr-s1-m01-08': passed('gtr-s1-m01-08')});
+      final s = state(records: {m01Gate: passed(m01Gate)});
       expect(s.units['gtr-s1-m02'], V1UnitOpen.open);
       expect(s.units['gtr-s1-m03'], V1UnitOpen.locked);
     });
 
     test('M03 checkpoint is measured: only a measured pass opens M04', () {
+      String gateOf(String unit) => catalog.unit(unit)!.gate.id;
       final records = {
-        for (final id in ['gtr-s1-m01-08', 'gtr-s1-m02-10']) id: passed(id),
+        for (final id in [m01Gate, gateOf('gtr-s1-m02')]) id: passed(id),
       };
-      final gate = catalog.lesson('gtr-s1-m03-10')!;
+      final gate = catalog.unit('gtr-s1-m03')!.gate;
+      expect(gate.availability, V1LessonAvailability.measured);
       var s = state(records: records, checks: {gate.id: self(gate.id)});
       expect(s.gateClear(gate), V1GateClear.none);
       expect(s.units['gtr-s1-m04'], V1UnitOpen.locked);
@@ -265,7 +275,7 @@ void main() {
 
     test('a self-report never clears a measurable gate', () {
       final s = state(
-        records: {'gtr-s1-m01-08': passed('gtr-s1-m01-08')},
+        records: {m01Gate: passed(m01Gate)},
         checks: {'gtr-s1-m02-10': self('gtr-s1-m02-10')},
       );
       expect(s.gateClear(catalog.lesson('gtr-s1-m02-10')!), V1GateClear.none);
@@ -278,11 +288,12 @@ void main() {
 
     test('held gate: a self-report alone does not open the next module', () {
       final records = {
-        for (final id in ['gtr-s1-m01-08', 'gtr-s1-m02-10', 'gtr-s1-m03-10'])
-          id: passed(id),
+        for (final u in ['gtr-s1-m01', 'gtr-s1-m02', 'gtr-s1-m03'])
+          catalog.unit(u)!.gate.id: passed(catalog.unit(u)!.gate.id),
       };
       var s = state(records: records);
-      final held = catalog.lesson('gtr-s1-m04-11')!;
+      final held = catalog.unit('gtr-s1-m04')!.gate;
+      expect(held.availability, V1LessonAvailability.held);
       expect(s.units['gtr-s1-m04'], V1UnitOpen.open);
       expect(s.status(held), V1LessonStatus.held);
       expect(s.units['gtr-s1-test'], V1UnitOpen.locked);
@@ -293,6 +304,31 @@ void main() {
       expect(s.isOpen('gtr-s1-test'), isFalse);
       expect(s.units['gtr-s2-m05'], V1UnitOpen.locked);
     });
+
+    test(
+      'no unit is gated by a closed-drill lesson cleared by self-report',
+      () {
+        // A drill-only lesson whose drill this build cannot run (drillSoon,
+        // not drillReady) has no measurement: as a gate its own self-report
+        // would open the next unit. Every course, every unit.
+        for (final c in ['gtr', 'ear']) {
+          final cat = c == 'gtr'
+              ? catalog
+              : V1CourseCatalog([
+                  for (final f in Directory('content/v1/ear').listSync())
+                    if (f is File && f.path.endsWith('.json'))
+                      V1Lesson.fromJson(jsonDecode(f.readAsStringSync())),
+                ], course: 'ear');
+          for (final u in cat.units) {
+            final g = u.gate;
+            final closedDrill =
+                g.availability == V1LessonAvailability.drillSoon &&
+                !g.drillReady;
+            expect(closedDrill, isFalse, reason: '${u.id} gate ${g.id}');
+          }
+        }
+      },
+    );
 
     test('S4 track stays locked on a self-reported held M15 alone', () {
       final s = state(
@@ -332,7 +368,7 @@ void main() {
         },
       );
       expect(s.next!.id, 'gtr-s1-m01-03');
-      expect(s.unitProgress(catalog.unit('gtr-s1-m01')!), (2, 8));
+      expect(s.unitProgress(catalog.unit('gtr-s1-m01')!), (2, 10));
       expect(
         s.status(catalog.lesson('gtr-s1-m01-01')!),
         V1LessonStatus.selfReported,

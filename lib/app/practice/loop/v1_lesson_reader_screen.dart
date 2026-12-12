@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../app_locale.dart';
+import '../../app_translation_catalog.dart' show AppTranslationsDelegate;
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
@@ -10,6 +11,8 @@ import '../../tuner/tuner_check_memory.dart';
 import '../../tuner/tuner_guidance.dart' show kDefaultTunerToleranceCents;
 import '../../tuner/tuner_screen.dart' show openTuner;
 import '../../tuner/tunings.dart';
+import '../../design/ostinato_tokens.dart';
+import '../../screens/settings_copy.dart';
 import '../../ui_copy.dart';
 import '../../drill/drill_copy.dart';
 import '../../drill/drill_generator.dart' show supportsDrill;
@@ -81,6 +84,16 @@ class V1LessonReaderScreen extends StatefulWidget {
 
 class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   late V1LessonCheck? _check = widget.existing;
+
+  /// YENİ-13: the course's language file opens when the course opens.
+  @override
+  void initState() {
+    super.initState();
+    AppTranslationsDelegate.ensureCourse(_l.lesson.course).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
   late final List<bool> _ticks = List.filled(_itemCount, false);
   bool _saving = false;
   bool _saveFailed = false;
@@ -94,6 +107,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   /// F2.6: a `D` lesson whose drill this build can generate.
   bool get _hasDrill => _l.drillReady || _cameraDrill;
+
+  /// YENİ-14: a drill-only lesson (measurement all `D`) whose drill this build
+  /// cannot generate. Its task text describes on-screen questions, which
+  /// contradicts the banner, so the task section is hidden.
+  bool get _taskContradictsBanner =>
+      _l.availability == V1LessonAvailability.drillSoon &&
+      !_hasDrill &&
+      _l.lesson.practice.measurement.every((c) => c == 'D');
 
   /// K8: the question part of a camera lesson (finger numbers). Passing it
   /// is one half of the lesson; the checklist is the other, so it does not
@@ -335,6 +356,20 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 ),
               ],
             ),
+            if (lesson.expertPending) ...[
+              // OST-017: the honest label, on every lesson whose content has
+              // not been signed off by an expert yet.
+              const SizedBox(height: OstinatoSpace.sm),
+              Text(
+                uiText(context, SettingsCopy.expertReviewPending),
+                key: const Key('v1-reader-expert-pending'),
+                style: hankenText(
+                  size: OstinatoType.caption,
+                  color: palette.textMuted,
+                  height: 1.4,
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
             GlassCard(
               key: const Key('v1-reader-banner'),
@@ -380,20 +415,21 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   child: Text('• ${point.of(context)}', style: body),
                 ),
             ]),
-            section(uiText(context, V1CourseCopy.readerTask), [
-              Text(lesson.practice.task.of(context), style: body),
-              if (tempo != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  uiText(
-                    context,
-                    V1CourseCopy.readerTempo,
-                    values: {'v0': tempo.open, 'v1': tempo.target},
+            if (!_taskContradictsBanner)
+              section(uiText(context, V1CourseCopy.readerTask), [
+                Text(lesson.practice.task.of(context), style: body),
+                if (tempo != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    uiText(
+                      context,
+                      V1CourseCopy.readerTempo,
+                      values: {'v0': tempo.open, 'v1': tempo.target},
+                    ),
+                    style: monoText(size: 11, color: palette.textMono),
                   ),
-                  style: monoText(size: 11, color: palette.textMono),
-                ),
-              ],
-            ]),
+                ],
+              ]),
             if (_hasTestFlow)
               section(uiText(context, TestFlowCopy.title), [
                 FilledButton.icon(

@@ -1,9 +1,11 @@
 """YENİ-11: tool/lesson_tool.py — one command adds a lesson and every derived number follows."""
 import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -13,7 +15,7 @@ import lesson_tool as lt  # noqa: E402
 APP = Path(__file__).resolve().parents[1]
 
 SPEC = dict(
-    id='gtr-s1-m02-11', title_en='Caring for the guitar', title_tr='Gitarın bakımı',
+    id='gtr-s1-m02-12', title_en='Caring for the guitar', title_tr='Gitarın bakımı',
     goal_en='Puts the care steps in order.', goal_tr='Bakım adımlarını sıraya koyar.',
     task_en='Put 5 care steps in order.', task_tr='5 bakım adımını sıraya koy.',
     measure='D', steps='A0', refs='—', drill_type='ordering', drill_count=5,
@@ -51,16 +53,19 @@ class LessonToolTest(unittest.TestCase):
         # example lesson to the real repo never breaks this test.
         before = lt.expected_counts(self.root)['courses']['gtr']
         pin_before = json.loads((self.root / 'docs/v1-curriculum/counts.v1.json').read_text('utf-8'))
+        plan0 = (self.root / 'docs/v1-curriculum/10-gitar.md').read_text('utf-8')
+        s1_before = int(re.search(r'## S1 — Temel \((\d+)\)', plan0).group(1))
+        m02_before = int(re.search(r'### M02 .*\((\d+)\)', plan0).group(1))
         lt.add_lesson(self.root, SPEC)
-        body = json.loads((self.root / 'content/v1/gtr/gtr-s1-m02-11.json').read_text('utf-8'))
+        body = json.loads((self.root / 'content/v1/gtr/gtr-s1-m02-12.json').read_text('utf-8'))
         self.assertEqual(body['title'], {'en': 'Caring for the guitar', 'tr': 'Gitarın bakımı'})
         self.assertEqual(body['practice']['drill']['type'], 'ordering')
         self.assertEqual(body['fallback'], 'noEngine')
         plan = (self.root / 'docs/v1-curriculum/10-gitar.md').read_text('utf-8')
-        self.assertIn('| gtr-s1-m02-11 | Caring for the guitar / Gitarın bakımı |', plan)
-        self.assertRegex(plan, rf'## S1 — Temel \({41 if "m01-09" not in plan else 42}\)')
+        self.assertIn('| gtr-s1-m02-12 | Caring for the guitar / Gitarın bakımı |', plan)
+        self.assertRegex(plan, rf'## S1 — Temel \({s1_before + 1}\)')
         m02 = next(l for l in plan.splitlines() if l.startswith('### M02 '))
-        self.assertTrue(m02.endswith('(11)'), m02)
+        self.assertTrue(m02.endswith(f'({m02_before + 1})'), m02)
         lt.sync(self.root, manifest=False, message_ids=False)
         pin = json.loads((self.root / 'docs/v1-curriculum/counts.v1.json').read_text('utf-8'))
         self.assertEqual(pin['lessons']['gtr'], pin_before['lessons']['gtr'] + 1)
@@ -73,6 +78,21 @@ class LessonToolTest(unittest.TestCase):
         store = self.root / 'docs' / 'store'
         self.assertEqual(len(list(store.glob('listing*.json'))), 14)
         self.assertIn(str(before['lessons'] + 1 + 48), (store / 'listing.json').read_text('utf-8'))
+
+    def test_sync_files_lesson_text_into_course_files_and_check_flags_stale(self) -> None:
+        calls: list[list[str]] = []
+        real = lt._run
+        lt._run = lambda root, cmd: calls.append(cmd) or '{"newIds": {}}'
+        try:
+            lt.sync(self.root, manifest=False, message_ids=True)
+            lt.check(self.root, message_ids=True)
+        finally:
+            lt._run = real
+        split = ['python3', 'tool/split_l10n_courses.py']
+        self.assertIn(split, calls)
+        self.assertIn(split + ['--check'], calls)
+        self.assertLess(calls.index(['python3', 'tool/build_message_ids.py', '--add', 'content/v1']),
+                        calls.index(split))
 
     def test_check_flags_stale_derived_files(self) -> None:
         lt.add_lesson(self.root, SPEC)  # no sync
@@ -94,7 +114,7 @@ class LessonToolTest(unittest.TestCase):
     def test_evidence_is_bound_to_sha_and_covers_six_proofs(self) -> None:
         lt.add_lesson(self.root, SPEC)
         lt.sync(self.root, manifest=False, message_ids=False)
-        ev = lt.evidence(self.root, 'gtr-s1-m02-11', sha='a' * 40)
+        ev = lt.evidence(self.root, 'gtr-s1-m02-12', sha='a' * 40)
         self.assertEqual(ev['sha'], 'a' * 40)
         self.assertEqual(set(ev['proofs']), {'count', 'access', 'practice', 'entitlement', 'label', 'language'})
         self.assertEqual(ev['proofs']['entitlement']['free'], True)  # S1 is free
@@ -107,18 +127,37 @@ class LessonToolTest(unittest.TestCase):
     def test_evidence_fails_when_any_proof_fails(self) -> None:
         lt.add_lesson(self.root, {**SPEC, 'drill_type': 'not_a_drill'})
         lt.sync(self.root, manifest=False, message_ids=False)
-        ev = lt.evidence(self.root, 'gtr-s1-m02-11', sha='b' * 40)
+        ev = lt.evidence(self.root, 'gtr-s1-m02-12', sha='b' * 40)
         self.assertFalse(ev['proofs']['practice']['ok'])
         self.assertFalse(ev['ok'])
         # entitlement: a course the free-scope map does not know is a failed proof
         (self.root / 'lib/app/course_access.dart').write_text(
             (self.root / 'lib/app/course_access.dart').read_text('utf-8').replace("'gtr': {'s1'},", ''), 'utf-8')
-        self.assertFalse(lt.evidence(self.root, 'gtr-s1-m02-11', sha='b' * 40)['proofs']['entitlement']['ok'])
+        self.assertFalse(lt.evidence(self.root, 'gtr-s1-m02-12', sha='b' * 40)['proofs']['entitlement']['ok'])
 
     def test_cli_help_runs(self) -> None:
         r = subprocess.run([sys.executable, str(APP / 'tool' / 'lesson_tool.py'), '--help'],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0)
+
+
+class TurkishSuffixTests(unittest.TestCase):
+    """YENİ-56: 3rd-person possessive suffix after a numeral follows how the number is read."""
+
+    def test_tr_poss_numbers(self) -> None:
+        want = {1: "1'i", 2: "2'si", 3: "3'ü", 4: "4'ü", 5: "5'i", 6: "6'sı", 7: "7'si", 8: "8'i", 9: "9'u",
+                10: "10'u", 20: "20'si", 30: "30'u", 40: "40'ı", 50: "50'si", 60: "60'ı", 70: "70'i",
+                80: "80'i", 90: "90'ı", 100: "100'ü", 13: "13'ü", 27: "27'si", 11: "11'i", 38: "38'i"}
+        for n, text in want.items():
+            self.assertEqual(lt.tr_poss(n), text, n)
+
+    def test_drill_pass_text_uses_suffix(self) -> None:
+        for count, need, tail in ((8, 7, "7'si"), (5, 4, "4'ü"), (12, 6, "6'sı"), (10, 9, "9'u")):
+            spec = dict(SPEC, drill_count=count, min_correct=need)
+            row = types.SimpleNamespace(id=SPEC['id'], measure=['D'], steps=['A0'], refs=['—'], course='gtr', gate='')
+            tr = lt._lesson_body(spec, row)['practice']['pass']['text']['tr']
+            self.assertIn(f'en az {tail} doğru', tr)
+
 
 
 if __name__ == '__main__':

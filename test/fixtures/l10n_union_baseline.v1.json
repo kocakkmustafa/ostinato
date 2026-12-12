@@ -1,0 +1,61 @@
+{
+ "note": "YENİ-13: the pre-split single catalog per tag (bf4d024a): key count and sha256 of the sorted messages. main + gtr/ear/voc/pno course files must union to exactly this.",
+ "tags": {
+  "ar": {
+   "keys": 11287,
+   "sha256": "d170a9646c8c4f2d29c6e0caf539633048fe1d28de114aae6bc3ca0d035fd157"
+  },
+  "de": {
+   "keys": 11287,
+   "sha256": "e7c7b46f4a90883d660e251a4c1e9f15d1e0fd33c733995f9ef35b12efedc789"
+  },
+  "en": {
+   "keys": 11287,
+   "sha256": "9e8f8c1f41047b54d582b928e137812488b8670a48c453b0e343a37a329b31f1"
+  },
+  "es-419": {
+   "keys": 11287,
+   "sha256": "9525d9ad80f48b8b81e00a2e333eb913a4d7713b4c0c2c362208e71aaad3a090"
+  },
+  "fr": {
+   "keys": 11287,
+   "sha256": "3ebc34bf1949817aa046a25690f2073d21856bff64ea86e1a6237d29547cdcbd"
+  },
+  "hi": {
+   "keys": 11287,
+   "sha256": "90b1d5f33ffbbc81e61cdcf2ad8e824508e1973c313cb4992f0e38eb4703c237"
+  },
+  "id": {
+   "keys": 11287,
+   "sha256": "4c59c46b00b762bf0fad64158e44992c6fb06591bc7fa4ddf5703dc7db85d95e"
+  },
+  "it": {
+   "keys": 11287,
+   "sha256": "c2f1a058c31482b761499310df2ca995ad019142592297f886746bc6fb612c24"
+  },
+  "ja": {
+   "keys": 11287,
+   "sha256": "b5669dd0b3944762f226665735c5d2a6d783263372d544000fb4e9fb04f0f3cc"
+  },
+  "ko": {
+   "keys": 11287,
+   "sha256": "0ebd2cf55e5f806d691f87ce2726717b1e94d6293ef270ebd562902ff81258ae"
+  },
+  "pl": {
+   "keys": 11287,
+   "sha256": "808802279fb982252e335b1aa041a93c363daaba03e8ef9740878a15cfaa02c4"
+  },
+  "pt-BR": {
+   "keys": 11287,
+   "sha256": "3aa1973c105219d7fc010a7534844fcd9ce6e6291cd87db20ea7752925462c9c"
+  },
+  "tr": {
+   "keys": 11287,
+   "sha256": "4091fb2a0e8584af41a3cb940acc8a697a081cd121f893643200e9f0af481ce9"
+  },
+  "zh-Hans": {
+   "keys": 11287,
+   "sha256": "ab6518a4a5b72995684329bb9151d947adfe7aa17a41408b5197725cef4d8f60"
+  }
+ }
+}

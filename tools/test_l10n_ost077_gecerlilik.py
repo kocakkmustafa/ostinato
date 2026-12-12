@@ -68,7 +68,7 @@ class ValidUntilL10n(unittest.TestCase):
         self.assertIn(f'"{VALID_ID}": {{"v0": 1}},', table)
 
     def test_every_catalog_has_the_exact_text_with_one_placeholder(self):
-        self.assertEqual(set(TEXTS), {p.stem for p in L10N.glob("*.json")})
+        self.assertEqual(set(TEXTS), {p.stem for p in L10N.glob("*.json") if "." not in p.stem})
         for tag, expected in TEXTS.items():
             msgs = json.loads((L10N / f"{tag}.json").read_text("utf-8"))["messages"]
             self.assertEqual(msgs.get(VALID_ID), expected, f"{tag}: validUntil")

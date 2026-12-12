@@ -69,7 +69,7 @@ ID = mid(EN, TR)
 
 class YeniSurum(unittest.TestCase):
     def test_14_dil(self):
-        self.assertEqual(sorted(TEXTS), sorted(p.stem for p in L10N.glob("*.json")))
+        self.assertEqual(sorted(TEXTS), sorted(p.stem for p in L10N.glob("*.json") if "." not in p.stem))
 
     def test_dart_kaynagi(self):
         src = (ROOT / "lib" / "app" / "screens" / "settings_copy.dart").read_text(encoding="utf-8")
