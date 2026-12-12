@@ -11,14 +11,16 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../tool/l10n_compact/compact_json.dart';
+import 'support/l10n_union.dart';
 
 List<File> _catalogs() {
-  final files = Directory('assets/l10n')
-      .listSync()
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.json'))
-      .toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final files =
+      Directory('assets/l10n')
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
   return files;
 }
 
@@ -48,15 +50,15 @@ bool _sameJson(Object? a, Object? b) {
 void main() {
   test('the real catalogs are really read (no vacuous pass)', () {
     final files = _catalogs();
-    expect(files.length, 14);
+    // 14 main catalogs + 12 languages x (gtr, ear, voc, pno) course files (en/tr stay whole).
+    expect(files.length, 14 + 12 * 4);
     // Every catalog carries the same message ids; the exact number moves with
     // the product copy, so it is not pinned here, only that it is large.
-    final counts = <int>{};
-    for (final f in files) {
-      final decoded =
-          jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
-      counts.add((decoded['messages'] as Map).length);
-    }
+    final counts = <int>{
+      for (final f in files)
+        if (f.uri.pathSegments.last.split('.').length == 2)
+          l10nMessages(f.uri.pathSegments.last.split('.').first).length,
+    };
     expect(counts.length, 1, reason: 'catalogs differ in message count');
     expect(counts.single, greaterThan(10000));
   });

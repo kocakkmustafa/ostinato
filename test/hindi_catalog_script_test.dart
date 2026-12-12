@@ -1,16 +1,12 @@
-import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'support/l10n_union.dart';
 
 /// OST-103 (P0): the Hindi catalog must not leave English words in running
 /// text. The word "beat" stays "बीट" (1000+ lines already use it); strings
 /// whose Hindi value equals the English source are listed here on purpose.
 void main() {
-  Map<String, dynamic> catalog(String tag) =>
-      (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
-              as Map<String, dynamic>)['messages']
-          as Map<String, dynamic>;
+  Map<String, dynamic> catalog(String tag) => l10nMessages(tag);
 
   Iterable<String> forms(Object? value) =>
       value is Map ? value.values.cast<String>() : [value as String];

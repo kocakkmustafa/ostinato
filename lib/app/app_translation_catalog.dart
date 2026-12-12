@@ -134,10 +134,14 @@ abstract final class AppCatalogLoadDiagnostics {
 /// Presentation-only translations. Canonical course bytes, content revisions
 /// and learner-progress keys are independent of the chosen language.
 final class AppTranslations {
-  const AppTranslations(this.locale, this.messages);
+  const AppTranslations(this.locale, this.messages, [this.courseMessages]);
 
   final Locale locale;
   final Map<String, Object> messages;
+
+  /// YENİ-13: per-course catalogs (`assets/l10n/<tag>.<course>.json`) merged in
+  /// lazily when a course opens; null for fixtures that never open one.
+  final Map<String, Object>? courseMessages;
 
   factory AppTranslations.fromJson(Locale locale, Object? value) {
     if (value is! Map<String, dynamic> ||
@@ -190,7 +194,7 @@ final class AppTranslations {
   }) {
     final tag = canonicalLanguageTag(locale);
     final id = appMessageIds[(english, turkish)];
-    final translated = id == null ? null : messages[id];
+    final translated = id == null ? null : messages[id] ?? courseMessages?[id];
     var template = tag == 'tr' ? turkish : english;
     if (pluralCount == 1 && id != null) {
       template =
@@ -262,6 +266,71 @@ final class AppTranslationsDelegate
   static final _ready = Expando<Map<String, AppTranslations>>();
   static final _pending = Expando<Map<String, Future<AppTranslations>>>();
 
+  // YENİ-13: lazily loaded course catalogs, per bundle. `requested` is the
+  // courses opened so far; `merged` the overlay of each loaded language.
+  static final _courseState = Expando<_CourseL10nState>();
+
+  static _CourseL10nState _stateOf(AssetBundle assets) =>
+      _courseState[assets] ??= _CourseL10nState();
+
+  /// Courses with a packaged language file (`assets/l10n/<tag>.<course>.json`).
+  static const shippedCourseCatalogs = {'gtr', 'ear'};
+
+  /// en and tr catalogs stay whole (surface-honesty parity gate): no course files.
+  static const wholeCatalogTags = {'en', 'tr'};
+
+  /// Courses whose catalog files were requested through [ensureCourse].
+  @visibleForTesting
+  static Set<String> requestedCourses({AssetBundle? bundle}) =>
+      Set.unmodifiable(_stateOf(bundle ?? rootBundle).requested);
+
+  /// Opens the language file of [course] for every language already loaded
+  /// (and for any loaded later). A missing or damaged file never throws: the
+  /// course text falls back to the source language like a missing id.
+  static Future<void> ensureCourse(String course, {AssetBundle? bundle}) {
+    // voc/pno files are 2.1 source: never packaged, never requested.
+    if (!shippedCourseCatalogs.contains(course)) return Future.value();
+    final assets = bundle ?? rootBundle;
+    final state = _stateOf(assets);
+    state.requested.add(course);
+    return Future.wait([
+      for (final tag in state.overlays.keys.toList())
+        _loadCourseFile(assets, state, tag, course),
+    ]);
+  }
+
+  static Future<void> _loadCourseFile(
+    AssetBundle assets,
+    _CourseL10nState state,
+    String tag,
+    String course,
+  ) {
+    if (wholeCatalogTags.contains(tag)) return Future.value();
+    final key = '$tag/$course';
+    return state.inFlight.putIfAbsent(key, () async {
+      final overlay = state.overlays[tag]!;
+      Object? decoded;
+      try {
+        decoded = jsonDecode(
+          await assets
+              .loadString('assets/l10n/$tag.$course.json', cache: false)
+              .timeout(const Duration(seconds: 3)),
+        );
+        final parsed = AppTranslations.fromJson(
+          localeForLanguageTag(tag),
+          decoded,
+        );
+        overlay.addAll(parsed.messages);
+      } on TimeoutException {
+        AppCatalogLoadDiagnostics._record(tag, 'timeout');
+        state.inFlight.remove(key); // the next call retries
+      } on Object {
+        AppCatalogLoadDiagnostics._record(tag, 'course_unreadable');
+        state.inFlight.remove(key);
+      }
+    });
+  }
+
   @override
   Future<AppTranslations> load(Locale locale) {
     final canonical = localeForLanguageTag(canonicalLanguageTag(locale));
@@ -273,7 +342,18 @@ final class AppTranslationsDelegate
     final pending = _pending[assets] ??= <String, Future<AppTranslations>>{};
     return pending.putIfAbsent(
       tag,
-      () => _readCatalog(assets, canonical).then((value) {
+      () => _readCatalog(assets, canonical).then((base) async {
+        final state = _stateOf(assets);
+        final overlay = state.overlays[tag] ??= <String, Object>{};
+        final value = AppTranslations(base.locale, base.messages, overlay);
+        // Shipped courses load with their language: no screen path depends on
+        // a run-time ensureCourse call (voc/pno are never packaged).
+        // A language whose main catalog failed stays on source text, no more reads.
+        if (base.messages.isNotEmpty) {
+          for (final course in {...shippedCourseCatalogs, ...state.requested}) {
+            await _loadCourseFile(assets, state, tag, course);
+          }
+        }
         ready[tag] = value;
         pending.remove(tag);
         return value;
@@ -319,4 +399,10 @@ final class AppTranslationsDelegate
   @override
   bool shouldReload(AppTranslationsDelegate old) =>
       !identical(old.bundle ?? rootBundle, bundle ?? rootBundle);
+}
+
+final class _CourseL10nState {
+  final requested = <String>{};
+  final overlays = <String, Map<String, Object>>{};
+  final inFlight = <String, Future<void>>{};
 }

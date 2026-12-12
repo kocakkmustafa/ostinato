@@ -75,6 +75,21 @@ class LessonToolTest(unittest.TestCase):
         self.assertEqual(len(list(store.glob('listing*.json'))), 14)
         self.assertIn(str(before['lessons'] + 1 + 48), (store / 'listing.json').read_text('utf-8'))
 
+    def test_sync_files_lesson_text_into_course_files_and_check_flags_stale(self) -> None:
+        calls: list[list[str]] = []
+        real = lt._run
+        lt._run = lambda root, cmd: calls.append(cmd) or '{"newIds": {}}'
+        try:
+            lt.sync(self.root, manifest=False, message_ids=True)
+            lt.check(self.root, message_ids=True)
+        finally:
+            lt._run = real
+        split = ['python3', 'tool/split_l10n_courses.py']
+        self.assertIn(split, calls)
+        self.assertIn(split + ['--check'], calls)
+        self.assertLess(calls.index(['python3', 'tool/build_message_ids.py', '--add', 'content/v1']),
+                        calls.index(split))
+
     def test_check_flags_stale_derived_files(self) -> None:
         lt.add_lesson(self.root, SPEC)  # no sync
         problems = '\n'.join(lt.check(self.root))

@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale_preferences.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/app_message_ids.dart';
+import 'support/l10n_union.dart';
 
 void main() {
   test(
@@ -429,7 +430,7 @@ void main() {
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
-      final raw = jsonDecode(File('assets/l10n/$tag.json').readAsStringSync());
+      final raw = l10nJson(tag);
       final translated = AppTranslations.fromJson(locale, raw);
       expect(translated.messages.keys.toSet(), ids, reason: tag);
       for (final pair in appMessageIds.entries) {
@@ -761,7 +762,14 @@ final class _DelayedLocaleBundle extends CachingAssetBundle {
 
   @override
   Future<String> loadString(String key, {bool cache = true}) {
-    final tag = key.split('/').last.split('.').first;
+    final parts = key.split('/').last.split('.');
+    final tag = parts.first;
+    // Per-course files (`<tag>.<course>.json`) are empty overlays here.
+    if (parts.length > 2) {
+      return Future.value(
+        jsonEncode({'schemaVersion': 1, 'locale': tag, 'messages': {}}),
+      );
+    }
     calls.update(tag, (count) => count + 1, ifAbsent: () => 1);
     return pending.putIfAbsent(tag, Completer<String>.new).future;
   }

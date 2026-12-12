@@ -26,6 +26,7 @@ import 'package:ostinato/app/screens/settings_copy.dart';
 import 'package:ostinato/app/screens/v1_home_copy.dart';
 import 'package:ostinato/app/tuner/tuner_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
+import 'support/l10n_union.dart';
 
 /// New UI copy lives in Dart (`*_copy.dart`) and in a JSON source under
 /// `content/ui/` that `tool/build_message_ids.py --pending content/ui`
@@ -88,10 +89,7 @@ void main() {
 
   test('v1 home, FK2, course, FK4 and FK6 copy are in all 14 catalogs', () {
     for (final tag in supportedLanguageTags) {
-      final messages =
-          (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
-                  as Map<String, dynamic>)['messages']
-              as Map<String, dynamic>;
+      final messages = l10nMessages(tag);
       for (final pair in [
         ...V1HomeCopy.all,
         ...OwnRecordingCopy.all,
@@ -126,10 +124,7 @@ void main() {
   });
 
   group('translation coverage (backlog closed 2026-11-01)', () {
-    Map<String, dynamic> catalog(String tag) =>
-        (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
-                as Map<String, dynamic>)['messages']
-            as Map<String, dynamic>;
+    Map<String, dynamic> catalog(String tag) => l10nMessages(tag);
 
     List<UiCopy> sourcePairs() {
       final pairs = <UiCopy>{};

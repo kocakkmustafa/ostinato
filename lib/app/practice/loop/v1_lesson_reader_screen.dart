@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../app_locale.dart';
+import '../../app_translation_catalog.dart' show AppTranslationsDelegate;
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
@@ -83,6 +84,15 @@ class V1LessonReaderScreen extends StatefulWidget {
 
 class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   late V1LessonCheck? _check = widget.existing;
+
+  /// YENİ-13: the course's language file opens when the course opens.
+  @override
+  void initState() {
+    super.initState();
+    AppTranslationsDelegate.ensureCourse(_l.lesson.course).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
   late final List<bool> _ticks = List.filled(_itemCount, false);
   bool _saving = false;
   bool _saveFailed = false;

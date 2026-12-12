@@ -49,7 +49,7 @@ class L10nPromiseGuard(unittest.TestCase):
 
     def test_gercek_depo_yesil(self):
         catalogs = gate.load_l10n_catalogs()
-        self.assertEqual(len(catalogs), 14)
+        self.assertEqual(len([k for k in catalogs if '.' not in k]), 14)  # + YENİ-13 kurs dosyaları
         self.assertEqual(
             gate.l10n_promise_violations(catalogs, gate.L10N_PROMISE_APPROVED), [])
 
