@@ -10,6 +10,7 @@ import '../../tuner/tuner_check_memory.dart';
 import '../../tuner/tuner_guidance.dart' show kDefaultTunerToleranceCents;
 import '../../tuner/tuner_screen.dart' show openTuner;
 import '../../tuner/tunings.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../screens/settings_copy.dart';
 import '../../ui_copy.dart';
 import '../../drill/drill_copy.dart';
@@ -339,12 +340,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
             if (lesson.expertPending) ...[
               // OST-017: the honest label, on every lesson whose content has
               // not been signed off by an expert yet.
-              const SizedBox(height: 6),
+              const SizedBox(height: OstinatoSpace.sm),
               Text(
                 uiText(context, SettingsCopy.expertReviewPending),
                 key: const Key('v1-reader-expert-pending'),
                 style: hankenText(
-                  size: 12.5,
+                  size: OstinatoType.caption,
                   color: palette.textMuted,
                   height: 1.4,
                 ),
