@@ -65,7 +65,7 @@
 
 ---
 
-## S2 — Gam, aralık ve dikte (25)
+## S2 — Gam, aralık ve dikte (27)
 
 ### M05 Majör gam ve solfej / Major scale and solfège (6)
 
@@ -78,7 +78,7 @@
 | ear-s2-m05-05 | Hearing home / Evi duymak | Tonik notayı kulaktan bulur | D: 10 soru | D | A0 | — | — |
 | ear-s2-m05-06 | Degrees from the tonic / Tonikten dereceler | Tonikten istenen dereceyi söyler | 8 görev (1–6) | M | A5 | DR | — |
 
-### M06 Aralıklar I / Intervals I (7)
+### M06 Aralıklar I / Intervals I (8)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -89,6 +89,7 @@
 | ear-s2-m06-05 | Mixed recognition / Karışık tanıma | Dört aralığı karışık ayırır | D: 16 soru | D | A0 | — | — |
 | ear-s2-m06-06 | Intervals inside melodies / Ezgi içindeki aralıklar | Ezgideki aralığı bulup söyler | D: 6 soru + 6 söyleme | D+M | A5 | — | — |
 | ear-s2-m06-07 | Interval checkpoint / Aralık geçişi | Aralıkları duyar ve söyler | D 12 soru + 8 söyleme · geçiş | M! | A5 | — | — |
+| ear-s2-m06-08 | Hearing P4 and m3 / T4 ve K3'ü duymak | Tam dörtlüyü küçük üçlüden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
 ### M07 Ritim dikte / Rhythm dictation (5)
 
@@ -100,7 +101,7 @@
 | ear-s2-m07-04 | Ties / Bağlar | Bağlı ritmi alkışlar ve yazar | 4 alkış + D 4 dikte | M+D | A3 | KL | — |
 | ear-s2-m07-05 | Clap back from memory / Hafızadan geri alkışla | İki ölçülük ritmi duyup geri alkışlar | 6 ritim · ♩=70 | M | A3 | KL | — |
 
-### M08 Akor ve tonaliteye giriş / Chords and keys (6)
+### M08 Akor ve tonaliteye giriş / Chords and keys (7)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -110,6 +111,7 @@
 | ear-s2-m08-04 | Three-note melodic dictation / Üç notalık ezgi diktesi | Duyduğu üç notayı porteye yazar | D: 8 dikte | D | A0 | — | — |
 | ear-s2-m08-05 | Sight-sing four bars / Dört ölçü deşifre | Basamaklı 4 ölçüyü porteden söyler | 4 görülmemiş satır · ♩=60 | M | A3+A5 | KL | — |
 | ear-s2-m08-06 | Musicianship checkpoint / Müzisyenlik geçişi | Dikte, tanıma ve deşifreyi birleştirir | D 6 soru + 2 dikte + 4 ölçü deşifre · geçiş | M! | A3+A5 | KL | — |
+| ear-s2-m08-07 | Major, minor or dominant seventh? / Majör mü, minör mü, dominant 7'li mi? | Majör, minör ve dominant 7'li akorları kulaktan ayırt eder. | Akoru dinle ve seç: majör mü, minör mü, dominant 7'li mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
 ### S2 seviye testi
 

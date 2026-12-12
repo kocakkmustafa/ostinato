@@ -1,4 +1,4 @@
-# Motor bağımlılık özeti (v1, 691 ders)
+# Motor bağımlılık özeti (v1, 701 ders)
 
 **Kaynak:** Bu belgedeki sayılar `10-gitar.md`, `20-ses.md`, `30-piyano.md` ve `40-kulak-muzisyenlik.md` tablolarından betikle sayıldı (2026-10-31). Ders listesi değişirse sayılar yeniden üretilmelidir.
 **Motor kodları:** `00-ders-format-sozlesmesi.md` §4. Motor işi `feat/precise-tuner` dalında yürüyor; sıra: akort (A1) → tek nota (A2) → ritim (A3) → akor (A4) → ses perdesi (A5) → piyano (A6). Kamera (A7) paralel.
@@ -7,11 +7,11 @@
 
 ## 1. Hangi adıma kaç ders bağlı?
 
-"Bağlı" = dersin satırında o adım geçiyor (bir ders birden çok adıma bağlı olabilir; satır toplamı 691'ı aşar).
+"Bağlı" = dersin satırında o adım geçiyor (bir ders birden çok adıma bağlı olabilir; satır toplamı 701'ı aşar).
 
 | Adım | Gitar | Ses | Piyano | Kulak | **Toplam** | Bunlardan `M!` (bekletilir) |
 |---|---|---|---|---|---|---|
-| A0 — motor yok (yalnız D/Ö) | 3 | 15 | 6 | 19 | **43** | 0 |
+| A0 — motor yok (yalnız D/Ö) | 11 | 15 | 6 | 21 | **53** | 0 |
 | A1 — hassas akort | 7 | — | 1 | — | **8** | 3 |
 | A2 — tek nota (gitar) | 126 | — | — | — | **126** | 17 |
 | A3 — ritim / onset / göreli dB | 182 | 130 | 124 | 19 | **455** | 64 |
@@ -25,7 +25,7 @@
 
 | Açan adım | Gitar | Ses | Piyano | Kulak | Toplam |
 |---|---|---|---|---|---|
-| A0 | 3 | 15 | 6 | 19 | 43 |
+| A0 | 11 | 15 | 6 | 21 | 53 |
 | A1 | 2 | — | — | — | 2 |
 | A2 | 18 | — | — | — | 18 |
 | A3 | 110 | 11 | — | 14 | 135 |
@@ -34,7 +34,7 @@
 | A6 | — | — | 136 | — | 136 |
 | A6p | — | — | 16 | — | 16 |
 | A7 | 2 | 1 | 2 | — | 5 |
-| **Toplam** | **241** | **240** | **160** | **50** | **691** |
+| **Toplam** | **249** | **240** | **160** | **52** | **701** |
 
 (A6p'nin 16 dersinden 2'si (`pno-s2-m07-04`, `pno-s2-m07-09`) A6 kısmıyla ilerlemeyi açar; çok sesli kısmı deneyseldir.)
 
@@ -44,14 +44,14 @@ Kamera (A7) hazır varsayıldı; hazır değilse 5 ders Ö kontrol listesine dü
 
 | Hazır olan adımlar | Gitar | Ses | Piyano | Kulak | **Toplam** |
 |---|---|---|---|---|---|
-| Yalnız A0 | 5 | 16 | 8 | 19 | **48** |
-| + A1 | 7 | 16 | 8 | 19 | **50** |
-| + A2 | 25 | 16 | 8 | 19 | **68** |
-| + A3 | 135 | 27 | 8 | 33 | **203** |
-| + A4 | 233 | 27 | 8 | 33 | **301** |
-| + A5 | 241 | 240 | 8 | 50 | **539** |
-| + A6 | 241 | 240 | 144 | 50 | **675** |
-| + A6p | 241 | 240 | 160 | 50 | **691** |
+| Yalnız A0 | 13 | 16 | 8 | 21 | **58** |
+| + A1 | 15 | 16 | 8 | 21 | **60** |
+| + A2 | 33 | 16 | 8 | 21 | **78** |
+| + A3 | 143 | 27 | 8 | 35 | **213** |
+| + A4 | 241 | 27 | 8 | 35 | **311** |
+| + A5 | 249 | 240 | 8 | 52 | **549** |
+| + A6 | 249 | 240 | 144 | 52 | **685** |
+| + A6p | 249 | 240 | 160 | 52 | **701** |
 
 **Okuma:** Gitar A1–A4 ile %97 ölçülür. Ses ve kulak kursları neredeyse tamamen **A5**'e bağlı. Piyano A6'ya bağlı; A6 olmadan yalnız 8 ders (kurulum, D ve Ö dersleri) ölçülür.
 
@@ -70,7 +70,7 @@ Kural (`00-…` §4.2): `M` dersi Ö (referansla karşılaştırma + kontrol lis
 | A6p | 16 | 2 (A6 kısmıyla) | 0 | — (14 ders `M~`: Ö + MIDI ile gönderilir) |
 | A7 | 5 | 5 (Ö kontrol listesi) | 0 | — |
 
-**Yalnız öz-kontrolle gönderilebilecek ders sayısı:** 691 dersin **617'sı** herhangi bir motor adımı kaysa bile gönderilebilir: 555 `M` dersi Ö'ye düşer, 43 D/Ö dersi motor beklemez, 5 K dersi kontrol listesine, 14 `M~` dersi Ö + MIDI'ye düşer. Bekletilebilecek 74 `M!` dersi (gitar 27, ses 24, piyano 16, kulak 7) modül geçişleri, seviye testleri ve kurulum/kalibrasyon dersleridir. Ancak ürün önerisinin ayrıştırıcısı "üç sonuçlu dürüst geri bildirim"dir; Ö ağırlıklı bir kurs Apple 4.3 ve kullanıcı açısından zayıf kalır (aşağıda §5).
+**Yalnız öz-kontrolle gönderilebilecek ders sayısı:** 701 dersin **627'sı** herhangi bir motor adımı kaysa bile gönderilebilir: 555 `M` dersi Ö'ye düşer, 53 D/Ö dersi motor beklemez, 5 K dersi kontrol listesine, 14 `M~` dersi Ö + MIDI'ye düşer. Bekletilebilecek 74 `M!` dersi (gitar 27, ses 24, piyano 16, kulak 7) modül geçişleri, seviye testleri ve kurulum/kalibrasyon dersleridir. Ancak ürün önerisinin ayrıştırıcısı "üç sonuçlu dürüst geri bildirim"dir; Ö ağırlıklı bir kurs Apple 4.3 ve kullanıcı açısından zayıf kalır (aşağıda §5).
 
 ## 4. Motor ekibine ders tarafından gelen gereksinimler
 
