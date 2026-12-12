@@ -1,0 +1,119 @@
+// OST-017: the "designed / prepared / approved by experts or teachers" claim
+// scan, over the app text of all 14 languages (assets/l10n/*.json). The
+// honest "awaiting expert review" sentence must not be caught.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/screens/settings_copy.dart';
+
+/// Per language: expert/teacher word near a made/designed/approved verb.
+final Map<String, RegExp> _claims = {
+  'en': RegExp(
+    r'(designed|created|written|prepared|made|reviewed|approved|verified|vetted|certified)\s+(by|with)\s+(\S+\s+){0,3}(experts?|teachers?|musicians?|specialists?|instructors?)|(expert|teacher)[- ](designed|made|reviewed|approved|verified)',
+    caseSensitive: false,
+  ),
+  'tr': RegExp(
+    r'(uzman|öğretmen|eğitmen)\S*\s+(\S+\s+)?(tarafından|onaylı|onayladı|tasarladı|hazırladı)|(uzman|öğretmen)lerce',
+    caseSensitive: false,
+  ),
+  'ar': RegExp(
+    r'(^|\s)(صمم|صمّم|أعد|أعدّ|اعتمد|صُمم|أُعد)\S*\s+(\S+\s+){0,2}(خبراء|الخبراء|معلمون|المعلمون|المعلمين|مدرسون)|(بواسطة|من قبل|من طرف)\s+(\S+\s+){0,2}(خبراء|الخبراء|المعلمين|معلمين)',
+  ),
+  'de': RegExp(
+    r'(von|durch)\s+(\S+\s+){0,3}(Expert\S*|Fachleute\S*|Lehrer\S*|Musiklehrer\S*)\s+(\S+\s+)?(entwickelt|gestaltet|erstellt|geprüft|freigegeben|erarbeitet)|(entwickelt|gestaltet|erstellt|geprüft|freigegeben)\s+(von|durch)\s+(\S+\s+){0,3}(Expert|Fachleute|Lehrer|Musiklehrer)',
+    caseSensitive: false,
+  ),
+  'es-419': RegExp(
+    r'(diseñad[oa]s?|cread[oa]s?|elaborad[oa]s?|revisad[oa]s?|aprobad[oa]s?|preparad[oa]s?)\s+por\s+(\S+\s+){0,3}(expert\S+|profesor\S*|maestr\S+|especialistas?)',
+    caseSensitive: false,
+  ),
+  'fr': RegExp(
+    r'(conçu\S*|créé\S*|élaboré\S*|approuvé\S*|validé\S*|préparé\S*|rédigé\S*)\s+par\s+(\S+\s+){0,3}(expert\S*|professeur\S*|enseignant\S*|spécialistes?)',
+    caseSensitive: false,
+  ),
+  'hi': RegExp(
+    r'(विशेषज्ञ\S*|शिक्षक\S*|अध्यापक\S*)\s+(\S+\s+){0,2}(द्वारा|ने)\s+(\S+\s+){0,2}(तैयार|डिज़ाइन|डिजाइन|बनाए|बनाया|मंज़ूर|स्वीकृत|जाँचे)|विशेषज्ञ[- ]द्वारा',
+  ),
+  'id': RegExp(
+    r'(dirancang|dibuat|disusun|disiapkan|disetujui|ditinjau|diverifikasi)\s+oleh\s+(\S+\s+){0,3}(ahli|guru|pakar|instruktur)',
+    caseSensitive: false,
+  ),
+  'it': RegExp(
+    r'(progettat\S+|creat\S+|realizzat\S+|preparat\S+|approvat\S+|revisionat\S+|verificat\S+)\s+(da|con)\s+(\S+\s+){0,3}(espert\S+|insegnanti|maestri|specialisti)',
+    caseSensitive: false,
+  ),
+  'ja': RegExp(r'(専門家|先生|教師|講師|プロ)(が|による|の)(監修|設計|作成|制作|承認)|(専門家|教師|講師)監修'),
+  'ko': RegExp(
+    r'(전문가|교사|선생님|강사)(가|이|에\s*의해|들이|의)\s*(직접\s*)?(설계|제작|검수|승인|감수|만든|만들)|(전문가|교사)\s*(감수|검수|제작)',
+  ),
+  'pl': RegExp(
+    r'(zaprojektowan\S+|stworzon\S+|przygotowan\S+|zatwierdzon\S+|sprawdzon\S+|opracowan\S+)\s+przez\s+(\S+\s+){0,3}(ekspert\S+|nauczyciel\S+|specjalist\S+)',
+    caseSensitive: false,
+  ),
+  'pt-BR': RegExp(
+    r'(projetad[oa]s?|criad[oa]s?|elaborad[oa]s?|revisad[oa]s?|aprovad[oa]s?|preparad[oa]s?)\s+por\s+(\S+\s+){0,3}(especialistas?|professor\S*|instrutor\S*)',
+    caseSensitive: false,
+  ),
+  'zh-Hans': RegExp(
+    r'(专家|老师|教师|导师)(设计|制作|审核通过|审定|编写|研发|把关)|由(\S{0,4})(专家|老师|教师)(设计|制作|编写|审核|审定)',
+  ),
+};
+
+/// Claim sentences that the scan must catch (not vacuous), per language.
+const Map<String, String> _claimExample = {
+  'en': 'Lessons designed by expert teachers',
+  'tr': 'Uzmanlar tarafından hazırlandı',
+  'ar': 'دروس صممها خبراء الموسيقى',
+  'de': 'Lektionen, entwickelt von Fachleuten',
+  'es-419': 'Lecciones diseñadas por expertos',
+  'fr': 'Leçons conçues par des enseignants',
+  'hi': 'विशेषज्ञों द्वारा तैयार पाठ',
+  'id': 'Pelajaran dirancang oleh para ahli',
+  'it': 'Lezioni progettate da esperti',
+  'ja': '専門家による監修のレッスン',
+  'ko': '전문가가 설계한 레슨',
+  'pl': 'Lekcje zaprojektowane przez ekspertów',
+  'pt-BR': 'Lições criadas por especialistas',
+  'zh-Hans': '专家设计的课程',
+};
+
+Map<String, dynamic> _messages(String tag) =>
+    (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+            as Map<String, dynamic>)['messages']
+        as Map<String, dynamic>;
+
+void main() {
+  test('a pattern and a claim example exist for every language', () {
+    expect(_claims.keys.toSet(), supportedLanguageTags.toSet());
+    expect(_claimExample.keys.toSet(), supportedLanguageTags.toSet());
+  });
+
+  for (final tag in supportedLanguageTags) {
+    group(tag, () {
+      test('the scan catches a claim sentence (not vacuous)', () {
+        expect(_claims[tag]!.hasMatch(_claimExample[tag]!), isTrue);
+      });
+
+      test('the honest "awaiting expert review" sentence is not caught', () {
+        final honest = tag == 'en'
+            ? SettingsCopy.expertReviewPending.$1
+            : tag == 'tr'
+            ? SettingsCopy.expertReviewPending.$2
+            : _messages(tag)[appMessageIds[SettingsCopy.expertReviewPending]]
+                  as String;
+        expect(_claims[tag]!.hasMatch(honest), isFalse, reason: honest);
+      });
+
+      test('no app text claims expert or teacher design or approval', () {
+        final hits = <String>[];
+        for (final v in _messages(tag).values) {
+          if (v is String && _claims[tag]!.hasMatch(v)) hits.add(v);
+        }
+        expect(hits, isEmpty);
+      });
+    });
+  }
+}

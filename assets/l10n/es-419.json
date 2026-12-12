@@ -1394,7 +1394,6 @@
 "53c09000bc03d5d9":"Si la garganta se tensa, vuelve al volumen del habla y practica solo la disminución; un margen de volumen más pequeño está bien.",
 "59bd1f06d46ddaa8":"Tu propio calentamiento y señales para detenerte",
 "43e5a07f899ecf51":"Mapea una melodía corta que elijas",
-"e3e7345e0bb83651":"A de séptima",
 "b17b63ccf42baffe":"Las lecciones 1–{v0} son gratuitas. Las siguientes requieren una suscripción a Ostinato o Motion+; tus registros de progreso siempre siguen visibles.",
 "cebdd1905c0acfe3":"Esta lección requiere una suscripción y el servicio de cuenta no está disponible en este momento.",
 "ba4af611303e98c1":"Afina primero: las notas sostenidas suenan a más de 30 cents de la nota más cercana, así que los nombres de las notas están ocultos. Afina con un afinador externo y luego deja sonar una cuerda al aire.",
@@ -11299,6 +11298,17 @@
 "ac1e3e5f99cd2f3c":"Las compras se hacen a través de App Store o Google Play, así que el reembolso se solicita en esa tienda y la tienda decide el resultado. Esta nota no cambia el precio ni las condiciones de tu suscripción.",
 "e61caaf1b554890f":"Solicitar reembolso en la tienda",
 "5d413521a5eb7b3c":"Tu progreso guardado fue escrito por una versión más reciente de la app, así que esta versión no lo muestra ni guarda progreso nuevo. Tu archivo guardado se queda como está.",
-"18ac90cd63420e15":"Tu membresía es válida hasta el {v0}."
+"18ac90cd63420e15":"Tu membresía es válida hasta el {v0}.",
+"f2669b2c480c76c5":"Cuidado de la guitarra",
+"813528c06a7405c9":"Ordena los pasos del cuidado diario de la guitarra.",
+"bd9ddda1908cb410":"Después de tocar, limpia las cuerdas y el mástil con un paño seco.",
+"9b89a00b2dcc2977":"Guarda la guitarra en su funda, lejos del calor y la humedad.",
+"5dafdbb99c2a65d0":"Afloja un poco las cuerdas si no vas a tocar durante mucho tiempo.",
+"b972cd6ddd10b534":"Sin audio de referencia.",
+"85cd043f4ee1ccaa":"Ordena en la pantalla los 5 pasos de cuidado.",
+"a801258f63e792ed":"Al menos 4 de 5 respuestas correctas.",
+"48c4a5c2def8f890":"Otro orden: afinar antes de limpiar.",
+"5f86212707b100ce":"Primero limpia para que la suciedad no se quede en las cuerdas y luego revisa la afinación.",
+"67d0bbdffeb2d64e":"Aprende dos pasos a la vez y agrega el siguiente par."
 }
 }

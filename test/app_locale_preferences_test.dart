@@ -422,8 +422,10 @@ void main() {
     // 335 ids no source spells out: 11712 - 335 = 11377; OST-077 adds 1
     // (MembershipCopy.validUntil, "valid until {date}"): 11377 + 1 = 11378.
     // OST-279 slice 2: 101 more ids whose old text was removed with its source
-    // (tool/ost279/dilim-2.ids.json): 11378 - 101 = 11277.
-    expect(appMessageIds, hasLength(11277));
+    // (tool/ost279/dilim-2.ids.json): 11378 - 101 + 11 (YENI-11 ornek ders) = 11288.
+    // OST-279 slice 3: 1 more cluster-A orphan id (tool/ost279/dilim-3.ids.json;
+    // 2 ids stay: pinned by tools/test_l10n_p1_g_terim_ja_zh.py): 11288 - 1 = 11287.
+    expect(appMessageIds, hasLength(11287));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

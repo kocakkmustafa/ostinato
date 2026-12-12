@@ -8,7 +8,7 @@
     "spdx": "LicenseRef-YulaLab-AllRightsReserved",
     "packages": ["motion_account", "motion_camera", "motion_content", "motion_core", "motion_entitlements",
                  "motion_platform_signals", "ostinato_audio", "ostinato_posture",
-                 "ostinato_native", "ostinato_parity"]
+                 "ostinato_native", "ostinato_parity", "l10n_compact"]
   },
   "notes": [
     {"package": "gtk", "version": "2.2.0", "spdx": "MPL-2.0",

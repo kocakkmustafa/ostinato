@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:5a25d5eb-10fe-5427-ab82-ccf844664642",
+ "serialNumber": "urn:uuid:63a89f3b-f3b5-5263-aac2-56b3630e5fc0",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "caab1d09e1f9881d9cf1121ae5cb0a1df4e5f4389b67218f561a8cd8e6a91b16"
+    "value": "934f11aa2130977751a0cb4a00f3d5a4af01ad375821de8e9bc04f5354f08f50"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -2160,6 +2160,35 @@
     {
      "license": {
       "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pub/l10n_compact@0.1.0",
+   "name": "l10n_compact",
+   "version": "0.1.0",
+   "purl": "pkg:pub/l10n_compact@0.1.0",
+   "scope": "optional",
+   "properties": [
+    {
+     "name": "ostinato:ecosystem",
+     "value": "pub"
+    },
+    {
+     "name": "ostinato:source",
+     "value": "path"
+    },
+    {
+     "name": "ostinato:dependency-kind",
+     "value": "direct dev"
+    }
+   ],
+   "licenses": [
+    {
+     "license": {
+      "name": "LicenseRef-YulaLab-AllRightsReserved"
      }
     }
    ]

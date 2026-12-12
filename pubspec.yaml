@@ -109,6 +109,9 @@ dependencies:
 
 dev_dependencies:
   http: 1.6.0
+  # OST-246: first-party asset transformer (assets/l10n packs compact); no third-party dependency.
+  l10n_compact:
+    path: tool/l10n_compact
   # K8 mirror tests swap the camera platform; same version camera 0.12.2 locks.
   camera_platform_interface: 2.15.1
   integration_test:
@@ -146,7 +149,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-    - assets/l10n/
+    - path: assets/l10n/
+      transformers:
+        - package: l10n_compact
     # Sözleşme ve kütüphane ÜRETİLEN varlıklardır (tools/gen_posture_contract.py
     # ve validate_library kapıları). Kabuk sayı taşımaz, okur.
     - assets/config/posture-contract.json
