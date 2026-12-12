@@ -236,6 +236,42 @@ void main() {
   );
 
   testWidgets(
+    'YENI-19: serit kapali kamera dersini acmiyor',
+    (WidgetTester t) async {
+      expect(ostinatoCameraLessonsOpen, isFalse);
+      for (final Discipline d in liveWithStarter()) {
+        final Lesson starter = d.starterLesson!;
+        // Kamera dersi sinifi: kurulum (`setup`) dersi ya da kapali kamera
+        // yoluna dayanan odak. Serit bunlardan birini baslangic yapamaz.
+        expect(
+          starter.id,
+          isNot('guitar.foundations.camera_space'),
+          reason: '${d.id}: serit kapali kamera dersini gosteriyor',
+        );
+        final _PushWitness witness = _PushWitness();
+        await t.pumpWidget(
+          harness(
+            observers: <NavigatorObserver>[witness],
+            appKey: ValueKey<String>('yeni19-${d.id}'),
+          ),
+        );
+        await t.pump();
+        witness.pushes.clear();
+        await t.ensureVisible(find.byKey(Key('starter-${d.id}')));
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(Key('starter-${d.id}')));
+        await t.pumpAndSettle();
+        expect(witness.pushes.length, 1);
+        // Acilan ekranda kamera baslatma yolu yok.
+        expect(find.textContaining('Camera and space'), findsNothing);
+        expect(find.textContaining('Kamera ve alan'), findsNothing);
+        expect(find.byIcon(Icons.videocam), findsNothing);
+        expect(find.byIcon(Icons.camera_alt), findsNothing);
+      }
+    },
+  );
+
+  testWidgets(
     'YENI-41: while camera lessons are closed, the opening starter is not a '
     'camera lesson',
     (WidgetTester t) async {
