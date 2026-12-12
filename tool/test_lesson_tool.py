@@ -4,6 +4,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -119,6 +120,25 @@ class LessonToolTest(unittest.TestCase):
         r = subprocess.run([sys.executable, str(APP / 'tool' / 'lesson_tool.py'), '--help'],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0)
+
+
+class TurkishSuffixTests(unittest.TestCase):
+    """YENİ-56: 3rd-person possessive suffix after a numeral follows how the number is read."""
+
+    def test_tr_poss_numbers(self) -> None:
+        want = {1: "1'i", 2: "2'si", 3: "3'ü", 4: "4'ü", 5: "5'i", 6: "6'sı", 7: "7'si", 8: "8'i", 9: "9'u",
+                10: "10'u", 20: "20'si", 30: "30'u", 40: "40'ı", 50: "50'si", 60: "60'ı", 70: "70'i",
+                80: "80'i", 90: "90'ı", 100: "100'ü", 13: "13'ü", 27: "27'si", 11: "11'i", 38: "38'i"}
+        for n, text in want.items():
+            self.assertEqual(lt.tr_poss(n), text, n)
+
+    def test_drill_pass_text_uses_suffix(self) -> None:
+        for count, need, tail in ((8, 7, "7'si"), (5, 4, "4'ü"), (12, 6, "6'sı"), (10, 9, "9'u")):
+            spec = dict(SPEC, drill_count=count, min_correct=need)
+            row = types.SimpleNamespace(id=SPEC['id'], measure=['D'], steps=['A0'], refs=['—'], course='gtr', gate='')
+            tr = lt._lesson_body(spec, row)['practice']['pass']['text']['tr']
+            self.assertIn(f'en az {tail} doğru', tr)
+
 
 
 if __name__ == '__main__':
