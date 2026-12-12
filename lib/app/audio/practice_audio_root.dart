@@ -1189,8 +1189,8 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
                       Text(
                         localized(
                           statusContext,
-                          'Audio shutdown could not be confirmed.',
-                          'Ses kaynağının kapandığı doğrulanamadı.',
+                          'Audio shutdown could not be confirmed. Tap “Retry shutdown”.',
+                          'Ses kaynağının kapandığı doğrulanamadı. “Kapanmayı yeniden dene”ye dokun.',
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -1199,8 +1199,8 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
                         Text(
                           localized(
                             statusContext,
-                            'A previous device reply is still pending.',
-                            'Önceki cihaz yanıtı hâlâ bekleniyor.',
+                            'A previous device reply is still pending. Wait a moment, then tap “Retry shutdown”.',
+                            'Önceki cihaz yanıtı hâlâ bekleniyor. Biraz bekle, sonra “Kapanmayı yeniden dene”ye dokun.',
                           ),
                           textAlign: TextAlign.center,
                         ),

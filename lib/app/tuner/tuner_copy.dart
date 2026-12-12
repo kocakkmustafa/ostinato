@@ -139,8 +139,8 @@ abstract final class TunerCopy {
     'Mikrofon izni verilmedi. Dersler mikrofonsuz çalışır; istersen yeniden deneyebilirsin.',
   );
   static const UiCopy phaseDeniedPermanent = (
-    'Microphone access is disabled in Settings.',
-    'Mikrofon erişimi Ayarlar’da kapalı.',
+    'Microphone access is off. You can allow it in Settings.',
+    'Mikrofon erişimi kapalı. Ayarlar’dan izin verebilirsin.',
   );
   static const UiCopy phaseUnsupported = (
     'The tuner supports the built-in microphone only. Change the input, then start again.',
