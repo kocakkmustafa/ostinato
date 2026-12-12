@@ -427,7 +427,8 @@ void main() {
     // OST-279 slice 3: 1 more cluster-A orphan id (tool/ost279/dilim-3.ids.json;
     // 2 ids stay: pinned by tools/test_l10n_p1_g_terim_ja_zh.py): 11288 - 1 = 11287.
     // YENI-14: 10 pilot lessons add 100 new text pairs: 11287 + 100 - 2 + 1 = 11386.
-    expect(appMessageIds, hasLength(11386));
+    // YENI-59 adds 1 (V1CourseCopy.taskDrillClosed): 11386 + 1 = 11387.
+    expect(appMessageIds, hasLength(11387));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
