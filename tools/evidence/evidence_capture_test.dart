@@ -108,21 +108,21 @@ void main() {
   final GlobalKey captureKey = GlobalKey();
 
   Widget harness(Widget child) => ContentRepositoryScope(
-    repo: repo,
-    cueText: cueText,
-    child: MaterialApp(
-      // GERÇEK tema (O-052) — temasız kurulum ham `TextStyle`ları
-      // varsayılan test yazı tipine düşürüp BLOK GLİF çiziyordu, yani
-      // kanıt karesi uygulamadan FARKLI bir şey gösteriyordu.
-      theme: ostinatoTheme(),
-      home: RepaintBoundary(key: captureKey, child: child),
-    ),
-  );
+        repo: repo,
+        cueText: cueText,
+        child: MaterialApp(
+          // GERÇEK tema (O-052) — temasız kurulum ham `TextStyle`ları
+          // varsayılan test yazı tipine düşürüp BLOK GLİF çiziyordu, yani
+          // kanıt karesi uygulamadan FARKLI bir şey gösteriyordu.
+          theme: ostinatoTheme(),
+          home: RepaintBoundary(key: captureKey, child: child),
+        ),
+      );
 
   Future<void> capture(WidgetTester t, String filename) async {
     await t.pump(const Duration(milliseconds: 50));
-    final RenderRepaintBoundary boundary =
-        captureKey.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final RenderRepaintBoundary boundary = captureKey.currentContext!
+        .findRenderObject()! as RenderRepaintBoundary;
     // ÖLÇÜLEN KÖK NEDEN (2026-08-06): `toImage`/`toByteData` motorun GERÇEK
     // (sahte-zaman değil) async işi — düz `await` ile çağrılınca testin
     // fake-async bölgesinde TAMAMLANMASI garanti değil (10 dakikalık çerçeve
@@ -130,12 +130,10 @@ void main() {
     // olarak GERÇEK zamana açar — standart Flutter test-görüntü deseni.
     await t.runAsync(() async {
       final ui.Image image = await boundary.toImage(pixelRatio: 1.0);
-      final ByteData? bytes = await image.toByteData(
-        format: ui.ImageByteFormat.png,
-      );
-      File('docs/evidence/$filename').writeAsBytesSync(
-        bytes!.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
-      );
+      final ByteData? bytes =
+          await image.toByteData(format: ui.ImageByteFormat.png);
+      File('docs/evidence/$filename').writeAsBytesSync(bytes!.buffer
+          .asUint8List(bytes.offsetInBytes, bytes.lengthInBytes));
       image.dispose();
     });
   }
@@ -158,7 +156,6 @@ void main() {
           s.children?.forEach(walk);
         }
       }
-
       walk(w.text);
       final String joined = sb.toString().trim();
       if (joined.isNotEmpty) lines.add('[RichText] $joined');
@@ -169,22 +166,13 @@ void main() {
   Discipline guitar() =>
       repo.disciplines.firstWhere((Discipline d) => d.id == 'guitar');
 
-  testWidgets('01 — Demo lesson (guitar, en uzun gerçek başlık)', (
-    WidgetTester t,
-  ) async {
+  testWidgets('01 — Demo lesson (guitar, en uzun gerçek başlık)',
+      (WidgetTester t) async {
     final Discipline d = guitar();
-    final Lesson l = d.lessons.firstWhere(
-      (Lesson x) => x.kind == LessonKind.demoOnly,
-    );
-    await t.pumpWidget(
-      harness(
-        LessonDemoScreenRoute(
-          discipline: d,
-          lesson: l,
-          hue: InstrumentHues.guitar,
-        ),
-      ),
-    );
+    final Lesson l =
+        d.lessons.firstWhere((Lesson x) => x.kind == LessonKind.demoOnly);
+    await t.pumpWidget(harness(LessonDemoScreenRoute(
+        discipline: d, lesson: l, hue: InstrumentHues.guitar)));
     await t.pump();
     await capture(t, '01-demo-lesson-guitar.png');
     dumpText(t, '01-demo-lesson-guitar.txt');
@@ -193,18 +181,10 @@ void main() {
   testWidgets('02 — Scored lesson (guitar/sitting posture) — "Nine upper-body '
       'landmarks" + kesikli-kol figürü YAN YANA', (WidgetTester t) async {
     final Discipline d = guitar();
-    final Lesson l = d.lessons.firstWhere(
-      (Lesson x) => x.id == 'guitar.foundations.posture',
-    );
-    await t.pumpWidget(
-      harness(
-        LessonScoredScreenRoute(
-          discipline: d,
-          lesson: l,
-          hue: InstrumentHues.guitar,
-        ),
-      ),
-    );
+    final Lesson l = d.lessons
+        .firstWhere((Lesson x) => x.id == 'guitar.foundations.posture');
+    await t.pumpWidget(harness(LessonScoredScreenRoute(
+        discipline: d, lesson: l, hue: InstrumentHues.guitar)));
     await t.pump();
     await capture(t, '02-scored-lesson-guitar-posture.png');
     dumpText(t, '02-scored-lesson-guitar-posture.txt');
@@ -212,50 +192,26 @@ void main() {
 
   // 03/04 (Setup Check, Live): canlı kamera ekranları kaldırıldı (OST-074).
 
-  testWidgets('05 — Review (özet ekranı, gerçek SessionSummary)', (
-    WidgetTester t,
-  ) async {
+  testWidgets('05 — Review (özet ekranı, gerçek SessionSummary)',
+      (WidgetTester t) async {
     final Discipline d = guitar();
-    final Lesson l = d.lessons.firstWhere(
-      (Lesson x) => x.id == 'guitar.foundations.posture',
-    );
+    final Lesson l = d.lessons
+        .firstWhere((Lesson x) => x.id == 'guitar.foundations.posture');
     const SessionSummary summary = SessionSummary(
       elapsedSeconds: 92,
       sampleCount: 72,
       outCount: 9,
       history: <double>[
-        3.0,
-        4.2,
-        5.8,
-        7.1,
-        6.4,
-        4.9,
-        3.2,
-        2.1,
-        3.8,
-        5.5,
-        6.9,
-        5.2,
-        3.6,
-        2.8,
-        4.1,
-        5.9,
-        7.3,
-        6.2,
-        4.4,
-        3.0,
+        3.0, 4.2, 5.8, 7.1, 6.4, 4.9, 3.2, 2.1, 3.8, 5.5,
+        6.9, 5.2, 3.6, 2.8, 4.1, 5.9, 7.3, 6.2, 4.4, 3.0,
       ],
     );
-    await t.pumpWidget(
-      harness(
-        ReviewScreenRoute(
-          discipline: d,
-          lesson: l,
-          hue: InstrumentHues.guitar,
-          summary: summary,
-        ),
-      ),
-    );
+    await t.pumpWidget(harness(ReviewScreenRoute(
+      discipline: d,
+      lesson: l,
+      hue: InstrumentHues.guitar,
+      summary: summary,
+    )));
     await t.pump();
     await capture(t, '05-review.png');
     dumpText(t, '05-review.txt');
@@ -278,15 +234,11 @@ void main() {
   // gerçek düğme dokunuşu), sabit bir index'e atlanmıyor: atlanmış bir
   // sayfanın düzeni gerçekten oraya GİDİLDİĞİNDEKİ düzenle aynı olmayabilir.
   Future<void> onboardingAt(WidgetTester t, int step) async {
-    await t.pumpWidget(
-      harness(
-        OnboardingScreen(
-          repo: repo,
-          store: InMemoryOnboardingStore(),
-          onFinished: () {},
-        ),
-      ),
-    );
+    await t.pumpWidget(harness(OnboardingScreen(
+      repo: repo,
+      store: InMemoryOnboardingStore(),
+      onFinished: () {},
+    )));
     await t.pump();
     for (int i = 0; i < step; i++) {
       await t.tap(find.byKey(const Key('onboarding-primary')));
@@ -295,17 +247,15 @@ void main() {
     }
   }
 
-  testWidgets('07 — Karşılama 1/3 (bant kaması + "Measured, not chosen.")', (
-    WidgetTester t,
-  ) async {
+  testWidgets('07 — Karşılama 1/3 (bant kaması + "Measured, not chosen.")',
+      (WidgetTester t) async {
     await onboardingAt(t, 0);
     await capture(t, '07-onboarding-1-welcome.png');
     dumpText(t, '07-onboarding-1-welcome.txt');
   });
 
-  testWidgets('08 — Karşılama 2/3 (kapsam sayıları — library.json TÜRETİMİ)', (
-    WidgetTester t,
-  ) async {
+  testWidgets('08 — Karşılama 2/3 (kapsam sayıları — library.json TÜRETİMİ)',
+      (WidgetTester t) async {
     await onboardingAt(t, 1);
     await capture(t, '08-onboarding-2-scope.png');
     dumpText(t, '08-onboarding-2-scope.txt');
@@ -326,52 +276,39 @@ void main() {
       'gerekçe)', (WidgetTester t) async {
     final Discipline d = guitar();
     final Lesson l = d.lessons.firstWhere(
-      (Lesson x) => x.id == 'guitar.foundations.chords_beyond_eight',
-    );
-    await t.pumpWidget(
-      harness(
-        LessonLockedScreenRoute(
-          discipline: d,
-          lesson: l,
-          hue: InstrumentHues.guitar,
-        ),
-      ),
-    );
+        (Lesson x) => x.id == 'guitar.foundations.chords_beyond_eight');
+    await t.pumpWidget(harness(LessonLockedScreenRoute(
+        discipline: d, lesson: l, hue: InstrumentHues.guitar)));
     await t.pump();
     await capture(t, '10-locked-lesson-chords-beyond-eight.png');
     dumpText(t, '10-locked-lesson-chords-beyond-eight.txt');
   });
 
-  testWidgets(
-    '11 — Library (0-24° paylaşılan bant çubuğu, DESIGN-AHEAD §1.3)',
-    (WidgetTester t) async {
-      await t.pumpWidget(harness(LibraryScreen(repo: repo, cueText: cueText)));
-      await t.pump();
-      await capture(t, '11-library-shared-band-scale.png');
-      dumpText(t, '11-library-shared-band-scale.txt');
-    },
-  );
+  testWidgets('11 — Library (0-24° paylaşılan bant çubuğu, DESIGN-AHEAD §1.3)',
+      (WidgetTester t) async {
+    await t.pumpWidget(harness(LibraryScreen(repo: repo, cueText: cueText)));
+    await t.pump();
+    await capture(t, '11-library-shared-band-scale.png');
+    dumpText(t, '11-library-shared-band-scale.txt');
+  });
 
   // ── 12/13 — KANIT BOŞLUĞU KAPANDI (O-069). Ölçüldü: 11 ekranın 9'u
   // kanıtlıydı ve eksik ikisinden biri `instrument_screen`, yani DÜRÜSTLÜK
   // KUTUSUNUN yaşadığı ekran — ürünün en güçlü iddia yüzeyi hiç GÖRÜLMEMİŞTİ.
   // Aynı turda oraya yeni bir çerçeve cümlesi yazdım ve göremiyordum.
-  testWidgets('12 — Instrument (DÜRÜSTLÜK KUTUSU + yeni çerçeve cümlesi)', (
-    WidgetTester t,
-  ) async {
+  testWidgets('12 — Instrument (DÜRÜSTLÜK KUTUSU + yeni çerçeve cümlesi)',
+      (WidgetTester t) async {
     await t.pumpWidget(harness(InstrumentScreenRoute(discipline: guitar())));
     await t.pump();
     await capture(t, '12-instrument-honesty-box.png');
     dumpText(t, '12-instrument-honesty-box.txt');
   });
 
-  testWidgets('13 — Course (ders listesi, kilit gerekçeleri satır-içi)', (
-    WidgetTester t,
-  ) async {
+  testWidgets('13 — Course (ders listesi, kilit gerekçeleri satır-içi)',
+      (WidgetTester t) async {
     final Discipline d = guitar();
-    await t.pumpWidget(
-      harness(CourseScreenRoute(discipline: d, course: d.courses.first)),
-    );
+    await t.pumpWidget(harness(
+        CourseScreenRoute(discipline: d, course: d.courses.first)));
     await t.pump();
     await capture(t, '13-course-lesson-list.png');
     dumpText(t, '13-course-lesson-list.txt');
@@ -380,25 +317,17 @@ void main() {
   // ── 14 — SIFIR-ÖLÇÜM HÂLİ (O-070). Koordinatörün "0 gösteren her yüzey"
   // kalemi. Bu hâl render probuyla GÖRÜLEBİLİR ve sim BEKLEMEZ: negatif
   // yön ("bu gösterilmemeli", "bu metin şöyle olmalı").
-  testWidgets('14 — Review, HİÇ okunabilir kare yok (dördüncü hâl)', (
-    WidgetTester t,
-  ) async {
+  testWidgets('14 — Review, HİÇ okunabilir kare yok (dördüncü hâl)',
+      (WidgetTester t) async {
     final Discipline d = guitar();
-    await t.pumpWidget(
-      harness(
-        ReviewScreenRoute(
-          discipline: d,
-          lesson: d.lessons.first,
-          hue: InstrumentHues.guitar,
-          summary: const SessionSummary(
-            elapsedSeconds: 42,
-            sampleCount: 0,
-            outCount: 0,
-            history: <double>[],
-          ),
-        ),
-      ),
-    );
+    await t.pumpWidget(harness(ReviewScreenRoute(
+      discipline: d,
+      lesson: d.lessons.first,
+      hue: InstrumentHues.guitar,
+      summary: const SessionSummary(
+          elapsedSeconds: 42, sampleCount: 0, outCount: 0,
+          history: <double>[]),
+    )));
     await t.pump();
     await capture(t, '14-review-nothing-readable.png');
     dumpText(t, '14-review-nothing-readable.txt');

@@ -2,7 +2,8 @@
 
 Kaynak (en/tr): "Video never leaves your phone." / "Video telefonundan çıkmaz." ve ham video için
 "never leaves this device either way". Çeviri bu taahhüdü daha dar bir eyleme ("gönderilmez") indirgememeli.
-P1-A aynı hatayı 3cc766b33b105c1f'te düzeltti; kardeş anahtar 4600d2d324110e44 ja'da kaçmıştı.
+OST-074: kamera izin ekranı iletileri (3cc766b33b105c1f, 4600d2d324110e44) ekranla birlikte silindi; aynı
+güvence canlı iletiye (8986dec9db2141dd, "Raw video never leaves this device either way") taşındı.
 Bekçi: (dil, kimlik) -> gereken kalıp VAR, zayıflatan eski kalıp YOK. Anadil incelemesi YAPILMADI (UNRUN).
 """
 import json
@@ -19,11 +20,11 @@ def _load(lang):
 
 # (dil, kimlik) -> gereken kalıp
 GEREKEN = {
-    ("ja", "4600d2d324110e44"): "スマートフォンの外に出ることはありません",
+    ("ja", "8986dec9db2141dd"): "端末から出ず",
 }
 # (dil, kimlik) -> o değerde bulunmaması gereken zayıflatıcı kalıp
 YASAK = {
-    ("ja", "4600d2d324110e44"): "送信されません",
+    ("ja", "8986dec9db2141dd"): "送信されません",
 }
 
 
