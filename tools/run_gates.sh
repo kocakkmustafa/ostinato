@@ -170,6 +170,7 @@ run "boyut ölçüm çıkarıcı öz-testi (OST-127)" python3 -B -m unittest dis
 run "boyut bütçesi CI bağlama bekçisi (OST-127)" python3 -B -m unittest discover -s tools -p test_size_budget_ci_wiring.py
 run "izin eklentisi sürüm kapısı (OST-223; tam sabit + Android >=14.1.0)" python3 -B tools/check_permission_handler_pin.py
 run "izin eklentisi sürüm kapısı öz-testi (OST-223)" python3 -B -m unittest discover -s tools -p test_check_permission_handler_pin.py
+run "seviye testi Aguado atfı yok (YENİ-51)" python3 -B -m unittest discover -s tool -p test_yeni51_aguado.py
 run "CI sertleştirme bekçisi (OST-089)"  python3 tools/check_workflow_hardening.py
 run "CI sertleştirme bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_workflow_hardening.py
 run "commit kimliği kapısı öz-testi (OST-280)"  python3 -B -m unittest discover -s tools -p test_check_commit_identity.py
