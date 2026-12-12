@@ -80,10 +80,32 @@ const Map<String, String> _claimExample = {
   'zh-Hans': '专家设计的课程',
 };
 
-Map<String, dynamic> _messages(String tag) =>
-    (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+/// Sub-catalog suffixes found on disk next to the main catalog.
+const List<String> _subKinds = ['gtr', 'ear', 'pno', 'voc'];
+
+/// Sub-catalog files (assets/l10n/<tag>.<kind>.json) that exist on disk.
+List<String> _subCatalogsOnDisk(String tag) => [
+  for (final k in _subKinds)
+    if (File('assets/l10n/$tag.$k.json').existsSync())
+      'assets/l10n/$tag.$k.json',
+];
+
+/// The files the claim scan reads for a language (main catalog only, so far).
+List<String> _scanFiles(String tag) => ['assets/l10n/$tag.json'];
+
+Map<String, dynamic> _fileMessages(String path) =>
+    (jsonDecode(File(path).readAsStringSync())
             as Map<String, dynamic>)['messages']
         as Map<String, dynamic>;
+
+Map<String, dynamic> _messages(String tag) =>
+    _fileMessages('assets/l10n/$tag.json');
+
+/// Every string the scan reads for [tag] (main plus sub-catalogs).
+List<String> _scanStrings(String tag) => [
+  for (final f in _scanFiles(tag))
+    ...(_fileMessages(f).values.whereType<String>()),
+];
 
 /// Extra natural claim sentences (ar, ja, zh-Hans) the scan must catch.
 const Map<String, List<String>> _moreClaims = {
@@ -108,9 +130,33 @@ const Map<String, List<String>> _honest = {
 /// truncated catalog cannot give a false green.
 const int _minMessagesPerLanguage = 1000;
 
+/// Floor for strings read from all sub-catalogs together.
+const int _minSubTexts = 100000; // 110172 on 2026-12-12
+
 void main() {
   test('the repo supports exactly 14 languages', () {
     expect(supportedLanguageTags.length, 14);
+  });
+
+  test('the scan input holds every sub-catalog on disk, every language', () {
+    var subFiles = 0;
+    var subTexts = 0;
+    for (final tag in supportedLanguageTags) {
+      final disk = _subCatalogsOnDisk(tag);
+      subFiles += disk.length;
+      expect(
+        _scanFiles(tag).toSet(),
+        containsAll(disk),
+        reason: '$tag: sub-catalogs missing from the scan input',
+      );
+      for (final f in disk) {
+        subTexts += _fileMessages(f).values.whereType<String>().length;
+      }
+    }
+    // 14 languages x 4 kinds, minus kinds absent in some languages (48 now);
+    // the floor guards against silently dropping files from the scan.
+    expect(subFiles, greaterThanOrEqualTo(48));
+    expect(subTexts, greaterThanOrEqualTo(_minSubTexts));
   });
 
   test('the scan reads a non-empty catalog in every language', () {
@@ -166,8 +212,7 @@ void main() {
       test('no app text claims expert or teacher design or approval', () {
         final hits = <String>[];
         var scanned = 0;
-        for (final v in _messages(tag).values) {
-          if (v is! String) continue;
+        for (final v in _scanStrings(tag)) {
           scanned++;
           if (_claims[tag]!.hasMatch(v)) hits.add(v);
         }
