@@ -431,7 +431,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                     uiText(context, V1CourseCopy.taskDrillClosed),
                     style: body.copyWith(fontStyle: FontStyle.italic),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: OstinatoSpace.xs),
                 ],
                 Text(lesson.practice.task.of(context), style: body),
                 if (tempo != null) ...[
