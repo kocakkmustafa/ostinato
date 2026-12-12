@@ -105,7 +105,7 @@ dependencies:
   flutter_rust_bridge_hooks: 2.13.0
   # Hook'un derleyicisi: kilitteki hooks 2.0.2 / code_assets 1.2.1 ile uyumlu
   # son sürüm (1.1.x Flutter yükseltmesi ister; OST-011 sonrası değerlendirilir).
-  native_toolchain_rust: 1.0.4+0
+  native_toolchain_rust: 1.1.2
 
 dev_dependencies:
   http: 1.6.0
