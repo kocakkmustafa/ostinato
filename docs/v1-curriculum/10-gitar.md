@@ -11,9 +11,9 @@
 
 ---
 
-## S1 — Temel (40)
+## S1 — Temel (41)
 
-### M01 Çalgı, duruş ve akort / Instrument, posture and tuning (8)
+### M01 Çalgı, duruş ve akort / Instrument, posture and tuning (9)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -25,6 +25,7 @@
 | gtr-s1-m01-06 | One clear sound / Tek temiz ses | Açık teli temiz çalar ve susturur | 12 açık tel notası rastgele E2–E4 · serbest tempo | M | A2 | — | R: j.start.pluck |
 | gtr-s1-m01-07 | Fret without squeezing / Sıkmadan perde bas | Perde arkasına yakın, az baskıyla temiz nota çıkarır | C4 D4 (2. tel) F4 G4 (1. tel), 12 nota · serbest | M | A2 | — | R: j.start.fret |
 | gtr-s1-m01-08 | Healthy practice habits / Sağlıklı çalışma alışkanlıkları | Isınma, mola ve ağrı/yorgunluk ayrımını uygular | 3 dk ısınma: 1-2-3-4 kromatik tek tel ♩=50 · tamamla | M | A2 | G2 | — |
+| gtr-s1-m01-09 | Caring for the guitar / Gitarın bakımı | Gitarın günlük bakım adımlarını sıraya koyar. | Ekranda 5 bakım adımını doğru sıraya koy. | D | A0 | — | — |
 
 ### M02 Tek notalar ve tab / Single notes and TAB (10)
 

@@ -72,7 +72,8 @@ void main() {
     expect(free.every((id) => id.startsWith('ear-s1-')), isTrue);
     // The guitar catalog is unchanged by the course parameter.
     final gtr = await V1CourseCatalog.load();
-    expect(gtr.lessons, hasLength(240));
+    final gtrCounts = courseFileCounts('gtr');
+    expect(gtr.lessons, hasLength(gtrCounts.lessons + gtrCounts.tests));
     expect(gtr.lessons.every((l) => l.lesson.course == 'gtr'), isTrue);
   });
 
