@@ -3,12 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, Session;
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthState;
 import 'package:url_launcher/url_launcher.dart';
 
 import 'course_access.dart';
 import 'design/busy.dart';
 import 'membership_copy.dart';
+import 'membership_purchase_hub.dart';
 import 'membership_resume.dart';
 import 'ostinato_release_policy.dart';
 import 'parental_consent/purchase_rule.dart';
@@ -117,6 +118,7 @@ class OstinatoMembershipPage extends StatefulWidget {
     required this.account,
     this.accountPageBuilder,
     this.resume,
+    this.purchaseHub,
     this.purchaseAdapter,
     this.serverAdapter,
     this.teenPurchasePolicy = ostinatoTeenPurchasePolicy,
@@ -132,6 +134,9 @@ class OstinatoMembershipPage extends StatefulWidget {
   /// Carries the chosen plan (or restore) across sign-in, which resets the
   /// app's navigation and closes this page; the signed-in shell reopens it.
   final MembershipResume? resume;
+  /// The app root's single purchase listener (OST-119 b). Null only in tests
+  /// and legacy callers: the page then owns a private hub for its lifetime.
+  final MembershipPurchaseHub? purchaseHub;
   final PurchaseAdapter? purchaseAdapter;
   final ServerAdapter? serverAdapter;
   final MotionTeenPurchasePolicy teenPurchasePolicy;
@@ -147,13 +152,13 @@ class OstinatoMembershipPage extends StatefulWidget {
 
 class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   late final PurchaseAdapter _store;
-  late final PurchaseCoordinator _coordinator;
-  StreamSubscription<StorePurchaseUpdate>? _subscription;
+  late final MembershipPurchaseHub _hub;
+  late final bool _ownsHub;
+  StreamSubscription<MembershipPurchaseOutcome>? _subscription;
   StreamSubscription<AuthState>? _authSubscription;
   // The account this page acts for: the one signed in when it opened, or
   // the one the user signs in to from this page. Null while signed out.
   String? _openingUserId;
-  Session? _openingSession;
   List<StoreProductRef> _offers = const [];
   bool _busy = true;
   bool _active = false;
@@ -170,33 +175,33 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   bool get _sameUser =>
       !_authStreamFailed &&
       _openingUserId != null &&
-      identical(widget.account.supabase.auth.currentSession, _openingSession) &&
       widget.account.currentUser?.id == _openingUserId;
 
   @override
   void initState() {
     super.initState();
     _openingUserId = widget.account.currentUser?.id;
-    _openingSession = widget.account.supabase.auth.currentSession;
     // No Motion+ trial gate: no Motion+ product is requested on this page.
-    _store =
-        widget.purchaseAdapter ??
-        FlutterPurchaseAdapter(
-          appId: _appId,
-          currentUserId: () => widget.account.currentUser?.id,
+    final given = widget.purchaseHub;
+    _ownsHub = given == null;
+    _hub =
+        given ??
+        MembershipPurchaseHub(
+          account: widget.account,
+          store:
+              widget.purchaseAdapter ??
+              FlutterPurchaseAdapter(
+                appId: _appId,
+                currentUserId: () => widget.account.currentUser?.id,
+              ),
+          server:
+              widget.serverAdapter ??
+              SupabasePurchaseServerAdapter(widget.account.supabase),
         );
-    _coordinator = PurchaseCoordinator(
-      appId: _appId,
-      currentUserId: () => _sameUser ? _openingUserId! : '',
-      store: _store,
-      server:
-          widget.serverAdapter ??
-          SupabasePurchaseServerAdapter(widget.account.supabase),
-      cache: InMemoryEntitlementCache(),
-      now: DateTime.now,
-    );
-    _subscription = _store.updates.listen(
-      (update) => unawaited(_handleUpdate(update)),
+    _store = _hub.store;
+    _hub.start();
+    _subscription = _hub.outcomes.listen(
+      (outcome) => _handleOutcome(outcome),
       onError: (Object _) {
         if (!mounted) return;
         setState(() {
@@ -235,6 +240,8 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   void dispose() {
     unawaited(_subscription?.cancel());
     unawaited(_authSubscription?.cancel());
+    // A hub given by the app root outlives this page; only a private one ends.
+    if (_ownsHub) _hub.dispose();
     super.dispose();
   }
 
@@ -425,8 +432,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     _localIntent = intent;
     setState(() {
       _openingUserId = widget.account.currentUser!.id;
-      _openingSession = widget.account.supabase.auth.currentSession;
-      _offers = const [];
+        _offers = const [];
       _message = null;
     });
     await _load();
@@ -502,8 +508,11 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     }
   }
 
-  Future<void> _handleUpdate(StorePurchaseUpdate update) async {
+  /// Shows what the root listener decided; the purchase itself was already
+  /// verified and acknowledged there, page open or not.
+  void _handleOutcome(MembershipPurchaseOutcome outcome) {
     if (!mounted || !_sameUser) return;
+    final update = outcome.update;
     if (update.kind == StorePurchaseKind.pending) {
       setState(() => _message = MotionAccountString.waitingStore);
       return;
@@ -518,33 +527,24 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       });
       return;
     }
-    try {
-      final result = await _coordinator.verifyAndComplete(update);
-      // The server verified a purchase or restore: whatever the membership
-      // cache remembered is out of date, so the next read asks the server.
-      if (result != null) widget.account.invalidateMembershipCache();
-      if (!mounted || !_sameUser) return;
-      setState(() {
-        _busy = false;
-        if (result != null) {
-          _active = true;
-          _offers = const [];
-          _message = MotionAccountString.membershipActive;
-          unawaited(_loadValidUntil());
-        } else {
-          _message = MotionAccountString.purchaseNotVerified;
-        }
-      });
-    } catch (_) {
-      // The store may have charged and the server may have recorded it even
-      // though the check failed here: a remembered "no" must not outlive that.
-      widget.account.invalidateMembershipCache();
-      if (!mounted || !_sameUser) return;
+    if (outcome.failed ?? false) {
       setState(() {
         _busy = false;
         _message = MotionAccountString.verificationUnavailable;
       });
+      return;
     }
+    setState(() {
+      _busy = false;
+      if (outcome.verified != null) {
+        _active = true;
+        _offers = const [];
+        _message = MotionAccountString.membershipActive;
+        unawaited(_loadValidUntil());
+      } else {
+        _message = MotionAccountString.purchaseNotVerified;
+      }
+    });
   }
 
   Future<void> _open(Uri uri, MotionAccountString failure) async {

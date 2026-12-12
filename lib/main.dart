@@ -54,6 +54,8 @@ Future<void> main() async {
   try {
     final (runtime, accountConnection) = await initializeMotionAccount();
     bindCameraResourceAdmission(accountConnection.resourceAdmission);
+    // OST-119 (b): the app's single purchase listener lives from launch.
+    accountConnection.startPurchaseListener?.call();
     await themeReady;
     await practiceDisplayReady;
     runApp(
