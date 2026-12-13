@@ -189,7 +189,7 @@
 
 ---
 
-## S3 — Stiller (61)
+## S3 — Stiller (62)
 
 ### M10 Power chord ve palm mute / Power chords and palm mute (12)
 
@@ -242,7 +242,7 @@
 | gtr-s3-m12-11 | Carulli: a short Andantino / Carulli: kısa bir Andantino | Kamu malı bir öğrenci parçasını çalar | Carulli Op. 241'den seçme (8–16 ölçü) · ♩=60 | M | A2+A3 | — | — |
 | gtr-s3-m12-12 | Sixteen-bar fingerstyle piece / On altı ölçülük parmak stili parça | Kalıp, bas ve melodiyi birleştirir | Özgün 16 ölçü · ♩=66 · geçiş | M! | A2+A3 | — | R: j.fingerstyle.finger_arrangement |
 
-### M13 12-bar blues ve shuffle / 12-bar blues and shuffle (11)
+### M13 12-bar blues ve shuffle / 12-bar blues and shuffle (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -257,6 +257,7 @@
 | gtr-s3-m13-09 | Twelve-bar call and response / On iki ölçüde soru cevap | Eşlikle soru-cevap doğaçlar | 12 ölçü · ♩=80 | M | A2+A3 | SE | R: j.intermediate.blues_improv |
 | gtr-s3-m13-10 | Slow blues in twelve-eight / 12/8'de yavaş blues | 12/8 hissini korur | 12 ölçü · ♩.=50 | M | A3+A4 | SE | — |
 | gtr-s3-m13-11 | Blues checkpoint / Blues geçişi | Eşlik ve lead'i bir chorus'ta birleştirir | 12 ölçü eşlik + 12 ölçü lead · ♩=90 shuffle · geçiş | M! | A2+A3+A4 | SE | V: j.independent.melody_final |
+| gtr-s3-m13-12 | Twelve bars in E / E'de on iki ölçü | E'deki 12 ölçülük blues'ta herhangi bir ölçünün akorunu ve üç akor satırını söyler. | Ekranda 6 soruyu yanıtla: numaralı ölçünün akorunu söyle ya da numaralı satırın akor dizisini seç. | D | A0 | — | — |
 
 ### M14 7'li akorlar ve armoni / Seventh chords and harmony (13)
 
@@ -284,9 +285,9 @@
 
 ---
 
-## S4 — Barre, gam, okuma ve kollar (80 yazılan / 61 öğrenci yolu)
+## S4 — Barre, gam, okuma ve kollar (86 yazılan / 61 öğrenci yolu)
 
-### M15 Barre: E-şekli / Barre: E shape (11)
+### M15 Barre: E-şekli / Barre: E shape (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -301,8 +302,9 @@
 | gtr-s4-m15-09 | Partial barres / Kısmi barre'lar | Üst 3–4 telde kısmi barre kullanır | F, G, A (üst 4 tel) ×4 | M | A4 | — | — |
 | gtr-s4-m15-10 | A barre progression / Barre'lı ilerleme | Açık ve barre akoru karıştırır | F–Am–Gm–C 8 ölçü · ♩=70 | M | A3+A4 | SE | — |
 | gtr-s4-m15-11 | E-shape checkpoint / E-şekli geçişi | E-şekli barre'ı ilerlemede akıcı kullanır | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE, G2 | — |
+| gtr-s4-m15-12 | E-shape chord tones / E şeklinin akor notaları | F, G, A ve B köklü E şekli barre akorlarının üç notasını, majör ve minör olarak söyler. | Ekranda 6 soruyu yanıtla: F, Gm, A ya da Bm gibi bir barre akoru simgesinin üç notasını seç. | D | A0 | — | — |
 
-### M16 Barre: A-şekli / Barre: A shape (11)
+### M16 Barre: A-şekli / Barre: A shape (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -317,8 +319,9 @@
 | gtr-s4-m16-09 | Staccato barre accents / Kesik barre vurguları | Barre'ı bırakıp kesik vurgu yapar | 2 ve 4'te kesik akor, sus anında enerji düşüşü · ♩=80 | M | A3 | KL | — |
 | gtr-s4-m16-10 | Transposing with barre shapes / Barre şekilleriyle transpozisyon | İlerlemeyi barre ile yeni tona taşır | I–vi–IV–V üç tonda · ♩=70 | M | A3+A4 | SE | — |
 | gtr-s4-m16-11 | A-shape checkpoint / A-şekli geçişi | İki şekli ilerlemede karıştırır | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE, G2 | — |
+| gtr-s4-m16-12 | Chords I, IV and V in four keys / Dört tonda I, IV ve V akorları | C, D, F ve G majörde I, IV ve V akorlarını söyler. | Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen rakamının işaret ettiği akoru seç. | D | A0 | — | — |
 
-### M17 Majör gam ve pozisyonlar / Major scale and positions (10)
+### M17 Majör gam ve pozisyonlar / Major scale and positions (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -332,8 +335,10 @@
 | gtr-s4-m17-08 | Link two pentatonic areas / İki pentatonik bölgeyi bağla | İki pozisyonu kaydırarak bağlar | Am pentatonik 1→2. pozisyon · ♩=70 | M | A2+A3 | — | R: j.intermediate.pentatonic_link |
 | gtr-s4-m17-09 | A melody in position / Pozisyonda melodi | Pozisyondan çıkmadan melodi çalar | Özgün 8 ölçü · ♩=70 | M | A2+A3 | SE | — |
 | gtr-s4-m17-10 | Major-scale checkpoint / Majör gam geçişi | İki oktav gam ve sekansı çalar | G majör 2 oktav ♩=80 sekizlik + üçlü sekans · geçiş | M! | A2+A3 | KL | — |
+| gtr-s4-m17-11 | Degrees on strings 6 and 5 / 6. ve 5. tellerde dereceler | 6. ve 5. tellerde işaretli bir notanın Sol ve Do majör gamındaki derecesini söyler. | Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. | D | A0 | — | — |
+| gtr-s4-m17-12 | Degrees in D and A / Re ve La majörde dereceler | 4. ve 3. tellerde işaretli bir notanın Re ve La majör gamındaki derecesini söyler. | Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. | D | A0 | — | — |
 
-### M18 Nota okuma: 1. pozisyon / Reading in first position (10)
+### M18 Nota okuma: 1. pozisyon / Reading in first position (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -347,6 +352,8 @@
 | gtr-s4-m18-08 | Sight-reading strategy / Deşifre stratejisi | Tara-say-durma stratejisini uygular | 4 görülmemiş 4 ölçü · ♩=60 | M | A2+A3 | KL | — |
 | gtr-s4-m18-09 | Read and revise a short score / Kısa notayı oku ve düzelt | Nota sonuçlarından tek düzeltme seçip tekrar ölçer | 8 ölçü, ikinci denemede "farklı nota" sayısı azalır | M | A2+A3 | — | V: j.reading.reading_checkpoint |
 | gtr-s4-m18-10 | Sight-reading checkpoint / Deşifre geçişi | Görülmemiş 8 ölçüyü okur | Görülmemiş 8 ölçü · ♩=66 · geçiş | M! | A2+A3 | KL | — |
+| gtr-s4-m18-11 | Key signature names / Donanımdan ton adı | En çok üç diyezli bir donanımdan majör tonu söyler. | Portede 8 soruyu yanıtla: donanımdan majör tonun adını söyle. | D | A0 | — | — |
+| gtr-s4-m18-12 | Natural notes in first position / İlk pozisyonda doğal notalar | İlk pozisyonda, 0–3. perdelerde altı telin doğal notalarını söyler. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
 
 ### M19A Kol A: Akustik / Fingerstyle — Track A: Acoustic / Fingerstyle (18)
 
