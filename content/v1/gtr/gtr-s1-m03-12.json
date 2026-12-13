@@ -1,0 +1,109 @@
+{
+  "id": "gtr-s1-m03-12",
+  "title": {
+    "en": "Notes of the rhythm studies",
+    "tr": "Ritim çalışmalarının notaları"
+  },
+  "goal": {
+    "en": "Names the notes of strings 5 to 2 at frets 0 to 2 that the rhythm studies use.",
+    "tr": "Ritim çalışmalarında kullanılan 5.–2. tellerin 0–2. perde notalarını adlandırır."
+  },
+  "explanation": [
+    {
+      "en": "A rhythm study asks two things: which note, and when. Name the note first.",
+      "tr": "Ritim çalışması iki şey sorar: hangi nota, ne zaman. Önce notanın adını söyle."
+    },
+    {
+      "en": "String 5: A2 open, B2 on fret 2. String 4: D3 open, E3 on fret 2.",
+      "tr": "5. tel: La2 açık, Si2 2. perde. 4. tel: Re3 açık, Mi3 2. perde."
+    },
+    {
+      "en": "String 3: G3 open, A3 on fret 2. String 2: B3 open, C4 on fret 1.",
+      "tr": "3. tel: Sol3 açık, La3 2. perde. 2. tel: Si3 açık, Do4 1. perde."
+    },
+    {
+      "en": "Known names let you keep your eyes on the count and your ears on the pulse.",
+      "tr": "Adını bildiğin notalarda gözün sayımda, kulağın vuruşta kalır."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on a fretboard diagram: name each marked note before you count it.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: işaretli her notayı saymadan önce adlandır."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 8,
+      "params": {
+        "set": "fretboard_natural_notes",
+        "diagram": "fretboard",
+        "strings": [
+          5,
+          4,
+          3,
+          2
+        ],
+        "frets": [
+          0,
+          2
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
+      },
+      "fix": {
+        "en": "Check the string first: fret 2 gives a different name on each string.",
+        "tr": "Önce teli kontrol et: 2. perde her telde farklı ad verir."
+      }
+    },
+    {
+      "error": {
+        "en": "Different note: the neighbouring string.",
+        "tr": "Farklı nota: komşu tel."
+      },
+      "fix": {
+        "en": "Read the string number on the diagram, then the fret.",
+        "tr": "Şemada önce tel numarasını, sonra perdeyi oku."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Work on two strings at a time, then add the next two.",
+    "tr": "Bir seferde iki telle çalış, sonra sıradaki ikisini ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

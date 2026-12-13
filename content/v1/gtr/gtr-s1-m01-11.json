@@ -1,0 +1,111 @@
+{
+  "id": "gtr-s1-m01-11",
+  "title": {
+    "en": "Open strings and the first fret",
+    "tr": "Açık teller ve 1. perde"
+  },
+  "goal": {
+    "en": "Names the open strings and the notes at fret 1 on a fretboard diagram.",
+    "tr": "Açık telleri ve 1. perdedeki notaları klavye şemasında adlandırır."
+  },
+  "explanation": [
+    {
+      "en": "Read the open strings from the thickest to the thinnest: E2 A2 D3 G3 B3 E4.",
+      "tr": "Açık telleri en kalından en inceye oku: Mi2 La2 Re3 Sol3 Si3 Mi4."
+    },
+    {
+      "en": "The thickest string is string 6; the thinnest is string 1.",
+      "tr": "En kalın tel 6. teldir; en ince tel 1. teldir."
+    },
+    {
+      "en": "Fret 1 raises each open string by a semitone: string 6 gives F2, string 2 gives C4, string 1 gives F4.",
+      "tr": "1. perde her açık teli yarım ses yükseltir: 6. tel Fa2, 2. tel Do4, 1. tel Fa4 verir."
+    },
+    {
+      "en": "The notes between E and F, and between B and C, sit on neighbouring frets.",
+      "tr": "Mi ile Fa, Si ile Do arasındaki notalar komşu perdelerdedir."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on a fretboard diagram: name each marked note.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: işaretli her notayı adlandır."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 8,
+      "params": {
+        "set": "fretboard_natural_notes",
+        "diagram": "fretboard",
+        "strings": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "frets": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
+      },
+      "fix": {
+        "en": "Check string 6 and string 1: fret 1 is F, not F sharp.",
+        "tr": "6. teli ve 1. teli kontrol et: 1. perde Fa'dır, Fa diyez değil."
+      }
+    },
+    {
+      "error": {
+        "en": "Different note: the right name on another string.",
+        "tr": "Farklı nota: doğru ad, başka tel."
+      },
+      "fix": {
+        "en": "Count the strings from the thinnest: string 1 is E4.",
+        "tr": "Telleri en incesinden say: 1. tel Mi4'tür."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Work on the open strings only, then add fret 1.",
+    "tr": "Yalnız açık tellerle çalış, sonra 1. perdeyi ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

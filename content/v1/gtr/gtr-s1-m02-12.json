@@ -1,0 +1,110 @@
+{
+  "id": "gtr-s1-m02-12",
+  "title": {
+    "en": "Neck map: strings 4 to 1",
+    "tr": "Sap haritası: 4.–1. teller"
+  },
+  "goal": {
+    "en": "Names the natural notes on strings 4 to 1 up to fret 3 and finds them on the neck.",
+    "tr": "4.–1. tellerde 3. perdeye kadar doğal notaları adlandırır ve sapta bulur."
+  },
+  "explanation": [
+    {
+      "en": "String 4: D3 open, E3 on fret 2, F3 on fret 3.",
+      "tr": "4. tel: Re3 açık, Mi3 2. perde, Fa3 3. perde."
+    },
+    {
+      "en": "String 3: G3 open, A3 on fret 2.",
+      "tr": "3. tel: Sol3 açık, La3 2. perde."
+    },
+    {
+      "en": "String 2: B3 open, C4 on fret 1, D4 on fret 3.",
+      "tr": "2. tel: Si3 açık, Do4 1. perde, Re4 3. perde."
+    },
+    {
+      "en": "String 1: E4 open, F4 on fret 1, G4 on fret 3.",
+      "tr": "1. tel: Mi4 açık, Fa4 1. perde, Sol4 3. perde."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on a fretboard diagram: name the marked note, or tap where a named note is.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı söylenen notanın yerine dokun."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 8,
+      "params": {
+        "set": "fretboard_natural_notes",
+        "diagram": "fretboard",
+        "strings": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "frets": [
+          0,
+          3
+        ],
+        "bothDirections": true
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
+      },
+      "fix": {
+        "en": "Check B to C and E to F: they sit on neighbouring frets.",
+        "tr": "Si–Do ve Mi–Fa'yı kontrol et: komşu perdelerdedir."
+      }
+    },
+    {
+      "error": {
+        "en": "Different note: the right fret on the other string.",
+        "tr": "Farklı nota: doğru perde, diğer tel."
+      },
+      "fix": {
+        "en": "Say the string name first, then the fret. String 1 is the thinnest.",
+        "tr": "Önce telin adını, sonra perdeyi söyle. 1. tel en ince teldir."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Work on strings 4 and 3 only, then add strings 2 and 1.",
+    "tr": "Yalnız 4. ve 3. telle çalış, sonra 2. ve 1. teli ekle."
+  },
+  "minutes": 6,
+  "expertPending": true
+}
