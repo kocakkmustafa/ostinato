@@ -137,6 +137,9 @@ fn run(case: &Value) -> Value {
                 i["heardEvents"].as_i64().unwrap(),
             )
         }),
+        "is_valid_goal" => json!({
+            "valid": WeeklyGoalRules::default().is_valid_goal(i["sessions"].as_i64().unwrap())
+        }),
         "day_parse" => match LocalDay::parse(i["value"].as_str().unwrap()) {
             Ok(d) => json!({
                 "ok": true,
@@ -165,9 +168,23 @@ fn run(case: &Value) -> Value {
 }
 
 #[test]
-fn weekly_goal_vectors_have_at_least_twenty_cases_with_unique_ids() {
+fn weekly_goal_vectors_have_exact_case_counts_with_unique_ids() {
     let cases = load_cases();
-    assert!(cases.len() >= 20, "only {} cases", cases.len());
+    assert_eq!(cases.len(), 90, "total cases");
+    let mut per_fn = std::collections::BTreeMap::new();
+    for c in &cases {
+        *per_fn.entry(c["fn"].as_str().unwrap()).or_insert(0usize) += 1;
+    }
+    let want = std::collections::BTreeMap::from([
+        ("day_parse", 26usize),
+        ("entry_parse", 19),
+        ("evaluate", 25),
+        ("goal_for_week", 3),
+        ("is_valid_goal", 11),
+        ("qualifies", 3),
+        ("week_start", 3),
+    ]);
+    assert_eq!(per_fn, want, "cases per fn");
     let mut ids: Vec<&str> = cases.iter().map(|c| c["id"].as_str().unwrap()).collect();
     ids.sort_unstable();
     ids.dedup();

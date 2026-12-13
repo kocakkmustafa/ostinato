@@ -6323,6 +6323,712 @@
    "expect": 0.25
   },
   {
+   "id": "score-85",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "É4",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-86",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "É4 q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-87",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q́",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-88",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "𝄞 q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-89",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "😀 q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-90",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E2 😀 F2",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-91",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "İ q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-92",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "ı q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-93",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "i̇ q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-94",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "İm q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-95",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-96",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-97",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q　q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-98",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "﻿q q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-99",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q​q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-100",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-101",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "   ",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-102",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "\t\n",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-103",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q\nq",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-104",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Ｅ2 q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-105",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E２ q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-106",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "１ ２",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-107",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "١ ٢",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-108",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "３/４: q q q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-109",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "K q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-110",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "ſ q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-111",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Ç q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-112",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "C♯́4",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-113",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "A♭😀",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-114",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "音 q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-115",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "3/4: q q q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 3,
+    "total_beats": 3.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "onset",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-116",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q ｜ q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-117",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "5’ q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-118",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q~😀",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-119",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "ﬁ q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-120",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E5 q",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-121",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "İm q",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-122",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Am q",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-123",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Ａm q",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-124",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "A5 q",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-125",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "A5́ q",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
    "id": "marks",
    "kind": "marks",
    "input": {},
