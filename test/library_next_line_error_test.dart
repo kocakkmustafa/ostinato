@@ -46,6 +46,7 @@ void main() {
 
     var calls = 0;
     debugNextLessonLoader = (course, accountId) async {
+      if (course != 'gtr') return null;
       calls++;
       if (calls == 1) throw StateError('boom');
       return first;
