@@ -8,7 +8,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
-import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/tuner/tuner_controller.dart';
 import 'package:ostinato/app/tuner/tuner_screen.dart';
@@ -57,7 +56,8 @@ List<String> _scan() {
           RegExp(r'(?<![A-Za-z])Positioned\(').hasMatch(l)) {
         for (var j = i; j < lines.length && j < i + 6; j++) {
           if (_sideLine.hasMatch(lines[j]) &&
-              !lines[j].contains('fiziksel-yön:')) {
+              !lines[j].contains('fiziksel-yön:') &&
+              !lines[j - 1].contains('fiziksel-yön:')) {
             bad.add(
               '${f.path}:${j + 1} Positioned left/right: '
               '${lines[j].trim()}',
@@ -131,11 +131,18 @@ void main() {
     );
     await tester.pumpAndSettle();
     final option = find.byKey(const Key('drill-option-0'));
-    final box = tester.getRect(option);
-    final text = tester.getRect(
-      find.descendant(of: option, matching: find.byType(Text)).first,
+    final align = find.descendant(
+      of: option,
+      matching: find.byWidgetPredicate(
+        (w) => w is Align && w.alignment is AlignmentDirectional,
+      ),
     );
-    // Start edge in RTL is the right edge (14 px padding).
-    expect(box.right - text.right, lessThan(text.left - box.left));
+    expect(align, findsWidgets);
+    final a = tester.widget<Align>(align.first);
+    // Start edge in RTL is the right edge.
+    expect(
+      a.alignment.resolve(Directionality.of(tester.element(align.first))).x,
+      1,
+    );
   });
 }

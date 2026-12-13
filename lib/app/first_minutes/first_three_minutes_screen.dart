@@ -622,7 +622,7 @@ class _BeatGrid extends StatelessWidget {
     final reach = slot / 2 - 14;
     return <Widget>[
       Positioned(
-        left: center - 7,
+        left: center - 7, // fiziksel-yön: zaman ekseni
         top: 21,
         child: Container(
           key: Key('fm-beat-dot-$i'),
@@ -637,6 +637,7 @@ class _BeatGrid extends StatelessWidget {
       ),
       if (dev != null)
         Positioned(
+          // fiziksel-yön: erken/geç ekseni soldan sağa
           left: center - 11 + (dev / halfBeatMs).clamp(-1.0, 1.0) * reach,
           top: 17,
           child: Container(

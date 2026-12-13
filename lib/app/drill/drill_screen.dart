@@ -371,7 +371,7 @@ class DrillScreenState extends State<DrillScreen> {
     return OutlinedButton(
       key: Key('drill-option-$i'),
       style: OutlinedButton.styleFrom(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         side: border == null ? null : BorderSide(color: border, width: 2),
         // Answered options stay readable: the result is shown on them.

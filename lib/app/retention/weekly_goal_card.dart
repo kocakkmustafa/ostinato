@@ -206,7 +206,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                 ),
                 for (var i = 0; i < status.goal; i++)
                   Padding(
-                    padding: const EdgeInsets.only(left: 5),
+                    padding: const EdgeInsetsDirectional.only(start: 5),
                     child: ExcludeSemantics(
                       child: Icon(
                         i < status.credit
