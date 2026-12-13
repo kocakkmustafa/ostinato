@@ -28,10 +28,10 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  supabase_flutter: 2.17.2
+  supabase_flutter: 2.18.4
   # Ostinato membership page: manage-in-store, terms and privacy links (the
   # same links Core's membership page opens; already resolved via Core).
-  url_launcher: 6.3.2
+  url_launcher: 6.3.3
   intl: 0.20.3
   flutter:
     sdk: flutter
@@ -42,7 +42,7 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_account
-      ref: 387b182f8b37074fcbf8ef6182d3b09d8162245e
+      ref: 3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c
   ostinato_posture:
     path: packages/ostinato_posture
   # OST-P0-002 (2026-08-19): şimdiye kadar `ostinato_audio` yalnız KENDİ
@@ -59,25 +59,25 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_core
-      ref: 387b182f8b37074fcbf8ef6182d3b09d8162245e
+      ref: 3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c
   # Flutter bundle bytes are checked by the same pinned Core content contract.
   # Production manifests and media playback remain separate acceptance gates.
   motion_content:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_content
-      ref: 387b182f8b37074fcbf8ef6182d3b09d8162245e
+      ref: 3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c
   motion_camera:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
-      ref: 387b182f8b37074fcbf8ef6182d3b09d8162245e
+      ref: 3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c
       path: packages/motion_camera
   # Core R1+ lesson lock (isLessonUnlocked); same pin as motion_account.
   motion_entitlements:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_entitlements
-      ref: 387b182f8b37074fcbf8ef6182d3b09d8162245e
+      ref: 3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c
 
   # Microphone permission (privacy-critical path): exact pin (OST-223).
   # 13.0.2 pulls permission_handler_android >=14.1.0, where Android `status`

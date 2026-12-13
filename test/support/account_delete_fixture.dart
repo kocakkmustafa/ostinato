@@ -68,6 +68,13 @@ final class AccountDeleteTransport {
   final List<String> permanentReceiptQueries = [];
   bool aliceUserMissing = false;
 
+  /// The fixture's Auth client, so the refresh endpoint can echo its session.
+  SupabaseClient? client;
+
+  /// Scripted answer of the refresh endpoint (user id, access token); null
+  /// echoes the client's current session.
+  (String, String)? refreshAs;
+
   /// Parental consent edge function (ADR-008): every request body is kept so
   /// tests can prove a call was or was not made; the answer is configurable.
   final List<Map<String, dynamic>> consentRequests = [];
@@ -127,7 +134,19 @@ final class AccountDeleteTransport {
       if (request.url.queryParameters['grant_type'] == 'password') {
         return _json(jsonDecode(_session(signInUserId, signInAccessToken)));
       }
-      return _json(jsonDecode(_session(aliceUuid, 'A-refreshed')));
+      // Core refreshes the session before every deletion (OST-093). Unless a
+      // test scripts the refresh, the endpoint echoes the current session, so
+      // the deletion keeps the same user and token it started with.
+      final scripted = refreshAs;
+      if (scripted != null) {
+        return _json(jsonDecode(_session(scripted.$1, scripted.$2)));
+      }
+      final current = client?.auth.currentSession;
+      return _json(
+        jsonDecode(
+          _session(current?.user.id ?? aliceUuid, current?.accessToken ?? 'A-refreshed'),
+        ),
+      );
     }
     if (request.url.path.endsWith('/motion_profiles')) return _json(<Object>[]);
     // Core 5832031 account page age read: a declared adult without consent row.
@@ -253,6 +272,7 @@ final class AccountDeleteFixture {
       authOptions: const AuthClientOptions(autoRefreshToken: false),
       httpClient: MockClient(transport.handle),
     );
+    transport.client = client;
     final root =
         supportRoot ??
         await Directory.systemTemp.createTemp('ostinato-delete-owner-');

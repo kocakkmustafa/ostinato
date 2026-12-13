@@ -88,7 +88,7 @@ void main() {
   }
 
   Future<void> openDeleteDialog(WidgetTester tester) async {
-    final entry = find.text('Delete Motion account');
+    final entry = find.text('Delete Yula Lab account');
     await tester.ensureVisible(entry);
     await tester.pumpAndSettle();
     await tester.tap(entry);

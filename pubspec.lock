@@ -323,18 +323,18 @@ packages:
     dependency: transitive
     description:
       name: functions_client
-      sha256: "931e822688d2e97867b2300e2fdbb08c9db73f8653fc83efc7a259d2e0cca769"
+      sha256: c1f35999ca87c3e88be50543bcc8004a1c1f1838a357f2051d4a641ecea1ecdb
       url: "https://pub.dev"
     source: hosted
-    version: "2.7.1"
+    version: "2.7.2"
   gotrue:
     dependency: transitive
     description:
       name: gotrue
-      sha256: cd73a6de4198baca71341177bed233673d7965aca2a0257ab5561feb2abdaf59
+      sha256: cca816226824160e40d149816fd89740cc64dda1eaa3d9161e334330b18bba89
       url: "https://pub.dev"
     source: hosted
-    version: "2.27.2"
+    version: "2.27.3"
   gtk:
     dependency: transitive
     description:
@@ -535,8 +535,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_account"
-      ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
-      resolved-ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
+      ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
+      resolved-ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.9.0"
@@ -544,8 +544,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_camera"
-      ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
-      resolved-ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
+      ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
+      resolved-ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.4.0"
@@ -553,8 +553,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_content"
-      ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
-      resolved-ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
+      ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
+      resolved-ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.1.0"
@@ -562,8 +562,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_core"
-      ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
-      resolved-ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
+      ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
+      resolved-ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.13.0"
@@ -571,8 +571,8 @@ packages:
     dependency: "direct main"
     description:
       path: "packages/motion_entitlements"
-      ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
-      resolved-ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
+      ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
+      resolved-ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.4.0"
@@ -580,8 +580,8 @@ packages:
     dependency: transitive
     description:
       path: "packages/motion_platform_signals"
-      ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
-      resolved-ref: "387b182f8b37074fcbf8ef6182d3b09d8162245e"
+      ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
+      resolved-ref: "3207e36c03ec66ddf7a16ad5a2c7a4a2c6ee8c9c"
       url: "https://github.com/kocakkmustafa/motion-core.git"
     source: git
     version: "0.3.0"
@@ -771,10 +771,10 @@ packages:
     dependency: transitive
     description:
       name: postgrest
-      sha256: b7f957273ba6a1c26cefa987ac524f4138e9ab7542fbb9e6abdfddacb9895a21
+      sha256: f1266a1222edcd4f63951e979c788bd5d5598c8f31a9d1ee9c27a101e8e799bd
       url: "https://pub.dev"
     source: hosted
-    version: "2.9.1"
+    version: "2.9.2"
   process:
     dependency: transitive
     description:
@@ -795,10 +795,10 @@ packages:
     dependency: transitive
     description:
       name: realtime_client
-      sha256: ff731ce21fd775e0d7accfb1eaccdcf47b687610720822ba8b9fd8f5bccb2bd9
+      sha256: "2ef680d83ba2c0f76019d16194ca7067fa2458b2d4091b52323a9ca4a964fd40"
       url: "https://pub.dev"
     source: hosted
-    version: "2.13.0"
+    version: "2.13.2"
   record_use:
     dependency: transitive
     description:
@@ -888,10 +888,10 @@ packages:
     dependency: transitive
     description:
       name: storage_client
-      sha256: b16aaaadcef812fda31fca056f50fb3485afe64f94e5d537d30f485ed55dec5e
+      sha256: b951281b8e2b293460f0e6cc4e866f2546681390f0e37d24fbbd7b4a0deb27a3
       url: "https://pub.dev"
     source: hosted
-    version: "2.8.0"
+    version: "2.8.1"
   stream_channel:
     dependency: transitive
     description:
@@ -920,10 +920,10 @@ packages:
     dependency: transitive
     description:
       name: supabase
-      sha256: "0645becf76f49d2633d8ec9bfd78ab98dce42de6899da8fa1f069c2c836d5d23"
+      sha256: c8ecf972d446f45aaf9431920d8d55e6b404d40a6b0a94549665585ac0cf6fd6
       url: "https://pub.dev"
     source: hosted
-    version: "2.16.1"
+    version: "2.16.6"
   supabase_common:
     dependency: transitive
     description:
@@ -936,10 +936,10 @@ packages:
     dependency: "direct main"
     description:
       name: supabase_flutter
-      sha256: "26eb3d3b71bcc5651551e64d6b131ba929ea261998570bbcc90356b1b42fd532"
+      sha256: f2a0ff65de991c69c1c9a9966aa6c6b358cc543733774dad8c61cf9fdd586af5
       url: "https://pub.dev"
     source: hosted
-    version: "2.17.2"
+    version: "2.18.4"
   sync_http:
     dependency: transitive
     description:
@@ -984,10 +984,10 @@ packages:
     dependency: "direct main"
     description:
       name: url_launcher
-      sha256: f6a7e5c4835bb4e3026a04793a4199ca2d14c739ec378fdfe23fc8075d0439f8
+      sha256: e8cc955c97e06df9879140a1fe301f3d493f01b7c62dec7f46834be31d7e9fda
       url: "https://pub.dev"
     source: hosted
-    version: "6.3.2"
+    version: "6.3.3"
   url_launcher_android:
     dependency: transitive
     description:
@@ -1156,10 +1156,10 @@ packages:
     dependency: transitive
     description:
       name: yet_another_json_isolate
-      sha256: eaa26beb5990b25a49d942374fd5a0c5aa67a837e03b14b4c26134aaa1ed01a9
+      sha256: f0d2984665cebe98832b0a1de9ad54835f1eff12907981e944a85bde18a94d6c
       url: "https://pub.dev"
     source: hosted
-    version: "2.1.1"
+    version: "2.1.2"
 sdks:
   dart: ">=3.13.0 <4.0.0"
   flutter: ">=3.44.0"
