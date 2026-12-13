@@ -468,7 +468,8 @@ Future<V1Lesson?> Function(String course, String? accountId)?
 debugNextLessonLoader;
 
 /// Gitar (ve kulak eğitimi) kartının alt satırı: açılan ilk geçilmemiş ders.
-/// Katalog veya kayıt okunamazsa yalnız "… açık" satırı kalır.
+/// Katalog veya kayıt okunamazsa "… açık" satırı kalır ve altında görünür bir
+/// hata satırı ile "Yeniden dene" düğmesi çıkar (YENİ-32a).
 class _MeasuredNextLine extends StatefulWidget {
   const _MeasuredNextLine({required this.color, this.course = 'gtr'});
   final Color color;
