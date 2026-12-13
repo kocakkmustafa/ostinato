@@ -1,11 +1,13 @@
 // YENİ-31: mantıksal yön kapısı. `lib/` içinde fiziksel sol/sağ kullanımı ve
-// 12 sp altı sabit yazı boyutu 0 olmalı; gerçekten fiziksel olan satır
+// doğrudan `fontSize:` ile verilen 12 sp altı sabit yazı boyutu 0 olmalı
+// (`monoText/hankenText(size:)` yardımcıları ayrı tavanla sayılır); gerçekten fiziksel olan satır
 // (ölçek/zaman ekseni gibi) satır sonunda `fiziksel-yön:` yorumu taşır,
 // porteye göre ölçeklenen glif `boyut-yok:` yorumu taşır. Kapıyı yalnız
 // sıkılaştırın: izin satırı eklemek gerekçe ister.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
@@ -23,6 +25,7 @@ final _onlySide = RegExp(r'EdgeInsets\.only\([^)]*\b(left|right)\s*:');
 final _textAlign = RegExp(r'TextAlign\.(left|right)\b');
 final _fromLtrb = RegExp(r'EdgeInsets\.fromLTRB\(\s*([^,]+),[^,]+,\s*([^,]+),');
 final _smallFont = RegExp(r'fontSize:\s*([0-9]|1[01])(\.[0-9]+)?\b');
+final _physicalAlignmentCtor = RegExp(r'(?<![A-Za-z])Alignment\(');
 final _sideLine = RegExp(r'^\s*(left|right)\s*:');
 
 List<String> _scan() {
@@ -38,7 +41,8 @@ List<String> _scan() {
       final where = '${f.path}:${i + 1}';
       final physicalOk = l.contains('fiziksel-yön:');
       if (!physicalOk &&
-          (_physicalAlignment.hasMatch(l) ||
+          (_physicalAlignmentCtor.hasMatch(l) ||
+              _physicalAlignment.hasMatch(l) ||
               _onlySide.hasMatch(l) ||
               _textAlign.hasMatch(l))) {
         bad.add('$where fiziksel yön: ${l.trim()}');
@@ -70,9 +74,50 @@ List<String> _scan() {
   return bad;
 }
 
+/// Yardımcı çağrılarında (`monoText`, `hankenText`) 12 sp altı boyut sayısı.
+/// `size:` verilmeyen `monoText()` varsayılanı 9.5'tir ve sayılır. TAVAN:
+/// artarsa kırmızı; azalması serbest, o zaman tavan da düşürülür.
+const int _helperSmallSizeCeiling = 56;
+
+int _helperSmallSizeCount() {
+  final call = RegExp(r'\b(monoText|hankenText)\(');
+  final size = RegExp(r'\bsize:\s*([0-9]+(?:\.[0-9]+)?)');
+  var n = 0;
+  final files = Directory('lib')
+      .listSync(recursive: true)
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.dart'));
+  for (final f in files) {
+    if (f.path.endsWith('ostinato_theme.dart')) continue; // tanımlar
+    final src = f.readAsStringSync();
+    for (final m in call.allMatches(src)) {
+      var depth = 1;
+      var i = m.end;
+      while (i < src.length && depth > 0) {
+        final c = src[i];
+        if (c == '(') depth++;
+        if (c == ')') depth--;
+        i++;
+      }
+      final args = src.substring(m.end, i - 1);
+      final sz = size.firstMatch(args);
+      if (sz != null) {
+        if (double.parse(sz.group(1)!) < 12) n++;
+      } else if (m.group(1) == 'monoText') {
+        n++; // varsayılan 9.5
+      }
+    }
+  }
+  return n;
+}
+
 void main() {
-  test('lib/ has no physical direction and no fixed font below 12 sp', () {
+  test('lib/ has no physical direction and no direct fixed font < 12 sp', () {
     expect(_scan(), isEmpty);
+  });
+
+  test('helper-sized text below 12 sp never grows past the ceiling', () {
+    expect(_helperSmallSizeCount(), lessThanOrEqualTo(_helperSmallSizeCeiling));
   });
 
   testWidgets('tuner: the trace kicker starts at the start edge in RTL', (
@@ -131,18 +176,21 @@ void main() {
     );
     await tester.pumpAndSettle();
     final option = find.byKey(const Key('drill-option-0'));
-    final align = find.descendant(
-      of: option,
-      matching: find.byWidgetPredicate(
-        (w) => w is Align && w.alignment is AlignmentDirectional,
+    final box = tester.getRect(option);
+    final text = find.descendant(of: option, matching: find.byType(RichText));
+    final para = tester.renderObject<RenderParagraph>(text.first);
+    final glyphs = para.getBoxesForSelection(
+      TextSelection(
+        baseOffset: 0,
+        extentOffset: para.text.toPlainText().length,
       ),
     );
-    expect(align, findsWidgets);
-    final a = tester.widget<Align>(align.first);
-    // Start edge in RTL is the right edge.
-    expect(
-      a.alignment.resolve(Directionality.of(tester.element(align.first))).x,
-      1,
-    );
+    final topLeft = para.localToGlobal(Offset.zero);
+    final left =
+        topLeft.dx + glyphs.map((b) => b.left).reduce((a, b) => a < b ? a : b);
+    final right =
+        topLeft.dx + glyphs.map((b) => b.right).reduce((a, b) => a > b ? a : b);
+    // RTL: the text hugs the right (start) edge, far from the left edge.
+    expect(box.right - right, lessThan(left - box.left));
   });
 }
