@@ -65,15 +65,87 @@ class ScreenStateTable(unittest.TestCase):
                 txt = (ROOT / row["dosya"]).read_text(encoding="utf-8")
                 self.assertIsNone(NET.search(txt), f"{name}: ağ kalıbı var, çevrimdışı YOK geçersiz")
 
+    # --- Derinlik: yol dizgesinden TÜRETİLİR (elle tamsayı kaynak değil) ---
+    # Tanım: "menü derinliği" = kök yüzeyden ayar/gezinme menüsüyle ulaşılan (tür kök/menü)
+    # ekranların kökten adım sayısı, tavan 3. "Görev akışı" = bir derse/akışa girdikten sonraki
+    # adımlar (tür akış); gerçek derinlik yazılır, tavan YOK, yalnız türetilmiş değer doğru olmalı.
+    def _depth(self, name, row):
+        segs = [x.strip() for x in row["yol"].split(">")]
+        self.assertTrue(all(segs), f"{name}: yol boş parça")
+        self.assertNotIn("...", row["yol"], f"{name}: yol eksiksiz yazılmalı")
+        return len(segs) - 1
+
+    def test_depth_derived_from_path(self):
+        for name, row in _load().items():
+            d = self._depth(name, row)
+            if "derinlik" in row:
+                self.assertEqual(row["derinlik"], d, f"{name}: yazılı derinlik != yoldan türetilen")
+            if "girişDerinliği" in row:
+                self.fail(f"{name}: elle girişDerinliği yasak; yoldan türetilir")
+
     def test_menu_depth_at_most_three(self):
         for name, row in _load().items():
             self.assertIn(row["tür"], ("kök", "menü", "akış"), name)
-            self.assertIsInstance(row["derinlik"], int, name)
-            if row["tür"] != "akış":
-                self.assertLessEqual(row["derinlik"], MAX_MENU_DEPTH, f"{name} menü derinliği")
+            if row["tür"] in ("kök", "menü"):
+                self.assertLessEqual(self._depth(name, row), MAX_MENU_DEPTH, f"{name} menü derinliği")
+
+    def test_root_rows_equal_candidate_root_surfaces(self):
+        roots = set(json.loads(CANDS.read_text(encoding="utf-8"))["rootSurfaces"])
+        kok = {n for n, r in _load().items() if r["tür"] == "kök"}
+        self.assertEqual(kok, roots, "tür=kök kümesi != candidates rootSurfaces")
+        for n in kok:
+            self.assertEqual(self._depth(n, _load()[n]), 0, f"{n}: kök derinliği 0 olmalı")
+
+    def test_paths_start_at_root_and_parent_depth_consistent(self):
+        rows = _load()
+        kok_adlari = {n.removesuffix("Screen") for n, r in rows.items() if r["tür"] == "kök"}
+        by_path = {}
+        for n, r in rows.items():
+            by_path.setdefault(r["yol"], []).append(n)
+        for n, r in rows.items():
+            segs = [x.strip() for x in r["yol"].split(">")]
+            self.assertIn(segs[0], kok_adlari, f"{n}: yol bir kök yüzeyle başlamalı")
+            if r["tür"] == "akış":
+                parent = " > ".join(segs[:-1])
+                self.assertIn(parent, by_path, f"{n}: akış satırının üst ekranı tabloda yok")
+                pd = self._depth(by_path[parent][0], rows[by_path[parent][0]])
+                self.assertEqual(self._depth(n, r), pd + 1, f"{n}: derinlik != üst+1")
+
+    def test_flow_attached_to_flow_start(self):
+        starts = set(json.loads(TABLE.read_text(encoding="utf-8"))["akışBaşlangıçları"])
+        self.assertTrue(starts, "akışBaşlangıçları boş")
+        for n, r in _load().items():
+            segs = {x.strip() for x in r["yol"].split(">")}
+            if r["tür"] == "akış":
+                self.assertTrue(segs & starts, f"{n}: akış yolu bir ders/akış başlangıcına bağlanmıyor")
             else:
-                # Akış adımı bir menü ekranından <=3 dokunuşla BAŞLAR; sonrası içerik derinliğidir.
-                self.assertLessEqual(row["girişDerinliği"], MAX_MENU_DEPTH, f"{name} akış girişi")
+                self.assertNotIn(r["tür"], ("akış",))
+
+    def test_menu_rows_not_under_flow_start_escape(self):
+        # menü ekranı "akış" etiketiyle kaçamasın: akış etiketli satırın yolu, tür=menü bir
+        # satırın yoluyla aynı olamaz (aynı ekran iki sınıfta olamaz).
+        menu_paths = {r["yol"] for r in _load().values() if r["tür"] in ("kök", "menü")}
+        for n, r in _load().items():
+            if r["tür"] == "akış":
+                self.assertNotIn(r["yol"], menu_paths, f"{n}: menü yoluyla çakışan akış")
+
+    def test_md_matches_derived(self):
+        md = (ROOT / "docs" / "gates" / "ekran-durum-tablosu.md").read_text(encoding="utf-8")
+        self.assertNotIn("Yönetim kararı", md, "kaynaksız gerekçe")
+        rows = _load()
+        md_rows = {}
+        for line in md.splitlines():
+            c = [x.strip() for x in line.strip().strip("|").split("|")]
+            if line.startswith("|") and c[0] in rows:
+                md_rows[c[0]] = c
+        self.assertEqual(sorted(md_rows), sorted(rows), "md tablosu satırları != json")
+        for n, r in rows.items():
+            c = md_rows[n]
+            d = str(self._depth(n, r))
+            self.assertEqual(c[1], r["tür"], n)
+            menu_col, flow_col = (d, "-") if r["tür"] != "akış" else ("-", d)
+            self.assertEqual((c[2], c[3]), (menu_col, flow_col), f"{n}: md derinlik sütunları")
+            self.assertEqual(c[4], r["yol"], f"{n}: md yol")
 
 
 if __name__ == "__main__":
