@@ -7,6 +7,7 @@ import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/screens/review_copy_tr.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/session_store.dart';
+
 import 'support/localized_widget_ready.dart';
 
 void main() {
@@ -311,6 +312,33 @@ void main() {
         DateTime(now.year, now.month, now.day + 1, 12),
       );
       expect(line, startsWith('Bugün daha önce'));
+    });
+  });
+
+  group('YENİ-32b: the last-session read failure is visible', () {
+    testWidgets('a failing previous-session loader shows an honest error', (
+      WidgetTester tester,
+    ) async {
+      await show(
+        tester,
+        'guitar',
+        const SessionSummary(
+          elapsedSeconds: 30,
+          sampleCount: 100,
+          outCount: 10,
+          history: <double>[3.0],
+        ),
+        previousSession: Future<PersistedSession?>(
+          () => throw StateError('boom'),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(
+        find.byKey(const Key('review-last-session-error')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('review-last-session-note')), findsNothing);
+      expect(find.byKey(const Key('review-measured-body')), findsOneWidget);
     });
   });
 }

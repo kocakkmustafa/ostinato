@@ -329,6 +329,41 @@ class ReviewScreenRoute extends StatelessWidget {
                         BuildContext context,
                         AsyncSnapshot<PersistedSession?> snapshot,
                       ) {
+                        if (snapshot.hasError) {
+                          // YENİ-32b: okuma hatası sessizce gizlenmez; bu
+                          // oturumun sonucu etkilenmediği dürüstçe söylenir.
+                          final String message = localized(
+                            context,
+                            'Couldn’t read your previous session. '
+                                'This session’s result is not affected.',
+                            'Önceki oturum okunamadı. '
+                                'Bu oturumun sonucu etkilenmedi.',
+                          );
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 16),
+                            child: Semantics(
+                              container: true,
+                              liveRegion: true,
+                              label: message,
+                              child: ExcludeSemantics(
+                                child: Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    color: p.controlSurface,
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(color: p.controlBorder),
+                                  ),
+                                  child: Text(
+                                    message,
+                                    key: const Key('review-last-session-error'),
+                                    style: hankenText(size: 13.5, height: 1.5),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        }
                         final PersistedSession? prev = snapshot.data;
                         if (prev == null) return const SizedBox.shrink();
                         return Column(
