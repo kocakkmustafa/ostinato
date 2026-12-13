@@ -333,7 +333,8 @@ def store_listing_texts(root: Path) -> dict[Path, str]:
                 pieces += [text[last:m.start()], str(new)]
                 last = m.end()
                 i += 1
-            holder[name] = ''.join(pieces) + text[last:]
+            new_text = ''.join(pieces) + text[last:]
+            holder[name] = vs.pl_plural_fix(new_text) if path.name == 'listing.pl.json' else new_text
         errors = vs.check_listing(listing, measured, path.name)
         if errors:
             raise ToolError('\n'.join(errors))

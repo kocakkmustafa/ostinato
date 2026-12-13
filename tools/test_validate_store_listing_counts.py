@@ -182,8 +182,8 @@ class StoreListingCountsTest(unittest.TestCase):
 
     def test_pl_wrong_plural_is_red_only_for_pl(self):
         listing = copy.deepcopy(good_listing())
-        listing['appStore']['promotionalText'] = '283 lekcje i 7 testów poziomu: gitara.'
-        listing['description'] = listing['description'].replace('283 lessons', '283 lekcje')
+        listing['appStore']['promotionalText'] = '285 lekcje i 7 testów poziomu: gitara.'
+        listing['description'] = listing['description'].replace('283 lessons', '285 lekcje')
         pl = gate.check_listing(listing, MEASURED, 'pl')
         self.assertTrue(any('lekcji' in e for e in pl), pl)
         self.assertFalse(any('lekcji' in e for e in gate.check_listing(listing, MEASURED, 'de')))
