@@ -105,13 +105,14 @@ struct Worst {
 }
 
 fn run_row(
+    t: &Value,
     row: &Value,
     inputs: &std::collections::HashMap<String, (i64, Vec<f64>)>,
 ) -> Result<TunerResult, TunerError> {
     let (sr, x) = inputs.get(row["input"].as_str().unwrap()).unwrap();
     assert_eq!(*sr, row["sampleRate"].as_i64().unwrap(), "{}", label(row));
     let tuner = PreciseTuner::new(
-        profile_of(&row["profile"]),
+        profile_of(&t["profiles"][row["profile"].as_str().unwrap()]),
         row["referenceA4Hz"].as_f64().unwrap(),
     );
     tuner.measure(
@@ -207,7 +208,7 @@ fn golden_rows_match_dart_within_row_tolerances() {
             "{what}: Dart fırlattı: {}",
             row["result"]
         );
-        let got = run_row(row, &inputs).unwrap_or_else(|e| panic!("{what}: Rust hata {e:?}"));
+        let got = run_row(&t, row, &inputs).unwrap_or_else(|e| panic!("{what}: Rust hata {e:?}"));
         match (&got, &row["result"]) {
             (TunerResult::Refused(r), want) => {
                 assert_eq!(
@@ -285,7 +286,11 @@ fn golden_rows_discriminate_every_branch() {
     // Birden çok profil ve birden çok referans A4 ve iki farklı midi.
     let profiles: std::collections::HashSet<i64> = rows
         .iter()
-        .map(|r| r["profile"]["minHz"].as_f64().unwrap() as i64)
+        .map(|r| {
+            t["profiles"][r["profile"].as_str().unwrap()]["minHz"]
+                .as_f64()
+                .unwrap() as i64
+        })
         .collect();
     assert!(profiles.len() >= 3, "profil çeşitliliği");
     assert!(rows.iter().any(|r| r["referenceA4Hz"] != 440.0));

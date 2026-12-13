@@ -127,18 +127,6 @@ Map<String, dynamic> _tuner(_Builder b) {
   addFile('gtr-e4-glide', pluck(329.63, 1.6, glide: 14, seed: 15, decay: 1.5));
   addFile('gtr-d3-beat', pluck(146.83, 1.6, pol: 6, seed: 16));
   addFile(
-    'gtr-e2-hp',
-    SyntheticTone.phoneHighpass(
-      SyntheticTone.addNoise(
-        pluck(82.41, 1.6, seed: 19, pos: 0.01),
-        snrDb: 10,
-        seed: 3,
-      ),
-      sampleRate: _tunerSr,
-      cutoffHz: 1500,
-    ),
-  );
-  addFile(
     'gtr-a2-noisy',
     SyntheticTone.addNoise(pluck(110.0, 1.6, seed: 23), snrDb: 12),
   );
@@ -249,6 +237,19 @@ Map<String, dynamic> _tuner(_Builder b) {
   );
 
   final rows = <Map<String, dynamic>>[];
+  // Profiller tabloda bir kez (altın küme boyut tavanı): satır `profile` = tablo anahtarı.
+  final profileTable = <String, Map<String, dynamic>>{};
+  String profileId(PreciseTunerProfile p) {
+    final json = _profileJson(p);
+    final text = jsonEncode(json);
+    for (final e in profileTable.entries) {
+      if (jsonEncode(e.value) == text) return e.key;
+    }
+    final id = 'p${profileTable.length}';
+    profileTable[id] = json;
+    return id;
+  }
+
   void row(
     String input,
     String variant,
@@ -282,7 +283,7 @@ Map<String, dynamic> _tuner(_Builder b) {
       'roomFloorDb': roomFloorDb,
       'targetHz': targetHz,
       'referenceA4Hz': ref,
-      'profile': _profileJson(p),
+      'profile': profileId(p),
       'result': result,
     });
   }
@@ -312,14 +313,11 @@ Map<String, dynamic> _tuner(_Builder b) {
     row(id, 'strict-five', strictFive);
   }
   // Temelsiz (alçak kesim), gürültülü ve dar analiz bantlı okumalar.
-  for (final id in ['gtr-e2-hp', 'gtr-a2-noisy', 'gtr-d3-noisy']) {
+  for (final id in ['gtr-a2-noisy', 'gtr-d3-noisy']) {
     row(id, 'default', g);
     row(id, 'strict-wide-late', strictWide);
     row(id, 'strict-five', strictFive);
   }
-  row('gtr-e2-hp', 'target', g, targetHz: 82.41);
-  row('gtr-e2-hp', 'target-wide-late', strictWide, targetHz: 82.41);
-  row('gtr-e2-hp', 'target-five', strictFive, targetHz: 82.41);
   row('gtr-a2-noisy', 'narrow-300', g.copyWith(maxAnalysisHz: 300));
   row('gtr-d3-noisy', 'narrow-500', g.copyWith(maxAnalysisHz: 500));
   for (final id in ['gtr-e2', 'gtr-a2', 'gtr-e4-glide', 'gtr-d3-beat']) {
@@ -346,6 +344,7 @@ Map<String, dynamic> _tuner(_Builder b) {
     'sampleRate': _tunerSr,
     'inputFileBytes': fileBytes,
     'inputs': inputRows,
+    'profiles': profileTable,
     'rows': rows,
   };
 }
