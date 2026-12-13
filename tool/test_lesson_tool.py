@@ -108,6 +108,27 @@ class LessonToolTest(unittest.TestCase):
             want = 'lekcja' if n == 1 else ('lekcje' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else 'lekcji')
             self.assertEqual('lekcj' + m[2], want, field)
 
+    def test_store_texts_check_each_listing_under_its_language_code(self) -> None:
+        # #373 artığı: denetçiye dosya adı ('listing.pl.json') değil dil kodu ('pl') gitmeli,
+        # yoksa pl çoğul denetimi sync içinde atlanır.
+        seen = []
+        real = lt._store
+
+        def spy():
+            mod = real()
+            orig = mod.check_listing
+            mod.check_listing = lambda listing, measured, lang: seen.append(lang) or orig(listing, measured, lang)
+            return mod
+
+        lt._store = spy
+        try:
+            lt.store_listing_texts(self.root)
+        finally:
+            lt._store = real
+        self.assertIn('pl', seen)
+        self.assertIn('en', seen)
+        self.assertFalse([x for x in seen if x.startswith('listing')], seen)
+
     def test_check_flags_stale_derived_files(self) -> None:
         lt.add_lesson(self.root, SPEC)  # no sync
         problems = '\n'.join(lt.check(self.root))
