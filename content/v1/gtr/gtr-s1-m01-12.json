@@ -1,0 +1,110 @@
+{
+  "id": "gtr-s1-m01-12",
+  "title": {
+    "en": "Fifth-fret names",
+    "tr": "5. perde adları"
+  },
+  "goal": {
+    "en": "Names the notes at frets 4 and 5 on strings 6 to 2 and spots which ones match an open string.",
+    "tr": "6.–2. tellerde 4. ve 5. perdedeki notaları adlandırır ve hangilerinin açık telle aynı olduğunu görür."
+  },
+  "explanation": [
+    {
+      "en": "Fret 5 on string 6 is A2, the same note as the open string 5.",
+      "tr": "6. telde 5. perde La2'dir; 5. telin açık notasıyla aynıdır."
+    },
+    {
+      "en": "Fret 5 on string 5 is D3, the open string 4. Fret 5 on string 4 is G3, the open string 3.",
+      "tr": "5. telde 5. perde Re3'tür, yani açık 4. tel. 4. telde 5. perde Sol3'tür, yani açık 3. tel."
+    },
+    {
+      "en": "This is why the fifth-fret method works for tuning by ear: two notes of the same name should sound as one.",
+      "tr": "5. perde yöntemi kulakla akortta bu yüzden işler: aynı adlı iki nota tek ses gibi duyulmalıdır."
+    },
+    {
+      "en": "Between string 3 and string 2 the match is on fret 4: B3. Fret 5 on string 3 is C4, and fret 5 on string 2 is E4, the open string 1.",
+      "tr": "3. tel ile 2. tel arasında eşleşme 4. perdededir: Si3. 3. telde 5. perde Do4'tür; 2. telde 5. perde Mi4'tür, yani açık 1. tel."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on a fretboard diagram: name each marked note at fret 4 or 5.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: 4. ya da 5. perdedeki işaretli her notayı adlandır."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 8,
+      "params": {
+        "set": "fretboard_natural_notes",
+        "diagram": "fretboard",
+        "strings": [
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "frets": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note, a semitone high.",
+        "tr": "Farklı nota, yarım ses yüksek."
+      },
+      "fix": {
+        "en": "Press fret 5 just behind the fifth fret wire, counted from the nut.",
+        "tr": "5. perdeye, nuttan saydığın beşinci perde telinin hemen gerisine bas."
+      }
+    },
+    {
+      "error": {
+        "en": "Different note: the open string name instead of fret 5.",
+        "tr": "Farklı nota: 5. perde yerine açık telin adı."
+      },
+      "fix": {
+        "en": "Fret 5 sounds the same as the next open string up. Press it, then compare.",
+        "tr": "5. perde, sıradaki daha tiz açık telle aynı sesi verir. Bas, sonra karşılaştır."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Work on string 6 only, then add string 5 and string 4.",
+    "tr": "Yalnız 6. telle çalış, sonra 5. ve 4. teli ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

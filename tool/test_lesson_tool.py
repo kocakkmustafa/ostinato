@@ -15,7 +15,7 @@ import lesson_tool as lt  # noqa: E402
 APP = Path(__file__).resolve().parents[1]
 
 SPEC = dict(
-    id='gtr-s1-m02-12', title_en='Caring for the guitar', title_tr='Gitarın bakımı',
+    id='gtr-s1-m02-13', title_en='Caring for the guitar', title_tr='Gitarın bakımı',
     goal_en='Puts the care steps in order.', goal_tr='Bakım adımlarını sıraya koyar.',
     task_en='Put 5 care steps in order.', task_tr='5 bakım adımını sıraya koy.',
     measure='D', steps='A0', refs='—', drill_type='ordering', drill_count=5,
@@ -57,12 +57,12 @@ class LessonToolTest(unittest.TestCase):
         s1_before = int(re.search(r'## S1 — Temel \((\d+)\)', plan0).group(1))
         m02_before = int(re.search(r'### M02 .*\((\d+)\)', plan0).group(1))
         lt.add_lesson(self.root, SPEC)
-        body = json.loads((self.root / 'content/v1/gtr/gtr-s1-m02-12.json').read_text('utf-8'))
+        body = json.loads((self.root / 'content/v1/gtr/gtr-s1-m02-13.json').read_text('utf-8'))
         self.assertEqual(body['title'], {'en': 'Caring for the guitar', 'tr': 'Gitarın bakımı'})
         self.assertEqual(body['practice']['drill']['type'], 'ordering')
         self.assertEqual(body['fallback'], 'noEngine')
         plan = (self.root / 'docs/v1-curriculum/10-gitar.md').read_text('utf-8')
-        self.assertIn('| gtr-s1-m02-12 | Caring for the guitar / Gitarın bakımı |', plan)
+        self.assertIn('| gtr-s1-m02-13 | Caring for the guitar / Gitarın bakımı |', plan)
         self.assertRegex(plan, rf'## S1 — Temel \({s1_before + 1}\)')
         m02 = next(l for l in plan.splitlines() if l.startswith('### M02 '))
         self.assertTrue(m02.endswith(f'({m02_before + 1})'), m02)
@@ -77,7 +77,8 @@ class LessonToolTest(unittest.TestCase):
         # the 14 store listings follow the new counts (OST-209 gate stays strict)
         store = self.root / 'docs' / 'store'
         self.assertEqual(len(list(store.glob('listing*.json'))), 14)
-        self.assertIn(str(before['lessons'] + 1 + 48), (store / 'listing.json').read_text('utf-8'))
+        ear = lt.expected_counts(self.root)['courses']['ear']['lessons']
+        self.assertIn(str(before['lessons'] + 1 + ear), (store / 'listing.json').read_text('utf-8'))
 
     def test_sync_files_lesson_text_into_course_files_and_check_flags_stale(self) -> None:
         calls: list[list[str]] = []
@@ -105,7 +106,7 @@ class LessonToolTest(unittest.TestCase):
         with self.assertRaises(lt.ToolError):
             lt.add_lesson(self.root, {**SPEC, 'id': 'gtr-s1-m02-10'})
         with self.assertRaises(lt.ToolError):
-            lt.add_lesson(self.root, {**SPEC, 'id': 'gtr-s1-m02-13'})  # gap in module
+            lt.add_lesson(self.root, {**SPEC, 'id': 'gtr-s1-m02-14'})  # gap in module
 
     def test_add_refuses_banned_word(self) -> None:
         with self.assertRaises(lt.ToolError):
@@ -114,7 +115,7 @@ class LessonToolTest(unittest.TestCase):
     def test_evidence_is_bound_to_sha_and_covers_six_proofs(self) -> None:
         lt.add_lesson(self.root, SPEC)
         lt.sync(self.root, manifest=False, message_ids=False)
-        ev = lt.evidence(self.root, 'gtr-s1-m02-12', sha='a' * 40)
+        ev = lt.evidence(self.root, 'gtr-s1-m02-13', sha='a' * 40)
         self.assertEqual(ev['sha'], 'a' * 40)
         self.assertEqual(set(ev['proofs']), {'count', 'access', 'practice', 'entitlement', 'label', 'language'})
         self.assertEqual(ev['proofs']['entitlement']['free'], True)  # S1 is free
@@ -127,13 +128,13 @@ class LessonToolTest(unittest.TestCase):
     def test_evidence_fails_when_any_proof_fails(self) -> None:
         lt.add_lesson(self.root, {**SPEC, 'drill_type': 'not_a_drill'})
         lt.sync(self.root, manifest=False, message_ids=False)
-        ev = lt.evidence(self.root, 'gtr-s1-m02-12', sha='b' * 40)
+        ev = lt.evidence(self.root, 'gtr-s1-m02-13', sha='b' * 40)
         self.assertFalse(ev['proofs']['practice']['ok'])
         self.assertFalse(ev['ok'])
         # entitlement: a course the free-scope map does not know is a failed proof
         (self.root / 'lib/app/course_access.dart').write_text(
             (self.root / 'lib/app/course_access.dart').read_text('utf-8').replace("'gtr': {'s1'},", ''), 'utf-8')
-        self.assertFalse(lt.evidence(self.root, 'gtr-s1-m02-12', sha='b' * 40)['proofs']['entitlement']['ok'])
+        self.assertFalse(lt.evidence(self.root, 'gtr-s1-m02-13', sha='b' * 40)['proofs']['entitlement']['ok'])
 
     def test_cli_help_runs(self) -> None:
         r = subprocess.run([sys.executable, str(APP / 'tool' / 'lesson_tool.py'), '--help'],
