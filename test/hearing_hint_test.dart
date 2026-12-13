@@ -12,6 +12,7 @@ import 'package:ostinato/app/practice/loop/hearing_hint.dart';
 import 'package:ostinato/app/practice/loop/hearing_hint_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
+import 'package:ostinato/app/practice/setup/audio_environment.dart';
 
 HearingObservation o(HearingReason r, {bool short = false}) =>
     HearingObservation(r, short: short);
@@ -37,6 +38,7 @@ HearingHint pick({
   double? floor,
   double? peak,
   bool headset = false,
+  List<SetupWarning> warnings = const [],
 }) => selectHearingHint(
   HearingHintInput(
     permissionDenied: permissionDenied,
@@ -45,6 +47,7 @@ HearingHint pick({
     floorDb: floor,
     peakLevelDb: peak,
     headsetInput: headset,
+    setupWarnings: warnings,
   ),
 );
 
@@ -167,6 +170,134 @@ void main() {
         HearingHint.headsetMic,
       );
     });
+  });
+
+  group('microphone mode (OST-151)', () {
+    const iso = [SetupWarning.voiceIsolation];
+    const bt = [SetupWarning.bluetoothMic];
+
+    test('positive: Voice Isolation and weak or unclear notes dominate', () {
+      for (final r in [
+        HearingReason.noAttack,
+        HearingReason.tooQuiet,
+        HearingReason.unclear,
+      ]) {
+        expect(
+          pick(warnings: iso, recent: mix(3, 3, r)),
+          HearingHint.micMode,
+          reason: '$r',
+        );
+      }
+    });
+    test('a Bluetooth microphone warning does NOT trigger it (iOS Control '
+        'Center is not the fix on Android): it goes to the headset hint', () {
+      final notes = mix(4, 3, HearingReason.noAttack);
+      expect(pick(warnings: bt, recent: notes), HearingHint.general);
+      expect(
+        pick(warnings: bt, headset: true, recent: notes),
+        HearingHint.headsetMic,
+      );
+    });
+    test('Voice Isolation together with a Bluetooth warning: still it', () {
+      expect(
+        pick(
+          warnings: const [
+            SetupWarning.voiceIsolation,
+            SetupWarning.bluetoothMic,
+          ],
+          headset: true,
+          recent: mix(3, 3, HearingReason.noAttack),
+        ),
+        HearingHint.micMode,
+      );
+    });
+    test('no warning: the old behaviour is unchanged', () {
+      expect(
+        pick(recent: mix(3, 3, HearingReason.unclear)),
+        HearingHint.general,
+      );
+      expect(
+        pick(headset: true, recent: mix(3, 3, HearingReason.noAttack)),
+        HearingHint.headsetMic,
+      );
+      expect(
+        pick(floor: -60, peak: -58, recent: mix(3, 3, HearingReason.noAttack)),
+        HearingHint.micSilent,
+      );
+    });
+    test('other warnings (wide spectrum, wired headset) do not trigger it', () {
+      expect(
+        pick(
+          warnings: const [SetupWarning.wideSpectrum, SetupWarning.headsetMic],
+          recent: mix(3, 3, HearingReason.noAttack),
+        ),
+        isNot(HearingHint.micMode),
+      );
+    });
+    test('too few unheard notes: general, or headset as before', () {
+      expect(
+        pick(warnings: iso, recent: mix(2, 2, HearingReason.noAttack)),
+        HearingHint.general,
+      );
+      expect(
+        pick(
+          warnings: iso,
+          headset: true,
+          recent: mix(2, 2, HearingReason.noAttack),
+        ),
+        HearingHint.headsetMic,
+      );
+    });
+    test('clipping or app sound dominating keeps its own hint', () {
+      expect(
+        pick(warnings: iso, recent: mix(4, 4, HearingReason.tooLoud)),
+        HearingHint.tooClose,
+      );
+      expect(
+        pick(warnings: iso, recent: mix(4, 4, HearingReason.appPlayback)),
+        HearingHint.appSound,
+      );
+    });
+    test('priority: permission beats it; it beats headset and silent mic', () {
+      final notes = mix(3, 3, HearingReason.noAttack);
+      expect(
+        pick(permissionDenied: true, warnings: iso, recent: notes),
+        HearingHint.permission,
+      );
+      expect(
+        pick(warnings: iso, headset: true, recent: notes),
+        HearingHint.micMode,
+      );
+      expect(
+        pick(warnings: iso, floor: -60, peak: -58, recent: notes),
+        HearingHint.micMode,
+      );
+    });
+    test('a wired headset input still gets the headset hint', () {
+      expect(
+        pick(
+          warnings: const [SetupWarning.headsetMic],
+          headset: true,
+          recent: mix(3, 3, HearingReason.noAttack),
+        ),
+        HearingHint.headsetMic,
+      );
+    });
+    test('no action: Control Center cannot be opened from the app', () {
+      expect(hearingHintAction(HearingHint.micMode), HearingHintAction.none);
+    });
+    test(
+      'the text names Voice Isolation and Control Center, not Bluetooth',
+      () {
+        final (en, tr) = HearingHintCopy.forHint(HearingHint.micMode);
+        expect(en, contains('Voice Isolation'));
+        expect(en, contains('Control Center'));
+        expect(en, isNot(contains('Bluetooth')));
+        expect(tr, contains('Ses Yalıtımı'));
+        expect(tr, contains('Denetim Merkezi'));
+        expect(tr, isNot(contains('Bluetooth')));
+      },
+    );
   });
 
   group('silent microphone', () {
