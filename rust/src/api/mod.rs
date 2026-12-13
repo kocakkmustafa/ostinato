@@ -62,18 +62,58 @@ pub struct SrsSchedule {
     pub retrievability_now: f64,
 }
 
-/// Kırmızı aşama taslağı.
+/// Değerlendirme geçmişini FSRS-6 ile baştan oynatır ve bugünkü durumu verir
+/// (OST-080 dilim 2). Saf: saat ve rastgelelik yok; "şimdi" girdidir.
+///
+/// `reviews` eskiden yeniye sıralıdır; `days_since_last` son değerlendirmeden
+/// bu yana geçen gün (`retrievability_now` için); `desired_retention` (0,1)
+/// aralığında hedef tutma oranıdır (aralık için).
 ///
 /// # Errors
-/// Her zaman.
+/// Boş liste, geçersiz not (1–4 dışı), NaN/negatif gün ya da geçersiz hedef
+/// oranı için açıklayıcı bir ileti döner.
 #[flutter_rust_bridge::frb(sync)]
 pub fn srs_schedule(
     reviews: Vec<SrsReview>,
     days_since_last: f64,
     desired_retention: f64,
 ) -> Result<SrsSchedule, String> {
-    let _ = (reviews, days_since_last, desired_retention);
-    Err("not implemented".to_owned())
+    use crate::srs::{Params, Rating};
+
+    /// Aralık üst sınırı (gün; yaklaşık 100 yıl).
+    const MAX_INTERVAL_DAYS: u32 = 36_500;
+
+    if reviews.is_empty() {
+        return Err("reviews is empty".to_owned());
+    }
+    let params = Params::default();
+    let mut state = None;
+    for (i, review) in reviews.iter().enumerate() {
+        let at = |e: crate::srs::FsrsError| format!("review {i}: {e}");
+        let rating = Rating::try_from(review.rating).map_err(at)?;
+        // İlk değerlendirmede geçen gün yok sayılır.
+        let elapsed = if state.is_none() {
+            0.0
+        } else {
+            review.elapsed_days
+        };
+        state = Some(params.review(state, rating, elapsed).map_err(at)?);
+    }
+    let Some(last) = state else {
+        return Err("reviews is empty".to_owned());
+    };
+    let retrievability_now = params
+        .retrievability(days_since_last, last.stability)
+        .map_err(|e| format!("days_since_last: {e}"))?;
+    let interval_days = params
+        .next_interval_days(last.stability, desired_retention, MAX_INTERVAL_DAYS)
+        .map_err(|e| format!("desired_retention: {e}"))?;
+    Ok(SrsSchedule {
+        stability: last.stability,
+        difficulty: last.difficulty,
+        interval_days,
+        retrievability_now,
+    })
 }
 
 #[cfg(test)]

@@ -1,6 +1,10 @@
 //! FSRS-6 formülleri (21 parametre). Formüller açık algoritma tanımından
 //! elle yazıldı; kod kopyalanmadı. Referans değerler test modülünde.
 //!
+//! Kaynak: py-fsrs (MIT), <https://github.com/open-spaced-repetition/py-fsrs>,
+//! commit cb8b14e5157d14e7f8e448be2e5cbb933197ff6c. Varsayılan ağırlıklar ve
+//! test değerleri oradan alınmıştır; değerler veridir, kod kopyalanmadı.
+//!
 //! Tüm işlevler saf ve `f64`; geçersiz girdide panik yok, `Err` döner.
 
 /// Kararlılığın alt sınırı (gün).
@@ -38,10 +42,13 @@ pub enum FsrsError {
     InvalidParameters,
 }
 
-// Kırmızı aşama taslağı: boş Display.
 impl std::fmt::Display for FsrsError {
-    fn fmt(&self, _f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        Ok(())
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Self::InvalidRating => "invalid rating (expected 1..=4 for this step)",
+            Self::InvalidInput => "invalid input (non-finite, negative or out of range value)",
+            Self::InvalidParameters => "invalid parameters (weight outside its bounds)",
+        })
     }
 }
 
@@ -94,7 +101,7 @@ impl Default for Params {
 }
 
 fn check_stability(s: f64) -> Result<(), FsrsError> {
-    if s.is_finite() && s > 0.0 {
+    if s.is_finite() && s >= S_MIN {
         Ok(())
     } else {
         Err(FsrsError::InvalidInput)
@@ -125,9 +132,9 @@ fn check_days(t: f64) -> Result<(), FsrsError> {
     }
 }
 
-/// Gün yuvarlaması (kırmızı aşama taslağı: yarımda sıfırdan uzağa).
+/// Gün yuvarlaması: yarımda çifte (py-fsrs'in Python `round()` davranışı).
 fn round_days(x: f64) -> f64 {
-    x.round()
+    x.round_ties_even()
 }
 
 fn clamp_stability(s: f64) -> f64 {
@@ -269,15 +276,19 @@ impl Params {
         Ok(stability / self.factor() * (desired_retention.powf(1.0 / self.decay()) - 1.0))
     }
 
-    /// Tam gün aralığı: yuvarlanır, en az 1, en çok `max_days`.
+    /// Tam gün aralığı: yarımda çifte yuvarlanır, en az 1, en çok `max_days`
+    /// (`max_days` 0 ise `InvalidInput`).
     pub fn next_interval_days(
         &self,
         stability: f64,
         desired_retention: f64,
         max_days: u32,
     ) -> Result<u32, FsrsError> {
+        if max_days == 0 {
+            return Err(FsrsError::InvalidInput);
+        }
         let raw = self.next_interval(stability, desired_retention)?;
-        let capped = round_days(raw).max(1.0).min(f64::from(max_days.max(1)));
+        let capped = round_days(raw).max(1.0).min(f64::from(max_days));
         // 1 ≤ capped ≤ max_days ≤ u32::MAX; kesme güvenli.
         #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
         Ok(capped as u32)

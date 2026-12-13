@@ -7,8 +7,10 @@ import '../../app_translation_catalog.dart' show AppTranslationsDelegate;
 import '../../app_theme.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../account_connection.dart';
+import '../../course/ear_review_schedule.dart';
 import '../../course/ear_weak_points.dart';
 import '../../course/ear_weak_points_store.dart';
+import '../../course/rust_ear_review_scheduler.dart';
 import '../../course_access.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
@@ -56,11 +58,16 @@ class V1PracticeListScreen extends StatefulWidget {
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.listenTryFixRepeat = ostinatoListenTryFixRepeatOpen,
     this.weakPointsStoreFactory,
+    this.earReviewScheduler,
   });
 
   /// OST-080: the device-only ear record behind the "tricky exercises" card
   /// (ear course only); tests pass a store on a temporary directory.
   final EarWeakPointsStore Function(String? accountId)? weakPointsStoreFactory;
+
+  /// OST-080: orders those weak points by recall probability (FSRS in Rust);
+  /// null = the shared Rust-backed scheduler. Any failure keeps today's order.
+  final EarReviewScheduler? earReviewScheduler;
 
   /// OST-P0-06: forwarded to every practice screen (release policy flag).
   final bool listenTryFixRepeat;
@@ -142,6 +149,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
           EarWeakPointsStore(accountUserId: _accountId);
       return await store.weakPoints(
         knownLessonIds: {for (final l in catalog.lessons) l.id},
+        scheduler: widget.earReviewScheduler ?? defaultEarReviewScheduler,
       );
     } on Object {
       return const <EarWeakPoint>[];

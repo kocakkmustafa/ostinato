@@ -16,9 +16,9 @@ EarDrillResult _r(DateTime at, {required bool passed, int matched = 5}) =>
 
 /// Sahte zamanlayıcı: hatırlama = 1 / (1 + son sonuçtan bu yana gün).
 final class _FakeScheduler implements EarReviewScheduler {
-  _FakeScheduler([this.override]);
+  _FakeScheduler([this.answer]);
 
-  final Future<double?> Function(EarReviewInput input)? override;
+  final Future<double?> Function(EarReviewInput input)? answer;
   final List<EarReviewInput> seen = [];
 
   @override
@@ -27,7 +27,7 @@ final class _FakeScheduler implements EarReviewScheduler {
   @override
   Future<double?> retrievabilityNow(EarReviewInput input) async {
     seen.add(input);
-    if (override != null) return override!(input);
+    if (answer != null) return answer!(input);
     return 1 / (1 + input.daysSinceLast);
   }
 }

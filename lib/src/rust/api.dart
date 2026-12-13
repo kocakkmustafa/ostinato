@@ -6,7 +6,6 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import 'frb_generated.dart';
-
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`
@@ -31,10 +30,16 @@ Future<double> dftMagnitude({
 Future<int> panicProbe({required String message}) =>
     RustLib.instance.api.crateApiPanicProbe(message: message);
 
-/// Kırmızı aşama taslağı.
+/// Değerlendirme geçmişini FSRS-6 ile baştan oynatır ve bugünkü durumu verir
+/// (OST-080 dilim 2). Saf: saat ve rastgelelik yok; "şimdi" girdidir.
+///
+/// `reviews` eskiden yeniye sıralıdır; `days_since_last` son değerlendirmeden
+/// bu yana geçen gün (`retrievability_now` için); `desired_retention` (0,1)
+/// aralığında hedef tutma oranıdır (aralık için).
 ///
 /// # Errors
-/// Her zaman.
+/// Boş liste, geçersiz not (1–4 dışı), NaN/negatif gün ya da geçersiz hedef
+/// oranı için açıklayıcı bir ileti döner.
 SrsSchedule srsSchedule({
   required List<SrsReview> reviews,
   required double daysSinceLast,
