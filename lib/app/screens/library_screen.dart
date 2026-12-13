@@ -462,6 +462,11 @@ class _EarTrainingCard extends StatelessWidget {
   }
 }
 
+/// Yalnız testler için: kart satırının "sıradaki ders" yükleyicisini değiştirir.
+@visibleForTesting
+Future<V1Lesson?> Function(String course, String? accountId)?
+debugNextLessonLoader;
+
 /// Gitar (ve kulak eğitimi) kartının alt satırı: açılan ilk geçilmemiş ders.
 /// Katalog veya kayıt okunamazsa yalnız "… açık" satırı kalır.
 class _MeasuredNextLine extends StatefulWidget {
@@ -489,6 +494,8 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
 
   Future<V1Lesson?> _load(String? accountId) async {
     try {
+      final override = debugNextLessonLoader;
+      if (override != null) return await override(widget.course, accountId);
       final catalog = await V1CourseCatalog.load(course: widget.course);
       final records = await V1PracticeProgressStore(
         accountUserId: accountId,
