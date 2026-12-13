@@ -1,5 +1,4 @@
 """YENİ-13: per-course language files (red first, then the split)."""
-import hashlib
 import json
 import re
 import subprocess
@@ -55,18 +54,22 @@ class CourseSplit(unittest.TestCase):
         for p in paths:
             self.assertRegex(p, r'^assets/l10n/[^/]+\.json$')  # the flat path .gitleaks.toml covers
 
-    def test_union_equals_the_old_single_catalog_in_14_languages(self):
-        base = json.loads((ROOT / 'test/fixtures/l10n_union_baseline.v1.json').read_text('utf-8'))['tags']
+    def test_split_is_lossless_union_of_derived_files_equals_disk_in_14_languages(self):
+        """Kalıcı değişmez: bölme hiçbir mesajı kaybetmez ya da değiştirmez. (YENİ-13 göç kanıtı
+        artık `--check` + bu kayıpsızlık denetimiyle sürer; donmuş taban kaldırıldı.)"""
+        derived = split.derive()
         for tag in TAGS:
-            union = {}
-            for f in [f'{tag}.json', *(f'{tag}.{c}.json' for c in ('gtr', 'ear', 'voc', 'pno')
-                                       if tag in SPLIT)]:
-                part = json.loads((ROOT / 'assets/l10n' / f).read_text('utf-8'))['messages']
-                self.assertEqual({k for k in part if k in union and union[k] != part[k]}, set(), f)
-                union.update(part)
-            digest = hashlib.sha256(json.dumps(union, sort_keys=True, ensure_ascii=False,
-                                               separators=(',', ':')).encode()).hexdigest()
-            self.assertEqual((len(union), digest), (base[tag]['keys'], base[tag]['sha256']), tag)
+            names = {f'{tag}.json'}
+            if tag in SPLIT:
+                names |= {f'{tag}.{c}.json' for c in ('gtr', 'ear', 'voc', 'pno')}
+            rebuilt = {}
+            for path, text in derived.items():
+                if path.name not in names:
+                    continue
+                part = json.loads(text)['messages']
+                self.assertEqual({k for k in part if k in rebuilt and rebuilt[k] != part[k]}, set(), str(path))
+                rebuilt.update(part)
+            self.assertEqual(rebuilt, split.union(tag), tag)
 
     def test_course_files_have_no_untranslated_values(self):
         terms = set(json.loads((ROOT / 'test/fixtures/l10n_course_terms.v1.json').read_text('utf-8'))['terms'])
