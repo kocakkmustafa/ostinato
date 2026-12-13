@@ -125,7 +125,9 @@ final class _Banner extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       child: Text(
                         _message(context),
-                        style: TextStyle(color: scheme.onErrorContainer),
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: scheme.onErrorContainer,
+                        ),
                       ),
                     ),
                   ),
