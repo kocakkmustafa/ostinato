@@ -16,6 +16,9 @@ pub mod sync;
 // OST-080 saf FSRS-6 zamanlayıcı çekirdeği: Dart'a AÇILMAZ.
 pub mod srs;
 
+// YENİ-54 dilim 1: saf alıştırma üreteci (tohumlu rastgele → soru): Dart'a AÇILMAZ.
+pub mod drill;
+
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml
 // `[lints.clippy]`) bu modüle uygulamıyoruz. `api/` unsafe-yasaklıdır.
 #[allow(
