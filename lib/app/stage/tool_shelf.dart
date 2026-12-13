@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
+import '../bidi_notation.dart';
 import '../design/ostinato_theme.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../practice/loop/metronome_beat_view.dart';
@@ -147,7 +148,12 @@ class ToolShelf extends StatelessWidget {
                           title: Text(uiText(context, StageCopy.loop)),
                           subtitle: loop == null
                               ? null
-                              : Text('${loop.first + 1}–${loop.last + 1}'),
+                              : Text(
+                                  ltrRun(
+                                    context,
+                                    '${loop.first + 1}–${loop.last + 1}',
+                                  ),
+                                ),
                           value: loop != null,
                           onChanged: (v) => c.loopBars = v
                               ? (first: 0, last: bars > 1 ? 1 : 0)

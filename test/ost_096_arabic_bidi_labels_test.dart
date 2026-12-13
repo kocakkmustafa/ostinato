@@ -1,8 +1,7 @@
 // OST-096: Arabic direction isolation, slider / switch spoken names and 48 dp
 // tap targets on the ghost panel, the practice settings panel and the stage
 // tool shelf. Not verified on a device (TalkBack / VoiceOver, Arabic screenshot).
-import 'dart:convert';
-import 'dart:io';
+import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -24,7 +23,7 @@ import 'support/l10n_union.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/ux_05f_rig.dart';
 
-const _lri = '⁦', _pdi = '⁩', _fsi = '⁨';
+const _lri = '\u2066', _pdi = '\u2069', _fsi = '\u2068';
 
 Widget _host(String tag, Widget home) => MaterialApp(
   locale: localeForLanguageTag(tag),
@@ -150,7 +149,7 @@ void main() {
           final n = t.getSemantics(find.byKey(Key(k)));
           expect(n.getSemanticsData().label, isNotEmpty, reason: k);
           expect(
-            n.getSemanticsData().hasFlag(SemanticsFlag.hasToggledState),
+            n.getSemanticsData().flagsCollection.isToggled != Tristate.none,
             isTrue,
             reason: k,
           );
@@ -197,7 +196,7 @@ void main() {
         final n = t.getSemantics(find.byKey(const Key('ghost-toggle')));
         expect(_words(n), isNotEmpty);
         expect(
-          n.getSemanticsData().hasFlag(SemanticsFlag.hasToggledState),
+          n.getSemanticsData().flagsCollection.isToggled != Tristate.none,
           isTrue,
         );
         await expectLater(t, meetsGuideline(androidTapTargetGuideline));
@@ -251,7 +250,7 @@ void main() {
           final n = t.getSemantics(find.byKey(Key(k)));
           expect(n.getSemanticsData().label, isNotEmpty, reason: k);
           expect(
-            n.getSemanticsData().hasFlag(SemanticsFlag.hasToggledState),
+            n.getSemanticsData().flagsCollection.isToggled != Tristate.none,
             isTrue,
             reason: k,
           );
