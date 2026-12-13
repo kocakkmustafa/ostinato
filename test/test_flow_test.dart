@@ -43,6 +43,22 @@ final class _MemoryFlow implements TestFlowProgress {
   }
 }
 
+/// Fails the first [failures] loads (bozuk JSON / şema sürümü ≠ 1 gibi).
+final class _FailingFlow extends _MemoryFlow {
+  _FailingFlow(this.failures);
+  int failures;
+  int loads = 0;
+  @override
+  Future<Map<int, TestSectionResult>> load(String lessonId) async {
+    loads++;
+    if (failures > 0) {
+      failures--;
+      throw const FormatException('bad results file');
+    }
+    return super.load(lessonId);
+  }
+}
+
 final class _Checks implements V1LessonChecks {
   final Map<String, V1LessonCheck> checks = {};
   @override
@@ -250,5 +266,32 @@ void main() {
       ).evidence,
       V1CheckEvidence.testPass,
     );
+  });
+
+  testWidgets('YENİ-32c: unreadable results show an error and Retry reloads', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final lesson = ear('ear-s2-m08-06');
+    final flow = _FailingFlow(1);
+    await tester.pumpWidget(
+      practiceHost(
+        TestFlowScreen(lesson: lesson, store: flow, checks: _Checks()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('test-flow-load-error')), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byKey(const Key('test-flow-part-0')), findsNothing);
+    final retry = find.byKey(const Key('test-flow-retry'));
+    expect(retry, findsOneWidget);
+    expect(tester.getSize(retry).height, greaterThanOrEqualTo(48));
+    await tester.tap(retry);
+    await tester.pumpAndSettle();
+    expect(flow.loads, 2);
+    expect(find.byKey(const Key('test-flow-load-error')), findsNothing);
+    expect(find.byKey(const Key('test-flow-part-0')), findsOneWidget);
   });
 }
