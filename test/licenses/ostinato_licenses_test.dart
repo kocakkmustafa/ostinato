@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
+import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/licenses/ostinato_licenses.dart';
 import 'package:ostinato/app/licenses/third_party_notices.g.dart';
 
@@ -16,6 +17,24 @@ class _FakeBundle extends CachingAssetBundle {
     return ByteData.sublistView(Uint8List.fromList(utf8.encode(text)));
   }
 }
+
+/// Standard legal "All rights reserved" wording per app language (OST-076).
+const Map<String, String> _rightsReserved = <String, String>{
+  'tr': 'Tüm hakları saklıdır.',
+  'en': 'All rights reserved.',
+  'es-419': 'Todos los derechos reservados.',
+  'pt-BR': 'Todos os direitos reservados.',
+  'de': 'Alle Rechte vorbehalten.',
+  'fr': 'Tous droits réservés.',
+  'ja': '全著作権所有。',
+  'ar': 'جميع الحقوق محفوظة.',
+  'it': 'Tutti i diritti riservati.',
+  'ko': '모든 권리 보유.',
+  'id': 'Seluruh hak cipta dilindungi undang-undang.',
+  'pl': 'Wszelkie prawa zastrzeżone.',
+  'hi': 'सर्वाधिकार सुरक्षित।',
+  'zh-Hans': '保留所有权利。',
+};
 
 Future<List<LicenseEntry>> _collect() => LicenseRegistry.licenses.toList();
 
@@ -84,11 +103,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(LicensePage), findsOneWidget);
     expect(find.text(ostinatoLicensesAppName), findsWidgets);
-    expect(find.text(ostinatoLicensesLegalese), findsOneWidget);
+    expect(find.text('© 2026 Yula Lab. All rights reserved.'), findsOneWidget);
   });
 
-  test('(e) legalese carries the all-rights-reserved notice', () {
-    expect(ostinatoLicensesLegalese, contains('All rights reserved'));
+  test('(e) brand + year stay language independent', () {
+    expect(ostinatoLicensesBrandLine, '© 2026 Yula Lab.');
   });
 
   test('(f) Rust crate licences are in the in-app registry', () {
@@ -107,6 +126,7 @@ void main() {
           locale: locale,
           supportedLocales: appSupportedLocales,
           localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppTranslationsDelegate(),
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
@@ -129,7 +149,15 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(LicensePage), findsOneWidget);
-      expect(find.textContaining('All rights reserved'), findsOneWidget);
+      final String phrase = _rightsReserved[canonicalLanguageTag(locale)]!;
+      expect(find.text('$ostinatoLicensesBrandLine $phrase'), findsOneWidget);
+      expect(
+        ostinatoLicensesLegaleseOf(ctx),
+        '$ostinatoLicensesBrandLine $phrase',
+      );
+      if (locale.languageCode != 'en') {
+        expect(find.textContaining('All rights reserved'), findsNothing);
+      }
     });
   }
 }
