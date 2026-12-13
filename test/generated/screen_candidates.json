@@ -12,6 +12,7 @@
     "LessonScoredScreenRoute",
     "LibraryScreen",
     "LiveScreenRoute",
+    "MicrophoneHealthScreen",
     "MirrorHoldScreen",
     "OnboardingScreen",
     "OstinatoMembershipPage",

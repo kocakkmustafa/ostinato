@@ -35,6 +35,16 @@
       "id": "tipsHeading",
       "en": "If I can't hear you",
       "tr": "Seni duyamadığımda"
+    },
+    {
+      "id": "settingsUnreadable",
+      "en": "I couldn't read the microphone settings.",
+      "tr": "Mikrofon ayarlarını okuyamadım."
+    },
+    {
+      "id": "permissionRestricted",
+      "en": "Microphone access is restricted on this device.",
+      "tr": "Bu cihazda mikrofon erişimi kısıtlı."
     }
   ]
 }

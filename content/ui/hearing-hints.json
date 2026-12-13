@@ -8,8 +8,8 @@
     },
     {
       "id": "hearingHintMicMode",
-      "en": "Voice Isolation or a Bluetooth microphone may be filtering your instrument out: set Mic Mode to Standard in Control Center · or turn off Bluetooth.",
-      "tr": "Ses Yalıtımı ya da Bluetooth mikrofonu enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap · ya da Bluetooth’u kapat."
+      "en": "Voice Isolation may be filtering your instrument out: set Mic Mode to Standard in Control Center.",
+      "tr": "Ses Yalıtımı enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap."
     },
     {
       "id": "hearingHintHeadsetMic",

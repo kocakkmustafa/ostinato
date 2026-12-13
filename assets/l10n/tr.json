@@ -2,6 +2,9 @@
 "schemaVersion":1,
 "locale":"tr",
 "messages":{
+"9472c2ffadb759cc":"Ses Yalıtımı enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap.",
+"90667040247e3b97":"Mikrofon ayarlarını okuyamadım.",
+"b70f3ba7c7b4e373":"Bu cihazda mikrofon erişimi kısıtlı.",
 "dcd845df3e4c3960":"Mikrofon sağlığı",
 "0900b0c900a8814f":"Şu an mikrofonun hakkında gördüklerim ve seni duyamadığımda genellikle neyin işe yaradığı.",
 "cdcdfcc355819e80":"Şu an",
@@ -9,7 +12,6 @@
 "5d2636586e2b99fe":"Mikrofon erişiminin açık olup olmadığını göremiyorum.",
 "99a5ea67cdbaa03b":"Mikrofon ayarlarında olağan dışı bir şey görmedim.",
 "85f250a6c249587d":"Seni duyamadığımda",
-"2443ce2bc0e8394a":"Ses Yalıtımı ya da Bluetooth mikrofonu enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap · ya da Bluetooth’u kapat.",
 "e2746c10286291ad":"Bu görevdeki ekran soruları bu sürümde yok. Görevin geri kalanını yap.",
 "1754ee821dc9b72e":"4. bölüm, Travis: akor geçişli yeni bir 16 ölçülük Travis parçası, ♩=72. 5. bölüm, etüt: Sor ya da Carcassi'den kamu malı bir etüt, Ostinato dizgisiyle.",
 "74f787f32c326744":"Zorlandığın alıştırmalar",

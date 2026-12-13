@@ -380,9 +380,12 @@ final class PracticeSessionController extends ChangeNotifier {
     }
     if (epoch != _runEpoch || !running) return;
     // The route is read once the clicks play (capture has reported it by
-    // then); environment and stored values were loaded meanwhile.
+    // then); environment and stored values were loaded meanwhile. The run is
+    // checked again after the wait, before anything is applied to it.
     if (anchor != null) {
-      _applyRoute(await setupRead);
+      final read = await setupRead;
+      if (epoch != _runEpoch || !running) return;
+      _applyRoute(read);
     } else {
       // No clicks (wait mode): the warnings are still worth keeping, but the
       // start does not wait for the probe.

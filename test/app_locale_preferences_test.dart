@@ -433,8 +433,10 @@ void main() {
     // YENI-20 prunes 4 orphans of the single welcome page (3 "What's inside"
     // rows, "Step {v0} of {v1}"): 11375 - 4 = 11371.
     // YENI-21 + OST-151 add 8 (MicHealthCopy x 7, HearingHintCopy.micMode):
-    // 11371 + 8 = 11379.
-    expect(appMessageIds, hasLength(11379));
+    // 11371 + 8 = 11379. The review round replaces the micMode text (Voice
+    // Isolation only: one id out, one in) and adds 2 (settings unreadable,
+    // permission restricted): 11379 + 2 = 11381.
+    expect(appMessageIds, hasLength(11381));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

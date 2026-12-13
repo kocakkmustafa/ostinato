@@ -14,8 +14,8 @@ abstract final class HearingHintCopy {
     'Mikrofon erişimi kapalı, bu yüzden seni duyamıyorum. Ayarlar’dan izin verebilirsin.',
   );
   static const UiCopy micMode = (
-    'Voice Isolation or a Bluetooth microphone may be filtering your instrument out: set Mic Mode to Standard in Control Center · or turn off Bluetooth.',
-    'Ses Yalıtımı ya da Bluetooth mikrofonu enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap · ya da Bluetooth’u kapat.',
+    'Voice Isolation may be filtering your instrument out: set Mic Mode to Standard in Control Center.',
+    'Ses Yalıtımı enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap.',
   );
   static const UiCopy headsetMic = (
     "A headset microphone is in use, and the phone's own microphone hears you better · unplug the headset or turn off Bluetooth.",

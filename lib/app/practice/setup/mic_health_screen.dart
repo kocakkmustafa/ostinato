@@ -44,6 +44,7 @@ class MicrophoneHealthScreen extends StatefulWidget {
 class _MicrophoneHealthScreenState extends State<MicrophoneHealthScreen> {
   bool _loaded = false;
   PermissionStatus? _permission;
+  AudioEnvironment _env = AudioEnvironment.unknown;
   List<SetupWarning> _warnings = const [];
 
   @override
@@ -65,6 +66,7 @@ class _MicrophoneHealthScreenState extends State<MicrophoneHealthScreen> {
     if (!mounted) return;
     setState(() {
       _permission = permission;
+      _env = env;
       _warnings = setupWarnings(env);
       _loaded = true;
     });
@@ -112,7 +114,8 @@ class _MicrophoneHealthScreenState extends State<MicrophoneHealthScreen> {
               const SizedBox(height: OstinatoSpace.xl),
               _heading(context, MicHealthCopy.tipsHeading),
               for (final hint in HearingHint.values)
-                if (hint != HearingHint.permission)
+                if (hint != HearingHint.permission &&
+                    (hint != HearingHint.micMode || _ios(context)))
                   Padding(
                     padding: const EdgeInsets.only(top: OstinatoSpace.sm),
                     child: GlassCard(
@@ -134,6 +137,12 @@ class _MicrophoneHealthScreenState extends State<MicrophoneHealthScreen> {
     );
   }
 
+  /// Mic Mode (Control Center) exists on iOS only. When the platform could
+  /// not be read, the app's own platform decides (like the setup wizard).
+  bool _ios(BuildContext context) =>
+      _env.platform == 'ios' ||
+      (!_env.isKnown && Theme.of(context).platform == TargetPlatform.iOS);
+
   Widget _heading(BuildContext context, UiCopy copy) => Semantics(
     header: true,
     child: Text(
@@ -143,12 +152,24 @@ class _MicrophoneHealthScreenState extends State<MicrophoneHealthScreen> {
   );
 
   List<Widget> _now(BuildContext context, OstinatoPalette palette) {
-    final denied = _permission != null && !_permission!.isGranted;
+    final denied =
+        _permission?.isDenied == true ||
+        _permission?.isPermanentlyDenied == true;
     final permissionText = switch (_permission) {
-      null => MicHealthCopy.permissionUnknown,
-      final p when p.isGranted => MicHealthCopy.permissionOn,
-      _ => HearingHintCopy.permission,
+      final p? when p.isGranted => MicHealthCopy.permissionOn,
+      _ when denied => HearingHintCopy.permission,
+      PermissionStatus.restricted => MicHealthCopy.permissionRestricted,
+      // Not read, limited, provisional: nothing is claimed.
+      _ => MicHealthCopy.permissionUnknown,
     };
+    // "Nothing unusual" is claimed only for what was actually read: the iOS
+    // Mic Mode and the audio route. Android has no Mic Mode, and an
+    // unreadable environment says so instead.
+    final cleanClaim =
+        _env.isKnown &&
+        _env.platform == 'ios' &&
+        _env.micMode != MicMode.unknown &&
+        _warnings.isEmpty;
     return <Widget>[
       _heading(context, MicHealthCopy.nowHeading),
       const SizedBox(height: OstinatoSpace.sm),
@@ -177,7 +198,16 @@ class _MicrophoneHealthScreenState extends State<MicrophoneHealthScreen> {
             style: hankenText(size: OstinatoType.small, color: palette.warnInk),
           ),
         ),
-      if (_warnings.isEmpty)
+      if (!_env.isKnown)
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+          child: Text(
+            uiText(context, MicHealthCopy.settingsUnreadable),
+            key: const Key('mic-health-unreadable'),
+            style: hankenText(size: OstinatoType.body, height: 1.45),
+          ),
+        ),
+      if (cleanClaim)
         Padding(
           padding: const EdgeInsets.only(top: OstinatoSpace.sm),
           child: Text(

@@ -16,8 +16,8 @@ enum HearingHint {
   /// Microphone access is off (the run failed with `permission`).
   permission,
 
-  /// OST-151: iOS Voice Isolation or a Bluetooth microphone is in use and weak
-  /// or unclear notes dominate: the input itself may be filtering the sound.
+  /// OST-151: iOS Voice Isolation is on and weak or unclear notes dominate:
+  /// the microphone mode itself may be filtering the instrument out.
   micMode,
 
   /// A wired or Bluetooth headset microphone is the input.
@@ -146,10 +146,11 @@ final class HearingHintInput {
   /// wizard shows). Empty when nothing was detected or nothing could be read.
   final List<SetupWarning> setupWarnings;
 
-  /// Voice Isolation or a Bluetooth microphone was detected.
+  /// Voice Isolation was detected (iOS only). A Bluetooth microphone is NOT
+  /// here: it is the headset input, whose own hint already says to turn
+  /// Bluetooth off, and the Control Center text would not fit on Android.
   bool get micModeSuspect =>
-      setupWarnings.contains(SetupWarning.voiceIsolation) ||
-      setupWarnings.contains(SetupWarning.bluetoothMic);
+      setupWarnings.contains(SetupWarning.voiceIsolation);
 
   /// The level never rose [kHintMicDeafMarginDb] above the room floor.
   bool get micSilent {
@@ -159,19 +160,20 @@ final class HearingHintInput {
 }
 
 /// The one hint for [input]. Order (first match wins): permission · input
-/// mode (Voice Isolation / Bluetooth microphone, with weak or unclear notes
-/// dominating) · headset microphone · silent microphone · too close · app
-/// sound · noisy room · short notes · too far · general.
+/// mode (Voice Isolation, with weak or unclear notes dominating) · headset
+/// microphone · silent microphone · too close · app sound · noisy room ·
+/// short notes · too far · general.
 ///
 /// Why the input-mode hint sits before the headset and silent-microphone
-/// hints (OST-151): a Bluetooth microphone is also a "headset input", and
-/// Voice Isolation can make the level look silent; in both cases the learner
-/// does something concrete (set Mic Mode to Standard, or turn Bluetooth off),
-/// which the generic headset or "nothing covers it" text would not say. It
-/// needs the setup warning AND weak or unclear notes dominating, so a wired
-/// headset (a warning of its own, never this hint) and runs with too few
-/// unheard notes keep the old hints. Clipping and app sound are not caused by
-/// the input mode, so they fall through to their own hints.
+/// hints (OST-151): Voice Isolation can make the level look silent, and a
+/// Bluetooth headset can be on at the same time; the learner then does
+/// something concrete (set Mic Mode to Standard in Control Center), which the
+/// generic headset or "nothing covers it" text would not say. It needs the
+/// Voice Isolation warning AND weak or unclear notes dominating, so runs with
+/// too few unheard notes keep the old hints. A Bluetooth or wired headset
+/// microphone alone keeps the headset hint (its text already says to turn
+/// Bluetooth off). Clipping and app sound are not caused by the input mode,
+/// so they fall through to their own hints.
 HearingHint selectHearingHint(HearingHintInput input) {
   if (input.permissionDenied) return HearingHint.permission;
   final recent = input.recent;

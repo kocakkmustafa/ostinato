@@ -21,6 +21,14 @@ abstract final class MicHealthCopy {
     "I can't tell whether microphone access is on.",
     'Mikrofon erişiminin açık olup olmadığını göremiyorum.',
   );
+  static const UiCopy permissionRestricted = (
+    'Microphone access is restricted on this device.',
+    'Bu cihazda mikrofon erişimi kısıtlı.',
+  );
+  static const UiCopy settingsUnreadable = (
+    "I couldn't read the microphone settings.",
+    'Mikrofon ayarlarını okuyamadım.',
+  );
   static const UiCopy nothingDetected = (
     'I did not detect anything unusual in the microphone settings.',
     'Mikrofon ayarlarında olağan dışı bir şey görmedim.',
@@ -30,13 +38,15 @@ abstract final class MicHealthCopy {
     'Seni duyamadığımda',
   );
 
-  /// The seven texts, as listed in `content/ui/mic-health.json`.
+  /// The nine texts, as listed in `content/ui/mic-health.json`.
   static const List<UiCopy> all = [
     title,
     intro,
     nowHeading,
     permissionOn,
     permissionUnknown,
+    permissionRestricted,
+    settingsUnreadable,
     nothingDetected,
     tipsHeading,
   ];
