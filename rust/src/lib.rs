@@ -13,6 +13,9 @@ pub mod dsp;
 // B6 saf birleştirme/çakışma mantığı (OST-012): Dart'a AÇILMAZ.
 pub mod sync;
 
+// OST-080 saf FSRS-6 zamanlayıcı çekirdeği: Dart'a AÇILMAZ.
+pub mod srs;
+
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml
 // `[lints.clippy]`) bu modüle uygulamıyoruz. `api/` unsafe-yasaklıdır.
 #[allow(
