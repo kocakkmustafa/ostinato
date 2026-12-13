@@ -143,7 +143,7 @@
 | gtr-s2-m07-09 | Capo basics / Kapo temeli | Kapoyla tonu taşır | Kapo 2, G-şekli → sesli A; sesli tona göre doğrulama | M | A1+A4 | — | — |
 | gtr-s2-m07-10 | New chords checkpoint / Yeni akorlar geçişi | Yeni akorları ilerlemede kullanır | E7–A7–D7–Fmaj7 özgün 8 ölçü · ♩=72 · geçiş | M! | A3+A4 | SE | — |
 | gtr-s2-m07-11 | Sus, 7th and add9 symbols / Sus, 7 ve add9 simgeleri | Akor simgesindeki sus, 7 ve add9'u okur. | Ekranda 8 soruyu yanıtla: her akor simgesini sus, yedili ya da add9 ile eşleştir. | D | A0 | — | — |
-| gtr-s2-m07-12 | Spelling dominant 7th chords / Dominant yedili akorların harfleri | E7, A7, D7 ve B7'yi akor simgesinden nota nota yazar. | Ekranda 6 soruyu yanıtla: her dominant yedili akorun dört notasını seç. | D | A0 | — | — |
+| gtr-s2-m07-12 | Spelling dominant 7th chords / Dominant yedili akorların notaları | E7, A7, D7 ve B7'yi akor simgesinden nota nota yazar. | Ekranda 6 soruyu yanıtla: her dominant yedili akorun dört notasını seç. | D | A0 | — | — |
 
 ### M08 Kromatik ve parmak bağımsızlığı / Chromatic and finger independence (12)
 

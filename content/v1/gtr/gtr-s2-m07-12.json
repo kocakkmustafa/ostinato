@@ -2,7 +2,7 @@
   "id": "gtr-s2-m07-12",
   "title": {
     "en": "Spelling dominant 7th chords",
-    "tr": "Dominant yedili akorların harfleri"
+    "tr": "Dominant yedili akorların notaları"
   },
   "goal": {
     "en": "Spells E7, A7, D7 and B7 note by note from the chord symbol.",
@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "A 7 chord is a major triad plus a minor seventh. The minor seventh sits a whole tone below the next root.",
-      "tr": "7 simgeli akor, majör üçlü akor artı küçük yedilidir. Küçük yedili, bir sonraki kökün bir tam ses altındadır."
+      "en": "A 7 chord is a major triad plus a minor seventh. The minor seventh sits a whole step below the root an octave up.",
+      "tr": "7 simgeli akor, majör üçlü akor artı küçük yedilidir. Küçük yedili, bir üst oktavdaki kökün bir tam ses altındadır."
     },
     {
       "en": "E7 = E G♯ B D. The major triad E G♯ B gets one more note, D.",
@@ -22,8 +22,8 @@
       "tr": "A7 = La Do♯ Mi Sol. D7 = Re Fa♯ La Do."
     },
     {
-      "en": "B7 = B D♯ F♯ A. Start from the root named in the symbol and count up the same way each time.",
-      "tr": "B7 = Si Re♯ Fa♯ La. Her seferinde simgede yazan kökten başla ve aynı biçimde say."
+      "en": "B7 = B D♯ F♯ A. Start from the root named in the symbol and count up the same way each time: root, major third, fifth, minor seventh.",
+      "tr": "B7 = Si Re♯ Fa♯ La. Simgede yazan kökten başla ve her seferinde aynı kalıpla say: kök, büyük üçlü, beşli, küçük yedili."
     }
   ],
   "referenceAudio": {
@@ -82,16 +82,6 @@
       "fix": {
         "en": "Start from the root named in the symbol: E7 starts on E, B7 on B.",
         "tr": "Simgede yazan kökten başla: E7 Mi ile, B7 Si ile başlar."
-      }
-    },
-    {
-      "error": {
-        "en": "Different answer: the major triad without the seventh.",
-        "tr": "Farklı cevap: yedilisi olmayan majör üçlü."
-      },
-      "fix": {
-        "en": "A 7 chord has four notes. Add the seventh, a whole tone below the root.",
-        "tr": "7 simgeli akorun dört notası vardır. Yediliyi ekle: kökün bir tam ses altı."
       }
     }
   ],
