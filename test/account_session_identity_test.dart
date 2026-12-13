@@ -117,7 +117,7 @@ void main() {
         await tester.pumpWidget(host(oldClient, oldCleanup));
         await tester.pumpAndSettle();
         final pageState = tester.state(find.byType(MotionAccountPage));
-        await tester.tap(find.text('Delete Motion account'));
+        await tester.tap(find.text('Delete Yula Lab account'));
         await tester.pumpAndSettle();
         await tester.pumpWidget(host(newClient, newCleanup));
         await tester.pump();
@@ -199,6 +199,7 @@ void main() {
         } else if (replacement == 'same-token signedIn') {
           await h.signIn(aliceUuid, 'A-session1');
         } else {
+          h.transport.refreshAs = (aliceUuid, 'A-refreshed');
           await h.client.auth.refreshSession('local-refresh');
           await Future<void>.delayed(Duration.zero);
           await h.runtime.refreshIdentity();
