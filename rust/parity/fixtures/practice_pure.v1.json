@@ -1,0 +1,6347 @@
+{
+ "version": 1,
+ "note": "OST-068 R6 dilim 2: Dart <-> Rust pratik saf kume vektorleri. Beklenen cikti Dart uygulamasindan uretilmistir.",
+ "cases": [
+  {
+   "id": "score-01",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 8.0,
+    "bar_count": 2,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "pitch",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 43,
+      "pitch_name": "G2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "pitch",
+      "start_beat": 3.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 4,
+      "kind": "pitch",
+      "start_beat": 4.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 5,
+      "kind": "pitch",
+      "start_beat": 5.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 6,
+      "kind": "pitch",
+      "start_beat": 6.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": 43,
+      "pitch_name": "G2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 7,
+      "kind": "pitch",
+      "start_beat": 7.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-02",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E2:h C4:e. D4:s",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 2.0,
+      "bar": 0,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 2.0,
+      "duration_beats": 0.75,
+      "bar": 0,
+      "midi": 60,
+      "pitch_name": "C4",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "pitch",
+      "start_beat": 2.75,
+      "duration_beats": 0.25,
+      "bar": 0,
+      "midi": 62,
+      "pitch_name": "D4",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-03",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Bb3 F#3 A♭2 C♯4",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 58,
+      "pitch_name": "Bb3",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 54,
+      "pitch_name": "F#3",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "pitch",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 44,
+      "pitch_name": "A♭2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "pitch",
+      "start_beat": 3.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 61,
+      "pitch_name": "C♯4",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-04",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "4/4: q q ee q | h h",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 8.0,
+    "bar_count": 2,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "onset",
+      "start_beat": 2.0,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "onset",
+      "start_beat": 2.5,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 4,
+      "kind": "onset",
+      "start_beat": 3.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 5,
+      "kind": "onset",
+      "start_beat": 4.0,
+      "duration_beats": 2.0,
+      "bar": 1,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 6,
+      "kind": "onset",
+      "start_beat": 6.0,
+      "duration_beats": 2.0,
+      "bar": 1,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-05",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "3/4: q q q | h q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 3,
+    "total_beats": 6.0,
+    "bar_count": 2,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "onset",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "onset",
+      "start_beat": 3.0,
+      "duration_beats": 2.0,
+      "bar": 1,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 4,
+      "kind": "onset",
+      "start_beat": 5.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-06",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "6/8: q. q.",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 3,
+    "total_beats": 3.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.5,
+      "duration_beats": 1.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-07",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "5/8: q q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-08",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "7/8: q q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-09",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "12/8: q. q. q. q.",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 6,
+    "total_beats": 6.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.5,
+      "duration_beats": 1.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "onset",
+      "start_beat": 3.0,
+      "duration_beats": 1.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "onset",
+      "start_beat": 4.5,
+      "duration_beats": 1.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-10",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "13/4: q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-11",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "0/4: q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-12",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "4/3: q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-13",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "2/2: w",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 4.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-14",
+   "kind": "score_parse",
+   "input": {
+    "sequence": " 3/4 : q q q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 3,
+    "total_beats": 3.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "onset",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-15",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "3/4:q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 3,
+    "total_beats": 3.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-16",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "3/4: 3/4: q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-17",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "123/4: q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-18",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Am h hr",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 2.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-19",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "A7 q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-20",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Dsus4 h",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 2.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-21",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Cmaj7/E q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-22",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "G/B q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-23",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Bb q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-24",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Em7 q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-25",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "F#m q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-26",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "X q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-27",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "C",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-28",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "1-2-3-2-1",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 8.0,
+    "bar_count": 2,
+    "has_pitches": false,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "degree",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 1,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "degree",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 2,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "degree",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 3,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "degree",
+      "start_beat": 3.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 2,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 4,
+      "kind": "degree",
+      "start_beat": 4.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 1,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-29",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "b3 #4 5' 5, 3:e b7,:h",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 8.0,
+    "bar_count": 2,
+    "has_pitches": false,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "degree",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 3,
+      "degree_shift": -1,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "degree",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 4,
+      "degree_shift": 1,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "degree",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 5,
+      "degree_shift": 0,
+      "degree_octave": 1
+     },
+     {
+      "index": 3,
+      "kind": "degree",
+      "start_beat": 3.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 5,
+      "degree_shift": 0,
+      "degree_octave": -1
+     },
+     {
+      "index": 4,
+      "kind": "degree",
+      "start_beat": 4.0,
+      "duration_beats": 0.5,
+      "bar": 1,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 3,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 5,
+      "kind": "degree",
+      "start_beat": 4.5,
+      "duration_beats": 2.0,
+      "bar": 1,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 7,
+      "degree_shift": -1,
+      "degree_octave": -1
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-30",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "♭3 ♯4",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "degree",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 3,
+      "degree_shift": -1,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "degree",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 4,
+      "degree_shift": 1,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-31",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "1:q-2:e-3:s",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "degree",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 1,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "degree",
+      "start_beat": 1.0,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 2,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "degree",
+      "start_beat": 1.5,
+      "duration_beats": 0.25,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 3,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-32",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "5,, 5''",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "degree",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 5,
+      "degree_shift": 0,
+      "degree_octave": -2
+     },
+     {
+      "index": 1,
+      "kind": "degree",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 5,
+      "degree_shift": 0,
+      "degree_octave": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-33",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "10 2",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "degree",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 10,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "degree",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": 2,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-34",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "99999999999999999999",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-35",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "1- 2",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-36",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "-1",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-37",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q~ | q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 8.0,
+    "bar_count": 2,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 2.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-38",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "h~q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 3.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-39",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q qr q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-40",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q~ q q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 2.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-41",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q~ qr q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-42",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q.r h.",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 8.0,
+    "bar_count": 2,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 1.5,
+      "duration_beats": 3.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-43",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q~r",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-44",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "ee",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 0.5,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-45",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "ee~",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-46",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "ee ee q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 0.5,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "onset",
+      "start_beat": 1.5,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 4,
+      "kind": "onset",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-47",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "C4:s C4:t C4:t C4:t",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 0.25,
+      "bar": 0,
+      "midi": 60,
+      "pitch_name": "C4",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 0.25,
+      "duration_beats": 0.3333333333333333,
+      "bar": 0,
+      "midi": 60,
+      "pitch_name": "C4",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "pitch",
+      "start_beat": 0.5833333333333333,
+      "duration_beats": 0.3333333333333333,
+      "bar": 0,
+      "midi": 60,
+      "pitch_name": "C4",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "pitch",
+      "start_beat": 0.9166666666666665,
+      "duration_beats": 0.3333333333333333,
+      "bar": 0,
+      "midi": 60,
+      "pitch_name": "C4",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-48",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E2 F2 ×3",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 12.0,
+    "bar_count": 3,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "pitch",
+      "start_beat": 4.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "pitch",
+      "start_beat": 5.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 4,
+      "kind": "pitch",
+      "start_beat": 8.0,
+      "duration_beats": 1.0,
+      "bar": 2,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 5,
+      "kind": "pitch",
+      "start_beat": 9.0,
+      "duration_beats": 1.0,
+      "bar": 2,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-49",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E2 F2 | G2 x2",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 16.0,
+    "bar_count": 4,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "pitch",
+      "start_beat": 4.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": 43,
+      "pitch_name": "G2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "pitch",
+      "start_beat": 8.0,
+      "duration_beats": 1.0,
+      "bar": 2,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 4,
+      "kind": "pitch",
+      "start_beat": 9.0,
+      "duration_beats": 1.0,
+      "bar": 2,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 5,
+      "kind": "pitch",
+      "start_beat": 12.0,
+      "duration_beats": 1.0,
+      "bar": 3,
+      "midi": 43,
+      "pitch_name": "G2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-50",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q ×0",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-51",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q ×100",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-52",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q ×99",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 396.0,
+    "bar_count": 99,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 4.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "onset",
+      "start_beat": 8.0,
+      "duration_beats": 1.0,
+      "bar": 2,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "onset",
+      "start_beat": 12.0,
+      "duration_beats": 1.0,
+      "bar": 3,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 4,
+      "kind": "onset",
+      "start_beat": 16.0,
+      "duration_beats": 1.0,
+      "bar": 4,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 5,
+      "kind": "onset",
+      "start_beat": 20.0,
+      "duration_beats": 1.0,
+      "bar": 5,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 6,
+      "kind": "onset",
+      "start_beat": 24.0,
+      "duration_beats": 1.0,
+      "bar": 6,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 7,
+      "kind": "onset",
+      "start_beat": 28.0,
+      "duration_beats": 1.0,
+      "bar": 7,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 8,
+      "kind": "onset",
+      "start_beat": 32.0,
+      "duration_beats": 1.0,
+      "bar": 8,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 9,
+      "kind": "onset",
+      "start_beat": 36.0,
+      "duration_beats": 1.0,
+      "bar": 9,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 10,
+      "kind": "onset",
+      "start_beat": 40.0,
+      "duration_beats": 1.0,
+      "bar": 10,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 11,
+      "kind": "onset",
+      "start_beat": 44.0,
+      "duration_beats": 1.0,
+      "bar": 11,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 12,
+      "kind": "onset",
+      "start_beat": 48.0,
+      "duration_beats": 1.0,
+      "bar": 12,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 13,
+      "kind": "onset",
+      "start_beat": 52.0,
+      "duration_beats": 1.0,
+      "bar": 13,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 14,
+      "kind": "onset",
+      "start_beat": 56.0,
+      "duration_beats": 1.0,
+      "bar": 14,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 15,
+      "kind": "onset",
+      "start_beat": 60.0,
+      "duration_beats": 1.0,
+      "bar": 15,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 16,
+      "kind": "onset",
+      "start_beat": 64.0,
+      "duration_beats": 1.0,
+      "bar": 16,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 17,
+      "kind": "onset",
+      "start_beat": 68.0,
+      "duration_beats": 1.0,
+      "bar": 17,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 18,
+      "kind": "onset",
+      "start_beat": 72.0,
+      "duration_beats": 1.0,
+      "bar": 18,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 19,
+      "kind": "onset",
+      "start_beat": 76.0,
+      "duration_beats": 1.0,
+      "bar": 19,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 20,
+      "kind": "onset",
+      "start_beat": 80.0,
+      "duration_beats": 1.0,
+      "bar": 20,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 21,
+      "kind": "onset",
+      "start_beat": 84.0,
+      "duration_beats": 1.0,
+      "bar": 21,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 22,
+      "kind": "onset",
+      "start_beat": 88.0,
+      "duration_beats": 1.0,
+      "bar": 22,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 23,
+      "kind": "onset",
+      "start_beat": 92.0,
+      "duration_beats": 1.0,
+      "bar": 23,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 24,
+      "kind": "onset",
+      "start_beat": 96.0,
+      "duration_beats": 1.0,
+      "bar": 24,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 25,
+      "kind": "onset",
+      "start_beat": 100.0,
+      "duration_beats": 1.0,
+      "bar": 25,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 26,
+      "kind": "onset",
+      "start_beat": 104.0,
+      "duration_beats": 1.0,
+      "bar": 26,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 27,
+      "kind": "onset",
+      "start_beat": 108.0,
+      "duration_beats": 1.0,
+      "bar": 27,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 28,
+      "kind": "onset",
+      "start_beat": 112.0,
+      "duration_beats": 1.0,
+      "bar": 28,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 29,
+      "kind": "onset",
+      "start_beat": 116.0,
+      "duration_beats": 1.0,
+      "bar": 29,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 30,
+      "kind": "onset",
+      "start_beat": 120.0,
+      "duration_beats": 1.0,
+      "bar": 30,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 31,
+      "kind": "onset",
+      "start_beat": 124.0,
+      "duration_beats": 1.0,
+      "bar": 31,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 32,
+      "kind": "onset",
+      "start_beat": 128.0,
+      "duration_beats": 1.0,
+      "bar": 32,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 33,
+      "kind": "onset",
+      "start_beat": 132.0,
+      "duration_beats": 1.0,
+      "bar": 33,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 34,
+      "kind": "onset",
+      "start_beat": 136.0,
+      "duration_beats": 1.0,
+      "bar": 34,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 35,
+      "kind": "onset",
+      "start_beat": 140.0,
+      "duration_beats": 1.0,
+      "bar": 35,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 36,
+      "kind": "onset",
+      "start_beat": 144.0,
+      "duration_beats": 1.0,
+      "bar": 36,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 37,
+      "kind": "onset",
+      "start_beat": 148.0,
+      "duration_beats": 1.0,
+      "bar": 37,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 38,
+      "kind": "onset",
+      "start_beat": 152.0,
+      "duration_beats": 1.0,
+      "bar": 38,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 39,
+      "kind": "onset",
+      "start_beat": 156.0,
+      "duration_beats": 1.0,
+      "bar": 39,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 40,
+      "kind": "onset",
+      "start_beat": 160.0,
+      "duration_beats": 1.0,
+      "bar": 40,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 41,
+      "kind": "onset",
+      "start_beat": 164.0,
+      "duration_beats": 1.0,
+      "bar": 41,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 42,
+      "kind": "onset",
+      "start_beat": 168.0,
+      "duration_beats": 1.0,
+      "bar": 42,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 43,
+      "kind": "onset",
+      "start_beat": 172.0,
+      "duration_beats": 1.0,
+      "bar": 43,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 44,
+      "kind": "onset",
+      "start_beat": 176.0,
+      "duration_beats": 1.0,
+      "bar": 44,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 45,
+      "kind": "onset",
+      "start_beat": 180.0,
+      "duration_beats": 1.0,
+      "bar": 45,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 46,
+      "kind": "onset",
+      "start_beat": 184.0,
+      "duration_beats": 1.0,
+      "bar": 46,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 47,
+      "kind": "onset",
+      "start_beat": 188.0,
+      "duration_beats": 1.0,
+      "bar": 47,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 48,
+      "kind": "onset",
+      "start_beat": 192.0,
+      "duration_beats": 1.0,
+      "bar": 48,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 49,
+      "kind": "onset",
+      "start_beat": 196.0,
+      "duration_beats": 1.0,
+      "bar": 49,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 50,
+      "kind": "onset",
+      "start_beat": 200.0,
+      "duration_beats": 1.0,
+      "bar": 50,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 51,
+      "kind": "onset",
+      "start_beat": 204.0,
+      "duration_beats": 1.0,
+      "bar": 51,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 52,
+      "kind": "onset",
+      "start_beat": 208.0,
+      "duration_beats": 1.0,
+      "bar": 52,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 53,
+      "kind": "onset",
+      "start_beat": 212.0,
+      "duration_beats": 1.0,
+      "bar": 53,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 54,
+      "kind": "onset",
+      "start_beat": 216.0,
+      "duration_beats": 1.0,
+      "bar": 54,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 55,
+      "kind": "onset",
+      "start_beat": 220.0,
+      "duration_beats": 1.0,
+      "bar": 55,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 56,
+      "kind": "onset",
+      "start_beat": 224.0,
+      "duration_beats": 1.0,
+      "bar": 56,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 57,
+      "kind": "onset",
+      "start_beat": 228.0,
+      "duration_beats": 1.0,
+      "bar": 57,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 58,
+      "kind": "onset",
+      "start_beat": 232.0,
+      "duration_beats": 1.0,
+      "bar": 58,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 59,
+      "kind": "onset",
+      "start_beat": 236.0,
+      "duration_beats": 1.0,
+      "bar": 59,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 60,
+      "kind": "onset",
+      "start_beat": 240.0,
+      "duration_beats": 1.0,
+      "bar": 60,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 61,
+      "kind": "onset",
+      "start_beat": 244.0,
+      "duration_beats": 1.0,
+      "bar": 61,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 62,
+      "kind": "onset",
+      "start_beat": 248.0,
+      "duration_beats": 1.0,
+      "bar": 62,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 63,
+      "kind": "onset",
+      "start_beat": 252.0,
+      "duration_beats": 1.0,
+      "bar": 63,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 64,
+      "kind": "onset",
+      "start_beat": 256.0,
+      "duration_beats": 1.0,
+      "bar": 64,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 65,
+      "kind": "onset",
+      "start_beat": 260.0,
+      "duration_beats": 1.0,
+      "bar": 65,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 66,
+      "kind": "onset",
+      "start_beat": 264.0,
+      "duration_beats": 1.0,
+      "bar": 66,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 67,
+      "kind": "onset",
+      "start_beat": 268.0,
+      "duration_beats": 1.0,
+      "bar": 67,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 68,
+      "kind": "onset",
+      "start_beat": 272.0,
+      "duration_beats": 1.0,
+      "bar": 68,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 69,
+      "kind": "onset",
+      "start_beat": 276.0,
+      "duration_beats": 1.0,
+      "bar": 69,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 70,
+      "kind": "onset",
+      "start_beat": 280.0,
+      "duration_beats": 1.0,
+      "bar": 70,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 71,
+      "kind": "onset",
+      "start_beat": 284.0,
+      "duration_beats": 1.0,
+      "bar": 71,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 72,
+      "kind": "onset",
+      "start_beat": 288.0,
+      "duration_beats": 1.0,
+      "bar": 72,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 73,
+      "kind": "onset",
+      "start_beat": 292.0,
+      "duration_beats": 1.0,
+      "bar": 73,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 74,
+      "kind": "onset",
+      "start_beat": 296.0,
+      "duration_beats": 1.0,
+      "bar": 74,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 75,
+      "kind": "onset",
+      "start_beat": 300.0,
+      "duration_beats": 1.0,
+      "bar": 75,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 76,
+      "kind": "onset",
+      "start_beat": 304.0,
+      "duration_beats": 1.0,
+      "bar": 76,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 77,
+      "kind": "onset",
+      "start_beat": 308.0,
+      "duration_beats": 1.0,
+      "bar": 77,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 78,
+      "kind": "onset",
+      "start_beat": 312.0,
+      "duration_beats": 1.0,
+      "bar": 78,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 79,
+      "kind": "onset",
+      "start_beat": 316.0,
+      "duration_beats": 1.0,
+      "bar": 79,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 80,
+      "kind": "onset",
+      "start_beat": 320.0,
+      "duration_beats": 1.0,
+      "bar": 80,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 81,
+      "kind": "onset",
+      "start_beat": 324.0,
+      "duration_beats": 1.0,
+      "bar": 81,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 82,
+      "kind": "onset",
+      "start_beat": 328.0,
+      "duration_beats": 1.0,
+      "bar": 82,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 83,
+      "kind": "onset",
+      "start_beat": 332.0,
+      "duration_beats": 1.0,
+      "bar": 83,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 84,
+      "kind": "onset",
+      "start_beat": 336.0,
+      "duration_beats": 1.0,
+      "bar": 84,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 85,
+      "kind": "onset",
+      "start_beat": 340.0,
+      "duration_beats": 1.0,
+      "bar": 85,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 86,
+      "kind": "onset",
+      "start_beat": 344.0,
+      "duration_beats": 1.0,
+      "bar": 86,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 87,
+      "kind": "onset",
+      "start_beat": 348.0,
+      "duration_beats": 1.0,
+      "bar": 87,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 88,
+      "kind": "onset",
+      "start_beat": 352.0,
+      "duration_beats": 1.0,
+      "bar": 88,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 89,
+      "kind": "onset",
+      "start_beat": 356.0,
+      "duration_beats": 1.0,
+      "bar": 89,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 90,
+      "kind": "onset",
+      "start_beat": 360.0,
+      "duration_beats": 1.0,
+      "bar": 90,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 91,
+      "kind": "onset",
+      "start_beat": 364.0,
+      "duration_beats": 1.0,
+      "bar": 91,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 92,
+      "kind": "onset",
+      "start_beat": 368.0,
+      "duration_beats": 1.0,
+      "bar": 92,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 93,
+      "kind": "onset",
+      "start_beat": 372.0,
+      "duration_beats": 1.0,
+      "bar": 93,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 94,
+      "kind": "onset",
+      "start_beat": 376.0,
+      "duration_beats": 1.0,
+      "bar": 94,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 95,
+      "kind": "onset",
+      "start_beat": 380.0,
+      "duration_beats": 1.0,
+      "bar": 95,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 96,
+      "kind": "onset",
+      "start_beat": 384.0,
+      "duration_beats": 1.0,
+      "bar": 96,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 97,
+      "kind": "onset",
+      "start_beat": 388.0,
+      "duration_beats": 1.0,
+      "bar": 97,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 98,
+      "kind": "onset",
+      "start_beat": 392.0,
+      "duration_beats": 1.0,
+      "bar": 98,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-53",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "C4:w | D4:w",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 8.0,
+    "bar_count": 2,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 4.0,
+      "bar": 0,
+      "midi": 60,
+      "pitch_name": "C4",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 4.0,
+      "duration_beats": 4.0,
+      "bar": 1,
+      "midi": 62,
+      "pitch_name": "D4",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-54",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-55",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "   ",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-56",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "4/4:",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-57",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "|||",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-58",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "foo",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-59",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "H2",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-60",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E10",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-61",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "C4:x",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-62",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "C4:",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-63",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "C4:.",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-64",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E2:r",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-65",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q..",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-66",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "q~~q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-67",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E-1",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 4,
+      "pitch_name": "E-1",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-68",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "C-1",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 0,
+      "pitch_name": "C-1",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-69",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "G9",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 127,
+      "pitch_name": "G9",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-70",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "G#9",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-71",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Ab-1",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 8,
+      "pitch_name": "Ab-1",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-72",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Cb-1",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "score-73",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E2 q",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-74",
+   "kind": "score_parse",
+   "input": {
+    "sequence": " E2   F2 ",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-75",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E2\tF2",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-76",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E2 F2",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-77",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E2 | | F2",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 8.0,
+    "bar_count": 2,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 40,
+      "pitch_name": "E2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 4.0,
+      "duration_beats": 1.0,
+      "bar": 1,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-78",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E5 ee ee",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 0.5,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "onset",
+      "start_beat": 1.5,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-79",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E5 ee ee",
+    "power_chord_labels": false
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 76,
+      "pitch_name": "E5",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 1.0,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 2,
+      "kind": "onset",
+      "start_beat": 1.5,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 3,
+      "kind": "onset",
+      "start_beat": 2.0,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 4,
+      "kind": "onset",
+      "start_beat": 2.5,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-80",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E5 h.",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 3.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-81",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E5:h q",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 2.0,
+      "bar": 0,
+      "midi": 76,
+      "pitch_name": "E5",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 2.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-82",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "A5",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 81,
+      "pitch_name": "A5",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-83",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "E5 F2",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": true,
+    "is_rhythm_only": false,
+    "events": [
+     {
+      "index": 0,
+      "kind": "pitch",
+      "start_beat": 0.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 76,
+      "pitch_name": "E5",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "pitch",
+      "start_beat": 1.0,
+      "duration_beats": 1.0,
+      "bar": 0,
+      "midi": 41,
+      "pitch_name": "F2",
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "score-84",
+   "kind": "score_parse",
+   "input": {
+    "sequence": "Bb5 e e",
+    "power_chord_labels": true
+   },
+   "expect": {
+    "ok": true,
+    "beats_per_bar": 4,
+    "total_beats": 4.0,
+    "bar_count": 1,
+    "has_pitches": false,
+    "is_rhythm_only": true,
+    "events": [
+     {
+      "index": 0,
+      "kind": "onset",
+      "start_beat": 0.0,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     },
+     {
+      "index": 1,
+      "kind": "onset",
+      "start_beat": 0.5,
+      "duration_beats": 0.5,
+      "bar": 0,
+      "midi": null,
+      "pitch_name": null,
+      "degree": null,
+      "degree_shift": 0,
+      "degree_octave": 0
+     }
+    ]
+   }
+  },
+  {
+   "id": "startingin-1",
+   "kind": "score_starting_in",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "from": 0.0,
+    "to": 4.0
+   },
+   "expect": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "startingin-2",
+   "kind": "score_starting_in",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "from": 2.5,
+    "to": 5.0
+   },
+   "expect": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "startingin-3",
+   "kind": "score_starting_in",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "from": 8.0,
+    "to": 9.0
+   },
+   "expect": []
+  },
+  {
+   "id": "startingin-4",
+   "kind": "score_starting_in",
+   "input": {
+    "sequence": "q q ee q | h h",
+    "from": 0.0,
+    "to": 0.0
+   },
+   "expect": []
+  },
+  {
+   "id": "startingin-5",
+   "kind": "score_starting_in",
+   "input": {
+    "sequence": "3/4: q q q | q q q",
+    "from": 3.0,
+    "to": 6.0
+   },
+   "expect": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "tab-1",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 64,
+    "tuning": null,
+    "max_fret": null
+   },
+   "expect": {
+    "string": 1,
+    "fret": 0
+   }
+  },
+  {
+   "id": "tab-2",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 40,
+    "tuning": null,
+    "max_fret": null
+   },
+   "expect": {
+    "string": 6,
+    "fret": 0
+   }
+  },
+  {
+   "id": "tab-3",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 45,
+    "tuning": null,
+    "max_fret": null
+   },
+   "expect": {
+    "string": 5,
+    "fret": 0
+   }
+  },
+  {
+   "id": "tab-4",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 59,
+    "tuning": null,
+    "max_fret": null
+   },
+   "expect": {
+    "string": 2,
+    "fret": 0
+   }
+  },
+  {
+   "id": "tab-5",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 60,
+    "tuning": null,
+    "max_fret": null
+   },
+   "expect": {
+    "string": 2,
+    "fret": 1
+   }
+  },
+  {
+   "id": "tab-6",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 72,
+    "tuning": null,
+    "max_fret": null
+   },
+   "expect": {
+    "string": 1,
+    "fret": 8
+   }
+  },
+  {
+   "id": "tab-7",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 83,
+    "tuning": null,
+    "max_fret": null
+   },
+   "expect": {
+    "string": 1,
+    "fret": 19
+   }
+  },
+  {
+   "id": "tab-8",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 84,
+    "tuning": null,
+    "max_fret": null
+   },
+   "expect": null
+  },
+  {
+   "id": "tab-9",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 39,
+    "tuning": null,
+    "max_fret": null
+   },
+   "expect": null
+  },
+  {
+   "id": "tab-10",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 50,
+    "tuning": null,
+    "max_fret": null
+   },
+   "expect": {
+    "string": 4,
+    "fret": 0
+   }
+  },
+  {
+   "id": "tab-11",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 44,
+    "tuning": [
+     62,
+     57,
+     52,
+     47,
+     42,
+     38
+    ],
+    "max_fret": null
+   },
+   "expect": {
+    "string": 5,
+    "fret": 2
+   }
+  },
+  {
+   "id": "tab-12",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 70,
+    "tuning": null,
+    "max_fret": 12
+   },
+   "expect": {
+    "string": 1,
+    "fret": 6
+   }
+  },
+  {
+   "id": "tab-13",
+   "kind": "guitar_tab_position",
+   "input": {
+    "midi": 64,
+    "tuning": null,
+    "max_fret": 0
+   },
+   "expect": {
+    "string": 1,
+    "fret": 0
+   }
+  },
+  {
+   "id": "midiname-1",
+   "kind": "midi_name",
+   "input": {
+    "midi": 0
+   },
+   "expect": "C-1"
+  },
+  {
+   "id": "midiname-2",
+   "kind": "midi_name",
+   "input": {
+    "midi": 12
+   },
+   "expect": "C0"
+  },
+  {
+   "id": "midiname-3",
+   "kind": "midi_name",
+   "input": {
+    "midi": 40
+   },
+   "expect": "E2"
+  },
+  {
+   "id": "midiname-4",
+   "kind": "midi_name",
+   "input": {
+    "midi": 61
+   },
+   "expect": "C#4"
+  },
+  {
+   "id": "midiname-5",
+   "kind": "midi_name",
+   "input": {
+    "midi": 69
+   },
+   "expect": "A4"
+  },
+  {
+   "id": "midiname-6",
+   "kind": "midi_name",
+   "input": {
+    "midi": 127
+   },
+   "expect": "G9"
+  },
+  {
+   "id": "midiname-7",
+   "kind": "midi_name",
+   "input": {
+    "midi": -1
+   },
+   "expect": "B-1"
+  },
+  {
+   "id": "barrange-1",
+   "kind": "bar_range",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "first_bar": 0,
+    "last_bar": 0
+   },
+   "expect": {
+    "start": 0.0,
+    "end": 4.0
+   }
+  },
+  {
+   "id": "barrange-2",
+   "kind": "bar_range",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "first_bar": 1,
+    "last_bar": 1
+   },
+   "expect": {
+    "start": 4.0,
+    "end": 8.0
+   }
+  },
+  {
+   "id": "barrange-3",
+   "kind": "bar_range",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "first_bar": 0,
+    "last_bar": 5
+   },
+   "expect": {
+    "start": 0.0,
+    "end": 8.0
+   }
+  },
+  {
+   "id": "barrange-4",
+   "kind": "bar_range",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "first_bar": -3,
+    "last_bar": 0
+   },
+   "expect": {
+    "start": 0.0,
+    "end": 4.0
+   }
+  },
+  {
+   "id": "barrange-5",
+   "kind": "bar_range",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "first_bar": 1,
+    "last_bar": 0
+   },
+   "expect": {
+    "start": 4.0,
+    "end": 4.0
+   }
+  },
+  {
+   "id": "barrange-6",
+   "kind": "bar_range",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "first_bar": 2,
+    "last_bar": 9
+   },
+   "expect": {
+    "start": 8.0,
+    "end": 8.0
+   }
+  },
+  {
+   "id": "tempo-1",
+   "kind": "tempo",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "bpm": null,
+    "delta": null
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 50,
+    "min_bpm": 24,
+    "max_bpm": 72,
+    "percent": 83,
+    "at_target": false,
+    "at_opening": true,
+    "stepped_bpm": null
+   }
+  },
+  {
+   "id": "tempo-2",
+   "kind": "tempo",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "bpm": 55,
+    "delta": 5
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 55,
+    "min_bpm": 24,
+    "max_bpm": 72,
+    "percent": 92,
+    "at_target": false,
+    "at_opening": true,
+    "stepped_bpm": 60
+   }
+  },
+  {
+   "id": "tempo-3",
+   "kind": "tempo",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "bpm": 10,
+    "delta": 5
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 24,
+    "min_bpm": 24,
+    "max_bpm": 72,
+    "percent": 40,
+    "at_target": false,
+    "at_opening": false,
+    "stepped_bpm": 29
+   }
+  },
+  {
+   "id": "tempo-4",
+   "kind": "tempo",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "bpm": 500,
+    "delta": 5
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 72,
+    "min_bpm": 24,
+    "max_bpm": 72,
+    "percent": 120,
+    "at_target": true,
+    "at_opening": true,
+    "stepped_bpm": 72
+   }
+  },
+  {
+   "id": "tempo-5",
+   "kind": "tempo",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "bpm": 72,
+    "delta": 5
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 72,
+    "min_bpm": 24,
+    "max_bpm": 72,
+    "percent": 120,
+    "at_target": true,
+    "at_opening": true,
+    "stepped_bpm": 72
+   }
+  },
+  {
+   "id": "tempo-6",
+   "kind": "tempo",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "bpm": 24,
+    "delta": -100
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 24,
+    "min_bpm": 24,
+    "max_bpm": 72,
+    "percent": 40,
+    "at_target": false,
+    "at_opening": false,
+    "stepped_bpm": 24
+   }
+  },
+  {
+   "id": "tempo-7",
+   "kind": "tempo",
+   "input": {
+    "open": 60,
+    "target": 60,
+    "bpm": null,
+    "delta": 5
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 60,
+    "min_bpm": 24,
+    "max_bpm": 72,
+    "percent": 100,
+    "at_target": true,
+    "at_opening": true,
+    "stepped_bpm": 65
+   }
+  },
+  {
+   "id": "tempo-8",
+   "kind": "tempo",
+   "input": {
+    "open": 70,
+    "target": 60,
+    "bpm": null,
+    "delta": null
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "tempo-9",
+   "kind": "tempo",
+   "input": {
+    "open": 10,
+    "target": 10,
+    "bpm": null,
+    "delta": null
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "tempo-10",
+   "kind": "tempo",
+   "input": {
+    "open": 20,
+    "target": 20,
+    "bpm": null,
+    "delta": null
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 20,
+    "min_bpm": 20,
+    "max_bpm": 24,
+    "percent": 100,
+    "at_target": true,
+    "at_opening": true,
+    "stepped_bpm": null
+   }
+  },
+  {
+   "id": "tempo-11",
+   "kind": "tempo",
+   "input": {
+    "open": 100,
+    "target": 100,
+    "bpm": 40,
+    "delta": 1
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 40,
+    "min_bpm": 40,
+    "max_bpm": 120,
+    "percent": 40,
+    "at_target": false,
+    "at_opening": false,
+    "stepped_bpm": 41
+   }
+  },
+  {
+   "id": "tempo-12",
+   "kind": "tempo",
+   "input": {
+    "open": 80,
+    "target": 100,
+    "bpm": 120,
+    "delta": null
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 120,
+    "min_bpm": 40,
+    "max_bpm": 120,
+    "percent": 120,
+    "at_target": true,
+    "at_opening": true,
+    "stepped_bpm": null
+   }
+  },
+  {
+   "id": "tempo-13",
+   "kind": "tempo",
+   "input": {
+    "open": 50,
+    "target": 800,
+    "bpm": null,
+    "delta": null
+   },
+   "expect": {
+    "ok": false
+   }
+  },
+  {
+   "id": "tempo-14",
+   "kind": "tempo",
+   "input": {
+    "open": 100,
+    "target": 250,
+    "bpm": 301,
+    "delta": 3
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 300,
+    "min_bpm": 100,
+    "max_bpm": 300,
+    "percent": 120,
+    "at_target": true,
+    "at_opening": true,
+    "stepped_bpm": 300
+   }
+  },
+  {
+   "id": "tempo-15",
+   "kind": "tempo",
+   "input": {
+    "open": 30,
+    "target": 45,
+    "bpm": 18,
+    "delta": null
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 20,
+    "min_bpm": 20,
+    "max_bpm": 54,
+    "percent": 44,
+    "at_target": false,
+    "at_opening": false,
+    "stepped_bpm": null
+   }
+  },
+  {
+   "id": "tempo-16",
+   "kind": "tempo",
+   "input": {
+    "open": 45,
+    "target": 45,
+    "bpm": 45,
+    "delta": 0
+   },
+   "expect": {
+    "ok": true,
+    "bpm": 45,
+    "min_bpm": 20,
+    "max_bpm": 54,
+    "percent": 100,
+    "at_target": true,
+    "at_opening": true,
+    "stepped_bpm": 45
+   }
+  },
+  {
+   "id": "ladder-1",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": true,
+    "outcome": {
+     "type": "stepped",
+     "from_bpm": 50,
+     "next_bpm": 55
+    },
+    "applied_bpm": 55
+   }
+  },
+  {
+   "id": "ladder-2",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "ccdcdccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": false,
+    "outcome": {
+     "type": "held",
+     "bpm": 50
+    },
+    "applied_bpm": 50
+   }
+  },
+  {
+   "id": "ladder-3",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 55,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": true,
+    "outcome": {
+     "type": "stepped",
+     "from_bpm": 55,
+     "next_bpm": 60
+    },
+    "applied_bpm": 60
+   }
+  },
+  {
+   "id": "ladder-4",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 58,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": true,
+    "outcome": {
+     "type": "stepped",
+     "from_bpm": 58,
+     "next_bpm": 60
+    },
+    "applied_bpm": 60
+   }
+  },
+  {
+   "id": "ladder-5",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 60,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": true,
+    "outcome": {
+     "type": "at_target",
+     "target_bpm": 60
+    },
+    "applied_bpm": 60
+   }
+  },
+  {
+   "id": "ladder-6",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 66,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": true,
+    "outcome": {
+     "type": "at_target",
+     "target_bpm": 60
+    },
+    "applied_bpm": 66
+   }
+  },
+  {
+   "id": "ladder-7",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "ccddddcc",
+     "bpm": 60,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": false,
+    "outcome": {
+     "type": "at_target",
+     "target_bpm": 60
+    },
+    "applied_bpm": 60
+   }
+  },
+  {
+   "id": "ladder-8",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": true,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": false,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": false,
+    "outcome": {
+     "type": "held",
+     "bpm": 50
+    },
+    "applied_bpm": 50
+   }
+  },
+  {
+   "id": "ladder-9",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": true,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": false,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": false,
+    "outcome": {
+     "type": "held",
+     "bpm": 50
+    },
+    "applied_bpm": 50
+   }
+  },
+  {
+   "id": "ladder-10",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": false,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": false,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": false,
+    "outcome": {
+     "type": "held",
+     "bpm": 50
+    },
+    "applied_bpm": 50
+   }
+  },
+  {
+   "id": "ladder-11",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "ccccuuuu",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": false
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": false,
+    "outcome": {
+     "type": "held",
+     "bpm": 50
+    },
+    "applied_bpm": 50
+   }
+  },
+  {
+   "id": "ladder-12",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "uuuuuuuu",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false
+      },
+      {
+       "kind": "heard",
+       "ok": false
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": false,
+    "outcome": {
+     "type": "held",
+     "bpm": 50
+    },
+    "applied_bpm": 50
+   }
+  },
+  {
+   "id": "ladder-13",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": 9,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      },
+      {
+       "kind": "minCorrect",
+       "ok": false
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": false,
+    "outcome": {
+     "type": "held",
+     "bpm": 50
+    },
+    "applied_bpm": 50
+   }
+  },
+  {
+   "id": "ladder-14",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": true,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": false
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": true,
+    "outcome": {
+     "type": "stepped",
+     "from_bpm": 50,
+     "next_bpm": 55
+    },
+    "applied_bpm": 55
+   }
+  },
+  {
+   "id": "ladder-15",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": true,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": false,
+    "enabled": false,
+    "step": 5,
+    "cleared": true,
+    "outcome": null,
+    "applied_bpm": 50
+   }
+  },
+  {
+   "id": "ladder-16",
+   "kind": "ladder",
+   "input": {
+    "open": 60,
+    "target": 60,
+    "free_tempo": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 60,
+     "open": 60,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": false,
+    "enabled": false,
+    "step": 5,
+    "cleared": true,
+    "outcome": null,
+    "applied_bpm": 60
+   }
+  },
+  {
+   "id": "ladder-17",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "direct": true,
+    "available": true,
+    "enabled": false,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": false,
+    "step": 5,
+    "cleared": true,
+    "outcome": null,
+    "applied_bpm": 50
+   }
+  },
+  {
+   "id": "ladder-18",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "direct": true,
+    "available": false,
+    "enabled": true,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": false,
+    "enabled": false,
+    "step": 5,
+    "cleared": true,
+    "outcome": null,
+    "applied_bpm": 50
+   }
+  },
+  {
+   "id": "ladder-19",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "direct": true,
+    "available": true,
+    "step": 10,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 10,
+    "cleared": true,
+    "outcome": {
+     "type": "stepped",
+     "from_bpm": 50,
+     "next_bpm": 60
+    },
+    "applied_bpm": 60
+   }
+  },
+  {
+   "id": "ladder-20",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "direct": true,
+    "available": true,
+    "step": 10,
+    "run": {
+     "marks": "cccccccc",
+     "bpm": 55,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 10,
+    "cleared": true,
+    "outcome": {
+     "type": "stepped",
+     "from_bpm": 55,
+     "next_bpm": 60
+    },
+    "applied_bpm": 60
+   }
+  },
+  {
+   "id": "ladder-21",
+   "kind": "ladder",
+   "input": {
+    "open": 50,
+    "target": 60,
+    "free_tempo": false,
+    "direct": true,
+    "available": true,
+    "enabled": null,
+    "run": {
+     "marks": "cccdcccc",
+     "bpm": 50,
+     "open": 50,
+     "target": 60,
+     "completed": true,
+     "loop": false,
+     "wait": false,
+     "target_only": false,
+     "min_correct": null,
+     "min_accuracy": null
+    },
+    "gate": {
+     "eligible": true,
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true
+      },
+      {
+       "kind": "heard",
+       "ok": true
+      },
+      {
+       "kind": "tempo",
+       "ok": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "available": true,
+    "enabled": true,
+    "step": 5,
+    "cleared": true,
+    "outcome": {
+     "type": "stepped",
+     "from_bpm": 50,
+     "next_bpm": 55
+    },
+    "applied_bpm": 55
+   }
+  },
+  {
+   "id": "rhythm-tables",
+   "kind": "rhythm_tables",
+   "input": {},
+   "expect": {
+    "on_time_window_ms": {
+     "1": 90,
+     "2": 75,
+     "3": 60,
+     "4": 50
+    },
+    "on_time_ratio": {
+     "1": 0.75,
+     "2": 0.8,
+     "3": 0.8,
+     "4": 0.85
+    }
+   }
+  },
+  {
+   "id": "session-1",
+   "kind": "rhythm_session",
+   "input": {
+    "calibrated": true,
+    "window_ms": 90,
+    "offsets": [
+     0.0,
+     50.0,
+     -89.0,
+     91.0,
+     -91.0,
+     90.0
+    ],
+    "probes": [
+     90.0,
+     -90.0,
+     90.5
+    ]
+   },
+   "expect": {
+    "steps": [
+     {
+      "mark": "correct",
+      "timing_ms": 0.0,
+      "reference_ms": 0.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": 50.0,
+      "reference_ms": 0.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": -89.0,
+      "reference_ms": 0.0
+     },
+     {
+      "mark": "differentNote",
+      "timing_ms": 91.0,
+      "reference_ms": 0.0
+     },
+     {
+      "mark": "differentNote",
+      "timing_ms": -91.0,
+      "reference_ms": 0.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": 90.0,
+      "reference_ms": 0.0
+     }
+    ],
+    "probes": [
+     {
+      "mark": "correct",
+      "timing_ms": 90.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": -90.0
+     },
+     {
+      "mark": "differentNote",
+      "timing_ms": 90.5
+     }
+    ],
+    "final_reference_ms": 0.0
+   }
+  },
+  {
+   "id": "session-2",
+   "kind": "rhythm_session",
+   "input": {
+    "calibrated": false,
+    "window_ms": 75,
+    "offsets": [
+     10.0,
+     20.0,
+     30.0
+    ],
+    "probes": [
+     0.0,
+     25.0,
+     85.0,
+     -65.0
+    ]
+   },
+   "expect": {
+    "steps": [
+     {
+      "mark": "correct",
+      "timing_ms": 0.0,
+      "reference_ms": 10.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": 5.0,
+      "reference_ms": 15.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": 10.0,
+      "reference_ms": 20.0
+     }
+    ],
+    "probes": [
+     {
+      "mark": "correct",
+      "timing_ms": -20.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": 5.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": 65.0
+     },
+     {
+      "mark": "differentNote",
+      "timing_ms": -85.0
+     }
+    ],
+    "final_reference_ms": 20.0
+   }
+  },
+  {
+   "id": "session-3",
+   "kind": "rhythm_session",
+   "input": {
+    "calibrated": false,
+    "window_ms": 60,
+    "offsets": [
+     -30.0,
+     100.0,
+     40.0,
+     41.0
+    ],
+    "probes": [
+     0.0
+    ]
+   },
+   "expect": {
+    "steps": [
+     {
+      "mark": "correct",
+      "timing_ms": 0.0,
+      "reference_ms": -30.0
+     },
+     {
+      "mark": "differentNote",
+      "timing_ms": 65.0,
+      "reference_ms": 35.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": 0.0,
+      "reference_ms": 40.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": 0.5,
+      "reference_ms": 40.5
+     }
+    ],
+    "probes": [
+     {
+      "mark": "correct",
+      "timing_ms": -40.5
+     }
+    ],
+    "final_reference_ms": 40.5
+   }
+  },
+  {
+   "id": "session-4",
+   "kind": "rhythm_session",
+   "input": {
+    "calibrated": false,
+    "window_ms": 50,
+    "offsets": [],
+    "probes": [
+     0.0,
+     50.0,
+     51.0
+    ]
+   },
+   "expect": {
+    "steps": [],
+    "probes": [
+     {
+      "mark": "correct",
+      "timing_ms": 0.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": 50.0
+     },
+     {
+      "mark": "differentNote",
+      "timing_ms": 51.0
+     }
+    ],
+    "final_reference_ms": 0.0
+   }
+  },
+  {
+   "id": "session-5",
+   "kind": "rhythm_session",
+   "input": {
+    "calibrated": true,
+    "window_ms": 50,
+    "offsets": [],
+    "probes": [
+     -50.0,
+     50.0000001
+    ]
+   },
+   "expect": {
+    "steps": [],
+    "probes": [
+     {
+      "mark": "correct",
+      "timing_ms": -50.0
+     },
+     {
+      "mark": "differentNote",
+      "timing_ms": 50.0000001
+     }
+    ],
+    "final_reference_ms": 0.0
+   }
+  },
+  {
+   "id": "session-6",
+   "kind": "rhythm_session",
+   "input": {
+    "calibrated": false,
+    "window_ms": 90,
+    "offsets": [
+     200.0,
+     100.0
+    ],
+    "probes": [
+     150.0,
+     250.0
+    ]
+   },
+   "expect": {
+    "steps": [
+     {
+      "mark": "correct",
+      "timing_ms": 0.0,
+      "reference_ms": 200.0
+     },
+     {
+      "mark": "correct",
+      "timing_ms": -50.0,
+      "reference_ms": 150.0
+     }
+    ],
+    "probes": [
+     {
+      "mark": "correct",
+      "timing_ms": 0.0
+     },
+     {
+      "mark": "differentNote",
+      "timing_ms": 100.0
+     }
+    ],
+    "final_reference_ms": 150.0
+   }
+  },
+  {
+   "id": "remark-1",
+   "kind": "rhythm_remark",
+   "input": {
+    "calibrated": false,
+    "window_ms": 75,
+    "offsets_pre": [
+     10.0,
+     20.0,
+     30.0,
+     120.0
+    ],
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "reason": null,
+      "timing_ms": 0.0,
+      "offset_ms": 10.0
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "reason": null,
+      "timing_ms": 100.0,
+      "offset_ms": 120.0
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "reason": "noAttack",
+      "timing_ms": null,
+      "offset_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "reason": null,
+      "timing_ms": 5.0,
+      "offset_ms": 95.0
+     }
+    ]
+   },
+   "expect": [
+    {
+     "event_index": 0,
+     "bar": 0,
+     "pass": 0,
+     "mark": "correct",
+     "reason": null,
+     "timing_ms": -15.0,
+     "offset_ms": 10.0
+    },
+    {
+     "event_index": 1,
+     "bar": 0,
+     "pass": 0,
+     "mark": "differentNote",
+     "reason": null,
+     "timing_ms": 95.0,
+     "offset_ms": 120.0
+    },
+    {
+     "event_index": 2,
+     "bar": 0,
+     "pass": 0,
+     "mark": "couldNotHear",
+     "reason": "noAttack",
+     "timing_ms": null,
+     "offset_ms": null
+    },
+    {
+     "event_index": 3,
+     "bar": 0,
+     "pass": 0,
+     "mark": "correct",
+     "reason": null,
+     "timing_ms": 70.0,
+     "offset_ms": 95.0
+    }
+   ]
+  },
+  {
+   "id": "remark-2",
+   "kind": "rhythm_remark",
+   "input": {
+    "calibrated": true,
+    "window_ms": 60,
+    "offsets_pre": [
+     999.0
+    ],
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "reason": null,
+      "timing_ms": 61.0,
+      "offset_ms": 61.0
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "reason": null,
+      "timing_ms": -60.0,
+      "offset_ms": -60.0
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "reason": "skipped",
+      "timing_ms": 3.0,
+      "offset_ms": null
+     }
+    ]
+   },
+   "expect": [
+    {
+     "event_index": 0,
+     "bar": 0,
+     "pass": 0,
+     "mark": "differentNote",
+     "reason": null,
+     "timing_ms": 61.0,
+     "offset_ms": 61.0
+    },
+    {
+     "event_index": 1,
+     "bar": 0,
+     "pass": 0,
+     "mark": "correct",
+     "reason": null,
+     "timing_ms": -60.0,
+     "offset_ms": -60.0
+    },
+    {
+     "event_index": 2,
+     "bar": 0,
+     "pass": 0,
+     "mark": "couldNotHear",
+     "reason": "skipped",
+     "timing_ms": 3.0,
+     "offset_ms": null
+    }
+   ]
+  },
+  {
+   "id": "remark-3",
+   "kind": "rhythm_remark",
+   "input": {
+    "calibrated": false,
+    "window_ms": 90,
+    "offsets_pre": [],
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "reason": null,
+      "timing_ms": null,
+      "offset_ms": 5.0
+     }
+    ]
+   },
+   "expect": [
+    {
+     "event_index": 0,
+     "bar": 0,
+     "pass": 0,
+     "mark": "correct",
+     "reason": null,
+     "timing_ms": 5.0,
+     "offset_ms": 5.0
+    }
+   ]
+  },
+  {
+   "id": "remark-4",
+   "kind": "rhythm_remark",
+   "input": {
+    "calibrated": false,
+    "window_ms": 50,
+    "offsets_pre": [
+     1.0,
+     2.0
+    ],
+    "outcomes": []
+   },
+   "expect": []
+  },
+  {
+   "id": "median-1",
+   "kind": "median_of",
+   "input": {
+    "values": [
+     5.0
+    ]
+   },
+   "expect": 5.0
+  },
+  {
+   "id": "median-2",
+   "kind": "median_of",
+   "input": {
+    "values": [
+     3.0,
+     1.0,
+     2.0
+    ]
+   },
+   "expect": 2.0
+  },
+  {
+   "id": "median-3",
+   "kind": "median_of",
+   "input": {
+    "values": [
+     4.0,
+     1.0,
+     3.0,
+     2.0
+    ]
+   },
+   "expect": 2.5
+  },
+  {
+   "id": "median-4",
+   "kind": "median_of",
+   "input": {
+    "values": [
+     -1.5,
+     2.25
+    ]
+   },
+   "expect": 0.375
+  },
+  {
+   "id": "median-5",
+   "kind": "median_of",
+   "input": {
+    "values": [
+     0.1,
+     0.2,
+     0.3,
+     0.7
+    ]
+   },
+   "expect": 0.25
+  },
+  {
+   "id": "marks",
+   "kind": "marks",
+   "input": {},
+   "expect": {
+    "practice_mark": [
+     "pending",
+     "correct",
+     "differentNote",
+     "couldNotHear"
+    ],
+    "hearing_reason": [
+     "noAttack",
+     "tooQuiet",
+     "tooLoud",
+     "unclear",
+     "appPlayback",
+     "skipped"
+    ]
+   }
+  }
+ ]
+}
