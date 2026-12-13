@@ -16,6 +16,9 @@ pub mod sync;
 // OST-080 saf FSRS-6 zamanlayıcı çekirdeği: Dart'a AÇILMAZ.
 pub mod srs;
 
+// OST-068 R6 dilim 2 saf pratik döngüsü kümesi: Dart'a AÇILMAZ.
+pub mod practice;
+
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml
 // `[lints.clippy]`) bu modüle uygulamıyoruz. `api/` unsafe-yasaklıdır.
 #[allow(
