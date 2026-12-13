@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show LicenseEntry, LicenseRegistry;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/licenses/ostinato_licenses.dart';
@@ -105,7 +106,11 @@ void main() {
         MaterialApp(
           locale: locale,
           supportedLocales: appSupportedLocales,
-          localizationsDelegates: appLocalizationsDelegates,
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
           home: const Scaffold(body: OstinatoLicensesEntry()),
         ),
       );
@@ -119,7 +124,10 @@ void main() {
         expect(title, isNot('Licenses'));
       }
       await tester.tap(find.byKey(const Key('ostinato-licenses-entry')));
-      await tester.pumpAndSettle();
+      // The page shows a looping progress bar while licences load, so
+      // pumpAndSettle would never settle: pump a fixed span instead.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(LicensePage), findsOneWidget);
       expect(find.textContaining('All rights reserved'), findsOneWidget);
     });

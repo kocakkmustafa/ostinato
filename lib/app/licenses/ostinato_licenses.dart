@@ -15,7 +15,7 @@ import 'third_party_notices.g.dart';
 const String ostinatoLicensesAppName = 'Ostinato';
 
 /// Dile bağlı olmayan telif satırı (marka + yıl).
-const String ostinatoLicensesLegalese = '© 2026 Yula Lab';
+const String ostinatoLicensesLegalese = '© 2026 Yula Lab. All rights reserved.';
 
 const List<({String name, String asset})> _fontLicenses = [
   (name: 'Hanken Grotesk (font)', asset: 'assets/fonts/OFL-HankenGrotesk.txt'),
@@ -47,10 +47,9 @@ void registerOstinatoLicenses({AssetBundle? bundle}) {
   }
   for (final font in _fontLicenses) {
     LicenseRegistry.addLicense(() async* {
-      yield LicenseEntryWithLineBreaks(
-        <String>[font.name],
-        await assets.loadString(font.asset),
-      );
+      yield LicenseEntryWithLineBreaks(<String>[
+        font.name,
+      ], await assets.loadString(font.asset));
     });
   }
   LicenseRegistry.addLicense(
