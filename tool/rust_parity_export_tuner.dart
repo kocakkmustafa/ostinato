@@ -224,6 +224,30 @@ Map<String, dynamic> _tuner(_Builder b) {
     minReadings: 3,
   );
 
+  // Az okuma (medyan dalı, <5): uyarlanır pencere kapalı, adım 400 ms.
+  const few = PreciseTunerProfile(
+    name: 'few-readings',
+    minHz: 60,
+    maxHz: 1400,
+    readingWindowMs: 400,
+    defaultB: 1e-4,
+    maxB: 1e-3,
+    readingHopMs: 400,
+    adaptiveWindowPeriods: null,
+  );
+  const fewStrict = PreciseTunerProfile(
+    name: 'few-readings-strict',
+    minHz: 60,
+    maxHz: 1400,
+    readingWindowMs: 400,
+    defaultB: 1e-4,
+    maxB: 1e-3,
+    readingHopMs: 400,
+    adaptiveWindowPeriods: null,
+    maxSpreadCents: 0.05,
+    maxLateSpreadCents: 60,
+  );
+
   final rows = <Map<String, dynamic>>[];
   void row(
     String input,
@@ -298,6 +322,10 @@ Map<String, dynamic> _tuner(_Builder b) {
   row('gtr-e2-hp', 'target-five', strictFive, targetHz: 82.41);
   row('gtr-a2-noisy', 'narrow-300', g.copyWith(maxAnalysisHz: 300));
   row('gtr-d3-noisy', 'narrow-500', g.copyWith(maxAnalysisHz: 500));
+  for (final id in ['gtr-e2', 'gtr-a2', 'gtr-e4-glide', 'gtr-d3-beat']) {
+    row(id, 'few', few);
+    row(id, 'few-strict', fewStrict);
+  }
   // Ukulele ve bas.
   row('uke-a4', 'default', u);
   row('uke-a4', 'target', u, targetHz: 440.0);
