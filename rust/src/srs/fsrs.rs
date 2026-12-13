@@ -84,35 +84,104 @@ impl Default for Params {
     }
 }
 
+fn check_stability(s: f64) -> Result<(), FsrsError> {
+    if s.is_finite() && s > 0.0 {
+        Ok(())
+    } else {
+        Err(FsrsError::InvalidInput)
+    }
+}
+
+fn check_difficulty(d: f64) -> Result<(), FsrsError> {
+    if d.is_finite() && (MIN_DIFFICULTY..=MAX_DIFFICULTY).contains(&d) {
+        Ok(())
+    } else {
+        Err(FsrsError::InvalidInput)
+    }
+}
+
+fn check_unit(x: f64) -> Result<(), FsrsError> {
+    if x.is_finite() && (0.0..=1.0).contains(&x) {
+        Ok(())
+    } else {
+        Err(FsrsError::InvalidInput)
+    }
+}
+
+fn check_days(t: f64) -> Result<(), FsrsError> {
+    if t.is_finite() && t >= 0.0 {
+        Ok(())
+    } else {
+        Err(FsrsError::InvalidInput)
+    }
+}
+
+fn clamp_stability(s: f64) -> f64 {
+    s.max(S_MIN)
+}
+
+fn clamp_difficulty(d: f64) -> f64 {
+    d.clamp(MIN_DIFFICULTY, MAX_DIFFICULTY)
+}
+
 impl Params {
     /// Ağırlıkları sınırlara göre doğrular.
     pub fn new(w: [f64; 21]) -> Result<Self, FsrsError> {
-        let _ = w;
-        Ok(Self::default())
+        let ok = w
+            .iter()
+            .zip(LOWER_BOUNDS.iter().zip(UPPER_BOUNDS.iter()))
+            .all(|(v, (lo, hi))| v.is_finite() && v >= lo && v <= hi);
+        if ok {
+            Ok(Self { w })
+        } else {
+            Err(FsrsError::InvalidParameters)
+        }
+    }
+
+    /// i. ağırlık; `w` 21 elemanlı olduğundan 0 dışı indeks gelmez.
+    fn p(&self, i: usize) -> f64 {
+        self.w.get(i).copied().unwrap_or(0.0)
+    }
+
+    /// Zaman eğrisi üssü (-w20).
+    fn decay(&self) -> f64 {
+        -self.p(20)
+    }
+
+    /// 0,9 tutmada eğriyi R(S,S)=0,9 yapan çarpan.
+    fn factor(&self) -> f64 {
+        0.9_f64.powf(1.0 / self.decay()) - 1.0
     }
 
     /// Notun başlangıç kararlılığı.
     pub fn initial_stability(&self, rating: Rating) -> f64 {
-        let _ = rating;
-        0.0
+        clamp_stability(self.p(rating as usize - 1))
     }
 
     /// Notun başlangıç zorluğu (sınırlı).
     pub fn initial_difficulty(&self, rating: Rating) -> f64 {
-        let _ = rating;
-        0.0
+        clamp_difficulty(self.initial_difficulty_raw(rating))
+    }
+
+    fn initial_difficulty_raw(&self, rating: Rating) -> f64 {
+        self.p(4) - (self.p(5) * (f64::from(rating as u8) - 1.0)).exp() + 1.0
     }
 
     /// Geri çağırılabilirlik R(t,S).
     pub fn retrievability(&self, elapsed_days: f64, stability: f64) -> Result<f64, FsrsError> {
-        let _ = (elapsed_days, stability);
-        Ok(0.0)
+        check_days(elapsed_days)?;
+        check_stability(stability)?;
+        Ok((1.0 + self.factor() * elapsed_days / stability).powf(self.decay()))
     }
 
     /// Zorluk güncellemesi (doğrusal sönüm + ortalamaya dönüş).
     pub fn next_difficulty(&self, difficulty: f64, rating: Rating) -> Result<f64, FsrsError> {
-        let _ = (difficulty, rating);
-        Ok(0.0)
+        check_difficulty(difficulty)?;
+        let delta = -(self.p(6) * (f64::from(rating as u8) - 3.0));
+        let damped = difficulty + (10.0 - difficulty) * delta / 9.0;
+        let target = self.initial_difficulty_raw(Rating::Easy);
+        let next = self.p(7) * target + (1.0 - self.p(7)) * damped;
+        Ok(clamp_difficulty(next))
     }
 
     /// Başarılı hatırlama (Hard/Good/Easy) sonrası kararlılık.
@@ -123,8 +192,29 @@ impl Params {
         retrievability: f64,
         rating: Rating,
     ) -> Result<f64, FsrsError> {
-        let _ = (difficulty, stability, retrievability, rating);
-        Ok(0.0)
+        check_difficulty(difficulty)?;
+        check_stability(stability)?;
+        check_unit(retrievability)?;
+        let hard = if rating == Rating::Hard {
+            self.p(15)
+        } else {
+            1.0
+        };
+        let easy = if rating == Rating::Easy {
+            self.p(16)
+        } else {
+            1.0
+        };
+        if rating == Rating::Again {
+            return Err(FsrsError::InvalidRating);
+        }
+        let gain = self.p(8).exp()
+            * (11.0 - difficulty)
+            * stability.powf(-self.p(9))
+            * (((1.0 - retrievability) * self.p(10)).exp() - 1.0)
+            * hard
+            * easy;
+        Ok(clamp_stability(stability * (1.0 + gain)))
     }
 
     /// Unutma (Again) sonrası kararlılık.
@@ -134,20 +224,35 @@ impl Params {
         stability: f64,
         retrievability: f64,
     ) -> Result<f64, FsrsError> {
-        let _ = (difficulty, stability, retrievability);
-        Ok(0.0)
+        check_difficulty(difficulty)?;
+        check_stability(stability)?;
+        check_unit(retrievability)?;
+        let long = self.p(11)
+            * difficulty.powf(-self.p(12))
+            * ((stability + 1.0).powf(self.p(13)) - 1.0)
+            * ((1.0 - retrievability) * self.p(14)).exp();
+        let short = stability / (self.p(17) * self.p(18)).exp();
+        Ok(clamp_stability(long.min(short)))
     }
 
     /// Aynı gün (kısa dönem) kararlılık.
     pub fn stability_short_term(&self, stability: f64, rating: Rating) -> Result<f64, FsrsError> {
-        let _ = (stability, rating);
-        Ok(0.0)
+        check_stability(stability)?;
+        let mut inc = (self.p(17) * (f64::from(rating as u8) - 3.0 + self.p(18))).exp()
+            * stability.powf(-self.p(19));
+        if rating != Rating::Again {
+            inc = inc.max(1.0);
+        }
+        Ok(clamp_stability(stability * inc))
     }
 
     /// Hedef tutma oranına göre aralık (gün, yuvarlamasız).
     pub fn next_interval(&self, stability: f64, desired_retention: f64) -> Result<f64, FsrsError> {
-        let _ = (stability, desired_retention);
-        Ok(0.0)
+        check_stability(stability)?;
+        if !(desired_retention.is_finite() && desired_retention > 0.0 && desired_retention < 1.0) {
+            return Err(FsrsError::InvalidInput);
+        }
+        Ok(stability / self.factor() * (desired_retention.powf(1.0 / self.decay()) - 1.0))
     }
 
     /// Tam gün aralığı: yuvarlanır, en az 1, en çok `max_days`.
@@ -157,8 +262,11 @@ impl Params {
         desired_retention: f64,
         max_days: u32,
     ) -> Result<u32, FsrsError> {
-        let _ = (stability, desired_retention, max_days);
-        Ok(0)
+        let raw = self.next_interval(stability, desired_retention)?;
+        let capped = raw.round().max(1.0).min(f64::from(max_days.max(1)));
+        // 1 ≤ capped ≤ max_days ≤ u32::MAX; kesme güvenli.
+        #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+        Ok(capped as u32)
     }
 
     /// Bir değerlendirmeyi işler: `state` yoksa ilk kez; `elapsed_days` < 1
@@ -169,10 +277,29 @@ impl Params {
         rating: Rating,
         elapsed_days: f64,
     ) -> Result<MemoryState, FsrsError> {
-        let _ = (state, rating, elapsed_days);
+        check_days(elapsed_days)?;
+        let Some(prev) = state else {
+            return Ok(MemoryState {
+                stability: self.initial_stability(rating),
+                difficulty: self.initial_difficulty(rating),
+            });
+        };
+        check_stability(prev.stability)?;
+        check_difficulty(prev.difficulty)?;
+        let difficulty = self.next_difficulty(prev.difficulty, rating)?;
+        let stability = if elapsed_days < 1.0 {
+            self.stability_short_term(prev.stability, rating)?
+        } else {
+            let r = self.retrievability(elapsed_days, prev.stability)?;
+            if rating == Rating::Again {
+                self.stability_after_forget(prev.difficulty, prev.stability, r)?
+            } else {
+                self.stability_after_recall(prev.difficulty, prev.stability, r, rating)?
+            }
+        };
         Ok(MemoryState {
-            stability: 0.0,
-            difficulty: 0.0,
+            stability,
+            difficulty,
         })
     }
 }
