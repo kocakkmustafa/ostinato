@@ -318,7 +318,7 @@ final class OstinatoPalette extends ThemeExtension<OstinatoPalette> {
     controlBorder: Color(0xFF000000),
     disabledBackground: Color(0xFFE6E6E6),
     disabledForeground: Color(0xFF404040),
-    selection: Color(0xFFD9D0F5),
+    selection: Color(0xFFE6E0FA),
     notationPaper: Color(0xFFFFFFFF),
     notationInk: Color(0xFF000000),
     guitar: InstrumentHue(
@@ -373,7 +373,7 @@ final class OstinatoPalette extends ThemeExtension<OstinatoPalette> {
     controlBorder: Color(0xFFFFFFFF),
     disabledBackground: Color(0xFF262626),
     disabledForeground: Color(0xFFBFBFBF),
-    selection: Color(0xFF3A2A6A),
+    selection: Color(0xFF2A1D55),
     notationPaper: Color(0xFF000000),
     notationInk: Color(0xFFFFFFFF),
     guitar: InstrumentHue(

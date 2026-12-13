@@ -16,12 +16,17 @@ final class OstinatoIdentityGate extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => MotionIdentityGate(
-    runtime: runtime,
-    theme: OstinatoThemes.light,
-    darkTheme: OstinatoThemes.dark,
-    themeMode: AppThemeScope.modeOf(context),
-    locale: Localizations.maybeLocaleOf(context),
-    child: child,
-  );
+  Widget build(BuildContext context) {
+    // OST-105/OST-101: the gate owns its MaterialApp, so the OS high-contrast
+    // and bold-text flags must be folded into the themes it is handed.
+    final media = MediaQuery.of(context);
+    return MotionIdentityGate(
+      runtime: runtime,
+      theme: OstinatoThemes.accessible(OstinatoThemes.light, media),
+      darkTheme: OstinatoThemes.accessible(OstinatoThemes.dark, media),
+      themeMode: AppThemeScope.modeOf(context),
+      locale: Localizations.maybeLocaleOf(context),
+      child: child,
+    );
+  }
 }
