@@ -55,10 +55,9 @@ final class EarWeakPointsStore {
   }, writing: true);
 
   /// Ders kimliği → son sonuçlar. Bozuk/okunamayan dosya → boş (fırlatmaz).
-  Future<Map<String, List<EarDrillResult>>> load() =>
-      _run(_loadQuietly).catchError(
-        (Object _) => <String, List<EarDrillResult>>{},
-      );
+  Future<Map<String, List<EarDrillResult>>> load() => _run(
+    _loadQuietly,
+  ).catchError((Object _) => <String, List<EarDrillResult>>{});
 
   Future<Map<String, List<EarDrillResult>>> _loadQuietly(File file) async {
     try {

@@ -108,7 +108,8 @@ final class TunerController extends ChangeNotifier {
     return source is! AudioInputController || source.captureGateReady;
   }
 
-  bool get canStart => !_disposed && !_active && !_jobRunning && captureGateReady;
+  bool get canStart =>
+      !_disposed && !_active && !_jobRunning && captureGateReady;
 
   void _notify() {
     if (!_disposed) notifyListeners();

@@ -10,7 +10,8 @@ class ThirdPartyNotice {
 const List<ThirdPartyNotice> kThirdPartyNotices = <ThirdPartyNotice>[
   ThirdPartyNotice(
     packages: <String>['org.checkerframework:checker-compat-qual 2.5.3'],
-    text: r'''checker-compat-qual is part of the Checker Framework (https://checkerframework.org),
+    text:
+        r'''checker-compat-qual is part of the Checker Framework (https://checkerframework.org),
 copyright by the Checker Framework developers. It is dual-licensed (GPL-2.0 with the
 classpath exception, or MIT); this application uses it under the MIT license only.
 
@@ -35,7 +36,143 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['MediaPipeTasksCommon 0.10.21', 'MediaPipeTasksVision 0.10.21', 'androidx.activity:activity 1.9.0', 'androidx.activity:activity-ktx 1.9.0', 'androidx.annotation:annotation 1.10.0', 'androidx.annotation:annotation-experimental 1.4.1', 'androidx.annotation:annotation-jvm 1.10.0', 'androidx.appcompat:appcompat 1.1.0', 'androidx.appcompat:appcompat-resources 1.1.0', 'androidx.arch.core:core-common 2.2.0', 'androidx.arch.core:core-runtime 2.2.0', 'androidx.asynclayoutinflater:asynclayoutinflater 1.0.0', 'androidx.browser:browser 1.9.0', 'androidx.camera.featurecombinationquery:featurecombinationquery 1.6.2', 'androidx.camera:camera-camera2 1.6.2', 'androidx.camera:camera-camera2-pipe 1.6.2', 'androidx.camera:camera-core 1.6.2', 'androidx.camera:camera-lifecycle 1.6.2', 'androidx.camera:camera-video 1.6.2', 'androidx.collection:collection 1.4.2', 'androidx.collection:collection-jvm 1.4.2', 'androidx.collection:collection-ktx 1.4.2', 'androidx.concurrent:concurrent-futures 1.1.0', 'androidx.concurrent:concurrent-futures-ktx 1.1.0', 'androidx.coordinatorlayout:coordinatorlayout 1.0.0', 'androidx.core:core 1.17.0', 'androidx.core:core-backported-fixes 1.0.0', 'androidx.core:core-ktx 1.17.0', 'androidx.core:core-viewtree 1.0.0', 'androidx.cursoradapter:cursoradapter 1.0.0', 'androidx.customview:customview 1.1.0', 'androidx.datastore:datastore 1.1.7', 'androidx.datastore:datastore-android 1.1.7', 'androidx.datastore:datastore-core 1.1.7', 'androidx.datastore:datastore-core-android 1.1.7', 'androidx.datastore:datastore-core-okio 1.1.7', 'androidx.datastore:datastore-core-okio-jvm 1.1.7', 'androidx.datastore:datastore-preferences 1.1.7', 'androidx.datastore:datastore-preferences-android 1.1.7', 'androidx.datastore:datastore-preferences-core 1.1.7', 'androidx.datastore:datastore-preferences-core-android 1.1.7', 'androidx.datastore:datastore-preferences-proto 1.1.7', 'androidx.documentfile:documentfile 1.0.0', 'androidx.drawerlayout:drawerlayout 1.0.0', 'androidx.exifinterface:exifinterface 1.4.2', 'androidx.fragment:fragment 1.7.1', 'androidx.fragment:fragment-ktx 1.7.1', 'androidx.interpolator:interpolator 1.0.0', 'androidx.legacy:legacy-support-core-ui 1.0.0', 'androidx.legacy:legacy-support-core-utils 1.0.0', 'androidx.lifecycle:lifecycle-common 2.7.0', 'androidx.lifecycle:lifecycle-common-java8 2.7.0', 'androidx.lifecycle:lifecycle-livedata 2.7.0', 'androidx.lifecycle:lifecycle-livedata-core 2.7.0', 'androidx.lifecycle:lifecycle-livedata-core-ktx 2.7.0', 'androidx.lifecycle:lifecycle-process 2.7.0', 'androidx.lifecycle:lifecycle-runtime 2.7.0', 'androidx.lifecycle:lifecycle-runtime-ktx 2.7.0', 'androidx.lifecycle:lifecycle-viewmodel 2.7.0', 'androidx.lifecycle:lifecycle-viewmodel-ktx 2.7.0', 'androidx.lifecycle:lifecycle-viewmodel-savedstate 2.7.0', 'androidx.loader:loader 1.0.0', 'androidx.localbroadcastmanager:localbroadcastmanager 1.0.0', 'androidx.media3:media3-common 1.9.2', 'androidx.media3:media3-container 1.9.2', 'androidx.media3:media3-database 1.9.2', 'androidx.media3:media3-datasource 1.9.2', 'androidx.media3:media3-decoder 1.9.2', 'androidx.media3:media3-exoplayer 1.9.2', 'androidx.media3:media3-exoplayer-dash 1.9.2', 'androidx.media3:media3-exoplayer-hls 1.9.2', 'androidx.media3:media3-exoplayer-rtsp 1.9.2', 'androidx.media3:media3-exoplayer-smoothstreaming 1.9.2', 'androidx.media3:media3-extractor 1.9.2', 'androidx.media3:media3-muxer 1.9.2', 'androidx.preference:preference 1.2.1', 'androidx.print:print 1.0.0', 'androidx.profileinstaller:profileinstaller 1.3.1', 'androidx.recyclerview:recyclerview 1.0.0', 'androidx.savedstate:savedstate 1.2.1', 'androidx.savedstate:savedstate-ktx 1.2.1', 'androidx.slidingpanelayout:slidingpanelayout 1.2.0', 'androidx.startup:startup-runtime 1.1.1', 'androidx.swiperefreshlayout:swiperefreshlayout 1.0.0', 'androidx.tracing:tracing 1.3.0', 'androidx.tracing:tracing-android 1.3.0', 'androidx.tracing:tracing-ktx 1.3.0', 'androidx.transition:transition 1.4.1', 'androidx.vectordrawable:vectordrawable 1.1.0', 'androidx.vectordrawable:vectordrawable-animated 1.1.0', 'androidx.versionedparcelable:versionedparcelable 1.1.1', 'androidx.viewpager:viewpager 1.0.0', 'androidx.window.extensions.core:core 1.0.0', 'androidx.window:window 1.2.0', 'androidx.window:window-java 1.2.0', 'app_links 7.0.0', 'com.getkeepsafe.relinker:relinker 1.4.5', 'com.google.android.datatransport:transport-api 3.0.0', 'com.google.android.datatransport:transport-backend-cct 3.1.8', 'com.google.android.datatransport:transport-runtime 3.1.8', 'com.google.auto.value:auto-value-annotations 1.6.3', 'com.google.code.findbugs:jsr305 3.0.2', 'com.google.code.gson:gson 2.13.2', 'com.google.crypto.tink:tink-android 1.23.0', 'com.google.dagger:dagger 2.59', 'com.google.errorprone:error_prone_annotations 2.50.0', 'com.google.firebase:firebase-encoders 17.0.0', 'com.google.firebase:firebase-encoders-json 18.0.0', 'com.google.firebase:firebase-encoders-proto 16.0.0', 'com.google.flogger:flogger 0.6', 'com.google.flogger:flogger-system-backend 0.6', 'com.google.guava:failureaccess 1.0.3', 'com.google.guava:guava 33.7.2-android', 'com.google.guava:listenablefuture 9999.0-empty-to-avoid-conflict-with-guava', 'com.google.j2objc:j2objc-annotations 3.1', 'com.google.mediapipe:tasks-core 0.10.29', 'com.google.mediapipe:tasks-vision 0.10.29', 'com.squareup.okio:okio 3.4.0', 'com.squareup.okio:okio-jvm 3.4.0', 'jakarta.inject:jakarta.inject-api 2.0.1', 'javax.inject:javax.inject 1', 'org.jetbrains.kotlin:kotlin-android-extensions-runtime 1.9.22', 'org.jetbrains.kotlin:kotlin-bom 1.8.0', 'org.jetbrains.kotlin:kotlin-parcelize-runtime 1.9.22', 'org.jetbrains.kotlin:kotlin-stdlib 2.4.10', 'org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.0', 'org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.0', 'org.jetbrains.kotlinx:atomicfu 0.28.0', 'org.jetbrains.kotlinx:atomicfu-jvm 0.28.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-android 1.9.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.9.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-core 1.9.0', 'org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.9.0', 'org.jetbrains:annotations 23.0.0', 'org.jspecify:jspecify 1.0.1'],
+    packages: <String>[
+      'MediaPipeTasksCommon 0.10.21',
+      'MediaPipeTasksVision 0.10.21',
+      'androidx.activity:activity 1.9.0',
+      'androidx.activity:activity-ktx 1.9.0',
+      'androidx.annotation:annotation 1.10.0',
+      'androidx.annotation:annotation-experimental 1.4.1',
+      'androidx.annotation:annotation-jvm 1.10.0',
+      'androidx.appcompat:appcompat 1.1.0',
+      'androidx.appcompat:appcompat-resources 1.1.0',
+      'androidx.arch.core:core-common 2.2.0',
+      'androidx.arch.core:core-runtime 2.2.0',
+      'androidx.asynclayoutinflater:asynclayoutinflater 1.0.0',
+      'androidx.browser:browser 1.9.0',
+      'androidx.camera.featurecombinationquery:featurecombinationquery 1.6.2',
+      'androidx.camera:camera-camera2 1.6.2',
+      'androidx.camera:camera-camera2-pipe 1.6.2',
+      'androidx.camera:camera-core 1.6.2',
+      'androidx.camera:camera-lifecycle 1.6.2',
+      'androidx.camera:camera-video 1.6.2',
+      'androidx.collection:collection 1.4.2',
+      'androidx.collection:collection-jvm 1.4.2',
+      'androidx.collection:collection-ktx 1.4.2',
+      'androidx.concurrent:concurrent-futures 1.1.0',
+      'androidx.concurrent:concurrent-futures-ktx 1.1.0',
+      'androidx.coordinatorlayout:coordinatorlayout 1.0.0',
+      'androidx.core:core 1.17.0',
+      'androidx.core:core-backported-fixes 1.0.0',
+      'androidx.core:core-ktx 1.17.0',
+      'androidx.core:core-viewtree 1.0.0',
+      'androidx.cursoradapter:cursoradapter 1.0.0',
+      'androidx.customview:customview 1.1.0',
+      'androidx.datastore:datastore 1.1.7',
+      'androidx.datastore:datastore-android 1.1.7',
+      'androidx.datastore:datastore-core 1.1.7',
+      'androidx.datastore:datastore-core-android 1.1.7',
+      'androidx.datastore:datastore-core-okio 1.1.7',
+      'androidx.datastore:datastore-core-okio-jvm 1.1.7',
+      'androidx.datastore:datastore-preferences 1.1.7',
+      'androidx.datastore:datastore-preferences-android 1.1.7',
+      'androidx.datastore:datastore-preferences-core 1.1.7',
+      'androidx.datastore:datastore-preferences-core-android 1.1.7',
+      'androidx.datastore:datastore-preferences-proto 1.1.7',
+      'androidx.documentfile:documentfile 1.0.0',
+      'androidx.drawerlayout:drawerlayout 1.0.0',
+      'androidx.exifinterface:exifinterface 1.4.2',
+      'androidx.fragment:fragment 1.7.1',
+      'androidx.fragment:fragment-ktx 1.7.1',
+      'androidx.interpolator:interpolator 1.0.0',
+      'androidx.legacy:legacy-support-core-ui 1.0.0',
+      'androidx.legacy:legacy-support-core-utils 1.0.0',
+      'androidx.lifecycle:lifecycle-common 2.7.0',
+      'androidx.lifecycle:lifecycle-common-java8 2.7.0',
+      'androidx.lifecycle:lifecycle-livedata 2.7.0',
+      'androidx.lifecycle:lifecycle-livedata-core 2.7.0',
+      'androidx.lifecycle:lifecycle-livedata-core-ktx 2.7.0',
+      'androidx.lifecycle:lifecycle-process 2.7.0',
+      'androidx.lifecycle:lifecycle-runtime 2.7.0',
+      'androidx.lifecycle:lifecycle-runtime-ktx 2.7.0',
+      'androidx.lifecycle:lifecycle-viewmodel 2.7.0',
+      'androidx.lifecycle:lifecycle-viewmodel-ktx 2.7.0',
+      'androidx.lifecycle:lifecycle-viewmodel-savedstate 2.7.0',
+      'androidx.loader:loader 1.0.0',
+      'androidx.localbroadcastmanager:localbroadcastmanager 1.0.0',
+      'androidx.media3:media3-common 1.9.2',
+      'androidx.media3:media3-container 1.9.2',
+      'androidx.media3:media3-database 1.9.2',
+      'androidx.media3:media3-datasource 1.9.2',
+      'androidx.media3:media3-decoder 1.9.2',
+      'androidx.media3:media3-exoplayer 1.9.2',
+      'androidx.media3:media3-exoplayer-dash 1.9.2',
+      'androidx.media3:media3-exoplayer-hls 1.9.2',
+      'androidx.media3:media3-exoplayer-rtsp 1.9.2',
+      'androidx.media3:media3-exoplayer-smoothstreaming 1.9.2',
+      'androidx.media3:media3-extractor 1.9.2',
+      'androidx.media3:media3-muxer 1.9.2',
+      'androidx.preference:preference 1.2.1',
+      'androidx.print:print 1.0.0',
+      'androidx.profileinstaller:profileinstaller 1.3.1',
+      'androidx.recyclerview:recyclerview 1.0.0',
+      'androidx.savedstate:savedstate 1.2.1',
+      'androidx.savedstate:savedstate-ktx 1.2.1',
+      'androidx.slidingpanelayout:slidingpanelayout 1.2.0',
+      'androidx.startup:startup-runtime 1.1.1',
+      'androidx.swiperefreshlayout:swiperefreshlayout 1.0.0',
+      'androidx.tracing:tracing 1.3.0',
+      'androidx.tracing:tracing-android 1.3.0',
+      'androidx.tracing:tracing-ktx 1.3.0',
+      'androidx.transition:transition 1.4.1',
+      'androidx.vectordrawable:vectordrawable 1.1.0',
+      'androidx.vectordrawable:vectordrawable-animated 1.1.0',
+      'androidx.versionedparcelable:versionedparcelable 1.1.1',
+      'androidx.viewpager:viewpager 1.0.0',
+      'androidx.window.extensions.core:core 1.0.0',
+      'androidx.window:window 1.2.0',
+      'androidx.window:window-java 1.2.0',
+      'app_links 7.0.0',
+      'com.getkeepsafe.relinker:relinker 1.4.5',
+      'com.google.android.datatransport:transport-api 3.0.0',
+      'com.google.android.datatransport:transport-backend-cct 3.1.8',
+      'com.google.android.datatransport:transport-runtime 3.1.8',
+      'com.google.auto.value:auto-value-annotations 1.6.3',
+      'com.google.code.findbugs:jsr305 3.0.2',
+      'com.google.code.gson:gson 2.13.2',
+      'com.google.crypto.tink:tink-android 1.23.0',
+      'com.google.dagger:dagger 2.59',
+      'com.google.errorprone:error_prone_annotations 2.50.0',
+      'com.google.firebase:firebase-encoders 17.0.0',
+      'com.google.firebase:firebase-encoders-json 18.0.0',
+      'com.google.firebase:firebase-encoders-proto 16.0.0',
+      'com.google.flogger:flogger 0.6',
+      'com.google.flogger:flogger-system-backend 0.6',
+      'com.google.guava:failureaccess 1.0.3',
+      'com.google.guava:guava 33.7.2-android',
+      'com.google.guava:listenablefuture 9999.0-empty-to-avoid-conflict-with-guava',
+      'com.google.j2objc:j2objc-annotations 3.1',
+      'com.google.mediapipe:tasks-core 0.10.29',
+      'com.google.mediapipe:tasks-vision 0.10.29',
+      'com.squareup.okio:okio 3.4.0',
+      'com.squareup.okio:okio-jvm 3.4.0',
+      'jakarta.inject:jakarta.inject-api 2.0.1',
+      'javax.inject:javax.inject 1',
+      'org.jetbrains.kotlin:kotlin-android-extensions-runtime 1.9.22',
+      'org.jetbrains.kotlin:kotlin-bom 1.8.0',
+      'org.jetbrains.kotlin:kotlin-parcelize-runtime 1.9.22',
+      'org.jetbrains.kotlin:kotlin-stdlib 2.4.10',
+      'org.jetbrains.kotlin:kotlin-stdlib-jdk7 1.8.0',
+      'org.jetbrains.kotlin:kotlin-stdlib-jdk8 1.8.0',
+      'org.jetbrains.kotlinx:atomicfu 0.28.0',
+      'org.jetbrains.kotlinx:atomicfu-jvm 0.28.0',
+      'org.jetbrains.kotlinx:kotlinx-coroutines-android 1.9.0',
+      'org.jetbrains.kotlinx:kotlinx-coroutines-bom 1.9.0',
+      'org.jetbrains.kotlinx:kotlinx-coroutines-core 1.9.0',
+      'org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm 1.9.0',
+      'org.jetbrains:annotations 23.0.0',
+      'org.jspecify:jspecify 1.0.1',
+    ],
     text: r'''                                 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -239,7 +376,10 @@ THE SOFTWARE.''',
    limitations under the License.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['androidx.datastore:datastore-preferences-external-protobuf 1.1.7', 'com.google.protobuf:protobuf-javalite 4.27.5'],
+    packages: <String>[
+      'androidx.datastore:datastore-preferences-external-protobuf 1.1.7',
+      'com.google.protobuf:protobuf-javalite 4.27.5',
+    ],
     text: r'''Copyright 2008 Google Inc.  All rights reserved.
 
 Redistribution and use in source and binary forms, with or without
@@ -274,8 +414,18 @@ standalone and requires a support library to be linked with it.  This
 support library is itself covered by the above license.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['com.android.billingclient:billing 8.0.0', 'com.google.android.gms:play-services-base 18.5.0', 'com.google.android.gms:play-services-basement 18.9.0', 'com.google.android.gms:play-services-location 19.0.0', 'com.google.android.gms:play-services-places-placereport 17.0.0', 'com.google.android.gms:play-services-tasks 18.2.0', 'com.google.android.play:age-signals 0.0.4', 'com.google.android.play:core-common 2.0.4'],
-    text: r'''These components are distributed under Google's own SDK terms (Android Software Development Kit License, or Google Play Core Software Development Kit Terms of Service). Google publishes those terms and distributes the binaries; this app does not modify them. Terms: https://developer.android.com/studio/terms and https://developer.android.com/guide/playcore/license''',
+    packages: <String>[
+      'com.android.billingclient:billing 8.0.0',
+      'com.google.android.gms:play-services-base 18.5.0',
+      'com.google.android.gms:play-services-basement 18.9.0',
+      'com.google.android.gms:play-services-location 19.0.0',
+      'com.google.android.gms:play-services-places-placereport 17.0.0',
+      'com.google.android.gms:play-services-tasks 18.2.0',
+      'com.google.android.play:age-signals 0.0.4',
+      'com.google.android.play:core-common 2.0.4',
+    ],
+    text:
+        r'''These components are distributed under Google's own SDK terms (Android Software Development Kit License, or Google Play Core Software Development Kit Terms of Service). Google publishes those terms and distributes the binaries; this app does not modify them. Terms: https://developer.android.com/studio/terms and https://developer.android.com/guide/playcore/license''',
   ),
   ThirdPartyNotice(
     packages: <String>['allo-isolate 0.1.27'],
@@ -535,7 +685,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['backtrace 0.3.77', 'cfg-if 1.0.5', 'rustc-demangle 0.1.28'],
+    packages: <String>[
+      'backtrace 0.3.77',
+      'cfg-if 1.0.5',
+      'rustc-demangle 0.1.28',
+    ],
     text: r'''Copyright (c) 2014 Alex Crichton
 
 Permission is hereby granted, free of charge, to any
@@ -563,7 +717,13 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['log 0.4.35', 'regex 1.13.2', 'regex-automata 0.4.19', 'regex-syntax 0.8.12', 'threadpool 1.8.1'],
+    packages: <String>[
+      'log 0.4.35',
+      'regex 1.13.2',
+      'regex-automata 0.4.19',
+      'regex-syntax 0.8.12',
+      'threadpool 1.8.1',
+    ],
     text: r'''Copyright (c) 2014 The Rust Project Developers
 
 Permission is hereby granted, free of charge, to any
@@ -669,7 +829,17 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['futures 0.3.34', 'futures-channel 0.3.34', 'futures-core 0.3.34', 'futures-executor 0.3.34', 'futures-io 0.3.34', 'futures-macro 0.3.34', 'futures-sink 0.3.34', 'futures-task 0.3.34', 'futures-util 0.3.34'],
+    packages: <String>[
+      'futures 0.3.34',
+      'futures-channel 0.3.34',
+      'futures-core 0.3.34',
+      'futures-executor 0.3.34',
+      'futures-io 0.3.34',
+      'futures-macro 0.3.34',
+      'futures-sink 0.3.34',
+      'futures-task 0.3.34',
+      'futures-util 0.3.34',
+    ],
     text: r'''Copyright (c) 2016 Alex Crichton
 Copyright (c) 2017 The Tokio Authors
 
@@ -726,7 +896,11 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['atomic 0.5.3', 'lock_api 0.4.14', 'parking_lot_core 0.9.12'],
+    packages: <String>[
+      'atomic 0.5.3',
+      'lock_api 0.4.14',
+      'parking_lot_core 0.9.12',
+    ],
     text: r'''Copyright (c) 2016 The Rust Project Developers
 
 Permission is hereby granted, free of charge, to any
@@ -827,7 +1001,8 @@ DEALINGS IN THE SOFTWARE.''',
   ),
   ThirdPartyNotice(
     packages: <String>['scopeguard 1.2.0'],
-    text: r'''Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers
+    text:
+        r'''Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -1120,7 +1295,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['dart-sys 4.1.5', 'flutter_rust_bridge 2.13.0', 'flutter_rust_bridge_macros 2.13.0'],
+    packages: <String>[
+      'dart-sys 4.1.5',
+      'flutter_rust_bridge 2.13.0',
+      'flutter_rust_bridge_macros 2.13.0',
+    ],
     text: r'''MIT License
 
 Copyright (c) <year> <copyright holders>
@@ -1220,7 +1399,19 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.''',
   ),
   ThirdPartyNotice(
-    packages: <String>['adler2 2.0.1', 'anyhow 1.0.105', 'lazy_static 1.5.1', 'once_cell 1.21.4', 'pin-project-lite 0.2.19', 'portable-atomic 1.15.0', 'proc-macro2 1.0.107', 'quote 1.0.47', 'syn 2.0.119', 'syn 3.0.10', 'unicode-ident 1.0.27'],
+    packages: <String>[
+      'adler2 2.0.1',
+      'anyhow 1.0.105',
+      'lazy_static 1.5.1',
+      'once_cell 1.21.4',
+      'pin-project-lite 0.2.19',
+      'portable-atomic 1.15.0',
+      'proc-macro2 1.0.107',
+      'quote 1.0.47',
+      'syn 2.0.119',
+      'syn 3.0.10',
+      'unicode-ident 1.0.27',
+    ],
     text: r'''Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
 documentation files (the "Software"), to deal in the

@@ -29,8 +29,9 @@ final class CueTextResolver {
   final Map<String, int> _next = <String, int>{};
 
   static Future<CueTextResolver> load() async {
-    final String raw = await rootBundle
-        .loadString('config/observation-cue-templates.golden.json');
+    final String raw = await rootBundle.loadString(
+      'config/observation-cue-templates.golden.json',
+    );
     final Map<String, dynamic> doc = jsonDecode(raw) as Map<String, dynamic>;
     final Map<String, dynamic> tpl = doc['templates'] as Map<String, dynamic>;
     return CueTextResolver._(<String, List<String>>{
@@ -51,8 +52,9 @@ final class CueTextResolver {
     final List<String>? variants = _templates[cue.templateId];
     if (variants == null || variants.isEmpty) {
       throw StateError(
-          'golden katalogda "${cue.templateId}" şablonu YOK — yüzey, motorun '
-          'ürettiği bir işareti gösteremiyor');
+        'golden katalogda "${cue.templateId}" şablonu YOK — yüzey, motorun '
+        'ürettiği bir işareti gösteremiyor',
+      );
     }
     // O-062: ÖLÇÜLDÜ — gözlem işareti ~31,68sn periyotla ateşleniyor
     // (O-032/O-035 canlı ölçümü) ve en uzun işaretli ders 7 dk, yani ~13
