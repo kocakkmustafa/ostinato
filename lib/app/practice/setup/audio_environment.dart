@@ -4,6 +4,9 @@ import 'package:flutter/services.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 
 import 'latency_calibration.dart';
+import 'setup_warning.dart';
+
+export 'setup_warning.dart';
 
 /// F4.2 — what the phone's audio route and microphone settings are, read
 /// without starting capture (iOS: `AVAudioSession.currentRoute`,
@@ -82,22 +85,6 @@ class AudioEnvironmentProbe {
       return AudioEnvironment.unknown;
     }
   }
-}
-
-/// One-line setup warnings (`parcalar/ses.md` §7: rivals found these traps
-/// late). Only what was actually detected is reported.
-enum SetupWarning {
-  /// iOS Mic Mode is Voice Isolation: the instrument is filtered as noise.
-  voiceIsolation,
-
-  /// iOS Mic Mode is Wide Spectrum: room sound is boosted.
-  wideSpectrum,
-
-  /// A wired headset microphone is the input, not the phone's.
-  headsetMic,
-
-  /// A Bluetooth headset microphone is the input (narrow band, processed).
-  bluetoothMic,
 }
 
 List<SetupWarning> setupWarnings(AudioEnvironment env) {

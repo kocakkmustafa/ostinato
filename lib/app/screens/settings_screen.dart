@@ -20,6 +20,8 @@ import '../practice/display/practice_display_copy.dart';
 import '../practice/display/practice_display_preferences.dart';
 import '../practice/loop/practice_progress_store.dart';
 import '../practice/own_recording/own_recording_copy.dart';
+import '../practice/setup/mic_health_copy.dart';
+import '../practice/setup/mic_health_screen.dart';
 import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
 import '../ui_copy.dart';
@@ -115,6 +117,19 @@ class SettingsScreen extends StatelessWidget {
                 _LanguageSettings(controller: localeController),
                 const SizedBox(height: 14),
               ],
+              // YENI-21: the one place for the "I couldn't hear you" rescue
+              // hints; it only reads (no capture, no storage, no network).
+              OutlinedButton.icon(
+                key: const Key('settings-mic-health'),
+                onPressed: () => Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const MicrophoneHealthScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.mic_none),
+                label: Text(uiText(context, MicHealthCopy.title)),
+              ),
+              const SizedBox(height: 14),
               if (AccountScope.maybeOf(context)?.connection
                   case final AccountConnection account) ...<Widget>[
                 OutlinedButton.icon(

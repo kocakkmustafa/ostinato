@@ -34,6 +34,31 @@ Future<void> openSetupWizard(
   ),
 );
 
+/// One-line text of a detected setup warning (the wizard's placement step
+/// and the microphone health screen show the same words).
+String setupWarningText(BuildContext context, SetupWarning w) => switch (w) {
+  SetupWarning.voiceIsolation => localized(
+    context,
+    'Mic Mode is Voice Isolation: it filters the guitar out. Control Center › Mic Mode › Standard.',
+    'Mikrofon Modu Ses Yalıtımı: gitarı süzüp atar. Denetim Merkezi › Mikrofon Modu › Standart.',
+  ),
+  SetupWarning.wideSpectrum => localized(
+    context,
+    'Mic Mode is Wide Spectrum: room sound is boosted. Choose Standard in Control Center.',
+    'Mikrofon Modu Geniş Spektrum: oda sesi yükseltilir. Denetim Merkezi’nde Standart seç.',
+  ),
+  SetupWarning.headsetMic => localized(
+    context,
+    'The headset microphone is in use. The phone’s own microphone hears the guitar better.',
+    'Kulaklığın mikrofonu kullanılıyor. Telefonun kendi mikrofonu gitarı daha iyi duyar.',
+  ),
+  SetupWarning.bluetoothMic => localized(
+    context,
+    'A Bluetooth headset microphone is in use; it hears the guitar poorly.',
+    'Bluetooth kulaklık mikrofonu kullanılıyor; gitarı zayıf duyar.',
+  ),
+};
+
 class SetupWizardScreen extends StatefulWidget {
   const SetupWizardScreen({
     super.key,
@@ -315,7 +340,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
         Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Text(
-            _warning(context, w),
+            setupWarningText(context, w),
             key: Key('setup-warning-${w.name}'),
             style: hankenText(size: 13, color: palette.warnInk),
           ),
@@ -340,29 +365,6 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       ),
     ]);
   }
-
-  String _warning(BuildContext context, SetupWarning w) => switch (w) {
-    SetupWarning.voiceIsolation => localized(
-      context,
-      'Mic Mode is Voice Isolation: it filters the guitar out. Control Center › Mic Mode › Standard.',
-      'Mikrofon Modu Ses Yalıtımı: gitarı süzüp atar. Denetim Merkezi › Mikrofon Modu › Standart.',
-    ),
-    SetupWarning.wideSpectrum => localized(
-      context,
-      'Mic Mode is Wide Spectrum: room sound is boosted. Choose Standard in Control Center.',
-      'Mikrofon Modu Geniş Spektrum: oda sesi yükseltilir. Denetim Merkezi’nde Standart seç.',
-    ),
-    SetupWarning.headsetMic => localized(
-      context,
-      'The headset microphone is in use. The phone’s own microphone hears the guitar better.',
-      'Kulaklığın mikrofonu kullanılıyor. Telefonun kendi mikrofonu gitarı daha iyi duyar.',
-    ),
-    SetupWarning.bluetoothMic => localized(
-      context,
-      'A Bluetooth headset microphone is in use; it hears the guitar poorly.',
-      'Bluetooth kulaklık mikrofonu kullanılıyor; gitarı zayıf duyar.',
-    ),
-  };
 
   Widget _meter(BuildContext context) {
     final palette = OstinatoPalette.of(context);

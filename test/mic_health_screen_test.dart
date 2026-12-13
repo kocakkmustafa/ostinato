@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show SynchronousFuture;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
@@ -108,6 +109,15 @@ Iterable<String> _allTexts(WidgetTester t) => t
     .map((w) => w.data ?? w.textSpan?.toPlainText() ?? '');
 
 void main() {
+  late ContentRepository repo;
+  late CueTextResolver cues;
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    repo = await ContentRepository.load();
+    cues = await CueTextResolver.load();
+    await prepareRootTranslations();
+  });
+
   group('permission', () {
     testWidgets('off: says so, has the Settings button that works', (t) async {
       var opened = 0;
@@ -179,7 +189,7 @@ void main() {
         expect(
           _text(t, 'mic-health-tip-${h.name}'),
           HearingHintCopy.forHint(h).$1,
-          reason: '${h.name}',
+          reason: h.name,
         );
       }
       expect(find.byKey(const Key('mic-health-tip-permission')), findsNothing);
@@ -245,10 +255,14 @@ void main() {
 
   group('entry from Settings', () {
     testWidgets('the Settings row opens the screen', (t) async {
-      TestWidgetsFlutterBinding.ensureInitialized();
-      final repo = await ContentRepository.load();
-      final cues = await CueTextResolver.load();
-      await prepareRootTranslations();
+      // The real screen reads the system permission: answer it ("granted").
+      const channel = MethodChannel('flutter.baseflow.com/permissions/methods');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async => 1);
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(channel, null),
+      );
       t.view.physicalSize = const Size(420, 4000);
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.resetPhysicalSize);

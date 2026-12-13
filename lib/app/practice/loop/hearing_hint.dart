@@ -1,3 +1,4 @@
+import '../setup/setup_warning.dart';
 import 'practice_marks.dart';
 import 'practice_score.dart';
 
@@ -14,6 +15,10 @@ import 'practice_score.dart';
 enum HearingHint {
   /// Microphone access is off (the run failed with `permission`).
   permission,
+
+  /// OST-151: iOS Voice Isolation or a Bluetooth microphone is in use and weak
+  /// or unclear notes dominate: the input itself may be filtering the sound.
+  micMode,
 
   /// A wired or Bluetooth headset microphone is the input.
   headsetMic,
@@ -119,6 +124,7 @@ final class HearingHintInput {
     this.floorDb,
     this.peakLevelDb,
     this.headsetInput = false,
+    this.setupWarnings = const [],
   });
 
   /// The run failed because microphone access is off.
@@ -136,6 +142,15 @@ final class HearingHintInput {
   /// A wired or Bluetooth headset microphone is the input.
   final bool headsetInput;
 
+  /// OST-151: what the run found out about the setup (the same list the setup
+  /// wizard shows). Empty when nothing was detected or nothing could be read.
+  final List<SetupWarning> setupWarnings;
+
+  /// Voice Isolation or a Bluetooth microphone was detected.
+  bool get micModeSuspect =>
+      setupWarnings.contains(SetupWarning.voiceIsolation) ||
+      setupWarnings.contains(SetupWarning.bluetoothMic);
+
   /// The level never rose [kHintMicDeafMarginDb] above the room floor.
   bool get micSilent {
     final floor = floorDb, peak = peakLevelDb;
@@ -143,13 +158,22 @@ final class HearingHintInput {
   }
 }
 
-/// The one hint for [input]. Order (first match wins): permission · headset
-/// microphone · silent microphone · too close · app sound · noisy room ·
-/// short notes · too far · general.
+/// The one hint for [input]. Order (first match wins): permission · input
+/// mode (Voice Isolation / Bluetooth microphone, with weak or unclear notes
+/// dominating) · headset microphone · silent microphone · too close · app
+/// sound · noisy room · short notes · too far · general.
+///
+/// Why the input-mode hint sits before the headset and silent-microphone
+/// hints (OST-151): a Bluetooth microphone is also a "headset input", and
+/// Voice Isolation can make the level look silent; in both cases the learner
+/// does something concrete (set Mic Mode to Standard, or turn Bluetooth off),
+/// which the generic headset or "nothing covers it" text would not say. It
+/// needs the setup warning AND weak or unclear notes dominating, so a wired
+/// headset (a warning of its own, never this hint) and runs with too few
+/// unheard notes keep the old hints. Clipping and app sound are not caused by
+/// the input mode, so they fall through to their own hints.
 HearingHint selectHearingHint(HearingHintInput input) {
   if (input.permissionDenied) return HearingHint.permission;
-  if (input.headsetInput) return HearingHint.headsetMic;
-  if (input.micSilent) return HearingHint.micSilent;
   final recent = input.recent;
   // A trait "dominates" when at least kHintDominantShare of the recent
   // unheard notes has it (never with fewer than kHintMinNotes of them).
@@ -158,6 +182,18 @@ HearingHint selectHearingHint(HearingHintInput input) {
       recent.where(has).length >= recent.length * kHintDominantShare;
   bool reasonIs(HearingObservation o, HearingReason a, [HearingReason? b]) =>
       o.reason == a || o.reason == b;
+
+  if (input.micModeSuspect &&
+      dominant(
+        (o) =>
+            o.reason == HearingReason.noAttack ||
+            o.reason == HearingReason.tooQuiet ||
+            o.reason == HearingReason.unclear,
+      )) {
+    return HearingHint.micMode;
+  }
+  if (input.headsetInput) return HearingHint.headsetMic;
+  if (input.micSilent) return HearingHint.micSilent;
 
   if (dominant((o) => reasonIs(o, HearingReason.tooLoud))) {
     return HearingHint.tooClose;

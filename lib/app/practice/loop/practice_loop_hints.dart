@@ -164,6 +164,7 @@ HearingHint practiceSetupCardHint(PracticeSessionController c) {
       peakLevelDb: c.hearing.peakLevelDb,
       headsetInput:
           route == AudioRoute.wiredHeadset || route == AudioRoute.bluetooth,
+      setupWarnings: c.setupFindings,
     ),
   );
 }

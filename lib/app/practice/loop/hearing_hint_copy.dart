@@ -13,6 +13,10 @@ abstract final class HearingHintCopy {
     "Microphone access is off, so I can't hear you. You can allow it in Settings.",
     'Mikrofon erişimi kapalı, bu yüzden seni duyamıyorum. Ayarlar’dan izin verebilirsin.',
   );
+  static const UiCopy micMode = (
+    'Voice Isolation or a Bluetooth microphone may be filtering your instrument out: set Mic Mode to Standard in Control Center · or turn off Bluetooth.',
+    'Ses Yalıtımı ya da Bluetooth mikrofonu enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap · ya da Bluetooth’u kapat.',
+  );
   static const UiCopy headsetMic = (
     "A headset microphone is in use, and the phone's own microphone hears you better · unplug the headset or turn off Bluetooth.",
     'Kulaklık mikrofonu kullanılıyor; telefonun kendi mikrofonu seni daha iyi duyar · kulaklığı çıkar ya da Bluetooth’u kapat.',
@@ -62,6 +66,7 @@ abstract final class HearingHintCopy {
   /// The text for [hint].
   static UiCopy forHint(HearingHint hint) => switch (hint) {
     HearingHint.permission => permission,
+    HearingHint.micMode => micMode,
     HearingHint.headsetMic => headsetMic,
     HearingHint.micSilent => micSilent,
     HearingHint.tooClose => tooClose,
@@ -72,11 +77,12 @@ abstract final class HearingHintCopy {
     HearingHint.general => general,
   };
 
-  /// The nine hint texts and the setup button label, as listed in
+  /// The ten hint texts and the setup button label, as listed in
   /// `content/ui/hearing-hints.json`.
   static const List<UiCopy> all = [
     stopAndCheckSetup,
     permission,
+    micMode,
     headsetMic,
     micSilent,
     tooClose,

@@ -7,6 +7,11 @@
       "tr": "Mikrofon erişimi kapalı, bu yüzden seni duyamıyorum. Ayarlar’dan izin verebilirsin."
     },
     {
+      "id": "hearingHintMicMode",
+      "en": "Voice Isolation or a Bluetooth microphone may be filtering your instrument out: set Mic Mode to Standard in Control Center · or turn off Bluetooth.",
+      "tr": "Ses Yalıtımı ya da Bluetooth mikrofonu enstrümanını süzüyor olabilir: Denetim Merkezi’nde Mikrofon Modu’nu Standart yap · ya da Bluetooth’u kapat."
+    },
+    {
       "id": "hearingHintHeadsetMic",
       "en": "A headset microphone is in use, and the phone's own microphone hears you better · unplug the headset or turn off Bluetooth.",
       "tr": "Kulaklık mikrofonu kullanılıyor; telefonun kendi mikrofonu seni daha iyi duyar · kulaklığı çıkar ya da Bluetooth’u kapat."
