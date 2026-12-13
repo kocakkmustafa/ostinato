@@ -129,7 +129,7 @@
    "yol": "Library > ear course > Reader",
    "boş": "lib/app/practice/loop/v1_lesson_reader_screen.dart «_l.lesson.selfCheck.isNotEmpty» öz-kontrol yoksa dal",
    "hata": "lib/app/practice/loop/v1_lesson_reader_screen.dart «_saveFailed = true» kayıt hatası",
-   "yükleniyor": "YOK — ders paketlidir, senkron",
+   "yükleniyor": "YOK — yükleme göstergesi yok; dil dosyası arka planda yüklenir, bitince yeniden çizilir",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
   "DrillScreen": {
@@ -238,7 +238,7 @@
    "yol": "Library > ear course > Reader > Test flow",
    "boş": "YOK — test adımları paketli",
    "hata": "YOK — yüklenecek şey yok",
-   "yükleniyor": "YOK — senkron çizilir",
+   "yükleniyor": "lib/app/test_flow/test_flow_screen.dart «results == null» sonuçlar okunana dek yükleme göstergesi",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
   "SelfCheckPart": {
