@@ -335,6 +335,57 @@ void _expectPresentation(
 }
 
 void main() {
+  testWidgets('system high contrast and bold text reach the gate theme', (
+    tester,
+  ) async {
+    final dispatcher = tester.binding.platformDispatcher;
+    addTearDown(dispatcher.clearAccessibilityFeaturesTestValue);
+    addTearDown(dispatcher.clearLocalesTestValue);
+    addTearDown(dispatcher.clearPlatformBrightnessTestValue);
+    dispatcher.localesTestValue = const [Locale('en')];
+    dispatcher.platformBrightnessTestValue = Brightness.light;
+    final fixture = await _AuthFixture.open(tester);
+    try {
+      await _mount(
+        tester,
+        fixture,
+        languageTag: 'en',
+        preference: AppThemePreference.light,
+        child: _StateProbe(runtime: fixture.runtime),
+      );
+      MotionIdentityGate gate() =>
+          tester.widget<MotionIdentityGate>(find.byType(MotionIdentityGate));
+      // Neither setting on: the plain themes pass through untouched.
+      expect(gate().theme, same(OstinatoThemes.light));
+      expect(gate().darkTheme, same(OstinatoThemes.dark));
+
+      // Turning the settings on later must rebuild the gate's themes.
+      dispatcher.accessibilityFeaturesTestValue = FakeAccessibilityFeatures(
+        highContrast: true,
+        boldText: true,
+      );
+      await tester.pump();
+      final light = gate().theme!;
+      final dark = gate().darkTheme!;
+      expect(
+        light.extension<OstinatoPalette>(),
+        same(OstinatoPalette.highContrastLight),
+      );
+      expect(
+        dark.extension<OstinatoPalette>(),
+        same(OstinatoPalette.highContrastDark),
+      );
+      for (final theme in [light, dark]) {
+        expect(
+          theme.textTheme.bodyMedium!.fontWeight!.value,
+          greaterThanOrEqualTo(600),
+        );
+      }
+    } finally {
+      await fixture.close(tester);
+    }
+  });
+
   testWidgets(
     'selected 14 locales and three cold-start modes reach loading and blocked',
     (tester) async {

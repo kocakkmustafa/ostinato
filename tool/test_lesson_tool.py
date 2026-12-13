@@ -95,6 +95,19 @@ class LessonToolTest(unittest.TestCase):
         self.assertLess(calls.index(['python3', 'tool/build_message_ids.py', '--add', 'content/v1']),
                         calls.index(split))
 
+    def test_sync_rewrites_pl_noun_form_with_the_number(self) -> None:
+        pl = self.root / 'docs' / 'store' / 'listing.pl.json'
+        d = json.loads(pl.read_text('utf-8'))
+        d['appStore']['promotionalText'] = re.sub(r'(\d+) lekcj\w+', r'\1 lekcje', d['appStore']['promotionalText'])
+        pl.write_text(json.dumps(d, ensure_ascii=False, indent=2) + '\n', 'utf-8')
+        texts = lt.store_listing_texts(self.root)
+        out = json.loads(texts[pl])
+        for field in (out['appStore']['promotionalText'], out['playStore']['shortDescription']):
+            m = re.search(r'(\d+) lekcj(\w+)', field)
+            n = int(m[1])
+            want = 'lekcja' if n == 1 else ('lekcje' if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else 'lekcji')
+            self.assertEqual('lekcj' + m[2], want, field)
+
     def test_check_flags_stale_derived_files(self) -> None:
         lt.add_lesson(self.root, SPEC)  # no sync
         problems = '\n'.join(lt.check(self.root))

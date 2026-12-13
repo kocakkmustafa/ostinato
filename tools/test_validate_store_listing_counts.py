@@ -173,6 +173,26 @@ class StoreListingCountsTest(unittest.TestCase):
         self.assertGreater(tests, 0)
         self.assertEqual(gate.expected_sequences(measured)['total'][:2], [lessons, tests])
 
+    # Lehçe çoğul uyumu: 308 -> lekcji (son basamak 8), 24 -> lekcje, 12 -> lekcji.
+    def test_pl_plural_rule_picks_the_right_form(self):
+        f = gate.pl_noun_form
+        self.assertEqual([f(n, 'lekcja') for n in (1, 2, 5, 12, 22, 24, 48, 50, 258, 308)],
+                         ['lekcja', 'lekcje', 'lekcji', 'lekcji', 'lekcje', 'lekcje', 'lekcji', 'lekcji', 'lekcji', 'lekcji'])
+        self.assertEqual([f(n, 'test') for n in (1, 2, 5, 7, 12)], ['test', 'testy', 'testów', 'testów', 'testów'])
+
+    def test_pl_wrong_plural_is_red_only_for_pl(self):
+        listing = copy.deepcopy(good_listing())
+        listing['appStore']['promotionalText'] = '285 lekcje i 7 testów poziomu: gitara.'
+        listing['description'] = listing['description'].replace('283 lessons', '285 lekcje')
+        pl = gate.check_listing(listing, MEASURED, 'pl')
+        self.assertTrue(any('lekcji' in e for e in pl), pl)
+        self.assertFalse(any('lekcji' in e for e in gate.check_listing(listing, MEASURED, 'de')))
+
+    def test_pl_correct_plural_is_green_and_fixer_repairs(self):
+        text = '308 lekcje, 7 testów, 24 lekcje, 258 lekcji, 2 testy, 5 testy'
+        self.assertEqual(gate.pl_plural_fix(text), '308 lekcji, 7 testów, 24 lekcje, 258 lekcji, 2 testy, 5 testów')
+        self.assertEqual(gate.pl_plural_errors(gate.pl_plural_fix(text), 'x'), [])
+
     def test_selftest_passes(self):
         self.assertEqual(gate.self_test(), 0)
 

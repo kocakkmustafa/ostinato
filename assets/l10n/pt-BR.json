@@ -2225,6 +2225,8 @@
 "902333b0e23d36de":"Solicitando parada do microfone; o fechamento não foi confirmado. A observação não pode reiniciar enquanto o pedido de parada estiver pendente. Aguarde e depois atualize o estado do microfone.",
 "b88f3859611f68dc":"O estado de fechamento do microfone é desconhecido. A captura continua desativada até haver uma confirmação nativa do fechamento. Atualize o estado do microfone.",
 "a47edcb5e18dd593":"Não foi possível carregar a observação. O curso continua disponível. Volte e abra esta tela de novo.",
-"0116ef5cd90609ec":"Esta aula exige uma assinatura, e o serviço de conta está indisponível no momento. Tente de novo em instantes."
+"0116ef5cd90609ec":"Esta aula exige uma assinatura, e o serviço de conta está indisponível no momento. Tente de novo em instantes.",
+"901f32e7a4ef834d":"Pelo menos 5 de 6 respostas corretas.",
+"fb7cdee663aec5b6":"Todos os direitos reservados."
 }
 }

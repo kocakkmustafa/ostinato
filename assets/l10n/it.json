@@ -2225,6 +2225,8 @@
 "902333b0e23d36de":"Richiesta di arresto del microfono in corso; la chiusura non è stata confermata. L'osservazione non può ripartire mentre la richiesta di arresto è in attesa. Attendi, poi aggiorna lo stato del microfono.",
 "b88f3859611f68dc":"Lo stato di chiusura del microfono è sconosciuto. L'acquisizione resta disattivata finché non è disponibile una rilettura nativa della chiusura. Aggiorna lo stato del microfono.",
 "a47edcb5e18dd593":"Impossibile caricare l'osservazione. Il corso resta disponibile. Torna indietro e riapri questa schermata.",
-"0116ef5cd90609ec":"Questa lezione richiede un abbonamento e il servizio account non è disponibile al momento. Riprova tra poco."
+"0116ef5cd90609ec":"Questa lezione richiede un abbonamento e il servizio account non è disponibile al momento. Riprova tra poco.",
+"901f32e7a4ef834d":"Almeno 5 risposte su 6 giuste.",
+"fb7cdee663aec5b6":"Tutti i diritti riservati."
 }
 }

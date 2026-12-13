@@ -1,0 +1,112 @@
+{
+  "id": "gtr-s4-m18-12",
+  "title": {
+    "en": "Natural notes in first position",
+    "tr": "İlk pozisyonda doğal notalar"
+  },
+  "goal": {
+    "en": "Names the natural notes on all six strings in first position, frets 0 to 3.",
+    "tr": "İlk pozisyonda, 0–3. perdelerde altı telin doğal notalarını söyler."
+  },
+  "explanation": [
+    {
+      "en": "First position covers the open strings and frets 1 to 3, with one finger for each fret.",
+      "tr": "İlk pozisyon açık telleri ve 1–3. perdeleri kapsar; her perde için bir parmak kullanılır."
+    },
+    {
+      "en": "String 6: E open, F at fret 1, G at fret 3. String 5: A open, B at fret 2, C at fret 3. String 4: D open, E at fret 2, F at fret 3.",
+      "tr": "6. tel: Mi açık, 1. perdede Fa, 3. perdede Sol. 5. tel: La açık, 2. perdede Si, 3. perdede Do. 4. tel: Re açık, 2. perdede Mi, 3. perdede Fa."
+    },
+    {
+      "en": "String 3: G open, A at fret 2. String 2: B open, C at fret 1, D at fret 3. String 1: E open, F at fret 1, G at fret 3.",
+      "tr": "3. tel: Sol açık, 2. perdede La. 2. tel: Si açık, 1. perdede Do, 3. perdede Re. 1. tel: Mi açık, 1. perdede Fa, 3. perdede Sol."
+    },
+    {
+      "en": "Some frets hold no natural note: string 6 fret 2 is F♯ and string 3 fret 1 is G♯. Only E–F and B–C are one fret apart.",
+      "tr": "Bazı perdelerde doğal nota yoktur: 6. tel 2. perde Fa♯, 3. tel 1. perde Sol♯'dir. Yalnız Mi–Fa ve Si–Do bir perde arayla durur."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on a fretboard diagram: name the marked note, or tap the fret of a named note.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 8,
+      "params": {
+        "set": "fretboard_natural_notes",
+        "diagram": "fretboard",
+        "strings": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "frets": [
+          0,
+          3
+        ],
+        "bothDirections": true
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note: the right name on the other string.",
+        "tr": "Farklı nota: doğru ad, başka tel."
+      },
+      "fix": {
+        "en": "Say the string first, then count the frets from its open note.",
+        "tr": "Önce teli söyle, sonra perdeleri açık notasından say."
+      }
+    },
+    {
+      "error": {
+        "en": "Different note: a sharp named as a natural note.",
+        "tr": "Farklı nota: diyezli nota doğal nota diye adlandırılmış."
+      },
+      "fix": {
+        "en": "Count the frets from the open string. Only E–F and B–C have no sharp between them.",
+        "tr": "Perdeleri açık telden say. Yalnız Mi–Fa ve Si–Do arasında diyez yoktur."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Work on strings 6 to 4 first, then add strings 3 to 1.",
+    "tr": "Önce 6.–4. telle çalış, sonra 3.–1. teli ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

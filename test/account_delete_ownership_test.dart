@@ -83,7 +83,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Delete Motion account'));
+        await tester.tap(find.text('Delete Yula Lab account'));
         await tester.pumpAndSettle();
         expect(
           find.widgetWithText(FilledButton, 'Delete account'),
@@ -486,6 +486,7 @@ void main() {
     await h.transport.started.future;
     try {
       expect(h.transport.deleteAuthorization, 'Bearer A-session1');
+      h.transport.refreshAs = (aliceUuid, 'A-refreshed');
       await h.client.auth.refreshSession('local-refresh');
       await Future<void>.delayed(Duration.zero);
       await h.runtime.refreshIdentity();
@@ -587,6 +588,7 @@ void main() {
       expect(h.ownership.value, isFalse);
       expect(owner.grantFor(deniedRoute), isNull);
       final beforeRefresh = h.ownership.revision;
+      h.transport.refreshAs = (aliceUuid, 'A-refreshed');
       await h.client.auth.refreshSession('local-refresh');
       await Future<void>.delayed(Duration.zero);
       await h.runtime.refreshIdentity();
@@ -682,6 +684,7 @@ void main() {
     addTearDown(h.close);
     final page = h.pageClient();
     final beforeRefresh = h.ownership.revision;
+    h.transport.refreshAs = (aliceUuid, 'A-refreshed');
     await h.client.auth.refreshSession('local-refresh');
     await Future<void>.delayed(Duration.zero);
     await h.runtime.refreshIdentity();

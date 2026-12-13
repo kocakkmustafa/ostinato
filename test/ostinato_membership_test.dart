@@ -248,7 +248,7 @@ void main() {
     expect(find.widgetWithText(FilledButton, 'Choose'), findsNWidgets(2));
     expect(find.textContaining('₺149,99'), findsOneWidget);
     expect(find.textContaining('₺999,99'), findsOneWidget);
-    expect(find.text('Sign in to your Motion account first.'), findsNothing);
+    expect(find.text('Sign in to your Yula Lab account first.'), findsNothing);
     for (final label in [
       'Terms of Use',
       'Privacy Policy',

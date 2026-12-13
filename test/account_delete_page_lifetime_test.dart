@@ -46,7 +46,7 @@ void main() {
           final oldState = tester.state(find.byType(MotionAccountPage));
           final before = ownership.revision;
           await tester.enterText(find.byType(TextField).first, 'Retained draft');
-          await tester.tap(find.text('Delete Motion account'));
+          await tester.tap(find.text('Delete Yula Lab account'));
           await tester.pumpAndSettle();
           expect(find.byType(AlertDialog), findsOneWidget);
 

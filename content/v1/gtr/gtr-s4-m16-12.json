@@ -1,0 +1,109 @@
+{
+  "id": "gtr-s4-m16-12",
+  "title": {
+    "en": "Chords I, IV and V in four keys",
+    "tr": "Dört tonda I, IV ve V akorları"
+  },
+  "goal": {
+    "en": "Names the I, IV and V chords in C, D, F and G major.",
+    "tr": "C, D, F ve G majörde I, IV ve V akorlarını söyler."
+  },
+  "explanation": [
+    {
+      "en": "In a major key, I, IV and V are the chords built on degrees 1, 4 and 5 of the scale.",
+      "tr": "Majör tonda I, IV ve V, gamın 1., 4. ve 5. derecesi üzerine kurulan akorlardır."
+    },
+    {
+      "en": "In C: C F G. In G: G C D. In D: D G A. In F: F B♭ C.",
+      "tr": "C'de: C F G. G'de: G C D. D'de: D G A. F'de: F B♭ C."
+    },
+    {
+      "en": "To find them, count up the scale: IV is its 4th note, V is its 5th. The F major scale is F G A B♭ C D E, so IV is B♭ and V is C.",
+      "tr": "Bulmak için gamda say: IV gamın 4., V gamın 5. notasıdır. Fa majör gamı Fa Sol La Si♭ Do Re Mi'dir; IV Si♭, V Do'dur."
+    },
+    {
+      "en": "With the A shape, the root of each chord sits on string 5: C at fret 3, D at fret 5, F at fret 8, G at fret 10.",
+      "tr": "A şeklinde her akorun kökü 5. teldedir: 3. perdede C, 5. perdede D, 8. perdede F, 10. perdede G."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on the screen: pick the chord that a Roman numeral names in the major key shown.",
+      "tr": "Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen rakamının işaret ettiği akoru seç."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "symbol_match",
+      "count": 8,
+      "params": {
+        "set": "roman_numeral_chords",
+        "keys": [
+          "C",
+          "D",
+          "F",
+          "G"
+        ],
+        "degrees": [
+          "I",
+          "IV",
+          "V"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different chord: another degree of the same key.",
+        "tr": "Farklı akor: aynı tonun başka bir derecesi."
+      },
+      "fix": {
+        "en": "Count up the scale: I is degree 1, IV is degree 4, V is degree 5.",
+        "tr": "Gamda say: I 1., IV 4., V 5. derecedir."
+      }
+    },
+    {
+      "error": {
+        "en": "Different chord: a chord of another key.",
+        "tr": "Farklı akor: başka bir tonun akoru."
+      },
+      "fix": {
+        "en": "Read the key first, then count up its scale.",
+        "tr": "Önce tonu oku, sonra onun gamında say."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Work in C and G first, then add D and F.",
+    "tr": "Önce C ve G'de çalış, sonra D ve F'yi ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}
