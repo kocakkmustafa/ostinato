@@ -217,7 +217,7 @@
   "CameraHoldScreen": {
    "dosya": "lib/app/practice/camera/camera_hold_screen.dart",
    "tür": "akış",
-   "yol": "Library > ear course > Reader > Camera hold",
+   "yol": "Library > Instrument > list > Reader > Camera hold",
    "boş": "YOK — kamera durumu hata/izin dallarıyla kapsanır",
    "hata": "lib/app/practice/camera/camera_hold_screen.dart «SetupFailed('no-contract')» kamera sözleşmesi yok hatası",
    "yükleniyor": "YOK — izin/kamera durumu senkron dal",
@@ -226,7 +226,7 @@
   "MirrorHoldScreen": {
    "dosya": "lib/app/practice/camera/mirror_hold_screen.dart",
    "tür": "akış",
-   "yol": "Library > ear course > Reader > Mirror hold",
+   "yol": "Library > Instrument > list > Reader > Mirror hold",
    "boş": "YOK — ayna görüntüsü, liste yok",
    "hata": "lib/app/practice/camera/mirror_hold_screen.dart «_state is! PermissionDeniedRetriable» izin reddi",
    "yükleniyor": "lib/app/practice/camera/mirror_hold_screen.dart «_camera == null &&» kamera hazırlanıyor",
@@ -244,7 +244,7 @@
   "SelfCheckPart": {
    "dosya": "lib/app/test_flow/test_flow_screen.dart",
    "tür": "akış",
-   "yol": "Library > ear course > Reader > Test flow",
+   "yol": "Library > ear course > Reader > Test flow > Self-check",
    "boş": "YOK — öz-kontrol maddeleri paketli",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",

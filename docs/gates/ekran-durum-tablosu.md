@@ -31,9 +31,9 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | LiveScreenRoute | akış | - | 5 | Library > Instrument > Course > Lesson > Setup check > Live |
 | ReviewScreenRoute | akış | - | 6 | Library > Instrument > Course > Lesson > Setup check > Live > Review |
 | PracticeResultScreen | akış | - | 4 | Library > Instrument > list > Practice > Result |
-| CameraHoldScreen | akış | - | 3 | Library > ear course > Reader > Camera hold |
-| MirrorHoldScreen | akış | - | 3 | Library > ear course > Reader > Mirror hold |
+| CameraHoldScreen | akış | - | 4 | Library > Instrument > list > Reader > Camera hold |
+| MirrorHoldScreen | akış | - | 4 | Library > Instrument > list > Reader > Mirror hold |
 | TestFlowScreen | akış | - | 3 | Library > ear course > Reader > Test flow |
-| SelfCheckPart | akış | - | 3 | Library > ear course > Reader > Test flow |
+| SelfCheckPart | akış | - | 4 | Library > ear course > Reader > Test flow > Self-check |
 
 Durum hücreleri için JSON dosyasına bakın (27 ekran × 4 durum).
