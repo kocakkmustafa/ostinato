@@ -63,7 +63,8 @@ void main() {
         ) async {
           final handle = t.ensureSemantics();
           try {
-            t.view.physicalSize = const Size(375, 812);
+            // Uzun görünüm: ipucu kartları da kılavuza girer (ekran dışı kalmaz).
+            t.view.physicalSize = const Size(375, 4000);
             t.view.devicePixelRatio = 1.0;
             addTearDown(t.view.resetPhysicalSize);
             addTearDown(t.view.resetDevicePixelRatio);
@@ -85,6 +86,24 @@ void main() {
               findsOneWidget,
               reason: '$id: cizildi',
             );
+            // Duruma özgü anahtarlar: kılavuz, doğru yüzeyi denetliyor.
+            expect(
+              find.byKey(const Key('mic-health-permission')),
+              findsOneWidget,
+            );
+            expect(
+              find.byKey(const Key('mic-health-open-settings')),
+              s.value.$2 == PermissionStatus.granted
+                  ? findsNothing
+                  : findsOneWidget,
+              reason: '$id: Ayarlar düğmesi yalnız izin kapalıyken',
+            );
+            if (s.value.$1 == _warned) {
+              expect(
+                find.byKey(const Key('mic-health-warning-bluetoothMic')),
+                findsOneWidget,
+              );
+            }
             await expectLater(t, meetsGuideline(g.value()));
           } finally {
             handle.dispose();

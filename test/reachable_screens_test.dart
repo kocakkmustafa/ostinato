@@ -305,12 +305,13 @@ void main() {
     /// varılanlar ayrı tutulur: iki sayı iki ayrı iddiadır.
     final Set<String> viaHost = <String>{};
     // TABANLAR (OST-139): sonda `expect`lenir; yazıldığı yerde sayılar
-    // yorumdur, burada KOD'dur. 23 = 17 açılıştan + 6 kapı/bayrak/sahte hesap açılarak.
-    const int floorAll = 23;
+    // yorumdur, burada KOD'dur. 25 = 17 açılıştan + 8 kapı/bayrak/sahte hesap açılarak.
+    const int floorAll = 25;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
     // "Coming soon" page) was no longer reachable with shipped data: exactly
     // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
-    const int floorFromLaunch = 16;
+    // YENİ-21: 16 → 17 (Ayarlar → Mikrofon sağlığı, enjeksiyonsuz dokunuş).
+    const int floorFromLaunch = 17;
     void noteHost(WidgetTester t, String where, String routeId,
         {String arrival = 'push'}) {
       viaHost.add(routeId);
@@ -357,7 +358,7 @@ void main() {
               t, find.byKey(const Key('settings-mic-health')))) {
         await t.pump(const Duration(milliseconds: 400));
         note(t, '3b Settings → Microphone health', 'MicrophoneHealthScreen');
-        requireSubstance(t, 'Microphone health', 'Microphone health');
+        requireSubstance(t, 'Microphone health', 'What I can see about your microphone');
         await goBack(t);
       }
       await tapIfPossible(t, find.text('‹'));
@@ -1007,6 +1008,8 @@ void main() {
     // 14 yeni ekrana dokunarak gidildi (taban yükselir, düşmez). Toplam
     // taban ve ENJEKSİYONSUZ taban AYRI iddialardır: toplam 23, açılıştan
     // hiçbir bayrak/sahte bağımlılık OLMADAN varılan 16 (OST-016: 17 → 16).
+    // YENİ-21: Mikrofon sağlığı eklendi → toplam 25 (ölçüldü: 25 varış),
+    // enjeksiyonsuz 17; mandallar 25 / 17'ye yükseldi, pay yine SIFIR.
     expect(reached.length, greaterThanOrEqualTo(floorAll),
         reason: 'dokunarak gidilebilen ekran sayısı $floorAll tabanının '
             'altına düştü — ya navigasyon kabuğu kırıldı ya bir ekran ürüne '
