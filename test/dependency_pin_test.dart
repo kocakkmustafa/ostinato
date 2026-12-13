@@ -25,7 +25,7 @@ import 'package:flutter_test/flutter_test.dart';
 // OST-229: core#49 (silme kutusunda isteğe bağlı "mağaza aboneliğini yönet"
 // kısayolu; `packages/` altında yalnız motion_account değişir); önceki pin
 // 3e932df.
-const String _corePin = '387b182f8b37074fcbf8ef6182d3b09d8162245e';
+const String _corePin = 'c37a7fd225fe9fcbe97c38190b463d6acff8c411';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü
