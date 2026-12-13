@@ -1,5 +1,4 @@
 """YENİ-13: per-course language files (red first, then the split)."""
-import hashlib
 import json
 import re
 import subprocess
@@ -55,18 +54,32 @@ class CourseSplit(unittest.TestCase):
         for p in paths:
             self.assertRegex(p, r'^assets/l10n/[^/]+\.json$')  # the flat path .gitleaks.toml covers
 
-    def test_union_equals_the_old_single_catalog_in_14_languages(self):
-        base = json.loads((ROOT / 'test/fixtures/l10n_union_baseline.v1.json').read_text('utf-8'))['tags']
+    def test_split_is_lossless_and_anchored_to_the_source_in_14_languages(self):
+        """YENİ-13 göç kanıtı, içerik büyüdükçe bayatlamayan değişmezlerle (donmuş taban kaldırıldı):
+        (1) diskteki dosyalar arasında aynı anahtara farklı değer yok; (2) bölme türetimi birleşimi
+        bire bir korur (`--check` ile birlikte: disk == türetim); (3) bağımsız çıpa: ders kaynağındaki
+        her kimlik bütün en/tr kataloğunda; her dilin birleşimi en'in alt kümesi ve en'den eksiği
+        `--pending` payının (dil başına < 50) altında."""
+        derived = split.derive()
+        en_keys = split.union('en').keys()
+        source = ids('gtr') | ids('ear') | ids('voc') | ids('pno')
         for tag in TAGS:
-            union = {}
-            for f in [f'{tag}.json', *(f'{tag}.{c}.json' for c in ('gtr', 'ear', 'voc', 'pno')
-                                       if tag in SPLIT)]:
+            names = [f'{tag}.json', *(f'{tag}.{c}.json' for c in ('gtr', 'ear', 'voc', 'pno')
+                                      if tag in SPLIT)]
+            on_disk = {}
+            for f in names:
                 part = json.loads((ROOT / 'assets/l10n' / f).read_text('utf-8'))['messages']
-                self.assertEqual({k for k in part if k in union and union[k] != part[k]}, set(), f)
-                union.update(part)
-            digest = hashlib.sha256(json.dumps(union, sort_keys=True, ensure_ascii=False,
-                                               separators=(',', ':')).encode()).hexdigest()
-            self.assertEqual((len(union), digest), (base[tag]['keys'], base[tag]['sha256']), tag)
+                self.assertEqual({k for k in part if k in on_disk and on_disk[k] != part[k]}, set(), f)
+                on_disk.update(part)
+            rebuilt = {}
+            for path, text in derived.items():
+                if path.name in names:
+                    rebuilt.update(json.loads(text)['messages'])
+            self.assertEqual(rebuilt, on_disk, tag)
+            self.assertLessEqual(on_disk.keys(), en_keys, tag)
+            self.assertLess(len(en_keys - on_disk.keys()), 50, tag)
+        for tag in ('en', 'tr'):
+            self.assertEqual(source - split.union(tag).keys(), set(), tag)
 
     def test_course_files_have_no_untranslated_values(self):
         terms = set(json.loads((ROOT / 'test/fixtures/l10n_course_terms.v1.json').read_text('utf-8'))['terms'])
