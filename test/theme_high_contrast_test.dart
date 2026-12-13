@@ -25,6 +25,11 @@ List<Color> _grounds(OstinatoPalette p) => <Color>[
   p.shell,
   p.surface,
   p.controlSurface,
+  p.selection,
+  p.notationPaper,
+  p.guitar.chip,
+  p.voice.chip,
+  p.piano.chip,
   for (final Color base in <Color>[p.shell, p.surface])
     ..._gradient(<Color>[p.glassStart, p.glassEnd], base),
   for (final InstrumentHue h in <InstrumentHue>[p.guitar, p.voice, p.piano])
@@ -63,6 +68,8 @@ Future<ThemeData> _resolved(
       ),
     ),
   );
+  // A light -> dark switch animates (ThemeData.lerp); settle on the target.
+  await tester.pumpAndSettle();
   return captured;
 }
 
