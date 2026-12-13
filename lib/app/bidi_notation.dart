@@ -62,3 +62,16 @@ String ltrNotation(BuildContext context, String text) =>
     Directionality.of(context) == TextDirection.rtl
     ? isolateLtrNotation(text)
     : text;
+
+/// [text] wrapped in one LRI…PDI isolate (a plain number range such as
+/// `1–2`). Idempotent; empty text stays empty.
+String isolateLtrRun(String text) {
+  if (text.isEmpty || text.startsWith(_lri)) return text;
+  return '$_lri$text$_pdi';
+}
+
+/// [isolateLtrRun] under a right-to-left [context]; unchanged otherwise.
+String ltrRun(BuildContext context, String text) =>
+    Directionality.of(context) == TextDirection.rtl
+    ? isolateLtrRun(text)
+    : text;

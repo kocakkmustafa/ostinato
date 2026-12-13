@@ -89,6 +89,7 @@ void main() {
           if (pendingSignIn) {
             await h.signIn(aliceUuid, 'A-session2');
           } else {
+            h.transport.refreshAs = (aliceUuid, 'A-refreshed');
             await h.client.auth.refreshSession('local-refresh');
             await Future<void>.delayed(Duration.zero);
             await h.runtime.refreshIdentity();

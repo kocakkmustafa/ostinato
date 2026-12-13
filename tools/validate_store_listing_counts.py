@@ -145,6 +145,32 @@ def label_of(key: tuple) -> str:
     return key[1] if key[0] is None else f"{key[0]}/{key[1]}"
 
 
+# Lehçe çoğul uyumu (yalnız pl): sayı + ders/test adı. 1 -> tekil; son basamak 2-4 ve son iki
+# basamak 12-14 DEĞİL -> yalın çoğul (lekcje/testy); diğerleri -> tamlayan çoğul (lekcji/testów).
+PL_NOUNS = {"lekcja": ("lekcja", "lekcje", "lekcji"), "test": ("test", "testy", "testów")}
+PL_NOUN_RE = re.compile(r"(\d+) (lekcja|lekcje|lekcji|testy|testów|test)(?!\w)")
+PL_NOUN_BASE = {"lekcja": "lekcja", "lekcje": "lekcja", "lekcji": "lekcja",
+                "test": "test", "testy": "test", "testów": "test"}
+
+
+def pl_noun_form(n: int, base: str) -> str:
+    one, few, many = PL_NOUNS[base]
+    if n == 1:
+        return one
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return few
+    return many
+
+
+def pl_plural_fix(text: str) -> str:
+    return PL_NOUN_RE.sub(lambda m: f"{m[1]} {pl_noun_form(int(m[1]), PL_NOUN_BASE[m[2]])}", text)
+
+
+def pl_plural_errors(text: str, where: str) -> list[str]:
+    return [f"{where}: '{m[0]}' Lehçe çoğul biçimi yanlış; '{m[1]} {pl_noun_form(int(m[1]), PL_NOUN_BASE[m[2]])}' olmalı"
+            for m in PL_NOUN_RE.finditer(text) if m[2] != pl_noun_form(int(m[1]), PL_NOUN_BASE[m[2]])]
+
+
 def check_listing(listing: dict, measured: dict, lang: str) -> list[str]:
     errors: list[str] = []
     seqs = expected_sequences(measured)
@@ -164,6 +190,9 @@ def check_listing(listing: dict, measured: dict, lang: str) -> list[str]:
                 if e >= NEAR_MIN_EXPECTED and abs(v - e) <= NEAR:
                     errors.append(f"{where}: {v} sayısı beklenen {e}'e yakın ama eşit değil (eski sayı mı?)")
                     break
+    if lang == "pl":
+        for key in (*SEQUENCED, *UNSEQUENCED):
+            errors += pl_plural_errors(field_value(listing, key), f"{lang}: {label_of(key)}")
     for key in UNSEQUENCED:
         values = claim_numbers(field_value(listing, key))
         if values:

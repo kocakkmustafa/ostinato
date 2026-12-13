@@ -1,0 +1,106 @@
+{
+  "id": "gtr-s4-m18-11",
+  "title": {
+    "en": "Key signature names",
+    "tr": "Donanımdan ton adı"
+  },
+  "goal": {
+    "en": "Names the major key from a key signature of up to three sharps.",
+    "tr": "En çok üç diyezli bir donanımdan majör tonu söyler."
+  },
+  "explanation": [
+    {
+      "en": "The sharps of a key signature always come in the same order: F♯, C♯, G♯, D♯, A♯, E♯, B♯.",
+      "tr": "Donanımdaki diyezler hep aynı sırayla gelir: Fa♯, Do♯, Sol♯, Re♯, La♯, Mi♯, Si♯."
+    },
+    {
+      "en": "No sharps is C major. One sharp (F♯) is G major. Two sharps (F♯, C♯) are D major. Three sharps (F♯, C♯, G♯) are A major.",
+      "tr": "Hiç diyez yoksa Do majör. Bir diyez (Fa♯) Sol majör. İki diyez (Fa♯, Do♯) Re majör. Üç diyez (Fa♯, Do♯, Sol♯) La majördür."
+    },
+    {
+      "en": "A quick check: the key note is a half step above the last sharp. The last sharp F♯ gives G, C♯ gives D, G♯ gives A.",
+      "tr": "Hızlı denetim: ana ses, son diyezin yarım ses üstündedir. Son diyez Fa♯ ise Sol, Do♯ ise Re, Sol♯ ise La."
+    },
+    {
+      "en": "Count the sharps from the left, then name the key. The key signature is not repeated in the bars: in D major every F and every C is played sharp.",
+      "tr": "Diyezleri soldan say, sonra tonu söyle. Donanım ölçülerde tekrar yazılmaz: Re majörde her Fa ve her Do diyezli çalınır."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on the staff: name the major key from its key signature.",
+      "tr": "Portede 8 soruyu yanıtla: donanımdan majör tonun adını söyle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "key_signature",
+      "count": 8,
+      "params": {
+        "keys": [
+          "C",
+          "G",
+          "D",
+          "A"
+        ],
+        "clefs": [
+          "treble"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different key: one sharp more or fewer.",
+        "tr": "Farklı ton: bir diyez fazla ya da eksik."
+      },
+      "fix": {
+        "en": "Count the sharps: none is C, one is G, two is D, three is A.",
+        "tr": "Diyezleri say: hiç yoksa C, bir ise G, iki ise D, üç ise A."
+      }
+    },
+    {
+      "error": {
+        "en": "Different key: the name of the last sharp itself.",
+        "tr": "Farklı ton: son diyezin kendi adı."
+      },
+      "fix": {
+        "en": "The key note is a half step above the last sharp: F♯ gives G, not F.",
+        "tr": "Ana ses son diyezin yarım ses üstündedir: Fa♯ Sol'u verir, Fa'yı değil."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Learn C, G and D first, then add A.",
+    "tr": "Önce C, G ve D'yi öğren, sonra A'yı ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}
