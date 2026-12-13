@@ -38,6 +38,15 @@ pub enum FsrsError {
     InvalidParameters,
 }
 
+// Kırmızı aşama taslağı: boş Display.
+impl std::fmt::Display for FsrsError {
+    fn fmt(&self, _f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        Ok(())
+    }
+}
+
+impl std::error::Error for FsrsError {}
+
 /// Değerlendirme notu.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Rating {
@@ -114,6 +123,11 @@ fn check_days(t: f64) -> Result<(), FsrsError> {
     } else {
         Err(FsrsError::InvalidInput)
     }
+}
+
+/// Gün yuvarlaması (kırmızı aşama taslağı: yarımda sıfırdan uzağa).
+fn round_days(x: f64) -> f64 {
+    x.round()
 }
 
 fn clamp_stability(s: f64) -> f64 {
@@ -263,7 +277,7 @@ impl Params {
         max_days: u32,
     ) -> Result<u32, FsrsError> {
         let raw = self.next_interval(stability, desired_retention)?;
-        let capped = raw.round().max(1.0).min(f64::from(max_days.max(1)));
+        let capped = round_days(raw).max(1.0).min(f64::from(max_days.max(1)));
         // 1 ≤ capped ≤ max_days ≤ u32::MAX; kesme güvenli.
         #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
         Ok(capped as u32)
@@ -513,5 +527,49 @@ mod tests {
             st = p.review(Some(st), Rating::Again, 1.0).unwrap();
             assert!(st.stability >= S_MIN);
         }
+    }
+
+    #[test]
+    fn round_days_ties_to_even_like_python_round() {
+        // py-fsrs Python `round()`: yarımda çifte.
+        assert_eq!(round_days(0.5), 0.0);
+        assert_eq!(round_days(1.5), 2.0);
+        assert_eq!(round_days(2.5), 2.0);
+        assert_eq!(round_days(3.5), 4.0);
+        assert_eq!(round_days(2.4), 2.0);
+        assert_eq!(round_days(2.6), 3.0);
+    }
+
+    #[test]
+    fn zero_max_days_is_invalid_input() {
+        let p = Params::default();
+        assert_eq!(
+            p.next_interval_days(3.0, 0.9, 0),
+            Err(FsrsError::InvalidInput)
+        );
+        assert_eq!(p.next_interval_days(3.0, 0.9, 1).unwrap(), 1);
+    }
+
+    #[test]
+    fn stability_below_minimum_is_invalid() {
+        let p = Params::default();
+        assert!(p.retrievability(1.0, S_MIN * 0.5).is_err());
+        assert!(p.retrievability(1.0, S_MIN).is_ok());
+        assert!(p.stability_short_term(S_MIN * 0.5, Rating::Good).is_err());
+        assert!(p.next_interval(S_MIN * 0.5, 0.9).is_err());
+    }
+
+    #[test]
+    fn error_has_display_and_error_impl() {
+        for e in [
+            FsrsError::InvalidRating,
+            FsrsError::InvalidInput,
+            FsrsError::InvalidParameters,
+        ] {
+            assert!(!e.to_string().is_empty(), "{e:?}");
+        }
+        assert!(FsrsError::InvalidRating.to_string().contains("rating"));
+        let boxed: Box<dyn std::error::Error> = Box::new(FsrsError::InvalidInput);
+        assert!(boxed.to_string().contains("input"));
     }
 }

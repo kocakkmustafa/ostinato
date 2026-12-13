@@ -6,7 +6,10 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import 'frb_generated.dart';
+
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
+
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`
 
 /// Saf toplama (yükleme duman testi). Taşmada sarar; panik üretmez.
 int add({required int a, required int b}) =>
@@ -27,3 +30,71 @@ Future<double> dftMagnitude({
 /// görmelidir. R1'de kaldırılır.
 Future<int> panicProbe({required String message}) =>
     RustLib.instance.api.crateApiPanicProbe(message: message);
+
+/// Kırmızı aşama taslağı.
+///
+/// # Errors
+/// Her zaman.
+SrsSchedule srsSchedule({
+  required List<SrsReview> reviews,
+  required double daysSinceLast,
+  required double desiredRetention,
+}) => RustLib.instance.api.crateApiSrsSchedule(
+  reviews: reviews,
+  daysSinceLast: daysSinceLast,
+  desiredRetention: desiredRetention,
+);
+
+/// Bir kartın değerlendirme geçmişinden bir adım (OST-080 dilim 2).
+class SrsReview {
+  /// 1 = Again, 2 = Hard, 3 = Good, 4 = Easy.
+  final int rating;
+
+  /// Bir önceki değerlendirmeden bu yana gün; ilk değerlendirmede yok sayılır.
+  final double elapsedDays;
+
+  const SrsReview({required this.rating, required this.elapsedDays});
+
+  @override
+  int get hashCode => rating.hashCode ^ elapsedDays.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SrsReview &&
+          runtimeType == other.runtimeType &&
+          rating == other.rating &&
+          elapsedDays == other.elapsedDays;
+}
+
+/// FSRS-6 yeniden oynatma sonucu.
+class SrsSchedule {
+  final double stability;
+  final double difficulty;
+  final int intervalDays;
+  final double retrievabilityNow;
+
+  const SrsSchedule({
+    required this.stability,
+    required this.difficulty,
+    required this.intervalDays,
+    required this.retrievabilityNow,
+  });
+
+  @override
+  int get hashCode =>
+      stability.hashCode ^
+      difficulty.hashCode ^
+      intervalDays.hashCode ^
+      retrievabilityNow.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SrsSchedule &&
+          runtimeType == other.runtimeType &&
+          stability == other.stability &&
+          difficulty == other.difficulty &&
+          intervalDays == other.intervalDays &&
+          retrievabilityNow == other.retrievabilityNow;
+}
