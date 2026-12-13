@@ -17,7 +17,7 @@ final class _DuplicateKeyBundle extends CachingAssetBundle {
   @override
   Future<ByteData> load(String key) async {
     if (key != _target) return rootBundle.load(key);
-    final text = utf8.decode((await rootBundle.load(key)).buffer.asUint8List());
+    final text = utf8.decode(Uint8List.sublistView(await rootBundle.load(key)));
     return ByteData.sublistView(
       Uint8List.fromList(utf8.encode(text.replaceFirst('{', '{"minutes": 5,'))),
     );
