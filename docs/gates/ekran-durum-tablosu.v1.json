@@ -1,0 +1,283 @@
+{
+ "$why": "Ekran × durum tablosu (YENİ-32). Aday kümesi test/generated/screen_candidates.json; kapı tools/test_screen_state_table.py. Hücre: dosya:satır | YOK — gerekçe | EKSİK — ne.",
+ "ekranlar": {
+  "OnboardingScreen": {
+   "dosya": "lib/app/screens/onboarding_screen.dart",
+   "tür": "kök",
+   "derinlik": 0,
+   "yol": "kök",
+   "boş": "YOK — statik karşılama, veri yok",
+   "hata": "YOK — yüklenecek şey yok",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "LibraryScreen": {
+   "dosya": "lib/app/screens/library_screen.dart",
+   "tür": "kök",
+   "derinlik": 0,
+   "yol": "kök",
+   "boş": "lib/app/screens/library_screen.dart:516 ders yoksa yedek gövde",
+   "hata": "lib/app/screens/library_screen.dart:428 hata yutulur, yedek gövde",
+   "yükleniyor": "lib/app/screens/library_screen.dart:511 bitmeden yedek",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "StageHomeScreen": {
+   "dosya": "lib/app/stage/stage_home_screen.dart",
+   "tür": "kök",
+   "derinlik": 0,
+   "yol": "kök",
+   "boş": "lib/app/stage/stage_home_screen.dart:1024 boş iskelet",
+   "hata": "lib/app/stage/stage_home_screen.dart:1020 yükleme hatası iskeleti",
+   "yükleniyor": "lib/app/stage/stage_home_screen.dart:1016 bekleme iskeleti",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "FirstThreeMinutesScreen": {
+   "dosya": "lib/app/first_minutes/first_three_minutes_screen.dart",
+   "tür": "kök",
+   "derinlik": 0,
+   "yol": "kök",
+   "boş": "lib/app/first_minutes/first_three_minutes_screen.dart:258 vuruş yoksa kütüphaneye yönlendirir",
+   "hata": "lib/app/first_minutes/first_three_minutes_screen.dart:179 ses reddi metni",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "SettingsScreen": {
+   "dosya": "lib/app/screens/settings_screen.dart",
+   "tür": "menü",
+   "derinlik": 1,
+   "yol": "Library > Settings",
+   "boş": "YOK — ayar listesi sabit",
+   "hata": "lib/app/screens/settings_screen.dart:364 okuma hatası",
+   "yükleniyor": "lib/app/screens/settings_screen.dart:349 dil yükleniyor",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "MicrophoneHealthScreen": {
+   "dosya": "lib/app/practice/setup/mic_health_screen.dart",
+   "tür": "menü",
+   "derinlik": 2,
+   "yol": "Library > Settings > Mic health",
+   "boş": "lib/app/practice/setup/mic_health_screen.dart:172 uyarı yok",
+   "hata": "lib/app/practice/setup/mic_health_screen.dart:155 izin reddi",
+   "yükleniyor": "lib/app/practice/setup/mic_health_screen.dart:45 okuma bitene dek gövde yok",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "TunerScreen": {
+   "dosya": "lib/app/tuner/tuner_screen.dart",
+   "tür": "menü",
+   "derinlik": 1,
+   "yol": "Library > Tuner",
+   "boş": "lib/app/tuner/tuner_screen.dart:119 sinyal yok/boşta",
+   "hata": "lib/app/tuner/tuner_screen.dart:126 mikrofon kullanılamıyor",
+   "yükleniyor": "lib/app/tuner/tuner_screen.dart:120 başlıyor",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "InstrumentScreenRoute": {
+   "dosya": "lib/app/screens/instrument_screen.dart",
+   "tür": "menü",
+   "derinlik": 1,
+   "yol": "Library > Instrument",
+   "boş": "YOK — çalgı bilgisi sabit",
+   "hata": "YOK — yüklenecek şey yok",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "CourseScreenRoute": {
+   "dosya": "lib/app/screens/course_screen.dart",
+   "tür": "menü",
+   "derinlik": 2,
+   "yol": "Library > Instrument > Course",
+   "boş": "YOK — paketli kurs sabit",
+   "hata": "YOK — yüklenecek şey yok",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "LessonScoredScreenRoute": {
+   "dosya": "lib/app/screens/lesson_scored_screen.dart",
+   "tür": "menü",
+   "derinlik": 3,
+   "yol": "... > Course > Lesson",
+   "boş": "YOK — ders içeriği sabit",
+   "hata": "YOK — yüklenecek şey yok",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "LessonDemoScreenRoute": {
+   "dosya": "lib/app/screens/lesson_demo_screen.dart",
+   "tür": "menü",
+   "derinlik": 3,
+   "yol": "... > Course > Lesson",
+   "boş": "YOK — ders içeriği sabit",
+   "hata": "YOK — yüklenecek şey yok",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "LessonLockedScreenRoute": {
+   "dosya": "lib/app/screens/lesson_locked_screen.dart",
+   "tür": "menü",
+   "derinlik": 3,
+   "yol": "... > Course > Lesson",
+   "boş": "YOK — kilit gerekçesi sabit",
+   "hata": "YOK — yüklenecek şey yok",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "V1PracticeListScreen": {
+   "dosya": "lib/app/practice/loop/v1_practice_list_screen.dart",
+   "tür": "menü",
+   "derinlik": 1,
+   "yol": "Library > ear course",
+   "boş": "YOK — paketli katalog sabit; boş katalog oluşmaz",
+   "hata": "lib/app/practice/loop/v1_practice_list_screen.dart:359 katalog hatası + yeniden dene",
+   "yükleniyor": "lib/app/practice/loop/v1_practice_list_screen.dart:387 katalog bekleniyor",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "V1LessonReaderScreen": {
+   "dosya": "lib/app/practice/loop/v1_lesson_reader_screen.dart",
+   "tür": "menü",
+   "derinlik": 2,
+   "yol": "Library > ear course > Reader",
+   "boş": "lib/app/practice/loop/v1_lesson_reader_screen.dart:215 öz-kontrol yoksa dal",
+   "hata": "lib/app/practice/loop/v1_lesson_reader_screen.dart:99 kayıt hatası",
+   "yükleniyor": "YOK — ders paketlidir, senkron",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "DrillScreen": {
+   "dosya": "lib/app/drill/drill_screen.dart",
+   "tür": "menü",
+   "derinlik": 3,
+   "yol": "Library > ear course > Reader > Drill",
+   "boş": "YOK — alıştırma içeriği sabit",
+   "hata": "lib/app/drill/drill_screen.dart:133 referans ses yok",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "GuitarNoteObservationScreen": {
+   "dosya": "lib/app/screens/guitar_note_observation_screen.dart",
+   "tür": "menü",
+   "derinlik": 2,
+   "yol": "Library > Instrument > Note observation",
+   "boş": "lib/app/screens/guitar_note_observation_screen.dart:171 boşta",
+   "hata": "lib/app/screens/guitar_note_observation_screen.dart:39 yükleme hatası",
+   "yükleniyor": "lib/app/screens/guitar_note_observation_screen.dart:176 başlıyor",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "SetupWizardScreen": {
+   "dosya": "lib/app/practice/setup/setup_wizard_screen.dart",
+   "tür": "menü",
+   "derinlik": 3,
+   "yol": "Library > Instrument > list > Setup",
+   "boş": "lib/app/practice/setup/setup_wizard_screen.dart:684 profil boş",
+   "hata": "lib/app/practice/setup/setup_wizard_screen.dart:434 kurulum hatası",
+   "yükleniyor": "lib/app/practice/setup/setup_wizard_screen.dart:681 profil okunuyor",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "PracticeLoopScreen": {
+   "dosya": "lib/app/practice/loop/practice_loop_screen.dart",
+   "tür": "menü",
+   "derinlik": 3,
+   "yol": "Library > Instrument > list > Practice",
+   "boş": "YOK — liste yok; başlamadan önceki boşta hâli düğmeyle başlar",
+   "hata": "lib/app/practice/loop/practice_loop_screen.dart:507 başarısız",
+   "yükleniyor": "lib/app/practice/loop/practice_loop_screen.dart:358 başlatma korumalı",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "OstinatoMembershipPage": {
+   "dosya": "lib/app/ostinato_membership_page.dart",
+   "tür": "menü",
+   "derinlik": 2,
+   "yol": "Library > Settings > Membership (ölçülmedi: giriş account_connection.dart:85 membershipPageBuilder)",
+   "boş": "lib/app/ostinato_membership_page.dart:302 üyelik bilgisi yok",
+   "hata": "lib/app/ostinato_membership_page.dart:59 mağaza açılamadı",
+   "yükleniyor": "lib/app/ostinato_membership_page.dart:163 işlem sürüyor",
+   "çevrimdışı": "lib/app/ostinato_membership_page.dart:209 mağaza bağlantı hatası"
+  },
+  "SetupCheckScreenRoute": {
+   "dosya": "lib/app/screens/setup_check_screen.dart",
+   "tür": "akış",
+   "derinlik": 4,
+   "yol": "ders (3) > Setup check",
+   "girişDerinliği": 3,
+   "boş": "YOK — kare yoksa starting aşaması",
+   "hata": "lib/app/screens/setup_check_screen.dart:52 kadraj/kamera hatası",
+   "yükleniyor": "lib/app/screens/setup_check_screen.dart:63 başlıyor",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "LiveScreenRoute": {
+   "dosya": "lib/app/screens/live_screen.dart",
+   "tür": "akış",
+   "derinlik": 5,
+   "yol": "ders (3) > Setup check > Live",
+   "girişDerinliği": 3,
+   "boş": "YOK — canlı akış, liste yok",
+   "hata": "lib/app/screens/live_screen.dart:759 kamera/kurulum hatası",
+   "yükleniyor": "lib/app/screens/live_screen.dart:157 sözleşme/kamera bekleniyor",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "ReviewScreenRoute": {
+   "dosya": "lib/app/screens/review_screen.dart",
+   "tür": "akış",
+   "derinlik": 6,
+   "yol": "ders (3) > ... > Review",
+   "girişDerinliği": 3,
+   "boş": "lib/app/screens/review_screen.dart:544 geçmiş yok",
+   "hata": "lib/app/screens/review_screen.dart:325 okuma hatası FutureBuilder'da",
+   "yükleniyor": "lib/app/screens/review_screen.dart:325 okuma bekleniyor",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "PracticeResultScreen": {
+   "dosya": "lib/app/practice/loop/practice_result_screen.dart",
+   "tür": "akış",
+   "derinlik": 4,
+   "yol": "Practice (3) > Result",
+   "girişDerinliği": 3,
+   "boş": "lib/app/practice/loop/practice_result_screen.dart:644 sayım yok",
+   "hata": "YOK — sonuç bellekteki oturumdan çizilir",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "CameraHoldScreen": {
+   "dosya": "lib/app/practice/camera/camera_hold_screen.dart",
+   "tür": "akış",
+   "derinlik": 3,
+   "yol": "Reader (2) > Camera hold",
+   "girişDerinliği": 2,
+   "boş": "YOK — kamera durumu hata/izin dallarıyla kapsanır",
+   "hata": "lib/app/practice/camera/camera_hold_screen.dart:78 kamera hatası",
+   "yükleniyor": "YOK — izin/kamera durumu senkron dal",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "MirrorHoldScreen": {
+   "dosya": "lib/app/practice/camera/mirror_hold_screen.dart",
+   "tür": "akış",
+   "derinlik": 3,
+   "yol": "Reader (2) > Mirror hold",
+   "girişDerinliği": 2,
+   "boş": "YOK — ayna görüntüsü, liste yok",
+   "hata": "lib/app/practice/camera/mirror_hold_screen.dart:110 izin reddi",
+   "yükleniyor": "lib/app/practice/camera/mirror_hold_screen.dart:108 kamera hazırlanıyor",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "TestFlowScreen": {
+   "dosya": "lib/app/test_flow/test_flow_screen.dart",
+   "tür": "akış",
+   "derinlik": 3,
+   "yol": "Reader (2) > Test flow",
+   "girişDerinliği": 2,
+   "boş": "YOK — test adımları paketli",
+   "hata": "YOK — yüklenecek şey yok",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  },
+  "SelfCheckPart": {
+   "dosya": "lib/app/test_flow/test_flow_screen.dart",
+   "tür": "akış",
+   "derinlik": 3,
+   "yol": "Test flow parçası (aynı rota)",
+   "girişDerinliği": 2,
+   "boş": "YOK — öz-kontrol maddeleri paketli",
+   "hata": "YOK — yüklenecek şey yok",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
+  }
+ }
+}
