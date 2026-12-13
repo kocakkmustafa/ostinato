@@ -11553,6 +11553,7 @@
 "be86c50f4ebb1ab9":"String 3: G open, A at fret 2. String 2: B open, C at fret 1, D at fret 3. String 1: E open, F at fret 1, G at fret 3.",
 "771a435246350448":"Some frets hold no natural note: string 6 fret 2 is F♯ and string 3 fret 1 is G♯. Only E–F and B–C are one fret apart.",
 "521abb702bfcdbd3":"Say the string first, then count the frets from its open note.",
-"8366ae10834249cc":"Work on strings 6 to 4 first, then add strings 3 to 1."
+"8366ae10834249cc":"Work on strings 6 to 4 first, then add strings 3 to 1.",
+"fb7cdee663aec5b6":"All rights reserved."
 }
 }

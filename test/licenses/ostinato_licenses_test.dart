@@ -3,7 +3,10 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show LicenseEntry, LicenseRegistry;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_locale.dart';
+import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/licenses/ostinato_licenses.dart';
 import 'package:ostinato/app/licenses/third_party_notices.g.dart';
 
@@ -15,8 +18,25 @@ class _FakeBundle extends CachingAssetBundle {
   }
 }
 
-Future<List<LicenseEntry>> _collect() =>
-    LicenseRegistry.licenses.toList();
+/// Standard legal "All rights reserved" wording per app language (OST-076).
+const Map<String, String> _rightsReserved = <String, String>{
+  'tr': 'Tüm hakları saklıdır.',
+  'en': 'All rights reserved.',
+  'es-419': 'Todos los derechos reservados.',
+  'pt-BR': 'Todos os direitos reservados.',
+  'de': 'Alle Rechte vorbehalten.',
+  'fr': 'Tous droits réservés.',
+  'ja': '全著作権所有。',
+  'ar': 'جميع الحقوق محفوظة.',
+  'it': 'Tutti i diritti riservati.',
+  'ko': '모든 권리 보유.',
+  'id': 'Seluruh hak cipta dilindungi undang-undang.',
+  'pl': 'Wszelkie prawa zastrzeżone.',
+  'hi': 'सर्वाधिकार सुरक्षित।',
+  'zh-Hans': '保留所有权利。',
+};
+
+Future<List<LicenseEntry>> _collect() => LicenseRegistry.licenses.toList();
 
 void main() {
   setUp(() {
@@ -24,18 +44,20 @@ void main() {
     LicenseRegistry.reset();
   });
 
-  test('(a) native Maven/Pod components and Apache-2.0 text are registered',
-      () async {
-    registerOstinatoLicenses(bundle: _FakeBundle());
-    final entries = await _collect();
-    final apache = entries.firstWhere(
-      (e) => e.packages.contains('com.google.mediapipe:tasks-vision 0.10.29'),
-    );
-    final text = apache.paragraphs.map((p) => p.text).join('\n');
-    expect(text, contains('Apache License'));
-    expect(text, contains('Version 2.0, January 2004'));
-    expect(kThirdPartyNotices, isNotEmpty);
-  });
+  test(
+    '(a) native Maven/Pod components and Apache-2.0 text are registered',
+    () async {
+      registerOstinatoLicenses(bundle: _FakeBundle());
+      final entries = await _collect();
+      final apache = entries.firstWhere(
+        (e) => e.packages.contains('com.google.mediapipe:tasks-vision 0.10.29'),
+      );
+      final text = apache.paragraphs.map((p) => p.text).join('\n');
+      expect(text, contains('Apache License'));
+      expect(text, contains('Version 2.0, January 2004'));
+      expect(kThirdPartyNotices, isNotEmpty);
+    },
+  );
 
   test('(b) registering twice does not duplicate entries', () async {
     registerOstinatoLicenses(bundle: _FakeBundle());
@@ -64,8 +86,9 @@ void main() {
     expect(modelText, contains('5134a3aad27a58b93da0088d431f366da362b44e3ccf'));
   });
 
-  testWidgets('(d) entry opens the license page with app name and legalese',
-      (tester) async {
+  testWidgets('(d) entry opens the license page with app name and legalese', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: const [
@@ -80,6 +103,63 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(LicensePage), findsOneWidget);
     expect(find.text(ostinatoLicensesAppName), findsWidgets);
-    expect(find.text(ostinatoLicensesLegalese), findsOneWidget);
+    expect(find.text('© 2026 Yula Lab. All rights reserved.'), findsOneWidget);
   });
+
+  test('(e) brand + year stay language independent', () {
+    expect(ostinatoLicensesBrandLine, '© 2026 Yula Lab.');
+  });
+
+  test('(f) Rust crate licences are in the in-app registry', () {
+    final all = kThirdPartyNotices.expand((n) => n.packages).toList();
+    expect(all.any((p) => p.startsWith('allo-isolate ')), isTrue);
+    expect(all.any((p) => p.startsWith('md-5 ')), isTrue);
+  });
+
+  for (final Locale locale in appSupportedLocales) {
+    testWidgets('(g) licenses entry is localized and opens the page in '
+        '$locale', (tester) async {
+      resetOstinatoLicensesFlagForTest();
+      // The catalog loads from real assets: warm the delegate cache first.
+      await tester.runAsync(() => const AppTranslationsDelegate().load(locale));
+      LicenseRegistry.reset();
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: locale,
+          supportedLocales: appSupportedLocales,
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppTranslationsDelegate(),
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: const Scaffold(body: OstinatoLicensesEntry()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final BuildContext ctx = tester.element(
+        find.byKey(const Key('ostinato-licenses-entry')),
+      );
+      final String title = MaterialLocalizations.of(ctx).licensesPageTitle;
+      expect(find.text(title), findsOneWidget);
+      if (locale.languageCode != 'en') {
+        expect(title, isNot('Licenses'));
+      }
+      await tester.tap(find.byKey(const Key('ostinato-licenses-entry')));
+      // The page shows a looping progress bar while licences load, so
+      // pumpAndSettle would never settle: pump a fixed span instead.
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(LicensePage), findsOneWidget);
+      final String phrase = _rightsReserved[canonicalLanguageTag(locale)]!;
+      expect(find.text('$ostinatoLicensesBrandLine $phrase'), findsOneWidget);
+      expect(
+        ostinatoLicensesLegaleseOf(ctx),
+        '$ostinatoLicensesBrandLine $phrase',
+      );
+      if (locale.languageCode != 'en') {
+        expect(find.textContaining('All rights reserved'), findsNothing);
+      }
+    });
+  }
 }

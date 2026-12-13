@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
+import '../app_locale.dart' show localized;
 import 'third_party_notices.g.dart';
 
 /// Üçüncü taraf lisans kaydı (OST-076). Flutter, pub paketlerinin ve motorun
@@ -15,7 +16,13 @@ import 'third_party_notices.g.dart';
 const String ostinatoLicensesAppName = 'Ostinato';
 
 /// Dile bağlı olmayan telif satırı (marka + yıl).
-const String ostinatoLicensesLegalese = '© 2026 Yula Lab';
+const String ostinatoLicensesBrandLine = '© 2026 Yula Lab.';
+
+/// Telif satırı: marka + yıl dilden bağımsız, "tüm hakları saklıdır" ifadesi
+/// 14 dil kataloğundan çözülür (OST-076).
+String ostinatoLicensesLegaleseOf(BuildContext context) =>
+    '$ostinatoLicensesBrandLine '
+    '${localized(context, 'All rights reserved.', 'Tüm hakları saklıdır.')}';
 
 const List<({String name, String asset})> _fontLicenses = [
   (name: 'Hanken Grotesk (font)', asset: 'assets/fonts/OFL-HankenGrotesk.txt'),
@@ -47,10 +54,9 @@ void registerOstinatoLicenses({AssetBundle? bundle}) {
   }
   for (final font in _fontLicenses) {
     LicenseRegistry.addLicense(() async* {
-      yield LicenseEntryWithLineBreaks(
-        <String>[font.name],
-        await assets.loadString(font.asset),
-      );
+      yield LicenseEntryWithLineBreaks(<String>[
+        font.name,
+      ], await assets.loadString(font.asset));
     });
   }
   LicenseRegistry.addLicense(
@@ -86,9 +92,9 @@ class OstinatoLicensesEntry extends StatelessWidget {
             registerOstinatoLicenses();
             Navigator.of(context).push<void>(
               MaterialPageRoute<void>(
-                builder: (_) => const LicensePage(
+                builder: (_) => LicensePage(
                   applicationName: ostinatoLicensesAppName,
-                  applicationLegalese: ostinatoLicensesLegalese,
+                  applicationLegalese: ostinatoLicensesLegaleseOf(context),
                 ),
               ),
             );

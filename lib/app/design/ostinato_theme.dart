@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../app_locale.dart';
+import '../app_theme.dart' show OstinatoThemes;
 import 'ostinato_tokens.dart';
 
 /// Ostinato'nun görsel kimliği — Claude Design paneli çıktısının (2026-08-05,
@@ -245,15 +246,16 @@ Widget ostinatoAppBuilder(BuildContext context, Widget? child) {
   final locale = Localizations.localeOf(context);
   setTypographyLocale(locale);
   final content = child ?? const SizedBox.shrink();
-  if (!trackingBreaksShaping(locale)) return content;
-  final theme = Theme.of(context);
-  return Theme(
-    data: theme.copyWith(
+  final base = Theme.of(context);
+  var theme = OstinatoThemes.accessible(base, MediaQuery.of(context));
+  if (trackingBreaksShaping(locale)) {
+    theme = theme.copyWith(
       textTheme: _flatTextTheme(theme.textTheme),
       primaryTextTheme: _flatTextTheme(theme.primaryTextTheme),
-    ),
-    child: content,
-  );
+    );
+  }
+  if (identical(theme, base)) return content;
+  return Theme(data: theme, child: content);
 }
 
 TextStyle hankenText({
