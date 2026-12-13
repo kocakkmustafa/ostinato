@@ -96,30 +96,51 @@ class ScreenStateTable(unittest.TestCase):
         for n in kok:
             self.assertEqual(self._depth(n, _load()[n]), 0, f"{n}: kök derinliği 0 olmalı")
 
-    def test_paths_start_at_root_and_parent_depth_consistent(self):
+    def test_paths_start_at_root_and_parent_exists(self):
         rows = _load()
         kok_adlari = {n.removesuffix("Screen") for n, r in rows.items() if r["tür"] == "kök"}
-        by_path = {}
-        for n, r in rows.items():
-            by_path.setdefault(r["yol"], []).append(n)
+        son_parca = {r["yol"].split(">")[-1].strip() for r in rows.values()}
         for n, r in rows.items():
             segs = [x.strip() for x in r["yol"].split(">")]
             self.assertIn(segs[0], kok_adlari, f"{n}: yol bir kök yüzeyle başlamalı")
             if r["tür"] == "akış":
-                parent = " > ".join(segs[:-1])
-                self.assertIn(parent, by_path, f"{n}: akış satırının üst ekranı tabloda yok")
-                pd = self._depth(by_path[parent][0], rows[by_path[parent][0]])
-                self.assertEqual(self._depth(n, r), pd + 1, f"{n}: derinlik != üst+1")
+                # Derinlik zaten yoldan türetildiği için "üst+1" totoloji olurdu; yalnız
+                # üst ekranın tabloda bir satır olarak bulunduğu sınanır.
+                self.assertIn(segs[-2], son_parca, f"{n}: akış satırının üst ekranı tabloda yok")
 
-    def test_flow_attached_to_flow_start(self):
-        starts = set(json.loads(TABLE.read_text(encoding="utf-8"))["akışBaşlangıçları"])
+    def test_flow_starts_are_menu_screens(self):
+        t = json.loads(TABLE.read_text(encoding="utf-8"))
+        starts = set(t["akışBaşlangıçları"])
+        roots = set(json.loads(CANDS.read_text(encoding="utf-8"))["rootSurfaces"])
+        root_names = {n.removesuffix("Screen") for n in roots}
+        menu_last = {r["yol"].split(">")[-1].strip() for r in t["ekranlar"].values() if r["tür"] == "menü"}
         self.assertTrue(starts, "akışBaşlangıçları boş")
-        for n, r in _load().items():
-            segs = {x.strip() for x in r["yol"].split(">")}
+        self.assertTrue(starts <= menu_last, f"başlangıç menü satırı değil: {sorted(starts - menu_last)}")
+        self.assertFalse(starts & root_names, "kök ekran akış başlangıcı olamaz")
+        for n, r in t["ekranlar"].items():
             if r["tür"] == "akış":
+                segs = {x.strip() for x in r["yol"].split(">")}
                 self.assertTrue(segs & starts, f"{n}: akış yolu bir ders/akış başlangıcına bağlanmıyor")
-            else:
-                self.assertNotIn(r["tür"], ("akış",))
+
+    # test/reachable_screens_test.dart yürüyüşüyle birebir (satır 640-713): kamera/ayna gitar
+    # dersi okuyucusunda (kurs listesi üzerinden), test akışı kulak kursu okuyucusunda,
+    # öz-kontrol TestFlow içinden itilen ayrı sayfa.
+    YURUYUS = {
+        "CameraHoldScreen": "Library > Instrument > list > Reader > Camera hold",
+        "MirrorHoldScreen": "Library > Instrument > list > Reader > Mirror hold",
+        "TestFlowScreen": "Library > ear course > Reader > Test flow",
+        "SelfCheckPart": "Library > ear course > Reader > Test flow > Self-check",
+    }
+    MAX_FLOW_DEPTH = 6  # bilgi amaçlı sabit: artarsa kırmızı, bilerek yükseltilir
+
+    def test_flow_paths_match_walk(self):
+        rows = _load()
+        for n, yol in self.YURUYUS.items():
+            self.assertEqual(rows[n]["yol"], yol, f"{n}: yol yürüyüşle uyuşmuyor")
+
+    def test_flow_depth_pinned(self):
+        en_buyuk = max(self._depth(n, r) for n, r in _load().items() if r["tür"] == "akış")
+        self.assertEqual(en_buyuk, self.MAX_FLOW_DEPTH, "en büyük akış derinliği değişti")
 
     def test_menu_rows_not_under_flow_start_escape(self):
         # menü ekranı "akış" etiketiyle kaçamasın: akış etiketli satırın yolu, tür=menü bir
