@@ -10,7 +10,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/audio_capture_channel.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
+import 'package:ostinato/app/practice/loop/hearing_hint.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
+import 'package:ostinato/app/practice/loop/practice_loop_hints.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
@@ -530,5 +532,38 @@ void main() {
         expect(c.timeline!.latencyCorrectionUs, 220000 - 12000);
       },
     );
+
+    // OST-151: the hint logic reads what the run found out about the setup.
+    test('the detected setup warnings are kept for the hint logic', () async {
+      final c = await run(
+        store: MemorySetupProfileStore(),
+        env: const AudioEnvironment(
+          platform: 'ios',
+          inputPorts: ['BuiltInMic'],
+          outputPorts: ['Speaker'],
+          micMode: MicMode.voiceIsolation,
+        ),
+      );
+      expect(c.setupFindings, [SetupWarning.voiceIsolation]);
+      // The live card's hint logic sees them.
+      c.hearing = HearingMonitor();
+      for (var i = 0; i < 3; i++) {
+        c.hearing.observe(
+          const NoteJudgement(
+            PracticeMark.couldNotHear,
+            reason: HearingReason.noAttack,
+          ),
+          1000 + i,
+        );
+      }
+      expect(practiceSetupCardHint(c), HearingHint.micMode);
+    });
+
+    test('nothing detected (or an unknown environment) keeps none', () async {
+      final c = await run(store: MemorySetupProfileStore());
+      expect(c.setupFindings, isEmpty);
+      final d = await run(store: MemorySetupProfileStore(), env: speakerEnv);
+      expect(d.setupFindings, isEmpty);
+    });
   });
 }
