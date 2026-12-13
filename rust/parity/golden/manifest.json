@@ -5856,6 +5856,7082 @@
    }
   ]
  },
+ "tuner": {
+  "schema": "ostinato-parity-tuner-1",
+  "quantization": "i16: x = k / 32768; oracle nicemli veride koşar",
+  "sampleRate": 16000,
+  "inputFileBytes": 576000,
+  "inputs": [
+   {
+    "id": "gtr-e2",
+    "kind": "file",
+    "file": "tuner/gtr-e2.i16",
+    "sampleRate": 16000,
+    "samples": 25600,
+    "sha256File": "ba8cfc259b7363d2e20f88783224d514f405e935db66dd9b2da79ba9458a5d22",
+    "sha256F64": "643ba9d66cad7efd9de12a7e0aa1fd9d1eb8616f9a2e088aa84036bfdb2fcb52"
+   },
+   {
+    "id": "gtr-a2",
+    "kind": "file",
+    "file": "tuner/gtr-a2.i16",
+    "sampleRate": 16000,
+    "samples": 25600,
+    "sha256File": "de540017aa55e435975cd3c8028c6c13654b13219122e6aca04fe67985ff4266",
+    "sha256F64": "0d7dc08e3b29ad6fc9455b2e244d83572bb1e859eb56a25ecc11fdca9bfd9e73"
+   },
+   {
+    "id": "gtr-g3",
+    "kind": "file",
+    "file": "tuner/gtr-g3.i16",
+    "sampleRate": 16000,
+    "samples": 25600,
+    "sha256File": "61910698b87d1d6489f0ecdc2e63cac8c9f6dda034eebc959ceec6faa76d6046",
+    "sha256F64": "60e0dcd5a243af35a60ea0c1051b52a3da811c3280b34bdbe962bd56bc7ba946"
+   },
+   {
+    "id": "gtr-e4",
+    "kind": "file",
+    "file": "tuner/gtr-e4.i16",
+    "sampleRate": 16000,
+    "samples": 25600,
+    "sha256File": "0b47cca90679d5dc3841568b6f7ef0ce1ed661e8458e29b6739a41186a9d8413",
+    "sha256F64": "87f07288a8b001cd185cca38d0cb63e379b558d309088900c13b74f4af333c51"
+   },
+   {
+    "id": "gtr-e4-glide",
+    "kind": "file",
+    "file": "tuner/gtr-e4-glide.i16",
+    "sampleRate": 16000,
+    "samples": 25600,
+    "sha256File": "53f7e7a84ee54816613f49f3b17094a83d2762c0c6665dcd90896bce65ad4393",
+    "sha256F64": "a626d48ff456850e28fdb8a53071ebdec184e50a1c732d901d2269ea96d39070"
+   },
+   {
+    "id": "gtr-d3-beat",
+    "kind": "file",
+    "file": "tuner/gtr-d3-beat.i16",
+    "sampleRate": 16000,
+    "samples": 25600,
+    "sha256File": "0a95cccb553b7ffb1620d232bee04d9ce3cbcd34d22238ddc600c73fe47f7684",
+    "sha256F64": "1fadfb96ecfd0532054123bf5ab324eb90b5538e35803e5fe6f8240811dcc576"
+   },
+   {
+    "id": "gtr-e2-hp",
+    "kind": "file",
+    "file": "tuner/gtr-e2-hp.i16",
+    "sampleRate": 16000,
+    "samples": 25600,
+    "sha256File": "a075e9e4332a7f761f5223856bcea414ec7306598b8b9b69865532347c0d6d59",
+    "sha256F64": "306dae925019fdaf1e74509be299d3874ca7c11284161f3218533e6dc03f47e2"
+   },
+   {
+    "id": "gtr-a2-noisy",
+    "kind": "file",
+    "file": "tuner/gtr-a2-noisy.i16",
+    "sampleRate": 16000,
+    "samples": 25600,
+    "sha256File": "d10838be35b64ae323bafe45f5a5e842e956a39b34b604e40a52be9f79e8324d",
+    "sha256F64": "c474c446c03e09984db2297cc5dc2f393e01b682f2748755b1e9e4f088401ebe"
+   },
+   {
+    "id": "gtr-d3-noisy",
+    "kind": "file",
+    "file": "tuner/gtr-d3-noisy.i16",
+    "sampleRate": 16000,
+    "samples": 25600,
+    "sha256File": "a8807f63e90a400c0c460a506bdd4cb73939eaf175a0ca6a285ae25f16829970",
+    "sha256F64": "160742633cee1be0ffb62979d8411b3777b9c65b339e48242a10506e1dba0a3c"
+   },
+   {
+    "id": "uke-a4",
+    "kind": "file",
+    "file": "tuner/uke-a4.i16",
+    "sampleRate": 16000,
+    "samples": 22400,
+    "sha256File": "762e999ff117a1566b19ba75dcc54176fe918b0197b9a7532c1dde2ce78b8a6b",
+    "sha256F64": "dc0da93ab5eda9b868d5b07ab59621f45f6ca2da5b6e9a7ebd6aa192e7e33dad"
+   },
+   {
+    "id": "bass-e1",
+    "kind": "file",
+    "file": "tuner/bass-e1.i16",
+    "sampleRate": 16000,
+    "samples": 35200,
+    "sha256File": "d36c2680ed2c1af00f5286975e5c41e06190ae624c09976dfff2b9754c1bb4ce",
+    "sha256F64": "d8d2b0b1cb648feed3759d90501037a8859fd92fb33dd0c738b5e69ef746d1f6"
+   },
+   {
+    "id": "zeros",
+    "kind": "gen",
+    "generator": "zeros",
+    "sampleRate": 16000,
+    "samples": 24000,
+    "sha256F64": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+   },
+   {
+    "id": "short-zeros",
+    "kind": "gen",
+    "generator": "zeros",
+    "sampleRate": 16000,
+    "samples": 4000,
+    "sha256F64": "0c92bddb4e96f3ea9ec9f0f64a668255a6c15527ac09f6f119cafde60c7c4a39"
+   },
+   {
+    "id": "loud-dc",
+    "kind": "gen",
+    "generator": "dc",
+    "sampleRate": 16000,
+    "samples": 24000,
+    "value": 1.5,
+    "sha256F64": "2a0742dc0f7b1182dbd1ff6837e3dd5bd42d56538e06a8ac06c0e43e9731a121"
+   },
+   {
+    "id": "noise",
+    "kind": "gen",
+    "generator": "burst-v1",
+    "sampleRate": 16000,
+    "samples": 24000,
+    "onsetsMs": [
+     50
+    ],
+    "decay": 0.99999,
+    "amp": 0.3,
+    "seed": 21,
+    "sha256F64": "5733516d9abb6fabdbf47773813ef2df2c9a382d064b3c1a299994ba2b03542a"
+   },
+   {
+    "id": "nonfinite",
+    "kind": "gen",
+    "generator": "nonfinite-burst-v1",
+    "sampleRate": 16000,
+    "samples": 24000,
+    "onsetsMs": [
+     50
+    ],
+    "decay": 0.9995,
+    "amp": 0.3,
+    "seed": 22,
+    "nanAt": 3000,
+    "infAt": 5000,
+    "sha256F64": "acf752c709540b35518fab6025682f39808a40dfe23f2f29a7160eee198bfd36"
+   }
+  ],
+  "rows": [
+   {
+    "input": "gtr-e2",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997587697115,
+      "inharmonicityB": 0.0001200114667571764,
+      "midi": 40,
+      "centsFromNearest": 0.06484423080195256,
+      "centsFromTarget": null,
+      "spreadCents": 0.00017583873241314719,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40997078764319,
+        "inharmonicityB": 0.00012001406686457846,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998081653345,
+        "inharmonicityB": 0.00012001103141301386,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099777370936,
+        "inharmonicityB": 0.00012000844097523004,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997915789535,
+        "inharmonicityB": 0.0001200096360962069,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997582525269,
+        "inharmonicityB": 0.00012001190210133894,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996290748703,
+        "inharmonicityB": 0.00012001632711193254,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "attack0",
+    "sampleRate": 16000,
+    "attackIndex": 0,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997587697115,
+      "inharmonicityB": 0.0001200114667571764,
+      "midi": 40,
+      "centsFromNearest": 0.06484423080195256,
+      "centsFromTarget": null,
+      "spreadCents": 0.00017583873241314719,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40997078764319,
+        "inharmonicityB": 0.00012001406686457846,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998081653345,
+        "inharmonicityB": 0.00012001103141301386,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099777370936,
+        "inharmonicityB": 0.00012000844097523004,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997915789535,
+        "inharmonicityB": 0.0001200096360962069,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997582525269,
+        "inharmonicityB": 0.00012001190210133894,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996290748703,
+        "inharmonicityB": 0.00012001632711193254,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "no-adaptive",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": null,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997587697115,
+      "inharmonicityB": 0.0001200114667571764,
+      "midi": 40,
+      "centsFromNearest": 0.06484423080195256,
+      "centsFromTarget": null,
+      "spreadCents": 0.00017583873241314719,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40997078764319,
+        "inharmonicityB": 0.00012001406686457846,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998081653345,
+        "inharmonicityB": 0.00012001103141301386,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099777370936,
+        "inharmonicityB": 0.00012000844097523004,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997915789535,
+        "inharmonicityB": 0.0001200096360962069,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997582525269,
+        "inharmonicityB": 0.00012001190210133894,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996290748703,
+        "inharmonicityB": 0.00012001632711193254,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-a2",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 109.99999740977715,
+      "inharmonicityB": 0.00009999960941378184,
+      "midi": 45,
+      "centsFromNearest": -0.000040766200015696086,
+      "centsFromTarget": null,
+      "spreadCents": 0.00016793868341871367,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 110.0000026855613,
+        "inharmonicityB": 0.00009999766197296605,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999670391993,
+        "inharmonicityB": 0.00010000079990775388,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.0000088854747,
+        "inharmonicityB": 0.00009999679940361813,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999201499094,
+        "inharmonicityB": 0.00010000331807815237,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99998987160289,
+        "inharmonicityB": 0.00010000568635633382,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999823463673,
+        "inharmonicityB": 0.00009999841891980981,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-a2",
+    "variant": "attack0",
+    "sampleRate": 16000,
+    "attackIndex": 0,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 109.99999740977715,
+      "inharmonicityB": 0.00009999960941378184,
+      "midi": 45,
+      "centsFromNearest": -0.000040766200015696086,
+      "centsFromTarget": null,
+      "spreadCents": 0.00016793868341871367,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 110.0000026855613,
+        "inharmonicityB": 0.00009999766197296605,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999670391993,
+        "inharmonicityB": 0.00010000079990775388,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.0000088854747,
+        "inharmonicityB": 0.00009999679940361813,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999201499094,
+        "inharmonicityB": 0.00010000331807815237,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99998987160289,
+        "inharmonicityB": 0.00010000568635633382,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999823463673,
+        "inharmonicityB": 0.00009999841891980981,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-a2",
+    "variant": "no-adaptive",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": null,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 109.99999824686331,
+      "inharmonicityB": 0.00009999879975742474,
+      "midi": 45,
+      "centsFromNearest": -0.000027591727302933577,
+      "centsFromTarget": null,
+      "spreadCents": 0.000030934054615718515,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 109.99999876782891,
+        "inharmonicityB": 0.00009999889213308499,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999875846991,
+        "inharmonicityB": 0.00010000017846237136,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999680232578,
+        "inharmonicityB": 0.00009999870738176449,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999661291751,
+        "inharmonicityB": 0.0001000020509000526,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999865882867,
+        "inharmonicityB": 0.00009999773835721997,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00000967781882,
+        "inharmonicityB": 0.00009999836109641452,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-g3",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 196.00001789485498,
+      "inharmonicityB": 0.0000799942865652841,
+      "midi": 55,
+      "centsFromNearest": 0.02031477080493005,
+      "centsFromTarget": null,
+      "spreadCents": 0.00027413755128938554,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 196.00001765311316,
+        "inharmonicityB": 0.00007999515919185559,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000256818944,
+        "inharmonicityB": 0.0000799934139387126,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000718348568,
+        "inharmonicityB": 0.0000799963570214764,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003318691685,
+        "inharmonicityB": 0.00007999113374214912,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000211827153,
+        "inharmonicityB": 0.00007999158982908544,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99998564613784,
+        "inharmonicityB": 0.00007999997430174833,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001263909624,
+        "inharmonicityB": 0.00007999543456865281,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000440418565,
+        "inharmonicityB": 0.00007998963456075191,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000646609317,
+        "inharmonicityB": 0.00007999982062275541,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000215069448,
+        "inharmonicityB": 0.00007999779939587901,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000030040346,
+        "inharmonicityB": 0.00007999184876251687,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000022764197,
+        "inharmonicityB": 0.0000799900172377691,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-g3",
+    "variant": "attack0",
+    "sampleRate": 16000,
+    "attackIndex": 0,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 196.00001789485498,
+      "inharmonicityB": 0.0000799942865652841,
+      "midi": 55,
+      "centsFromNearest": 0.02031477080493005,
+      "centsFromTarget": null,
+      "spreadCents": 0.00027413755128938554,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 196.00001765311316,
+        "inharmonicityB": 0.00007999515919185559,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000256818944,
+        "inharmonicityB": 0.0000799934139387126,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000718348568,
+        "inharmonicityB": 0.0000799963570214764,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003318691685,
+        "inharmonicityB": 0.00007999113374214912,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000211827153,
+        "inharmonicityB": 0.00007999158982908544,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99998564613784,
+        "inharmonicityB": 0.00007999997430174833,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001263909624,
+        "inharmonicityB": 0.00007999543456865281,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000440418565,
+        "inharmonicityB": 0.00007998963456075191,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000646609317,
+        "inharmonicityB": 0.00007999982062275541,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000215069448,
+        "inharmonicityB": 0.00007999779939587901,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000030040346,
+        "inharmonicityB": 0.00007999184876251687,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000022764197,
+        "inharmonicityB": 0.0000799900172377691,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-g3",
+    "variant": "no-adaptive",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": null,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 195.9999870619085,
+      "inharmonicityB": 0.00008000320426808541,
+      "midi": 55,
+      "centsFromNearest": 0.020042428733546558,
+      "centsFromTarget": null,
+      "spreadCents": 0.00014281078573663678,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 195.999989139809,
+        "inharmonicityB": 0.00008000271991976045,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99999540508372,
+        "inharmonicityB": 0.00008000117096236103,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99997468248137,
+        "inharmonicityB": 0.00008000544453408363,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.9999983190162,
+        "inharmonicityB": 0.00007999948941118998,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99997923689884,
+        "inharmonicityB": 0.00008000415809907932,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99998446584283,
+        "inharmonicityB": 0.00008000368861641037,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e4",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 329.6300062999473,
+      "inharmonicityB": 0.00005999852932777331,
+      "midi": 64,
+      "centsFromNearest": 0.012864356949648936,
+      "centsFromTarget": null,
+      "spreadCents": 0.0009085180904455812,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 329.63002190368684,
+        "inharmonicityB": 0.000059996028981292165,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.63000458797234,
+        "inharmonicityB": 0.00006000141903203384,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62999272894183,
+        "inharmonicityB": 0.00006000302873291552,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.63002625855364,
+        "inharmonicityB": 0.00005999585637911297,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6300218352511,
+        "inharmonicityB": 0.00005999777908008956,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6300702245923,
+        "inharmonicityB": 0.00005999136603242898,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62993958563857,
+        "inharmonicityB": 0.0000600126075815456,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6300257135911,
+        "inharmonicityB": 0.000060003087763208194,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.63000391995604,
+        "inharmonicityB": 0.00005999760311796761,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62996020810095,
+        "inharmonicityB": 0.00006000251313407094,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62999626205345,
+        "inharmonicityB": 0.00005999960926349749,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6300225030274,
+        "inharmonicityB": 0.0000600011747226981,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6301316200635,
+        "inharmonicityB": 0.00005998222048190849,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62984422888684,
+        "inharmonicityB": 0.000060016566033116804,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.630112347879,
+        "inharmonicityB": 0.000059989016938115174,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62995705558353,
+        "inharmonicityB": 0.00005998450744105112,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62993936442723,
+        "inharmonicityB": 0.00005999852932777331,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e4",
+    "variant": "attack0",
+    "sampleRate": 16000,
+    "attackIndex": 0,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 329.6300062999473,
+      "inharmonicityB": 0.00005999852932777331,
+      "midi": 64,
+      "centsFromNearest": 0.012864356949648936,
+      "centsFromTarget": null,
+      "spreadCents": 0.0009085180904455812,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 329.63002190368684,
+        "inharmonicityB": 0.000059996028981292165,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.63000458797234,
+        "inharmonicityB": 0.00006000141903203384,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62999272894183,
+        "inharmonicityB": 0.00006000302873291552,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.63002625855364,
+        "inharmonicityB": 0.00005999585637911297,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6300218352511,
+        "inharmonicityB": 0.00005999777908008956,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6300702245923,
+        "inharmonicityB": 0.00005999136603242898,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62993958563857,
+        "inharmonicityB": 0.0000600126075815456,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6300257135911,
+        "inharmonicityB": 0.000060003087763208194,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.63000391995604,
+        "inharmonicityB": 0.00005999760311796761,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62996020810095,
+        "inharmonicityB": 0.00006000251313407094,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62999626205345,
+        "inharmonicityB": 0.00005999960926349749,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6300225030274,
+        "inharmonicityB": 0.0000600011747226981,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6301316200635,
+        "inharmonicityB": 0.00005998222048190849,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62984422888684,
+        "inharmonicityB": 0.000060016566033116804,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.630112347879,
+        "inharmonicityB": 0.000059989016938115174,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62995705558353,
+        "inharmonicityB": 0.00005998450744105112,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62993936442723,
+        "inharmonicityB": 0.00005999852932777331,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e4",
+    "variant": "no-adaptive",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": null,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 329.62998679593153,
+      "inharmonicityB": 0.000060001201408927334,
+      "midi": 64,
+      "centsFromNearest": 0.012761920835657747,
+      "centsFromTarget": null,
+      "spreadCents": 0.000038445554813598325,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 329.6299875314693,
+        "inharmonicityB": 0.00006000173809257274,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62999091051034,
+        "inharmonicityB": 0.00006000092017649818,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.63000452812645,
+        "inharmonicityB": 0.00005999957161379033,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6299624713125,
+        "inharmonicityB": 0.000060003782649235135,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62998359040955,
+        "inharmonicityB": 0.000060001012990898955,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62998515133694,
+        "inharmonicityB": 0.00006000138982695571,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "target",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": 82.41,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997587697115,
+      "inharmonicityB": 0.0001200114667571764,
+      "midi": 40,
+      "centsFromNearest": 0.06484423080195256,
+      "centsFromTarget": -0.0005067663514902237,
+      "spreadCents": 0.00017583873241314719,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40997078764319,
+        "inharmonicityB": 0.00012001406686457846,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998081653345,
+        "inharmonicityB": 0.00012001103141301386,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099777370936,
+        "inharmonicityB": 0.00012000844097523004,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997915789535,
+        "inharmonicityB": 0.0001200096360962069,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997582525269,
+        "inharmonicityB": 0.00012001190210133894,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996290748703,
+        "inharmonicityB": 0.00012001632711193254,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-a2",
+    "variant": "target",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": 110.0,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 109.99999750369422,
+      "inharmonicityB": 0.0000999988962178454,
+      "midi": 45,
+      "centsFromNearest": -0.00003928808780528925,
+      "centsFromTarget": -0.000039288087416954494,
+      "spreadCents": 0.00009773008482981166,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 109.99999935447138,
+        "inharmonicityB": 0.00009999835780954416,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999848787256,
+        "inharmonicityB": 0.00009999943462614665,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00000260434447,
+        "inharmonicityB": 0.00009999828325204497,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999314484944,
+        "inharmonicityB": 0.00010000250276841162,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.9999874829417,
+        "inharmonicityB": 0.00010000724452239037,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999902758364,
+        "inharmonicityB": 0.00009999788579650271,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "ref432",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 432.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997587697115,
+      "inharmonicityB": 0.0001200114667571764,
+      "midi": 40,
+      "centsFromNearest": 31.831497864230585,
+      "centsFromTarget": null,
+      "spreadCents": 0.00017583873241314719,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40997078764319,
+        "inharmonicityB": 0.00012001406686457846,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998081653345,
+        "inharmonicityB": 0.00012001103141301386,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099777370936,
+        "inharmonicityB": 0.00012000844097523004,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997915789535,
+        "inharmonicityB": 0.0001200096360962069,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997582525269,
+        "inharmonicityB": 0.00012001190210133894,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996290748703,
+        "inharmonicityB": 0.00012001632711193254,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-g3",
+    "variant": "adaptive-min-midi-60",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": 60.0,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 195.9999870619085,
+      "inharmonicityB": 0.00008000320426808541,
+      "midi": 55,
+      "centsFromNearest": 0.020042428733546558,
+      "centsFromTarget": null,
+      "spreadCents": 0.00014281078573663678,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 195.999989139809,
+        "inharmonicityB": 0.00008000271991976045,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99999540508372,
+        "inharmonicityB": 0.00008000117096236103,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99997468248137,
+        "inharmonicityB": 0.00008000544453408363,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.9999983190162,
+        "inharmonicityB": 0.00007999948941118998,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99997923689884,
+        "inharmonicityB": 0.00008000415809907932,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99998446584283,
+        "inharmonicityB": 0.00008000368861641037,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e4",
+    "variant": "adaptive-min-midi-80",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": 80.0,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 329.62998679593153,
+      "inharmonicityB": 0.000060001201408927334,
+      "midi": 64,
+      "centsFromNearest": 0.012761920835657747,
+      "centsFromTarget": null,
+      "spreadCents": 0.000038445554813598325,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 329.6299875314693,
+        "inharmonicityB": 0.00006000173809257274,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62999091051034,
+        "inharmonicityB": 0.00006000092017649818,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.63000452812645,
+        "inharmonicityB": 0.00005999957161379033,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.6299624713125,
+        "inharmonicityB": 0.000060003782649235135,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62998359040955,
+        "inharmonicityB": 0.000060001012990898955,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 329.62998515133694,
+        "inharmonicityB": 0.00006000138982695571,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-a2",
+    "variant": "narrow-analysis",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 700.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 110.00000174466271,
+      "inharmonicityB": 0.00009999919112908703,
+      "midi": 45,
+      "centsFromNearest": 0.000027458359141974142,
+      "centsFromTarget": null,
+      "spreadCents": 0.0002129450789280229,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 110.00000905255712,
+        "inharmonicityB": 0.00009999297996421487,
+        "partials": 5,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999871564798,
+        "inharmonicityB": 0.00010000075963723004,
+        "partials": 5,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00001419757756,
+        "inharmonicityB": 0.00009999202762431336,
+        "partials": 5,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00000368809849,
+        "inharmonicityB": 0.00009999762262094403,
+        "partials": 5,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999327109927,
+        "inharmonicityB": 0.00010000301264304289,
+        "partials": 5,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999552234773,
+        "inharmonicityB": 0.00010000241596682913,
+        "partials": 5,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-a2",
+    "variant": "quiet-ok",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": -70.0,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 109.99999740977715,
+      "inharmonicityB": 0.00009999960941378184,
+      "midi": 45,
+      "centsFromNearest": -0.000040766200015696086,
+      "centsFromTarget": null,
+      "spreadCents": 0.00016793868341871367,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 110.0000026855613,
+        "inharmonicityB": 0.00009999766197296605,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999670391993,
+        "inharmonicityB": 0.00010000079990775388,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.0000088854747,
+        "inharmonicityB": 0.00009999679940361813,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999201499094,
+        "inharmonicityB": 0.00010000331807815237,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99998987160289,
+        "inharmonicityB": 0.00010000568635633382,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99999823463673,
+        "inharmonicityB": 0.00009999841891980981,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-a2",
+    "variant": "too-quiet",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": -5.0,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "tooQuiet"
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "negative-attack",
+    "sampleRate": 16000,
+    "attackIndex": -100,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997443530512,
+      "inharmonicityB": 0.00012001185080047028,
+      "midi": 40,
+      "centsFromNearest": 0.06481394488986325,
+      "centsFromTarget": null,
+      "spreadCents": 0.00019915376722163056,
+      "fromLateReadings": false,
+      "attackIndex": -100,
+      "readings": [
+       {
+        "f0Hz": 82.40997939968638,
+        "inharmonicityB": 0.00012000941710690053,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997435746016,
+        "inharmonicityB": 0.0001200115028111396,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998588765895,
+        "inharmonicityB": 0.00012000529277408258,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997406447912,
+        "inharmonicityB": 0.00012001219878980096,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996991959504,
+        "inharmonicityB": 0.00012001544194662774,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996404861164,
+        "inharmonicityB": 0.00012001787208529908,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "late-attack",
+    "sampleRate": 16000,
+    "attackIndex": 20000,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "insufficientSamples"
+    }
+   },
+   {
+    "input": "gtr-e4-glide",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 330.2003282307396,
+      "inharmonicityB": 0.00010002141002383082,
+      "midi": 64,
+      "centsFromNearest": 3.005636709872306,
+      "centsFromTarget": null,
+      "spreadCents": 6.625239098193687,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 331.4862733978936,
+        "inharmonicityB": 0.0001000524235519919,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.3096737760966,
+        "inharmonicityB": 0.00010004207845892165,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.1497967753355,
+        "inharmonicityB": 0.00010003967766219236,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.00515334910307,
+        "inharmonicityB": 0.0001000406344749264,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.8742944113147,
+        "inharmonicityB": 0.00010003699430239952,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.7558402000507,
+        "inharmonicityB": 0.00010003562913694401,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.6487725611552,
+        "inharmonicityB": 0.00010002640463556913,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.55182229733333,
+        "inharmonicityB": 0.00010002220221654723,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.46408137054186,
+        "inharmonicityB": 0.00010002141002383082,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.3847285656631,
+        "inharmonicityB": 0.00010001746755609629,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.3129238390756,
+        "inharmonicityB": 0.00010001318628754413,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.2478686501957,
+        "inharmonicityB": 0.00010001930456201908,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.1890878524576,
+        "inharmonicityB": 0.00010001807294600257,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.1358908024397,
+        "inharmonicityB": 0.00010001321540524933,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.0877229503634,
+        "inharmonicityB": 0.00010001317921743486,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.04421164105486,
+        "inharmonicityB": 0.00010000470502415219,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.0047682186037,
+        "inharmonicityB": 0.00010001616949660389,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e4-glide",
+    "variant": "strict",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 330.2003282307396,
+      "inharmonicityB": 0.00010002141002383082,
+      "midi": 64,
+      "centsFromNearest": 3.005636709872306,
+      "centsFromTarget": null,
+      "spreadCents": 6.625239098193687,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 331.4862733978936,
+        "inharmonicityB": 0.0001000524235519919,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.3096737760966,
+        "inharmonicityB": 0.00010004207845892165,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.1497967753355,
+        "inharmonicityB": 0.00010003967766219236,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.00515334910307,
+        "inharmonicityB": 0.0001000406344749264,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.8742944113147,
+        "inharmonicityB": 0.00010003699430239952,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.7558402000507,
+        "inharmonicityB": 0.00010003562913694401,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.6487725611552,
+        "inharmonicityB": 0.00010002640463556913,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.55182229733333,
+        "inharmonicityB": 0.00010002220221654723,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.46408137054186,
+        "inharmonicityB": 0.00010002141002383082,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.3847285656631,
+        "inharmonicityB": 0.00010001746755609629,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.3129238390756,
+        "inharmonicityB": 0.00010001318628754413,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.2478686501957,
+        "inharmonicityB": 0.00010001930456201908,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.1890878524576,
+        "inharmonicityB": 0.00010001807294600257,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.1358908024397,
+        "inharmonicityB": 0.00010001321540524933,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.0877229503634,
+        "inharmonicityB": 0.00010001317921743486,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.04421164105486,
+        "inharmonicityB": 0.00010000470502415219,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.0047682186037,
+        "inharmonicityB": 0.00010001616949660389,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e4-glide",
+    "variant": "strict-no-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": null,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "unstable"
+    }
+   },
+   {
+    "input": "gtr-e4-glide",
+    "variant": "strict-wide-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread-wide-late",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.4,
+     "lateFractionOpen": 0.7,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 330.3066548526109,
+      "inharmonicityB": 0.00010002141002383082,
+      "midi": 64,
+      "centsFromNearest": 3.5630154338235798,
+      "centsFromTarget": null,
+      "spreadCents": 6.625239098193687,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 331.4862733978936,
+        "inharmonicityB": 0.0001000524235519919,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.3096737760966,
+        "inharmonicityB": 0.00010004207845892165,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.1497967753355,
+        "inharmonicityB": 0.00010003967766219236,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.00515334910307,
+        "inharmonicityB": 0.0001000406344749264,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.8742944113147,
+        "inharmonicityB": 0.00010003699430239952,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.7558402000507,
+        "inharmonicityB": 0.00010003562913694401,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.6487725611552,
+        "inharmonicityB": 0.00010002640463556913,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.55182229733333,
+        "inharmonicityB": 0.00010002220221654723,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.46408137054186,
+        "inharmonicityB": 0.00010002141002383082,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.3847285656631,
+        "inharmonicityB": 0.00010001746755609629,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.3129238390756,
+        "inharmonicityB": 0.00010001318628754413,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.2478686501957,
+        "inharmonicityB": 0.00010001930456201908,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.1890878524576,
+        "inharmonicityB": 0.00010001807294600257,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.1358908024397,
+        "inharmonicityB": 0.00010001321540524933,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.0877229503634,
+        "inharmonicityB": 0.00010001317921743486,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.04421164105486,
+        "inharmonicityB": 0.00010000470502415219,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.0047682186037,
+        "inharmonicityB": 0.00010001616949660389,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e4-glide",
+    "variant": "strict-five",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-five-readings",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1000,
+     "readingHopMs": 60,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 330.44003973196817,
+      "inharmonicityB": 0.00010003008178284143,
+      "midi": 64,
+      "centsFromNearest": 4.26198358547083,
+      "centsFromTarget": null,
+      "spreadCents": 6.128169905337248,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 331.4862733978936,
+        "inharmonicityB": 0.0001000524235519919,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.4314112866077,
+        "inharmonicityB": 0.00010005011359788817,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.3781848729289,
+        "inharmonicityB": 0.00010004716135891985,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.32654741204715,
+        "inharmonicityB": 0.00010004360169977525,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.276405977011,
+        "inharmonicityB": 0.00010004337020906205,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.227714301721,
+        "inharmonicityB": 0.00010004484602132044,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.1804864333905,
+        "inharmonicityB": 0.00010004139117037558,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.13470124877296,
+        "inharmonicityB": 0.00010003681569613667,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.0902122779898,
+        "inharmonicityB": 0.00010004074601747903,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.0470440451792,
+        "inharmonicityB": 0.00010004161997928129,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 331.00515334910307,
+        "inharmonicityB": 0.0001000406344749264,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.96453419206864,
+        "inharmonicityB": 0.00010003428688124063,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.9250874110204,
+        "inharmonicityB": 0.0001000344661801148,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.8868123147178,
+        "inharmonicityB": 0.00010003521846418164,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.84970027857156,
+        "inharmonicityB": 0.0001000301634353582,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.8136543946981,
+        "inharmonicityB": 0.00010002815434490976,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.7786461436838,
+        "inharmonicityB": 0.00010003013146743347,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.74463037065243,
+        "inharmonicityB": 0.00010003588738783196,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.7117186466823,
+        "inharmonicityB": 0.00010003245252387142,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.67980775633964,
+        "inharmonicityB": 0.00010002460926830332,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.6487725611552,
+        "inharmonicityB": 0.00010002640463556913,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.6186352095971,
+        "inharmonicityB": 0.00010002906467442108,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.5894842923858,
+        "inharmonicityB": 0.00010001884415279906,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.56110000979396,
+        "inharmonicityB": 0.00010001977680856335,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.533516089337,
+        "inharmonicityB": 0.00010003003209824938,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.5068189844835,
+        "inharmonicityB": 0.0001000283777473991,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.48094958353744,
+        "inharmonicityB": 0.00010001834369907849,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.45576203631094,
+        "inharmonicityB": 0.00010002527595001942,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.4313539924579,
+        "inharmonicityB": 0.00010002616738534265,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.40769757124593,
+        "inharmonicityB": 0.00010002143569951726,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.3847285656631,
+        "inharmonicityB": 0.00010001746755609629,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.36244650777326,
+        "inharmonicityB": 0.00010001500553155557,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.3407748751375,
+        "inharmonicityB": 0.00010001994475004982,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.3197727962736,
+        "inharmonicityB": 0.00010001668844409218,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.29939174702736,
+        "inharmonicityB": 0.00010001424103522625,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.279539301897,
+        "inharmonicityB": 0.00010002646701691374,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.2602943699309,
+        "inharmonicityB": 0.0001000307294149196,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 330.2417580543303,
+        "inharmonicityB": 0.00010001369573169549,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-d3-beat",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 146.8790926355621,
+      "inharmonicityB": 0.00009054385715488624,
+      "midi": 50,
+      "centsFromNearest": 0.5506332499038535,
+      "centsFromTarget": null,
+      "spreadCents": 4.010024853104142,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 147.03794880310173,
+        "inharmonicityB": 0.000023593159972658864,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.866284396352,
+        "inharmonicityB": 0.00011737909810027934,
+        "partials": 6,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 146.84663496356967,
+        "inharmonicityB": 0.00009054385715488624,
+        "partials": 6,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 146.74335893397614,
+        "inharmonicityB": 0.00013258609512069392,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.97851985026475,
+        "inharmonicityB": 0.00007754750499760905,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.9611649339757,
+        "inharmonicityB": 0.00006912327695650732,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.68904930515257,
+        "inharmonicityB": 0.0001543260925934286,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 147.14239715499954,
+        "inharmonicityB": 0.000014762921039170501,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.6977617055254,
+        "inharmonicityB": 0.0001489506046917558,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-d3-beat",
+    "variant": "strict",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 146.8790926355621,
+      "inharmonicityB": 0.00009054385715488624,
+      "midi": 50,
+      "centsFromNearest": 0.5506332499038535,
+      "centsFromTarget": null,
+      "spreadCents": 4.010024853104142,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 147.03794880310173,
+        "inharmonicityB": 0.000023593159972658864,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.866284396352,
+        "inharmonicityB": 0.00011737909810027934,
+        "partials": 6,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 146.84663496356967,
+        "inharmonicityB": 0.00009054385715488624,
+        "partials": 6,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 146.74335893397614,
+        "inharmonicityB": 0.00013258609512069392,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.97851985026475,
+        "inharmonicityB": 0.00007754750499760905,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.9611649339757,
+        "inharmonicityB": 0.00006912327695650732,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.68904930515257,
+        "inharmonicityB": 0.0001543260925934286,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 147.14239715499954,
+        "inharmonicityB": 0.000014762921039170501,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.6977617055254,
+        "inharmonicityB": 0.0001489506046917558,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-d3-beat",
+    "variant": "strict-no-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": null,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "unstable"
+    }
+   },
+   {
+    "input": "gtr-d3-beat",
+    "variant": "strict-wide-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread-wide-late",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.4,
+     "lateFractionOpen": 0.7,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 146.84544494701353,
+      "inharmonicityB": 0.00009054385715488624,
+      "midi": 50,
+      "centsFromNearest": 0.1539893411461435,
+      "centsFromTarget": null,
+      "spreadCents": 4.010024853104142,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 147.03794880310173,
+        "inharmonicityB": 0.000023593159972658864,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.866284396352,
+        "inharmonicityB": 0.00011737909810027934,
+        "partials": 6,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 146.84663496356967,
+        "inharmonicityB": 0.00009054385715488624,
+        "partials": 6,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 146.74335893397614,
+        "inharmonicityB": 0.00013258609512069392,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.97851985026475,
+        "inharmonicityB": 0.00007754750499760905,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.9611649339757,
+        "inharmonicityB": 0.00006912327695650732,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.68904930515257,
+        "inharmonicityB": 0.0001543260925934286,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 147.14239715499954,
+        "inharmonicityB": 0.000014762921039170501,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.6977617055254,
+        "inharmonicityB": 0.0001489506046917558,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-d3-beat",
+    "variant": "strict-five",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-five-readings",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1000,
+     "readingHopMs": 60,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 146.89030559868706,
+      "inharmonicityB": 0.00009294554950234885,
+      "midi": 50,
+      "centsFromNearest": 0.682793125500325,
+      "centsFromTarget": null,
+      "spreadCents": 4.045905623296164,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 147.03794880310173,
+        "inharmonicityB": 0.000023593159972658864,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.81630000986024,
+        "inharmonicityB": 0.00009452579207910065,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.74302888056062,
+        "inharmonicityB": 0.0001331515093596022,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.80880516482176,
+        "inharmonicityB": 0.00012988560580165918,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.95674716067492,
+        "inharmonicityB": 0.00009136530692559707,
+        "partials": 6,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 147.06534385038003,
+        "inharmonicityB": 0.00004049692213427411,
+        "partials": 6,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 146.9959651088601,
+        "inharmonicityB": 0.00004809927661958346,
+        "partials": 6,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 146.7779440469182,
+        "inharmonicityB": 0.00011157571179792498,
+        "partials": 6,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 146.69432534994422,
+        "inharmonicityB": 0.00014272085764518655,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.72205244550608,
+        "inharmonicityB": 0.00014560103850616622,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.74291628824403,
+        "inharmonicityB": 0.0001328052453586961,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.86901784237844,
+        "inharmonicityB": 0.00008111160983754182,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 147.1241606222944,
+        "inharmonicityB": 0.000019921181712638962,
+        "partials": 5,
+        "fundamentalFound": false
+       },
+       {
+        "f0Hz": 147.01895341046344,
+        "inharmonicityB": 0.00006547007123309505,
+        "partials": 6,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.8378516877986,
+        "inharmonicityB": 0.00011068731709287926,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.87605722562094,
+        "inharmonicityB": 0.00010291003127878557,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.93339183868972,
+        "inharmonicityB": 0.00009105680522893933,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.95411296864503,
+        "inharmonicityB": 0.00006180985159042905,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997587697115,
+      "inharmonicityB": 0.0001200114667571764,
+      "midi": 40,
+      "centsFromNearest": 0.06484423080195256,
+      "centsFromTarget": null,
+      "spreadCents": 0.00017583873241314719,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40997078764319,
+        "inharmonicityB": 0.00012001406686457846,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998081653345,
+        "inharmonicityB": 0.00012001103141301386,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099777370936,
+        "inharmonicityB": 0.00012000844097523004,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997915789535,
+        "inharmonicityB": 0.0001200096360962069,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997582525269,
+        "inharmonicityB": 0.00012001190210133894,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996290748703,
+        "inharmonicityB": 0.00012001632711193254,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "strict",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997587697115,
+      "inharmonicityB": 0.0001200114667571764,
+      "midi": 40,
+      "centsFromNearest": 0.06484423080195256,
+      "centsFromTarget": null,
+      "spreadCents": 0.00017583873241314719,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40997078764319,
+        "inharmonicityB": 0.00012001406686457846,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998081653345,
+        "inharmonicityB": 0.00012001103141301386,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099777370936,
+        "inharmonicityB": 0.00012000844097523004,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997915789535,
+        "inharmonicityB": 0.0001200096360962069,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997582525269,
+        "inharmonicityB": 0.00012001190210133894,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996290748703,
+        "inharmonicityB": 0.00012001632711193254,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "strict-no-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": null,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997587697115,
+      "inharmonicityB": 0.0001200114667571764,
+      "midi": 40,
+      "centsFromNearest": 0.06484423080195256,
+      "centsFromTarget": null,
+      "spreadCents": 0.00017583873241314719,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40997078764319,
+        "inharmonicityB": 0.00012001406686457846,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998081653345,
+        "inharmonicityB": 0.00012001103141301386,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099777370936,
+        "inharmonicityB": 0.00012000844097523004,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997915789535,
+        "inharmonicityB": 0.0001200096360962069,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997582525269,
+        "inharmonicityB": 0.00012001190210133894,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996290748703,
+        "inharmonicityB": 0.00012001632711193254,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "strict-wide-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread-wide-late",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.4,
+     "lateFractionOpen": 0.7,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997587697115,
+      "inharmonicityB": 0.0001200114667571764,
+      "midi": 40,
+      "centsFromNearest": 0.06484423080195256,
+      "centsFromTarget": null,
+      "spreadCents": 0.00017583873241314719,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40997078764319,
+        "inharmonicityB": 0.00012001406686457846,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998081653345,
+        "inharmonicityB": 0.00012001103141301386,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099777370936,
+        "inharmonicityB": 0.00012000844097523004,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997915789535,
+        "inharmonicityB": 0.0001200096360962069,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997582525269,
+        "inharmonicityB": 0.00012001190210133894,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996290748703,
+        "inharmonicityB": 0.00012001632711193254,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2",
+    "variant": "strict-five",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-five-readings",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1000,
+     "readingHopMs": 60,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40997725873268,
+      "inharmonicityB": 0.00012001024042045978,
+      "midi": 40,
+      "centsFromNearest": 0.06487325826611823,
+      "centsFromTarget": null,
+      "spreadCents": 0.000272048536159328,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40997078764319,
+        "inharmonicityB": 0.00012001406686457846,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997199223136,
+        "inharmonicityB": 0.00012001232915999676,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997435783972,
+        "inharmonicityB": 0.00012001024042045978,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997403658027,
+        "inharmonicityB": 0.00012001143137536365,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40998191563055,
+        "inharmonicityB": 0.00012000975148630452,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099837376621,
+        "inharmonicityB": 0.00012000853874127444,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997947550655,
+        "inharmonicityB": 0.00012000793893483234,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4099871377681,
+        "inharmonicityB": 0.00012000418629622042,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997986760611,
+        "inharmonicityB": 0.00012001067870741324,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40996681549032,
+        "inharmonicityB": 0.0001200163882408784,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40997915789535,
+        "inharmonicityB": 0.0001200096360962069,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-g3",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 196.00001789485498,
+      "inharmonicityB": 0.0000799942865652841,
+      "midi": 55,
+      "centsFromNearest": 0.02031477080493005,
+      "centsFromTarget": null,
+      "spreadCents": 0.00027413755128938554,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 196.00001765311316,
+        "inharmonicityB": 0.00007999515919185559,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000256818944,
+        "inharmonicityB": 0.0000799934139387126,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000718348568,
+        "inharmonicityB": 0.0000799963570214764,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003318691685,
+        "inharmonicityB": 0.00007999113374214912,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000211827153,
+        "inharmonicityB": 0.00007999158982908544,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99998564613784,
+        "inharmonicityB": 0.00007999997430174833,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001263909624,
+        "inharmonicityB": 0.00007999543456865281,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000440418565,
+        "inharmonicityB": 0.00007998963456075191,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000646609317,
+        "inharmonicityB": 0.00007999982062275541,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000215069448,
+        "inharmonicityB": 0.00007999779939587901,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000030040346,
+        "inharmonicityB": 0.00007999184876251687,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000022764197,
+        "inharmonicityB": 0.0000799900172377691,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-g3",
+    "variant": "strict",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 196.00001789485498,
+      "inharmonicityB": 0.0000799942865652841,
+      "midi": 55,
+      "centsFromNearest": 0.02031477080493005,
+      "centsFromTarget": null,
+      "spreadCents": 0.00027413755128938554,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 196.00001765311316,
+        "inharmonicityB": 0.00007999515919185559,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000256818944,
+        "inharmonicityB": 0.0000799934139387126,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000718348568,
+        "inharmonicityB": 0.0000799963570214764,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003318691685,
+        "inharmonicityB": 0.00007999113374214912,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000211827153,
+        "inharmonicityB": 0.00007999158982908544,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99998564613784,
+        "inharmonicityB": 0.00007999997430174833,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001263909624,
+        "inharmonicityB": 0.00007999543456865281,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000440418565,
+        "inharmonicityB": 0.00007998963456075191,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000646609317,
+        "inharmonicityB": 0.00007999982062275541,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000215069448,
+        "inharmonicityB": 0.00007999779939587901,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000030040346,
+        "inharmonicityB": 0.00007999184876251687,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000022764197,
+        "inharmonicityB": 0.0000799900172377691,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-g3",
+    "variant": "strict-no-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": null,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 196.00001789485498,
+      "inharmonicityB": 0.0000799942865652841,
+      "midi": 55,
+      "centsFromNearest": 0.02031477080493005,
+      "centsFromTarget": null,
+      "spreadCents": 0.00027413755128938554,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 196.00001765311316,
+        "inharmonicityB": 0.00007999515919185559,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000256818944,
+        "inharmonicityB": 0.0000799934139387126,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000718348568,
+        "inharmonicityB": 0.0000799963570214764,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003318691685,
+        "inharmonicityB": 0.00007999113374214912,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000211827153,
+        "inharmonicityB": 0.00007999158982908544,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99998564613784,
+        "inharmonicityB": 0.00007999997430174833,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001263909624,
+        "inharmonicityB": 0.00007999543456865281,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000440418565,
+        "inharmonicityB": 0.00007998963456075191,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000646609317,
+        "inharmonicityB": 0.00007999982062275541,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000215069448,
+        "inharmonicityB": 0.00007999779939587901,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000030040346,
+        "inharmonicityB": 0.00007999184876251687,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000022764197,
+        "inharmonicityB": 0.0000799900172377691,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-g3",
+    "variant": "strict-wide-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread-wide-late",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.4,
+     "lateFractionOpen": 0.7,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 196.00001789485498,
+      "inharmonicityB": 0.0000799942865652841,
+      "midi": 55,
+      "centsFromNearest": 0.02031477080493005,
+      "centsFromTarget": null,
+      "spreadCents": 0.00027413755128938554,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 196.00001765311316,
+        "inharmonicityB": 0.00007999515919185559,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000256818944,
+        "inharmonicityB": 0.0000799934139387126,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000718348568,
+        "inharmonicityB": 0.0000799963570214764,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003318691685,
+        "inharmonicityB": 0.00007999113374214912,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000211827153,
+        "inharmonicityB": 0.00007999158982908544,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99998564613784,
+        "inharmonicityB": 0.00007999997430174833,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001263909624,
+        "inharmonicityB": 0.00007999543456865281,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000440418565,
+        "inharmonicityB": 0.00007998963456075191,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000646609317,
+        "inharmonicityB": 0.00007999982062275541,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000215069448,
+        "inharmonicityB": 0.00007999779939587901,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000030040346,
+        "inharmonicityB": 0.00007999184876251687,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000022764197,
+        "inharmonicityB": 0.0000799900172377691,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-g3",
+    "variant": "strict-five",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-five-readings",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1000,
+     "readingHopMs": 60,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 196.00002216053772,
+      "inharmonicityB": 0.000079994664343485,
+      "midi": 55,
+      "centsFromNearest": 0.020352448838423243,
+      "centsFromTarget": null,
+      "spreadCents": 0.00041160747317764467,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 196.00001765311316,
+        "inharmonicityB": 0.00007999515919185559,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001734472127,
+        "inharmonicityB": 0.00007999503509895466,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.000031438423,
+        "inharmonicityB": 0.00007999225239007118,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000321092334,
+        "inharmonicityB": 0.00007999226549494131,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001557050737,
+        "inharmonicityB": 0.00007999565963486144,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001695969357,
+        "inharmonicityB": 0.00007999519207658971,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001592988448,
+        "inharmonicityB": 0.00007999514510570062,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00000199385366,
+        "inharmonicityB": 0.00007999686832289236,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001417437804,
+        "inharmonicityB": 0.000079994664343485,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.0000379681505,
+        "inharmonicityB": 0.00007999052302006074,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003580164383,
+        "inharmonicityB": 0.00007999127643699325,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00002251409506,
+        "inharmonicityB": 0.00007999587737520329,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001874416762,
+        "inharmonicityB": 0.00007999523644241832,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00002058078115,
+        "inharmonicityB": 0.00007999209900261922,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00002204953984,
+        "inharmonicityB": 0.00007999224666957964,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001137651873,
+        "inharmonicityB": 0.00007999635011382065,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99998640977253,
+        "inharmonicityB": 0.00008000018345936656,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 195.99999136840228,
+        "inharmonicityB": 0.00007999902626100101,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00002472359841,
+        "inharmonicityB": 0.00007999537783004128,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003425261008,
+        "inharmonicityB": 0.00007999434700916414,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00002237924912,
+        "inharmonicityB": 0.00007999308126663997,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00001854276056,
+        "inharmonicityB": 0.00007999077753632622,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003065858428,
+        "inharmonicityB": 0.00007999048648381462,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00004754785752,
+        "inharmonicityB": 0.00007998916725921861,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003761039915,
+        "inharmonicityB": 0.00007998909025893216,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00003664457608,
+        "inharmonicityB": 0.0000799889720303464,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 196.00002562456646,
+        "inharmonicityB": 0.00007999581350590756,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2-hp",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "noPitch"
+    }
+   },
+   {
+    "input": "gtr-e2-hp",
+    "variant": "strict-wide-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread-wide-late",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.4,
+     "lateFractionOpen": 0.7,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "noPitch"
+    }
+   },
+   {
+    "input": "gtr-e2-hp",
+    "variant": "strict-five",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-five-readings",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1000,
+     "readingHopMs": 60,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "noPitch"
+    }
+   },
+   {
+    "input": "gtr-a2-noisy",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 110.00176628893158,
+      "inharmonicityB": 0.00009890255148364908,
+      "midi": 45,
+      "centsFromNearest": 0.027798499898779028,
+      "centsFromTarget": null,
+      "spreadCents": 0.05626039626249475,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 110.01374148285325,
+        "inharmonicityB": 0.00009384568885415713,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00413533598828,
+        "inharmonicityB": 0.00009691756980884107,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99236989387013,
+        "inharmonicityB": 0.00010088753315845708,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.0005605589741,
+        "inharmonicityB": 0.00010586604263407844,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00155443116944,
+        "inharmonicityB": 0.000090760908466835,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00081486603109,
+        "inharmonicityB": 0.00010306077914821828,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-a2-noisy",
+    "variant": "strict-wide-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread-wide-late",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.4,
+     "lateFractionOpen": 0.7,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 110.0009766179171,
+      "inharmonicityB": 0.00009890255148364908,
+      "midi": 45,
+      "centsFromNearest": 0.015370424414129502,
+      "centsFromTarget": null,
+      "spreadCents": 0.05626039626249475,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 110.01374148285325,
+        "inharmonicityB": 0.00009384568885415713,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00413533598828,
+        "inharmonicityB": 0.00009691756980884107,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99236989387013,
+        "inharmonicityB": 0.00010088753315845708,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.0005605589741,
+        "inharmonicityB": 0.00010586604263407844,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00155443116944,
+        "inharmonicityB": 0.000090760908466835,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00081486603109,
+        "inharmonicityB": 0.00010306077914821828,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-a2-noisy",
+    "variant": "strict-five",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-five-readings",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1000,
+     "readingHopMs": 60,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 109.99794859230657,
+      "inharmonicityB": 0.00010004625855217489,
+      "midi": 45,
+      "centsFromNearest": -0.03228636330732115,
+      "centsFromTarget": null,
+      "spreadCents": 0.43878526954298325,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 110.01374148285325,
+        "inharmonicityB": 0.00009384568885415713,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99707939328022,
+        "inharmonicityB": 0.00010099458327983679,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.98586177913786,
+        "inharmonicityB": 0.00010888565626013066,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00109671752281,
+        "inharmonicityB": 0.00009895399999099661,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00682804349218,
+        "inharmonicityB": 0.00009723354852699825,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99910666088478,
+        "inharmonicityB": 0.00010304513148836861,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99024303472,
+        "inharmonicityB": 0.00010299754652851224,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99448034106209,
+        "inharmonicityB": 0.000099097933824513,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00653292139667,
+        "inharmonicityB": 0.00009451956343595265,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.01653688287334,
+        "inharmonicityB": 0.00009227410054544573,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00053876207481,
+        "inharmonicityB": 0.00010590090489335213,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.98579875578969,
+        "inharmonicityB": 0.00011687666928041216,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-d3-noisy",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 146.8333294750884,
+      "inharmonicityB": 0.00010001984430973238,
+      "midi": 50,
+      "centsFromNearest": 0.011148118994697143,
+      "centsFromTarget": null,
+      "spreadCents": 0.6546164251918696,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 146.83734746625043,
+        "inharmonicityB": 0.00010019817757498228,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.8250662376761,
+        "inharmonicityB": 0.00010131642322178241,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.84619533548508,
+        "inharmonicityB": 0.00009553481634069941,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.83557593171912,
+        "inharmonicityB": 0.00010001984430973238,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.85138660446643,
+        "inharmonicityB": 0.00009861903605085689,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.8418722884904,
+        "inharmonicityB": 0.00009774042695329364,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.79586946775962,
+        "inharmonicityB": 0.000117631929816585,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.87938314804305,
+        "inharmonicityB": 0.00007978511486517275,
+        "partials": 5,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.77614869627328,
+        "inharmonicityB": 0.0001168202079442436,
+        "partials": 5,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-d3-noisy",
+    "variant": "strict-wide-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread-wide-late",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.4,
+     "lateFractionOpen": 0.7,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 146.8341785842925,
+      "inharmonicityB": 0.00010001984430973238,
+      "midi": 50,
+      "centsFromNearest": 0.021159487124577936,
+      "centsFromTarget": null,
+      "spreadCents": 0.6546164251918696,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 146.83734746625043,
+        "inharmonicityB": 0.00010019817757498228,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.8250662376761,
+        "inharmonicityB": 0.00010131642322178241,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.84619533548508,
+        "inharmonicityB": 0.00009553481634069941,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.83557593171912,
+        "inharmonicityB": 0.00010001984430973238,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.85138660446643,
+        "inharmonicityB": 0.00009861903605085689,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.8418722884904,
+        "inharmonicityB": 0.00009774042695329364,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.79586946775962,
+        "inharmonicityB": 0.000117631929816585,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.87938314804305,
+        "inharmonicityB": 0.00007978511486517275,
+        "partials": 5,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.77614869627328,
+        "inharmonicityB": 0.0001168202079442436,
+        "partials": 5,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-d3-noisy",
+    "variant": "strict-five",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-five-readings",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1000,
+     "readingHopMs": 60,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 146.8296348947804,
+      "inharmonicityB": 0.0001002967874736244,
+      "midi": 50,
+      "centsFromNearest": -0.03241326941747502,
+      "centsFromTarget": null,
+      "spreadCents": 0.5072921390652794,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 146.83734746625043,
+        "inharmonicityB": 0.00010019817757498228,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.8344607605969,
+        "inharmonicityB": 0.00010104143103404748,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.82268321251715,
+        "inharmonicityB": 0.00009913083161243605,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.81853828533824,
+        "inharmonicityB": 0.00010149581089060678,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.83616979409834,
+        "inharmonicityB": 0.00010094044042869275,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.82458365051042,
+        "inharmonicityB": 0.00010694812024873915,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.82115627227213,
+        "inharmonicityB": 0.00010430468657460894,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.8571264970195,
+        "inharmonicityB": 0.00009199405437880556,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.84974178129409,
+        "inharmonicityB": 0.00009301175960873833,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.82074877419186,
+        "inharmonicityB": 0.00010039539737226651,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.83557593171912,
+        "inharmonicityB": 0.00010001984430973238,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.8313158496995,
+        "inharmonicityB": 0.00009611616198547388,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.81249603424908,
+        "inharmonicityB": 0.00010718421414244783,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.84143870375664,
+        "inharmonicityB": 0.00010470172279220148,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.85427950453212,
+        "inharmonicityB": 0.0000877039320243481,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.81159451519264,
+        "inharmonicityB": 0.00009733505782895284,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.80814113803382,
+        "inharmonicityB": 0.00010830356044797302,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.8546200556085,
+        "inharmonicityB": 0.00009297403043285153,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2-hp",
+    "variant": "target",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": 82.41,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.41709670452238,
+      "inharmonicityB": 0.00009755047725783111,
+      "midi": 40,
+      "centsFromNearest": 0.21442911305200596,
+      "centsFromTarget": 0.14907811589899253,
+      "spreadCents": 0.45322272613614745,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40505661174434,
+        "inharmonicityB": 0.0001025478157239309,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.41934066979725,
+        "inharmonicityB": 0.00009511911017858537,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.38381451962306,
+        "inharmonicityB": 0.00010630228995788291,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4173586019726,
+        "inharmonicityB": 0.00009998184433707685,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.42663239667638,
+        "inharmonicityB": 0.00009367996257950576,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.43615718982655,
+        "inharmonicityB": 0.00009462458053650988,
+        "partials": 8,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2-hp",
+    "variant": "target-wide-late",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": 82.41,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-spread-wide-late",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.4,
+     "lateFractionOpen": 0.7,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.42111045969389,
+      "inharmonicityB": 0.00009755047725783111,
+      "midi": 40,
+      "centsFromNearest": 0.2987390523372824,
+      "centsFromTarget": 0.23338805518388608,
+      "spreadCents": 0.45322272613614745,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40505661174434,
+        "inharmonicityB": 0.0001025478157239309,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.41934066979725,
+        "inharmonicityB": 0.00009511911017858537,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.38381451962306,
+        "inharmonicityB": 0.00010630228995788291,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4173586019726,
+        "inharmonicityB": 0.00009998184433707685,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.42663239667638,
+        "inharmonicityB": 0.00009367996257950576,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.43615718982655,
+        "inharmonicityB": 0.00009462458053650988,
+        "partials": 8,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-e2-hp",
+    "variant": "target-five",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": 82.41,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "strict-five-readings",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1000,
+     "readingHopMs": 60,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 0.05,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 60.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 82.40520911837858,
+      "inharmonicityB": 0.00010081360190959058,
+      "midi": 40,
+      "centsFromNearest": -0.035296721400612796,
+      "centsFromTarget": -0.10064771855402482,
+      "spreadCents": 0.49236222160755505,
+      "fromLateReadings": true,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 82.40505661174434,
+        "inharmonicityB": 0.0001025478157239309,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.40948852114524,
+        "inharmonicityB": 0.00009949867416937931,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.42374773702265,
+        "inharmonicityB": 0.0000921919580390048,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.42130736838938,
+        "inharmonicityB": 0.00009414150119330461,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.41379440901393,
+        "inharmonicityB": 0.00009902990255200474,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.41716394623835,
+        "inharmonicityB": 0.00010081360190959058,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.39787011682687,
+        "inharmonicityB": 0.00010511282184212653,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.38455491093647,
+        "inharmonicityB": 0.00010424398570856757,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.39796405346571,
+        "inharmonicityB": 0.00010235925108725449,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.4078399113948,
+        "inharmonicityB": 0.00010528353246627063,
+        "partials": 8,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 82.41741238143645,
+        "inharmonicityB": 0.00009986215333572443,
+        "partials": 8,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-a2-noisy",
+    "variant": "narrow-300",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 300.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 109.99842408085142,
+      "inharmonicityB": 0.0001,
+      "midi": 45,
+      "centsFromNearest": -0.024802767566001194,
+      "centsFromTarget": null,
+      "spreadCents": 0.2646415326093028,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 110.00343497478086,
+        "inharmonicityB": 0.0001,
+        "partials": 2,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.99476832835684,
+        "inharmonicityB": 0.0001,
+        "partials": 2,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.98933963128184,
+        "inharmonicityB": 0.0001,
+        "partials": 2,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00871984366975,
+        "inharmonicityB": 0.0001,
+        "partials": 2,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 110.00615421062064,
+        "inharmonicityB": 0.0001,
+        "partials": 2,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 109.98673387796603,
+        "inharmonicityB": 0.0001,
+        "partials": 2,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "gtr-d3-noisy",
+    "variant": "narrow-500",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 500.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 146.83334817119115,
+      "inharmonicityB": 0.0001,
+      "midi": 50,
+      "centsFromNearest": 0.011368554829971345,
+      "centsFromTarget": null,
+      "spreadCents": 0.5229928183551172,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 146.8389859130753,
+        "inharmonicityB": 0.0001,
+        "partials": 3,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.83125082028403,
+        "inharmonicityB": 0.0001,
+        "partials": 3,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.83836065800932,
+        "inharmonicityB": 0.0001,
+        "partials": 3,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.83086646992658,
+        "inharmonicityB": 0.0001,
+        "partials": 3,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.85002351939613,
+        "inharmonicityB": 0.0001,
+        "partials": 3,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.83828575754586,
+        "inharmonicityB": 0.0001,
+        "partials": 3,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.8056679290554,
+        "inharmonicityB": 0.0001,
+        "partials": 3,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.88032699104937,
+        "inharmonicityB": 0.0001,
+        "partials": 3,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 146.77924634769863,
+        "inharmonicityB": 0.0001,
+        "partials": 3,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "uke-a4",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "ukulele",
+     "minHz": 150.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 300,
+     "defaultB": 0.00003,
+     "maxB": 0.0005,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 439.99997869124974,
+      "inharmonicityB": 0.000030001353682298366,
+      "midi": 69,
+      "centsFromNearest": -0.00008384189698062983,
+      "centsFromTarget": null,
+      "spreadCents": 0.00019174896230959038,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 439.99998954998455,
+        "inharmonicityB": 0.000030000723283301955,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999697612574,
+        "inharmonicityB": 0.00003000251221128275,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.999986093747,
+        "inharmonicityB": 0.000030001353682298366,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999713994931,
+        "inharmonicityB": 0.000030001995753929825,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.99997263839765,
+        "inharmonicityB": 0.000030001323966457223,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999639129111,
+        "inharmonicityB": 0.00003000309213378419,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999604121503,
+        "inharmonicityB": 0.000030003937795343125,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 440.00002463830214,
+        "inharmonicityB": 0.000029997483776789974,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.99995163344005,
+        "inharmonicityB": 0.000030005826735823943,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 440.0000091459079,
+        "inharmonicityB": 0.000029999650321005534,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999853074006,
+        "inharmonicityB": 0.00002999971101212975,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "uke-a4",
+    "variant": "target",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": 440.0,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "ukulele",
+     "minHz": 150.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 300,
+     "defaultB": 0.00003,
+     "maxB": 0.0005,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 439.99997869124974,
+      "inharmonicityB": 0.000030001353682298366,
+      "midi": 69,
+      "centsFromNearest": -0.00008384189698062983,
+      "centsFromTarget": -0.00008384189740747717,
+      "spreadCents": 0.00019174896230959038,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 439.99998954998455,
+        "inharmonicityB": 0.000030000723283301955,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999697612574,
+        "inharmonicityB": 0.00003000251221128275,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.999986093747,
+        "inharmonicityB": 0.000030001353682298366,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999713994931,
+        "inharmonicityB": 0.000030001995753929825,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.99997263839765,
+        "inharmonicityB": 0.000030001323966457223,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999639129111,
+        "inharmonicityB": 0.00003000309213378419,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999604121503,
+        "inharmonicityB": 0.000030003937795343125,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 440.00002463830214,
+        "inharmonicityB": 0.000029997483776789974,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.99995163344005,
+        "inharmonicityB": 0.000030005826735823943,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 440.0000091459079,
+        "inharmonicityB": 0.000029999650321005534,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999853074006,
+        "inharmonicityB": 0.00002999971101212975,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "uke-a4",
+    "variant": "wrong-profile-guitar",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 439.9999854541612,
+      "inharmonicityB": 0.000030000919665000483,
+      "midi": 69,
+      "centsFromNearest": -0.000057232389849559695,
+      "centsFromTarget": null,
+      "spreadCents": 0.00024466210093224215,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 439.99998954998455,
+        "inharmonicityB": 0.000030000723283301955,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.99998062211927,
+        "inharmonicityB": 0.000030001670698703718,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999860230804,
+        "inharmonicityB": 0.000030000374967419318,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999762463461,
+        "inharmonicityB": 0.000030000919665000483,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999713994931,
+        "inharmonicityB": 0.000030001995753929825,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.99995900099907,
+        "inharmonicityB": 0.000030002701360753988,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 440.00001043419684,
+        "inharmonicityB": 0.000029998620358154355,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999947902033,
+        "inharmonicityB": 0.000029999971680158588,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.9999604121503,
+        "inharmonicityB": 0.000030003937795343125,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.99995755474146,
+        "inharmonicityB": 0.00003000681814160568,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 440.00003117432084,
+        "inharmonicityB": 0.00002999784180516767,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.99997042731553,
+        "inharmonicityB": 0.000030003459853338165,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 440.0000091459079,
+        "inharmonicityB": 0.000029999650321005534,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 440.00002118284095,
+        "inharmonicityB": 0.000029999374094318747,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 439.99998166946386,
+        "inharmonicityB": 0.000030001649361971373,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "bass-e1",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "bass",
+     "minHz": 28.0,
+     "maxHz": 500.0,
+     "readingWindowMs": 600,
+     "defaultB": 0.0002,
+     "maxB": 0.002,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1800,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 41.199999429883725,
+      "inharmonicityB": 0.00019999865927274843,
+      "midi": 28,
+      "centsFromNearest": -0.14476143098889338,
+      "centsFromTarget": null,
+      "spreadCents": 0.0003241895111396398,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 41.20000120420098,
+        "inharmonicityB": 0.0001999973142723516,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.199995348103464,
+        "inharmonicityB": 0.00020000586006988942,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.20000156534102,
+        "inharmonicityB": 0.0001999955678702885,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.20000306318255,
+        "inharmonicityB": 0.00019999865927274843,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.19999457595291,
+        "inharmonicityB": 0.0002000015733176779,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.1999959685912,
+        "inharmonicityB": 0.00020000528263340809,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.20000416909003,
+        "inharmonicityB": 0.00019999480900736522,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "bass-e1",
+    "variant": "target",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": 41.2,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "bass",
+     "minHz": 28.0,
+     "maxHz": 500.0,
+     "readingWindowMs": 600,
+     "defaultB": 0.0002,
+     "maxB": 0.002,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1800,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "measured": {
+      "f0Hz": 41.199999429883725,
+      "inharmonicityB": 0.00019999865927274843,
+      "midi": 28,
+      "centsFromNearest": -0.14476143098889338,
+      "centsFromTarget": -0.000023956425166561333,
+      "spreadCents": 0.0003241895111396398,
+      "fromLateReadings": false,
+      "attackIndex": 0,
+      "readings": [
+       {
+        "f0Hz": 41.20000120420098,
+        "inharmonicityB": 0.0001999973142723516,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.199995348103464,
+        "inharmonicityB": 0.00020000586006988942,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.20000156534102,
+        "inharmonicityB": 0.0001999955678702885,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.20000306318255,
+        "inharmonicityB": 0.00019999865927274843,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.19999457595291,
+        "inharmonicityB": 0.0002000015733176779,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.1999959685912,
+        "inharmonicityB": 0.00020000528263340809,
+        "partials": 7,
+        "fundamentalFound": true
+       },
+       {
+        "f0Hz": 41.20000416909003,
+        "inharmonicityB": 0.00019999480900736522,
+        "partials": 7,
+        "fundamentalFound": true
+       }
+      ]
+     }
+    }
+   },
+   {
+    "input": "bass-e1",
+    "variant": "wrong-profile-ukulele",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "ukulele",
+     "minHz": 150.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 300,
+     "defaultB": 0.00003,
+     "maxB": 0.0005,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "noPitch"
+    }
+   },
+   {
+    "input": "zeros",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "noPitch"
+    }
+   },
+   {
+    "input": "short-zeros",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "insufficientSamples"
+    }
+   },
+   {
+    "input": "loud-dc",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "invalidSamples"
+    }
+   },
+   {
+    "input": "noise",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "noPitch"
+    }
+   },
+   {
+    "input": "nonfinite",
+    "variant": "default",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "invalidSamples"
+    }
+   },
+   {
+    "input": "noise",
+    "variant": "target",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": null,
+    "targetHz": 110.0,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "tooFewPartials"
+    }
+   },
+   {
+    "input": "zeros",
+    "variant": "room-floor",
+    "sampleRate": 16000,
+    "attackIndex": null,
+    "roomFloorDb": -60.0,
+    "targetHz": null,
+    "referenceA4Hz": 440.0,
+    "profile": {
+     "name": "guitar",
+     "minHz": 60.0,
+     "maxHz": 1400.0,
+     "readingWindowMs": 400,
+     "defaultB": 0.0001,
+     "maxB": 0.001,
+     "skipAfterAttackMs": 200,
+     "maxSegmentMs": 1400,
+     "readingHopMs": 200,
+     "minReadings": 3,
+     "maxPartials": 8,
+     "maxAnalysisHz": 5000.0,
+     "partialSearchCents": 60.0,
+     "minPartialSnrDb": 15.0,
+     "minPartials": 2,
+     "minPartialsForB": 4,
+     "maxSpreadCents": 3.0,
+     "maxPartialResidualCents": 4.0,
+     "minLevelAboveFloorDb": 6.0,
+     "zeroPadFactor": 4,
+     "yinThreshold": 0.15,
+     "minPeriodicity": 0.5,
+     "octaveOddPowerRatio": 0.1,
+     "adaptiveWindowPeriods": 40.0,
+     "minReadingWindowMs": 150,
+     "maxLateSpreadCents": 10.0,
+     "adaptiveWindowMinMidi": null,
+     "lateFraction": 0.5,
+     "lateFractionOpen": null,
+     "openMaxMidi": 64
+    },
+    "result": {
+     "refusal": "tooQuiet"
+    }
+   }
+  ]
+ },
  "contracts": {
   "real": [
    {
