@@ -57,7 +57,16 @@ const _iso = AudioEnvironment(
   micMode: MicMode.voiceIsolation,
 );
 const _btMic = AudioEnvironment(platform: 'ios', inputPorts: ['BluetoothHFP']);
-const _calm = AudioEnvironment(platform: 'ios', inputPorts: ['BuiltInMic']);
+const _calm = AudioEnvironment(
+  platform: 'ios',
+  inputPorts: ['BuiltInMic'],
+  micMode: MicMode.standard,
+);
+const _iosOld = AudioEnvironment(platform: 'ios', inputPorts: ['BuiltInMic']);
+const _android = AudioEnvironment(
+  platform: 'android',
+  inputPorts: ['TYPE_BUILTIN_MIC'],
+);
 
 String _in(String tag, UiCopy copy) {
   final messages =
@@ -138,6 +147,23 @@ void main() {
       expect(_text(t, 'mic-health-permission'), MicHealthCopy.permissionOn.$1);
       expect(find.byKey(const Key('mic-health-open-settings')), findsNothing);
     });
+    testWidgets('restricted: its own honest line, no Settings button', (
+      t,
+    ) async {
+      await _pump(t, permission: PermissionStatus.restricted);
+      expect(
+        _text(t, 'mic-health-permission'),
+        MicHealthCopy.permissionRestricted.$1,
+      );
+      expect(find.byKey(const Key('mic-health-open-settings')), findsNothing);
+    });
+    testWidgets('limited: does not claim "off" or "on"', (t) async {
+      await _pump(t, permission: PermissionStatus.limited);
+      expect(
+        _text(t, 'mic-health-permission'),
+        MicHealthCopy.permissionUnknown.$1,
+      );
+    });
     testWidgets('unreadable: does not guess', (t) async {
       await _pump(t, permission: null);
       expect(
@@ -173,9 +199,33 @@ void main() {
         expect(find.byKey(Key('mic-health-warning-${w.name}')), findsNothing);
       }
     });
-    testWidgets('unknown environment: nothing is guessed', (t) async {
+    testWidgets('unknown environment: says it could not read, no "all fine"', (
+      t,
+    ) async {
       await _pump(t, env: AudioEnvironment.unknown);
-      expect(find.byKey(const Key('mic-health-nothing')), findsOneWidget);
+      expect(find.byKey(const Key('mic-health-nothing')), findsNothing);
+      expect(
+        _text(t, 'mic-health-unreadable'),
+        MicHealthCopy.settingsUnreadable.$1,
+      );
+    });
+    testWidgets('Android: the Mic Mode is not read, so no "all fine" claim', (
+      t,
+    ) async {
+      await _pump(t, env: _android);
+      expect(find.byKey(const Key('mic-health-nothing')), findsNothing);
+      expect(find.byKey(const Key('mic-health-unreadable')), findsNothing);
+      expect(find.byKey(const Key('mic-health-tip-micMode')), findsNothing);
+      expect(
+        find.byKey(const Key('mic-health-tip-headsetMic')),
+        findsOneWidget,
+      );
+    });
+    testWidgets('iOS where the Mic Mode could not be read: no claim', (
+      t,
+    ) async {
+      await _pump(t, env: _iosOld);
+      expect(find.byKey(const Key('mic-health-nothing')), findsNothing);
     });
   });
 

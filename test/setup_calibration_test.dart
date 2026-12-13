@@ -1,6 +1,7 @@
 // F4.2 — kurulum: E50 gecikme kalibrasyonu (8 klik, ilk varış), rota başına
 // yerel kayıt, oda + seviye adımı, iOS uyarıları ve pratik döngüsüne
 // bağlantı (gecikme nota penceresine uygulanır; rota değişince rozet).
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -28,6 +29,18 @@ const rate = 48000;
 const chunk = 4800; // 100 ms
 
 /// Probe answering a fixed environment (no native side in tests).
+/// Probe whose answers are released by the test, one per read.
+final class GatedProbe extends AudioEnvironmentProbe {
+  GatedProbe();
+  final List<Completer<AudioEnvironment>> gates = [];
+  @override
+  Future<AudioEnvironment> read() {
+    final g = Completer<AudioEnvironment>();
+    gates.add(g);
+    return g.future;
+  }
+}
+
 final class FixedProbe extends AudioEnvironmentProbe {
   const FixedProbe(this.env);
   final AudioEnvironment env;
@@ -532,6 +545,105 @@ void main() {
         expect(c.timeline!.latencyCorrectionUs, 220000 - 12000);
       },
     );
+
+    group('OST-151: no click (wait mode) and stale runs', () {
+      const iso = AudioEnvironment(
+        platform: 'ios',
+        inputPorts: ['BuiltInMic'],
+        micMode: MicMode.voiceIsolation,
+      );
+
+      Future<void> firstChunk(FakeAudioCaptureChannel channel) async {
+        channel.pushRouteChange('ios:BuiltInMic');
+        await pumpEventQueue();
+        channel.pushChunk(noise(chunk), sampleRate: rate, tNativeUs: 0);
+        await pumpEventQueue();
+      }
+
+      test('wait mode (no clicks): the warnings are still kept', () async {
+        final channel = FakeAudioCaptureChannel();
+        final audio = audioOn(channel);
+        final c = PracticeSessionController(
+          score: PracticeScore.parse('E2 F2 G2 F2'),
+          tempo: PracticeTempo(openBpm: 60, targetBpm: 60),
+          audio: audio,
+          freeTempo: true,
+          analyzer: (r) async => judgeNote(r),
+          setup: MemorySetupProfileStore(),
+          environment: const FixedProbe(iso),
+        );
+        await c.start();
+        await firstChunk(channel);
+        expect(c.setupFindings, [SetupWarning.voiceIsolation]);
+        c.dispose();
+        await audio.dispose();
+      });
+
+      test('wait mode: a stopped run\'s late answer does not overwrite the '
+          'next run', () async {
+        final channel = FakeAudioCaptureChannel();
+        final audio = audioOn(channel);
+        final probe = GatedProbe();
+        final c = PracticeSessionController(
+          score: PracticeScore.parse('E2 F2 G2 F2'),
+          tempo: PracticeTempo(openBpm: 60, targetBpm: 60),
+          audio: audio,
+          freeTempo: true,
+          analyzer: (r) async => judgeNote(r),
+          setup: MemorySetupProfileStore(),
+          environment: probe,
+        );
+        await c.start();
+        await firstChunk(channel);
+        expect(probe.gates, hasLength(1));
+        await c.stop();
+        await pumpEventQueue(); // the close's own "stopped" event passes
+        await c.start();
+        await firstChunk(channel);
+        expect(probe.gates, hasLength(2));
+        probe.gates[1].complete(speakerEnv);
+        await pumpEventQueue();
+        probe.gates[0].complete(iso); // the old run answers late
+        await pumpEventQueue();
+        expect(c.setupFindings, isEmpty);
+        c.dispose();
+        await audio.dispose();
+      });
+
+      test('with clicks: a stopped run\'s late answer does not overwrite '
+          'the next run either', () async {
+        final channel = FakeAudioCaptureChannel();
+        final audio = audioOn(channel);
+        final probe = GatedProbe();
+        final c = PracticeSessionController(
+          score: PracticeScore.parse('E2 F2 G2 F2'),
+          tempo: PracticeTempo(openBpm: 60, targetBpm: 60),
+          audio: audio,
+          analyzer: (r) async => judgeNote(r),
+          setup: MemorySetupProfileStore(),
+          environment: probe,
+        );
+        await c.start();
+        await firstChunk(channel);
+        channel.pushMetronomeAnchor(1000000, outputLatencyUs: 12000);
+        await pumpEventQueue();
+        expect(probe.gates, hasLength(1));
+        await c.stop();
+        await pumpEventQueue(); // the close's own "stopped" event passes
+        await c.start();
+        await firstChunk(channel);
+        channel.pushMetronomeAnchor(1000000, outputLatencyUs: 12000);
+        await pumpEventQueue();
+        expect(probe.gates, hasLength(2));
+        probe.gates[1].complete(speakerEnv);
+        await pumpEventQueue();
+        probe.gates[0].complete(iso); // the old run answers late
+        await pumpEventQueue();
+        expect(c.setupFindings, isEmpty);
+        c.dispose();
+        await audio.dispose();
+      });
+    });
 
     // OST-151: the hint logic reads what the run found out about the setup.
     test('the detected setup warnings are kept for the hint logic', () async {

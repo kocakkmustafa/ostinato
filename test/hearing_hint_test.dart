@@ -189,9 +189,25 @@ void main() {
         );
       }
     });
-    test('positive: a Bluetooth microphone warning does the same', () {
+    test('a Bluetooth microphone warning does NOT trigger it (iOS Control '
+        'Center is not the fix on Android): it goes to the headset hint', () {
+      final notes = mix(4, 3, HearingReason.noAttack);
+      expect(pick(warnings: bt, recent: notes), HearingHint.general);
       expect(
-        pick(warnings: bt, recent: mix(4, 3, HearingReason.noAttack)),
+        pick(warnings: bt, headset: true, recent: notes),
+        HearingHint.headsetMic,
+      );
+    });
+    test('Voice Isolation together with a Bluetooth warning: still it', () {
+      expect(
+        pick(
+          warnings: const [
+            SetupWarning.voiceIsolation,
+            SetupWarning.bluetoothMic,
+          ],
+          headset: true,
+          recent: mix(3, 3, HearingReason.noAttack),
+        ),
         HearingHint.micMode,
       );
     });
@@ -225,7 +241,7 @@ void main() {
       );
       expect(
         pick(
-          warnings: bt,
+          warnings: iso,
           headset: true,
           recent: mix(2, 2, HearingReason.noAttack),
         ),
@@ -249,7 +265,7 @@ void main() {
         HearingHint.permission,
       );
       expect(
-        pick(warnings: bt, headset: true, recent: notes),
+        pick(warnings: iso, headset: true, recent: notes),
         HearingHint.micMode,
       );
       expect(
@@ -270,11 +286,18 @@ void main() {
     test('no action: Control Center cannot be opened from the app', () {
       expect(hearingHintAction(HearingHint.micMode), HearingHintAction.none);
     });
-    test('the text names Control Center and has no figure', () {
-      final (en, tr) = HearingHintCopy.forHint(HearingHint.micMode);
-      expect(en, contains('Control Center'));
-      expect(tr, contains('Denetim Merkezi'));
-    });
+    test(
+      'the text names Voice Isolation and Control Center, not Bluetooth',
+      () {
+        final (en, tr) = HearingHintCopy.forHint(HearingHint.micMode);
+        expect(en, contains('Voice Isolation'));
+        expect(en, contains('Control Center'));
+        expect(en, isNot(contains('Bluetooth')));
+        expect(tr, contains('Ses Yalıtımı'));
+        expect(tr, contains('Denetim Merkezi'));
+        expect(tr, isNot(contains('Bluetooth')));
+      },
+    );
   });
 
   group('silent microphone', () {
