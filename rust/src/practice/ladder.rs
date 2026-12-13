@@ -38,19 +38,53 @@ pub struct TempoLadder {
 }
 
 impl TempoLadder {
-    pub fn new(_available: bool, _enabled: Option<bool>, _step: i64) -> TempoLadder {
-        todo!()
+    /// `enabled` verilmezse varsayılan açık; merdiven yoksa kapalı.
+    pub fn new(available: bool, enabled: Option<bool>, step: i64) -> TempoLadder {
+        TempoLadder {
+            available,
+            step,
+            enabled: available && enabled.unwrap_or(true),
+        }
     }
-    pub fn for_lesson(_free_tempo: bool, _tempo: &PracticeTempo) -> TempoLadder {
-        todo!()
+
+    /// Serbest tempoda (tık yok) ve açılış zaten hedefse merdiven yoktur.
+    pub fn for_lesson(free_tempo: bool, tempo: &PracticeTempo) -> TempoLadder {
+        TempoLadder::new(!free_tempo && tempo.open_bpm < tempo.target_bpm, None, 5)
     }
-    pub fn cleared(_s: &RunGate) -> bool {
-        todo!()
+
+    /// Tur kendi tempoda varsayılan ölçütü geçti (tempo denetimi dışarıda).
+    pub fn cleared(s: &RunGate) -> bool {
+        s.eligible
+            && s.checks
+                .iter()
+                .filter(|(k, _)| *k != GateCheckKind::Tempo)
+                .all(|(_, ok)| *ok)
     }
-    pub fn after_run(&self, _s: &RunGate) -> Option<TempoLadderOutcome> {
-        todo!()
+
+    /// Turdan sonra merdivenin kararı; merdiven kapalı/yoksa `None`.
+    pub fn after_run(&self, s: &RunGate) -> Option<TempoLadderOutcome> {
+        if !self.available || !self.enabled {
+            return None;
+        }
+        if s.bpm >= s.target_bpm {
+            return Some(TempoLadderOutcome::AtTarget {
+                target_bpm: s.target_bpm,
+            });
+        }
+        if !Self::cleared(s) {
+            return Some(TempoLadderOutcome::Held { bpm: s.bpm });
+        }
+        Some(TempoLadderOutcome::Stepped {
+            from_bpm: s.bpm,
+            next_bpm: (s.bpm + self.step).min(s.target_bpm),
+        })
     }
-    pub fn apply(_outcome: Option<&TempoLadderOutcome>, _current: &PracticeTempo) -> PracticeTempo {
-        todo!()
+
+    /// Sonraki turun tempo: adım atıldıysa o, yoksa `current`.
+    pub fn apply(outcome: Option<&TempoLadderOutcome>, current: &PracticeTempo) -> PracticeTempo {
+        match outcome {
+            Some(TempoLadderOutcome::Stepped { next_bpm, .. }) => current.with_bpm(*next_bpm),
+            _ => *current,
+        }
     }
 }

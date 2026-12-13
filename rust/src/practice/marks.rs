@@ -19,11 +19,16 @@ impl PracticeMark {
 
     /// Dart `enum.name`.
     pub fn name(self) -> &'static str {
-        todo!()
+        match self {
+            PracticeMark::Pending => "pending",
+            PracticeMark::Correct => "correct",
+            PracticeMark::DifferentNote => "differentNote",
+            PracticeMark::CouldNotHear => "couldNotHear",
+        }
     }
 
-    pub fn from_name(_name: &str) -> Option<PracticeMark> {
-        todo!()
+    pub fn from_name(name: &str) -> Option<PracticeMark> {
+        PracticeMark::ALL.into_iter().find(|m| m.name() == name)
     }
 }
 
@@ -50,10 +55,17 @@ impl HearingReason {
 
     /// Dart `enum.name`.
     pub fn name(self) -> &'static str {
-        todo!()
+        match self {
+            HearingReason::NoAttack => "noAttack",
+            HearingReason::TooQuiet => "tooQuiet",
+            HearingReason::TooLoud => "tooLoud",
+            HearingReason::Unclear => "unclear",
+            HearingReason::AppPlayback => "appPlayback",
+            HearingReason::Skipped => "skipped",
+        }
     }
 
-    pub fn from_name(_name: &str) -> Option<HearingReason> {
-        todo!()
+    pub fn from_name(name: &str) -> Option<HearingReason> {
+        HearingReason::ALL.into_iter().find(|r| r.name() == name)
     }
 }

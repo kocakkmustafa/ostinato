@@ -30,7 +30,9 @@ void main() {
       }
       // Beklenen JSON ile aynı türde (int/double) karşılaştırmak için aynı
       // yoldan geçirilir.
-      final actual = jsonDecode(jsonEncode(evaluate(c['kind'] as String, input)));
+      final actual = jsonDecode(
+        jsonEncode(evaluate(c['kind'] as String, input)),
+      );
       expect(actual, c['expect']);
     });
   }

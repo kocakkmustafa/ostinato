@@ -5,11 +5,25 @@ use super::marks::{HearingReason, PracticeMark};
 pub struct RhythmTiming;
 
 impl RhythmTiming {
-    pub fn on_time_window_ms(_level: i64) -> Option<i64> {
-        todo!()
+    /// §6.2 "Zamanlama (A3): 'zamanında' penceresi", düzeye göre.
+    pub fn on_time_window_ms(level: i64) -> Option<i64> {
+        match level {
+            1 => Some(90),
+            2 => Some(75),
+            3 => Some(60),
+            4 => Some(50),
+            _ => None,
+        }
     }
-    pub fn on_time_ratio(_level: i64) -> Option<f64> {
-        todo!()
+
+    /// §6.2 "Zamanlama: penceredeki onset oranı", düzeye göre.
+    pub fn on_time_ratio(level: i64) -> Option<f64> {
+        match level {
+            1 => Some(0.75),
+            2 | 3 => Some(0.80),
+            4 => Some(0.85),
+            _ => None,
+        }
     }
 }
 
@@ -38,24 +52,72 @@ pub struct OnsetTimingReference {
 }
 
 impl OnsetTimingReference {
-    pub fn new(_calibrated: bool, _window_ms: i64) -> OnsetTimingReference {
-        todo!()
+    pub fn new(calibrated: bool, window_ms: i64) -> OnsetTimingReference {
+        OnsetTimingReference {
+            calibrated,
+            window_ms,
+            offsets: Vec::new(),
+        }
     }
+
+    /// Tam zamanında sayılan kayma (ms): kalibrasyonlu ya da kayıt yoksa 0.
     pub fn reference_ms(&self) -> f64 {
-        todo!()
+        if self.calibrated {
+            0.0
+        } else {
+            median_of(&self.offsets).unwrap_or(0.0)
+        }
     }
-    pub fn add(&mut self, _offset_ms: f64) -> Judgement {
-        todo!()
+
+    /// Duyulan bir vuruşu kaydeder (negatif = erken) ve yargısını döner.
+    pub fn add(&mut self, offset_ms: f64) -> Judgement {
+        self.offsets.push(offset_ms);
+        self.judge(offset_ms)
     }
-    pub fn judge(&self, _offset_ms: f64) -> Judgement {
-        todo!()
+
+    pub fn judge(&self, offset_ms: f64) -> Judgement {
+        let timing_ms = offset_ms - self.reference_ms();
+        Judgement {
+            mark: if timing_ms.abs() <= self.window_ms as f64 {
+                PracticeMark::Correct
+            } else {
+                PracticeMark::DifferentNote
+            },
+            timing_ms,
+        }
     }
-    pub fn remark(&self, _outcomes: &[NoteOutcome]) -> Vec<NoteOutcome> {
-        todo!()
+
+    /// Tur sonu: duyulan her vuruş bütün turun referansıyla yeniden yargılanır;
+    /// kayması olmayanlar olduğu gibi kalır.
+    pub fn remark(&self, outcomes: &[NoteOutcome]) -> Vec<NoteOutcome> {
+        outcomes
+            .iter()
+            .map(|o| match o.offset_ms {
+                None => *o,
+                Some(off) => {
+                    let j = self.judge(off);
+                    NoteOutcome {
+                        mark: j.mark,
+                        timing_ms: Some(j.timing_ms),
+                        ..*o
+                    }
+                }
+            })
+            .collect()
     }
 }
 
-/// Boş girdide `None` (Dart'ta çağrılmaz).
-pub fn median_of(_values: &[f64]) -> Option<f64> {
-    todo!()
+/// Medyan; boş girdide `None` (Dart'ta çağrılmaz).
+pub fn median_of(values: &[f64]) -> Option<f64> {
+    let mut s = values.to_vec();
+    s.sort_by(f64::total_cmp);
+    let n = s.len();
+    if n == 0 {
+        return None;
+    }
+    if n % 2 == 1 {
+        s.get(n / 2).copied()
+    } else {
+        Some((s.get(n / 2 - 1).copied()? + s.get(n / 2).copied()?) / 2.0)
+    }
 }

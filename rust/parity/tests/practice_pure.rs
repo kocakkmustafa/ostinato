@@ -10,12 +10,12 @@
     clippy::panic
 )]
 
-#[allow(dead_code)]
+#[allow(dead_code, unused_imports)]
 #[path = "../../src/practice/mod.rs"]
 mod practice;
 
 use practice::{
-    bar_range, guitar_tab_position, midi_name, median_of, EventKind, GateCheckKind, HearingReason,
+    bar_range, guitar_tab_position, median_of, midi_name, EventKind, GateCheckKind, HearingReason,
     NoteOutcome, OnsetTimingReference, PracticeMark, PracticeScore, PracticeTempo, RhythmTiming,
     RunGate, TempoLadder, TempoLadderOutcome, STANDARD_TUNING_MIDI,
 };
@@ -333,7 +333,12 @@ fn practice_tum_vakalar_dart_ile_ayni_cikti() {
             ));
         }
     }
-    assert!(failed.is_empty(), "{} vaka ayrıştı:\n{}", failed.len(), failed.join("\n"));
+    assert!(
+        failed.is_empty(),
+        "{} vaka ayrıştı:\n{}",
+        failed.len(),
+        failed.join("\n")
+    );
 }
 
 #[test]
