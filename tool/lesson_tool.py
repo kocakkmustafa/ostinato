@@ -335,7 +335,8 @@ def store_listing_texts(root: Path) -> dict[Path, str]:
                 i += 1
             new_text = ''.join(pieces) + text[last:]
             holder[name] = vs.pl_plural_fix(new_text) if path.name == 'listing.pl.json' else new_text
-        errors = vs.check_listing(listing, measured, path.name)
+        lang = 'en' if path.name == 'listing.json' else path.name[len('listing.'):-len('.json')]
+        errors = vs.check_listing(listing, measured, lang)
         if errors:
             raise ToolError('\n'.join(errors))
         out[path] = json.dumps(listing, ensure_ascii=False, indent=2) + '\n'
