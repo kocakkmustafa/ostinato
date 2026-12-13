@@ -998,7 +998,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => FocusTraversalGroup(
+    policy: ReadingOrderTraversalPolicy(),
+    child: _buildScreen(context),
+  );
+
+  Widget _buildScreen(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     return PopScope(
       canPop: !_layers.isOpen && !_busy,

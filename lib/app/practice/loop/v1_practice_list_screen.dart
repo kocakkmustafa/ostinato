@@ -348,7 +348,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => FocusTraversalGroup(
+    policy: ReadingOrderTraversalPolicy(),
+    child: _buildScreen(context),
+  );
+
+  Widget _buildScreen(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     return Scaffold(
       backgroundColor: palette.surface,

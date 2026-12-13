@@ -244,7 +244,10 @@ TextTheme _flatTextTheme(TextTheme t) => t.copyWith(
 Widget ostinatoAppBuilder(BuildContext context, Widget? child) {
   final locale = Localizations.localeOf(context);
   setTypographyLocale(locale);
-  final content = child ?? const SizedBox.shrink();
+  final content = FocusTraversalGroup(
+    policy: ReadingOrderTraversalPolicy(),
+    child: child ?? const SizedBox.shrink(),
+  );
   if (!trackingBreaksShaping(locale)) return content;
   final theme = Theme.of(context);
   return Theme(

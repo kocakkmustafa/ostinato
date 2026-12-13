@@ -182,7 +182,12 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => FocusTraversalGroup(
+    policy: ReadingOrderTraversalPolicy(),
+    child: _buildScreen(context),
+  );
+
+  Widget _buildScreen(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     final step = _step;
     return Scaffold(
