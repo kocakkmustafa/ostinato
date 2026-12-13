@@ -71,16 +71,17 @@ void main() {
       ),
     );
     testWidgets(
-      'scope labels reference previews, not user measurements ($language)',
+      'single-page welcome carries no stale measurement promise and finishes once ($language)',
       (tester) async {
         await tester.binding.setSurfaceSize(const Size(375, 812));
         addTearDown(() => tester.binding.setSurfaceSize(null));
+        var finished = 0;
         await tester.pumpWidget(
           host(
             OnboardingScreen(
               repo: repo,
               store: InMemoryOnboardingStore(),
-              onFinished: () {},
+              onFinished: () => finished++,
             ),
           ),
         );
@@ -90,24 +91,51 @@ void main() {
           reason: 'Onboarding must publish its actual packaged translations',
         );
         await tester.pumpAndSettle();
+        // The welcome is one scrolling page; read ALL of its text before
+        // the primary button is tapped, including offstage scroll content.
+        final screen = find.byType(OnboardingScreen);
+        final texts = tester
+            .widgetList<Text>(
+              find.descendant(
+                of: screen,
+                matching: find.byType(Text),
+                skipOffstage: false,
+              ),
+            )
+            .map((w) => w.data ?? w.textSpan?.toPlainText() ?? '');
+        final richTexts = tester
+            .widgetList<RichText>(
+              find.descendant(
+                of: screen,
+                matching: find.byType(RichText),
+                skipOffstage: false,
+              ),
+            )
+            .map((w) => w.text.toPlainText());
+        final copy = [...texts, ...richTexts].join(' ');
+        // Guards against a vacuous pass: the welcome must really be read.
+        expect(copy.trim(), isNotEmpty);
+        final title = tester
+            .widget<Text>(find.byKey(const Key('onboarding-welcome-title')))
+            .data;
+        expect(title, isNotEmpty);
+        expect(copy, contains(title!));
+        for (final staleClaim in [
+          'are measured but never graded',
+          'ders ölçülür ama puanlanmaz',
+          'MEASURED · NOT MARKED',
+          'ÖLÇÜM · PUAN YOK',
+          'your own trunk',
+          'gövdenizin çizimiyle',
+          'measurement shown, no mark',
+          'ölçüm gösterilir, puan verilmez',
+        ]) {
+          expect(copy, isNot(contains(staleClaim)));
+        }
+        expect(finished, 0);
         await tester.tap(find.byKey(const Key('onboarding-primary')));
         await tester.pumpAndSettle();
-        // v1 (2026-11-01): the scope step lists what the app has today;
-        // the legacy posture-preview counts are gone.
-        final written = find.descendant(
-          of: find.byKey(const Key('onboarding-fact-written')),
-          matching: find.byType(Text),
-        );
-        final copy = tester
-            .widgetList<Text>(written)
-            .map((w) => w.data ?? '')
-            .join(' ');
-        // v1 store build: the pre-v1 written lessons are not linked, so
-        // the scope step does not list them.
-        expect(copy, isEmpty);
-        expect(find.byKey(const Key('onboarding-fact-demo')), findsNothing);
-        expect(copy, isNot(contains('are measured but never graded')));
-        expect(copy, isNot(contains('ders ölçülür ama puanlanmaz')));
+        expect(finished, 1);
         expect(tester.takeException(), isNull);
       },
     );
