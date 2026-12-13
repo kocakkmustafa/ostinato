@@ -137,6 +137,12 @@ fn round_days(x: f64) -> f64 {
     x.round_ties_even()
 }
 
+/// e^x, `pow` üzerinden: mobil `.so`/framework tanımsız sembol beyaz listesi
+/// libm `exp`'i içermez, `pow`'u içerir (`tool/check_undefined_symbols.sh`).
+fn exp(x: f64) -> f64 {
+    std::f64::consts::E.powf(x)
+}
+
 fn clamp_stability(s: f64) -> f64 {
     s.max(S_MIN)
 }
@@ -185,7 +191,7 @@ impl Params {
     }
 
     fn initial_difficulty_raw(&self, rating: Rating) -> f64 {
-        self.p(4) - (self.p(5) * (f64::from(rating as u8) - 1.0)).exp() + 1.0
+        self.p(4) - exp(self.p(5) * (f64::from(rating as u8) - 1.0)) + 1.0
     }
 
     /// Geri çağırılabilirlik R(t,S).
@@ -229,10 +235,10 @@ impl Params {
         if rating == Rating::Again {
             return Err(FsrsError::InvalidRating);
         }
-        let gain = self.p(8).exp()
+        let gain = exp(self.p(8))
             * (11.0 - difficulty)
             * stability.powf(-self.p(9))
-            * (((1.0 - retrievability) * self.p(10)).exp() - 1.0)
+            * (exp((1.0 - retrievability) * self.p(10)) - 1.0)
             * hard
             * easy;
         Ok(clamp_stability(stability * (1.0 + gain)))
@@ -251,15 +257,15 @@ impl Params {
         let long = self.p(11)
             * difficulty.powf(-self.p(12))
             * ((stability + 1.0).powf(self.p(13)) - 1.0)
-            * ((1.0 - retrievability) * self.p(14)).exp();
-        let short = stability / (self.p(17) * self.p(18)).exp();
+            * exp((1.0 - retrievability) * self.p(14));
+        let short = stability / exp(self.p(17) * self.p(18));
         Ok(clamp_stability(long.min(short)))
     }
 
     /// Aynı gün (kısa dönem) kararlılık.
     pub fn stability_short_term(&self, stability: f64, rating: Rating) -> Result<f64, FsrsError> {
         check_stability(stability)?;
-        let mut inc = (self.p(17) * (f64::from(rating as u8) - 3.0 + self.p(18))).exp()
+        let mut inc = exp(self.p(17) * (f64::from(rating as u8) - 3.0 + self.p(18)))
             * stability.powf(-self.p(19));
         if rating != Rating::Again {
             inc = inc.max(1.0);
