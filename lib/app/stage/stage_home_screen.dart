@@ -1243,9 +1243,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             child: LayoutBuilder(
               builder: (context, box) => Stack(
                 children: <Widget>[
-                  Positioned(
-                    left: 0,
-                    right: 0,
+                  PositionedDirectional(
+                    start: 0,
+                    end: 0,
                     top: 0,
                     height: box.maxHeight * 0.4,
                     // The tap area around the layer: it closes it by touch and

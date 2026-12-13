@@ -55,7 +55,7 @@ class PracticeMicStrip extends StatelessWidget {
         label: '$name ${c.countOf(m)}',
         child: ExcludeSemantics(
           child: Padding(
-            padding: EdgeInsets.only(left: first ? 0 : 8),
+            padding: EdgeInsetsDirectional.only(start: first ? 0 : 8),
             child: Text(
               '${style.symbol}${c.countOf(m)}',
               key: Key('practice-count-${m.name}'),
