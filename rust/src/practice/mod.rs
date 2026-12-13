@@ -12,6 +12,7 @@ mod outcome;
 mod rhythm;
 mod score;
 mod tempo;
+mod transport;
 
 pub use ladder::{GateCheckKind, RunGate, TempoLadder, TempoLadderOutcome};
 pub use marks::{HearingReason, PracticeMark};
@@ -25,3 +26,4 @@ pub use score::{
     PracticeScore, ScoreError, STANDARD_TUNING_MIDI,
 };
 pub use tempo::{PracticeTempo, TempoError};
+pub use transport::{PracticeTransport, ReachedEvent, TransportError, TransportStep};
