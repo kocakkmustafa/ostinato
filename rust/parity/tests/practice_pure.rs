@@ -309,9 +309,31 @@ fn evaluate(kind: &str, input: &Value) -> Value {
 }
 
 #[test]
-fn practice_vektor_dosyasi_en_az_30_vaka_ve_tekil_kimlik() {
+fn practice_vektor_dosyasi_tam_vaka_sayisi_ve_tekil_kimlik() {
     let cs = cases();
-    assert!(cs.len() >= 30, "{} vaka", cs.len());
+    assert_eq!(cs.len(), 210, "toplam vaka");
+    let mut per_kind = std::collections::BTreeMap::new();
+    for c in &cs {
+        *per_kind.entry(s(&c["kind"]).to_string()).or_insert(0usize) += 1;
+    }
+    let want: std::collections::BTreeMap<String, usize> = [
+        ("bar_range", 6),
+        ("guitar_tab_position", 13),
+        ("ladder", 21),
+        ("marks", 1),
+        ("median_of", 5),
+        ("midi_name", 7),
+        ("rhythm_remark", 4),
+        ("rhythm_session", 6),
+        ("rhythm_tables", 1),
+        ("score_parse", 125),
+        ("score_starting_in", 5),
+        ("tempo", 16),
+    ]
+    .into_iter()
+    .map(|(k, n)| (k.to_string(), n))
+    .collect();
+    assert_eq!(per_kind, want, "tür başına vaka");
     let mut ids: Vec<&str> = cs.iter().map(|c| s(&c["id"])).collect();
     ids.sort_unstable();
     ids.dedup();
@@ -348,5 +370,6 @@ fn practice_gecerli_ve_bozuk_girdi_ikisi_de_vektorde() {
         .filter(|c| s(&c["kind"]) == "score_parse")
         .collect();
     let ok = parse.iter().filter(|c| c["expect"]["ok"] == true).count();
-    assert!(ok > 10 && parse.len() - ok > 10);
+    assert_eq!(ok, 62, "geçerli ayrıştırma vakası");
+    assert_eq!(parse.len() - ok, 63, "bozuk ayrıştırma vakası");
 }

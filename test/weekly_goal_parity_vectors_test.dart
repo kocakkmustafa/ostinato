@@ -84,6 +84,10 @@ Object? _run(String fn, Map<String, dynamic> i) {
           ),
         ),
       };
+    case 'is_valid_goal':
+      return {
+        'valid': const WeeklyGoalRules().isValidGoal(i['sessions'] as int),
+      };
     case 'day_parse':
       try {
         final d = LocalDay.parse(i['value'] as String);
@@ -114,9 +118,22 @@ void main() {
     for (final c in doc['cases'] as List) Map<String, dynamic>.from(c as Map),
   ];
 
-  test('shared weekly-goal vector file has at least 20 unique cases', () {
+  test('shared weekly-goal vector file has the exact case counts', () {
     expect(doc['version'], 1);
-    expect(cases.length, greaterThanOrEqualTo(20));
+    expect(cases.length, 90);
+    final perFn = <String, int>{};
+    for (final c in cases) {
+      perFn.update(c['fn'] as String, (n) => n + 1, ifAbsent: () => 1);
+    }
+    expect(perFn, {
+      'day_parse': 26,
+      'entry_parse': 19,
+      'evaluate': 25,
+      'goal_for_week': 3,
+      'is_valid_goal': 11,
+      'qualifies': 3,
+      'week_start': 3,
+    });
     expect({for (final c in cases) c['id']}.length, cases.length);
   });
 

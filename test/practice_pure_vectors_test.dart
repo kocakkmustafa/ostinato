@@ -15,9 +15,27 @@ void main() {
       jsonDecode(File(_file).readAsStringSync()) as Map<String, dynamic>;
   final cases = (doc['cases'] as List).cast<Map<String, dynamic>>();
 
-  test('vektör dosyası sürüm 1 ve en az 30 vaka içerir', () {
+  test('vektör dosyası sürüm 1 ve tam vaka sayısını içerir', () {
     expect(doc['version'], 1);
-    expect(cases.length, greaterThanOrEqualTo(30));
+    expect(cases.length, 210);
+    final perKind = <String, int>{};
+    for (final c in cases) {
+      perKind.update(c['kind'] as String, (n) => n + 1, ifAbsent: () => 1);
+    }
+    expect(perKind, {
+      'bar_range': 6,
+      'guitar_tab_position': 13,
+      'ladder': 21,
+      'marks': 1,
+      'median_of': 5,
+      'midi_name': 7,
+      'rhythm_remark': 4,
+      'rhythm_session': 6,
+      'rhythm_tables': 1,
+      'score_parse': 125,
+      'score_starting_in': 5,
+      'tempo': 16,
+    });
     final ids = cases.map((c) => c['id']).toSet();
     expect(ids.length, cases.length, reason: 'vaka kimlikleri tekil');
   });
@@ -40,7 +58,7 @@ void main() {
   test('geçersiz ve geçerli ayrıştırma vakaları ikisini de içerir', () {
     final parse = cases.where((c) => c['kind'] == 'score_parse');
     final ok = parse.where((c) => (c['expect'] as Map)['ok'] == true).length;
-    expect(ok, greaterThan(10));
-    expect(parse.length - ok, greaterThan(10));
+    expect(ok, 62);
+    expect(parse.length - ok, 63);
   });
 }
