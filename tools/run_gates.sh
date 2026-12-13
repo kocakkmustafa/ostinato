@@ -230,6 +230,7 @@ run "git kancaları (çalışma ağacı uyarısı, kişisel yol)" python3 -B -m 
 run "placeholder kaydı"               python3 tools/gen_placeholder_register.py --check
 run "gezilebilirlik aday kümesi"     python3 tools/gen_screen_candidates.py --check
 run "aday-kümesi öz-testi"           python3 tools/gen_screen_candidates.py --selftest
+run "ekran × durum tablosu (YENİ-32)"  python3 -B -m unittest tools/test_screen_state_table.py
 run "A4 engel taksonomisi"           python3 tools/validate_block_taxonomy.py
 run "taksonomi öz-testi"             python3 tools/validate_block_taxonomy.py --selftest
 run "kapalı yol (iki yön)"           python3 tools/validate_closed_paths.py
