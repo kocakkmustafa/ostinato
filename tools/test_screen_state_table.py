@@ -15,8 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "docs" / "gates" / "ekran-durum-tablosu.v1.json"
 CANDS = ROOT / "test" / "generated" / "screen_candidates.json"
 STATES = ("boş", "hata", "yükleniyor", "çevrimdışı")
-CELL = re.compile(r"^lib/\S+\.dart:\d+(\s.*)?$|^(YOK|EKSİK) — \S.*$")
+CELL = re.compile(r"^lib/\S+\.dart:\d+ «.+?»( .*)?$|^(YOK|EKSİK) — \S.*$")
 MAX_MENU_DEPTH = 3
+NET = re.compile(r"Supabase|package:http|HttpClient|membershipStatus|functions\.invoke|\.rpc\(|SocketException|connectivity")
 
 
 def _load():
@@ -48,6 +49,18 @@ class ScreenStateTable(unittest.TestCase):
                 if m.group(2):
                     n = len(p.read_text(encoding="utf-8").splitlines())
                     self.assertTrue(1 <= int(m.group(2)) <= n, f"{name}: {c} satır dışı")
+                    a = re.match(r"^\S+:(\d+) «(.+?)»", c)
+                    if a:
+                        ln = p.read_text(encoding="utf-8").splitlines()
+                        k = int(a.group(1))
+                        near = "\n".join(ln[max(0, k - 3):k + 2])
+                        self.assertIn(a.group(2), near, f"{name}: çapa {a.group(2)!r} {k}±2 satırda yok")
+
+    def test_offline_yok_means_no_network_code(self):
+        for name, row in _load().items():
+            if row["çevrimdışı"].startswith("YOK"):
+                txt = (ROOT / row["dosya"]).read_text(encoding="utf-8")
+                self.assertIsNone(NET.search(txt), f"{name}: ağ kalıbı var, çevrimdışı YOK geçersiz")
 
     def test_menu_depth_at_most_three(self):
         for name, row in _load().items():

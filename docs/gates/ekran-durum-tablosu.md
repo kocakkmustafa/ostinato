@@ -4,7 +4,7 @@ Makine okunur kaynak: `ekran-durum-tablosu.v1.json`; kapı: `tools/test_screen_s
 
 Hücre: `dosya:satır` (durumun çizildiği yer) · `YOK — gerekçe` · `EKSİK — ne`. Çevrimdışı: yalnız üyelik ekranı ağa çıkar; diğerleri salt yerel.
 
-Menü derinliği: `menü`/`kök` ekranlar kökten ≤3 dokunuş. `akış` (kurulum kontrolü, canlı, değerlendirme, sonuç, kamera/ayna, test akışı) bir menü ekranından ≤3 dokunuşla başlar; ardındaki adımlar görev akışıdır (derinlik sütunu bilgi içindir).
+Menü ≤3 kuralı menü/kök ekranlarına uygulanır; akış ekranı girişi ≤3 (Yönetim kararı, 2026-12-13). Menü derinliği: `menü`/`kök` ekranlar kökten ≤3 dokunuş. `akış` (kurulum kontrolü, canlı, değerlendirme, sonuç, kamera/ayna, test akışı) bir menü ekranından ≤3 dokunuşla başlar; ardındaki adımlar görev akışıdır (derinlik sütunu bilgi içindir).
 
 | Ekran | Tür | Derinlik | Yol |
 |---|---|---|---|
