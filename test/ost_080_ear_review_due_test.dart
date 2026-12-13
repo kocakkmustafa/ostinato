@@ -1,8 +1,13 @@
 // OST-080 dilim 3: kulak zayıf nokta kartında FSRS'in kullanıcıya görünen yüzü.
 // Hatırlama olasılığı hedef tutma oranının ALTINDAYSA satırda "tekrar zamanı"
 // notu çıkar; sayı, puan ya da ustalık iddiası yoktur.
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/course/ear_review_schedule.dart';
 import 'package:ostinato/app/course/ear_weak_points.dart';
 import 'package:ostinato/app/practice/loop/ear_review_due.dart';
@@ -96,5 +101,24 @@ void main() {
     expect(find.byKey(const Key('ear-weak-due-a')), findsOneWidget);
     expect(find.byKey(const Key('ear-weak-due-b')), findsNothing);
     expect(find.text('Time for another round'), findsOneWidget);
+  });
+
+  test('"Time for another round" exists in all 14 catalogs, no digits', () {
+    final id = appMessageIds[EarReviewDueCopy.due];
+    expect(id, isNotNull);
+    for (final tag in supportedLanguageTags) {
+      final text = tag == 'en'
+          ? EarReviewDueCopy.due.$1
+          : tag == 'tr'
+          ? EarReviewDueCopy.due.$2
+          : ((jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+                    as Map<String, dynamic>)['messages']
+                as Map<String, dynamic>)[id]
+              as String?;
+      expect(text, isNotNull, reason: tag);
+      expect(text!.trim(), isNotEmpty, reason: tag);
+      expect(text, isNot(contains(RegExp(r'[0-9{}%]'))), reason: tag);
+    }
+    expect(supportedLanguageTags, hasLength(14));
   });
 }

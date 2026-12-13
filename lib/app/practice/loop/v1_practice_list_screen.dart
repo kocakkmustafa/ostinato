@@ -23,6 +23,7 @@ import '../camera/camera_lesson_copy.dart';
 import '../setup/latency_calibration.dart';
 import '../setup/setup_profile_store.dart';
 import '../setup/setup_wizard_screen.dart';
+import 'ear_review_due.dart';
 import 'ear_weak_points_card.dart';
 import 'practice_loop_screen.dart';
 import 'practice_outcome.dart';
@@ -140,6 +141,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   /// another course; any read problem is simply "no card".
   Future<List<EarWeakPoint>>? _weak;
 
+  /// OST-080 dilim 3: weak lessons whose recall is below the target.
+  Set<String> _due = const <String>{};
+
   Future<List<EarWeakPoint>> _loadWeak() async {
     if (!_ear) return const <EarWeakPoint>[];
     try {
@@ -147,10 +151,24 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       final store =
           widget.weakPointsStoreFactory?.call(_accountId) ??
           EarWeakPointsStore(accountUserId: _accountId);
-      return await store.weakPoints(
+      final scheduler = widget.earReviewScheduler ?? defaultEarReviewScheduler;
+      final points = await store.weakPoints(
         knownLessonIds: {for (final l in catalog.lessons) l.id},
-        scheduler: widget.earReviewScheduler ?? defaultEarReviewScheduler,
+        scheduler: scheduler,
       );
+      // OST-080 dilim 3: which of those lessons are due again; any problem
+      // here is simply "no note".
+      try {
+        _due = await earDueLessonIds(
+          points,
+          await store.load(),
+          scheduler,
+          DateTime.now(),
+        );
+      } on Object {
+        _due = const <String>{};
+      }
+      return points;
     } on Object {
       return const <EarWeakPoint>[];
     }
@@ -482,6 +500,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                           padding: const EdgeInsets.only(bottom: 8),
                           child: EarWeakPointsCard(
                             points: points,
+                            dueLessonIds: _due,
                             titleOf: (id) =>
                                 catalog.lesson(id)?.lesson.title.of(context) ??
                                 id,
