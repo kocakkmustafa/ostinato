@@ -4,7 +4,7 @@
 Tablo: docs/gates/ekran-durum-tablosu.v1.json (insan okur özet: ekran-durum-tablosu.md).
 Aday kümesi: test/generated/screen_candidates.json (tools/gen_screen_candidates.py türetir;
 yürüyüş testi test/reachable_screens_test.dart üyeliği kanıtlar — burada yeniden yazılmaz).
-Hücre dili: `lib/...dart:<satır> <not>` | `YOK — <gerekçe>` | `EKSİK — <ne>`.
+Hücre dili: `lib/...dart «çapa» <not>` (satır numarası YOK: başka PR satır ekleyince kırılmasın) | `YOK — <gerekçe>` | `EKSİK — <ne>`.
 """
 import json
 import re
@@ -15,9 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "docs" / "gates" / "ekran-durum-tablosu.v1.json"
 CANDS = ROOT / "test" / "generated" / "screen_candidates.json"
 STATES = ("boş", "hata", "yükleniyor", "çevrimdışı")
-CELL = re.compile(r"^lib/\S+\.dart:\d+ «.+?»( .*)?$|^(YOK|EKSİK) — \S.*$")
+CELL = re.compile(r"^lib/\S+\.dart «.+?»( .*)?$|^(YOK|EKSİK) — \S.*$")
+ANCHOR = re.compile(r"(lib/\S+\.dart) «(.+?)»")
+EKSIK_TAVAN = 2  # tavan: artarsa kırmızı; düşerse sayıyı indir
 MAX_MENU_DEPTH = 3
-NET = re.compile(r"Supabase|package:http|HttpClient|membershipStatus|functions\.invoke|\.rpc\(|SocketException|connectivity")
+NET = re.compile(r"hasPaidAccess|requirePaidAccess|requireCameraAccess|AccountConnection|membershipPageBuilder|pageBuilder|Supabase|package:http|HttpClient|membershipStatus|functions\.invoke|\.rpc\(|SocketException|connectivity")
 
 
 def _load():
@@ -38,23 +40,24 @@ class ScreenStateTable(unittest.TestCase):
                 self.assertTrue(cell and cell.strip(), f"{name}.{s} boş hücre")
                 self.assertRegex(cell, CELL, f"{name}.{s} hücre dili")
 
-    def test_evidence_points_to_existing_line(self):
+    def test_anchor_present_in_file(self):
         for name, row in _load().items():
-            for c in [row["dosya"]] + [row[s] for s in STATES]:
-                m = re.match(r"^(lib/\S+\.dart)(?::(\d+))?", c)
-                if not m:
-                    continue
-                p = ROOT / m.group(1)
-                self.assertTrue(p.is_file(), f"{name}: {m.group(1)} yok")
-                if m.group(2):
-                    n = len(p.read_text(encoding="utf-8").splitlines())
-                    self.assertTrue(1 <= int(m.group(2)) <= n, f"{name}: {c} satır dışı")
-                    a = re.match(r"^\S+:(\d+) «(.+?)»", c)
-                    if a:
-                        ln = p.read_text(encoding="utf-8").splitlines()
-                        k = int(a.group(1))
-                        near = "\n".join(ln[max(0, k - 3):k + 2])
-                        self.assertIn(a.group(2), near, f"{name}: çapa {a.group(2)!r} {k}±2 satırda yok")
+            self.assertTrue((ROOT / row["dosya"]).is_file(), f"{name}: dosya yok")
+            for st in STATES:
+                for f, anchor in ANCHOR.findall(row[st]):
+                    p = ROOT / f
+                    self.assertTrue(p.is_file(), f"{name}.{st}: {f} yok")
+                    self.assertIn(anchor, p.read_text(encoding="utf-8"),
+                                  f"{name}.{st}: çapa {anchor!r} {f} içinde yok")
+
+    def test_eksik_ceiling(self):
+        n = 0
+        for r in _load().values():
+            for s in STATES:
+                if r[s].startswith("EKSİK"):
+                    n += 1
+                    self.assertRegex(r[s], ANCHOR, "EKSİK hücre de dosya «çapa» taşımalı")
+        self.assertLessEqual(n, EKSIK_TAVAN, "EKSİK hücre sayısı tavanı aştı")
 
     def test_offline_yok_means_no_network_code(self):
         for name, row in _load().items():
