@@ -439,7 +439,8 @@ void main() {
     // YENI-25: 4 guitar S1 lessons (M01 +2, M02 +1, M03 +1) add 43 text pairs: 11371 + 43 = 11414.
     // YENI-25 wave 2: 3 guitar S2 lessons (M07 +1, M08 +2) add 32 text pairs: 11414 + 32 = 11446;
     // the review fixes net -2 (11444). Merged with main (11424): 11424 + 30 = 11454.
-    expect(appMessageIds, hasLength(11454));
+    // OST-076 adds 1 (the license page "All rights reserved." line): 11454 + 1 = 11455.
+    expect(appMessageIds, hasLength(11455));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

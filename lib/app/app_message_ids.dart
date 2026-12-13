@@ -11275,6 +11275,7 @@ const appMessageIds = <(String, String), String>{
   ("Correct, but the f bars are less than 5 dB above the p bars.", "Doğru, ama f ölçüleri p ölçülerinden 5 dB'den az yüksek."): "fb671a7111d4a19d",
   ("One-bar click count-in, then the run in eighth notes on 'ah' in your range at ♩=70 and ♩=60, light synthesized voice.", "Bir ölçülük klik girişi, ardından rahat menzilinde 'a' ile sekizlik koşu; ♩=70 ve ♩=60, hafif sentez ses."): "fb758b3f91483a76",
   ("If the microphone keeps showing \"Couldn't hear\", connect a MIDI keyboard and run the check with MIDI.", "Mikrofon sürekli \"Duyamadım\" gösteriyorsa bir MIDI klavye bağla ve kontrolü MIDI ile yap."): "fb7645f20519a42d",
+  ("All rights reserved.", "Tüm hakları saklıdır."): "fb7cdee663aec5b6",
   ("A flat from the key signature was missed. Name the key signature aloud during the scan and find every B.", "Donanımdaki bir bemol gözden kaçtı. Tarama sırasında donanımı sesli söyle ve her Si'yi bul."): "fb7dbdb76ec36042",
   ("At least 7 of 8 questions, and both hums move in the asked direction. Exact pitch is not scored.", "8 sorunun en az 7'si ve iki mırıldanmanın ikisi de istenen yönde hareket eder. Tam perde puanlanmaz."): "fb87077329d82a1e",
   ("An accent is one stroke played a little stronger than its neighbours. The beat stays in the same place.", "Vurgu, komşularından biraz güçlü çalınan tek vuruştur. Vuruşun yeri değişmez."): "fb87b1eacc1840c2",

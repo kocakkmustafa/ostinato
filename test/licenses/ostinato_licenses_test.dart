@@ -120,6 +120,8 @@ void main() {
     testWidgets('(g) licenses entry is localized and opens the page in '
         '$locale', (tester) async {
       resetOstinatoLicensesFlagForTest();
+      // The catalog loads from real assets: warm the delegate cache first.
+      await tester.runAsync(() => const AppTranslationsDelegate().load(locale));
       LicenseRegistry.reset();
       await tester.pumpWidget(
         MaterialApp(
