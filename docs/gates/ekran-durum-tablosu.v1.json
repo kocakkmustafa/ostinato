@@ -220,7 +220,7 @@
    "yol": "Library > Instrument > list > Reader > Camera hold",
    "boş": "YOK — kamera durumu hata/izin dallarıyla kapsanır",
    "hata": "lib/app/practice/camera/camera_hold_screen.dart «SetupFailed('no-contract')» kamera sözleşmesi yok hatası",
-   "yükleniyor": "YOK — izin/kamera durumu senkron dal",
+   "yükleniyor": "lib/app/practice/camera/camera_hold_screen.dart «Starting() => CameraLessonCopy.starting» kamera açılıyor, sözleşme yükleniyor",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
   "MirrorHoldScreen": {
