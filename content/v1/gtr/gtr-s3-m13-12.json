@@ -1,0 +1,104 @@
+{
+  "id": "gtr-s3-m13-12",
+  "title": {
+    "en": "Twelve bars in E",
+    "tr": "E'de on iki ölçü"
+  },
+  "goal": {
+    "en": "Names the chord of any bar in the 12-bar blues in E, and the three chord rows.",
+    "tr": "E'deki 12 ölçülük blues'ta herhangi bir ölçünün akorunu ve üç akor satırını söyler."
+  },
+  "explanation": [
+    {
+      "en": "The 12-bar blues in E has three lines of four bars. Line 1: E7 E7 E7 E7. Line 2: A7 A7 E7 E7. Line 3: B7 A7 E7 B7.",
+      "tr": "E'deki 12 ölçülük blues dörder ölçülük üç satırdır. 1. satır: E7 E7 E7 E7. 2. satır: A7 A7 E7 E7. 3. satır: B7 A7 E7 B7."
+    },
+    {
+      "en": "E7, A7 and B7 are the I, IV and V chords of E. The same form in A uses A7, D7 and E7.",
+      "tr": "E7, A7 ve B7, Mi'nin I, IV ve V akorlarıdır. Aynı kalıp La'da A7, D7 ve E7 ile çalınır."
+    },
+    {
+      "en": "Line 2 starts in bar 5 with the change to the IV chord, A7. Line 3 starts in bar 9 with the V chord, B7.",
+      "tr": "2. satır 5. ölçüde IV akoru A7'ye geçişle başlar. 3. satır 9. ölçüde V akoru B7 ile başlar."
+    },
+    {
+      "en": "To find a bar, count in fours: bars 1–4 are line 1, bars 5–8 line 2, bars 9–12 line 3. Bar 10 is the second bar of line 3, so it is A7.",
+      "tr": "Bir ölçüyü bulmak için dörderli say: 1–4. ölçüler 1. satır, 5–8. ölçüler 2. satır, 9–12. ölçüler 3. satırdır. 10. ölçü 3. satırın ikinci ölçüsüdür, yani A7."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 6 questions on the screen: name the chord of a numbered bar, or pick the row of chords for a numbered line.",
+      "tr": "Ekranda 6 soruyu yanıtla: numaralı ölçünün akorunu söyle ya da numaralı satırın akor dizisini seç."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 5 of 6 answers correct.",
+        "tr": "6 cevabın en az 5'i doğru."
+      },
+      "minCorrect": 5
+    },
+    "drill": {
+      "type": "ordering",
+      "count": 6,
+      "params": {
+        "form": "twelve_bar_blues",
+        "items": [
+          "E7 E7 E7 E7",
+          "A7 A7 E7 E7",
+          "B7 A7 E7 B7"
+        ],
+        "askChordInBar": true
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different chord: the chord of a neighbouring bar.",
+        "tr": "Farklı akor: komşu ölçünün akoru."
+      },
+      "fix": {
+        "en": "Count the bars in fours: line 2 holds bars 5 to 8, line 3 holds bars 9 to 12.",
+        "tr": "Ölçüleri dörderli say: 2. satır 5–8, 3. satır 9–12. ölçüleri taşır."
+      }
+    },
+    {
+      "error": {
+        "en": "Different row: lines 2 and 3 swapped.",
+        "tr": "Farklı satır: 2. ve 3. satır yer değiştirmiş."
+      },
+      "fix": {
+        "en": "Line 2 starts on A7, the IV chord; line 3 starts on B7, the V chord.",
+        "tr": "2. satır IV akoru A7 ile, 3. satır V akoru B7 ile başlar."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Learn line 1 and line 2 first, then add line 3.",
+    "tr": "Önce 1. ve 2. satırı öğren, sonra 3. satırı ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}
