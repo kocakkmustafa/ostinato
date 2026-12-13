@@ -2228,6 +2228,10 @@
 "0116ef5cd90609ec":"Cette leçon nécessite un abonnement, et le service de compte est indisponible actuellement. Réessaie dans un instant.",
 "901f32e7a4ef834d":"Au moins 5 réponses justes sur 6.",
 "fb7cdee663aec5b6":"Tous droits réservés.",
-"6f982e6b628568d3":"Impossible de lire ta session précédente. Le résultat de cette session n’est pas affecté."
+"6f982e6b628568d3":"Impossible de lire ta session précédente. Le résultat de cette session n’est pas affecté.",
+"67aba761f4daa45f":"Ce lien de connexion a expiré. Demande-en un nouveau sur la page du compte.",
+"45ea494629882f73":"Ce lien de connexion ne peut pas être utilisé. Il a peut-être déjà servi ou été ouvert sur un autre appareil. Demande-en un nouveau.",
+"9e29fb99f262aa0f":"La connexion a été annulée ou l'accès a été refusé. Réessaie.",
+"b7465c428aa1021c":"Nous n'avons pas pu terminer la connexion avec ce lien. Réessaie."
 }
 }
