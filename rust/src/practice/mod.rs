@@ -8,12 +8,17 @@
 
 mod ladder;
 mod marks;
+mod outcome;
 mod rhythm;
 mod score;
 mod tempo;
 
 pub use ladder::{GateCheckKind, RunGate, TempoLadder, TempoLadderOutcome};
 pub use marks::{HearingReason, PracticeMark};
+pub use outcome::{
+    GateCheck, GateIneligible, GuitarTextLike, NextStep, PassCriteria, PassGate,
+    PracticeRunSummary, RunParams, TempoGate,
+};
 pub use rhythm::{median_of, Judgement, NoteOutcome, OnsetTimingReference, RhythmTiming};
 pub use score::{
     bar_range, guitar_tab_position, midi_name, EventKind, GuitarTabPosition, PracticeEvent,
