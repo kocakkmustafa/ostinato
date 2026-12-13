@@ -180,6 +180,14 @@ class StoreListingCountsTest(unittest.TestCase):
                          ['lekcja', 'lekcje', 'lekcji', 'lekcji', 'lekcje', 'lekcje', 'lekcji', 'lekcji', 'lekcji', 'lekcji'])
         self.assertEqual([f(n, 'test') for n in (1, 2, 5, 7, 12)], ['test', 'testy', 'testów', 'testów', 'testów'])
 
+    # #373 inceleme artığı: sınır sayıları (11-14 istisnası, 21 many, 112/122).
+    def test_pl_plural_rule_boundaries(self):
+        f = gate.pl_noun_form
+        got = {n: f(n, 'lekcja') for n in (4, 11, 14, 21, 112, 122)}
+        self.assertEqual(got, {4: 'lekcje', 11: 'lekcji', 14: 'lekcji', 21: 'lekcji', 112: 'lekcji', 122: 'lekcje'})
+        got = {n: f(n, 'test') for n in (4, 11, 14, 21, 112, 122)}
+        self.assertEqual(got, {4: 'testy', 11: 'testów', 14: 'testów', 21: 'testów', 112: 'testów', 122: 'testy'})
+
     def test_pl_wrong_plural_is_red_only_for_pl(self):
         listing = copy.deepcopy(good_listing())
         listing['appStore']['promotionalText'] = '285 lekcje i 7 testów poziomu: gitara.'
