@@ -28,7 +28,7 @@
 | gtr-s1-m01-09 | Caring for the guitar / Gitarın bakımı | Gitarın günlük bakım adımlarını sıraya koyar. | Ekranda 5 bakım adımını doğru sıraya koy. | D | A0 | — | — |
 | gtr-s1-m01-10 | Tuning peg direction / Burgu yönü | Burgu çevirmenin sesi hangi yöne götürdüğünü söyler. | Ekranda 8 soruyu yanıtla: her burgu çevirişini daha tiz ya da daha pes sesle eşleştir. | D | A0 | — | — |
 | gtr-s1-m01-11 | Open strings and the first fret / Açık teller ve 1. perde | Açık telleri ve 1. perdedeki notaları klavye şemasında adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli her notayı adlandır. | D | A0 | — | — |
-| gtr-s1-m01-12 | Fifth-fret names / 5. perde adları | 6., 5. ve 4. telde 5. perdedeki notayı adlandırır ve bir sonraki açık telle ilişkilendirir. | Klavye şemasında 8 soruyu cevapla: 5. perdedeki işaretli her notayı adlandır. | D | A0 | — | — |
+| gtr-s1-m01-12 | Fifth-fret names / 5. perde adları | 6.–2. tellerde 4. ve 5. perdedeki notaları adlandırır ve hangilerinin açık telle aynı olduğunu görür. | Klavye şemasında 8 soruyu cevapla: 4. ya da 5. perdedeki işaretli her notayı adlandır. | D | A0 | — | — |
 
 ### M02 Tek notalar ve tab / Single notes and TAB (12)
 
@@ -62,7 +62,7 @@
 | gtr-s1-m03-09 | Ties and held notes / Bağlar ve uzatmalar | Bağlı notayı sayarak tutar | 4 ölçü bağlı ritim, B3 · ♩=60 | M | A2+A3 | KL | V: j.reading.rests_ties |
 | gtr-s1-m03-10 | Rhythm checkpoint / Ritim geçişi | Dörtlük, sekizlik ve susu tek parçada okur | Özgün 8 ölçü karışık ritim · ♩=72 · geçiş | M! | A2+A3 | KL | — |
 | gtr-s1-m03-11 | Tempo words, Largo to Allegro / Tempo sözcükleri, Largo'dan Allegro'ya | Beş tempo sözcüğünü hızlarıyla eşleştirir. | Ekranda 8 soruyu yanıtla: her tempo sözcüğünü hızıyla eşleştir. | D | A0 | — | — |
-| gtr-s1-m03-12 | Notes of the rhythm studies / Ritim çalışmalarının notaları | Ritim çalışmalarında kullanılan 5.–2. tellerin 0–2. perde notalarını adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli her notayı saymadan önce adlandır. | D | A0 | — | — |
+| gtr-s1-m03-12 | Open strings of the rhythm studies / Ritim çalışmalarının açık telleri | Ritim çalışmalarının kullandığı açık 5., 4. ve 3. telleri adlandırır. | Klavye şemasında 8 soruyu cevapla: saymadan önce işaretli her açık teli adlandır. | D | A0 | — | — |
 
 ### M04 İlk akorlar / First chords (12)
 

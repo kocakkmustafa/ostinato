@@ -1,12 +1,12 @@
 {
   "id": "gtr-s1-m03-12",
   "title": {
-    "en": "Notes of the rhythm studies",
-    "tr": "Ritim çalışmalarının notaları"
+    "en": "Open strings of the rhythm studies",
+    "tr": "Ritim çalışmalarının açık telleri"
   },
   "goal": {
-    "en": "Names the notes of strings 5 to 2 at frets 0 to 2 that the rhythm studies use.",
-    "tr": "Ritim çalışmalarında kullanılan 5.–2. tellerin 0–2. perde notalarını adlandırır."
+    "en": "Names the open strings 5, 4 and 3 that the rhythm studies use.",
+    "tr": "Ritim çalışmalarının kullandığı açık 5., 4. ve 3. telleri adlandırır."
   },
   "explanation": [
     {
@@ -14,12 +14,12 @@
       "tr": "Ritim çalışması iki şey sorar: hangi nota, ne zaman. Önce notanın adını söyle."
     },
     {
-      "en": "String 5: A2 open, B2 on fret 2. String 4: D3 open, E3 on fret 2.",
-      "tr": "5. tel: La2 açık, Si2 2. perde. 4. tel: Re3 açık, Mi3 2. perde."
+      "en": "In the rhythm studies the open strings carry the notes: string 5 is A2, string 4 is D3, string 3 is G3.",
+      "tr": "Ritim çalışmalarında notaları açık teller taşır: 5. tel La2, 4. tel Re3, 3. tel Sol3."
     },
     {
-      "en": "String 3: G3 open, A3 on fret 2. String 2: B3 open, C4 on fret 1.",
-      "tr": "3. tel: Sol3 açık, La3 2. perde. 2. tel: Si3 açık, Do4 1. perde."
+      "en": "An open string needs no fretting hand, so the left hand rests and your attention stays on the count.",
+      "tr": "Açık tel için sol el gerekmez; el dinlenir, dikkatin sayımda kalır."
     },
     {
       "en": "Known names let you keep your eyes on the count and your ears on the pulse.",
@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Answer 8 questions on a fretboard diagram: name each marked note before you count it.",
-      "tr": "Klavye şemasında 8 soruyu cevapla: işaretli her notayı saymadan önce adlandır."
+      "en": "Answer 8 questions on a fretboard diagram: name each marked open string before you count.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: saymadan önce işaretli her açık teli adlandır."
     },
     "pass": {
       "levelDefault": false,
@@ -61,12 +61,11 @@
         "strings": [
           5,
           4,
-          3,
-          2
+          3
         ],
         "frets": [
           0,
-          2
+          1
         ]
       }
     }
@@ -81,12 +80,12 @@
   "commonErrors": [
     {
       "error": {
-        "en": "Different note, a semitone high.",
-        "tr": "Farklı nota, yarım ses yüksek."
+        "en": "Different note: the strings counted from the thin end.",
+        "tr": "Farklı nota: teller ince uçtan sayılmış."
       },
       "fix": {
-        "en": "Check the string first: fret 2 gives a different name on each string.",
-        "tr": "Önce teli kontrol et: 2. perde her telde farklı ad verir."
+        "en": "Count the strings from the thickest one, string 6. String 5 is A2.",
+        "tr": "Telleri en kalın telden, 6. telden say. 5. tel La2'dir."
       }
     },
     {
@@ -101,8 +100,8 @@
     }
   ],
   "adaptation": {
-    "en": "Work on two strings at a time, then add the next two.",
-    "tr": "Bir seferde iki telle çalış, sonra sıradaki ikisini ekle."
+    "en": "Work on one string at a time, then mix them.",
+    "tr": "Bir seferde bir telle çalış, sonra karıştır."
   },
   "minutes": 5,
   "expertPending": true

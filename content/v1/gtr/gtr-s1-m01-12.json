@@ -5,8 +5,8 @@
     "tr": "5. perde adları"
   },
   "goal": {
-    "en": "Names the fifth-fret note on strings 6, 5 and 4 and links it to the next open string.",
-    "tr": "6., 5. ve 4. telde 5. perdedeki notayı adlandırır ve bir sonraki açık telle ilişkilendirir."
+    "en": "Names the notes at frets 4 and 5 on strings 6 to 2 and spots which ones match an open string.",
+    "tr": "6.–2. tellerde 4. ve 5. perdedeki notaları adlandırır ve hangilerinin açık telle aynı olduğunu görür."
   },
   "explanation": [
     {
@@ -22,8 +22,8 @@
       "tr": "5. perde yöntemi kulakla akortta bu yüzden işler: aynı adlı iki nota tek ses gibi duyulmalıdır."
     },
     {
-      "en": "Between string 3 and string 2 the match is on fret 4: B3.",
-      "tr": "3. tel ile 2. tel arasında eşleşme 4. perdededir: Si3."
+      "en": "Between string 3 and string 2 the match is on fret 4: B3. Fret 5 on string 3 is C4, and fret 5 on string 2 is E4, the open string 1.",
+      "tr": "3. tel ile 2. tel arasında eşleşme 4. perdededir: Si3. 3. telde 5. perde Do4'tür; 2. telde 5. perde Mi4'tür, yani açık 1. tel."
     }
   ],
   "referenceAudio": {
@@ -41,8 +41,8 @@
       "A0"
     ],
     "task": {
-      "en": "Answer 8 questions on a fretboard diagram: name each marked note at fret 5.",
-      "tr": "Klavye şemasında 8 soruyu cevapla: 5. perdedeki işaretli her notayı adlandır."
+      "en": "Answer 8 questions on a fretboard diagram: name each marked note at fret 4 or 5.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: 4. ya da 5. perdedeki işaretli her notayı adlandır."
     },
     "pass": {
       "levelDefault": false,
@@ -61,7 +61,9 @@
         "strings": [
           6,
           5,
-          4
+          4,
+          3,
+          2
         ],
         "frets": [
           4,
@@ -84,8 +86,8 @@
         "tr": "Farklı nota, yarım ses yüksek."
       },
       "fix": {
-        "en": "Count the frets from the nut: fret 5 is the fifth fret wire, not the fifth space.",
-        "tr": "Perdeleri eyerden say: 5. perde beşinci perde teli, beşinci boşluk değil."
+        "en": "Press fret 5 just behind the fifth fret wire, counted from the nut.",
+        "tr": "5. perdeye, nuttan saydığın beşinci perde telinin hemen gerisine bas."
       }
     },
     {
@@ -94,8 +96,8 @@
         "tr": "Farklı nota: 5. perde yerine açık telin adı."
       },
       "fix": {
-        "en": "Fret 5 sounds the next open string up. Press it, then compare.",
-        "tr": "5. perde bir üstteki açık teli duyurur. Bas, sonra karşılaştır."
+        "en": "Fret 5 sounds the same as the next open string up. Press it, then compare.",
+        "tr": "5. perde, sıradaki daha tiz açık telle aynı sesi verir. Bas, sonra karşılaştır."
       }
     }
   ],
