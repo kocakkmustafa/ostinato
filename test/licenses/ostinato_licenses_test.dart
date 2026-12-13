@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show LicenseEntry, LicenseRegistry;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/licenses/ostinato_licenses.dart';
 import 'package:ostinato/app/licenses/third_party_notices.g.dart';
 
@@ -15,8 +16,7 @@ class _FakeBundle extends CachingAssetBundle {
   }
 }
 
-Future<List<LicenseEntry>> _collect() =>
-    LicenseRegistry.licenses.toList();
+Future<List<LicenseEntry>> _collect() => LicenseRegistry.licenses.toList();
 
 void main() {
   setUp(() {
@@ -24,18 +24,20 @@ void main() {
     LicenseRegistry.reset();
   });
 
-  test('(a) native Maven/Pod components and Apache-2.0 text are registered',
-      () async {
-    registerOstinatoLicenses(bundle: _FakeBundle());
-    final entries = await _collect();
-    final apache = entries.firstWhere(
-      (e) => e.packages.contains('com.google.mediapipe:tasks-vision 0.10.29'),
-    );
-    final text = apache.paragraphs.map((p) => p.text).join('\n');
-    expect(text, contains('Apache License'));
-    expect(text, contains('Version 2.0, January 2004'));
-    expect(kThirdPartyNotices, isNotEmpty);
-  });
+  test(
+    '(a) native Maven/Pod components and Apache-2.0 text are registered',
+    () async {
+      registerOstinatoLicenses(bundle: _FakeBundle());
+      final entries = await _collect();
+      final apache = entries.firstWhere(
+        (e) => e.packages.contains('com.google.mediapipe:tasks-vision 0.10.29'),
+      );
+      final text = apache.paragraphs.map((p) => p.text).join('\n');
+      expect(text, contains('Apache License'));
+      expect(text, contains('Version 2.0, January 2004'));
+      expect(kThirdPartyNotices, isNotEmpty);
+    },
+  );
 
   test('(b) registering twice does not duplicate entries', () async {
     registerOstinatoLicenses(bundle: _FakeBundle());
@@ -64,8 +66,9 @@ void main() {
     expect(modelText, contains('5134a3aad27a58b93da0088d431f366da362b44e3ccf'));
   });
 
-  testWidgets('(d) entry opens the license page with app name and legalese',
-      (tester) async {
+  testWidgets('(d) entry opens the license page with app name and legalese', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: const [
@@ -82,4 +85,43 @@ void main() {
     expect(find.text(ostinatoLicensesAppName), findsWidgets);
     expect(find.text(ostinatoLicensesLegalese), findsOneWidget);
   });
+
+  test('(e) legalese carries the all-rights-reserved notice', () {
+    expect(ostinatoLicensesLegalese, contains('All rights reserved'));
+  });
+
+  test('(f) Rust crate licences are in the in-app registry', () {
+    final all = kThirdPartyNotices.expand((n) => n.packages).toList();
+    expect(all.any((p) => p.startsWith('allo-isolate ')), isTrue);
+    expect(all.any((p) => p.startsWith('md-5 ')), isTrue);
+  });
+
+  for (final Locale locale in appSupportedLocales) {
+    testWidgets('(g) licenses entry is localized and opens the page in '
+        '$locale', (tester) async {
+      resetOstinatoLicensesFlagForTest();
+      LicenseRegistry.reset();
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: locale,
+          supportedLocales: appSupportedLocales,
+          localizationsDelegates: appLocalizationsDelegates,
+          home: const Scaffold(body: OstinatoLicensesEntry()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final BuildContext ctx = tester.element(
+        find.byKey(const Key('ostinato-licenses-entry')),
+      );
+      final String title = MaterialLocalizations.of(ctx).licensesPageTitle;
+      expect(find.text(title), findsOneWidget);
+      if (locale.languageCode != 'en') {
+        expect(title, isNot('Licenses'));
+      }
+      await tester.tap(find.byKey(const Key('ostinato-licenses-entry')));
+      await tester.pumpAndSettle();
+      expect(find.byType(LicensePage), findsOneWidget);
+      expect(find.textContaining('All rights reserved'), findsOneWidget);
+    });
+  }
 }
