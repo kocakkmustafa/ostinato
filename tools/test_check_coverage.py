@@ -550,6 +550,7 @@ class CheckCoverageTest(unittest.TestCase):
         "lib/app/practice/loop/tempo_ladder_copy.dart",
         "lib/app/practice/loop/v1_paywall_copy.dart",
         "lib/app/practice/own_recording/own_recording_copy.dart",
+        "lib/app/practice/setup/mic_health_copy.dart",
         "lib/app/retention/retention_copy.dart",
         "lib/app/screens/settings_copy.dart",
         "lib/app/screens/v1_home_copy.dart",

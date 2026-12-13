@@ -134,6 +134,11 @@ final class PracticeSessionController extends ChangeNotifier {
   /// Input route reported by capture for this run (before the grid exists).
   AudioRoute inputRoute = AudioRoute.unknown;
 
+  /// OST-151: the setup warnings detected for this run (Voice Isolation,
+  /// Bluetooth microphone, ...), read with the route; empty until read or when
+  /// nothing was detected. Only the hint logic reads it.
+  List<SetupWarning> setupFindings = const [];
+
   /// Calibration route of this run; null until known or when unknown.
   CalibrationRoute? calibrationRoute;
   RouteLatency? _routeLatency;
@@ -263,6 +268,7 @@ final class PracticeSessionController extends ChangeNotifier {
     timeline = null;
     inputRoute = AudioRoute.unknown;
     calibrationRoute = null;
+    setupFindings = const [];
     _routeLatency = null;
     _transport = null;
     heldEvent = null;
@@ -374,8 +380,21 @@ final class PracticeSessionController extends ChangeNotifier {
     }
     if (epoch != _runEpoch || !running) return;
     // The route is read once the clicks play (capture has reported it by
-    // then); environment and stored values were loaded meanwhile.
-    if (anchor != null) _applyRoute(await setupRead);
+    // then); environment and stored values were loaded meanwhile. The run is
+    // checked again after the wait, before anything is applied to it.
+    if (anchor != null) {
+      final read = await setupRead;
+      if (epoch != _runEpoch || !running) return;
+      _applyRoute(read);
+    } else {
+      // No clicks (wait mode): the warnings are still worth keeping, but the
+      // start does not wait for the probe.
+      unawaited(
+        setupRead.then((read) {
+          if (epoch == _runEpoch && running) _keepFindings(read);
+        }),
+      );
+    }
     if (epoch != _runEpoch || !running) return;
     final latency = _routeLatency;
     final now = _clock.nowUs(_localUs()) ?? 0;
@@ -464,9 +483,14 @@ final class PracticeSessionController extends ChangeNotifier {
     }
   }
 
+  void _keepFindings(({AudioEnvironment env, SetupProfile profile})? read) {
+    if (read != null) setupFindings = setupWarnings(read.env);
+  }
+
   void _applyRoute(({AudioEnvironment env, SetupProfile profile})? read) {
     final store = setup;
     if (read == null || store == null) return;
+    _keepFindings(read);
     final profile = read.profile;
     final route = calibrationRouteOf(inputRoute, read.env);
     calibrationRoute = route;
@@ -867,6 +891,7 @@ final class PracticeSessionController extends ChangeNotifier {
     _onsets = null;
     inputRoute = AudioRoute.unknown;
     calibrationRoute = null;
+    setupFindings = const [];
     _routeLatency = null;
     displayBeat = (at ?? loopRange?.start ?? 0.0) - score.beatsPerBar;
     _stopping = false;

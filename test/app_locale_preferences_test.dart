@@ -432,9 +432,14 @@ void main() {
     // OST-103 ja guard, 10 left from the 2026-11-15 neutralisation): 11387 - 12 = 11375.
     // YENI-20 prunes 4 orphans of the single welcome page (3 "What's inside"
     // rows, "Step {v0} of {v1}"): 11375 - 4 = 11371.
+    // YENI-21 + OST-151 add 8 (MicHealthCopy x 7, HearingHintCopy.micMode):
+    // 11371 + 8 = 11379. The review round replaces the micMode text (Voice
+    // Isolation only: one id out, one in) and adds 2 (settings unreadable,
+    // permission restricted): 11379 + 2 = 11381.
     // YENI-25: 4 guitar S1 lessons (M01 +2, M02 +1, M03 +1) add 43 text pairs: 11371 + 43 = 11414.
-    // YENI-25 wave 2: 3 guitar S2 lessons (M07 +1, M08 +2) add 32 text pairs: 11414 + 32 = 11446.
-    expect(appMessageIds, hasLength(11444));
+    // YENI-25 wave 2: 3 guitar S2 lessons (M07 +1, M08 +2) add 32 text pairs: 11414 + 32 = 11446;
+    // the review fixes net -2 (11444). Merged with main (11424): 11424 + 30 = 11454.
+    expect(appMessageIds, hasLength(11454));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
