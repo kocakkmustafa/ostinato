@@ -493,20 +493,16 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
   }
 
   Future<V1Lesson?> _load(String? accountId) async {
-    try {
-      final override = debugNextLessonLoader;
-      if (override != null) return await override(widget.course, accountId);
-      final catalog = await V1CourseCatalog.load(course: widget.course);
-      final records = await V1PracticeProgressStore(
-        accountUserId: accountId,
-      ).load();
-      final checks = await V1LessonCheckStore(accountUserId: accountId).load();
-      // Same pick as "Start next lesson".
-      return V1CourseState(catalog, records, checks).startNext?.lesson;
-    } on Object {
-      // Fall back to the plain line.
-    }
-    return null;
+    // Hata yutulmaz: FutureBuilder hatayı görünür satıra çevirir.
+    final override = debugNextLessonLoader;
+    if (override != null) return override(widget.course, accountId);
+    final catalog = await V1CourseCatalog.load(course: widget.course);
+    final records = await V1PracticeProgressStore(
+      accountUserId: accountId,
+    ).load();
+    final checks = await V1LessonCheckStore(accountUserId: accountId).load();
+    // Same pick as "Start next lesson".
+    return V1CourseState(catalog, records, checks).startNext?.lesson;
   }
 
   @override
@@ -519,7 +515,9 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
           ? snap.data
           : null;
       final ear = widget.course == 'ear';
-      return Text(
+      final failed =
+          snap.connectionState == ConnectionState.done && snap.hasError;
+      final line = Text(
         lesson == null
             ? uiText(
                 context,
@@ -534,6 +532,42 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
         // Bilgi metni kırpılmaz: 3,0x yazı ölçeğinde ve uzun dillerde (de, fr,
         // pl) 2 satır yetmez; kart kaydırılan sütunda, yükseklik serbest.
         style: hankenText(size: 12.5, color: widget.color),
+      );
+      if (!failed) return line;
+      final prefix = ear ? 'ear' : 'guitar';
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          line,
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: <Widget>[
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  localized(
+                    context,
+                    'Lessons could not be loaded.',
+                    'Dersler yüklenemedi.',
+                  ),
+                  key: Key('$prefix-card-error'),
+                  style: hankenText(size: 12.5, color: widget.color),
+                ),
+              ),
+              TextButton(
+                key: Key('$prefix-card-retry'),
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                  foregroundColor: widget.color,
+                ),
+                onPressed: () => setState(() {
+                  _next = _load(_accountId);
+                }),
+                child: Text(localized(context, 'Retry', 'Yeniden dene')),
+              ),
+            ],
+          ),
+        ],
       );
     },
   );
