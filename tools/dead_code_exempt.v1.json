@@ -49,27 +49,6 @@
       "sona_erme": "Rust R2 PR-2 (analiz yolu main'e baglaninca) girdi silinir"
     },
     {
-      "yol": "lib/src/rust/api.dart",
-      "kategori": "2x",
-      "gerekce": "flutter_rust_bridge uretilmis kopru dosyasi (K-87); el yazisi degil, Rust R2 PR-2 baglayana dek main'den erisilemez.",
-      "bilet": "OST-062",
-      "sona_erme": "Rust R2 PR-2 (kopru main'e baglaninca) girdi silinir"
-    },
-    {
-      "yol": "lib/src/rust/frb_generated.dart",
-      "kategori": "2x",
-      "gerekce": "flutter_rust_bridge uretilmis kopru dosyasi (K-87); Rust R2 PR-2 baglayana dek main'den erisilemez.",
-      "bilet": "OST-062",
-      "sona_erme": "Rust R2 PR-2 (kopru main'e baglaninca) girdi silinir"
-    },
-    {
-      "yol": "lib/src/rust/frb_generated.io.dart",
-      "kategori": "2x",
-      "gerekce": "flutter_rust_bridge uretilmis kopru dosyasi (K-87, frb_generated.dart'in kosullu io kolu); Rust R2 PR-2 baglayana dek main'den erisilemez.",
-      "bilet": "OST-062",
-      "sona_erme": "Rust R2 PR-2 (kopru main'e baglaninca) girdi silinir"
-    },
-    {
       "yol": "lib/app/practice/own_recording/own_recording_audience.dart",
       "kategori": "2x",
       "gerekce": "Saf yas bandi kurali; OST-085 yas kapisi ona baglanacak (dosya belgesi: 'not wired to the product yet'); yalniz ost_024_gecici_kayit_test kullanir.",

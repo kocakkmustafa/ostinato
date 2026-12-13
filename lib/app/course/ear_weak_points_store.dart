@@ -5,6 +5,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
+import 'ear_review_schedule.dart';
 import 'ear_weak_points.dart';
 
 /// OST-080 — kulak zayıf nokta kaydı: YALNIZ cihazda, hesap klasöründe
@@ -55,10 +56,9 @@ final class EarWeakPointsStore {
   }, writing: true);
 
   /// Ders kimliği → son sonuçlar. Bozuk/okunamayan dosya → boş (fırlatmaz).
-  Future<Map<String, List<EarDrillResult>>> load() =>
-      _run(_loadQuietly).catchError(
-        (Object _) => <String, List<EarDrillResult>>{},
-      );
+  Future<Map<String, List<EarDrillResult>>> load() => _run(
+    _loadQuietly,
+  ).catchError((Object _) => <String, List<EarDrillResult>>{});
 
   Future<Map<String, List<EarDrillResult>>> _loadQuietly(File file) async {
     try {
@@ -145,7 +145,16 @@ final class EarWeakPointsStore {
   }
 
   /// Zayıf noktalar ([earWeakPoints]); [knownLessonIds] kataloğunda olmayan
-  /// dersleri süzer.
-  Future<List<EarWeakPoint>> weakPoints({Set<String>? knownLessonIds}) async =>
-      earWeakPoints(await load(), knownLessonIds: knownLessonIds);
+  /// dersleri süzer. [scheduler] verilirse aynı satırlar en düşük hatırlama
+  /// olasılığı önce yeniden dizilir ([rankByRecall]); zamanlayıcı yanıt
+  /// vermezse bugünkü sıralama kalır.
+  Future<List<EarWeakPoint>> weakPoints({
+    Set<String>? knownLessonIds,
+    EarReviewScheduler? scheduler,
+  }) async {
+    final byLesson = await load();
+    final points = earWeakPoints(byLesson, knownLessonIds: knownLessonIds);
+    if (scheduler == null) return points;
+    return rankByRecall(points, byLesson, scheduler, _now());
+  }
 }

@@ -15,6 +15,11 @@
 #[path = "../../src/api/mod.rs"]
 mod api;
 
+// `api` `crate::srs`'i kullanır (OST-080); aynı dosya BİREBİR dahil edilir.
+#[allow(dead_code, unused_imports, clippy::enum_variant_names)]
+#[path = "../../src/srs/mod.rs"]
+mod srs;
+
 use std::path::{Path, PathBuf};
 
 use ostinato_parity::golden::{Golden, GoldenError};

@@ -1,6 +1,10 @@
 //! FSRS-6 formülleri (21 parametre). Formüller açık algoritma tanımından
 //! elle yazıldı; kod kopyalanmadı. Referans değerler test modülünde.
 //!
+//! Kaynak: py-fsrs (MIT), <https://github.com/open-spaced-repetition/py-fsrs>,
+//! commit cb8b14e5157d14e7f8e448be2e5cbb933197ff6c. Varsayılan ağırlıklar ve
+//! test değerleri oradan alınmıştır; değerler veridir, kod kopyalanmadı.
+//!
 //! Tüm işlevler saf ve `f64`; geçersiz girdide panik yok, `Err` döner.
 
 /// Kararlılığın alt sınırı (gün).
@@ -37,6 +41,18 @@ pub enum FsrsError {
     /// Ağırlık dizisi sınır dışı.
     InvalidParameters,
 }
+
+impl std::fmt::Display for FsrsError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(match self {
+            Self::InvalidRating => "invalid rating (expected 1..=4 for this step)",
+            Self::InvalidInput => "invalid input (non-finite, negative or out of range value)",
+            Self::InvalidParameters => "invalid parameters (weight outside its bounds)",
+        })
+    }
+}
+
+impl std::error::Error for FsrsError {}
 
 /// Değerlendirme notu.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -85,7 +101,7 @@ impl Default for Params {
 }
 
 fn check_stability(s: f64) -> Result<(), FsrsError> {
-    if s.is_finite() && s > 0.0 {
+    if s.is_finite() && s >= S_MIN {
         Ok(())
     } else {
         Err(FsrsError::InvalidInput)
@@ -114,6 +130,17 @@ fn check_days(t: f64) -> Result<(), FsrsError> {
     } else {
         Err(FsrsError::InvalidInput)
     }
+}
+
+/// Gün yuvarlaması: yarımda çifte (py-fsrs'in Python `round()` davranışı).
+fn round_days(x: f64) -> f64 {
+    x.round_ties_even()
+}
+
+/// e^x, `pow` üzerinden: mobil `.so`/framework tanımsız sembol beyaz listesi
+/// libm `exp`'i içermez, `pow`'u içerir (`tool/check_undefined_symbols.sh`).
+fn exp(x: f64) -> f64 {
+    std::f64::consts::E.powf(x)
 }
 
 fn clamp_stability(s: f64) -> f64 {
@@ -164,7 +191,7 @@ impl Params {
     }
 
     fn initial_difficulty_raw(&self, rating: Rating) -> f64 {
-        self.p(4) - (self.p(5) * (f64::from(rating as u8) - 1.0)).exp() + 1.0
+        self.p(4) - exp(self.p(5) * (f64::from(rating as u8) - 1.0)) + 1.0
     }
 
     /// Geri çağırılabilirlik R(t,S).
@@ -208,10 +235,10 @@ impl Params {
         if rating == Rating::Again {
             return Err(FsrsError::InvalidRating);
         }
-        let gain = self.p(8).exp()
+        let gain = exp(self.p(8))
             * (11.0 - difficulty)
             * stability.powf(-self.p(9))
-            * (((1.0 - retrievability) * self.p(10)).exp() - 1.0)
+            * (exp((1.0 - retrievability) * self.p(10)) - 1.0)
             * hard
             * easy;
         Ok(clamp_stability(stability * (1.0 + gain)))
@@ -230,15 +257,15 @@ impl Params {
         let long = self.p(11)
             * difficulty.powf(-self.p(12))
             * ((stability + 1.0).powf(self.p(13)) - 1.0)
-            * ((1.0 - retrievability) * self.p(14)).exp();
-        let short = stability / (self.p(17) * self.p(18)).exp();
+            * exp((1.0 - retrievability) * self.p(14));
+        let short = stability / exp(self.p(17) * self.p(18));
         Ok(clamp_stability(long.min(short)))
     }
 
     /// Aynı gün (kısa dönem) kararlılık.
     pub fn stability_short_term(&self, stability: f64, rating: Rating) -> Result<f64, FsrsError> {
         check_stability(stability)?;
-        let mut inc = (self.p(17) * (f64::from(rating as u8) - 3.0 + self.p(18))).exp()
+        let mut inc = exp(self.p(17) * (f64::from(rating as u8) - 3.0 + self.p(18)))
             * stability.powf(-self.p(19));
         if rating != Rating::Again {
             inc = inc.max(1.0);
@@ -255,15 +282,19 @@ impl Params {
         Ok(stability / self.factor() * (desired_retention.powf(1.0 / self.decay()) - 1.0))
     }
 
-    /// Tam gün aralığı: yuvarlanır, en az 1, en çok `max_days`.
+    /// Tam gün aralığı: yarımda çifte yuvarlanır, en az 1, en çok `max_days`
+    /// (`max_days` 0 ise `InvalidInput`).
     pub fn next_interval_days(
         &self,
         stability: f64,
         desired_retention: f64,
         max_days: u32,
     ) -> Result<u32, FsrsError> {
+        if max_days == 0 {
+            return Err(FsrsError::InvalidInput);
+        }
         let raw = self.next_interval(stability, desired_retention)?;
-        let capped = raw.round().max(1.0).min(f64::from(max_days.max(1)));
+        let capped = round_days(raw).max(1.0).min(f64::from(max_days));
         // 1 ≤ capped ≤ max_days ≤ u32::MAX; kesme güvenli.
         #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
         Ok(capped as u32)
@@ -513,5 +544,49 @@ mod tests {
             st = p.review(Some(st), Rating::Again, 1.0).unwrap();
             assert!(st.stability >= S_MIN);
         }
+    }
+
+    #[test]
+    fn round_days_ties_to_even_like_python_round() {
+        // py-fsrs Python `round()`: yarımda çifte.
+        assert_eq!(round_days(0.5), 0.0);
+        assert_eq!(round_days(1.5), 2.0);
+        assert_eq!(round_days(2.5), 2.0);
+        assert_eq!(round_days(3.5), 4.0);
+        assert_eq!(round_days(2.4), 2.0);
+        assert_eq!(round_days(2.6), 3.0);
+    }
+
+    #[test]
+    fn zero_max_days_is_invalid_input() {
+        let p = Params::default();
+        assert_eq!(
+            p.next_interval_days(3.0, 0.9, 0),
+            Err(FsrsError::InvalidInput)
+        );
+        assert_eq!(p.next_interval_days(3.0, 0.9, 1).unwrap(), 1);
+    }
+
+    #[test]
+    fn stability_below_minimum_is_invalid() {
+        let p = Params::default();
+        assert!(p.retrievability(1.0, S_MIN * 0.5).is_err());
+        assert!(p.retrievability(1.0, S_MIN).is_ok());
+        assert!(p.stability_short_term(S_MIN * 0.5, Rating::Good).is_err());
+        assert!(p.next_interval(S_MIN * 0.5, 0.9).is_err());
+    }
+
+    #[test]
+    fn error_has_display_and_error_impl() {
+        for e in [
+            FsrsError::InvalidRating,
+            FsrsError::InvalidInput,
+            FsrsError::InvalidParameters,
+        ] {
+            assert!(!e.to_string().is_empty(), "{e:?}");
+        }
+        assert!(FsrsError::InvalidRating.to_string().contains("rating"));
+        let boxed: Box<dyn std::error::Error> = Box::new(FsrsError::InvalidInput);
+        assert!(boxed.to_string().contains("input"));
     }
 }
