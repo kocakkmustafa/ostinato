@@ -3,7 +3,6 @@
 // platform's x.y.z is compared with this app's version; an older app gets one
 // dismissible, non-blocking notice per session. Malformed or missing values
 // never warn. The expected texts are LITERAL.
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
