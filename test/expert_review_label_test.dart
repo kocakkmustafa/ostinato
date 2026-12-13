@@ -19,7 +19,8 @@ const Map<String, String> _expected = {
   'ar': 'محتوى الدروس بانتظار مراجعة الخبراء.',
   'de': 'Die Lektionsinhalte warten auf die Prüfung durch Fachleute.',
   'en': 'Lesson content is awaiting expert review.',
-  'es-419': 'El contenido de las lecciones espera la revisión de especialistas.',
+  'es-419':
+      'El contenido de las lecciones espera la revisión de especialistas.',
   'fr': "Le contenu des leçons attend d'être examiné par des spécialistes.",
   'hi': 'पाठों की सामग्री विशेषज्ञ समीक्षा की प्रतीक्षा में है।',
   'id': 'Isi pelajaran menunggu tinjauan ahli.',

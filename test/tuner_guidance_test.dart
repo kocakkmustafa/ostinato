@@ -29,7 +29,10 @@ void main() {
           [for (var i = 0; i < p.stringCount; i++) p.noteName(i)].join(' ');
       expect(names(TuningPresets.guitarStandard), 'E2 A2 D3 G3 B3 E4');
       expect(names(TuningPresets.guitarDropD), 'D2 A2 D3 G3 B3 E4');
-      expect(names(TuningPresets.guitarHalfStepDown), 'E♭2 A♭2 D♭3 G♭3 B♭3 E♭4');
+      expect(
+        names(TuningPresets.guitarHalfStepDown),
+        'E♭2 A♭2 D♭3 G♭3 B♭3 E♭4',
+      );
       expect(names(TuningPresets.guitarDadgad), 'D2 A2 D3 G3 A3 D4');
       expect(names(TuningPresets.guitarOpenG), 'D2 G2 D3 G3 B3 D4');
       expect(names(TuningPresets.bass4), 'E1 A1 D2 G2');
@@ -43,8 +46,11 @@ void main() {
       for (final preset in TuningPresets.all) {
         final profile = preset.instrument.profile;
         for (final midi in preset.midis) {
-          expect(hz(midi), greaterThanOrEqualTo(profile.minHz),
-              reason: '${preset.id} $midi');
+          expect(
+            hz(midi),
+            greaterThanOrEqualTo(profile.minHz),
+            reason: '${preset.id} $midi',
+          );
           expect(hz(midi), lessThanOrEqualTo(profile.maxHz));
         }
       }
@@ -157,13 +163,17 @@ void main() {
         preset: TuningPresets.guitarStandard,
         refusal: r,
       );
-      expect(refused(TunerRefusal.insufficientSamples).kind,
-          TunerReadoutKind.listening);
+      expect(
+        refused(TunerRefusal.insufficientSamples).kind,
+        TunerReadoutKind.listening,
+      );
       final quiet = refused(TunerRefusal.tooQuiet);
       expect(quiet.kind, TunerReadoutKind.couldNotMeasure);
       expect(quiet.reason, CouldNotMeasureReason.tooQuiet);
-      expect(refused(TunerRefusal.unstable).reason,
-          CouldNotMeasureReason.unclear);
+      expect(
+        refused(TunerRefusal.unstable).reason,
+        CouldNotMeasureReason.unclear,
+      );
     });
 
     test('a different A4 reference shifts the target', () {

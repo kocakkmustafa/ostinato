@@ -57,21 +57,24 @@ void main() {
       expect(ids.last, 'gtr-s4-test-b');
     });
 
-    test('units: modules, tracks and level tests; the last non-drill-only lesson gates', () {
-      final s1 = catalog.levels.first.units.map((u) => u.id);
-      expect(s1, [
-        'gtr-s1-m01',
-        'gtr-s1-m02',
-        'gtr-s1-m03',
-        'gtr-s1-m04',
-        'gtr-s1-test',
-      ]);
-      expect(catalog.unit('gtr-s1-m02')!.gate.id, 'gtr-s1-m02-10');
-      expect(catalog.unit('gtr-s1-test')!.isTest, isTrue);
-      expect(catalog.unit('gtr-s4-m19a')!.track, 'a');
-      expect(catalog.unit('gtr-s4-test-b')!.track, 'b');
-      expect(catalog.unitOf('gtr-s4-m19b-07').id, 'gtr-s4-m19b');
-    });
+    test(
+      'units: modules, tracks and level tests; the last non-drill-only lesson gates',
+      () {
+        final s1 = catalog.levels.first.units.map((u) => u.id);
+        expect(s1, [
+          'gtr-s1-m01',
+          'gtr-s1-m02',
+          'gtr-s1-m03',
+          'gtr-s1-m04',
+          'gtr-s1-test',
+        ]);
+        expect(catalog.unit('gtr-s1-m02')!.gate.id, 'gtr-s1-m02-10');
+        expect(catalog.unit('gtr-s1-test')!.isTest, isTrue);
+        expect(catalog.unit('gtr-s4-m19a')!.track, 'a');
+        expect(catalog.unit('gtr-s4-test-b')!.track, 'b');
+        expect(catalog.unitOf('gtr-s4-m19b-07').id, 'gtr-s4-m19b');
+      },
+    );
 
     test('measured = A2/A3 single-note lines the loop can run', () {
       expect(a('gtr-s1-m02-02'), V1LessonAvailability.measured);

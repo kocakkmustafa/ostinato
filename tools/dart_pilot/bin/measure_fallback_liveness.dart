@@ -34,15 +34,22 @@ void main(List<String> args) {
 
   // Modellenmiş sözlük = dersin kapsadığı 8 akor (ruleset'le birebir).
   const specs = <String, (int, ChordQuality)>{
-    'E': (4, ChordQuality.major), 'A': (9, ChordQuality.major),
-    'D': (2, ChordQuality.major), 'G': (7, ChordQuality.major),
-    'C': (0, ChordQuality.major), 'Am': (9, ChordQuality.minor),
-    'Em': (4, ChordQuality.minor), 'Dm': (2, ChordQuality.minor),
+    'E': (4, ChordQuality.major),
+    'A': (9, ChordQuality.major),
+    'D': (2, ChordQuality.major),
+    'G': (7, ChordQuality.major),
+    'C': (0, ChordQuality.major),
+    'Am': (9, ChordQuality.minor),
+    'Em': (4, ChordQuality.minor),
+    'Dm': (2, ChordQuality.minor),
   };
   final templates = [
     for (final e in specs.entries)
-      ChordTemplate(e.value.$1, e.value.$2,
-          e.value.$2 == ChordQuality.major ? const [0, 4, 7] : const [0, 3, 7]),
+      ChordTemplate(
+        e.value.$1,
+        e.value.$2,
+        e.value.$2 == ChordQuality.major ? const [0, 4, 7] : const [0, 3, 7],
+      ),
   ];
   final detector = ChordDetector(templates: templates);
 
@@ -63,12 +70,23 @@ void main(List<String> args) {
     'G (sözlükte)': [43, 47, 50, 55, 59, 67],
   };
 
-  Map<String, dynamic> measure(String label, List<int> midi, {bool noise = false}) {
+  Map<String, dynamic> measure(
+    String label,
+    List<int> midi, {
+    bool noise = false,
+  }) {
     final signal = noise
-        ? SyntheticTone.roomNoise(sampleRate: sampleRate, seconds: seconds, amplitude: 0.05)
+        ? SyntheticTone.roomNoise(
+            sampleRate: sampleRate,
+            seconds: seconds,
+            amplitude: 0.05,
+          )
         : SyntheticTone.chord(
-            midiNotes: midi, sampleRate: sampleRate, seconds: seconds,
-            strumSpreadSeconds: 0.025);
+            midiNotes: midi,
+            sampleRate: sampleRate,
+            seconds: seconds,
+            strumSpreadSeconds: 0.025,
+          );
 
     var windows = 0, refused = 0, lowScore = 0, lowMargin = 0, unusable = 0;
     final modelled = <String, int>{};
@@ -82,12 +100,18 @@ void main(List<String> args) {
       }
       refused++;
       // Reddin SEBEBİNİ ayır: aynı sayı, üç farklı teşhis demektir.
-      final chroma = const ChromaAnalyzer().analyze(slice, sampleRate: sampleRate);
+      final chroma = const ChromaAnalyzer().analyze(
+        slice,
+        sampleRate: sampleRate,
+      );
       if (chroma == null) {
         unusable++;
       } else {
-        final open = ChordDetector(templates: templates, minScore: 0, minRunnerUpMargin: 0)
-            .classify(chroma);
+        final open = ChordDetector(
+          templates: templates,
+          minScore: 0,
+          minRunnerUpMargin: 0,
+        ).classify(chroma);
         if (open == null) {
           unusable++;
         } else if (open.score < 0.55) {
@@ -102,10 +126,18 @@ void main(List<String> args) {
       'label': label,
       'windows': windows,
       'durationS': double.parse(durationS.toStringAsFixed(2)),
-      'windowsPerSecond': double.parse((windows / durationS).toStringAsFixed(2)),
+      'windowsPerSecond': double.parse(
+        (windows / durationS).toStringAsFixed(2),
+      ),
       'fallback': refused,
-      'fallbackShare': double.parse((windows == 0 ? 0 : refused / windows).toStringAsFixed(3)),
-      'refusalReason': {'lowScore': lowScore, 'lowMargin': lowMargin, 'unusable': unusable},
+      'fallbackShare': double.parse(
+        (windows == 0 ? 0 : refused / windows).toStringAsFixed(3),
+      ),
+      'refusalReason': {
+        'lowScore': lowScore,
+        'lowMargin': lowMargin,
+        'unusable': unusable,
+      },
       'modelled': modelled,
       'modelledTotal': modelled.values.fold<int>(0, (a, b) => a + b),
     };
@@ -113,22 +145,29 @@ void main(List<String> args) {
 
   final oovRows = [for (final e in oov.entries) measure(e.key, e.value)];
   oovRows.add(measure('oda gürültüsü (ses DEĞİL)', const [], noise: true));
-  final controlRows = [for (final e in control.entries) measure(e.key, e.value)];
+  final controlRows = [
+    for (final e in control.entries) measure(e.key, e.value),
+  ];
 
   void show(String title, List<Map<String, dynamic>> rows) {
     stdout.writeln('\n$title');
     for (final r in rows) {
       final m = (r['modelled'] as Map).entries
-          .map((e) => '${e.key}×${e.value}').join(' ');
-      stdout.writeln('  ${(r['label'] as String).padRight(26)} '
-          'pencere ${r['windows']} (${r['windowsPerSecond']}/sn) · '
-          'FALLBACK ${r['fallback']} (%${((r['fallbackShare'] as double) * 100).round()}) · '
-          'modellenmiş ${r['modelledTotal']}${m.isEmpty ? '' : '  [$m]'}');
+          .map((e) => '${e.key}×${e.value}')
+          .join(' ');
+      stdout.writeln(
+        '  ${(r['label'] as String).padRight(26)} '
+        'pencere ${r['windows']} (${r['windowsPerSecond']}/sn) · '
+        'FALLBACK ${r['fallback']} (%${((r['fallbackShare'] as double) * 100).round()}) · '
+        'modellenmiş ${r['modelledTotal']}${m.isEmpty ? '' : '  [$m]'}',
+      );
       final rr = r['refusalReason'] as Map;
       if ((r['fallback'] as int) > 0) {
-        stdout.writeln('  ${' '.padRight(26)} red sebebi: '
-            'düşük-skor ${rr['lowScore']} · ayıramama ${rr['lowMargin']} · '
-            'kullanılamaz ${rr['unusable']}');
+        stdout.writeln(
+          '  ${' '.padRight(26)} red sebebi: '
+          'düşük-skor ${rr['lowScore']} · ayıramama ${rr['lowMargin']} · '
+          'kullanılamaz ${rr['unusable']}',
+        );
       }
     }
   }
@@ -138,12 +177,27 @@ void main(List<String> args) {
 
   // TEŞHİS (reçete §3 tablosu). Kontrol satırı olmadan hiçbir orana
   // "yüksek/düşük" denemez — bu yüzden teşhis ikisini birlikte okur.
-  final oovFallback = oovRows.fold<int>(0, (a, r) => a + (r['fallback'] as int));
-  final oovModelled = oovRows.fold<int>(0, (a, r) => a + (r['modelledTotal'] as int));
-  final ctlFallback = controlRows.fold<int>(0, (a, r) => a + (r['fallback'] as int));
-  final ctlModelled = controlRows.fold<int>(0, (a, r) => a + (r['modelledTotal'] as int));
+  final oovFallback = oovRows.fold<int>(
+    0,
+    (a, r) => a + (r['fallback'] as int),
+  );
+  final oovModelled = oovRows.fold<int>(
+    0,
+    (a, r) => a + (r['modelledTotal'] as int),
+  );
+  final ctlFallback = controlRows.fold<int>(
+    0,
+    (a, r) => a + (r['fallback'] as int),
+  );
+  final ctlModelled = controlRows.fold<int>(
+    0,
+    (a, r) => a + (r['modelledTotal'] as int),
+  );
   final oovWindows = oovRows.fold<int>(0, (a, r) => a + (r['windows'] as int));
-  final ctlWindows = controlRows.fold<int>(0, (a, r) => a + (r['windows'] as int));
+  final ctlWindows = controlRows.fold<int>(
+    0,
+    (a, r) => a + (r['windows'] as int),
+  );
 
   final oovShare = oovFallback / oovWindows;
   final ctlShare = ctlFallback / ctlWindows;
@@ -161,54 +215,67 @@ void main(List<String> args) {
     final f = r['fallback'] as int;
     final m = r['modelledTotal'] as int;
     if (w > 0 && m > f) {
-      final top = (r['modelled'] as Map<String, int>).entries
-          .reduce((a, b) => a.value >= b.value ? a : b);
-      mechanismA.add('${r['label']} → ${top.key} olarak ${top.value}/$w pencere '
-          '(%${(100 * top.value / w).round()}), fallback yalnız $f');
+      final top = (r['modelled'] as Map<String, int>).entries.reduce(
+        (a, b) => a.value >= b.value ? a : b,
+      );
+      mechanismA.add(
+        '${r['label']} → ${top.key} olarak ${top.value}/$w pencere '
+        '(%${(100 * top.value / w).round()}), fallback yalnız $f',
+      );
     }
   }
 
   String verdict;
   if (mechanismA.isNotEmpty) {
-    verdict = '🔴 MEKANİZMA A — GİRDİ BAŞINA: ${mechanismA.length}/${oovRows.length} '
+    verdict =
+        '🔴 MEKANİZMA A — GİRDİ BAŞINA: ${mechanismA.length}/${oovRows.length} '
         'sözlük-dışı girdi, fallback\'e düşmek yerine en yakın MODELLENMİŞ '
         'akora tamamlanıyor. Toplam oran (%${(oovShare * 100).round()} vs '
         'kontrol %${(ctlShare * 100).round()}) bunu GİZLİYOR.';
   } else if (oovFallback == 0 && oovModelled == 0) {
     verdict = '🔴 MEKANİZMA B (görünmezlik): girdi hüküm yoluna hiç girmedi.';
   } else if (oovShare <= ctlShare) {
-    verdict = '🟠 AYIRMA YOK: sözlük-dışı red oranı (%${(oovShare * 100).round()}) '
+    verdict =
+        '🟠 AYIRMA YOK: sözlük-dışı red oranı (%${(oovShare * 100).round()}) '
         'kontrolden (%${(ctlShare * 100).round()}) yüksek DEĞİL.';
   } else {
-    verdict = '✅ FALLBACK CANLI ve girdi başına AYIRT EDİYOR: sözlük-dışı '
+    verdict =
+        '✅ FALLBACK CANLI ve girdi başına AYIRT EDİYOR: sözlük-dışı '
         '%${(oovShare * 100).round()}, kontrol %${(ctlShare * 100).round()}.';
   }
   stdout.writeln('\nTEŞHİS: $verdict');
   for (final a in mechanismA) {
     stdout.writeln('   · $a');
   }
-  stdout.writeln('SINIR: ölçüm SENTETİK girdiyle yapıldı — gerçek gitar kaydı '
-      'yok (kurucu-bekleyen). Reçete §3.2: sonuç "sentetikte tetiklendi" diye okunur.');
+  stdout.writeln(
+    'SINIR: ölçüm SENTETİK girdiyle yapıldı — gerçek gitar kaydı '
+    'yok (kurucu-bekleyen). Reçete §3.2: sonuç "sentetikte tetiklendi" diye okunur.',
+  );
 
-  final outPath = args.isEmpty ? '../../docs/g1/fallback-liveness-guitar.json' : args.first;
+  final outPath = args.isEmpty
+      ? '../../docs/g1/fallback-liveness-guitar.json'
+      : args.first;
   File(outPath).writeAsStringSync(
-      const JsonEncoder.withIndent(' ').convert({
-    'measuredAt': 'motion_core-v0.8.6 / ostinato_audio 0.1.0',
-    'recipe': 'FALLBACK-CANLILIK-RECETESI.md (M-F-184)',
-    'inputKind': 'synthetic',
-    r'$limit': 'Gerçek gitar kaydı yok — "sentetikte tetiklendi" olarak okunur (reçete §3.2).',
-    'vocabulary': specs.keys.toList(),
-    'fallbackClass': 'ChordDetector.detect() -> null (minScore 0.55 / minRunnerUpMargin 0.06)',
-    'outOfVocabulary': oovRows,
-    'control': controlRows,
-    'mechanismA': mechanismA,
-    'summary': {
-      'oovFallbackShare': double.parse(oovShare.toStringAsFixed(3)),
-      'controlFallbackShare': double.parse(ctlShare.toStringAsFixed(3)),
-      'oovModelledTotal': oovModelled,
-      'controlModelledTotal': ctlModelled,
-      'verdict': verdict,
-    },
-  }));
+    const JsonEncoder.withIndent(' ').convert({
+      'measuredAt': 'motion_core-v0.8.6 / ostinato_audio 0.1.0',
+      'recipe': 'FALLBACK-CANLILIK-RECETESI.md (M-F-184)',
+      'inputKind': 'synthetic',
+      r'$limit':
+          'Gerçek gitar kaydı yok — "sentetikte tetiklendi" olarak okunur (reçete §3.2).',
+      'vocabulary': specs.keys.toList(),
+      'fallbackClass':
+          'ChordDetector.detect() -> null (minScore 0.55 / minRunnerUpMargin 0.06)',
+      'outOfVocabulary': oovRows,
+      'control': controlRows,
+      'mechanismA': mechanismA,
+      'summary': {
+        'oovFallbackShare': double.parse(oovShare.toStringAsFixed(3)),
+        'controlFallbackShare': double.parse(ctlShare.toStringAsFixed(3)),
+        'oovModelledTotal': oovModelled,
+        'controlModelledTotal': ctlModelled,
+        'verdict': verdict,
+      },
+    }),
+  );
   stdout.writeln('\n→ $outPath yazıldı');
 }

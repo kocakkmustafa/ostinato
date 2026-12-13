@@ -23,29 +23,46 @@ import 'package:motion_core/motion_core.dart';
 void main(List<String> args) async {
   final want = args.isEmpty ? null : args.first;
   if (want == null) {
-    stderr.writeln('kullanım: dart run bin/windowed_reference.dart <voice|guitar|piano>');
+    stderr.writeln(
+      'kullanım: dart run bin/windowed_reference.dart <voice|guitar|piano>',
+    );
     exit(64);
   }
 
-  final lib = Directory('${Platform.environment['HOME']}/motion-harvest/ostinato/landmarks');
-  final instFile = File('${Directory.current.path}/../../config/fixture-instrument-map.json');
-  final instMap = (jsonDecode(instFile.readAsStringSync()) as Map<String, dynamic>)
-      .map((k, v) => MapEntry(k, v as String));
+  final lib = Directory(
+    '${Platform.environment['HOME']}/motion-harvest/ostinato/landmarks',
+  );
+  final instFile = File(
+    '${Directory.current.path}/../../config/fixture-instrument-map.json',
+  );
+  final instMap =
+      (jsonDecode(instFile.readAsStringSync()) as Map<String, dynamic>).map(
+        (k, v) => MapEntry(k, v as String),
+      );
 
-  final files = lib.listSync().whereType<File>().where((f) => f.path.endsWith('.json')).toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final files =
+      lib
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
 
   final rawFixturesById = <String, Fixture>{};
   for (final f in files) {
     final id = f.uri.pathSegments.last.split('.').first;
     if (instMap[id] != want) continue;
-    rawFixturesById[id] = Fixture.fromJson(jsonDecode(f.readAsStringSync()) as Map<String, dynamic>);
+    rawFixturesById[id] = Fixture.fromJson(
+      jsonDecode(f.readAsStringSync()) as Map<String, dynamic>,
+    );
   }
 
   stdout.writeln('ÇALGI: $want — kaynak havuzu: ${rawFixturesById.length}');
-  stdout.writeln('windowRule: heuristic-mostStatic90, PROVISIONAL '
-      '(pilot.dart sezgisi — 90 karelik en az hareketli açı-uzayı penceresi; '
-      'rig-onaylı izolasyon DEĞİL)\n');
+  stdout.writeln(
+    'windowRule: heuristic-mostStatic90, PROVISIONAL '
+    '(pilot.dart sezgisi — 90 karelik en az hareketli açı-uzayı penceresi; '
+    'rig-onaylı izolasyon DEĞİL)\n',
+  );
 
   const extractor = JointAngleExtractor(specs: StandardJoints.upperBody);
   final normalizer = PoseNormalizer();
@@ -60,8 +77,10 @@ void main(List<String> args) async {
 
     if (frames.length <= 90) {
       windowedFixturesById[id] = fx;
-      stdout.writeln('  $id  frames=${frames.length} eligible=$elig  '
-          '(90 kareden kısa/eşit — pencere uygulanmadı, olduğu gibi)');
+      stdout.writeln(
+        '  $id  frames=${frames.length} eligible=$elig  '
+        '(90 kareden kısa/eşit — pencere uygulanmadı, olduğu gibi)',
+      );
       continue;
     }
 
@@ -102,41 +121,59 @@ void main(List<String> args) async {
       labels: fx.labels,
       provenance: fx.provenance,
     );
-    stdout.writeln('  $id  frames=${frames.length}→90 eligible=$elig  '
-        'pencere=[${tStart.toStringAsFixed(1)}s-${tEnd.toStringAsFixed(1)}s] '
-        '(video ${(frames.last.tSeconds).toStringAsFixed(0)}s uzunluğunda)');
+    stdout.writeln(
+      '  $id  frames=${frames.length}→90 eligible=$elig  '
+      'pencere=[${tStart.toStringAsFixed(1)}s-${tEnd.toStringAsFixed(1)}s] '
+      '(video ${(frames.last.tSeconds).toStringAsFixed(0)}s uzunluğunda)',
+    );
   }
 
   const cli = ReferenceCli(specs: StandardJoints.upperBody);
 
-  stdout.writeln('\n=== periyot ölçümü (uygun kaynaklar, PENCERELİ — notApplied beklenir: madde 3) ===');
+  stdout.writeln(
+    '\n=== periyot ölçümü (uygun kaynaklar, PENCERELİ — notApplied beklenir: madde 3) ===',
+  );
   const periodEstimator = CyclePeriodEstimator();
   for (final e in windowedFixturesById.entries) {
-    if (ReferenceCli.eligibilityOf(e.value) != TakeEligibility.attested) continue;
+    if (ReferenceCli.eligibilityOf(e.value) != TakeEligibility.attested)
+      continue;
     final prepared = cli.prepareTake(e.key, e.value);
     final p = periodEstimator.estimate(prepared.take.frames);
-    stdout.writeln('  ${e.key}: measured=${p.measured} '
-        '${p.measured ? "periodFrames=${p.periodFrames} periodicity=${p.periodicity.toStringAsFixed(3)}" : "reason=${p.reason}"}');
+    stdout.writeln(
+      '  ${e.key}: measured=${p.measured} '
+      '${p.measured ? "periodFrames=${p.periodFrames} periodicity=${p.periodicity.toStringAsFixed(3)}" : "reason=${p.reason}"}',
+    );
   }
 
   Map<String, dynamic> artifact;
   try {
-    artifact = cli.buildArtifact(technique: want, fixturesById: windowedFixturesById);
+    artifact = cli.buildArtifact(
+      technique: want,
+      fixturesById: windowedFixturesById,
+    );
   } on ArgumentError catch (e) {
     stdout.writeln('\n⛔ buildArtifact REDDETTİ (havuz kapı-altı):\n   $e');
     exit(2);
   } on ReferenceAgreementError catch (e) {
-    stdout.writeln('\n⛔ buildArtifact REDDETTİ (M-F-47 anlaşma kapısı — SULANMA GİDİNCE DE ANLAŞMIYOR):');
+    stdout.writeln(
+      '\n⛔ buildArtifact REDDETTİ (M-F-47 anlaşma kapısı — SULANMA GİDİNCE DE ANLAŞMIYOR):',
+    );
     stdout.writeln('   $e');
     exit(2);
   }
 
-  stdout.writeln('\n✅ buildArtifact KABUL ETTİ (sulanma giderilince ANLAŞTI) — sayılar yine de PROVISIONAL:');
+  stdout.writeln(
+    '\n✅ buildArtifact KABUL ETTİ (sulanma giderilince ANLAŞTI) — sayılar yine de PROVISIONAL:',
+  );
   final result = artifact['result'] as Map<String, dynamic>;
-  stdout.writeln('  measurementProvenance : ${artifact['measurementProvenance']} (+ windowRule: heuristic-mostStatic90)');
+  stdout.writeln(
+    '  measurementProvenance : ${artifact['measurementProvenance']} (+ windowRule: heuristic-mostStatic90)',
+  );
   stdout.writeln('  contributingTakes     : ${result['contributingTakes']}');
   stdout.writeln('  distinctSources       : ${result['distinctSources']}');
-  stdout.writeln('  mirrorConfident       : ${result['mirrorConfident']} (gapMeasured: ${result['mirrorGapMeasured']})');
+  stdout.writeln(
+    '  mirrorConfident       : ${result['mirrorConfident']} (gapMeasured: ${result['mirrorGapMeasured']})',
+  );
   stdout.writeln('  unreliableJoints      : ${result['unreliableJoints']}');
   stdout.writeln('  meanAgreement         : ${result['meanAgreement']}');
 
@@ -151,7 +188,9 @@ void main(List<String> args) async {
     }
     if (vals.isEmpty) continue;
     vals.sort();
-    stdout.writeln('  ${(joints[j] as String).padRight(20)} '
-        'medyan ${vals[vals.length ~/ 2].toStringAsFixed(1)}°  (n=${vals.length} kare)');
+    stdout.writeln(
+      '  ${(joints[j] as String).padRight(20)} '
+      'medyan ${vals[vals.length ~/ 2].toStringAsFixed(1)}°  (n=${vals.length} kare)',
+    );
   }
 }

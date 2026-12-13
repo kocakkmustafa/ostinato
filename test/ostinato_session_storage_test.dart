@@ -98,14 +98,16 @@ void main() {
     seenKey = null;
   });
 
-  test('platform without a secure store: Supabase default, nothing touched',
-      () async {
-    legacy.value = _session;
-    expect(await choose(platform: false), isNull);
-    expect(marker.set, isFalse);
-    expect(seenKey, isNull);
-    expect(legacy.value, _session);
-  });
+  test(
+    'platform without a secure store: Supabase default, nothing touched',
+    () async {
+      legacy.value = _session;
+      expect(await choose(platform: false), isNull);
+      expect(marker.set, isFalse);
+      expect(seenKey, isNull);
+      expect(legacy.value, _session);
+    },
+  );
 
   test('empty Supabase URL: Supabase default', () async {
     expect(await choose(url: ''), isNull);
@@ -129,59 +131,69 @@ void main() {
     final second = await choose();
     await second!.initialize();
     expect(secure.values, {_key: _session});
-    expect((second as MotionMigratingSessionStorage).outcome,
-        MotionSessionMigrationOutcome.alreadyMigrated);
-  });
-
-  test('new or re-install: the previous install\'s Keychain session is gone',
-      () async {
-    secure.values[_key] = _leftover;
-    final storage = await choose();
-    expect(storage, isNotNull);
-    await storage!.initialize();
-
-    expect(secure.values, isEmpty);
-    expect(marker.set, isTrue);
-    expect(await storage.hasAccessToken(), isFalse);
-    expect(events, contains('stale_keychain_session_removed'));
-  });
-
-  test('a person signing in after a re-install keeps the new session',
-      () async {
-    secure.values[_key] = _leftover;
-    final storage = (await choose())!;
-    await storage.initialize();
-    await storage.persistSession(_session);
-
-    final next = (await choose())!; // next launch: marker present
-    await next.initialize();
-    expect(await next.accessToken(), _session);
-  });
-
-  test('migration interrupted (secure write fails): the session is NOT lost',
-      () async {
-    legacy.value = _session;
-    secure.failWrite = StateError('platform said SENTINEL-AAA');
-    final storage = await choose();
-    await storage!.initialize();
-
     expect(
-      (storage as MotionMigratingSessionStorage).outcome,
-      MotionSessionMigrationOutcome.fellBackToLegacy,
+      (second as MotionMigratingSessionStorage).outcome,
+      MotionSessionMigrationOutcome.alreadyMigrated,
     );
-    expect(legacy.value, _session); // still there
-    expect(await storage.accessToken(), _session); // and still served
-    expect(secure.values, isEmpty);
   });
 
-  test('marker cannot be written: not the Supabase default, session untouched',
-      () async {
-    legacy.value = _session;
-    marker.failSet = StateError('disk');
-    expect(await choose(), isNotNull);
-    expect(legacy.value, _session);
-    expect(secure.values, isEmpty);
-  });
+  test(
+    'new or re-install: the previous install\'s Keychain session is gone',
+    () async {
+      secure.values[_key] = _leftover;
+      final storage = await choose();
+      expect(storage, isNotNull);
+      await storage!.initialize();
+
+      expect(secure.values, isEmpty);
+      expect(marker.set, isTrue);
+      expect(await storage.hasAccessToken(), isFalse);
+      expect(events, contains('stale_keychain_session_removed'));
+    },
+  );
+
+  test(
+    'a person signing in after a re-install keeps the new session',
+    () async {
+      secure.values[_key] = _leftover;
+      final storage = (await choose())!;
+      await storage.initialize();
+      await storage.persistSession(_session);
+
+      final next = (await choose())!; // next launch: marker present
+      await next.initialize();
+      expect(await next.accessToken(), _session);
+    },
+  );
+
+  test(
+    'migration interrupted (secure write fails): the session is NOT lost',
+    () async {
+      legacy.value = _session;
+      secure.failWrite = StateError('platform said SENTINEL-AAA');
+      final storage = await choose();
+      await storage!.initialize();
+
+      expect(
+        (storage as MotionMigratingSessionStorage).outcome,
+        MotionSessionMigrationOutcome.fellBackToLegacy,
+      );
+      expect(legacy.value, _session); // still there
+      expect(await storage.accessToken(), _session); // and still served
+      expect(secure.values, isEmpty);
+    },
+  );
+
+  test(
+    'marker cannot be written: not the Supabase default, session untouched',
+    () async {
+      legacy.value = _session;
+      marker.failSet = StateError('disk');
+      expect(await choose(), isNotNull);
+      expect(legacy.value, _session);
+      expect(secure.values, isEmpty);
+    },
+  );
 
   test('YENİ-16: doubt never falls back to the plain SDK store; a session '
       'written in that launch reaches no plain store', () async {

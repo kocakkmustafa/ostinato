@@ -172,7 +172,8 @@ void main() {
         for (final f
             in (committed['files'] as List).cast<Map<String, dynamic>>())
           (f['path'] as String, f['sha256'] as String),
-        for (final i in onsetFiles) (i['file'] as String, i['sha256File'] as String),
+        for (final i in onsetFiles)
+          (i['file'] as String, i['sha256File'] as String),
       ]) {
         expect(sha256Hex(g.files[path]!), sha, reason: path);
         final onDisk = File('rust/parity/golden/$path').readAsBytesSync();

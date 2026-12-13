@@ -284,36 +284,39 @@ void main() {
     );
   }
 
-  test('exact dispose proof retries native close, then settles exact ACK', () async {
-    final port = _Port(
-      nativeReleaseOnActivity: false,
-      closeRetrySucceedsAfter: 2,
-    );
-    final owner = PracticeVideoSessionOwner(port: port);
-    final player = _Player();
-    expect(
-      await owner.open(player, isCurrent: () => true),
-      PracticeVideoOpenStatus.ready,
-    );
-    expect(await owner.close(), isFalse);
-    port.releaseAndRebindActivity();
-    expect(
-      await owner.recover(),
-      PracticeVideoRecoveryStatus.blockedUnconfirmed,
-    );
-    expect(port.closeRetries, 1);
-    expect(port.recoveries, 1);
-    expect(port.refreshes, 0);
-    expect(owner.blocked, isTrue);
-    expect(
-      await owner.recover(),
-      PracticeVideoRecoveryStatus.confirmedClosed,
-    );
-    expect(port.closeRetries, 2);
-    expect(port.recoveries, 3); // close retry twice, then latch settlement
-    expect(port.refreshes, 1);
-    expect(player.disposals, 1);
-  });
+  test(
+    'exact dispose proof retries native close, then settles exact ACK',
+    () async {
+      final port = _Port(
+        nativeReleaseOnActivity: false,
+        closeRetrySucceedsAfter: 2,
+      );
+      final owner = PracticeVideoSessionOwner(port: port);
+      final player = _Player();
+      expect(
+        await owner.open(player, isCurrent: () => true),
+        PracticeVideoOpenStatus.ready,
+      );
+      expect(await owner.close(), isFalse);
+      port.releaseAndRebindActivity();
+      expect(
+        await owner.recover(),
+        PracticeVideoRecoveryStatus.blockedUnconfirmed,
+      );
+      expect(port.closeRetries, 1);
+      expect(port.recoveries, 1);
+      expect(port.refreshes, 0);
+      expect(owner.blocked, isTrue);
+      expect(
+        await owner.recover(),
+        PracticeVideoRecoveryStatus.confirmedClosed,
+      );
+      expect(port.closeRetries, 2);
+      expect(port.recoveries, 3); // close retry twice, then latch settlement
+      expect(port.refreshes, 1);
+      expect(player.disposals, 1);
+    },
+  );
 
   test('foreign handler cannot use exact Dart proof for retry', () async {
     final port = _Port(
@@ -360,10 +363,7 @@ void main() {
     );
     expect(await owner.close(), isFalse);
     port.releaseAndRebindActivity();
-    expect(
-      await owner.recover(),
-      PracticeVideoRecoveryStatus.confirmedClosed,
-    );
+    expect(await owner.recover(), PracticeVideoRecoveryStatus.confirmedClosed);
     expect(port.closeRetries, 1);
     expect(port.recoveries, 2);
     expect(port.refreshes, 1);

@@ -230,11 +230,7 @@ void main() {
       tester,
     ) async {
       expect(lesson('gtr-s1-m01-04').practice.tempo, isNull);
-      await pump(
-        tester,
-        MemorySetupProfileStore(),
-        lessonId: 'gtr-s1-m01-04',
-      );
+      await pump(tester, MemorySetupProfileStore(), lessonId: 'gtr-s1-m01-04');
       expect(find.byKey(const Key('practice-calibration-badge')), findsNothing);
     });
 

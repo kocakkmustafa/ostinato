@@ -2084,8 +2084,7 @@ void main() {
             u.requiredGateIds.isNotEmpty &&
             u.requiredGateIds.every(
               (id) =>
-                  catalog.lesson(id)!.availability ==
-                  V1LessonAvailability.held,
+                  catalog.lesson(id)!.availability == V1LessonAvailability.held,
             ),
       );
       final recs = <String, V1PracticeRecord>{};

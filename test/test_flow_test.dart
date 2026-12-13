@@ -95,9 +95,9 @@ void main() {
     final body = raw('ear-s1-test');
     final practice = body['practice'] as Map<String, dynamic>;
     final sections = practice['sections'] as List<dynamic>;
-    final selfCheck = sections.firstWhere(
-      (s) => s['kind'] == 'selfCheck',
-    ) as Map<String, dynamic>;
+    final selfCheck =
+        sections.firstWhere((s) => s['kind'] == 'selfCheck')
+            as Map<String, dynamic>;
     selfCheck['required'] = true;
     expect(() => V1Lesson.fromJson(body), throwsFormatException);
     selfCheck['required'] = false;

@@ -60,10 +60,7 @@ abstract final class TunerCopy {
     'Dinliyorum. Tek bir teli bir kez çal ve tınlamasını bekle.',
   );
   static const UiCopy inTune = ('In tune', 'Akortlu');
-  static const UiCopy tighten = (
-    'Tighten slowly',
-    'Yavaşça sık',
-  );
+  static const UiCopy tighten = ('Tighten slowly', 'Yavaşça sık');
   static const UiCopy loosen = ('Loosen', 'Gevşet');
   static const UiCopy above = ('Above the note', 'Notanın üstünde');
   static const UiCopy below = ('Below the note', 'Notanın altında');
@@ -92,10 +89,7 @@ abstract final class TunerCopy {
     'The octave was unclear, so no direction is shown.',
     'Oktav belirsizdi; bu yüzden yön gösterilmiyor.',
   );
-  static const UiCopy playAgain = (
-    'Play again',
-    'Tekrar çal',
-  );
+  static const UiCopy playAgain = ('Play again', 'Tekrar çal');
   static const UiCopy playAgainHint = (
     'The reading was not steady enough to show a number. Pluck once and let the string ring.',
     'Okuma sayı gösterecek kadar kararlı değildi. Bir kez çal ve telin tınlamasını bekle.',
@@ -117,7 +111,10 @@ abstract final class TunerCopy {
     'In tune: {v0} of {v1} strings',
     'Akortlu: {v1} telden {v0}',
   );
-  static const UiCopy trace = ('Pitch trace · last 3 s', 'Perde izi · son 3 sn');
+  static const UiCopy trace = (
+    'Pitch trace · last 3 s',
+    'Perde izi · son 3 sn',
+  );
 
   static const UiCopy start = ('Start with permission', 'İzinle başlat');
   static const UiCopy stop = ('Stop microphone', 'Mikrofonu durdur');
@@ -154,6 +151,7 @@ abstract final class TunerCopy {
     'Audio stays in temporary memory on this device. It is never recorded or uploaded. Leaving this screen stops the microphone.',
     'Ses bu cihazda geçici bellekte kalır; kaydedilmez veya yüklenmez. Ekrandan çıkınca mikrofon durur.',
   );
+
   /// Shown after [DeviceAccuracyCopy.note] on the tuner.
   static const UiCopy newString = (
     'A new string stretches: check it again after a few minutes.',

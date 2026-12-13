@@ -45,10 +45,8 @@ void main() {
     () async {
       // B9: the removed guitar progress store stood in as a second writer;
       // the session journal now carries the guest / other-account checks.
-      SessionStore sessions(String? id) => SessionStore(
-        directoryProvider: () async => root,
-        accountUserId: id,
-      );
+      SessionStore sessions(String? id) =>
+          SessionStore(directoryProvider: () async => root, accountUserId: id);
       await sessions(null).save(session('guest'));
       await sessions(second).save(session('other'));
       await deleteAccountData(root, first);

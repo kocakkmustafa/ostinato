@@ -20,38 +20,44 @@ final class _Player implements PracticeVideoPlayerPort {
 }
 
 void main() {
-  test('lost ACK request retries only the original successful disposal', () async {
-    final port = FakePracticeAudioPort()
-      ..waitForNativeVideoRelease = true
-      ..dropNextVideoDisposeRequest = true;
-    port.onVideoDisposeAcknowledged = port.releaseNativeVideoForTest;
-    final owner = PracticeVideoSessionOwner(port: port);
-    final player = _Player();
+  test(
+    'lost ACK request retries only the original successful disposal',
+    () async {
+      final port = FakePracticeAudioPort()
+        ..waitForNativeVideoRelease = true
+        ..dropNextVideoDisposeRequest = true;
+      port.onVideoDisposeAcknowledged = port.releaseNativeVideoForTest;
+      final owner = PracticeVideoSessionOwner(port: port);
+      final player = _Player();
 
-    expect(
-      await owner.open(player, isCurrent: () => true),
-      PracticeVideoOpenStatus.ready,
-    );
-    final originalPermit = player.permit!;
-    expect(await owner.close(), isFalse);
-    expect(owner.blocked, isTrue);
-    expect(player.disposals, 1);
-    expect(port.videoDisposeConfirmations, [true]);
-    expect((await port.readAllAudioState()).activeSide, PracticeAudioSide.video);
+      expect(
+        await owner.open(player, isCurrent: () => true),
+        PracticeVideoOpenStatus.ready,
+      );
+      final originalPermit = player.permit!;
+      expect(await owner.close(), isFalse);
+      expect(owner.blocked, isTrue);
+      expect(player.disposals, 1);
+      expect(port.videoDisposeConfirmations, [true]);
+      expect(
+        (await port.readAllAudioState()).activeSide,
+        PracticeAudioSide.video,
+      );
 
-    expect(
-      await owner.recover(),
-      PracticeVideoRecoveryStatus.confirmedClosed,
-    );
-    expect(port.videoDisposeConfirmations, [true, true]);
-    expect(
-      port.videoDisposePermits.every(
-        (permit) => identical(permit, originalPermit),
-      ),
-      isTrue,
-    );
-    expect(player.disposals, 1);
-    expect(owner.blocked, isFalse);
-    expect((await port.readAllAudioState()).allClear, isTrue);
-  });
+      expect(
+        await owner.recover(),
+        PracticeVideoRecoveryStatus.confirmedClosed,
+      );
+      expect(port.videoDisposeConfirmations, [true, true]);
+      expect(
+        port.videoDisposePermits.every(
+          (permit) => identical(permit, originalPermit),
+        ),
+        isTrue,
+      );
+      expect(player.disposals, 1);
+      expect(owner.blocked, isFalse);
+      expect((await port.readAllAudioState()).allClear, isTrue);
+    },
+  );
 }

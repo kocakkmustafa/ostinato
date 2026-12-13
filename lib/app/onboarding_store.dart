@@ -47,7 +47,9 @@ final class FileOnboardingStore implements OnboardingStore {
   Future<void> markComplete() async {
     try {
       await (await _marker()).writeAsString(
-          'Ostinato onboarding v1 seen.\n', flush: true);
+        'Ostinato onboarding v1 seen.\n',
+        flush: true,
+      );
     } on Object {
       // Yazamamak akışı DURDURMAZ: kullanıcı karşılamayı gördü, uygulamayı
       // ona kilitlemenin bir gerekçesi yok. Bedeli bir sonraki açılışta onu

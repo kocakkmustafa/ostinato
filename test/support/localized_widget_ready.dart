@@ -29,8 +29,11 @@ Future<void> waitForLocalizedFixture(
       () => Future<void>.delayed(const Duration(milliseconds: 1)),
     );
   }
-  expect(ready(), isTrue,
-      reason: '$reason: no prepared localized frame after 200 real IO turns');
+  expect(
+    ready(),
+    isTrue,
+    reason: '$reason: no prepared localized frame after 200 real IO turns',
+  );
 }
 
 /// Loads every packaged catalog for the real root bundle once, with real IO,

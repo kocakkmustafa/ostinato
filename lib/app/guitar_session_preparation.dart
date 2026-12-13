@@ -6,7 +6,8 @@ import 'package:flutter/widgets.dart';
 /// It is not a tuning, posture, health, or skill verdict.
 final class GuitarSessionPreparation extends ChangeNotifier
     with WidgetsBindingObserver {
-  GuitarSessionPreparation({DateTime Function()? now}) : _now = now ?? DateTime.now {
+  GuitarSessionPreparation({DateTime Function()? now})
+    : _now = now ?? DateTime.now {
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -52,9 +53,7 @@ final class GuitarSessionPreparation extends ChangeNotifier
     final nextDay = DateTime(now.year, now.month, now.day + 1);
     final untilNextDay = nextDay.difference(now);
     _dateBoundary = Timer(
-      untilNextDay > Duration.zero
-          ? untilNextDay
-          : const Duration(seconds: 1),
+      untilNextDay > Duration.zero ? untilNextDay : const Duration(seconds: 1),
       () {
         if (isAcknowledged) {
           _scheduleDateBoundary();
