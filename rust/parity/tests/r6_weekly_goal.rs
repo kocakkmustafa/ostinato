@@ -10,7 +10,7 @@
     clippy::panic
 )]
 
-#[allow(dead_code)]
+#[allow(dead_code, unused_imports)]
 #[path = "../../src/retention/mod.rs"]
 mod retention;
 
