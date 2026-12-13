@@ -7,6 +7,7 @@ import 'package:motion_account/motion_account.dart';
 import 'app_locale.dart';
 import 'app_theme.dart';
 import 'app_theme_preferences.dart';
+import 'design/ostinato_tokens.dart';
 
 /// OST-094: a closable notice when an e-mail sign-in, recovery or confirmation
 /// link comes back failed. Only the failure CLASS is accepted, so raw server
@@ -108,21 +109,26 @@ final class _Banner extends StatelessWidget {
     return SafeArea(
       bottom: false,
       child: Padding(
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(OstinatoSpace.sm),
         child: Semantics(
           liveRegion: true,
           container: true,
           child: Material(
             color: scheme.errorContainer,
             elevation: 4,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(OstinatoRadius.md),
             child: Padding(
-              padding: const EdgeInsetsDirectional.only(start: 16, end: 4),
+              padding: const EdgeInsetsDirectional.only(
+                start: OstinatoSpace.lg,
+                end: OstinatoSpace.xs,
+              ),
               child: Row(
                 children: [
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                        vertical: OstinatoSpace.md,
+                      ),
                       child: Text(
                         _message(context),
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
