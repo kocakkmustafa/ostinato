@@ -17,7 +17,6 @@ import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
-import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 
@@ -76,17 +75,6 @@ void main() {
       discipline: c.guitar,
       lesson: c.lesson(LessonKind.locked),
       hue: c.hue,
-    ),
-    'degerlendirme': (c) => ReviewScreenRoute(
-      discipline: c.guitar,
-      lesson: c.lesson(LessonKind.scored),
-      hue: c.hue,
-      summary: const SessionSummary(
-        elapsedSeconds: 30,
-        sampleCount: 100,
-        outCount: 10,
-        history: <double>[3.0],
-      ),
     ),
     'ana-kok-kutuphane': (c) => OstinatoHome(
       repo: c.repo,

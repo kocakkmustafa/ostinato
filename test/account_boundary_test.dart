@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_data_directory.dart';
-import 'package:ostinato/app/session_store.dart';
+import 'support/legacy_session_journal.dart';
 
 void main() {
   const first = '11111111-1111-4111-8111-111111111111';
@@ -11,17 +11,17 @@ void main() {
   test('guest and two accounts keep distinct real session journals', () async {
     final root = await Directory.systemTemp.createTemp('ostinato_accounts');
     addTearDown(() async => root.delete(recursive: true));
-    final guest = SessionStore(directoryProvider: () async => root);
-    final one = SessionStore(
+    final guest = LegacySessionJournal(directoryProvider: () async => root);
+    final one = LegacySessionJournal(
       directoryProvider: () async => root,
       accountUserId: first,
     );
-    final two = SessionStore(
+    final two = LegacySessionJournal(
       directoryProvider: () async => root,
       accountUserId: second,
     );
-    PersistedSession session(String lesson) => PersistedSession(
-      schemaVersion: PersistedSession.currentSchemaVersion,
+    LegacySessionEntry session(String lesson) => LegacySessionEntry(
+      schemaVersion: LegacySessionEntry.legacySchemaVersion,
       disciplineId: 'guitar',
       lessonId: lesson,
       completedAt: DateTime.utc(2026, 9, 24),

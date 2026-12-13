@@ -1,9 +1,7 @@
-// OST-132: calendar days, not 24-hour spans, and ONE `today` per operation.
+// OST-132: ONE `today` per operation (the review screen's calendar-day line
+// was removed with the live camera path, OST-074).
 //
-// (1) The review screen's "last session" line counts calendar days (a session
-//     at 23:50 is "yesterday" at 00:10; a session 47 hours ago can be "2 days
-//     ago"; a clock set back never shows a negative age).
-// (2) The weekly goal store reads the clock ONCE per operation: the entry it
+// The weekly goal store reads the clock ONCE per operation: the entry it
 //     records and the status it reports use the same day, also when midnight
 //     passes between two clock reads; entries dated after today (clock set
 //     back) wait for their day and never count early.
@@ -12,72 +10,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/retention/weekly_goal.dart';
 import 'package:ostinato/app/retention/weekly_goal_store.dart';
-import 'package:ostinato/app/screens/review_screen.dart';
 
 void main() {
-  group('review: calendar days', () {
-    test('a session just before midnight is yesterday just after it', () {
-      final age = reviewAge(
-        DateTime(2026, 11, 3, 23, 50),
-        DateTime(2026, 11, 4, 0, 10),
-      );
-      expect(age.days, 1);
-    });
-
-    test('the same calendar day is day 0 even after 23 hours', () {
-      final age = reviewAge(
-        DateTime(2026, 11, 4, 0, 5),
-        DateTime(2026, 11, 4, 23, 55),
-      );
-      expect(age.days, 0);
-      expect(age.hours, 23);
-    });
-
-    test('less than 48 hours can still be two calendar days ago', () {
-      final age = reviewAge(
-        DateTime(2026, 11, 2, 23, 0),
-        DateTime(2026, 11, 4, 22, 0),
-      );
-      expect(age.days, 2);
-    });
-
-    test('more than 24 hours on the same side of midnight is not a day', () {
-      // 25 hours is still "yesterday" only when the date really changed.
-      final age = reviewAge(
-        DateTime(2026, 11, 2, 22, 0),
-        DateTime(2026, 11, 3, 23, 0),
-      );
-      expect(age.days, 1);
-      expect(age.hours, 25);
-    });
-
-    test('a month and a year boundary count real calendar days', () {
-      expect(
-        reviewAge(
-          DateTime(2026, 12, 31, 23, 30),
-          DateTime(2027, 1, 1, 0, 30),
-        ).days,
-        1,
-      );
-      expect(
-        reviewAge(DateTime(2026, 2, 27, 12), DateTime(2026, 3, 1, 12)).days,
-        2,
-      );
-    });
-
-    test('a clock set back never gives a negative age', () {
-      final age = reviewAge(DateTime(2026, 11, 5, 9), DateTime(2026, 11, 3, 9));
-      expect(age.days, 0);
-      expect(age.hours, 0);
-    });
-
-    test('UTC input is read as the learner\'s local day', () {
-      final local = DateTime(2026, 11, 3, 23, 50);
-      final age = reviewAge(local.toUtc(), DateTime(2026, 11, 4, 0, 10));
-      expect(age.days, 1);
-    });
-  });
-
   group('weekly goal store: one today per operation', () {
     late Directory root;
     setUp(() async {

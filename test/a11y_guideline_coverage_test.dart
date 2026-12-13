@@ -46,10 +46,6 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_content_screens_test.dart',
     'LessonLockedScreenRoute(',
   ),
-  'ReviewScreenRoute': (
-    'a11y_guideline_content_screens_test.dart',
-    'ReviewScreenRoute(',
-  ),
   'OnboardingScreen': (
     'a11y_guideline_content_screens_test.dart',
     'OnboardingScreen(',

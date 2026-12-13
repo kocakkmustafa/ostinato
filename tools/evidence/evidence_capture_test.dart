@@ -17,7 +17,6 @@ import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
-import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 
 /// Ekran-kanıtı üreticisi — O-037'nin kapanışı (koordinatör tetiği,
@@ -192,30 +191,7 @@ void main() {
 
   // 03/04 (Setup Check, Live): canlı kamera ekranları kaldırıldı (OST-074).
 
-  testWidgets('05 — Review (özet ekranı, gerçek SessionSummary)',
-      (WidgetTester t) async {
-    final Discipline d = guitar();
-    final Lesson l = d.lessons
-        .firstWhere((Lesson x) => x.id == 'guitar.foundations.posture');
-    const SessionSummary summary = SessionSummary(
-      elapsedSeconds: 92,
-      sampleCount: 72,
-      outCount: 9,
-      history: <double>[
-        3.0, 4.2, 5.8, 7.1, 6.4, 4.9, 3.2, 2.1, 3.8, 5.5,
-        6.9, 5.2, 3.6, 2.8, 4.1, 5.9, 7.3, 6.2, 4.4, 3.0,
-      ],
-    );
-    await t.pumpWidget(harness(ReviewScreenRoute(
-      discipline: d,
-      lesson: l,
-      hue: InstrumentHues.guitar,
-      summary: summary,
-    )));
-    await t.pump();
-    await capture(t, '05-review.png');
-    dumpText(t, '05-review.txt');
-  });
+  // 05 (Review): özet ekranı kaldırıldı (OST-074).
 
   testWidgets('06 — Settings', (WidgetTester t) async {
     await t.pumpWidget(harness(const SettingsScreen()));
@@ -314,22 +290,5 @@ void main() {
     dumpText(t, '13-course-lesson-list.txt');
   });
 
-  // ── 14 — SIFIR-ÖLÇÜM HÂLİ (O-070). Koordinatörün "0 gösteren her yüzey"
-  // kalemi. Bu hâl render probuyla GÖRÜLEBİLİR ve sim BEKLEMEZ: negatif
-  // yön ("bu gösterilmemeli", "bu metin şöyle olmalı").
-  testWidgets('14 — Review, HİÇ okunabilir kare yok (dördüncü hâl)',
-      (WidgetTester t) async {
-    final Discipline d = guitar();
-    await t.pumpWidget(harness(ReviewScreenRoute(
-      discipline: d,
-      lesson: d.lessons.first,
-      hue: InstrumentHues.guitar,
-      summary: const SessionSummary(
-          elapsedSeconds: 42, sampleCount: 0, outCount: 0,
-          history: <double>[]),
-    )));
-    await t.pump();
-    await capture(t, '14-review-nothing-readable.png');
-    dumpText(t, '14-review-nothing-readable.txt');
-  });
+  // 14 (Review, sıfır-ölçüm hâli): özet ekranı kaldırıldı (OST-074).
 }

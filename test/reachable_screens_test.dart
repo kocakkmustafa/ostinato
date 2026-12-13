@@ -807,13 +807,7 @@ void main() {
     // dalını artık kök sayıyor (`rootSurfaces`) ve ekran aşağıda (B1c) `root` olarak yürünüyor.
     // OST-224: empty again — `ComingSoonInstrumentScreen` was deleted from
     // `lib/` (guarded by `no_orphan_coming_soon_screen_test.dart`).
-    const Map<String, String> notWalked = <String, String>{
-      // OST-074: its only pusher (the live camera screen) was removed; the
-      // result page and its tests are dead code, deleted in a follow-up.
-      'ReviewScreenRoute':
-          'no screen pushes it since the live camera practice was removed '
-          '(OST-074); deletion is a follow-up',
-    };
+    const Map<String, String> notWalked = <String, String>{};
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).
     expect(notWalked.keys.toSet().difference(candidates), isEmpty,
