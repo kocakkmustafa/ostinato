@@ -328,9 +328,11 @@ void main() {
           outCount: 10,
           history: <double>[3.0],
         ),
-        previousSession: Future<PersistedSession?>.error(StateError('boom')),
+        previousSession: Future<PersistedSession?>(
+          () => throw StateError('boom'),
+        ),
       );
-      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 10));
       expect(
         find.byKey(const Key('review-last-session-error')),
         findsOneWidget,

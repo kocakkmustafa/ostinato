@@ -201,7 +201,7 @@
    "tür": "akış",
    "yol": "Library > Instrument > Course > Lesson > Setup check > Live > Review",
    "boş": "lib/app/screens/review_screen.dart «history.isEmpty» geçmiş yok",
-   "hata": "EKSİK — önceki oturum kartı FutureBuilder snapshot.error'a bakmaz; hata sessizce kartı gizler (lib/app/screens/review_screen.dart «FutureBuilder<PersistedSession?>» snapshot.error okunmaz)",
+   "hata": "lib/app/screens/review_screen.dart «snapshot.hasError» önceki oturum okunamazsa kart yerinde görünür hata metni",
    "yükleniyor": "lib/app/screens/review_screen.dart «FutureBuilder<PersistedSession?>» önceki oturum kartı hazır olana dek gizli",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },

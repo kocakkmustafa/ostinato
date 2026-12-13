@@ -5092,6 +5092,7 @@ const appMessageIds = <(String, String), String>{
   ("First strum Dm four times. Then pluck the chord string by string; the app checks each string. Then change between Dm and Am for 60 seconds.", "Önce Dm'ye dört kez vur. Sonra akoru tel tel çek; uygulama her teli kontrol eder. Ardından 60 saniye Dm ile Am arasında geç."): "6f895e6a21623001",
   ("The boogie pattern uses two strings. String 5 stays open on A2; string 4 moves between fret 2 and fret 4.", "Boogie kalıbı iki tel kullanır. 5. tel La2'de açık kalır; 4. tel 2. ve 4. perde arasında gidip gelir."): "6f8e31cb4b05ebb6",
   ("On G the root is G2 (string 6, fret 3) and the fifth is D3 (open string 4). The fretting hand does not move.", "G'de kök Sol2 (6. tel, 3. perde), beşli Re3'tür (açık 4. tel). Sol el hareket etmez."): "6f9156b30a84b49b",
+  ("Couldn’t read your previous session. This session’s result is not affected.", "Önceki oturum okunamadı. Bu oturumun sonucu etkilenmedi."): "6f982e6b628568d3",
   ("The crossing takes extra time. Loop F3 G3 F3 G3 slowly until the move feels small.", "Geçiş fazladan zaman alıyor. Hareket küçük gelene kadar Fa3 Sol3 Fa3 Sol3'ü yavaşça döngüle."): "6f9b367e56fd8534",
   ("Aim for the top note, sol, and let the way down follow. Runs rush most often on the notes after the top.", "Tepedeki notayı, sol'ü hedefle; iniş onu izlesin. Koşular en çok tepeden sonraki notalarda hızlanır."): "6f9fb7266ce2bbf2",
   ("Different answer: pedal was chosen for a stepwise line.", "Farklı cevap: basamaklı bir dizi için pedal seçildi."): "6fb96442174ecd33",
