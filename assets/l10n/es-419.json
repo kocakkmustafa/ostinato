@@ -2215,6 +2215,7 @@
 "902333b0e23d36de":"Solicitando detener el micrófono; no se confirmó su cierre. La observación no puede reiniciarse mientras la solicitud esté pendiente. Espera y luego actualiza el estado del micrófono.",
 "b88f3859611f68dc":"Se desconoce el estado de cierre del micrófono. La captura sigue desactivada hasta recibir confirmación de cierre del dispositivo. Actualiza el estado del micrófono.",
 "a47edcb5e18dd593":"No se pudo cargar la observación. El curso sigue disponible. Vuelve y abre esta pantalla de nuevo.",
-"0116ef5cd90609ec":"Esta lección requiere una suscripción y el servicio de cuenta no está disponible en este momento. Inténtalo de nuevo en un momento."
+"0116ef5cd90609ec":"Esta lección requiere una suscripción y el servicio de cuenta no está disponible en este momento. Inténtalo de nuevo en un momento.",
+"901f32e7a4ef834d":"Al menos 5 de 6 respuestas correctas."
 }
 }

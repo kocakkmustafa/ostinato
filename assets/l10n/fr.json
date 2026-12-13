@@ -2215,6 +2215,7 @@
 "902333b0e23d36de":"Demande d'arrêt du microphone en cours ; sa fermeture n'est pas confirmée. L'observation ne peut pas redémarrer tant que la demande d'arrêt est en attente. Patiente, puis actualise l'état du microphone.",
 "b88f3859611f68dc":"L'état de fermeture du microphone est inconnu. La capture reste désactivée jusqu'à confirmation de fermeture par l'appareil. Actualise l'état du microphone.",
 "a47edcb5e18dd593":"L'observation n'a pas pu être chargée. Le cours reste disponible. Reviens en arrière et rouvre cet écran.",
-"0116ef5cd90609ec":"Cette leçon nécessite un abonnement, et le service de compte est indisponible actuellement. Réessaie dans un instant."
+"0116ef5cd90609ec":"Cette leçon nécessite un abonnement, et le service de compte est indisponible actuellement. Réessaie dans un instant.",
+"901f32e7a4ef834d":"Au moins 5 réponses justes sur 6."
 }
 }

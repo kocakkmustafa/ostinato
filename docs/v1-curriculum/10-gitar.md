@@ -89,7 +89,7 @@
 
 ---
 
-## S2 — Akıcılık (63)
+## S2 — Akıcılık (66)
 
 ### M05 Akor geçişleri / Chord changes (13)
 
@@ -128,7 +128,7 @@
 | gtr-s2-m06-13 | Rhythm II checkpoint / Ritim II geçişi | İki kalıbı geçişlerle birleştirir | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE | — |
 | gtr-s2-m06-14 | Strum arrows to pattern names / Vuruş okları ve kalıp adları | Vuruş oklarını kalıp adlarıyla eşleştirir. | Ekranda 8 soruyu yanıtla: her vuruş oku dizisini kalıp adıyla eşleştir. | D | A0 | — | — |
 
-### M07 Yeni akorlar / New chords (11)
+### M07 Yeni akorlar / New chords (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -143,8 +143,9 @@
 | gtr-s2-m07-09 | Capo basics / Kapo temeli | Kapoyla tonu taşır | Kapo 2, G-şekli → sesli A; sesli tona göre doğrulama | M | A1+A4 | — | — |
 | gtr-s2-m07-10 | New chords checkpoint / Yeni akorlar geçişi | Yeni akorları ilerlemede kullanır | E7–A7–D7–Fmaj7 özgün 8 ölçü · ♩=72 · geçiş | M! | A3+A4 | SE | — |
 | gtr-s2-m07-11 | Sus, 7th and add9 symbols / Sus, 7 ve add9 simgeleri | Akor simgesindeki sus, 7 ve add9'u okur. | Ekranda 8 soruyu yanıtla: her akor simgesini sus, yedili ya da add9 ile eşleştir. | D | A0 | — | — |
+| gtr-s2-m07-12 | Spelling dominant 7th chords / Dominant yedili akorların harfleri | E7, A7, D7 ve B7'yi akor simgesinden nota nota yazar. | Ekranda 6 soruyu yanıtla: her dominant yedili akorun dört notasını seç. | D | A0 | — | — |
 
-### M08 Kromatik ve parmak bağımsızlığı / Chromatic and finger independence (10)
+### M08 Kromatik ve parmak bağımsızlığı / Chromatic and finger independence (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -158,6 +159,8 @@
 | gtr-s2-m08-08 | Speed ladder method / Hız merdiveni yöntemi | Temizliği koruyarak hızlanır | Kromatik ♩=60→90 (+5) | M | A2+A3 | KL, G2 | — |
 | gtr-s2-m08-09 | Hand care and stretch limits / El bakımı ve esneme sınırları | Ağrı/yorgunluk ayrımını ve molayı uygular | 2 dk gevşeme rutini; kontrol listesi | Ö | A0 | —, G2 | — |
 | gtr-s2-m08-10 | Chromatic checkpoint / Kromatik geçişi | Kromatik çıkış-inişi altı telde çalar | 1–4. perde, 6 tel çıkış-iniş · ♩=80 sekizlik · geçiş | M! | A2+A3 | KL | — |
+| gtr-s2-m08-11 | Chromatic names: strings 6 and 5 / Kromatik adlar: 6. ve 5. teller | 6. ve 5. tellerde açık telden 4. perdeye kromatik notaları adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
+| gtr-s2-m08-12 | Chromatic names: strings 4 to 1 / Kromatik adlar: 4.–1. teller | 4.–1. tellerde açık telden 4. perdeye kromatik notaları adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
 
 ### M09 Klavye, gam ve kulak / Fretboard, scale and ear (14)
 

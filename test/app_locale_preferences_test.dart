@@ -433,7 +433,8 @@ void main() {
     // YENI-20 prunes 4 orphans of the single welcome page (3 "What's inside"
     // rows, "Step {v0} of {v1}"): 11375 - 4 = 11371.
     // YENI-25: 4 guitar S1 lessons (M01 +2, M02 +1, M03 +1) add 43 text pairs: 11371 + 43 = 11414.
-    expect(appMessageIds, hasLength(11414));
+    // YENI-25 wave 2: 3 guitar S2 lessons (M07 +1, M08 +2) add 32 text pairs: 11414 + 32 = 11446.
+    expect(appMessageIds, hasLength(11446));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

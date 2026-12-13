@@ -1,0 +1,110 @@
+{
+  "id": "gtr-s2-m08-12",
+  "title": {
+    "en": "Chromatic names: strings 4 to 1",
+    "tr": "Kromatik adlar: 4.–1. teller"
+  },
+  "goal": {
+    "en": "Names the chromatic notes on strings 4 to 1 from the open string to fret 4.",
+    "tr": "4.–1. tellerde açık telden 4. perdeye kromatik notaları adlandırır."
+  },
+  "explanation": [
+    {
+      "en": "String 4: D open, D♯ at fret 1, E at fret 2, F at fret 3, F♯ at fret 4.",
+      "tr": "4. tel: Re açık, 1. perdede Re♯, 2. perdede Mi, 3. perdede Fa, 4. perdede Fa♯."
+    },
+    {
+      "en": "String 3: G open, G♯ at fret 1, A at fret 2, A♯ at fret 3, B at fret 4.",
+      "tr": "3. tel: Sol açık, 1. perdede Sol♯, 2. perdede La, 3. perdede La♯, 4. perdede Si."
+    },
+    {
+      "en": "String 2: B open, C at fret 1, C♯ at fret 2, D at fret 3, D♯ at fret 4.",
+      "tr": "2. tel: Si açık, 1. perdede Do, 2. perdede Do♯, 3. perdede Re, 4. perdede Re♯."
+    },
+    {
+      "en": "String 1: E open, F at fret 1, F♯ at fret 2, G at fret 3, G♯ at fret 4. Fret 4 on string 3 is B, the same note as open string 2. Flat names such as E♭ come in module 9.",
+      "tr": "1. tel: Mi açık, 1. perdede Fa, 2. perdede Fa♯, 3. perdede Sol, 4. perdede Sol♯. 3. telde 4. perde Si'dir; açık 2. telle aynı notadır. Mi♭ gibi bemol adlar 9. modülde gelir."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on a fretboard diagram: name the marked note, or tap the fret of a named note.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 8,
+      "params": {
+        "set": "fretboard_root_names",
+        "diagram": "fretboard",
+        "strings": [
+          4,
+          3,
+          2,
+          1
+        ],
+        "frets": [
+          0,
+          4
+        ],
+        "bothDirections": true
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
+      },
+      "fix": {
+        "en": "Count again from the open string: each fret toward the body adds one semitone.",
+        "tr": "Açık telden yeniden say: gövdeye doğru her perde bir yarım ses ekler."
+      }
+    },
+    {
+      "error": {
+        "en": "Different note: the right name on the other string.",
+        "tr": "Farklı nota: doğru ad, başka tel."
+      },
+      "fix": {
+        "en": "Say the string first: string 4 starts on D, string 3 on G, string 2 on B, string 1 on E.",
+        "tr": "Önce teli söyle: 4. tel Re ile, 3. tel Sol ile, 2. tel Si ile, 1. tel Mi ile başlar."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Work on strings 4 and 3 only, then add strings 2 and 1.",
+    "tr": "Yalnız 4. ve 3. telle çalış, sonra 2. ve 1. teli ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}
