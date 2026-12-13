@@ -436,7 +436,9 @@ void main() {
     // 11371 + 8 = 11379. The review round replaces the micMode text (Voice
     // Isolation only: one id out, one in) and adds 2 (settings unreadable,
     // permission restricted): 11379 + 2 = 11381.
-    expect(appMessageIds, hasLength(11381));
+    // YENI-25: 4 guitar S1 lessons (M01 +2, M02 +1, M03 +1) add 43 text pairs: 11371 + 43 = 11414.
+    // Both branches merged: 11371 + 43 + 10 = 11424.
+    expect(appMessageIds, hasLength(11424));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
