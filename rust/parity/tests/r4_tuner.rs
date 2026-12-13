@@ -210,7 +210,11 @@ fn golden_rows_match_dart_within_row_tolerances() {
         let got = run_row(row, &inputs).unwrap_or_else(|e| panic!("{what}: Rust hata {e:?}"));
         match (&got, &row["result"]) {
             (TunerResult::Refused(r), want) => {
-                assert_eq!(Some(r.name()), want["refusal"].as_str(), "{what}: ret nedeni");
+                assert_eq!(
+                    Some(r.name()),
+                    want["refusal"].as_str(),
+                    "{what}: ret nedeni"
+                );
             }
             (TunerResult::Measured(m), want) => {
                 let w = &want["measured"];
@@ -258,10 +262,16 @@ fn golden_rows_discriminate_every_branch() {
     assert!(ok.len() >= 25, "yeterince ölçülen satır yok: {}", ok.len());
     assert!(ok.iter().any(|m| m["fromLateReadings"] == true), "fromLate");
     assert!(ok.iter().any(|m| m["fromLateReadings"] == false));
-    assert!(ok.iter().any(|m| !m["centsFromTarget"].is_null()), "hedefli");
+    assert!(
+        ok.iter().any(|m| !m["centsFromTarget"].is_null()),
+        "hedefli"
+    );
     assert!(ok.iter().any(|m| m["centsFromTarget"].is_null()));
     let n = |m: &Value| m["readings"].as_array().unwrap().len();
-    assert!(ok.iter().any(|m| n(m) >= 5), "kırpılmış ortalama (≥5 okuma)");
+    assert!(
+        ok.iter().any(|m| n(m) >= 5),
+        "kırpılmış ortalama (≥5 okuma)"
+    );
     assert!(ok.iter().any(|m| n(m) < 5), "medyan (<5 okuma)");
     let fund = |m: &Value, v: bool| {
         m["readings"]
@@ -325,15 +335,27 @@ fn built_in_profiles_match_dart_constants() {
         PreciseTunerProfile::UKULELE,
         PreciseTunerProfile::BASS,
     );
-    assert_eq!((g.min_hz, g.max_hz, g.reading_window_ms), (60.0, 1400.0, 400));
+    assert_eq!(
+        (g.min_hz, g.max_hz, g.reading_window_ms),
+        (60.0, 1400.0, 400)
+    );
     assert_eq!((g.default_b, g.max_b), (1e-4, 1e-3));
-    assert_eq!((u.min_hz, u.max_hz, u.reading_window_ms), (150.0, 1400.0, 300));
+    assert_eq!(
+        (u.min_hz, u.max_hz, u.reading_window_ms),
+        (150.0, 1400.0, 300)
+    );
     assert_eq!((u.default_b, u.max_b), (3e-5, 5e-4));
-    assert_eq!((b.min_hz, b.max_hz, b.reading_window_ms), (28.0, 500.0, 600));
+    assert_eq!(
+        (b.min_hz, b.max_hz, b.reading_window_ms),
+        (28.0, 500.0, 600)
+    );
     assert_eq!((b.default_b, b.max_b, b.max_segment_ms), (2e-4, 2e-3, 1800));
     // Ortak varsayılanlar (Dart kurucu varsayılanları).
     assert_eq!(g.skip_after_attack_ms, 200);
     assert_eq!(g.adaptive_window_periods, Some(40.0));
     assert_eq!(g.max_late_spread_cents, Some(10.0));
-    assert_eq!((g.late_fraction, g.late_fraction_open, g.open_max_midi), (0.5, None, 64));
+    assert_eq!(
+        (g.late_fraction, g.late_fraction_open, g.open_max_midi),
+        (0.5, None, 64)
+    );
 }
