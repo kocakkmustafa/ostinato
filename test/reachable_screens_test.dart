@@ -350,6 +350,16 @@ void main() {
       // OST-016 (2.0): one live instrument → the singular catalog form
       // ("1 instrument preview …"; was "3 instrument previews …").
       requireSubstance(t, 'Settings', '1 instrument preview in the posture catalogue: Guitar');
+      // YENİ-21: Ayarlar → Mikrofon sağlığı (salt-okur ekran; açılırken
+      // izin sorulmaz, kayıt başlamaz). Gerçek dokunuşla varılır.
+      if (await reveal(t, find.byKey(const Key('settings-mic-health'))) &&
+          await tapIfPossible(
+              t, find.byKey(const Key('settings-mic-health')))) {
+        await t.pump(const Duration(milliseconds: 400));
+        note(t, '3b Settings → Microphone health', 'MicrophoneHealthScreen');
+        requireSubstance(t, 'Microphone health', 'Microphone health');
+        await goBack(t);
+      }
       await tapIfPossible(t, find.text('‹'));
       await t.pump(const Duration(milliseconds: 400));
     }
@@ -881,6 +891,8 @@ void main() {
       // Kapı/bayrak testten açılarak (Faz B):
       'FirstThreeMinutesScreen', 'TestFlowScreen', 'SelfCheckPart',
       'MirrorHoldScreen', 'PracticeResultScreen', 'OstinatoMembershipPage',
+      // ⬆ TABAN YÜKSELTİLDİ (YENİ-21): Ayarlar → Mikrofon sağlığı, dokunarak.
+      'MicrophoneHealthScreen',
     };
     expect(handWritten.difference(candidates), isEmpty,
         reason: '(e) TÜRETİM, elle bilinen kümeyi KAPSAMIYOR — desen kör: '
