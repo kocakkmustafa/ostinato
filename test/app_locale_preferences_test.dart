@@ -441,7 +441,8 @@ void main() {
     // the review fixes net -2 (11444). Merged with main (11424): 11424 + 30 = 11454.
     // YENI-25 wave 3: 7 guitar lessons (S3 M13 +1, S4 M15-M18 +6) add 77 text pairs: 11454 + 77 = 11531.
     // OST-076 adds 1 (the license page "All rights reserved." line): 11531 + 1 = 11532; YENİ-32b adds 1 more: 11533.
-    expect(appMessageIds, hasLength(11533));
+    // OST-094 adds 4 (sign-in link failure notice: expired, invalid, access denied, unknown): 11533 + 4 = 11537.
+    expect(appMessageIds, hasLength(11537));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

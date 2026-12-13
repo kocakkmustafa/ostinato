@@ -2228,6 +2228,10 @@
 "0116ef5cd90609ec":"Esta aula exige uma assinatura, e o serviço de conta está indisponível no momento. Tente de novo em instantes.",
 "901f32e7a4ef834d":"Pelo menos 5 de 6 respostas corretas.",
 "fb7cdee663aec5b6":"Todos os direitos reservados.",
-"6f982e6b628568d3":"Não foi possível ler a sessão anterior. O resultado desta sessão não é afetado."
+"6f982e6b628568d3":"Não foi possível ler a sessão anterior. O resultado desta sessão não é afetado.",
+"67aba761f4daa45f":"Este link de login expirou. Peça um novo na página da conta.",
+"45ea494629882f73":"Não é possível usar este link de login. Ele pode já ter sido usado ou aberto em outro dispositivo. Peça um novo.",
+"9e29fb99f262aa0f":"O login foi cancelado ou o acesso foi negado. Tente de novo.",
+"b7465c428aa1021c":"Não foi possível concluir o login por este link. Tente de novo."
 }
 }

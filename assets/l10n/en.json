@@ -11555,6 +11555,10 @@
 "521abb702bfcdbd3":"Say the string first, then count the frets from its open note.",
 "8366ae10834249cc":"Work on strings 6 to 4 first, then add strings 3 to 1.",
 "fb7cdee663aec5b6":"All rights reserved.",
-"6f982e6b628568d3":"Couldn’t read your previous session. This session’s result is not affected."
+"6f982e6b628568d3":"Couldn’t read your previous session. This session’s result is not affected.",
+"67aba761f4daa45f":"This sign-in link has expired. Ask for a new one on the account page.",
+"45ea494629882f73":"This sign-in link can't be used. It may already have been used or opened on another device. Ask for a new one.",
+"9e29fb99f262aa0f":"Sign-in was cancelled or access was denied. Please try again.",
+"b7465c428aa1021c":"We couldn't finish signing in from this link. Please try again."
 }
 }
