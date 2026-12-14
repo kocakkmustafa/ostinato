@@ -1,0 +1,102 @@
+{
+  "id": "ear-s1-m01-07",
+  "title": {
+    "en": "Close tempos",
+    "tr": "Yakın tempolar"
+  },
+  "goal": {
+    "en": "Hears a small tempo change.",
+    "tr": "Küçük bir tempo değişimini duyar."
+  },
+  "explanation": [
+    {
+      "en": "The two passages are close in speed now. Count four beats in each and compare how long the four beats take.",
+      "tr": "İki parça artık hız bakımından birbirine yakın. Her birinde dört vuruş say ve dört vuruşun ne kadar sürdüğünü karşılaştır."
+    },
+    {
+      "en": "Tap the beat lightly on your leg while you listen; your hand feels a tempo change before your ears name it.",
+      "tr": "Dinlerken vuruşu dizine hafifçe vur; elin tempo değişimini, kulağın adlandırmadan önce hisseder."
+    },
+    {
+      "en": "Higher notes or more notes do not mean faster. Compare only the beat.",
+      "tr": "Daha ince ya da daha çok nota, daha hızlı demek değildir. Yalnız vuruşu karşılaştır."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Listen to two passages that are close in speed and choose: faster, slower or the same.",
+      "tr": "Hızı birbirine yakın iki parçayı dinle ve seç: daha hızlı, daha yavaş ya da aynı."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 8 of 10 answers correct.",
+        "tr": "10 cevabın en az 8'i doğru."
+      },
+      "minCorrect": 8
+    },
+    "drill": {
+      "type": "tempo_compare",
+      "count": 10,
+      "params": {
+        "baseBpm": [
+          70,
+          110
+        ],
+        "deltaPercent": [
+          8,
+          15
+        ],
+        "allowSame": true
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "A busier passage was chosen as faster.",
+        "tr": "Daha kalabalık parça daha hızlı seçildi."
+      },
+      "fix": {
+        "en": "Tap the beat, not the notes; replay both and count four beats each.",
+        "tr": "Notalara değil vuruşa vur; ikisini de yeniden dinle ve dörder vuruş say."
+      }
+    },
+    {
+      "error": {
+        "en": "Different answer: a small change was heard as the same.",
+        "tr": "Farklı cevap: küçük bir değişiklik aynı sanıldı."
+      },
+      "fix": {
+        "en": "Count four beats in each passage and compare: the faster one reaches beat four sooner.",
+        "tr": "Her parçada dört vuruş say ve karşılaştır: hızlı olan dördüncü vuruşa daha erken varır."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Go back to 'Faster or slower?' first; its tempo differences are larger.",
+    "tr": "Önce 'Hızlı mı yavaş mı?' dersine dön; oradaki tempo farkları daha büyüktür."
+  },
+  "minutes": 6,
+  "expertPending": true
+}
