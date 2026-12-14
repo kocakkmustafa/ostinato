@@ -20,7 +20,11 @@ SPEC = dict(
     task_en='Put 5 care steps in order.', task_tr='5 bakım adımını sıraya koy.',
     measure='D', steps='A0', refs='—', drill_type='ordering', drill_count=5,
     drill_params={'set': 'guitar_care'}, minutes=5,
-    explanation=[{'en': 'Wipe the strings after playing.', 'tr': 'Çaldıktan sonra telleri sil.'}],
+    explanation=[
+        {'en': 'Wipe the strings after playing.', 'tr': 'Çaldıktan sonra telleri sil.'},
+        {'en': 'A dry cloth keeps sweat off the strings.', 'tr': 'Kuru bir bez teri tellerden uzak tutar.'},
+        {'en': 'Store the guitar in its case or on a stand.', 'tr': 'Gitarı kılıfında ya da askıda sakla.'},
+    ],
     common_errors=[{'error': {'en': 'Different order: tuning before wiping.', 'tr': 'Farklı sıra: silmeden önce akort.'}, 'fix': {'en': 'Wipe first, then tune.', 'tr': 'Önce sil, sonra akort et.'}}],
     adaptation={'en': 'Do two steps at a time.', 'tr': 'Adımları ikişer ikişer yap.'},
 )
