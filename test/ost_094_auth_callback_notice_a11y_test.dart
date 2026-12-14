@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
@@ -174,7 +173,7 @@ void main() {
     await _mount(tester, failure, const Locale('en'));
     final node = tester.getSemantics(find.text(_enExpired));
     expect(node.label, contains(_enExpired));
-    expect(node.getSemanticsData().hasFlag(SemanticsFlag.isLiveRegion), isTrue);
+    expect(node.flagsCollection.isLiveRegion, isTrue);
     handle.dispose();
   });
 
