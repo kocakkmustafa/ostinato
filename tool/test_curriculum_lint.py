@@ -90,6 +90,35 @@ class CurriculumLintTest(unittest.TestCase):
             with self.assertRaisesRegex(lint.LintError, pattern):
                 lint.check_content(lessons, content)
 
+    def test_explanation_needs_three_to_six_points(self) -> None:
+        # Mirrors v1_lesson.dart: '$id: explanation needs 3–6 points'.
+        lessons = lint.load()
+        content = self.tmp / 'content'
+        (content / 'ear').mkdir(parents=True)
+        src = lint.CONTENT / 'ear' / 'ear-s1-m01-03.json'
+        body = json.loads(src.read_text('utf-8'))
+        point = body['explanation'][0]
+        target = content / 'ear' / 'ear-s1-m01-03.json'
+        for n in (3, 6):
+            body['explanation'] = [dict(point) for _ in range(n)]
+            target.write_text(json.dumps(body, ensure_ascii=False), 'utf-8')
+            self.assertEqual(lint.check_content(lessons, content)['ear'], 1)
+        for bad in (0, 2, 7):
+            body['explanation'] = [dict(point) for _ in range(bad)]
+            target.write_text(json.dumps(body, ensure_ascii=False), 'utf-8')
+            with self.assertRaisesRegex(
+                    lint.LintError, r'ear/ear-s1-m01-03\.json: explanation needs 3–6 points'):
+                lint.check_content(lessons, content)
+        for bad in (None, 'text', {'en': 'a', 'tr': 'b'}):
+            body['explanation'] = bad
+            target.write_text(json.dumps(body, ensure_ascii=False), 'utf-8')
+            with self.assertRaisesRegex(lint.LintError, 'explanation needs 3–6 points'):
+                lint.check_content(lessons, content)
+        del body['explanation']
+        target.write_text(json.dumps(body, ensure_ascii=False), 'utf-8')
+        with self.assertRaisesRegex(lint.LintError, 'explanation needs 3–6 points'):
+            lint.check_content(lessons, content)
+
     def test_clap_blocks_stay_inside_their_module(self) -> None:
         lessons = lint.load()
         content = self.tmp / 'content'
