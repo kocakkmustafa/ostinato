@@ -1,0 +1,10476 @@
+{
+ "version": 1,
+ "note": "OST-068 R6 dilim 3a: Dart <-> Rust practice_outcome vektorleri. Beklenen cikti Dart uygulamasindan uretilmistir.",
+ "cases": [
+  {
+   "id": "criteria_for_lesson-01",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 1,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.8,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-02",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 2,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.85,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-03",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 3,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.85,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-04",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 4,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.9,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-05",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 1,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "4/4: q q ee q | h h"
+   },
+   "expect": {
+    "min_accuracy": 0.75,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": 90,
+    "rhythm": true
+   }
+  },
+  {
+   "id": "criteria_for_lesson-06",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 2,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "4/4: q q ee q | h h"
+   },
+   "expect": {
+    "min_accuracy": 0.8,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": 75,
+    "rhythm": true
+   }
+  },
+  {
+   "id": "criteria_for_lesson-07",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 3,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "4/4: q q ee q | h h"
+   },
+   "expect": {
+    "min_accuracy": 0.8,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": 60,
+    "rhythm": true
+   }
+  },
+  {
+   "id": "criteria_for_lesson-08",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 4,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "4/4: q q ee q | h h"
+   },
+   "expect": {
+    "min_accuracy": 0.85,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": 50,
+    "rhythm": true
+   }
+  },
+  {
+   "id": "criteria_for_lesson-09",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 2,
+    "measurement": [
+     "M!"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.85,
+    "min_heard": 0.8,
+    "tempo_gate": "targetOnly",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-10",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 4,
+    "measurement": [
+     "M!"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "4/4: q q ee q | h h"
+   },
+   "expect": {
+    "min_accuracy": 0.85,
+    "min_heard": 0.8,
+    "tempo_gate": "targetOnly",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": 50,
+    "rhythm": true
+   }
+  },
+  {
+   "id": "criteria_for_lesson-11",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 3,
+    "measurement": [
+     "M",
+     "M!"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.85,
+    "min_heard": 0.8,
+    "tempo_gate": "targetOnly",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-12",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 1,
+    "measurement": [
+     "M~"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.8,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-13",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 2,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": 3,
+    "expert_pending": true,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.85,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": 3,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-14",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 3,
+    "measurement": [
+     "M"
+    ],
+    "level_default": false,
+    "text": {
+     "en": "Ten in a row.",
+     "tr": "Art arda on."
+    },
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.85,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": {
+     "en": "Ten in a row.",
+     "tr": "Art arda on."
+    },
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-15",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 1,
+    "measurement": [
+     "M"
+    ],
+    "level_default": false,
+    "text": {
+     "en": "Five right.",
+     "tr": "Beş doğru."
+    },
+    "min_correct": 5,
+    "expert_pending": true,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.8,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": 5,
+    "custom_text": {
+     "en": "Five right.",
+     "tr": "Beş doğru."
+    },
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-16",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 4,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": false,
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2"
+   },
+   "expect": {
+    "min_accuracy": 0.9,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": false,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-17",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 2,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": null
+   },
+   "expect": {
+    "min_accuracy": 0.85,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-18",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 3,
+    "measurement": [
+     "MIDI"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": null
+   },
+   "expect": {
+    "min_accuracy": 0.85,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-19",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 1,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": true,
+    "sequence": "C4 D4 E4 F4"
+   },
+   "expect": {
+    "min_accuracy": 0.8,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": true,
+    "on_time_ms": null,
+    "rhythm": false
+   }
+  },
+  {
+   "id": "criteria_for_lesson-20",
+   "kind": "criteria_for_lesson",
+   "input": {
+    "level": 2,
+    "measurement": [
+     "M"
+    ],
+    "level_default": true,
+    "text": null,
+    "min_correct": null,
+    "expert_pending": false,
+    "sequence": "4/4: q q ee q | h h"
+   },
+   "expect": {
+    "min_accuracy": 0.8,
+    "min_heard": 0.8,
+    "tempo_gate": "openingOpensNext",
+    "min_correct": null,
+    "custom_text": null,
+    "expert_pending": false,
+    "on_time_ms": 75,
+    "rhythm": true
+   }
+  },
+  {
+   "id": "run_summary-21",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-22",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 80,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 80,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": true,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 80.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-23",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 120,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 120,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": true,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 120.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-24",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 50,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 50,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": false,
+       "value": 50.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "raiseTempo",
+    "shown_step": "raiseTempo",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-25",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 2,
+    "unheard": 0,
+    "total": 10,
+    "accuracy": 0.8,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.8,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     2,
+     3
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 2,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-26",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 7,
+    "different": 3,
+    "unheard": 0,
+    "total": 10,
+    "accuracy": 0.7,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.7,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     2,
+     3
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "loopSlower",
+    "shown_step": "loopSlower",
+    "loop_suggestion": {
+     "first": 2,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-27",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 50,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 7,
+    "different": 3,
+    "unheard": 0,
+    "total": 10,
+    "accuracy": 0.7,
+    "heard": 1.0,
+    "bpm": 50,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.7,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": false,
+       "value": 50.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     2,
+     3
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "loopSlower",
+    "shown_step": "loopSlower",
+    "loop_suggestion": {
+     "first": 2,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-28",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 50,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 9,
+    "different": 1,
+    "unheard": 0,
+    "total": 10,
+    "accuracy": 0.9,
+    "heard": 1.0,
+    "bpm": 50,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.9,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": false,
+       "value": 50.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     3
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "raiseTempo",
+    "shown_step": "raiseTempo",
+    "loop_suggestion": {
+     "first": 3,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-29",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 10,
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 11,
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 12,
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 13,
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 14,
+      "bar": 5,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 15,
+      "bar": 6,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 16,
+      "bar": 6,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 17,
+      "bar": 6,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 18,
+      "bar": 6,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 19,
+      "bar": 7,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.85
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 17,
+    "different": 3,
+    "unheard": 0,
+    "total": 20,
+    "accuracy": 0.85,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.85,
+       "threshold": 0.85
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     6,
+     7
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "10": {
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "11": {
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "12": {
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "13": {
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "14": {
+      "bar": 5,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "15": {
+      "bar": 6,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "16": {
+      "bar": 6,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "17": {
+      "bar": 6,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "18": {
+      "bar": 6,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "19": {
+      "bar": 7,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 6,
+     "last": 7
+    }
+   }
+  },
+  {
+   "id": "run_summary-30",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 10,
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 11,
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 12,
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 13,
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 14,
+      "bar": 5,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 15,
+      "bar": 6,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 16,
+      "bar": 6,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 17,
+      "bar": 6,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 18,
+      "bar": 6,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 19,
+      "bar": 7,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.85
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 16,
+    "different": 4,
+    "unheard": 0,
+    "total": 20,
+    "accuracy": 0.8,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.8,
+       "threshold": 0.85
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     6,
+     7
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "10": {
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "11": {
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "12": {
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "13": {
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "14": {
+      "bar": 5,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "15": {
+      "bar": 6,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "16": {
+      "bar": 6,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "17": {
+      "bar": 6,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "18": {
+      "bar": 6,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "19": {
+      "bar": 7,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "loopSlower",
+    "shown_step": "loopSlower",
+    "loop_suggestion": {
+     "first": 6,
+     "last": 7
+    }
+   }
+  },
+  {
+   "id": "run_summary-31",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.8000000005
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 2,
+    "unheard": 0,
+    "total": 10,
+    "accuracy": 0.8,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.8,
+       "threshold": 0.8000000005
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     2,
+     3
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 2,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-32",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.801
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 2,
+    "unheard": 0,
+    "total": 10,
+    "accuracy": 0.8,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.8,
+       "threshold": 0.801
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     2,
+     3
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "loopSlower",
+    "shown_step": "loopSlower",
+    "loop_suggestion": {
+     "first": 2,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-33",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 6,
+    "different": 0,
+    "unheard": 2,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 0.75,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": true,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": false,
+       "value": 0.75,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "checkSetup",
+    "shown_step": "checkSetup",
+    "loop_suggestion": {
+     "first": 1,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-34",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 7,
+    "different": 0,
+    "unheard": 3,
+    "total": 10,
+    "accuracy": 1.0,
+    "heard": 0.7,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": true,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": false,
+       "value": 0.7,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     2,
+     3
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "couldNotHear"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "checkSetup",
+    "shown_step": "checkSetup",
+    "loop_suggestion": {
+     "first": 2,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-35",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 2,
+    "total": 10,
+    "accuracy": 1.0,
+    "heard": 0.8,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 0.8,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     2,
+     3
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "couldNotHear"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 2,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-36",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 E2 | E2 F2 G2 F2 E2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 8,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 9,
+      "bar": 3,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 9,
+    "different": 0,
+    "unheard": 1,
+    "total": 10,
+    "accuracy": 1.0,
+    "heard": 0.9,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 0.9,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     3
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "8": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "9": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "couldNotHear"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 3,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-37",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 1.0,
+     "min_heard": 0.25
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 2,
+    "different": 0,
+    "unheard": 6,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 0.25,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 1.0
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 0.25,
+       "threshold": 0.25
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     0,
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 0,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-38",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 0,
+    "different": 0,
+    "unheard": 8,
+    "total": 8,
+    "accuracy": null,
+    "heard": 0.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": true,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": false,
+       "value": 0.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     0,
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "checkSetup",
+    "shown_step": "checkSetup",
+    "loop_suggestion": {
+     "first": 0,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-39",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 0,
+    "different": 0,
+    "unheard": 0,
+    "total": 0,
+    "accuracy": null,
+    "heard": 0.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": true,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": false,
+       "value": 0.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     0,
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": {
+     "first": 0,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-40",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 4,
+    "different": 0,
+    "unheard": 0,
+    "total": 4,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 1,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-41",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 0,
+    "different": 0,
+    "unheard": 0,
+    "total": 0,
+    "accuracy": null,
+    "heard": 0.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": true,
+     "ineligible": [
+      "stoppedEarly"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": false,
+       "value": 0.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {},
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-42",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": false,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 0,
+    "different": 0,
+    "unheard": 0,
+    "total": 0,
+    "accuracy": null,
+    "heard": 0.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": true,
+     "ineligible": [
+      "stoppedEarly"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": false,
+       "value": 0.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {},
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-43",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": false,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [
+      "stoppedEarly"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-44",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 7,
+    "different": 0,
+    "unheard": 0,
+    "total": 7,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [
+      "stoppedEarly"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-45",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [
+      "stoppedEarly"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-46",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 20,
+      "bar": 9,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 9,
+    "different": 0,
+    "unheard": 0,
+    "total": 9,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "20": {
+      "bar": 9,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-47",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": true,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [
+      "loopUsed"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-48",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": true,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [
+      "waitUsed"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-49",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": false,
+    "loop": true,
+    "wait": true,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [
+      "stoppedEarly",
+      "loopUsed",
+      "waitUsed"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-50",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": true,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 4,
+    "different": 4,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 0.5,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [
+      "loopUsed"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.5,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": {
+     "first": 1,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-51",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 50,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": true,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 4,
+    "different": 4,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 0.5,
+    "heard": 1.0,
+    "bpm": 50,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [
+      "waitUsed"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.5,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": false,
+       "value": 50.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": {
+     "first": 1,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-52",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": true,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 6,
+    "different": 0,
+    "unheard": 2,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 0.75,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": true,
+     "ineligible": [
+      "loopUsed"
+     ],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": false,
+       "value": 0.75,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "checkSetup",
+    "shown_step": "checkSetup",
+    "loop_suggestion": {
+     "first": 1,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-53",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 0,
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 8,
+    "unheard": 0,
+    "total": 16,
+    "accuracy": 0.5,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.5,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "loopSlower",
+    "shown_step": "loopSlower",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-54",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 9,
+      "pass": 1,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 9,
+      "pass": 1,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 2,
+    "unheard": 0,
+    "total": 10,
+    "accuracy": 0.8,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.8,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     9
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "differentNote"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "differentNote"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 9,
+     "last": 9
+    }
+   }
+  },
+  {
+   "id": "run_summary-55",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 0,
+      "bar": 9,
+      "pass": 1,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 9,
+      "pass": 1,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 2,
+    "unheard": 0,
+    "total": 10,
+    "accuracy": 0.8,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.8,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     9
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "differentNote"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 9,
+      "pass": 1,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 9,
+     "last": 9
+    }
+   }
+  },
+  {
+   "id": "run_summary-56",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 1,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 9,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 1,
+    "unheard": 0,
+    "total": 9,
+    "accuracy": 0.8888888888888888,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.8888888888888888,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 1,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 1,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-57",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-58",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 7,
+    "different": 1,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 0.875,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.875,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     0
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 0,
+     "last": 0
+    }
+   }
+  },
+  {
+   "id": "run_summary-59",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 7,
+    "different": 1,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 0.875,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.875,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 1,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-60",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 6,
+    "different": 1,
+    "unheard": 1,
+    "total": 8,
+    "accuracy": 0.8571428571428571,
+    "heard": 0.875,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.8571428571428571,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 0.875,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     0,
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 0,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-61",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 3,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 3,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 5,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 5,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 6,
+    "different": 2,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 0.75,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.75,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     0,
+     5
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 5,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 5,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "loopSlower",
+    "shown_step": "loopSlower",
+    "loop_suggestion": {
+     "first": 0,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-62",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 5,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 7,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 6,
+    "different": 1,
+    "unheard": 1,
+    "total": 8,
+    "accuracy": 0.8571428571428571,
+    "heard": 0.875,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.8571428571428571,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 0.875,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     2,
+     7
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "3": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 4,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 5,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 7,
+      "pass": 0,
+      "mark": "couldNotHear"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 2,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-63",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 7,
+    "different": 0,
+    "unheard": 0,
+    "total": 7,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "pending"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 1,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-64",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 7,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 7,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 7,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 7,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 50,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 4,
+    "different": 4,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 0.5,
+    "heard": 1.0,
+    "bpm": 50,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.5,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": false,
+       "value": 50.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     2,
+     3
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "1": {
+      "bar": 3,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "2": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "3": {
+      "bar": 2,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "4": {
+      "bar": 7,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 7,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 7,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 7,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "loopSlower",
+    "shown_step": "loopSlower",
+    "loop_suggestion": {
+     "first": 2,
+     "last": 3
+    }
+   }
+  },
+  {
+   "id": "run_summary-65",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.5,
+     "min_correct": 5
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 4,
+    "different": 4,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 0.5,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.5,
+       "threshold": 0.5
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      },
+      {
+       "kind": "minCorrect",
+       "ok": false,
+       "value": 4.0,
+       "threshold": 5.0
+      }
+     ]
+    },
+    "error_bars": [
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": {
+     "first": 1,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-66",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.5,
+     "min_correct": 5
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 5,
+    "different": 3,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 0.625,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 0.625,
+       "threshold": 0.5
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      },
+      {
+       "kind": "minCorrect",
+       "ok": true,
+       "value": 5.0,
+       "threshold": 5.0
+      }
+     ]
+    },
+    "error_bars": [
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 1,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-67",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 50,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.5,
+     "min_correct": 5
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 50,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.5
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": false,
+       "value": 50.0,
+       "threshold": 60.0
+      },
+      {
+       "kind": "minCorrect",
+       "ok": true,
+       "value": 8.0,
+       "threshold": 5.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "raiseTempo",
+    "shown_step": "raiseTempo",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-68",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.8,
+     "target_only": true
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": false,
+       "value": 60.0,
+       "threshold": 80.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "raiseTempo",
+    "shown_step": "raiseTempo",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-69",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 80,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.8,
+     "target_only": true
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 80,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": true,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 80.0,
+       "threshold": 80.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-70",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 100,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.8,
+     "target_only": true
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 100,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": true,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 100.0,
+       "threshold": 80.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-71",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 80,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.8,
+     "target_only": true
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 4,
+    "different": 4,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 0.5,
+    "heard": 1.0,
+    "bpm": 80,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": false,
+       "value": 0.5,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 80.0,
+       "threshold": 80.0
+      }
+     ]
+    },
+    "error_bars": [
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "differentNote"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "loopSlower",
+    "shown_step": "loopSlower",
+    "loop_suggestion": {
+     "first": 1,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-72",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 90,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 90,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": false,
+       "value": 60.0,
+       "threshold": 80.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "raiseTempo",
+    "shown_step": "raiseTempo",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-73",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 79,
+    "open": 90,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 79,
+    "open_bpm": 90,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": false,
+       "value": 79.0,
+       "threshold": 80.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "raiseTempo",
+    "shown_step": "raiseTempo",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-74",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "4/4: q q ee q | h h",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 5.0
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": -12.0
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 30.0
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": 95.0
+     },
+     {
+      "event_index": 4,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": -2.0
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 0.0
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 8.5
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.75,
+     "on_time_ms": 90
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 6,
+    "different": 1,
+    "unheard": 0,
+    "total": 7,
+    "accuracy": 0.8571428571428571,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "onTime",
+       "ok": true,
+       "value": 0.8571428571428571,
+       "threshold": 0.75
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     0
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "4": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": 8.5,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": {
+     "first": 0,
+     "last": 0
+    }
+   }
+  },
+  {
+   "id": "run_summary-75",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "4/4: q q ee q | h h",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 5.0
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": -12.0
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": 130.0
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote",
+      "timing_ms": 95.0
+     },
+     {
+      "event_index": 4,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": -2.0
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 0.0
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 8.5
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.75,
+     "on_time_ms": 90
+    },
+    "timing_calibrated": true
+   },
+   "expect": {
+    "correct": 4,
+    "different": 3,
+    "unheard": 0,
+    "total": 7,
+    "accuracy": 0.5714285714285714,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "onTime",
+       "ok": false,
+       "value": 0.5714285714285714,
+       "threshold": 0.75
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     0
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "differentNote"
+     },
+     "4": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": 8.5,
+    "timing_calibrated": true,
+    "next_step": "loopSlower",
+    "shown_step": "loopSlower",
+    "loop_suggestion": {
+     "first": 0,
+     "last": 0
+    }
+   }
+  },
+  {
+   "id": "run_summary-76",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "4/4: q q ee q | h h",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": -4.0
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 4.0
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": -10.0
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 20.0
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": false,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.75,
+     "on_time_ms": 90
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 4,
+    "different": 0,
+    "unheard": 0,
+    "total": 4,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": false,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [
+      "stoppedEarly"
+     ],
+     "checks": [
+      {
+       "kind": "onTime",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.75
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": 10.0,
+    "timing_calibrated": false,
+    "next_step": "tryAgain",
+    "shown_step": "tryAgain",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-77",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "4/4: q q ee q | h h",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 3.0
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.75,
+     "on_time_ms": 90
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 2,
+    "different": 0,
+    "unheard": 5,
+    "total": 7,
+    "accuracy": 1.0,
+    "heard": 0.2857142857142857,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": false,
+     "completed": false,
+     "heard_too_low": true,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "onTime",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.75
+      },
+      {
+       "kind": "heard",
+       "ok": false,
+       "value": 0.2857142857142857,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [
+     0,
+     1
+    ],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "4": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "couldNotHear"
+     }
+    },
+    "median_timing_ms": 3.0,
+    "timing_calibrated": false,
+    "next_step": "checkSetup",
+    "shown_step": "checkSetup",
+    "loop_suggestion": {
+     "first": 0,
+     "last": 1
+    }
+   }
+  },
+  {
+   "id": "run_summary-78",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "4/4: q q ee q | h h",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 4,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": null
+     }
+    ],
+    "bpm": 80,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": {
+     "min_accuracy": 0.75,
+     "on_time_ms": 90
+    },
+    "timing_calibrated": false
+   },
+   "expect": {
+    "correct": 7,
+    "different": 0,
+    "unheard": 0,
+    "total": 7,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 80,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": true,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "onTime",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.75
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 80.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": null,
+    "timing_calibrated": false,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": null
+   }
+  },
+  {
+   "id": "run_summary-79",
+   "kind": "run_summary",
+   "input": {
+    "sequence": "E2 F2 G2 F2 | E2 F2 G2 F2",
+    "outcomes": [
+     {
+      "event_index": 0,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": -7.0
+     },
+     {
+      "event_index": 1,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 1.0
+     },
+     {
+      "event_index": 2,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 2.0
+     },
+     {
+      "event_index": 3,
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 3.0
+     },
+     {
+      "event_index": 4,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 4.0
+     },
+     {
+      "event_index": 5,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 5.0
+     },
+     {
+      "event_index": 6,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 6.0
+     },
+     {
+      "event_index": 7,
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct",
+      "timing_ms": 9.0
+     }
+    ],
+    "bpm": 60,
+    "open": 60,
+    "target": 80,
+    "completed": true,
+    "loop": false,
+    "wait": false,
+    "criteria": null,
+    "timing_calibrated": true
+   },
+   "expect": {
+    "correct": 8,
+    "different": 0,
+    "unheard": 0,
+    "total": 8,
+    "accuracy": 1.0,
+    "heard": 1.0,
+    "bpm": 60,
+    "open_bpm": 60,
+    "target_bpm": 80,
+    "gate": {
+     "eligible": true,
+     "passed": true,
+     "completed": false,
+     "heard_too_low": false,
+     "ineligible": [],
+     "checks": [
+      {
+       "kind": "accuracy",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "heard",
+       "ok": true,
+       "value": 1.0,
+       "threshold": 0.8
+      },
+      {
+       "kind": "tempo",
+       "ok": true,
+       "value": 60.0,
+       "threshold": 60.0
+      }
+     ]
+    },
+    "error_bars": [],
+    "last_marks": {
+     "0": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "1": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "2": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "3": {
+      "bar": 0,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "4": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "5": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "6": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     },
+     "7": {
+      "bar": 1,
+      "pass": 0,
+      "mark": "correct"
+     }
+    },
+    "median_timing_ms": 5.0,
+    "timing_calibrated": true,
+    "next_step": "nextLesson",
+    "shown_step": "nextLesson",
+    "loop_suggestion": null
+   }
+  }
+ ]
+}
