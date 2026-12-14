@@ -14,7 +14,6 @@ import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/lesson_demo_screen.dart';
 import 'package:ostinato/app/screens/lesson_locked_screen.dart';
-import 'package:ostinato/app/screens/review_screen.dart';
 import 'support/closed_instruments_fixture.dart';
 import 'support/localized_widget_ready.dart';
 
@@ -414,30 +413,6 @@ void main() {
       expect(reason, contains('canlı bir el biçimi ölçümü'));
       expect(unlock, contains('gösterilmedi'));
       expect(reason, isNot(contains('yalnız vücut eklemleri')));
-
-      await tester.pumpWidget(
-        wrapped(
-          ReviewScreenRoute(
-            discipline: discipline,
-            lesson: discipline.lessons.first,
-            hue: InstrumentHues.of(discipline.id),
-            summary: const SessionSummary(
-              elapsedSeconds: 30,
-              sampleCount: 100,
-              outCount: 10,
-              history: <double>[3.0],
-            ),
-          ),
-        ),
-      );
-      expect(
-        find.textContaining('Ostinato’da canlı el biçimi ölçümü'),
-        findsOneWidget,
-      );
-      expect(
-        find.textContaining('We have no hand or finger landmarks'),
-        findsNothing,
-      );
       expect(tester.takeException(), isNull);
     },
   );

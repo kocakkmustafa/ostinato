@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_data_directory.dart';
 import 'package:ostinato/app/account_data_operations.dart';
-import 'package:ostinato/app/session_store.dart';
+import 'support/legacy_session_journal.dart';
 
 void main() {
   const first = '11111111-1111-4111-8111-111111111111';
@@ -16,8 +16,8 @@ void main() {
   });
   tearDown(() async => root.delete(recursive: true));
 
-  PersistedSession session(String lesson) => PersistedSession(
-    schemaVersion: PersistedSession.currentSchemaVersion,
+  LegacySessionEntry session(String lesson) => LegacySessionEntry(
+    schemaVersion: LegacySessionEntry.legacySchemaVersion,
     disciplineId: 'guitar',
     lessonId: lesson,
     completedAt: DateTime.utc(2026, 10, 1),
@@ -28,7 +28,7 @@ void main() {
 
   test('late session path cannot recreate a deleted account', () async {
     final directory = Completer<Directory>();
-    final store = SessionStore(
+    final store = LegacySessionJournal(
       directoryProvider: () => directory.future,
       accountUserId: first,
     );
@@ -45,7 +45,7 @@ void main() {
     () async {
       // B9: the removed guitar progress store stood in as a second writer;
       // the session journal now carries the guest / other-account checks.
-      SessionStore sessions(String? id) => SessionStore(
+      LegacySessionJournal sessions(String? id) => LegacySessionJournal(
         directoryProvider: () async => root,
         accountUserId: id,
       );
@@ -85,7 +85,7 @@ void main() {
     await cleanup;
     expect(await owned.exists(), isFalse);
     await expectLater(
-      SessionStore(
+      LegacySessionJournal(
         directoryProvider: () async => root,
         accountUserId: first,
       ).save(session('late')),

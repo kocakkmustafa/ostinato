@@ -8,7 +8,7 @@ import 'package:ostinato/app/account_data_directory.dart';
 import 'package:ostinato/app/account_data_operations.dart';
 import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/audio/practice_audio_root.dart';
-import 'package:ostinato/app/session_store.dart';
+import 'support/legacy_session_journal.dart';
 
 import 'support/account_delete_fixture.dart';
 import 'support/fake_practice_audio_port.dart';
@@ -272,7 +272,7 @@ void main() {
     final cleanupEntered = Completer<void>();
     final erased = Completer<void>();
     final releaseCleanup = Completer<void>();
-    final retained = SessionStore(
+    final retained = LegacySessionJournal(
       directoryProvider: () async => h.root,
       accountUserId: aliceUuid,
     );
@@ -304,8 +304,8 @@ void main() {
     try {
       expect(cleanupDone, isFalse);
       expect(notifications, 1);
-      final saved = PersistedSession(
-        schemaVersion: PersistedSession.currentSchemaVersion,
+      final saved = LegacySessionEntry(
+        schemaVersion: LegacySessionEntry.legacySchemaVersion,
         disciplineId: 'guitar',
         lessonId: 'retained-after-confirmation',
         completedAt: DateTime.utc(2026, 10, 2),
@@ -315,7 +315,7 @@ void main() {
       );
       final retainedRejected = expectLater(retained.save(saved), throwsStateError);
       final freshRejected = expectLater(
-        SessionStore(
+        LegacySessionJournal(
           directoryProvider: () async => h.root,
           accountUserId: aliceUuid,
         ).save(saved),
@@ -443,7 +443,7 @@ void main() {
     final h = await AccountDeleteFixture.create(delayed: true);
     addTearDown(h.close);
     await h.seedFiles();
-    final retained = SessionStore(
+    final retained = LegacySessionJournal(
       directoryProvider: () async => h.root,
       accountUserId: aliceUuid,
     );
@@ -499,8 +499,8 @@ void main() {
       expect(h.ownership.value, isFalse);
       expect(owner.grantFor(route), isNull);
       expect(releaseCleanup.isCompleted, isFalse);
-      final saved = PersistedSession(
-        schemaVersion: PersistedSession.currentSchemaVersion,
+      final saved = LegacySessionEntry(
+        schemaVersion: LegacySessionEntry.legacySchemaVersion,
         disciplineId: 'guitar',
         lessonId: 'refreshed-after-confirmed-delete',
         completedAt: DateTime.utc(2026, 10, 2),
@@ -510,7 +510,7 @@ void main() {
       );
       await expectLater(retained.save(saved), throwsStateError);
       await expectLater(
-        SessionStore(
+        LegacySessionJournal(
           directoryProvider: () async => h.root,
           accountUserId: aliceUuid,
         ).save(saved),
@@ -612,12 +612,12 @@ void main() {
       expect(port.opens, isEmpty);
       // Raw Session succession never clears the verified UUID's tombstone.
       await expectLater(
-        SessionStore(
+        LegacySessionJournal(
           directoryProvider: () async => h.root,
           accountUserId: aliceUuid,
         ).save(
-          PersistedSession(
-            schemaVersion: PersistedSession.currentSchemaVersion,
+          LegacySessionEntry(
+            schemaVersion: LegacySessionEntry.legacySchemaVersion,
             disciplineId: 'guitar',
             lessonId: 'fresh-A-after-confirmed-delete',
             completedAt: DateTime.utc(2026, 10, 2),

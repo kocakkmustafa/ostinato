@@ -7,7 +7,7 @@ import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/account_data_directory.dart';
 import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/audio/practice_audio_root.dart';
-import 'package:ostinato/app/session_store.dart';
+import 'support/legacy_session_journal.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show AuthChangeEvent, AuthState;
 
@@ -40,7 +40,7 @@ void main() {
         );
         addTearDown(h.close);
         await h.seedFiles();
-        final retained = SessionStore(
+        final retained = LegacySessionJournal(
           directoryProvider: () async => h.root,
           accountUserId: aliceUuid,
         );
@@ -105,8 +105,8 @@ void main() {
 
           h.transport.confirm();
           await cleanupStarted.future.timeout(const Duration(seconds: 2));
-          final saved = PersistedSession(
-            schemaVersion: PersistedSession.currentSchemaVersion,
+          final saved = LegacySessionEntry(
+            schemaVersion: LegacySessionEntry.legacySchemaVersion,
             disciplineId: 'guitar',
             lessonId: 'public-auth-observation-lag',
             completedAt: DateTime.utc(2026, 10, 2),
@@ -116,7 +116,7 @@ void main() {
           );
           await expectLater(retained.save(saved), throwsStateError);
           await expectLater(
-            SessionStore(
+            LegacySessionJournal(
               directoryProvider: () async => h.root,
               accountUserId: aliceUuid,
             ).save(saved),

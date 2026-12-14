@@ -6,7 +6,7 @@ import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/account_data_directory.dart';
 import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/audio/practice_audio_root.dart';
-import 'package:ostinato/app/session_store.dart';
+import 'legacy_session_journal.dart';
 
 import 'account_delete_fixture.dart';
 import 'fake_practice_audio_port.dart';
@@ -21,8 +21,8 @@ Future<T> joinDrain<T>(Future<T> operation) => operation.timeout(drainJoinBound)
 Future<Object?> originalOutcome(Future<void> operation) =>
     operation.then<Object?>((_) => null, onError: (Object error, StackTrace _) => error);
 
-PersistedSession drainSession(String lesson) => PersistedSession(
-  schemaVersion: PersistedSession.currentSchemaVersion,
+LegacySessionEntry drainSession(String lesson) => LegacySessionEntry(
+  schemaVersion: LegacySessionEntry.legacySchemaVersion,
   disciplineId: 'guitar',
   lessonId: lesson,
   completedAt: DateTime.utc(2026, 10, 2),
@@ -31,14 +31,14 @@ PersistedSession drainSession(String lesson) => PersistedSession(
   outCount: 0,
 );
 
-SessionStore accountJournal(AccountDeleteFixture h, String? id) => SessionStore(
+LegacySessionJournal accountJournal(AccountDeleteFixture h, String? id) => LegacySessionJournal(
   directoryProvider: () async => h.root,
   accountUserId: id,
 );
 
 Future<void> requireAWriterDenial(
   AccountDeleteFixture h,
-  SessionStore retained,
+  LegacySessionJournal retained,
 ) async {
   await expectLater(
     retained.save(drainSession('retained-A-denied')).timeout(drainJoinBound),
