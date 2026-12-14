@@ -106,6 +106,26 @@ final class _Banner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    // At large text sizes the label no longer fits beside the message on a
+    // narrow screen; the button drops below it instead of overflowing.
+    final stacked = MediaQuery.textScalerOf(context).scale(1) > 1.5;
+    final messageBox = Padding(
+      padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.md),
+      child: Text(
+        _message(context),
+        style: Theme.of(
+          context,
+        ).textTheme.bodyMedium?.copyWith(color: scheme.onErrorContainer),
+      ),
+    );
+    final closeButton = TextButton(
+      onPressed: onDismiss,
+      style: TextButton.styleFrom(
+        foregroundColor: scheme.onErrorContainer,
+        minimumSize: const Size(48, 48),
+      ),
+      child: Text(localized(context, 'Close', 'Kapat')),
+    );
     return SafeArea(
       bottom: false,
       child: Padding(
@@ -122,31 +142,23 @@ final class _Banner extends StatelessWidget {
                 start: OstinatoSpace.lg,
                 end: OstinatoSpace.xs,
               ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        vertical: OstinatoSpace.md,
-                      ),
-                      child: Text(
-                        _message(context),
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: scheme.onErrorContainer,
+              child: stacked
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        messageBox,
+                        Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: closeButton,
                         ),
-                      ),
+                      ],
+                    )
+                  : Row(
+                      children: [
+                        Expanded(child: messageBox),
+                        closeButton,
+                      ],
                     ),
-                  ),
-                  TextButton(
-                    onPressed: onDismiss,
-                    style: TextButton.styleFrom(
-                      foregroundColor: scheme.onErrorContainer,
-                      minimumSize: const Size(48, 48),
-                    ),
-                    child: Text(localized(context, 'Close', 'Kapat')),
-                  ),
-                ],
-              ),
             ),
           ),
         ),
