@@ -1,0 +1,98 @@
+{
+  "id": "ear-s1-m03-07",
+  "title": {
+    "en": "Reading bar symbols",
+    "tr": "Ölçü işaretlerini okumak"
+  },
+  "goal": {
+    "en": "Names the bar line, the double bar line and the time signature.",
+    "tr": "Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır."
+  },
+  "explanation": [
+    {
+      "en": "Bar lines split music into bars. A double bar line marks the end.",
+      "tr": "Ölçü çizgileri müziği ölçülere böler. Çift çizgi sonu gösterir."
+    },
+    {
+      "en": "The time signature 4/4 sits at the start. The top 4 means four beats in each bar; the bottom 4 means a quarter note gets the beat.",
+      "tr": "Başta 4/4 ölçü sayısı yer alır. Üstteki 4 her ölçüde dört vuruş, alttaki 4 vuruşu dörtlüğün aldığı demektir."
+    },
+    {
+      "en": "Look at the highlighted sign and decide: one line, two lines side by side, or two numbers.",
+      "tr": "Vurgulanan işarete bak ve karar ver: tek çizgi mi, yan yana iki çizgi mi, iki sayı mı."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Look at the highlighted sign on the staff and choose its name: bar line, double bar line or time signature.",
+      "tr": "Portede vurgulanan işarete bak ve adını seç: ölçü çizgisi, çift çizgi ya da ölçü sayısı."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "symbol_match",
+      "count": 8,
+      "params": {
+        "set": [
+          "bar_line",
+          "double_bar_line",
+          "time_signature_4_4"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: the top number was read as the note value.",
+        "tr": "Farklı cevap: üstteki sayı nota değeri sanıldı."
+      },
+      "fix": {
+        "en": "Top number: how many beats. Bottom number: which note gets the beat.",
+        "tr": "Üst sayı: kaç vuruş. Alt sayı: vuruşu hangi nota alır."
+      }
+    },
+    {
+      "error": {
+        "en": "Different answer: a double bar line was chosen for a bar line.",
+        "tr": "Farklı cevap: ölçü çizgisi yerine çift çizgi seçildi."
+      },
+      "fix": {
+        "en": "A bar line is one thin line. A double bar line is two lines side by side and marks the end.",
+        "tr": "Ölçü çizgisi tek ince çizgidir. Çift çizgi yan yana iki çizgidir ve sonu gösterir."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Point at each sign on the screen and say its name out loud before you answer.",
+    "tr": "Cevaplamadan önce ekrandaki her işareti göster ve adını sesli söyle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}
