@@ -16,6 +16,10 @@
     {
       "en": "A space note has no line through its head. Count the spaces between the lines: space 1 is between lines 1 and 2.",
       "tr": "Aralıktaki notanın başından çizgi geçmez. Çizgilerin arasındaki aralıkları say: 1. aralık, 1. ve 2. çizgi arasındadır."
+    },
+    {
+      "en": "Steps go line, space, line, space: each step up is the next note.",
+      "tr": "Basamaklar çizgi, aralık, çizgi, aralık diye ilerler: her yukarı adım bir sonraki notadır."
     }
   ],
   "referenceAudio": {
