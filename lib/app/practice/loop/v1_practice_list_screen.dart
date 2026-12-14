@@ -123,6 +123,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       if (mounted) setState(() {});
     });
   }
+
   V1PracticeProgress? _progress;
   V1LessonChecks? _checks;
   String? _accountId;

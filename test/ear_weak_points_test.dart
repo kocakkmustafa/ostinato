@@ -5,17 +5,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/course/ear_weak_points.dart';
 
-EarDrillResult r(
-  int day,
-  int matched,
-  int firstTries, {
-  bool passed = false,
-}) => EarDrillResult(
-  at: DateTime.utc(2026, 12, day, 9),
-  firstTries: firstTries,
-  matched: matched,
-  passed: passed,
-);
+EarDrillResult r(int day, int matched, int firstTries, {bool passed = false}) =>
+    EarDrillResult(
+      at: DateTime.utc(2026, 12, day, 9),
+      firstTries: firstTries,
+      matched: matched,
+      passed: passed,
+    );
 
 void main() {
   test('sabitler Yönetim kararıyla eş (tek yerde)', () {

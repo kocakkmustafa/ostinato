@@ -15,8 +15,7 @@ class _FakeBundle extends CachingAssetBundle {
   }
 }
 
-Future<List<LicenseEntry>> _collect() =>
-    LicenseRegistry.licenses.toList();
+Future<List<LicenseEntry>> _collect() => LicenseRegistry.licenses.toList();
 
 void main() {
   setUp(() {
@@ -24,18 +23,20 @@ void main() {
     LicenseRegistry.reset();
   });
 
-  test('(a) native Maven/Pod components and Apache-2.0 text are registered',
-      () async {
-    registerOstinatoLicenses(bundle: _FakeBundle());
-    final entries = await _collect();
-    final apache = entries.firstWhere(
-      (e) => e.packages.contains('com.google.mediapipe:tasks-vision 0.10.29'),
-    );
-    final text = apache.paragraphs.map((p) => p.text).join('\n');
-    expect(text, contains('Apache License'));
-    expect(text, contains('Version 2.0, January 2004'));
-    expect(kThirdPartyNotices, isNotEmpty);
-  });
+  test(
+    '(a) native Maven/Pod components and Apache-2.0 text are registered',
+    () async {
+      registerOstinatoLicenses(bundle: _FakeBundle());
+      final entries = await _collect();
+      final apache = entries.firstWhere(
+        (e) => e.packages.contains('com.google.mediapipe:tasks-vision 0.10.29'),
+      );
+      final text = apache.paragraphs.map((p) => p.text).join('\n');
+      expect(text, contains('Apache License'));
+      expect(text, contains('Version 2.0, January 2004'));
+      expect(kThirdPartyNotices, isNotEmpty);
+    },
+  );
 
   test('(b) registering twice does not duplicate entries', () async {
     registerOstinatoLicenses(bundle: _FakeBundle());
@@ -64,8 +65,9 @@ void main() {
     expect(modelText, contains('5134a3aad27a58b93da0088d431f366da362b44e3ccf'));
   });
 
-  testWidgets('(d) entry opens the license page with app name and legalese',
-      (tester) async {
+  testWidgets('(d) entry opens the license page with app name and legalese', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: const [

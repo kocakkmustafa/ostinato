@@ -31,7 +31,8 @@ import 'package:permission_handler/permission_handler.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
 
-const _guardFile = 'lib/app/practice/own_recording/recorder_background_guard.dart';
+const _guardFile =
+    'lib/app/practice/own_recording/recorder_background_guard.dart';
 const _guardUserScreen = 'lib/app/practice/loop/practice_loop_screen.dart';
 
 final _removedSymbols = RegExp(
@@ -96,7 +97,9 @@ void main() {
 
   group('removal (i)-(iii)', () {
     test('(i) the release policy no longer declares the flag', () {
-      final src = File('lib/app/ostinato_release_policy.dart').readAsStringSync();
+      final src = File(
+        'lib/app/ostinato_release_policy.dart',
+      ).readAsStringSync();
       expect(src.contains('ostinatoRecordingRetentionOpen'), isFalse);
       for (final f in _libDartFiles()) {
         expect(
@@ -133,16 +136,23 @@ void main() {
     });
   });
 
-  group('guard (v): own file, wired to the own-recording session path only', () {
-    test('(v) the guard class appears in its file and the practice screen', () {
-      expect(File(_guardFile).existsSync(), isTrue);
-      final users = <String>[
-        for (final f in _libDartFiles())
-          if (f.readAsStringSync().contains('RecorderBackgroundGuard')) f.path,
-      ];
-      expect(users.toSet(), {_guardFile, _guardUserScreen});
-    });
-  });
+  group(
+    'guard (v): own file, wired to the own-recording session path only',
+    () {
+      test(
+        '(v) the guard class appears in its file and the practice screen',
+        () {
+          expect(File(_guardFile).existsSync(), isTrue);
+          final users = <String>[
+            for (final f in _libDartFiles())
+              if (f.readAsStringSync().contains('RecorderBackgroundGuard'))
+                f.path,
+          ];
+          expect(users.toSet(), {_guardFile, _guardUserScreen});
+        },
+      );
+    },
+  );
 
   group('behaviour kept (iv)', () {
     Future<void> pumpSettings(WidgetTester tester) async {
@@ -240,10 +250,7 @@ void main() {
       }
 
       var take = await seed();
-      expect(
-        find.text(OwnRecordingCopy.practiceFooterOn.$1),
-        findsOneWidget,
-      );
+      expect(find.text(OwnRecordingCopy.practiceFooterOn.$1), findsOneWidget);
       // Leaving the foreground deletes the take (and drops the reference).
       for (final s in [
         AppLifecycleState.paused,

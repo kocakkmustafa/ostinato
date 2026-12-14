@@ -39,52 +39,106 @@ void main() {
   });
 
   Future<void> open() async {
-    await lease.start(modelPath: '/synthetic/cancel-ack.task', modelId: 'synthetic');
+    await lease.start(
+      modelPath: '/synthetic/cancel-ack.task',
+      modelId: 'synthetic',
+    );
     appFrames = lease.frames().listen((_) {});
     await flushCameraCallbacks();
-    expect(native.streamCalls.where((call) => call.method == 'listen'), hasLength(1));
+    expect(
+      native.streamCalls.where((call) => call.method == 'listen'),
+      hasLength(1),
+    );
   }
 
-  test('actual Core lease close remains pending until native EventChannel cancel ACK', () async {
-    await open();
-    native.cancelGate = Completer<void>();
-    var closeSettled = false;
-    Object? closeError;
-    final Future<void> closing = lease.close();
-    unawaited(closing.then<void>((_) { closeSettled = true; },
-        onError: (Object error, StackTrace _) { closeError = error; closeSettled = true; }));
-    expect(lease.isRetired, isTrue);
-    await flushCameraCallbacks();
-    expect(native.streamCalls.where((call) => call.method == 'cancel'), hasLength(1));
-    expect(native.calls('stopOwned'), hasLength(1));
-    expect(closeSettled, isFalse,
-        reason: 'raw StreamSubscription.cancel completion does not prove native cancel RPC ACK');
-    native.cancelGate!.complete();
-    await closing;
-    expect(closeError, isNull);
-    expect(native.calls('readback'), hasLength(1));
-  });
+  test(
+    'actual Core lease close remains pending until native EventChannel cancel ACK',
+    () async {
+      await open();
+      native.cancelGate = Completer<void>();
+      var closeSettled = false;
+      Object? closeError;
+      final Future<void> closing = lease.close();
+      unawaited(
+        closing.then<void>(
+          (_) {
+            closeSettled = true;
+          },
+          onError: (Object error, StackTrace _) {
+            closeError = error;
+            closeSettled = true;
+          },
+        ),
+      );
+      expect(lease.isRetired, isTrue);
+      await flushCameraCallbacks();
+      expect(
+        native.streamCalls.where((call) => call.method == 'cancel'),
+        hasLength(1),
+      );
+      expect(native.calls('stopOwned'), hasLength(1));
+      expect(
+        closeSettled,
+        isFalse,
+        reason:
+            'raw StreamSubscription.cancel completion does not prove native cancel RPC ACK',
+      );
+      native.cancelGate!.complete();
+      await closing;
+      expect(closeError, isNull);
+      expect(native.calls('readback'), hasLength(1));
+    },
+  );
 
-  test('actual native cancel RPC rejection yields closeUncertain instead of warning-only success', () async {
-    await open();
-    native.rejectCancelAck = true;
-    Object? closeError;
-    var closeSettled = false;
-    final Future<void> closing = lease.close();
-    unawaited(closing.then<void>((_) { closeSettled = true; },
-        onError: (Object error, StackTrace _) { closeError = error; closeSettled = true; }));
-    await flushCameraCallbacks();
-    expect(native.streamCalls.where((call) => call.method == 'cancel'), hasLength(1));
-    expect(closeSettled, isTrue);
-    expect(closeError, isA<CameraException>().having(
-      (error) => error.failure, 'failure', CameraFailure.closeUncertain,
-    ), reason: 'callback warnings=${callbackWarnings.length}; a warning cannot substitute for an ACK');
-    expect(lease.isUncertain, isTrue);
-    final CameraCaptureLease successor = native.controller.createCaptureLease();
-    await expectLater(successor.start(modelPath: '/synthetic/B.task', modelId: 'synthetic'),
-        throwsA(isA<CameraException>().having(
-          (error) => error.failure, 'failure', CameraFailure.closeUncertain,
-        )));
-    expect(native.calls('startOwned'), hasLength(1));
-  });
+  test(
+    'actual native cancel RPC rejection yields closeUncertain instead of warning-only success',
+    () async {
+      await open();
+      native.rejectCancelAck = true;
+      Object? closeError;
+      var closeSettled = false;
+      final Future<void> closing = lease.close();
+      unawaited(
+        closing.then<void>(
+          (_) {
+            closeSettled = true;
+          },
+          onError: (Object error, StackTrace _) {
+            closeError = error;
+            closeSettled = true;
+          },
+        ),
+      );
+      await flushCameraCallbacks();
+      expect(
+        native.streamCalls.where((call) => call.method == 'cancel'),
+        hasLength(1),
+      );
+      expect(closeSettled, isTrue);
+      expect(
+        closeError,
+        isA<CameraException>().having(
+          (error) => error.failure,
+          'failure',
+          CameraFailure.closeUncertain,
+        ),
+        reason:
+            'callback warnings=${callbackWarnings.length}; a warning cannot substitute for an ACK',
+      );
+      expect(lease.isUncertain, isTrue);
+      final CameraCaptureLease successor = native.controller
+          .createCaptureLease();
+      await expectLater(
+        successor.start(modelPath: '/synthetic/B.task', modelId: 'synthetic'),
+        throwsA(
+          isA<CameraException>().having(
+            (error) => error.failure,
+            'failure',
+            CameraFailure.closeUncertain,
+          ),
+        ),
+      );
+      expect(native.calls('startOwned'), hasLength(1));
+    },
+  );
 }

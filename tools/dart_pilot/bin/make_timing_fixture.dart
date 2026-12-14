@@ -83,24 +83,29 @@ void main(List<String> args) {
       'spreadMs': double.parse(report.spreadMs.toStringAsFixed(2)),
       'bias': report.bias.name,
       'deviationsMs': [
-        for (final d in report.deviations) double.parse(d.deviationMs.toStringAsFixed(2)),
+        for (final d in report.deviations)
+          double.parse(d.deviationMs.toStringAsFixed(2)),
       ],
     };
 
     // Kapı 1: her varyantta beş vuruşun beşi de eşleşmeli. Eşleşmeyen vuruş,
     // ölçülmemiş vuruştur — medyanı iyi göstererek kapsamı gizler.
     if (report.matchedBeats != beatTimesUs.length) {
-      problems.add('${v.key}: ${report.matchedBeats}/${beatTimesUs.length} vuruş eşleşti');
+      problems.add(
+        '${v.key}: ${report.matchedBeats}/${beatTimesUs.length} vuruş eşleşti',
+      );
     }
     // Kapı 2: AYIRT ETME. Yön doğru raporlanmalı, yoksa fixture motorun
     // sustuğunu kanıtlar.
     final expectedBias = v.value < 0
         ? TimingBias.rushing
         : v.value > 0
-            ? TimingBias.dragging
-            : TimingBias.centred;
+        ? TimingBias.dragging
+        : TimingBias.centred;
     if (report.bias != expectedBias) {
-      problems.add('${v.key}: bias ${report.bias.name}, beklenen ${expectedBias.name}');
+      problems.add(
+        '${v.key}: bias ${report.bias.name}, beklenen ${expectedBias.name}',
+      );
     }
   }
 
@@ -114,53 +119,62 @@ void main(List<String> args) {
   final ok = problems.isEmpty;
   const fixtureId = 'AF-008-five-note-timing';
   File('${outDir.path}/$fixtureId.json').writeAsStringSync(
-      const JsonEncoder.withIndent(' ').convert({
-    'schemaVersion': 'ostinato-audiofix-timing-1',
-    'fixtureId': fixtureId,
-    'kind': 'synthetic',
-    r'$what': 'Five notes on a 120 bpm grid, played three ways: on the grid, '
-        '40 ms early, 40 ms late. Real engine (OnsetDetector -> MetronomeAligner) '
-        'measured, not authored. This is the first persisted record of '
-        '`note_timing_ms` — before it, the piano ruleset gated on a metric no '
-        'engine produced.',
-    'recordingMeta': {
-      'source': 'generated',
-      'sampleRate': sampleRate,
-      'license': 'generated',
-      r'$note': 'Synthetic — the grid is exact by construction, so the '
-          'deviation measured on the `perfect` variant is the ENGINE floor, '
-          'not a performance. NOT proof on a real piano (pedal blur, key '
-          'noise, uneven touch are absent).',
-    },
-    'engineVersions': {
-      'onset': 'OnsetDetector (spectral flux, log-spaced bands) @ piano '
-          'signalConditioning (frame 46 ms / hop 6 ms / 24 bands / 40-4000 Hz)',
-      'timing': 'MetronomeAligner (median + IQR spread + signed bias)',
-    },
-    'expected': {
-      'beatTimesUs': beatTimesUs,
-      'variants': {for (final v in variants.entries) v.key: (v.value * 1000).round()},
-      'allBeatsMustMatch': true,
-      'biasMustDiscriminate': true,
-    },
-    'measured': measured,
-    'derived': {
-      'engineFloorMs': floorMs,
-      r'$why': 'Kusursuz ızgarada ölçülen sapma. `note_timing_ms` için hiçbir '
-          'kapı bu değerin altına yazılamaz — yazılırsa tam zamanında çalan '
-          'öğrenciye "geç kaldın" der. Bu bir PEDAGOJİK eşik DEĞİL, ölçüm '
-          'tabanıdır: hangi zamanlama farkının öğretmence "hata" sayıldığı '
-          'referans hasadından gelmek zorunda ve o hasat YOK.',
-    },
-    'ok': ok,
-  }));
+    const JsonEncoder.withIndent(' ').convert({
+      'schemaVersion': 'ostinato-audiofix-timing-1',
+      'fixtureId': fixtureId,
+      'kind': 'synthetic',
+      r'$what':
+          'Five notes on a 120 bpm grid, played three ways: on the grid, '
+          '40 ms early, 40 ms late. Real engine (OnsetDetector -> MetronomeAligner) '
+          'measured, not authored. This is the first persisted record of '
+          '`note_timing_ms` — before it, the piano ruleset gated on a metric no '
+          'engine produced.',
+      'recordingMeta': {
+        'source': 'generated',
+        'sampleRate': sampleRate,
+        'license': 'generated',
+        r'$note':
+            'Synthetic — the grid is exact by construction, so the '
+            'deviation measured on the `perfect` variant is the ENGINE floor, '
+            'not a performance. NOT proof on a real piano (pedal blur, key '
+            'noise, uneven touch are absent).',
+      },
+      'engineVersions': {
+        'onset':
+            'OnsetDetector (spectral flux, log-spaced bands) @ piano '
+            'signalConditioning (frame 46 ms / hop 6 ms / 24 bands / 40-4000 Hz)',
+        'timing': 'MetronomeAligner (median + IQR spread + signed bias)',
+      },
+      'expected': {
+        'beatTimesUs': beatTimesUs,
+        'variants': {
+          for (final v in variants.entries) v.key: (v.value * 1000).round(),
+        },
+        'allBeatsMustMatch': true,
+        'biasMustDiscriminate': true,
+      },
+      'measured': measured,
+      'derived': {
+        'engineFloorMs': floorMs,
+        r'$why':
+            'Kusursuz ızgarada ölçülen sapma. `note_timing_ms` için hiçbir '
+            'kapı bu değerin altına yazılamaz — yazılırsa tam zamanında çalan '
+            'öğrenciye "geç kaldın" der. Bu bir PEDAGOJİK eşik DEĞİL, ölçüm '
+            'tabanıdır: hangi zamanlama farkının öğretmence "hata" sayıldığı '
+            'referans hasadından gelmek zorunda ve o hasat YOK.',
+      },
+      'ok': ok,
+    }),
+  );
 
   stdout.writeln('$fixtureId:');
   for (final e in measured.entries) {
     final m = e.value as Map<String, dynamic>;
-    stdout.writeln('  ${e.key.padRight(9)} note_timing_ms=${m['noteTimingMs']}'
-        '  spread=${m['spreadMs']}  bias=${m['bias']}'
-        '  eşleşen=${m['matchedBeats']}/${m['totalBeats']}');
+    stdout.writeln(
+      '  ${e.key.padRight(9)} note_timing_ms=${m['noteTimingMs']}'
+      '  spread=${m['spreadMs']}  bias=${m['bias']}'
+      '  eşleşen=${m['matchedBeats']}/${m['totalBeats']}',
+    );
   }
   stdout.writeln('  motor tabanı (kusursuz çalış): \$floorMs ms');
   if (!ok) {
@@ -168,6 +182,8 @@ void main(List<String> args) {
       stdout.writeln('  ⛔ $p');
     }
   }
-  stdout.writeln(ok ? '✅ üç varyant da ayırt edildi' : '❌ ayırt etme BAŞARISIZ');
+  stdout.writeln(
+    ok ? '✅ üç varyant da ayırt edildi' : '❌ ayırt etme BAŞARISIZ',
+  );
   exit(ok ? 0 : 1);
 }

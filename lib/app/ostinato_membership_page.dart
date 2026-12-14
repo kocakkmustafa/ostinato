@@ -134,6 +134,7 @@ class OstinatoMembershipPage extends StatefulWidget {
   /// Carries the chosen plan (or restore) across sign-in, which resets the
   /// app's navigation and closes this page; the signed-in shell reopens it.
   final MembershipResume? resume;
+
   /// The app root's single purchase listener (OST-119 b). Null only in tests
   /// and legacy callers: the page then owns a private hub for its lifetime.
   final MembershipPurchaseHub? purchaseHub;
@@ -432,7 +433,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     _localIntent = intent;
     setState(() {
       _openingUserId = widget.account.currentUser!.id;
-        _offers = const [];
+      _offers = const [];
       _message = null;
     });
     await _load();

@@ -9,7 +9,9 @@ import 'package:motion_core/motion_core.dart';
 /// okuyucu ile config arasındaki her ayrışma ya bende bir hata ya şemada bir
 /// boşluk demek, ikisi de raporlanmaya değer.
 void main(List<String> args) {
-  final path = args.isEmpty ? '../../config/rulesets/voice@0.1.0-draft.json' : args.first;
+  final path = args.isEmpty
+      ? '../../config/rulesets/voice@0.1.0-draft.json'
+      : args.first;
   final raw = File(path).readAsStringSync();
 
   PhaseConfig config;
@@ -25,8 +27,10 @@ void main(List<String> args) {
     exit(2);
   }
 
-  stdout.writeln('✅ parse geçti — ${config.techniques.length} teknik, '
-      '${config.metrics.length} metrik');
+  stdout.writeln(
+    '✅ parse geçti — ${config.techniques.length} teknik, '
+    '${config.metrics.length} metrik',
+  );
 
   final issues = const PhaseConfigValidator().validate(config);
   if (issues.isEmpty) {

@@ -47,10 +47,9 @@ void registerOstinatoLicenses({AssetBundle? bundle}) {
   }
   for (final font in _fontLicenses) {
     LicenseRegistry.addLicense(() async* {
-      yield LicenseEntryWithLineBreaks(
-        <String>[font.name],
-        await assets.loadString(font.asset),
-      );
+      yield LicenseEntryWithLineBreaks(<String>[
+        font.name,
+      ], await assets.loadString(font.asset));
     });
   }
   LicenseRegistry.addLicense(

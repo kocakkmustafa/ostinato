@@ -80,10 +80,18 @@ void main() {
         'is on', () {
       for (final e in temporary.entries) {
         for (final w in _forbiddenEn) {
-          expect(e.value.$1.toLowerCase().contains(w), isFalse, reason: '${e.key} en: $w');
+          expect(
+            e.value.$1.toLowerCase().contains(w),
+            isFalse,
+            reason: '${e.key} en: $w',
+          );
         }
         for (final w in _forbiddenTr) {
-          expect(e.value.$2.toLowerCase().contains(w), isFalse, reason: '${e.key} tr: $w');
+          expect(
+            e.value.$2.toLowerCase().contains(w),
+            isFalse,
+            reason: '${e.key} tr: $w',
+          );
         }
       }
       // The home mic text: no "deleted at the end of the session" either.
@@ -133,10 +141,7 @@ void main() {
   });
 
   group('catalogs', () {
-    final pairs = <String, (String, String)>{
-      ...temporary,
-      'micBody': micBody,
-    };
+    final pairs = <String, (String, String)>{...temporary, 'micBody': micBody};
     for (final tag in _unexpected.keys) {
       test('$tag carries the four new texts, translated', () {
         final cat = _catalog(tag);
@@ -171,8 +176,7 @@ void main() {
 
     final en = RegExp(r'^"NSMicrophoneUsageDescription" = "(.*)";$');
     String? line2(String tag) =>
-        File('ios/Runner/$tag.lproj/InfoPlist.strings')
-            .readAsLinesSync()[1];
+        File('ios/Runner/$tag.lproj/InfoPlist.strings').readAsLinesSync()[1];
     final enText = en.firstMatch(line2('en')!)?.group(1);
     for (final tag in _unexpected.keys) {
       test('$tag keeps the key/value form and the new meaning', () {

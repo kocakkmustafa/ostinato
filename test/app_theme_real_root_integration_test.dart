@@ -833,9 +833,7 @@ Future<void> _savedStartup(
     bytes,
   );
   // Resolve the finite fixture before teardown, with a handled consumer error.
-  app.held!.reading.completeError(
-    StateError('cold-start fixture ends'),
-  );
+  app.held!.reading.completeError(StateError('cold-start fixture ends'));
   await _waitFor(
     tester,
     () => find

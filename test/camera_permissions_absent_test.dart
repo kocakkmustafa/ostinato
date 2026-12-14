@@ -91,9 +91,8 @@ void main() {
       'android.permission.WRITE_EXTERNAL_STORAGE',
       'android.permission.READ_EXTERNAL_STORAGE',
     };
-    String? nameOf(String e) => RegExp(
-      r'android:name="([^"]+)"',
-    ).firstMatch(e)?.group(1);
+    String? nameOf(String e) =>
+        RegExp(r'android:name="([^"]+)"').firstMatch(e)?.group(1);
 
     /// Beyaz listeye uymayan her şeyi yazar; boş liste = uyuyor. Yeni izin
     /// (kaynakta düz uses-permission) ya da beklenmeyen `remove` KIRMIZIdır.

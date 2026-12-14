@@ -162,7 +162,11 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(find.byType(ListView), findsWidgets, reason: 'list is on screen');
+        expect(
+          find.byType(ListView),
+          findsWidgets,
+          reason: 'list is on screen',
+        );
         expect(find.textContaining(_soon), findsNothing);
       });
     }

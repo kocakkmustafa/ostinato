@@ -21,9 +21,12 @@ class ContentRepositoryScope extends InheritedWidget {
   final CueTextResolver cueText;
 
   static ContentRepositoryScope of(BuildContext context) {
-    final ContentRepositoryScope? scope =
-        context.dependOnInheritedWidgetOfExactType<ContentRepositoryScope>();
-    assert(scope != null, 'ContentRepositoryScope bulunamadı — ağacın kökünde yok');
+    final ContentRepositoryScope? scope = context
+        .dependOnInheritedWidgetOfExactType<ContentRepositoryScope>();
+    assert(
+      scope != null,
+      'ContentRepositoryScope bulunamadı — ağacın kökünde yok',
+    );
     return scope!;
   }
 

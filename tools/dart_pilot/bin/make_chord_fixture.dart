@@ -46,7 +46,9 @@ void main(List<String> args) {
   // yapılandırmayla üretilmeli — yoksa fixture ürünü değil, eski bir kusuru
   // belgeler.
   final detector = ChordDetector(
-      templates: ChordTemplate.all(), acceptedNames: openChordSpecs.keys.toSet());
+    templates: ChordTemplate.all(),
+    acceptedNames: openChordSpecs.keys.toSet(),
+  );
 
   // Bugünün kapsamı: E majör — verify_end_to_end_session.py'nin bugüne dek
   // M-O-35'ten ALINTILADIĞI değerin YERİNE geçecek fixture. Diğer 7 akor
@@ -54,7 +56,9 @@ void main(List<String> args) {
   final chordId = 'E';
   final midiNotes = SyntheticTone.openGuitarChords[chordId]!;
   final signal = SyntheticTone.chord(
-    midiNotes: midiNotes, sampleRate: sampleRate, seconds: 3.0,
+    midiNotes: midiNotes,
+    sampleRate: sampleRate,
+    seconds: 3.0,
     strumSpreadSeconds: 0.025,
   );
 
@@ -62,7 +66,10 @@ void main(List<String> args) {
   var judged = 0;
   for (var i = 0; i + windowSamples <= signal.length; i += hopSamples) {
     final tUs = (i * 1000000 / sampleRate).round();
-    final r = detector.detect(signal.sublist(i, i + windowSamples), sampleRate: sampleRate);
+    final r = detector.detect(
+      signal.sublist(i, i + windowSamples),
+      sampleRate: sampleRate,
+    );
     final ok = r != null && r.chord.name == chordId;
     if (ok) judged++;
     windows.add({
@@ -71,53 +78,61 @@ void main(List<String> args) {
       'chordName': r?.chord.name,
       'score': r == null ? null : double.parse(r.score.toStringAsFixed(4)),
       'runnerUp': r?.runnerUp.name,
-      'runnerUpMargin': r == null ? null : double.parse(r.runnerUpMargin.toStringAsFixed(4)),
+      'runnerUpMargin': r == null
+          ? null
+          : double.parse(r.runnerUpMargin.toStringAsFixed(4)),
       'correct': r == null ? false : ok,
     });
   }
 
   final judgedFraction = windows.isEmpty ? 0.0 : judged / windows.length;
-  const minJudgedFraction = 0.9; // strumSpread sonrası ilk ~25ms hariç hepsi çalınıyor olmalı
+  const minJudgedFraction =
+      0.9; // strumSpread sonrası ilk ~25ms hariç hepsi çalınıyor olmalı
   final ok = judgedFraction >= minJudgedFraction;
 
   final fixtureId = 'AF-007-open-chord-$chordId-major';
   File('${outDir.path}/$fixtureId.json').writeAsStringSync(
-      const JsonEncoder.withIndent(' ').convert({
-    'schemaVersion': 'ostinato-audiofix-chord-1',
-    'fixtureId': fixtureId,
-    'kind': 'synthetic',
-    r'$what': 'Open $chordId major chord (strummed, harmonic-rich partials, '
-        'realistic voicing — SyntheticTone.chord). Real engine (ChordDetector/'
-        'kromagram) measured, not authored. Placeholder for the founder\'s '
-        'real guitar recording (M-O-35 kurucu-bekleyen) — same pipeline, '
-        'different input.',
-    'recordingMeta': {
-      'source': 'generated',
-      'sampleRate': sampleRate,
-      'windowSamples': windowSamples,
-      'hopSamples': hopSamples,
-      'license': 'generated',
-      r'$note': 'Synthetic — ground truth exact by construction. NOT proof '
-          'on a real instrument (string buzz, dead strings, ringing '
-          'neighbours are absent, M-O-35 caveat unchanged).',
-    },
-    'engineVersions': {
-      'chord': 'ChordDetector (ostinato_audio, kromagram/template — M-O-35)',
-    },
-    'expected': {
-      'chord': chordId,
-      'midiNotes': midiNotes,
-      'shouldJudge': true,
-      'minJudgedFraction': minJudgedFraction,
-    },
-    'measured': {
-      'windows': windows,
-      'judgedWindows': judged,
-      'judgedFraction': double.parse(judgedFraction.toStringAsFixed(3)),
-    },
-  }));
+    const JsonEncoder.withIndent(' ').convert({
+      'schemaVersion': 'ostinato-audiofix-chord-1',
+      'fixtureId': fixtureId,
+      'kind': 'synthetic',
+      r'$what':
+          'Open $chordId major chord (strummed, harmonic-rich partials, '
+          'realistic voicing — SyntheticTone.chord). Real engine (ChordDetector/'
+          'kromagram) measured, not authored. Placeholder for the founder\'s '
+          'real guitar recording (M-O-35 kurucu-bekleyen) — same pipeline, '
+          'different input.',
+      'recordingMeta': {
+        'source': 'generated',
+        'sampleRate': sampleRate,
+        'windowSamples': windowSamples,
+        'hopSamples': hopSamples,
+        'license': 'generated',
+        r'$note':
+            'Synthetic — ground truth exact by construction. NOT proof '
+            'on a real instrument (string buzz, dead strings, ringing '
+            'neighbours are absent, M-O-35 caveat unchanged).',
+      },
+      'engineVersions': {
+        'chord': 'ChordDetector (ostinato_audio, kromagram/template — M-O-35)',
+      },
+      'expected': {
+        'chord': chordId,
+        'midiNotes': midiNotes,
+        'shouldJudge': true,
+        'minJudgedFraction': minJudgedFraction,
+      },
+      'measured': {
+        'windows': windows,
+        'judgedWindows': judged,
+        'judgedFraction': double.parse(judgedFraction.toStringAsFixed(3)),
+      },
+    }),
+  );
 
-  stdout.writeln('${ok ? "✅" : "❌"} $fixtureId: ${windows.length} pencere · '
-      'judged ${(judgedFraction * 100).round()}% (min ${(minJudgedFraction * 100).round()}%)');
+  stdout.writeln(
+    '${ok ? "✅" : "❌"} $fixtureId: ${windows.length} pencere · '
+    'judged ${(judgedFraction * 100).round()}% (min ${(minJudgedFraction * 100).round()}%)',
+  );
   exit(ok ? 0 : 1);
 }

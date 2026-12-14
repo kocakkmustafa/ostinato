@@ -551,9 +551,7 @@ final class MethodChannelAudioCaptureChannel
     final id = _attemptId;
     if (id == null || !_acceptEvents || _closeBlocked) return;
     await _method
-        .invokeMethod<void>('stopMetronome', <String, Object?>{
-          'attemptId': id,
-        })
+        .invokeMethod<void>('stopMetronome', <String, Object?>{'attemptId': id})
         .timeout(_transportTimeout);
   }
 

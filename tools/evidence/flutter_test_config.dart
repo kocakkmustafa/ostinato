@@ -30,8 +30,9 @@ Future<void> testExecutable(Future<void> Function() testMain) async {
     'assets/fonts/HankenGrotesk-Medium.ttf',
     'assets/fonts/HankenGrotesk-SemiBold.ttf',
   ]);
-  await loadFamily(
-      'IBM Plex Mono', <String>['assets/fonts/IBMPlexMono-Medium.ttf']);
+  await loadFamily('IBM Plex Mono', <String>[
+    'assets/fonts/IBMPlexMono-Medium.ttf',
+  ]);
 
   await testMain();
 }

@@ -35,7 +35,10 @@ void main() {
       // 21:30 UTC on Sunday is already Monday 00:30 in Istanbul (UTC+3)
       // and still Sunday 16:30 in New York (UTC-5).
       final utc = DateTime.utc(2026, 11, 8, 21, 30);
-      expect(LocalInstant(utc, const Duration(hours: 3)).day, monday.addDays(7));
+      expect(
+        LocalInstant(utc, const Duration(hours: 3)).day,
+        monday.addDays(7),
+      );
       expect(
         LocalInstant(utc, const Duration(hours: -5)).day,
         LocalDay(2026, 11, 8),
@@ -184,21 +187,27 @@ void main() {
   group('streak and freezes', () {
     test('no streak and no freeze use before the first met week', () {
       final status = evaluateWeeklyGoal(
-        entries: [...week(0, [0]), ...week(1, [0, 1])],
+        entries: [
+          ...week(0, [0]),
+          ...week(1, [0, 1]),
+        ],
         today: monday.addDays(21),
       );
-      expect(
-        status.weeks.map((w) => w.outcome),
-        [WeekOutcome.inactive, WeekOutcome.inactive, WeekOutcome.inactive,
-         WeekOutcome.inProgress],
-      );
+      expect(status.weeks.map((w) => w.outcome), [
+        WeekOutcome.inactive,
+        WeekOutcome.inactive,
+        WeekOutcome.inactive,
+        WeekOutcome.inProgress,
+      ]);
       expect(status.streakActive, isFalse);
       expect(status.freezesLeft, 2);
     });
 
     test('the current week never counts as missed before it ends', () {
       final status = evaluateWeeklyGoal(
-        entries: [...week(0, [0, 1, 2])],
+        entries: [
+          ...week(0, [0, 1, 2]),
+        ],
         today: monday.addDays(13), // Sunday of week 1, nothing played yet
       );
       expect(status.weeks.last.outcome, WeekOutcome.inProgress);
@@ -210,7 +219,10 @@ void main() {
 
     test('two missed weeks use two freezes; the third ends the streak', () {
       final status = evaluateWeeklyGoal(
-        entries: [...week(0, [0, 1, 2]), ...week(2, [0])],
+        entries: [
+          ...week(0, [0, 1, 2]),
+          ...week(2, [0]),
+        ],
         today: monday.addDays(4 * 7),
       );
       expect(status.weeks.map((w) => w.outcome), [
@@ -226,7 +238,10 @@ void main() {
 
     test('a frozen week keeps but does not grow the streak', () {
       final status = evaluateWeeklyGoal(
-        entries: [...week(0, [0, 1, 2]), ...week(2, [0, 1, 2])],
+        entries: [
+          ...week(0, [0, 1, 2]),
+          ...week(2, [0, 1, 2]),
+        ],
         today: monday.addDays(2 * 7 + 2),
       );
       expect(status.weeks.map((w) => w.outcome), [
@@ -260,7 +275,10 @@ void main() {
 
     test('a new streak after an ended one starts with a fresh allowance', () {
       final status = evaluateWeeklyGoal(
-        entries: [...week(0, [0, 1, 2]), ...week(4, [0, 1, 2])],
+        entries: [
+          ...week(0, [0, 1, 2]),
+          ...week(4, [0, 1, 2]),
+        ],
         today: monday.addDays(4 * 7 + 3),
       );
       expect(status.weeks[3].outcome, WeekOutcome.streakEnded);
@@ -273,8 +291,13 @@ void main() {
   group('goal changes', () {
     test('a change applies from its own week onwards', () {
       final status = evaluateWeeklyGoal(
-        entries: [...week(0, [0, 1]), ...week(1, [0, 1])],
-        goalChanges: [GoalChange(fromDay: monday.addDays(10), sessionsPerWeek: 2)],
+        entries: [
+          ...week(0, [0, 1]),
+          ...week(1, [0, 1]),
+        ],
+        goalChanges: [
+          GoalChange(fromDay: monday.addDays(10), sessionsPerWeek: 2),
+        ],
         today: monday.addDays(10),
       );
       expect(status.weeks.first.goal, 3);
@@ -289,14 +312,19 @@ void main() {
         GoalChange(fromDay: monday.addDays(2), sessionsPerWeek: 1),
       ];
       expect(goalForWeek(monday, changes, const WeeklyGoalRules()), 1);
-      expect(goalForWeek(monday.addDays(-7), changes, const WeeklyGoalRules()), 3);
+      expect(
+        goalForWeek(monday.addDays(-7), changes, const WeeklyGoalRules()),
+        3,
+      );
     });
   });
 
   group('voice rest days', () {
     test('rest days count toward the goal but one session is required', () {
       final onlyRest = evaluateWeeklyGoal(
-        entries: [for (final o in [0, 1, 2]) rest(monday.addDays(o))],
+        entries: [
+          for (final o in [0, 1, 2]) rest(monday.addDays(o)),
+        ],
         today: monday.addDays(6),
       );
       expect(onlyRest.practiceDays, 0);

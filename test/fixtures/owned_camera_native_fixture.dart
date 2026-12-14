@@ -13,10 +13,17 @@ final class OwnedCameraNativeFixture {
     Duration timeout = const Duration(milliseconds: 200),
   }) {
     final int serial = ++_serial;
-    _control = MethodChannel('ostinato/camera-test/$serial/control',
-        const StandardMethodCodec(), _messenger);
+    _control = MethodChannel(
+      'ostinato/camera-test/$serial/control',
+      const StandardMethodCodec(),
+      _messenger,
+    );
     _eventName = 'ostinato/camera-test/$serial/frames';
-    _eventControl = MethodChannel(_eventName, const StandardMethodCodec(), _messenger);
+    _eventControl = MethodChannel(
+      _eventName,
+      const StandardMethodCodec(),
+      _messenger,
+    );
     controller = MotionCameraController(
       control: _control,
       frames: EventChannel(_eventName, const StandardMethodCodec(), _messenger),
@@ -73,15 +80,18 @@ final class OwnedCameraNativeFixture {
     controlCalls.add(call);
     final Map<Object?, Object?> args =
         (call.arguments as Map<Object?, Object?>?) ?? <Object?, Object?>{};
-    final bool owned = call.method.endsWith('Owned') || call.method == 'readback';
-    if (owned && ownedUnavailable) throw MissingPluginException('owned RPC absent');
+    final bool owned =
+        call.method.endsWith('Owned') || call.method == 'readback';
+    if (owned && ownedUnavailable)
+      throw MissingPluginException('owned RPC absent');
     switch (call.method) {
       case 'start':
       case 'startOwned':
         if (rejectWhileRunning && activeOwner != null) {
           throw PlatformException(code: 'already-running');
         }
-        final String owner = args['ownerId'] as String? ?? 'legacy-${_generation + 1}';
+        final String owner =
+            args['ownerId'] as String? ?? 'legacy-${_generation + 1}';
         await startGate?.future;
         final int generation = ++_generation;
         generations[owner] = generation;
@@ -101,8 +111,8 @@ final class OwnedCameraNativeFixture {
         return null;
       case 'stopOwned':
         final String owner = args['ownerId']! as String;
-        final bool absent = absentOwnerAckBeforeLateStart &&
-            !generations.containsKey(owner);
+        final bool absent =
+            absentOwnerAckBeforeLateStart && !generations.containsKey(owner);
         await ackGate?.future;
         if (activeOwner == owner) activeOwner = null;
         closeSequences[owner] = (closeSequences[owner] ?? 0) + 1;
@@ -131,13 +141,20 @@ final class OwnedCameraNativeFixture {
       'nonce': nonce,
     };
     switch (receiptFault) {
-      case 'owner': reply['ownerId'] = 'another-owner';
-      case 'generation': reply['generation'] = 999;
-      case 'capture': reply['captureClosed'] = false;
-      case 'model': reply['modelsClosed'] = false;
-      case 'state': reply['state'] = 'closing';
-      case 'nonce': if (nonce > 0) reply['nonce'] = nonce - 1;
-      case 'sequence': if (nonce > 0) reply['closeSequence'] = 0;
+      case 'owner':
+        reply['ownerId'] = 'another-owner';
+      case 'generation':
+        reply['generation'] = 999;
+      case 'capture':
+        reply['captureClosed'] = false;
+      case 'model':
+        reply['modelsClosed'] = false;
+      case 'state':
+        reply['state'] = 'closing';
+      case 'nonce':
+        if (nonce > 0) reply['nonce'] = nonce - 1;
+      case 'sequence':
+        if (nonce > 0) reply['closeSequence'] = 0;
     }
     return reply;
   }
@@ -149,15 +166,19 @@ final class OwnedCameraNativeFixture {
       streamOwner = owner ?? activeOwner;
       await listenGate?.future;
       if (rejectListenAck) {
-        throw PlatformException(code: 'listen-ack-rejected',
-            message: 'synthetic native stream did not acknowledge activation');
+        throw PlatformException(
+          code: 'listen-ack-rejected',
+          message: 'synthetic native stream did not acknowledge activation',
+        );
       }
     }
     if (call.method == 'cancel') {
       await cancelGate?.future;
       if (rejectCancelAck) {
-        throw PlatformException(code: 'cancel-ack-rejected',
-            message: 'synthetic native stream did not acknowledge cancellation');
+        throw PlatformException(
+          code: 'cancel-ack-rejected',
+          message: 'synthetic native stream did not acknowledge cancellation',
+        );
       }
       // A legacy/global cancel deliberately exposes an unsafe successor clear.
       if (owner == null || owner == streamOwner) streamOwner = null;
@@ -194,7 +215,8 @@ final class OwnedCameraNativeFixture {
     await _messenger.handlePlatformMessage(
       _eventName,
       const StandardMethodCodec().encodeErrorEnvelope(
-        code: 'session-interrupted', message: 'synthetic stale event',
+        code: 'session-interrupted',
+        message: 'synthetic stale event',
       ),
       (_) {},
     );
@@ -231,7 +253,10 @@ final class OwnedCameraNativeFixture {
       points[index * 4 + 3] = 1;
     }
     for (final (index, x, y) in <(int, double, double)>[
-      (11, .4, .25), (12, .6, .25), (23, .42, .7), (24, .58, .7),
+      (11, .4, .25),
+      (12, .6, .25),
+      (23, .42, .7),
+      (24, .58, .7),
     ]) {
       points[index * 4] = x;
       points[index * 4 + 1] = y;
@@ -246,7 +271,12 @@ final class OwnedCameraNativeFixture {
     }
     extraCleanup.clear();
     for (final Completer<void>? gate in <Completer<void>?>[
-      startGate, ackGate, readbackGate, cancelGate, listenGate, _heldReadback,
+      startGate,
+      ackGate,
+      readbackGate,
+      cancelGate,
+      listenGate,
+      _heldReadback,
     ]) {
       if (gate != null && !gate.isCompleted) gate.complete();
     }
@@ -290,16 +320,24 @@ Future<void> settleWidgetCameraWork(
   var settled = false;
   Object? failure;
   StackTrace? stack;
-  unawaited(work.then<void>((_) { settled = true; },
+  unawaited(
+    work.then<void>(
+      (_) {
+        settled = true;
+      },
       onError: (Object error, StackTrace trace) {
         failure = error;
         stack = trace;
         settled = true;
-      }));
+      },
+    ),
+  );
   for (var turn = 0; turn < 80 && !settled; turn++) {
     // Broadcast cancel can return Dart's shared root-zone completed Future.
     // Fake pump alone cannot run its continuation; yield the real zone too.
-    await tester.runAsync(() async { await Future<void>.delayed(Duration.zero); });
+    await tester.runAsync(() async {
+      await Future<void>.delayed(Duration.zero);
+    });
     await tester.pump(const Duration(milliseconds: 5));
   }
   if (!settled) throw StateError('camera test cleanup did not settle: $label');

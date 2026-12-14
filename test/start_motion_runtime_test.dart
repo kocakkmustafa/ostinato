@@ -24,46 +24,48 @@ void main() {
     expect(lines, ['session_store: marker_write_failed']);
   });
 
-  test('host without a secure store: Core gets no sessionStorage (default)',
-      () async {
-    final calls = <Map<String, Object?>>[];
-    Future<MotionAccountRuntime> fake({
-      required String url,
-      required String publishableKey,
-      required MotionApp app,
-      required String emailRedirectTo,
-      required Future<void> Function(String userId) onDeletedAccount,
-      required Future<Iterable<String>> Function() localAccountIds,
-      MotionMembershipCache? membershipCache,
-      LocalStorage? sessionStorage,
-    }) {
-      calls.add({
-        'app': app,
-        'redirect': emailRedirectTo,
-        'cache': membershipCache,
-        'storage': sessionStorage,
-      });
-      throw StateError('stop: runtime is not started in this test');
-    }
+  test(
+    'host without a secure store: Core gets no sessionStorage (default)',
+    () async {
+      final calls = <Map<String, Object?>>[];
+      Future<MotionAccountRuntime> fake({
+        required String url,
+        required String publishableKey,
+        required MotionApp app,
+        required String emailRedirectTo,
+        required Future<void> Function(String userId) onDeletedAccount,
+        required Future<Iterable<String>> Function() localAccountIds,
+        MotionMembershipCache? membershipCache,
+        LocalStorage? sessionStorage,
+      }) {
+        calls.add({
+          'app': app,
+          'redirect': emailRedirectTo,
+          'cache': membershipCache,
+          'storage': sessionStorage,
+        });
+        throw StateError('stop: runtime is not started in this test');
+      }
 
-    final cache = MotionMembershipCache(store: MotionMemoryMembershipStore());
-    await expectLater(
-      startMotionRuntime(
-        supportRoot: dir,
-        onDeletedAccount: (_) async {},
-        localAccountIds: () async => const <String>[],
-        membershipCache: cache,
-        initialize: fake,
-      ),
-      throwsStateError,
-    );
+      final cache = MotionMembershipCache(store: MotionMemoryMembershipStore());
+      await expectLater(
+        startMotionRuntime(
+          supportRoot: dir,
+          onDeletedAccount: (_) async {},
+          localAccountIds: () async => const <String>[],
+          membershipCache: cache,
+          initialize: fake,
+        ),
+        throwsStateError,
+      );
 
-    expect(calls, hasLength(1));
-    expect(calls.single['app'], MotionApp.ostinato);
-    expect(calls.single['redirect'], 'com.yulalab.ostinato://auth/callback');
-    expect(calls.single['cache'], same(cache));
-    expect(calls.single['storage'], isNull);
-    // Nothing was written: the guard never ran on an unsupported platform.
-    expect(dir.listSync(), isEmpty);
-  });
+      expect(calls, hasLength(1));
+      expect(calls.single['app'], MotionApp.ostinato);
+      expect(calls.single['redirect'], 'com.yulalab.ostinato://auth/callback');
+      expect(calls.single['cache'], same(cache));
+      expect(calls.single['storage'], isNull);
+      // Nothing was written: the guard never ran on an unsupported platform.
+      expect(dir.listSync(), isEmpty);
+    },
+  );
 }

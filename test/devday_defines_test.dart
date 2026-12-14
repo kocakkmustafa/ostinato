@@ -135,7 +135,8 @@ void main() {
       expect(
         decl.hasMatch(policy),
         isTrue,
-        reason: '${e.key} must be bool.fromEnvironment(${e.value}) (default false)',
+        reason:
+            '${e.key} must be bool.fromEnvironment(${e.value}) (default false)',
       );
     }
     // The set of device-day defines in the policy is exactly these four.

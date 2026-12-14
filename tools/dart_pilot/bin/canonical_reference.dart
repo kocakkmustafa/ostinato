@@ -22,17 +22,30 @@ import 'package:motion_core/motion_core.dart';
 void main(List<String> args) async {
   final want = args.isEmpty ? null : args.first;
   if (want == null) {
-    stderr.writeln('kullanım: dart run bin/canonical_reference.dart <voice|guitar|piano>');
+    stderr.writeln(
+      'kullanım: dart run bin/canonical_reference.dart <voice|guitar|piano>',
+    );
     exit(64);
   }
 
-  final lib = Directory('${Platform.environment['HOME']}/motion-harvest/ostinato/landmarks');
-  final instFile = File('${Directory.current.path}/../../config/fixture-instrument-map.json');
-  final instMap = (jsonDecode(instFile.readAsStringSync()) as Map<String, dynamic>)
-      .map((k, v) => MapEntry(k, v as String));
+  final lib = Directory(
+    '${Platform.environment['HOME']}/motion-harvest/ostinato/landmarks',
+  );
+  final instFile = File(
+    '${Directory.current.path}/../../config/fixture-instrument-map.json',
+  );
+  final instMap =
+      (jsonDecode(instFile.readAsStringSync()) as Map<String, dynamic>).map(
+        (k, v) => MapEntry(k, v as String),
+      );
 
-  final files = lib.listSync().whereType<File>().where((f) => f.path.endsWith('.json')).toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final files =
+      lib
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.json'))
+          .toList()
+        ..sort((a, b) => a.path.compareTo(b.path));
 
   final fixturesById = <String, Fixture>{};
   for (final f in files) {
@@ -44,7 +57,9 @@ void main(List<String> args) async {
   stdout.writeln('ÇALGI: $want — kaynak havuzu: ${fixturesById.length}');
   for (final e in fixturesById.entries) {
     final fc = e.value.frames.length;
-    stdout.writeln('  ${e.key}  frames=$fc  eligible=${ReferenceCli.eligibilityOf(e.value)}');
+    stdout.writeln(
+      '  ${e.key}  frames=$fc  eligible=${ReferenceCli.eligibilityOf(e.value)}',
+    );
   }
 
   const cli = ReferenceCli(specs: StandardJoints.upperBody);
@@ -56,13 +71,18 @@ void main(List<String> args) async {
   // her uygun kaynak için doğrudan ölçülüyor, buildArtifact'ın içine
   // gömülü kalmasın diye ayrıca yazdırılıyor.
   const periodEstimator = CyclePeriodEstimator();
-  stdout.writeln('\n=== periyot ölçümü (uygun kaynaklar — cycle-segmentation notApplied mı ölçüldü) ===');
+  stdout.writeln(
+    '\n=== periyot ölçümü (uygun kaynaklar — cycle-segmentation notApplied mı ölçüldü) ===',
+  );
   for (final e in fixturesById.entries) {
-    if (ReferenceCli.eligibilityOf(e.value) != TakeEligibility.attested) continue;
+    if (ReferenceCli.eligibilityOf(e.value) != TakeEligibility.attested)
+      continue;
     final prepared = cli.prepareTake(e.key, e.value);
     final p = periodEstimator.estimate(prepared.take.frames);
-    stdout.writeln('  ${e.key}: measured=${p.measured} '
-        '${p.measured ? "periodFrames=${p.periodFrames} periodicity=${p.periodicity.toStringAsFixed(3)}" : "reason=${p.reason}"}');
+    stdout.writeln(
+      '  ${e.key}: measured=${p.measured} '
+      '${p.measured ? "periodFrames=${p.periodFrames} periodicity=${p.periodicity.toStringAsFixed(3)}" : "reason=${p.reason}"}',
+    );
   }
 
   Map<String, dynamic> artifact;
@@ -89,28 +109,42 @@ void main(List<String> args) async {
   stdout.writeln('\n=== takes raporu (per-fixture, kanonik prepareTake) ===');
   for (final t in artifact['takes'] as List) {
     final m = t as Map<String, dynamic>;
-    stdout.writeln('  ${m['id']}  frames=${m['frames']} gateDropped=${m['gateDroppedFrames']} '
-        'undetected=${m['undetectedFrames']} isotropic=${m['isotropicCorrected']} '
-        '${m.containsKey('periodFrames') ? 'periodFrames=${m['periodFrames']} periodicity=${m['periodicity']}' : ''}'
-        '${m.containsKey('periodUnmeasured') ? 'periodUnmeasured=${m['periodUnmeasured']}' : ''}'
-        '${m.containsKey('excluded') ? '  ⛔ excluded=${m['excluded']}' : ''}');
+    stdout.writeln(
+      '  ${m['id']}  frames=${m['frames']} gateDropped=${m['gateDroppedFrames']} '
+      'undetected=${m['undetectedFrames']} isotropic=${m['isotropicCorrected']} '
+      '${m.containsKey('periodFrames') ? 'periodFrames=${m['periodFrames']} periodicity=${m['periodicity']}' : ''}'
+      '${m.containsKey('periodUnmeasured') ? 'periodUnmeasured=${m['periodUnmeasured']}' : ''}'
+      '${m.containsKey('excluded') ? '  ⛔ excluded=${m['excluded']}' : ''}',
+    );
   }
 
   final result = artifact['result'] as Map<String, dynamic>;
   stdout.writeln('\n=== result ===');
-  stdout.writeln('  measurementProvenance : ${artifact['measurementProvenance']}');
+  stdout.writeln(
+    '  measurementProvenance : ${artifact['measurementProvenance']}',
+  );
   stdout.writeln('  contributingTakes     : ${result['contributingTakes']}');
   stdout.writeln('  distinctSources       : ${result['distinctSources']}');
-  stdout.writeln('  mirrorConfident       : ${result['mirrorConfident']} '
-      '(gapMeasured: ${result['mirrorGapMeasured']})');
-  stdout.writeln('  excludedIneligibleIds : ${result['excludedIneligibleIds']}');
-  stdout.writeln('  excludedUnattestedIds : ${result['excludedUnattestedIds']}');
-  stdout.writeln('  excludedNoFrameIds    : ${result['excludedNoMeasurableFrameIds']}');
+  stdout.writeln(
+    '  mirrorConfident       : ${result['mirrorConfident']} '
+    '(gapMeasured: ${result['mirrorGapMeasured']})',
+  );
+  stdout.writeln(
+    '  excludedIneligibleIds : ${result['excludedIneligibleIds']}',
+  );
+  stdout.writeln(
+    '  excludedUnattestedIds : ${result['excludedUnattestedIds']}',
+  );
+  stdout.writeln(
+    '  excludedNoFrameIds    : ${result['excludedNoMeasurableFrameIds']}',
+  );
   stdout.writeln('  excludedOutlierIds    : ${result['excludedOutlierIds']}');
   stdout.writeln('  unreliableJoints      : ${result['unreliableJoints']}');
   stdout.writeln('  meanAgreement         : ${result['meanAgreement']}');
 
-  stdout.writeln('\n=== eklem başına dispersiyon (deg, medyan — toleransın kaynağı) ===');
+  stdout.writeln(
+    '\n=== eklem başına dispersiyon (deg, medyan — toleransın kaynağı) ===',
+  );
   final joints = artifact['joints'] as List;
   final dispersionRad = artifact['frames']['dispersionRad'] as List;
   for (var j = 0; j < joints.length; j++) {
@@ -121,7 +155,9 @@ void main(List<String> args) async {
     }
     if (vals.isEmpty) continue;
     vals.sort();
-    stdout.writeln('  ${(joints[j] as String).padRight(20)} '
-        'medyan ${vals[vals.length ~/ 2].toStringAsFixed(1)}°  (n=${vals.length} kare)');
+    stdout.writeln(
+      '  ${(joints[j] as String).padRight(20)} '
+      'medyan ${vals[vals.length ~/ 2].toStringAsFixed(1)}°  (n=${vals.length} kare)',
+    );
   }
 }

@@ -27,7 +27,9 @@ class MidiSpikeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Ostinato — MIDI spike',
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo)),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+      ),
       home: const SpikePage(),
     );
   }
@@ -61,12 +63,16 @@ class _SpikePageState extends State<SpikePage> {
     _setupSub = _midi.onMidiSetupChanged?.listen((c) => _print('[setup] $c'));
     _rxSub = _midi.onMidiDataReceived?.listen((e) {
       final localUs = DateTime.now().microsecondsSinceEpoch;
-      _print('[rx] dev=${e.device.name} transport=${e.transport} '
-          'pluginTs=${e.timestamp} localUs=$localUs msg=${e.message}');
+      _print(
+        '[rx] dev=${e.device.name} transport=${e.transport} '
+        'pluginTs=${e.timestamp} localUs=$localUs msg=${e.message}',
+      );
       final started = _pendingSendUs;
       if (started != null && e.message is NoteOnMessage) {
         final deltaMs = (localUs - started) / 1000.0;
-        _print('[loopback] gönderim→alım gecikmesi: ${deltaMs.toStringAsFixed(2)} ms');
+        _print(
+          '[loopback] gönderim→alım gecikmesi: ${deltaMs.toStringAsFixed(2)} ms',
+        );
         _pendingSendUs = null;
       }
     });
@@ -92,8 +98,10 @@ class _SpikePageState extends State<SpikePage> {
     final before = await _midi.devices ?? const <MidiDevice>[];
     _print('1) Fiziksel/mevcut cihaz taraması: ${before.length} cihaz');
     for (final d in before) {
-      _print('   - ${d.name} (${d.id}) type=${d.type} '
-          'in=${d.inputPorts.length} out=${d.outputPorts.length}');
+      _print(
+        '   - ${d.name} (${d.id}) type=${d.type} '
+        'in=${d.inputPorts.length} out=${d.outputPorts.length}',
+      );
     }
 
     _print('2) Kendi sanal MIDI kaynağımızı oluşturuyoruz (addVirtualDevice)…');
@@ -110,21 +118,30 @@ class _SpikePageState extends State<SpikePage> {
     final after = await _midi.devices ?? const <MidiDevice>[];
     _print('3) Sanal cihaz sonrası tarama: ${after.length} cihaz');
     for (final d in after) {
-      _print('   - ${d.name} (${d.id}) type=${d.type} '
-          'in=${d.inputPorts.length} out=${d.outputPorts.length}');
+      _print(
+        '   - ${d.name} (${d.id}) type=${d.type} '
+        'in=${d.inputPorts.length} out=${d.outputPorts.length}',
+      );
     }
 
-    final ownVirtual = after.where((d) =>
-        d.type == MidiDeviceType.ownVirtual || d.name.contains('Ostinato Spike'));
+    final ownVirtual = after.where(
+      (d) =>
+          d.type == MidiDeviceType.ownVirtual ||
+          d.name.contains('Ostinato Spike'),
+    );
     if (ownVirtual.isEmpty) {
-      _print('4) ⛔ Sanal cihaz kendi tarama listemizde GÖRÜNMÜYOR — '
-          'macOS bu süreçte kendi sanal kaynağını "dışarıdan gelen cihaz" '
-          'olarak listelemiyor olabilir (CoreMIDI: kendi MIDISourceCreate\'i '
-          'geri-taramada görünmez, bu BEKLENEN bir sınır, dedektör kusuru '
-          'DEĞİL). Loopback gecikme testi bu yoldan KOŞULAMIYOR.');
-      _print('   → Gerçek gecikme ölçümü için fiziksel MIDI cihazı (USB veya '
-          'BLE klavye/kontrolcü) veya harici bir loopback yardımcı '
-          '(ör. macOS IAC Driver + ikinci bir MIDI istemcisi) gerekiyor.');
+      _print(
+        '4) ⛔ Sanal cihaz kendi tarama listemizde GÖRÜNMÜYOR — '
+        'macOS bu süreçte kendi sanal kaynağını "dışarıdan gelen cihaz" '
+        'olarak listelemiyor olabilir (CoreMIDI: kendi MIDISourceCreate\'i '
+        'geri-taramada görünmez, bu BEKLENEN bir sınır, dedektör kusuru '
+        'DEĞİL). Loopback gecikme testi bu yoldan KOŞULAMIYOR.',
+      );
+      _print(
+        '   → Gerçek gecikme ölçümü için fiziksel MIDI cihazı (USB veya '
+        'BLE klavye/kontrolcü) veya harici bir loopback yardımcı '
+        '(ör. macOS IAC Driver + ikinci bir MIDI istemcisi) gerekiyor.',
+      );
     } else {
       final dev = ownVirtual.first;
       _print('4) Sanal cihaz görünür: ${dev.name} — bağlanılıyor…');
@@ -138,8 +155,10 @@ class _SpikePageState extends State<SpikePage> {
         );
         await Future<void>.delayed(const Duration(milliseconds: 500));
         if (_pendingSendUs != null) {
-          _print('   ⚠️ 500ms içinde `onMidiDataReceived` ateşlenmedi — '
-              'loopback bu yoldan tamamlanmadı.');
+          _print(
+            '   ⚠️ 500ms içinde `onMidiDataReceived` ateşlenmedi — '
+            'loopback bu yoldan tamamlanmadı.',
+          );
         }
       } catch (e) {
         _print('   ⛔ bağlantı/gönderim hatası: $e');
@@ -162,14 +181,21 @@ class _SpikePageState extends State<SpikePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ostinato — MIDI spike (M-O-34 devamı)')),
+      appBar: AppBar(
+        title: const Text('Ostinato — MIDI spike (M-O-34 devamı)'),
+      ),
       body: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             FilledButton(
-              onPressed: _running ? null : () { setState(_log.clear); _runSpike(); },
+              onPressed: _running
+                  ? null
+                  : () {
+                      setState(_log.clear);
+                      _runSpike();
+                    },
               child: Text(_running ? 'çalışıyor…' : 'yeniden koş'),
             ),
             const SizedBox(height: 8),

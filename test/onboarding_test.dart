@@ -139,7 +139,9 @@ void main() {
         expect(find.text(t(V1HomeCopy.progressBody)), findsNothing);
         expect(
           find.textContaining(
-            language == 'tr' ? 'kamera izni istemez' : 'does not ask for camera',
+            language == 'tr'
+                ? 'kamera izni istemez'
+                : 'does not ask for camera',
           ),
           findsNothing,
         );

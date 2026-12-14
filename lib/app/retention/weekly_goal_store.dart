@@ -140,16 +140,18 @@ final class WeeklyGoalStore implements PracticeSessionRecorder {
     return status;
   }
 
-  Future<WeeklyGoalStatus> _add(PracticeEntryKind kind, PracticeCourse course) =>
-      _update(
-        (old, today) => WeeklyGoalData(
-          entries: {
-            ...old.entries,
-            PracticeEntry(day: today, kind: kind, course: course),
-          },
-          goalChanges: old.goalChanges,
-        ),
-      );
+  Future<WeeklyGoalStatus> _add(
+    PracticeEntryKind kind,
+    PracticeCourse course,
+  ) => _update(
+    (old, today) => WeeklyGoalData(
+      entries: {
+        ...old.entries,
+        PracticeEntry(day: today, kind: kind, course: course),
+      },
+      goalChanges: old.goalChanges,
+    ),
+  );
 
   @override
   Future<PracticeRecordResult> recordPracticeSession(
