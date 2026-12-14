@@ -1,0 +1,94 @@
+{
+  "id": "ear-s1-m04-08",
+  "title": {
+    "en": "Notes on the lines",
+    "tr": "Çizgilerdeki notalar"
+  },
+  "goal": {
+    "en": "Names the line a note sits on.",
+    "tr": "Notanın hangi çizgide durduğunu adlandırır."
+  },
+  "explanation": [
+    {
+      "en": "The staff has five lines and four spaces, counted from the bottom up.",
+      "tr": "Portede beş çizgi ve dört aralık vardır; aşağıdan yukarıya sayılır."
+    },
+    {
+      "en": "A note sits either on a line, with the line through its head, or in a space between two lines.",
+      "tr": "Nota ya çizgidedir, çizgi başının ortasından geçer, ya da iki çizgi arasındaki aralıktadır."
+    },
+    {
+      "en": "Count the lines from the bottom up: line 1 is the lowest and line 5 is the top line.",
+      "tr": "Çizgileri aşağıdan yukarıya say: 1. çizgi en alttaki, 5. çizgi en üstteki çizgidir."
+    },
+    {
+      "en": "Steps go line, space, line, space: each step up is the next note.",
+      "tr": "Basamaklar çizgi, aralık, çizgi, aralık diye ilerler: her yukarı adım bir sonraki notadır."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Look at the note and choose which line it sits on.",
+      "tr": "Notaya bak ve hangi çizgide durduğunu seç."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "symbol_match",
+      "count": 8,
+      "params": {
+        "set": [
+          "line_1",
+          "line_2",
+          "line_3",
+          "line_4",
+          "line_5"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: counted from the top line.",
+        "tr": "Farklı cevap: üst çizgiden sayıldı."
+      },
+      "fix": {
+        "en": "Always count from the bottom up; the bottom line is line 1.",
+        "tr": "Her zaman aşağıdan yukarı say; en alttaki çizgi 1. çizgidir."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Touch the lines with your finger and count up out loud before you answer.",
+    "tr": "Cevaplamadan önce çizgilere parmağınla dokunarak yukarı doğru sesli say."
+  },
+  "minutes": 5,
+  "expertPending": true
+}
