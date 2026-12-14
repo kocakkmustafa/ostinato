@@ -52,6 +52,10 @@ class TestFlowScreen extends StatefulWidget {
 class _TestFlowScreenState extends State<TestFlowScreen> {
   Map<int, TestSectionResult>? _results;
 
+  /// Set when the saved results file could not be read (bad JSON, schema
+  /// version). The file is left untouched; the screen only says so.
+  bool _loadFailed = false;
+
   List<V1TestSection> get _parts => widget.lesson.practice.sections;
 
   @override
@@ -61,9 +65,53 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   }
 
   Future<void> _load() async {
-    final r = await widget.store.load(widget.lesson.id);
-    if (mounted) setState(() => _results = r);
+    try {
+      final r = await widget.store.load(widget.lesson.id);
+      if (mounted) {
+        setState(() {
+          _results = r;
+          _loadFailed = false;
+        });
+      }
+    } on Object {
+      if (mounted && _results == null) setState(() => _loadFailed = true);
+    }
   }
+
+  Future<void> _retryLoad() async {
+    setState(() => _loadFailed = false);
+    await _load();
+  }
+
+  Widget _loadError(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              localized(
+                context,
+                'Your saved test results could not be read. The file was not changed.',
+                'Kayıtlı test sonuçların okunamadı. Dosyaya dokunulmadı.',
+              ),
+              key: const Key('test-flow-load-error'),
+              textAlign: TextAlign.center,
+            ),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton(
+            key: const Key('test-flow-retry'),
+            style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
+            onPressed: () => unawaited(_retryLoad()),
+            child: Text(localized(context, 'Retry', 'Yeniden dene')),
+          ),
+        ],
+      ),
+    ),
+  );
 
   bool _passed(int i) => _results?[i]?.passed ?? false;
 
@@ -132,7 +180,9 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       appBar: AppBar(title: _fitTitle(widget.lesson.title.of(context))),
       body: SafeArea(
         child: results == null
-            ? const Center(child: OstinatoBusy())
+            ? (_loadFailed
+                  ? _loadError(context)
+                  : const Center(child: OstinatoBusy()))
             : ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
