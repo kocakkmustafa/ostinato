@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import '../setup/setup_profile_store.dart';
 import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../stage/ghost_level_copy.dart';
 import '../../ui_copy.dart';
@@ -14,6 +17,12 @@ import 'practice_session_controller.dart';
 import 'practice_tab_strip.dart';
 
 /// The beat view, calibration badge and flowing TAB card. View only.
+/// [end] ise [child] satırın tamamını kaplayıp sonda durur (Wrap'te kendi
+/// satırına iner); değilse doğal genişliğinde kalır.
+Widget _endIf(bool end, {required Widget child}) => end
+    ? Align(alignment: AlignmentDirectional.centerEnd, child: child)
+    : child;
+
 class PracticeStripArea extends StatelessWidget {
   const PracticeStripArea({
     super.key,
@@ -46,67 +55,110 @@ class PracticeStripArea extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              if (c.plan != null &&
-                  c.timeline != null &&
-                  !guides.contains(Guide.beatVisual))
-                const SizedBox.shrink()
-              else if (c.plan != null && c.timeline != null)
-                MetronomeBeatView(state: c.beat, beatsPerBar: score.beatsPerBar)
-              else
-                // Natural width while it fits (7:5 against the badge, the
-                // widths main gave them at 360 px); wraps instead of
-                // overflowing at large text scales.
-                Flexible(
-                  flex: 7,
-                  child: Text(
-                    localized(context, 'Metronome ready', 'Metronom hazır'),
-                    style: monoText(size: 11, color: palette.textMuted),
-                  ),
-                ),
-              const SizedBox(width: 8),
-              Expanded(
-                flex: 5,
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: timingReady
+          // 12 sp yazıda iki etiket tek satıra sığmazsa rozet ikinci satıra
+          // düşer (Row'da 7:5 payında rozet 4 satıra uzuyordu).
+          LayoutBuilder(
+            builder: (context, box) {
+              final labelStyle = monoText(
+                size: OstinatoType.caption,
+                color: palette.textMuted,
+              );
+              final labelText = localized(
+                context,
+                'Metronome ready',
+                'Metronom hazır',
+              );
+              final badgeText = localized(
+                context,
+                'Calibrate for timing',
+                'Zamanlama için kalibrasyon yap',
+              );
+              final scaler = MediaQuery.textScalerOf(context);
+              final dir = Directionality.of(context);
+              double measure(String s) {
+                final p = TextPainter(
+                  text: TextSpan(text: s, style: labelStyle),
+                  textDirection: dir,
+                  textScaler: scaler,
+                )..layout();
+                final w = p.width;
+                p.dispose();
+                return w;
+              }
+
+              // Rozet etiketle aynı satıra sığıyorsa yanında; sığmıyorsa alt
+              // satırda, satır sonunda.
+              final labelShown = c.plan == null || c.timeline == null;
+              final fits =
+                  !labelShown ||
+                  timingReady ||
+                  measure(labelText) +
+                          OstinatoSpace.sm +
+                          2 * FocusBleed.extent +
+                          math.max(measure(badgeText), 48) <=
+                      box.maxWidth;
+              return Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                children: [
+                  if (c.plan != null &&
+                      c.timeline != null &&
+                      !guides.contains(Guide.beatVisual))
+                    const SizedBox.shrink()
+                  else if (c.plan != null && c.timeline != null)
+                    MetronomeBeatView(
+                      state: c.beat,
+                      beatsPerBar: score.beatsPerBar,
+                    )
+                  else
+                    // Natural width while it fits; wraps instead of overflowing
+                    // at large text scales.
+                    Text(
+                      localized(context, 'Metronome ready', 'Metronom hazır'),
+                      style: monoText(size: 12, color: palette.textMuted),
+                    ),
+                  timingReady
                       ? const SizedBox.shrink()
-                      : Tooltip(
-                          message: localized(
-                            context,
-                            'Timing is shown only after latency calibration.',
-                            'Zamanlama yalnız gecikme kalibrasyonundan sonra gösterilir.',
-                          ),
-                          // OST-274: halka metni örtmesin; içerik yerinde.
-                          child: FocusBleed(
-                            child: FocusRing(
-                              child: InkWell(
-                                onTap: c.running ? null : onCalibrate,
-                                // DEN-AE-12: the text stays as it is; only the
-                                // touch area grows to 48 dp (Android) / 44 pt (iOS).
-                                child: FocusBleed.inset(
-                                  ConstrainedBox(
-                                    constraints: const BoxConstraints(
-                                      minWidth: 48,
-                                      minHeight: 48,
-                                    ),
-                                    child: Align(
-                                      alignment: AlignmentDirectional.centerEnd,
-                                      widthFactor: 1,
-                                      child: Text(
-                                        localized(
-                                          context,
-                                          'Calibrate for timing',
-                                          'Zamanlama için kalibrasyon yap',
-                                        ),
-                                        key: const Key(
-                                          'practice-calibration-badge',
-                                        ),
-                                        textAlign: TextAlign.end,
-                                        style: monoText(
-                                          size: 10,
-                                          color: palette.textMuted,
+                      : _endIf(
+                          !fits,
+                          child: Tooltip(
+                            message: localized(
+                              context,
+                              'Timing is shown only after latency calibration.',
+                              'Zamanlama yalnız gecikme kalibrasyonundan sonra gösterilir.',
+                            ),
+                            // OST-274: halka metni örtmesin; içerik yerinde.
+                            child: FocusBleed(
+                              child: FocusRing(
+                                child: InkWell(
+                                  onTap: c.running ? null : onCalibrate,
+                                  // DEN-AE-12: the text stays as it is; only the
+                                  // touch area grows to 48 dp (Android) / 44 pt (iOS).
+                                  child: FocusBleed.inset(
+                                    ConstrainedBox(
+                                      constraints: const BoxConstraints(
+                                        minWidth: 48,
+                                        minHeight: 48,
+                                      ),
+                                      child: Align(
+                                        alignment:
+                                            AlignmentDirectional.centerEnd,
+                                        widthFactor: 1,
+                                        child: Text(
+                                          localized(
+                                            context,
+                                            'Calibrate for timing',
+                                            'Zamanlama için kalibrasyon yap',
+                                          ),
+                                          key: const Key(
+                                            'practice-calibration-badge',
+                                          ),
+                                          textAlign: TextAlign.end,
+                                          style: monoText(
+                                            size: 12,
+                                            color: palette.textMuted,
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -116,9 +168,9 @@ class PracticeStripArea extends StatelessWidget {
                             ),
                           ),
                         ),
-                ),
-              ),
-            ],
+                ],
+              );
+            },
           ),
           const SizedBox(height: 8),
           if (stepHidesLine)

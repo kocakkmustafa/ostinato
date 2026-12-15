@@ -213,7 +213,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           uiText(context, status),
           key: Key('test-flow-status-$i'),
           style: monoText(
-            size: 10,
+            size: 12,
             color: passed ? palette.success : palette.textMono,
           ),
         ),
@@ -272,7 +272,7 @@ class _SelfCheckPartState extends State<_SelfCheckPart> {
         children: [
           Text(
             uiText(context, TestFlowCopy.partSelfCheck),
-            style: monoText(size: 11, color: palette.textMono),
+            style: monoText(size: 12, color: palette.textMono),
           ),
           for (var i = 0; i < _ticks.length; i++)
             CheckboxListTile(

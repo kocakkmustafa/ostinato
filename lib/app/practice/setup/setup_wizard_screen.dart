@@ -240,7 +240,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
                   'Audio stays in memory on this device; nothing is recorded or sent.',
                   'Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
                 ),
-                style: hankenText(size: 11.5, color: palette.textMuted),
+                style: hankenText(size: 12, color: palette.textMuted),
               ),
             ],
           ),

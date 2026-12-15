@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/tuner/tuner_controller.dart';
@@ -75,9 +76,9 @@ List<String> _scan() {
 }
 
 /// Yardımcı çağrılarında (`monoText`, `hankenText`) 12 sp altı boyut sayısı.
-/// `size:` verilmeyen `monoText()` varsayılanı 9.5'tir ve sayılır. TAVAN:
-/// artarsa kırmızı; azalması serbest, o zaman tavan da düşürülür.
-const int _helperSmallSizeCeiling = 56;
+/// `size:` verilmeyen `monoText()` varsayılanı 12'dir (sayılmaz). TAVAN 0:
+/// 12 sp altı yardımcı boyut yoktur; artması kırmızı.
+const int _helperSmallSizeCeiling = 0;
 
 int _helperSmallSizeCount() {
   final call = RegExp(r'\b(monoText|hankenText)\(');
@@ -101,11 +102,7 @@ int _helperSmallSizeCount() {
       }
       final args = src.substring(m.end, i - 1);
       final sz = size.firstMatch(args);
-      if (sz != null) {
-        if (double.parse(sz.group(1)!) < 12) n++;
-      } else if (m.group(1) == 'monoText') {
-        n++; // varsayılan 9.5
-      }
+      if (sz != null && double.parse(sz.group(1)!) < 12) n++;
     }
   }
   return n;
@@ -118,6 +115,13 @@ void main() {
 
   test('helper-sized text below 12 sp never grows past the ceiling', () {
     expect(_helperSmallSizeCount(), lessThanOrEqualTo(_helperSmallSizeCeiling));
+  });
+
+  test('helper default sizes are at least 12 sp', () {
+    // `size:` verilmeyen çağrılar varsayılanı kullanır; varsayılan 12 altına
+    // inerse statik tarama bunu görmez, bu iddia yakalar.
+    expect(monoText().fontSize, greaterThanOrEqualTo(12));
+    expect(hankenText().fontSize, greaterThanOrEqualTo(12));
   });
 
   testWidgets('tuner: the trace kicker starts at the start edge in RTL', (

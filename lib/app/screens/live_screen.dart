@@ -509,12 +509,15 @@ class _MeasuringFigure extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  Text(
-                    '${localized(context, 'TEACHERS', 'EĞİTMENLER')} ${appDecimal(context, contract.bandLowDeg, 1)}–'
-                    '${appDecimal(context, contract.bandHighDeg, 1)}° · '
-                    'N=${contract.teacherCount}',
-                    style: monoText(size: 9.5, letterSpacing: .09),
+                  Flexible(
+                    child: Text(
+                      '${localized(context, 'TEACHERS', 'EĞİTMENLER')} ${appDecimal(context, contract.bandLowDeg, 1)}–'
+                      '${appDecimal(context, contract.bandHighDeg, 1)}° · '
+                      'N=${contract.teacherCount}',
+                      style: monoText(size: 12, letterSpacing: .09),
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
                     '${appDecimal(context, state.trunkTiltDeg.abs(), 1)}°',
                     key: const Key('live-tilt-label'),
@@ -541,7 +544,7 @@ class _MeasuringFigure extends StatelessWidget {
                   'Puan yok. Çubuk eğitmen aralığını, işaret seni gösterir.',
                 ),
                 style: hankenText(
-                  size: 11.5,
+                  size: 12,
                   color: OstinatoPalette.of(context).textMuted,
                 ),
               ),

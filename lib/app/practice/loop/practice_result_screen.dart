@@ -195,7 +195,7 @@ class PracticeResultScreen extends StatelessWidget {
                               "Accuracy counts only the notes I could decide; \"couldn't hear\" is reported apart.",
                               'Doğruluk yalnız karar verebildiğim notaları sayar; "duyamadım" ayrı raporlanır.',
                             ),
-                      style: hankenText(size: 11.5, color: palette.textMuted),
+                      style: hankenText(size: 12, color: palette.textMuted),
                     ),
                     if (_rhythm &&
                         !s.timingCalibrated &&
@@ -206,7 +206,7 @@ class PracticeResultScreen extends StatelessWidget {
                           uiText(context, RhythmCopy.relativeNote),
                           key: const Key('result-relative-timing'),
                           style: hankenText(
-                            size: 11.5,
+                            size: 12,
                             color: palette.textMuted,
                           ),
                         ),
@@ -549,7 +549,7 @@ class PracticeResultScreen extends StatelessWidget {
                   'Thresholds are defaults awaiting a music teacher’s review.',
                   'Eşikler varsayılandır; müzik öğretmeni incelemesi bekliyor.',
                 ),
-                style: hankenText(size: 11.5, color: palette.textMuted),
+                style: hankenText(size: 12, color: palette.textMuted),
               ),
             ),
           if (nextLessonOpened)
@@ -776,7 +776,7 @@ class PracticeResultScreen extends StatelessWidget {
                             children: [
                               Text(
                                 '${bar + 1} ',
-                                style: monoText(size: 11, letterSpacing: .2),
+                                style: monoText(size: 12, letterSpacing: .2),
                               ),
                               for (final e in byBar[bar]!)
                                 Text(

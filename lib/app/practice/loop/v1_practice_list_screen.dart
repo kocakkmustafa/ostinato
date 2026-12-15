@@ -490,7 +490,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                           values: {'v0': v1FreeLevel(widget.course)},
                         ),
                         key: const Key('v1-course-free-scope'),
-                        style: monoText(size: 10.5),
+                        style: monoText(size: 12),
                       ),
                     ],
                     const SizedBox(height: 12),
@@ -581,7 +581,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               V1CourseCopy.levelProgress,
               values: {'v0': done, 'v1': total},
             ),
-            style: monoText(size: 10.5),
+            style: monoText(size: 12),
           ),
         ],
       ),
@@ -805,7 +805,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             uiText(context, _chip(lesson)),
             key: Key('v1-course-chip-${lesson.id}'),
             style: hankenText(
-              size: 11.5,
+              size: 12,
               color: lesson.availability == V1LessonAvailability.measured
                   ? palette.success
                   : palette.textMuted,
@@ -868,7 +868,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         const SizedBox(width: 3),
         Text(
           uiText(context, V1PaywallCopy.membershipMark),
-          style: monoText(size: 10, color: palette.textMuted),
+          style: monoText(size: 12, color: palette.textMuted),
         ),
       ],
     );

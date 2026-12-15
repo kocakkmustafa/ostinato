@@ -249,7 +249,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
             const SizedBox(height: 6),
             Text(
               uiText(context, RetentionCopy.rules),
-              style: hankenText(size: 11.5, height: 1.4, color: p.textMuted),
+              style: hankenText(size: 12, height: 1.4, color: p.textMuted),
             ),
             Wrap(
               spacing: 4,
