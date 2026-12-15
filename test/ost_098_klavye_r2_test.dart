@@ -50,6 +50,12 @@ class _Surface {
   final Size size;
 }
 
+/// Metni taşıyan Material düğmesi (alt türler dahil: FilledButton.icon vb.).
+Finder _button(String text) => find.ancestor(
+  of: find.text(text),
+  matching: find.bySubtype<ButtonStyleButton>(),
+);
+
 final _boundaryKey = GlobalKey();
 
 Widget _bounded(Widget app) => RepaintBoundary(key: _boundaryKey, child: app);
@@ -255,7 +261,10 @@ final _surfaces = <_Surface>[
     stops: () => [
       find.byType(GlassIconButton),
       find.byKey(const Key('v1-practice-setup')),
-      find.byKey(const ValueKey('v1-course-unit-gtr-s1-m01')),
+      find.ancestor(
+        of: find.byKey(const ValueKey('v1-course-unit-gtr-s1-m01')),
+        matching: find.byType(ExpansionTile),
+      ),
       find.byKey(const Key('v1-practice-gtr-s1-m01-01')),
       find.byKey(const Key('v1-practice-gtr-s1-m01-02')),
     ],
@@ -302,9 +311,9 @@ final _surfaces = <_Surface>[
       }
     },
     stops: () => [
-      find.text('Akort et'),
-      find.text('Yine de devam et'),
-      find.text('Çal'),
+      _button('Akort et'),
+      _button('Yine de devam et'),
+      _button('Çal'),
       find.byKey(const Key('stage-handle-other')),
       find.byKey(const Key('stage-handle-path')),
       find.byKey(const Key('stage-handle-setup')),

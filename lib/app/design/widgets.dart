@@ -342,51 +342,54 @@ class GlassIconButton extends StatelessWidget {
             _ => icon,
           }
         : icon;
-    return SizedBox(
-      width: 48,
-      height: 48,
-      child: Tooltip(
-        message: label,
-        excludeFromSemantics: true,
-        child: IconButton(
-          onPressed: onTap,
-          iconSize: 38,
-          padding: EdgeInsets.zero,
-          visualDensity: VisualDensity.standard,
-          constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-          style: const ButtonStyle(
-            minimumSize: WidgetStatePropertyAll(Size(48, 48)),
-            maximumSize: WidgetStatePropertyAll(Size(48, 48)),
-            padding: WidgetStatePropertyAll(EdgeInsets.zero),
+    return FocusRing(
+      borderRadius: BorderRadius.circular(16),
+      child: SizedBox(
+        width: 48,
+        height: 48,
+        child: Tooltip(
+          message: label,
+          excludeFromSemantics: true,
+          child: IconButton(
+            onPressed: onTap,
+            iconSize: 38,
+            padding: EdgeInsets.zero,
             visualDensity: VisualDensity.standard,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
-          // IconButton owns the single tap/focus/disabled semantics action.
-          // Only its label is contributed here; the glyph is decorative.
-          icon: Semantics(
-            label: label,
-            excludeSemantics: true,
-            child: SizedBox(
-              width: 38,
-              height: 38,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: onTap == null
-                      ? OstinatoPalette.of(context).disabledBackground
-                      : OstinatoPalette.of(context).controlSurface,
-                  borderRadius: BorderRadius.circular(13),
-                  border: Border.all(
-                    color: OstinatoPalette.of(context).controlBorder,
+            constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+            style: const ButtonStyle(
+              minimumSize: WidgetStatePropertyAll(Size(48, 48)),
+              maximumSize: WidgetStatePropertyAll(Size(48, 48)),
+              padding: WidgetStatePropertyAll(EdgeInsets.zero),
+              visualDensity: VisualDensity.standard,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            // IconButton owns the single tap/focus/disabled semantics action.
+            // Only its label is contributed here; the glyph is decorative.
+            icon: Semantics(
+              label: label,
+              excludeSemantics: true,
+              child: SizedBox(
+                width: 38,
+                height: 38,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: onTap == null
+                        ? OstinatoPalette.of(context).disabledBackground
+                        : OstinatoPalette.of(context).controlSurface,
+                    borderRadius: BorderRadius.circular(13),
+                    border: Border.all(
+                      color: OstinatoPalette.of(context).controlBorder,
+                    ),
                   ),
-                ),
-                child: Center(
-                  child: Text(
-                    glyph,
-                    style: hankenText(
-                      size: 17,
-                      color: onTap == null
-                          ? OstinatoPalette.of(context).disabledForeground
-                          : OstinatoPalette.of(context).inkSoft,
+                  child: Center(
+                    child: Text(
+                      glyph,
+                      style: hankenText(
+                        size: 17,
+                        color: onTap == null
+                            ? OstinatoPalette.of(context).disabledForeground
+                            : OstinatoPalette.of(context).inkSoft,
+                      ),
                     ),
                   ),
                 ),

@@ -110,19 +110,25 @@ class _SessionTuningGateCardState extends State<SessionTuningGateCard> {
               spacing: 8,
               runSpacing: 4,
               children: [
-                FilledButton(
-                  key: const Key('session-tuning-gate-tune'),
-                  onPressed: widget.onTune == null
-                      ? null
-                      : () => widget.onTune!(context),
-                  child: Text(uiText(context, TunerCopy.gateTune)),
+                FocusRing(
+                  borderRadius: BorderRadius.circular(40),
+                  child: FilledButton(
+                    key: const Key('session-tuning-gate-tune'),
+                    onPressed: widget.onTune == null
+                        ? null
+                        : () => widget.onTune!(context),
+                    child: Text(uiText(context, TunerCopy.gateTune)),
+                  ),
                 ),
                 if (state != SessionTuningGateState.continued)
-                  TextButton(
-                    key: const Key('session-tuning-gate-continue'),
-                    onPressed: _memory.continueWithoutTuning,
-                    style: TextButton.styleFrom(foregroundColor: p.ink),
-                    child: Text(uiText(context, TunerCopy.gateContinue)),
+                  FocusRing(
+                    borderRadius: BorderRadius.circular(40),
+                    child: TextButton(
+                      key: const Key('session-tuning-gate-continue'),
+                      onPressed: _memory.continueWithoutTuning,
+                      style: TextButton.styleFrom(foregroundColor: p.ink),
+                      child: Text(uiText(context, TunerCopy.gateContinue)),
+                    ),
                   ),
               ],
             ),

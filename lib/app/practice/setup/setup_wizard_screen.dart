@@ -59,6 +59,9 @@ String setupWarningText(BuildContext context, SetupWarning w) => switch (w) {
   ),
 };
 
+/// Düğme odak halkası köşesi (OST-098 r2): düğmeler hap biçimli.
+final _pill = BorderRadius.circular(40);
+
 class SetupWizardScreen extends StatefulWidget {
   const SetupWizardScreen({
     super.key,
@@ -286,22 +289,31 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       spacing: 8,
       runSpacing: 4,
       children: [
-        FilledButton(
-          key: const Key('setup-primary'),
-          onPressed: onPrimary,
-          child: Text(primary),
+        FocusRing(
+          borderRadius: _pill,
+          child: FilledButton(
+            key: const Key('setup-primary'),
+            onPressed: onPrimary,
+            child: Text(primary),
+          ),
         ),
         if (secondary != null)
-          OutlinedButton(
-            key: const Key('setup-secondary'),
-            onPressed: onSecondary,
-            child: Text(secondary),
+          FocusRing(
+            borderRadius: _pill,
+            child: OutlinedButton(
+              key: const Key('setup-secondary'),
+              onPressed: onSecondary,
+              child: Text(secondary),
+            ),
           ),
         if (canSkip)
-          TextButton(
-            key: const Key('setup-skip'),
-            onPressed: _measure.busy ? null : () => _next(skipped: true),
-            child: Text(localized(context, 'Skip', 'Atla')),
+          FocusRing(
+            borderRadius: _pill,
+            child: TextButton(
+              key: const Key('setup-skip'),
+              onPressed: _measure.busy ? null : () => _next(skipped: true),
+              child: Text(localized(context, 'Skip', 'Atla')),
+            ),
           ),
       ],
     ),

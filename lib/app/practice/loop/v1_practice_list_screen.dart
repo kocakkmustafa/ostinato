@@ -42,6 +42,9 @@ import 'v1_paywall_copy.dart';
 /// open module every lesson is open. Independently of that module gate,
 /// lessons outside the free scope (`ostinatoV1FreeStages`) open only through
 /// the paid-access guard; titles, chips and progress stay readable.
+/// Satır/modül odak halkası köşesi (OST-098 r2).
+final _tileRadius = BorderRadius.circular(16);
+
 class V1PracticeListScreen extends StatefulWidget {
   const V1PracticeListScreen({
     super.key,
@@ -642,47 +645,51 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         padding: EdgeInsets.zero,
         child: Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-          child: ExpansionTile(
-            key: PageStorageKey('v1-course-unit-${unit.id}'),
-            initiallyExpanded: expanded || _expanded.contains(unit.id),
-            onExpansionChanged: (open) =>
-                open ? _expanded.add(unit.id) : _expanded.remove(unit.id),
-            leading: Icon(
-              open == V1UnitOpen.locked
-                  ? Icons.lock_outline
-                  : done == total
-                  ? Icons.check_circle
-                  : Icons.menu_book_outlined,
-            ),
-            title: Text(
-              _unitTitle(context, unit),
-              key: Key('v1-course-unit-${unit.id}'),
-            ),
-            subtitle: Text(
-              line,
-              key: Key('v1-course-unit-status-${unit.id}'),
-              style: monoText(
-                color: open == V1UnitOpen.openNotMeasured
-                    ? palette.warnInk
-                    : null,
+          // Halka modülün tamamını sarar (başlık ya da içindeki ders odaklıyken).
+          child: FocusRing(
+            borderRadius: _tileRadius,
+            child: ExpansionTile(
+              key: PageStorageKey('v1-course-unit-${unit.id}'),
+              initiallyExpanded: expanded || _expanded.contains(unit.id),
+              onExpansionChanged: (open) =>
+                  open ? _expanded.add(unit.id) : _expanded.remove(unit.id),
+              leading: Icon(
+                open == V1UnitOpen.locked
+                    ? Icons.lock_outline
+                    : done == total
+                    ? Icons.check_circle
+                    : Icons.menu_book_outlined,
               ),
-            ),
-            children: [
-              if (open == V1UnitOpen.openNotMeasured)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                  child: Text(
-                    uiText(context, V1CourseCopy.notMeasuredNote),
-                    style: hankenText(
-                      size: 12.5,
-                      color: palette.textMuted,
-                      height: 1.4,
+              title: Text(
+                _unitTitle(context, unit),
+                key: Key('v1-course-unit-${unit.id}'),
+              ),
+              subtitle: Text(
+                line,
+                key: Key('v1-course-unit-status-${unit.id}'),
+                style: monoText(
+                  color: open == V1UnitOpen.openNotMeasured
+                      ? palette.warnInk
+                      : null,
+                ),
+              ),
+              children: [
+                if (open == V1UnitOpen.openNotMeasured)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    child: Text(
+                      uiText(context, V1CourseCopy.notMeasuredNote),
+                      style: hankenText(
+                        size: 12.5,
+                        color: palette.textMuted,
+                        height: 1.4,
+                      ),
                     ),
                   ),
-                ),
-              for (final lesson in unit.lessons)
-                _tile(context, state, lesson, isNext: lesson.id == nextId),
-            ],
+                for (final lesson in unit.lessons)
+                  _tile(context, state, lesson, isNext: lesson.id == nextId),
+              ],
+            ),
           ),
         ),
       ),
@@ -779,67 +786,70 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     // membership page, so the paid scope is reachable before the checkpoints
     // (App Review); after that the module gate applies as usual.
     final previewPaid = !open && paid;
-    return ListTile(
-      key: Key('v1-practice-${lesson.id}'),
-      enabled: open || previewPaid,
-      leading: Icon(switch (status) {
-        V1LessonStatus.completed ||
-        V1LessonStatus.tuned ||
-        V1LessonStatus.testPassed => Icons.check_circle,
-        V1LessonStatus.passed => Icons.check_circle_outline,
-        V1LessonStatus.selfReported ||
-        V1LessonStatus.drillPassed ||
-        V1LessonStatus.heldSelfReported => Icons.task_alt,
-        V1LessonStatus.locked => Icons.lock_outline,
-        V1LessonStatus.held => Icons.pause_circle_outline,
-        _ =>
-          lesson.availability == V1LessonAvailability.measured
-              ? Icons.play_circle_outline
-              : Icons.menu_book_outlined,
-      }),
-      title: Text(lesson.lesson.title.of(context)),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            uiText(context, _chip(lesson)),
-            key: Key('v1-course-chip-${lesson.id}'),
-            style: hankenText(
-              size: 12,
-              color: lesson.availability == V1LessonAvailability.measured
-                  ? palette.success
-                  : palette.textMuted,
-            ),
-          ),
-          Text(
-            _status(context, lesson, status, record),
-            key: Key('v1-course-status-${lesson.id}'),
-            style: monoText(),
-          ),
-        ],
-      ),
-      // The suggested next lesson ("Start next lesson" rule); the others in
-      // an open module stay tappable. A paid lesson also carries its
-      // membership mark.
-      trailing: switch ((isNext, paid)) {
-        (true, true) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
+    return FocusRing(
+      borderRadius: _tileRadius,
+      child: ListTile(
+        key: Key('v1-practice-${lesson.id}'),
+        enabled: open || previewPaid,
+        leading: Icon(switch (status) {
+          V1LessonStatus.completed ||
+          V1LessonStatus.tuned ||
+          V1LessonStatus.testPassed => Icons.check_circle,
+          V1LessonStatus.passed => Icons.check_circle_outline,
+          V1LessonStatus.selfReported ||
+          V1LessonStatus.drillPassed ||
+          V1LessonStatus.heldSelfReported => Icons.task_alt,
+          V1LessonStatus.locked => Icons.lock_outline,
+          V1LessonStatus.held => Icons.pause_circle_outline,
+          _ =>
+            lesson.availability == V1LessonAvailability.measured
+                ? Icons.play_circle_outline
+                : Icons.menu_book_outlined,
+        }),
+        title: Text(lesson.lesson.title.of(context)),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _nextChip(context, lesson),
-            const SizedBox(height: 4),
-            _membershipMark(context, lesson.id),
+            Text(
+              uiText(context, _chip(lesson)),
+              key: Key('v1-course-chip-${lesson.id}'),
+              style: hankenText(
+                size: 12,
+                color: lesson.availability == V1LessonAvailability.measured
+                    ? palette.success
+                    : palette.textMuted,
+              ),
+            ),
+            Text(
+              _status(context, lesson, status, record),
+              key: Key('v1-course-status-${lesson.id}'),
+              style: monoText(),
+            ),
           ],
         ),
-        (true, false) => _nextChip(context, lesson),
-        (false, true) => _membershipMark(context, lesson.id),
-        (false, false) => null,
-      },
-      onTap: open
-          ? () => unawaited(_open(state.catalog, lesson))
-          : previewPaid
-          ? () => unawaited(_previewPaid(lesson))
-          : null,
+        // The suggested next lesson ("Start next lesson" rule); the others in
+        // an open module stay tappable. A paid lesson also carries its
+        // membership mark.
+        trailing: switch ((isNext, paid)) {
+          (true, true) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _nextChip(context, lesson),
+              const SizedBox(height: 4),
+              _membershipMark(context, lesson.id),
+            ],
+          ),
+          (true, false) => _nextChip(context, lesson),
+          (false, true) => _membershipMark(context, lesson.id),
+          (false, false) => null,
+        },
+        onTap: open
+            ? () => unawaited(_open(state.catalog, lesson))
+            : previewPaid
+            ? () => unawaited(_previewPaid(lesson))
+            : null,
+      ),
     );
   }
 
@@ -945,13 +955,16 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             );
       return GlassCard(
         padding: EdgeInsets.zero,
-        child: ListTile(
-          key: const Key('v1-practice-setup'),
-          leading: const Icon(Icons.tune),
-          title: Text(localized(context, 'Setup', 'Kurulum')),
-          subtitle: Text(line, key: const Key('v1-practice-setup-status')),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => unawaited(_openSetup()),
+        child: FocusRing(
+          borderRadius: _tileRadius,
+          child: ListTile(
+            key: const Key('v1-practice-setup'),
+            leading: const Icon(Icons.tune),
+            title: Text(localized(context, 'Setup', 'Kurulum')),
+            subtitle: Text(line, key: const Key('v1-practice-setup-status')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => unawaited(_openSetup()),
+          ),
         ),
       );
     },

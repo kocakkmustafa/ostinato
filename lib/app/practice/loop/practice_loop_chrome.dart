@@ -275,14 +275,17 @@ class PracticePrimary extends StatelessWidget {
           ),
           const SizedBox(height: 10),
         ],
-        FilledButton.icon(
-          key: const Key('practice-start'),
-          onPressed: startDisabled ? null : onStart,
-          icon: const Icon(Icons.play_arrow),
-          label: Text(
-            stageMode
-                ? localized(context, 'Play', 'Çal')
-                : localized(context, 'Start', 'Başlat'),
+        FocusRing(
+          borderRadius: BorderRadius.circular(40),
+          child: FilledButton.icon(
+            key: const Key('practice-start'),
+            onPressed: startDisabled ? null : onStart,
+            icon: const Icon(Icons.play_arrow),
+            label: Text(
+              stageMode
+                  ? localized(context, 'Play', 'Çal')
+                  : localized(context, 'Start', 'Başlat'),
+            ),
           ),
         ),
       ],
