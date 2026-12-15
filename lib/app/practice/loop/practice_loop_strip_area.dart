@@ -46,7 +46,12 @@ class PracticeStripArea extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          // 12 sp yazıda iki etiket tek satıra sığmazsa rozet ikinci satıra
+          // düşer (Row'da 7:5 payında rozet 4 satıra uzuyordu).
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
             children: [
               if (c.plan != null &&
                   c.timeline != null &&
@@ -55,59 +60,51 @@ class PracticeStripArea extends StatelessWidget {
               else if (c.plan != null && c.timeline != null)
                 MetronomeBeatView(state: c.beat, beatsPerBar: score.beatsPerBar)
               else
-                // Natural width while it fits (7:5 against the badge, the
-                // widths main gave them at 360 px); wraps instead of
-                // overflowing at large text scales.
-                Flexible(
-                  flex: 7,
-                  child: Text(
-                    localized(context, 'Metronome ready', 'Metronom hazır'),
-                    style: monoText(size: 12, color: palette.textMuted),
-                  ),
+                // Natural width while it fits; wraps instead of overflowing
+                // at large text scales.
+                Text(
+                  localized(context, 'Metronome ready', 'Metronom hazır'),
+                  style: monoText(size: 12, color: palette.textMuted),
                 ),
-              const SizedBox(width: 8),
-              Expanded(
-                flex: 5,
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: timingReady
-                      ? const SizedBox.shrink()
-                      : Tooltip(
-                          message: localized(
-                            context,
-                            'Timing is shown only after latency calibration.',
-                            'Zamanlama yalnız gecikme kalibrasyonundan sonra gösterilir.',
-                          ),
-                          // OST-274: halka metni örtmesin; içerik yerinde.
-                          child: FocusBleed(
-                            child: FocusRing(
-                              child: InkWell(
-                                onTap: c.running ? null : onCalibrate,
-                                // DEN-AE-12: the text stays as it is; only the
-                                // touch area grows to 48 dp (Android) / 44 pt (iOS).
-                                child: FocusBleed.inset(
-                                  ConstrainedBox(
-                                    constraints: const BoxConstraints(
-                                      minWidth: 48,
-                                      minHeight: 48,
-                                    ),
-                                    child: Align(
-                                      alignment: AlignmentDirectional.centerEnd,
-                                      widthFactor: 1,
-                                      child: Text(
-                                        localized(
-                                          context,
-                                          'Calibrate for timing',
-                                          'Zamanlama için kalibrasyon yap',
-                                        ),
-                                        key: const Key(
-                                          'practice-calibration-badge',
-                                        ),
-                                        textAlign: TextAlign.end,
-                                        style: monoText(
-                                          size: 12,
-                                          color: palette.textMuted,
-                                        ),
+              timingReady
+                  ? const SizedBox.shrink()
+                  : Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Tooltip(
+                        message: localized(
+                          context,
+                          'Timing is shown only after latency calibration.',
+                          'Zamanlama yalnız gecikme kalibrasyonundan sonra gösterilir.',
+                        ),
+                        // OST-274: halka metni örtmesin; içerik yerinde.
+                        child: FocusBleed(
+                          child: FocusRing(
+                            child: InkWell(
+                              onTap: c.running ? null : onCalibrate,
+                              // DEN-AE-12: the text stays as it is; only the
+                              // touch area grows to 48 dp (Android) / 44 pt (iOS).
+                              child: FocusBleed.inset(
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    minWidth: 48,
+                                    minHeight: 48,
+                                  ),
+                                  child: Align(
+                                    alignment: AlignmentDirectional.centerEnd,
+                                    widthFactor: 1,
+                                    child: Text(
+                                      localized(
+                                        context,
+                                        'Calibrate for timing',
+                                        'Zamanlama için kalibrasyon yap',
+                                      ),
+                                      key: const Key(
+                                        'practice-calibration-badge',
+                                      ),
+                                      textAlign: TextAlign.end,
+                                      style: monoText(
+                                        size: 12,
+                                        color: palette.textMuted,
                                       ),
                                     ),
                                   ),
@@ -116,8 +113,8 @@ class PracticeStripArea extends StatelessWidget {
                             ),
                           ),
                         ),
-                ),
-              ),
+                      ),
+                    ),
             ],
           ),
           const SizedBox(height: 8),

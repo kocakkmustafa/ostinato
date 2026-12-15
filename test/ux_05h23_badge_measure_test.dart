@@ -84,8 +84,11 @@ void main() {
         // 0 px genislikte 783 px yuksekti, simdi okunur.
         if (scale == 1.0) {
           expect(b.height, lessThanOrEqualTo(size.width == 360 ? 42 : 56));
-          expect(l.width, closeTo(173.6, 0.5));
-          expect(l.height, lessThanOrEqualTo(16.5), reason: 'etiket tek satir');
+          // Taban 173.6 → 187.6: yalnız YENİ-31 yazı 9.5 → 12 büyümesi.
+          expect(l.width, closeTo(187.6, 0.5));
+          // Tek satır vekili: 9.5 → 12'de satır yüksekliği 16.5 → 17.0
+          // (iki satır ≈ 34); tavan yalnız bu büyümeyle 17.5.
+          expect(l.height, lessThanOrEqualTo(17.5), reason: 'etiket tek satir');
         } else {
           expect(b.width, greaterThanOrEqualTo(100));
           expect(b.height, lessThanOrEqualTo(180));
