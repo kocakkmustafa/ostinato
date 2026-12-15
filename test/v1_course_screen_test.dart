@@ -328,7 +328,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('v1-course-next-gtr-s1-m01-01')), findsOne);
+    // Fresh install: the chip follows "Start next lesson" (YENİ-20).
+    expect(find.byKey(const Key('v1-course-next-gtr-s1-m01-07')), findsOne);
     expect(find.text('Sıradaki'), findsOneWidget);
   });
 
