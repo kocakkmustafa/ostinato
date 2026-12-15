@@ -8,11 +8,20 @@ import 'package:motion_entitlements/motion_entitlements.dart';
 /// [failed] means the check itself could not run (the store event stays
 /// unacknowledged and is retried).
 class MembershipPurchaseOutcome {
-  const MembershipPurchaseOutcome(this.update, {this.verified, this.failed});
+  const MembershipPurchaseOutcome(
+    this.update, {
+    this.verified,
+    this.failed,
+    this.conflict = false,
+  });
 
   final StorePurchaseUpdate update;
   final EntitlementStatus? verified;
   final bool? failed;
+
+  /// OST-189: the server said the purchase is linked to another account
+  /// (409 `purchase_account_conflict`). Separate from [failed]; no access.
+  final bool conflict;
 }
 
 /// OST-119 (b): the one purchase listener of the app, owned by the account
@@ -72,6 +81,12 @@ class MembershipPurchaseHub {
       // cache remembered is out of date, so the next read asks the server.
       if (result != null) account.invalidateMembershipCache();
       _emit(MembershipPurchaseOutcome(update, verified: result));
+    } on MotionPurchaseAccountConflict {
+      // OST-189: the purchase belongs to another account. Not a generic
+      // failure, never access; nothing is cached. The cache is still dropped
+      // so a remembered answer cannot outlive the check.
+      account.invalidateMembershipCache();
+      _emit(MembershipPurchaseOutcome(update, conflict: true));
     } catch (_) {
       // The store may have charged and the server may have recorded it even
       // though the check failed here: a remembered "no" must not outlive that.

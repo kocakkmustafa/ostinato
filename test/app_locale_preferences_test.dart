@@ -445,7 +445,8 @@ void main() {
     // YENI-26 wave 1: 10 ear lessons (S1 M01 +1, M02 +2, M03 +1, M04 +2; S2 M05 +2, M07 +2) add 61 text pairs: 11537 + 61 = 11598.
     // OST-205 adds 1 (SettingsCopy.updateRecommended, the "recommended newer version" notice): 11598 + 1 = 11599.
     // OST-080 dilim 3 adds 1 ("Time for another round"): 11599 + 1 = 11600.
-    expect(appMessageIds, hasLength(11600));
+    // OST-189 adds 1 (MembershipCopy.accountConflict, "purchase linked to another account"): 11600 + 1 = 11601.
+    expect(appMessageIds, hasLength(11601));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
