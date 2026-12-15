@@ -2863,6 +2863,7 @@ const appMessageIds = <(String, String), String>{
   ("Bass clef: line 4 is F3 and the top space is G3.", "Fa anahtarı: 4. çizgi Fa3, en üst aralık Sol3'tür."): "3fc1825a64a7d66a",
   ("This is why the fifth-fret method works for tuning by ear: two notes of the same name should sound as one.", "5. perde yöntemi kulakla akortta bu yüzden işler: aynı adlı iki nota tek ses gibi duyulmalıdır."): "3fc1ac2c06344081",
   ("Hold the whole chord before you pick the bass, so the strums need no new movement.", "Bası çekmeden önce akorun tamamını bas; böylece vuruşlar için yeni hareket gerekmez."): "3fc4271c4120638f",
+  ("Time for another round", "Bir tur daha zamanı"): "3fc56eaf216c8d44",
   ("C starts on string 5; F uses all six strings. Aim the strum at the right string for each chord.", "C 5. telden başlar; F altı telin hepsini kullanır. Her akorda vuruşu doğru tele yönelt."): "3fc9141a2bc2ca4c",
   ("The soft passages were too quiet for the microphone. Play them a little louder, then shape them later.", "Hafif bölümler mikrofon için fazla sessizdi. Onları biraz daha güçlü çal, nüansı sonra ver."): "3fccba8e9d40edc6",
   ("Two sets. First D and G, then G and C. In each set, change back and forth for 60 seconds. Each change counts when every string of the new chord is heard.", "İki set. Önce D ve G, sonra G ve C. Her sette 60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri duyulduğunda geçiş sayılır."): "3fd08c16a405a9e4",

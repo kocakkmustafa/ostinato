@@ -7,6 +7,7 @@ import '../../course/ear_weak_points_copy.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
+import 'ear_review_due.dart';
 
 /// OST-080: the ear course's "Exercises you found tricky" card.
 ///
@@ -20,11 +21,16 @@ class EarWeakPointsCard extends StatelessWidget {
   const EarWeakPointsCard({
     super.key,
     required this.points,
+    this.dueLessonIds = const <String>{},
     required this.titleOf,
     required this.onPractice,
   });
 
   final List<EarWeakPoint> points;
+
+  /// OST-080 dilim 3: lessons whose scheduled recall is below the target;
+  /// each gets one calm line, no number.
+  final Set<String> dueLessonIds;
 
   /// The lesson title for a lesson id (from the course catalog).
   final String Function(String lessonId) titleOf;
@@ -80,6 +86,16 @@ class EarWeakPointsCard extends StatelessWidget {
           ),
           style: hankenText(size: 14, height: 1.4),
         ),
+        if (dueLessonIds.contains(p.lessonId))
+          Text(
+            uiText(context, EarReviewDueCopy.due),
+            key: Key('ear-weak-due-${p.lessonId}'),
+            style: hankenText(
+              size: 12,
+              height: 1.4,
+              color: OstinatoPalette.of(context).textMuted,
+            ),
+          ),
         TextButton(
           key: Key('ear-weak-action-${p.lessonId}'),
           style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
