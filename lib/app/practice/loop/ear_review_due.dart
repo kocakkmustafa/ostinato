@@ -15,6 +15,9 @@ import '../../ui_copy.dart';
 /// Kartın satır notu; sayı içermez, suçlamaz.
 abstract final class EarReviewDueCopy {
   static const UiCopy due = ('Time for another round', 'Bir tur daha zamanı');
+
+  /// JSON mirror: `content/ui/ear-review-due.json`.
+  static const List<UiCopy> all = [due];
 }
 
 /// [points] içinde tekrar zamanı gelen ders kimlikleri.

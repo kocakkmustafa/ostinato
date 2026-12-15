@@ -7,6 +7,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/course/ear_review_schedule.dart';
 import 'package:ostinato/app/course/ear_weak_points.dart';
 import 'package:ostinato/app/course/ear_weak_points_copy.dart';
 import 'package:ostinato/app/course/ear_weak_points_store.dart';
@@ -45,6 +46,16 @@ final class _NoChecks implements V1LessonChecks {
     evidence: evidence,
     at: at ?? DateTime.utc(2026, 11, 3),
   );
+}
+
+/// The card tests are about rows and actions, not scheduling: a scheduler that
+/// has no answer keeps the stored order and shows no "due" note, and keeps the
+/// process-global Rust bridge out of the widget zone.
+final class _NoAnswerScheduler implements EarReviewScheduler {
+  @override
+  int get fallbackCount => 0;
+  @override
+  Future<double?> retrievabilityNow(EarReviewInput input) async => null;
 }
 
 const Key _cardKey = Key('ear-weak-card');
@@ -128,6 +139,7 @@ void main() {
           checksFactory: (_) => _NoChecks(),
           setupStore: MemorySetupProfileStore(),
           paidFeaturesAvailable: false,
+          earReviewScheduler: _NoAnswerScheduler(),
           weakPointsStoreFactory: (_) {
             onStoreRequested?.call();
             return store();

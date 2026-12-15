@@ -25,11 +25,6 @@
       "id": "actionLabel",
       "en": "Practise again: {v0}",
       "tr": "Yeniden çalış: {v0}"
-    },
-    {
-      "id": "due",
-      "en": "Time for another round",
-      "tr": "Bir tur daha zamanı"
     }
   ]
 }
