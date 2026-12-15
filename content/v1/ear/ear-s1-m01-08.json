@@ -1,0 +1,96 @@
+{
+  "id": "ear-s1-m01-08",
+  "title": {
+    "en": "Faster or slower? Two choices",
+    "tr": "Hızlı mı yavaş mı? İki seçenek"
+  },
+  "goal": {
+    "en": "Tells faster from slower when the first passage starts between 60 and 100 bpm.",
+    "tr": "İlk parça dakikada 60 ile 100 vuruş arasında başlarken hızlıyı yavaştan ayırt eder."
+  },
+  "explanation": [
+    {
+      "en": "Tempo is how fast the beat goes, counted in beats per minute (bpm).",
+      "tr": "Tempo, vuruşun ne kadar hızlı gittiğidir; dakikadaki vuruş (bpm) ile sayılır."
+    },
+    {
+      "en": "Here the two passages always differ: one is faster and the other is slower. Choose one of the two.",
+      "tr": "Burada iki parça her zaman farklıdır: biri daha hızlı, öbürü daha yavaştır. İkisinden birini seç."
+    },
+    {
+      "en": "Tap the beat lightly on your leg while you listen; your hand feels a tempo change before your ears name it.",
+      "tr": "Dinlerken vuruşu dizine hafifçe vur; elin tempo değişimini, kulağın adlandırmadan önce hisseder."
+    },
+    {
+      "en": "Higher notes or more notes do not mean faster. Compare only the beat.",
+      "tr": "Daha ince ya da daha çok nota, daha hızlı demek değildir. Yalnız vuruşu karşılaştır."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Listen to two passages and choose: faster or slower. They are never the same.",
+      "tr": "İki parçayı dinle ve seç: daha hızlı ya da daha yavaş. İkisi asla aynı değildir."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 8 of 10 answers correct.",
+        "tr": "10 cevabın en az 8'i doğru."
+      },
+      "minCorrect": 8
+    },
+    "drill": {
+      "type": "tempo_compare",
+      "count": 10,
+      "params": {
+        "baseBpm": [
+          60,
+          100
+        ],
+        "deltaPercent": [
+          12,
+          25
+        ],
+        "allowSame": false
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "A busier passage was chosen as faster.",
+        "tr": "Daha kalabalık parça daha hızlı seçildi."
+      },
+      "fix": {
+        "en": "Tap the beat, not the notes; replay both and count four beats each.",
+        "tr": "Notalara değil vuruşa vur; ikisini de yeniden dinle ve dörder vuruş say."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Tap the beat on your leg and count four beats in each passage, then compare.",
+    "tr": "Vuruşu dizine vur ve her parçada dört vuruş say, sonra karşılaştır."
+  },
+  "minutes": 6,
+  "expertPending": true
+}
