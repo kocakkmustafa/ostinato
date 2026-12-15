@@ -7,6 +7,7 @@ import '../app_theme.dart';
 import '../curriculum/v1_lesson.dart';
 import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../drill/drill_screen.dart';
 import '../practice/loop/practice_loop_screen.dart';
 import '../practice/loop/practice_outcome.dart';
@@ -86,7 +87,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   Widget _loadError(BuildContext context) => Center(
     key: const Key('test-flow-load-error'),
     child: Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(OstinatoSpace.xl),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -98,7 +99,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
             ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: OstinatoSpace.md),
           OutlinedButton(
             key: const Key('test-flow-load-retry'),
             onPressed: _retryLoad,
