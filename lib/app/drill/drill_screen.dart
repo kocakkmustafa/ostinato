@@ -220,7 +220,7 @@ class DrillScreenState extends State<DrillScreen> {
                   values: {'v0': _s.number, 'v1': _s.total},
                 ),
           key: const Key('drill-progress'),
-          style: monoText(size: 11, color: palette.textMono),
+          style: monoText(size: 12, color: palette.textMono),
         ),
         const SizedBox(height: 12),
         Text(
@@ -254,7 +254,7 @@ class DrillScreenState extends State<DrillScreen> {
           const SizedBox(height: 12),
           Text(
             uiText(context, DrillCopy.staffLabel, values: {'v0': q.options[i]}),
-            style: monoText(size: 11, color: palette.textMono),
+            style: monoText(size: 12, color: palette.textMono),
           ),
           AspectRatio(
             aspectRatio: 2.8,
@@ -299,7 +299,7 @@ class DrillScreenState extends State<DrillScreen> {
                 palette: palette,
                 // CustomPaint yazısı `Text` gibi boldText'e kendiliğinden uymaz.
                 labelStyle: monoText(
-                  size: 10,
+                  size: 12,
                   weight: MediaQuery.boldTextOf(context)
                       ? FontWeight.w700
                       : FontWeight.w500,
@@ -371,7 +371,7 @@ class DrillScreenState extends State<DrillScreen> {
     return OutlinedButton(
       key: Key('drill-option-$i'),
       style: OutlinedButton.styleFrom(
-        alignment: Alignment.centerLeft,
+        alignment: AlignmentDirectional.centerStart,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         side: border == null ? null : BorderSide(color: border, width: 2),
         // Answered options stay readable: the result is shown on them.

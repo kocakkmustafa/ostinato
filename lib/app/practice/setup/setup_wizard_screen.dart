@@ -102,6 +102,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   AudioEnvironment _env = AudioEnvironment.unknown;
   TunerCheck? _tuning;
   bool _tuningAsked = false;
+  // Summary read: made once per visit to the summary, not on every build.
+  Future<SetupProfile>? _summaryProfile;
 
   @override
   void initState() {
@@ -160,6 +162,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
     if (!mounted) return;
     final i = SetupStep.values.indexOf(step);
     setState(() {
+      _summaryProfile = null;
       _step = i + 1 < SetupStep.values.length ? SetupStep.values[i + 1] : null;
     });
   }
@@ -237,7 +240,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
                   'Audio stays in memory on this device; nothing is recorded or sent.',
                   'Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
                 ),
-                style: hankenText(size: 11.5, color: palette.textMuted),
+                style: hankenText(size: 12, color: palette.textMuted),
               ),
             ],
           ),
@@ -679,7 +682,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   }
 
   Widget _summary(BuildContext context) => FutureBuilder<SetupProfile>(
-    future: _store.load(),
+    future: _summaryProfile ??= _store.load(),
     builder: (context, snap) {
       final p = snap.data ?? SetupProfile.empty;
       String state(SetupStepRecord? r) => r == null

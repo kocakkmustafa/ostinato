@@ -1362,7 +1362,6 @@
 "c7769c4ab3c03fe1":"Confira a afinação: as notas sustentadas soam a cerca de {v0} cents da nota mais próxima. Use um afinador externo.",
 "0016fa7101b9f732":"Aprenda violão tocando.",
 "e17ac651a15448e1":"Para passar em uma aula, pelo menos 80% das notas precisam estar certas; aí a próxima aula abre. As primeiras aulas de cada curso são gratuitas; as seguintes exigem assinatura do Ostinato ou do Motion+.",
-"0b453d0d09f5dd1d":"O que tem aqui",
 "41fb99cf6ac3bddc":"Microfone",
 "399de50a196fd3a0":"A câmera é usada só em algumas aulas de preparação, para observar a postura e a posição da mão. Pedimos a permissão nessa aula. A imagem é processada neste aparelho; não é gravada nem enviada. Todas as outras aulas funcionam sem câmera.",
 "311bd36458c5a126":"Seu progresso",
@@ -2010,7 +2009,6 @@
 "45f7ee31d8fcdd8d":"Consigo explicar cada ponto da explicação com minhas próprias palavras.",
 "4cf9d8864205198c":"Esta lição é um exercício na tela. Passar nele salva a lição como feita.",
 "945c2a3390f288de":"Percepção musical",
-"b5b3f089d44db8bc":"Percepção musical — exercícios na tela, palmas com o clique e testes parte por parte.",
 "b92f7673beb3377a":"Curso de percepção musical",
 "ba989be6d5ba56e9":"Fiz a tarefa inteira do começo ao fim.",
 "c6974974513f8778":"Percepção musical aberta · próxima aula: {v0}",
@@ -2227,6 +2225,15 @@
 "a47edcb5e18dd593":"Não foi possível carregar a observação. O curso continua disponível. Volte e abra esta tela de novo.",
 "0116ef5cd90609ec":"Esta aula exige uma assinatura, e o serviço de conta está indisponível no momento. Tente de novo em instantes.",
 "901f32e7a4ef834d":"Pelo menos 5 de 6 respostas corretas.",
-"fb7cdee663aec5b6":"Todos os direitos reservados."
+"fb7cdee663aec5b6":"Todos os direitos reservados.",
+"6f982e6b628568d3":"Não foi possível ler a sessão anterior. O resultado desta sessão não é afetado.",
+"3fc56eaf216c8d44":"Hora de mais uma rodada",
+"67aba761f4daa45f":"Este link de login expirou. Peça um novo na página da conta.",
+"45ea494629882f73":"Não é possível usar este link de login. Ele pode já ter sido usado ou aberto em outro dispositivo. Peça um novo.",
+"9e29fb99f262aa0f":"O login foi cancelado ou o acesso foi negado. Tente de novo.",
+"b7465c428aa1021c":"Não foi possível concluir o login por este link. Tente de novo.",
+"67ec974e2c083011":"Pelo menos 7 de 8 respostas certas.",
+"41e71290bb713fbe":"Há uma versão nova disponível. Recomendamos atualizar o app. Você pode continuar usando como antes.",
+"2b175f763d778c7d":"Esta assinatura está vinculada a outra conta. Para usá-la, entre com a conta com a qual você a comprou."
 }
 }

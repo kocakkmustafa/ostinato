@@ -1,3 +1,8 @@
+import 'dart:typed_data';
+
+import 'package:motion_content/motion_content.dart'
+    show MotionLessonEnvelope, MusicLessonExtension;
+
 import '../guitar_journey.dart' show GuitarText;
 
 /// One v1 lesson body (contract: docs/v1-curriculum/00-ders-format-sozlesmesi.md
@@ -101,6 +106,36 @@ final class V1Lesson {
     'adaptation', 'minutes', 'expertPending', //
   };
   static const Set<String> _optionalKeys = {'repertoire', 'legacy'};
+
+  /// Decodes a flat source file through the Core lesson envelope (YENİ-24,
+  /// K-75/K-78): the strict Core decoder rejects duplicate keys and oversized
+  /// input (`ContentException`), then [V1Lesson.fromEnvelope] applies the v1
+  /// rules.
+  static V1Lesson decode(Uint8List bytes) =>
+      V1Lesson.fromEnvelope(MusicLessonExtension.splitFlat(bytes));
+
+  /// A lesson read from the Core envelope: shared pedagogy from the
+  /// envelope, music fields from `extensions.music`. The envelope must carry
+  /// exactly the music extension, and its course and level must match the
+  /// id. Every v1 rule of [V1Lesson.fromJson] still applies.
+  factory V1Lesson.fromEnvelope(MotionLessonEnvelope envelope) {
+    final music = MusicLessonExtension.fromEnvelope(envelope);
+    if (music == null || envelope.extensions.length != 1) {
+      throw FormatException(
+        '${envelope.id}: needs exactly the music extension',
+      );
+    }
+    final lesson = V1Lesson.fromJson(<String, dynamic>{
+      ...envelope.toJson()..remove('extensions'),
+      ...music.toJson()
+        ..remove('course')
+        ..remove('level'),
+    });
+    if (lesson.course != music.course || lesson.level != music.level) {
+      throw FormatException('${envelope.id}: course or level differs from id');
+    }
+    return lesson;
+  }
 
   factory V1Lesson.fromJson(Object? json) {
     final m = _object(json, _keys, optional: _optionalKeys);

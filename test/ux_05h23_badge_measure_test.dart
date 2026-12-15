@@ -33,7 +33,11 @@ void main() {
   final lesson = V1Lesson.fromJson(
     jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync()),
   );
-  for (final size in <Size>[const Size(360, 640), const Size(390, 844)]) {
+  for (final size in <Size>[
+    const Size(360, 640),
+    const Size(390, 844),
+    const Size(900, 900),
+  ]) {
     for (final scale in <double>[1.0, 2.0]) {
       testWidgets('rozet olcusu ${size.width.toInt()}x${size.height.toInt()} '
           'yazi $scale', (t) async {
@@ -84,14 +88,29 @@ void main() {
         // 0 px genislikte 783 px yuksekti, simdi okunur.
         if (scale == 1.0) {
           expect(b.height, lessThanOrEqualTo(size.width == 360 ? 42 : 56));
-          expect(l.width, closeTo(173.6, 0.5));
-          expect(l.height, lessThanOrEqualTo(16.5), reason: 'etiket tek satir');
+          // Taban 173.6 → 187.6: yalnız YENİ-31 yazı 9.5 → 12 büyümesi.
+          expect(l.width, closeTo(187.6, 0.5));
+          // Tek satır vekili: 9.5 → 12'de satır yüksekliği 16.5 → 17.0
+          // (iki satır ≈ 34); tavan yalnız bu büyümeyle 17.5.
+          expect(l.height, lessThanOrEqualTo(17.5), reason: 'etiket tek satir');
         } else {
           expect(b.width, greaterThanOrEqualTo(100));
           expect(b.height, lessThanOrEqualTo(180));
           expect(t.getRect(label).right, lessThanOrEqualTo(size.width));
         }
         expect(t.getRect(badge).right, lessThanOrEqualTo(size.width));
+        if (scale == 1.0 && size.width >= 600) {
+          // Geniş ekranda eskisi gibi tek satır: rozet etiketin yanında.
+          expect(
+            t.getCenter(badge).dy,
+            closeTo(t.getCenter(label).dy, 1.0),
+            reason: 'genis ekranda rozet etiketle ayni satirda',
+          );
+        }
+        if (scale == 1.0 && size.width >= 600) {
+          // Geniş ekranda rozet görünür alanda.
+          expect(t.getRect(badge).bottom, lessThanOrEqualTo(size.height));
+        }
       });
     }
   }

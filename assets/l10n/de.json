@@ -1362,7 +1362,6 @@
 "c7769c4ab3c03fe1":"Stimmung prüfen: Gehaltene Töne klingen etwa {v0} Cent vom nächsten Ton entfernt. Verwende ein externes Stimmgerät.",
 "0016fa7101b9f732":"Lerne Gitarre, indem du spielst.",
 "e17ac651a15448e1":"Um eine Lektion zu bestehen, müssen mindestens 80 % ihrer Töne richtig sein; dann öffnet sich die nächste Lektion. Die ersten Lektionen jedes Kurses sind kostenlos; spätere Lektionen erfordern ein Ostinato- oder Motion+-Abo.",
-"0b453d0d09f5dd1d":"Was drin ist",
 "41fb99cf6ac3bddc":"Mikrofon",
 "399de50a196fd3a0":"Die Kamera wird nur in wenigen Einrichtungslektionen genutzt, um Haltung und Handposition anzusehen. Wir fragen in dieser Lektion nach der Erlaubnis. Das Bild wird auf diesem Gerät verarbeitet; es wird weder aufgenommen noch gesendet. Alle anderen Lektionen funktionieren ohne Kamera.",
 "311bd36458c5a126":"Dein Fortschritt",
@@ -2010,7 +2009,6 @@
 "45f7ee31d8fcdd8d":"Ich kann jeden Punkt der Erklärung in eigenen Worten erklären.",
 "4cf9d8864205198c":"Diese Lektion ist eine Übung am Bildschirm. Wer sie besteht, hat die Lektion erledigt.",
 "945c2a3390f288de":"Gehörbildung",
-"b5b3f089d44db8bc":"Gehörbildung — Bildschirmübungen, Klatschen zum Klick und Tests Teil für Teil.",
 "b92f7673beb3377a":"Gehörbildungskurs",
 "ba989be6d5ba56e9":"Ich habe die ganze Aufgabe durchgearbeitet.",
 "c6974974513f8778":"Gehörbildung offen · nächste Lektion: {v0}",
@@ -2227,6 +2225,15 @@
 "a47edcb5e18dd593":"Die Beobachtung konnte nicht geladen werden. Der Kurs ist weiterhin verfügbar. Gehe zurück und öffne diesen Bildschirm erneut.",
 "0116ef5cd90609ec":"Diese Lektion erfordert ein Abonnement, und der Kontodienst ist gerade nicht verfügbar. Versuche es gleich noch einmal.",
 "901f32e7a4ef834d":"Mindestens 5 von 6 Antworten richtig.",
-"fb7cdee663aec5b6":"Alle Rechte vorbehalten."
+"fb7cdee663aec5b6":"Alle Rechte vorbehalten.",
+"6f982e6b628568d3":"Deine vorherige Sitzung konnte nicht gelesen werden. Das Ergebnis dieser Sitzung ist nicht betroffen.",
+"3fc56eaf216c8d44":"Zeit für eine weitere Runde",
+"67aba761f4daa45f":"Dieser Anmeldelink ist abgelaufen. Fordere auf der Kontoseite einen neuen an.",
+"45ea494629882f73":"Dieser Anmeldelink kann nicht verwendet werden. Möglicherweise wurde er schon benutzt oder auf einem anderen Gerät geöffnet. Fordere einen neuen an.",
+"9e29fb99f262aa0f":"Die Anmeldung wurde abgebrochen oder der Zugriff verweigert. Bitte versuche es erneut.",
+"b7465c428aa1021c":"Die Anmeldung über diesen Link konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
+"67ec974e2c083011":"Mindestens 7 von 8 Antworten richtig.",
+"41e71290bb713fbe":"Eine neue Version ist verfügbar. Wir empfehlen, die App zu aktualisieren. Du kannst sie wie bisher weiter nutzen.",
+"2b175f763d778c7d":"Dieses Abo ist mit einem anderen Konto verknüpft. Melde dich zum Nutzen mit dem Konto an, mit dem du es gekauft hast."
 }
 }

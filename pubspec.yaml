@@ -42,7 +42,7 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_account
-      ref: 3e22aa47116ce1c81decdfeeedffd98a2a7f2bd1
+      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
   ostinato_posture:
     path: packages/ostinato_posture
   # OST-P0-002 (2026-08-19): şimdiye kadar `ostinato_audio` yalnız KENDİ
@@ -59,25 +59,25 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_core
-      ref: 3e22aa47116ce1c81decdfeeedffd98a2a7f2bd1
+      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
   # Flutter bundle bytes are checked by the same pinned Core content contract.
   # Production manifests and media playback remain separate acceptance gates.
   motion_content:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_content
-      ref: 3e22aa47116ce1c81decdfeeedffd98a2a7f2bd1
+      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
   motion_camera:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
-      ref: 3e22aa47116ce1c81decdfeeedffd98a2a7f2bd1
+      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
       path: packages/motion_camera
   # Core R1+ lesson lock (isLessonUnlocked); same pin as motion_account.
   motion_entitlements:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_entitlements
-      ref: 3e22aa47116ce1c81decdfeeedffd98a2a7f2bd1
+      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
 
   # Microphone permission (privacy-critical path): exact pin (OST-223).
   # 13.0.2 pulls permission_handler_android >=14.1.0, where Android `status`
@@ -103,9 +103,8 @@ dependencies:
   # OST-062 (R0): Rust köprüsü. Dart/Rust/codegen sürümü BİREBİR eşit (2.13.0).
   flutter_rust_bridge: 2.13.0
   flutter_rust_bridge_hooks: 2.13.0
-  # Hook'un derleyicisi: kilitteki hooks 2.0.2 / code_assets 1.2.1 ile uyumlu
-  # son sürüm (1.1.x Flutter yükseltmesi ister; OST-011 sonrası değerlendirilir).
-  native_toolchain_rust: 1.0.4+0
+  # Hook'un derleyicisi (1.1.2; kilit hooks 2.2.0 / code_assets 2.2.0).
+  native_toolchain_rust: 1.1.2
 
 dev_dependencies:
   http: 1.6.0

@@ -20,6 +20,7 @@ import '../practice/loop/practice_progress_store.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_practice_list_screen.dart';
 import '../retention/weekly_goal.dart';
+import '../recommended_update.dart';
 import '../ui_copy.dart';
 import 'course_screen.dart';
 import 'instrument_screen.dart';
@@ -61,7 +62,7 @@ class LibraryScreen extends StatelessWidget {
       body: DecoratedBox(
         decoration: BoxDecoration(
           gradient: RadialGradient(
-            center: Alignment(-0.7, -1),
+            center: AlignmentDirectional(-0.7, -1),
             radius: 1.2,
             colors: <Color>[
               OstinatoPalette.of(context).voice.chip.withValues(alpha: .55),
@@ -87,8 +88,8 @@ class LibraryScreen extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(9),
                               gradient: const LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
+                                begin: AlignmentDirectional.topStart,
+                                end: AlignmentDirectional.bottomEnd,
                                 colors: OstinatoColors.brandSpectrum,
                               ),
                             ),
@@ -120,6 +121,7 @@ class LibraryScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 20),
+                const RecommendedUpdateBanner(),
                 GlassCard(
                   borderRadius: 18,
                   padding: const EdgeInsets.symmetric(
@@ -298,7 +300,7 @@ class _StarterRow extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       '${catalogUpperName(context, discipline.id, discipline.displayName)} · $kindChip',
-                      style: monoText(size: 8.5, color: hue.ink),
+                      style: monoText(size: 12, color: hue.ink),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -462,8 +464,14 @@ class _EarTrainingCard extends StatelessWidget {
   }
 }
 
+/// Yalnız testler için: kart satırının "sıradaki ders" yükleyicisini değiştirir.
+@visibleForTesting
+Future<V1Lesson?> Function(String course, String? accountId)?
+debugNextLessonLoader;
+
 /// Gitar (ve kulak eğitimi) kartının alt satırı: açılan ilk geçilmemiş ders.
-/// Katalog veya kayıt okunamazsa yalnız "… açık" satırı kalır.
+/// Katalog veya kayıt okunamazsa "… açık" satırı kalır ve altında görünür bir
+/// hata satırı ile "Yeniden dene" düğmesi çıkar (YENİ-32a).
 class _MeasuredNextLine extends StatefulWidget {
   const _MeasuredNextLine({required this.color, this.course = 'gtr'});
   final Color color;
@@ -488,18 +496,16 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
   }
 
   Future<V1Lesson?> _load(String? accountId) async {
-    try {
-      final catalog = await V1CourseCatalog.load(course: widget.course);
-      final records = await V1PracticeProgressStore(
-        accountUserId: accountId,
-      ).load();
-      final checks = await V1LessonCheckStore(accountUserId: accountId).load();
-      // Same pick as "Start next lesson".
-      return V1CourseState(catalog, records, checks).startNext?.lesson;
-    } on Object {
-      // Fall back to the plain line.
-    }
-    return null;
+    // Hata yutulmaz: FutureBuilder hatayı görünür satıra çevirir.
+    final override = debugNextLessonLoader;
+    if (override != null) return override(widget.course, accountId);
+    final catalog = await V1CourseCatalog.load(course: widget.course);
+    final records = await V1PracticeProgressStore(
+      accountUserId: accountId,
+    ).load();
+    final checks = await V1LessonCheckStore(accountUserId: accountId).load();
+    // Same pick as "Start next lesson".
+    return V1CourseState(catalog, records, checks).startNext?.lesson;
   }
 
   @override
@@ -512,7 +518,9 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
           ? snap.data
           : null;
       final ear = widget.course == 'ear';
-      return Text(
+      final failed =
+          snap.connectionState == ConnectionState.done && snap.hasError;
+      final line = Text(
         lesson == null
             ? uiText(
                 context,
@@ -527,6 +535,42 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
         // Bilgi metni kırpılmaz: 3,0x yazı ölçeğinde ve uzun dillerde (de, fr,
         // pl) 2 satır yetmez; kart kaydırılan sütunda, yükseklik serbest.
         style: hankenText(size: 12.5, color: widget.color),
+      );
+      if (!failed) return line;
+      final prefix = ear ? 'ear' : 'guitar';
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          line,
+          Wrap(
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: <Widget>[
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  localized(
+                    context,
+                    'Lessons could not be loaded.',
+                    'Dersler yüklenemedi.',
+                  ),
+                  key: Key('$prefix-card-error'),
+                  style: hankenText(size: 12.5, color: widget.color),
+                ),
+              ),
+              TextButton(
+                key: Key('$prefix-card-retry'),
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                  foregroundColor: widget.color,
+                ),
+                onPressed: () => setState(() {
+                  _next = _load(_accountId);
+                }),
+                child: Text(localized(context, 'Retry', 'Yeniden dene')),
+              ),
+            ],
+          ),
+        ],
       );
     },
   );

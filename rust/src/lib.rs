@@ -16,6 +16,12 @@ pub mod sync;
 // OST-080 saf FSRS-6 zamanlayıcı çekirdeği: Dart'a AÇILMAZ.
 pub mod srs;
 
+// OST-068 R6 dilim 2 saf pratik döngüsü kümesi: Dart'a AÇILMAZ.
+pub mod practice;
+
+// OST-068 R6 dilim 1: saf haftalık hedef mantığı (Dart `weekly_goal.dart` portu): Dart'a AÇILMAZ.
+pub mod retention;
+
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml
 // `[lints.clippy]`) bu modüle uygulamıyoruz. `api/` unsafe-yasaklıdır.
 #[allow(

@@ -206,7 +206,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                 ),
                 for (var i = 0; i < status.goal; i++)
                   Padding(
-                    padding: const EdgeInsets.only(left: 5),
+                    padding: const EdgeInsetsDirectional.only(start: 5),
                     child: ExcludeSemantics(
                       child: Icon(
                         i < status.credit
@@ -249,7 +249,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
             const SizedBox(height: 6),
             Text(
               uiText(context, RetentionCopy.rules),
-              style: hankenText(size: 11.5, height: 1.4, color: p.textMuted),
+              style: hankenText(size: 12, height: 1.4, color: p.textMuted),
             ),
             Wrap(
               spacing: 4,

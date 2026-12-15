@@ -10,7 +10,9 @@ description = "Ostinato Dart-Rust davranis esitligi: tolerans kutuphanesi ve alt
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+# `float_roundtrip`: vektördeki kayan nokta tam doğru yuvarlanarak okunur (yoksa
+# serde_json bazı değerleri 1 ulp kaydırır; tam eşitlik testi bunu ister).
+serde_json = { version = "1", features = ["float_roundtrip"] }
 sha2 = "0.11"
 
 [dev-dependencies]

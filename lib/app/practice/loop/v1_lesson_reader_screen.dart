@@ -442,7 +442,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                       V1CourseCopy.readerTempo,
                       values: {'v0': tempo.open, 'v1': tempo.target},
                     ),
-                    style: monoText(size: 11, color: palette.textMono),
+                    style: monoText(size: 12, color: palette.textMono),
                   ),
                 ],
               ]),

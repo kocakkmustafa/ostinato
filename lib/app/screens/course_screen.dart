@@ -260,7 +260,7 @@ class _LessonRow extends StatelessWidget {
                         ),
                       },
                       style: monoText(
-                        size: 9.5,
+                        size: 12,
                         color: chipFg,
                         letterSpacing: .07,
                       ),

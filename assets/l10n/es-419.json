@@ -1362,7 +1362,6 @@
 "c7769c4ab3c03fe1":"Revisa la afinación: las notas sostenidas suenan a unos {v0} cents de la nota más cercana. Usa un afinador externo.",
 "0016fa7101b9f732":"Aprende guitarra tocando.",
 "e17ac651a15448e1":"Para aprobar una lección, al menos el 80 % de sus notas debe ser correcto; entonces se abre la siguiente lección. Las primeras lecciones de cada curso son gratis; las siguientes requieren una suscripción a Ostinato o Motion+.",
-"0b453d0d09f5dd1d":"Qué incluye",
 "41fb99cf6ac3bddc":"Micrófono",
 "399de50a196fd3a0":"La cámara se usa solo en algunas lecciones de preparación, para observar la postura y la posición de la mano. Pedimos el permiso en esa lección. La imagen se procesa en este dispositivo; no se graba ni se envía. Todas las demás lecciones funcionan sin cámara.",
 "311bd36458c5a126":"Tu progreso",
@@ -2010,7 +2009,6 @@
 "45f7ee31d8fcdd8d":"Puedo explicar cada punto de la explicación con mis propias palabras.",
 "4cf9d8864205198c":"Esta lección es un ejercicio en pantalla. Aprobarlo guarda la lección como hecha.",
 "945c2a3390f288de":"Entrenamiento auditivo",
-"b5b3f089d44db8bc":"Entrenamiento auditivo: ejercicios en pantalla, palmas con el clic y pruebas parte por parte.",
 "b92f7673beb3377a":"Curso de entrenamiento auditivo",
 "ba989be6d5ba56e9":"Hice toda la tarea de principio a fin.",
 "c6974974513f8778":"Entrenamiento auditivo abierto · próxima lección: {v0}",
@@ -2227,6 +2225,15 @@
 "a47edcb5e18dd593":"No se pudo cargar la observación. El curso sigue disponible. Vuelve y abre esta pantalla de nuevo.",
 "0116ef5cd90609ec":"Esta lección requiere una suscripción y el servicio de cuenta no está disponible en este momento. Inténtalo de nuevo en un momento.",
 "901f32e7a4ef834d":"Al menos 5 de 6 respuestas correctas.",
-"fb7cdee663aec5b6":"Todos los derechos reservados."
+"fb7cdee663aec5b6":"Todos los derechos reservados.",
+"6f982e6b628568d3":"No se pudo leer tu sesión anterior. El resultado de esta sesión no se ve afectado.",
+"3fc56eaf216c8d44":"Es hora de otra ronda",
+"67aba761f4daa45f":"Este enlace de inicio de sesión caducó. Pide uno nuevo en la página de la cuenta.",
+"45ea494629882f73":"No se puede usar este enlace de inicio de sesión. Quizás ya se usó o se abrió en otro dispositivo. Pide uno nuevo.",
+"9e29fb99f262aa0f":"Se canceló el inicio de sesión o se denegó el acceso. Inténtalo de nuevo.",
+"b7465c428aa1021c":"No pudimos completar el inicio de sesión con este enlace. Inténtalo de nuevo.",
+"67ec974e2c083011":"Al menos 7 de 8 respuestas correctas.",
+"41e71290bb713fbe":"Hay una versión nueva disponible. Te recomendamos actualizar la app. Puedes seguir usándola como siempre.",
+"2b175f763d778c7d":"Esta suscripción está vinculada a otra cuenta. Para usarla, inicia sesión con la cuenta con la que la compraste."
 }
 }

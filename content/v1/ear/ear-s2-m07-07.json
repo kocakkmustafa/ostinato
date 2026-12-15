@@ -1,0 +1,109 @@
+{
+  "id": "ear-s2-m07-07",
+  "title": {
+    "en": "Ties in two bars",
+    "tr": "İki ölçüde bağlar"
+  },
+  "goal": {
+    "en": "Writes a heard two-bar rhythm with ties.",
+    "tr": "Duyduğu bağlı iki ölçülük ritmi yazar."
+  },
+  "explanation": [
+    {
+      "en": "A tie joins two notes of the same pitch into one longer sound. Only the first note is played.",
+      "tr": "Bağ, aynı perdedeki iki notayı tek uzun seste birleştirir. Yalnız ilk nota çalınır."
+    },
+    {
+      "en": "Add up the values: a quarter tied to a quarter lasts two beats.",
+      "tr": "Değerleri topla: dörtlüğe bağlı dörtlük iki vuruş sürer."
+    },
+    {
+      "en": "Ties can cross the bar line. You clap once and keep counting into the next bar.",
+      "tr": "Bağ ölçü çizgisini geçebilir. Bir kez alkışlar, sayarak sonraki ölçüye geçersin."
+    },
+    {
+      "en": "A tie has no new attack: listen for a sound that keeps going across a beat or the bar line.",
+      "tr": "Bağda yeni bir vuruş sesi yoktur: bir vuruşu ya da ölçü çizgisini aşarak süren sesi dinle."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [
+      "KL"
+    ],
+    "brief": {
+      "en": "One-bar click count-in; the dictation rhythms play on one synthesized note at ♩=60.",
+      "tr": "Bir ölçülük klik girişi; dikte ritimleri ♩=60'ta tek bir sentez notasında çalar."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Hear each two-bar rhythm and write it with the note buttons, ties included. Six dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
+      "tr": "Her iki ölçülük ritmi dinle ve bağlarıyla birlikte nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 5 of 6 answers correct.",
+        "tr": "6 cevabın en az 5'i doğru."
+      },
+      "minCorrect": 5
+    },
+    "drill": {
+      "type": "rhythm_dictation",
+      "count": 6,
+      "params": {
+        "values": [
+          "half",
+          "quarter",
+          "eighthPair",
+          "quarterRest"
+        ],
+        "ties": true,
+        "bars": 2,
+        "bpm": 60,
+        "meter": "4/4"
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: a tie was left out.",
+        "tr": "Farklı cevap: bağ unutuldu."
+      },
+      "fix": {
+        "en": "If a sound lasts across a beat or bar line with no new attack, write it with a tie.",
+        "tr": "Ses yeni bir vuruş sesi olmadan bir vuruşa ya da ölçü çizgisine taşıyorsa bağla yaz."
+      }
+    },
+    {
+      "error": {
+        "en": "Different answer in bar 2 only.",
+        "tr": "Farklı cevap: yalnız 2. ölçüde."
+      },
+      "fix": {
+        "en": "Bar 1 is fine. Replay and listen from the start of bar 2, counting from 1 again.",
+        "tr": "1. ölçü tamam. Yeniden dinle; 2. ölçünün başından itibaren, yine 1'den sayarak dinle."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Write the notes first, then replay and add the ties where a sound lasts on.",
+    "tr": "Önce notaları yaz, sonra yeniden dinle ve sesin sürüp gittiği yerlere bağları ekle."
+  },
+  "minutes": 9,
+  "expertPending": true
+}

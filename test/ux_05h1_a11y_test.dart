@@ -49,9 +49,7 @@ Finder get _safety => find.descendant(
         matching: find.byType(Column),
       )
       .at(1),
-  matching: find.byWidgetPredicate(
-    (w) => w is Text && w.style?.fontSize == 11.5,
-  ),
+  matching: find.byKey(const Key('practice-safety-line')),
 );
 
 const _tags = <String>[

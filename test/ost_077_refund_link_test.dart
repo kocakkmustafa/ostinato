@@ -268,7 +268,8 @@ void main() {
       }
     }
     // OST-230 added exactly these three; OST-077 PR-1 adds none.
-    expect(MembershipCopy.all, hasLength(4));
+    // OST-189 adds exactly one (accountConflict): 4 + 1 = 5.
+    expect(MembershipCopy.all, hasLength(5));
   });
 
   for (final tag in ['tr', 'ar', 'de', 'ja']) {

@@ -31,6 +31,7 @@ class PracticeSafetyLine extends StatelessWidget {
     // With the own-recording setting on, this run IS kept on the device, so
     // the "nothing is recorded" line would be false.
     return Text(
+      key: const Key('practice-safety-line'),
       c.ownRecorder?.enabled ?? false
           ? uiText(context, OwnRecordingCopy.practiceFooterOn)
           : localized(
@@ -38,7 +39,7 @@ class PracticeSafetyLine extends StatelessWidget {
               'Stop for pain, numbness or tingling. Audio stays in memory on this device; nothing is recorded or sent.',
               'Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
             ),
-      style: hankenText(size: 11.5, color: palette.textMuted, height: 1.4),
+      style: hankenText(size: 12, color: palette.textMuted, height: 1.4),
     );
   }
 }

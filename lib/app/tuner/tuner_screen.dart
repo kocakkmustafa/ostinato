@@ -290,7 +290,7 @@ class _TunerScreenState extends State<TunerScreen> {
                     ],
                     const SizedBox(height: 12),
                     Align(
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: kicker(_t(TunerCopy.trace), color: hue.ink),
                     ),
                     const SizedBox(height: 6),

@@ -68,8 +68,12 @@ final Map<String, _Bare> _bare = <String, _Bare>{
   'ghost': _Bare(_r(16, 503, 374, 551), _r(16, 517, 374, 537)),
   'other': _Bare(_r(16, 532.6, 374, 580.6), _r(16, 544.6, 374, 568.6)),
   'device': _Bare(_r(16, 591.6, 374, 639.6), _r(16, 603.6, 374, 627.6)),
-  'path': _Bare(_r(16, 591.6, 374, 639.6), _r(16, 595.6, 367.7, 630.6)),
-  'calibration': _Bare(_r(221, 818, 357.7, 866), _r(221, 828, 357.7, 856)),
+  // YENİ-31 (yazı 9.5/11.5 → 12 sp): yalnız taban sayıları yeniden ölçüldü;
+  // tolerans ve iddialar aynı. path: satır 3 px aşağı, içerik 3 px uzun.
+  // calibration: rozet artık etiketin altında, satır sonunda (12 sp'de yan
+  // yana sığmıyor).
+  'path': _Bare(_r(16, 594.6, 374, 642.6), _r(16, 598.6, 367.8, 635.6)),
+  'calibration': _Bare(_r(95, 838, 363, 886), _r(95, 853.5, 363, 870.5)),
 };
 
 Widget _host(Widget home, {String locale = 'en'}) => MaterialApp(

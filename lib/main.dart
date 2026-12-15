@@ -27,6 +27,7 @@ import 'app/ostinato_release_policy.dart';
 import 'app/practice/loop/reference_listen.dart' show ReferencePlaybackPort;
 import 'app/screens/library_screen.dart';
 import 'app/stage/stage_home_screen.dart';
+import 'app/recommended_update.dart';
 import 'app/screens/onboarding_screen.dart';
 
 /// Kabuk YALNIZ kablolama (Gravita G-100 deseni). Burada hüküm yok: eşik,
@@ -41,7 +42,7 @@ Future<void> main() async {
     isRestricted: deviceIsRestricted,
     sender: const NoNetworkCrashReportSender(),
     endpoint: Uri(),
-    appVersion: '2.0.0',
+    appVersion: ostinatoAppVersion,
     platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
     deviceToken: newCrashDeviceToken(),
   )..install();

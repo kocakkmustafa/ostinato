@@ -1362,7 +1362,6 @@
 "c7769c4ab3c03fe1":"Vérifie l'accordage : les notes tenues sonnent à environ {v0} cents de la note la plus proche. Utilise un accordeur externe.",
 "0016fa7101b9f732":"Apprends la guitare en jouant.",
 "e17ac651a15448e1":"Pour réussir une leçon, au moins 80 % de ses notes doivent être justes ; la leçon suivante s’ouvre alors. Les premières leçons de chaque cours sont gratuites ; les suivantes nécessitent un abonnement Ostinato ou Motion+.",
-"0b453d0d09f5dd1d":"Au programme",
 "41fb99cf6ac3bddc":"Microphone",
 "399de50a196fd3a0":"La caméra n’est utilisée que dans quelques leçons de mise en place, pour observer la posture et la position de la main. Nous demandons l’autorisation dans cette leçon. L’image est traitée sur cet appareil ; elle n’est ni enregistrée ni envoyée. Toutes les autres leçons fonctionnent sans caméra.",
 "311bd36458c5a126":"Ta progression",
@@ -2010,7 +2009,6 @@
 "45f7ee31d8fcdd8d":"Je peux expliquer chaque point de l’explication avec mes propres mots.",
 "4cf9d8864205198c":"Cette leçon est un exercice à l’écran. Le réussir enregistre la leçon comme faite.",
 "945c2a3390f288de":"Formation de l’oreille",
-"b5b3f089d44db8bc":"Formation de l’oreille — exercices à l’écran, frappés avec le clic et tests partie par partie.",
 "b92f7673beb3377a":"Cours de formation de l’oreille",
 "ba989be6d5ba56e9":"J’ai fait toute la tâche du début à la fin.",
 "c6974974513f8778":"Formation de l’oreille ouverte · prochaine leçon : {v0}",
@@ -2227,6 +2225,15 @@
 "a47edcb5e18dd593":"L'observation n'a pas pu être chargée. Le cours reste disponible. Reviens en arrière et rouvre cet écran.",
 "0116ef5cd90609ec":"Cette leçon nécessite un abonnement, et le service de compte est indisponible actuellement. Réessaie dans un instant.",
 "901f32e7a4ef834d":"Au moins 5 réponses justes sur 6.",
-"fb7cdee663aec5b6":"Tous droits réservés."
+"fb7cdee663aec5b6":"Tous droits réservés.",
+"6f982e6b628568d3":"Impossible de lire ta session précédente. Le résultat de cette session n’est pas affecté.",
+"3fc56eaf216c8d44":"C'est le moment d'un nouveau tour",
+"67aba761f4daa45f":"Ce lien de connexion a expiré. Demande-en un nouveau sur la page du compte.",
+"45ea494629882f73":"Ce lien de connexion ne peut pas être utilisé. Il a peut-être déjà servi ou été ouvert sur un autre appareil. Demande-en un nouveau.",
+"9e29fb99f262aa0f":"La connexion a été annulée ou l'accès a été refusé. Réessaie.",
+"b7465c428aa1021c":"Nous n'avons pas pu terminer la connexion avec ce lien. Réessaie.",
+"67ec974e2c083011":"Au moins 7 réponses justes sur 8.",
+"41e71290bb713fbe":"Une nouvelle version est disponible. Nous te conseillons de mettre à jour l'appli. Tu peux continuer à l'utiliser comme avant.",
+"2b175f763d778c7d":"Cet abonnement est lié à un autre compte. Pour l'utiliser, connecte-toi avec le compte qui t'a servi à l'acheter."
 }
 }

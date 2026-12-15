@@ -103,20 +103,6 @@ const bool ostinatoStageHomeEnabled = bool.fromEnvironment(
   'OSTINATO_DEVDAY_STAGE_HOME',
 );
 
-/// K-87 Rust port (OST-062 R0 spike, flutter_rust_bridge): gate for any DSP
-/// path that is served by the Rust crate instead of the Dart `ostinato_audio`
-/// engine. Closed by default: while false the app runs the Dart engine exactly
-/// as before and nothing calls into the Rust bridge. No data depends on it, so
-/// rollback is leaving this false (or reverting the PR).
-///
-/// Device-day define: `bool.fromEnvironment('OSTINATO_DEVDAY_RUST_DSP')`,
-/// default false. Only a device-day profile build may pass
-/// --dart-define=OSTINATO_DEVDAY_RUST_DSP=true;
-/// store/release builds never pass it; main default is false.
-const bool ostinatoRustDspEnabled = bool.fromEnvironment(
-  'OSTINATO_DEVDAY_RUST_DSP',
-);
-
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",
 /// 2026-11-15/16): under-13 children enter through parental approval instead
 /// of the permanent age block. While false (default) the under-13 result is

@@ -316,8 +316,9 @@ class ReviewScreenRoute extends StatelessWidget {
                 ),
               ),
               // D14/H-45 (2026-08-16, O-153/O-154): "son oturum" — İLK
-              // oturumda ve okuma henüz çözülmemişken/hata ile bitmişken
-              // hiç ÇİZİLMEZ (bir sayı değil bir kartın YOKLUĞU; H-20
+              // oturumda ve okuma henüz çözülmemişken hiç ÇİZİLMEZ; okuma
+              // hata ile bitmişse (YENİ-32b) kart yerine görünür bir hata
+              // satırı çizilir (bir sayı değil bir kartın YOKLUĞU; H-20
               // dersi: "hiç kayıt yok" ile "kayıt var, sıfır" aynı
               // görünmemeli). `FutureBuilder`: bu kart SONUÇ yüzeyinin
               // doğuşunu BEKLETMEZ, yalnız hazır olunca sonradan belirir.
@@ -329,6 +330,41 @@ class ReviewScreenRoute extends StatelessWidget {
                         BuildContext context,
                         AsyncSnapshot<PersistedSession?> snapshot,
                       ) {
+                        if (snapshot.hasError) {
+                          // YENİ-32b: okuma hatası sessizce gizlenmez; bu
+                          // oturumun sonucu etkilenmediği dürüstçe söylenir.
+                          final String message = localized(
+                            context,
+                            'Couldn’t read your previous session. '
+                                'This session’s result is not affected.',
+                            'Önceki oturum okunamadı. '
+                                'Bu oturumun sonucu etkilenmedi.',
+                          );
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 16),
+                            child: Semantics(
+                              container: true,
+                              liveRegion: true,
+                              label: message,
+                              child: ExcludeSemantics(
+                                child: Container(
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    color: p.controlSurface,
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(color: p.controlBorder),
+                                  ),
+                                  child: Text(
+                                    message,
+                                    key: const Key('review-last-session-error'),
+                                    style: hankenText(size: 13.5, height: 1.5),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        }
                         final PersistedSession? prev = snapshot.data;
                         if (prev == null) return const SizedBox.shrink();
                         return Column(

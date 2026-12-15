@@ -1376,7 +1376,6 @@
 "c7769c4ab3c03fe1":"Sprawdź strój: wytrzymywane dźwięki brzmią około {v0} centów od najbliższej nuty. Użyj zewnętrznego tunera.",
 "0016fa7101b9f732":"Ucz się gitary, grając.",
 "e17ac651a15448e1":"Aby zaliczyć lekcję, co najmniej 80% jej dźwięków musi być poprawnych; wtedy otwiera się następna lekcja. Pierwsze lekcje każdego kursu są bezpłatne; kolejne wymagają subskrypcji Ostinato lub Motion+.",
-"0b453d0d09f5dd1d":"Co tu jest",
 "41fb99cf6ac3bddc":"Mikrofon",
 "399de50a196fd3a0":"Aparat jest używany tylko w kilku lekcjach przygotowawczych, aby sprawdzić postawę i ułożenie dłoni. O zgodę prosimy w tej lekcji. Obraz jest przetwarzany na tym urządzeniu; nie jest nagrywany ani wysyłany. Wszystkie inne lekcje działają bez aparatu.",
 "311bd36458c5a126":"Twoje postępy",
@@ -2024,7 +2023,6 @@
 "45f7ee31d8fcdd8d":"Potrafię wyjaśnić każdy punkt objaśnienia własnymi słowami.",
 "4cf9d8864205198c":"Ta lekcja to ćwiczenie na ekranie. Zaliczenie zapisuje lekcję jako ukończoną.",
 "945c2a3390f288de":"Kształcenie słuchu",
-"b5b3f089d44db8bc":"Kształcenie słuchu — ćwiczenia na ekranie, klaskanie z klikiem i testy część po części.",
 "b92f7673beb3377a":"Kurs kształcenia słuchu",
 "ba989be6d5ba56e9":"Przerobiłem całe zadanie od początku do końca.",
 "c6974974513f8778":"Kształcenie słuchu otwarte · następna lekcja: {v0}",
@@ -2241,6 +2239,15 @@
 "a47edcb5e18dd593":"Nie udało się wczytać obserwacji. Kurs nadal jest dostępny. Wróć i otwórz ten ekran ponownie.",
 "0116ef5cd90609ec":"Ta lekcja wymaga subskrypcji, a usługa konta jest teraz niedostępna. Spróbuj ponownie za chwilę.",
 "901f32e7a4ef834d":"Co najmniej 5 z 6 odpowiedzi poprawnych.",
-"fb7cdee663aec5b6":"Wszelkie prawa zastrzeżone."
+"fb7cdee663aec5b6":"Wszelkie prawa zastrzeżone.",
+"6f982e6b628568d3":"Nie udało się odczytać poprzedniej sesji. Wynik tej sesji nie został zmieniony.",
+"3fc56eaf216c8d44":"Czas na kolejną rundę",
+"67aba761f4daa45f":"Ten link do logowania wygasł. Poproś o nowy na stronie konta.",
+"45ea494629882f73":"Tego linku do logowania nie można użyć. Mógł zostać już wykorzystany lub otwarty na innym urządzeniu. Poproś o nowy.",
+"9e29fb99f262aa0f":"Logowanie zostało anulowane lub odmówiono dostępu. Spróbuj ponownie.",
+"b7465c428aa1021c":"Nie udało się dokończyć logowania z tego linku. Spróbuj ponownie.",
+"67ec974e2c083011":"Co najmniej 7 z 8 odpowiedzi poprawnych.",
+"41e71290bb713fbe":"Dostępna jest nowa wersja. Zalecamy zaktualizowanie aplikacji. Możesz dalej korzystać z niej jak dotychczas.",
+"2b175f763d778c7d":"Ta subskrypcja jest powiązana z innym kontem. Aby z niej korzystać, zaloguj się na konto, którym ją kupiono."
 }
 }

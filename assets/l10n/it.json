@@ -1362,7 +1362,6 @@
 "c7769c4ab3c03fe1":"Controlla l'accordatura: le note tenute suonano a circa {v0} cent dalla nota più vicina. Usa un accordatore esterno.",
 "0016fa7101b9f732":"Impara la chitarra suonando.",
 "e17ac651a15448e1":"Per superare una lezione, almeno l’80% delle note deve essere corretto; allora si apre la lezione successiva. Le prime lezioni di ogni corso sono gratuite; le successive richiedono un abbonamento Ostinato o Motion+.",
-"0b453d0d09f5dd1d":"Cosa c’è",
 "41fb99cf6ac3bddc":"Microfono",
 "399de50a196fd3a0":"La fotocamera si usa solo in alcune lezioni di impostazione, per osservare la postura e la posizione della mano. Chiediamo il permesso in quella lezione. L’immagine viene elaborata su questo dispositivo; non viene registrata né inviata. Tutte le altre lezioni funzionano senza fotocamera.",
 "311bd36458c5a126":"I tuoi progressi",
@@ -2010,7 +2009,6 @@
 "45f7ee31d8fcdd8d":"So spiegare ogni punto della spiegazione con parole mie.",
 "4cf9d8864205198c":"Questa lezione è un esercizio sullo schermo. Superarlo salva la lezione come fatta.",
 "945c2a3390f288de":"Educazione dell’orecchio",
-"b5b3f089d44db8bc":"Educazione dell’orecchio — esercizi sullo schermo, battiti con il clic e test parte per parte.",
 "b92f7673beb3377a":"Corso di educazione dell’orecchio",
 "ba989be6d5ba56e9":"Ho svolto tutto il compito dall’inizio alla fine.",
 "c6974974513f8778":"Educazione dell’orecchio aperta · prossima lezione: {v0}",
@@ -2227,6 +2225,15 @@
 "a47edcb5e18dd593":"Impossibile caricare l'osservazione. Il corso resta disponibile. Torna indietro e riapri questa schermata.",
 "0116ef5cd90609ec":"Questa lezione richiede un abbonamento e il servizio account non è disponibile al momento. Riprova tra poco.",
 "901f32e7a4ef834d":"Almeno 5 risposte su 6 giuste.",
-"fb7cdee663aec5b6":"Tutti i diritti riservati."
+"fb7cdee663aec5b6":"Tutti i diritti riservati.",
+"6f982e6b628568d3":"Non è stato possibile leggere la sessione precedente. Il risultato di questa sessione non è interessato.",
+"3fc56eaf216c8d44":"È ora di un altro giro",
+"67aba761f4daa45f":"Questo link di accesso è scaduto. Richiedine uno nuovo dalla pagina dell'account.",
+"45ea494629882f73":"Questo link di accesso non può essere usato. Potrebbe essere già stato usato o aperto su un altro dispositivo. Richiedine uno nuovo.",
+"9e29fb99f262aa0f":"L'accesso è stato annullato o negato. Riprova.",
+"b7465c428aa1021c":"Non siamo riusciti a completare l'accesso con questo link. Riprova.",
+"67ec974e2c083011":"Almeno 7 risposte corrette su 8.",
+"41e71290bb713fbe":"È disponibile una nuova versione. Ti consigliamo di aggiornare l'app. Puoi continuare a usarla come prima.",
+"2b175f763d778c7d":"Questo abbonamento è collegato a un altro account. Per usarlo, accedi con l'account con cui lo hai acquistato."
 }
 }

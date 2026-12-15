@@ -10,7 +10,7 @@ uygulama metnini ve aynı işle gelen mağaza ve site metnini en/tr olarak bir a
 | Yer | Önce | Sonra |
 |---|---|---|
 | Açılış, ana metin (son cümle) | Guitar is open in this release; the other courses follow. / Bu sürümde gitar açık; diğer kurslar sırayla eklenecek. | Guitar and ear training are open in this release; voice and piano follow. / Bu sürümde gitar ve kulak eğitimi açık; ses ve piyano sırayla eklenecek. |
-| Açılış, "Neler var?" (yeni satır) | — | Ear training — on-screen drills, clapping with the click and part-by-part tests. / Kulak eğitimi — ekran alıştırmaları, klikle alkış ve bölüm bölüm testler. |
+| Açılış, "Neler var?" (yeni satır) | — | Ear training — on-screen drills, clapping with the click and part-by-part tests. / Kulak eğitimi — ekran alıştırmaları, klikle alkış ve bölüm bölüm testler. **(Güncel değil: 2026-12-15 #402 ile kaldırıldı; YENİ-20 artığı, hiçbir ekran kullanmıyordu, iki yetim kimlik silindi.)** |
 | Ana sayfa giriş (son cümle) | Voice and piano courses open in turn. / Ses ve piyano kursları sırayla açılacak. | Ear training is open too; voice and piano courses open in turn. / Kulak eğitimi de açık; ses ve piyano kursları sırayla açılacak. |
 | Ana sayfa, yeni kart | — | **Ear training / Kulak eğitimi** · "Ear training open · next lesson: {ders}" / "Kulak eğitimi açık · sıradaki ders: {ders}" |
 | Kurs listesi başlığı | — | Ear training course / Kulak eğitimi kursu |
