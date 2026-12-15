@@ -123,7 +123,7 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
               _failed ? OwnRecordingCopy.playFailed : OwnRecordingCopy.takeNote,
             ),
             style: hankenText(
-              size: 11.5,
+              size: 12,
               color: _failed ? palette.warnInk : palette.textMuted,
             ),
           ),

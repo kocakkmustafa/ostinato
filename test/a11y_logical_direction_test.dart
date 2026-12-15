@@ -101,11 +101,7 @@ int _helperSmallSizeCount() {
       }
       final args = src.substring(m.end, i - 1);
       final sz = size.firstMatch(args);
-      if (sz != null) {
-        if (double.parse(sz.group(1)!) < 12) n++;
-      } else if (m.group(1) == 'monoText') {
-        n++; // varsayılan 9.5
-      }
+      if (sz != null && double.parse(sz.group(1)!) < 12) n++;
     }
   }
   return n;

@@ -166,7 +166,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                               'gövdenizi izler.',
                         ),
                         style: hankenText(
-                          size: 11.5,
+                          size: 12,
                           color: OstinatoPalette.of(context).textFaint,
                         ),
                       ),

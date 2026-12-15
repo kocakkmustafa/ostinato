@@ -62,7 +62,7 @@ class PracticeStripArea extends StatelessWidget {
                   flex: 7,
                   child: Text(
                     localized(context, 'Metronome ready', 'Metronom hazır'),
-                    style: monoText(size: 11, color: palette.textMuted),
+                    style: monoText(size: 12, color: palette.textMuted),
                   ),
                 ),
               const SizedBox(width: 8),
@@ -105,7 +105,7 @@ class PracticeStripArea extends StatelessWidget {
                                         ),
                                         textAlign: TextAlign.end,
                                         style: monoText(
-                                          size: 10,
+                                          size: 12,
                                           color: palette.textMuted,
                                         ),
                                       ),

@@ -57,7 +57,7 @@ class PracticeGhostPanel extends StatelessWidget {
                 child: Text(
                   status,
                   key: const Key('ghost-status'),
-                  style: monoText(size: 11, color: palette.textMuted),
+                  style: monoText(size: 12, color: palette.textMuted),
                 ),
               ),
             ),

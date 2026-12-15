@@ -300,7 +300,7 @@ class _StarterRow extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       '${catalogUpperName(context, discipline.id, discipline.displayName)} · $kindChip',
-                      style: monoText(size: 8.5, color: hue.ink),
+                      style: monoText(size: 12, color: hue.ink),
                     ),
                     const SizedBox(height: 4),
                     Text(

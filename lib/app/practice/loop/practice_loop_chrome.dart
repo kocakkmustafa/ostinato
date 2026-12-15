@@ -38,7 +38,7 @@ class PracticeSafetyLine extends StatelessWidget {
               'Stop for pain, numbness or tingling. Audio stays in memory on this device; nothing is recorded or sent.',
               'Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
             ),
-      style: hankenText(size: 11.5, color: palette.textMuted, height: 1.4),
+      style: hankenText(size: 12, color: palette.textMuted, height: 1.4),
     );
   }
 }

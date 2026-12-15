@@ -274,7 +274,7 @@ TextStyle hankenText({
 );
 
 TextStyle monoText({
-  double size = 9.5,
+  double size = OstinatoType.caption,
   FontWeight weight = FontWeight.w500,
   Color? color,
   double letterSpacing = 1.4,
