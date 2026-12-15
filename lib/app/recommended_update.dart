@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 
 import 'app_locale.dart';
+import 'design/ostinato_tokens.dart';
 import 'screens/settings_copy.dart';
 import 'ui_copy.dart';
 
@@ -80,7 +81,7 @@ class RecommendedUpdateBanner extends StatelessWidget {
     builder: (context, show, _) {
       if (!show) return const SizedBox.shrink();
       return Padding(
-        padding: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.only(bottom: OstinatoSpace.md),
         child: Row(
           children: [
             Expanded(
