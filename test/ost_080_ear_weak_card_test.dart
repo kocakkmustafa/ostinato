@@ -58,6 +58,24 @@ final class _NoAnswerScheduler implements EarReviewScheduler {
   Future<double?> retrievabilityNow(EarReviewInput input) async => null;
 }
 
+final class _FixedScheduler implements EarReviewScheduler {
+  _FixedScheduler(this.value);
+  final double value;
+  @override
+  int get fallbackCount => 0;
+  @override
+  Future<double?> retrievabilityNow(EarReviewInput input) async => value;
+}
+
+/// A scheduler that never completes (stuck native bridge).
+final class _NeverScheduler implements EarReviewScheduler {
+  @override
+  int get fallbackCount => 0;
+  @override
+  Future<double?> retrievabilityNow(EarReviewInput input) =>
+      Completer<double?>().future;
+}
+
 const Key _cardKey = Key('ear-weak-card');
 const String _title = 'Exercises you found tricky';
 const String _note = 'Based only on your recent practice on this device.';
@@ -127,6 +145,7 @@ void main() {
     String course = 'ear',
     Key? key,
     void Function()? onStoreRequested,
+    EarReviewScheduler? scheduler,
   }) async {
     tall(tester);
     await tester.pumpWidget(
@@ -139,7 +158,7 @@ void main() {
           checksFactory: (_) => _NoChecks(),
           setupStore: MemorySetupProfileStore(),
           paidFeaturesAvailable: false,
-          earReviewScheduler: _NoAnswerScheduler(),
+          earReviewScheduler: scheduler ?? _NoAnswerScheduler(),
           weakPointsStoreFactory: (_) {
             onStoreRequested?.call();
             return store();
@@ -264,6 +283,44 @@ void main() {
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('screen: recall below target shows the due line on the row', (
+    tester,
+  ) async {
+    await seedWeak(tester, _lessonA);
+    await pumpList(tester, scheduler: _FixedScheduler(0.5));
+    await until(tester, () => find.byKey(_cardKey).evaluate().isNotEmpty);
+    expect(find.byKey(const Key('ear-weak-due-$_lessonA')), findsOneWidget);
+    expect(find.text('Time for another round'), findsOneWidget);
+  });
+
+  testWidgets('screen: recall above target shows no due line', (tester) async {
+    await seedWeak(tester, _lessonA);
+    await pumpList(tester, scheduler: _FixedScheduler(0.95));
+    await until(tester, () => find.byKey(_cardKey).evaluate().isNotEmpty);
+    expect(find.byKey(const Key('ear-weak-due-$_lessonA')), findsNothing);
+    expect(find.text('Time for another round'), findsNothing);
+  });
+
+  testWidgets('screen: a scheduler that never answers still shows the card', (
+    tester,
+  ) async {
+    await seedWeak(tester, _lessonA);
+    await seedWeak(tester, _lessonB);
+    await pumpList(tester, scheduler: _NeverScheduler());
+    // Past any reasonable bound for the scheduler; real I/O still needs the
+    // real loop, so interleave both.
+    for (var i = 0; i < 40; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+    expect(find.byKey(_cardKey), findsOneWidget);
+    expect(find.byKey(const Key('ear-weak-action-$_lessonA')), findsOneWidget);
+    expect(find.byKey(const Key('ear-weak-action-$_lessonB')), findsOneWidget);
+    expect(find.byKey(const Key('ear-weak-due-$_lessonA')), findsNothing);
   });
 
   testWidgets('at most three rows, however many lessons are weak', (
