@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/tuner/tuner_controller.dart';
@@ -114,6 +115,13 @@ void main() {
 
   test('helper-sized text below 12 sp never grows past the ceiling', () {
     expect(_helperSmallSizeCount(), lessThanOrEqualTo(_helperSmallSizeCeiling));
+  });
+
+  test('helper default sizes are at least 12 sp', () {
+    // `size:` verilmeyen çağrılar varsayılanı kullanır; varsayılan 12 altına
+    // inerse statik tarama bunu görmez, bu iddia yakalar.
+    expect(monoText().fontSize, greaterThanOrEqualTo(12));
+    expect(hankenText().fontSize, greaterThanOrEqualTo(12));
   });
 
   testWidgets('tuner: the trace kicker starts at the start edge in RTL', (

@@ -31,6 +31,7 @@ class PracticeSafetyLine extends StatelessWidget {
     // With the own-recording setting on, this run IS kept on the device, so
     // the "nothing is recorded" line would be false.
     return Text(
+      key: const Key('practice-safety-line'),
       c.ownRecorder?.enabled ?? false
           ? uiText(context, OwnRecordingCopy.practiceFooterOn)
           : localized(
