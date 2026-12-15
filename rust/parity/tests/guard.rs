@@ -240,3 +240,30 @@ fn removing_a_new_r3_row_is_caught() {
         assert_eq!(loosened_rows(&rows), vec![id.to_owned()], "{id}");
     }
 }
+
+// ───────────────────── R4 dilim 1: tuner f0/spread satırları etkin ve kilitli ─────────────────────
+
+#[test]
+fn r4_tuner_f0_and_spread_rows_are_active_and_carry_a_measured_justification() {
+    for id in ["tuner.f0_cents", "tuner.spread_cents"] {
+        let r = row_json(id);
+        assert_eq!(r["status"], "active-R4", "{id}: durum");
+        let note = r["note"].as_str().unwrap();
+        assert!(
+            note.chars().count() >= 40,
+            "{id}: satır başına gerekçe (ölçülen en kötü fark) yok"
+        );
+        // Eşik gevşemez: kodda gömülü 0,01 kapısı; sıkılaştırma serbest.
+        assert_eq!(plan_gate(id), Some(0.01), "{id}: kodda gömülü kapı");
+        assert!(
+            r["threshold"].as_f64().unwrap() <= 0.01,
+            "{id}: eşik 0,01'i aşamaz"
+        );
+        let rows = load_rows(&with_threshold(id, 0.02)).unwrap();
+        assert_eq!(loosened_rows(&rows), vec![id.to_owned()]);
+    }
+    // Bu dilimde dokunulmayan tuner satırları beklemede kalır (sonraki dilim).
+    for id in ["tuner.bfit_rel", "tuner.exact_fields"] {
+        assert_eq!(row_json(id)["status"], "pending-R4", "{id}");
+    }
+}

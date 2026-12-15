@@ -41,6 +41,8 @@ import 'package:ostinato_audio/ostinato_audio.dart';
 
 // OST-065 R3-0: onset altın kümesi (üreteç + oracle çıktıları) ayrı parça dosyada.
 part 'rust_parity_export_onset.dart';
+// OST-066 R4 dilim 1: PreciseTuner altın kümesi.
+part 'rust_parity_export_tuner.dart';
 
 /// Manifest şeması (Rust `golden.rs` `SCHEMA` ile aynı).
 const goldenSchema = 'ostinato-parity-golden-1';
@@ -716,6 +718,7 @@ Golden buildGolden({bool fresh = false}) {
   _synth(b, synth);
   _seeded(b, seeded);
   final onsetSection = _onset(b);
+  final tunerSection = _tuner(b);
   final manifest = <String, dynamic>{
     'schema': goldenSchema,
     'generator': {
@@ -731,6 +734,7 @@ Golden buildGolden({bool fresh = false}) {
     'synth8': synth,
     'seeded': seeded,
     'onset': onsetSection,
+    'tuner': tunerSection,
     'contracts': _contracts(),
   };
   final g = Golden(b.files, manifest);
