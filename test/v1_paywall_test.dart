@@ -95,7 +95,7 @@ void main() {
     expect(isFreeV1Lesson('guitar.lesson.1'), isFalse, reason: 'not v1');
   });
 
-  test('bundled courses: 49 free guitar lessons, 31 free ear lessons', () {
+  test('bundled courses: 49 free guitar lessons, 34 free ear lessons', () {
     final gtr = _ids('gtr');
     final ear = _ids('ear');
     // Counts come from the files (YENİ-11): adding a lesson never edits this test.
@@ -106,7 +106,7 @@ void main() {
     // Hand-typed on purpose (YENİ-11 review): a stage-1 lesson added by accident
     // would be given away for free; adding one deliberately updates this line.
     expect(gtr.where(isFreeV1Lesson), hasLength(49));
-    expect(ear.where(isFreeV1Lesson), hasLength(31));
+    expect(ear.where(isFreeV1Lesson), hasLength(34));
     for (final id in gtr.followedBy(ear)) {
       expect(isFreeV1Lesson(id), id.contains('-s1-'), reason: id);
     }
