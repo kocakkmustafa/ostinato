@@ -998,8 +998,17 @@ class _UnitTile extends StatefulWidget {
 class _UnitTileState extends State<_UnitTile> {
   late bool _open = widget.initiallyExpanded;
 
+  @override
+  void initState() {
+    super.initState();
+    // ExpansionTile ile aynı: kullanıcının seçimi PageStorage'dan okunur.
+    final saved = PageStorage.maybeOf(context)?.readState(context);
+    if (saved is bool) _open = saved;
+  }
+
   void _toggle() {
     setState(() => _open = !_open);
+    PageStorage.maybeOf(context)?.writeState(context, _open);
     widget.onExpansionChanged(_open);
   }
 
