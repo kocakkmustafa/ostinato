@@ -118,6 +118,8 @@ typedef _Progress = (
   Map<String, V1LessonCheck> checks,
 );
 
+typedef _WeakCard = (List<EarWeakPoint> points, Set<String> due);
+
 class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   late Future<V1CourseCatalog> _catalog =
       widget.catalog ?? V1CourseCatalog.load(course: widget.course);
@@ -139,38 +141,41 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
 
   /// OST-080: the ear course's weak points (empty = no card). Never read for
   /// another course; any read problem is simply "no card".
-  Future<List<EarWeakPoint>>? _weak;
+  Future<_WeakCard>? _weak;
 
-  /// OST-080 dilim 3: weak lessons whose recall is below the target.
-  Set<String> _due = const <String>{};
-
-  Future<List<EarWeakPoint>> _loadWeak() async {
-    if (!_ear) return const <EarWeakPoint>[];
+  /// The weak points and (OST-080 dilim 3) which of them are due again,
+  /// returned together so a stale load can never mix with a newer one. The
+  /// scheduler is time-bounded: a stuck one costs the note and the ranking,
+  /// never the card.
+  Future<_WeakCard> _loadWeak() async {
+    const _WeakCard none = (<EarWeakPoint>[], <String>{});
+    if (!_ear) return none;
     try {
       final catalog = await _catalog;
       final store =
           widget.weakPointsStoreFactory?.call(_accountId) ??
           EarWeakPointsStore(accountUserId: _accountId);
-      final scheduler = widget.earReviewScheduler ?? defaultEarReviewScheduler;
+      final scheduler = BoundedEarReviewScheduler(
+        widget.earReviewScheduler ?? defaultEarReviewScheduler,
+      );
       final points = await store.weakPoints(
         knownLessonIds: {for (final l in catalog.lessons) l.id},
         scheduler: scheduler,
       );
-      // OST-080 dilim 3: which of those lessons are due again; any problem
-      // here is simply "no note".
+      // Which of those lessons are due again; any problem is "no note".
       try {
-        _due = await earDueLessonIds(
+        final due = await earDueLessonIds(
           points,
           await store.load(),
           scheduler,
           DateTime.now(),
         );
+        return (points, due);
       } on Object {
-        _due = const <String>{};
+        return (points, const <String>{});
       }
-      return points;
     } on Object {
-      return const <EarWeakPoint>[];
+      return none;
     }
   }
 
@@ -491,16 +496,17 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                     const SizedBox(height: 12),
                     _setupCard(context),
                     const SizedBox(height: 8),
-                    FutureBuilder<List<EarWeakPoint>>(
+                    FutureBuilder<_WeakCard>(
                       future: _weak,
                       builder: (context, weakSnap) {
-                        final points = weakSnap.data ?? const <EarWeakPoint>[];
+                        final points =
+                            weakSnap.data?.$1 ?? const <EarWeakPoint>[];
                         if (points.isEmpty) return const SizedBox.shrink();
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 8),
                           child: EarWeakPointsCard(
                             points: points,
-                            dueLessonIds: _due,
+                            dueLessonIds: weakSnap.data!.$2,
                             titleOf: (id) =>
                                 catalog.lesson(id)?.lesson.title.of(context) ??
                                 id,

@@ -20,6 +20,42 @@ abstract final class EarReviewDueCopy {
   static const List<UiCopy> all = [due];
 }
 
+/// Bir zamanlayıcı çağrısı için en uzun bekleme; aşılırsa "yanıt yok".
+const Duration earReviewTimeout = Duration(seconds: 2);
+
+/// Takılan bir zamanlayıcının kartı gizlememesi için sarmalayıcı: bir çağrı
+/// [earReviewTimeout] içinde bitmezse `null` döner ve bu örnek sonraki
+/// çağrılarda beklemeden `null` verir (toplam bekleme tek sınır).
+final class BoundedEarReviewScheduler implements EarReviewScheduler {
+  BoundedEarReviewScheduler(this._inner, {Duration timeout = earReviewTimeout})
+    : _timeout = timeout;
+
+  final EarReviewScheduler _inner;
+  final Duration _timeout;
+  bool _stalled = false;
+
+  @override
+  int get fallbackCount => _inner.fallbackCount;
+
+  @override
+  Future<double?> retrievabilityNow(EarReviewInput input) async {
+    if (_stalled) return null;
+    try {
+      return await _inner
+          .retrievabilityNow(input)
+          .timeout(
+            _timeout,
+            onTimeout: () {
+              _stalled = true;
+              return null;
+            },
+          );
+    } on Object {
+      return null;
+    }
+  }
+}
+
 /// [points] içinde tekrar zamanı gelen ders kimlikleri.
 Future<Set<String>> earDueLessonIds(
   List<EarWeakPoint> points,
