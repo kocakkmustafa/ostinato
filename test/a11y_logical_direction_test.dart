@@ -75,9 +75,9 @@ List<String> _scan() {
 }
 
 /// Yardımcı çağrılarında (`monoText`, `hankenText`) 12 sp altı boyut sayısı.
-/// `size:` verilmeyen `monoText()` varsayılanı 9.5'tir ve sayılır. TAVAN:
-/// artarsa kırmızı; azalması serbest, o zaman tavan da düşürülür.
-const int _helperSmallSizeCeiling = 56;
+/// `size:` verilmeyen `monoText()` varsayılanı 12'dir (sayılmaz). TAVAN 0:
+/// 12 sp altı yardımcı boyut yoktur; artması kırmızı.
+const int _helperSmallSizeCeiling = 0;
 
 int _helperSmallSizeCount() {
   final call = RegExp(r'\b(monoText|hankenText)\(');
