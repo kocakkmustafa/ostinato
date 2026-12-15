@@ -95,7 +95,7 @@ class PracticeStripArea extends StatelessWidget {
                   measure(labelText) +
                           OstinatoSpace.sm +
                           2 * FocusBleed.extent +
-                          math.max(measure(badgeText), 48) <=
+                          math.max(measure(badgeText), kMinInteractiveDimension) <=
                       box.maxWidth;
               return Wrap(
                 alignment: WrapAlignment.spaceBetween,
@@ -135,11 +135,13 @@ class PracticeStripArea extends StatelessWidget {
                                   onTap: c.running ? null : onCalibrate,
                                   // DEN-AE-12: the text stays as it is; only the
                                   // touch area grows to 48 dp (Android) / 44 pt (iOS).
+                                  // kMinInteractiveDimension = 48.0: same touch
+                                  // area as the `fits` badge width above.
                                   child: FocusBleed.inset(
                                     ConstrainedBox(
                                       constraints: const BoxConstraints(
-                                        minWidth: 48,
-                                        minHeight: 48,
+                                        minWidth: kMinInteractiveDimension,
+                                        minHeight: kMinInteractiveDimension,
                                       ),
                                       child: Align(
                                         alignment:
