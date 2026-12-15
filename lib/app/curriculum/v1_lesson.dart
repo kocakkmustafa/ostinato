@@ -6,12 +6,13 @@ import 'package:motion_content/motion_content.dart'
 import '../guitar_journey.dart' show GuitarText;
 
 /// One v1 lesson body (contract: docs/v1-curriculum/00-ders-format-sozlesmesi.md
-/// §2). Source files live in `content/v1/<course>/<id>.json` and are not
-/// bundled yet; `tool/curriculum_lint.py --check` ties each file to its plan
-/// row.
+/// §2). Source files live in `content/v1/<course>/<id>.json`; the `gtr` and
+/// `ear` folders are bundled as assets and read through [V1Lesson.decode]
+/// (the Core lesson envelope), while `tool/curriculum_lint.py --check` ties
+/// each file to its plan row.
 ///
 /// Parsing is strict: unknown or missing keys throw, so a typo in one of the
-/// ~690 files fails a test instead of silently dropping copy.
+/// content files fails a test instead of silently dropping copy.
 final class V1Lesson {
   V1Lesson._({
     required this.id,
