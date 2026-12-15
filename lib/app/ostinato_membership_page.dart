@@ -135,6 +135,7 @@ class OstinatoMembershipPage extends StatefulWidget {
   /// Carries the chosen plan (or restore) across sign-in, which resets the
   /// app's navigation and closes this page; the signed-in shell reopens it.
   final MembershipResume? resume;
+
   /// The app root's single purchase listener (OST-119 b). Null only in tests
   /// and legacy callers: the page then owns a private hub for its lifetime.
   final MembershipPurchaseHub? purchaseHub;
@@ -166,7 +167,19 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   bool _authStreamFailed = false;
   bool _consentRequired = false;
   bool _storeFamilyControls = false;
-  MotionAccountString? _message;
+  MotionAccountString? _messageKey;
+
+  /// The notice under the title. Writing it (even null) ends the OST-189
+  /// conflict notice too, so no reset path can leave a stale conflict behind.
+  MotionAccountString? get _message => _messageKey;
+  set _message(MotionAccountString? value) {
+    _messageKey = value;
+    _conflict = false;
+  }
+
+  /// OST-189: the store purchase is linked to another account. Shown instead
+  /// of any [_message]; it never opens access.
+  bool _conflict = false;
 
   /// Valid-until date of an active membership (OST-077); null = not shown.
   DateTime? _validUntil;
@@ -434,7 +447,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     _localIntent = intent;
     setState(() {
       _openingUserId = widget.account.currentUser!.id;
-        _offers = const [];
+      _offers = const [];
       _message = null;
     });
     await _load();
@@ -460,6 +473,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     if (_busy || _active || _consentRequired || !_sameUser) return;
     setState(() {
       _busy = true;
+      _conflict = false;
       _message = MotionAccountString.openingStore;
     });
     try {
@@ -492,6 +506,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     if (_busy || !_sameUser) return;
     setState(() {
       _busy = true;
+      _conflict = false;
       _message = MotionAccountString.lookingForPurchases;
     });
     try {
@@ -516,28 +531,42 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     if (!mounted || !_sameUser) return;
     final update = outcome.update;
     if (update.kind == StorePurchaseKind.pending) {
-      setState(() => _message = MotionAccountString.waitingStore);
+      setState(() {
+        _conflict = false;
+        _message = MotionAccountString.waitingStore;
+      });
       return;
     }
     if (update.kind == StorePurchaseKind.canceled ||
         update.kind == StorePurchaseKind.failed) {
       setState(() {
         _busy = false;
+        _conflict = false;
         _message = update.kind == StorePurchaseKind.canceled
             ? MotionAccountString.purchaseCanceled
             : MotionAccountString.storePurchaseFailed;
       });
       return;
     }
+    if (outcome.conflict) {
+      setState(() {
+        _busy = false;
+        _message = null;
+        _conflict = true;
+      });
+      return;
+    }
     if (outcome.failed ?? false) {
       setState(() {
         _busy = false;
+        _conflict = false;
         _message = MotionAccountString.verificationUnavailable;
       });
       return;
     }
     setState(() {
       _busy = false;
+      _conflict = false;
       if (outcome.verified != null) {
         _active = true;
         _offers = const [];
@@ -595,9 +624,16 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
           padding: const EdgeInsets.all(20),
           children: [
             if (_busy) const OstinatoBusyBar(),
-            if (_message != null) ...[
+            if (_conflict || _message != null) ...[
               const SizedBox(height: 12),
-              Semantics(liveRegion: true, child: Text(_text(_message!))),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  _conflict
+                      ? uiText(context, MembershipCopy.accountConflict)
+                      : _text(_message!),
+                ),
+              ),
             ],
             if (!_signedOut && !_sameUser)
               Text(_text(MotionAccountString.signInFirst))

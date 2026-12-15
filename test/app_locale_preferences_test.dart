@@ -446,7 +446,8 @@ void main() {
     // OST-205 adds 1 (SettingsCopy.updateRecommended, the "recommended newer version" notice): 11598 + 1 = 11599.
     // OST-080 dilim 3 adds 1 ("Time for another round"): 11599 + 1 = 11600.
     // YENI-20 leftovers prune 2 orphans ("What's inside", the ear-training blurb): 11600 - 2 = 11598.
-    expect(appMessageIds, hasLength(11598));
+    // OST-189 adds 1 (MembershipCopy.accountConflict, "purchase linked to another account"): 11598 + 1 = 11599.
+    expect(appMessageIds, hasLength(11599));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

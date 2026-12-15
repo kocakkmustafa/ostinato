@@ -20,6 +20,11 @@
       "id": "validUntil",
       "en": "Your membership is valid until {v0}.",
       "tr": "Üyeliğin {v0} tarihine kadar geçerli."
+    },
+    {
+      "id": "accountConflict",
+      "en": "This purchase is linked to another account. To use it, sign in with the account you bought it with.",
+      "tr": "Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap."
     }
   ]
 }

@@ -33,10 +33,18 @@ abstract final class MembershipCopy {
     'Üyeliğin {v0} tarihine kadar geçerli.',
   );
 
+  /// OST-189: the server found the store purchase already linked to another
+  /// account (409 `purchase_account_conflict`). Says what to do; opens nothing.
+  static const UiCopy accountConflict = (
+    'This purchase is linked to another account. To use it, sign in with the account you bought it with.',
+    'Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap.',
+  );
+
   static const List<UiCopy> all = [
     signInFirst,
     refundGuide,
     refundLink,
     validUntil,
+    accountConflict,
   ];
 }

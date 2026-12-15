@@ -1940,6 +1940,7 @@ const appMessageIds = <(String, String), String>{
   ("When the voice moved an octave away, I stayed in my own octave.", "Ses bir oktav uzaklaştığında kendi oktavımda kaldım."): "2b14370f420c673a",
   ("Different note, the line drifted low by the last bar.", "Farklı nota: satır son ölçüye doğru alçalmış."): "2b149f2a542c6332",
   ("Replay the pair, then sing do-re and do-mi in your head to compare.", "Çifti yeniden dinle; ardından içinden do-re ve do-mi'yi söyleyip karşılaştır."): "2b14d331df6b5b9c",
+  ("This purchase is linked to another account. To use it, sign in with the account you bought it with.", "Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap."): "2b175f763d778c7d",
   ("E minor and D minor", "Mi minör ve Re minör"): "2b25ae66bae53058",
   ("Sings an original eight-bar vocalise over the accompaniment at ♩=60, changing vowels on held notes while every note stays within 35 cents.", "Özgün sekiz ölçülük bir vokalizi eşlikle ♩=60'ta söyler; tutulan notalarda ünlü değiştirirken her nota 35 cent içinde kalır."): "2b2bf05d7d0f412f",
   ("Syncopation", "Senkop"): "2b34f99526d8f36e",
