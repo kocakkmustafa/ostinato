@@ -2243,6 +2243,11 @@
 "901f32e7a4ef834d":"Co najmniej 5 z 6 odpowiedzi poprawnych.",
 "fb7cdee663aec5b6":"Wszelkie prawa zastrzeżone.",
 "6f982e6b628568d3":"Nie udało się odczytać poprzedniej sesji. Wynik tej sesji nie został zmieniony.",
-"3fc56eaf216c8d44":"Czas na kolejną rundę"
+"3fc56eaf216c8d44":"Czas na kolejną rundę",
+"67aba761f4daa45f":"Ten link do logowania wygasł. Poproś o nowy na stronie konta.",
+"45ea494629882f73":"Tego linku do logowania nie można użyć. Mógł zostać już wykorzystany lub otwarty na innym urządzeniu. Poproś o nowy.",
+"9e29fb99f262aa0f":"Logowanie zostało anulowane lub odmówiono dostępu. Spróbuj ponownie.",
+"b7465c428aa1021c":"Nie udało się dokończyć logowania z tego linku. Spróbuj ponownie.",
+"67ec974e2c083011":"Co najmniej 7 z 8 odpowiedzi poprawnych."
 }
 }

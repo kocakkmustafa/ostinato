@@ -1,0 +1,100 @@
+{
+  "id": "ear-s1-m02-09",
+  "title": {
+    "en": "Contours with closer notes",
+    "tr": "Yakın notalarla kontur"
+  },
+  "goal": {
+    "en": "Chooses the shape of a three-note contour with small moves.",
+    "tr": "Küçük hareketli üç notalık konturun biçimini seçer."
+  },
+  "explanation": [
+    {
+      "en": "Three notes make two moves: from note 1 to note 2, and from note 2 to note 3.",
+      "tr": "Üç nota iki hareket yapar: 1. notadan 2.'ye ve 2. notadan 3.'ye."
+    },
+    {
+      "en": "Some moves are only a half step. Compare each pair of neighbours slowly, and remember that a repeated note is a flat line.",
+      "tr": "Bazı hareketler yalnız yarım adımdır. Komşu iki notayı sırayla yavaşça karşılaştır; tekrar eden notanın düz bir çizgi olduğunu unutma."
+    },
+    {
+      "en": "Judge each move on its own, then pick the shape that matches both.",
+      "tr": "Her hareketi ayrı değerlendir, sonra ikisine de uyan biçimi seç."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Listen to three notes and choose the matching shape: up, down or same for each move.",
+      "tr": "Üç notayı dinle ve uyan biçimi seç: her hareket için yukarı, aşağı ya da aynı."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 8 of 10 answers correct.",
+        "tr": "10 cevabın en az 8'i doğru."
+      },
+      "minCorrect": 8
+    },
+    "drill": {
+      "type": "pitch_direction",
+      "count": 10,
+      "params": {
+        "range": [
+          "C3",
+          "C5"
+        ],
+        "minSemitones": 1,
+        "notes": 3,
+        "allowSame": true
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: the second move was heard the other way round.",
+        "tr": "Farklı cevap: ikinci hareket ters yönde duyuldu."
+      },
+      "fix": {
+        "en": "Replay and compare only notes 2 and 3, as in 'High or low?'.",
+        "tr": "Yeniden dinle ve yalnız 2. ve 3. notayı karşılaştır, 'Yüksek mi alçak mı?' dersindeki gibi."
+      }
+    },
+    {
+      "error": {
+        "en": "Different answer: a repeated note was heard as a move.",
+        "tr": "Farklı cevap: tekrar eden nota hareket gibi duyuldu."
+      },
+      "fix": {
+        "en": "A repeated note is a flat line; listen for whether the pitch changes at all.",
+        "tr": "Tekrar eden nota düz bir çizgidir; perde hiç değişiyor mu, ona kulak ver."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Go back to 'Up, down or same' first; its moves are bigger.",
+    "tr": "Önce 'Yukarı, aşağı, aynı' dersine dön; oradaki hareketler daha büyüktür."
+  },
+  "minutes": 7,
+  "expertPending": true
+}

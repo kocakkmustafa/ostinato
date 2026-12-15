@@ -316,8 +316,9 @@ class ReviewScreenRoute extends StatelessWidget {
                 ),
               ),
               // D14/H-45 (2026-08-16, O-153/O-154): "son oturum" — İLK
-              // oturumda ve okuma henüz çözülmemişken/hata ile bitmişken
-              // hiç ÇİZİLMEZ (bir sayı değil bir kartın YOKLUĞU; H-20
+              // oturumda ve okuma henüz çözülmemişken hiç ÇİZİLMEZ; okuma
+              // hata ile bitmişse (YENİ-32b) kart yerine görünür bir hata
+              // satırı çizilir (bir sayı değil bir kartın YOKLUĞU; H-20
               // dersi: "hiç kayıt yok" ile "kayıt var, sıfır" aynı
               // görünmemeli). `FutureBuilder`: bu kart SONUÇ yüzeyinin
               // doğuşunu BEKLETMEZ, yalnız hazır olunca sonradan belirir.

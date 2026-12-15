@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/services.dart';
 
 import '../../curriculum/v1_lesson.dart';
@@ -342,7 +340,8 @@ final class V1CourseCatalog {
           ..sort();
     final lessons = <V1Lesson>[];
     for (final path in paths) {
-      lessons.add(V1Lesson.fromJson(jsonDecode(await b.loadString(path))));
+      // YENİ-24: through the Core envelope (strict decoder + v1 rules).
+      lessons.add(V1Lesson.decode(Uint8List.sublistView(await b.load(path))));
     }
     return V1CourseCatalog(lessons, course: course);
   }
