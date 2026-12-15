@@ -24,11 +24,13 @@ const _conflictText =
     'This purchase is linked to another account. To use it, sign in with the '
     'account you bought it with.';
 
-String _session() => jsonEncode({
+const _otherUserId = '22222222-2222-2222-2222-222222222222';
+
+String _session([String id = _userId]) => jsonEncode({
   'access_token': 'local-test-token',
   'token_type': 'bearer',
   'user': {
-    'id': _userId,
+    'id': id,
     'aud': 'authenticated',
     'created_at': '2026-09-24T00:00:00Z',
     'app_metadata': <String, dynamic>{},
@@ -110,7 +112,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(prepareRootTranslations);
 
-  Future<String> verifyFails(WidgetTester t, Object error) async {
+  Future<String> verifyFails(
+    WidgetTester t,
+    Object error, {
+    Future<void> Function(SupabaseClient client)? afterNotice,
+  }) async {
     t.view.physicalSize = const Size(390, 2400);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
@@ -137,6 +143,10 @@ void main() {
     await t.pumpAndSettle();
     store.controller.add(_purchased());
     await t.pumpAndSettle();
+    if (afterNotice != null) {
+      await afterNotice(client);
+      await t.pumpAndSettle();
+    }
     final generic = MotionAccountLocalizations.of(
       t.element(find.byType(OstinatoMembershipPage)),
     ).text(MotionAccountString.verificationUnavailable);
@@ -155,6 +165,19 @@ void main() {
     expect(find.text(generic), findsNothing);
     // The plans stay on the page: price and plan are untouched.
     expect(find.textContaining('₺149,99'), findsOneWidget);
+  });
+
+  testWidgets('the conflict notice goes away when the account changes', (
+    t,
+  ) async {
+    final generic = await verifyFails(
+      t,
+      const MotionPurchaseAccountConflict(),
+      afterNotice: (client) =>
+          client.auth.setInitialSession(_session(_otherUserId)),
+    );
+    expect(find.text(_conflictText), findsNothing);
+    expect(find.text(generic), findsNothing);
   });
 
   Future<MembershipPurchaseOutcome> hubOutcome(
