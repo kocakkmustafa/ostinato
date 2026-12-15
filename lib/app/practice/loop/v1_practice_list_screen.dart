@@ -434,7 +434,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                       const <String, V1LessonCheck>{},
                     );
                 final state = V1CourseState(catalog, records, checks);
-                final next = state.next;
+                final next = state.startNext;
                 final nextUnit = next?.unitId;
                 if (nextUnit != null) _expanded.add(nextUnit);
                 return ListView(

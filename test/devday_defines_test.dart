@@ -104,13 +104,11 @@ Map<String, List<File>> _scanScope() {
 }
 
 void main() {
-  test('all four device-day flags are false without a --dart-define', () {
+  test('all three device-day flags are false without a --dart-define', () {
     expect(ostinatoStageHomeEnabled, isFalse);
     expect(ostinatoGhostScreenOpen, isFalse);
     // OST-149: first three minutes now has a device-day define; closed by default.
     expect(ostinatoFirstThreeMinutesOpen, isFalse);
-    // Rust DSP gate (K-87); closed by default, nothing calls the bridge.
-    expect(ostinatoRustDspEnabled, isFalse);
   });
 
   test('each device-day flag is read from its own define, default false', () {
@@ -125,7 +123,6 @@ void main() {
       'ostinatoGhostScreenOpen': 'OSTINATO_DEVDAY_GHOST_SCREEN',
       'ostinatoStageHomeEnabled': 'OSTINATO_DEVDAY_STAGE_HOME',
       'ostinatoFirstThreeMinutesOpen': 'OSTINATO_DEVDAY_FIRST_MINUTES',
-      'ostinatoRustDspEnabled': 'OSTINATO_DEVDAY_RUST_DSP',
     };
     for (final e in pairs.entries) {
       final decl = RegExp(
@@ -135,14 +132,34 @@ void main() {
       expect(
         decl.hasMatch(policy),
         isTrue,
-        reason: '${e.key} must be bool.fromEnvironment(${e.value}) (default false)',
+        reason:
+            '${e.key} must be bool.fromEnvironment(${e.value}) (default false)',
       );
     }
-    // The set of device-day defines in the policy is exactly these four.
+    // The set of device-day defines in the policy is exactly these three.
     final names = RegExp(
       r"'(OSTINATO_DEVDAY_[A-Z_]+)'",
     ).allMatches(policy).map((m) => m.group(1)).toSet();
     expect(names, equals(pairs.values.toSet()));
+  });
+
+  test('K-122: Rust DSP flag and its device-day define are gone from lib/ '
+      'and tool/', () {
+    const needles = <String>[
+      'ostinatoRustDspEnabled',
+      'OSTINATO_DEVDAY_RUST_DSP',
+    ];
+    final hits = <String>[];
+    for (final dir in <String>['lib', 'tool']) {
+      for (final f in _filesUnder(dir, where: _skipBuildDirs)) {
+        final t = _readText(f);
+        if (t == null) continue;
+        for (final n in needles) {
+          if (t.contains(n)) hits.add('${_rel(f)}: $n');
+        }
+      }
+    }
+    expect(hits, isEmpty, reason: 'K-122: flag must not exist in product code');
   });
 
   test('scan scope is not empty and covers known files', () {
