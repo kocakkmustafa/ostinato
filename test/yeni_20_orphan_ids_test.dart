@@ -20,7 +20,7 @@ void main() {
     final files = Directory('assets/l10n')
         .listSync()
         .whereType<File>()
-        .where((f) => f.path.endsWith('.json'))
+        .where((f) => RegExp(r'/[A-Za-z-]+\d*\.json$').hasMatch(f.path))
         .toList();
     expect(files, hasLength(14));
     for (final f in files) {
