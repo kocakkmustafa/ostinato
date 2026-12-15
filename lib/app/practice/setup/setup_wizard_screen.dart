@@ -6,6 +6,7 @@ import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../audio/audio_input_controller.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_check_memory.dart';
 import '../../ui_copy.dart';
@@ -60,7 +61,7 @@ String setupWarningText(BuildContext context, SetupWarning w) => switch (w) {
 };
 
 /// Düğme odak halkası köşesi (OST-098 r2): düğmeler hap biçimli.
-final _pill = BorderRadius.circular(40);
+final _pill = OstinatoRadius.all(OstinatoRadius.pill);
 
 class SetupWizardScreen extends StatefulWidget {
   const SetupWizardScreen({

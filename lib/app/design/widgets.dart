@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show BoxParentData, RenderShiftedBox;
 
 import 'ostinato_theme.dart';
+import 'ostinato_tokens.dart';
 import '../app_theme.dart';
 
 export 'busy.dart';
@@ -343,7 +344,7 @@ class GlassIconButton extends StatelessWidget {
           }
         : icon;
     return FocusRing(
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: OstinatoRadius.all(OstinatoRadius.lg),
       child: SizedBox(
         width: 48,
         height: 48,

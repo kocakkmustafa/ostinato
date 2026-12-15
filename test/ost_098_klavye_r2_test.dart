@@ -86,19 +86,9 @@ bool _focusIn(Finder f) {
   final targets = f.evaluate().toSet();
   if (targets.isEmpty) return false;
   if (targets.contains(ctx)) return true;
-  // Hedef odak düğümünün altındaysa (örn. düğmenin Text'i).
-  var inside = false;
-  void walk(Element e) {
-    if (inside) return;
-    if (targets.contains(e)) {
-      inside = true;
-      return;
-    }
-    e.visitChildren(walk);
-  }
-
-  (ctx as Element).visitChildren(walk);
-  if (inside) return true;
+  // Odak düğümü hedefin İÇİNDE olmalı: hedef, odak bağlamının atası.
+  // Ters yön (hedef odak düğümünün altında) KABUL EDİLMEZ: odak bir
+  // kapsayıcı/scope düğümündeyse sahte geçmesin.
   var hit = false;
   ctx.visitAncestorElements((a) {
     if (targets.contains(a)) {
@@ -263,7 +253,7 @@ final _surfaces = <_Surface>[
       find.byKey(const Key('v1-practice-setup')),
       find.ancestor(
         of: find.byKey(const ValueKey('v1-course-unit-gtr-s1-m01')),
-        matching: find.byType(ExpansionTile),
+        matching: find.byType(ListTile),
       ),
       find.byKey(const Key('v1-practice-gtr-s1-m01-01')),
       find.byKey(const Key('v1-practice-gtr-s1-m01-02')),
@@ -342,6 +332,62 @@ void main() {
     _cue = await CueTextResolver.load();
   });
 
+  testWidgets('ders odaklıyken modül kartında/başlığında halka yok', (t) async {
+    final s = _surfaces[1];
+    await _boot(t, s);
+    final stops = s.stops();
+    final header = stops[2]; // modül başlığı (ListTile)
+    final card = find
+        .ancestor(of: header, matching: find.byType(GlassCard))
+        .first;
+    final headerRect = t.getRect(header.first);
+    final cardRect = t.getRect(card);
+    final base = await _pixels(t);
+
+    // Başlık odaklıyken yalnız başlık halkalı: başlık bandı değişir.
+    for (var i = 0; i < 3; i++) {
+      await _press(t, _tab);
+    }
+    await t.pump(const Duration(milliseconds: 400));
+    expect(_focusIn(header), isTrue, reason: _where());
+    final onHeader = await _pixels(t);
+    expect(
+      _bandChanged(base, onHeader, headerRect),
+      greaterThanOrEqualTo((headerRect.width * 2).floor()),
+      reason: 'başlık odaklıyken başlık halkası yok',
+    );
+    // Başlık odaklıyken kart (tüm dersleri saran) kenarında halka yok:
+    // kartın alt bandı (derslerin altı) değişmez.
+    final cardBottom = Rect.fromLTRB(
+      cardRect.left,
+      cardRect.bottom - 8,
+      cardRect.right,
+      cardRect.bottom,
+    );
+    expect(
+      _bandChanged(base, onHeader, cardBottom),
+      lessThan(cardRect.width.floor()),
+      reason: 'başlık odaklıyken modülün tamamı halkalı',
+    );
+
+    // Ders odaklıyken modül başlığı ve kart kenarında halka yok.
+    await _press(t, _tab);
+    await t.pump(const Duration(milliseconds: 400));
+    expect(_focusIn(stops[3]), isTrue, reason: _where());
+    final onLesson = await _pixels(t);
+    expect(
+      _bandChanged(base, onLesson, headerRect),
+      lessThan(headerRect.width.floor()),
+      reason: 'ders odaklıyken modül başlığında halka yanıyor',
+    );
+    expect(
+      _bandChanged(base, onLesson, cardBottom),
+      lessThan(cardRect.width.floor()),
+      reason: 'ders odaklıyken modül kartı halkalı',
+    );
+    await _cleanup(t);
+  });
+
   for (final s in _surfaces) {
     group(s.name, () {
       testWidgets('Tab odağı beklenen sırada ilerletir', (t) async {
@@ -371,6 +417,22 @@ void main() {
             _focusIn(stops[i - 1]),
             isTrue,
             reason: 'Shift+Tab: durak ${i - 1} beklenirdi, gerçek: ${_where()}',
+          );
+        }
+        // Tek duraklı yüzeyde (kök) yukarıdaki döngü çalışmaz: Shift+Tab
+        // odağı düşürmemeli ve (tek durak) aynı durakta kalmalı/sarmalı.
+        if (stops.length == 1) {
+          expect(_focusIn(stops[0]), isTrue, reason: 'ilk Tab: ${_where()}');
+          await _press(t, _tab, shift: true);
+          expect(
+            FocusManager.instance.primaryFocus,
+            isNotNull,
+            reason: 'Shift+Tab odağı yüzeyden düşürdü',
+          );
+          expect(
+            _focusIn(stops[0]),
+            isTrue,
+            reason: 'Shift+Tab: tek durakta kalınmalı, gerçek: ${_where()}',
           );
         }
         await _cleanup(t);

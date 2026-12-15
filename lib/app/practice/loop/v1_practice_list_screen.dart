@@ -13,6 +13,7 @@ import '../../course/ear_weak_points_store.dart';
 import '../../course/rust_ear_review_scheduler.dart';
 import '../../course_access.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../ostinato_release_policy.dart';
 import '../../screens/settings_copy.dart';
@@ -43,7 +44,7 @@ import 'v1_paywall_copy.dart';
 /// lessons outside the free scope (`ostinatoV1FreeStages`) open only through
 /// the paid-access guard; titles, chips and progress stay readable.
 /// Satır/modül odak halkası köşesi (OST-098 r2).
-final _tileRadius = BorderRadius.circular(16);
+final _tileRadius = OstinatoRadius.all(OstinatoRadius.lg);
 
 class V1PracticeListScreen extends StatefulWidget {
   const V1PracticeListScreen({
@@ -645,51 +646,49 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         padding: EdgeInsets.zero,
         child: Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-          // Halka modülün tamamını sarar (başlık ya da içindeki ders odaklıyken).
-          child: FocusRing(
-            borderRadius: _tileRadius,
-            child: ExpansionTile(
-              key: PageStorageKey('v1-course-unit-${unit.id}'),
-              initiallyExpanded: expanded || _expanded.contains(unit.id),
-              onExpansionChanged: (open) =>
-                  open ? _expanded.add(unit.id) : _expanded.remove(unit.id),
-              leading: Icon(
-                open == V1UnitOpen.locked
-                    ? Icons.lock_outline
-                    : done == total
-                    ? Icons.check_circle
-                    : Icons.menu_book_outlined,
+          // Halka yalnız modül BAŞLIĞINI sarar; içindeki ders odaklıyken
+          // modül halkası yanmaz (iç içe iki halka yok).
+          child: _UnitTile(
+            key: PageStorageKey('v1-course-unit-${unit.id}'),
+            initiallyExpanded: expanded || _expanded.contains(unit.id),
+            onExpansionChanged: (open) =>
+                open ? _expanded.add(unit.id) : _expanded.remove(unit.id),
+            leading: Icon(
+              open == V1UnitOpen.locked
+                  ? Icons.lock_outline
+                  : done == total
+                  ? Icons.check_circle
+                  : Icons.menu_book_outlined,
+            ),
+            title: Text(
+              _unitTitle(context, unit),
+              key: Key('v1-course-unit-${unit.id}'),
+            ),
+            subtitle: Text(
+              line,
+              key: Key('v1-course-unit-status-${unit.id}'),
+              style: monoText(
+                color: open == V1UnitOpen.openNotMeasured
+                    ? palette.warnInk
+                    : null,
               ),
-              title: Text(
-                _unitTitle(context, unit),
-                key: Key('v1-course-unit-${unit.id}'),
-              ),
-              subtitle: Text(
-                line,
-                key: Key('v1-course-unit-status-${unit.id}'),
-                style: monoText(
-                  color: open == V1UnitOpen.openNotMeasured
-                      ? palette.warnInk
-                      : null,
-                ),
-              ),
-              children: [
-                if (open == V1UnitOpen.openNotMeasured)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                    child: Text(
-                      uiText(context, V1CourseCopy.notMeasuredNote),
-                      style: hankenText(
-                        size: 12.5,
-                        color: palette.textMuted,
-                        height: 1.4,
-                      ),
+            ),
+            children: [
+              if (open == V1UnitOpen.openNotMeasured)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: Text(
+                    uiText(context, V1CourseCopy.notMeasuredNote),
+                    style: hankenText(
+                      size: 12.5,
+                      color: palette.textMuted,
+                      height: 1.4,
                     ),
                   ),
-                for (final lesson in unit.lessons)
-                  _tile(context, state, lesson, isNext: lesson.id == nextId),
-              ],
-            ),
+                ),
+              for (final lesson in unit.lessons)
+                _tile(context, state, lesson, isNext: lesson.id == nextId),
+            ],
           ),
         ),
       ),
@@ -968,5 +967,61 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         ),
       );
     },
+  );
+}
+
+/// Modül kartı: açılır başlık + dersler. [FocusRing] yalnız BAŞLIĞI sarar;
+/// gövdedeki ders odaklıyken modül halkası yanmaz (`ExpansionTile` başlığı
+/// dışarıdan sarılamadığı için aynı davranış burada kurulur).
+class _UnitTile extends StatefulWidget {
+  const _UnitTile({
+    super.key,
+    required this.initiallyExpanded,
+    required this.onExpansionChanged,
+    required this.leading,
+    required this.title,
+    required this.subtitle,
+    required this.children,
+  });
+
+  final bool initiallyExpanded;
+  final ValueChanged<bool> onExpansionChanged;
+  final Widget leading;
+  final Widget title;
+  final Widget subtitle;
+  final List<Widget> children;
+
+  @override
+  State<_UnitTile> createState() => _UnitTileState();
+}
+
+class _UnitTileState extends State<_UnitTile> {
+  late bool _open = widget.initiallyExpanded;
+
+  void _toggle() {
+    setState(() => _open = !_open);
+    widget.onExpansionChanged(_open);
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      FocusRing(
+        borderRadius: _tileRadius,
+        child: ListTile(
+          leading: widget.leading,
+          title: widget.title,
+          subtitle: widget.subtitle,
+          trailing: AnimatedRotation(
+            turns: _open ? 0.5 : 0,
+            duration: OstinatoMotion.base,
+            child: const Icon(Icons.expand_more),
+          ),
+          onTap: _toggle,
+        ),
+      ),
+      if (_open) Column(children: widget.children),
+    ],
   );
 }

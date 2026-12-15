@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../ui_copy.dart';
 import 'tuner_check_memory.dart';
@@ -111,7 +112,7 @@ class _SessionTuningGateCardState extends State<SessionTuningGateCard> {
               runSpacing: 4,
               children: [
                 FocusRing(
-                  borderRadius: BorderRadius.circular(40),
+                  borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
                   child: FilledButton(
                     key: const Key('session-tuning-gate-tune'),
                     onPressed: widget.onTune == null
@@ -122,7 +123,7 @@ class _SessionTuningGateCardState extends State<SessionTuningGateCard> {
                 ),
                 if (state != SessionTuningGateState.continued)
                   FocusRing(
-                    borderRadius: BorderRadius.circular(40),
+                    borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
                     child: TextButton(
                       key: const Key('session-tuning-gate-continue'),
                       onPressed: _memory.continueWithoutTuning,
