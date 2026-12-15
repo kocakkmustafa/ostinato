@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../app_locale.dart';
 import '../app_theme.dart';
 import '../curriculum/v1_lesson.dart';
 import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../drill/drill_screen.dart';
 import '../practice/loop/practice_loop_screen.dart';
 import '../practice/loop/practice_outcome.dart';
@@ -51,6 +53,7 @@ class TestFlowScreen extends StatefulWidget {
 
 class _TestFlowScreenState extends State<TestFlowScreen> {
   Map<int, TestSectionResult>? _results;
+  bool _loadFailed = false;
 
   List<V1TestSection> get _parts => widget.lesson.practice.sections;
 
@@ -61,9 +64,51 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   }
 
   Future<void> _load() async {
-    final r = await widget.store.load(widget.lesson.id);
-    if (mounted) setState(() => _results = r);
+    try {
+      final r = await widget.store.load(widget.lesson.id);
+      if (mounted) {
+        setState(() {
+          _results = r;
+          _loadFailed = false;
+        });
+      }
+    } on Object {
+      // Corrupt file or unknown schemaVersion: show an error view instead of
+      // an endless busy indicator. Nothing is written back.
+      if (mounted) setState(() => _loadFailed = true);
+    }
   }
+
+  void _retryLoad() {
+    setState(() => _loadFailed = false);
+    unawaited(_load());
+  }
+
+  Widget _loadError(BuildContext context) => Center(
+    key: const Key('test-flow-load-error'),
+    child: Padding(
+      padding: const EdgeInsets.all(OstinatoSpace.xl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            localized(
+              context,
+              'Your practice could not be loaded.',
+              'Çalışman yüklenemedi.',
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: OstinatoSpace.md),
+          OutlinedButton(
+            key: const Key('test-flow-load-retry'),
+            onPressed: _retryLoad,
+            child: Text(localized(context, 'Retry', 'Yeniden dene')),
+          ),
+        ],
+      ),
+    ),
+  );
 
   bool _passed(int i) => _results?[i]?.passed ?? false;
 
@@ -132,7 +177,9 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       appBar: AppBar(title: _fitTitle(widget.lesson.title.of(context))),
       body: SafeArea(
         child: results == null
-            ? const Center(child: OstinatoBusy())
+            ? (_loadFailed
+                  ? _loadError(context)
+                  : const Center(child: OstinatoBusy()))
             : ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
