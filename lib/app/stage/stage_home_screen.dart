@@ -9,6 +9,8 @@ import '../course_access.dart';
 import '../design/busy.dart';
 import '../design/glass_layer.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
+import '../design/widgets.dart' show FocusRing;
 import '../ostinato_release_policy.dart';
 import '../practice/loop/metronome_beat_view.dart';
 import '../practice/loop/practice_loop_screen.dart';
@@ -1302,14 +1304,17 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     Widget handle(String key, UiCopy label, StageHandle h) => Expanded(
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
-        child: OutlinedButton(
-          key: Key(key),
-          focusNode: _handleFocus[h],
-          onPressed: _busy ? null : () => _tapHandle(h),
-          child: Text(
-            uiText(context, label),
-            textAlign: TextAlign.center,
-            style: hankenText(size: 14, weight: FontWeight.w500),
+        child: FocusRing(
+          borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
+          child: OutlinedButton(
+            key: Key(key),
+            focusNode: _handleFocus[h],
+            onPressed: _busy ? null : () => _tapHandle(h),
+            child: Text(
+              uiText(context, label),
+              textAlign: TextAlign.center,
+              style: hankenText(size: 14, weight: FontWeight.w500),
+            ),
           ),
         ),
       ),
