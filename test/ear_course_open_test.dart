@@ -57,9 +57,9 @@ void main() {
     ear = await V1CourseCatalog.load(course: 'ear');
   });
 
-  test('bundled: 60 ear lessons in two levels; level 1 is free', () async {
+  test('bundled: 65 ear lessons in two levels; level 1 is free', () async {
     expect(ear.course, 'ear');
-    expect(ear.lessons, hasLength(62));
+    expect(ear.lessons, hasLength(67));
     expect([for (final l in ear.levels) l.level], [1, 2]);
     expect(ear.units.first.requiredGateIds, isEmpty);
     // Level 2 opens after the level-1 test.
@@ -68,7 +68,7 @@ void main() {
       for (final l in ear.lessons)
         if (isFreeV1Lesson(l.id, paidFeaturesAvailable: true)) l.id,
     ];
-    expect(free, hasLength(31));
+    expect(free, hasLength(34));
     expect(free.every((id) => id.startsWith('ear-s1-')), isTrue);
     // The guitar catalog is unchanged by the course parameter.
     final gtr = await V1CourseCatalog.load();
