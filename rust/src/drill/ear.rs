@@ -10,12 +10,35 @@
 //!   `drill_generator.dart:1372-1409`, adlar `:512-514`.
 //!   Ritim karşılaştırması (`tempo_compare`) bu derste yok; yapılmadı.
 
-use super::{DrillError, Question};
+use super::{generate_distinct, shuffled_options, DrillError, Question};
 
 /// Nota adı (`C3`, `F#4`, `Bb2`) → MIDI (C4 = 60).
 pub fn note_to_midi(name: &str) -> Result<i32, DrillError> {
-    let _ = name;
-    Err(DrillError::UnknownValue(String::new()))
+    let bad = || DrillError::UnknownValue(name.to_string());
+    let mut chars = name.chars();
+    let pc = match chars.next() {
+        Some('C') => 0,
+        Some('D') => 2,
+        Some('E') => 4,
+        Some('F') => 5,
+        Some('G') => 7,
+        Some('A') => 9,
+        Some('B') => 11,
+        _ => return Err(bad()),
+    };
+    let rest = chars.as_str();
+    let (accidental, octave) = match rest.strip_prefix('#') {
+        Some(o) => (1, o),
+        None => match rest.strip_prefix('b') {
+            Some(o) => (-1, o),
+            None => (0, rest),
+        },
+    };
+    let octave: i32 = octave.parse().map_err(|_| bad())?;
+    if !(-1..=9).contains(&octave) {
+        return Err(bad());
+    }
+    Ok((octave + 1) * 12 + pc + accidental)
 }
 
 pub fn pitch_direction_pair(
@@ -25,14 +48,83 @@ pub fn pitch_direction_pair(
     high: &str,
     min_semitones: u32,
 ) -> Result<Vec<Question>, DrillError> {
-    let _ = (seed, count, low, high, min_semitones);
-    Ok(Vec::new())
+    let lo = note_to_midi(low)?;
+    let hi = note_to_midi(high)?;
+    let min = i32::try_from(min_semitones).map_err(|_| DrillError::BadRange)?;
+    if lo > hi || min < 1 {
+        return Err(DrillError::BadRange);
+    }
+    // Dart `pitchDirection`: adım `min..=12` yarım ses, aralık içinde, iki yönde.
+    let moves = |from: i32| -> Vec<i32> {
+        let mut v = Vec::new();
+        for d in min..=12 {
+            if from + d <= hi {
+                v.push(d);
+            }
+            if from - d >= lo {
+                v.push(-d);
+            }
+        }
+        v
+    };
+    let starts: Vec<i32> = (lo..=hi).filter(|n| !moves(*n).is_empty()).collect();
+    if starts.is_empty() {
+        return Err(DrillError::BadRange);
+    }
+    generate_distinct(seed, count, |rng| {
+        let first = starts.get(rng.below(starts.len())).copied().unwrap_or(lo);
+        let options = moves(first);
+        let step = options
+            .get(rng.below(options.len()))
+            .copied()
+            .unwrap_or(min);
+        let second = first + step;
+        Ok(Question {
+            kind: "pitch_direction",
+            values: vec![first.to_string(), second.to_string()],
+            options: vec!["higher".to_string(), "lower".to_string()],
+            answer: if step > 0 { "higher" } else { "lower" }.to_string(),
+        })
+    })
 }
 
 pub fn bar_symbols(seed: u64, count: usize, set: &[&str]) -> Result<Vec<Question>, DrillError> {
-    let _ = (seed, count, set);
-    Ok(Vec::new())
+    if set.is_empty() {
+        return Err(DrillError::EmptyParam("set"));
+    }
+    if let Some(bad) = set.iter().find(|s| !BAR_SET.contains(s)) {
+        return Err(DrillError::UnknownValue((*bad).to_string()));
+    }
+    let names: Vec<String> = set
+        .iter()
+        .filter(|s| **s != BEATS)
+        .map(|s| (*s).to_string())
+        .collect();
+    if names.len() == 1 {
+        return Err(DrillError::TooFewOptions);
+    }
+    let beats_pool: Vec<String> = ["2", "3", "4", "6"].map(String::from).to_vec();
+    generate_distinct(seed, count, |rng| {
+        let symbol = set.get(rng.below(set.len())).copied().unwrap_or(BEATS);
+        if symbol == BEATS {
+            return Ok(Question {
+                kind: "beats_in_bar",
+                values: Vec::new(),
+                options: shuffled_options(rng, "4", &beats_pool),
+                answer: "4".to_string(),
+            });
+        }
+        Ok(Question {
+            kind: "staff_symbol",
+            values: vec![symbol.to_string()],
+            options: shuffled_options(rng, symbol, &names),
+            answer: symbol.to_string(),
+        })
+    })
 }
+
+const BEATS: &str = "beats_in_bar_4_4";
+const BAR_SET: [&str; 4] = ["bar_line", "double_bar_line", "time_signature_4_4", BEATS];
 
 #[cfg(test)]
 mod tests {

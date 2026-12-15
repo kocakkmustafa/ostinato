@@ -6,7 +6,7 @@
 //! `chordQuality` (`lib/app/drill/drill_generator.dart:999`) bu görünümü
 //! henüz desteklemez (`supportsDrill`, `:339-345`).
 
-use super::{DrillError, Question};
+use super::{generate_distinct, shuffled_options, DrillError, Question};
 
 /// `roman_numeral` görünümü: anahtar + derece gösterilir, nitelik sorulur.
 pub fn triad_quality_roman(
@@ -16,8 +16,50 @@ pub fn triad_quality_roman(
     keys: &[&str],
     degrees: &[&str],
 ) -> Result<Vec<Question>, DrillError> {
-    let _ = (seed, count, qualities, keys, degrees);
-    Ok(Vec::new())
+    if qualities.is_empty() {
+        return Err(DrillError::EmptyParam("qualities"));
+    }
+    if keys.is_empty() {
+        return Err(DrillError::EmptyParam("keys"));
+    }
+    if degrees.is_empty() {
+        return Err(DrillError::EmptyParam("degrees"));
+    }
+    if qualities.len() < 2 {
+        return Err(DrillError::TooFewOptions);
+    }
+    let mut asked: Vec<(&str, &str)> = Vec::new();
+    for d in degrees {
+        let quality = diatonic_quality(d)?;
+        if !qualities.contains(&quality) {
+            return Err(DrillError::UnknownValue(quality.to_string()));
+        }
+        asked.push((d, quality));
+    }
+    let all: Vec<String> = qualities.iter().map(|q| (*q).to_string()).collect();
+    generate_distinct(seed, count, |rng| {
+        let key = keys.get(rng.below(keys.len())).copied().unwrap_or("");
+        let (degree, quality) = asked
+            .get(rng.below(asked.len()))
+            .copied()
+            .unwrap_or(("", ""));
+        Ok(Question {
+            kind: "triad_quality_roman",
+            values: vec![key.to_string(), degree.to_string()],
+            options: shuffled_options(rng, quality, &all),
+            answer: quality.to_string(),
+        })
+    })
+}
+
+/// Majör dizi diyatonik üçlü niteliği (büyük harf = majör, küçük = minör/azalmış).
+fn diatonic_quality(degree: &str) -> Result<&'static str, DrillError> {
+    match degree {
+        "I" | "IV" | "V" => Ok("major"),
+        "ii" | "iii" | "vi" => Ok("minor"),
+        "vii" => Ok("diminished"),
+        other => Err(DrillError::UnknownValue(other.to_string())),
+    }
 }
 
 #[cfg(test)]

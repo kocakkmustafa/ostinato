@@ -12,16 +12,39 @@ impl SplitMix64 {
     }
 
     pub fn next_u64(&mut self) -> u64 {
-        self.state
+        self.state = self.state.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = self.state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
     }
 
     /// `0..n` aralığında bir sayı; `n == 0` için 0.
-    pub fn below(&mut self, _n: usize) -> usize {
-        0
+    pub fn below(&mut self, n: usize) -> usize {
+        if n == 0 {
+            return 0;
+        }
+        let n64 = n as u64;
+        // Modulo yanlılığını atmak için kalan bölgedeki değerler yeniden çekilir.
+        let limit = (u64::MAX / n64) * n64;
+        loop {
+            let x = self.next_u64();
+            if x < limit {
+                return (x % n64) as usize;
+            }
+        }
     }
 
     /// Fisher-Yates karıştırma.
-    pub fn shuffle<T>(&mut self, _items: &mut [T]) {}
+    pub fn shuffle<T>(&mut self, items: &mut [T]) {
+        let len = items.len();
+        for i in (1..len).rev() {
+            let j = self.below(i + 1);
+            if j <= i && i < len {
+                items.swap(i, j);
+            }
+        }
+    }
 }
 
 #[cfg(test)]

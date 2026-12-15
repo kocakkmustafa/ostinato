@@ -58,19 +58,35 @@ where
 {
     let mut rng = SplitMix64::new(seed);
     let mut out: Vec<Question> = Vec::new();
-    let _ = &mut make;
-    let _ = &mut rng;
-    let _ = count;
-    out.clear();
+    while out.len() < count {
+        let mut q = make(&mut rng)?;
+        // Havuz küçükse (hep aynı soru çıkabilir) birkaç denemeden sonra kabul edilir.
+        for _ in 0..8 {
+            let same = out
+                .last()
+                .is_some_and(|p| p.kind == q.kind && p.values == q.values);
+            if !same {
+                break;
+            }
+            q = make(&mut rng)?;
+        }
+        out.push(q);
+    }
     Ok(out)
 }
 
 /// `answer` ile `distractors`tan karıştırılmış, benzersiz seçenek listesi.
 pub(crate) fn shuffled_options(
-    _rng: &mut SplitMix64,
+    rng: &mut SplitMix64,
     answer: &str,
     distractors: &[String],
 ) -> Vec<String> {
-    let _ = distractors;
-    vec![answer.to_string()]
+    let mut options = vec![answer.to_string()];
+    for d in distractors {
+        if !options.contains(d) {
+            options.push(d.clone());
+        }
+    }
+    rng.shuffle(&mut options);
+    options
 }

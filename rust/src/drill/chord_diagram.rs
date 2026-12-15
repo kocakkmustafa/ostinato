@@ -5,15 +5,34 @@
 //! gösterilen akorun kendisidir, seçenekler içeriğin akor listesidir.
 //! Dart karşılığı yok (`_supportedSets`, `drill_generator.dart:314-325`).
 
-use super::{DrillError, Question};
+use super::{generate_distinct, shuffled_options, DrillError, Question};
 
 pub fn open_chord_names(
     seed: u64,
     count: usize,
     chords: &[&str],
 ) -> Result<Vec<Question>, DrillError> {
-    let _ = (seed, count, chords);
-    Ok(Vec::new())
+    if chords.is_empty() {
+        return Err(DrillError::EmptyParam("chords"));
+    }
+    for (i, c) in chords.iter().enumerate() {
+        if chords.iter().take(i).any(|p| p == c) {
+            return Err(DrillError::Duplicate((*c).to_string()));
+        }
+    }
+    if chords.len() < 2 {
+        return Err(DrillError::TooFewOptions);
+    }
+    generate_distinct(seed, count, |rng| {
+        let chord = chords.get(rng.below(chords.len())).copied().unwrap_or("");
+        let others: Vec<String> = chords.iter().map(|c| (*c).to_string()).collect();
+        Ok(Question {
+            kind: "open_chord_names",
+            values: vec![chord.to_string()],
+            options: shuffled_options(rng, chord, &others),
+            answer: chord.to_string(),
+        })
+    })
 }
 
 #[cfg(test)]
