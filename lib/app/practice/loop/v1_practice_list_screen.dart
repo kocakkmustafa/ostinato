@@ -1035,9 +1035,7 @@ class _UnitTileState extends State<_UnitTile> {
               subtitle: widget.subtitle,
               trailing: AnimatedRotation(
                 turns: _open ? 0.5 : 0,
-                duration: MediaQuery.disableAnimationsOf(context)
-                    ? Duration.zero
-                    : OstinatoMotion.base,
+                duration: motionDuration(context, OstinatoMotion.base),
                 child: const Icon(Icons.expand_more),
               ),
               onTap: _toggle,
