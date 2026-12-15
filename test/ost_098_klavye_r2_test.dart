@@ -582,6 +582,54 @@ void main() {
       handle.dispose();
     });
 
+    testWidgets(
+      'kapatılan sıradaki-ders modülü yeniden kurulunca kapalı kalır',
+      (t) async {
+        await _size(t, const Size(420, 1000));
+        final show = ValueNotifier<bool>(true);
+        addTearDown(show.dispose);
+        await t.pumpWidget(
+          practiceHost(
+            ValueListenableBuilder<bool>(
+              valueListenable: show,
+              builder: (_, on, _) => on
+                  ? V1PracticeListScreen(
+                      catalog: Future.value(_catalog()),
+                      progressFactory: (_) => Mem05f(),
+                      checksFactory: (_) => Checks05f(),
+                      setupStore: MemorySetupProfileStore(),
+                      openSetup: (_) async {},
+                      paidFeaturesAvailable: false,
+                    )
+                  : const SizedBox(),
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        expect(
+          lesson,
+          findsOneWidget,
+          reason: 'sıradaki ders modülü açık başlar',
+        );
+        await t.tap(title);
+        await t.pumpAndSettle();
+        expect(lesson, findsNothing);
+        // Listeyi ağaçtan düşür (aynı PageStorage altında), sonra yeniden kur.
+        show.value = false;
+        await t.pumpAndSettle();
+        expect(title, findsNothing, reason: 'başlık ağaçtan düşmüş olmalı');
+        show.value = true;
+        await t.pumpAndSettle();
+        expect(title, findsOneWidget);
+        expect(
+          lesson,
+          findsNothing,
+          reason: 'kullanıcının kapatma seçimi korunur',
+        );
+        await _cleanup(t);
+      },
+    );
+
     testWidgets('disableAnimations: ok tek karede son açıda', (t) async {
       t.platformDispatcher.accessibilityFeaturesTestValue =
           const FakeAccessibilityFeatures(disableAnimations: true);
