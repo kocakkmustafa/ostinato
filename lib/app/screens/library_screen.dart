@@ -20,6 +20,7 @@ import '../practice/loop/practice_progress_store.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_practice_list_screen.dart';
 import '../retention/weekly_goal.dart';
+import '../recommended_update.dart';
 import '../ui_copy.dart';
 import 'course_screen.dart';
 import 'instrument_screen.dart';
@@ -61,7 +62,7 @@ class LibraryScreen extends StatelessWidget {
       body: DecoratedBox(
         decoration: BoxDecoration(
           gradient: RadialGradient(
-            center: Alignment(-0.7, -1),
+            center: AlignmentDirectional(-0.7, -1),
             radius: 1.2,
             colors: <Color>[
               OstinatoPalette.of(context).voice.chip.withValues(alpha: .55),
@@ -87,8 +88,8 @@ class LibraryScreen extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(9),
                               gradient: const LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
+                                begin: AlignmentDirectional.topStart,
+                                end: AlignmentDirectional.bottomEnd,
                                 colors: OstinatoColors.brandSpectrum,
                               ),
                             ),
@@ -120,6 +121,7 @@ class LibraryScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 20),
+                const RecommendedUpdateBanner(),
                 GlassCard(
                   borderRadius: 18,
                   padding: const EdgeInsets.symmetric(

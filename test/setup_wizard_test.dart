@@ -40,6 +40,20 @@ final class _Progress implements V1PracticeProgress {
   }) async => V1PracticeRecord(lessonId: id).withRun(s, DateTime.utc(2026));
 }
 
+final class _CountingStore implements SetupProfileStore {
+  final MemorySetupProfileStore inner = MemorySetupProfileStore();
+  int loads = 0;
+  @override
+  Future<SetupProfile> load() {
+    loads++;
+    return inner.load();
+  }
+
+  @override
+  Future<SetupProfile> update(SetupProfile Function(SetupProfile) change) =>
+      inner.update(change);
+}
+
 AudioInputController _audio() => AudioInputController(
   channel: FakeAudioCaptureChannel(),
   requestMicrophonePermission: () async => PermissionStatus.granted,
@@ -89,6 +103,34 @@ void main() {
     expect(p.tuningStep!.state, SetupStepState.skipped);
     expect(p.latency, isEmpty);
   });
+
+  testWidgets(
+    'summary step loads the profile once, however often it rebuilds',
+    (tester) async {
+      _tall(tester);
+      final store = _CountingStore();
+      Widget host() => practiceHost(
+        SetupWizardScreen(
+          store: store,
+          audioFactory: _audio,
+          environment: const _Probe(AudioEnvironment.unknown),
+        ),
+      );
+      await tester.pumpWidget(host());
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 4; i++) {
+        await tester.tap(find.byKey(const Key('setup-skip')));
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('Done'), findsWidgets);
+      for (var i = 0; i < 3; i++) {
+        await tester.pumpWidget(host());
+        await tester.pumpAndSettle();
+      }
+      expect(store.loads, 1);
+      expect(find.textContaining('skipped'), findsWidgets);
+    },
+  );
 
   testWidgets('iOS warnings: one line each, only when detected (Turkish)', (
     tester,
@@ -230,11 +272,7 @@ void main() {
       tester,
     ) async {
       expect(lesson('gtr-s1-m01-04').practice.tempo, isNull);
-      await pump(
-        tester,
-        MemorySetupProfileStore(),
-        lessonId: 'gtr-s1-m01-04',
-      );
+      await pump(tester, MemorySetupProfileStore(), lessonId: 'gtr-s1-m01-04');
       expect(find.byKey(const Key('practice-calibration-badge')), findsNothing);
     });
 

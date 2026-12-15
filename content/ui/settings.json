@@ -55,6 +55,11 @@
       "id": "progressNewerVersion",
       "en": "Your saved progress was written by a newer version of the app, so this version does not show it and does not save new progress. Your saved file is left as it is.",
       "tr": "Kayıtlı ilerlemen uygulamanın daha yeni bir sürümü tarafından yazılmış; bu sürüm onu göstermiyor ve yeni ilerlemeni kaydetmiyor. Kayıtlı dosyan olduğu gibi duruyor."
+    },
+    {
+      "id": "updateRecommended",
+      "en": "A new version is available. We recommend updating the app. You can keep using it as before.",
+      "tr": "Yeni bir sürüm var; uygulamayı güncellemeni öneririz. Eskisi gibi kullanmaya devam edebilirsin."
     }
   ]
 }

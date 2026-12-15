@@ -14,6 +14,7 @@ import 'membership_resume.dart';
 import 'ostinato_release_policy.dart';
 import 'parental_consent/purchase_rule.dart';
 import 'practice/loop/v1_paywall_copy.dart';
+import 'recommended_update.dart';
 import 'ui_copy.dart';
 
 /// The Ostinato plans this build sells: one subscription, monthly and yearly.
@@ -279,6 +280,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         return;
       }
       final status = await widget.account.membershipStatus();
+      RecommendedUpdateNotice.consider(status);
       if (!mounted || !_sameUser) return;
       final offers = status.active
           ? const <StoreProductRef>[]

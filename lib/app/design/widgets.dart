@@ -31,7 +31,7 @@ class GlassCard extends StatelessWidget {
 
   final Widget child;
   final List<Color>? gradientColors;
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
   final double borderRadius;
 
   @override
@@ -44,8 +44,8 @@ class GlassCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: radius,
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
             colors:
                 gradientColors ??
                 [
@@ -285,7 +285,7 @@ class HorizontalBandTrack extends StatelessWidget {
                 ),
               ),
               Positioned(
-                left: x(lowDeg),
+                left: x(lowDeg), // fiziksel-yön: ölçek ekseni soldan sağa
                 top: 0,
                 bottom: 0,
                 width: (x(highDeg) - x(lowDeg)).clamp(2, c.maxWidth),
@@ -299,6 +299,7 @@ class HorizontalBandTrack extends StatelessWidget {
               if (youDeg != null)
                 Positioned(
                   key: const Key('you-marker'),
+                  // fiziksel-yön: ölçek ekseni soldan sağa
                   left: (x(youDeg!) - 1.5).clamp(0, c.maxWidth - 3),
                   top: -4,
                   bottom: -4,
