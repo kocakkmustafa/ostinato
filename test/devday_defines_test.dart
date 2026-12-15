@@ -145,6 +145,25 @@ void main() {
     expect(names, equals(pairs.values.toSet()));
   });
 
+  test('K-122: Rust DSP flag and its device-day define are gone from lib/ '
+      'and tool/', () {
+    const needles = <String>[
+      'ostinatoRustDspEnabled',
+      'OSTINATO_DEVDAY_RUST_DSP',
+    ];
+    final hits = <String>[];
+    for (final dir in <String>['lib', 'tool']) {
+      for (final f in _filesUnder(dir, where: _skipBuildDirs)) {
+        final t = _readText(f);
+        if (t == null) continue;
+        for (final n in needles) {
+          if (t.contains(n)) hits.add('${_rel(f)}: $n');
+        }
+      }
+    }
+    expect(hits, isEmpty, reason: 'K-122: flag must not exist in product code');
+  });
+
   test('scan scope is not empty and covers known files', () {
     final scope = _scanScope();
     final workflows = scope['workflows']!.map(_rel).toList();
