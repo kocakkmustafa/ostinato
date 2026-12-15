@@ -31,10 +31,10 @@ final class AuthCallbackFailureNotice extends StatelessWidget {
     fit: StackFit.expand,
     children: [
       child,
-      Positioned(
+      PositionedDirectional(
         top: 0,
-        left: 0,
-        right: 0,
+        start: 0,
+        end: 0,
         child: ValueListenableBuilder<MotionAuthCallbackFailure?>(
           valueListenable: failure,
           builder: (context, value, _) => value == null
