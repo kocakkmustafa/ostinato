@@ -152,11 +152,19 @@ void main() {
                 .cast<Map<String, dynamic>>())
           if (i['kind'] == 'file') i,
       ];
+      // R4 dilim 1: tuner i16 girdileri `tuner.inputs` altında.
+      final tunerFiles = [
+        for (final i
+            in ((committed['tuner'] as Map<String, dynamic>)['inputs'] as List)
+                .cast<Map<String, dynamic>>())
+          if (i['kind'] == 'file') i,
+      ];
       final listed = [
         for (final f
             in (committed['files'] as List).cast<Map<String, dynamic>>())
           f['path'] as String,
         for (final i in onsetFiles) i['file'] as String,
+        for (final i in tunerFiles) i['file'] as String,
       ]..sort();
       expect(g.files.keys.toList()..sort(), listed);
       if (!samePlatform) {
@@ -172,7 +180,10 @@ void main() {
         for (final f
             in (committed['files'] as List).cast<Map<String, dynamic>>())
           (f['path'] as String, f['sha256'] as String),
-        for (final i in onsetFiles) (i['file'] as String, i['sha256File'] as String),
+        for (final i in onsetFiles)
+          (i['file'] as String, i['sha256File'] as String),
+        for (final i in tunerFiles)
+          (i['file'] as String, i['sha256File'] as String),
       ]) {
         expect(sha256Hex(g.files[path]!), sha, reason: path);
         final onDisk = File('rust/parity/golden/$path').readAsBytesSync();

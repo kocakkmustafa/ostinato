@@ -12,4 +12,5 @@ pub mod gate;
 pub mod onset;
 pub mod onset_cache;
 pub mod pitch_source;
+pub mod precise_tuner;
 pub mod yin;
