@@ -46,7 +46,13 @@ void main() {
   test('a file that breaks a Core envelope rule throws ContentException', () {
     expect(
       () => V1Lesson.decode(bytes({...source(), 'note': 'x'})),
-      throwsA(isA<ContentException>()),
+      throwsA(
+        isA<ContentException>().having(
+          (e) => e.error.code,
+          'code',
+          ContentErrorCode.schema,
+        ),
+      ),
     );
   });
 
@@ -55,7 +61,16 @@ void main() {
       test('decode rejects it, fromJson accepts it as absent: $key', () {
         final json = {...source(), key: null};
         // Core envelope path: the strict decoder refuses it.
-        expect(() => V1Lesson.decode(bytes(json)), throwsA(anything));
+        expect(
+          () => V1Lesson.decode(bytes(json)),
+          throwsA(
+            isA<ContentException>().having(
+              (e) => e.error.code,
+              'code',
+              ContentErrorCode.schema,
+            ),
+          ),
+        );
         // Plain path: null is read as "not set".
         final lesson = V1Lesson.fromJson(json);
         expect(key == 'repertoire' ? lesson.repertoire : lesson.legacy, isNull);
