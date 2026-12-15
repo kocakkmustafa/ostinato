@@ -83,7 +83,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: DecoratedBox(
         decoration: BoxDecoration(
           gradient: RadialGradient(
-            center: Alignment(-0.7, -1),
+            center: AlignmentDirectional(-0.7, -1),
             radius: 1.2,
             colors: <Color>[
               OstinatoPalette.of(context).voice.chip.withValues(alpha: .55),
