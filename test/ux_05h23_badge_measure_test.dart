@@ -33,7 +33,11 @@ void main() {
   final lesson = V1Lesson.fromJson(
     jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync()),
   );
-  for (final size in <Size>[const Size(360, 640), const Size(390, 844)]) {
+  for (final size in <Size>[
+    const Size(360, 640),
+    const Size(390, 844),
+    const Size(900, 900),
+  ]) {
     for (final scale in <double>[1.0, 2.0]) {
       testWidgets('rozet olcusu ${size.width.toInt()}x${size.height.toInt()} '
           'yazi $scale', (t) async {
@@ -95,6 +99,18 @@ void main() {
           expect(t.getRect(label).right, lessThanOrEqualTo(size.width));
         }
         expect(t.getRect(badge).right, lessThanOrEqualTo(size.width));
+        if (scale == 1.0 && size.width >= 600) {
+          // Geniş ekranda eskisi gibi tek satır: rozet etiketin yanında.
+          expect(
+            t.getCenter(badge).dy,
+            closeTo(t.getCenter(label).dy, 1.0),
+            reason: 'genis ekranda rozet etiketle ayni satirda',
+          );
+        }
+        if (scale == 1.0 && size.width >= 600) {
+          // Geniş ekranda rozet görünür alanda.
+          expect(t.getRect(badge).bottom, lessThanOrEqualTo(size.height));
+        }
       });
     }
   }
