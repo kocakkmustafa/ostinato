@@ -91,7 +91,7 @@ class OstinatoBusyBar extends StatelessWidget {
             color: scheme.primary.withValues(alpha: .24),
           ),
           child: Align(
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: FractionallySizedBox(
               widthFactor: .4,
               child: ColoredBox(

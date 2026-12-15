@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:bbca27d6-7159-5955-bcb5-310b009bf4bc",
+ "serialNumber": "urn:uuid:f1e1cbe3-2955-5f88-9a3d-341e44088c16",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "3ee0bc4a377e3f02d5cffe771757a539dc023308c90411ca22a3ffde631a7164"
+    "value": "f9ad171d8f2ed91c78079f1200732fe238aadb8b63eac1f09b687f34b78f840b"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -620,10 +620,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/code_assets@1.2.1",
+   "bom-ref": "pkg:pub/code_assets@2.2.0",
    "name": "code_assets",
-   "version": "1.2.1",
-   "purl": "pkg:pub/code_assets@1.2.1",
+   "version": "2.2.0",
+   "purl": "pkg:pub/code_assets@2.2.0",
    "scope": "required",
    "properties": [
     {
@@ -642,7 +642,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "bf394f466ba9205f1812a0433b392d6af280f155f56651eda7c18cc32ed493b8"
+     "content": "1ef22a0be3af9370bd9481ac76db114db92bfe75d5ca2b2d7bc911764478a4d9"
     }
    ],
    "licenses": [
@@ -1682,10 +1682,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/hooks@2.0.2",
+   "bom-ref": "pkg:pub/hooks@2.2.0",
    "name": "hooks",
-   "version": "2.0.2",
-   "purl": "pkg:pub/hooks@2.0.2",
+   "version": "2.2.0",
+   "purl": "pkg:pub/hooks@2.2.0",
    "scope": "required",
    "properties": [
     {
@@ -1704,7 +1704,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "9a62a50b50b769a737bc0a8ff381f333529df3ab746b2f6b02e83760231455ba"
+     "content": "eaac480a35ec0814146c2c48d96aaa829e0e44a7662c88ae84c9edf4bc35651f"
     }
    ],
    "licenses": [
@@ -2684,10 +2684,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/native_toolchain_rust@1.0.4+0",
+   "bom-ref": "pkg:pub/native_toolchain_rust@1.1.2",
    "name": "native_toolchain_rust",
-   "version": "1.0.4+0",
-   "purl": "pkg:pub/native_toolchain_rust@1.0.4+0",
+   "version": "1.1.2",
+   "purl": "pkg:pub/native_toolchain_rust@1.1.2",
    "scope": "required",
    "properties": [
     {
@@ -2706,7 +2706,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "faa57d2258a3b0fd2a634054f54e4496c9fcbd971977e7d2b7e6916d56892857"
+     "content": "4ebc247bc86c687e7f1a3eaff359cba9d9f9e6fcb9305da04c0c51dd2c751064"
     }
    ],
    "licenses": [
@@ -2719,10 +2719,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/objective_c@9.5.0",
+   "bom-ref": "pkg:pub/objective_c@9.6.4",
    "name": "objective_c",
-   "version": "9.5.0",
-   "purl": "pkg:pub/objective_c@9.5.0",
+   "version": "9.6.4",
+   "purl": "pkg:pub/objective_c@9.6.4",
    "scope": "required",
    "properties": [
     {
@@ -2741,7 +2741,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "b7fb95a6d9a4f009edd63dc5ac69f07420b23a16161c6dd8660290b59c602e8e"
+     "content": "c965d264fd4b0b4dd402dce9d049b70656bf98d3ca108b9bc55d2544ceadbe5e"
     }
    ],
    "licenses": [
@@ -3649,10 +3649,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/record_use@0.6.0",
+   "bom-ref": "pkg:pub/record_use@1.1.1",
    "name": "record_use",
-   "version": "0.6.0",
-   "purl": "pkg:pub/record_use@0.6.0",
+   "version": "1.1.1",
+   "purl": "pkg:pub/record_use@1.1.1",
    "scope": "required",
    "properties": [
     {
@@ -3671,7 +3671,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "2551bd8eecfe95d14ae75f6021ad0248be5c27f138c2ec12fcb52b500b3ba1ed"
+     "content": "1cb8564af8d43b464294411db9217f5ec04891c6f22ee2c32d73ae05e88a6bd2"
     }
    ],
    "licenses": [

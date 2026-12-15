@@ -2963,6 +2963,7 @@ const appMessageIds = <(String, String), String>{
   ("Finger 1 lay straight, just behind the fret.", "1. parmak düz ve perdenin hemen arkasında durdu."): "41da79d0cdafeb1f",
   ("F pentascale", "Fa pentaskal"): "41db35fc58f7aca5",
   ("Parallel thirds above", "Üstten paralel üçlüler"): "41e14ae6290e1308",
+  ("A new version is available. We recommend updating the app. You can keep using it as before.", "Yeni bir sürüm var; uygulamayı güncellemeni öneririz. Eskisi gibi kullanmaya devam edebilirsin."): "41e71290bb713fbe",
   ("Melody and bass often start together. Pluck them as one pinch, but give the finger more weight than the thumb.", "Melodi ve bas çoğu zaman birlikte başlar. Onları tek bir çimdik gibi çek, ama parmağa başparmaktan daha çok ağırlık ver."): "41e884b2e6b7858c",
   ("Right hand D4 to D6: 1-2-3-1-2-3-4, 1-2-3-1-2-3-4-5. Finger 3 plays each F♯ and finger 4 plays each C♯.", "Sağ el Re4'ten Re6'ya: 1-2-3-1-2-3-4, 1-2-3-1-2-3-4-5. Her Fa♯ notasını 3. parmak, her Do♯ notasını 4. parmak çalar."): "41efa5bca29d3ef5",
   ("Play root-fifth-octave first (C3 G3 C4 G3), then replace the octave with the tenth.", "Önce kök-beşli-oktav çal (Do3 Sol3 Do4 Sol3), sonra oktavın yerine onluyu koy."): "41f07c05ca702dea",

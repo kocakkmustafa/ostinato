@@ -83,8 +83,15 @@ abstract final class SettingsCopy {
     progressNewerVersion,
   ];
 
+  /// OST-205: advisory notice when the server recommends a newer version.
+  static const UiCopy updateRecommended = (
+    'A new version is available. We recommend updating the app. You can keep using it as before.',
+    'Yeni bir sürüm var; uygulamayı güncellemeni öneririz. Eskisi gibi kullanmaya devam edebilirsin.',
+  );
+
   static const List<UiCopy> all = [
     micBody,
+    updateRecommended,
     expertReviewPending,
     aboutPosture,
     ...progressCopy,

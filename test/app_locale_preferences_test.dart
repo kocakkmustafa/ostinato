@@ -443,8 +443,9 @@ void main() {
     // OST-076 adds 1 (the license page "All rights reserved." line): 11531 + 1 = 11532; YENİ-32b adds 1 more: 11533.
     // OST-094 adds 4 (sign-in link failure notice: expired, invalid, access denied, unknown): 11533 + 4 = 11537.
     // YENI-26 wave 1: 10 ear lessons (S1 M01 +1, M02 +2, M03 +1, M04 +2; S2 M05 +2, M07 +2) add 61 text pairs: 11537 + 61 = 11598.
-    // OST-080 dilim 3 adds 1 ("Time for another round"): 11598 + 1 = 11599.
-    expect(appMessageIds, hasLength(11599));
+    // OST-205 adds 1 (SettingsCopy.updateRecommended, the "recommended newer version" notice): 11598 + 1 = 11599.
+    // OST-080 dilim 3 adds 1 ("Time for another round"): 11599 + 1 = 11600.
+    expect(appMessageIds, hasLength(11600));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

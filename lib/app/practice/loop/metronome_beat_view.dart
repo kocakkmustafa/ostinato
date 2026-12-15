@@ -47,7 +47,7 @@ class MetronomeBeatView extends StatelessWidget {
           children: [
             if (state.inCountIn && active)
               Padding(
-                padding: const EdgeInsets.only(right: 10),
+                padding: const EdgeInsetsDirectional.only(end: 10),
                 child: Text(
                   '${state.countInRemaining}',
                   key: const Key('metronome-count-in'),
