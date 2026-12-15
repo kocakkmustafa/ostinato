@@ -3,8 +3,6 @@
 // Bu test bileşim kökünü taklit eder: bayrağı `lib/app`ten KENDİSİ okur ve
 // seçiciye parametre olarak verir (testin `lib/app` okuması serbesttir).
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart'
-    show ostinatoRustDspEnabled;
 import 'package:ostinato/src/dsp/audio_analyzer.dart';
 import 'package:ostinato/src/dsp/rust_audio_analyzer.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
@@ -56,17 +54,13 @@ void main() {
   );
 
   test(
-    'bileşim kökü taklidi: bayrak kapalı → Dart, fabrika/yükleyici 0',
+    'bileşim kökü taklidi: rustEnabled kapalı → Dart, fabrika/yükleyici 0',
     () async {
-      // Varsayılan derlemede bayrak kapalıdır (S1 sabotajı bunu `true` yapar).
-      expect(
-        ostinatoRustDspEnabled,
-        isFalse,
-        reason: 'OSTINATO_DEVDAY_RUST_DSP yalnız cihaz-günü profilinde açılır',
-      );
+      // K-122: ürün bayrağı yok; Rust yalnız `rustEnabled: true` ile (parity
+      // testleri ve geliştirici aracı) seçilir, varsayılan Dart'tır.
       var factoryCalls = 0;
       final a = selectAudioAnalyzer(
-        rustEnabled: ostinatoRustDspEnabled,
+        rustEnabled: false,
         rustFactory: (dart) {
           factoryCalls++;
           return RustAudioAnalyzer(fallback: dart);
