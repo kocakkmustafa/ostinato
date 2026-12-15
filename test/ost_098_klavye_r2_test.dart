@@ -551,4 +551,53 @@ void main() {
       });
     }
   });
+
+  group('modül başlığı: açık/kapalı semantiği ve azaltılmış hareket', () {
+    final title = find.byKey(const ValueKey('v1-course-unit-gtr-s1-m01'));
+    final lesson = find.byKey(const Key('v1-practice-gtr-s1-m01-01'));
+
+    testWidgets('ekran okuyucu expanded durumunu duyurur', (t) async {
+      final handle = t.ensureSemantics();
+      final s = _surfaces[1];
+      await _boot(t, s);
+      final startsOpen = lesson.evaluate().isNotEmpty;
+      expect(
+        t.getSemantics(title).flagsCollection.isExpanded.toBoolOrNull(),
+        startsOpen,
+      );
+      await t.tap(title);
+      await t.pumpAndSettle();
+      expect(lesson.evaluate().isNotEmpty, !startsOpen);
+      expect(
+        t.getSemantics(title).flagsCollection.isExpanded.toBoolOrNull(),
+        !startsOpen,
+      );
+      await t.tap(title);
+      await t.pumpAndSettle();
+      expect(
+        t.getSemantics(title).flagsCollection.isExpanded.toBoolOrNull(),
+        startsOpen,
+      );
+      await _cleanup(t);
+      handle.dispose();
+    });
+
+    testWidgets('disableAnimations: ok tek karede son açıda', (t) async {
+      t.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      final s = _surfaces[1];
+      await _boot(t, s);
+      final arrow = find.descendant(
+        of: find.ancestor(of: title, matching: find.byType(ListTile)),
+        matching: find.byType(RotationTransition),
+      );
+      double turns() => t.widget<RotationTransition>(arrow).turns.value;
+      final before = turns();
+      await t.tap(title);
+      await t.pump();
+      expect(turns(), before == 0.5 ? 0.0 : 0.5);
+      await _cleanup(t);
+    });
+  });
 }
