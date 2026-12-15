@@ -1004,24 +1004,39 @@ class _UnitTileState extends State<_UnitTile> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      FocusRing(
-        borderRadius: _tileRadius,
-        child: ListTile(
-          leading: widget.leading,
-          title: widget.title,
-          subtitle: widget.subtitle,
-          trailing: AnimatedRotation(
-            turns: _open ? 0.5 : 0,
-            duration: OstinatoMotion.base,
-            child: const Icon(Icons.expand_more),
+  Widget build(BuildContext context) {
+    final loc = MaterialLocalizations.of(context);
+    // ExpansionTile ile aynı: açıkken başlık ve ikonlar primary renk.
+    final accent = _open ? Theme.of(context).colorScheme.primary : null;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FocusRing(
+          borderRadius: _tileRadius,
+          child: Semantics(
+            expanded: _open,
+            onTapHint: _open
+                ? loc.expandedIconTapHint
+                : loc.collapsedIconTapHint,
+            child: ListTile(
+              textColor: accent,
+              iconColor: accent,
+              leading: widget.leading,
+              title: widget.title,
+              subtitle: widget.subtitle,
+              trailing: AnimatedRotation(
+                turns: _open ? 0.5 : 0,
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : OstinatoMotion.base,
+                child: const Icon(Icons.expand_more),
+              ),
+              onTap: _toggle,
+            ),
           ),
-          onTap: _toggle,
         ),
-      ),
-      if (_open) Column(children: widget.children),
-    ],
-  );
+        if (_open) Column(children: widget.children),
+      ],
+    );
+  }
 }
