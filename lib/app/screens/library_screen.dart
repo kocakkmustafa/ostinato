@@ -20,6 +20,7 @@ import '../practice/loop/practice_progress_store.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_practice_list_screen.dart';
 import '../retention/weekly_goal.dart';
+import '../recommended_update.dart';
 import '../ui_copy.dart';
 import 'course_screen.dart';
 import 'instrument_screen.dart';
@@ -120,6 +121,7 @@ class LibraryScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 20),
+                const RecommendedUpdateBanner(),
                 GlassCard(
                   borderRadius: 18,
                   padding: const EdgeInsets.symmetric(

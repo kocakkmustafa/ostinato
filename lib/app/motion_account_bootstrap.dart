@@ -26,6 +26,7 @@ import 'ostinato_membership_page.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
 import 'parental_consent/consent_token_store.dart';
+import 'recommended_update.dart';
 import 'parental_consent/parental_consent_controller.dart';
 import 'parental_consent/parental_consent_page.dart';
 import 'ownership_guarded_account_client.dart';
@@ -410,7 +411,7 @@ Future<void> _verifyInBackground(
 ) async {
   try {
     // Fresh answers are reused; a stale one asks the server and renews it.
-    await account.membershipStatus();
+    RecommendedUpdateNotice.consider(await account.membershipStatus());
   } on Object catch (error) {
     if (_isDefiniteRefusal(error) && account.currentUser?.id == userId) {
       // The server answered "no / not you" - that is not "unreachable". The
