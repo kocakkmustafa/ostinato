@@ -167,7 +167,15 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   bool _authStreamFailed = false;
   bool _consentRequired = false;
   bool _storeFamilyControls = false;
-  MotionAccountString? _message;
+  MotionAccountString? _messageKey;
+
+  /// The notice under the title. Writing it (even null) ends the OST-189
+  /// conflict notice too, so no reset path can leave a stale conflict behind.
+  MotionAccountString? get _message => _messageKey;
+  set _message(MotionAccountString? value) {
+    _messageKey = value;
+    _conflict = false;
+  }
 
   /// OST-189: the store purchase is linked to another account. Shown instead
   /// of any [_message]; it never opens access.
@@ -543,8 +551,8 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     if (outcome.conflict) {
       setState(() {
         _busy = false;
-        _conflict = true;
         _message = null;
+        _conflict = true;
       });
       return;
     }
@@ -616,15 +624,16 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
           padding: const EdgeInsets.all(20),
           children: [
             if (_busy) const OstinatoBusyBar(),
-            if (_conflict) ...[
+            if (_conflict || _message != null) ...[
               const SizedBox(height: 12),
               Semantics(
                 liveRegion: true,
-                child: Text(uiText(context, MembershipCopy.accountConflict)),
+                child: Text(
+                  _conflict
+                      ? uiText(context, MembershipCopy.accountConflict)
+                      : _text(_message!),
+                ),
               ),
-            ] else if (_message != null) ...[
-              const SizedBox(height: 12),
-              Semantics(liveRegion: true, child: Text(_text(_message!))),
             ],
             if (!_signedOut && !_sameUser)
               Text(_text(MotionAccountString.signInFirst))
