@@ -11,9 +11,9 @@
 
 ---
 
-## S1 — Duymak ve okumak (31)
+## S1 — Duymak ve okumak (34)
 
-### M01 Vuruş ve tempo / Pulse and tempo (7)
+### M01 Vuruş ve tempo / Pulse and tempo (8)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -24,6 +24,7 @@
 | ear-s1-m01-05 | Quarters and eighths by clapping / Alkışla dörtlük ve sekizlik | İki süreyi alkışla ayırır | 4 ölçü · ♩=70 | M | A3 | KL | — |
 | ear-s1-m01-06 | Pulse checkpoint / Vuruş geçişi | Tempo ve ritmi alkışla tutar | 3 tempo + 4 ölçü ritim · geçiş | M! | A3 | KL | — |
 | ear-s1-m01-07 | Close tempos / Yakın tempolar | Küçük bir tempo değişimini duyar. | Hızı birbirine yakın iki parçayı dinle ve seç: daha hızlı, daha yavaş ya da aynı. | D | A0 | — | — |
+| ear-s1-m01-08 | Faster or slower? Two choices / Hızlı mı yavaş mı? İki seçenek | İlk parça dakikada 60 ile 100 vuruş arasında başlarken hızlıyı yavaştan ayırt eder. | İki parçayı dinle ve seç: daha hızlı ya da daha yavaş. İkisi asla aynı değildir. | D | A0 | — | — |
 
 ### M02 Yüksek, alçak ve perde eşleştirme / High, low and pitch matching (9)
 
@@ -39,7 +40,7 @@
 | ear-s1-m02-08 | High or low, closer pairs / Yüksek mi alçak mı, yakın çiftler | Birbirine yakın olsa da iki sesten hangisinin daha yüksek olduğunu bulur. | İki notayı dinle; bazıları yalnız yarım ses arayla durur. Hangisinin daha yüksek olduğunu seç: birincisi mi, ikincisi mi? | D | A0 | — | — |
 | ear-s1-m02-09 | Contours with closer notes / Yakın notalarla kontur | Küçük hareketli üç notalık konturun biçimini seçer. | Üç notayı dinle ve uyan biçimi seç: her hareket için yukarı, aşağı ya da aynı. | D | A0 | — | — |
 
-### M03 Ritim okuma I / Rhythm reading I (7)
+### M03 Ritim okuma I / Rhythm reading I (8)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -50,8 +51,9 @@
 | ear-s1-m03-05 | Three-four / Üç dörtlük | 3/4 satırı alkışlar | 4 ölçü · ♩=80 | M | A3 | KL | — |
 | ear-s1-m03-06 | Rhythm-reading checkpoint / Ritim okuma geçişi | Görülmemiş satırları alkışlar | 4 görülmemiş 2 ölçü · ♩=70 · geçiş | M! | A3 | KL | — |
 | ear-s1-m03-07 | Reading bar symbols / Ölçü işaretlerini okumak | Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır. | Portede vurgulanan işarete bak ve adını seç: ölçü çizgisi, çift çizgi ya da ölçü sayısı. | D | A0 | — | — |
+| ear-s1-m03-08 | Bar symbols and beats in a bar / Ölçü işaretleri ve ölçüdeki vuruşlar | Ölçü çizgisini, çift çizgiyi ve ölçü sayısını adlandırır; 4/4'lük bir ölçüde kaç vuruş olduğunu söyler. | Porteye bak ve cevapla: vurgulanan işaretin adını seç ya da 4/4'lük her ölçüde kaç vuruş olduğunu seç. | D | A0 | — | — |
 
-### M04 Porte ve anahtarlar / Staff and clefs (7)
+### M04 Porte ve anahtarlar / Staff and clefs (8)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -62,6 +64,7 @@
 | ear-s1-m04-05 | Note-reading speed check / Nota okuma hız kontrolü | Notaları hızlı ve doğru adlandırır | D: 20 nota, nota başına ≤3 sn, ≥%90 | D | A0 | — | — |
 | ear-s1-m04-06 | Both clefs mixed / İki anahtar karışık | Sol ve fa anahtarındaki notaları karışık sırayla okur. | Her notaya bak, anahtarını kontrol et ve adını seç. Sol ve fa anahtarı karışık gelir. | D | A0 | — | — |
 | ear-s1-m04-07 | Notes in the spaces / Aralıklardaki notalar | Notanın hangi aralıkta durduğunu adlandırır. | Notaya bak ve hangi aralıkta durduğunu seç. | D | A0 | — | — |
+| ear-s1-m04-08 | Notes on the lines / Çizgilerdeki notalar | Notanın hangi çizgide durduğunu adlandırır. | Notaya bak ve hangi çizgide durduğunu seç. | D | A0 | — | — |
 
 ### S1 seviye testi
 
@@ -71,7 +74,7 @@
 
 ---
 
-## S2 — Gam, aralık ve dikte (31)
+## S2 — Gam, aralık ve dikte (33)
 
 ### M05 Majör gam ve solfej / Major scale and solfège (8)
 
@@ -99,7 +102,7 @@
 | ear-s2-m06-07 | Interval checkpoint / Aralık geçişi | Aralıkları duyar ve söyler | D 12 soru + 8 söyleme · geçiş | M! | A5 | — | — |
 | ear-s2-m06-08 | Hearing P4 and m3 / T4 ve K3'ü duymak | Tam dörtlüyü küçük üçlüden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
-### M07 Ritim dikte / Rhythm dictation (7)
+### M07 Ritim dikte / Rhythm dictation (8)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -110,8 +113,9 @@
 | ear-s2-m07-05 | Clap back from memory / Hafızadan geri alkışla | İki ölçülük ritmi duyup geri alkışlar | 6 ritim · ♩=70 | M | A3 | KL | — |
 | ear-s2-m07-06 | Dotted quarter in two bars / İki ölçüde noktalı dörtlük | Duyduğu noktalı dörtlüklü iki ölçülük ritmi yazar. | Noktalı dörtlüklü her iki ölçülük ritmi dinle ve nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
 | ear-s2-m07-07 | Ties in two bars / İki ölçüde bağlar | Duyduğu bağlı iki ölçülük ritmi yazar. | Her iki ölçülük ritmi dinle ve bağlarıyla birlikte nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
+| ear-s2-m07-08 | Dotted quarter in one bar / Bir ölçüde noktalı dörtlük | Duyduğu noktalı dörtlüklü bir ölçülük ritmi yazar. | Noktalı dörtlüklü her bir ölçülük ritmi dinle ve nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
 
-### M08 Akor ve tonaliteye giriş / Chords and keys (7)
+### M08 Akor ve tonaliteye giriş / Chords and keys (8)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -122,6 +126,7 @@
 | ear-s2-m08-05 | Sight-sing four bars / Dört ölçü deşifre | Basamaklı 4 ölçüyü porteden söyler | 4 görülmemiş satır · ♩=60 | M | A3+A5 | KL | — |
 | ear-s2-m08-06 | Musicianship checkpoint / Müzisyenlik geçişi | Dikte, tanıma ve deşifreyi birleştirir | D 6 soru + 2 dikte + 4 ölçü deşifre · geçiş | M! | A3+A5 | KL | — |
 | ear-s2-m08-07 | Major, minor or dominant seventh? / Majör mü, minör mü, dominant 7'li mi? | Majör, minör ve dominant 7'li akorları kulaktan ayırt eder. | Akoru dinle ve seç: majör mü, minör mü, dominant 7'li mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
+| ear-s2-m08-08 | Key signatures in the bass clef / Fa anahtarında donanımlar | Fa anahtarında yazılan donanıma bakarak tonu bulur: Do, Sol ya da Fa majör. | Fa anahtarındaki donanıma bak ve tonu seç: Do, Sol ya da Fa majör. | D | A0 | — | — |
 
 ### S2 seviye testi
 
