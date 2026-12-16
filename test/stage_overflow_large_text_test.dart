@@ -2,8 +2,6 @@
 // not overflow, in no state the stage can be in, and Play must be reachable:
 // after a scroll its centre is inside the screen and a tap on it is delivered
 // (the run starts). No layout report is set aside here.
-import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,7 +10,6 @@ import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/course_access.dart';
-import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
@@ -141,9 +138,10 @@ Future<void> _boot(
 }
 
 Future<void> _tapPlay(WidgetTester t) async {
-  final play = find.byKey(const Key('practice-start'), skipOffstage: false);
+  final play = find.byKey(const Key('practice-start'));
   await t.ensureVisible(play);
   await t.pump();
+  _expectReachable(t, 'Play after a scroll');
   await t.tap(play);
   await t.pump();
   await t.pump();
@@ -151,11 +149,23 @@ Future<void> _tapPlay(WidgetTester t) async {
 
 /// Play's centre is inside the screen.
 void _expectReachable(WidgetTester t, String why) {
-  final c = t.getCenter(
-    find.byKey(const Key('practice-start'), skipOffstage: false),
-  );
+  final c = t.getCenter(find.byKey(const Key('practice-start')));
   expect(c.dx, inInclusiveRange(0, _phone.width), reason: '$why: x');
   expect(c.dy, inInclusiveRange(0, _phone.height), reason: '$why: y');
+}
+
+Future<void> _openShelf(WidgetTester t) async {
+  final toggle = find.byKey(const Key('stage-shelf-toggle'));
+  await t.ensureVisible(toggle);
+  await t.pump();
+  await t.tap(toggle);
+  await t.pump();
+  await t.pump(const Duration(milliseconds: 500));
+  expect(
+    find.byIcon(Icons.expand_more),
+    findsOneWidget,
+    reason: 'the shelf is open',
+  );
 }
 
 void main() {
@@ -225,7 +235,7 @@ void main() {
     'tool shelf open': (t, s) async {
       final rig = Rig05f();
       await _boot(t, rig, catalog, scale: s);
-      await t.tap(find.byKey(const Key('stage-shelf-toggle')));
+      await _openShelf(t);
       await t.pump();
       await t.pump(const Duration(milliseconds: 500));
       return rig;
@@ -240,7 +250,7 @@ void main() {
             find.byKey(const Key('stage-listening-off')).evaluate().isNotEmpty,
         'the microphone off banner',
       );
-      await t.tap(find.byKey(const Key('stage-shelf-toggle')));
+      await _openShelf(t);
       await t.pump();
       await t.pump(const Duration(milliseconds: 500));
       return rig;
@@ -260,7 +270,6 @@ void main() {
           final why = 'x$scale ${entry.key}';
           final before = rig.permissionCalls;
           await _tapPlay(t);
-          _expectReachable(t, why);
           // A delivered tap on Play asks for the microphone.
           await pumpUntilTrue(
             t,
