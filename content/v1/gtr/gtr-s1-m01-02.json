@@ -73,8 +73,8 @@
     {
       "error": { "en": "I can't see.", "tr": "Göremedim." },
       "fix": {
-        "en": "Move the phone back until your head, the guitar and your feet are in the frame, and turn on a light in front of you.",
-        "tr": "Başın, gitar ve ayakların kadraja girene kadar telefonu geri al ve önündeki ışığı aç."
+        "en": "Move the phone back until your shoulders and hips are in the frame, and turn on a light in front of you.",
+        "tr": "Omuzların ve kalçaların kadraja girene kadar telefonu geri al ve önündeki ışığı aç."
       }
     }
   ],
