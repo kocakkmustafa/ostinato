@@ -90,8 +90,8 @@
     {
       "error": { "en": "In the mirror: the hands are out of the frame.", "tr": "Aynada: eller kadrajın dışında." },
       "fix": {
-        "en": "Bring the phone closer so both hands and the neck fill the frame, with light in front of you.",
-        "tr": "Telefonu iki elin ve sap kadrajı dolduracak kadar yaklaştır; ışık önünde olsun."
+        "en": "Move or turn the phone until both hands and the neck are in the frame, with light in front of you.",
+        "tr": "İki elin ve sap kadraja girene kadar telefonu hareket ettir ya da döndür; ışık önünde olsun."
       }
     }
   ],
