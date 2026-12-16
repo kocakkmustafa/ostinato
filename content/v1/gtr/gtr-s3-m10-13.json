@@ -1,0 +1,104 @@
+{
+  "id": "gtr-s3-m10-13",
+  "title": {
+    "en": "Slow riff: muted, open, stopped",
+    "tr": "Yavaş riff: kısık, açık, durak"
+  },
+  "goal": {
+    "en": "Plays an original eight-bar riff at ♩=80 that joins palm-muted eighths, open chords and stops.",
+    "tr": "Palm mute sekizliklerini, açık akorları ve durakları birleştiren özgün sekiz ölçülük riff'i ♩=80'de çalar."
+  },
+  "explanation": [
+    {
+      "en": "This riff joins three skills of this module at a slower tempo than the checkpoint: muted eighths, open chords and stops.",
+      "tr": "Bu riff, modülün üç becerisini geçişten daha yavaş bir tempoda birleştirir: kısık sekizlikler, açık akorlar ve duraklar."
+    },
+    {
+      "en": "Bars 1–4: palm-muted E5 eighths, opened up for the held A5 in bar 2 and G5 in bar 4.",
+      "tr": "1–4. ölçüler: palm mute E5 sekizlikler; 2. ölçüde tutulan A5 ve 4. ölçüde tutulan G5 için açılır."
+    },
+    {
+      "en": "Bars 5–6: two eighths and a stop, twice per bar. Silence every string at each stop.",
+      "tr": "5–6. ölçüler: her ölçüde iki kez iki sekizlik ve bir durak. Her durakta bütün telleri sustur."
+    },
+    {
+      "en": "Bars 7–8: muted E5 eighths, then D5 and C5 quarters and a last E5 before the rest.",
+      "tr": "7–8. ölçüler: kısık E5 sekizlikler, sonra D5 ve C5 dörtlükleri ve susun önünde son bir E5."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [
+      "SE"
+    ],
+    "brief": {
+      "en": "The original eight bars at ♩=80 and ♩=60, with a bass and drum loop that leaves the stops open.",
+      "tr": "Özgün sekiz ölçü, ♩=80 ve ♩=60; durakları boş bırakan bas ve davul döngüsüyle."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "M"
+    ],
+    "engineSteps": [
+      "A3",
+      "A4"
+    ],
+    "task": {
+      "en": "Play the eight-bar riff with the accompaniment, all downstrokes. Start at ♩=70 and move up to ♩=80. Headphones help the microphone hear only your guitar.",
+      "tr": "Sekiz ölçülük riff'i eşlikle çal, hepsi aşağı pena. ♩=70'te başla, ♩=80'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+    },
+    "sequence": "4/4: E5 ee ee ee ee | E5 ee ee A5 h | E5 ee ee ee ee | E5 ee ee G5 h | E5 ee qr G5 ee qr | A5 ee qr G5 ee qr | E5 ee ee ee ee | D5 q C5 q E5 q qr",
+    "tempo": {
+      "open": 70,
+      "target": 80
+    },
+    "pass": {
+      "levelDefault": true
+    }
+  },
+  "fallback": "selfCheck",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Correct, but late.",
+        "tr": "Doğru, ama geç."
+      },
+      "fix": {
+        "en": "Late where the sections change, at bars 3, 5 and 7. Plan the next shape during the last beat of the bar before.",
+        "tr": "Bölüm değişimlerinde, 3., 5. ve 7. ölçüde geç. Sonraki şekli bir önceki ölçünün son vuruşunda planla."
+      }
+    },
+    {
+      "error": {
+        "en": "Different: sound still heard during the rest.",
+        "tr": "Farklı: susta ses hâlâ duyuldu."
+      },
+      "fix": {
+        "en": "Loop bars 5–6 alone at ♩=60. Ease the fretting fingers and bring the palm down at each stop.",
+        "tr": "♩=60'ta yalnız 5–6. ölçüleri döngüle. Her durakta sol el parmaklarını gevşet ve avucu tellere indir."
+      }
+    },
+    {
+      "error": {
+        "en": "Couldn't hear.",
+        "tr": "Duyamadım."
+      },
+      "fix": {
+        "en": "Lower the accompaniment or use headphones.",
+        "tr": "Eşliğin sesini kıs ya da kulaklık kullan."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Practise two bars at a time at ♩=60, then join them in fours.",
+    "tr": "İkişer ölçüyü ♩=60'ta ayrı çalış, sonra dörderli birleştir."
+  },
+  "minutes": 12,
+  "expertPending": true
+}
