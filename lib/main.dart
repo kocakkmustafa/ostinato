@@ -15,6 +15,7 @@ import 'app/design/app_scope.dart';
 import 'app/design/busy.dart';
 import 'app/app_theme.dart';
 import 'app/design/ostinato_theme.dart' show ostinatoAppBuilder;
+import 'app/design/ostinato_tokens.dart';
 import 'app/membership_resume.dart';
 import 'app/app_theme_preferences.dart';
 import 'app/onboarding_store.dart';
@@ -249,7 +250,7 @@ class _OstinatoAppState extends State<OstinatoApp> {
               builder: (errorContext) => Scaffold(
                 body: Center(
                   child: Padding(
-                    padding: const EdgeInsets.all(24),
+                    padding: const EdgeInsets.all(OstinatoSpace.xl),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
@@ -262,7 +263,7 @@ class _OstinatoAppState extends State<OstinatoApp> {
                           key: const Key('ostinato-content-load-failure'),
                           textAlign: TextAlign.center,
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: OstinatoSpace.md),
                         Text(
                           localized(
                             errorContext,

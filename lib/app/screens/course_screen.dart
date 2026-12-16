@@ -5,6 +5,7 @@ import '../content.dart';
 import '../app_locale.dart';
 import '../catalog_copy_tr.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import 'lesson_demo_screen.dart';
 import 'lesson_locked_screen.dart';
@@ -84,7 +85,7 @@ class CourseScreenRoute extends StatelessWidget {
                 catalogName(context, course.id, course.displayName),
                 key: const Key('course-title'),
                 style: hankenText(
-                  size: 28,
+                  size: OstinatoType.display,
                   weight: FontWeight.w600,
                   height: 1.1,
                 ),
@@ -99,7 +100,7 @@ class CourseScreenRoute extends StatelessWidget {
                   color: OstinatoPalette.of(context).textBody,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Text(
                 courseMetadata(
                   context,
@@ -119,7 +120,7 @@ class CourseScreenRoute extends StatelessWidget {
                     hue: hue,
                   ),
                 ),
-              const SizedBox(height: 8),
+              const SizedBox(height: OstinatoSpace.sm),
               Text(
                 localized(
                   context,
@@ -127,7 +128,7 @@ class CourseScreenRoute extends StatelessWidget {
                   'Kilitli dersler bilerek gösterilir. Kilidin nedeni geçemediğin bir eşik değil, eksik olan ölçümün adıdır.',
                 ),
                 style: hankenText(
-                  size: 12,
+                  size: OstinatoType.caption,
                   color: OstinatoPalette.of(context).textFaint,
                 ),
               ),
@@ -202,7 +203,10 @@ class _LessonRow extends StatelessWidget {
           ).push(MaterialPageRoute<void>(builder: (_) => screen));
         },
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+          padding: const EdgeInsets.symmetric(
+            horizontal: OstinatoSpace.lg,
+            vertical: 15,
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
             color: bg,
@@ -230,7 +234,7 @@ class _LessonRow extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 9,
-                      vertical: 4,
+                      vertical: OstinatoSpace.xs,
                     ),
                     decoration: BoxDecoration(
                       color: chipBg,
@@ -260,7 +264,7 @@ class _LessonRow extends StatelessWidget {
                         ),
                       },
                       style: monoText(
-                        size: 12,
+                        size: OstinatoType.caption,
                         color: chipFg,
                         letterSpacing: .07,
                       ),

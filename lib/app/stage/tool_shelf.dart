@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_theme.dart';
 import '../bidi_notation.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../practice/loop/metronome_beat_view.dart';
 import '../practice/loop/practice_session_controller.dart';
@@ -77,14 +78,16 @@ class ToolShelf extends StatelessWidget {
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 48),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: OstinatoSpace.lg,
+                    ),
                     child: Row(
                       children: <Widget>[
                         Expanded(
                           child: Text(
                             uiText(context, StageCopy.tools),
                             style: hankenText(
-                              size: 14,
+                              size: OstinatoType.body,
                               weight: FontWeight.w500,
                             ),
                           ),
@@ -112,7 +115,9 @@ class ToolShelf extends StatelessWidget {
               ),
               SwitchListTile(
                 key: const Key('stage-pin-metronome'),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: OstinatoSpace.lg,
+                ),
                 dense: true,
                 title: Text(uiText(context, StageCopy.pinMetronome)),
                 value: pinned,
@@ -142,7 +147,7 @@ class ToolShelf extends StatelessWidget {
                         SwitchListTile(
                           key: const Key('stage-loop'),
                           contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16,
+                            horizontal: OstinatoSpace.lg,
                           ),
                           dense: true,
                           title: Text(uiText(context, StageCopy.loop)),
@@ -161,7 +166,9 @@ class ToolShelf extends StatelessWidget {
                         ),
                         if (loop != null)
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: OstinatoSpace.lg,
+                            ),
                             // DEN-AE-11: name the range (each thumb is its
                             // own node, so the name is in the spoken value).
                             child: Semantics(
@@ -204,13 +211,15 @@ class ToolShelf extends StatelessWidget {
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 48),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: OstinatoSpace.lg,
+                          ),
                           child: Align(
                             alignment: AlignmentDirectional.centerStart,
                             child: Text(
                               uiText(context, StageCopy.help),
                               style: hankenText(
-                                size: 14,
+                                size: OstinatoType.body,
                                 weight: FontWeight.w500,
                               ),
                             ),
@@ -251,13 +260,21 @@ class ToolShelf extends StatelessWidget {
     final next = GhostPolicy.suggestion(g);
     return Padding(
       key: const Key('ghost-help-surface'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      padding: const EdgeInsets.fromLTRB(
+        OstinatoSpace.lg,
+        OstinatoSpace.xs,
+        OstinatoSpace.lg,
+        OstinatoSpace.sm,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Text(
             uiText(context, GhostLevelCopy.title),
-            style: hankenText(size: 13, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.small,
+              weight: FontWeight.w600,
+            ),
           ),
           for (final l in GhostLevel.values)
             Semantics(
@@ -282,7 +299,7 @@ class ToolShelf extends StatelessWidget {
                               child: Text(
                                 uiText(context, _levelCopy(l)),
                                 style: hankenText(
-                                  size: 14,
+                                  size: OstinatoType.body,
                                   weight: l == g.level
                                       ? FontWeight.w700
                                       : FontWeight.w500,
@@ -298,10 +315,13 @@ class ToolShelf extends StatelessWidget {
                 ),
               ),
             ),
-          const SizedBox(height: 4),
+          const SizedBox(height: OstinatoSpace.xs),
           Text(
             uiText(context, GhostLevelCopy.shown),
-            style: hankenText(size: 12, color: palette.textMuted),
+            style: hankenText(
+              size: OstinatoType.caption,
+              color: palette.textMuted,
+            ),
           ),
           for (final i in GhostItem.values)
             if (GhostPolicy.itemsFor(g.level).contains(i))
@@ -310,7 +330,7 @@ class ToolShelf extends StatelessWidget {
                 child: Text(
                   uiText(context, _itemCopy(i)),
                   key: Key('ghost-item-${i.name}'),
-                  style: hankenText(size: 13),
+                  style: hankenText(size: OstinatoType.small),
                 ),
               ),
           if (GhostPolicy.itemsFor(g.level).isEmpty)
@@ -319,7 +339,7 @@ class ToolShelf extends StatelessWidget {
               child: Text(
                 uiText(context, GhostLevelCopy.noExtraHelp),
                 key: const Key('ghost-item-none'),
-                style: hankenText(size: 13),
+                style: hankenText(size: OstinatoType.small),
               ),
             ),
           if (g.lastRun == GhostLastRun.notMeasured)
@@ -363,12 +383,20 @@ class ToolShelf extends StatelessWidget {
   }
 
   Widget _row(BuildContext context, UiCopy label, Widget child) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+    padding: const EdgeInsets.fromLTRB(
+      OstinatoSpace.lg,
+      OstinatoSpace.xs,
+      OstinatoSpace.lg,
+      OstinatoSpace.xs,
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(uiText(context, label), style: hankenText(size: 13)),
-        const SizedBox(height: 4),
+        Text(
+          uiText(context, label),
+          style: hankenText(size: OstinatoType.small),
+        ),
+        const SizedBox(height: OstinatoSpace.xs),
         child,
       ],
     ),

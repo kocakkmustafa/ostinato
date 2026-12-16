@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
+
 import '../app_locale.dart';
 import '../app_theme.dart';
+
 import 'package:motion_camera/motion_camera.dart';
 import 'package:motion_core/motion_core.dart' as core;
 import 'package:ostinato_posture/ostinato_posture.dart';
@@ -11,6 +13,7 @@ import 'package:ostinato_posture/ostinato_posture.dart';
 import '../camera_session.dart';
 import '../content.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../pose_model.dart';
 import 'live_screen.dart';
@@ -382,7 +385,7 @@ class _StepBar extends StatelessWidget {
               Text(
                 label,
                 style: monoText(
-                  size: 12,
+                  size: OstinatoType.caption,
                   color: i <= _step
                       ? OstinatoPalette.of(context).inkSoft
                       : OstinatoPalette.of(context).textMuted,
@@ -471,7 +474,7 @@ class _CameraStage extends StatelessWidget {
           const SizedBox(height: 14),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(OstinatoSpace.lg),
             decoration: BoxDecoration(
               color: warn
                   ? OstinatoPalette.of(context).controlSurface
@@ -578,7 +581,7 @@ class _RoomGapNotice extends StatelessWidget {
               key: const Key('setup-room-gap-title'),
               style: hankenText(size: 19, weight: FontWeight.w500),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             // DÜZELTME (koordinatör, 2026-08-07, M-F-186): "yet"
             // çıkarıldı. Gerekçenin varlığı "yet"i affetmiyor —
             // `lesson_demo_screen.dart`ın düzeltilen hâliyle aynı sınıf.
@@ -627,7 +630,7 @@ class _PassedStage extends StatelessWidget {
           gradient: OstinatoPalette.of(
             context,
           ).instrument(discipline.id).gradient,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(OstinatoRadius.xl),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -636,13 +639,13 @@ class _PassedStage extends StatelessWidget {
               'Ready',
               color: OstinatoPalette.of(context).instrument(discipline.id).ink,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             Text(
               'Camera calibrated.',
               key: const Key('setup-stage-passed'),
               style: hankenText(size: 19.5, weight: FontWeight.w500),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             // DÜZELTME (koordinatör, 2026-08-07, M-F-186): "yet"
             // çıkarıldı — gerekçe zaten `_RoomGapNotice`de var, burası
             // yalnız kısa bir sonuç notu.

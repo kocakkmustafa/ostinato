@@ -636,7 +636,7 @@ class PrimaryButton extends StatelessWidget {
       child: Text(
         label,
         style: hankenText(
-          size: 16,
+          size: OstinatoType.lead,
           weight: FontWeight.w500,
           color: onPressed == null
               ? OstinatoPalette.of(context).disabledForeground

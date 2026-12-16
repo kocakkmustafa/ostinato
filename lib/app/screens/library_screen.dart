@@ -1,10 +1,12 @@
 import '../app_theme.dart';
+
 import 'package:flutter/material.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:motion_account/motion_account.dart'
     show motionCameraCoachingAvailable;
 
 import '../app_locale.dart';
+import '../design/ostinato_tokens.dart';
 import '../ostinato_release_policy.dart';
 import '../content.dart';
 import '../cue_text.dart';
@@ -72,7 +74,7 @@ class LibraryScreen extends StatelessWidget {
         ),
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+            padding: const EdgeInsets.fromLTRB(20, OstinatoSpace.md, 20, 40),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -108,7 +110,7 @@ class LibraryScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: OstinatoSpace.md),
                     GlassIconButton(
                       icon: '⚙',
                       semanticLabel: localized(context, 'Settings', 'Ayarlar'),
@@ -126,7 +128,7 @@ class LibraryScreen extends StatelessWidget {
                   borderRadius: 18,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 18,
-                    vertical: 16,
+                    vertical: OstinatoSpace.lg,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -169,7 +171,7 @@ class LibraryScreen extends StatelessWidget {
                               )
                             : uiText(context, V1HomeCopy.homeIntro),
                         style: hankenText(
-                          size: 13,
+                          size: OstinatoType.small,
                           color: OstinatoPalette.of(context).textMuted,
                         ),
                       ),
@@ -207,11 +209,11 @@ class LibraryScreen extends StatelessWidget {
                     const SizedBox(height: 9),
                   ],
                 ],
-                const SizedBox(height: 12),
+                const SizedBox(height: OstinatoSpace.md),
                 WeeklyGoalCard(storeFactory: weeklyGoalStoreFactory),
                 // F4.1: the tuner is a free tool, reachable from home.
                 Padding(
-                  padding: const EdgeInsets.only(top: 12),
+                  padding: const EdgeInsets.only(top: OstinatoSpace.md),
                   child: OutlinedButton.icon(
                     key: const Key('tuner-entry'),
                     icon: const Icon(Icons.tune),
@@ -275,7 +277,7 @@ class _StarterRow extends StatelessWidget {
       color: Colors.transparent,
       child: NavCardInkWell(
         key: Key('starter-${discipline.id}'),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(OstinatoRadius.lg),
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => lessonScreenFor(
@@ -288,7 +290,7 @@ class _StarterRow extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(OstinatoRadius.lg),
             color: hue.soft.first,
             border: Border.all(color: OstinatoPalette.of(context).glassBorder),
           ),
@@ -300,9 +302,12 @@ class _StarterRow extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       '${catalogUpperName(context, discipline.id, discipline.displayName)} · $kindChip',
-                      style: monoText(size: 12, color: hue.ink),
+                      style: monoText(
+                        size: OstinatoType.caption,
+                        color: hue.ink,
+                      ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: OstinatoSpace.xs),
                     Text(
                       catalogName(context, lesson.id, lesson.displayName),
                       maxLines: 2,
@@ -316,7 +321,7 @@ class _StarterRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: OstinatoSpace.sm),
               Icon(Icons.chevron_right, size: 20, color: hue.ink),
             ],
           ),
@@ -346,7 +351,7 @@ class _InstrumentCard extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: NavCardInkWell(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xl),
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => InstrumentScreenRoute(discipline: discipline),
@@ -355,7 +360,7 @@ class _InstrumentCard extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(OstinatoRadius.xl),
             gradient: hue.gradient,
             border: Border.all(color: OstinatoPalette.of(context).glassBorder),
           ),
@@ -377,7 +382,7 @@ class _InstrumentCard extends StatelessWidget {
                         discipline.displayName,
                       ),
                       style: hankenText(
-                        size: 22,
+                        size: OstinatoType.heading,
                         weight: FontWeight.w600,
                         color: hue.ink,
                       ),
@@ -412,7 +417,7 @@ class _EarTrainingCard extends StatelessWidget {
       color: Colors.transparent,
       child: NavCardInkWell(
         key: const Key('ear-training-entry'),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xl),
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => V1PracticeListScreen(
@@ -434,7 +439,7 @@ class _EarTrainingCard extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(OstinatoRadius.xl),
             gradient: LinearGradient(
               colors: [palette.glassStart, palette.glassEnd],
             ),
@@ -448,7 +453,10 @@ class _EarTrainingCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       uiText(context, V1HomeCopy.earCardTitle),
-                      style: hankenText(size: 22, weight: FontWeight.w600),
+                      style: hankenText(
+                        size: OstinatoType.heading,
+                        weight: FontWeight.w600,
+                      ),
                     ),
                   ),
                   const Icon(Icons.chevron_right),

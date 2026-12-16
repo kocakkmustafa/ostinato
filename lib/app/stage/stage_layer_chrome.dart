@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../design/ostinato_tokens.dart';
+
 /// OST-097 (DEN-AE-14): what the three stage layers (Another practice, My
 /// path, Setup / Device) share. It gives the layer
 ///  - a screen-reader name and a route scope (`scopesRoute` + `namesRoute`,
@@ -64,7 +66,10 @@ class StageLayerChrome extends StatelessWidget {
               Align(
                 alignment: AlignmentDirectional.centerEnd,
                 child: Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 8, top: 4),
+                  padding: const EdgeInsetsDirectional.only(
+                    end: OstinatoSpace.sm,
+                    top: OstinatoSpace.xs,
+                  ),
                   child: Semantics(
                     key: const Key('stage-layer-close'),
                     container: true,

@@ -4,6 +4,7 @@ import '../app_locale.dart';
 import '../design/ostinato_theme.dart';
 import '../content.dart';
 import '../design/app_scope.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../ostinato_release_policy.dart';
 import '../screens/instrument_screen.dart';
@@ -57,23 +58,28 @@ class OtherPracticeLayer extends StatelessWidget {
               .toList();
     return SingleChildScrollView(
       key: const Key('stage-other-scroll'),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      padding: const EdgeInsets.fromLTRB(
+        OstinatoSpace.lg,
+        OstinatoSpace.lg,
+        OstinatoSpace.lg,
+        OstinatoSpace.md,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Text(
             uiText(context, StageCopy.handleOther),
-            style: hankenText(size: 16, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.lead, weight: FontWeight.w600),
           ),
           if (s != null) ...<Widget>[
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             Text(
               uiText(context, suggestionCopy(s.kind)),
               key: const Key('stage-suggestion'),
-              style: hankenText(size: 14),
+              style: hankenText(size: OstinatoType.body),
             ),
           ],
-          const SizedBox(height: 8),
+          const SizedBox(height: OstinatoSpace.sm),
           _row('stage-instr-guitar', uiText(context, StageCopy.guitar), close),
           if (ostinatoEarTrainingOpen)
             _row(
@@ -118,7 +124,7 @@ class OtherPracticeLayer extends StatelessWidget {
                     children: <Widget>[
                       if (icon != null) ...<Widget>[
                         Icon(icon, size: 20),
-                        const SizedBox(width: 8),
+                        const SizedBox(width: OstinatoSpace.sm),
                       ],
                       Expanded(
                         child: Text(

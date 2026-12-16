@@ -182,7 +182,12 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                   ? _loadError(context)
                   : const Center(child: OstinatoBusy()))
             : ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                padding: const EdgeInsets.fromLTRB(
+                  OstinatoSpace.lg,
+                  OstinatoSpace.sm,
+                  OstinatoSpace.lg,
+                  OstinatoSpace.xl,
+                ),
                 children: [
                   Text(
                     uiText(context, TestFlowCopy.title),
@@ -193,7 +198,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                     uiText(context, TestFlowCopy.intro),
                     style: hankenText(size: 13.5, height: 1.4),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: OstinatoSpace.md),
                   Text(
                     next == null
                         ? uiText(context, TestFlowCopy.resultPassed)
@@ -207,15 +212,15 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                           ),
                     key: const Key('test-flow-result'),
                     style: hankenText(
-                      size: 14,
+                      size: OstinatoType.body,
                       weight: FontWeight.w600,
                       color: next == null ? palette.success : palette.textBody,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: OstinatoSpace.md),
                   for (var i = 0; i < _parts.length; i++) _partTile(context, i),
                   if (next != null) ...[
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     FilledButton(
                       key: const Key('test-flow-continue'),
                       onPressed: () => unawaited(_run(next)),
@@ -261,7 +266,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           uiText(context, status),
           key: Key('test-flow-status-$i'),
           style: monoText(
-            size: 12,
+            size: OstinatoType.caption,
             color: passed ? palette.success : palette.textMono,
           ),
         ),
@@ -316,11 +321,14 @@ class _SelfCheckPartState extends State<_SelfCheckPart> {
       backgroundColor: palette.surface,
       appBar: AppBar(title: _fitTitle(widget.part.title.of(context))),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(OstinatoSpace.lg),
         children: [
           Text(
             uiText(context, TestFlowCopy.partSelfCheck),
-            style: monoText(size: 12, color: palette.textMono),
+            style: monoText(
+              size: OstinatoType.caption,
+              color: palette.textMono,
+            ),
           ),
           for (var i = 0; i < _ticks.length; i++)
             CheckboxListTile(
@@ -329,7 +337,7 @@ class _SelfCheckPartState extends State<_SelfCheckPart> {
               onChanged: (v) => setState(() => _ticks[i] = v ?? false),
               title: Text(widget.part.items[i].of(context)),
             ),
-          const SizedBox(height: 12),
+          const SizedBox(height: OstinatoSpace.md),
           FilledButton(
             key: const Key('test-flow-self-done'),
             onPressed: _ticks.every((t) => t)

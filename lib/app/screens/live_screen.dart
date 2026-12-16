@@ -14,6 +14,7 @@ import '../content.dart';
 import '../cue_text.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../retention/weekly_goal.dart';
 import '../retention/weekly_goal_store.dart';
@@ -339,7 +340,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                   const SizedBox(width: 48, height: 48),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Expanded(child: _body(context)),
             ],
           ),
@@ -423,7 +424,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
             ),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: OstinatoSpace.md),
         if (!_counting &&
             _defaultCueTreatment == CueTreatment.ambient &&
             _state is Measuring)
@@ -501,9 +502,9 @@ class _MeasuringFigure extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: OstinatoSpace.sm),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.lg),
           child: Column(
             children: <Widget>[
               Row(
@@ -514,10 +515,13 @@ class _MeasuringFigure extends StatelessWidget {
                       '${localized(context, 'TEACHERS', 'EĞİTMENLER')} ${appDecimal(context, contract.bandLowDeg, 1)}–'
                       '${appDecimal(context, contract.bandHighDeg, 1)}° · '
                       'N=${contract.teacherCount}',
-                      style: monoText(size: 12, letterSpacing: .09),
+                      style: monoText(
+                        size: OstinatoType.caption,
+                        letterSpacing: .09,
+                      ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: OstinatoSpace.sm),
                   Text(
                     '${appDecimal(context, state.trunkTiltDeg.abs(), 1)}°',
                     key: const Key('live-tilt-label'),
@@ -528,7 +532,7 @@ class _MeasuringFigure extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: OstinatoSpace.sm),
               HorizontalBandTrack(
                 lowDeg: contract.bandLowDeg,
                 highDeg: contract.bandHighDeg,
@@ -536,7 +540,7 @@ class _MeasuringFigure extends StatelessWidget {
                 youDeg: state.trunkTiltDeg.abs(),
                 color: hue.ink,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: OstinatoSpace.sm),
               Text(
                 localized(
                   context,
@@ -544,7 +548,7 @@ class _MeasuringFigure extends StatelessWidget {
                   'Puan yok. Çubuk eğitmen aralığını, işaret seni gösterir.',
                 ),
                 style: hankenText(
-                  size: 12,
+                  size: OstinatoType.caption,
                   color: OstinatoPalette.of(context).textMuted,
                 ),
               ),
@@ -584,7 +588,7 @@ class _BlindNotice extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: OstinatoSpace.lg),
         Text(
           localized(
             context,
@@ -622,12 +626,12 @@ class _CueAPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => GlassCard(
     key: const Key('observation-cue'),
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.all(OstinatoSpace.lg),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         kicker(localized(context, 'Observation', 'Gözlem'), color: hue.ink),
-        const SizedBox(height: 8),
+        const SizedBox(height: OstinatoSpace.sm),
         Text(
           text,
           style: hankenText(size: 17, weight: FontWeight.w500, height: 1.35),
@@ -673,7 +677,7 @@ class _CueBLine extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
       decoration: BoxDecoration(
         color: OstinatoPalette.of(context).controlSurface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(OstinatoRadius.lg),
         border: Border.all(color: OstinatoPalette.of(context).controlBorder),
       ),
       child: Row(
@@ -697,7 +701,7 @@ class _CueBLine extends StatelessWidget {
                   'You are inside the range the teachers occupy. Nothing '
                       'to report.',
               style: hankenText(
-                size: 13,
+                size: OstinatoType.small,
                 color: OstinatoPalette.of(context).inkSoft,
               ),
             ),
@@ -797,18 +801,18 @@ class _NoticeCard extends StatelessWidget {
     // aşar (360×640'ta 246 px); sığarken ortalı kalır, sığmazsa kaydırılır.
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(OstinatoSpace.xl),
         child: Column(
           key: Key(key),
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Text(title, style: hankenText(size: 19, weight: FontWeight.w500)),
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             Text(
               body,
               textAlign: TextAlign.center,
               style: hankenText(
-                size: 14,
+                size: OstinatoType.body,
                 color: OstinatoPalette.of(context).textBody,
               ),
             ),

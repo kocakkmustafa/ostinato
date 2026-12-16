@@ -9,6 +9,7 @@ import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../camera_session.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_copy.dart';
 import '../../ui_copy.dart';
@@ -136,13 +137,18 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
   @override
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
-    final body = hankenText(size: 14, height: 1.45);
+    final body = hankenText(size: OstinatoType.body, height: 1.45);
     final camera = _camera;
     return Scaffold(
       backgroundColor: palette.surface,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 32),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.lg,
+            10,
+            OstinatoSpace.lg,
+            32,
+          ),
           children: [
             Row(
               children: [
@@ -151,7 +157,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                   semanticLabel: localized(context, 'Back', 'Geri'),
                   onTap: () => Navigator.of(context).pop(),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: OstinatoSpace.md),
                 Expanded(
                   child: Text(
                     widget.title,
@@ -160,7 +166,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: OstinatoSpace.lg),
             Text(
               _left == 0
                   ? uiText(context, widget.timeUpLine)
@@ -170,16 +176,19 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                       values: {'v0': _left},
                     ),
               key: const Key('mirror-hold-time'),
-              style: hankenText(size: 28, weight: FontWeight.w600),
+              style: hankenText(
+                size: OstinatoType.display,
+                weight: FontWeight.w600,
+              ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: OstinatoSpace.md),
             if (_live && camera != null) ...[
               ClipRRect(
                 key: const Key('mirror-preview'),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(OstinatoRadius.lg),
                 child: camera.preview(),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Text(uiText(context, widget.liveLine), style: body),
             ] else if (_left > 0)
               GlassCard(
@@ -196,14 +205,14 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                 ),
               ),
             if (_state is PermissionDeniedPermanent) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               OutlinedButton(
                 key: const Key('mirror-hold-settings'),
                 onPressed: () => unawaited(openAppSettings()),
                 child: Text(uiText(context, TunerCopy.openSettings)),
               ),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: OstinatoSpace.lg),
             FilledButton(
               key: const Key('mirror-hold-back'),
               onPressed: () => Navigator.of(context).pop(),

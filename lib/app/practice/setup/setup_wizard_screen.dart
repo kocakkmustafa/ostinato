@@ -196,7 +196,12 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       backgroundColor: palette.surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.lg,
+            10,
+            OstinatoSpace.lg,
+            OstinatoSpace.xl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -207,7 +212,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
                     semanticLabel: localized(context, 'Back', 'Geri'),
                     onTap: () => Navigator.of(context).maybePop(),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: OstinatoSpace.md),
                   Expanded(
                     child: Text(
                       localized(context, 'Setup', 'Kurulum'),
@@ -216,18 +221,18 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: OstinatoSpace.sm),
               Text(
                 localized(
                   context,
                   'Four short steps. Each can be skipped; results stay on this phone.',
                   'Dört kısa adım. Her biri atlanabilir; sonuçlar bu telefonda kalır.',
                 ),
-                style: hankenText(size: 13, height: 1.45),
+                style: hankenText(size: OstinatoType.small, height: 1.45),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               _stepBar(context),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               if (step == null)
                 _summary(context)
               else
@@ -237,14 +242,17 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
                   SetupStep.latency => _latency(context),
                   SetupStep.tuning => _tuningStep(context),
                 },
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Text(
                 localized(
                   context,
                   'Audio stays in memory on this device; nothing is recorded or sent.',
                   'Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
                 ),
-                style: hankenText(size: 12, color: palette.textMuted),
+                style: hankenText(
+                  size: OstinatoType.caption,
+                  color: palette.textMuted,
+                ),
               ),
             ],
           ),
@@ -273,7 +281,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
               values: {'v0': index, 'v1': _stepName(context, step)},
             ),
       key: const Key('setup-step-label'),
-      style: monoText(size: 12, letterSpacing: .3),
+      style: monoText(size: OstinatoType.caption, letterSpacing: .3),
     );
   }
 
@@ -285,7 +293,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
     String? secondary,
     VoidCallback? onSecondary,
   }) => Padding(
-    padding: const EdgeInsets.only(top: 12),
+    padding: const EdgeInsets.only(top: OstinatoSpace.md),
     child: Wrap(
       spacing: 8,
       runSpacing: 4,
@@ -358,7 +366,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           child: Text(
             setupWarningText(context, w),
             key: Key('setup-warning-${w.name}'),
-            style: hankenText(size: 13, color: palette.warnInk),
+            style: hankenText(size: OstinatoType.small, color: palette.warnInk),
           ),
         ),
       if (ios)
@@ -461,7 +469,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       if (running || room != null) _meter(context),
       if (status.isNotEmpty)
         Padding(
-          padding: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.only(top: OstinatoSpace.sm),
           child: Text(
             status,
             key: const Key('setup-room-status'),
@@ -470,7 +478,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
         ),
       if (room != null && m.roomNoisy)
         Padding(
-          padding: const EdgeInsets.only(top: 4),
+          padding: const EdgeInsets.only(top: OstinatoSpace.xs),
           child: Text(
             localized(
               context,
@@ -609,7 +617,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       if (running) _meter(context),
       if (status.isNotEmpty)
         Padding(
-          padding: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.only(top: OstinatoSpace.sm),
           child: Text(
             status,
             key: const Key('setup-latency-status'),
@@ -669,7 +677,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       ),
       if (status.isNotEmpty)
         Padding(
-          padding: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.only(top: OstinatoSpace.sm),
           child: Text(
             status,
             key: const Key('setup-tuning-status'),
@@ -733,7 +741,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
                 values: {'v0': routes.join(' · ')},
               ),
               key: const Key('setup-summary-latency'),
-              style: hankenText(size: 13),
+              style: hankenText(size: OstinatoType.small),
             ),
           ),
         _buttons(

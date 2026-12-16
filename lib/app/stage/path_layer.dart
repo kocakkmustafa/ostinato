@@ -4,6 +4,7 @@ import '../app_locale.dart';
 import '../app_theme.dart';
 import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../drill/drill_copy.dart';
 import '../practice/loop/v1_course_catalog.dart';
@@ -92,16 +93,21 @@ class _PathLayerState extends State<PathLayer> {
   );
 
   Widget _failed(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+    padding: const EdgeInsets.fromLTRB(
+      OstinatoSpace.lg,
+      OstinatoSpace.lg,
+      OstinatoSpace.lg,
+      OstinatoSpace.md,
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Text(
           uiText(context, StageCopy.pathReadFailed),
           key: const Key('stage-path-failed'),
-          style: hankenText(size: 14),
+          style: hankenText(size: OstinatoType.body),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: OstinatoSpace.sm),
         ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 48),
           child: TextButton(
@@ -122,7 +128,12 @@ class _PathLayerState extends State<PathLayer> {
     final why = next?.why;
     return SingleChildScrollView(
       key: const Key('stage-path-scroll'),
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+      padding: const EdgeInsets.fromLTRB(
+        OstinatoSpace.lg,
+        OstinatoSpace.lg,
+        OstinatoSpace.lg,
+        OstinatoSpace.md,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -130,35 +141,47 @@ class _PathLayerState extends State<PathLayer> {
             header: true,
             child: Text(
               uiText(context, StageCopy.handlePath),
-              style: hankenText(size: 16, weight: FontWeight.w600),
+              style: hankenText(
+                size: OstinatoType.lead,
+                weight: FontWeight.w600,
+              ),
             ),
           ),
           if (nextLesson != null) ...<Widget>[
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             Text(
               '${uiText(context, V1CourseCopy.nextChip)}: '
               '${nextLesson.lesson.title.of(context)}',
               key: const Key('stage-path-next'),
-              style: hankenText(size: 14, weight: FontWeight.w500),
+              style: hankenText(
+                size: OstinatoType.body,
+                weight: FontWeight.w500,
+              ),
             ),
             if (why != null)
               Padding(
-                padding: const EdgeInsets.only(top: 4),
+                padding: const EdgeInsets.only(top: OstinatoSpace.xs),
                 child: Text(
                   uiText(context, whyCopy(why)),
                   key: const Key('stage-path-why'),
-                  style: hankenText(size: 13, color: palette.textMuted),
+                  style: hankenText(
+                    size: OstinatoType.small,
+                    color: palette.textMuted,
+                  ),
                 ),
               ),
           ],
           for (final level in s.levels) ..._level(context, d, level, next),
-          const SizedBox(height: 16),
+          const SizedBox(height: OstinatoSpace.lg),
           Semantics(
             header: true,
             child: Text(
               uiText(context, StageCopy.historyTitle),
               key: const Key('stage-history-title'),
-              style: hankenText(size: 16, weight: FontWeight.w600),
+              style: hankenText(
+                size: OstinatoType.lead,
+                weight: FontWeight.w600,
+              ),
             ),
           ),
           ..._history(context, d),
@@ -181,7 +204,10 @@ class _PathLayerState extends State<PathLayer> {
     PathNext? next,
   ) => <Widget>[
     Padding(
-      padding: const EdgeInsets.only(top: 16, bottom: 4),
+      padding: const EdgeInsets.only(
+        top: OstinatoSpace.lg,
+        bottom: OstinatoSpace.xs,
+      ),
       child: Semantics(
         header: true,
         child: Text(
@@ -257,7 +283,7 @@ class _PathLayerState extends State<PathLayer> {
         title: Text(
           title,
           key: Key('stage-path-unit-title-${u.id}'),
-          style: hankenText(size: 14, weight: FontWeight.w500),
+          style: hankenText(size: OstinatoType.body, weight: FontWeight.w500),
         ),
         subtitle: Text(
           line,
@@ -344,7 +370,7 @@ class _PathLayerState extends State<PathLayer> {
           key: Key('stage-path-lesson-${l.id}'),
           constraints: const BoxConstraints(minHeight: 48),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 4),
+            padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.xs),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -353,31 +379,34 @@ class _PathLayerState extends State<PathLayer> {
                   size: 16,
                   color: palette.textMuted,
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(width: OstinatoSpace.sm),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
                       Text(
                         next == null ? title : '$next: $title',
-                        style: hankenText(size: 14),
+                        style: hankenText(size: OstinatoType.body),
                       ),
                       Text(
                         status,
                         key: Key('stage-path-status-${l.id}'),
-                        style: monoText(size: 12),
+                        style: monoText(size: OstinatoType.caption),
                       ),
                     ],
                   ),
                 ),
                 if (paid != null) ...<Widget>[
-                  const SizedBox(width: 8),
+                  const SizedBox(width: OstinatoSpace.sm),
                   Icon(Icons.lock_outline, size: 14, color: palette.textMuted),
                   const SizedBox(width: 2),
                   Text(
                     paid,
                     key: Key('stage-path-paid-${l.id}'),
-                    style: monoText(size: 12, color: palette.textMuted),
+                    style: monoText(
+                      size: OstinatoType.caption,
+                      color: palette.textMuted,
+                    ),
                   ),
                 ],
               ],
@@ -409,8 +438,15 @@ class _PathLayerState extends State<PathLayer> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(label, style: monoText(size: 12, color: muted)),
-        Text(_pct(v), key: Key(key), style: hankenText(size: 14)),
+        Text(
+          label,
+          style: monoText(size: OstinatoType.caption, color: muted),
+        ),
+        Text(
+          _pct(v),
+          key: Key(key),
+          style: hankenText(size: OstinatoType.body),
+        ),
       ],
     );
     return MergeSemantics(
@@ -418,14 +454,14 @@ class _PathLayerState extends State<PathLayer> {
         key: Key('stage-history-row-${r.lessonId}'),
         constraints: const BoxConstraints(minHeight: 48),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.xs),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(title, style: hankenText(size: 14)),
-              Text(extra, style: monoText(size: 12)),
+              Text(title, style: hankenText(size: OstinatoType.body)),
+              Text(extra, style: monoText(size: OstinatoType.caption)),
               Padding(
-                padding: const EdgeInsets.only(top: 4),
+                padding: const EdgeInsets.only(top: OstinatoSpace.xs),
                 child: Wrap(
                   spacing: 16,
                   runSpacing: 4,
@@ -460,11 +496,11 @@ class _PathLayerState extends State<PathLayer> {
     if (empty) {
       out.add(
         Padding(
-          padding: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.only(top: OstinatoSpace.sm),
           child: Text(
             uiText(context, StageCopy.historyEmpty),
             key: const Key('stage-history-empty'),
-            style: hankenText(size: 14),
+            style: hankenText(size: OstinatoType.body),
           ),
         ),
       );
@@ -480,7 +516,7 @@ class _PathLayerState extends State<PathLayer> {
       if (!stacked) {
         out.add(
           Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.only(top: OstinatoSpace.sm),
             child: Row(
               key: const Key('stage-history-head'),
               children: <Widget>[
@@ -490,7 +526,10 @@ class _PathLayerState extends State<PathLayer> {
                   child: Text(
                     heard,
                     textAlign: TextAlign.end,
-                    style: monoText(size: 12, color: palette.textMuted),
+                    style: monoText(
+                      size: OstinatoType.caption,
+                      color: palette.textMuted,
+                    ),
                   ),
                 ),
                 SizedBox(
@@ -498,7 +537,10 @@ class _PathLayerState extends State<PathLayer> {
                   child: Text(
                     accuracy,
                     textAlign: TextAlign.end,
-                    style: monoText(size: 12, color: palette.textMuted),
+                    style: monoText(
+                      size: OstinatoType.caption,
+                      color: palette.textMuted,
+                    ),
                   ),
                 ),
               ],
@@ -537,7 +579,7 @@ class _PathLayerState extends State<PathLayer> {
               key: Key('stage-history-row-${r.lessonId}'),
               constraints: const BoxConstraints(minHeight: 48),
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4),
+                padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.xs),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -547,9 +589,12 @@ class _PathLayerState extends State<PathLayer> {
                         children: <Widget>[
                           Text(
                             title ?? r.lessonId,
-                            style: hankenText(size: 14),
+                            style: hankenText(size: OstinatoType.body),
                           ),
-                          Text(extra, style: monoText(size: 12)),
+                          Text(
+                            extra,
+                            style: monoText(size: OstinatoType.caption),
+                          ),
                         ],
                       ),
                     ),
@@ -559,7 +604,7 @@ class _PathLayerState extends State<PathLayer> {
                         _pct(r.bestHeard),
                         key: Key('stage-history-heard-${r.lessonId}'),
                         textAlign: TextAlign.end,
-                        style: hankenText(size: 14),
+                        style: hankenText(size: OstinatoType.body),
                       ),
                     ),
                     SizedBox(
@@ -568,7 +613,7 @@ class _PathLayerState extends State<PathLayer> {
                         _pct(r.bestAccuracy),
                         key: Key('stage-history-accuracy-${r.lessonId}'),
                         textAlign: TextAlign.end,
-                        style: hankenText(size: 14),
+                        style: hankenText(size: OstinatoType.body),
                       ),
                     ),
                   ],
@@ -582,7 +627,7 @@ class _PathLayerState extends State<PathLayer> {
     if (weekly != null) {
       out.add(
         Padding(
-          padding: const EdgeInsets.only(top: 12),
+          padding: const EdgeInsets.only(top: OstinatoSpace.md),
           child: Text(
             uiText(
               context,
@@ -590,14 +635,14 @@ class _PathLayerState extends State<PathLayer> {
               values: {'v0': weekly.credit, 'v1': weekly.goal},
             ),
             key: const Key('stage-history-weekly'),
-            style: hankenText(size: 14),
+            style: hankenText(size: OstinatoType.body),
           ),
         ),
       );
     }
     if (s.ear.lessonsPlayed > 0) {
       out
-        ..add(const SizedBox(height: 16))
+        ..add(const SizedBox(height: OstinatoSpace.lg))
         ..add(
           Semantics(
             header: true,
@@ -610,7 +655,7 @@ class _PathLayerState extends State<PathLayer> {
         )
         ..add(
           Padding(
-            padding: const EdgeInsets.only(top: 4),
+            padding: const EdgeInsets.only(top: OstinatoSpace.xs),
             child: Text(
               uiText(
                 context,
@@ -618,7 +663,7 @@ class _PathLayerState extends State<PathLayer> {
                 values: {'v0': s.ear.lessonsPlayed, 'v1': s.ear.runs},
               ),
               key: const Key('stage-history-ear'),
-              style: hankenText(size: 14),
+              style: hankenText(size: OstinatoType.body),
             ),
           ),
         );

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:ostinato_audio/ostinato_audio.dart' show AudioRoute;
+import '../../design/ostinato_tokens.dart';
 import '../setup/setup_audio_controller.dart' show RoomNoise, roomNoiseFor;
 import '../../app_locale.dart';
 import '../../design/ostinato_theme.dart';
@@ -22,22 +23,22 @@ class PracticeWaitHelp extends StatelessWidget {
     final stage = c.waitStage;
     if (stage == WaitStage.listening) {
       return Padding(
-        padding: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.only(top: OstinatoSpace.sm),
         child: Text(
           localized(
             context,
             'Listening for this note…',
             'Bu notayı dinliyorum…',
           ),
-          style: hankenText(size: 13),
+          style: hankenText(size: OstinatoType.small),
         ),
       );
     }
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.only(top: OstinatoSpace.sm),
       child: GlassCard(
         key: const Key('practice-wait-hint'),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(OstinatoSpace.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -47,7 +48,7 @@ class PracticeWaitHelp extends StatelessWidget {
                 "I couldn't hear this note. Play it a little stronger and on its own.",
                 'Bu notayı duyamadım. Biraz daha güçlü ve tek başına çal.',
               ),
-              style: hankenText(size: 13),
+              style: hankenText(size: OstinatoType.small),
             ),
             if (stage == WaitStage.actions)
               Wrap(
@@ -96,7 +97,7 @@ class PracticeSetupCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
       child: GlassCard(
         key: const Key('practice-setup-card'),
         padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
@@ -113,7 +114,7 @@ class PracticeSetupCard extends StatelessWidget {
                     child: Text(
                       uiText(context, HearingHintCopy.forHint(hint)),
                       key: const Key('practice-hint-text'),
-                      style: hankenText(size: 13, height: 1.4),
+                      style: hankenText(size: OstinatoType.small, height: 1.4),
                     ),
                   ),
                   if (withSetup)
@@ -121,7 +122,9 @@ class PracticeSetupCard extends StatelessWidget {
                       key: const Key('practice-hint-setup'),
                       style: TextButton.styleFrom(
                         minimumSize: const Size(48, 48),
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: OstinatoSpace.sm,
+                        ),
                       ),
                       onPressed: () => onStopAndCheckSetup(),
                       child: Text(
