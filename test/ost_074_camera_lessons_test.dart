@@ -44,6 +44,7 @@ final class _ScriptSource implements PoseSource {
   int starts = 0;
   int stops = 0;
   int _tUs = 0;
+  bool get listening => _frames.hasListener;
   @override
   Stream<PoseFrame> get frames => _frames.stream;
   @override
@@ -116,10 +117,25 @@ SessionStore Function(String?) _storeIn(Directory dir) =>
 
 /// Lets the real file IO of the store finish (the widget zone is fake).
 Future<void> _ioSettle(WidgetTester tester) async {
-  await tester.runAsync(
-    () => Future<void>.delayed(const Duration(milliseconds: 300)),
-  );
-  await tester.pump();
+  // Real IO turns and fake-zone continuations alternate until the file lands.
+  for (var i = 0; i < 20; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+  }
+  await tester.pumpAndSettle();
+}
+
+/// The hold screen subscribes after its posture contract (an asset) loads.
+Future<void> _listening(WidgetTester tester, _ScriptSource source) async {
+  for (var i = 0; i < 100 && !source.listening; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump();
+  }
+  expect(source.listening, isTrue);
 }
 
 List<Map<String, Object?>> _lines(Directory dir) {
@@ -135,7 +151,11 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late V1CourseCatalog gtr;
-  setUpAll(() async => gtr = await V1CourseCatalog.load());
+  setUpAll(() async {
+    gtr = await V1CourseCatalog.load();
+    // Warm the asset cache outside the fake-async zone.
+    await loadGuitarPostureContract();
+  });
 
   Widget reader(
     String id, {
@@ -169,8 +189,9 @@ void main() {
         sampleCount: 5,
         outCount: 1,
       );
-      File('${dir.path}/sessions.jsonl')
-          .writeAsStringSync('${jsonEncode(previous.toJson())}\n');
+      File(
+        '${dir.path}/sessions.jsonl',
+      ).writeAsStringSync('${jsonEncode(previous.toJson())}\n');
       final source = _ScriptSource();
       await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
       await tester.pumpAndSettle();
@@ -179,6 +200,7 @@ void main() {
       expect(find.byType(CameraHoldScreen), findsOneWidget);
 
       // Two frames inside the band, two clearly leaning, one no person.
+      await _listening(tester, source);
       source
         ..push(0)
         ..push(0)
@@ -252,10 +274,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('v1-reader-camera')));
       await tester.pumpAndSettle();
+      await _listening(tester, source);
       source.push(0);
       await tester.pump();
       await tester.pump(const Duration(seconds: 60));
-      await tester.pump();
+      await tester.pump(const Duration(seconds: 60));
       await _ioSettle(tester);
 
       final saved = _lines(dir);

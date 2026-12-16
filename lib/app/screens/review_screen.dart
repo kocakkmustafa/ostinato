@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../app_locale.dart';
 import '../app_theme.dart';
 import '../catalog_copy_tr.dart';
@@ -146,15 +147,44 @@ String _lastSessionLine(BuildContext context, PersistedSession s) {
 class ReviewScreenRoute extends StatelessWidget {
   const ReviewScreenRoute({
     super.key,
-    required this.discipline,
-    required this.lesson,
+    required Discipline discipline,
+    required Lesson lesson,
     required this.hue,
     required this.summary,
     this.previousSession,
-  });
+  }) : disciplineId = null,
+       disciplineName = null,
+       lessonId = null,
+       lessonName = null,
+       _discipline = discipline,
+       _lesson = lesson,
+       instrumentGap = null,
+       onDone = null;
 
-  final Discipline discipline;
-  final Lesson lesson;
+  /// A v1 course lesson (not in `library.json`): the ids and display names it
+  /// actually uses. [onDone] replaces the default pop-to-root.
+  const ReviewScreenRoute.v1({
+    super.key,
+    required String this.disciplineId,
+    required String this.disciplineName,
+    required String this.lessonId,
+    required String this.lessonName,
+    required String this.instrumentGap,
+    required this.hue,
+    required this.summary,
+    required VoidCallback this.onDone,
+    this.previousSession,
+  }) : _discipline = null,
+       _lesson = null;
+
+  final Discipline? _discipline;
+  final Lesson? _lesson;
+  final String? disciplineId;
+  final String? disciplineName;
+  final String? lessonId;
+  final String? lessonName;
+  final String? instrumentGap;
+  final VoidCallback? onDone;
   final InstrumentHue hue;
   final SessionSummary summary;
 
@@ -171,7 +201,15 @@ class ReviewScreenRoute extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = OstinatoPalette.of(context);
-    final hue = p.instrument(discipline.id);
+    final String discId = _discipline?.id ?? disciplineId!;
+    final String discName = _discipline?.displayName ?? disciplineName!;
+    final String lessId = _lesson?.id ?? lessonId!;
+    final String lessName = _lesson?.displayName ?? lessonName!;
+    final String gap = _discipline?.instrumentSpecificGap ?? instrumentGap!;
+    final hue = p.instrument(discId);
+    void done() => onDone != null
+        ? onDone!()
+        : Navigator.of(context).popUntil((Route<void> r) => r.isFirst);
     final int secs = summary.elapsedSeconds < 1 ? 1 : summary.elapsedSeconds;
     final List<String> gaps = <String>[
       ReviewCopyTr.text(
@@ -196,12 +234,8 @@ class ReviewScreenRoute extends StatelessWidget {
       // 4. kalem ÇALGIYA ÖZEL ve VERİDEN gelir (DESIGN-AHEAD-OF-CODE §2.1'in
       // eksik maddesi). Burada elle yazılsaydı üç çalgı için üç `if` olurdu
       // ve dördüncü çalgı eklendiğinde sessizce eksik kalırdı.
-      if (discipline.instrumentSpecificGap.isNotEmpty)
-        catalogCopy(
-          context,
-          '${discipline.id}.instrumentSpecificGap',
-          discipline.instrumentSpecificGap,
-        ),
+      if (gap.isNotEmpty)
+        catalogCopy(context, '$discId.instrumentSpecificGap', gap),
     ];
 
     return Scaffold(
@@ -218,9 +252,7 @@ class ReviewScreenRoute extends StatelessWidget {
                   GlassIconButton(
                     icon: '✕',
                     semanticLabel: localized(context, 'Done', 'Bitti'),
-                    onTap: () => Navigator.of(
-                      context,
-                    ).popUntil((Route<void> r) => r.isFirst),
+                    onTap: done,
                   ),
                   // Flexible: 3,0x ölçekte uzun dil başlığı (de) komşu 48 px'lik
                   // iki kutu arasına sığmayınca satıra bölünür, taşmaz.
@@ -232,7 +264,7 @@ class ReviewScreenRoute extends StatelessWidget {
               ),
               const SizedBox(height: 18),
               Text(
-                catalogName(context, lesson.id, lesson.displayName),
+                catalogName(context, lessId, lessName),
                 style: hankenText(
                   size: 27,
                   weight: FontWeight.w600,
@@ -247,7 +279,7 @@ class ReviewScreenRoute extends StatelessWidget {
                 // ile ÖLÇÜLEN süre farklı şeyler; ikisini tek kelimeyle
                 // ("measured") anlatmak, ölçülmemiş süreyi ölçülmüş
                 // gösteriyordu.
-                '${summary.nothingReadable ? localized(context, "{v0} S ELAPSED · NOTHING READ", "{v0} SN GEÇTİ · ÖLÇÜM YOK", values: {"v0": secs}) : localized(context, "{v0} S ELAPSED · {v1} READABLE SAMPLES", "{v0} SN GEÇTİ · {v1} OKUNABİLİR ÖRNEK", values: {"v0": secs, "v1": summary.sampleCount})} · ${catalogUpperName(context, discipline.id, discipline.displayName)} · '
+                '${summary.nothingReadable ? localized(context, "{v0} S ELAPSED · NOTHING READ", "{v0} SN GEÇTİ · ÖLÇÜM YOK", values: {"v0": secs}) : localized(context, "{v0} S ELAPSED · {v1} READABLE SAMPLES", "{v0} SN GEÇTİ · {v1} OKUNABİLİR ÖRNEK", values: {"v0": secs, "v1": summary.sampleCount})} · ${catalogUpperName(context, discId, discName)} · '
                 '${localized(context, 'NO SCORE', 'PUAN YOK')}',
                 style: monoText(),
               ),
@@ -547,9 +579,7 @@ class ReviewScreenRoute extends StatelessWidget {
               const SizedBox(height: 20),
               PrimaryButton(
                 label: localized(context, 'Done', 'Bitti'),
-                onPressed: () => Navigator.of(
-                  context,
-                ).popUntil((Route<void> r) => r.isFirst),
+                onPressed: done,
               ),
             ],
           ),

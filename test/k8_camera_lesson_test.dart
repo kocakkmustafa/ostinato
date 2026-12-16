@@ -153,6 +153,7 @@ void main() {
     CameraHoldScreen(
       title: 'A comfortable sitting position',
       holdSeconds: seconds,
+      lessonId: 'gtr-s1-m01-02',
       source: source,
       contract: Future.value(guitar),
     ),
@@ -444,6 +445,7 @@ void main() {
                   builder: (_) => CameraHoldScreen(
                     title: 'Sitting',
                     holdSeconds: 60,
+                    lessonId: 'gtr-s1-m01-02',
                     source: source,
                     contract: Future.value(guitar),
                   ),
