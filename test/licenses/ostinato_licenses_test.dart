@@ -66,8 +66,8 @@ void main() {
     expect((await _collect()).length, once);
   });
 
-  test('(c) bundled fonts carry their OFL text and the model is not claimed '
-      'to be Apache-2.0', () async {
+  test('(c) bundled fonts carry their OFL text and the model notice cites '
+      'its Google model card (Apache-2.0)', () async {
     registerOstinatoLicenses(bundle: _FakeBundle());
     final entries = await _collect();
     final font = entries.firstWhere(
@@ -81,8 +81,24 @@ void main() {
       (e) => e.packages.contains('pose_landmarker_full (model)'),
     );
     final modelText = model.paragraphs.map((p) => p.text).join('\n');
-    expect(modelText, contains('could not be verified'));
-    expect(modelText, contains('It is not assumed to be Apache-2.0'));
+    expect(modelText, contains('Apache License, Version 2.0'));
+    expect(modelText, contains('Model Card BlazePose GHUM 3D'));
+    expect(modelText, contains('16 April 2021'));
+    expect(
+      modelText,
+      contains(
+        'https://storage.googleapis.com/mediapipe-assets/'
+        'Model%20Card%20BlazePose%20GHUM%203D.pdf',
+      ),
+    );
+    expect(modelText, contains('com.google.mediapipe:tasks-vision'));
+    expect(
+      modelText,
+      contains('person detector sub-model bundled inside the .task file'),
+    );
+    expect(modelText, contains('has not been verified'));
+    expect(modelText, isNot(contains('could not be verified')));
+    expect(modelText, isNot(contains('not assumed to be Apache-2.0')));
     expect(modelText, contains('5134a3aad27a58b93da0088d431f366da362b44e3ccf'));
   });
 

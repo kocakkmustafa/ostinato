@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../ui_copy.dart';
 import 'tuner_check_memory.dart';
@@ -110,19 +111,25 @@ class _SessionTuningGateCardState extends State<SessionTuningGateCard> {
               spacing: 8,
               runSpacing: 4,
               children: [
-                FilledButton(
-                  key: const Key('session-tuning-gate-tune'),
-                  onPressed: widget.onTune == null
-                      ? null
-                      : () => widget.onTune!(context),
-                  child: Text(uiText(context, TunerCopy.gateTune)),
+                FocusRing(
+                  borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
+                  child: FilledButton(
+                    key: const Key('session-tuning-gate-tune'),
+                    onPressed: widget.onTune == null
+                        ? null
+                        : () => widget.onTune!(context),
+                    child: Text(uiText(context, TunerCopy.gateTune)),
+                  ),
                 ),
                 if (state != SessionTuningGateState.continued)
-                  TextButton(
-                    key: const Key('session-tuning-gate-continue'),
-                    onPressed: _memory.continueWithoutTuning,
-                    style: TextButton.styleFrom(foregroundColor: p.ink),
-                    child: Text(uiText(context, TunerCopy.gateContinue)),
+                  FocusRing(
+                    borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
+                    child: TextButton(
+                      key: const Key('session-tuning-gate-continue'),
+                      onPressed: _memory.continueWithoutTuning,
+                      style: TextButton.styleFrom(foregroundColor: p.ink),
+                      child: Text(uiText(context, TunerCopy.gateContinue)),
+                    ),
                   ),
               ],
             ),

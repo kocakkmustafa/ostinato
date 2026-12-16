@@ -7,6 +7,7 @@ import '../../app_theme.dart';
 import '../../bidi_notation.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
 import '../own_recording/own_recording_copy.dart';
@@ -275,14 +276,17 @@ class PracticePrimary extends StatelessWidget {
           ),
           const SizedBox(height: 10),
         ],
-        FilledButton.icon(
-          key: const Key('practice-start'),
-          onPressed: startDisabled ? null : onStart,
-          icon: const Icon(Icons.play_arrow),
-          label: Text(
-            stageMode
-                ? localized(context, 'Play', 'Çal')
-                : localized(context, 'Start', 'Başlat'),
+        FocusRing(
+          borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
+          child: FilledButton.icon(
+            key: const Key('practice-start'),
+            onPressed: startDisabled ? null : onStart,
+            icon: const Icon(Icons.play_arrow),
+            label: Text(
+              stageMode
+                  ? localized(context, 'Play', 'Çal')
+                  : localized(context, 'Start', 'Başlat'),
+            ),
           ),
         ),
       ],

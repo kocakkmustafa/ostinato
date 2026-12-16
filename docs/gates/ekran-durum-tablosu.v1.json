@@ -237,7 +237,7 @@
    "tür": "akış",
    "yol": "Library > ear course > Reader > Test flow",
    "boş": "YOK — test adımları paketli",
-   "hata": "YOK — yüklenecek şey yok",
+   "hata": "lib/app/test_flow/test_flow_screen.dart «_loadFailed» ilerleme okunamazsa hata görünümü + Yeniden dene",
    "yükleniyor": "lib/app/test_flow/test_flow_screen.dart «results == null» sonuçlar okunana dek yükleme göstergesi",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },

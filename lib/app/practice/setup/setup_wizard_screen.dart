@@ -6,6 +6,7 @@ import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../audio/audio_input_controller.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_check_memory.dart';
 import '../../ui_copy.dart';
@@ -58,6 +59,9 @@ String setupWarningText(BuildContext context, SetupWarning w) => switch (w) {
     'Bluetooth kulaklık mikrofonu kullanılıyor; gitarı zayıf duyar.',
   ),
 };
+
+/// Düğme odak halkası köşesi (OST-098 r2): düğmeler hap biçimli.
+final _pill = OstinatoRadius.all(OstinatoRadius.pill);
 
 class SetupWizardScreen extends StatefulWidget {
   const SetupWizardScreen({
@@ -286,22 +290,31 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       spacing: 8,
       runSpacing: 4,
       children: [
-        FilledButton(
-          key: const Key('setup-primary'),
-          onPressed: onPrimary,
-          child: Text(primary),
+        FocusRing(
+          borderRadius: _pill,
+          child: FilledButton(
+            key: const Key('setup-primary'),
+            onPressed: onPrimary,
+            child: Text(primary),
+          ),
         ),
         if (secondary != null)
-          OutlinedButton(
-            key: const Key('setup-secondary'),
-            onPressed: onSecondary,
-            child: Text(secondary),
+          FocusRing(
+            borderRadius: _pill,
+            child: OutlinedButton(
+              key: const Key('setup-secondary'),
+              onPressed: onSecondary,
+              child: Text(secondary),
+            ),
           ),
         if (canSkip)
-          TextButton(
-            key: const Key('setup-skip'),
-            onPressed: _measure.busy ? null : () => _next(skipped: true),
-            child: Text(localized(context, 'Skip', 'Atla')),
+          FocusRing(
+            borderRadius: _pill,
+            child: TextButton(
+              key: const Key('setup-skip'),
+              onPressed: _measure.busy ? null : () => _next(skipped: true),
+              child: Text(localized(context, 'Skip', 'Atla')),
+            ),
           ),
       ],
     ),

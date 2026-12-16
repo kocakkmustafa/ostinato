@@ -22,6 +22,9 @@ pub mod practice;
 // OST-068 R6 dilim 1: saf haftalık hedef mantığı (Dart `weekly_goal.dart` portu): Dart'a AÇILMAZ.
 pub mod retention;
 
+// YENİ-54 dilim 1: saf alıştırma üreteci çekirdeği (köprüsüz): Dart'a AÇILMAZ.
+pub mod drill;
+
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml
 // `[lints.clippy]`) bu modüle uygulamıyoruz. `api/` unsafe-yasaklıdır.
 #[allow(

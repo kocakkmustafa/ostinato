@@ -13,6 +13,7 @@ import '../../course/ear_weak_points_store.dart';
 import '../../course/rust_ear_review_scheduler.dart';
 import '../../course_access.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../ostinato_release_policy.dart';
 import '../../screens/settings_copy.dart';
@@ -42,6 +43,9 @@ import 'v1_paywall_copy.dart';
 /// open module every lesson is open. Independently of that module gate,
 /// lessons outside the free scope (`ostinatoV1FreeStages`) open only through
 /// the paid-access guard; titles, chips and progress stay readable.
+/// Satır/modül odak halkası köşesi (OST-098 r2).
+final _tileRadius = OstinatoRadius.all(OstinatoRadius.lg);
+
 class V1PracticeListScreen extends StatefulWidget {
   const V1PracticeListScreen({
     super.key,
@@ -642,7 +646,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         padding: EdgeInsets.zero,
         child: Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-          child: ExpansionTile(
+          // Halka yalnız modül BAŞLIĞINI sarar; içindeki ders odaklıyken
+          // modül halkası yanmaz (iç içe iki halka yok).
+          child: _UnitTile(
             key: PageStorageKey('v1-course-unit-${unit.id}'),
             initiallyExpanded: expanded || _expanded.contains(unit.id),
             onExpansionChanged: (open) =>
@@ -779,67 +785,70 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     // membership page, so the paid scope is reachable before the checkpoints
     // (App Review); after that the module gate applies as usual.
     final previewPaid = !open && paid;
-    return ListTile(
-      key: Key('v1-practice-${lesson.id}'),
-      enabled: open || previewPaid,
-      leading: Icon(switch (status) {
-        V1LessonStatus.completed ||
-        V1LessonStatus.tuned ||
-        V1LessonStatus.testPassed => Icons.check_circle,
-        V1LessonStatus.passed => Icons.check_circle_outline,
-        V1LessonStatus.selfReported ||
-        V1LessonStatus.drillPassed ||
-        V1LessonStatus.heldSelfReported => Icons.task_alt,
-        V1LessonStatus.locked => Icons.lock_outline,
-        V1LessonStatus.held => Icons.pause_circle_outline,
-        _ =>
-          lesson.availability == V1LessonAvailability.measured
-              ? Icons.play_circle_outline
-              : Icons.menu_book_outlined,
-      }),
-      title: Text(lesson.lesson.title.of(context)),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            uiText(context, _chip(lesson)),
-            key: Key('v1-course-chip-${lesson.id}'),
-            style: hankenText(
-              size: 12,
-              color: lesson.availability == V1LessonAvailability.measured
-                  ? palette.success
-                  : palette.textMuted,
-            ),
-          ),
-          Text(
-            _status(context, lesson, status, record),
-            key: Key('v1-course-status-${lesson.id}'),
-            style: monoText(),
-          ),
-        ],
-      ),
-      // The suggested next lesson ("Start next lesson" rule); the others in
-      // an open module stay tappable. A paid lesson also carries its
-      // membership mark.
-      trailing: switch ((isNext, paid)) {
-        (true, true) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
+    return FocusRing(
+      borderRadius: _tileRadius,
+      child: ListTile(
+        key: Key('v1-practice-${lesson.id}'),
+        enabled: open || previewPaid,
+        leading: Icon(switch (status) {
+          V1LessonStatus.completed ||
+          V1LessonStatus.tuned ||
+          V1LessonStatus.testPassed => Icons.check_circle,
+          V1LessonStatus.passed => Icons.check_circle_outline,
+          V1LessonStatus.selfReported ||
+          V1LessonStatus.drillPassed ||
+          V1LessonStatus.heldSelfReported => Icons.task_alt,
+          V1LessonStatus.locked => Icons.lock_outline,
+          V1LessonStatus.held => Icons.pause_circle_outline,
+          _ =>
+            lesson.availability == V1LessonAvailability.measured
+                ? Icons.play_circle_outline
+                : Icons.menu_book_outlined,
+        }),
+        title: Text(lesson.lesson.title.of(context)),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _nextChip(context, lesson),
-            const SizedBox(height: 4),
-            _membershipMark(context, lesson.id),
+            Text(
+              uiText(context, _chip(lesson)),
+              key: Key('v1-course-chip-${lesson.id}'),
+              style: hankenText(
+                size: 12,
+                color: lesson.availability == V1LessonAvailability.measured
+                    ? palette.success
+                    : palette.textMuted,
+              ),
+            ),
+            Text(
+              _status(context, lesson, status, record),
+              key: Key('v1-course-status-${lesson.id}'),
+              style: monoText(),
+            ),
           ],
         ),
-        (true, false) => _nextChip(context, lesson),
-        (false, true) => _membershipMark(context, lesson.id),
-        (false, false) => null,
-      },
-      onTap: open
-          ? () => unawaited(_open(state.catalog, lesson))
-          : previewPaid
-          ? () => unawaited(_previewPaid(lesson))
-          : null,
+        // The suggested next lesson ("Start next lesson" rule); the others in
+        // an open module stay tappable. A paid lesson also carries its
+        // membership mark.
+        trailing: switch ((isNext, paid)) {
+          (true, true) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _nextChip(context, lesson),
+              const SizedBox(height: 4),
+              _membershipMark(context, lesson.id),
+            ],
+          ),
+          (true, false) => _nextChip(context, lesson),
+          (false, true) => _membershipMark(context, lesson.id),
+          (false, false) => null,
+        },
+        onTap: open
+            ? () => unawaited(_open(state.catalog, lesson))
+            : previewPaid
+            ? () => unawaited(_previewPaid(lesson))
+            : null,
+      ),
     );
   }
 
@@ -945,15 +954,96 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             );
       return GlassCard(
         padding: EdgeInsets.zero,
-        child: ListTile(
-          key: const Key('v1-practice-setup'),
-          leading: const Icon(Icons.tune),
-          title: Text(localized(context, 'Setup', 'Kurulum')),
-          subtitle: Text(line, key: const Key('v1-practice-setup-status')),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => unawaited(_openSetup()),
+        child: FocusRing(
+          borderRadius: _tileRadius,
+          child: ListTile(
+            key: const Key('v1-practice-setup'),
+            leading: const Icon(Icons.tune),
+            title: Text(localized(context, 'Setup', 'Kurulum')),
+            subtitle: Text(line, key: const Key('v1-practice-setup-status')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => unawaited(_openSetup()),
+          ),
         ),
       );
     },
   );
+}
+
+/// Modül kartı: açılır başlık + dersler. [FocusRing] yalnız BAŞLIĞI sarar;
+/// gövdedeki ders odaklıyken modül halkası yanmaz (`ExpansionTile` başlığı
+/// dışarıdan sarılamadığı için aynı davranış burada kurulur).
+class _UnitTile extends StatefulWidget {
+  const _UnitTile({
+    super.key,
+    required this.initiallyExpanded,
+    required this.onExpansionChanged,
+    required this.leading,
+    required this.title,
+    required this.subtitle,
+    required this.children,
+  });
+
+  final bool initiallyExpanded;
+  final ValueChanged<bool> onExpansionChanged;
+  final Widget leading;
+  final Widget title;
+  final Widget subtitle;
+  final List<Widget> children;
+
+  @override
+  State<_UnitTile> createState() => _UnitTileState();
+}
+
+class _UnitTileState extends State<_UnitTile> {
+  late bool _open = widget.initiallyExpanded;
+
+  @override
+  void initState() {
+    super.initState();
+    // ExpansionTile ile aynı: kullanıcının seçimi PageStorage'dan okunur.
+    final saved = PageStorage.maybeOf(context)?.readState(context);
+    if (saved is bool) _open = saved;
+  }
+
+  void _toggle() {
+    setState(() => _open = !_open);
+    PageStorage.maybeOf(context)?.writeState(context, _open);
+    widget.onExpansionChanged(_open);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = MaterialLocalizations.of(context);
+    // ExpansionTile ile aynı: açıkken başlık ve ikonlar primary renk.
+    final accent = _open ? Theme.of(context).colorScheme.primary : null;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FocusRing(
+          borderRadius: _tileRadius,
+          child: Semantics(
+            expanded: _open,
+            onTapHint: _open
+                ? loc.expandedIconTapHint
+                : loc.collapsedIconTapHint,
+            child: ListTile(
+              textColor: accent,
+              iconColor: accent,
+              leading: widget.leading,
+              title: widget.title,
+              subtitle: widget.subtitle,
+              trailing: AnimatedRotation(
+                turns: _open ? 0.5 : 0,
+                duration: motionDuration(context, OstinatoMotion.base),
+                child: const Icon(Icons.expand_more),
+              ),
+              onTap: _toggle,
+            ),
+          ),
+        ),
+        if (_open) Column(children: widget.children),
+      ],
+    );
+  }
 }

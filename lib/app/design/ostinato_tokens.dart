@@ -38,6 +38,7 @@ abstract final class OstinatoRadius {
   static const double md = 12;
   static const double lg = 16;
   static const double xl = 22;
+  static const double pill = 40;
 
   static BorderRadius all(double radius) => BorderRadius.circular(radius);
 }
