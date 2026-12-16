@@ -10,6 +10,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -349,13 +350,20 @@ void main() {
       tester,
     ) async {
       final c = await running(tester);
+      final noise = math.Random(1);
+      var ts = rig.local;
       for (var i = 0; i < 400 && c.phase != PracticePhase.finished; i++) {
+        // Quiet noise, as the resilience tests: pure silence fails the run.
         final x = Float64List(4800);
-        rig.channel.pushChunk(x, sampleRate: 48000, tNativeUs: i * 100000);
-        rig.local = (i + 1) * 100000;
+        for (var k = 0; k < x.length; k++) {
+          x[k] = (noise.nextDouble() * 2 - 1) * .002;
+        }
+        rig.channel.pushChunk(x, sampleRate: 48000, tNativeUs: ts);
+        ts += 100000;
+        rig.local = ts;
         await tester.pump();
         if (rig.channel.metronome != null && c.timeline == null) {
-          rig.channel.pushMetronomeAnchor((i + 1) * 100000 + 200000);
+          rig.channel.pushMetronomeAnchor(ts + 200000);
           await tester.pump();
         }
         c.tick();
