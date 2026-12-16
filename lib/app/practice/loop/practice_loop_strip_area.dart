@@ -79,7 +79,12 @@ class PracticeStripArea extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     return GlassCard(
-      padding: const EdgeInsets.fromLTRB(10, 10, 10, 10),
+      padding: const EdgeInsets.fromLTRB(
+        OstinatoSpace.smPlus,
+        OstinatoSpace.smPlus,
+        OstinatoSpace.smPlus,
+        OstinatoSpace.smPlus,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -260,7 +265,9 @@ class PracticeStripArea extends StatelessWidget {
                       label: uiText(context, GhostLevelCopy.preStartPreview),
                       child: ExcludeSemantics(
                         child: Padding(
-                          padding: const EdgeInsets.only(top: 6),
+                          padding: const EdgeInsets.only(
+                            top: OstinatoSpace.xsPlus,
+                          ),
                           child: Text(
                             uiText(context, GhostLevelCopy.preStartPreview),
                             style: hankenText(

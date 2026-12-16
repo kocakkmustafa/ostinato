@@ -185,7 +185,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
             OstinatoSpace.lg,
-            10,
+            OstinatoSpace.smPlus,
             OstinatoSpace.lg,
             32,
           ),
@@ -201,7 +201,10 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
                 Expanded(
                   child: Text(
                     widget.title,
-                    style: hankenText(size: OstinatoType.titlePlus, weight: FontWeight.w600),
+                    style: hankenText(
+                      size: OstinatoType.titlePlus,
+                      weight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -226,14 +229,14 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
             if (_left > 0 && _cue == null)
               GlassCard(
                 key: const Key('camera-hold-status'),
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
                 child: Text(_statusText(context), style: body),
               ),
             if (_cue case final cue? when _left > 0) ...[
               const SizedBox(height: OstinatoSpace.md),
               GlassCard(
                 key: const Key('camera-hold-hint'),
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
                 child: Text(
                   uiText(
                     context,

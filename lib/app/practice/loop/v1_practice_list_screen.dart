@@ -445,7 +445,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                 return ListView(
                   padding: const EdgeInsets.fromLTRB(
                     OstinatoSpace.lg,
-                    10,
+                    OstinatoSpace.smPlus,
                     OstinatoSpace.lg,
                     OstinatoSpace.xl,
                   ),
@@ -576,7 +576,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       key: Key('v1-course-level-${level.level}'),
       padding: const EdgeInsets.fromLTRB(
         OstinatoSpace.xs,
-        18,
+        OstinatoSpace.lgPlus,
         OstinatoSpace.xs,
         OstinatoSpace.sm,
       ),
@@ -589,7 +589,10 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                 V1CourseCopy.levelTitle,
                 values: {'v0': level.level},
               ),
-              style: hankenText(size: OstinatoType.leadPlus, weight: FontWeight.w600),
+              style: hankenText(
+                size: OstinatoType.leadPlus,
+                weight: FontWeight.w600,
+              ),
             ),
           ),
           Text(
@@ -909,7 +912,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         child: Container(
           key: Key('v1-course-next-${lesson.id}'),
           padding: const EdgeInsets.symmetric(
-            horizontal: 10,
+            horizontal: OstinatoSpace.smPlus,
             vertical: OstinatoSpace.xs,
           ),
           decoration: BoxDecoration(

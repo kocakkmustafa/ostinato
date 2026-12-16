@@ -28,7 +28,7 @@ class PracticeDrillButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: OstinatoSpace.smPlus),
       child: OutlinedButton.icon(
         key: const Key('practice-drill'),
         icon: const Icon(Icons.quiz_outlined),
@@ -66,7 +66,7 @@ class PracticeTuningCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: OstinatoSpace.smPlus),
       child: SessionTuningGateCard(
         preset: TuningPresets.guitarStandard,
         onTune: !enabled
@@ -124,7 +124,7 @@ class PracticeLoopBody extends StatelessWidget {
                         OstinatoSpace.lg,
                         2,
                         OstinatoSpace.lg,
-                        6,
+                        OstinatoSpace.xsPlus,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -182,12 +182,12 @@ class PracticeLoopHeader extends StatelessWidget {
           freeTempo: freeTempo,
           stageMode: stageMode,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: OstinatoSpace.smPlus),
         Text(
           lesson.practice.task.of(context),
           style: hankenText(size: OstinatoType.smallPlus, height: 1.45),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: OstinatoSpace.smPlus),
         // A clapping lesson whose task also has a question part
         // (ear-s1-m03-04, ear-s2-m07-03/04): the drill opens from here.
         // Clapping alone decides the pass.
