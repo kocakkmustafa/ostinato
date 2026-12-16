@@ -432,15 +432,15 @@ class _ChoiceCard extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: FocusRing(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
           child: InkWell(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
             onTap: onTap,
             child: Ink(
               padding: const EdgeInsets.all(OstinatoSpace.lg),
               decoration: BoxDecoration(
                 color: p.controlSurface,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
                 border: Border.all(color: p.glassBorder),
               ),
               child: ConstrainedBox(

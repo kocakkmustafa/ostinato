@@ -479,7 +479,7 @@ class _CameraStage extends StatelessWidget {
               color: warn
                   ? OstinatoPalette.of(context).controlSurface
                   : OstinatoPalette.of(context).surface,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

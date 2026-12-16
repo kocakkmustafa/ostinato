@@ -105,7 +105,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
                     gradient: hue.softGradient,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
                     border: Border.all(
                       color: OstinatoPalette.of(context).glassBorder,
                     ),

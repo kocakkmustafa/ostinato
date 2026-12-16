@@ -524,7 +524,7 @@ class ReviewScreenRoute extends StatelessWidget {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: p.controlSurface,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
                   border: Border.all(color: p.controlBorder),
                 ),
                 child: Column(

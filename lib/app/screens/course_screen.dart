@@ -191,7 +191,7 @@ class _LessonRow extends StatelessWidget {
       color: Colors.transparent,
       child: NavCardInkWell(
         key: Key('lesson-${lesson.id}'),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
         onTap: () {
           final Widget screen = lessonScreenFor(
             discipline: discipline,
@@ -208,7 +208,7 @@ class _LessonRow extends StatelessWidget {
             vertical: 15,
           ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
             color: bg,
             border: Border.all(color: OstinatoPalette.of(context).glassBorder),
           ),

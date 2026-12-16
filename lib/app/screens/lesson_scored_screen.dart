@@ -183,7 +183,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
                   border: Border.all(
                     color: OstinatoPalette.of(context).glassBorder,
                   ),
