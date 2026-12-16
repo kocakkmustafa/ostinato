@@ -176,9 +176,21 @@ DECLARED = {
                    "test_flow_store.dart",
                    "tuner_check_memory.dart", "weekly_goal_store.dart"],
     "userArtifactMayBePersisted": True,
-    "userArtifactFiles": ["live_screen.dart", "review_screen.dart",
+    "userArtifactFiles": ["camera_hold_screen.dart",
+                          "camera_lesson_result.dart",
+                          "live_screen.dart", "review_screen.dart",
                           "session_store.dart"],
     "$why": (
+        "GÜNCEL ENVANTER 2026-12-16 (OST-074, kurucu sözü 2026-12-16 10:00): "
+        "kamera gövde dersi (`practice/camera/camera_hold_screen.dart`) süre "
+        "dolunca oturum özetini `practice/camera/camera_lesson_result.dart` "
+        "üzerinden mevcut `session_store.dart` deposuna yazar; kullanıcı "
+        "artefaktını anan dosya 3→5. Yazma çağrısı ve yazan dosya sayısı "
+        "DEĞİŞMEDİ (21 çağrı, 20 dosya): yeni yazma yolu yok, yazan yine "
+        "`session_store.dart`. Saklanan yalnız yedi alan: sürüm, disiplin, "
+        "ders, zaman, saniye, örnek sayısı, bant dışı sayısı; görüntü, kare "
+        "ve işaret noktası saklanmaz. Ayna dersi hiçbir şey yazmaz. Bayrak "
+        "`ostinatoCameraLessonsOpen` kapalıdır. "
         "GÜNCEL ENVANTER 2026-12-03 (OST-080): `course/ear_weak_points_store.dart` "
         "(YENİ) kulak alıştırması zayıf nokta kaydını hesap dizinine "
         "`v1_ear_weak_points.v1.json` olarak yazar; ölçüm yazma çağrısı 20→21, "
