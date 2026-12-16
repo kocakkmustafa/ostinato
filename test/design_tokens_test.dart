@@ -27,14 +27,34 @@ void main() {
   test('OstinatoType: ordered sizes, never below the 12 sp text floor', () {
     const List<double> sizes = <double>[
       OstinatoType.caption,
+      OstinatoType.captionPlus,
       OstinatoType.small,
+      OstinatoType.smallPlus,
       OstinatoType.body,
+      OstinatoType.bodyPlus,
       OstinatoType.lead,
+      OstinatoType.leadPlus,
       OstinatoType.title,
+      OstinatoType.titlePlus,
       OstinatoType.heading,
+      OstinatoType.headingPlus,
       OstinatoType.display,
     ];
-    expect(sizes, <double>[12, 13, 14, 16, 18, 22, 28]);
+    expect(sizes, <double>[
+      12,
+      12.5,
+      13,
+      13.5,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      22,
+      27,
+      28,
+    ]);
     for (int i = 1; i < sizes.length; i++) {
       expect(sizes[i], greaterThan(sizes[i - 1]));
     }
@@ -46,9 +66,11 @@ void main() {
       OstinatoRadius.sm,
       OstinatoRadius.md,
       OstinatoRadius.lg,
+      OstinatoRadius.lgPlus,
+      OstinatoRadius.xlMinus,
       OstinatoRadius.xl,
     ];
-    expect(radii, <double>[8, 12, 16, 22]);
+    expect(radii, <double>[8, 12, 16, 18, 20, 22]);
     for (int i = 1; i < radii.length; i++) {
       expect(radii[i], greaterThan(radii[i - 1]));
     }

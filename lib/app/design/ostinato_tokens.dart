@@ -24,11 +24,29 @@ abstract final class OstinatoSpace {
 /// Nothing below [caption]: 12 is the floor for secondary text (A11Y-06).
 abstract final class OstinatoType {
   static const double caption = 12;
+
+  /// Secondary labels and helper lines that sit just above the caption floor.
+  static const double captionPlus = 12.5;
   static const double small = 13;
+
+  /// Compact body copy in cards and lists, half a step above [small].
+  static const double smallPlus = 13.5;
   static const double body = 14;
+
+  /// Reading text that is slightly larger than [body] (lesson and drill copy).
+  static const double bodyPlus = 15;
   static const double lead = 16;
+
+  /// Emphasised short lines and card values between [lead] and [title].
+  static const double leadPlus = 17;
   static const double title = 18;
+
+  /// Screen and dialog titles that sit above [title].
+  static const double titlePlus = 20;
   static const double heading = 22;
+
+  /// Large headline numbers and hero lines just below [display].
+  static const double headingPlus = 27;
   static const double display = 28;
 }
 
@@ -37,6 +55,12 @@ abstract final class OstinatoRadius {
   static const double sm = 8;
   static const double md = 12;
   static const double lg = 16;
+
+  /// Large cards and panels, a step above [lg].
+  static const double lgPlus = 18;
+
+  /// Sheets and big containers, between [lgPlus] and [xl].
+  static const double xlMinus = 20;
   static const double xl = 22;
   static const double pill = 40;
 
