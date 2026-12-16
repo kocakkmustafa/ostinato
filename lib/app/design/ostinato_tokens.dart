@@ -11,12 +11,30 @@ import 'package:flutter/painting.dart';
 // the scales and gives each a first real use; moving the remaining literals
 // over is stage 2. A new literal that matches a step should use the token.
 
-/// Spacing: gaps, paddings. Always a multiple of 4.
+/// Spacing: gaps, paddings. The base steps ([xs], [sm], [md], [lg], [xl]) are
+/// multiples of 4. The in-between steps ([xsPlus], [smPlus], [mdPlus],
+/// [lgPlus], [xlMinus]) name gaps the screens already use; they are candidates
+/// for collapsing into a base step after a look on a device.
 abstract final class OstinatoSpace {
   static const double xs = 4;
+
+  /// Hairline-plus gap: a label above its helper line, top padding of a row.
+  static const double xsPlus = 6;
   static const double sm = 8;
+
+  /// Compact card and list padding, between [sm] and [md].
+  static const double smPlus = 10;
   static const double md = 12;
+
+  /// Card inner padding and field gaps, between [md] and [lg].
+  static const double mdPlus = 14;
   static const double lg = 16;
+
+  /// Panel and card padding, a step above [lg].
+  static const double lgPlus = 18;
+
+  /// Screen side padding and section gaps, between [lgPlus] and [xl].
+  static const double xlMinus = 20;
   static const double xl = 24;
 }
 
