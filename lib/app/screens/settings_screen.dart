@@ -164,8 +164,9 @@ class SettingsScreen extends StatelessWidget {
                     ).push<void>(MaterialPageRoute<void>(builder: membership)),
                     icon: const Icon(Icons.workspace_premium_outlined),
                     label: Text(
-                      MotionAccountLocalizations.of(context)
-                          .text(MotionAccountString.membershipTitle),
+                      MotionAccountLocalizations.of(
+                        context,
+                      ).text(MotionAccountString.membershipTitle),
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -242,7 +243,7 @@ class SettingsScreen extends StatelessWidget {
                   choice: crashReportChoice ?? const FileCrashReportConsent(),
                   isRestricted: crashReportRestricted ?? deviceIsRestricted,
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: OstinatoSpace.md),
               ],
               if (display != null) ...<Widget>[
                 PracticeDisplaySettingCard(controller: display),
