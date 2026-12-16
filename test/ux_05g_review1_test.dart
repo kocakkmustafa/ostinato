@@ -20,6 +20,7 @@ import 'package:ostinato/app/stage/ghost_store.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05g_rig.dart';
 
 V1Lesson _lesson05h3() => V1Lesson.fromJson(
@@ -295,6 +296,7 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await t.pump();
       }
+      await settleStageLoad(t);
       await _help(t);
       // u2: Hatirlama secili ve ogeleri (preStartPreview, beat) gorunur
       expect(

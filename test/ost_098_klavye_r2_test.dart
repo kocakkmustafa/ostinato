@@ -28,6 +28,7 @@ import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart';
 import 'package:ostinato/main.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'support/slow_disk.dart' show settleLayerLoads, settleStageLoad, waitFor;
 import 'support/practice_host.dart';
 import 'support/ux_05f_rig.dart';
 
@@ -191,6 +192,7 @@ Future<void> _settle(WidgetTester t) async {
   for (var i = 0; i < 6; i++) {
     await t.pump(const Duration(milliseconds: 50));
   }
+  await settleLayerLoads(t);
 }
 
 // ---------------------------------------------------------------------------
@@ -246,6 +248,13 @@ final _surfaces = <_Surface>[
           ),
         ),
       );
+      // The list reads its stores first (a loading spinner animates until
+      // then); wait for the loaded list, bounded, before settling.
+      await waitFor(
+        t,
+        find.byKey(const Key('v1-practice-gtr-s1-m01-01')),
+        what: 'the practice list to finish loading',
+      );
       await t.pumpAndSettle();
     },
     stops: () => [
@@ -299,6 +308,7 @@ final _surfaces = <_Surface>[
       for (var i = 0; i < 4; i++) {
         await t.pump();
       }
+      await settleStageLoad(t);
     },
     stops: () => [
       _button('Akort et'),
@@ -605,6 +615,7 @@ void main() {
             ),
           ),
         );
+        await waitFor(t, title, what: 'the practice list to finish loading');
         await t.pumpAndSettle();
         expect(
           lesson,
@@ -619,6 +630,12 @@ void main() {
         await t.pumpAndSettle();
         expect(title, findsNothing, reason: 'başlık ağaçtan düşmüş olmalı');
         show.value = true;
+        await t.pump();
+        await waitFor(
+          t,
+          title,
+          what: 'the rebuilt practice list to finish loading',
+        );
         await t.pumpAndSettle();
         expect(title, findsOneWidget);
         expect(

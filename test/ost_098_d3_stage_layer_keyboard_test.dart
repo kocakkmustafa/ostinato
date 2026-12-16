@@ -16,6 +16,7 @@ import 'package:ostinato/app/stage/listening_off_store.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'support/slow_disk.dart' show settleLayerLoads, settleStageLoad;
 import 'support/localized_widget_ready.dart';
 import 'support/ux_05f_rig.dart';
 
@@ -65,6 +66,7 @@ Future<void> _boot(WidgetTester t, Rig05f rig, V1CourseCatalog catalog) async {
   for (var i = 0; i < 6; i++) {
     await t.pump();
   }
+  await settleStageLoad(t);
 }
 
 Future<void> _settle(WidgetTester t) async {
@@ -72,6 +74,7 @@ Future<void> _settle(WidgetTester t) async {
     await t.runAsync(() => Future<void>.delayed(Duration.zero));
     await t.pump(const Duration(milliseconds: 500));
   }
+  await settleLayerLoads(t);
 }
 
 Future<void> _open(WidgetTester t, String handle, String inside) async {

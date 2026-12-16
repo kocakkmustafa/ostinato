@@ -36,6 +36,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 const _loading = 'Yükleniyor…';
@@ -110,7 +111,11 @@ final class _Seeded implements V1PracticeProgress {
   _Seeded(this.records);
   final Map<String, V1PracticeRecord> records;
   @override
-  Future<Map<String, V1PracticeRecord>> load() async => Map.of(records);
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
+    return Map.of(records);
+  }
+
   @override
   Future<V1PracticeRecord> recordRun(
     String id,
@@ -121,7 +126,11 @@ final class _Seeded implements V1PracticeProgress {
 
 final class _FailingWrite implements V1PracticeProgress {
   @override
-  Future<Map<String, V1PracticeRecord>> load() async => {};
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
+    return {};
+  }
+
   @override
   Future<V1PracticeRecord> recordRun(
     String id,
@@ -215,6 +224,9 @@ Future<void> _boot(
     languageTag: tag,
     anchor: find.byType(StageHomeScreen),
     reason: tag,
+    // A store that holds its read open is the point of those tests.
+    settleStage:
+        progress is! _Hang && !(progress is _Flaky && progress.hangFirst),
   );
   for (var i = 0; i < 6; i++) {
     await t.pump();
@@ -320,9 +332,11 @@ void main() {
       await t.pump(const Duration(seconds: 11));
       await t.pump();
       await t.tap(find.byKey(const Key('stage-retry')));
-      for (var i = 0; i < 6; i++) {
-        await t.pump();
-      }
+      await waitFor(
+        t,
+        find.byType(PracticeLoopScreen),
+        what: 'the stage to reopen after "Tekrar dene"',
+      );
       expect(find.byType(PracticeLoopScreen), findsOneWidget);
       expect(find.byKey(const Key('stage-retry')), findsNothing);
       final id = _shown(t);
@@ -372,9 +386,11 @@ void main() {
       final rig = Rig05f();
       await _boot(t, rig, catalog, _Flaky(hangFirst: false));
       await t.tap(find.byKey(const Key('stage-retry')));
-      for (var i = 0; i < 6; i++) {
-        await t.pump();
-      }
+      await waitFor(
+        t,
+        find.byType(PracticeLoopScreen),
+        what: 'the stage to reopen after "Tekrar dene"',
+      );
       expect(find.byType(PracticeLoopScreen), findsOneWidget);
       expect(find.byKey(const Key('stage-load-error')), findsNothing);
       expect(find.byKey(const Key('stage-retry')), findsNothing);
@@ -418,6 +434,11 @@ void main() {
           ),
         ),
       );
+      await waitFor(
+        t,
+        find.byKey(const Key('practice-start')),
+        what: 'the practice screen to finish loading',
+      );
       await t.tap(find.byKey(const Key('practice-start')));
       await t.pump();
       final c = controller!;
@@ -441,6 +462,11 @@ void main() {
       }
       await t.pumpAndSettle();
       expect(c.phase, PracticePhase.finished);
+      await waitFor(
+        t,
+        find.text(_notSaved),
+        what: 'the "not saved" notice after the failed write',
+      );
       expect(find.text(_notSaved), findsOneWidget);
       expect(t.takeException(), isNull);
       await t.pumpWidget(const SizedBox());
