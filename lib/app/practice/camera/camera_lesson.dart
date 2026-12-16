@@ -28,3 +28,23 @@ const Map<String, CameraLesson> v1CameraLessons = {
   // camera for 30 seconds."
   'gtr-s1-m01-03': (part: CameraPart.mirror, holdSeconds: 30),
 };
+
+/// What a measured lesson's optional mirror rehearsal asks the learner to
+/// watch. Wave 3 adds its own values; nothing is declared before it is used.
+enum MirrorFocus {
+  /// The strumming hand: loose, always moving down and up.
+  strummingHand,
+}
+
+/// A measured (microphone) lesson's mirror rehearsal: how long the mirror
+/// stays open and what to watch. Optional, before the practice, never part of
+/// the measurement and never saved (founder 2026-12-16). Not part of
+/// [v1CameraLessons]: there the lesson's own part is the camera.
+typedef MirrorRehearsal = ({int holdSeconds, MirrorFocus focus});
+
+/// The measured lessons that offer the rehearsal, by lesson id.
+const Map<String, MirrorRehearsal> v1MirrorRehearsals = {
+  'gtr-s1-m03-07': (holdSeconds: 30, focus: MirrorFocus.strummingHand),
+  'gtr-s2-m06-01': (holdSeconds: 30, focus: MirrorFocus.strummingHand),
+  'gtr-s2-m06-02': (holdSeconds: 30, focus: MirrorFocus.strummingHand),
+};

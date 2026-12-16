@@ -227,9 +227,10 @@ Varsayılan kural (ders kartında istisna yazılmadıkça):
 
 ## 10. Kamera kuralı
 
-- Kamera yalnız S1'de, yalnız duruş ve el konumu için kullanılır (`K`, motor `A7`).
-- Cihazda çalışır, kare saklanmaz ve yüklenmez, puan vermez. Görüntü yetersizse "göremedim" der, tahmin yürütmez.
-- S2 ve sonrasında kamera dersi yoktur. "Duruşumu kontrol et" kalıcı araç olarak isteğe bağlı kalır; puanlamaya girmez.
+- Kamera duruş ile el ya da kol yerleşimi için kullanılır (`K`, motor `A7`). Gövde eğimi ipucu yalnız oturuş dersindedir; başka yerde kamera yalnız bir aynadır: hiçbir şey ölçmez, ipucu vermez.
+- Ayna provası S2 ve S3'te de olabilir (kurucu, 2026-12-16): fiziksel bir düzeni öğreten dersin çalışma ekranında isteğe bağlı bir karttır; çalışmayı, ölçümü ve tamamlanmayı etkilemez.
+- Cihazda çalışır, puan vermez, aynadan hiçbir şey saklanmaz. Görüntü yetersizse "göremedim" der, tahmin yürütmez.
+- "Duruşumu kontrol et" kalıcı araç olarak isteğe bağlı kalır; puanlamaya girmez.
 
 ---
 

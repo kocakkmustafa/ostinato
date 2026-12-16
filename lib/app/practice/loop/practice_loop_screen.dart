@@ -9,6 +9,8 @@ import '../../app_theme.dart';
 import '../../drill/drill_generator.dart';
 import '../../ostinato_release_policy.dart';
 import '../../stage/ghost_policy.dart' show GhostLevel;
+import '../camera/camera_lesson.dart';
+import '../camera/mirror_camera.dart';
 import '../own_recording/own_recording.dart';
 import '../own_recording/own_recording_preference.dart';
 import '../own_recording/recorder_background_guard.dart';
@@ -24,6 +26,7 @@ import 'practice_loop_ghost_panel.dart';
 import 'practice_loop_guides.dart';
 import 'practice_loop_hints.dart';
 import 'practice_loop_mic_strip.dart';
+import 'practice_loop_mirror_card.dart';
 import 'practice_loop_result_flow.dart';
 import 'practice_loop_settings_panel.dart';
 import 'practice_loop_strip_area.dart';
@@ -67,7 +70,16 @@ class PracticeLoopScreen extends StatefulWidget {
     this.onPreviewChanged,
     this.beforeStart,
     this.onRunRecorded,
+    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
+    this.mirrorCamera,
   });
+
+  /// OST-074: the optional mirror rehearsal card (release flag, default
+  /// closed). False = no card, nothing else changes.
+  final bool cameraLessonsOpen;
+
+  /// The rehearsal's mirror camera; null = the device front camera.
+  final MirrorCamera Function()? mirrorCamera;
 
   /// OST-UX-05d: called once the finished run's store write is over (done or
   /// failed), so a host can re-read the stored records. Null = nothing.
@@ -534,6 +546,16 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 stageMode: widget.stageMode,
                 showTuningCard: !_ranOnce && widget.lesson.course == 'gtr',
               ),
+              if (widget.cameraLessonsOpen &&
+                  !widget.stageMode &&
+                  _c.canEditSettings &&
+                  !(_previewing || _settingUp || _beginning) &&
+                  v1MirrorRehearsals.containsKey(lesson.id))
+                PracticeMirrorCard(
+                  lesson: lesson,
+                  listen: _listen,
+                  camera: widget.mirrorCamera,
+                ),
               if (_c.canEditSettings)
                 PracticeSettingsPanel(
                   c: _c,

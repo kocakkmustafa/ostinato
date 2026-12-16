@@ -29,6 +29,7 @@ class MirrorHoldScreen extends StatefulWidget {
     required this.title,
     required this.holdSeconds,
     this.camera,
+    this.liveLine = CameraLessonCopy.mirrorLive,
   });
 
   final String title;
@@ -36,6 +37,9 @@ class MirrorHoldScreen extends StatefulWidget {
 
   /// Makes one camera per opening; defaults to [DeviceMirrorCamera].
   final MirrorCamera Function()? camera;
+
+  /// The line under the live image; a rehearsal passes its own.
+  final UiCopy liveLine;
 
   @override
   State<MirrorHoldScreen> createState() => _MirrorHoldScreenState();
@@ -170,7 +174,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                 child: camera.preview(),
               ),
               const SizedBox(height: 12),
-              Text(uiText(context, CameraLessonCopy.mirrorLive), style: body),
+              Text(uiText(context, widget.liveLine), style: body),
             ] else if (_left > 0)
               GlassCard(
                 key: const Key('mirror-hold-status'),
@@ -207,12 +211,14 @@ Future<void> openMirrorHold(
   required String title,
   required int holdSeconds,
   MirrorCamera Function()? camera,
+  UiCopy liveLine = CameraLessonCopy.mirrorLive,
 }) => Navigator.of(context).push<void>(
   MaterialPageRoute(
     builder: (_) => MirrorHoldScreen(
       title: title,
       holdSeconds: holdSeconds,
       camera: camera,
+      liveLine: liveLine,
     ),
   ),
 );

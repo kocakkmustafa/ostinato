@@ -293,9 +293,7 @@ void main() {
   });
 
   group('5. the card is absent while a run runs or is paused', () {
-    testWidgets('running: gone; paused: gone; after the run: back', (
-      tester,
-    ) async {
+    Future<PracticeSessionController> running(WidgetTester tester) async {
       _tall(tester);
       await tester.pumpWidget(screen(_lessons.first, open: true));
       await tester.pump();
@@ -307,12 +305,29 @@ void main() {
       final c = rig.controller!;
       expect(c.phase, PracticePhase.running);
       expect(_card, findsNothing);
+      return c;
+    }
+
+    testWidgets('paused in the background: gone', (tester) async {
+      final c = await running(tester);
       await c.pauseForBackground();
       await tester.pump();
       expect(c.phase, PracticePhase.paused);
       expect(_card, findsNothing);
-      await c.stopForSetup();
+      await dispose05f(tester, rig);
+    });
+
+    testWidgets('after the run is stopped: back', (tester) async {
+      final c = await running(tester);
+      await c.stop();
       await tester.pumpAndSettle();
+      // A stopped run with marks opens its result page; go back from it.
+      if (find.byType(PracticeResultScreen).evaluate().isNotEmpty) {
+        tester
+            .state<NavigatorState>(find.byType(Navigator))
+            .pop(const ResultActionRetry());
+        await tester.pumpAndSettle();
+      }
       expect(c.canEditSettings, isTrue);
       expect(_card, findsOneWidget);
       await dispose05f(tester, rig);

@@ -24,10 +24,14 @@ const bool ostinatoEarTrainingOpen = true;
 const bool ostinatoCameraPracticeAvailable = false;
 
 /// K8 (founder 2026-11-01, scope approved 2026-11-04): the camera part of
-/// the v1 camera lessons (`camera_lesson.dart`). Decision B4: the camera is
-/// used only in the two guitar setup lessons, under four conditions; tickets
-/// OST-074 and OST-019. No release is promised here. While false the lessons
-/// stay checklist-only, exactly as before. Independent of Core's
+/// the v1 camera lessons (`camera_lesson.dart`). Decision B4, widened by the
+/// founder on 2026-12-16: the camera is used for posture and for hand or arm
+/// placement; a trunk-lean hint only in the sitting lesson; elsewhere a mirror
+/// that measures nothing and gives no hint; mirror rehearsals also in stages 2
+/// and 3 (`v1MirrorRehearsals`); no score; nothing from the mirror is stored.
+/// Tickets OST-074 and OST-019. No release is promised here. While false the
+/// lessons stay checklist-only and the practice screens carry no mirror card,
+/// exactly as before. Independent of Core's
 /// `motionCameraCoachingAvailable` and of the live camera practice above.
 const bool ostinatoCameraLessonsOpen = false;
 
