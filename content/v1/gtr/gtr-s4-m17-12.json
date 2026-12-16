@@ -22,8 +22,8 @@
       "tr": "3. telde La majör: 1. perdede Sol♯ 7, 2. perdede La 1, 4. perdede Si 2, 6. perdede Do♯ 3, 7. perdede Re 4, 9. perdede Mi 5, 11. perdede Fa♯ 6."
     },
     {
-      "en": "The same note changes degree with the key: C♯ is 7 in D major and 3 in A major.",
-      "tr": "Aynı notanın derecesi tonla değişir: Do♯, Re majörde 7, La majörde 3'tür."
+      "en": "The same note changes degree with the key: C♯ is 7 in D major and 3 in A major. Either key can be asked on either string: find the key note on the string first, then count.",
+      "tr": "Aynı notanın derecesi tonla değişir: Do♯, Re majörde 7, La majörde 3'tür. Her ton iki telde de sorulabilir: önce ana sesi telde bul, sonra say."
     }
   ],
   "referenceAudio": {

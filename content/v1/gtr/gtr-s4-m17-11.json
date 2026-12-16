@@ -22,8 +22,8 @@
       "tr": "5. telde Do majör: 3. perdede Do 1, 5. perdede Re 2, 7. perdede Mi 3, 8. perdede Fa 4, 10. perdede Sol 5, 12. perdede La 6. 2. perdedeki Si 7'dir."
     },
     {
-      "en": "Read the key first: the same note has a different degree in a different key. D is 5 in G major and 2 in C major.",
-      "tr": "Önce tonu oku: aynı notanın derecesi başka tonda farklıdır. Re, Sol majörde 5, Do majörde 2'dir."
+      "en": "Read the key first: the same note has a different degree in a different key. D is 5 in G major and 2 in C major. Either key can be asked on either string: find the key note on the string first, then count.",
+      "tr": "Önce tonu oku: aynı notanın derecesi başka tonda farklıdır. Re, Sol majörde 5, Do majörde 2'dir. Her ton iki telde de sorulabilir: önce ana sesi telde bul, sonra say."
     }
   ],
   "referenceAudio": {
