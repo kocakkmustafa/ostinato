@@ -26,7 +26,7 @@ import 'package:ostinato/main.dart';
 import 'package:ostinato_posture/ostinato_posture.dart' show SurfaceState;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'support/slow_disk.dart';
+import 'support/slow_disk.dart' as slow;
 import 'support/ux_05f_rig.dart';
 
 /// GEZİLEBİLİR EKRAN SAYIMI — O-074.
@@ -70,7 +70,7 @@ class _RouteWitness extends NavigatorObserver {
 final class _NoChecks implements V1LessonChecks {
   @override
   Future<Map<String, V1LessonCheck>> load() async {
-    await slowDisk();
+    await slow.slowDisk();
     return const <String, V1LessonCheck>{};
   }
 
@@ -839,7 +839,11 @@ void main() {
     );
     // The practice screen reads its stored progress first (real IO): wait for
     // "Başla" as a condition, bounded (OST-174), not for a fixed few frames.
-    await waitFor(t, find.byKey(const Key('practice-start')));
+    await slow.waitFor(
+      t,
+      find.byKey(const Key('practice-start')),
+      what: 'the Başla (practice-start) button',
+    );
     if (await tapIfPossible(t, find.byKey(const Key('practice-start')))) {
       final PracticeSessionController? c = rig.controller;
       expect(
@@ -866,7 +870,11 @@ void main() {
       }
       await t.pumpAndSettle();
       // The result screen needs the run's record write to finish (real IO).
-      await waitFor(t, find.byKey(const Key('result-retry')));
+      await slow.waitFor(
+        t,
+        find.byKey(const Key('result-retry')),
+        what: 'the result-retry button',
+      );
       if (find.byKey(const Key('result-retry')).evaluate().isNotEmpty) {
         noteHost(t, '22 practice run → result', 'PracticeResultScreen');
         requireSubstance(t, 'PracticeResult', 'Try again');

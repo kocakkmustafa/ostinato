@@ -1755,6 +1755,8 @@ void main() {
       t
           .widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen))
           .onRunRecorded!();
+      // Let an already-answered read count before the loop (no real round).
+      await t.pump();
       // The stage re-reads its stores (real IO): wait for that read as a
       // condition, bounded, not for a fixed number of rounds (OST-174).
       for (var i = 0; i < 120 && mem.loadCalls == readsBefore; i++) {

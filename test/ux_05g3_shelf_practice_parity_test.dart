@@ -836,6 +836,11 @@ void main() {
         find.byKey(const Key('practice-start')),
         what: 'the practice screen rebuilt after the account change',
       );
+      await waitFor(
+        t,
+        find.byKey(const Key('stage-shelf-toggle')),
+        what: 'the shelf toggle after the account change',
+      );
       expect(find.byKey(const Key('practice-start')), findsOneWidget);
       expect(
         find.byKey(const Key('stage-shelf-toggle')),
