@@ -23,8 +23,13 @@ const _sceneDirs = [
 ];
 
 // Sahne ve alıştırma ekranlarında kendi animasyonu olmamalı; tek istisna
-// OST-101'de ele alınan, hareket tercihine bağlı metronom noktası.
-const _allowed = {'lib/app/practice/loop/metronome_beat_view.dart'};
+// OST-101'de ele alınan, hareket tercihine bağlı metronom noktası. Ayrıca
+// alıştırma listesindeki birim oku (_UnitTile) süresini motionDuration'dan
+// alır; hareket azaltılınca Duration.zero olur.
+const _allowed = {
+  'lib/app/practice/loop/metronome_beat_view.dart',
+  'lib/app/practice/loop/v1_practice_list_screen.dart',
+};
 
 final _motion = RegExp(
   r'Animated[A-Z]\w*\(|TweenAnimationBuilder|AnimationController|'
