@@ -74,7 +74,7 @@
   ],
   "commonErrors": [
     {
-      "error": { "en": "Hint: wrist bent sharply.", "tr": "İpucu: bilek keskin bükülmüş." },
+      "error": { "en": "In the mirror: wrist bent sharply.", "tr": "Aynada: bilek keskin bükülmüş." },
       "fix": {
         "en": "Bring your elbow a little closer to your body and let the guitar neck point slightly upward.",
         "tr": "Dirseğini biraz gövdene yaklaştır ve gitarın sapı hafifçe yukarı baksın."
@@ -88,7 +88,7 @@
       }
     },
     {
-      "error": { "en": "I can't see.", "tr": "Göremedim." },
+      "error": { "en": "In the mirror: the hands are out of the frame.", "tr": "Aynada: eller kadrajın dışında." },
       "fix": {
         "en": "Bring the phone closer so both hands and the neck fill the frame, with light in front of you.",
         "tr": "Telefonu iki elin ve sap kadrajı dolduracak kadar yaklaştır; ışık önünde olsun."
