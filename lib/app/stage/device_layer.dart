@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../practice/setup/setup_audio_controller.dart';
 import '../practice/setup/setup_profile_store.dart';
@@ -135,7 +136,7 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
         children: <Widget>[
           Text(
             uiText(context, StageCopy.deviceTitle),
-            style: hankenText(size: 16, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.lead, weight: FontWeight.w600),
           ),
           const SizedBox(height: 8),
           if (mic == null ||
@@ -235,7 +236,10 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
                         constraints: BoxConstraints(
                           maxWidth: box.maxWidth * 0.4,
                         ),
-                        child: Text(hint, style: hankenText(size: 13)),
+                        child: Text(
+                          hint,
+                          style: hankenText(size: OstinatoType.small),
+                        ),
                       ),
                     ],
                     const Icon(Icons.chevron_right),

@@ -207,7 +207,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                           ),
                     key: const Key('test-flow-result'),
                     style: hankenText(
-                      size: 14,
+                      size: OstinatoType.body,
                       weight: FontWeight.w600,
                       color: next == null ? palette.success : palette.textBody,
                     ),
@@ -261,7 +261,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           uiText(context, status),
           key: Key('test-flow-status-$i'),
           style: monoText(
-            size: 12,
+            size: OstinatoType.caption,
             color: passed ? palette.success : palette.textMono,
           ),
         ),
@@ -320,7 +320,10 @@ class _SelfCheckPartState extends State<_SelfCheckPart> {
         children: [
           Text(
             uiText(context, TestFlowCopy.partSelfCheck),
-            style: monoText(size: 12, color: palette.textMono),
+            style: monoText(
+              size: OstinatoType.caption,
+              color: palette.textMono,
+            ),
           ),
           for (var i = 0; i < _ticks.length; i++)
             CheckboxListTile(

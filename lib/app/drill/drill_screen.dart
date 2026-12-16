@@ -10,6 +10,7 @@ import '../course/ear_weak_points.dart';
 import '../course/ear_weak_points_store.dart';
 import '../curriculum/v1_lesson.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../ui_copy.dart';
 import 'drill_copy.dart';
 import 'drill_dictation.dart';
@@ -220,13 +221,17 @@ class DrillScreenState extends State<DrillScreen> {
                   values: {'v0': _s.number, 'v1': _s.total},
                 ),
           key: const Key('drill-progress'),
-          style: monoText(size: 12, color: palette.textMono),
+          style: monoText(size: OstinatoType.caption, color: palette.textMono),
         ),
         const SizedBox(height: 12),
         Text(
           uiText(context, _promptCopy(q.kind), values: _values(context, q)),
           key: const Key('drill-prompt'),
-          style: hankenText(size: 18, weight: FontWeight.w600, height: 1.35),
+          style: hankenText(
+            size: OstinatoType.title,
+            weight: FontWeight.w600,
+            height: 1.35,
+          ),
         ),
         if (q.sound != null) ...[
           const SizedBox(height: 14),
@@ -254,7 +259,10 @@ class DrillScreenState extends State<DrillScreen> {
           const SizedBox(height: 12),
           Text(
             uiText(context, DrillCopy.staffLabel, values: {'v0': q.options[i]}),
-            style: monoText(size: 12, color: palette.textMono),
+            style: monoText(
+              size: OstinatoType.caption,
+              color: palette.textMono,
+            ),
           ),
           AspectRatio(
             aspectRatio: 2.8,
@@ -299,7 +307,7 @@ class DrillScreenState extends State<DrillScreen> {
                 palette: palette,
                 // CustomPaint yazısı `Text` gibi boldText'e kendiliğinden uymaz.
                 labelStyle: monoText(
-                  size: 12,
+                  size: OstinatoType.caption,
                   weight: MediaQuery.boldTextOf(context)
                       ? FontWeight.w700
                       : FontWeight.w500,
@@ -341,7 +349,7 @@ class DrillScreenState extends State<DrillScreen> {
                     },
                   ),
             key: const Key('drill-feedback'),
-            style: hankenText(size: 14, height: 1.4),
+            style: hankenText(size: OstinatoType.body, height: 1.4),
           ),
           const SizedBox(height: 12),
           FilledButton(
@@ -426,7 +434,7 @@ class DrillScreenState extends State<DrillScreen> {
           uiText(context, passed ? DrillCopy.passed : DrillCopy.notYet),
           key: const Key('drill-verdict'),
           style: hankenText(
-            size: 14,
+            size: OstinatoType.body,
             height: 1.4,
             color: passed ? palette.success : palette.textBody,
           ),
@@ -806,7 +814,10 @@ class _DictationInputState extends State<DictationInput> {
   @override
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
-    final muted = hankenText(size: 13, color: palette.textMuted);
+    final muted = hankenText(
+      size: OstinatoType.small,
+      color: palette.textMuted,
+    );
     final complete = _e.complete(_entered);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

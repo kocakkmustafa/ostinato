@@ -5,6 +5,7 @@ import '../content.dart';
 import '../app_locale.dart';
 import '../catalog_copy_tr.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import 'lesson_demo_screen.dart';
 import 'lesson_locked_screen.dart';
@@ -84,7 +85,7 @@ class CourseScreenRoute extends StatelessWidget {
                 catalogName(context, course.id, course.displayName),
                 key: const Key('course-title'),
                 style: hankenText(
-                  size: 28,
+                  size: OstinatoType.display,
                   weight: FontWeight.w600,
                   height: 1.1,
                 ),
@@ -127,7 +128,7 @@ class CourseScreenRoute extends StatelessWidget {
                   'Kilitli dersler bilerek gösterilir. Kilidin nedeni geçemediğin bir eşik değil, eksik olan ölçümün adıdır.',
                 ),
                 style: hankenText(
-                  size: 12,
+                  size: OstinatoType.caption,
                   color: OstinatoPalette.of(context).textFaint,
                 ),
               ),
@@ -260,7 +261,7 @@ class _LessonRow extends StatelessWidget {
                         ),
                       },
                       style: monoText(
-                        size: 12,
+                        size: OstinatoType.caption,
                         color: chipFg,
                         letterSpacing: .07,
                       ),

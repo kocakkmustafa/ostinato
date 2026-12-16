@@ -515,7 +515,10 @@ class _MeasuringFigure extends StatelessWidget {
                       '${localized(context, 'TEACHERS', 'EĞİTMENLER')} ${appDecimal(context, contract.bandLowDeg, 1)}–'
                       '${appDecimal(context, contract.bandHighDeg, 1)}° · '
                       'N=${contract.teacherCount}',
-                      style: monoText(size: 12, letterSpacing: .09),
+                      style: monoText(
+                        size: OstinatoType.caption,
+                        letterSpacing: .09,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -545,7 +548,7 @@ class _MeasuringFigure extends StatelessWidget {
                   'Puan yok. Çubuk eğitmen aralığını, işaret seni gösterir.',
                 ),
                 style: hankenText(
-                  size: 12,
+                  size: OstinatoType.caption,
                   color: OstinatoPalette.of(context).textMuted,
                 ),
               ),
@@ -698,7 +701,7 @@ class _CueBLine extends StatelessWidget {
                   'You are inside the range the teachers occupy. Nothing '
                       'to report.',
               style: hankenText(
-                size: 13,
+                size: OstinatoType.small,
                 color: OstinatoPalette.of(context).inkSoft,
               ),
             ),
@@ -809,7 +812,7 @@ class _NoticeCard extends StatelessWidget {
               body,
               textAlign: TextAlign.center,
               style: hankenText(
-                size: 14,
+                size: OstinatoType.body,
                 color: OstinatoPalette.of(context).textBody,
               ),
             ),

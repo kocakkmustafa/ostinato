@@ -449,7 +449,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                       V1CourseCopy.readerTempo,
                       values: {'v0': tempo.open, 'v1': tempo.target},
                     ),
-                    style: monoText(size: 12, color: palette.textMono),
+                    style: monoText(
+                      size: OstinatoType.caption,
+                      color: palette.textMono,
+                    ),
                   ),
                 ],
               ]),
@@ -591,7 +594,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           child: Text(
             uiText(context, V1CourseCopy.readerTuned),
             key: const Key('v1-reader-status'),
-            style: hankenText(size: 13, color: palette.success),
+            style: hankenText(size: OstinatoType.small, color: palette.success),
           ),
         )
       else if (_tunerMissed)
@@ -647,7 +650,11 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 : V1CourseCopy.readerDoneSelf,
           ),
           key: const Key('v1-reader-status'),
-          style: hankenText(size: 13, color: palette.textMuted, height: 1.4),
+          style: hankenText(
+            size: OstinatoType.small,
+            color: palette.textMuted,
+            height: 1.4,
+          ),
         )
       else ...[
         if (!allTicked)

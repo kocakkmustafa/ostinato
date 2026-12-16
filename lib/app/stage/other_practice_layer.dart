@@ -4,6 +4,7 @@ import '../app_locale.dart';
 import '../design/ostinato_theme.dart';
 import '../content.dart';
 import '../design/app_scope.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../ostinato_release_policy.dart';
 import '../screens/instrument_screen.dart';
@@ -63,14 +64,14 @@ class OtherPracticeLayer extends StatelessWidget {
         children: <Widget>[
           Text(
             uiText(context, StageCopy.handleOther),
-            style: hankenText(size: 16, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.lead, weight: FontWeight.w600),
           ),
           if (s != null) ...<Widget>[
             const SizedBox(height: 8),
             Text(
               uiText(context, suggestionCopy(s.kind)),
               key: const Key('stage-suggestion'),
-              style: hankenText(size: 14),
+              style: hankenText(size: OstinatoType.body),
             ),
           ],
           const SizedBox(height: 8),

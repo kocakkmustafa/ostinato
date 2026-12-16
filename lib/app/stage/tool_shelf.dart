@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../app_theme.dart';
 import '../bidi_notation.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../practice/loop/metronome_beat_view.dart';
 import '../practice/loop/practice_session_controller.dart';
@@ -84,7 +85,7 @@ class ToolShelf extends StatelessWidget {
                           child: Text(
                             uiText(context, StageCopy.tools),
                             style: hankenText(
-                              size: 14,
+                              size: OstinatoType.body,
                               weight: FontWeight.w500,
                             ),
                           ),
@@ -210,7 +211,7 @@ class ToolShelf extends StatelessWidget {
                             child: Text(
                               uiText(context, StageCopy.help),
                               style: hankenText(
-                                size: 14,
+                                size: OstinatoType.body,
                                 weight: FontWeight.w500,
                               ),
                             ),
@@ -257,7 +258,10 @@ class ToolShelf extends StatelessWidget {
         children: <Widget>[
           Text(
             uiText(context, GhostLevelCopy.title),
-            style: hankenText(size: 13, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.small,
+              weight: FontWeight.w600,
+            ),
           ),
           for (final l in GhostLevel.values)
             Semantics(
@@ -282,7 +286,7 @@ class ToolShelf extends StatelessWidget {
                               child: Text(
                                 uiText(context, _levelCopy(l)),
                                 style: hankenText(
-                                  size: 14,
+                                  size: OstinatoType.body,
                                   weight: l == g.level
                                       ? FontWeight.w700
                                       : FontWeight.w500,
@@ -301,7 +305,10 @@ class ToolShelf extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             uiText(context, GhostLevelCopy.shown),
-            style: hankenText(size: 12, color: palette.textMuted),
+            style: hankenText(
+              size: OstinatoType.caption,
+              color: palette.textMuted,
+            ),
           ),
           for (final i in GhostItem.values)
             if (GhostPolicy.itemsFor(g.level).contains(i))
@@ -310,7 +317,7 @@ class ToolShelf extends StatelessWidget {
                 child: Text(
                   uiText(context, _itemCopy(i)),
                   key: Key('ghost-item-${i.name}'),
-                  style: hankenText(size: 13),
+                  style: hankenText(size: OstinatoType.small),
                 ),
               ),
           if (GhostPolicy.itemsFor(g.level).isEmpty)
@@ -319,7 +326,7 @@ class ToolShelf extends StatelessWidget {
               child: Text(
                 uiText(context, GhostLevelCopy.noExtraHelp),
                 key: const Key('ghost-item-none'),
-                style: hankenText(size: 13),
+                style: hankenText(size: OstinatoType.small),
               ),
             ),
           if (g.lastRun == GhostLastRun.notMeasured)
@@ -367,7 +374,10 @@ class ToolShelf extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(uiText(context, label), style: hankenText(size: 13)),
+        Text(
+          uiText(context, label),
+          style: hankenText(size: OstinatoType.small),
+        ),
         const SizedBox(height: 4),
         child,
       ],

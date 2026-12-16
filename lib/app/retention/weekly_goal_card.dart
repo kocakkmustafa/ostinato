@@ -5,6 +5,7 @@ import '../app_locale.dart';
 import '../app_theme.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../ui_copy.dart';
 import 'retention_copy.dart';
@@ -115,7 +116,10 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
             children: [
               Text(
                 uiText(sheet, RetentionCopy.goalTitle),
-                style: hankenText(size: 18, weight: FontWeight.w600),
+                style: hankenText(
+                  size: OstinatoType.title,
+                  weight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: 4),
               Text(
@@ -154,7 +158,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                 const SizedBox(height: 6),
                 Text(
                   uiText(sheet, RetentionCopy.voiceRestNote),
-                  style: hankenText(size: 12, height: 1.4),
+                  style: hankenText(size: OstinatoType.caption, height: 1.4),
                 ),
               ],
             ],
@@ -244,12 +248,16 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                   uiText(context, RetentionCopy.startStreak),
               ].join(' · '),
               key: const Key('weekly-goal-streak'),
-              style: hankenText(size: 13, height: 1.45),
+              style: hankenText(size: OstinatoType.small, height: 1.45),
             ),
             const SizedBox(height: 6),
             Text(
               uiText(context, RetentionCopy.rules),
-              style: hankenText(size: 12, height: 1.4, color: p.textMuted),
+              style: hankenText(
+                size: OstinatoType.caption,
+                height: 1.4,
+                color: p.textMuted,
+              ),
             ),
             Wrap(
               spacing: 4,

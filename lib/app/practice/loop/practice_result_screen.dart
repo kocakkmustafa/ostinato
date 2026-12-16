@@ -196,7 +196,10 @@ class PracticeResultScreen extends StatelessWidget {
                               "Accuracy counts only the notes I could decide; \"couldn't hear\" is reported apart.",
                               'Doğruluk yalnız karar verebildiğim notaları sayar; "duyamadım" ayrı raporlanır.',
                             ),
-                      style: hankenText(size: 12, color: palette.textMuted),
+                      style: hankenText(
+                        size: OstinatoType.caption,
+                        color: palette.textMuted,
+                      ),
                     ),
                     if (_rhythm &&
                         !s.timingCalibrated &&
@@ -206,7 +209,10 @@ class PracticeResultScreen extends StatelessWidget {
                         child: Text(
                           uiText(context, RhythmCopy.relativeNote),
                           key: const Key('result-relative-timing'),
-                          style: hankenText(size: 12, color: palette.textMuted),
+                          style: hankenText(
+                            size: OstinatoType.caption,
+                            color: palette.textMuted,
+                          ),
                         ),
                       ),
                   ],
@@ -275,7 +281,10 @@ class PracticeResultScreen extends StatelessWidget {
                       'This result could not be saved on the device.',
                       'Bu sonuç cihaza kaydedilemedi.',
                     ),
-                    style: hankenText(size: 12, color: palette.warnInk),
+                    style: hankenText(
+                      size: OstinatoType.caption,
+                      color: palette.warnInk,
+                    ),
                   ),
                 ),
             ],
@@ -306,7 +315,7 @@ class PracticeResultScreen extends StatelessWidget {
                     color: st.color,
                   ),
                 ),
-                Text(name, style: hankenText(size: 12)),
+                Text(name, style: hankenText(size: OstinatoType.caption)),
               ],
             ),
           ),
@@ -346,14 +355,16 @@ class PracticeResultScreen extends StatelessWidget {
           // Deger her zaman satirin sag kenarinda; 2x yazida ikisi de daralir.
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Flexible(child: Text(name, style: hankenText(size: 14))),
+            Flexible(
+              child: Text(name, style: hankenText(size: OstinatoType.body)),
+            ),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
                 value,
                 key: key,
                 textAlign: TextAlign.end,
-                style: monoText(size: 13, letterSpacing: .3),
+                style: monoText(size: OstinatoType.small, letterSpacing: .3),
               ),
             ),
           ],
@@ -458,7 +469,12 @@ class PracticeResultScreen extends StatelessWidget {
                         : localized(context, 'not met', 'sağlanmadı'),
                   ),
                   const SizedBox(width: 8),
-                  Expanded(child: Text(check(c), style: hankenText(size: 13))),
+                  Expanded(
+                    child: Text(
+                      check(c),
+                      style: hankenText(size: OstinatoType.small),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -488,7 +504,7 @@ class PracticeResultScreen extends StatelessWidget {
                         values: {'v0': summary.targetBpm},
                       ),
                       key: const Key('result-completion-rule'),
-                      style: hankenText(size: 13),
+                      style: hankenText(size: OstinatoType.small),
                     ),
                   ),
                 ],
@@ -547,7 +563,10 @@ class PracticeResultScreen extends StatelessWidget {
                   'Thresholds are defaults awaiting a music teacher’s review.',
                   'Eşikler varsayılandır; müzik öğretmeni incelemesi bekliyor.',
                 ),
-                style: hankenText(size: 12, color: palette.textMuted),
+                style: hankenText(
+                  size: OstinatoType.caption,
+                  color: palette.textMuted,
+                ),
               ),
             ),
           if (nextLessonOpened)
@@ -560,7 +579,10 @@ class PracticeResultScreen extends StatelessWidget {
                   'Sıradaki ders açıldı.',
                 ),
                 key: const Key('result-next-opened'),
-                style: hankenText(size: 14, weight: FontWeight.w600),
+                style: hankenText(
+                  size: OstinatoType.body,
+                  weight: FontWeight.w600,
+                ),
               ),
             ),
         ],
@@ -618,7 +640,10 @@ class PracticeResultScreen extends StatelessWidget {
                   TempoLadderCopy.onlyTargetCompletes,
                   values: {'v0': summary.targetBpm},
                 ),
-                style: hankenText(size: 12, color: palette.textMuted),
+                style: hankenText(
+                  size: OstinatoType.caption,
+                  color: palette.textMuted,
+                ),
               ),
             ),
         ],
@@ -667,7 +692,7 @@ class PracticeResultScreen extends StatelessWidget {
                             '${st.symbol} ${counts[r]}',
                             textDirection: TextDirection.ltr,
                             style: hankenText(
-                              size: 14,
+                              size: OstinatoType.body,
                               weight: FontWeight.w600,
                               color: st.color,
                             ),
@@ -678,7 +703,7 @@ class PracticeResultScreen extends StatelessWidget {
                       Expanded(
                         child: Text(
                           uiText(context, ResultLayerCopy.forReason(r)),
-                          style: hankenText(size: 13),
+                          style: hankenText(size: OstinatoType.small),
                         ),
                       ),
                     ],
@@ -720,7 +745,10 @@ class PracticeResultScreen extends StatelessWidget {
               'Tap a bar to loop it.',
               'Döngülemek için bir ölçüye dokun.',
             ),
-            style: hankenText(size: 12, color: palette.textMuted),
+            style: hankenText(
+              size: OstinatoType.caption,
+              color: palette.textMuted,
+            ),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -774,7 +802,10 @@ class PracticeResultScreen extends StatelessWidget {
                             children: [
                               Text(
                                 '${bar + 1} ',
-                                style: monoText(size: 12, letterSpacing: .2),
+                                style: monoText(
+                                  size: OstinatoType.caption,
+                                  letterSpacing: .2,
+                                ),
                               ),
                               for (final e in byBar[bar]!)
                                 Text(

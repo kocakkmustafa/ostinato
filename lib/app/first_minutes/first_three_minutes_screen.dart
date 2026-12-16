@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../app_theme.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../practice/loop/reference_listen.dart';
 import '../ui_copy.dart';
@@ -98,7 +99,11 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
   Widget _title(BuildContext context, UiCopy copy, Key key) => Text(
     uiText(context, copy),
     key: key,
-    style: hankenText(size: 28, weight: FontWeight.w600, height: 1.12),
+    style: hankenText(
+      size: OstinatoType.display,
+      weight: FontWeight.w600,
+      height: 1.12,
+    ),
   );
 
   Widget _body(BuildContext context, UiCopy copy, {Key? key}) => Text(

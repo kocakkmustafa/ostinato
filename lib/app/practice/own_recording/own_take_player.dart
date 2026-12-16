@@ -6,6 +6,7 @@ import 'package:video_player/video_player.dart';
 
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../ui_copy.dart';
 import 'own_recording.dart';
 import 'own_recording_copy.dart';
@@ -123,7 +124,7 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
               _failed ? OwnRecordingCopy.playFailed : OwnRecordingCopy.takeNote,
             ),
             style: hankenText(
-              size: 12,
+              size: OstinatoType.caption,
               color: _failed ? palette.warnInk : palette.textMuted,
             ),
           ),

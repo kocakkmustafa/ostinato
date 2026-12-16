@@ -137,7 +137,9 @@ class LessonDemoScreenRoute extends StatelessWidget {
                                       child: Text(
                                         '${appInteger(context, 0)}°',
                                         key: const Key('demo-scale-min'),
-                                        style: monoText(size: 12),
+                                        style: monoText(
+                                          size: OstinatoType.caption,
+                                        ),
                                       ),
                                     ),
                                     const SizedBox(width: 12),
@@ -146,7 +148,9 @@ class LessonDemoScreenRoute extends StatelessWidget {
                                         '${appInteger(context, 120)}°',
                                         key: const Key('demo-scale-max'),
                                         textAlign: TextAlign.end,
-                                        style: monoText(size: 12),
+                                        style: monoText(
+                                          size: OstinatoType.caption,
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -157,7 +161,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                                   '${appDecimal(context, arm.highDeg, 0)}°',
                                   key: const Key('demo-range-value'),
                                   textAlign: TextAlign.center,
-                                  style: monoText(size: 12),
+                                  style: monoText(size: OstinatoType.caption),
                                 ),
                               ],
                             ),

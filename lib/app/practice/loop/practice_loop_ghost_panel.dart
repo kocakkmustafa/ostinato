@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../ui_copy.dart';
 import 'ghost_screen.dart';
 import 'ghost_screen_copy.dart';
@@ -44,7 +45,7 @@ class PracticeGhostPanel extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             title: Text(
               uiText(context, GhostScreenCopy.toggle),
-              style: hankenText(size: 13),
+              style: hankenText(size: OstinatoType.small),
             ),
             value: ghostOn,
             onChanged: (v) => onToggle(v),
@@ -57,7 +58,10 @@ class PracticeGhostPanel extends StatelessWidget {
                 child: Text(
                   status,
                   key: const Key('ghost-status'),
-                  style: monoText(size: 12, color: palette.textMuted),
+                  style: monoText(
+                    size: OstinatoType.caption,
+                    color: palette.textMuted,
+                  ),
                 ),
               ),
             ),
@@ -101,7 +105,7 @@ class PracticeGhostPanel extends StatelessWidget {
                       ListenTryFixCopy.couldNotMeasure,
                   }),
                   key: const Key('ghost-completion'),
-                  style: hankenText(size: 13),
+                  style: hankenText(size: OstinatoType.small),
                 ),
               ),
           ],

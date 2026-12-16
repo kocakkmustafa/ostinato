@@ -147,7 +147,10 @@ class PracticeStripArea extends StatelessWidget {
                     // at large text scales.
                     Text(
                       localized(context, 'Metronome ready', 'Metronom hazır'),
-                      style: monoText(size: 12, color: palette.textMuted),
+                      style: monoText(
+                        size: OstinatoType.caption,
+                        color: palette.textMuted,
+                      ),
                     ),
                   timingReady
                       ? const SizedBox.shrink()
@@ -189,7 +192,7 @@ class PracticeStripArea extends StatelessWidget {
                                           ),
                                           textAlign: TextAlign.end,
                                           style: monoText(
-                                            size: 12,
+                                            size: OstinatoType.caption,
                                             color: palette.textMuted,
                                           ),
                                         ),
@@ -222,7 +225,10 @@ class PracticeStripArea extends StatelessWidget {
               child: Text(
                 uiText(context, GhostScreenCopy.hiddenLine),
                 textAlign: TextAlign.center,
-                style: hankenText(size: 13, color: palette.textMuted),
+                style: hankenText(
+                  size: OstinatoType.small,
+                  color: palette.textMuted,
+                ),
               ),
             )
           else
@@ -258,7 +264,7 @@ class PracticeStripArea extends StatelessWidget {
                           child: Text(
                             uiText(context, GhostLevelCopy.preStartPreview),
                             style: hankenText(
-                              size: 13,
+                              size: OstinatoType.small,
                               color: palette.textMuted,
                             ),
                           ),

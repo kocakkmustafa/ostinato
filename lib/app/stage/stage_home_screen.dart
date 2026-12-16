@@ -815,7 +815,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     );
     final title = Text(
       uiText(context, StageCopy.listeningOff),
-      style: hankenText(size: 14, weight: FontWeight.w600),
+      style: hankenText(size: OstinatoType.body, weight: FontWeight.w600),
     );
     final links = <Widget>[
       if (_hintMuted == false) ...<Widget>[
@@ -856,7 +856,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                   uiText(context, StageCopy.listeningOff),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: hankenText(size: 14, weight: FontWeight.w600),
+                  style: hankenText(
+                    size: OstinatoType.body,
+                    weight: FontWeight.w600,
+                  ),
                 ),
               )
             : Column(
@@ -868,7 +871,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                   if (links.isNotEmpty) Wrap(spacing: 8, children: links),
                   Text(
                     uiText(context, StageCopy.listeningOffWhy),
-                    style: hankenText(size: 13),
+                    style: hankenText(size: OstinatoType.small),
                   ),
                 ],
               ),
@@ -1053,7 +1056,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               uiText(context, StageCopy.loadFailed),
               key: const Key('stage-load-error'),
               textAlign: TextAlign.center,
-              style: hankenText(size: 14),
+              style: hankenText(size: OstinatoType.body),
             ),
           ),
         ),
@@ -1072,7 +1075,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               uiText(context, StageCopy.noMeasuredLesson),
               key: const Key('stage-no-lesson'),
               textAlign: TextAlign.center,
-              style: hankenText(size: 14),
+              style: hankenText(size: OstinatoType.body),
             ),
           ),
         )
@@ -1132,7 +1135,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                       child: Text(
                         headline,
                         key: const Key('stage-headline'),
-                        style: hankenText(size: 13),
+                        style: hankenText(size: OstinatoType.small),
                       ),
                     ),
                   if (_micOff) _listeningOff(context, data),
@@ -1146,7 +1149,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                         child: Text(
                           uiText(context, StageCopy.runNotCompleted),
                           key: const Key('stage-run-not-completed'),
-                          style: hankenText(size: 13),
+                          style: hankenText(size: OstinatoType.small),
                         ),
                       ),
                     ),
@@ -1160,7 +1163,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                         child: Text(
                           uiText(context, StageCopy.startNotVerified),
                           key: const Key('stage-start-unverified'),
-                          style: hankenText(size: 13),
+                          style: hankenText(size: OstinatoType.small),
                         ),
                       ),
                     ),
@@ -1315,7 +1318,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             child: Text(
               uiText(context, label),
               textAlign: TextAlign.center,
-              style: hankenText(size: 14, weight: FontWeight.w500),
+              style: hankenText(
+                size: OstinatoType.body,
+                weight: FontWeight.w500,
+              ),
             ),
           ),
         ),

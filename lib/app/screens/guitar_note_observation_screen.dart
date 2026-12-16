@@ -10,6 +10,7 @@ import '../audio/audio_capture_channel.dart';
 import '../audio/guitar_note_observation_controller.dart';
 import '../audio/mic_permission_gate.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../device_accuracy_copy.dart';
 import '../design/widgets.dart';
 import '../guitar_session_preparation.dart';
@@ -281,7 +282,7 @@ class _GuitarNoteObservationScreenState
               const SizedBox(height: 12),
               Text(
                 uiText(context, DeviceAccuracyCopy.observationNote),
-                style: hankenText(size: 13, height: 1.5),
+                style: hankenText(size: OstinatoType.small, height: 1.5),
               ),
               const SizedBox(height: 18),
               _sessionPreparationCard(context),
@@ -342,7 +343,10 @@ class _GuitarNoteObservationScreenState
                           'Önce akort et: tutulan notalar en yakın notadan 30 centten fazla uzak duyuluyor; bu yüzden nota adları gizlendi. Harici akort cihazıyla akort et, sonra bir açık teli tınlat.',
                         ),
                         key: const Key('observation-tuning'),
-                        style: hankenText(size: 13, height: 1.5),
+                        style: hankenText(
+                          size: OstinatoType.small,
+                          height: 1.5,
+                        ),
                       ),
                     ] else if (tuning == NoteTuning.check &&
                         tuningCents != null) ...[
@@ -355,7 +359,10 @@ class _GuitarNoteObservationScreenState
                           values: {'v0': AppDecimal(tuningCents.abs(), 0)},
                         ),
                         key: const Key('observation-tuning'),
-                        style: hankenText(size: 13, height: 1.5),
+                        style: hankenText(
+                          size: OstinatoType.small,
+                          height: 1.5,
+                        ),
                       ),
                     ],
                     const SizedBox(height: 14),
@@ -370,7 +377,7 @@ class _GuitarNoteObservationScreenState
                           ? localized(context, 'Loading…', 'Yükleniyor…')
                           : _message(context, controller),
                       key: const Key('observation-status'),
-                      style: hankenText(size: 13, height: 1.5),
+                      style: hankenText(size: OstinatoType.small, height: 1.5),
                     ),
                     const SizedBox(height: 18),
                     if (controller != null)
@@ -516,7 +523,7 @@ class _GuitarNoteObservationScreenState
             'Support the guitar so both hands can release. If tuning is needed, check string letters and octaves with an external tuner; do not force a peg. Begin with a few easy open-string plucks and full hand release.',
             'Gitarı iki elin de gevşeyebileceği şekilde destekle. Akort gerekiyorsa tel adlarını ve oktavları harici akort cihazıyla denetle; burguyu zorlama. Birkaç kolay açık tel sesi ve tam el gevşetmesiyle başla.',
           ),
-          style: hankenText(size: 13, height: 1.5),
+          style: hankenText(size: OstinatoType.small, height: 1.5),
         ),
         const SizedBox(height: 8),
         Text(

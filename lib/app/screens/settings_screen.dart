@@ -13,6 +13,7 @@ import '../app_translation_catalog.dart' show supportedLanguageTags;
 import '../account_connection.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../licenses/ostinato_licenses.dart';
 import '../course/ear_weak_points_store.dart';
@@ -105,7 +106,7 @@ class SettingsScreen extends StatelessWidget {
               Text(
                 localized(context, 'Settings', 'Ayarlar'),
                 style: hankenText(
-                  size: 28,
+                  size: OstinatoType.display,
                   weight: FontWeight.w600,
                   height: 1.1,
                 ),
@@ -487,7 +488,10 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
             const SizedBox(height: 8),
             Text(
               uiText(context, OwnRecordingCopy.settingSaveFailed),
-              style: hankenText(size: 12, color: palette.warnInk),
+              style: hankenText(
+                size: OstinatoType.caption,
+                color: palette.warnInk,
+              ),
             ),
           ],
         ],
@@ -682,7 +686,10 @@ class PracticeDisplaySettingCard extends StatelessWidget {
                 Text(
                   uiText(context, OwnRecordingCopy.settingSaveFailed),
                   key: const Key('settings-practice-display-save-failed'),
-                  style: hankenText(size: 12, color: palette.warnInk),
+                  style: hankenText(
+                    size: OstinatoType.caption,
+                    color: palette.warnInk,
+                  ),
                 ),
               ],
             ],

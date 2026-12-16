@@ -11,6 +11,7 @@ import '../../app_theme.dart';
 import '../../camera_pose_source.dart';
 import '../../camera_session.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_copy.dart';
 import '../../ui_copy.dart';
@@ -177,7 +178,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
   @override
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
-    final body = hankenText(size: 14, height: 1.45);
+    final body = hankenText(size: OstinatoType.body, height: 1.45);
     return Scaffold(
       backgroundColor: palette.surface,
       body: SafeArea(
@@ -210,7 +211,10 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
                       values: {'v0': _left},
                     ),
               key: const Key('camera-hold-time'),
-              style: hankenText(size: 28, weight: FontWeight.w600),
+              style: hankenText(
+                size: OstinatoType.display,
+                weight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 12),
             // A hint replaces the status line ("no hint so far").

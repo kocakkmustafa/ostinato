@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../stage/stage_copy.dart';
 import '../../ui_copy.dart';
@@ -59,7 +60,11 @@ class PracticeMicStrip extends StatelessWidget {
             child: Text(
               '${style.symbol}${c.countOf(m)}',
               key: Key('practice-count-${m.name}'),
-              style: monoText(size: 13, color: style.color, letterSpacing: .2),
+              style: monoText(
+                size: OstinatoType.small,
+                color: style.color,
+                letterSpacing: .2,
+              ),
             ),
           ),
         ),

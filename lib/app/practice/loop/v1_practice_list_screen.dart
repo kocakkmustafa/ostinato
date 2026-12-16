@@ -474,7 +474,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                         _ear ? V1CourseCopy.earIntro : V1CourseCopy.intro,
                         values: V1CourseCopy.introValues(catalog),
                       ),
-                      style: hankenText(size: 13, height: 1.45),
+                      style: hankenText(size: OstinatoType.small, height: 1.45),
                     ),
                     if (snap.hasError)
                       Text(
@@ -495,7 +495,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                           values: {'v0': v1FreeLevel(widget.course)},
                         ),
                         key: const Key('v1-course-free-scope'),
-                        style: monoText(size: 12),
+                        style: monoText(size: OstinatoType.caption),
                       ),
                     ],
                     const SizedBox(height: 12),
@@ -586,7 +586,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               V1CourseCopy.levelProgress,
               values: {'v0': done, 'v1': total},
             ),
-            style: monoText(size: 12),
+            style: monoText(size: OstinatoType.caption),
           ),
         ],
       ),
@@ -814,7 +814,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               uiText(context, _chip(lesson)),
               key: Key('v1-course-chip-${lesson.id}'),
               style: hankenText(
-                size: 12,
+                size: OstinatoType.caption,
                 color: lesson.availability == V1LessonAvailability.measured
                     ? palette.success
                     : palette.textMuted,
@@ -878,7 +878,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         const SizedBox(width: 3),
         Text(
           uiText(context, V1PaywallCopy.membershipMark),
-          style: monoText(size: 12, color: palette.textMuted),
+          style: monoText(size: OstinatoType.caption, color: palette.textMuted),
         ),
       ],
     );
@@ -901,7 +901,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
           child: Text(
             uiText(context, V1CourseCopy.nextChip),
             style: hankenText(
-              size: 12,
+              size: OstinatoType.caption,
               weight: FontWeight.w600,
               color: palette.guitar.ink,
             ),

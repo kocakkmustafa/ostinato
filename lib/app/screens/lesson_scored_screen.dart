@@ -7,6 +7,7 @@ import '../account_connection.dart';
 import '../app_locale.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import 'setup_check_screen.dart';
 
@@ -166,7 +167,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                               'gövdenizi izler.',
                         ),
                         style: hankenText(
-                          size: 12,
+                          size: OstinatoType.caption,
                           color: OstinatoPalette.of(context).textFaint,
                         ),
                       ),

@@ -137,7 +137,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
   @override
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
-    final body = hankenText(size: 14, height: 1.45);
+    final body = hankenText(size: OstinatoType.body, height: 1.45);
     final camera = _camera;
     return Scaffold(
       backgroundColor: palette.surface,
@@ -171,7 +171,10 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                       values: {'v0': _left},
                     ),
               key: const Key('mirror-hold-time'),
-              style: hankenText(size: 28, weight: FontWeight.w600),
+              style: hankenText(
+                size: OstinatoType.display,
+                weight: FontWeight.w600,
+              ),
             ),
             const SizedBox(height: 12),
             if (_live && camera != null) ...[

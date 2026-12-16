@@ -9,6 +9,7 @@ import '../app_locale.dart';
 import '../app_theme.dart';
 import '../audio/mic_permission_gate.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../device_accuracy_copy.dart';
 import '../ui_copy.dart';
@@ -268,7 +269,7 @@ class _TunerScreenState extends State<TunerScreen> {
                             ),
                           },
                         ),
-                        style: hankenText(size: 13),
+                        style: hankenText(size: OstinatoType.small),
                       ),
                     const SizedBox(height: 6),
                     Text(
@@ -277,7 +278,10 @@ class _TunerScreenState extends State<TunerScreen> {
                           : _phaseMessage(),
                       key: const Key('tuner-headline'),
                       textAlign: TextAlign.center,
-                      style: hankenText(size: 18, weight: FontWeight.w600),
+                      style: hankenText(
+                        size: OstinatoType.title,
+                        weight: FontWeight.w600,
+                      ),
                     ),
                     if (c.phase == TunerPhase.listening && hint != null) ...[
                       const SizedBox(height: 4),
@@ -285,7 +289,10 @@ class _TunerScreenState extends State<TunerScreen> {
                         hint,
                         key: const Key('tuner-hint'),
                         textAlign: TextAlign.center,
-                        style: hankenText(size: 13, height: 1.4),
+                        style: hankenText(
+                          size: OstinatoType.small,
+                          height: 1.4,
+                        ),
                       ),
                     ],
                     const SizedBox(height: 12),
@@ -313,7 +320,10 @@ class _TunerScreenState extends State<TunerScreen> {
                         'v0': appInteger(context, c.toleranceCents.round()),
                         'v1': appInteger(context, c.a4Hz.round()),
                       }),
-                      style: hankenText(size: 12, color: p.textMuted),
+                      style: hankenText(
+                        size: OstinatoType.caption,
+                        color: p.textMuted,
+                      ),
                     ),
                   ],
                 ),
@@ -328,7 +338,10 @@ class _TunerScreenState extends State<TunerScreen> {
                           'v1': appInteger(context, preset.stringCount),
                         }),
                   key: const Key('tuner-progress'),
-                  style: hankenText(size: 14, weight: FontWeight.w500),
+                  style: hankenText(
+                    size: OstinatoType.body,
+                    weight: FontWeight.w500,
+                  ),
                 ),
               const SizedBox(height: 12),
               Wrap(
@@ -475,7 +488,7 @@ class _TunerScreenState extends State<TunerScreen> {
                       StringTuneState.inTune => '✓',
                     },
                     style: hankenText(
-                      size: 13,
+                      size: OstinatoType.small,
                       color: states[i] == StringTuneState.inTune
                           ? p.success
                           : p.textMuted,

@@ -40,7 +40,11 @@ class PracticeSafetyLine extends StatelessWidget {
               'Stop for pain, numbness or tingling. Audio stays in memory on this device; nothing is recorded or sent.',
               'Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
             ),
-      style: hankenText(size: 12, color: palette.textMuted, height: 1.4),
+      style: hankenText(
+        size: OstinatoType.caption,
+        color: palette.textMuted,
+        height: 1.4,
+      ),
     );
   }
 }
@@ -68,7 +72,7 @@ class PracticeFailureText extends StatelessWidget {
               'Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat.',
             ),
       key: const Key('practice-failure'),
-      style: hankenText(size: 13),
+      style: hankenText(size: OstinatoType.small),
     );
     // OST-078: the permission hint's one button (Settings). A live run has no
     // button (it could not open the setup wizard); in the stage the listening
@@ -144,7 +148,7 @@ class PracticeTopBar extends StatelessWidget {
           Text(
             ltrNotation(context, '♩=${t.bpm}/${t.targetBpm}'),
             key: const Key('practice-tempo-label'),
-            style: monoText(size: 12, letterSpacing: .4),
+            style: monoText(size: OstinatoType.caption, letterSpacing: .4),
           ),
       ],
     );

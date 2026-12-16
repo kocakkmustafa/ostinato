@@ -385,7 +385,7 @@ class _StepBar extends StatelessWidget {
               Text(
                 label,
                 style: monoText(
-                  size: 12,
+                  size: OstinatoType.caption,
                   color: i <= _step
                       ? OstinatoPalette.of(context).inkSoft
                       : OstinatoPalette.of(context).textMuted,

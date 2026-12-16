@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../app_locale.dart';
 import '../../bidi_notation.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../stage/stage_copy.dart';
 import '../../ui_copy.dart';
@@ -50,7 +51,7 @@ class PracticeSettingsPanel extends StatelessWidget {
                   'v2': t.targetBpm,
                 },
               ),
-              style: hankenText(size: 13),
+              style: hankenText(size: OstinatoType.small),
             ),
             Row(
               children: [

@@ -171,7 +171,7 @@ class LibraryScreen extends StatelessWidget {
                               )
                             : uiText(context, V1HomeCopy.homeIntro),
                         style: hankenText(
-                          size: 13,
+                          size: OstinatoType.small,
                           color: OstinatoPalette.of(context).textMuted,
                         ),
                       ),
@@ -302,7 +302,10 @@ class _StarterRow extends StatelessWidget {
                   children: <Widget>[
                     Text(
                       '${catalogUpperName(context, discipline.id, discipline.displayName)} · $kindChip',
-                      style: monoText(size: 12, color: hue.ink),
+                      style: monoText(
+                        size: OstinatoType.caption,
+                        color: hue.ink,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -379,7 +382,7 @@ class _InstrumentCard extends StatelessWidget {
                         discipline.displayName,
                       ),
                       style: hankenText(
-                        size: 22,
+                        size: OstinatoType.heading,
                         weight: FontWeight.w600,
                         color: hue.ink,
                       ),
@@ -450,7 +453,10 @@ class _EarTrainingCard extends StatelessWidget {
                   Expanded(
                     child: Text(
                       uiText(context, V1HomeCopy.earCardTitle),
-                      style: hankenText(size: 22, weight: FontWeight.w600),
+                      style: hankenText(
+                        size: OstinatoType.heading,
+                        weight: FontWeight.w600,
+                      ),
                     ),
                   ),
                   const Icon(Icons.chevron_right),

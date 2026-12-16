@@ -223,7 +223,11 @@ class _WelcomeStep extends StatelessWidget {
       Text(
         localized(context, 'What we will ask for.', 'Hangi izni isteyeceğiz?'),
         key: const Key('onboarding-sensors-title'),
-        style: hankenText(size: 28, weight: FontWeight.w600, height: 1.12),
+        style: hankenText(
+          size: OstinatoType.display,
+          weight: FontWeight.w600,
+          height: 1.12,
+        ),
       ),
       const SizedBox(height: 14),
       _SensorCard(
