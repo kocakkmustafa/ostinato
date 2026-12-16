@@ -75,4 +75,64 @@ void main() {
       expect(l10nMessages('tr')[addedOnly], 'Aynada: eller kadrajın dışında.');
     });
   });
+
+  // #416 review follow-ups (OST-074).
+  //  - "I can't see." depends on the torso gate (both shoulders and both hips,
+  //    packages/ostinato_posture/lib/src/camera_posture_adapter.dart:58), not on
+  //    the feet.
+  //  - "Closer" does not bring hands back into a frame.
+  //  - hi and ja name the camera mirror like the app copy (hi "दर्पण", ja "ミラー").
+  group('#416 review follow-ups', () {
+    const oldFeetFix = '932320bec6a74a5e';
+    const oldCloserFix = '5bf8fac0631b5afa';
+    const newTorsoFix = 'f0ca1e59736913d7';
+    const newFrameFix = '39cac74df3256807';
+
+    List<Map> fixes(String id, String error) =>
+        ((_lesson(id)['commonErrors'] as List)
+            .cast<Map>()
+            .where((e) => (e['error'] as Map)['en'] == error)
+            .map((e) => e['fix'] as Map)
+            .toList());
+
+    test(
+      'm01-02 "I can\'t see." fix asks for shoulders and hips, not feet',
+      () {
+        final fix = fixes('gtr-s1-m01-02', "I can't see.").single;
+        expect(fix['en'], isNot(contains('feet')));
+        expect(fix['en'], contains('shoulders and hips'));
+        expect(fix['tr'], isNot(contains('ayak')));
+        expect(fix['tr'], contains('omuz'));
+        expect(fix['tr'], contains('kalça'));
+      },
+    );
+
+    test('m01-03 hands fix does not say "closer"', () {
+      final fix = fixes(
+        'gtr-s1-m01-03',
+        'In the mirror: the hands are out of the frame.',
+      ).single;
+      expect(fix['en'], isNot(contains('closer')));
+      expect(fix['en'], contains('both hands and the neck are in the frame'));
+      expect(fix['tr'], isNot(contains('yaklaştır')));
+    });
+
+    for (final tag in supportedLanguageTags) {
+      test('$tag has the two new fixes and not the old ones', () {
+        final messages = l10nMessages(tag);
+        expect(messages.containsKey(oldFeetFix), isFalse, reason: tag);
+        expect(messages.containsKey(oldCloserFix), isFalse, reason: tag);
+        expect(messages[newTorsoFix], isA<String>(), reason: tag);
+        expect(messages[newFrameFix], isA<String>(), reason: tag);
+      });
+    }
+
+    test('hi and ja call the camera mirror like the app copy', () {
+      const errorIds = ['e158528dd1c11b4a', 'd4b111567443e57f'];
+      for (final id in errorIds) {
+        expect(l10nMessages('hi')[id], startsWith('दर्पण में'), reason: id);
+        expect(l10nMessages('ja')[id], startsWith('ミラーで'), reason: id);
+      }
+    });
+  });
 }
