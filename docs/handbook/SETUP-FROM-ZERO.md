@@ -16,9 +16,9 @@ You need a Mac or Linux machine, `git`, `curl`, `shasum` (the fetch script calls
 
 ## Steps
 
-1. Install Flutter 3.47.9. Either with FVM (the repo has `.fvmrc` with `"flutter": "3.47.9"`) or by checking out that version of the Flutter SDK. Expected: `flutter --version` prints Flutter 3.47.9 and a Dart 3.11 line. If your Flutter is another version, `flutter pub get` may fail on `pubspec.lock` (not verified).
+1. Install Flutter 3.47.9. Either with FVM (the repo has `.fvmrc` with `"flutter": "3.47.9"`) or by checking out that version of the Flutter SDK. Expected: `flutter --version` prints Flutter 3.47.9 and a Dart 3.11 line. If your Flutter is another version, `flutter pub get` may fail on `pubspec.lock` (trial 2026-12-16: with Flutter 3.47.5 / Dart 3.13.4, `pub get`, analyze and all tests still passed; other versions not verified).
 
-2. Install Rust with rustup (https://rustup.rs). Expected: `rustup --version` works.
+2. Install Rust with rustup (https://rustup.rs). Expected: `rustup --version` works. After installing, make sure `~/.cargo/bin` is on your `PATH` (open a new shell); on the trial machine rustup was installed but not on `PATH`, so `rustup` was "command not found" until `export PATH=$HOME/.cargo/bin:$PATH`.
 
 3. Clone the repo. The repo is public, no token needed.
    ```
@@ -62,7 +62,7 @@ You need a Mac or Linux machine, `git`, `curl`, `shasum` (the fetch script calls
    (cd packages/ostinato_audio && flutter test)
    (cd packages/ostinato_posture && flutter test)
    ```
-   Expected: all tests pass ("All tests passed!"). The author did not run the suite; the number of tests on main is not verified. CI adds `--coverage` and coverage floors (`checks.yml:158-172`, `tools/coverage_floor.v1.json`); these are not needed for a green local run.
+   Expected: all tests pass ("All tests passed!"). Trial 2026-12-16 (branch commit `5a3dd61d`): 6723 tests in the root package (about 5 minutes warm), 204 in `ostinato_audio`, 30 in `ostinato_posture`, all passing; the count on a cold machine is not verified. CI adds `--coverage` and coverage floors (`checks.yml:158-172`, `tools/coverage_floor.v1.json`); these are not needed for a green local run.
 
 9. Run the fast Python gates (optional but the same set CI runs in `gates-py`).
    ```
@@ -104,4 +104,35 @@ You need a Mac or Linux machine, `git`, `curl`, `shasum` (the fetch script calls
 
 ## Trial record
 
-To be filled by a session that did not write this document.
+**Run by:** an AI session (Claude) that did not write this document, on 2026-12-16, started 14:01 (+03). Load average at start 3.39.
+**Machine:** macOS 27.2.1 (Darwin 27.2.0), arm64. This is NOT an empty machine: Flutter, Dart, Rust, Python, Xcode were already installed, and the pub cache and cargo registry were warm.
+**Clone:** `git clone --branch docs/area-11-handbook https://github.com/kocakkmustafa/ostinato.git` into `/tmp/yula/ostinato/setup-trial/ostinato`, commit `5a3dd61dbf78d8915c290ef1ab9a77ca39420ac4`. No sibling working tree was used by hand.
+
+| Tool | Document asks | Found |
+|---|---|---|
+| Flutter | 3.47.9 | 3.47.5 stable (not tried: would install 3.47.9; ran with 3.47.5) |
+| Dart | 3.11 line | 3.13.4 |
+| Rust | 1.100.1 pinned in `rust/rust-toolchain.toml` | 1.100.1 already installed as a rustup toolchain; default `rustc` is 1.97.0 (stable); `rustup` was not on `PATH` |
+| Python | not pinned | 3.14.7 |
+
+| Step | Result | Time | Note |
+|---|---|---|---|
+| 1 Flutter 3.47.9 | not tried | - | would install; 3.47.5 used, everything below still passed |
+| 2 rustup | worked after a fix | - | `rustup` not found until `~/.cargo/bin` was put on `PATH` |
+| 3 clone | worked | 64 s | has `pubspec.yaml`, `rust/`, `packages/`, `tools/` |
+| 4 `rustup toolchain install` | worked | 1 s | "using existing install"; no download happened, so the large-download claim is not tested |
+| 5 `fetch_pose_model.sh` | worked, but not as described | <1 s | it copied the file from `$HOME/Documents/YULAlab-AI/ventures/motion-core/...` because that folder exists on this machine; SHA `5134a3aa...` verified; the download branch was NOT exercised |
+| 6 `pub get --enforce-lockfile` x4 | worked | 1 s each | "Got dependencies!"; Core git packages and packages came from caches, no network cost visible |
+| 7 analyze x3 | worked | 2 s, 1 s, 8 s | "No issues found!" in all three |
+| 8 `flutter test` x3 | worked | 293 s, 48 s, 1 s | root 6723 passed, 0 failed; audio 204 passed; posture 30 passed; "All tests passed!" each |
+| 9 `run_gates.sh --set py --ci` | worked | 60 s | exit 0; output said "1 kapı KANIT BEKLİYOR (D-KT1 bekleniyor)", counted as not green, not a failure; the document's "every gate prints a pass line" is not exactly true |
+| 10 `install_hooks.sh` | worked | <1 s | `core.hooksPath -> tools/git-hooks` |
+| 11 Rust checks | not tried | - | only needed when `rust/` changes |
+
+**Totals:** `flutter analyze` (root): 0 issues; both package analyzers 0 issues. Tests: 6723 + 204 + 30 = 6957 passed, 0 failed. The root run was started in the foreground and the tool moved it to the background after 180 s; it finished in 293 s.
+
+**Corrected after the trial:** (1) step 2 now says to put `~/.cargo/bin` on `PATH`; (2) step 1 now records that Flutter 3.47.5 worked; (3) step 8 now gives the test counts instead of "not verified". The step 9 wording about gate pass lines was NOT changed (see its note above); it still needs a fix by the document owner.
+
+**Served from caches / local copies:** the pose model came from the local Core folder, not the internet; the Rust 1.100.1 toolchain and its targets were already installed; Dart packages (including the Core git dependencies) resolved in about 1 s each, so they came from `~/.pub-cache`; the cargo registry (`~/.cargo/registry`) was present, so the Rust crate build during `flutter test` probably used it. These could not be measured separately.
+
+**What this trial does not show:** an empty machine (nothing was installed from scratch: no Flutter, no rustup, no first download of the toolchain targets, no first pub or cargo download, no model download); Linux or Windows; a machine without access to the caches and the local Core copy listed above; Flutter exactly 3.47.9; the cold test time (the 293 s run was warm); steps 11 and the commit hook in use; device builds and signing (excluded by order).
