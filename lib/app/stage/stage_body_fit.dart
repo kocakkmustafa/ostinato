@@ -9,7 +9,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
 /// The share of the viewport the practice slot is never given less than.
-const double minSlotFraction = 0.5;
+const double minSlotFraction = 0.25;
 
 /// Scrolls [child] (a Column with one flexible child) when it does not fit.
 class StageBodyFit extends StatelessWidget {

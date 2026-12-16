@@ -272,6 +272,9 @@ void main() {
               b: _rec(b, runs: 12, heard: .4, acc: .9, bpm: 120),
             }),
           );
+          // OST-158: the stage body scrolls at large text; scroll to the handle.
+          await t.ensureVisible(find.byKey(const Key('stage-handle-path')));
+          await t.pump();
           await t.tap(find.byKey(const Key('stage-handle-path')));
           await _settleReads(t);
           final scope = find.byKey(const Key('stage-path-scroll'));
