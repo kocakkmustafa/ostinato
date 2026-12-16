@@ -9,8 +9,6 @@ import '../../app_theme.dart';
 import '../../drill/drill_generator.dart';
 import '../../ostinato_release_policy.dart';
 import '../../stage/ghost_policy.dart' show GhostLevel;
-import '../camera/camera_lesson.dart';
-import '../camera/mirror_camera.dart';
 import '../own_recording/own_recording.dart';
 import '../own_recording/own_recording_preference.dart';
 import '../own_recording/recorder_background_guard.dart';
@@ -26,7 +24,6 @@ import 'practice_loop_ghost_panel.dart';
 import 'practice_loop_guides.dart';
 import 'practice_loop_hints.dart';
 import 'practice_loop_mic_strip.dart';
-import 'practice_loop_mirror_card.dart';
 import 'practice_loop_result_flow.dart';
 import 'practice_loop_settings_panel.dart';
 import 'practice_loop_strip_area.dart';
@@ -74,12 +71,8 @@ class PracticeLoopScreen extends StatefulWidget {
     this.mirrorCamera,
   });
 
-  /// OST-074: the optional mirror rehearsal card (release flag, default
-  /// closed). False = no card, nothing else changes.
-  final bool cameraLessonsOpen;
-
-  /// The rehearsal's mirror camera; null = the device front camera.
-  final MirrorCamera Function()? mirrorCamera;
+  final bool cameraLessonsOpen; // OST-074 mirror card; false = none
+  final MirrorCameraFactory? mirrorCamera;
 
   /// OST-UX-05d: called once the finished run's store write is over (done or
   /// failed), so a host can re-read the stored records. Null = nothing.
@@ -515,7 +508,6 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   @override
   Widget build(BuildContext context) {
-    final lesson = widget.lesson;
     final failed = _c.phase == PracticePhase.failed;
     if (widget.stageMode && failed && !_failureSeen) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -540,22 +532,18 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
             children: [
               PracticeLoopHeader(
                 c: _c,
-                lesson: lesson,
+                lesson: widget.lesson,
                 drill: _drill,
                 freeTempo: _freeTempo,
                 stageMode: widget.stageMode,
                 showTuningCard: !_ranOnce && widget.lesson.course == 'gtr',
               ),
-              if (widget.cameraLessonsOpen &&
-                  !widget.stageMode &&
-                  _c.canEditSettings &&
-                  !(_previewing || _settingUp || _beginning) &&
-                  v1MirrorRehearsals.containsKey(lesson.id))
-                PracticeMirrorCard(
-                  lesson: lesson,
-                  listen: _listen,
-                  camera: widget.mirrorCamera,
-                ),
+              PracticeMirrorCard(
+                screen: widget,
+                c: _c,
+                listen: _listen,
+                busy: _previewing || _settingUp || _beginning,
+              ),
               if (_c.canEditSettings)
                 PracticeSettingsPanel(
                   c: _c,
@@ -573,19 +561,12 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   onToggle: (v) => setState(() => _ghostOn = v),
                   onGhost: (g) => setState(() => _ghost = g),
                 ),
-              PracticeStripArea(
+              PracticeStripArea.forScreen(
                 c: _c,
                 score: _score,
-                guides: _view.guides,
-                timingReady: practiceTimingReady(
-                  c: _c,
-                  freeTempo: _freeTempo,
-                  profile: _profile,
-                ),
-                stepHidesLine: _view.stepHidesLine,
-                previewing: _previewing,
-                previewWanted: _view.previewWanted,
-                showNoteNames: _view.showNoteNames,
+                view: _view,
+                freeTempo: _freeTempo,
+                profile: _profile,
                 onCalibrate: () => unawaited(_openSetup(SetupStep.latency)),
               ),
               if (_c.heldEvent != null) PracticeWaitHelp(c: _c),
@@ -598,8 +579,6 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
               if (!widget.stageMode) ...[
                 const SizedBox(height: 12),
                 _primary(),
-              ],
-              if (!widget.stageMode) ...[
                 const SizedBox(height: 10),
                 PracticeSafetyLine(c: _c),
               ],

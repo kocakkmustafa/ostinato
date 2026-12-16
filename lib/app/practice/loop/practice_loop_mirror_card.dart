@@ -3,14 +3,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../design/ostinato_theme.dart';
-import '../../curriculum/v1_lesson.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
 import '../camera/camera_lesson.dart';
 import '../camera/camera_lesson_copy.dart';
 import '../camera/mirror_camera.dart';
 import '../camera/mirror_hold_screen.dart';
+import 'practice_loop_screen.dart';
+import 'practice_session_controller.dart';
 import 'reference_listen.dart';
+
+/// A mirror camera per opening; null = the device front camera.
+typedef MirrorCameraFactory = MirrorCamera Function();
 
 /// OST-074 step A: the optional mirror rehearsal of a measured lesson (the
 /// strumming lessons), shown on the practice screen only while no run is
@@ -20,17 +24,21 @@ import 'reference_listen.dart';
 class PracticeMirrorCard extends StatefulWidget {
   const PracticeMirrorCard({
     super.key,
-    required this.lesson,
+    required this.screen,
+    required this.c,
     required this.listen,
-    this.camera,
+    required this.busy,
   });
 
-  final V1Lesson lesson;
+  final PracticeLoopScreen screen;
+  final PracticeSessionController c;
 
   /// The reference audio; stopped before the mirror opens (output and the
   /// camera screen never overlap).
   final ReferenceListenController listen;
-  final MirrorCamera Function()? camera;
+
+  /// A preview, a setup stop or a capture start is under way.
+  final bool busy;
 
   @override
   State<PracticeMirrorCard> createState() => _PracticeMirrorCardState();
@@ -49,9 +57,9 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
       if (!mounted) return;
       await openMirrorHold(
         context,
-        title: widget.lesson.title.of(context),
+        title: widget.screen.lesson.title.of(context),
         holdSeconds: rehearsal.holdSeconds,
-        camera: widget.camera,
+        camera: widget.screen.mirrorCamera,
         liveLine: switch (rehearsal.focus) {
           MirrorFocus.strummingHand => CameraLessonCopy.rehearsalLiveStrumming,
         },
@@ -63,8 +71,16 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
 
   @override
   Widget build(BuildContext context) {
-    final rehearsal = v1MirrorRehearsals[widget.lesson.id];
-    if (rehearsal == null) return const SizedBox.shrink();
+    final screen = widget.screen;
+    final rehearsal = v1MirrorRehearsals[screen.lesson.id];
+    // Shown only before a run: never while one runs or is paused.
+    if (rehearsal == null ||
+        !screen.cameraLessonsOpen ||
+        screen.stageMode ||
+        !widget.c.canEditSettings ||
+        widget.busy) {
+      return const SizedBox.shrink();
+    }
     final intro = switch (rehearsal.focus) {
       MirrorFocus.strummingHand => CameraLessonCopy.rehearsalStrumming,
     };
