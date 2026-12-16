@@ -115,6 +115,21 @@
       "id": "mirrorRehearsalLiveStrumming",
       "en": "Mirror on · watch your strumming hand.",
       "tr": "Ayna açık · vuruş yapan elini izle."
+    },
+    {
+      "id": "mirrorRehearsalTimeUp",
+      "en": "Time is up. Go back and start your practice.",
+      "tr": "Süre doldu. Geri dön ve çalışmana başla."
+    },
+    {
+      "id": "mirrorRehearsalDenied",
+      "en": "Camera access is off. You can turn it on in Settings, or go back and practise without the mirror.",
+      "tr": "Kamera izni kapalı. Ayarlar’dan açabilir ya da geri dönüp aynasız çalışabilirsin."
+    },
+    {
+      "id": "mirrorRehearsalUnavailable",
+      "en": "The camera could not start. You can go back and practise without the mirror.",
+      "tr": "Kamera açılamadı. Geri dönüp aynasız çalışabilirsin."
     }
   ]
 }
