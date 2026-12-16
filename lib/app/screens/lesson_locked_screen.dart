@@ -58,7 +58,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
               Text(
                 catalogName(context, lesson.id, lesson.displayName),
                 style: hankenText(
-                  size: 27,
+                  size: OstinatoType.headingPlus,
                   weight: FontWeight.w600,
                   height: 1.15,
                 ),
@@ -143,7 +143,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                   'Bu dersi kendi başına açabileceğin bir işlem yok. Gerekli ölçüm doğrulandığında açılacak ve değişikliği burada göreceksin.',
                 ),
                 style: hankenText(
-                  size: 12.5,
+                  size: OstinatoType.captionPlus,
                   color: OstinatoPalette.of(context).textFaint,
                 ),
               ),
@@ -161,7 +161,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                 ),
                 child: Text(
                   '${localized(context, 'Back to', 'Geri dön:')} ${catalogName(context, discipline.courses.first.id, discipline.courses.first.displayName)}',
-                  style: hankenText(size: 15, weight: FontWeight.w500),
+                  style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w500),
                 ),
               ),
             ],

@@ -51,7 +51,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                 catalogName(context, lesson.id, lesson.displayName),
                 key: const Key('state-lesson-scored'),
                 style: hankenText(
-                  size: 27,
+                  size: OstinatoType.headingPlus,
                   weight: FontWeight.w600,
                   height: 1.15,
                 ),
@@ -116,7 +116,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                             "v5": AppDecimal(contract.cueThresholdDeg, 1),
                           },
                         ),
-                        style: hankenText(size: 13.5, height: 1.55),
+                        style: hankenText(size: OstinatoType.smallPlus, height: 1.55),
                       ),
                       const SizedBox(height: OstinatoSpace.sm),
                       // DÜZELTME-2 (O-099, koordinatör hükmü 2026-08-12):
@@ -139,7 +139,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                               'olmadığı için çene konumunuz okunmaz.',
                         ),
                         style: hankenText(
-                          size: 12.5,
+                          size: OstinatoType.captionPlus,
                           color: OstinatoPalette.of(context).textMuted,
                         ),
                       ),
@@ -207,7 +207,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                               'A setup check runs first: your frame and the light. Measuring does not begin until both pass.',
                               'Önce kadraj ve ışık denetlenir. İkisi de uygun olmadan ölçüm başlamaz.',
                             ),
-                      style: hankenText(size: 13.5, height: 1.55),
+                      style: hankenText(size: OstinatoType.smallPlus, height: 1.55),
                     ),
                   ],
                 ),

@@ -161,7 +161,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                 Expanded(
                   child: Text(
                     widget.title,
-                    style: hankenText(size: 20, weight: FontWeight.w600),
+                    style: hankenText(size: OstinatoType.titlePlus, weight: FontWeight.w600),
                   ),
                 ),
               ],

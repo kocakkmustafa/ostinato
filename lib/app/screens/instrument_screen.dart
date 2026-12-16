@@ -172,7 +172,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                                   Text(
                                     catalogGoal(context, c.id, c.goal),
                                     style: hankenText(
-                                      size: 13.5,
+                                      size: OstinatoType.smallPlus,
                                       color: OstinatoPalette.of(
                                         context,
                                       ).textBody,

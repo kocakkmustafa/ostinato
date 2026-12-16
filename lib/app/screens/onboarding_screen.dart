@@ -194,7 +194,7 @@ class _WelcomeStep extends StatelessWidget {
       Text(
         uiText(context, V1HomeCopy.welcomeBody),
         style: hankenText(
-          size: 15,
+          size: OstinatoType.bodyPlus,
           height: 1.55,
           color: OstinatoPalette.of(context).textBody,
         ),
@@ -209,7 +209,7 @@ class _WelcomeStep extends StatelessWidget {
         child: Text(
           uiText(context, V1PaywallCopy.welcomeNoteOstinatoOnly),
           style: hankenText(
-            size: 13.5,
+            size: OstinatoType.smallPlus,
             height: 1.55,
             color: OstinatoPalette.of(context).textBody,
           ),
@@ -304,7 +304,7 @@ class _SensorCard extends StatelessWidget {
         Text(
           body,
           style: hankenText(
-            size: 13.5,
+            size: OstinatoType.smallPlus,
             height: 1.55,
             color: OstinatoPalette.of(context).textBody,
           ),

@@ -185,7 +185,7 @@ class PracticeLoopHeader extends StatelessWidget {
         const SizedBox(height: 10),
         Text(
           lesson.practice.task.of(context),
-          style: hankenText(size: 13.5, height: 1.45),
+          style: hankenText(size: OstinatoType.smallPlus, height: 1.45),
         ),
         const SizedBox(height: 10),
         // A clapping lesson whose task also has a question part

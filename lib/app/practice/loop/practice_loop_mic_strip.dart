@@ -92,12 +92,12 @@ class PracticeMicStrip extends StatelessWidget {
         ? Text(
             uiText(context, StageCopy.counterOff),
             key: const Key('stage-listening-off-counter'),
-            style: hankenText(size: 12.5),
+            style: hankenText(size: OstinatoType.captionPlus),
           )
         : Text(
             label,
             key: const Key('practice-mic-label'),
-            style: hankenText(size: 12.5),
+            style: hankenText(size: OstinatoType.captionPlus),
           );
     final counters = <(PracticeMark, String)>[
       (PracticeMark.correct, localized(context, 'Correct', 'Doğru')),

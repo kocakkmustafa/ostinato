@@ -243,7 +243,7 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
               _describeFailure(_failure!),
               key: const Key('setup-camera-failed'),
               textAlign: TextAlign.center,
-              style: hankenText(size: 15, color: Colors.white, height: 1.5),
+              style: hankenText(size: OstinatoType.bodyPlus, color: Colors.white, height: 1.5),
             ),
           ),
         ),
@@ -498,7 +498,7 @@ class _CameraStage extends StatelessWidget {
                   style: hankenText(size: 19, weight: FontWeight.w500),
                 ),
                 const SizedBox(height: 6),
-                Text(body ?? '', style: hankenText(size: 13.5, height: 1.5)),
+                Text(body ?? '', style: hankenText(size: OstinatoType.smallPlus, height: 1.5)),
               ],
             ),
           ),
@@ -593,7 +593,7 @@ class _RoomGapNotice extends StatelessWidget {
               'real; this step is a named gap.',
               key: const Key('setup-room-gap-body'),
               style: hankenText(
-                size: 13.5,
+                size: OstinatoType.smallPlus,
                 height: 1.55,
                 color: OstinatoPalette.of(context).textBody,
               ),
@@ -654,7 +654,7 @@ class _PassedStage extends StatelessWidget {
               'this check, so nothing about your sound was '
               'measured or saved.',
               // O-052: ham `TextStyle` yerine tipografi yardımcısı.
-              style: hankenText(size: 13.5, height: 1.5),
+              style: hankenText(size: OstinatoType.smallPlus, height: 1.5),
             ),
           ],
         ),

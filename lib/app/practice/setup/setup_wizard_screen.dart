@@ -216,7 +216,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
                   Expanded(
                     child: Text(
                       localized(context, 'Setup', 'Kurulum'),
-                      style: hankenText(size: 20, weight: FontWeight.w600),
+                      style: hankenText(size: OstinatoType.titlePlus, weight: FontWeight.w600),
                     ),
                   ),
                 ],
@@ -336,7 +336,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   );
 
   Text _body(String text, {Key? key}) =>
-      Text(text, key: key, style: hankenText(size: 13.5, height: 1.45));
+      Text(text, key: key, style: hankenText(size: OstinatoType.smallPlus, height: 1.45));
 
   Widget _placement(BuildContext context) {
     final palette = OstinatoPalette.of(context);
@@ -379,7 +379,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
               'Ses Tanıma açıksa (Ayarlar › Erişilebilirlik), pratik sırasında kapat; mikrofonu kullanabilir.',
             ),
             key: const Key('setup-sound-recognition'),
-            style: hankenText(size: 12.5, color: palette.textMuted),
+            style: hankenText(size: OstinatoType.captionPlus, color: palette.textMuted),
           ),
         ),
       _buttons(
@@ -473,7 +473,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           child: Text(
             status,
             key: const Key('setup-room-status'),
-            style: hankenText(size: 13.5, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.smallPlus, weight: FontWeight.w600),
           ),
         ),
       if (room != null && m.roomNoisy)
@@ -485,7 +485,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
               'The room is loud; a quieter place makes notes clearer.',
               'Oda gürültülü; daha sessiz bir yer notaları netleştirir.',
             ),
-            style: hankenText(size: 12.5, color: palette.warnInk),
+            style: hankenText(size: OstinatoType.captionPlus, color: palette.warnInk),
           ),
         ),
       if (room == null)
@@ -621,7 +621,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           child: Text(
             status,
             key: const Key('setup-latency-status'),
-            style: hankenText(size: 13.5, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.smallPlus, weight: FontWeight.w600),
           ),
         ),
       if (measured)
@@ -681,7 +681,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           child: Text(
             status,
             key: const Key('setup-tuning-status'),
-            style: hankenText(size: 13.5, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.smallPlus, weight: FontWeight.w600),
           ),
         ),
       if (check == null)
@@ -727,7 +727,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
                 SetupStep.latency => p.latencyStep,
                 SetupStep.tuning => p.tuningStep,
               })}',
-              style: hankenText(size: 13.5),
+              style: hankenText(size: OstinatoType.smallPlus),
             ),
           ),
         if (routes.isNotEmpty)

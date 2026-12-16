@@ -542,7 +542,7 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
         key: Key(ear ? 'ear-card-next' : 'guitar-card-measured'),
         // Bilgi metni kırpılmaz: 3,0x yazı ölçeğinde ve uzun dillerde (de, fr,
         // pl) 2 satır yetmez; kart kaydırılan sütunda, yükseklik serbest.
-        style: hankenText(size: 12.5, color: widget.color),
+        style: hankenText(size: OstinatoType.captionPlus, color: widget.color),
       );
       if (!failed) return line;
       final prefix = ear ? 'ear' : 'guitar';
@@ -562,7 +562,7 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
                     'Dersler yüklenemedi.',
                   ),
                   key: Key('$prefix-card-error'),
-                  style: hankenText(size: 12.5, color: widget.color),
+                  style: hankenText(size: OstinatoType.captionPlus, color: widget.color),
                 ),
               ),
               TextButton(

@@ -135,7 +135,7 @@ class PracticeResultScreen extends StatelessWidget {
                   Expanded(
                     child: Text(
                       lesson.title.of(context),
-                      style: hankenText(size: 17, weight: FontWeight.w600),
+                      style: hankenText(size: OstinatoType.leadPlus, weight: FontWeight.w600),
                     ),
                   ),
                 ],
@@ -457,7 +457,7 @@ class PracticeResultScreen extends StatelessWidget {
             key: stage && !gate.passed && !gate.eligible
                 ? const Key('result-not-measured')
                 : const Key('result-gate-title'),
-            style: hankenText(size: 15, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w600),
           ),
           const SizedBox(height: 6),
           for (final c in gate.checks)
@@ -526,7 +526,7 @@ class PracticeResultScreen extends StatelessWidget {
                   values: {'v0': summary.targetBpm},
                 ),
                 key: const Key('result-opening-pass'),
-                style: hankenText(size: 12.5),
+                style: hankenText(size: OstinatoType.captionPlus),
               ),
             ),
           for (final reason in gate.ineligible)
@@ -546,7 +546,7 @@ class PracticeResultScreen extends StatelessWidget {
                 '"Wait for me" was on.',
                 '"Beni bekle" açıktı.',
               ),
-            }, style: hankenText(size: 12.5, color: palette.textMuted)),
+            }, style: hankenText(size: OstinatoType.captionPlus, color: palette.textMuted)),
           if (gate.criteria.customText != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
@@ -556,7 +556,7 @@ class PracticeResultScreen extends StatelessWidget {
                   gate.criteria.customText!.en,
                   gate.criteria.customText!.tr,
                 ),
-                style: hankenText(size: 12.5),
+                style: hankenText(size: OstinatoType.captionPlus),
               ),
             ),
           if (gate.criteria.expertPending)
@@ -628,13 +628,13 @@ class PracticeResultScreen extends StatelessWidget {
         children: [
           Text(
             uiText(context, TempoLadderCopy.resultTitle),
-            style: hankenText(size: 15, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w600),
           ),
           const SizedBox(height: OstinatoSpace.xs),
           Text(
             line,
             key: const Key('result-ladder-line'),
-            style: hankenText(size: 13.5),
+            style: hankenText(size: OstinatoType.smallPlus),
           ),
           if (outcome is! TempoLadderAtTarget)
             Padding(
@@ -742,7 +742,7 @@ class PracticeResultScreen extends StatelessWidget {
         children: [
           Text(
             localized(context, 'Where it happened', 'Nerede oldu'),
-            style: hankenText(size: 15, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w600),
           ),
           Text(
             localized(
@@ -816,7 +816,7 @@ class PracticeResultScreen extends StatelessWidget {
                                 Text(
                                   styleOf(e).symbol,
                                   style: hankenText(
-                                    size: 15,
+                                    size: OstinatoType.bodyPlus,
                                     color: styleOf(e).color,
                                   ),
                                 ),
@@ -848,7 +848,7 @@ class PracticeResultScreen extends StatelessWidget {
                       'v3': o.observedMidi! < o.expectedMidi! ? '↑' : '↓',
                     },
                   ),
-                  style: hankenText(size: 12.5),
+                  style: hankenText(size: OstinatoType.captionPlus),
                 ),
               ),
         ],
@@ -874,7 +874,7 @@ class PracticeResultScreen extends StatelessWidget {
           values: {'v0': early, 'v1': late},
         ),
         key: const Key('result-early-late'),
-        style: hankenText(size: 12.5),
+        style: hankenText(size: OstinatoType.captionPlus),
       ),
     );
   }

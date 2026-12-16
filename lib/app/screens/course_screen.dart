@@ -277,7 +277,7 @@ class _LessonRow extends StatelessWidget {
                 RichText(
                   text: TextSpan(
                     style: hankenText(
-                      size: 12.5,
+                      size: OstinatoType.captionPlus,
                       color: OstinatoPalette.of(context).textMuted,
                     ),
                     children: <InlineSpan>[
@@ -288,7 +288,7 @@ class _LessonRow extends StatelessWidget {
                           'Read why ›',
                           'Nedenini oku ›',
                         ),
-                        style: hankenText(size: 12.5, color: hue.ink),
+                        style: hankenText(size: OstinatoType.captionPlus, color: hue.ink),
                       ),
                     ],
                   ),
