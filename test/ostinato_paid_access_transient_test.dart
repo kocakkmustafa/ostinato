@@ -3,7 +3,9 @@
 // MotionMembershipCache (wired in motion_account_bootstrap.dart) keeps the
 // last verified ACTIVE answer of the same account for the offline grace; this
 // test pins that behaviour through the real client with a fake HTTP server.
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -37,6 +39,8 @@ class _Rig {
   int status = 200;
   Object body = {'active': true, 'anyActive': true};
   int calls = 0;
+  // When set, the fake server throws this instead of answering.
+  Object? failure;
 
   static Future<_Rig> make({String? user = _a}) async {
     final time = _Time();
@@ -47,6 +51,8 @@ class _Rig {
       authOptions: const AuthClientOptions(autoRefreshToken: false),
       httpClient: MockClient((request) async {
         rig.calls++;
+        final failure = rig.failure;
+        if (failure != null) throw failure;
         return http.Response(
           jsonEncode(rig.body),
           rig.status,
@@ -72,6 +78,7 @@ class _Rig {
 class _Time {
   DateTime now = DateTime(2026, 12, 16, 12);
   void advance(Duration d) => now = now.add(d);
+  void rewind(Duration d) => now = now.subtract(d);
 }
 
 void main() {
@@ -88,13 +95,13 @@ void main() {
     expect(rig.calls, 2, reason: 'the server was asked again and said 429');
   });
 
-  test('rule 1: 429 with no earlier confirmed answer is false', () async {
+  test('429 with no earlier confirmed answer is false', () async {
     final rig = await _Rig.make();
     rig.status = 429;
     expect(await rig.access(), isFalse);
   });
 
-  test('rule 2: a real "not active" is false and forgets the member', () async {
+  test('a real "not active" is false and forgets the member', () async {
     final rig = await _Rig.make();
     expect(await rig.access(), isTrue);
     rig.time.advance(const Duration(minutes: 11));
@@ -107,7 +114,7 @@ void main() {
     expect(await rig.access(), isFalse);
   });
 
-  test('rule 3: another user never inherits; sign-out clears', () async {
+  test('another user never inherits; sign-out clears', () async {
     final rig = await _Rig.make();
     expect(await rig.access(), isTrue);
     await rig.client.auth.setInitialSession(_session(_b));
@@ -119,7 +126,7 @@ void main() {
     expect(await rig.access(), isFalse);
   });
 
-  test('rule 4: after the bound a transient failure is false', () async {
+  test('after the grace period a transient failure is false', () async {
     final rig = await _Rig.make();
     expect(await rig.access(), isTrue);
     rig.status = 503;
@@ -129,11 +136,44 @@ void main() {
     expect(await rig.access(), isFalse);
   });
 
-  test('rule 7: a definite 401/403 is false even for a known member', () async {
+  test('a definite 401/403 is false even for a known member', () async {
+    for (final status in [401, 403]) {
+      final rig = await _Rig.make();
+      expect(await rig.access(), isTrue);
+      rig.time.advance(const Duration(minutes: 11));
+      rig.status = status;
+      expect(await rig.access(), isFalse, reason: 'HTTP $status');
+    }
+  });
+
+  test('a device clock moved back before the kept answer is false', () async {
     final rig = await _Rig.make();
     expect(await rig.access(), isTrue);
-    rig.time.advance(const Duration(minutes: 11));
-    rig.status = 403;
+    // One minute back, far inside the 7-day grace: only the "kept answer is
+    // from the future of this clock" bound can refuse here, not the age bound.
+    rig.time.rewind(const Duration(minutes: 1));
+    rig
+      ..status = 429
+      ..body = {'error': 'rate_limited'};
     expect(await rig.access(), isFalse);
+    expect(rig.calls, 2, reason: 'the server was asked again and said 429');
+  });
+
+  group('other outages keep a confirmed member', () {
+    final outages = <String, void Function(_Rig)>{
+      'network error': (r) => r.failure = const SocketException('offline'),
+      'timeout': (r) => r.failure = TimeoutException('too slow'),
+      'HTTP 500': (r) => r.status = 500,
+    };
+    outages.forEach((name, apply) {
+      test(name, () async {
+        final rig = await _Rig.make();
+        expect(await rig.access(), isTrue);
+        rig.time.advance(const Duration(minutes: 11));
+        apply(rig);
+        expect(await rig.access(), isTrue);
+        expect(rig.calls, 2);
+      });
+    });
   });
 }
