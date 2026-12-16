@@ -7,9 +7,9 @@
 // Ahem, one em per glyph, wider than the shipped font: a word wider than the
 // whole block cannot be saved by any layout and is not counted.)
 //
-// Known and out of this ticket: at 3.0 on 360x640 the stage body's own Column
-// (stage_home_screen.dart `_stage`) overflows at the bottom (measured 32-148
-// px). Those reports are set aside by name; every other report fails the test.
+// OST-158: the stage body no longer overflows at 3.0 (it scrolls, see
+// stage_body_fit.dart), so no layout report is set aside here any more: every
+// report fails the test.
 import 'dart:convert';
 import 'dart:io';
 
@@ -124,9 +124,8 @@ Future<void> _boot(
   }
 }
 
-/// The practice screen on its own (what the store build ships): at 3.0 on a
-/// 360x640 phone the stage leaves its practice slot no height, so Play cannot
-/// be reached there; the strip is the same widget in both.
+/// The practice screen on its own (what the store build ships); the strip is
+/// the same widget on the stage.
 Future<void> _bootPractice(
   WidgetTester t,
   Rig05f rig, {
@@ -203,8 +202,8 @@ List<String> _splitWords(RenderParagraph p, double avail) {
   return out;
 }
 
-/// Layout reports raised while [body] runs, minus the known stage-body bottom
-/// overflow (see the header). Restores the previous handler.
+/// Layout reports raised while [body] runs (none is set aside). Restores the
+/// previous handler.
 Future<List<String>> _reports(Future<void> Function() body) async {
   final seen = <FlutterErrorDetails>[];
   final old = FlutterError.onError;
@@ -214,12 +213,7 @@ Future<List<String>> _reports(Future<void> Function() body) async {
   } finally {
     FlutterError.onError = old;
   }
-  return [
-    for (final d in seen)
-      if (!(d.toString().contains('stage_home_screen.dart') &&
-          d.toString().contains('on the bottom')))
-        d.exceptionAsString(),
-  ];
+  return [for (final d in seen) d.exceptionAsString()];
 }
 
 /// Same measure, on a text that is NOT in the tree (the guard of the guard).
