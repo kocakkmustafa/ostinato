@@ -16,4 +16,4 @@ Mimari ilke (kamera yüzeyleri şu an kapalıdır; bayraklar `lib/app/ostinato_r
 
 Kancayı kur (bir kez): `bash tool/install_hooks.sh` — commit, CI hızlı kümesinin aynısını (`bash tools/run_gates.sh --set fast`) koşar; MUT-A gecelik/main CI işindedir. Tüm kapılar CI'dadır (`.github/workflows/checks.yml`, `gates-heavy.yml`); kapı ↔ iş tablosu: `python3 tools/check_gate_ci_coverage.py --table`.
 
-_Bu repo YULA AI Holding portföyünün parçasıdır._
+_Bu repo Yula Lab portföyünün parçasıdır._

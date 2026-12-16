@@ -16,6 +16,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 void main() {
@@ -76,8 +77,14 @@ void main() {
     addTearDown(t.view.resetDevicePixelRatio);
     await t.pumpWidget(stage(rig));
     await settle(t);
+    await settleStageLoad(t);
     await t.tap(find.byKey(const Key('stage-handle-path')));
     await settle(t);
+    await waitFor(
+      t,
+      find.byKey(const Key('stage-path-layer')),
+      what: 'the path layer to open',
+    );
     expect(find.byKey(const Key('stage-path-layer')), findsOneWidget);
     // The rows appear when the layer's own load is done; wait for that (real
     // time, bounded), not for a fixed number of rounds.

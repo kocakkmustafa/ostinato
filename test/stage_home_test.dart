@@ -50,6 +50,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'support/closed_instruments_fixture.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart';
 
 final class _Memory implements V1PracticeProgress {
   _Memory([Map<String, V1PracticeRecord>? seed]) : records = {...?seed};
@@ -61,6 +62,7 @@ final class _Memory implements V1PracticeProgress {
   final Set<int> failLoadCalls = {};
   @override
   Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
     loadCalls++;
     if (failLoadCalls.contains(loadCalls)) throw StateError('read failed');
     return Map.of(records);
@@ -82,7 +84,11 @@ final class _ChecksWith implements V1LessonChecks {
   _ChecksWith(this.checks);
   final Map<String, V1LessonCheck> checks;
   @override
-  Future<Map<String, V1LessonCheck>> load() async => checks;
+  Future<Map<String, V1LessonCheck>> load() async {
+    await slowDisk();
+    return checks;
+  }
+
   @override
   Future<V1LessonCheck> record(
     String lessonId,
@@ -93,7 +99,11 @@ final class _ChecksWith implements V1LessonChecks {
 
 final class _Checks implements V1LessonChecks {
   @override
-  Future<Map<String, V1LessonCheck>> load() async => {};
+  Future<Map<String, V1LessonCheck>> load() async {
+    await slowDisk();
+    return {};
+  }
+
   @override
   Future<V1LessonCheck> record(
     String lessonId,
@@ -245,6 +255,7 @@ Future<void> _boot(WidgetTester t, Widget w) async {
   await t.pump();
   await t.pump();
   await t.pump();
+  await settleStageLoad(t);
 }
 
 Future<void> _play(WidgetTester t) async {
@@ -682,7 +693,7 @@ void main() {
       final rig = _Rig();
       final progress = _Memory();
       await _boot(t, _stage(rig, progress: progress));
-      final before = (await progress.load()).length;
+      final before = progress.records.length;
       await _play(t);
       expect(rig.controller!.running, isTrue);
       await t.binding.handlePopRoute();
@@ -691,7 +702,7 @@ void main() {
       expect(find.byKey(const Key('stage-run-not-completed')), findsOneWidget);
       expect(find.text(StageCopy.runNotCompleted.$2), findsOneWidget);
       expect(progress.recordCalls, 0);
-      expect((await progress.load()).length, before);
+      expect(progress.records.length, before);
       // The stage is idle again: handles and a fresh Play.
       expect(find.byKey(const Key('stage-handles')), findsOneWidget);
       expect(find.byKey(const Key('practice-start')), findsOneWidget);
@@ -709,7 +720,7 @@ void main() {
       final rig = _Rig();
       final progress = _Memory();
       await _boot(t, _stage(rig, progress: progress));
-      final before = (await progress.load()).length;
+      final before = progress.records.length;
       await _play(t);
       final c = rig.controller!;
       final rng = math.Random(1);
@@ -739,7 +750,7 @@ void main() {
       expect(find.text(StageCopy.runNotCompleted.$2), findsOneWidget);
       await t.pump(const Duration(seconds: 1));
       expect(progress.recordCalls, 0);
-      expect((await progress.load()).length, before);
+      expect(progress.records.length, before);
       expect(find.byType(PracticeResultScreen), findsNothing);
       expect(t.takeException(), isNull);
       await _dispose(t, rig);
@@ -928,6 +939,7 @@ void main() {
       await t.pump(stagePaidCheckTimeout + const Duration(seconds: 1));
       await t.pump();
       await t.pump();
+      await settleStageLoad(t);
       expect(shown(t), isNot(next.id));
       expect(isFreeV1Lesson(shown(t), paidFeaturesAvailable: true), isTrue);
       await _play(t);
@@ -995,6 +1007,7 @@ void main() {
             await t.pump();
             await t.pump();
             await t.pump();
+            await settleStageLoad(t);
             if (open) {
               await t.tap(find.byKey(const Key('stage-shelf-toggle')));
               await t.pump();
@@ -1413,6 +1426,7 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await t.pump();
       }
+      await settleStageLoad(t);
     }
 
     Future<void> settle(WidgetTester t) async {
@@ -1735,6 +1749,33 @@ void main() {
       );
     }
 
+    /// The "recorded" call alone, then wait for the stage's re-read.
+    Future<void> recorded(WidgetTester t, _Memory mem) async {
+      final readsBefore = mem.loadCalls;
+      t
+          .widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen))
+          .onRunRecorded!();
+      // Let an already-answered read count before the loop (no real round).
+      await t.pump();
+      // The stage re-reads its stores (real IO): wait for that read as a
+      // condition, bounded, not for a fixed number of rounds (OST-174).
+      for (var i = 0; i < 120 && mem.loadCalls == readsBefore; i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 100)),
+        );
+        await t.pump();
+      }
+      expect(
+        mem.loadCalls,
+        greaterThan(readsBefore),
+        reason: 'expected the stage to re-read its progress within ~12 s',
+      );
+      for (var i = 0; i < 4; i++) {
+        await t.runAsync(() => Future<void>.delayed(Duration.zero));
+        await t.pump();
+      }
+    }
+
     /// What the practice screen does when a run ends: the store write, then
     /// the "recorded" call.
     Future<void> finishRun(
@@ -1744,13 +1785,7 @@ void main() {
       PracticeRunSummary s,
     ) async {
       await t.runAsync(() => mem.recordRun(id, s));
-      t
-          .widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen))
-          .onRunRecorded!();
-      for (var i = 0; i < 4; i++) {
-        await t.runAsync(() => Future<void>.delayed(Duration.zero));
-        await t.pump();
-      }
+      await recorded(t, mem);
     }
 
     String lessonId(WidgetTester t) =>
@@ -1842,13 +1877,7 @@ void main() {
         lastRunAt: DateTime.utc(2026, 11, 1),
         passedAt: DateTime.utc(2026, 11, 1),
       );
-      t
-          .widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen))
-          .onRunRecorded!();
-      for (var i = 0; i < 4; i++) {
-        await t.runAsync(() => Future<void>.delayed(Duration.zero));
-        await t.pump();
-      }
+      await recorded(t, mem);
       await t.tap(find.byKey(const Key('stage-handle-other')));
       await settle(t);
       final inSession = shownSuggestions();
@@ -1945,6 +1974,7 @@ void main() {
       for (var i = 0; i < 4; i++) {
         await t.pump();
       }
+      await settleStageLoad(t);
     }
 
     Future<void> settleReads(WidgetTester t) async {
@@ -1952,6 +1982,7 @@ void main() {
         await t.runAsync(() => Future<void>.delayed(Duration.zero));
         await t.pump(const Duration(milliseconds: 100));
       }
+      await settleLayerLoads(t);
     }
 
     Future<void> openPath(WidgetTester t) async {

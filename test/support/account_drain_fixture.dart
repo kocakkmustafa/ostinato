@@ -14,12 +14,13 @@ import 'fake_practice_audio_port.dart';
 const drainJoinBound = Duration(seconds: 2);
 const drainTestBound = Timeout(Duration(seconds: 20));
 
-Future<T> joinDrain<T>(Future<T> operation) => operation.timeout(drainJoinBound);
+Future<T> joinDrain<T>(Future<T> operation) =>
+    operation.timeout(drainJoinBound);
 
 /// Observe the original failure before driving transport. This derived Future
 /// is a value, while the original Core/queue Future retains its error and stack.
-Future<Object?> originalOutcome(Future<void> operation) =>
-    operation.then<Object?>((_) => null, onError: (Object error, StackTrace _) => error);
+Future<Object?> originalOutcome(Future<void> operation) => operation
+    .then<Object?>((_) => null, onError: (Object error, StackTrace _) => error);
 
 PersistedSession drainSession(String lesson) => PersistedSession(
   schemaVersion: PersistedSession.currentSchemaVersion,
@@ -31,10 +32,8 @@ PersistedSession drainSession(String lesson) => PersistedSession(
   outCount: 0,
 );
 
-SessionStore accountJournal(AccountDeleteFixture h, String? id) => SessionStore(
-  directoryProvider: () async => h.root,
-  accountUserId: id,
-);
+SessionStore accountJournal(AccountDeleteFixture h, String? id) =>
+    SessionStore(directoryProvider: () async => h.root, accountUserId: id);
 
 Future<void> requireAWriterDenial(
   AccountDeleteFixture h,
@@ -45,26 +44,41 @@ Future<void> requireAWriterDenial(
     throwsStateError,
   );
   await expectLater(
-    accountJournal(h, aliceUuid)
-        .save(drainSession('fresh-A-denied')).timeout(drainJoinBound),
+    accountJournal(
+      h,
+      aliceUuid,
+    ).save(drainSession('fresh-A-denied')).timeout(drainJoinBound),
     throwsStateError,
   );
 }
 
 Future<void> requireDisjointFilesAndWriters(AccountDeleteFixture h) async {
   expect(
-    await File('${accountDataDirectory(h.root, bobUuid).path}/sentinel.txt').readAsString(),
+    await File(
+      '${accountDataDirectory(h.root, bobUuid).path}/sentinel.txt',
+    ).readAsString(),
     bobUuid,
   );
-  expect(await File('${h.root.path}/guest.txt').readAsString(), 'guest-preserved');
+  expect(
+    await File('${h.root.path}/guest.txt').readAsString(),
+    'guest-preserved',
+  );
   await joinDrain(accountJournal(h, bobUuid).save(drainSession('B-preserved')));
-  await joinDrain(accountJournal(h, null).save(drainSession('guest-preserved')));
+  await joinDrain(
+    accountJournal(h, null).save(drainSession('guest-preserved')),
+  );
 }
 
 /// Constructs the actual AudioRoot owner and actual grant/lease; this controls
 /// only a typed fake port. No phase or native status is synthesized.
 final class AccountAudioDrainFixture {
-  AccountAudioDrainFixture._(this.h, this.port, this.owner, this.observer, this.route);
+  AccountAudioDrainFixture._(
+    this.h,
+    this.port,
+    this.owner,
+    this.observer,
+    this.route,
+  );
 
   final AccountDeleteFixture h;
   final FakePracticeAudioPort port;
@@ -91,7 +105,13 @@ final class AccountAudioDrainFixture {
     );
     final observer = PracticeAudioRouteObserver(owner);
     final route = MaterialPageRoute<void>(builder: (_) => const SizedBox());
-    final fixture = AccountAudioDrainFixture._(h, actualPort, owner, observer, route);
+    final fixture = AccountAudioDrainFixture._(
+      h,
+      actualPort,
+      owner,
+      observer,
+      route,
+    );
     try {
       await fixture.openCurrentRoute();
       return fixture;
@@ -104,14 +124,14 @@ final class AccountAudioDrainFixture {
         owner.dispose();
         final retirement = owner.lastFenceForTest;
         if (originalFence != null) {
-          await originalFence.then<void>((_) {},
-            onError: (Object _, StackTrace _) {},
-          ).timeout(drainJoinBound);
+          await originalFence
+              .then<void>((_) {}, onError: (Object _, StackTrace _) {})
+              .timeout(drainJoinBound);
         }
         if (retirement != null && !identical(retirement, originalFence)) {
-          await retirement.then<void>((_) {},
-            onError: (Object _, StackTrace _) {},
-          ).timeout(drainJoinBound);
+          await retirement
+              .then<void>((_) {}, onError: (Object _, StackTrace _) {})
+              .timeout(drainJoinBound);
         }
       } on Object {
         // The source runner must still reject the original fixture failure.
@@ -128,8 +148,14 @@ final class AccountAudioDrainFixture {
     final fence = owner.lastFenceForTest;
     if (fence != null) await joinDrain(fence);
     final grant = owner.grantFor(route);
-    expect(grant, isNotNull, reason: 'Real verified fixture must acquire before the target race');
-    final acquired = await joinDrain(owner.acquire(grant!, PracticeAudioSide.input));
+    expect(
+      grant,
+      isNotNull,
+      reason: 'Real verified fixture must acquire before the target race',
+    );
+    final acquired = await joinDrain(
+      owner.acquire(grant!, PracticeAudioSide.input),
+    );
     expect(acquired.status, AudioRouteAcquireStatus.acquired);
     expect(acquired.ticket, isNotNull);
     ticket = acquired.ticket;
