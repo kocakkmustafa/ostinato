@@ -1,15 +1,15 @@
 # Staged rollout plan (Ostinato 2.0)
 
-PROPOSED. The founder decides the percentages, the hold times and the dates. Nothing here is agreed, scheduled or promised. The public store release of 2.0 is the founder's own decision (vault `CLAUDE.md`, "Working principles"); this plan is only the shape to use once he decides.
+PROPOSED. The founder decides the percentages, the hold times and the dates. Nothing here is agreed, scheduled or promised. The public store release of 2.0 is the founder's own decision (internal record); this plan is only the shape to use once he decides.
 
 Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`. No store panel and no live system was read. Store behaviour described below (phased release, staged rollout, halting) is general store behaviour and is marked "confirm in the panel": it was not checked against the current panels.
 
 ## 1. Starting point
 
-- `main` is `2.0.0+13` (`pubspec.yaml:19`); the stores hold `1.0.2+11` per the project status file, and `docs/release/store-builds.v1.json` (read 2026-12-03) lists iOS builds 7, 8, 9, 11 and Android 11. So 2.0 reaches users as an update to an existing app, not a first install.
+- `main` is `2.0.0+13` (`pubspec.yaml:19`); the stores hold `1.0.2+11` per the internal record, and `docs/release/store-builds.v1.json` (read 2026-12-03) lists iOS builds 7, 8, 9, 11 and Android 11. So 2.0 reaches users as an update to an existing app, not a first install.
 - `release/1.0.3` (`1.0.3+12`) is a separate line. This plan is written for 2.0 and may be reused for 1.0.3.
-- Play: per the project status file the 14-day closed-test counter had not started, so the earliest production answer was about 2027-01-07 (2.0 gap read, area 9). Not verified today.
-- Eight 2.0 flags in `lib/app/ostinato_release_policy.dart` are still closed or unresolved (the gap read lists them); each is decided before the candidate, not during rollout.
+- Play: per the internal record the 14-day closed-test counter had not started, so no production date can be named. Not verified today.
+- Eight 2.0 flags in `lib/app/ostinato_release_policy.dart` are still closed or unresolved (internal record); each is decided before the candidate, not during rollout.
 
 ## 2. Before any stage starts (all must be true)
 
@@ -17,9 +17,9 @@ Written 2026-12-16 by one AI session from files at app `main` `aec50ee2`. No sto
 |---|---|---|
 | CI green on the exact candidate commit | `gh run list -R kocakkmustafa/ostinato --branch <branch>` | session |
 | Version guard passes with a fresh store read-back (at most 7 days) | `python3 tools/check_release_version.py --release-candidate` (`docs/release/YAYIN-DUZENI.md:32`) | session |
-| Clean-tree build with receipt, device-day defines off | skill `yayin-makbuzu-ve-imza`; the check that the binary has them off does not exist yet (`docs/operations/OPERATIONS-HANDBOOK.md` section 3) | founder (build), session (receipt check) |
+| Clean-tree build with receipt, device-day defines off | the receipt is written at the build; the check that the binary has them off does not exist yet (`docs/operations/OPERATIONS-HANDBOOK.md` section 3) | central session after the founder's build word (build); lane session (receipt check) |
 | Store URL check done the same day | `docs/operations/OPERATIONS-HANDBOOK.md` section 6 | session |
-| Baseline numbers written down | crash numbers of the current store version, read from the panels (section 4) | founder or session with read-only store tools |
+| Baseline numbers written down | crash numbers of the current store version, read from the panels (section 4) | founder (a session only under the rule in section 7) |
 | Server side matches the build | migrations applied, functions deployed, secrets set (`docs/operations/PROD-CONFIG-INVENTORY.md` section 2; production state: not verified) | founder |
 | Incident runbook read once | `docs/operations/INCIDENT-RUNBOOK.md` | founder |
 
@@ -37,7 +37,7 @@ Each store has its own stages; the two do not have to move together.
 ### Android (Google Play)
 | Stage | What the founder does | Hold | Read before widening | Widen when |
 |---|---|---|---|---|
-| A. Production release created at a small share | Creates the release with a staged percentage chosen by the founder: `<founder: first %>` | `<founder: days>`; Play vitals need production traffic to show anything (2.0 gap read, area 8), so a hold that is too short shows no data | section 4 readings | the readings show no halt condition |
+| A. Production release created at a small share | Creates the release with a staged percentage chosen by the founder: `<founder: first %>` | `<founder: days>`; Play vitals need production traffic to show anything, so a hold that is too short shows no data | section 4 readings | the readings show no halt condition |
 | B. Wider share | Raises the percentage to `<founder: second %>` | `<founder: days>` | same | same |
 | C. Full | Raises to 100 % | none | same, one more day | the founder decides |
 
@@ -47,9 +47,9 @@ How many steps and which percentages: the founder's choice. Two steps before ful
 
 | Reading | Source today | Available now |
 |---|---|---|
-| Play crash rate and ANR rate of the new version against the baseline | Play Console vitals (founder, panel); a session may read it through the store read-only tools (`google_query_vitals`, `google_list_vitals_anomalies` exist in this environment): not verified to work | yes, once production traffic exists |
-| App Store crash data of the new version against the baseline | App Store Connect, Xcode Organizer (founder); session read-only analytics tools exist (`apple_download_analytics_report`): not verified | yes, with enough users |
-| New store reviews and ratings of the new version | panels; read-only review tools (`apple_list_reviews`, `google_list_reviews`): not verified | yes |
+| Play crash rate and ANR rate of the new version against the baseline | Play Console vitals (founder, panel) | yes, once production traffic exists |
+| App Store crash data of the new version against the baseline | App Store Connect, Xcode Organizer (founder, panel) | yes, with enough users |
+| New store reviews and ratings of the new version | panels (founder) | yes |
 | Support mail and the support page | founder | yes, manual |
 | In-app crash reports | none: sending is off (`lib/main.dart:38-47`, `lib/app/crash_report/crash_report.dart:19-20`) | no |
 | Purchase verification error rate | none: the store-check failure path writes no log line (`core:supabase/functions/motion-verify-purchase/index.ts:97-104`); only response codes appear in the Supabase dashboard (founder) | no (only counts of response codes, by hand, in the dashboard; not verified) |
@@ -83,10 +83,15 @@ Neither store lets a published binary be rolled back (runbook 3.3). Halting stop
 |---|---|
 | Choose manual release, phased release, staged percentages, hold times, halt thresholds | founder |
 | Submit, release, pause, halt, widen, expedite | founder (store panels) |
-| Build and upload | founder's side (`docs/release/YAYIN-DUZENI.md:6-8`) |
-| Check CI, version guard, URL check, daily readings, write the status line | AI session, read-only |
+| Build and upload | central session, only after the founder's build word, from a clean tree with a receipt (`docs/release/YAYIN-DUZENI.md:6-8`) |
+| Check CI, version guard, URL check, write the record line | lane AI session, read-only |
+| Daily store readings during rollout | founder; a session only under the rule below |
 | Deploy functions, apply migrations, change secrets | founder |
 | Write the fix and the pull request | AI session |
+
+The release build and the submission are prepared in the central session (the project's top session on the founder's machine), from a clean tree, with a receipt, and only after the founder's build word; a lane session never builds, writes to a store or submits. Every store panel action, the phased-release controls and the public release are the founder's.
+
+A session may do a store read during a rollout only with a read-only tool and only with the founder's OK for that rollout, because `docs/release/YAYIN-DUZENI.md:7` covers store reads only at release-candidate time. By default the readings are the founder's.
 
 ## 8. Open decisions for the founder
 
