@@ -103,7 +103,7 @@ class _SessionTuningGateCardState extends State<SessionTuningGateCard> {
           Text(
             text,
             key: const Key('session-tuning-gate-text'),
-            style: hankenText(size: 13.5, height: 1.45),
+            style: hankenText(size: OstinatoType.smallPlus, height: 1.45),
           ),
           if (state != SessionTuningGateState.tuned) ...[
             const SizedBox(height: OstinatoSpace.sm),

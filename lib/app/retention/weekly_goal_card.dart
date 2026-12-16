@@ -124,7 +124,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
               const SizedBox(height: OstinatoSpace.xs),
               Text(
                 uiText(sheet, RetentionCopy.goalNote),
-                style: hankenText(size: 12.5, height: 1.4),
+                style: hankenText(size: OstinatoType.captionPlus, height: 1.4),
               ),
               const SizedBox(height: OstinatoSpace.md),
               Wrap(
@@ -205,7 +205,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                       values: {'v0': n(status.credit), 'v1': n(status.goal)},
                     ),
                     key: const Key('weekly-goal-progress'),
-                    style: hankenText(size: 17, weight: FontWeight.w600),
+                    style: hankenText(size: OstinatoType.leadPlus, weight: FontWeight.w600),
                   ),
                 ),
                 for (var i = 0; i < status.goal; i++)

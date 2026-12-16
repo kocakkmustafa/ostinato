@@ -50,7 +50,7 @@ class EarWeakPointsCard extends StatelessWidget {
         children: [
           Text(
             uiText(context, EarWeakPointsCopy.title),
-            style: hankenText(size: 15, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w600),
           ),
           for (final p in rows) ...[
             const SizedBox(height: 10),

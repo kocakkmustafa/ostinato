@@ -191,12 +191,12 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                 children: [
                   Text(
                     uiText(context, TestFlowCopy.title),
-                    style: hankenText(size: 20, weight: FontWeight.w600),
+                    style: hankenText(size: OstinatoType.titlePlus, weight: FontWeight.w600),
                   ),
                   const SizedBox(height: 6),
                   Text(
                     uiText(context, TestFlowCopy.intro),
-                    style: hankenText(size: 13.5, height: 1.4),
+                    style: hankenText(size: OstinatoType.smallPlus, height: 1.4),
                   ),
                   const SizedBox(height: OstinatoSpace.md),
                   Text(

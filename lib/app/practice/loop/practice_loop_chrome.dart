@@ -143,7 +143,7 @@ class PracticeTopBar extends StatelessWidget {
         Expanded(
           child: Text(
             lesson.title.of(context),
-            style: hankenText(size: 17, weight: FontWeight.w600),
+            style: hankenText(size: OstinatoType.leadPlus, weight: FontWeight.w600),
           ),
         ),
         if (!freeTempo)

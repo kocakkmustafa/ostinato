@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../content.dart';
 import '../app_locale.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../ostinato_release_policy.dart';
 import 'course_screen.dart';
@@ -105,7 +106,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                         child: Material(
                           color: Colors.transparent,
                           child: NavCardInkWell(
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
                             onTap: () => Navigator.of(context).push(
                               MaterialPageRoute<void>(
                                 builder: (_) => CourseScreenRoute(
@@ -117,7 +118,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                             child: Ink(
                               padding: const EdgeInsets.all(17),
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
                                 gradient: hue.softGradient,
                                 border: Border.all(
                                   color: OstinatoPalette.of(
@@ -171,7 +172,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                                   Text(
                                     catalogGoal(context, c.id, c.goal),
                                     style: hankenText(
-                                      size: 13.5,
+                                      size: OstinatoType.smallPlus,
                                       color: OstinatoPalette.of(
                                         context,
                                       ).textBody,

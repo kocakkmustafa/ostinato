@@ -110,7 +110,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
     uiText(context, copy),
     key: key,
     style: hankenText(
-      size: 15,
+      size: OstinatoType.bodyPlus,
       height: 1.55,
       color: OstinatoPalette.of(context).textBody,
     ),
@@ -255,7 +255,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         Text(
           uiText(context, FirstMinutesCopy.gridLegend),
           style: hankenText(
-            size: 12.5,
+            size: OstinatoType.captionPlus,
             color: OstinatoPalette.of(context).textMuted,
           ),
         ),
@@ -298,7 +298,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
             ),
             key: const Key('fm-tap-count'),
             style: hankenText(
-              size: 13.5,
+              size: OstinatoType.smallPlus,
               color: OstinatoPalette.of(context).textMuted,
             ),
           ),
@@ -380,7 +380,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         Text(
           uiText(context, FirstMinutesCopy.playbackNote),
           style: hankenText(
-            size: 12.5,
+            size: OstinatoType.captionPlus,
             color: OstinatoPalette.of(context).textMuted,
           ),
         ),
@@ -432,15 +432,15 @@ class _ChoiceCard extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: FocusRing(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
           child: InkWell(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
             onTap: onTap,
             child: Ink(
               padding: const EdgeInsets.all(OstinatoSpace.lg),
               decoration: BoxDecoration(
                 color: p.controlSurface,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
                 border: Border.all(color: p.glassBorder),
               ),
               child: ConstrainedBox(
@@ -456,7 +456,7 @@ class _ChoiceCard extends StatelessWidget {
                           Text(
                             title,
                             style: hankenText(
-                              size: 17,
+                              size: OstinatoType.leadPlus,
                               weight: FontWeight.w600,
                             ),
                           ),
@@ -464,7 +464,7 @@ class _ChoiceCard extends StatelessWidget {
                           Text(
                             body,
                             style: hankenText(
-                              size: 13.5,
+                              size: OstinatoType.smallPlus,
                               height: 1.45,
                               color: p.textBody,
                             ),

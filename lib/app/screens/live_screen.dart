@@ -328,7 +328,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: hankenText(
-                            size: 13.5,
+                            size: OstinatoType.smallPlus,
                             weight: FontWeight.w500,
                           ),
                         ),
@@ -464,7 +464,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                 'Stop and see the summary',
                 'Durdur ve özeti gör',
               ),
-              style: hankenText(size: 15, weight: FontWeight.w500),
+              style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w500),
             ),
           ),
       ],
@@ -526,7 +526,7 @@ class _MeasuringFigure extends StatelessWidget {
                     '${appDecimal(context, state.trunkTiltDeg.abs(), 1)}°',
                     key: const Key('live-tilt-label'),
                     style: monoText(
-                      size: 15,
+                      size: OstinatoType.bodyPlus,
                       color: OstinatoPalette.of(context).ink,
                     ),
                   ),
@@ -583,7 +583,7 @@ class _BlindNotice extends StatelessWidget {
           child: Text(
             '?',
             style: hankenText(
-              size: 20,
+              size: OstinatoType.titlePlus,
               color: OstinatoPalette.of(context).textFaint,
             ),
           ),
@@ -634,7 +634,7 @@ class _CueAPanel extends StatelessWidget {
         const SizedBox(height: OstinatoSpace.sm),
         Text(
           text,
-          style: hankenText(size: 17, weight: FontWeight.w500, height: 1.35),
+          style: hankenText(size: OstinatoType.leadPlus, weight: FontWeight.w500, height: 1.35),
         ),
         const SizedBox(height: 7),
         Text(
@@ -644,7 +644,7 @@ class _CueAPanel extends StatelessWidget {
             'Bu bir düzeltme önerisi değil. Ne yapman gerektiğine dair eğitmen verimiz yok; yalnızca ölçtüğümüzü gösteriyoruz.',
           ),
           style: hankenText(
-            size: 12.5,
+            size: OstinatoType.captionPlus,
             color: OstinatoPalette.of(context).textMuted,
           ),
         ),

@@ -277,7 +277,7 @@ class _GuitarNoteObservationScreenState
                   'Approximate note observation',
                   'Yaklaşık nota gözlemi',
                 ),
-                style: hankenText(size: 27, weight: FontWeight.w600),
+                style: hankenText(size: OstinatoType.headingPlus, weight: FontWeight.w600),
               ),
               const SizedBox(height: OstinatoSpace.md),
               Text(
@@ -331,7 +331,7 @@ class _GuitarNoteObservationScreenState
                             'v1': AppDecimal(value.centsFromCenter, 0),
                           },
                         ),
-                        style: hankenText(size: 12.5, height: 1.5),
+                        style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
                       ),
                     ],
                     if (tuning == NoteTuning.tuneFirst) ...[
@@ -484,7 +484,7 @@ class _GuitarNoteObservationScreenState
                   'Audio stays in temporary memory on this device. It is never recorded or uploaded. Leaving this screen, changing account or losing the foreground stops observation and requests microphone closure; resuming does not restart it. If the device microphone indicator stays on, close the app.',
                   'Ses bu cihazda geçici bellekte kalır; kaydedilmez veya yüklenmez. Ekrandan çıkış, hesap değişimi ve ön plandan ayrılma gözlemi durdurur ve mikrofonun kapatılmasını ister; geri dönüşte kendiliğinden başlamaz. Cihazın mikrofon göstergesi açık kalırsa uygulamayı kapat.',
                 ),
-                style: hankenText(size: 12.5, height: 1.5),
+                style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
               ),
               const SizedBox(height: OstinatoSpace.md),
               Text(
@@ -494,7 +494,7 @@ class _GuitarNoteObservationScreenState
                   'Akor, zamanlama, ses yüksekliği, doğruluk veya ustalık puanı üretilmez. Üst üste notalar bazen tek armonik aileye benzeyebilir; bu gösterimle akor değerlendirme. Kurs mikrofonsuz tamamlanabilir.',
                 ),
                 style: hankenText(
-                  size: 12.5,
+                  size: OstinatoType.captionPlus,
                   color: OstinatoPalette.of(context).textMuted,
                   height: 1.5,
                 ),
@@ -532,7 +532,7 @@ class _GuitarNoteObservationScreenState
             'Pause for hand, neck, shoulder or hearing discomfort or tingling. This is your own check, not an app verdict about safety, posture or tuning. You can read this screen without starting the microphone.',
             'El, boyun, omuz veya işitme rahatsızlığı ya da karıncalanmada ara ver. Bu senin denetimin; uygulamanın güvenlik, duruş veya akort hükmü değil. Mikrofonu açmadan bu ekranı okuyabilirsin.',
           ),
-          style: hankenText(size: 12.5, height: 1.5),
+          style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
         ),
         const SizedBox(height: 10),
         if (!_preparation.isAcknowledged)

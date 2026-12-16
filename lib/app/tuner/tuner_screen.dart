@@ -199,7 +199,7 @@ class _TunerScreenState extends State<TunerScreen> {
               const SizedBox(height: OstinatoSpace.lg),
               Text(
                 _t(TunerCopy.title),
-                style: hankenText(size: 27, weight: FontWeight.w600),
+                style: hankenText(size: OstinatoType.headingPlus, weight: FontWeight.w600),
               ),
               const SizedBox(height: OstinatoSpace.md),
               _instrumentPicker(),
@@ -214,7 +214,7 @@ class _TunerScreenState extends State<TunerScreen> {
                   TunerMode.manual => TunerCopy.modeManualHint,
                   TunerMode.chromatic => TunerCopy.modeChromaticHint,
                 }),
-                style: hankenText(size: 12.5, height: 1.4),
+                style: hankenText(size: OstinatoType.captionPlus, height: 1.4),
               ),
               if (c.mode != TunerMode.chromatic) ...[
                 const SizedBox(height: OstinatoSpace.md),
@@ -375,7 +375,7 @@ class _TunerScreenState extends State<TunerScreen> {
               const SizedBox(height: OstinatoSpace.lg),
               Text(
                 _t(TunerCopy.privacy),
-                style: hankenText(size: 12.5, height: 1.5),
+                style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
               ),
               const SizedBox(height: OstinatoSpace.sm),
               Text(
@@ -384,7 +384,7 @@ class _TunerScreenState extends State<TunerScreen> {
                   _t(DeviceAccuracyCopy.note),
                   _t(TunerCopy.newString),
                 ),
-                style: hankenText(size: 12.5, height: 1.5, color: p.textMuted),
+                style: hankenText(size: OstinatoType.captionPlus, height: 1.5, color: p.textMuted),
               ),
             ],
           ),
@@ -478,7 +478,7 @@ class _TunerScreenState extends State<TunerScreen> {
                 children: [
                   Text(
                     midiNoteName(preset.midis[i], flats: preset.preferFlats),
-                    style: hankenText(size: 15, weight: FontWeight.w600),
+                    style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w600),
                   ),
                   Text(
                     switch (states[i]) {

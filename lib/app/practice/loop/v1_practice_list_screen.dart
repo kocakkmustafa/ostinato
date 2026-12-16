@@ -465,7 +465,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                               _ear ? V1CourseCopy.earTitle : V1CourseCopy.title,
                             ),
                             style: hankenText(
-                              size: 20,
+                              size: OstinatoType.titlePlus,
                               weight: FontWeight.w600,
                             ),
                           ),
@@ -589,7 +589,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                 V1CourseCopy.levelTitle,
                 values: {'v0': level.level},
               ),
-              style: hankenText(size: 17, weight: FontWeight.w600),
+              style: hankenText(size: OstinatoType.leadPlus, weight: FontWeight.w600),
             ),
           ),
           Text(
@@ -698,7 +698,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                   child: Text(
                     uiText(context, V1CourseCopy.notMeasuredNote),
                     style: hankenText(
-                      size: 12.5,
+                      size: OstinatoType.captionPlus,
                       color: palette.textMuted,
                       height: 1.4,
                     ),

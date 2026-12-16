@@ -348,7 +348,7 @@ class ToolShelf extends StatelessWidget {
               child: Text(
                 uiText(context, GhostLevelCopy.notMeasured),
                 key: const Key('ghost-last-run'),
-                style: hankenText(size: 12.5),
+                style: hankenText(size: OstinatoType.captionPlus),
               ),
             ),
           if (next != null)
@@ -358,7 +358,7 @@ class ToolShelf extends StatelessWidget {
                 '${uiText(context, GhostLevelCopy.suggestion)}: '
                 '${uiText(context, _levelCopy(next))}',
                 key: const Key('ghost-suggestion'),
-                style: hankenText(size: 12.5, weight: FontWeight.w600),
+                style: hankenText(size: OstinatoType.captionPlus, weight: FontWeight.w600),
               ),
             ),
         ],

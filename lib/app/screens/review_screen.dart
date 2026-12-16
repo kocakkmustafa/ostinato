@@ -267,7 +267,7 @@ class ReviewScreenRoute extends StatelessWidget {
               Text(
                 catalogName(context, lessId, lessName),
                 style: hankenText(
-                  size: 27,
+                  size: OstinatoType.headingPlus,
                   weight: FontWeight.w600,
                   height: 1.15,
                 ),
@@ -343,7 +343,7 @@ class ReviewScreenRoute extends StatelessWidget {
                               },
                             ),
                       key: const Key('review-measured-body'),
-                      style: hankenText(size: 13.5, height: 1.55),
+                      style: hankenText(size: OstinatoType.smallPlus, height: 1.55),
                     ),
                   ],
                 ),
@@ -397,7 +397,7 @@ class ReviewScreenRoute extends StatelessWidget {
                                   child: Text(
                                     message,
                                     key: const Key('review-last-session-error'),
-                                    style: hankenText(size: 13.5, height: 1.5),
+                                    style: hankenText(size: OstinatoType.smallPlus, height: 1.5),
                                   ),
                                 ),
                               ),
@@ -434,7 +434,7 @@ class ReviewScreenRoute extends StatelessWidget {
                                   Text(
                                     _lastSessionLine(context, prev),
                                     key: const Key('review-last-session-note'),
-                                    style: hankenText(size: 13.5, height: 1.5),
+                                    style: hankenText(size: OstinatoType.smallPlus, height: 1.5),
                                   ),
                                 ],
                               ),
@@ -494,7 +494,7 @@ class ReviewScreenRoute extends StatelessWidget {
                         child: Text(
                           g,
                           style: hankenText(
-                            size: 13.5,
+                            size: OstinatoType.smallPlus,
                             height: 1.55,
                             color: OstinatoPalette.of(context).inkSoft,
                           ),
@@ -512,7 +512,7 @@ class ReviewScreenRoute extends StatelessWidget {
                             'think are ours to make.',
                       ),
                       style: hankenText(
-                        size: 12.5,
+                        size: OstinatoType.captionPlus,
                         color: OstinatoPalette.of(context).textMuted,
                       ),
                     ),
@@ -524,7 +524,7 @@ class ReviewScreenRoute extends StatelessWidget {
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   color: p.controlSurface,
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
                   border: Border.all(color: p.controlBorder),
                 ),
                 child: Column(
@@ -551,7 +551,7 @@ class ReviewScreenRoute extends StatelessWidget {
                         'One suggestion, not a list.',
                       ),
                       style: hankenText(
-                        size: 12.5,
+                        size: OstinatoType.captionPlus,
                         color: OstinatoPalette.of(context).textMuted,
                       ),
                     ),
@@ -582,7 +582,7 @@ class ReviewScreenRoute extends StatelessWidget {
                   // O gün bu metin ADIYLA güncellenmeli, sessizce bırakılmaz.
                   key: const Key('review-sharing-gap-note'),
                   style: hankenText(
-                    size: 12.5,
+                    size: OstinatoType.captionPlus,
                     color: OstinatoPalette.of(context).textMuted,
                   ),
                 ),

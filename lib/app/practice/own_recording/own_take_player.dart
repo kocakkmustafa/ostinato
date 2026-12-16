@@ -99,7 +99,7 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
       padding: const EdgeInsets.all(OstinatoSpace.lg),
       decoration: BoxDecoration(
         color: palette.controlSurface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
         border: Border.all(color: palette.glassBorder),
       ),
       child: Column(
