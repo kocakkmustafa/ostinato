@@ -189,7 +189,7 @@
 
 ---
 
-## S3 — Stiller (63)
+## S3 — Stiller (64)
 
 ### M10 Power chord ve palm mute / Power chords and palm mute (13)
 
@@ -209,7 +209,7 @@
 | gtr-s3-m10-12 | Power-chord checkpoint / Power chord geçişi | Riff, palm mute ve durakları birleştirir | Özgün 16 ölçü · ♩=100 · geçiş | M! | A3+A4 | SE | — |
 | gtr-s3-m10-13 | Slow riff: muted, open, stopped / Yavaş riff: kısık, açık, durak | Palm mute sekizliklerini, açık akorları ve durakları birleştiren özgün sekiz ölçülük riff'i ♩=80'de çalar. | Sekiz ölçülük riff'i eşlikle çal, hepsi aşağı pena. ♩=70'te başla, ♩=80'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
 
-### M11 Minör pentatonik, 1. pozisyon / Minor pentatonic, position 1 (12)
+### M11 Minör pentatonik, 1. pozisyon / Minor pentatonic, position 1 (13)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -225,6 +225,7 @@
 | gtr-s3-m11-10 | Pentatonic speed ladder / Pentatonik hız merdiveni | Temiz kalarak hızlanır | 2 oktav · ♩=60→100 (+5) | M | A2+A3 | KL, G2 | — |
 | gtr-s3-m11-11 | Improvising with three notes / Üç notayla doğaçlama | Az notayla anlamlı cümle kurar | 3 notalık havuz, 8 ölçü · havuz ≥%90 | M | A2+A3 | SE | — |
 | gtr-s3-m11-12 | Pentatonic checkpoint / Pentatonik geçişi | Gam ve kısa doğaçlamayı birleştirir | 2 oktav ♩=90 sekizlik + 4 ölçü doğaçlama · geçiş | M! | A2+A3 | SE | — |
+| gtr-s3-m11-13 | The shape with held roots / Köklerde tutulan şekil | İki oktavlık La minör pentatonik şekli, her kökü bir vuruş tutarak sekizliklerle çıkıp inerek ♩=60'ta çalar. | Dört ölçüyü klikle çal: her kökü (La2, La3, La4) bir vuruş tut ve kökler arasındaki dört notayı sekizlik çal; vuruşta aşağı, vuruşlar arasında yukarı. ♩=50'de başla, ♩=60'a çık. | M | A2+A3 | KL | — |
 
 ### M12 Fingerpicking kalıpları / Fingerpicking patterns (12)
 
