@@ -189,7 +189,7 @@
 
 ---
 
-## S3 — Stiller (64)
+## S3 — Stiller (65)
 
 ### M10 Power chord ve palm mute / Power chords and palm mute (13)
 
@@ -227,7 +227,7 @@
 | gtr-s3-m11-12 | Pentatonic checkpoint / Pentatonik geçişi | Gam ve kısa doğaçlamayı birleştirir | 2 oktav ♩=90 sekizlik + 4 ölçü doğaçlama · geçiş | M! | A2+A3 | SE | — |
 | gtr-s3-m11-13 | The shape with held roots / Köklerde tutulan şekil | İki oktavlık La minör pentatonik şekli, her kökü bir vuruş tutarak sekizliklerle çıkıp inerek ♩=60'ta çalar. | Dört ölçüyü klikle çal: her kökü (La2, La3, La4) bir vuruş tut ve kökler arasındaki dört notayı sekizlik çal; vuruşta aşağı, vuruşlar arasında yukarı. ♩=50'de başla, ♩=60'a çık. | M | A2+A3 | KL | — |
 
-### M12 Fingerpicking kalıpları / Fingerpicking patterns (12)
+### M12 Fingerpicking kalıpları / Fingerpicking patterns (13)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -243,6 +243,7 @@
 | gtr-s3-m12-10 | Tone and dynamics with fingers / Parmakla ton ve dinamik | Parmakla p ve f arasında geçer | p/f 2'şer ölçü, fark ≥5 dB | M | A3 | — | — |
 | gtr-s3-m12-11 | Carulli: a short Andantino / Carulli: kısa bir Andantino | Kamu malı bir öğrenci parçasını çalar | Carulli Op. 241'den seçme (8–16 ölçü) · ♩=60 | M | A2+A3 | — | — |
 | gtr-s3-m12-12 | Sixteen-bar fingerstyle piece / On altı ölçülük parmak stili parça | Kalıp, bas ve melodiyi birleştirir | Özgün 16 ölçü · ♩=66 · geçiş | M! | A2+A3 | — | R: j.fingerstyle.finger_arrangement |
+| gtr-s3-m12-13 | Pinch over alternating bass / Değişen bas üstünde çimdik | C ve G üzerinde başparmak kök ile beşliyi değiştirirken 1. ve 3. vuruşta çimdik çalar, ♩=60'ta. | Dört ölçüyü klikle dörtlük çal: 1. ve 3. vuruşta çimdik (kök ve 1. tel, sonra beşli ve 1. tel), 2. ve 4. vuruşta i. İki ölçü C, sonra iki ölçü G. ♩=50'de başla, ♩=60'a çık. Dizideki eğik çizgi birlikte çekilen iki notayı gösterir. | M | A2+A3+A4 | KL | — |
 
 ### M13 12-bar blues ve shuffle / 12-bar blues and shuffle (12)
 
