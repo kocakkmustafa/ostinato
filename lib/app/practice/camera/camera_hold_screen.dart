@@ -14,7 +14,9 @@ import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_copy.dart';
 import '../../ui_copy.dart';
+import '../../screens/review_screen.dart' show SessionSummary;
 import 'camera_lesson_copy.dart';
+import 'camera_lesson_result.dart';
 
 /// The guitar posture contract (trunk tilt band and cue threshold).
 Future<PostureContract> loadGuitarPostureContract() async =>
@@ -27,19 +29,27 @@ Future<PostureContract> loadGuitarPostureContract() async =>
 /// trunk tilt. The chain is the live screen's (PoseSource →
 /// PostureEvaluator → SurfaceState): inside the teachers' range it stays
 /// quiet; a sustained lean past the cue threshold gives one observation,
-/// then the evaluator's cooldown. No score, nothing saved, no frame kept:
+/// then the evaluator's cooldown. No score; only the counts are saved, no frame kept:
 /// the lesson's checklist decides completion.
 class CameraHoldScreen extends StatefulWidget {
   const CameraHoldScreen({
     super.key,
     required this.title,
     required this.holdSeconds,
+    required this.lessonId,
     this.source,
     this.contract,
+    this.sessionStore,
   });
 
   final String title;
   final int holdSeconds;
+
+  /// The v1 lesson id the result is saved under.
+  final String lessonId;
+
+  /// Defaults to the real [SessionStore].
+  final SessionStoreFactory? sessionStore;
 
   /// Defaults to the device camera; permission is asked when it starts.
   final PoseSource? source;
@@ -63,6 +73,9 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
   ObservationCue? _cue;
   late int _left = widget.holdSeconds;
   Timer? _timer;
+  int _sampleCount = 0;
+  int _outCount = 0;
+  final List<double> _hist = <double>[];
 
   @override
   void initState() {
@@ -94,6 +107,12 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
       final source = _source;
       if (source is CameraPoseSource && !source.canObserveFrames) return;
       final s = _evaluator!.evaluate(f);
+      if (s is Measuring) {
+        _sampleCount++;
+        if (!s.inBand) _outCount++;
+        _hist.add(s.trunkTiltDeg);
+        if (_hist.length > 240) _hist.removeAt(0);
+      }
       setState(() {
         _state = s;
         _timer ??= Timer.periodic(const Duration(seconds: 1), _tick);
@@ -117,6 +136,18 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
     if (_left == 0) {
       t.cancel();
       observeCameraWork(_retire());
+      finishCameraLesson(
+        context,
+        lessonId: widget.lessonId,
+        title: widget.title,
+        sessionStore: widget.sessionStore,
+        summary: SessionSummary(
+          elapsedSeconds: widget.holdSeconds,
+          sampleCount: _sampleCount,
+          outCount: _outCount,
+          history: List<double>.of(_hist),
+        ),
+      );
     }
   }
 
@@ -237,12 +268,16 @@ Future<void> openCameraHold(
   BuildContext context, {
   required String title,
   required int holdSeconds,
+  required String lessonId,
   PoseSource Function()? source,
+  SessionStoreFactory? sessionStore,
 }) => Navigator.of(context).push<void>(
   MaterialPageRoute(
     builder: (_) => CameraHoldScreen(
       title: title,
       holdSeconds: holdSeconds,
+      lessonId: lessonId,
+      sessionStore: sessionStore,
       source: source?.call(),
     ),
   ),

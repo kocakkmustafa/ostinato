@@ -1,6 +1,6 @@
 // K8 camera posture lessons (founder 2026-11-01; scope approved 2026-11-04:
 // opens in 1.0.3, the sitting lesson gets a trunk-tilt hint, no score,
-// nothing recorded). The camera itself is not exercised here: every widget
+// only a seven-field summary of counts is saved, never a frame). The camera itself is not exercised here: every widget
 // test runs the live chain with a scripted pose source, so the claim is
 // "the hint path ran with a fake source", never "the camera works".
 import 'dart:async';
@@ -27,6 +27,8 @@ import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
+import 'package:ostinato/app/screens/review_screen.dart';
+import 'package:ostinato/app/session_store.dart';
 import 'package:ostinato/app/tuner/tuner_copy.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -149,14 +151,24 @@ void main() {
     );
   });
 
-  Widget hold(PoseSource source, {int seconds = 60}) => practiceHost(
-    CameraHoldScreen(
-      title: 'A comfortable sitting position',
-      holdSeconds: seconds,
-      source: source,
-      contract: Future.value(guitar),
-    ),
-  );
+  Widget hold(PoseSource source, {int seconds = 60, Directory? dir}) =>
+      practiceHost(
+        CameraHoldScreen(
+          title: 'A comfortable sitting position',
+          holdSeconds: seconds,
+          lessonId: 'gtr-s1-m01-02',
+          source: source,
+          contract: Future.value(guitar),
+          // A hold that runs out saves its summary (OST-074): never into the
+          // real store from a test.
+          sessionStore: dir == null
+              ? null
+              : (account) => SessionStore(
+                  directoryProvider: () async => dir,
+                  accountUserId: account,
+                ),
+        ),
+      );
 
   group('flag closed: today\'s camera lessons are unchanged', () {
     test('release gates are closed', () {
@@ -411,8 +423,13 @@ void main() {
     testWidgets('the hold ends after its seconds, stops the camera once', (
       tester,
     ) async {
+      tester.view.physicalSize = const Size(900, 4000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final dir = Directory.systemTemp.createTempSync('k8-hold-');
+      addTearDown(() => dir.deleteSync(recursive: true));
       final source = _ScriptSource();
-      await tester.pumpWidget(hold(source, seconds: 3));
+      await tester.pumpWidget(hold(source, seconds: 3, dir: dir));
       await tester.pumpAndSettle();
       source.push(4);
       await tester.pump();
@@ -428,9 +445,22 @@ void main() {
       }
       await tester.pump();
       expect(find.byKey(const Key('camera-hold-hint')), findsNothing);
-      await tester.tap(find.byKey(const Key('camera-hold-back')));
+      // OST-074: the hold no longer waits for "back"; the review replaces it
+      // and exactly one summary line lands in the injected store.
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
       await tester.pumpAndSettle();
+      expect(find.byType(ReviewScreenRoute), findsOneWidget);
+      expect(find.byType(CameraHoldScreen), findsNothing);
       expect(source.stops, 1);
+      final lines = File(
+        '${dir.path}/sessions.jsonl',
+      ).readAsLinesSync().where((l) => l.trim().isNotEmpty);
+      expect(lines, hasLength(1));
     });
 
     testWidgets('leaving mid-hold stops the camera', (tester) async {
@@ -444,6 +474,7 @@ void main() {
                   builder: (_) => CameraHoldScreen(
                     title: 'Sitting',
                     holdSeconds: 60,
+                    lessonId: 'gtr-s1-m01-02',
                     source: source,
                     contract: Future.value(guitar),
                   ),

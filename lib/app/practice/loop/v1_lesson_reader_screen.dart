@@ -22,9 +22,12 @@ import '../../ostinato_release_policy.dart';
 import '../camera/camera_hold_screen.dart';
 import '../camera/camera_lesson.dart';
 import '../camera/camera_lesson_copy.dart';
+import '../camera/camera_lesson_result.dart' show SessionStoreFactory;
 import '../camera/mirror_camera.dart';
 import '../camera/mirror_hold_screen.dart';
+
 import 'package:ostinato_posture/ostinato_posture.dart' show PoseSource;
+
 import '../../test_flow/test_flow_copy.dart';
 import '../../test_flow/test_flow_screen.dart';
 import '../../test_flow/test_flow_store.dart';
@@ -55,6 +58,7 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.cameraSource,
     this.mirrorCamera,
+    this.sessionStore,
   });
 
   final V1CourseLesson lesson;
@@ -77,6 +81,9 @@ class V1LessonReaderScreen extends StatefulWidget {
 
   /// The hand lesson's mirror camera; defaults to the device front camera.
   final MirrorCamera Function()? mirrorCamera;
+
+  /// Where a camera lesson's result is saved; defaults to the real store.
+  final SessionStoreFactory? sessionStore;
 
   @override
   State<V1LessonReaderScreen> createState() => _V1LessonReaderScreenState();
@@ -483,7 +490,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                           context,
                           title: lesson.title.of(context),
                           holdSeconds: camera.holdSeconds,
+                          lessonId: lesson.id,
                           source: widget.cameraSource,
+                          sessionStore: widget.sessionStore,
                         ),
                       ),
                       icon: const Icon(Icons.videocam_outlined),
