@@ -20,6 +20,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 const String _outDir = 'docs/yula-execution/design/evidence/ux-05f';
@@ -143,6 +144,7 @@ void main() {
     for (var i = 0; i < 4; i++) {
       await t.pump();
     }
+    await settleStageLoad(t);
     if (state.startsWith('izin-reddi')) {
       await t.tap(find.byKey(const Key('practice-start')));
       await t.pump();

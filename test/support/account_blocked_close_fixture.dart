@@ -23,27 +23,33 @@ Future<void> requireBlockedAccountClose({required bool throwStop}) async {
     final retained = accountJournal(h, aliceUuid);
     audio = await AccountAudioDrainFixture.open(h);
     final entered = Completer<void>();
-    admitted = AccountDataOperations(
-      () async => accountDataDirectory(h.root, aliceUuid),
-    ).run((directory) async {
-      entered.complete();
-      await releaseWriter.future;
-      await File('${directory.path}/admitted.txt').writeAsString('finished');
-    }, writing: true);
+    admitted =
+        AccountDataOperations(
+          () async => accountDataDirectory(h.root, aliceUuid),
+        ).run((directory) async {
+          entered.complete();
+          await releaseWriter.future;
+          await File(
+            '${directory.path}/admitted.txt',
+          ).writeAsString('finished');
+        }, writing: true);
     await joinDrain(entered.future);
     if (throwStop) {
-      audio.port.stop = () async => throw StateError('distinctive typed stop failure');
+      audio.port.stop = () async =>
+          throw StateError('distinctive typed stop failure');
     } else {
       // Only after real normal input acquisition: the actual typed native
       // snapshot fails all-clear. No synthetic ReleaseStatus is returned.
       audio.port.clear = () async => false;
     }
     final filesEntered = Completer<void>();
-    deletion = h.pageClient().deleteCommonAccount(afterRemoteDelete: (id) {
-      final files = h.clearLocal(id);
-      filesEntered.complete();
-      return files;
-    });
+    deletion = h.pageClient().deleteCommonAccount(
+      afterRemoteDelete: (id) {
+        final files = h.clearLocal(id);
+        filesEntered.complete();
+        return files;
+      },
+    );
     final deleteOutcome = originalOutcome(deletion);
     var deleteSettled = false;
     deleteOutcome.then((_) => deleteSettled = true);
@@ -63,15 +69,26 @@ Future<void> requireBlockedAccountClose({required bool throwStop}) async {
     expect(h.coordinator.isDenied(aliceUuid), isTrue);
     await requireAWriterDenial(h, retained);
     await requireDisjointFilesAndWriters(h);
-    expect(ticketSettled, isFalse, reason: 'Failed D must still join Q behind admitted IO');
-    expect(deleteSettled, isFalse, reason: 'Core cleanup cannot settle before its queued files callback');
+    expect(
+      ticketSettled,
+      isFalse,
+      reason: 'Failed D must still join Q behind admitted IO',
+    );
+    expect(
+      deleteSettled,
+      isFalse,
+      reason: 'Core cleanup cannot settle before its queued files callback',
+    );
     expect(audio.port.closeCalls, 1);
     // Isolate the retained proof from later normal Core signedOut/guest
     // notifications. Dispose while A is still denied and W still holds Q.
     // No SDK/phase suppression, uncertainty reset or native recovery occurs.
     audio.owner.dispose();
     expect(audio.owner.lastFenceForTest, same(failedExactClose));
-    expect(await joinDrain(failedExactClose), PracticeAudioReleaseStatus.blockedUnconfirmed);
+    expect(
+      await joinDrain(failedExactClose),
+      PracticeAudioReleaseStatus.blockedUnconfirmed,
+    );
     final closesBefore = audio.port.closeCalls;
     final fencesBefore = audio.port.fences.length;
     releaseWriter.complete();
@@ -107,7 +124,10 @@ Future<void> requireBlockedAccountClose({required bool throwStop}) async {
     if (deletion != null) await joinDrain(originalOutcome(deletion));
     // Observe uncertainty only. This does not recover or manufacture all-clear.
     if (audio != null) {
-      expect(await audio.closeOwner(), PracticeAudioReleaseStatus.blockedUnconfirmed);
+      expect(
+        await audio.closeOwner(),
+        PracticeAudioReleaseStatus.blockedUnconfirmed,
+      );
     }
     await h.close();
   }

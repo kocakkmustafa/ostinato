@@ -33,6 +33,7 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/stage/tool_shelf.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'support/slow_disk.dart' show settleLayerLoads, settleStageLoad;
 import 'support/focus_indicator_contrast.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/ux_05f_rig.dart';
@@ -85,6 +86,7 @@ Future<void> _settle(WidgetTester t) async {
     await t.runAsync(() => Future<void>.delayed(Duration.zero));
     await t.pump(const Duration(milliseconds: 500));
   }
+  await settleLayerLoads(t);
 }
 
 void main() {
@@ -208,6 +210,7 @@ void main() {
         for (var i = 0; i < 6; i++) {
           await t.pump();
         }
+        await settleStageLoad(t);
         await t.tap(find.byKey(Key(handle)));
         await _settle(t);
         expect(find.byKey(Key(inside)), findsOneWidget, reason: handle);

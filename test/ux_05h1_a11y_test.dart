@@ -29,6 +29,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
 const _notCompleted = 'Koşu tamamlanmadı: ölçülmedi, geçit kaydı yok.';
@@ -73,7 +74,11 @@ final class _Seeded implements V1PracticeProgress {
   _Seeded([Map<String, V1PracticeRecord>? r]) : records = {...?r};
   final Map<String, V1PracticeRecord> records;
   @override
-  Future<Map<String, V1PracticeRecord>> load() async => Map.of(records);
+  Future<Map<String, V1PracticeRecord>> load() async {
+    await slowDisk();
+    return Map.of(records);
+  }
+
   @override
   Future<V1PracticeRecord> recordRun(
     String id,
@@ -183,6 +188,7 @@ Widget _scope(Future<bool> Function(BuildContext)? guard, Widget child) =>
 Future<void> _settle(WidgetTester t) async {
   await t.pump();
   await t.pump(const Duration(milliseconds: 500));
+  await settleLayerLoads(t);
 }
 
 Future<void> _toggleShelf(WidgetTester t) async {
