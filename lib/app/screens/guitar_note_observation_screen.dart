@@ -279,7 +279,7 @@ class _GuitarNoteObservationScreenState
                 ),
                 style: hankenText(size: 27, weight: FontWeight.w600),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Text(
                 uiText(context, DeviceAccuracyCopy.observationNote),
                 style: hankenText(size: OstinatoType.small, height: 1.5),
@@ -304,7 +304,7 @@ class _GuitarNoteObservationScreenState
                       ),
                       color: hue.ink,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     Text(
                       value == null
                           ? '—'
@@ -486,7 +486,7 @@ class _GuitarNoteObservationScreenState
                 ),
                 style: hankenText(size: 12.5, height: 1.5),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Text(
                 localized(
                   context,
@@ -525,7 +525,7 @@ class _GuitarNoteObservationScreenState
           ),
           style: hankenText(size: OstinatoType.small, height: 1.5),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: OstinatoSpace.sm),
         Text(
           localized(
             context,

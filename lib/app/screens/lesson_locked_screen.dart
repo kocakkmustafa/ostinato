@@ -77,7 +77,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                     kicker(
                       localized(context, 'Why it is locked', 'Neden kilitli'),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     Text(
                       catalogCopy(
                         context,
@@ -100,7 +100,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
               // gerekçesiz bir kartın bir daha ÇİZİLEMEYECEĞİNİ garanti
               // ediyor — düzeltmek değil, imkânsız kılmak (aile dersi #7).
               if ((lesson.unblockedBy ?? '').trim().isNotEmpty) ...<Widget>[
-                const SizedBox(height: 16),
+                const SizedBox(height: OstinatoSpace.lg),
                 Container(
                   padding: const EdgeInsets.all(18),
                   decoration: BoxDecoration(
@@ -135,7 +135,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: 16),
+              const SizedBox(height: OstinatoSpace.lg),
               Text(
                 localized(
                   context,

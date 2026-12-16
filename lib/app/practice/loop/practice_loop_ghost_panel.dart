@@ -36,7 +36,7 @@ class PracticeGhostPanel extends StatelessWidget {
     );
     final done = ghost.completion;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

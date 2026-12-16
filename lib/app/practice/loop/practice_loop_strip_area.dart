@@ -208,7 +208,7 @@ class PracticeStripArea extends StatelessWidget {
               );
             },
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: OstinatoSpace.sm),
           if (stepHidesLine)
             // 05h-3: yer tutucu dekoratiftir; ekran okuyucu bos alani hicbir
             // sey olarak okumaz (gorsel olarak da bos). Basamak durumu ayri
@@ -221,7 +221,7 @@ class PracticeStripArea extends StatelessWidget {
               key: const Key('ghost-line-hidden'),
               height: 190,
               alignment: Alignment.center,
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(OstinatoSpace.lg),
               child: Text(
                 uiText(context, GhostScreenCopy.hiddenLine),
                 textAlign: TextAlign.center,

@@ -121,12 +121,12 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                   weight: FontWeight.w600,
                 ),
               ),
-              const SizedBox(height: 4),
+              const SizedBox(height: OstinatoSpace.xs),
               Text(
                 uiText(sheet, RetentionCopy.goalNote),
                 style: hankenText(size: 12.5, height: 1.4),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -194,7 +194,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             kicker(uiText(context, RetentionCopy.kicker), color: ink),
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             Row(
               children: [
                 Expanded(

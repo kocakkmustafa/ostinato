@@ -143,7 +143,12 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
       backgroundColor: palette.surface,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 32),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.lg,
+            10,
+            OstinatoSpace.lg,
+            32,
+          ),
           children: [
             Row(
               children: [
@@ -152,7 +157,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                   semanticLabel: localized(context, 'Back', 'Geri'),
                   onTap: () => Navigator.of(context).pop(),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: OstinatoSpace.md),
                 Expanded(
                   child: Text(
                     widget.title,
@@ -161,7 +166,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: OstinatoSpace.lg),
             Text(
               _left == 0
                   ? uiText(context, widget.timeUpLine)
@@ -176,14 +181,14 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                 weight: FontWeight.w600,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: OstinatoSpace.md),
             if (_live && camera != null) ...[
               ClipRRect(
                 key: const Key('mirror-preview'),
                 borderRadius: BorderRadius.circular(OstinatoRadius.lg),
                 child: camera.preview(),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Text(uiText(context, widget.liveLine), style: body),
             ] else if (_left > 0)
               GlassCard(
@@ -200,14 +205,14 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                 ),
               ),
             if (_state is PermissionDeniedPermanent) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               OutlinedButton(
                 key: const Key('mirror-hold-settings'),
                 onPressed: () => unawaited(openAppSettings()),
                 child: Text(uiText(context, TunerCopy.openSettings)),
               ),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: OstinatoSpace.lg),
             FilledButton(
               key: const Key('mirror-hold-back'),
               onPressed: () => Navigator.of(context).pop(),

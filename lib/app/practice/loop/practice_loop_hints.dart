@@ -23,7 +23,7 @@ class PracticeWaitHelp extends StatelessWidget {
     final stage = c.waitStage;
     if (stage == WaitStage.listening) {
       return Padding(
-        padding: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.only(top: OstinatoSpace.sm),
         child: Text(
           localized(
             context,
@@ -35,10 +35,10 @@ class PracticeWaitHelp extends StatelessWidget {
       );
     }
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.only(top: OstinatoSpace.sm),
       child: GlassCard(
         key: const Key('practice-wait-hint'),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(OstinatoSpace.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -97,7 +97,7 @@ class PracticeSetupCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
       child: GlassCard(
         key: const Key('practice-setup-card'),
         padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
@@ -122,7 +122,9 @@ class PracticeSetupCard extends StatelessWidget {
                       key: const Key('practice-hint-setup'),
                       style: TextButton.styleFrom(
                         minimumSize: const Size(48, 48),
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: OstinatoSpace.sm,
+                        ),
                       ),
                       onPressed: () => onStopAndCheckSetup(),
                       child: Text(

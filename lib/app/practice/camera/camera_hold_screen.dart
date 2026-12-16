@@ -183,7 +183,12 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
       backgroundColor: palette.surface,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 32),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.lg,
+            10,
+            OstinatoSpace.lg,
+            32,
+          ),
           children: [
             Row(
               children: [
@@ -192,7 +197,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
                   semanticLabel: localized(context, 'Back', 'Geri'),
                   onTap: () => Navigator.of(context).pop(),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: OstinatoSpace.md),
                 Expanded(
                   child: Text(
                     widget.title,
@@ -201,7 +206,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: OstinatoSpace.lg),
             Text(
               _left == 0
                   ? uiText(context, CameraLessonCopy.timeUp)
@@ -216,7 +221,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
                 weight: FontWeight.w600,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: OstinatoSpace.md),
             // A hint replaces the status line ("no hint so far").
             if (_left > 0 && _cue == null)
               GlassCard(
@@ -225,7 +230,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
                 child: Text(_statusText(context), style: body),
               ),
             if (_cue case final cue? when _left > 0) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               GlassCard(
                 key: const Key('camera-hold-hint'),
                 padding: const EdgeInsets.all(14),
@@ -244,14 +249,14 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
               ),
             ],
             if (_state is PermissionDeniedPermanent) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               OutlinedButton(
                 key: const Key('camera-hold-settings'),
                 onPressed: () => unawaited(openAppSettings()),
                 child: Text(uiText(context, TunerCopy.openSettings)),
               ),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: OstinatoSpace.lg),
             FilledButton(
               key: const Key('camera-hold-back'),
               onPressed: () => Navigator.of(context).pop(),

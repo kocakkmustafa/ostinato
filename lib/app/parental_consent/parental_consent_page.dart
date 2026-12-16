@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 
 import '../design/busy.dart';
+import '../design/ostinato_tokens.dart';
 import '../sensitive_screen/sensitive_screen_guard.dart';
 import '../ui_copy.dart';
 import 'parental_consent_controller.dart';
@@ -114,12 +115,12 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
           phase == ConsentPhase.expired ||
           phase == ConsentPhase.pending) ...[
         Text(t(MotionAccountString.parentalConsentNeeded)),
-        const SizedBox(height: 12),
+        const SizedBox(height: OstinatoSpace.md),
         if (phase == ConsentPhase.expired)
           Text(t(MotionAccountString.consentExpired)),
         if (phase == ConsentPhase.pending)
           Text(t(MotionAccountString.consentPending)),
-        const SizedBox(height: 12),
+        const SizedBox(height: OstinatoSpace.md),
         TextField(
           controller: _parentEmail,
           keyboardType: TextInputType.emailAddress,
@@ -128,7 +129,7 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
             labelText: t(MotionAccountString.parentEmail),
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: OstinatoSpace.md),
         FilledButton(
           onPressed: _c.busy
               ? null
@@ -153,7 +154,7 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
         Text(uiText(context, ParentalConsentCopy.denied)),
       if (phase == ConsentPhase.approved) ...[
         Text(uiText(context, ParentalConsentCopy.approved)),
-        const SizedBox(height: 12),
+        const SizedBox(height: OstinatoSpace.md),
         TextField(
           controller: _email,
           keyboardType: TextInputType.emailAddress,
@@ -190,14 +191,14 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
           ],
           onChanged: (v) => setState(() => _year = v),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: OstinatoSpace.md),
         FilledButton(
           onPressed: _c.busy ? null : _create,
           child: Text(t(MotionAccountString.createAccount)),
         ),
       ],
       if (noticeText != null) ...[
-        const SizedBox(height: 12),
+        const SizedBox(height: OstinatoSpace.md),
         Text(noticeText, key: const ValueKey('consent-notice')),
       ],
     ];
@@ -208,7 +209,7 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
         appBar: AppBar(title: Text(t(MotionAccountString.accountTitle))),
         body: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(OstinatoSpace.lg),
             children: children,
           ),
         ),

@@ -100,7 +100,7 @@ class CourseScreenRoute extends StatelessWidget {
                   color: OstinatoPalette.of(context).textBody,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Text(
                 courseMetadata(
                   context,
@@ -120,7 +120,7 @@ class CourseScreenRoute extends StatelessWidget {
                     hue: hue,
                   ),
                 ),
-              const SizedBox(height: 8),
+              const SizedBox(height: OstinatoSpace.sm),
               Text(
                 localized(
                   context,
@@ -203,7 +203,10 @@ class _LessonRow extends StatelessWidget {
           ).push(MaterialPageRoute<void>(builder: (_) => screen));
         },
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+          padding: const EdgeInsets.symmetric(
+            horizontal: OstinatoSpace.lg,
+            vertical: 15,
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
             color: bg,
@@ -231,7 +234,7 @@ class _LessonRow extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 9,
-                      vertical: 4,
+                      vertical: OstinatoSpace.xs,
                     ),
                     decoration: BoxDecoration(
                       color: chipBg,

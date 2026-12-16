@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import '../../audio/audio_input_controller.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../app_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../drill/drill_generator.dart';
 import '../../ostinato_release_policy.dart';
 import '../../stage/ghost_policy.dart' show GhostLevel;
@@ -520,7 +521,12 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       builder: (context, box) => SingleChildScrollView(
         // Stage only: the normal screen keeps the default (primary) controller.
         controller: widget.stageMode ? _bodyScroll : null,
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+        padding: const EdgeInsets.fromLTRB(
+          OstinatoSpace.lg,
+          10,
+          OstinatoSpace.lg,
+          OstinatoSpace.lg,
+        ),
         child: ConstrainedBox(
           constraints: BoxConstraints(
             minHeight: (box.maxHeight - 26).clamp(0.0, double.infinity),
@@ -577,7 +583,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 listeningOff: widget.listeningOff,
               ),
               if (!widget.stageMode) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: OstinatoSpace.md),
                 _primary(),
                 const SizedBox(height: 10),
                 PracticeSafetyLine(c: _c),

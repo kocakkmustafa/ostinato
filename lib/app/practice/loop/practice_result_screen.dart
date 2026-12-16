@@ -115,7 +115,12 @@ class PracticeResultScreen extends StatelessWidget {
       backgroundColor: palette.surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.lg,
+            10,
+            OstinatoSpace.lg,
+            OstinatoSpace.xl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -126,7 +131,7 @@ class PracticeResultScreen extends StatelessWidget {
                     semanticLabel: localized(context, 'Back', 'Geri'),
                     onTap: () => Navigator.of(context).pop(),
                   ),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: OstinatoSpace.md),
                   Expanded(
                     child: Text(
                       lesson.title.of(context),
@@ -138,10 +143,10 @@ class PracticeResultScreen extends StatelessWidget {
               const SizedBox(height: 14),
               _counters(context),
               if (fix != null && ListenTryFixCard.shown(fix!)) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: OstinatoSpace.md),
                 ListenTryFixCard(result: fix!),
               ],
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               GlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -187,7 +192,7 @@ class PracticeResultScreen extends StatelessWidget {
                             : '${s.medianTimingMs!.round()} ms',
                       ),
                     ],
-                    const SizedBox(height: 4),
+                    const SizedBox(height: OstinatoSpace.xs),
                     Text(
                       _rhythm
                           ? uiText(context, RhythmCopy.onTimeNote)
@@ -205,7 +210,7 @@ class PracticeResultScreen extends StatelessWidget {
                         !s.timingCalibrated &&
                         lesson.practice.tempo != null)
                       Padding(
-                        padding: const EdgeInsets.only(top: 4),
+                        padding: const EdgeInsets.only(top: OstinatoSpace.xs),
                         child: Text(
                           uiText(context, RhythmCopy.relativeNote),
                           key: const Key('result-relative-timing'),
@@ -218,26 +223,26 @@ class PracticeResultScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               _gate(context, gate),
               ..._reasonsSection(context),
               if (ladder != null) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: OstinatoSpace.md),
                 _ladder(context, ladder!),
               ],
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               _errorMap(context),
               if (ownRecorder != null) OwnTakeSection(recorder: ownRecorder!),
-              const SizedBox(height: 16),
+              const SizedBox(height: OstinatoSpace.lg),
               _nextStep(context),
-              const SizedBox(height: 8),
+              const SizedBox(height: OstinatoSpace.sm),
               // The card's own repeat button owns the next tempo; the ladder's
               // play button would offer a second, different one.
               if (ladder case TempoLadderStepped(
                 :final nextBpm,
               ) when _step != NextStep.raiseTempo && !_cardRepeatShown)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
                   child: OutlinedButton(
                     key: const Key('result-ladder-play'),
                     onPressed: () =>
@@ -274,7 +279,7 @@ class PracticeResultScreen extends StatelessWidget {
                 ),
               if (!progressSaved)
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.only(top: OstinatoSpace.sm),
                   child: Text(
                     localized(
                       context,
@@ -358,7 +363,7 @@ class PracticeResultScreen extends StatelessWidget {
             Flexible(
               child: Text(name, style: hankenText(size: OstinatoType.body)),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: OstinatoSpace.sm),
             Flexible(
               child: Text(
                 value,
@@ -468,7 +473,7 @@ class PracticeResultScreen extends StatelessWidget {
                         ? localized(context, 'met', 'sağlandı')
                         : localized(context, 'not met', 'sağlanmadı'),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: OstinatoSpace.sm),
                   Expanded(
                     child: Text(
                       check(c),
@@ -494,7 +499,7 @@ class PracticeResultScreen extends StatelessWidget {
                         ? localized(context, 'met', 'sağlandı')
                         : localized(context, 'not met', 'sağlanmadı'),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: OstinatoSpace.sm),
                   Expanded(
                     child: Text(
                       localized(
@@ -571,7 +576,7 @@ class PracticeResultScreen extends StatelessWidget {
             ),
           if (nextLessonOpened)
             Padding(
-              padding: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.only(top: OstinatoSpace.sm),
               child: Text(
                 localized(
                   context,
@@ -625,7 +630,7 @@ class PracticeResultScreen extends StatelessWidget {
             uiText(context, TempoLadderCopy.resultTitle),
             style: hankenText(size: 15, weight: FontWeight.w600),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: OstinatoSpace.xs),
           Text(
             line,
             key: const Key('result-ladder-line'),
@@ -633,7 +638,7 @@ class PracticeResultScreen extends StatelessWidget {
           ),
           if (outcome is! TempoLadderAtTarget)
             Padding(
-              padding: const EdgeInsets.only(top: 4),
+              padding: const EdgeInsets.only(top: OstinatoSpace.xs),
               child: Text(
                 uiText(
                   context,
@@ -669,7 +674,7 @@ class PracticeResultScreen extends StatelessWidget {
     final st = theme.style(PracticeMark.couldNotHear);
     final unheardName = localized(context, "Couldn't hear", 'Duyulamadı');
     return [
-      const SizedBox(height: 12),
+      const SizedBox(height: OstinatoSpace.md),
       GlassCard(
         key: const Key('result-reasons'),
         child: Column(
@@ -750,7 +755,7 @@ class PracticeResultScreen extends StatelessWidget {
               color: palette.textMuted,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: OstinatoSpace.sm),
           Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -770,7 +775,7 @@ class PracticeResultScreen extends StatelessWidget {
                         minHeight: 48,
                       ),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
+                        horizontal: OstinatoSpace.sm,
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
@@ -830,7 +835,7 @@ class PracticeResultScreen extends StatelessWidget {
                 o.observedMidi != null &&
                 o.expectedMidi != null)
               Padding(
-                padding: const EdgeInsets.only(top: 4),
+                padding: const EdgeInsets.only(top: OstinatoSpace.xs),
                 child: Text(
                   localized(
                     context,

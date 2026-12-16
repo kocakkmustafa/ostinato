@@ -78,7 +78,9 @@ class ToolShelf extends StatelessWidget {
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 48),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: OstinatoSpace.lg,
+                    ),
                     child: Row(
                       children: <Widget>[
                         Expanded(
@@ -113,7 +115,9 @@ class ToolShelf extends StatelessWidget {
               ),
               SwitchListTile(
                 key: const Key('stage-pin-metronome'),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: OstinatoSpace.lg,
+                ),
                 dense: true,
                 title: Text(uiText(context, StageCopy.pinMetronome)),
                 value: pinned,
@@ -143,7 +147,7 @@ class ToolShelf extends StatelessWidget {
                         SwitchListTile(
                           key: const Key('stage-loop'),
                           contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16,
+                            horizontal: OstinatoSpace.lg,
                           ),
                           dense: true,
                           title: Text(uiText(context, StageCopy.loop)),
@@ -162,7 +166,9 @@ class ToolShelf extends StatelessWidget {
                         ),
                         if (loop != null)
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: OstinatoSpace.lg,
+                            ),
                             // DEN-AE-11: name the range (each thumb is its
                             // own node, so the name is in the spoken value).
                             child: Semantics(
@@ -205,7 +211,9 @@ class ToolShelf extends StatelessWidget {
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(minHeight: 48),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: OstinatoSpace.lg,
+                          ),
                           child: Align(
                             alignment: AlignmentDirectional.centerStart,
                             child: Text(
@@ -252,7 +260,12 @@ class ToolShelf extends StatelessWidget {
     final next = GhostPolicy.suggestion(g);
     return Padding(
       key: const Key('ghost-help-surface'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+      padding: const EdgeInsets.fromLTRB(
+        OstinatoSpace.lg,
+        OstinatoSpace.xs,
+        OstinatoSpace.lg,
+        OstinatoSpace.sm,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -302,7 +315,7 @@ class ToolShelf extends StatelessWidget {
                 ),
               ),
             ),
-          const SizedBox(height: 4),
+          const SizedBox(height: OstinatoSpace.xs),
           Text(
             uiText(context, GhostLevelCopy.shown),
             style: hankenText(
@@ -370,7 +383,12 @@ class ToolShelf extends StatelessWidget {
   }
 
   Widget _row(BuildContext context, UiCopy label, Widget child) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+    padding: const EdgeInsets.fromLTRB(
+      OstinatoSpace.lg,
+      OstinatoSpace.xs,
+      OstinatoSpace.lg,
+      OstinatoSpace.xs,
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -378,7 +396,7 @@ class ToolShelf extends StatelessWidget {
           uiText(context, label),
           style: hankenText(size: OstinatoType.small),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: OstinatoSpace.xs),
         child,
       ],
     ),

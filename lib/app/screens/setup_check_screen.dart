@@ -474,7 +474,7 @@ class _CameraStage extends StatelessWidget {
           const SizedBox(height: 14),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(OstinatoSpace.lg),
             decoration: BoxDecoration(
               color: warn
                   ? OstinatoPalette.of(context).controlSurface
@@ -581,7 +581,7 @@ class _RoomGapNotice extends StatelessWidget {
               key: const Key('setup-room-gap-title'),
               style: hankenText(size: 19, weight: FontWeight.w500),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             // DÜZELTME (koordinatör, 2026-08-07, M-F-186): "yet"
             // çıkarıldı. Gerekçenin varlığı "yet"i affetmiyor —
             // `lesson_demo_screen.dart`ın düzeltilen hâliyle aynı sınıf.
@@ -639,13 +639,13 @@ class _PassedStage extends StatelessWidget {
               'Ready',
               color: OstinatoPalette.of(context).instrument(discipline.id).ink,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             Text(
               'Camera calibrated.',
               key: const Key('setup-stage-passed'),
               style: hankenText(size: 19.5, weight: FontWeight.w500),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             // DÜZELTME (koordinatör, 2026-08-07, M-F-186): "yet"
             // çıkarıldı — gerekçe zaten `_RoomGapNotice`de var, burası
             // yalnız kısa bir sonuç notu.

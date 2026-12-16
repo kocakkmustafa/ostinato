@@ -198,7 +198,12 @@ class DrillScreenState extends State<DrillScreen> {
         ),
         body: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            padding: const EdgeInsets.fromLTRB(
+              OstinatoSpace.lg,
+              OstinatoSpace.sm,
+              OstinatoSpace.lg,
+              OstinatoSpace.xl,
+            ),
             child: _s.finished ? _result(context) : _question(context),
           ),
         ),
@@ -223,7 +228,7 @@ class DrillScreenState extends State<DrillScreen> {
           key: const Key('drill-progress'),
           style: monoText(size: OstinatoType.caption, color: palette.textMono),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: OstinatoSpace.md),
         Text(
           uiText(context, _promptCopy(q.kind), values: _values(context, q)),
           key: const Key('drill-prompt'),
@@ -256,7 +261,7 @@ class DrillScreenState extends State<DrillScreen> {
           ),
         ],
         for (var i = 0; i < q.staves.length; i++) ...[
-          const SizedBox(height: 12),
+          const SizedBox(height: OstinatoSpace.md),
           Text(
             uiText(context, DrillCopy.staffLabel, values: {'v0': q.options[i]}),
             style: monoText(
@@ -317,7 +322,7 @@ class DrillScreenState extends State<DrillScreen> {
             ),
           ),
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: OstinatoSpace.lg),
         if (q.entry case final entry?)
           DictationInput(
             key: ValueKey(identityHashCode(q)),
@@ -328,11 +333,11 @@ class DrillScreenState extends State<DrillScreen> {
         else
           for (var i = 0; i < q.options.length; i++)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8),
+              padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
               child: _option(context, q, i),
             ),
         if (_s.answered) ...[
-          const SizedBox(height: 4),
+          const SizedBox(height: OstinatoSpace.xs),
           Text(
             _s.matchedCurrent
                 ? uiText(context, DrillCopy.matches)
@@ -351,7 +356,7 @@ class DrillScreenState extends State<DrillScreen> {
             key: const Key('drill-feedback'),
             style: hankenText(size: OstinatoType.body, height: 1.4),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: OstinatoSpace.md),
           FilledButton(
             key: const Key('drill-next'),
             onPressed: _next,
@@ -429,7 +434,7 @@ class DrillScreenState extends State<DrillScreen> {
           key: const Key('drill-score'),
           style: hankenText(size: 15, height: 1.4),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: OstinatoSpace.sm),
         Text(
           uiText(context, passed ? DrillCopy.passed : DrillCopy.notYet),
           key: const Key('drill-verdict'),
@@ -439,14 +444,14 @@ class DrillScreenState extends State<DrillScreen> {
             color: passed ? palette.success : palette.textBody,
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: OstinatoSpace.lg),
         if (!passed)
           FilledButton(
             key: const Key('drill-new-set'),
             onPressed: _newSet,
             child: Text(uiText(context, DrillCopy.newSet)),
           ),
-        const SizedBox(height: 8),
+        const SizedBox(height: OstinatoSpace.sm),
         OutlinedButton(
           key: const Key('drill-back'),
           onPressed: () => Navigator.of(context).pop(_everPassed),

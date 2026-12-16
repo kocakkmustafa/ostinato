@@ -74,7 +74,7 @@ class LibraryScreen extends StatelessWidget {
         ),
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 40),
+            padding: const EdgeInsets.fromLTRB(20, OstinatoSpace.md, 20, 40),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -110,7 +110,7 @@ class LibraryScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: OstinatoSpace.md),
                     GlassIconButton(
                       icon: '⚙',
                       semanticLabel: localized(context, 'Settings', 'Ayarlar'),
@@ -128,7 +128,7 @@ class LibraryScreen extends StatelessWidget {
                   borderRadius: 18,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 18,
-                    vertical: 16,
+                    vertical: OstinatoSpace.lg,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -209,11 +209,11 @@ class LibraryScreen extends StatelessWidget {
                     const SizedBox(height: 9),
                   ],
                 ],
-                const SizedBox(height: 12),
+                const SizedBox(height: OstinatoSpace.md),
                 WeeklyGoalCard(storeFactory: weeklyGoalStoreFactory),
                 // F4.1: the tuner is a free tool, reachable from home.
                 Padding(
-                  padding: const EdgeInsets.only(top: 12),
+                  padding: const EdgeInsets.only(top: OstinatoSpace.md),
                   child: OutlinedButton.icon(
                     key: const Key('tuner-entry'),
                     icon: const Icon(Icons.tune),
@@ -307,7 +307,7 @@ class _StarterRow extends StatelessWidget {
                         color: hue.ink,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: OstinatoSpace.xs),
                     Text(
                       catalogName(context, lesson.id, lesson.displayName),
                       maxLines: 2,
@@ -321,7 +321,7 @@ class _StarterRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: OstinatoSpace.sm),
               Icon(Icons.chevron_right, size: 20, color: hue.ink),
             ],
           ),

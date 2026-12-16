@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'app_locale.dart';
 import 'app_theme_preferences.dart';
+import 'design/ostinato_tokens.dart';
 
 /// Reuses only the nine reviewed theme source pairs. Put inside the existing
 /// Settings route; do not recreate an app, Navigator or resource owner here.
@@ -87,7 +88,7 @@ final class AppAppearancePicker extends StatelessWidget {
           ),
         ),
         if (status != null) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: OstinatoSpace.sm),
           Semantics(liveRegion: true, child: Text(status)),
         ],
       ],

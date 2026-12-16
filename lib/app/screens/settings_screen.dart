@@ -348,7 +348,7 @@ class _LanguageSettings extends StatelessWidget {
           ),
         ),
         if (controller.loading) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: OstinatoSpace.sm),
           Semantics(
             liveRegion: true,
             child: Text(
@@ -363,7 +363,7 @@ class _LanguageSettings extends StatelessWidget {
           ),
         ],
         if (controller.readFailed) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: OstinatoSpace.sm),
           Semantics(
             liveRegion: true,
             child: Text(
@@ -378,7 +378,7 @@ class _LanguageSettings extends StatelessWidget {
           ),
         ],
         if (controller.writeFailed) ...[
-          const SizedBox(height: 8),
+          const SizedBox(height: OstinatoSpace.sm),
           Semantics(
             liveRegion: true,
             child: Text(
@@ -485,7 +485,7 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
             ),
           ),
           if (_saveFailed) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             Text(
               uiText(context, OwnRecordingCopy.settingSaveFailed),
               style: hankenText(
@@ -682,7 +682,7 @@ class PracticeDisplaySettingCard extends StatelessWidget {
                 onChanged: controller.setColorBlindSafe,
               ),
               if (controller.saveFailed) ...[
-                const SizedBox(height: 8),
+                const SizedBox(height: OstinatoSpace.sm),
                 Text(
                   uiText(context, OwnRecordingCopy.settingSaveFailed),
                   key: const Key('settings-practice-display-save-failed'),

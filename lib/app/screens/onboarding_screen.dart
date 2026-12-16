@@ -190,7 +190,7 @@ class _WelcomeStep extends StatelessWidget {
         key: const Key('onboarding-welcome-title'),
         style: hankenText(size: 30, weight: FontWeight.w600, height: 1.1),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: OstinatoSpace.md),
       Text(
         uiText(context, V1HomeCopy.welcomeBody),
         style: hankenText(
@@ -202,7 +202,10 @@ class _WelcomeStep extends StatelessWidget {
       const SizedBox(height: 14),
       GlassCard(
         borderRadius: 18,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        padding: const EdgeInsets.symmetric(
+          horizontal: OstinatoSpace.lg,
+          vertical: 14,
+        ),
         child: Text(
           uiText(context, V1PaywallCopy.welcomeNoteOstinatoOnly),
           style: hankenText(
@@ -235,7 +238,7 @@ class _WelcomeStep extends StatelessWidget {
         key: const Key('onboarding-microphone-card'),
         body: uiText(context, V1HomeCopy.micBody),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: OstinatoSpace.md),
       _SensorCard(
         title: uiText(context, V1HomeCopy.cameraTitle),
         key: const Key('onboarding-camera-card'),
@@ -243,7 +246,7 @@ class _WelcomeStep extends StatelessWidget {
         // el/bilek duruşu için; izin o derste istenir, görüntü cihazda kalır.
         body: uiText(context, V1HomeCopy.cameraBody),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: OstinatoSpace.md),
       // Sıra DEĞİŞTİ (2026-08-07, ekran kanıtı O-046): bu kart en sondaydı
       // ve 375×812'de görüntü kenarında CÜMLE ORTASINDA kesiliyordu —
       // "it does not treat anything," diye. Metin VARDI ve DOĞRUYDU,
@@ -263,7 +266,7 @@ class _WelcomeStep extends StatelessWidget {
               'sağlık uzmanına danışın.',
         ),
       ),
-      const SizedBox(height: 12),
+      const SizedBox(height: OstinatoSpace.md),
       _SensorCard(
         title: uiText(context, V1HomeCopy.progressTitle),
         key: const Key('onboarding-progress-card'),
@@ -287,7 +290,7 @@ class _SensorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.all(OstinatoSpace.lg),
     decoration: BoxDecoration(
       color: OstinatoPalette.of(context).controlSurface,
       borderRadius: BorderRadius.circular(18),

@@ -19,6 +19,7 @@ import 'account_root_files.dart';
 import 'age_gate_store.dart';
 import 'app_locale.dart';
 import 'app_locale_preferences.dart';
+import 'design/ostinato_tokens.dart';
 import 'membership_purchase_hub.dart';
 import 'membership_record_store.dart';
 import 'membership_resume.dart';
@@ -458,7 +459,7 @@ class AccountStartupFailure extends StatelessWidget {
       builder: (context) => Scaffold(
         body: Center(
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(OstinatoSpace.xl),
             child: Text(
               localized(
                 context,

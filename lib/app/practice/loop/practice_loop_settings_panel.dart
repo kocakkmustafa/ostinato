@@ -35,7 +35,7 @@ class PracticeSettingsPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = c.tempo;
     return GlassCard(
-      padding: const EdgeInsets.fromLTRB(14, 10, 14, 8),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, OstinatoSpace.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

@@ -811,7 +811,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     final compact = _shelfOpen;
     final button = TextButton.styleFrom(
       minimumSize: const Size(48, 48),
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.sm),
     );
     final title = Text(
       uiText(context, StageCopy.listeningOff),
@@ -839,7 +839,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       label: uiText(context, StageCopy.listeningOff),
       child: Container(
         key: const Key('stage-listening-off'),
-        padding: compact ? EdgeInsets.zero : const EdgeInsets.all(12),
+        padding: compact
+            ? EdgeInsets.zero
+            : const EdgeInsets.all(OstinatoSpace.md),
         decoration: compact
             ? null
             : BoxDecoration(
@@ -879,7 +881,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     );
     final card = !compact && data.lesson.lesson.course == 'gtr'
         ? Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.only(top: OstinatoSpace.sm),
             child: SessionTuningGateCard(
               preset: TuningPresets.guitarStandard,
               onTune: (c) =>
@@ -892,7 +894,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       children: <Widget>[band, ?card],
     );
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, compact ? 10 : 6, 16, 0),
+      padding: EdgeInsets.fromLTRB(
+        OstinatoSpace.lg,
+        compact ? 10 : 6,
+        OstinatoSpace.lg,
+        0,
+      ),
       child: compact
           ? content
           : ConstrainedBox(
@@ -1051,7 +1058,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           container: true,
           liveRegion: true,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.lg),
             child: Text(
               uiText(context, StageCopy.loadFailed),
               key: const Key('stage-load-error'),
@@ -1070,7 +1077,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           container: true,
           liveRegion: true,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.lg),
             child: Text(
               uiText(context, StageCopy.noMeasuredLesson),
               key: const Key('stage-no-lesson'),
@@ -1087,14 +1094,14 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           child: const ExcludeSemantics(
             child: SizedBox(
               key: Key('stage-loading'),
-              width: 24,
-              height: 24,
+              width: OstinatoSpace.xl,
+              height: OstinatoSpace.xl,
               child: OstinatoBusy(strokeWidth: 2),
             ),
           ),
         ),
       Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(OstinatoSpace.lg),
         child: FilledButton(
           key: const Key('stage-play-pending'),
           onPressed: null,
@@ -1131,7 +1138,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 children: <Widget>[
                   if (!(_micOff && _shelfOpen))
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                      padding: const EdgeInsets.fromLTRB(
+                        OstinatoSpace.lg,
+                        10,
+                        OstinatoSpace.lg,
+                        0,
+                      ),
                       child: Text(
                         headline,
                         key: const Key('stage-headline'),
@@ -1141,7 +1153,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                   if (_micOff) _listeningOff(context, data),
                   if (_notice)
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                      padding: const EdgeInsets.fromLTRB(
+                        OstinatoSpace.lg,
+                        6,
+                        OstinatoSpace.lg,
+                        0,
+                      ),
                       // OST-UX-05h1: one live-region node, read once.
                       child: Semantics(
                         liveRegion: true,
@@ -1155,7 +1172,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                     ),
                   if (_startUnverified)
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                      padding: const EdgeInsets.fromLTRB(
+                        OstinatoSpace.lg,
+                        6,
+                        OstinatoSpace.lg,
+                        0,
+                      ),
                       // OST-UX-05h1: one live-region node, read once.
                       child: Semantics(
                         liveRegion: true,
@@ -1328,7 +1350,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       ),
     );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 6, 16, 8),
+      padding: const EdgeInsets.fromLTRB(
+        OstinatoSpace.lg,
+        6,
+        OstinatoSpace.lg,
+        OstinatoSpace.sm,
+      ),
       child: Row(
         key: const Key('stage-handles'),
         children: <Widget>[
@@ -1337,9 +1364,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             StageCopy.handleOther,
             StageHandle.another,
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: OstinatoSpace.sm),
           handle('stage-handle-path', StageCopy.handlePath, StageHandle.path),
-          const SizedBox(width: 8),
+          const SizedBox(width: OstinatoSpace.sm),
           handle(
             'stage-handle-setup',
             StageCopy.handleSetup,

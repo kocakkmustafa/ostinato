@@ -68,7 +68,7 @@ class ListenTryFixCard extends StatelessWidget {
               style: hankenText(size: 15, weight: FontWeight.w600),
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: OstinatoSpace.xs),
           Semantics(
             container: true,
             liveRegion: true,
@@ -79,7 +79,7 @@ class ListenTryFixCard extends StatelessWidget {
             ),
           ),
           if (plan != null && plan.steps.length > 1) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             Text(
               '${uiText(context, ListenTryFixCopy.stepsLabel)}: '
               '${plan.steps.map((b) => '♩=$b').join(' → ')}',

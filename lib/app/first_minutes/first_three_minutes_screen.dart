@@ -387,7 +387,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         _gap(18),
         GlassCard(
           borderRadius: 18,
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(OstinatoSpace.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -437,7 +437,7 @@ class _ChoiceCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
             onTap: onTap,
             child: Ink(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(OstinatoSpace.lg),
               decoration: BoxDecoration(
                 color: p.controlSurface,
                 borderRadius: BorderRadius.circular(18),
@@ -460,7 +460,7 @@ class _ChoiceCard extends StatelessWidget {
                               weight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: OstinatoSpace.xs),
                           Text(
                             body,
                             style: hankenText(

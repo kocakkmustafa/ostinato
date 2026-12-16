@@ -84,7 +84,7 @@ class PracticeFailureText extends StatelessWidget {
         hearingHintAction(HearingHint.permission) ==
             HearingHintAction.openSettings;
     final text = Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
       child: withAction
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -94,7 +94,9 @@ class PracticeFailureText extends StatelessWidget {
                   key: const Key('practice-failure-action'),
                   style: TextButton.styleFrom(
                     minimumSize: const Size(48, 48),
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: OstinatoSpace.sm,
+                    ),
                   ),
                   onPressed: () => unawaited(openAppSettings()),
                   child: Text(uiText(context, HearingHintCopy.openSettings)),
@@ -136,7 +138,7 @@ class PracticeTopBar extends StatelessWidget {
             semanticLabel: localized(context, 'Back', 'Geri'),
             onTap: () => Navigator.of(context).maybePop(),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: OstinatoSpace.md),
         ],
         Expanded(
           child: Text(
@@ -174,7 +176,7 @@ class PracticePausedCard extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: OstinatoSpace.md),
         FilledButton.icon(
           key: const Key('practice-resume'),
           // OST-173: the card replaces the stop button, so focus would be lost;
@@ -187,7 +189,7 @@ class PracticePausedCard extends StatelessWidget {
             textAlign: TextAlign.center,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: OstinatoSpace.sm),
         OutlinedButton.icon(
           key: const Key('practice-restart'),
           onPressed: () => onAfterPause(true),

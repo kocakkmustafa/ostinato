@@ -130,7 +130,12 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
     });
     return SingleChildScrollView(
       key: const Key('stage-device-layer'),
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      padding: const EdgeInsets.fromLTRB(
+        OstinatoSpace.lg,
+        OstinatoSpace.md,
+        OstinatoSpace.lg,
+        OstinatoSpace.md,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
@@ -138,7 +143,7 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
             uiText(context, StageCopy.deviceTitle),
             style: hankenText(size: OstinatoType.lead, weight: FontWeight.w600),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: OstinatoSpace.sm),
           if (mic == null ||
               mic == PermissionStatus.granted ||
               mic == PermissionStatus.limited ||
@@ -223,7 +228,7 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
                 builder: (context, box) => Row(
                   children: <Widget>[
                     Icon(icon, size: 20),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: OstinatoSpace.sm),
                     Expanded(
                       child: Text(
                         label,
@@ -231,7 +236,7 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
                       ),
                     ),
                     if (hint != null) ...<Widget>[
-                      const SizedBox(width: 8),
+                      const SizedBox(width: OstinatoSpace.sm),
                       ConstrainedBox(
                         constraints: BoxConstraints(
                           maxWidth: box.maxWidth * 0.4,

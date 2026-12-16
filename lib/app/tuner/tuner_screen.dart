@@ -196,16 +196,16 @@ class _TunerScreenState extends State<TunerScreen> {
                 semanticLabel: _t(TunerCopy.back),
                 onTap: () => Navigator.of(context).pop(),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: OstinatoSpace.lg),
               Text(
                 _t(TunerCopy.title),
                 style: hankenText(size: 27, weight: FontWeight.w600),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               _instrumentPicker(),
-              const SizedBox(height: 8),
+              const SizedBox(height: OstinatoSpace.sm),
               _presetPicker(),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               _modePicker(),
               const SizedBox(height: 6),
               Text(
@@ -217,7 +217,7 @@ class _TunerScreenState extends State<TunerScreen> {
                 style: hankenText(size: 12.5, height: 1.4),
               ),
               if (c.mode != TunerMode.chromatic) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: OstinatoSpace.md),
                 _strings(preset),
               ],
               const SizedBox(height: 14),
@@ -255,7 +255,7 @@ class _TunerScreenState extends State<TunerScreen> {
                       _t(TunerCopy.centsUnit),
                       style: monoText(color: hue.ink),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: OstinatoSpace.sm),
                     if (r.targetMidi != null && r.showsNumber)
                       Text(
                         _t(
@@ -284,7 +284,7 @@ class _TunerScreenState extends State<TunerScreen> {
                       ),
                     ),
                     if (c.phase == TunerPhase.listening && hint != null) ...[
-                      const SizedBox(height: 4),
+                      const SizedBox(height: OstinatoSpace.xs),
                       Text(
                         hint,
                         key: const Key('tuner-hint'),
@@ -295,7 +295,7 @@ class _TunerScreenState extends State<TunerScreen> {
                         ),
                       ),
                     ],
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     Align(
                       alignment: AlignmentDirectional.centerStart,
                       child: kicker(_t(TunerCopy.trace), color: hue.ink),
@@ -314,7 +314,7 @@ class _TunerScreenState extends State<TunerScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: OstinatoSpace.sm),
                     Text(
                       _t(TunerCopy.band, {
                         'v0': appInteger(context, c.toleranceCents.round()),
@@ -328,7 +328,7 @@ class _TunerScreenState extends State<TunerScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               if (c.mode != TunerMode.chromatic)
                 Text(
                   c.session.allInTune
@@ -343,7 +343,7 @@ class _TunerScreenState extends State<TunerScreen> {
                     weight: FontWeight.w500,
                   ),
                 ),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Wrap(
                 spacing: 12,
                 runSpacing: 8,
@@ -372,12 +372,12 @@ class _TunerScreenState extends State<TunerScreen> {
                     ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: OstinatoSpace.lg),
               Text(
                 _t(TunerCopy.privacy),
                 style: hankenText(size: 12.5, height: 1.5),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: OstinatoSpace.sm),
               Text(
                 joinSentences(
                   context,

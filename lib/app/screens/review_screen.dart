@@ -305,7 +305,7 @@ class ReviewScreenRoute extends StatelessWidget {
                       key: const Key('review-verdict'),
                       style: hankenText(size: 25, weight: FontWeight.w600),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     SizedBox(
                       height: 60,
                       child: CustomPaint(
@@ -315,7 +315,7 @@ class ReviewScreenRoute extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     // O-070: sıfır ölçümde bu cümle "%100 … 0 saniye" derdi.
                     // Yokluk kendi cümlesini taşır; ölçüm cümlesinin içine
                     // sıfır koymak, ölçülmemiş olanı ölçülmüş gibi biçimler.
@@ -374,7 +374,9 @@ class ReviewScreenRoute extends StatelessWidget {
                                 'Bu oturumun sonucu etkilenmedi.',
                           );
                           return Padding(
-                            padding: const EdgeInsets.only(top: 16),
+                            padding: const EdgeInsets.only(
+                              top: OstinatoSpace.lg,
+                            ),
                             child: Semantics(
                               container: true,
                               liveRegion: true,
@@ -382,7 +384,9 @@ class ReviewScreenRoute extends StatelessWidget {
                               child: ExcludeSemantics(
                                 child: Container(
                                   width: double.infinity,
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.all(
+                                    OstinatoSpace.lg,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: p.controlSurface,
                                     borderRadius: BorderRadius.circular(
@@ -405,9 +409,9 @@ class ReviewScreenRoute extends StatelessWidget {
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
-                            const SizedBox(height: 16),
+                            const SizedBox(height: OstinatoSpace.lg),
                             Container(
-                              padding: const EdgeInsets.all(16),
+                              padding: const EdgeInsets.all(OstinatoSpace.lg),
                               decoration: BoxDecoration(
                                 color: p.controlSurface,
                                 borderRadius: BorderRadius.circular(
@@ -439,7 +443,7 @@ class ReviewScreenRoute extends StatelessWidget {
                         );
                       },
                 ),
-              const SizedBox(height: 16),
+              const SizedBox(height: OstinatoSpace.lg),
               GlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -484,7 +488,9 @@ class ReviewScreenRoute extends StatelessWidget {
                     const SizedBox(height: 14),
                     for (final String g in gaps)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
+                        padding: const EdgeInsets.only(
+                          bottom: OstinatoSpace.md,
+                        ),
                         child: Text(
                           g,
                           style: hankenText(
@@ -513,7 +519,7 @@ class ReviewScreenRoute extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: OstinatoSpace.lg),
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
@@ -527,7 +533,7 @@ class ReviewScreenRoute extends StatelessWidget {
                     kicker(
                       localized(context, 'One thing next', 'BİR SONRAKİ ADIM'),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: OstinatoSpace.sm),
                     Text(
                       ReviewCopyTr.text(
                         context,
@@ -552,9 +558,9 @@ class ReviewScreenRoute extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: OstinatoSpace.lg),
               Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(OstinatoSpace.lg),
                 decoration: BoxDecoration(
                   color: p.controlSurface,
                   borderRadius: BorderRadius.circular(OstinatoRadius.lg),
