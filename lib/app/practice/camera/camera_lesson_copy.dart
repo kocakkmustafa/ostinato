@@ -5,8 +5,8 @@ import '../../ui_copy.dart';
 abstract final class CameraLessonCopy {
   static const UiCopy section = ('Camera hint', 'Kamera ipucu');
   static const UiCopy intro = (
-    'While you hold the position, the camera can give a hint about how far your upper body leans. It gives no score. The image is processed on this device; it is not recorded or sent.',
-    'Konumu korurken kamera, gövdenin ne kadar eğildiğine dair ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir; kaydedilmez, gönderilmez.',
+    'While you hold the position, the camera can give a hint about how far your upper body leans. It gives no score. The image is processed on this device.',
+    'Konumu korurken kamera, gövdenin ne kadar eğildiğine dair ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir.',
   );
   static const UiCopy start = ('Start with the camera', 'Kamerayla başla');
   static const UiCopy bannerHint = (
@@ -56,8 +56,8 @@ abstract final class CameraLessonCopy {
   // The hand lesson's mirror (no hint).
   static const UiCopy mirrorSection = ('Camera mirror', 'Kamera aynası');
   static const UiCopy mirrorIntro = (
-    'While you hold the position, the front camera shows your hands like a mirror. It gives no hint and no score. The image stays on this device; it is not recorded or sent.',
-    'Konumu korurken ön kamera ellerini ayna gibi gösterir. İpucu da puan da vermez. Görüntü bu cihazda kalır; kaydedilmez, gönderilmez.',
+    'While you hold the position, the front camera shows your hands like a mirror. It gives no hint and no score. The image is processed on this device.',
+    'Konumu korurken ön kamera ellerini ayna gibi gösterir. İpucu da puan da vermez. Görüntü bu cihazda işlenir.',
   );
   static const UiCopy mirrorStart = ('Open the mirror', 'Aynayı aç');
   static const UiCopy mirrorBanner = (

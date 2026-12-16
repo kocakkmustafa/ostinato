@@ -448,7 +448,9 @@ void main() {
     // YENI-20 leftovers prune 2 orphans ("What's inside", the ear-training blurb): 11600 - 2 = 11598.
     // OST-189 adds 1 (MembershipCopy.accountConflict, "purchase linked to another account"): 11598 + 1 = 11599.
     // YENI-26 wave 2: 5 ear lessons (S1 M01 +1, M03 +1, M04 +1; S2 M07 +1, M08 +1) add 20 text pairs: 11599 + 20 = 11619.
-    expect(appMessageIds, hasLength(11619));
+    // OST-074 softening: 5 camera sentences replaced one for one (5 out, 5 in) and the
+    // old iOS camera permission pair pruned (its text was rewritten): 11619 - 1 = 11618.
+    expect(appMessageIds, hasLength(11618));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

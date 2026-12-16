@@ -23,8 +23,8 @@
       "tr": "Telefonu yanına, göğüs hizasına, yaklaşık iki metre uzağa koy. Işık arkanda değil, önünde olsun."
     },
     {
-      "en": "The camera asks for permission when this lesson starts. The image is processed on your phone; it is not saved and not sent.",
-      "tr": "Kamera izni bu ders başlarken istenir. Görüntü telefonunda işlenir; kaydedilmez, gönderilmez."
+      "en": "The camera asks for permission when this lesson starts. The image is processed on your phone.",
+      "tr": "Kamera izni bu ders başlarken istenir. Görüntü telefonunda işlenir."
     },
     {
       "en": "The camera gives no score. It only shows a hint, and says \"I can't see\" when the image is not clear enough.",
