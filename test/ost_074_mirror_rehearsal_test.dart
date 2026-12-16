@@ -1,0 +1,412 @@
+// OST-074 camera step A, wave 2: a mirror rehearsal card on the practice
+// screen of the three strumming lessons. The release flag
+// `ostinatoCameraLessonsOpen` stays false; these tests inject
+// `cameraLessonsOpen: true` with a scripted mirror camera, so the claim is
+// "the path works end to end", never "the camera works".
+//
+// Reused rigs: `Rig05f` (test/support/ux_05f_rig.dart: a real
+// PracticeSessionController over FakeAudioCaptureChannel) for the microphone
+// side, `FakePracticeAudioPort` for the reference audio.
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/audio/practice_audio_lease.dart';
+import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/ostinato_release_policy.dart';
+import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
+import 'package:ostinato/app/practice/camera/mirror_camera.dart';
+import 'package:ostinato/app/practice/camera/mirror_hold_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_outcome.dart';
+import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
+import 'package:ostinato/app/practice/loop/reference_listen.dart';
+import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
+import 'package:ostinato/app/audio/audio_input_controller.dart';
+import 'package:ostinato_posture/ostinato_posture.dart';
+
+import 'support/fake_practice_audio_port.dart';
+import 'support/practice_host.dart';
+import 'support/ux_05f_rig.dart';
+
+const _lessons = ['gtr-s1-m03-07', 'gtr-s2-m06-01', 'gtr-s2-m06-02'];
+const _notInMap = 'gtr-s1-m02-02';
+
+const _intro =
+    'Before you play, you can open the camera mirror for 30 seconds and '
+    'watch your strumming hand: it stays loose and keeps moving down and up. '
+    'The camera asks for permission when you open it. The mirror gives no '
+    'hint and no score. The image is processed on this device.';
+const _live = 'Mirror on · watch your strumming hand.';
+
+V1Lesson _lesson(String id) => V1Lesson.fromJson(
+  jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync()),
+);
+
+final class _ScriptMirror implements MirrorCamera {
+  int opens = 0;
+  int closes = 0;
+  @override
+  Future<SurfaceState?> open() async {
+    opens++;
+    return null;
+  }
+
+  @override
+  Widget preview() => const SizedBox(key: Key('script-preview'), height: 40);
+  @override
+  Future<void> close() async => closes++;
+}
+
+/// Counts what a finished run would have written.
+final class _CountingProgress implements V1PracticeProgress {
+  int records = 0;
+  @override
+  Future<Map<String, V1PracticeRecord>> load() async => {};
+  @override
+  Future<V1PracticeRecord> recordRun(
+    String id,
+    PracticeRunSummary s, {
+    DateTime? at,
+  }) {
+    records++;
+    return Future.value(V1PracticeRecord(lessonId: id));
+  }
+}
+
+final class _Port implements ReferencePlaybackPort {
+  _Port(this.lease);
+  final PracticeAudioLease lease;
+  int released = 0;
+  @override
+  Future<String?> stage(Float32List samples, int sampleRate) async => 'ref-1';
+  @override
+  Future<PracticeAudioTicket?> open(String assetId) async =>
+      (await lease.acquire(
+        PracticeAudioSide.output,
+        context: lease.captureContext(),
+        assetId: assetId,
+      )).ticket;
+  @override
+  Future<void> release(PracticeAudioTicket ticket) async {
+    released++;
+    await lease.release(ticket);
+  }
+}
+
+List<String> _watchChannels() {
+  final calls = <String>[];
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  for (final name in const [
+    'motion_camera/control',
+    'flutter.baseflow.com/permissions/methods',
+    'plugins.flutter.io/camera',
+  ]) {
+    messenger.setMockMethodCallHandler(MethodChannel(name), (call) async {
+      calls.add('$name ${call.method}');
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(MethodChannel(name), null),
+    );
+  }
+  return calls;
+}
+
+void _tall(WidgetTester tester) {
+  tester.view.physicalSize = const Size(900, 4000);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+}
+
+final _card = find.byKey(const Key('practice-mirror-card'));
+final _button = find.byKey(const Key('practice-mirror-rehearsal'));
+final _play = find.byKey(const Key('practice-start'));
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(resetAudioCaptureCoordinatorForTest);
+
+  late Rig05f rig;
+  late _CountingProgress progress;
+  late int finished;
+
+  Widget screen(
+    String id, {
+    bool? open,
+    _ScriptMirror? mirror,
+    bool stage = false,
+    ReferenceListenController? listen,
+  }) {
+    rig = Rig05f();
+    return practiceHost(
+      PracticeLoopScreen(
+        lesson: _lesson(id),
+        progress: progress,
+        seed: 1,
+        stageMode: stage,
+        listenController: listen,
+        setupStore: MemorySetupProfileStore(),
+        controllerFactory: rig.factory,
+        onSessionFinished: (_) => finished++,
+        // `open == null` leaves the real default (the closed release flag).
+        cameraLessonsOpen: open ?? ostinatoCameraLessonsOpen,
+        mirrorCamera: mirror == null ? null : () => mirror,
+      ),
+    );
+  }
+
+  setUp(() {
+    progress = _CountingProgress();
+    finished = 0;
+  });
+
+  group('1. release flag closed (the real default)', () {
+    test('the real flag is false', () {
+      expect(ostinatoCameraLessonsOpen, isFalse);
+    });
+    for (final id in _lessons) {
+      testWidgets('$id: no card, no camera channel call', (tester) async {
+        _tall(tester);
+        final calls = _watchChannels();
+        final mirror = _ScriptMirror();
+        await tester.pumpWidget(screen(id, mirror: mirror));
+        await tester.pump();
+        await tester.pump();
+        expect(_card, findsNothing);
+        expect(_button, findsNothing);
+        expect(find.text('Camera mirror'), findsNothing);
+        expect(mirror.opens, 0);
+        expect(calls, isEmpty);
+        await dispose05f(tester, rig);
+      });
+    }
+  });
+
+  group('2. flag open: card and Play', () {
+    for (final id in _lessons) {
+      testWidgets('$id: card with the intro and the button, Play enabled', (
+        tester,
+      ) async {
+        _tall(tester);
+        await tester.pumpWidget(screen(id, open: true));
+        await tester.pump();
+        await tester.pump();
+        expect(_card, findsOneWidget);
+        expect(find.text('Camera mirror'), findsOneWidget);
+        expect(find.text(_intro), findsOneWidget);
+        expect(find.text('Open the mirror'), findsOneWidget);
+        expect(_button, findsOneWidget);
+        final play = tester.widget<FilledButton>(_play);
+        expect(play.onPressed, isNotNull);
+        await dispose05f(tester, rig);
+      });
+    }
+  });
+
+  group('3. opening the mirror', () {
+    for (final byBack in [false, true]) {
+      testWidgets(
+        byBack
+            ? 'back: camera closed once, nothing recorded, Play enabled'
+            : 'time runs out: camera closed once, nothing recorded',
+        (tester) async {
+          _tall(tester);
+          final mirror = _ScriptMirror();
+          await tester.pumpWidget(
+            screen(_lessons.first, open: true, mirror: mirror),
+          );
+          await tester.pump();
+          await tester.tap(_button);
+          await tester.pumpAndSettle();
+          expect(find.byType(MirrorHoldScreen), findsOneWidget);
+          expect(mirror.opens, 1);
+          expect(find.text(_live), findsOneWidget);
+          expect(find.textContaining('checklist'), findsNothing);
+          if (byBack) {
+            await tester.tap(find.byKey(const Key('mirror-hold-back')));
+            await tester.pumpAndSettle();
+            expect(find.byType(MirrorHoldScreen), findsNothing);
+          } else {
+            await tester.pump(const Duration(seconds: 30));
+            await tester.pump();
+            expect(mirror.closes, 1);
+            await tester.tap(find.byKey(const Key('mirror-hold-back')));
+            await tester.pumpAndSettle();
+          }
+          expect(mirror.closes, 1);
+          expect(find.byType(PracticeResultScreen), findsNothing);
+          expect(progress.records, 0);
+          expect(finished, 0);
+          expect(rig.controller!.summary, isNull);
+          expect(tester.widget<FilledButton>(_play).onPressed, isNotNull);
+          await dispose05f(tester, rig);
+        },
+      );
+    }
+  });
+
+  group('4. no microphone while the mirror route is open', () {
+    testWidgets('no capture start until the route is closed; Play then works', (
+      tester,
+    ) async {
+      _tall(tester);
+      final mirror = _ScriptMirror();
+      await tester.pumpWidget(
+        screen(_lessons.first, open: true, mirror: mirror),
+      );
+      await tester.pump();
+      void noCapture() {
+        expect(rig.channel.attemptId, isNull, reason: 'capture never started');
+        expect(rig.channel.isRunning, isFalse);
+        expect(rig.controller!.phase, PracticePhase.idle);
+        expect(rig.permissionCalls, 0);
+      }
+
+      noCapture();
+      await tester.tap(_button);
+      await tester.pumpAndSettle();
+      expect(find.byType(MirrorHoldScreen), findsOneWidget);
+      noCapture();
+      await tester.pump(const Duration(seconds: 30));
+      await tester.pump();
+      noCapture(); // the hold ran out, the route is still open
+      await tester.tap(find.byKey(const Key('mirror-hold-back')));
+      await tester.pumpAndSettle();
+      noCapture(); // closed, the learner has not tapped Play
+
+      await tester.ensureVisible(_play);
+      await tester.tap(_play);
+      await tester.pump();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(rig.channel.attemptId, isNotNull, reason: 'Play starts capture');
+      await dispose05f(tester, rig);
+    });
+  });
+
+  group('5. the card is absent while a run runs or is paused', () {
+    testWidgets('running: gone; paused: gone; after the run: back', (
+      tester,
+    ) async {
+      _tall(tester);
+      await tester.pumpWidget(screen(_lessons.first, open: true));
+      await tester.pump();
+      expect(_card, findsOneWidget);
+      await tester.ensureVisible(_play);
+      await tester.tap(_play);
+      await tester.pump();
+      await listen05f(tester, rig);
+      final c = rig.controller!;
+      expect(c.phase, PracticePhase.running);
+      expect(_card, findsNothing);
+      await c.pauseForBackground();
+      await tester.pump();
+      expect(c.phase, PracticePhase.paused);
+      expect(_card, findsNothing);
+      await c.stopForSetup();
+      await tester.pumpAndSettle();
+      expect(c.canEditSettings, isTrue);
+      expect(_card, findsOneWidget);
+      await dispose05f(tester, rig);
+    });
+  });
+
+  group('6. other cases without a card', () {
+    testWidgets('a measured lesson not in the map: no card', (tester) async {
+      _tall(tester);
+      await tester.pumpWidget(screen(_notInMap, open: true));
+      await tester.pump();
+      expect(_card, findsNothing);
+      await dispose05f(tester, rig);
+    });
+    testWidgets('stageMode: no card', (tester) async {
+      _tall(tester);
+      await tester.pumpWidget(screen(_lessons.first, open: true, stage: true));
+      await tester.pump();
+      expect(_card, findsNothing);
+      await dispose05f(tester, rig);
+    });
+  });
+
+  group('7. one route only', () {
+    testWidgets('a second tap does not open a second mirror route', (
+      tester,
+    ) async {
+      _tall(tester);
+      final mirror = _ScriptMirror();
+      await tester.pumpWidget(
+        screen(_lessons.first, open: true, mirror: mirror),
+      );
+      await tester.pump();
+      await tester.tap(_button);
+      await tester.tap(_button, warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.byType(MirrorHoldScreen), findsOneWidget);
+      expect(mirror.opens, 1);
+      await tester.tap(find.byKey(const Key('mirror-hold-back')));
+      await tester.pumpAndSettle();
+      expect(find.byType(MirrorHoldScreen), findsNothing);
+      expect(_card, findsOneWidget);
+      await dispose05f(tester, rig);
+    });
+  });
+
+  group('8. the reference audio stops before the mirror opens', () {
+    testWidgets('a playing reference is released by the button', (
+      tester,
+    ) async {
+      _tall(tester);
+      final port = _Port(PracticeAudioLease(port: FakePracticeAudioPort()));
+      final listen = ReferenceListenController();
+      final mirror = _ScriptMirror();
+      await tester.pumpWidget(
+        screen(_lessons.first, open: true, mirror: mirror, listen: listen),
+      );
+      await tester.pump();
+      await tester.runAsync(
+        () => listen.playClip(
+          port,
+          () async => (samples: Float32List(44100 * 20), sampleRate: 44100),
+        ),
+      );
+      expect(listen.busy, isTrue);
+      await tester.ensureVisible(_button);
+      await tester.tap(_button);
+      await tester.pumpAndSettle();
+      expect(listen.busy, isFalse);
+      expect(port.released, 1);
+      expect(find.byType(MirrorHoldScreen), findsOneWidget);
+      await tester.tap(find.byKey(const Key('mirror-hold-back')));
+      await tester.pumpAndSettle();
+      await dispose05f(tester, rig);
+    });
+  });
+
+  group('10. catalogs', () {
+    test('the two new sentences exist in all 14 catalogs, {v0} intact', () {
+      final slot = _intro.replaceFirst('30', '{v0}');
+      final intro = appMessageIds.entries.firstWhere((e) => e.key.$1 == slot);
+      final live = appMessageIds.entries.firstWhere((e) => e.key.$1 == _live);
+      for (final tag in const [
+        'ar', 'de', 'en', 'es-419', 'fr', 'hi', 'id', //
+        'it', 'ja', 'ko', 'pl', 'pt-BR', 'tr', 'zh-Hans',
+      ]) {
+        final messages =
+            (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+                    as Map<String, dynamic>)['messages']
+                as Map<String, dynamic>;
+        expect(messages[intro.value], contains('{v0}'), reason: tag);
+        expect(messages[live.value], isNotEmpty, reason: tag);
+      }
+      expect(CameraLessonCopy.all, contains(intro.key));
+    });
+  });
+}
