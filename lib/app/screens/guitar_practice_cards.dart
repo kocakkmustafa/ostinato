@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../account_connection.dart';
 import '../app_locale.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../guitar_session_preparation.dart';
 import '../practice/loop/practice_outcome.dart';
@@ -31,7 +32,7 @@ class NoteObservationCard extends StatelessWidget {
             'Optional single-note practice',
             'İsteğe bağlı tek nota pratiği',
           ),
-          style: hankenText(size: 18, weight: FontWeight.w600),
+          style: hankenText(size: OstinatoType.title, weight: FontWeight.w600),
         ),
         const SizedBox(height: 7),
         Text(
@@ -88,7 +89,10 @@ class MeasuredPracticeCard extends StatelessWidget {
         children: [
           Text(
             uiText(context, V1HomeCopy.measuredTitle),
-            style: hankenText(size: 18, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.title,
+              weight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 7),
           Text(

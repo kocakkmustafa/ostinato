@@ -11,6 +11,7 @@ import '../../app_theme.dart';
 import '../../camera_pose_source.dart';
 import '../../camera_session.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_copy.dart';
 import '../../ui_copy.dart';
@@ -177,12 +178,17 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
   @override
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
-    final body = hankenText(size: 14, height: 1.45);
+    final body = hankenText(size: OstinatoType.body, height: 1.45);
     return Scaffold(
       backgroundColor: palette.surface,
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 10, 16, 32),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.lg,
+            10,
+            OstinatoSpace.lg,
+            32,
+          ),
           children: [
             Row(
               children: [
@@ -191,7 +197,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
                   semanticLabel: localized(context, 'Back', 'Geri'),
                   onTap: () => Navigator.of(context).pop(),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: OstinatoSpace.md),
                 Expanded(
                   child: Text(
                     widget.title,
@@ -200,7 +206,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: OstinatoSpace.lg),
             Text(
               _left == 0
                   ? uiText(context, CameraLessonCopy.timeUp)
@@ -210,9 +216,12 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
                       values: {'v0': _left},
                     ),
               key: const Key('camera-hold-time'),
-              style: hankenText(size: 28, weight: FontWeight.w600),
+              style: hankenText(
+                size: OstinatoType.display,
+                weight: FontWeight.w600,
+              ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: OstinatoSpace.md),
             // A hint replaces the status line ("no hint so far").
             if (_left > 0 && _cue == null)
               GlassCard(
@@ -221,7 +230,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
                 child: Text(_statusText(context), style: body),
               ),
             if (_cue case final cue? when _left > 0) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               GlassCard(
                 key: const Key('camera-hold-hint'),
                 padding: const EdgeInsets.all(14),
@@ -240,14 +249,14 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
               ),
             ],
             if (_state is PermissionDeniedPermanent) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               OutlinedButton(
                 key: const Key('camera-hold-settings'),
                 onPressed: () => unawaited(openAppSettings()),
                 child: Text(uiText(context, TunerCopy.openSettings)),
               ),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: OstinatoSpace.lg),
             FilledButton(
               key: const Key('camera-hold-back'),
               onPressed: () => Navigator.of(context).pop(),

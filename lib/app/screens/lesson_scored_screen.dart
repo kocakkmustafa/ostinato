@@ -7,6 +7,7 @@ import '../account_connection.dart';
 import '../app_locale.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import 'setup_check_screen.dart';
 
@@ -117,7 +118,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                         ),
                         style: hankenText(size: 13.5, height: 1.55),
                       ),
-                      const SizedBox(height: 8),
+                      const SizedBox(height: OstinatoSpace.sm),
                       // DÜZELTME-2 (O-099, koordinatör hükmü 2026-08-12):
                       // "Nine upper-body landmarks" OKUMA iddiasıydı ve
                       // ölçüme uymuyordu — kamera DÖRT landmark okur (iki
@@ -142,7 +143,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                           color: OstinatoPalette.of(context).textMuted,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: OstinatoSpace.xs),
                       // İSİMLİ NETLEŞTİRME (koordinatör, 2026-08-06, M-F-287
                       // ikizi): "dokuz" sayısı figürün SOLID (canlı, kalça+
                       // omuz+boyun) beş noktasıyla YAN YANA okununca dar
@@ -166,19 +167,19 @@ class LessonScoredScreenRoute extends StatelessWidget {
                               'gövdenizi izler.',
                         ),
                         style: hankenText(
-                          size: 12,
+                          size: OstinatoType.caption,
                           color: OstinatoPalette.of(context).textFaint,
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: OstinatoSpace.lg),
               ],
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 18,
-                  vertical: 16,
+                  vertical: OstinatoSpace.lg,
                 ),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,
@@ -193,7 +194,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                     kicker(
                       localized(context, 'Before you start', 'Başlamadan önce'),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: OstinatoSpace.sm),
                     Text(
                       isGuide
                           ? localized(

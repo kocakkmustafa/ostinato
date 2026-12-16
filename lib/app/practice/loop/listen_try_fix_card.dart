@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
 import 'listen_try_fix.dart';
@@ -67,18 +68,18 @@ class ListenTryFixCard extends StatelessWidget {
               style: hankenText(size: 15, weight: FontWeight.w600),
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: OstinatoSpace.xs),
           Semantics(
             container: true,
             liveRegion: true,
             child: Text(
               body,
               key: const Key('listen-try-fix-body'),
-              style: hankenText(size: 14, height: 1.45),
+              style: hankenText(size: OstinatoType.body, height: 1.45),
             ),
           ),
           if (plan != null && plan.steps.length > 1) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             Text(
               '${uiText(context, ListenTryFixCopy.stepsLabel)}: '
               '${plan.steps.map((b) => '♩=$b').join(' → ')}',

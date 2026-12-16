@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../app_theme.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../practice/loop/reference_listen.dart';
 import '../ui_copy.dart';
@@ -98,7 +99,11 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
   Widget _title(BuildContext context, UiCopy copy, Key key) => Text(
     uiText(context, copy),
     key: key,
-    style: hankenText(size: 28, weight: FontWeight.w600, height: 1.12),
+    style: hankenText(
+      size: OstinatoType.display,
+      weight: FontWeight.w600,
+      height: 1.12,
+    ),
   );
 
   Widget _body(BuildContext context, UiCopy copy, {Key? key}) => Text(
@@ -382,7 +387,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         _gap(18),
         GlassCard(
           borderRadius: 18,
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(OstinatoSpace.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -432,7 +437,7 @@ class _ChoiceCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
             onTap: onTap,
             child: Ink(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.all(OstinatoSpace.lg),
               decoration: BoxDecoration(
                 color: p.controlSurface,
                 borderRadius: BorderRadius.circular(18),
@@ -455,7 +460,7 @@ class _ChoiceCard extends StatelessWidget {
                               weight: FontWeight.w600,
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: OstinatoSpace.xs),
                           Text(
                             body,
                             style: hankenText(

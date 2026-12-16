@@ -99,14 +99,14 @@ class _SessionTuningGateCardState extends State<SessionTuningGateCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           kicker(uiText(context, TunerCopy.gateKicker), color: p.guitar.ink),
-          const SizedBox(height: 8),
+          const SizedBox(height: OstinatoSpace.sm),
           Text(
             text,
             key: const Key('session-tuning-gate-text'),
             style: hankenText(size: 13.5, height: 1.45),
           ),
           if (state != SessionTuningGateState.tuned) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             Wrap(
               spacing: 8,
               runSpacing: 4,

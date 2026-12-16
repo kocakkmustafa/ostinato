@@ -9,6 +9,7 @@ import 'package:motion_account/motion_account.dart';
 
 import '../account_connection.dart';
 import '../app_locale.dart';
+import '../design/ostinato_tokens.dart';
 import 'audio_capture_channel.dart';
 import 'native_audio_arbiter_channel.dart';
 import 'practice_audio_lease.dart';
@@ -1182,7 +1183,7 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
             body: SafeArea(
               child: Center(
                 child: Padding(
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(OstinatoSpace.xl),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -1195,7 +1196,7 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
                         textAlign: TextAlign.center,
                       ),
                       if (_owner.nativeReplyPending) ...[
-                        const SizedBox(height: 12),
+                        const SizedBox(height: OstinatoSpace.md),
                         Text(
                           localized(
                             statusContext,
@@ -1205,7 +1206,7 @@ class _OstinatoAudioRootState extends State<OstinatoAudioRoot>
                           textAlign: TextAlign.center,
                         ),
                       ],
-                      const SizedBox(height: 16),
+                      const SizedBox(height: OstinatoSpace.lg),
                       FilledButton(
                         key: const Key('ostinato-audio-root-recover'),
                         onPressed: _owner.recovering

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../stage/stage_copy.dart';
 import '../../ui_copy.dart';
@@ -55,11 +56,17 @@ class PracticeMicStrip extends StatelessWidget {
         label: '$name ${c.countOf(m)}',
         child: ExcludeSemantics(
           child: Padding(
-            padding: EdgeInsetsDirectional.only(start: first ? 0 : 8),
+            padding: EdgeInsetsDirectional.only(
+              start: first ? 0 : OstinatoSpace.sm,
+            ),
             child: Text(
               '${style.symbol}${c.countOf(m)}',
               key: Key('practice-count-${m.name}'),
-              style: monoText(size: 13, color: style.color, letterSpacing: .2),
+              style: monoText(
+                size: OstinatoType.small,
+                color: style.color,
+                letterSpacing: .2,
+              ),
             ),
           ),
         ),
@@ -68,7 +75,7 @@ class PracticeMicStrip extends StatelessWidget {
 
     final meter = SizedBox(
       width: 46,
-      height: 16,
+      height: OstinatoSpace.lg,
       child: CustomPaint(
         painter: PracticeLevelBars(
           c.running ? c.hearing.meter : 0,
@@ -114,11 +121,20 @@ class PracticeMicStrip extends StatelessWidget {
     // left-to-right isolation in both layouts.
     if (MediaQuery.textScalerOf(context).scale(14) > 14 * 1.3 + 0.05) {
       return GlassCard(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: OstinatoSpace.md,
+          vertical: 10,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(children: [micIcon, const SizedBox(width: 8), meter]),
+            Row(
+              children: [
+                micIcon,
+                const SizedBox(width: OstinatoSpace.sm),
+                meter,
+              ],
+            ),
             const SizedBox(height: 6),
             labelText,
             if (!listeningOff)
@@ -143,15 +159,18 @@ class PracticeMicStrip extends StatelessWidget {
     }
 
     return GlassCard(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: OstinatoSpace.md,
+        vertical: 10,
+      ),
       child: Row(
         children: [
           micIcon,
-          const SizedBox(width: 8),
+          const SizedBox(width: OstinatoSpace.sm),
           meter,
-          const SizedBox(width: 8),
+          const SizedBox(width: OstinatoSpace.sm),
           Expanded(child: labelText),
-          if (!listeningOff) const SizedBox(width: 8),
+          if (!listeningOff) const SizedBox(width: OstinatoSpace.sm),
           // Each counter is a glyph and a number. In a right-to-left locale
           // the bidi algorithm put the glyph after the number ("0✓") and
           // mirrored the row; the group reads left to right everywhere.

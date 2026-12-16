@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../app_locale.dart';
+import 'ostinato_tokens.dart';
 
 /// OST-101 (DEN-AE-15): hareket tercihine saygılı "meşgul" göstergeleri ve süre
 /// yardımcısı. İşletim sistemi "hareketi azalt" (`disableAnimations`) derse
@@ -85,7 +86,7 @@ class OstinatoBusyBar extends StatelessWidget {
     return Semantics(
       label: _busyLabel(context),
       child: SizedBox(
-        height: 4,
+        height: OstinatoSpace.xs,
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: scheme.primary.withValues(alpha: .24),
@@ -96,7 +97,7 @@ class OstinatoBusyBar extends StatelessWidget {
               widthFactor: .4,
               child: ColoredBox(
                 color: scheme.primary,
-                child: const SizedBox(height: 4),
+                child: const SizedBox(height: OstinatoSpace.xs),
               ),
             ),
           ),

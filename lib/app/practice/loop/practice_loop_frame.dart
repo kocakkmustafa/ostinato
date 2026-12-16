@@ -1,4 +1,5 @@
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import 'practice_loop_chrome.dart';
 import 'practice_session_controller.dart';
 import 'package:flutter/material.dart';
@@ -119,12 +120,17 @@ class PracticeLoopBody extends StatelessWidget {
                     child: SingleChildScrollView(
                       // Reversed: if it ever scrolls, Play stays in view.
                       reverse: true,
-                      padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
+                      padding: const EdgeInsets.fromLTRB(
+                        OstinatoSpace.lg,
+                        2,
+                        OstinatoSpace.lg,
+                        6,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           safetyLine,
-                          const SizedBox(height: 4),
+                          const SizedBox(height: OstinatoSpace.xs),
                           primary,
                         ],
                       ),

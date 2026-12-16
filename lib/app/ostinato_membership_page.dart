@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'course_access.dart';
 import 'design/busy.dart';
+import 'design/ostinato_tokens.dart';
 import 'membership_copy.dart';
 import 'membership_purchase_hub.dart';
 import 'membership_resume.dart';
@@ -625,7 +626,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
           children: [
             if (_busy) const OstinatoBusyBar(),
             if (_conflict || _message != null) ...[
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Semantics(
                 liveRegion: true,
                 child: Text(
@@ -674,14 +675,14 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
                   key: const Key('ostinato-membership-free-scope'),
                 ),
               for (final offer in _offers) _offer(offer),
-              const SizedBox(height: 12),
+              const SizedBox(height: OstinatoSpace.md),
               Text(_text(MotionAccountString.autoRenewTerms)),
               if (_storeFamilyControls)
                 Text(_text(MotionAccountString.storeFamilyControlsNote)),
               if (_offers.any((offer) => offer.freeTrialDays != null))
                 Text(_text(MotionAccountString.trialRenewTerms)),
             ],
-            const SizedBox(height: 16),
+            const SizedBox(height: OstinatoSpace.lg),
             OutlinedButton(
               onPressed: _busy || (!_signedOut && !_sameUser) ? null : _restore,
               child: Text(_text(MotionAccountString.restorePurchases)),

@@ -443,7 +443,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                 final nextUnit = next?.unitId;
                 if (nextUnit != null) _expanded.add(nextUnit);
                 return ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+                  padding: const EdgeInsets.fromLTRB(
+                    OstinatoSpace.lg,
+                    10,
+                    OstinatoSpace.lg,
+                    OstinatoSpace.xl,
+                  ),
                   children: [
                     Row(
                       children: [
@@ -452,7 +457,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                           semanticLabel: localized(context, 'Back', 'Geri'),
                           onTap: () => Navigator.of(context).maybePop(),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: OstinatoSpace.md),
                         Expanded(
                           child: Text(
                             uiText(
@@ -467,14 +472,14 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: OstinatoSpace.sm),
                     Text(
                       uiText(
                         context,
                         _ear ? V1CourseCopy.earIntro : V1CourseCopy.intro,
                         values: V1CourseCopy.introValues(catalog),
                       ),
-                      style: hankenText(size: 13, height: 1.45),
+                      style: hankenText(size: OstinatoType.small, height: 1.45),
                     ),
                     if (snap.hasError)
                       Text(
@@ -487,7 +492,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                       ),
                     if (widget.paidFeaturesAvailable &&
                         v1FreeLevel(widget.course) != null) ...[
-                      const SizedBox(height: 8),
+                      const SizedBox(height: OstinatoSpace.sm),
                       Text(
                         uiText(
                           context,
@@ -495,12 +500,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                           values: {'v0': v1FreeLevel(widget.course)},
                         ),
                         key: const Key('v1-course-free-scope'),
-                        style: monoText(size: 12),
+                        style: monoText(size: OstinatoType.caption),
                       ),
                     ],
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     _setupCard(context),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: OstinatoSpace.sm),
                     FutureBuilder<_WeakCard>(
                       future: _weak,
                       builder: (context, weakSnap) {
@@ -508,7 +513,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                             weakSnap.data?.$1 ?? const <EarWeakPoint>[];
                         if (points.isEmpty) return const SizedBox.shrink();
                         return Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
+                          padding: const EdgeInsets.only(
+                            bottom: OstinatoSpace.sm,
+                          ),
                           child: EarWeakPointsCard(
                             points: points,
                             dueLessonIds: weakSnap.data!.$2,
@@ -567,7 +574,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     }
     return Padding(
       key: Key('v1-course-level-${level.level}'),
-      padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
+      padding: const EdgeInsets.fromLTRB(
+        OstinatoSpace.xs,
+        18,
+        OstinatoSpace.xs,
+        OstinatoSpace.sm,
+      ),
       child: Row(
         children: [
           Expanded(
@@ -586,7 +598,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               V1CourseCopy.levelProgress,
               values: {'v0': done, 'v1': total},
             ),
-            style: monoText(size: 12),
+            style: monoText(size: OstinatoType.caption),
           ),
         ],
       ),
@@ -642,7 +654,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       ),
     };
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
       child: GlassCard(
         padding: EdgeInsets.zero,
         child: Theme(
@@ -677,7 +689,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             children: [
               if (open == V1UnitOpen.openNotMeasured)
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  padding: const EdgeInsets.fromLTRB(
+                    OstinatoSpace.lg,
+                    0,
+                    OstinatoSpace.lg,
+                    OstinatoSpace.sm,
+                  ),
                   child: Text(
                     uiText(context, V1CourseCopy.notMeasuredNote),
                     style: hankenText(
@@ -814,7 +831,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               uiText(context, _chip(lesson)),
               key: Key('v1-course-chip-${lesson.id}'),
               style: hankenText(
-                size: 12,
+                size: OstinatoType.caption,
                 color: lesson.availability == V1LessonAvailability.measured
                     ? palette.success
                     : palette.textMuted,
@@ -836,7 +853,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               _nextChip(context, lesson),
-              const SizedBox(height: 4),
+              const SizedBox(height: OstinatoSpace.xs),
               _membershipMark(context, lesson.id),
             ],
           ),
@@ -878,7 +895,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         const SizedBox(width: 3),
         Text(
           uiText(context, V1PaywallCopy.membershipMark),
-          style: monoText(size: 12, color: palette.textMuted),
+          style: monoText(size: OstinatoType.caption, color: palette.textMuted),
         ),
       ],
     );
@@ -891,7 +908,10 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       child: ExcludeSemantics(
         child: Container(
           key: Key('v1-course-next-${lesson.id}'),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          padding: const EdgeInsets.symmetric(
+            horizontal: 10,
+            vertical: OstinatoSpace.xs,
+          ),
           decoration: BoxDecoration(
             // The hue's chip/ink pair (contrast-checked in both themes).
             color: palette.guitar.chip,
@@ -901,7 +921,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
           child: Text(
             uiText(context, V1CourseCopy.nextChip),
             style: hankenText(
-              size: 12,
+              size: OstinatoType.caption,
               weight: FontWeight.w600,
               color: palette.guitar.ink,
             ),

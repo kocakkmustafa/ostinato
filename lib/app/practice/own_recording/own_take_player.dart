@@ -6,6 +6,7 @@ import 'package:video_player/video_player.dart';
 
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../ui_copy.dart';
 import 'own_recording.dart';
 import 'own_recording_copy.dart';
@@ -23,7 +24,7 @@ class OwnTakeSection extends StatelessWidget {
       final take = recorder.take;
       if (take == null) return const SizedBox.shrink();
       return Padding(
-        padding: const EdgeInsets.only(top: 12),
+        padding: const EdgeInsets.only(top: OstinatoSpace.md),
         child: _OwnTakePlayer(key: ValueKey(take.path), take: take),
       );
     },
@@ -95,7 +96,7 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
     final palette = OstinatoPalette.of(context);
     return Container(
       key: const Key('own-take'),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(OstinatoSpace.lg),
       decoration: BoxDecoration(
         color: palette.controlSurface,
         borderRadius: BorderRadius.circular(18),
@@ -116,14 +117,14 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
               ),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: OstinatoSpace.sm),
           Text(
             uiText(
               context,
               _failed ? OwnRecordingCopy.playFailed : OwnRecordingCopy.takeNote,
             ),
             style: hankenText(
-              size: 12,
+              size: OstinatoType.caption,
               color: _failed ? palette.warnInk : palette.textMuted,
             ),
           ),

@@ -5,6 +5,7 @@ import '../../bidi_notation.dart';
 import '../../course/ear_weak_points.dart';
 import '../../course/ear_weak_points_copy.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
 import 'ear_review_due.dart';
@@ -58,7 +59,11 @@ class EarWeakPointsCard extends StatelessWidget {
           const SizedBox(height: 10),
           Text(
             uiText(context, EarWeakPointsCopy.note),
-            style: hankenText(size: 12, height: 1.4, color: palette.textMuted),
+            style: hankenText(
+              size: OstinatoType.caption,
+              height: 1.4,
+              color: palette.textMuted,
+            ),
           ),
         ],
       ),
@@ -84,14 +89,14 @@ class EarWeakPointsCard extends StatelessWidget {
             EarWeakPointsCopy.row,
             values: {'v0': title, 'v1': p.matched, 'v2': p.firstTries},
           ),
-          style: hankenText(size: 14, height: 1.4),
+          style: hankenText(size: OstinatoType.body, height: 1.4),
         ),
         if (dueLessonIds.contains(p.lessonId))
           Text(
             uiText(context, EarReviewDueCopy.due),
             key: Key('ear-weak-due-${p.lessonId}'),
             style: hankenText(
-              size: 12,
+              size: OstinatoType.caption,
               height: 1.4,
               color: OstinatoPalette.of(context).textMuted,
             ),

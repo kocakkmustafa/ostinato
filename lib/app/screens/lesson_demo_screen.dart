@@ -1,10 +1,12 @@
 import '../app_theme.dart';
+
 import 'package:flutter/material.dart';
 
 import '../content.dart';
 import '../app_locale.dart';
 import '../catalog_copy_tr.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 
 /// Historical teacher-reference notes. This page has no camera input and
@@ -45,7 +47,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: hue.chip,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.sm),
                 ),
                 child: Text(
                   localized(
@@ -88,7 +90,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   gradient: hue.gradient,
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.xl),
                   border: Border.all(
                     color: OstinatoPalette.of(context).glassBorder,
                   ),
@@ -135,16 +137,20 @@ class LessonDemoScreenRoute extends StatelessWidget {
                                       child: Text(
                                         '${appInteger(context, 0)}°',
                                         key: const Key('demo-scale-min'),
-                                        style: monoText(size: 12),
+                                        style: monoText(
+                                          size: OstinatoType.caption,
+                                        ),
                                       ),
                                     ),
-                                    const SizedBox(width: 12),
+                                    const SizedBox(width: OstinatoSpace.md),
                                     Expanded(
                                       child: Text(
                                         '${appInteger(context, 120)}°',
                                         key: const Key('demo-scale-max'),
                                         textAlign: TextAlign.end,
-                                        style: monoText(size: 12),
+                                        style: monoText(
+                                          size: OstinatoType.caption,
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -155,7 +161,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                                   '${appDecimal(context, arm.highDeg, 0)}°',
                                   key: const Key('demo-range-value'),
                                   textAlign: TextAlign.center,
-                                  style: monoText(size: 12),
+                                  style: monoText(size: OstinatoType.caption),
                                 ),
                               ],
                             ),
@@ -175,7 +181,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: OstinatoSpace.lg),
               GlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -187,7 +193,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                         'Bu aralık neden hedef değil',
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: OstinatoSpace.sm),
                     Text(
                       catalogCopy(
                         context,
@@ -196,9 +202,9 @@ class LessonDemoScreenRoute extends StatelessWidget {
                       ),
                       style: hankenText(size: 13.5, height: 1.55),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     const Divider(height: 1),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     kicker(
                       localized(
                         context,
@@ -206,7 +212,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                         'Hangi araştırma gerekir',
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: OstinatoSpace.sm),
                     Text(
                       catalogCopy(
                         context,
@@ -215,9 +221,9 @@ class LessonDemoScreenRoute extends StatelessWidget {
                       ),
                       style: hankenText(size: 13.5, height: 1.55),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     const Divider(height: 1),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: OstinatoSpace.md),
                     kicker(
                       localized(
                         context,
@@ -225,7 +231,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                         'Bu sayfa ne sunuyor',
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: OstinatoSpace.sm),
                     Text(
                       catalogCopy(
                         context,
@@ -239,10 +245,10 @@ class LessonDemoScreenRoute extends StatelessWidget {
               ),
               const SizedBox(height: 18),
               Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(OstinatoSpace.lg),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.lg),
                 ),
                 // PLACEHOLDER(data): yalnız statik kayıtlı referans aralığı.
                 // Kamera kapalıdır; kullanıcıya ait ölçüm veya imleyici yoktur.

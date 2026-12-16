@@ -256,7 +256,9 @@ class _GlassLayerState extends State<GlassLayer> {
         budget.lowHardware ||
         !budget.holdsBlur(this);
     final instant = MediaQuery.disableAnimationsOf(context);
-    const radius = BorderRadius.vertical(top: Radius.circular(22));
+    const radius = BorderRadius.vertical(
+      top: Radius.circular(OstinatoRadius.xl),
+    );
     final surface = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,

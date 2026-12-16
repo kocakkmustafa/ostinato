@@ -4,6 +4,7 @@ import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../design/busy.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import 'metronome.dart';
 
 /// F2.2 visual beat: one dot per beat of the bar, the current one filled and
@@ -52,7 +53,7 @@ class MetronomeBeatView extends StatelessWidget {
                   '${state.countInRemaining}',
                   key: const Key('metronome-count-in'),
                   style: hankenText(
-                    size: 22,
+                    size: OstinatoType.heading,
                     weight: FontWeight.w600,
                     color: palette.ink,
                   ),
