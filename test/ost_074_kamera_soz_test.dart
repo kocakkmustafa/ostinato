@@ -114,6 +114,28 @@ void main() {
       expect(l10nMessages('en')['b326a0ea47f95335'], V1HomeCopy.cameraBody.$1);
     });
   });
+
+  group('content/ui mirror of the camera lesson copy', () {
+    // The mirror also carries an Indonesian line per entry (its "id" field);
+    // it has to follow the catalog, not the old sentence.
+    test('camera-lesson.json makes no "not recorded or sent" claim', () {
+      final text = File('content/ui/camera-lesson.json').readAsStringSync();
+      const banned = <String>[
+        'not recorded or sent',
+        'stays on this device',
+        'kaydedilmez',
+        'gönderilmez',
+        'tidak direkam',
+        'tidak dikirim',
+      ];
+      for (final p in banned) {
+        expect(text, isNot(contains(p)), reason: p);
+      }
+      expect(text, contains(l10nMessages('id')['98a7ccc4b744f47b']!));
+      expect(text, contains(CameraLessonCopy.intro.$1));
+      expect(text, contains(CameraLessonCopy.mirrorIntro.$1));
+    });
+  });
 }
 
 typedef UiCopyPair = (String, String);
