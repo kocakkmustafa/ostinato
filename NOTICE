@@ -403,12 +403,15 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - **Poz modeli `pose_landmarker_full` (float16, sürüm 1)** — `assets/models/pose_landmarker_full.v1.task`.
   - Kaynak: https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task
   - Erişim tarihi: 2026-12-02 · SHA-256: `5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1`
-  - **Model dosyasının lisansı resmî Google kaynağından doğrulanmadı.** Resmî MediaPipe belgeleri model
-    dosyası için lisans yazmaz; model kartı (BlazePose GHUM 3D) PDF'i okunamadı; yalnız üçüncü taraf bir
-    Hugging Face yansısı `apache-2.0` yazıyor. Bu yüzden Apache-2.0 olduğu **varsayılmaz**.
-    Doğrulama yolu: resmî model kartı (https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf)
-    ve Google'ın yazılı teyidi; hukuk incelemesi OST-018/F-6'dadır. İstisna `tools/license_policy.v1.json`
-    içinde gerekçe ve tarihle kayıtlıdır.
+  - **Poz işaret noktası modeli: Apache-2.0** (Google'ın model kartına göre). Kaynak: "Model Card BlazePose
+    GHUM 3D" (yazar Google, 16 Nisan 2021; lite, full ve heavy sürümlerini kapsar; "Licensed under Apache
+    License, Version 2.0"): https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf
+    Kart 2026-12-16'da okundu (iki ayrı okuma). Apache-2.0 metni: yukarıdaki Apache-2.0 grubu ve uygulama içi
+    Lisanslar sayfası (`com.google.mediapipe:tasks-vision` girdisi).
+  - **Doğrulanmayan:** `.task` paketinin içindeki kişi algılayıcı alt modelin lisansı (kendi kartı okunmadı);
+    Google'ın yazılı teyidi yok. Hukuk incelemesi OST-018/F-6'dadır. `tools/license_policy.v1.json` içindeki
+    istisna kaydı 2026-12-02 tarihli eski gerekçeyi ("doğrulanamadı") taşımayı sürdürür; o dosya bu
+    değişiklikte güncellenmedi.
 
 ### Yazı tipleri (SIL Open Font License 1.1)
 
