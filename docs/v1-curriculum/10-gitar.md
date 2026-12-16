@@ -189,7 +189,7 @@
 
 ---
 
-## S3 — Stiller (65)
+## S3 — Stiller (66)
 
 ### M10 Power chord ve palm mute / Power chords and palm mute (13)
 
@@ -245,7 +245,7 @@
 | gtr-s3-m12-12 | Sixteen-bar fingerstyle piece / On altı ölçülük parmak stili parça | Kalıp, bas ve melodiyi birleştirir | Özgün 16 ölçü · ♩=66 · geçiş | M! | A2+A3 | — | R: j.fingerstyle.finger_arrangement |
 | gtr-s3-m12-13 | Pinch over alternating bass / Değişen bas üstünde çimdik | C ve G üzerinde başparmak kök ile beşliyi değiştirirken 1. ve 3. vuruşta çimdik çalar, ♩=60'ta. | Dört ölçüyü klikle dörtlük çal: 1. ve 3. vuruşta çimdik (kök ve 1. tel, sonra beşli ve 1. tel), 2. ve 4. vuruşta i. İki ölçü C, sonra iki ölçü G. ♩=50'de başla, ♩=60'a çık. Dizideki eğik çizgi birlikte çekilen iki notayı gösterir. | M | A2+A3+A4 | KL | — |
 
-### M13 12-bar blues ve shuffle / 12-bar blues and shuffle (12)
+### M13 12-bar blues ve shuffle / 12-bar blues and shuffle (13)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -261,6 +261,7 @@
 | gtr-s3-m13-10 | Slow blues in twelve-eight / 12/8'de yavaş blues | 12/8 hissini korur | 12 ölçü · ♩.=50 | M | A3+A4 | SE | — |
 | gtr-s3-m13-11 | Blues checkpoint / Blues geçişi | Eşlik ve lead'i bir chorus'ta birleştirir | 12 ölçü eşlik + 12 ölçü lead · ♩=90 shuffle · geçiş | M! | A2+A3+A4 | SE | V: j.independent.melody_final |
 | gtr-s3-m13-12 | Twelve bars in E / E'de on iki ölçü | E'deki 12 ölçülük blues'ta herhangi bir ölçünün akorunu ve üç akor satırını söyler. | Ekranda 6 soruyu yanıtla: numaralı ölçünün akorunu söyle ya da numaralı satırın akor dizisini seç. | D | A0 | — | — |
+| gtr-s3-m13-13 | Boogie with the quick change / Hızlı IV'lü boogie | 2. ölçüde D'ye geçen hızlı IV ile boogie kalıbını 12 ölçü boyunca ♩=80'de çalar. | 12 ölçüyü eşlikle çal: çizelgeye göre A, D ya da E'de boogie kalıbı, 2. ölçüde D'ye hızlı IV geçişiyle, swing'li sekizliklerle. ♩=70'te başla, ♩=80'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
 
 ### M14 7'li akorlar ve armoni / Seventh chords and harmony (13)
 

@@ -454,8 +454,8 @@ void main() {
     // OST-074 step A wave 2: the strumming mirror rehearsal adds 2 new pairs (intro with {v0}, live line): 11619 + 2 = 11621.
     // OST-074 r3: three rehearsal lines (time up, denied, unavailable) add 3 new pairs: 11621 + 3 = 11624.
     // OST-074 #416 follow-ups: the "I can't see." fix and the hands fix are replaced one for one (2 out, 2 in): 11624 - 2 + 2 = 11624.
-    // YENİ-25 wave 4 (13th guitar lessons, S3 m10-m13): new pairs added to the table: 11624 + 31 = 11655.
-    expect(appMessageIds, hasLength(11655));
+    // YENİ-25 wave 4 (13th guitar lessons, S3 m10-m13): new pairs added to the table: 11624 + 41 = 11665.
+    expect(appMessageIds, hasLength(11665));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

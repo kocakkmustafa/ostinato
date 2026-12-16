@@ -1,15 +1,15 @@
 {
   "lessons": {
-    "gtr": 266,
+    "gtr": 267,
     "voc": 240,
     "pno": 160,
     "ear": 67,
-    "total": 733
+    "total": 734
   },
-  "studentPath": 714,
-  "shippableWithoutEngine": 659,
+  "studentPath": 715,
+  "shippableWithoutEngine": 660,
   "fallback": {
-    "selfCheck": 558,
+    "selfCheck": 559,
     "noEngine": 82,
     "camera": 5,
     "experimental": 14,
@@ -45,18 +45,18 @@
       "total": 128
     },
     "A3": {
-      "gtr": 185,
+      "gtr": 186,
       "voc": 130,
       "pno": 124,
       "ear": 19,
-      "total": 458
+      "total": 459
     },
     "A4": {
-      "gtr": 101,
+      "gtr": 102,
       "voc": 0,
       "pno": 0,
       "ear": 0,
-      "total": 101
+      "total": 102
     },
     "A5": {
       "gtr": 8,
@@ -117,11 +117,11 @@
       "total": 136
     },
     "A4": {
-      "gtr": 100,
+      "gtr": 101,
       "voc": 0,
       "pno": 0,
       "ear": 0,
-      "total": 100
+      "total": 101
     },
     "A5": {
       "gtr": 8,
@@ -182,32 +182,32 @@
       "total": 243
     },
     "A4": {
-      "gtr": 258,
+      "gtr": 259,
       "voc": 27,
       "pno": 8,
       "ear": 50,
-      "total": 343
+      "total": 344
     },
     "A5": {
-      "gtr": 266,
+      "gtr": 267,
       "voc": 240,
       "pno": 8,
       "ear": 67,
-      "total": 581
+      "total": 582
     },
     "A6": {
-      "gtr": 266,
+      "gtr": 267,
       "voc": 240,
       "pno": 144,
       "ear": 67,
-      "total": 717
+      "total": 718
     },
     "A6p": {
-      "gtr": 266,
+      "gtr": 267,
       "voc": 240,
       "pno": 160,
       "ear": 67,
-      "total": 733
+      "total": 734
     }
   }
 }
