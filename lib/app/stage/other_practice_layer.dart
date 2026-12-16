@@ -129,7 +129,7 @@ class OtherPracticeLayer extends StatelessWidget {
                       Expanded(
                         child: Text(
                           label,
-                          style: hankenText(size: 15, weight: FontWeight.w500),
+                          style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w500),
                         ),
                       ),
                       const Icon(Icons.chevron_right),

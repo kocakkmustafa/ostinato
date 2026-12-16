@@ -386,7 +386,7 @@ class GlassIconButton extends StatelessWidget {
                     child: Text(
                       glyph,
                       style: hankenText(
-                        size: 17,
+                        size: OstinatoType.leadPlus,
                         color: onTap == null
                             ? OstinatoPalette.of(context).disabledForeground
                             : OstinatoPalette.of(context).inkSoft,

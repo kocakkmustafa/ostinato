@@ -397,7 +397,7 @@ class DrillScreenState extends State<DrillScreen> {
             child: Text(
               _label(context, q, q.options[i]),
               style: hankenText(
-                size: 15,
+                size: OstinatoType.bodyPlus,
                 color: answered && !isExpected && !isChosen
                     ? palette.textMuted
                     : palette.textBody,
@@ -422,7 +422,7 @@ class DrillScreenState extends State<DrillScreen> {
       children: [
         Text(
           uiText(context, DrillCopy.resultTitle),
-          style: hankenText(size: 20, weight: FontWeight.w600),
+          style: hankenText(size: OstinatoType.titlePlus, weight: FontWeight.w600),
         ),
         const SizedBox(height: 10),
         Text(
@@ -432,7 +432,7 @@ class DrillScreenState extends State<DrillScreen> {
             values: {'v0': _s.matched, 'v1': _s.total, 'v2': _s.needed},
           ),
           key: const Key('drill-score'),
-          style: hankenText(size: 15, height: 1.4),
+          style: hankenText(size: OstinatoType.bodyPlus, height: 1.4),
         ),
         const SizedBox(height: OstinatoSpace.sm),
         Text(
