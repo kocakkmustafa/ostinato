@@ -18,7 +18,7 @@
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | gtr-s1-m01-01 | Parts and strings / Bölümler ve teller | Gitarın bölümlerini, tel numaralarını ve adlarını eşleştirir | Ekranda tel/parça eşleştirme, 8 soru · ≥7/8 | D | A0 | — | R: j.start.parts |
-| gtr-s1-m01-02 | A comfortable sitting position / Rahat oturuş | Oturuşu, gitar açısını ve ayak desteğini kurar | Kamera: gövde hizası ve gitar açısı 60 sn, uyarı var puan yok · Ö kontrol listesi | K | A7 | — | V: j.start.setup + f.camera_space, f.posture, f.foot_support, f.light_and_frame |
+| gtr-s1-m01-02 | A comfortable sitting position / Rahat oturuş | Oturuşu, gitar açısını ve ayak desteğini kurar | Kamera: gövde eğimi ipucu 60 sn, uyarı var puan yok · Ö kontrol listesi | K | A7 | — | V: j.start.setup + f.camera_space, f.posture, f.foot_support, f.light_and_frame |
 | gtr-s1-m01-03 | Pick and fretting hand / Pena ve sol el | Pena tutuşunu ve sol el parmak numaralarını uygular | Kamera: el konumu 30 sn · parmak numarası D (6 soru) | K+D | A7 | — | V: f.arms |
 | gtr-s1-m01-04 | Standard tuning with the tuner / Akort aletiyle standart akort | Altı teli E2 A2 D3 G3 B3 E4'e akort eder | 6 tel sırayla, her tel ≥1 sn kararlı ±5 c | M! | A1 | — | V: j.start.tuning |
 | gtr-s1-m01-05 | Checking tuning by ear / Kulakla akort kontrolü | 5. perde yöntemiyle iki teli karşılaştırıp vuruyu duyar | 5 tel çifti (5./4. perde unison), akort aleti ±10 c doğrular | M | A1 | DR | — |
