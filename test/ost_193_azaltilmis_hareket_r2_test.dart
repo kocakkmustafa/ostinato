@@ -69,6 +69,23 @@ void main() {
     }
   });
 
+  // İstisna dosya bütünüyle muaf değildir: içindeki her hareket kurgusunun
+  // bir motionDuration çağrısı olmalı. İstisna dosyaya korumasız yeni bir
+  // animasyon eklenirse bu test kırmızı olur (#410 sonrası daraltma).
+  test('kaynak: istisna dosyada her hareket motionDuration ile korunur', () {
+    for (final p in _allowed) {
+      final code = _code(File(p));
+      final motions = _motion.allMatches(code).length;
+      final guards = 'motionDuration('.allMatches(code).length;
+      expect(motions, greaterThan(0), reason: '$p: istisna artık gereksiz');
+      expect(
+        guards,
+        greaterThanOrEqualTo(motions),
+        reason: '$p: $motions hareket, $guards koruma',
+      );
+    }
+  });
+
   test('kaynak: ensureVisible süresiz çağrılır (anında kaydırma)', () {
     for (final f in _files()) {
       final code = _code(f);
