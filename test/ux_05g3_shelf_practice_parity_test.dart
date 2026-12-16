@@ -31,6 +31,7 @@ import 'package:ostinato/app/stage/ghost_policy.dart';
 import 'package:ostinato/app/stage/ghost_store.dart';
 
 import 'support/practice_host.dart';
+import 'support/slow_disk.dart' show waitFor;
 import 'support/ux_05g_rig.dart';
 
 const _previewTr = 'Başlamadan 3 sn nota';
@@ -828,9 +829,13 @@ void main() {
       expect(_previewText, findsOneWidget);
       expect(find.byKey(const Key('stage-shelf-toggle')), findsNothing);
       await t.pumpWidget(host('b'));
-      for (var i = 0; i < 8; i++) {
-        await t.pump(const Duration(milliseconds: 100));
-      }
+      // The rebuilt stage re-reads its stores; wait for the loaded screen
+      // (a condition, bounded) instead of a fixed number of rounds.
+      await waitFor(
+        t,
+        find.byKey(const Key('practice-start')),
+        what: 'the practice screen rebuilt after the account change',
+      );
       expect(find.byKey(const Key('practice-start')), findsOneWidget);
       expect(
         find.byKey(const Key('stage-shelf-toggle')),
