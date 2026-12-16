@@ -11,8 +11,9 @@ import 'third_party_notices.g.dart';
 /// (`third_party_notices.g.dart`, SBOM'dan üretilir), paketlenmiş yazı tipleri
 /// (OFL §2: metin dosyayla birlikte dağıtılır) ve poz modeli.
 ///
-/// Hukuki görüş değildir; envanterdir. Model dosyasının lisansı resmî Google
-/// kaynağından DOĞRULANMADI — metin bunu açıkça söyler, Apache-2.0 varsaymaz.
+/// Hukuki görüş değildir; envanterdir. Poz işaret noktası modeli Google'ın
+/// model kartına göre Apache-2.0'dır; `.task` içindeki algılayıcı alt modelin
+/// kartı DOĞRULANMADI — metin bunu açıkça söyler.
 const String ostinatoLicensesAppName = 'Ostinato';
 
 /// Dile bağlı olmayan telif satırı (marka + yıl).
@@ -35,8 +36,16 @@ const String _modelNotice =
     'Source: https://storage.googleapis.com/mediapipe-models/pose_landmarker/'
     'pose_landmarker_full/float16/1/pose_landmarker_full.task\n'
     'SHA-256: 5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1\n\n'
-    'The license of this model file could not be verified from an official '
-    'Google source. It is not assumed to be Apache-2.0.';
+    'The pose landmark model is covered by Google\'s model card '
+    '"Model Card BlazePose GHUM 3D" (authors: Google, 16 April 2021; covers '
+    'lite, full and heavy), which states it is licensed under the Apache '
+    'License, Version 2.0.\n'
+    'Model card: https://storage.googleapis.com/mediapipe-assets/'
+    'Model%20Card%20BlazePose%20GHUM%203D.pdf\n'
+    'The Apache License 2.0 text is shown on this page under '
+    'com.google.mediapipe:tasks-vision.\n\n'
+    'The license of the person detector sub-model bundled inside the .task '
+    'file has not been verified: its own model card has not been read.';
 
 bool _registered = false;
 
