@@ -16,26 +16,17 @@ abstract final class V1HomeCopy {
     'To pass a lesson, at least 80% of its notes need to be correct; then the next lesson opens. The first lessons of each course are free; later lessons need an Ostinato or Motion+ subscription.',
     'Bir dersi geçmek için notaların en az %80’i doğru olmalı; o zaman sıradaki ders açılır. Her kursun ilk dersleri ücretsizdir; sonraki dersler Ostinato veya Motion+ aboneliği gerektirir.',
   );
-  static const UiCopy micTitle = (
-    'Microphone',
-    'Mikrofon',
-  );
+  static const UiCopy micTitle = ('Microphone', 'Mikrofon');
   static const UiCopy micBody = (
     'In measured practice the microphone listens to the notes you play and the rhythms you clap. Audio is processed on this device and is not sent. What you play is not recorded unless you turn on listening back to your own recording; then it is kept only in this device\'s temporary storage and deleted when you leave the lesson or the app, or the next time the app opens after an unexpected close. We ask for permission at your first measured lesson. Without it you can still read the lessons and use the self-checks.',
     'Ölçülü pratikte mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Ses bu cihazda işlenir; gönderilmez. Kendi kaydını dinleme seçeneğini açmadıkça çaldığın kaydedilmez; açarsan kayıt yalnız bu cihazın geçici alanında tutulur, dersten ya da uygulamadan çıkınca silinir, uygulama beklenmedik biçimde kapanırsa bir sonraki açılışta silinir. İzni ilk ölçülü derste isteriz. Vermezsen dersleri okuyup öz-kontrolle çalışabilirsin.',
   );
-  static const UiCopy cameraTitle = (
-    'Camera',
-    'Kamera',
-  );
+  static const UiCopy cameraTitle = ('Camera', 'Kamera');
   static const UiCopy cameraBody = (
-    'The camera is used only in a few setup lessons, to look at posture and hand position. We ask for permission in that lesson. Video is processed on this device; it is not recorded or sent. All other lessons work without the camera.',
-    'Kamera yalnız birkaç kurulum dersinde, duruşa ve el konumuna bakmak için kullanılır. İzni o derste isteriz. Görüntü cihazda işlenir; kaydedilmez, gönderilmez. Diğer dersler kamerasız çalışır.',
+    'The camera is used only in a few setup lessons, to look at posture and hand position. We ask for permission in that lesson. Video is processed on this device. All other lessons work without the camera.',
+    'Kamera yalnız birkaç kurulum dersinde, duruşa ve el konumuna bakmak için kullanılır. İzni o derste isteriz. Görüntü cihazda işlenir. Diğer dersler kamerasız çalışır.',
   );
-  static const UiCopy progressTitle = (
-    'Your progress',
-    'İlerlemen',
-  );
+  static const UiCopy progressTitle = ('Your progress', 'İlerlemen');
   static const UiCopy progressBody = (
     'Your lesson results, streak and weekly goal are kept on this device. If you sign in to a Motion account and agree, they sync to your account so you can continue on another device.',
     'Ders sonuçların, serin ve haftalık hedefin bu cihazda tutulur. Motion hesabına giriş yapıp onay verirsen hesabına eşitlenir ve başka cihazda devam edebilirsin.',

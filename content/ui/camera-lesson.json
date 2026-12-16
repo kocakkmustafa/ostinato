@@ -7,9 +7,9 @@
       "tr": "Kamera ipucu"
     },
     {
-      "id": "Selama kamu menahan posisi, kamera bisa memberi petunjuk seberapa jauh tubuh bagian atasmu condong. Kamera tidak memberi nilai. Gambar diproses di perangkat ini; tidak direkam dan tidak dikirim.",
-      "en": "While you hold the position, the camera can give a hint about how far your upper body leans. It gives no score. The image is processed on this device; it is not recorded or sent.",
-      "tr": "Konumu korurken kamera, gövdenin ne kadar eğildiğine dair ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir; kaydedilmez, gönderilmez."
+      "id": "Selama kamu menahan posisi, kamera bisa memberi petunjuk seberapa jauh tubuh bagian atasmu condong. Kamera tidak memberi nilai. Gambar diproses di perangkat ini.",
+      "en": "While you hold the position, the camera can give a hint about how far your upper body leans. It gives no score. The image is processed on this device.",
+      "tr": "Konumu korurken kamera, gövdenin ne kadar eğildiğine dair ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir."
     },
     {
       "id": "Mulai dengan kamera",
@@ -83,8 +83,8 @@
     },
     {
       "id": "mirrorIntro",
-      "en": "While you hold the position, the front camera shows your hands like a mirror. It gives no hint and no score. The image stays on this device; it is not recorded or sent.",
-      "tr": "Konumu korurken ön kamera ellerini ayna gibi gösterir. İpucu da puan da vermez. Görüntü bu cihazda kalır; kaydedilmez, gönderilmez."
+      "en": "While you hold the position, the front camera shows your hands like a mirror. It gives no hint and no score. The image is processed on this device.",
+      "tr": "Konumu korurken ön kamera ellerini ayna gibi gösterir. İpucu da puan da vermez. Görüntü bu cihazda işlenir."
     },
     {
       "id": "mirrorStart",
