@@ -1,6 +1,5 @@
 import '../app_appearance_picker.dart';
 import '../app_theme.dart';
-
 import 'dart:async';
 import 'dart:io' show Directory;
 
@@ -18,6 +17,10 @@ import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../licenses/ostinato_licenses.dart';
 import '../course/ear_weak_points_store.dart';
+import '../crash_report/crash_report_restriction.dart';
+import '../crash_report/crash_report_setting_card.dart';
+import '../crash_report/stored_crash_report_consent.dart';
+import '../ostinato_release_policy.dart';
 import '../practice/display/practice_display_copy.dart';
 import '../practice/display/practice_display_preferences.dart';
 import '../practice/loop/practice_progress_store.dart';
@@ -25,11 +28,7 @@ import '../practice/own_recording/own_recording_copy.dart';
 import '../practice/setup/mic_health_copy.dart';
 import '../practice/setup/mic_health_screen.dart';
 import '../practice/own_recording/own_recording_preference.dart';
-import '../crash_report/crash_report_restriction.dart';
-import '../crash_report/crash_report_setting_card.dart';
-import '../crash_report/stored_crash_report_consent.dart';
 import '../device_accuracy_copy.dart';
-import '../ostinato_release_policy.dart';
 import '../ui_copy.dart';
 import 'settings_copy.dart';
 import 'v1_home_copy.dart';

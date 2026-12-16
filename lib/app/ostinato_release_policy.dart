@@ -120,7 +120,14 @@ const bool ostinatoParentalConsentEnabled = false;
 /// OST-007: opens only together with a real crash-report sender, an endpoint
 /// and the founder's word. While false the settings row for crash reports is
 /// hidden and the consent answers no, so nothing is asked and nothing is sent.
-/// Before it opens, both store privacy panels must declare crash data.
+/// Before this opens:
+/// - a real sender and endpoint exist;
+/// - the founder has given his word;
+/// - both store privacy panels declare crash data;
+/// - the settings copy is read again against what the receiving side keeps;
+/// - it is decided whether the stored choice is cleared on sign-out and
+///   account change (today it is a device setting, deleted on account
+///   deletion only).
 /// Rollback: leave this false (or revert the PR); the stored choice is only a
 /// yes/no on the device.
 const bool ostinatoCrashReportSenderConfigured = false;

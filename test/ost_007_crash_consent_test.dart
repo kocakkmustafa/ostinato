@@ -107,11 +107,27 @@ void main() {
       // A path whose parent is a file cannot be read either.
       File('${tmp.path}/plain').writeAsStringSync('x');
       expect(
-        await FileCrashReportConsent(directory: Directory('${tmp.path}/plain'))
-            .granted(),
+        await FileCrashReportConsent(
+          directory: Directory('${tmp.path}/plain'),
+        ).granted(),
         isFalse,
       );
     });
+
+    test(
+      'an existing but unreadable file answers no and never throws',
+      () async {
+        await FileCrashReportConsent(directory: tmp).write(true);
+        Process.runSync('chmod', ['000', file().path]);
+        addTearDown(() => Process.runSync('chmod', ['644', file().path]));
+        expect(await FileCrashReportConsent(directory: tmp).granted(), isFalse);
+      },
+      skip:
+          Platform.isWindows ||
+              Process.runSync('id', ['-u']).stdout.toString().trim() == '0'
+          ? 'a superuser reads a mode-000 file'
+          : false,
+    );
 
     test('the file holds only schemaVersion and granted', () async {
       await FileCrashReportConsent(directory: tmp).write(true);
@@ -151,6 +167,22 @@ void main() {
     test('the flag is closed in this release', () {
       expect(ostinatoCrashReportSenderConfigured, isFalse);
     });
+
+    test(
+      'default flag (as main.dart uses it): denied and no-network',
+      () async {
+        final r = buildReleaseCrashReporter(
+          storedConsent: _MemoryChoice(true),
+          isRestricted: () async => false,
+          appVersion: '2.0.0',
+          platform: 'ios',
+          deviceToken: 'a' * 32,
+        );
+        expect(await r.consent.granted(), isFalse);
+        expect(r.consent, isA<DeniedCrashReportConsent>());
+        expect(r.sender, isA<NoNetworkCrashReportSender>());
+      },
+    );
 
     test('flag false: consent answers no even if a yes is stored', () async {
       final r = buildReleaseCrashReporter(
@@ -218,11 +250,19 @@ void main() {
         ContentRepositoryScope(
           repo: repo,
           cueText: cues,
-          child: const MaterialApp(home: SettingsScreen()),
+          child: MaterialApp(
+            home: SettingsScreen(
+              crashReportChoice: _MemoryChoice(true),
+              crashReportRestricted: () async => false,
+            ),
+          ),
         ),
       );
-      await t.pump();
-      await t.pump();
+      await t.pumpAndSettle();
+      expect(
+        const SettingsScreen().crashReportRowVisible,
+        ostinatoCrashReportSenderConfigured,
+      );
       expect(row(), findsNothing);
     });
 
@@ -344,6 +384,17 @@ void main() {
           expect(messages[id], isA<String>(), reason: '$tag ${pair.$1}');
           expect((messages[id] as String).trim(), isNotEmpty);
         }
+      }
+    });
+
+    test('the title names Yula Lab in every language', () {
+      for (final tag in supportedLanguageTags) {
+        final id = appMessageIds[CrashReportCopy.settingTitle];
+        expect(
+          l10nMessages(tag)[id] as String,
+          contains('Yula Lab'),
+          reason: tag,
+        );
       }
     });
 
