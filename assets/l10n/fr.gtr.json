@@ -3355,7 +3355,6 @@
 "f4cb9e17cdf444af":"A7 = A C♯ E G. D7 = D F♯ A C.",
 "f4ecc0ed8449ac5e":"Nomme les notes chromatiques des cordes 6 et 5, de la corde à vide à la case 4.",
 "f50190371bc86efe":"J'ai trouvé I sur la corde 5 avant chaque nouvelle tonalité.",
-"f509272c50cdffff":"Chaque fondamentale dure un temps. Les quatre notes entre deux fondamentales sont des croches.",
 "f514434da45907c0":"Point de contrôle chromatique",
 "f5390681403372a5":"Un ton demande plus de course. Laisse le poignet tourner, comme pour tourner une poignée de porte, avec le pouce accroché par-dessus le manche comme pivot.",
 "f544863524effd2f":"La pièce a quatre phrases de quatre mesures, construites sur C, G, Am et Fmaj7. Repère les phrases avant de jouer.",
@@ -3475,6 +3474,7 @@
 "ffc597f9dbe4d9c4":"Questions originales de deux mesures sur une boucle d'accompagnement Am–C à ♩=70, suivies de deux mesures libres pour ta réponse.",
 "ffc5a9d99a6402c9":"Bouge tous les doigts en même temps, près des cordes. Chaque accord commence son gratté sur sa propre corde de basse : D sur 4, G sur 6, C sur 5.",
 "ffcd9452e39abc3b":"Improvise des réponses de deux mesures à des appels de deux mesures à travers le blues de 12 mesures en A à ♩=80.",
+"ffd779891950bf3c":"Chaque fondamentale dure un temps. Les quatre notes entre deux fondamentales sont des croches. Une fondamentale qui termine une mesure est rejouée sur le temps 1 de la mesure suivante : A3, A4 et A3.",
 "fffe8eac9d21a660":"Écoute une note, puis trouve-la et joue-la. Tu as jusqu'à 3 essais par note, 8 notes au total. Pas de clic."
 }
 }

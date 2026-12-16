@@ -14,8 +14,8 @@
       "tr": "Bu alıştırma modülün üç becerisini birleştirir: iki oktavlık şekil, alternatif pena ve üç kök."
     },
     {
-      "en": "Each root lasts one beat. The four notes between two roots are eighths.",
-      "tr": "Her kök bir vuruş sürer. İki kök arasındaki dört nota sekizliktir."
+      "en": "Each root lasts one beat. The four notes between two roots are eighths. A root that ends a bar is played again on beat 1 of the next bar: A3, A4 and A3.",
+      "tr": "Her kök bir vuruş sürer. İki kök arasındaki dört nota sekizliktir. Ölçüyü bitiren kök, sonraki ölçünün 1. vuruşunda yeniden çalınır: La3, La4 ve La3."
     },
     {
       "en": "Bars 1–2 climb from A2 to A4. Bars 3–4 come back down to A2.",

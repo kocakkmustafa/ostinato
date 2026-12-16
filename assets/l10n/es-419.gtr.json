@@ -3355,7 +3355,6 @@
 "f4cb9e17cdf444af":"A7 = A C♯ E G. D7 = D F♯ A C.",
 "f4ecc0ed8449ac5e":"Nombra las notas cromáticas de las cuerdas 6 y 5, desde la cuerda al aire hasta el traste 4.",
 "f50190371bc86efe":"Encontré I en la cuerda 5 antes de cada nueva tonalidad.",
-"f509272c50cdffff":"Cada raíz dura un pulso. Las cuatro notas entre dos raíces son corcheas.",
 "f514434da45907c0":"Punto de control cromático",
 "f5390681403372a5":"Un tono necesita más recorrido. Deja que la muñeca gire, como al girar la manija de una puerta, con el pulgar enganchado sobre el mástil como pivote.",
 "f544863524effd2f":"La pieza tiene cuatro frases de cuatro compases, construidas sobre C, G, Am y Fmaj7. Traza el mapa de las frases antes de tocar.",
@@ -3475,6 +3474,7 @@
 "ffc597f9dbe4d9c4":"Preguntas originales de dos compases sobre un bucle de acompañamiento Am–C a ♩=70, seguidas de dos compases libres para tu respuesta.",
 "ffc5a9d99a6402c9":"Mueve todos los dedos al mismo tiempo, cerca de las cuerdas. Cada acorde empieza su rasgueo en su propia cuerda grave: D en la 4, G en la 6, C en la 5.",
 "ffcd9452e39abc3b":"Improvisa respuestas de dos compases a llamadas de dos compases a lo largo del blues de 12 compases en A a ♩=80.",
+"ffd779891950bf3c":"Cada raíz dura un pulso. Las cuatro notas entre dos raíces son corcheas. Una raíz que termina un compás se toca de nuevo en el pulso 1 del compás siguiente: A3, A4 y A3.",
 "fffe8eac9d21a660":"Escucha una nota y luego encuéntrala y tócala. Tienes hasta 3 intentos por nota, 8 notas en total. Sin clic."
 }
 }
