@@ -2238,6 +2238,8 @@
 "b7465c428aa1021c":"Die Anmeldung über diesen Link konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
 "67ec974e2c083011":"Mindestens 7 von 8 Antworten richtig.",
 "41e71290bb713fbe":"Eine neue Version ist verfügbar. Wir empfehlen, die App zu aktualisieren. Du kannst sie wie bisher weiter nutzen.",
-"2b175f763d778c7d":"Dieses Abo ist mit einem anderen Konto verknüpft. Melde dich zum Nutzen mit dem Konto an, mit dem du es gekauft hast."
+"2b175f763d778c7d":"Dieses Abo ist mit einem anderen Konto verknüpft. Melde dich zum Nutzen mit dem Konto an, mit dem du es gekauft hast.",
+"e4c875010e01b2f2":"Absturzberichte an Yula Lab senden",
+"d0077e09fc323748":"Standardmäßig aus. Wenn es an ist und die App abstürzt, sendet sie Yula Lab einen kurzen Bericht: Name und Version der App, iOS oder Android, den Namen des Fehlertyps und die Stelle im eigenen Code der App, an der es passiert ist (Datei-, Zeilen- und Funktionsnamen). Dazu kommt ein zufälliger Code, der bei jedem Start der App neu erzeugt und nie gespeichert wird; er lässt sich über mehrere Starts hinweg nicht mit deinem Gerät verbinden. Es werden keine Fehlermeldung, keine Kontodaten, keine Aufnahme und kein Dateipfad gesendet. Von einem Gerät mit Altersbeschränkung oder ausstehender Zustimmung der Eltern wird nichts gesendet."
 }
 }

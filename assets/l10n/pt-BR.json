@@ -2238,6 +2238,8 @@
 "b7465c428aa1021c":"Não foi possível concluir o login por este link. Tente de novo.",
 "67ec974e2c083011":"Pelo menos 7 de 8 respostas certas.",
 "41e71290bb713fbe":"Há uma versão nova disponível. Recomendamos atualizar o app. Você pode continuar usando como antes.",
-"2b175f763d778c7d":"Esta assinatura está vinculada a outra conta. Para usá-la, entre com a conta com a qual você a comprou."
+"2b175f763d778c7d":"Esta assinatura está vinculada a outra conta. Para usá-la, entre com a conta com a qual você a comprou.",
+"e4c875010e01b2f2":"Enviar relatórios de falha para a Yula Lab",
+"d0077e09fc323748":"Desativado por padrão. Quando ativado e o app falha, ele envia à Yula Lab um relatório curto: o nome e a versão do app, iOS ou Android, o nome do tipo de erro e o ponto do código do próprio app onde aconteceu (nomes de arquivo, linha e função). Ele também leva um código aleatório que é gerado de novo a cada vez que o app abre e nunca é salvo, então não pode ser ligado ao seu aparelho entre uma abertura e outra. Nenhuma mensagem de erro, dado de conta, gravação ou caminho de arquivo é enviado. Nada é enviado de um aparelho com limite de idade ou com consentimento dos pais pendente."
 }
 }

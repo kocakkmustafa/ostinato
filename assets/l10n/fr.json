@@ -2238,6 +2238,8 @@
 "b7465c428aa1021c":"Nous n'avons pas pu terminer la connexion avec ce lien. Réessaie.",
 "67ec974e2c083011":"Au moins 7 réponses justes sur 8.",
 "41e71290bb713fbe":"Une nouvelle version est disponible. Nous te conseillons de mettre à jour l'appli. Tu peux continuer à l'utiliser comme avant.",
-"2b175f763d778c7d":"Cet abonnement est lié à un autre compte. Pour l'utiliser, connecte-toi avec le compte qui t'a servi à l'acheter."
+"2b175f763d778c7d":"Cet abonnement est lié à un autre compte. Pour l'utiliser, connecte-toi avec le compte qui t'a servi à l'acheter.",
+"e4c875010e01b2f2":"Envoyer les rapports de plantage à Yula Lab",
+"d0077e09fc323748":"Désactivé par défaut. Lorsque c’est activé et que l’app plante, elle envoie à Yula Lab un court rapport : le nom et la version de l’app, iOS ou Android, le nom du type d’erreur et l’endroit, dans le code propre de l’app, où cela s’est produit (noms de fichier, de ligne et de fonction). Il contient aussi un code aléatoire, renouvelé à chaque démarrage de l’app et jamais enregistré ; il ne peut donc pas être relié à ton appareil d’un démarrage à l’autre. Aucun message d’erreur, aucune information de compte, aucun enregistrement ni chemin de fichier n’est envoyé. Rien n’est envoyé depuis un appareil avec une limite d’âge ou un consentement parental en attente."
 }
 }

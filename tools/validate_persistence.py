@@ -159,7 +159,7 @@ def detect(prod_sources):
 #
 # ⚠️ Bu bir MUAFİYET değil, KARAR NOKTASI.
 DECLARED = {
-    "writeCallSites": 21,
+    "writeCallSites": 22,
     "writeFiles": ["age_gate_store.dart", "app_locale_preferences.dart",
                    "app_theme_preferences.dart",
                    "consent_token_store.dart",
@@ -173,6 +173,7 @@ DECLARED = {
                    "practice_progress_store.dart",
                    "session_install_guard.dart",
                    "session_store.dart", "setup_profile_store.dart",
+                   "stored_crash_report_consent.dart",
                    "test_flow_store.dart",
                    "tuner_check_memory.dart", "weekly_goal_store.dart"],
     "userArtifactMayBePersisted": True,
@@ -425,6 +426,13 @@ WRITE_CLASSES = {
         "CİHAZ AYARI (FK2, 2026-11-01) — yalnız şema sürümü ve "
         "`enabled` (varsayılan false). Ses veya hesap verisi taşımaz. "
         "Silinirse ayar kapalıya döner."),
+    "stored_crash_report_consent.dart": (
+        "CİHAZ AYARI (OST-007, 2026-12-16) — yalnız şema sürümü ve "
+        "`granted` (varsayılan false): çökme raporu gönderme izni. Ayar "
+        "satırı `ostinatoCrashReportSenderConfigured` kapalıyken gizli ve "
+        "rıza hep hayır; gerçek gönderici yok. Hesap silinince dosya "
+        "silinir. Ses, ölçüm veya hesap verisi taşımaz. Silinirse izin "
+        "hayıra döner."),
     "tuner_check_memory.dart": (
         "CİHAZ DURUMU (PR #16, 2026-11-01) — bugünkü akort sonucu: akort "
         "kimliği, akortlu ve toplam tel sayısı, zaman. Çalgının durumunu "

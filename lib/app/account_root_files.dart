@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'age_gate_store.dart';
+import 'crash_report/stored_crash_report_consent.dart';
 import 'parental_consent/consent_token_store.dart';
 
 // OST-044 (C), decision H-28 "1 + minimal marker".
@@ -60,6 +61,8 @@ Future<void> _clearToken(Directory root) async {
 /// Called after verified account deletion (from `deleteAccountData`, the one
 /// place both deletion paths reach). Idempotent; never throws.
 Future<void> eraseDeviceRootPersonalFiles(Directory root) async {
+  // OST-007: one account's crash-report yes must not carry to the next.
+  await FileCrashReportConsent.clear(root);
   try {
     final ageGate = AgeGateStore(directory: root);
     final tokens = ConsentTokenStore(directory: root);

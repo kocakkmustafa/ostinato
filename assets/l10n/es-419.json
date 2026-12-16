@@ -2238,6 +2238,8 @@
 "b7465c428aa1021c":"No pudimos completar el inicio de sesión con este enlace. Inténtalo de nuevo.",
 "67ec974e2c083011":"Al menos 7 de 8 respuestas correctas.",
 "41e71290bb713fbe":"Hay una versión nueva disponible. Te recomendamos actualizar la app. Puedes seguir usándola como siempre.",
-"2b175f763d778c7d":"Esta suscripción está vinculada a otra cuenta. Para usarla, inicia sesión con la cuenta con la que la compraste."
+"2b175f763d778c7d":"Esta suscripción está vinculada a otra cuenta. Para usarla, inicia sesión con la cuenta con la que la compraste.",
+"e4c875010e01b2f2":"Enviar informes de fallas a Yula Lab",
+"d0077e09fc323748":"Desactivado por defecto. Si está activado y la app falla, envía a Yula Lab un informe breve: el nombre y la versión de la app, iOS o Android, el nombre del tipo de error y el lugar del código propio de la app donde ocurrió (nombres de archivo, línea y función). También lleva un código aleatorio que se genera de nuevo cada vez que se abre la app y nunca se guarda, así que no se puede vincular con tu dispositivo entre una apertura y otra. No se envía ningún mensaje de error, dato de cuenta, grabación ni ruta de archivo. No se envía nada desde un dispositivo con límite de edad o con un consentimiento parental en espera."
 }
 }

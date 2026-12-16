@@ -2238,6 +2238,8 @@
 "b7465c428aa1021c":"Non siamo riusciti a completare l'accesso con questo link. Riprova.",
 "67ec974e2c083011":"Almeno 7 risposte corrette su 8.",
 "41e71290bb713fbe":"È disponibile una nuova versione. Ti consigliamo di aggiornare l'app. Puoi continuare a usarla come prima.",
-"2b175f763d778c7d":"Questo abbonamento è collegato a un altro account. Per usarlo, accedi con l'account con cui lo hai acquistato."
+"2b175f763d778c7d":"Questo abbonamento è collegato a un altro account. Per usarlo, accedi con l'account con cui lo hai acquistato.",
+"e4c875010e01b2f2":"Invia i rapporti di arresto anomalo a Yula Lab",
+"d0077e09fc323748":"Disattivato per impostazione predefinita. Se attivo e l’app si arresta in modo anomalo, invia a Yula Lab un breve rapporto: nome e versione dell’app, iOS o Android, il nome del tipo di errore e il punto del codice proprio dell’app in cui è avvenuto (nomi di file, riga e funzione). Contiene anche un codice casuale, generato di nuovo a ogni avvio dell’app e mai salvato, quindi non può essere collegato al tuo dispositivo da un avvio all’altro. Non vengono inviati messaggi di errore, dati dell’account, registrazioni o percorsi di file. Non viene inviato nulla da un dispositivo con limite di età o con consenso dei genitori in attesa."
 }
 }

@@ -11646,6 +11646,8 @@
 "7b9b29c8f4704f9e":"Önce notaları yaz, sonra yeniden dinle ve sesin sürüp gittiği yerlere bağları ekle.",
 "b7465c428aa1021c":"Bu bağlantıyla giriş tamamlanamadı. Lütfen tekrar dene.",
 "41e71290bb713fbe":"Yeni bir sürüm var; uygulamayı güncellemeni öneririz. Eskisi gibi kullanmaya devam edebilirsin.",
-"2b175f763d778c7d":"Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap."
+"2b175f763d778c7d":"Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap.",
+"e4c875010e01b2f2":"Çökme raporlarını Yula Lab'a gönder",
+"d0077e09fc323748":"Varsayılan olarak kapalı. Açıkken uygulama çökerse Yula Lab'a kısa bir rapor gönderir: uygulamanın adı ve sürümü, iOS ya da Android, hata türünün adı ve çökmenin uygulamanın kendi kodunda nerede olduğu (dosya, satır ve işlev adları). Raporda ayrıca uygulama her açıldığında yeniden üretilen ve hiç kaydedilmeyen rastgele bir kod bulunur; bu yüzden açılışlar arasında cihazına bağlanamaz. Hata iletisi, hesap bilgisi, kayıt ya da dosya yolu gönderilmez. Yaş sınırı olan ya da veli onayı beklenen bir cihazdan hiçbir şey gönderilmez."
 }
 }
