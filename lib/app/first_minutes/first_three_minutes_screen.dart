@@ -81,7 +81,12 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+              padding: const EdgeInsets.fromLTRB(
+                OstinatoSpace.xlMinus,
+                OstinatoSpace.lgPlus,
+                OstinatoSpace.xlMinus,
+                28,
+              ),
               child: switch (_c.stage) {
                 FirstMinutesStage.choose => _choose(context),
                 FirstMinutesStage.voice => _voice(context),
@@ -448,7 +453,7 @@ class _ChoiceCard extends StatelessWidget {
                 child: Row(
                   children: <Widget>[
                     Icon(icon, size: 28, color: p.ink),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: OstinatoSpace.mdPlus),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -682,7 +687,7 @@ class _TakeRow extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: <Widget>[
       _BeatGrid(deviations: measurement.deviationsMs, expectedBeats: beats),
-      const SizedBox(height: 6),
+      const SizedBox(height: OstinatoSpace.xsPlus),
       OutlinedButton.icon(
         key: Key('fm-listen-$index'),
         style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),

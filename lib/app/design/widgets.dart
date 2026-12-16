@@ -26,7 +26,7 @@ class GlassCard extends StatelessWidget {
     super.key,
     required this.child,
     this.gradientColors,
-    this.padding = const EdgeInsets.all(18),
+    this.padding = const EdgeInsets.all(OstinatoSpace.lgPlus),
     this.borderRadius = 22,
   });
 

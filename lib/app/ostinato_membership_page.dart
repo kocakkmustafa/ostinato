@@ -622,7 +622,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       appBar: AppBar(title: Text(_text(MotionAccountString.membershipTitle))),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
           children: [
             if (_busy) const OstinatoBusyBar(),
             if (_conflict || _message != null) ...[

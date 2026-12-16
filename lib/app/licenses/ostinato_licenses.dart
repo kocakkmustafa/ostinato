@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show AssetBundle, rootBundle;
 
 import '../app_locale.dart' show localized;
+import '../design/ostinato_tokens.dart';
 import 'third_party_notices.g.dart';
 
 /// Üçüncü taraf lisans kaydı (OST-076). Flutter, pub paketlerinin ve motorun
@@ -92,7 +93,7 @@ class OstinatoLicensesEntry extends StatelessWidget {
   Widget build(BuildContext context) {
     final String title = MaterialLocalizations.of(context).licensesPageTitle;
     return Padding(
-      padding: const EdgeInsets.only(top: 14),
+      padding: const EdgeInsets.only(top: OstinatoSpace.mdPlus),
       child: Align(
         alignment: AlignmentDirectional.centerStart,
         child: TextButton(

@@ -344,7 +344,7 @@ class ToolShelf extends StatelessWidget {
             ),
           if (g.lastRun == GhostLastRun.notMeasured)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
               child: Text(
                 uiText(context, GhostLevelCopy.notMeasured),
                 key: const Key('ghost-last-run'),
@@ -353,12 +353,15 @@ class ToolShelf extends StatelessWidget {
             ),
           if (next != null)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
               child: Text(
                 '${uiText(context, GhostLevelCopy.suggestion)}: '
                 '${uiText(context, _levelCopy(next))}',
                 key: const Key('ghost-suggestion'),
-                style: hankenText(size: OstinatoType.captionPlus, weight: FontWeight.w600),
+                style: hankenText(
+                  size: OstinatoType.captionPlus,
+                  weight: FontWeight.w600,
+                ),
               ),
             ),
         ],
