@@ -68,7 +68,7 @@ No `vars.*` name appears in any workflow (searched `.github/workflows/*.yml`, 20
 | Play subscription id (base plans `monthly`, `yearly`) | `ostinato_individual` | `lib/app/ostinato_membership_page.dart:25` | in the repo (public, not a secret) |
 | Apple application id (numeric) | read from `appleApps.ostinato` | `core:supabase/functions/_shared/motion_store_provider.ts:21` | in the repo (public, not a secret) |
 | Android release signing keys (names only) | `storePassword`, `keyPassword`, `keyAlias`, `storeFile` in untracked `android/key.properties` | `android/app/build.gradle.kts:38`, `:94-97`; template `android/key.properties.example` | founder's secret store |
-| Store build record | `docs/release/store-builds.v1.json` (build numbers and a read date only) | `docs/release/YAYIN-DUZENI.md:30-32` | in the repo (public, not a secret) |
+| Store build record | `docs/release/store-builds.v1.json` (build numbers and a read date only) | `docs/release/YAYIN-DUZENI.md:32-34` | in the repo (public, not a secret) |
 
 ## 5. What this inventory found missing
 
