@@ -9,6 +9,7 @@ Mimari ilke (kamera yüzeyleri şu an kapalıdır; bayraklar `lib/app/ostinato_r
 - 📋 Ürün planı: [`docs/ostinato-plan.md`](docs/ostinato-plan.md)
 - 📐 Aile sözleşmesi (bağlayıcı): [motion-core → docs/00-AILE-MIMARISI.md](https://github.com/kocakkmustafa/motion-core/blob/main/docs/00-AILE-MIMARISI.md)
 - 🧩 Ortak çekirdek: [motion-core](https://github.com/kocakkmustafa/motion-core) (pinli sürüm)
+- 🛠️ Operasyon belgeleri (olay el kitabı, işletme rehberi, kademeli yayın planı, yapılandırma envanteri): [`docs/operations/README.md`](docs/operations/README.md)
 
 > Durum: geliştirme sürüyor. Değişiklikler görev emriyle girer ve aşağıdaki kapılardan geçer.
 
