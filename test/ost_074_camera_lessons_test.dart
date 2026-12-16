@@ -10,6 +10,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_connection.dart';
+import 'package:ostinato/app/content.dart';
+import 'package:ostinato/app/cue_text.dart';
+import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
@@ -72,6 +76,14 @@ final class _ScriptMirror implements MirrorCamera {
   Widget preview() => const SizedBox(key: Key('script-preview'), height: 40);
   @override
   Future<void> close() async => closes++;
+}
+
+/// A store whose write always fails (reads work).
+final class _FailingStore extends SessionStore {
+  _FailingStore({super.directoryProvider});
+  @override
+  Future<void> save(PersistedSession session) =>
+      Future<void>.error(const FileSystemException('disk full'));
 }
 
 List<String> _watchChannels() {
@@ -162,16 +174,37 @@ void main() {
     _ScriptSource? source,
     _ScriptMirror? mirror,
     Directory? dir,
-  }) => practiceHost(
-    V1LessonReaderScreen(
-      lesson: gtr.lesson(id)!,
-      checks: _MemoryChecks(),
-      cameraLessonsOpen: true,
-      cameraSource: source == null ? null : () => source,
-      mirrorCamera: mirror == null ? null : () => mirror,
-      sessionStore: dir == null ? null : _storeIn(dir),
-    ),
-  );
+    SessionStore Function(String?)? store,
+    Widget Function(Widget child)? wrap,
+  }) =>
+      // Scopes sit above the app (above the navigator), as in the real app.
+      (wrap ?? (w) => w)(
+        practiceHost(
+          V1LessonReaderScreen(
+            lesson: gtr.lesson(id)!,
+            checks: _MemoryChecks(),
+            cameraLessonsOpen: true,
+            cameraSource: source == null ? null : () => source,
+            mirrorCamera: mirror == null ? null : () => mirror,
+            sessionStore: store ?? (dir == null ? null : _storeIn(dir)),
+          ),
+        ),
+      );
+
+  /// Opens the hold and delivers one in-band frame (it starts the timer).
+  Future<void> openSitting(WidgetTester tester, _ScriptSource source) async {
+    await tester.tap(find.byKey(const Key('v1-reader-camera')));
+    await tester.pumpAndSettle();
+    await _listening(tester, source);
+    source.push(0);
+    await tester.pump();
+  }
+
+  Future<void> runOut(WidgetTester tester) async {
+    await tester.pump(const Duration(seconds: 60));
+    await tester.pump();
+    await _ioSettle(tester);
+  }
 
   group('OST-074 $_sitting: hold ends -> summary saved -> review', () {
     testWidgets('counts measured frames, saves them, shows the review', (
@@ -234,8 +267,10 @@ void main() {
     });
   });
 
-  group('OST-074 $_hand: hold ends -> nothing read -> review', () {
-    testWidgets('saves sampleCount 0 and shows the review', (tester) async {
+  group('OST-074 $_hand: mirror reads nothing -> saves nothing, no review', () {
+    testWidgets('time up: no line written, no review, time-up state', (
+      tester,
+    ) async {
       _tall(tester);
       final dir = _tempDir();
       final mirror = _ScriptMirror();
@@ -249,17 +284,206 @@ void main() {
       expect(mirror.closes, 1);
       await _ioSettle(tester);
 
-      expect(find.byType(ReviewScreenRoute), findsOneWidget);
-      final saved = _lines(dir);
-      expect(saved, hasLength(1));
-      expect(saved.single['lessonId'], _hand);
-      expect(saved.single['elapsedSeconds'], 30);
-      expect(saved.single['sampleCount'], 0);
-      expect(saved.single['outCount'], 0);
+      expect(find.byType(ReviewScreenRoute), findsNothing);
+      expect(find.byType(MirrorHoldScreen), findsOneWidget);
+      expect(_lines(dir), isEmpty);
+      expect(dir.listSync(recursive: true), isEmpty);
+    });
+  });
 
-      await tester.tap(find.bySemanticsLabel('Done').first);
+  group('OST-074: trunk lesson, account scope', () {
+    testWidgets('signed-in: written to that account only', (tester) async {
+      _tall(tester);
+      final dir = _tempDir();
+      const uid = '11111111-2222-3333-4444-555555555555';
+      final source = _ScriptSource();
+      await tester.pumpWidget(
+        reader(
+          _sitting,
+          source: source,
+          dir: dir,
+          wrap: (w) =>
+              AccountScope(connection: null, currentUserId: uid, child: w),
+        ),
+      );
       await tester.pumpAndSettle();
+      await openSitting(tester, source);
+      source.push(0);
+      await tester.pump();
+      await runOut(tester);
+
+      expect(_lines(dir), isEmpty); // not the guest journal
+      final mine = _lines(Directory('${dir.path}/accounts/$uid'));
+      expect(mine, hasLength(1));
+      expect(mine.single['lessonId'], _sitting);
+      final others = Directory('${dir.path}/accounts');
+      expect(
+        [for (final e in others.listSync()) e.path.split('/').last],
+        [uid],
+      );
+    });
+  });
+
+  group('OST-074: review copy source', () {
+    testWidgets('with ContentRepositoryScope: name and gap from the repo', (
+      tester,
+    ) async {
+      _tall(tester);
+      final repo = await tester.runAsync(ContentRepository.load);
+      final cue = await tester.runAsync(CueTextResolver.load);
+      final guitar = repo!.disciplines.firstWhere((d) => d.id == 'guitar');
+      final dir = _tempDir();
+      final source = _ScriptSource();
+      await tester.pumpWidget(
+        reader(
+          _sitting,
+          source: source,
+          dir: dir,
+          wrap: (w) =>
+              ContentRepositoryScope(repo: repo, cueText: cue!, child: w),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await openSitting(tester, source);
+      await runOut(tester);
+      expect(find.byType(ReviewScreenRoute), findsOneWidget);
+      expect(
+        find.textContaining(guitar.displayName.toUpperCase()),
+        findsWidgets,
+      );
+      if (guitar.instrumentSpecificGap.isNotEmpty) {
+        expect(find.textContaining(guitar.instrumentSpecificGap), findsWidgets);
+      }
+    });
+
+    testWidgets('without the scope: the fallback values', (tester) async {
+      _tall(tester);
+      final dir = _tempDir();
+      final source = _ScriptSource();
+      await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
+      await tester.pumpAndSettle();
+      await openSitting(tester, source);
+      await runOut(tester);
+      expect(find.byType(ReviewScreenRoute), findsOneWidget);
+      expect(find.textContaining('GUITAR'), findsWidgets);
+    });
+  });
+
+  group('OST-074: leaving early', () {
+    testWidgets('back before time: nothing written, camera released', (
+      tester,
+    ) async {
+      _tall(tester);
+      final dir = _tempDir();
+      final source = _ScriptSource();
+      await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
+      await tester.pumpAndSettle();
+      await openSitting(tester, source);
+      source.push(0);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.tap(find.byKey(const Key('camera-hold-back')));
+      await tester.pumpAndSettle();
+      await _ioSettle(tester);
       expect(find.byType(V1LessonReaderScreen), findsOneWidget);
+      expect(source.stops, 1);
+      expect(source.listening, isFalse);
+      // The timer is gone: a long wait changes nothing.
+      await tester.pump(const Duration(seconds: 120));
+      await _ioSettle(tester);
+      expect(_lines(dir), isEmpty);
+      expect(find.byType(ReviewScreenRoute), findsNothing);
+    });
+  });
+
+  group('OST-074: a failing write', () {
+    testWidgets('no crash, review opens, the error is reported', (
+      tester,
+    ) async {
+      _tall(tester);
+      final dir = _tempDir();
+      final reported = <FlutterErrorDetails>[];
+      final old = FlutterError.onError;
+      final source = _ScriptSource();
+      try {
+        await tester.pumpWidget(
+          reader(
+            _sitting,
+            source: source,
+            store: (account) =>
+                _FailingStore(directoryProvider: () async => dir),
+          ),
+        );
+        await tester.pumpAndSettle();
+        FlutterError.onError = reported.add;
+        await openSitting(tester, source);
+        await runOut(tester);
+      } finally {
+        FlutterError.onError = old;
+      }
+      expect(find.byType(ReviewScreenRoute), findsOneWidget);
+      expect(reported, isNotEmpty);
+      expect(reported.first.exception, isA<FileSystemException>());
+    });
+  });
+
+  group('OST-074: one expiry, one line', () {
+    testWidgets('extra time after expiry adds no second line', (tester) async {
+      _tall(tester);
+      final dir = _tempDir();
+      final source = _ScriptSource();
+      await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
+      await tester.pumpAndSettle();
+      await openSitting(tester, source);
+      source.push(0);
+      await tester.pump();
+      await runOut(tester);
+      await tester.pump(const Duration(seconds: 120));
+      await _ioSettle(tester);
+      expect(_lines(dir), hasLength(1));
+    });
+  });
+
+  group('OST-074: last-session card is per lesson', () {
+    PersistedSession record(String lesson) => PersistedSession(
+      schemaVersion: 1,
+      disciplineId: 'guitar',
+      lessonId: lesson,
+      completedAt: DateTime.utc(2026, 12, 1),
+      elapsedSeconds: 60,
+      sampleCount: 5,
+      outCount: 1,
+    );
+
+    testWidgets('another lesson\'s record is not shown as previous', (
+      tester,
+    ) async {
+      _tall(tester);
+      final dir = _tempDir();
+      File('${dir.path}/sessions.jsonl').writeAsStringSync(
+        '${jsonEncode(record('some-other-lesson').toJson())}\n',
+      );
+      final source = _ScriptSource();
+      await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
+      await tester.pumpAndSettle();
+      await openSitting(tester, source);
+      await runOut(tester);
+      expect(find.byType(ReviewScreenRoute), findsOneWidget);
+      expect(find.byKey(const Key('review-last-session-note')), findsNothing);
+      expect(_lines(dir), hasLength(2));
+    });
+
+    testWidgets('the same lesson\'s record is shown', (tester) async {
+      _tall(tester);
+      final dir = _tempDir();
+      File(
+        '${dir.path}/sessions.jsonl',
+      ).writeAsStringSync('${jsonEncode(record(_sitting).toJson())}\n');
+      final source = _ScriptSource();
+      await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
+      await tester.pumpAndSettle();
+      await openSitting(tester, source);
+      await runOut(tester);
+      expect(find.byKey(const Key('review-last-session-note')), findsOneWidget);
     });
   });
 
