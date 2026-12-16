@@ -33,13 +33,13 @@ The pinned Flutter is 3.47.9. The trial (below) ran with Flutter 3.47.5, not the
    ```
    (cd rust && rustup toolchain install)
    ```
-   This reads `rust/rust-toolchain.toml`. Expected: rustup downloads 1.100.1 and the nine targets (iOS, Android, macOS, Linux). It is a large download; `flutter test` builds the Rust crate for the host through `hook/build.dart` and needs the host target to be listed there (`rust/rust-toolchain.toml:19-21` comment).
+   This reads `rust/rust-toolchain.toml`. Expected: rustup downloads 1.100.1 and the nine targets (iOS, Android, macOS, Linux). It is expected to be a large download (not tried: the trial machine already had the toolchain, see the trial record); `flutter test` builds the Rust crate for the host through `hook/build.dart` and needs the host target to be listed there (`rust/rust-toolchain.toml:19-21` comment).
 
 5. Fetch the pose model (git-ignored, so a fresh clone does not have it).
    ```
    bash tool/fetch_pose_model.sh
    ```
-   Where it comes from: the script downloads `pose_landmarker_full/float16/1/pose_landmarker_full.task` from `storage.googleapis.com/mediapipe-models` (`tool/fetch_pose_model.sh:20-24`) and stops unless the SHA-256 equals the value pinned in the script (`:22`, `:39-44`). The file lands at `assets/models/pose_landmarker_full.v1.task`, which `pubspec.yaml:289` lists as an asset, so analyze and tests need it. Before downloading, the script copies the file from a Core checkout under `$HOME/Documents/YULAlab-AI/ventures/motion-core/lib/tools/fixture_pipeline/models/` if that exists (`:48`); on a clean machine it does not, so it downloads. Expected last lines (`tool/fetch_pose_model.sh:43`, `:60`): `✓ SHA doğrulandı: ` followed by the full 64-character SHA-256 (it starts `5134a3aa`), then `→ assets/models/pose_landmarker_full.v1.task` (the messages are in Turkish; the arrow is `→`).
+   Where it comes from: the script downloads `pose_landmarker_full/float16/1/pose_landmarker_full.task` from `storage.googleapis.com/mediapipe-models` (`tool/fetch_pose_model.sh:20-24`) and stops unless the SHA-256 equals the value pinned in the script (`:22`, `:39-44`). The file lands at `assets/models/pose_landmarker_full.v1.task`, which `pubspec.yaml:289` lists as an asset, so analyze and tests need it. Before downloading, the script copies the file from a Core checkout under `$HOME/Documents/YULAlab-AI/ventures/motion-core/lib/tools/fixture_pipeline/models/` if that exists (`:48`, `:52-54`); otherwise it downloads (`:55-57`). The download branch was read, not tried: the trial machine had the local copy (see the trial record). Expected last lines (`tool/fetch_pose_model.sh:43`, `:60`): `✓ SHA doğrulandı: ` followed by the full 64-character SHA-256 (it starts `5134a3aa`), then `→ assets/models/pose_landmarker_full.v1.task` (the messages are in Turkish; the arrow is `→`).
 
 6. Resolve dependencies exactly as CI does.
    ```
@@ -70,7 +70,7 @@ The pinned Flutter is 3.47.9. The trial (below) ran with Flutter 3.47.5, not the
    ```
    bash tools/run_gates.sh --set py --ci
    ```
-   Without `--ci` the script has a side effect on your home directory: if `build` in the repo root is a symlink with a missing target it creates the folder `$HOME/ostinato_buildout/app`; if `build` does not exist it creates that folder and a symlink `build` pointing to it; if `build` is a real directory or file it prints a warning and skips this (`tools/run_gates.sh:74-90`). With `--ci` (or `--list`) nothing is written to `$HOME` and no link is made (`:75-76`). The command shown uses `--ci`. Expected: the script exits 0 (the trial saw one gate reported as "KANIT BEKLİYOR" rather than passed, see the trial record). `--set` takes `all`, `fast` (py + dart), `py`, `dart`, `heavy` (`tools/run_gates.sh:21-23`). `heavy` is the nightly mutation gate (`.github/workflows/gates-heavy.yml`, cron 02:17).
+   Without `--ci` the script has a side effect on your home directory: if `build` in the repo root is a symlink with a missing target it creates the folder `$HOME/ostinato_buildout/app`; if `build` does not exist it creates that folder and a symlink `build` pointing to it; if `build` is a real directory or file it prints a warning and skips this (`tools/run_gates.sh:74-90`). With `--ci` (or `--list`) nothing is written to `$HOME` and no link is made (`:75-76`); the environment variable `CI=true` switches the same mode on (`:30`). The command shown uses `--ci`. Expected: the script exits 0 (the trial saw one gate reported as "KANIT BEKLİYOR" rather than passed, see the trial record). `--set` takes `all`, `fast` (py + dart), `py`, `dart`, `heavy` (`tools/run_gates.sh:21-23`). `heavy` is the nightly mutation gate (`.github/workflows/gates-heavy.yml`, cron 02:17).
 
 10. Install the commit hook (once per clone).
     ```
@@ -127,13 +127,15 @@ The pinned Flutter is 3.47.9. The trial (below) ran with Flutter 3.47.5, not the
 | 6 `pub get --enforce-lockfile` x4 | worked | 1 s each | "Got dependencies!"; Core git packages and packages came from caches, no network cost visible |
 | 7 analyze x3 | worked | 2 s, 1 s, 8 s | "No issues found!" in all three |
 | 8 `flutter test` x3 | worked | 293 s, 48 s, 1 s | root 6723 passed, 0 failed; audio 204 passed; posture 30 passed; "All tests passed!" each |
-| 9 `run_gates.sh --set py --ci` | worked | 60 s | exit 0; output said "1 kapı KANIT BEKLİYOR (D-KT1 bekleniyor)", counted as not green, not a failure; the document's "every gate prints a pass line" is not exactly true |
+| 9 `run_gates.sh --set py --ci` | worked | 60 s | exit 0; output said "1 kapı KANIT BEKLİYOR (D-KT1 bekleniyor)", counted as not green, not a failure; at the time of the trial step 9 said "every gate prints a pass line", which was not exactly true (step 9 was reworded afterwards, see below) |
 | 10 `install_hooks.sh` | worked | <1 s | `core.hooksPath -> tools/git-hooks` |
 | 11 Rust checks | not tried | - | only needed when `rust/` changes |
 
 **Totals:** `flutter analyze` (root): 0 issues; both package analyzers 0 issues. Tests: 6723 + 204 + 30 = 6957 passed, 0 failed. The root run was started in the foreground and the tool moved it to the background after 180 s; it finished in 293 s.
 
-**Corrected after the trial:** (1) step 2 now says to put `~/.cargo/bin` on `PATH`; (2) step 1 now records that Flutter 3.47.5 worked; (3) step 8 now gives the test counts instead of "not verified". The step 9 wording about gate pass lines was NOT changed (see its note above); it still needs a fix by the document owner.
+**Corrected after the trial:** (1) step 2 now says to put `~/.cargo/bin` on `PATH`; (2) step 1 now records that Flutter 3.47.5 worked; (3) step 8 now gives the test counts instead of "not verified". 
+
+**Changed after the trial record was written (review fixes, by reading the sources; none of these was run again):** the tool table and the paragraph under it (pointer corrections, the host linker marked likely and not confirmed, the Flutter version the trial used); step 4 and step 5 (what was read and not tried, the script's real last lines); step 6 (the fourth overrides file); step 9 (the old "every gate prints a pass line" wording is gone: it now gives the exit code and the "KANIT BEKLİYOR" line the trial saw, and describes the `build` symlink of the non-CI mode); step 11 (the other `rust-r0` steps); "Common failures" (pointer corrections).
 
 **Served from caches / local copies:** the pose model came from the local Core folder, not the internet; the Rust 1.100.1 toolchain and its targets were already installed; Dart packages (including the Core git dependencies) resolved in about 1 s each, so they came from `~/.pub-cache`; the cargo registry (`~/.cargo/registry`) was present, so the Rust crate build during `flutter test` probably used it. These could not be measured separately.
 

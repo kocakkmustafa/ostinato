@@ -50,7 +50,7 @@ The boundary test forbids packages from importing the app or each other and from
 - Exposed functions today: `add`, `dft_magnitude`, `panic_probe`, `srs_schedule` (`rust/src/api/mod.rs:9,18,43,76`).
 - Bridge: `flutter_rust_bridge` 2.13.0 on both sides (`pubspec.yaml`, `rust/Cargo.toml:18`). Codegen config `rust/flutter_rust_bridge.yaml` writes `lib/src/rust/api.dart`, `lib/src/rust/frb_generated.dart`, `lib/src/rust/frb_generated.io.dart`; the Rust side is `rust/src/frb_generated.rs`.
 - Build: `hook/build.dart` compiles the crate through Flutter native assets (no Cargokit); CI installs the toolchain before `flutter test` and builds (`.github/workflows/checks.yml:90-93`).
-- Callers in the shell: `lib/app/course/rust_ear_review_scheduler.dart:19` (`RustLib.init`, ear review scheduling) The only other `RustLib.init` call, `lib/src/dsp/rust_audio_analyzer.dart:22`, is present but not wired to any product caller (`lib/src/dsp/audio_analyzer.dart:3`, `tools/dead_code_exempt.v1.json:47`).
+- Callers in the shell: `lib/app/course/rust_ear_review_scheduler.dart:19` (`RustLib.init`, ear review scheduling). The only other `RustLib.init` call, `lib/src/dsp/rust_audio_analyzer.dart:22`, is present but not wired to any product caller (`lib/src/dsp/audio_analyzer.dart:3`, `tools/dead_code_exempt.v1.json:47`).
 - Contradiction: `rust/README.md:3-5` still says no screen calls Rust. The scheduler call above shows otherwise.
 
 ### 1.4 Motion Core pin
@@ -101,7 +101,7 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 2.5 Progress storage on the device
 
-1. Practice progress is one JSON file `v1_practice_progress.v1.json` in the application support directory (`practice/loop/practice_progress_store.dart:263`, `:281`); a file written by a newer app (an integer schema version above 1) is left untouched and is not treated as damage (`:132-136`, `:155-157`); quarantine is only for corrupt files (`:118-121`, `:187-193`).
+1. Practice progress is one JSON file `v1_practice_progress.v1.json` in the application support directory (`practice/loop/practice_progress_store.dart:263`, `:281`); a file written by a newer app (an integer schema version above 1) is left untouched and is not treated as damage (`:132-136`, `:155-157`); quarantine is only for corrupt files (`:169-174`, `:186-193`).
 2. Session summaries are lines in `sessions.jsonl` in the same directory (`session_store.dart:112-118`).
 3. Account-scoped data sits under a per-account folder with an ownership epoch (`account_data_directory.dart`, `account_ownership_epoch.dart`).
 4. No server copy: progress sync is closed (`ostinato_release_policy.dart:73`). The engine in `lib/app/sync/` is unwired and the Rust merge in `rust/src/sync/` is not exposed to Dart.
