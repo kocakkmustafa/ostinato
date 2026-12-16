@@ -30,7 +30,12 @@ class LessonDemoScreenRoute extends StatelessWidget {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            40,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -42,7 +47,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
               const SizedBox(height: 22),
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
+                  horizontal: OstinatoSpace.smPlus,
                   vertical: 5,
                 ),
                 decoration: BoxDecoration(
@@ -85,9 +90,9 @@ class LessonDemoScreenRoute extends StatelessWidget {
                 ),
                 style: monoText(),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: OstinatoSpace.xlMinus),
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
                 decoration: BoxDecoration(
                   gradient: hue.gradient,
                   borderRadius: BorderRadius.circular(OstinatoRadius.xl),
@@ -106,7 +111,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                       ),
                       color: hue.ink,
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: OstinatoSpace.mdPlus),
                     if (arm != null)
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,7 +125,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                               color: hue.ink,
                             ),
                           ),
-                          const SizedBox(height: 6),
+                          const SizedBox(height: OstinatoSpace.xsPlus),
                           // Endpoints retain their scale positions. The
                           // reference range has its own readable line so a
                           // narrow card never squeezes three scaled labels.
@@ -155,7 +160,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                                     ),
                                   ],
                                 ),
-                                const SizedBox(height: 6),
+                                const SizedBox(height: OstinatoSpace.xsPlus),
                                 Text(
                                   '${appDecimal(context, arm.lowDeg, 0)}–'
                                   '${appDecimal(context, arm.highDeg, 0)}°',
@@ -168,7 +173,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                           ),
                         ],
                       ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: OstinatoSpace.mdPlus),
                     Text(
                       catalogCopy(
                         context,
@@ -176,7 +181,10 @@ class LessonDemoScreenRoute extends StatelessWidget {
                         lesson.demoOnlyReason ?? '',
                       ),
                       key: const Key('demo-reason'),
-                      style: hankenText(size: OstinatoType.bodyPlus, height: 1.6),
+                      style: hankenText(
+                        size: OstinatoType.bodyPlus,
+                        height: 1.6,
+                      ),
                     ),
                   ],
                 ),
@@ -200,7 +208,10 @@ class LessonDemoScreenRoute extends StatelessWidget {
                         '${lesson.id}.blockedBy',
                         lesson.blockedBy ?? '',
                       ),
-                      style: hankenText(size: OstinatoType.smallPlus, height: 1.55),
+                      style: hankenText(
+                        size: OstinatoType.smallPlus,
+                        height: 1.55,
+                      ),
                     ),
                     const SizedBox(height: OstinatoSpace.md),
                     const Divider(height: 1),
@@ -219,7 +230,10 @@ class LessonDemoScreenRoute extends StatelessWidget {
                         '${lesson.id}.unblockedBy',
                         lesson.unblockedBy ?? '',
                       ),
-                      style: hankenText(size: OstinatoType.smallPlus, height: 1.55),
+                      style: hankenText(
+                        size: OstinatoType.smallPlus,
+                        height: 1.55,
+                      ),
                     ),
                     const SizedBox(height: OstinatoSpace.md),
                     const Divider(height: 1),
@@ -238,12 +252,15 @@ class LessonDemoScreenRoute extends StatelessWidget {
                         '${lesson.id}.ifItStaysBlocked',
                         lesson.ifBlockedStaysBlocked ?? '',
                       ),
-                      style: hankenText(size: OstinatoType.smallPlus, height: 1.55),
+                      style: hankenText(
+                        size: OstinatoType.smallPlus,
+                        height: 1.55,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               Container(
                 padding: const EdgeInsets.all(OstinatoSpace.lg),
                 decoration: BoxDecoration(
@@ -266,7 +283,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                       size: 18,
                       color: OstinatoPalette.of(context).textMuted,
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: OstinatoSpace.smPlus),
                     Expanded(
                       child: Text(
                         localized(

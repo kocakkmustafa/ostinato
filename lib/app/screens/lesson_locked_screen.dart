@@ -29,7 +29,12 @@ class LessonLockedScreenRoute extends StatelessWidget {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            40,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -41,7 +46,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
               const SizedBox(height: 22),
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
+                  horizontal: OstinatoSpace.smPlus,
                   vertical: 5,
                 ),
                 decoration: BoxDecoration(
@@ -69,7 +74,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                 '· ${catalogUpperName(context, discipline.id, discipline.displayName)}',
                 style: monoText(),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: OstinatoSpace.xlMinus),
               GlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,7 +107,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
               if ((lesson.unblockedBy ?? '').trim().isNotEmpty) ...<Widget>[
                 const SizedBox(height: OstinatoSpace.lg),
                 Container(
-                  padding: const EdgeInsets.all(18),
+                  padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
                   decoration: BoxDecoration(
                     gradient: hue.softGradient,
                     borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
@@ -147,7 +152,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                   color: OstinatoPalette.of(context).textFaint,
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               OutlinedButton(
                 onPressed: () => Navigator.of(context).pop(),
                 style: OutlinedButton.styleFrom(
@@ -161,7 +166,10 @@ class LessonLockedScreenRoute extends StatelessWidget {
                 ),
                 child: Text(
                   '${localized(context, 'Back to', 'Geri dön:')} ${catalogName(context, discipline.courses.first.id, discipline.courses.first.displayName)}',
-                  style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w500),
+                  style: hankenText(
+                    size: OstinatoType.bodyPlus,
+                    weight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],

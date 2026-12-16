@@ -243,7 +243,12 @@ class ReviewScreenRoute extends StatelessWidget {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 10, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.smPlus,
+            OstinatoSpace.xlMinus,
+            40,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -263,7 +268,7 @@ class ReviewScreenRoute extends StatelessWidget {
                   const SizedBox(width: 48),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               Text(
                 catalogName(context, lessId, lessName),
                 style: hankenText(
@@ -272,7 +277,7 @@ class ReviewScreenRoute extends StatelessWidget {
                   height: 1.15,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: OstinatoSpace.smPlus),
               Text(
                 // O-070 (ikinci tur, KANITA BAKINCA): sıfır-ölçüm hâlinde
                 // bu satır "42 S MEASURED" diyordu ve gövde "tek kare
@@ -284,9 +289,9 @@ class ReviewScreenRoute extends StatelessWidget {
                 '${localized(context, 'NO SCORE', 'PUAN YOK')}',
                 style: monoText(),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               Container(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
                 decoration: BoxDecoration(
                   gradient: hue.gradient,
                   borderRadius: BorderRadius.circular(OstinatoRadius.xl),
@@ -299,7 +304,7 @@ class ReviewScreenRoute extends StatelessWidget {
                       localized(context, 'What we measured', 'ÖLÇTÜKLERİMİZ'),
                       color: hue.ink,
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: OstinatoSpace.xsPlus),
                     Text(
                       ReviewCopyTr.verdict(context, summary.verdict),
                       key: const Key('review-verdict'),
@@ -343,7 +348,10 @@ class ReviewScreenRoute extends StatelessWidget {
                               },
                             ),
                       key: const Key('review-measured-body'),
-                      style: hankenText(size: OstinatoType.smallPlus, height: 1.55),
+                      style: hankenText(
+                        size: OstinatoType.smallPlus,
+                        height: 1.55,
+                      ),
                     ),
                   ],
                 ),
@@ -397,7 +405,10 @@ class ReviewScreenRoute extends StatelessWidget {
                                   child: Text(
                                     message,
                                     key: const Key('review-last-session-error'),
-                                    style: hankenText(size: OstinatoType.smallPlus, height: 1.5),
+                                    style: hankenText(
+                                      size: OstinatoType.smallPlus,
+                                      height: 1.5,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -430,11 +441,14 @@ class ReviewScreenRoute extends StatelessWidget {
                                     ),
                                     color: hue.ink,
                                   ),
-                                  const SizedBox(height: 6),
+                                  const SizedBox(height: OstinatoSpace.xsPlus),
                                   Text(
                                     _lastSessionLine(context, prev),
                                     key: const Key('review-last-session-note'),
-                                    style: hankenText(size: OstinatoType.smallPlus, height: 1.5),
+                                    style: hankenText(
+                                      size: OstinatoType.smallPlus,
+                                      height: 1.5,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -462,7 +476,7 @@ class ReviewScreenRoute extends StatelessWidget {
                         'NEYİ DEĞERLENDİRMEDİK, NEDEN?',
                       ),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: OstinatoSpace.xsPlus),
                     // Sayı LİSTEDEN türer. Elle yazılıydı ('Three things')
                     // ve tam altındaki liste de elle yazılıydı: dördüncü
                     // kalem eklenince başlık SESSİZCE bayatlardı — O-029'un
@@ -485,7 +499,7 @@ class ReviewScreenRoute extends StatelessWidget {
                         color: OstinatoPalette.of(context).ink,
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    const SizedBox(height: OstinatoSpace.mdPlus),
                     for (final String g in gaps)
                       Padding(
                         padding: const EdgeInsets.only(
@@ -521,7 +535,7 @@ class ReviewScreenRoute extends StatelessWidget {
               ),
               const SizedBox(height: OstinatoSpace.lg),
               Container(
-                padding: const EdgeInsets.all(18),
+                padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
                 decoration: BoxDecoration(
                   color: p.controlSurface,
                   borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
@@ -543,7 +557,7 @@ class ReviewScreenRoute extends StatelessWidget {
                       ),
                       style: hankenText(size: 17.5, weight: FontWeight.w500),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: OstinatoSpace.xsPlus),
                     Text(
                       ReviewCopyTr.text(
                         context,
@@ -587,7 +601,7 @@ class ReviewScreenRoute extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: OstinatoSpace.xlMinus),
               PrimaryButton(
                 label: localized(context, 'Done', 'Bitti'),
                 onPressed: done,

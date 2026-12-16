@@ -60,7 +60,12 @@ class CourseScreenRoute extends StatelessWidget {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            40,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -90,7 +95,7 @@ class CourseScreenRoute extends StatelessWidget {
                   height: 1.1,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: OstinatoSpace.smPlus),
               Text(
                 catalogGoal(context, course.id, course.goal),
                 key: const Key('course-goal'),
@@ -113,7 +118,7 @@ class CourseScreenRoute extends StatelessWidget {
               const SizedBox(height: 22),
               for (final Lesson l in course.lessons)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.only(bottom: OstinatoSpace.smPlus),
                   child: _LessonRow(
                     discipline: discipline,
                     lesson: l,
@@ -225,12 +230,12 @@ class _LessonRow extends StatelessWidget {
                     catalogName(context, lesson.id, lesson.displayName),
                     style: hankenText(size: 15.5, weight: FontWeight.w500),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: OstinatoSpace.xsPlus),
                   Text(
                     lessonMetadata(context, lesson.minutes, lesson.focus),
                     style: monoText(),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: OstinatoSpace.smPlus),
                   Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 9,
@@ -288,7 +293,10 @@ class _LessonRow extends StatelessWidget {
                           'Read why ›',
                           'Nedenini oku ›',
                         ),
-                        style: hankenText(size: OstinatoType.captionPlus, color: hue.ink),
+                        style: hankenText(
+                          size: OstinatoType.captionPlus,
+                          color: hue.ink,
+                        ),
                       ),
                     ],
                   ),

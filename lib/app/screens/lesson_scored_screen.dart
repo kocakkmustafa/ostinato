@@ -37,7 +37,12 @@ class LessonScoredScreenRoute extends StatelessWidget {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            40,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -62,7 +67,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                 '· ${catalogUpperName(context, discipline.id, discipline.displayName)}',
                 style: monoText(),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: OstinatoSpace.xlMinus),
               if (!isGuide && contract != null) ...<Widget>[
                 GlassCard(
                   child: Column(
@@ -76,7 +81,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                         ),
                         color: hue.ink,
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: OstinatoSpace.xsPlus),
                       Center(
                         child: SizedBox(
                           width: 200,
@@ -95,7 +100,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: OstinatoSpace.xsPlus),
                       Text(
                         localized(
                           context,
@@ -116,7 +121,10 @@ class LessonScoredScreenRoute extends StatelessWidget {
                             "v5": AppDecimal(contract.cueThresholdDeg, 1),
                           },
                         ),
-                        style: hankenText(size: OstinatoType.smallPlus, height: 1.55),
+                        style: hankenText(
+                          size: OstinatoType.smallPlus,
+                          height: 1.55,
+                        ),
                       ),
                       const SizedBox(height: OstinatoSpace.sm),
                       // DÜZELTME-2 (O-099, koordinatör hükmü 2026-08-12):
@@ -178,7 +186,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
               ],
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
+                  horizontal: OstinatoSpace.lgPlus,
                   vertical: OstinatoSpace.lg,
                 ),
                 decoration: BoxDecoration(
@@ -207,12 +215,15 @@ class LessonScoredScreenRoute extends StatelessWidget {
                               'A setup check runs first: your frame and the light. Measuring does not begin until both pass.',
                               'Önce kadraj ve ışık denetlenir. İkisi de uygun olmadan ölçüm başlamaz.',
                             ),
-                      style: hankenText(size: OstinatoType.smallPlus, height: 1.55),
+                      style: hankenText(
+                        size: OstinatoType.smallPlus,
+                        height: 1.55,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: OstinatoSpace.xlMinus),
               PrimaryButton(
                 label: isGuide
                     ? localized(context, 'Continue', 'Devam et')

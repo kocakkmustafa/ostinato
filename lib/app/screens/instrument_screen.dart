@@ -40,7 +40,12 @@ class InstrumentScreenRoute extends StatelessWidget {
               DecoratedBox(
                 decoration: BoxDecoration(gradient: hue.gradient),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 22),
+                  padding: const EdgeInsets.fromLTRB(
+                    OstinatoSpace.xlMinus,
+                    OstinatoSpace.mdPlus,
+                    OstinatoSpace.xlMinus,
+                    22,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -82,31 +87,35 @@ class InstrumentScreenRoute extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     if (discipline.id == 'guitar') ...<Widget>[
                       const MeasuredPracticeCard(),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: OstinatoSpace.mdPlus),
                     ],
-                    const SizedBox(height: 20),
+                    const SizedBox(height: OstinatoSpace.xlMinus),
                     kicker(localized(context, 'Courses', 'Kurslar')),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: OstinatoSpace.smPlus),
                     // v1: the v1 course opens from the measured-practice card
                     // above; the pre-v1 60-lesson journey is not linked. The
                     // note tool that lived on the journey page moves here.
                     if (discipline.id == 'guitar') ...<Widget>[
                       const NoteObservationCard(),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: OstinatoSpace.smPlus),
                     ],
                     for (final Course c in discipline.courses)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.only(
+                          bottom: OstinatoSpace.smPlus,
+                        ),
                         child: Material(
                           color: Colors.transparent,
                           child: NavCardInkWell(
-                            borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
+                            borderRadius: BorderRadius.circular(
+                              OstinatoRadius.xlMinus,
+                            ),
                             onTap: () => Navigator.of(context).push(
                               MaterialPageRoute<void>(
                                 builder: (_) => CourseScreenRoute(
@@ -118,7 +127,9 @@ class InstrumentScreenRoute extends StatelessWidget {
                             child: Ink(
                               padding: const EdgeInsets.all(17),
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
+                                borderRadius: BorderRadius.circular(
+                                  OstinatoRadius.xlMinus,
+                                ),
                                 gradient: hue.softGradient,
                                 border: Border.all(
                                   color: OstinatoPalette.of(
