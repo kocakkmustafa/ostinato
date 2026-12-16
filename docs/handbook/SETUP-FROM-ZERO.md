@@ -7,12 +7,14 @@ Written 2026-12-16 from the repo sources at `main` `aec50ee2`. Nobody has follow
 | Item | Version | Source |
 |---|---|---|
 | Flutter | 3.47.9, stable channel (Dart `^3.11.0`) | `.fvmrc`, `.github/workflows/checks.yml:62-65`, `pubspec.yaml:21-22` |
-| Rust | 1.100.1 with clippy and rustfmt, plus 9 targets | `rust/rust-toolchain.toml:4-7`, installed by `(cd rust && rustup toolchain install)` at `checks.yml:90-93` |
+| Rust | 1.100.1 with clippy and rustfmt, plus 9 targets | `rust/rust-toolchain.toml:5-7` (`:4` is the `[toolchain]` header; version on `:5`), installed by `(cd rust && rustup toolchain install)` at `checks.yml:90-93` |
 | Python 3 | not pinned; CI uses the runner default (the author's machine had 3.14.7) | no `setup-python` step in `.github/workflows/` |
-| `flutter_rust_bridge` | 2.13.0 (Dart and Rust equal) | `pubspec.yaml`, `rust/Cargo.toml:21` |
+| `flutter_rust_bridge` | 2.13.0 (Dart and Rust equal) | `pubspec.yaml:104`, `rust/Cargo.toml:18` |
 | Runner | `ubuntu-26.04` for tests; `macos-26` for the iOS build | `checks.yml:35`, `:354` |
 
-You need a Mac or Linux machine, `git`, `curl`, `shasum` (the fetch script calls `shasum -a 256`, `tool/fetch_pose_model.sh:41`), `python3` and `bash`. Android SDK and Xcode are NOT needed for analyze and test (the Android and iOS builds are separate CI jobs, `checks.yml:206`, `:352`).
+You need a Mac or Linux machine, `git`, `curl`, `shasum` (the fetch script calls `shasum -a 256`, `tool/fetch_pose_model.sh:41`), `python3` and `bash`. Android SDK and Xcode are not needed for analyze and test according to the CI layout (the Android and iOS builds are separate CI jobs, `checks.yml:206`, `:352`). A C toolchain or linker for the host is LIKELY needed, not confirmed: `flutter test` builds the Rust crate for the host through `hook/build.dart` (`cratePath: 'rust'`), and a Rust build normally links with the system linker. The trial machine already had Xcode and its tools, so a machine without a C toolchain was NOT tried; nothing in the repo says what is minimally required.
+
+The pinned Flutter is 3.47.9. The trial (below) ran with Flutter 3.47.5, not the pinned version, and everything passed; the pinned version itself was not tried.
 
 ## Steps
 
@@ -31,13 +33,13 @@ You need a Mac or Linux machine, `git`, `curl`, `shasum` (the fetch script calls
    ```
    (cd rust && rustup toolchain install)
    ```
-   This reads `rust/rust-toolchain.toml`. Expected: rustup downloads 1.100.1 and the nine targets (iOS, Android, macOS, Linux). It is a large download; `flutter test` builds the Rust crate for the host through `hook/build.dart` and needs the host target to be listed there (`rust-toolchain.toml:16-22` comment).
+   This reads `rust/rust-toolchain.toml`. Expected: rustup downloads 1.100.1 and the nine targets (iOS, Android, macOS, Linux). It is a large download; `flutter test` builds the Rust crate for the host through `hook/build.dart` and needs the host target to be listed there (`rust/rust-toolchain.toml:19-21` comment).
 
 5. Fetch the pose model (git-ignored, so a fresh clone does not have it).
    ```
    bash tool/fetch_pose_model.sh
    ```
-   Where it comes from: the script downloads `pose_landmarker_full/float16/1/pose_landmarker_full.task` from `storage.googleapis.com/mediapipe-models` (`tool/fetch_pose_model.sh:20-24`) and stops unless the SHA-256 equals the value pinned in the script (`:22`, `:39-44`). The file lands at `assets/models/pose_landmarker_full.v1.task`, which `pubspec.yaml:289` lists as an asset, so analyze and tests need it. Before downloading, the script copies the file from a Core checkout under `$HOME/Documents/YULAlab-AI/ventures/motion-core/lib/tools/fixture_pipeline/models/` if that exists (`:48`); on a clean machine it does not, so it downloads. Expected last lines: `SHA doğrulandı: 5134a3aa...` and `-> assets/models/pose_landmarker_full.v1.task` (the messages are in Turkish).
+   Where it comes from: the script downloads `pose_landmarker_full/float16/1/pose_landmarker_full.task` from `storage.googleapis.com/mediapipe-models` (`tool/fetch_pose_model.sh:20-24`) and stops unless the SHA-256 equals the value pinned in the script (`:22`, `:39-44`). The file lands at `assets/models/pose_landmarker_full.v1.task`, which `pubspec.yaml:289` lists as an asset, so analyze and tests need it. Before downloading, the script copies the file from a Core checkout under `$HOME/Documents/YULAlab-AI/ventures/motion-core/lib/tools/fixture_pipeline/models/` if that exists (`:48`); on a clean machine it does not, so it downloads. Expected last lines (`tool/fetch_pose_model.sh:43`, `:60`): `✓ SHA doğrulandı: ` followed by the full 64-character SHA-256 (it starts `5134a3aa`), then `→ assets/models/pose_landmarker_full.v1.task` (the messages are in Turkish; the arrow is `→`).
 
 6. Resolve dependencies exactly as CI does.
    ```
@@ -46,7 +48,7 @@ You need a Mac or Linux machine, `git`, `curl`, `shasum` (the fetch script calls
    (cd packages/ostinato_posture && dart pub get --enforce-lockfile)
    (cd tools/dart_pilot && dart pub get --enforce-lockfile)
    ```
-   (`checks.yml:88`, `:142-147`). Expected: "Got dependencies" without lockfile changes. How Motion Core resolves: all Core packages are `git:` dependencies on `https://github.com/kocakkmustafa/motion-core.git` at one pinned commit (`pubspec.yaml`, `ref: d8d63cc9...`), so a machine without a sibling Core folder fetches them from GitHub; no local Core checkout is needed. `pubspec_overrides.yaml` (root and in both sub-packages) is committed; the root one only redirects `video_player` and three platform packages to `third_party/video_player_permit/` (inside this repo), and the two sub-package ones are empty (`dependency_overrides:` with nothing). CI has an optional read-only token step for Core that is skipped when the secret is absent, because Core is public (`checks.yml:70-89`).
+   (`checks.yml:88`, `:142-147`). Expected: "Got dependencies" without lockfile changes. How Motion Core resolves: all Core packages are `git:` dependencies on `https://github.com/kocakkmustafa/motion-core.git` at one pinned commit (`pubspec.yaml`, `ref: d8d63cc9...`), so a machine without a sibling Core folder fetches them from GitHub; no local Core checkout is needed. `pubspec_overrides.yaml` is committed in the root and in both sub-packages, and also in `tools/dart_pilot/` (`tools/dart_pilot/pubspec_overrides.yaml`, one line `dependency_overrides:`, empty); the root one only redirects `video_player` and three platform packages to `third_party/video_player_permit/` (inside this repo), and the sub-package ones are empty (`dependency_overrides:` with nothing). CI has an optional read-only token step for Core that is skipped when the secret is absent, because Core is public (`checks.yml:70-89`).
 
 7. Run the analyzers.
    ```
@@ -68,7 +70,7 @@ You need a Mac or Linux machine, `git`, `curl`, `shasum` (the fetch script calls
    ```
    bash tools/run_gates.sh --set py --ci
    ```
-   Expected: every gate prints a pass line and the script exits 0. `--set` takes `all`, `fast` (py + dart), `py`, `dart`, `heavy` (`tools/run_gates.sh:21-23`). `heavy` is the nightly mutation gate (`.github/workflows/gates-heavy.yml`, cron 02:17).
+   Without `--ci` the script has a side effect on your home directory: if `build` in the repo root is a symlink with a missing target it creates the folder `$HOME/ostinato_buildout/app`; if `build` does not exist it creates that folder and a symlink `build` pointing to it; if `build` is a real directory or file it prints a warning and skips this (`tools/run_gates.sh:74-90`). With `--ci` (or `--list`) nothing is written to `$HOME` and no link is made (`:75-76`). The command shown uses `--ci`. Expected: the script exits 0 (the trial saw one gate reported as "KANIT BEKLİYOR" rather than passed, see the trial record). `--set` takes `all`, `fast` (py + dart), `py`, `dart`, `heavy` (`tools/run_gates.sh:21-23`). `heavy` is the nightly mutation gate (`.github/workflows/gates-heavy.yml`, cron 02:17).
 
 10. Install the commit hook (once per clone).
     ```
@@ -83,15 +85,15 @@ You need a Mac or Linux machine, `git`, `curl`, `shasum` (the fetch script calls
     cargo clippy --locked --workspace --all-targets -- -D warnings
     cargo test --locked --workspace
     ```
-    `cargo deny` also runs in CI (`checks.yml:456`); installing it locally is not described in the repo.
+    `cargo deny` also runs in CI (`checks.yml:456`); installing it locally is not described in the repo. The `rust-r0` job runs more than this (`checks.yml:418-544`): the Rust toolchain install (`:442`), the Pose model fetch (`:473`), `flutter pub get --enforce-lockfile` (`:484`), the Dart-to-Rust smoke test `flutter test test/rust_smoke_test.dart` (`:494`), the parity tests `flutter test test/rust_parity` (`:498`), the golden-vector report `dart run tool/rust_parity_export.dart --check rust/parity/golden --report` (`:501`), the `ostinato_parity` measure test and the R2 reports for fft, yin, gate and aligner (`cargo test --locked -p ostinato_parity --test <measure|r2_fft|r2_yin|r2_gate|r2_aligner>`, `:506-524`), installing `cargo-llvm-cov` 0.9.2 (`:526-538`) and the parity-crate line coverage floor of 90 percent (`:540-544`). None of these extra steps were run in the trial.
 
 ## Common failures (from what the repo documents)
 
 - `Failure writing output to destination` (curl exit 23) in the pose-model step: the `assets/models/` folder did not exist. The script now creates it (`tool/fetch_pose_model.sh:37` `mkdir -p`).
 - `SHA UYUŞMUYOR` from the fetch script: the downloaded file differs from the pin. Never switch the URL to `latest`; the `latest` and `1` models differ with the same size (`tool/fetch_pose_model.sh:8-12`).
 - Dangling `build` symlink on another machine made `flutter test` crash in the past; `build` is now untracked and the gate script repairs it (`tools/run_gates.sh:48-52`, `.gitignore:3-8`). Do not commit a `build` link.
-- A Rust target missing in `rust-toolchain.toml` breaks `flutter test` through `native_toolchain_rust` (`rust/rust-toolchain.toml:16-20` comment). Run step 4 again.
-- Two pins of the same Core package with different ref strings are two sources for Pub (`pubspec.yaml:46-50`). Change all pins together, and only on a task order (`AGENTS.md`).
+- A Rust target missing in `rust-toolchain.toml` breaks `flutter test` through `native_toolchain_rust` (`rust/rust-toolchain.toml:19-21` comment). Run step 4 again.
+- Two pins of the same Core package with different ref strings are two sources for Pub (`pubspec.yaml:54-57`). Change all pins together, and only on a task order (`AGENTS.md`).
 - `flutter pub get --enforce-lockfile` fails when `pubspec.lock` and `pubspec.yaml` disagree; fix the lockfile in a normal commit, do not drop the flag (not documented beyond CI use; not verified).
 - Pre-commit hook fails: it runs the same gates as CI; read the failing gate name and fix the cause. `check_gate_ci_coverage.py` forbids loosening a gate (`AGENTS.md`).
 
