@@ -45,31 +45,31 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 1.3 Rust crate `rust/` and how Dart reaches it
 
-- One crate, `ostinato_native`, `staticlib` + `cdylib` (`rust/Cargo.toml:5`, `:12-15`); toolchain pinned to a concrete version in `rust/rust-toolchain.toml:4`.
+- One crate, `ostinato_native`, `staticlib` + `cdylib` (`rust/Cargo.toml:5`, `:12-15`); toolchain pinned to a concrete version in `rust/rust-toolchain.toml:5`.
 - Modules: `api` (the only surface exposed to Dart), and pure logic not exposed: `dsp`, `sync`, `srs`, `practice`, `retention`, `drill` (`rust/src/lib.rs:7-26`).
 - Exposed functions today: `add`, `dft_magnitude`, `panic_probe`, `srs_schedule` (`rust/src/api/mod.rs:9,18,43,76`).
-- Bridge: `flutter_rust_bridge` 2.13.0 on both sides (`pubspec.yaml`, `rust/Cargo.toml:21`). Codegen config `rust/flutter_rust_bridge.yaml` writes `lib/src/rust/api.dart`, `lib/src/rust/frb_generated.dart`, `lib/src/rust/frb_generated.io.dart`; the Rust side is `rust/src/frb_generated.rs`.
+- Bridge: `flutter_rust_bridge` 2.13.0 on both sides (`pubspec.yaml`, `rust/Cargo.toml:18`). Codegen config `rust/flutter_rust_bridge.yaml` writes `lib/src/rust/api.dart`, `lib/src/rust/frb_generated.dart`, `lib/src/rust/frb_generated.io.dart`; the Rust side is `rust/src/frb_generated.rs`.
 - Build: `hook/build.dart` compiles the crate through Flutter native assets (no Cargokit); CI installs the toolchain before `flutter test` and builds (`.github/workflows/checks.yml:90-93`).
-- Callers in the shell: `lib/app/course/rust_ear_review_scheduler.dart:19` (`RustLib.init`, ear review scheduling) and `lib/src/dsp/rust_audio_analyzer.dart:22`.
+- Callers in the shell: `lib/app/course/rust_ear_review_scheduler.dart:19` (`RustLib.init`, ear review scheduling) The only other `RustLib.init` call, `lib/src/dsp/rust_audio_analyzer.dart:22`, is present but not wired to any product caller (`lib/src/dsp/audio_analyzer.dart:3`, `tools/dead_code_exempt.v1.json:47`).
 - Contradiction: `rust/README.md:3-5` still says no screen calls Rust. The scheduler call above shows otherwise.
 
 ### 1.4 Motion Core pin
 
-- Pin: full 40-character commit `d8d63cc94dcbd2a3d3d8098484c36c12f0222046`, written once per dependency in `pubspec.yaml` (motion_account, motion_core, motion_content, motion_camera, motion_entitlements, all `git:` with `url: https://github.com/kocakkmustafa/motion-core.git`) and in both sub-packages (`packages/ostinato_audio/pubspec.yaml:24`, `packages/ostinato_posture/pubspec.yaml:14`). The comment at `pubspec.yaml:46-50` explains why all refs must be identical (Pub treats different ref strings as different sources). A test checks the pins: `test/dependency_pin_test.dart`.
+- Pin: full 40-character commit `d8d63cc94dcbd2a3d3d8098484c36c12f0222046`, written once per dependency in `pubspec.yaml` (motion_account, motion_core, motion_content, motion_camera, motion_entitlements, all `git:` with `url: https://github.com/kocakkmustafa/motion-core.git`) and in both sub-packages (`packages/ostinato_audio/pubspec.yaml:24`, `packages/ostinato_posture/pubspec.yaml:14`). The comment at `pubspec.yaml:54-57` explains why all refs must be identical (Pub treats different ref strings as different sources). A test checks the pins: `test/dependency_pin_test.dart`.
 - The pin is an ancestor of Core `main` `a844e43`; between them only three test files changed under `packages/` and `supabase/functions/` (checked with `git diff --stat` in the Core clone).
 - Core packages the app imports in `lib/`: `motion_account`, `motion_entitlements`, `motion_content`, `motion_camera`, `motion_core` (import counts from `grep` over `lib/`; the rule is in `test/architecture_boundary_test.dart:13-16`).
 - Core packages present in Core but not used by the app: `motion_audio`, `motion_feedback`, `motion_media`, `motion_platform_signals`, `motion_store`, `motion_telemetry` (`core:packages/`); some are transitive (not verified which).
 
 ## 2. Data flows
 
-### 2.1 Microphone audio (stays on the device)
+### 2.1 Microphone audio (no upload found in the Dart code; protected by a test; not measured on a phone)
 
 1. The user starts a practice or tuner attempt; the shell checks the permission (`audio/mic_permission_gate.dart`).
 2. Dart calls the native channel `com.yulalab.ostinato/audio_capture`, method `start` (`audio/audio_capture_channel.dart:367-370`, `:506`).
 3. Android records with `AudioRecord` (`android/.../AudioCaptureStreamer.kt:102`); iOS uses `AVAudioEngine` (`ios/Runner/AudioCaptureStreamer.swift:123`).
-4. Samples come back to Dart as a `Stream<RawAudioEvent>` (`audio/audio_capture_channel.dart:200`, `:389`) and go to the analysers in `packages/ostinato_audio` (`tuner/tuner_analysis.dart:1`) and the practice loop. Results are note observations; nothing in the path opens a network client.
-5. Evidence that nothing uploads it: the files in `lib/` that import a network-capable library are `account_ownership_epoch.dart`, `motion_account_bootstrap.dart`, `ostinato_membership_page.dart` and three under `session/` (grep for `package:http`, `HttpClient`, `supabase_flutter`); none is in `audio/`, `tuner/` or `practice/`. `test/ost_p0_02_egress_test.dart:1-24` records zero HTTP clients and zero sockets during fake-mic capture and states its limits (native layers and a phone network capture are out of scope). The on-phone capture (`docs/device-day/SEC-OST-01-YAKALAMA.md`) has not been done (not verified).
-6. Optional own recording: a temporary WAV in the temp directory, deleted on the next run or at launch sweep (`practice/own_recording/own_recording.dart:15`, `:61`; `main.dart:49`; ADR-005 in `docs/yula-execution/DECISIONS.md:42-52`). Whether this feature is reachable in the release build was not checked.
+4. Samples come back to Dart as a `Stream<RawAudioEvent>` (`audio/audio_capture_channel.dart:200`, `:389`) and go to the analysers in `packages/ostinato_audio` (`tuner/tuner_analysis.dart:1`) and the practice loop. Results are note observations. No network client was found in this path in the Dart code (step 5); native code and plugins were not checked.
+5. Evidence, and its limit: the files in `lib/` that import a network-capable library are `account_ownership_epoch.dart`, `motion_account_bootstrap.dart`, `ostinato_membership_page.dart` and three under `session/` (grep for `package:http`, `HttpClient`, `supabase_flutter`); none is in `audio/`, `tuner/` or `practice/`. `test/ost_p0_02_egress_test.dart:1-24` records zero HTTP clients and zero sockets during fake-mic capture and states its own limit: the native (Swift/Kotlin) layer and third-party plugins' own traffic are out of scope, and it is a claim of "protected by a test", not "proven" (`test/ost_p0_02_egress_test.dart:21-24`). The Android manifest holds `INTERNET` (step 7). The on-phone capture (`docs/device-day/SEC-OST-01-YAKALAMA.md`) has not been done (not verified).
+6. Optional own recording: a temporary WAV in the temp directory, deleted on the next run or at launch sweep (`practice/own_recording/own_recording.dart:15`, `:61`; `main.dart:49`; ADR-009, `docs/yula-execution/DECISIONS.md:83-87`, which replaces ADR-005 and ADR-007). Whether this feature is reachable in the release build was not checked.
 7. The Android manifest holds `INTERNET` and `RECORD_AUDIO` (`android/app/src/main/AndroidManifest.xml:3-4`); the egress test pins that state.
 
 ### 2.2 Camera frames (flags closed)
@@ -101,7 +101,7 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 2.5 Progress storage on the device
 
-1. Practice progress is one JSON file `v1_practice_progress.v1.json` in the application support directory (`practice/loop/practice_progress_store.dart:263`, `:281`); an unknown newer schema is quarantined, not overwritten (`:118-158`).
+1. Practice progress is one JSON file `v1_practice_progress.v1.json` in the application support directory (`practice/loop/practice_progress_store.dart:263`, `:281`); a file written by a newer app (an integer schema version above 1) is left untouched and is not treated as damage (`:132-136`, `:155-157`); quarantine is only for corrupt files (`:118-121`, `:187-193`).
 2. Session summaries are lines in `sessions.jsonl` in the same directory (`session_store.dart:112-118`).
 3. Account-scoped data sits under a per-account folder with an ownership epoch (`account_data_directory.dart`, `account_ownership_epoch.dart`).
 4. No server copy: progress sync is closed (`ostinato_release_policy.dart:73`). The engine in `lib/app/sync/` is unwired and the Rust merge in `rust/src/sync/` is not exposed to Dart.
