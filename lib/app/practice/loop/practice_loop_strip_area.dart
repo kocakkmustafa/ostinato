@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+
 import '../setup/setup_profile_store.dart';
 import '../../app_locale.dart';
 import '../../app_theme.dart';
@@ -228,7 +229,7 @@ class PracticeStripArea extends StatelessWidget {
             SizedBox(
               height: 190,
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(OstinatoRadius.md),
                 child: PracticeTabStrip(
                   score: score,
                   displayBeat: c.displayBeat,

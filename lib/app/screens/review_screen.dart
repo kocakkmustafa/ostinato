@@ -6,6 +6,7 @@ import '../catalog_copy_tr.dart';
 
 import '../content.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../session_store.dart';
 import 'review_copy_tr.dart';
@@ -288,7 +289,7 @@ class ReviewScreenRoute extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   gradient: hue.gradient,
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.xl),
                   border: Border.all(color: p.glassBorder),
                 ),
                 child: Column(
@@ -384,7 +385,9 @@ class ReviewScreenRoute extends StatelessWidget {
                                   padding: const EdgeInsets.all(16),
                                   decoration: BoxDecoration(
                                     color: p.controlSurface,
-                                    borderRadius: BorderRadius.circular(16),
+                                    borderRadius: BorderRadius.circular(
+                                      OstinatoRadius.lg,
+                                    ),
                                     border: Border.all(color: p.controlBorder),
                                   ),
                                   child: Text(
@@ -407,7 +410,9 @@ class ReviewScreenRoute extends StatelessWidget {
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
                                 color: p.controlSurface,
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(
+                                  OstinatoRadius.lg,
+                                ),
                                 border: Border.all(color: p.controlBorder),
                               ),
                               child: Column(
@@ -552,7 +557,7 @@ class ReviewScreenRoute extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: p.controlSurface,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.lg),
                 ),
                 // DÜZELTME (koordinatör, 2026-08-06, M-F-186): "yet"
                 // çıkarıldı — bir zaman taahhüdüydü. Kalan cümle bugünün

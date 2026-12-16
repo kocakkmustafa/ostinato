@@ -1,10 +1,12 @@
 import '../app_theme.dart';
+
 import 'package:flutter/material.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:motion_account/motion_account.dart'
     show motionCameraCoachingAvailable;
 
 import '../app_locale.dart';
+import '../design/ostinato_tokens.dart';
 import '../ostinato_release_policy.dart';
 import '../content.dart';
 import '../cue_text.dart';
@@ -275,7 +277,7 @@ class _StarterRow extends StatelessWidget {
       color: Colors.transparent,
       child: NavCardInkWell(
         key: Key('starter-${discipline.id}'),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(OstinatoRadius.lg),
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => lessonScreenFor(
@@ -288,7 +290,7 @@ class _StarterRow extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(OstinatoRadius.lg),
             color: hue.soft.first,
             border: Border.all(color: OstinatoPalette.of(context).glassBorder),
           ),
@@ -346,7 +348,7 @@ class _InstrumentCard extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: NavCardInkWell(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xl),
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => InstrumentScreenRoute(discipline: discipline),
@@ -355,7 +357,7 @@ class _InstrumentCard extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(OstinatoRadius.xl),
             gradient: hue.gradient,
             border: Border.all(color: OstinatoPalette.of(context).glassBorder),
           ),
@@ -412,7 +414,7 @@ class _EarTrainingCard extends StatelessWidget {
       color: Colors.transparent,
       child: NavCardInkWell(
         key: const Key('ear-training-entry'),
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xl),
         onTap: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => V1PracticeListScreen(
@@ -434,7 +436,7 @@ class _EarTrainingCard extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(OstinatoRadius.xl),
             gradient: LinearGradient(
               colors: [palette.glassStart, palette.glassEnd],
             ),

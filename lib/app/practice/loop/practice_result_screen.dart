@@ -5,6 +5,7 @@ import '../../app_theme.dart';
 import '../../bidi_notation.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../display/practice_display_copy.dart';
 import '../../ui_copy.dart';
@@ -205,10 +206,7 @@ class PracticeResultScreen extends StatelessWidget {
                         child: Text(
                           uiText(context, RhythmCopy.relativeNote),
                           key: const Key('result-relative-timing'),
-                          style: hankenText(
-                            size: 12,
-                            color: palette.textMuted,
-                          ),
+                          style: hankenText(size: 12, color: palette.textMuted),
                         ),
                       ),
                   ],
@@ -731,12 +729,12 @@ class PracticeResultScreen extends StatelessWidget {
             children: [
               for (final bar in byBar.keys)
                 FocusRing(
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.sm),
                   child: InkWell(
                     key: Key('result-bar-$bar'),
                     onTap: () =>
                         Navigator.of(context).pop(ResultActionLoop(bar, bar)),
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(OstinatoRadius.sm),
                     child: Container(
                       // Dokunma hedefi en az 48x48 (Android/iOS rehberi).
                       constraints: const BoxConstraints(
@@ -748,7 +746,7 @@ class PracticeResultScreen extends StatelessWidget {
                         vertical: 6,
                       ),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
+                        borderRadius: BorderRadius.circular(OstinatoRadius.sm),
                         border: Border.all(color: palette.outline),
                       ),
                       child: Center(

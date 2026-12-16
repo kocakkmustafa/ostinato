@@ -14,6 +14,7 @@ import '../content.dart';
 import '../cue_text.dart';
 import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../retention/weekly_goal.dart';
 import '../retention/weekly_goal_store.dart';
@@ -673,7 +674,7 @@ class _CueBLine extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
       decoration: BoxDecoration(
         color: OstinatoPalette.of(context).controlSurface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(OstinatoRadius.lg),
         border: Border.all(color: OstinatoPalette.of(context).controlBorder),
       ),
       child: Row(

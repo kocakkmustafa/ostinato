@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
+
 import '../app_locale.dart';
 import '../app_theme.dart';
+
 import 'package:motion_camera/motion_camera.dart';
 import 'package:motion_core/motion_core.dart' as core;
 import 'package:ostinato_posture/ostinato_posture.dart';
@@ -11,6 +13,7 @@ import 'package:ostinato_posture/ostinato_posture.dart';
 import '../camera_session.dart';
 import '../content.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../pose_model.dart';
 import 'live_screen.dart';
@@ -627,7 +630,7 @@ class _PassedStage extends StatelessWidget {
           gradient: OstinatoPalette.of(
             context,
           ).instrument(discipline.id).gradient,
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(OstinatoRadius.xl),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

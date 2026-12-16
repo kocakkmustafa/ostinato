@@ -1,10 +1,12 @@
 import '../app_theme.dart';
+
 import 'package:flutter/material.dart';
 
 import '../content.dart';
 import '../app_locale.dart';
 import '../catalog_copy_tr.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 
 /// Kilitli ders — sebep EKSİK ÖLÇÜMÜN ADIYLA, eşik değeriyle DEĞİL (§4/⑦).
@@ -44,7 +46,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.sm),
                 ),
                 child: Text(
                   localized(context, 'LOCKED', 'KİLİTLİ'),

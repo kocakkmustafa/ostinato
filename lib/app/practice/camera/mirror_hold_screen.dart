@@ -9,6 +9,7 @@ import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../camera_session.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_copy.dart';
 import '../../ui_copy.dart';
@@ -176,7 +177,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
             if (_live && camera != null) ...[
               ClipRRect(
                 key: const Key('mirror-preview'),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(OstinatoRadius.lg),
                 child: camera.preview(),
               ),
               const SizedBox(height: 12),

@@ -38,8 +38,10 @@ import 'ghost_policy.dart';
 import 'ghost_store.dart';
 import 'listening_off_store.dart';
 import 'other_practice_layer.dart';
+
 import 'package:permission_handler/permission_handler.dart'
     show PermissionStatus, PermissionStatusGetters, openAppSettings;
+
 import 'path_layer.dart';
 import 'path_summary.dart';
 import 'stage_copy.dart';
@@ -843,7 +845,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             : BoxDecoration(
                 color: p.surface,
                 border: Border.all(color: p.ink.withValues(alpha: 0.3)),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(OstinatoRadius.md),
               ),
         child: compact
             ? ExcludeSemantics(

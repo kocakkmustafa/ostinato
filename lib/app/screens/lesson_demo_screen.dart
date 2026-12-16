@@ -1,10 +1,12 @@
 import '../app_theme.dart';
+
 import 'package:flutter/material.dart';
 
 import '../content.dart';
 import '../app_locale.dart';
 import '../catalog_copy_tr.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 
 /// Historical teacher-reference notes. This page has no camera input and
@@ -45,7 +47,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                 ),
                 decoration: BoxDecoration(
                   color: hue.chip,
-                  borderRadius: BorderRadius.circular(8),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.sm),
                 ),
                 child: Text(
                   localized(
@@ -88,7 +90,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
                   gradient: hue.gradient,
-                  borderRadius: BorderRadius.circular(22),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.xl),
                   border: Border.all(
                     color: OstinatoPalette.of(context).glassBorder,
                   ),
@@ -242,7 +244,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.lg),
                 ),
                 // PLACEHOLDER(data): yalnız statik kayıtlı referans aralığı.
                 // Kamera kapalıdır; kullanıcıya ait ölçüm veya imleyici yoktur.
