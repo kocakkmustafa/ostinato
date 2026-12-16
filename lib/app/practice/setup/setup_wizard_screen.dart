@@ -6,6 +6,7 @@ import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../audio/audio_input_controller.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_check_memory.dart';
 import '../../ui_copy.dart';
@@ -33,6 +34,34 @@ Future<void> openSetupWizard(
         SetupWizardScreen(start: start, store: store, preset: preset),
   ),
 );
+
+/// One-line text of a detected setup warning (the wizard's placement step
+/// and the microphone health screen show the same words).
+String setupWarningText(BuildContext context, SetupWarning w) => switch (w) {
+  SetupWarning.voiceIsolation => localized(
+    context,
+    'Mic Mode is Voice Isolation: it filters the guitar out. Control Center › Mic Mode › Standard.',
+    'Mikrofon Modu Ses Yalıtımı: gitarı süzüp atar. Denetim Merkezi › Mikrofon Modu › Standart.',
+  ),
+  SetupWarning.wideSpectrum => localized(
+    context,
+    'Mic Mode is Wide Spectrum: room sound is boosted. Choose Standard in Control Center.',
+    'Mikrofon Modu Geniş Spektrum: oda sesi yükseltilir. Denetim Merkezi’nde Standart seç.',
+  ),
+  SetupWarning.headsetMic => localized(
+    context,
+    'The headset microphone is in use. The phone’s own microphone hears the guitar better.',
+    'Kulaklığın mikrofonu kullanılıyor. Telefonun kendi mikrofonu gitarı daha iyi duyar.',
+  ),
+  SetupWarning.bluetoothMic => localized(
+    context,
+    'A Bluetooth headset microphone is in use; it hears the guitar poorly.',
+    'Bluetooth kulaklık mikrofonu kullanılıyor; gitarı zayıf duyar.',
+  ),
+};
+
+/// Düğme odak halkası köşesi (OST-098 r2): düğmeler hap biçimli.
+final _pill = OstinatoRadius.all(OstinatoRadius.pill);
 
 class SetupWizardScreen extends StatefulWidget {
   const SetupWizardScreen({
@@ -77,6 +106,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   AudioEnvironment _env = AudioEnvironment.unknown;
   TunerCheck? _tuning;
   bool _tuningAsked = false;
+  // Summary read: made once per visit to the summary, not on every build.
+  Future<SetupProfile>? _summaryProfile;
 
   @override
   void initState() {
@@ -135,6 +166,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
     if (!mounted) return;
     final i = SetupStep.values.indexOf(step);
     setState(() {
+      _summaryProfile = null;
       _step = i + 1 < SetupStep.values.length ? SetupStep.values[i + 1] : null;
     });
   }
@@ -212,7 +244,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
                   'Audio stays in memory on this device; nothing is recorded or sent.',
                   'Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
                 ),
-                style: hankenText(size: 11.5, color: palette.textMuted),
+                style: hankenText(size: 12, color: palette.textMuted),
               ),
             ],
           ),
@@ -258,22 +290,31 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       spacing: 8,
       runSpacing: 4,
       children: [
-        FilledButton(
-          key: const Key('setup-primary'),
-          onPressed: onPrimary,
-          child: Text(primary),
+        FocusRing(
+          borderRadius: _pill,
+          child: FilledButton(
+            key: const Key('setup-primary'),
+            onPressed: onPrimary,
+            child: Text(primary),
+          ),
         ),
         if (secondary != null)
-          OutlinedButton(
-            key: const Key('setup-secondary'),
-            onPressed: onSecondary,
-            child: Text(secondary),
+          FocusRing(
+            borderRadius: _pill,
+            child: OutlinedButton(
+              key: const Key('setup-secondary'),
+              onPressed: onSecondary,
+              child: Text(secondary),
+            ),
           ),
         if (canSkip)
-          TextButton(
-            key: const Key('setup-skip'),
-            onPressed: _measure.busy ? null : () => _next(skipped: true),
-            child: Text(localized(context, 'Skip', 'Atla')),
+          FocusRing(
+            borderRadius: _pill,
+            child: TextButton(
+              key: const Key('setup-skip'),
+              onPressed: _measure.busy ? null : () => _next(skipped: true),
+              child: Text(localized(context, 'Skip', 'Atla')),
+            ),
           ),
       ],
     ),
@@ -315,7 +356,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
         Padding(
           padding: const EdgeInsets.only(top: 6),
           child: Text(
-            _warning(context, w),
+            setupWarningText(context, w),
             key: Key('setup-warning-${w.name}'),
             style: hankenText(size: 13, color: palette.warnInk),
           ),
@@ -340,29 +381,6 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       ),
     ]);
   }
-
-  String _warning(BuildContext context, SetupWarning w) => switch (w) {
-    SetupWarning.voiceIsolation => localized(
-      context,
-      'Mic Mode is Voice Isolation: it filters the guitar out. Control Center › Mic Mode › Standard.',
-      'Mikrofon Modu Ses Yalıtımı: gitarı süzüp atar. Denetim Merkezi › Mikrofon Modu › Standart.',
-    ),
-    SetupWarning.wideSpectrum => localized(
-      context,
-      'Mic Mode is Wide Spectrum: room sound is boosted. Choose Standard in Control Center.',
-      'Mikrofon Modu Geniş Spektrum: oda sesi yükseltilir. Denetim Merkezi’nde Standart seç.',
-    ),
-    SetupWarning.headsetMic => localized(
-      context,
-      'The headset microphone is in use. The phone’s own microphone hears the guitar better.',
-      'Kulaklığın mikrofonu kullanılıyor. Telefonun kendi mikrofonu gitarı daha iyi duyar.',
-    ),
-    SetupWarning.bluetoothMic => localized(
-      context,
-      'A Bluetooth headset microphone is in use; it hears the guitar poorly.',
-      'Bluetooth kulaklık mikrofonu kullanılıyor; gitarı zayıf duyar.',
-    ),
-  };
 
   Widget _meter(BuildContext context) {
     final palette = OstinatoPalette.of(context);
@@ -677,7 +695,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   }
 
   Widget _summary(BuildContext context) => FutureBuilder<SetupProfile>(
-    future: _store.load(),
+    future: _summaryProfile ??= _store.load(),
     builder: (context, snap) {
       final p = snap.data ?? SetupProfile.empty;
       String state(SetupStepRecord? r) => r == null

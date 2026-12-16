@@ -43,6 +43,17 @@ final class AccountDeleteTransport {
   AccountDeleteTransport({this.delayed = false});
 
   final bool delayed;
+
+  /// Wall-clock (not fake-clock) delay applied to the account-deletion request
+  /// before it is recorded and again before its held response is returned. It
+  /// simulates a loaded machine deterministically: a test that waits on a fixed
+  /// real-time budget instead of on the actual event fails with it.
+  Duration realLatency = Duration.zero;
+
+  Future<void> _loadedMachine() => realLatency == Duration.zero
+      ? Future<void>.value()
+      : Zone.root.run(() => Future<void>.delayed(realLatency));
+
   final started = Completer<void>();
   final response = Completer<http.Response>();
   final List<http.Request> deleteRequests = [];
@@ -56,6 +67,13 @@ final class AccountDeleteTransport {
   final Set<String> permanentReceiptIds = {};
   final List<String> permanentReceiptQueries = [];
   bool aliceUserMissing = false;
+
+  /// The fixture's Auth client, so the refresh endpoint can echo its session.
+  SupabaseClient? client;
+
+  /// Scripted answer of the refresh endpoint (user id, access token); null
+  /// echoes the client's current session.
+  (String, String)? refreshAs;
 
   /// Parental consent edge function (ADR-008): every request body is kept so
   /// tests can prove a call was or was not made; the answer is configurable.
@@ -83,11 +101,16 @@ final class AccountDeleteTransport {
       return _json(jsonDecode(_session(aliceUuid, 'A-signup')));
     }
     if (request.url.path.endsWith('/motion-delete-account')) {
+      await _loadedMachine();
       deleteRequests.add(request);
       deleteAuthorization = request.headers['Authorization'];
       deleteBody = jsonDecode(request.body) as Map<String, dynamic>;
       if (!started.isCompleted) started.complete();
-      if (delayed) return response.future;
+      if (delayed) {
+        final held = await response.future;
+        await _loadedMachine();
+        return held;
+      }
       return _json(receipt, status: receiptStatus);
     }
     if (request.url.path.endsWith('/motion_was_account_deleted')) {
@@ -111,7 +134,19 @@ final class AccountDeleteTransport {
       if (request.url.queryParameters['grant_type'] == 'password') {
         return _json(jsonDecode(_session(signInUserId, signInAccessToken)));
       }
-      return _json(jsonDecode(_session(aliceUuid, 'A-refreshed')));
+      // Core refreshes the session before every deletion (OST-093). Unless a
+      // test scripts the refresh, the endpoint echoes the current session, so
+      // the deletion keeps the same user and token it started with.
+      final scripted = refreshAs;
+      if (scripted != null) {
+        return _json(jsonDecode(_session(scripted.$1, scripted.$2)));
+      }
+      final current = client?.auth.currentSession;
+      return _json(
+        jsonDecode(
+          _session(current?.user.id ?? aliceUuid, current?.accessToken ?? 'A-refreshed'),
+        ),
+      );
     }
     if (request.url.path.endsWith('/motion_profiles')) return _json(<Object>[]);
     // Core 5832031 account page age read: a declared adult without consent row.
@@ -199,17 +234,26 @@ final class AccountDeleteFixture {
     operation.then<void>((_) {}, onError: (Object _, StackTrace _) {});
   }
 
+  final List<Future<void>> _coreDeleteSettlements = [];
+
+  /// Completes when every Core delete dispatched so far has settled, success or
+  /// failure. Tests wait on this event, never on a fixed real-time budget.
+  Future<void> get coreDeletesAllSettled =>
+      Future.wait(List<Future<void>>.of(_coreDeleteSettlements));
+
   void _recordDelete(Future<void> operation) {
     ++coreDeleteCalls;
     // Observe both outcomes without creating an unhandled error Future. The
     // caller still receives the original Core operation and its original error.
-    operation.then<void>(
-      (_) {
-        ++coreDeletesSettled;
-      },
-      onError: (Object _, StackTrace _) {
-        ++coreDeletesSettled;
-      },
+    _coreDeleteSettlements.add(
+      operation.then<void>(
+        (_) {
+          ++coreDeletesSettled;
+        },
+        onError: (Object _, StackTrace _) {
+          ++coreDeletesSettled;
+        },
+      ),
     );
   }
 
@@ -228,6 +272,7 @@ final class AccountDeleteFixture {
       authOptions: const AuthClientOptions(autoRefreshToken: false),
       httpClient: MockClient(transport.handle),
     );
+    transport.client = client;
     final root =
         supportRoot ??
         await Directory.systemTemp.createTemp('ostinato-delete-owner-');

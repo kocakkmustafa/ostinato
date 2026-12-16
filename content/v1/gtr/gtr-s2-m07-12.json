@@ -1,0 +1,94 @@
+{
+  "id": "gtr-s2-m07-12",
+  "title": {
+    "en": "Spelling dominant 7th chords",
+    "tr": "Dominant yedili akorların notaları"
+  },
+  "goal": {
+    "en": "Spells E7, A7, D7 and B7 note by note from the chord symbol.",
+    "tr": "E7, A7, D7 ve B7'yi akor simgesinden nota nota yazar."
+  },
+  "explanation": [
+    {
+      "en": "A 7 chord is a major triad plus a minor seventh. The minor seventh sits a whole step below the root an octave up.",
+      "tr": "7 simgeli akor, majör üçlü akor artı küçük yedilidir. Küçük yedili, bir üst oktavdaki kökün bir tam ses altındadır."
+    },
+    {
+      "en": "E7 = E G♯ B D. The major triad E G♯ B gets one more note, D.",
+      "tr": "E7 = Mi Sol♯ Si Re. Mi Sol♯ Si majör üçlüsüne bir nota daha eklenir: Re."
+    },
+    {
+      "en": "A7 = A C♯ E G. D7 = D F♯ A C.",
+      "tr": "A7 = La Do♯ Mi Sol. D7 = Re Fa♯ La Do."
+    },
+    {
+      "en": "B7 = B D♯ F♯ A. Start from the root named in the symbol and count up the same way each time: root, major third, fifth, minor seventh.",
+      "tr": "B7 = Si Re♯ Fa♯ La. Simgede yazan kökten başla ve her seferinde aynı kalıpla say: kök, büyük üçlü, beşli, küçük yedili."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 6 questions on the screen: pick the four notes of each dominant seventh chord.",
+      "tr": "Ekranda 6 soruyu yanıtla: her dominant yedili akorun dört notasını seç."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 5 of 6 answers correct.",
+        "tr": "6 cevabın en az 5'i doğru."
+      },
+      "minCorrect": 5
+    },
+    "drill": {
+      "type": "symbol_match",
+      "count": 6,
+      "params": {
+        "set": "seventh_chord_spelling",
+        "symbols": [
+          "E7",
+          "A7",
+          "D7",
+          "B7"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: the notes of a chord with a different root.",
+        "tr": "Farklı cevap: başka kökten bir akorun notaları."
+      },
+      "fix": {
+        "en": "Start from the root named in the symbol: E7 starts on E, B7 on B.",
+        "tr": "Simgede yazan kökten başla: E7 Mi ile, B7 Si ile başlar."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Spell E7 and A7 first, then add D7 and B7.",
+    "tr": "Önce E7 ve A7'yi yaz, sonra D7 ve B7'yi ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

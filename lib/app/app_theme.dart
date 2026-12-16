@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'design/ostinato_theme.dart' show InstrumentHue;
+import 'design/ostinato_theme.dart'
+    show InstrumentHue, InstrumentHues, OstinatoColors;
+import 'design/ostinato_tokens.dart';
 
 /// Presentation colors only. Measurement ranges, score values, note identity,
 /// ownership epochs, progress revisions and content bytes do not belong here.
@@ -197,16 +199,18 @@ final class OstinatoPalette extends ThemeExtension<OstinatoPalette> {
     );
   }
 
+  // OST-023: the light neutral roles, glass fill and instrument hues are read
+  // from the token classes of `design/ostinato_theme.dart` (one source).
   static const light = OstinatoPalette(
-    ink: Color(0xFF2A2533),
-    inkSoft: Color(0xFF3E3849),
-    textBody: Color(0xFF4E4759),
-    textMuted: Color(0xFF5F586D),
-    textFaint: Color(0xFF5F586D),
-    textMono: Color(0xFF5F586D),
-    shell: Color(0xFFEDE9F0),
-    surface: Color(0xFFF4F1F6),
-    warnInk: Color(0xFF7E4230),
+    ink: OstinatoColors.ink,
+    inkSoft: OstinatoColors.inkSoft,
+    textBody: OstinatoColors.textBody,
+    textMuted: OstinatoColors.textMuted,
+    textFaint: OstinatoColors.textFaint,
+    textMono: OstinatoColors.textMono,
+    shell: OstinatoColors.shell,
+    surface: OstinatoColors.surface,
+    warnInk: OstinatoColors.warnInk,
     error: Color(0xFF9B2420),
     onError: Color(0xFFFFFFFF),
     success: Color(0xFF28664A),
@@ -215,8 +219,8 @@ final class OstinatoPalette extends ThemeExtension<OstinatoPalette> {
     focus: Color(0xFF5F4CA0),
     outline: Color(0xFF82748E),
     divider: Color(0xFFB8ADBF),
-    glassStart: Color(0xEBFFFFFF),
-    glassEnd: Color(0x8FFFFFFF),
+    glassStart: OstinatoColors.glassStart,
+    glassEnd: OstinatoColors.glassEnd,
     glassBorder: Color(0xD9FFFFFF),
     glassShadow: Color(0x2940305A),
     controlSurface: Color(0xFFEAE4F0),
@@ -226,30 +230,9 @@ final class OstinatoPalette extends ThemeExtension<OstinatoPalette> {
     selection: Color(0xFFE1D5F5),
     notationPaper: Color(0xFFFFFDF8),
     notationInk: Color(0xFF2A2533),
-    guitar: InstrumentHue(
-      grad: <Color>[Color(0xF2FFD9BE), Color(0xCCF8C6D4)],
-      gradAlt: <Color>[Color(0xE6F8C6D4), Color(0xC7FFDECD)],
-      soft: <Color>[Color(0x80FFD9BE), Color(0x57F8C6D4)],
-      chip: Color(0xB3FFD9BE),
-      band: Color(0x389A4E3E),
-      ink: Color(0xFF8F483A),
-    ),
-    voice: InstrumentHue(
-      grad: <Color>[Color(0xF2DACDF6), Color(0xCCC3DDF8)],
-      gradAlt: <Color>[Color(0xE6C3DDF8), Color(0xC7DED3F8)],
-      soft: <Color>[Color(0x80DACDF6), Color(0x57C3DDF8)],
-      chip: Color(0xB3DACDF6),
-      band: Color(0x335F4CA0),
-      ink: Color(0xFF5F4CA0),
-    ),
-    piano: InstrumentHue(
-      grad: <Color>[Color(0xF2C4EADB), Color(0xCCC9E3F1)],
-      gradAlt: <Color>[Color(0xE6C9E3F1), Color(0xC7CAEEE0)],
-      soft: <Color>[Color(0x80C4EADB), Color(0x57C9E3F1)],
-      chip: Color(0xBFC4EADB),
-      band: Color(0x332E7566),
-      ink: Color(0xFF2A6D5F),
-    ),
+    guitar: InstrumentHues.guitar,
+    voice: InstrumentHues.voice,
+    piano: InstrumentHues.piano,
   );
 
   static const dark = OstinatoPalette(
@@ -306,6 +289,118 @@ final class OstinatoPalette extends ThemeExtension<OstinatoPalette> {
       ink: Color(0xFFB0E3CF),
     ),
   );
+
+  /// OST-105: system "high contrast" palettes (WCAG AAA, every text role
+  /// >= 7:1 on every ground). Opaque glass, flat neutral instrument grounds.
+  static const highContrastLight = OstinatoPalette(
+    ink: Color(0xFF000000),
+    inkSoft: Color(0xFF111111),
+    textBody: Color(0xFF111111),
+    textMuted: Color(0xFF1F1F1F),
+    textFaint: Color(0xFF1F1F1F),
+    textMono: Color(0xFF1F1F1F),
+    shell: Color(0xFFFFFFFF),
+    surface: Color(0xFFFFFFFF),
+    warnInk: Color(0xFF5A1F00),
+    error: Color(0xFF8A0000),
+    onError: Color(0xFFFFFFFF),
+    success: Color(0xFF004D1F),
+    primary: Color(0xFF2E1A7A),
+    onPrimary: Color(0xFFFFFFFF),
+    focus: Color(0xFF2E1A7A),
+    outline: Color(0xFF404040),
+    divider: Color(0xFF595959),
+    glassStart: Color(0xFFFFFFFF),
+    glassEnd: Color(0xFFFFFFFF),
+    glassBorder: Color(0xFF000000),
+    glassShadow: Color(0x40000000),
+    controlSurface: Color(0xFFFFFFFF),
+    controlBorder: Color(0xFF000000),
+    disabledBackground: Color(0xFFE6E6E6),
+    disabledForeground: Color(0xFF404040),
+    selection: Color(0xFFE6E0FA),
+    notationPaper: Color(0xFFFFFFFF),
+    notationInk: Color(0xFF000000),
+    guitar: InstrumentHue(
+      grad: <Color>[Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
+      gradAlt: <Color>[Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
+      soft: <Color>[Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
+      chip: Color(0xFFF0F0F0),
+      band: Color(0x66000000),
+      ink: Color(0xFF5C1F10),
+    ),
+    voice: InstrumentHue(
+      grad: <Color>[Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
+      gradAlt: <Color>[Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
+      soft: <Color>[Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
+      chip: Color(0xFFF0F0F0),
+      band: Color(0x66000000),
+      ink: Color(0xFF2E1A7A),
+    ),
+    piano: InstrumentHue(
+      grad: <Color>[Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
+      gradAlt: <Color>[Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
+      soft: <Color>[Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
+      chip: Color(0xFFF0F0F0),
+      band: Color(0x66000000),
+      ink: Color(0xFF0B4A3A),
+    ),
+  );
+
+  static const highContrastDark = OstinatoPalette(
+    ink: Color(0xFFFFFFFF),
+    inkSoft: Color(0xFFF2F2F2),
+    textBody: Color(0xFFF2F2F2),
+    textMuted: Color(0xFFE6E6E6),
+    textFaint: Color(0xFFE6E6E6),
+    textMono: Color(0xFFE6E6E6),
+    shell: Color(0xFF000000),
+    surface: Color(0xFF0D0D0D),
+    warnInk: Color(0xFFFFD0B0),
+    error: Color(0xFFFF9E94),
+    onError: Color(0xFF000000),
+    success: Color(0xFFA8F0C4),
+    primary: Color(0xFFE0D0FF),
+    onPrimary: Color(0xFF1A0A3A),
+    focus: Color(0xFFE0D0FF),
+    outline: Color(0xFFBFBFBF),
+    divider: Color(0xFF8C8C8C),
+    glassStart: Color(0xFF141414),
+    glassEnd: Color(0xFF141414),
+    glassBorder: Color(0xFFFFFFFF),
+    glassShadow: Color(0x66000000),
+    controlSurface: Color(0xFF1F1F1F),
+    controlBorder: Color(0xFFFFFFFF),
+    disabledBackground: Color(0xFF262626),
+    disabledForeground: Color(0xFFBFBFBF),
+    selection: Color(0xFF2A1D55),
+    notationPaper: Color(0xFF000000),
+    notationInk: Color(0xFFFFFFFF),
+    guitar: InstrumentHue(
+      grad: <Color>[Color(0xFF0F0F0F), Color(0xFF0F0F0F)],
+      gradAlt: <Color>[Color(0xFF0F0F0F), Color(0xFF0F0F0F)],
+      soft: <Color>[Color(0xFF0F0F0F), Color(0xFF0F0F0F)],
+      chip: Color(0xFF262626),
+      band: Color(0x66FFFFFF),
+      ink: Color(0xFFFFD2BE),
+    ),
+    voice: InstrumentHue(
+      grad: <Color>[Color(0xFF0F0F0F), Color(0xFF0F0F0F)],
+      gradAlt: <Color>[Color(0xFF0F0F0F), Color(0xFF0F0F0F)],
+      soft: <Color>[Color(0xFF0F0F0F), Color(0xFF0F0F0F)],
+      chip: Color(0xFF262626),
+      band: Color(0x66FFFFFF),
+      ink: Color(0xFFE4D8FF),
+    ),
+    piano: InstrumentHue(
+      grad: <Color>[Color(0xFF0F0F0F), Color(0xFF0F0F0F)],
+      gradAlt: <Color>[Color(0xFF0F0F0F), Color(0xFF0F0F0F)],
+      soft: <Color>[Color(0xFF0F0F0F), Color(0xFF0F0F0F)],
+      chip: Color(0xFF262626),
+      band: Color(0x66FFFFFF),
+      ink: Color(0xFFC0F0DC),
+    ),
+  );
 }
 
 InstrumentHue _lerpHue(InstrumentHue a, InstrumentHue b, double t) {
@@ -333,8 +428,60 @@ abstract final class OstinatoThemes {
   );
   static final ThemeData dark = _build(Brightness.dark, OstinatoPalette.dark);
 
+  static final ThemeData highContrastLight = _build(
+    Brightness.light,
+    OstinatoPalette.highContrastLight,
+  );
+  static final ThemeData highContrastDark = _build(
+    Brightness.dark,
+    OstinatoPalette.highContrastDark,
+  );
+
   static ThemeData forBrightness(Brightness brightness) =>
       brightness == Brightness.dark ? dark : light;
+
+  /// OST-105 / OST-101: the single place the OS accessibility settings reach
+  /// the theme. High contrast swaps in the AAA palette; bold text lifts every
+  /// text style to at least w600. Returns [theme] itself when neither is on.
+  static ThemeData accessible(ThemeData theme, MediaQueryData media) {
+    var result = theme;
+    if (media.highContrast) {
+      result = theme.brightness == Brightness.dark
+          ? highContrastDark
+          : highContrastLight;
+    }
+    if (media.boldText) {
+      result = result.copyWith(
+        textTheme: _boldTextTheme(result.textTheme),
+        primaryTextTheme: _boldTextTheme(result.primaryTextTheme),
+      );
+    }
+    return result;
+  }
+
+  static TextStyle? _bold(TextStyle? s) {
+    if (s == null) return null;
+    final int w = s.fontWeight?.value ?? 400;
+    return w >= 600 ? s : s.copyWith(fontWeight: FontWeight.w600);
+  }
+
+  static TextTheme _boldTextTheme(TextTheme t) => t.copyWith(
+    displayLarge: _bold(t.displayLarge),
+    displayMedium: _bold(t.displayMedium),
+    displaySmall: _bold(t.displaySmall),
+    headlineLarge: _bold(t.headlineLarge),
+    headlineMedium: _bold(t.headlineMedium),
+    headlineSmall: _bold(t.headlineSmall),
+    titleLarge: _bold(t.titleLarge),
+    titleMedium: _bold(t.titleMedium),
+    titleSmall: _bold(t.titleSmall),
+    bodyLarge: _bold(t.bodyLarge),
+    bodyMedium: _bold(t.bodyMedium),
+    bodySmall: _bold(t.bodySmall),
+    labelLarge: _bold(t.labelLarge),
+    labelMedium: _bold(t.labelMedium),
+    labelSmall: _bold(t.labelSmall),
+  );
 
   static ThemeData _build(Brightness brightness, OstinatoPalette p) {
     final scheme =
@@ -376,7 +523,7 @@ abstract final class OstinatoThemes {
         );
     OutlineInputBorder border(Color color, [double width = 1]) =>
         OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: OstinatoRadius.all(OstinatoRadius.md),
           borderSide: BorderSide(color: color, width: width),
         );
     return base.copyWith(
@@ -486,7 +633,7 @@ abstract final class OstinatoThemes {
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(
           color: p.ink,
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: OstinatoRadius.all(OstinatoRadius.sm),
         ),
         textStyle: TextStyle(fontFamily: 'Hanken Grotesk', color: p.surface),
       ),

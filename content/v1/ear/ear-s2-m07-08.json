@@ -1,0 +1,96 @@
+{
+  "id": "ear-s2-m07-08",
+  "title": {
+    "en": "Dotted quarter in one bar",
+    "tr": "Bir ölçüde noktalı dörtlük"
+  },
+  "goal": {
+    "en": "Writes a heard one-bar rhythm with a dotted quarter.",
+    "tr": "Duyduğu noktalı dörtlüklü bir ölçülük ritmi yazar."
+  },
+  "explanation": [
+    {
+      "en": "A dot adds half of the note's value. A dotted quarter lasts one and a half beats.",
+      "tr": "Nokta, notanın değerinin yarısını ekler. Noktalı dörtlük bir buçuk vuruş sürer."
+    },
+    {
+      "en": "It is usually followed by an eighth, so the pair fills two beats: long-short.",
+      "tr": "Ardından çoğunlukla bir sekizlik gelir; ikisi birlikte iki vuruşu doldurur: uzun-kısa."
+    },
+    {
+      "en": "Listen for the long-short pair, then write the dotted quarter and the eighth together.",
+      "tr": "Uzun-kısa çiftini dinle, sonra noktalı dörtlüğü ve sekizliği birlikte yaz."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [
+      "KL"
+    ],
+    "brief": {
+      "en": "One-bar click count-in; the dictation rhythms play on one synthesized note at ♩=60.",
+      "tr": "Bir ölçülük klik girişi; dikte ritimleri ♩=60'ta tek bir sentez notasında çalar."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Hear each one-bar rhythm with a dotted quarter and write it with the note buttons. Eight dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
+      "tr": "Noktalı dörtlüklü her bir ölçülük ritmi dinle ve nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "rhythm_dictation",
+      "count": 8,
+      "params": {
+        "values": [
+          "half",
+          "quarter",
+          "dottedQuarter",
+          "eighth",
+          "eighthPair",
+          "quarterRest"
+        ],
+        "bars": 1,
+        "bpm": 60,
+        "meter": "4/4"
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: the dotted quarter was written as a plain quarter.",
+        "tr": "Farklı cevap: noktalı dörtlük, düz dörtlük yazıldı."
+      },
+      "fix": {
+        "en": "Count the length: does the sound last into beat 2? Then it needs the dot.",
+        "tr": "Süreyi say: ses 2. vuruşa taşıyor mu? Taşıyorsa nokta gerekir."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Replay as often as you like and write the long-short pair first, then the other notes.",
+    "tr": "İstediğin kadar yeniden dinle; önce uzun-kısa çiftini, sonra öbür notaları yaz."
+  },
+  "minutes": 7,
+  "expertPending": true
+}

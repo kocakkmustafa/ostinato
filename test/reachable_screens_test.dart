@@ -337,12 +337,13 @@ void main() {
     /// varılanlar ayrı tutulur: iki sayı iki ayrı iddiadır.
     final Set<String> viaHost = <String>{};
     // TABANLAR (OST-139): sonda `expect`lenir; yazıldığı yerde sayılar
-    // yorumdur, burada KOD'dur. 23 = 17 açılıştan + 6 kapı/bayrak/sahte hesap açılarak.
-    const int floorAll = 23;
+    // yorumdur, burada KOD'dur. 25 = 17 açılıştan + 8 kapı/bayrak/sahte hesap açılarak.
+    const int floorAll = 25;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
-    // "Coming soon" page) is no longer reachable with shipped data: exactly
-    // one screen fewer. The total floor above is unchanged (it still holds).
-    const int floorFromLaunch = 16;
+    // "Coming soon" page) was no longer reachable with shipped data: exactly
+    // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
+    // YENİ-21: 16 → 17 (Ayarlar → Mikrofon sağlığı, enjeksiyonsuz dokunuş).
+    const int floorFromLaunch = 17;
     void noteHost(
       WidgetTester t,
       String where,
@@ -372,8 +373,8 @@ void main() {
     await t.pump();
     note(t, '1 Onboarding', 'OnboardingScreen', arrival: 'root');
 
-    // Karşılamayı GERÇEK dokunuşlarla geç (3 perde — KATI'da +0).
-    for (int i = 0; i < 3; i++) {
+    // Karşılamayı GERÇEK dokunuşla geç (YENİ-20: tek perde).
+    for (int i = 0; i < 1; i++) {
       await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
     }
     note(t, '2 Library', 'LibraryScreen', arrival: 'root');
@@ -392,6 +393,22 @@ void main() {
         'Settings',
         '1 instrument preview in the posture catalogue: Guitar',
       );
+      // YENİ-21: Ayarlar → Mikrofon sağlığı (salt-okur ekran; açılırken
+      // izin sorulmaz, kayıt başlamaz). Gerçek dokunuşla varılır.
+      if (await reveal(t, find.byKey(const Key('settings-mic-health'))) &&
+          await tapIfPossible(
+            t,
+            find.byKey(const Key('settings-mic-health')),
+          )) {
+        await t.pump(const Duration(milliseconds: 400));
+        note(t, '3b Settings → Microphone health', 'MicrophoneHealthScreen');
+        requireSubstance(
+          t,
+          'Microphone health',
+          'What I can see about your microphone',
+        );
+        await goBack(t);
+      }
       await tapIfPossible(t, find.text('‹'));
       await t.pump(const Duration(milliseconds: 400));
     }
@@ -489,36 +506,30 @@ void main() {
           await goBack(t);
         }
         await waitFor(t, find.text('Guitar course'));
-        // Ölçülü ders → önce kurulum sihirbazı (`:129`), sonra pratik (`:255`).
+        // YENİ-20: ölçülü ders doğrudan pratiğe açılır (kurulum sihirbazı
+        // dersin önünü kesmez); sihirbaz listedeki Kurulum satırından açılır.
         if (await tapIfPossible(
               t,
               find.byKey(const Key('v1-practice-gtr-s1-m01-07')),
             ) &&
+            await waitFor(t, find.byKey(const Key('practice-start')))) {
+          note(t, '16 V1 list/measured → practice', 'PracticeLoopScreen');
+          requireSubstance(t, 'PracticeLoop', 'Fret without squeezing');
+          await goBack(t);
+        }
+        await waitFor(t, find.text('Guitar course'));
+        if (await tapIfPossible(
+              t,
+              find.byKey(const Key('v1-practice-setup')),
+            ) &&
             await waitFor(t, find.byKey(const Key('setup-step-label')))) {
-          note(t, '15 V1 list/measured → setup', 'SetupWizardScreen');
+          note(t, '15 V1 list/setup row → setup', 'SetupWizardScreen');
           requireSubstance(
             t,
             'SetupWizard',
             'Audio stays in memory on this device',
           );
-          // "Atla" asenkron yazar (depo) — her dokunuştan sonra gerçek zaman.
-          for (
-            int i = 0;
-            i < 8 && find.byKey(const Key('setup-skip')).evaluate().isNotEmpty;
-            i++
-          ) {
-            await tapIfPossible(t, find.byKey(const Key('setup-skip')));
-            await t.runAsync(
-              () => Future<void>.delayed(const Duration(milliseconds: 100)),
-            );
-            await t.pump(const Duration(milliseconds: 300));
-          }
-          await tapIfPossible(t, find.byKey(const Key('setup-primary')));
-          if (await waitFor(t, find.byKey(const Key('practice-start')))) {
-            note(t, '16 V1 list/measured → practice', 'PracticeLoopScreen');
-            requireSubstance(t, 'PracticeLoop', 'Fret without squeezing');
-            await goBack(t);
-          }
+          await goBack(t);
         }
         await waitFor(t, find.text('Guitar course'));
         await goBack(t);
@@ -628,9 +639,7 @@ void main() {
         firstMinutesPortBuilder: (BuildContext _) => null,
       ),
     );
-    for (int i = 0; i < 3; i++) {
-      await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
-    }
+    await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
     if (find.byKey(const Key('fm-choice-title')).evaluate().isNotEmpty) {
       noteHost(
         t,
@@ -960,15 +969,9 @@ void main() {
     // sessizce kalamaz.
     // OST-143: `StageHomeScreen` buradan ÇIKTI — üretici `?? const StageHomeScreen()`
     // dalını artık kök sayıyor (`rootSurfaces`) ve ekran aşağıda (B1c) `root` olarak yürünüyor.
-    const Map<String, String> notWalked = <String, String>{
-      // OST-016 (2.0): the screen stays in `lib/` for 2.x but no shipped
-      // instrument uses it (voice/piano left `library.json`), so it cannot be
-      // reached by touch with shipped data. It is still tested: route and
-      // library line in `v1_store_scope_test.dart` (test-only repository).
-      'ComingSoonInstrumentScreen':
-          'no instrument with a closed course in shipped library.json (2.0); '
-          'tested via a test-only repository in v1_store_scope_test.dart',
-    };
+    // OST-224: empty again — `ComingSoonInstrumentScreen` was deleted from
+    // `lib/` (guarded by `no_orphan_coming_soon_screen_test.dart`).
+    const Map<String, String> notWalked = <String, String>{};
     // `notWalked` hem bayat (aday kümesinde olmayan) hem boş gerekçe olamaz,
     // ve `behindCameraGate` ile ÇİFT KAYITLI olamaz (tek ekran, tek sebep).
     expect(
@@ -1018,9 +1021,8 @@ void main() {
       'SetupCheckScreenRoute',
       // ⬆ TABAN YÜKSELTİLDİ (OST-139): 9 → 23. Aşağıdakiler bu yürüyüşte
       // GERÇEK dokunuşla + tanıkla varıldığı ÖLÇÜLDÜ. Açılıştan enjeksiyonsuz:
-      // OST-016: 'ComingSoonInstrumentScreen' left this hand-written floor:
-      // it is no longer reachable with shipped data and is listed in
-      // `notWalked` (with its reason) instead.
+      // OST-016: 'ComingSoonInstrumentScreen' left this hand-written floor
+      // (OST-224: the screen itself is now deleted).
       'TunerScreen',
       'GuitarNoteObservationScreen', 'V1PracticeListScreen',
       'V1LessonReaderScreen', 'DrillScreen', 'SetupWizardScreen',
@@ -1028,6 +1030,8 @@ void main() {
       // Kapı/bayrak testten açılarak (Faz B):
       'FirstThreeMinutesScreen', 'TestFlowScreen', 'SelfCheckPart',
       'MirrorHoldScreen', 'PracticeResultScreen', 'OstinatoMembershipPage',
+      // ⬆ TABAN YÜKSELTİLDİ (YENİ-21): Ayarlar → Mikrofon sağlığı, dokunarak.
+      'MicrophoneHealthScreen',
     };
     expect(
       handWritten.difference(candidates),
@@ -1184,6 +1188,8 @@ void main() {
     // 14 yeni ekrana dokunarak gidildi (taban yükselir, düşmez). Toplam
     // taban ve ENJEKSİYONSUZ taban AYRI iddialardır: toplam 23, açılıştan
     // hiçbir bayrak/sahte bağımlılık OLMADAN varılan 16 (OST-016: 17 → 16).
+    // YENİ-21: Mikrofon sağlığı eklendi → toplam 25 (ölçüldü: 25 varış),
+    // enjeksiyonsuz 17; mandallar 25 / 17'ye yükseldi, pay yine SIFIR.
     expect(
       reached.length,
       greaterThanOrEqualTo(floorAll),

@@ -77,26 +77,72 @@ void main() {
     });
   });
 
-  group('Birleşik release manifesti (varsa)', () {
-    // `./gradlew :app:processReleaseMainManifest` çıktısı; yoksa atlanır.
-    // Kanıt betiği: tools/verify_merged_manifest_no_camera.py.
-    final merged = File(
-      'build/app/intermediates/merged_manifest/release/'
-      'processReleaseMainManifest/AndroidManifest.xml',
-    );
-    test('CAMERA yok, zorunlu kamera özelliği yok', () {
-      final x = merged.readAsStringSync().replaceAll(
-        RegExp(r'<!--.*?-->', dotAll: true),
-        '',
-      );
-      expect(x, isNot(contains('android.permission.CAMERA')));
-      for (final m in RegExp(
-        r'<uses-feature\b[^>]*android\.hardware\.camera[^>]*>',
-        dotAll: true,
-      ).allMatches(x)) {
-        expect(m.group(0), contains('android:required="false"'));
+  // OST-057: bu dosya HİÇBİR koşulda atlanmaz ve yalnız KAYNAK manifesti
+  // denetler (her zaman var). BİRLEŞİK release manifesti yalnız CI betiğinde
+  // denetlenir (tools/verify_merged_manifest_no_camera.py; yol yoksa çıkış 2
+  // = kırmızı). Ortam bayrağı ya da kaçış yoktur.
+  group('Android kaynak manifesti: izin beyaz listesi', () {
+    const allowed = <String>{
+      'android.permission.INTERNET',
+      'android.permission.RECORD_AUDIO',
+    };
+    const removedExpected = <String>{
+      'android.permission.CAMERA',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.READ_EXTERNAL_STORAGE',
+    };
+    String? nameOf(String e) => RegExp(
+      r'android:name="([^"]+)"',
+    ).firstMatch(e)?.group(1);
+
+    /// Beyaz listeye uymayan her şeyi yazar; boş liste = uyuyor. Yeni izin
+    /// (kaynakta düz uses-permission) ya da beklenmeyen `remove` KIRMIZIdır.
+    List<String> violations(List<String> els) {
+      final perms = els.where((e) => e.startsWith('<uses-permission')).toList();
+      final kept = <String>{};
+      final removedNames = <String>{};
+      final bad = <String>[];
+      for (final e in perms) {
+        final n = nameOf(e)!;
+        if (removes(e)) {
+          removedNames.add(n);
+        } else {
+          kept.add(n);
+        }
       }
-    }, skip: merged.existsSync() ? false : 'birleşik manifest üretilmemiş');
+      for (final n in kept.difference(allowed)) {
+        bad.add('izin beyaz listede değil: $n');
+      }
+      for (final n in allowed.difference(kept)) {
+        bad.add('beklenen izin yok: $n');
+      }
+      for (final n in removedNames.difference(removedExpected)) {
+        bad.add('beklenmeyen remove: $n');
+      }
+      for (final n in removedExpected.difference(removedNames)) {
+        bad.add('beklenen remove yok: $n');
+      }
+      return bad;
+    }
+
+    test('kaynak manifestin TÜM izinleri beyaz listeyle birebir', () {
+      expect(violations(elements), isEmpty);
+    });
+
+    test('sabotaj: yeni izin ve eksik izin yakalanır', () {
+      const extra =
+          '<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />';
+      expect(violations([...elements, extra]), isNotEmpty);
+      final withoutAudio = elements
+          .where((e) => !names(e, 'android.permission.RECORD_AUDIO'))
+          .toList();
+      expect(violations(withoutAudio), isNotEmpty);
+      final cameraKept = [
+        ...elements.where((e) => !names(e, 'android.permission.CAMERA')),
+        '<uses-permission android:name="android.permission.CAMERA" />',
+      ];
+      expect(violations(cameraKept), isNotEmpty);
+    });
   });
 
   group('iOS', () {

@@ -80,7 +80,9 @@ final class PracticeVisualTheme {
   static const _pending = Color(0xFF2A2533);
   static const _correct = Color(0xFF1C7F72);
   static const _correctCb = Color(0xFF0072B2);
-  static const _different = Color(0xFFB8690A);
+  // OST-023: B8690A → A65E09 (10 % darker, same hue): the fret number written
+  // in paper colour inside a `different` mark measured 4.08, now 4.89.
+  static const _different = Color(0xFFA65E09);
   static const _differentCb = Color(0xFFA65A00);
   static const _unheard = Color(0xFF6E6880);
 

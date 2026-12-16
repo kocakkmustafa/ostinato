@@ -1,0 +1,89 @@
+{
+  "id": "ear-s1-m04-07",
+  "title": {
+    "en": "Notes in the spaces",
+    "tr": "Aralıklardaki notalar"
+  },
+  "goal": {
+    "en": "Names the space a note sits in.",
+    "tr": "Notanın hangi aralıkta durduğunu adlandırır."
+  },
+  "explanation": [
+    {
+      "en": "The staff has five lines and four spaces, counted from the bottom up.",
+      "tr": "Portede beş çizgi ve dört aralık vardır; aşağıdan yukarıya sayılır."
+    },
+    {
+      "en": "A space note has no line through its head. Count the spaces between the lines: space 1 is between lines 1 and 2.",
+      "tr": "Aralıktaki notanın başından çizgi geçmez. Çizgilerin arasındaki aralıkları say: 1. aralık, 1. ve 2. çizgi arasındadır."
+    },
+    {
+      "en": "Steps go line, space, line, space: each step up is the next note.",
+      "tr": "Basamaklar çizgi, aralık, çizgi, aralık diye ilerler: her yukarı adım bir sonraki notadır."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Look at the note and choose which space it sits in.",
+      "tr": "Notaya bak ve hangi aralıkta durduğunu seç."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "symbol_match",
+      "count": 8,
+      "params": {
+        "set": [
+          "space_1",
+          "space_2",
+          "space_3",
+          "space_4"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: a space was named by the number of the line below it.",
+        "tr": "Farklı cevap: aralık, altındaki çizginin numarasıyla adlandırıldı."
+      },
+      "fix": {
+        "en": "Count the spaces on their own, from the bottom up: space 1, 2, 3, 4. Space 1 sits just above line 1.",
+        "tr": "Aralıkları ayrı say, aşağıdan yukarıya: 1., 2., 3., 4. aralık. 1. aralık, 1. çizginin hemen üstündedir."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Touch the four spaces with your finger and count up out loud before you answer.",
+    "tr": "Cevaplamadan önce dört aralığa parmağınla dokun ve yukarı doğru sesli say."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

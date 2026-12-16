@@ -23,7 +23,7 @@ import 'package:ostinato_posture/ostinato_posture.dart';
 /// *UI yürüyüşü ile motorun gerçeği iki ayrı iddiadır.*
 ///
 /// ### ✅ GERÇEK DOKUNUŞLA kanıtlanan (kullanıcının yaptığı)
-///   taze kurulum → onboarding (3 perde, **bayrak set edilmeden**) → Kütüphane
+///   taze kurulum → onboarding (tek perde, **bayrak set edilmeden**) → Kütüphane
 ///   → Gitar → kurs → ders → **"Begin the setup check"** → Kurulum Kontrolü
 ///
 /// ### ⚠️ **ZERK EDİLEN TEK BACAK — koşum tarafından KURULUR, dokunulmaz**
@@ -125,10 +125,8 @@ void main() {
         reason: 'taze kurulumda onboarding AÇILMADI — akışın başı yok');
     leg.add('① taze kurulum → Onboarding');
 
-    for (int i = 0; i < 3; i++) {
-      await tap(find.byKey(const Key('onboarding-primary')),
-          'onboarding perde ${i + 1}');
-    }
+    // YENİ-20: karşılama tek perde.
+    await tap(find.byKey(const Key('onboarding-primary')), 'onboarding perde 1');
     substance('Kütüphane', 'Measured practice. Tuner. Weekly goal.');
 
     // ── ② SEÇİM ──────────────────────────────────────────────────────

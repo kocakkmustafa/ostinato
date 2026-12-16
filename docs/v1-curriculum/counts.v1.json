@@ -1,16 +1,16 @@
 {
   "lessons": {
-    "gtr": 240,
+    "gtr": 263,
     "voc": 240,
     "pno": 160,
-    "ear": 50,
-    "total": 690
+    "ear": 67,
+    "total": 730
   },
-  "studentPath": 671,
-  "shippableWithoutEngine": 616,
+  "studentPath": 711,
+  "shippableWithoutEngine": 656,
   "fallback": {
     "selfCheck": 555,
-    "noEngine": 42,
+    "noEngine": 82,
     "camera": 5,
     "experimental": 14,
     "held": 74
@@ -24,11 +24,11 @@
   },
   "dependsOn": {
     "A0": {
-      "gtr": 2,
+      "gtr": 25,
       "voc": 15,
       "pno": 6,
-      "ear": 19,
-      "total": 42
+      "ear": 36,
+      "total": 82
     },
     "A1": {
       "gtr": 7,
@@ -89,11 +89,11 @@
   },
   "opensAt": {
     "A0": {
-      "gtr": 2,
+      "gtr": 25,
       "voc": 15,
       "pno": 6,
-      "ear": 19,
-      "total": 42
+      "ear": 36,
+      "total": 82
     },
     "A1": {
       "gtr": 2,
@@ -154,60 +154,60 @@
   },
   "measuredWhenReady": {
     "A0": {
-      "gtr": 4,
+      "gtr": 27,
       "voc": 16,
       "pno": 8,
-      "ear": 19,
-      "total": 47
+      "ear": 36,
+      "total": 87
     },
     "A1": {
-      "gtr": 6,
+      "gtr": 29,
       "voc": 16,
       "pno": 8,
-      "ear": 19,
-      "total": 49
+      "ear": 36,
+      "total": 89
     },
     "A2": {
-      "gtr": 24,
+      "gtr": 47,
       "voc": 16,
       "pno": 8,
-      "ear": 19,
-      "total": 67
+      "ear": 36,
+      "total": 107
     },
     "A3": {
-      "gtr": 134,
+      "gtr": 157,
       "voc": 27,
       "pno": 8,
-      "ear": 33,
-      "total": 202
+      "ear": 50,
+      "total": 242
     },
     "A4": {
-      "gtr": 232,
+      "gtr": 255,
       "voc": 27,
       "pno": 8,
-      "ear": 33,
-      "total": 300
+      "ear": 50,
+      "total": 340
     },
     "A5": {
-      "gtr": 240,
+      "gtr": 263,
       "voc": 240,
       "pno": 8,
-      "ear": 50,
-      "total": 538
+      "ear": 67,
+      "total": 578
     },
     "A6": {
-      "gtr": 240,
+      "gtr": 263,
       "voc": 240,
       "pno": 144,
-      "ear": 50,
-      "total": 674
+      "ear": 67,
+      "total": 714
     },
     "A6p": {
-      "gtr": 240,
+      "gtr": 263,
       "voc": 240,
       "pno": 160,
-      "ear": 50,
-      "total": 690
+      "ear": 67,
+      "total": 730
     }
   }
 }

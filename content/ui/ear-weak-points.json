@@ -1,0 +1,30 @@
+{
+  "$about": "OST-080 PR-2: copy of the ear-course card that restates the learner's own recent first-try results from this device (lib/app/course/ear_weak_points_copy.dart). EN+TR reviewed source pairs; ids via tool/build_message_ids.py. All 14 catalogs carry them. No promise, no diagnosis, no number written by hand: {v0} lesson title, {v1} first tries right, {v2} first tries counted.",
+  "messages": [
+    {
+      "id": "title",
+      "en": "Exercises you found tricky",
+      "tr": "Zorlandığın alıştırmalar"
+    },
+    {
+      "id": "row",
+      "en": "{v0}: {v1} of {v2} right on the first try in your recent practice",
+      "tr": "{v0}: son çalışmalarında ilk denemede {v2} sorudan {v1} tanesi doğru"
+    },
+    {
+      "id": "action",
+      "en": "Practise again",
+      "tr": "Yeniden çalış"
+    },
+    {
+      "id": "note",
+      "en": "Based only on your recent practice on this device.",
+      "tr": "Yalnız bu cihazdaki son çalışmalarına bakar."
+    },
+    {
+      "id": "actionLabel",
+      "en": "Practise again: {v0}",
+      "tr": "Yeniden çalış: {v0}"
+    }
+  ]
+}

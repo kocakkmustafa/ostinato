@@ -7,25 +7,32 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
+import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
-    show AuthException, AuthState, FunctionException;
+    show AuthException, AuthState, FunctionException, LocalStorage;
 
 import 'account_connection.dart';
 import 'account_data_directory.dart';
 import 'account_ownership_epoch.dart';
+import 'account_root_files.dart';
 import 'age_gate_store.dart';
 import 'app_locale.dart';
 import 'app_locale_preferences.dart';
+import 'membership_purchase_hub.dart';
 import 'membership_record_store.dart';
 import 'membership_resume.dart';
 import 'ostinato_membership_page.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
 import 'parental_consent/consent_token_store.dart';
+import 'recommended_update.dart';
 import 'parental_consent/parental_consent_controller.dart';
 import 'parental_consent/parental_consent_page.dart';
 import 'ownership_guarded_account_client.dart';
+import 'sensitive_screen/sensitive_screen_guard.dart';
+import 'session/ostinato_session_storage.dart';
+import 'session/session_install_guard.dart' show SessionInstallMarker;
 
 const _url = String.fromEnvironment('MOTION_SUPABASE_URL');
 const _publishableKey = String.fromEnvironment(
@@ -42,6 +49,52 @@ typedef MotionRuntimeStarter =
       required MotionMembershipCache membershipCache,
     });
 
+/// The shape of [MotionAccountRuntime.initialize] as [startMotionRuntime] uses
+/// it; tests pass a fake instead of starting Supabase.
+typedef MotionRuntimeInitializer =
+    Future<MotionAccountRuntime> Function({
+      required String url,
+      required String publishableKey,
+      required MotionApp app,
+      required String emailRedirectTo,
+      required Future<void> Function(String userId) onDeletedAccount,
+      required Future<Iterable<String>> Function() localAccountIds,
+      MotionMembershipCache? membershipCache,
+      LocalStorage? sessionStorage,
+    });
+
+/// Session-store events are fixed lowercase codes, never a value (OST-058).
+@visibleForTesting
+void logSessionStoreEvent(String code) => debugPrint('session_store: $code');
+
+/// The production starter (OST-058): the session lives in the
+/// Keychain/Keystore-backed store; null (unsupported platform or empty URL)
+/// keeps Supabase's own default. Any doubt yields an in-memory store instead.
+@visibleForTesting
+Future<MotionAccountRuntime> startMotionRuntime({
+  required Directory supportRoot,
+  required Future<void> Function(String userId) onDeletedAccount,
+  required Future<Iterable<String>> Function() localAccountIds,
+  required MotionMembershipCache membershipCache,
+  MotionRuntimeInitializer initialize = MotionAccountRuntime.initialize,
+}) async {
+  final sessionStorage = await createOstinatoSessionStorage(
+    supabaseUrl: _url,
+    marker: SessionInstallMarker(directory: supportRoot),
+    onEvent: logSessionStoreEvent,
+  );
+  return initialize(
+    url: _url,
+    publishableKey: _publishableKey,
+    app: MotionApp.ostinato,
+    emailRedirectTo: _redirect,
+    onDeletedAccount: onDeletedAccount,
+    localAccountIds: localAccountIds,
+    membershipCache: membershipCache,
+    sessionStorage: sessionStorage,
+  );
+}
+
 /// The only production account wiring. The common identity comes from Core;
 /// Ostinato removes only its own local history after account deletion.
 Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
@@ -55,6 +108,9 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   final coordinator = AccountDeletionCoordinator.forRoot(supportRoot);
   final ageGate = AgeGateStore(directory: supportRoot);
   final consentTokens = ConsentTokenStore(directory: supportRoot);
+  // OST-044 (C), H-28: finish a restriction marker that account deletion could
+  // not write (fail-closed retry). Never throws, never invents a marker.
+  await settleDeviceRestriction(supportRoot);
   final ageBlocked = await ageGate.read();
   // DEN-KT-03 (OST-083): Ostinato opts into Core's membership cache. The last
   // server-verified answer lives in a file on the device (answer only, no
@@ -74,11 +130,8 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         required Future<void> Function(String userId) onDeletedAccount,
         required Future<Iterable<String>> Function() localAccountIds,
         required MotionMembershipCache membershipCache,
-      }) => MotionAccountRuntime.initialize(
-        url: _url,
-        publishableKey: _publishableKey,
-        app: MotionApp.ostinato,
-        emailRedirectTo: _redirect,
+      }) => startMotionRuntime(
+        supportRoot: supportRoot,
         onDeletedAccount: onDeletedAccount,
         localAccountIds: localAccountIds,
         membershipCache: membershipCache,
@@ -117,6 +170,11 @@ AccountConnection bindMotionAccountRuntime(
   bool parentalConsentEnabled = ostinatoParentalConsentEnabled,
   ConsentTokenStorage? consentTokenStore,
   @visibleForTesting Stream<AuthState>? ownerAuthChanges,
+  // OST-044 (D): only tests replace the store link opener.
+  @visibleForTesting Future<bool> Function(Uri uri)? openUrl,
+  // OST-119 (b): only tests replace the store and the server check.
+  @visibleForTesting PurchaseAdapter? purchaseAdapter,
+  @visibleForTesting ServerAdapter? purchaseServer,
 }) {
   final ownership = AccountOwnershipEpoch(
     runtime: runtime,
@@ -154,35 +212,52 @@ AccountConnection bindMotionAccountRuntime(
 
   Widget accountPage(BuildContext hostContext) {
     final pageOwnership = ownership.capturePage();
-    return MotionAccountPage(
-      // Core consults widget.account again after its dialog awaits. An epoch
-      // change must dispose that State before a rebuild supplies a new client;
-      // ordinary same-epoch rebuilds retain form state and the open dialog.
-      key: ValueKey<(AccountOwnershipEpoch, int)>((
-        pageOwnership.owner,
-        pageOwnership.epoch,
-      )),
-      account: OwnershipGuardedAccountClient(
-        delegate: runtime.account,
-        ownership: ownership,
-        pageOwnership: pageOwnership,
+    // OST-044 (D), H-6 (a) and OST-229: shortcut to the store's own
+    // subscription management, the same link as the membership page (one
+    // source). The deletion dialog can outlive its page, so a dead host
+    // context does nothing instead of reading a theme that is gone.
+    void manageSubscription() {
+      if (!hostContext.mounted) return;
+      unawaited(openStoreSubscriptions(hostContext, open: openUrl));
+    }
+
+    // OST-203: hesap ekranı görünürken son uygulamalar görüntüsü maskelenir.
+    return SensitiveScreenGuard(
+      child: MotionAccountPage(
+        // Core consults widget.account again after its dialog awaits. An epoch
+        // change must dispose that State before a rebuild supplies a new client;
+        // ordinary same-epoch rebuilds retain form state and the open dialog.
+        key: ValueKey<(AccountOwnershipEpoch, int)>((
+          pageOwnership.owner,
+          pageOwnership.epoch,
+        )),
+        account: OwnershipGuardedAccountClient(
+          delegate: runtime.account,
+          ownership: ownership,
+          pageOwnership: pageOwnership,
+        ),
+        initialPasswordRecovery: runtime.isPasswordRecovery,
+        clearLocalData: clearLocalData,
+        onRetryIdentity: runtime.refreshIdentity,
+        ageBlocked: underAgeBlocked,
+        onAgeBlocked: blockUnderAge,
+        // ADR-008: with the flag closed these stay at Core's defaults, so an
+        // under-13 result is the permanent block exactly as before.
+        underThirteenConsentEnabled: parentalConsentEnabled,
+        onUnderThirteen: parentalConsentEnabled
+            ? () => openParentalConsent(hostContext)
+            : null,
+        // Core's account page links only to Core's membership page (with
+        // Motion+); Ostinato does not offer Motion+, so Settings links to the
+        // Ostinato page instead.
+        membershipAvailable: false,
+        teenPurchasePolicy: ostinatoTeenPurchasePolicy,
+        onManageSubscription: manageSubscription,
+        // OST-229: same closure inside the deletion dialog (deleting the
+        // account does not cancel a store subscription); the two places
+        // cannot drift apart.
+        onManageSubscriptionInDeleteDialog: manageSubscription,
       ),
-      initialPasswordRecovery: runtime.isPasswordRecovery,
-      clearLocalData: clearLocalData,
-      onRetryIdentity: runtime.refreshIdentity,
-      ageBlocked: underAgeBlocked,
-      onAgeBlocked: blockUnderAge,
-      // ADR-008: with the flag closed these stay at Core's defaults, so an
-      // under-13 result is the permanent block exactly as before.
-      underThirteenConsentEnabled: parentalConsentEnabled,
-      onUnderThirteen: parentalConsentEnabled
-          ? () => openParentalConsent(hostContext)
-          : null,
-      // Core's account page links only to Core's membership page (with
-      // Motion+); Ostinato does not offer Motion+, so Settings links to the
-      // Ostinato page instead.
-      membershipAvailable: false,
-      teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     );
   }
 
@@ -190,8 +265,24 @@ AccountConnection bindMotionAccountRuntime(
   // offer, so the app opens its own page with the Ostinato plans only. A plan
   // chosen while signed out is carried across sign-in by [resume].
   final resume = MembershipResume();
+  // OST-119 (b): one purchase listener for the whole app, created on first
+  // use (launch or first membership page) and closed with the binding.
+  MembershipPurchaseHub? purchaseHub;
+  MembershipPurchaseHub hub() => purchaseHub ??= MembershipPurchaseHub(
+    account: runtime.account,
+    store:
+        purchaseAdapter ??
+        FlutterPurchaseAdapter(
+          appId: runtime.account.app.name,
+          currentUserId: () => runtime.account.currentUser?.id,
+        ),
+    server:
+        purchaseServer ??
+        SupabasePurchaseServerAdapter(runtime.account.supabase),
+  );
   Widget membershipPage(BuildContext _) => OstinatoMembershipPage(
     account: runtime.account,
+    purchaseHub: hub(),
     accountPageBuilder: accountPage,
     resume: resume,
     teenPurchasePolicy: ostinatoTeenPurchasePolicy,
@@ -206,6 +297,7 @@ AccountConnection bindMotionAccountRuntime(
     disposeBinding: () {
       if (disposed) return;
       disposed = true;
+      purchaseHub?.dispose();
       ownership.dispose();
       runtime.dispose();
     },
@@ -214,6 +306,9 @@ AccountConnection bindMotionAccountRuntime(
         ? membershipPage
         : null,
     membershipResume: resume,
+    startPurchaseListener: ostinatoPaidFeaturesAvailable
+        ? () => hub().start()
+        : null,
     // Signed out, the app's membership page comes first (plans and prices,
     // then sign-in on purchase); signed in, Core's gate runs unchanged.
     // A signed-in account whose last server-verified answer is "active" (and
@@ -316,7 +411,7 @@ Future<void> _verifyInBackground(
 ) async {
   try {
     // Fresh answers are reused; a stale one asks the server and renews it.
-    await account.membershipStatus();
+    RecommendedUpdateNotice.consider(await account.membershipStatus());
   } on Object catch (error) {
     if (_isDefiniteRefusal(error) && account.currentUser?.id == userId) {
       // The server answered "no / not you" - that is not "unreachable". The

@@ -120,7 +120,18 @@
 			<array><string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string></array>
 		</dict>
 	</array>
-	<!-- 2026-12-02 (OST-164) Boş dizi DOĞRU, çünkü bu dosya yalnız UYGULAMANIN
+	<!-- 2026-12-03 (OST-058) UserDefaults beyanı EKLENDİ (CA92.1: uygulamanın
+	     kendi verisini okur/yazar). Neden: oturum deposu kodu
+	     (lib/app/session/ostinato_session_storage.dart) eski oturum kaydını
+	     Keychain'e taşımak için SharedPreferencesLocalStorage'ı doğrudan
+	     kullanır; iOS'ta bu NSUserDefaults'tır, yani sevk edilen KENDİ kodumuz
+	     artık bu kategoriyi kullanıyor (kapı: tools/validate_privacy_manifest.py
+	     P2 YALAN). Toplanan veri değişmedi (0), izleme yok. ÖNERİLEN GEREKÇE
+	     KODU CA92.1'dir; mağaza beyanı H1'in elindedir, kodu H1/Yönetim
+	     doğrulamalıdır. Aşağıdaki 2026-12-02 notunun "kullanım yok" tespiti
+	     bu UserDefaults kalemi için artık GEÇERSİZDİR, diğer kategoriler için
+	     geçerlidir.
+	     2026-12-02 (OST-164) Bu dosya yalnız UYGULAMANIN
 	     KENDİ kodunun required-reason API kullanımını beyan eder: sevk edilen
 	     kaynakta (lib/, yerel paketler, ios/Runner/*.swift) kullanım yok
 	     (kapı: tools/validate_privacy_manifest.py; geniş desenle elle de arandı:
@@ -140,6 +151,13 @@
 	     sonra Xcode "Generate Privacy Report" ile görülür (cihaz/derleme
 	     gerekir, H1); rapor özellikle MediaPipe satırlarına bakmalı. -->
 	<key>NSPrivacyAccessedAPITypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array><string>CA92.1</string></array>
+		</dict>
+	</array>
 </dict>
 </plist>

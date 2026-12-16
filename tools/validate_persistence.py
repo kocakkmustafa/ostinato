@@ -159,23 +159,55 @@ def detect(prod_sources):
 #
 # ⚠️ Bu bir MUAFİYET değil, KARAR NOKTASI.
 DECLARED = {
-    "writeCallSites": 17,
+    "writeCallSites": 21,
     "writeFiles": ["age_gate_store.dart", "app_locale_preferences.dart",
                    "app_theme_preferences.dart",
                    "consent_token_store.dart",
+                   "ear_weak_points_store.dart",
                    "ghost_store.dart",
                    "membership_record_store.dart",
                    "onboarding_store.dart",
+                   "ostinato_session_storage.dart",
                    "own_recording.dart", "own_recording_preference.dart",
                    "pose_model.dart", "practice_display_preferences.dart",
                    "practice_progress_store.dart",
+                   "session_install_guard.dart",
                    "session_store.dart", "setup_profile_store.dart",
                    "test_flow_store.dart",
                    "tuner_check_memory.dart", "weekly_goal_store.dart"],
     "userArtifactMayBePersisted": True,
-    "userArtifactFiles": ["live_screen.dart", "review_screen.dart",
+    "userArtifactFiles": ["camera_hold_screen.dart",
+                          "camera_lesson_result.dart",
+                          "live_screen.dart", "review_screen.dart",
                           "session_store.dart"],
     "$why": (
+        "GÜNCEL ENVANTER 2026-12-16 (OST-074, kurucu sözü 2026-12-16 10:00): "
+        "kamera gövde dersi (`practice/camera/camera_hold_screen.dart`) süre "
+        "dolunca oturum özetini `practice/camera/camera_lesson_result.dart` "
+        "üzerinden mevcut `session_store.dart` deposuna yazar; kullanıcı "
+        "artefaktını anan dosya 3→5. Yazma çağrısı ve yazan dosya sayısı "
+        "DEĞİŞMEDİ (21 çağrı, 20 dosya): yeni yazma yolu yok, yazan yine "
+        "`session_store.dart`. Saklanan yalnız yedi alan: sürüm, disiplin, "
+        "ders, zaman, saniye, örnek sayısı, bant dışı sayısı; görüntü, kare "
+        "ve işaret noktası saklanmaz. Ayna dersi hiçbir şey yazmaz. Bayrak "
+        "`ostinatoCameraLessonsOpen` kapalıdır. "
+        "GÜNCEL ENVANTER 2026-12-03 (OST-080): `course/ear_weak_points_store.dart` "
+        "(YENİ) kulak alıştırması zayıf nokta kaydını hesap dizinine "
+        "`v1_ear_weak_points.v1.json` olarak yazar; ölçüm yazma çağrısı 20→21, "
+        "yazan dosya 19→20. Yalnız ders kimliği, sayılar, zaman ve geçti bilgisi; "
+        "yalnız cihazda, sunucuya gitmez; sıfırlama ve hesap silmede silinir. "
+        "GÜNCEL ENVANTER 2026-12-03 (OST-058, DEN-GV-04 iOS yanı): Supabase "
+        "oturumu iOS'ta `NSUserDefaults`'tan (iCloud/iTunes yedeğine giriyordu) "
+        "Keychain'e (`first_unlock_this_device`, yedeğe ve başka cihaza "
+        "gitmez) taşındı; Android'de Keystore destekli depo. İki yeni yazma "
+        "dosyası: `session/ostinato_session_storage.dart` (depo seçimi ve "
+        "eski kaydın bir kez göçü; kendisi dosya yazmaz, Core'un göç deposuna "
+        "ve Keychain deposuna yönlendirir) ve `session/session_install_guard.dart` "
+        "(`ostinato.session_install.v1.json` kurulum işareti, içeriği yalnız "
+        "`{\"schemaVersion\":1}`); ölçüm yazma çağrısı 17→20, yazan dosya 17→19. "
+        "Yeni kullanıcı verisi saklanmaz: oturum jetonu zaten Supabase'indi, "
+        "yalnız yeri değişti (daha dar: yedeğe girmez). Video, açı, ölçüm ya "
+        "da geçmiş saklamaz. "
         "GÜNCEL ENVANTER 2026-12-02 (OST-083, DEN-KT-03): "
         "`app/membership_record_store.dart` (YENİ) Core'un son "
         "sunucu-doğrulamalı üyelik CEVABINI uygulama destek dizinine "
@@ -335,6 +367,16 @@ WRITE_CLASSES = {
     "app_theme_preferences.dart": (
         "SUNUM TERCİHİ — yalnız şema sürümü ve system/light/dark modu. "
         "Silinirse görünüm sisteme döner; kullanıcı emeği kaybolmaz."),
+    "ear_weak_points_store.dart": (
+        "KULLANICI ÜRETİMİ (OST-080, 2026-12-03) — kulak alıştırması zayıf "
+        "nokta kaydı: ders başına son 3 sonuç; yalnız ders kimliği, ilk "
+        "denemede doğru/toplam sayısı, zaman ve geçti bilgisi. Yalnız kulak "
+        "dersleri yazılır; soru, cevap, ses, ad ya da cihaz kimliği yoktur. "
+        "Hesap dizininde (misafirde yerel kökte) kalır, ağa, Motion Core'a ve "
+        "sunucuya çıkmaz; yedekleme kuralı ilerleme dosyalarıyla aynıdır. "
+        "'İlerlemeyi sıfırla' ve hesap silme dosyayı siler; bozuk dosya boş "
+        "sayılır. Silinirse 'zayıf noktalar' özeti boş başlar; ilerleme "
+        "kilitleri etkilenmez."),
     "guitar_journey_progress.dart": (
         "KULLANICI ÜRETİMİ — yazılı gitar yolunda sürümlü ders kimliği, "
         "görülme/pratik zamanları, pratik sayısı ve öz beyan tamamlama "
@@ -417,6 +459,24 @@ WRITE_CLASSES = {
         "dosya 'kayıt yok' sayılır ve sunucudan yeniden sorulur. Silinirse "
         "yalnız bir sonraki ders açılışında sunucuya sorulur; kullanıcı emeği "
         "kaybolmaz."),
+    "ostinato_session_storage.dart": (
+        "OTURUM DEPOSU SEÇİMİ (OST-058; envanter 2026-12-03) — Supabase "
+        "oturumunun nerede durduğunu seçer: iOS Keychain / Android Keystore "
+        "(`flutter_secure_storage`), eski `SharedPreferences` kaydı yalnız "
+        "bir kez, doğrulanarak taşınır ve ardından silinir. Kendisi dosya "
+        "yazmaz; yeni kullanıcı verisi yok (oturum zaten Supabase'indi, "
+        "yedeğe girmeyen daha dar yere taşındı). Şüphede hiçbir şey taşınmaz "
+        "ya da silinmez. Jeton hata/günlük metninde yer almaz. Silinirse "
+        "kişi yeniden giriş yapar; kullanıcı emeği kaybolmaz."),
+    "session_install_guard.dart": (
+        "KURULUM İŞARETİ (OST-058; envanter 2026-12-03) — "
+        "`ostinato.session_install.v1.json`: yalnız `{\"schemaVersion\":1}`; "
+        "kişisel veri, hesap kimliği veya jeton yok. 'Bu kurulum oturum "
+        "deposunu çalıştırdı' demektir: işaret yokken Keychain'de bulunan "
+        "oturum önceki kurulumun sayılıp silinir (iOS Keychain uygulama "
+        "silinince kalır). İşareti işletim sistemi uygulamayla birlikte "
+        "siler. Silinirse en kötü ihtimalle kişi yeniden giriş yapar; "
+        "kullanıcı emeği kaybolmaz."),
     "ghost_store.dart": (
         "KULLANICI DURUMU (OST-UX-05g; envanter 2026-12-02, OST-117) — Hayalet "
         "düzeyi ve sayacı, hesabın kendi dizininde `ghost-screen.v1.json`; "

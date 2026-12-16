@@ -1,0 +1,97 @@
+{
+  "id": "ear-s2-m05-08",
+  "title": {
+    "en": "Degrees 1 to 6 over a drone",
+    "tr": "Dron üstünde 1–6. dereceler"
+  },
+  "goal": {
+    "en": "Names the degree of a note heard over a drone.",
+    "tr": "Dron üstünde duyduğu notanın derecesini adlandırır."
+  },
+  "explanation": [
+    {
+      "en": "A drone is a long held note under the music. Here it holds do, so you always know where home is.",
+      "tr": "Dron, müziğin altında uzun tutulan bir nottur. Burada do'yu tutar; böylece evin nerede olduğunu hep bilirsin."
+    },
+    {
+      "en": "Each question plays one note over the drone. Hear how it sits against do, then choose its degree, 1 to 6.",
+      "tr": "Her soru dronun üstünde bir nota çalar. Notanın do'ya karşı nasıl durduğunu dinle, sonra derecesini seç: 1'den 6'ya."
+    },
+    {
+      "en": "Use anchors: mi and sol come from the tonic triad; fa is a half step above mi, la a whole step above sol.",
+      "tr": "Dayanakları kullan: mi ve sol tonik üçlüsündendir; fa, mi'nin yarım ses, la ise sol'ün bir tam ses üstündedir."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Hear one note over the drone and choose its degree, 1 to 6. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
+      "tr": "Dronun üstünde bir nota dinle ve derecesini seç, 1'den 6'ya. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 8 of 10 answers correct.",
+        "tr": "10 cevabın en az 8'i doğru."
+      },
+      "minCorrect": 8
+    },
+    "drill": {
+      "type": "degree_over_drone",
+      "count": 10,
+      "params": {
+        "key": [
+          "C",
+          "G",
+          "F",
+          "D"
+        ],
+        "degrees": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: fa was heard as sol.",
+        "tr": "Farklı cevap: fa, sol sanıldı."
+      },
+      "fix": {
+        "en": "Sol sounds settled over the drone; fa leans down toward mi. Replay both and compare.",
+        "tr": "Sol dronun üstünde oturaklı durur; fa ise mi'ye doğru eğilir. İkisini de yeniden dinle ve karşılaştır."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Start with degrees 1, 3 and 5: replay each against the drone until you know it.",
+    "tr": "1, 3 ve 5. derecelerle başla: her birini dronun üstünde tanıyana kadar tekrar dinle."
+  },
+  "minutes": 8,
+  "expertPending": true
+}

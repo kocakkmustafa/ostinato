@@ -1,7 +1,6 @@
 // OST-016: 2.0 ships guitar only in `library.json` (voice and piano left the
 // product). The code that still handles "an instrument whose course is not
-// open" (the library "Coming soon" line, `ComingSoonInstrumentScreen`, the
-// stage "other practice" layer) stays in `lib/` for 2.x and must stay TESTED
+// open" (the stage "other practice" layer, the closed-instrument route guard) stays in `lib/` for 2.x and must stay TESTED
 // (coverage). This helper builds a TEST-ONLY repository: the real
 // `library.json` plus two minimal `voice` and `piano` entries (a one- or
 // two-lesson "Foundations" course each; no measurement or reference data).
@@ -138,6 +137,26 @@ Future<ContentRepository> loadRepoWithClosedInstruments() async {
         ],
       ),
     );
+  return _loadWithLibrary(lib);
+}
+
+/// The real `library.json` with the OPEN guitar's "start here" lesson swapped
+/// to [lessonId] (a lesson of that discipline). Test-only: it makes the
+/// library starter row show another lesson kind (the shipped starter is a
+/// guide; `validate_starters.py` allows a scored one, so the row's "REFERENCE"
+/// chip is real behaviour that shipped data does not reach).
+Future<ContentRepository> loadRepoWithGuitarStarter(String lessonId) async {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final Map<String, dynamic> lib =
+      jsonDecode(File(_libraryKey).readAsStringSync()) as Map<String, dynamic>;
+  final Map<String, dynamic> guitar = (lib['disciplines'] as List<dynamic>)
+      .cast<Map<String, dynamic>>()
+      .firstWhere((Map<String, dynamic> d) => d['id'] == 'guitar');
+  guitar['starterLessonId'] = lessonId;
+  return _loadWithLibrary(lib);
+}
+
+Future<ContentRepository> _loadWithLibrary(Map<String, dynamic> lib) async {
   final Uint8List fixture = Uint8List.fromList(utf8.encode(jsonEncode(lib)));
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

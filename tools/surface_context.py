@@ -317,23 +317,6 @@ def historical_body_report(sentence):
             sentence, re.I)
 
 
-def dart_hand_context(source, json_contexts):
-    # Diagram widgets are linked to the actual course convention, not to a
-    # per-string exclusion. Changing that convention removes the allowance.
-    if (json_contexts.get('assets/content/piano_beginner.v1.json') == 'keyboard_hands'
-            and re.search(r'class PianoVisualPracticeScreen\b', source)
-            and "import 'piano_notation.dart'" in source
-            and 'pianoStudyRight' in source and 'pianoStudyLeft' in source):
-        return 'keyboard_hands'
-    if (json_contexts.get('assets/content/ukulele_beginner.v1.json') ==
-            'declared_string_convention' and
-            re.search(r'class UkuleleDiagrams\b', source) and
-            'UkuleleCourse course' in source and
-            re.search(r"import ['\"][^'\"]*ukulele_beginner.dart['\"]", source)):
-        return 'declared_string_convention'
-    return None
-
-
 def instructional_promise_word(sentence, label):
     """A present physical instruction or spatial 'nearby' is not a roadmap."""
     # 2026-11-04: the learner's own state ("not yet" passed / played / in

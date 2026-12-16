@@ -329,6 +329,9 @@ def check_content(lessons: list[Lesson], root: Path = CONTENT) -> dict:
         title = body.get('title') or {}
         if (title.get('en'), title.get('tr')) != (row.title_en, row.title_tr):
             errors.append(f'{where}: title differs from plan row {row.source}')
+        explanation = body.get('explanation')
+        if not isinstance(explanation, list) or not 3 <= len(explanation) <= 6:
+            errors.append(f'{where}: explanation needs 3–6 points')
         practice = body.get('practice') or {}
         if tuple(practice.get('measurement') or ()) != row.measure:
             errors.append(f'{where}: measurement differs from plan {row.measure}')

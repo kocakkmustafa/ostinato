@@ -1,0 +1,10 @@
+{
+  "$about": "OST-080 slice 3: the one calm line the ear weak-points card shows when a lesson's scheduled recall is below the target (lib/app/practice/loop/ear_review_due.dart). EN+TR reviewed source pair; ids via tool/build_message_ids.py. All 14 catalogs carry it. No number, no score, no mastery claim.",
+  "messages": [
+    {
+      "id": "due",
+      "en": "Time for another round",
+      "tr": "Bir tur daha zamanı"
+    }
+  ]
+}

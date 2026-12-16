@@ -3,13 +3,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthState, Session;
+import 'package:supabase_flutter/supabase_flutter.dart' show AuthState;
 import 'package:url_launcher/url_launcher.dart';
 
+import 'course_access.dart';
+import 'design/busy.dart';
 import 'membership_copy.dart';
+import 'membership_purchase_hub.dart';
 import 'membership_resume.dart';
 import 'ostinato_release_policy.dart';
 import 'parental_consent/purchase_rule.dart';
+import 'practice/loop/v1_paywall_copy.dart';
+import 'recommended_update.dart';
 import 'ui_copy.dart';
 
 /// The Ostinato plans this build sells: one subscription, monthly and yearly.
@@ -23,10 +28,76 @@ List<String> ostinatoOfferedProductIds(TargetPlatform platform) =>
         'com.yulalab.ostinato.individual.yearly',
       ];
 
+/// The store's own subscription management page (App Store / Google Play), the
+/// single source of this link for the membership page (OST-077 logic) and the
+/// account page shortcut (OST-044 D, H-6 a).
+Uri storeSubscriptionsUri(TargetPlatform platform) => Uri.parse(
+  platform == TargetPlatform.android
+      ? 'https://play.google.com/store/account/subscriptions'
+      : 'https://apps.apple.com/account/subscriptions',
+);
+
+/// The store's own refund request page (OST-077, OST-230 note): Apple's
+/// "report a problem" page, Google Play's refund help page. A purchase is made
+/// in the store, so the refund is asked there; the store decides the outcome.
+Uri storeRefundUri(TargetPlatform platform) => Uri.parse(
+  platform == TargetPlatform.android
+      ? 'https://support.google.com/googleplay/answer/2479637'
+      : 'https://reportaproblem.apple.com/',
+);
+
+/// Opens [storeSubscriptionsUri] for the theme's platform from the account
+/// page. A store or browser that cannot be opened shows Core's translated
+/// notice; it never throws. [open] is replaced only by tests.
+Future<void> openStoreSubscriptions(
+  BuildContext context, {
+  Future<bool> Function(Uri uri)? open,
+}) async {
+  // Everything read from the context happens before the await.
+  final uri = storeSubscriptionsUri(Theme.of(context).platform);
+  final failure = MotionAccountLocalizations.of(
+    context,
+  ).text(MotionAccountString.storeSubscriptionOpenFailed);
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  var opened = false;
+  try {
+    opened = await (open ?? _launchExternal)(uri);
+  } catch (_) {
+    // The store app or a browser may be unavailable on this device.
+  }
+  if (opened) return;
+  messenger?.showSnackBar(SnackBar(content: Text(failure)));
+}
+
+Future<bool> _launchExternal(Uri uri) =>
+    launchUrl(uri, mode: LaunchMode.externalApplication);
+
 /// Whether a store product is a Motion+ product (same rule as Core's
 /// `FlutterPurchaseAdapter.isMotionPlusProduct`).
 bool isMotionPlusOffer(StoreProductRef offer) =>
     FlutterPurchaseAdapter.isMotionPlusProduct(offer.productId);
+
+/// The date an active membership is valid until, from the member's own
+/// `motion_entitlements` rows (OST-077). Only `active` rows count: `grace`,
+/// `expired` and `revoked` rows show no date, and neither does a date that the
+/// device clock says is already past. The clock only HIDES a date; it never
+/// decides access (that stays the server's `membershipStatus()`). Several
+/// rows (Ostinato and Motion+ scopes): the latest date. Null when none fits;
+/// a missing or unreadable date is never replaced by an invented one.
+DateTime? ostinatoValidUntil(
+  Iterable<Map<String, dynamic>> rows,
+  DateTime now,
+) {
+  DateTime? latest;
+  for (final row in rows) {
+    if (row['state'] != 'active') continue;
+    final raw = row['expires_at'];
+    final at = raw is String ? DateTime.tryParse(raw) : null;
+    if (at == null || !at.isAfter(now)) continue;
+    if (latest == null || at.isAfter(latest)) latest = at;
+  }
+  return latest;
+}
 
 /// Ostinato's membership page for the v1 store build: Core's
 /// `MotionMembershipPage` flow (status, offers, purchase, server
@@ -48,6 +119,7 @@ class OstinatoMembershipPage extends StatefulWidget {
     required this.account,
     this.accountPageBuilder,
     this.resume,
+    this.purchaseHub,
     this.purchaseAdapter,
     this.serverAdapter,
     this.teenPurchasePolicy = ostinatoTeenPurchasePolicy,
@@ -63,6 +135,10 @@ class OstinatoMembershipPage extends StatefulWidget {
   /// Carries the chosen plan (or restore) across sign-in, which resets the
   /// app's navigation and closes this page; the signed-in shell reopens it.
   final MembershipResume? resume;
+
+  /// The app root's single purchase listener (OST-119 b). Null only in tests
+  /// and legacy callers: the page then owns a private hub for its lifetime.
+  final MembershipPurchaseHub? purchaseHub;
   final PurchaseAdapter? purchaseAdapter;
   final ServerAdapter? serverAdapter;
   final MotionTeenPurchasePolicy teenPurchasePolicy;
@@ -78,53 +154,68 @@ class OstinatoMembershipPage extends StatefulWidget {
 
 class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   late final PurchaseAdapter _store;
-  late final PurchaseCoordinator _coordinator;
-  StreamSubscription<StorePurchaseUpdate>? _subscription;
+  late final MembershipPurchaseHub _hub;
+  late final bool _ownsHub;
+  StreamSubscription<MembershipPurchaseOutcome>? _subscription;
   StreamSubscription<AuthState>? _authSubscription;
   // The account this page acts for: the one signed in when it opened, or
   // the one the user signs in to from this page. Null while signed out.
   String? _openingUserId;
-  Session? _openingSession;
   List<StoreProductRef> _offers = const [];
   bool _busy = true;
   bool _active = false;
   bool _authStreamFailed = false;
   bool _consentRequired = false;
   bool _storeFamilyControls = false;
-  MotionAccountString? _message;
+  MotionAccountString? _messageKey;
+
+  /// The notice under the title. Writing it (even null) ends the OST-189
+  /// conflict notice too, so no reset path can leave a stale conflict behind.
+  MotionAccountString? get _message => _messageKey;
+  set _message(MotionAccountString? value) {
+    _messageKey = value;
+    _conflict = false;
+  }
+
+  /// OST-189: the store purchase is linked to another account. Shown instead
+  /// of any [_message]; it never opens access.
+  bool _conflict = false;
+
+  /// Valid-until date of an active membership (OST-077); null = not shown.
+  DateTime? _validUntil;
 
   String get _appId => widget.account.app.name;
   bool get _signedOut => _openingUserId == null;
   bool get _sameUser =>
       !_authStreamFailed &&
       _openingUserId != null &&
-      identical(widget.account.supabase.auth.currentSession, _openingSession) &&
       widget.account.currentUser?.id == _openingUserId;
 
   @override
   void initState() {
     super.initState();
     _openingUserId = widget.account.currentUser?.id;
-    _openingSession = widget.account.supabase.auth.currentSession;
     // No Motion+ trial gate: no Motion+ product is requested on this page.
-    _store =
-        widget.purchaseAdapter ??
-        FlutterPurchaseAdapter(
-          appId: _appId,
-          currentUserId: () => widget.account.currentUser?.id,
+    final given = widget.purchaseHub;
+    _ownsHub = given == null;
+    _hub =
+        given ??
+        MembershipPurchaseHub(
+          account: widget.account,
+          store:
+              widget.purchaseAdapter ??
+              FlutterPurchaseAdapter(
+                appId: _appId,
+                currentUserId: () => widget.account.currentUser?.id,
+              ),
+          server:
+              widget.serverAdapter ??
+              SupabasePurchaseServerAdapter(widget.account.supabase),
         );
-    _coordinator = PurchaseCoordinator(
-      appId: _appId,
-      currentUserId: () => _sameUser ? _openingUserId! : '',
-      store: _store,
-      server:
-          widget.serverAdapter ??
-          SupabasePurchaseServerAdapter(widget.account.supabase),
-      cache: InMemoryEntitlementCache(),
-      now: DateTime.now,
-    );
-    _subscription = _store.updates.listen(
-      (update) => unawaited(_handleUpdate(update)),
+    _store = _hub.store;
+    _hub.start();
+    _subscription = _hub.outcomes.listen(
+      (outcome) => _handleOutcome(outcome),
       onError: (Object _) {
         if (!mounted) return;
         setState(() {
@@ -163,6 +254,8 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   void dispose() {
     unawaited(_subscription?.cancel());
     unawaited(_authSubscription?.cancel());
+    // A hub given by the app root outlives this page; only a private one ends.
+    if (_ownsHub) _hub.dispose();
     super.dispose();
   }
 
@@ -200,6 +293,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         return;
       }
       final status = await widget.account.membershipStatus();
+      RecommendedUpdateNotice.consider(status);
       if (!mounted || !_sameUser) return;
       final offers = status.active
           ? const <StoreProductRef>[]
@@ -209,11 +303,13 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       if (!mounted || !_sameUser) return;
       setState(() {
         _active = status.active;
+        if (!status.active) _validUntil = null;
         _offers = [
           for (final o in offers)
             if (!isMotionPlusOffer(o)) o,
         ];
       });
+      if (status.active) unawaited(_loadValidUntil());
       _resumeAfterLoad = true;
     } catch (_) {
       if (!mounted || !_sameUser) return;
@@ -231,6 +327,28 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   }
 
   bool _resumeAfterLoad = false;
+
+  /// Reads the member's OWN entitlement rows, read-only: RLS keeps rows to
+  /// `user_id = auth.uid()` and the client column grant covers exactly
+  /// `app_id, state, expires_at` here (`original_transaction_id` is closed to
+  /// the client, so it is never asked for). A failed, refused or slow read
+  /// shows no date and changes nothing else on the page.
+  Future<void> _loadValidUntil() async {
+    final userId = _openingUserId;
+    DateTime? found;
+    try {
+      final rows = await widget.account.supabase
+          .from('motion_entitlements')
+          .select('app_id,state,expires_at')
+          .inFilter('app_id', const ['ostinato', 'motion_plus'])
+          .timeout(const Duration(seconds: 6));
+      found = ostinatoValidUntil(rows, DateTime.now());
+    } catch (_) {
+      found = null;
+    }
+    if (!mounted || !_sameUser || _openingUserId != userId) return;
+    setState(() => _validUntil = found);
+  }
 
   /// The step chosen on this page before a sign-in that did not reset
   /// navigation (the page stayed open).
@@ -329,7 +447,6 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     _localIntent = intent;
     setState(() {
       _openingUserId = widget.account.currentUser!.id;
-      _openingSession = widget.account.supabase.auth.currentSession;
       _offers = const [];
       _message = null;
     });
@@ -356,6 +473,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     if (_busy || _active || _consentRequired || !_sameUser) return;
     setState(() {
       _busy = true;
+      _conflict = false;
       _message = MotionAccountString.openingStore;
     });
     try {
@@ -388,6 +506,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     if (_busy || !_sameUser) return;
     setState(() {
       _busy = true;
+      _conflict = false;
       _message = MotionAccountString.lookingForPurchases;
     });
     try {
@@ -406,48 +525,57 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     }
   }
 
-  Future<void> _handleUpdate(StorePurchaseUpdate update) async {
+  /// Shows what the root listener decided; the purchase itself was already
+  /// verified and acknowledged there, page open or not.
+  void _handleOutcome(MembershipPurchaseOutcome outcome) {
     if (!mounted || !_sameUser) return;
+    final update = outcome.update;
     if (update.kind == StorePurchaseKind.pending) {
-      setState(() => _message = MotionAccountString.waitingStore);
+      setState(() {
+        _conflict = false;
+        _message = MotionAccountString.waitingStore;
+      });
       return;
     }
     if (update.kind == StorePurchaseKind.canceled ||
         update.kind == StorePurchaseKind.failed) {
       setState(() {
         _busy = false;
+        _conflict = false;
         _message = update.kind == StorePurchaseKind.canceled
             ? MotionAccountString.purchaseCanceled
             : MotionAccountString.storePurchaseFailed;
       });
       return;
     }
-    try {
-      final result = await _coordinator.verifyAndComplete(update);
-      // The server verified a purchase or restore: whatever the membership
-      // cache remembered is out of date, so the next read asks the server.
-      if (result != null) widget.account.invalidateMembershipCache();
-      if (!mounted || !_sameUser) return;
+    if (outcome.conflict) {
       setState(() {
         _busy = false;
-        if (result != null) {
-          _active = true;
-          _offers = const [];
-          _message = MotionAccountString.membershipActive;
-        } else {
-          _message = MotionAccountString.purchaseNotVerified;
-        }
+        _message = null;
+        _conflict = true;
       });
-    } catch (_) {
-      // The store may have charged and the server may have recorded it even
-      // though the check failed here: a remembered "no" must not outlive that.
-      widget.account.invalidateMembershipCache();
-      if (!mounted || !_sameUser) return;
+      return;
+    }
+    if (outcome.failed ?? false) {
       setState(() {
         _busy = false;
+        _conflict = false;
         _message = MotionAccountString.verificationUnavailable;
       });
+      return;
     }
+    setState(() {
+      _busy = false;
+      _conflict = false;
+      if (outcome.verified != null) {
+        _active = true;
+        _offers = const [];
+        _message = MotionAccountString.membershipActive;
+        unawaited(_loadValidUntil());
+      } else {
+        _message = MotionAccountString.purchaseNotVerified;
+      }
+    });
   }
 
   Future<void> _open(Uri uri, MotionAccountString failure) async {
@@ -489,25 +617,44 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   @override
   Widget build(BuildContext context) {
     final appName = _appId[0].toUpperCase() + _appId.substring(1);
-    final android = Theme.of(context).platform == TargetPlatform.android;
     return Scaffold(
       appBar: AppBar(title: Text(_text(MotionAccountString.membershipTitle))),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            if (_busy) const LinearProgressIndicator(),
-            if (_message != null) ...[
+            if (_busy) const OstinatoBusyBar(),
+            if (_conflict || _message != null) ...[
               const SizedBox(height: 12),
-              Semantics(liveRegion: true, child: Text(_text(_message!))),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  _conflict
+                      ? uiText(context, MembershipCopy.accountConflict)
+                      : _text(_message!),
+                ),
+              ),
             ],
             if (!_signedOut && !_sameUser)
               Text(_text(MotionAccountString.signInFirst))
             else if (_consentRequired)
               Text(_text(MotionAccountString.parentalConsentNeeded))
-            else if (_active)
-              Text(_text(MotionAccountString.yourMembershipActive))
-            else if (!_busy && _offers.isEmpty)
+            else if (_active) ...[
+              Text(_text(MotionAccountString.yourMembershipActive)),
+              if (_validUntil != null)
+                Text(
+                  uiText(
+                    context,
+                    MembershipCopy.validUntil,
+                    values: {
+                      'v0': MaterialLocalizations.of(
+                        context,
+                      ).formatMediumDate(_validUntil!.toLocal()),
+                    },
+                  ),
+                  key: const Key('ostinato-membership-valid-until'),
+                ),
+            ] else if (!_busy && _offers.isEmpty)
               Text(_text(MotionAccountString.storeMembershipsUnavailable))
             else ...[
               Text(
@@ -517,6 +664,15 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               Text(_text(MotionAccountString.guidedBenefit)),
+              if (v1CommonFreeLevel() case final level?)
+                Text(
+                  uiText(
+                    context,
+                    V1PaywallCopy.freeScope,
+                    values: {'v0': level},
+                  ),
+                  key: const Key('ostinato-membership-free-scope'),
+                ),
               for (final offer in _offers) _offer(offer),
               const SizedBox(height: 12),
               Text(_text(MotionAccountString.autoRenewTerms)),
@@ -536,11 +692,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
             ),
             TextButton(
               onPressed: () => _open(
-                Uri.parse(
-                  android
-                      ? 'https://play.google.com/store/account/subscriptions'
-                      : 'https://apps.apple.com/account/subscriptions',
-                ),
+                storeSubscriptionsUri(Theme.of(context).platform),
                 MotionAccountString.storeSubscriptionOpenFailed,
               ),
               child: Text(_text(MotionAccountString.manageInStore)),
@@ -560,6 +712,17 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
               child: Text(_text(MotionAccountString.privacyPolicyTitle)),
             ),
             Text(_text(MotionAccountString.subscriptionDisclosure)),
+            // OST-077 / OST-230: refunds are asked in the store; information
+            // only, it changes neither the price nor the plan terms.
+            Text(uiText(context, MembershipCopy.refundGuide)),
+            TextButton(
+              key: const Key('ostinato-refund-link'),
+              onPressed: () => _open(
+                storeRefundUri(Theme.of(context).platform),
+                MotionAccountString.linkOpenFailed,
+              ),
+              child: Text(uiText(context, MembershipCopy.refundLink)),
+            ),
           ],
         ),
       ),

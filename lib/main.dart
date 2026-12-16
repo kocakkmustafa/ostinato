@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter/material.dart';
 
 import 'app/content.dart';
@@ -6,8 +8,11 @@ import 'app/app_locale.dart';
 import 'app/app_locale_preferences.dart';
 import 'app/account_connection.dart';
 import 'app/camera_session.dart';
+import 'app/crash_report/crash_report.dart';
+import 'app/crash_report/crash_report_restriction.dart';
 import 'app/audio/practice_audio_root.dart';
 import 'app/design/app_scope.dart';
+import 'app/design/busy.dart';
 import 'app/app_theme.dart';
 import 'app/design/ostinato_theme.dart' show ostinatoAppBuilder;
 import 'app/membership_resume.dart';
@@ -22,6 +27,7 @@ import 'app/ostinato_release_policy.dart';
 import 'app/practice/loop/reference_listen.dart' show ReferencePlaybackPort;
 import 'app/screens/library_screen.dart';
 import 'app/stage/stage_home_screen.dart';
+import 'app/recommended_update.dart';
 import 'app/screens/onboarding_screen.dart';
 
 /// Kabuk YALNIZ kablolama (Gravita G-100 deseni). Burada hüküm yok: eşik,
@@ -29,6 +35,17 @@ import 'app/screens/onboarding_screen.dart';
 /// testte. Bir sayı buraya sızarsa test edilemez hâle gelir.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // D-5 (OST-007): consent is off and the sender sends nothing until the
+  // production sender is approved; the hooks are in place and tested.
+  final crashReporter = CrashReporter(
+    consent: const DeniedCrashReportConsent(),
+    isRestricted: deviceIsRestricted,
+    sender: const NoNetworkCrashReportSender(),
+    endpoint: Uri(),
+    appVersion: ostinatoAppVersion,
+    platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+    deviceToken: newCrashDeviceToken(),
+  )..install();
   sweepOwnRecordingOnLaunch();
   final theme = AppThemeController();
   final themeReady = theme.load();
@@ -38,6 +55,8 @@ Future<void> main() async {
   try {
     final (runtime, accountConnection) = await initializeMotionAccount();
     bindCameraResourceAdmission(accountConnection.resourceAdmission);
+    // OST-119 (b): the app's single purchase listener lives from launch.
+    accountConnection.startPurchaseListener?.call();
     await themeReady;
     await practiceDisplayReady;
     runApp(
@@ -65,7 +84,8 @@ Future<void> main() async {
         ),
       ),
     );
-  } on Object {
+  } on Object catch (error, stack) {
+    crashReporter.reportStartupFailure(error, stack);
     await themeReady;
     runApp(
       AppThemeHost(
@@ -273,9 +293,7 @@ class _OstinatoAppState extends State<OstinatoApp> {
             supportedLocales: appSupportedLocales,
             localizationsDelegates: appLocalizationsDelegates,
             builder: ostinatoAppBuilder,
-            home: const Scaffold(
-              body: Center(child: CircularProgressIndicator()),
-            ),
+            home: const Scaffold(body: Center(child: OstinatoBusy())),
           );
         }
         final (ContentRepository repo, CueTextResolver cue, bool onboarded) =

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../app_locale.dart';
 import '../app_theme.dart';
+import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
+import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../drill/drill_copy.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_course_copy.dart';
@@ -81,7 +83,7 @@ class _PathLayerState extends State<PathLayer> {
         return const SizedBox(
           key: Key('stage-path-loading'),
           height: 96,
-          child: Center(child: CircularProgressIndicator()),
+          child: Center(child: OstinatoBusy()),
         );
       }
       if (snap.hasError || snap.data == null) return _failed(context);
@@ -325,7 +327,15 @@ class _PathLayerState extends State<PathLayer> {
     Widget wrap(Widget row) => tappable
         ? Semantics(
             button: true,
-            child: InkWell(onTap: () => open(l.id), child: row),
+            // OST-274: halka metni örtmesin; içerik yerinde (FocusBleed).
+            child: FocusBleed(
+              child: FocusRing(
+                child: InkWell(
+                  onTap: () => open(l.id),
+                  child: FocusBleed.inset(row),
+                ),
+              ),
+            ),
           )
         : row;
     return MergeSemantics(
@@ -355,7 +365,7 @@ class _PathLayerState extends State<PathLayer> {
                       Text(
                         status,
                         key: Key('stage-path-status-${l.id}'),
-                        style: monoText(size: 10.5),
+                        style: monoText(size: 12),
                       ),
                     ],
                   ),
@@ -367,7 +377,7 @@ class _PathLayerState extends State<PathLayer> {
                   Text(
                     paid,
                     key: Key('stage-path-paid-${l.id}'),
-                    style: monoText(size: 10, color: palette.textMuted),
+                    style: monoText(size: 12, color: palette.textMuted),
                   ),
                 ],
               ],
@@ -399,7 +409,7 @@ class _PathLayerState extends State<PathLayer> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(label, style: monoText(size: 10.5, color: muted)),
+        Text(label, style: monoText(size: 12, color: muted)),
         Text(_pct(v), key: Key(key), style: hankenText(size: 14)),
       ],
     );
@@ -413,7 +423,7 @@ class _PathLayerState extends State<PathLayer> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(title, style: hankenText(size: 14)),
-              Text(extra, style: monoText(size: 10.5)),
+              Text(extra, style: monoText(size: 12)),
               Padding(
                 padding: const EdgeInsets.only(top: 4),
                 child: Wrap(
@@ -480,7 +490,7 @@ class _PathLayerState extends State<PathLayer> {
                   child: Text(
                     heard,
                     textAlign: TextAlign.end,
-                    style: monoText(size: 10.5, color: palette.textMuted),
+                    style: monoText(size: 12, color: palette.textMuted),
                   ),
                 ),
                 SizedBox(
@@ -488,7 +498,7 @@ class _PathLayerState extends State<PathLayer> {
                   child: Text(
                     accuracy,
                     textAlign: TextAlign.end,
-                    style: monoText(size: 10.5, color: palette.textMuted),
+                    style: monoText(size: 12, color: palette.textMuted),
                   ),
                 ),
               ],
@@ -539,7 +549,7 @@ class _PathLayerState extends State<PathLayer> {
                             title ?? r.lessonId,
                             style: hankenText(size: 14),
                           ),
-                          Text(extra, style: monoText(size: 10.5)),
+                          Text(extra, style: monoText(size: 12)),
                         ],
                       ),
                     ),

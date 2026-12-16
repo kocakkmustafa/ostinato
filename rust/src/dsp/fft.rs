@@ -26,6 +26,12 @@ pub enum DspError {
         /// Planın uzunluğu.
         expected: usize,
     },
+    /// Geçersiz kestirici yapılandırması (Dart `assert`).
+    BadConfig,
+    /// Örnekleme hızı 0 (Dart `UnsupportedError`).
+    BadSampleRate,
+    /// Sonlu olmayan ara değer (Dart `.round()` `UnsupportedError`).
+    NotFinite,
 }
 
 impl std::fmt::Display for DspError {
@@ -35,6 +41,9 @@ impl std::fmt::Display for DspError {
             Self::WindowMismatch => f.write_str("Window/sample length mismatch"),
             Self::BadDftLength => f.write_str("DFT length must be positive"),
             Self::WrongInputLength { expected } => write!(f, "Expected {expected} samples"),
+            Self::BadConfig => f.write_str("Invalid estimator configuration"),
+            Self::BadSampleRate => f.write_str("Sample rate must not be zero"),
+            Self::NotFinite => f.write_str("Non-finite intermediate value"),
         }
     }
 }

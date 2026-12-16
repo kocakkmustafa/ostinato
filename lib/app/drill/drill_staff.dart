@@ -79,7 +79,7 @@ class DrillStaffPainter extends CustomPainter {
       final style = TextStyle(
         fontFamily: 'Hanken Grotesk',
         color: palette.ink,
-        fontSize: 4.2 * h,
+        fontSize: 4.2 * h, // boyut-yok: porteye göre ölçekli glif
         fontWeight: FontWeight.w700,
         height: 1,
       );

@@ -10,6 +10,8 @@ import video_player_avfoundation
   private var audioEvents: FlutterEventChannel?
   private var practiceAudioMethods: FlutterMethodChannel?
   private var audioEnvironmentMethods: FlutterMethodChannel?
+  private var sensitiveScreenMethods: FlutterMethodChannel?
+  private let sensitiveCover = SensitiveScreenCover()
 
   override func application(
     _ application: UIApplication,
@@ -76,6 +78,83 @@ import video_player_avfoundation
       guard call.method == "read" else { result(FlutterMethodNotImplemented); return }
       result(AudioEnvironmentReport.read())
     }
+    // OST-203: counted "sensitive screen" flag; the cover itself is
+    // SensitiveScreenCover below (scene notifications). Stores nothing, asks
+    // for no permission. A (re)created engine starts with the flag off: Dart
+    // re-sends its counted state on the next 0→1 transition.
+    sensitiveScreenMethods?.setMethodCallHandler(nil)
+    sensitiveCover.active = false
+    sensitiveScreenMethods = FlutterMethodChannel(name: "ostinato/sensitive_screen",
+                                                  binaryMessenger: messenger)
+    let cover = sensitiveCover
+    sensitiveScreenMethods?.setMethodCallHandler { call, result in
+      guard call.method == "setActive" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      guard let active = call.arguments as? Bool else {
+        result(FlutterError(code: "bad_args", message: "setActive expects a bool", details: nil))
+        return
+      }
+      cover.active = active
+      result(nil)
+    }
+  }
+}
+
+/// OST-203: while a sign-in, account or parental-consent screen is open (Dart
+/// sends a COUNTED flag), an opaque cover is put over the scene's windows as
+/// soon as the scene deactivates, so the app-switcher snapshot shows no form
+/// content; it is removed when the scene activates again. It is hidden from
+/// accessibility (VoiceOver is not affected) and does nothing while the flag
+/// is off. Scene notifications are used (not a SceneDelegate override) because
+/// FlutterSceneDelegate does not expose these callbacks to subclasses.
+final class SensitiveScreenCover {
+  /// Only touched on the main thread (channel handler + notifications).
+  var active = false
+  private var covers: [ObjectIdentifier: UIView] = [:]
+  private var tokens: [NSObjectProtocol] = []
+
+  init() {
+    let center = NotificationCenter.default
+    tokens.append(center.addObserver(forName: UIScene.willDeactivateNotification,
+                                     object: nil, queue: .main) { [weak self] note in
+      guard let self = self, self.active, let scene = note.object as? UIWindowScene else { return }
+      self.show(on: scene)
+    })
+    tokens.append(center.addObserver(forName: UIScene.didActivateNotification,
+                                     object: nil, queue: .main) { [weak self] note in
+      guard let self = self, let scene = note.object as? UIScene else { return }
+      self.hide(scene)
+    })
+    // A scene that goes away without activating again must not leave a stale
+    // entry (its address could be reused by a later scene).
+    tokens.append(center.addObserver(forName: UIScene.didDisconnectNotification,
+                                     object: nil, queue: .main) { [weak self] note in
+      guard let self = self, let scene = note.object as? UIScene else { return }
+      self.hide(scene)
+    })
+  }
+
+  deinit { tokens.forEach { NotificationCenter.default.removeObserver($0) } }
+
+  private func show(on scene: UIWindowScene) {
+    let id = ObjectIdentifier(scene)
+    guard covers[id] == nil,
+          let window = scene.windows.first(where: { $0.isKeyWindow }) ?? scene.windows.first
+    else { return }
+    let view = UIView(frame: window.bounds)
+    view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+    view.backgroundColor = .systemBackground
+    view.isUserInteractionEnabled = false
+    view.isAccessibilityElement = false
+    view.accessibilityElementsHidden = true
+    window.addSubview(view)
+    covers[id] = view
+  }
+
+  private func hide(_ scene: UIScene) {
+    covers.removeValue(forKey: ObjectIdentifier(scene))?.removeFromSuperview()
   }
 }
 

@@ -24,6 +24,13 @@ import 'support/account_delete_fixture.dart';
 // parent-approval flow, always fail-closed. A fake gateway stands in for Core
 // (the server side is not deployed): no test here reaches any server.
 
+/// Lets the pending microtasks and frames finish without any real delay.
+Future<void> _flush(WidgetTester tester) async {
+  for (var i = 0; i < 10; i++) {
+    await tester.pump();
+  }
+}
+
 class _Gateway implements ParentalConsentGateway {
   MotionDeviceConsentStatus Function() onStatus = () =>
       const MotionDeviceConsentStatus(state: MotionParentalConsent.none);
@@ -106,6 +113,23 @@ void main() {
       locale: 'tr',
     );
   });
+
+  /// A controller on the in-memory store and a file-free marker: every await
+  /// is a microtask, so the page tests need no real-time wait (OST-208). The
+  /// real file path of [ConsentTokenStore] / [AgeGateStore] stays covered by
+  /// the plain tests below (token file content, marker before the result,
+  /// damaged file, restart, marker failure).
+  ParentalConsentController memController() {
+    final pc = ParentalConsentController(
+      gateway: gw,
+      tokenStore: _MemStore(),
+      markBlocked: () async => events.add('marker'),
+      locale: 'tr',
+    );
+    addTearDown(pc.dispose);
+    return pc;
+  }
+
   tearDown(() {
     c.dispose();
     dir.deleteSync(recursive: true);
@@ -170,17 +194,28 @@ void main() {
     Finder inPage(Finder f) =>
         find.descendant(of: find.byType(ParentalConsentPage), matching: f);
 
+    /// Runs [action], then waits until [until] holds (OST-208: a CONDITION,
+    /// not a fixed real-time delay, so a loaded machine only waits longer).
+    /// The Core runtime and its mock transport finish on the real event loop,
+    /// hence the short real delay (10 ms) between frames; the 10 s real cap
+    /// only turns a stuck flow into a clear failure.
     Future<void> act(
       WidgetTester tester,
-      FutureOr<void> Function() action,
-    ) async {
+      FutureOr<void> Function() action, {
+      required bool Function() until,
+    }) async {
       await action();
-      for (var i = 0; i < 8; i++) {
+      final cap = Stopwatch()..start();
+      while (!until()) {
+        if (cap.elapsed > const Duration(seconds: 10)) {
+          throw TestFailure('act: condition not met within 10 s');
+        }
         await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 60)),
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
         );
         await tester.pump(const Duration(milliseconds: 50));
       }
+      await tester.pump();
     }
 
     Future<AccountConnection> bind(
@@ -226,9 +261,15 @@ void main() {
         );
         expect(page.underThirteenConsentEnabled, isTrue);
         expect(h.transport.consentRequests, isEmpty);
-        await act(tester, () {
-          page.onUnderThirteen!();
-        });
+        await act(
+          tester,
+          () {
+            page.onUnderThirteen!();
+          },
+          until: () =>
+              h.transport.consentRequests.isNotEmpty &&
+              inPage(find.byType(TextField)).evaluate().isNotEmpty,
+        );
         expect(find.byType(ParentalConsentPage), findsOneWidget);
         final token = (await mem.read())!;
         expect(h.transport.consentRequests.first, {
@@ -245,6 +286,13 @@ void main() {
           () => tester.tap(
             inPage(find.widgetWithText(FilledButton, 'Send approval request')),
           ),
+          until: () =>
+              h.transport.consentRequests.any(
+                (r) => r['action'] == 'request_device',
+              ) &&
+              inPage(
+                find.text(ParentalConsentCopy.checkApproval.$1),
+              ).evaluate().isNotEmpty,
         );
         expect(h.transport.consentRequests.last, {
           'action': 'request_device',
@@ -258,6 +306,9 @@ void main() {
           () => tester.tap(
             inPage(find.text(ParentalConsentCopy.checkApproval.$1)),
           ),
+          until: () =>
+              persisted == 1 &&
+              find.text(ParentalConsentCopy.denied.$1).evaluate().isNotEmpty,
         );
         expect(persisted, 1);
         expect(find.text(ParentalConsentCopy.denied.$1), findsOneWidget);
@@ -289,11 +340,18 @@ void main() {
             MaterialApp(home: Builder(builder: connection.pageBuilder)),
           );
           await tester.pumpAndSettle();
-          await act(tester, () {
-            tester
-                .widget<MotionAccountPage>(find.byType(MotionAccountPage))
-                .onUnderThirteen!();
-          });
+          await act(
+            tester,
+            () {
+              tester
+                  .widget<MotionAccountPage>(find.byType(MotionAccountPage))
+                  .onUnderThirteen!();
+            },
+            until: () => find
+                .text(ParentalConsentCopy.approved.$1)
+                .evaluate()
+                .isNotEmpty,
+          );
           expect(find.text(ParentalConsentCopy.approved.$1), findsOneWidget);
           final token = (await mem.read())!;
           await tester.enterText(
@@ -318,6 +376,17 @@ void main() {
             () => tester.tap(
               inPage(find.widgetWithText(FilledButton, 'Create account')),
             ),
+            // The second status read has arrived AND the flow is over (the
+            // create button is enabled again: the controller is not busy), so
+            // the "token kept" assertion below cannot race an in-flight call.
+            until: () {
+              if (h.transport.consentRequests.length < 2) return false;
+              final button = inPage(
+                find.widgetWithText(FilledButton, 'Create account'),
+              );
+              return button.evaluate().isNotEmpty &&
+                  tester.widget<FilledButton>(button).onPressed != null;
+            },
           );
           // Core re-reads the approval for this token right before sign-up. The
           // fixture's auth client has no PKCE storage, so the sign-up call itself
@@ -535,18 +604,16 @@ void main() {
 
     testWidgets('page: denied shows the result and no form', (tester) async {
       gw.onStatus = () => _st(MotionParentalConsent.denied);
-      await tester.runAsync(() async {
-        await tester.pumpWidget(
-          MaterialApp(
-            home: ParentalConsentPage(
-              controller: c,
-              clock: () => DateTime(2026, 11, 16),
-            ),
+      final pc = memController();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ParentalConsentPage(
+            controller: pc,
+            clock: () => DateTime(2026, 11, 16),
           ),
-        );
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      });
-      await tester.pump();
+        ),
+      );
+      await _flush(tester);
       expect(find.text(ParentalConsentCopy.denied.$1), findsOneWidget);
       expect(find.byType(TextField), findsNothing);
     });
@@ -555,19 +622,17 @@ void main() {
       tester,
     ) async {
       gw.onStatus = () => _st(MotionParentalConsent.approved);
-      await tester.runAsync(() async {
-        await tester.pumpWidget(
-          MaterialApp(
-            home: ParentalConsentPage(
-              controller: c,
-              clock: () => DateTime(2026, 11, 16),
-              countryCode: 'tr',
-            ),
+      final pc = memController();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: ParentalConsentPage(
+            controller: pc,
+            clock: () => DateTime(2026, 11, 16),
+            countryCode: 'tr',
           ),
-        );
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      });
-      await tester.pump();
+        ),
+      );
+      await _flush(tester);
       expect(find.text(ParentalConsentCopy.approved.$1), findsOneWidget);
       expect(find.byType(TextField), findsNWidgets(2));
       await tester.enterText(find.byType(TextField).at(0), 'c@example.com');
@@ -580,14 +645,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('2018').last);
       await tester.pumpAndSettle();
-      await tester.runAsync(() async {
-        await tester.tap(find.widgetWithText(FilledButton, 'Create account'));
-        await Future<void>.delayed(const Duration(milliseconds: 200));
-      });
-      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, 'Create account'));
+      await _flush(tester);
       expect(gw.calls, contains('signUp'));
       expect(gw.signUpToken, isNotNull);
-      expect(c.phase, ConsentPhase.accountCreated);
+      expect(pc.phase, ConsentPhase.accountCreated);
     });
 
     test(

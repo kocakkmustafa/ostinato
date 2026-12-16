@@ -195,7 +195,7 @@ class PracticeResultScreen extends StatelessWidget {
                               "Accuracy counts only the notes I could decide; \"couldn't hear\" is reported apart.",
                               'Doğruluk yalnız karar verebildiğim notaları sayar; "duyamadım" ayrı raporlanır.',
                             ),
-                      style: hankenText(size: 11.5, color: palette.textMuted),
+                      style: hankenText(size: 12, color: palette.textMuted),
                     ),
                     if (_rhythm &&
                         !s.timingCalibrated &&
@@ -206,7 +206,7 @@ class PracticeResultScreen extends StatelessWidget {
                           uiText(context, RhythmCopy.relativeNote),
                           key: const Key('result-relative-timing'),
                           style: hankenText(
-                            size: 11.5,
+                            size: 12,
                             color: palette.textMuted,
                           ),
                         ),
@@ -549,7 +549,7 @@ class PracticeResultScreen extends StatelessWidget {
                   'Thresholds are defaults awaiting a music teacher’s review.',
                   'Eşikler varsayılandır; müzik öğretmeni incelemesi bekliyor.',
                 ),
-                style: hankenText(size: 11.5, color: palette.textMuted),
+                style: hankenText(size: 12, color: palette.textMuted),
               ),
             ),
           if (nextLessonOpened)
@@ -730,61 +730,64 @@ class PracticeResultScreen extends StatelessWidget {
             runSpacing: 6,
             children: [
               for (final bar in byBar.keys)
-                InkWell(
-                  key: Key('result-bar-$bar'),
-                  onTap: () =>
-                      Navigator.of(context).pop(ResultActionLoop(bar, bar)),
+                FocusRing(
                   borderRadius: BorderRadius.circular(8),
-                  child: Container(
-                    // Dokunma hedefi en az 48x48 (Android/iOS rehberi).
-                    constraints: const BoxConstraints(
-                      minWidth: 48,
-                      minHeight: 48,
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 6,
-                    ),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: palette.outline),
-                    ),
-                    child: Center(
-                      widthFactor: 1,
-                      child: Semantics(
-                        label: localized(
-                          context,
-                          'Bar {v0}',
-                          '{v0}. ölçü',
-                          values: {'v0': bar + 1},
-                        ),
-                        // FK4: each note's state in words, in playing order.
-                        value: [
-                          for (final e in byBar[bar]!)
-                            practiceMarkLabel(
-                              context,
-                              summary.lastMarks[e.index]?.mark ??
-                                  PracticeMark.pending,
-                            ),
-                        ].join(', '),
-                        button: true,
-                        excludeSemantics: true,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              '${bar + 1} ',
-                              style: monoText(size: 11, letterSpacing: .2),
-                            ),
+                  child: InkWell(
+                    key: Key('result-bar-$bar'),
+                    onTap: () =>
+                        Navigator.of(context).pop(ResultActionLoop(bar, bar)),
+                    borderRadius: BorderRadius.circular(8),
+                    child: Container(
+                      // Dokunma hedefi en az 48x48 (Android/iOS rehberi).
+                      constraints: const BoxConstraints(
+                        minWidth: 48,
+                        minHeight: 48,
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: palette.outline),
+                      ),
+                      child: Center(
+                        widthFactor: 1,
+                        child: Semantics(
+                          label: localized(
+                            context,
+                            'Bar {v0}',
+                            '{v0}. ölçü',
+                            values: {'v0': bar + 1},
+                          ),
+                          // FK4: each note's state in words, in playing order.
+                          value: [
                             for (final e in byBar[bar]!)
-                              Text(
-                                styleOf(e).symbol,
-                                style: hankenText(
-                                  size: 15,
-                                  color: styleOf(e).color,
-                                ),
+                              practiceMarkLabel(
+                                context,
+                                summary.lastMarks[e.index]?.mark ??
+                                    PracticeMark.pending,
                               ),
-                          ],
+                          ].join(', '),
+                          button: true,
+                          excludeSemantics: true,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                '${bar + 1} ',
+                                style: monoText(size: 12, letterSpacing: .2),
+                              ),
+                              for (final e in byBar[bar]!)
+                                Text(
+                                  styleOf(e).symbol,
+                                  style: hankenText(
+                                    size: 15,
+                                    color: styleOf(e).color,
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),

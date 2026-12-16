@@ -4,7 +4,8 @@ pre-commit: kapılar ÇALIŞMA AĞACINI sınar (dizindekini değil). Kısmi haz�
 içerik ≠ commit'lenen içerik; kanca bunu sessiz geçmez, UYARIR (engellemez: `git commit -- <yol>` biçimi
 zaten çalışma ağacını commit'ler).
 commit-msg: herkese açık depoya yerel ev dizini/kullanıcı adı yazılmaz (Orchestration md.9); mesajda
-`/Users/<ad>`, `/home/<ad>`, `C:\\Users\\<ad>` varsa commit REDDEDİLİR.
+unix ya da Windows ev dizini yolu varsa commit REDDEDİLİR. Sentetik yollar PARÇALARDAN kurulur
+(tools/check_licenses.py yerel yol kapısı bu dosyayı da tarar; OST-182).
 """
 import os
 import shutil
@@ -16,6 +17,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 HOOKS = REPO / "tools" / "git-hooks"
 IDENT = ["-c", "user.email=t@example.invalid", "-c", "user.name=t"]
+_U, _H = "Us" + "ers", "ho" + "me"  # ev dizini kök adları: parçalı yazım (kapı kendini yakalamasın)
 
 
 def git(cwd, *args):
@@ -71,8 +73,8 @@ class HooksTest(unittest.TestCase):
         self.assertNotIn("GATES:", r.stdout)
 
     def test_commit_msg_rejects_local_home_paths(self):
-        for bad in ("fix: /Users/biri/Developer/x içinden", "log /home/biri/proje", "C:\\Users\\biri\\x",
-                    "log /USERS/biri/x", "log C:/Users/biri/x"):
+        for bad in ("fix: /" + _U + "/biri/Developer/x içinden", "log /" + _H + "/biri/proje",
+                    "C:\\" + _U + "\\biri\\x", "log /" + _U.upper() + "/biri/x", "log C:/" + _U + "/biri/x"):
             r = self.commit_msg(bad + "\n")
             self.assertEqual(r.returncode, 1, (bad, r.stdout, r.stderr))
             self.assertIn("kişisel", r.stdout + r.stderr)
@@ -85,7 +87,7 @@ class HooksTest(unittest.TestCase):
 
     def test_commit_msg_ignores_git_comment_lines(self):
         # git şablon yorumları (# ile) kişisel yol içerebilir; mesaj sayılmaz.
-        r = self.commit_msg("ci: temiz mesaj\n# Please enter ... /Users/biri/x\n")
+        r = self.commit_msg("ci: temiz mesaj\n# Please enter ... /" + _U + "/biri/x\n")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
 

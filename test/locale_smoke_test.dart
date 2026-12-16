@@ -56,7 +56,7 @@ void main() {
     expect(find.textContaining('Kapalı · Bu kurs'), findsNothing);
     expect(find.text('ÖLÇÜM'), findsNothing);
     expect(find.text('SCORED'), findsNothing);
-    expect(find.textContaining('GİTAR · REHBER'), findsOneWidget);
+    expect(find.textContaining('GİTAR · REFERANS'), findsOneWidget);
   });
 
   // OST-016: `catalogName` keeps its voice/piano "arms" wording rule for 2.x
@@ -88,9 +88,11 @@ void main() {
     expect(shown, hasLength(2));
   });
 
-  // The closed-course line stays in `lib/` for 2.x: still checked in Turkish
-  // with a test-only repository that carries two closed instruments.
-  testWidgets('Turkish library shows the closed-course line for closed '
+  // OST-057 (1.0.3 c61b191): the library lists only instruments whose course
+  // is open, so a test-only repository that carries two closed instruments
+  // gets NO closed-course line for them (it was 2 before). Positive twin: the
+  // guitar card is still drawn in Turkish.
+  testWidgets('Turkish library shows no closed-course line for closed '
       'instruments (test-only repository)', (tester) async {
     final closed = (await tester.runAsync(loadRepoWithClosedInstruments))!;
     await tester.pumpWidget(
@@ -105,8 +107,8 @@ void main() {
         ),
       ),
     );
-    expect(find.textContaining('Kapalı · Bu kurs'), findsNWidgets(2));
-    expect(find.textContaining('GİTAR · REHBER'), findsOneWidget);
+    expect(find.textContaining('Kapalı · Bu kurs'), findsNothing);
+    expect(find.textContaining('GİTAR · REFERANS'), findsOneWidget);
   });
 
   testWidgets('Turkish onboarding uses translated claims and controls', (
@@ -125,11 +127,8 @@ void main() {
       ),
     );
     expect(find.text('Gitarı çalarak öğren.'), findsOneWidget);
-    expect(find.text('Devam et'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('onboarding-primary')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('onboarding-primary')));
-    await tester.pumpAndSettle();
+    // YENİ-20: tek perde; son düğme ve sensör bölümü aynı ekranda.
+    expect(find.text('Kütüphaneyi aç'), findsOneWidget);
     expect(find.text('Hangi izni isteyeceğiz?'), findsOneWidget);
   });
 
@@ -289,14 +288,6 @@ void main() {
             ),
           );
         }
-        for (var i = 0; i < discipline.comingSoon.length; i++) {
-          entries.add(
-            MapEntry(
-              '${discipline.id}.comingSoon.$i',
-              discipline.comingSoon[i],
-            ),
-          );
-        }
         for (var i = 0; i < discipline.outOfScopeDerived.length; i++) {
           entries.add(
             MapEntry(
@@ -323,7 +314,8 @@ void main() {
       // voice and piano (44 entries fewer). The Turkish copy for the removed instruments
       // stays in the catalog for 2.x; the piano hand-limits copy is still
       // checked below against test-only sources.
-      expect(entries.length, 23);
+      // YENI-19: the 3 guitar "coming soon" entries are gone (23 -> 20).
+      expect(entries.length, 20);
       expect(
         repo.disciplines
             .where((d) => d.status == 'live')

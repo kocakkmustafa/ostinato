@@ -30,10 +30,6 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_content_screens_test.dart',
     'InstrumentScreenRoute(',
   ),
-  'ComingSoonInstrumentScreen': (
-    'a11y_guideline_content_screens_test.dart',
-    'ComingSoonInstrumentScreen(',
-  ),
   'CourseScreenRoute': (
     'a11y_guideline_content_screens_test.dart',
     'CourseScreenRoute(',
@@ -118,6 +114,11 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
   'SetupCheckScreenRoute': (
     'a11y_guideline_setup_check_test.dart',
     'SetupCheckScreenRoute(',
+  ),
+  // YENI-21: Mikrofon sağlığı (Ayarlar'dan; izin açık/kapalı, açık + koyu).
+  'MicrophoneHealthScreen': (
+    'a11y_guideline_mic_health_test.dart',
+    'MicrophoneHealthScreen(',
   ),
 };
 

@@ -10,10 +10,6 @@ import '../tool/build_guitar_integrity_manifest.dart' as generator;
 const _manifestPath = 'assets/motion_content/manifest.json';
 const _expectedAssets = <String, String>{
   'guitar-course-json': 'assets/content/guitar_journey.v1.json',
-  'piano-course-json': 'assets/content/piano_beginner.v1.json',
-  'ukulele-course-json': 'assets/content/ukulele_beginner.v1.json',
-  'bass-course-json': 'assets/content/bass_beginner.v1.json',
-  'vocal-course-json': 'assets/content/vocal_beginner.v1.json',
 };
 
 Future<Directory> _fixture() async {
@@ -22,6 +18,15 @@ Future<Directory> _fixture() async {
   );
   addTearDown(() => root.delete(recursive: true));
   for (final path in _expectedAssets.values) {
+    final file = File('${root.path}/$path');
+    await file.parent.create(recursive: true);
+    await file.writeAsString('{"fixture":0}\n');
+  }
+  // OST-087: paketlenen content/v1 dizinleri de üyedir (her biri en az bir dosya).
+  for (final path in const <String>[
+    'content/v1/gtr/fixture.json',
+    'content/v1/ear/fixture.json',
+  ]) {
     final file = File('${root.path}/$path');
     await file.parent.create(recursive: true);
     await file.writeAsString('{"fixture":0}\n');
@@ -83,7 +88,7 @@ void main() {
     }
   });
   test(
-    'real five-course manifest is exactly reproducible canonical bytes',
+    'real authored-course manifest is exactly reproducible canonical bytes',
     () async {
       expect(generator.courseIntegrityAssets, _expectedAssets);
       final expected = await generator.buildCourseIntegrityManifest(
@@ -104,7 +109,7 @@ void main() {
       final bytes = await _seal(root);
       expect(await generator.buildCourseIntegrityManifest(root), bytes);
       final manifest = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
-      expect(manifest['assets'], hasLength(5));
+      expect(manifest['assets'], hasLength(1 + 2)); // 1 kurs + gtr/ear fixture
       for (final asset in manifest['assets'] as List) {
         final source = File('${root.path}/${asset['path']}').readAsBytesSync();
         expect(asset['byteLength'], source.length);

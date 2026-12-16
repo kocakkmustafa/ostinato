@@ -1,0 +1,104 @@
+{
+  "id": "gtr-s1-m03-11",
+  "title": {
+    "en": "Tempo words, Largo to Allegro",
+    "tr": "Tempo sözcükleri, Largo'dan Allegro'ya"
+  },
+  "goal": {
+    "en": "Matches five tempo words to their speeds.",
+    "tr": "Beş tempo sözcüğünü hızlarıyla eşleştirir."
+  },
+  "explanation": [
+    {
+      "en": "Tempo words are Italian words at the start of a piece. They tell the speed.",
+      "tr": "Tempo sözcükleri parçanın başındaki İtalyanca sözcüklerdir. Hızı söylerler."
+    },
+    {
+      "en": "From slow to fast: Largo, Adagio, Andante, Moderato, Allegro.",
+      "tr": "Yavaştan hızlıya: Largo, Adagio, Andante, Moderato, Allegro."
+    },
+    {
+      "en": "Largo is very slow. Adagio is slow. Andante is a walking pace.",
+      "tr": "Largo çok yavaştır. Adagio yavaştır. Andante yürüyüş hızıdır."
+    },
+    {
+      "en": "Moderato is medium. Allegro is fast.",
+      "tr": "Moderato orta hızdır. Allegro hızlıdır."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on the screen: match each tempo word to its speed.",
+      "tr": "Ekranda 8 soruyu yanıtla: her tempo sözcüğünü hızıyla eşleştir."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "symbol_match",
+      "count": 8,
+      "params": {
+        "set": "tempo_words",
+        "choices": [
+          "largo",
+          "adagio",
+          "andante",
+          "moderato",
+          "allegro"
+        ],
+        "situations": [
+          "very_slow",
+          "slow",
+          "walking_pace",
+          "medium",
+          "fast",
+          "slowest_of_the_five",
+          "fastest_of_the_five"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: Adagio matched to fast.",
+        "tr": "Farklı cevap: Adagio hızlıyla eşleşmiş."
+      },
+      "fix": {
+        "en": "Adagio is slow. Fast is Allegro.",
+        "tr": "Adagio yavaştır. Hızlı olan Allegro'dur."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Learn the slowest and fastest words first, then fill in the middle.",
+    "tr": "Önce en yavaş ve en hızlı sözcüğü öğren, sonra aradakileri ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

@@ -1,0 +1,111 @@
+{
+  "id": "gtr-s4-m17-12",
+  "title": {
+    "en": "Degrees in D and A",
+    "tr": "Re ve La majörde dereceler"
+  },
+  "goal": {
+    "en": "Names the major-scale degree of a marked note on strings 4 and 3 in D and A major.",
+    "tr": "4. ve 3. tellerde işaretli bir notanın Re ve La majör gamındaki derecesini söyler."
+  },
+  "explanation": [
+    {
+      "en": "D major has two sharps: D E F♯ G A B C♯. A major has three: A B C♯ D E F♯ G♯.",
+      "tr": "Re majör iki diyezlidir: Re Mi Fa♯ Sol La Si Do♯. La majör üç diyezlidir: La Si Do♯ Re Mi Fa♯ Sol♯."
+    },
+    {
+      "en": "D major on string 4: D open is 1, E at fret 2 is 2, F♯ at 4 is 3, G at 5 is 4, A at 7 is 5, B at 9 is 6, C♯ at 11 is 7.",
+      "tr": "4. telde Re majör: açık Re 1, 2. perdede Mi 2, 4. perdede Fa♯ 3, 5. perdede Sol 4, 7. perdede La 5, 9. perdede Si 6, 11. perdede Do♯ 7."
+    },
+    {
+      "en": "A major on string 3: G♯ at fret 1 is 7, A at 2 is 1, B at 4 is 2, C♯ at 6 is 3, D at 7 is 4, E at 9 is 5, F♯ at 11 is 6.",
+      "tr": "3. telde La majör: 1. perdede Sol♯ 7, 2. perdede La 1, 4. perdede Si 2, 6. perdede Do♯ 3, 7. perdede Re 4, 9. perdede Mi 5, 11. perdede Fa♯ 6."
+    },
+    {
+      "en": "The same note changes degree with the key: C♯ is 7 in D major and 3 in A major. Either key can be asked on either string: find the key note on the string first, then count.",
+      "tr": "Aynı notanın derecesi tonla değişir: Do♯, Re majörde 7, La majörde 3'tür. Her ton iki telde de sorulabilir: önce ana sesi telde bul, sonra say."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on a fretboard diagram: name the scale degree of the marked note in the key shown.",
+      "tr": "Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 8,
+      "params": {
+        "set": "major_scale_steps",
+        "diagram": "fretboard",
+        "strings": [
+          4,
+          3
+        ],
+        "frets": [
+          0,
+          12
+        ],
+        "keys": [
+          "D",
+          "A"
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: the degree of the same note in the other key.",
+        "tr": "Farklı cevap: aynı notanın öbür tondaki derecesi."
+      },
+      "fix": {
+        "en": "Read the key shown first, then count from its key note.",
+        "tr": "Önce gösterilen tonu oku, sonra onun ana sesinden say."
+      }
+    },
+    {
+      "error": {
+        "en": "Different answer: the sharp read as its natural neighbour.",
+        "tr": "Farklı cevap: diyezli nota, doğal komşusu sanılmış."
+      },
+      "fix": {
+        "en": "Use the sharps of the key: D major has F♯ and C♯; A major has F♯, C♯ and G♯.",
+        "tr": "Tonun diyezlerini kullan: Re majörde Fa♯ ve Do♯, La majörde Fa♯, Do♯ ve Sol♯ vardır."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Practise D major alone first, then add A major.",
+    "tr": "Önce yalnız Re majörle çalış, sonra La majörü ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

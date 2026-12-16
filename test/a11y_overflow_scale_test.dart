@@ -1,0 +1,147 @@
+// OST-099 (DEN-AE-09, 20, 22): kök ekran × 360×640 × {2,0; 3,0} × dil matrisi.
+// Üretim teması + gerçek yazı tipleri + gerçek içerik/katalog (support/overflow_rig).
+// Bekçiler (yapısal; piksel golden YOK: CI Linux, golden macOS'ta üretilirdi):
+//   (a) taşma istisnası yok (`takeException` boş: RenderFlex overflow vb.),
+//   (b) metin kırpılmıyor (`RenderParagraph.didExceedMaxLines` yok).
+// Test adı: `<ekran> [<dil>]/<ölçek>x`.
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/content.dart';
+import 'package:ostinato/app/cue_text.dart';
+import 'package:ostinato/app/design/ostinato_theme.dart';
+import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/screens/course_screen.dart';
+import 'package:ostinato/app/screens/instrument_screen.dart';
+import 'package:ostinato/app/screens/lesson_demo_screen.dart';
+import 'package:ostinato/app/screens/lesson_locked_screen.dart';
+import 'package:ostinato/app/screens/lesson_scored_screen.dart';
+import 'package:ostinato/app/screens/library_screen.dart';
+import 'package:ostinato/app/screens/live_screen.dart';
+import 'package:ostinato/app/screens/onboarding_screen.dart';
+import 'package:ostinato/app/screens/review_screen.dart';
+import 'package:ostinato/app/screens/settings_screen.dart';
+import 'package:ostinato/main.dart' show OstinatoHome;
+import 'package:ostinato_posture/ostinato_posture.dart';
+
+import 'support/localized_widget_ready.dart';
+import 'support/overflow_rig.dart';
+
+/// Bilinen taşmalar: 'ekran [dil]/ölçek' -> açıklama. Boş tutulur; bulgu
+/// çıkarsa ayrı bilete bağlanır, burada literal gerekçeyle yazılır.
+const Map<String, String> _findings = <String, String>{};
+
+typedef _Build = Widget Function(_Ctx c);
+
+class _Ctx {
+  _Ctx(this.repo, this.cue);
+  final ContentRepository repo;
+  final CueTextResolver cue;
+
+  Discipline get guitar => repo.disciplines.firstWhere((d) => d.id == 'guitar');
+  InstrumentHue get hue => InstrumentHues.of('guitar');
+  Lesson lesson(LessonKind kind) =>
+      guitar.courses.expand((c) => c.lessons).firstWhere((l) => l.kind == kind);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late _Ctx ctx;
+  setUpAll(() async {
+    await loadRealFonts();
+    await prepareRootTranslations();
+    ctx = _Ctx(
+      await ContentRepository.load(),
+      await CueTextResolver.load(),
+    );
+  });
+
+  setUp(() {
+    pinViewport360x640();
+    addTearDown(resetViewport);
+  });
+
+  final Map<String, _Build> screens = <String, _Build>{
+    'kutuphane': (c) => LibraryScreen(repo: c.repo, cueText: c.cue),
+    'ayarlar': (c) => const SettingsScreen(),
+    'calgi-sayfasi': (c) => InstrumentScreenRoute(discipline: c.guitar),
+    'kurs': (c) =>
+        CourseScreenRoute(discipline: c.guitar, course: c.guitar.courses.first),
+    'ders-puanli': (c) => LessonScoredScreenRoute(
+      discipline: c.guitar,
+      lesson: c.lesson(LessonKind.scored),
+      hue: c.hue,
+    ),
+    'ders-demo': (c) => LessonDemoScreenRoute(
+      discipline: c.guitar,
+      lesson: c.lesson(LessonKind.demoOnly),
+      hue: c.hue,
+    ),
+    'ders-kilitli': (c) => LessonLockedScreenRoute(
+      discipline: c.guitar,
+      lesson: c.lesson(LessonKind.locked),
+      hue: c.hue,
+    ),
+    'degerlendirme': (c) => ReviewScreenRoute(
+      discipline: c.guitar,
+      lesson: c.lesson(LessonKind.scored),
+      hue: c.hue,
+      summary: const SessionSummary(
+        elapsedSeconds: 30,
+        sampleCount: 100,
+        outCount: 10,
+        history: <double>[3.0],
+      ),
+    ),
+    'ana-kok-kutuphane': (c) => OstinatoHome(
+      repo: c.repo,
+      cueText: c.cue,
+      store: InMemoryOnboardingStore(),
+      alreadyOnboarded: true,
+    ),
+    'ana-kok-karsilama': (c) => OstinatoHome(
+      repo: c.repo,
+      cueText: c.cue,
+      store: InMemoryOnboardingStore(),
+      alreadyOnboarded: false,
+    ),
+    'karsilama': (c) => OnboardingScreen(
+      repo: c.repo,
+      store: InMemoryOnboardingStore(),
+      onFinished: () {},
+    ),
+    'canli': (c) => LiveScreenRoute(
+      discipline: c.guitar,
+      lesson: c.lesson(LessonKind.scored),
+      hue: c.hue,
+      source: FakePoseSource(<double?>[3.0]),
+    ),
+  };
+
+  for (final s in screens.entries) {
+    for (final lang in overflowLanguages) {
+      for (final scale in overflowScales) {
+        final id = '${s.key} [$lang]/${scale}x';
+        testWidgets('$id${_findings.containsKey(id) ? ' [BULGU]' : ''}', (
+          t,
+        ) async {
+          await pumpOverflowScreen(
+            t,
+            screen: s.value(ctx),
+            repo: ctx.repo,
+            cue: ctx.cue,
+            language: lang,
+            scale: scale,
+          );
+          // Canlı ekranın sahte kaynağı zamanlayıcı bırakmasın.
+          if (s.key == 'canli') await t.pump(const Duration(milliseconds: 100));
+          final error = t.takeException();
+          final clipped = clippedParagraphs(t);
+          if (s.key == 'canli') await t.pumpWidget(const SizedBox());
+          expect(error, isNull, reason: '$id: taşma/istisna: $error');
+          expect(clipped, isEmpty, reason: '$id: kırpılan metin: $clipped');
+        }, skip: _findings.containsKey(id));
+      }
+    }
+  }
+}

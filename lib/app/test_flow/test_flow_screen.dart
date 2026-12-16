@@ -2,9 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../app_locale.dart';
 import '../app_theme.dart';
 import '../curriculum/v1_lesson.dart';
+import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../drill/drill_screen.dart';
 import '../practice/loop/practice_loop_screen.dart';
 import '../practice/loop/practice_outcome.dart';
@@ -12,6 +15,15 @@ import '../practice/loop/practice_progress_store.dart';
 import '../ui_copy.dart';
 import 'test_flow_copy.dart';
 import 'test_flow_store.dart';
+
+/// AppBar başlığı tek satırdır (AppBar kendi `softWrap: false` + üç nokta
+/// stilini uygular) ve uzun dil/büyük yazıda metni KIRPAR. Metin hiç
+/// kırpılmasın diye başlık sığacak kadar küçülür (`scaleDown`; büyütmez).
+Widget _fitTitle(String text) => FittedBox(
+  fit: BoxFit.scaleDown,
+  alignment: AlignmentDirectional.centerStart,
+  child: Text(text),
+);
 
 /// Runs a checkpoint part by part (Yönetim 2026-11-03): each part uses an
 /// existing measured path (drill screen, clapping practice loop) or an
@@ -41,6 +53,7 @@ class TestFlowScreen extends StatefulWidget {
 
 class _TestFlowScreenState extends State<TestFlowScreen> {
   Map<int, TestSectionResult>? _results;
+  bool _loadFailed = false;
 
   List<V1TestSection> get _parts => widget.lesson.practice.sections;
 
@@ -51,9 +64,51 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   }
 
   Future<void> _load() async {
-    final r = await widget.store.load(widget.lesson.id);
-    if (mounted) setState(() => _results = r);
+    try {
+      final r = await widget.store.load(widget.lesson.id);
+      if (mounted) {
+        setState(() {
+          _results = r;
+          _loadFailed = false;
+        });
+      }
+    } on Object {
+      // Corrupt file or unknown schemaVersion: show an error view instead of
+      // an endless busy indicator. Nothing is written back.
+      if (mounted) setState(() => _loadFailed = true);
+    }
   }
+
+  void _retryLoad() {
+    setState(() => _loadFailed = false);
+    unawaited(_load());
+  }
+
+  Widget _loadError(BuildContext context) => Center(
+    key: const Key('test-flow-load-error'),
+    child: Padding(
+      padding: const EdgeInsets.all(OstinatoSpace.xl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            localized(
+              context,
+              'Your practice could not be loaded.',
+              'Çalışman yüklenemedi.',
+            ),
+            textAlign: TextAlign.center,
+          ),
+          const SizedBox(height: OstinatoSpace.md),
+          OutlinedButton(
+            key: const Key('test-flow-load-retry'),
+            onPressed: _retryLoad,
+            child: Text(localized(context, 'Retry', 'Yeniden dene')),
+          ),
+        ],
+      ),
+    ),
+  );
 
   bool _passed(int i) => _results?[i]?.passed ?? false;
 
@@ -85,6 +140,10 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       switch (part.kind) {
         V1SectionKind.drill => Navigator.of(context).push<bool>(
           MaterialPageRoute(
+            // OST-080: no `lessonId` here on purpose. A level test holds
+            // several different drills under ONE lesson id; their results
+            // would pool into one misleading "weak point" row, so a test
+            // section leaves no weak-point record.
             builder: (_) =>
                 DrillScreen(drill: part.drill!, title: part.title.of(context)),
           ),
@@ -115,10 +174,12 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     final next = _next;
     return Scaffold(
       backgroundColor: palette.surface,
-      appBar: AppBar(title: Text(widget.lesson.title.of(context))),
+      appBar: AppBar(title: _fitTitle(widget.lesson.title.of(context))),
       body: SafeArea(
         child: results == null
-            ? const Center(child: CircularProgressIndicator())
+            ? (_loadFailed
+                  ? _loadError(context)
+                  : const Center(child: OstinatoBusy()))
             : ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
@@ -199,7 +260,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           uiText(context, status),
           key: Key('test-flow-status-$i'),
           style: monoText(
-            size: 10,
+            size: 12,
             color: passed ? palette.success : palette.textMono,
           ),
         ),
@@ -252,13 +313,13 @@ class _SelfCheckPartState extends State<_SelfCheckPart> {
     final palette = OstinatoPalette.of(context);
     return Scaffold(
       backgroundColor: palette.surface,
-      appBar: AppBar(title: Text(widget.part.title.of(context))),
+      appBar: AppBar(title: _fitTitle(widget.part.title.of(context))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
             uiText(context, TestFlowCopy.partSelfCheck),
-            style: monoText(size: 11, color: palette.textMono),
+            style: monoText(size: 12, color: palette.textMono),
           ),
           for (var i = 0; i < _ticks.length; i++)
             CheckboxListTile(

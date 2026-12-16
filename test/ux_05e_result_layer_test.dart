@@ -522,6 +522,8 @@ void main() {
       var files = 0;
       for (final f in Directory('assets/l10n').listSync()) {
         if (f is! File || !f.path.endsWith('.json')) continue;
+        // YENİ-13: <tag>.<course>.json is a course file, not a language.
+        if (f.uri.pathSegments.last.split('.').length != 2) continue;
         files++;
         final messages =
             (jsonDecode(f.readAsStringSync()) as Map)['messages'] as Map;

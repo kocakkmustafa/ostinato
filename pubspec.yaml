@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.1+10
+version: 2.0.0+13
 
 environment:
   sdk: ^3.11.0
@@ -28,10 +28,10 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  supabase_flutter: 2.17.2
+  supabase_flutter: 2.18.4
   # Ostinato membership page: manage-in-store, terms and privacy links (the
   # same links Core's membership page opens; already resolved via Core).
-  url_launcher: 6.3.2
+  url_launcher: 6.3.3
   intl: 0.20.3
   flutter:
     sdk: flutter
@@ -42,7 +42,7 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_account
-      ref: 145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8
+      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
   ostinato_posture:
     path: packages/ostinato_posture
   # OST-P0-002 (2026-08-19): şimdiye kadar `ostinato_audio` yalnız KENDİ
@@ -59,27 +59,31 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_core
-      ref: 145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8
+      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
   # Flutter bundle bytes are checked by the same pinned Core content contract.
   # Production manifests and media playback remain separate acceptance gates.
   motion_content:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_content
-      ref: 145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8
+      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
   motion_camera:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
-      ref: 145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8
+      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
       path: packages/motion_camera
   # Core R1+ lesson lock (isLessonUnlocked); same pin as motion_account.
   motion_entitlements:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_entitlements
-      ref: 145e3526b3efd13570bfcc51d7a7c2db1aaf4fb8
+      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
 
-  permission_handler: ^12.0.3
+  # Microphone permission (privacy-critical path): exact pin (OST-223).
+  # 13.0.2 pulls permission_handler_android >=14.1.0, where Android `status`
+  # never reports permanentlyDenied (only `request()` does). Guarded by
+  # tools/check_permission_handler_pin.py.
+  permission_handler: 13.0.2
 
   # K8 hand lesson mirror only (founder 2026-11-04): live front-camera
   # preview, no recording, no image stream, no audio. Exact pin; BSD-3-Clause
@@ -92,21 +96,23 @@ dependencies:
   # YALNIZ poz modelini uygulama-özel bir dosyaya yazmak için (plugin bundle
   # değil YOL ister) — depolama BİÇİMİ yok, kablolama katmanında kalıyor.
   path_provider: ^2.1.0
-
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
+  # OST-058: Supabase session in the iOS Keychain / Android Keystore-backed
+  # store instead of NSUserDefaults / SharedPreferences. Removed in OST-146
+  # (no user then); back for the session store. Newest stable, not retracted.
+  flutter_secure_storage: ^11.2.0
   # OST-062 (R0): Rust köprüsü. Dart/Rust/codegen sürümü BİREBİR eşit (2.13.0).
   flutter_rust_bridge: 2.13.0
   flutter_rust_bridge_hooks: 2.13.0
-  # Hook'un derleyicisi: kilitteki hooks 2.0.2 / code_assets 1.2.1 ile uyumlu
-  # son sürüm (1.1.x Flutter yükseltmesi ister; OST-011 sonrası değerlendirilir).
-  native_toolchain_rust: 1.0.4+0
+  # Hook'un derleyicisi (1.1.2; kilit hooks 2.2.0 / code_assets 2.2.0).
+  native_toolchain_rust: 1.1.2
 
 dev_dependencies:
   http: 1.6.0
+  # OST-246: first-party asset transformer (assets/l10n packs compact); no third-party dependency.
+  l10n_compact:
+    path: tool/l10n_compact
   # K8 mirror tests swap the camera platform; same version camera 0.12.2 locks.
-  camera_platform_interface: 2.15.0
+  camera_platform_interface: 2.15.1
   integration_test:
     sdk: flutter
   flutter_test:
@@ -142,7 +148,123 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
-    - assets/l10n/
+    # YENİ-13: tek tek sayılır (dizin girdisi YOK): 14 ortak (en/tr tam) + 12 gtr + 12 ear. Kurs dosyaları
+    # assets/l10n/<dil>.<kurs>.json düz yolundadır (gitleaks izin listesi bu kalıbı kapsar);
+    # voc/pno LİSTELENMEZ (2.1 kaynağı, pakete girmez).
+    - path: assets/l10n/ar.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/de.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/en.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/es-419.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/fr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/hi.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/id.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/it.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ja.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ko.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pl.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pt-BR.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/tr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/zh-Hans.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ar.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/de.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/es-419.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/fr.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/hi.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/id.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/it.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ja.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ko.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pl.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pt-BR.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/zh-Hans.gtr.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ar.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/de.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/es-419.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/fr.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/hi.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/id.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/it.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ja.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/ko.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pl.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/pt-BR.ear.json
+      transformers:
+        - package: l10n_compact
+    - path: assets/l10n/zh-Hans.ear.json
+      transformers:
+        - package: l10n_compact
     # Sözleşme ve kütüphane ÜRETİLEN varlıklardır (tools/gen_posture_contract.py
     # ve validate_library kapıları). Kabuk sayı taşımaz, okur.
     - assets/config/posture-contract.json
@@ -157,11 +279,6 @@ flutter:
     # drills, clapping lines and the part-by-part test flow.
     - content/v1/ear/
     - assets/motion_content/manifest.json
-    # Code-pinned source membership for closed QA; the shipping media slot is empty.
-    - assets/motion_content/ostinato_source_pins_v2k.json
-    # Exact v2l source identities only; these assets contain no playable media.
-    - assets/motion_content/ostinato.source-slice.v1.json
-    - assets/motion_content/ostinato.source-projection.v1.json
     - assets/config/guitar-observation.v2.json
     # OFL lisans metinleri — paketlenmiş font DOSYALARIYLA BİRLİKTE dağıtılmak
     # OFL §2'nin şartı (D1, H-34/H-40 bağı: google_fonts kalktı, yazı tipleri

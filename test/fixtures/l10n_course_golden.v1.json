@@ -1,0 +1,254 @@
+{
+ "samples": [
+  {
+   "course": "gtr",
+   "lesson": "gtr-s1-m01-01",
+   "slot": "title",
+   "en": "Parts and strings",
+   "tr": "Bölümler ve teller",
+   "id": "933782eb35efd343"
+  },
+  {
+   "course": "gtr",
+   "lesson": "gtr-s1-m01-01",
+   "slot": "step0",
+   "en": "Find the headstock with its tuning pegs, the neck and the body. Point to each part without turning a peg.",
+   "tr": "Burguların bulunduğu başı, sapı ve gövdeyi bul. Burguyu çevirmeden her bölümü göster.",
+   "id": "76a9ca07fc4f390d"
+  },
+  {
+   "course": "gtr",
+   "lesson": "gtr-s1-m01-01",
+   "slot": "step1",
+   "en": "The nut is the small bar where the strings pass from the headstock onto the neck. The bridge holds them on the body. Metal fret wires cross the neck.",
+   "tr": "Üst eşik, tellerin baştan sapa geçtiği küçük çubuktur. Köprü telleri gövdede tutar. Metal perde telleri sapı enine keser.",
+   "id": "95289db92d22062b"
+  },
+  {
+   "course": "gtr",
+   "lesson": "gtr-s1-m01-01",
+   "slot": "step2",
+   "en": "Number the strings from the thinnest, string 1, to the thickest, string 6.",
+   "tr": "Telleri en inceden, 1. telden, en kalına, 6. tele numaralandır.",
+   "id": "598885d28741b8c7"
+  },
+  {
+   "course": "gtr",
+   "lesson": "gtr-s1-m01-01",
+   "slot": "step3",
+   "en": "Open strings from 6 to 1: E2, A2, D3, G3, B3, E4. The letter names the note; the number names its octave.",
+   "tr": "6'dan 1'e açık teller: Mi2, La2, Re3, Sol3, Si3, Mi4. Harf ya da hece notayı, sayı oktavı adlandırır.",
+   "id": "2efe731bf86d89c7"
+  },
+  {
+   "course": "gtr",
+   "lesson": "gtr-s1-m01-01",
+   "slot": "step4",
+   "en": "Choose a string number and name its open note. Then go the other way: choose a note and find its string.",
+   "tr": "Bir tel numarası seç ve açık sesini söyle. Sonra tersini yap: bir nota seç ve telini bul.",
+   "id": "9b7422703a4428a5"
+  },
+  {
+   "course": "ear",
+   "lesson": "ear-s1-m01-01",
+   "slot": "title",
+   "en": "Find the pulse",
+   "tr": "Vuruşu bul",
+   "id": "4b6eb094ddd3113c"
+  },
+  {
+   "course": "ear",
+   "lesson": "ear-s1-m01-01",
+   "slot": "step0",
+   "en": "The pulse is the steady beat you would tap your foot to. It keeps going even when the melody pauses.",
+   "tr": "Vuruş, ayağınla tempo tutacağın düzenli zamandır. Ezgi dursa bile devam eder.",
+   "id": "3fd73d2ce9a8c11d"
+  },
+  {
+   "course": "ear",
+   "lesson": "ear-s1-m01-01",
+   "slot": "step1",
+   "en": "Listen for four beats first, then join in with one clap per beat.",
+   "tr": "Önce dört vuruş dinle, sonra her vuruşa bir alkışla katıl.",
+   "id": "6ef76d5ff73df091"
+  },
+  {
+   "course": "ear",
+   "lesson": "ear-s1-m01-01",
+   "slot": "step2",
+   "en": "Clap short and crisp, palms flat; a soft clap is hard to hear.",
+   "tr": "Kısa ve net alkışla, avuçlar düz; yumuşak alkış zor duyulur.",
+   "id": "dc9720bef95a4438"
+  }
+ ],
+ "translations": {
+  "ar": {
+   "933782eb35efd343": "الأجزاء والأوتار",
+   "76a9ca07fc4f390d": "حدّد رأس الغيتار الذي يحمل مفاتيح الضبط، والعنق، والجسم. أشِر إلى كل جزء دون تدوير أي مفتاح ضبط.",
+   "95289db92d22062b": "العتبة العلوية هي القضيب الصغير الذي تمر عنده الأوتار من رأس الغيتار إلى العنق. ويثبّت الفرس الأوتار على الجسم. وتعبر قضبان معدنية العنق لتحدّد الخانات.",
+   "598885d28741b8c7": "رقّم الأوتار من الأرفع، الوتر 1، إلى الأغلظ، الوتر 6.",
+   "2efe731bf86d89c7": "الأوتار المفتوحة من 6 إلى 1: E2 وA2 وD3 وG3 وB3 وE4. يسمّي الحرف النغمة؛ ويسمّي الرقم أوكتافها.",
+   "9b7422703a4428a5": "اختر رقم وتر وسمِّ نغمته المفتوحة. ثم اعكس الاتجاه: اختر نغمة وابحث عن وترها.",
+   "4b6eb094ddd3113c": "اعثر على النبض",
+   "3fd73d2ce9a8c11d": "النبض هو الإيقاع المنتظم الذي تنقر عليه بقدمك. يستمر حتى حين يتوقف اللحن.",
+   "6ef76d5ff73df091": "استمع إلى أربع نبضات أولاً، ثم انضم بتصفيقة واحدة لكل نبضة.",
+   "dc9720bef95a4438": "صفّق تصفيقاً قصيراً وواضحاً بكفين مسطحتين؛ فالتصفيق الخافت يصعب سماعه."
+  },
+  "de": {
+   "933782eb35efd343": "Teile und Saiten",
+   "76a9ca07fc4f390d": "Finde den Kopf mit den Stimmwirbeln, den Hals und den Korpus. Zeige auf jeden Teil, ohne an einem Wirbel zu drehen.",
+   "95289db92d22062b": "Der Sattel ist die kleine Leiste, über die die Saiten vom Kopf auf den Hals laufen. Der Steg hält sie am Korpus. Metallene Bundstäbchen verlaufen quer über den Hals.",
+   "598885d28741b8c7": "Nummeriere die Saiten von der dünnsten, Saite 1, bis zur dicksten, Saite 6.",
+   "2efe731bf86d89c7": "Leere Saiten von 6 bis 1: E2, A2, D3, G3, B3, E4. Der Buchstabe nennt den Ton; die Zahl nennt seine Oktave.",
+   "9b7422703a4428a5": "Wähle eine Saitennummer und nenne ihren leeren Ton. Gehe dann den umgekehrten Weg: Wähle einen Ton und finde seine Saite.",
+   "4b6eb094ddd3113c": "Den Puls finden",
+   "3fd73d2ce9a8c11d": "Der Puls ist der gleichmäßige Schlag, zu dem du mit dem Fuß wippen würdest. Er läuft weiter, auch wenn die Melodie pausiert.",
+   "6ef76d5ff73df091": "Höre zuerst vier Schläge lang zu und steige dann mit einem Klatschen pro Schlag ein.",
+   "dc9720bef95a4438": "Klatsche kurz und knackig mit flachen Handflächen; ein leises Klatschen ist schwer zu hören."
+  },
+  "en": {
+   "933782eb35efd343": "Parts and strings",
+   "76a9ca07fc4f390d": "Find the headstock with its tuning pegs, the neck and the body. Point to each part without turning a peg.",
+   "95289db92d22062b": "The nut is the small bar where the strings pass from the headstock onto the neck. The bridge holds them on the body. Metal fret wires cross the neck.",
+   "598885d28741b8c7": "Number the strings from the thinnest, string 1, to the thickest, string 6.",
+   "2efe731bf86d89c7": "Open strings from 6 to 1: E2, A2, D3, G3, B3, E4. The letter names the note; the number names its octave.",
+   "9b7422703a4428a5": "Choose a string number and name its open note. Then go the other way: choose a note and find its string.",
+   "4b6eb094ddd3113c": "Find the pulse",
+   "3fd73d2ce9a8c11d": "The pulse is the steady beat you would tap your foot to. It keeps going even when the melody pauses.",
+   "6ef76d5ff73df091": "Listen for four beats first, then join in with one clap per beat.",
+   "dc9720bef95a4438": "Clap short and crisp, palms flat; a soft clap is hard to hear."
+  },
+  "es-419": {
+   "933782eb35efd343": "Partes y cuerdas",
+   "76a9ca07fc4f390d": "Identifica el clavijero con sus clavijas de afinación, el mástil y el cuerpo. Señala cada parte sin girar ninguna clavija.",
+   "95289db92d22062b": "La cejuela es la pequeña barra por la que pasan las cuerdas del clavijero al mástil. El puente las sujeta en el cuerpo. Las barras metálicas de los trastes cruzan el mástil.",
+   "598885d28741b8c7": "Numera las cuerdas desde la más delgada, la cuerda 1, hasta la más gruesa, la cuerda 6.",
+   "2efe731bf86d89c7": "Cuerdas al aire de la 6 a la 1: E2, A2, D3, G3, B3, E4. La letra nombra la nota; el número nombra su octava.",
+   "9b7422703a4428a5": "Elige un número de cuerda y nombra su nota al aire. Luego haz lo contrario: elige una nota y encuentra su cuerda.",
+   "4b6eb094ddd3113c": "Encuentra el pulso",
+   "3fd73d2ce9a8c11d": "El pulso es el tiempo constante al que marcarías el ritmo con el pie. Sigue aunque la melodía se detenga.",
+   "6ef76d5ff73df091": "Primero escucha cuatro tiempos y luego únete con una palmada por tiempo.",
+   "dc9720bef95a4438": "Da palmas cortas y nítidas, con las palmas planas; una palmada suave cuesta oírla."
+  },
+  "fr": {
+   "933782eb35efd343": "Parties et cordes",
+   "76a9ca07fc4f390d": "Repère la tête avec ses mécaniques, le manche et la caisse. Montre chaque partie sans tourner de mécanique.",
+   "95289db92d22062b": "Le sillet est la petite barre où les cordes passent de la tête au manche. Le chevalet les tient sur la caisse. Des frettes en métal traversent le manche.",
+   "598885d28741b8c7": "Numérote les cordes de la plus fine, la corde 1, à la plus épaisse, la corde 6.",
+   "2efe731bf86d89c7": "Cordes à vide de 6 à 1 : E2, A2, D3, G3, B3, E4. La lettre donne le nom de la note ; le chiffre, son octave.",
+   "9b7422703a4428a5": "Choisis un numéro de corde et nomme sa note à vide. Puis fais l'inverse : choisis une note et trouve sa corde.",
+   "4b6eb094ddd3113c": "Trouver la pulsation",
+   "3fd73d2ce9a8c11d": "La pulsation est le temps régulier sur lequel tu taperais du pied. Elle continue même quand la mélodie fait une pause.",
+   "6ef76d5ff73df091": "Écoute d'abord quatre temps, puis joins-toi avec une frappe par temps.",
+   "dc9720bef95a4438": "Frappe court et net, paumes à plat ; une frappe douce s'entend mal."
+  },
+  "hi": {
+   "933782eb35efd343": "हिस्से और तार",
+   "76a9ca07fc4f390d": "ट्यूनिंग पेग वाला हेडस्टॉक, नेक और बॉडी खोजें। कोई पेग घुमाए बिना हर हिस्से की ओर इशारा करें।",
+   "95289db92d22062b": "नट वह छोटी पट्टी है जहाँ तार हेडस्टॉक से नेक पर आते हैं। ब्रिज उन्हें बॉडी पर थामे रखता है। धातु की फ़्रेट पट्टियाँ नेक पर आड़ी लगी होती हैं।",
+   "598885d28741b8c7": "तारों को सबसे पतले, तार 1, से सबसे मोटे, तार 6, तक गिनें।",
+   "2efe731bf86d89c7": "तार 6 से 1 तक खुले तार: E2, A2, D3, G3, B3, E4। अक्षर नोट का नाम बताता है; संख्या उसका सप्तक।",
+   "9b7422703a4428a5": "कोई तार-नंबर चुनें और उसके खुले नोट का नाम बताएँ। फिर उलटा करें: कोई नोट चुनें और उसका तार खोजें।",
+   "4b6eb094ddd3113c": "धड़कन खोजें",
+   "3fd73d2ce9a8c11d": "धड़कन वह स्थिर बीट है जिस पर आप पैर थपथपाते। धुन के रुकने पर भी वह चलती रहती है।",
+   "6ef76d5ff73df091": "पहले चार बीट सुनें, फिर हर बीट पर एक ताली के साथ जुड़ें।",
+   "dc9720bef95a4438": "ताली छोटी और तेज़ बजाएँ, हथेलियाँ सीधी रखकर; हल्की ताली सुनना मुश्किल होता है।"
+  },
+  "id": {
+   "933782eb35efd343": "Bagian dan senar",
+   "76a9ca07fc4f390d": "Temukan kepala gitar beserta pasak setemnya, leher, dan badan gitar. Tunjuk setiap bagian tanpa memutar pasak.",
+   "95289db92d22062b": "Ambang atas adalah batang kecil tempat senar melewati kepala gitar menuju leher. Jembatan menahan senar pada badan gitar. Kawat fret logam melintang pada leher.",
+   "598885d28741b8c7": "Beri nomor senar dari yang paling tipis, senar 1, sampai yang paling tebal, senar 6.",
+   "2efe731bf86d89c7": "Senar terbuka dari 6 ke 1: E2, A2, D3, G3, B3, E4. Huruf menyebut nada; angka menyebut oktafnya.",
+   "9b7422703a4428a5": "Pilih nomor senar dan sebutkan nada senar terbukanya. Lalu lakukan sebaliknya: pilih sebuah nada dan temukan senarnya.",
+   "4b6eb094ddd3113c": "Temukan denyut",
+   "3fd73d2ce9a8c11d": "Denyut adalah ketukan stabil yang akan kamu ikuti dengan ketukan kaki. Denyut terus berjalan bahkan saat melodi berhenti.",
+   "6ef76d5ff73df091": "Dengarkan empat ketukan dulu, lalu ikut bergabung dengan satu tepukan per ketukan.",
+   "dc9720bef95a4438": "Tepuk pendek dan tegas, telapak tangan rata; tepukan yang lembut sulit terdengar."
+  },
+  "it": {
+   "933782eb35efd343": "Parti e corde",
+   "76a9ca07fc4f390d": "Trova la paletta con le meccaniche, il manico e il corpo. Indica ogni parte senza girare nessuna meccanica.",
+   "95289db92d22062b": "Il capotasto è la piccola barretta dove le corde passano dalla paletta al manico. Il ponte le fissa al corpo. Le barrette metalliche dei tasti attraversano il manico.",
+   "598885d28741b8c7": "Numera le corde dalla più sottile, corda 1, alla più spessa, corda 6.",
+   "2efe731bf86d89c7": "Corde a vuoto dalla 6 alla 1: E2, A2, D3, G3, B3, E4. La lettera indica la nota; il numero ne indica l'ottava.",
+   "9b7422703a4428a5": "Scegli il numero di una corda e nomina la sua nota a vuoto. Poi fai il contrario: scegli una nota e trova la sua corda.",
+   "4b6eb094ddd3113c": "Trova la pulsazione",
+   "3fd73d2ce9a8c11d": "La pulsazione è il battito regolare a cui batteresti il piede. Continua anche quando la melodia si ferma.",
+   "6ef76d5ff73df091": "Prima ascolta quattro battiti, poi unisciti con un battito di mani per ogni battito.",
+   "dc9720bef95a4438": "Batti le mani in modo breve e netto, a palmi piatti; un battito di mani leggero si sente male."
+  },
+  "ja": {
+   "933782eb35efd343": "各部と弦",
+   "76a9ca07fc4f390d": "ペグの付いたヘッド、ネック、ボディを見つけましょう。ペグを回さずに、それぞれの部分を指してください。",
+   "95289db92d22062b": "ナットは、弦がヘッドからネックへ渡る位置にある小さな棒状の部品です。ブリッジは弦をボディに固定します。金属製のフレットがネックを横切っています。",
+   "598885d28741b8c7": "弦は、いちばん細い1弦から、いちばん太い6弦まで番号を付けます。",
+   "2efe731bf86d89c7": "6弦から1弦までの開放弦：E2、A2、D3、G3、B3、E4。アルファベットは音名、数字はオクターブを表します。",
+   "9b7422703a4428a5": "弦の番号を選んで、その開放弦の音名を答えましょう。次は逆に、音名を選んで、その弦を探します。",
+   "4b6eb094ddd3113c": "拍を見つける",
+   "3fd73d2ce9a8c11d": "拍とは、足でとるような一定のビートのことです。メロディが休んでいても続いていきます。",
+   "6ef76d5ff73df091": "まず四拍聴き、その後、1拍につき1回の手拍子で加わりましょう。",
+   "dc9720bef95a4438": "手のひらを平らにして、短く歯切れよく打ちましょう。弱い手拍子は聞き取りにくくなります。"
+  },
+  "ko": {
+   "933782eb35efd343": "부품과 줄",
+   "76a9ca07fc4f390d": "조율 페그가 있는 헤드, 넥, 바디를 찾으세요. 페그를 돌리지 말고 각 부분을 가리키세요.",
+   "95289db92d22062b": "너트는 줄이 헤드에서 넥으로 넘어가는 곳의 작은 막대예요. 브리지는 줄을 바디에 고정해요. 금속 프렛 막대가 넥을 가로질러요.",
+   "598885d28741b8c7": "줄은 가장 가는 1번 줄부터 가장 굵은 6번 줄까지 번호를 붙여요.",
+   "2efe731bf86d89c7": "6번 줄부터 1번 줄까지의 개방현: E2, A2, D3, G3, B3, E4. 글자는 음 이름이고 숫자는 옥타브예요.",
+   "9b7422703a4428a5": "줄 번호를 하나 고르고 그 개방현의 음을 말하세요. 그런 다음 반대로 음을 고르고 그 줄을 찾으세요.",
+   "4b6eb094ddd3113c": "박 찾기",
+   "3fd73d2ce9a8c11d": "박은 발로 맞춰 두드릴 만한 일정한 박자예요. 선율이 쉬어도 계속돼요.",
+   "6ef76d5ff73df091": "먼저 네 박을 들은 뒤, 박마다 손뼉을 한 번씩 치며 함께하세요.",
+   "dc9720bef95a4438": "손뼉은 짧고 또렷하게, 손바닥을 펴서 치세요. 약한 손뼉은 잘 들리지 않아요."
+  },
+  "pl": {
+   "933782eb35efd343": "Części instrumentu i struny",
+   "76a9ca07fc4f390d": "Znajdź główkę z kluczami do strojenia, gryf i korpus. Wskaż każdą część, nie obracając żadnego klucza.",
+   "95289db92d22062b": "Siodełko to mała poprzeczka, przez którą struny przechodzą z główki na gryf. Mostek mocuje je do korpusu. Metalowe progi biegną w poprzek gryfu.",
+   "598885d28741b8c7": "Numeruj struny od najcieńszej, struny 1, do najgrubszej, struny 6.",
+   "2efe731bf86d89c7": "Otwarte struny od 6 do 1: E2, A2, D3, G3, B3, E4. Litera nazywa dźwięk; numer nazywa jego oktawę.",
+   "9b7422703a4428a5": "Wybierz numer struny i nazwij jej otwarty dźwięk. Potem w drugą stronę: wybierz dźwięk i znajdź jego strunę.",
+   "4b6eb094ddd3113c": "Znajdź puls",
+   "3fd73d2ce9a8c11d": "Puls to równa miara, do której stukałbyś stopą. Trwa nawet wtedy, gdy melodia milknie.",
+   "6ef76d5ff73df091": "Najpierw posłuchaj czterech miar, potem dołącz jednym klaśnięciem na miarę.",
+   "dc9720bef95a4438": "Klaszcz krótko i wyraźnie, dłońmi płasko; ciche klaśnięcie trudno usłyszeć."
+  },
+  "pt-BR": {
+   "933782eb35efd343": "Partes e cordas",
+   "76a9ca07fc4f390d": "Identifique a cabeça com as tarraxas, o braço e o corpo. Aponte cada parte sem girar nenhuma tarraxa.",
+   "95289db92d22062b": "A pestana é a pequena barra por onde as cordas passam da cabeça para o braço. O cavalete as prende no corpo. Os trastes metálicos atravessam o braço.",
+   "598885d28741b8c7": "Numere as cordas da mais fina, a corda 1, à mais grossa, a corda 6.",
+   "2efe731bf86d89c7": "Cordas soltas da 6 à 1: E2, A2, D3, G3, B3, E4. A letra dá o nome da nota; o número dá a sua oitava.",
+   "9b7422703a4428a5": "Escolha um número de corda e diga o nome de sua nota solta. Depois faça o contrário: escolha uma nota e encontre sua corda.",
+   "4b6eb094ddd3113c": "Encontre a pulsação",
+   "3fd73d2ce9a8c11d": "A pulsação é o tempo regular em que você bateria o pé. Ela continua mesmo quando a melodia faz uma pausa.",
+   "6ef76d5ff73df091": "Primeiro ouça quatro tempos e depois entre com uma palma por tempo.",
+   "dc9720bef95a4438": "Bata palmas curtas e secas, com as palmas das mãos retas; uma palma suave é difícil de ouvir."
+  },
+  "tr": {
+   "933782eb35efd343": "Bölümler ve teller",
+   "76a9ca07fc4f390d": "Burguların bulunduğu başı, sapı ve gövdeyi bul. Burguyu çevirmeden her bölümü göster.",
+   "95289db92d22062b": "Üst eşik, tellerin baştan sapa geçtiği küçük çubuktur. Köprü telleri gövdede tutar. Metal perde telleri sapı enine keser.",
+   "598885d28741b8c7": "Telleri en inceden, 1. telden, en kalına, 6. tele numaralandır.",
+   "2efe731bf86d89c7": "6'dan 1'e açık teller: Mi2, La2, Re3, Sol3, Si3, Mi4. Harf ya da hece notayı, sayı oktavı adlandırır.",
+   "9b7422703a4428a5": "Bir tel numarası seç ve açık sesini söyle. Sonra tersini yap: bir nota seç ve telini bul.",
+   "4b6eb094ddd3113c": "Vuruşu bul",
+   "3fd73d2ce9a8c11d": "Vuruş, ayağınla tempo tutacağın düzenli zamandır. Ezgi dursa bile devam eder.",
+   "6ef76d5ff73df091": "Önce dört vuruş dinle, sonra her vuruşa bir alkışla katıl.",
+   "dc9720bef95a4438": "Kısa ve net alkışla, avuçlar düz; yumuşak alkış zor duyulur."
+  },
+  "zh-Hans": {
+   "933782eb35efd343": "部件与琴弦",
+   "76a9ca07fc4f390d": "找到带弦钮的琴头、琴颈和琴身。逐一指出各部位，不要转动弦钮。",
+   "95289db92d22062b": "上弦枕是琴弦从琴头进入琴颈处的小横条。琴桥把琴弦固定在琴身上。金属品丝横跨琴颈。",
+   "598885d28741b8c7": "琴弦从最细的第 1 弦编号到最粗的第 6 弦。",
+   "2efe731bf86d89c7": "从第 6 弦到第 1 弦的空弦：E2、A2、D3、G3、B3、E4。字母是音名；数字是它所在的八度。",
+   "9b7422703a4428a5": "选一个弦号，说出它的空弦音。再反过来：选一个音，找出它在哪根弦上。",
+   "4b6eb094ddd3113c": "找到拍感",
+   "3fd73d2ce9a8c11d": "拍感是你会用脚去打的那个稳定的拍子。即使旋律停下来，它也一直继续。",
+   "6ef76d5ff73df091": "先听四拍，再加入，每拍拍一下手。",
+   "dc9720bef95a4438": "拍得短而清脆，手掌平展；轻轻的掌声很难听到。"
+  }
+ }
+}

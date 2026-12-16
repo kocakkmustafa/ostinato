@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -153,8 +155,22 @@ final class FirstMinutesController extends ChangeNotifier {
     voiceBusy = true;
     notifyListeners();
     try {
-      var status = await MicPermissionGate.status();
-      if (!status.isGranted &&
+      // OST-276: a status query that never answers must not keep `voiceBusy`
+      // (the button) locked. Same bound as the gate (OST-271, one constant).
+      // On expiry the answer is a denial, NEVER a grant, nothing is asked
+      // (no second window) and a late answer is ignored.
+      PermissionStatus status;
+      var timedOut = false;
+      try {
+        status = await MicPermissionGate.status().timeout(
+          MicPermissionGate.statusTimeout,
+        );
+      } on TimeoutException {
+        timedOut = true;
+        status = PermissionStatus.denied;
+      }
+      if (!timedOut &&
+          !status.isGranted &&
           !status.isPermanentlyDenied &&
           !status.isRestricted) {
         status = await MicPermissionGate.request();

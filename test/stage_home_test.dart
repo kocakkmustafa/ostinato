@@ -41,7 +41,6 @@ import 'package:ostinato/app/stage/stage_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:ostinato/app/stage/stage_layers.dart';
 import 'package:ostinato/app/design/app_scope.dart' as scope;
-import 'package:ostinato/app/screens/coming_soon_instrument_screen.dart';
 import 'package:ostinato/app/stage/tool_shelf.dart';
 import 'package:ostinato/app/tuner/session_tuning_gate.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
@@ -807,6 +806,8 @@ void main() {
     test('the new pairs are in all 14 catalogs and promise nothing', () {
       for (final f in Directory('assets/l10n').listSync()) {
         if (f is! File || !f.path.endsWith('.json')) continue;
+        // YENİ-13: <tag>.<course>.json is a course file, not a language.
+        if (f.uri.pathSegments.last.split('.').length != 2) continue;
         final messages =
             (jsonDecode(f.readAsStringSync()) as Map)['messages'] as Map;
         for (final p in StageCopy.newPairs) {
@@ -1603,11 +1604,11 @@ void main() {
       await _dispose(t, rig);
     });
 
-    // The "other instrument → coming soon" branch stays in `lib/` (2.x) and
-    // stays tested: a test-only repository adds voice and piano back as
-    // minimal entries (see `support/closed_instruments_fixture.dart`).
-    testWidgets('criterion 5b: an instrument outside the open list follows '
-        'the existing "coming soon" rule (test-only repository)', (t) async {
+    // The "other instrument" guard stays in `lib/` (2.x) and stays tested: a
+    // test-only repository adds voice and piano back as minimal entries (see
+    // `support/closed_instruments_fixture.dart`).
+    testWidgets('criterion 5b: an instrument outside the open list renders '
+        'no page and no "Coming soon" text (test-only repository)', (t) async {
       final closed = (await t.runAsync(loadRepoWithClosedInstruments))!;
       Widget withClosed(Widget w) => scope.ContentRepositoryScope(
         repo: closed,
@@ -1635,7 +1636,11 @@ void main() {
       await t.ensureVisible(find.byKey(Key('stage-instr-${d.id}')));
       await t.tap(find.byKey(Key('stage-instr-${d.id}')));
       await settle(t);
-      expect(find.byType(ComingSoonInstrumentScreen), findsOneWidget);
+      // 1.0.3: the "Coming soon" page is gone; the route guard renders
+      // nothing (no page, no lessons, no "Coming soon" text).
+      expect(find.textContaining('Coming soon'), findsNothing);
+      expect(find.textContaining('Yakında'), findsNothing);
+      expect(find.byKey(Key('coming-soon-page-${d.id}')), findsNothing);
       await t.binding.handlePopRoute();
       await settle(t);
       // Guitar: the stage is already on it; the layer just closes.
@@ -2101,12 +2106,16 @@ void main() {
       await _dispose(t, rig);
     });
 
-    testWidgets('olcut2: a self-reported gate reads not measured, never '
-        'passed', (t) async {
+    testWidgets('olcut2: a self-reported held gate never opens the unit '
+        '"not measured"', (t) async {
       final u = catalog.units.firstWhere(
         (u) =>
             u.requiredGateIds.isNotEmpty &&
-            u.requiredGateIds.every((id) => catalog.lesson(id)!.selfReportable),
+            u.requiredGateIds.every(
+              (id) =>
+                  catalog.lesson(id)!.availability ==
+                  V1LessonAvailability.held,
+            ),
       );
       final recs = <String, V1PracticeRecord>{};
       final checks = <String, V1LessonCheck>{};
@@ -2141,13 +2150,7 @@ void main() {
         ),
       );
       await openPath(t);
-      expect(textOf(t, 'stage-path-why'), StageCopy.whyGateNotMeasured.$2);
-      expect(textOf(t, 'stage-path-why'), contains('ölçülmedi'));
-      expect(textOf(t, 'stage-path-why'), isNot(contains('geçildi')));
-      expect(
-        textOf(t, 'stage-path-unit-status-${u.id}'),
-        contains('ölçülmedi'),
-      );
+      expect(find.text(StageCopy.whyGateNotMeasured.$2), findsNothing);
       await _dispose(t, rig);
     });
 

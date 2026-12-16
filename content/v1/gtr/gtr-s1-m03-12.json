@@ -1,0 +1,108 @@
+{
+  "id": "gtr-s1-m03-12",
+  "title": {
+    "en": "Open strings of the rhythm studies",
+    "tr": "Ritim çalışmalarının açık telleri"
+  },
+  "goal": {
+    "en": "Names the open strings 5, 4 and 3 that the rhythm studies use.",
+    "tr": "Ritim çalışmalarının kullandığı açık 5., 4. ve 3. telleri adlandırır."
+  },
+  "explanation": [
+    {
+      "en": "A rhythm study asks two things: which note, and when. Name the note first.",
+      "tr": "Ritim çalışması iki şey sorar: hangi nota, ne zaman. Önce notanın adını söyle."
+    },
+    {
+      "en": "In the rhythm studies the open strings carry the notes: string 5 is A2, string 4 is D3, string 3 is G3.",
+      "tr": "Ritim çalışmalarında notaları açık teller taşır: 5. tel La2, 4. tel Re3, 3. tel Sol3."
+    },
+    {
+      "en": "An open string needs no fretting hand, so the left hand rests and your attention stays on the count.",
+      "tr": "Açık tel için sol el gerekmez; el dinlenir, dikkatin sayımda kalır."
+    },
+    {
+      "en": "Known names let you keep your eyes on the count and your ears on the pulse.",
+      "tr": "Adını bildiğin notalarda gözün sayımda, kulağın vuruşta kalır."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions on a fretboard diagram: name each marked open string before you count.",
+      "tr": "Klavye şemasında 8 soruyu cevapla: saymadan önce işaretli her açık teli adlandır."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 8,
+      "params": {
+        "set": "fretboard_natural_notes",
+        "diagram": "fretboard",
+        "strings": [
+          5,
+          4,
+          3
+        ],
+        "frets": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note: the strings counted from the thin end.",
+        "tr": "Farklı nota: teller ince uçtan sayılmış."
+      },
+      "fix": {
+        "en": "Count the strings from the thickest one, string 6. String 5 is A2.",
+        "tr": "Telleri en kalın telden, 6. telden say. 5. tel La2'dir."
+      }
+    },
+    {
+      "error": {
+        "en": "Different note: the neighbouring string.",
+        "tr": "Farklı nota: komşu tel."
+      },
+      "fix": {
+        "en": "Read the string number on the diagram, then the fret.",
+        "tr": "Şemada önce tel numarasını, sonra perdeyi oku."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Work on one string at a time, then mix them.",
+    "tr": "Bir seferde bir telle çalış, sonra karıştır."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 
 import '../../account_data_directory.dart';
@@ -111,6 +112,138 @@ final class V1PracticeRecord {
   }
 }
 
+/// OST-131: one-shot, content-free flag that a progress file was set aside.
+/// Carries no file name, path or content; the course list shows one notice
+/// for it and clears the flag.
+abstract final class V1ProgressQuarantineNotice {
+  static bool _pending = false;
+
+  /// True once per quarantine event; clears the flag.
+  static bool takePending() {
+    final pending = _pending;
+    _pending = false;
+    return pending;
+  }
+
+  @visibleForTesting
+  static void resetForTest() => _pending = false;
+}
+
+/// OST-227: one-shot, content-free flag that a progress file written by a
+/// NEWER app was found and left untouched (an int schemaVersion above 1). It is
+/// not damage: this flag is separate from [V1ProgressQuarantineNotice], and no
+/// "damaged" text may be shown for it. No screen reads it yet; a notice text
+/// is OST-270.
+abstract final class V1ProgressNewerSchemaNotice {
+  static bool _pending = false;
+
+  /// True once per detection; clears the flag.
+  static bool takePending() {
+    final pending = _pending;
+    _pending = false;
+    return pending;
+  }
+
+  @visibleForTesting
+  static void resetForTest() => _pending = false;
+}
+
+/// Newest copies kept per course file; older `.corrupt-*` copies are deleted
+/// when a new one is made (they are personal data and must stay bounded).
+const int keptCorruptCopies = 3;
+
+/// OST-227: a parser throws this for a file written by a NEWER app. Only an
+/// int schemaVersion above 1 counts ([_isNewerSchema]); anything else that is
+/// not schema 1 (0, -1, "2", 2.5, null, missing) is still damage.
+final class _NewerSchemaFile implements Exception {
+  const _NewerSchemaFile();
+}
+
+bool _isNewerSchema(Object? schemaVersion) =>
+    schemaVersion is int && schemaVersion > 1;
+
+/// What a load found: the records, and whether the file is a newer app's
+/// (left untouched; writes must then stay in memory).
+typedef _Loaded<T> = ({Map<String, T> records, bool newerSchema});
+
+/// Reads [file] and parses it. Unreadable files (I/O failure) still throw, so
+/// "retry" stays meaningful. Malformed, wrong-schema or duplicate content is
+/// moved to `<name>.corrupt-YYYY-MM-DD[-n]` next to it (device only, never
+/// uploaded, content never logged) and the course starts empty. A file from a
+/// NEWER app (OST-227) is not moved, not read further and not written: the
+/// course starts empty and [V1ProgressNewerSchemaNotice] is raised instead.
+Future<_Loaded<T>> _loadOrQuarantine<T>(
+  File file,
+  DateTime Function()? now,
+  Map<String, T> Function(String text) parse,
+) async {
+  if (!await file.exists()) return (records: <String, T>{}, newerSchema: false);
+  try {
+    return (records: parse(await file.readAsString()), newerSchema: false);
+  } on _NewerSchemaFile {
+    V1ProgressNewerSchemaNotice._pending = true;
+    return (records: <String, T>{}, newerSchema: true);
+  } on FormatException {
+    // Falls through to quarantine (also malformed UTF-8 from readAsString).
+  } on TypeError {
+    // A cast in parsing: wrong shape.
+  } on StateError {
+    // Same family: invalid structure.
+  }
+  await _quarantine(file, (now ?? DateTime.now)());
+  return (records: <String, T>{}, newerSchema: false);
+}
+
+final RegExp _corruptName = RegExp(
+  r'\.corrupt-(\d{4}-\d{2}-\d{2})(?:-(\d+))?$',
+);
+
+Future<void> _quarantine(File file, DateTime at) async {
+  final u = at.toUtc();
+  String two(int v) => v.toString().padLeft(2, '0');
+  final stamp =
+      '${u.year.toString().padLeft(4, '0')}-${two(u.month)}-${two(u.day)}';
+  final base = file.uri.pathSegments.last;
+  final copies = <(String, int, File)>[];
+  await for (final entry in file.parent.list(followLinks: false)) {
+    if (entry is! File) continue;
+    final name = entry.uri.pathSegments.last;
+    if (!name.startsWith('$base.corrupt-')) continue;
+    final m = _corruptName.firstMatch(name);
+    if (m == null) continue;
+    copies.add((m[1]!, m[2] == null ? 1 : int.tryParse(m[2]!) ?? 1, entry));
+  }
+  var next = 1;
+  for (final (date, n, _) in copies) {
+    if (date == stamp && n >= next) next = n + 1;
+  }
+  final target = File(
+    '${file.path}.corrupt-$stamp${next == 1 ? '' : '-$next'}',
+  );
+  await file.rename(target.path);
+  // The copy just made always stays; older ones are pruned oldest-first so
+  // that at most [keptCorruptCopies] remain (also if the clock went back).
+  copies.sort((a, b) {
+    final byDate = a.$1.compareTo(b.$1);
+    return byDate != 0 ? byDate : a.$2.compareTo(b.$2);
+  });
+  final surplus = copies.length + 1 - keptCorruptCopies;
+  if (surplus > 0) {
+    for (final (_, _, old) in copies.take(surplus)) {
+      // A stuck old copy must not block the course from opening.
+      await old.delete().then<void>((_) {}, onError: (Object _) {});
+    }
+  }
+  V1ProgressQuarantineNotice._pending = true;
+}
+
+/// Deletes a course file and a half-written temp file; `.corrupt-*` stay.
+Future<void> _deleteCourseFile(File file) async {
+  for (final f in [file, File('${file.path}.tmp')]) {
+    if (await f.exists()) await f.delete();
+  }
+}
+
 abstract interface class V1PracticeProgress {
   Future<Map<String, V1PracticeRecord>> load();
   Future<V1PracticeRecord> recordRun(
@@ -121,16 +254,24 @@ abstract interface class V1PracticeProgress {
 }
 
 final class V1PracticeProgressStore implements V1PracticeProgress {
-  V1PracticeProgressStore({this.directoryProvider, this.accountUserId})
-    : _operations = AccountDataOperations(() async {
-        final root =
-            await (directoryProvider ?? getApplicationSupportDirectory)();
-        return accountDataDirectory(root, accountUserId);
-      });
+  V1PracticeProgressStore({
+    this.directoryProvider,
+    this.accountUserId,
+    this.now,
+  }) : _operations = AccountDataOperations(() async {
+         final root =
+             await (directoryProvider ?? getApplicationSupportDirectory)();
+         return accountDataDirectory(root, accountUserId);
+       });
 
   final Future<Directory> Function()? directoryProvider;
   final String? accountUserId;
+  final DateTime Function()? now;
   final AccountDataOperations _operations;
+
+  /// OST-131: deletes this account's progress file (and a half-written temp
+  /// file). `.corrupt-*` copies stay, bounded by [keptCorruptCopies].
+  Future<void> reset() => _run(_deleteCourseFile, writing: true);
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
@@ -142,25 +283,29 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
   );
 
   @override
-  Future<Map<String, V1PracticeRecord>> load() => _run(_load);
+  Future<Map<String, V1PracticeRecord>> load() async =>
+      (await _run(_load)).records;
 
-  Future<Map<String, V1PracticeRecord>> _load(File file) async {
-    if (!await file.exists()) return {};
-    final decoded =
-        jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-    if (decoded['schemaVersion'] != 1) {
-      throw const FormatException('Unsupported practice progress schema');
-    }
-    final result = <String, V1PracticeRecord>{};
-    for (final item in decoded['records'] as List<dynamic>) {
-      final r = V1PracticeRecord.fromJson(item as Map<String, dynamic>);
-      if (result.containsKey(r.lessonId) || r.runs < 0) {
-        throw const FormatException('Duplicate or invalid practice record');
-      }
-      result[r.lessonId] = r;
-    }
-    return result;
-  }
+  /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
+  /// OST-227: a newer app's file is left as it is (see [_loadOrQuarantine]).
+  Future<_Loaded<V1PracticeRecord>> _load(File file) =>
+      _loadOrQuarantine(file, now, (text) {
+        final decoded = jsonDecode(text) as Map<String, dynamic>;
+        final schemaVersion = decoded['schemaVersion'];
+        if (_isNewerSchema(schemaVersion)) throw const _NewerSchemaFile();
+        if (schemaVersion != 1) {
+          throw const FormatException('Unsupported practice progress schema');
+        }
+        final result = <String, V1PracticeRecord>{};
+        for (final item in decoded['records'] as List<dynamic>) {
+          final r = V1PracticeRecord.fromJson(item as Map<String, dynamic>);
+          if (result.containsKey(r.lessonId) || r.runs < 0) {
+            throw const FormatException('Duplicate or invalid practice record');
+          }
+          result[r.lessonId] = r;
+        }
+        return result;
+      });
 
   @override
   Future<V1PracticeRecord> recordRun(
@@ -171,10 +316,13 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
     if (lessonId.isEmpty || lessonId.contains('|')) {
       throw ArgumentError('Invalid lesson id');
     }
-    final records = await _load(file);
+    final loaded = await _load(file);
+    final records = loaded.records;
     final next = (records[lessonId] ?? V1PracticeRecord(lessonId: lessonId))
         .withRun(summary, at ?? DateTime.now());
     records[lessonId] = next;
+    // OST-227: a newer app's file is never written; the result stays in memory.
+    if (loaded.newerSchema) return next;
     await _writeRecords(file, records.values.map((r) => r.toJson()));
     return next;
   }, writing: true);
@@ -268,7 +416,7 @@ abstract interface class V1LessonChecks {
 /// Sibling of [V1PracticeProgressStore] in the same account directory:
 /// `v1_lesson_checks.v1.json`.
 final class V1LessonCheckStore implements V1LessonChecks {
-  V1LessonCheckStore({this.directoryProvider, this.accountUserId})
+  V1LessonCheckStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
         final root =
             await (directoryProvider ?? getApplicationSupportDirectory)();
@@ -279,7 +427,12 @@ final class V1LessonCheckStore implements V1LessonChecks {
 
   final Future<Directory> Function()? directoryProvider;
   final String? accountUserId;
+  final DateTime Function()? now;
   final AccountDataOperations _operations;
+
+  /// OST-131: deletes this account's lesson-check file (and a half-written
+  /// temp file). `.corrupt-*` copies stay, bounded by [keptCorruptCopies].
+  Future<void> reset() => _run(_deleteCourseFile, writing: true);
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
@@ -290,25 +443,29 @@ final class V1LessonCheckStore implements V1LessonChecks {
   );
 
   @override
-  Future<Map<String, V1LessonCheck>> load() => _run(_load);
+  Future<Map<String, V1LessonCheck>> load() async =>
+      (await _run(_load)).records;
 
-  Future<Map<String, V1LessonCheck>> _load(File file) async {
-    if (!await file.exists()) return {};
-    final decoded =
-        jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-    if (decoded['schemaVersion'] != 1) {
-      throw const FormatException('Unsupported lesson check schema');
-    }
-    final result = <String, V1LessonCheck>{};
-    for (final item in decoded['records'] as List<dynamic>) {
-      final c = V1LessonCheck.fromJson(item as Map<String, dynamic>);
-      if (result.containsKey(c.lessonId)) {
-        throw const FormatException('Duplicate lesson check');
-      }
-      result[c.lessonId] = c;
-    }
-    return result;
-  }
+  /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
+  /// OST-227: a newer app's file is left as it is (see [_loadOrQuarantine]).
+  Future<_Loaded<V1LessonCheck>> _load(File file) =>
+      _loadOrQuarantine(file, now, (text) {
+        final decoded = jsonDecode(text) as Map<String, dynamic>;
+        final schemaVersion = decoded['schemaVersion'];
+        if (_isNewerSchema(schemaVersion)) throw const _NewerSchemaFile();
+        if (schemaVersion != 1) {
+          throw const FormatException('Unsupported lesson check schema');
+        }
+        final result = <String, V1LessonCheck>{};
+        for (final item in decoded['records'] as List<dynamic>) {
+          final c = V1LessonCheck.fromJson(item as Map<String, dynamic>);
+          if (result.containsKey(c.lessonId)) {
+            throw const FormatException('Duplicate lesson check');
+          }
+          result[c.lessonId] = c;
+        }
+        return result;
+      });
 
   @override
   Future<V1LessonCheck> record(
@@ -319,7 +476,8 @@ final class V1LessonCheckStore implements V1LessonChecks {
     if (lessonId.isEmpty || lessonId.contains('|')) {
       throw ArgumentError('Invalid lesson id');
     }
-    final checks = await _load(file);
+    final loaded = await _load(file);
+    final checks = loaded.records;
     final next = mergeLessonCheck(
       checks[lessonId],
       V1LessonCheck(
@@ -330,6 +488,8 @@ final class V1LessonCheckStore implements V1LessonChecks {
     );
     if (identical(next, checks[lessonId])) return next;
     checks[lessonId] = next;
+    // OST-227: a newer app's file is never written; the result stays in memory.
+    if (loaded.newerSchema) return next;
     await _writeRecords(file, checks.values.map((c) => c.toJson()));
     return next;
   }, writing: true);

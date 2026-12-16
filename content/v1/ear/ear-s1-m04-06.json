@@ -1,0 +1,107 @@
+{
+  "id": "ear-s1-m04-06",
+  "title": {
+    "en": "Both clefs mixed",
+    "tr": "İki anahtar karışık"
+  },
+  "goal": {
+    "en": "Reads notes from the treble and bass clefs in mixed order.",
+    "tr": "Sol ve fa anahtarındaki notaları karışık sırayla okur."
+  },
+  "explanation": [
+    {
+      "en": "The same place on the staff has a different name in each clef. Check the clef before you read.",
+      "tr": "Portede aynı yer her anahtarda farklı bir notadır. Okumadan önce anahtara bak."
+    },
+    {
+      "en": "Two landmarks: G4 on line 2 in the treble clef, F3 on line 4 in the bass clef.",
+      "tr": "İki işaret notası: sol anahtarında 2. çizgideki Sol4, fa anahtarında 4. çizgideki Fa3."
+    },
+    {
+      "en": "Look at the clef first, then the nearest landmark, then the step.",
+      "tr": "Önce anahtara, sonra en yakın işaret notasına, sonra adıma bak."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Look at each note, check its clef and choose its name. The treble and bass clefs are mixed.",
+      "tr": "Her notaya bak, anahtarını kontrol et ve adını seç. Sol ve fa anahtarı karışık gelir."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 10 of 12 answers correct.",
+        "tr": "12 cevabın en az 10'u doğru."
+      },
+      "minCorrect": 10
+    },
+    "drill": {
+      "type": "note_name",
+      "count": 12,
+      "params": {
+        "clef": [
+          "treble",
+          "bass"
+        ],
+        "range": {
+          "treble": [
+            "E4",
+            "F5"
+          ],
+          "bass": [
+            "G2",
+            "A3"
+          ]
+        }
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer, two steps low: read as if in the treble clef.",
+        "tr": "Farklı cevap, iki basamak aşağı: sol anahtarındaymış gibi okunmuş."
+      },
+      "fix": {
+        "en": "Find F3 between the two dots on line 4, then step from there.",
+        "tr": "4. çizgide iki noktanın arasındaki Fa3'ü bul, oradan adım at."
+      }
+    },
+    {
+      "error": {
+        "en": "Different answer: the clef was missed.",
+        "tr": "Farklı cevap: anahtar gözden kaçtı."
+      },
+      "fix": {
+        "en": "Glance at the clef before every note; the two clefs are mixed.",
+        "tr": "Her notadan önce anahtara göz at; iki anahtar karışık gelir."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Go back to 'Treble-clef notes' or 'Bass-clef notes' for the clef that felt harder, then return here.",
+    "tr": "Zor gelen anahtar için 'Sol anahtarı notaları' ya da 'Fa anahtarı notaları' dersine dön, sonra buraya geri gel."
+  },
+  "minutes": 7,
+  "expertPending": true
+}

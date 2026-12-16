@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../account_connection.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
+import '../design/app_scope.dart';
 import '../design/ostinato_theme.dart';
 import '../design/widgets.dart';
 import '../ui_copy.dart';
@@ -95,6 +96,13 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
 
   Future<void> _openGoalSheet(WeeklyGoalStatus status) async {
     final rules = _store!.rules;
+    final voiceCourseLive =
+        context
+            .getInheritedWidgetOfExactType<ContentRepositoryScope>()
+            ?.repo
+            .disciplines
+            .any((d) => d.id == 'voice' && d.status == 'live') ??
+        false;
     final choice = await showModalBottomSheet<Object>(
       context: context,
       showDragHandle: true,
@@ -132,18 +140,23 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                     ),
                 ],
               ),
-              const Divider(height: 28),
-              OutlinedButton.icon(
-                key: const Key('weekly-goal-voice-rest'),
-                icon: const Icon(Icons.bedtime_outlined),
-                label: Text(uiText(sheet, RetentionCopy.voiceRest)),
-                onPressed: () => Navigator.of(sheet).pop('rest'),
-              ),
-              const SizedBox(height: 6),
-              Text(
-                uiText(sheet, RetentionCopy.voiceRestNote),
-                style: hankenText(size: 12, height: 1.4),
-              ),
+              // OST-178: the voice rest day is offered only while the library
+              // data has a live voice course (2.0 ships guitar only). The
+              // recording path and strings stay for 2.x.
+              if (voiceCourseLive) ...[
+                const Divider(height: 28),
+                OutlinedButton.icon(
+                  key: const Key('weekly-goal-voice-rest'),
+                  icon: const Icon(Icons.bedtime_outlined),
+                  label: Text(uiText(sheet, RetentionCopy.voiceRest)),
+                  onPressed: () => Navigator.of(sheet).pop('rest'),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  uiText(sheet, RetentionCopy.voiceRestNote),
+                  style: hankenText(size: 12, height: 1.4),
+                ),
+              ],
             ],
           ),
         ),
@@ -193,7 +206,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                 ),
                 for (var i = 0; i < status.goal; i++)
                   Padding(
-                    padding: const EdgeInsets.only(left: 5),
+                    padding: const EdgeInsetsDirectional.only(start: 5),
                     child: ExcludeSemantics(
                       child: Icon(
                         i < status.credit
@@ -236,7 +249,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
             const SizedBox(height: 6),
             Text(
               uiText(context, RetentionCopy.rules),
-              style: hankenText(size: 11.5, height: 1.4, color: p.textMuted),
+              style: hankenText(size: 12, height: 1.4, color: p.textMuted),
             ),
             Wrap(
               spacing: 4,

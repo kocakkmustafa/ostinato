@@ -1,0 +1,250 @@
+//! `packages/ostinato_audio/lib/src/pitch/yin.dart`'ın BİREBİR portu (OST-064 R2).
+//!
+//! YIN (de Cheveigné & Kawahara, 2002). İşlem sırası Dart ile aynıdır: O(n·τmax)
+//! fark fonksiyonu, kümülatif ortalama normalize fark, ilk eşik altı çukur,
+//! parabolik enterpolasyon, isteğe bağlı oktav yakalama. Hiçbir girdide panik yok;
+//! Dart'ın `UnsupportedError` fırlattığı yerlerde [`DspError`] döner.
+//!
+//! Dart'tan bilinçli sapma: kurucu doğrulaması `assert` değil `Result` (Dart release'te
+//! `assert` çalışmaz; burada geçersiz yapılandırma her zaman reddedilir).
+
+use std::f64::consts::{LN_10, LN_2};
+
+use super::fft::DspError;
+use super::pitch_source::{PitchReading, PitchSource};
+
+/// Bir tam oktavdan en çok bu kadar sapan tahmin "oktav hatası" sayılır (bir yarım ton).
+const OCTAVE_SNAP_TOLERANCE_CENTS: f64 = 100.0;
+
+/// YIN yapılandırması (Dart kurucu parametreleri).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct YinConfig {
+    /// Aranan en düşük temel frekans (Hz).
+    pub min_hz: f64,
+    /// Aranan en yüksek temel frekans (Hz).
+    pub max_hz: f64,
+    /// Kümülatif ortalama normalize farka mutlak eşik; düşük = katı.
+    pub threshold: f64,
+    /// Bu alıştırmanın beklenen temel frekansı (oktav hatası savunması).
+    pub expected_hz_prior: Option<f64>,
+    /// Önselden bu kadar centten fazla uzak adaylar reddedilir.
+    pub prior_tolerance_cents: f64,
+}
+
+impl Default for YinConfig {
+    fn default() -> Self {
+        Self {
+            min_hz: 55.0,
+            max_hz: 1200.0,
+            threshold: 0.15,
+            expected_hz_prior: None,
+            prior_tolerance_cents: 700.0,
+        }
+    }
+}
+
+/// YIN perde kestiricisi (Dart `YinPitchSource`).
+#[derive(Debug, Clone, Copy)]
+pub struct YinPitchSource {
+    config: YinConfig,
+}
+
+impl YinPitchSource {
+    /// Kestirici kurar.
+    ///
+    /// # Errors
+    /// `min_hz > 0 && max_hz > min_hz` ya da `0 < threshold < 1` sağlanmıyorsa
+    /// (NaN dahil) [`DspError::BadConfig`].
+    pub fn new(config: YinConfig) -> Result<Self, DspError> {
+        let range_ok = config.min_hz > 0.0 && config.max_hz > config.min_hz;
+        let threshold_ok = config.threshold > 0.0 && config.threshold < 1.0;
+        if range_ok && threshold_ok {
+            Ok(Self { config })
+        } else {
+            Err(DspError::BadConfig)
+        }
+    }
+}
+
+impl PitchSource for YinPitchSource {
+    fn range(&self) -> (f64, f64) {
+        (self.config.min_hz, self.config.max_hz)
+    }
+
+    fn analyze(
+        &self,
+        samples: &[f64],
+        sample_rate: i64,
+        t_start_us: i64,
+    ) -> Result<PitchReading, DspError> {
+        // Dart: `(n * 1000000 / 0).round()` → Infinity.round() UnsupportedError.
+        if sample_rate == 0 {
+            return Err(DspError::BadSampleRate);
+        }
+        let cfg = &self.config;
+        let n = samples.len();
+        let sr = sample_rate as f64;
+        let span = (n as i64).saturating_mul(1_000_000) as f64 / sr;
+        let t_end_us = t_start_us.wrapping_add(span.round() as i64);
+        let rms_db = rms_db(samples);
+        let reading = |f0_hz: Option<f64>, periodicity: f64| PitchReading {
+            t_start_us,
+            t_end_us,
+            f0_hz,
+            periodicity,
+            rms_db,
+        };
+
+        // Dart: `(sr / hz).floor()/ceil()` sonsuzda UnsupportedError (denormal min/max Hz).
+        let (hi_lag, lo_lag) = (sr / cfg.max_hz, sr / cfg.min_hz);
+        if !hi_lag.is_finite() || !lo_lag.is_finite() {
+            return Err(DspError::NotFinite);
+        }
+        let tau_min = (hi_lag.floor() as i64).max(2);
+        let tau_max = ((n / 2) as i64).min(lo_lag.ceil() as i64);
+        if tau_max <= tau_min {
+            // Pencere, kabul ettiğimiz en düşük notanın iki periyodunu tutmaya yetmiyor.
+            return Ok(reading(None, 0.0));
+        }
+        let (tau_min, tau_max) = (tau_min as usize, tau_max as usize);
+
+        let d = difference_function(samples, tau_max);
+        let cmnd = cumulative_mean_normalized(&d);
+        let Some(tau) = absolute_threshold(&cmnd, cfg.threshold, tau_min, tau_max) else {
+            return Ok(reading(None, 0.0));
+        };
+        let Some(&cmnd_tau) = cmnd.get(tau) else {
+            return Ok(reading(None, 0.0));
+        };
+
+        let refined = parabolic_interpolation(&cmnd, tau);
+        let mut f0 = sr / refined;
+        let periodicity = (1.0 - cmnd_tau).clamp(0.0, 1.0);
+
+        if let Some(prior) = cfg.expected_hz_prior {
+            f0 = snap_to_prior_octave(f0, prior)?;
+            if abs_cents(f0, prior) > cfg.prior_tolerance_cents {
+                // Aralık içinde ama bu alıştırmanın istediğinden çok uzak: sessiz kal.
+                return Ok(reading(None, periodicity));
+            }
+        }
+
+        if f0 < cfg.min_hz || f0 > cfg.max_hz {
+            return Ok(reading(None, periodicity));
+        }
+        Ok(reading(Some(f0), periodicity))
+    }
+}
+
+/// Kare farklar fonksiyonu, YIN adım 1 (`d[0] = 0`).
+fn difference_function(x: &[f64], tau_max: usize) -> Vec<f64> {
+    let mut d = vec![0.0_f64; tau_max + 1];
+    for (tau, slot) in d.iter_mut().enumerate().skip(1) {
+        let mut sum = 0.0_f64;
+        // `zip` en kısa tarafta durur: i < n - tau (Dart `limit`).
+        for (a, b) in x.iter().zip(x.iter().skip(tau)) {
+            let delta = a - b;
+            sum += delta * delta;
+        }
+        *slot = sum;
+    }
+    d
+}
+
+/// Kümülatif ortalama normalize fark, YIN adım 2 (`cmnd[0] = 1`).
+fn cumulative_mean_normalized(d: &[f64]) -> Vec<f64> {
+    let mut cmnd = vec![1.0_f64; d.len()];
+    let mut running = 0.0_f64;
+    for (tau, (slot, dv)) in cmnd.iter_mut().zip(d).enumerate().skip(1) {
+        running += dv;
+        *slot = if running == 0.0 {
+            1.0
+        } else {
+            dv * tau as f64 / running
+        };
+    }
+    cmnd
+}
+
+/// YIN adım 3: eşiğin altındaki İLK yerel minimum (genel minimum değil).
+fn absolute_threshold(
+    cmnd: &[f64],
+    threshold: f64,
+    tau_min: usize,
+    tau_max: usize,
+) -> Option<usize> {
+    for tau in tau_min..=tau_max {
+        let c = *cmnd.get(tau)?;
+        if c < threshold {
+            let mut t = tau;
+            while t < tau_max {
+                match (cmnd.get(t + 1), cmnd.get(t)) {
+                    (Some(next), Some(cur)) if next < cur => t += 1,
+                    _ => break,
+                }
+            }
+            return Some(t);
+        }
+    }
+    None
+}
+
+/// YIN adım 4: seçilen gecikme etrafında parabolik enterpolasyon.
+fn parabolic_interpolation(cmnd: &[f64], tau: usize) -> f64 {
+    if tau == 0 || tau + 1 >= cmnd.len() {
+        return tau as f64;
+    }
+    let (Some(&s0), Some(&s1), Some(&s2)) = (cmnd.get(tau - 1), cmnd.get(tau), cmnd.get(tau + 1))
+    else {
+        return tau as f64;
+    };
+    let denom = 2.0 * (2.0 * s1 - s2 - s0);
+    if denom == 0.0 {
+        return tau as f64;
+    }
+    tau as f64 + (s2 - s0) / denom
+}
+
+/// Beklenen notaya göre tam oktav uzaktaki bir tahmini beklenen oktava çeker.
+/// Artık denetimi önemli yarısıdır: oktav ilişkisi olmayan frekansa dokunulmaz.
+fn snap_to_prior_octave(f0: f64, prior: f64) -> Result<f64, DspError> {
+    let octaves_exact = (f0 / prior).ln() / LN_2;
+    // Dart: NaN/±Infinity `.round()` UnsupportedError.
+    if !octaves_exact.is_finite() {
+        return Err(DspError::NotFinite);
+    }
+    let octaves = octaves_exact.round();
+    if octaves == 0.0 {
+        return Ok(f0);
+    }
+    if (octaves_exact - octaves).abs() * 1200.0 > OCTAVE_SNAP_TOLERANCE_CENTS {
+        return Ok(f0);
+    }
+    let exp = octaves.clamp(f64::from(i32::MIN), f64::from(i32::MAX)) as i32;
+    let snapped = f0 / 2.0_f64.powi(exp);
+    Ok(if abs_cents(snapped, prior) < abs_cents(f0, prior) {
+        snapped
+    } else {
+        f0
+    })
+}
+
+fn abs_cents(a: f64, b: f64) -> f64 {
+    (1200.0 * (a / b).ln() / LN_2).abs()
+}
+
+/// Pencere seviyesi dBFS (Dart `_rmsDb`): boş ya da ≈ sessiz → −160.
+fn rms_db(x: &[f64]) -> f64 {
+    if x.is_empty() {
+        return -160.0;
+    }
+    let mut sum = 0.0_f64;
+    for v in x {
+        sum += v * v;
+    }
+    let rms = (sum / x.len() as f64).sqrt();
+    if rms <= 1e-9 {
+        return -160.0;
+    }
+    20.0 * rms.ln() / LN_10
+}

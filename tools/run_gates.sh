@@ -91,6 +91,11 @@ fi
 
 fail=0
 pending_red=0
+# Kanıt bekleyen kapılar (OST-211, Yönetim kararı 2026-12-03): çıkış 3 = "SONUÇ YOK — D-KT1 bekleniyor".
+# Bu ne yeşildir ne kırmızı: AYRI durum (⏳), "tüm kapılar yeşil" DEMEZ, CI'ı kırmaz. Yalnız `run_evidence`
+# ile bağlanan kapılar için geçerlidir; başka kapıda 3 normal başarısızlıktır.
+awaiting=0
+await_ok=0
 # Bekleyen kapılar (OST-117, Yönetim kararı 2026-12-02): ürün-durumu kırmızısı olup sahibi
 # bilet açılmış kapılar `tools/ci_pending_gates.tsv`de ADIYLA ve BİLETİYLE yazılır
 # (ad<TAB>bilet<TAB>neden). Kırmızılıkları GİZLENMEZ (⏸ satırı + özet), yalnız bu PR'da CI'ı
@@ -110,7 +115,12 @@ _run_in() {  # $1 = küme, $2 = ad, geri kalanı komut
   printf '\n──── %s  [%s]\n' "$name" "$grp"
   local ticket
   ticket="$(_pending_ticket "$name")"
-  if "$@"; then
+  local rc=0
+  "$@" || rc=$?
+  if [ "$rc" -eq 3 ] && [ "$await_ok" -eq 1 ] && [ -z "$ticket" ]; then
+    printf '   ⏳ %s — KANIT BEKLİYOR (yeşil sayılmaz)\n' "$name"
+    awaiting=$((awaiting + 1))
+  elif [ "$rc" -eq 0 ]; then
     if [ -n "$ticket" ]; then
       # Bekleyen listede ama YEŞİL: liste bayat — kapı artık normal kapı olmalı.
       printf '   ⛔ %s bekleyen listede (%s) ama YEŞİL — tools/ci_pending_gates.tsv satırını SİL\n' "$name" "$ticket"
@@ -130,6 +140,7 @@ _run_in() {  # $1 = küme, $2 = ad, geri kalanı komut
 run()       { local n="$1"; shift; _run_in py "$n" "$@"; }
 run_dart()  { local n="$1"; shift; _run_in dart "$n" "$@"; }
 run_heavy() { local n="$1"; shift; _run_in heavy "$n" "$@"; }
+run_evidence() { local n="$1"; shift; await_ok=1; _run_in py "$n" "$@"; await_ok=0; }  # py kümesi; çıkış 3 = kanıt bekliyor
 
 run "ruleset şeması + linter"        python3 tools/validate_ruleset.py
 run "kütüphane dürüstlük kuralları"  python3 tools/validate_library.py
@@ -146,10 +157,32 @@ run "CI kapsama kapısı öz-testi"     python3 tools/check_gate_ci_coverage.py 
 run "kapsama tabanı öz-testi"        python3 -B -m unittest discover -s tools -p test_check_coverage.py
 run "coverage:ignore bekçisi (OST-145)"  python3 tools/check_coverage_ignore.py
 run "coverage:ignore bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_coverage_ignore.py
+run "ölü kod kapısı (OST-123; muafsız ölü dosya = kırmızı)" python3 -B tools/check_dead_code.py
+run "ölü kod kapısı öz-testi (OST-123; kasıtlı ölü dosyada kırmızı)" python3 -B -m unittest discover -s tools -p test_check_dead_code.py
+RELEASE_GUARD_CI=""
+if [ "$CI_MODE" -eq 1 ]; then RELEASE_GUARD_CI="--ci"; fi  # CI: boş release/* listesi = sığ klon = yeşil DEĞİL (OST-219)
+run "sürüm bekçisi (OST-010)"           python3 -B tools/check_release_version.py $RELEASE_GUARD_CI
+run "sürüm adayı kuralları (OST-219/H-42; release/* dalında commit'li mağaza kaydı ≤ 7 gün ister)" python3 -B tools/check_release_version.py --auto-candidate
+run "sürüm bekçisi öz-testi (OST-010)"  python3 -B -m unittest discover -s tools -p test_check_release_version.py
+run "boyut bütçesi tabanı geçerli (OST-127; tavan kuraldan yeniden hesaplanır)" python3 -B tools/check_size_budget.py --baseline tools/size_baseline.v1.json
+run "boyut bütçesi denetleyici öz-testi (OST-127)" python3 -B -m unittest discover -s tools -p test_check_size_budget.py
+run "boyut ölçüm çıkarıcı öz-testi (OST-127)" python3 -B -m unittest discover -s tools -p test_measure_bundle_sizes.py
+run "boyut bütçesi CI bağlama bekçisi (OST-127)" python3 -B -m unittest discover -s tools -p test_size_budget_ci_wiring.py
+run "izin eklentisi sürüm kapısı (OST-223; tam sabit + Android >=14.1.0)" python3 -B tools/check_permission_handler_pin.py
+run "izin eklentisi sürüm kapısı öz-testi (OST-223)" python3 -B -m unittest discover -s tools -p test_check_permission_handler_pin.py
+run "seviye testi Aguado atfı yok (YENİ-51)" python3 -B -m unittest discover -s tool -p test_yeni51_aguado.py
 run "CI sertleştirme bekçisi (OST-089)"  python3 tools/check_workflow_hardening.py
 run "CI sertleştirme bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_workflow_hardening.py
+run "commit kimliği kapısı öz-testi (OST-280)"  python3 -B -m unittest discover -s tools -p test_check_commit_identity.py
+run "birleşik manifest izin beyaz listesi öz-testi (OST-057)" python3 -B -m unittest discover -s tools -p test_verify_merged_manifest_no_camera.py
 run "MUT-A hijyeni (izlenen dosya kirlenmez)" python3 -B -m unittest discover -s tools -p test_gate_mutation_hygiene.py
 run "hasat fikstürü: yeşil + sabotajda kırmızı" python3 -B -m unittest discover -s tools -p test_harvest_source.py
+run "integration_test sonuç denetleyicisi öz-testi (OST-211)" python3 -B -m unittest discover -s tools -p test_check_integration_result.py
+run "Android birim testi: kaynak ↔ pin eşliği + CI adım bağı (OST-129)" python3 -B tools/check_android_unit_results.py --check-sources --check-workflow
+run "Android birim testi sonuç denetleyicisi öz-testi (OST-129; 0 test = kırmızı)" python3 -B -m unittest discover -s tools -p test_check_android_unit_results.py
+run "CI ağ yeniden denemesi öz-testi (OST-267; test/derleme kırmızısı yeniden denenmez)" python3 -B -m unittest discover -s tools -p test_ci_net_retry.py
+run "native XCTest sonuç denetleyicisi öz-testi (OST-129; H1 sonucu yoksa KANIT BEKLİYOR=3)" python3 -B -m unittest discover -s tools -p test_check_native_xctest_result.py
+run_evidence "integration_test H1 sonucu (OST-211; sonuç yoksa 'SONUÇ YOK — D-KT1 bekleniyor')" python3 -B tools/check_integration_result.py --latest
 run "gizlilik manifesti ↔ kod"       python3 tools/validate_privacy_manifest.py
 run "gizlilik kapısı öz-testi"       python3 tools/validate_privacy_manifest.py --selftest
 run "release imzası (sessiz düşme)"  python3 tools/validate_release_signing.py
@@ -163,14 +196,28 @@ run "şablon-varlık öz-testi"         python3 tools/validate_template_assets.p
 run "mağaza metni mekanik kısıt (H-78)" python3 tools/validate_store_listing_limits.py
 run "mekanik kısıt kapısı öz-testi"  python3 tools/validate_store_listing_limits.py --selftest
 run "mağaza metni UTF-8 regresyonları" python3 -B -m unittest discover -s tools -p test_validate_store_listing_limits.py
+run "mağaza metni ↔ ders sayımı (OST-209)" python3 tools/validate_store_listing_counts.py
+run "ders sayımı kapısı öz-testi"    python3 tools/validate_store_listing_counts.py --selftest
+run "ders sayımı kapısı testleri (OST-209)" python3 -B -m unittest discover -s tools -p test_validate_store_listing_counts.py
+run "pratik edilebilir ders sayımı testleri (YENİ-43)" python3 -B -m unittest tools/test_count_practicable.py
+run "mağaza durum notu + tarihsel belge bekçisi (OST-116)" python3 -B -m unittest discover -s tools -p test_store_ost116_durum.py
 run_heavy "MUT-A (kapılar ısırıyor mu)"     python3 tools/gate_mutation_test.py
 run_heavy "MUT-A log öz-testi (doluyor mu)" python3 tools/gate_mutation_test.py --selftest-log
 run "pozitif ikiz (kapı desenleri)"   bash -c 'python3 tools/validate_surface_honesty.py --selftest && python3 tools/validate_color_tokens.py --selftest'
 run "l10n vaat taraması öz-testi"     python3 -B -m unittest discover -s tools -p test_l10n_promise_guard.py
+run "l10n P1 düzeltme bekçileri (OST-103)" python3 -B -m unittest discover -s tools -p 'test_l10n_p1_*.py'
+run "l10n iade rehberi metni bekçisi (OST-230)" python3 -B -m unittest discover -s tools -p test_l10n_ost230_iade_rehberi.py
+run "l10n yeni sürüm bildirimi bekçisi (OST-270; YENİ-58)" python3 -B -m unittest discover -s tools -p test_l10n_ost270_yeni_surum.py
+run "l10n üyelik geçerlilik metni bekçisi (OST-077; YENİ-58)" python3 -B -m unittest discover -s tools -p test_l10n_ost077_gecerlilik.py
+run "l10n P2-A sus belirteci bekçisi (OST-103)" python3 -B -m unittest discover -s tools -p test_l10n_p2_a_rest_belirteci.py
+run "l10n ders kökü kalıcı kuralları (OST-015/OST-284)" python3 -B -m unittest discover -s tools -p test_l10n_ost015_ders_koku.py
 run "yüzey dürüstlüğü (vaat+yetenek)" python3 tools/validate_surface_honesty.py
 run "yüzey bekçisi hız düzeltmesi (eski=yeni, OST-142)" python3 -B -m unittest discover -s tools -p test_surface_context_speed.py
 run "renk token kapısı öz-testi (pozitif kontrol + hedef kapsama)" python3 -B -m unittest discover -s tools -p test_validate_color_tokens.py
 run "renk token kapısı"               python3 tools/validate_color_tokens.py
+run "layout token tavanı öz-testi (OST-108)" python3 -B -m unittest discover -s tools -p test_validate_layout_tokens.py
+run "layout token tavanı (aralık/yazı/yarıçap, ratchet)" python3 tools/validate_layout_tokens.py
+run "kapsam-dışı üretici öz-testi (YENİ-53)" python3 -B -m unittest discover -s tools -p test_gen_out_of_scope.py
 run "kapsam-dışı listesi (türetim)"   python3 tools/gen_out_of_scope.py --check
 run "öksüz-anahtar + şema sürümü"     python3 tools/validate_orphan_keys.py
 run "canlı yüzey sözleşmesi"       python3 tools/gen_posture_contract.py --check
@@ -183,6 +230,7 @@ run "git kancaları (çalışma ağacı uyarısı, kişisel yol)" python3 -B -m 
 run "placeholder kaydı"               python3 tools/gen_placeholder_register.py --check
 run "gezilebilirlik aday kümesi"     python3 tools/gen_screen_candidates.py --check
 run "aday-kümesi öz-testi"           python3 tools/gen_screen_candidates.py --selftest
+run "ekran × durum tablosu (YENİ-32)"  python3 -B -m unittest tools/test_screen_state_table.py
 run "A4 engel taksonomisi"           python3 tools/validate_block_taxonomy.py
 run "taksonomi öz-testi"             python3 tools/validate_block_taxonomy.py --selftest
 run "kapalı yol (iki yön)"           python3 tools/validate_closed_paths.py
@@ -210,10 +258,13 @@ printf '\n═══════════════════════�
 if [ "$pending_red" -gt 0 ]; then
   printf '⏸ %s BEKLEYEN kapı KIRMIZI (bilet sahipli, tools/ci_pending_gates.tsv) — bunlar yeşil sayılmaz\n' "$pending_red"
 fi
-if [ "$fail" -eq 0 ] && [ "$pending_red" -eq 0 ]; then
+if [ "$awaiting" -gt 0 ]; then
+  printf '⏳ %s kapı KANIT BEKLİYOR (SONUÇ YOK — D-KT1 bekleniyor) — bunlar yeşil sayılmaz\n' "$awaiting"
+fi
+if [ "$fail" -eq 0 ] && [ "$pending_red" -eq 0 ] && [ "$awaiting" -eq 0 ]; then
   printf '✅ TÜM KAPILAR YEŞİL\n'
 elif [ "$fail" -eq 0 ]; then
-  printf '✅ yeşil olması GEREKEN tüm kapılar yeşil — %s bekleyen kapı biletli kırmızı\n' "$pending_red"
+  printf '✅ çalışan kapılar yeşil — %s bekleyen kapı biletli kırmızı, %s kapı kanıt bekliyor\n' "$pending_red" "$awaiting"
 else
   printf '⛔ EN AZ BİR KAPI KIRMIZI — yukarıda adıyla yazılı\n'
 fi

@@ -204,7 +204,13 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
                     ),
                     onTap: () => Navigator.of(context).pop(),
                   ),
-                  kicker(localized(context, 'Setup check', 'Kurulum denetimi')),
+                  // Flexible: uzun dil başlığı (fr, it, es-419...) iki komşu
+                  // arasına sığmayınca satıra bölünür, taşmaz.
+                  Flexible(
+                    child: kicker(
+                      localized(context, 'Setup check', 'Kurulum denetimi'),
+                    ),
+                  ),
                   const SizedBox(width: 48),
                 ],
               ),
@@ -376,7 +382,7 @@ class _StepBar extends StatelessWidget {
               Text(
                 label,
                 style: monoText(
-                  size: 9,
+                  size: 12,
                   color: i <= _step
                       ? OstinatoPalette.of(context).inkSoft
                       : OstinatoPalette.of(context).textMuted,
@@ -407,6 +413,23 @@ class _CameraStage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 2,0x/3,0x yazı ölçeğinde bilgi kutusu kalan yüksekliği aşar (360×640'ta
+    // 31–653 px): kamera alanı kendi içeriği kadar (en az) yer alır, sayfa
+    // gerekirse kayar. Yer varken eskisi gibi tüm yüksekliği doldurur.
+    // UYARI: IntrinsicHeight, çocuğunun iç boyutunu ölçer; altına LayoutBuilder
+    // ya da platform görünümü (kamera önizlemesi) konursa assert atar. Bu
+    // sütuna öyle bir öğe eklenecekse önce bu sarmalayıcı yeniden düşünülmeli.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight),
+          child: IntrinsicHeight(child: _column(context)),
+        ),
+      ),
+    );
+  }
+
+  Widget _column(BuildContext context) {
     return Column(
       children: <Widget>[
         Expanded(
@@ -415,9 +438,9 @@ class _CameraStage extends StatelessWidget {
             child: DecoratedBox(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: <Color>[Color(0xFF3A3348), Color(0xFF241F2E)],
+                  begin: AlignmentDirectional.topStart,
+                  end: AlignmentDirectional.bottomEnd,
+                  colors: OstinatoColors.cameraScene,
                 ),
               ),
               child: Stack(

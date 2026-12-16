@@ -1,0 +1,172 @@
+// OST-099 (DEN-AE-09, 20, 22): dinamik yazı taşma testleri için ortak donanım.
+// Önceki taşma testleri kanıt teması + Ahem (her harf kare) kullanıyordu;
+// Ahem gerçek yazı tipinden dar/geniş ölçtüğü için taşma ya kaçar ya uydurma
+// çıkar. Burada: ÜRETİM teması (`OstinatoThemes`) + GERÇEK yazı tipleri
+// (`FontLoader`) + gerçek `library.json` + gerçek dil kataloğu, 360×640.
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart' show FontLoader;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/app_locale.dart';
+import 'package:ostinato/app/app_locale_preferences.dart';
+import 'package:ostinato/app/app_theme.dart';
+import 'package:ostinato/app/app_theme_preferences.dart';
+import 'package:ostinato/app/app_translation_catalog.dart'
+    show localeForLanguageTag;
+import 'package:ostinato/app/content.dart';
+import 'package:ostinato/app/cue_text.dart';
+import 'package:ostinato/app/design/app_scope.dart';
+
+/// Gerçek paketlenmiş yazı tipleri (pubspec `fonts:` ile aynı dosyalar).
+Future<void> loadRealFonts() async {
+  Future<void> family(String name, List<String> files) async {
+    final loader = FontLoader(name);
+    for (final f in files) {
+      final Uint8List b = File(f).readAsBytesSync();
+      loader.addFont(Future<ByteData>.value(ByteData.sublistView(b)));
+    }
+    await loader.load();
+  }
+
+  await family('Hanken Grotesk', const <String>[
+    'assets/fonts/HankenGrotesk-Regular.ttf',
+    'assets/fonts/HankenGrotesk-Medium.ttf',
+    'assets/fonts/HankenGrotesk-SemiBold.ttf',
+  ]);
+  await family('IBM Plex Mono', const <String>[
+    'assets/fonts/IBMPlexMono-Medium.ttf',
+  ]);
+  final String? flutterRoot = Platform.environment['FLUTTER_ROOT'];
+  final File icons = File(
+    '${flutterRoot ?? ''}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  );
+  if (icons.existsSync()) {
+    await family('MaterialIcons', <String>[icons.path]);
+  }
+}
+
+final class _MemoryLocale implements AppLocalePreferences {
+  String? tag;
+  @override
+  Future<String?> read() async => tag;
+  @override
+  Future<void> write(String? languageTag) async => tag = languageTag;
+}
+
+final class _MemoryTheme implements AppThemePreferences {
+  AppThemePreference value = AppThemePreference.system;
+  @override
+  Future<AppThemePreference> read() async => value;
+  @override
+  Future<void> write(AppThemePreference preference) async => value = preference;
+}
+
+/// Taşma matrisinin ölçekleri (KABUL: 2,0 ve 3,0).
+const List<double> overflowScales = <double>[2.0, 3.0];
+
+/// KABUL dilleri: en, de, fr, ar.
+const List<String> coreLanguages = <String>['en', 'de', 'fr', 'ar'];
+
+/// En uzun 6 dil: de, fr, es-419, it, pt-BR, pl. Piksel golden YOK (CI Linux,
+/// golden macOS'ta üretilirdi: tutmaz); yerine aynı yapısal bekçiler.
+const List<String> longestLanguages = <String>[
+  'de',
+  'fr',
+  'es-419',
+  'it',
+  'pt-BR',
+  'pl',
+];
+
+/// Matrisin dil birleşimi (de ve fr iki listede de; bir kez koşar).
+final List<String> overflowLanguages = <String>{
+  ...coreLanguages,
+  ...longestLanguages,
+}.toList();
+
+/// 360×640 mantıksal piksel, dpr 1 (en dar yaygın Android).
+void pinViewport360x640() {
+  final view = TestWidgetsFlutterBinding.ensureInitialized()
+      .platformDispatcher
+      .views
+      .first;
+  view.physicalSize = const Size(360, 640);
+  view.devicePixelRatio = 1.0;
+}
+
+void resetViewport() {
+  final view = TestWidgetsFlutterBinding.ensureInitialized()
+      .platformDispatcher
+      .views
+      .first;
+  view.resetPhysicalSize();
+  view.resetDevicePixelRatio();
+}
+
+/// Üretim temasıyla, verilen dil ve yazı ölçeğinde ekranı kurar.
+Future<void> pumpOverflowScreen(
+  WidgetTester t, {
+  required Widget screen,
+  required ContentRepository repo,
+  required CueTextResolver cue,
+  required String language,
+  required double scale,
+  Brightness brightness = Brightness.light,
+}) async {
+  final locale = AppLocaleController(preferences: _MemoryLocale());
+  final theme = AppThemeController(preferences: _MemoryTheme());
+  addTearDown(locale.dispose);
+  addTearDown(theme.dispose);
+  await t.runAsync(() async {
+    await locale.load();
+    await theme.load();
+  });
+  await t.pumpWidget(
+    ContentRepositoryScope(
+      repo: repo,
+      cueText: cue,
+      child: AppLocaleScope(
+        controller: locale,
+        child: AppThemeScope(
+          controller: theme,
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            theme: OstinatoThemes.forBrightness(brightness),
+            locale: localeForLanguageTag(language),
+            supportedLocales: appSupportedLocales,
+            localizationsDelegates: appLocalizationsDelegates,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(scale)),
+              child: child!,
+            ),
+            home: screen,
+          ),
+        ),
+      ),
+    ),
+  );
+  await t.pump();
+  await t.pump();
+}
+
+/// Çizilen metinlerden `maxLines` yüzünden kırpılanlar (KABUL: kırpılma 0).
+/// `overflow: ellipsis` ve `maxLines` ile kesilen her `RenderParagraph`.
+List<String> clippedParagraphs(WidgetTester t) {
+  final out = <String>[];
+  void visit(RenderObject o) {
+    if (o is RenderParagraph && o.didExceedMaxLines) {
+      out.add(o.text.toPlainText());
+    }
+    o.visitChildren(visit);
+  }
+
+  for (final view in t.binding.renderViews) {
+    visit(view);
+  }
+  return out;
+}

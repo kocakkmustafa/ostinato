@@ -288,8 +288,8 @@
     },
     {
       "id": "phaseDeniedPermanent",
-      "en": "Microphone access is disabled in Settings.",
-      "tr": "Mikrofon erişimi Ayarlar’da kapalı."
+      "en": "Microphone access is off. You can allow it in Settings.",
+      "tr": "Mikrofon erişimi kapalı. Ayarlar’dan izin verebilirsin."
     },
     {
       "id": "phaseUnsupported",

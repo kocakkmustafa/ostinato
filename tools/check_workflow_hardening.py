@@ -17,11 +17,28 @@ KURALLAR (her `.github/workflows/*.yml` için; yorum satırları sayılmaz):
   3. `runs-on:` değeri `-latest` ile bitmez (koşucu görüntüsü sürüme sabit).
   4. Adım düzeyinde `if:` içinde `env.X` varsa X iş (ya da dosya) düzeyi `env:`de tanımlıdır:
      aynı adımın kendi `env:`i kendi `if:`inde GÖRÜNMEZ (adım hiç koşmaz, sessizce atlanır).
+  8. (OST-269, karar H-45) Pub önbelleği (`actions/cache`, `path`inde `.pub-cache`/`PUB_CACHE`) adımında
+     `restore-keys` YOK: önek yedeği eski önbelleği geri yükler; Core (motion-core) git pin'i değişince
+     yeni pin orada bulunmaz ve `flutter pub get --enforce-lockfile` çıkış 65 verir. Yalnız kilit özetleri
+     birebir aynıysa (tam anahtar) geri yüklenir. Pub'la ilgisiz önbellekler (ör. rust-hook-*) bu kuralın dışındadır.
+  9. (OST-267) Gradle önbelleği (`actions/cache`, `path`inde `.gradle`) adımında `restore-keys` YOK (aynı ders: önek
+     yedeği bayat bağımlılık geri yükler); `key` Gradle sarmalayıcı özelliklerini, `pubspec.lock`'u, `*.gradle.kts`'yi ve
+     (iş akışında varsa) Flutter sürümünü kapsar; `android-release-build` işi böyle bir adım taşır.
+ 10. (OST-267 + EK ŞART) `tools/ci_net_retry.py` YALNIZ salt bağımlılık çözme (ön-çözme, `ciResolveAll`) adımında kullanılır;
+     appbundle/derleme/test komutları (flutter build/test, :app:…, assemble*, bundle*) bu sarmalayıcıyla SARILMAZ:
+     yeniden deneme test ya da derleme kırmızısını yeşile çeviremesin.
+ 11. (OST-256 a, KARAR H-41/H-50) HER işin (PR'da koşmayan `mut-a` dahil) iş düzeyinde TEK `name:` satırı var; değeri
+     tırnaksız, iş anahtarına EŞİT ve `[a-z0-9][a-z0-9-]{0,23}` biçimli: görünen kontrol adı bilet/sürüm/boşluk
+     taşımaz, ad değişince zorunlu-kontrol bağlamı kırılmaz. Adım düzeyi `- name:` iş adı SAYILMAZ; `jobs:` altında
+     tanınmayan iş anahtarı biçimi (ör. tırnaklı) kırmızıdır. Açıklayıcı metin iş üstüne YAML yorumu olarak yazılır.
 Depo dosyaları:
   5. `.github/dependabot.yml` (version 2, `github-actions` ekosistemi, her giriş `schedule`lı),
      `.github/CODEOWNERS` (yalnız `@tutamaç` sahipleri; e-posta yok), `SECURITY.md` (e-posta yok),
      `.gitleaks.toml`, `osv-scanner.toml`.
   6. `.gitleaks.toml`: her muafiyet (`allowlist`) bir `description` taşır (gerekçesiz muafiyet yok).
+     (OST-272, H-51) Muafiyet sayısı TAM 1 ve alanları sabit: kök `[[allowlists]]`, `condition = "AND"`,
+     `targetRules = ["generic-api-key"]`, `paths = ['^assets/l10n/[^/]+\\.json$']`, `regexTarget = "secret"`,
+     `regexes = ['^[0-9a-f]{16}$']`; başka alan/bölüm yok, `extend` yalnız `useDefault = true`. Genişletme = KIRMIZI.
      `osv-scanner.toml`: her `[[IgnoredVulns]]` `id` + `effectiveUntil` + dolu `reason` taşır
      (süresiz ve gerekçesiz muafiyet yok).
   7. `.github/workflows/security.yml`: osv-scanner ve gitleaks koşar, indirilen ikili SHA-256 ile
@@ -124,6 +141,194 @@ def env_names(lines, idx, key_indent):
     return names
 
 
+#: pub önbelleği yolu: `~/.pub-cache`, `~/.pub-cache/`, `$PUB_CACHE` (büyük/küçük harf fark etmez).
+PUB_CACHE_PATH = re.compile(r"pub[-_]cache", re.IGNORECASE)
+PATH_KEY = re.compile(r"""(?:^|[\s{,])['"]?path['"]?\s*:\s*(.*)$""")
+RESTORE_KEYS_KEY = re.compile(r"""(?:^|[\s{,])['"]?restore-keys['"]?\s*:""")
+
+
+def steps_of(lines):
+    """Her `steps:` listesinin adımları: [[(no, satır), …], …] (yorum satırları `lines`ta zaten yok)."""
+    out = []
+    for k, (n, l) in enumerate(lines):
+        if re.match(r"^\s*steps\s*:\s*$", l):
+            base = indent_of(l)
+            item_indent, step = None, None
+            for m, s in block_after(lines, k, base):
+                if item_indent is None and s.lstrip().startswith("- "):
+                    item_indent = indent_of(s)
+                if item_indent is not None and indent_of(s) == item_indent and s.lstrip().startswith("- "):
+                    step = []
+                    out.append(step)
+                if step is not None:
+                    step.append((m, s))
+    return out
+
+
+def pub_cache_restore_keys(rel, lines):
+    """Kural 8: pub önbelleği adımında `restore-keys` → [(yer, ileti)]."""
+    problems = []
+    for step in steps_of(lines):
+        if not any(re.search(r"\buses\s*:\s*['\"]?actions/cache\b", s) for _, s in step):
+            continue
+        pub = False
+        for k, (_, s) in enumerate(step):
+            m = PATH_KEY.search(s)
+            if not m:
+                continue
+            value = [m.group(1)]
+            value += [t for _, t in block_after(step, k, indent_of(s))]  # `path: |` blok değeri
+            if PUB_CACHE_PATH.search("\n".join(value)):
+                pub = True
+        if not pub:
+            continue
+        for n, s in step:
+            if RESTORE_KEYS_KEY.search(re.sub(r"\s#.*$", "", s)):
+                problems.append((f"{rel}:{n}",
+                                 "pub önbelleği adımında `restore-keys` yedeği yasak (OST-269/H-45): önek yedeği eski "
+                                 "~/.pub-cache'i geri yükler, Core git pin'i değişince `pub get --enforce-lockfile` "
+                                 "çıkış 65 verir; yalnız tam anahtar (kilit özetleri birebir aynı) geri yükler"))
+    return problems
+
+
+GRADLE_PATH = re.compile(r"\.gradle\b")
+FLUTTER_VERSION = re.compile(r"""flutter-version\s*:\s*['"]?([0-9][^\s'"#]*)""")
+KEY_KEY = re.compile(r"""(?:^|[\s{,])['"]?key['"]?\s*:\s*(.*)$""")
+
+
+def _cache_steps(lines, path_rx):
+    """`actions/cache` adımları (yolu path_rx'e uyan): [[(no, satır), …], …]."""
+    out = []
+    for step in steps_of(lines):
+        if not any(re.search(r"\buses\s*:\s*['\"]?actions/cache\b", s) for _, s in step):
+            continue
+        for k, (_, s) in enumerate(step):
+            m = PATH_KEY.search(s)
+            if m and path_rx.search("\n".join([m.group(1)] + [t for _, t in block_after(step, k, indent_of(s))])):
+                out.append(step)
+                break
+    return out
+
+
+def gradle_cache(rel, lines):
+    """Kural 9: Gradle önbelleği — yedek yok, anahtar kapsamı tam, android işinde var → [(yer, ileti)]."""
+    problems = []
+    versions = [m.group(1) for _, l in lines for m in [FLUTTER_VERSION.search(l)] if m]
+    for step in _cache_steps(lines, GRADLE_PATH):
+        for n, s in step:
+            if RESTORE_KEYS_KEY.search(re.sub(r"\s#.*$", "", s)):
+                problems.append((f"{rel}:{n}", "Gradle önbelleği adımında `restore-keys` yedeği yasak (OST-267): önek "
+                                 "yedeği bayat bağımlılık geri yükler; yalnız tam anahtar geri yükler"))
+        key = " ".join(m.group(1) for _, s in step for m in [KEY_KEY.search(s)] if m)
+        where = f"{rel}:{step[0][0]}"
+        for need, why in (("gradle-wrapper.properties", "Gradle sürümü"), ("pubspec.lock", "bağımlılık kilidi"),
+                          (".gradle.kts", "`*.gradle.kts` derleme betikleri")):
+            if need not in key:
+                problems.append((where, f"Gradle önbelleği `key`i `{need}` ({why}) kapsamıyor: bayat önbellek yeni "
+                                 "sürümde yanlış geri yüklenir"))
+        for v in versions[:1]:
+            if v not in key:
+                problems.append((where, f"Gradle önbelleği `key`i Flutter sürümünü (`{v}`) içermiyor: SDK değişince "
+                                 "önbellek tazelenmez"))
+    for k, (n, l) in enumerate(lines):
+        if re.match(r"^  android-release-build:\s*$", l):
+            if not _cache_steps(block_after(lines, k, 2), GRADLE_PATH):
+                problems.append((f"{rel}:{n}", "`android-release-build` işinde Gradle önbellek adımı yok (OST-267)"))
+    return problems
+
+
+#: Derleme/test komut kalıpları: `ci_net_retry` ile AYNI adımda bulunamaz.
+BUILD_OR_TEST = re.compile(r"flutter\s+(?:build|test)\b|appbundle|:app:|\bassemble\w*|\bbundle\w*|testDebugUnitTest|"
+                           r"\bconnectedAndroidTest\b")
+
+
+RESOLVE_COMMAND = re.compile(r"python3 tools/ci_net_retry\.py -- android/gradlew -p android "
+                             r"-I \.\./tools/ci_resolve_all\.init\.gradle\.kts ciResolveAll --console=plain")
+
+
+def ci_net_retry_scope(rel, lines):
+    """Kural 10: `ci_net_retry` yalnız `ciResolveAll` ön-çözme adımında; derleme/test adımında YOK → [(yer, ileti)]."""
+    problems = []
+    for step in steps_of(lines):
+        body = "\n".join(re.sub(r"\s#.*$", "", s) for _, s in step)
+        if "ci_net_retry" not in body:
+            continue
+        where = f"{rel}:{step[0][0]}"
+        # İzin listesi: sarılan komut TAM bu çözme komutudur (ek hedef/sözcük yok: `ciResolveAll build` vb. geçmez).
+        for line in body.splitlines():
+            if "ci_net_retry" in line and not RESOLVE_COMMAND.fullmatch(line.strip()):
+                problems.append((where, "`ci_net_retry` yalnız ön-çözme komutunu sarar: tam olarak "
+                                 "`python3 tools/ci_net_retry.py -- android/gradlew -p android -I "
+                                 "../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain` (ek hedef/sözcük yok)"))
+        if "ciResolveAll" not in body:
+            problems.append((where, "`ci_net_retry` yalnız ön-çözme adımında (`ciResolveAll`) kullanılır; bu adım "
+                             "ön-çözme değil (yeniden deneme derleme/test kırmızısını yeşile çevirmemeli)"))
+        if BUILD_OR_TEST.search(body):
+            problems.append((where, "`ci_net_retry` appbundle/derleme/test komutunu SARAMAZ; yalnız ön-çözme adımında "
+                             "kullanılır (yeniden deneme kırmızıyı yeşile çevirmemeli)"))
+    return problems
+
+
+#: Sabit kısa iş adı: küçük harf/rakam/tire, en çok 24 karakter (görünen ad = iş anahtarı; bilet/sürüm/boşluk yok).
+JOB_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,23}$")
+JOB_KEY_LINE = re.compile(r"^  ([A-Za-z0-9_-]+):\s*$")
+JOB_NAME_LINE = re.compile(r"^    name:(?:\s+(.*))?$")
+
+
+def _job_blocks(lines):
+    """`jobs:` altındaki işler: ([(anahtar, [(no, satır)])], [(no, tanınmayan iş düzeyi satırı)])."""
+    start = next((k for k, (_, l) in enumerate(lines) if re.match(r"^jobs:\s*$", l)), None)
+    jobs, unknown, cur = [], [], None
+    if start is None:
+        return jobs, unknown
+    for n, l in lines[start + 1:]:
+        if indent_of(l) == 0:
+            break  # `jobs:` bitti (sonraki üst düzey anahtar)
+        if indent_of(l) == 2:
+            m = JOB_KEY_LINE.match(l)
+            if m:
+                cur = (m.group(1), [])
+                jobs.append(cur)
+            else:
+                cur = None
+                unknown.append((n, l.strip()))
+        elif cur is not None:
+            cur[1].append((n, l))
+    return jobs, unknown
+
+
+def job_names(text):
+    """{iş_anahtarı: [ham `name:` değerleri]} — yalnız iş düzeyi (4 boşluk) `name:`; adım/iç içe `name:` sayılmaz."""
+    out = {}
+    jobs, _ = _job_blocks(code_lines(text))
+    for key, body in jobs:
+        out[key] = [re.sub(r"\s#.*$", "", m.group(1) or "").strip()
+                    for _, l in body if indent_of(l) == 4 for m in [JOB_NAME_LINE.match(l)] if m]
+    return out
+
+
+def job_name_problems(rel, text):
+    """Kural 11 (OST-256 a, H-41/H-50): her işte iş düzeyi TEK `name:`; değer tırnaksız, iş anahtarına EŞİT ve
+    `JOB_NAME` biçiminde (bilet/sürüm/boşluk/büyük harf yok) → [(yer, ileti)]."""
+    problems = []
+    _, unknown = _job_blocks(code_lines(text))
+    for n, shown in unknown:
+        problems.append((f"{rel}:{n}", f"iş adı: iş anahtarı satırı tanınmadı (`{shown}`): `jobs:` altında tırnaksız "
+                         f"`anahtar:` biçimi gerekir (aksi hâlde iş adı denetimi atlanır)"))
+    for key, values in job_names(text).items():
+        if len(values) != 1:
+            problems.append((rel, f"iş adı: `{key}` işinde iş düzeyi `name:` "
+                             f"{'yok' if not values else 'birden çok'} (tam bir tane gerekir; görünen ad iş anahtarına "
+                             f"eşit olmalı: `name: {key}`)"))
+            continue
+        value = values[0]
+        if not JOB_NAME.fullmatch(value) or value != key:
+            problems.append((rel, f"iş adı: `{key}` işinin `name: {value}` değeri iş anahtarına eşit, tırnaksız ve "
+                             f"`[a-z0-9][a-z0-9-]{{0,23}}` biçiminde olmalı (bilet/sürüm/boşluk/büyük harf/tırnak yok; "
+                             f"beklenen `name: {key}`)"))
+    return problems
+
+
 def check_workflow(rel, text):
     """Tek iş akışı dosyası için sorun listesi [(yer, ileti)]."""
     problems = []
@@ -151,6 +356,11 @@ def check_workflow(rel, text):
         for rx, what in FORBIDDEN:
             if rx.search(bare):
                 problems.append((f"{rel}:{n}", f"yasak kalıp {what} (muafiyet yok)"))
+
+    problems += pub_cache_restore_keys(rel, lines)
+    problems += gradle_cache(rel, lines)
+    problems += ci_net_retry_scope(rel, lines)
+    problems += job_name_problems(rel, text)
 
     # (ayrıştırma) PyYAML varsa gerçek YAML; her durumda: tırnaksız `name:` değerinde `: ` yok
     # (GitHub bunu geçersiz sayar ve tüm iş akışı hiç koşmaz — security.yml'de yakalandı).
@@ -255,6 +465,43 @@ def allowlist_tables(node, path=""):
     return out
 
 
+#: OST-272 (KARAR H-48 + H-51): `.gitleaks.toml`daki TEK izinli muafiyet (description hariç her alan SABİT). Sıkışık l10n
+#: katalogunda bir sonraki mesaj kimliği (16 haneli onaltılık) `generic-api-key`e takılıyordu; muafiyet iki koşulun BİRLİKTE
+#: sağlanmasıdır: yol yalnız `assets/l10n/<tag>.json` VE yakalanan değerin TAMAMI `^[0-9a-f]{16}$`.
+GITLEAKS_L10N_EXEMPTION = {
+    "condition": "AND",
+    "targetRules": ["generic-api-key"],
+    "paths": [r"^assets/l10n/[^/]+\.json$"],
+    "regexTarget": "secret",
+    "regexes": ["^[0-9a-f]{16}$"],
+}
+
+
+def gitleaks_l10n_exemption_problems(gl, tables):
+    """`.gitleaks.toml`: muafiyet sayısı tam 1; kök `[[allowlists]]`; alanlar `GITLEAKS_L10N_EXEMPTION` ile birebir;
+    başka alan/bölüm yok; `extend` yalnız `useDefault = true` (kural kapatma yok). Genişletme = KIRMIZI."""
+    out = []
+    if len(tables) != 1:
+        out.append((".gitleaks.toml", f"gitleaks muafiyet sayısı tam 1 olmalı (l10n kimlik muafiyeti, OST-272/H-51); bulunan: {len(tables)}"))
+    for where, table in tables:
+        if where != "allowlists":
+            out.append((".gitleaks.toml", f"gitleaks l10n muafiyeti kök `[[allowlists]]` tablosu olmalı; bulunan: `{where}`"))
+            continue
+        for key, want in GITLEAKS_L10N_EXEMPTION.items():
+            if table.get(key) != want:
+                out.append((".gitleaks.toml", f"gitleaks l10n muafiyeti `{key}` beklenen değerden farklı "
+                                              f"(beklenen {want!r}, bulunan {table.get(key)!r})"))
+        extra = sorted(set(table) - set(GITLEAKS_L10N_EXEMPTION) - {"description"})
+        if extra:
+            out.append((".gitleaks.toml", f"gitleaks l10n muafiyetinde beklenmeyen alan: {', '.join(extra)}"))
+    if gl.get("extend") != {"useDefault": True}:
+        out.append((".gitleaks.toml", "`extend` yalnız `useDefault = true` olmalı (disabledRules/path/useDefault=false yok: kural kapatma yasak)"))
+    extra_top = sorted(set(gl) - {"title", "extend", "allowlists"})
+    if extra_top:
+        out.append((".gitleaks.toml", f"beklenmeyen üst düzey bölüm: {', '.join(extra_top)} (özel kural/küresel muafiyet yok)"))
+    return out
+
+
 def check_toml_exemptions(root, today):
     """`.gitleaks.toml` ve `osv-scanner.toml` muafiyetleri: GERÇEK TOML ayrıştırması (regex değil)."""
     problems = []
@@ -272,10 +519,12 @@ def check_toml_exemptions(root, today):
 
     gl = load(".gitleaks.toml")
     if gl is not None:
-        for where, table in allowlist_tables(gl):
+        tables = allowlist_tables(gl)
+        for where, table in tables:
             desc = table.get("description")
             if not (isinstance(desc, str) and len(desc.strip()) >= 8):
                 problems.append((".gitleaks.toml", f"muafiyet `{where}` kendi `description` gerekçesini taşımıyor"))
+        problems += gitleaks_l10n_exemption_problems(gl, tables)
     if (root / ".gitleaksignore").exists():
         problems.append((".gitleaksignore", "var: parmak izi muafiyeti gerekçesiz ve sınırsızdır; `.gitleaks.toml` allowlist (gerekçeli) kullan"))
 
@@ -326,6 +575,41 @@ def check_toml_exemptions(root, today):
                 problems.append(("osv-scanner.toml", f"{who}: `paket={pk.group(1)}:{pk.group(2)}@{pk.group(3)}` SBOM'da yok "
                                  f"(sürüm değişti ya da bayat muafiyet; yeniden değerlendir)"))
     return problems
+
+
+GITLEAKS_L10N_TEST = "tools/test_gitleaks_l10n_allowlist.py"
+
+
+def gitleaks_l10n_test_step_problems(live):
+    """OST-272 (H-51): l10n muafiyetini sınayan test CI'da ATLANMADAN koşar. gitleaks ikilisi yalnız security.yml
+    `gitleaks` işinde vardır (gates-py'de yoktur; orada test atlanır) → yetkili koşu burasıdır: taramadan SONRA ayrı adım,
+    `GITLEAKS_BIN` (indirilen ikili) ve `GITLEAKS_REQUIRED: "1"` (ikili yoksa KIRMIZI, atlama yok). `live` = yorumsuz metin."""
+    where = ".github/workflows/security.yml"
+    lines = live.splitlines()
+    idx = next((i for i, l in enumerate(lines) if GITLEAKS_L10N_TEST in l), None)
+    if idx is None:
+        return [(where, f"gitleaks l10n muafiyet testi CI'da koşmuyor (`{GITLEAKS_L10N_TEST}` adımı yok)")]
+    start = idx
+    while start > 0 and not re.match(r"^\s*-\s", lines[start]):
+        start -= 1
+    end = idx + 1
+    while end < len(lines) and not re.match(r"^\s*-\s", lines[end]):
+        end += 1
+    step = "\n".join(lines[start:end])
+    out = []
+    scan_at = next((i for i, l in enumerate(lines) if re.search(r"gitleaks\s+(git|detect)\b", l)), None)
+    if scan_at is not None and start < scan_at:
+        out.append((where, "gitleaks l10n muafiyet testi gitleaks taramasından SONRA ayrı adım olarak koşmalı"))
+    if not re.search(r"GITLEAKS_REQUIRED:\s*[\"']?1[\"']?\s*$", step, re.M):
+        out.append((where, "gitleaks l10n muafiyet testi adımında `GITLEAKS_REQUIRED: \"1\"` yok (ikili yoksa ATLAR, KIRMIZI olmaz)"))
+    if not re.search(r"GITLEAKS_BIN:\s*[\"']?\./gitleaks[\"']?\s*$", step, re.M):
+        out.append((where, "gitleaks l10n muafiyet testi adımında `GITLEAKS_BIN: ./gitleaks` (indirilen ikili) yok"))
+    # Adım var ama fiilen etkisiz olmasın (gözden geçiren bulgusu): koşul yok, `run` tam bu komut.
+    if re.search(r"^\s*(?:-\s+)?if\s*:", step, re.M):
+        out.append((where, "gitleaks l10n muafiyet testi adımında `if:` koşulu olamaz (adım her koşuda çalışmalı)"))
+    if not re.search(rf"^\s*run:\s*python3 {re.escape(GITLEAKS_L10N_TEST)}\s*$", step, re.M):
+        out.append((where, f"gitleaks l10n muafiyet testi adımının `run` satırı tam `python3 {GITLEAKS_L10N_TEST}` olmalı"))
+    return out
 
 
 def check_repo_files(root):
@@ -387,6 +671,7 @@ def check_repo_files(root):
                           (r"fetch-depth:\s*0\b", "gitleaks tam geçmişi görmüyor (fetch-depth: 0 yok)")):
             if not re.search(need, live):
                 problems.append((".github/workflows/security.yml", why))
+        problems += gitleaks_l10n_test_step_problems(live)
     return problems
 
 

@@ -7,6 +7,9 @@
      ("bilinmiyor") ve gerekçesiz istisna KIRMIZI. İstisna yalnız paket@sürüm + gerekçe + tarih.
   2. SBOM'un girdi özetleri (`metadata.properties` → `ostinato:input-sha256:<yol>`) depodaki
      dosyalarla eşleşmeli; eşleşmezse "SBOM bayat: tools/gen_sbom.sh".
+  3. Yerel yol kapısı (OST-181/OST-182): `git ls-files` ile izlenen TÜM metin dosyalarında ev dizini kalıbı
+     (unix, Windows, tire-kodlu geçici dizin adı) KIRMIZI; çıktı yalnız dosya:satır + sayı, değer yankılanmaz.
+     Muafiyet yok. BİLİNEN SINIR: paket kimliği içindeki ad genel desenle yakalanamaz (ayrıntı: aşağıdaki bölüm).
 Boş ya da okunamayan SBOM yeşil SAYILMAZ (çıkış 2).
 
 Bileşen biçimi: CycloneDX `components[]`; lisans ya `licenses: [{license: {id|name}}]` /
@@ -20,7 +23,9 @@ Kullanım:
 import fnmatch
 import hashlib
 import json
+import os
 import re
+import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
@@ -185,25 +190,105 @@ def stale(sbom, root):
     return out
 
 
-# ── Yerel yol sızıntısı (OST-181) ────────────────────────────────────────────
-# Üretilmiş lisans dosyaları herkese açık depoda durur; üretici makinenin ev dizini yolunu (ve onunla kullanıcı
-# adını) taşıyamaz. Genel desen: kullanıcı adı ya da makine adı HİÇBİR yerde yazılmaz.
-LOCAL_PATH_FILES = ("rust/third_party_licenses.json", "sbom/ostinato.cdx.json")
-LOCAL_PATH_RE = re.compile(r"/Users/|/home/|[A-Za-z]:\\{1,2}Users\\{1,2}")
+# ── Yerel yol sızıntısı (OST-181, OST-182) ───────────────────────────────────
+# Herkese açık depoda hiçbir izlenen dosya üretici/geliştirici makinenin ev dizini yolunu (ve onunla kullanıcı
+# adını) taşıyamaz. Kapı `git ls-files` ile TÜM izlenen metin dosyalarını (ikili atlanır) tarar; muafiyet listesi
+# YOKTUR: eşleşen satır yeniden yazılır (yer tutucu / göreli yol).
+#
+# KENDİNİ YAKALAMAMA: desen tanımı, mesajlar ve testlerin sentetik yolları bu dosyalarda DÜZ YAZILMAZ; çalışma
+# anında PARÇALARDAN kurulur (aksi halde kapı kendi kaynağında kırmızı verirdi). Kullanıcı adı ya da makine adı
+# hiçbir yerde desen olarak yazılmaz; yalnız genel desenler vardır.
+#
+# BİLİNEN SINIR: adı içeren PAKET KİMLİĞİ (ör. bir uygulama/paket kimliğinin içinde geçen ad) genel desenle
+# YAKALANAMAZ; bu kapı yalnız ev dizini kalıplarını (unix, Windows, tire-kodlu geçici dizin adı) bulur. Böyle bir
+# sızıntıyı elle gözden geçirme yakalar. Harf biçimi (OST-196): kanonik yazım her zaman; kanonik olmayan yazım
+# yalnız ev dizini kanıtıyla (BÜYÜK HARF kök ya da tipik ev alt dizini). Kanonik olmayan kök + sıradan ad segmenti
+# ("/<kök küçük/Başlık harfli>/<ad>" ve başka kanıt yok) web/REST yolundan ayrılamaz: kapıdan GEÇER (commit-msg
+# kancası `-i` ile daha sıkıdır). Ayrıca: NUL içeren dosyalar (UTF-16 dahil) ikili sayılıp atlanır; kapı
+# indeksi değil ÇALIŞMA AĞACINI okur (CI'da tam checkout); çok kez kaçışlanmış yollar (dört ters bölü) taranmaz.
+#
+# Kapı değeri YANKILAMAZ: çıktı yalnız `dosya:satır[,satır…]` + sayıdır.
+LOCAL_PATH_FILES = ("rust/third_party_licenses.json", "sbom/ostinato.cdx.json")  # izlenmiyorsa bile taranır
+_HOME_DIR_NAMES = ("Us" + "ers", "ho" + "me")  # ev dizini kök adları; parçalı yazım kapıyı kendinden korur
+
+
+def _local_path_re():
+    names = "|".join(_HOME_DIR_NAMES)
+    unix = "/(?:%s)/" % names  # kanonik yazım: HER ZAMAN (eskisi gibi; gevşeme yok)
+    # OST-196 — kanonik olmayan harf biçimi yalnız ev dizini KANITIYLA yakalanır (düz harf duyarsızlık web/REST
+    # yolu "/<kök>/<sıradan segment>" için yanlış alarm verirdi):
+    #   (a) BÜYÜK HARF kök + ad bölümü; (b) herhangi harf biçiminde kök + ad bölümü + tipik ev alt dizini.
+    caps = "/(?:%s)/[^/\\s]" % "|".join(n.upper() for n in _HOME_DIR_NAMES)
+    home_subdirs = r"Library|Documents|Desktop|Downloads|Developer|AppData|Applications|\.[a-z]"
+    # kök harf duyarsız; alt dizin adı BÜYÜK/Başlık harfiyle (REST "/<kök>/42/documents" yolu geçsin)
+    variant = "(?i:/(?:%s)/)[^/\\s\"'`]+/(?:%s)" % (names, home_subdirs)
+    windows = r"(?i:[A-Za-z]:\\{1,2}" + _HOME_DIR_NAMES[0] + r"\\{1,2})"  # Windows yolları büyük/küçük harf duyarsız
+    # tire-kodlu geçici dizin adı (yolun "/" işaretleri "-" yapılmış hâli); önünde harf/rakam yoksa
+    # (kebab-case ad ikinci tireyle "x-home-y" eşleşmesin)
+    dashed = "(?<![A-Za-z0-9])-(?:%s)-" % names
+    return re.compile("|".join((unix, caps, variant, windows, dashed))), re.compile(dashed)
+
+
+# İçerik taraması üç kalıpla; dosya ADI yalnız tire-kodlu kalıpla (adda "/<kök>/" yasal bir dizin adı olabilir).
+LOCAL_PATH_RE, LOCAL_NAME_RE = _local_path_re()
 LOCAL_PATH_HINT = "(cd rust && cargo about generate --locked about.json.hbs -o third_party_licenses.json)"
+LOCAL_PATH_SHOW = 8  # bir dosya için en çok kaç satır numarası yazılır
+_GIT_ENV_DROP = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR")
+
+
+def _tracked_files(root):
+    """`git ls-files -z` → göreli yol listesi. Kökte `.git` varsa git ZORUNLU (hata = None, yeşil sayılmaz)."""
+    root = Path(root)
+    if not (root / ".git").exists():
+        return []  # git deposu değil (kaynak arşivi/test dizini): izlenen küme yok; yalnız LOCAL_PATH_FILES taranır
+    env = {k: v for k, v in os.environ.items() if k not in _GIT_ENV_DROP}
+    try:
+        res = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, env=env, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if res.returncode != 0:
+        return None
+    return [p for p in res.stdout.decode("utf-8", errors="replace").split("\0") if p]
 
 
 def local_path_leaks(root):
-    """LOCAL_PATH_FILES içinde ev dizini yolu varsa her dosya için TEK satır (sayı); değeri ASLA yazmaz."""
+    """İzlenen her metin dosyasında ev dizini yolu varsa dosya başına TEK satır (`dosya:satırlar` + sayı).
+
+    Değeri ASLA yazmaz. git listesi alınamazsa KIRMIZI (sessizce yeşil olmaz)."""
+    root = Path(root)
+    tracked = _tracked_files(root)
     out = []
-    for rel in LOCAL_PATH_FILES:
-        path = Path(root) / rel
-        if not path.is_file():
+    if tracked is None:
+        out.append("yerel yol kapısı: `git ls-files` okunamadı — izlenen dosyalar taranamadı, yeşil SAYILMAZ")
+        tracked = []
+    for idx, rel in enumerate(sorted(set(tracked) | set(LOCAL_PATH_FILES)), 1):
+        path = root / rel
+        # Dosya ADI kalıp taşıyorsa adı yankılamayız: yalnız sıra numarası yazılır.
+        shown_name = f"<ad kalıbı #{idx}>" if LOCAL_NAME_RE.search(rel) else rel
+        try:
+            if path.is_symlink():
+                data = os.readlink(path).encode("utf-8", errors="replace")  # git'e giren şey: hedef yol metni
+            elif path.is_file():
+                data = path.read_bytes()
+            else:
+                data = b""
+        except OSError:
+            data = b""
+        if b"\0" in data[:8192]:
+            data = b""  # ikili dosya
+        # Yalnız "\n" böler (splitlines \x0c, \x85, U+2028'de de böler; satır numarası editörle kayardı).
+        hits = {i: len(LOCAL_PATH_RE.findall(line))
+                for i, line in enumerate(data.decode("utf-8", errors="replace").split("\n"), 1)
+                if LOCAL_PATH_RE.search(line)}
+        if shown_name != rel and not hits:
+            hits = {0: 1}  # yalnız ad sızıntısı: satır yok, 1 kalıp
+        if not hits:
             continue
-        n = len(LOCAL_PATH_RE.findall(path.read_text(encoding="utf-8", errors="replace")))
-        if n:
-            out.append(f"{rel}: {n} yerel yol (ev dizini; /Users/, /home/ ya da C:\\Users\\) — üretilmiş dosya yol "
-                       f"taşıyamaz; üreticiyle yeniden üret: {LOCAL_PATH_HINT}")
+        lines, n = sorted(hits), sum(hits.values())
+        shown = ",".join(str(i) for i in lines[:LOCAL_PATH_SHOW]) + ("…" if len(lines) > LOCAL_PATH_SHOW else "")
+        out.append(f"{shown_name}:{shown}: {n} yerel yol (ev dizini kalıbı) — izlenen dosya yol taşıyamaz; "
+                   f"yer tutucu/göreli yol yaz; üretilmiş dosyaysa üreticiyle yeniden üret "
+                   f"(rust JSON: {LOCAL_PATH_HINT})")
     return out
 
 

@@ -3,13 +3,20 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../app_locale.dart';
+import '../../app_translation_catalog.dart' show AppTranslationsDelegate;
 import '../../app_theme.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../account_connection.dart';
+import '../../course/ear_review_schedule.dart';
+import '../../course/ear_weak_points.dart';
+import '../../course/ear_weak_points_store.dart';
+import '../../course/rust_ear_review_scheduler.dart';
 import '../../course_access.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../ostinato_release_policy.dart';
+import '../../screens/settings_copy.dart';
 import '../../tuner/tuner_check_memory.dart';
 import '../../ui_copy.dart';
 import '../camera/camera_lesson.dart';
@@ -17,6 +24,8 @@ import '../camera/camera_lesson_copy.dart';
 import '../setup/latency_calibration.dart';
 import '../setup/setup_profile_store.dart';
 import '../setup/setup_wizard_screen.dart';
+import 'ear_review_due.dart';
+import 'ear_weak_points_card.dart';
 import 'practice_loop_screen.dart';
 import 'practice_outcome.dart';
 import 'practice_progress_store.dart';
@@ -34,6 +43,9 @@ import 'v1_paywall_copy.dart';
 /// open module every lesson is open. Independently of that module gate,
 /// lessons outside the free scope (`ostinatoV1FreeStages`) open only through
 /// the paid-access guard; titles, chips and progress stay readable.
+/// Satır/modül odak halkası köşesi (OST-098 r2).
+final _tileRadius = OstinatoRadius.all(OstinatoRadius.lg);
+
 class V1PracticeListScreen extends StatefulWidget {
   const V1PracticeListScreen({
     super.key,
@@ -50,7 +62,17 @@ class V1PracticeListScreen extends StatefulWidget {
     this.course = 'gtr',
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.listenTryFixRepeat = ostinatoListenTryFixRepeatOpen,
+    this.weakPointsStoreFactory,
+    this.earReviewScheduler,
   });
+
+  /// OST-080: the device-only ear record behind the "tricky exercises" card
+  /// (ear course only); tests pass a store on a temporary directory.
+  final EarWeakPointsStore Function(String? accountId)? weakPointsStoreFactory;
+
+  /// OST-080: orders those weak points by recall probability (FSRS in Rust);
+  /// null = the shared Rust-backed scheduler. Any failure keeps today's order.
+  final EarReviewScheduler? earReviewScheduler;
 
   /// OST-P0-06: forwarded to every practice screen (release policy flag).
   final bool listenTryFixRepeat;
@@ -100,14 +122,67 @@ typedef _Progress = (
   Map<String, V1LessonCheck> checks,
 );
 
+typedef _WeakCard = (List<EarWeakPoint> points, Set<String> due);
+
 class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   late Future<V1CourseCatalog> _catalog =
       widget.catalog ?? V1CourseCatalog.load(course: widget.course);
   bool get _ear => widget.course == 'ear';
+
+  /// YENİ-13: the course's language file opens when the course opens.
+  @override
+  void initState() {
+    super.initState();
+    AppTranslationsDelegate.ensureCourse(widget.course).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
   V1PracticeProgress? _progress;
   V1LessonChecks? _checks;
   String? _accountId;
   Future<_Progress>? _state;
+
+  /// OST-080: the ear course's weak points (empty = no card). Never read for
+  /// another course; any read problem is simply "no card".
+  Future<_WeakCard>? _weak;
+
+  /// The weak points and (OST-080 dilim 3) which of them are due again,
+  /// returned together so a stale load can never mix with a newer one. The
+  /// scheduler is time-bounded: a stuck one costs the note and the ranking,
+  /// never the card.
+  Future<_WeakCard> _loadWeak() async {
+    const _WeakCard none = (<EarWeakPoint>[], <String>{});
+    if (!_ear) return none;
+    try {
+      final catalog = await _catalog;
+      final store =
+          widget.weakPointsStoreFactory?.call(_accountId) ??
+          EarWeakPointsStore(accountUserId: _accountId);
+      final scheduler = BoundedEarReviewScheduler(
+        widget.earReviewScheduler ?? defaultEarReviewScheduler,
+      );
+      final points = await store.weakPoints(
+        knownLessonIds: {for (final l in catalog.lessons) l.id},
+        scheduler: scheduler,
+      );
+      // Which of those lessons are due again; any problem is "no note".
+      try {
+        final due = await earDueLessonIds(
+          points,
+          await store.load(),
+          scheduler,
+          DateTime.now(),
+        );
+        return (points, due);
+      } on Object {
+        return (points, const <String>{});
+      }
+    } on Object {
+      return none;
+    }
+  }
+
   late final SetupProfileStore _setup =
       widget.setupStore ?? FileSetupProfileStore.device;
   late Future<SetupProfile> _profile = _loadProfile();
@@ -116,9 +191,47 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       _setup.load().catchError((Object _) => SetupProfile.empty);
 
   Future<_Progress> _loadState() async {
-    final records = _progress!.load();
-    final checks = _checks!.load();
-    return (await records, await checks);
+    // OST-131: both futures are observed together; a failure of the second
+    // one while the first is still pending must not become an unhandled
+    // error. The first failure surfaces with its own type and stack.
+    final _Progress loaded;
+    try {
+      loaded = await (_progress!.load(), _checks!.load()).wait;
+    } on ParallelWaitError<Object?, Object?> catch (e) {
+      final errors = e.errors as (AsyncError?, AsyncError?);
+      final first = (errors.$1 ?? errors.$2)!;
+      Error.throwWithStackTrace(first.error, first.stackTrace);
+    }
+    // OST-270: a file written by a NEWER app is not damage; it gets its own
+    // notice (queued first) and the "damaged" text is never used for it.
+    if (V1ProgressNewerSchemaNotice.takePending()) _announceNewerSchema();
+    if (V1ProgressQuarantineNotice.takePending()) _announceQuarantine();
+    return loaded;
+  }
+
+  /// OST-270: says progress is not saved in this version (long enough to read).
+  void _announceNewerSchema() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 10),
+          content: Text(uiText(context, SettingsCopy.progressNewerVersion)),
+        ),
+      );
+    });
+  }
+
+  /// One notice per quarantine event (the damaged file stays on the device).
+  void _announceQuarantine() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+        SnackBar(
+          content: Text(uiText(context, SettingsCopy.progressQuarantined)),
+        ),
+      );
+    });
   }
 
   Future<void> _openSetup() async {
@@ -148,6 +261,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
           widget.checksFactory?.call(id) ??
           V1LessonCheckStore(accountUserId: id);
       _state = _loadState();
+      _weak = _loadWeak();
       if (widget.startNext && !_startedNext) {
         _startedNext = true;
         unawaited(_openNext());
@@ -178,14 +292,16 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   Future<void> _openNext() async {
     final state = await _courseState();
     if (!mounted || state == null) return;
-    final next = state.next;
+    final next = state.startNext;
     if (next != null) await _open(state.catalog, next);
   }
 
   void _reload() {
     final next = _loadState();
+    final weak = _loadWeak();
     setState(() {
       _state = next;
+      _weak = weak;
     });
   }
 
@@ -239,14 +355,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
 
   /// Returns whether the learner asked for the next lesson.
   Future<bool> _openPractice(V1Lesson lesson, bool hasNext) async {
-    // "Choose a lesson → setup → play": the wizard comes first until it has
-    // been gone through once (every step done or skipped).
-    final visited = (await _profile).visited;
-    if (!mounted) return false;
-    if (!visited) {
-      await _openSetup();
-      if (!mounted) return false;
-    }
+    // YENİ-20: no wizard in front of the first measured lesson. Setup stays
+    // reachable inside the lesson (PracticeLoopScreen's own setup entry) and
+    // from the list's setup line; defaults apply until then.
     final progress = _progress!;
     final exit = await Navigator.of(context).push<PracticeExit>(
       MaterialPageRoute(
@@ -299,6 +410,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                         );
                         setState(() {
                           _catalog = next;
+                          _weak = _loadWeak();
                         });
                       },
                       child: Text(localized(context, 'Retry', 'Yeniden dene')),
@@ -308,7 +420,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               );
             }
             if (!catalogSnap.hasData) {
-              return const Center(child: CircularProgressIndicator());
+              return const Center(child: OstinatoBusy());
             }
             final catalog = catalogSnap.data!;
             return FutureBuilder<_Progress>(
@@ -317,7 +429,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                 // A reload keeps the previous data on screen (no flash).
                 if (snap.connectionState != ConnectionState.done &&
                     !snap.hasData) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const Center(child: OstinatoBusy());
                 }
                 final (records, checks) =
                     snap.data ??
@@ -326,7 +438,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                       const <String, V1LessonCheck>{},
                     );
                 final state = V1CourseState(catalog, records, checks);
-                final next = state.next;
+                final next = state.startNext;
                 final nextUnit = next?.unitId;
                 if (nextUnit != null) _expanded.add(nextUnit);
                 return ListView(
@@ -359,7 +471,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                       uiText(
                         context,
                         _ear ? V1CourseCopy.earIntro : V1CourseCopy.intro,
-                        values: {'v0': catalog.lessons.length},
+                        values: V1CourseCopy.introValues(catalog),
                       ),
                       style: hankenText(size: 13, height: 1.45),
                     ),
@@ -382,12 +494,36 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
                           values: {'v0': v1FreeLevel(widget.course)},
                         ),
                         key: const Key('v1-course-free-scope'),
-                        style: monoText(size: 10.5),
+                        style: monoText(size: 12),
                       ),
                     ],
                     const SizedBox(height: 12),
                     _setupCard(context),
                     const SizedBox(height: 8),
+                    FutureBuilder<_WeakCard>(
+                      future: _weak,
+                      builder: (context, weakSnap) {
+                        final points =
+                            weakSnap.data?.$1 ?? const <EarWeakPoint>[];
+                        if (points.isEmpty) return const SizedBox.shrink();
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: EarWeakPointsCard(
+                            points: points,
+                            dueLessonIds: weakSnap.data!.$2,
+                            titleOf: (id) =>
+                                catalog.lesson(id)?.lesson.title.of(context) ??
+                                id,
+                            onPractice: (id) {
+                              final lesson = catalog.lesson(id);
+                              if (lesson != null) {
+                                unawaited(_open(catalog, lesson));
+                              }
+                            },
+                          ),
+                        );
+                      },
+                    ),
                     if (catalog.lessons.isEmpty)
                       Text(
                         localized(
@@ -449,7 +585,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               V1CourseCopy.levelProgress,
               values: {'v0': done, 'v1': total},
             ),
-            style: monoText(size: 10.5),
+            style: monoText(size: 12),
           ),
         ],
       ),
@@ -510,7 +646,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         padding: EdgeInsets.zero,
         child: Theme(
           data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-          child: ExpansionTile(
+          // Halka yalnız modül BAŞLIĞINI sarar; içindeki ders odaklıyken
+          // modül halkası yanmaz (iç içe iki halka yok).
+          child: _UnitTile(
             key: PageStorageKey('v1-course-unit-${unit.id}'),
             initiallyExpanded: expanded || _expanded.contains(unit.id),
             onExpansionChanged: (open) =>
@@ -647,67 +785,70 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     // membership page, so the paid scope is reachable before the checkpoints
     // (App Review); after that the module gate applies as usual.
     final previewPaid = !open && paid;
-    return ListTile(
-      key: Key('v1-practice-${lesson.id}'),
-      enabled: open || previewPaid,
-      leading: Icon(switch (status) {
-        V1LessonStatus.completed ||
-        V1LessonStatus.tuned ||
-        V1LessonStatus.testPassed => Icons.check_circle,
-        V1LessonStatus.passed => Icons.check_circle_outline,
-        V1LessonStatus.selfReported ||
-        V1LessonStatus.drillPassed ||
-        V1LessonStatus.heldSelfReported => Icons.task_alt,
-        V1LessonStatus.locked => Icons.lock_outline,
-        V1LessonStatus.held => Icons.pause_circle_outline,
-        _ =>
-          lesson.availability == V1LessonAvailability.measured
-              ? Icons.play_circle_outline
-              : Icons.menu_book_outlined,
-      }),
-      title: Text(lesson.lesson.title.of(context)),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            uiText(context, _chip(lesson)),
-            key: Key('v1-course-chip-${lesson.id}'),
-            style: hankenText(
-              size: 11.5,
-              color: lesson.availability == V1LessonAvailability.measured
-                  ? palette.success
-                  : palette.textMuted,
-            ),
-          ),
-          Text(
-            _status(context, lesson, status, record),
-            key: Key('v1-course-status-${lesson.id}'),
-            style: monoText(),
-          ),
-        ],
-      ),
-      // The suggested next lesson ("Start next lesson" rule); the others in
-      // an open module stay tappable. A paid lesson also carries its
-      // membership mark.
-      trailing: switch ((isNext, paid)) {
-        (true, true) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.end,
+    return FocusRing(
+      borderRadius: _tileRadius,
+      child: ListTile(
+        key: Key('v1-practice-${lesson.id}'),
+        enabled: open || previewPaid,
+        leading: Icon(switch (status) {
+          V1LessonStatus.completed ||
+          V1LessonStatus.tuned ||
+          V1LessonStatus.testPassed => Icons.check_circle,
+          V1LessonStatus.passed => Icons.check_circle_outline,
+          V1LessonStatus.selfReported ||
+          V1LessonStatus.drillPassed ||
+          V1LessonStatus.heldSelfReported => Icons.task_alt,
+          V1LessonStatus.locked => Icons.lock_outline,
+          V1LessonStatus.held => Icons.pause_circle_outline,
+          _ =>
+            lesson.availability == V1LessonAvailability.measured
+                ? Icons.play_circle_outline
+                : Icons.menu_book_outlined,
+        }),
+        title: Text(lesson.lesson.title.of(context)),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _nextChip(context, lesson),
-            const SizedBox(height: 4),
-            _membershipMark(context, lesson.id),
+            Text(
+              uiText(context, _chip(lesson)),
+              key: Key('v1-course-chip-${lesson.id}'),
+              style: hankenText(
+                size: 12,
+                color: lesson.availability == V1LessonAvailability.measured
+                    ? palette.success
+                    : palette.textMuted,
+              ),
+            ),
+            Text(
+              _status(context, lesson, status, record),
+              key: Key('v1-course-status-${lesson.id}'),
+              style: monoText(),
+            ),
           ],
         ),
-        (true, false) => _nextChip(context, lesson),
-        (false, true) => _membershipMark(context, lesson.id),
-        (false, false) => null,
-      },
-      onTap: open
-          ? () => unawaited(_open(state.catalog, lesson))
-          : previewPaid
-          ? () => unawaited(_previewPaid(lesson))
-          : null,
+        // The suggested next lesson ("Start next lesson" rule); the others in
+        // an open module stay tappable. A paid lesson also carries its
+        // membership mark.
+        trailing: switch ((isNext, paid)) {
+          (true, true) => Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _nextChip(context, lesson),
+              const SizedBox(height: 4),
+              _membershipMark(context, lesson.id),
+            ],
+          ),
+          (true, false) => _nextChip(context, lesson),
+          (false, true) => _membershipMark(context, lesson.id),
+          (false, false) => null,
+        },
+        onTap: open
+            ? () => unawaited(_open(state.catalog, lesson))
+            : previewPaid
+            ? () => unawaited(_previewPaid(lesson))
+            : null,
+      ),
     );
   }
 
@@ -736,7 +877,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         const SizedBox(width: 3),
         Text(
           uiText(context, V1PaywallCopy.membershipMark),
-          style: monoText(size: 10, color: palette.textMuted),
+          style: monoText(size: 12, color: palette.textMuted),
         ),
       ],
     );
@@ -813,15 +954,96 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             );
       return GlassCard(
         padding: EdgeInsets.zero,
-        child: ListTile(
-          key: const Key('v1-practice-setup'),
-          leading: const Icon(Icons.tune),
-          title: Text(localized(context, 'Setup', 'Kurulum')),
-          subtitle: Text(line, key: const Key('v1-practice-setup-status')),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => unawaited(_openSetup()),
+        child: FocusRing(
+          borderRadius: _tileRadius,
+          child: ListTile(
+            key: const Key('v1-practice-setup'),
+            leading: const Icon(Icons.tune),
+            title: Text(localized(context, 'Setup', 'Kurulum')),
+            subtitle: Text(line, key: const Key('v1-practice-setup-status')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => unawaited(_openSetup()),
+          ),
         ),
       );
     },
   );
+}
+
+/// Modül kartı: açılır başlık + dersler. [FocusRing] yalnız BAŞLIĞI sarar;
+/// gövdedeki ders odaklıyken modül halkası yanmaz (`ExpansionTile` başlığı
+/// dışarıdan sarılamadığı için aynı davranış burada kurulur).
+class _UnitTile extends StatefulWidget {
+  const _UnitTile({
+    super.key,
+    required this.initiallyExpanded,
+    required this.onExpansionChanged,
+    required this.leading,
+    required this.title,
+    required this.subtitle,
+    required this.children,
+  });
+
+  final bool initiallyExpanded;
+  final ValueChanged<bool> onExpansionChanged;
+  final Widget leading;
+  final Widget title;
+  final Widget subtitle;
+  final List<Widget> children;
+
+  @override
+  State<_UnitTile> createState() => _UnitTileState();
+}
+
+class _UnitTileState extends State<_UnitTile> {
+  late bool _open = widget.initiallyExpanded;
+
+  @override
+  void initState() {
+    super.initState();
+    // ExpansionTile ile aynı: kullanıcının seçimi PageStorage'dan okunur.
+    final saved = PageStorage.maybeOf(context)?.readState(context);
+    if (saved is bool) _open = saved;
+  }
+
+  void _toggle() {
+    setState(() => _open = !_open);
+    PageStorage.maybeOf(context)?.writeState(context, _open);
+    widget.onExpansionChanged(_open);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = MaterialLocalizations.of(context);
+    // ExpansionTile ile aynı: açıkken başlık ve ikonlar primary renk.
+    final accent = _open ? Theme.of(context).colorScheme.primary : null;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FocusRing(
+          borderRadius: _tileRadius,
+          child: Semantics(
+            expanded: _open,
+            onTapHint: _open
+                ? loc.expandedIconTapHint
+                : loc.collapsedIconTapHint,
+            child: ListTile(
+              textColor: accent,
+              iconColor: accent,
+              leading: widget.leading,
+              title: widget.title,
+              subtitle: widget.subtitle,
+              trailing: AnimatedRotation(
+                turns: _open ? 0.5 : 0,
+                duration: motionDuration(context, OstinatoMotion.base),
+                child: const Icon(Icons.expand_more),
+              ),
+              onTap: _toggle,
+            ),
+          ),
+        ),
+        if (_open) Column(children: widget.children),
+      ],
+    );
+  }
 }

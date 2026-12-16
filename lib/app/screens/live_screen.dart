@@ -122,19 +122,25 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
     // didChangeDependencies()'e taşındı.
     if (widget.skipCountdown) {
       _elapsed.start();
-    } else {
-      _countdownTimer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
-        if (!mounted) return;
-        setState(() {
-          _countdown--;
-          if (_countdown <= 0) {
-            _counting = false;
-            _elapsed.start();
-            t.cancel();
-          }
-        });
-      });
     }
+    // Geri sayım zamanlayıcısı didChangeDependencies()'te kurulur: süre
+    // `MediaQuery.accessibleNavigationOf` (context) okur.
+  }
+
+  /// Ekran okuyucu / anahtar gezinmesi açıkken 3 sn yetmez: 8 sn.
+  void _startCountdown() {
+    _countdown = MediaQuery.accessibleNavigationOf(context) ? 8 : 3;
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (Timer t) {
+      if (!mounted) return;
+      setState(() {
+        _countdown--;
+        if (_countdown <= 0) {
+          _counting = false;
+          _elapsed.start();
+          t.cancel();
+        }
+      });
+    });
   }
 
   @override
@@ -142,6 +148,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
     super.didChangeDependencies();
     if (_contextReady) return;
     _contextReady = true;
+    if (!widget.skipCountdown) _startCountdown();
     _accountUserId = AccountScope.maybeOf(context)?.currentUserId;
 
     final ContentRepositoryScope scope = ContentRepositoryScope.of(context);
@@ -402,9 +409,9 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                       _cueVisible &&
                       _defaultCueTreatment == CueTreatment.rare &&
                       _state is Measuring)
-                    Positioned(
-                      left: 16,
-                      right: 16,
+                    PositionedDirectional(
+                      start: 16,
+                      end: 16,
                       top: 16,
                       child: _CueAPanel(
                         text: _cueTextFor((_state as Measuring).trunkTiltDeg)!,
@@ -502,12 +509,15 @@ class _MeasuringFigure extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  Text(
-                    '${localized(context, 'TEACHERS', 'EĞİTMENLER')} ${appDecimal(context, contract.bandLowDeg, 1)}–'
-                    '${appDecimal(context, contract.bandHighDeg, 1)}° · '
-                    'N=${contract.teacherCount}',
-                    style: monoText(size: 9.5, letterSpacing: .09),
+                  Flexible(
+                    child: Text(
+                      '${localized(context, 'TEACHERS', 'EĞİTMENLER')} ${appDecimal(context, contract.bandLowDeg, 1)}–'
+                      '${appDecimal(context, contract.bandHighDeg, 1)}° · '
+                      'N=${contract.teacherCount}',
+                      style: monoText(size: 12, letterSpacing: .09),
+                    ),
                   ),
+                  const SizedBox(width: 8),
                   Text(
                     '${appDecimal(context, state.trunkTiltDeg.abs(), 1)}°',
                     key: const Key('live-tilt-label'),
@@ -534,7 +544,7 @@ class _MeasuringFigure extends StatelessWidget {
                   'Puan yok. Çubuk eğitmen aralığını, işaret seni gösterir.',
                 ),
                 style: hankenText(
-                  size: 11.5,
+                  size: 12,
                   color: OstinatoPalette.of(context).textMuted,
                 ),
               ),
@@ -783,8 +793,10 @@ class _NoticeCard extends StatelessWidget {
         null,
       ),
     };
+    // SingleChildScrollView: 3,0x yazı ölçeğinde başlık + gövde kalan yüksekliği
+    // aşar (360×640'ta 246 px); sığarken ortalı kalır, sığmazsa kaydırılır.
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           key: Key(key),

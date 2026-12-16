@@ -1,0 +1,50 @@
+{
+  "$about": "YENI-21: copy of the microphone health screen (lib/app/practice/setup/mic_health_copy.dart). EN+TR source pairs; ids via tool/build_message_ids.py; all 14 catalogs carry them. The rescue hints on that screen are the hearing-hints.json texts and the setup warnings are the setup wizard's; nothing is repeated here. Neutral, no numbers, no verdict.",
+  "messages": [
+    {
+      "id": "title",
+      "en": "Microphone health",
+      "tr": "Mikrofon sağlığı"
+    },
+    {
+      "id": "intro",
+      "en": "What I can see about your microphone right now, and what usually helps when I can't hear you.",
+      "tr": "Şu an mikrofonun hakkında gördüklerim ve seni duyamadığımda genellikle neyin işe yaradığı."
+    },
+    {
+      "id": "nowHeading",
+      "en": "Right now",
+      "tr": "Şu an"
+    },
+    {
+      "id": "permissionOn",
+      "en": "Microphone access is on.",
+      "tr": "Mikrofon erişimi açık."
+    },
+    {
+      "id": "permissionUnknown",
+      "en": "I can't tell whether microphone access is on.",
+      "tr": "Mikrofon erişiminin açık olup olmadığını göremiyorum."
+    },
+    {
+      "id": "nothingDetected",
+      "en": "I did not detect anything unusual in the microphone settings.",
+      "tr": "Mikrofon ayarlarında olağan dışı bir şey görmedim."
+    },
+    {
+      "id": "tipsHeading",
+      "en": "If I can't hear you",
+      "tr": "Seni duyamadığımda"
+    },
+    {
+      "id": "settingsUnreadable",
+      "en": "I couldn't read the microphone settings.",
+      "tr": "Mikrofon ayarlarını okuyamadım."
+    },
+    {
+      "id": "permissionRestricted",
+      "en": "Microphone access is restricted on this device.",
+      "tr": "Bu cihazda mikrofon erişimi kısıtlı."
+    }
+  ]
+}

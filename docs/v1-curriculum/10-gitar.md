@@ -11,9 +11,9 @@
 
 ---
 
-## S1 — Temel (40)
+## S1 — Temel (49)
 
-### M01 Çalgı, duruş ve akort / Instrument, posture and tuning (8)
+### M01 Çalgı, duruş ve akort / Instrument, posture and tuning (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -25,8 +25,12 @@
 | gtr-s1-m01-06 | One clear sound / Tek temiz ses | Açık teli temiz çalar ve susturur | 12 açık tel notası rastgele E2–E4 · serbest tempo | M | A2 | — | R: j.start.pluck |
 | gtr-s1-m01-07 | Fret without squeezing / Sıkmadan perde bas | Perde arkasına yakın, az baskıyla temiz nota çıkarır | C4 D4 (2. tel) F4 G4 (1. tel), 12 nota · serbest | M | A2 | — | R: j.start.fret |
 | gtr-s1-m01-08 | Healthy practice habits / Sağlıklı çalışma alışkanlıkları | Isınma, mola ve ağrı/yorgunluk ayrımını uygular | 3 dk ısınma: 1-2-3-4 kromatik tek tel ♩=50 · tamamla | M | A2 | G2 | — |
+| gtr-s1-m01-09 | Caring for the guitar / Gitarın bakımı | Gitarın günlük bakım adımlarını sıraya koyar. | Ekranda 5 bakım adımını doğru sıraya koy. | D | A0 | — | — |
+| gtr-s1-m01-10 | Tuning peg direction / Burgu yönü | Burgu çevirmenin sesi hangi yöne götürdüğünü söyler. | Ekranda 8 soruyu yanıtla: her burgu çevirişini daha tiz ya da daha pes sesle eşleştir. | D | A0 | — | — |
+| gtr-s1-m01-11 | Open strings and the first fret / Açık teller ve 1. perde | Açık telleri ve 1. perdedeki notaları klavye şemasında adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli her notayı adlandır. | D | A0 | — | — |
+| gtr-s1-m01-12 | Fifth-fret names / 5. perde adları | 6.–2. tellerde 4. ve 5. perdedeki notaları adlandırır ve hangilerinin açık telle aynı olduğunu görür. | Klavye şemasında 8 soruyu cevapla: 4. ya da 5. perdedeki işaretli her notayı adlandır. | D | A0 | — | — |
 
-### M02 Tek notalar ve tab / Single notes and TAB (10)
+### M02 Tek notalar ve tab / Single notes and TAB (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -40,8 +44,10 @@
 | gtr-s1-m02-08 | Crossing strings / Tel geçişi | Komşu teller arasında kesintisiz geçer | D3 E3 F3 G3 A3 G3 F3 E3 · ♩=60→70 | M | A2+A3 | — | — |
 | gtr-s1-m02-09 | A four-bar melody / Dört ölçülük melodi | 1.–3. tellerde özgün melodiyi çalar | Özgün 4 ölçü, C4 çevresi · ♩=60→70 | M | A2+A3 | — | — |
 | gtr-s1-m02-10 | Eight-bar note study / Sekiz ölçülük nota çalışması | Altı telin notalarını tek parçada birleştirir | Özgün 8 ölçü, tüm teller · ♩=72 · geçiş | M! | A2+A3 | — | R: j.notes.note_checkpoint |
+| gtr-s1-m02-11 | TAB number or note name / Tab sayısı mı nota adı mı | Tab perde sayısını nota adından ayırt eder. | Ekranda 8 soruyu yanıtla: her öğe bir tab sayısı mı, nota adı mı? | D | A0 | — | — |
+| gtr-s1-m02-12 | Neck map: strings 4 to 1 / Sap haritası: 4.–1. teller | 4.–1. tellerde 3. perdeye kadar doğal notaları adlandırır ve sapta bulur. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı söylenen notanın yerine dokun. | D | A0 | — | — |
 
-### M03 Ritim I / Rhythm I (10)
+### M03 Ritim I / Rhythm I (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -55,8 +61,10 @@
 | gtr-s1-m03-08 | The tempo ladder / Tempo merdiveni | Bir riff'i adım adım hızlandırır | gtr-s1-m02-07 riff'i ♩=60, 65, 70, 75, 80 | M | A2+A3 | KL | — |
 | gtr-s1-m03-09 | Ties and held notes / Bağlar ve uzatmalar | Bağlı notayı sayarak tutar | 4 ölçü bağlı ritim, B3 · ♩=60 | M | A2+A3 | KL | V: j.reading.rests_ties |
 | gtr-s1-m03-10 | Rhythm checkpoint / Ritim geçişi | Dörtlük, sekizlik ve susu tek parçada okur | Özgün 8 ölçü karışık ritim · ♩=72 · geçiş | M! | A2+A3 | KL | — |
+| gtr-s1-m03-11 | Tempo words, Largo to Allegro / Tempo sözcükleri, Largo'dan Allegro'ya | Beş tempo sözcüğünü hızlarıyla eşleştirir. | Ekranda 8 soruyu yanıtla: her tempo sözcüğünü hızıyla eşleştir. | D | A0 | — | — |
+| gtr-s1-m03-12 | Open strings of the rhythm studies / Ritim çalışmalarının açık telleri | Ritim çalışmalarının kullandığı açık 5., 4. ve 3. telleri adlandırır. | Klavye şemasında 8 soruyu cevapla: saymadan önce işaretli her açık teli adlandır. | D | A0 | — | — |
 
-### M04 İlk akorlar / First chords (11)
+### M04 İlk akorlar / First chords (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -71,6 +79,7 @@
 | gtr-s1-m04-09 | Am–E and C–Am changes / Am–E ve C–Am geçişleri | Sabit parmak fikrini uygular | Her biri 60 sn ≥12 | M | A3+A4 | — | — |
 | gtr-s1-m04-10 | Strumming chords on the beat / Vuruşta akor çalmak | Dörtlük aşağı vuruşla akor değiştirir | Em–Am–D–G, her akor 1 ölçü · ♩=50→60 | M | A3+A4 | KL | — |
 | gtr-s1-m04-11 | Four-chord loop / Dört akorlu döngü | Dört akorluk döngüyü zamanında çalar | G–D–Em–C, 8 ölçü · ♩=60→70 · geçiş | M! | A3+A4 | SE | R: j.chords.four_chord_loop |
+| gtr-s1-m04-12 | Name the chord diagram / Akor şemasını adlandır | Em, Am ve D akorlarını şemalarından adlandırır. | Ekranda 8 soruyu yanıtla: her şemada gösterilen akorun adını söyle. | D | A0 | — | — |
 
 ### S1 seviye testi
 
@@ -80,7 +89,7 @@
 
 ---
 
-## S2 — Akıcılık (60)
+## S2 — Akıcılık (66)
 
 ### M05 Akor geçişleri / Chord changes (13)
 
@@ -100,7 +109,7 @@
 | gtr-s2-m05-12 | The change ladder / Geçiş merdiveni | Aynı geçişi tempo artırarak korur | G–Em, ♩=60→90 (+5) | M | A3+A4 | KL | — |
 | gtr-s2-m05-13 | Changes checkpoint / Geçiş kontrol noktası | Sekiz akoru 16 ölçüde zamanında değiştirir | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE | — |
 
-### M06 Ritim II: sekizlik ve aşağı-yukarı / Rhythm II: eighths and down-up (13)
+### M06 Ritim II: sekizlik ve aşağı-yukarı / Rhythm II: eighths and down-up (14)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -117,8 +126,9 @@
 | gtr-s2-m06-11 | Sixteen-bar accompaniment / On altı ölçülük eşlik | Uzun eşliği kesintisiz sürdürür | Özgün 16 ölçü · ♩=70→76 | M | A3+A4 | SE | R: j.strum.accompaniment |
 | gtr-s2-m06-12 | Strumming in six-eight / 6/8'de vuruş | 6/8'i iki büyük vuruşla hisseder | Am–E · ♩.=40→50 | M | A3+A4 | SE | — |
 | gtr-s2-m06-13 | Rhythm II checkpoint / Ritim II geçişi | İki kalıbı geçişlerle birleştirir | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE | — |
+| gtr-s2-m06-14 | Strum arrows to pattern names / Vuruş okları ve kalıp adları | Vuruş oklarını kalıp adlarıyla eşleştirir. | Ekranda 8 soruyu yanıtla: her vuruş oku dizisini kalıp adıyla eşleştir. | D | A0 | — | — |
 
-### M07 Yeni akorlar / New chords (10)
+### M07 Yeni akorlar / New chords (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -132,8 +142,10 @@
 | gtr-s2-m07-08 | Reading a chord chart / Akor çizelgesi okuma | Tekrar ve 1./2. son işaretlerini izler | D: 4 soru + 8 ölçü çizelge · ♩=70 | D+M | A3+A4 | SE | — |
 | gtr-s2-m07-09 | Capo basics / Kapo temeli | Kapoyla tonu taşır | Kapo 2, G-şekli → sesli A; sesli tona göre doğrulama | M | A1+A4 | — | — |
 | gtr-s2-m07-10 | New chords checkpoint / Yeni akorlar geçişi | Yeni akorları ilerlemede kullanır | E7–A7–D7–Fmaj7 özgün 8 ölçü · ♩=72 · geçiş | M! | A3+A4 | SE | — |
+| gtr-s2-m07-11 | Sus, 7th and add9 symbols / Sus, 7 ve add9 simgeleri | Akor simgesindeki sus, 7 ve add9'u okur. | Ekranda 8 soruyu yanıtla: her akor simgesini sus, yedili ya da add9 ile eşleştir. | D | A0 | — | — |
+| gtr-s2-m07-12 | Spelling dominant 7th chords / Dominant yedili akorların notaları | E7, A7, D7 ve B7'yi akor simgesinden nota nota yazar. | Ekranda 6 soruyu yanıtla: her dominant yedili akorun dört notasını seç. | D | A0 | — | — |
 
-### M08 Kromatik ve parmak bağımsızlığı / Chromatic and finger independence (10)
+### M08 Kromatik ve parmak bağımsızlığı / Chromatic and finger independence (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -147,8 +159,10 @@
 | gtr-s2-m08-08 | Speed ladder method / Hız merdiveni yöntemi | Temizliği koruyarak hızlanır | Kromatik ♩=60→90 (+5) | M | A2+A3 | KL, G2 | — |
 | gtr-s2-m08-09 | Hand care and stretch limits / El bakımı ve esneme sınırları | Ağrı/yorgunluk ayrımını ve molayı uygular | 2 dk gevşeme rutini; kontrol listesi | Ö | A0 | —, G2 | — |
 | gtr-s2-m08-10 | Chromatic checkpoint / Kromatik geçişi | Kromatik çıkış-inişi altı telde çalar | 1–4. perde, 6 tel çıkış-iniş · ♩=80 sekizlik · geçiş | M! | A2+A3 | KL | — |
+| gtr-s2-m08-11 | Chromatic names: strings 6 and 5 / Kromatik adlar: 6. ve 5. teller | 6. ve 5. tellerde açık telden 4. perdeye kromatik notaları adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
+| gtr-s2-m08-12 | Chromatic names: strings 4 to 1 / Kromatik adlar: 4.–1. teller | 4.–1. tellerde açık telden 4. perdeye kromatik notaları adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
 
-### M09 Klavye, gam ve kulak / Fretboard, scale and ear (13)
+### M09 Klavye, gam ve kulak / Fretboard, scale and ear (14)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -165,6 +179,7 @@
 | gtr-s2-m09-11 | A minor pentatonic, open position / Açık pozisyonda La minör pentatonik | Açık pozisyonda pentatoniği çalar | E2→G4 çıkış-iniş · ♩=60→70 | M | A2+A3 | — | R: j.melody.a_minor_pent |
 | gtr-s2-m09-12 | Original eight-bar melody / Özgün sekiz ölçülük melodi | Melodik cümleyi dinamikle çalar | Özgün 8 ölçü · ♩=70→76 | M | A2+A3 | SE | R: j.melody.melody_capstone |
 | gtr-s2-m09-13 | Fretboard checkpoint / Klavye geçişi | Okuma ve kulaktan çalmayı birleştirir | 8 ölçü okuma ♩=76 + 3 motif kulaktan · geçiş | M! | A2+A3 | — | — |
+| gtr-s2-m09-14 | Natural notes on strings 4 and 3 / 4. ve 3. telde doğal notalar | 4. ve 3. teldeki doğal notaları adlandırır. | Ekranda 8 soruyu yanıtla: 4. ya da 3. telde işaretli doğal notanın adını söyle. | D | A0 | — | — |
 
 ### S2 seviye testi
 
@@ -174,7 +189,7 @@
 
 ---
 
-## S3 — Stiller (60)
+## S3 — Stiller (62)
 
 ### M10 Power chord ve palm mute / Power chords and palm mute (12)
 
@@ -227,7 +242,7 @@
 | gtr-s3-m12-11 | Carulli: a short Andantino / Carulli: kısa bir Andantino | Kamu malı bir öğrenci parçasını çalar | Carulli Op. 241'den seçme (8–16 ölçü) · ♩=60 | M | A2+A3 | — | — |
 | gtr-s3-m12-12 | Sixteen-bar fingerstyle piece / On altı ölçülük parmak stili parça | Kalıp, bas ve melodiyi birleştirir | Özgün 16 ölçü · ♩=66 · geçiş | M! | A2+A3 | — | R: j.fingerstyle.finger_arrangement |
 
-### M13 12-bar blues ve shuffle / 12-bar blues and shuffle (11)
+### M13 12-bar blues ve shuffle / 12-bar blues and shuffle (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -242,8 +257,9 @@
 | gtr-s3-m13-09 | Twelve-bar call and response / On iki ölçüde soru cevap | Eşlikle soru-cevap doğaçlar | 12 ölçü · ♩=80 | M | A2+A3 | SE | R: j.intermediate.blues_improv |
 | gtr-s3-m13-10 | Slow blues in twelve-eight / 12/8'de yavaş blues | 12/8 hissini korur | 12 ölçü · ♩.=50 | M | A3+A4 | SE | — |
 | gtr-s3-m13-11 | Blues checkpoint / Blues geçişi | Eşlik ve lead'i bir chorus'ta birleştirir | 12 ölçü eşlik + 12 ölçü lead · ♩=90 shuffle · geçiş | M! | A2+A3+A4 | SE | V: j.independent.melody_final |
+| gtr-s3-m13-12 | Twelve bars in E / E'de on iki ölçü | E'deki 12 ölçülük blues'ta herhangi bir ölçünün akorunu ve üç akor satırını söyler. | Ekranda 6 soruyu yanıtla: numaralı ölçünün akorunu söyle ya da numaralı satırın akor dizisini seç. | D | A0 | — | — |
 
-### M14 7'li akorlar ve armoni / Seventh chords and harmony (12)
+### M14 7'li akorlar ve armoni / Seventh chords and harmony (13)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -259,6 +275,7 @@
 | gtr-s3-m14-10 | Bass walks between chords / Akorlar arası bas yürüyüşü | Akorları bas geçişiyle bağlar | G–Em–C–D bas yürüyüşü · ♩=70 | M | A2+A4 | — | — |
 | gtr-s3-m14-11 | Build an introduction and ending / Giriş ve bitiş kur | Bir ilerlemeye giriş ve bitiş ekler | Özgün 4+4 ölçü · ♩=70 | M | A3+A4 | SE | R: j.independent.arrange |
 | gtr-s3-m14-12 | Harmony checkpoint / Armoni geçişi | 7'li ilerlemeyi ve kapo görevini çalar | Özgün 16 ölçü ♩=80 + kapo görevi · geçiş | M! | A3+A4 | SE | — |
+| gtr-s3-m14-13 | Triad quality of ii, iii, vii in a major key / Majör tonda ii, iii ve vii'nin rengi | ii, iii ve vii üçlülerinin rengini söyler. | Ekranda 8 soruyu yanıtla: ii, iii ya da vii üzerindeki üçlü minör mü, eksik mi? | D | A0 | — | — |
 
 ### S3 seviye testi
 
@@ -268,9 +285,9 @@
 
 ---
 
-## S4 — Barre, gam, okuma ve kollar (80 yazılan / 61 öğrenci yolu)
+## S4 — Barre, gam, okuma ve kollar (86 yazılan / 61 öğrenci yolu)
 
-### M15 Barre: E-şekli / Barre: E shape (11)
+### M15 Barre: E-şekli / Barre: E shape (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -285,8 +302,9 @@
 | gtr-s4-m15-09 | Partial barres / Kısmi barre'lar | Üst 3–4 telde kısmi barre kullanır | F, G, A (üst 4 tel) ×4 | M | A4 | — | — |
 | gtr-s4-m15-10 | A barre progression / Barre'lı ilerleme | Açık ve barre akoru karıştırır | F–Am–Gm–C 8 ölçü · ♩=70 | M | A3+A4 | SE | — |
 | gtr-s4-m15-11 | E-shape checkpoint / E-şekli geçişi | E-şekli barre'ı ilerlemede akıcı kullanır | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE, G2 | — |
+| gtr-s4-m15-12 | E-shape chord tones / E şeklinin akor notaları | F, G, A ve B köklü E şekli barre akorlarının üç notasını, majör ve minör olarak söyler. | Ekranda 6 soruyu yanıtla: F, Gm, A ya da Bm gibi bir barre akoru simgesinin üç notasını seç. | D | A0 | — | — |
 
-### M16 Barre: A-şekli / Barre: A shape (11)
+### M16 Barre: A-şekli / Barre: A shape (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -301,8 +319,9 @@
 | gtr-s4-m16-09 | Staccato barre accents / Kesik barre vurguları | Barre'ı bırakıp kesik vurgu yapar | 2 ve 4'te kesik akor, sus anında enerji düşüşü · ♩=80 | M | A3 | KL | — |
 | gtr-s4-m16-10 | Transposing with barre shapes / Barre şekilleriyle transpozisyon | İlerlemeyi barre ile yeni tona taşır | I–vi–IV–V üç tonda · ♩=70 | M | A3+A4 | SE | — |
 | gtr-s4-m16-11 | A-shape checkpoint / A-şekli geçişi | İki şekli ilerlemede karıştırır | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE, G2 | — |
+| gtr-s4-m16-12 | Chords I, IV and V in four keys / Dört tonda I, IV ve V akorları | C, D, F ve G majörde I, IV ve V akorlarını söyler. | Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen rakamının işaret ettiği akoru seç. | D | A0 | — | — |
 
-### M17 Majör gam ve pozisyonlar / Major scale and positions (10)
+### M17 Majör gam ve pozisyonlar / Major scale and positions (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -316,8 +335,10 @@
 | gtr-s4-m17-08 | Link two pentatonic areas / İki pentatonik bölgeyi bağla | İki pozisyonu kaydırarak bağlar | Am pentatonik 1→2. pozisyon · ♩=70 | M | A2+A3 | — | R: j.intermediate.pentatonic_link |
 | gtr-s4-m17-09 | A melody in position / Pozisyonda melodi | Pozisyondan çıkmadan melodi çalar | Özgün 8 ölçü · ♩=70 | M | A2+A3 | SE | — |
 | gtr-s4-m17-10 | Major-scale checkpoint / Majör gam geçişi | İki oktav gam ve sekansı çalar | G majör 2 oktav ♩=80 sekizlik + üçlü sekans · geçiş | M! | A2+A3 | KL | — |
+| gtr-s4-m17-11 | Degrees on strings 6 and 5 / 6. ve 5. tellerde dereceler | 6. ve 5. tellerde işaretli bir notanın Sol ve Do majör gamındaki derecesini söyler. | Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. | D | A0 | — | — |
+| gtr-s4-m17-12 | Degrees in D and A / Re ve La majörde dereceler | 4. ve 3. tellerde işaretli bir notanın Re ve La majör gamındaki derecesini söyler. | Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. | D | A0 | — | — |
 
-### M18 Nota okuma: 1. pozisyon / Reading in first position (10)
+### M18 Nota okuma: 1. pozisyon / Reading in first position (12)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -331,6 +352,8 @@
 | gtr-s4-m18-08 | Sight-reading strategy / Deşifre stratejisi | Tara-say-durma stratejisini uygular | 4 görülmemiş 4 ölçü · ♩=60 | M | A2+A3 | KL | — |
 | gtr-s4-m18-09 | Read and revise a short score / Kısa notayı oku ve düzelt | Nota sonuçlarından tek düzeltme seçip tekrar ölçer | 8 ölçü, ikinci denemede "farklı nota" sayısı azalır | M | A2+A3 | — | V: j.reading.reading_checkpoint |
 | gtr-s4-m18-10 | Sight-reading checkpoint / Deşifre geçişi | Görülmemiş 8 ölçüyü okur | Görülmemiş 8 ölçü · ♩=66 · geçiş | M! | A2+A3 | KL | — |
+| gtr-s4-m18-11 | Key signature names / Donanımdan ton adı | En çok üç diyezli bir donanımdan majör tonu söyler. | Portede 8 soruyu yanıtla: donanımdan majör tonun adını söyle. | D | A0 | — | — |
+| gtr-s4-m18-12 | Natural notes in first position / İlk pozisyonda doğal notalar | İlk pozisyonda, 0–3. perdelerde altı telin doğal notalarını söyler. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
 
 ### M19A Kol A: Akustik / Fingerstyle — Track A: Acoustic / Fingerstyle (18)
 

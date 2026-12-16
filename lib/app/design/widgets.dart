@@ -1,9 +1,13 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show BoxParentData, RenderShiftedBox;
 
 import 'ostinato_theme.dart';
+import 'ostinato_tokens.dart';
 import '../app_theme.dart';
+
+export 'busy.dart';
 
 /// Camsı/yarı-saydam kart — Ostinato'nun malzeme imzası (Lissom'un mat kili
 /// DEĞİL). FLAG #25: kart başına BackdropFilter YOK; kart yarı saydam düz
@@ -14,8 +18,8 @@ class GlassCard extends StatelessWidget {
   /// Elle kopyalanan bir zemin, temanın rengi değişince sessizce bayatlar
   /// ve kapı ölçmediği bir pikseli ölçmeye devam eder.
   static const List<Color> defaultGradient = <Color>[
-    Color(0xEBFFFFFF),
-    Color(0x8FFFFFFF),
+    OstinatoColors.glassStart,
+    OstinatoColors.glassEnd,
   ];
 
   const GlassCard({
@@ -28,7 +32,7 @@ class GlassCard extends StatelessWidget {
 
   final Widget child;
   final List<Color>? gradientColors;
-  final EdgeInsets padding;
+  final EdgeInsetsGeometry padding;
   final double borderRadius;
 
   @override
@@ -41,8 +45,8 @@ class GlassCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: radius,
           gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+            begin: AlignmentDirectional.topStart,
+            end: AlignmentDirectional.bottomEnd,
             colors:
                 gradientColors ??
                 [
@@ -78,7 +82,7 @@ class SkeletonFigurePainter extends CustomPainter {
     this.bandHighDeg,
     this.bandColor,
     this.markerDeg,
-    this.markerColor = const Color(0x662A2533),
+    this.markerColor = OstinatoColors.inkMarker,
     this.dim = false,
   });
 
@@ -108,7 +112,7 @@ class SkeletonFigurePainter extends CustomPainter {
 
     if (bandLowDeg != null && bandHighDeg != null) {
       final Paint wedge = Paint()
-        ..color = bandColor ?? const Color(0x332A2533)
+        ..color = bandColor ?? OstinatoColors.inkWedge
         ..style = PaintingStyle.fill;
       final Path path = Path()..moveTo(_hipMid.dx, _hipMid.dy);
       final Offset p1 = _angle(bandLowDeg!, 150);
@@ -282,7 +286,7 @@ class HorizontalBandTrack extends StatelessWidget {
                 ),
               ),
               Positioned(
-                left: x(lowDeg),
+                left: x(lowDeg), // fiziksel-yön: ölçek ekseni soldan sağa
                 top: 0,
                 bottom: 0,
                 width: (x(highDeg) - x(lowDeg)).clamp(2, c.maxWidth),
@@ -296,6 +300,7 @@ class HorizontalBandTrack extends StatelessWidget {
               if (youDeg != null)
                 Positioned(
                   key: const Key('you-marker'),
+                  // fiziksel-yön: ölçek ekseni soldan sağa
                   left: (x(youDeg!) - 1.5).clamp(0, c.maxWidth - 3),
                   top: -4,
                   bottom: -4,
@@ -338,51 +343,54 @@ class GlassIconButton extends StatelessWidget {
             _ => icon,
           }
         : icon;
-    return SizedBox(
-      width: 48,
-      height: 48,
-      child: Tooltip(
-        message: label,
-        excludeFromSemantics: true,
-        child: IconButton(
-          onPressed: onTap,
-          iconSize: 38,
-          padding: EdgeInsets.zero,
-          visualDensity: VisualDensity.standard,
-          constraints: const BoxConstraints.tightFor(width: 48, height: 48),
-          style: const ButtonStyle(
-            minimumSize: WidgetStatePropertyAll(Size(48, 48)),
-            maximumSize: WidgetStatePropertyAll(Size(48, 48)),
-            padding: WidgetStatePropertyAll(EdgeInsets.zero),
+    return FocusRing(
+      borderRadius: OstinatoRadius.all(OstinatoRadius.lg),
+      child: SizedBox(
+        width: 48,
+        height: 48,
+        child: Tooltip(
+          message: label,
+          excludeFromSemantics: true,
+          child: IconButton(
+            onPressed: onTap,
+            iconSize: 38,
+            padding: EdgeInsets.zero,
             visualDensity: VisualDensity.standard,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
-          // IconButton owns the single tap/focus/disabled semantics action.
-          // Only its label is contributed here; the glyph is decorative.
-          icon: Semantics(
-            label: label,
-            excludeSemantics: true,
-            child: SizedBox(
-              width: 38,
-              height: 38,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: onTap == null
-                      ? OstinatoPalette.of(context).disabledBackground
-                      : OstinatoPalette.of(context).controlSurface,
-                  borderRadius: BorderRadius.circular(13),
-                  border: Border.all(
-                    color: OstinatoPalette.of(context).controlBorder,
+            constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+            style: const ButtonStyle(
+              minimumSize: WidgetStatePropertyAll(Size(48, 48)),
+              maximumSize: WidgetStatePropertyAll(Size(48, 48)),
+              padding: WidgetStatePropertyAll(EdgeInsets.zero),
+              visualDensity: VisualDensity.standard,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            // IconButton owns the single tap/focus/disabled semantics action.
+            // Only its label is contributed here; the glyph is decorative.
+            icon: Semantics(
+              label: label,
+              excludeSemantics: true,
+              child: SizedBox(
+                width: 38,
+                height: 38,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: onTap == null
+                        ? OstinatoPalette.of(context).disabledBackground
+                        : OstinatoPalette.of(context).controlSurface,
+                    borderRadius: BorderRadius.circular(13),
+                    border: Border.all(
+                      color: OstinatoPalette.of(context).controlBorder,
+                    ),
                   ),
-                ),
-                child: Center(
-                  child: Text(
-                    glyph,
-                    style: hankenText(
-                      size: 17,
-                      color: onTap == null
-                          ? OstinatoPalette.of(context).disabledForeground
-                          : OstinatoPalette.of(context).inkSoft,
+                  child: Center(
+                    child: Text(
+                      glyph,
+                      style: hankenText(
+                        size: 17,
+                        color: onTap == null
+                            ? OstinatoPalette.of(context).disabledForeground
+                            : OstinatoPalette.of(context).inkSoft,
+                      ),
                     ),
                   ),
                 ),
@@ -415,13 +423,167 @@ class NavCardInkWell extends StatelessWidget {
   Widget build(BuildContext context) => MergeSemantics(
     child: Semantics(
       button: true,
-      child: InkWell(
+      child: FocusRing(
         borderRadius: borderRadius,
-        onTap: onTap,
-        child: child,
+        child: InkWell(borderRadius: borderRadius, onTap: onTap, child: child),
       ),
     ),
   );
+}
+
+/// Klavye odağı halkası (OST-098, DEN-AE-14): altındaki odaklanabilir öğe
+/// (örn. `InkWell`) klavyeyle odak alınca 3 px'lik `focus` renkli halka çizer.
+/// Temanın `focusColor`ı (α .18) tek başına ≥ 3:1 vermez; halka onu tamamlar.
+///
+/// Yalnız klavye/uzaktan gezinme kipinde (`FocusHighlightMode.traditional`)
+/// görünür: dokunmayla halka çıkmaz. Yerleşimi değiştirmez (ön plan dekorasyonu,
+/// kenar içeride çizilir); odak sırasına katılmaz (`skipTraversal`).
+class FocusRing extends StatefulWidget {
+  const FocusRing({super.key, required this.child, this.borderRadius});
+
+  final Widget child;
+  final BorderRadius? borderRadius;
+
+  @override
+  State<FocusRing> createState() => _FocusRingState();
+}
+
+class _FocusRingState extends State<FocusRing> {
+  bool _focused = false;
+  bool _keyboard =
+      FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+
+  @override
+  void initState() {
+    super.initState();
+    FocusManager.instance.addHighlightModeListener(_modeChanged);
+  }
+
+  @override
+  void dispose() {
+    FocusManager.instance.removeHighlightModeListener(_modeChanged);
+    super.dispose();
+  }
+
+  void _modeChanged(FocusHighlightMode mode) {
+    if (!mounted) return;
+    setState(() => _keyboard = mode == FocusHighlightMode.traditional);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final show = _focused && _keyboard;
+    return Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
+      // Anlamsal ağaca ek `focusable` katmanı koymaz (InkWell'inki geçerli).
+      includeSemantics: false,
+      onFocusChange: (focused) {
+        if (mounted) setState(() => _focused = focused);
+      },
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          borderRadius: widget.borderRadius,
+          border: show
+              ? Border.all(color: OstinatoPalette.of(context).focus, width: 3)
+              : null,
+        ),
+        child: widget.child,
+      ),
+    );
+  }
+}
+
+/// OST-274: odak halkası komşu metni örtmesin. [FocusRing] 3 px'i öğenin
+/// İÇİNDE çizer; öğe kenarında içerik 0 px'teyse halka ilk/son harfi örter.
+/// Çözüm yalnız YATAY ve yerleşimi kaydırmaz: `FocusBleed(child: FocusRing(
+/// child: InkWell(child: FocusBleed.inset(içerik))))` — öğe (InkWell + halka)
+/// sağa ve sola [extent] px dışa büyür, içerik [extent] px dolguyla AYNI piksel
+/// konumunda kalır. Halka hâlâ öğenin içindedir (D5 ölçüsü aynı); metinle halka
+/// iç kenarı arası `extent − 3` px olur.
+///
+/// Kendi boyutu çocuğun boyutundan yatayda 2 × [extent] küçüktür: üst öğe için
+/// düzen eskisiyle aynıdır. Dokunma alanı eski dikdörtgenle aynıdır (dışa taşan
+/// bant dokunmaya katılmaz, yani küçülme de büyüme de yok); anlam (semantics)
+/// dikdörtgeni yatayda en çok 2 × [extent] genişler. Dikeyde hiçbir şey
+/// değişmez (satırlar bitişik; dikey taşma komşunun üstüne biner). Çizim
+/// kırpılmaz: taşan bant için üst öğede en az [extent] px boşluk bulunmalıdır.
+class FocusBleed extends StatelessWidget {
+  const FocusBleed({super.key, required this.child});
+
+  final Widget child;
+
+  /// Taşma payı: halka (3 px) + ≥ 2 px boşluk.
+  static const double extent = 5;
+
+  /// [FocusBleed] içindeki öğenin (`InkWell`) çocuğuna yatay dolgu: içerik
+  /// eski konumunda kalır.
+  static Widget inset(Widget content) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: extent),
+    child: content,
+  );
+
+  @override
+  Widget build(BuildContext context) => _FocusBleedBox(child: child);
+}
+
+class _FocusBleedBox extends SingleChildRenderObjectWidget {
+  const _FocusBleedBox({required super.child});
+
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderFocusBleed();
+}
+
+class _RenderFocusBleed extends RenderShiftedBox {
+  _RenderFocusBleed() : super(null);
+
+  static const double _b = FocusBleed.extent;
+
+  /// Çocuğa verilen kısıt: yatayda 2 × [FocusBleed.extent] geniş, dikeyde aynı.
+  static BoxConstraints _inner(BoxConstraints c) => BoxConstraints(
+    minWidth: c.minWidth + 2 * _b,
+    maxWidth: c.hasBoundedWidth ? c.maxWidth + 2 * _b : double.infinity,
+    minHeight: c.minHeight,
+    maxHeight: c.maxHeight,
+  );
+
+  @override
+  void performLayout() {
+    final c = constraints;
+    final child = this.child!;
+    child.layout(_inner(c), parentUsesSize: true);
+    size = c.constrain(Size(child.size.width - 2 * _b, child.size.height));
+    (child.parentData! as BoxParentData).offset = const Offset(-_b, 0);
+  }
+
+  @override
+  double computeMinIntrinsicWidth(double height) =>
+      math.max(0, (child?.getMinIntrinsicWidth(height) ?? 0) - 2 * _b);
+
+  @override
+  double computeMaxIntrinsicWidth(double height) =>
+      math.max(0, (child?.getMaxIntrinsicWidth(height) ?? 0) - 2 * _b);
+
+  @override
+  double computeMinIntrinsicHeight(double width) =>
+      child?.getMinIntrinsicHeight(width + 2 * _b) ?? 0;
+
+  @override
+  double computeMaxIntrinsicHeight(double width) =>
+      child?.getMaxIntrinsicHeight(width + 2 * _b) ?? 0;
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) {
+    final s = child!.getDryLayout(_inner(constraints));
+    return constraints.constrain(Size(s.width - 2 * _b, s.height));
+  }
+
+  @override
+  double? computeDryBaseline(
+    BoxConstraints constraints,
+    TextBaseline baseline,
+  ) => child?.getDryBaseline(_inner(constraints), baseline);
 }
 
 /// Birincil eylem düğmesi — koyu, tam-genişlik.

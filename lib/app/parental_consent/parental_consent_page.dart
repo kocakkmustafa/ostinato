@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
 
+import '../design/busy.dart';
+import '../sensitive_screen/sensitive_screen_guard.dart';
 import '../ui_copy.dart';
 import 'parental_consent_controller.dart';
 import 'parental_consent_copy.dart';
@@ -107,8 +109,7 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
     };
     final now = widget.clock();
     final children = <Widget>[
-      if (phase == ConsentPhase.loading || _c.busy)
-        const LinearProgressIndicator(),
+      if (phase == ConsentPhase.loading || _c.busy) const OstinatoBusyBar(),
       if (phase == ConsentPhase.needParentEmail ||
           phase == ConsentPhase.expired ||
           phase == ConsentPhase.pending) ...[
@@ -200,10 +201,17 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
         Text(noticeText, key: const ValueKey('consent-notice')),
       ],
     ];
-    return Scaffold(
-      appBar: AppBar(title: Text(t(MotionAccountString.accountTitle))),
-      body: SafeArea(
-        child: ListView(padding: const EdgeInsets.all(16), children: children),
+    // OST-203: veli e-postası ve şifre alanları son uygulamalar görüntüsünde
+    // görünmez.
+    return SensitiveScreenGuard(
+      child: Scaffold(
+        appBar: AppBar(title: Text(t(MotionAccountString.accountTitle))),
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: children,
+          ),
+        ),
       ),
     );
   }

@@ -62,8 +62,8 @@ abstract final class FirstMinutesCopy {
     'Her el biraz farklı vurur. Bu normal.',
   );
   static const UiCopy beatUnavailable = (
-    'The beat cannot play right now, so I cannot follow your taps.',
-    'Ritim şu an çalamıyor, bu yüzden dokunuşlarını takip edemiyorum.',
+    'The beat cannot play right now, so I cannot follow your taps. Stop other audio and try again.',
+    'Ritim şu an çalamıyor, bu yüzden dokunuşlarını takip edemiyorum. Diğer sesleri durdurup yeniden dene.',
   );
   static const UiCopy tryAgain = ('Try again', 'Tekrar dene');
 
@@ -103,8 +103,8 @@ abstract final class FirstMinutesCopy {
     'İkinci denemen daha çok değişti; yeni bir kalıpta bu doğal.',
   );
   static const UiCopy compareNone = (
-    'I could not compare the two tries this time.',
-    'Bu sefer iki denemeyi karşılaştıramadım.',
+    'I could not compare the two tries this time. Try again whenever you like.',
+    'Bu sefer iki denemeyi karşılaştıramadım. İstediğin zaman tekrar deneyebilirsin.',
   );
   static const UiCopy listenTry1 = ('Listen to try 1', '1. denemeyi dinle');
   static const UiCopy listenTry2 = ('Listen to try 2', '2. denemeyi dinle');
@@ -148,7 +148,7 @@ abstract final class FirstMinutesCopy {
   );
   static const UiCopy back = ('Back', 'Geri');
 
-  static const List<UiCopy> all = <UiCopy>[
+  static const List<UiCopy> all = [
     choiceTitle,
     choiceHint,
     tapTitle,
@@ -210,5 +210,5 @@ abstract final class StageIntroCopy {
   );
   static const UiCopy dismiss = ('Got it', 'Anladım');
 
-  static const List<UiCopy> all = <UiCopy>[title, body, dismiss];
+  static const List<UiCopy> all = [title, body, dismiss];
 }

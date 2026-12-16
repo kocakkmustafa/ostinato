@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../app_locale.dart';
 import '../content.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../onboarding_store.dart';
 import '../ostinato_release_policy.dart';
@@ -12,6 +13,10 @@ import '../ui_copy.dart';
 import 'v1_home_copy.dart';
 
 /// İlk açılış — UI-BRIEF §2.1'den TÜRETİLDİ (icat edilmedi).
+///
+/// YENİ-20: karşılama TEK perde. Kapsam ve sensör perdeleri kalktı; mikrofon
+/// izni ilk dinlemede istenir (`MicPermissionGate`), kurulum adımları ders
+/// içinde erişilir. Aşağıdaki gerekçeler perde sayısı dışında geçerlidir.
 ///
 /// Brief dört adım tarif eder (O1 karşılama · O2 çalgı seçimi · O3 izinler ·
 /// O4 yaş/vasi). Bu ekran ÜÇ taşır ve ikisini bilerek başka türlü çözer:
@@ -65,29 +70,6 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  final PageController _pages = PageController();
-  int _index = 0;
-
-  static const int _stepCount = 3;
-
-  @override
-  void dispose() {
-    _pages.dispose();
-    super.dispose();
-  }
-
-  void _next() {
-    if (_index < _stepCount - 1) {
-      _pages.animateToPage(
-        _index + 1,
-        duration: const Duration(milliseconds: 320),
-        curve: Curves.easeOutCubic,
-      );
-    } else {
-      _finish();
-    }
-  }
-
   Future<void> _finish() async {
     await widget.store.markComplete();
     if (!mounted) return;
@@ -101,7 +83,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       body: DecoratedBox(
         decoration: BoxDecoration(
           gradient: RadialGradient(
-            center: Alignment(-0.7, -1),
+            center: AlignmentDirectional(-0.7, -1),
             radius: 1.2,
             colors: <Color>[
               OstinatoPalette.of(context).voice.chip.withValues(alpha: .55),
@@ -112,33 +94,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
         child: SafeArea(
           child: Column(
             children: <Widget>[
-              const SizedBox(height: 12),
-              _MetronomeProgress(index: _index, count: _stepCount),
-              Expanded(
-                child: PageView(
-                  controller: _pages,
-                  onPageChanged: (int i) => setState(() => _index = i),
-                  children: <Widget>[
-                    const _WelcomeStep(),
-                    const _ScopeStep(),
-                    const _SensorsStep(),
-                  ],
-                ),
-              ),
+              const SizedBox(height: OstinatoSpace.md),
+              const Expanded(child: _WelcomeStep()),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 6, 20, 18),
                 child: PrimaryButton(
                   key: const Key('onboarding-primary'),
-                  label: _index == _stepCount - 1
-                      ? (widget.stageHomeOpen
-                            ? localized(context, 'Start', 'Başlat')
-                            : localized(
-                                context,
-                                'Open the library',
-                                'Kütüphaneyi aç',
-                              ))
-                      : localized(context, 'Continue', 'Devam et'),
-                  onPressed: _next,
+                  label: widget.stageHomeOpen
+                      ? localized(context, 'Start', 'Başlat')
+                      : localized(
+                          context,
+                          'Open the library',
+                          'Kütüphaneyi aç',
+                        ),
+                  onPressed: _finish,
                 ),
               ),
             ],
@@ -147,45 +116,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ),
     );
   }
-}
-
-/// Metronomik ilerleme — üç kısa dikey çubuk, aktif olan uzun. Sayı
-/// göstermez: bu bir ölçüm değil, bir konum.
-class _MetronomeProgress extends StatelessWidget {
-  const _MetronomeProgress({required this.index, required this.count});
-  final int index;
-  final int count;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    label: localized(
-      context,
-      "Step {v0} of {v1}",
-      "{v0} / {v1} adım",
-      values: {"v0": index + 1, "v1": count},
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: <Widget>[
-        for (int i = 0; i < count; i++) ...<Widget>[
-          if (i > 0) const SizedBox(width: 7),
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 280),
-            curve: Curves.easeOutCubic,
-            width: 3,
-            height: i == index ? 18 : 9,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(3),
-              color: i <= index
-                  ? OstinatoPalette.of(context).ink
-                  : OstinatoPalette.of(context).divider,
-            ),
-          ),
-        ],
-      ],
-    ),
-  );
 }
 
 /// Ortak sayfa iskeleti — içerik HER ZAMAN kaydırılabilir.
@@ -282,95 +212,10 @@ class _WelcomeStep extends StatelessWidget {
           ),
         ),
       ),
-    ],
-  );
-}
-
-class _ScopeStep extends StatelessWidget {
-  const _ScopeStep();
-
-  @override
-  Widget build(BuildContext context) => _Step(
-    children: <Widget>[
-      kicker(localized(context, 'What is here', 'İçerik')),
-      const SizedBox(height: 10),
-      Text(
-        uiText(context, V1HomeCopy.scopeTitle),
-        key: const Key('onboarding-scope-title'),
-        style: hankenText(size: 28, weight: FontWeight.w600, height: 1.12),
-      ),
-      const SizedBox(height: 14),
-      _FactRow(
-        key: const Key('onboarding-fact-practice'),
-        value: '♩',
-        label: uiText(context, V1HomeCopy.scopePractice),
-      ),
-      if (ostinatoEarTrainingOpen)
-        _FactRow(
-          key: const Key('onboarding-fact-ear'),
-          value: '♪',
-          label: uiText(context, V1HomeCopy.scopeEar),
-        ),
-      _FactRow(
-        key: const Key('onboarding-fact-setup'),
-        value: '◎',
-        label: uiText(context, V1HomeCopy.scopeSetup),
-      ),
-      _FactRow(
-        key: const Key('onboarding-fact-streak'),
-        value: '↻',
-        label: uiText(context, V1HomeCopy.scopeStreak),
-      ),
-    ],
-  );
-}
-
-class _FactRow extends StatelessWidget {
-  const _FactRow({super.key, required this.value, required this.label});
-  final String value;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 14),
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        SizedBox(
-          width: 42,
-          child: Text(
-            value,
-            style: hankenText(size: 26, weight: FontWeight.w600, height: 1),
-          ),
-        ),
-        const SizedBox(width: 10),
-        // Expanded ŞART: sayı sabit genişlikte, etiket gerçek metinle
-        // uzuyor. Bu satır sınıfı bu kod tabanında daha önce taştı
-        // (`library_screen.dart` başlığı, `live_screen.dart` başlığı).
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.only(top: 3),
-            child: Text(
-              label,
-              style: hankenText(
-                size: 13.5,
-                height: 1.5,
-                color: OstinatoPalette.of(context).textBody,
-              ),
-            ),
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-class _SensorsStep extends StatelessWidget {
-  const _SensorsStep();
-
-  @override
-  Widget build(BuildContext context) => _Step(
-    children: <Widget>[
+      // YENİ-20: the data and wellness statements stay on the one welcome
+      // page (scrolling, no extra tap); permission itself is asked in the
+      // first measured lesson.
+      const SizedBox(height: 22),
       kicker(
         localized(context, 'Sensors and your data', 'Sensörler ve verileriniz'),
       ),

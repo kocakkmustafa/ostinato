@@ -13,8 +13,10 @@ final class AccountDataOperations {
 
   static _DirectoryOperations _owner(Directory directory) =>
       _directories.putIfAbsent(
-        directory.absolute.uri.normalizePath().toFilePath()
-            .replaceAll(RegExp(r'/+'), '/'),
+        directory.absolute.uri.normalizePath().toFilePath().replaceAll(
+          RegExp(r'/+'),
+          '/',
+        ),
         _DirectoryOperations.new,
       );
 
@@ -45,6 +47,7 @@ final class AccountDataOperations {
   static Future<void> delete(
     Directory directory, {
     Future<void>? beforeErase,
+    Future<void> Function()? beforeDirectoryDelete,
   }) {
     final owner = _owner(directory)..retired = true;
     final existing = owner.eraseAttempt;
@@ -55,16 +58,23 @@ final class AccountDataOperations {
     final attempt = _EraseAttempt();
     owner.eraseAttempt = attempt;
     final prerequisite = _ErasePrerequisite(beforeErase);
-    owner.queue.run(() async {
-      await prerequisite.wait();
-      if (await directory.exists()) await directory.delete(recursive: true);
-    }).then<void>(
-      (_) => attempt.completion.complete(),
-      onError: (Object error, StackTrace stack) {
-        attempt.failed = true;
-        attempt.completion.completeError(error, stack);
-      },
-    );
+    owner.queue
+        .run(() async {
+          await prerequisite.wait();
+          // Root-level personal files (OST-044): same queue, same attempt Future.
+          // They go BEFORE the account directory: a deleted directory is no
+          // longer listed by localAccountIds, so a receipt replay could not
+          // finish a cleanup that a crash cut off. The callback never throws.
+          await beforeDirectoryDelete?.call();
+          if (await directory.exists()) await directory.delete(recursive: true);
+        })
+        .then<void>(
+          (_) => attempt.completion.complete(),
+          onError: (Object error, StackTrace stack) {
+            attempt.failed = true;
+            attempt.completion.completeError(error, stack);
+          },
+        );
     return attempt.future;
   }
 }

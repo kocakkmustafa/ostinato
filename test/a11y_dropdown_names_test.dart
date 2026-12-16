@@ -16,18 +16,14 @@ import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 
 import 'support/labeled_control_guideline.dart';
-import 'support/language_kicker_contrast_exemption.dart';
 import 'support/localized_widget_ready.dart';
 
-/// Tek düğüm muafiyeti (ekran düzeyi skip YOK): yalnız `ayarlar-tam [tr]/dark`
-/// × `metin-kontrast` kombinasyonunda `textContrastGuideline` yerine
-/// [LanguageKickerExemptContrastGuideline] koşar; o yalnız anlamsal etiketi tam
-/// "DİL" olan düğümü atlar, ekranın öbür metinleri aynı eşikle denetlenir.
-/// Gerekçe: örnekleyici bu etikette (9,5 dp, 3 harf, gradyan cam zemin) 1,12
-/// buldu; gerçek renklerden oran 9,11 (koyu) / 8,44 (açık) ≥ 4,5 (aşağıdaki
-/// `dil etiketi gerçek renk oranı` testleri). GEÇİCİ: OST-192 (örnekleyici
-/// kusuru) kapanınca bu sabit ve destek dosyası silinir.
-const String _languageKickerExemptId = 'ayarlar-tam [tr]/dark/metin-kontrast';
+// OST-251: "DİL" başlığı için muafiyet YOK. Başlığın anlamsal düğümü eskiden
+// kartın tüm genişliğini kaplıyordu (Column.stretch); 9,5 dp'lik 3 harf o kutuda
+// çok az piksel tuttuğundan örnekleyici iki "mod"u da zemin tonu buluyordu
+// (1,12). Başlık kendi genişliğine sarıldı (settings_screen.dart); kapı tüm
+// kimliklerde düz `textContrastGuideline`dır. Gerçek renk oranı ayrıca aşağıdaki
+// `dil etiketi gerçek renk oranı` testleriyle denetlenir.
 
 final class _MemoryPrefs implements AppLocalePreferences {
   String? tag;
@@ -126,27 +122,13 @@ void main() {
     for (final lang in const ['en', 'tr']) {
       for (final g in guidelines.entries) {
         final id = 'ayarlar-tam [$lang]/${b.name}/${g.key}';
-        final narrowExempt = id == _languageKickerExemptId;
-        testWidgets(
-          '$id${narrowExempt ? ' [DİL etiketi muaf, OST-192]' : ''}',
-          (t) async {
-            final handle = t.ensureSemantics();
-            await _pumpSettings(t, repo: repo, cue: cue, lang: lang, b: b);
-            expect(
-              find.byKey(const Key('app-language-select')),
-              findsOneWidget,
-            );
-            await expectLater(
-              t,
-              meetsGuideline(
-                narrowExempt
-                    ? const LanguageKickerExemptContrastGuideline()
-                    : g.value(),
-              ),
-            );
-            handle.dispose();
-          },
-        );
+        testWidgets(id, (t) async {
+          final handle = t.ensureSemantics();
+          await _pumpSettings(t, repo: repo, cue: cue, lang: lang, b: b);
+          expect(find.byKey(const Key('app-language-select')), findsOneWidget);
+          await expectLater(t, meetsGuideline(g.value()));
+          handle.dispose();
+        });
       }
     }
   }

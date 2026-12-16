@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale_preferences.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/app_message_ids.dart';
+import 'support/l10n_union.dart';
 
 void main() {
   test(
@@ -407,11 +408,54 @@ void main() {
 
   test('all fourteen packaged catalogs retain every exact source contract', () {
     expect(ostinatoSupportedLocales, hasLength(14));
-    expect(appMessageIds, hasLength(12066));
+    // 12066 on main; OST-016 PR-2: +3 (welcomeBody twice: the first PR-2
+    // wording stays as an orphan, then the final one; homeIntro once). The
+    // old pairs stay as orphans because tool/build_message_ids.py only adds;
+    // 12071 on main (OST-195 added 2); OST-137 (--prune --clusters A)
+    // removed 348 ids no source spells out (11723); OST-131 adds 7 settings
+    // reset/quarantine ids (11730); OST-137 (--prune --clusters D) removes 26
+    // older-version ids (11730 - 26 = 11704); OST-230 adds 2 (refundGuide,
+    // refundLink): 11704 + 2 = 11706; OST-080 adds the 5 ear weak-point card
+    // pairs (EarWeakPointsCopy; commit 815f2651): 11706 + 5 = 11711;
+    // OST-270 adds 1 (SettingsCopy.progressNewerVersion, the "newer version
+    // wrote your progress" notice): 11711 + 1 = 11712; OST-279 PR-1
+    // (--prune --clusters A --ids-file tool/ost279/dilim-1.ids.json) removes
+    // 335 ids no source spells out: 11712 - 335 = 11377; OST-077 adds 1
+    // (MembershipCopy.validUntil, "valid until {date}"): 11377 + 1 = 11378.
+    // OST-279 slice 2: 101 more ids whose old text was removed with its source
+    // (tool/ost279/dilim-2.ids.json): 11378 - 101 + 11 (YENI-11 ornek ders) = 11288.
+    // OST-279 slice 3: 1 more cluster-A orphan id (tool/ost279/dilim-3.ids.json;
+    // 2 ids stay: pinned by tools/test_l10n_p1_g_terim_ja_zh.py): 11288 - 1 = 11287.
+    // YENI-14: 10 pilot lessons add 100 new text pairs: 11287 + 100 - 2 + 1 = 11386.
+    // YENI-59 adds 1 (V1CourseCopy.taskDrillClosed): 11386 + 1 = 11387.
+    // YENI-55 prunes the 12 remaining cluster-A orphans (2 were pinned by the
+    // OST-103 ja guard, 10 left from the 2026-11-15 neutralisation): 11387 - 12 = 11375.
+    // YENI-20 prunes 4 orphans of the single welcome page (3 "What's inside"
+    // rows, "Step {v0} of {v1}"): 11375 - 4 = 11371.
+    // YENI-21 + OST-151 add 8 (MicHealthCopy x 7, HearingHintCopy.micMode):
+    // 11371 + 8 = 11379. The review round replaces the micMode text (Voice
+    // Isolation only: one id out, one in) and adds 2 (settings unreadable,
+    // permission restricted): 11379 + 2 = 11381.
+    // YENI-25: 4 guitar S1 lessons (M01 +2, M02 +1, M03 +1) add 43 text pairs: 11371 + 43 = 11414.
+    // YENI-25 wave 2: 3 guitar S2 lessons (M07 +1, M08 +2) add 32 text pairs: 11414 + 32 = 11446;
+    // the review fixes net -2 (11444). Merged with main (11424): 11424 + 30 = 11454.
+    // YENI-25 wave 3: 7 guitar lessons (S3 M13 +1, S4 M15-M18 +6) add 77 text pairs: 11454 + 77 = 11531.
+    // OST-076 adds 1 (the license page "All rights reserved." line): 11531 + 1 = 11532; YENİ-32b adds 1 more: 11533.
+    // OST-094 adds 4 (sign-in link failure notice: expired, invalid, access denied, unknown): 11533 + 4 = 11537.
+    // YENI-26 wave 1: 10 ear lessons (S1 M01 +1, M02 +2, M03 +1, M04 +2; S2 M05 +2, M07 +2) add 61 text pairs: 11537 + 61 = 11598.
+    // OST-205 adds 1 (SettingsCopy.updateRecommended, the "recommended newer version" notice): 11598 + 1 = 11599.
+    // OST-080 dilim 3 adds 1 ("Time for another round"): 11599 + 1 = 11600.
+    // YENI-20 leftovers prune 2 orphans ("What's inside", the ear-training blurb): 11600 - 2 = 11598.
+    // OST-189 adds 1 (MembershipCopy.accountConflict, "purchase linked to another account"): 11598 + 1 = 11599.
+    // YENI-26 wave 2: 5 ear lessons (S1 M01 +1, M03 +1, M04 +1; S2 M07 +1, M08 +1) add 20 text pairs: 11599 + 20 = 11619.
+    // OST-074 softening: 5 camera sentences replaced one for one (5 out, 5 in) and the
+    // old iOS camera permission pair pruned (its text was rewritten): 11619 - 1 = 11618.
+    // OST-074 step A wave 1: m01-02 task and m01-03 wrist error replaced one for one (2 out, 2 in), m01-03 "I can't see." replaced by a new pair whose old pair m01-02 still uses (+1): 11618 + 1 = 11619.
+    expect(appMessageIds, hasLength(11619));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
-      final raw = jsonDecode(File('assets/l10n/$tag.json').readAsStringSync());
+      final raw = l10nJson(tag);
       final translated = AppTranslations.fromJson(locale, raw);
       expect(translated.messages.keys.toSet(), ids, reason: tag);
       for (final pair in appMessageIds.entries) {
@@ -528,93 +572,92 @@ void main() {
     },
   );
 
-  testWidgets(
-    'out-of-order FR then AR loads retain final AR route and draft',
-    (tester) async {
-      final preferences = _Preferences()..reading.complete('en');
-      final bundle = _DelayedLocaleBundle();
-      late AppLocaleController controller;
-      final outerLocales = <Locale>[];
-      await tester.pumpWidget(
-        AppLocaleHost(
-          preferences: preferences,
-          translationBundle: bundle,
-          child: Builder(
-            builder: (context) {
-              controller = AppLocaleScope.maybeOf(context)!;
-              outerLocales.add(Localizations.localeOf(context));
-              return MaterialApp(
-                locale: Localizations.localeOf(context),
-                supportedLocales: ostinatoSupportedLocales,
-                localizationsDelegates: [
-                  AppTranslationsDelegate(bundle: bundle),
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                ],
-                home: Builder(
-                  builder: (context) => Scaffold(
-                    body: TextButton(
-                      onPressed: () => Navigator.of(context).push<void>(
-                        MaterialPageRoute<void>(
-                          builder: (_) => const _DraftPage(),
-                        ),
+  testWidgets('out-of-order FR then AR loads retain final AR route and draft', (
+    tester,
+  ) async {
+    final preferences = _Preferences()..reading.complete('en');
+    final bundle = _DelayedLocaleBundle();
+    late AppLocaleController controller;
+    final outerLocales = <Locale>[];
+    await tester.pumpWidget(
+      AppLocaleHost(
+        preferences: preferences,
+        translationBundle: bundle,
+        child: Builder(
+          builder: (context) {
+            controller = AppLocaleScope.maybeOf(context)!;
+            outerLocales.add(Localizations.localeOf(context));
+            return MaterialApp(
+              locale: Localizations.localeOf(context),
+              supportedLocales: ostinatoSupportedLocales,
+              localizationsDelegates: [
+                AppTranslationsDelegate(bundle: bundle),
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              home: Builder(
+                builder: (context) => Scaffold(
+                  body: TextButton(
+                    onPressed: () => Navigator.of(context).push<void>(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const _DraftPage(),
                       ),
-                      child: const Text('open-race-fixture'),
                     ),
+                    child: const Text('open-race-fixture'),
                   ),
                 ),
-              );
-            },
-          ),
+              ),
+            );
+          },
         ),
-      );
-      await tester.pump();
-      expect(bundle.calls['en'], 1);
-      bundle.complete('en');
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('open-race-fixture'));
-      await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'retained race draft');
-      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
-      final page = tester.state(find.byType(_DraftPage));
-      final frSave = controller.select('fr');
-      await tester.pump();
-      final arSave = controller.select('ar');
-      await tester.pump();
-      expect(bundle.calls.keys, containsAll(['en', 'fr', 'ar']));
-      expect(outerLocales.last, const Locale('en'));
-      preferences.writes.first.completion.complete();
-      await frSave;
-      await tester.pump();
-      preferences.writes.last.completion.complete();
-      await arSave;
-      bundle.complete('ar');
-      await tester.pumpAndSettle();
-      expect(outerLocales.last, const Locale('ar'));
-      bundle.complete('fr');
-      await tester.pumpAndSettle();
-      final field = tester.element(find.byType(TextField));
-      expect(controller.languageTag, 'ar');
-      expect(outerLocales, isNot(contains(const Locale('fr'))));
-      expect(outerLocales.last, const Locale('ar'));
-      expect(Localizations.localeOf(field), const Locale('ar'));
-      expect(AppTranslations.maybeOf(field)?.locale, const Locale('ar'));
-      expect(AppTranslations.maybeOf(field)?.text('Language', 'Dil'), 'اللغة');
-      expect(Directionality.of(field), TextDirection.rtl);
-      expect(
-        tester.state<NavigatorState>(find.byType(Navigator)),
-        same(navigator),
-      );
-      expect(tester.state(find.byType(_DraftPage)), same(page));
-      expect(find.text('retained race draft'), findsOneWidget);
-      expect(find.text('open-race-fixture'), findsNothing);
-      expect(preferences.writes.map((write) => write.tag), ['fr', 'ar']);
-      expect(bundle.calls, {'en': 1, 'fr': 1, 'ar': 1});
-      await tester.pumpWidget(const SizedBox());
-      expect(tester.takeException(), isNull);
-    },
-  );
+      ),
+    );
+    await tester.pump();
+    expect(bundle.calls['en'], 1);
+    bundle.complete('en');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('open-race-fixture'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'retained race draft');
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    final page = tester.state(find.byType(_DraftPage));
+    final frSave = controller.select('fr');
+    await tester.pump();
+    final arSave = controller.select('ar');
+    await tester.pump();
+    expect(bundle.calls.keys, containsAll(['en', 'fr', 'ar']));
+    expect(outerLocales.last, const Locale('en'));
+    preferences.writes.first.completion.complete();
+    await frSave;
+    await tester.pump();
+    preferences.writes.last.completion.complete();
+    await arSave;
+    bundle.complete('ar');
+    await tester.pumpAndSettle();
+    expect(outerLocales.last, const Locale('ar'));
+    bundle.complete('fr');
+    await tester.pumpAndSettle();
+    final field = tester.element(find.byType(TextField));
+    expect(controller.languageTag, 'ar');
+    expect(outerLocales, isNot(contains(const Locale('fr'))));
+    expect(outerLocales.last, const Locale('ar'));
+    expect(Localizations.localeOf(field), const Locale('ar'));
+    expect(AppTranslations.maybeOf(field)?.locale, const Locale('ar'));
+    expect(AppTranslations.maybeOf(field)?.text('Language', 'Dil'), 'اللغة');
+    expect(Directionality.of(field), TextDirection.rtl);
+    expect(
+      tester.state<NavigatorState>(find.byType(Navigator)),
+      same(navigator),
+    );
+    expect(tester.state(find.byType(_DraftPage)), same(page));
+    expect(find.text('retained race draft'), findsOneWidget);
+    expect(find.text('open-race-fixture'), findsNothing);
+    expect(preferences.writes.map((write) => write.tag), ['fr', 'ar']);
+    expect(bundle.calls, {'en': 1, 'fr': 1, 'ar': 1});
+    await tester.pumpWidget(const SizedBox());
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('language updates retain the current route and typed draft', (
     tester,
@@ -744,7 +787,14 @@ final class _DelayedLocaleBundle extends CachingAssetBundle {
 
   @override
   Future<String> loadString(String key, {bool cache = true}) {
-    final tag = key.split('/').last.split('.').first;
+    final parts = key.split('/').last.split('.');
+    final tag = parts.first;
+    // Per-course files (`<tag>.<course>.json`) are empty overlays here.
+    if (parts.length > 2) {
+      return Future.value(
+        jsonEncode({'schemaVersion': 1, 'locale': tag, 'messages': {}}),
+      );
+    }
     calls.update(tag, (count) => count + 1, ifAbsent: () => 1);
     return pending.putIfAbsent(tag, Completer<String>.new).future;
   }

@@ -422,7 +422,8 @@ void main() {
     Future<void> walkWelcome(WidgetTester t) async {
       await t.pump();
       await t.pump(const Duration(milliseconds: 400));
-      for (var i = 0; i < 3; i++) {
+      // YENİ-20: karşılama tek perde.
+      for (var i = 0; i < 1; i++) {
         await t.tap(find.byKey(const Key('onboarding-primary')));
         await t.pump();
         await t.pump();

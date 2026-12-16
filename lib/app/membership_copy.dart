@@ -9,5 +9,42 @@ abstract final class MembershipCopy {
     'Önce giriş yap ya da hesap oluştur: üyeliğin hesabına bağlıdır, böylece giriş yaptığın her cihazda geçerli olur.',
   );
 
-  static const List<UiCopy> all = [signInFirst];
+  /// Refund guide (OST-230). A purchase is made in the App Store or Google
+  /// Play, so a refund is asked there. Information only: it promises no
+  /// outcome and changes neither the price nor the plan terms.
+  static const UiCopy refundGuide = (
+    'Purchases are made through the App Store or Google Play, so refund requests are made in that store and the store decides the outcome. This note does not change the price or the terms of your plan.',
+    'Satın alma App Store ya da Google Play üzerinden yapıldığı için iade isteği de o mağazada yapılır; sonucu mağaza belirler. Bu not fiyatı ya da abonelik koşullarını değiştirmez.',
+  );
+
+  /// Label of the button that opens the store's own refund page (the screen
+  /// picks the page by platform).
+  static const UiCopy refundLink = (
+    'Request a refund in the store',
+    'Mağazada iade iste',
+  );
+
+  /// Date an active membership is valid until (OST-077). `{v0}` is a date in
+  /// the locale's own format, never a time. It says "valid until", not that
+  /// the plan renews: the server keeps no auto-renew flag, so nothing here
+  /// promises a renewal (the store terms below it say how renewal works).
+  static const UiCopy validUntil = (
+    'Your membership is valid until {v0}.',
+    'Üyeliğin {v0} tarihine kadar geçerli.',
+  );
+
+  /// OST-189: the server found the store purchase already linked to another
+  /// account (409 `purchase_account_conflict`). Says what to do; opens nothing.
+  static const UiCopy accountConflict = (
+    'This purchase is linked to another account. To use it, sign in with the account you bought it with.',
+    'Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap.',
+  );
+
+  static const List<UiCopy> all = [
+    signInFirst,
+    refundGuide,
+    refundLink,
+    validUntil,
+    accountConflict,
+  ];
 }

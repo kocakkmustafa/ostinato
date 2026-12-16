@@ -6,9 +6,11 @@ import 'ostinato_release_policy.dart';
 
 /// v1 paywall (founder decision 2026-11-02): every lesson of the listed
 /// stages is free, for each v1 course (`gtr`, `ear`); later stages need a
-/// membership. Guitar S1 = modules 1–4 plus `gtr-s1-test` (40 lessons); ear
-/// S1 = 25 lessons. This map is the single place the free scope lives: add or
-/// remove a stage id here and the gate, the list marks and the tests follow.
+/// membership. Guitar S1 = modules 1–4 plus `gtr-s1-test` (40 catalogue
+/// entries, the level test included; not the course's "N lessons and M level
+/// tests" count of decision H-19); ear S1 = 25 catalogue entries. This map is
+/// the single place the free scope lives: add or remove a stage id here and
+/// the gate, the list marks and the tests follow.
 /// A course missing from the map has no free lessons (closed by default).
 const Map<String, Set<String>> ostinatoV1FreeStages = {
   'gtr': {'s1'},
@@ -39,6 +41,26 @@ int? v1FreeLevel(String course) {
   return int.tryParse(stages.single.substring(1));
 }
 
+/// The one free level number EVERY course agrees on (OST-077: the free-scope
+/// line on the membership page, which belongs to no single course). Null when
+/// sales are closed, there is no course, a course's free scope is not exactly
+/// one stage, or the courses differ: then the line is not shown.
+int? v1CommonFreeLevel({
+  bool paidFeaturesAvailable = ostinatoPaidFeaturesAvailable,
+  Map<String, Set<String>> freeStages = ostinatoV1FreeStages,
+}) {
+  if (!paidFeaturesAvailable || freeStages.isEmpty) return null;
+  int? common;
+  for (final stages in freeStages.values) {
+    if (stages.length != 1) return null;
+    final id = stages.single;
+    final level = id.startsWith('s') ? int.tryParse(id.substring(1)) : null;
+    if (level == null || (common != null && common != level)) return null;
+    common = level;
+  }
+  return common;
+}
+
 /// Admits opening a v1 lesson: free lessons open at once (no account
 /// needed); a paid one goes through the account's paid-access guard (Core:
 /// sign-in, server membership check, then the membership page). Independent
@@ -62,8 +84,8 @@ Future<bool> _requirePaidAccess(BuildContext context) async {
         content: Text(
           localized(
             context,
-            'This lesson needs a subscription, and the account service is unavailable right now.',
-            'Bu ders abonelik gerektirir; hesap hizmeti şu anda kullanılamıyor.',
+            'This lesson needs a subscription, and the account service is unavailable right now. Try again in a moment.',
+            'Bu ders abonelik gerektirir; hesap hizmeti şu anda kullanılamıyor. Birazdan tekrar dene.',
           ),
         ),
       ),

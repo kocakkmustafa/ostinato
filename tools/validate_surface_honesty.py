@@ -46,7 +46,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from surface_context import (body_side_allowed, dart_hand_context,
+from surface_context import (body_side_allowed,
                              guarded_dart_contexts, hand_context, historical_body_report,
                              instructional_promise_word,
                              merged_dart_literals, paired_json_contexts,
@@ -70,6 +70,9 @@ from surface_context import (body_side_allowed, dart_hand_context,
 # Anlamı regex'lemek bu deliği KAPATMAZ, kapatılmış GÖSTERİR — ki bu
 # deliğin kendisinden kötüdür (`H-23`). Bu yüzden liste GENİŞLETİLMEDİ;
 # yalnız sınırı adıyla yazıldı.
+# (OST-214, 2026-12-03 — Yönetim bileti: bu beyan yerinde durur; yalnız "yet/henüz"
+# karşılıkları, o kelimenin OLUMSUZLUKLA kurduğu kalıplara göre it/pl/ar/hi/es/pt/de
+# için sıkılaştırıldı; anlam regex'lenmedi, sınır yine kelime düzeyindedir.)
 PROMISE_PATTERNS = [
     (r"\byet\b", "yet"),
     (r"\bcoming soon\b", "coming soon"),
@@ -86,18 +89,28 @@ PROMISE_PATTERNS = [
     # listede (hash→ders|kisit) değilse kırmızıdır. Desenler ve eşleştirme
     # mantığı aynı, gevşetme yok. CJK/Arapça/
     # Hintçe'de \b güvenilmez (kelime karakteri/birleşik işaret): düz alt dize.
-    (r"\b(?:noch nicht|demnächst|bald|vorerst)\b", "de: noch nicht/bald"),
-    (r"\b(?:todavía no|aún no|próximamente|pronto|por ahora)\b", "es: aún no/pronto"),
+    # OST-214 (2026-12-03): "yet/henüz" karşılıkları SIKILAŞTI, gevşemedi: eski
+    # alt diziler durur; üstüne it "ancora", pl "jeszcze", ar cümle sonu "بعد",
+    # de "noch kein…/bisher nicht", es "no … todavía/aún", pt "não … ainda"
+    # eklendi; hi "अभी" artık yalnız olumsuzlukla ("henüz" anlamı) — "अभी उपलब्ध"
+    # (şimdi mevcut) vaat değildir.
+    (r"\b(?:noch nicht|noch kein\w*|bisher nicht|bislang nicht|demnächst|bald|vorerst)\b", "de: noch nicht/bald"),
+    (r"\b(?:todavía no|aún no|próximamente|pronto|por ahora)\b|\bno\b[^.!?,;\n]{0,40}\b(?:todavía|aún)(?=[ \t]*(?:[.!?,;\n]|\Z))", "es: aún no/pronto"),
     (r"\b(?:pas encore|bientôt|prochainement|pour l['’]instant|pour le moment)\b", "fr: pas encore/bientôt"),
-    (r"\b(?:non ancora|prossimamente|per ora|presto|in arrivo)\b", "it: non ancora/presto"),
-    (r"\b(?:ainda não|em breve|por enquanto)\b", "pt: ainda não/em breve"),
-    (r"\b(?:jeszcze nie|wkrótce|na razie|niebawem)\b", "pl: jeszcze nie/wkrótce"),
+    # it/pl: "ancora"/"jeszcze" yalnız OLUMSUZLUKLA "henüz"dür ("non può ancora", "ancora non",
+    # "nie potrafi jeszcze"); "stai ancora imparando" / "jeszcze raz" (hâlâ/daha) susar.
+    (r"\b(?:non ancora|ancora non|prossimamente|per ora|presto|in arrivo)\b|\bnon\s+\w+\s+ancora\b", "it: non ancora/presto"),
+    (r"\b(?:ainda não|em breve|por enquanto)\b|\bnão\b[^.!?,;\n]{0,40}\bainda(?=[ \t]*(?:[.!?,;\n]|\Z))", "pt: ainda não/em breve"),
+    (r"\b(?:jeszcze nie|wkrótce|na razie|niebawem)\b|\bnie\s+\w+\s+jeszcze\b", "pl: jeszcze nie/wkrótce"),
     (r"\b(?:belum|segera|sementara ini|akan datang)\b", "id: belum/segera"),
     (r"まだ|近日|今後|今のところ|もうすぐ", "ja: まだ/近日"),
     (r"아직|곧(?!바로)|추후|향후|현재로서는", "ko: 아직/곧"),
     (r"尚未|暂未|还没|即将|敬请期待|暂时", "zh: 尚未/即将"),
-    (r"قريبا|قريباً|قريبًا|حاليا|حالياً|لاحقا|لاحقاً|لم يتوفر بعد", "ar: قريبا/حاليا"),
-    (r"अभी|जल्द ही|फिलहाल|जल्दी ही", "hi: अभी/जल्द"),
+    # ar "بعد" yalnız cümle/yan cümle SONUNDA "henüz"dür ("بعد الدرس" = dersten sonra, susar).
+    (r"قريبا|قريباً|قريبًا|حاليا|حالياً|لاحقا|لاحقاً|لم يتوفر بعد|(?<![؀-ۿ])بعد(?=[ \t]*(?:[.،؛!؟:,;)»\"”'\]]|\n|\Z))", "ar: قريبا/حاليا"),
+    # hi "अभी" yalnız aynı yan cümlede olumsuzlukla (अभी … नहीं, अभी तक … नहीं) ya da "अभी के लिए".
+    # (virgülle bölünen olumsuzluk da sayılır: "अभी केवल X, … पर नहीं"; kısa olumsuzluk न/मत; "अभी बाकी".)
+    (r"अभी(?:\s+तक)?[^.।!?;\n]{0,60}?(?:नहीं|नही|(?<!\S)न(?!\S)|मत)|अभी बाकी|अभी के लिए|जल्द ही|फिलहाल|जल्दी ही", "hi: अभी/जल्द"),
 ]
 
 #: Gözden geçirilmiş ürün-durumu satırları (2026-11-04): dosya + TAM metin.
@@ -473,7 +486,12 @@ RETENTION_WRITERS_RECONCILED = {"session_store.dart", "guitar_journey_progress.d
                                 # 2026-11-16 yeniden-ölçüm (ADR-008, veli izni; bayrak ostinatoParentalConsentEnabled KAPALI): yalnız rastgele 43 karakterlik cihaz bekleme jetonunu yazar ({schemaVersion, token}); cihaz başına rastgeledir, çocuğa ait kişisel veri ya da ölçüm değildir (ADR-008 §6-6); altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz, altısının False'u değişmez. Test: test/parental_consent_test.dart (yalnız iki anahtar).
                                 "consent_token_store.dart",
                                 # 2026-12-02 yeniden-ölçüm (OST-083, DEN-KT-03; Core üyelik önbelleği, Yönetim SINIR onayı): yalnız Core'un son sunucu-doğrulamalı üyelik CEVABINI yazar ({schemaVersion, record{userId, app, active, anyActive, verifiedAt}}): hesap UUID'si, uygulama adı, iki üyelik bayrağı, doğrulama zamanı; belirteç, makbuz, e-posta, sır YOK; cihazdan çıkmaz, ağ çağrısı eklemez. Altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz, altısının False'u değişmez. Çıkışta, hesap değişiminde ve hesap silmede silinir. Test: test/membership_record_store_test.dart (dosyada tam bu iki katman anahtar kümesi) + test/membership_cache_wiring_test.dart.
-                                "membership_record_store.dart"}
+                                "membership_record_store.dart",
+                                # 2026-12-03 yeniden-ölçüm (OST-058, DEN-GV-04 iOS yanı; H-20): iki yeni yazıcı. `session/ostinato_session_storage.dart` kendisi dosya yazmaz; Supabase oturumunu iOS Keychain/Android Keystore'a yönlendirir ve eski SharedPreferences kaydını bir kez taşır; `session/session_install_guard.dart` yalnız {schemaVersion:1} kurulum işaretini yazar. Oturum jetonu zaten Supabase'indi (yeni veri yok), yedeğe girmeyen daha dar yere taşındı; altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz, altısının False'u değişmez. Testler: test/ostinato_session_storage_test.dart, test/session_install_guard_test.dart.
+                                "ostinato_session_storage.dart",
+                                "session_install_guard.dart",
+                                # 2026-12-03 yeniden-ölçüm (OST-080, Yönetim kararı; alan listesi okunarak): kulak alıştırması zayıf nokta kaydı — yalnız ders kimliği, ilk denemede doğru/toplam SAYILARI, zaman ve geçti bilgisi (ders başına son 3 sonuç); yalnız kulak dersleri yazılır. Altı öznenin (angle/landmark/measurement/video/your footage/history) hiçbirini yazmaz: ses, nota/kare dizisi, soru-cevap, ad, cihaz kimliği YOK; mevcut practice_progress_store.dart'ın sayı sınıfıyla aynı. Altısının False'u değişmez. Yalnız cihazda, ağa çıkmaz; "İlerlemeyi sıfırla" ve hesap silmede silinir. Test: test/ear_weak_points_store_test.dart (tam anahtar kümesi + silme).
+                                "ear_weak_points_store.dart"}
 
 # ── İDDİA ↔ ÖLÇÜM BAĞI (O-102, Gravita `f169ba5`ten doğan kısıt) ─────────
 #
@@ -739,7 +757,7 @@ NETWORK_DEPS_KNOWN_SAFE = {
     "camera": "0.12.2 ön kamera önizleme denetleyicisi; kaynakta ağ istemcisi yok (2026-11-04 tarama)",
     "camera_android_camerax": "0.7.6+1 CameraX köprüsü; kaynakta ağ istemcisi yok (2026-11-04 tarama)",
     "camera_avfoundation": "0.11.1 AVFoundation köprüsü; kaynakta ağ istemcisi yok, gizlilik manifesti boş (2026-11-04)",
-    "camera_platform_interface": "2.15.0 kamera platform sözleşmesi; I/O yok",
+    "camera_platform_interface": "2.15.1 kamera platform sözleşmesi; I/O yok (2026-12-04 tarama)",
     "camera_web": "0.3.5+7 tarayıcı getUserMedia katmanı; uygulama web'e sevk edilmez, ağ istemcisi yok",
     "cross_file": "0.3.5+5 XFile soyutlaması; yalnız web tipi blob: URL'sini yerel XMLHttpRequest ile okur — web sevki yok, ayna XFile üretmez",
     "flutter_plugin_android_lifecycle": "2.0.35 Android Lifecycle erişim köprüsü; I/O yok",
@@ -754,6 +772,22 @@ NETWORK_DEPS_KNOWN_SAFE = {
     "convert": "ikili/metin kodlama işlemleri; soket açmaz",
     "dart_jsonwebtoken": "yerel JWT matematiği; ağ taşıyıcısı değil",
     "file": "yerel dosya API soyutlaması; ağ istemcisi değil",
+    "l10n_compact": "0.1.0 OST-246 birinci taraf asset dönüştürücüsü (dev_dependencies, tool/l10n_compact); derleme zamanında dart:io ile yalnız stdin/stdout/yerel dosya okur; HttpClient/Socket/WebSocket yok, uygulamaya sevk edilmez (2026-12-11 tarama)",
+    # 2026-12-03 (OST-058, H-20 kararı): `flutter_secure_storage` 11.2.0 ailesi
+    # Keychain/Keystore oturum deposu olarak geri geldi. Paket kaynakları
+    # (lib + android/src + darwin + linux + windows) HttpClient/Socket/
+    # WebSocket/URLSession/OkHttp/HttpURLConnection/XMLHttpRequest/package:http
+    # için pub önbelleğindeki KİLİT sürümlerinde tarandı: isabet yok. Yalnız
+    # dar bir tarama; her paketin tüm kaynağı satır satır okunmadı (ilkenin
+    # sınırı yukarıdaki "DÜRÜST SINIR" ile aynı).
+    "flutter_secure_storage": "11.2.0 iOS Keychain/Android Keystore anahtar-değer deposu (OST-058 oturum deposu); kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "flutter_secure_storage_darwin": "0.4.3 Keychain köprüsü; kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "flutter_secure_storage_linux": "3.0.3 libsecret köprüsü; uygulama Linux'a sevk edilmez; kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "flutter_secure_storage_platform_interface": "2.1.1 platform sözleşmesi; I/O yok; kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "flutter_secure_storage_web": "2.1.1 tarayıcı deposu köprüsü; uygulama web'e sevk edilmez; kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "flutter_secure_storage_windows": "4.2.2 Windows kimlik bilgisi deposu köprüsü; uygulama Windows'a sevk edilmez; kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "ffi_leak_tracker": "0.1.2 FFI bellek sızıntısı izleyicisi (flutter_secure_storage geçişli bağımlılığı); kaynakta ağ istemcisi yok (2026-12-03 tarama)",
+    "win32": "6.4.0 Windows API FFI bağlamaları (flutter_secure_storage_windows geçişli bağımlılığı). DİKKAT: lib/_win32.g.dart winhttp/ws2_32 gibi Windows ağ API'lerinin BAĞLAMALARINI tanımlar; ama bunları çağıran kod yok ve uygulama Windows'a sevk edilmez, bu yüzden ağa çıkamaz (2026-12-03 tarama)",
     "gtk": "Linux pencere/GTK köprüsü; ağ istemcisi değil",
     "json_annotation": "JSON annotation meta-verisi; I/O yok",
     "mime": "medya türü ayrıştırma, I/O yok",
@@ -775,7 +809,6 @@ NETWORK_DEPS_KNOWN_SAFE = {
     "code_assets": "derleme-zamanı native varlık meta-verisi, I/O yok",
     "collection": "saf veri yapısı, I/O yok",
     "crypto": "SHA-256 hesaplama (reference_equivalence kanıt zinciri) — ",
-    "cupertino_icons": "ikon font VARLIĞI (ttf), çalışma zamanı kodu yok — I/O yüzeyi yok",
     "fake_async": "test için zaman simülasyonu, I/O yok",
     "ffi": "native bellek/işlev arayüzü (C interop), ağ değil",
     "flutter": "Flutter SDK",
@@ -1564,6 +1597,14 @@ SELFTEST_SAMPLES = [
     ("vaat dili 19 (14 dil)", _promise("zh: 尚未/即将"), "即将推出"),
     ("vaat dili 20 (14 dil)", _promise("ar: قريبا/حاليا"), "قريبا"),
     ("vaat dili 21 (14 dil)", _promise("hi: अभी/जल्द"), "जल्द ही आ रहा है"),
+    # OST-214: "yet/henüz" anlamlı kalıplar (eski örnekler yukarıda durur).
+    ("vaat dili 13/ancora", _promise("it: non ancora/presto"), "non può ancora misurare"),
+    ("vaat dili 15/jeszcze", _promise("pl: jeszcze nie/wkrótce"), "nie potrafi jeszcze mierzyć"),
+    ("vaat dili 20/بعد", _promise("ar: قريبا/حاليا"), "لا يستطيع القياس بعد"),
+    ("vaat dili 21/अभी+नहीं", _promise("hi: अभी/जल्द"), "इंजन अभी माप नहीं सकता"),
+    ("vaat dili 11/no…todavía", _promise("es: aún no/pronto"), "no puede medir una lección todavía."),
+    ("vaat dili 14/não…ainda", _promise("pt: ainda não/em breve"), "não consegue medir uma lição ainda."),
+    ("vaat dili 10/noch kein", _promise("de: noch nicht/bald"), "Es gibt noch keinen Test"),
     ("yetenek B", CAPABILITY_RULES[0]["mention"], "the microphone reads pitch"),
     ("yetenek B muafiyeti", CAPABILITY_RULES[0]["absence"][0],
      "there is no live microphone here"),
@@ -1638,6 +1679,19 @@ NEGATIVE_SAMPLES = [
      "currently reading 19.2°."),
     ("saklama: eğitmen malzemesi kaydı", RETENTION_CLAIM,
      "The teaching footage our references come from was recorded waist-up."),
+    # OST-214: sıkılaşan desenler "şimdi/sonra" anlamlı sözcüğe bulaşmamalı.
+    ("vaat dili hi: 'अभी' = şimdi", re.compile(_promise("hi: अभी/जल्द"), re.IGNORECASE),
+     "कान की ट्रेनिंग अभी उपलब्ध हैं"),
+    ("vaat dili ar: 'بعد' = sonra", re.compile(_promise("ar: قريبا/حاليا"), re.IGNORECASE),
+     "بعد الدرس تحقق من النتيجة"),
+    ("vaat dili ar: 'أبعد/مستبعد' = uzak/hariç", re.compile(_promise("ar: قريبا/حاليا"), re.IGNORECASE),
+     "دع اليد تنتقل أبعد؛ وتحديد كل وتر مستبعد،"),
+    ("vaat dili it: 'ancora' = hâlâ", re.compile(_promise("it: non ancora/presto"), re.IGNORECASE),
+     "non su uno che stai ancora imparando"),
+    ("vaat dili pl: 'jeszcze' = daha", re.compile(_promise("pl: jeszcze nie/wkrótce"), re.IGNORECASE),
+     "Zagraj jeszcze raz, nie spiesz się"),
+    ("vaat dili es: 'aún' = hâlâ", re.compile(_promise("es: aún no/pronto"), re.IGNORECASE),
+     "no sobre una que aún estás aprendiendo"),
 ]
 
 
@@ -1991,9 +2045,6 @@ def main() -> int:
             violations.append(f'[dil şeması] {where}: EN/TR çifti eksik veya boş')
         if isinstance(node, dict):
             hand_scopes[asset] = hand_context(node)
-    dart_hands = {file: dart_hand_context(
-        strip_dart_comments(Path(file).read_text()), hand_scopes)
-                  for file in {f for f, _, _ in dart_raw}}
 
     # ── Kural A ──
     reviewed_status = reviewed_status_lines()
@@ -2399,7 +2450,7 @@ def main() -> int:
                 continue          # Historical reference uncertainty, no instruction.
             checked_h += 1
             asset = next((path for path in hand_scopes if where.startswith(path + '.')), None)
-            context = hand_scopes.get(asset) or dart_hands.get(where.split(':', 1)[0])
+            context = hand_scopes.get(asset)
             for match in BODY_SIDE.finditer(sentence):
                 if not body_side_allowed(context, match.group(0)):
                     violations.append(

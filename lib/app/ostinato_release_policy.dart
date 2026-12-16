@@ -8,13 +8,14 @@ const bool ostinatoPaidFeaturesAvailable = true;
 /// v1 store scope (founder, 2026-11-02; store review screens 38–42): only
 /// these instruments open their course in this release. Any other
 /// instrument page (voice, piano) is a simple "Coming soon" page that says
-/// what the course will cover and opens no lessons; the earlier posture
-/// reference "Foundations" courses are not reachable from it.
+/// what the course will cover and opens no lessons. Their lesson files stay
+/// in `content/v1/voc` and `content/v1/pno` as the 2.1 source: not bundled
+/// (not in pubspec assets), not counted by `tool/count_lessons.py`.
 const Set<String> ostinatoOpenInstruments = {'guitar'};
 
 /// Founder decision 2026-11-03 ("first microphone measurement, then open"):
-/// the v1 ear training course (50 lessons) opens once its drills, clapping
-/// lines and part-by-part tests are measured. Ear training is a course, not
+/// the v1 ear training course (48 lessons + 2 level tests; `tool/count_lessons.py`) opens once its drills,
+/// clapping lines and part-by-part tests are measured. Ear training is a course, not
 /// an instrument: it has its own home card. Free scope: level 1
 /// (`ostinatoV1FreeStages`).
 const bool ostinatoEarTrainingOpen = true;
@@ -23,8 +24,10 @@ const bool ostinatoEarTrainingOpen = true;
 const bool ostinatoCameraPracticeAvailable = false;
 
 /// K8 (founder 2026-11-01, scope approved 2026-11-04): the camera part of
-/// the v1 camera lessons (`camera_lesson.dart`). Opens in 1.0.3; false
-/// keeps 1.0.2 exactly as before (checklist only). Independent of Core's
+/// the v1 camera lessons (`camera_lesson.dart`). Decision B4: the camera is
+/// used only in the two guitar setup lessons, under four conditions; tickets
+/// OST-074 and OST-019. No release is promised here. While false the lessons
+/// stay checklist-only, exactly as before. Independent of Core's
 /// `motionCameraCoachingAvailable` and of the live camera practice above.
 const bool ostinatoCameraLessonsOpen = false;
 
@@ -34,7 +37,7 @@ const bool ostinatoCameraLessonsOpen = false;
 /// "I could not tell this sound apart with confidence" when the signal is
 /// weak), a stepped tempo repeat and a next exercise taken from the kind of
 /// difference. Nothing is judged "wrong"; nothing is recorded or sent.
-/// While false the practice screen and its result are exactly as in 1.0.2.
+/// While false the practice screen and its result are exactly as before.
 /// Rollback: leave this false (or revert the PR); no data depends on it.
 const bool ostinatoListenTryFixRepeatOpen = false;
 
@@ -64,8 +67,9 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
     MotionTeenPurchasePolicy.storeFamilyControls;
 
 /// K16 progress sync (founder decision 2026-11-01: in v1, local-first). Closed
-/// until the schema, identity and store-label changes are approved; nothing
-/// reads `lib/app/sync/` yet and no network call exists for it.
+/// until the schema, identity and store-label changes are approved;
+/// `lib/app/sync/` holds the engine and adapter behind this flag, nothing in
+/// the app wires them while it is false, and no network call is made.
 const bool ostinatoProgressSyncAvailable = false;
 
 /// OST-P0-05 (founder master instruction 2026-11-08, section 7.4): the "first
@@ -97,20 +101,6 @@ const bool ostinatoFirstThreeMinutesOpen = bool.fromEnvironment(
 /// store/release builds never pass it; main default is false.
 const bool ostinatoStageHomeEnabled = bool.fromEnvironment(
   'OSTINATO_DEVDAY_STAGE_HOME',
-);
-
-/// K-87 Rust port (OST-062 R0 spike, flutter_rust_bridge): gate for any DSP
-/// path that is served by the Rust crate instead of the Dart `ostinato_audio`
-/// engine. Closed by default: while false the app runs the Dart engine exactly
-/// as before and nothing calls into the Rust bridge. No data depends on it, so
-/// rollback is leaving this false (or reverting the PR).
-///
-/// Device-day define: `bool.fromEnvironment('OSTINATO_DEVDAY_RUST_DSP')`,
-/// default false. Only a device-day profile build may pass
-/// --dart-define=OSTINATO_DEVDAY_RUST_DSP=true;
-/// store/release builds never pass it; main default is false.
-const bool ostinatoRustDspEnabled = bool.fromEnvironment(
-  'OSTINATO_DEVDAY_RUST_DSP',
 );
 
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",

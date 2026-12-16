@@ -1,0 +1,113 @@
+{
+  "id": "gtr-s4-m15-12",
+  "title": {
+    "en": "E-shape chord tones",
+    "tr": "E şeklinin akor notaları"
+  },
+  "goal": {
+    "en": "Names the three notes of E-shape barre chords on F, G, A and B, major and minor.",
+    "tr": "F, G, A ve B köklü E şekli barre akorlarının üç notasını, majör ve minör olarak söyler."
+  },
+  "explanation": [
+    {
+      "en": "An E-shape barre chord repeats three notes across six strings: the root, the third and the fifth.",
+      "tr": "E şekli barre akoru üç notayı altı tele yayar: kök, 3. derece ve 5. derece."
+    },
+    {
+      "en": "The root is the note under the barre on string 6: F at fret 1, G at fret 3, A at fret 5, B at fret 7.",
+      "tr": "Kök, 6. telde barre'ın altındaki notadır: 1. perdede Fa, 3. perdede Sol, 5. perdede La, 7. perdede Si."
+    },
+    {
+      "en": "Major chords: F = F A C, G = G B D, A = A C♯ E, B = B D♯ F♯.",
+      "tr": "Majör akorlar: F = Fa La Do, G = Sol Si Re, A = La Do♯ Mi, B = Si Re♯ Fa♯."
+    },
+    {
+      "en": "A minor chord lowers the third by one semitone: Fm = F A♭ C, Gm = G B♭ D, Am = A C E, Bm = B D F♯.",
+      "tr": "Minör akor 3. dereceyi bir yarım ses alçaltır: Fm = Fa La♭ Do, Gm = Sol Si♭ Re, Am = La Do Mi, Bm = Si Re Fa♯."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 6 questions on the screen: pick the three notes of a barre chord symbol such as F, Gm, A or Bm.",
+      "tr": "Ekranda 6 soruyu yanıtla: F, Gm, A ya da Bm gibi bir barre akoru simgesinin üç notasını seç."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 5 of 6 answers correct.",
+        "tr": "6 cevabın en az 5'i doğru."
+      },
+      "minCorrect": 5
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 6,
+      "params": {
+        "set": "triad_tones",
+        "diagram": "fretboard",
+        "qualities": [
+          "major",
+          "minor"
+        ],
+        "roots": [
+          "F",
+          "G",
+          "A",
+          "B"
+        ],
+        "frets": [
+          1,
+          7
+        ]
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: the tones of the chord with the other quality.",
+        "tr": "Farklı cevap: öbür türdeki akorun notaları."
+      },
+      "fix": {
+        "en": "Minor lowers the third by one semitone; major keeps it.",
+        "tr": "Minör 3. dereceyi bir yarım ses alçaltır; majör korur."
+      }
+    },
+    {
+      "error": {
+        "en": "Different answer: the tones of a chord with another root.",
+        "tr": "Farklı cevap: başka kökten bir akorun notaları."
+      },
+      "fix": {
+        "en": "Start from the root named in the symbol, then add the third and the fifth.",
+        "tr": "Simgede yazan kökten başla, sonra 3. ve 5. dereceyi ekle."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Work with F and G only, then add A and B.",
+    "tr": "Yalnız F ve G ile çalış, sonra A ve B'yi ekle."
+  },
+  "minutes": 5,
+  "expertPending": true
+}

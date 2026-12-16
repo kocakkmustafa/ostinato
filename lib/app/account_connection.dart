@@ -43,7 +43,13 @@ class AccountConnection {
     this.requireCameraAccess,
     this.membershipPageBuilder,
     this.membershipResume,
+    this.startPurchaseListener,
   });
+
+  /// OST-119 (b): starts the app's single store purchase listener at launch,
+  /// so a purchase approved later (Ask-to-Buy, Play parental approval) is
+  /// verified and acknowledged even with the membership page closed.
+  final VoidCallback? startPurchaseListener;
 
   final ValueListenable<String?> userId;
   final WidgetBuilder pageBuilder;

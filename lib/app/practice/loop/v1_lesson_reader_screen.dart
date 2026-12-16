@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../app_locale.dart';
+import '../../app_translation_catalog.dart' show AppTranslationsDelegate;
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
@@ -10,6 +11,8 @@ import '../../tuner/tuner_check_memory.dart';
 import '../../tuner/tuner_guidance.dart' show kDefaultTunerToleranceCents;
 import '../../tuner/tuner_screen.dart' show openTuner;
 import '../../tuner/tunings.dart';
+import '../../design/ostinato_tokens.dart';
+import '../../screens/settings_copy.dart';
 import '../../ui_copy.dart';
 import '../../drill/drill_copy.dart';
 import '../../drill/drill_generator.dart' show supportsDrill;
@@ -19,9 +22,12 @@ import '../../ostinato_release_policy.dart';
 import '../camera/camera_hold_screen.dart';
 import '../camera/camera_lesson.dart';
 import '../camera/camera_lesson_copy.dart';
+import '../camera/camera_lesson_result.dart' show SessionStoreFactory;
 import '../camera/mirror_camera.dart';
 import '../camera/mirror_hold_screen.dart';
+
 import 'package:ostinato_posture/ostinato_posture.dart' show PoseSource;
+
 import '../../test_flow/test_flow_copy.dart';
 import '../../test_flow/test_flow_screen.dart';
 import '../../test_flow/test_flow_store.dart';
@@ -52,6 +58,7 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.cameraSource,
     this.mirrorCamera,
+    this.sessionStore,
   });
 
   final V1CourseLesson lesson;
@@ -75,12 +82,25 @@ class V1LessonReaderScreen extends StatefulWidget {
   /// The hand lesson's mirror camera; defaults to the device front camera.
   final MirrorCamera Function()? mirrorCamera;
 
+  /// Where a camera lesson's result is saved; defaults to the real store.
+  final SessionStoreFactory? sessionStore;
+
   @override
   State<V1LessonReaderScreen> createState() => _V1LessonReaderScreenState();
 }
 
 class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   late V1LessonCheck? _check = widget.existing;
+
+  /// YENİ-13: the course's language file opens when the course opens.
+  @override
+  void initState() {
+    super.initState();
+    AppTranslationsDelegate.ensureCourse(_l.lesson.course).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
   late final List<bool> _ticks = List.filled(_itemCount, false);
   bool _saving = false;
   bool _saveFailed = false;
@@ -94,6 +114,22 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   /// F2.6: a `D` lesson whose drill this build can generate.
   bool get _hasDrill => _l.drillReady || _cameraDrill;
+
+  /// YENİ-14: a drill-only lesson (measurement all `D`) whose drill this build
+  /// cannot generate. Its task text describes on-screen questions, which
+  /// contradicts the banner, so the task section is hidden.
+  bool get _taskContradictsBanner =>
+      _l.availability == V1LessonAvailability.drillSoon &&
+      !_hasDrill &&
+      _l.lesson.practice.measurement.every((c) => c == 'D');
+
+  /// YENİ-59: a mixed lesson (measurement beyond `D`) whose drill is closed.
+  /// Its task still names on-screen questions, so a note says to skip them.
+  bool get _taskNamesClosedDrill =>
+      _l.availability == V1LessonAvailability.drillSoon &&
+      !_hasDrill &&
+      !_taskContradictsBanner &&
+      _l.lesson.practice.measurement.contains('D');
 
   /// K8: the question part of a camera lesson (finger numbers). Passing it
   /// is one half of the lesson; the checklist is the other, so it does not
@@ -147,8 +183,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final drill = _l.lesson.practice.anyDrill!;
     final passed = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) =>
-            DrillScreen(drill: drill, title: _l.lesson.title.of(context)),
+        builder: (_) => DrillScreen(
+          drill: drill,
+          title: _l.lesson.title.of(context),
+          lessonId: _l.lesson.id,
+          course: _l.lesson.course,
+        ),
       ),
     );
     if (passed != true || !mounted) return;
@@ -188,7 +228,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     // Ear training: no instrument in hand, nothing that rings.
     if (_l.lesson.course == 'ear') {
       return [
-        (V1CourseCopy.earTaskDone, const {}),
+        // The task is hidden on a drill-only lesson; do not point at it.
+        if (!_taskContradictsBanner) (V1CourseCopy.earTaskDone, const {}),
         if (_l.availability == V1LessonAvailability.drillSoon)
           (V1CourseCopy.earExplain, const {})
         else
@@ -198,9 +239,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       ];
     }
     if (_l.availability == V1LessonAvailability.drillSoon) {
-      return const [
-        (V1CourseCopy.genericTaskDone, {}),
-        (V1CourseCopy.genericExplain, {}),
+      return [
+        if (!_taskContradictsBanner) (V1CourseCopy.genericTaskDone, const {}),
+        (V1CourseCopy.genericExplain, const {}),
       ];
     }
     return [
@@ -331,6 +372,20 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 ),
               ],
             ),
+            if (lesson.expertPending) ...[
+              // OST-017: the honest label, on every lesson whose content has
+              // not been signed off by an expert yet.
+              const SizedBox(height: OstinatoSpace.sm),
+              Text(
+                uiText(context, SettingsCopy.expertReviewPending),
+                key: const Key('v1-reader-expert-pending'),
+                style: hankenText(
+                  size: OstinatoType.caption,
+                  color: palette.textMuted,
+                  height: 1.4,
+                ),
+              ),
+            ],
             const SizedBox(height: 12),
             GlassCard(
               key: const Key('v1-reader-banner'),
@@ -376,20 +431,28 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   child: Text('• ${point.of(context)}', style: body),
                 ),
             ]),
-            section(uiText(context, V1CourseCopy.readerTask), [
-              Text(lesson.practice.task.of(context), style: body),
-              if (tempo != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  uiText(
-                    context,
-                    V1CourseCopy.readerTempo,
-                    values: {'v0': tempo.open, 'v1': tempo.target},
+            if (!_taskContradictsBanner)
+              section(uiText(context, V1CourseCopy.readerTask), [
+                if (_taskNamesClosedDrill) ...[
+                  Text(
+                    uiText(context, V1CourseCopy.taskDrillClosed),
+                    style: body.copyWith(fontStyle: FontStyle.italic),
                   ),
-                  style: monoText(size: 11, color: palette.textMono),
-                ),
-              ],
-            ]),
+                  const SizedBox(height: OstinatoSpace.xs),
+                ],
+                Text(lesson.practice.task.of(context), style: body),
+                if (tempo != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    uiText(
+                      context,
+                      V1CourseCopy.readerTempo,
+                      values: {'v0': tempo.open, 'v1': tempo.target},
+                    ),
+                    style: monoText(size: 12, color: palette.textMono),
+                  ),
+                ],
+              ]),
             if (_hasTestFlow)
               section(uiText(context, TestFlowCopy.title), [
                 FilledButton.icon(
@@ -427,7 +490,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                           context,
                           title: lesson.title.of(context),
                           holdSeconds: camera.holdSeconds,
+                          lessonId: lesson.id,
                           source: widget.cameraSource,
+                          sessionStore: widget.sessionStore,
                         ),
                       ),
                       icon: const Icon(Icons.videocam_outlined),

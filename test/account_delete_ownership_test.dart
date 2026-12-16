@@ -12,6 +12,7 @@ import 'package:ostinato/app/session_store.dart';
 
 import 'support/account_delete_fixture.dart';
 import 'support/fake_practice_audio_port.dart';
+import 'support/pump_until.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -51,13 +52,24 @@ void main() {
     expect(h.transport.deleteCalls, 1);
   });
 
-  for (final transition in ['fresh-same-UUID', 'A-null-A-same-token', 'A-B']) {
-    testWidgets('old deletion dialog cannot dispatch after $transition', (
-      tester,
-    ) async {
+  // Zero is the plain run. The second run holds the deletion request for a real
+  // 250 ms on both legs, as a loaded machine would: the test must wait on the
+  // actual events, never on a fixed real-time budget (OST-240, as OST-220).
+  for (final (latency, transition) in [
+    for (final latency in const [Duration.zero, Duration(milliseconds: 250)])
+      for (final transition in ['fresh-same-UUID', 'A-null-A-same-token', 'A-B'])
+        (latency, transition),
+  ]) {
+    final under = latency == Duration.zero
+        ? ''
+        : ' under ${latency.inMilliseconds} ms real transport latency';
+    testWidgets(
+        'old deletion dialog cannot dispatch after $transition$under',
+        (tester) async {
       final h = (await tester.runAsync(
         () => AccountDeleteFixture.create(delayed: true),
       ))!;
+      h.transport.realLatency = latency;
       try {
         final page = h.pageClient();
         await tester.pumpWidget(
@@ -71,7 +83,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Delete Motion account'));
+        await tester.tap(find.text('Delete Yula Lab account'));
         await tester.pumpAndSettle();
         expect(
           find.widgetWithText(FilledButton, 'Delete account'),
@@ -102,12 +114,20 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 400));
         await tester.pump();
-        for (var attempt = 0; attempt < 20; ++attempt) {
-          await tester.runAsync(() async {
-            await Future<void>.delayed(const Duration(milliseconds: 1));
-          });
-          await tester.pump(const Duration(milliseconds: 5));
-          if (h.transport.deleteRequests.isNotEmpty) break;
+        // The old dialog's action is decided once the dialog is gone; a wrongly
+        // admitted Core delete is then visible at its HTTP request, however
+        // long a loaded machine holds it (no fixed real-time budget).
+        await pumpUntilTrue(
+          tester,
+          () => find.byType(AlertDialog).evaluate().isEmpty,
+          'the old deletion dialog closing',
+        );
+        if (h.coreDeleteCalls != 0) {
+          await pumpUntilTrue(
+            tester,
+            () => h.transport.deleteRequests.isNotEmpty,
+            'the admitted Core delete reaching the HTTP recorder',
+          );
         }
         expect(find.byType(AlertDialog), findsNothing);
         if (h.coreDeleteCalls != 0) {
@@ -129,16 +149,11 @@ void main() {
         // release the held response and drain actual Core sign-out in both zones.
         await tester.pumpWidget(const SizedBox());
         h.transport.confirm();
-        for (
-          var attempt = 0;
-          attempt < 40 && h.coreDeletesSettled != h.coreDeleteCalls;
-          ++attempt
-        ) {
-          await tester.runAsync(() async {
-            await Future<void>.delayed(const Duration(milliseconds: 1));
-          });
-          await tester.pump(const Duration(milliseconds: 5));
-        }
+        await pumpUntilEvent(
+          tester,
+          h.coreDeletesAllSettled,
+          'every dispatched Core deletion settling',
+        );
         expect(
           h.coreDeletesSettled,
           h.coreDeleteCalls,
@@ -471,6 +486,7 @@ void main() {
     await h.transport.started.future;
     try {
       expect(h.transport.deleteAuthorization, 'Bearer A-session1');
+      h.transport.refreshAs = (aliceUuid, 'A-refreshed');
       await h.client.auth.refreshSession('local-refresh');
       await Future<void>.delayed(Duration.zero);
       await h.runtime.refreshIdentity();
@@ -572,6 +588,7 @@ void main() {
       expect(h.ownership.value, isFalse);
       expect(owner.grantFor(deniedRoute), isNull);
       final beforeRefresh = h.ownership.revision;
+      h.transport.refreshAs = (aliceUuid, 'A-refreshed');
       await h.client.auth.refreshSession('local-refresh');
       await Future<void>.delayed(Duration.zero);
       await h.runtime.refreshIdentity();
@@ -667,6 +684,7 @@ void main() {
     addTearDown(h.close);
     final page = h.pageClient();
     final beforeRefresh = h.ownership.revision;
+    h.transport.refreshAs = (aliceUuid, 'A-refreshed');
     await h.client.auth.refreshSession('local-refresh');
     await Future<void>.delayed(Duration.zero);
     await h.runtime.refreshIdentity();

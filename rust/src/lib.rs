@@ -10,6 +10,21 @@ pub mod api;
 // R2 saf DSP çekirdeği (OST-064): Dart'a AÇILMAZ, ürün koduna bağlanmaz (R4'te).
 pub mod dsp;
 
+// B6 saf birleştirme/çakışma mantığı (OST-012): Dart'a AÇILMAZ.
+pub mod sync;
+
+// OST-080 saf FSRS-6 zamanlayıcı çekirdeği: Dart'a AÇILMAZ.
+pub mod srs;
+
+// OST-068 R6 dilim 2 saf pratik döngüsü kümesi: Dart'a AÇILMAZ.
+pub mod practice;
+
+// OST-068 R6 dilim 1: saf haftalık hedef mantığı (Dart `weekly_goal.dart` portu): Dart'a AÇILMAZ.
+pub mod retention;
+
+// YENİ-54 dilim 1: saf alıştırma üreteci çekirdeği (köprüsüz): Dart'a AÇILMAZ.
+pub mod drill;
+
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml
 // `[lints.clippy]`) bu modüle uygulamıyoruz. `api/` unsafe-yasaklıdır.
 #[allow(

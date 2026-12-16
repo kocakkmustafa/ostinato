@@ -16,11 +16,9 @@ Neden var (2026-08-07, O-050 · JabLab'ın 7→12 deseninin Ostinato hâli):
   yazılsaydı taksonomiye yeni bir kapsam-dışı hata eklendiği gün çalgı
   sayfası sessizce eksik kalırdı — ve eksikliği hiçbir kapı görmezdi.
 
-Üretilen alan: `honesty.outOfScopeDerived`. `comingSoonInThisDiscipline`
-ELLE yazılmaya devam eder ve bu betik ona DOKUNMAZ — iki liste iki AYRI
-sınıf: biri "ölçemediğimiz için yok", diğeri "kapsam dışı bıraktığımız için
-yok". İkisini tek listede toplamak, iki farklı gerekçeyi tek gerekçe gibi
-göstermek olurdu.
+Üretilen alan: `honesty.outOfScopeDerived` (+ `_outOfScopeDerived_source`
+açıklaması). `comingSoonInThisDiscipline` YENİ-19'da (#340) kütüphaneden
+kaldırıldı; yazma modu o alanı ya da ona atıf yapan metni ÜRETMEZ.
 
 `--check`: üretilen alan kaynakla aynı mı? (regen sonrası bayatlamayı kapatan
 kilit taşı — `gen_posture_contract.py --check` ile aynı desen.)
@@ -114,10 +112,7 @@ def main():
                 f"URETILDI: tools/gen_out_of_scope.py <- {TAXONOMY} "
                 f"(inV1Scope=false olan hatalar: "
                 f"{', '.join(sorted(e['code'] for e in json.loads(Path(TAXONOMY).read_text(encoding='utf-8'))['instruments'][disc['id']]['errors'] if not e.get('inV1Scope', True)))}). "
-                f"ELLE DUZENLEME. "
-                f"comingSoonInThisDiscipline AYRI ve elle yazilir: o liste "
-                f"'olcemedigimiz icin yok', bu liste 'kapsam disi biraktigimiz "
-                f"icin yok' — iki ayri gerekce, tek listede toplanmaz.")
+                f"ELLE DUZENLEME. ")
 
     if check:
         # VAKUM (O-059): taksonomi okunamaz ya da filtre kırılırsa türetim

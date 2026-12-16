@@ -137,6 +137,7 @@ public class PlatformVideoViewTest {
     when(surface.isValid()).thenReturn(true);
     final SurfaceHolder holder = mock(SurfaceHolder.class);
     when(holder.getSurface()).thenReturn(surface);
+    installHolder(oldView, holder);
 
     when(oldPlayer.isRevoked()).thenReturn(true);
     callback.surfaceCreated(holder);
@@ -240,6 +241,7 @@ public class PlatformVideoViewTest {
     when(surface.isValid()).thenReturn(true);
     final SurfaceHolder holder = mock(SurfaceHolder.class);
     when(holder.getSurface()).thenReturn(surface);
+    installHolder(view, holder);
 
     callback.surfaceCreated(holder);
     verify(exoPlayer).setVideoSurface(surface);
@@ -308,6 +310,7 @@ public class PlatformVideoViewTest {
     when(surface.isValid()).thenReturn(true);
     final SurfaceHolder holder = mock(SurfaceHolder.class);
     when(holder.getSurface()).thenReturn(surface);
+    installHolder(view, holder);
     callback.surfaceCreated(holder);
     clearInvocations(exoPlayer);
     doAnswer(
@@ -332,6 +335,21 @@ public class PlatformVideoViewTest {
 
     view.dispose();
     verify(exoPlayer).clearVideoSurface(surface);
+  }
+
+  /**
+   * Gives {@code view} a spied SurfaceView whose holder is {@code holder}. Robolectric's
+   * FakeSurfaceHolder.getSurface() returns null (4.16 and 4.17 alike), and the view's dispose
+   * path fails closed on a null surface on purpose, so a test that disposes the view must supply
+   * a holder with a surface. Call callbackOf(view) first: it reads the original view's holder.
+   */
+  private static void installHolder(PlatformVideoView view, SurfaceHolder holder)
+      throws Exception {
+    final Field field = PlatformVideoView.class.getDeclaredField("surfaceView");
+    field.setAccessible(true);
+    final SurfaceView surfaceView = spy((SurfaceView) field.get(view));
+    field.set(view, surfaceView);
+    when(surfaceView.getHolder()).thenReturn(holder);
   }
 
   private static VideoPlayer mockedPlayer(ExoPlayer exoPlayer) {

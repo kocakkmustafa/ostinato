@@ -19,6 +19,7 @@ import 'package:ostinato/app/app_theme_preferences.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ownership_guarded_account_client.dart';
+import 'package:ostinato/app/sensitive_screen/sensitive_screen_guard.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 const _id = '00000000-0000-4000-8000-000000000001';
@@ -406,6 +407,15 @@ Future<void> _mount(WidgetTester tester, _Fixture f, String tag) async {
   // Core's account page can only open Core's membership page (Motion+);
   // Ostinato does not offer Motion+, so Settings links the Ostinato page.
   expect(page.membershipAvailable, isFalse);
+  // OST-203: the production page factory marks the account page sensitive
+  // (app-switcher mask); removing the wrapper must break this probe.
+  expect(
+    find.ancestor(
+      of: find.byType(MotionAccountPage),
+      matching: find.byType(SensitiveScreenGuard),
+    ),
+    findsOneWidget,
+  );
 }
 
 Finder _name(MotionAccountLocalizations strings) => find.byWidgetPredicate(

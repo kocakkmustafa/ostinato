@@ -1,0 +1,95 @@
+{
+  "id": "ear-s2-m08-07",
+  "title": {
+    "en": "Major, minor or dominant seventh?",
+    "tr": "Majör mü, minör mü, dominant 7'li mi?"
+  },
+  "goal": {
+    "en": "Tells major, minor and dominant seventh chords apart by ear.",
+    "tr": "Majör, minör ve dominant 7'li akorları kulaktan ayırt eder."
+  },
+  "explanation": [
+    {
+      "en": "Start from the major triad: do-mi-sol. Listen for the middle note first.",
+      "tr": "Majör üçlüden başla: do-mi-sol. Önce ortadaki notaya kulak ver."
+    },
+    {
+      "en": "In a minor triad the middle note is a half step lower: do-mi♭-sol.",
+      "tr": "Minör üçlüde orta nota yarım ses aşağıdadır: do-mi♭-sol."
+    },
+    {
+      "en": "A dominant seventh adds a fourth note above the triad. It sounds major with extra tension, as if it wants to move on.",
+      "tr": "Dominant 7'li, üçlünün üstüne dördüncü bir nota ekler. Majör gibi çalar ama gergindir; sanki ilerlemek ister."
+    },
+    {
+      "en": "Count the notes first: three notes is a triad, four is a seventh chord. Then judge the middle note.",
+      "tr": "Önce nota sayısını say: üç nota üçlü, dört nota yedili akordur. Sonra ortadaki notayı değerlendir."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Hear the chord and choose: major, minor or dominant seventh. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
+      "tr": "Akoru dinle ve seç: majör mü, minör mü, dominant 7'li mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 10 of 12 answers correct.",
+        "tr": "12 cevabın en az 10'u doğru."
+      },
+      "minCorrect": 10
+    },
+    "drill": {
+      "type": "triad_quality",
+      "count": 12,
+      "params": {
+        "qualities": [
+          "major",
+          "minor",
+          "dominant7"
+        ],
+        "inversions": false,
+        "arpeggiate": true,
+        "range": "C3-C5"
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: dominant seventh chosen for major.",
+        "tr": "Farklı cevap: majör yerine dominant 7'li seçildi."
+      },
+      "fix": {
+        "en": "Replay note by note and count: only four notes make a seventh chord.",
+        "tr": "Nota nota yeniden dinle ve say: yedili akor yalnız dört notadır."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Replay the note-by-note version and compare it with do-mi-sol in your head.",
+    "tr": "Nota nota çalınışı yeniden dinle ve içinden do-mi-sol'le karşılaştır."
+  },
+  "minutes": 8,
+  "expertPending": true
+}

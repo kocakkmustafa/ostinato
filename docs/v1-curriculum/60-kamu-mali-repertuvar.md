@@ -36,7 +36,7 @@
 | Méthode, Op. 241 — Andantino'lar (seçme) | Ferdinando Carulli (1770–1841) | Paris, 1825 | gtr-s3-m12-11 | |
 | Introduction à l'étude de la guitare, Op. 60 (seçme ders) | Fernando Sor (1778–1839) | Paris, 1837 | gtr-s4-m19a-13, gtr-s4-test-a | |
 | Méthode complète, Op. 59 (kolay parça seçmesi) | Matteo Carcassi (1792–1853) | Paris, 1836 | gtr-s4-m19a-17, gtr-s4-test-a | Op. 60 etütleri S5+ |
-| Nuevo método para guitarra (kolay çalışma) | Dionisio Aguado (1784–1849) | Madrid, 1843 | gtr-s4-test-a (havuz) | |
+| ~~Nuevo método para guitarra (kolay çalışma)~~ | Dionisio Aguado (1784–1849) | Madrid, 1843 | — | 2026-12-12 YENİ-51: somut parça/sayfa kimliği olmadığı için gtr-s4-test-a havuzundan ve ders metninden çıkarıldı |
 | Greensleeves | Geleneksel, İngiliz (16. yy) | Ezgi; 19. yy derlemeleri | gtr-s4-m19a-12 | Ostinato düzenlemesi |
 | Scarborough Fair | Geleneksel, İngiliz | Ezgi; 19. yy derlemeleri | gtr-s4-m19a-16 | **20. yy popüler düzenlemesi ve kaydı telifli**; yalnız eski ezgi varyantı kullanılır, modern düzenleme referans alınmaz |
 | 12-bar blues formu, I–IV–V, I–V–vi–IV ilerlemeleri | — | — | S2–S3 | Akor ilerlemesi ve biçim korunmaz; riff'ler özgün |

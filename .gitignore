@@ -55,3 +55,23 @@ coverage/
 
 # IDE'nin kişisel oturum durumu (OST-005): izlemeden çıkarıldı, kaynak değil.
 .idea/workspace.xml
+
+# YENİ-2 (güvenlik): sır desenleri — genel ağ. Sırlar ~/.secrets/yula/ ya da ~/.appstoreconnect/
+# altında durur, asla depoda. Şablonlar (*.example, *.sample, *.template) İZLENİR ve sır TAŞIMAZ.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.p12
+*.pfx
+*.p8
+*.pem
+*.mobileprovision
+*.provisionprofile
+key.properties
+!key.properties.example
+service-account*.json
+*-service-account*.json
+google-services.json
+GoogleService-Info.plist

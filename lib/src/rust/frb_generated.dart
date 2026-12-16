@@ -66,7 +66,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -538790108;
+  int get rustContentHash => 219294152;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -86,6 +86,12 @@ abstract class RustLibApi extends BaseApi {
   });
 
   Future<int> crateApiPanicProbe({required String message});
+
+  SrsSchedule crateApiSrsSchedule({
+    required List<SrsReview> reviews,
+    required double daysSinceLast,
+    required double desiredRetention,
+  });
 }
 
 class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
@@ -182,6 +188,37 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiPanicProbeConstMeta =>
       const TaskConstMeta(debugName: "panic_probe", argNames: ["message"]);
 
+  @override
+  SrsSchedule crateApiSrsSchedule({
+    required List<SrsReview> reviews,
+    required double daysSinceLast,
+    required double desiredRetention,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_srs_review(reviews, serializer);
+          sse_encode_f_64(daysSinceLast, serializer);
+          sse_encode_f_64(desiredRetention, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_srs_schedule,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kCrateApiSrsScheduleConstMeta,
+        argValues: [reviews, daysSinceLast, desiredRetention],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiSrsScheduleConstMeta => const TaskConstMeta(
+    debugName: "srs_schedule",
+    argNames: ["reviews", "daysSinceLast", "desiredRetention"],
+  );
+
   @protected
   String dco_decode_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -216,6 +253,38 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Uint8List;
+  }
+
+  @protected
+  List<SrsReview> dco_decode_list_srs_review(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_srs_review).toList();
+  }
+
+  @protected
+  SrsReview dco_decode_srs_review(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return SrsReview(
+      rating: dco_decode_u_8(arr[0]),
+      elapsedDays: dco_decode_f_64(arr[1]),
+    );
+  }
+
+  @protected
+  SrsSchedule dco_decode_srs_schedule(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return SrsSchedule(
+      stability: dco_decode_f_64(arr[0]),
+      difficulty: dco_decode_f_64(arr[1]),
+      intervalDays: dco_decode_u_32(arr[2]),
+      retrievabilityNow: dco_decode_f_64(arr[3]),
+    );
   }
 
   @protected
@@ -274,6 +343,41 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
     return deserializer.buffer.getUint8List(len_);
+  }
+
+  @protected
+  List<SrsReview> sse_decode_list_srs_review(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <SrsReview>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_srs_review(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  SrsReview sse_decode_srs_review(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_rating = sse_decode_u_8(deserializer);
+    var var_elapsedDays = sse_decode_f_64(deserializer);
+    return SrsReview(rating: var_rating, elapsedDays: var_elapsedDays);
+  }
+
+  @protected
+  SrsSchedule sse_decode_srs_schedule(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_stability = sse_decode_f_64(deserializer);
+    var var_difficulty = sse_decode_f_64(deserializer);
+    var var_intervalDays = sse_decode_u_32(deserializer);
+    var var_retrievabilityNow = sse_decode_f_64(deserializer);
+    return SrsSchedule(
+      stability: var_stability,
+      difficulty: var_difficulty,
+      intervalDays: var_intervalDays,
+      retrievabilityNow: var_retrievabilityNow,
+    );
   }
 
   @protected
@@ -347,6 +451,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putUint8List(self);
+  }
+
+  @protected
+  void sse_encode_list_srs_review(
+    List<SrsReview> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_srs_review(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_srs_review(SrsReview self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_8(self.rating, serializer);
+    sse_encode_f_64(self.elapsedDays, serializer);
+  }
+
+  @protected
+  void sse_encode_srs_schedule(SrsSchedule self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.stability, serializer);
+    sse_encode_f_64(self.difficulty, serializer);
+    sse_encode_u_32(self.intervalDays, serializer);
+    sse_encode_f_64(self.retrievabilityNow, serializer);
   }
 
   @protected

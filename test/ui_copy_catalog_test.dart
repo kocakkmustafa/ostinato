@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/course/ear_weak_points_copy.dart';
+import 'package:ostinato/app/practice/loop/ear_review_due.dart';
 import 'package:ostinato/app/device_accuracy_copy.dart';
 import 'package:ostinato/app/drill/drill_copy.dart';
 import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
@@ -13,6 +15,7 @@ import 'package:ostinato/app/parental_consent/parental_consent_copy.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/display/practice_display_copy.dart';
 import 'package:ostinato/app/practice/loop/hearing_hint_copy.dart';
+import 'package:ostinato/app/practice/setup/mic_health_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_pause_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_rhythm_copy.dart';
 import 'package:ostinato/app/practice/loop/reference_copy.dart';
@@ -25,6 +28,7 @@ import 'package:ostinato/app/screens/settings_copy.dart';
 import 'package:ostinato/app/screens/v1_home_copy.dart';
 import 'package:ostinato/app/tuner/tuner_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
+import 'support/l10n_union.dart';
 
 /// New UI copy lives in Dart (`*_copy.dart`) and in a JSON source under
 /// `content/ui/` that `tool/build_message_ids.py --pending content/ui`
@@ -49,8 +53,11 @@ void main() {
     'content/ui/camera-lesson.json': CameraLessonCopy.all,
     'content/ui/parental-consent.json': ParentalConsentCopy.all,
     'content/ui/hearing-hints.json': HearingHintCopy.all,
+    'content/ui/mic-health.json': MicHealthCopy.all,
     'content/ui/practice-pause.json': PracticePauseCopy.all,
     'content/ui/stage-intro.json': StageIntroCopy.all,
+    'content/ui/ear-weak-points.json': EarWeakPointsCopy.all,
+    'content/ui/ear-review-due.json': EarReviewDueCopy.all,
   };
 
   for (final entry in catalogs.entries) {
@@ -86,10 +93,7 @@ void main() {
 
   test('v1 home, FK2, course, FK4 and FK6 copy are in all 14 catalogs', () {
     for (final tag in supportedLanguageTags) {
-      final messages =
-          (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
-                  as Map<String, dynamic>)['messages']
-              as Map<String, dynamic>;
+      final messages = l10nMessages(tag);
       for (final pair in [
         ...V1HomeCopy.all,
         ...OwnRecordingCopy.all,
@@ -124,10 +128,7 @@ void main() {
   });
 
   group('translation coverage (backlog closed 2026-11-01)', () {
-    Map<String, dynamic> catalog(String tag) =>
-        (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
-                as Map<String, dynamic>)['messages']
-            as Map<String, dynamic>;
+    Map<String, dynamic> catalog(String tag) => l10nMessages(tag);
 
     List<UiCopy> sourcePairs() {
       final pairs = <UiCopy>{};

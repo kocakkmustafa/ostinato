@@ -6,8 +6,11 @@ import 'package:flutter/semantics.dart';
 import '../account_connection.dart';
 import '../app_theme.dart';
 import '../course_access.dart';
+import '../design/busy.dart';
 import '../design/glass_layer.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
+import '../design/widgets.dart' show FocusRing;
 import '../ostinato_release_policy.dart';
 import '../practice/loop/metronome_beat_view.dart';
 import '../practice/loop/practice_loop_screen.dart';
@@ -1081,7 +1084,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               key: Key('stage-loading'),
               width: 24,
               height: 24,
-              child: CircularProgressIndicator(strokeWidth: 2),
+              child: OstinatoBusy(strokeWidth: 2),
             ),
           ),
         ),
@@ -1242,9 +1245,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             child: LayoutBuilder(
               builder: (context, box) => Stack(
                 children: <Widget>[
-                  Positioned(
-                    left: 0,
-                    right: 0,
+                  PositionedDirectional(
+                    start: 0,
+                    end: 0,
                     top: 0,
                     height: box.maxHeight * 0.4,
                     // The tap area around the layer: it closes it by touch and
@@ -1301,14 +1304,17 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     Widget handle(String key, UiCopy label, StageHandle h) => Expanded(
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
-        child: OutlinedButton(
-          key: Key(key),
-          focusNode: _handleFocus[h],
-          onPressed: _busy ? null : () => _tapHandle(h),
-          child: Text(
-            uiText(context, label),
-            textAlign: TextAlign.center,
-            style: hankenText(size: 14, weight: FontWeight.w500),
+        child: FocusRing(
+          borderRadius: OstinatoRadius.all(OstinatoRadius.pill),
+          child: OutlinedButton(
+            key: Key(key),
+            focusNode: _handleFocus[h],
+            onPressed: _busy ? null : () => _tapHandle(h),
+            child: Text(
+              uiText(context, label),
+              textAlign: TextAlign.center,
+              style: hankenText(size: 14, weight: FontWeight.w500),
+            ),
           ),
         ),
       ),

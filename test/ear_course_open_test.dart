@@ -14,6 +14,7 @@ import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 
+import 'support/course_file_counts.dart';
 import 'support/practice_host.dart';
 
 final class _NoProgress implements V1PracticeProgress {
@@ -56,9 +57,9 @@ void main() {
     ear = await V1CourseCatalog.load(course: 'ear');
   });
 
-  test('bundled: 50 ear lessons in two levels; level 1 is free', () async {
+  test('bundled: 65 ear lessons in two levels; level 1 is free', () async {
     expect(ear.course, 'ear');
-    expect(ear.lessons, hasLength(50));
+    expect(ear.lessons, hasLength(67));
     expect([for (final l in ear.levels) l.level], [1, 2]);
     expect(ear.units.first.requiredGateIds, isEmpty);
     // Level 2 opens after the level-1 test.
@@ -67,11 +68,12 @@ void main() {
       for (final l in ear.lessons)
         if (isFreeV1Lesson(l.id, paidFeaturesAvailable: true)) l.id,
     ];
-    expect(free, hasLength(25));
+    expect(free, hasLength(34));
     expect(free.every((id) => id.startsWith('ear-s1-')), isTrue);
     // The guitar catalog is unchanged by the course parameter.
     final gtr = await V1CourseCatalog.load();
-    expect(gtr.lessons, hasLength(240));
+    final gtrCounts = courseFileCounts('gtr');
+    expect(gtr.lessons, hasLength(gtrCounts.lessons + gtrCounts.tests));
     expect(gtr.lessons.every((l) => l.lesson.course == 'gtr'), isTrue);
   });
 
@@ -116,7 +118,17 @@ void main() {
       find.text('Level 1 is free · later levels need a membership'),
       findsOneWidget,
     );
-    expect(find.textContaining('All 50 lessons of the ear'), findsOneWidget);
+    // OST-195 (H-19): "N lessons and M level tests", the numbers from the
+    // lesson files (test/support), never the catalogue length (it counts tests).
+    final counts = courseFileCounts('ear');
+    expect(
+      find.textContaining(
+        'The ear training course has ${counts.lessons} lessons and '
+        '${counts.tests} level tests',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('All 50 lessons'), findsNothing);
     expect(find.text(V1CourseCopy.chipDrillReady.$1), findsWidgets);
     expect(find.text(V1CourseCopy.chipDrill.$1), findsNothing);
   });

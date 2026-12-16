@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_locale.dart';
 import '../../app_theme.dart';
+import '../../design/busy.dart';
 import '../../design/ostinato_theme.dart';
 import 'metronome.dart';
 
@@ -46,7 +47,7 @@ class MetronomeBeatView extends StatelessWidget {
           children: [
             if (state.inCountIn && active)
               Padding(
-                padding: const EdgeInsets.only(right: 10),
+                padding: const EdgeInsetsDirectional.only(end: 10),
                 child: Text(
                   '${state.countInRemaining}',
                   key: const Key('metronome-count-in'),
@@ -61,7 +62,10 @@ class MetronomeBeatView extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 3),
                 child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 60),
+                  duration: motionDuration(
+                    context,
+                    const Duration(milliseconds: 60),
+                  ),
                   key: Key('metronome-dot-$b'),
                   width: b == 0 ? 14 : 10,
                   height: b == 0 ? 14 : 10,

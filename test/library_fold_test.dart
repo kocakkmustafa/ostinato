@@ -30,6 +30,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 
 /// Görünür yükseklik — testin kurduğu yüzeyle AYNI olmalı.
@@ -86,8 +87,13 @@ void main() {
     await t.pump();
     await t.pump();
 
+    // 1.0.3: only open instruments (guitar) have a starter row; voice and
+    // piano rows were removed from the strip.
     final List<Discipline> withStarter = repo.disciplines
-        .where((Discipline d) => d.starterLesson != null)
+        .where(
+          (Discipline d) =>
+              d.starterLesson != null && ostinatoOpenInstruments.contains(d.id),
+        )
         .toList();
     // VAKUM: hiç starter yoksa bu testin ölçtüğü şey YOKTUR — sessizce
     // yeşil geçemez. (`starters` boşken ekran şeridi hiç çizmez.)

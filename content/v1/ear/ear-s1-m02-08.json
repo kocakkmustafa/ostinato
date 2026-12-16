@@ -1,0 +1,90 @@
+{
+  "id": "ear-s1-m02-08",
+  "title": {
+    "en": "High or low, closer pairs",
+    "tr": "Yüksek mi alçak mı, yakın çiftler"
+  },
+  "goal": {
+    "en": "Tells which of two notes is higher, even when they are close.",
+    "tr": "Birbirine yakın olsa da iki sesten hangisinin daha yüksek olduğunu bulur."
+  },
+  "explanation": [
+    {
+      "en": "High and low here mean pitch, not volume. A soft note can be high and a loud note can be low.",
+      "tr": "Buradaki 'yüksek' perde demektir, sesi açmak değil. Kısık çalan bir nota yüksek, gür çalan bir nota alçak olabilir."
+    },
+    {
+      "en": "Some pairs are now only a half step apart, the smallest step on the keyboard. Take your time with them.",
+      "tr": "Bazı çiftler artık yalnız yarım ses arayla durur; bu klavyedeki en küçük adımdır. Onlara zaman ayır."
+    },
+    {
+      "en": "Play both notes again in your head and raise your hand for the higher one.",
+      "tr": "İki notayı kafanda yeniden çal ve yüksek olanda elini kaldır."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Listen to two notes, some only a half step apart, and choose which one is higher: the first or the second.",
+      "tr": "İki notayı dinle; bazıları yalnız yarım ses arayla durur. Hangisinin daha yüksek olduğunu seç: birincisi mi, ikincisi mi?"
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 10 of 12 answers correct.",
+        "tr": "12 cevabın en az 10'u doğru."
+      },
+      "minCorrect": 10
+    },
+    "drill": {
+      "type": "pitch_direction",
+      "count": 12,
+      "params": {
+        "range": [
+          "C3",
+          "C5"
+        ],
+        "minSemitones": 1,
+        "notes": 2,
+        "varyVolume": true
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: close notes got mixed up.",
+        "tr": "Farklı cevap: birbirine yakın notalar karıştı."
+      },
+      "fix": {
+        "en": "Replay the pair and slide your hand up or down from the first note to the second.",
+        "tr": "Çifti yeniden dinle ve elini birinci notadan ikinciye yukarı ya da aşağı kaydır."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Go back to 'High or low?' first; its gaps are wider.",
+    "tr": "Önce 'Yüksek mi alçak mı?' dersine dön; oradaki aralar daha geniştir."
+  },
+  "minutes": 6,
+  "expertPending": true
+}

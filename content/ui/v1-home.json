@@ -8,38 +8,13 @@
     },
     {
       "id": "welcomeBody",
-      "en": "Play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. The v1 programme has 690 lessons across guitar, voice, piano and ear training. Guitar and ear training are open in this release; voice and piano follow.",
-      "tr": "Klik ve akan tabla çal; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. v1 programı 690 ders: gitar, ses, piyano ve kulak eğitimi. Bu sürümde gitar ve kulak eğitimi açık; ses ve piyano sırayla eklenecek."
+      "en": "Play along with a click and a scrolling tab; the app listens to each note and marks it correct, different note or couldn’t hear. Guitar and ear training are open.",
+      "tr": "Klik ve akan tabla çal; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar ve kulak eğitimi açık."
     },
     {
       "id": "welcomeNote",
       "en": "To pass a lesson, at least 80% of its notes need to be correct; then the next lesson opens. The first lessons of each course are free; later lessons need an Ostinato or Motion+ subscription.",
       "tr": "Bir dersi geçmek için notaların en az %80’i doğru olmalı; o zaman sıradaki ders açılır. Her kursun ilk dersleri ücretsizdir; sonraki dersler Ostinato veya Motion+ aboneliği gerektirir."
-    },
-    {
-      "id": "scopeTitle",
-      "en": "What’s inside",
-      "tr": "Neler var?"
-    },
-    {
-      "id": "scopePractice",
-      "en": "Measured practice — click, scrolling tab, feedback on every note.",
-      "tr": "Ölçülü pratik — klik, akan tab, nota başına geri bildirim."
-    },
-    {
-      "id": "scopeEar",
-      "en": "Ear training — on-screen drills, clapping with the click and part-by-part tests.",
-      "tr": "Kulak eğitimi — ekran alıştırmaları, klikle alkış ve bölüm bölüm testler."
-    },
-    {
-      "id": "scopeSetup",
-      "en": "Setup wizard — latency check, room noise, tuning.",
-      "tr": "Kurulum sihirbazı — gecikme ölçümü, oda sesi, akort."
-    },
-    {
-      "id": "scopeStreak",
-      "en": "Streak and weekly goal — every measured practice counts.",
-      "tr": "Seri ve haftalık hedef — her ölçülü pratik sayılır."
     },
     {
       "id": "micTitle",
@@ -58,8 +33,8 @@
     },
     {
       "id": "cameraBody",
-      "en": "The camera is used only in a few setup lessons, to look at posture and hand position. We ask for permission in that lesson. Video is processed on this device; it is not recorded or sent. All other lessons work without the camera.",
-      "tr": "Kamera yalnız birkaç kurulum dersinde, duruşa ve el konumuna bakmak için kullanılır. İzni o derste isteriz. Görüntü cihazda işlenir; kaydedilmez, gönderilmez. Diğer dersler kamerasız çalışır."
+      "en": "The camera is used only in a few setup lessons, to look at posture and hand position. We ask for permission in that lesson. Video is processed on this device. All other lessons work without the camera.",
+      "tr": "Kamera yalnız birkaç kurulum dersinde, duruşa ve el konumuna bakmak için kullanılır. İzni o derste isteriz. Görüntü cihazda işlenir. Diğer dersler kamerasız çalışır."
     },
     {
       "id": "progressTitle",
@@ -83,8 +58,8 @@
     },
     {
       "id": "homeIntro",
-      "en": "Play your next lesson with a click and a scrolling tab; we show what we heard on every note. Ear training is open too; voice and piano courses open in turn.",
-      "tr": "Sıradaki dersini klik ve akan tabla çal; her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık; ses ve piyano kursları sırayla açılacak."
+      "en": "Play your next lesson with a click and a scrolling tab; we show what we heard on every note. Ear training is open too.",
+      "tr": "Sıradaki dersini klik ve akan tabla çal; her notada ne duyduğumuzu gösteririz. Kulak eğitimi de açık."
     },
     {
       "id": "guitarCardOpen",
@@ -110,21 +85,6 @@
       "id": "earCardNext",
       "en": "Ear training open · next lesson: {v0}",
       "tr": "Kulak eğitimi açık · sıradaki ders: {v0}"
-    },
-    {
-      "id": "comingSoon",
-      "en": "Closed · This course is not open in this build.",
-      "tr": "Kapalı · Bu kurs bu sürümde açık değil."
-    },
-    {
-      "id": "comingSoonVoice",
-      "en": "The voice course will cover a comfortable, healthy start, pitch matching, scales and range, intervals, rhythm and sight-singing, and first songs.",
-      "tr": "Ses kursu rahat ve sağlıklı bir başlangıç, perde eşleştirme, gamlar ve menzil, aralıklar, ritim ve deşifre ile ilk şarkıları kapsayacak."
-    },
-    {
-      "id": "comingSoonPiano",
-      "en": "The piano course will cover seating and hand shape, reading both clefs, rhythm, scales and triads, playing with both hands, accompaniment patterns and first pieces.",
-      "tr": "Piyano kursu oturuş ve el şekli, iki anahtarda okuma, ritim, gamlar ve üçlüler, iki elle çalma, eşlik kalıpları ve ilk eserleri kapsayacak."
     },
     {
       "id": "measuredTitle",

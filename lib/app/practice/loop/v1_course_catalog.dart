@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/services.dart';
 
 import '../../curriculum/v1_lesson.dart';
@@ -99,7 +97,11 @@ final class V1CourseLesson {
 }
 
 /// A module (`gtr-s1-m02`), a track module (`gtr-s4-m19a`) or a level test
-/// (`gtr-s1-test`, `gtr-s4-test-a`). Its last lesson is its gate (§6.4).
+/// (`gtr-s1-test`, `gtr-s4-test-a`). Its gate (§6.4) is its last lesson that is
+/// not a drill-only lesson ([V1LessonAvailability.drillSoon]): such a lesson
+/// has no measurement, so as a gate its own self-report would open the next
+/// unit (YENİ-14: pilot lessons were appended after the old gates). A unit
+/// made only of drill-only lessons keeps its last lesson.
 final class V1CourseUnit {
   const V1CourseUnit({
     required this.id,
@@ -124,7 +126,10 @@ final class V1CourseUnit {
   final List<String> requiredGateIds;
 
   bool get isTest => module == null;
-  V1CourseLesson get gate => lessons.last;
+  V1CourseLesson get gate => lessons.lastWhere(
+    (l) => l.availability != V1LessonAvailability.drillSoon,
+    orElse: () => lessons.last,
+  );
 }
 
 final class V1CourseLevel {
@@ -249,7 +254,18 @@ final class V1CourseCatalog {
     String? previousUnit,
     String course,
   ) {
-    String? gateOf(String unitId) => byUnit[unitId]?.last.id;
+    // Same rule as [V1CourseUnit.gate].
+    String? gateOf(String unitId) {
+      final ls = byUnit[unitId];
+      if (ls == null) return null;
+      return ls
+          .lastWhere(
+            (l) => classify(l).$1 != V1LessonAvailability.drillSoon,
+            orElse: () => ls.last,
+          )
+          .id;
+    }
+
     if (module != null && track != null) {
       if (first.prerequisites.isNotEmpty) return first.prerequisites;
       return [
@@ -324,7 +340,8 @@ final class V1CourseCatalog {
           ..sort();
     final lessons = <V1Lesson>[];
     for (final path in paths) {
-      lessons.add(V1Lesson.fromJson(jsonDecode(await b.loadString(path))));
+      // YENİ-24: through the Core envelope (strict decoder + v1 rules).
+      lessons.add(V1Lesson.decode(Uint8List.sublistView(await b.load(path))));
     }
     return V1CourseCatalog(lessons, course: course);
   }
@@ -417,6 +434,12 @@ final class V1CourseState {
     if (check.evidence == V1CheckEvidence.tunerCheck ||
         check.evidence == V1CheckEvidence.testPass) {
       return V1GateClear.measured;
+    }
+    // A bare self-report on a held lesson is not a measurement: it never
+    // clears a gate (a unit is not opened by an unmeasured lesson).
+    if (l.availability == V1LessonAvailability.held &&
+        check.evidence == V1CheckEvidence.selfReport) {
+      return V1GateClear.none;
     }
     return l.selfReportable ? V1GateClear.selfReported : V1GateClear.none;
   }
@@ -512,6 +535,23 @@ final class V1CourseState {
       if (isOpen(l.id) && !isDone(l)) return l;
     }
     return null;
+  }
+
+  /// YENİ-20: "Start next lesson" on a fresh install (no run, no check yet)
+  /// goes straight to the first open measured lesson; the reading and tuner
+  /// lessons stay in the list, in course order, for later. Once there is any
+  /// progress this is [next].
+  V1CourseLesson? get startNext {
+    if (records.isEmpty && checks.isEmpty) {
+      for (final l in catalog.lessons) {
+        if (l.availability == V1LessonAvailability.measured &&
+            isOpen(l.id) &&
+            !isDone(l)) {
+          return l;
+        }
+      }
+    }
+    return next;
   }
 
   /// Done / total lessons in a unit.

@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Aralık/yazı/yarıçap token TAVANI (ratchet) — OST-108, token sistemi aşama 2.
+
+Renk için `validate_color_tokens.py` var (aşama 1). Bu kapı kalan üç ölçeği
+izler: `OstinatoSpace` (aralık), `OstinatoType` (yazı boyu), `OstinatoRadius`
+(yarıçap) — `lib/app/design/ostinato_tokens.dart`.
+
+Toplu dönüşüm bu kapının işi DEĞİL; kapı yalnız YÖN verir:
+  · ham sayı sayısı > tavan  → KIRMIZI (yeni ham sayı eklendi: token kullan)
+  · ham sayı sayısı < tavan  → yeşil, tavanı düşür (`--write` ile)
+  · tavan dosyası yok/bozuk  → KIRMIZI (gevşeme yok)
+Tavan yalnız AŞAĞI çekilir; yukarı çekmek review'da görünür bir diff'tir.
+
+Sayılan ham sayılar (sıfır ve token ifadeleri sayılmaz):
+  spacing    `EdgeInsets.*(...)` / `EdgeInsetsDirectional.*(...)` içindeki sayı
+             değişmezleri + `SizedBox(width|height: N)`
+  typography `fontSize: N` + `hankenText/monoText(size: N)`
+  radius     `BorderRadius.circular(N)` + `Radius.circular(N)`
+Kapsam dışı: `ostinato_tokens.dart` (token tanımı), yorumlar.
+
+    python3 tools/validate_layout_tokens.py            # kapı
+    python3 tools/validate_layout_tokens.py --write    # tavanı bugünkü sayıya çek (yalnız düşüş)
+    python3 tools/validate_layout_tokens.py --selftest
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LIB = ROOT / "lib"
+CEILING = ROOT / "tools" / "layout_token_ceiling.v1.json"
+CATEGORIES = ("spacing", "typography", "radius")
+TOKENS_FILE = "ostinato_tokens.dart"
+
+#: Vakum eşiği: gerçek ağaçta bu kadar ham sayı bulunmazsa tarayıcı kördür.
+MIN_TOTAL = 50
+
+NUM = re.compile(r"(?<![\w.$])\d+(?:\.\d+)?(?![\w.])")
+#: Çağrı başlangıçları; argüman metni dengeli parantezle kesilir.
+PATTERNS = {
+    "spacing": re.compile(r"\bEdgeInsets(?:Directional)?\.\w+\s*\("),
+    "typography": re.compile(r"\b(?:hankenText|monoText)\s*\("),
+    "radius": re.compile(r"\b(?:Border)?Radius\.circular\s*\("),
+}
+SIZEDBOX = re.compile(r"\bSizedBox\s*\(")
+FONT_SIZE = re.compile(r"\bfontSize:\s*([^,)\n]+)")
+NAMED_SIZE = re.compile(r"\bsize:\s*([^,)\n]+)")
+NAMED_WH = re.compile(r"\b(?:width|height):\s*([^,)\n]+)")
+
+
+def strip_comments(src: str) -> str:
+    out, i, n, q = [], 0, len(src), None
+    while i < n:
+        ch = src[i]
+        if q:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(src[i + 1]); i += 2; continue
+            if ch == q: q = None
+            i += 1; continue
+        if ch in ("'", '"'):
+            q = ch; out.append(ch); i += 1; continue
+        if ch == "/" and i + 1 < n and src[i + 1] == "/":
+            while i < n and src[i] != "\n":
+                out.append(" "); i += 1
+            continue
+        if ch == "/" and i + 1 < n and src[i + 1] == "*":
+            while i < n and not (src[i] == "*" and i + 1 < n and src[i + 1] == "/"):
+                out.append("\n" if src[i] == "\n" else " "); i += 1
+            out.append("  "); i += 2; continue
+        out.append(ch); i += 1
+    return "".join(out)
+
+
+def call_args(src: str, end: int) -> str:
+    """`end` açılış parantezinin HEMEN ardı; dengeli kapanışa dek metin."""
+    depth, i, n = 1, end, len(src)
+    while i < n:
+        if src[i] == "(":
+            depth += 1
+        elif src[i] == ")":
+            depth -= 1
+            if depth == 0:
+                break
+        i += 1
+    return src[end:i]
+
+
+def nonzero_literals(expr: str) -> int:
+    return sum(1 for m in NUM.finditer(expr) if float(m.group(0)) != 0)
+
+
+def count_source(src: str) -> dict:
+    src = strip_comments(src)
+    c = dict.fromkeys(CATEGORIES, 0)
+    for m in PATTERNS["spacing"].finditer(src):
+        c["spacing"] += nonzero_literals(call_args(src, m.end()))
+    for m in SIZEDBOX.finditer(src):
+        for w in NAMED_WH.finditer(call_args(src, m.end())):
+            c["spacing"] += nonzero_literals(w.group(1))
+    for m in FONT_SIZE.finditer(src):
+        c["typography"] += nonzero_literals(m.group(1))
+    for m in PATTERNS["typography"].finditer(src):
+        for s in NAMED_SIZE.finditer(call_args(src, m.end())):
+            c["typography"] += nonzero_literals(s.group(1))
+    for m in PATTERNS["radius"].finditer(src):
+        c["radius"] += nonzero_literals(call_args(src, m.end()))
+    return c
+
+
+def count_literals(lib) -> dict:
+    total = dict.fromkeys(CATEGORIES, 0)
+    for path in sorted(Path(lib).rglob("*.dart")):
+        if path.name == TOKENS_FILE:
+            continue
+        for k, v in count_source(path.read_text(encoding="utf-8")).items():
+            total[k] += v
+    return total
+
+
+SYNTHETIC = ("final a = EdgeInsets.all(12); final b = BorderRadius.circular(8); "
+             "final c = TextStyle(fontSize: 14);")
+
+
+def synthetic_control():
+    """Sorun listesi (boş = tarayıcı canlı)."""
+    got = count_source(SYNTHETIC)
+    want = {"spacing": 1, "typography": 1, "radius": 1}
+    return [] if got == want else [f"sentetik ham sayılar yakalanmadı: {got} != {want}"]
+
+
+def selftest() -> int:
+    problems = synthetic_control()
+    clean = count_source("final a = EdgeInsets.all(OstinatoSpace.md); "
+                         "final b = BorderRadius.circular(OstinatoRadius.sm);")
+    if any(clean.values()):
+        problems.append(f"token kullanımı ham sayı sayıldı: {clean}")
+    if problems:
+        print("⛔ ÖLÜ DESEN:", *problems, sep="\n   - ")
+        return 1
+    print("✅ pozitif ikiz TEMİZ — ham sayı yakalandı, token sayılmadı")
+    return 0
+
+
+def load_ceiling(path):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        return {k: int(data[k]) for k in CATEGORIES}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"⛔ tavan dosyası okunamadı/bozuk ({path}): {e!r}")
+        return None
+
+
+def main(lib=None, ceiling_path=None, write=False) -> int:
+    lib = LIB if lib is None else Path(lib)
+    ceiling_path = CEILING if ceiling_path is None else Path(ceiling_path)
+    if not lib.is_dir() or not any(lib.rglob("*.dart")):
+        print(f"⛔ VAKUM: {lib}/ altında .dart yok — tarayıcı hedefi kaçırdı")
+        return 1
+    problems = synthetic_control()
+    if problems:
+        print("⛔ SENTETİK POZİTİF KONTROL:", *problems, sep="\n   - ")
+        return 1
+    counts = count_literals(lib)
+    ceiling = load_ceiling(ceiling_path)
+    if ceiling is None:
+        return 1
+    # Gerçek ağaç boşsa (tavan > 0 iken sayı 0) tarayıcı kör olabilir.
+    if sum(ceiling.values()) >= MIN_TOTAL and sum(counts.values()) < MIN_TOTAL // 5:
+        print(f"⛔ VAKUM: tavan {ceiling} iken yalnız {counts} sayıldı — tarayıcı kırık")
+        return 1
+    over = [k for k in CATEGORIES if counts[k] > ceiling[k]]
+    if over:
+        print("⛔ HAM SAYI TAVANI AŞILDI (yeni ham sayı eklendi):")
+        for k in over:
+            print(f"   - {k}: {counts[k]} > tavan {ceiling[k]} — "
+                  f"`OstinatoSpace`/`OstinatoType`/`OstinatoRadius` token'ı kullan "
+                  f"(lib/app/design/ostinato_tokens.dart)")
+        return 1
+    lower = [k for k in CATEGORIES if counts[k] < ceiling[k]]
+    if write:
+        new = {k: min(ceiling[k], counts[k]) for k in CATEGORIES}
+        ceiling_path.write_text(json.dumps(new, indent=2) + "\n", encoding="utf-8")
+        print(f"tavan yazıldı: {new}")
+        return 0
+    msg = (f"✅ layout token tavanı TEMİZ — ham sayı {counts} ≤ tavan {ceiling}")
+    if lower:
+        msg += f"\n   ℹ tavanı düşür (`--write`): {', '.join(lower)}"
+    print(msg)
+    return 0
+
+
+if __name__ == "__main__":
+    if "--selftest" in sys.argv:
+        sys.exit(selftest())
+    sys.exit(main(write="--write" in sys.argv))
