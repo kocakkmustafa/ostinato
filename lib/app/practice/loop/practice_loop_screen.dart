@@ -300,7 +300,6 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     if (mounted) setState(() => _profile = p);
   }
 
-  // The mirror route is opening or open: no start, no setup, no reference.
   bool _mirrorOpening = false;
   void _setMirrorOpening(bool v) {
     if (mounted && _mirrorOpening != v) setState(() => _mirrorOpening = v);
@@ -536,6 +535,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 freeTempo: _freeTempo,
                 stageMode: widget.stageMode,
                 showTuningCard: !_ranOnce && widget.lesson.course == 'gtr',
+                mirrorOpening: _mirrorOpening,
               ),
               PracticeMirrorCard(
                 screen: widget,

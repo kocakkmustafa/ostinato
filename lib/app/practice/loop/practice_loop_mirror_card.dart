@@ -43,7 +43,7 @@ class PracticeMirrorCard extends StatefulWidget {
   final bool busy;
 
   /// True from the tap until the mirror route has closed: the screen keeps
-  /// Play, the setup entry and the reference bar off meanwhile.
+  /// Play, setup, the reference bar, the tuner and the drill off meanwhile.
   final ValueChanged<bool> onOpening;
 
   @override
@@ -62,7 +62,12 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
     try {
       if (widget.listen.busy) await widget.listen.stop();
       // The release was an await: nothing may have changed meanwhile.
-      if (!mounted || !widget.c.canEditSettings || widget.busy) return;
+      if (!mounted ||
+          !widget.c.canEditSettings ||
+          widget.busy ||
+          ModalRoute.of(context)?.isCurrent != true) {
+        return; // another route is on top: no mirror over it
+      }
       await openMirrorHold(
         context,
         title: widget.screen.lesson.title.of(context),

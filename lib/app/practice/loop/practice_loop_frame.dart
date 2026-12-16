@@ -17,8 +17,10 @@ class PracticeDrillButton extends StatelessWidget {
     super.key,
     required this.drill,
     required this.lesson,
+    this.enabled = true,
   });
 
+  final bool enabled;
   final V1Drill drill;
   final V1Lesson lesson;
 
@@ -32,19 +34,21 @@ class PracticeDrillButton extends StatelessWidget {
         label: Text(
           uiText(context, DrillCopy.start, values: {'v0': drill.count}),
         ),
-        onPressed: () {
-          final title = lesson.title.of(context);
-          Navigator.of(context).push<bool>(
-            MaterialPageRoute(
-              builder: (_) => DrillScreen(
-                drill: drill,
-                title: title,
-                lessonId: lesson.id,
-                course: lesson.course,
-              ),
-            ),
-          );
-        },
+        onPressed: !enabled
+            ? null
+            : () {
+                final title = lesson.title.of(context);
+                Navigator.of(context).push<bool>(
+                  MaterialPageRoute(
+                    builder: (_) => DrillScreen(
+                      drill: drill,
+                      title: title,
+                      lessonId: lesson.id,
+                      course: lesson.course,
+                    ),
+                  ),
+                );
+              },
       ),
     );
   }
@@ -53,7 +57,10 @@ class PracticeDrillButton extends StatelessWidget {
 /// Contract §5 rule 2: tuning at session start. The card never blocks
 /// ([Continue anyway]).
 class PracticeTuningCard extends StatelessWidget {
-  const PracticeTuningCard({super.key});
+  const PracticeTuningCard({super.key, this.enabled = true});
+
+  /// False while the mirror opens or is open (the tuner uses the microphone).
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -61,10 +68,14 @@ class PracticeTuningCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 10),
       child: SessionTuningGateCard(
         preset: TuningPresets.guitarStandard,
-        onTune: (context) => openTuner(
-          context,
-          controller: debugFakeTunerController(TuningPresets.guitarStandard),
-        ),
+        onTune: !enabled
+            ? null
+            : (context) => openTuner(
+                context,
+                controller: debugFakeTunerController(
+                  TuningPresets.guitarStandard,
+                ),
+              ),
       ),
     );
   }
@@ -138,6 +149,7 @@ class PracticeLoopHeader extends StatelessWidget {
     required this.freeTempo,
     required this.stageMode,
     required this.showTuningCard,
+    this.mirrorOpening = false,
   });
 
   final PracticeSessionController c;
@@ -146,6 +158,9 @@ class PracticeLoopHeader extends StatelessWidget {
   final bool freeTempo;
   final bool stageMode;
   final bool showTuningCard;
+
+  /// The mirror route is opening or open: the drill and the tuner are off.
+  final bool mirrorOpening;
 
   @override
   Widget build(BuildContext context) {
@@ -171,9 +186,13 @@ class PracticeLoopHeader extends StatelessWidget {
         // (ear-s1-m03-04, ear-s2-m07-03/04): the drill opens from here.
         // Clapping alone decides the pass.
         if (drill case final d? when idle)
-          PracticeDrillButton(drill: d, lesson: lesson),
+          PracticeDrillButton(
+            drill: d,
+            lesson: lesson,
+            enabled: !mirrorOpening,
+          ),
         // The tuning card is for guitar lines; clapping needs none.
-        if (idle && showTuningCard) const PracticeTuningCard(),
+        if (idle && showTuningCard) PracticeTuningCard(enabled: !mirrorOpening),
       ],
     );
   }
