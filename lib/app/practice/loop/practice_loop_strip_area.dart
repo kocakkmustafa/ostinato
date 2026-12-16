@@ -12,8 +12,6 @@ import '../../ui_copy.dart';
 import 'ghost_screen.dart';
 import 'ghost_screen_copy.dart';
 import 'metronome_beat_view.dart';
-// The mirror card sits in the same column as the strip area.
-export 'practice_loop_mirror_card.dart';
 import 'practice_loop_guides.dart';
 import 'practice_score.dart';
 import 'practice_session_controller.dart';

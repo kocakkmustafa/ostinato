@@ -82,6 +82,19 @@ abstract final class CameraLessonCopy {
     'Mirror on · watch your strumming hand.',
     'Ayna açık · vuruş yapan elini izle.',
   );
+  // The rehearsal has no checklist: its own end-of-time and failure lines.
+  static const UiCopy rehearsalTimeUp = (
+    'Time is up. Go back and start your practice.',
+    'Süre doldu. Geri dön ve çalışmana başla.',
+  );
+  static const UiCopy rehearsalDenied = (
+    'Camera access is off. You can turn it on in Settings, or go back and practise without the mirror.',
+    'Kamera izni kapalı. Ayarlar’dan açabilir ya da geri dönüp aynasız çalışabilirsin.',
+  );
+  static const UiCopy rehearsalUnavailable = (
+    'The camera could not start. You can go back and practise without the mirror.',
+    'Kamera açılamadı. Geri dönüp aynasız çalışabilirsin.',
+  );
 
   static const List<UiCopy> all = [
     section,
@@ -107,5 +120,8 @@ abstract final class CameraLessonCopy {
     mirrorLive,
     rehearsalStrumming,
     rehearsalLiveStrumming,
+    rehearsalTimeUp,
+    rehearsalDenied,
+    rehearsalUnavailable,
   ];
 }

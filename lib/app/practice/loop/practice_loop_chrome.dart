@@ -208,6 +208,7 @@ class PracticePrimary extends StatelessWidget {
     required this.listen,
     required this.stageMode,
     required this.startDisabled,
+    this.referenceEnabled = true,
     required this.onStart,
     required this.onAfterPause,
   });
@@ -218,6 +219,9 @@ class PracticePrimary extends StatelessWidget {
   final ReferenceListenController listen;
   final bool stageMode;
   final bool startDisabled;
+
+  /// False while the mirror is opening (the reference audio stays off).
+  final bool referenceEnabled;
   final VoidCallback onStart;
   final void Function(bool restart) onAfterPause;
 
@@ -273,6 +277,7 @@ class PracticePrimary extends StatelessWidget {
             controller: listen,
             score: score,
             tempos: [c.tempo.bpm],
+            enabled: referenceEnabled,
           ),
           const SizedBox(height: 10),
         ],

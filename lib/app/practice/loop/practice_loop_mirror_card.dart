@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
 import '../camera/camera_lesson.dart';
@@ -28,6 +29,7 @@ class PracticeMirrorCard extends StatefulWidget {
     required this.c,
     required this.listen,
     required this.busy,
+    required this.onOpening,
   });
 
   final PracticeLoopScreen screen;
@@ -39,6 +41,10 @@ class PracticeMirrorCard extends StatefulWidget {
 
   /// A preview, a setup stop or a capture start is under way.
   final bool busy;
+
+  /// True from the tap until the mirror route has closed: the screen keeps
+  /// Play, the setup entry and the reference bar off meanwhile.
+  final ValueChanged<bool> onOpening;
 
   @override
   State<PracticeMirrorCard> createState() => _PracticeMirrorCardState();
@@ -52,9 +58,11 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
   Future<void> _open(MirrorRehearsal rehearsal) async {
     if (_opening) return;
     _opening = true;
+    widget.onOpening(true);
     try {
       if (widget.listen.busy) await widget.listen.stop();
-      if (!mounted) return;
+      // The release was an await: nothing may have changed meanwhile.
+      if (!mounted || !widget.c.canEditSettings || widget.busy) return;
       await openMirrorHold(
         context,
         title: widget.screen.lesson.title.of(context),
@@ -63,9 +71,13 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
         liveLine: switch (rehearsal.focus) {
           MirrorFocus.strummingHand => CameraLessonCopy.rehearsalLiveStrumming,
         },
+        timeUpLine: CameraLessonCopy.rehearsalTimeUp,
+        deniedLine: CameraLessonCopy.rehearsalDenied,
+        unavailableLine: CameraLessonCopy.rehearsalUnavailable,
       );
     } finally {
       _opening = false;
+      widget.onOpening(false);
     }
   }
 
@@ -85,23 +97,26 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
       MirrorFocus.strummingHand => CameraLessonCopy.rehearsalStrumming,
     };
     return Padding(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(top: OstinatoSpace.md),
       child: GlassCard(
         key: const Key('practice-mirror-card'),
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(OstinatoSpace.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               uiText(context, CameraLessonCopy.mirrorSection),
-              style: hankenText(size: 15, weight: FontWeight.w600),
+              style: hankenText(
+                size: OstinatoType.lead,
+                weight: FontWeight.w600,
+              ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: OstinatoSpace.sm),
             Text(
               uiText(context, intro, values: {'v0': rehearsal.holdSeconds}),
-              style: hankenText(size: 14, height: 1.45),
+              style: hankenText(size: OstinatoType.body, height: 1.45),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: OstinatoSpace.sm),
             OutlinedButton.icon(
               key: const Key('practice-mirror-rehearsal'),
               onPressed: () => unawaited(_open(rehearsal)),

@@ -24,6 +24,7 @@ import 'practice_loop_ghost_panel.dart';
 import 'practice_loop_guides.dart';
 import 'practice_loop_hints.dart';
 import 'practice_loop_mic_strip.dart';
+import 'practice_loop_mirror_card.dart';
 import 'practice_loop_result_flow.dart';
 import 'practice_loop_settings_panel.dart';
 import 'practice_loop_strip_area.dart';
@@ -283,33 +284,30 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     if (ownTake != null) _guard = RecorderBackgroundGuard(ownTake)..attach();
     widget.onController?.call(_c);
     unawaited(_loadProfile());
-    unawaited(_prepareOwnRecording());
+    unawaited(_ownRecordingOn());
   }
 
   /// FK2: sweep takes a crash may have left, then follow the setting.
-  Future<void> _prepareOwnRecording() async {
+  Future<void> _ownRecordingOn() async {
     final recorder = _c.ownRecorder;
     if (recorder == null) return;
-    await recorder.sweep();
-    final on =
-        await (widget.ownRecordingPreference ??
-                const FileOwnRecordingPreference())
-            .read();
+    final on = await ownRecordingOn(recorder, widget.ownRecordingPreference);
     if (mounted) setState(() => recorder.enabled = on);
   }
 
   Future<void> _loadProfile() async {
-    SetupProfile? p;
-    try {
-      p = await _setup.load();
-    } on Object {
-      p = null;
-    }
+    final p = await loadSetupProfileOrNull(_setup);
     if (mounted) setState(() => _profile = p);
   }
 
+  // The mirror route is opening or open: no start, no setup, no reference.
+  bool _mirrorOpening = false;
+  void _setMirrorOpening(bool v) {
+    if (mounted && _mirrorOpening != v) setState(() => _mirrorOpening = v);
+  }
+
   Future<void> _openSetup(SetupStep start) async {
-    if (_c.running) return;
+    if (_c.running || _mirrorOpening) return;
     final open = widget.openSetup;
     if (open != null) {
       await open(context, start);
@@ -501,7 +499,8 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     guides: _view.guides,
     listen: _listen,
     stageMode: widget.stageMode,
-    startDisabled: _previewing || _settingUp,
+    startDisabled: _previewing || _settingUp || _mirrorOpening,
+    referenceEnabled: !_mirrorOpening,
     onStart: _start,
     onAfterPause: _afterPause,
   );
@@ -542,7 +541,8 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 screen: widget,
                 c: _c,
                 listen: _listen,
-                busy: _previewing || _settingUp || _beginning,
+                busy: _previewing || _settingUp || _beginning || _starting,
+                onOpening: _setMirrorOpening,
               ),
               if (_c.canEditSettings)
                 PracticeSettingsPanel(
