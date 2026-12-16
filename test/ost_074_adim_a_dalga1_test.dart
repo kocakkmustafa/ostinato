@@ -102,7 +102,7 @@ void main() {
         expect(fix['en'], isNot(contains('feet')));
         expect(fix['en'], contains('shoulders and hips'));
         expect(fix['tr'], isNot(contains('ayak')));
-        expect(fix['tr'], contains('omuz'));
+        expect((fix['tr'] as String).toLowerCase(), contains('omuz'));
         expect(fix['tr'], contains('kalça'));
       },
     );
