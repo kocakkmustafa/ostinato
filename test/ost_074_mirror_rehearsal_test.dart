@@ -7,6 +7,7 @@
 // Reused rigs: `Rig05f` (test/support/ux_05f_rig.dart: a real
 // PracticeSessionController over FakeAudioCaptureChannel) for the microphone
 // side, `FakePracticeAudioPort` for the reference audio.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -28,6 +29,8 @@ import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/reference_listen.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
+import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart'
+    show SetupStep;
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 
@@ -50,12 +53,14 @@ V1Lesson _lesson(String id) => V1Lesson.fromJson(
 );
 
 final class _ScriptMirror implements MirrorCamera {
+  _ScriptMirror({this.result});
+  final SurfaceState? result;
   int opens = 0;
   int closes = 0;
   @override
   Future<SurfaceState?> open() async {
     opens++;
-    return null;
+    return result;
   }
 
   @override
@@ -97,6 +102,17 @@ final class _Port implements ReferencePlaybackPort {
   Future<void> release(PracticeAudioTicket ticket) async {
     released++;
     await lease.release(ticket);
+  }
+}
+
+/// A reference port whose release waits for the test (a slow native release).
+final class _SlowPort extends _Port {
+  _SlowPort(super.lease);
+  final gate = Completer<void>();
+  @override
+  Future<void> release(PracticeAudioTicket ticket) async {
+    await gate.future;
+    await super.release(ticket);
   }
 }
 
@@ -144,6 +160,7 @@ void main() {
     _ScriptMirror? mirror,
     bool stage = false,
     ReferenceListenController? listen,
+    Future<void> Function(BuildContext, SetupStep)? setup,
   }) {
     rig = Rig05f();
     return practiceHost(
@@ -153,6 +170,7 @@ void main() {
         seed: 1,
         stageMode: stage,
         listenController: listen,
+        openSetup: setup,
         setupStore: MemorySetupProfileStore(),
         controllerFactory: rig.factory,
         onSessionFinished: (_) => finished++,
@@ -275,6 +293,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(MirrorHoldScreen), findsOneWidget);
       noCapture();
+      // Review 4: Play is off while the route is open, and a tap on it
+      // starts nothing.
+      final under = find.byKey(
+        const Key('practice-start'),
+        skipOffstage: false,
+      );
+      expect(tester.widget<FilledButton>(under).onPressed, isNull);
+      await tester.tap(under, warnIfMissed: false);
+      await tester.pump();
+      noCapture();
       await tester.pump(const Duration(seconds: 30));
       await tester.pump();
       noCapture(); // the hold ran out, the route is still open
@@ -317,11 +345,25 @@ void main() {
       await dispose05f(tester, rig);
     });
 
-    testWidgets('after the run is stopped: back', (tester) async {
+    testWidgets('after a really finished run (with a summary): back', (
+      tester,
+    ) async {
       final c = await running(tester);
-      await c.stop();
+      for (var i = 0; i < 400 && c.phase != PracticePhase.finished; i++) {
+        final x = Float64List(4800);
+        rig.channel.pushChunk(x, sampleRate: 48000, tNativeUs: i * 100000);
+        rig.local = (i + 1) * 100000;
+        await tester.pump();
+        if (rig.channel.metronome != null && c.timeline == null) {
+          rig.channel.pushMetronomeAnchor((i + 1) * 100000 + 200000);
+          await tester.pump();
+        }
+        c.tick();
+        await tester.pump();
+      }
       await tester.pumpAndSettle();
-      // A stopped run with marks opens its result page; go back from it.
+      expect(c.phase, PracticePhase.finished);
+      expect(c.summary, isNotNull, reason: 'a finished run has a summary');
       if (find.byType(PracticeResultScreen).evaluate().isNotEmpty) {
         tester
             .state<NavigatorState>(find.byType(Navigator))
@@ -402,6 +444,138 @@ void main() {
       await tester.tap(find.byKey(const Key('mirror-hold-back')));
       await tester.pumpAndSettle();
       await dispose05f(tester, rig);
+    });
+  });
+
+  group('11. the opening window (slow reference release)', () {
+    testWidgets('Play, setup entry and reference bar are off; no capture '
+        'under the mirror', (tester) async {
+      _tall(tester);
+      final port = _SlowPort(PracticeAudioLease(port: FakePracticeAudioPort()));
+      final listen = ReferenceListenController();
+      final mirror = _ScriptMirror();
+      var setups = 0;
+      await tester.pumpWidget(
+        screen(
+          _lessons.first,
+          open: true,
+          mirror: mirror,
+          listen: listen,
+          setup: (_, _) async => setups++,
+        ),
+      );
+      await tester.pump();
+      await tester.runAsync(
+        () => listen.playClip(
+          port,
+          () async => (samples: Float32List(44100 * 20), sampleRate: 44100),
+        ),
+      );
+      expect(listen.busy, isTrue);
+      await tester.ensureVisible(_button);
+      await tester.tap(_button);
+      await tester.pump();
+      await tester.pump();
+      // The window: the release has not returned, the mirror is not open.
+      expect(find.byType(MirrorHoldScreen), findsNothing);
+      expect(port.released, 0);
+      expect(tester.widget<FilledButton>(_play).onPressed, isNull);
+      final bars = find.byWidgetPredicate(
+        (w) =>
+            w is OutlinedButton &&
+            w.key is ValueKey<String> &&
+            (w.key! as ValueKey<String>).value.startsWith('reference-listen-'),
+      );
+      expect(bars, findsWidgets);
+      for (final b in tester.widgetList<OutlinedButton>(bars)) {
+        expect(b.onPressed, isNull, reason: 'reference bar is off');
+      }
+      await tester.tap(_play, warnIfMissed: false);
+      await tester.tap(find.text('Calibrate for timing'), warnIfMissed: false);
+      await tester.pump();
+      expect(setups, 0, reason: 'the setup wizard did not open');
+      // The release returns; the mirror opens; capture never started.
+      port.gate.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(MirrorHoldScreen), findsOneWidget);
+      expect(rig.channel.attemptId, isNull);
+      expect(rig.controller!.phase, PracticePhase.idle);
+      await tester.tap(find.byKey(const Key('mirror-hold-back')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<FilledButton>(_play).onPressed, isNotNull);
+      await dispose05f(tester, rig);
+    });
+  });
+
+  group('12. rehearsal lines (no checklist words)', () {
+    const timeUp = 'Time is up. Go back and start your practice.';
+    const denied =
+        'Camera access is off. You can turn it on in Settings, or go back '
+        'and practise without the mirror.';
+    const unavailable =
+        'The camera could not start. You can go back and practise without '
+        'the mirror.';
+    void noChecklist() {
+      expect(find.textContaining('checklist'), findsNothing);
+      expect(find.textContaining('tick'), findsNothing);
+    }
+
+    Future<void> openWith(WidgetTester tester, _ScriptMirror mirror) async {
+      _tall(tester);
+      await tester.pumpWidget(
+        screen(_lessons.first, open: true, mirror: mirror),
+      );
+      await tester.pump();
+      await tester.tap(_button);
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> close(WidgetTester tester) async {
+      await tester.tap(find.byKey(const Key('mirror-hold-back')));
+      await tester.pumpAndSettle();
+      await dispose05f(tester, rig);
+    }
+
+    testWidgets('time is up', (tester) async {
+      await openWith(tester, _ScriptMirror());
+      await tester.pump(const Duration(seconds: 30));
+      await tester.pump();
+      expect(find.text(timeUp), findsOneWidget);
+      noChecklist();
+      await close(tester);
+    });
+    testWidgets('camera denied', (tester) async {
+      await openWith(
+        tester,
+        _ScriptMirror(result: const PermissionDeniedRetriable()),
+      );
+      expect(find.text(denied), findsOneWidget);
+      noChecklist();
+      await close(tester);
+    });
+    testWidgets('camera unavailable', (tester) async {
+      await openWith(
+        tester,
+        _ScriptMirror(result: const CameraUnavailable('camera-busy')),
+      );
+      expect(find.text(unavailable), findsOneWidget);
+      noChecklist();
+      await close(tester);
+    });
+    test('the three lines exist in all 14 catalogs', () {
+      for (final line in [timeUp, denied, unavailable]) {
+        final e = appMessageIds.entries.firstWhere((e) => e.key.$1 == line);
+        for (final tag in const [
+          'ar', 'de', 'en', 'es-419', 'fr', 'hi', 'id', //
+          'it', 'ja', 'ko', 'pl', 'pt-BR', 'tr', 'zh-Hans',
+        ]) {
+          final m =
+              (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+                      as Map<String, dynamic>)['messages']
+                  as Map<String, dynamic>;
+          expect(m[e.value], isNotEmpty, reason: '$tag $line');
+        }
+      }
     });
   });
 

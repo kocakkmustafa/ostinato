@@ -16,6 +16,7 @@ import 'package:ostinato/app/drill/drill_screen.dart';
 import 'package:ostinato/app/practice/camera/camera_hold_screen.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
 import 'package:ostinato/app/practice/camera/mirror_hold_screen.dart';
+import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
@@ -30,6 +31,7 @@ import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/labeled_control_guideline.dart';
+import 'support/ux_05f_rig.dart';
 
 /// Bilinen ürün bulguları: 'ekran/kılavuz' -> açıklama (skip nedeni).
 const Map<String, String> _findings = <String, String>{};
@@ -163,6 +165,16 @@ void main() {
       title: 'Pick and fretting hand',
       holdSeconds: 30,
       camera: _Mirror.new,
+    ),
+    // OST-074 wave 2: the practice screen with the mirror card visible.
+    'pratik-ayna-karti': () => PracticeLoopScreen(
+      lesson: _lesson('gtr', 'gtr-s1-m03-07'),
+      progress: _Progress(),
+      seed: 1,
+      setupStore: MemorySetupProfileStore(),
+      controllerFactory: Rig05f().factory,
+      cameraLessonsOpen: true,
+      mirrorCamera: _Mirror.new,
     ),
     'ders-okuyucu': () => V1LessonReaderScreen(
       lesson: gtr.lesson('gtr-s1-m01-02')!,
