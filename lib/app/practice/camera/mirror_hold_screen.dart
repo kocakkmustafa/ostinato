@@ -13,9 +13,7 @@ import '../../design/widgets.dart';
 import '../../tuner/tuner_copy.dart';
 import '../../ui_copy.dart';
 import 'camera_hold_screen.dart' show cameraHoldStatusCopy;
-import '../../screens/review_screen.dart' show SessionSummary;
 import 'camera_lesson_copy.dart';
-import 'camera_lesson_result.dart';
 import 'mirror_camera.dart';
 
 /// K8 hand lesson: hold the hand position for [holdSeconds] in front of a
@@ -30,19 +28,11 @@ class MirrorHoldScreen extends StatefulWidget {
     super.key,
     required this.title,
     required this.holdSeconds,
-    required this.lessonId,
     this.camera,
-    this.sessionStore,
   });
 
   final String title;
   final int holdSeconds;
-
-  /// The v1 lesson id the result is saved under.
-  final String lessonId;
-
-  /// Defaults to the real [SessionStore].
-  final SessionStoreFactory? sessionStore;
 
   /// Makes one camera per opening; defaults to [DeviceMirrorCamera].
   final MirrorCamera Function()? camera;
@@ -101,19 +91,6 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
     if (_left == 0) {
       t.cancel();
       setState(_release);
-      // The app reads no frame here: the summary says nothing was read.
-      finishCameraLesson(
-        context,
-        lessonId: widget.lessonId,
-        title: widget.title,
-        sessionStore: widget.sessionStore,
-        summary: SessionSummary(
-          elapsedSeconds: widget.holdSeconds,
-          sampleCount: 0,
-          outCount: 0,
-          history: const <double>[],
-        ),
-      );
     }
   }
 
@@ -229,16 +206,12 @@ Future<void> openMirrorHold(
   BuildContext context, {
   required String title,
   required int holdSeconds,
-  required String lessonId,
   MirrorCamera Function()? camera,
-  SessionStoreFactory? sessionStore,
 }) => Navigator.of(context).push<void>(
   MaterialPageRoute(
     builder: (_) => MirrorHoldScreen(
       title: title,
       holdSeconds: holdSeconds,
-      lessonId: lessonId,
-      sessionStore: sessionStore,
       camera: camera,
     ),
   ),

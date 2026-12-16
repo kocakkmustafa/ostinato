@@ -169,7 +169,6 @@ void main() {
           MirrorHoldScreen(
             title: 'Pick and fretting hand',
             holdSeconds: seconds,
-            lessonId: 'gtr-s1-m01-03',
             camera: () => _ScriptMirror(log, result),
           ),
         );

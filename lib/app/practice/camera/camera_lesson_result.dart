@@ -13,6 +13,43 @@ typedef SessionStoreFactory = SessionStore Function(String? accountUserId);
 SessionStore _defaultStore(String? accountUserId) =>
     SessionStore(accountUserId: accountUserId);
 
+/// Reads the last record, then writes [current]. Only a previous record of
+/// the SAME lesson is returned (another lesson's or the live screen's record
+/// is not "previous" here). A failed write does not stop the review: it is
+/// reported through [FlutterError.reportError]; a failed read still surfaces
+/// to the review's error line.
+Future<PersistedSession?> _readThenSave(
+  SessionStore store,
+  String lessonId,
+  PersistedSession current,
+) async {
+  PersistedSession? previous;
+  Object? readError;
+  StackTrace? readStack;
+  try {
+    previous = await store.lastSession();
+  } catch (e, st) {
+    readError = e;
+    readStack = st;
+  }
+  try {
+    await store.save(current);
+  } catch (e, st) {
+    FlutterError.reportError(
+      FlutterErrorDetails(
+        exception: e,
+        stack: st,
+        library: 'camera lesson result',
+        context: ErrorDescription('while saving the session summary'),
+      ),
+    );
+  }
+  if (readError != null) {
+    Error.throwWithStackTrace(readError, readStack!);
+  }
+  return previous?.lessonId == lessonId ? previous : null;
+}
+
 /// The end of a camera lesson's hold: only the summary (counts, never a
 /// frame or image) is written to the session store, then the review replaces
 /// the hold screen. The review's Done returns to the lesson reader.
@@ -26,8 +63,9 @@ void finishCameraLesson(
   const disciplineId = 'guitar';
   final String? account = AccountScope.maybeOf(context)?.currentUserId;
   final store = (sessionStore ?? _defaultStore)(account);
-  final previous = readPreviousThenSave(
+  final previous = _readThenSave(
     store,
+    lessonId,
     PersistedSession.fromSummary(
       disciplineId: disciplineId,
       lessonId: lessonId,

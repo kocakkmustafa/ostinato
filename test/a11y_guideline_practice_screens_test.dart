@@ -162,7 +162,6 @@ void main() {
     'ayna-tutma': () => MirrorHoldScreen(
       title: 'Pick and fretting hand',
       holdSeconds: 30,
-      lessonId: 'gtr-s1-m01-03',
       camera: _Mirror.new,
     ),
     'ders-okuyucu': () => V1LessonReaderScreen(

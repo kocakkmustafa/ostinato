@@ -1,6 +1,6 @@
 // K8 camera posture lessons (founder 2026-11-01; scope approved 2026-11-04:
 // opens in 1.0.3, the sitting lesson gets a trunk-tilt hint, no score,
-// nothing recorded). The camera itself is not exercised here: every widget
+// only a seven-field summary of counts is saved, never a frame). The camera itself is not exercised here: every widget
 // test runs the live chain with a scripted pose source, so the claim is
 // "the hint path ran with a fake source", never "the camera works".
 import 'dart:async';
