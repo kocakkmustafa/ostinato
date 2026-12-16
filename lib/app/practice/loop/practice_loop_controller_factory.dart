@@ -1,5 +1,6 @@
 import '../../audio/audio_input_controller.dart';
 import '../own_recording/own_recording.dart';
+import '../own_recording/own_recording_preference.dart';
 import '../practice_audio_input.dart';
 import '../setup/setup_profile_store.dart';
 import 'practice_outcome.dart';
@@ -48,4 +49,22 @@ createLivePracticeController({
     audio: audio,
     recorder: recorder,
   );
+}
+
+/// FK2: sweep the takes a crash may have left, then read the setting.
+Future<bool> ownRecordingOn(
+  OwnRecorder recorder,
+  OwnRecordingPreference? preference,
+) async {
+  await recorder.sweep();
+  return (preference ?? const FileOwnRecordingPreference()).read();
+}
+
+/// The stored setup profile; null when none is stored or the read fails.
+Future<SetupProfile?> loadSetupProfileOrNull(SetupProfileStore store) async {
+  try {
+    return await store.load();
+  } on Object {
+    return null;
+  }
 }

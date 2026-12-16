@@ -73,6 +73,29 @@ abstract final class CameraLessonCopy {
     'Ayna açık · ellerini kontrol listesiyle karşılaştır.',
   );
 
+  // The strumming lessons' optional mirror rehearsal (measured lessons).
+  static const UiCopy rehearsalStrumming = (
+    'Before you play, you can open the camera mirror for {v0} seconds and watch your strumming hand: it stays loose and keeps moving down and up. The camera asks for permission when you open it. The mirror gives no hint and no score. The image is processed on this device.',
+    'Çalmadan önce kamera aynasını {v0} saniye açıp vuruş yapan elini izleyebilirsin: el gevşek kalır, aşağı yukarı gitmeyi sürdürür. Kamera, aynayı açtığında izin ister. Ayna ipucu da puan da vermez. Görüntü bu cihazda işlenir.',
+  );
+  static const UiCopy rehearsalLiveStrumming = (
+    'Mirror on · watch your strumming hand.',
+    'Ayna açık · vuruş yapan elini izle.',
+  );
+  // The rehearsal has no checklist: its own end-of-time and failure lines.
+  static const UiCopy rehearsalTimeUp = (
+    'Time is up. Go back and start your practice.',
+    'Süre doldu. Geri dön ve çalışmana başla.',
+  );
+  static const UiCopy rehearsalDenied = (
+    'Camera access is off. You can turn it on in Settings, or go back and practise without the mirror.',
+    'Kamera izni kapalı. Ayarlar’dan açabilir ya da geri dönüp aynasız çalışabilirsin.',
+  );
+  static const UiCopy rehearsalUnavailable = (
+    'The camera could not start. You can go back and practise without the mirror.',
+    'Kamera açılamadı. Geri dönüp aynasız çalışabilirsin.',
+  );
+
   static const List<UiCopy> all = [
     section,
     intro,
@@ -95,5 +118,10 @@ abstract final class CameraLessonCopy {
     mirrorBanner,
     mirrorChip,
     mirrorLive,
+    rehearsalStrumming,
+    rehearsalLiveStrumming,
+    rehearsalTimeUp,
+    rehearsalDenied,
+    rehearsalUnavailable,
   ];
 }

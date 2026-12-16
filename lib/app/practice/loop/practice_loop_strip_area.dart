@@ -12,6 +12,7 @@ import '../../ui_copy.dart';
 import 'ghost_screen.dart';
 import 'ghost_screen_copy.dart';
 import 'metronome_beat_view.dart';
+import 'practice_loop_guides.dart';
 import 'practice_score.dart';
 import 'practice_session_controller.dart';
 import 'practice_tab_strip.dart';
@@ -36,6 +37,32 @@ class PracticeStripArea extends StatelessWidget {
     required this.showNoteNames,
     required this.onCalibrate,
   });
+
+  /// The practice screen's strip area, built from its state.
+  factory PracticeStripArea.forScreen({
+    Key? key,
+    required PracticeSessionController c,
+    required PracticeScore score,
+    required PracticeGuideView view,
+    required bool freeTempo,
+    required SetupProfile? profile,
+    required VoidCallback onCalibrate,
+  }) => PracticeStripArea(
+    key: key,
+    c: c,
+    score: score,
+    guides: view.guides,
+    timingReady: practiceTimingReady(
+      c: c,
+      freeTempo: freeTempo,
+      profile: profile,
+    ),
+    stepHidesLine: view.stepHidesLine,
+    previewing: view.previewing,
+    previewWanted: view.previewWanted,
+    showNoteNames: view.showNoteNames,
+    onCalibrate: onCalibrate,
+  );
 
   final PracticeSessionController c;
   final PracticeScore score;
@@ -95,7 +122,10 @@ class PracticeStripArea extends StatelessWidget {
                   measure(labelText) +
                           OstinatoSpace.sm +
                           2 * FocusBleed.extent +
-                          math.max(measure(badgeText), kMinInteractiveDimension) <=
+                          math.max(
+                            measure(badgeText),
+                            kMinInteractiveDimension,
+                          ) <=
                       box.maxWidth;
               return Wrap(
                 alignment: WrapAlignment.spaceBetween,

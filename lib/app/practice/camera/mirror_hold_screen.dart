@@ -29,6 +29,10 @@ class MirrorHoldScreen extends StatefulWidget {
     required this.title,
     required this.holdSeconds,
     this.camera,
+    this.liveLine = CameraLessonCopy.mirrorLive,
+    this.timeUpLine = CameraLessonCopy.timeUp,
+    this.deniedLine = CameraLessonCopy.denied,
+    this.unavailableLine = CameraLessonCopy.unavailable,
   });
 
   final String title;
@@ -36,6 +40,12 @@ class MirrorHoldScreen extends StatefulWidget {
 
   /// Makes one camera per opening; defaults to [DeviceMirrorCamera].
   final MirrorCamera Function()? camera;
+
+  /// The line under the live image; a rehearsal passes its own.
+  final UiCopy liveLine;
+
+  /// The end-of-time and failure lines; a rehearsal has no checklist to name.
+  final UiCopy timeUpLine, deniedLine, unavailableLine;
 
   @override
   State<MirrorHoldScreen> createState() => _MirrorHoldScreenState();
@@ -153,7 +163,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
             const SizedBox(height: 16),
             Text(
               _left == 0
-                  ? uiText(context, CameraLessonCopy.timeUp)
+                  ? uiText(context, widget.timeUpLine)
                   : uiText(
                       context,
                       CameraLessonCopy.timeLeft,
@@ -170,13 +180,18 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                 child: camera.preview(),
               ),
               const SizedBox(height: 12),
-              Text(uiText(context, CameraLessonCopy.mirrorLive), style: body),
+              Text(uiText(context, widget.liveLine), style: body),
             ] else if (_left > 0)
               GlassCard(
                 key: const Key('mirror-hold-status'),
                 padding: const EdgeInsets.all(14),
                 child: Text(
-                  uiText(context, cameraHoldStatusCopy(_state)),
+                  uiText(context, switch (_state) {
+                    PermissionDenied() => widget.deniedLine,
+                    CameraUnavailable() ||
+                    SetupFailed() => widget.unavailableLine,
+                    _ => cameraHoldStatusCopy(_state),
+                  }),
                   style: body,
                 ),
               ),
@@ -207,12 +222,20 @@ Future<void> openMirrorHold(
   required String title,
   required int holdSeconds,
   MirrorCamera Function()? camera,
+  UiCopy liveLine = CameraLessonCopy.mirrorLive,
+  UiCopy timeUpLine = CameraLessonCopy.timeUp,
+  UiCopy deniedLine = CameraLessonCopy.denied,
+  UiCopy unavailableLine = CameraLessonCopy.unavailable,
 }) => Navigator.of(context).push<void>(
   MaterialPageRoute(
     builder: (_) => MirrorHoldScreen(
       title: title,
       holdSeconds: holdSeconds,
       camera: camera,
+      liveLine: liveLine,
+      timeUpLine: timeUpLine,
+      deniedLine: deniedLine,
+      unavailableLine: unavailableLine,
     ),
   ),
 );

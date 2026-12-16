@@ -451,7 +451,9 @@ void main() {
     // OST-074 softening: 5 camera sentences replaced one for one (5 out, 5 in) and the
     // old iOS camera permission pair pruned (its text was rewritten): 11619 - 1 = 11618.
     // OST-074 step A wave 1: m01-02 task and m01-03 wrist error replaced one for one (2 out, 2 in), m01-03 "I can't see." replaced by a new pair whose old pair m01-02 still uses (+1): 11618 + 1 = 11619.
-    expect(appMessageIds, hasLength(11619));
+    // OST-074 step A wave 2: the strumming mirror rehearsal adds 2 new pairs (intro with {v0}, live line): 11619 + 2 = 11621.
+    // OST-074 r3: three rehearsal lines (time up, denied, unavailable) add 3 new pairs: 11621 + 3 = 11624.
+    expect(appMessageIds, hasLength(11624));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

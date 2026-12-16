@@ -24,6 +24,7 @@ import 'practice_loop_ghost_panel.dart';
 import 'practice_loop_guides.dart';
 import 'practice_loop_hints.dart';
 import 'practice_loop_mic_strip.dart';
+import 'practice_loop_mirror_card.dart';
 import 'practice_loop_result_flow.dart';
 import 'practice_loop_settings_panel.dart';
 import 'practice_loop_strip_area.dart';
@@ -67,7 +68,12 @@ class PracticeLoopScreen extends StatefulWidget {
     this.onPreviewChanged,
     this.beforeStart,
     this.onRunRecorded,
+    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
+    this.mirrorCamera,
   });
+
+  final bool cameraLessonsOpen; // OST-074 mirror card; false = none
+  final MirrorCameraFactory? mirrorCamera;
 
   /// OST-UX-05d: called once the finished run's store write is over (done or
   /// failed), so a host can re-read the stored records. Null = nothing.
@@ -278,33 +284,29 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     if (ownTake != null) _guard = RecorderBackgroundGuard(ownTake)..attach();
     widget.onController?.call(_c);
     unawaited(_loadProfile());
-    unawaited(_prepareOwnRecording());
+    unawaited(_ownRecordingOn());
   }
 
   /// FK2: sweep takes a crash may have left, then follow the setting.
-  Future<void> _prepareOwnRecording() async {
+  Future<void> _ownRecordingOn() async {
     final recorder = _c.ownRecorder;
     if (recorder == null) return;
-    await recorder.sweep();
-    final on =
-        await (widget.ownRecordingPreference ??
-                const FileOwnRecordingPreference())
-            .read();
+    final on = await ownRecordingOn(recorder, widget.ownRecordingPreference);
     if (mounted) setState(() => recorder.enabled = on);
   }
 
   Future<void> _loadProfile() async {
-    SetupProfile? p;
-    try {
-      p = await _setup.load();
-    } on Object {
-      p = null;
-    }
+    final p = await loadSetupProfileOrNull(_setup);
     if (mounted) setState(() => _profile = p);
   }
 
+  bool _mirrorOpening = false;
+  void _setMirrorOpening(bool v) {
+    if (mounted && _mirrorOpening != v) setState(() => _mirrorOpening = v);
+  }
+
   Future<void> _openSetup(SetupStep start) async {
-    if (_c.running) return;
+    if (_c.running || _mirrorOpening) return;
     final open = widget.openSetup;
     if (open != null) {
       await open(context, start);
@@ -496,14 +498,14 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     guides: _view.guides,
     listen: _listen,
     stageMode: widget.stageMode,
-    startDisabled: _previewing || _settingUp,
+    startDisabled: _previewing || _settingUp || _mirrorOpening,
+    referenceEnabled: !_mirrorOpening,
     onStart: _start,
     onAfterPause: _afterPause,
   );
 
   @override
   Widget build(BuildContext context) {
-    final lesson = widget.lesson;
     final failed = _c.phase == PracticePhase.failed;
     if (widget.stageMode && failed && !_failureSeen) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -528,11 +530,19 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
             children: [
               PracticeLoopHeader(
                 c: _c,
-                lesson: lesson,
+                lesson: widget.lesson,
                 drill: _drill,
                 freeTempo: _freeTempo,
                 stageMode: widget.stageMode,
                 showTuningCard: !_ranOnce && widget.lesson.course == 'gtr',
+                mirrorOpening: _mirrorOpening,
+              ),
+              PracticeMirrorCard(
+                screen: widget,
+                c: _c,
+                listen: _listen,
+                busy: _previewing || _settingUp || _beginning || _starting,
+                onOpening: _setMirrorOpening,
               ),
               if (_c.canEditSettings)
                 PracticeSettingsPanel(
@@ -551,19 +561,12 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   onToggle: (v) => setState(() => _ghostOn = v),
                   onGhost: (g) => setState(() => _ghost = g),
                 ),
-              PracticeStripArea(
+              PracticeStripArea.forScreen(
                 c: _c,
                 score: _score,
-                guides: _view.guides,
-                timingReady: practiceTimingReady(
-                  c: _c,
-                  freeTempo: _freeTempo,
-                  profile: _profile,
-                ),
-                stepHidesLine: _view.stepHidesLine,
-                previewing: _previewing,
-                previewWanted: _view.previewWanted,
-                showNoteNames: _view.showNoteNames,
+                view: _view,
+                freeTempo: _freeTempo,
+                profile: _profile,
                 onCalibrate: () => unawaited(_openSetup(SetupStep.latency)),
               ),
               if (_c.heldEvent != null) PracticeWaitHelp(c: _c),
@@ -576,8 +579,6 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
               if (!widget.stageMode) ...[
                 const SizedBox(height: 12),
                 _primary(),
-              ],
-              if (!widget.stageMode) ...[
                 const SizedBox(height: 10),
                 PracticeSafetyLine(c: _c),
               ],

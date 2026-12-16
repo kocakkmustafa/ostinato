@@ -161,6 +161,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         builder: (_) => PracticeLoopScreen(
           lesson: widget.lesson.forSection(part),
           progress: capture,
+          cameraLessonsOpen: false,
         ),
       ),
     );

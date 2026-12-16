@@ -371,6 +371,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               setupStore: _setup,
               listenTryFixRepeat: widget.listenTryFixRepeat,
               suggestionPool: _suggestionPool,
+              cameraLessonsOpen: widget.cameraLessonsOpen,
             ),
       ),
     );
