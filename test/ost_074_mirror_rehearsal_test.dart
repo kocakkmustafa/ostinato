@@ -20,6 +20,7 @@ import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
+import 'package:ostinato/app/tuner/tuner_screen.dart' show TunerScreen;
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
 import 'package:ostinato/app/practice/camera/mirror_hold_screen.dart';
@@ -115,6 +116,14 @@ final class _SlowPort extends _Port {
     await gate.future;
     await super.release(ticket);
   }
+}
+
+/// A reference port whose release throws.
+final class _ThrowPort extends _Port {
+  _ThrowPort(super.lease);
+  @override
+  Future<void> release(PracticeAudioTicket ticket) async =>
+      throw StateError('release failed');
 }
 
 List<String> _watchChannels() {
@@ -508,6 +517,109 @@ void main() {
       expect(find.byType(MirrorHoldScreen), findsOneWidget);
       expect(rig.channel.attemptId, isNull);
       expect(rig.controller!.phase, PracticePhase.idle);
+      await tester.tap(find.byKey(const Key('mirror-hold-back')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<FilledButton>(_play).onPressed, isNotNull);
+      await dispose05f(tester, rig);
+    });
+  });
+
+  group('11b. tuner entry and other routes in the opening window', () {
+    Future<(_SlowPort, ReferenceListenController)> playing(
+      WidgetTester tester,
+      _ScriptMirror mirror,
+    ) async {
+      _tall(tester);
+      final port = _SlowPort(PracticeAudioLease(port: FakePracticeAudioPort()));
+      final listen = ReferenceListenController();
+      await tester.pumpWidget(
+        screen(_lessons.first, open: true, mirror: mirror, listen: listen),
+      );
+      await tester.pump();
+      await tester.runAsync(
+        () => listen.playClip(
+          port,
+          () async => (samples: Float32List(44100 * 20), sampleRate: 44100),
+        ),
+      );
+      await tester.ensureVisible(_button);
+      await tester.tap(_button);
+      await tester.pump();
+      await tester.pump();
+      return (port, listen);
+    }
+
+    final tune = find.byKey(const Key('session-tuning-gate-tune'));
+
+    testWidgets('the tuner entry is off in the window and back after', (
+      tester,
+    ) async {
+      final mirror = _ScriptMirror();
+      final (port, _) = await playing(tester, mirror);
+      expect(find.byType(MirrorHoldScreen), findsNothing);
+      expect(tune, findsOneWidget, reason: 'disabled, not hidden');
+      expect(tester.widget<FilledButton>(tune).onPressed, isNull);
+      await tester.tap(tune, warnIfMissed: false);
+      await tester.pump();
+      expect(find.byType(TunerScreen), findsNothing);
+      expect(rig.channel.attemptId, isNull);
+      port.gate.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(MirrorHoldScreen), findsOneWidget);
+      await tester.tap(find.byKey(const Key('mirror-hold-back')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<FilledButton>(tune).onPressed, isNotNull);
+      await dispose05f(tester, rig);
+    });
+
+    testWidgets('another route on top when the release returns: no mirror, '
+        'flag cleared', (tester) async {
+      final mirror = _ScriptMirror();
+      final (port, _) = await playing(tester, mirror);
+      final nav = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(
+        nav.push<void>(
+          MaterialPageRoute(
+            builder: (_) => const Scaffold(body: Text('other-route')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      port.gate.complete();
+      await tester.pumpAndSettle();
+      expect(find.byType(MirrorHoldScreen), findsNothing);
+      expect(mirror.opens, 0);
+      nav.pop();
+      await tester.pumpAndSettle();
+      expect(find.text('other-route'), findsNothing);
+      expect(tester.widget<FilledButton>(_play).onPressed, isNotNull);
+      expect(tester.widget<FilledButton>(tune).onPressed, isNotNull);
+      await dispose05f(tester, rig);
+    });
+
+    testWidgets('a release that throws clears the opening flag', (
+      tester,
+    ) async {
+      _tall(tester);
+      final port = _ThrowPort(
+        PracticeAudioLease(port: FakePracticeAudioPort()),
+      );
+      final listen = ReferenceListenController();
+      final mirror = _ScriptMirror();
+      await tester.pumpWidget(
+        screen(_lessons.first, open: true, mirror: mirror, listen: listen),
+      );
+      await tester.pump();
+      await tester.runAsync(
+        () => listen.playClip(
+          port,
+          () async => (samples: Float32List(44100 * 20), sampleRate: 44100),
+        ),
+      );
+      await tester.ensureVisible(_button);
+      await tester.tap(_button);
+      await tester.pumpAndSettle();
+      expect(find.byType(MirrorHoldScreen), findsOneWidget);
       await tester.tap(find.byKey(const Key('mirror-hold-back')));
       await tester.pumpAndSettle();
       expect(tester.widget<FilledButton>(_play).onPressed, isNotNull);
