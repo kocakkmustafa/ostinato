@@ -48,7 +48,7 @@ class _RenderFit extends RenderProxyBox {
   /// The flexible child's height, read from the Column's child offsets (a
   /// grandchild's size is not ours to read).
   double? _slotHeight() {
-    final column = child! as RenderBox;
+    final column = child!;
     double? top;
     double? end;
     column.visitChildren((c) {
