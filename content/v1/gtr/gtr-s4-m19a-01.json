@@ -52,7 +52,7 @@
   },
   "fallback": "selfCheck",
   "safety": ["Ç", "G1"],
-  "prerequisites": [],
+  "prerequisites": ["gtr-s4-m15-11", "gtr-s4-m17-10"],
   "selfCheck": [
     { "en": "The phone points at the spot where the neck meets the body.", "tr": "Telefon sapın gövdeyle birleştiği noktaya bakıyor." },
     { "en": "I can hear the difference between flesh tone and nail tone, as in the reference.", "tr": "Et tonu ile tırnak tonu arasındaki farkı referanstaki gibi duyuyorum." },

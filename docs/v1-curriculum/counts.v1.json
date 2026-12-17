@@ -1,15 +1,15 @@
 {
   "lessons": {
-    "gtr": 267,
+    "gtr": 273,
     "voc": 240,
     "pno": 160,
     "ear": 71,
-    "total": 738
+    "total": 744
   },
-  "studentPath": 719,
-  "shippableWithoutEngine": 664,
+  "studentPath": 725,
+  "shippableWithoutEngine": 670,
   "fallback": {
-    "selfCheck": 559,
+    "selfCheck": 565,
     "noEngine": 86,
     "camera": 5,
     "experimental": 14,
@@ -38,25 +38,25 @@
       "total": 8
     },
     "A2": {
-      "gtr": 128,
+      "gtr": 131,
       "voc": 0,
       "pno": 0,
       "ear": 0,
-      "total": 128
+      "total": 131
     },
     "A3": {
-      "gtr": 186,
+      "gtr": 192,
       "voc": 130,
       "pno": 124,
       "ear": 19,
-      "total": 459
+      "total": 465
     },
     "A4": {
-      "gtr": 102,
+      "gtr": 105,
       "voc": 0,
       "pno": 0,
       "ear": 0,
-      "total": 102
+      "total": 105
     },
     "A5": {
       "gtr": 8,
@@ -110,18 +110,18 @@
       "total": 18
     },
     "A3": {
-      "gtr": 111,
+      "gtr": 114,
       "voc": 11,
       "pno": 0,
       "ear": 14,
-      "total": 136
+      "total": 139
     },
     "A4": {
-      "gtr": 101,
+      "gtr": 104,
       "voc": 0,
       "pno": 0,
       "ear": 0,
-      "total": 101
+      "total": 104
     },
     "A5": {
       "gtr": 8,
@@ -175,39 +175,39 @@
       "total": 111
     },
     "A3": {
-      "gtr": 158,
+      "gtr": 161,
       "voc": 27,
       "pno": 8,
       "ear": 54,
-      "total": 247
+      "total": 250
     },
     "A4": {
-      "gtr": 259,
+      "gtr": 265,
       "voc": 27,
       "pno": 8,
       "ear": 54,
-      "total": 348
+      "total": 354
     },
     "A5": {
-      "gtr": 267,
+      "gtr": 273,
       "voc": 240,
       "pno": 8,
       "ear": 71,
-      "total": 586
+      "total": 592
     },
     "A6": {
-      "gtr": 267,
+      "gtr": 273,
       "voc": 240,
       "pno": 144,
       "ear": 71,
-      "total": 722
+      "total": 728
     },
     "A6p": {
-      "gtr": 267,
+      "gtr": 273,
       "voc": 240,
       "pno": 160,
       "ear": 71,
-      "total": 738
+      "total": 744
     }
   }
 }

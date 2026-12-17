@@ -1,0 +1,95 @@
+{
+  "id": "gtr-s2-m08-13",
+  "title": {
+    "en": "Permutation with a skip",
+    "tr": "Atlamalı permütasyon"
+  },
+  "goal": {
+    "en": "Plays the 1-3-2-4 pattern on one string and then across a skipped string in one slow line at ♩=60.",
+    "tr": "1-3-2-4 kalıbını tek telde, sonra atlanan telin üstünden tek yavaş dizide ♩=60'ta çalar."
+  },
+  "explanation": [
+    {
+      "en": "This line joins two skills of this module at a slower tempo than the checkpoint: the finger pattern 1-3-2-4 and the jump over one string.",
+      "tr": "Bu dizi, modülün iki becerisini geçişten daha yavaş bir tempoda birleştirir: 1-3-2-4 parmak kalıbı ve bir telin üstünden atlama."
+    },
+    {
+      "en": "Bar 1: 1-3-2-4 on string 6, F2 G2 F♯2 G♯2. Bar 2: the same pattern on string 4, D♯3 F3 E3 F♯3.",
+      "tr": "1. ölçü: 6. telde 1-3-2-4, Fa2 Sol2 Fa♯2 Sol♯2. 2. ölçü: aynı kalıp 4. telde, Re♯3 Fa3 Mi3 Fa♯3."
+    },
+    {
+      "en": "Bar 3: fret 1 on string 6, fret 1 on string 4, then fret 2 on string 6 and fret 2 on string 4: F2 D♯3 F♯2 E3. String 5 is skipped each time.",
+      "tr": "3. ölçü: 6. tel 1. perde, 4. tel 1. perde, sonra 6. tel 2. perde ve 4. tel 2. perde: Fa2 Re♯3 Fa♯2 Mi3. 5. tel her seferinde atlanır."
+    },
+    {
+      "en": "Bar 4: the same jump on frets 3 and 4: G2 F3 G♯2 F♯3. Keep the skipped string quiet.",
+      "tr": "4. ölçü: aynı atlama 3. ve 4. perdede: Sol2 Fa3 Sol♯2 Fa♯3. Atlanan teli sessiz tut."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [
+      "S",
+      "KL"
+    ],
+    "brief": {
+      "en": "The line F2 G2 F♯2 G♯2 | D♯3 F3 E3 F♯3 | F2 D♯3 F♯2 E3 | G2 F3 G♯2 F♯3, quarter notes with a click at ♩=60 and ♩=40.",
+      "tr": "Dizi Fa2 Sol2 Fa♯2 Sol♯2 | Re♯3 Fa3 Mi3 Fa♯3 | Fa2 Re♯3 Fa♯2 Mi3 | Sol2 Fa3 Sol♯2 Fa♯3, klikle dörtlük; ♩=60 ve ♩=40."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "M"
+    ],
+    "engineSteps": [
+      "A2",
+      "A3"
+    ],
+    "task": {
+      "en": "Play the four bars in quarter notes with the click. Start at ♩=50 and move up in steps of 5 to ♩=60. Play three sets at most.",
+      "tr": "Dört ölçüyü klikle dörtlük olarak çal. ♩=50'den başla, 5'er adımla ♩=60'a çık. En çok üç set çal."
+    },
+    "sequence": "F2 G2 F♯2 G♯2 | D♯3 F3 E3 F♯3 | F2 D♯3 F♯2 E3 | G2 F3 G♯2 F♯3",
+    "tempo": {
+      "open": 50,
+      "target": 60
+    },
+    "pass": {
+      "levelDefault": true
+    }
+  },
+  "fallback": "selfCheck",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note: the string in between was heard.",
+        "tr": "Farklı nota: aradaki tel duyuldu."
+      },
+      "fix": {
+        "en": "The pick touched string 5 in bars 3 and 4. Loop those two bars alone at ♩=40 and lift the pick a little over string 5.",
+        "tr": "Pena 3. ve 4. ölçüde 5. tele değdi. Yalnız bu iki ölçüyü ♩=40'ta döngüle ve penayı 5. telin biraz üstünden geçir."
+      }
+    },
+    {
+      "error": {
+        "en": "Correct note, but late.",
+        "tr": "Doğru nota, ama geç."
+      },
+      "fix": {
+        "en": "Late at the start of bar 2 and bar 3, where the hand moves to a new string. Plan the new string during the last beat of the bar before.",
+        "tr": "2. ve 3. ölçünün başında, el yeni tele giderken geç. Yeni teli bir önceki ölçünün son vuruşunda planla."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Play bars 1–2 alone until they are steady, then bars 3–4, then join them.",
+    "tr": "Önce yalnız 1–2. ölçüleri oturana kadar çal, sonra 3–4. ölçüleri, sonra birleştir."
+  },
+  "minutes": 10,
+  "expertPending": true
+}

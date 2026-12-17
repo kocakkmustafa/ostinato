@@ -46,7 +46,7 @@
   },
   "fallback": "selfCheck",
   "safety": ["Ç", "G1", "G2"],
-  "prerequisites": [],
+  "prerequisites": ["gtr-s4-m15-11"],
   "selfCheck": [
     { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
     { "en": "String 6 stayed silent in every chord.", "tr": "6. tel her akorda sessiz kaldı." },

@@ -1,0 +1,95 @@
+{
+  "id": "gtr-s4-m17-13",
+  "title": {
+    "en": "Slow thirds in C major",
+    "tr": "Do majörde yavaş üçlüler"
+  },
+  "goal": {
+    "en": "Plays C major in thirds from C3, up to C4 and back down, in quarter notes at ♩=60.",
+    "tr": "Do majörü Do3'ten üçlülerle Do4'e çıkıp geri iner, dörtlüklerle ♩=60'ta çalar."
+  },
+  "explanation": [
+    {
+      "en": "This line joins two skills of this module in a new key and at a slower tempo than the checkpoint (♩=80 in eighths): the C major scale from string 5 and the sequence in thirds.",
+      "tr": "Bu dizi, modülün iki becerisini yeni bir tonda ve geçişten (♩=80 sekizlik) daha yavaş bir tempoda birleştirir: 5. telden Do majör gamı ve üçlü atlamalı sekans."
+    },
+    {
+      "en": "Bars 1–3: each pair is a scale note and the note a third above it: C3 E3, D3 F3, E3 G3, F3 A3, G3 B3, A3 C4.",
+      "tr": "1–3. ölçüler: her çift bir gam notası ve üstündeki üçlüdür: Do3 Mi3, Re3 Fa3, Mi3 Sol3, Fa3 La3, Sol3 Si3, La3 Do4."
+    },
+    {
+      "en": "Bars 4–5: the pairs come down, each upper note a step lower than the one before: B3 G3, A3 F3, G3 E3, F3 D3.",
+      "tr": "4–5. ölçüler: çiftler iner, her üst nota öncekinden bir basamak aşağıdadır: Si3 Sol3, La3 Fa3, Sol3 Mi3, Fa3 Re3."
+    },
+    {
+      "en": "Bar 6: E3 C3, then D3 and the closing C3.",
+      "tr": "6. ölçü: Mi3 Do3, sonra Re3 ve kapanış Do3."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [
+      "S",
+      "KL"
+    ],
+    "brief": {
+      "en": "The line C3 E3 D3 F3 | E3 G3 F3 A3 | G3 B3 A3 C4 | B3 G3 A3 F3 | G3 E3 F3 D3 | E3 C3 D3 C3, quarter notes with a click at ♩=60 and ♩=40.",
+      "tr": "Dizi Do3 Mi3 Re3 Fa3 | Mi3 Sol3 Fa3 La3 | Sol3 Si3 La3 Do4 | Si3 Sol3 La3 Fa3 | Sol3 Mi3 Fa3 Re3 | Mi3 Do3 Re3 Do3, klikle dörtlük; ♩=60 ve ♩=40."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "M"
+    ],
+    "engineSteps": [
+      "A2",
+      "A3"
+    ],
+    "task": {
+      "en": "Play the six bars in quarter notes with the click. Start at ♩=50 and move up in steps of 5 to ♩=60.",
+      "tr": "Altı ölçüyü klikle dörtlük olarak çal. ♩=50'den başla, 5'er adımla ♩=60'a çık."
+    },
+    "sequence": "C3:q E3:q D3:q F3:q | E3:q G3:q F3:q A3:q | G3:q B3:q A3:q C4:q | B3:q G3:q A3:q F3:q | G3:q E3:q F3:q D3:q | E3:q C3:q D3:q C3:q",
+    "tempo": {
+      "open": 50,
+      "target": 60
+    },
+    "pass": {
+      "levelDefault": true
+    }
+  },
+  "fallback": "selfCheck",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Correct note, but late.",
+        "tr": "Doğru nota, ama geç."
+      },
+      "fix": {
+        "en": "Late at the turn into bar 4, where the line changes from rising to falling. Loop bars 3–4 alone at ♩=40.",
+        "tr": "4. ölçüye dönüşte, dizi çıkıştan inişe geçerken geç. Yalnız 3–4. ölçüleri ♩=40'ta döngüle."
+      }
+    },
+    {
+      "error": {
+        "en": "Different note: a step instead of a third.",
+        "tr": "Farklı nota: üçlü yerine bir basamak."
+      },
+      "fix": {
+        "en": "Say the two scale degrees before each pair, for example 1 and 3, then 2 and 4, and play them.",
+        "tr": "Her çiftten önce iki gam derecesini söyle, örneğin 1 ve 3, sonra 2 ve 4; sonra çal."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Play only bars 1–3 until they are steady, then add bars 4–6.",
+    "tr": "1–3. ölçüler oturana kadar yalnız onları çal, sonra 4–6. ölçüleri ekle."
+  },
+  "minutes": 12,
+  "expertPending": true
+}
