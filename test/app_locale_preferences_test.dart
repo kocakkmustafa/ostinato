@@ -455,7 +455,8 @@ void main() {
     // OST-074 r3: three rehearsal lines (time up, denied, unavailable) add 3 new pairs: 11621 + 3 = 11624.
     // OST-074 #416 follow-ups: the "I can't see." fix and the hands fix are replaced one for one (2 out, 2 in): 11624 - 2 + 2 = 11624.
     // YENI-27: the "translation not yet reviewed by a native speaker" note adds 1 pair: 11624 + 1 = 11625.
-    expect(appMessageIds, hasLength(11625));
+    // Settings "Help and feedback" row adds 2 pairs (label, failure line): 11625 + 2 = 11627.
+    expect(appMessageIds, hasLength(11627));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

@@ -169,7 +169,9 @@ void main() {
         final text = t.widget<Text>(line).data ?? '';
         expect(
           text,
-          contains(lang == 'tr' ? 'yulalab.com/tr/support' : 'yulalab.com/en/support'),
+          contains(
+            lang == 'tr' ? 'yulalab.com/tr/support' : 'yulalab.com/en/support',
+          ),
         );
         expect(
           text,
@@ -219,8 +221,7 @@ void main() {
       );
       final row = find.byKey(_rowKey);
       expect(row, findsOneWidget);
-      final label = t.widget<OutlinedButton>(row);
-      expect(label, isNotNull);
+      expect(find.byType(SettingsHelpRow), findsOneWidget);
       await t.ensureVisible(row);
       await t.tap(row);
       await t.pump();
