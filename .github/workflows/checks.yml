@@ -11,13 +11,18 @@ on:
 permissions:
   contents: read
 
+env:
+  # Number of app-suite shards: the ONE place. gates-app fails if its matrix length differs;
+  # the merge steps fail unless exactly this many lcov files were downloaded.
+  SHARDS: 6
+
 jobs:
   # The old single `gates` job (24 min) is split into parallel parts that each end under 10 min
   # (speed rule 3). Same steps, commands, flags, env and `if:` conditions; nothing removed or
   # loosened. `gates` (last job below) is the required check: it needs every part and fails
   # unless each one succeeded. Visible check name = job key (OST-256, KARAR H-41).
   # Parts: gates-static (setup, content, analyze) · gates-surface (pure python, 300 s) ·
-  # gates-packages (package suites) · gates-app (app suite, 4 shards) · gates-coverage
+  # gates-packages (package suites) · gates-app (app suite, 6 shards of whole files) · gates-coverage
   # (merged app lcov + coverage gates). Step mapping: tools/check_gate_ci_coverage.py.
   gates-static:
     name: gates-static
@@ -198,7 +203,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # The app suite in 4 shards (flutter test --total-shards/--shard-index, zero-based); every shard
+  # The app suite in 6 shards of WHOLE test files (tool/shard_test_files.py); every shard
   # keeps --coverage and uploads its lcov; gates-coverage merges them.
   gates-app:
     name: gates-app
@@ -207,7 +212,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5]
     env:
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
@@ -261,10 +266,15 @@ jobs:
         # failing flutter test red through `tee`; the last progress line carries the test count.
         env:
           SHARD: ${{ matrix.shard }}
+          JOB_TOTAL: ${{ strategy.job-total }}
         run: |
           set -o pipefail
-          flutter test --coverage --total-shards 4 --shard-index "$SHARD" 2>&1 | tee shard-test.log
-          echo "shard $SHARD test count (last +N): $(grep -oE '\+[0-9]+' shard-test.log | tail -1)"
+          [ "$JOB_TOTAL" = "$SHARDS" ] || { echo "matrix length $JOB_TOTAL != SHARDS $SHARDS"; exit 1; }
+          mapfile -t FILES < <(python3 tool/shard_test_files.py "$SHARDS" "$SHARD")
+          [ "${#FILES[@]}" -gt 0 ] || { echo "empty shard"; exit 1; }
+          echo "shard $SHARD runs ${#FILES[@]} whole files"
+          flutter test --coverage "${FILES[@]}" 2>&1 | tee shard-test.log
+          echo "shard $SHARD count line: $(grep -E 'tests? passed' shard-test.log | tail -1)"
 
       # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -318,8 +328,10 @@ jobs:
         run: |
           set -o pipefail
           flutter test --coverage 2>&1 | tee full-test.log
-          echo "UNSHARDED test count (last +N): $(grep -oE '\+[0-9]+' full-test.log | tail -1)"
-          python3 tool/merge_lcov.py merged.info shard-lcov/lcov-app-0/lcov.info shard-lcov/lcov-app-1/lcov.info shard-lcov/lcov-app-2/lcov.info shard-lcov/lcov-app-3/lcov.info
+          echo "UNSHARDED count line: $(grep -E 'tests? passed' full-test.log | tail -1)"
+          LCOVS=(shard-lcov/lcov-app-*/lcov.info)
+          [ "${#LCOVS[@]}" -eq "$SHARDS" ] || { echo "found ${#LCOVS[@]} lcov files, expected $SHARDS"; exit 1; }
+          python3 tool/merge_lcov.py merged.info "${LCOVS[@]}"
           echo "--- unsharded"; python3 tools/check_coverage.py app coverage/lcov.info
           echo "--- merged shards"; python3 tools/check_coverage.py app merged.info
 
@@ -349,11 +361,14 @@ jobs:
           name: lcov-packages
           path: packages
 
-      - name: Kabuk lcov birleştirme (4 parça → coverage/lcov.info)
+      - name: Kabuk lcov birleştirme (6 parça → coverage/lcov.info)
         run: |
           python3 -m unittest discover -s tool -p 'test_merge_lcov.py'
+          python3 -m unittest discover -s tool -p 'test_shard_test_files.py'
           mkdir -p coverage
-          python3 tool/merge_lcov.py coverage/lcov.info shard-lcov/lcov-app-0/lcov.info shard-lcov/lcov-app-1/lcov.info shard-lcov/lcov-app-2/lcov.info shard-lcov/lcov-app-3/lcov.info
+          LCOVS=(shard-lcov/lcov-app-*/lcov.info)
+          [ "${#LCOVS[@]}" -eq "$SHARDS" ] || { echo "found ${#LCOVS[@]} lcov files, expected $SHARDS"; exit 1; }
+          python3 tool/merge_lcov.py coverage/lcov.info "${LCOVS[@]}"
 
       - name: app kapsama tabanı
         run: python3 tools/check_coverage.py app coverage/lcov.info
