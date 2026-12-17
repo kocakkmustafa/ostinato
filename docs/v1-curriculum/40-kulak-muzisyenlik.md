@@ -74,7 +74,7 @@
 
 ---
 
-## S2 — Gam, aralık ve dikte (35)
+## S2 — Gam, aralık ve dikte (36)
 
 ### M05 Majör gam ve solfej / Major scale and solfège (9)
 
@@ -104,7 +104,7 @@
 | ear-s2-m06-08 | Hearing P4 and m3 / T4 ve K3'ü duymak | Tam dörtlüyü küçük üçlüden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 | ear-s2-m06-09 | Hearing P4 and P5 / T4 ve T5'i duymak | Tam dörtlüyü tam beşliden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
-### M07 Ritim dikte / Rhythm dictation (8)
+### M07 Ritim dikte / Rhythm dictation (9)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -116,6 +116,7 @@
 | ear-s2-m07-06 | Dotted quarter in two bars / İki ölçüde noktalı dörtlük | Duyduğu noktalı dörtlüklü iki ölçülük ritmi yazar. | Noktalı dörtlüklü her iki ölçülük ritmi dinle ve nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
 | ear-s2-m07-07 | Ties in two bars / İki ölçüde bağlar | Duyduğu bağlı iki ölçülük ritmi yazar. | Her iki ölçülük ritmi dinle ve bağlarıyla birlikte nota düğmeleriyle yaz. Altı dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
 | ear-s2-m07-08 | Dotted quarter in one bar / Bir ölçüde noktalı dörtlük | Duyduğu noktalı dörtlüklü bir ölçülük ritmi yazar. | Noktalı dörtlüklü her bir ölçülük ritmi dinle ve nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
+| ear-s2-m07-09 | Ties in one bar / Bir ölçüde bağlar | Duyduğu bağlı bir ölçülük ritmi yazar. | Her bir ölçülük ritmi dinle ve bağıyla birlikte nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | KL | — |
 
 ### M08 Akor ve tonaliteye giriş / Chords and keys (8)
 
