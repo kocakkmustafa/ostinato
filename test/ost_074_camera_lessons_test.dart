@@ -128,15 +128,23 @@ SessionStore Function(String?) _storeIn(Directory dir) =>
     );
 
 /// Lets the real file IO of the store finish (the widget zone is fake).
-Future<void> _ioSettle(WidgetTester tester) async {
+Future<void> _ioSettle(WidgetTester tester, {bool Function()? until}) async {
   // Real IO turns and fake-zone continuations alternate until the file lands.
-  for (var i = 0; i < 20; i++) {
+  // The first 20 turns always run. With [until], the turns go on (up to
+  // about 10 s of real time) until what the test expects has landed: on a
+  // busy CI machine a read and a write can take longer than 20 turns.
+  for (var i = 0; i < 20 || (until != null && i < 500 && !until()); i++) {
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 20)),
     );
     await tester.pump();
   }
   await tester.pumpAndSettle();
+}
+
+bool _lastSessionCardShown() {
+  final card = find.byKey(const Key('review-last-session-note'));
+  return card.evaluate().isNotEmpty;
 }
 
 /// The hold screen subscribes after its posture contract (an asset) loads.
@@ -200,10 +208,10 @@ void main() {
     await tester.pump();
   }
 
-  Future<void> runOut(WidgetTester tester) async {
+  Future<void> runOut(WidgetTester tester, {bool Function()? until}) async {
     await tester.pump(const Duration(seconds: 60));
     await tester.pump();
-    await _ioSettle(tester);
+    await _ioSettle(tester, until: until);
   }
 
   group('OST-074 $_sitting: hold ends -> summary saved -> review', () {
@@ -244,7 +252,10 @@ void main() {
       await tester.pump(const Duration(seconds: 60));
       await tester.pump();
       expect(source.stops, 1);
-      await _ioSettle(tester);
+      await _ioSettle(
+        tester,
+        until: () => _lines(dir).length == 2 && _lastSessionCardShown(),
+      );
 
       expect(find.byType(ReviewScreenRoute), findsOneWidget);
       expect(find.byType(CameraHoldScreen), findsNothing);
@@ -310,7 +321,10 @@ void main() {
       await openSitting(tester, source);
       source.push(0);
       await tester.pump();
-      await runOut(tester);
+      await runOut(
+        tester,
+        until: () => _lines(Directory('${dir.path}/accounts/$uid')).length == 1,
+      );
 
       expect(_lines(dir), isEmpty); // not the guest journal
       final mine = _lines(Directory('${dir.path}/accounts/$uid'));
@@ -416,7 +430,7 @@ void main() {
         await tester.pumpAndSettle();
         FlutterError.onError = reported.add;
         await openSitting(tester, source);
-        await runOut(tester);
+        await runOut(tester, until: () => reported.isNotEmpty);
       } finally {
         FlutterError.onError = old;
       }
@@ -436,7 +450,7 @@ void main() {
       await openSitting(tester, source);
       source.push(0);
       await tester.pump();
-      await runOut(tester);
+      await runOut(tester, until: () => _lines(dir).length == 1);
       await tester.pump(const Duration(seconds: 120));
       await _ioSettle(tester);
       expect(_lines(dir), hasLength(1));
@@ -466,7 +480,7 @@ void main() {
       await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
       await tester.pumpAndSettle();
       await openSitting(tester, source);
-      await runOut(tester);
+      await runOut(tester, until: () => _lines(dir).length == 2);
       expect(find.byType(ReviewScreenRoute), findsOneWidget);
       expect(find.byKey(const Key('review-last-session-note')), findsNothing);
       expect(_lines(dir), hasLength(2));
@@ -482,7 +496,7 @@ void main() {
       await tester.pumpWidget(reader(_sitting, source: source, dir: dir));
       await tester.pumpAndSettle();
       await openSitting(tester, source);
-      await runOut(tester);
+      await runOut(tester, until: _lastSessionCardShown);
       expect(find.byKey(const Key('review-last-session-note')), findsOneWidget);
     });
   });
@@ -503,7 +517,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(seconds: 60));
       await tester.pump(const Duration(seconds: 60));
-      await _ioSettle(tester);
+      await _ioSettle(tester, until: () => _lines(dir).length == 1);
 
       final saved = _lines(dir);
       expect(saved, hasLength(1));
