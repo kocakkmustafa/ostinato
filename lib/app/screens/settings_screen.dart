@@ -159,8 +159,9 @@ class SettingsScreen extends StatelessWidget {
                     ).push<void>(MaterialPageRoute<void>(builder: membership)),
                     icon: const Icon(Icons.workspace_premium_outlined),
                     label: Text(
-                      MotionAccountLocalizations.of(context)
-                          .text(MotionAccountString.membershipTitle),
+                      MotionAccountLocalizations.of(
+                        context,
+                      ).text(MotionAccountString.membershipTitle),
                     ),
                   ),
                   const SizedBox(height: OstinatoSpace.mdPlus),
@@ -367,7 +368,7 @@ class _LanguageSettings extends StatelessWidget {
                 "Kayıtlı dil okunuyor…",
               ),
               key: const Key("app-language-loading"),
-              style: hankenText(size: 12.5, height: 1.5),
+              style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
             ),
           ),
         ],
@@ -382,7 +383,7 @@ class _LanguageSettings extends StatelessWidget {
                 "Kayıtlı dil okunamadı. Cihaz dili kullanılıyor. Yeni tercih kaydetmek için bir dil seçin.",
               ),
               key: const Key("app-language-read-failure"),
-              style: hankenText(size: 12.5, height: 1.5),
+              style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
             ),
           ),
         ],
@@ -397,7 +398,7 @@ class _LanguageSettings extends StatelessWidget {
                 "Dil bu oturum için değişti ancak kaydedilemedi. Yeniden denemek için tekrar seçin.",
               ),
               key: const Key("app-language-write-failure"),
-              style: hankenText(size: 12.5, height: 1.5),
+              style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
             ),
           ),
         ],
@@ -462,7 +463,7 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
       padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
       decoration: BoxDecoration(
         color: palette.controlSurface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
         border: Border.all(color: palette.glassBorder),
       ),
       child: Column(
@@ -488,7 +489,7 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
           Text(
             uiText(context, OwnRecordingCopy.settingBody),
             style: hankenText(
-              size: 13.5,
+              size: OstinatoType.smallPlus,
               height: 1.55,
               color: palette.textBody,
             ),
@@ -593,7 +594,7 @@ class ProgressResetSettingCard extends StatelessWidget {
       padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
       decoration: BoxDecoration(
         color: palette.controlSurface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
         border: Border.all(color: palette.glassBorder),
       ),
       child: Column(
@@ -602,7 +603,10 @@ class ProgressResetSettingCard extends StatelessWidget {
           Text(
             uiText(context, SettingsCopy.progressResetTitle),
             key: const Key('settings-progress-reset-title'),
-            style: hankenText(size: 15, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.bodyPlus,
+              weight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: OstinatoSpace.smPlus),
           OutlinedButton(
@@ -657,7 +661,7 @@ class PracticeDisplaySettingCard extends StatelessWidget {
             Text(
               uiText(context, body),
               style: hankenText(
-                size: 13.5,
+                size: OstinatoType.smallPlus,
                 height: 1.55,
                 color: palette.textBody,
               ),
@@ -669,7 +673,7 @@ class PracticeDisplaySettingCard extends StatelessWidget {
           padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
           decoration: BoxDecoration(
             color: palette.controlSurface,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
             border: Border.all(color: palette.glassBorder),
           ),
           child: Column(
@@ -719,7 +723,7 @@ class _SettingsCard extends StatelessWidget {
     padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
     decoration: BoxDecoration(
       color: OstinatoPalette.of(context).controlSurface,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
       border: Border.all(color: OstinatoPalette.of(context).glassBorder),
     ),
     child: Column(
@@ -730,7 +734,7 @@ class _SettingsCard extends StatelessWidget {
         Text(
           body,
           style: hankenText(
-            size: 13.5,
+            size: OstinatoType.smallPlus,
             height: 1.55,
             color: OstinatoPalette.of(context).textBody,
           ),
