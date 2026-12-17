@@ -5350,6 +5350,7 @@ const appMessageIds = <(String, String), String>{
   ("The whole song in your comfortable range, soft synthesized voice, at ♩=66 and ♩=45, over an original simple accompaniment. Headphones recommended.", "Şarkının tamamı rahat menzilinde, yumuşak sentez ses, ♩=66 ve ♩=45; özgün basit eşlikle. Kulaklık önerilir."): "741258f160801cb5",
   ("Re-fa and mi-sol sounded smaller than do-mi.", "Re-fa ve mi-sol do-mi'den küçük duyuldu."): "74191a91c3270610",
   ("My hand stayed still; only the fingers moved.", "Elim sabit kaldı; yalnız parmaklar hareket etti."): "741a416d0c26719f",
+  ("No native speaker has reviewed this translation. If a sentence is unclear, the English text is the reference.", "Bu çeviri, ana dili bu dil olan biri tarafından gözden geçirilmedi. Bir cümle anlaşılmazsa İngilizce metin esas alınır."): "74236049213134de",
   ("I checked line or space before each leap.", "Her atlamadan önce çizgi mi aralık mı diye baktım."): "74251370eb226586",
   ("Keep E2 and G2 only, leaving F2 as a later addition if the first-fret reach is uncomfortable.", "İlk perde uzanması rahatsızsa yalnız Mi2 ve Sol2 kullan; Fa2'yi sonraya bırak."): "742c78bf4bba1f30",
   ("Straight eighths split each beat into two equal halves: 1-and-2-and.", "Düz sekizlikler her vuruşu iki eşit yarıya böler: 1-ve-2-ve."): "7432cbb03b83d0e8",
