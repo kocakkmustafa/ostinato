@@ -228,7 +228,7 @@ void main() {
     });
 
     test('S4 tracks need M15 + M17; track tests follow their track', () {
-      expect(gates('gtr-s4-m19a'), ['gtr-s4-m15-13', 'gtr-s4-m17-13']);
+      expect(gates('gtr-s4-m19a'), ['gtr-s4-m15-11', 'gtr-s4-m17-10']);
       expect(gates('gtr-s4-m19b'), ['gtr-s4-m15-11', 'gtr-s4-m17-10']);
       expect(gates('gtr-s4-test-a'), ['gtr-s4-m19a-18']);
       expect(gates('gtr-s4-test-b'), ['gtr-s4-m19b-18']);

@@ -46,7 +46,7 @@
   },
   "fallback": "selfCheck",
   "safety": ["Ç", "G1"],
-  "prerequisites": [],
+  "prerequisites": ["gtr-s2-m08-10"],
   "selfCheck": [
     { "en": "I moved one fret for B–C and E–F, two frets everywhere else.", "tr": "Si–Do ve Mi–Fa için bir perde, diğerlerinde iki perde ilerledim." },
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
