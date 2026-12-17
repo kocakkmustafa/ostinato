@@ -1,0 +1,95 @@
+{
+  "id": "gtr-s3-m11-13",
+  "title": {
+    "en": "The shape with held roots",
+    "tr": "Köklerde tutulan şekil"
+  },
+  "goal": {
+    "en": "Plays the two-octave A minor pentatonic shape in eighth notes with each root held for one beat, up and back at ♩=60.",
+    "tr": "İki oktavlık La minör pentatonik şekli, her kökü bir vuruş tutarak sekizliklerle çıkıp inerek ♩=60'ta çalar."
+  },
+  "explanation": [
+    {
+      "en": "This exercise joins three skills of this module: the two-octave shape, alternate picking and the three roots.",
+      "tr": "Bu alıştırma modülün üç becerisini birleştirir: iki oktavlık şekil, alternatif pena ve üç kök."
+    },
+    {
+      "en": "Each root lasts one beat. The four notes between two roots are eighths. A root that ends a bar is played again on beat 1 of the next bar: A3, A4 and A3.",
+      "tr": "Her kök bir vuruş sürer. İki kök arasındaki dört nota sekizliktir. Ölçüyü bitiren kök, sonraki ölçünün 1. vuruşunda yeniden çalınır: La3, La4 ve La3."
+    },
+    {
+      "en": "Bars 1–2 climb from A2 to A4. Bars 3–4 come back down to A2.",
+      "tr": "1–2. ölçüler La2'den La4'e çıkar. 3–4. ölçüler La2'ye iner."
+    },
+    {
+      "en": "Every note on a beat is a down stroke and every note between beats is an up stroke. Keep finger 1 near fret 5 as your anchor.",
+      "tr": "Vuruştaki her nota aşağı, vuruşlar arasındaki her nota yukarı vuruştur. 1. parmağı çapa olarak 5. perdenin yakınında tut."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [
+      "S",
+      "KL"
+    ],
+    "brief": {
+      "en": "The four bars at ♩=60 and ♩=40, string-model synthesis, with click.",
+      "tr": "Dört ölçü ♩=60 ve ♩=40'ta, telli çalgı modeliyle sentez, klikle."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "M"
+    ],
+    "engineSteps": [
+      "A2",
+      "A3"
+    ],
+    "task": {
+      "en": "Play the four bars with the click: hold each root (A2, A3, A4) for one beat and play the four notes between roots as eighths, down on the beat and up between beats. Start at ♩=50 and move up to ♩=60.",
+      "tr": "Dört ölçüyü klikle çal: her kökü (La2, La3, La4) bir vuruş tut ve kökler arasındaki dört notayı sekizlik çal; vuruşta aşağı, vuruşlar arasında yukarı. ♩=50'de başla, ♩=60'a çık."
+    },
+    "sequence": "4/4: A2:q C3:e D3:e E3:e G3:e A3:q | A3:q C4:e D4:e E4:e G4:e A4:q | A4:q G4:e E4:e D4:e C4:e A3:q | A3:q G3:e E3:e D3:e C3:e A2:q",
+    "tempo": {
+      "open": 50,
+      "target": 60
+    },
+    "pass": {
+      "levelDefault": true
+    }
+  },
+  "fallback": "selfCheck",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note, a semitone low.",
+        "tr": "Farklı nota, yarım ses alçak."
+      },
+      "fix": {
+        "en": "On string 6, C3 is at fret 8, not fret 7. Reach it with finger 4.",
+        "tr": "6. telde Do3, 7. perdede değil 8. perdededir. Ona 4. parmakla uzan."
+      }
+    },
+    {
+      "error": {
+        "en": "Correct note, but early.",
+        "tr": "Doğru nota, ama erken."
+      },
+      "fix": {
+        "en": "The root was cut short and the next note came early. Hold each root for a full beat before the eighths.",
+        "tr": "Kök kısa kesildi ve sonraki nota erken geldi. Sekizliklerden önce her kökü tam bir vuruş tut."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Play bars 1–2 only at ♩=50, then add bars 3–4.",
+    "tr": "Önce yalnız 1–2. ölçüleri ♩=50'de çal, sonra 3–4. ölçüleri ekle."
+  },
+  "minutes": 12,
+  "expertPending": true
+}

@@ -57,7 +57,7 @@
   },
   "fallback": "selfCheck",
   "safety": ["Ç", "G1"],
-  "prerequisites": [],
+  "prerequisites": ["gtr-s3-m13-11"],
   "selfCheck": [
     { "en": "I can name the root, third and fifth of C major and A minor.", "tr": "Do majör ve La minörün kökünü, üçlüsünü ve beşlisini söyleyebiliyorum." },
     { "en": "I moved the third by one fret to change major into minor.", "tr": "Majörü minöre çevirmek için üçlüyü bir perde kaydırdım." },
