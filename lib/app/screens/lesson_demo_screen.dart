@@ -48,7 +48,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: OstinatoSpace.smPlus,
-                  vertical: 5,
+                  vertical: OstinatoSpace.xsNudge,
                 ),
                 decoration: BoxDecoration(
                   color: hue.chip,
@@ -64,7 +64,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                   style: monoText(color: hue.ink),
                 ),
               ),
-              const SizedBox(height: 13),
+              const SizedBox(height: OstinatoSpace.mdNudge),
               Text(
                 catalogName(context, lesson.id, lesson.displayName),
                 style: hankenText(

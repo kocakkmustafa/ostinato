@@ -47,7 +47,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: OstinatoSpace.smPlus,
-                  vertical: 5,
+                  vertical: OstinatoSpace.xsNudge,
                 ),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,
@@ -59,7 +59,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                   style: monoText(color: OstinatoPalette.of(context).textMuted),
                 ),
               ),
-              const SizedBox(height: 13),
+              const SizedBox(height: OstinatoSpace.mdNudge),
               Text(
                 catalogName(context, lesson.id, lesson.displayName),
                 style: hankenText(
@@ -134,7 +134,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                           lesson.unblockedBy!,
                         ),
                         key: const Key('locked-what-would-open-it'),
-                        style: hankenText(size: 14.5, height: 1.55),
+                        style: hankenText(size: OstinatoType.bodyNudge, height: 1.55),
                       ),
                     ],
                   ),

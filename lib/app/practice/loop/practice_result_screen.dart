@@ -358,7 +358,7 @@ class PracticeResultScreen extends StatelessWidget {
 
   Widget _line(BuildContext context, String name, String value, {Key? key}) =>
       Padding(
-        padding: const EdgeInsets.symmetric(vertical: 3),
+        padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hairPlus),
         child: Row(
           // Deger her zaman satirin sag kenarinda; 2x yazida ikisi de daralir.
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -699,7 +699,7 @@ class PracticeResultScreen extends StatelessWidget {
               if (counts[r] != null)
                 Padding(
                   key: Key('result-reason-${r.name}'),
-                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hairPlus),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
