@@ -30,7 +30,7 @@ Counts at this commit: 12 policy declarations in `lib/app/ostinato_release_polic
 | `ostinatoParentalConsentEnabled` | `:118` | `false` | Under-13 gets the permanent age block, no consent call | Founder approval, store declarations, Core server side live, mail sending secret (`founder`, `live`, `secret`) | `test/parental_consent_test.dart` ("flag is false") |
 | `MOTION_SUPABASE_URL` | `lib/app/motion_account_bootstrap.dart:38` | build define, value not in repo | Empty means the account cannot start | The release command that supplies it is not in the repo (`secret` handling, `live`) | none found |
 | `MOTION_SUPABASE_PUBLISHABLE_KEY` | `lib/app/motion_account_bootstrap.dart:39-41` | build define, value not in repo | as above | as above | none found |
-| `OSTINATO_FAKE_MIC` | `lib/app/practice/practice_audio_input.dart:13` | unset; also requires `kDebugMode` (`:20-21`), false in profile and release | no fake microphone | none; debug only | `test/debug_fake_mic_test.dart` (name not read; not verified) |
+| `OSTINATO_FAKE_MIC` | `lib/app/practice/practice_audio_input.dart:13` | unset; also requires `kDebugMode` (`:19-20`), false in profile and release | no fake microphone | none; debug only | `test/debug_fake_mic_test.dart` (name not read; not verified) |
 
 ## Table B: features
 
@@ -93,13 +93,14 @@ Platform notes found by that search: store product ids and store links differ (`
 
 Not fixed in this change.
 
-1. A comment in the library screen says the build has no microphone input and no `NSMicrophoneUsageDescription` or `RECORD_AUDIO` (`lib/app/screens/library_screen.dart:147-149`); both exist (`ios/Runner/Info.plist:49`, `android/app/src/main/AndroidManifest.xml:4`) and the measured practice loop uses the microphone.
+1. A comment in the library screen says the build has no microphone input and no `NSMicrophoneUsageDescription` or `RECORD_AUDIO` (`lib/app/screens/library_screen.dart:147-149`; the same in `lib/app/screens/settings_screen.dart:161-167`); both exist (`ios/Runner/Info.plist:49`, `android/app/src/main/AndroidManifest.xml:4`) and the measured practice loop uses the microphone.
 2. The ear course comment says "48 lessons + 2 level tests" (`lib/app/ostinato_release_policy.dart:17`); the tree has 65 lessons + 2 tests (`python3 tool/count_lessons.py`).
 3. The policy comment says mirror rehearsals also run in stages 2 and 3 (`lib/app/ostinato_release_policy.dart:26-33`); the rehearsal map has entries for stage 1 and stage 2 only (`lib/app/practice/camera/camera_lesson.dart:46-50`).
 4. Tests and the screen generator cite policy lines that moved: `test/reachable_screens_test.dart:627` says `:84` (first three minutes is at `:91`), `:766` says `:29` (camera lessons is at `:36`), `tools/gen_screen_candidates.py:92` and `test/generated/screen_candidates.json:44` say `:103` (parental consent is at `:118`).
 5. The Settings camera card says live camera posture practice is closed and the course works without a camera (`lib/app/screens/settings_screen.dart:200-204`); once `ostinatoCameraLessonsOpen` opens, the camera lessons make that text incomplete.
 6. `docs/handbook/ARCHITECTURE.md:149` carries a release flag table written at an earlier main; line numbers there may differ from this document.
 7. `docs/operations/PROD-CONFIG-INVENTORY.md:75` and `docs/release/YAYIN-DUZENI.md` say the release command is not in the repo; the policy comments say "store/release builds never pass" the device-day defines (`lib/app/ostinato_release_policy.dart:57-59`). Only the test scan backs that claim; no release command was available to read.
+8. The policy comment and the handbook say that a closed instrument page (voice, piano) is a "Coming soon" page (`lib/app/ostinato_release_policy.dart:9-11`, `docs/handbook/ARCHITECTURE.md:154`); the test says that page is gone since 1.0.3 and the route renders nothing (`test/v1_store_scope_test.dart:201-207`).
 
 ## Not verified
 
