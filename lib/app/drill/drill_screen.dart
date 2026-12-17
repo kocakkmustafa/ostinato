@@ -499,6 +499,17 @@ class DrillScreenState extends State<DrillScreen> {
     DrillPromptKind.degreeOverDrone => DrillCopy.degreeOverDrone,
     DrillPromptKind.staffMatch => DrillCopy.staffMatch,
     DrillPromptKind.fingerNumber => DrillCopy.fingerNumber,
+    DrillPromptKind.tempoWord => switch (_s.current.values['v0']) {
+      'very_slow' => DrillCopy.tempoVerySlow,
+      'slow' => DrillCopy.tempoSlow,
+      'walking_pace' => DrillCopy.tempoWalking,
+      'medium' => DrillCopy.tempoMedium,
+      'fast' => DrillCopy.tempoFast,
+      'slowest_of_the_five' => DrillCopy.tempoSlowest,
+      _ => DrillCopy.tempoFastest,
+    },
+    DrillPromptKind.strumPattern => DrillCopy.strumPattern,
+    DrillPromptKind.chordSuffix => DrillCopy.chordSuffix,
     DrillPromptKind.melodicDictation =>
       (_s.current.entry?.given.isNotEmpty ?? false)
           ? DrillCopy.melodicDictationGiven
@@ -605,6 +616,19 @@ class DrillScreenState extends State<DrillScreen> {
           values: {'v0': option},
         ),
         DrillPromptKind.fingerNumber => option,
+        // Italian tempo words and the strum name D DU UDU stay as written.
+        DrillPromptKind.tempoWord =>
+          option[0].toUpperCase() + option.substring(1),
+        DrillPromptKind.strumPattern => switch (option) {
+          'all_down' => uiText(context, DrillCopy.strumAllDown),
+          'down_up_eighths' => uiText(context, DrillCopy.strumDownUpEighths),
+          _ => 'D DU UDU',
+        },
+        DrillPromptKind.chordSuffix => uiText(context, switch (option) {
+          'suspended' => DrillCopy.suffixSus,
+          'dominant_seventh' => DrillCopy.suffixSeventh,
+          _ => DrillCopy.suffixAdd9,
+        }),
         DrillPromptKind.beatsInBar => uiText(
           context,
           DrillCopy.beatsOption,

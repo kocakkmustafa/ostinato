@@ -99,6 +99,15 @@ enum DrillPromptKind {
 
   /// K8: "Which finger number is marked?" on the fretting-hand diagram.
   fingerNumber,
+
+  /// YENİ-54: which tempo word fits the phrase (`v0` = the situation id).
+  tempoWord,
+
+  /// YENİ-54: which pattern name fits these strum arrows (`v0` = arrows).
+  strumPattern,
+
+  /// YENİ-54: which kind of chord symbol is `v0` (sus, seventh, add9).
+  chordSuffix,
 }
 
 enum DrillEntryKind { rhythm, melody }
@@ -324,6 +333,58 @@ const Map<String, Set<String>> _supportedSets = {
   'symbol_match': {'roman_numeral_chords', 'seventh_chord_spelling'},
 };
 
+/// YENİ-54: text matching sets, only these (founder's exception, 2026-12-17).
+/// Each row is situation → (answer, shown in the prompt). Every pair is read
+/// from the lesson's own explanation; situations the lesson does not back
+/// (`arrows_with_two_gaps`) have no row and are never asked.
+typedef MatchSet = ({
+  DrillPromptKind kind,
+  List<String> choices,
+  Map<String, (String, String)> rows,
+});
+
+const Map<String, MatchSet> matchSets = {
+  'tempo_words': (
+    kind: DrillPromptKind.tempoWord,
+    choices: ['largo', 'adagio', 'andante', 'moderato', 'allegro'],
+    rows: {
+      'very_slow': ('largo', 'very_slow'),
+      'slow': ('adagio', 'slow'),
+      'walking_pace': ('andante', 'walking_pace'),
+      'medium': ('moderato', 'medium'),
+      'fast': ('allegro', 'fast'),
+      'slowest_of_the_five': ('largo', 'slowest_of_the_five'),
+      'fastest_of_the_five': ('allegro', 'fastest_of_the_five'),
+    },
+  ),
+  'strum_arrows_to_names': (
+    kind: DrillPromptKind.strumPattern,
+    choices: ['all_down', 'down_up_eighths', 'd_du_udu'],
+    rows: {
+      'four_down_arrows': ('all_down', '↓ ↓ ↓ ↓'),
+      'one_down_arrow_per_beat': ('all_down', '1 ↓   2 ↓   3 ↓   4 ↓'),
+      'eight_alternating_arrows': ('down_up_eighths', '↓ ↑ ↓ ↑ ↓ ↑ ↓ ↑'),
+      'down_up_arrows_each_beat': (
+        'down_up_eighths',
+        '1 ↓↑   2 ↓↑   3 ↓↑   4 ↓↑',
+      ),
+      'd_du_udu_arrows': ('d_du_udu', '↓   ↓ ↑   ↑ ↓ ↑'),
+    },
+  ),
+  'chord_symbol_suffix': (
+    kind: DrillPromptKind.chordSuffix,
+    choices: ['suspended', 'dominant_seventh', 'added_ninth'],
+    rows: {
+      'd_sus4': ('suspended', 'Dsus4'),
+      'a_sus2': ('suspended', 'Asus2'),
+      'e7': ('dominant_seventh', 'E7'),
+      'a7': ('dominant_seventh', 'A7'),
+      'c_add9': ('added_ninth', 'Cadd9'),
+      'g_add9': ('added_ninth', 'Gadd9'),
+    },
+  ),
+};
+
 /// Whether this build can run [drill] (guitar fretboard sets only for
 /// `major_scale_steps`; keyboard diagrams come with the ear course).
 bool supportsDrill(V1Drill drill) {
@@ -377,6 +438,18 @@ bool supportsDrill(V1Drill drill) {
         (set.every(staffPlaceNames.contains) ||
             set.every(barSymbolNames.contains));
   }
+  final match = set is String ? matchSets[set] : null;
+  if (drill.type == 'symbol_match' && match != null) {
+    final choices = drill.params['choices'];
+    final situations = drill.params['situations'];
+    // Three or more options, exactly the lesson's own choices.
+    return choices is List &&
+        choices.length >= 3 &&
+        choices.toSet().containsAll(match.choices) &&
+        choices.length == match.choices.length &&
+        situations is List &&
+        situations.any(match.rows.containsKey);
+  }
   if (set is! String || !(_supportedSets[drill.type]?.contains(set) ?? false)) {
     return false;
   }
@@ -409,6 +482,7 @@ List<DrillQuestion> generateDrill(V1Drill drill, {required int seed}) {
     'half_step_place' ||
     'degree_over_drone' ||
     'staff_match' => drill.type,
+    _ when matchSets.containsKey(drill.params['set']) => 'text_match',
     _ when drill.params['set'] is List =>
       (drill.params['set'] as List).every(staffPlaceNames.contains)
           ? 'staff_places'
@@ -416,6 +490,7 @@ List<DrillQuestion> generateDrill(V1Drill drill, {required int seed}) {
     _ when drill.params['diagram'] == 'keyboard' => 'keyboard_steps',
     _ => drill.params['set'] as String,
   }) {
+    'text_match' => g.textMatch,
     'staff_places' => g.staffPlace,
     'bar_symbols' => g.barSymbol,
     'keyboard_steps' => g.stepSize,
@@ -1367,6 +1442,23 @@ final class _Gen {
       answer: place,
       pool: near.take(5),
     ).withStaff(DrillStaff(clef: 'treble', notes: [_trebleSteps[step]]));
+  }
+
+  /// YENİ-54: one situation of the lesson's table; every choice is offered.
+  DrillQuestion textMatch() {
+    final set = matchSets[p['set']]!;
+    final asked = [
+      for (final s in strings('situations'))
+        if (set.rows.containsKey(s)) s,
+    ];
+    final (answer, shown) = set.rows[pick(asked)]!;
+    return choice(
+      kind: set.kind,
+      answer: answer,
+      pool: set.choices,
+      values: {'v0': shown},
+      options: set.choices.length,
+    );
   }
 
   DrillQuestion barSymbol() {

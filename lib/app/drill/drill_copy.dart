@@ -275,6 +275,57 @@ abstract final class DrillCopy {
     'Which finger number is marked on the fretting hand?',
     'Sol elde işaretli parmak kaç numara?',
   );
+
+  /// YENİ-54: tempo words (the phrase is part of the question).
+  static const UiCopy tempoVerySlow = (
+    'Which tempo word means very slow?',
+    'Hangi tempo sözcüğü çok yavaş demek?',
+  );
+  static const UiCopy tempoSlow = (
+    'Which tempo word means slow?',
+    'Hangi tempo sözcüğü yavaş demek?',
+  );
+  static const UiCopy tempoWalking = (
+    'Which tempo word means a walking pace?',
+    'Hangi tempo sözcüğü yürüyüş hızı demek?',
+  );
+  static const UiCopy tempoMedium = (
+    'Which tempo word means medium speed?',
+    'Hangi tempo sözcüğü orta hız demek?',
+  );
+  static const UiCopy tempoFast = (
+    'Which tempo word means fast?',
+    'Hangi tempo sözcüğü hızlı demek?',
+  );
+  static const UiCopy tempoSlowest = (
+    'Which of the five tempo words is the slowest?',
+    'Beş tempo sözcüğünden en yavaşı hangisi?',
+  );
+  static const UiCopy tempoFastest = (
+    'Which of the five tempo words is the fastest?',
+    'Beş tempo sözcüğünden en hızlısı hangisi?',
+  );
+
+  /// YENİ-54: strum arrows and chord symbols (symbols stay as written).
+  static const UiCopy strumPattern = (
+    'Which pattern name fits these arrows? {v0}',
+    'Bu oklar hangi kalıp adına uyuyor? {v0}',
+  );
+  static const UiCopy strumAllDown = ('All down', 'Hepsi aşağı');
+  static const UiCopy strumDownUpEighths = (
+    'Down-up eighths',
+    'Aşağı-yukarı sekizlikler',
+  );
+  static const UiCopy chordSuffix = (
+    'Match the chord symbol {v0} to its kind.',
+    '{v0} akor simgesini türüyle eşleştir.',
+  );
+  static const UiCopy suffixSus = ('Suspended (sus)', 'Askılı (sus)');
+  static const UiCopy suffixSeventh = ('Dominant seventh', 'Dominant yedili');
+  static const UiCopy suffixAdd9 = (
+    'Added ninth (add9)',
+    'Eklenmiş dokuzlu (add9)',
+  );
   static const UiCopy betweenNotes = (
     'Between notes {v0} and {v1}',
     '{v0}. ve {v1}. nota arasında',
@@ -317,6 +368,20 @@ abstract final class DrillCopy {
     degreeOverDrone,
     staffMatch,
     fingerNumber,
+    tempoVerySlow,
+    tempoSlow,
+    tempoWalking,
+    tempoMedium,
+    tempoFast,
+    tempoSlowest,
+    tempoFastest,
+    strumPattern,
+    strumAllDown,
+    strumDownUpEighths,
+    chordSuffix,
+    suffixSus,
+    suffixSeventh,
+    suffixAdd9,
     betweenNotes,
     noHalfStep,
     staffLabel,

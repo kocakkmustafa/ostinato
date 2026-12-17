@@ -2243,6 +2243,20 @@
 "fb138d6a139b5a65":"Non è stato possibile aprire la pagina di supporto. La trovi su {v0}.",
 "2b175f763d778c7d":"Questo abbonamento è collegato a un altro account. Per usarlo, accedi con l'account con cui lo hai acquistato.",
 "e4c875010e01b2f2":"Invia i rapporti di arresto anomalo a Yula Lab",
-"d0077e09fc323748":"Disattivato per impostazione predefinita. Se attivo e l’app si arresta in modo anomalo, invia a Yula Lab un breve rapporto: nome e versione dell’app, iOS o Android, il nome del tipo di errore e il punto del codice proprio dell’app in cui è avvenuto (nomi di file, riga e funzione). Contiene anche un codice casuale, generato di nuovo a ogni avvio dell’app e mai salvato, quindi non può essere collegato al tuo dispositivo da un avvio all’altro. Non vengono inviati messaggi di errore, dati dell’account, registrazioni o percorsi di file. Non viene inviato nulla da un dispositivo con limite di età o con consenso dei genitori in attesa."
+"d0077e09fc323748":"Disattivato per impostazione predefinita. Se attivo e l’app si arresta in modo anomalo, invia a Yula Lab un breve rapporto: nome e versione dell’app, iOS o Android, il nome del tipo di errore e il punto del codice proprio dell’app in cui è avvenuto (nomi di file, riga e funzione). Contiene anche un codice casuale, generato di nuovo a ogni avvio dell’app e mai salvato, quindi non può essere collegato al tuo dispositivo da un avvio all’altro. Non vengono inviati messaggi di errore, dati dell’account, registrazioni o percorsi di file. Non viene inviato nulla da un dispositivo con limite di età o con consenso dei genitori in attesa.",
+"8c6cf5bbd837cfd0":"Quale termine di tempo significa molto lento?",
+"0873d1a00534807d":"Quale termine di tempo significa lento?",
+"aa0ea87a42a5b025":"Quale termine di tempo significa un passo di camminata?",
+"4d0ae4cbfb30442d":"Quale termine di tempo significa velocità media?",
+"7a0320f8be2a60df":"Quale termine di tempo significa veloce?",
+"7d18777f47cef1da":"Quale dei cinque termini di tempo è il più lento?",
+"cb828430e171305d":"Quale dei cinque termini di tempo è il più veloce?",
+"221a9015158b6c8b":"Quale nome di schema corrisponde a queste frecce? {v0}",
+"9e7bd06a93ead2a9":"Tutto in giù",
+"1e7bcd027f4c8db3":"Ottavi giù-su",
+"214548613967a260":"Abbina il simbolo d'accordo {v0} al suo tipo.",
+"085001deec9605d1":"Sospeso (sus)",
+"bc856faede817160":"Settima di dominante",
+"05dd906254089ba2":"Nona aggiunta (add9)"
 }
 }
