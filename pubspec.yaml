@@ -107,7 +107,7 @@ dependencies:
   native_toolchain_rust: 1.1.2
 
 dev_dependencies:
-  http: 1.6.0
+  http: 1.7.0
   # OST-246: first-party asset transformer (assets/l10n packs compact); no third-party dependency.
   l10n_compact:
     path: tool/l10n_compact
