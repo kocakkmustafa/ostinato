@@ -1,0 +1,94 @@
+{
+  "id": "ear-s2-m06-09",
+  "title": {
+    "en": "Hearing P4 and P5",
+    "tr": "T4 ve T5'i duymak"
+  },
+  "goal": {
+    "en": "Tells a perfect fourth from a perfect fifth by ear.",
+    "tr": "Tam dörtlüyü tam beşliden kulaktan ayırt eder."
+  },
+  "explanation": [
+    {
+      "en": "An interval is the distance between two notes. Here the two notes play one after the other, going up.",
+      "tr": "Aralık iki nota arasındaki uzaklıktır. Burada iki nota art arda, yukarı doğru çalar."
+    },
+    {
+      "en": "A perfect fourth (P4) is five half steps: do to fa.",
+      "tr": "Tam dörtlü (T4) beş yarım sestir: do'dan fa'ya."
+    },
+    {
+      "en": "A perfect fifth (P5) is seven half steps: do to sol. It is two half steps wider than P4.",
+      "tr": "Tam beşli (T5) yedi yarım sestir: do'dan sol'e. T4'ten iki yarım ses geniştir."
+    },
+    {
+      "en": "To check, step up in your head: do-re-mi-fa-sol. Reach the second note on step four and it is a fourth; on step five, a fifth.",
+      "tr": "Kontrol için içinden basamakla: do-re-mi-fa-sol. İkinci notaya dördüncü basamakta varıyorsan dörtlü, beşincide varıyorsan beşlidir."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Hear the two notes and choose: perfect fourth or perfect fifth. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
+      "tr": "İki notayı dinle ve seç: tam dörtlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 10 of 12 answers correct.",
+        "tr": "12 cevabın en az 10'u doğru."
+      },
+      "minCorrect": 10
+    },
+    "drill": {
+      "type": "interval_name",
+      "count": 12,
+      "params": {
+        "intervals": [
+          "P4",
+          "P5"
+        ],
+        "direction": "ascending",
+        "cadence": false,
+        "range": "C3-C5"
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: P5 chosen for P4.",
+        "tr": "Farklı cevap: T4 yerine T5 seçildi."
+      },
+      "fix": {
+        "en": "Step through it: do-re-mi-fa is four notes. If the second note comes on step four, it is a fourth.",
+        "tr": "Basamakla: do-re-mi-fa dört notadır. İkinci nota dördüncü basamaktaysa bu bir dörtlüdür."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Replay the pair, then sing do-fa and do-sol in your head to compare.",
+    "tr": "Çifti yeniden dinle; ardından içinden do-fa ve do-sol'ü söyleyip karşılaştır."
+  },
+  "minutes": 7,
+  "expertPending": true
+}
