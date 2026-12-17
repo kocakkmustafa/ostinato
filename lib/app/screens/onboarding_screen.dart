@@ -142,7 +142,7 @@ class _Step extends StatelessWidget {
         OstinatoSpace.xlMinus,
         OstinatoSpace.lgPlus,
         OstinatoSpace.xlMinus,
-        28,
+        OstinatoSpace.xlPlus,
       ),
       // Kısa adımda içerik dikeyde ortalanır, uzun adımda normal akar
       // (ekran kanıtı O-046: adım 1-2'de kartla düğme arasında ~200px ölü

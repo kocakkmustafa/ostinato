@@ -147,7 +147,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
             OstinatoSpace.lg,
             OstinatoSpace.smPlus,
             OstinatoSpace.lg,
-            32,
+            OstinatoSpace.xxlMinus,
           ),
           children: [
             Row(

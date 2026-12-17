@@ -63,7 +63,7 @@ class MetronomeBeatView extends StatelessWidget {
               ),
             for (var b = 0; b < beatsPerBar; b++)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
+                padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.hairPlus),
                 child: AnimatedContainer(
                   duration: motionDuration(
                     context,

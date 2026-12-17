@@ -243,7 +243,7 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
       return _CameraStage(
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.all(28),
+            padding: const EdgeInsets.all(OstinatoSpace.xlPlus),
             child: Text(
               _describeFailure(_failure!),
               key: const Key('setup-camera-failed'),
@@ -504,7 +504,7 @@ class _CameraStage extends StatelessWidget {
                 const SizedBox(height: OstinatoSpace.xsPlus),
                 Text(
                   title ?? '',
-                  style: hankenText(size: 19, weight: FontWeight.w500),
+                  style: hankenText(size: OstinatoType.titleNudge, weight: FontWeight.w500),
                 ),
                 const SizedBox(height: OstinatoSpace.xsPlus),
                 Text(
@@ -591,7 +591,7 @@ class _RoomGapNotice extends StatelessWidget {
             Text(
               'Not measured in this build.',
               key: const Key('setup-room-gap-title'),
-              style: hankenText(size: 19, weight: FontWeight.w500),
+              style: hankenText(size: OstinatoType.titleNudge, weight: FontWeight.w500),
             ),
             const SizedBox(height: OstinatoSpace.sm),
             // DÜZELTME (koordinatör, 2026-08-07, M-F-186): "yet"

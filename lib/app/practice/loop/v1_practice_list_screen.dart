@@ -895,7 +895,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(Icons.lock_outline, size: 15, color: palette.textMuted),
-        const SizedBox(width: 3),
+        const SizedBox(width: OstinatoSpace.hairPlus),
         Text(
           uiText(context, V1PaywallCopy.membershipMark),
           style: monoText(size: OstinatoType.caption, color: palette.textMuted),

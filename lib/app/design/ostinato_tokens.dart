@@ -18,7 +18,13 @@ import 'package:flutter/painting.dart';
 abstract final class OstinatoSpace {
   /// Hairline gap: vertical padding of a tight list or tool row.
   static const double hair = 2;
+
+  /// Tight gap between two neighbours: icon and label, text lines, beat dots.
+  static const double hairPlus = 3;
   static const double xs = 4;
+
+  /// Tight padding of a small chip or dot row, just above [xs].
+  static const double xsNudge = 5;
 
   /// Hairline-plus gap: a label above its helper line, top padding of a row.
   static const double xsPlus = 6;
@@ -37,8 +43,15 @@ abstract final class OstinatoSpace {
   static const double mdMinus = 11;
   static const double md = 12;
 
+  /// Compact vertical rhythm: gap under a state chip, card top and bottom
+  /// padding, just above [md].
+  static const double mdNudge = 13;
+
   /// Card inner padding and field gaps, between [md] and [lg].
   static const double mdPlus = 14;
+
+  /// Card and button padding, just under [lg].
+  static const double lgMinus = 15;
   static const double lg = 16;
 
   /// Panel and card padding, a step above [lg].
@@ -50,6 +63,13 @@ abstract final class OstinatoSpace {
   /// Gap between the sections of a screen, between [xlMinus] and [xl].
   static const double xlMid = 22;
   static const double xl = 24;
+
+  /// Generous padding of a screen-sized block: bottom of a scrolling body,
+  /// round a centred message. Between [xl] and [xxl].
+  static const double xlPlus = 28;
+
+  /// Bottom padding of a long reading list, between [xlPlus] and [xxl].
+  static const double xxlMinus = 32;
 
   /// Top padding of a full screen body, well above [xl].
   static const double xxl = 40;
@@ -74,6 +94,9 @@ abstract final class OstinatoType {
   static const double smallPlus = 13.5;
   static const double body = 14;
 
+  /// Reading copy and card titles, half a step above [body].
+  static const double bodyNudge = 14.5;
+
   /// Reading text that is slightly larger than [body] (lesson and drill copy).
   static const double bodyPlus = 15;
   static const double lead = 16;
@@ -81,6 +104,9 @@ abstract final class OstinatoType {
   /// Emphasised short lines and card values between [lead] and [title].
   static const double leadPlus = 17;
   static const double title = 18;
+
+  /// Card and state-panel titles, just above [title].
+  static const double titleNudge = 19;
 
   /// Screen and dialog titles that sit above [title].
   static const double titlePlus = 20;

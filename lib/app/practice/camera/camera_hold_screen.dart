@@ -187,7 +187,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
             OstinatoSpace.lg,
             OstinatoSpace.smPlus,
             OstinatoSpace.lg,
-            32,
+            OstinatoSpace.xxlMinus,
           ),
           children: [
             Row(

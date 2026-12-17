@@ -100,7 +100,7 @@ class CourseScreenRoute extends StatelessWidget {
                 catalogGoal(context, course.id, course.goal),
                 key: const Key('course-goal'),
                 style: hankenText(
-                  size: 14.5,
+                  size: OstinatoType.bodyNudge,
                   height: 1.45,
                   color: OstinatoPalette.of(context).textBody,
                 ),
@@ -210,7 +210,7 @@ class _LessonRow extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.symmetric(
             horizontal: OstinatoSpace.lg,
-            vertical: 15,
+            vertical: OstinatoSpace.lgMinus,
           ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),

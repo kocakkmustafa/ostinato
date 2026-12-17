@@ -85,7 +85,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
                 OstinatoSpace.xlMinus,
                 OstinatoSpace.lgPlus,
                 OstinatoSpace.xlMinus,
-                28,
+                OstinatoSpace.xlPlus,
               ),
               child: switch (_c.stage) {
                 FirstMinutesStage.choose => _choose(context),
