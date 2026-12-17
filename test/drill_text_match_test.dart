@@ -262,6 +262,48 @@ void main() {
     },
   );
 
+  // Two choices must not make the answers guessable: the "not twice in a row"
+  // rule is about the shown value, so answers may repeat.
+  for (final id in twoChoiceLessons) {
+    test('$id: shown values never repeat, answers repeat and vary', () {
+      final drill = lesson(id).practice.drill!;
+      var sessions = 0;
+      var withRepeat = 0;
+      var alternating = 0;
+      final answers = <String>{};
+      for (var seed = 0; seed < 300; seed++) {
+        final qs = generateDrill(drill, seed: seed);
+        sessions++;
+        var repeat = false;
+        var alternates = true;
+        for (var i = 0; i < qs.length; i++) {
+          answers.add(qs[i].expected);
+          if (i == 0) continue;
+          expect(qs[i].values['v0'], isNot(qs[i - 1].values['v0']), reason: id);
+          if (qs[i].expected == qs[i - 1].expected) {
+            repeat = true;
+            alternates = false;
+          }
+        }
+        if (repeat) withRepeat++;
+        if (alternates) alternating++;
+      }
+      expect(withRepeat, greaterThan(sessions * 0.8));
+      expect(alternating, lessThan(sessions * 0.1));
+      expect(answers, (drill.params['choices'] as List).toSet());
+    });
+  }
+
+  test('matchSets: exactly two sets have two choices', () {
+    expect(
+      {
+        for (final e in matchSets.entries)
+          if (e.value.choices.length == 2) e.key,
+      },
+      {'peg_turn_pitch', 'tab_or_note_name'},
+    );
+  });
+
   // Closed on purpose: the six lessons the scope note names.
   const stayClosed = <String, String>{
     'gtr-s1-m04-12': 'chord diagram (Rust slice 1, not bridged)',

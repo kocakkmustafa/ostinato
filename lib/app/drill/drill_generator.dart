@@ -565,20 +565,30 @@ List<DrillQuestion> generateDrill(V1Drill drill, {required int seed}) {
     _ => throw StateError('unreachable'),
   };
   final out = <DrillQuestion>[];
+  final textMatch = matchSets.containsKey(drill.params['set']);
   // Avoid asking the same thing twice in a row when the pool allows it.
   var guard = 0;
   while (out.length < drill.count) {
     final q = make();
-    final same =
-        out.isNotEmpty &&
-        out.last.kind == q.kind &&
-        out.last.expected == q.expected &&
-        _sameMarks(out.last.marks, q.marks);
+    final same = out.isNotEmpty && _repeats(out.last, q, textMatch);
     if (same && guard++ < 20) continue;
     guard = 0;
     out.add(q);
   }
   return out;
+}
+
+/// Whether [q] asks the same thing as [last]. For a text matching set it is
+/// the same shown value (two situations with one answer may follow each other,
+/// otherwise two choices would strictly alternate); for every other drill it
+/// is the same kind, answer and marks.
+bool _repeats(DrillQuestion last, DrillQuestion q, bool textMatch) {
+  if (textMatch) {
+    return last.values['v0'] == q.values['v0'];
+  }
+  return last.kind == q.kind &&
+      last.expected == q.expected &&
+      _sameMarks(last.marks, q.marks);
 }
 
 /// I–IV–V–I in [key], root-position block chords around C4.

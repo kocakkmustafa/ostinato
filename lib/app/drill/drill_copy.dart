@@ -334,7 +334,7 @@ abstract final class DrillCopy {
   );
   static const UiCopy pegUnwind = (
     'You unwind the string from the post. What happens?',
-    'Teli mildan çözüyorsun. Ne olur?',
+    'Teli milden çözüyorsun. Ne olur?',
   );
   static const UiCopy pegTooLow = (
     'The pitch is too low. What must the peg turn do?',
