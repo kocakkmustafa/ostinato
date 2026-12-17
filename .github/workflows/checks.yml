@@ -11,48 +11,35 @@ on:
 permissions:
   contents: read
 
+env:
+  # Number of app-suite shards: the ONE place. gates-app fails if its matrix length differs;
+  # the merge steps fail unless exactly this many lcov files were downloaded.
+  SHARDS: 6
+
 jobs:
-  # Dart/Flutter kapıları: analyze + app/audio/posture testleri (OST-P0-004).
-  # Görünen kontrol adı = iş anahtarı (OST-256, KARAR H-41); açıklama yorumda.
-  gates:
-    name: gates
-    # Bu iş 2026-08-19'a kadar hiç yoktu — repo hiçbir CI koşturmuyordu
-    # (roadmap baseline'ında adıyla kayıtlı). Yapı jablab/gravita/lissom'un
-    # `.github/workflows/checks.yml`sinden ADAPTE edildi, icat edilmedi —
-    # hepsi aynı motion-core-pinli Flutter iskeletini paylaşıyor (jablab'ın
-    # `checks.yml`si AYNI GÜN, JAB-P0-004'te yazıldı — bu dosya onun
-    # birebir kopyası, yalnız paket adları ostinato_audio+ostinato_posture'a
-    # değişti).
-    #
-    # 2026-12-02 (OST-117, DEN-KT-01): eski "run_gates.sh BİLEREK dışarıda"
-    # kararı KALKTI — kapıların yerel kancaya güvenmesi (kanca ana klonda
-    # kurulu değildi; --no-verify ve GitHub birleştirmeleri atlıyordu) 56
-    # kapının yalnız ≈8'inin CI'da koşmasına yol açmıştı. Şimdi her kapı bir
-    # CI işine bağlı: Python kapıları `gates-py` işinde (`run_gates.sh --set
-    # py`), MUT-A `gates-heavy.yml`de, Dart/Flutter kapıları BU işin adlı
-    # adımlarında. Eşlemeyi `tools/check_gate_ci_coverage.py` her koşuda
-    # doğrular (bağsız kapı ve gevşetme kalıbı = kırmızı).
+  # The old single `gates` job (24 min) is split into parallel parts that each end under 10 min
+  # (speed rule 3). Same steps, commands, flags, env and `if:` conditions; nothing removed or
+  # loosened. `gates` (last job below) is the required check: it needs every part and fails
+  # unless each one succeeded. Visible check name = job key (OST-256, KARAR H-41).
+  # Parts: gates-static (setup, content, analyze) · gates-surface (pure python, 300 s) ·
+  # gates-packages (package suites) · gates-app (app suite, 6 shards of whole files) · gates-coverage
+  # (merged app lcov + coverage gates). Step mapping: tools/check_gate_ci_coverage.py.
+  gates-static:
+    name: gates-static
     runs-on: ubuntu-26.04
-    # 12 → 18 (2026-11-04) → 40 (2026-12-02): kapsama + alt paket analizi.
-    timeout-minutes: 40
+    timeout-minutes: 20
     env:
-      # İş düzeyi: adım düzeyi `env:` kendi `if:`inde GÖRÜNMEZ (adım hep atlanırdı, DEN-GV-34).
-      # Secret tanımsızsa boş gelir ve motion-core erişim adımı atlanır; depo herkese açık.
-      # Bilinen ödünleşim: tanımlanırsa iş düzeyi env, işin TÜM adımlarına (üçüncü taraf eylemler dahil)
-      # görünür; jeton salt-okunur ve yalnız herkese açık motion-core içindir, fork PR'larına secret verilmez.
+      # Same job-level env as every Flutter job (reason: see the git history of this file).
       MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
     steps:
       # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          # OST-128: "değişen satır kapsaması" adımı `origin/<taban>...HEAD` farkını okur; sığ klonda taban
-          # yoktur (adım o zaman KIRMIZI olur, sessiz yeşil vermez). Tam geçmiş bu yüzden.
+          # OST-128: the evidence step reads `origin/<base>...HEAD`; a shallow clone has no base.
           fetch-depth: 0
 
       - name: Pub önbelleği (kilit dosyalarının özetiyle; DEN-KT-32)
-        # `flutter-action`ın kendi `cache:` girdisi İÇERDE sabitsiz `actions/cache@v5` etiketi çağırır;
-        # bu yüzden SHA'lı eylemle burada önbelleklenir. Sürümler pubspec.lock + `--enforce-lockfile` ile
-        # zaten sabit: önbellek yalnız indirmeyi kısaltır, çözümü değiştirmez.
+        # Full-key only (no restore-keys; OST-269). Same step in every Flutter job.
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
@@ -68,19 +55,6 @@ jobs:
         run: tool/fetch_pose_model.sh
 
       - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
-        # Not (2026-12-03): motion-core şu an herkese açık depodur; bu adım
-        # yalnız jeton tanımlıysa çalışır, iş ve kapı davranışı değişmez.
-        # pubspec.yaml motion_core/motion_camera'yı bir git
-        # deposundan çekiyor (kocakkmustafa/motion-core). actions/checkout'un
-        # verdiği GITHUB_TOKEN yalnız BU depoya scope'lu, motion-core'u
-        # klonlayamaz (tarihsel not: depo özel iken aile emsali Lissom L-351,
-        # Gravita G-266, jablab JAB-P0-004 — hepsi aynı "could not read
-        # Username" hatasını ölçtü). Secret YOKSA bu adım SESSİZCE atlanır;
-        # depo herkese açık olduğundan pub get jetonsuz da çalışır. Secret kurucu
-        # tarafından GitHub arayüzünden eklenince (salt-okunur deploy-key/
-        # PAT, `MOTION_CORE_RO_TOKEN`) bu adım devreye girer, ekstra kod
-        # değişikliği GEREKMEZ.
-        # `MOTION_CORE_RO_TOKEN` iş düzeyi `env:`den gelir (yukarıda).
         if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
         run: |
           git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
@@ -88,21 +62,13 @@ jobs:
       - run: flutter pub get --enforce-lockfile
 
       - name: Rust araç zinciri (OST-062 — hook derlemesi için, somut sürüm pini)
-        # hook/build.dart (native assets) `flutter test`/`flutter build`
-        # sırasında rust/'ı derler; sürüm ve hedefler rust-toolchain.toml'dadır.
         run: (cd rust && rustup toolchain install)
 
       - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini)
-        # hook/build.dart rust/'ı `.dart_tool/hooks_runner/shared/ostinato`
-        # altında derler (rust/target DEĞİL). Anahtar: kilit + araç zinciri + kaynak.
-        # İlk koşu soğuk (kaçırma), sonraki koşular sıcak; etkisi ölçülene dek
-        # "doğrulanmadı" (OST-062 raporu).
+        # Key carries the old job name `gates` on purpose: all gates-* Flutter jobs share one cache.
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
-          # Anahtar İŞ ADINI taşır: işler farklı hedefleri derler (gates: yalnız host;
-          # android: 3 ABI; ios: iOS hedefleri) ve aynı anahtarı paylaşırsa ilk biten
-          # iş diğerlerinin önbelleğini yanlış içerikle kaydeder.
           key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
           restore-keys: |
             rust-hook-gates-${{ runner.os }}-
@@ -119,9 +85,7 @@ jobs:
           python3 -m unittest discover -s tool -p 'test_build_message_ids.py'
           python3 tool/build_message_ids.py --check
 
-      # YENİ-11: PR'ın eklediği her ders için altı kanıt (sayım, erişim, alıştırma, hak, etiket,
-      # dil); çıktı iş günlüğünde, çıkış kodu kanıtlara bağlı. Aday SHA = bu işin HEAD'i
-      # (imza yok: imzalı aday Evre 4'te).
+      # YENİ-11: PR'ın eklediği her ders için altı kanıt; aday SHA = bu işin HEAD'i.
       - name: Yeni ders kanıtı (evidence)
         if: github.event_name == 'pull_request'
         env:
@@ -132,12 +96,6 @@ jobs:
         run: |
           python3 -m unittest discover -s tools -p 'test_validate_privacy_manifest.py'
           python3 tools/validate_privacy_manifest.py
-
-      - name: Yüzey dürüstlüğü (vaat, saklama, dil, ağ bölmesi)
-        run: |
-          python3 -m unittest discover -s tools -p 'test_surface_context.py'
-          python3 tools/validate_surface_honesty.py --selftest
-          python3 tools/validate_surface_honesty.py
 
       - name: Alt paket test bağımlılıkları
         run: |
@@ -155,11 +113,74 @@ jobs:
       - name: flutter analyze
         run: flutter analyze
 
-      - name: app test süiti
-        # --coverage + taban (Kılavuz §4 K3, H-8/1): gerilemede kırmızı.
+  # Pure python (reads files only): no Flutter setup, so it ends in about 5.5 minutes.
+  gates-surface:
+    name: gates-surface
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Yüzey dürüstlüğü (vaat, saklama, dil, ağ bölmesi)
         run: |
-          flutter test --coverage
-          python3 tools/check_coverage.py app coverage/lcov.info
+          python3 -m unittest discover -s tools -p 'test_surface_context.py'
+          python3 tools/validate_surface_honesty.py --selftest
+          python3 tools/validate_surface_honesty.py
+
+  gates-packages:
+    name: gates-packages
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Pub önbelleği (kilit dosyalarının özetiyle; DEN-KT-32)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+
+      # subosito/flutter-action v2 (SHA ile sabitli; etiket 2026-12-03'te bu commit'e çözüldü)
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+
+      - name: Poz modeli (pinli SHA-256 doğrulamalı)
+        run: tool/fetch_pose_model.sh
+
+      - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
+        if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
+        run: |
+          git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
+
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Rust araç zinciri (OST-062 — hook derlemesi için, somut sürüm pini)
+        run: (cd rust && rustup toolchain install)
+
+      - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .dart_tool/hooks_runner/shared/ostinato
+          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          restore-keys: |
+            rust-hook-gates-${{ runner.os }}-
+
+      - name: Alt paket test bağımlılıkları
+        run: |
+          (cd packages/ostinato_audio && dart pub get --enforce-lockfile)
+          (cd packages/ostinato_posture && dart pub get --enforce-lockfile)
+          # test/dependency_pin_test.dart reads the pilot lockfile too.
+          (cd tools/dart_pilot && dart pub get --enforce-lockfile)
 
       - name: ostinato_audio test süiti
         run: |
@@ -171,12 +192,138 @@ jobs:
           (cd packages/ostinato_posture && flutter test --coverage)
           python3 tools/check_coverage.py ostinato_posture packages/ostinato_posture/coverage/lcov.info
 
+      # The changed-line step (gates-coverage) judges these two files from the artifact.
+      # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lcov-packages
+          path: |
+            packages/ostinato_audio/coverage/lcov.info
+            packages/ostinato_posture/coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 1
+
+  # The app suite in 6 shards of WHOLE test files (tool/shard_test_files.py); every shard
+  # keeps --coverage and uploads its lcov; gates-coverage merges them.
+  gates-app:
+    name: gates-app
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    env:
+      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Pub önbelleği (kilit dosyalarının özetiyle; DEN-KT-32)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+
+      # subosito/flutter-action v2 (SHA ile sabitli; etiket 2026-12-03'te bu commit'e çözüldü)
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+
+      - name: Poz modeli (pinli SHA-256 doğrulamalı)
+        run: tool/fetch_pose_model.sh
+
+      - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
+        if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
+        run: |
+          git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
+
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Rust araç zinciri (OST-062 — hook derlemesi için, somut sürüm pini)
+        run: (cd rust && rustup toolchain install)
+
+      - name: Rust hook önbelleği (OST-062 — hook'un cargo hedef dizini)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .dart_tool/hooks_runner/shared/ostinato
+          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          restore-keys: |
+            rust-hook-gates-${{ runner.os }}-
+
+      - name: Alt paket test bağımlılıkları
+        run: |
+          (cd packages/ostinato_audio && dart pub get --enforce-lockfile)
+          (cd packages/ostinato_posture && dart pub get --enforce-lockfile)
+          # test/dependency_pin_test.dart reads the pilot lockfile too.
+          (cd tools/dart_pilot && dart pub get --enforce-lockfile)
+
+      - name: app test süiti
+        # --coverage; the floor is judged on the merged lcov in gates-coverage. pipefail keeps a
+        # failing flutter test red through `tee`; the last progress line carries the test count.
+        env:
+          SHARD: ${{ matrix.shard }}
+          JOB_TOTAL: ${{ strategy.job-total }}
+        run: |
+          set -o pipefail
+          [ "$JOB_TOTAL" = "$SHARDS" ] || { echo "matrix length $JOB_TOTAL != SHARDS $SHARDS"; exit 1; }
+          mapfile -t FILES < <(python3 tool/shard_test_files.py "$SHARDS" "$SHARD")
+          [ "${#FILES[@]}" -gt 0 ] || { echo "empty shard"; exit 1; }
+          echo "shard $SHARD runs ${#FILES[@]} whole files"
+          flutter test --coverage "${FILES[@]}" 2>&1 | tee shard-test.log
+          echo "shard $SHARD count line: $(grep -E 'tests? passed' shard-test.log | tail -1)"
+
+      # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lcov-app-${{ matrix.shard }}
+          path: coverage/lcov.info
+          if-no-files-found: error
+          retention-days: 1
+
+  # Coverage gates on the SAME data as before: shard lcovs merged (tool/merge_lcov.py: per file and
+  # line the hit counts are summed), then the same check_coverage.py commands. Python only.
+  gates-coverage:
+    name: gates-coverage
+    needs: [gates-app, gates-packages]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          # OST-128: the changed-line step reads `origin/<base>...HEAD`.
+          fetch-depth: 0
+
+      # actions/download-artifact v8.0.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: lcov-app-*
+          path: shard-lcov
+
+      # actions/download-artifact v8.0.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: lcov-packages
+          path: packages
+
+      - name: Kabuk lcov birleştirme (6 parça → coverage/lcov.info)
+        run: |
+          python3 -m unittest discover -s tool -p 'test_merge_lcov.py'
+          python3 -m unittest discover -s tool -p 'test_shard_test_files.py'
+          mkdir -p coverage
+          LCOVS=(shard-lcov/lcov-app-*/lcov.info)
+          [ "${#LCOVS[@]}" -eq "$SHARDS" ] || { echo "found ${#LCOVS[@]} lcov files, expected $SHARDS"; exit 1; }
+          python3 tool/merge_lcov.py coverage/lcov.info "${LCOVS[@]}"
+
+      - name: app kapsama tabanı
+        run: python3 tools/check_coverage.py app coverage/lcov.info
+
       - name: Değişen satır kapsaması (PR; her paket ≥ %80, OST-128)
-        # Yalnız pull_request: taban = PR'ın birleşeceği dal (origin/<base_ref>), fark `origin/<base>...HEAD`
-        # (merge-base'e göre PR'ın eklediği satırlar). main'e push'ta ATLANIR: o commit zaten PR'ında
-        # denetlendi ve push'ta "önceki commit" tabanı güvenilir değil (zorla itme/ilk dal) — atlama bilinçli.
-        # Taban bulunamazsa (git hatası) tools/check_coverage.py 2 verir: KIRMIZI, yeşil sayılmaz.
-        # Paket asgarisi (%80) ve LF−LH/taban kuralları yukarıdaki adımlarda; burası yalnız ekler.
+        # Same step as before (only pull_request; same arguments); the lcov files come from the parts above.
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
@@ -184,6 +331,22 @@ jobs:
           python3 tools/check_coverage.py app coverage/lcov.info --diff "origin/${BASE_REF}"
           python3 tools/check_coverage.py ostinato_audio packages/ostinato_audio/coverage/lcov.info --diff "origin/${BASE_REF}"
           python3 tools/check_coverage.py ostinato_posture packages/ostinato_posture/coverage/lcov.info --diff "origin/${BASE_REF}"
+
+  # The required check. Fails unless EVERY part succeeded (skipped/cancelled = failure).
+  gates:
+    name: gates
+    needs: [gates-static, gates-surface, gates-packages, gates-app, gates-coverage]
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Tüm parçalar başarılı mı
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "part results: $RESULTS"
+          [ "$(echo "$RESULTS" | wc -w)" -eq 5 ] || exit 1
+          for r in $RESULTS; do [ "$r" = "success" ] || exit 1; done
 
   # Python kapıları — hızlı küme (run_gates.sh --set py; OST-117).
   gates-py:
