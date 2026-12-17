@@ -1,4 +1,4 @@
-# Motor bağımlılık özeti (v1, 732 ders)
+# Motor bağımlılık özeti (v1, 733 ders)
 
 **Kaynak:** Bu belgedeki sayılar `10-gitar.md`, `20-ses.md`, `30-piyano.md` ve `40-kulak-muzisyenlik.md` tablolarından betikle sayıldı (2026-10-31). Ders listesi değişirse sayılar yeniden üretilmelidir.
 **Motor kodları:** `00-ders-format-sozlesmesi.md` §4. Motor işi `feat/precise-tuner` dalında yürüyor; sıra: akort (A1) → tek nota (A2) → ritim (A3) → akor (A4) → ses perdesi (A5) → piyano (A6). Kamera (A7) paralel.
@@ -7,15 +7,15 @@
 
 ## 1. Hangi adıma kaç ders bağlı?
 
-"Bağlı" = dersin satırında o adım geçiyor (bir ders birden çok adıma bağlı olabilir; satır toplamı 732'ı aşar).
+"Bağlı" = dersin satırında o adım geçiyor (bir ders birden çok adıma bağlı olabilir; satır toplamı 733'ı aşar).
 
 | Adım | Gitar | Ses | Piyano | Kulak | **Toplam** | Bunlardan `M!` (bekletilir) |
 |---|---|---|---|---|---|---|
 | A0 — motor yok (yalnız D/Ö) | 25 | 15 | 6 | 36 | **82** | 0 |
 | A1 — hassas akort | 7 | — | 1 | — | **8** | 3 |
 | A2 — tek nota (gitar) | 127 | — | — | — | **127** | 17 |
-| A3 — ritim / onset / göreli dB | 184 | 130 | 124 | 19 | **457** | 64 |
-| A4 — gitar akor | 100 | — | — | — | **100** | 14 |
+| A3 — ritim / onset / göreli dB | 185 | 130 | 124 | 19 | **458** | 64 |
+| A4 — gitar akor | 101 | — | — | — | **101** | 14 |
 | A5 — ses perdesi / f0 izi | 8 | 213 | — | 17 | **238** | 31 |
 | A6 — piyano tek yeni nota | — | — | 138 | — | **138** | 16 |
 | A6p — piyano çok sesli (deneysel) | — | — | 16 | — | **16** | 0 (14'ü `M~`, kilitlemez) |
@@ -29,12 +29,12 @@
 | A1 | 2 | — | — | — | 2 |
 | A2 | 18 | — | — | — | 18 |
 | A3 | 111 | 11 | — | 14 | 136 |
-| A4 | 99 | — | — | — | 99 |
+| A4 | 100 | — | — | — | 100 |
 | A5 | 8 | 213 | — | 17 | 238 |
 | A6 | — | — | 136 | — | 136 |
 | A6p | — | — | 16 | — | 16 |
 | A7 | 2 | 1 | 2 | — | 5 |
-| **Toplam** | **265** | **240** | **160** | **67** | **732** |
+| **Toplam** | **266** | **240** | **160** | **67** | **733** |
 
 (A6p'nin 16 dersinden 2'si (`pno-s2-m07-04`, `pno-s2-m07-09`) A6 kısmıyla ilerlemeyi açar; çok sesli kısmı deneyseldir.)
 
@@ -48,10 +48,10 @@ Kamera (A7) hazır varsayıldı; hazır değilse 5 ders Ö kontrol listesine dü
 | + A1 | 29 | 16 | 8 | 36 | **89** |
 | + A2 | 47 | 16 | 8 | 36 | **107** |
 | + A3 | 158 | 27 | 8 | 50 | **243** |
-| + A4 | 257 | 27 | 8 | 50 | **342** |
-| + A5 | 265 | 240 | 8 | 67 | **580** |
-| + A6 | 265 | 240 | 144 | 67 | **716** |
-| + A6p | 265 | 240 | 160 | 67 | **732** |
+| + A4 | 258 | 27 | 8 | 50 | **343** |
+| + A5 | 266 | 240 | 8 | 67 | **581** |
+| + A6 | 266 | 240 | 144 | 67 | **717** |
+| + A6p | 266 | 240 | 160 | 67 | **733** |
 
 **Okuma:** Gitar A1–A4 ile %97 ölçülür. Ses ve kulak kursları neredeyse tamamen **A5**'e bağlı. Piyano A6'ya bağlı; A6 olmadan yalnız 8 ders (kurulum, D ve Ö dersleri) ölçülür.
 
@@ -63,14 +63,14 @@ Kural (`00-…` §4.2): `M` dersi Ö (referansla karşılaştırma + kontrol lis
 |---|---|---|---|---|
 | A1 | 8 | 5 | 3 | `gtr-s1-m01-04` (akort), `gtr-s1-test`, `pno-s1-m01-06`. **Bugünkü ±20/30 c akort kapısıyla gönderilebilir** (A1 yedeği); ±5 c hedefi "yakında" |
 | A2 | 127 | 110 | 17 | Gitar modül geçişleri (S1 M02/M03; S2 M08/M09; S3 M11/M12/M13; S4 M17/M18/M19A/M19B), `gtr-s4-m19b-01` (elektro mikrofon testi) ve gitar S1–S4 testleri |
-| A3 | 457 | 393 | 64 | Dört kursun **neredeyse tüm** modül geçişleri ve seviye testleri + `gtr-s1-m03-01` (gecikme kalibrasyonu) |
-| A4 | 100 | 86 | 14 | Gitar akor modüllerinin geçişleri (S1 M04; S2 M05/M06/M07; S3 M10/M13/M14; S4 M15/M16) ve S1–S4 testleri |
+| A3 | 458 | 394 | 64 | Dört kursun **neredeyse tüm** modül geçişleri ve seviye testleri + `gtr-s1-m03-01` (gecikme kalibrasyonu) |
+| A4 | 101 | 87 | 14 | Gitar akor modüllerinin geçişleri (S1 M04; S2 M05/M06/M07; S3 M10/M13/M14; S4 M15/M16) ve S1–S4 testleri |
 | A5 | 238 | 207 | 31 | Ses kursunun tüm geçişleri ve testleri, `voc-s1-m01-08` (mikrofon), `voc-s1-m02-03` (ilk perde eşleştirme), kulak perde geçişleri ve testleri, `gtr-s4-m19b-18`, `gtr-s4-test-b` |
 | A6 | 138 | 122 | 16 | Piyano modül geçişleri, S1–S3 testleri, `pno-s1-m01-06` |
 | A6p | 16 | 2 (A6 kısmıyla) | 0 | — (14 ders `M~`: Ö + MIDI ile gönderilir) |
 | A7 | 5 | 5 (Ö kontrol listesi) | 0 | — |
 
-**Yalnız öz-kontrolle gönderilebilecek ders sayısı:** 732 dersin **658'sı** herhangi bir motor adımı kaysa bile gönderilebilir: 557 `M` dersi Ö'ye düşer, 82 D/Ö dersi motor beklemez, 5 K dersi kontrol listesine, 14 `M~` dersi Ö + MIDI'ye düşer. Bekletilebilecek 74 `M!` dersi (gitar 27, ses 24, piyano 16, kulak 7) modül geçişleri, seviye testleri ve kurulum/kalibrasyon dersleridir. Ancak ürün önerisinin ayrıştırıcısı "üç sonuçlu dürüst geri bildirim"dir; Ö ağırlıklı bir kurs Apple 4.3 ve kullanıcı açısından zayıf kalır (aşağıda §5).
+**Yalnız öz-kontrolle gönderilebilecek ders sayısı:** 733 dersin **659'sı** herhangi bir motor adımı kaysa bile gönderilebilir: 558 `M` dersi Ö'ye düşer, 82 D/Ö dersi motor beklemez, 5 K dersi kontrol listesine, 14 `M~` dersi Ö + MIDI'ye düşer. Bekletilebilecek 74 `M!` dersi (gitar 27, ses 24, piyano 16, kulak 7) modül geçişleri, seviye testleri ve kurulum/kalibrasyon dersleridir. Ancak ürün önerisinin ayrıştırıcısı "üç sonuçlu dürüst geri bildirim"dir; Ö ağırlıklı bir kurs Apple 4.3 ve kullanıcı açısından zayıf kalır (aşağıda §5).
 
 ## 4. Motor ekibine ders tarafından gelen gereksinimler
 
