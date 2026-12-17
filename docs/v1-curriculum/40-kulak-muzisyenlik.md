@@ -74,7 +74,7 @@
 
 ---
 
-## S2 — Gam, aralık ve dikte (34)
+## S2 — Gam, aralık ve dikte (35)
 
 ### M05 Majör gam ve solfej / Major scale and solfège (9)
 
@@ -90,7 +90,7 @@
 | ear-s2-m05-08 | Degrees 1 to 6 over a drone / Dron üstünde 1–6. dereceler | Dron üstünde duyduğu notanın derecesini adlandırır. | Dronun üstünde bir nota dinle ve derecesini seç, 1'den 6'ya. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 | ear-s2-m05-09 | Degrees 1, 3 and 5 over a drone / Dron üstünde 1, 3 ve 5. dereceler | Dron üstünde duyduğu notanın derecesini adlandırır: 1, 3 ya da 5. | Dronun üstünde bir nota dinle ve derecesini seç: 1, 3 ya da 5. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
-### M06 Aralıklar I / Intervals I (8)
+### M06 Aralıklar I / Intervals I (9)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -102,6 +102,7 @@
 | ear-s2-m06-06 | Intervals inside melodies / Ezgi içindeki aralıklar | Ezgideki aralığı bulup söyler | D: 6 soru + 6 söyleme | D+M | A5 | — | — |
 | ear-s2-m06-07 | Interval checkpoint / Aralık geçişi | Aralıkları duyar ve söyler | D 12 soru + 8 söyleme · geçiş | M! | A5 | — | — |
 | ear-s2-m06-08 | Hearing P4 and m3 / T4 ve K3'ü duymak | Tam dörtlüyü küçük üçlüden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, küçük üçlü mü? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
+| ear-s2-m06-09 | Hearing P4 and P5 / T4 ve T5'i duymak | Tam dörtlüyü tam beşliden kulaktan ayırt eder. | İki notayı dinle ve seç: tam dörtlü mü, tam beşli mi? Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
 ### M07 Ritim dikte / Rhythm dictation (8)
 
