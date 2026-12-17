@@ -3,10 +3,14 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
+import 'package:ostinato/app/drill/drill_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+
+import 'support/practice_host.dart';
 
 V1Lesson lesson(String id) => V1Lesson.fromJson(
   jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync()),
@@ -43,6 +47,36 @@ const tables = <String, Map<String, (String, String)>>{
     'c_add9': ('added_ninth', 'Cadd9'),
     'g_add9': ('added_ninth', 'Gadd9'),
   },
+};
+
+/// What the learner reads, written out by hand: the question for each shown
+/// value and the label of each choice (English source text).
+String promptOf(String id, String shown) => switch (id) {
+  'gtr-s1-m03-11' => switch (shown) {
+    'very_slow' => 'Which tempo word means very slow?',
+    'slow' => 'Which tempo word means slow?',
+    'walking_pace' => 'Which tempo word means a walking pace?',
+    'medium' => 'Which tempo word means medium speed?',
+    'fast' => 'Which tempo word means fast?',
+    'slowest_of_the_five' => 'Which of the five tempo words is the slowest?',
+    _ => 'Which of the five tempo words is the fastest?',
+  },
+  'gtr-s2-m06-14' => 'Which pattern name fits these arrows? $shown',
+  _ => 'Match the chord symbol $shown to its kind.',
+};
+
+const labels = <String, String>{
+  'largo': 'Largo',
+  'adagio': 'Adagio',
+  'andante': 'Andante',
+  'moderato': 'Moderato',
+  'allegro': 'Allegro',
+  'all_down': 'All down',
+  'down_up_eighths': 'Down-up eighths',
+  'd_du_udu': 'D DU UDU',
+  'suspended': 'Suspended (sus)',
+  'dominant_seventh': 'Dominant seventh',
+  'added_ninth': 'Added ninth (add9)',
 };
 
 void main() {
@@ -97,6 +131,56 @@ void main() {
           key(generateDrill(drill, seed: 11)),
           isNot(key(generateDrill(drill, seed: 12))),
         );
+      });
+
+      testWidgets('screen: every shown value has its question and labels', (
+        tester,
+      ) async {
+        tester.view.physicalSize = const Size(900, 2400);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final shownValues = {for (final row in table.values) row.$2};
+        final seen = <String>{};
+        for (var seed = 1; seed <= 12 && seen.length < shownValues.length;) {
+          final qs = generateDrill(drill, seed: seed);
+          await tester.pumpWidget(
+            practiceHost(
+              DrillScreen(
+                key: ValueKey(seed),
+                drill: drill,
+                title: 'Drill',
+                seed: seed,
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          for (final q in qs) {
+            final shown = q.values['v0']! as String;
+            seen.add(shown);
+            expect(
+              tester.widget<Text>(find.byKey(const Key('drill-prompt'))).data,
+              promptOf(id, shown),
+            );
+            for (var i = 0; i < q.options.length; i++) {
+              expect(
+                find.descendant(
+                  of: find.byKey(Key('drill-option-$i')),
+                  matching: find.text(labels[q.options[i]]!),
+                ),
+                findsOneWidget,
+                reason: q.options[i],
+              );
+            }
+            await tester.tap(find.byKey(Key('drill-option-${q.answer}')));
+            await tester.pump();
+            await tester.ensureVisible(find.byKey(const Key('drill-next')));
+            await tester.tap(find.byKey(const Key('drill-next')));
+            await tester.pumpAndSettle();
+          }
+          expect(find.byKey(const Key('drill-score')), findsOneWidget);
+          seed++;
+        }
+        expect(seen, shownValues);
       });
     });
   }
