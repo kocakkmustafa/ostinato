@@ -222,7 +222,7 @@ def selftest():
         "jobs:\n  gates-py:\n    steps:\n      - run: bash tools/run_gates.sh --set py\n"
         "  gates-static:\n    steps:\n      - name: Gitar kursu paket bütünlüğü\n"
         "        run: dart run tool/build_guitar_integrity_manifest.dart --check\n"
-        "".join(
+        + "".join(
             f"  {final}:\n    needs: [" + ", ".join(parts) + "]\n    if: always()\n    steps:\n"
             "      - env:\n          RESULTS: ${{ join(needs.*.result, ' ') }}\n        run: |\n"
             "          [ \"$(echo \"$RESULTS\" | wc -w)\" -eq " + str(len(parts)) + " ] || exit 1\n"
