@@ -12,6 +12,7 @@ import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
+import 'package:ostinato/app/screens/translation_review_note.dart';
 import 'package:ostinato/app/translation_review.dart';
 
 import 'support/localized_widget_ready.dart';
@@ -71,8 +72,9 @@ Future<void> _pumpSettings(
             supportedLocales: appSupportedLocales,
             localizationsDelegates: appLocalizationsDelegates,
             builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context)
-                  .copyWith(textScaler: TextScaler.linear(scale)),
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(scale)),
               child: child!,
             ),
             home: const SettingsScreen(),
@@ -170,6 +172,7 @@ void main() {
       expect(t.takeException(), isNull);
       final note = find.byKey(_noteKey);
       expect(note, findsOneWidget);
+      expect(find.byType(TranslationReviewNote), findsOneWidget);
       final card = t.getRect(find.byKey(const Key('app-language-settings')));
       final rect = t.getRect(note);
       expect(
