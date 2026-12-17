@@ -326,6 +326,62 @@ abstract final class DrillCopy {
     'Added ninth (add9)',
     'Eklenmiş dokuzlu (add9)',
   );
+
+  /// YENİ-54: two-choice sets, peg turn and TAB number or note name.
+  static const UiCopy pegWind = (
+    'You wind the string onto the post. What happens?',
+    'Teli mile sarıyorsun. Ne olur?',
+  );
+  static const UiCopy pegUnwind = (
+    'You unwind the string from the post. What happens?',
+    'Teli mildan çözüyorsun. Ne olur?',
+  );
+  static const UiCopy pegTooLow = (
+    'The pitch is too low. What must the peg turn do?',
+    'Ses fazla pes. Burgu çevirişi ne yapmalı?',
+  );
+  static const UiCopy pegTooHigh = (
+    'The pitch is too high. What must the peg turn do?',
+    'Ses fazla tiz. Burgu çevirişi ne yapmalı?',
+  );
+  static const UiCopy pegSlack = (
+    'The string goes slack. What happens?',
+    'Tel gevşiyor. Ne olur?',
+  );
+  static const UiCopy pegTight = (
+    'The string pulls tight. What happens?',
+    'Tel geriliyor. Ne olur?',
+  );
+  static const UiCopy pegTighter = (
+    'Tighter string, higher pitch',
+    'Tel gerilir, ses tizleşir',
+  );
+  static const UiCopy pegLooser = (
+    'Looser string, lower pitch',
+    'Tel gevşer, ses pesleşir',
+  );
+  static const UiCopy tabThree = (
+    'A 3 sits on the lowest line. Is it a TAB number or a note name?',
+    'En alt çizgide 3 yazıyor. Tab sayısı mı, nota adı mı?',
+  );
+  static const UiCopy tabE = (
+    'E is written in the staff. Is it a TAB number or a note name?',
+    'Porteye Mi yazılmış. Tab sayısı mı, nota adı mı?',
+  );
+  static const UiCopy tabZero = (
+    'A 0 sits on a string line. Is it a TAB number or a note name?',
+    'Tel çizgisinde 0 yazıyor. Tab sayısı mı, nota adı mı?',
+  );
+  static const UiCopy tabG = (
+    'A song sheet names G. Is it a TAB number or a note name?',
+    'Şarkı kâğıdında Sol yazıyor. Tab sayısı mı, nota adı mı?',
+  );
+  static const UiCopy tabTwo = (
+    'A 2 sits on the fifth line. Is it a TAB number or a note name?',
+    'Beşinci çizgide 2 yazıyor. Tab sayısı mı, nota adı mı?',
+  );
+  static const UiCopy tabNumber = ('TAB number', 'Tab sayısı');
+  static const UiCopy noteName = ('Note name', 'Nota adı');
   static const UiCopy betweenNotes = (
     'Between notes {v0} and {v1}',
     '{v0}. ve {v1}. nota arasında',
@@ -382,6 +438,21 @@ abstract final class DrillCopy {
     suffixSus,
     suffixSeventh,
     suffixAdd9,
+    pegWind,
+    pegUnwind,
+    pegTooLow,
+    pegTooHigh,
+    pegSlack,
+    pegTight,
+    pegTighter,
+    pegLooser,
+    tabThree,
+    tabE,
+    tabZero,
+    tabG,
+    tabTwo,
+    tabNumber,
+    noteName,
     betweenNotes,
     noHalfStep,
     staffLabel,

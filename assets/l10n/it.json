@@ -2257,6 +2257,21 @@
 "214548613967a260":"Abbina il simbolo d'accordo {v0} al suo tipo.",
 "085001deec9605d1":"Sospeso (sus)",
 "bc856faede817160":"Settima di dominante",
-"05dd906254089ba2":"Nona aggiunta (add9)"
+"05dd906254089ba2":"Nona aggiunta (add9)",
+"ae5a2eb348419188":"Avvolgi la corda sul piolo. Che cosa succede?",
+"60a9cda6e93c2a9b":"Svolgi la corda dal piolo. Che cosa succede?",
+"5a84dc2827785bde":"Il suono è troppo grave. Che cosa deve fare la rotazione del piolo?",
+"60d752da3c90e776":"Il suono è troppo acuto. Che cosa deve fare la rotazione del piolo?",
+"a05b9c446686590e":"La corda si allenta. Che cosa succede?",
+"ec807573f9e7788d":"La corda si tende. Che cosa succede?",
+"f8b164c648ae9bbd":"Corda più tesa, suono più acuto",
+"bb0e67e5eeaa1c26":"Corda più lenta, suono più grave",
+"a49b3b5733a8d28e":"Un 3 è sulla linea più bassa. È un numero di tablatura o un nome di nota?",
+"a273f789caf29ed1":"Un Mi è scritto sul pentagramma. È un numero di tablatura o un nome di nota?",
+"26fb702c41dce696":"Uno 0 è su una linea di corda. È un numero di tablatura o un nome di nota?",
+"dce00b8f9303c0f0":"Un foglio di canzone nomina il Sol. È un numero di tablatura o un nome di nota?",
+"13514cab4d8d8c07":"Un 2 è sulla quinta linea. È un numero di tablatura o un nome di nota?",
+"b99ef11d704969aa":"Numero di tablatura",
+"270070c9147dd460":"Nome di nota"
 }
 }

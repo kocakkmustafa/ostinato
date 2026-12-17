@@ -11807,6 +11807,21 @@
 "214548613967a260":"Match the chord symbol {v0} to its kind.",
 "085001deec9605d1":"Suspended (sus)",
 "bc856faede817160":"Dominant seventh",
-"05dd906254089ba2":"Added ninth (add9)"
+"05dd906254089ba2":"Added ninth (add9)",
+"ae5a2eb348419188":"You wind the string onto the post. What happens?",
+"60a9cda6e93c2a9b":"You unwind the string from the post. What happens?",
+"5a84dc2827785bde":"The pitch is too low. What must the peg turn do?",
+"60d752da3c90e776":"The pitch is too high. What must the peg turn do?",
+"a05b9c446686590e":"The string goes slack. What happens?",
+"ec807573f9e7788d":"The string pulls tight. What happens?",
+"f8b164c648ae9bbd":"Tighter string, higher pitch",
+"bb0e67e5eeaa1c26":"Looser string, lower pitch",
+"a49b3b5733a8d28e":"A 3 sits on the lowest line. Is it a TAB number or a note name?",
+"a273f789caf29ed1":"E is written in the staff. Is it a TAB number or a note name?",
+"26fb702c41dce696":"A 0 sits on a string line. Is it a TAB number or a note name?",
+"dce00b8f9303c0f0":"A song sheet names G. Is it a TAB number or a note name?",
+"13514cab4d8d8c07":"A 2 sits on the fifth line. Is it a TAB number or a note name?",
+"b99ef11d704969aa":"TAB number",
+"270070c9147dd460":"Note name"
 }
 }

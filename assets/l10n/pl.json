@@ -2271,6 +2271,21 @@
 "214548613967a260":"Dopasuj symbol akordu {v0} do jego rodzaju.",
 "085001deec9605d1":"Zawieszony (sus)",
 "bc856faede817160":"Septymowy dominantowy",
-"05dd906254089ba2":"Z dodaną none (add9)"
+"05dd906254089ba2":"Z dodaną none (add9)",
+"ae5a2eb348419188":"Nawijasz strunę na kołek. Co się dzieje?",
+"60a9cda6e93c2a9b":"Odwijasz strunę z kołka. Co się dzieje?",
+"5a84dc2827785bde":"Dźwięk jest za niski. Co musi zrobić obrót kołka?",
+"60d752da3c90e776":"Dźwięk jest za wysoki. Co musi zrobić obrót kołka?",
+"a05b9c446686590e":"Struna luzuje się. Co się dzieje?",
+"ec807573f9e7788d":"Struna napina się. Co się dzieje?",
+"f8b164c648ae9bbd":"Struna mocniej napięta, dźwięk wyższy",
+"bb0e67e5eeaa1c26":"Struna luźniejsza, dźwięk niższy",
+"a49b3b5733a8d28e":"Cyfra 3 stoi na najniższej linii. To liczba z tabulatury czy nazwa nuty?",
+"a273f789caf29ed1":"Litera E jest zapisana w pięciolinii. To liczba z tabulatury czy nazwa nuty?",
+"26fb702c41dce696":"Cyfra 0 stoi na linii struny. To liczba z tabulatury czy nazwa nuty?",
+"dce00b8f9303c0f0":"Śpiewnik podaje nazwę G. To liczba z tabulatury czy nazwa nuty?",
+"13514cab4d8d8c07":"Cyfra 2 stoi na piątej linii. To liczba z tabulatury czy nazwa nuty?",
+"b99ef11d704969aa":"Liczba z tabulatury",
+"270070c9147dd460":"Nazwa nuty"
 }
 }

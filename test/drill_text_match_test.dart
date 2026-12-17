@@ -1,5 +1,6 @@
-// YENİ-54: three guitar text matching sets run in the Dart generator (the
-// founder's exception of 2026-12-17); every other closed lesson stays closed.
+// YENİ-54: five guitar text matching sets run in the Dart generator (the
+// founder's exceptions of 2026-12-17 and 2026-12-18); every other closed
+// lesson stays closed.
 import 'dart:convert';
 import 'dart:io';
 
@@ -17,8 +18,9 @@ V1Lesson lesson(String id) => V1Lesson.fromJson(
 );
 
 /// Situation -> (answer, shown in the prompt), written out by hand from each
-/// lesson's own explanation. `arrows_with_two_gaps` is not backed by the
-/// lesson text and is left out on purpose.
+/// lesson's own explanation. `arrows_with_two_gaps` and
+/// `a_in_the_chord_text` are not backed by the lesson text and are left out on
+/// purpose.
 const tables = <String, Map<String, (String, String)>>{
   'gtr-s1-m03-11': {
     'very_slow': ('largo', 'very_slow'),
@@ -38,6 +40,27 @@ const tables = <String, Map<String, (String, String)>>{
       '1 ↓↑   2 ↓↑   3 ↓↑   4 ↓↑',
     ),
     'd_du_udu_arrows': ('d_du_udu', '↓   ↓ ↑   ↑ ↓ ↑'),
+  },
+  'gtr-s1-m01-10': {
+    'wind_string_onto_post': (
+      'string_tighter_pitch_up',
+      'wind_string_onto_post',
+    ),
+    'unwind_string_from_post': (
+      'string_looser_pitch_down',
+      'unwind_string_from_post',
+    ),
+    'pitch_too_low': ('string_tighter_pitch_up', 'pitch_too_low'),
+    'pitch_too_high': ('string_looser_pitch_down', 'pitch_too_high'),
+    'string_goes_slack': ('string_looser_pitch_down', 'string_goes_slack'),
+    'string_pulls_tight': ('string_tighter_pitch_up', 'string_pulls_tight'),
+  },
+  'gtr-s1-m02-11': {
+    'three_on_the_lowest_line': ('tab_number', 'three_on_the_lowest_line'),
+    'e_in_the_staff': ('note_name', 'e_in_the_staff'),
+    'zero_on_a_string_line': ('tab_number', 'zero_on_a_string_line'),
+    'g_named_in_a_song_sheet': ('note_name', 'g_named_in_a_song_sheet'),
+    'two_on_the_fifth_line': ('tab_number', 'two_on_the_fifth_line'),
   },
   'gtr-s2-m07-11': {
     'd_sus4': ('suspended', 'Dsus4'),
@@ -62,6 +85,27 @@ String promptOf(String id, String shown) => switch (id) {
     _ => 'Which of the five tempo words is the fastest?',
   },
   'gtr-s2-m06-14' => 'Which pattern name fits these arrows? $shown',
+  'gtr-s1-m01-10' => switch (shown) {
+    'wind_string_onto_post' =>
+      'You wind the string onto the post. What happens?',
+    'unwind_string_from_post' =>
+      'You unwind the string from the post. What happens?',
+    'pitch_too_low' => 'The pitch is too low. What must the peg turn do?',
+    'pitch_too_high' => 'The pitch is too high. What must the peg turn do?',
+    'string_goes_slack' => 'The string goes slack. What happens?',
+    _ => 'The string pulls tight. What happens?',
+  },
+  'gtr-s1-m02-11' => switch (shown) {
+    'three_on_the_lowest_line' =>
+      'A 3 sits on the lowest line. Is it a TAB number or a note name?',
+    'e_in_the_staff' =>
+      'E is written in the staff. Is it a TAB number or a note name?',
+    'zero_on_a_string_line' =>
+      'A 0 sits on a string line. Is it a TAB number or a note name?',
+    'g_named_in_a_song_sheet' =>
+      'A song sheet names G. Is it a TAB number or a note name?',
+    _ => 'A 2 sits on the fifth line. Is it a TAB number or a note name?',
+  },
   _ => 'Match the chord symbol $shown to its kind.',
 };
 
@@ -77,7 +121,15 @@ const labels = <String, String>{
   'suspended': 'Suspended (sus)',
   'dominant_seventh': 'Dominant seventh',
   'added_ninth': 'Added ninth (add9)',
+  'string_tighter_pitch_up': 'Tighter string, higher pitch',
+  'string_looser_pitch_down': 'Looser string, lower pitch',
+  'tab_number': 'TAB number',
+  'note_name': 'Note name',
 };
+
+/// The only two lessons that may have two options (founder, 2026-12-18);
+/// every other set needs three or more. Do not grow this set.
+const twoChoiceLessons = {'gtr-s1-m01-10', 'gtr-s1-m02-11'};
 
 void main() {
   final catalog = V1CourseCatalog([
@@ -91,13 +143,17 @@ void main() {
       final drill = lesson(id).practice.drill!;
       final choices = (drill.params['choices'] as List).cast<String>();
 
-      test('opens: supported, drillReady, three or more options', () {
+      test('opens: supported, drillReady, option count', () {
         expect(supportsDrill(drill), isTrue);
         expect(
           catalog.lessons.firstWhere((l) => l.id == id).drillReady,
           isTrue,
         );
-        expect(choices.length, greaterThanOrEqualTo(3));
+        if (twoChoiceLessons.contains(id)) {
+          expect(choices, hasLength(2));
+        } else {
+          expect(choices.length, greaterThanOrEqualTo(3));
+        }
       });
 
       test('every answer is one of the choices; every entry is covered', () {
@@ -185,11 +241,29 @@ void main() {
     });
   }
 
-  // Closed on purpose: the two-choice sets (the guitar rule wants three or
-  // more options), and the six lessons the scope note names.
+  test(
+    'the two-choice exception is exactly two lessons, both with 2 options',
+    () {
+      expect(twoChoiceLessons, {'gtr-s1-m01-10', 'gtr-s1-m02-11'});
+      for (final id in twoChoiceLessons) {
+        expect(tables.keys, contains(id));
+        expect(lesson(id).practice.drill!.params['choices'], hasLength(2));
+      }
+      // No other open set may have fewer than three options.
+      for (final id in tables.keys.where(
+        (i) => !twoChoiceLessons.contains(i),
+      )) {
+        expect(
+          lesson(id).practice.drill!.params['choices'] as List,
+          hasLength(greaterThanOrEqualTo(3)),
+          reason: id,
+        );
+      }
+    },
+  );
+
+  // Closed on purpose: the six lessons the scope note names.
   const stayClosed = <String, String>{
-    'gtr-s1-m01-10': 'peg_turn_pitch: two choices',
-    'gtr-s1-m02-11': 'tab_or_note_name: two choices',
     'gtr-s1-m04-12': 'chord diagram (Rust slice 1, not bridged)',
     'gtr-s3-m14-13': 'diminished roman numerals (not bridged)',
     'gtr-s1-m01-01': 'guitar parts illustration',

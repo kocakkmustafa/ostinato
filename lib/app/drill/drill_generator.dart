@@ -108,6 +108,12 @@ enum DrillPromptKind {
 
   /// YENİ-54: which kind of chord symbol is `v0` (sus, seventh, add9).
   chordSuffix,
+
+  /// YENİ-54: two-choice, what a peg turn does (`v0` = the situation id).
+  pegTurn,
+
+  /// YENİ-54: two-choice, TAB number or note name (`v0` = the situation id).
+  tabOrNote,
 }
 
 enum DrillEntryKind { rhythm, melody }
@@ -383,6 +389,38 @@ const Map<String, MatchSet> matchSets = {
       'g_add9': ('added_ninth', 'Gadd9'),
     },
   ),
+  // The two two-choice sets (founder's exception, 2026-12-18): the lesson's
+  // own two choices, read from its explanation. `a_in_the_chord_text` is not
+  // asked: a lone A in chord text may be a chord name, the lesson does not say.
+  'peg_turn_pitch': (
+    kind: DrillPromptKind.pegTurn,
+    choices: ['string_tighter_pitch_up', 'string_looser_pitch_down'],
+    rows: {
+      'wind_string_onto_post': (
+        'string_tighter_pitch_up',
+        'wind_string_onto_post',
+      ),
+      'unwind_string_from_post': (
+        'string_looser_pitch_down',
+        'unwind_string_from_post',
+      ),
+      'pitch_too_low': ('string_tighter_pitch_up', 'pitch_too_low'),
+      'pitch_too_high': ('string_looser_pitch_down', 'pitch_too_high'),
+      'string_goes_slack': ('string_looser_pitch_down', 'string_goes_slack'),
+      'string_pulls_tight': ('string_tighter_pitch_up', 'string_pulls_tight'),
+    },
+  ),
+  'tab_or_note_name': (
+    kind: DrillPromptKind.tabOrNote,
+    choices: ['tab_number', 'note_name'],
+    rows: {
+      'three_on_the_lowest_line': ('tab_number', 'three_on_the_lowest_line'),
+      'e_in_the_staff': ('note_name', 'e_in_the_staff'),
+      'zero_on_a_string_line': ('tab_number', 'zero_on_a_string_line'),
+      'g_named_in_a_song_sheet': ('note_name', 'g_named_in_a_song_sheet'),
+      'two_on_the_fifth_line': ('tab_number', 'two_on_the_fifth_line'),
+    },
+  ),
 };
 
 /// Whether this build can run [drill] (guitar fretboard sets only for
@@ -442,9 +480,10 @@ bool supportsDrill(V1Drill drill) {
   if (drill.type == 'symbol_match' && match != null) {
     final choices = drill.params['choices'];
     final situations = drill.params['situations'];
-    // Three or more options, exactly the lesson's own choices.
+    // Exactly the lesson's own choices (at least two; the drill test allows
+    // two only for the two lessons named there).
     return choices is List &&
-        choices.length >= 3 &&
+        choices.length >= 2 &&
         choices.toSet().containsAll(match.choices) &&
         choices.length == match.choices.length &&
         situations is List &&
