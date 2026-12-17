@@ -48,7 +48,7 @@
       "en": "Play the six bars in quarter notes with the click. Start at ♩=50 and move up in steps of 5 to ♩=60.",
       "tr": "Altı ölçüyü klikle dörtlük olarak çal. ♩=50'den başla, 5'er adımla ♩=60'a çık."
     },
-    "sequence": "C3 E3 D3 F3 | E3 G3 F3 A3 | G3 B3 A3 C4 | B3 G3 A3 F3 | G3 E3 F3 D3 | E3 C3 D3 C3",
+    "sequence": "C3:q E3:q D3:q F3:q | E3:q G3:q F3:q A3:q | G3:q B3:q A3:q C4:q | B3:q G3:q A3:q F3:q | G3:q E3:q F3:q D3:q | E3:q C3:q D3:q C3:q",
     "tempo": {
       "open": 50,
       "target": 60
