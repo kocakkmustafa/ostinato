@@ -9,7 +9,7 @@ cp = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cp)
 
 # Must equal the Dart predicate (test/practicable_count_test.dart).
-EXPECTED = {'gtr': 106, 'ear': 14}
+EXPECTED = {'gtr': 107, 'ear': 14}
 
 
 def lesson(id_, seq=None, m=('M',), steps=('A2', 'A3'), clap=None):
