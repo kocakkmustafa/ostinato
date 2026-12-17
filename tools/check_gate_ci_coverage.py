@@ -37,6 +37,9 @@ DART_STEPS = {
     "flutter analyze (kabuk)": ("flutter analyze", "flutter analyze"),
 }
 
+#: `gates` kontrolü paralel parçalara bölündü; dart adımı bu işlerden birinde aranır (adım adı + komut parçası aynen).
+GATES_PARTS = ("gates-static", "gates-packages", "gates-app", "gates-coverage")
+
 #: py ve heavy işlerinin çağırması gereken komutlar.
 PY_COMMAND = "bash tools/run_gates.sh --set py"
 HEAVY_COMMAND = "bash tools/run_gates.sh --set heavy"
@@ -86,7 +89,7 @@ def evaluate(gates, checks_text, heavy_text):
     problems, table = [], []
     checks_text, heavy_text = uncomment(checks_text), uncomment(heavy_text)
     py_job = job_block(checks_text, "gates-py") if checks_text else None
-    gates_job = job_block(checks_text, "gates") if checks_text else None
+    parts = {j: (job_block(checks_text, j) if checks_text else None) or "" for j in GATES_PARTS}
     if py_job is None or PY_COMMAND not in py_job:
         problems.append(f"checks.yml `gates-py` işi yok ya da `{PY_COMMAND}` koşmuyor")
     if not heavy_text or HEAVY_COMMAND not in heavy_text:
@@ -102,12 +105,13 @@ def evaluate(gates, checks_text, heavy_text):
                 problems.append(f"dart kapısı {name!r} için CI adımı eşlemesi YOK (DART_STEPS)")
                 continue
             step, frag = spec
-            block = step_block(gates_job or "", step)
+            job, block = next(((j, b) for j, jb in parts.items()
+                               for b in [step_block(jb, step)] if b is not None), ("gates", None))
             if block is None:
-                problems.append(f"`gates` işinde {step!r} adımı yok ({name!r} bağsız)")
+                problems.append(f"`gates` parçalarında ({', '.join(GATES_PARTS)}) {step!r} adımı yok ({name!r} bağsız)")
             elif frag not in block:
                 problems.append(f"{step!r} adımı `{frag}` koşmuyor ({name!r})")
-            table.append((name, grp, "gates", step))
+            table.append((name, grp, job, step))
         else:
             problems.append(f"{name!r}: bilinmeyen küme {grp!r}")
     stale = set(DART_STEPS) - {n for n, g in gates if g == "dart"}
@@ -178,7 +182,7 @@ def selftest():
     gates = [("a", "py"), ("b", "heavy"), ("gitar yolu paket bütünlüğü", "dart")]
     good_checks = (
         "jobs:\n  gates-py:\n    steps:\n      - run: bash tools/run_gates.sh --set py\n"
-        "  gates:\n    steps:\n      - name: Gitar kursu paket bütünlüğü\n"
+        "  gates-static:\n    steps:\n      - name: Gitar kursu paket bütünlüğü\n"
         "        run: dart run tool/build_guitar_integrity_manifest.dart --check\n")
     good_heavy = "jobs:\n  mut:\n    steps:\n      - run: bash tools/run_gates.sh --set heavy\n"
     bad = []
