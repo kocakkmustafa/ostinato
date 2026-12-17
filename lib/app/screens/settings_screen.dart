@@ -27,6 +27,7 @@ import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
 import '../ui_copy.dart';
 import 'settings_copy.dart';
+import 'settings_help_row.dart';
 import 'translation_review_note.dart';
 import 'v1_home_copy.dart';
 
@@ -132,6 +133,7 @@ class SettingsScreen extends StatelessWidget {
                 label: Text(uiText(context, MicHealthCopy.title)),
               ),
               const SizedBox(height: 14),
+              const SettingsHelpRow(),
               if (AccountScope.maybeOf(context)?.connection
                   case final AccountConnection account) ...<Widget>[
                 OutlinedButton.icon(
