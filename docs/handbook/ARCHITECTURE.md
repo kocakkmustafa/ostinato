@@ -55,8 +55,8 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 1.4 Motion Core pin
 
-- Pin: full 40-character commit `d8d63cc94dcbd2a3d3d8098484c36c12f0222046`, written once per dependency in `pubspec.yaml` (motion_account, motion_core, motion_content, motion_camera, motion_entitlements, all `git:` with `url: https://github.com/kocakkmustafa/motion-core.git`) and in both sub-packages (`packages/ostinato_audio/pubspec.yaml:24`, `packages/ostinato_posture/pubspec.yaml:14`). The comment at `pubspec.yaml:54-57` explains why all refs must be identical (Pub treats different ref strings as different sources). A test checks the pins: `test/dependency_pin_test.dart`.
-- The pin is an ancestor of Core `main` `a844e43`; between them only three test files changed under `packages/` and `supabase/functions/` (checked with `git diff --stat` in the Core clone).
+- Pin: full 40-character commit `8e1e3d3338bdeac1e987bacd30b55bf884af531d`, written once per dependency in `pubspec.yaml` (motion_account, motion_core, motion_content, motion_camera, motion_entitlements, all `git:` with `url: https://github.com/kocakkmustafa/motion-core.git`) and in both sub-packages (`packages/ostinato_audio/pubspec.yaml:24`, `packages/ostinato_posture/pubspec.yaml:14`). The comment at `pubspec.yaml:54-57` explains why all refs must be identical (Pub treats different ref strings as different sources). A test checks the pins: `test/dependency_pin_test.dart`.
+- The pin is the merge commit of core #83 on Core `main` (`8e1e3d3`, 2026-12-18). On that day Core `main` was one merge ahead (core #82, one document); `git log 8e1e3d3..origin/main` in the Core clone lists what the pin does not have.
 - Core packages the app imports in `lib/`: `motion_account`, `motion_entitlements`, `motion_content`, `motion_camera`, `motion_core` (import counts from `grep` over `lib/`; the rule is in `test/architecture_boundary_test.dart:13-16`).
 - Core packages present in Core but not used by the app: `motion_audio`, `motion_feedback`, `motion_media`, `motion_platform_signals`, `motion_store`, `motion_telemetry` (`core:packages/`); some are transitive (not verified which).
 

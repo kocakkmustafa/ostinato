@@ -42,7 +42,7 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_account
-      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
+      ref: 8e1e3d3338bdeac1e987bacd30b55bf884af531d
   ostinato_posture:
     path: packages/ostinato_posture
   # OST-P0-002 (2026-08-19): şimdiye kadar `ostinato_audio` yalnız KENDİ
@@ -59,25 +59,25 @@ dependencies:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_core
-      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
+      ref: 8e1e3d3338bdeac1e987bacd30b55bf884af531d
   # Flutter bundle bytes are checked by the same pinned Core content contract.
   # Production manifests and media playback remain separate acceptance gates.
   motion_content:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_content
-      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
+      ref: 8e1e3d3338bdeac1e987bacd30b55bf884af531d
   motion_camera:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
-      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
+      ref: 8e1e3d3338bdeac1e987bacd30b55bf884af531d
       path: packages/motion_camera
   # Core R1+ lesson lock (isLessonUnlocked); same pin as motion_account.
   motion_entitlements:
     git:
       url: https://github.com/kocakkmustafa/motion-core.git
       path: packages/motion_entitlements
-      ref: d8d63cc94dcbd2a3d3d8098484c36c12f0222046
+      ref: 8e1e3d3338bdeac1e987bacd30b55bf884af531d
 
   # Microphone permission (privacy-critical path): exact pin (OST-223).
   # 13.0.2 pulls permission_handler_android >=14.1.0, where Android `status`
