@@ -24,8 +24,9 @@ V1CourseCatalog _catalog(String course, List<Map<String, Object?>> json) =>
 /// Today's known exceptions: gates that are not an `M!` lesson. Each needs a
 /// one-line reason. An entry that is no longer a required gate goes red.
 const Map<String, String> _allowedNonCheckpointGates = {
-  // Module 1 has no checkpoint; its last measured lesson gates.
-  'gtr-s1-m01-08': 'guitar module 1 has no M! lesson',
+  // Module 1 has no closing checkpoint: its only M! lesson is 04, in the
+  // middle of the module, and the last measured lesson (08) gates.
+  'gtr-s1-m01-08': 'guitar module 1 has no closing M! checkpoint',
 };
 
 const Map<String, Map<String, String>> _allowedByCourse = {
