@@ -11793,6 +11793,20 @@
 "93002da49e34332d":"Yönü elinle izle, sonra ilk notadan atlamaları içinden say.",
 "2b175f763d778c7d":"Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap.",
 "e4c875010e01b2f2":"Çökme raporlarını Yula Lab'a gönder",
-"d0077e09fc323748":"Varsayılan olarak kapalı. Açıkken uygulama çökerse Yula Lab'a kısa bir rapor gönderir: uygulamanın adı ve sürümü, iOS ya da Android, hata türünün adı ve çökmenin uygulamanın kendi kodunda nerede olduğu (dosya, satır ve işlev adları). Raporda ayrıca uygulama her açıldığında yeniden üretilen ve hiç kaydedilmeyen rastgele bir kod bulunur; bu yüzden açılışlar arasında cihazına bağlanamaz. Hata iletisi, hesap bilgisi, kayıt ya da dosya yolu gönderilmez. Yaş sınırı olan ya da veli onayı beklenen bir cihazdan hiçbir şey gönderilmez."
+"d0077e09fc323748":"Varsayılan olarak kapalı. Açıkken uygulama çökerse Yula Lab'a kısa bir rapor gönderir: uygulamanın adı ve sürümü, iOS ya da Android, hata türünün adı ve çökmenin uygulamanın kendi kodunda nerede olduğu (dosya, satır ve işlev adları). Raporda ayrıca uygulama her açıldığında yeniden üretilen ve hiç kaydedilmeyen rastgele bir kod bulunur; bu yüzden açılışlar arasında cihazına bağlanamaz. Hata iletisi, hesap bilgisi, kayıt ya da dosya yolu gönderilmez. Yaş sınırı olan ya da veli onayı beklenen bir cihazdan hiçbir şey gönderilmez.",
+"8c6cf5bbd837cfd0":"Hangi tempo sözcüğü çok yavaş demek?",
+"0873d1a00534807d":"Hangi tempo sözcüğü yavaş demek?",
+"aa0ea87a42a5b025":"Hangi tempo sözcüğü yürüyüş hızı demek?",
+"4d0ae4cbfb30442d":"Hangi tempo sözcüğü orta hız demek?",
+"7a0320f8be2a60df":"Hangi tempo sözcüğü hızlı demek?",
+"7d18777f47cef1da":"Beş tempo sözcüğünden en yavaşı hangisi?",
+"cb828430e171305d":"Beş tempo sözcüğünden en hızlısı hangisi?",
+"221a9015158b6c8b":"Bu oklar hangi kalıp adına uyuyor? {v0}",
+"9e7bd06a93ead2a9":"Hepsi aşağı",
+"1e7bcd027f4c8db3":"Aşağı-yukarı sekizlikler",
+"214548613967a260":"{v0} akor simgesini türüyle eşleştir.",
+"085001deec9605d1":"Askılı (sus)",
+"bc856faede817160":"Dominant yedili",
+"05dd906254089ba2":"Eklenmiş dokuzlu (add9)"
 }
 }

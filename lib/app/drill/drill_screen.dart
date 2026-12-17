@@ -499,6 +499,17 @@ class DrillScreenState extends State<DrillScreen> {
     DrillPromptKind.degreeOverDrone => DrillCopy.degreeOverDrone,
     DrillPromptKind.staffMatch => DrillCopy.staffMatch,
     DrillPromptKind.fingerNumber => DrillCopy.fingerNumber,
+    DrillPromptKind.tempoWord => switch (_s.current.values['v0']) {
+      'very_slow' => DrillCopy.tempoVerySlow,
+      'slow' => DrillCopy.tempoSlow,
+      'walking_pace' => DrillCopy.tempoWalking,
+      'medium' => DrillCopy.tempoMedium,
+      'fast' => DrillCopy.tempoFast,
+      'slowest_of_the_five' => DrillCopy.tempoSlowest,
+      _ => DrillCopy.tempoFastest,
+    },
+    DrillPromptKind.strumPattern => DrillCopy.strumPattern,
+    DrillPromptKind.chordSuffix => DrillCopy.chordSuffix,
     DrillPromptKind.melodicDictation =>
       (_s.current.entry?.given.isNotEmpty ?? false)
           ? DrillCopy.melodicDictationGiven
@@ -526,100 +537,112 @@ class DrillScreenState extends State<DrillScreen> {
       },
   };
 
-  String _label(BuildContext context, DrillQuestion q, String option) =>
-      switch (q.kind) {
-        DrillPromptKind.fretOfNote => uiText(
-          context,
-          DrillCopy.fretOption,
-          values: {'v0': option},
-        ),
-        DrillPromptKind.scaleStep => uiText(
-          context,
-          DrillCopy.stepOption,
-          values: {'v0': option},
-        ),
-        DrillPromptKind.noteAtFret ||
-        DrillPromptKind.enharmonic ||
-        DrillPromptKind.pentatonicNote => drillNoteName(context, option),
-        DrillPromptKind.chordTones =>
-          option.split(' ').map((n) => drillNoteName(context, n)).join(' · '),
-        // Chord symbols (A7, Dmaj7) stay international.
-        DrillPromptKind.romanNumeral ||
-        DrillPromptKind.bluesLine ||
-        DrillPromptKind.bluesBar => option,
-        DrillPromptKind.tempoCompare ||
-        DrillPromptKind.pitchDirection ||
-        DrillPromptKind.sameDifferent ||
-        DrillPromptKind.intervalName ||
-        DrillPromptKind.chordQuality => uiText(context, _heardWord(option)),
-        DrillPromptKind.staffNote => drillNoteName(context, option),
-        DrillPromptKind.keySignature => uiText(
-          context,
-          DrillCopy.keyOption,
-          values: {'v0': drillNoteName(context, option)},
-        ),
-        DrillPromptKind.staffInterval => uiText(context, switch (option) {
-          '2' => DrillCopy.number2,
-          '3' => DrillCopy.number3,
-          '4' => DrillCopy.number4,
-          '5' => DrillCopy.number5,
-          '6' => DrillCopy.number6,
-          '7' => DrillCopy.number7,
-          _ => DrillCopy.number8,
-        }),
-        DrillPromptKind.rhythmDictation ||
-        DrillPromptKind.melodicDictation => option,
-        DrillPromptKind.stepSize => uiText(
-          context,
-          option == 'whole' ? DrillCopy.wholeStep : DrillCopy.halfStep,
-        ),
-        DrillPromptKind.staffPlace => uiText(
-          context,
-          option.startsWith('line') ? DrillCopy.lineN : DrillCopy.spaceN,
-          values: {'v0': option.split('_').last},
-        ),
-        DrillPromptKind.staffSymbol => uiText(context, switch (option) {
-          'bar_line' => DrillCopy.barLine,
-          'double_bar_line' => DrillCopy.doubleBarLine,
-          _ => DrillCopy.timeSignature44,
-        }),
-        DrillPromptKind.halfStepPlace =>
-          option == 'none'
-              ? uiText(context, DrillCopy.noHalfStep)
-              : uiText(
-                  context,
-                  DrillCopy.betweenNotes,
-                  values: {
-                    'v0': option.split('-').first,
-                    'v1': option.split('-').last,
-                  },
-                ),
-        DrillPromptKind.degreeOverDrone => uiText(
-          context,
-          DrillCopy.stepOption,
-          values: {'v0': option},
-        ),
-        DrillPromptKind.staffMatch => uiText(
-          context,
-          DrillCopy.staffLabel,
-          values: {'v0': option},
-        ),
-        DrillPromptKind.fingerNumber => option,
-        DrillPromptKind.beatsInBar => uiText(
-          context,
-          DrillCopy.beatsOption,
-          values: {'v0': option},
-        ),
-        DrillPromptKind.tonicOrNot => uiText(
-          context,
-          option == 'tonic' ? DrillCopy.tonicYes : DrillCopy.tonicNo,
-        ),
-        DrillPromptKind.pitchContour =>
-          option
-              .split('-')
-              .map((w) => uiText(context, _heardWord(w)))
-              .join(' → '),
-      };
+  String _label(
+    BuildContext context,
+    DrillQuestion q,
+    String option,
+  ) => switch (q.kind) {
+    DrillPromptKind.fretOfNote => uiText(
+      context,
+      DrillCopy.fretOption,
+      values: {'v0': option},
+    ),
+    DrillPromptKind.scaleStep => uiText(
+      context,
+      DrillCopy.stepOption,
+      values: {'v0': option},
+    ),
+    DrillPromptKind.noteAtFret ||
+    DrillPromptKind.enharmonic ||
+    DrillPromptKind.pentatonicNote => drillNoteName(context, option),
+    DrillPromptKind.chordTones =>
+      option.split(' ').map((n) => drillNoteName(context, n)).join(' · '),
+    // Chord symbols (A7, Dmaj7) stay international.
+    DrillPromptKind.romanNumeral ||
+    DrillPromptKind.bluesLine ||
+    DrillPromptKind.bluesBar => option,
+    DrillPromptKind.tempoCompare ||
+    DrillPromptKind.pitchDirection ||
+    DrillPromptKind.sameDifferent ||
+    DrillPromptKind.intervalName ||
+    DrillPromptKind.chordQuality => uiText(context, _heardWord(option)),
+    DrillPromptKind.staffNote => drillNoteName(context, option),
+    DrillPromptKind.keySignature => uiText(
+      context,
+      DrillCopy.keyOption,
+      values: {'v0': drillNoteName(context, option)},
+    ),
+    DrillPromptKind.staffInterval => uiText(context, switch (option) {
+      '2' => DrillCopy.number2,
+      '3' => DrillCopy.number3,
+      '4' => DrillCopy.number4,
+      '5' => DrillCopy.number5,
+      '6' => DrillCopy.number6,
+      '7' => DrillCopy.number7,
+      _ => DrillCopy.number8,
+    }),
+    DrillPromptKind.rhythmDictation ||
+    DrillPromptKind.melodicDictation => option,
+    DrillPromptKind.stepSize => uiText(
+      context,
+      option == 'whole' ? DrillCopy.wholeStep : DrillCopy.halfStep,
+    ),
+    DrillPromptKind.staffPlace => uiText(
+      context,
+      option.startsWith('line') ? DrillCopy.lineN : DrillCopy.spaceN,
+      values: {'v0': option.split('_').last},
+    ),
+    DrillPromptKind.staffSymbol => uiText(context, switch (option) {
+      'bar_line' => DrillCopy.barLine,
+      'double_bar_line' => DrillCopy.doubleBarLine,
+      _ => DrillCopy.timeSignature44,
+    }),
+    DrillPromptKind.halfStepPlace =>
+      option == 'none'
+          ? uiText(context, DrillCopy.noHalfStep)
+          : uiText(
+              context,
+              DrillCopy.betweenNotes,
+              values: {
+                'v0': option.split('-').first,
+                'v1': option.split('-').last,
+              },
+            ),
+    DrillPromptKind.degreeOverDrone => uiText(
+      context,
+      DrillCopy.stepOption,
+      values: {'v0': option},
+    ),
+    DrillPromptKind.staffMatch => uiText(
+      context,
+      DrillCopy.staffLabel,
+      values: {'v0': option},
+    ),
+    DrillPromptKind.fingerNumber => option,
+    // Italian tempo words and the strum name D DU UDU stay as written.
+    DrillPromptKind.tempoWord => option[0].toUpperCase() + option.substring(1),
+    DrillPromptKind.strumPattern => switch (option) {
+      'all_down' => uiText(context, DrillCopy.strumAllDown),
+      'down_up_eighths' => uiText(context, DrillCopy.strumDownUpEighths),
+      _ => 'D DU UDU',
+    },
+    DrillPromptKind.chordSuffix => uiText(context, switch (option) {
+      'suspended' => DrillCopy.suffixSus,
+      'dominant_seventh' => DrillCopy.suffixSeventh,
+      _ => DrillCopy.suffixAdd9,
+    }),
+    DrillPromptKind.beatsInBar => uiText(
+      context,
+      DrillCopy.beatsOption,
+      values: {'v0': option},
+    ),
+    DrillPromptKind.tonicOrNot => uiText(
+      context,
+      option == 'tonic' ? DrillCopy.tonicYes : DrillCopy.tonicNo,
+    ),
+    DrillPromptKind.pitchContour =>
+      option.split('-').map((w) => uiText(context, _heardWord(w))).join(' → '),
+  };
 
   static UiCopy _heardWord(String key) => switch (key) {
     'faster' => DrillCopy.faster,
@@ -757,9 +780,8 @@ class FretboardPainter extends CustomPainter {
       old.window != window ||
       old.palette != palette ||
       old.marks.length != marks.length ||
-      [
-        for (var i = 0; i < marks.length; i++) old.marks[i] != marks[i],
-      ].any((x) => x);
+      [for (var i = 0; i < marks.length; i++) old.marks[i] != marks[i]]
+          .any((x) => x);
 }
 
 UiCopy _valueCopy(String v) => switch (v) {

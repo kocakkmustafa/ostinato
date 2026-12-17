@@ -2257,6 +2257,20 @@
 "fb138d6a139b5a65":"Nie udało się otworzyć strony pomocy. Znajdziesz ją pod adresem {v0}.",
 "2b175f763d778c7d":"Ta subskrypcja jest powiązana z innym kontem. Aby z niej korzystać, zaloguj się na konto, którym ją kupiono.",
 "e4c875010e01b2f2":"Wysyłaj raporty o awariach do Yula Lab",
-"d0077e09fc323748":"Domyślnie wyłączone. Gdy opcja jest włączona, a aplikacja ulegnie awarii, wysyła do Yula Lab krótki raport: nazwę i wersję aplikacji, iOS lub Android, nazwę typu błędu oraz miejsce we własnym kodzie aplikacji, w którym do niego doszło (nazwy pliku, wiersza i funkcji). Raport zawiera też losowy kod, który jest tworzony na nowo przy każdym uruchomieniu aplikacji i nigdy nie jest zapisywany, więc nie można go powiązać z Twoim urządzeniem między uruchomieniami. Nie jest wysyłany żaden komunikat o błędzie, dane konta, nagranie ani ścieżka pliku. Z urządzenia z ograniczeniem wiekowym lub oczekującą zgodą rodzica nic nie jest wysyłane."
+"d0077e09fc323748":"Domyślnie wyłączone. Gdy opcja jest włączona, a aplikacja ulegnie awarii, wysyła do Yula Lab krótki raport: nazwę i wersję aplikacji, iOS lub Android, nazwę typu błędu oraz miejsce we własnym kodzie aplikacji, w którym do niego doszło (nazwy pliku, wiersza i funkcji). Raport zawiera też losowy kod, który jest tworzony na nowo przy każdym uruchomieniu aplikacji i nigdy nie jest zapisywany, więc nie można go powiązać z Twoim urządzeniem między uruchomieniami. Nie jest wysyłany żaden komunikat o błędzie, dane konta, nagranie ani ścieżka pliku. Z urządzenia z ograniczeniem wiekowym lub oczekującą zgodą rodzica nic nie jest wysyłane.",
+  "8c6cf5bbd837cfd0": "Które określenie tempa oznacza bardzo wolne?",
+  "0873d1a00534807d": "Które określenie tempa oznacza wolne?",
+  "aa0ea87a42a5b025": "Które określenie tempa oznacza tempo spaceru?",
+  "4d0ae4cbfb30442d": "Które określenie tempa oznacza średnie tempo?",
+  "7a0320f8be2a60df": "Które określenie tempa oznacza szybkie?",
+  "7d18777f47cef1da": "Które z pięciu określeń tempa jest najwolniejsze?",
+  "cb828430e171305d": "Które z pięciu określeń tempa jest najszybsze?",
+  "221a9015158b6c8b": "Jaka nazwa wzoru pasuje do tych strzałek? {v0}",
+  "9e7bd06a93ead2a9": "Same w dół",
+  "1e7bcd027f4c8db3": "Ósemki w dół i w górę",
+  "214548613967a260": "Dopasuj symbol akordu {v0} do jego rodzaju.",
+  "085001deec9605d1": "Zawieszony (sus)",
+  "bc856faede817160": "Septymowy dominantowy",
+  "05dd906254089ba2": "Z dodaną none (add9)"
 }
 }

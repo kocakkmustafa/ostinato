@@ -2243,6 +2243,20 @@
 "fb138d6a139b5a65":"Não foi possível abrir a página de suporte. Você a encontra em {v0}.",
 "2b175f763d778c7d":"Esta assinatura está vinculada a outra conta. Para usá-la, entre com a conta com a qual você a comprou.",
 "e4c875010e01b2f2":"Enviar relatórios de falha para a Yula Lab",
-"d0077e09fc323748":"Desativado por padrão. Quando ativado e o app falha, ele envia à Yula Lab um relatório curto: o nome e a versão do app, iOS ou Android, o nome do tipo de erro e o ponto do código do próprio app onde aconteceu (nomes de arquivo, linha e função). Ele também leva um código aleatório que é gerado de novo a cada vez que o app abre e nunca é salvo, então não pode ser ligado ao seu aparelho entre uma abertura e outra. Nenhuma mensagem de erro, dado de conta, gravação ou caminho de arquivo é enviado. Nada é enviado de um aparelho com limite de idade ou com consentimento dos pais pendente."
+"d0077e09fc323748":"Desativado por padrão. Quando ativado e o app falha, ele envia à Yula Lab um relatório curto: o nome e a versão do app, iOS ou Android, o nome do tipo de erro e o ponto do código do próprio app onde aconteceu (nomes de arquivo, linha e função). Ele também leva um código aleatório que é gerado de novo a cada vez que o app abre e nunca é salvo, então não pode ser ligado ao seu aparelho entre uma abertura e outra. Nenhuma mensagem de erro, dado de conta, gravação ou caminho de arquivo é enviado. Nada é enviado de um aparelho com limite de idade ou com consentimento dos pais pendente.",
+  "8c6cf5bbd837cfd0": "Qual palavra de andamento significa muito lento?",
+  "0873d1a00534807d": "Qual palavra de andamento significa lento?",
+  "aa0ea87a42a5b025": "Qual palavra de andamento significa um passo de caminhada?",
+  "4d0ae4cbfb30442d": "Qual palavra de andamento significa velocidade média?",
+  "7a0320f8be2a60df": "Qual palavra de andamento significa rápido?",
+  "7d18777f47cef1da": "Qual das cinco palavras de andamento é a mais lenta?",
+  "cb828430e171305d": "Qual das cinco palavras de andamento é a mais rápida?",
+  "221a9015158b6c8b": "Qual nome de padrão combina com estas setas? {v0}",
+  "9e7bd06a93ead2a9": "Tudo para baixo",
+  "1e7bcd027f4c8db3": "Colcheias para baixo e para cima",
+  "214548613967a260": "Associe o símbolo de acorde {v0} ao seu tipo.",
+  "085001deec9605d1": "Suspenso (sus)",
+  "bc856faede817160": "Sétima dominante",
+  "05dd906254089ba2": "Nona adicionada (add9)"
 }
 }

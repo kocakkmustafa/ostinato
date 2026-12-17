@@ -585,6 +585,76 @@
       "id": "fingerNumber",
       "en": "Which finger number is marked on the fretting hand?",
       "tr": "Sol elde işaretli parmak kaç numara?"
+    },
+    {
+      "id": "tempoVerySlow",
+      "en": "Which tempo word means very slow?",
+      "tr": "Hangi tempo sözcüğü çok yavaş demek?"
+    },
+    {
+      "id": "tempoSlow",
+      "en": "Which tempo word means slow?",
+      "tr": "Hangi tempo sözcüğü yavaş demek?"
+    },
+    {
+      "id": "tempoWalking",
+      "en": "Which tempo word means a walking pace?",
+      "tr": "Hangi tempo sözcüğü yürüyüş hızı demek?"
+    },
+    {
+      "id": "tempoMedium",
+      "en": "Which tempo word means medium speed?",
+      "tr": "Hangi tempo sözcüğü orta hız demek?"
+    },
+    {
+      "id": "tempoFast",
+      "en": "Which tempo word means fast?",
+      "tr": "Hangi tempo sözcüğü hızlı demek?"
+    },
+    {
+      "id": "tempoSlowest",
+      "en": "Which of the five tempo words is the slowest?",
+      "tr": "Beş tempo sözcüğünden en yavaşı hangisi?"
+    },
+    {
+      "id": "tempoFastest",
+      "en": "Which of the five tempo words is the fastest?",
+      "tr": "Beş tempo sözcüğünden en hızlısı hangisi?"
+    },
+    {
+      "id": "strumPattern",
+      "en": "Which pattern name fits these arrows? {v0}",
+      "tr": "Bu oklar hangi kalıp adına uyuyor? {v0}"
+    },
+    {
+      "id": "strumAllDown",
+      "en": "All down",
+      "tr": "Hepsi aşağı"
+    },
+    {
+      "id": "strumDownUpEighths",
+      "en": "Down-up eighths",
+      "tr": "Aşağı-yukarı sekizlikler"
+    },
+    {
+      "id": "chordSuffix",
+      "en": "Match the chord symbol {v0} to its kind.",
+      "tr": "{v0} akor simgesini türüyle eşleştir."
+    },
+    {
+      "id": "suffixSus",
+      "en": "Suspended (sus)",
+      "tr": "Askılı (sus)"
+    },
+    {
+      "id": "suffixSeventh",
+      "en": "Dominant seventh",
+      "tr": "Dominant yedili"
+    },
+    {
+      "id": "suffixAdd9",
+      "en": "Added ninth (add9)",
+      "tr": "Eklenmiş dokuzlu (add9)"
     }
   ]
 }

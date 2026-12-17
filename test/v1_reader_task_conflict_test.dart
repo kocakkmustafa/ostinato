@@ -129,13 +129,13 @@ void main() {
         l,
   ];
 
-  test('closed-drill lesson sets are pinned (18 D-only, 13 mixed)', () {
-    expect(onlyDClosed, hasLength(18));
+  test('closed-drill lesson sets are pinned (15 D-only, 13 mixed)', () {
+    expect(onlyDClosed, hasLength(15));
     expect(mixedClosed, hasLength(13));
   });
 
   testWidgets(
-    'all 18 closed-drill D-only lessons: no task, no task self-check',
+    'all 15 closed-drill D-only lessons: no task, no task self-check',
     (tester) async {
       for (final lesson in onlyDClosed) {
         await _open(tester, lesson);
