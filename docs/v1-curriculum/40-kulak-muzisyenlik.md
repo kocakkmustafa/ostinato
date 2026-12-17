@@ -74,9 +74,9 @@
 
 ---
 
-## S2 — Gam, aralık ve dikte (33)
+## S2 — Gam, aralık ve dikte (34)
 
-### M05 Majör gam ve solfej / Major scale and solfège (8)
+### M05 Majör gam ve solfej / Major scale and solfège (9)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -88,6 +88,7 @@
 | ear-s2-m05-06 | Degrees from the tonic / Tonikten dereceler | Tonikten istenen dereceyi söyler | 8 görev (1–6) | M | A5 | DR | — |
 | ear-s2-m05-07 | Half steps by ear / Yarım sesleri kulaktan | Yükselen dört gam notasında yarım sesin yerini bulur. | Bir majör gamın dört komşu notasını dinle ve yarım sesin yerini seç; yoksa “Yarım ses yok”u seç. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 | ear-s2-m05-08 | Degrees 1 to 6 over a drone / Dron üstünde 1–6. dereceler | Dron üstünde duyduğu notanın derecesini adlandırır. | Dronun üstünde bir nota dinle ve derecesini seç, 1'den 6'ya. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
+| ear-s2-m05-09 | Degrees 1, 3 and 5 over a drone / Dron üstünde 1, 3 ve 5. dereceler | Dron üstünde duyduğu notanın derecesini adlandırır: 1, 3 ya da 5. | Dronun üstünde bir nota dinle ve derecesini seç: 1, 3 ya da 5. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. | D | A0 | — | — |
 
 ### M06 Aralıklar I / Intervals I (8)
 

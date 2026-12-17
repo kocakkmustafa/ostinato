@@ -3,14 +3,14 @@
     "gtr": 263,
     "voc": 240,
     "pno": 160,
-    "ear": 67,
-    "total": 730
+    "ear": 68,
+    "total": 731
   },
-  "studentPath": 711,
-  "shippableWithoutEngine": 656,
+  "studentPath": 712,
+  "shippableWithoutEngine": 657,
   "fallback": {
     "selfCheck": 555,
-    "noEngine": 82,
+    "noEngine": 83,
     "camera": 5,
     "experimental": 14,
     "held": 74
@@ -27,8 +27,8 @@
       "gtr": 25,
       "voc": 15,
       "pno": 6,
-      "ear": 36,
-      "total": 82
+      "ear": 37,
+      "total": 83
     },
     "A1": {
       "gtr": 7,
@@ -92,8 +92,8 @@
       "gtr": 25,
       "voc": 15,
       "pno": 6,
-      "ear": 36,
-      "total": 82
+      "ear": 37,
+      "total": 83
     },
     "A1": {
       "gtr": 2,
@@ -157,57 +157,57 @@
       "gtr": 27,
       "voc": 16,
       "pno": 8,
-      "ear": 36,
-      "total": 87
+      "ear": 37,
+      "total": 88
     },
     "A1": {
       "gtr": 29,
       "voc": 16,
       "pno": 8,
-      "ear": 36,
-      "total": 89
+      "ear": 37,
+      "total": 90
     },
     "A2": {
       "gtr": 47,
       "voc": 16,
       "pno": 8,
-      "ear": 36,
-      "total": 107
+      "ear": 37,
+      "total": 108
     },
     "A3": {
       "gtr": 157,
       "voc": 27,
       "pno": 8,
-      "ear": 50,
-      "total": 242
+      "ear": 51,
+      "total": 243
     },
     "A4": {
       "gtr": 255,
       "voc": 27,
       "pno": 8,
-      "ear": 50,
-      "total": 340
+      "ear": 51,
+      "total": 341
     },
     "A5": {
       "gtr": 263,
       "voc": 240,
       "pno": 8,
-      "ear": 67,
-      "total": 578
+      "ear": 68,
+      "total": 579
     },
     "A6": {
       "gtr": 263,
       "voc": 240,
       "pno": 144,
-      "ear": 67,
-      "total": 714
+      "ear": 68,
+      "total": 715
     },
     "A6p": {
       "gtr": 263,
       "voc": 240,
       "pno": 160,
-      "ear": 67,
-      "total": 730
+      "ear": 68,
+      "total": 731
     }
   }
 }
