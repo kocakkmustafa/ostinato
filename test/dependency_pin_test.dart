@@ -28,7 +28,10 @@ import 'package:flutter_test/flutter_test.dart';
 // Hat 1 2026-12-13: core#69 (dependabot toplu; arada OST-093 dilim 1, OST-092,
 // YENİ-17, YENİ-50), core#70 (YENİ-33 "Yula Lab" markası), core#71 (YENİ-24
 // ders zarfı, yalnız ekleyici); önceki pin 387b182.
-const String _corePin = 'd8d63cc94dcbd2a3d3d8098484c36c12f0222046';
+// OST-061: core#83 (zayıf ya da sızmış parola reddinde kendi iletisi, 14 dil;
+// `packages/` altında yalnız motion_account değişir); arada core#81 ve core#75
+// (yalnız test ve belge); önceki pin d8d63cc.
+const String _corePin = '8e1e3d3338bdeac1e987bacd30b55bf884af531d';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü
