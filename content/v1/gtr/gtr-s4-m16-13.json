@@ -1,0 +1,104 @@
+{
+  "id": "gtr-s4-m16-13",
+  "title": {
+    "en": "Slide the A shape: major, minor, seventh",
+    "tr": "A şeklini kaydır: majör, minör, yedili"
+  },
+  "goal": {
+    "en": "Plays an original 8-bar line with A-shape major, minor and seventh barre chords on B, B♭, C and Cm at ♩=60.",
+    "tr": "B, B♭, C ve Cm üzerinde A şekli majör, minör ve yedili barre akorlarını içeren özgün 8 ölçülük akışı ♩=60'ta çalar."
+  },
+  "explanation": [
+    {
+      "en": "This line joins three skills of this module at a slower tempo than the checkpoint (♩=80): the A-shape major, minor and seventh barre chords, moved along the neck.",
+      "tr": "Bu akış, modülün üç becerisini geçişten (♩=80) daha yavaş bir tempoda birleştirir: perde boyunca kaydırılan A şekli majör, minör ve yedili barre akorları."
+    },
+    {
+      "en": "Bars 1–4: major chords B♭, B, C, B. The root is on string 5 at fret 1, 2, 3, then back at fret 2.",
+      "tr": "1–4. ölçüler: majör akorlar B♭, B, C, B. Kök 5. telde sırasıyla 1., 2., 3. perdede, sonra yeniden 2. perdede."
+    },
+    {
+      "en": "Bars 5–6: the minor chords Bm and Cm, with the root at fret 2 and fret 3.",
+      "tr": "5–6. ölçüler: minör akorlar Bm ve Cm, kök 2. ve 3. perdede."
+    },
+    {
+      "en": "Bars 7–8: B7 at fret 2, then Bm to close. Plan the shape during the last beat of bar 6.",
+      "tr": "7–8. ölçüler: 2. perdede B7, sonra kapanış için Bm. Şekli 6. ölçünün son vuruşunda planla."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [
+      "SE"
+    ],
+    "brief": {
+      "en": "B♭–B–C–B–Bm–Cm–B7–Bm, four down strums per bar, with a bass and drum loop at ♩=60 and ♩=40.",
+      "tr": "B♭–B–C–B–Bm–Cm–B7–Bm, ölçü başına dört aşağı vuruş, bas ve davul döngüsüyle; ♩=60 ve ♩=40."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "M"
+    ],
+    "engineSteps": [
+      "A3",
+      "A4"
+    ],
+    "task": {
+      "en": "Play the 8 bars with the accompaniment, four down strums per bar, changing on beat 1. Start at ♩=60. Release the hand between tries. Headphones help the microphone hear only your guitar.",
+      "tr": "8 ölçüyü eşlikle çal, ölçü başına dört aşağı vuruş, akoru 1. vuruşta değiştir. ♩=60'ta başla. Denemeler arasında eli gevşet. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+    },
+    "sequence": "4/4: B♭ | B | C | B | Bm | Cm | B7 | Bm",
+    "tempo": {
+      "open": 60,
+      "target": 60
+    },
+    "pass": {
+      "levelDefault": true
+    }
+  },
+  "fallback": "selfCheck",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different: a string was not heard.",
+        "tr": "Farklı: bir tel duyulmadı."
+      },
+      "fix": {
+        "en": "Pluck the chord string by string from string 5 at ♩=40 and find the string that does not ring. Lay the barre closer to the fret wire.",
+        "tr": "Akoru ♩=40'ta 5. telden başlayarak tel tel çek ve çalmayan teli bul. Barre'ı perde telinin daha yakınına yerleştir."
+      }
+    },
+    {
+      "error": {
+        "en": "Correct, but late.",
+        "tr": "Doğru, ama geç."
+      },
+      "fix": {
+        "en": "Late at the move from Bm to Cm in bar 6 and from B7 to Bm in bar 8. Loop those changes alone and set the shape during the last beat before.",
+        "tr": "6. ölçüde Bm'den Cm'ye ve 8. ölçüde B7'den Bm'ye geçişte geç. Bu geçişleri tek başına döngüle ve şekli önceki son vuruşta yerleştir."
+      }
+    },
+    {
+      "error": {
+        "en": "Couldn't hear.",
+        "tr": "Duyamadım."
+      },
+      "fix": {
+        "en": "Lower the accompaniment or use headphones.",
+        "tr": "Eşliğin sesini kıs ya da kulaklık kullan."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Practise two bars at a time at ♩=50, then join them in fours.",
+    "tr": "İkişer ölçüyü ♩=50'de ayrı çalış, sonra dörderli birleştir."
+  },
+  "minutes": 12,
+  "expertPending": true
+}

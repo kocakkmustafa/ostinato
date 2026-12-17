@@ -287,7 +287,7 @@
 
 ---
 
-## S4 — Barre, gam, okuma ve kollar (87 yazılan / 61 öğrenci yolu)
+## S4 — Barre, gam, okuma ve kollar (88 yazılan / 61 öğrenci yolu)
 
 ### M15 Barre: E-şekli / Barre: E shape (13)
 
@@ -307,7 +307,7 @@
 | gtr-s4-m15-12 | E-shape chord tones / E şeklinin akor notaları | F, G, A ve B köklü E şekli barre akorlarının üç notasını, majör ve minör olarak söyler. | Ekranda 6 soruyu yanıtla: F, Gm, A ya da Bm gibi bir barre akoru simgesinin üç notasını seç. | D | A0 | — | — |
 | gtr-s4-m15-13 | Slide the E shape: major to minor / E şeklini kaydır: majörden minöre | E şekli barre'ın perde boyunca kaydığı özgün 8 ölçülük akışı, önce majör sonra minör, ♩=60'ta çalar. | 8 ölçüyü eşlikle çal, ölçü başına dört aşağı vuruş, akoru 1. vuruşta değiştir. ♩=60'ta başla. Denemeler arasında eli gevşet. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
 
-### M16 Barre: A-şekli / Barre: A shape (12)
+### M16 Barre: A-şekli / Barre: A shape (13)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -323,6 +323,7 @@
 | gtr-s4-m16-10 | Transposing with barre shapes / Barre şekilleriyle transpozisyon | İlerlemeyi barre ile yeni tona taşır | I–vi–IV–V üç tonda · ♩=70 | M | A3+A4 | SE | — |
 | gtr-s4-m16-11 | A-shape checkpoint / A-şekli geçişi | İki şekli ilerlemede karıştırır | Özgün 16 ölçü · ♩=80 · geçiş | M! | A3+A4 | SE, G2 | — |
 | gtr-s4-m16-12 | Chords I, IV and V in four keys / Dört tonda I, IV ve V akorları | C, D, F ve G majörde I, IV ve V akorlarını söyler. | Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen rakamının işaret ettiği akoru seç. | D | A0 | — | — |
+| gtr-s4-m16-13 | Slide the A shape: major, minor, seventh / A şeklini kaydır: majör, minör, yedili | B, B♭, C ve Cm üzerinde A şekli majör, minör ve yedili barre akorlarını içeren özgün 8 ölçülük akışı ♩=60'ta çalar. | 8 ölçüyü eşlikle çal, ölçü başına dört aşağı vuruş, akoru 1. vuruşta değiştir. ♩=60'ta başla. Denemeler arasında eli gevşet. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
 
 ### M17 Majör gam ve pozisyonlar / Major scale and positions (12)
 
