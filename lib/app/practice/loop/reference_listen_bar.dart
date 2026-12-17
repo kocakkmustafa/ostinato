@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../app_theme.dart';
 import '../../design/ostinato_theme.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../ui_copy.dart';
 import 'practice_score.dart';
 import 'reference_copy.dart';
@@ -38,7 +39,7 @@ class ReferenceListenBar extends StatelessWidget {
       final palette = OstinatoPalette.of(context);
       final c = controller;
       final muted = hankenText(
-        size: 12.5,
+        size: OstinatoType.captionPlus,
         color: palette.textMuted,
         height: 1.4,
       );
@@ -81,7 +82,7 @@ class ReferenceListenBar extends StatelessWidget {
                   ),
               ],
             ),
-          const SizedBox(height: 6),
+          const SizedBox(height: OstinatoSpace.xsPlus),
           Text(
             switch (c.state) {
               ReferenceListenState.preparing => uiText(

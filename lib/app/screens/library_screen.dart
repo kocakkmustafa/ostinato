@@ -74,7 +74,12 @@ class LibraryScreen extends StatelessWidget {
         ),
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, OstinatoSpace.md, 20, 40),
+            padding: const EdgeInsets.fromLTRB(
+              OstinatoSpace.xlMinus,
+              OstinatoSpace.md,
+              OstinatoSpace.xlMinus,
+              OstinatoSpace.xxl,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -96,7 +101,7 @@ class LibraryScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 9),
+                          const SizedBox(width: OstinatoSpace.smNudge),
                           Flexible(
                             child: Text(
                               'Ostinato',
@@ -122,12 +127,12 @@ class LibraryScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: OstinatoSpace.xlMinus),
                 const RecommendedUpdateBanner(),
                 GlassCard(
                   borderRadius: 18,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
+                    horizontal: OstinatoSpace.lgPlus,
                     vertical: OstinatoSpace.lg,
                   ),
                   child: Column(
@@ -141,7 +146,7 @@ class LibraryScreen extends StatelessWidget {
                           height: 1.35,
                         ),
                       ),
-                      const SizedBox(height: 7),
+                      const SizedBox(height: OstinatoSpace.smMinus),
                       // DÜZELTME (2026-08-07): önceki cümle "the microphone
                       // listens to what you play" diyordu. Bu build'de
                       // mikrofon GİRİŞİ YOK — `Info.plist`te
@@ -193,7 +198,7 @@ class LibraryScreen extends StatelessWidget {
                 // `test/library_fold_test.dart` yeni konumu ölçüp beyanla
                 // karşılaştırır; bu yorum yerleşimi AÇIKLAR, KORUMAZ.
                 if (starters.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 22),
+                  const SizedBox(height: OstinatoSpace.xlMid),
                   kicker(
                     motionCameraCoachingAvailable
                         ? localized(context, "Start here", "Buradan başlayın")
@@ -203,10 +208,10 @@ class LibraryScreen extends StatelessWidget {
                             "Dersleri incele",
                           ),
                   ),
-                  const SizedBox(height: 11),
+                  const SizedBox(height: OstinatoSpace.mdMinus),
                   for (final (Discipline d, Lesson l) in starters) ...<Widget>[
                     _StarterRow(discipline: d, lesson: l),
-                    const SizedBox(height: 9),
+                    const SizedBox(height: OstinatoSpace.smNudge),
                   ],
                 ],
                 const SizedBox(height: OstinatoSpace.md),
@@ -221,19 +226,19 @@ class LibraryScreen extends StatelessWidget {
                     onPressed: () => openTuner(context),
                   ),
                 ),
-                const SizedBox(height: 22),
+                const SizedBox(height: OstinatoSpace.xlMid),
                 kicker(localized(context, 'Your instruments', 'Çalgılarınız')),
-                const SizedBox(height: 11),
+                const SizedBox(height: OstinatoSpace.mdMinus),
                 for (final Discipline d in open) ...<Widget>[
                   _InstrumentCard(
                     discipline: d,
                     contract: repo.contractOrNull(d.id),
                   ),
-                  const SizedBox(height: 11),
+                  const SizedBox(height: OstinatoSpace.mdMinus),
                   // Open courses first: ear training right after guitar.
                   if (d.id == 'guitar' && ostinatoEarTrainingOpen) ...<Widget>[
                     const _EarTrainingCard(),
-                    const SizedBox(height: 11),
+                    const SizedBox(height: OstinatoSpace.mdMinus),
                   ],
                 ],
               ],
@@ -288,7 +293,7 @@ class _StarterRow extends StatelessWidget {
           ),
         ),
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.lgMinus, vertical: OstinatoSpace.mdNudge),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.lg),
             color: hue.soft.first,
@@ -313,7 +318,7 @@ class _StarterRow extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: hankenText(
-                        size: 14.5,
+                        size: OstinatoType.bodyNudge,
                         weight: FontWeight.w500,
                         color: hue.ink,
                       ),
@@ -358,7 +363,7 @@ class _InstrumentCard extends StatelessWidget {
           ),
         ),
         child: Ink(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.xl),
             gradient: hue.gradient,
@@ -391,7 +396,7 @@ class _InstrumentCard extends StatelessWidget {
                   Icon(Icons.chevron_right, color: hue.ink),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: OstinatoSpace.smPlus),
               // v1 (kurucu, 2026-11-01): eğitmen açı çubuğu kalktı. Gitar
               // ölçülü pratiğe açılır. 1.0.3: ses ve piyano kartları yok.
               if (discipline.id == 'guitar') _MeasuredNextLine(color: hue.ink),
@@ -437,7 +442,7 @@ class _EarTrainingCard extends StatelessWidget {
           ),
         ),
         child: Ink(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.xl),
             gradient: LinearGradient(
@@ -462,7 +467,7 @@ class _EarTrainingCard extends StatelessWidget {
                   const Icon(Icons.chevron_right),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: OstinatoSpace.smPlus),
               _MeasuredNextLine(color: palette.ink, course: 'ear'),
             ],
           ),
@@ -542,7 +547,7 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
         key: Key(ear ? 'ear-card-next' : 'guitar-card-measured'),
         // Bilgi metni kırpılmaz: 3,0x yazı ölçeğinde ve uzun dillerde (de, fr,
         // pl) 2 satır yetmez; kart kaydırılan sütunda, yükseklik serbest.
-        style: hankenText(size: 12.5, color: widget.color),
+        style: hankenText(size: OstinatoType.captionPlus, color: widget.color),
       );
       if (!failed) return line;
       final prefix = ear ? 'ear' : 'guitar';
@@ -562,7 +567,10 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
                     'Dersler yüklenemedi.',
                   ),
                   key: Key('$prefix-card-error'),
-                  style: hankenText(size: 12.5, color: widget.color),
+                  style: hankenText(
+                    size: OstinatoType.captionPlus,
+                    color: widget.color,
+                  ),
                 ),
               ),
               TextButton(

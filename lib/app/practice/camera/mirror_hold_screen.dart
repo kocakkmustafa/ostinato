@@ -145,9 +145,9 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
             OstinatoSpace.lg,
-            10,
+            OstinatoSpace.smPlus,
             OstinatoSpace.lg,
-            32,
+            OstinatoSpace.xxlMinus,
           ),
           children: [
             Row(
@@ -161,7 +161,10 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
                 Expanded(
                   child: Text(
                     widget.title,
-                    style: hankenText(size: 20, weight: FontWeight.w600),
+                    style: hankenText(
+                      size: OstinatoType.titlePlus,
+                      weight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -193,7 +196,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
             ] else if (_left > 0)
               GlassCard(
                 key: const Key('mirror-hold-status'),
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
                 child: Text(
                   uiText(context, switch (_state) {
                     PermissionDenied() => widget.deniedLine,

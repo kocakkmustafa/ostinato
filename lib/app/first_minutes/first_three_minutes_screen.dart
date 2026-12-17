@@ -81,7 +81,12 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 560),
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+              padding: const EdgeInsets.fromLTRB(
+                OstinatoSpace.xlMinus,
+                OstinatoSpace.lgPlus,
+                OstinatoSpace.xlMinus,
+                OstinatoSpace.xlPlus,
+              ),
               child: switch (_c.stage) {
                 FirstMinutesStage.choose => _choose(context),
                 FirstMinutesStage.voice => _voice(context),
@@ -110,7 +115,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
     uiText(context, copy),
     key: key,
     style: hankenText(
-      size: 15,
+      size: OstinatoType.bodyPlus,
       height: 1.55,
       color: OstinatoPalette.of(context).textBody,
     ),
@@ -255,7 +260,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         Text(
           uiText(context, FirstMinutesCopy.gridLegend),
           style: hankenText(
-            size: 12.5,
+            size: OstinatoType.captionPlus,
             color: OstinatoPalette.of(context).textMuted,
           ),
         ),
@@ -298,7 +303,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
             ),
             key: const Key('fm-tap-count'),
             style: hankenText(
-              size: 13.5,
+              size: OstinatoType.smallPlus,
               color: OstinatoPalette.of(context).textMuted,
             ),
           ),
@@ -380,7 +385,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         Text(
           uiText(context, FirstMinutesCopy.playbackNote),
           style: hankenText(
-            size: 12.5,
+            size: OstinatoType.captionPlus,
             color: OstinatoPalette.of(context).textMuted,
           ),
         ),
@@ -432,15 +437,15 @@ class _ChoiceCard extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: FocusRing(
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
           child: InkWell(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
             onTap: onTap,
             child: Ink(
               padding: const EdgeInsets.all(OstinatoSpace.lg),
               decoration: BoxDecoration(
                 color: p.controlSurface,
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
                 border: Border.all(color: p.glassBorder),
               ),
               child: ConstrainedBox(
@@ -448,7 +453,7 @@ class _ChoiceCard extends StatelessWidget {
                 child: Row(
                   children: <Widget>[
                     Icon(icon, size: 28, color: p.ink),
-                    const SizedBox(width: 14),
+                    const SizedBox(width: OstinatoSpace.mdPlus),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -456,7 +461,7 @@ class _ChoiceCard extends StatelessWidget {
                           Text(
                             title,
                             style: hankenText(
-                              size: 17,
+                              size: OstinatoType.leadPlus,
                               weight: FontWeight.w600,
                             ),
                           ),
@@ -464,7 +469,7 @@ class _ChoiceCard extends StatelessWidget {
                           Text(
                             body,
                             style: hankenText(
-                              size: 13.5,
+                              size: OstinatoType.smallPlus,
                               height: 1.45,
                               color: p.textBody,
                             ),
@@ -682,7 +687,7 @@ class _TakeRow extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: <Widget>[
       _BeatGrid(deviations: measurement.deviationsMs, expectedBeats: beats),
-      const SizedBox(height: 6),
+      const SizedBox(height: OstinatoSpace.xsPlus),
       OutlinedButton.icon(
         key: Key('fm-listen-$index'),
         style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),

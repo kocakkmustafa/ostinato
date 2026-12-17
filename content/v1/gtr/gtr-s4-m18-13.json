@@ -1,0 +1,95 @@
+{
+  "id": "gtr-s4-m18-13",
+  "title": {
+    "en": "Slow reading: D major in 3/4",
+    "tr": "Yavaş okuma: 3/4'te Re majör"
+  },
+  "goal": {
+    "en": "Reads an eight-bar line in D major in 3/4 and plays every F and C as the key signature says, at ♩=60.",
+    "tr": "3/4'te Re majör sekiz ölçülük bir dizeyi okur ve her Fa ile Do'yu donanımın dediği gibi çalar, ♩=60'ta."
+  },
+  "explanation": [
+    {
+      "en": "This line joins two skills of this module at a slower tempo than the checkpoint (♩=66): reading a key signature and reading in 3/4.",
+      "tr": "Bu dize, modülün iki becerisini geçişten (♩=66) daha yavaş bir tempoda birleştirir: donanımı okumak ve 3/4'te okumak."
+    },
+    {
+      "en": "D major has two sharps, F♯ and C♯. Every F and every C in this line is sharp; there is no natural F or C.",
+      "tr": "Re majörün iki diyezi var: Fa♯ ve Do♯. Bu dizedeki her Fa ve her Do diyezlidir; doğal Fa ya da Do yok."
+    },
+    {
+      "en": "Count 1-2-3 in every bar. Bars 2 and 4 start with a half note of two beats, then a quarter note on beat 3. Bar 8 is one held note for the whole bar.",
+      "tr": "Her ölçüde 1-2-3 say. 2. ve 4. ölçü iki vuruşluk bir ikilikle başlar, 3. vuruşta bir dörtlük gelir. 8. ölçü bütün ölçü boyunca tutulan tek bir nota."
+    },
+    {
+      "en": "Bars 5–6 climb by steps from F♯3 to D4. Bar 7 comes down C♯4 A3 F♯3, and bar 8 lands on D3.",
+      "tr": "5–6. ölçüler Fa♯3'ten Re4'e basamak basamak çıkar. 7. ölçü Do♯4 La3 Fa♯3 diye iner, 8. ölçü Re3'e oturur."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [
+      "S",
+      "KL"
+    ],
+    "brief": {
+      "en": "The line D3 F♯3 A3 | D4 A3 | B3 A3 F♯3 | E3 D3 | F♯3 G3 A3 | B3 C♯4 D4 | C♯4 A3 F♯3 | D3, in 3/4 with a click at ♩=60 and ♩=40.",
+      "tr": "Dizi Re3 Fa♯3 La3 | Re4 La3 | Si3 La3 Fa♯3 | Mi3 Re3 | Fa♯3 Sol3 La3 | Si3 Do♯4 Re4 | Do♯4 La3 Fa♯3 | Re3, 3/4'te klikle; ♩=60 ve ♩=40."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "M"
+    ],
+    "engineSteps": [
+      "A2",
+      "A3"
+    ],
+    "task": {
+      "en": "Name the two sharps in the key signature and count one bar aloud first. Then play the eight bars from the staff in 3/4 with the click. Start at ♩=50 and move up in steps of 5 to ♩=60.",
+      "tr": "Önce donanımdaki iki diyezi söyle ve bir ölçüyü yüksek sesle say. Sonra sekiz ölçüyü porteden 3/4'te klikle çal. ♩=50'den başla, 5'er adımla ♩=60'a çık."
+    },
+    "sequence": "3/4: D3:q F♯3:q A3:q | D4:h A3:q | B3:q A3:q F♯3:q | E3:h D3:q | F♯3:q G3:q A3:q | B3:q C♯4:q D4:q | C♯4:q A3:q F♯3:q | D3:h.",
+    "tempo": {
+      "open": 50,
+      "target": 60
+    },
+    "pass": {
+      "levelDefault": true
+    }
+  },
+  "fallback": "selfCheck",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note: F or C without the sharp.",
+        "tr": "Farklı nota: diyezsiz Fa ya da Do."
+      },
+      "fix": {
+        "en": "Before you play, point at every F and C on the staff and say it as F♯ or C♯. Then play the line again.",
+        "tr": "Çalmadan önce porte üzerindeki her Fa ve Do'yu göster ve Fa♯ ya da Do♯ diye söyle. Sonra dizeyi yeniden çal."
+      }
+    },
+    {
+      "error": {
+        "en": "Correct note, but late.",
+        "tr": "Doğru nota, ama geç."
+      },
+      "fix": {
+        "en": "Late after the half notes in bars 2 and 4. Count 1-2 over the held note and play the quarter note on 3.",
+        "tr": "2. ve 4. ölçüdeki ikiliklerden sonra geç. Tutulan notanın üstünde 1-2 say ve dörtlüğü 3'te çal."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Play only bars 1–4 until they are steady, then bars 5–8, then join them.",
+    "tr": "Önce yalnız 1–4. ölçüleri oturana kadar çal, sonra 5–8. ölçüleri, sonra birleştir."
+  },
+  "minutes": 12,
+  "expertPending": true
+}

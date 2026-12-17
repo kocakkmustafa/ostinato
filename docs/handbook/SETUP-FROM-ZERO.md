@@ -78,14 +78,14 @@ The pinned Flutter is 3.47.9. The trial (below) ran with Flutter 3.47.5, not the
     ```
     It sets `core.hooksPath` to `tools/git-hooks` and makes each commit run `tools/run_gates.sh --set fast`; the only documented bypass is `SKIP_PRE_COMMIT_GATE=1` for emergencies (`tool/install_hooks.sh:3-5`, `tools/git-hooks/pre-commit:9-13`; `AGENTS.md` forbids `--no-verify`). Expected: `core.hooksPath -> tools/git-hooks`.
 
-11. Rust checks, only if you change `rust/` (CI job `rust-r0`, `checks.yml:449-456`).
+11. Rust checks, only if you change `rust/` (CI job `rust-r0-check`, `checks.yml:614-625`).
     ```
     cd rust
     cargo fmt --check
     cargo clippy --locked --workspace --all-targets -- -D warnings
     cargo test --locked --workspace
     ```
-    `cargo deny` also runs in CI (`checks.yml:456`); installing it locally is not described in the repo. The `rust-r0` job runs more than this (`checks.yml:418-544`): the Rust toolchain install (`:442`), the Pose model fetch (`:473`), `flutter pub get --enforce-lockfile` (`:484`), the Dart-to-Rust smoke test `flutter test test/rust_smoke_test.dart` (`:494`), the parity tests `flutter test test/rust_parity` (`:498`), the golden-vector report `dart run tool/rust_parity_export.dart --check rust/parity/golden --report` (`:501`), the `ostinato_parity` measure test and the R2 reports for fft, yin, gate and aligner (`cargo test --locked -p ostinato_parity --test <measure|r2_fft|r2_yin|r2_gate|r2_aligner>`, `:506-524`), installing `cargo-llvm-cov` 0.9.2 (`:526-538`) and the parity-crate line coverage floor of 90 percent (`:540-544`). None of these extra steps were run in the trial.
+    `cargo deny` also runs in CI (`checks.yml:625`); installing it locally is not described in the repo. The `rust-r0-check` and `rust-r0-cov` jobs run more than this (`checks.yml:583-729`): the Rust toolchain install (`:608`), the Pose model fetch (`:641`), `flutter pub get --enforce-lockfile` (`:649`), the Dart-to-Rust smoke test `flutter test test/rust_smoke_test.dart` (`:660`), the parity tests `flutter test test/rust_parity` (`:664`), the golden-vector report `dart run tool/rust_parity_export.dart --check rust/parity/golden --report` (`:669`), the `ostinato_parity` measure test and the R2 reports for fft, yin, gate and aligner (`cargo test --locked -p ostinato_parity --test <measure|r2_fft|r2_yin|r2_gate|r2_aligner>`, `:673-689`), installing `cargo-llvm-cov` 0.9.2 (`:711-723`) and the parity-crate line coverage floor of 90 percent (`:725-729`). None of these extra steps were run in the trial.
 
 ## Common failures (from what the repo documents)
 

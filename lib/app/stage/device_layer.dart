@@ -196,7 +196,7 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
       child: Text(
         text,
         key: Key(key),
-        style: hankenText(size: 15, weight: FontWeight.w500),
+        style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w500),
       ),
     ),
   );
@@ -232,7 +232,7 @@ class _DeviceLayerState extends State<DeviceLayer> with WidgetsBindingObserver {
                     Expanded(
                       child: Text(
                         label,
-                        style: hankenText(size: 15, weight: FontWeight.w500),
+                        style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w500),
                       ),
                     ),
                     if (hint != null) ...<Widget>[

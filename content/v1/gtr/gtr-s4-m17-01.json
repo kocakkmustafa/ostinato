@@ -61,7 +61,7 @@
   },
   "fallback": "selfCheck",
   "safety": ["Ç", "G1"],
-  "prerequisites": [],
+  "prerequisites": ["gtr-s4-m16-11"],
   "selfCheck": [
     { "en": "I moved one fret for B3–C4 and F♯4–G4, two frets everywhere else.", "tr": "Si3–Do4 ve Fa♯4–Sol4 için bir perde, diğerlerinde iki perde ilerledim." },
     { "en": "I can say the formula W-W-H-W-W-W-H without looking.", "tr": "T-T-Y-T-T-T-Y formülünü bakmadan söyleyebiliyorum." },

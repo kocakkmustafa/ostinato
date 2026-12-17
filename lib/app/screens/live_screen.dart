@@ -300,7 +300,12 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.smPlus,
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.xlMinus,
+          ),
           child: Column(
             children: <Widget>[
               Row(
@@ -328,16 +333,16 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: hankenText(
-                            size: 13.5,
+                            size: OstinatoType.smallPlus,
                             weight: FontWeight.w500,
                           ),
                         ),
-                        const SizedBox(height: 3),
+                        const SizedBox(height: OstinatoSpace.hairPlus),
                         Text(_clock(), style: monoText()),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 48, height: 48),
+                  const SizedBox(width: OstinatoSize.touch, height: OstinatoSize.touch),
                 ],
               ),
               const SizedBox(height: OstinatoSpace.md),
@@ -429,7 +434,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
             _defaultCueTreatment == CueTreatment.ambient &&
             _state is Measuring)
           Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.only(bottom: OstinatoSpace.smPlus),
             child: _CueBLine(
               inBand: (_state as Measuring).inBand,
               // B: kesintisiz, cooldown'suz (tasarımın kendi şartı — "no
@@ -455,7 +460,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
               minimumSize: const Size.fromHeight(52),
               side: BorderSide(color: p.controlBorder),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(17),
+                borderRadius: BorderRadius.circular(OstinatoRadius.lgNudge),
               ),
             ),
             child: Text(
@@ -464,7 +469,10 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                 'Stop and see the summary',
                 'Durdur ve özeti gör',
               ),
-              style: hankenText(size: 15, weight: FontWeight.w500),
+              style: hankenText(
+                size: OstinatoType.bodyPlus,
+                weight: FontWeight.w500,
+              ),
             ),
           ),
       ],
@@ -526,7 +534,7 @@ class _MeasuringFigure extends StatelessWidget {
                     '${appDecimal(context, state.trunkTiltDeg.abs(), 1)}°',
                     key: const Key('live-tilt-label'),
                     style: monoText(
-                      size: 15,
+                      size: OstinatoType.bodyPlus,
                       color: OstinatoPalette.of(context).ink,
                     ),
                   ),
@@ -583,7 +591,7 @@ class _BlindNotice extends StatelessWidget {
           child: Text(
             '?',
             style: hankenText(
-              size: 20,
+              size: OstinatoType.titlePlus,
               color: OstinatoPalette.of(context).textFaint,
             ),
           ),
@@ -597,7 +605,7 @@ class _BlindNotice extends StatelessWidget {
           ),
           style: hankenText(size: 21, weight: FontWeight.w500),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: OstinatoSpace.smPlus),
         Text(
           localized(
             context,
@@ -606,7 +614,7 @@ class _BlindNotice extends StatelessWidget {
           ),
           textAlign: TextAlign.center,
           style: hankenText(
-            size: 14.5,
+            size: OstinatoType.bodyNudge,
             height: 1.55,
             color: OstinatoPalette.of(context).textBody,
           ),
@@ -634,9 +642,13 @@ class _CueAPanel extends StatelessWidget {
         const SizedBox(height: OstinatoSpace.sm),
         Text(
           text,
-          style: hankenText(size: 17, weight: FontWeight.w500, height: 1.35),
+          style: hankenText(
+            size: OstinatoType.leadPlus,
+            weight: FontWeight.w500,
+            height: 1.35,
+          ),
         ),
-        const SizedBox(height: 7),
+        const SizedBox(height: OstinatoSpace.smMinus),
         Text(
           localized(
             context,
@@ -644,7 +656,7 @@ class _CueAPanel extends StatelessWidget {
             'Bu bir düzeltme önerisi değil. Ne yapman gerektiğine dair eğitmen verimiz yok; yalnızca ölçtüğümüzü gösteriyoruz.',
           ),
           style: hankenText(
-            size: 12.5,
+            size: OstinatoType.captionPlus,
             color: OstinatoPalette.of(context).textMuted,
           ),
         ),
@@ -674,7 +686,7 @@ class _CueBLine extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       key: const Key('observation-cue'),
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
+      padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.lgMinus, vertical: OstinatoSpace.mdNudge),
       decoration: BoxDecoration(
         color: OstinatoPalette.of(context).controlSurface,
         borderRadius: BorderRadius.circular(OstinatoRadius.lg),
@@ -684,7 +696,7 @@ class _CueBLine extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.only(top: 6),
+            padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
             child: Container(
               width: 7,
               height: 7,
@@ -694,7 +706,7 @@ class _CueBLine extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 11),
+          const SizedBox(width: OstinatoSpace.mdMinus),
           Expanded(
             child: Text(
               text ??
@@ -806,7 +818,7 @@ class _NoticeCard extends StatelessWidget {
           key: Key(key),
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Text(title, style: hankenText(size: 19, weight: FontWeight.w500)),
+            Text(title, style: hankenText(size: OstinatoType.titleNudge, weight: FontWeight.w500)),
             const SizedBox(height: OstinatoSpace.sm),
             Text(
               body,
@@ -817,7 +829,7 @@ class _NoticeCard extends StatelessWidget {
               ),
             ),
             if (action != null) ...<Widget>[
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               FilledButton(
                 key: const Key('notice-action'),
                 onPressed: onAction,

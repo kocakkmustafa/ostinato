@@ -1,0 +1,106 @@
+{
+  "id": "gtr-s3-m12-13",
+  "title": {
+    "en": "Pinch over alternating bass",
+    "tr": "Değişen bas üstünde çimdik"
+  },
+  "goal": {
+    "en": "Plays a pinch on beats 1 and 3 while the thumb alternates root and fifth on C and G at ♩=60.",
+    "tr": "C ve G üzerinde başparmak kök ile beşliyi değiştirirken 1. ve 3. vuruşta çimdik çalar, ♩=60'ta."
+  },
+  "explanation": [
+    {
+      "en": "This exercise joins two skills of this module: the pinch and the alternating bass.",
+      "tr": "Bu alıştırma modülün iki becerisini birleştirir: çimdik ve değişen bas."
+    },
+    {
+      "en": "Beats 1 and 3 are pinches: the bass note and string 1 together. The bass goes root first, then fifth.",
+      "tr": "1. ve 3. vuruşlar çimdiktir: bas nota ve 1. tel birlikte. Bas önce kökü, sonra beşliyi çalar."
+    },
+    {
+      "en": "On C the pinches are C3 with E4 and G2 with E4. On G they are G2 with G4 and D3 with G4.",
+      "tr": "C'de çimdikler Do3 ile Mi4 ve Sol2 ile Mi4'tür. G'de Sol2 ile Sol4 ve Re3 ile Sol4'tür."
+    },
+    {
+      "en": "On beats 2 and 4, i plays one string of the chord: G3 on C and B3 on G.",
+      "tr": "2. ve 4. vuruşta i akorun bir telini çalar: C'de Sol3, G'de Si3."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [
+      "S",
+      "KL"
+    ],
+    "brief": {
+      "en": "Pinch, i, pinch, i in quarter notes, two bars of C and two bars of G, with a click at ♩=60 and ♩=40.",
+      "tr": "Dörtlüklerle çimdik, i, çimdik, i; iki ölçü C ve iki ölçü G, ♩=60 ve ♩=40'ta klikle."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "M"
+    ],
+    "engineSteps": [
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "task": {
+      "en": "Play the four bars in quarter notes with the click: a pinch on beats 1 and 3 (root and string 1, then fifth and string 1) and i on beats 2 and 4. Two bars of C, then two bars of G. Start at ♩=50 and move up to ♩=60. A slash in the line marks two notes plucked together.",
+      "tr": "Dört ölçüyü klikle dörtlük çal: 1. ve 3. vuruşta çimdik (kök ve 1. tel, sonra beşli ve 1. tel), 2. ve 4. vuruşta i. İki ölçü C, sonra iki ölçü G. ♩=50'de başla, ♩=60'a çık. Dizideki eğik çizgi birlikte çekilen iki notayı gösterir."
+    },
+    "sequence": "C3/E4 G3 G2/E4 G3 | C3/E4 G3 G2/E4 G3 | G2/G4 B3 D3/G4 B3 | G2/G4 B3 D3/G4 B3",
+    "tempo": {
+      "open": 50,
+      "target": 60
+    },
+    "pass": {
+      "levelDefault": true
+    }
+  },
+  "fallback": "selfCheck",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different note, a fourth high.",
+        "tr": "Farklı nota, bir dörtlü yüksek."
+      },
+      "fix": {
+        "en": "On C, the fifth was picked on the root's string. Say the string of each bass note and practise the thumb path alone before adding string 1.",
+        "tr": "C'de beşli kökün telinde çekildi. Her bas notasının telini söyle ve 1. teli eklemeden önce yalnız başparmak yolunu çalış."
+      }
+    },
+    {
+      "error": {
+        "en": "Correct, but late.",
+        "tr": "Doğru, ama geç."
+      },
+      "fix": {
+        "en": "The pinch on beat 3 comes late after the thumb jumps to the fifth. Move the thumb right after beat 2 and keep a over string 1.",
+        "tr": "Başparmak beşliye atladıktan sonra 3. vuruştaki çimdik geç geliyor. Başparmağı 2. vuruştan hemen sonra taşı ve a'yı 1. telin üstünde tut."
+      }
+    },
+    {
+      "error": {
+        "en": "Couldn't hear.",
+        "tr": "Duyamadım."
+      },
+      "fix": {
+        "en": "Pluck a little firmer and keep the phone close to the guitar.",
+        "tr": "Biraz daha net çek ve telefonu gitara yakın tut."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Play the thumb notes alone at ♩=50 first, then add string 1 and i.",
+    "tr": "Önce yalnız başparmak notalarını ♩=50'de çal, sonra 1. teli ve i'yi ekle."
+  },
+  "minutes": 12,
+  "expertPending": true
+}

@@ -239,11 +239,11 @@ class DrillScreenState extends State<DrillScreen> {
           ),
         ),
         if (q.sound != null) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: OstinatoSpace.mdPlus),
           _sounds(context, q),
         ],
         if (q.staff case final staff?) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: OstinatoSpace.mdPlus),
           Semantics(
             label: uiText(
               context,
@@ -278,7 +278,7 @@ class DrillScreenState extends State<DrillScreen> {
           ),
         ],
         if (q.finger case final finger?) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: OstinatoSpace.mdPlus),
           Center(
             child: SizedBox(
               width: 200,
@@ -291,7 +291,7 @@ class DrillScreenState extends State<DrillScreen> {
           ),
         ],
         if (q.keys.isNotEmpty) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: OstinatoSpace.mdPlus),
           AspectRatio(
             aspectRatio: 3.4,
             child: CustomPaint(
@@ -301,7 +301,7 @@ class DrillScreenState extends State<DrillScreen> {
           ),
         ],
         if (q.fretWindow case final window?) ...[
-          const SizedBox(height: 14),
+          const SizedBox(height: OstinatoSpace.mdPlus),
           AspectRatio(
             aspectRatio: 2.6,
             child: CustomPaint(
@@ -385,7 +385,10 @@ class DrillScreenState extends State<DrillScreen> {
       key: Key('drill-option-$i'),
       style: OutlinedButton.styleFrom(
         alignment: AlignmentDirectional.centerStart,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+        padding: const EdgeInsets.symmetric(
+          horizontal: OstinatoSpace.mdPlus,
+          vertical: OstinatoSpace.mdPlus,
+        ),
         side: border == null ? null : BorderSide(color: border, width: 2),
         // Answered options stay readable: the result is shown on them.
         disabledForegroundColor: palette.textBody,
@@ -397,7 +400,7 @@ class DrillScreenState extends State<DrillScreen> {
             child: Text(
               _label(context, q, q.options[i]),
               style: hankenText(
-                size: 15,
+                size: OstinatoType.bodyPlus,
                 color: answered && !isExpected && !isChosen
                     ? palette.textMuted
                     : palette.textBody,
@@ -422,9 +425,12 @@ class DrillScreenState extends State<DrillScreen> {
       children: [
         Text(
           uiText(context, DrillCopy.resultTitle),
-          style: hankenText(size: 20, weight: FontWeight.w600),
+          style: hankenText(
+            size: OstinatoType.titlePlus,
+            weight: FontWeight.w600,
+          ),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: OstinatoSpace.smPlus),
         Text(
           uiText(
             context,
@@ -432,7 +438,7 @@ class DrillScreenState extends State<DrillScreen> {
             values: {'v0': _s.matched, 'v1': _s.total, 'v2': _s.needed},
           ),
           key: const Key('drill-score'),
-          style: hankenText(size: 15, height: 1.4),
+          style: hankenText(size: OstinatoType.bodyPlus, height: 1.4),
         ),
         const SizedBox(height: OstinatoSpace.sm),
         Text(
@@ -854,7 +860,7 @@ class _DictationInputState extends State<DictationInput> {
               ),
             ),
           ),
-        const SizedBox(height: 6),
+        const SizedBox(height: OstinatoSpace.xsPlus),
         Text(
           _rhythm
               ? uiText(
@@ -877,7 +883,7 @@ class _DictationInputState extends State<DictationInput> {
           key: const Key('drill-written-count'),
           style: muted,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: OstinatoSpace.smPlus),
         Wrap(
           spacing: 8,
           runSpacing: 8,
@@ -896,7 +902,7 @@ class _DictationInputState extends State<DictationInput> {
               ),
           ],
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: OstinatoSpace.smPlus),
         Row(
           children: [
             TextButton(

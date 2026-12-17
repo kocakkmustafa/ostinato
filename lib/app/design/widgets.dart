@@ -26,7 +26,7 @@ class GlassCard extends StatelessWidget {
     super.key,
     required this.child,
     this.gradientColors,
-    this.padding = const EdgeInsets.all(18),
+    this.padding = const EdgeInsets.all(OstinatoSpace.lgPlus),
     this.borderRadius = 22,
   });
 
@@ -278,7 +278,7 @@ class HorizontalBandTrack extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: OstinatoPalette.of(context).controlSurface,
-                    borderRadius: BorderRadius.circular(7),
+                    borderRadius: BorderRadius.circular(OstinatoRadius.smMinus),
                     border: Border.all(
                       color: OstinatoPalette.of(context).controlBorder,
                     ),
@@ -293,7 +293,7 @@ class HorizontalBandTrack extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: color.withValues(alpha: .75),
-                    borderRadius: BorderRadius.circular(7),
+                    borderRadius: BorderRadius.circular(OstinatoRadius.smMinus),
                   ),
                 ),
               ),
@@ -346,8 +346,8 @@ class GlassIconButton extends StatelessWidget {
     return FocusRing(
       borderRadius: OstinatoRadius.all(OstinatoRadius.lg),
       child: SizedBox(
-        width: 48,
-        height: 48,
+        width: OstinatoSize.touch,
+        height: OstinatoSize.touch,
         child: Tooltip(
           message: label,
           excludeFromSemantics: true,
@@ -386,7 +386,7 @@ class GlassIconButton extends StatelessWidget {
                     child: Text(
                       glyph,
                       style: hankenText(
-                        size: 17,
+                        size: OstinatoType.leadPlus,
                         color: onTap == null
                             ? OstinatoPalette.of(context).disabledForeground
                             : OstinatoPalette.of(context).inkSoft,
@@ -619,7 +619,7 @@ class PrimaryButton extends StatelessWidget {
             ).disabledForeground,
             padding: const EdgeInsets.symmetric(vertical: 17),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(OstinatoRadius.lgNudge),
             ),
           ).copyWith(
             side: WidgetStateProperty.resolveWith(

@@ -34,10 +34,10 @@ class NoteObservationCard extends StatelessWidget {
           ),
           style: hankenText(size: OstinatoType.title, weight: FontWeight.w600),
         ),
-        const SizedBox(height: 7),
+        const SizedBox(height: OstinatoSpace.smMinus),
         Text(
           uiText(context, V1HomeCopy.noteToolBody),
-          style: hankenText(size: 12.5, height: 1.5),
+          style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
         ),
         TextButton.icon(
           key: const Key('guitar-note-observation-entry'),
@@ -94,10 +94,10 @@ class MeasuredPracticeCard extends StatelessWidget {
               weight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 7),
+          const SizedBox(height: OstinatoSpace.smMinus),
           Text(
             uiText(context, V1HomeCopy.measuredBody),
-            style: hankenText(size: 12.5, height: 1.5),
+            style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
           ),
           TextButton.icon(
             key: const Key('guitar-measured-practice-entry'),

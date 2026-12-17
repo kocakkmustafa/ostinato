@@ -37,7 +37,12 @@ class LessonScoredScreenRoute extends StatelessWidget {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.xxl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -46,23 +51,23 @@ class LessonScoredScreenRoute extends StatelessWidget {
                 semanticLabel: localized(context, 'Back', 'Geri'),
                 onTap: () => Navigator.of(context).pop(),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: OstinatoSpace.xlMid),
               Text(
                 catalogName(context, lesson.id, lesson.displayName),
                 key: const Key('state-lesson-scored'),
                 style: hankenText(
-                  size: 27,
+                  size: OstinatoType.headingPlus,
                   weight: FontWeight.w600,
                   height: 1.15,
                 ),
               ),
-              const SizedBox(height: 11),
+              const SizedBox(height: OstinatoSpace.mdMinus),
               Text(
                 '${lessonMetadata(context, lesson.minutes, lesson.focus)} '
                 '· ${catalogUpperName(context, discipline.id, discipline.displayName)}',
                 style: monoText(),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: OstinatoSpace.xlMinus),
               if (!isGuide && contract != null) ...<Widget>[
                 GlassCard(
                   child: Column(
@@ -76,7 +81,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                         ),
                         color: hue.ink,
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: OstinatoSpace.xsPlus),
                       Center(
                         child: SizedBox(
                           width: 200,
@@ -95,7 +100,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: OstinatoSpace.xsPlus),
                       Text(
                         localized(
                           context,
@@ -116,7 +121,10 @@ class LessonScoredScreenRoute extends StatelessWidget {
                             "v5": AppDecimal(contract.cueThresholdDeg, 1),
                           },
                         ),
-                        style: hankenText(size: 13.5, height: 1.55),
+                        style: hankenText(
+                          size: OstinatoType.smallPlus,
+                          height: 1.55,
+                        ),
                       ),
                       const SizedBox(height: OstinatoSpace.sm),
                       // DÜZELTME-2 (O-099, koordinatör hükmü 2026-08-12):
@@ -139,7 +147,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                               'olmadığı için çene konumunuz okunmaz.',
                         ),
                         style: hankenText(
-                          size: 12.5,
+                          size: OstinatoType.captionPlus,
                           color: OstinatoPalette.of(context).textMuted,
                         ),
                       ),
@@ -178,12 +186,12 @@ class LessonScoredScreenRoute extends StatelessWidget {
               ],
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
+                  horizontal: OstinatoSpace.lgPlus,
                   vertical: OstinatoSpace.lg,
                 ),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,
-                  borderRadius: BorderRadius.circular(18),
+                  borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
                   border: Border.all(
                     color: OstinatoPalette.of(context).glassBorder,
                   ),
@@ -207,12 +215,15 @@ class LessonScoredScreenRoute extends StatelessWidget {
                               'A setup check runs first: your frame and the light. Measuring does not begin until both pass.',
                               'Önce kadraj ve ışık denetlenir. İkisi de uygun olmadan ölçüm başlamaz.',
                             ),
-                      style: hankenText(size: 13.5, height: 1.55),
+                      style: hankenText(
+                        size: OstinatoType.smallPlus,
+                        height: 1.55,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: OstinatoSpace.xlMinus),
               PrimaryButton(
                 label: isGuide
                     ? localized(context, 'Continue', 'Devam et')

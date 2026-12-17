@@ -326,7 +326,7 @@ class ToolShelf extends StatelessWidget {
           for (final i in GhostItem.values)
             if (GhostPolicy.itemsFor(g.level).contains(i))
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
+                padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hair),
                 child: Text(
                   uiText(context, _itemCopy(i)),
                   key: Key('ghost-item-${i.name}'),
@@ -335,7 +335,7 @@ class ToolShelf extends StatelessWidget {
               ),
           if (GhostPolicy.itemsFor(g.level).isEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
+              padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hair),
               child: Text(
                 uiText(context, GhostLevelCopy.noExtraHelp),
                 key: const Key('ghost-item-none'),
@@ -344,21 +344,24 @@ class ToolShelf extends StatelessWidget {
             ),
           if (g.lastRun == GhostLastRun.notMeasured)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
               child: Text(
                 uiText(context, GhostLevelCopy.notMeasured),
                 key: const Key('ghost-last-run'),
-                style: hankenText(size: 12.5),
+                style: hankenText(size: OstinatoType.captionPlus),
               ),
             ),
           if (next != null)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
               child: Text(
                 '${uiText(context, GhostLevelCopy.suggestion)}: '
                 '${uiText(context, _levelCopy(next))}',
                 key: const Key('ghost-suggestion'),
-                style: hankenText(size: 12.5, weight: FontWeight.w600),
+                style: hankenText(
+                  size: OstinatoType.captionPlus,
+                  weight: FontWeight.w600,
+                ),
               ),
             ),
         ],

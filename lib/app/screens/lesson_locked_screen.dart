@@ -29,7 +29,12 @@ class LessonLockedScreenRoute extends StatelessWidget {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.xxl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -38,11 +43,11 @@ class LessonLockedScreenRoute extends StatelessWidget {
                 semanticLabel: localized(context, 'Back', 'Geri'),
                 onTap: () => Navigator.of(context).pop(),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: OstinatoSpace.xlMid),
               Container(
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 5,
+                  horizontal: OstinatoSpace.smPlus,
+                  vertical: OstinatoSpace.xsNudge,
                 ),
                 decoration: BoxDecoration(
                   color: OstinatoPalette.of(context).controlSurface,
@@ -54,22 +59,22 @@ class LessonLockedScreenRoute extends StatelessWidget {
                   style: monoText(color: OstinatoPalette.of(context).textMuted),
                 ),
               ),
-              const SizedBox(height: 13),
+              const SizedBox(height: OstinatoSpace.mdNudge),
               Text(
                 catalogName(context, lesson.id, lesson.displayName),
                 style: hankenText(
-                  size: 27,
+                  size: OstinatoType.headingPlus,
                   weight: FontWeight.w600,
                   height: 1.15,
                 ),
               ),
-              const SizedBox(height: 11),
+              const SizedBox(height: OstinatoSpace.mdMinus),
               Text(
                 '${lessonMetadata(context, lesson.minutes, lesson.focus)} '
                 '· ${catalogUpperName(context, discipline.id, discipline.displayName)}',
                 style: monoText(),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: OstinatoSpace.xlMinus),
               GlassCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,10 +107,10 @@ class LessonLockedScreenRoute extends StatelessWidget {
               if ((lesson.unblockedBy ?? '').trim().isNotEmpty) ...<Widget>[
                 const SizedBox(height: OstinatoSpace.lg),
                 Container(
-                  padding: const EdgeInsets.all(18),
+                  padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
                   decoration: BoxDecoration(
                     gradient: hue.softGradient,
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
                     border: Border.all(
                       color: OstinatoPalette.of(context).glassBorder,
                     ),
@@ -121,7 +126,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                         ),
                         color: hue.ink,
                       ),
-                      const SizedBox(height: 9),
+                      const SizedBox(height: OstinatoSpace.smNudge),
                       Text(
                         catalogCopy(
                           context,
@@ -129,7 +134,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                           lesson.unblockedBy!,
                         ),
                         key: const Key('locked-what-would-open-it'),
-                        style: hankenText(size: 14.5, height: 1.55),
+                        style: hankenText(size: OstinatoType.bodyNudge, height: 1.55),
                       ),
                     ],
                   ),
@@ -143,11 +148,11 @@ class LessonLockedScreenRoute extends StatelessWidget {
                   'Bu dersi kendi başına açabileceğin bir işlem yok. Gerekli ölçüm doğrulandığında açılacak ve değişikliği burada göreceksin.',
                 ),
                 style: hankenText(
-                  size: 12.5,
+                  size: OstinatoType.captionPlus,
                   color: OstinatoPalette.of(context).textFaint,
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               OutlinedButton(
                 onPressed: () => Navigator.of(context).pop(),
                 style: OutlinedButton.styleFrom(
@@ -156,12 +161,15 @@ class LessonLockedScreenRoute extends StatelessWidget {
                     color: OstinatoPalette.of(context).controlBorder,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(17),
+                    borderRadius: BorderRadius.circular(OstinatoRadius.lgNudge),
                   ),
                 ),
                 child: Text(
                   '${localized(context, 'Back to', 'Geri dön:')} ${catalogName(context, discipline.courses.first.id, discipline.courses.first.displayName)}',
-                  style: hankenText(size: 15, weight: FontWeight.w500),
+                  style: hankenText(
+                    size: OstinatoType.bodyPlus,
+                    weight: FontWeight.w500,
+                  ),
                 ),
               ),
             ],

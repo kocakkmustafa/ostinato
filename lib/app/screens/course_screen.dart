@@ -60,7 +60,12 @@ class CourseScreenRoute extends StatelessWidget {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.xxl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -69,7 +74,7 @@ class CourseScreenRoute extends StatelessWidget {
                 semanticLabel: localized(context, 'Back', 'Geri'),
                 onTap: () => Navigator.of(context).pop(),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: OstinatoSpace.xlMid),
               Text(
                 catalogUpperName(
                   context,
@@ -78,7 +83,7 @@ class CourseScreenRoute extends StatelessWidget {
                 ),
                 style: monoText(color: hue.ink),
               ),
-              const SizedBox(height: 9),
+              const SizedBox(height: OstinatoSpace.smNudge),
               // Store review 2026-11-02 (screen 40): the heading is the
               // course's short title; its long description follows as body.
               Text(
@@ -90,12 +95,12 @@ class CourseScreenRoute extends StatelessWidget {
                   height: 1.1,
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: OstinatoSpace.smPlus),
               Text(
                 catalogGoal(context, course.id, course.goal),
                 key: const Key('course-goal'),
                 style: hankenText(
-                  size: 14.5,
+                  size: OstinatoType.bodyNudge,
                   height: 1.45,
                   color: OstinatoPalette.of(context).textBody,
                 ),
@@ -110,10 +115,10 @@ class CourseScreenRoute extends StatelessWidget {
                 ),
                 style: monoText(),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: OstinatoSpace.xlMid),
               for (final Lesson l in course.lessons)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.only(bottom: OstinatoSpace.smPlus),
                   child: _LessonRow(
                     discipline: discipline,
                     lesson: l,
@@ -191,7 +196,7 @@ class _LessonRow extends StatelessWidget {
       color: Colors.transparent,
       child: NavCardInkWell(
         key: Key('lesson-${lesson.id}'),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
         onTap: () {
           final Widget screen = lessonScreenFor(
             discipline: discipline,
@@ -205,10 +210,10 @@ class _LessonRow extends StatelessWidget {
         child: Ink(
           padding: const EdgeInsets.symmetric(
             horizontal: OstinatoSpace.lg,
-            vertical: 15,
+            vertical: OstinatoSpace.lgMinus,
           ),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
             color: bg,
             border: Border.all(color: OstinatoPalette.of(context).glassBorder),
           ),
@@ -225,20 +230,20 @@ class _LessonRow extends StatelessWidget {
                     catalogName(context, lesson.id, lesson.displayName),
                     style: hankenText(size: 15.5, weight: FontWeight.w500),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: OstinatoSpace.xsPlus),
                   Text(
                     lessonMetadata(context, lesson.minutes, lesson.focus),
                     style: monoText(),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: OstinatoSpace.smPlus),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
+                      horizontal: OstinatoSpace.smNudge,
                       vertical: OstinatoSpace.xs,
                     ),
                     decoration: BoxDecoration(
                       color: chipBg,
-                      borderRadius: BorderRadius.circular(7),
+                      borderRadius: BorderRadius.circular(OstinatoRadius.smMinus),
                     ),
                     child: Text(
                       switch (lesson.kind) {
@@ -273,11 +278,11 @@ class _LessonRow extends StatelessWidget {
                 ],
               ),
               if (firstSentence.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 7),
+                const SizedBox(height: OstinatoSpace.smMinus),
                 RichText(
                   text: TextSpan(
                     style: hankenText(
-                      size: 12.5,
+                      size: OstinatoType.captionPlus,
                       color: OstinatoPalette.of(context).textMuted,
                     ),
                     children: <InlineSpan>[
@@ -288,7 +293,10 @@ class _LessonRow extends StatelessWidget {
                           'Read why ›',
                           'Nedenini oku ›',
                         ),
-                        style: hankenText(size: 12.5, color: hue.ink),
+                        style: hankenText(
+                          size: OstinatoType.captionPlus,
+                          color: hue.ink,
+                        ),
                       ),
                     ],
                   ),

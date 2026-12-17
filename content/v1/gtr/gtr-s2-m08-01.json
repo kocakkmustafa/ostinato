@@ -43,7 +43,7 @@
   },
   "fallback": "selfCheck",
   "safety": ["Ç", "G1"],
-  "prerequisites": [],
+  "prerequisites": ["gtr-s2-m07-10"],
   "selfCheck": [
     { "en": "Each note rang without buzzing.", "tr": "Her nota vızıltısız çaldı." },
     { "en": "Each finger stayed on its own fret.", "tr": "Her parmak kendi perdesinde kaldı." },

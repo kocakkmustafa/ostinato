@@ -336,15 +336,18 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     final lesson = _l.lesson;
     final tempo = lesson.practice.tempo;
     final done = _check != null;
-    final heading = hankenText(size: 15, weight: FontWeight.w600);
-    final body = hankenText(size: 13.5, height: 1.45);
+    final heading = hankenText(
+      size: OstinatoType.bodyPlus,
+      weight: FontWeight.w600,
+    );
+    final body = hankenText(size: OstinatoType.smallPlus, height: 1.45);
     Widget section(String title, List<Widget> children) => Padding(
       padding: const EdgeInsets.only(top: OstinatoSpace.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title, style: heading),
-          const SizedBox(height: 6),
+          const SizedBox(height: OstinatoSpace.xsPlus),
           ...children,
         ],
       ),
@@ -356,9 +359,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
             OstinatoSpace.lg,
-            10,
+            OstinatoSpace.smPlus,
             OstinatoSpace.lg,
-            32,
+            OstinatoSpace.xxlMinus,
           ),
           children: [
             Row(
@@ -372,7 +375,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 Expanded(
                   child: Text(
                     lesson.title.of(context),
-                    style: hankenText(size: 20, weight: FontWeight.w600),
+                    style: hankenText(
+                      size: OstinatoType.titlePlus,
+                      weight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -394,7 +400,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
             const SizedBox(height: OstinatoSpace.md),
             GlassCard(
               key: const Key('v1-reader-banner'),
-              padding: const EdgeInsets.all(14),
+              padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -412,12 +418,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                     style: body,
                   ),
                   if (_reason != null) ...[
-                    const SizedBox(height: 6),
+                    const SizedBox(height: OstinatoSpace.xsPlus),
                     Text(
                       uiText(context, _reason!),
                       key: const Key('v1-reader-reason'),
                       style: hankenText(
-                        size: 12.5,
+                        size: OstinatoType.captionPlus,
                         color: palette.textMuted,
                         height: 1.4,
                       ),
@@ -548,7 +554,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                     uiText(context, V1CourseCopy.readerReferenceSoon),
                     key: const Key('v1-reader-reference'),
                     style: hankenText(
-                      size: 12.5,
+                      size: OstinatoType.captionPlus,
                       color: palette.textMuted,
                       height: 1.4,
                     ),
@@ -563,7 +569,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 padding: const EdgeInsets.only(top: OstinatoSpace.sm),
                 child: Text(
                   uiText(context, V1CourseCopy.readerSaveFailed),
-                  style: hankenText(size: 12.5, color: palette.warnInk),
+                  style: hankenText(
+                    size: OstinatoType.captionPlus,
+                    color: palette.warnInk,
+                  ),
                 ),
               ),
             if (done && widget.hasNextLesson)
@@ -628,7 +637,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         padding: const EdgeInsets.only(top: OstinatoSpace.lg),
         child: Text(
           uiText(context, V1CourseCopy.chipSelfCheckLesson),
-          style: hankenText(size: 15, weight: FontWeight.w600),
+          style: hankenText(
+            size: OstinatoType.bodyPlus,
+            weight: FontWeight.w600,
+          ),
         ),
       ),
       for (var i = 0; i < items.length; i++)
@@ -665,13 +677,19 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         if (!allTicked)
           Text(
             uiText(context, V1CourseCopy.readerTickAll),
-            style: hankenText(size: 12.5, color: palette.textMuted),
+            style: hankenText(
+              size: OstinatoType.captionPlus,
+              color: palette.textMuted,
+            ),
           ),
         if (_cameraDrill && !_drillPassed)
           Text(
             uiText(context, CameraLessonCopy.drillFirst),
             key: const Key('v1-reader-drill-first'),
-            style: hankenText(size: 12.5, color: palette.textMuted),
+            style: hankenText(
+              size: OstinatoType.captionPlus,
+              color: palette.textMuted,
+            ),
           ),
         const SizedBox(height: OstinatoSpace.sm),
         FilledButton(

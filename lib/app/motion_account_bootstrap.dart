@@ -410,27 +410,39 @@ Future<void> _verifyInBackground(
   MotionAccountClient account,
   String userId,
 ) async {
-  try {
-    // Fresh answers are reused; a stale one asks the server and renews it.
-    RecommendedUpdateNotice.consider(await account.membershipStatus());
-  } on Object catch (error) {
-    if (_isDefiniteRefusal(error) && account.currentUser?.id == userId) {
-      // The server answered "no / not you" - that is not "unreachable". The
-      // remembered "active" must not keep opening lessons: forget it, so the
-      // NEXT start takes the path the app had before the cache.
+  // A read that starts with an expired access token can be refused (or fail
+  // verification) while the session refresh lands inside that same read, so one
+  // refusal is not enough to forget a remembered member: ask once more after
+  // the first read has finished, then forget only on a second refusal.
+  for (var attempt = 0; attempt < 2; attempt++) {
+    try {
+      // Fresh answers are reused; a stale one asks the server and renews it.
+      final status = await account.membershipStatus();
+      if (account.currentUser?.id == userId) {
+        RecommendedUpdateNotice.consider(status);
+      }
+      return;
+    } on Object catch (error) {
+      if (account.currentUser?.id != userId) return;
+      // Anything but a definite refusal (offline, server down, timeout, 429):
+      // the remembered answer stands until its seven days end.
+      if (!_isDefiniteRefusal(error)) return;
+      if (attempt == 0) continue;
+      // The server answered "no / not you" twice - that is not "unreachable".
+      // The remembered "active" must not keep opening lessons: forget it, so
+      // the NEXT start takes the path the app had before the cache.
       try {
         await account.clearMembershipCache();
       } on Object {
         // Best effort; the next start asks the server again anyway.
       }
     }
-    // Anything else (offline, server down, timeout): the remembered answer
-    // stands until its seven days end.
   }
 }
 
 /// The failures Core itself never answers from the offline grace: a definite
 /// 401/403, a sign-in that no longer holds, and a response that did not verify.
+/// One of them is asked again before the remembered answer is forgotten.
 bool _isDefiniteRefusal(Object error) =>
     error is AuthException ||
     error is StateError ||
