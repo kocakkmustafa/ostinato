@@ -50,7 +50,7 @@ Platform notes found by that search: store product ids and store links differ (`
 | **Guitar course and practice loop** | | | | | |
 | Guitar course, 258 lessons + 5 level tests (`python3 tool/count_lessons.py`); level 1 free, other levels need membership (`lib/app/course_access.dart:15-18`) | open | same | `content/v1/gtr/`, `lib/app/practice/loop/v1_*`, `lib/app/screens/course_screen.dart` | `test/v1_course_catalog_test.dart`, `test/v1_course_screen_test.dart` | device (purchase proof) |
 | Measured practice loop (microphone, count-in, metronome, result) | open | native audio on both sides | `lib/app/practice/loop/`, `lib/app/audio/` | `test/practice_controls_semantics_test.dart`, `test/practice_progress_corrupt_test.dart` | device |
-| Level tests (part by part) | open | same | `lib/app/test_flow/` | none named in this read; not verified | none |
+| Level tests (part by part) | open | same | `lib/app/test_flow/` | `test/test_flow_test.dart` | none |
 | Listen, try, fix, repeat | closed by flag `ostinatoListenTryFixRepeatOpen` | same | `lib/app/practice/loop/listen_try_fix*.dart` | `test/listen_try_fix_test.dart` | device (recordings), else remove |
 | Ghost screen (fading guides) | closed by flag `ostinatoGhostScreenOpen` | same | `lib/app/practice/loop/ghost_screen*.dart`, `lib/app/stage/ghost_*.dart` | `test/ghost_screen_test.dart`, `test/ux_05g_ghost_policy_test.dart` | device |
 | **Ear course and drills** | | | | | |
@@ -88,3 +88,25 @@ Platform notes found by that search: store product ids and store links differ (`
 | Crash record hooks | partly: built, consent always answers no, sender does nothing (`lib/main.dart:38-45`); no other sender implementation in `lib/` | same (platform name only is added) | `lib/app/crash_report/` | `test/crash_report_test.dart` | secret, live, founder (consent setting needs new strings) |
 | **Recording of own playing** | | | | | |
 | Listen to my own take (off by default, one run, temporary file deleted on leaving) | open as a setting | same | `lib/app/practice/own_recording/` | `test/own_recording_test.dart`, `test/recorder_background_guard_test.dart` | device |
+
+## Contradictions found
+
+Not fixed in this change.
+
+1. A comment in the library screen says the build has no microphone input and no `NSMicrophoneUsageDescription` or `RECORD_AUDIO` (`lib/app/screens/library_screen.dart:147-149`); both exist (`ios/Runner/Info.plist:49`, `android/app/src/main/AndroidManifest.xml:4`) and the measured practice loop uses the microphone.
+2. The ear course comment says "48 lessons + 2 level tests" (`lib/app/ostinato_release_policy.dart:17`); the tree has 65 lessons + 2 tests (`python3 tool/count_lessons.py`).
+3. The policy comment says mirror rehearsals also run in stages 2 and 3 (`lib/app/ostinato_release_policy.dart:26-33`); the rehearsal map has entries for stage 1 and stage 2 only (`lib/app/practice/camera/camera_lesson.dart:46-50`).
+4. Tests and the screen generator cite policy lines that moved: `test/reachable_screens_test.dart:627` says `:84` (first three minutes is at `:91`), `:766` says `:29` (camera lessons is at `:36`), `tools/gen_screen_candidates.py:92` and `test/generated/screen_candidates.json:44` say `:103` (parental consent is at `:118`).
+5. The Settings camera card says live camera posture practice is closed and the course works without a camera (`lib/app/screens/settings_screen.dart:200-204`); once `ostinatoCameraLessonsOpen` opens, the camera lessons make that text incomplete.
+6. `docs/handbook/ARCHITECTURE.md:149` carries a release flag table written at an earlier main; line numbers there may differ from this document.
+7. `docs/operations/PROD-CONFIG-INVENTORY.md:75` and `docs/release/YAYIN-DUZENI.md` say the release command is not in the repo; the policy comments say "store/release builds never pass" the device-day defines (`lib/app/ostinato_release_policy.dart:57-59`). Only the test scan backs that claim; no release command was available to read.
+
+## Not verified
+
+- Nothing was run on a device, in a simulator, or against the live backend. No test was run; test names come from reading the files.
+- Test names for the paid flag value (none pins it), the fake microphone flag (file named, test name not read), terms and privacy links, and the recommended-update banner.
+- Sign-in methods come from reading the pinned Core copy in the local pub cache (`d8d63cc9`); a search for social sign-in calls found none, but Core pages were not read end to end. Purchase restore exists in Core (`motion_membership_page.dart`); its behaviour was not checked.
+- The README claim of 10 posture lessons outside the course count (`README.md:5`) and the claim that the library lists them were not counted.
+- Whether the site text, store listing and app agree (the Scope threshold line) was not compared.
+- Accessibility is covered by widget tests; no screen reader or large-text run on a phone.
+- Network behaviour: the crash path was searched for other senders (none in `lib/`), and `lib/` has no direct HTTP client use; calls through Core's account package were not traced.
