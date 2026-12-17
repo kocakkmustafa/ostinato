@@ -89,7 +89,7 @@ void main() {
   testWidgets('closed drill, D-only: no screen-question task, banner shown', (
     tester,
   ) async {
-    final lesson = all.firstWhere((l) => l.id == 'gtr-s1-m01-10');
+    final lesson = all.firstWhere((l) => l.id == 'gtr-s1-m01-09');
     expect(_closedDrill(lesson) && _onlyD(lesson), isTrue);
     await _open(tester, lesson);
     expect(find.textContaining('Answer 8 questions'), findsNothing);
@@ -129,13 +129,13 @@ void main() {
         l,
   ];
 
-  test('closed-drill lesson sets are pinned (15 D-only, 13 mixed)', () {
-    expect(onlyDClosed, hasLength(15));
+  test('closed-drill lesson sets are pinned (13 D-only, 13 mixed)', () {
+    expect(onlyDClosed, hasLength(13));
     expect(mixedClosed, hasLength(13));
   });
 
   testWidgets(
-    'all 15 closed-drill D-only lessons: no task, no task self-check',
+    'all 13 closed-drill D-only lessons: no task, no task self-check',
     (tester) async {
       for (final lesson in onlyDClosed) {
         await _open(tester, lesson);

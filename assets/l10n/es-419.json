@@ -2257,6 +2257,21 @@
 "214548613967a260":"Relaciona el símbolo de acorde {v0} con su tipo.",
 "085001deec9605d1":"Suspendido (sus)",
 "bc856faede817160":"Séptima dominante",
-"05dd906254089ba2":"Novena añadida (add9)"
+"05dd906254089ba2":"Novena añadida (add9)",
+"ae5a2eb348419188":"Enrollas la cuerda en la clavija. ¿Qué pasa?",
+"a7eeff1ad0bb2702":"Desenrollas la cuerda de la clavija. ¿Qué pasa?",
+"5a84dc2827785bde":"El sonido está muy grave. ¿Qué debe hacer el giro de la clavija?",
+"60d752da3c90e776":"El sonido está muy agudo. ¿Qué debe hacer el giro de la clavija?",
+"a05b9c446686590e":"La cuerda se afloja. ¿Qué pasa?",
+"ec807573f9e7788d":"La cuerda se tensa. ¿Qué pasa?",
+"f8b164c648ae9bbd":"Cuerda más tensa, sonido más agudo",
+"bb0e67e5eeaa1c26":"Cuerda más floja, sonido más grave",
+"a49b3b5733a8d28e":"Hay un 3 en la línea más baja. ¿Es un número de tablatura o un nombre de nota?",
+"a273f789caf29ed1":"Hay una E escrita en el pentagrama. ¿Es un número de tablatura o un nombre de nota?",
+"26fb702c41dce696":"Hay un 0 en una línea de cuerda. ¿Es un número de tablatura o un nombre de nota?",
+"dce00b8f9303c0f0":"Una hoja de canción nombra Sol. ¿Es un número de tablatura o un nombre de nota?",
+"13514cab4d8d8c07":"Hay un 2 en la quinta línea. ¿Es un número de tablatura o un nombre de nota?",
+"b99ef11d704969aa":"Número de tablatura",
+"270070c9147dd460":"Nombre de nota"
 }
 }

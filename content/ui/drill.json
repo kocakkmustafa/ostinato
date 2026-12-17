@@ -655,6 +655,81 @@
       "id": "suffixAdd9",
       "en": "Added ninth (add9)",
       "tr": "Eklenmiş dokuzlu (add9)"
+    },
+    {
+      "id": "pegWind",
+      "en": "You wind the string onto the post. What happens?",
+      "tr": "Teli mile sarıyorsun. Ne olur?"
+    },
+    {
+      "id": "pegUnwind",
+      "en": "You unwind the string from the post. What happens?",
+      "tr": "Teli milden çözüyorsun. Ne olur?"
+    },
+    {
+      "id": "pegTooLow",
+      "en": "The pitch is too low. What must the peg turn do?",
+      "tr": "Ses fazla pes. Burgu çevirişi ne yapmalı?"
+    },
+    {
+      "id": "pegTooHigh",
+      "en": "The pitch is too high. What must the peg turn do?",
+      "tr": "Ses fazla tiz. Burgu çevirişi ne yapmalı?"
+    },
+    {
+      "id": "pegSlack",
+      "en": "The string goes slack. What happens?",
+      "tr": "Tel gevşiyor. Ne olur?"
+    },
+    {
+      "id": "pegTight",
+      "en": "The string pulls tight. What happens?",
+      "tr": "Tel geriliyor. Ne olur?"
+    },
+    {
+      "id": "pegTighter",
+      "en": "Tighter string, higher pitch",
+      "tr": "Tel gerilir, ses tizleşir"
+    },
+    {
+      "id": "pegLooser",
+      "en": "Looser string, lower pitch",
+      "tr": "Tel gevşer, ses pesleşir"
+    },
+    {
+      "id": "tabThree",
+      "en": "A 3 sits on the lowest line. Is it a TAB number or a note name?",
+      "tr": "En alt çizgide 3 yazıyor. Tab sayısı mı, nota adı mı?"
+    },
+    {
+      "id": "tabE",
+      "en": "E is written in the staff. Is it a TAB number or a note name?",
+      "tr": "Porteye Mi yazılmış. Tab sayısı mı, nota adı mı?"
+    },
+    {
+      "id": "tabZero",
+      "en": "A 0 sits on a string line. Is it a TAB number or a note name?",
+      "tr": "Tel çizgisinde 0 yazıyor. Tab sayısı mı, nota adı mı?"
+    },
+    {
+      "id": "tabG",
+      "en": "A song sheet names G. Is it a TAB number or a note name?",
+      "tr": "Şarkı kâğıdında Sol yazıyor. Tab sayısı mı, nota adı mı?"
+    },
+    {
+      "id": "tabTwo",
+      "en": "A 2 sits on the fifth line. Is it a TAB number or a note name?",
+      "tr": "Beşinci çizgide 2 yazıyor. Tab sayısı mı, nota adı mı?"
+    },
+    {
+      "id": "tabNumber",
+      "en": "TAB number",
+      "tr": "Tab sayısı"
+    },
+    {
+      "id": "noteName",
+      "en": "Note name",
+      "tr": "Nota adı"
     }
   ]
 }

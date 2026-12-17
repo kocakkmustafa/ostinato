@@ -510,6 +510,21 @@ class DrillScreenState extends State<DrillScreen> {
     },
     DrillPromptKind.strumPattern => DrillCopy.strumPattern,
     DrillPromptKind.chordSuffix => DrillCopy.chordSuffix,
+    DrillPromptKind.pegTurn => switch (_s.current.values['v0']) {
+      'wind_string_onto_post' => DrillCopy.pegWind,
+      'unwind_string_from_post' => DrillCopy.pegUnwind,
+      'pitch_too_low' => DrillCopy.pegTooLow,
+      'pitch_too_high' => DrillCopy.pegTooHigh,
+      'string_goes_slack' => DrillCopy.pegSlack,
+      _ => DrillCopy.pegTight,
+    },
+    DrillPromptKind.tabOrNote => switch (_s.current.values['v0']) {
+      'three_on_the_lowest_line' => DrillCopy.tabThree,
+      'e_in_the_staff' => DrillCopy.tabE,
+      'zero_on_a_string_line' => DrillCopy.tabZero,
+      'g_named_in_a_song_sheet' => DrillCopy.tabG,
+      _ => DrillCopy.tabTwo,
+    },
     DrillPromptKind.melodicDictation =>
       (_s.current.entry?.given.isNotEmpty ?? false)
           ? DrillCopy.melodicDictationGiven
@@ -629,6 +644,16 @@ class DrillScreenState extends State<DrillScreen> {
           'dominant_seventh' => DrillCopy.suffixSeventh,
           _ => DrillCopy.suffixAdd9,
         }),
+        DrillPromptKind.pegTurn => uiText(
+          context,
+          option == 'string_tighter_pitch_up'
+              ? DrillCopy.pegTighter
+              : DrillCopy.pegLooser,
+        ),
+        DrillPromptKind.tabOrNote => uiText(
+          context,
+          option == 'tab_number' ? DrillCopy.tabNumber : DrillCopy.noteName,
+        ),
         DrillPromptKind.beatsInBar => uiText(
           context,
           DrillCopy.beatsOption,

@@ -2257,6 +2257,21 @@
 "214548613967a260":"Ordne das Akkordsymbol {v0} seiner Art zu.",
 "085001deec9605d1":"Sus (suspended)",
 "bc856faede817160":"Dominantseptakkord",
-"05dd906254089ba2":"Hinzugefügte None (add9)"
+"05dd906254089ba2":"Hinzugefügte None (add9)",
+"ae5a2eb348419188":"Du wickelst die Saite auf den Wirbel. Was passiert?",
+"a7eeff1ad0bb2702":"Du wickelst die Saite vom Wirbel ab. Was passiert?",
+"5a84dc2827785bde":"Der Ton ist zu tief. Was muss die Wirbeldrehung tun?",
+"60d752da3c90e776":"Der Ton ist zu hoch. Was muss die Wirbeldrehung tun?",
+"a05b9c446686590e":"Die Saite wird schlaff. Was passiert?",
+"ec807573f9e7788d":"Die Saite spannt sich. Was passiert?",
+"f8b164c648ae9bbd":"Saite straffer, Ton höher",
+"bb0e67e5eeaa1c26":"Saite lockerer, Ton tiefer",
+"a49b3b5733a8d28e":"Eine 3 steht auf der untersten Linie. Ist das eine TAB-Zahl oder ein Notenname?",
+"a273f789caf29ed1":"E steht im Notensystem. Ist das eine TAB-Zahl oder ein Notenname?",
+"26fb702c41dce696":"Eine 0 steht auf einer Saitenlinie. Ist das eine TAB-Zahl oder ein Notenname?",
+"dce00b8f9303c0f0":"Ein Liedblatt nennt G. Ist das eine TAB-Zahl oder ein Notenname?",
+"13514cab4d8d8c07":"Eine 2 steht auf der fünften Linie. Ist das eine TAB-Zahl oder ein Notenname?",
+"b99ef11d704969aa":"TAB-Zahl",
+"270070c9147dd460":"Notenname"
 }
 }

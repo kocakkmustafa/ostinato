@@ -2257,6 +2257,21 @@
 "214548613967a260":"Associe le symbole d'accord {v0} à son type.",
 "085001deec9605d1":"Suspendu (sus)",
 "bc856faede817160":"Septième de dominante",
-"05dd906254089ba2":"Neuvième ajoutée (add9)"
+"05dd906254089ba2":"Neuvième ajoutée (add9)",
+"ae5a2eb348419188":"Tu enroules la corde sur la cheville. Que se passe-t-il ?",
+"a7eeff1ad0bb2702":"Tu déroules la corde de la cheville. Que se passe-t-il ?",
+"5a84dc2827785bde":"Le son est trop grave. Que doit faire le tour de cheville ?",
+"60d752da3c90e776":"Le son est trop aigu. Que doit faire le tour de cheville ?",
+"a05b9c446686590e":"La corde se détend. Que se passe-t-il ?",
+"ec807573f9e7788d":"La corde se tend. Que se passe-t-il ?",
+"f8b164c648ae9bbd":"Corde plus tendue, son plus aigu",
+"bb0e67e5eeaa1c26":"Corde plus lâche, son plus grave",
+"a49b3b5733a8d28e":"Un 3 est sur la ligne la plus basse. Est-ce un numéro de tablature ou un nom de note ?",
+"a273f789caf29ed1":"Un Mi est écrit sur la portée. Est-ce un numéro de tablature ou un nom de note ?",
+"26fb702c41dce696":"Un 0 est sur une ligne de corde. Est-ce un numéro de tablature ou un nom de note ?",
+"dce00b8f9303c0f0":"Une feuille de chanson nomme Sol. Est-ce un numéro de tablature ou un nom de note ?",
+"13514cab4d8d8c07":"Un 2 est sur la cinquième ligne. Est-ce un numéro de tablature ou un nom de note ?",
+"b99ef11d704969aa":"Numéro de tablature",
+"270070c9147dd460":"Nom de note"
 }
 }

@@ -2257,6 +2257,21 @@
 "214548613967a260":"Associe o símbolo de acorde {v0} ao seu tipo.",
 "085001deec9605d1":"Suspenso (sus)",
 "bc856faede817160":"Sétima dominante",
-"05dd906254089ba2":"Nona adicionada (add9)"
+"05dd906254089ba2":"Nona adicionada (add9)",
+"ae5a2eb348419188":"Você enrola a corda no pino. O que acontece?",
+"a7eeff1ad0bb2702":"Você desenrola a corda do pino. O que acontece?",
+"5a84dc2827785bde":"O som está grave demais. O que a volta do pino deve fazer?",
+"60d752da3c90e776":"O som está agudo demais. O que a volta do pino deve fazer?",
+"a05b9c446686590e":"A corda fica frouxa. O que acontece?",
+"ec807573f9e7788d":"A corda fica esticada. O que acontece?",
+"f8b164c648ae9bbd":"Corda mais esticada, som mais agudo",
+"bb0e67e5eeaa1c26":"Corda mais frouxa, som mais grave",
+"a49b3b5733a8d28e":"Um 3 está na linha mais baixa. É um número de tablatura ou um nome de nota?",
+"a273f789caf29ed1":"Um Mi está escrito na pauta. É um número de tablatura ou um nome de nota?",
+"26fb702c41dce696":"Um 0 está numa linha de corda. É um número de tablatura ou um nome de nota?",
+"dce00b8f9303c0f0":"Uma folha de música cita Sol. É um número de tablatura ou um nome de nota?",
+"13514cab4d8d8c07":"Um 2 está na quinta linha. É um número de tablatura ou um nome de nota?",
+"b99ef11d704969aa":"Número de tablatura",
+"270070c9147dd460":"Nome de nota"
 }
 }
