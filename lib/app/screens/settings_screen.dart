@@ -1,5 +1,6 @@
 import '../app_appearance_picker.dart';
 import '../app_theme.dart';
+
 import 'dart:async';
 import 'dart:io' show Directory;
 
@@ -91,7 +92,12 @@ class SettingsScreen extends StatelessWidget {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.xxl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -104,7 +110,7 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 onTap: () => Navigator.of(context).pop(),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: OstinatoSpace.xlMinus),
               Text(
                 localized(context, 'Settings', 'Ayarlar'),
                 style: hankenText(
@@ -113,12 +119,12 @@ class SettingsScreen extends StatelessWidget {
                   height: 1.1,
                 ),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: OstinatoSpace.xlMid),
               const AppAppearancePicker(),
-              const SizedBox(height: 14),
+              const SizedBox(height: OstinatoSpace.mdPlus),
               if (localeController != null) ...<Widget>[
                 _LanguageSettings(controller: localeController),
-                const SizedBox(height: 14),
+                const SizedBox(height: OstinatoSpace.mdPlus),
               ],
               // YENI-21: the one place for the "I couldn't hear you" rescue
               // hints; it only reads (no capture, no storage, no network).
@@ -132,7 +138,7 @@ class SettingsScreen extends StatelessWidget {
                 icon: const Icon(Icons.mic_none),
                 label: Text(uiText(context, MicHealthCopy.title)),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: OstinatoSpace.mdPlus),
               const SettingsHelpRow(),
               if (AccountScope.maybeOf(context)?.connection
                   case final AccountConnection account) ...<Widget>[
@@ -143,7 +149,7 @@ class SettingsScreen extends StatelessWidget {
                   icon: const Icon(Icons.person_outline),
                   label: Text(localized(context, 'Account', 'Hesap')),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: OstinatoSpace.mdPlus),
                 if (account.membershipPageBuilder
                     case final WidgetBuilder membership) ...<Widget>[
                   OutlinedButton.icon(
@@ -158,7 +164,7 @@ class SettingsScreen extends StatelessWidget {
                       ).text(MotionAccountString.membershipTitle),
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: OstinatoSpace.mdPlus),
                 ],
               ],
               // DÜZELTME (2026-08-07): tek kart "Camera and microphone"
@@ -211,7 +217,7 @@ class SettingsScreen extends StatelessWidget {
                       'Uygulamayı kaldırmak yerel kayıtlarını siler.',
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: OstinatoSpace.mdPlus),
               _SettingsCard(
                 title: uiText(context, V1HomeCopy.micTitle),
                 body: joinSentences(
@@ -220,19 +226,19 @@ class SettingsScreen extends StatelessWidget {
                   uiText(context, DeviceAccuracyCopy.note),
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: OstinatoSpace.mdPlus),
               OwnRecordingSettingCard(
                 preference:
                     ownRecordingPreference ??
                     const FileOwnRecordingPreference(),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: OstinatoSpace.mdPlus),
               if (display != null) ...<Widget>[
                 PracticeDisplaySettingCard(controller: display),
-                const SizedBox(height: 14),
+                const SizedBox(height: OstinatoSpace.mdPlus),
               ],
               ProgressResetSettingCard(resetProgress: resetProgress),
-              const SizedBox(height: 14),
+              const SizedBox(height: OstinatoSpace.mdPlus),
               _SettingsCard(
                 title: localized(context, 'Sharing', 'Paylaşım'),
                 body: localized(
@@ -243,7 +249,7 @@ class SettingsScreen extends StatelessWidget {
                       'Bunu değiştiren bir ayar yoktur.',
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: OstinatoSpace.mdPlus),
               _SettingsCard(
                 title: localized(
                   context,
@@ -317,7 +323,7 @@ class _LanguageSettings extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: kicker(localized(context, "Language", "Dil")),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: OstinatoSpace.smPlus),
         Semantics(
           label: localized(context, "Language", "Dil"),
           child: DropdownButton<String>(
@@ -362,7 +368,7 @@ class _LanguageSettings extends StatelessWidget {
                 "Kayıtlı dil okunuyor…",
               ),
               key: const Key("app-language-loading"),
-              style: hankenText(size: 12.5, height: 1.5),
+              style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
             ),
           ),
         ],
@@ -377,7 +383,7 @@ class _LanguageSettings extends StatelessWidget {
                 "Kayıtlı dil okunamadı. Cihaz dili kullanılıyor. Yeni tercih kaydetmek için bir dil seçin.",
               ),
               key: const Key("app-language-read-failure"),
-              style: hankenText(size: 12.5, height: 1.5),
+              style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
             ),
           ),
         ],
@@ -392,7 +398,7 @@ class _LanguageSettings extends StatelessWidget {
                 "Dil bu oturum için değişti ancak kaydedilemedi. Yeniden denemek için tekrar seçin.",
               ),
               key: const Key("app-language-write-failure"),
-              style: hankenText(size: 12.5, height: 1.5),
+              style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
             ),
           ),
         ],
@@ -454,10 +460,10 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
     final palette = OstinatoPalette.of(context);
     return Container(
       key: const Key('settings-own-recording'),
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
       decoration: BoxDecoration(
         color: palette.controlSurface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
         border: Border.all(color: palette.glassBorder),
       ),
       child: Column(
@@ -479,11 +485,11 @@ class OwnRecordingSettingCardState extends State<OwnRecordingSettingCard> {
               ],
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: OstinatoSpace.xsPlus),
           Text(
             uiText(context, OwnRecordingCopy.settingBody),
             style: hankenText(
-              size: 13.5,
+              size: OstinatoType.smallPlus,
               height: 1.55,
               color: palette.textBody,
             ),
@@ -585,10 +591,10 @@ class ProgressResetSettingCard extends StatelessWidget {
     final palette = OstinatoPalette.of(context);
     return Container(
       key: const Key('settings-progress-reset-card'),
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
       decoration: BoxDecoration(
         color: palette.controlSurface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
         border: Border.all(color: palette.glassBorder),
       ),
       child: Column(
@@ -597,9 +603,12 @@ class ProgressResetSettingCard extends StatelessWidget {
           Text(
             uiText(context, SettingsCopy.progressResetTitle),
             key: const Key('settings-progress-reset-title'),
-            style: hankenText(size: 15, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.bodyPlus,
+              weight: FontWeight.w600,
+            ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: OstinatoSpace.smPlus),
           OutlinedButton(
             key: const Key('settings-progress-reset'),
             onPressed: () => _ask(context),
@@ -648,11 +657,11 @@ class PracticeDisplaySettingCard extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: OstinatoSpace.xsPlus),
             Text(
               uiText(context, body),
               style: hankenText(
-                size: 13.5,
+                size: OstinatoType.smallPlus,
                 height: 1.55,
                 color: palette.textBody,
               ),
@@ -661,10 +670,10 @@ class PracticeDisplaySettingCard extends StatelessWidget {
         );
         return Container(
           key: const Key('settings-practice-display'),
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
           decoration: BoxDecoration(
             color: palette.controlSurface,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
             border: Border.all(color: palette.glassBorder),
           ),
           child: Column(
@@ -677,7 +686,7 @@ class PracticeDisplaySettingCard extends StatelessWidget {
                 value: settings.leftHanded,
                 onChanged: controller.setLeftHanded,
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: OstinatoSpace.mdPlus),
               toggle(
                 key: const Key('settings-color-blind-switch'),
                 title: PracticeDisplayCopy.colorBlindTitle,
@@ -711,21 +720,21 @@ class _SettingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(18),
+    padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
     decoration: BoxDecoration(
       color: OstinatoPalette.of(context).controlSurface,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(OstinatoRadius.xlMinus),
       border: Border.all(color: OstinatoPalette.of(context).glassBorder),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         kicker(title),
-        const SizedBox(height: 10),
+        const SizedBox(height: OstinatoSpace.smPlus),
         Text(
           body,
           style: hankenText(
-            size: 13.5,
+            size: OstinatoType.smallPlus,
             height: 1.55,
             color: OstinatoPalette.of(context).textBody,
           ),
