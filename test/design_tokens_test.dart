@@ -12,18 +12,41 @@ import 'package:ostinato/app/design/ostinato_tokens.dart';
 void main() {
   test('OstinatoSpace: ordered scale of the dominant gaps', () {
     const List<double> scale = <double>[
+      OstinatoSpace.hair,
       OstinatoSpace.xs,
       OstinatoSpace.xsPlus,
+      OstinatoSpace.smMinus,
       OstinatoSpace.sm,
+      OstinatoSpace.smNudge,
       OstinatoSpace.smPlus,
+      OstinatoSpace.mdMinus,
       OstinatoSpace.md,
       OstinatoSpace.mdPlus,
       OstinatoSpace.lg,
       OstinatoSpace.lgPlus,
       OstinatoSpace.xlMinus,
+      OstinatoSpace.xlMid,
       OstinatoSpace.xl,
+      OstinatoSpace.xxl,
     ];
-    expect(scale, <double>[4, 6, 8, 10, 12, 14, 16, 18, 20, 24]);
+    expect(scale, <double>[
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24,
+      40,
+    ]);
     for (int i = 1; i < scale.length; i++) {
       expect(scale[i], greaterThan(scale[i - 1]));
     }
@@ -41,6 +64,10 @@ void main() {
     for (final double v in base) {
       expect(v % 4, 0);
     }
+  });
+
+  test('OstinatoSize: fixed sizes of things keep their values', () {
+    expect(OstinatoSize.touch, 48);
   });
 
   test('OstinatoType: ordered sizes, never below the 12 sp text floor', () {
@@ -82,14 +109,16 @@ void main() {
 
   test('OstinatoRadius: ordered scale and a BorderRadius helper', () {
     const List<double> radii = <double>[
+      OstinatoRadius.smMinus,
       OstinatoRadius.sm,
       OstinatoRadius.md,
       OstinatoRadius.lg,
+      OstinatoRadius.lgNudge,
       OstinatoRadius.lgPlus,
       OstinatoRadius.xlMinus,
       OstinatoRadius.xl,
     ];
-    expect(radii, <double>[8, 12, 16, 18, 20, 22]);
+    expect(radii, <double>[7, 8, 12, 16, 17, 18, 20, 22]);
     for (int i = 1; i < radii.length; i++) {
       expect(radii[i], greaterThan(radii[i - 1]));
     }

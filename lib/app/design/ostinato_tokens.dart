@@ -16,14 +16,25 @@ import 'package:flutter/painting.dart';
 /// [lgPlus], [xlMinus]) name gaps the screens already use; they are candidates
 /// for collapsing into a base step after a look on a device.
 abstract final class OstinatoSpace {
+  /// Hairline gap: vertical padding of a tight list or tool row.
+  static const double hair = 2;
   static const double xs = 4;
 
   /// Hairline-plus gap: a label above its helper line, top padding of a row.
   static const double xsPlus = 6;
+
+  /// Gap between a card title and its body line, just under [sm].
+  static const double smMinus = 7;
   static const double sm = 8;
+
+  /// Gap between a kicker or title and its body text, just above [sm].
+  static const double smNudge = 9;
 
   /// Compact card and list padding, between [sm] and [md].
   static const double smPlus = 10;
+
+  /// Gap between a heading and the text or list under it, just under [md].
+  static const double mdMinus = 11;
   static const double md = 12;
 
   /// Card inner padding and field gaps, between [md] and [lg].
@@ -35,7 +46,19 @@ abstract final class OstinatoSpace {
 
   /// Screen side padding and section gaps, between [lgPlus] and [xl].
   static const double xlMinus = 20;
+
+  /// Gap between the sections of a screen, between [xlMinus] and [xl].
+  static const double xlMid = 22;
   static const double xl = 24;
+
+  /// Top padding of a full screen body, well above [xl].
+  static const double xxl = 40;
+}
+
+/// Sizes of things (not gaps): fixed boxes that recur with one meaning.
+abstract final class OstinatoSize {
+  /// Minimum touch target and the width of a screen's back-button slot.
+  static const double touch = 48;
 }
 
 /// Type sizes in logical pixels (they scale with the user's text size).
@@ -70,9 +93,14 @@ abstract final class OstinatoType {
 
 /// Corner radii.
 abstract final class OstinatoRadius {
+  /// Small chips and meter bars, just under [sm].
+  static const double smMinus = 7;
   static const double sm = 8;
   static const double md = 12;
   static const double lg = 16;
+
+  /// Large buttons, just above [lg].
+  static const double lgNudge = 17;
 
   /// Large cards and panels, a step above [lg].
   static const double lgPlus = 18;
