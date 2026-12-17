@@ -247,7 +247,7 @@ class ReviewScreenRoute extends StatelessWidget {
             OstinatoSpace.xlMinus,
             OstinatoSpace.smPlus,
             OstinatoSpace.xlMinus,
-            40,
+            OstinatoSpace.xxl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

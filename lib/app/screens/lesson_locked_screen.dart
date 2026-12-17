@@ -33,7 +33,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
             OstinatoSpace.xlMinus,
             OstinatoSpace.mdPlus,
             OstinatoSpace.xlMinus,
-            40,
+            OstinatoSpace.xxl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,7 +43,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                 semanticLabel: localized(context, 'Back', 'Geri'),
                 onTap: () => Navigator.of(context).pop(),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: OstinatoSpace.xlMid),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: OstinatoSpace.smPlus,
@@ -68,7 +68,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                   height: 1.15,
                 ),
               ),
-              const SizedBox(height: 11),
+              const SizedBox(height: OstinatoSpace.mdMinus),
               Text(
                 '${lessonMetadata(context, lesson.minutes, lesson.focus)} '
                 '· ${catalogUpperName(context, discipline.id, discipline.displayName)}',
@@ -126,7 +126,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                         ),
                         color: hue.ink,
                       ),
-                      const SizedBox(height: 9),
+                      const SizedBox(height: OstinatoSpace.smNudge),
                       Text(
                         catalogCopy(
                           context,
@@ -161,7 +161,7 @@ class LessonLockedScreenRoute extends StatelessWidget {
                     color: OstinatoPalette.of(context).controlBorder,
                   ),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(17),
+                    borderRadius: BorderRadius.circular(OstinatoRadius.lgNudge),
                   ),
                 ),
                 child: Text(

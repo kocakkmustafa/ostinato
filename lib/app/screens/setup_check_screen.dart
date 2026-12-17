@@ -374,7 +374,7 @@ class _StepBar extends StatelessWidget {
         localized(context, 'ROOM', 'ORTAM'),
         localized(context, 'READY', 'HAZIR'),
       ].indexed) ...<Widget>[
-        if (i > 0) const SizedBox(width: 7),
+        if (i > 0) const SizedBox(width: OstinatoSpace.smMinus),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

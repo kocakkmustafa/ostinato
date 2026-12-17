@@ -399,7 +399,7 @@ class _PathLayerState extends State<PathLayer> {
                 if (paid != null) ...<Widget>[
                   const SizedBox(width: OstinatoSpace.sm),
                   Icon(Icons.lock_outline, size: 14, color: palette.textMuted),
-                  const SizedBox(width: 2),
+                  const SizedBox(width: OstinatoSpace.hair),
                   Text(
                     paid,
                     key: Key('stage-path-paid-${l.id}'),

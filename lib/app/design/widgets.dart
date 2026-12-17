@@ -278,7 +278,7 @@ class HorizontalBandTrack extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: OstinatoPalette.of(context).controlSurface,
-                    borderRadius: BorderRadius.circular(7),
+                    borderRadius: BorderRadius.circular(OstinatoRadius.smMinus),
                     border: Border.all(
                       color: OstinatoPalette.of(context).controlBorder,
                     ),
@@ -293,7 +293,7 @@ class HorizontalBandTrack extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     color: color.withValues(alpha: .75),
-                    borderRadius: BorderRadius.circular(7),
+                    borderRadius: BorderRadius.circular(OstinatoRadius.smMinus),
                   ),
                 ),
               ),
@@ -619,7 +619,7 @@ class PrimaryButton extends StatelessWidget {
             ).disabledForeground,
             padding: const EdgeInsets.symmetric(vertical: 17),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(OstinatoRadius.lgNudge),
             ),
           ).copyWith(
             side: WidgetStateProperty.resolveWith(

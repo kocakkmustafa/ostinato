@@ -740,7 +740,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       return _card(context, [
         for (final s in SetupStep.values)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
+            padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hair),
             child: Text(
               '${_stepName(context, s)}: ${state(switch (s) {
                 SetupStep.placement => p.placement,

@@ -460,7 +460,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
               minimumSize: const Size.fromHeight(52),
               side: BorderSide(color: p.controlBorder),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(17),
+                borderRadius: BorderRadius.circular(OstinatoRadius.lgNudge),
               ),
             ),
             child: Text(
@@ -648,7 +648,7 @@ class _CueAPanel extends StatelessWidget {
             height: 1.35,
           ),
         ),
-        const SizedBox(height: 7),
+        const SizedBox(height: OstinatoSpace.smMinus),
         Text(
           localized(
             context,
@@ -706,7 +706,7 @@ class _CueBLine extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: 11),
+          const SizedBox(width: OstinatoSpace.mdMinus),
           Expanded(
             child: Text(
               text ??

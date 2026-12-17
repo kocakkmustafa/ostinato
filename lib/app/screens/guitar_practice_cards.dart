@@ -34,7 +34,7 @@ class NoteObservationCard extends StatelessWidget {
           ),
           style: hankenText(size: OstinatoType.title, weight: FontWeight.w600),
         ),
-        const SizedBox(height: 7),
+        const SizedBox(height: OstinatoSpace.smMinus),
         Text(
           uiText(context, V1HomeCopy.noteToolBody),
           style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
@@ -94,7 +94,7 @@ class MeasuredPracticeCard extends StatelessWidget {
               weight: FontWeight.w600,
             ),
           ),
-          const SizedBox(height: 7),
+          const SizedBox(height: OstinatoSpace.smMinus),
           Text(
             uiText(context, V1HomeCopy.measuredBody),
             style: hankenText(size: OstinatoType.captionPlus, height: 1.5),

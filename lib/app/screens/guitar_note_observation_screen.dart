@@ -265,7 +265,7 @@ class _GuitarNoteObservationScreenState
             OstinatoSpace.xlMinus,
             OstinatoSpace.mdPlus,
             OstinatoSpace.xlMinus,
-            40,
+            OstinatoSpace.xxl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -527,7 +527,7 @@ class _GuitarNoteObservationScreenState
           localized(context, 'BEFORE PLAYING TODAY', 'BUGÜN ÇALMADAN ÖNCE'),
           color: OstinatoPalette.of(context).guitar.ink,
         ),
-        const SizedBox(height: 9),
+        const SizedBox(height: OstinatoSpace.smNudge),
         Text(
           localized(
             context,
