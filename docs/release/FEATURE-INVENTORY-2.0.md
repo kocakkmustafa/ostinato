@@ -34,4 +34,57 @@ Counts at this commit: 12 policy declarations in `lib/app/ostinato_release_polic
 
 ## Table B: features
 
-Filled in the next commit.
+32 rows at this commit: 23 `open`, 8 `closed by flag`, 1 `partly`, 0 `not built`. "Left for 2.0" uses the reason classes `device`, `secret`, `live`, `Motion direction`, `founder`, `none`. iOS and Android: "same" means no platform check was found in the code for that row (search: `grep -rnE "Platform\.(isIOS|isAndroid)|TargetPlatform\." lib`; the hits are in the platform notes below).
+
+Platform notes found by that search: store product ids and store links differ (`lib/app/ostinato_membership_page.dart:23-45`); the session store runs on iOS and Android only (`lib/app/session/ostinato_session_storage.dart:35`); the native audio arbiter has an iOS-only field in one recovery call (`lib/app/audio/native_audio_arbiter_channel.dart:429`); recommended-update version is read per platform (`lib/app/recommended_update.dart:39-40`); the mic health and setup screens treat an unknown audio environment differently on iOS (`lib/app/practice/setup/setup_wizard_screen.dart:346`, `mic_health_screen.dart:144`). Native code exists on both sides (Swift in `ios/Runner/`, Kotlin in `android/app/src/main/kotlin/com/yulalab/ostinato/`). Android declares `RECORD_AUDIO` and strips `CAMERA`; iOS carries both usage strings (`ios/Runner/Info.plist:49,51`).
+
+| Feature | State in release build | iOS / Android difference | Where it lives | Main tests | Left for 2.0 |
+|---|---|---|---|---|---|
+| **First run and setup** | | | | | |
+| Welcome pages | open | same | `lib/app/screens/onboarding_screen.dart`, `lib/app/onboarding_store.dart` | `test/onboarding_test.dart`, `test/yeni_20_first_run_taps_test.dart` | none |
+| First three minutes flow | closed by flag `ostinatoFirstThreeMinutesOpen` | same | `lib/app/first_minutes/` | `test/first_three_minutes_screen_test.dart`, `test/first_minutes_analysis_test.dart` | device (scenario run), then delete flag |
+| Setup wizard and room calibration | open | iOS: unknown audio environment handled separately (`setup_wizard_screen.dart:346`) | `lib/app/practice/setup/` | `test/setup_wizard_test.dart`, `test/setup_calibration_test.dart` | device |
+| Microphone health screen | open (from Settings) | iOS: same unknown-environment rule (`mic_health_screen.dart:144`) | `lib/app/practice/setup/mic_health_screen.dart` | `test/mic_health_screen_test.dart` | device |
+| **Tuner** | | | | | |
+| Tuner (free, from home, stage shelf, wizard, lessons) | open | same Dart; native capture on both sides | `lib/app/tuner/` | `test/tuner_screen_test.dart`, `test/tuner_guidance_test.dart` | device |
+| **Guitar course and practice loop** | | | | | |
+| Guitar course, 258 lessons + 5 level tests (`python3 tool/count_lessons.py`); level 1 free, other levels need membership (`lib/app/course_access.dart:15-18`) | open | same | `content/v1/gtr/`, `lib/app/practice/loop/v1_*`, `lib/app/screens/course_screen.dart` | `test/v1_course_catalog_test.dart`, `test/v1_course_screen_test.dart` | device (purchase proof) |
+| Measured practice loop (microphone, count-in, metronome, result) | open | native audio on both sides | `lib/app/practice/loop/`, `lib/app/audio/` | `test/practice_controls_semantics_test.dart`, `test/practice_progress_corrupt_test.dart` | device |
+| Level tests (part by part) | open | same | `lib/app/test_flow/` | none named in this read; not verified | none |
+| Listen, try, fix, repeat | closed by flag `ostinatoListenTryFixRepeatOpen` | same | `lib/app/practice/loop/listen_try_fix*.dart` | `test/listen_try_fix_test.dart` | device (recordings), else remove |
+| Ghost screen (fading guides) | closed by flag `ostinatoGhostScreenOpen` | same | `lib/app/practice/loop/ghost_screen*.dart`, `lib/app/stage/ghost_*.dart` | `test/ghost_screen_test.dart`, `test/ux_05g_ghost_policy_test.dart` | device |
+| **Ear course and drills** | | | | | |
+| Ear course, 65 lessons + 2 level tests (`python3 tool/count_lessons.py`), on-screen drills, clapping lessons; level 1 free | open | same | `content/v1/ear/`, `lib/app/drill/`, `lib/app/screens/library_screen.dart:234` | `test/ear_course_open_test.dart`, `test/drill_screen_test.dart`, `test/ear_clap_practice_test.dart` | device (clapping measurement) |
+| Ear weak points and review due | open | same | `lib/app/course/`, `lib/app/practice/loop/ear_*` | `test/ear_weak_points_test.dart`, `test/ear_review_schedule_test.dart` | none |
+| **Camera lessons** | | | | | |
+| Camera lessons: 2 mapped lessons and 3 mirror rehearsals (`lib/app/practice/camera/camera_lesson.dart:23,46`) | closed by flag `ostinatoCameraLessonsOpen` | iOS has the camera usage string; Android manifest removes `CAMERA` (`AndroidManifest.xml:16-18`) | `lib/app/practice/camera/`, `packages/ostinato_posture/` | `test/k8_camera_lesson_test.dart`, `test/ost_074_camera_lessons_test.dart`, `test/ost_074_mirror_rehearsal_test.dart` | device, founder (scope), Android permission |
+| Live camera practice, live and review screens | closed by flag `ostinatoCameraPracticeAvailable` | same | `lib/app/screens/live_screen.dart`, `review_screen.dart` | `test/ux_05f_camera_zero_test.dart` | device (network capture), or remove |
+| **Stage pack** | | | | | |
+| Stage home (one Play, handles, path, setup, other practice, tool shelf) | closed by flag `ostinatoStageHomeEnabled` | same | `lib/app/stage/` | `test/stage_home_test.dart`, `test/stage_layer_semantics_test.dart` | device (scenario), then delete flag |
+| **Account and sign-in** | | | | | |
+| Email and password sign-up and sign-in, confirmation resend, password reset, password change, sign-out | open (Core package pinned at `d8d63cc9`) | same; session kept in Keychain or Keystore store | `lib/app/motion_account_bootstrap.dart`, `lib/app/session/` | `test/motion_account_consumer_test.dart`, `test/keychain_session_storage_test.dart` | live, secret (build defines) |
+| Account deletion | open | same | Core `deleteCommonAccount`, `lib/app/account_data_*.dart` | `test/account_delete_*_test.dart` | live |
+| **Age gate and parental consent** | | | | | |
+| Age gate (under-13 sign-up blocked, only the fact kept on device) | open | same | `lib/app/age_gate_store.dart` | `test/age_gate_store_test.dart`, `test/age_gate_binding_test.dart` | none |
+| Parental consent for under-13 | closed by flag `ostinatoParentalConsentEnabled` | same | `lib/app/parental_consent/` | `test/parental_consent_test.dart` | founder, live, secret |
+| **Membership and purchase** | | | | | |
+| One subscription, monthly and yearly; store manage and refund links; terms and privacy links; teen purchase left to store family controls | open | product ids and links differ (`ostinato_membership_page.dart:23-45`) | `lib/app/ostinato_membership_page.dart`, `membership_purchase_hub.dart`, `ostinato_paid_access.dart` | `test/ostinato_membership_test.dart`, `test/ost_119_membership_session_test.dart`, `test/teen_purchase_policy_test.dart` | device (sandbox purchase), live |
+| **Progress and weekly goal** | | | | | |
+| Practice records and history on device | open | same | `lib/app/session_store.dart`, `lib/app/guitar_journey_progress.dart` | `test/practice_progress_corrupt_test.dart`, `test/practice_progress_newer_schema_test.dart` | none |
+| Weekly goal and weekly streak (local) | open | same | `lib/app/retention/` | `test/weekly_goal_test.dart`, `test/weekly_goal_store_test.dart` | none |
+| Progress reset | open (Settings) | same | `lib/app/screens/settings_screen.dart:506` | `test/settings_progress_reset_test.dart` | none |
+| **Sync** | | | | | |
+| Progress sync | closed by flag `ostinatoProgressSyncAvailable` | same | `lib/app/sync/` | `test/progress_sync_test.dart` | Motion direction, live |
+| **Settings and accessibility** | | | | | |
+| Settings: appearance, language, microphone health, account, membership, own-recording switch, left-handed and colour-blind display, progress reset | open | same | `lib/app/screens/settings_screen.dart` | `test/practice_display_test.dart`, `test/app_theme_preferences_test.dart` | none |
+| Accessibility (large text, screen reader labels, reduced motion, high contrast, RTL) | open; covered by widget tests only | same | across `lib/app/` | `test/a11y_guideline_*_test.dart`, `test/a11y_reduced_motion_test.dart`, `test/theme_high_contrast_test.dart` | device (screen reader and large text on a phone) |
+| Recommended-update banner | open | per-platform version (`recommended_update.dart:39-40`) | `lib/app/recommended_update.dart` | none found | live |
+| **Languages** | | | | | |
+| 14 languages (ar, de, en, es-419, fr, hi, id, it, ja, ko, pl, pt-BR, tr, zh-Hans; counted from `pubspec.yaml` asset list), course text per language | open | same; iOS has 14 `*.lproj` folders in `ios/Runner/` for system strings | `assets/l10n/`, `lib/app/app_locale*.dart` | `test/app_locale_preferences_test.dart`, `test/locale_smoke_test.dart`, `test/l10n_course_load_test.dart` | none |
+| **Licences and legal pages** | | | | | |
+| Third-party licences page | open (Settings) | same | `lib/app/licenses/` | `test/licenses/ostinato_licenses_test.dart` | none |
+| Terms and privacy links (membership page, Core account page) | open; pages are on yulalab.com | same | `lib/app/ostinato_membership_page.dart:703-713` | none found | live (site text equals app, not checked) |
+| **Crash reporting** | | | | | |
+| Crash record hooks | partly: built, consent always answers no, sender does nothing (`lib/main.dart:38-45`); no other sender implementation in `lib/` | same (platform name only is added) | `lib/app/crash_report/` | `test/crash_report_test.dart` | secret, live, founder (consent setting needs new strings) |
+| **Recording of own playing** | | | | | |
+| Listen to my own take (off by default, one run, temporary file deleted on leaving) | open as a setting | same | `lib/app/practice/own_recording/` | `test/own_recording_test.dart`, `test/recorder_background_guard_test.dart` | device |
