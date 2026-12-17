@@ -59,7 +59,7 @@ void main() {
 
   test('bundled: 65 ear lessons in two levels; level 1 is free', () async {
     expect(ear.course, 'ear');
-    expect(ear.lessons, hasLength(67));
+    expect(ear.lessons, hasLength(71));
     expect([for (final l in ear.levels) l.level], [1, 2]);
     expect(ear.units.first.requiredGateIds, isEmpty);
     // Level 2 opens after the level-1 test.

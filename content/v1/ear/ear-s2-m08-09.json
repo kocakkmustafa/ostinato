@@ -1,0 +1,102 @@
+{
+  "id": "ear-s2-m08-09",
+  "title": {
+    "en": "Dictation on do, mi and sol",
+    "tr": "Do, mi ve sol üzerinde dikte"
+  },
+  "goal": {
+    "en": "Writes a three-note melody made of do, mi and sol on the staff.",
+    "tr": "Do, mi ve sol'den oluşan üç notalık ezgiyi porteye yazar."
+  },
+  "explanation": [
+    {
+      "en": "This lesson joins two things of this module: the do-mi-sol arpeggio and the three-note dictation. Only do, mi and sol can sound.",
+      "tr": "Bu ders modülün iki şeyini birleştirir: do-mi-sol arpeji ve üç notalık dikte. Yalnız do, mi ve sol çalabilir."
+    },
+    {
+      "en": "A cadence sets the key, then three notes play. The first note is given on the staff.",
+      "tr": "Bir kadans tonu kurar, sonra üç nota çalar. İlk nota portede verilir."
+    },
+    {
+      "en": "Do, mi and sol sit a skip apart, so on the staff they all sit on lines or all sit on spaces.",
+      "tr": "Do, mi ve sol birer atlama arayla durur; bu yüzden portede hepsi çizgi üzerinde ya da hepsi aralıkta yer alır."
+    },
+    {
+      "en": "Hear the direction first, then the size: mi to sol is one skip, do to sol is two.",
+      "tr": "Önce yönü duy, sonra büyüklüğü: mi'den sol'e bir atlama, do'dan sol'e iki atlamadır."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "Each question plays a cadence, then three notes from degrees 1, 3 and 5 in C, G or F major; the drill synthesizes them.",
+      "tr": "Her soruda bir kadans, ardından Do, Sol ya da Fa majörde 1., 3. ve 5. derecelerden üç nota çalar; alıştırma bunları sentezler."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Hear the cadence and the three notes, then place notes 2 and 3 on the staff. Every note is do, mi or sol. Eight dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
+      "tr": "Kadansı ve üç notayı dinle, sonra 2. ve 3. notayı porteye yerleştir. Her nota do, mi ya da sol'dür. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "melodic_dictation",
+      "count": 8,
+      "params": {
+        "notes": 3,
+        "degrees": [
+          1,
+          3,
+          5
+        ],
+        "key": [
+          "C",
+          "G",
+          "F"
+        ],
+        "clef": "treble",
+        "range": "C4-D5",
+        "firstNoteGiven": true,
+        "cadenceEachQuestion": true
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: mi was placed where sol sounded.",
+        "tr": "Farklı cevap: sol yerine mi yazıldı."
+      },
+      "fix": {
+        "en": "Follow the direction with your hand, then count the skips from the first note in your head.",
+        "tr": "Yönü elinle izle, sonra ilk notadan atlamaları içinden say."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Replay as often as you like and place one note at a time.",
+    "tr": "İstediğin kadar tekrar dinle ve notaları teker teker yerleştir."
+  },
+  "minutes": 8,
+  "expertPending": true
+}
