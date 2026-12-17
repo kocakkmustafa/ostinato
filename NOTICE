@@ -195,7 +195,7 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - flutter_secure_storage_platform_interface 2.1.1 (pub)
 - fuchsia_remote_debug_protocol 0.0.0 (pub)
 - hooks 2.2.0 (pub)
-- http 1.6.0 (pub)
+- http 1.7.0 (pub)
 - http_parser 4.1.2 (pub)
 - in_app_purchase 3.3.1 (pub)
 - in_app_purchase_android 0.5.3 (pub)

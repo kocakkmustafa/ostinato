@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:bec3a586-0157-51e3-a99f-894fd36b784d",
+ "serialNumber": "urn:uuid:859462ba-4936-580b-8722-a206ec64d0fc",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "f9ad171d8f2ed91c78079f1200732fe238aadb8b63eac1f09b687f34b78f840b"
+    "value": "237166602e25b0ba7f96ce1e9a3e89cb895d03ab1a66e336c02b45a6e9bf898c"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -1752,10 +1752,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/http@1.6.0",
+   "bom-ref": "pkg:pub/http@1.7.0",
    "name": "http",
-   "version": "1.6.0",
-   "purl": "pkg:pub/http@1.6.0",
+   "version": "1.7.0",
+   "purl": "pkg:pub/http@1.7.0",
    "scope": "required",
    "properties": [
     {
@@ -1774,7 +1774,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "87721a4a50b19c7f1d49001e51409bddc46303966ce89a65af4f4e6004896412"
+     "content": "79f17b885a65319586e991fd2a5adaf1cb5d42e2a5c284ed9eb214fb7fa0346c"
     }
    ],
    "licenses": [
