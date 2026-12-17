@@ -27,6 +27,7 @@ import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
 import '../ui_copy.dart';
 import 'settings_copy.dart';
+import 'translation_review_note.dart';
 import 'v1_home_copy.dart';
 
 /// Ayarlar — statik dürüstlük beyanları. Çocuk rejimi BİLEREK YOK:
@@ -347,6 +348,7 @@ class _LanguageSettings extends StatelessWidget {
             },
           ),
         ),
+        const TranslationReviewNote(),
         if (controller.loading) ...[
           const SizedBox(height: OstinatoSpace.sm),
           Semantics(
