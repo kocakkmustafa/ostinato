@@ -219,7 +219,7 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
                       localized(context, 'Setup check', 'Kurulum denetimi'),
                     ),
                   ),
-                  const SizedBox(width: 48),
+                  const SizedBox(width: OstinatoSize.touch),
                 ],
               ),
               const SizedBox(height: OstinatoSpace.lgPlus),

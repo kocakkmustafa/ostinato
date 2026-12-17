@@ -342,7 +342,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 48, height: 48),
+                  const SizedBox(width: OstinatoSize.touch, height: OstinatoSize.touch),
                 ],
               ),
               const SizedBox(height: OstinatoSpace.md),

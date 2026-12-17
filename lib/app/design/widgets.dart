@@ -346,8 +346,8 @@ class GlassIconButton extends StatelessWidget {
     return FocusRing(
       borderRadius: OstinatoRadius.all(OstinatoRadius.lg),
       child: SizedBox(
-        width: 48,
-        height: 48,
+        width: OstinatoSize.touch,
+        height: OstinatoSize.touch,
         child: Tooltip(
           message: label,
           excludeFromSemantics: true,

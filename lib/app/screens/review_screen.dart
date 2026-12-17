@@ -265,7 +265,7 @@ class ReviewScreenRoute extends StatelessWidget {
                   Flexible(
                     child: kicker(localized(context, 'Summary', 'ÖZET')),
                   ),
-                  const SizedBox(width: 48),
+                  const SizedBox(width: OstinatoSize.touch),
                 ],
               ),
               const SizedBox(height: OstinatoSpace.lgPlus),
