@@ -287,7 +287,7 @@
 
 ---
 
-## S4 — Barre, gam, okuma ve kollar (88 yazılan / 61 öğrenci yolu)
+## S4 — Barre, gam, okuma ve kollar (89 yazılan / 61 öğrenci yolu)
 
 ### M15 Barre: E-şekli / Barre: E shape (13)
 
@@ -325,7 +325,7 @@
 | gtr-s4-m16-12 | Chords I, IV and V in four keys / Dört tonda I, IV ve V akorları | C, D, F ve G majörde I, IV ve V akorlarını söyler. | Ekranda 8 soruyu yanıtla: gösterilen majör tonda bir Romen rakamının işaret ettiği akoru seç. | D | A0 | — | — |
 | gtr-s4-m16-13 | Slide the A shape: major, minor, seventh / A şeklini kaydır: majör, minör, yedili | B, B♭, C ve Cm üzerinde A şekli majör, minör ve yedili barre akorlarını içeren özgün 8 ölçülük akışı ♩=60'ta çalar. | 8 ölçüyü eşlikle çal, ölçü başına dört aşağı vuruş, akoru 1. vuruşta değiştir. ♩=60'ta başla. Denemeler arasında eli gevşet. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
 
-### M17 Majör gam ve pozisyonlar / Major scale and positions (12)
+### M17 Majör gam ve pozisyonlar / Major scale and positions (13)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -341,6 +341,7 @@
 | gtr-s4-m17-10 | Major-scale checkpoint / Majör gam geçişi | İki oktav gam ve sekansı çalar | G majör 2 oktav ♩=80 sekizlik + üçlü sekans · geçiş | M! | A2+A3 | KL | — |
 | gtr-s4-m17-11 | Degrees on strings 6 and 5 / 6. ve 5. tellerde dereceler | 6. ve 5. tellerde işaretli bir notanın Sol ve Do majör gamındaki derecesini söyler. | Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. | D | A0 | — | — |
 | gtr-s4-m17-12 | Degrees in D and A / Re ve La majörde dereceler | 4. ve 3. tellerde işaretli bir notanın Re ve La majör gamındaki derecesini söyler. | Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. | D | A0 | — | — |
+| gtr-s4-m17-13 | Slow thirds in C major / Do majörde yavaş üçlüler | Do majörü Do3'ten üçlülerle Do4'e çıkıp geri iner, dörtlüklerle ♩=60'ta çalar. | Altı ölçüyü klikle dörtlük olarak çal. ♩=50'den başla, 5'er adımla ♩=60'a çık. | M | A2+A3 | KL | — |
 
 ### M18 Nota okuma: 1. pozisyon / Reading in first position (12)
 
