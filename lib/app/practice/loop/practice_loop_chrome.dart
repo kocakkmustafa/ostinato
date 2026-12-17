@@ -245,8 +245,8 @@ class PracticePrimary extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const SizedBox(
-            width: OstinatoSpace.lgPlus,
-            height: OstinatoSpace.lgPlus,
+            width: 18,
+            height: 18,
             child: OstinatoBusy(strokeWidth: 2),
           ),
           const SizedBox(width: OstinatoSpace.smPlus),
