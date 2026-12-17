@@ -44,6 +44,7 @@ import 'package:permission_handler/permission_handler.dart'
 
 import 'path_layer.dart';
 import 'path_summary.dart';
+import 'stage_body_fit.dart';
 import 'stage_copy.dart';
 import 'stage_layer_chrome.dart';
 import 'stage_layers.dart';
@@ -1133,136 +1134,139 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             excluding: open.isNotEmpty,
             child: ExcludeSemantics(
               excluding: open.isNotEmpty,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  if (!(_micOff && _shelfOpen))
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        OstinatoSpace.lg,
-                        OstinatoSpace.smPlus,
-                        OstinatoSpace.lg,
-                        0,
-                      ),
-                      child: Text(
-                        headline,
-                        key: const Key('stage-headline'),
-                        style: hankenText(size: OstinatoType.small),
-                      ),
-                    ),
-                  if (_micOff) _listeningOff(context, data),
-                  if (_notice)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        OstinatoSpace.lg,
-                        OstinatoSpace.xsPlus,
-                        OstinatoSpace.lg,
-                        0,
-                      ),
-                      // OST-UX-05h1: one live-region node, read once.
-                      child: Semantics(
-                        liveRegion: true,
-                        container: true,
+              // OST-158: scrolls only when the body does not fit.
+              child: StageBodyFit(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    if (!(_micOff && _shelfOpen))
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          OstinatoSpace.lg,
+                          OstinatoSpace.smPlus,
+                          OstinatoSpace.lg,
+                          0,
+                        ),
                         child: Text(
-                          uiText(context, StageCopy.runNotCompleted),
-                          key: const Key('stage-run-not-completed'),
+                          headline,
+                          key: const Key('stage-headline'),
                           style: hankenText(size: OstinatoType.small),
                         ),
                       ),
-                    ),
-                  if (_startUnverified)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        OstinatoSpace.lg,
-                        OstinatoSpace.xsPlus,
-                        OstinatoSpace.lg,
-                        0,
+                    if (_micOff) _listeningOff(context, data),
+                    if (_notice)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          OstinatoSpace.lg,
+                          OstinatoSpace.xsPlus,
+                          OstinatoSpace.lg,
+                          0,
+                        ),
+                        // OST-UX-05h1: one live-region node, read once.
+                        child: Semantics(
+                          liveRegion: true,
+                          container: true,
+                          child: Text(
+                            uiText(context, StageCopy.runNotCompleted),
+                            key: const Key('stage-run-not-completed'),
+                            style: hankenText(size: OstinatoType.small),
+                          ),
+                        ),
                       ),
-                      // OST-UX-05h1: one live-region node, read once.
+                    if (_startUnverified)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          OstinatoSpace.lg,
+                          OstinatoSpace.xsPlus,
+                          OstinatoSpace.lg,
+                          0,
+                        ),
+                        // OST-UX-05h1: one live-region node, read once.
+                        child: Semantics(
+                          liveRegion: true,
+                          container: true,
+                          child: Text(
+                            uiText(context, StageCopy.startNotVerified),
+                            key: const Key('stage-start-unverified'),
+                            style: hankenText(size: OstinatoType.small),
+                          ),
+                        ),
+                      ),
+                    // Keyed: a notice above appears and goes; the practice screen
+                    // (and its run) must never be rebuilt because of it.
+                    Expanded(
+                      key: const Key('stage-practice-slot'),
                       child: Semantics(
-                        liveRegion: true,
-                        container: true,
-                        child: Text(
-                          uiText(context, StageCopy.startNotVerified),
-                          key: const Key('stage-start-unverified'),
-                          style: hankenText(size: OstinatoType.small),
+                        sortKey: const OrdinalSortKey(0),
+                        child: PracticeLoopScreen(
+                          key: ValueKey<int>(_epoch),
+                          lesson: data.lesson.lesson,
+                          progress: _progress!,
+                          stageMode: true,
+                          // OST-UX-05g: the older P0-07 ghost panel never shows on the stage, even
+                          // when `ostinatoGhostScreenOpen` is on (the stage has its own Help).
+                          ghostScreen: false,
+                          // OST-UX-05g2: the chosen help level shapes the line and
+                          // beat; ear/rhythm-only lessons never enter the Ghost.
+                          ghostLevel:
+                              widget.ghostOpen &&
+                                  _ghostLoaded &&
+                                  !_isRhythmOnly(data.lesson.id)
+                              ? _ghost.level
+                              : null,
+                          onController: _gotController,
+                          listenController: _listen,
+                          controllerFactory: widget.controllerFactory,
+                          setupStore: widget.setupStore,
+                          seed: widget.seed,
+                          listeningOff: _micOff,
+                          tuningCardSeen: _tuningSeen,
+                          onStarted: () => _tuningSeen = true,
+                          onPreviewChanged: _onPreview,
+                          onRunRecorded: _afterRun,
+                          onSessionFinished: _onSessionFinished,
+                          beforeStart:
+                              isFreeV1Lesson(
+                                data.lesson.id,
+                                paidFeaturesAvailable:
+                                    widget.paidFeaturesAvailable,
+                              )
+                              ? null
+                              : () => _admitPaid(data.lesson.id),
                         ),
                       ),
                     ),
-                  // Keyed: a notice above appears and goes; the practice screen
-                  // (and its run) must never be rebuilt because of it.
-                  Expanded(
-                    key: const Key('stage-practice-slot'),
-                    child: Semantics(
-                      sortKey: const OrdinalSortKey(0),
-                      child: PracticeLoopScreen(
-                        key: ValueKey<int>(_epoch),
-                        lesson: data.lesson.lesson,
-                        progress: _progress!,
-                        stageMode: true,
-                        // OST-UX-05g: the older P0-07 ghost panel never shows on the stage, even
-                        // when `ostinatoGhostScreenOpen` is on (the stage has its own Help).
-                        ghostScreen: false,
-                        // OST-UX-05g2: the chosen help level shapes the line and
-                        // beat; ear/rhythm-only lessons never enter the Ghost.
-                        ghostLevel:
-                            widget.ghostOpen &&
-                                _ghostLoaded &&
-                                !_isRhythmOnly(data.lesson.id)
-                            ? _ghost.level
-                            : null,
-                        onController: _gotController,
-                        listenController: _listen,
-                        controllerFactory: widget.controllerFactory,
-                        setupStore: widget.setupStore,
-                        seed: widget.seed,
-                        listeningOff: _micOff,
-                        tuningCardSeen: _tuningSeen,
-                        onStarted: () => _tuningSeen = true,
-                        onPreviewChanged: _onPreview,
-                        onRunRecorded: _afterRun,
-                        onSessionFinished: _onSessionFinished,
-                        beforeStart:
-                            isFreeV1Lesson(
-                              data.lesson.id,
-                              paidFeaturesAvailable:
-                                  widget.paidFeaturesAvailable,
-                            )
-                            ? null
-                            : () => _admitPaid(data.lesson.id),
+                    if (_playing && _pinned && _pc != null) _pinnedMetronome(),
+                    if (!_busy) ...<Widget>[
+                      Semantics(
+                        sortKey: const OrdinalSortKey(1),
+                        child: _handles(context),
                       ),
-                    ),
-                  ),
-                  if (_playing && _pinned && _pc != null) _pinnedMetronome(),
-                  if (!_busy) ...<Widget>[
-                    Semantics(
-                      sortKey: const OrdinalSortKey(1),
-                      child: _handles(context),
-                    ),
-                    Semantics(
-                      sortKey: const OrdinalSortKey(2),
-                      child: ToolShelf(
-                        // OST-UX-05h1: short screens (<=700): shelf 17% (10% with the
-                        // mic band) so the safety line and Play stay whole;
-                        // taller screens are unchanged.
-                        maxContentHeight: height <= 700
-                            ? height * (_micOff ? 0.1 : 0.17)
-                            : height * (_micOff ? 0.2 : 0.34),
-                        open: _shelfOpen,
-                        onToggle: () =>
-                            setState(() => _shelfOpen = !_shelfOpen),
-                        controller: _pc,
-                        listen: _listen,
-                        pinned: _pinned,
-                        onPinned: (v) => setState(() => _pinned = v),
-                        ghost: widget.ghostOpen ? _ghost : null,
-                        onGhostSelect: _selectGhost,
-                        helpOpen: _helpOpen,
-                        onHelp: () => setState(() => _helpOpen = !_helpOpen),
+                      Semantics(
+                        sortKey: const OrdinalSortKey(2),
+                        child: ToolShelf(
+                          // OST-UX-05h1: short screens (<=700): shelf 17% (10% with the
+                          // mic band) so the safety line and Play stay whole;
+                          // taller screens are unchanged.
+                          maxContentHeight: height <= 700
+                              ? height * (_micOff ? 0.1 : 0.17)
+                              : height * (_micOff ? 0.2 : 0.34),
+                          open: _shelfOpen,
+                          onToggle: () =>
+                              setState(() => _shelfOpen = !_shelfOpen),
+                          controller: _pc,
+                          listen: _listen,
+                          pinned: _pinned,
+                          onPinned: (v) => setState(() => _pinned = v),
+                          ghost: widget.ghostOpen ? _ghost : null,
+                          onGhostSelect: _selectGhost,
+                          helpOpen: _helpOpen,
+                          onHelp: () => setState(() => _helpOpen = !_helpOpen),
+                        ),
                       ),
-                    ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
           ),
