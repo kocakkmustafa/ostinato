@@ -361,7 +361,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
             OstinatoSpace.lg,
             OstinatoSpace.smPlus,
             OstinatoSpace.lg,
-            32,
+            OstinatoSpace.xxlMinus,
           ),
           children: [
             Row(

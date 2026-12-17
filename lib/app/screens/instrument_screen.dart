@@ -76,7 +76,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                         uiText(context, V1HomeCopy.homeSubtitle),
                         key: const Key('instrument-short-line'),
                         style: hankenText(
-                          size: 14.5,
+                          size: OstinatoType.bodyNudge,
                           color: OstinatoPalette.of(
                             context,
                           ).inkSoft.withValues(alpha: .85),
@@ -156,7 +156,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                                             c.displayName,
                                           ),
                                           style: hankenText(
-                                            size: 19,
+                                            size: OstinatoType.titleNudge,
                                             weight: FontWeight.w600,
                                           ),
                                         ),

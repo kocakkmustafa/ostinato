@@ -293,7 +293,7 @@ class _StarterRow extends StatelessWidget {
           ),
         ),
         child: Ink(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
+          padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.lgMinus, vertical: OstinatoSpace.mdNudge),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.lg),
             color: hue.soft.first,
@@ -318,7 +318,7 @@ class _StarterRow extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: hankenText(
-                        size: 14.5,
+                        size: OstinatoType.bodyNudge,
                         weight: FontWeight.w500,
                         color: hue.ink,
                       ),

@@ -337,7 +337,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                             weight: FontWeight.w500,
                           ),
                         ),
-                        const SizedBox(height: 3),
+                        const SizedBox(height: OstinatoSpace.hairPlus),
                         Text(_clock(), style: monoText()),
                       ],
                     ),
@@ -614,7 +614,7 @@ class _BlindNotice extends StatelessWidget {
           ),
           textAlign: TextAlign.center,
           style: hankenText(
-            size: 14.5,
+            size: OstinatoType.bodyNudge,
             height: 1.55,
             color: OstinatoPalette.of(context).textBody,
           ),
@@ -686,7 +686,7 @@ class _CueBLine extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       key: const Key('observation-cue'),
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
+      padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.lgMinus, vertical: OstinatoSpace.mdNudge),
       decoration: BoxDecoration(
         color: OstinatoPalette.of(context).controlSurface,
         borderRadius: BorderRadius.circular(OstinatoRadius.lg),
@@ -818,7 +818,7 @@ class _NoticeCard extends StatelessWidget {
           key: Key(key),
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Text(title, style: hankenText(size: 19, weight: FontWeight.w500)),
+            Text(title, style: hankenText(size: OstinatoType.titleNudge, weight: FontWeight.w500)),
             const SizedBox(height: OstinatoSpace.sm),
             Text(
               body,

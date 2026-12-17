@@ -456,8 +456,9 @@ void main() {
     // OST-074 #416 follow-ups: the "I can't see." fix and the hands fix are replaced one for one (2 out, 2 in): 11624 - 2 + 2 = 11624.
     // YENI-27: the "translation not yet reviewed by a native speaker" note adds 1 pair: 11624 + 1 = 11625.
     // Settings "Help and feedback" row adds 2 pairs (label, failure line): 11625 + 2 = 11627.
-    // YENİ-25 wave 5 (13th guitar lessons): new pairs added to the table, m07-13 +12, m08-13 +12, m15-13 +10, m16-13 +9, m17-13 +12, m18-13 +12: 11627 + 67 = 11694.
-    expect(appMessageIds, hasLength(11694));
+    // YENİ-25 wave 4 (13th guitar lessons, S3 m10-m13): new pairs added to the table: 11627 + 41 = 11668.
+    // YENİ-25 wave 5 (13th guitar lessons): new pairs added to the table, m07-13 +12, m08-13 +12, m15-13 +10, m16-13 +9, m17-13 +12, m18-13 +12: 11668 + 67 = 11735.
+    expect(appMessageIds, hasLength(11735));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
