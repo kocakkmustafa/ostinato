@@ -190,7 +190,7 @@ class _TunerScreenState extends State<TunerScreen> {
             OstinatoSpace.xlMinus,
             OstinatoSpace.mdPlus,
             OstinatoSpace.xlMinus,
-            40,
+            OstinatoSpace.xxl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

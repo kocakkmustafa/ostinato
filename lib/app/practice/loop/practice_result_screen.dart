@@ -468,7 +468,7 @@ class PracticeResultScreen extends StatelessWidget {
           const SizedBox(height: OstinatoSpace.xsPlus),
           for (final c in gate.checks)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
+              padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hair),
               child: Row(
                 children: [
                   Icon(
@@ -492,7 +492,7 @@ class PracticeResultScreen extends StatelessWidget {
           if (gate.criteria.tempoGate == TempoGate.openingOpensNext &&
               summary.openBpm < summary.targetBpm)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
+              padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hair),
               child: Row(
                 children: [
                   Icon(

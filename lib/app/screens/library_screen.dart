@@ -78,7 +78,7 @@ class LibraryScreen extends StatelessWidget {
               OstinatoSpace.xlMinus,
               OstinatoSpace.md,
               OstinatoSpace.xlMinus,
-              40,
+              OstinatoSpace.xxl,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -101,7 +101,7 @@ class LibraryScreen extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 9),
+                          const SizedBox(width: OstinatoSpace.smNudge),
                           Flexible(
                             child: Text(
                               'Ostinato',
@@ -146,7 +146,7 @@ class LibraryScreen extends StatelessWidget {
                           height: 1.35,
                         ),
                       ),
-                      const SizedBox(height: 7),
+                      const SizedBox(height: OstinatoSpace.smMinus),
                       // DÜZELTME (2026-08-07): önceki cümle "the microphone
                       // listens to what you play" diyordu. Bu build'de
                       // mikrofon GİRİŞİ YOK — `Info.plist`te
@@ -198,7 +198,7 @@ class LibraryScreen extends StatelessWidget {
                 // `test/library_fold_test.dart` yeni konumu ölçüp beyanla
                 // karşılaştırır; bu yorum yerleşimi AÇIKLAR, KORUMAZ.
                 if (starters.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 22),
+                  const SizedBox(height: OstinatoSpace.xlMid),
                   kicker(
                     motionCameraCoachingAvailable
                         ? localized(context, "Start here", "Buradan başlayın")
@@ -208,10 +208,10 @@ class LibraryScreen extends StatelessWidget {
                             "Dersleri incele",
                           ),
                   ),
-                  const SizedBox(height: 11),
+                  const SizedBox(height: OstinatoSpace.mdMinus),
                   for (final (Discipline d, Lesson l) in starters) ...<Widget>[
                     _StarterRow(discipline: d, lesson: l),
-                    const SizedBox(height: 9),
+                    const SizedBox(height: OstinatoSpace.smNudge),
                   ],
                 ],
                 const SizedBox(height: OstinatoSpace.md),
@@ -226,19 +226,19 @@ class LibraryScreen extends StatelessWidget {
                     onPressed: () => openTuner(context),
                   ),
                 ),
-                const SizedBox(height: 22),
+                const SizedBox(height: OstinatoSpace.xlMid),
                 kicker(localized(context, 'Your instruments', 'Çalgılarınız')),
-                const SizedBox(height: 11),
+                const SizedBox(height: OstinatoSpace.mdMinus),
                 for (final Discipline d in open) ...<Widget>[
                   _InstrumentCard(
                     discipline: d,
                     contract: repo.contractOrNull(d.id),
                   ),
-                  const SizedBox(height: 11),
+                  const SizedBox(height: OstinatoSpace.mdMinus),
                   // Open courses first: ear training right after guitar.
                   if (d.id == 'guitar' && ostinatoEarTrainingOpen) ...<Widget>[
                     const _EarTrainingCard(),
-                    const SizedBox(height: 11),
+                    const SizedBox(height: OstinatoSpace.mdMinus),
                   ],
                 ],
               ],

@@ -41,7 +41,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
             OstinatoSpace.xlMinus,
             OstinatoSpace.mdPlus,
             OstinatoSpace.xlMinus,
-            40,
+            OstinatoSpace.xxl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,7 +51,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                 semanticLabel: localized(context, 'Back', 'Geri'),
                 onTap: () => Navigator.of(context).pop(),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: OstinatoSpace.xlMid),
               Text(
                 catalogName(context, lesson.id, lesson.displayName),
                 key: const Key('state-lesson-scored'),
@@ -61,7 +61,7 @@ class LessonScoredScreenRoute extends StatelessWidget {
                   height: 1.15,
                 ),
               ),
-              const SizedBox(height: 11),
+              const SizedBox(height: OstinatoSpace.mdMinus),
               Text(
                 '${lessonMetadata(context, lesson.minutes, lesson.focus)} '
                 '· ${catalogUpperName(context, discipline.id, discipline.displayName)}',

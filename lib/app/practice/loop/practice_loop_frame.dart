@@ -122,7 +122,7 @@ class PracticeLoopBody extends StatelessWidget {
                       reverse: true,
                       padding: const EdgeInsets.fromLTRB(
                         OstinatoSpace.lg,
-                        2,
+                        OstinatoSpace.hair,
                         OstinatoSpace.lg,
                         OstinatoSpace.xsPlus,
                       ),

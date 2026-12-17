@@ -44,7 +44,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                     OstinatoSpace.xlMinus,
                     OstinatoSpace.mdPlus,
                     OstinatoSpace.xlMinus,
-                    22,
+                    OstinatoSpace.xlMid,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +58,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                         ),
                         onTap: () => Navigator.of(context).pop(),
                       ),
-                      const SizedBox(height: 22),
+                      const SizedBox(height: OstinatoSpace.xlMid),
                       Text(
                         catalogName(
                           context,
@@ -71,7 +71,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                           color: OstinatoPalette.of(context).inkSoft,
                         ),
                       ),
-                      const SizedBox(height: 9),
+                      const SizedBox(height: OstinatoSpace.smNudge),
                       Text(
                         uiText(context, V1HomeCopy.homeSubtitle),
                         key: const Key('instrument-short-line'),
@@ -169,7 +169,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  const SizedBox(height: 7),
+                                  const SizedBox(height: OstinatoSpace.smMinus),
                                   Text(
                                     courseMetadata(
                                       context,
@@ -179,7 +179,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                                     ),
                                     style: monoText(color: hue.ink),
                                   ),
-                                  const SizedBox(height: 11),
+                                  const SizedBox(height: OstinatoSpace.mdMinus),
                                   Text(
                                     catalogGoal(context, c.id, c.goal),
                                     style: hankenText(

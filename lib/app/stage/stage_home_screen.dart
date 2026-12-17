@@ -897,7 +897,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     return Padding(
       padding: EdgeInsets.fromLTRB(
         OstinatoSpace.lg,
-        compact ? 10 : OstinatoSpace.xsPlus,
+        compact ? OstinatoSpace.smPlus : OstinatoSpace.xsPlus,
         OstinatoSpace.lg,
         0,
       ),

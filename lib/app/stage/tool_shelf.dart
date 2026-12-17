@@ -326,7 +326,7 @@ class ToolShelf extends StatelessWidget {
           for (final i in GhostItem.values)
             if (GhostPolicy.itemsFor(g.level).contains(i))
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
+                padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hair),
                 child: Text(
                   uiText(context, _itemCopy(i)),
                   key: Key('ghost-item-${i.name}'),
@@ -335,7 +335,7 @@ class ToolShelf extends StatelessWidget {
               ),
           if (GhostPolicy.itemsFor(g.level).isEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
+              padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hair),
               child: Text(
                 uiText(context, GhostLevelCopy.noExtraHelp),
                 key: const Key('ghost-item-none'),

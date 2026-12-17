@@ -153,7 +153,7 @@ class _Step extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            if (top != null) ...<Widget>[top!, const SizedBox(height: 22)],
+            if (top != null) ...<Widget>[top!, const SizedBox(height: OstinatoSpace.xlMid)],
             ...children,
           ],
         ),
@@ -228,7 +228,7 @@ class _WelcomeStep extends StatelessWidget {
       // YENİ-20: the data and wellness statements stay on the one welcome
       // page (scrolling, no extra tap); permission itself is asked in the
       // first measured lesson.
-      const SizedBox(height: 22),
+      const SizedBox(height: OstinatoSpace.xlMid),
       kicker(
         localized(context, 'Sensors and your data', 'Sensörler ve verileriniz'),
       ),
@@ -310,7 +310,7 @@ class _SensorCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         kicker(title),
-        const SizedBox(height: 9),
+        const SizedBox(height: OstinatoSpace.smNudge),
         Text(
           body,
           style: hankenText(

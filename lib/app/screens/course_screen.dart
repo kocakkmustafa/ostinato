@@ -64,7 +64,7 @@ class CourseScreenRoute extends StatelessWidget {
             OstinatoSpace.xlMinus,
             OstinatoSpace.mdPlus,
             OstinatoSpace.xlMinus,
-            40,
+            OstinatoSpace.xxl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,7 +74,7 @@ class CourseScreenRoute extends StatelessWidget {
                 semanticLabel: localized(context, 'Back', 'Geri'),
                 onTap: () => Navigator.of(context).pop(),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: OstinatoSpace.xlMid),
               Text(
                 catalogUpperName(
                   context,
@@ -83,7 +83,7 @@ class CourseScreenRoute extends StatelessWidget {
                 ),
                 style: monoText(color: hue.ink),
               ),
-              const SizedBox(height: 9),
+              const SizedBox(height: OstinatoSpace.smNudge),
               // Store review 2026-11-02 (screen 40): the heading is the
               // course's short title; its long description follows as body.
               Text(
@@ -115,7 +115,7 @@ class CourseScreenRoute extends StatelessWidget {
                 ),
                 style: monoText(),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: OstinatoSpace.xlMid),
               for (final Lesson l in course.lessons)
                 Padding(
                   padding: const EdgeInsets.only(bottom: OstinatoSpace.smPlus),
@@ -238,12 +238,12 @@ class _LessonRow extends StatelessWidget {
                   const SizedBox(height: OstinatoSpace.smPlus),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 9,
+                      horizontal: OstinatoSpace.smNudge,
                       vertical: OstinatoSpace.xs,
                     ),
                     decoration: BoxDecoration(
                       color: chipBg,
-                      borderRadius: BorderRadius.circular(7),
+                      borderRadius: BorderRadius.circular(OstinatoRadius.smMinus),
                     ),
                     child: Text(
                       switch (lesson.kind) {
@@ -278,7 +278,7 @@ class _LessonRow extends StatelessWidget {
                 ],
               ),
               if (firstSentence.isNotEmpty) ...<Widget>[
-                const SizedBox(height: 7),
+                const SizedBox(height: OstinatoSpace.smMinus),
                 RichText(
                   text: TextSpan(
                     style: hankenText(

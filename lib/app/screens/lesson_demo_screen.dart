@@ -34,7 +34,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
             OstinatoSpace.xlMinus,
             OstinatoSpace.mdPlus,
             OstinatoSpace.xlMinus,
-            40,
+            OstinatoSpace.xxl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,7 +44,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                 semanticLabel: localized(context, 'Back', 'Geri'),
                 onTap: () => Navigator.of(context).pop(),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: OstinatoSpace.xlMid),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: OstinatoSpace.smPlus,
@@ -73,7 +73,7 @@ class LessonDemoScreenRoute extends StatelessWidget {
                   height: 1.15,
                 ),
               ),
-              const SizedBox(height: 11),
+              const SizedBox(height: OstinatoSpace.mdMinus),
               Text(
                 localized(
                   context,

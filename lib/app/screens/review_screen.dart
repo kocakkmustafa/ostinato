@@ -247,7 +247,7 @@ class ReviewScreenRoute extends StatelessWidget {
             OstinatoSpace.xlMinus,
             OstinatoSpace.smPlus,
             OstinatoSpace.xlMinus,
-            40,
+            OstinatoSpace.xxl,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -265,7 +265,7 @@ class ReviewScreenRoute extends StatelessWidget {
                   Flexible(
                     child: kicker(localized(context, 'Summary', 'ÖZET')),
                   ),
-                  const SizedBox(width: 48),
+                  const SizedBox(width: OstinatoSize.touch),
                 ],
               ),
               const SizedBox(height: OstinatoSpace.lgPlus),
