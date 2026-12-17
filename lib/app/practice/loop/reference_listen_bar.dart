@@ -82,7 +82,7 @@ class ReferenceListenBar extends StatelessWidget {
                   ),
               ],
             ),
-          const SizedBox(height: 6),
+          const SizedBox(height: OstinatoSpace.xsPlus),
           Text(
             switch (c.state) {
               ReferenceListenState.preparing => uiText(

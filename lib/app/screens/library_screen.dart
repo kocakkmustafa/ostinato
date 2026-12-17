@@ -74,7 +74,12 @@ class LibraryScreen extends StatelessWidget {
         ),
         child: SafeArea(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, OstinatoSpace.md, 20, 40),
+            padding: const EdgeInsets.fromLTRB(
+              OstinatoSpace.xlMinus,
+              OstinatoSpace.md,
+              OstinatoSpace.xlMinus,
+              40,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
@@ -122,12 +127,12 @@ class LibraryScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: OstinatoSpace.xlMinus),
                 const RecommendedUpdateBanner(),
                 GlassCard(
                   borderRadius: 18,
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
+                    horizontal: OstinatoSpace.lgPlus,
                     vertical: OstinatoSpace.lg,
                   ),
                   child: Column(
@@ -358,7 +363,7 @@ class _InstrumentCard extends StatelessWidget {
           ),
         ),
         child: Ink(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.xl),
             gradient: hue.gradient,
@@ -391,7 +396,7 @@ class _InstrumentCard extends StatelessWidget {
                   Icon(Icons.chevron_right, color: hue.ink),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: OstinatoSpace.smPlus),
               // v1 (kurucu, 2026-11-01): eğitmen açı çubuğu kalktı. Gitar
               // ölçülü pratiğe açılır. 1.0.3: ses ve piyano kartları yok.
               if (discipline.id == 'guitar') _MeasuredNextLine(color: hue.ink),
@@ -437,7 +442,7 @@ class _EarTrainingCard extends StatelessWidget {
           ),
         ),
         child: Ink(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(OstinatoSpace.lgPlus),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(OstinatoRadius.xl),
             gradient: LinearGradient(
@@ -462,7 +467,7 @@ class _EarTrainingCard extends StatelessWidget {
                   const Icon(Icons.chevron_right),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: OstinatoSpace.smPlus),
               _MeasuredNextLine(color: palette.ink, course: 'ear'),
             ],
           ),
@@ -562,7 +567,10 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
                     'Dersler yüklenemedi.',
                   ),
                   key: Key('$prefix-card-error'),
-                  style: hankenText(size: OstinatoType.captionPlus, color: widget.color),
+                  style: hankenText(
+                    size: OstinatoType.captionPlus,
+                    color: widget.color,
+                  ),
                 ),
               ),
               TextButton(

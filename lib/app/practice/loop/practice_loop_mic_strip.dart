@@ -123,7 +123,7 @@ class PracticeMicStrip extends StatelessWidget {
       return GlassCard(
         padding: const EdgeInsets.symmetric(
           horizontal: OstinatoSpace.md,
-          vertical: 10,
+          vertical: OstinatoSpace.smPlus,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,11 +135,11 @@ class PracticeMicStrip extends StatelessWidget {
                 meter,
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: OstinatoSpace.xsPlus),
             labelText,
             if (!listeningOff)
               Padding(
-                padding: const EdgeInsets.only(top: 6),
+                padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
                 child: Directionality(
                   textDirection: TextDirection.ltr,
                   child: Wrap(
@@ -161,7 +161,7 @@ class PracticeMicStrip extends StatelessWidget {
     return GlassCard(
       padding: const EdgeInsets.symmetric(
         horizontal: OstinatoSpace.md,
-        vertical: 10,
+        vertical: OstinatoSpace.smPlus,
       ),
       child: Row(
         children: [

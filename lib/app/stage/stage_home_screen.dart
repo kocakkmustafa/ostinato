@@ -897,7 +897,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     return Padding(
       padding: EdgeInsets.fromLTRB(
         OstinatoSpace.lg,
-        compact ? 10 : 6,
+        compact ? 10 : OstinatoSpace.xsPlus,
         OstinatoSpace.lg,
         0,
       ),
@@ -1143,7 +1143,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                       Padding(
                         padding: const EdgeInsets.fromLTRB(
                           OstinatoSpace.lg,
-                          10,
+                          OstinatoSpace.smPlus,
                           OstinatoSpace.lg,
                           0,
                         ),
@@ -1158,7 +1158,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                       Padding(
                         padding: const EdgeInsets.fromLTRB(
                           OstinatoSpace.lg,
-                          6,
+                          OstinatoSpace.xsPlus,
                           OstinatoSpace.lg,
                           0,
                         ),
@@ -1177,7 +1177,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                       Padding(
                         padding: const EdgeInsets.fromLTRB(
                           OstinatoSpace.lg,
-                          6,
+                          OstinatoSpace.xsPlus,
                           OstinatoSpace.lg,
                           0,
                         ),
@@ -1356,7 +1356,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         OstinatoSpace.lg,
-        6,
+        OstinatoSpace.xsPlus,
         OstinatoSpace.lg,
         OstinatoSpace.sm,
       ),

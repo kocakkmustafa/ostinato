@@ -109,7 +109,12 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
       showDragHandle: true,
       builder: (sheet) => SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            0,
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.xlMinus,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,7 +160,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                   label: Text(uiText(sheet, RetentionCopy.voiceRest)),
                   onPressed: () => Navigator.of(sheet).pop('rest'),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: OstinatoSpace.xsPlus),
                 Text(
                   uiText(sheet, RetentionCopy.voiceRestNote),
                   style: hankenText(size: OstinatoType.caption, height: 1.4),
@@ -185,11 +190,16 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
     final ink = p.voice.ink;
     String n(int v) => appInteger(context, v);
     return Padding(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(top: OstinatoSpace.smPlus),
       child: GlassCard(
         key: const Key('weekly-goal-card'),
         borderRadius: 18,
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 10),
+        padding: const EdgeInsets.fromLTRB(
+          OstinatoSpace.lgPlus,
+          OstinatoSpace.mdPlus,
+          OstinatoSpace.lgPlus,
+          OstinatoSpace.smPlus,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -205,7 +215,10 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                       values: {'v0': n(status.credit), 'v1': n(status.goal)},
                     ),
                     key: const Key('weekly-goal-progress'),
-                    style: hankenText(size: OstinatoType.leadPlus, weight: FontWeight.w600),
+                    style: hankenText(
+                      size: OstinatoType.leadPlus,
+                      weight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 for (var i = 0; i < status.goal; i++)
@@ -223,7 +236,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                   ),
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: OstinatoSpace.xsPlus),
             Text(
               [
                 status.currentWeekMet
@@ -250,7 +263,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
               key: const Key('weekly-goal-streak'),
               style: hankenText(size: OstinatoType.small, height: 1.45),
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: OstinatoSpace.xsPlus),
             Text(
               uiText(context, RetentionCopy.rules),
               style: hankenText(

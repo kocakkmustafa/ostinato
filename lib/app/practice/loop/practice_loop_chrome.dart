@@ -143,7 +143,10 @@ class PracticeTopBar extends StatelessWidget {
         Expanded(
           child: Text(
             lesson.title.of(context),
-            style: hankenText(size: OstinatoType.leadPlus, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.leadPlus,
+              weight: FontWeight.w600,
+            ),
           ),
         ),
         if (!freeTempo)
@@ -246,7 +249,7 @@ class PracticePrimary extends StatelessWidget {
             height: 18,
             child: OstinatoBusy(strokeWidth: 2),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: OstinatoSpace.smPlus),
           Flexible(
             child: Text(
               localized(
@@ -285,7 +288,7 @@ class PracticePrimary extends StatelessWidget {
             tempos: [c.tempo.bpm],
             enabled: referenceEnabled,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: OstinatoSpace.smPlus),
         ],
         FocusRing(
           borderRadius: OstinatoRadius.all(OstinatoRadius.pill),

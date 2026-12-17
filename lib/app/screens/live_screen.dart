@@ -300,7 +300,12 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 10, 20, 20),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.smPlus,
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.xlMinus,
+          ),
           child: Column(
             children: <Widget>[
               Row(
@@ -429,7 +434,7 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
             _defaultCueTreatment == CueTreatment.ambient &&
             _state is Measuring)
           Padding(
-            padding: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.only(bottom: OstinatoSpace.smPlus),
             child: _CueBLine(
               inBand: (_state as Measuring).inBand,
               // B: kesintisiz, cooldown'suz (tasarımın kendi şartı — "no
@@ -464,7 +469,10 @@ class _LiveScreenRouteState extends State<LiveScreenRoute> {
                 'Stop and see the summary',
                 'Durdur ve özeti gör',
               ),
-              style: hankenText(size: OstinatoType.bodyPlus, weight: FontWeight.w500),
+              style: hankenText(
+                size: OstinatoType.bodyPlus,
+                weight: FontWeight.w500,
+              ),
             ),
           ),
       ],
@@ -597,7 +605,7 @@ class _BlindNotice extends StatelessWidget {
           ),
           style: hankenText(size: 21, weight: FontWeight.w500),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: OstinatoSpace.smPlus),
         Text(
           localized(
             context,
@@ -634,7 +642,11 @@ class _CueAPanel extends StatelessWidget {
         const SizedBox(height: OstinatoSpace.sm),
         Text(
           text,
-          style: hankenText(size: OstinatoType.leadPlus, weight: FontWeight.w500, height: 1.35),
+          style: hankenText(
+            size: OstinatoType.leadPlus,
+            weight: FontWeight.w500,
+            height: 1.35,
+          ),
         ),
         const SizedBox(height: 7),
         Text(
@@ -684,7 +696,7 @@ class _CueBLine extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Padding(
-            padding: const EdgeInsets.only(top: 6),
+            padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
             child: Container(
               width: 7,
               height: 7,
@@ -817,7 +829,7 @@ class _NoticeCard extends StatelessWidget {
               ),
             ),
             if (action != null) ...<Widget>[
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               FilledButton(
                 key: const Key('notice-action'),
                 onPressed: onAction,

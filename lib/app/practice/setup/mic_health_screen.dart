@@ -82,7 +82,12 @@ class _MicrophoneHealthScreenState extends State<MicrophoneHealthScreen> {
       backgroundColor: palette.surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            40,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[

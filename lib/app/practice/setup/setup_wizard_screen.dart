@@ -198,7 +198,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
             OstinatoSpace.lg,
-            10,
+            OstinatoSpace.smPlus,
             OstinatoSpace.lg,
             OstinatoSpace.xl,
           ),
@@ -216,7 +216,10 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
                   Expanded(
                     child: Text(
                       localized(context, 'Setup', 'Kurulum'),
-                      style: hankenText(size: OstinatoType.titlePlus, weight: FontWeight.w600),
+                      style: hankenText(
+                        size: OstinatoType.titlePlus,
+                        weight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -335,8 +338,11 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
     ),
   );
 
-  Text _body(String text, {Key? key}) =>
-      Text(text, key: key, style: hankenText(size: OstinatoType.smallPlus, height: 1.45));
+  Text _body(String text, {Key? key}) => Text(
+    text,
+    key: key,
+    style: hankenText(size: OstinatoType.smallPlus, height: 1.45),
+  );
 
   Widget _placement(BuildContext context) {
     final palette = OstinatoPalette.of(context);
@@ -352,7 +358,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           'Telefonu önüne koy: ses deliğine yaklaşık 50 cm, mikrofon gitara dönük. Kılıf mikrofonu kapatmasın.',
         ),
       ),
-      const SizedBox(height: 6),
+      const SizedBox(height: OstinatoSpace.xsPlus),
       _body(
         localized(
           context,
@@ -362,7 +368,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       ),
       for (final w in warnings)
         Padding(
-          padding: const EdgeInsets.only(top: 6),
+          padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
           child: Text(
             setupWarningText(context, w),
             key: Key('setup-warning-${w.name}'),
@@ -371,7 +377,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
         ),
       if (ios)
         Padding(
-          padding: const EdgeInsets.only(top: 6),
+          padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
           child: Text(
             localized(
               context,
@@ -379,7 +385,10 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
               'Ses Tanıma açıksa (Ayarlar › Erişilebilirlik), pratik sırasında kapat; mikrofonu kullanabilir.',
             ),
             key: const Key('setup-sound-recognition'),
-            style: hankenText(size: OstinatoType.captionPlus, color: palette.textMuted),
+            style: hankenText(
+              size: OstinatoType.captionPlus,
+              color: palette.textMuted,
+            ),
           ),
         ),
       _buttons(
@@ -393,7 +402,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   Widget _meter(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     return Padding(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(top: OstinatoSpace.smPlus),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(4),
         child: LinearProgressIndicator(
@@ -473,7 +482,10 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           child: Text(
             status,
             key: const Key('setup-room-status'),
-            style: hankenText(size: OstinatoType.smallPlus, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.smallPlus,
+              weight: FontWeight.w600,
+            ),
           ),
         ),
       if (room != null && m.roomNoisy)
@@ -485,7 +497,10 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
               'The room is loud; a quieter place makes notes clearer.',
               'Oda gürültülü; daha sessiz bir yer notaları netleştirir.',
             ),
-            style: hankenText(size: OstinatoType.captionPlus, color: palette.warnInk),
+            style: hankenText(
+              size: OstinatoType.captionPlus,
+              color: palette.warnInk,
+            ),
           ),
         ),
       if (room == null)
@@ -606,7 +621,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           'Telefonu yerinde bırak. 8 klik çalıp mikrofonun onları ne zaman duyduğunu ölçeceğim. Sessiz kal; dokunman ya da alkışlaman gerekmez.',
         ),
       ),
-      const SizedBox(height: 6),
+      const SizedBox(height: OstinatoSpace.xsPlus),
       _body(
         localized(
           context,
@@ -621,7 +636,10 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           child: Text(
             status,
             key: const Key('setup-latency-status'),
-            style: hankenText(size: OstinatoType.smallPlus, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.smallPlus,
+              weight: FontWeight.w600,
+            ),
           ),
         ),
       if (measured)
@@ -681,7 +699,10 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           child: Text(
             status,
             key: const Key('setup-tuning-status'),
-            style: hankenText(size: OstinatoType.smallPlus, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.smallPlus,
+              weight: FontWeight.w600,
+            ),
           ),
         ),
       if (check == null)
@@ -732,7 +753,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           ),
         if (routes.isNotEmpty)
           Padding(
-            padding: const EdgeInsets.only(top: 6),
+            padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
             child: Text(
               localized(
                 context,

@@ -106,7 +106,7 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           kicker(uiText(context, OwnRecordingCopy.takeTitle)),
-          const SizedBox(height: 10),
+          const SizedBox(height: OstinatoSpace.smPlus),
           OutlinedButton(
             key: const Key('own-take-toggle'),
             onPressed: _toggle,

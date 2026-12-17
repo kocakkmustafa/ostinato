@@ -13,14 +13,33 @@ void main() {
   test('OstinatoSpace: ordered scale of the dominant gaps', () {
     const List<double> scale = <double>[
       OstinatoSpace.xs,
+      OstinatoSpace.xsPlus,
+      OstinatoSpace.sm,
+      OstinatoSpace.smPlus,
+      OstinatoSpace.md,
+      OstinatoSpace.mdPlus,
+      OstinatoSpace.lg,
+      OstinatoSpace.lgPlus,
+      OstinatoSpace.xlMinus,
+      OstinatoSpace.xl,
+    ];
+    expect(scale, <double>[4, 6, 8, 10, 12, 14, 16, 18, 20, 24]);
+    for (int i = 1; i < scale.length; i++) {
+      expect(scale[i], greaterThan(scale[i - 1]));
+    }
+  });
+
+  test('OstinatoSpace: base steps stay multiples of 4', () {
+    const List<double> base = <double>[
+      OstinatoSpace.xs,
       OstinatoSpace.sm,
       OstinatoSpace.md,
       OstinatoSpace.lg,
       OstinatoSpace.xl,
     ];
-    expect(scale, <double>[4, 8, 12, 16, 24]);
-    for (int i = 1; i < scale.length; i++) {
-      expect(scale[i], greaterThan(scale[i - 1]));
+    expect(base, <double>[4, 8, 12, 16, 24]);
+    for (final double v in base) {
+      expect(v % 4, 0);
     }
   });
 

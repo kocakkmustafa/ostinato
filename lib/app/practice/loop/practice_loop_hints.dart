@@ -100,7 +100,12 @@ class PracticeSetupCard extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
       child: GlassCard(
         key: const Key('practice-setup-card'),
-        padding: const EdgeInsetsDirectional.fromSTEB(14, 10, 6, 10),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          OstinatoSpace.mdPlus,
+          OstinatoSpace.smPlus,
+          OstinatoSpace.xsPlus,
+          OstinatoSpace.smPlus,
+        ),
         child: Row(
           children: [
             Expanded(

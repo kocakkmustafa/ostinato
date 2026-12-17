@@ -191,7 +191,12 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 30),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            30,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
@@ -217,14 +222,14 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
                   const SizedBox(width: 48),
                 ],
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               _StepBar(
                 stage: _stage,
                 hue: OstinatoPalette.of(
                   context,
                 ).instrument(widget.discipline.id),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               Expanded(child: _stageBody(context)),
             ],
           ),
@@ -243,7 +248,11 @@ class _SetupCheckScreenRouteState extends State<SetupCheckScreenRoute> {
               _describeFailure(_failure!),
               key: const Key('setup-camera-failed'),
               textAlign: TextAlign.center,
-              style: hankenText(size: OstinatoType.bodyPlus, color: Colors.white, height: 1.5),
+              style: hankenText(
+                size: OstinatoType.bodyPlus,
+                color: Colors.white,
+                height: 1.5,
+              ),
             ),
           ),
         ),
@@ -381,7 +390,7 @@ class _StepBar extends StatelessWidget {
                             : OstinatoPalette.of(context).outline),
                 ),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: OstinatoSpace.xsPlus),
               Text(
                 label,
                 style: monoText(
@@ -471,7 +480,7 @@ class _CameraStage extends StatelessWidget {
           ),
         ),
         if (kicker != null) ...<Widget>[
-          const SizedBox(height: 14),
+          const SizedBox(height: OstinatoSpace.mdPlus),
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(OstinatoSpace.lg),
@@ -492,13 +501,16 @@ class _CameraStage extends StatelessWidget {
                         : OstinatoPalette.of(context).textMono,
                   ),
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: OstinatoSpace.xsPlus),
                 Text(
                   title ?? '',
                   style: hankenText(size: 19, weight: FontWeight.w500),
                 ),
-                const SizedBox(height: 6),
-                Text(body ?? '', style: hankenText(size: OstinatoType.smallPlus, height: 1.5)),
+                const SizedBox(height: OstinatoSpace.xsPlus),
+                Text(
+                  body ?? '',
+                  style: hankenText(size: OstinatoType.smallPlus, height: 1.5),
+                ),
               ],
             ),
           ),
@@ -575,7 +587,7 @@ class _RoomGapNotice extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             kicker('Room noise floor'),
-            const SizedBox(height: 10),
+            const SizedBox(height: OstinatoSpace.smPlus),
             Text(
               'Not measured in this build.',
               key: const Key('setup-room-gap-title'),
@@ -601,7 +613,7 @@ class _RoomGapNotice extends StatelessWidget {
           ],
         ),
       ),
-      const SizedBox(height: 18),
+      const SizedBox(height: OstinatoSpace.lgPlus),
       PrimaryButton(label: 'Continue', onPressed: onContinue),
     ],
   );
@@ -625,7 +637,7 @@ class _PassedStage extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: <Widget>[
       Container(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
         decoration: BoxDecoration(
           gradient: OstinatoPalette.of(
             context,
@@ -659,7 +671,7 @@ class _PassedStage extends StatelessWidget {
           ],
         ),
       ),
-      const SizedBox(height: 18),
+      const SizedBox(height: OstinatoSpace.lgPlus),
       PrimaryButton(
         label: 'Start the lesson',
         onPressed: () => Navigator.of(context).pushReplacement(

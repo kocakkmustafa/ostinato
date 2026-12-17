@@ -97,7 +97,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const SizedBox(height: OstinatoSpace.md),
               const Expanded(child: _WelcomeStep()),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 6, 20, 18),
+                padding: const EdgeInsets.fromLTRB(
+                  OstinatoSpace.xlMinus,
+                  OstinatoSpace.xsPlus,
+                  OstinatoSpace.xlMinus,
+                  OstinatoSpace.lgPlus,
+                ),
                 child: PrimaryButton(
                   key: const Key('onboarding-primary'),
                   label: widget.stageHomeOpen
@@ -133,7 +138,12 @@ class _Step extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (BuildContext ctx, BoxConstraints c) => SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+      padding: const EdgeInsets.fromLTRB(
+        OstinatoSpace.xlMinus,
+        OstinatoSpace.lgPlus,
+        OstinatoSpace.xlMinus,
+        28,
+      ),
       // Kısa adımda içerik dikeyde ortalanır, uzun adımda normal akar
       // (ekran kanıtı O-046: adım 1-2'de kartla düğme arasında ~200px ölü
       // boşluk vardı, adım 3'te ise taşma — aynı ekranda iki zıt kusur).
@@ -184,7 +194,7 @@ class _WelcomeStep extends StatelessWidget {
     ),
     children: <Widget>[
       kicker(localized(context, 'Welcome', 'Hoş geldin')),
-      const SizedBox(height: 10),
+      const SizedBox(height: OstinatoSpace.smPlus),
       Text(
         uiText(context, V1HomeCopy.welcomeTitle),
         key: const Key('onboarding-welcome-title'),
@@ -199,12 +209,12 @@ class _WelcomeStep extends StatelessWidget {
           color: OstinatoPalette.of(context).textBody,
         ),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: OstinatoSpace.mdPlus),
       GlassCard(
         borderRadius: 18,
         padding: const EdgeInsets.symmetric(
           horizontal: OstinatoSpace.lg,
-          vertical: 14,
+          vertical: OstinatoSpace.mdPlus,
         ),
         child: Text(
           uiText(context, V1PaywallCopy.welcomeNoteOstinatoOnly),
@@ -222,7 +232,7 @@ class _WelcomeStep extends StatelessWidget {
       kicker(
         localized(context, 'Sensors and your data', 'Sensörler ve verileriniz'),
       ),
-      const SizedBox(height: 10),
+      const SizedBox(height: OstinatoSpace.smPlus),
       Text(
         localized(context, 'What we will ask for.', 'Hangi izni isteyeceğiz?'),
         key: const Key('onboarding-sensors-title'),
@@ -232,7 +242,7 @@ class _WelcomeStep extends StatelessWidget {
           height: 1.12,
         ),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: OstinatoSpace.mdPlus),
       _SensorCard(
         title: uiText(context, V1HomeCopy.micTitle),
         key: const Key('onboarding-microphone-card'),
