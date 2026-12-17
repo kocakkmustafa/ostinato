@@ -287,7 +287,7 @@
 
 ---
 
-## S4 — Barre, gam, okuma ve kollar (89 yazılan / 61 öğrenci yolu)
+## S4 — Barre, gam, okuma ve kollar (90 yazılan / 61 öğrenci yolu)
 
 ### M15 Barre: E-şekli / Barre: E shape (13)
 
@@ -343,7 +343,7 @@
 | gtr-s4-m17-12 | Degrees in D and A / Re ve La majörde dereceler | 4. ve 3. tellerde işaretli bir notanın Re ve La majör gamındaki derecesini söyler. | Klavye şemasında 8 soruyu yanıtla: işaretli notanın gösterilen tondaki derecesini söyle. | D | A0 | — | — |
 | gtr-s4-m17-13 | Slow thirds in C major / Do majörde yavaş üçlüler | Do majörü Do3'ten üçlülerle Do4'e çıkıp geri iner, dörtlüklerle ♩=60'ta çalar. | Altı ölçüyü klikle dörtlük olarak çal. ♩=50'den başla, 5'er adımla ♩=60'a çık. | M | A2+A3 | KL | — |
 
-### M18 Nota okuma: 1. pozisyon / Reading in first position (12)
+### M18 Nota okuma: 1. pozisyon / Reading in first position (13)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -359,6 +359,7 @@
 | gtr-s4-m18-10 | Sight-reading checkpoint / Deşifre geçişi | Görülmemiş 8 ölçüyü okur | Görülmemiş 8 ölçü · ♩=66 · geçiş | M! | A2+A3 | KL | — |
 | gtr-s4-m18-11 | Key signature names / Donanımdan ton adı | En çok üç diyezli bir donanımdan majör tonu söyler. | Portede 8 soruyu yanıtla: donanımdan majör tonun adını söyle. | D | A0 | — | — |
 | gtr-s4-m18-12 | Natural notes in first position / İlk pozisyonda doğal notalar | İlk pozisyonda, 0–3. perdelerde altı telin doğal notalarını söyler. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
+| gtr-s4-m18-13 | Slow reading: D major in 3/4 / Yavaş okuma: 3/4'te Re majör | 3/4'te Re majör sekiz ölçülük bir dizeyi okur ve her Fa ile Do'yu donanımın dediği gibi çalar, ♩=60'ta. | Önce donanımdaki iki diyezi söyle ve bir ölçüyü yüksek sesle say. Sonra sekiz ölçüyü porteden 3/4'te klikle çal. ♩=50'den başla, 5'er adımla ♩=60'a çık. | M | A2+A3 | KL | — |
 
 ### M19A Kol A: Akustik / Fingerstyle — Track A: Acoustic / Fingerstyle (18)
 
