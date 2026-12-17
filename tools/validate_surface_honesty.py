@@ -674,7 +674,7 @@ NETWORK_DEPS_RECORDED = {
                     "'hiçbir şey yüklenmiyor' iddiaları HÂLÂ DOĞRU; ama "
                     "'ürün ağa çıkmıyor' cümlesi bu paket yüzünden YANLIŞ "
                     "olurdu — ölçüldü: öyle bir cümle sevk edilmiyor (0)",
-    "http": "1.6.0 doğrudan dev bağımlılığı; test/support/account_delete_fixture.dart "
+    "http": "1.7.0 doğrudan dev bağımlılığı; test/support/account_delete_fixture.dart "
             "MockClient kullanır, üretim lib/ altında package:http importu yok. "
             "Ortak hesap transitif HTTP yeteneği ayrıca Motion/Supabase kayıtlarında "
             "yer alır; istemci ağ açabilir ve güvenli sınıfına konmaz. Önceki "
