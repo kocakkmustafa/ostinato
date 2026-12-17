@@ -577,14 +577,16 @@ jobs:
         # tavanlarıyla karşılaştırılır. Aşım ya da okunamayan ölçüm işi kırar.
         run: tools/ci_size_budget.sh ios build/ios/iphoneos/Runner.app
 
-  # Rust R0 — fmt, clippy, test, deny, .so kapıları, Dart duman testi (OST-062).
-  rust-r0:
-    name: rust-r0
+  # Rust R0 — fmt, clippy, test, deny, Dart duman testi (OST-062). Üç iş: `rust-r0-check`
+  # (kapı adımları) ve `rust-r0-cov` (kapsama) PARALEL koşar; zorunlu kontrol olan son `rust-r0`
+  # ikisini bekler (gates ile aynı desen).
+  rust-r0-check:
+    name: rust-r0-check
     # Ayrı iş (Rust Planı §4.3): mevcut `gates` işine bindirilmez. Rust Ostinato
     # ürününe BAĞLI değildir; bu iş iskeletin yeşil kaldığını ve maliyetini
     # (süre) gösterir. R0 ölçümü bu işin ilk koşusundan okunur.
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 20
     # Bu iş yalnız okur; üçüncü taraf eylemler tam commit SHA'sına pinli
     # (etiketler 2026-12-02'de çözüldü: rust-cache v2, cargo-deny-action v2).
     permissions:
@@ -686,6 +688,26 @@ jobs:
         working-directory: rust
         run: cargo test --locked -p ostinato_parity --test r2_aligner -- --nocapture
 
+  # Rust kapsaması (parity crate satır >= %90; Kılavuz K3). Yalnız cargo gerekir: Flutter, Dart,
+  # pub önbelleği, poz modeli, motion-core jetonu ve hook önbelleği bu adımlarca KULLANILMAZ
+  # (rust/ çalışma alanında git bağımlılığı yok; parity testleri yalnız cargo + repodaki golden dosyalar).
+  rust-r0-cov:
+    name: rust-r0-cov
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Rust araç zinciri (rust-toolchain.toml, somut sürüm)
+        run: (cd rust && rustup toolchain install)
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: rust
+
       - name: cargo-llvm-cov önbelleği
         id: llvm-cov-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -705,3 +727,19 @@ jobs:
         run: |
           rustup component add llvm-tools-preview
           cargo llvm-cov --locked -p ostinato_parity --summary-only --fail-under-lines 90
+
+  # The required check. Fails unless BOTH parts succeeded (skipped/cancelled = failure).
+  rust-r0:
+    name: rust-r0
+    needs: [rust-r0-check, rust-r0-cov]
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Tüm parçalar başarılı mı
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "part results: $RESULTS"
+          [ "$(echo "$RESULTS" | wc -w)" -eq 2 ] || exit 1
+          for r in $RESULTS; do [ "$r" = "success" ] || exit 1; done
