@@ -1,0 +1,99 @@
+{
+  "id": "ear-s2-m07-09",
+  "title": {
+    "en": "Ties in one bar",
+    "tr": "Bir ölçüde bağlar"
+  },
+  "goal": {
+    "en": "Writes a heard one-bar rhythm with a tie.",
+    "tr": "Duyduğu bağlı bir ölçülük ritmi yazar."
+  },
+  "explanation": [
+    {
+      "en": "A tie joins two notes of the same pitch into one longer sound. Only the first note is played.",
+      "tr": "Bağ, aynı perdedeki iki notayı tek uzun seste birleştirir. Yalnız ilk nota çalınır."
+    },
+    {
+      "en": "In one bar the tie sits in the middle: it joins a note that ends where beat 3 begins to the note that starts on beat 3.",
+      "tr": "Tek ölçüde bağ ortada durur: 3. vuruşun başında biten notayı, 3. vuruşta başlayan notaya bağlar."
+    },
+    {
+      "en": "Add up the values: a quarter tied to a quarter lasts two beats.",
+      "tr": "Değerleri topla: dörtlüğe bağlı dörtlük iki vuruş sürer."
+    },
+    {
+      "en": "A tie has no new attack: listen for a sound that keeps going through beat 3.",
+      "tr": "Bağda yeni bir vuruş sesi yoktur: 3. vuruşu aşarak süren sesi dinle."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [
+      "KL"
+    ],
+    "brief": {
+      "en": "One-bar click count-in; the dictation rhythms play on one synthesized note at ♩=60.",
+      "tr": "Bir ölçülük klik girişi; dikte ritimleri ♩=60'ta tek bir sentez notasında çalar."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Hear each one-bar rhythm and write it with the note buttons, tie included. Eight dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
+      "tr": "Her bir ölçülük ritmi dinle ve bağıyla birlikte nota düğmeleriyle yaz. Sekiz dikte. Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "rhythm_dictation",
+      "count": 8,
+      "params": {
+        "values": [
+          "half",
+          "quarter",
+          "eighthPair",
+          "quarterRest"
+        ],
+        "ties": true,
+        "bars": 1,
+        "bpm": 60,
+        "meter": "4/4"
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "E1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different answer: a tie was heard as two separate notes.",
+        "tr": "Farklı cevap: bağ, iki ayrı nota sanıldı."
+      },
+      "fix": {
+        "en": "Listen at beat 3: if no new sound starts there, the note before it is tied. Count through it.",
+        "tr": "3. vuruşta dinle: yeni bir ses başlamıyorsa önceki nota bağlıdır. Sayarak geç."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "Replay as often as you like, count 1-2-3-4 and listen at beat 3 first.",
+    "tr": "İstediğin kadar yeniden dinle, 1-2-3-4 diye say ve önce 3. vuruşu dinle."
+  },
+  "minutes": 7,
+  "expertPending": true
+}
