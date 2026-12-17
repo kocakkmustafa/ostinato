@@ -12,29 +12,111 @@ import 'package:ostinato/app/design/ostinato_tokens.dart';
 void main() {
   test('OstinatoSpace: ordered scale of the dominant gaps', () {
     const List<double> scale = <double>[
+      OstinatoSpace.hair,
+      OstinatoSpace.hairPlus,
+      OstinatoSpace.xs,
+      OstinatoSpace.xsNudge,
+      OstinatoSpace.xsPlus,
+      OstinatoSpace.smMinus,
+      OstinatoSpace.sm,
+      OstinatoSpace.smNudge,
+      OstinatoSpace.smPlus,
+      OstinatoSpace.mdMinus,
+      OstinatoSpace.md,
+      OstinatoSpace.mdNudge,
+      OstinatoSpace.mdPlus,
+      OstinatoSpace.lgMinus,
+      OstinatoSpace.lg,
+      OstinatoSpace.lgPlus,
+      OstinatoSpace.xlMinus,
+      OstinatoSpace.xlMid,
+      OstinatoSpace.xl,
+      OstinatoSpace.xlPlus,
+      OstinatoSpace.xxlMinus,
+      OstinatoSpace.xxl,
+    ];
+    expect(scale, <double>[
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      18,
+      20,
+      22,
+      24,
+      28,
+      32,
+      40,
+    ]);
+    for (int i = 1; i < scale.length; i++) {
+      expect(scale[i], greaterThan(scale[i - 1]));
+    }
+  });
+
+  test('OstinatoSpace: base steps stay multiples of 4', () {
+    const List<double> base = <double>[
       OstinatoSpace.xs,
       OstinatoSpace.sm,
       OstinatoSpace.md,
       OstinatoSpace.lg,
       OstinatoSpace.xl,
     ];
-    expect(scale, <double>[4, 8, 12, 16, 24]);
-    for (int i = 1; i < scale.length; i++) {
-      expect(scale[i], greaterThan(scale[i - 1]));
+    expect(base, <double>[4, 8, 12, 16, 24]);
+    for (final double v in base) {
+      expect(v % 4, 0);
     }
+  });
+
+  test('OstinatoSize: fixed sizes of things keep their values', () {
+    expect(OstinatoSize.touch, 48);
   });
 
   test('OstinatoType: ordered sizes, never below the 12 sp text floor', () {
     const List<double> sizes = <double>[
       OstinatoType.caption,
+      OstinatoType.captionPlus,
       OstinatoType.small,
+      OstinatoType.smallPlus,
       OstinatoType.body,
+      OstinatoType.bodyNudge,
+      OstinatoType.bodyPlus,
       OstinatoType.lead,
+      OstinatoType.leadPlus,
       OstinatoType.title,
+      OstinatoType.titleNudge,
+      OstinatoType.titlePlus,
       OstinatoType.heading,
+      OstinatoType.headingPlus,
       OstinatoType.display,
     ];
-    expect(sizes, <double>[12, 13, 14, 16, 18, 22, 28]);
+    expect(sizes, <double>[
+      12,
+      12.5,
+      13,
+      13.5,
+      14,
+      14.5,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      27,
+      28,
+    ]);
     for (int i = 1; i < sizes.length; i++) {
       expect(sizes[i], greaterThan(sizes[i - 1]));
     }
@@ -43,12 +125,16 @@ void main() {
 
   test('OstinatoRadius: ordered scale and a BorderRadius helper', () {
     const List<double> radii = <double>[
+      OstinatoRadius.smMinus,
       OstinatoRadius.sm,
       OstinatoRadius.md,
       OstinatoRadius.lg,
+      OstinatoRadius.lgNudge,
+      OstinatoRadius.lgPlus,
+      OstinatoRadius.xlMinus,
       OstinatoRadius.xl,
     ];
-    expect(radii, <double>[8, 12, 16, 22]);
+    expect(radii, <double>[7, 8, 12, 16, 17, 18, 20, 22]);
     for (int i = 1; i < radii.length; i++) {
       expect(radii[i], greaterThan(radii[i - 1]));
     }

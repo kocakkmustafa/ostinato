@@ -65,7 +65,10 @@ class ListenTryFixCard extends StatelessWidget {
             header: true,
             child: Text(
               title,
-              style: hankenText(size: 15, weight: FontWeight.w600),
+              style: hankenText(
+                size: OstinatoType.bodyPlus,
+                weight: FontWeight.w600,
+              ),
             ),
           ),
           const SizedBox(height: OstinatoSpace.xs),
@@ -85,11 +88,14 @@ class ListenTryFixCard extends StatelessWidget {
               '${plan.steps.map((b) => '♩=$b').join(' → ')}',
               key: const Key('listen-try-fix-steps'),
               textDirection: TextDirection.ltr,
-              style: hankenText(size: 12.5, color: palette.textMuted),
+              style: hankenText(
+                size: OstinatoType.captionPlus,
+                color: palette.textMuted,
+              ),
             ),
           ],
           if (plan?.nextExercise case final lesson?) ...[
-            const SizedBox(height: 6),
+            const SizedBox(height: OstinatoSpace.xsPlus),
             Text(
               uiText(
                 context,
@@ -97,11 +103,14 @@ class ListenTryFixCard extends StatelessWidget {
                 values: {'v0': lesson.title.of(context)},
               ),
               key: const Key('listen-try-fix-next-exercise'),
-              style: hankenText(size: 12.5, color: palette.textMuted),
+              style: hankenText(
+                size: OstinatoType.captionPlus,
+                color: palette.textMuted,
+              ),
             ),
           ],
           if (next != null) ...[
-            const SizedBox(height: 10),
+            const SizedBox(height: OstinatoSpace.smPlus),
             OutlinedButton(
               key: const Key('listen-try-fix-repeat'),
               onPressed: () => Navigator.of(context).pop(

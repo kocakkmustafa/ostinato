@@ -99,14 +99,14 @@ class _OwnTakePlayerState extends State<_OwnTakePlayer> {
       padding: const EdgeInsets.all(OstinatoSpace.lg),
       decoration: BoxDecoration(
         color: palette.controlSurface,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
         border: Border.all(color: palette.glassBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           kicker(uiText(context, OwnRecordingCopy.takeTitle)),
-          const SizedBox(height: 10),
+          const SizedBox(height: OstinatoSpace.smPlus),
           OutlinedButton(
             key: const Key('own-take-toggle'),
             onPressed: _toggle,

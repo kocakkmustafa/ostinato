@@ -92,12 +92,12 @@ class PracticeMicStrip extends StatelessWidget {
         ? Text(
             uiText(context, StageCopy.counterOff),
             key: const Key('stage-listening-off-counter'),
-            style: hankenText(size: 12.5),
+            style: hankenText(size: OstinatoType.captionPlus),
           )
         : Text(
             label,
             key: const Key('practice-mic-label'),
-            style: hankenText(size: 12.5),
+            style: hankenText(size: OstinatoType.captionPlus),
           );
     final counters = <(PracticeMark, String)>[
       (PracticeMark.correct, localized(context, 'Correct', 'Doğru')),
@@ -123,7 +123,7 @@ class PracticeMicStrip extends StatelessWidget {
       return GlassCard(
         padding: const EdgeInsets.symmetric(
           horizontal: OstinatoSpace.md,
-          vertical: 10,
+          vertical: OstinatoSpace.smPlus,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -135,11 +135,11 @@ class PracticeMicStrip extends StatelessWidget {
                 meter,
               ],
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: OstinatoSpace.xsPlus),
             labelText,
             if (!listeningOff)
               Padding(
-                padding: const EdgeInsets.only(top: 6),
+                padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
                 child: Directionality(
                   textDirection: TextDirection.ltr,
                   child: Wrap(
@@ -161,7 +161,7 @@ class PracticeMicStrip extends StatelessWidget {
     return GlassCard(
       padding: const EdgeInsets.symmetric(
         horizontal: OstinatoSpace.md,
-        vertical: 10,
+        vertical: OstinatoSpace.smPlus,
       ),
       child: Row(
         children: [

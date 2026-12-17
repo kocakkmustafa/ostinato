@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../content.dart';
 import '../app_locale.dart';
 import '../design/ostinato_theme.dart';
+import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../ostinato_release_policy.dart';
 import 'course_screen.dart';
@@ -39,7 +40,12 @@ class InstrumentScreenRoute extends StatelessWidget {
               DecoratedBox(
                 decoration: BoxDecoration(gradient: hue.gradient),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 22),
+                  padding: const EdgeInsets.fromLTRB(
+                    OstinatoSpace.xlMinus,
+                    OstinatoSpace.mdPlus,
+                    OstinatoSpace.xlMinus,
+                    OstinatoSpace.xlMid,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
@@ -52,7 +58,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                         ),
                         onTap: () => Navigator.of(context).pop(),
                       ),
-                      const SizedBox(height: 22),
+                      const SizedBox(height: OstinatoSpace.xlMid),
                       Text(
                         catalogName(
                           context,
@@ -65,12 +71,12 @@ class InstrumentScreenRoute extends StatelessWidget {
                           color: OstinatoPalette.of(context).inkSoft,
                         ),
                       ),
-                      const SizedBox(height: 9),
+                      const SizedBox(height: OstinatoSpace.smNudge),
                       Text(
                         uiText(context, V1HomeCopy.homeSubtitle),
                         key: const Key('instrument-short-line'),
                         style: hankenText(
-                          size: 14.5,
+                          size: OstinatoType.bodyNudge,
                           color: OstinatoPalette.of(
                             context,
                           ).inkSoft.withValues(alpha: .85),
@@ -81,31 +87,35 @@ class InstrumentScreenRoute extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     if (discipline.id == 'guitar') ...<Widget>[
                       const MeasuredPracticeCard(),
-                      const SizedBox(height: 14),
+                      const SizedBox(height: OstinatoSpace.mdPlus),
                     ],
-                    const SizedBox(height: 20),
+                    const SizedBox(height: OstinatoSpace.xlMinus),
                     kicker(localized(context, 'Courses', 'Kurslar')),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: OstinatoSpace.smPlus),
                     // v1: the v1 course opens from the measured-practice card
                     // above; the pre-v1 60-lesson journey is not linked. The
                     // note tool that lived on the journey page moves here.
                     if (discipline.id == 'guitar') ...<Widget>[
                       const NoteObservationCard(),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: OstinatoSpace.smPlus),
                     ],
                     for (final Course c in discipline.courses)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.only(
+                          bottom: OstinatoSpace.smPlus,
+                        ),
                         child: Material(
                           color: Colors.transparent,
                           child: NavCardInkWell(
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(
+                              OstinatoRadius.xlMinus,
+                            ),
                             onTap: () => Navigator.of(context).push(
                               MaterialPageRoute<void>(
                                 builder: (_) => CourseScreenRoute(
@@ -117,7 +127,9 @@ class InstrumentScreenRoute extends StatelessWidget {
                             child: Ink(
                               padding: const EdgeInsets.all(17),
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(20),
+                                borderRadius: BorderRadius.circular(
+                                  OstinatoRadius.xlMinus,
+                                ),
                                 gradient: hue.softGradient,
                                 border: Border.all(
                                   color: OstinatoPalette.of(
@@ -144,7 +156,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                                             c.displayName,
                                           ),
                                           style: hankenText(
-                                            size: 19,
+                                            size: OstinatoType.titleNudge,
                                             weight: FontWeight.w600,
                                           ),
                                         ),
@@ -157,7 +169,7 @@ class InstrumentScreenRoute extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  const SizedBox(height: 7),
+                                  const SizedBox(height: OstinatoSpace.smMinus),
                                   Text(
                                     courseMetadata(
                                       context,
@@ -167,11 +179,11 @@ class InstrumentScreenRoute extends StatelessWidget {
                                     ),
                                     style: monoText(color: hue.ink),
                                   ),
-                                  const SizedBox(height: 11),
+                                  const SizedBox(height: OstinatoSpace.mdMinus),
                                   Text(
                                     catalogGoal(context, c.id, c.goal),
                                     style: hankenText(
-                                      size: 13.5,
+                                      size: OstinatoType.smallPlus,
                                       color: OstinatoPalette.of(
                                         context,
                                       ).textBody,

@@ -261,7 +261,12 @@ class _GuitarNoteObservationScreenState
       backgroundColor: OstinatoPalette.of(context).surface,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 40),
+          padding: const EdgeInsets.fromLTRB(
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.mdPlus,
+            OstinatoSpace.xlMinus,
+            OstinatoSpace.xxl,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -270,27 +275,30 @@ class _GuitarNoteObservationScreenState
                 semanticLabel: localized(context, 'Back', 'Geri'),
                 onTap: () => Navigator.of(context).pop(),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: OstinatoSpace.xlMinus),
               Text(
                 localized(
                   context,
                   'Approximate note observation',
                   'Yaklaşık nota gözlemi',
                 ),
-                style: hankenText(size: 27, weight: FontWeight.w600),
+                style: hankenText(
+                  size: OstinatoType.headingPlus,
+                  weight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: OstinatoSpace.md),
               Text(
                 uiText(context, DeviceAccuracyCopy.observationNote),
                 style: hankenText(size: OstinatoType.small, height: 1.5),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               _sessionPreparationCard(context),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               // F4.1 session-start tuning gate, beside (not replacing) the
               // held-note tuning check below.
               SessionTuningGateCard(onTune: (context) => openTuner(context)),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               GlassCard(
                 gradientColors: hue.grad,
                 child: Column(
@@ -320,7 +328,7 @@ class _GuitarNoteObservationScreenState
                         '${appDecimal(context, value.hz, 1)} Hz',
                         style: monoText(color: hue.ink),
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: OstinatoSpace.xsPlus),
                       Text(
                         localized(
                           context,
@@ -331,11 +339,14 @@ class _GuitarNoteObservationScreenState
                             'v1': AppDecimal(value.centsFromCenter, 0),
                           },
                         ),
-                        style: hankenText(size: 12.5, height: 1.5),
+                        style: hankenText(
+                          size: OstinatoType.captionPlus,
+                          height: 1.5,
+                        ),
                       ),
                     ],
                     if (tuning == NoteTuning.tuneFirst) ...[
-                      const SizedBox(height: 10),
+                      const SizedBox(height: OstinatoSpace.smPlus),
                       Text(
                         localized(
                           context,
@@ -350,7 +361,7 @@ class _GuitarNoteObservationScreenState
                       ),
                     ] else if (tuning == NoteTuning.check &&
                         tuningCents != null) ...[
-                      const SizedBox(height: 10),
+                      const SizedBox(height: OstinatoSpace.smPlus),
                       Text(
                         localized(
                           context,
@@ -365,7 +376,7 @@ class _GuitarNoteObservationScreenState
                         ),
                       ),
                     ],
-                    const SizedBox(height: 14),
+                    const SizedBox(height: OstinatoSpace.mdPlus),
                     Text(
                       _loadingFailed
                           ? localized(
@@ -379,7 +390,7 @@ class _GuitarNoteObservationScreenState
                       key: const Key('observation-status'),
                       style: hankenText(size: OstinatoType.small, height: 1.5),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: OstinatoSpace.lgPlus),
                     if (controller != null)
                       Wrap(
                         spacing: 12,
@@ -477,14 +488,14 @@ class _GuitarNoteObservationScreenState
                   ],
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: OstinatoSpace.lgPlus),
               Text(
                 localized(
                   context,
                   'Audio stays in temporary memory on this device. It is never recorded or uploaded. Leaving this screen, changing account or losing the foreground stops observation and requests microphone closure; resuming does not restart it. If the device microphone indicator stays on, close the app.',
                   'Ses bu cihazda geçici bellekte kalır; kaydedilmez veya yüklenmez. Ekrandan çıkış, hesap değişimi ve ön plandan ayrılma gözlemi durdurur ve mikrofonun kapatılmasını ister; geri dönüşte kendiliğinden başlamaz. Cihazın mikrofon göstergesi açık kalırsa uygulamayı kapat.',
                 ),
-                style: hankenText(size: 12.5, height: 1.5),
+                style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
               ),
               const SizedBox(height: OstinatoSpace.md),
               Text(
@@ -494,7 +505,7 @@ class _GuitarNoteObservationScreenState
                   'Akor, zamanlama, ses yüksekliği, doğruluk veya ustalık puanı üretilmez. Üst üste notalar bazen tek armonik aileye benzeyebilir; bu gösterimle akor değerlendirme. Kurs mikrofonsuz tamamlanabilir.',
                 ),
                 style: hankenText(
-                  size: 12.5,
+                  size: OstinatoType.captionPlus,
                   color: OstinatoPalette.of(context).textMuted,
                   height: 1.5,
                 ),
@@ -516,7 +527,7 @@ class _GuitarNoteObservationScreenState
           localized(context, 'BEFORE PLAYING TODAY', 'BUGÜN ÇALMADAN ÖNCE'),
           color: OstinatoPalette.of(context).guitar.ink,
         ),
-        const SizedBox(height: 9),
+        const SizedBox(height: OstinatoSpace.smNudge),
         Text(
           localized(
             context,
@@ -532,9 +543,9 @@ class _GuitarNoteObservationScreenState
             'Pause for hand, neck, shoulder or hearing discomfort or tingling. This is your own check, not an app verdict about safety, posture or tuning. You can read this screen without starting the microphone.',
             'El, boyun, omuz veya işitme rahatsızlığı ya da karıncalanmada ara ver. Bu senin denetimin; uygulamanın güvenlik, duruş veya akort hükmü değil. Mikrofonu açmadan bu ekranı okuyabilirsin.',
           ),
-          style: hankenText(size: 12.5, height: 1.5),
+          style: hankenText(size: OstinatoType.captionPlus, height: 1.5),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: OstinatoSpace.smPlus),
         if (!_preparation.isAcknowledged)
           FilledButton(
             key: const Key('note-session-acknowledge'),

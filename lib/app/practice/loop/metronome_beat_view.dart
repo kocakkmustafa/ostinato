@@ -48,7 +48,9 @@ class MetronomeBeatView extends StatelessWidget {
           children: [
             if (state.inCountIn && active)
               Padding(
-                padding: const EdgeInsetsDirectional.only(end: 10),
+                padding: const EdgeInsetsDirectional.only(
+                  end: OstinatoSpace.smPlus,
+                ),
                 child: Text(
                   '${state.countInRemaining}',
                   key: const Key('metronome-count-in'),
@@ -61,7 +63,7 @@ class MetronomeBeatView extends StatelessWidget {
               ),
             for (var b = 0; b < beatsPerBar; b++)
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
+                padding: const EdgeInsets.symmetric(horizontal: OstinatoSpace.hairPlus),
                 child: AnimatedContainer(
                   duration: motionDuration(
                     context,

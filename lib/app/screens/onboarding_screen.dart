@@ -97,7 +97,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               const SizedBox(height: OstinatoSpace.md),
               const Expanded(child: _WelcomeStep()),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 6, 20, 18),
+                padding: const EdgeInsets.fromLTRB(
+                  OstinatoSpace.xlMinus,
+                  OstinatoSpace.xsPlus,
+                  OstinatoSpace.xlMinus,
+                  OstinatoSpace.lgPlus,
+                ),
                 child: PrimaryButton(
                   key: const Key('onboarding-primary'),
                   label: widget.stageHomeOpen
@@ -133,7 +138,12 @@ class _Step extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (BuildContext ctx, BoxConstraints c) => SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 28),
+      padding: const EdgeInsets.fromLTRB(
+        OstinatoSpace.xlMinus,
+        OstinatoSpace.lgPlus,
+        OstinatoSpace.xlMinus,
+        OstinatoSpace.xlPlus,
+      ),
       // Kısa adımda içerik dikeyde ortalanır, uzun adımda normal akar
       // (ekran kanıtı O-046: adım 1-2'de kartla düğme arasında ~200px ölü
       // boşluk vardı, adım 3'te ise taşma — aynı ekranda iki zıt kusur).
@@ -143,7 +153,7 @@ class _Step extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            if (top != null) ...<Widget>[top!, const SizedBox(height: 22)],
+            if (top != null) ...<Widget>[top!, const SizedBox(height: OstinatoSpace.xlMid)],
             ...children,
           ],
         ),
@@ -184,7 +194,7 @@ class _WelcomeStep extends StatelessWidget {
     ),
     children: <Widget>[
       kicker(localized(context, 'Welcome', 'Hoş geldin')),
-      const SizedBox(height: 10),
+      const SizedBox(height: OstinatoSpace.smPlus),
       Text(
         uiText(context, V1HomeCopy.welcomeTitle),
         key: const Key('onboarding-welcome-title'),
@@ -194,22 +204,22 @@ class _WelcomeStep extends StatelessWidget {
       Text(
         uiText(context, V1HomeCopy.welcomeBody),
         style: hankenText(
-          size: 15,
+          size: OstinatoType.bodyPlus,
           height: 1.55,
           color: OstinatoPalette.of(context).textBody,
         ),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: OstinatoSpace.mdPlus),
       GlassCard(
         borderRadius: 18,
         padding: const EdgeInsets.symmetric(
           horizontal: OstinatoSpace.lg,
-          vertical: 14,
+          vertical: OstinatoSpace.mdPlus,
         ),
         child: Text(
           uiText(context, V1PaywallCopy.welcomeNoteOstinatoOnly),
           style: hankenText(
-            size: 13.5,
+            size: OstinatoType.smallPlus,
             height: 1.55,
             color: OstinatoPalette.of(context).textBody,
           ),
@@ -218,11 +228,11 @@ class _WelcomeStep extends StatelessWidget {
       // YENİ-20: the data and wellness statements stay on the one welcome
       // page (scrolling, no extra tap); permission itself is asked in the
       // first measured lesson.
-      const SizedBox(height: 22),
+      const SizedBox(height: OstinatoSpace.xlMid),
       kicker(
         localized(context, 'Sensors and your data', 'Sensörler ve verileriniz'),
       ),
-      const SizedBox(height: 10),
+      const SizedBox(height: OstinatoSpace.smPlus),
       Text(
         localized(context, 'What we will ask for.', 'Hangi izni isteyeceğiz?'),
         key: const Key('onboarding-sensors-title'),
@@ -232,7 +242,7 @@ class _WelcomeStep extends StatelessWidget {
           height: 1.12,
         ),
       ),
-      const SizedBox(height: 14),
+      const SizedBox(height: OstinatoSpace.mdPlus),
       _SensorCard(
         title: uiText(context, V1HomeCopy.micTitle),
         key: const Key('onboarding-microphone-card'),
@@ -293,18 +303,18 @@ class _SensorCard extends StatelessWidget {
     padding: const EdgeInsets.all(OstinatoSpace.lg),
     decoration: BoxDecoration(
       color: OstinatoPalette.of(context).controlSurface,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(OstinatoRadius.lgPlus),
       border: Border.all(color: OstinatoPalette.of(context).glassBorder),
     ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         kicker(title),
-        const SizedBox(height: 9),
+        const SizedBox(height: OstinatoSpace.smNudge),
         Text(
           body,
           style: hankenText(
-            size: 13.5,
+            size: OstinatoType.smallPlus,
             height: 1.55,
             color: OstinatoPalette.of(context).textBody,
           ),

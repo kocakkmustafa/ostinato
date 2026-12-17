@@ -117,7 +117,7 @@ class PracticeResultScreen extends StatelessWidget {
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(
             OstinatoSpace.lg,
-            10,
+            OstinatoSpace.smPlus,
             OstinatoSpace.lg,
             OstinatoSpace.xl,
           ),
@@ -135,12 +135,15 @@ class PracticeResultScreen extends StatelessWidget {
                   Expanded(
                     child: Text(
                       lesson.title.of(context),
-                      style: hankenText(size: 17, weight: FontWeight.w600),
+                      style: hankenText(
+                        size: OstinatoType.leadPlus,
+                        weight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: OstinatoSpace.mdPlus),
               _counters(context),
               if (fix != null && ListenTryFixCard.shown(fix!)) ...[
                 const SizedBox(height: OstinatoSpace.md),
@@ -355,7 +358,7 @@ class PracticeResultScreen extends StatelessWidget {
 
   Widget _line(BuildContext context, String name, String value, {Key? key}) =>
       Padding(
-        padding: const EdgeInsets.symmetric(vertical: 3),
+        padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hairPlus),
         child: Row(
           // Deger her zaman satirin sag kenarinda; 2x yazida ikisi de daralir.
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -457,12 +460,15 @@ class PracticeResultScreen extends StatelessWidget {
             key: stage && !gate.passed && !gate.eligible
                 ? const Key('result-not-measured')
                 : const Key('result-gate-title'),
-            style: hankenText(size: 15, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.bodyPlus,
+              weight: FontWeight.w600,
+            ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: OstinatoSpace.xsPlus),
           for (final c in gate.checks)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
+              padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hair),
               child: Row(
                 children: [
                   Icon(
@@ -486,7 +492,7 @@ class PracticeResultScreen extends StatelessWidget {
           if (gate.criteria.tempoGate == TempoGate.openingOpensNext &&
               summary.openBpm < summary.targetBpm)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
+              padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hair),
               child: Row(
                 children: [
                   Icon(
@@ -517,7 +523,7 @@ class PracticeResultScreen extends StatelessWidget {
             ),
           if (gate.passed && !gate.completed)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
               child: Text(
                 localized(
                   context,
@@ -526,42 +532,48 @@ class PracticeResultScreen extends StatelessWidget {
                   values: {'v0': summary.targetBpm},
                 ),
                 key: const Key('result-opening-pass'),
-                style: hankenText(size: 12.5),
+                style: hankenText(size: OstinatoType.captionPlus),
               ),
             ),
           for (final reason in gate.ineligible)
-            Text(switch (reason) {
-              GateIneligible.stoppedEarly => localized(
-                context,
-                'The run was stopped before the end.',
-                'Tur sonuna kadar çalınmadı.',
+            Text(
+              switch (reason) {
+                GateIneligible.stoppedEarly => localized(
+                  context,
+                  'The run was stopped before the end.',
+                  'Tur sonuna kadar çalınmadı.',
+                ),
+                GateIneligible.loopUsed => localized(
+                  context,
+                  'Loop was on.',
+                  'Döngü açıktı.',
+                ),
+                GateIneligible.waitUsed => localized(
+                  context,
+                  '"Wait for me" was on.',
+                  '"Beni bekle" açıktı.',
+                ),
+              },
+              style: hankenText(
+                size: OstinatoType.captionPlus,
+                color: palette.textMuted,
               ),
-              GateIneligible.loopUsed => localized(
-                context,
-                'Loop was on.',
-                'Döngü açıktı.',
-              ),
-              GateIneligible.waitUsed => localized(
-                context,
-                '"Wait for me" was on.',
-                '"Beni bekle" açıktı.',
-              ),
-            }, style: hankenText(size: 12.5, color: palette.textMuted)),
+            ),
           if (gate.criteria.customText != null)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
               child: Text(
                 localized(
                   context,
                   gate.criteria.customText!.en,
                   gate.criteria.customText!.tr,
                 ),
-                style: hankenText(size: 12.5),
+                style: hankenText(size: OstinatoType.captionPlus),
               ),
             ),
           if (gate.criteria.expertPending)
             Padding(
-              padding: const EdgeInsets.only(top: 6),
+              padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
               child: Text(
                 localized(
                   context,
@@ -628,13 +640,16 @@ class PracticeResultScreen extends StatelessWidget {
         children: [
           Text(
             uiText(context, TempoLadderCopy.resultTitle),
-            style: hankenText(size: 15, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.bodyPlus,
+              weight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: OstinatoSpace.xs),
           Text(
             line,
             key: const Key('result-ladder-line'),
-            style: hankenText(size: 13.5),
+            style: hankenText(size: OstinatoType.smallPlus),
           ),
           if (outcome is! TempoLadderAtTarget)
             Padding(
@@ -684,7 +699,7 @@ class PracticeResultScreen extends StatelessWidget {
               if (counts[r] != null)
                 Padding(
                   key: Key('result-reason-${r.name}'),
-                  padding: const EdgeInsets.symmetric(vertical: 3),
+                  padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hairPlus),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -704,7 +719,7 @@ class PracticeResultScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: OstinatoSpace.smPlus),
                       Expanded(
                         child: Text(
                           uiText(context, ResultLayerCopy.forReason(r)),
@@ -742,7 +757,10 @@ class PracticeResultScreen extends StatelessWidget {
         children: [
           Text(
             localized(context, 'Where it happened', 'Nerede oldu'),
-            style: hankenText(size: 15, weight: FontWeight.w600),
+            style: hankenText(
+              size: OstinatoType.bodyPlus,
+              weight: FontWeight.w600,
+            ),
           ),
           Text(
             localized(
@@ -776,7 +794,7 @@ class PracticeResultScreen extends StatelessWidget {
                       ),
                       padding: const EdgeInsets.symmetric(
                         horizontal: OstinatoSpace.sm,
-                        vertical: 6,
+                        vertical: OstinatoSpace.xsPlus,
                       ),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(OstinatoRadius.sm),
@@ -816,7 +834,7 @@ class PracticeResultScreen extends StatelessWidget {
                                 Text(
                                   styleOf(e).symbol,
                                   style: hankenText(
-                                    size: 15,
+                                    size: OstinatoType.bodyPlus,
                                     color: styleOf(e).color,
                                   ),
                                 ),
@@ -848,7 +866,7 @@ class PracticeResultScreen extends StatelessWidget {
                       'v3': o.observedMidi! < o.expectedMidi! ? '↑' : '↓',
                     },
                   ),
-                  style: hankenText(size: 12.5),
+                  style: hankenText(size: OstinatoType.captionPlus),
                 ),
               ),
         ],
@@ -866,7 +884,7 @@ class PracticeResultScreen extends StatelessWidget {
     }
     if (early + late == 0) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
       child: Text(
         uiText(
           context,
@@ -874,7 +892,7 @@ class PracticeResultScreen extends StatelessWidget {
           values: {'v0': early, 'v1': late},
         ),
         key: const Key('result-early-late'),
-        style: hankenText(size: 12.5),
+        style: hankenText(size: OstinatoType.captionPlus),
       ),
     );
   }
