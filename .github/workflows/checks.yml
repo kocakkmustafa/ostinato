@@ -334,6 +334,16 @@ jobs:
           python3 tool/merge_lcov.py merged.info "${LCOVS[@]}"
           echo "--- unsharded"; python3 tools/check_coverage.py app coverage/lcov.info
           echo "--- merged shards"; python3 tools/check_coverage.py app merged.info
+      # TEMPORARY: the unsharded lcov, to compare line by line with the merged shard lcov.
+      # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: proof-unsharded-lcov
+          path: |
+            coverage/lcov.info
+            merged.info
+          if-no-files-found: error
+          retention-days: 1
 
   # Coverage gates on the SAME data as before: shard lcovs merged (tool/merge_lcov.py: per file and
   # line the hit counts are summed), then the same check_coverage.py commands. Python only.
