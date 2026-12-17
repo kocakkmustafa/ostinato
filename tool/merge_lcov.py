@@ -58,7 +58,11 @@ def main(argv):
         if not path.is_file() or not path.read_text(encoding="utf-8", errors="replace").strip():
             print(f"merge_lcov: {p} is missing or empty")
             return 2
-        texts.append(path.read_text(encoding="utf-8", errors="replace"))
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if not parse(text):
+            print(f"merge_lcov: {p} has no SF record")
+            return 2
+        texts.append(text)
     merged = merge(texts)
     if not merged:
         print("merge_lcov: no SF records in any input")

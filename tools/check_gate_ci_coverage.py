@@ -8,8 +8,10 @@
 Kaynak: `bash tools/run_gates.sh --list` (ad<TAB>küme). Eşleme:
   · py kümesi    → checks.yml `gates-py` işi `run_gates.sh --set py` koşar (her PR + main push)
   · heavy kümesi → gates-heavy.yml `run_gates.sh --set heavy` koşar (main push + gecelik)
-  · dart kümesi  → checks.yml `gates` işinin adlı adımları (aşağıdaki DART_STEPS; her biri
-                   adım adıyla VE komut parçasıyla doğrulanır)
+  · dart kümesi  → checks.yml `gates-*` parça işlerinin adlı adımları (aşağıdaki DART_STEPS; her biri
+                   adım adıyla VE komut parçasıyla doğrulanır); zorunlu kontrol olan son `gates` işi
+                   her parçayı `needs` ile bekler, `if: always()` ile koşar ve hepsi `success` değilse
+                   kırmızıdır (GATES_NEEDS; bir parça `needs`ten düşerse bu araç kırmızı)
 Ayrıca üç iş akışı dosyasında kapı gevşetme kalıpları (`continue-on-error`, `|| true`,
 `if: false`) YASAK: bulunursa kırmızı.
 """
@@ -38,7 +40,15 @@ DART_STEPS = {
 }
 
 #: `gates` kontrolü paralel parçalara bölündü; dart adımı bu işlerden birinde aranır (adım adı + komut parçası aynen).
-GATES_PARTS = ("gates-static", "gates-packages", "gates-app", "gates-coverage")
+GATES_PARTS = ("gates-static", "gates-packages", "gates-app")
+
+#: Zorunlu kontrol `gates` son iştir ve BU parçaların hepsini bekler. Bir parça `needs`ten düşerse o parçanın
+#: adımları birleştirmeyi artık durdurmaz: bu yüzden liste, `if: always()` ve sonuç denetimi burada sabittir.
+GATES_NEEDS = ("gates-static", "gates-surface", "gates-packages", "gates-app", "gates-coverage")
+#: Son işin sonuç denetimi: her parçanın sonucu okunur, sayı tam olmalı, her biri `success` olmalı.
+GATES_FINAL_FRAGMENTS = ("join(needs.*.result, ' ')",
+                         f'-eq {len(GATES_NEEDS)} ] || exit 1',
+                         '[ "$r" = "success" ] || exit 1')
 
 #: py ve heavy işlerinin çağırması gereken komutlar.
 PY_COMMAND = "bash tools/run_gates.sh --set py"
@@ -75,6 +85,24 @@ def step_block(job_text, step_name):
     return m.group(0) if m else None
 
 
+def gates_final_problems(gates_job):
+    """Son `gates` işi her parçayı bekliyor, hep koşuyor ve hepsi `success` değilse kırmızı mı?"""
+    if gates_job is None:
+        return ["checks.yml son `gates` işi yok (zorunlu kontrol)"]
+    out = []
+    m = re.search(r"^    needs:\s*\[([^\]\n]*)\]\s*$", gates_job, re.M)
+    needs = {n.strip() for n in m.group(1).split(",")} if m else set()
+    missing = [j for j in GATES_NEEDS if j not in needs]
+    if missing:
+        out.append(f"son `gates` işinin `needs` listesinde eksik parça: {', '.join(missing)}")
+    if not re.search(r"^    if:\s*always\(\)\s*$", gates_job, re.M):
+        out.append("son `gates` işinde `if: always()` yok (bir parça kırmızıyken atlanır, kırmızı görünmez)")
+    for frag in GATES_FINAL_FRAGMENTS:
+        if frag not in gates_job:
+            out.append(f"son `gates` işinin sonuç denetiminde `{frag}` yok")
+    return out
+
+
 def uncomment(text):
     """YAML yorum satırları komut SAYILMAZ: yorumlanmış bir
     "bash tools/run_gates.sh --set py" satırı kapıyı bağlamış görünmesin."""
@@ -94,6 +122,7 @@ def evaluate(gates, checks_text, heavy_text):
         problems.append(f"checks.yml `gates-py` işi yok ya da `{PY_COMMAND}` koşmuyor")
     if not heavy_text or HEAVY_COMMAND not in heavy_text:
         problems.append(f"gates-heavy.yml yok ya da `{HEAVY_COMMAND}` koşmuyor")
+    problems += gates_final_problems(job_block(checks_text, "gates") if checks_text else None)
     for name, grp in gates:
         if grp == "py":
             table.append((name, grp, "gates-py", "run_gates.sh --set py"))
@@ -183,7 +212,11 @@ def selftest():
     good_checks = (
         "jobs:\n  gates-py:\n    steps:\n      - run: bash tools/run_gates.sh --set py\n"
         "  gates-static:\n    steps:\n      - name: Gitar kursu paket bütünlüğü\n"
-        "        run: dart run tool/build_guitar_integrity_manifest.dart --check\n")
+        "        run: dart run tool/build_guitar_integrity_manifest.dart --check\n"
+        "  gates:\n    needs: [" + ", ".join(GATES_NEEDS) + "]\n    if: always()\n    steps:\n"
+        "      - env:\n          RESULTS: ${{ join(needs.*.result, ' ') }}\n        run: |\n"
+        "          [ \"$(echo \"$RESULTS\" | wc -w)\" -eq " + str(len(GATES_NEEDS)) + " ] || exit 1\n"
+        "          for r in $RESULTS; do [ \"$r\" = \"success\" ] || exit 1; done\n")
     good_heavy = "jobs:\n  mut:\n    steps:\n      - run: bash tools/run_gates.sh --set heavy\n"
     bad = []
     sub = {k: v for k, v in DART_STEPS.items() if k == "gitar yolu paket bütünlüğü"}
@@ -210,6 +243,20 @@ def selftest():
         p, _ = evaluate(gates + [("yeni", "dart")], good_checks, good_heavy)
         if not p:
             bad.append("eşlemesiz yeni dart kapısı yeşil kaldı")
+        for part in GATES_NEEDS:
+            dropped = ", ".join(j for j in GATES_NEEDS if j != part)
+            p, _ = evaluate(gates, good_checks.replace(", ".join(GATES_NEEDS), dropped), good_heavy)
+            if not p:
+                bad.append(f"son gates işi {part} parçasını beklemezken yeşil kaldı")
+        p, _ = evaluate(gates, good_checks.replace("    if: always()\n", ""), good_heavy)
+        if not p:
+            bad.append("son gates işi `if: always()` olmadan yeşil kaldı")
+        p, _ = evaluate(gates, good_checks.replace('[ \"$r\" = \"success\" ] || exit 1', "true"), good_heavy)
+        if not p:
+            bad.append("son gates işi sonuç denetimi olmadan yeşil kaldı")
+        p, _ = evaluate(gates, good_checks[:good_checks.index("  gates:\n")], good_heavy)
+        if not p:
+            bad.append("son gates işi yokken yeşil kaldı")
     finally:
         DART_STEPS.clear(); DART_STEPS.update(saved)
     for snippet in ("continue-on-error: true", "run: foo || true", "    if: false"):

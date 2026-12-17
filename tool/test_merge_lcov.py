@@ -38,6 +38,9 @@ class MergeLcovTest(unittest.TestCase):
             ok.write_text(A)
             self.assertEqual(merge_lcov.main(["m", str(out), str(ok), str(Path(d, "nope.info"))]), 2)
             self.assertEqual(merge_lcov.main(["m", str(out), str(ok), str(empty)]), 2)
+            junk = Path(d, "j.info")
+            junk.write_text("TN:\nnot an lcov record\n")
+            self.assertEqual(merge_lcov.main(["m", str(out), str(ok), str(junk)]), 2)
             self.assertEqual(merge_lcov.main(["m", str(out), str(ok)]), 0)
             self.assertTrue(out.is_file())
 
