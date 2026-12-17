@@ -3,7 +3,7 @@
 This file is the source text for the public Ostinato support page of Yula Lab. The website team publishes it; the website is built in another repository.
 
 - Languages: English and Turkish are written here. The other 12 app languages are not written in this file.
-- Checked against: `main` `22a0930d`, app version `2.0.0+13` (`pubspec.yaml:19`). Core (shared account code) was read at `/ventures/motion-core` `main`, written below as `core:`; the paths after `core:` are inside `packages/motion_account/lib/src/`.
+- Checked against: `main` `22a0930d`, app version `2.0.0+13` (`pubspec.yaml:19`). The shared account code (repository `motion-core`, pinned at `d8d63cc9` in `pubspec.yaml:45`) is written below as `core:`; the paths after `core:` are inside `packages/motion_account/lib/src/`.
 - The `Source:` lines under each answer are for maintainers. They are not part of the public page. Do not publish them.
 - Rule: an answer is changed in the same pull request as the behaviour it describes.
 - Lesson numbers are not written here on purpose: the count lives in `tool/count_lessons.py` and a gate watches README and store text.
@@ -24,7 +24,7 @@ Source: `lib/app/ostinato_release_policy.dart:14` (`ostinatoOpenInstruments = {'
 
 **TR.** Ostinato App Store'da sunulur. Cihazında ve ülkende sunulup sunulmadığı, telefonunun mağaza sayfasında görünür.
 
-Source: `docs/store/listing.json:57` (`$urlWhy`: the live App Store record read back on 2026-12-03, version 1.0.2). Google Play listing state and whether 2.0 is public: not verified.
+Source: `docs/store/listing.json:58` (`$urlWhy`: the live App Store record read back on 2026-12-03, version 1.0.2). Google Play listing state and whether 2.0 is public: not verified.
 
 ## 3. Does Ostinato replace a teacher?
 
@@ -40,23 +40,23 @@ Source: `lib/app/screens/settings_copy.dart:14-22` (the honest label), shown in 
 
 **TR.** Gitar kursunda ve kulak eğitimi kursunda 1. seviye ücretsizdir. Sonraki seviyeler üyelik ister. Akort aleti ücretsizdir. Ücretsiz dersleri hesapsız kullanabilirsin. Üyelik başlatmak ya da geri yüklemek için hesap gerekir. Üyelik hesabına bağlıdır, bu yüzden giriş yaptığın her cihazda geçerlidir.
 
-Source: `lib/app/course_access.dart:15-18` (free stage `s1` per course), `:25-33` (a lesson outside the free stages is paid), `lib/app/screens/library_screen.dart:219` (tuner "a free tool"), `lib/app/membership_copy.dart:6-10` (membership tied to the account, works on every device where you sign in). Practice without an account: `lib/app/practice/loop/practice_progress_store.dart:259-268` and `lib/app/screens/settings_screen.dart:506-512` keep a local record when there is no account id. Whether the app needs a sign-in before the first launch screen: the Core identity gate was not read past its header (`core:motion_identity_gate.dart:1-12`), not verified.
+Source: `lib/app/course_access.dart:15-18` (free stage `s1` per course), `:25-33` (a lesson outside the free stages is paid), `lib/app/screens/library_screen.dart:219` (tuner "a free tool"), `lib/app/membership_copy.dart:6-10` (membership tied to the account, works on every device where you sign in). Practice without an account: `lib/app/practice/loop/practice_progress_store.dart:259-268` and `lib/app/screens/settings_screen.dart:506-512` keep a local record when there is no account id. No sign-in is needed before the first screen: the identity gate admits a signed-out user as a guest (`core:motion_identity_gate.dart:250-257,266-269`, wrapped around the app at `lib/main.dart:76`), and free lessons open in that state (`lib/app/course_access.dart:64-66`).
 
 ## 5. How do I restore a purchase?
 
 **EN.** Open the membership page and tap "Restore purchases". Sign in first with the account you want the membership on: the app asks you to sign in or create an account before it restores.
 
-**TR.** Üyelik sayfasını aç ve "Satın alımları geri yükle"ye dokun. Önce üyeliğin olmasını istediğin hesapla giriş yap: geri yüklemeden önce giriş yapmanı ya da hesap oluşturmanı ister.
+**TR.** Üyelik sayfasını aç ve "Satın almaları geri yükle"ye dokun. Önce üyeliğin olmasını istediğin hesapla giriş yap: geri yüklemeden önce giriş yapmanı ya da hesap oluşturmanı ister.
 
-Source: `lib/app/ostinato_membership_page.dart:503-515` (`_restore`, sign-in first), `:687-688` (button). Label text comes from Core (`MotionAccountString.restorePurchases`); exact wording per language not copied here.
+Source: `lib/app/ostinato_membership_page.dart:503-515` (`_restore`, sign-in first), `:687-688` (button). Label text comes from Core (`MotionAccountString.restorePurchases`, Turkish at `core:motion_account_localizations.dart:1427`).
 
 ## 6. How do I cancel my subscription?
 
-**EN.** Subscriptions are managed by the store, not by the app. On the membership page, tap "Manage in store": it opens the subscription page of the App Store or Google Play, where you can cancel. Deleting your account does not cancel a store subscription; cancel it in the store as well.
+**EN.** Subscriptions are managed by the store, not by the app. On the membership page, tap "Manage subscription in the store": it opens the subscription page of the App Store or Google Play, where you can cancel. Deleting your account does not cancel a store subscription; cancel it in the store as well.
 
-**TR.** Abonelikleri uygulama değil mağaza yönetir. Üyelik sayfasında "Mağazada yönet"e dokun: App Store ya da Google Play'in abonelik sayfasını açar, iptali orada yaparsın. Hesabını silmek mağaza aboneliğini iptal etmez; onu mağazada ayrıca iptal et.
+**TR.** Abonelikleri uygulama değil mağaza yönetir. Üyelik sayfasında "Mağazada aboneliği yönet"e dokun: App Store ya da Google Play'in abonelik sayfasını açar, iptali orada yaparsın. Hesabını silmek mağaza aboneliğini iptal etmez; onu mağazada ayrıca iptal et.
 
-Source: `lib/app/ostinato_membership_page.dart:32-39` (store subscription URLs by platform), `:695-700` (button); account deletion text `core:motion_account_localizations.dart:1557-1559`.
+Source: `lib/app/ostinato_membership_page.dart:32-39` (store subscription URLs by platform), `:695-700` (button; label `core:motion_account_localizations.dart:1459-1460`); account deletion text `core:motion_account_localizations.dart:1557-1559`.
 
 ## 7. The app says my purchase is linked to another account
 
@@ -68,11 +68,11 @@ Source: `lib/app/membership_copy.dart:36-41` (ticket OST-189, server answer 409 
 
 ## 8. Is my audio sent anywhere? When does the app use the microphone?
 
-**EN.** The app asks for microphone permission the first time something is measured: the app's text names the first measured lesson. While you practise, the microphone listens to the notes you play and the rhythms you clap. The app's own text says audio is processed on this device and is not uploaded or sent. What you play is not recorded, with one exception that is off by default: in Settings you can turn on listening back to your own recording. If you turn it on, one practice run is saved as a temporary audio file (WAV) in this device's temporary storage. The file is deleted when the next run starts, when a run fails or is abandoned, when you leave the lesson, and when the app goes to the background. If the app closes unexpectedly, leftover files are removed the next time the app opens. The file is not uploaded. Stopping, leaving the screen, changing account or moving the app to the background closes the microphone. Without microphone permission you can still read the lessons and use the self-checks.
+**EN.** The app asks for microphone permission the first time something is measured (setup, tuner or lesson). While you practise, the microphone listens to the notes you play and the rhythms you clap. The app's own text says audio is processed on this device and is not uploaded or sent. What you play is not recorded, with one exception that is off by default: in Settings you can turn on listening back to your own recording. If you turn it on, one practice run is saved as a temporary audio file (WAV) in this device's temporary storage. The file is deleted when the next run starts, when a run fails or is abandoned, when you leave the lesson, and when the app goes to the background. If the app closes unexpectedly, leftover files are removed the next time the app opens. The app's own text says the file is not uploaded. The app's own text says that stopping, leaving the screen, changing account or moving the app to the background closes the microphone. If the app cannot confirm that the microphone closed, it says so and asks you to check the phone's microphone indicator and to close the app if the indicator stays on. Without microphone permission you can still read the lessons and use the self-checks.
 
-**TR.** Uygulama mikrofon iznini, bir şey ilk kez ölçüldüğünde ister; uygulamanın metni ilk ölçülü dersi anar. Pratik yaparken mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Uygulamanın kendi metni sesin bu cihazda işlendiğini, yüklenmediğini ve gönderilmediğini söyler. Çaldığın kaydedilmez; varsayılan olarak kapalı tek bir istisna vardır: Ayarlar'dan kendi kaydını dinlemeyi açabilirsin. Açarsan bir pratik turu, bu cihazın geçici alanında geçici bir ses dosyası (WAV) olarak tutulur. Dosya sonraki tur başladığında, bir tur hata verdiğinde ya da yarıda bırakıldığında, dersten çıktığında ve uygulama arka plana alındığında silinir. Uygulama beklenmedik biçimde kapanırsa artakalan dosyalar bir sonraki açılışta silinir. Dosya yüklenmez. Durdurmak, ekrandan çıkmak, hesap değiştirmek ya da uygulamayı arka plana almak mikrofonu kapatır. Mikrofon izni olmadan da dersleri okuyabilir ve öz-kontrolleri kullanabilirsin.
+**TR.** Uygulama mikrofon iznini, bir şey ilk kez ölçüldüğünde (kurulum, akort aleti ya da ders) ister. Pratik yaparken mikrofon çaldığın notaları ve alkışladığın ritimleri dinler. Uygulamanın kendi metni sesin bu cihazda işlendiğini, yüklenmediğini ve gönderilmediğini söyler. Çaldığın kaydedilmez; varsayılan olarak kapalı tek bir istisna vardır: Ayarlar'dan kendi kaydını dinlemeyi açabilirsin. Açarsan bir pratik turu, bu cihazın geçici alanında geçici bir ses dosyası (WAV) olarak tutulur. Dosya sonraki tur başladığında, bir tur hata verdiğinde ya da yarıda bırakıldığında, dersten çıktığında ve uygulama arka plana alındığında silinir. Uygulama beklenmedik biçimde kapanırsa artakalan dosyalar bir sonraki açılışta silinir. Uygulamanın kendi metni dosyanın yüklenmediğini söyler. Uygulamanın kendi metni, durdurmanın, ekrandan çıkmanın, hesap değiştirmenin ya da uygulamayı arka plana almanın mikrofonu kapattığını söyler. Uygulama mikrofonun kapandığını doğrulayamazsa bunu söyler; telefonun mikrofon göstergesine bakmanı, gösterge açık kalırsa uygulamayı kapatmanı ister. Mikrofon izni olmadan da dersleri okuyabilir ve öz-kontrolleri kullanabilirsin.
 
-Source: `lib/app/screens/v1_home_copy.dart:20-23` and `lib/app/screens/settings_copy.dart:9-12` (the app's own wording), `ios/Runner/Info.plist:50` (iOS permission text), `lib/app/audio/mic_permission_gate.dart:53-68` (permission request), `lib/app/practice/own_recording/own_recording.dart:11-20` (temporary WAV, deletion points, sweep at launch; called at `lib/main.dart` per `docs/store/PRIVACY-DECLARATIONS-2.0.md:29`), `lib/app/practice/own_recording/own_recording_preference.dart:6,22` (off by default), `lib/app/screens/settings_screen.dart:401-410,455-470` (the switch). Limits of the proof, from `docs/store/PRIVACY-DECLARATIONS-2.0.md:28`: the test `test/ost_p0_02_egress_test.dart` finds no network call in the audio and practice sources and none while a fake microphone runs, but it does not cover native code, isolates or plugins, and no on-device capture was done. That is why the answer quotes the app's own statement per item and carries no blanket claim. Contradiction with older text: `docs/store/account-data-safety-draft.md:86-87,106` reads wider than the app once own recording is on (see report).
+Source: `lib/app/screens/v1_home_copy.dart:20-23` and `lib/app/screens/settings_copy.dart:9-12` (the app's own wording), `ios/Runner/Info.plist:50` (iOS permission text), `lib/app/audio/mic_permission_gate.dart:53-68` (permission request), `lib/app/practice/own_recording/own_recording.dart:11-20` (temporary WAV, deletion points, sweep at launch, called at `lib/main.dart:50`; the "closure not confirmed" texts are in `lib/app/app_message_ids.dart:767,3516,6632,9408`), `lib/app/practice/own_recording/own_recording_preference.dart:6,22` (off by default), `lib/app/screens/settings_screen.dart:401-410,455-470` (the switch). Limits of the proof, from `docs/store/PRIVACY-DECLARATIONS-2.0.md:28`: the test `test/ost_p0_02_egress_test.dart` finds no network call in the audio and practice sources and none while a fake microphone runs, but it does not cover native code, isolates or plugins, and no on-device capture was done. That is why the answer quotes the app's own statement per item and carries no blanket claim.
 
 ## 9. The app did not hear me
 
@@ -84,19 +84,19 @@ Source: `lib/app/screens/settings_screen.dart:125-132` (button to `MicrophoneHea
 
 ## 10. What do the camera lessons do? Is the camera needed?
 
-**EN.** The camera is optional. The camera is used only in a few setup lessons, to look at posture and hand position, and the app asks for permission in that lesson. All other lessons work without the camera, and the guitar course works without a camera. In this version the camera part of the lessons is closed, so the lessons are checklists. The app's own text says: the camera is processed on this device ("Video is processed on this device"), and "Raw video is not stored on this device and does not leave this device. There is no setting that changes that." Lesson progress and self-checks stay on this device.
+**EN.** The camera is optional. It is meant only for a few setup lessons, to look at posture and hand position, and the app asks for permission in that lesson. In this version the camera part of the lessons is closed, so those lessons are checklists and the camera is not used in them. All other lessons work without the camera, and the guitar course works without a camera. Lesson progress and self-checks stay on this device.
 
-**TR.** Kamera isteğe bağlıdır. Kamera yalnız birkaç kurulum dersinde, duruşa ve el konumuna bakmak için kullanılır; izni o derste isteriz. Diğer tüm dersler kamerasız çalışır, gitar kursu kamera olmadan çalışır. Bu sürümde derslerin kamera bölümü kapalıdır; dersler kontrol listesi olarak çalışır. Uygulamanın kendi metni şunu söyler: görüntü cihazda işlenir ("Görüntü cihazda işlenir") ve "Ham video bu cihazda saklanmaz ve cihazdan çıkmaz. Bunu değiştiren bir ayar yoktur." Ders ilerlemen ve öz denetimlerin bu cihazda kalır.
+**TR.** Kamera isteğe bağlıdır. Yalnız birkaç kurulum dersinde, duruşa ve el konumuna bakmak için düşünülmüştür; izni o derste isteriz. Bu sürümde derslerin kamera bölümü kapalıdır; bu dersler kontrol listesi olarak çalışır ve kamera kullanılmaz. Diğer tüm dersler kamerasız çalışır, gitar kursu da kamera olmadan çalışır. Ders ilerlemen ve öz denetimlerin bu cihazda kalır.
 
-Source: `lib/app/screens/v1_home_copy.dart:25-28` (camera card), `lib/app/screens/settings_screen.dart:174,200-207` (Settings camera card), `:233-243` (Sharing card), `lib/app/ostinato_release_policy.dart:24` (live camera practice false), `:36` (camera lessons false), `ios/Runner/Info.plist:52`. The first sentence of the Settings Sharing card is older than the lesson summary file (`lib/app/session_store.dart:27-47`, seven fields, no raw angle history); per the founder the old live-camera sentences stay until a phone capture exists, so no stronger claim is written here.
+Source: `lib/app/screens/v1_home_copy.dart:25-28` (camera card), `lib/app/screens/settings_screen.dart:174,200-207` (Settings camera card), `:233-243` (Sharing card), `lib/app/ostinato_release_policy.dart:24` (live camera practice false), `:36` (camera lessons false), `ios/Runner/Info.plist:52`. The Settings camera and Sharing cards carry sentences about where video is processed and kept; they are not quoted here, because no on-device network capture of the camera path exists.
 
 ## 11. Which languages does Ostinato have?
 
-**EN.** Ostinato has 14 languages. English and Turkish are the source languages. Translations of the other twelve languages were made in-house and have not been reviewed by native speakers. You can change the language in Settings.
+**EN.** Ostinato has 14 languages. English and Turkish are the source languages. The translations of the other twelve languages have not been reviewed by native speakers. You can change the language in Settings.
 
-**TR.** Ostinato 14 dilde sunulur. İngilizce ve Türkçe kaynak dillerdir. Diğer on iki dilin çevirileri kendi bünyemizde yapıldı ve ana dili konuşanlar tarafından gözden geçirilmedi. Dili Ayarlar'dan değiştirebilirsin.
+**TR.** Ostinato 14 dilde sunulur. İngilizce ve Türkçe kaynak dillerdir. Diğer on iki dilin çevirileri, ana dili o dil olan kişiler tarafından gözden geçirilmedi. Dili Ayarlar'dan değiştirebilirsin.
 
-Source: `lib/app/app_translation_catalog.dart:12-26` (14 tags: tr, en, es-419, pt-BR, de, fr, ja, ar, it, ko, id, pl, hi, zh-Hans), `lib/app/screens/settings_screen.dart:117-118,282-340` (language selector). The sentence about review is the founder's order text; the in-app note is PR #434, not on this main, so no pointer.
+Source: `lib/app/app_translation_catalog.dart:12-26` (14 tags: tr, en, es-419, pt-BR, de, fr, ja, ar, it, ko, id, pl, hi, zh-Hans), `lib/app/screens/settings_screen.dart:117-118,282-340` (language selector). Review state: no native reader is recorded for the twelve languages; the in-app note and its record are not on this main, so no pointer.
 
 ## 12. How do I sign in, change language, or sign out?
 
@@ -158,7 +158,7 @@ Source: `lib/main.dart:42-45` (consent always "no", sender sends nothing, endpoi
 
 ## Not answered here
 
-- Prices and the price in your country: the store page shows the price; Yula Lab does not set it here. Send the user to the App Store or Google Play page.
+- Prices and the price in your country: the store page shows the price for the user's country. Send the user to the App Store or Google Play page.
 - Refund requests and their result: the store decides. The membership page has a "Request a refund in the store" button that opens the store's refund page (`lib/app/membership_copy.dart:12-24`, `lib/app/ostinato_membership_page.dart:44-48`). Send the user there.
 - Billing problems, charges, family sharing and Ask to Buy: the store's own support (Apple or Google).
 - Free trial or introductory offers: depend on the store and the account; the offer is shown on the membership page. Send the user to the membership page and the store.
