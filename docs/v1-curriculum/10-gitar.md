@@ -89,7 +89,7 @@
 
 ---
 
-## S2 — Akıcılık (67)
+## S2 — Akıcılık (68)
 
 ### M05 Akor geçişleri / Chord changes (13)
 
@@ -146,7 +146,7 @@
 | gtr-s2-m07-12 | Spelling dominant 7th chords / Dominant yedili akorların notaları | E7, A7, D7 ve B7'yi akor simgesinden nota nota yazar. | Ekranda 6 soruyu yanıtla: her dominant yedili akorun dört notasını seç. | D | A0 | — | — |
 | gtr-s2-m07-13 | Slow changes: B7 and sus / Yavaş geçişler: B7 ve sus | B7 ile sus akorlarını birleştiren özgün 8 ölçülük akış ♩=60'ta çalar, akoru 1. vuruşta değiştirir. | 8 ölçüyü eşlikle çal, ölçü başına dört aşağı vuruş, akoru 1. vuruşta değiştir. ♩=60'ta çal. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder. | M | A3+A4 | SE | — |
 
-### M08 Kromatik ve parmak bağımsızlığı / Chromatic and finger independence (12)
+### M08 Kromatik ve parmak bağımsızlığı / Chromatic and finger independence (13)
 
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
@@ -162,6 +162,7 @@
 | gtr-s2-m08-10 | Chromatic checkpoint / Kromatik geçişi | Kromatik çıkış-inişi altı telde çalar | 1–4. perde, 6 tel çıkış-iniş · ♩=80 sekizlik · geçiş | M! | A2+A3 | KL | — |
 | gtr-s2-m08-11 | Chromatic names: strings 6 and 5 / Kromatik adlar: 6. ve 5. teller | 6. ve 5. tellerde açık telden 4. perdeye kromatik notaları adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
 | gtr-s2-m08-12 | Chromatic names: strings 4 to 1 / Kromatik adlar: 4.–1. teller | 4.–1. tellerde açık telden 4. perdeye kromatik notaları adlandırır. | Klavye şemasında 8 soruyu cevapla: işaretli notayı adlandır ya da adı verilen notanın perdesine dokun. | D | A0 | — | — |
+| gtr-s2-m08-13 | Permutation with a skip / Atlamalı permütasyon | 1-3-2-4 kalıbını tek telde, sonra atlanan telin üstünden tek yavaş dizide ♩=60'ta çalar. | Dört ölçüyü klikle dörtlük olarak çal. ♩=50'den başla, 5'er adımla ♩=60'a çık. En çok üç set çal. | M | A2+A3 | KL | — |
 
 ### M09 Klavye, gam ve kulak / Fretboard, scale and ear (14)
 
