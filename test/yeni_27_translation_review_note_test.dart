@@ -18,7 +18,7 @@ import 'package:ostinato/app/translation_review.dart';
 import 'support/localized_widget_ready.dart';
 
 const _enText =
-    'This translation has not been reviewed by a native speaker yet. '
+    'No native speaker has reviewed this translation. '
     'If a sentence is unclear, the English text is the reference.';
 const _noteKey = Key('translation-review-note');
 

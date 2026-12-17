@@ -20,9 +20,9 @@ class TranslationReviewNote extends StatelessWidget {
       child: Text(
         localized(
           context,
-          'This translation has not been reviewed by a native speaker yet. '
+          'No native speaker has reviewed this translation. '
               'If a sentence is unclear, the English text is the reference.',
-          'Bu çeviriyi henüz ana dili bu dil olan biri gözden geçirmedi. '
+          'Bu çeviri, ana dili bu dil olan biri tarafından gözden geçirilmedi. '
               'Bir cümle anlaşılmazsa İngilizce metin esas alınır.',
         ),
         key: const Key('translation-review-note'),

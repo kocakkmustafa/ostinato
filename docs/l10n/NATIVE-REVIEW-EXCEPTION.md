@@ -10,8 +10,8 @@ languages. The other 12 were translated in-house.
 A language with no recorded native reader stays in the app and:
 
 1. shows a note in Settings, directly under the language selector, while that
-   language is on screen (EN: "This translation has not been reviewed by a
-   native speaker yet. If a sentence is unclear, the English text is the
+   language is on screen (EN: "No native speaker has reviewed this
+   translation. If a sentence is unclear, the English text is the
    reference."; written in each language, key `translation-review-note`);
 2. has store text that claims no native quality (the `$doc` line of each
    `docs/store/listing.<tag>.json` says native-speaker review remains UNRUN);
