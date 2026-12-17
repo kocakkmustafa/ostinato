@@ -60,7 +60,7 @@
   },
   "fallback": "selfCheck",
   "safety": ["Ç", "G1"],
-  "prerequisites": [],
+  "prerequisites": ["gtr-s3-m12-12"],
   "selfCheck": [
     { "en": "I counted 12 bars, not 11 or 13.", "tr": "11 ya da 13 değil, 12 ölçü saydım." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
