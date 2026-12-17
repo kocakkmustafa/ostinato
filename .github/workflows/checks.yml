@@ -284,67 +284,6 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-  # TEMPORARY (equality proof, removed before this PR leaves draft): the unsharded app suite on the
-  # same commit; prints check_coverage.py on the unsharded lcov and on the merged shard lcov.
-  gates-proof:
-    name: gates-proof
-    needs: [gates-app]
-    runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    env:
-      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
-    steps:
-      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          fetch-depth: 0
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.pub-cache
-          key: pub-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
-        with:
-          flutter-version: 3.47.9
-          channel: stable
-      - run: tool/fetch_pose_model.sh
-      - run: flutter pub get --enforce-lockfile
-      - run: (cd rust && rustup toolchain install)
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .dart_tool/hooks_runner/shared/ostinato
-          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
-          restore-keys: |
-            rust-hook-gates-${{ runner.os }}-
-      - run: |
-          (cd packages/ostinato_audio && dart pub get --enforce-lockfile)
-          (cd packages/ostinato_posture && dart pub get --enforce-lockfile)
-          (cd tools/dart_pilot && dart pub get --enforce-lockfile)
-      # actions/download-artifact v8.0.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          pattern: lcov-app-*
-          path: shard-lcov
-      - name: Unsharded run and equality proof
-        run: |
-          set -o pipefail
-          flutter test --coverage 2>&1 | tee full-test.log
-          echo "UNSHARDED count line: $(grep -E 'tests? passed' full-test.log | tail -1)"
-          LCOVS=(shard-lcov/lcov-app-*/lcov.info)
-          [ "${#LCOVS[@]}" -eq "$SHARDS" ] || { echo "found ${#LCOVS[@]} lcov files, expected $SHARDS"; exit 1; }
-          python3 tool/merge_lcov.py merged.info "${LCOVS[@]}"
-          echo "--- unsharded"; python3 tools/check_coverage.py app coverage/lcov.info
-          echo "--- merged shards"; python3 tools/check_coverage.py app merged.info
-      # TEMPORARY: the unsharded lcov, to compare line by line with the merged shard lcov.
-      # actions/upload-artifact v7.0.2 (40 karakterlik SHA ile sabitli)
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: proof-unsharded-lcov
-          path: |
-            coverage/lcov.info
-            merged.info
-          if-no-files-found: error
-          retention-days: 1
-
   # Coverage gates on the SAME data as before: shard lcovs merged (tool/merge_lcov.py: per file and
   # line the hit counts are summed), then the same check_coverage.py commands. Python only.
   gates-coverage:

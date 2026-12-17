@@ -540,7 +540,7 @@ class WorkflowHardeningTests(unittest.TestCase):
     # küçük harf, ASCII, en çok 24 karakter, tırnaksız tek biçim. Kural TÜM işlere uygulanır (PR'da koşmayan `mut-a` dahil).
     # Testler kural numarasına değil iletiye (`iş adı:`) bağlıdır (OST-267 ile numara çakışması: kim önce birleşirse).
     EXPECTED_JOBS = {
-        ".github/workflows/checks.yml": {"gates", "gates-static", "gates-surface", "gates-packages", "gates-app", "gates-coverage", "gates-proof",
+        ".github/workflows/checks.yml": {"gates", "gates-static", "gates-surface", "gates-packages", "gates-app", "gates-coverage",
                                          "gates-py", "android-release-build", "ios-release-build", "rust-r0"},
         ".github/workflows/commit-kimligi.yml": {"commit-kimligi"},
         ".github/workflows/licenses.yml": {"licenses"},
