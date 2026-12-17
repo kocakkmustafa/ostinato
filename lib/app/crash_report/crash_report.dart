@@ -15,8 +15,11 @@ abstract interface class CrashReportSender {
   Future<void> send(Uri endpoint, Map<String, String> headers, String body);
 }
 
-/// The user's choice to share crash records. There is no setting in the app
-/// yet, so production uses [DeniedCrashReportConsent] (off by default).
+/// The user's choice to share crash records. A stored choice exists
+/// (`stored_crash_report_consent.dart`, default no) but its settings row is
+/// hidden while `ostinatoCrashReportSenderConfigured` is false; the release
+/// builds the reporter through `buildReleaseCrashReporter`, which uses
+/// [DeniedCrashReportConsent] until that flag opens.
 abstract interface class CrashReportConsent {
   Future<bool> granted();
 }

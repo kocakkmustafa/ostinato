@@ -7,6 +7,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
+import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
+import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
@@ -50,10 +52,7 @@ void main() {
   setUpAll(() async {
     await loadRealFonts();
     await prepareRootTranslations();
-    ctx = _Ctx(
-      await ContentRepository.load(),
-      await CueTextResolver.load(),
-    );
+    ctx = _Ctx(await ContentRepository.load(), await CueTextResolver.load());
   });
 
   setUp(() {
@@ -144,4 +143,59 @@ void main() {
       }
     }
   }
+
+  // OST-007: the Settings matrix entry does not draw CrashReportSettingCard
+  // while ostinatoCrashReportSenderConfigured is false, so the card is drawn
+  // here itself, in both states, at every matrix scale and language.
+  for (final lang in overflowLanguages) {
+    for (final scale in overflowScales) {
+      for (final on in <bool>[false, true]) {
+        final id = 'crash-report-card [$lang]/${scale}x/${on ? 'on' : 'off'}';
+        testWidgets(id, (t) async {
+          final choice = _CardChoice(on);
+          await pumpOverflowScreen(
+            t,
+            screen: Scaffold(
+              body: SingleChildScrollView(
+                child: CrashReportSettingCard(
+                  choice: choice,
+                  isRestricted: () async => false,
+                ),
+              ),
+            ),
+            repo: ctx.repo,
+            cue: ctx.cue,
+            language: lang,
+            scale: scale,
+          );
+          await t.pumpAndSettle();
+          final sw = find.byType(Switch);
+          expect(sw, findsOneWidget, reason: '$id: anahtar yok');
+          await t.ensureVisible(sw);
+          await t.pumpAndSettle();
+          expect(t.widget<Switch>(sw).value, on, reason: id);
+          await t.tap(sw);
+          await t.pumpAndSettle();
+          expect(
+            choice.stored,
+            !on,
+            reason: '$id: anahtar dokunuşa yanıt vermedi',
+          );
+          final error = t.takeException();
+          final clipped = clippedParagraphs(t);
+          expect(error, isNull, reason: '$id: taşma/istisna: $error');
+          expect(clipped, isEmpty, reason: '$id: kırpılan metin: $clipped');
+        });
+      }
+    }
+  }
+}
+
+final class _CardChoice implements CrashReportChoice {
+  _CardChoice(this.stored);
+  bool stored;
+  @override
+  Future<bool> granted() async => stored;
+  @override
+  Future<void> write(bool value) async => stored = value;
 }

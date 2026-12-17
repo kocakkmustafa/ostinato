@@ -11791,6 +11791,8 @@
 "1b47760509a5dacf":"Hear the cadence and the three notes, then place notes 2 and 3 on the staff. Every note is do, mi or sol. Eight dictations. If your answer differs, “your answer” and “correct” appear side by side; listen to both.",
 "130338b0dbfff13f":"Different answer: mi was placed where sol sounded.",
 "93002da49e34332d":"Follow the direction with your hand, then count the skips from the first note in your head.",
-"2b175f763d778c7d":"This purchase is linked to another account. To use it, sign in with the account you bought it with."
+"2b175f763d778c7d":"This purchase is linked to another account. To use it, sign in with the account you bought it with.",
+"e4c875010e01b2f2":"Send crash reports to Yula Lab",
+"d0077e09fc323748":"Off by default. When on and the app crashes, it sends Yula Lab one short report: the app name and version, iOS or Android, the error type name, and where in the app's own code it happened (file, line and function names). It also carries a random code that is made new every time the app starts and is never saved, so it cannot be tied to your device across starts. No error message, account detail, recording or file path is sent. Nothing is sent from a device with an age limit or a waiting parental consent."
 }
 }

@@ -109,10 +109,10 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 2.6 Crash record (wired off in release)
 
-1. `main.dart:38-48` builds the reporter with `DeniedCrashReportConsent` and `NoNetworkCrashReportSender` and installs it (decision D-5).
+1. `main.dart` builds the reporter through `buildReleaseCrashReporter` (`crash_report/crash_report_release.dart`): `DeniedCrashReportConsent` while `ostinatoCrashReportSenderConfigured` is false, always `NoNetworkCrashReportSender`, and installs it (decision D-5).
 2. With consent denied nothing is sent; the sender class sends nothing even if asked (`crash_report/crash_report.dart:19-26`, `:169-171`).
 3. If it were switched on, the record is class name plus the app's own stack frames only (`crash_report.dart:6-11`), sent to Core's `motion-observe` (`core:supabase/functions/motion-observe/index.ts:44-52`, table `motion_observations`).
-4. There is no consent setting in the app yet (`crash_report.dart:19-20`). The server function is in Core but its live deployment is not verified.
+4. A stored yes/no exists (`crash_report/stored_crash_report_consent.dart`, default no) but its settings row is hidden while the flag is false, so no user can set it. The server function is in Core but its live deployment is not verified.
 
 ### 2.7 Account deletion
 

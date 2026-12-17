@@ -9,6 +9,8 @@ import 'app/app_locale_preferences.dart';
 import 'app/account_connection.dart';
 import 'app/camera_session.dart';
 import 'app/crash_report/crash_report.dart';
+import 'app/crash_report/crash_report_release.dart';
+import 'app/crash_report/stored_crash_report_consent.dart';
 import 'app/crash_report/crash_report_restriction.dart';
 import 'app/audio/practice_audio_root.dart';
 import 'app/design/app_scope.dart';
@@ -36,13 +38,11 @@ import 'app/screens/onboarding_screen.dart';
 /// testte. Bir sayı buraya sızarsa test edilemez hâle gelir.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // D-5 (OST-007): consent is off and the sender sends nothing until the
-  // production sender is approved; the hooks are in place and tested.
-  final crashReporter = CrashReporter(
-    consent: const DeniedCrashReportConsent(),
+  // D-5 (OST-007): while the sender flag is closed, consent answers no and
+  // the sender sends nothing; see buildReleaseCrashReporter.
+  final crashReporter = buildReleaseCrashReporter(
+    storedConsent: const FileCrashReportConsent(),
     isRestricted: deviceIsRestricted,
-    sender: const NoNetworkCrashReportSender(),
-    endpoint: Uri(),
     appVersion: ostinatoAppVersion,
     platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
     deviceToken: newCrashDeviceToken(),

@@ -18,6 +18,10 @@ import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
 import '../licenses/ostinato_licenses.dart';
 import '../course/ear_weak_points_store.dart';
+import '../crash_report/crash_report_restriction.dart';
+import '../crash_report/crash_report_setting_card.dart';
+import '../crash_report/stored_crash_report_consent.dart';
+import '../ostinato_release_policy.dart';
 import '../practice/display/practice_display_copy.dart';
 import '../practice/display/practice_display_preferences.dart';
 import '../practice/loop/practice_progress_store.dart';
@@ -71,6 +75,9 @@ class SettingsScreen extends StatelessWidget {
     this.ownRecordingPreference,
     this.practiceDisplay,
     this.resetProgress,
+    this.crashReportRowVisible = ostinatoCrashReportSenderConfigured,
+    this.crashReportChoice,
+    this.crashReportRestricted,
   });
 
   /// OST-131: wipes the signed-in (or local) account's lesson progress and
@@ -80,6 +87,12 @@ class SettingsScreen extends StatelessWidget {
 
   /// FK2 setting store; defaults to the device file.
   final OwnRecordingPreference? ownRecordingPreference;
+
+  /// OST-007: the crash-report row shows only with a real sender (the flag);
+  /// tests pass true. Choice and restriction read default to the device.
+  final bool crashReportRowVisible;
+  final CrashReportChoice? crashReportChoice;
+  final Future<bool> Function()? crashReportRestricted;
 
   /// FK4 settings; defaults to the app's [PracticeDisplayScope].
   final PracticeDisplayController? practiceDisplay;
@@ -233,6 +246,13 @@ class SettingsScreen extends StatelessWidget {
                     const FileOwnRecordingPreference(),
               ),
               const SizedBox(height: OstinatoSpace.mdPlus),
+              if (crashReportRowVisible) ...<Widget>[
+                CrashReportSettingCard(
+                  choice: crashReportChoice ?? const FileCrashReportConsent(),
+                  isRestricted: crashReportRestricted ?? deviceIsRestricted,
+                ),
+                const SizedBox(height: OstinatoSpace.md),
+              ],
               if (display != null) ...<Widget>[
                 PracticeDisplaySettingCard(controller: display),
                 const SizedBox(height: OstinatoSpace.mdPlus),

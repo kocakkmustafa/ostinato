@@ -459,7 +459,8 @@ void main() {
     // YENİ-26 wave 3 (four ear drill lessons, main): 34 new pairs: 11627 + 34 = 11661.
     // YENİ-25 wave 4 (13th guitar lessons, S3 m10-m13): new pairs added to the table: 11661 + 41 = 11702.
     // YENİ-25 wave 5 (13th guitar lessons): new pairs added to the table, m07-13 +12, m08-13 +12, m15-13 +10, m16-13 +9, m17-13 +12, m18-13 +12: 11702 + 67 = 11769.
-    expect(appMessageIds, hasLength(11769));
+    // OST-007: crash-report row title and body add 2 new pairs: 11769 + 2 = 11771.
+    expect(appMessageIds, hasLength(11771));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
