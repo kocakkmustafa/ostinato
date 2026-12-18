@@ -269,7 +269,8 @@ void main() {
     }
     // OST-230 added exactly these three; OST-077 PR-1 adds none.
     // OST-189 adds exactly one (accountConflict): 4 + 1 = 5.
-    expect(MembershipCopy.all, hasLength(5));
+    // OST-085 adds exactly two (ageFirst, ageFirstButton): 5 + 2 = 7.
+    expect(MembershipCopy.all, hasLength(7));
   });
 
   for (final tag in ['tr', 'ar', 'de', 'ja']) {
