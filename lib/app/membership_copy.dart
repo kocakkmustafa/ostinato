@@ -40,11 +40,28 @@ abstract final class MembershipCopy {
     'Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap.',
   );
 
+  /// OST-085: an account with no age declaration that is not a member is asked
+  /// for its birth month and year before the plans are shown. Says only what is
+  /// asked and why.
+  static const UiCopy ageFirst = (
+    'To show the right membership options, Ostinato first needs your birth month and year.',
+    'Doğru üyelik seçeneklerini gösterebilmemiz için önce doğum ay ve yılını girmen gerekiyor.',
+  );
+
+  /// Label of the button that opens the account page, where the birth month
+  /// and year are entered.
+  static const UiCopy ageFirstButton = (
+    'Enter birth month and year',
+    'Doğum ay ve yılını gir',
+  );
+
   static const List<UiCopy> all = [
     signInFirst,
     refundGuide,
     refundLink,
     validUntil,
     accountConflict,
+    ageFirst,
+    ageFirstButton,
   ];
 }

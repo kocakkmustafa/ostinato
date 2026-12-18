@@ -25,6 +25,16 @@
       "id": "accountConflict",
       "en": "This purchase is linked to another account. To use it, sign in with the account you bought it with.",
       "tr": "Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap."
+    },
+    {
+      "id": "ageFirst",
+      "en": "To show the right membership options, Ostinato first needs your birth month and year.",
+      "tr": "Doğru üyelik seçeneklerini gösterebilmemiz için önce doğum ay ve yılını girmen gerekiyor."
+    },
+    {
+      "id": "ageFirstButton",
+      "en": "Enter birth month and year",
+      "tr": "Doğum ay ve yılını gir"
     }
   ]
 }
