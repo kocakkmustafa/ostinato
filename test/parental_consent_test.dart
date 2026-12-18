@@ -849,7 +849,7 @@ void main() {
 
   group('purchase rule, flag open', () {
     final today = DateTime(2026, 11, 16);
-    ({bool restricted, bool storeDecides}) rule(
+    ({bool restricted, bool storeDecides, bool declarationMissing}) rule(
       MotionParentalConsent s, {
       int year = 2018,
     }) => ostinatoPurchaseDecision(
@@ -893,7 +893,7 @@ void main() {
           ostinatoTeenPurchasePolicy,
           parentalConsentOpen: true,
         ),
-        (restricted: false, storeDecides: false),
+        (restricted: false, storeDecides: false, declarationMissing: false),
       );
     });
   });

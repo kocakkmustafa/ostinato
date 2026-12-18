@@ -167,6 +167,11 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   bool _active = false;
   bool _authStreamFailed = false;
   bool _consentRequired = false;
+
+  /// OST-085: the age lookup worked and this account has no age declaration.
+  /// A non-member is then asked for it before the plans show; a lookup that
+  /// failed leaves this false (the page behaves as before).
+  bool _declarationMissing = false;
   bool _storeFamilyControls = false;
   MotionAccountString? _messageKey;
 
@@ -285,6 +290,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         parentalConsentOpen: widget.parentalConsentOpen,
       );
       _storeFamilyControls = decision.storeDecides;
+      _declarationMissing = decision.declarationMissing;
       if (decision.restricted) {
         setState(() {
           _consentRequired = true;
@@ -296,7 +302,9 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       final status = await widget.account.membershipStatus();
       RecommendedUpdateNotice.consider(status);
       if (!mounted || !_sameUser) return;
-      final offers = status.active
+      // No plans for an account without a declaration; restore and an active
+      // membership are untouched.
+      final offers = status.active || _declarationMissing
           ? const <StoreProductRef>[]
           : await _store.fetchProducts(
               ostinatoOfferedProductIds(Theme.of(context).platform),
@@ -363,7 +371,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     _localIntent = null;
     if (intent == null || !mounted || !_sameUser) return;
     if (intent.restore) return _restore();
-    if (_active || _consentRequired) return;
+    if (_active || _consentRequired || _declarationMissing) return;
     final offer = _offers.where(
       (o) => o.productId == intent.productId && o.planId == intent.planId,
     );
@@ -472,6 +480,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       );
     }
     if (_busy || _active || _consentRequired || !_sameUser) return;
+    if (_declarationMissing) return;
     setState(() {
       _busy = true;
       _conflict = false;
@@ -498,6 +507,18 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         _message = MotionAccountString.purchaseStartFailed;
       });
     }
+  }
+
+  /// OST-085: opens the account page, where the birth month and year are
+  /// asked for, then loads this page again.
+  Future<void> _openAccountForAge() async {
+    final builder = widget.accountPageBuilder;
+    if (builder == null || _busy) return;
+    await Navigator.of(
+      context,
+    ).push<void>(MaterialPageRoute<void>(builder: builder));
+    if (!mounted || !_sameUser) return;
+    await _load();
   }
 
   Future<void> _restore() async {
@@ -655,6 +676,16 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
                   ),
                   key: const Key('ostinato-membership-valid-until'),
                 ),
+            ] else if (_declarationMissing) ...[
+              Text(
+                uiText(context, MembershipCopy.ageFirst),
+                key: const Key('ostinato-membership-age-first'),
+              ),
+              FilledButton(
+                key: const Key('ostinato-membership-age-first-button'),
+                onPressed: _busy ? null : _openAccountForAge,
+                child: Text(uiText(context, MembershipCopy.ageFirstButton)),
+              ),
             ] else if (!_busy && _offers.isEmpty)
               Text(_text(MotionAccountString.storeMembershipsUnavailable))
             else ...[
