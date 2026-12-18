@@ -87,32 +87,49 @@ class _Server implements ServerAdapter {
 }
 
 class _Account extends MotionAccountClient {
-  _Account({required SupabaseClient client})
+  _Account({required SupabaseClient client, this.declared = true})
     : super(
         supabase: client,
         app: MotionApp.ostinato,
         emailRedirectTo: 'com.yulalab.ostinato://auth/callback',
       );
+
+  /// OST-085: false gives an account whose age lookup works but that holds no
+  /// age declaration (the "birth month and year first" state).
+  final bool declared;
+
   @override
   Future<bool> hasActiveMembership() async => false;
   @override
   Future<MotionMembershipStatus> membershipStatus() async =>
       const MotionMembershipStatus(active: false, anyActive: false);
   @override
-  Future<MotionAgeStatus> ageStatus() async => const MotionAgeStatus(
-    declaration: MotionAgeDeclaration(
-      birthYear: 1990,
-      birthMonth: 1,
-      countryCode: 'TR',
-      policyVersion: MotionAgePolicy.version,
-    ),
-    consent: MotionParentalConsent.none,
-  );
+  Future<MotionAgeStatus> ageStatus() async {
+    if (!declared) {
+      return const MotionAgeStatus(
+        declaration: null,
+        consent: MotionParentalConsent.none,
+      );
+    }
+    return const MotionAgeStatus(
+      declaration: MotionAgeDeclaration(
+        birthYear: 1990,
+        birthMonth: 1,
+        countryCode: 'TR',
+        policyVersion: MotionAgePolicy.version,
+      ),
+      consent: MotionParentalConsent.none,
+    );
+  }
 }
 
 const _userId = '11111111-1111-1111-1111-111111111111';
 
-Future<_Account> _account() async {
+Future<_Account> _undeclaredAccount() {
+  return _account(declared: false);
+}
+
+Future<_Account> _account({bool declared = true}) async {
   final client = SupabaseClient(
     'https://motion.example.invalid',
     'public-test-key',
@@ -130,7 +147,7 @@ Future<_Account> _account() async {
       },
     }),
   );
-  return _Account(client: client);
+  return _Account(client: client, declared: declared);
 }
 
 StoreProductRef _ios(String id) => StoreProductRef(
@@ -219,6 +236,16 @@ void main() {
         serverAdapter: _Server(),
       );
     },
+    // OST-085: the sentence and the button shown instead of the plans.
+    'uyelik-yas-once': (t) async {
+      final account = (await t.runAsync(_undeclaredAccount))!;
+      return OstinatoMembershipPage(
+        account: account,
+        purchaseAdapter: _Store(const []),
+        serverAdapter: _Server(),
+        accountPageBuilder: (_) => const SizedBox(),
+      );
+    },
   };
 
   for (final s in screens.entries) {
@@ -245,6 +272,14 @@ void main() {
           await t.pump(const Duration(milliseconds: 300));
           final error = t.takeException();
           final clipped = clippedParagraphs(t);
+          if (s.key == 'uyelik-yas-once') {
+            // The measured screen must really be the age-first state.
+            expect(
+              find.byKey(const Key('ostinato-membership-age-first')),
+              findsOneWidget,
+              reason: id,
+            );
+          }
           await t.pumpWidget(const SizedBox());
           await t.pump();
           expect(error, isNull, reason: '$id: taşma/istisna: $error');
