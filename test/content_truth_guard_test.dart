@@ -55,10 +55,10 @@ const Map<String, ({String reason, bool hasCheckpoint})> _exceptions = {
   ),
 };
 
-/// Tests whose text promises "passed parts are kept" but that carry no
-/// `sections` in this build, so no part-by-part flow exists for them. This is
-/// a product decision (O2-092 report), pinned here so it cannot grow unseen.
-const Map<String, String> _promiseWithoutParts = {
+/// Tests that carry no `sections` in this build, so no part-by-part flow
+/// exists for them (O2-092 report), each with why. A test without sections
+/// must never promise that passed parts are kept (O2-092-T1).
+const Map<String, String> _noPartFlow = {
   'gtr-s1-test':
       'part 3 (chords) needs A4 and part 5 drill set open_string_by_ear is '
       'not generated; A1 and A2 exist',
@@ -378,25 +378,17 @@ List<String> _mappingViolations(V1Lesson test, Map<String, V1Lesson> byId) {
   return out;
 }
 
-List<String> _promiseViolations(
-  Map<String, V1Lesson> tests, {
-  Map<String, String> pinned = _promiseWithoutParts,
-}) {
+List<String> _promiseViolations(Map<String, V1Lesson> tests) {
   final out = <String>[];
   for (final t in tests.values) {
     final promises = t.explanation.any(
-      (e) => e.en.contains('passed parts are kept') || e.en.contains('is kept'),
+      (e) =>
+          e.en.contains('passed parts are kept') ||
+          e.en.contains('is kept') ||
+          e.tr.contains('saklanır'),
     );
-    final hasParts = t.practice.sections.isNotEmpty;
-    if (promises && !hasParts && !pinned.containsKey(t.id)) {
+    if (promises && t.practice.sections.isEmpty) {
       out.add('${t.id}: promises kept parts but has no sections (no flow)');
-    }
-    if (!promises || hasParts) {
-      if (pinned.containsKey(t.id)) {
-        out.add(
-          '${t.id}: no longer a promise-without-parts: drop it from the pin',
-        );
-      }
     }
   }
   return out;
@@ -653,7 +645,7 @@ void main() {
         // test, not here, so this guard neither approves nor denies it.
         expect(
           t.practice.sections.isNotEmpty,
-          !_promiseWithoutParts.containsKey(t.id),
+          !_noPartFlow.containsKey(t.id),
           reason: '${t.id}: flow and pin disagree',
         );
       }
@@ -677,7 +669,7 @@ void main() {
       );
     });
 
-    test('the text promise matches the flow (five guitar tests pinned)', () {
+    test('a test without parts never promises kept parts', () {
       expect(_promiseViolations(tests), isEmpty);
     });
 
@@ -825,13 +817,30 @@ void main() {
           _mappingViolations(orphan, byId).join('\n'),
           contains('has no lesson of level 1'),
         );
-        // A pinned test that no longer has the promise-without-parts state.
+        // A guitar test given the old promise text (O2-092-T1) must fail.
+        final gtrRaw =
+            (jsonDecode(
+                  File('content/v1/gtr/gtr-s1-test.json').readAsStringSync(),
+                )
+                as Raw);
+        final oldPromise = V1Lesson.fromJson({
+          ...gtrRaw,
+          'explanation': [
+            {
+              'en': 'Each part must pass on its own; passed parts are kept.',
+              'tr': 'Geçtiğin bölümler saklanır.',
+            },
+            ...(gtrRaw['explanation'] as List<dynamic>).skip(1),
+          ],
+        });
         expect(
-          _promiseViolations(
-            {'ear-s1-test': byId['ear-s1-test']!},
-            pinned: {'ear-s1-test': 'stale'},
-          ).join('\n'),
-          contains('drop it from the pin'),
+          _promiseViolations({'gtr-s1-test': oldPromise}).join('\n'),
+          contains('no flow'),
+        );
+        // A part-less test that promises nothing is clean.
+        expect(
+          _promiseViolations({'gtr-s1-test': byId['gtr-s1-test']!}),
+          isEmpty,
         );
         // The independence rule: a track test given the other track's gate.
         final b = catalogs['gtr']!.unit('gtr-s4-test-b')!;

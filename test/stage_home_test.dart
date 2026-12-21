@@ -2108,8 +2108,8 @@ void main() {
       await _dispose(t, rig);
     });
 
-    testWidgets('olcut2: a self-reported held gate never opens the unit '
-        '"not measured"', (t) async {
+    testWidgets('olcut2: a self-reported held gate reads not measured, never '
+        'passed', (t) async {
       final u = catalog.units.firstWhere(
         (u) =>
             u.requiredGateIds.isNotEmpty &&
@@ -2152,7 +2152,32 @@ void main() {
         ),
       );
       await openPath(t);
-      expect(find.text(StageCopy.whyGateNotMeasured.$2), findsNothing);
+      expect(textOf(t, 'stage-path-why'), StageCopy.whyGateNotMeasured.$2);
+      expect(textOf(t, 'stage-path-why'), contains('ölçülmedi'));
+      expect(textOf(t, 'stage-path-why'), isNot(contains('geçildi')));
+      expect(
+        textOf(t, 'stage-path-unit-status-${u.id}'),
+        contains('ölçülmedi'),
+      );
+      // The unit holding the self-reported checkpoint is finished, but it
+      // does not get the check mark of a verified one.
+      IconData? unitIcon(String unitId) => t
+          .widget<Icon>(
+            find
+                .descendant(
+                  of: find.byKey(
+                    PageStorageKey<String>('stage-path-unit-$unitId'),
+                    skipOffstage: false,
+                  ),
+                  matching: find.byType(Icon, skipOffstage: false),
+                  skipOffstage: false,
+                )
+                .first,
+          )
+          .icon;
+      final gateUnit = V1CourseCatalog.unitIdOf(u.requiredGateIds.single);
+      expect(unitIcon(gateUnit), Icons.task_alt);
+      expect(unitIcon(catalog.units.first.id), Icons.check_circle);
       await _dispose(t, rig);
     });
 

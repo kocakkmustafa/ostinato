@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The test has five parts. Each part must pass on its own; passed parts are kept, so you only redo the rest.",
-      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli; geçtiğin bölümler saklanır, yalnız kalanı tekrarlarsın."
+      "en": "The test has five parts. Each part must pass on its own. Passed parts are not saved separately.",
+      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli. Geçtiğin bölümler ayrı ayrı saklanmaz."
     },
     {
       "en": "Parts 1–3 are the same as in the acoustic track. Part 1, barre: 16 bars mixing E-shape and A-shape barre chords at ♩=80. Part 2, scale: G major over two octaves in eighths at ♩=80, then a sequence in thirds.",
