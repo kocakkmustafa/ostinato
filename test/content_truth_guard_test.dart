@@ -75,11 +75,11 @@ const Map<String, String> _promiseWithoutParts = {
 const Map<String, int> _labelTable = {
   'gtr mic->mic': 111,
   'gtr mic->screen': 7,
-  'gtr mic->self': 128,
+  'gtr mic->held': 18,
+  'gtr mic->self': 110,
   'gtr screen->screen': 20,
   'gtr screen->self': 4,
-  'gtr camera->screen': 1,
-  'gtr camera->self': 1,
+  'gtr camera->self': 2,
   'gtr self->self': 1,
   'ear mic->mic': 14,
   'ear mic->screen': 14,
@@ -103,7 +103,9 @@ print(json.dumps(ids))
 
 Map<String, Raw> _readAll() => {
   for (final c in _courses)
-    for (final f in Directory('content/v1/$c').listSync())
+    for (final f in Directory(
+      'content/v1/$c',
+    ).listSync()..sort((a, b) => a.path.compareTo(b.path)))
       if (f is File && f.path.endsWith('.json'))
         f.path: jsonDecode(f.readAsStringSync()) as Raw,
 };
@@ -211,15 +213,22 @@ String _declared(V1Lesson l) {
 }
 
 /// What the engine can really do with it today.
-String _truth(V1Lesson l, V1LessonAvailability a) {
+String _truth(V1CourseLesson c) {
+  final l = c.lesson;
+  final a = c.availability;
   if (a == V1LessonAvailability.measured || a == V1LessonAvailability.tuner) {
     return 'mic';
   }
   // A part-by-part test flow: clapping measured by the microphone, drills
   // answered on screen, singing self-checked; it records `test_pass`.
   if (l.practice.sections.isNotEmpty) return 'flow';
-  final drill = l.practice.anyDrill;
-  if (drill != null && supportsDrill(drill)) return 'screen';
+  // The reader shows the drill only when `drillReady` (the camera lessons'
+  // drill is closed by the release policy), so ask the catalog, not
+  // `supportsDrill` alone.
+  if (c.drillReady) return 'screen';
+  // A held checkpoint nothing here can measure: it has no flow and no
+  // drill; what a self-report does there is the gate rule (O2-092-R1).
+  if (a == V1LessonAvailability.held) return 'held';
   return 'self';
 }
 
@@ -258,12 +267,13 @@ List<String> _labelViolations(
   return out;
 }
 
-Map<String, int> _table(List<V1Lesson> lessons) {
+Map<String, int> _table(Iterable<V1CourseCatalog> catalogs) {
   final t = <String, int>{};
-  for (final l in lessons) {
-    final (a, _) = V1CourseCatalog.classify(l);
-    final key = '${l.course} ${_declared(l)}->${_truth(l, a)}';
-    t[key] = (t[key] ?? 0) + 1;
+  for (final cat in catalogs) {
+    for (final c in cat.lessons) {
+      final key = '${c.lesson.course} ${_declared(c.lesson)}->${_truth(c)}';
+      t[key] = (t[key] ?? 0) + 1;
+    }
   }
   return t;
 }
@@ -272,11 +282,12 @@ Map<String, int> _table(List<V1Lesson> lessons) {
 
 /// Parts of a flow that can be passed one by one and kept once passed.
 List<String> _flowViolations(
-  String id,
+  V1Lesson test,
   List<V1TestSection> parts, {
   TestSectionResult Function(TestSectionResult?, TestSectionResult) merge =
       mergeSectionResult,
 }) {
+  final id = test.id;
   final out = <String>[];
   final required = [
     for (var i = 0; i < parts.length; i++)
@@ -294,7 +305,8 @@ List<String> _flowViolations(
           );
         }
       case V1SectionKind.clap:
-        final l = V1Lesson.fromJson(_clapProbe(p));
+        // The lesson the flow really runs for a clapping part.
+        final l = test.forSection(p);
         if (!V1PracticeCatalog.isPracticable(l)) {
           out.add('$id: clap part "${p.title.en}" is not runnable');
         }
@@ -314,59 +326,6 @@ List<String> _flowViolations(
   }
   return out;
 }
-
-Raw _clapProbe(V1TestSection s) => {
-  'id': 'ear-s1-test',
-  'title': {'en': 'x', 'tr': 'x'},
-  'goal': {'en': 'x', 'tr': 'x'},
-  'explanation': [
-    for (var i = 0; i < 3; i++) {'en': 'x$i', 'tr': 'x$i'},
-  ],
-  'referenceAudio': {
-    'kinds': ['S'],
-    'brief': {'en': 'x', 'tr': 'x'},
-  },
-  'practice': {
-    'measurement': ['M!'],
-    'engineSteps': ['A3'],
-    'task': {'en': 'x', 'tr': 'x'},
-    ...?(s.sequence == null ? null : {'sequence': s.sequence}),
-    ...?(s.clap == null
-        ? null
-        : {
-            'clap': {
-              'values': [for (final v in s.clap!.values) v],
-              'bars': s.clap!.bars,
-              'lines': s.clap!.lines,
-              'ties': s.clap!.ties,
-              'tempo': {
-                'open': s.clap!.tempo.open,
-                'target': s.clap!.tempo.target,
-              },
-              'derivedFrom': s.clap!.derivedFrom,
-            },
-          }),
-    ...?(s.tempo == null
-        ? null
-        : {
-            'tempo': {'open': s.tempo!.open, 'target': s.tempo!.target},
-          }),
-    'pass': {'levelDefault': true},
-  },
-  'fallback': 'held',
-  'safety': ['Ç', 'E1'],
-  'prerequisites': <String>[],
-  'selfCheck': <Object>[],
-  'commonErrors': [
-    {
-      'error': {'en': 'x', 'tr': 'x'},
-      'fix': {'en': 'x', 'tr': 'x'},
-    },
-  ],
-  'adaptation': {'en': 'x', 'tr': 'x'},
-  'minutes': 10,
-  'expertPending': true,
-};
 
 final _lessonId = RegExp(r'\b(?:gtr|ear)-s\d-m\d{2}-\d{2}\b');
 
@@ -389,6 +348,16 @@ List<String> _mappingViolations(V1Lesson test, Map<String, V1Lesson> byId) {
           '${test.id}: part "${p.title.en}" is ${p.drill!.type} but $id '
           'teaches ${l.practice.anyDrill?.type}',
         );
+      }
+    }
+    if (p.kind == V1SectionKind.clap && p.clap != null) {
+      for (final m in _lessonId.allMatches(p.clap!.derivedFrom)) {
+        if (!byId.containsKey(m[0])) {
+          out.add(
+            '${test.id}: clap part "${p.title.en}" derives from ${m[0]}, '
+            'which does not exist',
+          );
+        }
       }
     }
     if (named.isEmpty && p.kind == V1SectionKind.drill) {
@@ -612,7 +581,7 @@ void main() {
     test(
       'declared -> true label table (pinned; mismatches need a product call)',
       () {
-        expect(_table(lessons), _labelTable);
+        expect(_table(catalogs.values), _labelTable);
       },
     );
 
@@ -676,11 +645,12 @@ void main() {
         expect(t.fallback, V1Fallback.held, reason: t.id);
         expect(c.unitOf(t.id).isTest, isTrue, reason: t.id);
         expect(t.level, int.parse(RegExp(r'-s(\d)-').firstMatch(t.id)![1]!));
-        // Today: only a test with sections has a way to be passed (the part
-        // flow, `test_pass`). The five guitar tests have none and are pinned
-        // as "no flow" (they can be opened and read, not passed). Whether a
-        // self-report may clear a held gate is a separate rule (O2-092-R1)
-        // that this guard does not approve or deny.
+        // Today only a test with sections has a part flow (`test_pass`). The
+        // five guitar tests have none and are pinned as "no flow". What a
+        // self-report on a held gate does is the founder's rule of
+        // 2026-12-22 01:00 (opens the next unit as "not measured", never
+        // measured or passed); it is guarded by O2-092-R1's reachability
+        // test, not here, so this guard neither approves nor denies it.
         expect(
           t.practice.sections.isNotEmpty,
           !_promiseWithoutParts.containsKey(t.id),
@@ -693,7 +663,7 @@ void main() {
       for (final t in tests.values.where(
         (t) => t.practice.sections.isNotEmpty,
       )) {
-        expect(_flowViolations(t.id, t.practice.sections), isEmpty);
+        expect(_flowViolations(t, t.practice.sections), isEmpty);
         expect(_mappingViolations(t, byId), isEmpty);
       }
       expect(
@@ -726,6 +696,7 @@ void main() {
           ...ear,
           'practice': {...(ear['practice'] as Raw), 'sections': s},
         };
+        final earTest = V1Lesson.fromJson(ear);
         final sections = (ear['practice'] as Raw)['sections'] as List<dynamic>;
         // Only a self-check: the test can never pass.
         final onlySelf = [
@@ -734,7 +705,7 @@ void main() {
           ),
         ];
         expect(
-          _flowViolations('x', onlySelf).join('\n'),
+          _flowViolations(earTest, onlySelf).join('\n'),
           contains('can never pass'),
         );
         // A drill this build cannot make.
@@ -754,7 +725,7 @@ void main() {
         });
         expect(supportsDrill(probe.drill!), isFalse);
         expect(
-          _flowViolations('x', [probe, ...onlySelf]).join('\n'),
+          _flowViolations(earTest, [probe, ...onlySelf]).join('\n'),
           contains('not in this build'),
         );
         // A part that names a lesson that does not exist, and a wrong type.
@@ -794,13 +765,36 @@ void main() {
           'sequence': 'C4 D4',
         });
         expect(
-          _flowViolations('x', [pitched, ...onlySelf]).join('\n'),
+          _flowViolations(earTest, [pitched, ...onlySelf]).join('\n'),
           contains('is not runnable'),
+        );
+        // A clap part derived from a lesson that does not exist.
+        final generated =
+            sections.firstWhere((s) => s['clap'] != null)
+                as Map<String, Object?>;
+        expect(
+          _mappingViolations(
+            V1Lesson.fromJson(
+              withSections([
+                {
+                  ...generated,
+                  'clap': {
+                    ...(generated['clap'] as Map<String, Object?>),
+                    'derivedFrom': 'ear-s1-m09-99 `4/4: q q q q`',
+                  },
+                },
+              ]),
+            ),
+            byId,
+          ).join('\n'),
+          contains('derives from ear-s1-m09-99'),
         );
         // A store that drops a pass on a failed retry.
         final sound = V1TestSection.fromJson(drill);
         expect(
-          _flowViolations('x', [sound], merge: (old, next) => next).join('\n'),
+          _flowViolations(earTest, [
+            sound,
+          ], merge: (old, next) => next).join('\n'),
           contains('lost its pass'),
         );
         // A drill type that no lesson of the test's level teaches.
