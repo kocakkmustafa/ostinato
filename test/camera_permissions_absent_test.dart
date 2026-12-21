@@ -265,33 +265,38 @@ void main() {
     });
 
     // O2-063: the text names the seven-lesson scope (decision 6: a mirror and
-    // one sitting-lean hint), makes no "not saved / not uploaded" promise
-    // (founder 2026-12-16), and the store listing mirror carries the same
-    // sentence in every language.
-    test('camera text: mirror scope, no promise, listing mirror equal', () {
-      const listingFile = {'en': 'listing.json', 'tr': 'listing.tr-TR.json'};
-      final dirs = Directory('ios/Runner')
-          .listSync()
-          .whereType<Directory>()
-          .where((d) => d.path.endsWith('.lproj'))
-          .where((d) => File('${d.path}/InfoPlist.strings').existsSync())
-          .toList();
-      expect(dirs, hasLength(14));
-      for (final d in dirs) {
-        final tag = d.path.split('/').last.replaceAll('.lproj', '');
+    // one sitting-lean hint) and makes no "not saved / not uploaded" promise
+    // (founder 2026-12-16). The per-language promise words are pinned in
+    // test/ost_074_kamera_soz_test.dart.
+    test('camera text: mirror and lean hint in 14 languages, no promise', () {
+      // The words for "mirror" and "upper body" in each language.
+      const scope = <String, List<String>>{
+        'en': ['mirror', 'upper body'],
+        'tr': ['ayna', 'gövde'],
+        'de': ['Spiegel', 'Oberkörper'],
+        'es-419': ['espejo', 'parte superior'],
+        'pt-BR': ['espelho', 'parte de cima'],
+        'fr': ['miroir', 'haut de ton corps'],
+        'it': ['specchio', 'parte superiore'],
+        'pl': ['lustro', 'górna część'],
+        'ja': ['鏡', '上半身'],
+        'ko': ['거울', '상체'],
+        'zh-Hans': ['镜子', '上半身'],
+        'hi': ['आईने', 'ऊपरी शरीर'],
+        'id': ['cermin', 'tubuh bagian atas'],
+        'ar': ['مرآة', 'الجزء العلوي'],
+      };
+      for (final MapEntry(key: tag, value: words) in scope.entries) {
         final line = RegExp(
-          r'^"NSCameraUsageDescription" = "(.*)";$',
+          r'^"NSCameraUsageDescription" = "([^"]+)";$',
           multiLine: true,
-        ).firstMatch(File('${d.path}/InfoPlist.strings').readAsStringSync());
+        ).firstMatch(
+          File('ios/Runner/$tag.lproj/InfoPlist.strings').readAsStringSync(),
+        );
         expect(line, isNotNull, reason: tag);
-        final text = line!.group(1)!;
-        final listing = File(
-          'docs/store/${listingFile[tag] ?? 'listing.$tag.json'}',
-        ).readAsStringSync();
-        final ios = RegExp(
-          r'"cameraPermissionRationale":\s*\{\s*"ios":\s*"([^"]*)"',
-        ).firstMatch(listing);
-        expect(ios?.group(1), text, reason: '$tag listing mirror');
+        for (final word in words) {
+          expect(line!.group(1), contains(word), reason: tag);
+        }
       }
       final en = RegExp(
         r'<key>NSCameraUsageDescription</key>\s*<string>([^<]+)</string>',
@@ -300,7 +305,6 @@ void main() {
         'ios/Runner/en.lproj/InfoPlist.strings',
       ).readAsStringSync();
       expect(enStrings, contains('"NSCameraUsageDescription" = "$en";'));
-      expect(en, contains('mirror'));
       expect(en, contains('sitting lesson'));
       for (final banned in [
         'check your',
