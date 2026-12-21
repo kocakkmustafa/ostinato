@@ -176,8 +176,9 @@ void main() {
     final pairs = SettingsCopy.progressCopy;
     // 7 + OST-270's progressNewerVersion: the new text is under the same
     // no-promise scan (the list grows by one; the scan is not loosened).
-    // O2-087 adds progressUpdateToSee under the same scan: 8 + 1 = 9.
-    expect(pairs, hasLength(9));
+    // O2-087 adds progressUpdateToSee under the same scan: 8 + 1 = 9;
+    // and the 6 texts of the progress copy card: 9 + 6 = 15.
+    expect(pairs, hasLength(15));
     final forbidden = RegExp(
       r'\b(soon|coming|will|guarantee|forever)\b|yakında|garanti|sonsuza',
       caseSensitive: false,

@@ -12,6 +12,7 @@ import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/screens/course_screen.dart';
 import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/lesson_demo_screen.dart';
@@ -20,6 +21,7 @@ import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
+import 'package:ostinato/app/screens/progress_export_card.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
@@ -187,6 +189,37 @@ void main() {
           expect(clipped, isEmpty, reason: '$id: kırpılan metin: $clipped');
         });
       }
+    }
+  }
+
+  // O2-087: the progress copy card with its longest message on screen.
+  for (final lang in overflowLanguages) {
+    for (final scale in overflowScales) {
+      final id = 'progress-export-card [$lang]/${scale}x';
+      testWidgets(id, (t) async {
+        await pumpOverflowScreen(
+          t,
+          screen: Scaffold(
+            body: SingleChildScrollView(
+              child: ProgressExportCard(
+                collect: (_) async => throw const NewerSchemaFile(),
+              ),
+            ),
+          ),
+          repo: ctx.repo,
+          cue: ctx.cue,
+          language: lang,
+          scale: scale,
+        );
+        final button = find.byKey(const Key('settings-progress-copy'));
+        await t.ensureVisible(button);
+        await t.pumpAndSettle();
+        await t.tap(button);
+        await t.pumpAndSettle();
+        expect(find.byType(SnackBar), findsOneWidget, reason: id);
+        expect(t.takeException(), isNull, reason: id);
+        expect(clippedParagraphs(t), isEmpty, reason: id);
+      });
     }
   }
 }

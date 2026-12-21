@@ -31,6 +31,7 @@ import '../practice/setup/mic_health_screen.dart';
 import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
 import '../ui_copy.dart';
+import 'progress_export_card.dart';
 import 'settings_copy.dart';
 import 'settings_help_row.dart';
 import 'translation_review_note.dart';
@@ -257,6 +258,8 @@ class SettingsScreen extends StatelessWidget {
                 PracticeDisplaySettingCard(controller: display),
                 const SizedBox(height: OstinatoSpace.mdPlus),
               ],
+              const ProgressExportCard(),
+              const SizedBox(height: OstinatoSpace.mdPlus),
               ProgressResetSettingCard(resetProgress: resetProgress),
               const SizedBox(height: OstinatoSpace.mdPlus),
               _SettingsCard(

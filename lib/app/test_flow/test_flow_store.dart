@@ -110,6 +110,9 @@ final class TestFlowStore implements TestFlowProgress {
     };
   }
 
+  /// Every lesson's section results (O2-087: the progress copy).
+  Future<Map<String, Map<int, TestSectionResult>>> loadAll() => _run(_loadAll);
+
   @override
   Future<Map<int, TestSectionResult>> load(String lessonId) =>
       _run((file) async => (await _loadAll(file))[lessonId] ?? {});

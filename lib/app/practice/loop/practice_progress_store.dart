@@ -301,6 +301,13 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
   Future<Map<String, V1PracticeRecord>> load() async =>
       (await _run(_load)).records;
 
+  /// O2-087: like [load], but a newer app's file throws [NewerSchemaFile].
+  Future<Map<String, V1PracticeRecord>> loadForExport() async {
+    final loaded = await _run(_load);
+    if (loaded.newerSchema) throw const NewerSchemaFile();
+    return loaded.records;
+  }
+
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
   /// OST-227: a newer app's file is left as it is (see [loadOrQuarantine]).
   Future<LoadedProgress<V1PracticeRecord>> _load(File file) =>
@@ -460,6 +467,13 @@ final class V1LessonCheckStore implements V1LessonChecks {
   @override
   Future<Map<String, V1LessonCheck>> load() async =>
       (await _run(_load)).records;
+
+  /// O2-087: like [load], but a newer app's file throws [NewerSchemaFile].
+  Future<Map<String, V1LessonCheck>> loadForExport() async {
+    final loaded = await _run(_load);
+    if (loaded.newerSchema) throw const NewerSchemaFile();
+    return loaded.records;
+  }
 
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
   /// OST-227: a newer app's file is left as it is (see [loadOrQuarantine]).
