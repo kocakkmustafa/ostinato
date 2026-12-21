@@ -1,0 +1,106 @@
+# Required checks, one by one (O2-016 · OST-256c, YENİ-45)
+
+Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `abc338f0`. For each CI check: what its name suggests, what it proves, and the gap between the two. Nothing here changes a gate.
+
+**How sure is the "required" column?** The list lives in the GitHub ruleset, not in a repo. It is the last recorded reading (2026-12-16: 9 names for the app, 12 for core) and was not read again for this document. The 12 core names are derived: the 17 visible names minus the five recorded as missing on 2026-12-11.
+
+## App (`ostinato`)
+
+| Check | Required | Name suggests | Really proves | Gap |
+|---|---|---|---|---|
+| `gates` | yes | all gates | the five parts below all ended in `success` (skipped or cancelled is red) | proves nothing itself; the parts are not required by name and do not need to be |
+| `gates-static` | through `gates` | static analysis | guitar pack integrity, curriculum lint, lesson sources, message ids, privacy manifest, `dart analyze` of two packages, `flutter analyze` | the new-lesson evidence step runs only on a PR |
+| `gates-surface` | through `gates` | UI | promise, retention, language and network wording rules; reads files only | renders no screen |
+| `gates-packages` | through `gates` | all packages | tests and coverage floors of `ostinato_audio` and `ostinato_posture` | the patched `third_party/video_player_permit` packages have their own tests; no job runs them |
+| `gates-app` | through `gates` | the app works | every `test/**/*_test.dart`, in 6 shards, on a Linux host | no device, camera, microphone or store |
+| `gates-coverage` | through `gates` | all code is covered | Dart line floors for the app; 80 % of changed Dart lines on a PR | Dart only: Kotlin, Swift, Python and Rust are not counted |
+| `gates-py` | yes | Python tests | the `py` set of `tools/run_gates.sh` | three Python test files are in no set (see "Work no check runs"). A device-result gate without a result prints "KANIT BEKLİYOR" and the job stays green |
+| `android-release-build` | yes | a store-ready build | the release code path builds; 16 KB pages and symbols of the Rust library, no camera in the merged manifest, size budget, 111 Kotlin unit tests | debug-signed on purpose; no emulator or instrumented test |
+| `ios-release-build` | yes | a store-ready build | the release code path builds unsigned; symbols of the Rust framework, size budget | runs no test: `ios/RunnerTests` is not run by any job |
+| `rust-r0` | yes | a trial from phase R0 | `rust-r0-check` and `rust-r0-cov` both succeeded | the name is historic: this crate now ships and answers the ear review schedule |
+| `rust-r0-check` | through `rust-r0` | Rust check | fmt, clippy, all workspace tests, `cargo deny`, Dart bridge smoke and parity tests | the platform difference report fails on structure, not on numbers |
+| `rust-r0-cov` | through `rust-r0` | Rust coverage | 90 % line coverage of `ostinato_parity`, the **test helper** crate | says nothing about the shipped crate `ostinato_native` (next section) |
+| `licenses` | yes | licences are fine | policy, SBOM and NOTICE agree with the committed files and lock hashes | does not resolve dependencies again |
+| `osv` | yes | no vulnerability | no known advisory for the versions in the lock files and the SBOM | only published advisories; runs weekly without a code change too |
+| `gitleaks` | yes | no secret | no rule match in the full git history | rule-based; one narrow, tested exemption |
+| `dead-code` | yes | no dead code | the pinned tool finds no unused **file** in `lib/` outside the exemption list | unused code inside a file is printed only; packages and Rust are not scanned |
+| `commit-kimligi` | not in the recorded list | commit identity | every commit of the PR uses an allowed noreply address | red on purpose for Dependabot, so making it required would block those PRs |
+| `mut-a` | no, cannot be | - | the gates themselves turn red when sabotaged | runs after the merge and nightly, never on a PR |
+
+## Core (`motion-core`)
+
+| Check | Required | Really proves | Gap |
+|---|---|---|---|
+| `App-özgü kelime taraması (core API sızıntı kapısı)` | yes | no app name in shipped package code; also migration notes, harvest safety, capture intake and capture schema | the name covers only the first of these |
+| `motion_core`, `motion_content`, `motion_media` `(dart test)` | yes (3) | licence gate, analyze and tests per package | no coverage floor; dependencies are resolved fresh, not from a lock |
+| `motion_camera`, `motion_feedback`, `motion_audio`, `motion_store`, `motion_entitlements`, `motion_account`, `motion_telemetry` `(flutter test)` | yes (7) | the same | the same; no device |
+| `Motion account and purchase server (Deno)` | yes | format, type check and 16 **listed** test files | a new test file runs only after it is added to the list; the 9 files in `tests/local/` need a stack and never run in CI |
+| `motion_platform_signals (flutter test)` | recorded as missing | the same as the other packages | the only package whose red may not block a merge |
+| `Geriye uyum kapısı (donuk dört uygulama, OST-CORE-004)` | recorded as missing | the four frozen apps still find every type, table, function and migration they use | names only: signatures, enum members and behaviour are out of scope (core `docs/85-GERIYE-UYUM-KAPISI.md`) |
+| `SQL testleri (yerel Supabase yığını)` | recorded as missing | all 11 SQL test files against a real local Postgres | it was called `motion_rls.sql (yerel Supabase yığını)` when the request to require it was written; requiring the old name would block every PR |
+| `osv-scanner (pub ve npm kilitleri)` | recorded as missing | no known advisory in the committed locks | only two locks are committed (`motion_core` and one npm tool); the other ten packages have none |
+| `gitleaks (tüm git geçmişi)` | recorded as missing | no rule match in the full history | rule-based |
+
+## Rust coverage: `ostinato_parity` next to `ostinato_native`
+
+Measured 2026-12-22 on macOS arm64 with Rust 1.100.1 and `cargo-llvm-cov` 0.9.2 (the CI versions). CI runs on Linux and may differ by a few lines. The third and fourth rows include the three tests added with this document (before them: 3037 / 3141 = 96.69 %).
+
+| What | Lines | Coverage |
+|---|---|---|
+| `ostinato_parity`, the exact CI command (floor 90 %) | 303 / 315 | **96.19 %** |
+| `ostinato_native`, as the tool prints it with `--workspace` or `-p ostinato_native` | 1171 / 4164 | 28.12 % |
+| `ostinato_native`, hand-written code, all Rust tests | 3051 / 3141 | **97.13 %** |
+| `ostinato_native`, hand-written code, only the crate's own tests | 491 / 3141 | 15.63 % |
+| `frb_generated.rs` (generated bridge) | 0 / 264 | 0 % in Rust; used only through the Dart bridge tests |
+
+**Why the tool prints 28 %.** The parity tests compile `rust/src/**` through `#[path]`. The tool reports that copy as `parity/tests/../../src/…` and hides it by default because the path contains `tests/`. The DSP, practice and weekly-goal files then look untested although the golden-vector tests run them. The third row adds both copies together per source line and leaves out inline test code and the generated file. The first two rows use the tool's own line count, so their totals are not comparable with the third.
+
+| Module | Coverage | Tested by |
+|---|---|---|
+| `api` (bridge functions) | 19 / 19 = 100 % | own tests |
+| `srs` (review schedule) | 189 / 189 = 100 % | own tests |
+| `sync` | 46 / 46 = 100 % | own tests |
+| `drill` | 237 / 244 = 97.13 % | own tests |
+| `dsp` | 1378 / 1446 = 95.30 % | parity tests only |
+| `practice` | 946 / 959 = 98.64 % | parity tests only |
+| `retention` | 236 / 238 = 99.16 % | parity tests only |
+
+What this means:
+- The shipped crate is well covered today, but no check would notice if that changed. 90 % on `ostinato_parity` is not evidence for it.
+- Of these modules the app uses `api` and `srs` (the ear review schedule). The others are not opened to Dart yet.
+- Before this task no Rust test converted the grades 2 (hard) and 4 (easy) from the number the bridge sends. Swapping them would have stayed green. `rating_from_u8_maps_every_grade_and_rejects_the_rest` now pins them.
+- The remaining uncovered lines are mostly error texts, simple getters and guard branches.
+
+To repeat the numbers:
+```sh
+cd rust
+cargo llvm-cov --locked --workspace --no-report
+cargo llvm-cov report -p ostinato_parity --summary-only
+cargo llvm-cov report --no-default-ignore-filename-regex --lcov --output-path target/native.lcov
+# then add up the DA: lines of rust/src/x.rs and rust/parity/tests/../../src/x.rs per source line
+```
+
+## Work no check runs
+
+| Missing work | State on 2026-12-22 | Row that owns it |
+|---|---|---|
+| Coverage floor for `ostinato_native` | measured above, no gate | O2-016 gate request |
+| `tools/test_guitar_techs_corpus.py`, `tools/test_l10n_course_split.py` | green by hand (6 and 7 tests) | O2-016 gate request |
+| `tool/test_de_gtr_b_h.py` | **red by hand**, 1 of 2: message `614caf35b26e2d63` in the German guitar catalog spells the chord B without the "B = H" note | content owner decides: add the note, or let the rule skip chord lists |
+| `integration_test/` (2 files) | no result committed | device result, H1 |
+| `ios/RunnerTests` | no result committed; the checker only tests itself | O2-100 |
+| Tests of the patched video player packages | not run here | open |
+| Core: five offline Python tests of `tools/harvest_rig` and `tools/local_supabase/run_local_suite_test.sh` | green by hand | core request |
+| Core: `test_rig.py`, `test_analyze_d2.py`, `test_measures_frames.py` | not run here (need `cv2` or `numpy`) | core request |
+
+## Old versions keep their contract
+
+- PRs into `release/*` run the workflow of that branch. `release/1.0.2` and `release/1.0.3` have three jobs with long names: `analyze + app/audio/posture tests (OST-P0-004)`, `Android release build — kod yolu kanıtı, İMZALI YAYIN DEĞİL (OST-P0-004)` and `iOS release build, no-codesign (OST-P0-004)`. They stay as they are.
+- The ruleset saved on 2026-12-11 covers only the default branch. Do not extend the nine main names to `release/*`: those checks do not exist there and every fix would be blocked. A rule for `release/*` needs the three names above.
+- In core, the frozen consumer contract job and its pinned copy (`CI_JOB` in `tools/consumer_contract/contract_check.py`) stay untouched. The frozen `ContentLesson` contract and the additive music extension are not affected by anything in this document.
+
+## When a check is added or renamed
+
+1. A required name must exist on every PR before it is put in the ruleset, and must leave the ruleset before it is renamed.
+2. A new part of `gates` or `rust-r0` goes into the `needs` list of the last job and into `tools/check_gate_ci_coverage.py`.
+3. "Not run" is not green: before a merge, see the check on the exact head commit.

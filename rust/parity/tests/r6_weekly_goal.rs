@@ -205,3 +205,44 @@ fn weekly_goal_rust_matches_shared_vectors() {
     }
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
+
+#[test]
+fn week_summary_met_agrees_with_the_outcome_in_every_vector() {
+    let mut met = 0usize;
+    let mut other = 0usize;
+    for case in load_cases().iter().filter(|c| c["fn"] == "evaluate") {
+        let i = &case["input"];
+        let entries: Vec<PracticeEntry> = i["entries"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|e| {
+                PracticeEntry::from_ids(
+                    e["day"].as_str().unwrap(),
+                    e["kind"].as_str().unwrap(),
+                    e["course"].as_str().unwrap(),
+                )
+                .unwrap()
+            })
+            .collect();
+        let status = evaluate_weekly_goal(
+            &entries,
+            day(&i["today"]),
+            &changes_of(&i["goalChanges"]),
+            &rules_of(&i["rules"]),
+        );
+        for w in &status.weeks {
+            assert_eq!(w.credit(), w.practice_days + w.rest_days_credited);
+            assert_eq!(w.met(), w.outcome == WeekOutcome::Met, "{}", case["id"]);
+            if w.met() {
+                met += 1;
+            } else {
+                other += 1;
+            }
+        }
+    }
+    assert!(
+        met > 0 && other > 0,
+        "both sides must occur: {met} / {other}"
+    );
+}

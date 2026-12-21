@@ -577,6 +577,16 @@ mod tests {
     }
 
     #[test]
+    fn rating_from_u8_maps_every_grade_and_rejects_the_rest() {
+        // The bridge sends grades as u8; swapping 2 and 4 would lengthen the wrong interval.
+        let mapped: Vec<Rating> = (1u8..=4).map(|v| Rating::try_from(v).unwrap()).collect();
+        assert_eq!(mapped, RATINGS);
+        for v in [0u8, 5, u8::MAX] {
+            assert_eq!(Rating::try_from(v), Err(FsrsError::InvalidRating), "{v}");
+        }
+    }
+
+    #[test]
     fn error_has_display_and_error_impl() {
         for e in [
             FsrsError::InvalidRating,
