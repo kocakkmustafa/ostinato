@@ -80,8 +80,7 @@ const Map<String, int> _labelTable = {
   'gtr self->self': 1,
   'ear mic->mic': 14,
   'ear mic->screen': 14,
-  'ear mic->flow': 2,
-  'ear mic->self': 1,
+  'ear mic->flow': 3,
   'ear screen->screen': 40,
 };
 
