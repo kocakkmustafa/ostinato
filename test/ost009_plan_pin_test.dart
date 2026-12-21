@@ -11,12 +11,20 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/tuner/tuner_guidance.dart'
+    show kDefaultTunerToleranceCents;
 
 import '../tool/ost009/evaluate.dart';
 import '../tool/ost009/metrics.dart';
 import '../tool/ost009/sha256.dart';
 
 const _preRegPath = 'docs/device-day/OST-009-026-ON-KAYIT.md';
+
+// Literal copies: editing the JSON block alone must not turn this green.
+const _planPrefixSha =
+    'a6c9af9c8a34c393cc4106c70c11131ea7bb5d21e8fca6d28767311131aa00ca';
+const _protocolSha =
+    'a1447333ee59af62a888a31df34067970bf8d5d047a614cc1982ff15f6382b81';
 
 Map<String, Object?> _frozenBlock() {
   final text = File(_preRegPath).readAsStringSync();
@@ -61,6 +69,14 @@ void main() {
       }
       expect(sha256Hex(bytes), spec['sha256'], reason: '$key changed');
     }
+    final plan = files['docs/device-day/OST-026-ANALIZ-PLANI.md']!;
+    final protocol = files['docs/device-day/CORPUS-PROTOKOL.md']!;
+    expect((plan as Map)['sha256'], _planPrefixSha);
+    expect((protocol as Map)['sha256'], _protocolSha);
+    // The human-readable table carries the same two values.
+    final text = File(_preRegPath).readAsStringSync();
+    expect(text, contains('`$_planPrefixSha`'));
+    expect(text, contains('`$_protocolSha`'));
   });
 
   test('analysis tool constants equal the frozen plan (unchanged)', () {
@@ -78,7 +94,21 @@ void main() {
     expect(kBandTunedMaxCents, 2);
     expect(kBandOffMinCents, 8);
     expect(kWrongTargetDeltas, [-12, -1, 1, 12]);
+    expect(kIsolatedGapMs, 600);
     expect(code['onsetToleranceMs'], 50);
+    // Product tuner band (plan §7: ±5 c never changes); the tool's
+    // TunerQuery defaults to it.
+    expect(kDefaultTunerToleranceCents, code['productTunerBandCents']);
+    expect(kDefaultTunerToleranceCents, 5);
+  });
+
+  test('band classes keep inclusive edges: <= 2 c tuned, >= 8 c off', () {
+    expect(bandClassOf(2), BandClass.tuned);
+    expect(bandClassOf(-2), BandClass.tuned);
+    expect(bandClassOf(2.01), BandClass.mid);
+    expect(bandClassOf(7.99), BandClass.mid);
+    expect(bandClassOf(8), BandClass.off);
+    expect(bandClassOf(-8), BandClass.off);
   });
 
   test('onset matching default window is ±50 ms (inclusive)', () {
@@ -92,11 +122,14 @@ void main() {
       RegExp(r'double toleranceMs = (\S+),').allMatches(src).map((m) => m[1]),
       ['50'],
     );
+    expect(RegExp(r'toleranceMs: (\S+),').allMatches(src).map((m) => m[1]), [
+      'toleranceMs',
+    ]);
   });
 
   test('Wilson worked numbers recompute from the tool', () {
     final rows = (block['wilsonWorked']! as List).cast<Map<String, Object?>>();
-    expect(rows, isNotEmpty);
+    expect(rows, hasLength(9));
     for (final r in rows) {
       final e = r['errors']! as int;
       final n = r['n']! as int;
@@ -132,7 +165,7 @@ void main() {
     expect(_upper(1, 109), greaterThan(maxUpper));
   });
 
-  test('insufficient-data thresholds and negative sets are frozen', () {
+  test('insufficient-data thresholds and negative-set shape are frozen', () {
     final ins = block['insufficientData']! as Map<String, Object?>;
     expect(ins['minRateDenominator'], 30);
     expect(ins['minPercentileObservations'], 30);
@@ -140,7 +173,7 @@ void main() {
     final neg = block['negativeSets']! as Map<String, Object?>;
     expect(neg['sets'], ['speech', 'silence', 'appSample', 'metronome']);
     expect(neg['eventsPerSet'], 30);
-    expect(neg['maxCorrect'], 0);
+    expect(neg.containsKey('maxCorrect'), isFalse, reason: 'a proposal');
     // Zero of 30 is a smoke test, not a <= 5 % proof.
     expect(_upper(0, 30), greaterThan(0.11));
   });
@@ -148,6 +181,7 @@ void main() {
   test('2026-12-19 proposal stays a proposal with its count limits', () {
     final p = block['proposal20261219']! as Map<String, Object?>;
     expect(p['status'], 'proposal');
+    expect(p['negativeSetsMaxCorrect'], 0);
     double v(String k) => (p[k]! as num).toDouble();
     expect(v('n1Min'), 0.80);
     expect(v('n2Max'), 0.03);
