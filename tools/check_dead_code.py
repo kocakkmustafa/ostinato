@@ -151,6 +151,10 @@ def check(root, exempt_path):
     if len(data["muaf"]) > MUAF_TAVAN:
         problems.append(f"muaf listesi tavanı aşıldı ({len(data['muaf'])} > {MUAF_TAVAN}): liste yalnız küçülür; "
                         "yeni muaf yerine dosyayı sil ya da bağla (tavanı yükseltmek kod değişikliğidir)")
+    elif len(data["muaf"]) < MUAF_TAVAN and Path(exempt_path).resolve() == EXEMPT.resolve():
+        # O2-018: gerçek listede boş yuva kalmaz; girdi silen PR tavanı da aynı PR'da indirir.
+        problems.append(f"muaf listesi tavanın altında ({len(data['muaf'])} < {MUAF_TAVAN}): girdi silindiyse "
+                        "MUAF_TAVAN da aynı PR'da listenin uzunluğuna indirilir (boş yuva yeni muafa kapı bırakır)")
     seen = set()
     for i, e in enumerate(data["muaf"]):
         yol = str(e.get("yol", "")).strip() if isinstance(e, dict) else ""

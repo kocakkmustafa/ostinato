@@ -18,8 +18,8 @@ fark etmez: `coverage:ignore` geçen her `.dart` satırı bir direktif adayıdı
 istenir; izinli yolda zaten serbest, başka yerde yazıyla anlatılır).
 
 Eski önek kuralının bilinen açığı (`lib/src/rust/` altına SAHTE başlıklı el yazısı dosya) tipli
-listeyle kapandı: listede olmayan dosya başlık taşısa da KIRMIZI. Kalan sınır: listedeki üç yoldan
-birinin içeriğini başlığı koruyarak elle değiştirmek; savunma PR gözden geçirmesi + üretimin kendisidir
+listeyle kapandı: listede olmayan dosya başlık taşısa da KIRMIZI. Kalan sınır: listedeki bir yolun
+içeriğini başlığı koruyarak elle değiştirmek; savunma PR gözden geçirmesi + üretimin kendisidir
 (`rust/flutter_rust_bridge.yaml`). Aynı biçimde `coverage_floor.v1.json` `prefix`ini daraltmak ya da CI'ya lcov süzgeci koymak bu
 bekçinin görev alanı DIŞINDADIR (taban dosyası Yönetim kararı ister).
 
@@ -32,14 +32,13 @@ import re
 import sys
 from pathlib import Path
 
-from generated_files import FRB_HEADER, GENERATED_FILES, HEADER_LINES, generated_entry
+from generated_files import GENERATED_FILES, HEADER_LINES, generated_entry
 
 ROOT = Path(__file__).resolve().parent.parent
 
 #: İzinli üretilmiş yollar (kök = depo kökü, POSIX ayraçlı; tam eşleşme).
 ALLOWED_PATHS = frozenset(g.path for g in GENERATED_FILES)
-#: Üretilmiş-dosya başlığı (bugünkü tek üretici); ihlal iletisinde adı geçer.
-GENERATED_HEADER = FRB_HEADER
+_HEADER_BY_PATH = {g.path: g.header for g in GENERATED_FILES}
 DIRECTIVE = re.compile(r"coverage:ignore")
 #: İzinli dosyada serbest tek biçim (frb `dart_preamble`): satırın TAMAMI bu.
 FILE_DIRECTIVE = re.compile(r"^//\s*coverage:ignore-file\s*$")
@@ -81,7 +80,7 @@ def scan(root):
         if rel not in ALLOWED_PATHS:
             why = "yol tools/generated_files.py üretilmiş listesinde değil (el yazısı dosya)"
         else:
-            why = f"listede ama {GENERATED_HEADER!r} başlığı YOK"
+            why = f"listede ama {_HEADER_BY_PATH[rel]!r} başlığı YOK"
         for n, l in hits:
             violations.append((rel, n, l, why))
     return violations, allowed
@@ -100,7 +99,7 @@ def main(argv=None):
     violations, allowed = scan(root)
     if violations:
         print(f"⛔ coverage:ignore bekçisi: {len(violations)} izinsiz direktif "
-              f"(yalnız tools/generated_files.py listesindeki '{GENERATED_HEADER}' başlıklı dosyada serbest):")
+              f"(yalnız tools/generated_files.py listesindeki, kendi üretici başlığını taşıyan dosyada serbest):")
         for rel, n, l, why in violations:
             print(f"   {rel}:{n}: {l}   ← {why}")
         print("   Kapsamı artırmanın yolu test yazmaktır; satır/dosya lcov'dan çıkarılamaz.")
