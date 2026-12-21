@@ -31,8 +31,31 @@ abstract final class MicPermissionGate {
 
   static bool _pending = false;
 
+  /// The gate's own non-granted answer, handed to the `start` of the SAME tap
+  /// (OST-263). Set only around that `start` call and cleared in a `finally`,
+  /// so it can never reach a later start.
+  static PermissionStatus? _handoff;
+
+  /// Who wrote [_handoff]; only that call may clear it.
+  static Object? _handoffOwner;
+
   static Future<PermissionStatus> _status() => Permission.microphone.status;
   static Future<PermissionStatus> _request() => Permission.microphone.request();
+
+  /// The capture controller's default permission request. While the gate hands
+  /// over a denial for this tap it returns that answer (consumed once) and asks
+  /// nothing: a tap is at most one request. On Android a request after a first
+  /// denial shows the system dialog again, so asking twice in one tap turned two
+  /// "Don't allow" into a permanent denial. Without a handoff (direct starts)
+  /// it is the plain request.
+  static Future<PermissionStatus> requestForController() {
+    final handed = _handoff;
+    if (handed != null) {
+      _handoff = null;
+      return Future<PermissionStatus>.value(handed);
+    }
+    return Permission.microphone.request();
+  }
 
   @visibleForTesting
   static void resetForTest() {
@@ -42,6 +65,8 @@ abstract final class MicPermissionGate {
     timeout = const Duration(seconds: 4);
     knownGranted = false;
     _pending = false;
+    _handoff = null;
+    _handoffOwner = null;
   }
 
   /// Runs [start] with a capture action for [context]; see the class comment.
@@ -75,27 +100,56 @@ abstract final class MicPermissionGate {
       await start(mint());
       return;
     }
-    PermissionStatus before;
-    try {
-      before = await status();
-    } on Object {
-      // No plugin (unsupported platform): the old ordering.
-      before = PermissionStatus.granted;
-    }
-    if (before.isGranted) knownGranted = true;
-    if (!mounted()) return;
-    if (before.isGranted || before.isPermanentlyDenied || before.isRestricted) {
-      await start(mint());
-      return;
-    }
+    // OST-266: claim the gate BEFORE awaiting `status()`. A second call that
+    // arrives while `status()` is pending must be dropped here, not slip through
+    // to open its own request or start (two requests at once make Android's
+    // second one fail; two starts double-start). `holding` is true only while
+    // THIS call owns the claim, so the `finally` never clears a later caller's.
     _pending = true;
-    final watch = _LifecycleWatch()..attach();
+    var holding = true;
+    _LifecycleWatch? watch;
     try {
+      PermissionStatus before;
+      try {
+        before = await status();
+      } on Object {
+        // No plugin (unsupported platform): the old ordering.
+        before = PermissionStatus.granted;
+      }
+      if (before.isGranted) knownGranted = true;
+      if (!mounted()) return;
+      if (before.isGranted ||
+          before.isPermanentlyDenied ||
+          before.isRestricted) {
+        // No prompt is shown on this path, and `start` has always run outside
+        // the claim (a tap during a slow `start` is not swallowed): release
+        // before it.
+        _pending = false;
+        holding = false;
+        await start(mint());
+        return;
+      }
+      watch = _LifecycleWatch()..attach();
       final after = await request();
       if (!mounted()) return;
       if (!after.isGranted) {
-        // The controller asks again (no prompt now) and shows the denial.
-        await start(mint());
+        // The controller shows the denial from THIS answer; it does not ask
+        // again (a second request would show a second dialog on Android).
+        // First writer wins and only its owner clears it: a second call that
+        // slipped past the gate must not overwrite or wipe this tap's answer.
+        final Object mine = Object();
+        if (_handoff == null) {
+          _handoff = after;
+          _handoffOwner = mine;
+        }
+        try {
+          await start(mint());
+        } finally {
+          if (identical(_handoffOwner, mine)) {
+            _handoff = null;
+            _handoffOwner = null;
+          }
+        }
         return;
       }
       knownGranted = true;
@@ -103,8 +157,8 @@ abstract final class MicPermissionGate {
       if (!mounted()) return;
       await start(mint());
     } finally {
-      watch.detach();
-      _pending = false;
+      watch?.detach();
+      if (holding) _pending = false;
     }
   }
 }
