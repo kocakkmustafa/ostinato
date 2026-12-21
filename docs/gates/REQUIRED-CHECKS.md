@@ -32,8 +32,8 @@ Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `ab
 | Check | Required | Really proves | Gap |
 |---|---|---|---|
 | `App-özgü kelime taraması (core API sızıntı kapısı)` | yes | no app name in shipped package code; also migration notes, harvest safety, capture intake and capture schema | the name covers only the first of these |
-| `motion_core`, `motion_content`, `motion_media` `(dart test)` | yes (3) | licence gate, analyze and tests per package | no coverage floor; dependencies are resolved fresh, not from a lock |
-| `motion_camera`, `motion_feedback`, `motion_audio`, `motion_store`, `motion_entitlements`, `motion_account`, `motion_telemetry` `(flutter test)` | yes (7) | the same | the same; no device |
+| `motion_core`, `motion_content`, `motion_media` `(dart test)` | yes (3) | licence gate, analyze and tests per package | no coverage floor; `motion_core` has a committed lock (used, not enforced), the others resolve dependencies fresh |
+| `motion_camera`, `motion_feedback`, `motion_audio`, `motion_store`, `motion_entitlements`, `motion_account`, `motion_telemetry` `(flutter test)` | yes (7) | the same | no coverage floor, no committed lock, no device |
 | `Motion account and purchase server (Deno)` | yes | format, type check and 16 **listed** test files | a new test file runs only after it is added to the list; the 9 files in `tests/local/` need a stack and never run in CI |
 | `motion_platform_signals (flutter test)` | recorded as missing | the same as the other packages | the only package whose red may not block a merge |
 | `Geriye uyum kapısı (donuk dört uygulama, OST-CORE-004)` | recorded as missing | the four frozen apps still find every type, table, function and migration they use | names only: signatures, enum members and behaviour are out of scope (core `docs/85-GERIYE-UYUM-KAPISI.md`) |
@@ -68,7 +68,7 @@ Measured 2026-12-22 on macOS arm64 with Rust 1.100.1 and `cargo-llvm-cov` 0.9.2 
 What this means:
 - The shipped crate is well covered today, but no check would notice if that changed. 90 % on `ostinato_parity` is not evidence for it.
 - Of these modules the app uses `api` and `srs` (the ear review schedule). The others are not opened to Dart yet.
-- Before this task no Rust test converted the grades 2 (hard) and 4 (easy) from the number the bridge sends. Swapping them would have stayed green. `rating_from_u8_maps_every_grade_and_rejects_the_rest` now pins them.
+- Before this task no Rust test converted the grades 2 (hard) and 4 (easy) from the number the bridge sends. Swapping them would have stayed green. The app sends only 1 and 3 today, so no user was affected. `rating_from_u8_maps_every_grade_and_rejects_the_rest` now pins them.
 - The remaining uncovered lines are mostly error texts, simple getters and guard branches.
 
 To repeat the numbers:
@@ -102,5 +102,5 @@ cargo llvm-cov report --no-default-ignore-filename-regex --lcov --output-path ta
 ## When a check is added or renamed
 
 1. A required name must exist on every PR before it is put in the ruleset, and must leave the ruleset before it is renamed.
-2. A new part of `gates` or `rust-r0` goes into the `needs` list of the last job and into `tools/check_gate_ci_coverage.py`.
+2. A new part of `gates` or `rust-r0` goes into the `needs` list of the last job, into the part count that job checks (`-eq 5`, `-eq 2`) and into `tools/check_gate_ci_coverage.py`.
 3. "Not run" is not green: before a merge, see the check on the exact head commit.

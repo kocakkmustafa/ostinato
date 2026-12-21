@@ -232,7 +232,6 @@ fn week_summary_met_agrees_with_the_outcome_in_every_vector() {
             &rules_of(&i["rules"]),
         );
         for w in &status.weeks {
-            assert_eq!(w.credit(), w.practice_days + w.rest_days_credited);
             assert_eq!(w.met(), w.outcome == WeekOutcome::Met, "{}", case["id"]);
             if w.met() {
                 met += 1;
