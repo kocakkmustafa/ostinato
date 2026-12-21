@@ -90,5 +90,96 @@ void main() {
       );
       expect(_locked(_playThrough(catalog)), isEmpty);
     });
+
+    test('$course: self-reports alone open units, but never as measured', () {
+      final state = _playThrough(
+        catalog,
+        evidence: (l) => l.selfReportable && !l.hasTestFlow
+            ? V1CheckEvidence.selfReport
+            : _best(l),
+      );
+      expect(_locked(state), isEmpty);
+      final held = catalog.lessons.where(
+        (l) => l.availability == V1LessonAvailability.held && !l.hasTestFlow,
+      );
+      expect(held, isNotEmpty);
+      for (final l in held) {
+        expect(state.checks[l.id]!.measured, isFalse, reason: l.id);
+        expect(state.gateClear(l), V1GateClear.selfReported, reason: l.id);
+        expect(
+          state.status(l),
+          V1LessonStatus.heldSelfReported,
+          reason: '${l.id}: never passed, never a passed level test',
+        );
+        expect(state.hasHeldSelfReport(catalog.unitOf(l.id)), isTrue);
+      }
+      for (final u in catalog.units) {
+        final measured = u.requiredGateIds.every((id) {
+          final gate = catalog.lesson(id)!;
+          return !gate.selfReportable || gate.hasTestFlow;
+        });
+        expect(
+          state.units[u.id],
+          measured ? V1UnitOpen.open : V1UnitOpen.openNotMeasured,
+          reason: u.id,
+        );
+      }
+    });
+
+    test('$course: a held gate nobody practised opens nothing', () {
+      for (final u in catalog.units) {
+        final held = [
+          for (final id in u.requiredGateIds)
+            if (catalog.lesson(id)!.availability == V1LessonAvailability.held)
+              id,
+        ];
+        if (held.isEmpty) continue;
+        final others = {
+          for (final id in u.requiredGateIds)
+            if (!held.contains(id)) id: _passed(id),
+        };
+        final state = V1CourseState(catalog, others, const {});
+        expect(state.units[u.id], V1UnitOpen.locked, reason: u.id);
+      }
+    });
+
+    test('$course: earlier progress stays open, with or without the gate', () {
+      for (final u in catalog.units) {
+        if (u.requiredGateIds.isEmpty) continue;
+        final id = u.lessons.first.id;
+        final selfDone = {id: _check(id, V1CheckEvidence.selfReport)};
+        for (final (records, checks) in [
+          ({id: _passed(id)}, const <String, V1LessonCheck>{}),
+          (const <String, V1PracticeRecord>{}, selfDone),
+        ]) {
+          expect(
+            V1CourseState(catalog, records, checks).units[u.id],
+            V1UnitOpen.openEarlierProgress,
+            reason: u.id,
+          );
+          final withGates = V1CourseState(catalog, records, {
+            ...checks,
+            for (final g in u.requiredGateIds)
+              g: _check(g, V1CheckEvidence.selfReport),
+          });
+          expect(withGates.isOpen(id), isTrue, reason: u.id);
+        }
+      }
+    });
   }
+
+  test('a checkpoint this build can measure still needs its pass', () {
+    final catalog = _course('ear');
+    final gated = catalog.units.where(
+      (u) => u.requiredGateIds.any((id) => catalog.lesson(id)!.hasTestFlow),
+    );
+    expect(gated, isNotEmpty);
+    for (final u in gated) {
+      final id = u.requiredGateIds.single;
+      V1UnitOpen open(V1CheckEvidence e) =>
+          V1CourseState(catalog, const {}, {id: _check(id, e)}).units[u.id]!;
+      expect(open(V1CheckEvidence.selfReport), V1UnitOpen.locked, reason: id);
+      expect(open(V1CheckEvidence.testPass), V1UnitOpen.open, reason: id);
+    }
+  });
 }

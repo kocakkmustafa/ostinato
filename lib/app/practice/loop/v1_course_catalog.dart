@@ -29,9 +29,10 @@ enum V1LessonAvailability {
   /// text and a self-check.
   drillSoon,
 
-  /// `M!` checkpoint or level test that cannot be measured in this build:
-  /// it cannot be passed. A self-check opens the next unit labelled
-  /// "not measured" (§4.2's level-test rule, applied to module gates).
+  /// `M!` checkpoint or level test the practice loop cannot measure. Without
+  /// a test flow it cannot be passed, and a self-check opens the next unit
+  /// labelled "not measured" (§4.2's level-test rule, applied to module
+  /// gates); with one ([V1CourseLesson.hasTestFlow]) only its pass does.
   held,
 }
 
@@ -82,6 +83,9 @@ final class V1CourseLesson {
   bool get selfReportable =>
       availability != V1LessonAvailability.measured &&
       availability != V1LessonAvailability.tuner;
+
+  /// A checkpoint this build runs and measures part by part.
+  bool get hasTestFlow => lesson.practice.sections.isNotEmpty;
 
   /// F2.6: a lesson whose on-screen drill this build can generate.
   bool get drillReady => switch (lesson.practice.anyDrill) {
@@ -435,12 +439,14 @@ final class V1CourseState {
         check.evidence == V1CheckEvidence.testPass) {
       return V1GateClear.measured;
     }
-    // A bare self-report on a held lesson is not a measurement: it never
-    // clears a gate (a unit is not opened by an unmeasured lesson).
-    if (l.availability == V1LessonAvailability.held &&
-        check.evidence == V1CheckEvidence.selfReport) {
+    // A checkpoint this build measures part by part (test flow) needs that
+    // pass; ticking its checklist opens nothing.
+    if (l.hasTestFlow && check.evidence == V1CheckEvidence.selfReport) {
       return V1GateClear.none;
     }
+    // O2-092-R1 (founder, 2026-12-22): a self-report on a held checkpoint this
+    // build cannot measure opens the next unit, as "not measured" (contract
+    // §4.2). It is never a pass.
     return l.selfReportable ? V1GateClear.selfReported : V1GateClear.none;
   }
 
@@ -553,6 +559,11 @@ final class V1CourseState {
     }
     return next;
   }
+
+  /// A held checkpoint or level test of [u] is done only by self-report: the
+  /// unit is finished but not verified, so it never gets the passed check mark.
+  bool hasHeldSelfReport(V1CourseUnit u) =>
+      u.lessons.any((l) => status(l) == V1LessonStatus.heldSelfReported);
 
   /// Done / total lessons in a unit.
   (int, int) unitProgress(V1CourseUnit u) =>

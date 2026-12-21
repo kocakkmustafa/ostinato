@@ -673,7 +673,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               open == V1UnitOpen.locked
                   ? Icons.lock_outline
                   : done == total
-                  ? Icons.check_circle
+                  ? (state.hasHeldSelfReport(unit)
+                        ? Icons.task_alt
+                        : Icons.check_circle)
                   : Icons.menu_book_outlined,
             ),
             title: Text(
