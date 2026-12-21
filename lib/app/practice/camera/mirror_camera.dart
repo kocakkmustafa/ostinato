@@ -53,6 +53,11 @@ final class DeviceMirrorCamera implements MirrorCamera {
   Future<SurfaceState?> open() async {
     try {
       if (_closed || !cameraAdmitted || cameraOwnedElsewhere) return _busy;
+      // O2-063: a device without a camera is told so without a permission
+      // prompt; listing the lenses opens none and needs no permission.
+      final List<CameraDescription> all = await _cameras();
+      if (all.isEmpty) return _none;
+      if (_closed) return _busy;
       final PermissionStatus permission = await _requestPermission();
       if (_closed) return _busy;
       if (!permission.isGranted) return permissionState(permission);
@@ -65,11 +70,6 @@ final class DeviceMirrorCamera implements MirrorCamera {
       final Completer<void> released = _released = Completer<void>();
       holdCameraUntil(released.future, () => unawaited(close()));
 
-      final List<CameraDescription> all = await _cameras();
-      if (all.isEmpty) {
-        await close();
-        return _none;
-      }
       final CameraDescription lens = all.firstWhere(
         (CameraDescription c) => c.lensDirection == CameraLensDirection.front,
         orElse: () => all.first,

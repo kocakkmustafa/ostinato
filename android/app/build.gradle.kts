@@ -137,6 +137,34 @@ android {
     }
 }
 
+// O2-063 (OST-019): the CAMERA permission follows the camera-lesson flag.
+// The flag `ostinatoCameraLessonsOpen` in lib/app/ostinato_release_policy.dart
+// is read here, so the permission and the feature can never drift apart:
+//   false (today) → main manifest only; its `tools:node="remove"` keeps the
+//                   plugins' CAMERA out of every build (release checked in CI
+//                   by tools/verify_merged_manifest_no_camera.py);
+//   true          → src/cameraLessons/AndroidManifest.xml is the debug,
+//                   profile and release overlay and declares CAMERA, with
+//                   both camera features optional.
+// A device trial with the permission = set the flag to true locally and
+// build; nothing else to change. If the line cannot be read the build stops.
+val cameraLessonsOpen: Boolean = run {
+    val policy = rootProject.file("../lib/app/ostinato_release_policy.dart")
+    val m = Regex("""const bool ostinatoCameraLessonsOpen = (true|false);""")
+        .find(policy.readText())
+        ?: throw GradleException(
+            "O2-063: ostinatoCameraLessonsOpen not found in $policy"
+        )
+    m.groupValues[1] == "true"
+}
+if (cameraLessonsOpen) {
+    listOf("debug", "profile", "release").forEach { name ->
+        android.sourceSets.maybeCreate(name)
+            .manifest.srcFile("src/cameraLessons/AndroidManifest.xml")
+    }
+    logger.lifecycle("O2-063: camera lessons flag ON, CAMERA permission declared")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17

@@ -1,0 +1,25 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- O2-063 (OST-019): camera-lesson overlay. Used by every build type
+         (debug, profile, release) ONLY when `ostinatoCameraLessonsOpen` in
+         lib/app/ostinato_release_policy.dart is `true`; app/build.gradle.kts
+         reads that constant. It has a higher priority than the main manifest,
+         so `tools:node="replace"` overrides main's CAMERA `remove` line.
+         While the flag is false this file is not used and the release build
+         ships without CAMERA (tools/verify_merged_manifest_no_camera.py).
+         INTERNET repeats the debug/profile manifests this overlay stands in
+         for. The camera features stay optional so devices without a camera
+         can still install; the lessons work without it (checklist path). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission
+        android:name="android.permission.CAMERA"
+        tools:node="replace" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false"
+        tools:replace="android:required" />
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false"
+        tools:replace="android:required" />
+</manifest>
