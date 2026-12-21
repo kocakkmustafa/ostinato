@@ -50,7 +50,9 @@ LINE_COMMENT = re.compile(r"^[ \t]*//.*$", re.M)
 #: Muaf listesinin EN ÇOK uzunluğu (PR-1a'da 16; OST-123 PR-3 practice_controller'ı silince 15). Liste yalnız
 #: küçülür: yeni muaf için bu sabiti yükseltmek bir KOD değişikliğidir (tools/ CODEOWNERS'ta, gözden geçirmede
 #: görünür); doğrusu sil ya da bağla. Bir muaf girdisi silinince tavan da o PR'da aşağı çekilir.
-MUAF_TAVAN = 15
+#: O2-018 (kurucu kararı §11/9, 2026-12-19): #362 üç üretilmiş köprü girdisini sildi, tavan 15'te kalmıştı; tavan
+#: listenin gerçek uzunluğuna iner ve test EŞİTLİK ister (boş yuva kalmaz, her silme tavanı da indirir).
+MUAF_TAVAN = 12
 
 
 class ExemptionFileError(Exception):
@@ -149,6 +151,10 @@ def check(root, exempt_path):
     if len(data["muaf"]) > MUAF_TAVAN:
         problems.append(f"muaf listesi tavanı aşıldı ({len(data['muaf'])} > {MUAF_TAVAN}): liste yalnız küçülür; "
                         "yeni muaf yerine dosyayı sil ya da bağla (tavanı yükseltmek kod değişikliğidir)")
+    elif len(data["muaf"]) < MUAF_TAVAN and Path(exempt_path).resolve() == EXEMPT.resolve():
+        # O2-018: gerçek listede boş yuva kalmaz; girdi silen PR tavanı da aynı PR'da indirir.
+        problems.append(f"muaf listesi tavanın altında ({len(data['muaf'])} < {MUAF_TAVAN}): girdi silindiyse "
+                        "MUAF_TAVAN da aynı PR'da listenin uzunluğuna indirilir (boş yuva yeni muafa kapı bırakır)")
     seen = set()
     for i, e in enumerate(data["muaf"]):
         yol = str(e.get("yol", "")).strip() if isinstance(e, dict) else ""
