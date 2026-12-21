@@ -41,6 +41,11 @@ V1CheckEvidence? _best(V1CourseLesson l) {
   return V1CheckEvidence.selfReport;
 }
 
+/// A held checkpoint this build can check on screen (test flow or drill).
+bool _checkable(V1CourseLesson l) =>
+    l.availability == V1LessonAvailability.held &&
+    (l.hasTestFlow || l.drillReady);
+
 /// Starts from an empty install and finishes every open lesson until nothing
 /// new opens.
 V1CourseState _playThrough(
@@ -94,15 +99,16 @@ void main() {
     test('$course: self-reports alone open units, but never as measured', () {
       final state = _playThrough(
         catalog,
-        evidence: (l) => l.selfReportable && !l.hasTestFlow
+        evidence: (l) => l.selfReportable && !_checkable(l)
             ? V1CheckEvidence.selfReport
             : _best(l),
       );
       expect(_locked(state), isEmpty);
       final held = catalog.lessons.where(
-        (l) => l.availability == V1LessonAvailability.held && !l.hasTestFlow,
+        (l) => l.availability == V1LessonAvailability.held && !_checkable(l),
       );
-      expect(held, isNotEmpty);
+      // Every held ear lesson can be checked on screen; guitar has none that can.
+      if (course == 'gtr') expect(held, isNotEmpty);
       for (final l in held) {
         expect(state.checks[l.id]!.measured, isFalse, reason: l.id);
         expect(state.gateClear(l), V1GateClear.selfReported, reason: l.id);
@@ -169,17 +175,38 @@ void main() {
   }
 
   test('a checkpoint this build can measure still needs its pass', () {
-    final catalog = _course('ear');
-    final gated = catalog.units.where(
-      (u) => u.requiredGateIds.any((id) => catalog.lesson(id)!.hasTestFlow),
-    );
-    expect(gated, isNotEmpty);
-    for (final u in gated) {
-      final id = u.requiredGateIds.single;
-      V1UnitOpen open(V1CheckEvidence e) =>
-          V1CourseState(catalog, const {}, {id: _check(id, e)}).units[u.id]!;
-      expect(open(V1CheckEvidence.selfReport), V1UnitOpen.locked, reason: id);
-      expect(open(V1CheckEvidence.testPass), V1UnitOpen.open, reason: id);
+    var flows = 0, drills = 0;
+    for (final course in ['gtr', 'ear']) {
+      final catalog = _course(course);
+      for (final u in catalog.units) {
+        for (final id in u.requiredGateIds) {
+          final gate = catalog.lesson(id)!;
+          if (!_checkable(gate)) continue;
+          gate.hasTestFlow ? flows++ : drills++;
+          V1UnitOpen open(V1CheckEvidence e) => V1CourseState(
+            catalog,
+            {
+              for (final other in u.requiredGateIds)
+                if (other != id) other: _passed(other),
+            },
+            {id: _check(id, e)},
+          ).units[u.id]!;
+          expect(
+            open(V1CheckEvidence.selfReport),
+            V1UnitOpen.locked,
+            reason: '$id: ticking the checklist opens nothing',
+          );
+          // A passed test flow is measured; a passed drill checks the theory
+          // part only, so its unit opens labelled "not measured".
+          expect(
+            open(_best(gate)!),
+            gate.hasTestFlow ? V1UnitOpen.open : V1UnitOpen.openNotMeasured,
+            reason: id,
+          );
+        }
+      }
     }
+    expect(flows, isPositive);
+    expect(drills, isPositive);
   });
 }

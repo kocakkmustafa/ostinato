@@ -29,10 +29,11 @@ enum V1LessonAvailability {
   /// text and a self-check.
   drillSoon,
 
-  /// `M!` checkpoint or level test the practice loop cannot measure. Without
-  /// a test flow it cannot be passed, and a self-check opens the next unit
+  /// `M!` checkpoint or level test the practice loop cannot measure. When
+  /// this build cannot check it at all, a self-check opens the next unit
   /// labelled "not measured" (§4.2's level-test rule, applied to module
-  /// gates); with one ([V1CourseLesson.hasTestFlow]) only its pass does.
+  /// gates). When it has a test flow ([V1CourseLesson.hasTestFlow]) or an
+  /// on-screen drill ([V1CourseLesson.drillReady]), only passing that does.
   held,
 }
 
@@ -439,14 +440,17 @@ final class V1CourseState {
         check.evidence == V1CheckEvidence.testPass) {
       return V1GateClear.measured;
     }
-    // A checkpoint this build measures part by part (test flow) needs that
-    // pass; ticking its checklist opens nothing.
-    if (l.hasTestFlow && check.evidence == V1CheckEvidence.selfReport) {
+    // A held checkpoint this build can check, by a test flow or an on-screen
+    // drill, needs that pass; ticking its checklist opens nothing.
+    if (l.availability == V1LessonAvailability.held &&
+        (l.hasTestFlow || l.drillReady) &&
+        check.evidence == V1CheckEvidence.selfReport) {
       return V1GateClear.none;
     }
     // O2-092-R1 (founder, 2026-12-22): a self-report on a held checkpoint this
-    // build cannot measure opens the next unit, as "not measured" (contract
-    // §4.2). It is never a pass.
+    // build cannot check opens the next unit, as "not measured" (contract
+    // §4.2). It is never a pass. A passed drill opens it the same way: its
+    // playing or singing part stays unmeasured.
     return l.selfReportable ? V1GateClear.selfReported : V1GateClear.none;
   }
 
