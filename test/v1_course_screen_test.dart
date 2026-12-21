@@ -540,8 +540,8 @@ void main() {
     expect(find.text('Open · 1 of 12 done'), findsOneWidget);
   });
 
-  testWidgets('held checkpoint: practised as self-check, next module stays '
-      'locked', (tester) async {
+  testWidgets('held checkpoint: practised as self-check, next module opens '
+      '"not measured"', (tester) async {
     _tall(tester);
     final progress = _MemoryProgress();
     for (final id in [
@@ -600,12 +600,56 @@ void main() {
           .data,
       'PRACTISED · SELF-REPORTED · NOT MEASURED',
     );
-    // A self-report on a held lesson does not open the level test.
+    // The level test after M04 opens, labelled "not measured".
     final testStatus = find.byKey(
       const Key('v1-course-unit-status-gtr-s1-test'),
     );
     await tester.scrollUntilVisible(testStatus, 300);
-    expect(tester.widget<Text>(testStatus).data, isNot(contains('Open')));
+    expect(
+      tester.widget<Text>(testStatus).data,
+      'Open · not measured · 0 of 1 done',
+    );
+  });
+
+  testWidgets('a level test done as a self-check never looks passed', (
+    tester,
+  ) async {
+    _tall(tester);
+    final checks = _MemoryChecks();
+    Future<void> pump() async {
+      await tester.pumpWidget(
+        practiceHost(
+          V1PracticeListScreen(
+            key: UniqueKey(),
+            catalog: Future.value(course),
+            progressFactory: (_) => _MemoryProgress(),
+            checksFactory: (_) => checks,
+            setupStore: _visitedSetup(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    final unit = find.byKey(const PageStorageKey('v1-course-unit-gtr-s1-test'));
+    Finder icon(IconData i) =>
+        find.descendant(of: unit, matching: find.byIcon(i));
+    await checks.record('gtr-s1-test', V1CheckEvidence.selfReport);
+    await pump();
+    expect(icon(Icons.task_alt), findsWidgets);
+    expect(icon(Icons.check_circle), findsNothing);
+    expect(
+      tester
+          .widget<Text>(
+            find.byKey(const Key('v1-course-unit-status-gtr-s2-m05')),
+          )
+          .data,
+      startsWith('Open · not measured'),
+    );
+    // A test that was really passed keeps the check mark.
+    await checks.record('gtr-s1-test', V1CheckEvidence.testPass);
+    await pump();
+    expect(icon(Icons.check_circle), findsWidgets);
   });
 
   testWidgets('tuner lesson: only an all-in-tune tuner check completes it', (

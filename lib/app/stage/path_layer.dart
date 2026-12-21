@@ -277,7 +277,7 @@ class _PathLayerState extends State<PathLayer> {
           u.open == V1UnitOpen.locked
               ? Icons.lock_outline
               : u.done == u.total
-              ? Icons.check_circle
+              ? (u.heldSelfReport ? Icons.task_alt : Icons.check_circle)
               : Icons.menu_book_outlined,
         ),
         title: Text(

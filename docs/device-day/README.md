@@ -14,6 +14,8 @@ Amaç: yeni ekranları (bayrakları) açmanın ön şartı olan gerçek cihaz ka
 | [`FLAG-22-EKRAN-OKUYUCU.md`](FLAG-22-EKRAN-OKUYUCU.md) | FLAG #22 | VoiceOver / TalkBack kontrol listesi |
 | [`SEC-OST-01-YAKALAMA.md`](SEC-OST-01-YAKALAMA.md) | SEC-OST-01 | mitmproxy ağ yakalama tarifi + rapor şablonu; betik `tools/har_audio_check.py` |
 | [`CORPUS-PROTOKOL.md`](CORPUS-PROTOKOL.md) | QA-OST-01 | Gerçek kayıt corpus'u, adlandırma, rapor şablonu, kuru koşu kanıtı |
+| [`OST-026-ANALIZ-PLANI.md`](OST-026-ANALIZ-PLANI.md) | OST-026 | Ses ölçümünün analiz planı: ölçüt, payda, GA, B3 kapısı |
+| [`OST-009-026-ON-KAYIT.md`](OST-009-026-ON-KAYIT.md) | O2-061 | Veri öncesi ön kayıt: plan ve protokol SHA-256 ile donduruldu, olumsuz örnek setleri, haklar ve silme; `test/ost009_plan_pin_test.dart` sabitler |
 | [`PROFIL-DERLEME.md`](PROFIL-DERLEME.md) | ön hazırlık 4 | iPhone profil kurulumu, Android profil APK, ENGEL listesi; §6 cihaz günü iki derleme (bayraklar kapalı/açık), donma notu |
 
 ## Gün akışı (≈2,5 saat; 2-3 cihaz için, 5 cihazda ≈3 saat)
