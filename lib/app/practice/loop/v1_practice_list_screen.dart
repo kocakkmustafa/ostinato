@@ -216,7 +216,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
           duration: const Duration(seconds: 10),
-          content: Text(uiText(context, SettingsCopy.progressNewerVersion)),
+          content: uiLines(context, SettingsCopy.newerVersionLines),
         ),
       );
     });

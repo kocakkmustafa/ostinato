@@ -222,7 +222,9 @@ void main() {
     for (final entry in <String, String>{
       'bozuk JSON': '{not json',
       'JSON ama dizi': '[1,2]',
-      'bilinmeyen şema': '{"schemaVersion":2,"records":[]}',
+      // Daha yeni sürüm (tamsayı > 1) bozuk değildir ve üstüne yazılmaz
+      // (O2-087, test/o2_087_progress_reading_states_test.dart).
+      'bilinmeyen şema': '{"schemaVersion":0,"records":[]}',
       'şema yok': '{"records":[]}',
       'yanlış tip': '{"schemaVersion":1,"records":[{"lessonId":3}]}',
       'records dizi değil': '{"schemaVersion":1,"records":"x"}',

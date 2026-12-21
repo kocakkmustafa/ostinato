@@ -72,6 +72,18 @@ abstract final class SettingsCopy {
     'Kayıtlı ilerlemen uygulamanın daha yeni bir sürümü tarafından yazılmış; bu sürüm onu göstermiyor ve yeni ilerlemeni kaydetmiyor. Kayıtlı dosyan olduğu gibi duruyor.',
   );
 
+  /// O2-087: the line under [progressNewerVersion]: what the learner can do.
+  static const UiCopy progressUpdateToSee = (
+    'Update the app to see your saved progress.',
+    'Kayıtlı ilerlemeni görmek için uygulamayı güncelle.',
+  );
+
+  /// What happened to a newer app's file and what the learner can do.
+  static const List<UiCopy> newerVersionLines = [
+    progressNewerVersion,
+    progressUpdateToSee,
+  ];
+
   static const List<UiCopy> progressCopy = [
     progressResetTitle,
     progressResetBody,
@@ -81,6 +93,7 @@ abstract final class SettingsCopy {
     progressResetFailed,
     progressQuarantined,
     progressNewerVersion,
+    progressUpdateToSee,
   ];
 
   /// OST-205: advisory notice when the server recommends a newer version.

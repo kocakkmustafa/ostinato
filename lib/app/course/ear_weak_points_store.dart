@@ -5,6 +5,8 @@ import 'package:path_provider/path_provider.dart';
 
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
+import '../practice/loop/practice_progress_store.dart'
+    show NewerSchemaFile, isNewerSchema, loadOrQuarantine;
 import 'ear_review_schedule.dart';
 import 'ear_weak_points.dart';
 
@@ -17,7 +19,8 @@ import 'ear_weak_points.dart';
 /// (ayrı bir kural yoktur). "İlerlemeyi sıfırla" ve hesap silme dosyayı siler.
 ///
 /// Bozuk, okunamayan ya da bilinmeyen şemalı dosya uygulamayı ÇÖKERTMEZ: boş
-/// sayılır; sonraki kayıt onu yeniden yazar.
+/// sayılır. O2-087: sonraki kayıt bozuk dosyayı `.corrupt-<tarih>` adıyla
+/// kenara koyup yeniden yazar; DAHA YENİ sürümün dosyasına hiç yazmaz.
 final class EarWeakPointsStore {
   EarWeakPointsStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
@@ -72,6 +75,7 @@ final class EarWeakPointsStore {
   static Map<String, List<EarDrillResult>> _parse(String text, DateTime now) {
     final latest = now.add(earClockSkewTolerance);
     final decoded = jsonDecode(text) as Map<String, Object?>;
+    if (isNewerSchema(decoded['schemaVersion'])) throw const NewerSchemaFile();
     if (decoded['schemaVersion'] != 1) {
       throw const FormatException('Unsupported ear weak points schema');
     }
@@ -109,7 +113,14 @@ final class EarWeakPointsStore {
     if (firstTries <= 0 || matched < 0 || matched > firstTries) return false;
     try {
       return await _run((file) async {
-        final all = await _loadQuietly(file);
+        final loaded = await loadOrQuarantine(
+          file,
+          now,
+          (text) => _parse(text, _now()),
+          notify: false,
+        );
+        if (loaded.newerSchema) return false;
+        final all = loaded.records;
         // Gelecek tarihli "at" şimdiye kırpılır (saat ileri alınmışsa pencere
         // kilitlenmesin).
         final nowUtc = _now();
