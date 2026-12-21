@@ -1634,6 +1634,7 @@
 "d29326d643657e34":"The new chord sounded on beat 1.",
 "be64422c973ceb51":"Level 1 test",
 "1c60c46214e6e264":"The test has five parts. Each part must pass on its own; passed parts are kept, so you only redo the rest.",
+"648b558f1e2bb2f2":"The test has five parts. Each part must pass on its own. Passed parts are not saved separately.",
 "5c9dfa1796123032":"Every attempt uses new material, and you can take the parts in separate sessions.",
 "f3f817de716fdef4":"For a part that did not pass, redo its module checkpoint, then retake only that part.",
 "bae2730839e8cedb":"Down and up strums",

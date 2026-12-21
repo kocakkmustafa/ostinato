@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The test has five parts. Each part must pass on its own; passed parts are kept, so you only redo the rest.",
-      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli; geçtiğin bölümler saklanır, yalnız kalanı tekrarlarsın."
+      "en": "The test has five parts. Each part must pass on its own. Passed parts are not saved separately.",
+      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli. Geçtiğin bölümler ayrı ayrı saklanmaz."
     },
     {
       "en": "Part 1, riff: an original 16-bar riff with power chords and palm mute at ♩=100. Part 2, pentatonic: A minor pentatonic over two octaves, up and down, in eighth notes at ♩=90.",
