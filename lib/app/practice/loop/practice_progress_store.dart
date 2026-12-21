@@ -253,7 +253,7 @@ Future<void> _quarantine(File file, DateTime at) async {
 }
 
 /// Deletes a course file and a half-written temp file; `.corrupt-*` stay.
-Future<void> _deleteCourseFile(File file) async {
+Future<void> deleteCourseFile(File file) async {
   for (final f in [file, File('${file.path}.tmp')]) {
     if (await f.exists()) await f.delete();
   }
@@ -286,7 +286,7 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
 
   /// OST-131: deletes this account's progress file (and a half-written temp
   /// file). `.corrupt-*` copies stay, bounded by [keptCorruptCopies].
-  Future<void> reset() => _run(_deleteCourseFile, writing: true);
+  Future<void> reset() => _run(deleteCourseFile, writing: true);
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
@@ -454,7 +454,7 @@ final class V1LessonCheckStore implements V1LessonChecks {
 
   /// OST-131: deletes this account's lesson-check file (and a half-written
   /// temp file). `.corrupt-*` copies stay, bounded by [keptCorruptCopies].
-  Future<void> reset() => _run(_deleteCourseFile, writing: true);
+  Future<void> reset() => _run(deleteCourseFile, writing: true);
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {

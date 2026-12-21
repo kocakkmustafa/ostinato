@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/progress_export.dart';
 import 'package:ostinato/app/screens/progress_export_card.dart';
@@ -255,6 +256,29 @@ void main() {
       expect(find.text(SettingsCopy.progressCopyDone.$1), findsOneWidget);
     });
 
+    testWidgets('reads the signed-in account\'s files', (t) async {
+      final asked = <String?>[];
+      await t.pumpWidget(
+        practiceHost(
+          AccountScope(
+            connection: null,
+            currentUserId: _account,
+            child: Scaffold(
+              body: ProgressExportCard(
+                collect: (id) async {
+                  asked.add(id);
+                  return _export(practice: {});
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.tap(find.byKey(const Key('settings-progress-copy')));
+      await t.pumpAndSettle();
+      expect(asked, [_account]);
+    });
+
     testWidgets('nothing saved: says so, clipboard untouched', (t) async {
       final copied = await tap(t, () async => _export(practice: {}));
       expect(copied, isEmpty);
@@ -264,6 +288,7 @@ void main() {
     testWidgets('newer file: update message, clipboard untouched', (t) async {
       final copied = await tap(t, () async => throw const NewerSchemaFile());
       expect(copied, isEmpty);
+      expect(find.text(SettingsCopy.progressCopyFailed.$1), findsOneWidget);
       expect(find.text(SettingsCopy.progressUpdateToSee.$1), findsOneWidget);
     });
 

@@ -148,17 +148,18 @@ void main() {
     expect(_enFailed, isNotEmpty);
   });
 
-  testWidgets('the default reset deletes both device files, nothing else', (
+  testWidgets('the default reset deletes the course files, nothing else', (
     t,
   ) async {
     final dir = Directory.systemTemp.createTempSync('ost131s');
     addTearDown(() => dir.deleteSync(recursive: true));
     final progress = File('${dir.path}/v1_practice_progress.v1.json');
     final checks = File('${dir.path}/v1_lesson_checks.v1.json');
+    final parts = File('${dir.path}/v1_test_flow.v1.json');
     final copy = File(
       '${dir.path}/v1_practice_progress.v1.json.corrupt-2026-12-03',
     );
-    for (final f in [progress, checks, copy]) {
+    for (final f in [progress, checks, parts, copy]) {
       f.writeAsStringSync('{}');
     }
     await t.runAsync(
@@ -169,6 +170,7 @@ void main() {
     );
     expect(progress.existsSync(), isFalse);
     expect(checks.existsSync(), isFalse);
+    expect(parts.existsSync(), isFalse, reason: 'O2-087: test parts too');
     expect(copy.existsSync(), isTrue, reason: 'quarantine copies stay');
   });
 

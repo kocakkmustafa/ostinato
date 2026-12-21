@@ -30,6 +30,7 @@ import '../practice/setup/mic_health_copy.dart';
 import '../practice/setup/mic_health_screen.dart';
 import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
+import '../test_flow/test_flow_store.dart';
 import '../ui_copy.dart';
 import 'progress_export_card.dart';
 import 'settings_copy.dart';
@@ -541,7 +542,7 @@ class ProgressResetSettingCard extends StatelessWidget {
 
   final Future<void> Function(String? accountUserId)? resetProgress;
 
-  /// Wipes both course files of [accountUserId] (null = this device's local
+  /// Wipes the course files of [accountUserId] (null = this device's local
   /// account). [directoryProvider] is for tests; the app uses its support
   /// directory.
   static Future<void> resetDevice(
@@ -553,6 +554,11 @@ class ProgressResetSettingCard extends StatelessWidget {
       directoryProvider: directoryProvider,
     ).reset();
     await V1LessonCheckStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).reset();
+    // O2-087: the passed test parts are lesson progress too.
+    await TestFlowStore(
       accountUserId: accountUserId,
       directoryProvider: directoryProvider,
     ).reset();

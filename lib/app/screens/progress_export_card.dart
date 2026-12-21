@@ -37,19 +37,23 @@ class ProgressExportCard extends StatelessWidget {
         await Clipboard.setData(ClipboardData(text: text));
         lines = [SettingsCopy.progressCopyDone];
       }
-      // A damaged file was set aside while reading: say what is missing.
-      lines = [
-        ...lines,
-        if (V1ProgressQuarantineNotice.takePending())
-          SettingsCopy.progressQuarantined,
-        if (TestFlowStore.takeQuarantined()) TestFlowCopy.partsQuarantined,
-      ];
     } on NewerSchemaFile {
-      lines = SettingsCopy.newerVersionLines;
+      lines = [
+        SettingsCopy.progressCopyFailed,
+        ...SettingsCopy.newerVersionLines,
+      ];
     } on Object {
       lines = [SettingsCopy.progressCopyFailed];
     }
+    // The one-shot flags below are only taken when they can be shown.
     if (!context.mounted) return;
+    // A damaged file was set aside while reading: say what is missing.
+    lines = [
+      ...lines,
+      if (V1ProgressQuarantineNotice.takePending())
+        SettingsCopy.progressQuarantined,
+      if (TestFlowStore.takeQuarantined()) TestFlowCopy.partsQuarantined,
+    ];
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
         duration: Duration(seconds: lines.length > 1 ? 10 : 4),

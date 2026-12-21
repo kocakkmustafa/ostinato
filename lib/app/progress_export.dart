@@ -107,7 +107,8 @@ final class ProgressExport {
   }
 
   /// Reads an exported text back. Another schema or a damaged text throws
-  /// [FormatException]; a newer version throws [NewerSchemaFile].
+  /// ([FormatException], or [TypeError] for a wrong shape); a newer version
+  /// throws [NewerSchemaFile].
   static ProgressExport decode(String text) {
     final json = jsonDecode(text) as Map<String, dynamic>;
     if (json['schema'] != schema) {

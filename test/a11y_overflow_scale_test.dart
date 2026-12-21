@@ -4,6 +4,8 @@
 //   (a) taşma istisnası yok (`takeException` boş: RenderFlex overflow vb.),
 //   (b) metin kırpılmıyor (`RenderParagraph.didExceedMaxLines` yok).
 // Test adı: `<ekran> [<dil>]/<ölçek>x`.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
@@ -13,6 +15,7 @@ import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/progress_export.dart';
 import 'package:ostinato/app/screens/course_screen.dart';
 import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/lesson_demo_screen.dart';
@@ -192,11 +195,20 @@ void main() {
     }
   }
 
-  // O2-087: the progress copy card with its longest message on screen.
+  // O2-087: the progress copy card with its longest message on screen
+  // (copy failed + a newer app's file + damaged course file and test parts).
   for (final lang in overflowLanguages) {
     for (final scale in overflowScales) {
       final id = 'progress-export-card [$lang]/${scale}x';
       testWidgets(id, (t) async {
+        final dir = Directory.systemTemp.createTempSync('o2087a');
+        addTearDown(() => dir.deleteSync(recursive: true));
+        Future<void> damageProgress() async => t.runAsync(() async {
+          for (final name in ['v1_practice_progress', 'v1_test_flow']) {
+            File('${dir.path}/$name.v1.json').writeAsStringSync('{');
+          }
+          await ProgressExport.collect(null, directoryProvider: () async => dir);
+        });
         await pumpOverflowScreen(
           t,
           screen: Scaffold(
@@ -214,9 +226,14 @@ void main() {
         final button = find.byKey(const Key('settings-progress-copy'));
         await t.ensureVisible(button);
         await t.pumpAndSettle();
+        await damageProgress();
         await t.tap(button);
         await t.pumpAndSettle();
-        expect(find.byType(SnackBar), findsOneWidget, reason: id);
+        final lines = find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.byType(Text),
+        );
+        expect(lines, findsNWidgets(5), reason: id);
         expect(t.takeException(), isNull, reason: id);
         expect(clippedParagraphs(t), isEmpty, reason: id);
       });
