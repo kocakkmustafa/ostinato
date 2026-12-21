@@ -660,9 +660,11 @@ void main() {
     });
 
     test('parts: runnable, supported, kept when passed, mapped to lessons', () {
-      for (final t in tests.values.where(
-        (t) => t.practice.sections.isNotEmpty,
-      )) {
+      // Also the one non-test lesson that runs the same flow.
+      for (final t in [
+        ...tests.values.where((t) => t.practice.sections.isNotEmpty),
+        byId['ear-s2-m08-06']!,
+      ]) {
         expect(_flowViolations(t, t.practice.sections), isEmpty);
         expect(_mappingViolations(t, byId), isEmpty);
       }
