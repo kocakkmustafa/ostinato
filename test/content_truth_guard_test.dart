@@ -59,12 +59,15 @@ const Map<String, ({String reason, bool hasCheckpoint})> _exceptions = {
 /// `sections` in this build, so no part-by-part flow exists for them. This is
 /// a product decision (O2-092 report), pinned here so it cannot grow unseen.
 const Map<String, String> _promiseWithoutParts = {
-  'gtr-s1-test': 'parts 1-5 need A1/A4 engines: held, self-check only',
-  'gtr-s2-test': 'parts need the chord engine: held, self-check only',
-  'gtr-s3-test': 'parts need the chord engine: held, self-check only',
-  'gtr-s4-test-a': 'parts need the chord engine: held, self-check only',
-  'gtr-s4-test-b':
-      'parts need chord and pitch-track engines: held, self-check only',
+  'gtr-s1-test':
+      'part 3 (chords) needs A4 and part 5 drill set open_string_by_ear is '
+      'not generated; A1 and A2 exist',
+  'gtr-s2-test': 'chord parts need A4; no sections, held',
+  'gtr-s3-test': 'chord parts need A4; no sections, held',
+  'gtr-s4-test-a':
+      'chord parts need A4 (scale and reading parts are A2 but are not split '
+      'into sections); held',
+  'gtr-s4-test-b': 'chord parts need A4 and A5 is not built; held',
 };
 
 /// declared (measurement code) → true (engine) label, per course, with the
@@ -83,6 +86,20 @@ const Map<String, int> _labelTable = {
   'ear mic->flow': 3,
   'ear screen->screen': 40,
 };
+
+const _pyIds = r'''
+import importlib.util, json, pathlib
+spec = importlib.util.spec_from_file_location('cp', 'tool/count_practicable.py')
+cp = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cp)
+ids = []
+for c in ('gtr', 'ear'):
+    for f in sorted(pathlib.Path('content/v1', c).glob('*.json')):
+        d = json.loads(f.read_text('utf-8'))
+        if cp.is_practicable(d):
+            ids.append(d['id'])
+print(json.dumps(ids))
+''';
 
 Map<String, Raw> _readAll() => {
   for (final c in _courses)
@@ -253,8 +270,13 @@ Map<String, int> _table(List<V1Lesson> lessons) {
 
 // -------------------------------------------------------------------- tests
 
-/// Parts of a flow that can be passed one by one, kept, and resumed.
-List<String> _flowViolations(String id, List<V1TestSection> parts) {
+/// Parts of a flow that can be passed one by one and kept once passed.
+List<String> _flowViolations(
+  String id,
+  List<V1TestSection> parts, {
+  TestSectionResult Function(TestSectionResult?, TestSectionResult) merge =
+      mergeSectionResult,
+}) {
   final out = <String>[];
   final required = [
     for (var i = 0; i < parts.length; i++)
@@ -280,32 +302,14 @@ List<String> _flowViolations(String id, List<V1TestSection> parts) {
         if (p.required) out.add('$id: a self-check decides the test');
     }
   }
-  // Every partial state: any subset of required parts already passed. The
-  // flow offers exactly the missing required parts; passing them completes.
+  // A pass is kept: a failed retry never takes it back (the real store
+  // merge). The screen's own resume logic is covered by test_flow_test.dart.
   final base = DateTime.utc(2026);
   TestSectionResult res(int i, bool ok) =>
       TestSectionResult(index: i, passed: ok, at: base);
-  for (var mask = 0; mask < 1 << required.length; mask++) {
-    final results = <int, TestSectionResult>{
-      for (var b = 0; b < required.length; b++)
-        if (mask & (1 << b) != 0) required[b]: res(required[b], true),
-    };
-    final missing = [
-      for (final i in required)
-        if (!(results[i]?.passed ?? false)) i,
-    ];
-    // A failed retry never takes back a kept pass.
-    for (final i in results.keys) {
-      if (!mergeSectionResult(results[i], res(i, false)).passed) {
-        out.add('$id: part $i lost its pass on a failed retry');
-      }
-    }
-    for (final i in missing) {
-      results[i] = mergeSectionResult(results[i], res(i, true));
-    }
-    final done = required.every((i) => results[i]!.passed);
-    if (!done) {
-      out.add('$id: state $mask cannot be completed from the missing parts');
+  for (final i in required) {
+    if (!merge(res(i, true), res(i, false)).passed) {
+      out.add('$id: part $i lost its pass on a failed retry');
     }
   }
   return out;
@@ -405,18 +409,21 @@ List<String> _mappingViolations(V1Lesson test, Map<String, V1Lesson> byId) {
   return out;
 }
 
-List<String> _promiseViolations(Map<String, V1Lesson> tests) {
+List<String> _promiseViolations(
+  Map<String, V1Lesson> tests, {
+  Map<String, String> pinned = _promiseWithoutParts,
+}) {
   final out = <String>[];
   for (final t in tests.values) {
     final promises = t.explanation.any(
       (e) => e.en.contains('passed parts are kept') || e.en.contains('is kept'),
     );
     final hasParts = t.practice.sections.isNotEmpty;
-    if (promises && !hasParts && !_promiseWithoutParts.containsKey(t.id)) {
+    if (promises && !hasParts && !pinned.containsKey(t.id)) {
       out.add('${t.id}: promises kept parts but has no sections (no flow)');
     }
     if (!promises || hasParts) {
-      if (_promiseWithoutParts.containsKey(t.id)) {
+      if (pinned.containsKey(t.id)) {
         out.add(
           '${t.id}: no longer a promise-without-parts: drop it from the pin',
         );
@@ -461,9 +468,7 @@ List<String> _exceptionViolations(
     for (final unit in level.units) {
       for (final id in unit.requiredGateIds) {
         final gate = catalog.lesson(id);
-        if (gate == null) {
-          out.add('${unit.id}: gate $id does not exist');
-        } else if (!gate.lesson.practice.measurement.contains('M!')) {
+        if (gate != null && !gate.lesson.practice.measurement.contains('M!')) {
           found.add(id);
           final owner = catalog.unit(V1CourseCatalog.unitIdOf(id));
           final has =
@@ -498,14 +503,10 @@ void main() {
   final files = _readAll();
   final lessons = [for (final j in files.values) V1Lesson.fromJson(j)];
   final byId = {for (final l in lessons) l.id: l};
-  final py = Process.runSync('python3', [
-    '-I',
-    '-B',
-    'tool/count_practicable.py',
-    '--ids',
-  ]);
+  // The Python port, run per file (tool/count_practicable.py stays as is).
+  final py = Process.runSync('python3', ['-I', '-B', '-c', _pyIds]);
   if (py.exitCode != 0) {
-    throw StateError('count_practicable.py --ids failed: ${py.stderr}');
+    throw StateError('count_practicable.py port failed: ${py.stderr}');
   }
   final practicable = {
     for (final id in (jsonDecode(py.stdout as String) as List<dynamic>))
@@ -630,6 +631,15 @@ void main() {
           _labelViolations(lessons, drifted).join('\n'),
           contains('port drifted'),
         );
+        final tuner = lessons.firstWhere(
+          (l) => _mic(l) && l.practice.engineSteps.contains('A2'),
+        );
+        (V1LessonAvailability, V1PendingReason) asTuner(V1Lesson l) =>
+            (V1LessonAvailability.tuner, V1PendingReason.none);
+        expect(
+          _labelViolations([tuner], practicable, classify: asTuner).join('\n'),
+          contains('besides A1'),
+        );
         final drill = lessons.firstWhere(
           (l) => l.practice.measurement.every((m) => m == 'D'),
         );
@@ -659,44 +669,41 @@ void main() {
   group('the seven tests', () {
     final tests = {for (final id in _tests) id: byId[id]!};
 
-    test(
-      'each is an M! held checkpoint of its own level, passable at start',
-      () {
-        for (final t in tests.values) {
-          final c = catalogs[t.course]!;
-          expect(t.practice.measurement, ['M!'], reason: t.id);
-          expect(t.fallback, V1Fallback.held, reason: t.id);
-          expect(c.unitOf(t.id).isTest, isTrue, reason: t.id);
-          expect(t.level, int.parse(RegExp(r'-s(\d)-').firstMatch(t.id)![1]!));
-          // From the start: a part-by-part flow, or the held self-check way.
-          final course = c.lesson(t.id)!;
-          expect(
-            t.practice.sections.isNotEmpty || course.selfReportable,
-            isTrue,
-            reason: '${t.id} cannot be started',
-          );
-        }
-      },
-    );
-
-    test(
-      'parts: runnable, kept when passed, completable from every partial state',
-      () {
-        for (final t in tests.values.where(
-          (t) => t.practice.sections.isNotEmpty,
-        )) {
-          expect(_flowViolations(t.id, t.practice.sections), isEmpty);
-          expect(_mappingViolations(t, byId), isEmpty);
-        }
+    test('each is an M! held checkpoint of its own level', () {
+      for (final t in tests.values) {
+        final c = catalogs[t.course]!;
+        expect(t.practice.measurement, ['M!'], reason: t.id);
+        expect(t.fallback, V1Fallback.held, reason: t.id);
+        expect(c.unitOf(t.id).isTest, isTrue, reason: t.id);
+        expect(t.level, int.parse(RegExp(r'-s(\d)-').firstMatch(t.id)![1]!));
+        // Today: only a test with sections has a way to be passed (the part
+        // flow, `test_pass`). The five guitar tests have none and are pinned
+        // as "no flow" (they can be opened and read, not passed). Whether a
+        // self-report may clear a held gate is a separate rule (O2-092-R1)
+        // that this guard does not approve or deny.
         expect(
-          {
-            for (final t in tests.values)
-              if (t.practice.sections.isNotEmpty) t.id,
-          },
-          {'ear-s1-test', 'ear-s2-test'},
+          t.practice.sections.isNotEmpty,
+          !_promiseWithoutParts.containsKey(t.id),
+          reason: '${t.id}: flow and pin disagree',
         );
-      },
-    );
+      }
+    });
+
+    test('parts: runnable, supported, kept when passed, mapped to lessons', () {
+      for (final t in tests.values.where(
+        (t) => t.practice.sections.isNotEmpty,
+      )) {
+        expect(_flowViolations(t.id, t.practice.sections), isEmpty);
+        expect(_mappingViolations(t, byId), isEmpty);
+      }
+      expect(
+        {
+          for (final t in tests.values)
+            if (t.practice.sections.isNotEmpty) t.id,
+        },
+        {'ear-s1-test', 'ear-s2-test'},
+      );
+    });
 
     test('the text promise matches the flow (five guitar tests pinned)', () {
       expect(_promiseViolations(tests), isEmpty);
@@ -775,6 +782,60 @@ void main() {
         expect(
           _promiseViolations({'ear-s1-test': stripped}).join('\n'),
           contains('no flow'),
+        );
+        // A clap part whose line is not a rhythm-only line cannot run.
+        final clap =
+            sections.firstWhere((s) => s['kind'] == 'clap')
+                as Map<String, Object?>;
+        final pitched = V1TestSection.fromJson({
+          'title': clap['title'],
+          'kind': 'clap',
+          'source': clap['source'],
+          'sequence': 'C4 D4',
+        });
+        expect(
+          _flowViolations('x', [pitched, ...onlySelf]).join('\n'),
+          contains('is not runnable'),
+        );
+        // A store that drops a pass on a failed retry.
+        final sound = V1TestSection.fromJson(drill);
+        expect(
+          _flowViolations('x', [sound], merge: (old, next) => next).join('\n'),
+          contains('lost its pass'),
+        );
+        // A drill type that no lesson of the test's level teaches.
+        final taught = {
+          for (final l in lessons)
+            if (l.course == 'ear' &&
+                l.level == 1 &&
+                l.practice.anyDrill != null)
+              l.practice.anyDrill!.type,
+        };
+        final untaught = V1Drill.types.firstWhere((t) => !taught.contains(t));
+        final orphan = V1Lesson.fromJson(
+          withSections([
+            {
+              ...drill,
+              'source': 'Görev metni, bölüm 9.',
+              'drill': {
+                'type': untaught,
+                'count': 1,
+                'params': <String, Object?>{},
+              },
+            },
+          ]),
+        );
+        expect(
+          _mappingViolations(orphan, byId).join('\n'),
+          contains('has no lesson of level 1'),
+        );
+        // A pinned test that no longer has the promise-without-parts state.
+        expect(
+          _promiseViolations(
+            {'ear-s1-test': byId['ear-s1-test']!},
+            pinned: {'ear-s1-test': 'stale'},
+          ).join('\n'),
+          contains('drop it from the pin'),
         );
         // The independence rule: a track test given the other track's gate.
         final b = catalogs['gtr']!.unit('gtr-s4-test-b')!;

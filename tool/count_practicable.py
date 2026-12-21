@@ -2,7 +2,6 @@
 
   python3 tool/count_practicable.py            # human line per course + total
   python3 tool/count_practicable.py --json     # the same, machine readable
-  python3 tool/count_practicable.py --ids      # the practicable lesson ids (JSON list)
   python3 tool/count_lessons.py --practicable  # the lesson count and this one together
 
 "Practicable" = `V1PracticeCatalog.isPracticable` in
@@ -231,19 +230,6 @@ def measure(app: Path = APP) -> dict:
             'sourceCommit': counter.source_commit()}
 
 
-def practicable_ids(app: Path = APP) -> list[str]:
-    """Sorted ids of every practicable file of the shipped courses (O2-092: the
-    per-lesson cross-check against the Dart predicate, test/content_truth_guard_test.dart)."""
-    counter = _load_counter()
-    out: list[str] = []
-    for course in counter.shipped_courses((app / 'pubspec.yaml').read_text('utf-8')):
-        for path in sorted((app / 'content' / 'v1' / course).glob('*.json')):
-            data = json.loads(path.read_text('utf-8'))
-            if is_practicable(data):
-                out.append(data['id'])
-    return sorted(out)
-
-
 def format_human(result: dict) -> list[str]:
     lines = []
     for course, c in result['courses'].items():
@@ -258,10 +244,6 @@ def format_human(result: dict) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    if '--ids' in argv:
-        json.dump(practicable_ids(), sys.stdout)
-        sys.stdout.write('\n')
-        return 0
     result = measure()
     if '--json' in argv:
         json.dump(result, sys.stdout, ensure_ascii=False, indent=2)
