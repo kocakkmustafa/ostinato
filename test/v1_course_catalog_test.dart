@@ -289,7 +289,7 @@ void main() {
       );
     });
 
-    test('held gate: a self-report alone does not open the next module', () {
+    test('held gate: a self-report opens the next module "not measured"', () {
       final records = {
         for (final u in ['gtr-s1-m01', 'gtr-s1-m02', 'gtr-s1-m03'])
           catalog.unit(u)!.gate.id: passed(catalog.unit(u)!.gate.id),
@@ -301,10 +301,11 @@ void main() {
       expect(s.status(held), V1LessonStatus.held);
       expect(s.units['gtr-s1-test'], V1UnitOpen.locked);
       s = state(records: records, checks: {held.id: self(held.id)});
-      expect(s.gateClear(held), V1GateClear.none);
+      expect(s.gateClear(held), V1GateClear.selfReported);
       expect(s.status(held), V1LessonStatus.heldSelfReported);
-      expect(s.units['gtr-s1-test'], V1UnitOpen.locked);
-      expect(s.isOpen('gtr-s1-test'), isFalse);
+      expect(s.units['gtr-s1-test'], V1UnitOpen.openNotMeasured);
+      expect(s.isOpen('gtr-s1-test'), isTrue);
+      // The label does not travel on: the next gate must clear on its own.
       expect(s.units['gtr-s2-m05'], V1UnitOpen.locked);
     });
 
@@ -333,14 +334,20 @@ void main() {
       },
     );
 
-    test('S4 track stays locked on a self-reported held M15 alone', () {
+    test('S4 track opens "not measured" when one of M15/M17 is held', () {
       final s = state(
         records: {'gtr-s4-m17-10': passed('gtr-s4-m17-10')},
         checks: {'gtr-s4-m15-11': self('gtr-s4-m15-11')},
       );
-      expect(s.units['gtr-s4-m19a'], V1UnitOpen.locked);
-      expect(s.units['gtr-s4-m19b'], V1UnitOpen.locked);
-      expect(s.isOpen('gtr-s4-m19a-01'), isFalse);
+      expect(s.units['gtr-s4-m19a'], V1UnitOpen.openNotMeasured);
+      expect(s.units['gtr-s4-m19b'], V1UnitOpen.openNotMeasured);
+      expect(
+        state(
+          checks: {'gtr-s4-m15-11': self('gtr-s4-m15-11')},
+        ).units['gtr-s4-m19a'],
+        V1UnitOpen.locked,
+        reason: 'M17 is measurable and not passed',
+      );
     });
 
     test('earlier measured progress keeps its module open', () {
