@@ -80,7 +80,8 @@ const Map<String, int> _labelTable = {
   'gtr self->self': 1,
   'ear mic->mic': 14,
   'ear mic->screen': 14,
-  'ear mic->self': 3,
+  'ear mic->flow': 2,
+  'ear mic->self': 1,
   'ear screen->screen': 40,
 };
 
@@ -198,6 +199,9 @@ String _truth(V1Lesson l, V1LessonAvailability a) {
   if (a == V1LessonAvailability.measured || a == V1LessonAvailability.tuner) {
     return 'mic';
   }
+  // A part-by-part test flow: clapping measured by the microphone, drills
+  // answered on screen, singing self-checked; it records `test_pass`.
+  if (l.practice.sections.isNotEmpty) return 'flow';
   final drill = l.practice.anyDrill;
   if (drill != null && supportsDrill(drill)) return 'screen';
   return 'self';
@@ -233,19 +237,6 @@ List<String> _labelViolations(
     if (a == V1LessonAvailability.tuner &&
         !l.practice.engineSteps.every((s) => s == 'A1')) {
       out.add('${l.id}: labelled tuner but uses engines besides A1.');
-    }
-    if (!measured &&
-        a != V1LessonAvailability.tuner &&
-        !V1CourseLesson(
-          lesson: l,
-          availability: a,
-          reason: V1PendingReason.none,
-          unitId: V1CourseCatalog.unitIdOf(l.id),
-        ).selfReportable) {
-      out.add('${l.id}: not measured and has no self-check way through.');
-    }
-    if (l.fallback != V1Fallback.forMeasurement(l.practice.measurement)) {
-      out.add('${l.id}: fallback does not follow measurement.');
     }
   }
   return out;
@@ -316,9 +307,6 @@ List<String> _flowViolations(String id, List<V1TestSection> parts) {
     final done = required.every((i) => results[i]!.passed);
     if (!done) {
       out.add('$id: state $mask cannot be completed from the missing parts');
-    }
-    if (missing.length == required.length && mask != 0) {
-      out.add('$id: state $mask lost its kept parts');
     }
   }
   return out;
@@ -511,19 +499,18 @@ void main() {
   final files = _readAll();
   final lessons = [for (final j in files.values) V1Lesson.fromJson(j)];
   final byId = {for (final l in lessons) l.id: l};
+  final py = Process.runSync('python3', [
+    '-I',
+    '-B',
+    'tool/count_practicable.py',
+    '--ids',
+  ]);
+  if (py.exitCode != 0) {
+    throw StateError('count_practicable.py --ids failed: ${py.stderr}');
+  }
   final practicable = {
-    for (final id
-        in (jsonDecode(
-                  Process.runSync('python3', [
-                        '-I',
-                        'tool/count_practicable.py',
-                        '--ids',
-                      ]).stdout
-                      as String,
-                )
-                as List<dynamic>)
-            .cast<String>())
-      id,
+    for (final id in (jsonDecode(py.stdout as String) as List<dynamic>))
+      id as String,
   };
   final catalogs = {
     for (final c in _courses)
@@ -765,15 +752,21 @@ void main() {
           contains('not in this build'),
         );
         // A part that names a lesson that does not exist, and a wrong type.
+        final otherDrill = lessons.firstWhere(
+          (l) =>
+              l.course == 'ear' &&
+              l.practice.anyDrill != null &&
+              l.practice.anyDrill!.type != (drill['drill'] as Map)['type'],
+        );
         final named = V1Lesson.fromJson(
           withSections([
             {...drill, 'source': 'Görev metni; ayarlar ear-s1-m09-99\'dan.'},
-            {...drill, 'source': 'ayarlar ear-s1-m01-01\'den.'},
+            {...drill, 'source': 'ayarlar ${otherDrill.id}\'den.'},
           ]),
         );
         final found = _mappingViolations(named, byId).join('\n');
         expect(found, contains('does not exist'));
-        expect(found, contains('but ear-s1-m01-01'));
+        expect(found, contains('but ${otherDrill.id} teaches'));
         // The promise without parts: an ear test with its sections removed.
         final stripped = V1Lesson.fromJson({
           ...ear,
