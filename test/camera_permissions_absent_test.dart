@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/ostinato_release_policy.dart';
 
 /// ANDROID'DE KAMERA İZNİ YOK. Kamera özellik bayrakları kapalı; Android
 /// kamera izni ve zorunlu kamera özelliği bildirmez. iOS'ta kamera eklentileri
@@ -164,15 +165,23 @@ void main() {
     ).allMatches(overlay).map((m) => m.group(0)!).toList();
 
     test('the flag is off, and Gradle reads exactly that line', () {
-      const line = 'const bool ostinatoCameraLessonsOpen = false;';
-      expect(policy, contains(line));
+      expect(ostinatoCameraLessonsOpen, isFalse, reason: 'the compiled flag');
       final pattern = RegExp(
         r'Regex\("""(.+?)"""\)',
       ).firstMatch(gradle)?.group(1);
       expect(pattern, isNotNull, reason: 'Gradle reads the flag');
-      final m = RegExp(pattern!).firstMatch(policy);
-      expect(m, isNotNull, reason: 'the Gradle pattern finds the flag');
-      expect(m!.group(1), 'false');
+      // Kotlin's inline (?m) is Dart's multiLine.
+      expect(pattern, startsWith('(?m)^const bool '));
+      final flag = RegExp(pattern!.substring(4), multiLine: true);
+      expect(flag.allMatches(policy).single.group(1), 'false');
+      const opened =
+          '// const bool ostinatoCameraLessonsOpen = false;\n'
+          'const bool ostinatoCameraLessonsOpen = true;\n';
+      expect(
+        flag.allMatches(opened).single.group(1),
+        'true',
+        reason: 'a commented-out line does not count',
+      );
       // An unreadable flag stops the build instead of guessing.
       expect(gradle, contains('throw GradleException'));
     });
@@ -183,9 +192,7 @@ void main() {
         gradle,
         contains('manifest.srcFile("src/cameraLessons/AndroidManifest.xml")'),
       );
-      for (final type in ['"debug"', '"profile"', '"release"']) {
-        expect(gradle, contains(type));
-      }
+      expect(gradle, contains('listOf("debug", "profile", "release")'));
     });
 
     test('the overlay declares CAMERA, both camera features optional', () {
@@ -264,8 +271,9 @@ void main() {
       }
     });
 
-    // O2-063: the text names the seven-lesson scope (decision 6: a mirror and
-    // one sitting-lean hint) and makes no "not saved / not uploaded" promise
+    // O2-063: the text fits the camera scope (decision 6: hand mirrors and one
+    // sitting-lean hint; seven lessons planned, five in the code today) and
+    // makes no "not saved / not uploaded" promise
     // (founder 2026-12-16). The per-language promise words are pinned in
     // test/ost_074_kamera_soz_test.dart.
     test('camera text: mirror and lean hint in 14 languages, no promise', () {

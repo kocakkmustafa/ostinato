@@ -150,12 +150,16 @@ android {
 // build; nothing else to change. If the line cannot be read the build stops.
 val cameraLessonsOpen: Boolean = run {
     val policy = rootProject.file("../lib/app/ostinato_release_policy.dart")
-    val m = Regex("""const bool ostinatoCameraLessonsOpen = (true|false);""")
-        .find(policy.readText())
-        ?: throw GradleException(
-            "O2-063: ostinatoCameraLessonsOpen not found in $policy"
+    // Anchored to the line start: a commented-out copy never counts.
+    val m = Regex("""(?m)^const bool ostinatoCameraLessonsOpen = (true|false);""")
+        .findAll(policy.readText()).toList()
+    if (m.size != 1) {
+        throw GradleException(
+            "O2-063: expected one ostinatoCameraLessonsOpen line in $policy, " +
+                "found ${m.size}"
         )
-    m.groupValues[1] == "true"
+    }
+    m.single().groupValues[1] == "true"
 }
 if (cameraLessonsOpen) {
     listOf("debug", "profile", "release").forEach { name ->

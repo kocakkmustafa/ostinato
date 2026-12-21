@@ -16,7 +16,8 @@ import '../../camera_session.dart';
 /// One instance opens at most once and closes at most once; the screen makes
 /// a new one to reopen (after the app comes back to the foreground).
 abstract interface class MirrorCamera {
-  /// Asks for permission and starts the preview. `null` = live; otherwise the
+  /// Looks for a camera, asks for permission and starts the preview (no camera
+  /// = no permission prompt). `null` = live; otherwise the
   /// state to show (permission denied, camera unavailable).
   Future<SurfaceState?> open();
 

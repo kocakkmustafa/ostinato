@@ -250,6 +250,23 @@ void main() {
       expect(platform.log, ['list']);
     });
 
+    test('leaving while the lenses are listed: no prompt, no camera', () async {
+      final listing = Completer<List<CameraDescription>>();
+      final m = DeviceMirrorCamera(
+        requestPermission: () async {
+          asks.add('permission');
+          return answer;
+        },
+        cameras: () => listing.future,
+      );
+      final opened = m.open();
+      await m.close();
+      listing.complete(const [_back]);
+      expect(await opened, const CameraUnavailable('camera-busy'));
+      expect(asks, isEmpty);
+      expect(cameraClosingPending, isFalse);
+    });
+
     test('lens listing fails: setup failed, no prompt, nothing held', () async {
       final m = DeviceMirrorCamera(
         requestPermission: () async {

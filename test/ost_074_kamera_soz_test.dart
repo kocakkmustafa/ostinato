@@ -35,20 +35,20 @@ void main() {
   group('iOS camera permission text (Info.plist + 14 InfoPlist.strings)', () {
     // Per language: phrases that were removed and must not come back.
     const banned = <String, List<String>>{
-      'en': ['not saved or uploaded', 'only on this device'],
-      'tr': ['kaydedilmez', 'yalnız bu cihazda'],
-      'es-419': ['solo en este dispositivo', 'no se guardan'],
-      'pt-BR': ['somente neste dispositivo', 'não são salvas'],
-      'de': ['nur auf diesem Gerät', 'weder gespeichert'],
-      'fr': ['uniquement sur cet appareil', 'ni enregistrées'],
-      'ja': ['内だけ', '保存や送信'],
-      'ar': ['الجهاز فقط', 'ولا تُحفظ'],
-      'it': ['solo su questo dispositivo', 'non vengono salvate'],
-      'ko': ['기기에서만', '업로드하지'],
-      'id': ['hanya diproses', 'tidak disimpan'],
-      'pl': ['tylko na tym urządzeniu', 'nie jest zapisywany'],
-      'hi': ['केवल', 'सहेजी'],
-      'zh-Hans': ['仅在本设备', '不会保存'],
+      'en': ['not saved or uploaded', 'only on this device', 'not uploaded'],
+      'tr': ['kaydedilmez', 'yalnız bu cihazda', 'yüklenmez'],
+      'es-419': ['solo en este dispositivo', 'no se guardan', 'no se sube'],
+      'pt-BR': ['somente neste dispositivo', 'não são salvas', 'enviad'],
+      'de': ['nur auf diesem Gerät', 'weder gespeichert', 'hochgeladen'],
+      'fr': ['uniquement sur cet appareil', 'ni enregistrées', 'envoyé'],
+      'ja': ['内だけ', '保存や送信', '送信'],
+      'ar': ['الجهاز فقط', 'ولا تُحفظ', 'يُرفع', 'تُرفع'],
+      'it': ['solo su questo dispositivo', 'non vengono salvate', 'caricat'],
+      'ko': ['기기에서만', '업로드하지', '업로드'],
+      'id': ['hanya diproses', 'tidak disimpan', 'diunggah'],
+      'pl': ['tylko na tym urządzeniu', 'nie jest zapisywany', 'wysyłan'],
+      'hi': ['केवल', 'सहेजी', 'अपलोड'],
+      'zh-Hans': ['仅在本设备', '不会保存', '上传'],
     };
 
     test('Info.plist English text', () {
