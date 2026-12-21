@@ -760,9 +760,40 @@ class CheckCoverageTest(unittest.TestCase):
 
     def test_bridge_rule_matches_the_coverage_ignore_guard_definition(self):
         import check_coverage_ignore as cci
-        self.assertEqual(cc.BRIDGE_PREFIX, cci.ALLOWED_PREFIX)
-        self.assertEqual(cc.BRIDGE_HEADER, cci.GENERATED_HEADER)
-        self.assertEqual(cc.BRIDGE_HEADER_LINES, cci.HEADER_LINES)
+        self.assertEqual(cc._GENERATED_PATHS, cci.ALLOWED_PATHS)
+        self.assertIs(cc.generated_entry, cci.generated_entry)
+
+    # O2-018 (kurucu kararı §11/9): tipli liste. El yazısı dosya üretilmiş başlığı taklit etse de listede değilse
+    # sayılır; listedeki yolda başlıksız içerik de sayılır. Gerçek kaynak kapsamı düşmez.
+    def test_o2_018_hand_written_file_with_fake_header_cannot_hide_in_bridge_folder(self):
+        for path in ("lib/src/rust/hand.dart", "lib/src/rust/api/extra.dart", "lib/src/rust/frb_generated.web.dart"):
+            code, msg = self.run_bridge(path, self.GEN)
+            self.assertEqual(code, 1, (path, msg))
+            self.assertIn(f"{path} 0/2", msg)
+            self.assertIn("üretilmiş köprü: 0 dosya, 0 satır sayılmadı", msg)
+
+    def test_o2_018_listed_path_without_header_is_counted(self):
+        for path in sorted(cc._GENERATED_PATHS):
+            code, msg = self.run_bridge(path, self.PLAIN)
+            self.assertEqual(code, 1, (path, msg))
+            self.assertIn(f"{path} 0/2", msg)
+
+    def test_o2_018_every_listed_path_is_skipped_with_its_header(self):
+        for path in sorted(cc._GENERATED_PATHS):
+            code, msg = self.run_bridge(path, self.GEN)
+            self.assertEqual(code, 0, (path, msg))
+            self.assertIn(f"üretilmiş köprü: 1 dosya, 2 satır sayılmadı [{path} 2]", msg)
+
+    def test_o2_018_hidden_lines_in_a_mixed_diff_do_not_raise_real_source_coverage(self):
+        # Köprü satırları sayılmaz ama el yazısı dosyanın oranı aynen kalır (pay da payda da değişmez).
+        hand = self.added("lib/b.dart", ["x();", "y();"], start=1)
+        lc = "SF:lib/b.dart\nDA:1,1\nDA:2,0\nend_of_record\n"
+        alone = cc.diff_coverage(lc, hand, "lib/", ".", 80.0)
+        mixed = self.run_bridge(self.BRIDGE_PATH, self.GEN, lcov=lc, extra_diff=hand)
+        for code, msg in (alone, mixed):
+            self.assertEqual(code, 1, msg)
+            self.assertIn("%50.00 < %80.00 (1/2 satır)", msg)
+        self.assertIn("üretilmiş köprü: 1 dosya, 2 satır sayılmadı", mixed[1])
 
     def test_diff_coverage_maps_package_root_and_ignores_other_paths(self):
         d = ("diff --git a/packages/p/lib/a.dart b/packages/p/lib/a.dart\n"
