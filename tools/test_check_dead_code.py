@@ -211,7 +211,8 @@ class ExemptionRulesTests(unittest.TestCase):
 
     def test_real_ceiling_equals_the_committed_list_length(self):
         data = json.loads(g.EXEMPT.read_text(encoding="utf-8"))
-        self.assertLessEqual(len(data["muaf"]), g.MUAF_TAVAN)
+        # O2-018: eşitlik (≤ değil); silinen girdinin boş yuvası yeni muafa kapı açık bırakmaz.
+        self.assertEqual(len(data["muaf"]), g.MUAF_TAVAN)
 
     def test_unreadable_exemption_file_is_exit_2_not_green(self):
         d, root = tree(dict(BASE))
