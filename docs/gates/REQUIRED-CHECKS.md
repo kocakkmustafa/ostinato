@@ -27,7 +27,7 @@ Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `ab
 | `gitleaks` | yes | no secret | no rule match in the full git history | rule-based; one narrow, tested exemption |
 | `dead-code` | yes | no dead code | the pinned tool finds no unused **file** in `lib/` outside the exemption list | unused code inside a file is printed only; packages and Rust are not scanned |
 | `player-packages` | no, not yet | the player packages work | Dart analyze and tests of the four patched packages, 130 Android unit tests | iOS (92 tests) stays by hand; the packages have no lock file, so their test tools resolve fresh; make it required after several green runs |
-| `ios-runner-tests` | no, not yet | the iOS code is tested | every XCTest of `ios/RunnerTests` on a simulator, on `main`, on pull requests into `release/**`, and on a pull request into `main` with `[ios-tests]` in its title | a simulator, not a phone; a release branch needs the workflow file added to it; make it required after several green runs |
+| `ios-runner-tests` | no, not yet | the iOS code is tested | every XCTest of `ios/RunnerTests` on a simulator, on `main`, on pull requests into `release/**`, and on a pull request into `main` that changes `ios/**` or the workflow, or has `[ios-tests]` in its title | a simulator, not a phone; a release branch needs the workflow file added to it; make it required after several green runs |
 | `commit-kimligi` | not in the recorded list | commit identity | every commit of the PR uses an allowed noreply address | red on purpose for Dependabot, so making it required would block those PRs |
 | `mut-a` | no, cannot be | - | the gates themselves turn red when sabotaged | runs after the merge and nightly, never on a PR |
 
