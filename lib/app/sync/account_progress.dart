@@ -597,7 +597,7 @@ final class ProgressBook {
     state.older.clear();
   }
 
-  /// Deletes what the account has, except the work done since the last pull.
+  /// Deletes every lesson; the next whole pull adds the account's others.
   void _markAllDeleted() {
     final ids = {
       ..._header.generations.keys,
@@ -630,7 +630,8 @@ final class ProgressBook {
       ..older.clear()
       ..joined = 0
       ..deletedElsewhere = 0;
-    if (!state.pulled) state.reset = PendingReset.delete;
+    // The account can hold lessons this phone has not seen yet.
+    state.reset = PendingReset.delete;
     _practice.clear();
     _checks.clear();
     _parts.clear();

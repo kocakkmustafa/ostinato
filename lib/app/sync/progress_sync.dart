@@ -110,7 +110,8 @@ final class _Stop implements Exception {
   final bool retry;
 }
 
-/// The sign-in changed (or syncing was turned off) while a pass was running.
+/// Something changed that a running pass must not go on from: the sign-in, an
+/// answer or a reset.
 final class _Gone implements Exception {
   const _Gone();
 }
@@ -517,14 +518,12 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     });
 
     for (var round = 0; round < maxRounds; round++) {
-      final (unsent, deviceId, asks) = await change(
-        (book) async => (
-          book.unsent(),
-          book.deviceId,
-          book.state.reset == PendingReset.ask,
-        ),
+      final (unsent, deviceId, reset) = await change(
+        (book) async => (book.unsent(), book.deviceId, book.state.reset),
       );
-      if (asks) return ProgressSyncPhase.question;
+      if (reset == PendingReset.ask) return ProgressSyncPhase.question;
+      // Reset in the settings during this pass: read the account again first.
+      if (reset == PendingReset.delete) throw const _Gone();
       if (unsent.isEmpty) {
         await change((book) async => book.state.lastSuccessAt = _now());
         return ProgressSyncPhase.upToDate;

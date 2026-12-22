@@ -8,6 +8,8 @@ import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_data_directory.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/screens/settings_screen.dart'
+    show ProgressResetSettingCard;
 import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/app/sync/progress_sync_state.dart';
 
@@ -161,7 +163,7 @@ void main() {
       },
     );
 
-    test('a cut at any request gives the same result', () async {
+    group('a cut at any request gives the same result', () {
       // The whole story, with request number [cut] failing: before it reaches
       // the service, or after the service has already stored it.
       Future<String> story(int cut, {required bool stored}) async {
@@ -212,11 +214,102 @@ void main() {
         return jsonEncode(result);
       }
 
-      final whole = await story(0, stored: false);
-      expect(whole, '[[1,true,0,0],[2,false,1,1,1]]');
+      const whole = '[[1,true,0,0],[2,false,1,1,1]]';
+      test('no cut', () async {
+        expect(await story(0, stored: false), whole);
+      });
+      // One test each: one long test runs into the time limit on a busy
+      // machine, and its teardown then deletes the files under the story.
       for (var cut = 1; cut <= 14; cut++) {
-        expect(await story(cut, stored: false), whole, reason: 'cut $cut');
-        expect(await story(cut, stored: true), whole, reason: 'lost $cut');
+        test('request $cut never arrives', () async {
+          expect(await story(cut, stored: false), whole);
+        });
+        test('the answer to request $cut is lost', () async {
+          expect(await story(cut, stored: true), whole);
+        });
+      }
+    });
+
+    // What the learner does while a pass waits for the service. The settings
+    // write the files themselves, so the pass is not told about it.
+    group('during a pass, at any request', () {
+      /// Phone A has new work and so has the account; [act] runs while request
+      /// number [at] of A's pass is on its way, or after it was stored.
+      Future<(Phone, Phone, int)> during(
+        int at,
+        Future<void> Function(Phone a) act, {
+        required bool stored,
+      }) async {
+        service.pageSize = 1;
+        final (a, b) = await pair();
+        await a.play(lesson1);
+        await a.sync.sync();
+        await b.sync.sync();
+        await b.play(lesson1);
+        await b.play(lesson2);
+        await b.sync.sync();
+        await a.play(lesson1);
+        await a.play(testLesson);
+        var n = 0;
+        service
+          ..before = (_, _) async {
+            if (++n == at && !stored) await act(a);
+            return null;
+          }
+          ..after = (_, answer) async {
+            if (n == at && stored) await act(a);
+            return answer;
+          };
+        await a.sync.sync();
+        service
+          ..before = null
+          ..after = null;
+        for (var i = 0; i < 2; i++) {
+          await a.sync.sync();
+          await b.sync.sync();
+        }
+        return (a, b, n);
+      }
+
+      for (var at = 1; at <= 3; at++) {
+        for (final stored in [false, true]) {
+          final when = 'request $at${stored ? ', answered' : ''}';
+          test('a reset deletes everywhere ($when)', () async {
+            final (a, b, n) = await during(
+              at,
+              (a) => ProgressResetSettingCard.resetDevice(
+                anna,
+                directoryProvider: () async => a.directory,
+              ),
+              stored: stored,
+            );
+            expect(n, greaterThanOrEqualTo(at));
+            for (final id in [lesson1, lesson2, testLesson]) {
+              expect(await a.runs(id), 0, reason: 'A $id');
+              expect(await b.runs(id), 0, reason: 'B $id');
+              expect(service.of(anna)[id]?['deleted'] ?? true, isTrue);
+            }
+            expect(a.sync.status.phase, ProgressSyncPhase.upToDate);
+            expect(b.sync.status.older, 0);
+          });
+
+          test('a new result is counted once ($when)', () async {
+            final (a, b, n) = await during(at, (a) async {
+              await a.play(lesson1);
+              await a.play(lesson2);
+            }, stored: stored);
+            expect(n, greaterThanOrEqualTo(at));
+            for (final (id, runs) in [
+              (lesson1, 4),
+              (lesson2, 2),
+              (testLesson, 1),
+            ]) {
+              expect(await a.runs(id), runs, reason: 'A $id');
+              expect(await b.runs(id), runs, reason: 'B $id');
+              expect(service.runs(anna, id), runs, reason: 'account $id');
+            }
+          });
+        }
       }
     });
 

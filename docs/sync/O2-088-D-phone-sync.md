@@ -18,7 +18,7 @@ Every change of the three files goes through the write queue of the account's fo
 | Row without a number, server has no record or number 0 | Becomes 0, but only when the server has confirmed it. |
 | Row without a number, server is above 0 | Not sent, not dropped. The card asks: add to the account, or use the account's version. |
 | Reset while syncing is on | Every lesson the phone or the server has: number + 1, deleted. Already deleted: nothing is written. |
-| Reset while syncing is on, before the first full pull | Rows are cleared; the next pull turns it into number + 1. |
+| The same, for lessons only the account has (made on another phone since the last pull) | The next full pull turns them into number + 1, deleted. A pass that is running starts again. |
 | Reset while syncing is off | Only this phone, as the text says. "Reset pending" is kept. If the account then holds progress when syncing is turned on, the card asks: delete it there too, or keep it. |
 | First run, check or part after a deletion | Number + 1, not deleted. |
 | Another phone deleted, and this phone has work that never reached the account | Work stays and the card asks, as in row 2. Without such work the deletion applies. |
