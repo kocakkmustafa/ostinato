@@ -36,35 +36,55 @@ Future<LocalStorage?> createOstinatoSessionStorage({
   if (!supported || supabaseUrl.isEmpty) return null;
 
   final key = motionLegacySessionKey(supabaseUrl);
-  final legacy = legacyFactory != null
+  // One instance per user of the plain store: Supabase's own store may be
+  // initialized only once, a second initialize() on it throws (O2-058).
+  LocalStorage openLegacy() => legacyFactory != null
       ? legacyFactory(key)
       : SharedPreferencesLocalStorage(persistSessionKey: key);
   final primary = KeychainSessionStorage(
     store: secureStore,
     persistSessionKey: key,
+    marker: marker,
   );
 
   final mode = await SessionInstallGuard(
     marker: marker,
-    legacy: legacy,
+    legacy: openLegacy(),
     primary: primary,
     onEvent: onEvent,
   ).decide();
   // Doubt (YENİ-16): never hand Supabase its plain default store. The session
   // of this launch lives in memory only; the old record is neither read nor
-  // written, and the next launch decides again.
-  if (mode == SessionStorageMode.legacyOnly) return _VolatileSessionStorage();
+  // written (only a sign-out clears it), and the next launch decides again.
+  if (mode == SessionStorageMode.legacyOnly) {
+    return _VolatileSessionStorage(
+      primary: primary,
+      openLegacy: openLegacy,
+      onEvent: onEvent,
+    );
+  }
 
   return MotionMigratingSessionStorage(
     primary: primary,
-    legacy: legacy,
+    legacy: openLegacy(),
     onEvent: onEvent,
   );
 }
 
 /// In-memory session store for the doubt path: nothing is persisted, so no
-/// session can land in the plain SDK store or an untrusted vault.
+/// session can land in the plain SDK store or an untrusted vault. A sign-out
+/// of a session held here also clears both real stores: otherwise the next
+/// launch would bring the older stored session back after a sign-out.
 final class _VolatileSessionStorage extends LocalStorage {
+  _VolatileSessionStorage({
+    required this.primary,
+    required this.openLegacy,
+    this.onEvent,
+  });
+
+  final LocalStorage primary;
+  final LocalStorage Function() openLegacy;
+  final void Function(String code)? onEvent;
   String? _value;
 
   @override
@@ -77,5 +97,28 @@ final class _VolatileSessionStorage extends LocalStorage {
   Future<void> persistSession(String persistSessionString) async =>
       _value = persistSessionString;
   @override
-  Future<void> removePersistedSession() async => _value = null;
+  Future<void> removePersistedSession() async {
+    if (_value == null) return; // Nobody signed in here: not a sign-out.
+    _value = null;
+    try {
+      await primary.removePersistedSession();
+    } catch (_) {
+      _emit('primary_remove_failed');
+    }
+    try {
+      final legacy = openLegacy();
+      await legacy.initialize();
+      await legacy.removePersistedSession();
+    } catch (_) {
+      _emit('legacy_cleanup_failed');
+    }
+  }
+
+  void _emit(String code) {
+    try {
+      onEvent?.call(code);
+    } catch (_) {
+      // A host callback must never stop a sign-out.
+    }
+  }
 }

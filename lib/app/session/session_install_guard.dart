@@ -10,8 +10,8 @@ enum SessionStorageMode {
   /// store (Core's `MotionMigratingSessionStorage`).
   keychain,
 
-  /// Supabase's own default store (the pre-OST-058 behavior). Chosen whenever
-  /// anything is uncertain: no session is moved and nothing is deleted.
+  /// No persistent store this launch (the session lives in memory). Chosen
+  /// whenever anything is uncertain: no session is moved and none is deleted.
   legacyOnly,
 }
 
@@ -19,6 +19,9 @@ enum SessionStorageMode {
 abstract interface class SessionInstallMarkerStore {
   Future<bool> isSet();
   Future<void> markSet();
+
+  /// Forgets the flag, so the next launch purges the Keychain session first.
+  Future<void> clear();
 }
 
 /// The marker as a file in the application support directory. The OS removes
@@ -44,6 +47,12 @@ final class SessionInstallMarker implements SessionInstallMarkerStore {
     final pending = File('${file.path}.tmp');
     await pending.writeAsString(jsonEncode({'schemaVersion': 1}), flush: true);
     await pending.rename(file.path);
+  }
+
+  @override
+  Future<void> clear() async {
+    final file = await _file();
+    if (await file.exists()) await file.delete();
   }
 }
 
