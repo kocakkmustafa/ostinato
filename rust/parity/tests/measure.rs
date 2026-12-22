@@ -10,13 +10,8 @@
 )]
 
 #[allow(dead_code)]
-#[path = "../../src/api/mod.rs"]
+#[path = "../../probe/src/api.rs"]
 mod api;
-
-// `api` `crate::srs`'i kullanır (OST-080); aynı dosya BİREBİR dahil edilir.
-#[allow(dead_code, unused_imports, clippy::enum_variant_names)]
-#[path = "../../src/srs/mod.rs"]
-mod srs;
 
 use std::fmt::Write as _;
 use std::path::Path;

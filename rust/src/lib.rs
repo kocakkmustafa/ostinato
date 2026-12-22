@@ -1,7 +1,6 @@
-//! Ostinato Rust çekirdeği (OST-062 R0 spike).
+//! Ostinato Rust çekirdeği.
 //!
-//! Bu crate R0'da yalnız köprü ve derleme maliyetini ölçer: ürün koduna
-//! bağlı DEĞİLDİR. Dart'a açılan yüzey `api` modülündedir;
+//! Dart'a açılan yüzey yalnız `api` modülüdür;
 //! `frb_generated` `flutter_rust_bridge_codegen generate` çıktısıdır
 //! (elle düzenlenmez; bkz. `rust/README.md`).
 
@@ -10,8 +9,11 @@ pub mod api;
 // R2 saf DSP çekirdeği (OST-064): Dart'a AÇILMAZ, ürün koduna bağlanmaz (R4'te).
 pub mod dsp;
 
-// B6 saf birleştirme/çakışma mantığı (OST-012): Dart'a AÇILMAZ.
+// B6 saf birleştirme/çakışma mantığı (OST-012): Dart'a yalnız `api` ile açılır.
 pub mod sync;
+
+// Dart kaydı ↔ `sync` kaydı: denetim ve çeviri (O2-086).
+mod progress;
 
 // OST-080 saf FSRS-6 zamanlayıcı çekirdeği: Dart'a AÇILMAZ.
 pub mod srs;
