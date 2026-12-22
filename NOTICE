@@ -368,7 +368,7 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - storage_client 2.8.1 (pub)
 - supabase 2.16.6 (pub)
 - supabase_common 0.1.2 (pub)
-- supabase_flutter 2.18.4 (pub)
+- supabase_flutter 2.18.5 (pub)
 - syn 2.0.119 (cargo)
 - syn 3.0.10 (cargo)
 - threadpool 1.8.1 (cargo)

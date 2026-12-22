@@ -15,12 +15,25 @@ enum SessionStorageMode {
   legacyOnly,
 }
 
-/// A tiny "this install has run the session store before" flag.
+/// A tiny note about the stored session. It is in one of three states:
+///
+/// * absent: this install never ran the session store. A vault session is a
+///   leftover; a session in the old plain store is an upgrade and is moved.
+/// * set: the vault is the authority.
+/// * signed out: whatever either store still holds is discarded at launch.
 abstract interface class SessionInstallMarkerStore {
   Future<bool> isSet();
+
+  /// The last thing that happened here was a sign-out (O2-058).
+  Future<bool> isSignedOut();
+
+  /// Trusts the stores again; ends the signed-out state.
   Future<void> markSet();
 
-  /// Forgets the flag, so the next launch purges the Keychain session first.
+  /// Replaces the flag in one step: no moment in between trusts the stores.
+  Future<void> markSignedOut();
+
+  /// Forgets everything (absent).
   Future<void> clear();
 }
 
@@ -37,16 +50,50 @@ final class SessionInstallMarker implements SessionInstallMarkerStore {
     return File('${root.path}/ostinato.session_install.v1.json');
   }
 
-  @override
-  Future<bool> isSet() async => (await _file()).exists();
+  static final _set = jsonEncode({'schemaVersion': 1});
+  static final _signedOut = jsonEncode({'schemaVersion': 1, 'signedOut': true});
 
-  @override
-  Future<void> markSet() async {
+  /// Null when there is no file. Never fails on damaged content.
+  Future<String?> _read() async {
+    final file = await _file();
+    if (!await file.exists()) return null;
+    return utf8.decode(await file.readAsBytes(), allowMalformed: true);
+  }
+
+  Future<void> _write(String content) async {
     final file = await _file();
     await file.parent.create(recursive: true);
     final pending = File('${file.path}.tmp');
-    await pending.writeAsString(jsonEncode({'schemaVersion': 1}), flush: true);
+    await _put(pending, content);
     await pending.rename(file.path);
+  }
+
+  Future<void> _put(File file, String content) =>
+      file.writeAsString(content, flush: true);
+
+  @override
+  Future<bool> isSet() async => await _read() == _set;
+
+  /// A file with any other content counts as signed out: discarding asks for a
+  /// new sign-in, trusting it could bring a session back.
+  @override
+  Future<bool> isSignedOut() async {
+    final content = await _read();
+    return content != null && content != _set;
+  }
+
+  @override
+  Future<void> markSet() => _write(_set);
+
+  @override
+  Future<void> markSignedOut() async {
+    try {
+      await _write(_signedOut);
+    } catch (_) {
+      // No room for a second file: empty the marker itself. That needs no
+      // space, and an empty marker counts as signed out.
+      await _put(await _file(), '');
+    }
   }
 
   @override
@@ -61,17 +108,24 @@ final class SessionInstallMarker implements SessionInstallMarkerStore {
 ///
 /// iOS keeps Keychain items when the app is deleted, so a re-install can find
 /// the previous install's session. The install marker tells the cases apart
-/// (it is also taken away when a sign-out could not delete the session, which
-/// then counts as a leftover too):
+/// (a sign-out replaces it with the signed-out note):
 ///
 /// * marker present: this install already ran the store; Keychain is the
 ///   authority.
-/// * marker absent, old session in the legacy store: an UPGRADE. Delete any
-///   leftover Keychain session (this build never ran here, so it is the previous
-///   install's), write the marker; the legacy session stays and the migration
-///   moves it afterwards.
+/// * marker absent, old session in the legacy store: an UPGRADE, or a sign-in
+///   that followed a sign-out. Delete any leftover Keychain session, write the
+///   marker; the legacy session stays and the migration moves it afterwards.
 /// * marker absent, no old session: a NEW or RE-install. Delete any leftover
 ///   Keychain session, then write the marker.
+/// * signed out: the last sign-out may not have reached the disk, or a delete
+///   failed. Delete what BOTH stores hold; nothing is moved.
+///
+/// Where a vault delete may reach the disk later than the marker
+/// ([vaultIsDurable] is false, Android) two things differ. After a leftover was
+/// deleted the marker stays as it was ([markerVouches] is false) and the next
+/// launch looks again. And with the marker absent, a vault that holds the very
+/// same record as the legacy store is kept and the marker is written: the
+/// write of an earlier launch has normally reached the disk by now.
 ///
 /// Every failure or doubt (unreadable marker/legacy, purge or marker write
 /// failing) answers [SessionStorageMode.legacyOnly]: no session is moved, the
@@ -82,13 +136,27 @@ final class SessionInstallGuard {
     required this.marker,
     required this.legacy,
     required this.primary,
+    required this.vaultIsDurable,
     this.onEvent,
   });
 
   final SessionInstallMarkerStore marker;
   final LocalStorage legacy;
   final LocalStorage primary;
+
+  /// A change [primary] has answered is on disk.
+  final bool vaultIsDurable;
   final void Function(String code)? onEvent;
+
+  bool _markerVouches = false;
+  bool _legacyIsEmpty = false;
+
+  /// After [decide]: the marker is set. When false although the stores may be
+  /// used, the marker has to be settled after the next sign-in.
+  bool get markerVouches => _markerVouches;
+
+  /// After [decide]: the legacy store is known to hold nothing.
+  bool get legacyIsEmpty => _legacyIsEmpty;
 
   void _emit(String code) {
     try {
@@ -100,13 +168,18 @@ final class SessionInstallGuard {
 
   Future<SessionStorageMode> decide() async {
     final bool present;
+    final bool signedOut;
     try {
       present = await marker.isSet();
+      signedOut = !present && await marker.isSignedOut();
     } catch (_) {
       _emit('marker_read_failed');
       return SessionStorageMode.legacyOnly;
     }
-    if (present) return SessionStorageMode.keychain;
+    if (present) {
+      _markerVouches = true;
+      return SessionStorageMode.keychain;
+    }
 
     try {
       await legacy.initialize();
@@ -114,34 +187,53 @@ final class SessionInstallGuard {
       _emit('legacy_unavailable');
       return SessionStorageMode.legacyOnly;
     }
+    final String? legacyRecord;
     try {
-      // Only a doubt check: an unreadable legacy store means "do not touch
-      // anything this launch". Whether it holds a session no longer matters.
-      await legacy.hasAccessToken();
+      // Also a doubt check: an unreadable legacy store means "do not touch
+      // anything this launch".
+      legacyRecord = await _record(legacy);
+      _legacyIsEmpty = legacyRecord == null;
     } catch (_) {
       _emit('legacy_read_failed');
       return SessionStorageMode.legacyOnly;
     }
 
-    // The marker is absent, so this build never ran in this install (or its last
-    // sign-out could not delete the session): a Keychain session found now is
-    // not to be trusted, whether this is an upgrade
-    // (the old session sits in the legacy store and is moved afterwards) or a
-    // new/re-install. Delete it before the Keychain is used.
+    // Nothing vouches for the Keychain: a session found there is not to be
+    // trusted, unless the legacy store holds the very same one. Delete it
+    // before the Keychain is used.
     try {
       await primary.initialize();
     } catch (_) {
       _emit('keychain_unavailable');
       return SessionStorageMode.legacyOnly;
     }
+    final bool leftover;
     try {
-      final leftover = await primary.hasAccessToken();
-      await primary.removePersistedSession();
+      final found = await primary.hasAccessToken();
+      final same =
+          found &&
+          !vaultIsDurable &&
+          !signedOut &&
+          legacyRecord != null &&
+          await primary.accessToken() == legacyRecord;
+      leftover = found && !same;
+      if (!same) await primary.removePersistedSession();
       if (leftover) _emit('stale_keychain_session_removed');
     } catch (_) {
       _emit('keychain_purge_failed');
       return SessionStorageMode.legacyOnly;
     }
+
+    if (signedOut) {
+      try {
+        await legacy.removePersistedSession();
+        _legacyIsEmpty = true;
+      } catch (_) {
+        _emit('legacy_purge_failed');
+        return SessionStorageMode.legacyOnly;
+      }
+    }
+    if (leftover && !vaultIsDurable) return SessionStorageMode.keychain;
 
     try {
       await marker.markSet();
@@ -149,6 +241,10 @@ final class SessionInstallGuard {
       _emit('marker_write_failed');
       return SessionStorageMode.legacyOnly;
     }
+    _markerVouches = true;
     return SessionStorageMode.keychain;
   }
+
+  static Future<String?> _record(LocalStorage store) async =>
+      await store.hasAccessToken() ? await store.accessToken() : null;
 }

@@ -31,7 +31,11 @@ import 'package:flutter_test/flutter_test.dart';
 // OST-061: core#83 (zayıf ya da sızmış parola reddinde kendi iletisi, 14 dil;
 // `packages/` altında yalnız motion_account değişir); arada core#81 ve core#75
 // (yalnız test ve belge); önceki pin d8d63cc.
-const String _corePin = '8e1e3d3338bdeac1e987bacd30b55bf884af531d';
+// O2-058-T2: core#95 (taşınan oturumun eski kopyası bir sonraki açılışa kadar
+// kalır) ve core#92 (`supabase_flutter` 2.18.5; uygulamanın kendi satırı da
+// aynı değişiklikte taşınır); core#87-#89 yalnız geliştirme bağımlılığı,
+// aradakiler ve core#96 sunucu, araç ve belge; önceki pin 8e1e3d3.
+const String _corePin = '6f3ccde2ac2418f12b731108b9c7a94a34536f3d';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü
