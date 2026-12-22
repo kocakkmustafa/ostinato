@@ -35,7 +35,7 @@ At most one entry per `criteria` (int, from 1); `bpm` in beats per minute; count
 **Test.** Version 1 has 120 bpm, version 2 has 80 bpm: both entries stay, and the lesson passed under version 1 stays passed and keeps the next one open.
 
 ## 3. Run counter per device
-**Today.** One number, raised by one per run (P:100); the merge takes the larger (M:95). The app stores no device id. The unused K16 code expects one (`lib/app/sync/lesson_progress_sync.dart:194-196`); nothing makes it.
+**Today.** One number, raised by one per run (P:100); the merge takes the larger (M:95). The app stores no device id. The unused K16 code expected one (`lib/app/sync/lesson_progress_sync.dart:194-196`, removed by O2-091); nothing makes it.
 
 **Recommendation.** In the header of the practice file `"deviceId": "<random UUID v4, lower case>"`; in each record, instead of `runs`, `"runsBase": 4, "runsByDevice": {"<id>": 1}` (whole numbers from 0). Shown runs = base + sum. A run raises only this device's own entry, so runs made apart add up and copies do not.
 
