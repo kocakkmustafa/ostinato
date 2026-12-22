@@ -1,5 +1,5 @@
 // O2-058 (OST-058 / OST-197): the session move proven across launches, with
-// the REAL plain store of supabase_flutter (SharedPreferencesLocalStorage),
+// the app's REAL plain store on shared_preferences,
 // the real install marker file and Core's real migrating store. Only the
 // Keychain/Keystore is a fake. In-memory legacy fakes hid a defect here: the
 // real store may be initialized only once per instance.
@@ -95,14 +95,14 @@ void main() {
 
   group('a session of 1.0.2 / 1.0.3', () {
     test(
-      'moves on the FIRST launch, once, and the plain copy is gone',
+      'moves on the FIRST launch, once; the second removes the plain copy',
       () async {
         SharedPreferences.setMockInitialValues({_key: _old});
 
         final first = await launch();
         expect(await first.accessToken(), _old);
         expect(vault.values, {_key: _old});
-        expect(await plain(), isNull);
+        expect(await plain(), _old, reason: 'kept until the next launch');
         expect(events, ['migrated']);
 
         final second = await launch();
@@ -111,6 +111,7 @@ void main() {
           (second as MotionMigratingSessionStorage).outcome,
           MotionSessionMigrationOutcome.alreadyMigrated,
         );
+        expect(await plain(), isNull);
         expect(events, ['migrated']);
       },
     );
@@ -128,6 +129,7 @@ void main() {
         final second = await launch();
         expect(await second.accessToken(), _old);
         expect(vault.values, {_key: _old});
+        await launch();
         expect(await plain(), isNull);
       },
     );
@@ -144,6 +146,7 @@ void main() {
     vault.failRead = false;
     expect(await (await launch()).accessToken(), _old);
     expect(vault.values, {_key: _old});
+    await launch();
     expect(await plain(), isNull);
   });
 
@@ -161,13 +164,14 @@ void main() {
   });
 
   // Every place the process can die between "nothing done" and "move done".
-  // After the kill a normal launch must have exactly the old session, in the
-  // vault only.
+  // After the kill a normal launch must have exactly the old session; once a
+  // later launch has read it from the vault, it is there only.
   group('the move is interrupted', () {
     Future<void> expectMovedOnNextLaunch() async {
       final next = await launch();
       expect(await next.accessToken(), _old);
       expect(vault.values, {_key: _old});
+      await launch();
       expect(await plain(), isNull);
       expect(marker().existsSync(), isTrue);
     }
@@ -192,15 +196,25 @@ void main() {
       expect(await first.accessToken(), _old);
       expect(vault.values, {_key: _old});
       expect(await plain(), _old, reason: 'two copies at this moment');
-      await expectMovedOnNextLaunch();
+      // The next launch cannot remove it either: nothing is lost.
+      expect(await (await launch(legacyFactory: dying)).accessToken(), _old);
+      expect(await plain(), _old);
+      expect(events, contains('legacy_cleanup_failed'));
+
+      expect(await (await launch()).accessToken(), _old);
+      expect(vault.values, {_key: _old});
+      expect(await plain(), isNull, reason: 'removed by this very launch');
     });
 
     test(
       'after a refresh with the old copy still there: the newer one stays',
       () async {
         LocalStorage dying(String key) => _UndeletablePlain(key);
-        final first = await launch(legacyFactory: dying);
-        await first.persistSession(_new);
+        await launch(legacyFactory: dying);
+        final second = await launch(legacyFactory: _FrozenPlain.new);
+        await second.persistSession(_new);
+        expect(vault.values, {_key: _new});
+        expect(await plain(), _old, reason: 'the older one is still there');
 
         final next = await launch();
         expect(await next.accessToken(), _new);
@@ -413,7 +427,13 @@ class _UnwritableMarker implements SessionInstallMarkerStore {
   Future<bool> isSet() => _file.isSet();
 
   @override
+  Future<bool> isSignedOut() => _file.isSignedOut();
+
+  @override
   Future<void> markSet() async => throw const FileSystemException('disk');
+
+  @override
+  Future<void> markSignedOut() => markSet();
 
   @override
   Future<void> clear() => _file.clear();
@@ -425,4 +445,12 @@ class _UndeletablePlain extends SharedPreferencesLocalStorage {
 
   @override
   Future<void> removePersistedSession() async => throw _Killed();
+}
+
+class _FrozenPlain extends _UndeletablePlain {
+  _FrozenPlain(super.key);
+
+  @override
+  Future<void> persistSession(String persistSessionString) async =>
+      throw _Killed();
 }

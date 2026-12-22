@@ -16,7 +16,7 @@ import video_player_avfoundation_objc
   import FlutterMacOS
 #endif
 
-private final class FakeVideoPermitBridge: VideoPermitBridge {
+final class FakeVideoPermitBridge: VideoPermitBridge {
   var admit = true
   var acceptAfterEffect = true
   var releaseConfirmed = true

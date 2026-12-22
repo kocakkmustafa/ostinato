@@ -410,11 +410,12 @@ void main() {
         '${dir.path}/${V1LessonCheckStore.fileName}',
       ).readAsStringSync();
       final json = jsonDecode(raw) as Map<String, dynamic>;
-      expect(json['schemaVersion'], 1);
+      expect(json['schemaVersion'], progressFileFormat);
       expect((json['records'] as List).single, {
         'lessonId': 'gtr-s1-m04-01',
         'evidence': 'self_report',
         'at': '2026-11-02T09:00:00.000Z',
+        'criteria': null, // not measured
       });
       // The measured-practice file is untouched.
       expect(

@@ -71,8 +71,11 @@ dart run tool/rust_parity_export.dart --check rust/parity/golden --report
 # Rust harness'i + ölçüm raporu (M3 libm ULP, M4 DFT bağıl L2, M6 RMS dB)
 (cd rust && cargo test --locked --workspace)
 (cd rust && cargo test --locked -p ostinato_parity --test measure -- --nocapture)
-# Rust satır kapsaması (parity crate ≥ %90): cargo install cargo-llvm-cov --locked; rustup component add llvm-tools-preview
-(cd rust && cargo llvm-cov --locked -p ostinato_parity --summary-only --fail-under-lines 90)
+# Rust satır kapsaması (parity crate ≥ %90; üretim crate'i ≥ %95, api + srs ≥ %98): cargo install cargo-llvm-cov --locked; rustup component add llvm-tools-preview
+(cd rust && cargo llvm-cov clean --locked --workspace && cargo llvm-cov --locked --workspace --no-report)
+(cd rust && cargo llvm-cov report -p ostinato_parity --summary-only --fail-under-lines 90)
+(cd rust && cargo llvm-cov report --no-default-ignore-filename-regex --lcov --output-path target/native.lcov)
+(cd rust && python3 ../tools/check_rust_native_coverage.py target/native.lcov)
 ```
 Kurallar: eşik plan kapısından **gevşetilemez** (`guard.rs`; sıkılaştırma serbest, gevşetme Yönetim +
 Orchestration kararı); altın küme Dart oracle **davranışına** bağlıdır — davranış değişince `--check`

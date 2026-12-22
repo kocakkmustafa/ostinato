@@ -493,7 +493,7 @@ jobs:
         run: tools/ci_size_budget.sh android build/app/outputs/bundle/release/app-release.aab
 
       - name: Android JVM birim testleri — Kotlin (OST-129)
-        # android/app/src/test altındaki 6 Kotlin dosyası (111 test) bugüne dek CI'da HİÇ koşmuyordu.
+        # android/app/src/test altındaki 6 Kotlin dosyası (118 test) OST-129'a dek CI'da HİÇ koşmuyordu.
         # appbundle derlemesinden SONRA: Flutter'ın Gradle sarmalayıcısı ve ısınmış ~/.gradle o zaman hazır.
         # Hata çıkışı işi kırar (continue-on-error ve hata yutma yok; tools/check_android_unit_results.py
         # --check-workflow bunu her koşuda denetler). Tanı satırları: CI JDK'sı ve JAVA_HOME ölçülür.
@@ -505,7 +505,7 @@ jobs:
 
       - name: Android birim testi sonuç kapısı — 0 test = KIRMIZI (OST-129)
         # Gradle test kaynağı bulunamazsa NO-SOURCE ile başarıyla biter: bu adım JUnit XML'i okur ve
-        # kaynak ↔ pin ↔ XML eşliğini (6 sınıf, 111 test, 0 düşük, 0 atlanan) zorlar.
+        # kaynak ↔ pin ↔ XML eşliğini (6 sınıf, 118 test, 0 düşük, 0 atlanan) zorlar.
         run: python3 tools/check_android_unit_results.py --results-dir build/app/test-results/testDebugUnitTest
 
       - name: Gradle önbellek boyutu (OST-267 — kayıt öncesi ölçüm, MB)
@@ -688,7 +688,8 @@ jobs:
         working-directory: rust
         run: cargo test --locked -p ostinato_parity --test r2_aligner -- --nocapture
 
-  # Rust kapsaması (parity crate satır >= %90; Kılavuz K3). Yalnız cargo gerekir: Flutter, Dart,
+  # Rust kapsaması (parity crate satır >= %90, Kılavuz K3; üretim crate'i ostinato_native, YENİ-45).
+  # Yalnız cargo ve python3 (yalnız stdlib) gerekir: Flutter, Dart,
   # pub önbelleği, poz modeli, motion-core jetonu ve hook önbelleği bu adımlarca KULLANILMAZ
   # (rust/ çalışma alanında git bağımlılığı yok; parity testleri yalnız cargo + repodaki golden dosyalar).
   rust-r0-cov:
@@ -726,7 +727,18 @@ jobs:
         working-directory: rust
         run: |
           rustup component add llvm-tools-preview
-          cargo llvm-cov --locked -p ostinato_parity --summary-only --fail-under-lines 90
+          # `--no-report` eski profili silmez; önbellekten gelen eski koşu oranı şişirmesin.
+          cargo llvm-cov clean --locked --workspace
+          cargo llvm-cov --locked --workspace --no-report
+          cargo llvm-cov report -p ostinato_parity --summary-only --fail-under-lines 90
+
+      - name: Rust kapsaması (üretim crate'i ostinato_native; YENİ-45)
+        # Aynı koşunun profili okunur (ikinci test koşusu yok). Parity testleri rust/src dosyalarını
+        # `#[path]` ile derler; betik iki kopyayı tek dosyada toplar (gerekçe betiğin başında).
+        working-directory: rust
+        run: |
+          cargo llvm-cov report --no-default-ignore-filename-regex --lcov --output-path target/native.lcov
+          python3 ../tools/check_rust_native_coverage.py target/native.lcov
 
   # The required check. Fails unless BOTH parts succeeded (skipped/cancelled = failure).
   rust-r0:

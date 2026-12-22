@@ -45,6 +45,7 @@ class _Mem extends LocalStorage {
 
 class _Marker implements SessionInstallMarkerStore {
   bool set = false;
+  bool signedOut = false;
   int setCalls = 0;
   Object? failRead;
   Object? failSet;
@@ -60,10 +61,21 @@ class _Marker implements SessionInstallMarkerStore {
     setCalls++;
     if (failSet != null) throw failSet!;
     set = true;
+    signedOut = false;
   }
 
   @override
-  Future<void> clear() async => set = false;
+  Future<bool> isSignedOut() async => signedOut;
+
+  @override
+  Future<void> markSignedOut() async {
+    if (failSet != null) throw failSet!;
+    set = false;
+    signedOut = true;
+  }
+
+  @override
+  Future<void> clear() async => set = signedOut = false;
 }
 
 void main() {
@@ -73,6 +85,7 @@ void main() {
   late List<String> events;
 
   SessionInstallGuard guard() => SessionInstallGuard(
+    vaultIsDurable: true,
     marker: marker,
     legacy: legacy,
     primary: keychain,
@@ -263,6 +276,7 @@ void main() {
   test('a throwing onEvent callback does not change the decision', () async {
     keychain.value = _session;
     final g = SessionInstallGuard(
+      vaultIsDurable: true,
       marker: marker,
       legacy: legacy,
       primary: keychain,

@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:16dacab0-d44f-5d1d-9b4c-c26ca5bed6b3",
+ "serialNumber": "urn:uuid:d0933850-1268-5e2f-b649-e288e9ead277",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "23b8ffc3683b0605d49b3d86f472da600521c84483b4f2e5e4e44f0a1f4b82ae"
+    "value": "ef8b232eb6b1316653dd61a0605ec8768a5c56899e250052c63ce5bd3cd77774"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -4296,10 +4296,10 @@
   },
   {
    "type": "library",
-   "bom-ref": "pkg:pub/supabase_flutter@2.18.4",
+   "bom-ref": "pkg:pub/supabase_flutter@2.18.5",
    "name": "supabase_flutter",
-   "version": "2.18.4",
-   "purl": "pkg:pub/supabase_flutter@2.18.4",
+   "version": "2.18.5",
+   "purl": "pkg:pub/supabase_flutter@2.18.5",
    "scope": "required",
    "properties": [
     {
@@ -4318,7 +4318,7 @@
    "hashes": [
     {
      "alg": "SHA-256",
-     "content": "f2a0ff65de991c69c1c9a9966aa6c6b358cc543733774dad8c61cf9fdd586af5"
+     "content": "32a677e518840e9add0ddf6b44425809ff69bbb73c310187dfe56c5764afe8a9"
     }
    ],
    "licenses": [

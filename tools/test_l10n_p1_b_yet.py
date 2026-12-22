@@ -48,7 +48,7 @@ CASES = [
     # aynı kaynak cümlenin kardeş anahtarları ("remained uncertain" / "did not pass")
     ("id", "2ef9438b4a4757fb", "tetap sama, atau tetap tidak pasti", "tetap sama, atau masih belum pasti"),
     ("id", "5f7b3c17a141a697", "tetap sama, atau tetap tidak pasti", "tetap sama, atau masih belum pasti"),
-    ("id", "13b1680dac660ea2", "satu bagian tidak lulus", "satu bagian belum lulus"),
+    ("id", "37b4fce14c6e8dd2", "satu bagian tidak lulus", "satu bagian belum lulus"),
     # gözden geçirenin bulduğu aynı cümle ailesi ("closure has not been confirmed" / "does not exist")
     ("id", "f4983b080cc3e7c3", "penutupan tidak dikonfirmasi.", "penutupan belum dikonfirmasi."),
     ("zh-Hans", "f4983b080cc3e7c3", "未确认关闭。没有生成", "尚未确认关闭。没有生成"),

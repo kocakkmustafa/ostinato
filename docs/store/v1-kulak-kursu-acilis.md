@@ -1,4 +1,9 @@
-# Kulak eğitimi kursunu açma — metin değişiklikleri (gözden geçirme için)
+# TARİHSEL, KOPYALANMAZ — Kulak eğitimi kursunu açma — metin değişiklikleri (1.0.2 kaydı)
+
+> **Bu belge 1.0.2 sürümünün değişiklik kaydıdır; metin kaynağı değildir** (O2-115-T1, 2026-12-22).
+> İçindeki 690, 240, 160, 50, 40 ve 25 ders sayıları ile "ses ve piyano yakında" cümleleri bugün yanlıştır.
+> Mağazaya, siteye ya da uygulamaya buradan metin alınmaz. Geçerli mağaza metni: `listing*.json`;
+> geçerli sayı: `tool/count_lessons.py`.
 
 Tarih: 2026-11-03. Kurucu kararı: "Önce mikrofon ölçümü, sonra aç." Bu belge, kursu açma PR'ındaki
 uygulama metnini ve aynı işle gelen mağaza ve site metnini en/tr olarak bir arada gösterir. Diğer

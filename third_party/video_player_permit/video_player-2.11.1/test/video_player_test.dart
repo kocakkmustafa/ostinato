@@ -64,6 +64,9 @@ class FakeController extends ValueNotifier<VideoPlayerValue>
   Future<void> initialize() async {}
 
   @override
+  Future<void> initializeWithPermit(VideoPermit permit) async {}
+
+  @override
   Future<void> pause() async {}
 
   @override
@@ -211,6 +214,15 @@ class _OverlappingCaptionFile extends ClosedCaptionFile {
     ];
   }
 }
+
+// O2-016-T1: a valid native reservation; the patched create path needs one.
+final VideoPermit testPermit = VideoPermit(
+  ownerToken: 'a' * 32,
+  engineGeneration: 3,
+  contextGeneration: 0,
+  leaseId: 'fedcba9876543210fedcba9876543210',
+  leaseGeneration: 7,
+);
 
 void main() {
   late FakeVideoPlayerPlatform fakeVideoPlayerPlatform;
@@ -441,7 +453,7 @@ void main() {
     group('legacy initialize', () {
       test('network', () async {
         final controller = VideoPlayerController.network('https://127.0.0.1');
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         expect(fakeVideoPlayerPlatform.dataSources[0].uri, 'https://127.0.0.1');
         expect(fakeVideoPlayerPlatform.dataSources[0].formatHint, null);
@@ -456,7 +468,7 @@ void main() {
           'https://127.0.0.1',
           formatHint: VideoFormat.dash,
         );
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         expect(fakeVideoPlayerPlatform.dataSources[0].uri, 'https://127.0.0.1');
         expect(
@@ -474,7 +486,7 @@ void main() {
           'https://127.0.0.1',
           httpHeaders: <String, String>{'Authorization': 'Bearer token'},
         );
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         expect(fakeVideoPlayerPlatform.dataSources[0].uri, 'https://127.0.0.1');
         expect(fakeVideoPlayerPlatform.dataSources[0].formatHint, null);
@@ -491,7 +503,7 @@ void main() {
           Uri.parse('https://127.0.0.1'),
         );
         addTearDown(controller.dispose);
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         await controller.play();
         verifyPlayStateRespondsToLifecycle(
           controller,
@@ -501,7 +513,7 @@ void main() {
 
       test('asset', () async {
         final controller = VideoPlayerController.asset('a.avi');
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         expect(fakeVideoPlayerPlatform.dataSources[0].asset, 'a.avi');
         expect(fakeVideoPlayerPlatform.dataSources[0].package, null);
@@ -512,7 +524,7 @@ void main() {
           Uri.parse('https://127.0.0.1'),
         );
         addTearDown(controller.dispose);
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         expect(fakeVideoPlayerPlatform.dataSources[0].uri, 'https://127.0.0.1');
         expect(fakeVideoPlayerPlatform.dataSources[0].formatHint, null);
@@ -528,7 +540,7 @@ void main() {
           formatHint: VideoFormat.dash,
         );
         addTearDown(controller.dispose);
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         expect(fakeVideoPlayerPlatform.dataSources[0].uri, 'https://127.0.0.1');
         expect(
@@ -547,7 +559,7 @@ void main() {
           httpHeaders: <String, String>{'Authorization': 'Bearer token'},
         );
         addTearDown(controller.dispose);
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         expect(fakeVideoPlayerPlatform.dataSources[0].uri, 'https://127.0.0.1');
         expect(fakeVideoPlayerPlatform.dataSources[0].formatHint, null);
@@ -567,7 +579,9 @@ void main() {
 
           late Object error;
           fakeVideoPlayerPlatform.forceInitError = true;
-          await controller.initialize().catchError((Object e) => error = e);
+          await controller
+              .initializeWithPermit(testPermit)
+              .catchError((Object e) => error = e);
           final platformEx = error as PlatformException;
           expect(platformEx.code, equals('VideoError'));
         },
@@ -575,7 +589,7 @@ void main() {
 
       test('file', () async {
         final controller = VideoPlayerController.file(File('a.avi'));
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         final String uri = fakeVideoPlayerPlatform.dataSources[0].uri!;
         expect(uri.startsWith('file:///'), true, reason: 'Actual string: $uri');
@@ -586,7 +600,7 @@ void main() {
         'file with special characters',
         () async {
           final controller = VideoPlayerController.file(File('A #1 Hit.avi'));
-          await controller.initialize();
+          await controller.initializeWithPermit(testPermit);
 
           final String uri = fakeVideoPlayerPlatform.dataSources[0].uri!;
           expect(
@@ -610,7 +624,7 @@ void main() {
             File('a.avi'),
             httpHeaders: <String, String>{'Authorization': 'Bearer token'},
           );
-          await controller.initialize();
+          await controller.initializeWithPermit(testPermit);
 
           final String uri = fakeVideoPlayerPlatform.dataSources[0].uri!;
           expect(
@@ -629,30 +643,50 @@ void main() {
       );
 
       test(
-        'successful initialize on controller with error clears error',
+        'failed legacy network controller stays failed; a new one opens',
         () async {
           final controller = VideoPlayerController.network('https://127.0.0.1');
           fakeVideoPlayerPlatform.forceInitError = true;
-          await controller.initialize().catchError((dynamic e) {});
+          await controller
+              .initializeWithPermit(testPermit)
+              .catchError((dynamic e) {});
           expect(controller.value.hasError, equals(true));
           fakeVideoPlayerPlatform.forceInitError = false;
-          await controller.initialize();
-          expect(controller.value.hasError, equals(false));
+          // Patched: one controller opens once; a retry needs a new controller.
+          await expectLater(
+            controller.initializeWithPermit(testPermit),
+            throwsStateError,
+          );
+          expect(controller.value.hasError, equals(true));
+          final retry = VideoPlayerController.networkUrl(_localhostUri);
+          addTearDown(retry.dispose);
+          await retry.initializeWithPermit(testPermit);
+          expect(retry.value.hasError, equals(false));
         },
       );
 
       test(
-        'given controller with error when initialization succeeds it should clear error',
+        'failed controller is not reopened; a new one opens without error',
         () async {
           final controller = VideoPlayerController.networkUrl(_localhostUri);
           addTearDown(controller.dispose);
 
           fakeVideoPlayerPlatform.forceInitError = true;
-          await controller.initialize().catchError((dynamic e) {});
+          await controller
+              .initializeWithPermit(testPermit)
+              .catchError((dynamic e) {});
           expect(controller.value.hasError, equals(true));
           fakeVideoPlayerPlatform.forceInitError = false;
-          await controller.initialize();
-          expect(controller.value.hasError, equals(false));
+          // Patched: one controller opens once; a retry needs a new controller.
+          await expectLater(
+            controller.initializeWithPermit(testPermit),
+            throwsStateError,
+          );
+          expect(controller.value.hasError, equals(true));
+          final retry = VideoPlayerController.networkUrl(_localhostUri);
+          addTearDown(retry.dispose);
+          await retry.initializeWithPermit(testPermit);
+          expect(retry.value.hasError, equals(false));
         },
       );
     });
@@ -661,7 +695,7 @@ void main() {
       final controller = VideoPlayerController.contentUri(
         Uri.parse('content://video'),
       );
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
 
       expect(fakeVideoPlayerPlatform.dataSources[0].uri, 'content://video');
     });
@@ -672,7 +706,7 @@ void main() {
 
       expect(controller.playerId, VideoPlayerController.kUninitializedPlayerId);
       expect(await controller.position, Duration.zero);
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
 
       await controller.dispose();
 
@@ -684,7 +718,7 @@ void main() {
       final controller = VideoPlayerController.networkUrl(_localhostUri);
       addTearDown(controller.dispose);
 
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
       await controller.dispose();
 
       expect(() async => controller.dispose(), returnsNormally);
@@ -696,7 +730,7 @@ void main() {
       );
       addTearDown(controller.dispose);
 
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
       expect(controller.value.isPlaying, isFalse);
       await controller.play();
 
@@ -726,7 +760,7 @@ void main() {
       final controller = VideoPlayerController.networkUrl(_localhostUri);
       addTearDown(controller.dispose);
 
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
       const nonzeroDuration = Duration(milliseconds: 100);
       controller.value = controller.value.copyWith(duration: nonzeroDuration);
       await controller.seekTo(nonzeroDuration);
@@ -743,7 +777,7 @@ void main() {
       final controller = VideoPlayerController.networkUrl(_localhostUri);
       addTearDown(controller.dispose);
 
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
       expect(controller.value.isLooping, isFalse);
       await controller.setLooping(true);
 
@@ -754,7 +788,7 @@ void main() {
       final controller = VideoPlayerController.networkUrl(_localhostUri);
       addTearDown(controller.dispose);
 
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
       await controller.play();
       expect(controller.value.isPlaying, isTrue);
 
@@ -769,7 +803,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(await controller.position, Duration.zero);
 
         await controller.seekTo(const Duration(milliseconds: 500));
@@ -792,7 +826,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(await controller.position, Duration.zero);
 
         await controller.seekTo(const Duration(seconds: 100));
@@ -808,7 +842,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(controller.value.volume, 1.0);
 
         const volume = 0.5;
@@ -821,7 +855,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(controller.value.volume, 1.0);
 
         await controller.setVolume(-1);
@@ -837,7 +871,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(controller.value.playbackSpeed, 1.0);
 
         const speed = 1.5;
@@ -850,7 +884,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(controller.value.playbackSpeed, 1.0);
 
         expect(() => controller.setPlaybackSpeed(-1), throwsArgumentError);
@@ -863,7 +897,7 @@ void main() {
       ) async {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         final progressWidget = VideoProgressIndicator(
           controller,
           allowScrubbing: true,
@@ -895,7 +929,7 @@ void main() {
       ) async {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         final progressWidget = VideoProgressIndicator(
           controller,
           allowScrubbing: true,
@@ -926,7 +960,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         final List<VideoAudioTrack> tracks = await controller.getAudioTracks();
 
         expect(tracks.length, 3);
@@ -970,7 +1004,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         await controller.selectAudioTrack('track_2');
 
         // Verify the platform recorded the selection
@@ -994,7 +1028,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         await controller.selectAudioTrack('');
 
         expect(
@@ -1007,7 +1041,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         await controller.selectAudioTrack('track_1');
         expect(
@@ -1113,7 +1147,7 @@ void main() {
           closedCaptionFile: _loadClosedCaption(),
         );
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         await controller.play();
 
         // Optionally record caption changes for later verification.
@@ -1152,7 +1186,7 @@ void main() {
           closedCaptionFile: _loadClosedCaption(),
         );
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         final List<Caption> captions = (await controller.closedCaptionFile)!
             .captions
             .toList();
@@ -1181,7 +1215,7 @@ void main() {
         );
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(controller.value.position, Duration.zero);
         expect(controller.value.caption.text, '');
 
@@ -1231,7 +1265,7 @@ void main() {
           );
           addTearDown(controller.dispose);
 
-          await controller.initialize();
+          await controller.initializeWithPermit(testPermit);
           controller.setCaptionOffset(const Duration(milliseconds: 100));
           expect(controller.value.position, Duration.zero);
           expect(controller.value.caption.text, '');
@@ -1280,7 +1314,7 @@ void main() {
           );
           addTearDown(controller.dispose);
 
-          await controller.initialize();
+          await controller.initializeWithPermit(testPermit);
           controller.setCaptionOffset(const Duration(milliseconds: -100));
           expect(controller.value.position, Duration.zero);
           expect(controller.value.caption.text, '');
@@ -1318,7 +1352,7 @@ void main() {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(controller.closedCaptionFile, null);
 
         await controller.setClosedCaptionFile(_loadClosedCaption());
@@ -1335,7 +1369,7 @@ void main() {
         );
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(
           (await controller.closedCaptionFile)!.captions,
           (await _loadClosedCaption()).captions,
@@ -1352,7 +1386,7 @@ void main() {
         );
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         // Seek to exact start times - should find the caption
         await controller.seekTo(const Duration(milliseconds: 100));
@@ -1400,7 +1434,7 @@ void main() {
         );
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         // Seek to exact end times - should still find the caption
         await controller.seekTo(const Duration(milliseconds: 200));
@@ -1467,7 +1501,7 @@ void main() {
         );
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         // Test gaps between captions where no caption should be found
         // Gap before first caption
@@ -1519,7 +1553,7 @@ void main() {
         );
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         // Before caption
         await controller.seekTo(const Duration(milliseconds: 99));
@@ -1571,7 +1605,7 @@ void main() {
         );
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
 
         // In first caption only
         await controller.seekTo(const Duration(milliseconds: 100));
@@ -1613,7 +1647,7 @@ void main() {
       testWidgets('playing completed', (WidgetTester tester) async {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         const nonzeroDuration = Duration(milliseconds: 100);
         controller.value = controller.value.copyWith(duration: nonzeroDuration);
         expect(controller.value.isPlaying, isFalse);
@@ -1634,7 +1668,7 @@ void main() {
 
       testWidgets('playback status', (WidgetTester tester) async {
         final controller = VideoPlayerController.network('https://.0.0.1');
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(controller.value.isPlaying, isFalse);
         final StreamController<VideoEvent> fakeVideoEventStream =
             fakeVideoPlayerPlatform.streams[controller.playerId]!;
@@ -1662,7 +1696,7 @@ void main() {
       testWidgets('buffering status', (WidgetTester tester) async {
         final controller = VideoPlayerController.networkUrl(_localhostUri);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(controller.value.isBuffering, false);
         expect(controller.value.buffered, isEmpty);
         final StreamController<VideoEvent> fakeVideoEventStream =
@@ -1705,7 +1739,7 @@ void main() {
         videoPlayerOptions: VideoPlayerOptions(),
       );
 
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
 
       const updatesInterval = Duration(milliseconds: 100);
 
@@ -1950,8 +1984,16 @@ void main() {
         );
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         expect(controller.videoPlayerOptions!.mixWithOthers, true);
+        // Patched: the choice travels inside the permitted create message.
+        final VideoCreationOptions sent =
+            fakeVideoPlayerPlatform.creationOptions.single;
+        expect(sent.videoPlayerOptions!.mixWithOthers, true);
+        expect(
+          fakeVideoPlayerPlatform.calls,
+          isNot(contains('setMixWithOthers')),
+        );
       });
 
       test('true allowBackgroundPlayback continues playback', () async {
@@ -1961,7 +2003,7 @@ void main() {
         );
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         await controller.play();
         verifyPlayStateRespondsToLifecycle(
           controller,
@@ -1976,7 +2018,7 @@ void main() {
         );
         addTearDown(controller.dispose);
 
-        await controller.initialize();
+        await controller.initializeWithPermit(testPermit);
         await controller.play();
         verifyPlayStateRespondsToLifecycle(
           controller,
@@ -2008,7 +2050,7 @@ void main() {
       );
       addTearDown(controller.dispose);
 
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
 
       final StreamController<VideoEvent> fakeVideoEventStream =
           fakeVideoPlayerPlatform.streams[controller.playerId]!;
@@ -2036,7 +2078,7 @@ void main() {
       );
       addTearDown(controller.dispose);
 
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
 
       final StreamController<VideoEvent> fakeVideoEventStream =
           fakeVideoPlayerPlatform.streams[controller.playerId]!;
@@ -2077,7 +2119,7 @@ void main() {
       );
       addTearDown(controller.dispose);
 
-      await controller.initialize();
+      await controller.initializeWithPermit(testPermit);
 
       bool currentIsCompleted = controller.value.isCompleted;
 
@@ -2110,6 +2152,7 @@ class FakeVideoPlayerPlatform extends VideoPlayerPlatform {
   List<String> calls = <String>[];
   List<DataSource> dataSources = <DataSource>[];
   List<VideoViewType> viewTypes = <VideoViewType>[];
+  List<VideoCreationOptions> creationOptions = <VideoCreationOptions>[];
   final Map<int, StreamController<VideoEvent>> streams =
       <int, StreamController<VideoEvent>>{};
   bool forceInitError = false;
@@ -2166,6 +2209,7 @@ class FakeVideoPlayerPlatform extends VideoPlayerPlatform {
     }
     dataSources.add(options.dataSource);
     viewTypes.add(options.viewType);
+    creationOptions.add(options);
     return nextPlayerId++;
   }
 

@@ -1603,7 +1603,6 @@
 "d29326d643657e34":"Akor baru berbunyi pada ketukan 1.",
 "be64422c973ceb51":"Tes Level 1",
 "5c9dfa1796123032":"Setiap percobaan memakai materi baru, dan kamu bisa mengambil bagian-bagiannya pada sesi terpisah.",
-"f3f817de716fdef4":"Untuk bagian yang belum lulus, ulangi pos pemeriksaan modulnya, lalu ambil ulang hanya bagian itu.",
 "bae2730839e8cedb":"Genjrengan turun dan naik",
 "0c1ee562d195c86c":"Offbeat dan keheningan terencana",
 "806c3d2cff3ad45f":"6/8 punya enam not seperdelapan dalam satu birama, dirasakan sebagai dua ketukan besar: 1-2-3 4-5-6.",
@@ -1617,7 +1616,6 @@
 "99e5e1ed04e1122f":"Tanya dan jawab",
 "fda1f3098b675659":"Sisakan jeda di akhir jawabanmu. Jeda membuat frasa berakhir dengan jelas.",
 "735872ad40690d4e":"Nada lain: di luar kumpulan.",
-"83755b34e3b5c930":"Pos pemeriksaan ini punya dua bagian. Setiap bagian harus lolos sendiri-sendiri; bagian yang sudah lolos tetap tersimpan.",
 "bea88b65375eebf1":"Teruslah bermain setelah tergelincir. Lihat satu birama ke depan, bukan ke tanganmu.",
 "d0353d6ca2c30d2f":"Cari tempat yang lebih tenang dan jaga ponsel kira-kira sejauh satu lengan.",
 "10161f9a8b80dbae":"Tes Level 2",
@@ -2280,6 +2278,7 @@
 "33aa8683734f39bd":"Kemajuan tidak dapat disalin. Coba lagi.",
 "299e189ec2b5364d":"Daftar latihan pendengaran yang terasa sulit bagimu ditulis oleh versi aplikasi yang lebih baru. Versi ini tidak menampilkannya dan tidak menambahkan hasil baru ke dalamnya. Daftar ini terpisah dari kemajuan pelajaranmu.",
 "d8045a700277bec5":"Daftar latihan pendengaran yang terasa sulit bagimu tidak dapat dibaca, jadi daftar ini dimulai lagi dari awal. File yang rusak tetap berada di perangkat ini. Daftar ini terpisah dari kemajuan pelajaranmu.",
-"b97f87ce3c5c40da":"Catatan target mingguanmu tidak dapat dibaca, jadi target dan runtutan dimulai lagi dari awal. File yang rusak tetap berada di perangkat ini."
+"b97f87ce3c5c40da":"Catatan target mingguanmu tidak dapat dibaca, jadi target dan runtutan dimulai lagi dari awal. File yang rusak tetap berada di perangkat ini.",
+"778598f5abcef84d":"Pos pemeriksaan ini punya dua bagian. Setiap bagian harus lolos sendiri-sendiri."
 }
 }

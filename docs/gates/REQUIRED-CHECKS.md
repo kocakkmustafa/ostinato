@@ -1,6 +1,7 @@
 # Required checks, one by one (O2-016 · OST-256c, YENİ-45)
 
-Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `abc338f0`. For each CI check: what its name suggests, what it proves, and the gap between the two. Nothing here changes a gate.
+Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `abc338f0`. For each CI check: what its name suggests, what it proves, and the gap between the two. Nothing here changes a gate. Updated the same day by O2-016-GA (founder's decision
+2026-12-22): Rust floor, two Python test files, the XCTest line and the Kotlin count.
 
 **How sure is the "required" column?** The list lives in the GitHub ruleset, not in a repo. It is the last recorded reading (2026-12-16: 9 names for the app, 12 for core) and was not read again for this document. The 12 core names are derived: the 17 visible names minus the five recorded as missing on 2026-12-11.
 
@@ -11,15 +12,15 @@ Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `ab
 | `gates` | yes | all gates | the five parts below all ended in `success` (skipped or cancelled is red) | proves nothing itself; the parts are not required by name and do not need to be |
 | `gates-static` | through `gates` | static analysis | guitar pack integrity, curriculum lint, lesson sources, message ids, privacy manifest, `dart analyze` of two packages, `flutter analyze` | the new-lesson evidence step runs only on a PR |
 | `gates-surface` | through `gates` | UI | promise, retention, language and network wording rules; reads files only | renders no screen |
-| `gates-packages` | through `gates` | all packages | tests and coverage floors of `ostinato_audio` and `ostinato_posture` | the patched `third_party/video_player_permit` packages have their own tests; no job runs them |
+| `gates-packages` | through `gates` | all packages | tests and coverage floors of `ostinato_audio` and `ostinato_posture` | the patched `third_party/video_player_permit` packages have their own tests; no job runs them. Run by hand 2026-12-22 (O2-016-T1; commands in that folder's `NOTICE.md`): Dart 258 passed, 1 web-only skipped (`flutter test`: `video_player` 116, `_android` 65, `_avfoundation` 39, `_platform_interface` 38), `flutter analyze` clean; Android 130 of 130 (`./gradlew :video_player_android:testDebugUnitTest`); iOS 91 of 91, 1 disabled by upstream (`RunnerTests` of the package example, simulator) |
 | `gates-app` | through `gates` | the app works | every `test/**/*_test.dart`, in 6 shards, on a Linux host | no device, camera, microphone or store |
 | `gates-coverage` | through `gates` | all code is covered | Dart line floors for the app; 80 % of changed Dart lines on a PR | Dart only: Kotlin, Swift, Python and Rust are not counted |
-| `gates-py` | yes | Python tests | the `py` set of `tools/run_gates.sh` | three Python test files are in no set (see "Work no check runs"). A device-result gate without a result prints "KANIT BEKLİYOR" and the job stays green |
-| `android-release-build` | yes | a store-ready build | the release code path builds; 16 KB pages and symbols of the Rust library, no camera in the merged manifest, size budget, 111 Kotlin unit tests | debug-signed on purpose; no emulator or instrumented test |
+| `gates-py` | yes | Python tests | the `py` set of `tools/run_gates.sh` | one Python test file is in no set (see "Work no check runs"). A device-result gate without a result prints "KANIT BEKLİYOR" and the job stays green |
+| `android-release-build` | yes | a store-ready build | the release code path builds; 16 KB pages and symbols of the Rust library, no camera in the merged manifest, size budget, 118 Kotlin unit tests | debug-signed on purpose; no emulator or instrumented test |
 | `ios-release-build` | yes | a store-ready build | the release code path builds unsigned; symbols of the Rust framework, size budget | runs no test: `ios/RunnerTests` is not run by any job |
 | `rust-r0` | yes | a trial from phase R0 | `rust-r0-check` and `rust-r0-cov` both succeeded | the name is historic: this crate now ships and answers the ear review schedule |
 | `rust-r0-check` | through `rust-r0` | Rust check | fmt, clippy, all workspace tests, `cargo deny`, Dart bridge smoke and parity tests | the platform difference report fails on structure, not on numbers |
-| `rust-r0-cov` | through `rust-r0` | Rust coverage | 90 % line coverage of `ostinato_parity`, the **test helper** crate | says nothing about the shipped crate `ostinato_native` (next section) |
+| `rust-r0-cov` | through `rust-r0` | Rust coverage | 90 % line coverage of `ostinato_parity` (test helper) and, from the same run, of the shipped crate `ostinato_native`: 95 % of all hand-written code, 98 % of `api` + `srs` | the floor is a total: one small untested file can hide in it. First run on Linux is the PR of O2-016-GA |
 | `licenses` | yes | licences are fine | policy, SBOM and NOTICE agree with the committed files and lock hashes | does not resolve dependencies again |
 | `osv` | yes | no vulnerability | no known advisory for the versions in the lock files and the SBOM | only published advisories; runs weekly without a code change too |
 | `gitleaks` | yes | no secret | no rule match in the full git history | rule-based; one narrow, tested exemption |
@@ -43,14 +44,14 @@ Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `ab
 
 ## Rust coverage: `ostinato_parity` next to `ostinato_native`
 
-Measured 2026-12-22 on macOS arm64 with Rust 1.100.1 and `cargo-llvm-cov` 0.9.2 (the CI versions). CI runs on Linux and may differ by a few lines. The third and fourth rows include the three tests added with this document (before them: 3037 / 3141 = 96.69 %).
+Measured 2026-12-22 on macOS arm64 with Rust 1.100.1 and `cargo-llvm-cov` 0.9.2 (the CI versions). CI runs on Linux and may differ by a few lines. The first, third and fourth rows were measured again the same day after O2-084 and O2-085 (O2-016-GA); the second row is the earlier reading.
 
 | What | Lines | Coverage |
 |---|---|---|
 | `ostinato_parity`, the exact CI command (floor 90 %) | 303 / 315 | **96.19 %** |
 | `ostinato_native`, as the tool prints it with `--workspace` or `-p ostinato_native` | 1171 / 4164 | 28.12 % |
-| `ostinato_native`, hand-written code, all Rust tests | 3051 / 3141 | **97.13 %** |
-| `ostinato_native`, hand-written code, only the crate's own tests | 491 / 3141 | 15.63 % |
+| `ostinato_native`, hand-written code, all Rust tests | 3091 / 3181 | **97.17 %** |
+| `ostinato_native`, hand-written code, only the crate's own tests | 523 / 3181 | 16.44 % |
 | `frb_generated.rs` (generated bridge) | 0 / 264 | 0 % in Rust; used only through the Dart bridge tests |
 
 **Why the tool prints 28 %.** The parity tests compile `rust/src/**` through `#[path]`. The tool reports that copy as `parity/tests/../../src/…` and hides it by default because the path contains `tests/`. The DSP, practice and weekly-goal files then look untested although the golden-vector tests run them. The third row adds both copies together per source line and leaves out inline test code and the generated file. The first two rows use the tool's own line count, so their totals are not comparable with the third.
@@ -59,14 +60,14 @@ Measured 2026-12-22 on macOS arm64 with Rust 1.100.1 and `cargo-llvm-cov` 0.9.2 
 |---|---|---|
 | `api` (bridge functions) | 19 / 19 = 100 % | own tests |
 | `srs` (review schedule) | 189 / 189 = 100 % | own tests |
-| `sync` | 46 / 46 = 100 % | own tests |
+| `sync` | 86 / 86 = 100 % | own tests and parity tests |
 | `drill` | 237 / 244 = 97.13 % | own tests |
 | `dsp` | 1378 / 1446 = 95.30 % | parity tests only |
 | `practice` | 946 / 959 = 98.64 % | parity tests only |
 | `retention` | 236 / 238 = 99.16 % | parity tests only |
 
 What this means:
-- The shipped crate is well covered today, but no check would notice if that changed. 90 % on `ostinato_parity` is not evidence for it.
+- The shipped crate is well covered today, and `rust-r0-cov` now holds it: `tools/check_rust_native_coverage.py`, 95 % for all hand-written code and 98 % for `api` + `srs`. The margin is for the Linux run; raise the floors to the CI numbers after the first run. 90 % on `ostinato_parity` is not evidence for the shipped crate.
 - Of these modules the app uses `api` and `srs` (the ear review schedule). The others are not opened to Dart yet.
 - Before this task no Rust test converted the grades 2 (hard) and 4 (easy) from the number the bridge sends. Swapping them would have stayed green. The app sends only 1 and 3 today, so no user was affected. `rating_from_u8_maps_every_grade_and_rejects_the_rest` now pins them.
 - The remaining uncovered lines are mostly error texts, simple getters and guard branches.
@@ -74,21 +75,20 @@ What this means:
 To repeat the numbers:
 ```sh
 cd rust
+cargo llvm-cov clean --locked --workspace
 cargo llvm-cov --locked --workspace --no-report
 cargo llvm-cov report -p ostinato_parity --summary-only
 cargo llvm-cov report --no-default-ignore-filename-regex --lcov --output-path target/native.lcov
-# then add up the DA: lines of rust/src/x.rs and rust/parity/tests/../../src/x.rs per source line
+python3 ../tools/check_rust_native_coverage.py target/native.lcov   # adds up both copies per source line
 ```
 
 ## Work no check runs
 
 | Missing work | State on 2026-12-22 | Row that owns it |
 |---|---|---|
-| Coverage floor for `ostinato_native` | measured above, no gate | O2-016 gate request |
-| `tools/test_guitar_techs_corpus.py`, `tools/test_l10n_course_split.py` | green by hand (6 and 7 tests) | O2-016 gate request |
-| `tool/test_de_gtr_b_h.py` | **red by hand**, 1 of 2: message `614caf35b26e2d63` in the German guitar catalog spells the chord B without the "B = H" note | content owner decides: add the note, or let the rule skip chord lists |
+| `tool/test_de_gtr_b_h.py` | green by hand, 2 of 2 (it was red earlier that day); still in no set | gate request, not part of the decision for O2-016-GA |
 | `integration_test/` (3 files) on a device | the same test bodies run without a device in `gates-app` (`test/integration_host/`); no device result committed | device result, H1 |
-| `ios/RunnerTests` | no result committed; the checker only tests itself; hand-over script `tools/h1_xctest_run.sh` | device result, H1 |
+| `ios/RunnerTests` | no result committed; `gates-py` shows it as its own waiting line; hand-over script `tools/h1_xctest_run.sh` | device result, H1 |
 | Tests of the patched video player packages | not run here | open |
 | Core: five offline Python tests of `tools/harvest_rig` and `tools/local_supabase/run_local_suite_test.sh` | green by hand | core request |
 | Core: `test_rig.py`, `test_analyze_d2.py`, `test_measures_frames.py` | not run here (need `cv2` or `numpy`) | core request |
