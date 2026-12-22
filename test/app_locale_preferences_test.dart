@@ -470,7 +470,8 @@ void main() {
     // O2-087-T2 adds 3 (ear list newer / damaged, weekly goal damaged): 11814 + 3 = 11817.
     // O2-092-T2: 19 new pairs, no part-by-part wording: 11817 + 19 = 11836; the prune takes out 17 old ones: 11836 - 17 = 11819.
     // O2-085-T2 adds 7 (one best run, or highs with a label each): 11819 + 7 = 11826.
-    expect(appMessageIds, hasLength(11826));
+    // O2-076: two mirror rehearsals add 4 pairs, one m08-05 line is replaced: 11826 + 4 + 1 - 1 = 11830.
+    expect(appMessageIds, hasLength(11830));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

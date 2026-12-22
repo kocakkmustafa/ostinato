@@ -18,8 +18,8 @@ import 'reference_listen.dart';
 /// A mirror camera per opening; null = the device front camera.
 typedef MirrorCameraFactory = MirrorCamera Function();
 
-/// OST-074 step A: the optional mirror rehearsal of a measured lesson (the
-/// strumming lessons), shown on the practice screen only while no run is
+/// OST-074 step A: the optional mirror rehearsal of a measured lesson
+/// ([v1MirrorRehearsals]), shown on the practice screen only while no run is
 /// starting, running or paused. The stage embeds the same screen, so both
 /// show this one card (O2-064). The mirror is its own route: it covers Play,
 /// reads no frame, records nothing and opens no result. The camera opens only
@@ -82,9 +82,7 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
         title: widget.screen.lesson.title.of(context),
         holdSeconds: rehearsal.holdSeconds,
         camera: micClosed ? widget.screen.mirrorCamera : _NoCamera.new,
-        liveLine: switch (rehearsal.focus) {
-          MirrorFocus.strummingHand => CameraLessonCopy.rehearsalLiveStrumming,
-        },
+        liveLine: rehearsal.focus.liveLine,
         timeUpLine: CameraLessonCopy.rehearsalTimeUp,
         deniedLine: CameraLessonCopy.rehearsalDenied,
         unavailableLine: CameraLessonCopy.rehearsalUnavailable,
@@ -106,9 +104,7 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
         widget.busy()) {
       return const SizedBox.shrink();
     }
-    final intro = switch (rehearsal.focus) {
-      MirrorFocus.strummingHand => CameraLessonCopy.rehearsalStrumming,
-    };
+    final intro = rehearsal.focus.intro;
     return Padding(
       padding: const EdgeInsets.only(top: OstinatoSpace.md),
       child: GlassCard(

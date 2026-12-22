@@ -73,7 +73,7 @@ abstract final class CameraLessonCopy {
     'Ayna açık · ellerini kontrol listesiyle karşılaştır.',
   );
 
-  // The strumming lessons' optional mirror rehearsal (measured lessons).
+  // The optional mirror rehearsal of the measured lessons.
   static const UiCopy rehearsalStrumming = (
     'Before you play, you can open the camera mirror for {v0} seconds and watch your strumming hand: it stays loose and keeps moving down and up. The camera asks for permission when you open it. The mirror gives no hint and no score. The image is processed on this device.',
     'Çalmadan önce kamera aynasını {v0} saniye açıp vuruş yapan elini izleyebilirsin: el gevşek kalır, aşağı yukarı gitmeyi sürdürür. Kamera, aynayı açtığında izin ister. Ayna ipucu da puan da vermez. Görüntü bu cihazda işlenir.',
@@ -81,6 +81,23 @@ abstract final class CameraLessonCopy {
   static const UiCopy rehearsalLiveStrumming = (
     'Mirror on · watch your strumming hand.',
     'Ayna açık · vuruş yapan elini izle.',
+  );
+  // The same card on "Keep fingers close" and "Thumb and three fingers".
+  static const UiCopy rehearsalFretting = (
+    'Before you play, you can open the camera mirror for {v0} seconds, try 1-2-3-4 slowly and watch your fretting hand: unused fingertips stay close to the strings. The camera asks for permission when you open it. The mirror gives no hint and no score. The image is processed on this device.',
+    'Çalmadan önce kamera aynasını {v0} saniye açıp 1-2-3-4’ü yavaşça deneyerek perdeye basan elini izleyebilirsin: kullanmadığın parmak uçları tellere yakın kalır. Kamera, aynayı açtığında izin ister. Ayna ipucu da puan da vermez. Görüntü bu cihazda işlenir.',
+  );
+  static const UiCopy rehearsalLiveFretting = (
+    'Mirror on · watch your fretting hand.',
+    'Ayna açık · perdeye basan elini izle.',
+  );
+  static const UiCopy rehearsalPlucking = (
+    'Before you play, you can open the camera mirror for {v0} seconds and watch your plucking hand: the thumb rests on its bass string before it plucks, and the hand stays still. The camera asks for permission when you open it. The mirror gives no hint and no score. The image is processed on this device.',
+    'Çalmadan önce kamera aynasını {v0} saniye açıp telleri çeken elini izleyebilirsin: başparmak, çekmeden önce bas teline yerleşir; el yerinde kalır. Kamera, aynayı açtığında izin ister. Ayna ipucu da puan da vermez. Görüntü bu cihazda işlenir.',
+  );
+  static const UiCopy rehearsalLivePlucking = (
+    'Mirror on · watch your plucking hand.',
+    'Ayna açık · telleri çeken elini izle.',
   );
   // The rehearsal has no checklist: its own end-of-time and failure lines.
   static const UiCopy rehearsalTimeUp = (
@@ -120,6 +137,10 @@ abstract final class CameraLessonCopy {
     mirrorLive,
     rehearsalStrumming,
     rehearsalLiveStrumming,
+    rehearsalFretting,
+    rehearsalLiveFretting,
+    rehearsalPlucking,
+    rehearsalLivePlucking,
     rehearsalTimeUp,
     rehearsalDenied,
     rehearsalUnavailable,
