@@ -1,0 +1,46 @@
+# O2-088 and O2-089 · How the phone syncs lesson progress
+
+2026-12-22 · Built, switched off (`ostinatoProgressSyncAvailable = false`). Record fields: `O2-086-D-record-fields.md`. Service: core `docs/sync/O2-082-D-progress-table-and-service.md`.
+
+## The three rules everything follows
+1. **There is no second copy of progress.** The three files of the account are the only truth. What still has to be sent is worked out by comparing them with what the server last said, never kept as a list of old requests. A crash, a cut connection or a killed app therefore cannot lose or repeat anything, and there is no stored request that could go out under another account.
+2. **A pass always reads before it writes.** The server replaces a record, it does not merge. So every pass pulls all records, merges them into the files, and only then sends what differs, on the version tag it has just read. If another phone writes in between, the server answers `conflict` with its record; that is merged and sent once more.
+3. **Doubt is asked, not decided.** Where the merge would drop work that never reached the account, both sides stay and the settings card asks.
+
+## Writing
+Every change of the three files goes through the write queue of the account's folder (`AccountDataOperations`). `V1PracticeProgressStore`, `V1LessonCheckStore` and `TestFlowStore` write one result; `AccountProgress` (`lib/app/sync/account_progress.dart`) writes everything else: merges, resets, guest work. All of them take a row's deletion number from the header of the practice file. Order of a change over several files: practice file (header) first, so a row that a crash leaves behind is below the header's number and is not used.
+
+`v1_progress_sync.v1.json` beside them holds only what syncing needs: on or off, the last success, a short print of each record the server last confirmed, lessons that wait for an answer, records the server refused. Losing it costs no progress; syncing is then off.
+
+## Deletion number
+| Situation | What happens |
+|---|---|
+| Row without a number, server has no record or number 0 | Becomes 0, but only when the server has confirmed it. |
+| Row without a number, server is above 0 | Not sent, not dropped. The card asks: add to the account, or use the account's version. |
+| Reset while syncing is on | Every lesson the phone or the server has: number + 1, deleted. Already deleted: nothing is written. |
+| Reset while syncing is on, before the first full pull | Rows are cleared; the next pull turns it into number + 1. |
+| Reset while syncing is off | Only this phone, as the text says. "Reset pending" is kept. If the account then holds progress when syncing is turned on, the card asks: delete it there too, or keep it. |
+| First run, check or part after a deletion | Number + 1, not deleted. |
+| Another phone deleted, and this phone has work that never reached the account | Work stays and the card asks, as in row 2. Without such work the deletion applies. |
+
+Known limit: work of another phone that reached the account after a reset, but before that reset did, is deleted with it. The reset says "on all your phones".
+
+## Guest work
+It joins an account only after a button and a confirmation, with the number that is current then. The guest files stay. The card offers it again only when they have changed.
+
+## Answers of the service
+| Answer | The phone |
+|---|---|
+| no answer, 429, 503 | keeps everything, tries again after 30 s, 1, 2, 4 ... 60 minutes, and when the app comes to the front |
+| 400 | sends the operations one by one; the refused one is set aside |
+| 401 | waits for a new sign-in |
+| 403 `age_required` | says that the age is missing; asks again when the app comes to the front |
+| 403 `sync_closed` | says that syncing is not open for this account; asks again after a day |
+| 409 | stops; the account has changed |
+| 413 | halves the request; a single operation is set aside |
+| `refused` | set aside until the record changes or the app knows a newer format |
+
+A record in a format this app does not know is left alone: nothing of that lesson is merged or sent, except a deletion.
+
+## Account change
+Before every request and after every answer the phone checks that the same verified sign-in is still there. If not, the pass ends; its answer is not used. `expectedUserId` is the second lock, on the server.
