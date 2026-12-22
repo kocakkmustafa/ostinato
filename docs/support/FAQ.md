@@ -44,11 +44,11 @@ Source: `lib/app/course_access.dart:15-18` (free stage `s1` per course), `:25-33
 
 ## 5. How do I restore a purchase?
 
-**EN.** Open the membership page and tap "Restore purchases". Sign in first with the account you want the membership on: the app asks you to sign in or create an account before it restores.
+**EN.** Open the membership page and tap "Restore purchases". Sign in first with the account you want the membership on: the app asks you to sign in or create an account before it restores. If you deleted the account you bought the membership with, the app may say that this membership is not linked to your account yet: the same button moves it to the account you are signed in with now.
 
-**TR.** Üyelik sayfasını aç ve "Satın almaları geri yükle"ye dokun. Önce üyeliğin olmasını istediğin hesapla giriş yap: geri yüklemeden önce giriş yapmanı ya da hesap oluşturmanı ister.
+**TR.** Üyelik sayfasını aç ve "Satın almaları geri yükle"ye dokun. Önce üyeliğin olmasını istediğin hesapla giriş yap: geri yüklemeden önce giriş yapmanı ya da hesap oluşturmanı ister. Üyeliği satın aldığın hesabı sildiysen uygulama, bu üyeliğin henüz hesabına bağlı olmadığını söyleyebilir: aynı düğme onu şu an giriş yaptığın hesaba taşır.
 
-Source: `lib/app/ostinato_membership_page.dart:503-515` (`_restore`, sign-in first), `:687-688` (button). Label text comes from Core (`MotionAccountString.restorePurchases`, Turkish at `core:motion_account_localizations.dart:1427`).
+Source: `lib/app/ostinato_membership_page.dart` (`_restore`, sign-in first; the button is at the end of the plan list), `lib/app/membership_copy.dart` (`restoreRequired`, server answer 409 `purchase_restore_required`). Label text comes from Core (`MotionAccountString.restorePurchases`, Turkish at `core:motion_account_localizations.dart:1427`).
 
 ## 6. How do I cancel my subscription?
 

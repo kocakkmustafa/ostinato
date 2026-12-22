@@ -35,7 +35,7 @@ import 'package:flutter_test/flutter_test.dart';
 // kalır) ve core#92 (`supabase_flutter` 2.18.5; uygulamanın kendi satırı da
 // aynı değişiklikte taşınır); core#87-#89 yalnız geliştirme bağımlılığı,
 // aradakiler ve core#96 sunucu, araç ve belge; önceki pin 8e1e3d3.
-// O2-052-R: silinen hesabın aboneliği yalnız "Satın alımları geri yükle" ile
+// O2-052-R: silinen hesabın aboneliği yalnız "Satın almaları geri yükle" ile
 // taşınır (motion_entitlements) ve core#98 (motion_account metinleri);
 // aradakiler sunucu, araç ve belge; önceki pin 6f3ccde.
 const String _corePin = '514102a23b93b1621570201ff9ac7f9a112c507b';

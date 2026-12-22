@@ -65,6 +65,10 @@ class MembershipPurchaseHub {
   /// The account that pressed "Restore purchases" and until when a restored
   /// purchase answers it; no end while the store call is running.
   ({String userId, DateTime? until})? _restoreAsked;
+
+  /// The account whose purchase waits for "Restore purchases". The refusal
+  /// often arrives at launch, before any page listens (O2-052).
+  String? _restoreRequiredFor;
   final _outcomes = StreamController<MembershipPurchaseOutcome>.broadcast();
   StreamSubscription<StorePurchaseUpdate>? _subscription;
   bool _disposed = false;
@@ -72,6 +76,12 @@ class MembershipPurchaseHub {
   /// Every store update after the hub handled it. Broadcast: nobody listening
   /// (page closed) loses only the screen message, never the purchase.
   Stream<MembershipPurchaseOutcome> get outcomes => _outcomes.stream;
+
+  /// True while the signed-in account has a purchase that moves only with
+  /// "Restore purchases". Kept in memory, so a page opened later can say it.
+  bool get restoreRequired =>
+      _restoreRequiredFor != null &&
+      _restoreRequiredFor == account.currentUser?.id;
 
   /// Starts the single store listener. Calling it again does nothing.
   void start() {
@@ -121,6 +131,7 @@ class MembershipPurchaseHub {
       _emit(MembershipPurchaseOutcome(update));
       return;
     }
+    final userId = account.currentUser?.id;
     try {
       final result = await _coordinator.verifyAndComplete(
         update,
@@ -128,15 +139,20 @@ class MembershipPurchaseHub {
       );
       // The server verified a purchase or restore: whatever the membership
       // cache remembered is out of date, so the next read asks the server.
-      if (result != null) account.invalidateMembershipCache();
+      if (result != null) {
+        account.invalidateMembershipCache();
+        if (_restoreRequiredFor == userId) _restoreRequiredFor = null;
+      }
       _emit(MembershipPurchaseOutcome(update, verified: result));
     } on MotionPurchaseAccountConflict {
       // OST-189: the purchase belongs to another account. Not a generic
       // failure, never access; nothing is cached. The cache is still dropped
       // so a remembered answer cannot outlive the check.
       account.invalidateMembershipCache();
+      if (_restoreRequiredFor == userId) _restoreRequiredFor = null;
       _emit(MembershipPurchaseOutcome(update, conflict: true));
     } on MotionPurchaseRestoreRequired {
+      _restoreRequiredFor = userId;
       account.invalidateMembershipCache();
       _emit(MembershipPurchaseOutcome(update, restoreRequired: true));
     } catch (_) {

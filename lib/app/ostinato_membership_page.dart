@@ -300,6 +300,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         setState(() {
           _consentRequired = true;
           _offers = const [];
+          _restoreRequired = _hub.restoreRequired;
         });
         _resumeAfterLoad = true;
         return;
@@ -318,6 +319,8 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       setState(() {
         _active = status.active;
         if (!status.active) _validUntil = null;
+        // The store may have asked before this page was open.
+        _restoreRequired = !status.active && _hub.restoreRequired;
         _offers = [
           for (final o in offers)
             if (!isMotionPlusOffer(o)) o,
@@ -510,6 +513,8 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       setState(() {
         _busy = false;
         _message = MotionAccountString.purchaseStartFailed;
+        // The store refuses a plan it already holds: name the way out.
+        _restoreRequired = _hub.restoreRequired;
       });
     }
   }
@@ -572,6 +577,8 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         _message = update.kind == StorePurchaseKind.canceled
             ? MotionAccountString.purchaseCanceled
             : MotionAccountString.storePurchaseFailed;
+        _restoreRequired =
+            update.kind == StorePurchaseKind.failed && _hub.restoreRequired;
       });
       return;
     }
@@ -661,7 +668,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
           padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
           children: [
             if (_busy) const OstinatoBusyBar(),
-            if (_restoreRequired) ...[
+            if (_restoreRequired && !_active) ...[
               const SizedBox(height: OstinatoSpace.md),
               Semantics(
                 liveRegion: true,
@@ -669,9 +676,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
                   uiText(
                     context,
                     MembershipCopy.restoreRequired,
-                    values: {
-                      'v0': _text(MotionAccountString.restorePurchases),
-                    },
+                    values: {'v0': _text(MotionAccountString.restorePurchases)},
                   ),
                   key: const Key('ostinato-membership-restore-required'),
                 ),

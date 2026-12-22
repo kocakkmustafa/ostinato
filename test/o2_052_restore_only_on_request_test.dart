@@ -60,6 +60,7 @@ class _Store implements PurchaseAdapter {
   List<StorePurchaseUpdate> onRestore = const [];
   Completer<void>? restoreGate;
   Object? restoreError;
+  Object? purchaseError;
 
   @override
   Stream<StorePurchaseUpdate> get updates => controller.stream;
@@ -74,7 +75,10 @@ class _Store implements PurchaseAdapter {
         ),
       ];
   @override
-  Future<void> startPurchase(StoreProductRef offer) async {}
+  Future<void> startPurchase(StoreProductRef offer) async {
+    if (purchaseError case final error?) throw error;
+  }
+
   @override
   Future<void> restore() async {
     onRestore.forEach(controller.add);
@@ -91,10 +95,12 @@ class _Store implements PurchaseAdapter {
 /// only when the request says the person asked for it.
 class _Server implements ServerAdapter {
   final asked = <bool?>[];
+  bool conflict = false;
 
   @override
   Future<EntitlementStatus?> verify(StorePurchaseEvidence evidence) async {
     asked.add(evidence.restoreRequested);
+    if (conflict) throw const MotionPurchaseAccountConflict();
     if (evidence.restoreRequested == false) {
       throw const MotionPurchaseRestoreRequired();
     }
@@ -111,6 +117,7 @@ class _Server implements ServerAdapter {
 }
 
 class _Account extends MotionAccountClient {
+  bool active = false;
   _Account(SupabaseClient client)
     : super(
         supabase: client,
@@ -119,11 +126,15 @@ class _Account extends MotionAccountClient {
       );
 
   @override
-  Future<bool> hasActiveMembership() async => false;
+  Future<bool> hasActiveMembership() async => active;
 
   @override
   Future<MotionMembershipStatus> membershipStatus() async =>
-      const MotionMembershipStatus(active: false, anyActive: false);
+      MotionMembershipStatus(active: active, anyActive: active);
+
+  @override
+  Future<MotionMembershipStatus> refreshMembershipStatus() async =>
+      membershipStatus();
 
   @override
   Future<MotionAgeStatus> ageStatus() async => const MotionAgeStatus(
@@ -257,6 +268,27 @@ void main() {
       expect(server.asked, [false]);
     });
 
+    test('the refusal is remembered for its account until a restore', () async {
+      expect(hub.restoreRequired, isFalse);
+      await deliver(_event(StorePurchaseKind.purchased));
+      expect(hub.restoreRequired, isTrue);
+      await client.auth.setInitialSession(_session(_otherUserId));
+      expect(hub.restoreRequired, isFalse);
+      await client.auth.setInitialSession(_session());
+      expect(hub.restoreRequired, isTrue);
+      await hub.restore();
+      expect(hub.restoreRequired, isTrue, reason: 'nothing was restored yet');
+      await deliver(_event(StorePurchaseKind.restored));
+      expect(hub.restoreRequired, isFalse);
+    });
+
+    test('a purchase of another living account ends the request', () async {
+      await deliver(_event(StorePurchaseKind.purchased));
+      server.conflict = true;
+      await deliver(_event(StorePurchaseKind.purchased));
+      expect(hub.restoreRequired, isFalse);
+    });
+
     test('signed out, the button marks nothing', () async {
       final guest = await _client(signedIn: false);
       final guestHub = MembershipPurchaseHub(
@@ -289,6 +321,8 @@ void main() {
     WidgetTester t, {
     String tag = 'en',
     double textScale = 1,
+    StorePurchaseUpdate? early,
+    bool active = false,
   }) async {
     t.view.physicalSize = const Size(390, 6000);
     t.view.devicePixelRatio = 1;
@@ -296,6 +330,18 @@ void main() {
     final client = await _client();
     final store = _Store();
     final server = _Server();
+    final account = _Account(client)..active = active;
+    // The app root's hub: it listens from launch, before the page opens.
+    final hub = MembershipPurchaseHub(
+      account: account,
+      store: store,
+      server: server,
+    )..start();
+    if (early != null) {
+      store.controller.add(early);
+      await t.pump();
+      expect(server.asked, [false]);
+    }
     final locale = ostinatoSupportedLocales.firstWhere(
       (l) => canonicalLanguageTag(l) == tag,
     );
@@ -311,16 +357,13 @@ void main() {
           ).copyWith(textScaler: TextScaler.linear(textScale)),
           child: child!,
         ),
-        home: OstinatoMembershipPage(
-          account: _Account(client),
-          purchaseAdapter: store,
-          serverAdapter: server,
-        ),
+        home: OstinatoMembershipPage(account: account, purchaseHub: hub),
       ),
     );
     await t.pumpAndSettle();
     addTearDown(() async {
       await t.pumpWidget(const MaterialApp(home: SizedBox()));
+      hub.dispose();
       unawaited(client.dispose());
       unawaited(store.controller.close());
     });
@@ -343,6 +386,47 @@ void main() {
     expect(store.completed, ['local-2']);
     expect(find.text(_sentence), findsNothing);
     expect(find.textContaining('₺149,99'), findsNothing);
+  });
+
+  testWidgets('page: a refusal from before it opened is shown, and again when '
+      'the store refuses the plan it already holds', (t) async {
+    final (store, server) = await page(
+      t,
+      early: _event(StorePurchaseKind.purchased),
+    );
+    expect(find.text(_sentence), findsOneWidget);
+
+    store.purchaseError = StateError('storekit_duplicate_product_object');
+    await t.tap(find.widgetWithText(FilledButton, 'Choose'));
+    await t.pumpAndSettle();
+    expect(find.text(_sentence), findsOneWidget);
+
+    store
+      ..purchaseError = null
+      ..controller.add(_event(StorePurchaseKind.canceled));
+    await t.pumpAndSettle();
+    expect(find.text(_sentence), findsNothing);
+    store.controller.add(_event(StorePurchaseKind.failed));
+    await t.pumpAndSettle();
+    expect(find.text(_sentence), findsOneWidget);
+
+    store.onRestore = [_event(StorePurchaseKind.restored, 'local-2')];
+    await t.tap(find.widgetWithText(OutlinedButton, 'Restore purchases'));
+    await t.pumpAndSettle();
+    expect(server.asked, [false, true]);
+    expect(find.text(_sentence), findsNothing);
+  });
+
+  testWidgets('page: a member never sees the sentence', (t) async {
+    final (store, _) = await page(
+      t,
+      early: _event(StorePurchaseKind.purchased),
+      active: true,
+    );
+    expect(find.text(_sentence), findsNothing);
+    store.controller.add(_event(StorePurchaseKind.purchased));
+    await t.pumpAndSettle();
+    expect(find.text(_sentence), findsNothing);
   });
 
   // In every language the sentence names the button with the very words that
