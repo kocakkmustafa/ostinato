@@ -31,7 +31,7 @@ JOB = "android-release-build"
 # (CI'ın appbundle yolu da build/app/outputs/...). Bu yüzden sonuçlar android/app/build altında DEĞİL.
 RESULTS_DIR_IN_CI = "build/app/test-results/testDebugUnitTest"
 
-# PİN (kodda sabit; JSON değil): sınıf → test sayısı. Toplam 118 (2026-12-22; 2026-12-03'te 111 idi).
+# PİN (kodda sabit; JSON değil): sınıf → test sayısı. Toplam 119 (2026-12-22; 2026-12-03'te 111 idi).
 EXPECTED_TESTS = {
     "PracticeAudioArbiterTest": 53,
     "AndroidVideoPermitBridgeCoreTest": 21,
