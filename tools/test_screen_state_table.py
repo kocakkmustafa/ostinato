@@ -126,12 +126,12 @@ class ScreenStateTable(unittest.TestCase):
     # dersi okuyucusunda (kurs listesi üzerinden), test akışı kulak kursu okuyucusunda,
     # öz-kontrol TestFlow içinden itilen ayrı sayfa.
     YURUYUS = {
-        "CameraHoldScreen": "Library > Instrument > list > Reader > Camera hold",
-        "MirrorHoldScreen": "Library > Instrument > list > Reader > Mirror hold",
-        "TestFlowScreen": "Library > ear course > Reader > Test flow",
-        "SelfCheckPart": "Library > ear course > Reader > Test flow > Self-check",
+        "CameraHoldScreen": "StageHome > list > Reader > Camera hold",
+        "MirrorHoldScreen": "StageHome > list > Reader > Mirror hold",
+        "TestFlowScreen": "StageHome > ear course > Reader > Test flow",
+        "SelfCheckPart": "StageHome > ear course > Reader > Test flow > Self-check",
     }
-    MAX_FLOW_DEPTH = 6  # bilgi amaçlı sabit: artarsa kırmızı, bilerek yükseltilir
+    MAX_FLOW_DEPTH = 5  # bilgi amaçlı sabit: artarsa kırmızı, bilerek yükseltilir
 
     def test_flow_paths_match_walk(self):
         rows = _load()
