@@ -86,6 +86,7 @@ pub fn first_difference(want: &Value, got: &Value, cents: f64) -> Option<String>
         let same = match (key.as_str(), a.as_f64(), b.as_f64()) {
             ("hz", Some(a), Some(b)) => (1200.0 * (a / b).log2()).abs() <= cents,
             ("cents" | "spread", Some(a), Some(b)) => (a - b).abs() <= cents,
+            ("b", Some(a), Some(b)) => (a - b).abs() <= tolerance("tuner.bfit_rel") * a.abs(),
             _ => a == b,
         };
         (!same).then(|| format!("{key}: {a} / {b}"))

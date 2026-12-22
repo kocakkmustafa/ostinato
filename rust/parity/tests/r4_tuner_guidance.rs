@@ -109,6 +109,8 @@ fn measurement(m: &TuningMeasurement) -> Value {
         "readings": m.readings.len(),
         "late": m.from_late_readings,
         "attack": m.attack_index,
+        "b": m.inharmonicity_b,
+        "partials": m.readings.iter().map(|r| r.partials).collect::<Vec<_>>(),
     })
 }
 

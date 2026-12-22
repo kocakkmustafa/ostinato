@@ -101,13 +101,18 @@ pub enum TunerAnalysis {
 }
 
 fn needed_ms(p: &PreciseTunerProfile) -> i64 {
-    p.skip_after_attack_ms + p.reading_window_ms + p.reading_hop_ms * (p.min_readings - 1)
+    let readings = p
+        .reading_hop_ms
+        .wrapping_mul(p.min_readings.wrapping_sub(1));
+    p.skip_after_attack_ms
+        .wrapping_add(p.reading_window_ms)
+        .wrapping_add(readings)
 }
 
 /// Profil başına tampon uzunluğu (ms).
 #[must_use]
 pub fn tuner_buffer_ms(p: &PreciseTunerProfile) -> i64 {
-    needed_ms(p) + 600
+    needed_ms(p).wrapping_add(600)
 }
 
 /// Dart `analyzeTunerBuffer`.
@@ -417,7 +422,7 @@ pub fn guide_tuner(
     let octave_of = |m: i64| {
         [-24, -12, 12, 24]
             .iter()
-            .any(|k| (exact - (m + k) as f64).abs() <= OCTAVE_WINDOW_SEMITONES)
+            .any(|k| (exact - m.wrapping_add(*k) as f64).abs() <= OCTAVE_WINDOW_SEMITONES)
     };
     let octave_unclear = if manual {
         octave_of(target)

@@ -26,6 +26,8 @@ Json _measurement(TuningMeasurement m) => {
   'readings': m.readings.length,
   'late': m.fromLateReadings,
   'attack': m.attackIndex,
+  'b': m.inharmonicityB,
+  'partials': [for (final r in m.readings) r.partials],
 };
 
 TunerReadout _guide(Json i) {
@@ -52,7 +54,9 @@ TunerReadout _guide(Json i) {
 Json evaluateTuner(String kind, Json i) {
   try {
     return _evaluate(kind, i);
-  } on Object {
+  } on TypeError {
+    rethrow; // a wrong case, not an answer
+  } on Error {
     return {'error': true};
   }
 }
@@ -293,7 +297,7 @@ List<Json> buildTunerCases() {
       at(45),
       at(45.2),
       at(44.8),
-      at(46.5),
+      at(46.6),
     ],
   });
   add('session', 'broken by a refusal', {
@@ -309,6 +313,22 @@ List<Json> buildTunerCases() {
       {'select': 9},
       {'select': -1},
       at(33, {'mode': 'manual', 'selected': 1}),
+    ],
+  });
+  add('session', 'streak broken by other answers', {
+    'preset': 'guitar.standard',
+    'steps': [
+      for (final broken in [
+        at(33, {'mode': 'manual', 'selected': 1}),
+        at(57, {'mode': 'manual', 'selected': 1}),
+        at(52, {'mode': 'manual', 'selected': 1}),
+        at(45, {'mode': 'manual'}),
+      ]) ...[
+        at(45, {'mode': 'manual', 'selected': 1}),
+        broken,
+      ],
+      at(45, {'mode': 'manual', 'selected': 1}),
+      at(45, {'mode': 'manual', 'selected': 1}),
     ],
   });
   add('session', 'wraps around', {
@@ -414,6 +434,25 @@ List<Json> buildTunerCases() {
   });
   add('analyze', 'reference 432', {...a2, 'a4': 432});
   add('analyze', 'attack at the start', {'signal': pluck(45, from: 0)});
+  Json glided(double g) => {
+    'signal': {
+      'rate': 44100,
+      'n': 70560,
+      'tones': partials(110, from: 8820, glide: g),
+    },
+  };
+  for (final kind in ['measure', 'analyze']) {
+    // Slowly rising pitch: first agreed, then only the later readings.
+    var steady = .00001, moving = .02;
+    String label(double g) => result(evaluateTuner(kind, jsonCopy(glided(g))));
+    final first = label(steady);
+    while (moving - steady > 1e-6) {
+      final mid = (steady + moving) / 2;
+      label(mid) == first ? steady = mid : moving = mid;
+    }
+    add(kind, 'later readings before', glided(steady));
+    add(kind, 'later readings after', glided(moving));
+  }
   add('analyze', 'one partial', {'signal': pluck(45, count: 1)});
   for (final kind in ['session_tuning', 'measure', 'analyze']) {
     limit(kind, 'room floor', a2, ['floor'], -70.0, 0.0, result);

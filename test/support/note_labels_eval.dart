@@ -86,7 +86,9 @@ NoteVerifierConfig _verifier(Json? overrides) {
 Json evaluateNoteLabel(String kind, Json input, Json defaults) {
   try {
     return _evaluate(kind, input, defaults);
-  } on Object {
+  } on TypeError {
+    rethrow; // a wrong case, not an answer
+  } on Error {
     return {'error': true};
   }
 }
@@ -535,10 +537,32 @@ List<Json> buildNoteLabelCases(Json defaults) {
       'guard': {bad.key: bad.value},
     });
   }
-  add('observe', 'guard low note 27', {
-    ...obs,
-    'guard': {'lowStringMaxMidi': 27},
-  });
+  for (final midi in [27, 28, 64, 65]) {
+    add('observe', 'guard low note $midi', {
+      ...obs,
+      'guard': {'lowStringMaxMidi': midi},
+    });
+  }
+  // Odd partials count up to the seventh.
+  limit(
+    'observe',
+    'odd harmonics up to seven',
+    {
+      'signal': {
+        'rate': 44100,
+        'n': 8192,
+        'tones': [
+          for (final (k, amp) in const [
+            (1, .02), (2, .3), (3, .12), (4, .12), (7, .1), (9, .2), //
+          ])
+            {'hz': noteHz(45) * k, 'amp': amp},
+        ],
+      },
+    },
+    ['guard', 'lowStringMinOddHarmonicPowerRatio'],
+    .001,
+    .9,
+  );
 
   // Verifier: a pluck 100 ms into the buffer.
   Json pluck(
@@ -596,6 +620,18 @@ List<Json> buildNoteLabelCases(Json defaults) {
       ],
     }, 64),
   );
+  for (final top in [1.0, 1.001, -1.001]) {
+    add(
+      'verify',
+      'one sample at $top',
+      verify({
+        ...e4,
+        'set': [
+          [100, 1, top],
+        ],
+      }, 64),
+    );
+  }
   add('verify', 'reference 432', verify(e4, 64, {'a4': 432}));
   add('verify', 'reference 415', verify(e4, 64, {'a4': 415}));
   add(
@@ -684,6 +720,26 @@ List<Json> buildNoteLabelCases(Json defaults) {
     .0001,
     .9,
   );
+  // An octave-low reading of the expected note: weak odd partials of the
+  // reading speak for the expected note.
+  limit(
+    'verify',
+    'octave share of a low reading',
+    verify(
+      {
+        ...hidden,
+        'tones': [
+          for (final (k, amp) in [.12, .3, .1, .2, .08, .1].indexed)
+            {'hz': noteHz(52) * (k + 1), 'amp': amp, 'from': 4410},
+        ],
+      },
+      64,
+      given,
+    ),
+    ['config', 'octaveOddPowerRatio'],
+    .0001,
+    .9,
+  );
   limit(
     'verify',
     'fifth share',
@@ -729,6 +785,36 @@ List<Json> buildNoteLabelCases(Json defaults) {
     .0001,
     .5,
   );
+  // Wide partial bands are cut at 0.45 of the fundamental; the total starts
+  // at 0.9 of the lowest pitch.
+  limit(
+    'verify',
+    'explained share, wide bands',
+    withValue(
+      plain,
+      ['config'],
+      {'partialToleranceCents': 200, 'maxExpectedToObservedShare': 1.5},
+    ),
+    ['config', 'minExplainedShare'],
+    .1,
+    1.5,
+  );
+  final rumble = withValue(
+    plain,
+    ['signal', 'tones'],
+    [
+      ...(plain['signal'] as Json)['tones'] as List,
+      {'hz': 57.0, 'amp': .08, 'from': 4410},
+    ],
+  );
+  limit(
+    'verify',
+    'explained share, rumble',
+    rumble,
+    ['config', 'minExplainedShare'],
+    .1,
+    1.0,
+  );
   final dirty = withValue(verify(e4, 64, given), ['signal', 'noise', 0], .15);
   limit('verify', 'periodicity', dirty, ['config', 'minPeriodicity'], .2, 1.0);
   limit('verify', 'noise level', dirty, ['signal', 'noise', 0], .0, .55);
@@ -736,6 +822,28 @@ List<Json> buildNoteLabelCases(Json defaults) {
     'verify',
     'frames',
     verify(e4, 64, given),
+    ['config', 'minFrames'],
+    1,
+    60,
+  );
+  limit(
+    'verify',
+    'frames that agree',
+    verify(
+      {
+        'rate': 44100,
+        'n': 30870,
+        'tones': [
+          {'hz': 330, 'amp': .3, 'from': 4410, 'to': 17500},
+          {'hz': 370, 'amp': .3, 'from': 17500},
+        ],
+      },
+      64,
+      {
+        ...given,
+        'config': {'minInlierShare': .1},
+      },
+    ),
     ['config', 'minFrames'],
     1,
     60,

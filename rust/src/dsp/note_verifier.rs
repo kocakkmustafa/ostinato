@@ -174,6 +174,30 @@ impl NoteVerifier {
         }
     }
 
+    /// Bütün kesirli ayarlar sonlu mu? Dart'ta bu denetim yoktur: sonlu olmayan sınır orada ya
+    /// hata ya da yanlış etiket verir; burada her zaman [`NoteError::BadConfig`].
+    fn config_is_finite(&self) -> bool {
+        let c = &self.config;
+        [
+            self.reference_a4_hz,
+            c.yin_threshold,
+            c.min_periodicity,
+            c.min_inlier_share,
+            c.min_hz,
+            c.max_hz,
+            c.match_tolerance_cents,
+            c.octave_odd_power_ratio,
+            c.min_explained_share,
+            c.max_expected_to_observed_share,
+            c.partial_tolerance_cents,
+            c.max_analysis_hz,
+            c.min_level_above_floor_db,
+            c.fifth_unique_ratio,
+        ]
+        .iter()
+        .all(|v| v.is_finite())
+    }
+
     /// `ms` süresinin örnek sayısı (Dart `(ms * sampleRate / 1000).round()`).
     fn span(ms: i64, sample_rate: i64) -> Result<i64, NoteError> {
         round_i64(ms.wrapping_mul(sample_rate) as f64 / 1000.0)
@@ -204,6 +228,9 @@ impl NoteVerifier {
         let c = &self.config;
         let sr = req.sample_rate;
         let unheard = |why: Why| Ok(NoteVerification::unheard(why));
+        if !self.config_is_finite() {
+            return Err(NoteError::BadConfig);
+        }
         if sr <= 0 || !(0..=127).contains(&req.expected_midi) {
             return Err(NoteError::BadArgument);
         }
@@ -228,7 +255,8 @@ impl NoteVerifier {
         if end.wrapping_sub(start) < Self::span(c.min_analysis_ms, sr)? {
             return unheard(Why::InsufficientSamples);
         }
-        // Dart negatif başlangıçta `RangeError` fırlatır.
+        // Dart negatif başlangıçta ilk örneği okurken `RangeError` fırlatır; hiç okumayacak kadar
+        // kısa ya da ters aralık (yalnız varsayılan dışı süreler) burada da hatadır.
         let segment = usize::try_from(start)
             .ok()
             .zip(usize::try_from(end).ok())
@@ -330,6 +358,7 @@ impl NoteVerifier {
         })
         .map_err(|_| NoteError::BadConfig)?;
         let mut frames: Vec<f64> = Vec::new();
+        // Dart'ta 1 örneklik pencerede (ses hızı < ~29 Hz) adım 0 olur ve döngü bitmez; burada 1.
         for window in segment.windows(yin_size).step_by((yin_size / 2).max(1)) {
             let r = yin.analyze(window, sample_rate, 0)?;
             if let Some(f0) = r.f0_hz {

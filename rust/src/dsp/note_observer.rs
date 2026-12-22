@@ -42,7 +42,18 @@ impl PitchObserver {
     pub fn new(config: SingleNoteConfig, guard: ObservationGuardConfig) -> Result<Self, NoteError> {
         let evaluator = SingleNoteEvaluator::new(config)?;
         let g = &guard;
-        if !g.max_residual_power_ratio.is_finite()
+        // Dart yalnız ilk alanda sonluluk arar; öteki sonlu olmayan sınırlar orada hata ya da yanlış
+        // etiket verir, burada baştan reddedilir.
+        let limits = [
+            g.max_residual_power_ratio,
+            g.min_fundamental_power_ratio,
+            g.clipping_peak,
+            g.max_clipped_fraction,
+            g.harmonic_tolerance_cents,
+            g.min_analysis_hz,
+            g.max_analysis_hz,
+        ];
+        if limits.iter().any(|v| !v.is_finite())
             || g.max_residual_power_ratio <= 0.0
             || g.max_residual_power_ratio >= 1.0
             || g.min_fundamental_power_ratio <= 0.0
