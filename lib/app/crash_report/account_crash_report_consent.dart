@@ -155,8 +155,9 @@ final class AccountCrashReportConsent implements CrashReportChoice {
     if (granted) await _cleaning;
     await _in(await _root(), owner, writing: granted, (account) async {
       // Asked inside the queue: a clean-up that a change has started comes
-      // after this write, and a later tap wins over an earlier one.
-      if (change != _change || turn != _writes) {
+      // after this write, and a later tap wins over an earlier yes. An off is
+      // always carried out: the later yes may still fail.
+      if (change != _change || (granted && turn != _writes)) {
         throw StateError('The account or the choice has changed');
       }
       final file = FileCrashReportConsent(directory: account);

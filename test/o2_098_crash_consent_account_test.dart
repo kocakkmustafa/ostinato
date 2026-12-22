@@ -83,12 +83,16 @@ class _Sender implements CrashReportSender {
 
 /// Lets a test reach a server on this machine only.
 class _ThisMachine extends HttpOverrides {
+  final sockets = <Socket>[];
+
   @override
   HttpClient createHttpClient(SecurityContext? context) =>
       super.createHttpClient(context)
-        ..connectionFactory = (uri, proxyHost, proxyPort) {
+        ..connectionFactory = (uri, proxyHost, proxyPort) async {
           if (uri.host != '127.0.0.1') throw StateError('EGRESS: $uri');
-          return Socket.startConnect(uri.host, uri.port);
+          final task = await Socket.startConnect(uri.host, uri.port);
+          task.socket.then(sockets.add).ignore();
+          return task;
         };
 }
 
@@ -437,6 +441,23 @@ void main() {
       }
     });
 
+    test('off, then on without a connection: the old yes is gone', () async {
+      account.signIn(aliceUuid);
+      final consent = start();
+      await consent.write(true);
+      final busy = Completer<void>();
+      final other = AccountDataOperations(
+        () async => accountDataDirectory(root, aliceUuid),
+      ).run((_) => busy.future);
+      account.offline = true;
+      final off = consent.write(false);
+      await expectLater(consent.write(true), throwsStateError);
+      busy.complete();
+      await other;
+      await off;
+      expect(file(aliceUuid).existsSync(), isFalse);
+    });
+
     test('the age of one account is no answer for the next', () async {
       account
         ..signIn(aliceUuid)
@@ -493,6 +514,7 @@ void main() {
         sessionUserId: () => f.runtime.account.currentUser?.id,
         ageStatus: f.runtime.account.ageStatus,
       );
+    started.add(consent);
     await consent.write(true);
     expect(await consent.granted(), isTrue);
     await f.runtime.refreshIdentity();
@@ -659,8 +681,9 @@ void main() {
       platform: 'android',
       deviceToken: newCrashDeviceToken(),
     );
+    final machine = _ThisMachine();
     Future<void> onThisMachine(Future<void> Function() body) =>
-        HttpOverrides.runWithHttpOverrides(body, _ThisMachine());
+        HttpOverrides.runWithHttpOverrides(body, machine);
 
     test('one request to the right address with the public key only', () async {
       await onThisMachine(() => release().report(StateError('x'), _trace));
@@ -723,6 +746,10 @@ void main() {
         ),
       );
       expect(clock.elapsed, lessThan(const Duration(seconds: 10)));
+      // The request is closed, not left behind.
+      await machine.sockets.last.done
+          .then((_) {}, onError: (_) {})
+          .timeout(const Duration(seconds: 10));
       never.complete();
     });
 

@@ -12,7 +12,9 @@ import 'support/host_platform.dart';
 /// O2-098: the production start itself takes back a yes that a session which
 /// has ended left behind, and hands the choice to the settings page.
 void main() {
-  useFreshInstall();
+  // One account folder is on the device: Core asks once whether that account
+  // has been deleted. No report and no age question goes out.
+  useFreshInstall(requests: anyOf(isEmpty, equals(['POST'])));
 
   testWidgets('a guest start takes back a yes that was left behind', (
     tester,
