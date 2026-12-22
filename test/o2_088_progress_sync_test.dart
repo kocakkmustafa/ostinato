@@ -184,7 +184,7 @@ void main() {
         await a.sync.sync();
         await b.play(lesson1);
         await b.sync.sync();
-        await a.sync.reset();
+        await a.reset();
         await a.sync.sync();
         await a.play(lesson2);
         for (var i = 0; i < 3; i++) {
@@ -440,7 +440,7 @@ void main() {
         await a.sync.sync();
         await b.sync.sync();
         a.offline = true;
-        await a.sync.reset();
+        await a.reset();
         await a.sync.sync();
         expect(await a.runs(lesson1), 0);
         expect(a.sync.status.deletionPending, isTrue);
@@ -452,7 +452,7 @@ void main() {
         expect(service.of(anna)[lesson1]!['deleted'], isTrue);
         // A second reset has nothing to say.
         final pushes = service.pushes;
-        await a.sync.reset();
+        await a.reset();
         await a.sync.sync();
         expect(service.pushes, pushes);
         await b.sync.sync();
@@ -475,7 +475,7 @@ void main() {
       await a.sync.sync();
       final b = Phone(service)..offline = true;
       await b.sync.setOn(true);
-      await b.sync.reset();
+      await b.reset();
       await b.play(lesson2);
       b.offline = false;
       await b.sync.sync();
@@ -490,7 +490,7 @@ void main() {
         await a.play(lesson1);
         await a.sync.sync();
         await a.sync.setOn(false);
-        await a.sync.reset();
+        await a.reset();
         expect(await a.runs(lesson1), 0);
         await a.sync.setOn(true);
         expect(a.sync.status.phase, ProgressSyncPhase.question);
@@ -507,7 +507,7 @@ void main() {
     test('an account that never synced: only the files go', () async {
       final a = Phone(service);
       await a.play(lesson1);
-      await a.sync.reset();
+      await a.reset();
       expect(a.files.listSync(), isEmpty);
     });
 
@@ -522,7 +522,7 @@ void main() {
           await b.sync.sync();
           b.offline = true;
           await b.play(lesson1);
-          await a.sync.reset();
+          await a.reset();
           await a.sync.sync();
           b.offline = false;
           await b.sync.sync();
@@ -546,7 +546,7 @@ void main() {
       final (a, _) = await pair();
       await a.play(lesson1);
       await a.sync.sync();
-      await a.sync.reset();
+      await a.reset();
       await a.play(lesson1);
       await a.sync.sync();
       final b = Phone(service);
@@ -712,7 +712,7 @@ void main() {
       expect(a.sync.status.newerRecords, 1);
       expect(service.of(anna)[lesson1]!['versionTag'], 'newer');
       expect(await a.runs(lesson1), 2);
-      await a.sync.reset();
+      await a.reset();
       await a.sync.sync();
       expect(service.of(anna)[lesson1]!['deleted'], isTrue);
     });

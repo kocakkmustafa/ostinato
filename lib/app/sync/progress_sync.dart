@@ -118,7 +118,7 @@ final class _Gone implements Exception {
 /// Keeps the progress of the signed-in account and this phone the same. Off
 /// until the learner turns it on, for each account on each phone. How and why:
 /// `docs/sync/O2-088-D-phone-sync.md`.
-final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
+class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
   ProgressSync({
     required this.transport,
     required this.owner,
@@ -273,16 +273,6 @@ final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
   /// Read from the file: [status] may still be loading.
   Future<bool> get isOn async =>
       _account != null && await _progress(_account).syncIsOn;
-
-  /// The learner's reset ([AccountProgress.reset]), then a pass that takes it
-  /// to the account.
-  Future<void> reset() async {
-    final account = _account;
-    if (account == null) throw StateError('No account');
-    _generation++;
-    await _progress(account).reset();
-    if (_account == account) await sync();
-  }
 
   /// [inAccount] false: the account keeps its progress and it comes back here.
   Future<void> answerReset({required bool inAccount}) => _answer(

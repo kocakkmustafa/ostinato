@@ -10,6 +10,8 @@ import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
+import 'package:ostinato/app/screens/settings_screen.dart'
+    show ProgressResetSettingCard;
 import 'package:ostinato/app/sync/account_progress.dart';
 import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
@@ -256,6 +258,12 @@ final class Phone {
 
   Future<void> play(String lesson, {int correct = 20, DateTime? at}) =>
       practice().recordRun(lesson, runOf(correct), at: at ?? syncDay);
+
+  /// As the reset in the settings: the files, then a pass.
+  Future<void> reset() async {
+    await ProgressResetSettingCard.resetDevice(_user, directoryProvider: _root);
+    await sync.sync();
+  }
 
   Future<int> runs(String lesson) async =>
       (await practice().load())[lesson]?.runs ?? 0;

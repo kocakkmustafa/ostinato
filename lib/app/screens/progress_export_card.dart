@@ -35,7 +35,7 @@ class ProgressExportCard extends StatelessWidget {
     try {
       // The copy is of the account's progress: take in the other phones' first.
       var fresh = true;
-      if (sync != null && sync.status.on) {
+      if (sync != null && await sync.isOn) {
         await sync.sync();
         fresh = sync.status.phase == ProgressSyncPhase.upToDate;
       }
