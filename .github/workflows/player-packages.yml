@@ -37,8 +37,11 @@ jobs:
           channel: stable
 
       # The four packages are copied out of the repository; each gets overrides that point to its
-      # patched siblings. They have no lock file, so their test tools resolve fresh on each run.
-      - name: Yamalı video oynatıcı paketleri — Dart (analyze ve testler)
+      # patched siblings. They have no lock file, so their test tools resolve fresh on each run,
+      # which is why this step gets no token. The floors are the counts of 2026-12-22.
+      - name: Yamalı video oynatıcı paketleri — Dart (analyze, testler ve test sayısı)
+        env:
+          MOTION_CORE_RO_TOKEN: ""
         run: |
           set -euo pipefail
           W="$(mktemp -d)"
@@ -50,7 +53,23 @@ jobs:
               for o in video_player_android-2.12.2 video_player_avfoundation-2.12.0 video_player_platform_interface-6.9.0; do
                 [ "$o" = "$p" ] || printf '  %s:\n    path: ../%s\n' "${o%-*}" "$o"
               done; } > "$d/pubspec_overrides.yaml"
-            (cd "$d" && flutter pub get --no-example && flutter analyze --no-pub lib test && flutter test --no-pub)
+            case "$p" in
+              video_player-*) floor=116 ;;
+              video_player_android-*) floor=65 ;;
+              video_player_avfoundation-*) floor=39 ;;
+              video_player_platform_interface-*) floor=38 ;;
+              *) echo "unknown package $p: give it a test floor"; exit 1 ;;
+            esac
+            (cd "$d" && flutter pub get --no-example && flutter analyze --no-pub lib test \
+              && flutter test --no-pub --file-reporter "json:$W/$p.jsonl")
+            python3 - "$W/$p.jsonl" "$floor" "$p" <<'PY'
+          import json, sys
+          events = [json.loads(line) for line in open(sys.argv[1], encoding="utf-8") if line.startswith("{")]
+          passed = sum(1 for e in events if e.get("type") == "testDone" and not e["hidden"]
+                       and not e["skipped"] and e["result"] == "success")
+          print(f"{sys.argv[3]}: {passed} tests passed, floor {sys.argv[2]}")
+          sys.exit(0 if passed >= int(sys.argv[2]) else 1)
+          PY
             count=$((count + 1))
           done
           [ "$count" -eq 4 ] || { echo "expected 4 patched packages, ran $count"; exit 1; }

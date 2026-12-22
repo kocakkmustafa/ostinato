@@ -82,6 +82,10 @@ API_TRACES = {
 #: Kayıt ancak ölçümle eklenir ya da güncellenir; kayıtlı sürüm değişince P5
 #: öter ve ikili yeniden taranır. Kayıt P3'ü yalnız kendi kategorisi ve
 #: kayıtlı sürümü için susturur, ve o kategorinin beyanını ZORUNLU kılar (P2).
+#: BİLİNEN SINIR: kapı yalnız listedeki ikilileri bilir (yeni bir hazır pod
+#: burada görünmez), ve ostinato_native kaydı yalnız araç zinciri sürümüne
+#: bağlıdır: rust/ koduna ya da bir crate'e giren yeni kullanım burada değil,
+#: tool/check_undefined_symbols.sh sembol listesinde yakalanır.
 BINARY_USE = (
     ("NSPrivacyAccessedAPICategoryFileTimestamp",
      "MediaPipeTasksCommon", "0.10.21", "_stat _fstat _lstat"),
