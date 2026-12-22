@@ -17,11 +17,18 @@ pub(super) fn check(lesson: &V1Lesson, course: &Course, faults: &mut Faults) {
 
 fn languages(field: &str, text: &Text, faults: &mut Faults) {
     let Text { en, tr } = text;
-    if en.contains(['ğ', 'Ğ', 'ı', 'İ', 'ş', 'Ş']) {
+    if en.contains(['ğ', 'Ğ', 'ı', 'İ', 'ş', 'Ş'])
+        || any_of(en, &["ve", "bir", "ile", "için", "bu"]) && !any_of(en, &ENGLISH_WORDS)
+    {
         faults.add(Rule::WrongLanguage, format!("{field}: `{en}`"));
     }
+    // Eser adı iki dilde aynı kalabilir; başlık bu yüzden dışarıda.
+    let turkish = tr.contains(['ç', 'ğ', 'ı', 'ö', 'ş', 'ü', 'Ç', 'Ğ', 'İ', 'Ö', 'Ş', 'Ü']);
+    if field != "title" && !turkish && any_of(tr, &ENGLISH_WORDS) {
+        faults.add(Rule::WrongLanguage, format!("{field}: `{tr}`"));
+    }
     for word in words(en).iter().chain(&words(tr)) {
-        if word == "wrong" || word.starts_with("yanlış") {
+        if word.starts_with("wrong") || word.starts_with("yanlış") {
             faults.add(Rule::BannedWord, format!("{field}: {word}"));
         }
     }
@@ -40,6 +47,7 @@ fn languages(field: &str, text: &Text, faults: &mut Faults) {
             );
         }
     }
+    ordered_numbers(field, text, faults);
     let (notes_en, notes_tr) = (notes(en), notes(tr));
     // Türkçede büyük ikili ve üçlü `B2`, `B3` diye yazılır; İngilizcesi `M2`, `M3`tür.
     let interval = |n: &String| {
@@ -53,6 +61,73 @@ fn languages(field: &str, text: &Text, faults: &mut Faults) {
         faults.add(Rule::NotesDiffer, format!("{field}: {note}"));
     }
 }
+
+const ENGLISH_WORDS: [&str; 9] = ["the", "and", "of", "with", "for", "your", "is", "are", "to"];
+
+fn any_of(text: &str, list: &[&str]) -> bool {
+    words(text).iter().any(|w| list.contains(&w.as_str()))
+}
+
+/// Yeri anlam taşıyan sayılar: `8 of 10` ↔ `10 … en az 8`, `♩=60→80` ve yazıyla sayılar.
+fn ordered_numbers(field: &str, text: &Text, faults: &mut Faults) {
+    let Text { en, tr } = text;
+    let least = |n: i64| {
+        tr.match_indices("en az ")
+            .any(|(at, m)| tr.get(at + m.len()..).and_then(leading) == Some(n))
+    };
+    for (need, of) in super::target::scored(en) {
+        if need != of && least(of) && !least(need) {
+            faults.add(
+                Rule::NumbersDiffer,
+                format!("{field}: at least {of} in `{tr}`"),
+            );
+        }
+    }
+    let steps = |t: &str| -> Vec<Vec<i64>> {
+        let joined = t.replace(" → ", "→");
+        let words = joined.split_whitespace().filter(|w| w.contains('→'));
+        words.map(numbers).filter(|n| n.len() > 1).collect()
+    };
+    if steps(en) != steps(tr) {
+        faults.add(Rule::NumbersDiffer, format!("{field}: steps in `{tr}`"));
+    }
+    let turkish = words(tr);
+    for (at, word) in turkish.iter().enumerate() {
+        // `on beş` on beştir.
+        let tens = at.checked_sub(1).and_then(|i| turkish.get(i));
+        if tens.is_some_and(|t| t == "on") {
+            continue;
+        }
+        let exact = EXACT.iter().find(|(_, name)| word == name);
+        if let Some((n, name)) = exact.filter(|(n, _)| !numbers(en).contains(n)) {
+            if !says(en, *n, &ENGLISH) {
+                faults.add(
+                    Rule::NumbersDiffer,
+                    format!("{field}: {name} not in `{en}`"),
+                );
+            }
+        }
+    }
+}
+
+/// Metnin başındaki sayı.
+fn leading(text: &str) -> Option<i64> {
+    let end = text
+        .find(|c: char| !c.is_ascii_digit())
+        .unwrap_or(text.len());
+    text.get(..end)?.parse().ok()
+}
+
+/// Başka anlamı olmayan yalın Türkçe sayı adları. `iki` yoktur: İngilizcesi `either`, `pair`,
+/// `every other` da olabilir.
+const EXACT: [(i64, &str); 6] = [
+    (3, "üç"),
+    (4, "dört"),
+    (5, "beş"),
+    (7, "yedi"),
+    (8, "sekiz"),
+    (9, "dokuz"),
+];
 
 /// Küçük harfli sözcükler. `İ` ve `I` Türkçe küçülür; İngilizce sayı adlarında `I` yoktur.
 fn words(text: &str) -> Vec<String> {
@@ -77,7 +152,7 @@ type NumberNames = [(i64, &'static [&'static str])];
 const ENGLISH: [(i64, &[&str]); 15] = [
     (1, &["one", "once", "first", "single"]),
     (2, &["two", "twice", "second", "double", "both", "half"]),
-    (3, &["three", "third", "triple"]),
+    (3, &["three", "third", "triple", "triad"]),
     (4, &["four", "quarter"]),
     (5, &["five", "fifth"]),
     (6, &["six"]),
@@ -184,6 +259,11 @@ fn sources(lesson: &V1Lesson, course: &Course, faults: &mut Faults) {
         match source.strip_prefix(TASK_RECORD) {
             None => faults.add(Rule::SourceForm, format!("source `{source}`")),
             Some(rest) => {
+                // Kayıt ya görev metnini düz tırnakla alıntılar ya da dersin adını verir.
+                let quoted = rest.split('"').count() > 2 || !lesson_ids(rest).is_empty();
+                if !quoted || rest.contains(['“', '”']) {
+                    faults.add(Rule::SourceForm, format!("source `{source}`"));
+                }
                 if let Some(quote) = task_quote(rest).filter(|q| !quotes(&practice.task.en, q)) {
                     faults.add(Rule::QuoteNotInTask, format!("`{quote}`"));
                 }
@@ -195,7 +275,9 @@ fn sources(lesson: &V1Lesson, course: &Course, faults: &mut Faults) {
         clap_record(lesson, &clap.derived_from, course, faults);
     }
     for id in &lesson.prerequisites {
-        if *id == lesson.id || course.get(id).is_none() {
+        // Kimlik sırası kurs içinde ders sırasıdır.
+        let later = level_of(id).get(..3) == lesson.id.get(..3) && *id >= lesson.id;
+        if later || course.get(id).is_none() {
             faults.add(Rule::LessonNotFound, format!("prerequisite {id}"));
         }
     }

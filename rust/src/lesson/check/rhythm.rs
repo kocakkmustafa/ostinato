@@ -69,9 +69,12 @@ fn beats(value: &str) -> Option<f64> {
 // Yazılı satır.
 
 /// Satırı okur. Tek ses yargıcının taşımadığı yazım (kılavuz §3.3: teknik, çift ses, akor ve
-/// biçim notu) okunmaz ama kabul edilir; onun dışındaki her parça okunmak zorundadır.
+/// biçim notu) kabul edilir; onun dışındaki her parça okunmak zorundadır. Piyanoda birlikte
+/// çalınan sesler ölçüde tek ses sayılır; gitarın teknik yazımında süre yazılmadığından ölçü
+/// sayılmaz.
 fn written_line(lesson: &V1Lesson, line: &str, faults: &mut Faults) {
-    let (meter, body) = split_meter(line);
+    let single = one_voice(line, &lesson.course);
+    let (meter, body) = split_meter(&single);
     let mut notation = false;
     for token in body.split(|c: char| c.is_whitespace() || c == '|') {
         if token.is_empty() || known(token) {
@@ -88,12 +91,23 @@ fn written_line(lesson: &V1Lesson, line: &str, faults: &mut Faults) {
     }
     let chords = lesson.practice.engine_steps.iter().any(|s| s == "A4");
     let guitar = lesson.course == "gtr";
-    let score = match PracticeScore::parse(line, guitar) {
+    let score = match PracticeScore::parse(&single, guitar) {
         Ok(score) => score,
         // Yalnız akor adı yazan satırı akor motoru (A4) okur.
         Err(e) if chords && e.0 == NO_EVENTS => return,
         Err(e) => return faults.add(Rule::LineUnreadable, format!("{} in `{line}`", e.0)),
     };
+    let staff = guitar || lesson.course == "pno";
+    // Derece 1–9 arasıdır (oktavın bir üstü dahil) ve gitar ile piyano satırları perde yazar.
+    let odd = |d: i64| staff || !(1..=9).contains(&d);
+    if let Some(degree) = score
+        .events
+        .iter()
+        .filter_map(|e| e.degree)
+        .find(|d| odd(*d))
+    {
+        faults.add(Rule::LineUnreadable, format!("degree {degree} in `{line}`"));
+    }
     if let Some(meter) = meter {
         let length = |bar: &str| length(meter, bar, guitar);
         full_bars(body, score.beats_per_bar as f64, length, faults);
@@ -101,6 +115,21 @@ fn written_line(lesson: &V1Lesson, line: &str, faults: &mut Faults) {
 }
 
 const NO_EVENTS: &str = "No events";
+
+/// Piyanoda birlikte çalınan sesler (`C3/E3/G3:w`) yerine sonuncusu: süre onda yazılıdır.
+fn one_voice(line: &str, course: &str) -> String {
+    if course != "pno" {
+        return line.to_owned();
+    }
+    let (meter, body) = split_meter(line);
+    let voice = |token: &str| match token.rsplit_once('/') {
+        Some((_, last)) if is_notation(token, course) => last.to_owned(),
+        _ => token.to_owned(),
+    };
+    let body: Vec<String> = body.split_whitespace().map(voice).collect();
+    let meter = meter.map_or_else(String::new, |m| format!("{m}: "));
+    format!("{meter}{}", body.join(" "))
+}
 
 /// Baştaki `3/4:` ve kalan satır.
 fn split_meter(line: &str) -> (Option<&str>, &str) {
@@ -234,11 +263,14 @@ fn clap_lines(lesson: &V1Lesson, clap: &ClapLines, course: &Course, faults: &mut
     if !can_fill(&values, clap.bars, clap.ties) {
         faults.add(Rule::ValuesCannotFill, format!("clap {values:?}"));
     }
-    // Sınavın modülü yok: değerler kaydında adı geçen derslerin modüllerinden gelir.
+    if lesson.practice.clap.is_some() && module_of(&lesson.id).is_none() {
+        faults.add(Rule::SourceForm, "clap needs a module lesson");
+    }
+    // Sınav bölümünün modülü yok: değerler kaydında adı geçen ders ya da modüllerden gelir.
     let named = wording::lesson_ids(&clap.derived_from);
     let modules: BTreeSet<&str> = match module_of(&lesson.id) {
         Some(module) => BTreeSet::from([module]),
-        None => named.iter().filter_map(|id| module_of(id)).collect(),
+        None => named.iter().map(|id| module_of(id).unwrap_or(id)).collect(),
     };
     let taught: Vec<&V1Lesson> = modules.iter().flat_map(|m| course.in_module(m)).collect();
     let known: BTreeSet<&str> = taught.iter().flat_map(|l| taught_values(l)).collect();
@@ -284,9 +316,12 @@ fn dictation(lesson: &V1Lesson) -> Option<&Json> {
 }
 
 /// Üretici (Dart `generateRhythm`) 4/4 ölçüyü bu değerlerin hepsiyle kurabilir mi: noktalı dörtlük
-/// ile sekizlik yalnız birlikte çıkar, biri öbürünün yarım vuruşunu kapatır; ölçüde en az bir ses
-/// olur; bağ, 3. vuruşta ya da ölçü çizgisinde buluşan iki ses ister.
+/// yarım vuruşunu kapatan sekizliği ister; sekizlik, başka değer varken yalnız orada çıkar; ölçüde
+/// en az bir ses olur; bağ, 3. vuruşta ya da ölçü çizgisinde buluşan iki ses ister.
 fn can_fill(values: &[&str], bars: i64, ties: bool) -> bool {
+    if values == ["eighth"] {
+        return true;
+    }
     let has = |v: &str| values.contains(&v);
     let on_beat = |v: &&&str| !["dottedQuarter", "eighth"].contains(*v);
     let sounds = |v: &&str| !v.ends_with("Rest");
