@@ -75,6 +75,11 @@ class _TunerScreenState extends State<TunerScreen> {
     }
     _controller.addListener(_changed);
     if (widget.startOnOpen) {
+      _life = AppLifecycleListener(
+        onStateChange: (state) {
+          if (state != AppLifecycleState.resumed) _openStart?.cancel();
+        },
+      );
       _openStart = Timer(const Duration(seconds: 3), () {});
       WidgetsBinding.instance.addPostFrameCallback((_) => _startOpened());
     }
@@ -83,7 +88,9 @@ class _TunerScreenState extends State<TunerScreen> {
   /// O2-065: the start that belongs to opening the screen. The capture owner
   /// first reads whether an earlier microphone is closed, so the first frame is
   /// too early; it starts once that is known, and only within this time.
+  /// A loss of foreground ends it: only a tap starts after that.
   Timer? _openStart;
+  AppLifecycleListener? _life;
 
   void _startOpened() {
     if (!mounted || !(_openStart?.isActive ?? false)) return;
@@ -121,6 +128,7 @@ class _TunerScreenState extends State<TunerScreen> {
 
   @override
   void dispose() {
+    _life?.dispose();
     _openStart?.cancel();
     _controller.removeListener(_changed);
     unawaited(_controller.stop());

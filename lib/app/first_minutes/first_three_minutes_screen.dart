@@ -59,7 +59,10 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
   void initState() {
     super.initState();
     _c.addListener(_rebuild);
+    _life = AppLifecycleListener(onResume: () => unawaited(_c.rereadVoice()));
   }
+
+  late final AppLifecycleListener _life;
 
   void _rebuild() {
     if (mounted) setState(() {});
@@ -67,6 +70,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
 
   @override
   void dispose() {
+    _life.dispose();
     _c.removeListener(_rebuild);
     _c.dispose();
     super.dispose();

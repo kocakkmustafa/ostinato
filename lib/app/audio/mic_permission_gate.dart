@@ -93,16 +93,24 @@ abstract final class MicPermissionGate {
 
   /// Runs [start] with a capture action for [context]; see the class comment.
   /// [mint] defaults to [PracticeAudioCaptureScope.actionFor]. With [skip]
-  /// (the debug fake microphone) no permission is asked.
+  /// (the debug fake microphone) no permission is asked. The learner can go on
+  /// while the gate waits: the tap is over once another page lies on top or
+  /// [wanted] turns false, and nothing starts or is reported for it (O2-065).
   static Future<void> startAfterPermission(
     BuildContext context,
     Future<void> Function(PracticeAudioCaptureAction? action) start, {
     PracticeAudioCaptureAction? Function(BuildContext context)? mint,
+    bool Function()? wanted,
     bool skip = false,
   }) {
     final mintFor = mint ?? PracticeAudioCaptureScope.actionFor;
+    final route = ModalRoute.of(context);
+    final onTop = route?.isCurrent ?? false;
     return run(
-      mounted: () => context.mounted,
+      mounted: () =>
+          context.mounted &&
+          (!onTop || route!.isCurrent) &&
+          (wanted?.call() ?? true),
       mint: () => mintFor(context),
       refresh: () => PracticeAudioCaptureScope.refreshFor(context),
       start: start,

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../audio/audio_input_controller.dart';
+import '../../audio/practice_audio_root.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../app_theme.dart';
 import '../../drill/drill_generator.dart';
@@ -403,21 +404,24 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   void _begin() {
     if (_beginning) return;
-    setState(() => _beginning = true);
     _ranOnce = true;
     widget.onStarted?.call();
+    _capture((action) => _c.start(captureAction: action));
+  }
+
+  /// O2-065: "Listen" is off from here until the start is through.
+  void _capture(Future<void> Function(PracticeAudioCaptureAction? a) start) {
+    if (_beginning) return;
+    setState(() => _listen.microphoneStarting = _beginning = true);
     unawaited(() async {
       try {
         // Output and input never share the session: release the reference
         // before the capture action reads the native all-clear.
         if (_listen.busy) await _listen.stop();
         if (!mounted) return;
-        await startPracticeCapture(
-          context,
-          (action) => _c.start(captureAction: action),
-        );
+        await startPracticeCapture(context, start);
       } finally {
-        _settle(() => _beginning = false);
+        _settle(() => _listen.microphoneStarting = _beginning = false);
       }
     }());
   }
@@ -476,22 +480,11 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   /// OST-159: "Continue" (from the start of the interrupted bar) or "Start
   /// over" after a background pause, through the same permission gate.
-  void _afterPause(bool restart) {
-    if (_beginning) return;
-    _beginning = true;
-    unawaited(() async {
-      try {
-        await startPracticeCapture(
-          context,
-          (action) => restart
-              ? _c.restartAfterBackground(captureAction: action)
-              : _c.resumeAfterBackground(captureAction: action),
-        );
-      } finally {
-        _settle(() => _beginning = false);
-      }
-    }());
-  }
+  void _afterPause(bool restart) => _capture(
+    (action) => restart
+        ? _c.restartAfterBackground(captureAction: action)
+        : _c.resumeAfterBackground(captureAction: action),
+  );
 
   Widget _primary() => PracticePrimary(
     c: _c,

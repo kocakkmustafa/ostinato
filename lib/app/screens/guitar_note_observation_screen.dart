@@ -414,6 +414,8 @@ class _GuitarNoteObservationScreenState
                                           (action) => controller.start(
                                             captureAction: action,
                                           ),
+                                          wanted: () =>
+                                              _preparation.isAcknowledged,
                                         ),
                                       );
                                     }

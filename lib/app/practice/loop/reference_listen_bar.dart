@@ -62,7 +62,7 @@ class ReferenceListenBar extends StatelessWidget {
                 for (final bpm in {...tempos})
                   OutlinedButton.icon(
                     key: Key('reference-listen-$bpm'),
-                    onPressed: enabled
+                    onPressed: enabled && !c.microphoneStarting
                         ? () => unawaited(
                             c.play(
                               (port ?? ReferenceRoutePort.of)(context),

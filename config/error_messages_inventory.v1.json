@@ -92,6 +92,15 @@
   },
   {
    "class": "microphone",
+   "id": "ddc10d8f4dd59d3e",
+   "sources": [
+    "lib/app/first_minutes/first_minutes_copy.dart"
+   ],
+   "what": "Microphone permission is missing",
+   "action": "allow it when the phone asks"
+  },
+  {
+   "class": "microphone",
    "id": "836f7f64e1185d85",
    "sources": [
     "lib/app/tuner/tuner_copy.dart"

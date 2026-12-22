@@ -51,6 +51,16 @@ final class ReferenceListenController extends ChangeNotifier {
   int _epoch = 0;
   bool _disposed = false;
 
+  /// O2-065: a microphone start is under way, the permission included. One
+  /// owner at a time: nothing plays until it is through.
+  bool get microphoneStarting => _microphoneStarting;
+  bool _microphoneStarting = false;
+  set microphoneStarting(bool value) {
+    if (_microphoneStarting == value) return;
+    _microphoneStarting = value;
+    if (!_disposed) notifyListeners();
+  }
+
   bool get busy =>
       state == ReferenceListenState.preparing ||
       state == ReferenceListenState.playing;
@@ -74,6 +84,7 @@ final class ReferenceListenController extends ChangeNotifier {
     int? bpm,
     Object? tag,
   }) async {
+    if (_microphoneStarting) return;
     await stop();
     final epoch = ++_epoch;
     this.bpm = bpm;

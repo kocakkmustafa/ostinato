@@ -7,6 +7,7 @@ import 'package:permission_handler/permission_handler.dart'
 import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../audio/audio_input_controller.dart';
+import '../../audio/practice_audio_root.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
@@ -152,9 +153,21 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
     }
   }
 
+  /// O2-065: how often a step was left. A measurement tapped before that and
+  /// still waiting for the permission is dropped.
+  int _left = 0;
+
+  void _capture(Future<void> Function(PracticeAudioCaptureAction? a) start) {
+    final left = _left;
+    unawaited(
+      startPracticeCapture(context, start, wanted: () => left == _left),
+    );
+  }
+
   Future<void> _next({required bool skipped}) async {
     final step = _step;
     if (step == null) return;
+    ++_left;
     await _measure.cancel();
     // Measured steps are written by the measurement itself; a skip or a
     // finished-but-unsaved step is recorded here.
@@ -483,7 +496,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
         Padding(
           padding: const EdgeInsets.only(top: OstinatoSpace.sm),
           child: Semantics(
-            liveRegion: true,
+            // Not while it measures: the voice would be measured too.
+            liveRegion: !m.busy,
             child: Text(
               status,
               key: const Key('setup-room-status'),
@@ -516,12 +530,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Measure', 'Ölç'),
           onPrimary: running
               ? null
-              : () => unawaited(
-                  startPracticeCapture(
-                    context,
-                    (action) => m.measureRoom(captureAction: action),
-                  ),
-                ),
+              : () => _capture((a) => m.measureRoom(captureAction: a)),
         )
       else
         _buttons(
@@ -529,12 +538,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Continue', 'Devam'),
           onPrimary: () => _next(skipped: false),
           secondary: localized(context, 'Measure again', 'Tekrar ölç'),
-          onSecondary: () => unawaited(
-            startPracticeCapture(
-              context,
-              (action) => m.measureRoom(captureAction: action),
-            ),
-          ),
+          onSecondary: () => _capture((a) => m.measureRoom(captureAction: a)),
           canSkip: false,
         ),
     ]);
@@ -655,7 +659,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
         Padding(
           padding: const EdgeInsets.only(top: OstinatoSpace.sm),
           child: Semantics(
-            liveRegion: true,
+            // Not while it measures: the voice would be measured too.
+            liveRegion: !m.busy,
             child: Text(
               status,
               key: const Key('setup-latency-status'),
@@ -673,12 +678,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Continue', 'Devam'),
           onPrimary: () => _next(skipped: false),
           secondary: localized(context, 'Measure again', 'Tekrar ölç'),
-          onSecondary: () => unawaited(
-            startPracticeCapture(
-              context,
-              (action) => m.calibrateLatency(captureAction: action),
-            ),
-          ),
+          onSecondary: () =>
+              _capture((a) => m.calibrateLatency(captureAction: a)),
           canSkip: false,
         )
       else
@@ -687,12 +688,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Measure', 'Ölç'),
           onPrimary: running
               ? null
-              : () => unawaited(
-                  startPracticeCapture(
-                    context,
-                    (action) => m.calibrateLatency(captureAction: action),
-                  ),
-                ),
+              : () => _capture((a) => m.calibrateLatency(captureAction: a)),
         ),
     ]);
   }

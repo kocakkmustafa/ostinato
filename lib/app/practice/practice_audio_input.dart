@@ -69,11 +69,13 @@ PracticeAudioCaptureAction? practiceCaptureActionFor(BuildContext context) {
 /// ([MicPermissionGate]); the debug fake asks nothing and gets no action.
 Future<void> startPracticeCapture(
   BuildContext context,
-  Future<void> Function(PracticeAudioCaptureAction? action) start,
-) => MicPermissionGate.startAfterPermission(
+  Future<void> Function(PracticeAudioCaptureAction? action) start, {
+  bool Function()? wanted,
+}) => MicPermissionGate.startAfterPermission(
   context,
   start,
   mint: practiceCaptureActionFor,
+  wanted: wanted,
   skip: kFakeMicEnabled,
 );
 
