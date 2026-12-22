@@ -277,7 +277,6 @@ final class AccountOwnershipEpoch extends ChangeNotifier
   }) : _runtime = runtime,
        _coordinator = deletionCoordinator,
        _seedSession = runtime.account.supabase.auth.currentSession,
-       _observedSession = runtime.account.supabase.auth.currentSession,
        _observedUserId = runtime.account.currentUser?.id,
        _observedAccessToken =
            runtime.account.supabase.auth.currentSession?.accessToken {
@@ -295,7 +294,6 @@ final class AccountOwnershipEpoch extends ChangeNotifier
   final AccountDeletionCoordinator _coordinator;
   late final StreamSubscription<AuthState> _authSubscription;
   Session? _seedSession;
-  Session? _observedSession;
   String? _observedUserId;
   String? _observedAccessToken;
   int _epoch = 0;
@@ -348,6 +346,9 @@ final class AccountOwnershipEpoch extends ChangeNotifier
     _runtime.account.currentUser?.id,
   );
 
+  /// The SDK can put an equal Session in place without an event, at every start
+  /// with a stored session. The proof below belongs to exactly that object;
+  /// person and token must still be the ones the last event carried.
   AccountDeletionOwnership beginDeletion(AccountPageOwnership page) {
     final id = _runtime.account.currentUser?.id;
     final token = _runtime.account.supabase.auth.currentSession?.accessToken;
@@ -360,8 +361,7 @@ final class AccountOwnershipEpoch extends ChangeNotifier
         token == null ||
         token.isEmpty ||
         id != _observedUserId ||
-        token != _observedAccessToken ||
-        !identical(_observedSession, _runtime.account.supabase.auth.currentSession)) {
+        token != _observedAccessToken) {
       throw StateError('Account page ownership has changed');
     }
     return AccountDeletionOwnership._(this, _epoch, id, token);
@@ -401,7 +401,6 @@ final class AccountOwnershipEpoch extends ChangeNotifier
     final changedToken = token != _observedAccessToken;
     _authObserved = true;
     _seedSession = null;
-    _observedSession = state.session;
     _observedUserId = id;
     _observedAccessToken = token;
     if (seedReplay) return;
