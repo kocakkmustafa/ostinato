@@ -76,6 +76,7 @@ final class _Phone {
   }
 
   final WidgetTester tester;
+  final phase = ValueNotifier(MotionIdentityPhase.signedOut);
   int context = 0;
   int revision = 0;
   int windows = 0;
@@ -302,13 +303,12 @@ Future<_Phone> _open(
   final home = screen();
   tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
   final user = ValueNotifier<String?>(null);
-  final phase = ValueNotifier(MotionIdentityPhase.signedOut);
   addTearDown(user.dispose);
-  addTearDown(phase.dispose);
+  addTearDown(phone.phase.dispose);
   await tester.pumpWidget(
     OstinatoAudioRoot(
       userId: user,
-      phase: phase,
+      phase: phone.phase,
       testCaptureArbiter: NativeAudioArbiterChannel(),
       allowTestAcquisition: output,
       builder: (host) => host.wrap(
@@ -706,6 +706,34 @@ void main() {
     await _settle(tester);
     expect(phone.starts, ['record']);
     expect(phone.windows, 0);
+  });
+
+  _case('a running capture is not disturbed by a read for another start', (
+    tester,
+  ) async {
+    final phone = await _open(tester, TunerScreen.new);
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.running, isNotNull);
+    expect(
+      PracticeAudioCaptureScope.refreshFor(
+        tester.element(find.byType(TunerScreen)),
+      ),
+      isNull,
+    );
+  });
+
+  _case('the account changes while the state is read: that tap is over', (
+    tester,
+  ) async {
+    final phone = await _open(tester, TunerScreen.new);
+    phone.duringRead = () {
+      phone.phase.value = MotionIdentityPhase.verifying;
+      phone.phase.value = MotionIdentityPhase.signedOut;
+    };
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
   });
 
   for (final (name, screen, start, stop) in [
