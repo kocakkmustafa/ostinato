@@ -23,6 +23,7 @@ import 'support/rust_probe/frb_generated.dart';
 /// each function's name as text in the library, so this also finds a function
 /// that has no symbol of its own (inlined or stripped).
 const _testOnly = [
+  'wire__crate__api__add',
   'panic_probe',
   'dft_magnitude',
   'samples is empty',
@@ -126,6 +127,16 @@ void main() {
     // The probe library shows that the search can find them.
     expect(found('ostinato_probe'), _testOnly);
     expect(found('ostinato_native'), isEmpty);
+  });
+
+  test('a panic in the shipped library unwinds too, as in the probe', () {
+    for (final manifest in ['rust/Cargo.toml', 'rust/probe/Cargo.toml']) {
+      final panic = RegExp(
+        r'^\[profile\.release\]$[\s\S]*?^panic = "(\w+)"$',
+        multiLine: true,
+      ).firstMatch(File(manifest).readAsStringSync());
+      expect(panic?[1], 'unwind', reason: manifest);
+    }
   });
 
   test('the probe uses the same crate versions as the shipped library', () {

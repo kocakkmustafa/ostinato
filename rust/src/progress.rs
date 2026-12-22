@@ -29,6 +29,10 @@ pub(crate) fn merge(
     mine: ProgressLedger,
     theirs: ProgressLedger,
 ) -> Result<ProgressLedger, ProgressError> {
+    // Önce bütün biçimler: bozuk bir kayıt "uygulamayı güncelle"yi gizlemesin.
+    for r in mine.records.iter().chain(&theirs.records) {
+        known_format(r)?;
+    }
     let merged = ledger(mine)?
         .merge(&ledger(theirs)?)
         .map_err(|_| error(ProgressErrorKind::AccountMismatch, "", "account_id"))?;
@@ -94,8 +98,7 @@ fn ledger(from: ProgressLedger) -> Result<Ledger, ProgressError> {
     Ok(out)
 }
 
-fn entry(r: ProgressRecord) -> Result<Entry, ProgressError> {
-    // Biçim önce: yeni biçimin öteki alanları burada tanınmayabilir.
+fn known_format(r: &ProgressRecord) -> Result<(), ProgressError> {
     if r.format > FORMAT {
         return Err(error(
             ProgressErrorKind::NewerFormat,
@@ -103,6 +106,12 @@ fn entry(r: ProgressRecord) -> Result<Entry, ProgressError> {
             "format",
         ));
     }
+    Ok(())
+}
+
+fn entry(r: ProgressRecord) -> Result<Entry, ProgressError> {
+    // Biçim önce: yeni biçimin öteki alanları burada tanınmayabilir.
+    known_format(&r)?;
     let lesson_id = r.lesson_id.clone();
     checked_entry(r).map_err(|field| invalid(&lesson_id, field))
 }
@@ -111,9 +120,11 @@ fn checked_entry(r: ProgressRecord) -> Checked<Entry> {
     if r.format != FORMAT {
         return Err("format");
     }
-    let lesson = r.lesson_id.strip_prefix(r.course_id.as_str());
-    if r.course_id.is_empty() || !lesson.is_some_and(|s| s.len() > 1 && s.starts_with('-')) {
-        return Err("course_id");
+    // İlk tireye kadar: `gtr-s1` de kabul edilse aynı ders iki kayıt olurdu.
+    match r.lesson_id.split_once('-') {
+        Some((course, rest)) if course == r.course_id && !course.is_empty() && !rest.is_empty() => {
+        }
+        _ => return Err("course_id"),
     }
     let payload = Payload {
         runs_base: int(r.runs_base, "runs_base")?,
@@ -406,6 +417,38 @@ mod tests {
         let out = merge_progress(book(vec![full()]), book(vec![])).unwrap();
         assert_eq!(out, book(vec![full()]));
         assert_eq!(merged(full(), full()), full());
+    }
+
+    #[test]
+    fn a_share_is_rounded_once_and_then_stays() {
+        for x in [0.000_249, 2.0 / 3.0, 29.0 / 31.0] {
+            let r = with(|r| r.best_accuracy = Some(x));
+            let once = merged(r.clone(), r);
+            assert!((once.best_accuracy.unwrap() - x).abs() <= 0.000_000_5);
+            assert_eq!(merged(once.clone(), once.clone()), once);
+        }
+    }
+
+    #[test]
+    fn a_newer_record_is_reported_before_a_damaged_one() {
+        let damaged = with(|r| r.best_bpm = Some(-1));
+        let newer = with(|r| r.format = 3);
+        for (a, b) in [(&damaged, &newer), (&newer, &damaged)] {
+            let e = merge_progress(book(vec![a.clone()]), book(vec![b.clone()])).unwrap_err();
+            assert_eq!(e.kind, ProgressErrorKind::NewerFormat);
+        }
+    }
+
+    #[test]
+    fn the_course_is_the_text_before_the_first_hyphen() {
+        for (course, lesson) in [("gtr-s1", "gtr-s1-m02-02"), ("", "-s1"), ("gtr", "gtr-")] {
+            let r = with(|r| {
+                r.course_id = course.into();
+                r.lesson_id = lesson.into();
+            });
+            let e = merge_progress(book(vec![r]), book(vec![])).unwrap_err();
+            assert_eq!(e.field, "course_id");
+        }
     }
 
     #[test]

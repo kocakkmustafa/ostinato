@@ -100,6 +100,10 @@ Matcher _refused(ProgressErrorKind kind, String field) => throwsA(
       .having((e) => e.lessonId, 'lessonId', _lesson),
 );
 
+Matcher _sameFieldsAs(ProgressRecord r) => isA<ProgressRecord>()
+    .having((x) => jsonEncode(x.practice), 'practice', jsonEncode(r.practice))
+    .having((x) => x.updatedAt, 'updatedAt', r.updatedAt);
+
 void main() {
   // Before the library is loaded, so this group comes first.
   test('without the library a call is an error the app can catch', () async {
@@ -148,6 +152,31 @@ void main() {
         (progressFileFormat, 'gtr', false, _phone),
       );
       expect(back.updatedAt, _day.millisecondsSinceEpoch);
+    });
+
+    test('time is kept to the millisecond, a share to the millionth', () async {
+      final sent = _record(
+        practice: V1PracticeRecord(
+          lessonId: _lesson,
+          bestAccuracy: 2 / 3,
+          lastRunAt: _day.add(const Duration(microseconds: 456)),
+        ),
+      );
+      final once = await _merge(sent, sent);
+      expect(once.practice.lastRunAt, _day);
+      expect(once.practice.bestAccuracy, .666667);
+      expect(await _merge(once, once), _sameFieldsAs(once));
+    });
+
+    test('a row of another lesson or generation is not relabelled', () {
+      expect(
+        () => _record(practice: _practice, generation: 4),
+        throwsArgumentError,
+      );
+      expect(
+        () => _record(check: _check(V1CheckEvidence.testPass), generation: 4),
+        throwsArgumentError,
+      );
     });
 
     test('runs made on two phones add up, a repeat changes nothing', () async {
@@ -243,7 +272,7 @@ void main() {
     });
 
     test('the course is the prefix of the lesson, not the app', () async {
-      for (final course in ['ear', 'ostinato', '']) {
+      for (final course in ['ear', 'ostinato', 'gtr-s1', '']) {
         await expectLater(
           _merge(_record(courseId: course), _record()),
           _refused(ProgressErrorKind.invalidRecord, 'course_id'),

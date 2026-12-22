@@ -46,7 +46,7 @@ The boundary test forbids packages from importing the app or each other and from
 ### 1.3 Rust crate `rust/` and how Dart reaches it
 
 - One crate, `ostinato_native`, `staticlib` + `cdylib` (`rust/Cargo.toml:5`, `:12-15`); toolchain pinned to a concrete version in `rust/rust-toolchain.toml:5`.
-- Modules: `api` (the only surface exposed to Dart), and pure logic not exposed: `dsp`, `sync`, `progress`, `srs`, `practice`, `retention`, `drill` (`rust/src/lib.rs`).
+- Modules: `api` (the only surface exposed to Dart), and pure logic that Dart reaches only through `api`, if at all: `dsp`, `sync`, `progress`, `srs`, `practice`, `retention`, `drill` (`rust/src/lib.rs`).
 - Exposed functions today: `srs_schedule`, `merge_progress`, `delete_progress`, `restart_progress` (`rust/src/api/mod.rs`). `rust/src/progress.rs` checks every progress record from Dart; a wrong or newer one is a `ProgressError`.
 - Test-only functions (`add`, `dft_magnitude`, `panic_probe`) are in their own crate `rust/probe`. `hook/build.dart` builds it only for the test host, never for iOS or Android.
 - Bridge: `flutter_rust_bridge` 2.13.0 on both sides (`pubspec.yaml`, `rust/Cargo.toml:18`). Codegen config `rust/flutter_rust_bridge.yaml` writes `lib/src/rust/api.dart`, `lib/src/rust/frb_generated.dart`, `lib/src/rust/frb_generated.io.dart`; the Rust side is `rust/src/frb_generated.rs`.

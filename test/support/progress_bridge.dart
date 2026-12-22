@@ -16,63 +16,77 @@ ProgressRecord progressRecordOf({
   V1PracticeRecord? practice,
   V1LessonCheck? check,
   Map<int, TestSectionResult> parts = const {},
-}) => ProgressRecord(
-  format: format,
-  courseId: courseId,
-  lessonId: lessonId,
-  generation: generation,
-  deleted: false,
-  updatedAt: updatedAt.millisecondsSinceEpoch,
-  deviceId: deviceId,
-  runsBase: practice?.runsBase ?? 0,
-  runsByDevice: [
-    for (final e in (practice?.runsByDevice ?? const <String, int>{}).entries)
-      ProgressDeviceRuns(deviceId: e.key, runs: e.value),
-  ],
-  bestAccuracy: practice?.bestAccuracy,
-  bestHeard: practice?.bestHeard,
-  bestBpm: practice?.bestBpm,
-  bests: [
-    for (final b in practice?.bests ?? const <BestAttempt>[])
-      ProgressAttempt(
-        criteria: b.criteria,
-        passed: b.passed,
-        bpm: b.bpm,
-        correct: b.correct,
-        different: b.different,
-        unheard: b.unheard,
-        at: b.at.millisecondsSinceEpoch,
-      ),
-  ],
-  lastRunAt: practice?.lastRunAt?.millisecondsSinceEpoch,
-  passed: _pass(
-    practice?.passedAt,
-    practice?.passedBpm,
-    practice?.passedCriteria,
-  ),
-  completed: _pass(
-    practice?.completedAt,
-    practice?.completedBpm,
-    practice?.completedCriteria,
-  ),
-  check: check == null
-      ? null
-      : ProgressCheck(
-          // The stored name, never the enum index.
-          evidence: check.evidence.json,
-          at: check.at.millisecondsSinceEpoch,
-          criteria: check.criteria,
+}) {
+  // A row of another generation may be deleted work; the caller decides about
+  // it (and about rows without one) before it builds a record.
+  for (final (id, rowGeneration) in [
+    if (practice != null) (practice.lessonId, practice.generation),
+    if (check != null) (check.lessonId, check.generation),
+    for (final p in parts.values) (lessonId, p.generation),
+  ]) {
+    if (id != lessonId ||
+        (rowGeneration != null && rowGeneration != generation)) {
+      throw ArgumentError('row $id/$rowGeneration in $lessonId/$generation');
+    }
+  }
+  return ProgressRecord(
+    format: format,
+    courseId: courseId,
+    lessonId: lessonId,
+    generation: generation,
+    deleted: false,
+    updatedAt: updatedAt.millisecondsSinceEpoch,
+    deviceId: deviceId,
+    runsBase: practice?.runsBase ?? 0,
+    runsByDevice: [
+      for (final e in (practice?.runsByDevice ?? const <String, int>{}).entries)
+        ProgressDeviceRuns(deviceId: e.key, runs: e.value),
+    ],
+    bestAccuracy: practice?.bestAccuracy,
+    bestHeard: practice?.bestHeard,
+    bestBpm: practice?.bestBpm,
+    bests: [
+      for (final b in practice?.bests ?? const <BestAttempt>[])
+        ProgressAttempt(
+          criteria: b.criteria,
+          passed: b.passed,
+          bpm: b.bpm,
+          correct: b.correct,
+          different: b.different,
+          unheard: b.unheard,
+          at: b.at.millisecondsSinceEpoch,
         ),
-  parts: [
-    for (final p in parts.values)
-      ProgressPart(
-        index: p.index,
-        passed: p.passed,
-        at: p.at.millisecondsSinceEpoch,
-        criteria: p.criteria,
-      ),
-  ],
-);
+    ],
+    lastRunAt: practice?.lastRunAt?.millisecondsSinceEpoch,
+    passed: _pass(
+      practice?.passedAt,
+      practice?.passedBpm,
+      practice?.passedCriteria,
+    ),
+    completed: _pass(
+      practice?.completedAt,
+      practice?.completedBpm,
+      practice?.completedCriteria,
+    ),
+    check: check == null
+        ? null
+        : ProgressCheck(
+            // The stored name, never the enum index.
+            evidence: check.evidence.json,
+            at: check.at.millisecondsSinceEpoch,
+            criteria: check.criteria,
+          ),
+    parts: [
+      for (final p in parts.values)
+        ProgressPart(
+          index: p.index,
+          passed: p.passed,
+          at: p.at.millisecondsSinceEpoch,
+          criteria: p.criteria,
+        ),
+    ],
+  );
+}
 
 ProgressPass? _pass(DateTime? at, int? bpm, int? criteria) => at == null
     ? null
