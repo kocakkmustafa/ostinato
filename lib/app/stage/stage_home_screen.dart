@@ -13,6 +13,8 @@ import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusRing;
 import '../ostinato_release_policy.dart';
 import '../practice/loop/metronome_beat_view.dart';
+import '../practice/loop/practice_loop_mirror_card.dart'
+    show MirrorCameraFactory;
 import '../practice/loop/practice_loop_screen.dart';
 import '../practice/loop/practice_outcome.dart';
 import '../practice/loop/practice_progress_store.dart';
@@ -108,7 +110,14 @@ class StageHomeScreen extends StatefulWidget {
     this.ghostOpen = ostinatoGhostScreenOpen,
     this.ghostStore,
     this.ghostStoreFactory,
+    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
+    this.mirrorCamera,
   });
+
+  /// O2-064: the practice screen's camera mirror card, the same one as in
+  /// plain practice (release flag). Tests inject the camera.
+  final bool cameraLessonsOpen;
+  final MirrorCameraFactory? mirrorCamera;
 
   // OST-UX-05g: the Ghost (Help) flag and its local store. Null store = the
   // account's own file; tests inject one (or a per-account factory).
@@ -237,8 +246,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   PracticeSessionController? _pc;
   bool _playing = false;
 
-  /// OST-UX-05g3: the Recalling 3 s preview is on; it locks the stage like a
-  /// run (shelf, handles, help, lesson change) until it ends or is cancelled.
+  /// OST-UX-05g3: the Recalling 3 s preview is on, or the camera mirror opens
+  /// or is open (O2-064); it locks the stage like a run (shelf, handles, help,
+  /// lesson change) until it ends or is cancelled.
   bool _previewLock = false;
   bool get _busy => _playing || _previewLock;
 
@@ -885,8 +895,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             padding: const EdgeInsets.only(top: OstinatoSpace.sm),
             child: SessionTuningGateCard(
               preset: TuningPresets.guitarStandard,
-              onTune: (c) =>
-                  (widget.tunerOpener ?? (c) => tuner.openTuner(c))(c),
+              // Off while the camera mirror opens or closes (O2-064).
+              onTune: _previewLock
+                  ? null
+                  : (c) => (widget.tunerOpener ?? (c) => tuner.openTuner(c))(c),
             ),
           )
         : null;
@@ -958,6 +970,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           checksFactory: widget.checksFactory,
           setupStore: widget.setupStore,
           paidFeaturesAvailable: widget.paidFeaturesAvailable,
+          cameraLessonsOpen: widget.cameraLessonsOpen,
           onSessionFinished: (e) => _recordWeekly(
             e,
             e.course == 'ear' ? PracticeCourse.ear : PracticeCourse.guitar,
@@ -1203,6 +1216,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                           lesson: data.lesson.lesson,
                           progress: _progress!,
                           stageMode: true,
+                          cameraLessonsOpen: widget.cameraLessonsOpen,
+                          mirrorCamera: widget.mirrorCamera,
                           // OST-UX-05g: the older P0-07 ghost panel never shows on the stage, even
                           // when `ostinatoGhostScreenOpen` is on (the stage has its own Help).
                           ghostScreen: false,
