@@ -121,6 +121,7 @@ void main() {
   test('cannot be read at all: an error, nothing moved', () async {
     final f = file(_name)..writeAsStringSync('{');
     await Process.run('chmod', ['000', f.path]);
+    addTearDown(() => Process.run('chmod', ['600', f.path]));
     await expectLater(store().load(), throwsA(isA<FileSystemException>()));
     await expectLater(
       store().recordOffAppPractice(),
@@ -129,7 +130,7 @@ void main() {
     await Process.run('chmod', ['600', f.path]);
     expect(names(), [_name]);
     expect(f.readAsStringSync(), '{');
-  });
+  }, skip: Platform.environment['USER'] == 'root' ? 'root reads 000' : false);
 
   test('missing and empty: a fresh start, no copy', () async {
     expect((await store().load()).goal, 3);

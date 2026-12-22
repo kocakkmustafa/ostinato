@@ -12,6 +12,7 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/screens/settings_copy.dart';
+import 'package:ostinato/app/stage/device_layer.dart';
 import 'package:ostinato/app/stage/listening_off_store.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/ui_copy.dart';
@@ -51,6 +52,7 @@ void main() {
     String tag = 'en',
     double scale = 1,
     ValueNotifier<String?>? user,
+    Future<void> Function(BuildContext)? settings,
   }) {
     final stage = StageHomeScreen(
       catalog: catalog,
@@ -69,6 +71,7 @@ void main() {
       listeningOffStore: MemoryListeningOffStore(),
       micStatus: () async => PermissionStatus.granted,
       weeklyGoalLoader: () async => null,
+      settingsOpener: settings,
     );
     return MaterialApp(
       theme: ostinatoTheme(),
@@ -174,10 +177,11 @@ void main() {
     await dispose05f(t, rig);
   });
 
-  testWidgets('goes when a run starts and does not come back after it', (
-    t,
-  ) async {
-    file(_progressFile).writeAsStringSync(_newer);
+  Future<void> reread(WidgetTester t, String what, bool shown) =>
+      pumpUntilTrue(t, () => _notice.evaluate().isNotEmpty == shown, what);
+
+  testWidgets('damaged: goes when a run starts and stays away', (t) async {
+    file(_progressFile).writeAsStringSync('{');
     await open(t, app());
     expect(_notice, findsOneWidget);
     await play05f(t);
@@ -190,21 +194,84 @@ void main() {
     await dispose05f(t, rig);
   });
 
-  testWidgets('another account: the notice of the first one goes', (t) async {
-    final user = ValueNotifier<String?>(null);
-    addTearDown(user.dispose);
-    file(_progressFile).writeAsStringSync('{');
-    account('u1');
-    await open(t, app(user: user));
-    expect(_notice, findsOneWidget);
-    user.value = 'u1';
-    await t.pump();
-    await pumpUntilTrue(
-      t,
-      () => _play.evaluate().isNotEmpty,
-      'the stage of the second account',
-    );
+  testWidgets('newer: hidden in a run, back after it (still not saving)', (
+    t,
+  ) async {
+    file(_progressFile).writeAsStringSync(_newer);
+    await open(t, app());
+    await play05f(t);
     expect(_notice, findsNothing);
+    await t.binding.handlePopRoute();
+    await t.pump();
+    await t.pump();
+    expectLines(SettingsCopy.newerVersionLines);
+    await dispose05f(t, rig);
+  });
+
+  testWidgets('progress reset in Settings: the newer notice goes', (t) async {
+    file(_progressFile).writeAsStringSync(_newer);
+    await open(t, app(settings: (_) async => file(_progressFile).deleteSync()));
+    expect(_notice, findsOneWidget);
+    await t.tap(find.byKey(const Key('stage-handle-setup')));
+    await t.pump();
+    final layer = t.widget<DeviceLayer>(find.byType(DeviceLayer));
+    layer.openSettings();
+    await reread(t, 'the notice goes', false);
+    await dispose05f(t, rig);
+  });
+
+  testWidgets('damaged while the app is open: My path finds it, stage tells', (
+    t,
+  ) async {
+    await open(t, app());
+    expect(_notice, findsNothing);
+    file(_progressFile).writeAsStringSync('{');
+    await t.tap(find.byKey(const Key('stage-handle-path')));
+    await reread(t, 'the notice comes', true);
+    expectLines([SettingsCopy.progressQuarantined]);
+    await dispose05f(t, rig);
+  });
+
+  for (final (name, bytes) in [('damaged', '{'), ('newer', _newer)]) {
+    testWidgets('$name file of one account is not told to another', (t) async {
+      final user = ValueNotifier<String?>(null);
+      addTearDown(user.dispose);
+      file(_progressFile).writeAsStringSync(bytes);
+      account('u1');
+      await open(t, app(user: user));
+      expect(_notice, findsOneWidget);
+      // The first account's file is read once more and nobody takes the event.
+      file(_progressFile).writeAsStringSync(bytes);
+      await t.runAsync(
+        V1PracticeProgressStore(
+          directoryProvider: () async => account(null),
+        ).load,
+      );
+      user.value = 'u1';
+      await t.pump();
+      expect(_notice, findsNothing);
+      await pumpUntilTrue(
+        t,
+        () => _play.evaluate().isNotEmpty,
+        'the stage of the second account',
+      );
+      expect(_notice, findsNothing);
+      // Back to the first account: its own notice is still told.
+      user.value = null;
+      await t.pump();
+      await pumpUntilTrue(t, () => _play.evaluate().isNotEmpty, 'the first');
+      expect(_notice, findsOneWidget);
+      await dispose05f(t, rig);
+    });
+  }
+
+  testWidgets('told on the stage: the course list does not say it again', (
+    t,
+  ) async {
+    file(_progressFile).writeAsStringSync('{');
+    await open(t, app());
+    expect(_notice, findsOneWidget);
+    expect(V1ProgressQuarantineNotice.takePending(), isFalse);
     await dispose05f(t, rig);
   });
 

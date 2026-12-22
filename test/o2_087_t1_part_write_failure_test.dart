@@ -1,5 +1,6 @@
 // O2-087-T1: a test-part result that cannot be written (a full disk) is told
 // to the learner; Retry writes the same result, the part is not done again.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -22,11 +23,16 @@ const _full = FileSystemException('write failed', 'x', OSError('ENOSPC', 28));
 
 final class _Flow implements TestFlowProgress {
   Object? failure;
+  Object? loadFailure;
+  Completer<void>? gate;
   int records = 0;
   final data = <int, TestSectionResult>{};
   @override
-  Future<Map<int, TestSectionResult>> load(String lessonId) async =>
-      Map.of(data);
+  Future<Map<int, TestSectionResult>> load(String lessonId) async {
+    if (loadFailure != null) throw loadFailure!;
+    return Map.of(data);
+  }
+
   @override
   Future<TestSectionResult> record(
     String lessonId,
@@ -35,6 +41,7 @@ final class _Flow implements TestFlowProgress {
     DateTime? at,
   }) async {
     records++;
+    await gate?.future;
     if (failure != null) throw failure!;
     return data[index] = mergeSectionResult(
       data[index],
@@ -151,6 +158,25 @@ void main() {
     expect(partsRun, 1);
   });
 
+  testWidgets('last part written, parts not readable: Retry ends the test', (
+    t,
+  ) async {
+    for (final i in required.skip(1)) {
+      await flow.record(lesson.id, i, passed: true);
+    }
+    await open(t);
+    flow.loadFailure = _full;
+    await tap(t, 'test-flow-continue');
+    expect(find.byKey(const Key('test-flow-load-error')), findsOneWidget);
+    expect(checks.recorded, isEmpty);
+
+    flow.loadFailure = null;
+    await tap(t, 'test-flow-load-retry');
+    expect(find.byKey(const Key('test-flow-result')), findsOneWidget);
+    expect(checks.recorded, [V1CheckEvidence.testPass]);
+    expect(partsRun, 1);
+  });
+
   testWidgets('a real store that cannot write: told, the old file stays', (
     t,
   ) async {
@@ -191,8 +217,12 @@ void main() {
   testWidgets('leaving while the write fails: no error', (t) async {
     flow.failure = _full;
     await open(t);
+    flow.gate = Completer<void>();
     await t.tap(find.byKey(const Key('test-flow-continue')));
+    await t.pump();
+    expect(flow.records, 1);
     await t.pumpWidget(const SizedBox());
+    flow.gate!.complete();
     await t.pumpAndSettle();
     expect(t.takeException(), isNull);
   });

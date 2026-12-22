@@ -63,6 +63,10 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   /// screen says so and Retry writes the same result again.
   ({int index, bool passed})? _unsaved;
 
+  /// The part was written but the parts could not be read back, so it is not
+  /// known yet whether the test is complete: Retry goes on from there.
+  ({int index, bool passed})? _unfinished;
+
   List<V1TestSection> get _parts => widget.lesson.practice.sections;
 
   @override
@@ -98,8 +102,16 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   }
 
   void _retryLoad() {
-    setState(() => _loadFailed = false);
-    unawaited(_load());
+    final unfinished = _unfinished;
+    setState(() {
+      _loadFailed = false;
+      _unfinished = null;
+    });
+    unawaited(
+      unfinished == null
+          ? _load()
+          : _save(unfinished.index, passed: unfinished.passed),
+    );
   }
 
   Widget _loadError(BuildContext context) => _errorView(
@@ -125,6 +137,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         onRetry: () {
           setState(() {
             _unsaved = null;
+            _loadFailed = false;
             _results = null; // busy until the write and the read are done
           });
           unawaited(_save(result.index, passed: result.passed));
@@ -194,6 +207,14 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     try {
       await widget.store.record(widget.lesson.id, index, passed: passed);
       await _load();
+      if (_loadFailed) {
+        if (!mounted) return;
+        setState(() {
+          _results = null; // the older parts would hide the error
+          _unfinished = (index: index, passed: passed);
+        });
+        return;
+      }
       if (_next == null) {
         await widget.checks.record(widget.lesson.id, V1CheckEvidence.testPass);
       }
