@@ -195,8 +195,6 @@ private let testPermit = VideoPermitMessage(
     // seconds with a real player and hoping to get buffer status updates.
     let realObjectFactory = FVPDefaultAVFactory()
     let player = try createTexturePlayer(uri: mp4TestURI, avFactory: realObjectFactory)
-    player.eventListener = FVPEventBridge(
-      messenger: StubBinaryMessenger(), channelName: "flutter.dev/videoPlayer/videoEvents1")
     let avPlayer = try #require(player.player)
     avPlayer.play()
 
@@ -465,6 +463,8 @@ private let testPermit = VideoPermitMessage(
       try await Task.sleep(nanoseconds: UInt64(checkInterval * 1_000_000_000))
     }
 
+    #expect(weakPlayer == nil)
+
     await MainActor.run {
       avPlayer?.willChangeValue(forKey: "rate")
       avPlayer?.didChangeValue(forKey: "rate")
@@ -632,7 +632,7 @@ private let testPermit = VideoPermitMessage(
       #expect(audioSession.category == .ambient)
     }
 
-    @Test func setMixWithOthersShouldNoOpWhenNoChangesAreRequired() throws {
+    @Test func setMixWithOthersIsRefusedEvenWhenNoChangesAreRequired() throws {
       let stubFactory = StubFVPAVFactory()
       let audioSession = TestAudioSession()
       stubFactory.audioSession = audioSession
@@ -1027,7 +1027,7 @@ private let testPermit = VideoPermitMessage(
   }
 
   /// Creates a texture player directly. The plugin of this package refuses texture players, so the
-  /// frame updater and display link are wired here the way the upstream plugin does it.
+  /// frame updater, display link and event listener are wired here the way the upstream plugin does it.
   private func createTexturePlayer(
     uri: String,
     avFactory: FVPAVFactory = StubFVPAVFactory(),
@@ -1047,6 +1047,9 @@ private let testPermit = VideoPermitMessage(
       avFactory: avFactory,
       viewProvider: viewProvider)
     player.setTextureIdentifier(textureRegistry.register(player))
+    // Setting the listener is what registers the player's observers.
+    player.eventListener = FVPEventBridge(
+      messenger: StubBinaryMessenger(), channelName: "flutter.dev/videoPlayer/videoEvents1")
     return player
   }
 
