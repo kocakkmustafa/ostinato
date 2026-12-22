@@ -52,7 +52,7 @@ Read `docs/release/YAYIN-DUZENI.md` (rule; no scripts or credentials in the repo
 | `gates-heavy.yml` | `mut-a` | main push, nightly cron `17 2 * * *`, manual; not on PRs |
 
 - Rule: each job's visible name equals its job key (H-41; `tools/check_workflow_hardening.py:311`). Actions are pinned to full SHAs and workflows are hardened by `tools/check_workflow_hardening.py`. Gate to job mapping: `python3 tools/check_gate_ci_coverage.py --table`.
-- Required checks: which of these are required on `main` is set in the GitHub ruleset, which is NOT in the repo. `.github/workflows/commit-kimligi.yml:9` says the ruleset covers it. Ask the founder or read the repo settings.
+- Required checks: the list is set in the GitHub ruleset, which is NOT in the repo. The last recorded list, what each check really proves and what no check runs: `docs/gates/REQUIRED-CHECKS.md`. For today's list read the repo settings.
 
 ## 7. Licences, notices and rights
 
@@ -72,7 +72,7 @@ Content rights (who owns or licenses the lesson texts, images, fonts, audio, sto
 
 ## 8. Known gaps (a newcomer would still have to ask a person)
 
-1. Which GitHub checks are required on `main`, and the repo settings behind them (section 6).
+1. Whether the recorded list of required checks (`docs/gates/REQUIRED-CHECKS.md`) still equals the repo settings (section 6).
 2. Content and asset rights table (section 7), and any revenue or cost table: not in the repo.
 3. Production Supabase: current state of policies, migrations and settings versus the repo (section 2); the production configuration inventory.
 4. Whether the live store listings match this build: live text is not read by anything in the repo; `docs/store/*` are drafts.
