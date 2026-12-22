@@ -242,6 +242,7 @@ void main() {
         await settle(t);
 
         expect(store.markCalls, 1);
+        await skipFirstMinutes(t);
         await settleStageRoot(t);
       expect(find.byType(StageHomeScreen), findsOneWidget);
         expect(find.byType(OnboardingScreen), findsNothing);
@@ -258,6 +259,7 @@ void main() {
         await boot(t, _DeafStore());
         await t.tap(find.byKey(const Key('onboarding-primary')));
         await settle(t);
+        await skipFirstMinutes(t);
         await settleStageRoot(t);
       expect(find.byType(StageHomeScreen), findsOneWidget);
         expect(t.takeException(), isNull);

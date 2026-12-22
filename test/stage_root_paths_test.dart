@@ -14,6 +14,7 @@ import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
@@ -510,10 +511,12 @@ void main() {
         find.byKey(const Key('onboarding-primary')),
       );
       await tap(t, find.byKey(const Key('onboarding-primary')));
+      await skipFirstMinutes(t);
       await settleStageRoot(t);
       user.value = '11111111-1111-4111-8111-111111111111';
       await frames(t);
       expect(find.byType(OnboardingScreen), findsNothing);
+      expect(find.byType(FirstThreeMinutesScreen), findsNothing);
       expect(find.byType(StageIntroScreen), findsNothing);
       await end(t, user);
     });

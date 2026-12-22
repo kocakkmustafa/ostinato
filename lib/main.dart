@@ -29,7 +29,6 @@ import 'app/practice/own_recording/own_recording_launch_sweep.dart';
 import 'app/motion_account_bootstrap.dart';
 import 'app/ostinato_identity_gate.dart';
 import 'app/first_minutes/first_three_minutes_screen.dart';
-import 'app/ostinato_release_policy.dart';
 import 'app/practice/loop/reference_listen.dart' show ReferencePlaybackPort;
 import 'app/stage/stage_home_screen.dart';
 import 'app/stage/stage_intro_screen.dart';
@@ -422,7 +421,6 @@ class OstinatoHome extends StatefulWidget {
     required this.cueText,
     required this.store,
     required this.alreadyOnboarded,
-    this.firstThreeMinutesOpen = ostinatoFirstThreeMinutesOpen,
     this.firstMinutesPortBuilder,
     this.stageHomeBuilder,
     this.stageIntroPending = false,
@@ -434,8 +432,7 @@ class OstinatoHome extends StatefulWidget {
   final OnboardingStore store;
   final bool alreadyOnboarded;
 
-  /// OST-P0-05 flag (closed by default); tests pass it explicitly.
-  final bool firstThreeMinutesOpen;
+  /// Tests give the first minutes a silent playback path.
   final ReferencePlaybackPort? Function(BuildContext)? firstMinutesPortBuilder;
 
   /// Tests replace the stage (fake catalog, fake audio); null = the real one.
@@ -475,12 +472,12 @@ class _OstinatoHomeState extends State<OstinatoHome> {
         onFinished: () => setState(() => _session.welcomeDone = true),
       );
     }
-    if (widget.firstThreeMinutesOpen &&
-        !widget.alreadyOnboarded &&
-        !_session.firstMinutesDone) {
+    // O2-074: once, on the first launch only. The welcome has written its
+    // marker by now, so the next launch goes straight to the stage.
+    if (!widget.alreadyOnboarded && !_session.firstMinutesDone) {
       return FirstThreeMinutesScreen(
         portBuilder: widget.firstMinutesPortBuilder,
-        onOpenLibrary: () => setState(() => _session.firstMinutesDone = true),
+        onDone: () => setState(() => _session.firstMinutesDone = true),
       );
     }
     if (widget.stageIntroPending && !_session.introDone) {

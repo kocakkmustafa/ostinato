@@ -328,7 +328,7 @@ void main() {
             _host(
               tag,
               FirstThreeMinutesScreen(
-                onOpenLibrary: () {},
+                onDone: () {},
                 portBuilder: (_) => port,
                 nowUs: () => 0,
               ),

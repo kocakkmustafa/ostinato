@@ -95,7 +95,7 @@ void main() {
       child: child!,
     ),
     home: FirstThreeMinutesScreen(
-      onOpenLibrary: () {},
+      onDone: () {},
       portBuilder: (_) => port,
       nowUs: () => clockUs,
       padFocusNode: node,

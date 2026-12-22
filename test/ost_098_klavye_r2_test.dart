@@ -558,6 +558,7 @@ void main() {
         await _press(t, key);
         await _settle(t);
         expect(_onboardingStore.first.markCalls, 1);
+        await skipFirstMinutes(t);
         await settleStageRoot(t);
         await _cleanup(t);
       });

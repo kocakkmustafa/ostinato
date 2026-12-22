@@ -1,17 +1,16 @@
-// Device-day defines guard: the two device-day flags must stay false without
-// a --dart-define, and no store/release build path may mention the define
-// names. Only the files in [_allowed] may contain the marker.
+// Device-day defines guard: the device-day flags are gone (O2-072, O2-073,
+// O2-074), so no define can change what a build shows, and no store/release
+// build path may mention one. Only the files in [_allowed] may contain the
+// marker.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 
 const String _marker = 'OSTINATO_DEVDAY';
 
 /// Explicit allow list (relative paths, prefix match for directories).
 const List<String> _allowed = <String>[
   'docs/device-day/',
-  'lib/app/ostinato_release_policy.dart',
   'test/devday_defines_test.dart',
 ];
 
@@ -104,39 +103,27 @@ Map<String, List<File>> _scanScope() {
 }
 
 void main() {
-  test('the device-day flags are false without a --dart-define', () {
-    // OST-149: first three minutes now has a device-day define; closed by default.
-    expect(ostinatoFirstThreeMinutesOpen, isFalse);
-  });
-
-  test('each device-day flag is read from its own define, default false', () {
-    // A const bool cannot be flipped inside one test process, so the "define
-    // opens it" half is proven on the source: the flag is exactly
-    // `bool.fromEnvironment('<NAME>')` with no defaultValue (so the default is
-    // false) and the name is the documented one.
-    final policy = File(
-      'lib/app/ostinato_release_policy.dart',
-    ).readAsStringSync();
-    const pairs = <String, String>{
-      'ostinatoFirstThreeMinutesOpen': 'OSTINATO_DEVDAY_FIRST_MINUTES',
-    };
-    for (final e in pairs.entries) {
-      final decl = RegExp(
-        'const bool ${e.key} = bool\\.fromEnvironment\\(\\s*'
-        "'${e.value}',?\\s*\\);",
-      );
-      expect(
-        decl.hasMatch(policy),
-        isTrue,
-        reason:
-            '${e.key} must be bool.fromEnvironment(${e.value}) (default false)',
-      );
+  test('no device-day define and no closed switch of the stage, the guides or '
+      'the first minutes is left in the product', () {
+    const needles = <String>[
+      _marker,
+      'ostinatoStageHomeEnabled',
+      'ostinatoGhostScreenOpen',
+      'ostinatoFirstThreeMinutesOpen',
+    ];
+    final hits = <String>[];
+    for (final dir in <String>['lib', 'tool', 'integration_test']) {
+      final files = _filesUnder(dir, where: _skipBuildDirs);
+      expect(files, isNotEmpty, reason: dir);
+      for (final f in files) {
+        final t = _readText(f);
+        if (t == null) continue;
+        for (final n in needles) {
+          if (t.contains(n)) hits.add('${_rel(f)}: $n');
+        }
+      }
     }
-    // The set of device-day defines in the policy is exactly these.
-    final names = RegExp(
-      r"'(OSTINATO_DEVDAY_[A-Z_]+)'",
-    ).allMatches(policy).map((m) => m.group(1)).toSet();
-    expect(names, equals(pairs.values.toSet()));
+    expect(hits, isEmpty);
   });
 
   test('K-122: Rust DSP flag and its device-day define are gone from lib/ '

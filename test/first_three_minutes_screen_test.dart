@@ -1,6 +1,7 @@
-// OST-P0-05 — the first-three-minutes flow (behind a closed flag): three
-// choices, tapping asks for NO microphone permission, voice path permission
-// outcomes, honest summary, no network, flag-off behaviour unchanged.
+// OST-P0-05 — the first-three-minutes flow: three choices, tapping asks for NO
+// microphone permission, voice path permission outcomes, honest summary, no
+// network. O2-074: shown once after the welcome, no switch; every step has a
+// direct way to the lesson, also at large text and right to left.
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -19,15 +20,16 @@ import 'package:ostinato/app/first_minutes/first_minutes_controller.dart';
 import 'package:ostinato/app/first_minutes/first_minutes_copy.dart';
 import 'package:ostinato/app/first_minutes/first_three_minutes_screen.dart';
 import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'package:ostinato/app/practice/loop/reference_listen.dart';
-import 'package:ostinato/app/screens/library_screen.dart';
+import 'package:ostinato/app/screens/onboarding_screen.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:ostinato/main.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'support/fake_practice_audio_port.dart';
 import 'support/localized_widget_ready.dart';
+import 'support/stage_root.dart';
 
 final class _Port implements ReferencePlaybackPort {
   _Port(this.lease);
@@ -132,7 +134,7 @@ void main() {
       child: child!,
     ),
     home: FirstThreeMinutesScreen(
-      onOpenLibrary: () => library++,
+      onDone: () => library++,
       portBuilder: ports ?? (_) => port,
       nowUs: () => clockUs,
     ),
@@ -386,91 +388,222 @@ void main() {
     expect(find.text(FirstMinutesCopy.voiceTitle.$2), findsOneWidget);
   });
 
-  group('flag', () {
+  /// Brings the middle of [f] into view: at the largest text one choice is
+  /// taller than a small phone.
+  Future<void> reach(WidgetTester t, Finder f) async {
+    await Scrollable.ensureVisible(t.element(f), alignment: 0.5);
+    await t.pump();
+  }
+
+  Future<void> tapKey(WidgetTester t, String key) async {
+    final f = find.byKey(Key(key));
+    await reach(t, f);
+    await t.tap(f);
+    await t.pump();
+    await t.pump();
+  }
+
+  /// From the choice page to one inner step, the way a learner gets there.
+  Future<void> goTo(WidgetTester t, String step) async {
+    switch (step) {
+      case 'voice, not asked yet':
+        await tapKey(t, 'fm-choice-voice');
+      case 'voice, denied':
+        micAfterRequest = PermissionStatus.denied;
+        await tapKey(t, 'fm-choice-voice');
+        await tapKey(t, 'fm-voice-allow');
+      case 'voice, denied for good':
+        micStatus = PermissionStatus.permanentlyDenied;
+        await tapKey(t, 'fm-choice-voice');
+        await tapKey(t, 'fm-voice-allow');
+      case 'rhythm':
+        await tapKey(t, 'fm-choice-tap');
+      case 'variation':
+        await tapKey(t, 'fm-choice-tap');
+        await tapKey(t, 'fm-start-beat');
+        await t.pump(const Duration(seconds: 9));
+        expect(find.byKey(const Key('fm-variation-title')), findsOneWidget);
+    }
+  }
+
+  const steps = <String>[
+    'voice, not asked yet',
+    'voice, denied',
+    'voice, denied for good',
+    'rhythm',
+    'variation',
+  ];
+
+  for (final (tag, scale) in const [('en', 1.0), ('en', 3.0), ('ar', 2.0)]) {
+    for (final step in steps) {
+      testWidgets('$step: "Go to practice" is one named tap away '
+          '($tag, text x$scale)', (t) async {
+        t.view.physicalSize = const Size(320, 568);
+        t.view.devicePixelRatio = 1;
+        addTearDown(t.view.reset);
+        final semantics = t.ensureSemantics();
+        await boot(
+          t,
+          host(language: tag, textScale: scale),
+          tag: tag,
+        );
+        final context = t.element(find.byKey(const Key('fm-choice-title')));
+        final name = uiText(context, FirstMinutesCopy.openLibrary);
+        expect(
+          Directionality.of(context),
+          tag == 'ar' ? TextDirection.rtl : TextDirection.ltr,
+        );
+        await goTo(t, step);
+        final heading = find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.header == true,
+        );
+        expect(heading, findsOneWidget, reason: 'the step has a heading');
+        expect(
+          t.getTopLeft(heading).dy,
+          lessThan(568),
+          reason: 'a step starts at its top',
+        );
+        final go = find.byKey(const Key('fm-practice'));
+        await reach(t, go);
+        expect(go.hitTestable(), findsOneWidget);
+        expect(t.getSize(go).height, greaterThanOrEqualTo(48));
+        expect(
+          t.getSemantics(go),
+          isSemantics(label: name, isButton: true, hasTapAction: true),
+        );
+        expect(t.takeException(), isNull, reason: 'no overflow');
+        await t.tap(go);
+        expect(library, 1);
+        semantics.dispose();
+      });
+    }
+  }
+
+  for (final step in steps) {
+    testWidgets('$step: the system\'s back returns to the choices', (t) async {
+      await boot(t, host());
+      await goTo(t, step);
+      expect(find.byKey(const Key('fm-choice-title')), findsNothing);
+      expect(await t.binding.handlePopRoute(), isTrue, reason: 'stays open');
+      await t.pump();
+      await t.pump();
+      expect(find.byKey(const Key('fm-choice-title')), findsOneWidget);
+      expect(library, 0);
+    });
+  }
+
+  testWidgets('the system\'s back while the beat plays stops it', (t) async {
+    await boot(t, host());
+    await tapKey(t, 'fm-choice-tap');
+    await tapKey(t, 'fm-start-beat');
+    expect(find.byKey(const Key('fm-tap-pad')), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pump();
+    await t.pump();
+    expect(find.byKey(const Key('fm-choice-title')), findsOneWidget);
+    await t.pump(const Duration(seconds: 9));
+    expect(find.byKey(const Key('fm-choice-title')), findsOneWidget);
+    expect(find.byKey(const Key('fm-variation-title')), findsNothing);
+  });
+
+  test('the microphone path is never sold as a singing measurement', () {
+    final voice = [
+      FirstMinutesCopy.voiceTitle,
+      FirstMinutesCopy.voiceBody,
+      FirstMinutesCopy.voiceExplain,
+      FirstMinutesCopy.voiceGranted,
+      FirstMinutesCopy.voiceDenied,
+      FirstMinutesCopy.voicePermanent,
+    ];
+    for (final (en, tr) in voice) {
+      expect(en.toLowerCase(), isNot(matches(RegExp(r'\b(sing|vocal|pitch)'))));
+      expect(tr.toLowerCase(), isNot(matches(RegExp(r'\b(şan|şarkı|perde)'))));
+    }
+  });
+
+  group('once, on the first launch', () {
     late ContentRepository repo;
     late CueTextResolver cueText;
     setUpAll(() async {
       repo = await ContentRepository.load();
       cueText = await CueTextResolver.load();
     });
+    setUp(useTemporaryAppFolder);
 
-    Widget home({bool? flag, bool onboarded = false}) => ContentRepositoryScope(
-      repo: repo,
-      cueText: cueText,
-      child: MaterialApp(
-        locale: const Locale('en'),
-        supportedLocales: appSupportedLocales,
-        localizationsDelegates: appLocalizationsDelegates,
-        home: flag == null
-            ? OstinatoHome(
-                repo: repo,
-                cueText: cueText,
-                store: InMemoryOnboardingStore(),
-                alreadyOnboarded: onboarded,
-              )
-            : OstinatoHome(
-                repo: repo,
-                cueText: cueText,
-                store: InMemoryOnboardingStore(),
-                alreadyOnboarded: onboarded,
-                firstThreeMinutesOpen: flag,
-                firstMinutesPortBuilder: (_) => port,
-              ),
-      ),
-    );
-
-    Future<void> walkWelcome(WidgetTester t) async {
+    /// One start of the app with what [store] remembers.
+    Future<void> launch(WidgetTester t, OnboardingStore store) async {
+      final onboarded = await store.isComplete();
+      await t.pumpWidget(
+        ContentRepositoryScope(
+          key: UniqueKey(),
+          repo: repo,
+          cueText: cueText,
+          child: MaterialApp(
+            locale: const Locale('en'),
+            supportedLocales: appSupportedLocales,
+            localizationsDelegates: appLocalizationsDelegates,
+            home: OstinatoHome(
+              repo: repo,
+              cueText: cueText,
+              store: store,
+              alreadyOnboarded: onboarded,
+              firstMinutesPortBuilder: (_) => port,
+            ),
+          ),
+        ),
+      );
       await t.pump();
-      await t.pump(const Duration(milliseconds: 400));
-      // YENİ-20: karşılama tek perde.
-      for (var i = 0; i < 1; i++) {
-        await t.tap(find.byKey(const Key('onboarding-primary')));
-        await t.pump();
-        await t.pump();
-        await t.pump(const Duration(milliseconds: 400));
-      }
       await t.pump(const Duration(milliseconds: 400));
     }
 
-    testWidgets('the flag ships closed', (t) async {
-      expect(ostinatoFirstThreeMinutesOpen, isFalse);
-    });
+    for (final (way, keys) in const [
+      ('Skip', ['fm-skip']),
+      ('"I have an instrument"', ['fm-choice-instrument']),
+      (
+        'a refused microphone',
+        ['fm-choice-voice', 'fm-voice-allow', 'fm-practice'],
+      ),
+    ]) {
+      testWidgets('welcome, then the choices, then $way: the lesson is ready '
+          'and the next launch opens on it', (t) async {
+        final store = InMemoryOnboardingStore();
+        await launch(t, store);
+        expect(find.byType(OnboardingScreen), findsOneWidget);
+        expect(find.byType(FirstThreeMinutesScreen), findsNothing);
+        await tapKey(t, 'onboarding-primary');
+        await t.pump(const Duration(milliseconds: 400));
+        expect(find.byType(FirstThreeMinutesScreen), findsOneWidget);
+        expect(find.byType(StageHomeScreen), findsNothing);
+        for (final key in keys) {
+          await tapKey(t, key);
+        }
+        await settleStageRoot(t);
+        expect(find.byType(FirstThreeMinutesScreen), findsNothing);
+        // The lesson itself, with its Play button: no list in between.
+        expect(find.byKey(const Key('practice-start')), findsOneWidget);
+        await dropStage(t);
 
-    testWidgets('flag closed (default): welcome pages, then the library', (
+        await launch(t, store);
+        expect(find.byType(OnboardingScreen), findsNothing);
+        expect(find.byType(FirstThreeMinutesScreen), findsNothing);
+        await settleStageRoot(t);
+        expect(find.byKey(const Key('practice-start')), findsOneWidget);
+        await dropStage(t);
+      });
+    }
+
+    testWidgets('closed in the middle: the next launch does not ask again', (
       t,
     ) async {
-      await t.pumpWidget(home());
-      await walkWelcome(t);
-      expect(find.byType(LibraryScreen), findsOneWidget);
-      expect(find.byType(FirstThreeMinutesScreen), findsNothing);
-    });
-
-    testWidgets('flag explicitly closed: same as the default', (t) async {
-      await t.pumpWidget(home(flag: false));
-      await walkWelcome(t);
-      expect(find.byType(LibraryScreen), findsOneWidget);
-      expect(find.byType(FirstThreeMinutesScreen), findsNothing);
-    });
-
-    testWidgets('flag open: the choices come between welcome and library', (
-      t,
-    ) async {
-      await t.pumpWidget(home(flag: true));
-      await walkWelcome(t);
-      expect(find.byType(FirstThreeMinutesScreen), findsOneWidget);
-      expect(find.byType(LibraryScreen), findsNothing);
-      await t.ensureVisible(find.byKey(const Key('fm-skip')));
-      await t.tap(find.byKey(const Key('fm-skip')));
-      await t.pump();
+      final store = InMemoryOnboardingStore();
+      await launch(t, store);
+      await tapKey(t, 'onboarding-primary');
       await t.pump(const Duration(milliseconds: 400));
-      expect(find.byType(LibraryScreen), findsOneWidget);
-    });
-
-    testWidgets('flag open does not touch a returning user', (t) async {
-      await t.pumpWidget(home(flag: true, onboarded: true));
-      await t.pump();
-      expect(find.byType(LibraryScreen), findsOneWidget);
+      expect(find.byType(FirstThreeMinutesScreen), findsOneWidget);
+      await launch(t, store);
       expect(find.byType(FirstThreeMinutesScreen), findsNothing);
+      await settleStageRoot(t);
+      await dropStage(t);
     });
   });
 }

@@ -35,6 +35,15 @@ Future<void> settleStageRoot(WidgetTester t) async {
   await t.pump(const Duration(milliseconds: 400));
 }
 
+/// "Skip" on the first-three-minutes page that follows the welcome of a first
+/// launch (O2-074).
+Future<void> skipFirstMinutes(WidgetTester t) async {
+  final skip = find.byKey(const Key('fm-skip'));
+  await waitFor(t, skip, what: 'the first three minutes');
+  await t.pump(const Duration(milliseconds: 400));
+  await _tap(t, skip);
+}
+
 /// Takes the stage off the screen and lets the deadline of a read it had
 /// started (for an account that is gone, or on the way back) run out.
 Future<void> dropStage(WidgetTester t) async {

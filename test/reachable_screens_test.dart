@@ -336,7 +336,7 @@ void main() {
     /// varılanlar ayrı tutulur: iki sayı iki ayrı iddiadır.
     final Set<String> viaHost = <String>{};
     // TABANLAR (OST-139): sonda `expect`lenir; yazıldığı yerde sayılar
-    // yorumdur, burada KOD'dur. 26 = 18 açılıştan + 8 kapı/bayrak/sahte hesap açılarak.
+    // yorumdur, burada KOD'dur. 26 = 19 açılıştan + 7 kapı/sahte hesap açılarak.
     // O2-072: 25 → 26 (StageIntroScreen).
     const int floorAll = 26;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
@@ -344,7 +344,8 @@ void main() {
     // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
     // YENİ-21: 16 → 17 (Ayarlar → Mikrofon sağlığı, enjeksiyonsuz dokunuş).
     // O2-072: 17 → 18 (sahne artık bayraksız kök).
-    const int floorFromLaunch = 18;
+    // O2-074: 18 → 19 (ilk üç dakika artık bayraksız).
+    const int floorFromLaunch = 19;
     void noteHost(
       WidgetTester t,
       String where,
@@ -378,6 +379,10 @@ void main() {
     for (int i = 0; i < 1; i++) {
       await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
     }
+    // O2-074: karşılamadan sonra, yalnız ilk açılışta bir kez.
+    note(t, '1b FirstThreeMinutes', 'FirstThreeMinutesScreen', arrival: 'root');
+    requireSubstance(t, 'FirstThreeMinutes', 'How do you want to start?');
+    await skipFirstMinutes(t);
     // O2-072: kök sahnedir; kütüphaneye "Başka çalış" → "Kütüphaneyi aç"
     // GERÇEK dokunuşlarıyla varılır.
     await settleStageRoot(t);
@@ -630,34 +635,6 @@ void main() {
     // sahte ilerleme) TESTTEN verilir — bu, "açılıştan başlayarak" DEĞİL,
     // "kapıyı açtığımızda dokunarak" kanıtıdır ve burada adıyla yazılıdır.
 
-    // (B1) İlk üç dakika — `ostinatoFirstThreeMinutesOpen` (varsayılan false,
-    // ostinato_release_policy.dart:84) KAPALI olduğundan üretim yolunda
-    // yoktur. `OstinatoHome` bayrağı parametre alır (main.dart:374);
-    // BAYRAK AÇIK bir derlemede karşılamadan sonra kök yüzey budur.
-    await hostApp(
-      t,
-      OstinatoHome(
-        repo: repo,
-        cueText: cueText,
-        store: InMemoryOnboardingStore(),
-        alreadyOnboarded: false,
-        firstThreeMinutesOpen: true,
-        firstMinutesPortBuilder: (BuildContext _) => null,
-      ),
-    );
-    await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
-    if (find.byKey(const Key('fm-choice-title')).evaluate().isNotEmpty) {
-      noteHost(
-        t,
-        '18 FirstThreeMinutes (bayrak AÇIK)',
-        'FirstThreeMinutesScreen',
-        arrival: 'root',
-      );
-      requireSubstance(t, 'FirstThreeMinutes', 'How do you want to start?');
-      await tapIfPossible(t, find.byKey(const Key('fm-skip')));
-      await t.pump(const Duration(milliseconds: 400));
-    }
-
     // (B1c) "Ana ekran değişti" — yalnız 1.0.x'ten güncelleyene bir kez
     // gösterilir; taze kurulum yürüyüşünde yoktur, işaret testten verilir.
     await hostApp(
@@ -670,7 +647,12 @@ void main() {
         stageIntroPending: true,
       ),
     );
-    noteHost(t, '22 StageIntro (güncelleyen)', 'StageIntroScreen', arrival: 'root');
+    noteHost(
+      t,
+      '22 StageIntro (güncelleyen)',
+      'StageIntroScreen',
+      arrival: 'root',
+    );
     requireSubstance(t, 'StageIntro', 'Home has changed');
 
     // (B1b) Üyelik sayfası — Ayarlar'dan (`settings_screen.dart:132-138`).
@@ -1031,8 +1013,9 @@ void main() {
       'GuitarNoteObservationScreen', 'V1PracticeListScreen',
       'V1LessonReaderScreen', 'DrillScreen', 'SetupWizardScreen',
       'PracticeLoopScreen',
+      'FirstThreeMinutesScreen',
       // Kapı/bayrak testten açılarak (Faz B):
-      'FirstThreeMinutesScreen', 'TestFlowScreen', 'SelfCheckPart',
+      'TestFlowScreen', 'SelfCheckPart',
       'MirrorHoldScreen', 'PracticeResultScreen', 'OstinatoMembershipPage',
       // ⬆ TABAN YÜKSELTİLDİ (YENİ-21): Ayarlar → Mikrofon sağlığı, dokunarak.
       'MicrophoneHealthScreen',

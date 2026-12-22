@@ -129,6 +129,8 @@ void main() {
 
     // YENİ-20: karşılama tek perde.
     await tap(find.byKey(const Key('onboarding-primary')), 'onboarding perde 1');
+    await skipFirstMinutes(t);
+    leg.add('👆 İlk üç dakika: Atla');
     // O2-072: kök sahnedir; eski duruş dersine kütüphaneden gidilir.
     await settleStageRoot(t);
     await openLibraryFromStage(t);

@@ -95,6 +95,9 @@ void main() {
     // Yürüyüş: ekrandaki bilinen gerçek düğmeye bas; Başlat görününce dur.
     Map<String, Finder> rulesNow() => <String, Finder>{
       'karşılama': find.byKey(const Key('onboarding-primary')),
+      'ilk üç dakika: enstrümanım var': find.byKey(
+        const Key('fm-choice-instrument'),
+      ),
       'okuma: onay kutusu': find.byKey(Key('v1-reader-check-${ticked.length}')),
       'okuma: bitti': find.byKey(const Key('v1-reader-mark-done')),
       'okuma: sıradaki': find.byKey(const Key('v1-reader-next')),

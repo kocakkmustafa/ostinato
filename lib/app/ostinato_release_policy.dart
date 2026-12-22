@@ -60,22 +60,6 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
 /// the app wires them while it is false, and no network call is made.
 const bool ostinatoProgressSyncAvailable = false;
 
-/// OST-P0-05 (founder master instruction 2026-11-08, section 7.4): the "first
-/// three minutes" flow, shown once after the welcome pages: tap the rhythm
-/// (no microphone permission), use your voice (permission asked at the moment
-/// of use, with a blameless return to tapping) or go straight to the library.
-/// Closed by default: while false the first launch is exactly the welcome
-/// pages followed by the library. Rollback: set this to false (or revert the
-/// PR); nothing is stored by the flow, so there is nothing to migrate.
-///
-/// Device-day define: `bool.fromEnvironment('OSTINATO_DEVDAY_FIRST_MINUTES')`,
-/// default false. Only a device-day profile build may pass
-/// --dart-define=OSTINATO_DEVDAY_FIRST_MINUTES=true;
-/// store/release builds never pass it; main default is false (OST-149).
-const bool ostinatoFirstThreeMinutesOpen = bool.fromEnvironment(
-  'OSTINATO_DEVDAY_FIRST_MINUTES',
-);
-
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",
 /// 2026-11-15/16): under-13 children enter through parental approval instead
 /// of the permanent age block. While false (default) the under-13 result is
