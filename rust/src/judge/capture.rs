@@ -72,7 +72,8 @@ impl CaptureBuffer {
     /// Parçayı süzüp ekler; süzülmüş parçanın düzeyini (dBFS) verir. Hız değişirse baştan başlar.
     ///
     /// # Errors
-    /// Hız sıfır ya da altıysa, saklama süresi sonlu değilse. Kayıt değişmez.
+    /// Hız sıfır ya da altıysa, saklama süresi sonlu değilse. Kayıt değişmez (Dart aynı girdide önce
+    /// kaydı boşaltır, sonra fırlatır).
     pub fn push(&mut self, chunk: &AudioChunk) -> Result<f64, NoteError> {
         let rate = chunk.sample_rate;
         if rate <= 0 {
@@ -110,7 +111,7 @@ impl CaptureBuffer {
     /// arandığı aralıktır (verilmezse aynısı).
     ///
     /// # Errors
-    /// Aralık [`MAX_FRAMES`] örnekten uzunsa (Dart belleği bitirir).
+    /// Aralık [`MAX_FRAMES`] örnekten uzunsa (48 kHz'te yaklaşık 349 s; Dart bellek yettikçe ayırır).
     pub fn slice(
         &self,
         from_us: i64,
@@ -119,10 +120,10 @@ impl CaptureBuffer {
     ) -> Result<CaptureSlice, NoteError> {
         let sample_rate = self.sample_rate().unwrap_or(48_000);
         let frame = |us: i64| round_i64(us.wrapping_mul(sample_rate) as f64 / 1e6);
-        let n = frame(to_us.wrapping_sub(from_us))?.max(0) as usize;
-        if n > MAX_FRAMES {
-            return Err(NoteError::BadArgument);
-        }
+        let n = usize::try_from(frame(to_us.wrapping_sub(from_us))?.max(0))
+            .ok()
+            .filter(|n| *n <= MAX_FRAMES)
+            .ok_or(NoteError::BadArgument)?;
         let mut samples = vec![0.0; n];
         let (mut playback, mut incomplete) = (false, false);
         let mut covered = from_us;

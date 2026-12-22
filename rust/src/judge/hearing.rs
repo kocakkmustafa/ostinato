@@ -8,6 +8,7 @@ use std::f64::consts::LN_10;
 
 use super::note::NoteJudgement;
 use crate::dsp::attack_locator::dart_max;
+use crate::dsp::onset::dart_cmp;
 use crate::practice::{HearingReason, PracticeEvent, PracticeMark};
 
 /// İpucunun seçildiği son duyulmayan nota sayısı.
@@ -37,7 +38,7 @@ pub fn chunk_level_db(x: &[f64]) -> f64 {
 #[must_use]
 pub fn median_level_db(levels: &[f64], empty: f64) -> f64 {
     let mut s = levels.to_vec();
-    s.sort_by(f64::total_cmp);
+    s.sort_by(dart_cmp);
     s.get(s.len() / 2).copied().unwrap_or(empty)
 }
 
@@ -111,7 +112,7 @@ pub fn is_short_note(event: &PracticeEvent, events: &[PracticeEvent], bpm: f64) 
     let ms = |beats: f64| beats * 60_000.0 / bpm;
     let i = event.index;
     let prev = i.checked_sub(1).and_then(|i| events.get(i));
-    let next = events.get(i + 1);
+    let next = i.checked_add(1).and_then(|i| events.get(i));
     let mut shortest = ms(event.duration_beats);
     for gap in [
         prev.map(|p| event.start_beat - p.start_beat),
@@ -213,10 +214,16 @@ impl HearingMonitor {
         }
     }
 
-    /// Şeridin yüksekliği, 0..=1 (−80 … −20 dBFS).
+    /// Şeridin yüksekliği, 0..=1 (−80 … −20 dBFS). Sayı olmayan düzeyde 1 (Dart `clamp` NaN'ı en
+    /// büyük sayar).
     #[must_use]
     pub fn meter(&self) -> f64 {
-        ((self.level_db + 80.0) / 60.0).clamp(0.0, 1.0)
+        let v = (self.level_db + 80.0) / 60.0;
+        if v.is_nan() {
+            1.0
+        } else {
+            v.clamp(0.0, 1.0)
+        }
     }
 
     /// Bir yargıyı işler. `short` yalnız ipucunu besler, kartı açmaz.
@@ -290,7 +297,8 @@ pub struct HearingHintInput {
     /// Ön sayımdaki oda düzeyi ve ondan sonraki en yüksek düzey (dBFS).
     pub floor_db: Option<f64>,
     pub peak_level_db: Option<f64>,
-    /// Oda: `None` bilinmiyor, `Some(true)` gürültülü.
+    /// Oda: `None` bilinmiyor, `Some(true)` gürültülü. Uygulama [`RoomNoise::Some`]'ı da gürültülü
+    /// sayar; yalnız [`RoomNoise::Quiet`] `Some(false)` olur.
     pub noisy: Option<bool>,
     pub headset_input: bool,
     /// iOS Ses Yalıtımı açık.

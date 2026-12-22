@@ -5,6 +5,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/practice/loop/practice_judge.dart';
+import 'package:ostinato/app/practice/setup/latency_calibration.dart'
+    show medianLevelDb;
 
 import 'support/listening_vectors.dart';
 import 'support/practice_judge_cases.dart';
@@ -27,6 +30,12 @@ void main() {
   final cases = (doc['cases'] as List).cast<Json>();
   test('case ids are unique', () {
     expect({for (final c in cases) c['id']}, hasLength(cases.length));
+  });
+  // JSON has no NaN; the Rust half asserts the same two answers.
+  test('a level that is not a number', () {
+    final m = HearingMonitor()..observeLevel(double.nan);
+    expect(m.meter, 1);
+    expect(medianLevelDb([-60, -50, -double.nan]), -50);
   });
   for (final c in cases) {
     test('${c['id']}', () {

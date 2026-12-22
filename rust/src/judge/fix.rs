@@ -224,7 +224,9 @@ fn repeat_plan(
         .find(|step| c.anchor_bpm.is_none() && *step < s.bpm);
     let next_bpm = (!steps.is_empty()).then(|| slower.unwrap_or(s.bpm));
     let repeat_bars = match (next_bpm, bars) {
-        (Some(next), [first, .., last]) if next < anchor => Some((*first, *last.min(&(first + 1)))),
+        (Some(next), [first, .., last]) if next < anchor => {
+            Some((*first, (*last).min(first.wrapping_add(1))))
+        }
         (Some(next), [only]) if next < anchor => Some((*only, *only)),
         _ => None,
     };
@@ -236,7 +238,8 @@ fn repeat_plan(
     })
 }
 
-/// Aynı kursta, satırı bu türü çalıştıran en yakın ÖNCEKİ ders (Dart `nextExercise`).
+/// Aynı kursta, satırı bu türü çalıştıran en yakın ÖNCEKİ ders (Dart `nextExercise`). Kimlikler ASCII'dir
+/// (UTF-8 ve UTF-16 sırası aynı).
 fn next_exercise(kind: FixKind, c: &FixContext) -> Option<String> {
     let trains = |score: &PracticeScore| {
         if kind == FixKind::PitchOff {

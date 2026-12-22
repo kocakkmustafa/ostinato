@@ -152,7 +152,7 @@ pub fn judge_note(r: &NoteJudgeRequest) -> Result<NoteJudgement, NoteError> {
             let peak = r
                 .samples
                 .iter()
-                .take(end.max(0) as usize)
+                .take(usize::try_from(end.max(0)).unwrap_or(usize::MAX))
                 .skip(attack as usize)
                 .fold(0.0, |m, v| dart_max(m, v.abs()));
             let reason = if peak >= c.clip_peak {

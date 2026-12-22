@@ -344,7 +344,7 @@ fn difference(key: &str, want: &Value, got: &Value, worst: &mut f64) -> Option<S
 fn practice_judge_gives_the_dart_answer() {
     let doc = load("practice_judge.v1.json");
     let cases = list(&doc["cases"]);
-    assert!(cases.len() >= 261, "{}", cases.len());
+    assert!(cases.len() >= 365, "{}", cases.len());
     let mut worst = 0.0;
     let mut wrong = Vec::new();
     for case in cases {
@@ -386,4 +386,41 @@ fn endless_ranges_and_values_that_are_not_finite_are_refused() {
         ..JudgeConfig::default()
     };
     assert!(NoteWindow::for_note(0, 0, Some(1), None, &share).is_err());
+}
+
+/// JSON'da NaN yoktur; Dart yarısı aynı iki cevabı söyler.
+#[test]
+fn a_level_that_is_not_a_number() {
+    let mut m = HearingMonitor::default();
+    m.observe_level(f64::NAN);
+    assert_eq!(m.meter(), 1.0);
+    assert_eq!(median_level_db(&[-60.0, -50.0, -f64::NAN], -120.0), -50.0);
+}
+
+/// En büyük tam sayılar taşma paniği vermez (Dart sarar).
+#[test]
+fn the_largest_whole_numbers_do_not_panic() {
+    let mut events = PracticeScore::parse("4/4: q q q q", false).unwrap().events;
+    events[0].index = usize::MAX;
+    assert!(!is_short_note(&events[0], &events, 60.0));
+
+    let mut i = json!({"line": "4/4: q q q q | q q q q", "onTimeMs": 90, "notes": []});
+    for k in 0..8 {
+        let heard = k < 6;
+        i["notes"].as_array_mut().unwrap().push(json!([
+            k,
+            if heard { 0 } else { i64::MAX },
+            0,
+            if heard { "correct" } else { "couldNotHear" },
+            if heard {
+                Value::Null
+            } else {
+                json!("noAttack")
+            },
+            if heard { json!(5.0) } else { Value::Null },
+        ]));
+    }
+    let got = fix(&i).unwrap();
+    assert_eq!(got["result"], "missed");
+    assert_eq!(got["loop"], json!([i64::MAX, i64::MIN]));
 }

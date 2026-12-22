@@ -174,6 +174,35 @@ void _judgeCases(_Add add, _Limit limit) {
   };
   add('judge', 'noise', loud);
   limit('judge', 'clipping', loud, ['clipPeak'], .5, 1.0);
+  // The peak is read from the attack to skip + analysis behind it; 1.0 there
+  // is too loud, the rest of the sound is not.
+  Json peak(num at, num value) => withValue(
+    loud,
+    ['signal', 'set'],
+    [
+      [0, 14400, 0],
+      [at, 1, value],
+    ],
+  );
+  const where = ['signal', 'set', 1, 0];
+  limit('judge', 'end of the peak', peak(0, 1), where, 20000, 40000);
+  limit(
+    'judge',
+    'end of the peak, short note',
+    {...peak(0, 1), 'analysisMs': 120},
+    where,
+    15000,
+    40000,
+  );
+  add('judge', 'peak before the attack', peak(5000, 1));
+  limit(
+    'judge',
+    'clipping, usual limit',
+    peak(20000, 1),
+    ['signal', 'set', 1, 2],
+    .95,
+    1.0,
+  );
   limit(
     'judge',
     'clipping before too quiet',
@@ -197,16 +226,6 @@ void _judgeCases(_Add add, _Limit limit) {
         [20000, 1, 'nan'],
       ],
     ),
-    // The peak is read up to skip + analysis behind the attack.
-    for (final at in [33000, 34500])
-      (
-        'peak at $at',
-        loud,
-        [
-          [0, 14400, 0],
-          [at, 1, 1],
-        ],
-      ),
   ]) {
     add('judge', id, withValue(base, ['signal', 'set'], set));
   }
@@ -272,6 +291,21 @@ void _captureCases(_Add add) {
   for (final keep in [.2, .299999, .3, 0]) {
     at48('keep $keep s', chunks(48000), {'keep': keep});
   }
+  // Eight seconds are kept when nothing else is said.
+  for (final last in [13000000, 13000001]) {
+    at48('usual length, $last', [
+      ...chunks(48000).take(2),
+      [last, 0, 4800, false],
+    ]);
+  }
+  at48('a chunk inside another', [
+    [5000000, 0, 24000, false],
+    [5100000, 4800, 4800, false],
+    [5500000, 24000, 24000, false],
+  ]);
+  at48('digital silence', chunks(48000), {
+    'signal': {'rate': 48000, 'n': 48000},
+  });
   at48('nothing', []);
   final first = chunks(48000).take(4), rest = chunks(48000).skip(4);
   at48('cleared', [...first, [], ...rest]);
@@ -360,6 +394,25 @@ void _monitorCases(_Add add) {
     for (final k in [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0])
       k == 1 ? note('couldNotHear', 'unclear') : note('differentNote'),
   ]);
+  // No verdict before eight notes; pending and skipped ones do not count.
+  steps('three of eight', [
+    for (final k in [1, 0, 1, 2, 3, 0, 0, 1, 0, 0])
+      switch (k) {
+        0 => note('correct'),
+        1 => note('couldNotHear', 'noAttack'),
+        2 => note('pending'),
+        _ => note('couldNotHear', 'skipped'),
+      },
+    ['dismiss', 1000],
+    note('correct', null, 2000),
+    // The counts of the run stay, so the card comes back after the pause.
+    note('correct', null, 300001000),
+  ]);
+  steps('no reason is not unclear', [
+    ['floor', -70, 0],
+    ['level', -30, 0],
+    note('couldNotHear', null, 1000),
+  ]);
   steps('dismissed and back', [
     for (var k = 0; k < 10; k++)
       note('couldNotHear', k.isEven ? 'noAttack' : 'unclear', k, k > 7),
@@ -394,12 +447,44 @@ void _hintCases(_Add add, _Limit limit) {
         'warnings': ['voiceIsolation'],
       });
     }
-    // Half of them is enough, less is not.
-    for (final (some, others) in [(4, 4), (3, 4)]) {
+    // Half of them is enough, less is not; three notes are enough.
+    for (final (some, others) in [(4, 4), (3, 4), (49, 50), (3, 0), (2, 0)]) {
       add('hint', '$reason $some of ${some + others}', {
         'recent': notes({reason: some, 'skipped': others}),
         'room': reason == 'unclear' ? 'noisy' : 'quiet',
       });
+    }
+  }
+  // Two reasons, each with half of the notes, and what else may speak first:
+  // the order of the hints decides.
+  for (final (a, b) in [
+    ('tooLoud', 'appPlayback'),
+    ('tooLoud', 'unclear'),
+    ('tooLoud', 'noAttack'),
+    ('appPlayback', 'unclear'),
+    ('appPlayback', 'tooQuiet'),
+    ('unclear', 'noAttack'),
+  ]) {
+    for (final (id, more) in [
+      ('quiet', {'room': 'quiet'}),
+      ('noisy', {'room': 'noisy'}),
+      ('denied', {'denied': true}),
+      (
+        'isolation',
+        {
+          'warnings': ['voiceIsolation'],
+        },
+      ),
+      ('headset', {'headset': true}),
+      ('silent', {'floor': -60, 'peak': -58}),
+    ]) {
+      for (final short in [0, 8]) {
+        add('hint', '$a and $b, $id, $short short', {
+          'recent': notes({a: 4, b: 4}, short: short),
+          'room': 'noisy',
+          ...more,
+        });
+      }
     }
   }
   final input = <String, dynamic>{
@@ -440,7 +525,10 @@ void _hintCases(_Add add, _Limit limit) {
   limit('hint', 'silent microphone', noDevice, ['peak'], -60, -20);
 
   for (final bpm in [60, 99, 100, 101, 200, 0, -10]) {
-    add('short', 'at $bpm', {'line': '4/4: q ee s s s s q | h. ee', 'bpm': bpm});
+    add('short', 'at $bpm', {
+      'line': '4/4: q ee s s s s q | h. ee',
+      'bpm': bpm,
+    });
   }
   limit(
     'short',
@@ -517,6 +605,8 @@ void _fixCases(_Add add, _Limit limit) {
     'eecccccclllccccl', // late is more
     'eeccccccllccccee', // early is more
     'eelleellcccccccc', // as many: early first
+    'mmmmeeeecccccccc', // as many: early before missed
+    'mmmmllllcccccccc', // as many: late before missed
     'mmccmmcccccccccc', // missed
     'mmmmmccccccccccc', // below the heard share
     'uuuucccccccccccc', // unclear is not a finding
@@ -526,10 +616,17 @@ void _fixCases(_Add add, _Limit limit) {
     add('fix', 'beats "$marks"', run(marks));
     add('fix', 'notes "$marks"', run(marks, beats: false));
   }
-  for (final (heard, unheard) in [(7, 3), (6, 3), (14, 6), (13, 6)]) {
+  for (final (heard, unheard) in [(7, 3), (6, 3), (9, 4), (14, 6), (13, 6)]) {
     add('fix', 'heard $heard, not $unheard', run('c' * heard + 'u' * unheard));
   }
   limit('fix', 'accuracy', run('cccceecccccccccc'), ['minAccuracy'], .5, .99);
+  // 14 of 16 is exactly the minimum; a rounding error below it still passes.
+  for (final min in [.875, .8750000005]) {
+    add('fix', 'accuracy of .875, minimum $min', {
+      ...run('cccceecccccccccc'),
+      'minAccuracy': min,
+    });
+  }
   add('fix', 'only the last pass counts', {
     ...run(''),
     'notes': [...notes('eeeeeeee'), ...notes('cccccccc', pass: 1)],
@@ -538,7 +635,6 @@ void _fixCases(_Add add, _Limit limit) {
     ...run(''),
     'notes': [...notes('eeeeeeee', pass: 1), ...notes('cccccccc')],
   });
-  add('fix', 'bars far apart', run('eccccccccccccee'));
   add('fix', 'one bar', run('cccceeeecccccccc'));
 
   // The repeat plan and the climb back.

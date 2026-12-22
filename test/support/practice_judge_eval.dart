@@ -50,11 +50,14 @@ Json _evaluate(String kind, Json i) => switch (kind) {
   _ => throw ArgumentError(kind),
 };
 
-JudgeConfig _config(Json i) => JudgeConfig(
-  maxShareOfGap: _d(i['share']) ?? .5,
-  minAnalysisMs: i['minAnalysisMs'] as int? ?? 120,
-  clipPeak: _d(i['clipPeak']) ?? .98,
-);
+JudgeConfig _config(Json i) {
+  const base = JudgeConfig();
+  return JudgeConfig(
+    maxShareOfGap: _d(i['share']) ?? base.maxShareOfGap,
+    minAnalysisMs: i['minAnalysisMs'] as int? ?? base.minAnalysisMs,
+    clipPeak: _d(i['clipPeak']) ?? base.clipPeak,
+  );
+}
 
 /// The request of a `judge` case.
 NoteJudgeRequest judgeRequest(Json i) {
@@ -89,7 +92,10 @@ Json _judge(Json i) => judgementJson(judgeNote(judgeRequest(i)));
 Json _capture(Json i) {
   final signal = i['signal'] as Json;
   final all = buildSignal(signal);
-  final buffer = CaptureBuffer(keepSeconds: _d(i['keep']) ?? 8);
+  final keep = _d(i['keep']);
+  final buffer = keep == null
+      ? CaptureBuffer()
+      : CaptureBuffer(keepSeconds: keep);
   final levels = <double>[], ends = <int?>[];
   for (final c in (i['chunks'] as List).cast<List<dynamic>>()) {
     if (c.isEmpty) {
