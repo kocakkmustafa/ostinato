@@ -36,6 +36,7 @@
     }
   },
   "practice": {
+    "goBack": ["ear-s2-m06-03", "ear-s2-m06-04", "ear-s2-m06-05"],
     "measurement": [
       "M!"
     ],

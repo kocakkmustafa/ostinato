@@ -8,12 +8,12 @@ abstract final class V1CourseCopy {
   static const UiCopy title = ('Guitar course', 'Gitar kursu');
   static const UiCopy earTitle = ('Ear training course', 'Kulak eğitimi kursu');
   static const UiCopy earIntro = (
-    'The ear training course has {v0} lessons and {v1} level tests, by level and module. Drills run on the screen and check your answers; clapping lessons listen to your claps. Singing is not measured: you check it yourself and it is saved as self-reported. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
-    'Kulak eğitimi kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Alıştırmalar ekranda çalışır ve cevaplarını kontrol eder; alkış dersleri alkışlarını dinler. Şarkı söyleme ölçülmez: kendin kontrol edersin ve kendi beyanı olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
+    'The ear training course has {v0} lessons and {v1} level tests, by level and module. Drills run on the screen and check your answers; clapping lessons listen to your claps. Singing is not measured: you check it yourself and it is saved as "practised by myself". A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
+    'Kulak eğitimi kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Alıştırmalar ekranda çalışır ve cevaplarını kontrol eder; alkış dersleri alkışlarını dinler. Şarkı söyleme ölçülmez: kendin kontrol edersin ve "kendim çalıştım" olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
   );
   static const UiCopy intro = (
-    'The guitar course has {v0} lessons and {v1} level tests, by level and module. Measured lessons listen to every note. The others are self-checks: you tick a checklist and the lesson is saved as self-reported, not measured. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
-    'Gitar kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Ölçülü dersler her notayı dinler. Diğerleri öz-kontroldür: kontrol listesini işaretlersin, ders ölçülmüş değil kendi beyanı olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
+    'The guitar course has {v0} lessons and {v1} level tests, by level and module. Lessons with the microphone listen to what you play. The others use on-screen questions, the tuner or your own check; your own check is saved as "practised by myself", not as measured. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.',
+    'Gitar kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Mikrofonlu dersler çaldığını dinler. Diğerleri ekran soruları, akort aleti ya da kendi kontrolünle yapılır; kendi kontrolün ölçülmüş değil "kendim çalıştım" olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al.',
   );
 
   /// The `{v0}` lessons and `{v1}` level tests of [intro] / [earIntro]
@@ -31,6 +31,13 @@ abstract final class V1CourseCopy {
   static const UiCopy levelProgress = (
     '{v0} of {v1} done',
     '{v1} dersten {v0} tamam',
+  );
+
+  /// Added to a done count when some of it is the learner's own report
+  /// (O2-096): `4 of 13 done · 2 by yourself`.
+  static const UiCopy ownCount = (
+    '{v0} by yourself',
+    '{v0} tanesini kendin çalıştın',
   );
   static const UiCopy moduleTitle = ('Module {v0}', 'Modül {v0}');
   static const UiCopy trackAcoustic = (
@@ -59,16 +66,25 @@ abstract final class V1CourseCopy {
     'Açık · {v1} dersten {v0} tamam',
   );
   static const UiCopy unitNotMeasured = (
-    'Open · not measured · {v0} of {v1} done',
-    'Açık · ölçülmedi · {v1} dersten {v0} tamam',
+    'Open · checkpoint not measured · {v0} of {v1} done',
+    'Açık · geçiş dersi ölçülmedi · {v1} dersten {v0} tamam',
   );
   static const UiCopy notMeasuredNote = (
     'Not measured: this module opened after a checkpoint this build cannot measure yet, which you practised as a self-check.',
     'Ölçülmedi: bu modül, bu sürümün henüz ölçemediği ve senin öz-kontrolle çalıştığın bir geçiş dersinden sonra açıldı.',
   );
 
+  /// [notMeasuredNote] when the checkpoint was passed by answers.
+  static const UiCopy answeredNote = (
+    'This module opened because you passed the questions of the checkpoint before it; the playing or singing part was not measured.',
+    'Bu modül, önceki geçiş dersinin sorularını geçtiğin için açıldı; çalma ya da söyleme bölümü ölçülmedi.',
+  );
+
   // Availability chips.
-  static const UiCopy chipMeasured = ('Measured', 'Ölçülü');
+  static const UiCopy chipMeasured = (
+    'With the microphone',
+    'Mikrofonla ölçülür',
+  );
   static const UiCopy chipTuner = ('Tuner', 'Akort aleti');
   static const UiCopy chipSelfCheck = (
     'Self-check · no mic feedback in this lesson',
@@ -87,8 +103,8 @@ abstract final class V1CourseCopy {
     'Okuma · bu derste ekran alıştırması yok',
   );
   static const UiCopy chipHeld = (
-    'Checkpoint held · no measurement',
-    'Geçiş bekletiliyor · ölçüm yok',
+    'Self-check · cannot be measured yet',
+    'Öz-kontrol · henüz ölçülemiyor',
   );
 
   // The suggested next lesson ("Start next lesson" rule); nothing is locked
@@ -105,24 +121,21 @@ abstract final class V1CourseCopy {
     'KİLİTLİ · ÖNCEKİ GEÇİŞİ TAMAMLA',
   );
   static const UiCopy statusSelfReported = (
-    'DONE · SELF-REPORTED',
-    'YAPILDI · KENDİ BEYANI',
+    'PRACTISED BY MYSELF',
+    'KENDİM ÇALIŞTIM',
   );
-  static const UiCopy statusTuned = (
-    'TUNED · MEASURED BY THE TUNER',
-    'AKORT EDİLDİ · AKORT ALETİ ÖLÇTÜ',
-  );
+  static const UiCopy statusTuned = ('MEASURED · IN TUNE', 'ÖLÇÜLDÜ · AKORTLU');
   static const UiCopy statusHeld = (
     'HELD · CANNOT BE PASSED YET',
     'BEKLETİLİYOR · HENÜZ GEÇİLEMEZ',
   );
   static const UiCopy statusHeldSelfReported = (
-    'PRACTISED · SELF-REPORTED · NOT MEASURED',
-    'ÇALIŞILDI · KENDİ BEYANI · ÖLÇÜLMEDİ',
+    'PRACTISED BY MYSELF · NOT MEASURED',
+    'KENDİM ÇALIŞTIM · ÖLÇÜLMEDİ',
   );
   static const UiCopy statusRepeat = (
-    'SELF-REPORTED · REPEAT WITH MEASUREMENT',
-    'KENDİ BEYANI · ÖLÇÜMLE TEKRAR ET',
+    'PRACTISED BY MYSELF · NOW TRY IT WITH THE MICROPHONE',
+    'KENDİM ÇALIŞTIM · ŞİMDİ MİKROFONLA DENE',
   );
 
   // Lesson reader.
@@ -143,24 +156,28 @@ abstract final class V1CourseCopy {
     'Dersi yapıldı olarak işaretlemek için her maddeyi işaretle.',
   );
   static const UiCopy readerMarkDone = (
-    'Mark as done (self-check)',
-    'Yapıldı olarak işaretle (öz-kontrol)',
+    'I practised this myself',
+    'Kendim çalıştım',
   );
   static const UiCopy readerDoneSelf = (
-    'Done · self-reported, not measured',
-    'Yapıldı · kendi beyanı, ölçülmedi',
+    'Practised by myself, not measured',
+    'Kendim çalıştım, ölçülmedi',
   );
   static const UiCopy readerHeldDone = (
-    'Practised · self-reported. The checkpoint stays held; the next module is open, labelled not measured.',
-    'Çalışıldı · kendi beyanı. Geçiş dersi bekletilmeye devam eder; sonraki modül "ölçülmedi" etiketiyle açık.',
+    'Practised by myself. The checkpoint stays held; the next module is open, labelled not measured.',
+    'Kendim çalıştım. Geçiş dersi bekletilmeye devam eder; sonraki modül "ölçülmedi" etiketiyle açık.',
   );
   static const UiCopy readerOpenedMeasured = (
     'Passed and measured. The next module is open.',
     'Geçildi ve ölçüldü. Sonraki modül açık.',
   );
+  static const UiCopy readerModuleOpen = (
+    'The next module is open.',
+    'Sonraki modül açık.',
+  );
   static const UiCopy readerOpenedDrill = (
-    'Passed on screen; the rest of the lesson is not measured. The next module is open, labelled not measured.',
-    'Ekranda geçildi; dersin geri kalanı ölçülmedi. Sonraki modül "ölçülmedi" etiketiyle açık.',
+    'Answered and passed; the rest of the lesson is not measured. The next module is open, labelled not measured.',
+    'Cevaplandı ve geçildi; dersin geri kalanı ölçülmedi. Sonraki modül "ölçülmedi" etiketiyle açık.',
   );
   static const UiCopy readerStillNeeded = (
     'Ticking does not open the next module. Pass this checkpoint\'s test or on-screen drill to open it.',
@@ -171,6 +188,18 @@ abstract final class V1CourseCopy {
     'Kaydedilemedi. Tekrar dene.',
   );
   static const UiCopy readerNext = ('Next lesson', 'Sıradaki ders');
+
+  /// O2-096: the way back from a part that did not pass.
+  static const UiCopy wayBackFailed = (
+    'Practise this first:',
+    'Önce bunu çalış:',
+  );
+
+  /// The same list where the app judged nothing (own check, held page).
+  static const UiCopy wayBackHard = (
+    'If this feels hard, practise this first:',
+    'Zor gelirse önce bunu çalış:',
+  );
   static const UiCopy readerOpenTuner = ('Open the tuner', 'Akort aletini aç');
   static const UiCopy readerTuned = (
     'Tuned · all strings in tune, measured by the tuner',
@@ -183,20 +212,20 @@ abstract final class V1CourseCopy {
 
   // Reader banners, one per availability.
   static const UiCopy bannerSelfCheck = (
-    'This lesson gives no feedback from the microphone. Check yourself with the list below; your completion is saved as self-reported, not measured.',
-    'Bu derste mikrofon geri bildirimi yok. Aşağıdaki listeyle kendini kontrol et; tamamlaman ölçülmüş değil kendi beyanı olarak kaydedilir.',
+    'This lesson gives no feedback from the microphone. Check yourself with the list below; it is saved as "practised by myself", not measured.',
+    'Bu derste mikrofon geri bildirimi yok. Aşağıdaki listeyle kendini kontrol et; ders ölçülmüş değil "kendim çalıştım" olarak kaydedilir.',
   );
   static const UiCopy bannerSelfCheckLesson = (
-    'This lesson is a self-check. Tick the list as you go; your completion is saved as self-reported.',
-    'Bu ders bir öz-kontrol dersidir. Listeyi ilerledikçe işaretle; tamamlaman kendi beyanı olarak kaydedilir.',
+    'This lesson is a self-check. Tick the list as you go; it is saved as "practised by myself".',
+    'Bu ders bir öz-kontrol dersidir. Listeyi ilerledikçe işaretle; ders "kendim çalıştım" olarak kaydedilir.',
   );
   static const UiCopy bannerCamera = (
-    'The camera check for this lesson is not in this build yet. Use the checklist instead; your completion is saved as self-reported.',
-    'Bu dersin kamera kontrolü bu sürümde henüz yok. Yerine kontrol listesini kullan; tamamlaman kendi beyanı olarak kaydedilir.',
+    'The camera check for this lesson is not in this build yet. Use the checklist instead; it is saved as "practised by myself".',
+    'Bu dersin kamera kontrolü bu sürümde henüz yok. Yerine kontrol listesini kullan; ders "kendim çalıştım" olarak kaydedilir.',
   );
   static const UiCopy bannerDrill = (
-    'This lesson has no on-screen exercise. Read the lesson and check yourself; your completion is saved as self-reported.',
-    'Bu dersin ekran alıştırması yok. Dersi oku ve kendini kontrol et; tamamlaman kendi beyanı olarak kaydedilir.',
+    'This lesson has no on-screen exercise. Read the lesson and check yourself; it is saved as "practised by myself".',
+    'Bu dersin ekran alıştırması yok. Dersi oku ve kendini kontrol et; ders "kendim çalıştım" olarak kaydedilir.',
   );
 
   /// YENİ-59: shown above the task of a mixed lesson whose drill is closed;
@@ -208,6 +237,13 @@ abstract final class V1CourseCopy {
   static const UiCopy bannerHeld = (
     'This checkpoint needs measurement, which is not in this build yet, so it cannot be passed now. Practise it and mark it as a self-check: the next module then opens, labelled not measured.',
     'Bu geçiş dersi ölçüm ister; ölçüm bu sürümde henüz yok, bu yüzden şimdi geçilemez. Çalış ve öz-kontrolle işaretle: sonraki modül "ölçülmedi" etiketiyle açılır.',
+  );
+
+  /// [bannerHeld] when the on-screen questions pass the checkpoint: ticking
+  /// the checklist opens nothing there.
+  static const UiCopy bannerHeldDrill = (
+    'Pass the on-screen questions to open the next module. The singing part is your own check.',
+    'Sonraki modülü açmak için ekrandaki soruları geç. Söyleme bölümünü kendin kontrol edersin.',
   );
   static const UiCopy bannerTuner = (
     'Tune with the tuner. The lesson is done when the tuner measures all six strings in tune (±{v0} cents).',
@@ -296,6 +332,7 @@ abstract final class V1CourseCopy {
     earSteady,
     levelTitle,
     levelProgress,
+    ownCount,
     moduleTitle,
     trackAcoustic,
     trackElectric,
@@ -306,6 +343,7 @@ abstract final class V1CourseCopy {
     unitOpen,
     unitNotMeasured,
     notMeasuredNote,
+    answeredNote,
     chipMeasured,
     chipTuner,
     chipSelfCheck,
@@ -330,10 +368,13 @@ abstract final class V1CourseCopy {
     readerDoneSelf,
     readerHeldDone,
     readerOpenedMeasured,
+    readerModuleOpen,
     readerOpenedDrill,
     readerStillNeeded,
     readerSaveFailed,
     readerNext,
+    wayBackFailed,
+    wayBackHard,
     readerOpenTuner,
     readerTuned,
     readerNotTuned,
@@ -343,6 +384,7 @@ abstract final class V1CourseCopy {
     bannerDrill,
     taskDrillClosed,
     bannerHeld,
+    bannerHeldDrill,
     bannerTuner,
     reasonChords,
     reasonPitchTrack,

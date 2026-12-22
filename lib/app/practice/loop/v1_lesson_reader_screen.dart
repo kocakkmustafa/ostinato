@@ -38,6 +38,7 @@ import 'reference_listen_bar.dart';
 import 'v1_practice_catalog.dart';
 import 'v1_course_catalog.dart';
 import 'v1_course_copy.dart';
+import 'way_back.dart';
 
 enum V1ReaderExit { closed, openNextLesson }
 
@@ -60,6 +61,7 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.mirrorCamera,
     this.sessionStore,
     this.courseState,
+    this.wayBack,
   });
 
   final V1CourseLesson lesson;
@@ -90,6 +92,9 @@ class V1LessonReaderScreen extends StatefulWidget {
   /// what finishing this lesson opened (O2-092-T3). Without it the line makes
   /// no claim about the next module.
   final V1CourseState? courseState;
+
+  /// O2-096: opens the lessons a checkpoint names to practise first.
+  final WayBack? wayBack;
 
   @override
   State<V1LessonReaderScreen> createState() => _V1LessonReaderScreenState();
@@ -154,10 +159,17 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       ? v1CameraLessons[_l.id]
       : null;
 
-  /// An ear lesson that is only a drill: no playing or singing part.
+  /// A lesson that is only a drill: no playing or singing part.
   bool get _drillOnly =>
-      _l.lesson.course == 'ear' &&
       _l.lesson.practice.measurement.every((m) => m == 'D');
+
+  DrillPassNote get _passNote => _cameraDrill
+      ? DrillPassNote.cameraLesson
+      : _drillOnly
+      ? DrillPassNote.lesson
+      : _l.lesson.course == 'ear'
+      ? DrillPassNote.singing
+      : DrillPassNote.playing;
 
   /// A checkpoint run part by part by the test flow.
   bool get _hasTestFlow => _l.lesson.practice.sections.isNotEmpty;
@@ -174,6 +186,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           lesson: _l.lesson,
           store: store,
           checks: widget.checks,
+          wayBack: widget.wayBack,
         ),
       ),
     );
@@ -181,7 +194,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     if (mounted) setState(() => _check = checks[_l.id] ?? _check);
   }
 
-  /// A singing lesson whose on-screen version is the measured path.
+  /// A singing lesson whose on-screen version decides it, by answers.
   bool get _singingAlternative =>
       _hasDrill && _l.lesson.practice.alternative != null;
 
@@ -194,6 +207,12 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           title: _l.lesson.title.of(context),
           lessonId: _l.lesson.id,
           course: _l.lesson.course,
+          passNote: _passNote,
+          wayBack: WayBackCard(
+            wayBack: widget.wayBack,
+            ids: _l.lesson.practice.goBack,
+            heading: V1CourseCopy.wayBackFailed,
+          ),
         ),
       ),
     );
@@ -277,6 +296,28 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     }).readerUnlock(_l);
   }
 
+  /// What a passed test shows: how many parts were measured and answered.
+  String _testPassed(BuildContext context) {
+    final parts = _l.requiredParts;
+    return parts.measured == 0
+        ? uiText(context, TestFlowCopy.resultAnswered)
+        : uiText(
+            context,
+            TestFlowCopy.resultPassed,
+            values: {'v0': parts.measured, 'v1': parts.answered},
+          );
+  }
+
+  String _doneText(BuildContext context) {
+    if (_check?.evidence != V1CheckEvidence.testPass) {
+      return uiText(context, _doneCopy);
+    }
+    final passed = _testPassed(context);
+    return _unlock == V1ReaderUnlock.openedMeasured
+        ? '$passed ${uiText(context, V1CourseCopy.readerModuleOpen)}'
+        : passed;
+  }
+
   UiCopy get _doneCopy {
     final evidence = _check?.evidence;
     final drill = evidence == V1CheckEvidence.drillPass;
@@ -292,8 +333,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       case V1ReaderUnlock.opensNothing:
         break;
     }
-    if (drill) return DrillCopy.passed;
-    if (evidence == V1CheckEvidence.testPass) return TestFlowCopy.statusPassed;
+    if (drill) return _passNote.copy;
     return V1CourseCopy.readerDoneSelf;
   }
 
@@ -334,6 +374,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   UiCopy get _banner => switch (_l.availability) {
     // Test flow and singing alternatives come before the generic banners.
     _ when _hasTestFlow => TestFlowCopy.banner,
+    // Its on-screen questions pass this checkpoint; a tick opens nothing.
+    _ when _l.passable => V1CourseCopy.bannerHeldDrill,
     _ when _singingAlternative => DrillCopy.bannerSingingAlternative,
     V1LessonAvailability.selfCheck => V1CourseCopy.bannerSelfCheck,
     V1LessonAvailability.selfCheckLesson => V1CourseCopy.bannerSelfCheckLesson,
@@ -345,10 +387,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     V1LessonAvailability.drillSoon =>
       !_hasDrill
           ? V1CourseCopy.bannerDrill
-          : _l.lesson.course != 'ear'
-          ? DrillCopy.bannerReady
           : _drillOnly
           ? DrillCopy.bannerReadyDrillOnly
+          : _l.lesson.course != 'ear'
+          ? DrillCopy.bannerReady
           : DrillCopy.bannerReadySinging,
     V1LessonAvailability.held => V1CourseCopy.bannerHeld,
     V1LessonAvailability.tuner ||
@@ -597,6 +639,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                     ),
                   ),
               ]),
+            // Nothing was judged on a page without a drill or test: offered,
+            // not asked for. A drill or test part says it after a miss.
+            if (!done && !_hasTestFlow && !_hasDrill)
+              WayBackCard(
+                wayBack: widget.wayBack,
+                ids: lesson.practice.goBack,
+                heading: V1CourseCopy.wayBackHard,
+              ),
             if (_isTuner)
               ..._tunerPart(context, body)
             else
@@ -668,18 +718,25 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   ) {
     final palette = OstinatoPalette.of(context);
     final allTicked = _ticks.every((t) => t);
+    // Passed by answers or a test: no list of ticks the learner never made.
+    final passed =
+        _check?.evidence == V1CheckEvidence.drillPass ||
+        _check?.evidence == V1CheckEvidence.testPass;
     return [
-      Padding(
-        padding: const EdgeInsets.only(top: OstinatoSpace.lg),
-        child: Text(
-          uiText(context, V1CourseCopy.chipSelfCheckLesson),
-          style: hankenText(
-            size: OstinatoType.bodyPlus,
-            weight: FontWeight.w600,
+      if (passed)
+        const SizedBox(height: OstinatoSpace.lg)
+      else
+        Padding(
+          padding: const EdgeInsets.only(top: OstinatoSpace.lg),
+          child: Text(
+            uiText(context, V1CourseCopy.chipSelfCheckLesson),
+            style: hankenText(
+              size: OstinatoType.bodyPlus,
+              weight: FontWeight.w600,
+            ),
           ),
         ),
-      ),
-      for (var i = 0; i < items.length; i++)
+      for (var i = 0; !passed && i < items.length; i++)
         CheckboxListTile(
           key: Key('v1-reader-check-$i'),
           contentPadding: EdgeInsets.zero,
@@ -694,7 +751,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         ),
       if (done)
         Text(
-          uiText(context, _doneCopy),
+          _doneText(context),
           key: const Key('v1-reader-status'),
           style: hankenText(
             size: OstinatoType.small,

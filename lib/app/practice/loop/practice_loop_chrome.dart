@@ -37,8 +37,8 @@ class PracticeSafetyLine extends StatelessWidget {
           ? uiText(context, OwnRecordingCopy.practiceFooterOn)
           : localized(
               context,
-              'Stop for pain, numbness or tingling. Audio stays in memory on this device; nothing is recorded or sent.',
-              'Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
+              'Stop for pain, numbness or tingling. Audio is held only briefly in working memory while you play; nothing is recorded or sent.',
+              'Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız çalarken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez.',
             ),
       style: hankenText(
         size: OstinatoType.caption,

@@ -42,8 +42,8 @@ abstract final class StageCopy {
     'Metronomu görünür tut',
   );
   static const UiCopy runNotCompleted = (
-    'Run not completed: not measured, no gate recorded.',
-    'Koşu tamamlanmadı: ölçülmedi, geçit kaydı yok.',
+    'Run not completed: not measured, no pass recorded.',
+    'Tur tamamlanmadı: ölçülmedi, geçiş kaydedilmedi.',
   );
 
   // new (05d, ek A: Play could not verify the membership; not a refusal)

@@ -24,6 +24,31 @@ import 'drill_session.dart';
 import 'drill_sound.dart';
 import 'drill_staff.dart';
 
+/// What a passed drill says about its lesson (O2-096): it never claims more
+/// than was saved, and names an unmeasured part only where there is one.
+enum DrillPassNote {
+  /// The lesson is saved; it has no other part.
+  lesson(DrillCopy.passed),
+
+  /// The lesson is saved; its playing part is not measured.
+  playing(DrillCopy.passedPlaying),
+
+  /// The lesson is saved; its singing part is the learner's own check.
+  singing(DrillCopy.passedSinging),
+
+  /// Questions beside a measured lesson: nothing is saved for the lesson.
+  measuredLesson(DrillCopy.passedMeasured),
+
+  /// One part of a test.
+  testPart(DrillCopy.passedPart),
+
+  /// The question half of a camera lesson.
+  cameraLesson(DrillCopy.passedCamera);
+
+  const DrillPassNote(this.copy);
+  final UiCopy copy;
+}
+
 /// F2.6 on-screen drill: one question at a time, immediate feedback, a
 /// second try for mixed-up questions, a result with the 80% first-try rule.
 /// Pops `true` when a session passed.
@@ -37,10 +62,16 @@ class DrillScreen extends StatefulWidget {
     this.lessonId,
     this.course,
     this.weakPointsStore,
+    this.passNote = DrillPassNote.lesson,
+    this.wayBack,
   });
 
   final V1Drill drill;
   final String title;
+  final DrillPassNote passNote;
+
+  /// Shown under a result that did not pass: the lessons to practise first.
+  final Widget? wayBack;
 
   /// OST-080: the lesson this drill belongs to and its course (`ear`/`gtr`).
   /// A finished set of an EAR lesson leaves one first-try result in the
@@ -442,7 +473,7 @@ class DrillScreenState extends State<DrillScreen> {
         ),
         const SizedBox(height: OstinatoSpace.sm),
         Text(
-          uiText(context, passed ? DrillCopy.passed : DrillCopy.notYet),
+          uiText(context, passed ? widget.passNote.copy : DrillCopy.notYet),
           key: const Key('drill-verdict'),
           style: hankenText(
             size: OstinatoType.body,
@@ -457,6 +488,7 @@ class DrillScreenState extends State<DrillScreen> {
             onPressed: _newSet,
             child: Text(uiText(context, DrillCopy.newSet)),
           ),
+        if (!passed && !_everPassed) ?widget.wayBack,
         const SizedBox(height: OstinatoSpace.sm),
         OutlinedButton(
           key: const Key('drill-back'),

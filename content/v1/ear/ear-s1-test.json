@@ -47,6 +47,7 @@
     },
     "sections": [
       {
+        "goBack": ["ear-s1-m01-02"],
         "title": {
           "en": "Pulse: 8 claps at ♩=60, 80 and 100",
           "tr": "Nabız: ♩=60, 80 ve 100'de 8 alkış"
@@ -60,6 +61,7 @@
         "source": "Görev metni, bölüm 1: \"8 claps each at ♩=60, 80 and 100\" (tempo merdiveni 60→100)."
       },
       {
+        "goBack": ["ear-s1-m01-05"],
         "title": {
           "en": "Pulse: a new four-bar rhythm at ♩=70",
           "tr": "Nabız: ♩=70'te yeni dört ölçülük ritim"
@@ -82,6 +84,7 @@
         "source": "Görev metni, bölüm 1: \"plus a four-bar rhythm at ♩=70\"."
       },
       {
+        "goBack": ["ear-s1-m02-01", "ear-s1-m02-03"],
         "title": {
           "en": "Pitch: high or low and contour",
           "tr": "Perde: tiz/pes ve kontur"
@@ -102,6 +105,7 @@
         "source": "Görev metni, bölüm 2: \"10 questions on high or low and contour\"."
       },
       {
+        "goBack": ["ear-s1-m02-02"],
         "title": {
           "en": "Pitch: same or different (on-screen version)",
           "tr": "Perde: aynı mı farklı mı (ekran sürümü)"
@@ -123,6 +127,7 @@
         "source": "Görev metni, bölüm 2: \"or the on-screen 'Same or different?' set instead\"; ayarlar ear-s1-m02-02'den."
       },
       {
+        "goBack": ["ear-s1-m02-04"],
         "title": {
           "en": "Pitch: sing 6 notes back",
           "tr": "Perde: 6 notayı geri söyle"
@@ -138,6 +143,7 @@
         "source": "Görev metni, bölüm 2: \"plus 6 notes sung back in your own octave\" (şarkı ölçülmez)."
       },
       {
+        "goBack": ["ear-s1-m03-06"],
         "title": {
           "en": "Rhythm reading: 4 new two-bar lines at ♩=70",
           "tr": "Ritim okuma: ♩=70'te 4 yeni iki ölçülük satır"
@@ -163,6 +169,7 @@
         "source": "Görev metni, bölüm 3: \"4 new two-bar lines at ♩=70\"."
       },
       {
+        "goBack": ["ear-s1-m04-05"],
         "title": {
           "en": "Note reading: 20 notes from both clefs",
           "tr": "Nota okuma: iki anahtardan 20 nota"

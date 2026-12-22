@@ -106,7 +106,7 @@ class PracticeResultFlow {
           score: score,
           summary: summary,
           progressSaved: record != null,
-          nextLessonOpened: newlyPassed && screen.hasNextLesson,
+          moduleOpened: newlyPassed && screen.opensModule,
           hasNextLesson: screen.hasNextLesson,
           ownRecorder: c.ownRecorder,
           ladder: ladder,

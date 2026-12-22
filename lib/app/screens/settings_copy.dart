@@ -26,7 +26,7 @@ abstract final class SettingsCopy {
   /// [expertReviewPending] word for word (test-bound, 14 languages).
   static const UiCopy aboutPosture = (
     '{v0} Lesson content is awaiting expert review. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
-    '{v0} Ders içeriği uzman incelemesi bekliyor. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanızın altı okunmaz.',
+    '{v0} Ders içeriği uzman incelemesi bekliyor. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz.',
   );
 
   /// OST-131 — Settings → reset lesson progress (card, confirm dialog,
@@ -38,8 +38,8 @@ abstract final class SettingsCopy {
   );
 
   static const UiCopy progressResetBody = (
-    'Removes your lesson progress, self-checks and passed test parts from this device. This cannot be undone. Your account is not affected.',
-    'Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.',
+    'Removes your lesson progress, self-checks, passed test parts and ear-training weak points from this device. Your streak and weekly goal stay. This cannot be undone. Your account is not affected.',
+    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini ve kulak eğitimindeki zayıf noktalarını bu cihazdan siler. Serin ve haftalık hedefin kalır. Bu işlem geri alınamaz. Hesabın etkilenmez.',
   );
 
   static const UiCopy progressResetConfirm = (

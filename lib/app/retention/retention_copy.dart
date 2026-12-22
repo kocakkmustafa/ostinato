@@ -9,6 +9,13 @@ abstract final class RetentionCopy {
     '{v0} of {v1} sessions',
     '{v1} oturumdan {v0}',
   );
+
+  /// Added to [progress] and [met] for days with nothing but the learner's
+  /// own mark (O2-096).
+  static const UiCopy ownMark = (
+    '{v0} by your own mark',
+    '{v0} tanesini kendin işaretledin',
+  );
   static const UiCopy met = (
     "This week's goal is done.",
     'Bu haftanın hedefi tamam.',
@@ -24,8 +31,8 @@ abstract final class RetentionCopy {
     'Haftalık seriyi başlatmak için bu haftanın hedefini tamamla.',
   );
   static const UiCopy rules = (
-    'Each day you practise counts as one session. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.',
-    'Çalıştığın her gün bir oturum sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.',
+    'Each day you practise counts once. Playing with the microphone or your own mark counts. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.',
+    'Çalıştığın her gün bir kez sayılır. Mikrofonla çalışman ya da kendi işaretin sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.',
   );
   static const UiCopy offApp = (
     'I played outside the app',
@@ -63,6 +70,7 @@ abstract final class RetentionCopy {
   static const List<UiCopy> all = [
     kicker,
     progress,
+    ownMark,
     met,
     daysLeft,
     streak,

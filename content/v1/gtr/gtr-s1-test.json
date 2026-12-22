@@ -39,6 +39,7 @@
     }
   },
   "practice": {
+    "goBack": ["gtr-s1-m01-04", "gtr-s1-m02-10", "gtr-s1-m04-06", "gtr-s1-m04-11", "gtr-s1-m01-05"],
     "measurement": ["M!"],
     "engineSteps": ["A1", "A2", "A3", "A4"],
     "task": {

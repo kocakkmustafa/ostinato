@@ -527,7 +527,7 @@ void main() {
           requireSubstance(
             t,
             'SetupWizard',
-            'Audio stays in memory on this device',
+            'Audio is held only briefly in working memory',
           );
           await goBack(t);
         }

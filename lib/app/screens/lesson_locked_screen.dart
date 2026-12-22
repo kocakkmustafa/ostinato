@@ -144,8 +144,8 @@ class LessonLockedScreenRoute extends StatelessWidget {
               Text(
                 localized(
                   context,
-                  'There is nothing to try here and no way to unlock it from your side. It opens when the measurement is confirmed, and you will see it change.',
-                  'Bu dersi kendi başına açabileceğin bir işlem yok. Gerekli ölçüm doğrulandığında açılacak ve değişikliği burada göreceksin.',
+                  'Not available in this version.',
+                  'Bu sürümde yok.',
                 ),
                 style: hankenText(
                   size: OstinatoType.captionPlus,

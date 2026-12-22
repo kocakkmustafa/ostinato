@@ -249,8 +249,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
               Text(
                 localized(
                   context,
-                  'Audio stays in memory on this device; nothing is recorded or sent.',
-                  'Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
+                  'Audio is held only briefly in working memory while you play; nothing is recorded or sent.',
+                  'Ses yalnız çalarken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez.',
                 ),
                 style: hankenText(
                   size: OstinatoType.caption,

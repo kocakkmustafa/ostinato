@@ -23,7 +23,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'support/practice_host.dart';
 
 const _off =
-    'Stop for pain, numbness or tingling. Audio stays in memory on this device; nothing is recorded or sent.';
+    'Stop for pain, numbness or tingling. Audio is held only briefly in working memory while you play; nothing is recorded or sent.';
 
 final class _Memory implements V1PracticeProgress {
   @override
