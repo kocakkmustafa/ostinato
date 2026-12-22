@@ -84,7 +84,7 @@ abstract class RustLibApi extends BaseApi {
     required String deviceId,
   });
 
-  Future<ProgressLedger> crateApiMergeProgress({
+  ProgressLedger crateApiMergeProgress({
     required ProgressLedger mine,
     required ProgressLedger theirs,
   });
@@ -142,22 +142,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<ProgressLedger> crateApiMergeProgress({
+  ProgressLedger crateApiMergeProgress({
     required ProgressLedger mine,
     required ProgressLedger theirs,
   }) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
           sse_encode_box_autoadd_progress_ledger(mine, serializer);
           sse_encode_box_autoadd_progress_ledger(theirs, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 2,
-            port: port_,
-          );
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
         },
         codec: SseCodec(
           decodeSuccessData: sse_decode_progress_ledger,

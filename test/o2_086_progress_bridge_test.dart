@@ -88,10 +88,7 @@ ProgressLedger _ledger(List<ProgressRecord> records, {String account = 'a'}) =>
     ProgressLedger(accountId: account, records: records);
 
 Future<ProgressRecord> _merge(ProgressRecord a, ProgressRecord b) async =>
-    (await mergeProgress(
-      mine: _ledger([a]),
-      theirs: _ledger([b]),
-    )).records.single;
+    mergeProgress(mine: _ledger([a]), theirs: _ledger([b])).records.single;
 
 Matcher _refused(ProgressErrorKind kind, String field) => throwsA(
   isA<ProgressError>()
@@ -305,11 +302,12 @@ void main() {
         records: [_record(practice: _practice)],
       );
       await expectLater(
-        mergeProgress(mine: good, theirs: _ledger([_record(), _record()])),
+        () =>
+            mergeProgress(mine: good, theirs: _ledger([_record(), _record()])),
         _refused(ProgressErrorKind.invalidRecord, 'lesson_id'),
       );
       await expectLater(
-        mergeProgress(
+        () => mergeProgress(
           mine: good,
           theirs: _ledger([], account: 'b'),
         ),

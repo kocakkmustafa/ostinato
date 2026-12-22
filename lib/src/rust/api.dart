@@ -31,11 +31,12 @@ SrsSchedule srsSchedule({
 );
 
 /// İki defteri birleştirir (kurallar: `rust/src/sync/merge.rs`). Sonuç silme
-/// kayıtlarını da taşır.
+/// kayıtlarını da taşır. Eşzamanlıdır: hesap kısadır ve tek bir eşzamansız işlev
+/// iş parçacığı havuzunu yayın kütüphanesine geri getirir (yaklaşık 6 KB).
 ///
 /// # Errors
 /// Tek bir kayıt bile yeni biçimdeyse ya da bozuksa hiçbir şey birleşmez.
-Future<ProgressLedger> mergeProgress({
+ProgressLedger mergeProgress({
   required ProgressLedger mine,
   required ProgressLedger theirs,
 }) => RustLib.instance.api.crateApiMergeProgress(mine: mine, theirs: theirs);

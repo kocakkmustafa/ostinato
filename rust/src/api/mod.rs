@@ -184,10 +184,12 @@ pub struct ProgressError {
 }
 
 /// İki defteri birleştirir (kurallar: `rust/src/sync/merge.rs`). Sonuç silme
-/// kayıtlarını da taşır.
+/// kayıtlarını da taşır. Eşzamanlıdır: hesap kısadır ve tek bir eşzamansız işlev
+/// iş parçacığı havuzunu yayın kütüphanesine geri getirir (yaklaşık 6 KB).
 ///
 /// # Errors
 /// Tek bir kayıt bile yeni biçimdeyse ya da bozuksa hiçbir şey birleşmez.
+#[flutter_rust_bridge::frb(sync)]
 pub fn merge_progress(
     mine: ProgressLedger,
     theirs: ProgressLedger,

@@ -80,16 +80,15 @@ fn wire__crate__api__delete_progress_impl(
     )
 }
 fn wire__crate__api__merge_progress_impl(
-    port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
-) {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
         flutter_rust_bridge::for_generated::TaskInfo {
             debug_name: "merge_progress",
-            port: Some(port_),
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
         },
         move || {
             let message = unsafe {
@@ -104,12 +103,10 @@ fn wire__crate__api__merge_progress_impl(
             let api_mine = <crate::api::ProgressLedger>::sse_decode(&mut deserializer);
             let api_theirs = <crate::api::ProgressLedger>::sse_decode(&mut deserializer);
             deserializer.end();
-            move |context| {
-                transform_result_sse::<_, crate::api::ProgressError>((move || {
-                    let output_ok = crate::api::merge_progress(api_mine, api_theirs)?;
-                    std::result::Result::Ok(output_ok)
-                })())
-            }
+            transform_result_sse::<_, crate::api::ProgressError>((move || {
+                let output_ok = crate::api::merge_progress(api_mine, api_theirs)?;
+                std::result::Result::Ok(output_ok)
+            })())
         },
     )
 }
@@ -559,7 +556,6 @@ fn pde_ffi_dispatcher_primary_impl(
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        2 => wire__crate__api__merge_progress_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -573,6 +569,7 @@ fn pde_ffi_dispatcher_sync_impl(
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
         1 => wire__crate__api__delete_progress_impl(ptr, rust_vec_len, data_len),
+        2 => wire__crate__api__merge_progress_impl(ptr, rust_vec_len, data_len),
         3 => wire__crate__api__restart_progress_impl(ptr, rust_vec_len, data_len),
         4 => wire__crate__api__srs_schedule_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
