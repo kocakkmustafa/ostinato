@@ -110,6 +110,7 @@ void main() {
     String? account,
     String? checksAccount,
     V1LessonChecks? checks,
+    V1Lesson? test,
   }) async {
     t.view.physicalSize = const Size(900, 3000);
     t.view.devicePixelRatio = 1;
@@ -118,7 +119,7 @@ void main() {
     await t.pumpWidget(
       practiceHost(
         TestFlowScreen(
-          lesson: lesson,
+          lesson: test ?? lesson,
           store: TestFlowStore(
             directoryProvider: root,
             accountUserId: account,
@@ -196,16 +197,28 @@ void main() {
     expect(stored().keys, [lesson.id]);
   });
 
-  testWidgets('a ticked checklist of the same test gives way to the pass', (
+  testWidgets('an empty checks file is a fresh start, not damage: written', (
     t,
   ) async {
     allPassed();
-    checksFile().writeAsStringSync(
-      checksText(lesson.id, V1CheckEvidence.selfReport),
-    );
+    checksFile().writeAsStringSync('');
     await open(t, passedView);
-    expect(stored()[lesson.id]!.evidence, V1CheckEvidence.testPass);
+    expect(stored().keys, [lesson.id]);
   });
+
+  for (final weaker in [
+    V1CheckEvidence.selfReport,
+    V1CheckEvidence.drillPass,
+  ]) {
+    testWidgets('${weaker.json} of the same test gives way to the pass', (
+      t,
+    ) async {
+      allPassed();
+      checksFile().writeAsStringSync(checksText(lesson.id, weaker));
+      await open(t, passedView);
+      expect(stored()[lesson.id]!.evidence, V1CheckEvidence.testPass);
+    });
+  }
 
   testWidgets('the repaired pass clears the gate as a measured one', (t) async {
     final catalog = V1CourseCatalog([lesson], course: 'ear');
@@ -237,6 +250,20 @@ void main() {
         expect(checksFile().existsSync(), isFalse);
       });
     }
+
+    testWidgets('the test has no required part', (t) async {
+      final json =
+          jsonDecode(File('content/v1/ear/ear-s1-test.json').readAsStringSync())
+              as Map<String, dynamic>;
+      final practice = json['practice'] as Map<String, dynamic>;
+      for (final s in practice['sections'] as List<dynamic>) {
+        (s as Map<String, dynamic>)['required'] = false;
+      }
+      allPassed();
+      await open(t, passedView, test: V1Lesson.fromJson(json));
+      expect(checksFile().existsSync(), isFalse);
+      expect(told, findsNothing);
+    });
 
     testWidgets('the parts belong to another test', (t) async {
       allPassed(test: _otherTest);

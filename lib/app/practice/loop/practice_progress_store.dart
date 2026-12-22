@@ -528,6 +528,7 @@ final class V1LessonCheckStore
   /// O2-087-T3: true when no measured check of [lessonId] is stored and the
   /// file can be trusted: not a newer app's, not damaged now, and never set
   /// aside before (the newest `.corrupt-*` copy always stays on the device).
+  /// [record] would not write a newer file either; this says it first.
   Future<bool> lacksMeasuredCheck(String lessonId) => _run((file) async {
     final loaded = await _load(file);
     if (loaded.newerSchema || loaded.quarantined) return false;
