@@ -315,7 +315,7 @@ void main() {
     expect(find.byKey(const Key('fm-start-beat')), findsOneWidget);
   });
 
-  testWidgets('I have an instrument and Skip go to the existing library', (
+  testWidgets('I have an instrument and Skip leave for the lesson', (
     t,
   ) async {
     await boot(t, host());

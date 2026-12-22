@@ -18,7 +18,7 @@ The app is a thin shell over three parts: the shell in `lib/`, two sub-packages,
 | `curriculum/` | Lesson file model (`curriculum/v1_lesson.dart`) |
 | `design/` | Theme, tokens, app scope (`design/ostinato_tokens.dart`) |
 | `drill/` | Ear and chord drill generation and screens (`drill/drill_generator.dart`) |
-| `first_minutes/` | "First three minutes" flow (flag closed, section 6) |
+| `first_minutes/` | "First three minutes" flow, shown once after the welcome |
 | `licenses/` | In-app licence page and generated third-party list (`licenses/ostinato_licenses.dart`) |
 | `parental_consent/` | Under-13 consent screens, controller, wait-token file (`parental_consent/consent_token_store.dart`) |
 | `piano/` | Hand observer for the piano (not opened in 2.0, `ostinatoOpenInstruments`) |
@@ -156,14 +156,11 @@ File `lib/app/ostinato_release_policy.dart` at this main. A "device-day define" 
 | `ostinatoCameraPracticeAvailable` | 24 | `false` | Live camera practice (sent to Core as camera coaching) |
 | `ostinatoCameraLessonsOpen` | 32 | `false` | Camera part of the camera lessons; lessons stay checklist-only |
 | `ostinatoListenTryFixRepeatOpen` | 42 | `false` | Listen, try, fix, repeat loop in the practice result |
-| `ostinatoGhostScreenOpen` | 56 | device-day define, default `false` | Fading practice guides |
 | `ostinatoTeenPurchasePolicy` | 66 | `storeFamilyControls` | 13-17 accounts waiting for consent see offers; the store family controls decide the purchase |
 | `ostinatoProgressSyncAvailable` | 73 | `false` | Progress sync (engine unwired, no network call) |
-| `ostinatoFirstThreeMinutesOpen` | 87 | device-day define, default `false` | First-three-minutes flow after the welcome pages |
-| `ostinatoStageHomeEnabled` | 102 | device-day define, default `false` | Stage shell as the root instead of the library |
 | `ostinatoParentalConsentEnabled` | 114 | `false` | Under-13 parental consent flow; while false the under-13 result is the permanent age block |
 
-Closed: 8 (5 literal `false`, 3 device-day defines). Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`), and the camera comment says "two guitar setup lessons" (`:26-32`).
+The stage (root), the fading guides and the first three minutes have no switch any more (O2-072, O2-073, O2-074). Closed: 5, all literal `false`. Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`), and the camera comment says "two guitar setup lessons" (`:26-32`).
 
 ## 5. Known gaps in this map
 

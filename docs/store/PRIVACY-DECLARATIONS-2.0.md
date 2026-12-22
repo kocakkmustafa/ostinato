@@ -5,7 +5,7 @@ Core (shared account code) read at `a844e43`; the app pins Core at `d8d63cc9` (`
 
 Method and limits: read from code, nothing run, no panel read, no network capture; not legal advice. Pointers use `path:line` in this repo; `core:` means `packages/<name>/lib/...` or the platform folder in the Core repo. Whatever could not be confirmed is marked "not verified". Store category names are written as the stores' own wording only where a repo file already uses that wording (`PrivacyInfo.xcprivacy` keys; `docs/store/account-data-safety-draft.md` for Play); otherwise "category name not verified".
 
-Flags (`lib/app/ostinato_release_policy.dart`, values on main today): paid features true (`:6`); ear training true (`:21`); camera practice false (`:24`); camera lessons false (`:32`); listen-try-fix false (`:42`); ghost screen false unless a device-day define (`:56`); progress sync false (`:73`); first-three-minutes false unless define (`:87`); stage home false unless define (`:102`); parental consent false (`:114`). "Define" flags are `bool.fromEnvironment` and read false in a build without the define; the build command of a release was not read.
+Flags (`lib/app/ostinato_release_policy.dart`): paid features true (`:6`); ear training true (`:21`); camera practice false (`:24`); camera lessons false (`:36`); listen-try-fix false (`:46`); progress sync false (`:61`); parental consent false (`:71`). The stage, the fading guides and the first three minutes have no flag any more: they are in every build (O2-072, O2-073, O2-074). The first three minutes ask for the microphone permission only after "Use your voice"; they record, store and send nothing. The build command of a release was not read.
 
 ## 1. Data flows found in the code
 
