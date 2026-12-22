@@ -6,7 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
 import '../practice/loop/practice_progress_store.dart'
-    show NewerSchemaFile, isNewerSchema, loadOrQuarantine;
+    show NewerSchemaFile, deleteCourseFile, isNewerSchema, loadOrQuarantine;
 
 /// One section's latest result in a test flow. A passed section stays passed;
 /// a later different result never undoes it (only failed parts are retried).
@@ -109,6 +109,12 @@ final class TestFlowStore implements TestFlowProgress {
         },
     };
   }
+
+  /// The learner's own reset of the lesson progress.
+  Future<void> reset() => _run(deleteCourseFile, writing: true);
+
+  /// Every lesson's section results (O2-087: the progress copy).
+  Future<Map<String, Map<int, TestSectionResult>>> loadAll() => _run(_loadAll);
 
   @override
   Future<Map<int, TestSectionResult>> load(String lessonId) =>

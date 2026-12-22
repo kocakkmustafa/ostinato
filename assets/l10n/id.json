@@ -2268,6 +2268,12 @@
 "d0fbe252c4bbaaa5":"Untuk menampilkan pilihan keanggotaan yang tepat, Ostinato perlu mengetahui bulan dan tahun lahirmu terlebih dahulu.",
 "d630199ad147955a":"Isi bulan dan tahun lahir",
 "f1f02203c4363511":"Perbarui aplikasi untuk melihat kemajuan Anda yang tersimpan.",
-"a9efaaa53bc6a72f":"Bagian tes Anda yang tersimpan tidak dapat dibaca, jadi tes Anda dimulai dari bagian pertama. File yang rusak tetap berada di perangkat ini."
+"a9efaaa53bc6a72f":"Bagian tes Anda yang tersimpan tidak dapat dibaca, jadi tes Anda dimulai dari bagian pertama. File yang rusak tetap berada di perangkat ini.",
+"afb3bfd00b7a240c":"Salin kemajuan Anda",
+"bcfd367a0616d6ce":"Menyalin hasil pelajaran, pemeriksaan mandiri, dan bagian tes Anda sebagai teks yang dapat dibaca (JSON). Tempelkan di tempat Anda ingin menyimpannya. Salinan ini tidak berisi alamat email, pembelian, atau rekaman suara. Versi ini tidak dapat memuat salinan itu kembali ke aplikasi.",
+"cc62f104a105b87a":"Salin kemajuan",
+"162f0b048402f658":"Kemajuan disalin. Tempelkan di tempat Anda ingin menyimpannya.",
+"e4065c4c279201ee":"Tidak ada kemajuan pelajaran tersimpan untuk disalin.",
+"33aa8683734f39bd":"Kemajuan tidak dapat disalin. Coba lagi."
 }
 }

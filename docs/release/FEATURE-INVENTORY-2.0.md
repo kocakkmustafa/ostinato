@@ -72,6 +72,7 @@ Platform notes found by that search: store product ids and store links differ (`
 | **Progress and weekly goal** | | | | | |
 | Practice records and history on device | open | same | `lib/app/session_store.dart`, `lib/app/guitar_journey_progress.dart` | `test/practice_progress_corrupt_test.dart`, `test/practice_progress_newer_schema_test.dart` | none |
 | Weekly goal and weekly streak (local) | open | same | `lib/app/retention/` | `test/weekly_goal_test.dart`, `test/weekly_goal_store_test.dart` | none |
+| Progress copy as text (JSON, clipboard; no import) | open (Settings) | same | `lib/app/progress_export.dart`, `lib/app/screens/progress_export_card.dart` | `test/o2_087_progress_export_test.dart` | device look |
 | Progress reset | open (Settings) | same | `lib/app/screens/settings_screen.dart:506` | `test/settings_progress_reset_test.dart` | none |
 | **Sync** | | | | | |
 | Progress sync | closed by flag `ostinatoProgressSyncAvailable` | same | `lib/app/sync/` | `test/progress_sync_test.dart` | Motion direction, live |

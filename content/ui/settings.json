@@ -65,6 +65,36 @@
       "id": "progressUpdateToSee",
       "en": "Update the app to see your saved progress.",
       "tr": "Kayıtlı ilerlemeni görmek için uygulamayı güncelle."
+    },
+    {
+      "id": "progressCopyTitle",
+      "en": "Copy your progress",
+      "tr": "İlerlemeni kopyala"
+    },
+    {
+      "id": "progressCopyBody",
+      "en": "Copies your lesson results, self-checks and test parts as readable text (JSON). Paste it where you want to keep it. The copy has no email address, purchase or sound recording. This version cannot load the copy back into the app.",
+      "tr": "Ders sonuçlarını, öz denetimlerini ve test bölümlerini okunabilir metin (JSON) olarak kopyalar. Saklamak istediğin yere yapıştır. Kopyada e-posta adresi, satın alma bilgisi veya ses kaydı yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez."
+    },
+    {
+      "id": "progressCopyButton",
+      "en": "Copy progress",
+      "tr": "İlerlemeyi kopyala"
+    },
+    {
+      "id": "progressCopyDone",
+      "en": "Progress copied. Paste it where you want to keep it.",
+      "tr": "İlerleme kopyalandı. Saklamak istediğin yere yapıştır."
+    },
+    {
+      "id": "progressCopyNothing",
+      "en": "There is no saved lesson progress to copy.",
+      "tr": "Kopyalanacak kayıtlı ders ilerlemesi yok."
+    },
+    {
+      "id": "progressCopyFailed",
+      "en": "Progress could not be copied. Try again.",
+      "tr": "İlerleme kopyalanamadı. Tekrar dene."
     }
   ]
 }

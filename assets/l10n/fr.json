@@ -2275,6 +2275,12 @@
 "d0fbe252c4bbaaa5":"Pour afficher les bonnes options d'abonnement, Ostinato a d'abord besoin de ton mois et de ton année de naissance.",
 "d630199ad147955a":"Saisir le mois et l'année de naissance",
 "f1f02203c4363511":"Mets à jour l'appli pour voir ta progression enregistrée.",
-"a9efaaa53bc6a72f":"Les parties de test enregistrées n'ont pas pu être lues ; tes tests repartent donc de la première partie. Le fichier endommagé reste sur cet appareil."
+"a9efaaa53bc6a72f":"Les parties de test enregistrées n'ont pas pu être lues ; tes tests repartent donc de la première partie. Le fichier endommagé reste sur cet appareil.",
+"afb3bfd00b7a240c":"Copier ta progression",
+"bcfd367a0616d6ce":"Copie tes résultats de leçons, tes auto-vérifications et tes parties de test sous forme de texte lisible (JSON). Colle-le là où tu veux le garder. La copie ne contient ni adresse e-mail, ni achat, ni enregistrement sonore. Cette version ne peut pas recharger la copie dans l'appli.",
+"cc62f104a105b87a":"Copier la progression",
+"162f0b048402f658":"Progression copiée. Colle-la là où tu veux la garder.",
+"e4065c4c279201ee":"Il n'y a aucune progression enregistrée à copier.",
+"33aa8683734f39bd":"La progression n'a pas pu être copiée. Réessaie."
 }
 }
