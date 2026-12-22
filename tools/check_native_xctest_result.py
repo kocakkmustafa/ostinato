@@ -11,8 +11,8 @@ metni, yol ve zaman ham çıktıda kalır, depoya girmez. meta.json ve gizlilik 
 
 Çıkış: 0 geçti (PASS_NATIVE_TEST_EVIDENCE) · 1 kırmızı (sonuç var ama kural ihlali; ham girişte bozuk/yarım dosya
 da 1) · 2 teslim klasöründe dosya eksik, boş, bozuk ya da kesilmiş · 3 KANIT BEKLİYOR (H1 sonucu henüz gelmedi;
-yeşil de kırmızı da DEĞİL). Çıkış 3 hiçbir kapıda "geçti" sayılmaz; run_gates bu denetleyiciyi koşmaz, yalnız
-öz-testini (OST-129).
+yeşil de kırmızı da DEĞİL). Çıkış 3 hiçbir kapıda "geçti" sayılmaz; run_gates öz-testi ve `--latest` denetimini
+koşar (`run_evidence`: sonuç yoksa AYRI durum, ⏳).
 """
 import argparse
 import json

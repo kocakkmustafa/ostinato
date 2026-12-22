@@ -196,19 +196,10 @@ class PracticeDuplexCaptureTest {
     interrupt("audio_focus_lost")
     dispatch.drain()
     assertEquals(1, output.events.count { it["type"] == "interrupted" })
-
-    // O2-062-T1: the same path for a record-only attempt whose microphone is silenced.
-    silencedDecisionCases()
-    silencedRecordOnlyAttemptClosesOnce()
-    microphoneTakenBeforeTheStartClosesAfterTheStartReply()
-    stoppedRecordOnlyAttemptIgnoresLateSilence()
-    recorderPortRegistersReadsOnceAndUnregisters()
-    recorderPortSurvivesAFailingAudioService()
-    recorderPortBeforeAndroid10DoesNotWatch()
   }
 
   /** The decision alone: own or foreign recording, silenced or not, stopped, quick changes. */
-  private fun silencedDecisionCases() {
+  @Test fun silencedDecisionCases() {
     val own = 7; val other = 8
     var reports = 0
     val watch = SilencedRecordingWatch(own) { reports++ }
@@ -231,7 +222,7 @@ class PracticeDuplexCaptureTest {
     assertEquals("stopped capture", 0, late)
   }
 
-  private fun silencedRecordOnlyAttemptClosesOnce() {
+  @Test fun silencedRecordOnlyAttemptClosesOnce() {
     val dispatch = Dispatch(); val port = Port(); val coordinator = machine(dispatch, Factory(port))
     val output = Output()
     running(dispatch, coordinator, CaptureSessionMode.RECORD_ONLY, output)
@@ -249,7 +240,7 @@ class PracticeDuplexCaptureTest {
   }
 
   /** A call is already running: the port reports while it is being watched. */
-  private fun microphoneTakenBeforeTheStartClosesAfterTheStartReply() {
+  @Test fun microphoneTakenBeforeTheStartClosesAfterTheStartReply() {
     val dispatch = Dispatch()
     val port = object : Port() {
       override fun watchInterruption(interrupted: (String) -> Unit) {
@@ -266,7 +257,7 @@ class PracticeDuplexCaptureTest {
     assertEquals("clear", coordinator.closeState()["phase"])
   }
 
-  private fun stoppedRecordOnlyAttemptIgnoresLateSilence() {
+  @Test fun stoppedRecordOnlyAttemptIgnoresLateSilence() {
     val dispatch = Dispatch(); val port = Port(); val coordinator = machine(dispatch, Factory(port))
     val output = Output()
     running(dispatch, coordinator, CaptureSessionMode.RECORD_ONLY, output)
@@ -288,7 +279,7 @@ class PracticeDuplexCaptureTest {
     }
 
   /** The real port on a mocked [AudioRecord]; the executor runs callbacks at once. */
-  private fun recorderPortRegistersReadsOnceAndUnregisters() {
+  @Test fun recorderPortRegistersReadsOnceAndUnregisters() {
     val direct = Executor { it.run() }
     val quiet = recording(7, silenced = false)
     val taken = recording(7, silenced = true)
@@ -330,7 +321,7 @@ class PracticeDuplexCaptureTest {
     assertTrue(reasons.isEmpty())
   }
 
-  private fun recorderPortSurvivesAFailingAudioService() {
+  @Test fun recorderPortSurvivesAFailingAudioService() {
     val record = Mockito.mock(AudioRecord::class.java)
     Mockito.doThrow(IllegalStateException("gone")).`when`(record)
       .unregisterAudioRecordingCallback(Mockito.any() ?: object : AudioManager.AudioRecordingCallback() {})
@@ -339,7 +330,7 @@ class PracticeDuplexCaptureTest {
     port.unwatchInterruption() // must not throw: it would block the next start
   }
 
-  private fun recorderPortBeforeAndroid10DoesNotWatch() {
+  @Test fun recorderPortBeforeAndroid10DoesNotWatch() {
     val record = Mockito.mock(AudioRecord::class.java)
     val port = AndroidRecorderPort(record, sdkInt = 28) { throw AssertionError("no executor needed") }
     port.watchInterruption { fail("not watched") }

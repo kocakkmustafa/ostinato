@@ -155,6 +155,7 @@ run "koşum envanteri (kapsam)"       python3 tools/validate_runner_inventory.py
 run "CI kapsaması (kapı ↔ iş)"       python3 tools/check_gate_ci_coverage.py
 run "CI kapsama kapısı öz-testi"     python3 tools/check_gate_ci_coverage.py --selftest
 run "kapsama tabanı öz-testi"        python3 -B -m unittest discover -s tools -p test_check_coverage.py
+run "Rust üretim kapsaması denetleyicisi öz-testi (YENİ-45)" python3 -B tools/check_rust_native_coverage.py --selftest
 run "coverage:ignore bekçisi (OST-145)"  python3 tools/check_coverage_ignore.py
 run "coverage:ignore bekçisi öz-testi"   python3 -B -m unittest discover -s tools -p test_check_coverage_ignore.py
 run "ölü kod kapısı (OST-123; muafsız ölü dosya = kırmızı)" python3 -B tools/check_dead_code.py
@@ -176,6 +177,7 @@ run "CI sertleştirme bekçisi öz-testi"   python3 -B -m unittest discover -s t
 run "commit kimliği kapısı öz-testi (OST-280)"  python3 -B -m unittest discover -s tools -p test_check_commit_identity.py
 run "birleşik manifest izin beyaz listesi öz-testi (OST-057)" python3 -B -m unittest discover -s tools -p test_verify_merged_manifest_no_camera.py
 run "MUT-A hijyeni (izlenen dosya kirlenmez)" python3 -B -m unittest discover -s tools -p test_gate_mutation_hygiene.py
+run "gitar teknik derlemesi testleri" python3 -B -m unittest discover -s tools -p test_guitar_techs_corpus.py
 run "hasat fikstürü: yeşil + sabotajda kırmızı" python3 -B -m unittest discover -s tools -p test_harvest_source.py
 run "integration_test sonuç denetleyicisi öz-testi (OST-211)" python3 -B -m unittest discover -s tools -p test_check_integration_result.py
 run "Android birim testi: kaynak ↔ pin eşliği + CI adım bağı (OST-129)" python3 -B tools/check_android_unit_results.py --check-sources --check-workflow
@@ -183,6 +185,7 @@ run "Android birim testi sonuç denetleyicisi öz-testi (OST-129; 0 test = kırm
 run "CI ağ yeniden denemesi öz-testi (OST-267; test/derleme kırmızısı yeniden denenmez)" python3 -B -m unittest discover -s tools -p test_ci_net_retry.py
 run "native XCTest sonuç denetleyicisi öz-testi (OST-129; H1 sonucu yoksa KANIT BEKLİYOR=3)" python3 -B -m unittest discover -s tools -p test_check_native_xctest_result.py
 run_evidence "integration_test H1 sonucu (OST-211; sonuç yoksa 'SONUÇ YOK — D-KT1 bekleniyor')" python3 -B tools/check_integration_result.py --latest
+run_evidence "XCTest H1 sonucu (O2-100)" python3 -B tools/check_native_xctest_result.py --latest
 run "gizlilik manifesti ↔ kod"       python3 tools/validate_privacy_manifest.py
 run "gizlilik kapısı öz-testi"       python3 tools/validate_privacy_manifest.py --selftest
 run "release imzası (sessiz düşme)"  python3 tools/validate_release_signing.py
@@ -206,6 +209,7 @@ run_heavy "MUT-A log öz-testi (doluyor mu)" python3 tools/gate_mutation_test.py
 run "pozitif ikiz (kapı desenleri)"   bash -c 'python3 tools/validate_surface_honesty.py --selftest && python3 tools/validate_color_tokens.py --selftest'
 run "l10n vaat taraması öz-testi"     python3 -B -m unittest discover -s tools -p test_l10n_promise_guard.py
 run "l10n P1 düzeltme bekçileri (OST-103)" python3 -B -m unittest discover -s tools -p 'test_l10n_p1_*.py'
+run "l10n kurs bölme testleri" python3 -B -m unittest discover -s tools -p test_l10n_course_split.py
 run "l10n iade rehberi metni bekçisi (OST-230)" python3 -B -m unittest discover -s tools -p test_l10n_ost230_iade_rehberi.py
 run "l10n yeni sürüm bildirimi bekçisi (OST-270; YENİ-58)" python3 -B -m unittest discover -s tools -p test_l10n_ost270_yeni_surum.py
 run "l10n üyelik geçerlilik metni bekçisi (OST-077; YENİ-58)" python3 -B -m unittest discover -s tools -p test_l10n_ost077_gecerlilik.py
