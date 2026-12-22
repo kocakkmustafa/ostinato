@@ -1,23 +1,37 @@
-//! Kayıt başına tam sıralı "en büyük kazanır" birleştirme (LWW + silme nesli).
+//! Kayıt birleştirme: önce silme nesli, sonra alan birleşimi.
 //!
-//! Sıra anahtarı: `(nesil, silindi, updated_at, cihaz, yük)`. Bu tam bir
-//! sıra olduğundan birleştirme = `max`: değişmeli, birleşmeli, idempotent.
+//! `(nesil, silindi)` büyük olan kayıt bütün kazanır. İkisi de eşitse kayıtlar
+//! alan alan birleşir; her alan grubu bir tam sıranın `max`'ıdır. Bu yüzden
+//! birleştirme değişmeli, birleşmeli ve idempotenttir.
 //!
 //! Silme kuralı (O2-084): aynı nesilde mezar taşı her canlı yazmayı yener; saat
 //! ve cihaz kimliği bunu değiştiremez. Silinen kayıt yalnız AÇIK yeniden
 //! başlamayla döner: çağıran, mezarın neslinin bir fazlasıyla canlı kayıt yazar.
 //! Aynı nesille yazılan yeniden başlama kaybeder.
 //!
-//! Bilinen ödünler: (1) aynı nesildeki iki CANLI yazmadan ileri tarihli olan
-//! kazanır; saat kayması burada hâlâ etkilidir. (2) Nesil gerçek zamanı değil
-//! adım sayısını ölçer: birbirini görmeden silen ve yeniden başlatan iki
-//! cihazdan nesli yüksek olan kazanır, sonra yapılan işlem kaybedebilir.
+//! Alan kuralları (O2-085, yol haritası §5.2):
+//! - `runs`: büyük olan. Kopya ile ayrı çalışma ayırt edilemediğinden TOPLANMAZ;
+//!   sonuç alt sınırdır (iki telefonda 3 ve 4 çalışma 4 görünür).
+//! - `best_*`: üçü tek taraftan bütün gelir. Sıra tempo, doğruluk, duyulma;
+//!   tempo yalnız geçilen denemede yazıldığından geçen taraf geçmeyeni yener.
+//! - `passed_*` ve `completed_*`: her çift bütün gelir, en erken geçiş kalır.
+//!   Saat yalnız hangi gerçek geçişin gösterileceğini seçer.
+//! - `check`: güçlü kanıt kalır, eşit güçte ilki.
+//! - `last_run_at`: en yeni. `updated_at` ile `device_id`: en yeni yazmanınki.
+//!
+//! Bilinen ödünler: (1) Yük ölçüt sürümü taşımaz; `best_*` farklı ölçüt
+//! sürümlerini ayıramaz. (2) Saati ileri cihazın `last_run_at` değeri kalıcıdır;
+//! "son açık ders" bu alandan değil sunucu sırasından seçilmelidir. (3) Nesil
+//! gerçek zamanı değil adım sayısını ölçer: birbirini görmeden silen ve yeniden
+//! başlatan iki cihazdan nesli yüksek olan kazanır, sonra yapılan işlem
+//! kaybedebilir.
 
+use std::cmp::{Ordering, Reverse};
 use std::collections::BTreeMap;
 
 /// Kayda özgü ilerleme verisi (Dart `V1PracticeRecord` + `V1LessonCheck`).
 /// Kesirli değerler tam sıra için sabit noktalıdır (binde).
-#[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Payload {
     pub runs: u32,
     pub best_accuracy_permille: Option<u16>,
@@ -28,8 +42,67 @@ pub struct Payload {
     pub passed_bpm: Option<u16>,
     pub completed_at: Option<i64>,
     pub completed_bpm: Option<u16>,
-    /// `V1LessonCheck`: (kanıt kodu, an).
+    /// `V1LessonCheck`: (kanıt kodu, an). Kod, Dart `V1CheckEvidence` bildirim
+    /// sırasıdır: 0 öz bildirim, 1 akort, 2 alıştırma, 3 sınav.
     pub check: Option<(u8, i64)>,
+}
+
+/// Kanıt gücü (Dart `mergeLessonCheck`): öz bildirim < alıştırma geçişi <
+/// ölçülen (akort, sınav). Bilinmeyen kod bilinenlerin hiçbirini yenmez.
+fn check_strength(code: u8) -> u8 {
+    match code {
+        0 => 1,
+        2 => 2,
+        1 | 3 => 3,
+        _ => 0,
+    }
+}
+
+/// `(an, tempo)` çifti.
+type Pass = (Option<i64>, Option<u16>);
+
+/// Olan geçiş olmayanı, erken olan geç olanı yener; aynı anda yüksek tempo.
+fn first_pass(a: Pass, b: Pass) -> Pass {
+    max_by_key(a, b, |&(at, bpm)| (at.map(Reverse), bpm))
+}
+
+impl Payload {
+    /// Aynı nesildeki iki kaydın alan birleşimi (kurallar: modül başlığı).
+    fn join(&self, other: &Self) -> Self {
+        let best = |p: &Self| (p.best_bpm, p.best_accuracy_permille, p.best_heard_permille);
+        let (best_bpm, best_accuracy_permille, best_heard_permille) = best(self).max(best(other));
+        let (passed_at, passed_bpm) = first_pass(
+            (self.passed_at, self.passed_bpm),
+            (other.passed_at, other.passed_bpm),
+        );
+        let (completed_at, completed_bpm) = first_pass(
+            (self.completed_at, self.completed_bpm),
+            (other.completed_at, other.completed_bpm),
+        );
+        Self {
+            runs: self.runs.max(other.runs),
+            best_accuracy_permille,
+            best_heard_permille,
+            best_bpm,
+            last_run_at: self.last_run_at.max(other.last_run_at),
+            passed_at,
+            passed_bpm,
+            completed_at,
+            completed_bpm,
+            check: max_by_key(self.check, other.check, |c| {
+                c.map(|(code, at)| (check_strength(code), Reverse(at), code))
+            }),
+        }
+    }
+}
+
+/// Anahtarı büyük olan.
+fn max_by_key<T, K: Ord>(a: T, b: T, key: impl Fn(&T) -> K) -> T {
+    if key(&a) >= key(&b) {
+        a
+    } else {
+        b
+    }
 }
 
 /// Bir (kurs, ders) kaydı. Silme, `deleted = true` mezar taşıdır.
@@ -43,21 +116,26 @@ pub struct Entry {
     pub generation: u64,
     /// Son değişiklik, UTC milisaniye.
     pub updated_at: i64,
-    /// İkincil bağ bozma anahtarı.
+    /// Son yazan cihaz (`updated_at` eşitse kimliği büyük olan).
     pub device_id: String,
     pub deleted: bool,
     pub payload: Payload,
 }
 
 impl Entry {
-    fn rank(&self) -> (u64, bool, i64, &str, &Payload) {
-        (
-            self.generation,
-            self.deleted,
-            self.updated_at,
-            self.device_id.as_str(),
-            &self.payload,
-        )
+    /// Aynı anahtarlı `other` kaydını içine alır.
+    fn absorb(&mut self, other: Self) {
+        match (other.generation, other.deleted).cmp(&(self.generation, self.deleted)) {
+            Ordering::Less => {}
+            Ordering::Greater => *self = other,
+            Ordering::Equal => {
+                self.payload = self.payload.join(&other.payload);
+                if (other.updated_at, &other.device_id) > (self.updated_at, &self.device_id) {
+                    self.updated_at = other.updated_at;
+                    self.device_id = other.device_id;
+                }
+            }
+        }
     }
 
     fn key(&self) -> (String, String) {
@@ -92,15 +170,14 @@ impl Ledger {
         &self.account_id
     }
 
-    /// Kaydı ekler; aynı anahtarda kazanan kalır. Mezarın üstüne yeni nesil
-    /// açmadan yazılan ilerleme sessizce atılır.
+    /// Kaydı ekler; aynı anahtardaki kayıtla birleşir. Mezarın üstüne yeni
+    /// nesil açmadan yazılan ilerleme sessizce atılır.
     pub fn upsert(&mut self, entry: Entry) {
         let key = entry.key();
-        match self.entries.get(&key) {
-            Some(cur) if cur.rank() >= entry.rank() => {}
-            _ => {
-                self.entries.insert(key, entry);
-            }
+        if let Some(cur) = self.entries.get_mut(&key) {
+            cur.absorb(entry);
+        } else {
+            self.entries.insert(key, entry);
         }
     }
 
@@ -244,11 +321,14 @@ mod tests {
     }
 
     #[test]
-    fn yeni_updated_at_kazanir() {
-        let old = ledger("a", vec![entry("k", "l", 0, 10, "z", 1)]);
-        let new = ledger("a", vec![entry("k", "l", 0, 11, "a", 2)]);
-        assert_eq!(m(&old, &new).get("k", "l").unwrap().payload.runs, 2);
-        assert_eq!(m(&new, &old).get("k", "l").unwrap().payload.runs, 2);
+    fn yeni_yazma_ani_kalir_ama_eski_ilerlemeyi_dusurmez() {
+        let old = ledger("a", vec![entry("k", "l", 0, 10, "z", 2)]);
+        let new = ledger("a", vec![entry("k", "l", 0, 11, "a", 1)]);
+        for r in [m(&old, &new), m(&new, &old)] {
+            let e = r.get("k", "l").unwrap();
+            assert_eq!((e.updated_at, e.device_id.as_str()), (11, "a"));
+            assert_eq!(e.payload.runs, 2);
+        }
     }
 
     #[test]
@@ -424,7 +504,7 @@ mod tests {
                 None,
             ),
             (
-                "silme yoksa aynı nesilde yeni yazma kazanır",
+                "silme yoksa aynı nesildeki iki yazma birleşir",
                 vec![live(0, NOW, "d2", 1), live(0, NOW + 1, "d1", 2)],
                 Some(2),
             ),
