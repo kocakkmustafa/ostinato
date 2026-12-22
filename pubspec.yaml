@@ -95,7 +95,7 @@ dependencies:
 
   # YALNIZ poz modelini uygulama-özel bir dosyaya yazmak için (plugin bundle
   # değil YOL ister) — depolama BİÇİMİ yok, kablolama katmanında kalıyor.
-  path_provider: ^2.1.0
+  path_provider: ^2.1.7
   # OST-058: Supabase session in the iOS Keychain / Android Keystore-backed
   # store instead of NSUserDefaults / SharedPreferences. Removed in OST-146
   # (no user then); back for the session store. Newest stable, not retracted.
