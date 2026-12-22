@@ -1,7 +1,8 @@
 import '../ui_copy.dart';
 
 /// OST-007 copy. Mirrored in `content/ui/crash-report.json`; the body lists
-/// exactly the payload of `CrashReporter.report` and nothing more.
+/// exactly the payload of `CrashReporter.report` and nothing more. Who may say
+/// yes, how long it lasts and who else gets the report is in [settingWho].
 abstract final class CrashReportCopy {
   static const UiCopy settingTitle = (
     'Send crash reports to Yula Lab',
@@ -12,5 +13,10 @@ abstract final class CrashReportCopy {
     'Varsayılan olarak kapalı. Açıkken uygulama çökerse Yula Lab\'a kısa bir rapor gönderir: uygulamanın adı ve sürümü, iOS ya da Android, hata türünün adı ve çökmenin uygulamanın kendi kodunda nerede olduğu (dosya, satır ve işlev adları). Raporda ayrıca uygulama her açıldığında yeniden üretilen ve hiç kaydedilmeyen rastgele bir kod bulunur; bu yüzden açılışlar arasında cihazına bağlanamaz. Hata iletisi, hesap bilgisi, kayıt ya da dosya yolu gönderilmez. Yaş sınırı olan ya da veli onayı beklenen bir cihazdan hiçbir şey gönderilmez.',
   );
 
-  static const List<UiCopy> all = [settingTitle, settingBody];
+  static const UiCopy settingWho = (
+    'Only for signed-in people who are 18 or older. Signing out or changing the account switches it off. Yula Lab may pass the report on to an error reporting service, without the random code.',
+    'Yalnız giriş yapmış, 18 yaşında ya da daha büyük kişiler içindir. Çıkış yapınca ya da hesap değişince kapanır. Yula Lab raporu, rastgele kod olmadan, bir hata raporlama hizmetine iletebilir.',
+  );
+
+  static const List<UiCopy> all = [settingTitle, settingBody, settingWho];
 }

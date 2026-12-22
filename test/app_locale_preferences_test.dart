@@ -474,7 +474,8 @@ void main() {
     // O2-077: the one hint, the own position and the quiet line add 3, the observation about teachers goes: 11830 + 3 - 1 = 11832. The review of the hold adds 1, three lines are reworded: 11832 + 1 + 3 - 3 = 11833.
     // O2-044: the birth month does not fit the parent request, 1 new pair: 11833 + 1 = 11834.
     // O2-153: own exercises and named sources in the voice lessons: 11834 + 13 - 11 = 11836.
-    expect(appMessageIds, hasLength(11836));
+    // O2-098: who may switch crash reports on, 1 new pair: 11836 + 1 = 11837.
+    expect(appMessageIds, hasLength(11837));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

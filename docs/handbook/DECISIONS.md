@@ -28,7 +28,7 @@ The longer decision records that ARE in the repo: `docs/yula-execution/DECISIONS
 
 | Code | Decided (reading of the citing line) | Cited at | Source |
 |---|---|---|---|
-| D-5 | Crash record is consent-gated; consent stays off and the sender sends nothing until the production sender is approved | `lib/main.dart:38`, `lib/app/crash_report/crash_report.dart:6` | text not in the repo |
+| D-5 | Crash record is consent-gated; consent stays off and nothing is sent until the production sender is approved (`ostinatoCrashReportSenderConfigured`) | `lib/app/crash_report/crash_report_release.dart` | text not in the repo |
 | D-6 | Licence policy: GPL/AGPL/LGPL family, SSPL and non-commercial licences banned; exceptions only as package@version with reason and date | `tools/license_policy.v1.json:3`, `tools/check_licenses.py:2`, `.github/workflows/licenses.yml:3` | policy in `tools/license_policy.v1.json`; the decision record itself is not in the repo |
 | M-F-19 | Teacher and B2B start leg removed; B2C first; teacher interviews no longer block any phase | `docs/PRD.md:25`, `docs/ostinato-roadmap.md:54`, `docs/g1/DAVET-PAKETI.md:3`, `CLAUDE.md:13` | consequence stated at `docs/ostinato-roadmap.md:54`; the decision text is not in the repo |
 | K-6 | 14 store locales checked by the limits gate | `tools/validate_store_listing_limits.py:26` | text not in the repo |

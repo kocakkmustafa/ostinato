@@ -427,12 +427,13 @@ WRITE_CLASSES = {
         "`enabled` (varsayılan false). Ses veya hesap verisi taşımaz. "
         "Silinirse ayar kapalıya döner."),
     "stored_crash_report_consent.dart": (
-        "CİHAZ AYARI (OST-007, 2026-12-16) — yalnız şema sürümü ve "
-        "`granted` (varsayılan false): çökme raporu gönderme izni. Ayar "
-        "satırı `ostinatoCrashReportSenderConfigured` kapalıyken gizli ve "
-        "rıza hep hayır; gerçek gönderici yok. Hesap silinince dosya "
-        "silinir. Ses, ölçüm veya hesap verisi taşımaz. Silinirse izin "
-        "hayıra döner."),
+        "HESAP AYARI (OST-007, 2026-12-16; O2-098, 2026-12-22) — yalnız "
+        "şema sürümü ve `granted` (varsayılan false): çökme raporu gönderme "
+        "izni, giriş yapmış yetişkinin hesap klasöründe. Ayar satırı "
+        "`ostinatoCrashReportSenderConfigured` kapalıyken gizli, rıza hep "
+        "hayır ve gönderici ağsız. Çıkışta, hesap değişiminde ve hesap "
+        "silinince silinir. Ses, ölçüm veya hesap verisi taşımaz. Silinirse "
+        "izin hayıra döner."),
     "tuner_check_memory.dart": (
         "CİHAZ DURUMU (PR #16, 2026-11-01) — bugünkü akort sonucu: akort "
         "kimliği, akortlu ve toplam tel sayısı, zaman. Çalgının durumunu "

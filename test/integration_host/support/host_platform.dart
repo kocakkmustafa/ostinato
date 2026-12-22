@@ -22,7 +22,9 @@ import 'idle_audio_owner.dart';
 /// The start-up code, the screens and the asset bundle are the production
 /// ones. Every other platform channel stays missing, and
 /// `test/flutter_test_config.dart` turns a network attempt into an error.
-void useFreshInstall() {
+///
+/// [requests] is what the start may ask the closed server, by method.
+void useFreshInstall({Matcher requests = isEmpty}) {
   const paths = MethodChannel('plugins.flutter.io/path_provider');
   const values = MethodChannel('plugins.flutter.io/shared_preferences');
   const links = MethodChannel('com.llfbandit.app_links/events');
@@ -59,7 +61,7 @@ void useFreshInstall() {
     } on FileSystemException {
       // A last write of the app can still be open; the system clears the rest.
     }
-    expect(_requests, isEmpty, reason: 'a guest start needs no server');
+    expect(_requests, requests, reason: 'a guest start needs no server');
   });
 }
 
