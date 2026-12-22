@@ -1,4 +1,4 @@
-//! `pitch/guitar_note_verifier.dart`'ın BİREBİR portu (OST-066 R4, O2-137).
+//! `pitch/guitar_note_verifier.dart`'ın portu (OST-066 R4, O2-137); yalnız sonlu olmayan sınırlar farklıdır (hata).
 //!
 //! Beklenen notayı bilen doğrulayıcı: doğru / farklı nota / duyulamadı. Kuşku her zaman
 //! "duyulamadı"ya düşer. Oktav, tek armoniklerle; beşli, paylaşılmayan armoniklerle ayrılır.

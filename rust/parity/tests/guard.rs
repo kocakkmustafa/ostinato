@@ -279,3 +279,21 @@ fn r4_tuner_f0_and_spread_rows_are_active_and_carry_a_measured_justification() {
         assert!(r["threshold"].as_f64().unwrap() <= gate, "{id}: eşik");
     }
 }
+
+/// R5 (O2-138): gecikme ve örnek ses satırları etkindir ve ölçülmüş bir gerekçe taşır.
+#[test]
+fn r5_latency_and_sound_rows_are_active_and_carry_a_measured_justification() {
+    for (id, gate) in [
+        ("latency.samples", 1.0),
+        ("latency.median_iqr_ms", 1e-6),
+        ("sound.sample", 1e-9),
+    ] {
+        let r = row_json(id);
+        assert_eq!(r["status"], "active-R5", "{id}: durum");
+        assert_eq!(r["plan_gate"], gate, "{id}: kapı");
+        let note = r["note"].as_str().unwrap();
+        assert!(note.chars().count() >= 40, "{id}: gerekçe");
+    }
+    let rows = load_rows(&with_threshold("sound.sample", 1e-8)).unwrap();
+    assert_eq!(loosened_rows(&rows), vec!["sound.sample".to_owned()]);
+}
