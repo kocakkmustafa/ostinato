@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:ostinato_audio/ostinato_audio.dart';
 
+import '../../audio/audio_continuity.dart';
 import 'hearing_hint.dart';
 import 'metronome.dart';
 import 'practice_marks.dart';
@@ -72,23 +73,30 @@ final class CaptureBuffer {
   }
 
   /// Samples covering `[fromUs, toUs)`; gaps are zeros. Also says whether any
-  /// covered chunk carried `playbackActive` within `[flagFromUs, flagToUs)`.
+  /// covered chunk carried `playbackActive` within `[flagFromUs, flagToUs)`,
+  /// and whether capture is missing anywhere in the range (more than the
+  /// jitter [AudioContinuity] already allows between two chunks).
   CaptureSlice slice(int fromUs, int toUs, {int? flagFromUs, int? flagToUs}) {
     final rate = _sampleRate ?? 48000;
     final n = math.max(0, ((toUs - fromUs) * rate / 1e6).round());
     final out = Float64List(n);
-    var playback = false;
+    var playback = false, incomplete = false;
+    var coveredToUs = fromUs;
+    const jitterUs = AudioContinuity.schedulingJitterUs;
     final fa = flagFromUs ?? fromUs, fb = flagToUs ?? toUs;
     for (final c in _chunks) {
       if (c.playback && c.endUs > fa && c.startUs < fb) playback = true;
       if (c.endUs <= fromUs || c.startUs >= toUs) continue;
+      if (c.startUs - coveredToUs > jitterUs) incomplete = true;
+      coveredToUs = math.max(coveredToUs, c.endUs);
       final offset = ((c.startUs - fromUs) * rate / 1e6).round();
       for (var i = 0; i < c.samples.length; i++) {
         final j = offset + i;
         if (j >= 0 && j < n) out[j] = c.samples[i];
       }
     }
-    return CaptureSlice(out, fromUs, rate, playback);
+    if (toUs - coveredToUs > jitterUs) incomplete = true;
+    return CaptureSlice(out, fromUs, rate, playback, incomplete: incomplete);
   }
 
   void clear() {
@@ -123,12 +131,16 @@ final class CaptureSlice {
     this.samples,
     this.startUs,
     this.sampleRate,
-    this.playback,
-  );
+    this.playback, {
+    this.incomplete = false,
+  });
   final Float64List samples;
   final int startUs;
   final int sampleRate;
   final bool playback;
+
+  /// Part of the range was never captured (it is zeros in [samples]).
+  final bool incomplete;
 
   int indexOf(int tUs) => ((tUs - startUs) * sampleRate / 1e6).round();
   int timeOf(int index) => startUs + (index * 1e6 / sampleRate).round();
@@ -202,6 +214,7 @@ final class NoteJudgeRequest {
     this.expectedMidi,
     this.roomFloorDb,
     this.playback = false,
+    this.incomplete = false,
     this.config = const JudgeConfig(),
   });
 
@@ -217,6 +230,11 @@ final class NoteJudgeRequest {
 
   /// App output was audible: never a verdict, always "could not hear".
   final bool playback;
+
+  /// Capture is missing inside the window ([CaptureSlice.incomplete]). The
+  /// edge of a hole looks like an attack, so a string that was already
+  /// ringing would be marked: never a verdict, always "could not hear".
+  final bool incomplete;
   final JudgeConfig config;
 }
 
@@ -238,6 +256,7 @@ final class NoteJudgement {
 /// The judgement itself. Rules:
 /// - no attack in the window → could not hear (silence is never "correct");
 /// - app playback audible → could not hear (low confidence, no verdict);
+/// - capture missing inside the window → could not hear (its edge is no attack);
 /// - pitch notes go to [GuitarNoteVerifier]; doubt lands on "could not hear";
 /// - onset notes (rhythm lines) are "correct" when an attack is in the window;
 /// - degree notes (voice, relative pitch) have no engine here → could not hear.
@@ -247,6 +266,13 @@ NoteJudgement judgeNote(NoteJudgeRequest r) {
     return const NoteJudgement(
       PracticeMark.couldNotHear,
       reason: HearingReason.appPlayback,
+    );
+  }
+  if (r.incomplete) {
+    // Not `noAttack`: nobody knows whether the learner played.
+    return const NoteJudgement(
+      PracticeMark.couldNotHear,
+      reason: HearingReason.unclear,
     );
   }
   final rate = r.sampleRate;
