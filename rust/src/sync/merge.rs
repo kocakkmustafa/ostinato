@@ -315,6 +315,22 @@ mod tests {
     }
 
     #[test]
+    fn entries_keeps_tombstones_and_live_hides_them() {
+        let l = ledger(
+            "acc",
+            vec![tomb("k", "l1", 1, 10, "d"), entry("k", "l2", 0, 5, "d", 1)],
+        );
+        assert_eq!(l.account_id(), "acc");
+        let all: Vec<_> = l
+            .entries()
+            .map(|e| (e.lesson_id.as_str(), e.deleted))
+            .collect();
+        assert_eq!(all, [("l1", true), ("l2", false)]);
+        let live: Vec<_> = l.live().map(|e| e.lesson_id.as_str()).collect();
+        assert_eq!(live, ["l2"]);
+    }
+
+    #[test]
     fn tam_esitlikte_silindi_ve_yuk_bag_bozmasi_sirasiz() {
         let t = tomb("k", "l", 1, 10, "d");
         let w = entry("k", "l", 1, 10, "d", 4);
