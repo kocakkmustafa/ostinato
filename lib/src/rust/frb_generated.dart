@@ -6,7 +6,6 @@
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
 import 'api.dart';
-import 'api/keys.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'frb_generated.dart';
@@ -67,7 +66,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -1754131434;
+  int get rustContentHash => -257340795;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -85,7 +84,7 @@ abstract class RustLibApi extends BaseApi {
     required String deviceId,
   });
 
-  KeyRunReport crateApiKeysJudgeKeyRun({required KeyRunInput input});
+  KeyRunReport crateApiJudgeKeyRun({required KeyRunInput input});
 
   ProgressLedger crateApiMergeProgress({
     required ProgressLedger mine,
@@ -145,7 +144,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  KeyRunReport crateApiKeysJudgeKeyRun({required KeyRunInput input}) {
+  KeyRunReport crateApiJudgeKeyRun({required KeyRunInput input}) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
@@ -157,14 +156,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_key_run_report,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiKeysJudgeKeyRunConstMeta,
+        constMeta: kCrateApiJudgeKeyRunConstMeta,
         argValues: [input],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiKeysJudgeKeyRunConstMeta =>
+  TaskConstMeta get kCrateApiJudgeKeyRunConstMeta =>
       const TaskConstMeta(debugName: "judge_key_run", argNames: ["input"]);
 
   @override

@@ -1,96 +1,16 @@
-//! Piyano tuş yargısının köprüsü (O2-163). Mantık: `crate::practice::keys` ve
-//! `crate::practice::key_judge`; burada yalnız türler çevrilir.
+//! Piyano tuş yargısının köprü çevirisi (O2-163): Dart'tan gelen çalış
+//! `practice::keys` ve `practice::key_judge` türlerine, rapor geri çevrilir.
 
+use crate::api::{
+    KeyNoteLength, KeyNoteStatus, KeyRunInput, KeyRunNote, KeyRunReport, KeyRunStrike,
+};
 use crate::practice;
 
-/// Bir çalışın bütün girdisi. Anlar aynı tek yönlü saattendir (ms).
-#[derive(Debug, Clone, PartialEq)]
-pub struct KeyRunInput {
-    /// Dersin `practice.hands` satırları; en az biri dolu.
-    pub right: Option<String>,
-    pub left: Option<String>,
-    pub presses: Vec<KeyRunPress>,
-    /// Boşsa serbest tempo: yalnız sıra ve birliktelik yargılanır.
-    pub bpm: Option<f64>,
-    /// 0. vuruşun anı.
-    pub start_ms: f64,
-    /// Çalma sürüyorsa şimdiki an; bittiyse boş.
-    pub now_ms: Option<f64>,
-    /// 1–4.
-    pub level: i64,
-    /// Ses gecikmesi ölçülmüş mü; ölçülmemişse sabit kayma düşülür.
-    pub calibrated: bool,
-}
-
-/// Bir tuş basışı.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct KeyRunPress {
-    pub midi: i64,
-    pub down_ms: f64,
-    /// Öğrencinin bırakışı. Bırakmayı uygulama yazdıysa BOŞ: süre yargılanmaz.
-    pub up_ms: Option<f64>,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum KeyNoteStatus {
-    Pending,
-    Hit,
-    Missing,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum KeyNoteLength {
-    Right,
-    Short,
-    Long,
-}
-
-/// Dersin bir tuşu ve yargısı.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct KeyRunNote {
-    /// `KeyRunReport::strikes` içindeki sırası.
-    pub strike: i64,
-    pub midi: i64,
-    pub left_hand: bool,
-    pub start_beat: f64,
-    pub hold_beats: f64,
-    pub status: KeyNoteStatus,
-    /// `KeyRunInput::presses` içindeki sırası.
-    pub press: Option<i64>,
-    /// Negatif = erken.
-    pub timing_ms: Option<f64>,
-    pub on_time: Option<bool>,
-    pub held_ms: Option<f64>,
-    pub length: Option<KeyNoteLength>,
-}
-
-/// Birlikte basılacak notalar.
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct KeyRunStrike {
-    pub notes: i64,
-    pub hits: i64,
-    pub spread_ms: Option<f64>,
-    pub together: Option<bool>,
-    /// Sol elin sağ elden gecikmesi; negatif = sol önde.
-    pub left_lag_ms: Option<f64>,
-}
-
-#[derive(Debug, Clone, PartialEq)]
-pub struct KeyRunReport {
-    pub notes: Vec<KeyRunNote>,
-    pub strikes: Vec<KeyRunStrike>,
-    /// Hiçbir hedefe uymayan basışların sıraları.
-    pub extra: Vec<i32>,
-    pub beats_per_bar: i64,
-    pub total_beats: f64,
-}
-
-/// Basışları dersin iki el çizelgesine göre yargılar. Basış listesi boşsa rapor
-/// çizelgenin kendisidir (ekran için).
+/// `api::judge_key_run`.
 ///
 /// # Errors
 /// Okunmayan el satırı, bozuk basış, tempo ya da düzey: açıklayıcı ileti.
-pub fn judge_key_run(input: KeyRunInput) -> Result<KeyRunReport, String> {
+pub fn judge(input: &KeyRunInput) -> Result<KeyRunReport, String> {
     let schedule = practice::KeySchedule::parse(input.right.as_deref(), input.left.as_deref())
         .map_err(|e| e.0)?;
     let presses: Vec<practice::KeyPress> = input
@@ -170,6 +90,7 @@ pub fn judge_key_run(input: KeyRunInput) -> Result<KeyRunReport, String> {
 #[allow(clippy::unwrap_used, clippy::indexing_slicing)]
 mod tests {
     use super::*;
+    use crate::api::{judge_key_run, KeyRunPress};
 
     fn press(midi: i64, down_ms: f64, up_ms: Option<f64>) -> KeyRunPress {
         KeyRunPress {

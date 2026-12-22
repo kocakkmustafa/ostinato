@@ -7,8 +7,6 @@
 //! YAZMA: o işaretli işlevin satırları kapsama ölçümünde görünmez.
 #![forbid(unsafe_code)]
 
-pub mod keys;
-
 /// Bir kartın değerlendirme geçmişinden bir adım (OST-080 dilim 2).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SrsReview {
@@ -224,6 +222,97 @@ pub fn restart_progress(
     device_id: String,
 ) -> Result<Option<ProgressRecord>, ProgressError> {
     crate::progress::next_generation(record, false, at, device_id)
+}
+
+/// Bir çalışın bütün girdisi. Anlar aynı tek yönlü saattendir (ms).
+#[derive(Debug, Clone, PartialEq)]
+pub struct KeyRunInput {
+    /// Dersin `practice.hands` satırları; en az biri dolu.
+    pub right: Option<String>,
+    pub left: Option<String>,
+    pub presses: Vec<KeyRunPress>,
+    /// Boşsa serbest tempo: yalnız sıra ve birliktelik yargılanır.
+    pub bpm: Option<f64>,
+    /// 0. vuruşun anı.
+    pub start_ms: f64,
+    /// Çalma sürüyorsa şimdiki an; bittiyse boş.
+    pub now_ms: Option<f64>,
+    /// 1–4.
+    pub level: i64,
+    /// Ses gecikmesi ölçülmüş mü; ölçülmemişse sabit kayma düşülür.
+    pub calibrated: bool,
+}
+
+/// Bir tuş basışı.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct KeyRunPress {
+    pub midi: i64,
+    pub down_ms: f64,
+    /// Öğrencinin bırakışı. Bırakmayı uygulama yazdıysa BOŞ: süre yargılanmaz.
+    pub up_ms: Option<f64>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum KeyNoteStatus {
+    Pending,
+    Hit,
+    Missing,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum KeyNoteLength {
+    Right,
+    Short,
+    Long,
+}
+
+/// Dersin bir tuşu ve yargısı.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct KeyRunNote {
+    /// `KeyRunReport::strikes` içindeki sırası.
+    pub strike: i64,
+    pub midi: i64,
+    pub left_hand: bool,
+    pub start_beat: f64,
+    pub hold_beats: f64,
+    pub status: KeyNoteStatus,
+    /// `KeyRunInput::presses` içindeki sırası.
+    pub press: Option<i64>,
+    /// Negatif = erken.
+    pub timing_ms: Option<f64>,
+    pub on_time: Option<bool>,
+    pub held_ms: Option<f64>,
+    pub length: Option<KeyNoteLength>,
+}
+
+/// Birlikte basılacak notalar.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct KeyRunStrike {
+    pub notes: i64,
+    pub hits: i64,
+    pub spread_ms: Option<f64>,
+    pub together: Option<bool>,
+    /// Sol elin sağ elden gecikmesi; negatif = sol önde.
+    pub left_lag_ms: Option<f64>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct KeyRunReport {
+    pub notes: Vec<KeyRunNote>,
+    pub strikes: Vec<KeyRunStrike>,
+    /// Hiçbir hedefe uymayan basışların sıraları.
+    pub extra: Vec<i32>,
+    pub beats_per_bar: i64,
+    pub total_beats: f64,
+}
+
+/// Basışları dersin iki el çizelgesine göre yargılar. Basış listesi boşsa rapor
+/// çizelgenin kendisidir (ekran için).
+///
+/// # Errors
+/// Okunmayan el satırı, bozuk basış, tempo ya da düzey: açıklayıcı ileti.
+pub fn judge_key_run(input: KeyRunInput) -> Result<KeyRunReport, String> {
+    crate::key_run::judge(&input)
 }
 
 #[cfg(test)]
