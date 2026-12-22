@@ -14,6 +14,15 @@ import 'package:video_player_platform_interface/video_player_platform_interface.
 
 import 'avfoundation_video_player_test.mocks.dart';
 
+// O2-016-T1: a valid native reservation; the patched create path needs one.
+final VideoPermit testPermit = VideoPermit(
+  ownerToken: '0123456789abcdef0123456789abcdef',
+  engineGeneration: 3,
+  contextGeneration: 0,
+  leaseId: 'fedcba9876543210fedcba9876543210',
+  leaseGeneration: 7,
+);
+
 @GenerateNiceMocks(<MockSpec<Object>>[
   MockSpec<AVFoundationVideoPlayerApi>(),
   MockSpec<VideoPlayerInstanceApi>(),
@@ -44,12 +53,12 @@ void main() {
   });
 
   group('AVFoundationVideoPlayer', () {
-    test('init', () async {
+    test('refused: init', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
-      await player.init();
+      await expectLater(player.init(), throwsStateError);
 
-      verify(api.initialize());
+      verifyNever(api.initialize());
     });
 
     test('dispose', () async {
@@ -60,7 +69,7 @@ void main() {
       verify(playerApi.dispose());
     });
 
-    test('create with asset', () async {
+    test('refused: create with asset', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
       const newPlayerId = 2;
@@ -73,18 +82,19 @@ void main() {
       const assetUrl = 'file:///some/asset/path';
       when(api.getAssetUrl(asset, package)).thenAnswer((_) async => assetUrl);
 
-      final int? playerId = await player.create(
-        DataSource(sourceType: DataSourceType.asset, asset: asset, package: package),
+      await expectLater(
+        player.create(
+          DataSource(sourceType: DataSourceType.asset, asset: asset, package: package),
+        ),
+        throwsStateError,
       );
 
-      final VerificationResult verification = verify(api.createForTextureView(captureAny));
-      final creationOptions = verification.captured[0] as CreationOptions;
-      expect(creationOptions.uri, assetUrl);
-      expect(playerId, newPlayerId);
-      expect(player.buildViewWithOptions(VideoViewOptions(playerId: playerId!)), isA<Texture>());
+      verifyNever(api.createForTextureView(any));
+      verifyNever(api.createForPlatformView(any));
+      verifyNever(api.getAssetUrl(any, any));
     });
 
-    test('create with asset throws PlatformException for missing asset', () async {
+    test('refused: create with missing asset is refused before the lookup', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
 
@@ -92,13 +102,14 @@ void main() {
       const package = 'somePackage';
       when(api.getAssetUrl(asset, package)).thenAnswer((_) async => null);
 
-      expect(
+      await expectLater(
         player.create(DataSource(sourceType: DataSourceType.asset, asset: asset, package: package)),
-        throwsA(isA<PlatformException>()),
+        throwsStateError,
       );
+      verifyNever(api.getAssetUrl(any, any));
     });
 
-    test('create with network', () async {
+    test('refused: create with network', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
       const newPlayerId = 2;
@@ -107,19 +118,18 @@ void main() {
       ).thenAnswer((_) async => TexturePlayerIds(playerId: newPlayerId, textureId: 102));
 
       const uri = 'https://example.com';
-      final int? playerId = await player.create(
-        DataSource(sourceType: DataSourceType.network, uri: uri, formatHint: VideoFormat.dash),
+      await expectLater(
+        player.create(
+          DataSource(sourceType: DataSourceType.network, uri: uri, formatHint: VideoFormat.dash),
+        ),
+        throwsStateError,
       );
 
-      final VerificationResult verification = verify(api.createForTextureView(captureAny));
-      final creationOptions = verification.captured[0] as CreationOptions;
-      expect(creationOptions.uri, uri);
-      expect(creationOptions.httpHeaders, <String, String>{});
-      expect(playerId, newPlayerId);
-      expect(player.buildViewWithOptions(VideoViewOptions(playerId: playerId!)), isA<Texture>());
+      verifyNever(api.createForTextureView(any));
+      verifyNever(api.createForPlatformView(any));
     });
 
-    test('create with network passes headers', () async {
+    test('refused: create with network passes headers', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
       when(
@@ -127,19 +137,22 @@ void main() {
       ).thenAnswer((_) async => TexturePlayerIds(playerId: 2, textureId: 102));
 
       const headers = <String, String>{'Authorization': 'Bearer token'};
-      await player.create(
-        DataSource(
-          sourceType: DataSourceType.network,
-          uri: 'https://example.com',
-          httpHeaders: headers,
+      await expectLater(
+        player.create(
+          DataSource(
+            sourceType: DataSourceType.network,
+            uri: 'https://example.com',
+            httpHeaders: headers,
+          ),
         ),
+        throwsStateError,
       );
-      final VerificationResult verification = verify(api.createForTextureView(captureAny));
-      final creationOptions = verification.captured[0] as CreationOptions;
-      expect(creationOptions.httpHeaders, headers);
+
+      verifyNever(api.createForTextureView(any));
+      verifyNever(api.createForPlatformView(any));
     });
 
-    test('create with file', () async {
+    test('refused: create with file', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
       const newPlayerId = 2;
@@ -148,17 +161,18 @@ void main() {
       ).thenAnswer((_) async => TexturePlayerIds(playerId: newPlayerId, textureId: 102));
 
       const fileUri = 'file:///foo/bar';
-      final int? playerId = await player.create(
-        DataSource(sourceType: DataSourceType.file, uri: fileUri),
+      await expectLater(
+        player.create(
+          DataSource(sourceType: DataSourceType.file, uri: fileUri),
+        ),
+        throwsStateError,
       );
-      final VerificationResult verification = verify(api.createForTextureView(captureAny));
-      final creationOptions = verification.captured[0] as CreationOptions;
-      expect(creationOptions.uri, fileUri);
-      expect(playerId, newPlayerId);
-      expect(player.buildViewWithOptions(VideoViewOptions(playerId: playerId!)), isA<Texture>());
+
+      verifyNever(api.createForTextureView(any));
+      verifyNever(api.createForPlatformView(any));
     });
 
-    test('createWithOptions with asset', () async {
+    test('refused: createWithOptions with asset', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
       const newPlayerId = 2;
@@ -170,21 +184,23 @@ void main() {
       const package = 'somePackage';
       const assetUrl = 'file:///some/asset/path';
       when(api.getAssetUrl(asset, package)).thenAnswer((_) async => assetUrl);
-      final int? playerId = await player.createWithOptions(
-        VideoCreationOptions(
-          dataSource: DataSource(sourceType: DataSourceType.asset, asset: asset, package: package),
-          viewType: VideoViewType.textureView,
+      await expectLater(
+        player.createWithOptions(
+          VideoCreationOptions(
+            dataSource: DataSource(sourceType: DataSourceType.asset, asset: asset, package: package),
+            viewType: VideoViewType.textureView,
+            permit: testPermit,
+          ),
         ),
+        throwsStateError,
       );
 
-      final VerificationResult verification = verify(api.createForTextureView(captureAny));
-      final creationOptions = verification.captured[0] as CreationOptions;
-      expect(creationOptions.uri, assetUrl);
-      expect(playerId, newPlayerId);
-      expect(player.buildViewWithOptions(VideoViewOptions(playerId: playerId!)), isA<Texture>());
+      verifyNever(api.createForTextureView(any));
+      verifyNever(api.createForPlatformView(any));
+      verifyNever(api.getAssetUrl(any, any));
     });
 
-    test('createWithOptions with network', () async {
+    test('refused: createWithOptions with network', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
       const newPlayerId = 2;
@@ -193,26 +209,26 @@ void main() {
       ).thenAnswer((_) async => TexturePlayerIds(playerId: newPlayerId, textureId: 102));
 
       const uri = 'https://example.com';
-      final int? playerId = await player.createWithOptions(
-        VideoCreationOptions(
-          dataSource: DataSource(
-            sourceType: DataSourceType.network,
-            uri: uri,
-            formatHint: VideoFormat.dash,
+      await expectLater(
+        player.createWithOptions(
+          VideoCreationOptions(
+            dataSource: DataSource(
+              sourceType: DataSourceType.network,
+              uri: uri,
+              formatHint: VideoFormat.dash,
+            ),
+            viewType: VideoViewType.textureView,
+            permit: testPermit,
           ),
-          viewType: VideoViewType.textureView,
         ),
+        throwsStateError,
       );
 
-      final VerificationResult verification = verify(api.createForTextureView(captureAny));
-      final creationOptions = verification.captured[0] as CreationOptions;
-      expect(creationOptions.uri, uri);
-      expect(creationOptions.httpHeaders, <String, String>{});
-      expect(playerId, newPlayerId);
-      expect(player.buildViewWithOptions(VideoViewOptions(playerId: playerId!)), isA<Texture>());
+      verifyNever(api.createForTextureView(any));
+      verifyNever(api.createForPlatformView(any));
     });
 
-    test('createWithOptions with network passes headers', () async {
+    test('refused: createWithOptions with network passes headers', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
       const newPlayerId = 2;
@@ -221,21 +237,23 @@ void main() {
       ).thenAnswer((_) async => TexturePlayerIds(playerId: newPlayerId, textureId: 102));
 
       const headers = <String, String>{'Authorization': 'Bearer token'};
-      final int? playerId = await player.createWithOptions(
-        VideoCreationOptions(
-          dataSource: DataSource(
-            sourceType: DataSourceType.network,
-            uri: 'https://example.com',
-            httpHeaders: headers,
+      await expectLater(
+        player.createWithOptions(
+          VideoCreationOptions(
+            dataSource: DataSource(
+              sourceType: DataSourceType.network,
+              uri: 'https://example.com',
+              httpHeaders: headers,
+            ),
+            viewType: VideoViewType.textureView,
+            permit: testPermit,
           ),
-          viewType: VideoViewType.textureView,
         ),
+        throwsStateError,
       );
 
-      final VerificationResult verification = verify(api.createForTextureView(captureAny));
-      final creationOptions = verification.captured[0] as CreationOptions;
-      expect(creationOptions.httpHeaders, headers);
-      expect(playerId, newPlayerId);
+      verifyNever(api.createForTextureView(any));
+      verifyNever(api.createForPlatformView(any));
     });
 
     test('createWithOptions with file', () async {
@@ -252,6 +270,7 @@ void main() {
         VideoCreationOptions(
           dataSource: DataSource(sourceType: DataSourceType.file, uri: fileUri),
           viewType: VideoViewType.textureView,
+          permit: testPermit,
         ),
       );
 
@@ -272,6 +291,7 @@ void main() {
         VideoCreationOptions(
           dataSource: DataSource(sourceType: DataSourceType.file, uri: 'file:///foo/bar'),
           viewType: VideoViewType.platformView,
+          permit: testPermit,
         ),
       );
 
@@ -280,6 +300,75 @@ void main() {
         player.buildViewWithOptions(VideoViewOptions(playerId: playerId!)),
         isA<IgnorePointer>(),
       );
+    });
+
+    group('native video permit', () {
+      final file = DataSource(sourceType: DataSourceType.file, uri: '/tmp/take.mp4');
+
+      for (final VideoViewType viewType in VideoViewType.values) {
+        test('$viewType is refused without a permit', () async {
+          final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
+              setUpMockPlayer(playerId: 1);
+
+          await expectLater(
+            player.createWithOptions(VideoCreationOptions(dataSource: file, viewType: viewType)),
+            throwsStateError,
+          );
+
+          verifyZeroInteractions(api);
+        });
+
+        test('$viewType sends the exact permit and the mix choice in the create message', () async {
+          final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
+              setUpMockPlayer(playerId: 1);
+          when(
+            api.createForTextureView(any),
+          ).thenAnswer((_) async => TexturePlayerIds(playerId: 2, textureId: 100));
+          when(api.createForPlatformView(any)).thenAnswer((_) async => 2);
+
+          await player.createWithOptions(
+            VideoCreationOptions(
+              dataSource: file,
+              viewType: viewType,
+              videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
+              permit: testPermit,
+            ),
+          );
+
+          final VerificationResult verification = verify(
+            viewType == VideoViewType.textureView
+                ? api.createForTextureView(captureAny)
+                : api.createForPlatformView(captureAny),
+          );
+          final sent = verification.captured.single as CreationOptions;
+          expect(sent.uri, '/tmp/take.mp4');
+          expect(sent.mixWithOthers, isTrue);
+          expect(sent.permit.ownerToken, testPermit.ownerToken);
+          expect(sent.permit.engineGeneration, testPermit.engineGeneration);
+          expect(sent.permit.contextGeneration, testPermit.contextGeneration);
+          expect(sent.permit.leaseId, testPermit.leaseId);
+          expect(sent.permit.leaseGeneration, testPermit.leaseGeneration);
+          verifyNoMoreInteractions(api);
+        });
+      }
+
+      test('content URI is refused even with a permit', () async {
+        final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
+            setUpMockPlayer(playerId: 1);
+
+        await expectLater(
+          player.createWithOptions(
+            VideoCreationOptions(
+              dataSource: DataSource(sourceType: DataSourceType.contentUri, uri: 'content://video'),
+              viewType: VideoViewType.textureView,
+              permit: testPermit,
+            ),
+          ),
+          throwsStateError,
+        );
+
+        verifyZeroInteractions(api);
+      });
     });
 
     test('setLooping', () async {
@@ -306,21 +395,21 @@ void main() {
       verify(playerApi.pause());
     });
 
-    group('setMixWithOthers', () {
+    group('refused: setMixWithOthers', () {
       test('passes true', () async {
         final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
             setUpMockPlayer(playerId: 1);
-        await player.setMixWithOthers(true);
+        await expectLater(player.setMixWithOthers(true), throwsStateError);
 
-        verify(api.setMixWithOthers(true));
+        verifyNever(api.setMixWithOthers(any));
       });
 
       test('passes false', () async {
         final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
             setUpMockPlayer(playerId: 1);
-        await player.setMixWithOthers(false);
+        await expectLater(player.setMixWithOthers(false), throwsStateError);
 
-        verify(api.setMixWithOthers(false));
+        verifyNever(api.setMixWithOthers(any));
       });
     });
 
