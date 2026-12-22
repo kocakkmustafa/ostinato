@@ -1171,6 +1171,33 @@ void main() {
       await _dispose(t, rig);
     });
 
+    testWidgets('O2-065: another page opened while the membership is checked: '
+        'nothing starts under it; the next Play starts', (t) async {
+      final rig = _Rig();
+      var gate = Completer<bool>();
+      await _boot(t, scoped(rig, level1Done(), (_) => gate.future));
+      await _play(t);
+      final nav = Navigator.of(t.element(find.byType(StageHomeScreen)));
+      unawaited(
+        nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold())),
+      );
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      gate.complete(true);
+      await t.pump();
+      await t.pump(const Duration(seconds: 4));
+      expect(rig.permissionCalls, 0);
+      expect(rig.controller?.running ?? false, isFalse);
+      nav.pop();
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      gate = Completer<bool>()..complete(true);
+      await _play(t);
+      await t.pump();
+      expect(rig.controller!.running, isTrue);
+      await _dispose(t, rig);
+    });
+
     testWidgets('a guard that throws: fail closed', (t) async {
       final rig = _Rig();
       await _boot(

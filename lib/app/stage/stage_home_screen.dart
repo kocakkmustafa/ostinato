@@ -1364,7 +1364,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                           onPreviewChanged: _onPreview,
                           onRunRecorded: _afterRun,
                           onSessionFinished: _onSessionFinished,
-                          startWanted: () => !_layers.isOpen,
+                          startWanted: () =>
+                              !_layers.isOpen &&
+                              (ModalRoute.of(context)?.isCurrent ?? true),
                           beforeStart:
                               isFreeV1Lesson(
                                 data.lesson.id,
