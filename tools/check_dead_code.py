@@ -52,7 +52,7 @@ LINE_COMMENT = re.compile(r"^[ \t]*//.*$", re.M)
 #: görünür); doğrusu sil ya da bağla. Bir muaf girdisi silinince tavan da o PR'da aşağı çekilir.
 #: O2-018 (kurucu kararı §11/9, 2026-12-19): #362 üç üretilmiş köprü girdisini sildi, tavan 15'te kalmıştı; tavan
 #: listenin gerçek uzunluğuna iner ve test EŞİTLİK ister (boş yuva kalmaz, her silme tavanı da indirir).
-MUAF_TAVAN = 12
+MUAF_TAVAN = 8
 
 
 class ExemptionFileError(Exception):

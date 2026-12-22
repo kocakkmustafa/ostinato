@@ -82,6 +82,32 @@ abstract final class StageCopy {
     '{v0} ders çalındı, {v1} koşu',
   );
   static const UiCopy bestTempo = ('Best tempo ♩={v0}', 'En iyi tempo ♩={v0}');
+  // O2-085-T2: one real run, or separate highs with a label each (ShownBest).
+  static const UiCopy fastestPassedRun = (
+    'Fastest passed run ♩={v0}',
+    'Geçtiğin en hızlı tur ♩={v0}',
+  );
+  static const UiCopy bestRunNotPassed = (
+    'Best full run so far ♩={v0}, not passed',
+    'Şimdiye kadarki en iyi tam tur ♩={v0}, geçilmedi',
+  );
+  static const UiCopy highestHeard = ('Heard (highest)', 'Duyulma (en yüksek)');
+  static const UiCopy highestAccuracy = (
+    'Accuracy (highest)',
+    'Doğruluk (en yüksek)',
+  );
+  static const UiCopy oneRunNote = (
+    'Where a row names a run, heard and accuracy are both from that run. Of the runs you passed, the fastest is shown. Another run may have had higher values, so a number here can be lower than before.',
+    'Satırda bir tur yazıyorsa duyulma ve doğruluk o turdan gelir. Geçtiğin turlardan en hızlısı gösterilir. Başka bir turda daha yüksek değerler çıkmış olabilir; bu yüzden buradaki bir sayı öncekinden düşük olabilir.',
+  );
+  static const UiCopy highsNote = (
+    'The highest values and the best tempo can come from different runs. Pass a full run at your best tempo or faster, and that one run is shown here instead.',
+    'En yüksek değerler ve en iyi tempo farklı turlardan gelebilir. En iyi temponda ya da daha hızlı tam bir turu geçersen burada onların yerine o tek tur gösterilir.',
+  );
+  static const UiCopy highsNoteNoTempo = (
+    'The highest values can come from different runs. Play one full run without a loop or waiting, and that one run is shown here instead.',
+    'En yüksek değerler farklı turlardan gelebilir. Döngü ve bekleme olmadan tam bir tur çalarsan burada onların yerine o tek tur gösterilir.',
+  );
   static const UiCopy weeklyLine = (
     'Weekly goal: {v0} of {v1} days this week',
     'Haftalık hedef: bu hafta {v1} günden {v0}',
@@ -183,6 +209,13 @@ abstract final class StageCopy {
     whyEarlierProgress,
     earLine,
     bestTempo,
+    fastestPassedRun,
+    bestRunNotPassed,
+    highestHeard,
+    highestAccuracy,
+    oneRunNote,
+    highsNote,
+    highsNoteNoTempo,
     weeklyLine,
     listeningOff,
     listeningOffWhy,

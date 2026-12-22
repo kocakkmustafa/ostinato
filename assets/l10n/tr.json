@@ -11842,6 +11842,13 @@
 "dcee0155a6249dcf":"Geçmeyen bölüm için ilgili modül geçişini tekrarla.",
 "e70c43c48109eaaa":"Her denemede malzeme yenidir.",
 "ea63b3a44c6124e2":"Riff: Seviye 3 akor ve zamanlama ölçütü. Pentatonik ve parmak stili: Seviye 3 nota ve zamanlama ölçütü. Blues: %60–70 swing oranı, cevap notalarının en az %90'ı havuzdan ve Seviye 3 zamanlama ölçütü. Armoni: Seviye 3 akor ölçütü ve kapolu şekil istenen tonda duyulur.",
-"f96bac37c547de2b":"A-şeklinde barre parmağı 2. tele ulaşmıyor ya da 3. parmak onu susturuyor. A-şekli geçişini tekrarla."
+"f96bac37c547de2b":"A-şeklinde barre parmağı 2. tele ulaşmıyor ya da 3. parmak onu susturuyor. A-şekli geçişini tekrarla.",
+"391e698e2efd2842":"Geçtiğin en hızlı tur ♩={v0}",
+"b86c217efbc8445b":"Şimdiye kadarki en iyi tam tur ♩={v0}, geçilmedi",
+"1f2d22c10089af56":"Duyulma (en yüksek)",
+"835dce952bdc8ce2":"Doğruluk (en yüksek)",
+"a936e9beddb89b75":"En yüksek değerler ve en iyi tempo farklı turlardan gelebilir. En iyi temponda ya da daha hızlı tam bir turu geçersen burada onların yerine o tek tur gösterilir.",
+"ffee79e612d606ab":"Satırda bir tur yazıyorsa duyulma ve doğruluk o turdan gelir. Geçtiğin turlardan en hızlısı gösterilir. Başka bir turda daha yüksek değerler çıkmış olabilir; bu yüzden buradaki bir sayı öncekinden düşük olabilir.",
+"25b53308a065d182":"En yüksek değerler farklı turlardan gelebilir. Döngü ve bekleme olmadan tam bir tur çalarsan burada onların yerine o tek tur gösterilir."
 }
 }
