@@ -177,6 +177,25 @@ void main() {
         () => _record(check: _check(V1CheckEvidence.testPass), generation: 4),
         throwsArgumentError,
       );
+      expect(
+        () => _record(
+          parts: {
+            0: TestSectionResult(
+              index: 0,
+              passed: true,
+              at: _day,
+              generation: 2,
+            ),
+          },
+        ),
+        throwsArgumentError,
+      );
+      expect(
+        () => _record(
+          practice: const V1PracticeRecord(lessonId: 'gtr-s1-m02-03'),
+        ),
+        throwsArgumentError,
+      );
     });
 
     test('runs made on two phones add up, a repeat changes nothing', () async {

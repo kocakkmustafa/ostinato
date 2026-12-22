@@ -7,6 +7,7 @@
 // yakalanabilir bir HATA olarak görünür ve kütüphane sonrasında kullanılabilir
 // kalır (Rust Planı §7.4 md.4: `panic="unwind"` + sınırda yakalama).
 import 'dart:convert';
+import 'dart:ffi';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -19,11 +20,10 @@ import 'support/rust_host_library.dart';
 import 'support/rust_probe/api.dart';
 import 'support/rust_probe/frb_generated.dart';
 
-/// Names and messages of the functions that must not ship. The bridge keeps
-/// each function's name as text in the library, so this also finds a function
-/// that has no symbol of its own (inlined or stripped).
+/// Names and messages of two functions that must not ship. An asynchronous
+/// bridge function keeps its name in the optimised library. A synchronous one
+/// (`add`) does not; the list of bridge functions covers it.
 const _testOnly = [
-  'wire__crate__api__add',
   'panic_probe',
   'dft_magnitude',
   'samples is empty',
@@ -129,7 +129,32 @@ void main() {
     expect(found('ostinato_native'), isEmpty);
   });
 
-  test('a panic in the shipped library unwinds too, as in the probe', () {
+  test('the shipped library has exactly these bridge functions', () {
+    final source = File('rust/src/frb_generated.rs').readAsStringSync();
+    expect(
+      [
+        for (final m in RegExp(r'debug_name: "([^"]+)"').allMatches(source))
+          m[1],
+      ],
+      unorderedEquals([
+        'srs_schedule',
+        'merge_progress',
+        'delete_progress',
+        'restart_progress',
+      ]),
+    );
+    // The hash of that source is also in the built file.
+    final hash = RegExp(
+      r'FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = (-?\d+);',
+    ).firstMatch(source)![1]!;
+    final built = DynamicLibrary.open(rustHostLibraryPath('ostinato_native'))
+        .lookupFunction<Int32 Function(), int Function()>(
+          'frb_get_rust_content_hash',
+        );
+    expect(built(), int.parse(hash));
+  });
+
+  test('both manifests keep panic = "unwind"', () {
     for (final manifest in ['rust/Cargo.toml', 'rust/probe/Cargo.toml']) {
       final panic = RegExp(
         r'^\[profile\.release\]$[\s\S]*?^panic = "(\w+)"$',
