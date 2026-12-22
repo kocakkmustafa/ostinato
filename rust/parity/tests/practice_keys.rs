@@ -180,6 +180,11 @@ fn lines_that_cannot_be_judged_are_refused() {
         (Some("G9 A9"), None, "Pitch out of range"),
         (Some("C4/C4"), None, "Same key twice in one group"),
         (Some("C4/B♯3"), None, "Same key twice in one group"),
+        (
+            Some("C4/D4/E4/F4/G4/A4/B4"),
+            None,
+            "Too many keys for one hand",
+        ),
         (Some("C4 | ×0"), None, "Bad repeat"),
         (Some("5/8: C4"), None, "Meter must fill whole beats"),
         (Some("C4"), Some("C4"), "Both hands on the same key"),
@@ -324,6 +329,12 @@ fn how_long_a_key_stays_down() {
     // Aynı tuşa yeniden basılacak: yarısı yeter.
     assert_eq!(length("C4 C4", 500.0), Some(Right));
     assert_eq!(length("C4 C4", 499.0), Some(Short));
+    // Uzun notada yine en çok yarım vuruş eksik olabilir.
+    assert_eq!(length("C4:w | C4:w", 3499.0), Some(Short));
+    assert_eq!(length("C4:w | C4:w", 3500.0), Some(Right));
+    // Yarısından uzun, adımından kısa süre staccato değildir.
+    assert_eq!(length("C4_h.:w", 2000.0), Some(Short));
+    assert_eq!(length("C4_h.:w", 3000.0), Some(Right));
     // Basılı tutulan bas ve süresi söylenmeyen nota.
     assert_eq!(length("C4_w:q D4 E4 F4", 1000.0), Some(Short));
     assert_eq!(length("C4_", 5.0), None);
@@ -459,6 +470,34 @@ fn without_a_tempo_only_the_order_counts() {
     assert_eq!((statuses(&r), r.extra), (vec![Missing; 2], vec![0, 1]));
 }
 
+/// Tekrarlı satırda erken duran öğrenci başını çalmıştır: bitirince de çalarken
+/// de aynı notalar doğrudur.
+#[test]
+fn stopping_early_keeps_the_notes_already_played() {
+    let run = KeyRun {
+        now_ms: Some(99_999.0),
+        ..FREE
+    };
+    for (line, keys, hits) in [
+        ("C4 D4 E4 C4 D4 E4", vec![60, 62, 64], 3),
+        ("C4 C4", vec![60], 1),
+        ("C4 D4 E4 F4 | ×2", vec![60, 62, 64, 65], 4),
+        ("C4 C4 C4 F4", vec![60, 60], 2),
+    ] {
+        let s = right(line);
+        for (run, rest) in [(FREE, Missing), (run, Pending)] {
+            let got = statuses(&judge(&s, &slowly(&keys), run));
+            let want: Vec<_> = (0..got.len())
+                .map(|i| if i < hits { Hit } else { rest })
+                .collect();
+            assert_eq!(got, want, "{line}");
+        }
+    }
+    // Dört akorun üçü çalındı, sonra devam edildi: eksik olan sonuncusudur.
+    let r = free("C4 C4 C4 C4 F4", &[60, 60, 60, 65]);
+    assert_eq!(statuses(&r), [Hit, Hit, Hit, Missing, Hit]);
+}
+
 #[test]
 fn a_chord_may_be_struck_in_any_order_but_not_apart() {
     let s = right("C4/E4/G4:w | F4/A4/C5:w");
@@ -541,6 +580,11 @@ fn bad_input_is_refused_whole() {
         KeyJudgeError::TooLong
     );
     assert!(judge_keys(&long, &many, &DONE).is_ok());
+    let flood = vec![press(60, 0.0, 1.0); 20_001];
+    assert_eq!(
+        judge_keys(&right("C4"), &flood, &DONE).unwrap_err(),
+        KeyJudgeError::TooLong
+    );
 }
 
 // ---- Ders verisi ----

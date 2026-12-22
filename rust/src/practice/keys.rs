@@ -22,6 +22,8 @@ pub(super) const SAME_BEAT: f64 = 1e-6;
 
 /// Tekrarlarla bir satırdaki en çok nota (çizelge girdiyle sınırsız büyümesin).
 const MAX_TARGETS: usize = 4096;
+/// Bir elin birlikte basabileceği en çok tuş (başparmak iki tuşa basabilir).
+const MAX_GROUP: usize = 6;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Hand {
@@ -78,7 +80,7 @@ fn note(text: &str, step: f64) -> Result<(i64, f64, Release), ScoreError> {
         Some((name, "")) => (name, step, Release::Free),
         Some((name, written)) => {
             let hold = duration(written)?;
-            let early = hold < step - SAME_BEAT;
+            let early = hold <= step / 2.0 + SAME_BEAT;
             let release = if early {
                 Release::Early
             } else {
@@ -133,6 +135,9 @@ fn hand_line(line: &str, hand: Hand) -> Result<HandLine, ScoreError> {
                 Some((notes, step)) => (notes, duration(step)?),
             };
             let first = targets.len();
+            if notes.split('/').count() > MAX_GROUP {
+                return err("Too many keys for one hand");
+            }
             for part in notes.split('/') {
                 let (midi, hold_beats, release) = note(part, step)?;
                 if targets.iter().skip(first).any(|t| t.midi == midi) {

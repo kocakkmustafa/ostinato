@@ -53,7 +53,7 @@
       "tr": "Yalnız sol el, klikle ♩=90'da, 3/4. 1–2. ölçüler C, 3–4. ölçüler G7, 5–6. ölçüler C, 7. ölçü G7, sonra 8. ölçüde üç vuruş Do3."
     },
     "hands": {
-      "left": "3/4: C3 E3/G3 E3/G3 | C3 E3/G3 E3/G3 | G2 B2/F3 B2/F3 | G2 B2/F3 B2/F3 | C3 E3/G3 E3/G3 | C3 E3/G3 E3/G3 | G2 B2/F3 B2/F3 | C3:h."
+      "left": "3/4: C3 E3_e/G3_e:q E3_e/G3_e:q | C3 E3_e/G3_e:q E3_e/G3_e:q | G2 B2_e/F3_e:q B2_e/F3_e:q | G2 B2_e/F3_e:q B2_e/F3_e:q | C3 E3_e/G3_e:q E3_e/G3_e:q | C3 E3_e/G3_e:q E3_e/G3_e:q | G2 B2_e/F3_e:q B2_e/F3_e:q | C3:h."
     },
     "sequence": "3/4: C3 E3/G3 E3/G3 | C3 E3/G3 E3/G3 | G2 B2/F3 B2/F3 | G2 B2/F3 B2/F3 | C3 E3/G3 E3/G3 | C3 E3/G3 E3/G3 | G2 B2/F3 B2/F3 | C3:h.",
     "tempo": {

@@ -20,9 +20,12 @@ const LENGTH_SHARE: f64 = 0.30;
 /// ...ama en az bu kadar ms, en çok yarım vuruş.
 const LENGTH_MIN_MS: f64 = 100.0;
 /// Aynı tuşa yeniden basılacaksa sürenin yarısı yeter: el kalkmak zorundadır.
+/// Uzun notada bu da en çok yarım vuruş eksik olabilir.
 const RESTRUCK_SHARE: f64 = 0.50;
 /// Serbest tempoda hizalama tablosunun üst sınırı (vuruş × basış).
 const MAX_FREE_CELLS: usize = 200_000;
+/// Bir çalışta yargılanan en çok basış.
+const MAX_PRESSES: usize = 20_000;
 
 /// Bir tuş basışı. Anlar aynı tek yönlü saattendir (ms).
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -107,11 +110,14 @@ pub enum KeyJudgeError {
     BadPress,
     BadTempo,
     BadLevel,
-    /// Serbest tempoda bu uzunluk hizalanamaz.
+    /// Bu kadar basış yargılanmaz (serbest tempoda sınır vuruş × basıştır).
     TooLong,
 }
 
 fn check(presses: &[KeyPress], run: &KeyRun) -> Result<f64, KeyJudgeError> {
+    if presses.len() > MAX_PRESSES {
+        return Err(KeyJudgeError::TooLong);
+    }
     let sound = |p: &KeyPress| {
         (0..=127).contains(&p.midi)
             && p.down_ms.is_finite()
@@ -154,7 +160,10 @@ fn windows(targets: &[KeyTarget], beat_ms: f64) -> Vec<(f64, f64)> {
 }
 
 /// Tempolu eşleşme: hedefin penceresine düşen İLK basış onundur (sonraki bir
-/// basış önceden verilmiş yargıyı değiştirmez), aynı penceredeki ötekiler fazladır.
+/// basış bu eşleşmeyi değiştirmez), aynı penceredeki ötekiler fazladır.
+///
+/// Ölçülmemiş gecikme eşleşmeden SONRA çıkarılır. Pencereden (tekrarlanan tuşta
+/// iki basış arasının yarısından) uzun bir gecikme bu yüzden düzeltilemez.
 fn match_timed(
     targets: &[KeyTarget],
     presses: &[KeyPress],
@@ -255,10 +264,11 @@ fn match_free(
                     let score = at(s + 1, p + take) + 2 * hits as i64
                         - (size - hits) as i64
                         - (take - hits) as i64;
-                    // Eşitlikte vuruşu bir basışla eşlemek yeğdir; boş pencere değil.
-                    if hits > 0 && score >= choice.0 && choice.1 == SKIP
-                        || hits > 0 && score > choice.0
-                    {
+                    // Eşitlikte vuruşu ilk uyan basışla eşlemek, onu eksik ya da basışı
+                    // fazla saymaktan yeğdir: tekrarlı satırda erken duran öğrencinin
+                    // çaldığı baştır, son değil.
+                    let unmatched = choice.1 == SKIP || choice.1 == 0;
+                    if hits > 0 && (score > choice.0 || score == choice.0 && unmatched) {
                         choice = (score, take);
                     }
                 }
@@ -315,7 +325,7 @@ fn length_of(t: &KeyTarget, held_ms: f64, beat_ms: f64) -> Option<KeyLength> {
         Release::Free => return None,
         // Kısa çalınması istenen nota daha da kısa olabilir.
         Release::Early => 0.0,
-        Release::BeforeRestrike => written * RESTRUCK_SHARE,
+        Release::BeforeRestrike => (written * RESTRUCK_SHARE).max(written - beat_ms / 2.0),
         Release::Written => written - slack,
     };
     Some(if held_ms > written + slack {

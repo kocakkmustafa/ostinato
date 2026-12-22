@@ -27,7 +27,7 @@ Bu belge plan satırından ders dosyasına geçişi tarif eder. Sözleşmedeki b
 | `practice.measurement`, `.engineSteps` | 7, 8 | Plan satırındaki kodlar, **aynı sırayla** (`D+M` → `["D","M"]`) |
 | `practice.task` | 6 | Öğrenciye görev metni |
 | `practice.sequence` | 6.1 | Bilimsel perde; gitar sesli perde; ses kursunda derece (`1-2-3-2-1`) |
-| `practice.hands` | 6.1 | Yalnız piyano, isteğe bağlı: `{"right": "…", "left": "…"}` (en az biri). Tuşların eli ve basılı kalma süresi (§3.4) |
+| `practice.hands` | 6 | Yalnız piyano, isteğe bağlı: `{"right": "…", "left": "…"}` (en az biri). Tuşların eli ve basılı kalma süresi (§3.4) |
 | `practice.tempo` | 6.3 | `{open, target}`; serbest tempoda alan yazılmaz |
 | `practice.pass` | 6.2 | `{"levelDefault": true}` ya da `{"levelDefault": false, "text": {…}}`; D'de `minCorrect` |
 | `practice.drill` | 3 (D) | D derslerinde zorunlu; geçiş/test (M!) derslerinin ekran bölümünde isteğe bağlı: `type`, `count`, `params` (§3) |
@@ -153,7 +153,7 @@ Hangi derslerin bu gruba girdiğini test listeler. Motor tarafı (A2'de legato/b
 - Her satır §3.3'teki perdeli dizi gibidir. Yalnız perde, sus, ölçü çizgisi, baştaki ölçü ve sondaki `×N` yazılır; ritim simgesi, derece ve akor adı yazılmaz.
 - **Birlikte basılan notalar:** `C3/E3/G3:w` (boşluksuz, tek süre).
 - **Basılı kalma süresi:** yazılmazsa tuş kendi süresi kadar basılıdır. Farklıysa perdenin hemen ardına `_` ile yazılır: `C3_h.:q` (sonraki nota bir vuruş sonra, tuş üç vuruş basılı).
-- **Staccato:** sürenin yarısı yazılır (`C4_e:q`). Daha kısa çalmak hata değildir, uzun tutmak hatadır.
+- **Staccato:** sürenin yarısı ya da daha azı yazılır (`C4_e:q`). Daha kısa çalmak hata değildir, uzun tutmak hatadır. Tuş tam yarıda kalkacaksa sus yazılır (`C4:e er`).
 - **Süresi söylenmeyen nota:** `C3_:w`. Pedalın taşıdığı ya da dersin yalnız ne zaman basılacağını söylediği notalar; süresi yargılanmaz.
 - İki el aynı anda aynı tuşa yazılmaz (ortak başlangıç notası tek ele yazılır). İki satırın ölçüsü ve uzunluğu aynıdır; çalmayan el sus yazar.
 - `hands` yalnız **ölçülen** çalışı yazar. İsteğe bağlı, ölçülmeyen ikinci çalıştaki el yazılmaz.

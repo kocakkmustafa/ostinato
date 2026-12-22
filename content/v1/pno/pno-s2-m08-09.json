@@ -38,8 +38,8 @@
       "tr": "Dört ölçüyü ♩=70'te klikle çal. 1. ölçü: sol el Do3, tutulur; sağ el Re4 Mi4 Sol4 (2 3 5). 2. ölçü: sol el Sol3, tutulur; sağ el Mi4 Re4 Do4 (3 2 1). 3. ölçü: sağ el Mi4 Fa4, sonra tutulan Sol4 (3 4 5); sol el 4. vuruşta Sol3. 4. ölçü: sol el Do3, tutulur; sağ el Mi4 Re4 Do4 (3 2 1)."
     },
     "hands": {
-      "right": "qr D4 E4 G4 | qr E4 D4 C4 | E4 F4 G4:h | qr E4 D4 C4",
-      "left": "C3:w | G3:w | hr qr G3 | C3:w"
+      "right": "qr D4 E4 G4 | qr E4 D4 C4 | E4 F4 G4_:h | qr E4 D4 C4",
+      "left": "C3:w | G3_:w | hr qr G3 | C3:w"
     },
     "sequence": "C3 D4 E4 G4 | G3 E4 D4 C4 | E4 F4 G4 G3 | C3 E4 D4 C4",
     "tempo": { "open": 70, "target": 70 },

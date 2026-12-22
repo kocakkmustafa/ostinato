@@ -53,7 +53,7 @@
     },
     "hands": {
       "right": "3/4: hr D4:q | G4:h B4:e G4:e | B4:h A4:q | G4:h E4:q | D4:h D4:q | G4:h B4:e G4:e | B4:h A4:e B4:e | D5:h A4:e B4:e | D5:h B4:e A4:e | G4:h E4:e D4:e | G4:h E4:e D4:e | D4:h D4:q | G4:h B4:e G4:e | B4:h A4:q | G4:h.",
-      "left": "3/4: h.r | qr G3_:q qr | qr G3_:q qr | qr C3_:q qr | qr G3_:q qr | qr G3_:q qr | qr E3_:q qr | qr G3_:q qr | qr D3_:q qr | qr C3_:q qr | qr E3_:q qr | qr G3_:q qr | qr G3_:q qr | qr D3_:q qr | qr G3:h"
+      "left": "3/4: h.r | qr G3_:q qr | qr G3_:q qr | qr C3_:q qr | qr G3_:q qr | qr G3_:q qr | qr E3_:q qr | qr G3_:q qr | qr D3_:q qr | qr C3_:q qr | qr E3_:q qr | qr G3_:q qr | qr G3_:q qr | qr D3_:q qr | qr G3_:h"
     },
     "sequence": "3/4: hr D4:q | G4:q G3:q B4:e G4:e | B4:q G3:q A4:q | G4:q C3:q E4:q | D4:q G3:q D4:q | G4:q G3:q B4:e G4:e | B4:q E3:q A4:e B4:e | D5:q G3:q A4:e B4:e | D5:q D3:q B4:e A4:e | G4:q C3:q E4:e D4:e | G4:q E3:q E4:e D4:e | D4:q G3:q D4:q | G4:q G3:q B4:e G4:e | B4:q D3:q A4:q | G4:q G3:h",
     "tempo": {

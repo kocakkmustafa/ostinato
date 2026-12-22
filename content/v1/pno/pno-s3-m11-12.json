@@ -53,7 +53,7 @@
       "tr": "16 ölçüyü sol elle ♩=80'de klikle birlikte çal: 1–8. ölçüler dörtlük, 9–16. ölçüler sekizlik. İstersen önce yavaş çalış; geçiş ♩=80'de sayılır."
     },
     "hands": {
-      "left": "4/4: C3 G3 C4 G3 | F2 C3 F3 C3 | G2 D3 G3 D3 | C3 G3 C4 G3 | C3 D3 E3 G3 | F3 E3 D3 C3 | B2 C3 D3 B2 | C3:h hr | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e D3:e G3:e B2:e G3:e D3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e F3:e G3:e B2:e G3:e F3:e G3:e | C3:e G3:e E3:e G3:e C3:h"
+      "left": "4/4: C3_:q G3 C4 G3 | F2_:q C3 F3 C3 | G2_:q D3 G3 D3 | C3_:q G3 C4 G3 | C3 D3 E3 G3 | F3 E3 D3 C3 | B2 C3 D3 B2 | C3:h hr | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e D3:e G3:e B2:e G3:e D3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e F3:e G3:e B2:e G3:e F3:e G3:e | C3:e G3:e E3:e G3:e C3:h"
     },
     "sequence": "4/4: C3 G3 C4 G3 | F2 C3 F3 C3 | G2 D3 G3 D3 | C3 G3 C4 G3 | C3 D3 E3 G3 | F3 E3 D3 C3 | B2 C3 D3 B2 | C3:h hr | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e D3:e G3:e B2:e G3:e D3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e F3:e G3:e B2:e G3:e F3:e G3:e | C3:e G3:e E3:e G3:e C3:h",
     "tempo": {

@@ -42,7 +42,7 @@
       "tr": "8 ölçülük etüdü eşit sekizliklerle ♩=66'da çal. Her ölçü: sol el kök ve beşli, sağ el kök, üçlü, beşli, üçlü, kök, sol el beşli. 1–4. ölçüler: C, Am, F, G. 5–8. ölçüler: C, F, G, C; son ölçü iki vuruş tutulan Sol4'te biter. Pedalı her bas notasından hemen sonra değiştir. Mikrofon notaları ve zamanlamalarını kontrol eder. Sonra pedal kontrol listesini işaretle."
     },
     "hands": {
-      "right": "4/4: qr C4_:e E4_:e G4_:e E4_:e C4_:e er | qr A3_:e C4_:e E4_:e C4_:e A3_:e er | qr F3_:e A3_:e C4_:e A3_:e F3_:e er | qr G3_:e B3_:e D4_:e B3_:e G3_:e er | qr C4_:e E4_:e G4_:e E4_:e C4_:e er | qr F3_:e A3_:e C4_:e A3_:e F3_:e er | qr G3_:e B3_:e D4_:e B3_:e G3_:e er | qr C4_:e E4_:e G4_:h",
+      "right": "4/4: qr C4_:e E4_:e G4_:e E4_:e C4_:e er | qr A3_:e C4_:e E4_:e C4_:e A3_:e er | qr F3_:e A3_:e C4_:e A3_:e F3_:e er | qr G3_:e B3_:e D4_:e B3_:e G3_:e er | qr C4_:e E4_:e G4_:e E4_:e C4_:e er | qr F3_:e A3_:e C4_:e A3_:e F3_:e er | qr G3_:e B3_:e D4_:e B3_:e G3_:e er | qr C4_:e E4_:e G4:h",
       "left": "4/4: C3_:e G3_:e hr er G3_:e | A2_:e E3_:e hr er E3_:e | F2_:e C3_:e hr er C3_:e | G2_:e D3_:e hr er D3_:e | C3_:e G3_:e hr er G3_:e | F2_:e C3_:e hr er C3_:e | G2_:e D3_:e hr er D3_:e | C3_:e G3_:e h.r"
     },
     "sequence": "4/4: C3:e G3:e C4:e E4:e G4:e E4:e C4:e G3:e | A2:e E3:e A3:e C4:e E4:e C4:e A3:e E3:e | F2:e C3:e F3:e A3:e C4:e A3:e F3:e C3:e | G2:e D3:e G3:e B3:e D4:e B3:e G3:e D3:e | C3:e G3:e C4:e E4:e G4:e E4:e C4:e G3:e | F2:e C3:e F3:e A3:e C4:e A3:e F3:e C3:e | G2:e D3:e G3:e B3:e D4:e B3:e G3:e D3:e | C3:e G3:e C4:e E4:e G4:h",

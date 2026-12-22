@@ -53,7 +53,7 @@
       "tr": "Yalnız sol el, 5-2-1-2. parmaklar, klikle ♩=70'te: iki ölçü C, iki ölçü F, iki ölçü G, bir ölçü C, sonra Do3'ü dört vuruş tut."
     },
     "hands": {
-      "left": "4/4: C3 G3 C4 G3 | C3 G3 C4 G3 | F2 C3 F3 C3 | F2 C3 F3 C3 | G2 D3 G3 D3 | G2 D3 G3 D3 | C3 G3 C4 G3 | C3:w"
+      "left": "4/4: C3_h:q G3 C4 G3 | C3_h:q G3 C4 G3 | F2_h:q C3 F3 C3 | F2_h:q C3 F3 C3 | G2_h:q D3 G3 D3 | G2_h:q D3 G3 D3 | C3_h:q G3 C4 G3 | C3:w"
     },
     "sequence": "4/4: C3 G3 C4 G3 | C3 G3 C4 G3 | F2 C3 F3 C3 | F2 C3 F3 C3 | G2 D3 G3 D3 | G2 D3 G3 D3 | C3 G3 C4 G3 | C3:w",
     "tempo": {
