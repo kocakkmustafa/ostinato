@@ -54,7 +54,8 @@ enum TempoGate {
 /// or how a note is judged raises it in the same change: [PassCriteria],
 /// `RhythmTiming`, the drill pass share, the tuner tolerance, a lesson's
 /// opening or target tempo or `minCorrect`.
-/// `test/o2_085_t1_record_format_test.dart` pins the values with the number.
+/// `test/o2_085_t1_record_format_test.dart` pins the shared values with the
+/// number; a lesson's own values are a matter for the review.
 const int practiceCriteriaVersion = 1;
 
 /// The measured gate. Default (contract §6.2, S1): accuracy ≥ 80 % over
