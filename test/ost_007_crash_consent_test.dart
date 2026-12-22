@@ -35,6 +35,8 @@ final class _MemoryChoice implements CrashReportChoice {
   @override
   Future<bool> granted() async => stored;
   @override
+  Future<bool> mayGrant() async => true;
+  @override
   Future<void> write(bool value) async {
     if (failWrite) throw const FileSystemException('read-only');
     stored = value;
@@ -199,34 +201,36 @@ void main() {
       expect(r.endpoint, Uri());
     });
 
-    test(
-      'flag true: the stored choice is asked, sender stays no-network',
-      () async {
-        final choice = _MemoryChoice(true);
-        final r = buildReleaseCrashReporter(
-          senderConfigured: true,
-          storedConsent: choice,
-          isRestricted: () async => false,
-          appVersion: '2.0.0',
-          platform: 'ios',
-          deviceToken: 'a' * 32,
-        );
-        expect(r.consent, same(choice));
-        expect(r.sender, isA<NoNetworkCrashReportSender>());
-        expect(r.endpoint, Uri());
-      },
-    );
+    test('flag true: the stored choice is asked, by the real sender', () async {
+      final choice = _MemoryChoice(true);
+      final r = buildReleaseCrashReporter(
+        senderConfigured: true,
+        url: 'https://motion.example.invalid',
+        publishableKey: 'public-test-key',
+        storedConsent: choice,
+        isRestricted: () async => false,
+        appVersion: '2.0.0',
+        platform: 'ios',
+        deviceToken: 'a' * 32,
+      );
+      expect(r.consent, same(choice));
+      expect(r.sender, isA<FunctionCrashReportSender>());
+      expect(r.endpoint.host, 'motion.example.invalid');
+    });
   });
 
   group('cleared with the account', () {
     test('account deletion removes the choice and its temp file', () async {
       const user = '7d9b2c31-4a5e-4f60-8b17-3c2d1e0f9a88';
-      await FileCrashReportConsent(directory: tmp).write(true);
-      File('${file().path}.tmp').writeAsStringSync('{}');
+      final account = accountDataDirectory(tmp, user);
+      final choice = FileCrashReportConsent(directory: account);
+      await choice.write(true);
+      File(
+        '${account.path}/${FileCrashReportConsent.fileName}.tmp',
+      ).writeAsStringSync('{}');
       await deleteAccountData(tmp, user);
-      expect(file().existsSync(), isFalse);
-      expect(File('${file().path}.tmp').existsSync(), isFalse);
-      expect(await FileCrashReportConsent(directory: tmp).granted(), isFalse);
+      expect(account.existsSync(), isFalse);
+      expect(await choice.granted(), isFalse);
     });
   });
 

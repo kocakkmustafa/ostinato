@@ -115,6 +115,7 @@ void main() {
       'appVersion',
       'platform',
       'kind',
+      'permission',
       'errorClass',
       'frames',
     });

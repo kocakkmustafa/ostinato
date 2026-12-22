@@ -15,11 +15,11 @@ abstract interface class CrashReportSender {
   Future<void> send(Uri endpoint, Map<String, String> headers, String body);
 }
 
-/// The user's choice to share crash records. A stored choice exists
-/// (`stored_crash_report_consent.dart`, default no) but its settings row is
-/// hidden while `ostinatoCrashReportSenderConfigured` is false; the release
-/// builds the reporter through `buildReleaseCrashReporter`, which uses
-/// [DeniedCrashReportConsent] until that flag opens.
+/// The user's choice to share crash records. The stored choice of the
+/// signed-in adult (`account_crash_report_consent.dart`, default no) counts
+/// only when `ostinatoCrashReportSenderConfigured` is open; until then
+/// `buildReleaseCrashReporter` uses [DeniedCrashReportConsent] and the
+/// settings row is hidden.
 abstract interface class CrashReportConsent {
   Future<bool> granted();
 }
@@ -31,34 +31,38 @@ final class DeniedCrashReportConsent implements CrashReportConsent {
 }
 
 /// Closed-vocabulary filter. Anything that is not clearly the application's
-/// own code identifier is dropped, never rewritten.
+/// own code identifier is dropped, never rewritten. The server refuses a whole
+/// report for one name outside these rules (Core
+/// `_shared/motion_observation.ts`, O2-097), so they are the same here.
 abstract final class CrashReportFilter {
   static const maxFrames = 20;
-  static final _frameLine = RegExp(r'^#\d+\s+(.+?)\s+\((.+):(\d+):(\d+)\)\s*$');
+  static const _maxLine = 99999;
+  // A release trace has no column number: `(package:ostinato/a.dart:12)`.
+  static final _frameLine = RegExp(
+    r'^#\d+\s+(.+?)\s+\((.+?):(\d+)(?::\d+)?\)\s*$',
+  );
   static final _file = RegExp(
     r'^package:ostinato/[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*\.dart$',
   );
   static final _fn = RegExp(r'^[A-Za-z0-9_.<>$ ]{1,80}$');
   static final _classPattern = RegExp(r'^[A-Za-z0-9_.]{1,80}$');
-  static final _uuid = RegExp(
-    r'[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}',
+  // The only spaces a Dart function name has in a trace.
+  static final _fnSpaces = RegExp(r'^new |<anonymous closure>');
+  // A phone number, an internet address, the start of a UUID, or a long run of
+  // letters with a digit in it (an id or a token).
+  static final _identity = RegExp(
+    r'[0-9](?:[._-]?[0-9]){5,}'
+    r'|[0-9]{1,3}(?:\.[0-9]{1,3}){3}'
+    r'|[0-9a-fA-F]{8}[._-]?[0-9a-fA-F]{4}[._-]?[0-9a-fA-F]{4}'
+    r'|(?=[A-Za-z]*[0-9])[A-Za-z0-9]{16,}',
   );
-  // A long alphanumeric run with a digit in it looks like an id or a token.
-  static final _tokenRun = RegExp(r'[A-Za-z0-9]{16,}');
-
-  static bool _tokenLike(String text) {
-    if (_uuid.hasMatch(text)) return true;
-    return _tokenRun
-        .allMatches(text)
-        .any((m) => RegExp(r'[0-9]').hasMatch(m.group(0)!));
-  }
 
   static String errorClass(Object error) {
     var name = error.runtimeType.toString();
     final generic = name.indexOf('<');
     if (generic >= 0) name = name.substring(0, generic);
-    if (!_classPattern.hasMatch(name) || _tokenLike(name)) return 'Error';
-    return name;
+    final safe = _classPattern.hasMatch(name) && !_identity.hasMatch(name);
+    return safe ? name : 'Error';
   }
 
   static List<Map<String, Object>> frames(StackTrace stack) {
@@ -69,11 +73,17 @@ abstract final class CrashReportFilter {
       final fn = m.group(1)!;
       final file = m.group(2)!;
       final line = int.tryParse(m.group(3)!);
-      if (line == null || line > 9999999) continue;
-      if (file.length > 120 || !_file.hasMatch(file) || _tokenLike(file)) {
+      if (line == null || line > _maxLine) continue;
+      if (file.length > 120 ||
+          !_file.hasMatch(file) ||
+          _identity.hasMatch(file)) {
         continue;
       }
-      if (!_fn.hasMatch(fn) || _tokenLike(fn)) continue;
+      if (!_fn.hasMatch(fn) ||
+          fn.replaceAll(_fnSpaces, '').contains(' ') ||
+          _identity.hasMatch(fn)) {
+        continue;
+      }
       kept.add({'file': file, 'line': line, 'fn': fn});
       if (kept.length == maxFrames) break;
     }
@@ -103,6 +113,10 @@ final class CrashReporter {
 
   final CrashReportConsent consent;
 
+  /// What the server asks for: an adult who switched this on. [consent] makes
+  /// it true.
+  static const permission = 'adult_crash_v1';
+
   /// True when the device holds an under-13 block or a parental consent that
   /// is still pending (`AgeGateStore`, `ConsentTokenStore`). A failed read
   /// counts as restricted.
@@ -121,6 +135,11 @@ final class CrashReporter {
       if (_sent >= maxPerLaunch) return;
       if (!await consent.granted()) return;
       if (await isRestricted()) return;
+      // Asked again last: it may have been switched off, or the account may
+      // have changed, while the restriction was read.
+      if (!await consent.granted()) return;
+      // Errors come in bursts: those ahead of this one have been counted now.
+      if (_sent >= maxPerLaunch) return;
       _sent++;
       final body = jsonEncode({
         'deviceToken': deviceToken,
@@ -128,6 +147,7 @@ final class CrashReporter {
         'appVersion': appVersion,
         'platform': platform,
         'kind': 'crash',
+        'permission': permission,
         'errorClass': CrashReportFilter.errorClass(error),
         'frames': CrashReportFilter.frames(stack ?? StackTrace.empty),
       });
@@ -168,8 +188,8 @@ final class CrashReporter {
   }
 }
 
-/// Placeholder until the production sender is approved (surface-honesty rule
-/// J): sends nothing. With [DeniedCrashReportConsent] nothing reaches it anyway.
+/// The sender while the flag is closed: sends nothing. With
+/// [DeniedCrashReportConsent] nothing reaches it anyway.
 final class NoNetworkCrashReportSender implements CrashReportSender {
   const NoNetworkCrashReportSender();
   @override
