@@ -117,17 +117,17 @@ const bool ostinatoStageHomeEnabled = bool.fromEnvironment(
 /// revert the PR); a device that already holds the permanent block keeps it.
 const bool ostinatoParentalConsentEnabled = false;
 
-/// OST-007: opens only together with a real crash-report sender, an endpoint
-/// and the founder's word. While false the settings row for crash reports is
-/// hidden and the consent answers no, so nothing is asked and nothing is sent.
+/// OST-007: while false the settings row for crash reports is hidden and the
+/// consent answers no, so nothing is asked and nothing is sent. The sender
+/// (`crash_report_release.dart`) and the rules of the consent exist (O2-098):
+/// off at first, one signed-in adult, taken back at sign-out and account
+/// change, deleted with the account.
 /// Before this opens:
-/// - a real sender and endpoint exist;
 /// - the founder has given his word;
-/// - both store privacy panels declare crash data;
-/// - the settings copy is read again against what the receiving side keeps;
-/// - it is decided whether the stored choice is cleared on sign-out and
-///   account change (today it is a device setting, deleted on account
-///   deletion only).
+/// - the receiving side is switched on (Core O2-097);
+/// - both store privacy panels declare crash data and its passing on to an
+///   error reporting service;
+/// - the settings copy is read again against what the receiving side keeps.
 /// Rollback: leave this false (or revert the PR); the stored choice is only a
 /// yes/no on the device.
 const bool ostinatoCrashReportSenderConfigured = false;
