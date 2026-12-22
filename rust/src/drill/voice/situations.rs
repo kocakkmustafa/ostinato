@@ -494,16 +494,17 @@ pub(super) fn questions(
     let one_answer = asked
         .iter()
         .all(|a| asked.first().is_some_and(|f| f.1 == a.1));
+    let pool = |also_right: &[String]| -> Vec<String> {
+        let left = choices.iter().filter(|c| !also_right.contains(c));
+        left.cloned().collect()
+    };
+    // Dağıtımdan önce: hata tohuma göre değişmez.
+    if asked.iter().any(|a| pool(&a.2).len() < 2) {
+        return Err(DrillError::TooFewOptions);
+    }
     let mut questions = Vec::new();
     for (situation, answer, also_right) in deal(rng, &asked, count) {
-        let pool: Vec<String> = choices
-            .iter()
-            .filter(|c| !also_right.contains(c))
-            .cloned()
-            .collect();
-        if pool.len() < 2 {
-            return Err(DrillError::TooFewOptions);
-        }
+        let pool = pool(&also_right);
         let (options, at) = some_options(rng, &answer, &pool);
         let spot = SPOTS.iter().find(|(name, _)| *name == situation);
         let mut shown = vec![set.name.to_owned(), situation];

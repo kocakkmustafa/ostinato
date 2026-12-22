@@ -1,6 +1,6 @@
 //! Duyulan sorular. Sınırlar dersin `params` alanından, adım üst sınırı (oktav)
-//! ve ses şiddeti aralığı Dart üretecinden (`drill_generator.dart`,
-//! `pitchDirection`, `volume`) gelir.
+//! ve en kısık ses (55) Dart üretecinden (`drill_generator.dart`, `pitchDirection`,
+//! `volume`) gelir. Kısık notanın üst sınırı (80) burada seçildi: fark duyulsun diye.
 
 use super::{
     balanced, between, deal, fail, flag, int, melody, pick, place, range, strings, Reply, Timbre,

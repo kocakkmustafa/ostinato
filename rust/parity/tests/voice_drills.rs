@@ -1020,3 +1020,18 @@ fn three_notes_fit_a_narrow_range_on_every_seed() {
         }
     }
 }
+
+#[test]
+fn too_few_options_does_not_depend_on_the_seed() {
+    let given = TeacherAnswer {
+        set: "range_work_principles".to_owned(),
+        situation: "beat_last_weeks_top_note".to_owned(),
+        answer: "forcing".to_owned(),
+        also_right: vec!["safe_range_work".to_owned()],
+    };
+    let drill = block("s4-m15-01");
+    for seed in 0..50 {
+        let result = round(&drill, seed, std::slice::from_ref(&given));
+        assert_eq!(result, Err(DrillError::TooFewOptions), "{seed}");
+    }
+}

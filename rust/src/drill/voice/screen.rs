@@ -88,7 +88,8 @@ pub(super) fn interval_numbers(rng: &mut SplitMix64, count: usize, p: &Json) -> 
         let mut option_sounds = Vec::new();
         for option in &options {
             // "Listen to both": doğru seçenek sorulan iki notadır; ötekiler aynı notadan
-            // aynı yöne, o sayının dersteki örneği kadar gider (do-re, do-mi, do-sol…).
+            // aynı yöne, o sayının dersteki örneği kadar gider (do-re, do-mi, do-sol…;
+            // do-fa `voc-s2-m06-05`'ten).
             let size = sizes(option)?.first().copied().unwrap_or(1);
             let start = LOW_DO + major(from);
             let end = if *option == name {
