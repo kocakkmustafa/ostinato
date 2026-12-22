@@ -1623,7 +1623,6 @@
 "99e5e1ed04e1122f":"Question et réponse",
 "fda1f3098b675659":"Laisse un silence à la fin de ta réponse. Un silence fait finir la phrase clairement.",
 "735872ad40690d4e":"Autre note : en dehors du groupe.",
-"83755b34e3b5c930":"Ce point de contrôle a deux parties. Chaque partie doit être réussie séparément ; une partie réussie est conservée.",
 "bea88b65375eebf1":"Continue après un accroc. Regarde une mesure en avance, pas ta main.",
 "d0353d6ca2c30d2f":"Trouve un endroit plus calme et garde le téléphone à peu près à bout de bras.",
 "10161f9a8b80dbae":"Test du niveau 2",
@@ -2287,22 +2286,6 @@
 "299e189ec2b5364d":"Ta liste d'exercices d'oreille difficiles a été écrite par une version plus récente de l'appli. Cette version ne l'affiche pas et n'y ajoute pas de nouveaux résultats. Cette liste est distincte de ta progression dans les leçons.",
 "d8045a700277bec5":"Ta liste d'exercices d'oreille difficiles n'a pas pu être lue ; elle repart donc de zéro. Le fichier endommagé reste sur cet appareil. Cette liste est distincte de ta progression dans les leçons.",
 "b97f87ce3c5c40da":"Les données de ton objectif hebdomadaire n'ont pas pu être lues ; l'objectif et la série repartent donc de zéro. Le fichier endommagé reste sur cet appareil.",
-"778598f5abcef84d":"Ce point de contrôle a deux parties. Chaque partie doit être réussie séparément.",
-"efa8463eb6374cc1":"Dans la forme de E, le doigt du barré n'appuie pas sur la corde 6 près de la case. Fais-le rouler légèrement sur son côté, refais l'étape de contrôle de la forme de E, puis repasse la partie 1.",
-"9a448ff4fce4e3de":"Si la partie gamme ne s'est pas validée, remonte l'échelle de vitesse jusqu'à ♩=90, puis refais seulement cette partie.",
-"13b1680dac660ea2":"Si une partie n'a pas été validée, travaille-la à ♩=70 pendant quelques tours, puis repasse seulement cette partie à ♩=80.",
-"1c2c0b63954b93b7":"Chaque partie se valide séparément. Accordage : chaque corde à 5 cents près. Les critères des autres parties figurent sur l'écran de chaque leçon.",
-"862e0c9f0df83738":"Chaque partie est validée séparément. Changer de vitesse : au moins 20 changements par paire. Accompagnement : précision des accords et du rythme du niveau 2. Technique et lecture : précision des notes et du rythme du niveau 2. À l'oreille : au moins 2 motifs sur 3 en 3 essais chacun.",
-"fbfb46ba647b5d85":"Chaque partie se valide séparément. Gamme : précision de notes et de tempo de niveau 3. Improvisation : au moins 90 % de tes notes sont dans le réservoir de la position.",
-"ed6df114bf3e15c5":"Joue la case cible avant chaque bend et utilise trois doigts en tournant le poignet. Puis repasse la partie 4.",
-"6312536fb867103c":"Chaque partie se valide séparément. Riff : précision d'accord et de tempo de niveau 3. Pentatonique et fingerstyle : précision de notes et de tempo de niveau 3. Blues : un ratio de swing de 60–70 %, au moins 90 % des notes de ta réponse dans le réservoir, et un tempo de niveau 3. Harmonie : précision d'accord de niveau 3, et la position avec capodastre sonne dans la tonalité indiquée.",
-"89a615bc7ec0a35a":"Chaque partie se valide seule. Barrés : justesse des accords et du rythme niveau 4. Gamme, lecture, Travis et étude : justesse des notes et du rythme niveau 4.",
-"4691f925fcbfbb9b":"Refais la méthode d'une minute du module sur les changements d'accords pour cette paire, puis repasse la partie 1.",
-"04b7f6e4a09915d0":"Chaque partie se valide seule à ♩=80. Les deux parties : justesse des notes et du rythme niveau 4.",
-"2d821148534c7786":"Chaque partie se valide seule. Barrés : justesse des accords et du rythme niveau 4. Gamme et lecture : justesse des notes et du rythme niveau 4. Bends : au moins 5 sur 6 à ±25 cents de la cible. Solo : justesse des notes et du rythme niveau 4, avec des bends à ±25 cents.",
-"6c2c63cf5487d260":"Dans la forme de A, le doigt du barré n'atteint pas la corde 2 ou le doigt 3 l'étouffe. Refais l'étape de contrôle de la forme de A, puis repasse la partie 1.",
-"e51dffa27cb4d8f2":"Si la lecture n'est pas validée, travaille à ♩=60 avec de nouvelles lignes, puis repasse seulement cette partie à ♩=76.",
-"6321922a5a244595":"Chaque tentative utilise du nouveau matériel, et tu peux passer les parties lors de séances séparées. Refais le test du micro de la première leçon électrique si tu changes d'installation.",
-"3b3cf6f8a1018f01":"Chaque partie est validée séparément. Lecture : précision des notes et du rythme du niveau 2. À l'oreille : au moins 2 motifs sur 3 en 3 essais chacun."
+"778598f5abcef84d":"Ce point de contrôle a deux parties. Chaque partie doit être réussie séparément."
 }
 }

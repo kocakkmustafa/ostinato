@@ -468,8 +468,8 @@ void main() {
     // O2-092-T3 (2nd commit): the reset question names the passed test parts, one pair replaced: 11814 + 1 - 1 = 11814.
     // O2-093 part b: seven guitar pairs (Giuliani 5, Carulli 1, Scarborough Fair 1) replaced one for one: 11814 + 7 - 7 = 11814.
     // O2-087-T2 adds 3 (ear list newer / damaged, weekly goal damaged): 11814 + 3 = 11817.
-    // O2-092-T2: 19 new pairs, no part-by-part wording: 11817 + 19 = 11836; the prune commit takes out 17 old ones: 11836 - 17 = 11819.
-    expect(appMessageIds, hasLength(11836));
+    // O2-092-T2: 19 new pairs, no part-by-part wording: 11817 + 19 = 11836; the prune takes out 17 old ones: 11836 - 17 = 11819.
+    expect(appMessageIds, hasLength(11819));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
