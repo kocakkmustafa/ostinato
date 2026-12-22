@@ -123,14 +123,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           'This result could not be saved on the device.',
           'Bu sonuç cihaza kaydedilemedi.',
         ),
-        onRetry: () {
-          setState(() {
-            _unsaved = null;
-            _loadFailed = false;
-            _saving = true; // busy until the write and the read are done
-          });
-          unawaited(_save(result.index, passed: result.passed));
-        },
+        onRetry: () => unawaited(_save(result.index, passed: result.passed)),
       );
 
   Widget _errorView(
@@ -193,6 +186,13 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   /// Writes one part result and, with the last part, the passed test. Writing
   /// the same result twice changes nothing, so Retry may repeat all of it.
   Future<void> _save(int index, {required bool passed}) async {
+    // Busy until the write and the read are done: no second part meanwhile,
+    // whose failed write would hide this one's.
+    setState(() {
+      _unsaved = null;
+      _loadFailed = false;
+      _saving = true;
+    });
     try {
       final saved = await widget.store.record(
         widget.lesson.id,

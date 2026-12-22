@@ -230,6 +230,30 @@ void main() {
     expect(find.byKey(const Key('test-flow-save-retry')), findsNothing);
   });
 
+  testWidgets('while a part is written no other part can start', (t) async {
+    flow.failure = _full;
+    await open(t);
+    flow.gate = Completer<void>();
+    await t.tap(find.byKey(const Key('test-flow-continue')));
+    await t.pump();
+    await t.pump();
+    expect(find.byKey(const Key('test-flow-continue')), findsNothing);
+    expect(find.byKey(const Key('test-flow-part-1')), findsNothing);
+    flow.gate!.complete();
+    await t.pumpAndSettle();
+    expect(find.text(_told), findsOneWidget);
+  });
+
+  testWidgets('parts not readable and one still to do: no passed test', (
+    t,
+  ) async {
+    await open(t);
+    flow.loadFailure = _full;
+    await tap(t, 'test-flow-continue');
+    expect(find.byKey(const Key('test-flow-load-error')), findsOneWidget);
+    expect(checks.recorded, isEmpty);
+  });
+
   testWidgets('leaving while the write fails: no error', (t) async {
     flow.failure = _full;
     await open(t);
