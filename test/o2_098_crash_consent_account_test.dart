@@ -770,6 +770,10 @@ void main() {
   });
 
   group('settings row', () {
+    // The first test does not wait for a row. A catalog load that it leaves
+    // unfinished would never end for the tests after it.
+    setUpAll(prepareRootTranslations);
+
     Finder row() => find.byKey(const Key('settings-crash-report'));
     Finder sw() => find.byKey(const Key('settings-crash-report-switch'));
 
