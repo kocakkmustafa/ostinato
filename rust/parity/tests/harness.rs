@@ -2,8 +2,8 @@
 //! `golden` modülleri ve altın küme henüz yok.
 //!
 //! Konu (`Subject`) iki şeydir: (1) Rust `std` libm (M3: sin/cos/exp/ln/powf/sqrt),
-//! (2) R0'daki GERÇEK `dft_magnitude` (M4) — `ostinato_native` rlib üretmediği için
-//! `rust/src/api/mod.rs` `#[path]` ile BİREBİR dahil edilir (kopya yok).
+//! (2) R0'daki GERÇEK `dft_magnitude` (M4) — `rust/probe` rlib üretmediği için
+//! `rust/probe/src/api.rs` `#[path]` ile BİREBİR dahil edilir (kopya yok).
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -12,13 +12,8 @@
 )]
 
 #[allow(dead_code)]
-#[path = "../../src/api/mod.rs"]
+#[path = "../../probe/src/api.rs"]
 mod api;
-
-// `api` `crate::srs`'i kullanır (OST-080); aynı dosya BİREBİR dahil edilir.
-#[allow(dead_code, unused_imports, clippy::enum_variant_names)]
-#[path = "../../src/srs/mod.rs"]
-mod srs;
 
 use std::path::{Path, PathBuf};
 

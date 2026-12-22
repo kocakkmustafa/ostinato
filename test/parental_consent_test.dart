@@ -981,6 +981,9 @@ final class _MemStore implements ConsentTokenStorage {
   }
 
   @override
+  Future<bool> started() async => _token != null || denied;
+
+  @override
   Future<void> markDenied() async => denied = true;
   @override
   Future<bool> deniedSeen() async => denied;

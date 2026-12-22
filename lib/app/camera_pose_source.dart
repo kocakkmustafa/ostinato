@@ -124,7 +124,13 @@ final class CameraPoseSource implements PoseSource {
       return;
     }
     final double? deg = _adapter.trunkTiltDeg(raw, size);
-    _frames.add(PoseFrame(tUs: e.tUs, trunkTiltDeg: deg));
+    _frames.add(
+      PoseFrame(
+        tUs: e.tUs,
+        trunkTiltDeg: deg,
+        torso: _adapter.torsoView(raw, size),
+      ),
+    );
   }
 
   @override

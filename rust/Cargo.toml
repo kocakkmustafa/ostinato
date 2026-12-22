@@ -41,6 +41,11 @@ codegen-units = 1
 # kendi strip adımını uygular; R0 ikisini de ölçer.
 strip = "debuginfo"
 
+# O2-137: eşitlik testleri sinyal işler; optimizasyonsuz dakikalar sürer. Yalnız test paketi
+# (`rust/parity`, `src/` kopyasını kendi derler); taşma denetimi açık kalır, kitaplık etkilenmez.
+[profile.dev.package.ostinato_parity]
+opt-level = 1
+
 # OST-063 (R1): eşitlik altyapısı `rust/parity` ayrı bir çalışma alanı üyesidir
 # (Rust Planı §3 crate bölünmesine ilk adım). Kök paket (`ostinato_native`) ve
 # `hook/build.dart` `cratePath` DEĞİŞMEZ; parity yalnız test hedefidir.

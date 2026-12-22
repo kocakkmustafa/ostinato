@@ -2,10 +2,49 @@ import 'dart:async';
 
 import 'surface_state.dart';
 
+/// Where the torso is in the picture and how clearly it is seen (O2-077).
+/// Image plane, aspect-corrected units of frame height. Used only to decide
+/// when to stay silent; it lives in memory for one hold and is never stored.
+final class TorsoView {
+  const TorsoView({
+    required this.minVisibility,
+    required this.hipX,
+    required this.hipY,
+    required this.length,
+    this.hipLineDeg,
+  });
+
+  /// A person clearly in view, for the scripted sources.
+  static const TorsoView clear = TorsoView(
+    minVisibility: 0.95,
+    hipX: 0.9,
+    hipY: 0.7,
+    length: 0.4,
+  );
+
+  /// The least visible of both shoulders and both hips, 0..1.
+  final double minVisibility;
+
+  /// The point between the hips.
+  final double hipX;
+  final double hipY;
+
+  /// From between the hips to between the shoulders.
+  final double length;
+
+  /// The slope of the line between the hips, -90..90; null when they are too
+  /// close together in the picture (seen from the side).
+  final double? hipLineDeg;
+}
+
 /// Bir karede ölçülen postür — kaynak (kamera / fixture / sahte) ne olursa
 /// olsun yüzeyin gördüğü TEK tür.
 final class PoseFrame {
-  const PoseFrame({required this.tUs, required this.trunkTiltDeg});
+  const PoseFrame({
+    required this.tUs,
+    required this.trunkTiltDeg,
+    this.torso,
+  });
 
   /// Monotonik saat damgası (motion_core sözleşmesi).
   final int tUs;
@@ -16,6 +55,9 @@ final class PoseFrame {
   /// Bunu 0 ile doldurmak, görünmeyen bir kişiyi "dimdik oturuyor" diye
   /// raporlamak olurdu (J-056 sınıfı: çöp-ölçüm-gibi).
   final double? trunkTiltDeg;
+
+  /// null = the source does not say; `LeanHintRule` then stays silent.
+  final TorsoView? torso;
 }
 
 /// Postür karelerinin kaynağı. Kamera bunun BİR uygulamasıdır, tek değil.
@@ -99,6 +141,7 @@ final class FakePoseSource implements PoseSource {
     _controller.add(PoseFrame(
       tUs: _tick * stepUs, // saat SARMAZ
       trunkTiltDeg: script[_i],
+      torso: script[_i] == null ? null : TorsoView.clear,
     ));
     _i++;
     _tick++;

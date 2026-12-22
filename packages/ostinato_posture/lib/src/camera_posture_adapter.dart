@@ -1,4 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:motion_core/motion_core.dart' as core;
+
+import 'pose_source.dart';
 
 /// Ham MediaPipe landmark karesini gövde-eğimi dereceye çevirir (tur-2).
 ///
@@ -56,6 +60,33 @@ final class CameraPostureAdapter {
   core.FrameQuality frameQuality(core.PoseFrame raw, core.FrameSize size) {
     final core.PoseFrame iso = raw.toIsotropic(size);
     return _gate.evaluate(iso, required: core.LmRegion.torso, xExtent: size.aspect);
+  }
+
+  /// Where the torso is and how clearly it is seen, for `LeanHintRule`.
+  /// Same aspect-corrected plane as [trunkTiltDeg]; no gate here, the rule
+  /// decides.
+  TorsoView torsoView(core.PoseFrame raw, core.FrameSize size) {
+    final core.PoseFrame iso = raw.toIsotropic(size);
+    final core.Vec3 ls = iso.point(core.Lm.leftShoulder);
+    final core.Vec3 rs = iso.point(core.Lm.rightShoulder);
+    final core.Vec3 lh = iso.point(core.Lm.leftHip);
+    final core.Vec3 rh = iso.point(core.Lm.rightHip);
+    final double hipX = (lh.x + rh.x) / 2;
+    final double hipY = (lh.y + rh.y) / 2;
+    final double dx = (ls.x + rs.x) / 2 - hipX;
+    final double dy = (ls.y + rs.y) / 2 - hipY;
+    final double length = math.sqrt(dx * dx + dy * dy);
+    final double hx = lh.x - rh.x;
+    final double hy = lh.y - rh.y;
+    final bool lineReadable =
+        hx != 0 && math.sqrt(hx * hx + hy * hy) >= 0.25 * length;
+    return TorsoView(
+      minVisibility: core.LmRegion.torso.map(iso.visibility).reduce(math.min),
+      hipX: hipX,
+      hipY: hipY,
+      length: length,
+      hipLineDeg: lineReadable ? math.atan(hy / hx) * 180 / math.pi : null,
+    );
   }
 
   /// Oturumlar/take'ler arası çağrılır — ölçek EMA'sını sıfırlar
