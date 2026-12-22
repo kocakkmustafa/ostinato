@@ -102,12 +102,22 @@ Sıra (bayrak KAPALI): (1) Core bileti: 13 altı + veli izni bandı, bekleme jet
 
 ### 7a. Yaş sınırı kuralları (O2-044, 2026-12-22; bayrak KAPALI)
 
-- **Ülke yaşları:** tek tablo Core'dadır (`MotionAgePolicy.rules`, bilinmeyen ülke için `defaultRule`). Değerler bir hukukçu tarafından ONAYLANMADI. Uygulama yaş tekrarlamaz; `lib/app/parental_consent/age_rules.dart` onaylanan tablo sürümünü tutar (bugün boş). Core her tablo değişikliğinde sürümü elle yükseltir; onayı yazan kişi onaylanan yaşları da teste sabitler. Onaysız tabloyla bayrak açılırsa `test/o2_044_age_gate_test.dart` kırmızı olur.
-- **Ay değişimi:** doğum ayı henüz dolmamış sayılır. Yol başladıktan sonra 13 olan çocuk, aradan ne kadar geçerse geçsin, veli onayıyla ve gerçek doğum ayıyla devam eder (18 yaşından küçükler); sunucu beyan edilen yaşın kuralını uygular. Bilinen sonuç: 13-17 beyan edilen hesaba veli onayı bağlanmaz, o yaşın kendi izin adımı geçerlidir; uygulama gerçekten 13 olanı ayırt edemez.
+- **Ülke yaşları:** tek tablo Core'dadır (`MotionAgePolicy.rules`, bilinmeyen ülke için `defaultRule`). Değerler için hukuk cevabı kabul edildi (kurucu sözü 2026-12-22, O1-O3). Uygulama yaş tekrarlamaz; `lib/app/parental_consent/age_rules.dart` karar verilen tablo sürümünü tutar. Core her tablo değişikliğinde sürümü elle yükseltir; yeni sürümü yazan kişi yaşları da teste sabitler. Kararsız tabloyla bayrak açılırsa `test/o2_044_age_gate_test.dart` kırmızı olur.
+- **Ay değişimi:** doğum ayı henüz dolmamış sayılır. Yol başladıktan sonra 13 olan çocuk veli onayıyla ve gerçek doğum ayıyla devam eder. Cevabın verildiği gün 13 ya da daha büyük olan bir doğum ayı veli yolunda kabul edilmez (O2-057); böylece velinin geri alması açılan hesaba ulaşır. Sunucu kendi istek kaydına göre aynı kuralı uygular.
 - **Bilinmeyen ülke:** Core sayfasıyla aynı sıra: mağaza hesabı, sonra cihaz; ikisi de yoksa bilinmez kalır ve en sıkı varsayılan geçerlidir.
 - **Önceki engel:** eski işaretçi izin yolunu açmaz (istek de jeton da oluşmaz). Ret, altta açık kalan hesap sayfasını da kapatır. Yarım kalmış engel yazımı engel sayılır.
-- **Çevrimdışı bekleme:** yol başladıysa başka bir yaş girmek kaydı açmaz, yeniden başlatmadan sonra da; yaşı eksik açık bir hesabın sonradan sorulan yaşı için de geçerlidir. Yol, onaylı hesap açılınca biter. Bilinen sınır: hesap silme bekleme jetonunu da siler (H-28), o cihazda yol baştan başlar; ikisi de O2-057'de çocuğun dönüşüyle birlikte ele alınır. Onay cihazda saklanmaz; hesap yalnız o anda okunan onayla açılır.
+- **Çevrimdışı bekleme:** yol başladıysa başka bir yaş girmek kaydı açmaz, yeniden başlatmadan sonra da; yaşı eksik açık bir hesabın sonradan sorulan yaşı için de geçerlidir. Yol, onaylı hesap açılınca ya da hesap silinince (H-28) baştan başlar, ama cihaz sıradan kayda dönmez (bkz. 7b). Onay cihazda saklanmaz; hesap yalnız o anda okunan onayla açılır.
 - **Sıfırlanmış saat:** 2026-12-01'den önceki tarih o gün sayılır; o gün 13 yaşını doldurmuş olan yanlışlıkla kalıcı engellenmez.
+
+### 7b. Açılışta yaş sorusu ve çocuğun dönüşü (O2-057, 2026-12-23; iki bayrak da KAPALI)
+
+- **Soru:** `ostinatoAgeQuestionAtOpening` açıkken, yaşını hiç beyan etmemiş açık hesaba her açılışta bir kez sorulur; "Şimdi değil" ile kapanır, sonraki açılışta yeniden gelir. Ders ya da satın alma üstüne açılmaz, ilk sayfa öne gelince sorulur. Çevrimdışı ya da belirsizse sorulmaz. Metinler 14 dilde Core'dadır.
+- **Cevaba kadar sınır:** ortak profil kaydı, satın alma ve çökme raporu izni kapalıdır. Çalışma, ilerleme ve ödenmiş hak sürer; hesap silinmez.
+- **"13 altı" notu:** veli yolu açıkken cevap `ostinato.age_gate.v1.json` içinde `blocked:false, underThirteen:true, answeredOn` olarak kalır (doğum ayı, hesap ya da e-posta yok). Onaylı hesap açılınca da silinmez; hesap silinince günü silinir, yalnız gerçek kalır (H-28). Not varken sıradan kayıt kapalıdır, veli sayfası açılır.
+- **Büyüyen çocuk:** cevap günü 13'ten küçük, bugün 13 ya da daha büyük olan doğum ayıyla sıradan kayıt açılır (ülkenin kendi izin kuralıyla). Cevabın verildiği ay içinde hiçbir doğum ayı bunu sağlamaz. Gün bilinmiyorsa (hesap silindikten sonra) bu yol kapalıdır; bilinen sınır.
+- **Açık hesapta "13 altı" cevabı:** ikinci hesaba götürmez. Hesap sınırlı kalır; veli yolu açıkken cihaz kalıcı engellenmez.
+- **Ekran listesi:** `ParentalConsentPage` bayrak kapalı olduğu için `tools/gen_screen_candidates.py` dışlamasında kalır; veli yolunu açan değişiklik dışlamayı kaldırır.
+- **Geri dönüş:** bayrağı kapat. Not dosyası eski sürümlerde "engel yok" diye okunur.
 
 ## 8. Riskler
 

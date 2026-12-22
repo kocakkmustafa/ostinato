@@ -8,6 +8,7 @@ import 'app/cue_text.dart';
 import 'app/app_locale.dart';
 import 'app/app_locale_preferences.dart';
 import 'app/account_connection.dart';
+import 'app/age_question_host.dart';
 import 'app/camera_session.dart';
 import 'app/crash_report/account_crash_report_consent.dart';
 import 'app/crash_report/crash_report.dart';
@@ -353,11 +354,15 @@ class _OstinatoAppState extends State<OstinatoApp> {
                 : MembershipResumeHost(
                     connection: account,
                     userId: userId,
-                    child: OstinatoHome(
-                      repo: repo,
-                      cueText: cue,
-                      store: widget.store,
-                      alreadyOnboarded: onboarded,
+                    child: AgeQuestionHost(
+                      connection: account,
+                      userId: userId,
+                      child: OstinatoHome(
+                        repo: repo,
+                        cueText: cue,
+                        store: widget.store,
+                        alreadyOnboarded: onboarded,
+                      ),
                     ),
                   ),
           );

@@ -15,9 +15,11 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
     required MotionAccountClient delegate,
     required AccountOwnershipEpoch ownership,
     required AccountPageOwnership pageOwnership,
-    Future<bool> Function()? signUpClosed,
+    Future<bool> Function(MotionAgeDeclaration age)? signUpClosed,
+    void Function()? onSignUpClosed,
   }) : _delegate = delegate,
        _signUpClosed = signUpClosed,
+       _onSignUpClosed = onSignUpClosed,
        _ownership = ownership,
        _pageOwnership = pageOwnership,
        super(
@@ -30,9 +32,12 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
   final AccountOwnershipEpoch _ownership;
   final AccountPageOwnership _pageOwnership;
 
-  /// O2-044: true while a parent has not approved, or refused. Null while the
-  /// parent path is switched off.
-  final Future<bool> Function()? _signUpClosed;
+  /// O2-044: whether this age is not taken here, because under 13 was the
+  /// answer on this device. Null while the parent path is switched off.
+  final Future<bool> Function(MotionAgeDeclaration age)? _signUpClosed;
+
+  /// Opens the parent page instead of the refused sign-up.
+  final void Function()? _onSignUpClosed;
 
   /// Entering another age does not reopen sign-up. Asked again for every
   /// attempt: the page can be older than the answer.
@@ -42,14 +47,18 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
     required String password,
     required MotionAgeDeclaration age,
   }) async {
-    if (await _signUpClosed?.call() ?? false) throw const AgeSignUpClosed();
+    if (await _signUpClosed?.call(age) ?? false) {
+      _onSignUpClosed?.call();
+      throw const AgeSignUpClosed();
+    }
     return super.signUpWithAge(email: email, password: password, age: age);
   }
 
-  /// The same for a signed-in account that has no birth month yet.
+  /// The same for a signed-in account that has no birth month yet. It stays
+  /// limited; the parent page would lead it to a second account (O2-057).
   @override
   Future<MotionAgeBand> recordAgeDeclaration(MotionAgeDeclaration age) async {
-    if (await _signUpClosed?.call() ?? false) throw const AgeSignUpClosed();
+    if (await _signUpClosed?.call(age) ?? false) throw const AgeSignUpClosed();
     return super.recordAgeDeclaration(age);
   }
 

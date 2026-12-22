@@ -44,7 +44,11 @@ class AccountConnection {
     this.membershipPageBuilder,
     this.membershipResume,
     this.startPurchaseListener,
+    this.ageQuestion,
   });
+
+  /// O2-057: the age question at the opening; null while it is switched off.
+  final AgeQuestion? ageQuestion;
 
   /// OST-119 (b): starts the app's single store purchase listener at launch,
   /// so a purchase approved later (Ask-to-Buy, Play parental approval) is
@@ -87,6 +91,19 @@ class AccountConnection {
   /// A purchase or restore a signed-out user started on the membership page;
   /// the signed-in shell reopens that page to continue it after sign-in.
   final MembershipResume? membershipResume;
+}
+
+/// The age question for an account that never stated its age.
+class AgeQuestion {
+  AgeQuestion({required this.missing, required this.pageBuilder});
+
+  /// True only when the server answered and there is no age. Offline or in
+  /// doubt nothing is asked.
+  final Future<bool> Function() missing;
+  final WidgetBuilder pageBuilder;
+
+  /// The account that has seen the question since the start.
+  String? askedUserId;
 }
 
 class AccountScope extends InheritedWidget {

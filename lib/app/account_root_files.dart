@@ -10,7 +10,9 @@ import 'parental_consent/consent_token_store.dart';
 // gate answer. The one exception is an under-13 result: it stays as the
 // minimal marker `{"schemaVersion":1,"blocked":true}` (no date, year, age or
 // account id) that [AgeGateStore.read] already understands, so a restricted
-// user is still restricted afterwards. Device settings and the guest root are
+// user is still restricted afterwards. An under-13 answer that waits for a
+// parent (O2-057) stays too, reduced to the bare fact without its day: sign-up
+// does not become an ordinary one because an account was deleted. Device settings and the guest root are
 // not touched. Nothing here goes to the server or the Keychain.
 //
 // Fail-closed (H-28 add-on A): if the marker cannot be written the deletion is
@@ -69,9 +71,20 @@ Future<void> eraseDeviceRootPersonalFiles(Directory root) async {
     if (restricted) {
       markerSafe = await _ensureMarker(root, ageGate);
     } else {
-      // An adult answer (`blocked:false`) or nothing: no age file remains.
-      await _deleteQuietly(_ageGateFile(root));
-      await _deleteQuietly(File('${_ageGateFile(root).path}.tmp'));
+      final path = _ageGateFile(root).path;
+      if ((await ageGate.underThirteen()).given) {
+        // Not written: the old note stays, and with it the parent path.
+        try {
+          await ageGate.noteUnderThirteen(null);
+        } on Object {
+          // The token below still goes.
+        }
+      } else {
+        // An adult answer (`blocked:false`) or nothing: no age file remains.
+        await _deleteQuietly(File(path));
+        await _deleteQuietly(File('$path.tmp'));
+      }
+      await _deleteQuietly(File('$path.note.tmp'));
     }
     // The token is always removed, except a refusal that has no marker yet.
     if (!denied || markerSafe) await _clearToken(root);
