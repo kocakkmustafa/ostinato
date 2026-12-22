@@ -1,8 +1,8 @@
 {
   "id": "voc-s4-m19-15",
   "title": {
-    "en": "A Turkish folk melody",
-    "tr": "Bir Türk halk ezgisi"
+    "en": "A study in Turkish folk style",
+    "tr": "Türk halk ezgisi tarzında bir etüt"
   },
   "goal": {
     "en": "Sings an eight-bar melody in Turkish folk style in a personal key at ♩=72, with clear eighths and a clean ♭2.",
@@ -22,8 +22,8 @@
       "tr": "Dizi, ikinci basamağı pesleştirilmiş doğal minör gibidir: 1-♭2-♭3-4-5. 1'den ♭2'ye yarım ses ezgiye rengini verir; ♭2'yi 1'e yakın tut."
     },
     {
-      "en": "Until the source collection is cleared, you sing an original eight-bar study in the same style. Phrase 1 climbs to 5 and rests on 4; phrase 2 walks down, dips to ♭7 below 1 and closes on 1.",
-      "tr": "Kaynak derleme onaylanana kadar aynı tarzda özgün, sekiz ölçülük bir etüt söylersin. 1. cümle 5'e çıkar ve 4'te durur; 2. cümle iner, 1'in altındaki ♭7'ye dokunur ve 1'de kapanır."
+      "en": "The eight bars in this lesson are an original study in that style. Phrase 1 climbs to 5 and rests on 4; phrase 2 walks down, dips to ♭7 below 1 and closes on 1.",
+      "tr": "Bu dersteki sekiz ölçü o tarzda yazılmış özgün bir etüttür. 1. cümle 5'e çıkar ve 4'te durur; 2. cümle iner, 1'in altındaki ♭7'ye dokunur ve 1'de kapanır."
     },
     {
       "en": "Most notes are eighths: two to a beat. Keep them light and even, and give the last note of each phrase its full two beats.",
@@ -121,7 +121,6 @@
     "en": "Sing phrase 1 alone at ♩=50, then add phrase 2.",
     "tr": "1. cümleyi tek başına ♩=50'de söyle, sonra 2. cümleyi ekle."
   },
-  "repertoire": "LOCKED pending legal review — anonymous Turkish folk melody (türkü) from a printed collection published before 1955, not the TRT folk music repertoire; collection, tune and compilation/notation rights to be cleared (60-kamu-mali-repertuvar.md §4, §7.1). Until approval the measured line is an original folk-style study by Ostinato (8 bars, 2/4; practice.sequence). Degrees, personal key, accompaniment and tempo by Ostinato. The folk melody itself needs transcription from the cleared source.",
   "minutes": 12,
   "expertPending": true
 }
