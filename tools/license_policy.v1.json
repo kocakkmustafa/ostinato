@@ -13,7 +13,10 @@
   "notes": [
     {"package": "gtk", "version": "2.2.0", "spdx": "MPL-2.0",
      "reason": "MPL-2.0 zayıf copyleft (dosya düzeyi), yasak aile DEĞİL; yalnız Linux masaüstü eklentisi, mobil ikiliye girmez. LICENSE metni 'Secondary License' tanımında GPL/LGPL/AGPL'yi anar: bu atıftır, lisans değildir (check_licenses.classify bunu ayıklar).",
-     "date": "2026-12-02"}
+     "date": "2026-12-02"},
+    {"package": "Eigen (MediaPipe ikililerinin içinde)", "version": "ölçülmedi", "spdx": "MPL-2.0",
+     "reason": "MPL-2.0 zayıf copyleft (dosya düzeyi), yasak aile DEĞİL; MediaPipe'ın hazır ikililerine derlenmiş olarak telefon uygulamasına girer. Yula Lab kaynağını değiştirmez; MPL-2.0 kaynağın nereden alınacağının bildirilmesini ister: adres NOTICE'te ve uygulama içi Lisanslar sayfasında (https://gitlab.com/libeigen/eigen). Parça listesi: tools/notice_texts/inside-mediapipe/parts.json. Hukuki görüş değil (OST-018/F-6).",
+     "date": "2026-12-22"}
   ],
   "accepted_licenserefs": {
     "LicenseRef-Android-SDK-License": "Google'ın Android SDK Lisansı (POM: 'Android Software Development Kit License'; play-services-*, billing, age-signals). Copyleft DEĞİL, yeniden dağıtımı ikili hâlde Google dağıtır; GPL/AGPL/LGPL ailesi değil. Hukuki görüş değil (OST-018/F-6).",
@@ -27,7 +30,7 @@
      "reason": "Flutter SDK paketi; LICENSE dosyası Flutter motorunun TOPLU bildirimidir (≈3,8 MB, çok sayıda üçüncü taraf) ve tek lisans olarak sınıflanamaz: çift lisanslı bileşenlerde GPLv2 yalnız alternatif olarak anılır (örn. FreeType 'FTL veya GPLv2'). Motor bileşenlerinin metinleri Flutter'ın NOTICES.Z'sine girer; bileşen bileşen incelenmedi ('doğrulamadım'), release ikilisinde NOTICES.Z sayımıyla doğrulanır (OST-076 adım 6).",
      "date": "2026-12-02"},
     {"package": "pose_landmarker_full", "version": "float16/1",
-     "reason": "Model dosyasının lisansı RESMÎ Google kaynağından DOĞRULANAMADI (2026-12-02): resmî belgeler lisans yazmıyor, model kartı PDF'i okunamadı; yalnız üçüncü taraf Hugging Face yansısı 'apache-2.0' diyor. 'doğrulamadım'; hukuk incelemesi OST-018/F-6'da. Yasak aile değil olarak varsayılmaz, açıkça işaretlenir.",
-     "date": "2026-12-02"}
+     "reason": "Poz işaret noktası modeli Google'ın model kartına göre Apache-2.0'dır ('Model Card BlazePose GHUM 3D', 2026-12-16'da okundu). .task paketinin içindeki kişi algılayıcı alt modelin kendi kartı bulunamadı: yalnız üçüncü taraf (LiteRT community, Hugging Face) paketin tamamı için Apache-2.0 beyan ediyor. Google'ın yazılı teyidi yok, 'doğrulamadım'; hukuk incelemesi OST-018/F-6'da. Ayrıntı NOTICE'te.",
+     "date": "2026-12-22"}
   ]
 }
