@@ -39,6 +39,9 @@ pub(super) fn scored(text: &str) -> Vec<(i64, i64)> {
     out
 }
 
+/// Bu kadar ya da daha az soruda tek hata da yüzdeyi tutmak zorundadır.
+const SHORT_SET: i64 = 5;
+
 fn pass(lesson: &V1Lesson, faults: &mut Faults) {
     let practice = &lesson.practice;
     let sections = practice.sections.iter();
@@ -67,15 +70,16 @@ fn pass(lesson: &V1Lesson, faults: &mut Faults) {
             }
         }
     }
-    // §6.2: seviye varsayılanıyla geçen soruların en az %80'i, 3 ve 4. seviyede %85'i. Kısa
-    // sette tek hata yüzdeyi aşsa da serbesttir (`gtr-s3-m14-08`: 6 soruda 5).
+    // §6.2: seviye varsayılanıyla geçen soruların en az %80'i, 3 ve 4. seviyede %85'i. Beşten çok
+    // soruda tek hata serbesttir (`gtr-s3-m14-08`: 6 soruda 5, %83); daha kısa sette değildir.
     let share = if lesson.level < 3 { 80 } else { 85 };
     if let (true, Some(min), Some(_)) = (
         practice.pass.level_default,
         practice.pass.min_correct,
         &practice.drill,
     ) {
-        if min * 100 < asked * share && min < asked - 1 {
+        let one_miss = asked > SHORT_SET && min == asked - 1;
+        if min * 100 < asked * share && !one_miss {
             faults.add(
                 Rule::PassCount,
                 format!("minCorrect {min} of {asked} is under {share} %"),

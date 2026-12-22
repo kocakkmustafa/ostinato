@@ -704,3 +704,35 @@ fn a_test_takes_its_rhythms_from_its_own_level() {
     assert_eq!(far.len(), 1, "{far:#?}");
     assert_eq!(far[0].detail, "ear-s2-m06-05");
 }
+
+#[test]
+fn a_short_set_has_no_free_miss() {
+    // (soru, gereken doğru) → geçer mi; ders 1. seviyededir (%80).
+    let files = files();
+    for (count, min, sound) in [
+        (1, 0, false),
+        (1, 1, true),
+        (2, 1, false),
+        (3, 2, false),
+        (4, 3, false),
+        (5, 4, true),
+        (6, 4, false),
+        (6, 5, true),
+        (12, 9, false),
+        (12, 10, true),
+    ] {
+        let mut body = files["ear-s1-m02-01"].clone();
+        body["practice"]["drill"]["count"] = json!(count);
+        body["practice"]["pass"] = json!({"levelDefault": true, "minCorrect": min});
+        // Sıfır doğruyu okuyucu zaten kabul etmez.
+        let Ok(lesson) = V1Lesson::decode(&serde_json::to_vec(&body).unwrap()) else {
+            assert!(!sound, "{count} {min}");
+            continue;
+        };
+        let faults: Vec<Fault> = check(&[lesson])
+            .into_iter()
+            .filter(|f| f.rule == Rule::PassCount)
+            .collect();
+        assert_eq!(faults.is_empty(), sound, "{count} {min}: {faults:?}");
+    }
+}
