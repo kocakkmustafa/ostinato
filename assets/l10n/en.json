@@ -11841,6 +11841,12 @@
 "dcee0155a6249dcf":"For a part that did not pass, redo its module checkpoint.",
 "e70c43c48109eaaa":"Every attempt uses new material.",
 "ea63b3a44c6124e2":"Riff: Level 3 chord and timing accuracy. Pentatonic and fingerstyle: Level 3 note and timing accuracy. Blues: a swing ratio of 60–70%, at least 90% of your answer notes in the pool, and Level 3 timing. Harmony: Level 3 chord accuracy, and the capo shape sounds in the named key.",
-"f96bac37c547de2b":"In the A-shape, the barre finger is not reaching string 2 or finger 3 is muting it. Redo the A-shape checkpoint."
+"f96bac37c547de2b":"In the A-shape, the barre finger is not reaching string 2 or finger 3 is muting it. Redo the A-shape checkpoint.",
+"391e698e2efd2842":"Fastest passed run ♩={v0}",
+"b86c217efbc8445b":"Best full run so far ♩={v0}, not passed",
+"1f2d22c10089af56":"Heard (highest)",
+"835dce952bdc8ce2":"Accuracy (highest)",
+"6d82bfab22201b5d":"Heard and accuracy are from the one full run named in the row. Another run may have had higher values, so a number here can be lower than before.",
+"a936e9beddb89b75":"The highest values and the best tempo can come from different runs. Pass a full run at your best tempo or faster, and that one run is shown here instead."
 }
 }

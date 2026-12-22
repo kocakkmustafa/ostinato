@@ -82,6 +82,28 @@ abstract final class StageCopy {
     '{v0} ders çalındı, {v1} koşu',
   );
   static const UiCopy bestTempo = ('Best tempo ♩={v0}', 'En iyi tempo ♩={v0}');
+  // O2-085-T2: one real run, or separate highs with a label each (ShownBest).
+  static const UiCopy fastestPassedRun = (
+    'Fastest passed run ♩={v0}',
+    'Geçtiğin en hızlı tur ♩={v0}',
+  );
+  static const UiCopy bestRunNotPassed = (
+    'Best full run so far ♩={v0}, not passed',
+    'Şimdiye kadarki en iyi tam tur ♩={v0}, geçilmedi',
+  );
+  static const UiCopy highestHeard = ('Heard (highest)', 'Duyulma (en yüksek)');
+  static const UiCopy highestAccuracy = (
+    'Accuracy (highest)',
+    'Doğruluk (en yüksek)',
+  );
+  static const UiCopy oneRunNote = (
+    'Heard and accuracy are from the one full run named in the row. Another run may have had higher values, so a number here can be lower than before.',
+    'Duyulma ve doğruluk, satırda yazan tek tam turdan gelir. Başka bir turda daha yüksek değerler çıkmış olabilir; bu yüzden buradaki bir sayı öncekinden düşük olabilir.',
+  );
+  static const UiCopy highsNote = (
+    'The highest values and the best tempo can come from different runs. Pass a full run at your best tempo or faster, and that one run is shown here instead.',
+    'En yüksek değerler ve en iyi tempo farklı turlardan gelebilir. En iyi temponda ya da daha hızlı tam bir turu geçersen burada onların yerine o tek tur gösterilir.',
+  );
   static const UiCopy weeklyLine = (
     'Weekly goal: {v0} of {v1} days this week',
     'Haftalık hedef: bu hafta {v1} günden {v0}',
@@ -183,6 +205,12 @@ abstract final class StageCopy {
     whyEarlierProgress,
     earLine,
     bestTempo,
+    fastestPassedRun,
+    bestRunNotPassed,
+    highestHeard,
+    highestAccuracy,
+    oneRunNote,
+    highsNote,
     weeklyLine,
     listeningOff,
     listeningOffWhy,

@@ -26,6 +26,7 @@ import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/practice_record_parts.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/stage/listening_off_store.dart';
@@ -60,12 +61,14 @@ V1PracticeRecord _rec(
   double? heard,
   double? acc,
   int? bpm,
+  List<BestAttempt> bests = const [],
 }) => V1PracticeRecord(
   lessonId: id,
   runs: runs,
   bestHeard: heard,
   bestAccuracy: acc,
   bestBpm: bpm,
+  bests: bests,
   lastRunAt: DateTime.utc(2026, 11, 1),
 );
 
@@ -423,7 +426,26 @@ void main() {
         catalog,
         tag: 'en',
         scale: scale,
-        progress: _Seeded({a: _rec(a, runs: 3, heard: .8, acc: .5, bpm: 70)}),
+        // O2-085-T2: the columns are for one real run; highs are labelled.
+        progress: _Seeded({
+          a: _rec(
+            a,
+            runs: 3,
+            heard: .8,
+            acc: .5,
+            bests: [
+              BestAttempt(
+                criteria: 1,
+                passed: false,
+                bpm: 70,
+                correct: 8,
+                different: 8,
+                unheard: 4,
+                at: DateTime.utc(2026, 11, 1),
+              ),
+            ],
+          ),
+        }),
       );
       await t.tap(find.byKey(const Key('stage-handle-path')));
       await _settleReads(t);

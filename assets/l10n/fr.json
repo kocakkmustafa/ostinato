@@ -2286,6 +2286,12 @@
 "299e189ec2b5364d":"Ta liste d'exercices d'oreille difficiles a été écrite par une version plus récente de l'appli. Cette version ne l'affiche pas et n'y ajoute pas de nouveaux résultats. Cette liste est distincte de ta progression dans les leçons.",
 "d8045a700277bec5":"Ta liste d'exercices d'oreille difficiles n'a pas pu être lue ; elle repart donc de zéro. Le fichier endommagé reste sur cet appareil. Cette liste est distincte de ta progression dans les leçons.",
 "b97f87ce3c5c40da":"Les données de ton objectif hebdomadaire n'ont pas pu être lues ; l'objectif et la série repartent donc de zéro. Le fichier endommagé reste sur cet appareil.",
-"778598f5abcef84d":"Ce point de contrôle a deux parties. Chaque partie doit être réussie séparément."
+"778598f5abcef84d":"Ce point de contrôle a deux parties. Chaque partie doit être réussie séparément.",
+"391e698e2efd2842":"Passage réussi le plus rapide ♩={v0}",
+"b86c217efbc8445b":"Meilleur passage complet à ce jour ♩={v0}, non réussi",
+"1f2d22c10089af56":"Entendues (maximum)",
+"835dce952bdc8ce2":"Précision (maximum)",
+"6d82bfab22201b5d":"« Entendues » et « Précision » viennent du seul passage complet indiqué sur la ligne. Un autre passage a pu avoir des valeurs plus élevées : un chiffre peut donc être plus bas qu’avant.",
+"a936e9beddb89b75":"Les valeurs maximales et le meilleur tempo peuvent venir de passages différents. Si tu réussis un passage complet à ton meilleur tempo ou plus vite, c’est ce seul passage qui s’affiche ici à leur place."
 }
 }
