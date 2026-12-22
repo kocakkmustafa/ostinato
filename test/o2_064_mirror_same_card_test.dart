@@ -482,8 +482,13 @@ void main() {
 
         final v = _World();
         await _pump(t, v, where);
+        // A close under way keeps the opening window open for the second tap.
+        final mic = Completer<void>();
+        noteAudioClosing(mic.future);
         await t.tap(_button);
         await t.tap(_play, warnIfMissed: false);
+        expect(v.rig.controller!.phase, PracticePhase.idle);
+        mic.complete();
         await t.pumpAndSettle();
         expect(v.opens, 1);
         expect(v.rig.channel.attemptId, isNull);
@@ -840,6 +845,24 @@ void main() {
     await t.pump(const Duration(milliseconds: 50));
     expect(w.rig.channel.attemptId, isNotNull, reason: 'the run then starts');
     await _end(t, w);
+  });
+
+  testWidgets('a start stopped while it waits for a camera does not kill the '
+      'next start', (t) async {
+    final rig = Rig05f();
+    final camera = Completer<void>();
+    holdCameraUntil(camera.future, () {});
+    unawaited(rig.audio.start(sampleRate: 48000));
+    await t.pump(const Duration(seconds: 1));
+    await rig.audio.stop();
+    unawaited(rig.audio.start(sampleRate: 48000));
+    await t.pump(const Duration(milliseconds: 2500)); // the first times out
+    expect(rig.channel.isRunning, isFalse);
+    camera.complete();
+    await t.pump();
+    await t.pump();
+    expect(rig.channel.isRunning, isTrue, reason: 'the second start goes on');
+    await dispose05f(t, rig);
   });
 
   group('stage lock:', () {

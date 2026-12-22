@@ -23,7 +23,8 @@ typedef MirrorCameraFactory = MirrorCamera Function();
 /// starting, running or paused. The stage embeds the same screen, so both
 /// show this one card (O2-064). The mirror is its own route: it covers Play,
 /// reads no frame, records nothing and opens no result. The camera opens only
-/// after the microphone has closed, and Play stays off until the camera has.
+/// after the microphone has closed, and Play stays off until the camera has
+/// (after [mirrorCloseWait] the capture start itself refuses instead).
 class PracticeMirrorCard extends StatefulWidget {
   const PracticeMirrorCard({
     super.key,

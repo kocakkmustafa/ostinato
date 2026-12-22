@@ -495,11 +495,14 @@ final class AudioInputController implements AudioSource {
       }
       await awaitPendingAudioClose();
       // O2-064: never next to a camera. One that is open or closing is waited
-      // for; one that does not let go fails this start, which can be retried.
+      // for; one that does not let go fails this start. A later try works once
+      // a slow close is through; a close that FAILED keeps the camera session
+      // uncertain, and no capture starts until the app is restarted.
       if (cameraClosingPending) {
         try {
           await awaitPendingClose().timeout(_nativeCallTimeout);
         } on Object {
+          if (!_current(epoch)) return; // stopped meanwhile: not ours to fail
           throw PlatformException(code: 'camera_close_unconfirmed');
         }
       }
