@@ -393,9 +393,16 @@ class _GuitarNoteObservationScreenState
                                       unawaited(
                                         MicPermissionGate.startAfterPermission(
                                           context,
-                                          (action) => controller.start(
-                                            captureAction: action,
-                                          ),
+                                          (action) {
+                                            // Withdrawn while waiting.
+                                            if (!_preparation.isAcknowledged) {
+                                              action?.retire();
+                                              return Future.value();
+                                            }
+                                            return controller.start(
+                                              captureAction: action,
+                                            );
+                                          },
                                         ),
                                       );
                                     }

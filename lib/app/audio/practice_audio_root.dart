@@ -685,18 +685,27 @@ final class PracticeAudioRootOwner {
   }
 
   /// Reads the native state a NEW capture action is made from. The native owner
-  /// raises its revision for every capture that starts or ends, and its context
-  /// for a loss of foreground, without a word from here. An action made from
-  /// the last snapshot read before that fails its preflight, so the first tap
-  /// after a stop was refused. An open route fence is waited for as well.
+  /// moves on without a word from here: on iOS its revision with every capture
+  /// that starts or ends, on both platforms its context, for example when a
+  /// headset comes or goes. An action made from the last snapshot read before
+  /// that fails its preflight, so the first tap after a stop was refused. An
+  /// open route fence is waited for as well.
   ///
   /// True: make the action now (a state that could not be read is reported by
-  /// the start). False: the app lost the foreground while waiting; that tap is
-  /// over. Null: there is no native owner to read.
+  /// the start). False: the app lost the foreground, or the route or account
+  /// changed while waiting; that tap is over. Null: nothing to read. There is
+  /// no native owner, or a capture already holds its action, and a newer
+  /// snapshot would end it.
   Future<bool>? refreshCaptureSnapshot() {
     final arbiter = _captureArbiter;
-    if (_disposed || arbiter == null) return null;
-    final epoch = _visibilityEpoch;
+    if (_disposed ||
+        arbiter == null ||
+        _captureActions.any((action) => action._attached && action.isCurrent)) {
+      return null;
+    }
+    final visibility = _visibilityEpoch;
+    final route = _routeEpoch;
+    final identity = _identityEpoch;
     return () async {
       try {
         await () async {
@@ -706,7 +715,10 @@ final class PracticeAudioRootOwner {
       } on Object {
         // Nothing is granted here: the preflight reads again and refuses.
       }
-      return !_disposed && epoch == _visibilityEpoch;
+      return !_disposed &&
+          visibility == _visibilityEpoch &&
+          route == _routeEpoch &&
+          identity == _identityEpoch;
     }();
   }
 

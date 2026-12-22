@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../app_locale.dart';
 import '../../app_theme.dart';
 import '../../audio/audio_input_controller.dart';
+import '../../audio/practice_audio_root.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/widgets.dart';
 import '../../tuner/tuner_check_memory.dart';
@@ -118,9 +119,27 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
     }
   }
 
+  /// Counts the ways out of a step: a tap on "Measure" that still waits for the
+  /// microphone starts nothing once the learner has moved on.
+  int _moves = 0;
+
+  void _capture(
+    Future<void> Function(PracticeAudioCaptureAction? action) start,
+  ) {
+    final moves = _moves;
+    unawaited(
+      startPracticeCapture(context, (action) {
+        if (moves == _moves) return start(action);
+        action?.retire();
+        return Future.value();
+      }),
+    );
+  }
+
   Future<void> _next({required bool skipped}) async {
     final step = _step;
     if (step == null) return;
+    ++_moves;
     await _measure.cancel();
     // Measured steps are written by the measurement itself; a skip or a
     // finished-but-unsaved step is recorded here.
@@ -468,12 +487,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Measure', 'Ölç'),
           onPrimary: running
               ? null
-              : () => unawaited(
-                  startPracticeCapture(
-                    context,
-                    (action) => m.measureRoom(captureAction: action),
-                  ),
-                ),
+              : () =>
+                    _capture((action) => m.measureRoom(captureAction: action)),
         )
       else
         _buttons(
@@ -481,12 +496,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Continue', 'Devam'),
           onPrimary: () => _next(skipped: false),
           secondary: localized(context, 'Measure again', 'Tekrar ölç'),
-          onSecondary: () => unawaited(
-            startPracticeCapture(
-              context,
-              (action) => m.measureRoom(captureAction: action),
-            ),
-          ),
+          onSecondary: () =>
+              _capture((action) => m.measureRoom(captureAction: action)),
           canSkip: false,
         ),
     ]);
@@ -604,12 +615,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Continue', 'Devam'),
           onPrimary: () => _next(skipped: false),
           secondary: localized(context, 'Measure again', 'Tekrar ölç'),
-          onSecondary: () => unawaited(
-            startPracticeCapture(
-              context,
-              (action) => m.calibrateLatency(captureAction: action),
-            ),
-          ),
+          onSecondary: () =>
+              _capture((action) => m.calibrateLatency(captureAction: action)),
           canSkip: false,
         )
       else
@@ -618,11 +625,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
           primary: localized(context, 'Measure', 'Ölç'),
           onPrimary: running
               ? null
-              : () => unawaited(
-                  startPracticeCapture(
-                    context,
-                    (action) => m.calibrateLatency(captureAction: action),
-                  ),
+              : () => _capture(
+                  (action) => m.calibrateLatency(captureAction: action),
                 ),
         ),
     ]);

@@ -1,11 +1,12 @@
 // Start, stop, start again: the second start opens at its first tap.
 //
-// The native audio owner raises its state revision for every claim and every
-// phase of a capture, and says nothing to Dart about it. A capture action is
-// checked against the exact snapshot it was made from, so an action made from
-// the snapshot of before the last capture is refused. The real root, gate,
-// controllers and channel adapters run here over a native side that counts the
-// way the iOS owner does.
+// The iOS audio owner raises its state revision for every claim and every phase
+// of a capture, and says nothing to Dart about it. A capture action is checked
+// against the exact snapshot it was made from, so an action made from the
+// snapshot of before the last capture is refused. The real root, gate,
+// controllers and channel adapters run here over a native side that counts a
+// start and a stop the way the iOS owner does, and a loss of foreground the way
+// the Android owner does (there the permission window alone moves the context).
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -23,6 +24,9 @@ import 'package:ostinato/app/audio/practice_audio_root.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/setup/audio_environment.dart';
+import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
+import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart';
 import 'package:ostinato/app/screens/guitar_note_observation_screen.dart';
 import 'package:ostinato/app/tuner/tuner_analysis.dart';
 import 'package:ostinato/app/tuner/tuner_controller.dart';
@@ -72,6 +76,11 @@ final class _Phone {
   bool readable = true;
   bool silent = false;
 
+  /// Holds the answer to a state read, a native start or a route fence.
+  Completer<void>? holdRead;
+  Completer<void>? holdStart;
+  Completer<void>? holdFence;
+
   /// Runs while a state is read, before its answer.
   void Function()? duringRead;
   final starts = <String>[];
@@ -114,6 +123,7 @@ final class _Phone {
         final hook = duringRead;
         duringRead = null;
         hook?.call();
+        await holdRead?.future;
         return _state();
       case 'fenceContext':
         if ((call.arguments as Map)['contextGeneration'] != context) {
@@ -121,6 +131,7 @@ final class _Phone {
         }
         ++context;
         ++revision;
+        await holdFence?.future;
         return {
           'status': 'closed',
           'contextGeneration': context,
@@ -147,6 +158,7 @@ final class _Phone {
         );
         revision += 3; // the claim, starting, running
         starts.add('${args['sessionMode'] ?? 'record'}');
+        await holdStart?.future;
         return null;
       case 'stop':
         if (running != null) revision += 3; // closing, clear, claim released
@@ -268,6 +280,18 @@ Widget _practice() => PracticeLoopScreen(
   progress: _NoProgress(),
 );
 
+Widget _roomStep() => SetupWizardScreen(
+  start: SetupStep.room,
+  store: MemorySetupProfileStore(),
+  environment: const _NoProbe(),
+);
+
+final class _NoProbe extends AudioEnvironmentProbe {
+  const _NoProbe();
+  @override
+  Future<AudioEnvironment> read() async => AudioEnvironment.unknown;
+}
+
 /// A headset source whose close takes until [closed] is completed.
 final class _SlowCloseSource implements AudioSource {
   final closed = Completer<void>();
@@ -284,7 +308,10 @@ final class _SlowCloseSource implements AudioSource {
 }
 
 void main() {
-  setUp(resetAudioCaptureCoordinatorForTest);
+  setUp(() {
+    resetAudioCaptureCoordinatorForTest();
+    MicPermissionGate.knownGranted = true;
+  });
 
   _case('tuner: every start after a stop opens at its first tap', (
     tester,
@@ -342,6 +369,16 @@ void main() {
     expect(phone.running, isNull);
     await _tap(tester, 'observation-start-stop');
     expect(phone.starts, hasLength(2));
+    await _tap(tester, 'observation-start-stop');
+
+    // The preparation is withdrawn while the state is read.
+    final hold = phone.holdRead = Completer<void>();
+    await _tap(tester, 'observation-start-stop');
+    phone.holdRead = null;
+    await _tap(tester, 'note-session-after-break');
+    hold.complete();
+    await _settle(tester);
+    expect(phone.starts, hasLength(2));
     await tester.pumpWidget(const SizedBox());
     await _settle(tester, steps: 40);
     observer.dispose();
@@ -389,17 +426,140 @@ void main() {
     expect(phone.starts, ['record']);
   });
 
-  _case('a second tap while the state is read starts nothing of its own', (
+  _case('background and back while the state is read: that tap is over', (
     tester,
   ) async {
     final phone = await _open(tester, TunerScreen.new);
-    final button = find.byKey(const Key('tuner-start-stop'));
-    await tester.tap(button);
-    await tester.tap(button);
+    phone.duringRead = () {
+      phone.loseForeground();
+      phone.regainForeground();
+    };
+    await _tap(tester, 'tuner-start-stop');
+    expect(phone.starts, isEmpty);
+    await _tap(tester, 'tuner-start-stop');
+    expect(phone.starts, ['record']);
+  });
+
+  _case('another screen opened and closed while the state is read: that tap '
+      'is over', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    final hold = phone.holdRead = Completer<void>();
+    await _tap(tester, 'tuner-start-stop');
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator).last);
+    phone.holdRead = null;
+    unawaited(
+      navigator.push(MaterialPageRoute<void>(builder: (_) => const Scaffold())),
+    );
+    await _settle(tester);
+    navigator.pop();
+    await _settle(tester);
+    hold.complete();
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    await _tap(tester, 'tuner-start-stop');
+    expect(phone.starts, ['record']);
+  });
+
+  _case('a second tap while the native start is under way does not end it', (
+    tester,
+  ) async {
+    final phone = await _open(tester, TunerScreen.new);
+    final press = tester
+        .widget<ButtonStyleButton>(find.byKey(const Key('tuner-start-stop')))
+        .onPressed!;
+    final hold = phone.holdStart = Completer<void>();
+    press();
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+    press(); // the callback of the frame before the start
+    await _settle(tester);
+    hold.complete();
     await _settle(tester);
     expect(phone.starts, ['record']);
     expect(phone.running, isNotNull);
   });
+
+  _case('a tap while the route fence is still open waits for it', (
+    tester,
+  ) async {
+    final phone = await _open(tester, () => const Scaffold());
+    final hold = phone.holdFence = Completer<void>();
+    unawaited(
+      tester
+          .state<NavigatorState>(find.byType(Navigator).last)
+          .push(MaterialPageRoute<void>(builder: (_) => const TunerScreen())),
+    );
+    await _settle(tester);
+    await _tap(tester, 'tuner-start-stop');
+    expect(phone.starts, isEmpty);
+    phone.holdFence = null;
+    hold.complete();
+    await _settle(tester);
+    expect(phone.starts, ['record']);
+  });
+
+  _case('a headset change while nothing runs does not cost the next tap', (
+    tester,
+  ) async {
+    final phone = await _open(tester, TunerScreen.new);
+    ++phone.context;
+    ++phone.revision;
+    await _tap(tester, 'tuner-start-stop');
+    expect(phone.starts, ['record']);
+  });
+
+  _case('setup: measured again opens at the first tap; left while the state '
+      'is read, nothing starts', (tester) async {
+    final phone = await _open(tester, _roomStep);
+    await _tap(tester, 'setup-primary');
+    await _settle(tester, steps: 400);
+    expect(phone.starts, hasLength(1));
+    expect(phone.running, isNull, reason: 'the measurement has ended');
+    await _tap(tester, 'setup-secondary');
+    expect(phone.starts, hasLength(2));
+    await tester.pumpWidget(const SizedBox());
+    await _settle(tester);
+
+    final next = await _open(tester, _roomStep);
+    final hold = next.holdRead = Completer<void>();
+    await _tap(tester, 'setup-primary');
+    next.holdRead = null;
+    await _tap(tester, 'setup-skip');
+    hold.complete();
+    await _settle(tester);
+    expect(next.starts, isEmpty);
+  });
+
+  test(
+    'gate: one read at a time, one start for it, none after a false',
+    () async {
+      final read = Completer<bool>();
+      var reads = 0;
+      var starts = 0;
+      Future<void> tap(Future<bool>? Function() refresh) =>
+          MicPermissionGate.run(
+            mounted: () => true,
+            mint: () => null,
+            refresh: refresh,
+            start: (_) async => ++starts,
+          );
+      Future<bool> pending() {
+        ++reads;
+        return read.future;
+      }
+
+      final first = tap(pending);
+      await tap(pending);
+      expect((reads, starts), (1, 0));
+      read.complete(true);
+      await first;
+      expect((reads, starts), (1, 1));
+      await tap(() async => false);
+      expect(starts, 1);
+      await tap(() => null);
+      expect(starts, 2);
+    },
+  );
 
   _case('a state that moves on after the tap is still refused', (tester) async {
     final phone = await _open(tester, TunerScreen.new);
@@ -493,26 +653,25 @@ void main() {
       await source.dispose();
     });
 
-    testWidgets(
-      'closed by the tuner itself: rebuilt when the close has ended',
-      (tester) async {
-        final source = _SlowCloseSource();
-        final controller = TunerController(source: source);
-        await show(tester, controller);
-        await tester.tap(find.byKey(const Key('tuner-start-stop')));
-        await tester.pump();
-        await tester.pump();
-        expect(controller.phase, TunerPhase.unsupportedInput);
-        var rebuilds = 0;
-        controller.addListener(() => ++rebuilds);
-        source.closed.complete();
-        await tester.pump();
-        expect(rebuilds, 1);
+    testWidgets('closed by the tuner itself: told when the close has ended', (
+      tester,
+    ) async {
+      final source = _SlowCloseSource();
+      final controller = TunerController(source: source);
+      await show(tester, controller);
+      await tester.tap(find.byKey(const Key('tuner-start-stop')));
+      await tester.pump();
+      await tester.pump();
+      expect(controller.phase, TunerPhase.unsupportedInput);
+      var rebuilds = 0;
+      controller.addListener(() => ++rebuilds);
+      source.closed.complete();
+      await tester.pump();
+      expect(rebuilds, 1);
 
-        await tester.pumpWidget(const SizedBox());
-        controller.dispose();
-        await source._status.close();
-      },
-    );
+      await tester.pumpWidget(const SizedBox());
+      controller.dispose();
+      await source._status.close();
+    });
   });
 }
