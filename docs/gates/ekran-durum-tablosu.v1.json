@@ -81,7 +81,7 @@
   "InstrumentScreenRoute": {
    "dosya": "lib/app/screens/instrument_screen.dart",
    "tür": "menü",
-   "yol": "StageHome > Library > Instrument",
+   "yol": "StageHome > Instrument",
    "boş": "YOK — çalgı bilgisi sabit",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",
@@ -90,7 +90,7 @@
   "CourseScreenRoute": {
    "dosya": "lib/app/screens/course_screen.dart",
    "tür": "menü",
-   "yol": "StageHome > Library > Instrument > Course",
+   "yol": "StageHome > Instrument > Course",
    "boş": "YOK — paketli kurs sabit",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",
@@ -108,7 +108,7 @@
   "LessonDemoScreenRoute": {
    "dosya": "lib/app/screens/lesson_demo_screen.dart",
    "tür": "menü",
-   "yol": "StageHome > Library > Instrument > Course > Lesson",
+   "yol": "StageHome > Instrument > Course > Lesson",
    "boş": "YOK — ders içeriği sabit",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",
@@ -117,7 +117,7 @@
   "LessonLockedScreenRoute": {
    "dosya": "lib/app/screens/lesson_locked_screen.dart",
    "tür": "menü",
-   "yol": "StageHome > Library > Instrument > Course > Lesson",
+   "yol": "StageHome > Instrument > Course > Lesson",
    "boş": "YOK — kilit gerekçesi sabit",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",
@@ -153,7 +153,7 @@
   "GuitarNoteObservationScreen": {
    "dosya": "lib/app/screens/guitar_note_observation_screen.dart",
    "tür": "menü",
-   "yol": "StageHome > Library > Instrument > Note observation",
+   "yol": "StageHome > Instrument > Note observation",
    "boş": "lib/app/screens/guitar_note_observation_screen.dart «NoteObservationPhase.idle =>» boşta",
    "hata": "lib/app/screens/guitar_note_observation_screen.dart «_loadingFailed = true» yükleme hatası",
    "yükleniyor": "lib/app/screens/guitar_note_observation_screen.dart «NoteObservationPhase.starting» başlıyor",

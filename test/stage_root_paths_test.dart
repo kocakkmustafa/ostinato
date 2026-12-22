@@ -26,6 +26,8 @@ import 'package:ostinato/app/retention/weekly_goal_card.dart';
 import 'package:ostinato/app/screens/course_screen.dart';
 import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
+import 'package:ostinato/app/screens/lesson_demo_screen.dart';
+import 'package:ostinato/app/screens/lesson_locked_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
@@ -287,6 +289,78 @@ void main() {
     });
   }
 
+  for (final (tag, scale) in const [('en', 1.0), ('en', 3.0), ('ar', 2.0)]) {
+    testWidgets('every old guitar lesson is three pages from the stage: the '
+        'guitar page, its course, the lesson ($tag, text x$scale)', (t) async {
+      view(t);
+      final semantics = t.ensureSemantics();
+      final rig = Rig05f();
+      await t.pumpWidget(
+        app(stage(rig, _Records()), locale: tag, scale: scale),
+      );
+      await waitForLocalizedFixture(
+        t,
+        languageTag: tag,
+        anchor: find.byKey(const Key('stage-home')),
+        reason: 'stage',
+      );
+      final context = t.element(find.byKey(const Key('stage-home')));
+      final backName = localized(context, 'Back', 'Geri');
+      await tap(t, find.byKey(const Key('stage-handle-other')));
+      final row = find.byKey(const Key('stage-guitar-courses-entry'));
+      await t.ensureVisible(row);
+      await t.pump();
+      expect(t.getSize(row).height, greaterThanOrEqualTo(48));
+      expect(
+        t.getSemantics(row),
+        isSemantics(
+          label:
+              '${localized(context, 'Guitar', 'Gitar')} · '
+              '${localized(context, 'Courses', 'Kurslar')}',
+          isButton: true,
+          hasTapAction: true,
+        ),
+      );
+      await tap(t, row);
+      expect(find.byType(InstrumentScreenRoute), findsOneWidget);
+      expect(find.byType(LibraryScreen), findsNothing);
+
+      final course = repo.disciplines
+          .firstWhere((d) => d.id == 'guitar')
+          .courses
+          .first;
+      final page = t.element(find.byType(InstrumentScreenRoute));
+      await tap(
+        t,
+        find.text(catalogName(page, course.id, course.displayName)),
+      );
+      expect(find.byType(CourseScreenRoute), findsOneWidget);
+      for (final (kind, screen) in const [
+        (LessonKind.demoOnly, LessonDemoScreenRoute),
+        (LessonKind.locked, LessonLockedScreenRoute),
+        (LessonKind.scored, LessonScoredScreenRoute),
+      ]) {
+        final lesson = course.lessons.firstWhere((l) => l.kind == kind);
+        final list = t.element(find.byType(CourseScreenRoute));
+        await tap(
+          t,
+          find.text(catalogName(list, lesson.id, lesson.displayName)),
+        );
+        expect(find.byType(screen), findsOneWidget, reason: '$kind');
+        await back(t, backName);
+        expect(find.byType(screen), findsNothing, reason: '$kind closed');
+      }
+      await back(t, backName);
+      // Opened from the stage: back is "Back", not "Back to library".
+      await back(t, backName);
+      expect(find.byType(InstrumentScreenRoute), findsNothing);
+      expect(find.byKey(const Key('practice-start')), findsOneWidget);
+      expect(t.takeException(), isNull);
+      semantics.dispose();
+      await dispose05f(t, rig);
+    });
+  }
+
   for (final (tag, scale) in const [('en', 1.0), ('ar', 3.0)]) {
     testWidgets('a stage that cannot read its records still opens the library, '
         'Settings and "My path" ($tag, text x$scale)', (t) async {
@@ -334,6 +408,7 @@ void main() {
     await tap(t, find.byKey(const Key('stage-handle-other')));
     expect(find.byKey(const Key('stage-tuner-entry')), findsOneWidget);
     expect(find.byKey(const Key('stage-library-entry')), findsNothing);
+    expect(find.byKey(const Key('stage-guitar-courses-entry')), findsNothing);
     await dispose05f(t, rig);
   });
 

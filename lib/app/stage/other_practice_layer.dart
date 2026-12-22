@@ -27,6 +27,7 @@ class OtherPracticeLayer extends StatelessWidget {
     required this.openEar,
     required this.openTuner,
     this.openLibrary,
+    this.openGuitarCourses,
   });
 
   final StageSuggestion? suggestion;
@@ -39,6 +40,9 @@ class OtherPracticeLayer extends StatelessWidget {
   /// O2-072: the library (old lessons, note tool, weekly goal). Null hides the
   /// row: there is no content to open.
   final VoidCallback? openLibrary;
+
+  /// O2-072: the guitar page with the old courses. Null hides the row.
+  final VoidCallback? openGuitarCourses;
 
   static UiCopy suggestionCopy(StageSuggestionKind k) => switch (k) {
     StageSuggestionKind.pickUp => StageCopy.suggestPickUp,
@@ -99,7 +103,8 @@ class OtherPracticeLayer extends StatelessWidget {
               catalogName(context, d.id, d.displayName),
               () => Navigator.of(context).push<void>(
                 MaterialPageRoute<void>(
-                  builder: (_) => InstrumentScreenRoute(discipline: d),
+                  builder: (_) =>
+                      InstrumentScreenRoute(discipline: d, fromLibrary: false),
                 ),
               ),
             ),
@@ -115,6 +120,14 @@ class OtherPracticeLayer extends StatelessWidget {
               localized(context, 'Open the library', 'Kütüphaneyi aç'),
               open,
               icon: Icons.library_books_outlined,
+            ),
+          if (openGuitarCourses case final open?)
+            _row(
+              'stage-guitar-courses-entry',
+              '${uiText(context, StageCopy.guitar)} · '
+                  '${localized(context, 'Courses', 'Kurslar')}',
+              open,
+              icon: Icons.school_outlined,
             ),
         ],
       ),

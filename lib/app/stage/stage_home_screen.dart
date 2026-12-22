@@ -5,6 +5,7 @@ import 'package:flutter/semantics.dart';
 
 import '../account_connection.dart';
 import '../app_theme.dart';
+import '../content.dart' show Discipline;
 import '../course_access.dart';
 import '../design/app_scope.dart' show ContentRepositoryScope;
 import '../design/busy.dart';
@@ -35,6 +36,7 @@ import '../practice/setup/setup_profile_store.dart';
 import '../ui_copy.dart';
 import '../audio/mic_permission_gate.dart';
 import '../practice/setup/setup_wizard_screen.dart';
+import '../screens/instrument_screen.dart';
 import '../screens/library_screen.dart';
 import '../screens/settings_copy.dart';
 import '../screens/settings_screen.dart';
@@ -540,8 +542,29 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// [_load] with a deadline: a read that never answers becomes the same
   /// "could not load" state as a failed one. A late answer of the old future
   /// is never looked at (the FutureBuilder follows the newest future only).
-  Future<_StageLoad?> _loadBounded(String? id) =>
-      _load(id).timeout(stageLoadTimeout, onTimeout: () => null);
+  /// The deadline ends with the stage: a closed one leaves no timer behind.
+  Future<_StageLoad?> _loadBounded(String? id) {
+    final answer = Completer<_StageLoad?>();
+    late final Timer deadline;
+    void settle(void Function() complete) {
+      deadline.cancel();
+      _deadlines.remove(deadline);
+      if (!answer.isCompleted) complete();
+    }
+
+    deadline = Timer(stageLoadTimeout, () => settle(answer.complete));
+    _deadlines.add(deadline);
+    unawaited(
+      _load(id).then(
+        (load) => settle(() => answer.complete(load)),
+        onError: (Object e, StackTrace s) =>
+            settle(() => answer.completeError(e, s)),
+      ),
+    );
+    return answer.future;
+  }
+
+  final Set<Timer> _deadlines = <Timer>{};
 
   /// The files are told after a read that found a lesson to show: otherwise
   /// the stage shows no notice, and an event taken then could be lost.
@@ -743,6 +766,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     _layers.removeListener(_onLayers);
+    for (final deadline in _deadlines) {
+      deadline.cancel();
+    }
     for (final n in _handleFocus.values) {
       n.dispose();
     }
@@ -888,6 +914,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         if (mounted) await _refresh();
       },
       openLibrary: _library() == null ? null : _openLibrary,
+      openGuitarCourses: _guitar() == null ? null : _openGuitarCourses,
       openTuner: () =>
           (widget.tunerOpener ?? (c) => tuner.openTuner(c))(context),
     );
@@ -1122,6 +1149,25 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       MaterialPageRoute<void>(
         builder: (_) =>
             LibraryScreen(repo: content.repo, cueText: content.cueText),
+      ),
+    );
+    if (mounted) await _refresh();
+  }
+
+  Discipline? _guitar() => _library()?.repo.disciplines
+      .where((d) => d.id == 'guitar' && d.courses.isNotEmpty)
+      .firstOrNull;
+
+  /// O2-072: the guitar page with the old courses, without the way through the
+  /// library, so that each old lesson stays within three steps of the stage.
+  Future<void> _openGuitarCourses() async {
+    final guitar = _guitar();
+    if (guitar == null || _busy) return;
+    _closeLayer();
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            InstrumentScreenRoute(discipline: guitar, fromLibrary: false),
       ),
     );
     if (mounted) await _refresh();

@@ -16,15 +16,15 @@ Tanım: **menü derinliği** = kök yüzeyden ayar/gezinme menüsüyle ulaşıla
 | SettingsScreen | menü | 1 | - | StageHome > Settings |
 | MicrophoneHealthScreen | menü | 2 | - | StageHome > Settings > Mic health |
 | TunerScreen | menü | 1 | - | StageHome > Tuner |
-| InstrumentScreenRoute | menü | 2 | - | StageHome > Library > Instrument |
-| CourseScreenRoute | menü | 3 | - | StageHome > Library > Instrument > Course |
+| InstrumentScreenRoute | menü | 1 | - | StageHome > Instrument |
+| CourseScreenRoute | menü | 2 | - | StageHome > Instrument > Course |
 | LessonScoredScreenRoute | menü | 2 | - | StageHome > Library > Lesson |
-| LessonDemoScreenRoute | menü | 4 | - | StageHome > Library > Instrument > Course > Lesson |
-| LessonLockedScreenRoute | menü | 4 | - | StageHome > Library > Instrument > Course > Lesson |
+| LessonDemoScreenRoute | menü | 3 | - | StageHome > Instrument > Course > Lesson |
+| LessonLockedScreenRoute | menü | 3 | - | StageHome > Instrument > Course > Lesson |
 | V1PracticeListScreen | menü | 1 | - | StageHome > list |
 | V1LessonReaderScreen | menü | 2 | - | StageHome > list > Reader |
 | DrillScreen | menü | 3 | - | StageHome > list > Reader > Drill |
-| GuitarNoteObservationScreen | menü | 3 | - | StageHome > Library > Instrument > Note observation |
+| GuitarNoteObservationScreen | menü | 2 | - | StageHome > Instrument > Note observation |
 | SetupWizardScreen | menü | 1 | - | StageHome > Setup |
 | PracticeLoopScreen | menü | 2 | - | StageHome > list > Practice |
 | OstinatoMembershipPage | menü | 2 | - | StageHome > Settings > Membership |
