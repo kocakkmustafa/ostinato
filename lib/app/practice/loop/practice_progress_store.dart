@@ -116,17 +116,19 @@ final class V1PracticeRecord {
 /// Carries no file name, path or content; the course list shows one notice
 /// for it and clears the flag.
 abstract final class V1ProgressQuarantineNotice {
-  static bool _pending = false;
+  /// The files that were set aside, so that one account's event is never told
+  /// to another one (O2-087-T1).
+  static final Set<String> _files = {};
 
   /// True once per quarantine event; clears the flag.
   static bool takePending() {
-    final pending = _pending;
-    _pending = false;
+    final pending = _files.isNotEmpty;
+    _files.clear();
     return pending;
   }
 
   @visibleForTesting
-  static void resetForTest() => _pending = false;
+  static void resetForTest() => _files.clear();
 }
 
 /// OST-227: one-shot, content-free flag that a progress file written by a
@@ -206,8 +208,31 @@ Future<LoadedProgress<T>> loadOrQuarantine<T>(
     // Same family: invalid structure.
   }
   await _quarantine(file, (now ?? DateTime.now)());
-  if (notify) V1ProgressQuarantineNotice._pending = true;
+  if (notify) V1ProgressQuarantineNotice._files.add(file.path);
   return _found(<String, T>{}, quarantined: true);
+}
+
+/// O2-087-T1: what a store's own reads found about its one file. Unlike the
+/// app-wide notices above it cannot speak about another account's file.
+mixin V1ProgressFileState {
+  String? _path;
+  bool _newer = false;
+
+  /// The last read found a newer app's file: nothing is shown or saved.
+  bool get fileIsNewer => _newer;
+
+  /// True once after this file was set aside; the app-wide notice is then told.
+  bool takeSetAside() => V1ProgressQuarantineNotice._files.remove(_path);
+
+  Future<LoadedProgress<T>> _noted<T>(
+    File file,
+    Future<LoadedProgress<T>> read,
+  ) async {
+    _path = file.path;
+    final loaded = await read;
+    _newer = loaded.newerSchema;
+    return loaded;
+  }
 }
 
 final RegExp _corruptName = RegExp(
@@ -268,7 +293,9 @@ abstract interface class V1PracticeProgress {
   });
 }
 
-final class V1PracticeProgressStore implements V1PracticeProgress {
+final class V1PracticeProgressStore
+    with V1ProgressFileState
+    implements V1PracticeProgress {
   V1PracticeProgressStore({
     this.directoryProvider,
     this.accountUserId,
@@ -311,6 +338,9 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
   /// OST-227: a newer app's file is left as it is (see [loadOrQuarantine]).
   Future<LoadedProgress<V1PracticeRecord>> _load(File file) =>
+      _noted(file, _read(file));
+
+  Future<LoadedProgress<V1PracticeRecord>> _read(File file) =>
       loadOrQuarantine(file, now, (text) {
         final decoded = jsonDecode(text) as Map<String, dynamic>;
         final schemaVersion = decoded['schemaVersion'];
@@ -437,7 +467,9 @@ abstract interface class V1LessonChecks {
 
 /// Sibling of [V1PracticeProgressStore] in the same account directory:
 /// `v1_lesson_checks.v1.json`.
-final class V1LessonCheckStore implements V1LessonChecks {
+final class V1LessonCheckStore
+    with V1ProgressFileState
+    implements V1LessonChecks {
   V1LessonCheckStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
         final root =
@@ -478,6 +510,9 @@ final class V1LessonCheckStore implements V1LessonChecks {
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
   /// OST-227: a newer app's file is left as it is (see [loadOrQuarantine]).
   Future<LoadedProgress<V1LessonCheck>> _load(File file) =>
+      _noted(file, _read(file));
+
+  Future<LoadedProgress<V1LessonCheck>> _read(File file) =>
       loadOrQuarantine(file, now, (text) {
         final decoded = jsonDecode(text) as Map<String, dynamic>;
         final schemaVersion = decoded['schemaVersion'];
