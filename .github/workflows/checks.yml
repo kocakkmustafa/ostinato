@@ -688,7 +688,8 @@ jobs:
         working-directory: rust
         run: cargo test --locked -p ostinato_parity --test r2_aligner -- --nocapture
 
-  # Rust kapsaması (parity crate satır >= %90; Kılavuz K3). Yalnız cargo gerekir: Flutter, Dart,
+  # Rust kapsaması (parity crate satır >= %90, Kılavuz K3; üretim crate'i ostinato_native, YENİ-45).
+  # Yalnız cargo ve python3 (yalnız stdlib) gerekir: Flutter, Dart,
   # pub önbelleği, poz modeli, motion-core jetonu ve hook önbelleği bu adımlarca KULLANILMAZ
   # (rust/ çalışma alanında git bağımlılığı yok; parity testleri yalnız cargo + repodaki golden dosyalar).
   rust-r0-cov:
@@ -726,7 +727,18 @@ jobs:
         working-directory: rust
         run: |
           rustup component add llvm-tools-preview
-          cargo llvm-cov --locked -p ostinato_parity --summary-only --fail-under-lines 90
+          # `--no-report` eski profili silmez; önbellekten gelen eski koşu oranı şişirmesin.
+          cargo llvm-cov clean --locked --workspace
+          cargo llvm-cov --locked --workspace --no-report
+          cargo llvm-cov report -p ostinato_parity --summary-only --fail-under-lines 90
+
+      - name: Rust kapsaması (üretim crate'i ostinato_native; YENİ-45)
+        # Aynı koşunun profili okunur (ikinci test koşusu yok). Parity testleri rust/src dosyalarını
+        # `#[path]` ile derler; betik iki kopyayı tek dosyada toplar (gerekçe betiğin başında).
+        working-directory: rust
+        run: |
+          cargo llvm-cov report --no-default-ignore-filename-regex --lcov --output-path target/native.lcov
+          python3 ../tools/check_rust_native_coverage.py target/native.lcov
 
   # The required check. Fails unless BOTH parts succeeded (skipped/cancelled = failure).
   rust-r0:
