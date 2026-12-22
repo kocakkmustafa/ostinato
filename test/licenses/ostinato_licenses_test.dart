@@ -96,7 +96,22 @@ void main() {
       modelText,
       contains('person detector sub-model bundled inside the .task file'),
     );
-    expect(modelText, contains('has not been verified'));
+    // The detector rests on a bundle-level declaration, with its limits.
+    expect(
+      modelText,
+      contains(
+        'https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Full',
+      ),
+    );
+    expect(
+      modelText,
+      contains('Apache License, Version 2.0 for the whole bundle'),
+    );
+    expect(modelText, contains('no model card of its own'));
+    expect(modelText, contains('has a different hash'));
+    expect(modelText, contains('not marked as a verified organisation'));
+    expect(modelText, contains('does not name the detector'));
+    expect(modelText, isNot(contains('has not been verified')));
     expect(modelText, isNot(contains('could not be verified')));
     expect(modelText, isNot(contains('not assumed to be Apache-2.0')));
     expect(modelText, contains('5134a3aad27a58b93da0088d431f366da362b44e3ccf'));

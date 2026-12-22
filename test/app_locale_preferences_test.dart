@@ -466,6 +466,7 @@ void main() {
     // O2-087 progress copy card adds 6 (SettingsCopy.progressCopy*): 11805 + 6 = 11811.
     // O2-092-T3: three reader lines and one ear adaptation sentence, one old ear sentence pruned: 11811 + 4 - 1 = 11814.
     // O2-092-T3 (2nd commit): the reset question names the passed test parts, one pair replaced: 11814 + 1 - 1 = 11814.
+    // O2-093 part b: seven guitar pairs (Giuliani 5, Carulli 1, Scarborough Fair 1) replaced one for one: 11814 + 7 - 7 = 11814.
     expect(appMessageIds, hasLength(11814));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {

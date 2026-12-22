@@ -200,7 +200,9 @@ final class TunerController extends ChangeNotifier {
     _active = false;
     _clearAll();
     phase = terminal;
-    unawaited(_source.stop().catchError((Object _) {}));
+    // The native close takes longer than a frame and announces nothing here.
+    // [canStart] changes when it ends, so the button is rebuilt then.
+    unawaited(_source.stop().catchError((Object _) {}).whenComplete(_notify));
   }
 
   void _onStatus(AudioSurfaceState status) {
@@ -342,6 +344,8 @@ final class TunerController extends ChangeNotifier {
         .whenComplete(() {
           samples.fillRange(0, samples.length, 0);
           _jobRunning = false;
+          // Closed meanwhile: [canStart] was waiting for this analysis.
+          if (!_active) _notify();
         });
   }
 

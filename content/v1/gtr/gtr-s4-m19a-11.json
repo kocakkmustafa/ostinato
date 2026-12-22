@@ -1,14 +1,14 @@
 {
   "id": "gtr-s4-m19a-11",
-  "title": { "en": "Giuliani right-hand studies", "tr": "Giuliani sağ el etütleri" },
+  "title": { "en": "Right-hand studies after Giuliani", "tr": "Giuliani'yi örnek alan sağ el etütleri" },
   "goal": {
-    "en": "Plays four arpeggio patterns selected from Giuliani's Op. 1 on C and G7 at ♩=72, including triplets and a pinch.",
-    "tr": "Giuliani'nin Op. 1'inden seçilmiş, üçleme ve çimdik içeren dört arpej kalıbını C ve G7'de ♩=72'de çalar."
+    "en": "Plays four arpeggio patterns after Giuliani's Op. 1 on C and G7 at ♩=72, including triplets and a pinch.",
+    "tr": "Giuliani'nin Op. 1'i örnek alınarak yazılmış, üçleme ve çimdik içeren dört arpej kalıbını C ve G7'de ♩=72'de çalar."
   },
   "explanation": [
     {
-      "en": "Mauro Giuliani (1781–1829) kept the chords of his Op. 1 right-hand studies to C and G7, so all your attention goes to the plucking hand. You met four simple patterns in Level 3; these four are longer.",
-      "tr": "Mauro Giuliani (1781–1829), Op. 1 sağ el etütlerinde akorları C ve G7 ile sınırladı; böylece bütün dikkatin sağ elde kalır. Seviye 3'te dört basit kalıp gördün; bu dördü daha uzun."
+      "en": "Mauro Giuliani (1781–1829) kept the chords of his Op. 1 right-hand studies to C and G7, so all your attention goes to the plucking hand. You met four simple patterns in Level 3; these four are longer. Patterns 1 and 3 are close to his; patterns 2 and 4 are by Ostinato.",
+      "tr": "Mauro Giuliani (1781–1829), Op. 1 sağ el etütlerinde akorları C ve G7 ile sınırladı; böylece bütün dikkatin sağ elde kalır. Seviye 3'te dört basit kalıp gördün; bu dördü daha uzun. 1. ve 3. kalıp onunkilere yakındır; 2. ve 4. kalıp Ostinato'nundur."
     },
     {
       "en": "C is x32010 with p on C3; G7 is 320001 with p on G2. Fingers: i on string 3, m on string 2, a on string 1.",
@@ -72,7 +72,7 @@
     "en": "Play each pattern on C only until it is even, then add G7. Learn pattern 1 at ♩=45 before the others.",
     "tr": "Her kalıbı eşitlenene kadar yalnız C'de çal, sonra G7'yi ekle. 1. kalıbı diğerlerinden önce ♩=45'te öğren."
   },
-  "repertoire": "Mauro Giuliani (1781–1829), Studio per la chitarra, Op. 1, Part 1: right-hand arpeggios on C and G7 (selection of 4). Source: Vienna first edition, 1812. Public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
+  "repertoire": "Exercises after Mauro Giuliani (1781–1829), Studio per la chitarra, Op. 1, Part 1: right-hand arpeggios on C and G7. Four Ostinato patterns in his manner with one bass note per chord, not a transcription; p-i-m-a-m-i is the formula of No. 31, p-i-m-i-a-i-m-i is close to No. 83; p-i-a-m is by Ostinato; the pinch with i-a-i is an Ostinato pattern close to No. 14 (pinch, i, a in triplets). Edition compared: Vienna, Artaria, plate 2246, second edition (\"Seconda Edizione originale\"; the work first appeared in 1812); scan: https://archive.org/details/imslp-per-la-chitarra-op1-giuliani-mauro. Public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
   "minutes": 18,
   "expertPending": true
 }

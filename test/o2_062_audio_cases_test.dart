@@ -7,9 +7,9 @@
 // Case 1 (one tap, one permission request) is pinned by
 // `ost_263_tek_dokunus_tek_istek_test.dart` and
 // `ost_266_pending_yarisi_test.dart`. Real device behaviour is not proven here.
-// Known limit: Android asks for audio focus only in play+record (practice,
-// latency step). The record-only tuner, room step and note observer get no
-// focus event there; for them only the iOS interruption is tested.
+// Android asks for audio focus only in play+record (practice, latency step).
+// The record-only tuner, room step and note observer are told there by a
+// silenced microphone instead: `o2_062_t1_mic_silenced_test.dart`.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
