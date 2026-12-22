@@ -1,0 +1,131 @@
+name: ios-runner-tests
+
+# O2-114: runs every XCTest of ios/RunnerTests on an iPhone simulator; no other job does.
+# Runs on main, on pull requests into release/**, and on a pull request into main only when its
+# title contains [ios-tests] (macOS runners are few). NOT a required check until it has been green
+# several times (docs/gates/REQUIRED-CHECKS.md). Self-contained on purpose: a release branch gets
+# it by adding this one file. The expected tests are read from the Swift source of the checked-out
+# tree, so a test that does not run, or no test at all, is red.
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main", "release/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  ios-runner-tests:
+    name: ios-runner-tests
+    if: ${{ github.event_name != 'pull_request' || startsWith(github.base_ref, 'release/') || contains(github.event.pull_request.title, '[ios-tests]') }}
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      # Same job-level env as every Flutter job (reason: see the git history of checks.yml).
+      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Pub önbelleği (bu işe ayrı anahtar; restore-keys yok)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-ios-tests-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
+
+      # subosito/flutter-action v2 (SHA ile sabitli)
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+
+      - name: Poz modeli (pinli SHA-256 doğrulamalı)
+        run: tool/fetch_pose_model.sh
+
+      - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
+        if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
+        run: |
+          git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
+
+      - run: flutter pub get --enforce-lockfile
+
+      # A release branch without rust/ has no Rust library to build.
+      - name: Rust araç zinciri (hook derlemesi için, somut sürüm pini)
+        run: |
+          if [ -f rust/rust-toolchain.toml ]; then
+            (cd rust && rustup toolchain install)
+          fi
+
+      - name: Xcode projesini hazırla (derleme yok)
+        run: flutter build ios --config-only --debug --no-codesign --no-pub
+
+      - name: iPhone simülatörünü seç
+        id: simulator
+        run: |
+          udid="$(xcrun simctl list devices available --json | python3 -c '
+          import json, re, sys
+          best = None
+          for runtime, devices in json.load(sys.stdin)["devices"].items():
+              found = re.search(r"SimRuntime\.iOS-(\d+)-(\d+)", runtime)
+              for device in devices if found else []:
+                  if device.get("isAvailable") and "SimDeviceType.iPhone" in device.get("deviceTypeIdentifier", ""):
+                      key = (int(found.group(1)), int(found.group(2)), device["name"])
+                      if best is None or key > best[0]:
+                          best = (key, device["udid"])
+          if best:
+              print(best[1])
+              print(best[0], file=sys.stderr)
+          ')"
+          if [ -z "$udid" ]; then
+            echo "no iPhone simulator on this runner"
+            exit 1
+          fi
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+
+      - name: RunnerTests (XCTest) ve sonuç kapısı — 0 test ya da sonuçsuz = KIRMIZI
+        env:
+          SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: |
+          set -uo pipefail
+          out="$(mktemp -d)"
+          status=0
+          xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug \
+            -destination "id=$SIMULATOR_UDID" -only-testing:RunnerTests -parallel-testing-enabled NO \
+            -resultBundlePath "$out/run.xcresult" || status=$?
+          # A missing or unreadable result leaves an empty file; the check below is then red.
+          xcrun xcresulttool get test-results summary --path "$out/run.xcresult" > "$out/summary.json" || status=1
+          xcrun xcresulttool get test-results tests --path "$out/run.xcresult" > "$out/tests.json" || status=1
+          expected=()
+          while IFS= read -r test_path; do
+            expected+=(--expected "$test_path")
+          done < <(python3 - <<'PY'
+          import pathlib, re
+          owner = None
+          for path in sorted(pathlib.Path("ios/RunnerTests").glob("**/*.swift")):
+              for line in path.read_text(encoding="utf-8").splitlines():
+                  top = re.match(r"(?:(?:final|private|fileprivate|public|internal) )*(class|extension|struct|enum) (\w+)([^{]*)", line)
+                  if top:
+                      kind, name, rest = top.groups()
+                      if kind == "class" and "XCTestCase" in rest:
+                          owner = name
+                      elif not (kind == "extension" and name.endswith("Tests")):
+                          owner = None
+                      else:
+                          owner = name
+                      continue
+                  test = re.match(r"\s*(?:@MainActor )?func (test\w+)\(\)", line)
+                  if test and owner:
+                      print(f"RunnerTests/{owner}/{test.group(1)}")
+          PY
+          )
+          if [ "${#expected[@]}" -eq 0 ]; then
+            echo "no XCTest found in ios/RunnerTests"
+            exit 1
+          fi
+          echo "expected tests: $(( ${#expected[@]} / 2 ))"
+          python3 tools/check_native_xctest_result.py --summary-json "$out/summary.json" \
+            --tests-json "$out/tests.json" "${expected[@]}" || status=1
+          exit "$status"
