@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "This checkpoint gives you a new eight-bar line in first position. It is not played before your try.",
-      "tr": "Bu geçiş sana birinci pozisyonda yeni bir sekiz ölçülük dizi verir. Dizi denemenden önce çalınmaz."
+      "en": "For this checkpoint, choose an eight-bar line in first position that you have not played or heard.",
+      "tr": "Bu geçiş için birinci pozisyonda, çalmadığın ve duymadığın sekiz ölçülük bir dizi seç."
     },
     {
       "en": "The line can be in C, G or D major or A minor, in 4/4 or 3/4. It can use quarters, eighths, half and dotted notes, rests and accidentals.",
@@ -19,8 +19,8 @@
       "tr": "Stratejiyi kullan: 30 saniye tara, bir ölçü say ve durmadan bir kez çal."
     },
     {
-      "en": "Every try uses a new line. Practise at a slower tempo with new lines if you need to; the checkpoint passes at ♩=66.",
-      "tr": "Her denemede dizi yenidir. Gerekirse yeni dizilerle daha yavaş tempoda çalış; geçiş ♩=66'da geçilir."
+      "en": "Use a new line for every try. Practise at a slower tempo with new lines if you need to; the goal is ♩=66.",
+      "tr": "Her denemede yeni bir dizi kullan. Gerekirse yeni dizilerle daha yavaş tempoda çalış; hedef ♩=66."
     },
     {
       "en": "This checkpoint completes the reading module.",
@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Scan the new line for 30 seconds, then play all eight bars once with the click at ♩=66 without stopping.",
-      "tr": "Yeni diziyi 30 saniye tara, sonra sekiz ölçünün tamamını klikle ♩=66'da durmadan bir kez çal."
+      "en": "Scan the new line for 30 seconds, then play all eight bars once at a steady ♩=66 without stopping.",
+      "tr": "Yeni diziyi 30 saniye tara, sonra sekiz ölçünün tamamını sabit ♩=66'da durmadan bir kez çal."
     },
     "tempo": { "open": 66, "target": 66 },
     "pass": { "levelDefault": true }

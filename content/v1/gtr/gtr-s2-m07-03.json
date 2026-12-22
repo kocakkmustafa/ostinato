@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Strum four down strokes per bar with the click: D, Dsus4, D, Dsus2, then A, Asus4, A, A. Change on beat 1.",
-      "tr": "Klikle her ölçüde dört aşağı vuruş yap: D, Dsus4, D, Dsus2, sonra A, Asus4, A, A. Akoru 1. vuruşta değiştir."
+      "en": "Strum four down strokes per bar with a metronome or counting aloud: D, Dsus4, D, Dsus2, then A, Asus4, A, A. Change on beat 1.",
+      "tr": "Metronomla ya da sesli sayarak her ölçüde dört aşağı vuruş yap: D, Dsus4, D, Dsus2, sonra A, Asus4, A, A. Akoru 1. vuruşta değiştir."
     },
     "sequence": "4/4: D | Dsus4 | D | Dsus2 | A | Asus4 | A | A",
     "tempo": { "open": 60, "target": 60 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
     { "en": "Only one finger moved between each chord and its sus chord.", "tr": "Her akorla sus akoru arasında yalnız bir parmak oynadı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

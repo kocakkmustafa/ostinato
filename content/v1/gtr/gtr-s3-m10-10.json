@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the four-bar riff with the accompaniment at ♩=90, all downstrokes. Silence every string at each rest and keep counting.",
-      "tr": "Dört ölçülük riff'i eşlikle ♩=90'da çal, hepsi aşağı pena. Her susta bütün telleri sustur ve saymayı sürdür."
+      "en": "Play the four-bar riff with a metronome or counting aloud at ♩=90, all downstrokes. Silence every string at each rest and keep counting.",
+      "tr": "Dört ölçülük riff'i metronomla ya da sesli sayarak ♩=90'da çal, hepsi aşağı pena. Her susta bütün telleri sustur ve saymayı sürdür."
     },
     "sequence": "4/4: E5 ee qr G5 ee qr | A5 ee qr G5 ee qr | E5 ee qr G5 ee qr | D5 q C5 q E5 q qr",
     "tempo": { "open": 90, "target": 90 },
@@ -58,7 +58,7 @@
     { "en": "No string kept ringing into a rest.", "tr": "Hiçbir tel susun içine taşmadı." },
     { "en": "I kept counting through the rests.", "tr": "Suslarda da saymayı sürdürdüm." },
     { "en": "The chord after each rest came exactly on its beat.", "tr": "Her sustan sonraki akor tam vuruşunda geldi." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

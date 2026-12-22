@@ -10,20 +10,20 @@
   },
   "explanation": [
     {
-      "en": "This checkpoint has two parts. Each part must pass on its own.",
-      "tr": "Bu geçişin iki bölümü var. Her bölüm kendi başına geçmeli."
+      "en": "This checkpoint has two parts. The 10 questions are answered on screen and must be passed; the 6 sung notes are your own check.",
+      "tr": "Bu geçişin iki bölümü var. 10 soru ekranda cevaplanır ve geçilmelidir; söylenen 6 notayı kendin kontrol edersin."
     },
     {
       "en": "Part 1: 10 on-screen questions on high or low and three-note contours.",
       "tr": "1. bölüm: yüksek-alçak ve üç notalık kontur üzerine ekranda 10 soru."
     },
     {
-      "en": "Part 2: sing back 6 single notes in your own octave, within 50 cents.",
-      "tr": "2. bölüm: 6 tek notayı kendi oktavında, 50 cent içinde geri söyle."
+      "en": "Part 2: play 6 single notes and sing each one back in your own octave.",
+      "tr": "2. bölüm: 6 tek nota çal ve her birini kendi oktavında geri söyle."
     },
     {
-      "en": "If you'd rather not sing, part 2 becomes an on-screen 'Same or different?' set.",
-      "tr": "Söylemek istemiyorsan 2. bölüm ekranda bir 'Aynı mı farklı mı?' setine dönüşür."
+      "en": "If you'd rather not sing, leave part 2 out. It does not change the result.",
+      "tr": "Söylemek istemiyorsan 2. bölümü atla. Sonucu değiştirmez."
     }
   ],
   "referenceAudio": {
@@ -43,8 +43,8 @@
       "A5"
     ],
     "task": {
-      "en": "Part 1: answer 10 questions on high or low and contour shape. Part 2: sing back 6 notes in your own octave. If you'd rather not sing, choose the on-screen 'Same or different?' set for part 2.",
-      "tr": "1. bölüm: yüksek-alçak ve kontur biçimi üzerine 10 soruyu cevapla. 2. bölüm: 6 notayı kendi oktavında geri söyle. Söylemek istemiyorsan 2. bölüm için ekrandaki 'Aynı mı farklı mı?' setini seç."
+      "en": "Part 1: answer 10 questions on high or low and contour shape. Part 2: sing back 6 notes in your own octave, or leave this part out if you'd rather not sing.",
+      "tr": "1. bölüm: yüksek-alçak ve kontur biçimi üzerine 10 soruyu cevapla. 2. bölüm: 6 notayı kendi oktavında geri söyle; söylemek istemiyorsan bu bölümü atla."
     },
     "pass": {
       "levelDefault": true

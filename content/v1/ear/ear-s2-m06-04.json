@@ -19,8 +19,8 @@
       "tr": "T8'de üstteki nota yine aynı notadır, yalnız daha yüksek. “Aynısı, ama yukarıda” hissini hedefle."
     },
     {
-      "en": "The app starts low in your range so the top note stays easy. If it is not comfortable, sing the interval downward or skip the task.",
-      "tr": "Uygulama üst nota rahat kalsın diye menzilinin alt tarafından başlar. Rahat değilse aralığı aşağı doğru söyle ya da görevi atla."
+      "en": "Start low in your range so the top note stays easy. If it is not comfortable, sing the interval downward or skip the task.",
+      "tr": "Üst nota rahat kalsın diye menzilinin alt tarafından başla. Rahat değilse aralığı aşağı doğru söyle ya da görevi atla."
     }
   ],
   "referenceAudio": {
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Eight tasks: sing the starting note, then the P5 or P8 above it shown on screen. Sing only where it feels easy. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear each pair and mark P5 or P8.",
-      "tr": "Sekiz görev: başlangıç notasını söyle, sonra ekranda istenen T5 ya da T8 üstünü. Yalnız rahat olduğu yerde söyle. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: her çifti dinler, T5 mi T8 mi olduğunu işaretlersin."
+      "en": "Eight tasks: sing a starting note, then the P5 or P8 above it, in mixed order. Sing only where it feels easy. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear each pair and mark P5 or P8.",
+      "tr": "Sekiz görev: bir başlangıç notası söyle, sonra karışık sırayla onun T5 ya da T8 üstünü. Yalnız rahat olduğu yerde söyle. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: her çifti dinler, T5 mi T8 mi olduğunu işaretlersin."
     },
     "alternative": {
       "drill": { "type": "interval_name", "count": 8, "params": { "intervals": ["P5", "P8"], "direction": "ascending", "cadence": false, "range": "C3-C5" } },

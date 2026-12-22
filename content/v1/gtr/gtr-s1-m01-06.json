@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2"],
     "task": {
-      "en": "The screen names 12 open strings in random order, from E2 to E4. Play each one cleanly, let it ring, then stop it before the next.",
-      "tr": "Ekran Mi2'den Mi4'e kadar rastgele sırayla 12 açık tel gösterir. Her birini temiz çal, çınlamaya bırak, sonrakinden önce sustur."
+      "en": "Choose 12 open strings in mixed order, from E2 to E4. Play each one cleanly, let it ring, then stop it before the next.",
+      "tr": "Mi2'den Mi4'e kadar karışık sırayla 12 açık tel seç. Her birini temiz çal, çınlamaya bırak, sonrakinden önce sustur."
     },
     "pass": { "levelDefault": true }
   },

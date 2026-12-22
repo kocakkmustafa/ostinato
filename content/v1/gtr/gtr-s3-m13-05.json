@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "The app plays bars 9 and 10 of the blues. You play bars 11 and 12, the turnaround, and the loop starts again. Play it four times. Headphones help the microphone hear only your guitar.",
-      "tr": "Uygulama blues'un 9. ve 10. ölçüsünü çalar. Sen 11. ve 12. ölçüyü, yani dönüş cümlesini çalarsın ve döngü yeniden başlar. Dört kez çal. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the turnaround, bars 11 and 12 of the blues, with the click. Play it four times.",
+      "tr": "Blues'un 11. ve 12. ölçüsünü, yani dönüş cümlesini klikle çal. Dört kez çal."
     },
     "sequence": "4/4: A3 G3 F♯3 F3 | E3:q D3:e B2:e G♯2:q E2:q",
     "tempo": {

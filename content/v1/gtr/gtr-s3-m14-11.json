@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 12 bars with the accompaniment at ♩=70: the 4-bar intro with one strum per bar, the loop with four downstrokes, and the 4-bar ending with the cutoff on beat 2. Headphones help the microphone hear only your guitar.",
-      "tr": "12 ölçüyü eşlikle ♩=70'te çal: ölçü başına bir vuruşla 4 ölçülük giriş, dört aşağı vuruşla döngü ve 2. vuruşta kesişli 4 ölçülük bitiş. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the 12 bars with a metronome or counting aloud at ♩=70: the 4-bar intro with one strum per bar, the loop with four downstrokes, and the 4-bar ending with the cutoff on beat 2.",
+      "tr": "12 ölçüyü metronomla ya da sesli sayarak ♩=70'te çal: ölçü başına bir vuruşla 4 ölçülük giriş, dört aşağı vuruşla döngü ve 2. vuruşta kesişli 4 ölçülük bitiş."
     },
     "sequence": "4/4: Em7 w | Cmaj7 w | Em7 w | D h h | G q q q q | D q q q q | Em q q q q | C q q q q | G q q q q | C q q q q | D7 q q q q | G q qr hr",
     "tempo": { "open": 70, "target": 70 },
@@ -52,7 +52,7 @@
     { "en": "The intro sounded different from the loop.", "tr": "Giriş döngüden farklı duyuldu." },
     { "en": "I stopped the strings exactly on beat 2 of the last bar.", "tr": "Son ölçünün 2. vuruşunda telleri tam zamanında durdurdum." },
     { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

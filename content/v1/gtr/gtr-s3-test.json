@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3", "A4"],
     "task": {
-      "en": "Complete five parts. 1 Riff: 16 bars of power chords and palm mute at ♩=100. 2 Pentatonic: A minor pentatonic, two octaves up and down, eighths at ♩=90. 3 Fingerstyle: 16 bars of p-i-m-a with an alternating bass at ♩=66. 4 Blues: 12 bars of shuffle accompaniment, then 12 bars of answers to the app's calls at ♩=90. 5 Harmony: 8 bars with seventh chords at ♩=80, then play a shape with the capo at the fret the screen names.",
-      "tr": "Beş bölümü tamamla. 1 Riff: ♩=100'de 16 ölçü power chord ve palm mute. 2 Pentatonik: La minör pentatonik, iki oktav çıkış-iniş, ♩=90'da sekizlik. 3 Parmak stili: ♩=66'da değişen baslı 16 ölçü p-i-m-a. 4 Blues: ♩=90'da 12 ölçü shuffle eşlik, sonra uygulamanın sorularına 12 ölçü cevap. 5 Armoni: ♩=80'de 7'li akorlu 8 ölçü, sonra ekranın söylediği perdede kapoyla bir şekil çal."
+      "en": "Complete five parts. 1 Riff: 16 bars of power chords and palm mute at ♩=100. 2 Pentatonic: A minor pentatonic, two octaves up and down, eighths at ♩=90. 3 Fingerstyle: 16 bars of p-i-m-a with an alternating bass at ♩=66. 4 Blues: 12 bars of shuffle accompaniment, then 12 bars of pentatonic answers to your own calls at ♩=90. 5 Harmony: 8 bars with seventh chords at ♩=80, then play a shape with the capo at a fret you choose.",
+      "tr": "Beş bölümü tamamla. 1 Riff: ♩=100'de 16 ölçü power chord ve palm mute. 2 Pentatonik: La minör pentatonik, iki oktav çıkış-iniş, ♩=90'da sekizlik. 3 Parmak stili: ♩=66'da değişen baslı 16 ölçü p-i-m-a. 4 Blues: ♩=90'da 12 ölçü shuffle eşlik, sonra kendi sorularına 12 ölçü pentatonik cevap. 5 Armoni: ♩=80'de 7'li akorlu 8 ölçü, sonra seçtiğin perdede kapoyla bir şekil çal."
     },
     "pass": {
       "levelDefault": false,

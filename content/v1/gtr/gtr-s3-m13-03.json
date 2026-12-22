@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the four bars with the click in swung eighths. Start at ♩=70 and move up in steps of 5 to ♩=80.",
-      "tr": "Dört ölçüyü klikle swing'li sekizliklerle çal. ♩=70'ten başla, 5'er adımla ♩=80'e çık."
+      "en": "Play the four bars with a metronome or counting aloud in swung eighths. Start at ♩=70 and move up in steps of 5 to ♩=80.",
+      "tr": "Dört ölçüyü metronomla ya da sesli sayarak swing'li sekizliklerle çal. ♩=70'ten başla, 5'er adımla ♩=80'e çık."
     },
     "sequence": "4/4 swing: A5 A5 A6 A6 A5 A5 A6 A6 | A5 A5 A6 A6 A5 A5 A6 A6 | A5 A5 A6 A6 A5 A5 A6 A6 | A5 A5 A6 A6 A5 A5 A6 A6",
     "tempo": { "open": 70, "target": 80 },

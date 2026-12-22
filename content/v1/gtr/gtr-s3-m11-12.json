@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Part 1: play the two-octave shape up and back once in eighth notes with the click at ♩=90. Part 2: improvise four bars over the backing at ♩=90 using only notes of the shape.",
-      "tr": "1. bölüm: iki oktavlık şekli klikle ♩=90'da sekizliklerle bir kez çıkıp in. 2. bölüm: eşlik üstünde ♩=90'da yalnız şeklin notalarıyla dört ölçü doğaçlama yap."
+      "en": "Part 1: play the two-octave shape up and back once in eighth notes with the click at ♩=90. Part 2: improvise four bars with the click at ♩=90 using only notes of the shape.",
+      "tr": "1. bölüm: iki oktavlık şekli klikle ♩=90'da sekizliklerle bir kez çıkıp in. 2. bölüm: klikle ♩=90'da yalnız şeklin notalarıyla dört ölçü doğaçlama yap."
     },
     "sequence": "A2:e C3:e D3:e E3:e G3:e A3:e C4:e D4:e | E4:e G4:e A4:e C5:e A4:e G4:e E4:e D4:e | C4:e A3:e G3:e E3:e D3:e C3:e A2:q",
     "tempo": { "open": 90, "target": 90 },

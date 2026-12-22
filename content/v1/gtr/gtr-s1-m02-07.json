@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the riff four times along with the accompaniment. Start at ♩=60 and move up in steps of 5 to ♩=70. Headphones help the microphone hear only your guitar.",
-      "tr": "Riff'i eşlikle birlikte dört kez çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the riff four times along with the click. Start at ♩=60 and move up in steps of 5 to ♩=70. Headphones help the microphone hear only your guitar.",
+      "tr": "Riff'i klikle birlikte dört kez çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
     },
     "sequence": "E2 G2 A2 G2 | E2 G2 E2 E2 | E2 G2 A2 G2 | E2 G2 E2 E2 | E2 G2 A2 G2 | E2 G2 E2 E2 | E2 G2 A2 G2 | E2 G2 E2 E2",
     "tempo": { "open": 60, "target": 70 },

@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3", "A4"],
     "task": {
-      "en": "Play the eight bars with the click at ♩=50. On beats 1 and 3, pluck bass and melody together; the app checks both notes. On beats 2 and 4, pluck the melody while the bass rings.",
-      "tr": "Sekiz ölçüyü klikle ♩=50'de çal. 1. ve 3. vuruşta bas ve melodiyi birlikte çek; uygulama iki notayı da kontrol eder. 2. ve 4. vuruşta bas çınlarken melodiyi çek."
+      "en": "Play the eight bars at ♩=50, with a metronome or counting aloud. On beats 1 and 3, pluck bass and melody together and listen for both notes. On beats 2 and 4, pluck the melody while the bass rings.",
+      "tr": "Sekiz ölçüyü ♩=50'de, metronomla ya da sesli sayarak çal. 1. ve 3. vuruşta bas ve melodiyi birlikte çek ve iki notayı da dinle. 2. ve 4. vuruşta bas çınlarken melodiyi çek."
     },
     "sequence": "4/4: A2h+E4q C4q A2h+D4q C4q | E2h+B3q D4q E2h+C4q B3q | A2h+C4q E4q A2h+A3q C4q | E2h+B3q G3q E2h+B3q D4q | D3h+F4q E4q D3h+D4q A3q | A2h+C4q E4q A2h+D4q C4q | E2h+D4q C4q E2h+B3q G3q | A2w+A3w",
     "tempo": { "open": 50, "target": 50 },
@@ -52,7 +52,7 @@
     { "en": "Bass and melody started together on beats 1 and 3.", "tr": "Bas ve melodi 1. ve 3. vuruşta birlikte başladı." },
     { "en": "The bass rang for two full beats.", "tr": "Bas tam iki vuruş boyunca çınladı." },
     { "en": "I can play each voice alone from the staff.", "tr": "Her sesi porteden tek başına çalabiliyorum." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Dizim yavaş tempoda eşit ve net kaldı." }
   ],
   "commonErrors": [
     {

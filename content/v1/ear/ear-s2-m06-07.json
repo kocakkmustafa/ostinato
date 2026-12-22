@@ -10,16 +10,16 @@
   },
   "explanation": [
     {
-      "en": "This checkpoint has two parts, and both must pass: 12 recognition questions and 8 singing tasks.",
-      "tr": "Bu geçişin iki bölümü var ve ikisi de geçilmeli: 12 tanıma sorusu ve 8 söyleme görevi."
+      "en": "This checkpoint has two parts. The 12 questions are answered on screen and must be passed; the 8 singing tasks are your own check.",
+      "tr": "Bu geçişin iki bölümü var. 12 soru ekranda cevaplanır ve geçilmelidir; 8 söyleme görevini kendin kontrol edersin."
     },
     {
       "en": "Recognition mixes all four intervals, going up and down.",
       "tr": "Tanıma bölümü dört aralığı yukarı ve aşağı karışık sorar."
     },
     {
-      "en": "Singing asks for each interval above a starting note, two of each, in your comfortable range.",
-      "tr": "Söyleme bölümü her aralığı bir başlangıç notasının üstünde ister; her birinden iki tane, rahat menzilinde."
+      "en": "For the singing part, sing each interval above a starting note, two of each, in your comfortable range.",
+      "tr": "Söyleme bölümünde her aralığı bir başlangıç notasının üstünde söyle; her birinden iki tane, rahat menzilinde."
     },
     {
       "en": "Warm up with the anchors before you start: do-re, do-mi, do-sol, do to the top do.",
@@ -43,8 +43,8 @@
       "A5"
     ],
     "task": {
-      "en": "Part 1: name 12 intervals (M2, M3, P5, P8, up and down); at least 10 must be correct. Part 2: sing 8 intervals above a starting note, two of each. Sing in your own octave. If a top note is not comfortable, sing that interval downward. If you'd rather not sing, choose the on-screen version: you hear 8 more pairs and name them.",
-      "tr": "1. bölüm: 12 aralığı adlandır (B2, B3, T5, T8, yukarı ve aşağı); en az 10'u doğru olmalı. 2. bölüm: bir başlangıç notasının üstüne 8 aralık söyle, her birinden iki tane. Kendi oktavında söyle. Bir üst nota rahat değilse o aralığı aşağı doğru söyle. Söylemek istemezsen ekrandaki sürümü seç: 8 çift daha dinler ve adlandırırsın."
+      "en": "Part 1: name 12 intervals (M2, M3, P5, P8, up and down); at least 10 must be correct. Part 2, your own check: sing 8 intervals above a starting note, two of each. Sing in your own octave. If a top note is not comfortable, sing that interval downward. If you'd rather not sing, leave part 2 out.",
+      "tr": "1. bölüm: 12 aralığı adlandır (B2, B3, T5, T8, yukarı ve aşağı); en az 10'u doğru olmalı. 2. bölüm, kendi kontrolün: bir başlangıç notasının üstüne 8 aralık söyle, her birinden iki tane. Kendi oktavında söyle. Bir üst nota rahat değilse o aralığı aşağı doğru söyle. Söylemek istemiyorsan 2. bölümü atla."
     },
     "pass": {
       "levelDefault": true,

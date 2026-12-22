@@ -19,8 +19,8 @@
       "tr": "Dikteler, ezgi diktesi dersindeki gibi ilk notası verilmiş üç notalık ezgilerdir."
     },
     {
-      "en": "The sight-singing line is new and moves by step, at ♩=60 with the click.",
-      "tr": "Deşifre satırı yenidir ve basamakla ilerler; ♩=60'ta klikle."
+      "en": "For the sight-singing part, choose a new line that moves by step and sing it at a steady ♩=60.",
+      "tr": "Deşifre bölümü için basamakla ilerleyen yeni bir satır seç ve sabit ♩=60'ta söyle."
     },
     {
       "en": "You can do the parts in separate sessions.",
@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Part 1: answer 6 questions (major or minor triad; key from the signature). Part 2: write 2 three-note dictations. At least 7 of these 8 items must be correct. Part 3: sight-sing one new four-bar line with the click at ♩=60. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear a line and choose which of two staves it matches.",
-      "tr": "1. bölüm: 6 soruyu cevapla (majör mü minör mü üçlü; donanımdan ton). 2. bölüm: üç notalık 2 dikte yaz. Bu 8 maddeden en az 7'si doğru olmalı. 3. bölüm: yeni bir dört ölçülük satırı ♩=60'ta klikle deşifre et. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: bir satır dinler, iki porteden hangisine uyduğunu seçersin."
+      "en": "Part 1: answer 6 questions (major or minor triad; key from the signature). Part 2: write 2 three-note dictations. At least 7 of these 8 items must be correct. Part 3: hear a line and choose which of two staves it matches. Your own check: sing one new four-bar line from sheet music you have at a steady ♩=60, in your own octave.",
+      "tr": "1. bölüm: 6 soruyu cevapla (majör mü minör mü üçlü; donanımdan ton). 2. bölüm: üç notalık 2 dikte yaz. Bu 8 maddeden en az 7'si doğru olmalı. 3. bölüm: bir satır dinle ve iki porteden hangisine uyduğunu seç. Kendi kontrolün: elindeki notalardan yeni bir dört ölçülük satırı sabit ♩=60'ta, kendi oktavında söyle."
     },
     "tempo": { "open": 60, "target": 60 },
     "sections": [
@@ -126,8 +126,8 @@
         "required": false,
         "items": [
           {
-            "en": "I sang one new four-bar line with the click at ♩=60.",
-            "tr": "Yeni bir dört ölçülük satırı klikle ♩=60'ta söyledim."
+            "en": "I sang one new four-bar line at a steady ♩=60.",
+            "tr": "Yeni bir dört ölçülük satırı sabit ♩=60'ta söyledim."
           }
         ],
         "source": "Görev metni, bölüm 3: \"sight-sing one new four-bar line\" (şarkı ölçülmez)."

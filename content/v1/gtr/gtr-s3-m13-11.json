@@ -23,8 +23,8 @@
       "tr": "İki tur arasında boşluk yok. 1. turun son vuruşunda elini 5. perdeye taşı; lead La3'te, 4. tel 7. perdede başlar."
     },
     {
-      "en": "The checkpoint passes at ♩=90. Slower tempos are open for practice.",
-      "tr": "Geçiş ♩=90'da geçilir. Daha yavaş tempolar pratik için açık."
+      "en": "The goal is ♩=90. Slower tempos are open for practice.",
+      "tr": "Hedef ♩=90. Daha yavaş tempolar pratik için açık."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3", "A4"],
     "task": {
-      "en": "Play two choruses with the accompaniment at ♩=90 shuffle: first the boogie accompaniment, then the lead. Slower tempos are open for practice; the checkpoint passes at ♩=90. Headphones help the microphone hear only your guitar.",
-      "tr": "♩=90 shuffle'da eşlikle iki tur çal: önce boogie eşliği, sonra lead'i. Daha yavaş tempolar pratik için açık; geçiş ♩=90'da geçilir. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play two choruses at ♩=90 shuffle, with a metronome or tapping your foot: first the boogie accompaniment, then the lead. Slower tempos are open for practice; the goal is ♩=90.",
+      "tr": "♩=90 shuffle'da, metronomla ya da ayağınla tempo tutarak iki tur çal: önce boogie eşliği, sonra lead'i. Daha yavaş tempolar pratik için açık; hedef ♩=90."
     },
     "sequence": "4/4 swing, chorus 1: A5–A6 | A5–A6 | A5–A6 | A5–A6 | D5–D6 | D5–D6 | A5–A6 | A5–A6 | E5–E6 | D5–D6 | A5–A6 | E5–E6 · chorus 2: A3 C4 D4 E4 | D4 C4 A3 | G3 A3 C4 A3 | A3 | D4 C4 A3 D4 | C4 D4 C4 A3 | A3 C4 E4 D4 | C4 A3 | E4 D4 E4 G4 E4 | D4 C4 D4 | C4 A3 G3 A3 | G3 E3",
     "tempo": { "open": 90, "target": 90 },

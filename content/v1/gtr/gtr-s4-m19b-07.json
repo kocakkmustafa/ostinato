@@ -23,8 +23,8 @@
       "tr": "6. figür bend ve bırakmadır: Re4'ü çal, Mi4'e çek, sonra yeniden çalmadan Re4'e geri bırak."
     },
     {
-      "en": "In the task, 'pb' marks a pre-bend to the note after it, and 'r' a release. The app checks the starting pitch and the ending pitch.",
-      "tr": "Görevde 'pb' kendisinden sonraki notaya ön bend'i, 'r' bırakmayı gösterir. Uygulama başlangıç ve bitiş perdesini kontrol eder."
+      "en": "In the task, 'pb' marks a pre-bend to the note after it, and 'r' a release. Listen to the starting pitch and the ending pitch.",
+      "tr": "Görevde 'pb' kendisinden sonraki notaya ön bend'i, 'r' bırakmayı gösterir. Başlangıç ve bitiş perdesini dinle."
     }
   ],
   "referenceAudio": {

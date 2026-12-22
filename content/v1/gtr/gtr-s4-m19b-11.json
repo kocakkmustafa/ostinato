@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play the line in eighth notes with the click at ♩=70: up box 1, slide into box 2 on string 3, up to D5 and back, slide back into box 1, down to A2. Let the last A2 ring for the whole bar.",
-      "tr": "Diziyi klikle ♩=70'te sekizliklerle çal: 1. kutuda çık, 3. telde 2. kutuya kaydır, Re5'e kadar çık ve dön, 1. kutuya geri kaydır, La2'ye in. Son La2 bütün ölçü boyunca çalsın."
+      "en": "Play the line in eighth notes with a metronome or counting aloud at ♩=70: up box 1, slide into box 2 on string 3, up to D5 and back, slide back into box 1, down to A2. Let the last A2 ring for the whole bar.",
+      "tr": "Diziyi metronomla ya da sesli sayarak ♩=70'te sekizliklerle çal: 1. kutuda çık, 3. telde 2. kutuya kaydır, Re5'e kadar çık ve dön, 1. kutuya geri kaydır, La2'ye in. Son La2 bütün ölçü boyunca çalsın."
     },
     "sequence": "A2 C3 D3 E3 G3 A3 C4 / D4 | E4 G4 A4 C5 D5 C5 A4 G4 | E4 D4 / C4 A3 G3 E3 D3 C3 | A2",
     "tempo": { "open": 70, "target": 70 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I did not stop at the slides.", "tr": "Kaydırmalarda durmadım." },
     { "en": "After each slide my hand was ready in the new box.", "tr": "Her kaydırmadan sonra elim yeni kutuda hazırdı." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Dizim yavaş tempoda eşit ve net kaldı." }
   ],
   "commonErrors": [
     {

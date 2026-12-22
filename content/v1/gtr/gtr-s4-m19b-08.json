@@ -19,8 +19,8 @@
       "tr": "Saniyede yaklaşık 5–6 dalgalık eşit bir nabız hedefle. Düzenli olmak geniş olmaktan önemlidir."
     },
     {
-      "en": "The app shows the speed (waves per second) and the width (cents) of your vibrato. A typical range is 4–7 per second and 20–60 cents; these numbers are information, not a grade.",
-      "tr": "Uygulama vibratonun hızını (saniyedeki dalga) ve genişliğini (cent) gösterir. Tipik aralık saniyede 4–7 ve 20–60 centtir; bu sayılar bilgi içindir, not değildir."
+      "en": "Listen to the speed and the width of your vibrato. A typical range is 4–7 waves per second and 20–60 cents; these numbers are information, not a grade.",
+      "tr": "Vibratonun hızını ve genişliğini dinle. Tipik aralık saniyede 4–7 dalga ve 20–60 centtir; bu sayılar bilgi içindir, not değildir."
     },
     {
       "en": "Let the note sound first, then start the vibrato. Keep the pressure into the fret so the note does not die.",
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Pick each note and hold it for 4 seconds with vibrato; the app counts the time. 1 D4, string 3, fret 7, finger 3. 2 G4, string 2, fret 8, finger 3. 3 A4, string 1, fret 5, finger 1. 4 E4, string 2, fret 5, finger 1.",
-      "tr": "Her notayı penayla çal ve vibratoyla 4 saniye tut; uygulama süreyi sayar. 1 Re4, 3. tel, 7. perde, 3. parmak. 2 Sol4, 2. tel, 8. perde, 3. parmak. 3 La4, 1. tel, 5. perde, 1. parmak. 4 Mi4, 2. tel, 5. perde, 1. parmak."
+      "en": "Pick each note and hold it for about 4 seconds with vibrato. 1 D4, string 3, fret 7, finger 3. 2 G4, string 2, fret 8, finger 3. 3 A4, string 1, fret 5, finger 1. 4 E4, string 2, fret 5, finger 1.",
+      "tr": "Her notayı penayla çal ve vibratoyla yaklaşık 4 saniye tut. 1 Re4, 3. tel, 7. perde, 3. parmak. 2 Sol4, 2. tel, 8. perde, 3. parmak. 3 La4, 1. tel, 5. perde, 1. parmak. 4 Mi4, 2. tel, 5. perde, 1. parmak."
     },
     "sequence": "D4 vib 4 s · G4 vib 4 s · A4 vib 4 s · E4 vib 4 s",
     "pass": {
@@ -57,7 +57,7 @@
     { "en": "The waves were even from start to end.", "tr": "Dalgalar baştan sona eşitti." },
     { "en": "The movement came from my wrist, not from squeezing.", "tr": "Hareket sıkmaktan değil, bileğimden geldi." },
     { "en": "Each note kept sounding for the full 4 seconds.", "tr": "Her nota 4 saniyenin tamamında çalmayı sürdürdü." },
-    { "en": "My vibrato sounded like the reference.", "tr": "Vibratom referans gibi duyuldu." }
+    { "en": "My vibrato stayed even in speed and width.", "tr": "Vibratomun hızı ve genişliği sabit kaldı." }
   ],
   "commonErrors": [
     {

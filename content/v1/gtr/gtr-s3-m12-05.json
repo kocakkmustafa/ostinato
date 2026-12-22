@@ -49,8 +49,8 @@
       "A4"
     ],
     "task": {
-      "en": "Play pinch, i, m, i in quarter notes with the click at ♩=60: two bars of C, then two bars of Am. A slash in the line marks two notes plucked together.",
-      "tr": "Klikle ♩=60'ta dörtlük çimdik, i, m, i çal: iki ölçü C, sonra iki ölçü Am. Dizideki eğik çizgi birlikte çekilen iki notayı gösterir."
+      "en": "Play pinch, i, m, i in quarter notes with a metronome or counting aloud at ♩=60: two bars of C, then two bars of Am. A slash in the line marks two notes plucked together.",
+      "tr": "Metronomla ya da sesli sayarak ♩=60'ta dörtlük çimdik, i, m, i çal: iki ölçü C, sonra iki ölçü Am. Dizideki eğik çizgi birlikte çekilen iki notayı gösterir."
     },
     "sequence": "C3/E4 G3 C4 G3 | C3/E4 G3 C4 G3 | A2/E4 A3 C4 A3 | A2/E4 A3 C4 A3",
     "tempo": {
@@ -77,8 +77,8 @@
       "tr": "Her nota vızıltısız çaldı."
     },
     {
-      "en": "My line matched the reference at the slow tempo.",
-      "tr": "Dizim yavaş tempoda referansla aynıydı."
+      "en": "My line stayed even and clear at the slow tempo.",
+      "tr": "Dizim yavaş tempoda eşit ve net kaldı."
     }
   ],
   "commonErrors": [

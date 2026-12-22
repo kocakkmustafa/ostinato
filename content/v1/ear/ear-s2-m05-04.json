@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Over the drone, sing do-mi-sol-mi-do three times, holding each note about one second. Sing in your own octave. Headphones keep the drone out of the microphone. If you'd rather not sing, choose the on-screen version: you hear one note over the drone and mark whether it is 1, 3 or 5.",
-      "tr": "Dronun üstünde do-mi-sol-mi-do'yu üç kez söyle; her notayı yaklaşık bir saniye tut. Kendi oktavında söyle. Kulaklık dronu mikrofondan uzak tutar. Söylemek istemezsen ekrandaki sürümü seç: dronun üstünde bir nota duyar, 1, 3 ya da 5 olduğunu işaretlersin."
+      "en": "With do held as a drone on an instrument or in an app, sing do-mi-sol-mi-do three times, holding each note about one second. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear one note over the drone and mark whether it is 1, 3 or 5.",
+      "tr": "Do'yu bir çalgıda ya da uygulamada dron olarak tutarken do-mi-sol-mi-do'yu üç kez söyle; her notayı yaklaşık bir saniye tut. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: dronun üstünde bir nota duyar, 1, 3 ya da 5 olduğunu işaretlersin."
     },
     "sequence": "1-3-5-3-1 | 1-3-5-3-1 | 1-3-5-3-1",
     "alternative": {

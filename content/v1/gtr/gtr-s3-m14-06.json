@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play I–V–IV–I in G, then the same in D, then in C, then in A, with the click at ♩=70: 16 bars, four downstrokes per bar. Say the numeral of each chord before you play it.",
-      "tr": "Klikle ♩=70'te I–V–IV–I'yi önce Sol'de, sonra Re'de, sonra Do'da, sonra La'da çal: 16 ölçü, ölçü başına dört aşağı vuruş. Her akoru çalmadan önce sayısını söyle."
+      "en": "Play I–V–IV–I in G, then the same in D, then in C, then in A, with a metronome or counting aloud at ♩=70: 16 bars, four downstrokes per bar. Say the numeral of each chord before you play it.",
+      "tr": "Metronomla ya da sesli sayarak ♩=70'te I–V–IV–I'yi önce Sol'de, sonra Re'de, sonra Do'da, sonra La'da çal: 16 ölçü, ölçü başına dört aşağı vuruş. Her akoru çalmadan önce sayısını söyle."
     },
     "sequence": "4/4: G | D | C | G | D | A | G | D | C | G | F | C | A | E | D | A",
     "tempo": { "open": 70, "target": 70 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I wrote each new key from the numerals before I played it.", "tr": "Her yeni tonu çalmadan önce sayılardan yazdım." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

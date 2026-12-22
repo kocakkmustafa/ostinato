@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2"],
     "task": {
-      "en": "Play each figure twice, 8 slides in all, in your own time. 1 string 1, frets 5→7. 2 string 3, frets 7→9, then G4 at string 2, fret 8. 3 string 4, frets 7→10, then D4 at string 3, fret 7. 4 string 2, frets 8→5, then C4 at string 3, fret 5. The app checks the target note.",
-      "tr": "Her figürü kendi hızında iki kez çal, toplam 8 kaydırma. 1 1. tel, 5→7. perde. 2 3. tel, 7→9. perde, sonra 2. telin 8. perdesinde Sol4. 3 4. tel, 7→10. perde, sonra 3. telin 7. perdesinde Re4. 4 2. tel, 8→5. perde, sonra 3. telin 5. perdesinde Do4. Uygulama hedef notayı kontrol eder."
+      "en": "Play each figure twice, 8 slides in all, in your own time. 1 string 1, frets 5→7. 2 string 3, frets 7→9, then G4 at string 2, fret 8. 3 string 4, frets 7→10, then D4 at string 3, fret 7. 4 string 2, frets 8→5, then C4 at string 3, fret 5. Listen to each target note yourself.",
+      "tr": "Her figürü kendi hızında iki kez çal, toplam 8 kaydırma. 1 1. tel, 5→7. perde. 2 3. tel, 7→9. perde, sonra 2. telin 8. perdesinde Sol4. 3 4. tel, 7→10. perde, sonra 3. telin 7. perdesinde Re4. 4 2. tel, 8→5. perde, sonra 3. telin 5. perdesinde Do4. Her hedef notayı kendin dinle."
     },
     "sequence": "1: A4 / B4 ×2 · 2: D4 / E4 G4 ×2 · 3: A3 / C4 D4 ×2 · 4: G4 / E4 C4 ×2",
     "pass": { "levelDefault": true }
@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "The string kept sounding all the way to the target.", "tr": "Tel hedefe kadar çalmayı sürdürdü." },
     { "en": "My slide stopped on the target fret, not one fret before or after.", "tr": "Kaydırmam bir perde önce ya da sonra değil, hedef perdede durdu." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Dizim yavaş tempoda eşit ve net kaldı." }
   ],
   "commonErrors": [
     {

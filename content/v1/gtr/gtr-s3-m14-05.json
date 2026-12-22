@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 16 bars with the accompaniment at ♩=70, four downstrokes per bar: the four progressions back to back. Headphones help the microphone hear only your guitar.",
-      "tr": "16 ölçüyü eşlikle ♩=70'te, ölçü başına dört aşağı vuruşla çal: dört ilerleme arka arkaya. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the 16 bars with a metronome or counting aloud at ♩=70, four downstrokes per bar: the four progressions back to back.",
+      "tr": "16 ölçüyü metronomla ya da sesli sayarak ♩=70'te, ölçü başına dört aşağı vuruşla çal: dört ilerleme arka arkaya."
     },
     "sequence": "4/4: G | D | Em | C | G | Em | C | D | Em | C | G | D | Am | D | G | G",
     "tempo": { "open": 70, "target": 70 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I can say the Roman numeral of every chord as I play it.", "tr": "Çaldığım her akorun Romen sayısını söyleyebiliyorum." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

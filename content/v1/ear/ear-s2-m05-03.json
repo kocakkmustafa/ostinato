@@ -2,8 +2,8 @@
   "id": "ear-s2-m05-03",
   "title": { "en": "Sing the major scale", "tr": "Majör gamı söyle" },
   "goal": {
-    "en": "Sings the major scale up and down in solfège with the click.",
-    "tr": "Majör gamı klikle birlikte solfejle çıkıp iner."
+    "en": "Sings the major scale up and down in solfège at a steady tempo.",
+    "tr": "Majör gamı sabit tempoda solfejle çıkıp iner."
   },
   "explanation": [
     {
@@ -19,12 +19,12 @@
       "tr": "İnerken yarım sesler do–si ve fa–mi'dir. Açılmaya meyillidirler; küçük tut."
     },
     {
-      "en": "One syllable per click. Breathe before you start and, if needed, once more after the top do.",
-      "tr": "Her klike bir hece. Başlamadan nefes al; gerekirse üstteki do'dan sonra bir kez daha."
+      "en": "One syllable per beat. Breathe before you start and, if needed, once more after the top do.",
+      "tr": "Her vuruşa bir hece. Başlamadan nefes al; gerekirse üstteki do'dan sonra bir kez daha."
     },
     {
-      "en": "The app places the scale inside your comfortable range. If the top notes feel tight, turn back at la.",
-      "tr": "Uygulama gamı rahat menzilinin içine yerleştirir. Üst notalar zorlarsa la'da geri dön."
+      "en": "Place the scale inside your comfortable range. If the top notes feel tight, turn back at la.",
+      "tr": "Gamı rahat menzilinin içine yerleştir. Üst notalar zorlarsa la'da geri dön."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "After the count-in, sing the scale up and down, one syllable per click. Start at ♩=60 and move up in steps of 5 to ♩=70. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear the scale and mark where the half steps fall.",
-      "tr": "Giriş sayımından sonra gamı çık ve in, her klike bir hece. ♩=60'tan başla, 5'er adımla ♩=70'e çık. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: gamı dinler, yarım seslerin yerini işaretlersin."
+      "en": "Count one bar in, then sing the scale up and down, one syllable per beat. Start at ♩=60 and move up in steps of 5 to ♩=70. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear the scale and mark where the half steps fall.",
+      "tr": "Bir ölçü say, sonra gamı çık ve in, her vuruşa bir hece. ♩=60'tan başla, 5'er adımla ♩=70'e çık. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: gamı dinler, yarım seslerin yerini işaretlersin."
     },
     "sequence": "1-2-3-4-5-6-7-8-7-6-5-4-3-2-1",
     "tempo": { "open": 60, "target": 70 },
@@ -55,7 +55,7 @@
   "selfCheck": [
     { "en": "Ti leaned toward the top do.", "tr": "Si, üstteki do'ya doğru yaslandı." },
     { "en": "Fa to mi on the way down stayed small.", "tr": "İnerken fa'dan mi'ye adım küçük kaldı." },
-    { "en": "I stayed with the click to the end.", "tr": "Sonuna kadar klikle birlikte kaldım." }
+    { "en": "I kept a steady beat to the end.", "tr": "Vuruşu sonuna kadar sabit tuttum." }
   ],
   "commonErrors": [
     {

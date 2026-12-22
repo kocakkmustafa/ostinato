@@ -23,8 +23,8 @@
       "tr": "Başparmak ile parmağı küçük bir çimdik gibi birbirine doğru hareket ettir, sonra bırak. İki nota eşit gürlükte olmalı."
     },
     {
-      "en": "Keep the pinch exactly on the click. It is the anchor; the eighths that follow hang from it.",
-      "tr": "Çimdiği tam klikin üstünde tut. O bir çapadır; ardından gelen sekizlikler ona bağlıdır."
+      "en": "Keep the pinch exactly on the beat. It is the anchor; the eighths that follow hang from it.",
+      "tr": "Çimdiği tam vuruşun üstünde tut. O bir çapadır; ardından gelen sekizlikler ona bağlıdır."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "With the click at ♩=60, play two bars of C, one bar of G and one bar of C. Start each bar with a pinch, then continue the p-i-p-m pattern. A slash in the line marks two notes plucked together.",
-      "tr": "Klikle ♩=60'ta iki ölçü C, bir ölçü G ve bir ölçü C çal. Her ölçüye çimdikle başla, sonra p-i-p-m kalıbını sürdür. Dizideki eğik çizgi birlikte çekilen iki notayı gösterir."
+      "en": "At ♩=60, with a metronome or counting aloud, play two bars of C, one bar of G and one bar of C. Start each bar with a pinch, then continue the p-i-p-m pattern. A slash in the line marks two notes plucked together.",
+      "tr": "Metronomla ya da sesli sayarak ♩=60'ta iki ölçü C, bir ölçü G ve bir ölçü C çal. Her ölçüye çimdikle başla, sonra p-i-p-m kalıbını sürdür. Dizideki eğik çizgi birlikte çekilen iki notayı gösterir."
     },
     "sequence": "C3/E4 C4 E3 E4 C3 C4 E3 E4 | C3/E4 C4 E3 E4 C3 C4 E3 E4 | G2/G4 B3 D3 G4 G2 B3 D3 G4 | C3/E4 C4 E3 E4 C3 C4 E3 E4",
     "tempo": { "open": 60, "target": 60 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "Both notes of the pinch started at the same moment.", "tr": "Çimdiğin iki notası aynı anda başladı." },
     { "en": "The pinch fell exactly on beat 1.", "tr": "Çimdik tam 1. vuruşa düştü." },
-    { "en": "My line matched the reference at the slow tempo.", "tr": "Dizim yavaş tempoda referansla aynıydı." }
+    { "en": "My line stayed even and clear at the slow tempo.", "tr": "Dizim yavaş tempoda eşit ve net kaldı." }
   ],
   "commonErrors": [
     {

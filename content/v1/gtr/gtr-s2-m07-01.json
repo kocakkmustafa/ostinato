@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strum E7 four times, then A7 four times. Then pluck the chord string by string; the app checks each string.",
-      "tr": "E7'yi dört kez, sonra A7'yi dört kez tara. Sonra akoru tel tel çek; uygulama her teli kontrol eder."
+      "en": "Strum E7 four times, then A7 four times. Then pluck the chord string by string; listen to each string yourself.",
+      "tr": "E7'yi dört kez, sonra A7'yi dört kez tara. Sonra akoru tel tel çek; her teli kendin dinle."
     },
     "sequence": "E7 E7 E7 E7 | A7 A7 A7 A7",
     "pass": { "levelDefault": true }

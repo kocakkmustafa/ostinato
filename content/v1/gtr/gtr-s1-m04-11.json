@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the loop twice, eight bars, with the accompaniment. Start at ♩=60 and move up in steps of 5 to ♩=70; the checkpoint passes at ♩=70. Headphones help the microphone hear only your guitar.",
-      "tr": "Eşlikle döngüyü iki kez, sekiz ölçü çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık; geçiş ♩=70'te geçilir. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the loop twice, eight bars, with a metronome or counting aloud. Start at ♩=60 and move up in steps of 5 to ♩=70; the goal is ♩=70.",
+      "tr": "Metronomla ya da sesli sayarak döngüyü iki kez, sekiz ölçü çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık; hedef ♩=70."
     },
     "sequence": "4/4: G | D | Em | C | G | D | Em | C",
     "tempo": { "open": 60, "target": 70 },

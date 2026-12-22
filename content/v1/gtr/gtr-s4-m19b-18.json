@@ -11,8 +11,8 @@
       "tr": "Bu geçiş sonraki modülü açar."
     },
     {
-      "en": "The piece has three eight-bar sections over an original backing. Section A (bars 1–8) stays in the 5th-fret box with bends and legato. The chords are Am, F, G, Am, twice.",
-      "tr": "Parça özgün bir eşlik üstünde üç sekiz ölçülük bölümden oluşur. A bölümü (1–8. ölçüler) bend ve legatoyla 5. perde kutusunda kalır. Akorlar iki kez Am, F, G, Am."
+      "en": "The piece has three eight-bar sections. Section A (bars 1–8) stays in the 5th-fret box with bends and legato. The chords are Am, F, G, Am, twice.",
+      "tr": "Parça üç sekiz ölçülük bölümden oluşur. A bölümü (1–8. ölçüler) bend ve legatoyla 5. perde kutusunda kalır. Akorlar iki kez Am, F, G, Am."
     },
     {
       "en": "Section B (bars 9–16) slides into the 7th-fret box on string 3, climbs to D5 and slides back down in bar 15. Bar 16 is a full bar of rest.",
@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3", "A5"],
     "task": {
-      "en": "Play the 24 bars over the backing at ♩=84. Symbols: h hammer-on, p pull-off, / slide, b bend, r release, vib vibrato. Practise slower first if you like; the checkpoint counts at ♩=84.",
-      "tr": "24 ölçüyü ♩=84'te eşlik üstünde çal. Simgeler: h çekiç, p çekme, / kaydırma, b bend, r bırakma, vib vibrato. İstersen önce yavaş çalış; geçiş ♩=84'te sayılır."
+      "en": "Play the 24 bars at ♩=84, with a metronome or tapping your foot. Symbols: h hammer-on, p pull-off, / slide, b bend, r release, vib vibrato. Practise slower first if you like; the goal is ♩=84.",
+      "tr": "24 ölçüyü ♩=84'te, metronomla ya da ayağınla tempo tutarak çal. Simgeler: h çekiç, p çekme, / kaydırma, b bend, r bırakma, vib vibrato. İstersen önce yavaş çalış; hedef ♩=84."
     },
     "sequence": "A3 C4 D4 b E4 | D4 p C4 A3 C4 | G3 h A3 p G3 E3 D3 | E3 G3 A3 | C4 D4 b E4 r D4 | C4 A3 G3 A3 C4 | G4 E4 D4 C4 D4 | C4 A3 | C4 / D4 E4 G4 A4 | G4 b A4 G4 E4 | C5 h D5 p C5 A4 | G4 A4 C5 b D5 r C5 | A4 G4 E4 G4 A4 | G4 b A4 r G4 E4 D4 | E4 / D4 C4 A3 | rest | A4 C5 A4 G4 b A4 | G4 E4 D4 p C4 A3 | G3 h A3 p G3 D3 | E3 G3 A3 C4 D4 b E4 | D4 b E4 r D4 C4 A3 | C4 h D4 p C4 A3 G3 | A3 C4 D4 b E4 r D4 C4 | A3 vib",
     "tempo": { "open": 84, "target": 84 },

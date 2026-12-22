@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Strum D7 four times, then B7 four times, and pluck each string by string. Then change back and forth between B7 and E for 60 seconds. Each change counts when every string of the new chord is heard.",
-      "tr": "D7'yi dört kez, sonra B7'yi dört kez tara ve her birini tel tel çek. Sonra 60 saniye boyunca B7 ile E arasında ileri geri geç. Yeni akorun bütün telleri duyulduğunda geçiş sayılır."
+      "en": "Strum D7 four times, then B7 four times, and pluck each string by string. Then change back and forth between B7 and E for 60 seconds. Count a change yourself when every string of the new chord rings.",
+      "tr": "D7'yi dört kez, sonra B7'yi dört kez tara ve her birini tel tel çek. Sonra 60 saniye boyunca B7 ile E arasında ileri geri geç. Yeni akorun bütün telleri tınladığında geçişi kendin say."
     },
     "sequence": "D7 D7 D7 D7 | B7 B7 B7 B7 | B7 E (60 s)",
     "pass": {

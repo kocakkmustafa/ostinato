@@ -2,8 +2,8 @@
   "id": "gtr-s2-m05-09",
   "title": { "en": "Three chords: G–C–D", "tr": "Üç akor: G–C–D" },
   "goal": {
-    "en": "Plays an 8-bar I–IV–V progression in G with the accompaniment at ♩=70.",
-    "tr": "Sol tonunda 8 ölçülük I–IV–V ilerlemesini eşlikle ♩=70'te çalar."
+    "en": "Plays an 8-bar I–IV–V progression in G at ♩=70.",
+    "tr": "Sol tonunda 8 ölçülük I–IV–V ilerlemesini ♩=70'te çalar."
   },
   "explanation": [
     {
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 8 bars with the accompaniment, four downstrokes per bar. Headphones help the microphone hear only your guitar.",
-      "tr": "8 ölçüyü eşlikle, ölçü başına dört aşağı vuruşla çal. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the 8 bars with a metronome or counting aloud, four downstrokes per bar.",
+      "tr": "8 ölçüyü metronomla ya da sesli sayarak, ölçü başına dört aşağı vuruşla çal."
     },
     "sequence": "4/4: G | C | G | D | G | C | D | G",
     "tempo": { "open": 70, "target": 70 },
@@ -47,7 +47,7 @@
   "selfCheck": [
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
     { "en": "I did not speed up or slow down.", "tr": "Hızlanmadım ya da yavaşlamadım." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

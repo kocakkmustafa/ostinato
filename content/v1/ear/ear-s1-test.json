@@ -7,16 +7,16 @@
   },
   "explanation": [
     {
-      "en": "The test has four parts. Each part must pass on its own; passed parts are kept, so you only redo the rest.",
-      "tr": "Test dört bölümden oluşur. Her bölüm kendi başına geçmeli; geçtiğin bölümler saklanır, yalnız kalanı tekrarlarsın."
+      "en": "The test has four parts. Measured and answered parts must be passed; singing is your own check. Passed parts are kept, so you only redo the rest.",
+      "tr": "Test dört bölümden oluşur. Ölçülen ve cevaplanan bölümler geçilmeli; söylemeyi kendin kontrol edersin. Geçtiğin bölümler saklanır, yalnız kalanı tekrarlarsın."
     },
     {
       "en": "Part 1, pulse: clap 8 beats at ♩=60, 80 and 100, then a four-bar rhythm at ♩=70.",
       "tr": "1. bölüm, vuruş: ♩=60, 80 ve 100'de 8'er vuruş, ardından ♩=70'te dört ölçülük bir ritim alkışla."
     },
     {
-      "en": "Part 2, pitch: 10 on-screen questions on high or low and contours, then sing back 6 notes in your own octave. If you'd rather not sing, choose the on-screen alternative.",
-      "tr": "2. bölüm, perde: yüksek-alçak ve kontur üzerine ekranda 10 soru, ardından 6 notayı kendi oktavında geri söyle. Söylemek istemiyorsan ekrandaki alternatifi seç."
+      "en": "Part 2, pitch: 10 on-screen questions on high or low and contours and an on-screen 'Same or different?' set. You can also sing back 6 notes in your own octave as your own check.",
+      "tr": "2. bölüm, perde: yüksek-alçak ve kontur üzerine ekranda 10 soru ve ekranda bir 'Aynı mı farklı mı?' seti. İstersen kendi kontrolün için 6 notayı kendi oktavında geri söyle."
     },
     {
       "en": "Part 3, rhythm reading: clap 4 new two-bar lines at ♩=70.",
@@ -42,8 +42,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Complete four parts. 1 Pulse: 8 claps each at ♩=60, 80 and 100, plus a four-bar rhythm at ♩=70. 2 Pitch: 10 questions on high or low and contour, plus 6 notes sung back in your own octave, or the on-screen 'Same or different?' set instead. 3 Rhythm reading: 4 new two-bar lines at ♩=70. 4 Note reading: 20 notes from both clefs.",
-      "tr": "Dört bölümü tamamla. 1 Vuruş: ♩=60, 80 ve 100'de 8'er alkış, ardından ♩=70'te dört ölçülük ritim. 2 Perde: yüksek-alçak ve kontur üzerine 10 soru, ardından kendi oktavında geri söylenen 6 nota ya da onun yerine ekranda 'Aynı mı farklı mı?' seti. 3 Ritim okuma: ♩=70'te 4 yeni iki ölçülük satır. 4 Nota okuma: iki anahtardan 20 nota."
+      "en": "Complete four parts. 1 Pulse: 8 claps each at ♩=60, 80 and 100, plus a four-bar rhythm at ♩=70. 2 Pitch: 10 questions on high or low and contour, plus the on-screen 'Same or different?' set; singing 6 notes back is your own check. 3 Rhythm reading: 4 new two-bar lines at ♩=70. 4 Note reading: 20 notes from both clefs.",
+      "tr": "Dört bölümü tamamla. 1 Vuruş: ♩=60, 80 ve 100'de 8'er alkış, ardından ♩=70'te dört ölçülük ritim. 2 Perde: yüksek-alçak ve kontur üzerine 10 soru, ardından ekranda 'Aynı mı farklı mı?' seti; 6 notayı geri söylemek kendi kontrolündür. 3 Ritim okuma: ♩=70'te 4 yeni iki ölçülük satır. 4 Nota okuma: iki anahtardan 20 nota."
     },
     "sections": [
       {

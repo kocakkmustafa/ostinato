@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 16 bars once with the accompaniment. You can practise at a lower tempo first; the checkpoint passes at ♩=80. Headphones help the microphone hear only your guitar.",
-      "tr": "Eşlikle 16 ölçüyü bir kez çal. Önce daha yavaş tempoda çalışabilirsin; geçiş ♩=80'de geçilir. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the 16 bars once with a metronome or counting aloud. You can practise at a lower tempo first; the goal is ♩=80.",
+      "tr": "Metronomla ya da sesli sayarak 16 ölçüyü bir kez çal. Önce daha yavaş tempoda çalışabilirsin; hedef ♩=80."
     },
     "sequence": "4/4: C q e q e e e | Am q e q e e e | F q e q e e e | G q e q e e e | C q e q e e e | Am q e q e e e | Dm q e q e e e | G q e q e e e | F q e q e e e | B♭ q e q e e e | C q e q e e e | Am q e q e e e | Dm q e q e e e | G q e q e e e | C q e q e e e | C w",
     "tempo": { "open": 80, "target": 80 },
