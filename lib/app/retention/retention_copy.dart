@@ -54,6 +54,12 @@ abstract final class RetentionCopy {
     'Kaydedilemedi. Yeniden dene.',
   );
 
+  /// O2-087-T2: told once after a damaged weekly-goal file was set aside.
+  static const UiCopy goalQuarantined = (
+    'Your weekly goal record could not be read, so the goal and streak start again. The damaged file stays on this device.',
+    'Haftalık hedef kaydın okunamadı, bu yüzden hedef ve seri baştan başlıyor. Hasarlı dosya bu cihazda kalır.',
+  );
+
   static const List<UiCopy> all = [
     kicker,
     progress,
@@ -71,5 +77,6 @@ abstract final class RetentionCopy {
     voiceRest,
     voiceRestNote,
     saveFailed,
+    goalQuarantined,
   ];
 }

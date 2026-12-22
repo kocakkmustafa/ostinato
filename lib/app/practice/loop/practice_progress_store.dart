@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show protected, visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 
 import '../../account_data_directory.dart';
@@ -113,14 +113,19 @@ final class V1PracticeRecord {
 }
 
 /// OST-131: one-shot, content-free flag that a progress file was set aside.
-/// Carries no file name, path or content; the course list shows one notice
-/// for it and clears the flag.
+/// Carries no file name, path or content. No screen reads it: a screen asks
+/// its own account's store ([V1ProgressFileState.takeSetAside]).
 abstract final class V1ProgressQuarantineNotice {
   /// The files that were set aside, so that one account's event is never told
   /// to another one (O2-087-T1).
   static final Set<String> _files = {};
 
+  /// O2-087-T2: the same for the files that are not the course's (test parts,
+  /// weekly goal, ear list); only their own store tells it.
+  static final Set<String> _otherFiles = {};
+
   /// True once per quarantine event; clears the flag.
+  @visibleForTesting
   static bool takePending() {
     final pending = _files.isNotEmpty;
     _files.clear();
@@ -128,18 +133,22 @@ abstract final class V1ProgressQuarantineNotice {
   }
 
   @visibleForTesting
-  static void resetForTest() => _files.clear();
+  static void resetForTest() {
+    _files.clear();
+    _otherFiles.clear();
+  }
 }
 
 /// OST-227: one-shot, content-free flag that a progress file written by a
 /// NEWER app was found and left untouched (an int schemaVersion above 1). It is
 /// not damage: this flag is separate from [V1ProgressQuarantineNotice], and no
-/// "damaged" text may be shown for it. No screen reads it yet; a notice text
-/// is OST-270.
+/// "damaged" text may be shown for it. No screen reads it: a screen asks its
+/// own account's store ([V1ProgressFileState.fileIsNewer]).
 abstract final class V1ProgressNewerSchemaNotice {
   static bool _pending = false;
 
   /// True once per detection; clears the flag.
+  @visibleForTesting
   static bool takePending() {
     final pending = _pending;
     _pending = false;
@@ -185,7 +194,8 @@ LoadedProgress<T> _found<T>(
 /// NEWER app (OST-227) is not moved, not read further and not written: the
 /// course starts empty and [V1ProgressNewerSchemaNotice] is raised instead.
 /// An empty file (O2-087) holds nothing to lose: a fresh start, no notice.
-/// [notify] false raises neither notice: for files that are not the course's.
+/// [notify] false raises neither notice: for files that are not the course's;
+/// their own store still tells it ([V1ProgressFileState.takeSetAside]).
 Future<LoadedProgress<T>> loadOrQuarantine<T>(
   File file,
   DateTime Function()? now,
@@ -208,7 +218,10 @@ Future<LoadedProgress<T>> loadOrQuarantine<T>(
     // Same family: invalid structure.
   }
   await _quarantine(file, (now ?? DateTime.now)());
-  if (notify) V1ProgressQuarantineNotice._files.add(file.path);
+  (notify
+          ? V1ProgressQuarantineNotice._files
+          : V1ProgressQuarantineNotice._otherFiles)
+      .add(file.path);
   return _found(<String, T>{}, quarantined: true);
 }
 
@@ -222,9 +235,14 @@ mixin V1ProgressFileState {
   bool get fileIsNewer => _newer;
 
   /// True once after this file was set aside; the app-wide notice is then told.
-  bool takeSetAside() => V1ProgressQuarantineNotice._files.remove(_path);
+  /// Until its own account's screen takes it, the event waits (in memory).
+  bool takeSetAside() =>
+      V1ProgressQuarantineNotice._files.remove(_path) ||
+      V1ProgressQuarantineNotice._otherFiles.remove(_path);
 
-  Future<LoadedProgress<T>> _noted<T>(
+  /// Every read of the store's file goes through here.
+  @protected
+  Future<LoadedProgress<T>> noted<T>(
     File file,
     Future<LoadedProgress<T>> read,
   ) async {
@@ -338,7 +356,7 @@ final class V1PracticeProgressStore
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
   /// OST-227: a newer app's file is left as it is (see [loadOrQuarantine]).
   Future<LoadedProgress<V1PracticeRecord>> _load(File file) =>
-      _noted(file, _read(file));
+      noted(file, _read(file));
 
   Future<LoadedProgress<V1PracticeRecord>> _read(File file) =>
       loadOrQuarantine(file, now, (text) {
@@ -510,7 +528,7 @@ final class V1LessonCheckStore
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
   /// OST-227: a newer app's file is left as it is (see [loadOrQuarantine]).
   Future<LoadedProgress<V1LessonCheck>> _load(File file) =>
-      _noted(file, _read(file));
+      noted(file, _read(file));
 
   Future<LoadedProgress<V1LessonCheck>> _read(File file) =>
       loadOrQuarantine(file, now, (text) {

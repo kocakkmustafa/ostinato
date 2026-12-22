@@ -11836,6 +11836,9 @@
 "cc62f104a105b87a":"İlerlemeyi kopyala",
 "162f0b048402f658":"İlerleme kopyalandı. Saklamak istediğin yere yapıştır.",
 "e4065c4c279201ee":"Kopyalanacak kayıtlı ders ilerlemesi yok.",
-"33aa8683734f39bd":"İlerleme kopyalanamadı. Tekrar dene."
+"33aa8683734f39bd":"İlerleme kopyalanamadı. Tekrar dene.",
+"23f5c671a7c12834":"Zorlandığın kulak alıştırmalarının listesi uygulamanın daha yeni bir sürümü tarafından yazılmış. Bu sürüm listeyi göstermiyor ve yeni sonuçlarını eklemiyor. Bu liste ders ilerlemenden ayrıdır.",
+"d8045a700277bec5":"Zorlandığın kulak alıştırmalarının listesi okunamadı, bu yüzden baştan başlıyor. Hasarlı dosya bu cihazda kalır. Bu liste ders ilerlemenden ayrıdır.",
+"b97f87ce3c5c40da":"Haftalık hedef kaydın okunamadı, bu yüzden hedef ve seri baştan başlıyor. Hasarlı dosya bu cihazda kalır."
 }
 }

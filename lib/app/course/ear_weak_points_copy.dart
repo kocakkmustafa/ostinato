@@ -36,5 +36,25 @@ abstract final class EarWeakPointsCopy {
     'Yeniden çalış: {v0}',
   );
 
-  static const List<UiCopy> all = [title, row, action, note, actionLabel];
+  /// O2-087-T2: the list file was written by a newer version of the app.
+  static const UiCopy listNewerVersion = (
+    'Your list of tricky ear exercises was written by a newer version of the app. This version does not show it and does not add new results to it. The list is separate from your lesson progress.',
+    'Zorlandığın kulak alıştırmalarının listesi uygulamanın daha yeni bir sürümü tarafından yazılmış. Bu sürüm listeyi göstermiyor ve yeni sonuçlarını eklemiyor. Bu liste ders ilerlemenden ayrıdır.',
+  );
+
+  /// O2-087-T2: the list file is damaged (kept, never deleted by the app).
+  static const UiCopy listDamaged = (
+    'Your list of tricky ear exercises could not be read, so it starts again. The damaged file stays on this device. The list is separate from your lesson progress.',
+    'Zorlandığın kulak alıştırmalarının listesi okunamadı, bu yüzden baştan başlıyor. Hasarlı dosya bu cihazda kalır. Bu liste ders ilerlemenden ayrıdır.',
+  );
+
+  static const List<UiCopy> all = [
+    title,
+    row,
+    action,
+    note,
+    actionLabel,
+    listNewerVersion,
+    listDamaged,
+  ];
 }

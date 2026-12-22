@@ -4,6 +4,7 @@
 // written. Older = read in full and kept by the next write.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +19,7 @@ import 'package:ostinato/app/test_flow/test_flow_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 
 import 'support/practice_host.dart';
+import 'support/pump_until.dart';
 
 final _day = DateTime.utc(2026, 12, 22, 9);
 const _lesson = 'ear-s1-test';
@@ -29,7 +31,6 @@ void main() {
     dir = Directory.systemTemp.createTempSync('o2087');
     V1ProgressQuarantineNotice.resetForTest();
     V1ProgressNewerSchemaNotice.resetForTest();
-    TestFlowStore.takeQuarantined();
   });
   tearDown(() => dir.deleteSync(recursive: true));
 
@@ -66,10 +67,11 @@ void main() {
         }
         expect(await progress().load(), isEmpty);
         expect(await checks().load(), isEmpty);
-        expect(await flow().load(_lesson), isEmpty);
+        final parts = flow();
+        expect(await parts.load(_lesson), isEmpty);
         expect(names().where((n) => n.contains('.corrupt-')), isEmpty);
         expect(V1ProgressQuarantineNotice.takePending(), isFalse);
-        expect(TestFlowStore.takeQuarantined(), isFalse);
+        expect(parts.takeSetAside(), isFalse);
         await flow().record(_lesson, 0, passed: true);
         expect((await flow().load(_lesson))[0]!.passed, isTrue);
       });
@@ -100,15 +102,16 @@ void main() {
     for (final MapEntry(key: name, value: bytes) in damaged.entries) {
       test('damaged ($name): bytes kept aside, starts, saves again', () async {
         file(TestFlowStore.fileName).writeAsBytesSync(bytes);
-        expect(await flow().load(_lesson), isEmpty);
+        final parts = flow();
+        expect(await parts.load(_lesson), isEmpty);
         expect(
           file(
             '${TestFlowStore.fileName}.corrupt-2026-12-22',
           ).readAsBytesSync(),
           bytes,
         );
-        expect(TestFlowStore.takeQuarantined(), isTrue);
-        expect(TestFlowStore.takeQuarantined(), isFalse, reason: 'one-shot');
+        expect(parts.takeSetAside(), isTrue);
+        expect(parts.takeSetAside(), isFalse, reason: 'one-shot');
         expect(
           V1ProgressQuarantineNotice.takePending(),
           isFalse,
@@ -124,11 +127,13 @@ void main() {
         ..writeAsStringSync('{"schemaVersion":2,"lessons":"new shape"}');
       final before = f.readAsBytesSync();
       final newer = throwsA(isA<NewerSchemaFile>());
-      await expectLater(flow().load(_lesson), newer);
+      final parts = flow();
+      await expectLater(parts.load(_lesson), newer);
+      expect(parts.fileIsNewer, isTrue);
       await expectLater(flow().record(_lesson, 0, passed: true), newer);
       expect(f.readAsBytesSync(), before);
       expect(names(), [TestFlowStore.fileName]);
-      expect(TestFlowStore.takeQuarantined(), isFalse);
+      expect(parts.takeSetAside(), isFalse);
     });
   });
 
@@ -137,7 +142,9 @@ void main() {
       final f = file(EarWeakPointsStore.fileName)
         ..writeAsStringSync('{"schemaVersion":2,"records":[]}');
       final before = f.readAsBytesSync();
-      expect(await ear().load(), isEmpty);
+      final list = ear();
+      expect(await list.load(), isEmpty);
+      expect((list.fileIsNewer, list.fileIsDamaged), (true, false));
       expect(await recordEar(), isFalse);
       expect(f.readAsBytesSync(), before);
       expect(names(), [EarWeakPointsStore.fileName]);
@@ -146,6 +153,11 @@ void main() {
 
     test('damaged: the bytes are kept aside before the new write', () async {
       file(EarWeakPointsStore.fileName).writeAsStringSync('{ half');
+      final list = ear();
+      expect(await list.load(), isEmpty);
+      expect((list.fileIsNewer, list.fileIsDamaged), (false, true));
+      expect(names(), [EarWeakPointsStore.fileName], reason: 'a read moves no');
+      expect(list.takeSetAside(), isFalse);
       expect(await recordEar(), isTrue);
       expect(
         file(
@@ -153,12 +165,29 @@ void main() {
         ).readAsStringSync(),
         '{ half',
       );
-      expect((await ear().load()).keys, ['ear-s1-m01-01']);
+      expect((await list.load()).keys, ['ear-s1-m01-01']);
+      expect(list.fileIsDamaged, isFalse);
+      expect(list.takeSetAside(), isTrue);
+      expect(ear().takeSetAside(), isFalse);
       expect(V1ProgressQuarantineNotice.takePending(), isFalse);
+    });
+
+    test('cannot be read at all: neither newer nor damaged', () async {
+      Directory('${dir.path}/${EarWeakPointsStore.fileName}').createSync();
+      final f = file(EarWeakPointsStore.fileName);
+      final list = ear();
+      await IOOverrides.runZoned(
+        () => list.load(),
+        createFile: (_) => _Unreadable(f),
+      );
+      expect((list.fileIsNewer, list.fileIsDamaged), (false, false));
     });
 
     test('empty: written without a set-aside copy', () async {
       file(EarWeakPointsStore.fileName).writeAsStringSync('');
+      final list = ear();
+      expect(await list.load(), isEmpty);
+      expect((list.fileIsNewer, list.fileIsDamaged), (false, false));
       expect(await recordEar(), isTrue);
       expect(names(), [EarWeakPointsStore.fileName]);
     });
@@ -204,12 +233,13 @@ void main() {
         practiceHost(
           TestFlowScreen(
             lesson: lesson,
-            store: _Flow(failure),
+            store: failure == null ? flow() : _Flow(failure),
             checks: checks(),
           ),
         ),
       );
-      await t.pumpAndSettle();
+      // The real store reads on the real clock: the test waits by itself.
+      if (failure != null) await t.pumpAndSettle();
     }
 
     testWidgets('newer file: says so and to update, no retry', (t) async {
@@ -224,8 +254,9 @@ void main() {
       t,
     ) async {
       file(TestFlowStore.fileName).writeAsStringSync('{');
-      await t.runAsync(() => flow().load(_lesson));
       await open(t, null);
+      final told = find.text(TestFlowCopy.partsQuarantined.$1);
+      await pumpUntilTrue(t, () => told.evaluate().isNotEmpty, 'the notice');
       expect(find.text(TestFlowCopy.partsQuarantined.$1), findsOneWidget);
       expect(find.byKey(const Key('test-flow-continue')), findsOneWidget);
     });
@@ -243,6 +274,18 @@ PracticeRunSummary _summary() => PracticeRunSummary.of(
   waitUsed: false,
   criteria: const PassCriteria(minAccuracy: .8),
 );
+
+final class _Unreadable extends Fake implements File {
+  _Unreadable(this.file);
+  final File file;
+  @override
+  String get path => file.path;
+  @override
+  Future<bool> exists() async => true;
+  @override
+  Future<Uint8List> readAsBytes() =>
+      Future.error(FileSystemException('read failed', path));
+}
 
 final class _Flow implements TestFlowProgress {
   _Flow(this.failure);

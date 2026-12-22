@@ -10,6 +10,27 @@ import '../../design/widgets.dart';
 import '../../ui_copy.dart';
 import 'ear_review_due.dart';
 
+/// O2-087-T2: what happened to the file behind that card ([copy]: written by a
+/// newer version, or damaged). One live region, read once.
+class EarWeakPointsNotice extends StatelessWidget {
+  const EarWeakPointsNotice({super.key, required this.copy});
+
+  final UiCopy copy;
+
+  @override
+  Widget build(BuildContext context) => GlassCard(
+    child: Semantics(
+      key: const Key('ear-weak-notice'),
+      container: true,
+      liveRegion: true,
+      child: Text(
+        uiText(context, copy),
+        style: hankenText(size: OstinatoType.small, height: 1.45),
+      ),
+    ),
+  );
+}
+
 /// OST-080: the ear course's "Exercises you found tricky" card.
 ///
 /// Pure display of [EarWeakPoint]s the caller already read from the

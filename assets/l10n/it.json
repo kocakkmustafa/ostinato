@@ -2284,6 +2284,9 @@
 "cc62f104a105b87a":"Copia i progressi",
 "162f0b048402f658":"Progressi copiati. Incollali dove vuoi conservarli.",
 "e4065c4c279201ee":"Non ci sono progressi delle lezioni salvati da copiare.",
-"33aa8683734f39bd":"Impossibile copiare i progressi. Riprova."
+"33aa8683734f39bd":"Impossibile copiare i progressi. Riprova.",
+"23f5c671a7c12834":"La tua lista di esercizi per l'orecchio difficili è stata scritta da una versione più recente dell'app. Questa versione non la mostra e non vi aggiunge nuovi risultati. La lista è separata dai tuoi progressi nelle lezioni.",
+"d8045a700277bec5":"Non è stato possibile leggere la tua lista di esercizi per l'orecchio difficili, quindi la lista riparte da zero. Il file danneggiato resta su questo dispositivo. La lista è separata dai tuoi progressi nelle lezioni.",
+"b97f87ce3c5c40da":"Non è stato possibile leggere i dati del tuo obiettivo settimanale, quindi l'obiettivo e la serie ripartono da zero. Il file danneggiato resta su questo dispositivo."
 }
 }

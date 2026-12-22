@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../account_connection.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
 import '../curriculum/v1_lesson.dart';
@@ -80,7 +81,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           _results = r;
           _loadFailed = false;
         });
-        if (TestFlowStore.takeQuarantined()) {
+        if (_takeSetAside()) {
           ScaffoldMessenger.maybeOf(context)?.showSnackBar(
             SnackBar(
               duration: const Duration(seconds: 10),
@@ -96,6 +97,15 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       // endless busy indicator. Nothing is written back.
       if (mounted) setState(() => _loadFailed = true);
     }
+  }
+
+  /// The damaged file is told once, and only to the account it belongs to
+  /// (the signed-in account may have changed while this screen is open).
+  bool _takeSetAside() {
+    final store = widget.store;
+    return store is TestFlowStore &&
+        store.accountUserId == AccountScope.maybeOf(context)?.currentUserId &&
+        store.takeSetAside();
   }
 
   void _retryLoad() {
