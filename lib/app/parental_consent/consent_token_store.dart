@@ -105,9 +105,13 @@ final class ConsentTokenStore implements ConsentTokenStorage {
     // A refusal whose write was cut before the rename: the server has already
     // forgotten it, so this is its last trace.
     final cut = File('${file.path}.tmp');
-    if (await cut.exists() &&
-        (await cut.readAsString()).contains('"denied"')) {
-      return true;
+    try {
+      if (await cut.exists() &&
+          (await cut.readAsString()).contains('"denied"')) {
+        return true;
+      }
+    } on Object {
+      // Unreadable: the finished file decides.
     }
     if (!await file.exists()) return false;
     try {
@@ -125,8 +129,9 @@ final class ConsentTokenStore implements ConsentTokenStorage {
     await pending.writeAsString(
       jsonEncode({
         'schemaVersion': 1,
-        'token': token,
+        // First, so that a cut write still shows it.
         if (denied) 'denied': true,
+        'token': token,
       }),
       flush: true,
     );

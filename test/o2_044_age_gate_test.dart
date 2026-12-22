@@ -155,7 +155,7 @@ void main() {
       }
     });
 
-    test('a reset clock makes no adult a child; a right clock is used', () {
+    test('a reset clock is read as December 2026; a right clock is used', () {
       final right = DateTime(2027, 3, 4);
       expect(ageToday(now: () => right), right);
       final floor = ageToday(now: () => DateTime(1970));
@@ -373,14 +373,40 @@ void main() {
       }
     });
 
+    test('left while the account was made: still reported', () async {
+      final gateway = _Gateway()..state = MotionParentalConsent.approved;
+      var created = 0;
+      final c = ParentalConsentController(
+        gateway: gateway,
+        tokenStore: ConsentTokenStore(directory: root),
+        markBlocked: () async {},
+        locale: 'en',
+        onAccountCreated: () => created++,
+      );
+      await c.load();
+      final making = c.createAccount(
+        email: 'child@example.com',
+        password: 'pw-pw-pw-12',
+        age: MotionAgeDeclaration(
+          birthYear: 2018,
+          birthMonth: 5,
+          countryCode: null,
+          policyVersion: MotionAgePolicy.version,
+        ),
+      );
+      c.dispose();
+      expect(await making, isTrue);
+      expect(created, 1);
+    });
+
     test(
       'a refusal whose write was cut before the rename is not lost',
       () async {
         final tokens = ConsentTokenStore(directory: root);
-        final token = await tokens.readOrCreate();
+        await tokens.readOrCreate();
         File(
           '${root.path}/ostinato.parental_consent_token.v1.json.tmp',
-        ).writeAsStringSync('{"schemaVersion":1,"token":"$token","denied":tr');
+        ).writeAsStringSync('{"schemaVersion":1,"denied":true,"token":"ab');
         final gateway = _Gateway();
         final c = ParentalConsentController(
           gateway: gateway,
@@ -555,6 +581,10 @@ void main() {
           tester,
           () => find.byType(ParentalConsentPage).evaluate().isNotEmpty,
         );
+        final parent = tester.widget<ParentalConsentPage>(
+          find.byType(ParentalConsentPage),
+        );
+        expect(parent.clock, same(ageToday));
       });
     });
 

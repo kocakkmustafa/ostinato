@@ -82,6 +82,7 @@ final class ParentalConsentController extends ChangeNotifier {
     required this.tokenStore,
     required this.markBlocked,
     required this.locale,
+    this.onAccountCreated,
     bool blocked = false,
   }) : _blockedInSession = blocked,
        _markerPending = blocked;
@@ -92,6 +93,9 @@ final class ParentalConsentController extends ChangeNotifier {
   /// Persists the permanent block marker (`AgeGateStore.markBlocked`).
   final Future<void> Function() markBlocked;
   final String locale;
+
+  /// Runs also when the page was left before the answer came.
+  final void Function()? onAccountCreated;
 
   ConsentPhase _phase = ConsentPhase.loading;
   ConsentNotice _notice = ConsentNotice.none;
@@ -302,8 +306,10 @@ final class ParentalConsentController extends ChangeNotifier {
       try {
         await tokenStore.clear();
       } on Object {
-        // Server consumed the token; a leftover file is harmless.
+        // A leftover file gives no approval; it only keeps this device on the
+        // parent path.
       }
+      onAccountCreated?.call();
       _set(ConsentPhase.accountCreated);
       return true;
     } on Object {

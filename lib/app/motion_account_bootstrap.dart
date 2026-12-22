@@ -210,15 +210,13 @@ AccountConnection bindMotionAccountRuntime(
       },
       locale: Localizations.localeOf(context).languageCode,
       blocked: underAgeBlocked,
+      onAccountCreated: () => underThirteenAnswered = false,
     );
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => ParentalConsentPage(controller: controller),
       ),
     );
-    if (controller.phase == ConsentPhase.accountCreated) {
-      underThirteenAnswered = false;
-    }
     controller.dispose();
   }
 
