@@ -4,7 +4,6 @@ import 'package:flutter/widgets.dart';
 import '../audio/audio_input_controller.dart';
 import '../audio/mic_permission_gate.dart';
 import '../audio/practice_audio_root.dart';
-import '../camera_session.dart' show awaitPendingClose, cameraClosingPending;
 import '../tuner/tuner_controller.dart';
 import '../tuner/tunings.dart';
 import 'debug/debug_fake_mic_channel.dart';
@@ -71,24 +70,12 @@ PracticeAudioCaptureAction? practiceCaptureActionFor(BuildContext context) {
 Future<void> startPracticeCapture(
   BuildContext context,
   Future<void> Function(PracticeAudioCaptureAction? action) start,
-) async {
-  // O2-064: a camera that is still open or closing is let go first; the
-  // microphone never starts next to it. A failed close is over too.
-  if (cameraClosingPending) {
-    try {
-      await awaitPendingClose();
-    } on Object {
-      // The camera session keeps its own record of it.
-    }
-    if (!context.mounted) return;
-  }
-  await MicPermissionGate.startAfterPermission(
-    context,
-    start,
-    mint: practiceCaptureActionFor,
-    skip: kFakeMicEnabled,
-  );
-}
+) => MicPermissionGate.startAfterPermission(
+  context,
+  start,
+  mint: practiceCaptureActionFor,
+  skip: kFakeMicEnabled,
+);
 
 /// A tuner controller on the debug fake, or null (production tuner).
 TunerController? debugFakeTunerController(TuningPreset preset) {

@@ -67,7 +67,10 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
       if (widget.listen.busy) await widget.listen.stop();
       final micClosed = await widget.c.microphoneClosed();
       // These were awaits: nothing may have changed meanwhile.
+      final life = WidgetsBinding.instance.lifecycleState;
       if (!mounted ||
+          life == AppLifecycleState.paused ||
+          life == AppLifecycleState.hidden ||
           !widget.c.canEditSettings ||
           widget.busy() ||
           ModalRoute.of(context)?.isCurrent != true) {

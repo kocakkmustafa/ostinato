@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/audio/audio_capture_channel.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/camera_session.dart';
@@ -56,13 +57,15 @@ enum _Where { plain, stage }
 final class _Mirror implements MirrorCamera {
   _Mirror(this.world);
   final _World world;
-  bool live = false;
+  bool live = false, closed = false;
 
   @override
   Future<SurfaceState?> open() async {
     world.opens++;
     if (world.rig.channel.isRunning) world.overlap = true;
+    await world.openGate?.future;
     if (world.failure != null) return world.failure;
+    if (closed) return const CameraUnavailable('camera-busy');
     live = true;
     world.live++;
     return null;
@@ -73,7 +76,8 @@ final class _Mirror implements MirrorCamera {
 
   @override
   Future<void> close() async {
-    world.closes++;
+    if (!closed) world.closes++;
+    closed = true;
     await world.closeGate?.future;
     if (live) world.live--;
     live = false;
@@ -104,7 +108,7 @@ class _World {
   final Rig05f rig;
   final progress = _Progress();
   SurfaceState? failure;
-  Completer<void>? closeGate;
+  Completer<void>? closeGate, openGate;
   int opens = 0, closes = 0, live = 0, tuners = 0;
   bool overlap = false;
   ReferenceListenController? listen;
@@ -303,8 +307,34 @@ Future<void> _end(WidgetTester t, _World w) async {
   w.progress.gate?.complete();
   if (w.closeGate?.isCompleted == false) w.closeGate!.complete();
   await t.pump();
-  expect(w.overlap, isFalse, reason: 'camera and microphone overlapped');
+  expect(w.overlap, isFalse, reason: 'a camera opened next to a microphone');
+  expect(
+    w.rig.channel.isRunning && w.live > 0,
+    isFalse,
+    reason: 'a microphone started next to a camera',
+  );
   await dispose05f(t, w.rig);
+}
+
+/// A native capture whose stop is never confirmed.
+final class _StuckChannel
+    implements AudioCaptureChannel, AudioCaptureCloseControl {
+  final _events = StreamController<RawAudioEvent>.broadcast();
+  @override
+  Stream<RawAudioEvent> get events => _events.stream;
+  @override
+  Future<void> start({required int sampleRate}) async {}
+  @override
+  Future<void> stop() async => throw StateError('native stop failed');
+  @override
+  String? get attemptId => 'stuck-1';
+  @override
+  Future<AudioCaptureCloseState> readCloseState() async =>
+      const AudioCaptureCloseState.clear();
+  @override
+  Future<void> stopAttempt(String attemptId) => stop();
+  @override
+  Future<void> retryStopAttempt(String attemptId) => stop();
 }
 
 final class _SlowPort implements ReferencePlaybackPort {
@@ -532,6 +562,144 @@ void main() {
         await _end(t, w);
       });
 
+      testWidgets('a microphone close the native side never confirmed: no '
+          'camera', (t) async {
+        final w = _World();
+        await _pump(t, w, where);
+        await _reach(t, w, 'count-in');
+        final stuck = AudioInputController(
+          channel: _StuckChannel(),
+          requestMicrophonePermission: () async => PermissionStatus.granted,
+        );
+        // The run is dropped (nothing heard), then another capture's stop is
+        // never confirmed by the native side.
+        await w.rig.controller!.stopForSetup();
+        await t.pump();
+        await stuck.start(sampleRate: 48000);
+        await expectLater(stuck.stop(), throwsA(anything));
+        await t.pump();
+        await t.tap(_button);
+        await t.pumpAndSettle();
+        expect(w.opens, 0);
+        expect(
+          find.text(CameraLessonCopy.rehearsalUnavailable.$1),
+          findsOneWidget,
+        );
+        await t.tap(_back);
+        await t.pumpAndSettle();
+        resetAudioCaptureCoordinatorForTest();
+        await _end(t, w);
+      });
+
+      testWidgets('left while the camera still starts: closed, no error, '
+          'Play is back', (t) async {
+        final w = _World()
+          ..openGate = Completer<void>()
+          ..closeGate = Completer<void>();
+        await _pump(t, w, where);
+        await t.tap(_button);
+        await t.pumpAndSettle();
+        await t.tap(_back);
+        await t.pumpAndSettle();
+        expect(w.closes, 1);
+        expect(t.widget<FilledButton>(_play).onPressed, isNull);
+        w.openGate!.complete();
+        await t.pump();
+        w.closeGate!.complete();
+        await t.pump();
+        await t.pump();
+        expect(t.takeException(), isNull);
+        expect(w.live, 0);
+        expect(t.widget<FilledButton>(_play).onPressed, isNotNull);
+        await _end(t, w);
+      });
+
+      testWidgets('a camera that never lets go: the start fails openly and '
+          'can be tried again', (t) async {
+        final w = _World();
+        await _pump(t, w, where);
+        final camera = Completer<void>();
+        holdCameraUntil(camera.future, () {});
+        await _tapPlay(t);
+        await t.pump(const Duration(seconds: 4));
+        await t.pump();
+        expect(w.rig.channel.attemptId, isNull);
+        expect(w.rig.controller!.phase, PracticePhase.failed);
+        expect(find.byKey(const Key('practice-failure')), findsWidgets);
+        camera.complete();
+        await t.pump();
+        await _reach(t, w, 'playing');
+        await _end(t, w);
+      });
+
+      testWidgets('the mirror left with a hung camera: Play comes back', (
+        t,
+      ) async {
+        final w = _World()..closeGate = Completer<void>();
+        await _pump(t, w, where);
+        await t.tap(_button);
+        await t.pumpAndSettle();
+        await t.tap(_back);
+        await t.pump();
+        await t.pump(mirrorCloseWait);
+        await t.pumpAndSettle();
+        expect(t.widget<FilledButton>(_play).onPressed, isNotNull);
+        await _end(t, w);
+      });
+
+      testWidgets('Continue after a pause waits for a camera too', (t) async {
+        final w = _World();
+        await _pump(t, w, where);
+        await _reach(t, w, 'paused');
+        final before = w.rig.channel.attemptId;
+        final camera = Completer<void>();
+        holdCameraUntil(camera.future, () {});
+        unawaited(w.rig.controller!.resumeAfterBackground());
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 50));
+        expect(w.rig.channel.attemptId, before);
+        expect(w.rig.channel.isRunning, isFalse);
+        await _expectNoCamera(t, w, 'continuing');
+        camera.complete();
+        await t.pump();
+        await t.pump(const Duration(milliseconds: 50));
+        expect(w.rig.channel.isRunning, isTrue);
+        await _end(t, w);
+      });
+
+      testWidgets('the app left with the mirror open: the camera goes', (
+        t,
+      ) async {
+        final w = _World();
+        await _pump(t, w, where);
+        await t.tap(_button);
+        await t.pumpAndSettle();
+        expect(w.live, 1);
+        for (final s in const [
+          AppLifecycleState.inactive,
+          AppLifecycleState.hidden,
+          AppLifecycleState.paused,
+        ]) {
+          t.binding.handleAppLifecycleStateChanged(s);
+        }
+        await t.pump();
+        expect(w.live, 0);
+        for (final s in const [
+          AppLifecycleState.hidden,
+          AppLifecycleState.inactive,
+          AppLifecycleState.resumed,
+        ]) {
+          t.binding.handleAppLifecycleStateChanged(s);
+        }
+        await t.pumpAndSettle();
+        expect(w.live, 1);
+        await t.tap(_back);
+        await t.pumpAndSettle();
+        expect(w.live, 0);
+        await _reach(t, w, 'playing');
+        await _end(t, w);
+      });
+
       testWidgets('Play lets go of a camera another screen still closes', (
         t,
       ) async {
@@ -665,9 +833,12 @@ void main() {
     await _tapPlay(t);
     expect(w.rig.controller!.phase, PracticePhase.idle);
     await _expectNoCamera(t, w, 'reference stopping before the run');
+    expect(w.rig.channel.attemptId, isNull);
     port.gate.complete();
     await t.pump();
     await t.pump();
+    await t.pump(const Duration(milliseconds: 50));
+    expect(w.rig.channel.attemptId, isNotNull, reason: 'the run then starts');
     await _end(t, w);
   });
 

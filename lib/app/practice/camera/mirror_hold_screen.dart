@@ -251,10 +251,14 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
   }
 }
 
+/// How long the opener waits for one camera close.
+const Duration mirrorCloseWait = Duration(seconds: 3);
+
 /// Opens [MirrorHoldScreen]; the hand lesson's entry point. Completes when the
 /// route has closed AND its camera is released (O2-064: the caller may start
-/// the microphone only then). A close that fails is over too: the camera
-/// session keeps its own record of it.
+/// the microphone only then). The wait ends when a close fails or hangs: the
+/// camera session keeps its own record of it, and a microphone start checks
+/// that record itself.
 Future<void> openMirrorHold(
   BuildContext context, {
   required String title,
@@ -280,7 +284,12 @@ Future<void> openMirrorHold(
       ),
     ),
   );
-  for (final closing in closes) {
-    await closing.then<void>((_) {}, onError: (Object _, StackTrace _) {});
+  // By index: a camera left while it opens adds its close a second time.
+  for (var i = 0; i < closes.length; i++) {
+    try {
+      await closes[i].timeout(mirrorCloseWait);
+    } on Object {
+      // Failed or hung: see above.
+    }
   }
 }

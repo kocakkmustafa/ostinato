@@ -106,12 +106,10 @@ class PracticeLoopScreen extends StatefulWidget {
   /// counters. False (the default) leaves the old strip exactly as it is.
   final bool listeningOff;
 
-  /// OST-UX-05b: called once with the session controller (the stage reads
-  /// the run state and the beat from it). Default null = nothing happens.
+  /// OST-UX-05b: called once with the session controller (the stage reads it).
   final void Function(PracticeSessionController controller)? onController;
 
-  /// OST-UX-05b: a reference-listen controller owned by the caller, shared
-  /// with the stage's shelf; null = the screen owns its own (as before).
+  /// OST-UX-05b: the caller's own controller (the stage's shelf); null = ours.
   final ReferenceListenController? listenController;
 
   final V1Lesson lesson;
@@ -140,8 +138,7 @@ class PracticeLoopScreen extends StatefulWidget {
   final bool listenTryFixRepeat;
 
   /// OST-P0-07: the ghost-screen switch and fading guides (release policy
-  /// flag, default closed). False = no new widget, no new text; every guide
-  /// is drawn as before.
+  /// flag, default closed). False = every guide is drawn as before.
   final bool ghostScreen;
 
   /// OST-UX-05g2: the stage's chosen help level (null = off, the screen is
@@ -314,8 +311,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   Future<void> _openSetup(SetupStep start) async {
     if (_c.running || _mirrorOpening) return;
-    final open = widget.openSetup;
-    await (open?.call(context, start) ??
+    await (widget.openSetup?.call(context, start) ??
         openSetupWizard(context, start: start, store: _setup));
     if (mounted) await _loadProfile();
   }
@@ -332,7 +328,11 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       _resultShownFor = summary;
       _resultDue = true;
       unawaited(
-        _showResult().whenComplete(() => _settle(() => _resultDue = false)),
+        _showResult().whenComplete(() {
+          if (identical(_resultShownFor, summary)) {
+            _settle(() => _resultDue = false);
+          }
+        }),
       );
     }
     setState(() {});

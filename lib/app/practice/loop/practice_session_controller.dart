@@ -1010,15 +1010,10 @@ final class PracticeSessionController extends ChangeNotifier {
   }
 
   /// O2-064: waits until the microphone, this run's or any other owner's, has
-  /// closed. False = a close that was not confirmed (no camera then).
+  /// closed. False = still open or not confirmed closed (no camera then).
   Future<bool> microphoneClosed() async {
-    try {
-      await _lastClose;
-      await awaitPendingAudioClose();
-      return true;
-    } on Object {
-      return false;
-    }
+    await _lastClose; // never throws; the coordinator knows a failed close
+    return awaitCaptureClosed();
   }
 
   Future<void>? _lastClose;

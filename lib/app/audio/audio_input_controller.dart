@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import '../camera_session.dart' show awaitPendingClose, cameraClosingPending;
 import 'audio_capture_channel.dart';
 import 'audio_continuity.dart';
 import 'audio_route_state.dart';
@@ -45,13 +46,27 @@ final class _AudioCloseLatch {
 @visibleForTesting
 void noteAudioClosing(Future<void> closing) => _closingAudio = closing;
 
-/// Waits for a native capture close under way; throws when it failed.
+@visibleForTesting
 Future<void> awaitPendingAudioClose() async {
   final closing = _closingAudio;
   if (closing != null) {
     await closing;
     if (identical(_closingAudio, closing)) _closingAudio = null;
   }
+}
+
+/// O2-064: waits for a capture close under way, whoever owns it. True only
+/// when no capture is left and its close was confirmed: a camera may open.
+Future<bool> awaitCaptureClosed() async {
+  try {
+    await _audioOwner?._stopInFlight;
+    await awaitPendingAudioClose();
+  } on Object {
+    return false;
+  }
+  return _audioCloseLatch == null &&
+      _audioOwner == null &&
+      _audioCandidate == null;
 }
 
 @visibleForTesting
@@ -479,6 +494,15 @@ final class AudioInputController implements AudioSource {
         await previous.stop();
       }
       await awaitPendingAudioClose();
+      // O2-064: never next to a camera. One that is open or closing is waited
+      // for; one that does not let go fails this start, which can be retried.
+      if (cameraClosingPending) {
+        try {
+          await awaitPendingClose().timeout(_nativeCallTimeout);
+        } on Object {
+          throw PlatformException(code: 'camera_close_unconfirmed');
+        }
+      }
       if (!_current(epoch)) return;
       if (_audioCloseLatch != null) {
         throw PlatformException(code: 'capture_close_unconfirmed');
