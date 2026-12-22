@@ -41,6 +41,9 @@
       "en": "Play with the left hand, fingers 5-3-1-3, at ♩=60: C3 E3 G3 E3 | F3 A3 C4 A3 | G3 B3 D4 B3 | C3 E3 G3 E3. Press the pedal after the first C3. At each new bar: play the bass note, lift the pedal, press it again. Lift it at the end. The microphone checks the notes and their timing. Then tick the pedal checklist.",
       "tr": "Sol elle, 5-3-1-3 parmaklarıyla ♩=60'ta çal: Do3 Mi3 Sol3 Mi3 | Fa3 La3 Do4 La3 | Sol3 Si3 Re4 Si3 | Do3 Mi3 Sol3 Mi3. İlk Do3'ten sonra pedala bas. Her yeni ölçüde: bas notasını çal, pedalı kaldır, yeniden bas. Sonda kaldır. Mikrofon notaları ve zamanlamalarını kontrol eder. Sonra pedal kontrol listesini işaretle."
     },
+    "hands": {
+      "left": "4/4: C3_ E3_ G3_ E3_ | F3_ A3_ C4_ A3_ | G3_ B3_ D4_ B3_ | C3_ E3_ G3_ E3_"
+    },
     "sequence": "4/4: C3 E3 G3 E3 | F3 A3 C4 A3 | G3 B3 D4 B3 | C3 E3 G3 E3",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

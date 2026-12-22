@@ -41,6 +41,9 @@
       "en": "Play each chord for two bars with the click at ♩=60: up in quarters, then down, the root for two beats. Dm7: D4 F4 A4 C5, A4 F4 D4. G7: G3 B3 D4 F4, D4 B3 G3. C7: C4 E4 G4 B♭4, G4 E4 C4.",
       "tr": "Her akoru ♩=60'ta klikle iki ölçü çal: dörtlüklerle çık, sonra in, kök iki vuruş. Dm7: Re4 Fa4 La4 Do5, La4 Fa4 Re4. G7: Sol3 Si3 Re4 Fa4, Re4 Si3 Sol3. C7: Do4 Mi4 Sol4 Si♭4, Sol4 Mi4 Do4."
     },
+    "hands": {
+      "right": "4/4: D4 F4 A4 C5 | A4 F4 D4:h | G3 B3 D4 F4 | D4 B3 G3:h | C4 E4 G4 Bb4 | G4 E4 C4:h"
+    },
     "sequence": "4/4: D4 F4 A4 C5 | A4 F4 D4:h | G3 B3 D4 F4 | D4 B3 G3:h | C4 E4 G4 Bb4 | G4 E4 C4:h",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

@@ -37,6 +37,9 @@
       "en": "Bars 1–2: clap with the click: quarter, quarter, half, then a whole note. Bars 3–4: play C4 with right-hand finger 1: half, quarter, quarter, then a whole note. Release the key when its count ends.",
       "tr": "1–2. ölçüler: klikle alkışla: dörtlük, dörtlük, ikilik, sonra birlik. 3–4. ölçüler: sağ elin 1. parmağıyla Do4 çal: ikilik, dörtlük, dörtlük, sonra birlik. Sayımı bitince tuşu bırak."
     },
+    "hands": {
+      "right": "4/4: wr | wr | C4:h C4:q C4:q | C4:w"
+    },
     "sequence": "4/4: q q h | w | C4:h C4:q C4:q | C4:w",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

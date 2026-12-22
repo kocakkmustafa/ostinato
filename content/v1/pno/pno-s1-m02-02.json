@@ -51,6 +51,9 @@
       "en": "Play the two bars with the click at ♩=60, fingers 3-4-5-4 | 3-2-1. Hold the last C4 for two beats.",
       "tr": "İki ölçüyü klikle ♩=60'ta çal, parmaklar 3-4-5-4 | 3-2-1. Son Do4'ü iki vuruş tut."
     },
+    "hands": {
+      "right": "E4 F4 G4 F4 | E4 D4 C4:h"
+    },
     "sequence": "E4 F4 G4 F4 | E4 D4 C4:h",
     "tempo": {
       "open": 60,

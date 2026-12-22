@@ -56,6 +56,9 @@
       "en": "First practise the new join alone: B2 C3 D3 E3 with 2-1-4-3, ten times. Then play C2 up to C4 and back down, twice, one note per beat at ♩=60.",
       "tr": "Önce yeni birleşmeyi tek başına çalış: Si2 Do3 Re3 Mi3, 2-1-4-3 ile on kez. Sonra Do2'den Do4'e çık ve geri in, iki kez, ♩=60'ta vuruş başına bir nota."
     },
+    "hands": {
+      "left": "C2 D2 E2 F2 | G2 A2 B2 C3 | D3 E3 F3 G3 | A3 B3 C4 B3 | A3 G3 F3 E3 | D3 C3 B2 A2 | G2 F2 E2 D2 | C2:w | ×2"
+    },
     "sequence": "C2 D2 E2 F2 | G2 A2 B2 C3 | D3 E3 F3 G3 | A3 B3 C4 B3 | A3 G3 F3 E3 | D3 C3 B2 A2 | G2 F2 E2 D2 | C2:w | ×2",
     "tempo": {
       "open": 60,

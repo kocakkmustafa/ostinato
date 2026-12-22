@@ -51,6 +51,9 @@
       "en": "Left hand alone. Play one chord per bar and hold it for four beats: C, F, G7, C. Move only the fingers that change. Count a slow, steady beat; there is no target tempo.",
       "tr": "Sol el ayrı. Ölçü başına bir akor çal ve dört vuruş tut: C, F, G7, C. Yalnız değişen parmakları kıpırdat. Yavaş ve düzenli say; hedef tempo yok."
     },
+    "hands": {
+      "left": "4/4: C3/E3/G3:w | C3/F3/A3:w | B2/F3/G3:w | C3/E3/G3:w"
+    },
     "sequence": "4/4: C3/E3/G3:w | C3/F3/A3:w | B2/F3/G3:w | C3/E3/G3:w",
     "pass": {
       "levelDefault": true

@@ -41,6 +41,10 @@
       "en": "Play the 8-bar piece in 3/4 at ♩=70. Left hand on beat 1: C3, G2, A2, F2, C3, F2, G2, C3. Right hand on beats 2 and 3: E4 G4 | D4 (two beats) | C4 E4 | F4 (two beats) | E4 G4 | A4 F4 | D4 B3 | C4 (two beats). Change the pedal just after each bass note. The microphone checks the notes and their timing. Then tick the pedal checklist.",
       "tr": "8 ölçülük parçayı 3/4'te ♩=70'te çal. 1. vuruşta sol el: Do3, Sol2, La2, Fa2, Do3, Fa2, Sol2, Do3. 2. ve 3. vuruşlarda sağ el: Mi4 Sol4 | Re4 (iki vuruş) | Do4 Mi4 | Fa4 (iki vuruş) | Mi4 Sol4 | La4 Fa4 | Re4 Si3 | Do4 (iki vuruş). Pedalı her bas notasından hemen sonra değiştir. Mikrofon notaları ve zamanlamalarını kontrol eder. Sonra pedal kontrol listesini işaretle."
     },
+    "hands": {
+      "right": "3/4: qr E4_ G4_ | qr D4_:h | qr C4_ E4_ | qr F4_:h | qr E4_ G4_ | qr A4_ F4_ | qr D4_ B3_ | qr C4_:h",
+      "left": "3/4: C3_e hr | G2_e hr | A2_e hr | F2_e hr | C3_e hr | F2_e hr | G2_e hr | C3_e hr"
+    },
     "sequence": "3/4: C3 E4 G4 | G2 D4:h | A2 C4 E4 | F2 F4:h | C3 E4 G4 | F2 A4 F4 | G2 D4 B3 | C3 C4:h",
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }

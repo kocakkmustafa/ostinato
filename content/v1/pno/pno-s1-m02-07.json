@@ -52,6 +52,9 @@
       "en": "Play the pattern twice and hold the last C4 for four beats. Start at ♩=60 and move up in steps of 5 to ♩=80.",
       "tr": "Kalıbı iki kez çal ve son Do4'ü dört vuruş tut. ♩=60'tan başla, 5'er adımla ♩=80'e çık."
     },
+    "hands": {
+      "right": "C4 D4 E4 F4 | G4 F4 E4 D4 | C4 D4 E4 F4 | G4 F4 E4 D4 | C4:w"
+    },
     "sequence": "C4 D4 E4 F4 | G4 F4 E4 D4 | C4 D4 E4 F4 | G4 F4 E4 D4 | C4:w",
     "tempo": {
       "open": 60,

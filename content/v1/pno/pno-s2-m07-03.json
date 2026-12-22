@@ -51,6 +51,9 @@
       "en": "Right hand, fingers 1-3-5. Play C four times, F four times, G four times, then hold C for four beats. Count a slow, steady beat; there is no target tempo. Lift the hand slightly between chords.",
       "tr": "Sağ el, 1-3-5. parmaklar. C'yi dört kez, F'yi dört kez, G'yi dört kez çal, sonra C'yi dört vuruş tut. Yavaş ve düzenli say; hedef tempo yok. Akorlar arasında eli hafifçe kaldır."
     },
+    "hands": {
+      "right": "4/4: C4/E4/G4:q C4/E4/G4:q C4/E4/G4:q C4/E4/G4:q | F4/A4/C5:q F4/A4/C5:q F4/A4/C5:q F4/A4/C5:q | G4/B4/D5:q G4/B4/D5:q G4/B4/D5:q G4/B4/D5:q | C4/E4/G4:w"
+    },
     "sequence": "4/4: C4/E4/G4:q C4/E4/G4:q C4/E4/G4:q C4/E4/G4:q | F4/A4/C5:q F4/A4/C5:q F4/A4/C5:q F4/A4/C5:q | G4/B4/D5:q G4/B4/D5:q G4/B4/D5:q G4/B4/D5:q | C4/E4/G4:w",
     "pass": {
       "levelDefault": true

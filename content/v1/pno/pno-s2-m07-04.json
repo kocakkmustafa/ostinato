@@ -51,6 +51,9 @@
       "en": "Right hand, fingers 1-3-5. Part 1, measured: play each triad broken, root-third-fifth, and hold the fifth for two beats: C, Am, F, G. Part 2, experimental: play the same four triads blocked, one per bar, held for four beats. Take your own steady tempo.",
       "tr": "Sağ el, 1-3-5. parmaklar. 1. bölüm, ölçülür: her üçlüyü kök-üçlü-beşli kırık çal, beşliyi iki vuruş tut: C, Am, F, G. 2. bölüm, deneysel: aynı dört üçlüyü ölçü başına bir tane, dört vuruş tutarak blok çal. Kendi düzenli temponu seç."
     },
+    "hands": {
+      "right": "4/4: C4 E4 G4:h | A4 C5 E5:h | F4 A4 C5:h | G4 B4 D5:h"
+    },
     "sequence": "4/4: C4 E4 G4:h | A4 C5 E5:h | F4 A4 C5:h | G4 B4 D5:h",
     "pass": {
       "levelDefault": true
