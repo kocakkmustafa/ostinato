@@ -10,6 +10,7 @@ run_gates bunu "kanıt bekliyor" diye ayrı gösterir ve "tüm kapılar yeşil" 
 
 Gizlilik (herkese açık depo): çıktı değer YANKILAMAZ (yalnız kural nedeni ve sabit adlar); mutlak yol, ev dizini,
 dosya URL'si, makine/kullanıcı adı görülürse KIRMIZI; meta.json'da cihaz yalnız model + işletim sistemi sürümü.
+E-posta adresi ve cihaz tanıtıcısı (UDID) da kırmızıdır; klasörde bu iki dosyadan başkası bulunamaz.
 Desenler PARÇALARDAN kurulur (kapı kendini yakalamasın; bkz. tools/check_licenses.py local_path_leaks).
 """
 import argparse
@@ -25,6 +26,7 @@ from pathlib import Path
 # production_main_boot_test. Yeni integration_test dosyası buraya eklenmeden yeşil sayılmaz
 # (test_check_integration_result.py dizin ↔ liste eşitliğini denetler).
 EXPECTED_SUITES = (
+    "integration_test/first_lesson_journey_test.dart",
     "integration_test/guitar_course_smoke_test.dart",
     "integration_test/production_main_boot_test.dart",
 )
@@ -40,6 +42,10 @@ FUTURE_SLACK = timedelta(minutes=10)
 # Yeni cihaz ailesi gerekirse buraya eklenir (kırmızı ileti bunu söyler).
 DEVICE_MODEL_PREFIXES = ("Pixel", "Galaxy", "iPhone", "iPad", "SM-", "Redmi", "Xiaomi", "OnePlus", "Samsung",
                          "Huawei", "Oppo", "Vivo", "Moto", "Nokia", "Xperia", "Realme", "Honor", "Fairphone")
+# Marka/aileden sonra gelebilen harfli sözcükler. Başka sözcük (kişi adı) KIRMIZI; yeni resmî model adı buraya eklenir.
+DEVICE_MODEL_WORDS = frozenset(("pro", "max", "plus", "mini", "air", "ultra", "se", "fe", "lite", "note", "tab", "fold",
+                                "flip", "edge", "power", "play", "galaxy", "redmi", "neo", "nord", "xl", "generation", "inch",
+                                "a", "e", "g", "x", "z", "xr", "xs", "ii", "iii", "iv", "v", "vi", "vii"))
 RESULT_FILE = "result.jsonl"
 META_FILE = "meta.json"
 DEFAULT_EVIDENCE_ROOT = Path(__file__).resolve().parent.parent / "docs" / "evidence" / "integration"
@@ -58,6 +64,8 @@ _ABS_RE = re.compile("|".join((
     "%%2[fF](?i:%s)%%2[fF]" % _HOME_NAMES,              # yüzde-kodlu ev yolu
     "／(?i:%s)／" % _HOME_NAMES,                         # tam genişlikli bölülü ev yolu
 )))
+_PERSONAL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<![0-9A-Fa-f])[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16}(?![0-9A-Fa-f])")
+_IGNORED_FILES = frozenset((".DS_Store",))
 _GENERIC_NAMES = frozenset(("root", "runner", "admin", "localhost", "ubuntu", "github", "docker"))
 _SHA_RE = re.compile(r"[0-9a-f]{40}")
 _PROTOCOL_RE = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")  # üç parça, yalnız ASCII rakam
@@ -115,16 +123,19 @@ def _machine_name_re():
     return re.compile("|".join(r"[/\\-]%s[/\\-]" % re.escape(n) for n in sorted(names)), re.IGNORECASE)
 
 
-def _privacy_errors(events, meta):
+def privacy_errors(events, meta):
     errors = []
     name_re = _machine_name_re()
     for label, node in (("olay", events), ("meta", meta)):
         items = node if (label == "olay" and isinstance(node, list)) else [node]
-        path_hits, name_hits, first = 0, 0, None
+        path_hits, name_hits, personal_hits, first = 0, 0, 0, None
         for index, item in enumerate(items):
             for text in _strings(item):
                 if _ABS_RE.search(text):
                     path_hits += 1
+                    first = index if first is None else first
+                if _PERSONAL_RE.search(text):
+                    personal_hits += 1
                     first = index if first is None else first
                 if name_re is not None and name_re.search(text):
                     name_hits += 1
@@ -133,6 +144,8 @@ def _privacy_errors(events, meta):
         if path_hits:
             errors.append(f"gizlilik: mutlak yol, ev dizini ya da dosya URL'si görüldü ({where}; {path_hits} yer) "
                           "— sonuç yazılmadan önce --sanitize ile depo-göreli yapılmalı")
+        if personal_hits:
+            errors.append(f"gizlilik: e-posta adresi ya da cihaz tanıtıcısı (UDID) görüldü ({where}; {personal_hits} yer)")
         if name_hits:
             errors.append(f"gizlilik: makine ya da kullanıcı adı yol parçası olarak görüldü ({where}; {name_hits} yer)")
     return errors
@@ -166,6 +179,12 @@ def _model_errors(value):
     if not errors and not value.startswith(DEVICE_MODEL_PREFIXES):
         errors.append("meta device.model bilinen cihaz marka/ailesiyle başlamıyor (kişi adı ya da seri no sızıntısını "
                       "önlemek için izin listesi: DEVICE_MODEL_PREFIXES; yeni aile denetleyiciye eklenir)")
+    elif not errors:
+        family = max((p for p in DEVICE_MODEL_PREFIXES if value.startswith(p)), key=len)
+        for word in re.split(r"[ ._()+,-]+", value[len(family):]):
+            if word and word.lower() not in DEVICE_MODEL_WORDS and not (len(word) <= 8 and re.search(r"[0-9]", word)):
+                return ["meta device.model resmî model adı değil (tanınmayan sözcük; kişi adı ya da seri no olabilir; "
+                        "izin listesi: DEVICE_MODEL_WORDS)"]
     return errors
 
 
@@ -247,7 +266,7 @@ def _stream_errors(events, expected):
 
     finals = [e for e in events if e.get("type") == "done"]
     if len(finals) != 1:
-        errors.append("tam olarak bir done olayı olmalı")
+        errors.append("tam olarak bir done olayı olmalı" + ("" if finals else " (yok: koşu yarıda kalmış ya da dosya kesilmiş)"))
     elif events[-1] is not finals[0]:
         errors.append("done olayı akışın son olayı olmalı")
     if finals and finals[-1].get("success") is not True:
@@ -355,7 +374,7 @@ def validate_results(events, meta, expected=EXPECTED_SUITES, expect_commit=None)
     """Kural nedenlerinin listesi; boş liste = yeşil. Hiçbir ileti gözlenen değeri yankılamaz."""
     errors = _expected_errors(expected)
     errors += meta_errors(meta, expect_commit)
-    errors += _privacy_errors(events, meta)
+    errors += privacy_errors(events, meta)
     try:
         errors += _stream_errors(events, expected if isinstance(expected, (list, tuple)) else ())
     except (TypeError, KeyError, AttributeError, ValueError):  # beklenmedik biçim: çökme değil KIRMIZI
@@ -400,16 +419,48 @@ def _read(path):
     return Path(path).read_text(encoding="utf-8")
 
 
+def load_file(path, parse):
+    """Dosyayı okur; her bozulma türü için AYRI, değer yankılamayan neden verir (O2-100)."""
+    try:
+        text = _read(path)
+    except FileNotFoundError:
+        raise InputError(f"{path.name} yok") from None
+    except UnicodeDecodeError:
+        raise InputError(f"{path.name} bozuk: UTF-8 metin değil") from None
+    except OSError:
+        raise InputError(f"{path.name} okunamadı") from None
+    if not text.strip():
+        raise InputError(f"{path.name} boş")
+    try:
+        return parse(text)
+    except InputError as error:
+        raise InputError(f"{path.name} bozuk ya da kesilmiş: {error}") from None
+    except (ValueError, RecursionError):
+        raise InputError(f"{path.name} bozuk ya da kesilmiş: geçerli JSON değil") from None
+
+
+def extra_files(directory, names):
+    return _count(p for p in Path(directory).iterdir() if p.name not in names and p.name not in _IGNORED_FILES)
+
+
 def audit_dir(directory, expect_commit=None, name_must_match=False):
     directory = Path(directory)
-    try:
-        events = parse_jsonl(_read(directory / RESULT_FILE))
-        meta = json.loads(_read(directory / META_FILE))
-    except (OSError, ValueError, InputError):
-        print("FAIL_INTEGRATION_RESULT: sonuç ya da meta okunamadı, boş ya da bozuk (çıkış 2; yeşil sayılmaz)")
+    problems, loaded = [], []
+    for name, parse in ((RESULT_FILE, parse_jsonl), (META_FILE, json.loads)):
+        try:
+            loaded.append(load_file(directory / name, parse))
+        except InputError as error:
+            problems.append(str(error))
+    if problems:
+        for problem in problems:
+            print(f"FAIL_INTEGRATION_RESULT: {problem} (çıkış 2; yeşil sayılmaz)")
         return 2
+    events, meta = loaded
     errors = validate_results(events, meta, expect_commit=expect_commit)
     errors += [e for e in meta_errors(meta, expect_commit, now=datetime.now(timezone.utc)) if "zamanı makul değil" in e]
+    extra = extra_files(directory, (RESULT_FILE, META_FILE))
+    if extra:
+        errors.append(f"sonuç klasöründe fazladan {extra} dosya var; yalnız {RESULT_FILE} ve {META_FILE} aktarılır")
     if name_must_match and not (isinstance(meta, dict) and directory.name == meta.get("commit")):
         errors.append("sonuç klasörünün adı meta commit ile aynı olmalı")
     if errors:
@@ -421,7 +472,17 @@ def audit_dir(directory, expect_commit=None, name_must_match=False):
     return 0
 
 
-def _latest_dir(root):
+def misplaced(root):
+    """Kanıt kökünde yanlış yere konmuş sonuç varsa neden metni; yoksa None. Yanlış yerdeki sonuç
+    "SONUÇ YOK" diye sessizce geçilmez."""
+    root = Path(root)
+    if not root.is_dir():
+        return "kanıt kökü bir klasör değil" if root.exists() or root.is_symlink() else None
+    count = _count(p for p in root.iterdir() if not p.is_dir() and p.suffix in (".json", ".jsonl"))
+    return f"kanıt kökünde {count} sonuç dosyası <commit>/ klasörü dışında (sonuç yanlış yerde)" if count else None
+
+
+def latest_dir(root):
     root = Path(root)
     if not root.is_dir():
         return None
@@ -432,7 +493,7 @@ def _latest_dir(root):
     def rank(path):
         try:
             finished = _parse_time(json.loads(_read(path / META_FILE)).get("finished"))
-        except (OSError, ValueError, AttributeError):
+        except (OSError, ValueError, AttributeError, RecursionError):
             finished = None
         # okunamayan/bozuk meta EN YENİ sayılır: kırmızıyı gizleyemez, denetlenir ve kırmızı olur
         return (1, path.name) if finished is None else (0, finished.timestamp())
@@ -445,7 +506,7 @@ def _emit_meta(args):
     meta = {"commit": args.commit, "dirty": flag,
             "device": {"model": args.model, "os": args.os},
             "started": args.started, "finished": args.finished, "flutter": args.flutter_version}
-    errors = meta_errors(meta) + _privacy_errors([], meta)
+    errors = meta_errors(meta) + privacy_errors([], meta)
     if errors:
         for error in errors:
             print(f"FAIL_INTEGRATION_RESULT: {error}")
@@ -474,15 +535,19 @@ def main(argv=None):
     if args.sanitize:
         raw, out = args.sanitize
         try:
-            cleaned = sanitize_text(_read(raw), args.root if args.root is not None else "")
-        except (OSError, ValueError, InputError):
-            print("FAIL_INTEGRATION_RESULT: ham sonuç okunamadı, boş ya da bozuk (çıkış 2)")
+            cleaned = load_file(Path(raw), lambda text: sanitize_text(text, args.root if args.root is not None else ""))
+        except InputError as error:
+            print(f"FAIL_INTEGRATION_RESULT: ham sonuç: {error} (çıkış 2; yeşil sayılmaz)")
             return 2
         Path(out).write_text(cleaned, encoding="utf-8")
         print(f"sanitize tamam: {cleaned.count(chr(10))} olay")
         return 0
     if args.latest:
-        latest = _latest_dir(args.evidence_root)
+        stray = misplaced(args.evidence_root)
+        if stray:
+            print(f"FAIL_INTEGRATION_RESULT: {stray}")
+            return 2
+        latest = latest_dir(args.evidence_root)
         if latest is None:
             print(NO_RESULT)
             return EXIT_NO_RESULT

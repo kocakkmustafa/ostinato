@@ -1,3 +1,5 @@
+import contextlib
+import io
 import os
 import sys
 import tempfile
@@ -43,6 +45,28 @@ class MergeLcovTest(unittest.TestCase):
             self.assertEqual(merge_lcov.main(["m", str(out), str(ok), str(junk)]), 2)
             self.assertEqual(merge_lcov.main(["m", str(out), str(ok)]), 0)
             self.assertTrue(out.is_file())
+
+    def test_cli_stops_on_a_damaged_or_truncated_shard(self):
+        broken = {
+            "no end": A.replace("end_of_record\n", ""),
+            "cut in the middle of a line": B[:B.index("DA:2") + 4],
+            "record left open": A.replace("end_of_record\n", "") + B,
+            "lines lost": A.replace("DA:2,0\n", ""),
+            "unreadable number": A.replace("DA:2,0", "DA:2,x"),
+            "totals lost": A.replace("LH:1\n", ""),
+        }
+        with tempfile.TemporaryDirectory() as d:
+            out, ok, bad = Path(d, "o.info"), Path(d, "a.info"), Path(d, "bad.info")
+            ok.write_text(A)
+            for name, text in broken.items():
+                with self.subTest(name=name):
+                    bad.write_text(text)
+                    printed = io.StringIO()
+                    with contextlib.redirect_stdout(printed):
+                        code = merge_lcov.main(["m", str(out), str(ok), str(bad)])
+                    self.assertEqual(code, 2)
+                    self.assertIn("damaged or truncated", printed.getvalue())
+                    self.assertFalse(out.exists())
 
 
 if __name__ == "__main__":

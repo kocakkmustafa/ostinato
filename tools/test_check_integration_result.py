@@ -8,7 +8,9 @@ import contextlib
 import copy
 import io
 import json
+import os
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -20,6 +22,7 @@ import check_integration_result as cir
 ROOT = Path(__file__).resolve().parent.parent
 SUITE_A = "integration_test/guitar_course_smoke_test.dart"
 SUITE_B = "integration_test/production_main_boot_test.dart"
+SUITE_C = "integration_test/first_lesson_journey_test.dart"
 SHA = "0123456789abcdef0123456789abcdef01234567"
 SHA2 = "fedcba9876543210fedcba9876543210fedcba98"
 
@@ -62,6 +65,9 @@ def good_events():
         e_suite(1, SUITE_B),
         e_test(3, "loading " + SUITE_B, 1), e_done(3, hidden=True),
         e_test(4, "production main guest boot reaches usable ostinato screen", 1), e_done(4),
+        e_suite(2, SUITE_C),
+        e_test(5, "loading " + SUITE_C, 2), e_done(5, hidden=True),
+        e_test(6, "a new guest reaches the first lesson", 2), e_done(6),
         e_final(),
     ]
 
@@ -106,15 +112,26 @@ class GreenTest(Base):
     def test_synthetic_green_stream_is_accepted(self):
         self.assertEqual(self.check(), [])
 
-    def test_expected_list_pins_both_required_suites(self):
+    def test_expected_list_pins_the_required_suites(self):
         self.assertIn(SUITE_A, cir.EXPECTED_SUITES)
         self.assertIn(SUITE_B, cir.EXPECTED_SUITES)
-        self.assertGreaterEqual(len(cir.EXPECTED_SUITES), 2)
+        self.assertIn(SUITE_C, cir.EXPECTED_SUITES)
+        self.assertGreaterEqual(len(cir.EXPECTED_SUITES), 3)
 
     def test_every_integration_test_file_is_in_the_expected_list(self):
         on_disk = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "integration_test").rglob("*_test.dart"))
         self.assertEqual(sorted(cir.EXPECTED_SUITES), on_disk,
                          "yeni integration_test dosyası listeye eklenmeden yeşil sayılmaz")
+
+    def test_every_integration_test_file_also_runs_without_a_device(self):
+        """O2-100: `test/integration_host/` her takımı cihazsız koşar; gates-app parçaları `test/` altını alır."""
+        for path in sorted((ROOT / "integration_test").rglob("*_test.dart")):
+            host = ROOT / "test" / "integration_host" / path.name.replace("_test.dart", "_host_test.dart")
+            with self.subTest(suite=path.name):
+                self.assertTrue(host.is_file(), "cihazsız eşi yok")
+                text = host.read_text(encoding="utf-8")
+                self.assertIn(f"integration_test/{path.name}' as suite;", text)
+                self.assertRegex(text, r"(?m)^  suite\.main\(")
 
     def test_known_protocol_minor_versions_are_accepted(self):
         for version in ("0.1.1", "0.9.9", "0.0.1"):
@@ -428,6 +445,70 @@ class CliTest(unittest.TestCase):
         (d / "meta.json").write_text("{bozuk", encoding="utf-8")
         self.assertEqual(run_cli("--result", str(d))[0], 2, "bozuk meta")
 
+    def test_each_kind_of_broken_file_stops_with_its_own_message(self):
+        """O2-100: bozuk, boş, kesik ve eksik dosya — her biri için bir kırık örnek, ayrı ve değersiz ileti."""
+        d = self.tmp / SHA
+        good, meta = jsonl(good_events()), json.dumps(good_meta())
+        cases = (
+            ("result.jsonl", None, "result.jsonl yok"),
+            ("result.jsonl", b"", "result.jsonl boş"),
+            ("result.jsonl", b" \n\n", "result.jsonl boş"),
+            ("result.jsonl", (_SECRET + "\n" + good).encode(), "result.jsonl bozuk"),
+            ("result.jsonl", good[:-20].encode(), "result.jsonl bozuk ya da kesilmiş"),
+            ("result.jsonl", b"\xff\xfe\x00", "result.jsonl bozuk: UTF-8"),
+            ("meta.json", None, "meta.json yok"),
+            ("meta.json", b"", "meta.json boş"),
+            ("meta.json", (meta[:-1] + _SECRET).encode(), "meta.json bozuk ya da kesilmiş"),
+            ("meta.json", meta[:30].encode(), "meta.json bozuk ya da kesilmiş"),
+            ("meta.json", b"[" * 200000, "meta.json bozuk ya da kesilmiş"),
+        )
+        for name, content, needle in cases:
+            with self.subTest(name=name, needle=needle, content=(content or b"")[:12]):
+                write_result(d, good_events(), good_meta())
+                if content is None:
+                    (d / name).unlink()
+                else:
+                    (d / name).write_bytes(content)
+                for argv in (("--result", str(d)), ("--latest", "--evidence-root", str(self.tmp))):
+                    code, out = run_cli(*argv)
+                    self.assertEqual(code, 2, out)
+                    self.assertIn(needle, out)
+                    self.assertNotIn(_SECRET, out)
+                    self.assertNotIn(str(self.tmp), out)
+                    self.assertNotIn("PASS", out)
+
+    def test_a_stream_cut_between_two_lines_is_red_and_says_so(self):
+        write_result(self.tmp / SHA, good_events()[:-1], good_meta())
+        code, out = run_cli("--result", str(self.tmp / SHA))
+        self.assertEqual(code, 1, out)
+        self.assertIn("kesilmiş", out)
+
+    def test_both_files_missing_names_both(self):
+        (self.tmp / SHA).mkdir()
+        code, out = run_cli("--latest", "--evidence-root", str(self.tmp))
+        self.assertEqual(code, 2, out)
+        self.assertIn("result.jsonl yok", out)
+        self.assertIn("meta.json yok", out)
+
+    def test_a_result_in_the_wrong_place_is_not_reported_as_no_result(self):
+        root = self.tmp / "root"
+        root.mkdir()
+        (root / "result.jsonl").write_text(jsonl(good_events()), encoding="utf-8")
+        code, out = run_cli("--latest", "--evidence-root", str(root))
+        self.assertEqual(code, 2, out)
+        self.assertIn("yanlış yerde", out)
+        self.assertNotIn(NO_RESULT, out)
+        plain = self.tmp / "plain"
+        plain.write_text("x", encoding="utf-8")
+        self.assertEqual(run_cli("--latest", "--evidence-root", str(plain))[0], 2)
+
+    def test_extra_files_in_the_result_folder_are_red(self):
+        write_result(self.tmp / SHA, good_events(), good_meta())
+        (self.tmp / SHA / "raw.jsonl").write_text("x", encoding="utf-8")
+        code, out = run_cli("--result", str(self.tmp / SHA))
+        self.assertEqual(code, 1, out)
+        self.assertIn("fazladan 1 dosya", out)
+
     def test_unknown_protocol_major_is_red_via_cli(self):
         events = good_events()
         events[0] = e_start("1.0.0")
@@ -602,6 +683,18 @@ class HardeningTest(Base):
                 meta["device"]["model"] = model
                 self.assertRed(self.check(meta=meta))
 
+    def test_person_name_after_the_family_and_personal_data_in_the_stream_are_red(self):
+        for model in ("iPhone Mustafa", "iPad (Ayse)", "Pixel 8 of John"):
+            with self.subTest(model=model):
+                meta = good_meta()
+                meta["device"]["model"] = model
+                self.assertIn("resmî model adı değil", "\n".join(self.check(meta=meta)))
+        for leak in (_SECRET + "@example.com", "id 00008110-001A2B3C4D5E6F78 seen"):
+            with self.subTest(leak=leak):
+                errors = self.check(PrivacyTest._with_print(self, leak))
+                self.assertIn("e-posta adresi ya da cihaz tanıtıcısı", "\n".join(errors))
+                self.assertNoEcho(errors)
+
     def test_device_os_must_have_the_version_shape(self):
         for value in ("Android 14", "iOS 17.5.1", "iPadOS 17", "Android 14 (API 34)"):
             with self.subTest(value=value):
@@ -679,6 +772,7 @@ class RepoWiringTest(unittest.TestCase):
         self.assertIn("trap cleanup EXIT", script, "yarım koşuda yollu ham çıktı kalmamalı")
         self.assertIn('rm -f "$out/raw.jsonl"', script)
         self.assertIn("set -euo pipefail", script)
+        self.assertNotIn("--machine >", script, "ekran çıktısı sonuç dosyası olamaz (pub metni ve yerel adres karışır)")
         self.assertNotRegex(script.lower(), r"udid|serialno|ro\.serialno|idevice_id")
 
     def test_real_evidence_tree_is_green_or_absent(self):
@@ -719,6 +813,86 @@ class RepoWiringTest(unittest.TestCase):
         code, out = summarize("run_evidence 'kırmızı' bash -c 'exit 1'")
         self.assertEqual(code, 1, out)
         self.assertIn("⛔ kırmızı BAŞARISIZ", out)
+
+
+class H1ScriptTest(unittest.TestCase):
+    """O2-100: `tools/h1_integration_run.sh` sahte `flutter` ile baştan sona koşar (cihazsız, ağsız)."""
+
+    FLUTTER = """#!/bin/sh
+echo "$*" >> "$FAKE_LOG"
+case "$1" in
+  --version) echo '{"frameworkVersion": "3.38.0"}' ;;
+  pub) echo "Resolving dependencies..." ;;
+  test)
+    echo '[{"event":"test.startedProcess","params":{"vmServiceUri":"local"}}]'
+    for arg in "$@"; do case "$arg" in json:*) [ ! -f "$FAKE_STREAM" ] || cp "$FAKE_STREAM" "${arg#json:}" ;; esac; done
+    exit "$FAKE_EXIT" ;;
+esac
+"""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo, self.side = Path(tmp.name) / "repo", Path(tmp.name) / "side"
+        (self.repo / "tools").mkdir(parents=True)
+        (self.side / "bin").mkdir(parents=True)
+        for name in ("h1_integration_run.sh", "check_integration_result.py"):
+            shutil.copy(ROOT / "tools" / name, self.repo / "tools" / name)
+        fake = self.side / "bin" / "flutter"
+        fake.write_text(self.FLUTTER, encoding="utf-8")
+        fake.chmod(0o755)
+        self.git("init", "-q")
+        self.git("add", "-A")
+        self.git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
+                 "commit", "-qm", "x")
+        self.commit = self.git("rev-parse", "HEAD").strip()
+        self.out = self.repo / "docs" / "evidence" / "integration" / self.commit
+
+    def git(self, *args):
+        return subprocess.run(["git", *args], cwd=self.repo, check=True, capture_output=True, text=True).stdout
+
+    def run_script(self, stream, status=0, model="Pixel 8"):
+        if stream is not None:
+            (self.side / "stream").write_text(stream, encoding="utf-8")
+        env = {**os.environ, "PATH": f"{self.side / 'bin'}{os.pathsep}{os.environ['PATH']}",
+               "FAKE_LOG": str(self.side / "log"), "FAKE_STREAM": str(self.side / "stream"), "FAKE_EXIT": str(status)}
+        return subprocess.run(["bash", str(self.repo / "tools" / "h1_integration_run.sh"), "device-id-zz", model,
+                               "Android 14"], cwd=self.side, env=env, capture_output=True, text=True, timeout=60)
+
+    def test_a_green_run_leaves_exactly_the_two_checked_files(self):
+        events = good_events()
+        events[1] = e_suite(0, str(self.repo.resolve() / SUITE_A))
+        done = self.run_script(jsonl(events))
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["meta.json", "result.jsonl"])
+        for path in self.out.iterdir():
+            self.assertNotIn("device-id-zz", path.read_text(encoding="utf-8"))
+            self.assertNotIn("startedProcess", path.read_text(encoding="utf-8"))
+        log = (self.side / "log").read_text(encoding="utf-8")
+        self.assertIn("pub get --enforce-lockfile", log)
+        self.assertIn("--dart-define=MOTION_SUPABASE_URL=http://127.0.0.1:9 ", log)
+
+    def test_missing_empty_damaged_or_cut_stream_stops_and_leaves_nothing(self):
+        for stream, needle in ((None, "raw.jsonl yok"), ("", "raw.jsonl boş"), ("not json\n", "raw.jsonl bozuk"),
+                               (jsonl(good_events())[:-20], "raw.jsonl bozuk ya da kesilmiş")):
+            with self.subTest(needle=needle):
+                done = self.run_script(stream)
+                self.assertEqual(done.returncode, 67, done.stdout + done.stderr)
+                self.assertIn(needle, done.stdout)
+                self.assertIn("teslim edilecek sonuç YOK", done.stderr)
+                self.assertFalse(self.out.exists())
+
+    def test_a_stream_that_ends_early_is_red_even_if_the_run_said_ok(self):
+        done = self.run_script(jsonl(good_events()[:-1]))
+        self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
+        self.assertIn("kesilmiş", done.stdout)
+        self.assertIn("commit'leme", done.stderr)
+
+    def test_a_failed_run_keeps_its_exit_code_and_a_bad_model_leaves_nothing(self):
+        self.assertEqual(self.run_script(jsonl(good_events()), status=9).returncode, 9)
+        shutil.rmtree(self.out)
+        self.assertNotEqual(self.run_script(jsonl(good_events()), model="Someones phone").returncode, 0)
+        self.assertFalse(self.out.exists())
 
 
 if __name__ == "__main__":

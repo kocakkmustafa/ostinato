@@ -5,10 +5,12 @@ import 'package:ostinato/main.dart' as production;
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 
-void main() {
+/// [boot] is the production `main()`; only the device-free run on the host
+/// (`test/integration_host/`) passes its own start with a closed account server.
+void main({Future<void> Function() boot = production.main}) {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('production main guest boot reaches usable ostinato screen', (tester) async {
-    await production.main();
+    await boot();
     bool ready() => find.byType(OnboardingScreen).evaluate().isNotEmpty ||
         find.byType(LibraryScreen).evaluate().isNotEmpty;
     for (var i = 0; i < 600 && !ready(); i++) {
