@@ -388,7 +388,9 @@ final Map<String, RegExp> _partWording = {
     r'\bretake part\b|yalnız o bölümü(?!nü)|\d\. bölümü yeniden dene',
   ),
   'separate-sessions': RegExp(r'separate sessions|ayrı oturum'),
-  'passes-on-its-own': RegExp(r'\bEach part passes on its own\b|bölüm[^.]*kendi başına geçer'),
+  'passes-on-its-own': RegExp(
+    r'\bEach part passes on its own\b|bölüm[^.]*kendi başına geçer',
+  ),
 };
 
 void _collectText(Object? o, String at, void Function(String, String) f) {
