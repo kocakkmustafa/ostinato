@@ -18,13 +18,15 @@ typedef CameraPresence = Future<bool> Function();
 
 CameraPresence? _presenceForTesting;
 
-/// The device's own answer. A failed lookup is not "no camera": it returns
+/// The device's own answer. A failed or stuck (3 s) lookup is not "no camera": it returns
 /// true so the start goes on as before and fails with its own state.
 Future<bool> deviceHasCamera() async {
   final CameraPresence? scripted = _presenceForTesting;
   if (scripted != null) return scripted();
   try {
-    return (await availableCameras()).isNotEmpty;
+    return (await availableCameras().timeout(
+      const Duration(seconds: 3),
+    )).isNotEmpty;
   } on Object {
     return true;
   }
