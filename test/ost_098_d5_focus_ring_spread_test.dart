@@ -303,7 +303,7 @@ void main() {
               score: _score,
               summary: _summary,
               hasNextLesson: true,
-              nextLessonOpened: true,
+              moduleOpened: true,
             ),
           ),
         );

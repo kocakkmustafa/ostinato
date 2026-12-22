@@ -20,8 +20,8 @@ abstract final class V1PaywallCopy {
   /// `V1HomeCopy.welcomeNote` without Motion+ (founder, 2026-11-02: the v1
   /// submission sells only the Ostinato plans).
   static const UiCopy welcomeNoteOstinatoOnly = (
-    'To pass a measured lesson, enough of its notes or beats must be correct. The share needed rises with the level. Level 1 of each course is free; later levels need an Ostinato membership.',
-    'Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. Gereken oran seviyeyle artar. Her kursun 1. seviyesi ücretsizdir; sonraki seviyeler Ostinato üyeliği gerektirir.',
+    'To pass a measured lesson, enough of its notes or beats must be correct. Level 1 needs the smallest share, level 4 the largest. Level 1 of each course is free; later levels need an Ostinato membership.',
+    'Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. En düşük oran 1. seviyede, en yüksek oran 4. seviyede istenir. Her kursun 1. seviyesi ücretsizdir; sonraki seviyeler Ostinato üyeliği gerektirir.',
   );
 
   static const List<UiCopy> all = [

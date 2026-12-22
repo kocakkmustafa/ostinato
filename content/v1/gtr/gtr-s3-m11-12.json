@@ -7,16 +7,16 @@
   },
   "explanation": [
     {
-      "en": "This checkpoint has two parts. Each part must pass on its own.",
-      "tr": "Bu geçişin iki bölümü var. Her bölüm kendi başına geçmeli."
+      "en": "This checkpoint has two parts. The scale is measured; the improvisation is your own check.",
+      "tr": "Bu geçişin iki bölümü var. Gam ölçülür; doğaçlamayı kendin kontrol edersin."
     },
     {
       "en": "Part 1, scale: the shape from A2 up to C5 and back, in eighth notes with alternate picking at ♩=90.",
       "tr": "1. bölüm, gam: şekil La2'den Do5'e çıkış ve iniş, alternatif penayla sekizliklerle, ♩=90."
     },
     {
-      "en": "Part 2, improvisation: four bars over the backing at ♩=90, using only the 12 notes of the shape.",
-      "tr": "2. bölüm, doğaçlama: eşlik üstünde ♩=90'da dört ölçü, yalnız şeklin 12 notasıyla."
+      "en": "Part 2, improvisation: four bars at ♩=90, using only the 12 notes of the shape.",
+      "tr": "2. bölüm, doğaçlama: ♩=90'da dört ölçü, yalnız şeklin 12 notasıyla."
     },
     {
       "en": "In part 2, use one idea from your licks, leave space, and aim your last note at a root, A3 or A4.",
@@ -39,8 +39,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Part 1: play the two-octave shape up and back once in eighth notes with the click at ♩=90. Part 2: improvise four bars with the click at ♩=90 using only notes of the shape.",
-      "tr": "1. bölüm: iki oktavlık şekli klikle ♩=90'da sekizliklerle bir kez çıkıp in. 2. bölüm: klikle ♩=90'da yalnız şeklin notalarıyla dört ölçü doğaçlama yap."
+      "en": "Part 1: play the two-octave shape up and back once in eighth notes with the click at ♩=90. Part 2, your own check: improvise four bars at ♩=90 using only notes of the shape.",
+      "tr": "1. bölüm: iki oktavlık şekli klikle ♩=90'da sekizliklerle bir kez çıkıp in. 2. bölüm, kendi kontrolün: ♩=90'da yalnız şeklin notalarıyla dört ölçü doğaçlama yap."
     },
     "sequence": "A2:e C3:e D3:e E3:e G3:e A3:e C4:e D4:e | E4:e G4:e A4:e C5:e A4:e G4:e E4:e D4:e | C4:e A3:e G3:e E3:e D3:e C3:e A2:q",
     "tempo": { "open": 90, "target": 90 },

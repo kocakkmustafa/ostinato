@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The test has five parts. Each part must pass on its own. Passed parts are not saved separately.",
-      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli. Geçtiğin bölümler ayrı ayrı saklanmaz."
+      "en": "The test has five parts. Check each part yourself.",
+      "tr": "Test beş bölümden oluşur. Her bölümü kendin kontrol edersin."
     },
     {
       "en": "Part 1, riff: an original 16-bar riff with power chords and palm mute at ♩=100. Part 2, pentatonic: A minor pentatonic over two octaves, up and down, in eighth notes at ♩=90.",
@@ -23,8 +23,8 @@
       "tr": "4. bölüm, blues: 12 ölçü shuffle eşlik, sonra 12 ölçü pentatonik cevap, ♩=90. 5. bölüm, armoni: 7'li akorlu 8 ölçü, sonra bir kapo görevi."
     },
     {
-      "en": "Every attempt uses new material.",
-      "tr": "Her denemede malzeme yenidir."
+      "en": "Choose new material for every attempt.",
+      "tr": "Her denemede yeni malzeme seç."
     }
   ],
   "referenceAudio": {

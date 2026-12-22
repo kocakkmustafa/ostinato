@@ -98,8 +98,8 @@
     },
     {
       "id": "passed",
-      "en": "Passed. The lesson is saved as done; its playing part is not measured.",
-      "tr": "Geçtin. Ders yapıldı olarak kaydedildi; çalma bölümü ölçülmedi."
+      "en": "You passed the questions. The lesson is saved as done.",
+      "tr": "Soruları geçtin. Ders yapıldı olarak kaydedildi."
     },
     {
       "id": "notYet",
@@ -128,13 +128,13 @@
     },
     {
       "id": "bannerSingingAlternative",
-      "en": "Singing is not measured in this build; check your singing yourself. The on-screen version below is measured: passing it saves the lesson as done.",
-      "tr": "Şarkı söyleme bu sürümde ölçülmüyor; şarkını kendin kontrol et. Aşağıdaki ekran sürümü ölçülür: geçince ders yapıldı olarak kaydedilir."
+      "en": "Singing is not measured in this build; check your singing yourself. Answer the on-screen version below: passing it saves the lesson as done.",
+      "tr": "Şarkı söyleme bu sürümde ölçülmüyor; şarkını kendin kontrol et. Aşağıdaki ekran sürümünü cevapla: geçersen ders yapıldı olarak kaydedilir."
     },
     {
       "id": "statusPassed",
-      "en": "DONE · DRILL PASSED",
-      "tr": "YAPILDI · ALIŞTIRMA GEÇİLDİ"
+      "en": "ANSWERED · PASSED",
+      "tr": "CEVAPLANDI · GEÇİLDİ"
     },
     {
       "id": "bannerReady",
@@ -730,6 +730,31 @@
       "id": "noteName",
       "en": "Note name",
       "tr": "Nota adı"
+    },
+    {
+      "id": "passedPlaying",
+      "en": "You passed the questions. The lesson is saved as done; its playing part is not measured.",
+      "tr": "Soruları geçtin. Ders yapıldı olarak kaydedildi; çalma bölümü ölçülmedi."
+    },
+    {
+      "id": "passedSinging",
+      "en": "You passed the questions. The lesson is saved as done; the singing part is your own check.",
+      "tr": "Soruları geçtin. Ders yapıldı olarak kaydedildi; söyleme bölümünü kendin kontrol edersin."
+    },
+    {
+      "id": "passedMeasured",
+      "en": "You passed the questions. The microphone run decides the lesson.",
+      "tr": "Soruları geçtin. Dersin geçilmesini mikrofonla yaptığın tur belirler."
+    },
+    {
+      "id": "passedPart",
+      "en": "You passed this part.",
+      "tr": "Bu bölümü geçtin."
+    },
+    {
+      "id": "passedCamera",
+      "en": "You passed the questions. Finish the checklist to save the lesson.",
+      "tr": "Soruları geçtin. Dersi kaydetmek için kontrol listesini tamamla."
     }
   ]
 }

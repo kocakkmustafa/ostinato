@@ -294,7 +294,7 @@ void main() {
                         score: score,
                         summary: s,
                         hasNextLesson: hasNext,
-                        nextLessonOpened: s.gate.passed && hasNext,
+                        moduleOpened: s.gate.passed && hasNext,
                       ),
                     ),
                   );

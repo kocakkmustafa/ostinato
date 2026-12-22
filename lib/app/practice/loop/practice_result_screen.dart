@@ -540,8 +540,8 @@ class PracticeResultScreen extends StatelessWidget {
               child: Text(
                 localized(
                   context,
-                  'You passed at the opening tempo. Pass at ♩={v0} to mark this lesson completed.',
-                  'Açılış temposunda geçtin. Dersi tamamlamak için ♩={v0} temposunda geç.',
+                  'You passed below the target tempo. Pass at ♩={v0} to mark this lesson completed.',
+                  'Hedef temponun altında geçtin. Dersi tamamlamak için ♩={v0} temposunda geç.',
                   values: {'v0': summary.targetBpm},
                 ),
                 key: const Key('result-opening-pass'),

@@ -38,8 +38,8 @@
     },
     {
       "id": "rules",
-      "en": "Each day you practise counts as one session. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.",
-      "tr": "Çalıştığın her gün bir oturum sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır."
+      "en": "Each day you practise counts once. At least one minute with the microphone counts, and so does “I played outside the app”. Marking a lesson does not count. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.",
+      "tr": "Çalıştığın her gün bir kez sayılır. Mikrofonla en az bir dakika çalışman ve “Uygulama dışında çaldım” işaretin sayılır. Ders işaretlemek sayılmaz. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır."
     },
     {
       "id": "offApp",
@@ -85,6 +85,11 @@
       "id": "goalQuarantined",
       "en": "Your weekly goal record could not be read, so the goal and streak start again. The damaged file stays on this device.",
       "tr": "Haftalık hedef kaydın okunamadı, bu yüzden hedef ve seri baştan başlıyor. Hasarlı dosya bu cihazda kalır."
+    },
+    {
+      "id": "ownMark",
+      "en": "{v0} by your own mark",
+      "tr": "{v0} tanesini kendin işaretledin"
     }
   ]
 }

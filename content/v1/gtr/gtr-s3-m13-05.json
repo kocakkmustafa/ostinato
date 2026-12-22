@@ -48,8 +48,8 @@
       "A3"
     ],
     "task": {
-      "en": "Play the turnaround, bars 11 and 12 of the blues, with the click. Play it four times.",
-      "tr": "Blues'un 11. ve 12. ölçüsünü, yani dönüş cümlesini klikle çal. Dört kez çal."
+      "en": "Play the turnaround, bars 11 and 12 of the blues, with the click. Do this in four runs.",
+      "tr": "Blues'un 11. ve 12. ölçüsünü, yani dönüş cümlesini klikle çal. Bunu dört ayrı turda yap."
     },
     "sequence": "4/4: A3 G3 F♯3 F3 | E3:q D3:e B2:e G♯2:q E2:q",
     "tempo": {

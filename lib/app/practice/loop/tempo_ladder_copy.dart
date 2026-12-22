@@ -15,8 +15,8 @@ abstract final class TempoLadderCopy {
   static const UiCopy resultTitle = ('Tempo ladder', 'Tempo merdiveni');
   static const UiCopy nextRun = ('Next run at ♩={v0}', 'Sonraki tur ♩={v0}');
   static const UiCopy nextRunTarget = (
-    'Next run at the target ♩={v0} — that run counts for the pass',
-    'Sonraki tur hedef tempoda (♩={v0}) — o tur geçiş için sayılır',
+    'Next run at the target ♩={v0}: that run counts for the pass',
+    'Sonraki tur hedef tempoda (♩={v0}): o tur geçiş için sayılır',
   );
   static const UiCopy held = (
     'Next run stays at ♩={v0} — the ladder moves up after a full run that meets the checks',

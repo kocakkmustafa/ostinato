@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The test has five parts. Each part must pass on its own. Passed parts are not saved separately.",
-      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli. Geçtiğin bölümler ayrı ayrı saklanmaz."
+      "en": "The test has five parts. Check each part yourself.",
+      "tr": "Test beş bölümden oluşur. Her bölümü kendin kontrol edersin."
     },
     {
       "en": "Parts 1–3 are the same as in the acoustic track. Part 1, barre: 16 bars mixing E-shape and A-shape barre chords at ♩=80. Part 2, scale: G major over two octaves in eighths at ♩=80, then a sequence in thirds.",
@@ -23,8 +23,8 @@
       "tr": "4. bölüm, bend'ler: yarım ve tam ses 6 bend, ikisi ön bend. 5. bölüm, solo: bend, legato ve iki pentatonik kutu içeren yeni bir 24 ölçülük lead, ♩=84."
     },
     {
-      "en": "Every attempt uses new material. Run the mic test from the first electric lesson again if you change your setup.",
-      "tr": "Her denemede malzeme yenidir. Kurulumunu değiştirirsen ilk elektro dersindeki mikrofon testini yeniden yap."
+      "en": "Choose new material for every attempt. Run the mic test from the first electric lesson again if you change your setup.",
+      "tr": "Her denemede yeni malzeme seç. Kurulumunu değiştirirsen ilk elektro dersindeki mikrofon testini yeniden yap."
     }
   ],
   "referenceAudio": {

@@ -12,6 +12,11 @@ abstract final class TestFlowCopy {
     'This test runs part by part. Clapping is measured, on-screen parts are answered, singing is your own check and does not decide the result.',
     'Bu test bölüm bölüm ilerler. Alkış ölçülür, ekran bölümleri cevaplanır; söylemeyi kendin kontrol edersin ve sonucu belirlemez.',
   );
+  /// The same for a test without a clapping part.
+  static const UiCopy bannerAnswers = (
+    'This test runs part by part. On-screen parts are answered, singing is your own check and does not decide the result.',
+    'Bu test bölüm bölüm ilerler. Ekran bölümleri cevaplanır; söylemeyi kendin kontrol edersin ve sonucu belirlemez.',
+  );
   static const UiCopy open = (
     'Take the test part by part',
     'Testi bölüm bölüm yap',
@@ -66,6 +71,7 @@ abstract final class TestFlowCopy {
     title,
     intro,
     banner,
+    bannerAnswers,
     open,
     continueWith,
     partPassed,

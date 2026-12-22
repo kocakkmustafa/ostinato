@@ -8,8 +8,8 @@
     },
     {
       "id": "intro",
-      "en": "The guitar course has {v0} lessons and {v1} level tests, by level and module. Measured lessons listen to every note. The others are self-checks: you tick a checklist and the lesson is saved as self-reported, not measured. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.",
-      "tr": "Gitar kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Ölçülü dersler her notayı dinler. Diğerleri öz-kontroldür: kontrol listesini işaretlersin, ders ölçülmüş değil kendi beyanı olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al."
+      "en": "The guitar course has {v0} lessons and {v1} level tests, by level and module. Lessons with the microphone listen to what you play. The others use on-screen questions, the tuner or your own check; your own check is saved as \"practised by myself\", not as measured. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.",
+      "tr": "Gitar kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Mikrofonlu dersler çaldığını dinler. Diğerleri ekran soruları, akort aleti ya da kendi kontrolünle yapılır; kendi kontrolün ölçülmüş değil \"kendim çalıştım\" olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al."
     },
     {
       "id": "earTitle",
@@ -18,8 +18,8 @@
     },
     {
       "id": "earIntro",
-      "en": "The ear training course has {v0} lessons and {v1} level tests, by level and module. Drills run on the screen and check your answers; clapping lessons listen to your claps. Singing is not measured: you check it yourself and it is saved as self-reported. A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.",
-      "tr": "Kulak eğitimi kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Alıştırmalar ekranda çalışır ve cevaplarını kontrol eder; alkış dersleri alkışlarını dinler. Şarkı söyleme ölçülmez: kendin kontrol edersin ve kendi beyanı olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al."
+      "en": "The ear training course has {v0} lessons and {v1} level tests, by level and module. Drills run on the screen and check your answers; clapping lessons listen to your claps. Singing is not measured: you check it yourself and it is saved as \"practised by myself\". A module opens when the checkpoint of the module before is cleared; inside a module, take the lessons in any order.",
+      "tr": "Kulak eğitimi kursunda {v0} ders ve {v1} seviye testi var, seviye ve modüle göre. Alıştırmalar ekranda çalışır ve cevaplarını kontrol eder; alkış dersleri alkışlarını dinler. Şarkı söyleme ölçülmez: kendin kontrol edersin ve \"kendim çalıştım\" olarak kaydedilir. Bir modül, önceki modülün geçiş dersi tamamlanınca açılır; modül içinde dersleri istediğin sırayla al."
     },
     {
       "id": "chipDrillReady",
@@ -98,8 +98,8 @@
     },
     {
       "id": "unitNotMeasured",
-      "en": "Open · not measured · {v0} of {v1} done",
-      "tr": "Açık · ölçülmedi · {v1} dersten {v0} tamam"
+      "en": "Open · checkpoint not measured · {v0} of {v1} done",
+      "tr": "Açık · geçiş dersi ölçülmedi · {v1} dersten {v0} tamam"
     },
     {
       "id": "notMeasuredNote",
@@ -108,8 +108,8 @@
     },
     {
       "id": "chipMeasured",
-      "en": "Measured",
-      "tr": "Ölçülü"
+      "en": "With the microphone",
+      "tr": "Mikrofonla ölçülür"
     },
     {
       "id": "chipTuner",
@@ -138,8 +138,8 @@
     },
     {
       "id": "chipHeld",
-      "en": "Checkpoint held · no measurement",
-      "tr": "Geçiş bekletiliyor · ölçüm yok"
+      "en": "Self-check · cannot be measured yet",
+      "tr": "Öz-kontrol · henüz ölçülemiyor"
     },
     {
       "id": "statusLocked",
@@ -148,13 +148,13 @@
     },
     {
       "id": "statusSelfReported",
-      "en": "DONE · SELF-REPORTED",
-      "tr": "YAPILDI · KENDİ BEYANI"
+      "en": "PRACTISED BY MYSELF",
+      "tr": "KENDİM ÇALIŞTIM"
     },
     {
       "id": "statusTuned",
-      "en": "TUNED · MEASURED BY THE TUNER",
-      "tr": "AKORT EDİLDİ · AKORT ALETİ ÖLÇTÜ"
+      "en": "MEASURED · IN TUNE",
+      "tr": "ÖLÇÜLDÜ · AKORTLU"
     },
     {
       "id": "statusHeld",
@@ -163,13 +163,13 @@
     },
     {
       "id": "statusHeldSelfReported",
-      "en": "PRACTISED · SELF-REPORTED · NOT MEASURED",
-      "tr": "ÇALIŞILDI · KENDİ BEYANI · ÖLÇÜLMEDİ"
+      "en": "PRACTISED BY MYSELF · NOT MEASURED",
+      "tr": "KENDİM ÇALIŞTIM · ÖLÇÜLMEDİ"
     },
     {
       "id": "statusRepeat",
-      "en": "SELF-REPORTED · REPEAT WITH MEASUREMENT",
-      "tr": "KENDİ BEYANI · ÖLÇÜMLE TEKRAR ET"
+      "en": "PRACTISED BY MYSELF · NOW TRY IT WITH THE MICROPHONE",
+      "tr": "KENDİM ÇALIŞTIM · ŞİMDİ MİKROFONLA DENE"
     },
     {
       "id": "readerGoal",
@@ -208,18 +208,18 @@
     },
     {
       "id": "readerMarkDone",
-      "en": "Mark as done (self-check)",
-      "tr": "Yapıldı olarak işaretle (öz-kontrol)"
+      "en": "I practised this myself",
+      "tr": "Kendim çalıştım"
     },
     {
       "id": "readerDoneSelf",
-      "en": "Done · self-reported, not measured",
-      "tr": "Yapıldı · kendi beyanı, ölçülmedi"
+      "en": "Practised by myself, not measured",
+      "tr": "Kendim çalıştım, ölçülmedi"
     },
     {
       "id": "readerHeldDone",
-      "en": "Practised · self-reported. The checkpoint stays held; the next module is open, labelled not measured.",
-      "tr": "Çalışıldı · kendi beyanı. Geçiş dersi bekletilmeye devam eder; sonraki modül \"ölçülmedi\" etiketiyle açık."
+      "en": "Practised by myself. The checkpoint stays held; the next module is open, labelled not measured.",
+      "tr": "Kendim çalıştım. Geçiş dersi bekletilmeye devam eder; sonraki modül \"ölçülmedi\" etiketiyle açık."
     },
     {
       "id": "readerOpenedMeasured",
@@ -228,8 +228,8 @@
     },
     {
       "id": "readerOpenedDrill",
-      "en": "Passed on screen; the rest of the lesson is not measured. The next module is open, labelled not measured.",
-      "tr": "Ekranda geçildi; dersin geri kalanı ölçülmedi. Sonraki modül \"ölçülmedi\" etiketiyle açık."
+      "en": "Answered and passed; the rest of the lesson is not measured. The next module is open, labelled not measured.",
+      "tr": "Cevaplandı ve geçildi; dersin geri kalanı ölçülmedi. Sonraki modül \"ölçülmedi\" etiketiyle açık."
     },
     {
       "id": "readerStillNeeded",
@@ -263,23 +263,23 @@
     },
     {
       "id": "bannerSelfCheck",
-      "en": "This lesson gives no feedback from the microphone. Check yourself with the list below; your completion is saved as self-reported, not measured.",
-      "tr": "Bu derste mikrofon geri bildirimi yok. Aşağıdaki listeyle kendini kontrol et; tamamlaman ölçülmüş değil kendi beyanı olarak kaydedilir."
+      "en": "This lesson gives no feedback from the microphone. Check yourself with the list below; it is saved as \"practised by myself\", not measured.",
+      "tr": "Bu derste mikrofon geri bildirimi yok. Aşağıdaki listeyle kendini kontrol et; ders ölçülmüş değil \"kendim çalıştım\" olarak kaydedilir."
     },
     {
       "id": "bannerSelfCheckLesson",
-      "en": "This lesson is a self-check. Tick the list as you go; your completion is saved as self-reported.",
-      "tr": "Bu ders bir öz-kontrol dersidir. Listeyi ilerledikçe işaretle; tamamlaman kendi beyanı olarak kaydedilir."
+      "en": "This lesson is a self-check. Tick the list as you go; it is saved as \"practised by myself\".",
+      "tr": "Bu ders bir öz-kontrol dersidir. Listeyi ilerledikçe işaretle; ders \"kendim çalıştım\" olarak kaydedilir."
     },
     {
       "id": "bannerCamera",
-      "en": "The camera check for this lesson is not in this build yet. Use the checklist instead; your completion is saved as self-reported.",
-      "tr": "Bu dersin kamera kontrolü bu sürümde henüz yok. Yerine kontrol listesini kullan; tamamlaman kendi beyanı olarak kaydedilir."
+      "en": "The camera check for this lesson is not in this build yet. Use the checklist instead; it is saved as \"practised by myself\".",
+      "tr": "Bu dersin kamera kontrolü bu sürümde henüz yok. Yerine kontrol listesini kullan; ders \"kendim çalıştım\" olarak kaydedilir."
     },
     {
       "id": "bannerDrill",
-      "en": "This lesson has no on-screen exercise. Read the lesson and check yourself; your completion is saved as self-reported.",
-      "tr": "Bu dersin ekran alıştırması yok. Dersi oku ve kendini kontrol et; tamamlaman kendi beyanı olarak kaydedilir."
+      "en": "This lesson has no on-screen exercise. Read the lesson and check yourself; it is saved as \"practised by myself\".",
+      "tr": "Bu dersin ekran alıştırması yok. Dersi oku ve kendini kontrol et; ders \"kendim çalıştım\" olarak kaydedilir."
     },
     {
       "id": "taskDrillClosed",
@@ -365,6 +365,36 @@
       "id": "nextChipSemantics",
       "en": "Suggested next lesson",
       "tr": "Önerilen sıradaki ders"
+    },
+    {
+      "id": "ownCount",
+      "en": "{v0} by yourself",
+      "tr": "{v0} tanesini kendin çalıştın"
+    },
+    {
+      "id": "answeredNote",
+      "en": "This module opened because you passed the questions of the checkpoint before it; the playing or singing part was not measured.",
+      "tr": "Bu modül, önceki geçiş dersinin sorularını geçtiğin için açıldı; çalma ya da söyleme bölümü ölçülmedi."
+    },
+    {
+      "id": "readerModuleOpen",
+      "en": "The next module is open.",
+      "tr": "Sonraki modül açık."
+    },
+    {
+      "id": "wayBackFailed",
+      "en": "Practise this first:",
+      "tr": "Önce bunu çalış:"
+    },
+    {
+      "id": "wayBackHard",
+      "en": "If this feels hard, practise this first:",
+      "tr": "Zor gelirse önce bunu çalış:"
+    },
+    {
+      "id": "bannerHeldDrill",
+      "en": "Pass the on-screen questions to open the next module. The singing part is your own check.",
+      "tr": "Sonraki modülü açmak için ekrandaki soruları geç. Söyleme bölümünü kendin kontrol edersin."
     }
   ]
 }

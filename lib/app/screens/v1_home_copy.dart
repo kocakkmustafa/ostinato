@@ -13,8 +13,8 @@ abstract final class V1HomeCopy {
     'Mikrofonlu derslerde klik ve akan tabla çalarsın; uygulama çaldığın her notayı dinler ve doğru, farklı nota ya da duyamadım diye işaretler. Gitar ve kulak eğitimi açık.',
   );
   static const UiCopy welcomeNote = (
-    'To pass a measured lesson, enough of its notes or beats must be correct. The share needed rises with the level. Level 1 of each course is free; later levels need an Ostinato or Motion+ subscription.',
-    'Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. Gereken oran seviyeyle artar. Her kursun 1. seviyesi ücretsizdir; sonraki seviyeler Ostinato veya Motion+ aboneliği gerektirir.',
+    'To pass a measured lesson, enough of its notes or beats must be correct. Level 1 needs the smallest share, level 4 the largest. Level 1 of each course is free; later levels need an Ostinato or Motion+ subscription.',
+    'Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. En düşük oran 1. seviyede, en yüksek oran 4. seviyede istenir. Her kursun 1. seviyesi ücretsizdir; sonraki seviyeler Ostinato veya Motion+ aboneliği gerektirir.',
   );
   static const UiCopy micTitle = ('Microphone', 'Mikrofon');
   static const UiCopy micBody = (
@@ -71,8 +71,8 @@ abstract final class V1HomeCopy {
   );
   static const UiCopy measuredTitle = ('Guitar practice', 'Gitar çalışması');
   static const UiCopy measuredBody = (
-    'In lessons with the microphone every note is marked correct, different note or couldn’t hear. To pass a measured lesson, enough of its notes or beats must be correct; the share needed rises with the level.',
-    'Mikrofonlu derslerde her nota doğru, farklı nota ya da duyamadım diye işaretlenir. Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı; gereken oran seviyeyle artar.',
+    'In lessons with the microphone every note is marked correct, different note or couldn’t hear. To pass a measured lesson, enough of its notes or beats must be correct. Level 1 needs the smallest share, level 4 the largest.',
+    'Mikrofonlu derslerde her nota doğru, farklı nota ya da duyamadım diye işaretlenir. Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. En düşük oran 1. seviyede, en yüksek oran 4. seviyede istenir.',
   );
   static const UiCopy startNext = ('Start next lesson', 'Sıradaki derse başla');
   static const UiCopy heroBody = (

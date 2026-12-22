@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "This checkpoint has three parts: 6 recognition questions, 2 dictations and one four-bar sight-singing line.",
-      "tr": "Bu geçişin üç bölümü var: 6 tanıma sorusu, 2 dikte ve bir dört ölçülük deşifre satırı."
+      "en": "This checkpoint has three parts: 6 recognition questions, 2 dictations and matching a line to its staff. Sight-singing is your own check.",
+      "tr": "Bu geçişin üç bölümü var: 6 tanıma sorusu, 2 dikte ve bir satırı portesiyle eşleştirme. Deşifreyi kendin kontrol edersin."
     },
     {
       "en": "Recognition mixes major and minor triads with key signatures (C, G, F).",
@@ -38,8 +38,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Part 1: answer 6 questions (major or minor triad; key from the signature). Part 2: write 2 three-note dictations. At least 7 of these 8 items must be correct. Part 3: hear a line and choose which of two staves it matches. Your own check: sing one new four-bar line from sheet music you have at a steady ♩=60, in your own octave.",
-      "tr": "1. bölüm: 6 soruyu cevapla (majör mü minör mü üçlü; donanımdan ton). 2. bölüm: üç notalık 2 dikte yaz. Bu 8 maddeden en az 7'si doğru olmalı. 3. bölüm: bir satır dinle ve iki porteden hangisine uyduğunu seç. Kendi kontrolün: elindeki notalardan yeni bir dört ölçülük satırı sabit ♩=60'ta, kendi oktavında söyle."
+      "en": "Part 1: answer 6 questions (major or minor triad; key from the signature). Part 2: write 2 three-note dictations. Part 3: hear a line and choose which of two staves it matches. Each part is passed on its own; the chord, key and dictation parts are short, so every first answer there must be correct. Your own check: sing one new four-bar line from sheet music you have at a steady ♩=60, in your own octave.",
+      "tr": "1. bölüm: 6 soruyu cevapla (majör mü minör mü üçlü; donanımdan ton). 2. bölüm: üç notalık 2 dikte yaz. 3. bölüm: bir satır dinle ve iki porteden hangisine uyduğunu seç. Her bölüm ayrı geçilir; akor, ton ve dikte bölümleri kısa olduğu için oralarda ilk cevapların hepsi doğru olmalı. Kendi kontrolün: elindeki notalardan yeni bir dört ölçülük satırı sabit ♩=60'ta, kendi oktavında söyle."
     },
     "tempo": { "open": 60, "target": 60 },
     "sections": [

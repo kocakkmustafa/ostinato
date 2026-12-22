@@ -31,8 +31,8 @@ abstract final class RetentionCopy {
     'Haftalık seriyi başlatmak için bu haftanın hedefini tamamla.',
   );
   static const UiCopy rules = (
-    'Each day you practise counts once. Playing with the microphone or your own mark counts. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.',
-    'Çalıştığın her gün bir kez sayılır. Mikrofonla çalışman ya da kendi işaretin sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.',
+    'Each day you practise counts once. At least one minute with the microphone counts, and so does “I played outside the app”. Marking a lesson does not count. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.',
+    'Çalıştığın her gün bir kez sayılır. Mikrofonla en az bir dakika çalışman ve “Uygulama dışında çaldım” işaretin sayılır. Ders işaretlemek sayılmaz. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.',
   );
   static const UiCopy offApp = (
     'I played outside the app',

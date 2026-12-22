@@ -373,7 +373,10 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   UiCopy get _banner => switch (_l.availability) {
     // Test flow and singing alternatives come before the generic banners.
-    _ when _hasTestFlow => TestFlowCopy.banner,
+    _ when _hasTestFlow =>
+      _l.requiredParts.measured == 0
+          ? TestFlowCopy.bannerAnswers
+          : TestFlowCopy.banner,
     // Its on-screen questions pass this checkpoint; a tick opens nothing.
     _ when _l.passable => V1CourseCopy.bannerHeldDrill,
     _ when _singingAlternative => DrillCopy.bannerSingingAlternative,
