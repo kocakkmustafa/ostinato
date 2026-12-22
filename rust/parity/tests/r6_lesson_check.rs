@@ -131,6 +131,16 @@ fn broken_samples() -> Vec<(&'static str, Edit, Rule)> {
             Set(SEQ, json!("4/4: hr q q | q h q | q h e")),
             BarNotFull,
         ),
+        // Çift ses ölçüde tek ses sayılır; bilinmeyen derece ve perdesiz sayı okunmaz.
+        (
+            "pno-s2-m07-03",
+            Swap(SEQ, "C4/E4/G4:q C4/E4/G4:q", "C4/E4/G4:q"),
+            BarNotFull,
+        ),
+        ("pno-s2-m07-08", Swap(SEQ, "G3:w", "G3:h"), BarNotFull),
+        ("gtr-s1-m02-02", Swap(SEQ, "G2", "2"), LineUnreadable),
+        ("voc-s1-m01-09", Swap(SEQ, "3", "33"), LineUnreadable),
+        ("voc-s1-m01-09", Swap(SEQ, "3", "0"), LineUnreadable),
         // Ritim: üretilen satır.
         (
             "ear-s2-m07-03",
@@ -177,6 +187,75 @@ fn broken_samples() -> Vec<(&'static str, Edit, Rule)> {
             TempoNotLowest,
         ),
         // Hedef.
+        (
+            "ear-s1-m02-01",
+            Set(
+                "/practice/pass",
+                json!({"levelDefault": true, "minCorrect": 9}),
+            ),
+            PassCount,
+        ),
+        (
+            "ear-s1-test",
+            Set("/practice/sections/0/tempo/target", json!(140)),
+            TempoTarget,
+        ),
+        (
+            "ear-s1-test",
+            Set("/practice/sections/0/tempo/open", json!(50)),
+            TempoTarget,
+        ),
+        (
+            "ear-s1-test",
+            Set("/practice/sections/2/drill/count", json!(40)),
+            SectionCount,
+        ),
+        (
+            "pno-s2-m07-08",
+            Swap(SEQ, "C3/E3", "C0/E3"),
+            PitchOutOfRange,
+        ),
+        ("pno-s1-m02-08", Swap(SEQ, "C4", "D8"), PitchOutOfRange),
+        (
+            "gtr-s4-m19a-12",
+            Swap(SEQ, "A2/C4", "C2/C4"),
+            PitchOutOfRange,
+        ),
+        (
+            "gtr-s4-m19a-12",
+            Swap(SEQ, "A2/C4", "A2/C9"),
+            PitchOutOfRange,
+        ),
+        (
+            "ear-s1-m02-01",
+            Set("/practice/drill/params/minSemitones", json!(13)),
+            DrillValue,
+        ),
+        (
+            "gtr-s1-m01-11",
+            Set("/practice/drill/params/frets", json!([12, 20])),
+            DrillValue,
+        ),
+        (
+            "gtr-s1-m01-11",
+            Set("/practice/drill/params/strings", json!([7, 8])),
+            DrillValue,
+        ),
+        (
+            "voc-s1-m01-01",
+            Set("/practice/drill/params/set", json!("voice_stop_signal")),
+            DrillValue,
+        ),
+        (
+            "ear-s2-m07-01",
+            Set("/practice/drill/params", json!({"values": ["quarter"]})),
+            DrillField,
+        ),
+        (
+            "ear-s2-m06-05",
+            Set("/practice/drill/params", json!({"range": "C3-C5"})),
+            DrillField,
+        ),
         (
             "ear-s1-m02-01",
             Set(
@@ -257,7 +336,10 @@ fn broken_samples() -> Vec<(&'static str, Edit, Rule)> {
         ),
         (
             "voc-s1-m01-01",
-            Set(PARAMS, json!({"set": "x", "choices": ["a", "b"]})),
+            Set(
+                PARAMS,
+                json!({"set": "voice_stop_signals", "choices": ["a", "b"]}),
+            ),
             DrillField,
         ),
         (
@@ -362,7 +444,74 @@ fn broken_samples() -> Vec<(&'static str, Edit, Rule)> {
             Set("/goal/en", json!("İki sesten yüksek olanı seçer.")),
             WrongLanguage,
         ),
+        (
+            "ear-s1-m02-01",
+            Set("/goal/tr", json!("Choose the higher of the notes.")),
+            WrongLanguage,
+        ),
+        (
+            "ear-s1-m02-01",
+            Set("/goal/en", json!("Sesleri dinle ve tekrar et.")),
+            WrongLanguage,
+        ),
+        (
+            "ear-s1-m02-01",
+            Swap("/goal/en", " ", " wrongly "),
+            BannedWord,
+        ),
+        (
+            "ear-s1-m01-07",
+            Set(
+                "/practice/pass/text/tr",
+                json!("8 cevabın en az 10'u doğru."),
+            ),
+            NumbersDiffer,
+        ),
+        (
+            "ear-s1-m01-07",
+            Set(
+                "/practice/task",
+                json!({"en": "Clap at ♩=60→80.", "tr": "♩=80→60 temposunda alkışla."}),
+            ),
+            NumbersDiffer,
+        ),
+        (
+            "gtr-s1-m02-02",
+            Swap("/practice/task/tr", "iki", "dört"),
+            NumbersDiffer,
+        ),
         // Kaynak.
+        (
+            "ear-s1-m02-04",
+            Set("/practice/alternative/source", json!("Görev metni")),
+            SourceForm,
+        ),
+        (
+            "ear-s1-m02-04",
+            Set(
+                "/practice/alternative/source",
+                json!("Görev metni: “invented words”"),
+            ),
+            SourceForm,
+        ),
+        (
+            "ear-s1-m03-06",
+            Set(
+                "/practice/clap/derivedFrom",
+                json!("Modülden türetildi, kaynak satırlar: modülün kendisi"),
+            ),
+            SourceForm,
+        ),
+        (
+            "voc-s2-m09-07",
+            Set("/repertoire", json!("Public domain, see gtr-s1-m02-77.")),
+            LessonNotFound,
+        ),
+        (
+            "gtr-s1-m03-08",
+            Set("/prerequisites", json!(["gtr-s4-m19a-12"])),
+            LessonNotFound,
+        ),
         (
             "ear-s1-m02-04",
             Swap("/practice/alternative/source", "Görev metni", "Not"),
@@ -514,4 +663,44 @@ fn a_number_cannot_change_in_one_language() {
         tried += 1;
     }
     assert!(tried > 400, "{tried}");
+}
+
+#[test]
+fn eighths_alone_and_a_module_name_are_sound() {
+    let files = files();
+    let mut alone = files["ear-s2-m07-03"].clone();
+    alone["practice"]["clap"]["values"] = json!(["eighth"]);
+    let faults = check(&level_with(&files, &alone));
+    assert!(faults.iter().all(|f| f.rule != Rule::ValuesCannotFill));
+
+    let mut module = files["ear-s1-test"].clone();
+    module["practice"]["sections"][1]["clap"]["derivedFrom"] =
+        json!("Modülden türetildi, kaynak satırlar: ear-s1-m03");
+    let faults = check(&level_with(&files, &module));
+    assert!(faults.is_empty(), "{faults:#?}");
+}
+
+#[test]
+fn a_test_lesson_has_no_clap_block_of_its_own() {
+    let files = files();
+    let mut body = files["ear-s2-m07-03"].clone();
+    body["id"] = json!("ear-s2-test");
+    let faults = check(&level_with(&files, &body));
+    let form = |f: &Fault| f.lesson == "ear-s2-test" && f.rule == Rule::SourceForm;
+    assert!(faults.iter().any(form), "{faults:#?}");
+}
+
+#[test]
+fn a_test_takes_its_rhythms_from_its_own_level() {
+    let files = files();
+    let mut body = files["ear-s1-test"].clone();
+    body["practice"]["sections"][1]["clap"]["derivedFrom"] =
+        json!("Modülden türetildi, kaynak satırlar: ear-s1-m03-01, ear-s2-m06-05");
+    let lessons = [read(&body), read(&files["ear-s2-m06-05"])];
+    let far: Vec<Fault> = check(&lessons)
+        .into_iter()
+        .filter(|f| f.rule == Rule::SourceElsewhere)
+        .collect();
+    assert_eq!(far.len(), 1, "{far:#?}");
+    assert_eq!(far[0].detail, "ear-s2-m06-05");
 }

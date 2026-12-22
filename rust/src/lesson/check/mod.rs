@@ -1,8 +1,8 @@
 //! Yazım denetimi (O2-141): okunan derslerin ritim, hedef, dil ve kaynak ilişkisi.
 //!
 //! [`super::v1`] dosyanın BİÇİMİNİ okur; burası biçimi doğru ama içi tutarsız dersi, nedenini
-//! söyleyerek reddeder. Dart ikizi yok: kural seti yalnız Rust'tadır. Alkış bloğu kuralları
-//! `tool/curriculum_lint.py`'deki `check_clap_blocks` ile aynıdır.
+//! söyleyerek reddeder. Dart ikizi yok: kural seti yalnız Rust'tadır. `tool/curriculum_lint.py`'deki
+//! `check_clap_blocks`'un alkış bloğu kuralları burada da vardır.
 //!
 //! * [`rhythm`]: satır okunur mu, ölçü dolar mı, üretilen ritim modülde öğretilmiş mi;
 //! * [`target`]: geçme sayısı, tempo hedefi, çalınabilir perde, alıştırma alanları;
@@ -29,13 +29,13 @@ pub enum Rule {
     ValueNotTaught,
     /// Üretilen satır modülün en düşük yazılı temposunda açılmıyor.
     TempoNotLowest,
-    /// Geçme sayısı soru sayısını aşıyor ya da eksik.
+    /// Geçme sayısı eksik, soru sayısını aşıyor ya da seviye varsayılanının altında.
     PassCount,
     /// Geçme metnindeki sayı kuraldaki sayı değil.
     PassText,
-    /// Bölüm başlığındaki soru sayısı bölümdeki değil.
+    /// Bölümün başlığındaki ya da kaydındaki soru sayısı bölümdeki değil.
     SectionCount,
-    /// Görev metnindeki tempo hedefle uyuşmuyor.
+    /// Görev metnindeki ya da bölüm başlığındaki tempo hedefle uyuşmuyor.
     TempoTarget,
     /// Perde çalgıda yok.
     PitchOutOfRange,
@@ -49,13 +49,13 @@ pub enum Rule {
     NotesDiffer,
     /// Sözleşmenin yasakladığı söz.
     BannedWord,
-    /// İngilizce alanda Türkçe metin.
+    /// İngilizce alanda Türkçe metin ya da tersi.
     WrongLanguage,
     /// Kaynak kaydı sözleşmedeki biçimde değil.
     SourceForm,
     /// Görev metninden alındığı söylenen söz görev metninde yok.
     QuoteNotInTask,
-    /// Adı geçen ders yok.
+    /// Adı geçen ders yok ya da ön koşul dersten sonra geliyor.
     LessonNotFound,
     /// Alıntılanan satır adı geçen derste yazılı değil.
     LineNotInLesson,

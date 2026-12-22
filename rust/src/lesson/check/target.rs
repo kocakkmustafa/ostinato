@@ -20,7 +20,7 @@ pub(super) fn check(lesson: &V1Lesson, faults: &mut Faults) {
 }
 
 /// `At least 5 of 6 …` → (5, 6).
-fn scored(text: &str) -> Vec<(i64, i64)> {
+pub(super) fn scored(text: &str) -> Vec<(i64, i64)> {
     let words: Vec<&str> = text.split_whitespace().collect();
     let number = |i: usize| -> Option<i64> {
         let word = words.get(i)?.trim_matches(|c: char| !c.is_alphanumeric());
@@ -67,10 +67,38 @@ fn pass(lesson: &V1Lesson, faults: &mut Faults) {
             }
         }
     }
+    // §6.2: seviye varsayılanıyla geçen soruların en az %80'i, 3 ve 4. seviyede %85'i. Kısa
+    // sette tek hata yüzdeyi aşsa da serbesttir (`gtr-s3-m14-08`: 6 soruda 5).
+    let share = if lesson.level < 3 { 80 } else { 85 };
+    if let (true, Some(min), Some(_)) = (
+        practice.pass.level_default,
+        practice.pass.min_correct,
+        &practice.drill,
+    ) {
+        if min * 100 < asked * share && min < asked - 1 {
+            faults.add(
+                Rule::PassCount,
+                format!("minCorrect {min} of {asked} is under {share} %"),
+            );
+        }
+    }
     for section in &practice.sections {
         // `Chords: major or minor (3)`: başlık öğrenciye soru sayısını söyler.
         let title = section.title.en.strip_suffix(')');
         let said = title.and_then(|t| t.rsplit_once('(')?.1.parse::<i64>().ok());
+        // Başlık söylemiyorsa kayıttaki alıntı sayıyla başlıyorsa bölümün soru sayısıdır: `"20 notes from …"`.
+        let quoted = section.source.split_once(": \"").and_then(|(_, q)| {
+            let (count, _) = q.split_once(' ')?;
+            count.parse::<i64>().ok()
+        });
+        if let (Some(quoted), None, Some(drill)) = (quoted, said, &section.drill) {
+            if quoted != drill.count {
+                faults.add(
+                    Rule::SectionCount,
+                    format!("source says {quoted}, section asks {}", drill.count),
+                );
+            }
+        }
         if let (Some(said), Some(drill)) = (said, &section.drill) {
             if said != drill.count {
                 faults.add(
@@ -103,6 +131,25 @@ fn tempo(lesson: &V1Lesson, faults: &mut Faults) {
             );
         }
     }
+    for section in &practice.sections {
+        let title = &section.title.en;
+        let written = section.tempo.map(|t| (t.open, t.target));
+        let made = section
+            .clap
+            .as_ref()
+            .map(|c| (c.tempo.open, c.tempo.target));
+        for (open, target) in written.into_iter().chain(made) {
+            let named = numbers(title);
+            if !tempo_marks(title).is_empty()
+                && !(named.contains(&target) && (written.is_none() || named.contains(&open)))
+            {
+                faults.add(
+                    Rule::TempoTarget,
+                    format!("section {open} to {target}, title `{title}`"),
+                );
+            }
+        }
+    }
     for clap in claps(lesson) {
         if !marks.is_empty() && !named.contains(&clap.tempo.target) {
             faults.add(
@@ -124,8 +171,18 @@ fn tempo(lesson: &V1Lesson, faults: &mut Faults) {
 /// Yazılı perdeler çalgıda vardır: 24 perdeli gitar, 88 tuşlu piyano. Gitar standart akortludur;
 /// yalnız akort adımı (A1) olan ve görevinde D2'yi söyleyen derste 6. tel D2'ye iner (Drop D).
 fn pitches(lesson: &V1Lesson, line: &str, faults: &mut Faults) {
-    let Ok(score) = PracticeScore::parse(line, lesson.course == "gtr") else {
-        return;
+    // Yargıcın okumadığı satırda (çift ses, akor bası, teknik) sesler tek tek bakılır.
+    let events = match PracticeScore::parse(line, lesson.course == "gtr") {
+        Ok(score) => score.events,
+        Err(_) => line
+            .split(|c: char| c.is_whitespace() || "/+–[]()|".contains(c))
+            .filter_map(|piece| PracticeScore::parse(piece, false).ok())
+            .flat_map(|score| score.events)
+            // Bu yazımda gitarın `A5`, `A6`sı akor adıdır.
+            .filter(|e| {
+                lesson.course != "gtr" || !e.pitch_name.as_deref().is_some_and(is_chord_name)
+            })
+            .collect(),
     };
     let retuned = lesson.practice.engine_steps.iter().any(|s| s == "A1")
         && notes(&lesson.practice.task.en).contains("D2");
@@ -133,7 +190,7 @@ fn pitches(lesson: &V1Lesson, line: &str, faults: &mut Faults) {
     if let (true, Some(sixth)) = (retuned, tuning.last_mut()) {
         *sixth = 38;
     }
-    for event in &score.events {
+    for event in &events {
         let Some(midi) = event.midi else { continue };
         let playable = match lesson.course.as_str() {
             "gtr" => guitar_tab_position(midi, &tuning, 24).is_some(),
@@ -148,9 +205,13 @@ fn pitches(lesson: &V1Lesson, line: &str, faults: &mut Faults) {
     }
 }
 
+fn is_chord_name(pitch: &str) -> bool {
+    pitch.ends_with(['5', '6'])
+}
+
 // Alıştırma alanları.
 
-/// Türün tanıdığı alanlar (kılavuz §3).
+/// Türün tanıdığı alanlar: kılavuz §3'ün örnekleri ve yazılmış derslerin kullandıkları.
 fn fields(kind: &str) -> &'static [&'static str] {
     match kind {
         "tempo_compare" => &["baseBpm", "deltaPercent", "allowSame"],
@@ -316,6 +377,24 @@ fn rising(value: &Json, lowest: i64, highest: i64) -> bool {
     }
 }
 
+/// Kümelerin adları: yeni küme önce buraya, sonra derse yazılır.
+const SETS: &str = "\
+    fretboard_natural_notes major_scale_steps fretboard_root_names triad_tones \
+    guitar_parts_strings fretting_finger_numbers open_chord_names open_string_by_ear \
+    enharmonic_names pentatonic_roots white_key_names piano_finger_numbers black_key_names \
+    keyboard_note_names scale_fingerings seventh_chord_spelling roman_numeral_chords \
+    peg_turn_pitch tab_or_note_name tempo_words strum_arrows_to_names chord_symbol_suffix \
+    sustain_pedal pedal_or_dry chord_symbols voice_stop_signals voice_rest_rules breath_places \
+    melody_map voice_registers voice_load_plan degree_syllables range_work_principles \
+    melisma_figures song_learning_plan";
+/// Liste olarak yazılan kümenin öğeleri.
+const SYMBOLS: &str = "\
+    bar_line double_bar_line final_bar_line time_signature_4_4 beats_in_bar_4_4 \
+    line_1 line_2 line_3 line_4 line_5 space_1 space_2 space_3 space_4 \
+    repeat_start repeat_end first_ending second_ending \
+    interval_number_2 interval_number_3 interval_number_4 interval_number_5 interval_number_8 \
+    step skip";
+
 fn is_valid(kind: &str, name: &str, value: &Json) -> bool {
     const INTERVALS: [&str; 12] = [
         "m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8",
@@ -342,6 +421,22 @@ fn is_valid(kind: &str, name: &str, value: &Json) -> bool {
     };
     shaped
         && match name {
+            "set" => {
+                let names = if value.as_str().is_some() {
+                    SETS
+                } else {
+                    SYMBOLS
+                };
+                every(value, |s| names.split_whitespace().any(|n| n == s))
+            }
+            // Üretici adımı en çok bir oktavdan seçer.
+            "minSemitones" => value.as_int().is_some_and(|n| n <= 12),
+            "strings" => value.as_list().is_some_and(|items| {
+                items.iter().all(|s| match s {
+                    Json::Int(n) => (1..=6).contains(n),
+                    other => other.as_str().is_some_and(|n| note(n).is_some()),
+                })
+            }),
             "range" => is_range(value),
             "clef" | "clefs" => every(value, is_clef),
             "key" | "keys" => every(value, is_key),
@@ -358,7 +453,8 @@ fn is_valid(kind: &str, name: &str, value: &Json) -> bool {
             }),
             "baseBpm" => rising(value, 30, 240),
             "deltaPercent" => rising(value, 1, 100),
-            "frets" => rising(value, 0, 24),
+            // Şema en çok 15 perde çizer (Dart `fretboard`).
+            "frets" => rising(value, 0, 15),
             "bpm" => value.as_int().is_some_and(|b| (30..=240).contains(&b)),
             "bars" if kind == "rhythm_dictation" => {
                 value.as_int().is_some_and(|b| (1..=4).contains(&b))
