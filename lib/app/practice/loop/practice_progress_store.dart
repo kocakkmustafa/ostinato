@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show protected, visibleForTesting;
+import 'package:flutter/foundation.dart'
+    show ValueNotifier, protected, visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 
 import '../../account_data_directory.dart';
@@ -69,7 +70,7 @@ final class V1PracticeRecord {
   final int? completedBpm;
   final int? completedCriteria;
 
-  /// Deletion generation; null = not known yet. Only kept (O2-088 sets it).
+  /// Deletion number ([LessonGeneration]); null = not known yet.
   final int? generation;
 
   bool get passed => passedAt != null;
@@ -157,11 +158,13 @@ final class V1PracticeRecord {
   }
 
   /// Folds one finished run in. A pass is kept once reached. The run counts
-  /// for [deviceId]; the default is for records that are never stored.
+  /// for [deviceId]; the default is for records that are never stored. A
+  /// record that names [maxDevices] others counts no run of a new one.
   V1PracticeRecord withRun(
     PracticeRunSummary s,
     DateTime at, {
     String deviceId = 'in-memory',
+    int? generation,
   }) {
     double? best(double? old, double? next) => next == null
         ? old
@@ -176,7 +179,9 @@ final class V1PracticeRecord {
       runs: runsBase,
       runsByDevice: {
         ...runsByDevice,
-        deviceId: (runsByDevice[deviceId] ?? 0) + 1,
+        if (runsByDevice.length < maxDevices ||
+            runsByDevice.containsKey(deviceId))
+          deviceId: (runsByDevice[deviceId] ?? 0) + 1,
       },
       bestAccuracy: best(bestAccuracy, s.accuracy),
       bestHeard: best(bestHeard, s.total == 0 ? null : s.heard),
@@ -193,10 +198,39 @@ final class V1PracticeRecord {
       completedCriteria: completes
           ? practiceCriteriaVersion
           : completedCriteria,
-      generation: generation,
+      generation: generation ?? this.generation,
     );
   }
+
+  /// `docs/sync/O2-086-D-record-fields.md`, section 7.
+  static const int maxDevices = 64;
+
+  V1PracticeRecord withGeneration(int? generation) => V1PracticeRecord(
+    lessonId: lessonId,
+    runs: runsBase,
+    runsByDevice: runsByDevice,
+    bestAccuracy: bestAccuracy,
+    bestHeard: bestHeard,
+    bestBpm: bestBpm,
+    bests: bests,
+    lastRunAt: lastRunAt,
+    passedAt: passedAt,
+    passedBpm: passedBpm,
+    passedCriteria: passedCriteria,
+    completedAt: completedAt,
+    completedBpm: completedBpm,
+    completedCriteria: completedCriteria,
+    generation: generation,
+  );
 }
+
+/// Told after each saved result, so that syncing can send it. It carries
+/// nothing: not which account, lesson or result.
+final ValueNotifier<int> progressSaved = ValueNotifier<int>(0);
+
+/// Told after syncing changed the files, so that an open screen reads them
+/// again. It carries nothing either.
+final ValueNotifier<int> progressMerged = ValueNotifier<int>(0);
 
 /// OST-131: one-shot, content-free flag that a progress file was set aside.
 /// Carries no file name, path or content. No screen reads it: a screen asks
@@ -438,8 +472,7 @@ final class V1PracticeProgressStore
     Future<T> Function(File file) operation, {
     bool writing = false,
   }) => _operations.run(
-    (directory) =>
-        operation(File('${directory.path}/v1_practice_progress.v1.json')),
+    (directory) => operation(practiceProgressFile(directory)),
     writing: writing,
   );
 
@@ -465,22 +498,11 @@ final class V1PracticeProgressStore
   Future<LoadedProgress<V1PracticeRecord>> _read(
     File file,
     PracticeFileHeader? header,
-  ) => loadOrQuarantine(file, now, (text) {
-    final decoded = jsonDecode(text) as Map<String, dynamic>;
-    final read = progressFormatOf(decoded) == 1
-        ? V1PracticeRecord.fromFormat1
-        : V1PracticeRecord.fromJson;
-    final result = <String, V1PracticeRecord>{};
-    for (final item in decoded['records'] as List<dynamic>) {
-      final r = read(item as Map<String, dynamic>);
-      if (result.containsKey(r.lessonId)) {
-        throw const FormatException('Duplicate practice record');
-      }
-      result[r.lessonId] = r;
-    }
-    header?.read(decoded);
-    return result;
-  });
+  ) => loadOrQuarantine(
+    file,
+    now,
+    (text) => decodePracticeFile(text, header ?? PracticeFileHeader()),
+  );
 
   @override
   Future<V1PracticeRecord> recordRun(
@@ -495,33 +517,110 @@ final class V1PracticeProgressStore
     final loaded = await _load(file, header);
     final records = loaded.records;
     final next = (records[lessonId] ?? V1PracticeRecord(lessonId: lessonId))
-        .withRun(summary, at ?? DateTime.now(), deviceId: header.deviceId);
+        .withRun(
+          summary,
+          at ?? DateTime.now(),
+          deviceId: header.deviceId,
+          generation: header.numberForWriting(lessonId),
+        );
     records[lessonId] = next;
     // OST-227: a newer app's file is never written; the result stays in memory.
     if (loaded.newerSchema) return next;
-    await _writeRecords(
-      file,
-      records.values.map((r) => r.toJson()),
-      header: header.toJson(),
-    );
+    await writeProgressFile(file, encodePracticeFile(records.values, header));
+    progressSaved.value++;
     return next;
   }, writing: true);
 }
 
-/// Atomic write of `{schemaVersion, ...header, records: [...]}` (temp +
-/// rename).
-Future<void> _writeRecords(
-  File file,
-  Iterable<Map<String, Object?>> records, {
-  Map<String, Object?> header = const {},
-}) async {
+File practiceProgressFile(Directory accountDirectory) =>
+    File('${accountDirectory.path}/v1_practice_progress.v1.json');
+
+/// Fills [header]; rows that a deletion left behind are not returned.
+Map<String, V1PracticeRecord> decodePracticeFile(
+  String text,
+  PracticeFileHeader header,
+) {
+  final decoded = jsonDecode(text) as Map<String, dynamic>;
+  final read = progressFormatOf(decoded) == 1
+      ? V1PracticeRecord.fromFormat1
+      : V1PracticeRecord.fromJson;
+  final result = <String, V1PracticeRecord>{};
+  for (final item in decoded['records'] as List<dynamic>) {
+    final r = read(item as Map<String, dynamic>);
+    if (result.containsKey(r.lessonId)) {
+      throw const FormatException('Duplicate practice record');
+    }
+    result[r.lessonId] = r;
+  }
+  header.read(decoded);
+  return result..removeWhere((id, r) => !header.uses(id, r.generation));
+}
+
+Map<String, Object?> encodePracticeFile(
+  Iterable<V1PracticeRecord> records,
+  PracticeFileHeader header,
+) => {
+  'schemaVersion': progressFileFormat,
+  ...header.toJson(),
+  'records': [for (final r in records) r.toJson()],
+};
+
+/// Atomic write (temp + rename). Only inside the write queue of the account's
+/// directory ([AccountDataOperations]).
+Future<void> writeProgressFile(File file, Map<String, Object?> content) async {
   await file.parent.create(recursive: true);
   final temp = File('${file.path}.tmp');
-  await temp.writeAsString(
-    '${jsonEncode({'schemaVersion': progressFileFormat, ...header, 'records': records.toList()})}\n',
-    flush: true,
-  );
+  await temp.writeAsString('${jsonEncode(content)}\n', flush: true);
   await temp.rename(file.path);
+}
+
+/// The header of the practice file beside another progress file, with the whole
+/// decoded file; null when there is none that this app can read (its own store
+/// sets a damaged one aside) or when it has no numbers.
+Future<(PracticeFileHeader, Map<String, dynamic>)?> _practiceHeader(
+  Directory directory,
+) async {
+  try {
+    final file = practiceProgressFile(directory);
+    if (!await file.exists()) return null;
+    final text = utf8.decode(await file.readAsBytes());
+    // Until the account has synced there are no numbers: no second parse.
+    if (!text.contains('"generations"')) return null;
+    final decoded = jsonDecode(text) as Map<String, dynamic>;
+    if (progressFormatOf(decoded) == 1) return null;
+    return (PracticeFileHeader()..read(decoded), decoded);
+  } on NewerSchemaFile {
+    return null;
+  } on FormatException {
+    return null;
+  } on TypeError {
+    return null;
+  }
+}
+
+/// Which rows of a file beside the practice file are still in use.
+Future<bool Function(String lessonId, int? generation)> rowsInUse(
+  Directory directory,
+) async =>
+    (await _practiceHeader(directory))?.$1.uses ?? (String _, int? _) => true;
+
+/// The number for a new row in a file beside the practice file; null = not
+/// known yet. A restart after a deletion is written to the header first: a cut
+/// between the two writes then leaves an empty lesson, never a row in use that
+/// counts as deleted.
+Future<int?> numberForNewRow(Directory directory, String lessonId) async {
+  final found = await _practiceHeader(directory);
+  if (found == null) return null;
+  final (header, file) = found;
+  final restart = header.generations[lessonId]?.deleted ?? false;
+  final number = header.numberForWriting(lessonId);
+  if (restart) {
+    await writeProgressFile(practiceProgressFile(directory), {
+      ...file,
+      ...header.toJson(),
+    });
+  }
+  return number;
 }
 
 /// What a non-loop lesson completion rests on. Kept apart from
@@ -572,8 +671,16 @@ final class V1LessonCheck {
   /// self-report, or from before there were versions.
   final int? criteria;
 
-  /// Deletion generation; null = not known yet. Only kept (O2-088 sets it).
+  /// Deletion number ([LessonGeneration]); null = not known yet.
   final int? generation;
+
+  V1LessonCheck withGeneration(int? generation) => V1LessonCheck(
+    lessonId: lessonId,
+    evidence: evidence,
+    at: at,
+    criteria: criteria,
+    generation: generation,
+  );
 
   bool get measured =>
       evidence == V1CheckEvidence.tunerCheck ||
@@ -669,20 +776,13 @@ final class V1LessonCheckStore
   Future<LoadedProgress<V1LessonCheck>> _load(File file) =>
       noted(file, _read(file));
 
-  Future<LoadedProgress<V1LessonCheck>> _read(File file) =>
-      loadOrQuarantine(file, now, (text) {
-        final decoded = jsonDecode(text) as Map<String, dynamic>;
-        progressFormatOf(decoded);
-        final result = <String, V1LessonCheck>{};
-        for (final item in decoded['records'] as List<dynamic>) {
-          final c = V1LessonCheck.fromJson(item as Map<String, dynamic>);
-          if (result.containsKey(c.lessonId)) {
-            throw const FormatException('Duplicate lesson check');
-          }
-          result[c.lessonId] = c;
-        }
-        return result;
-      });
+  Future<LoadedProgress<V1LessonCheck>> _read(File file) async {
+    final loaded = await loadOrQuarantine(file, now, decodeLessonChecks);
+    if (loaded.records.isEmpty) return loaded;
+    final inUse = await rowsInUse(file.parent);
+    loaded.records.removeWhere((id, c) => !inUse(id, c.generation));
+    return loaded;
+  }
 
   /// [criteria]: the rules of a measured check; a self-report has none.
   @override
@@ -697,7 +797,7 @@ final class V1LessonCheckStore
     }
     final loaded = await _load(file);
     final checks = loaded.records;
-    final next = mergeLessonCheck(
+    var next = mergeLessonCheck(
       checks[lessonId],
       V1LessonCheck(
         lessonId: lessonId,
@@ -708,13 +808,35 @@ final class V1LessonCheckStore
       ),
     );
     if (identical(next, checks[lessonId])) return next;
-    checks[lessonId] = next;
     // OST-227: a newer app's file is never written; the result stays in memory.
     if (loaded.newerSchema) return next;
-    await _writeRecords(file, checks.values.map((c) => c.toJson()));
+    final number = await numberForNewRow(file.parent, lessonId);
+    if (number != null) next = next.withGeneration(number);
+    checks[lessonId] = next;
+    await writeProgressFile(file, encodeLessonChecks(checks.values));
+    progressSaved.value++;
     return next;
   }, writing: true);
 }
+
+Map<String, V1LessonCheck> decodeLessonChecks(String text) {
+  final decoded = jsonDecode(text) as Map<String, dynamic>;
+  progressFormatOf(decoded);
+  final result = <String, V1LessonCheck>{};
+  for (final item in decoded['records'] as List<dynamic>) {
+    final c = V1LessonCheck.fromJson(item as Map<String, dynamic>);
+    if (result.containsKey(c.lessonId)) {
+      throw const FormatException('Duplicate lesson check');
+    }
+    result[c.lessonId] = c;
+  }
+  return result;
+}
+
+Map<String, Object?> encodeLessonChecks(Iterable<V1LessonCheck> checks) => {
+  'schemaVersion': progressFileFormat,
+  'records': [for (final c in checks) c.toJson()],
+};
 
 /// The first completion is kept; a measured tuner check replaces a
 /// self-report, and a passed drill replaces a self-report.

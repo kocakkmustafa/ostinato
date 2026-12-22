@@ -35,6 +35,7 @@ import 'ownership_guarded_account_client.dart';
 import 'sensitive_screen/sensitive_screen_guard.dart';
 import 'session/ostinato_session_storage.dart';
 import 'session/session_install_guard.dart' show SessionInstallMarker;
+import 'sync/progress_sync.dart';
 
 const _url = String.fromEnvironment('MOTION_SUPABASE_URL');
 const _publishableKey = String.fromEnvironment(
@@ -177,6 +178,9 @@ AccountConnection bindMotionAccountRuntime(
   // OST-119 (b): only tests replace the store and the server check.
   @visibleForTesting PurchaseAdapter? purchaseAdapter,
   @visibleForTesting ServerAdapter? purchaseServer,
+  // O2-088: closed by default. Only tests pass another value.
+  @visibleForTesting
+  bool progressSyncAvailable = ostinatoProgressSyncAvailable,
 }) {
   final ownership = AccountOwnershipEpoch(
     runtime: runtime,
@@ -328,6 +332,24 @@ AccountConnection bindMotionAccountRuntime(
     parentalConsentOpen: parentalConsentEnabled,
   );
 
+  final progressSync = progressSyncAvailable
+      ? ProgressSync(
+          transport: (request) => _askProgressService(runtime, request),
+          owner: () {
+            final id = runtime.userId.value;
+            return id != null &&
+                    runtime.isCurrentSessionVerified &&
+                    ownership.value
+                ? (userId: id.toLowerCase(), epoch: ownership.revision)
+                : null;
+          },
+          ownerChanges: Listenable.merge([
+            ownership,
+            runtime.identityVerification,
+          ]),
+        )
+      : null;
+
   return AccountConnection(
     userId: runtime.userId,
     passwordRecovery: runtime.passwordRecovery,
@@ -337,6 +359,7 @@ AccountConnection bindMotionAccountRuntime(
       if (disposed) return;
       disposed = true;
       purchaseHub?.dispose();
+      progressSync?.dispose();
       ownership.dispose();
       runtime.dispose();
     },
@@ -345,6 +368,7 @@ AccountConnection bindMotionAccountRuntime(
         ? membershipPage
         : null,
     membershipResume: resume,
+    progressSync: progressSync,
     startPurchaseListener: ostinatoPaidFeaturesAvailable
         ? () => hub().start()
         : null,
@@ -389,6 +413,23 @@ AccountConnection bindMotionAccountRuntime(
       teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     ),
   );
+}
+
+/// One request to the progress service with the session of this moment. An
+/// answer with an error status is an answer; no answer throws.
+Future<({int status, Object? body})> _askProgressService(
+  MotionAccountRuntime runtime,
+  Map<String, Object?> request,
+) async {
+  try {
+    final answer = await runtime.account.supabase.functions.invoke(
+      'motion-ostinato-progress',
+      body: request,
+    );
+    return (status: answer.status, body: answer.data as Object?);
+  } on FunctionException catch (error) {
+    return (status: error.status, body: error.details as Object?);
+  }
 }
 
 /// Forgets the remembered membership answer around [erase] (local data
