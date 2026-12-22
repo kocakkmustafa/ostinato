@@ -463,7 +463,8 @@ void main() {
     // OST-085 adds 2 (MembershipCopy.ageFirst and ageFirstButton, the "birth month and year first" prompt): 11800 + 2 = 11802.
     // O2-092-T1: one new pair for the five guitar level tests (no kept-parts promise): 11802 + 1 = 11803.
     // O2-087 adds 2 (update-to-see line, damaged test parts): 11803 + 2 = 11805.
-    expect(appMessageIds, hasLength(11805));
+    // O2-087 progress copy card adds 6 (SettingsCopy.progressCopy*): 11805 + 6 = 11811.
+    expect(appMessageIds, hasLength(11811));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

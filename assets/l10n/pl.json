@@ -2289,6 +2289,12 @@
 "d0fbe252c4bbaaa5":"Aby pokazać odpowiednie opcje członkostwa, Ostinato potrzebuje najpierw Twojego miesiąca i roku urodzenia.",
 "d630199ad147955a":"Podaj miesiąc i rok urodzenia",
 "f1f02203c4363511":"Zaktualizuj aplikację, aby zobaczyć zapisane postępy.",
-"a9efaaa53bc6a72f":"Nie udało się odczytać zapisanych części testów, więc testy zaczynają się od pierwszej części. Uszkodzony plik zostaje na tym urządzeniu."
+"a9efaaa53bc6a72f":"Nie udało się odczytać zapisanych części testów, więc testy zaczynają się od pierwszej części. Uszkodzony plik zostaje na tym urządzeniu.",
+"afb3bfd00b7a240c":"Skopiuj swoje postępy",
+"bcfd367a0616d6ce":"Kopiuje wyniki lekcji, samosprawdzenia i części testów jako czytelny tekst (JSON). Wklej go tam, gdzie chcesz go zachować. Kopia nie zawiera adresu e-mail, zakupów ani nagrań dźwięku. Ta wersja nie może wczytać kopii z powrotem do aplikacji.",
+"cc62f104a105b87a":"Skopiuj postępy",
+"162f0b048402f658":"Skopiowano postępy. Wklej je tam, gdzie chcesz je zachować.",
+"e4065c4c279201ee":"Nie ma zapisanych postępów w lekcjach do skopiowania.",
+"33aa8683734f39bd":"Nie udało się skopiować postępów. Spróbuj ponownie."
 }
 }
