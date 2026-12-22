@@ -1,5 +1,5 @@
 // O2-058 (OST-058 / OST-197): the session move proven across launches, with
-// the REAL plain store of supabase_flutter (SharedPreferencesLocalStorage),
+// the app's REAL plain store on shared_preferences,
 // the real install marker file and Core's real migrating store. Only the
 // Keychain/Keystore is a fake. In-memory legacy fakes hid a defect here: the
 // real store may be initialized only once per instance.
@@ -211,9 +211,10 @@ void main() {
       () async {
         LocalStorage dying(String key) => _UndeletablePlain(key);
         await launch(legacyFactory: dying);
-        final second = await launch(legacyFactory: dying);
+        final second = await launch(legacyFactory: _FrozenPlain.new);
         await second.persistSession(_new);
         expect(vault.values, {_key: _new});
+        expect(await plain(), _old, reason: 'the older one is still there');
 
         final next = await launch();
         expect(await next.accessToken(), _new);
@@ -426,7 +427,13 @@ class _UnwritableMarker implements SessionInstallMarkerStore {
   Future<bool> isSet() => _file.isSet();
 
   @override
+  Future<bool> isSignedOut() => _file.isSignedOut();
+
+  @override
   Future<void> markSet() async => throw const FileSystemException('disk');
+
+  @override
+  Future<void> markSignedOut() => markSet();
 
   @override
   Future<void> clear() => _file.clear();
@@ -438,4 +445,12 @@ class _UndeletablePlain extends SharedPreferencesLocalStorage {
 
   @override
   Future<void> removePersistedSession() async => throw _Killed();
+}
+
+class _FrozenPlain extends _UndeletablePlain {
+  _FrozenPlain(super.key);
+
+  @override
+  Future<void> persistSession(String persistSessionString) async =>
+      throw _Killed();
 }

@@ -52,6 +52,7 @@ class _Legacy extends LocalStorage {
 
 class _Marker implements SessionInstallMarkerStore {
   bool set = false;
+  bool signedOut = false;
   Object? failSet;
 
   @override
@@ -61,10 +62,21 @@ class _Marker implements SessionInstallMarkerStore {
   Future<void> markSet() async {
     if (failSet != null) throw failSet!;
     set = true;
+    signedOut = false;
   }
 
   @override
-  Future<void> clear() async => set = false;
+  Future<bool> isSignedOut() async => signedOut;
+
+  @override
+  Future<void> markSignedOut() async {
+    if (failSet != null) throw failSet!;
+    set = false;
+    signedOut = true;
+  }
+
+  @override
+  Future<void> clear() async => set = signedOut = false;
 }
 
 class _ThrowingMarker extends _Marker {
