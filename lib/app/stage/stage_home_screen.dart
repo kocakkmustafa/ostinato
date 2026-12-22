@@ -32,6 +32,7 @@ import '../practice/setup/setup_profile_store.dart';
 import '../ui_copy.dart';
 import '../audio/mic_permission_gate.dart';
 import '../practice/setup/setup_wizard_screen.dart';
+import '../screens/settings_copy.dart';
 import '../screens/settings_screen.dart';
 import '../tuner/session_tuning_gate.dart';
 import '../tuner/tunings.dart';
@@ -281,6 +282,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   V1CourseCatalog? _ghostCatalog;
   bool _pinned = false;
   bool _notice = false;
+
+  /// O2-087: what the learner must know about their saved progress file (a
+  /// newer app's or a damaged one). Stays until a run starts.
+  final Set<UiCopy> _fileNotices = {};
   bool _startUnverified = false;
   late final StageLayerManager _ownLayers = StageLayerManager();
   StageLayerManager get _layers => widget.layerManager ?? _ownLayers;
@@ -471,6 +476,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (!_inited || id != _accountId) {
       _inited = true;
       _accountId = id;
+      _fileNotices.clear();
       if (_previewLock) {
         // The practice screen is rebuilt for the new account.
         _previewLock = false;
@@ -515,6 +521,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           await (widget.checksFactory?.call(id) ??
                   V1LessonCheckStore(accountUserId: id))
               .load();
+      _takeFileNotices(id);
       final state = V1CourseState(catalog, records, checks);
       // Same rule as `admitV1Lesson` (free lessons open; a paid one needs a
       // membership), asked WITHOUT its sign-in / membership-page side effects.
@@ -586,6 +593,18 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     } on Object {
       return null;
     }
+  }
+
+  /// O2-087: the same notices as the course list, the newer version first.
+  /// Taken once; dropped when the account changed while [id]'s files were read.
+  void _takeFileNotices(String? id) {
+    final newer = V1ProgressNewerSchemaNotice.takePending();
+    final damaged = V1ProgressQuarantineNotice.takePending();
+    if (!mounted || id != _accountId || !(newer || damaged)) return;
+    setState(() {
+      if (newer) _fileNotices.addAll(SettingsCopy.newerVersionLines);
+      if (damaged) _fileNotices.add(SettingsCopy.progressQuarantined);
+    });
   }
 
   /// A run was written (or failed to be): read the records again and derive
@@ -696,6 +715,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         _shelfOpen = false;
         _helpOpen = false;
         _notice = false;
+        _fileNotices.clear();
       }
     });
   }
@@ -1164,6 +1184,30 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                           headline,
                           key: const Key('stage-headline'),
                           style: hankenText(size: OstinatoType.small),
+                        ),
+                      ),
+                    if (_fileNotices.isNotEmpty && !_busy)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          OstinatoSpace.lg,
+                          OstinatoSpace.xsPlus,
+                          OstinatoSpace.lg,
+                          0,
+                        ),
+                        child: Semantics(
+                          key: const Key('stage-file-notice'),
+                          liveRegion: true,
+                          container: true,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              for (final line in _fileNotices)
+                                Text(
+                                  uiText(context, line),
+                                  style: hankenText(size: OstinatoType.small),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     if (_micOff) _listeningOff(context, data),

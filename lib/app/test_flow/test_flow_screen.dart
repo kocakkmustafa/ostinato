@@ -59,6 +59,10 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   /// O2-087: the saved parts belong to a newer app; nothing is written.
   bool _newerFile = false;
 
+  /// O2-087: the part result that could not be written (a full disk); the
+  /// screen says so and Retry writes the same result again.
+  ({int index, bool passed})? _unsaved;
+
   List<V1TestSection> get _parts => widget.lesson.practice.sections;
 
   @override
@@ -98,25 +102,58 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     unawaited(_load());
   }
 
-  Widget _loadError(BuildContext context) => Center(
-    key: const Key('test-flow-load-error'),
-    child: Padding(
+  Widget _loadError(BuildContext context) => _errorView(
+    context,
+    name: 'load',
+    message: localized(
+      context,
+      'Your practice could not be loaded.',
+      'Çalışman yüklenemedi.',
+    ),
+    onRetry: _retryLoad,
+  );
+
+  Widget _saveError(
+    BuildContext context,
+    ({int index, bool passed}) result,
+  ) => _errorView(
+    context,
+    name: 'save',
+    message: localized(
+      context,
+      'This result could not be saved on the device.',
+      'Bu sonuç cihaza kaydedilemedi.',
+    ),
+    onRetry: () {
+      setState(() {
+        _unsaved = null;
+        _results = null; // busy until the write and the read are done
+      });
+      unawaited(_save(result.index, passed: result.passed));
+    },
+  );
+
+  Widget _errorView(
+    BuildContext context, {
+    required String name,
+    required String message,
+    required VoidCallback onRetry,
+  }) => Center(
+    key: Key('test-flow-$name-error'),
+    child: SingleChildScrollView(
       padding: const EdgeInsets.all(OstinatoSpace.xl),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            localized(
-              context,
-              'Your practice could not be loaded.',
-              'Çalışman yüklenemedi.',
-            ),
-            textAlign: TextAlign.center,
+          Semantics(
+            container: true,
+            liveRegion: true,
+            child: Text(message, textAlign: TextAlign.center),
           ),
           const SizedBox(height: OstinatoSpace.md),
           OutlinedButton(
-            key: const Key('test-flow-load-retry'),
-            onPressed: _retryLoad,
+            key: Key('test-flow-$name-retry'),
+            onPressed: onRetry,
             child: Text(localized(context, 'Retry', 'Yeniden dene')),
           ),
         ],
@@ -150,10 +187,27 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     final part = _parts[index];
     final passed = await (widget.runPart ?? _defaultRun)(context, part);
     if (passed == null || !mounted) return;
-    await widget.store.record(widget.lesson.id, index, passed: passed);
-    await _load();
-    if (_next == null) {
-      await widget.checks.record(widget.lesson.id, V1CheckEvidence.testPass);
+    await _save(index, passed: passed);
+  }
+
+  /// Writes one part result and, with the last part, the passed test. Writing
+  /// the same result twice changes nothing, so Retry may repeat all of it.
+  Future<void> _save(int index, {required bool passed}) async {
+    try {
+      await widget.store.record(widget.lesson.id, index, passed: passed);
+      await _load();
+      if (_next == null) {
+        await widget.checks.record(widget.lesson.id, V1CheckEvidence.testPass);
+      }
+    } on NewerSchemaFile {
+      if (mounted) {
+        setState(() {
+          _results = null;
+          _newerFile = true;
+        });
+      }
+    } on Object {
+      if (mounted) setState(() => _unsaved = (index: index, passed: passed));
     }
   }
 
@@ -194,11 +248,14 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     final palette = OstinatoPalette.of(context);
     final results = _results;
     final next = _next;
+    final unsaved = _unsaved;
     return Scaffold(
       backgroundColor: palette.surface,
       appBar: AppBar(title: _fitTitle(widget.lesson.title.of(context))),
       body: SafeArea(
-        child: results == null
+        child: unsaved != null
+            ? _saveError(context, unsaved)
+            : results == null
             ? (_newerFile
                   ? _newerFileNotice()
                   : _loadFailed
