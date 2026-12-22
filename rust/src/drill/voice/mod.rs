@@ -21,8 +21,9 @@ use crate::lesson::v1::Drill;
 pub use screen::AU_CLAIR;
 use situations::{TeacherAnswer, SETS};
 
-/// Bir soruda gösterilen seçenek sayısının üst sınırı. Dersler seçenekleri
-/// görev yazısında sayar; en uzunu beştir (`voc-s4-m19-01`).
+/// Bir soruda gösterilen seçenek sayısının üst sınırı. Görev yazısında sayılan en
+/// uzun liste beştir (`voc-s4-m19-01`); altı ve yedi seçenekli iki kümeden doğru
+/// cevapla birlikte beşi gösterilir.
 const MAX_OPTIONS: usize = 5;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -118,6 +119,9 @@ pub struct Round {
     /// Dersin saydığı ama cevabı yazısında olmayan durumlar: sorulmaz,
     /// öğretmenin cevabını bekler (O2-152).
     pub waiting: Vec<String>,
+    /// Sorulabilen bütün durumların cevabı AYNI: blok çalışır ama öğretmenin
+    /// cevapları gelene dek hiçbir şey ölçmez. Ekran bunu geçme saymaz (O2-155).
+    pub one_answer: bool,
 }
 
 /// `drill` bloğunun soruları. Aynı tohum aynı soruları verir.
@@ -125,7 +129,8 @@ pub fn round(drill: &Drill, seed: u64, teacher: &[TeacherAnswer]) -> Result<Roun
     let rng = &mut SplitMix64::new(seed);
     let p = &drill.params;
     let count = usize::try_from(drill.count).unwrap_or(0);
-    if count == 0 {
+    // Ders okuyucusunun sınırı da 40'tır.
+    if count == 0 || count > 40 {
         return Err(DrillError::EmptyParam("count"));
     }
     let questions = match drill.kind.as_str() {
@@ -139,8 +144,7 @@ pub fn round(drill: &Drill, seed: u64, teacher: &[TeacherAnswer]) -> Result<Roun
                         .iter()
                         .find(|s| s.name == name)
                         .ok_or_else(|| fail(name))?;
-                    let (questions, waiting) = situations::questions(rng, set, count, p, teacher)?;
-                    return Ok(Round { questions, waiting });
+                    return situations::questions(rng, set, count, p, teacher);
                 }
             },
             _ => return Err(DrillError::EmptyParam("set")),
@@ -157,6 +161,7 @@ pub fn round(drill: &Drill, seed: u64, teacher: &[TeacherAnswer]) -> Result<Roun
     Ok(Round {
         questions,
         waiting: Vec::new(),
+        one_answer: false,
     })
 }
 

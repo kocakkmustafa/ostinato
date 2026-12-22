@@ -33,7 +33,7 @@ fn gap(
     between(rng, low, max)
 }
 
-/// `voc-s1-m02-01` (iki nota: hangisi tiz) ve `voc-s2-m09-05` (üç nota: biçim).
+/// `voc-s1-m02-01` (iki nota: "choose the higher one", birinci mi ikinci mi) ve `voc-s2-m09-05` (üç nota: biçim).
 pub(super) fn pitch_direction(rng: &mut SplitMix64, count: usize, p: &Json) -> Asked {
     let (lo, hi) = range(p)?;
     let min = int(p, "minSemitones")?;
@@ -54,7 +54,7 @@ pub(super) fn pitch_direction(rng: &mut SplitMix64, count: usize, p: &Json) -> A
                 .iter()
                 .flat_map(|m| louder.iter().map(move |l| (*m, *l)))
                 .collect();
-            let options: Vec<String> = [(1, "higher"), (-1, "lower"), (0, "same")]
+            let options: Vec<String> = [(-1, "first_note"), (1, "second_note"), (0, "same")]
                 .iter()
                 .filter(|(m, _)| moves.contains(m))
                 .map(|(_, name)| (*name).to_owned())
@@ -71,12 +71,12 @@ pub(super) fn pitch_direction(rng: &mut SplitMix64, count: usize, p: &Json) -> A
                     }
                 }
                 let answer = match direction {
-                    1 => "higher",
-                    -1 => "lower",
+                    1 => "second_note",
+                    -1 => "first_note",
                     _ => "same",
                 };
                 out.push(VoiceQuestion {
-                    kind: "pitch_direction",
+                    kind: "higher_note",
                     shown: Vec::new(),
                     reply: Reply::One(place(&options, answer)),
                     options: options.clone(),
@@ -97,6 +97,11 @@ pub(super) fn pitch_direction(rng: &mut SplitMix64, count: usize, p: &Json) -> A
                 .iter()
                 .flat_map(|a| moves.iter().map(move |b| (*a, *b)))
                 .collect();
+            // İki adım aynı yöne gidince de aralıkta kalınır.
+            let max = max.min((hi - lo) / 2);
+            if min > max {
+                return Err(DrillError::BadRange);
+            }
             let mut out = Vec::new();
             for shape in deal(rng, &shapes, count) {
                 let first_step = shape.0 * between(rng, min, max)?;
@@ -284,7 +289,8 @@ pub(super) fn major_or_minor(rng: &mut SplitMix64, count: usize, p: &Json) -> As
 
 /// Majör ton, ilgili minörü ve iki yönün yanlış seçenekleri. İlk yanlış, küçük
 /// üçlünün ters yöne sayılmasıdır ("the minor home was placed above do");
-/// ötekiler sorulan tonun 5. ve 2. derecesi.
+/// ötekiler sorulan tonun 5. ve 2. derecesi (Si minörde 2. yerine 4.: yoksa tek
+/// diyezsiz seçenek cevap olurdu).
 struct Pair {
     major: &'static str,
     minor: &'static str,
@@ -315,7 +321,7 @@ const PAIRS: [Pair; 4] = [
         major: "D",
         minor: "B",
         not_minor: ["F", "A", "E"],
-        not_major: ["G#", "F#", "C#"],
+        not_major: ["G#", "F#", "E"],
     },
 ];
 
@@ -343,15 +349,25 @@ pub(super) fn relative_home(rng: &mut SplitMix64, count: usize, p: &Json) -> Ask
         let pool: Vec<String> = wrong.map(String::from).to_vec();
         let (options, at) = super::some_options(rng, answer, &pool);
         let mut option_sounds = Vec::new();
+        let tonic = note_to_midi(&format!("{home}3"))?;
         for option in &options {
-            option_sounds.push(melody(&[note_to_midi(&format!("{option}3"))?], NOTE_MS));
+            // "From do, go down a minor third"; majör ev ise minörün üstündedir.
+            let up = (note_to_midi(&format!("{option}3"))? - tonic).rem_euclid(OCTAVE);
+            // İnen örnek bir oktav yukarıdan başlar; yoksa ses aralığının altına düşerdi.
+            let high = tonic + OCTAVE;
+            let pair = if mode == "major" {
+                [high, tonic + up]
+            } else {
+                [tonic, tonic + up]
+            };
+            option_sounds.push(melody(&pair, NOTE_MS));
         }
         out.push(VoiceQuestion {
             kind: "relative_home",
             shown: vec![home.to_owned(), mode.to_owned()],
             options,
             reply: Reply::One(at),
-            sound: cadence(note_to_midi(&format!("{home}3"))?, mode == "minor"),
+            sound: cadence(tonic, mode == "minor"),
             option_sounds,
         });
     }

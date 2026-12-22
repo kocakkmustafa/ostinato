@@ -6,7 +6,7 @@
 //! içinde adıyla bekler ve öğretmenin cevabı (O2-152) [`TeacherAnswer`] değeri
 //! olarak gelir. Burada tahmin yoktur.
 
-use super::{deal, fail, some_options, strings, Reply, VoiceQuestion};
+use super::{deal, fail, some_options, strings, Reply, Round, VoiceQuestion};
 use crate::drill::rng::SplitMix64;
 use crate::drill::DrillError;
 use crate::lesson::json::Json;
@@ -39,11 +39,13 @@ pub struct Set {
 }
 
 /// Öğretmenin bir duruma verdiği cevap (O2-152). Yazıdan gelen cevabın önüne geçer.
+/// `also_right`: öğretmenin doğru saydığı öbür seçenekler; yanlış diye gösterilmez.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TeacherAnswer {
     pub set: String,
     pub situation: String,
     pub answer: String,
+    pub also_right: Vec<String>,
 }
 
 const fn says(
@@ -79,6 +81,8 @@ const STOP: &str = "voc-s1-m01-01";
 const REST: &str = "voc-s1-m01-07";
 const BREATH: &str = "voc-s2-m08-06";
 const REGISTERS: &str = "voc-s3-m11-01";
+const SCALE: &str = "voc-s1-m03-04";
+const LOW_NOTES: &str = "voc-s1-m03-07";
 const LOAD: &str = "voc-s3-m11-11";
 const RANGE: &str = "voc-s4-m15-01";
 const MELISMA: &str = "voc-s4-m17-01";
@@ -90,7 +94,7 @@ const HOARSE: &str = "A hoarse, ill or very tired voice means no singing today";
 const END_EARLY: &str = "End the session early when singing starts to take more effort.";
 const NEAR_EDGES: &str = "Near the edges, sing softer and lighter, not louder.";
 
-/// Ses kursunun durum kümeleri; her biri tek dersindir.
+/// Ses kursunun durum kümeleri; her birini tek ders sorar.
 pub const SETS: &[Set] = &[
     Set {
         name: "voice_stop_signals",
@@ -99,9 +103,10 @@ pub const SETS: &[Set] = &[
             teacher("mouth_a_little_dry"),
             teacher("voice_tired_after_long_talking"),
             says("hoarse_or_ill_today", "stop_for_today", STOP, HOARSE),
-            says("pain_or_burning", "stop_for_today", STOP, STOP_AT_ONCE),
-            says("dizzy", "stop_for_today", STOP, STOP_AT_ONCE),
-            says("effort_keeps_growing", "stop_for_today", STOP, STOP_AT_ONCE),
+            // Yazı "hemen dur" der; aynı gün dinlenip sürmeyi ayırmaz. O seçenek gösterilmez.
+            except(says("pain_or_burning", "stop_for_today", STOP, STOP_AT_ONCE), &["pause_and_rest"]),
+            except(says("dizzy", "stop_for_today", STOP, STOP_AT_ONCE), &["pause_and_rest"]),
+            except(says("effort_keeps_growing", "stop_for_today", STOP, STOP_AT_ONCE), &["pause_and_rest"]),
             teacher("high_note_needs_pushing"),
         ],
     },
@@ -183,11 +188,14 @@ pub const SETS: &[Set] = &[
                 REGISTERS,
                 "Head voice feels lighter and higher.",
             ),
-            says(
-                "few_notes_where_the_voice_flips",
-                "break_area",
-                REGISTERS,
-                "Those notes are the break",
+            except(
+                says(
+                    "few_notes_where_the_voice_flips",
+                    "break_area",
+                    REGISTERS,
+                    "Those notes are the break",
+                ),
+                &["lighter_and_slower"],
             ),
             // Çatlama da "break" cümlesinde geçer; ad seçeneği bu soruda gösterilmez.
             except(
@@ -199,7 +207,16 @@ pub const SETS: &[Set] = &[
                 ),
                 &["break_area"],
             ),
-            teacher("top_note_feels_tight"),
+            // 1. seviyenin sözü; hafifletmeyi yanlış saymaz.
+            except(
+                says(
+                    "top_note_feels_tight",
+                    "turn_back_or_skip",
+                    SCALE,
+                    "If the top notes feel tight, turn back at la.",
+                ),
+                &["lighter_and_slower"],
+            ),
             except(
                 says(
                     "colour_changes_suddenly_on_the_way_up",
@@ -287,7 +304,12 @@ pub const SETS: &[Set] = &[
                 RANGE,
                 "A note that needs a push, a lifted chin or a tight throat is outside your range today.",
             ),
-            teacher("press_down_for_low_note"),
+            says(
+                "press_down_for_low_note",
+                "forcing",
+                LOW_NOTES,
+                "don't press on the low notes",
+            ),
             teacher("beat_last_weeks_top_note"),
             says(
                 "keep_going_through_scratchy_throat",
@@ -389,6 +411,23 @@ pub const SETS: &[Set] = &[
     },
 ];
 
+/// `breath_places`: işaretlenen yer (`‸`) bir satırda gösterilir. Derece satırları
+/// `voc-s2-m08-06`'nın kendi dizisindendir; sekizlikli satır ile heceli satır
+/// derste yoktur, bizim yazdığımız yapay örneklerdir.
+pub const SPOTS: &[(&str, &str)] = &[
+    (
+        "after_long_note_at_phrase_end",
+        "1-3-5-3 | 4-2-3:h ‸ | 3-4-5-6 | 5-4-3:h",
+    ),
+    (
+        "after_final_note_before_new_phrase",
+        "6-5-4-3 | 2-3-4:h ‸ | 5-4-3-2 | 1:w",
+    ),
+    ("before_the_last_note_of_a_phrase", "5-4-3-2 ‸ | 1:w"),
+    ("inside_a_run_of_short_notes", "3:h 4:e 5:e ‸ 6:e 5:e | 3:w"),
+    ("middle_of_a_word", "3:q 3:q 5:h | morn- ‸ ing light"),
+];
+
 /// Kümenin soruları ve cevabı bekleyen durumların adları.
 pub(super) fn questions(
     rng: &mut SplitMix64,
@@ -396,7 +435,7 @@ pub(super) fn questions(
     count: usize,
     params: &Json,
     teacher: &[TeacherAnswer],
-) -> Result<(Vec<VoiceQuestion>, Vec<String>), DrillError> {
+) -> Result<Round, DrillError> {
     let choices = strings(params, "choices")?;
     let situations = strings(params, "situations")?;
     if choices.len() < 2 {
@@ -407,14 +446,21 @@ pub(super) fn questions(
         if !situations.contains(&t.situation) {
             return Err(fail(&t.situation));
         }
-        if !choices.contains(&t.answer) {
-            return Err(fail(&t.answer));
+        if let Some(bad) = [&t.answer]
+            .into_iter()
+            .chain(&t.also_right)
+            .find(|c| !choices.contains(c))
+        {
+            return Err(fail(bad));
+        }
+        if t.also_right.contains(&t.answer) {
+            return Err(DrillError::Duplicate(t.answer.clone()));
         }
         if given.iter().skip(i + 1).any(|o| o.situation == t.situation) {
             return Err(DrillError::Duplicate(t.situation.clone()));
         }
     }
-    let mut asked: Vec<(String, String, &[&str])> = Vec::new();
+    let mut asked: Vec<(String, String, Vec<String>)> = Vec::new();
     let mut waiting = Vec::new();
     for situation in situations {
         let row = set
@@ -423,7 +469,12 @@ pub(super) fn questions(
             .find(|r| r.situation == situation)
             .ok_or_else(|| fail(&situation))?;
         if let Some(t) = given.iter().find(|t| t.situation == situation) {
-            asked.push((situation, t.answer.clone(), &[]));
+            let mut also_right = t.also_right.clone();
+            // Öğretmen yazının cevabını onaylıyorsa yazının istisnası da sürer.
+            if matches!(row.source, Source::Lesson { answer, .. } if answer == t.answer) {
+                also_right.extend(row.also_right.iter().map(|c| (*c).to_owned()));
+            }
+            asked.push((situation, t.answer.clone(), also_right));
             continue;
         }
         match row.source {
@@ -432,29 +483,41 @@ pub(super) fn questions(
                 if !choices.iter().any(|c| c == answer) {
                     return Err(fail(answer));
                 }
-                asked.push((situation, answer.to_owned(), row.also_right));
+                let also_right = row.also_right.iter().map(|c| (*c).to_owned()).collect();
+                asked.push((situation, answer.to_owned(), also_right));
             }
         }
     }
     if asked.is_empty() {
         return Err(DrillError::EmptyParam("situations"));
     }
-    let questions = deal(rng, &asked, count)
-        .into_iter()
-        .map(|(situation, answer, also_right)| {
-            let pool: Vec<String> = choices
-                .iter()
-                .filter(|c| !also_right.contains(&c.as_str()))
-                .cloned()
-                .collect();
-            let (options, at) = some_options(rng, &answer, &pool);
-            VoiceQuestion::on_screen(
-                "situation",
-                vec![set.name.to_owned(), situation],
-                options,
-                Reply::One(at),
-            )
-        })
-        .collect();
-    Ok((questions, waiting))
+    let one_answer = asked
+        .iter()
+        .all(|a| asked.first().is_some_and(|f| f.1 == a.1));
+    let mut questions = Vec::new();
+    for (situation, answer, also_right) in deal(rng, &asked, count) {
+        let pool: Vec<String> = choices
+            .iter()
+            .filter(|c| !also_right.contains(c))
+            .cloned()
+            .collect();
+        if pool.len() < 2 {
+            return Err(DrillError::TooFewOptions);
+        }
+        let (options, at) = some_options(rng, &answer, &pool);
+        let spot = SPOTS.iter().find(|(name, _)| *name == situation);
+        let mut shown = vec![set.name.to_owned(), situation];
+        shown.extend(spot.map(|(_, line)| (*line).to_owned()));
+        questions.push(VoiceQuestion::on_screen(
+            "situation",
+            shown,
+            options,
+            Reply::One(at),
+        ));
+    }
+    Ok(Round {
+        questions,
+        waiting,
+        one_answer,
+    })
 }

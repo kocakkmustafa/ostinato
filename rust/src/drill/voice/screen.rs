@@ -12,6 +12,9 @@ type Asked = Result<Vec<VoiceQuestion>, DrillError>;
 
 /// C4: ekranda derecelerle verilen örneklerin "do"su.
 const DO: i32 = 60;
+/// Aralık sorularının "do"su (F3): iki yöne bir oktavlık karşılaştırma çok pes ya da
+/// çok tiz olmaz.
+const LOW_DO: i32 = 53;
 const NOTE_MS: u32 = 800;
 
 /// Majör dizide derecenin do'ya uzaklığı (1 = 0, 8 = 12).
@@ -84,9 +87,18 @@ pub(super) fn interval_numbers(rng: &mut SplitMix64, count: usize, p: &Json) -> 
         }
         let mut option_sounds = Vec::new();
         for option in &options {
-            // Karşılaştırma dersin kendi örneğiyle: do-re, do-mi, do-sol…
+            // "Listen to both": doğru seçenek sorulan iki notadır; ötekiler aynı notadan
+            // aynı yöne, o sayının dersteki örneği kadar gider (do-re, do-mi, do-sol…).
             let size = sizes(option)?.first().copied().unwrap_or(1);
-            option_sounds.push(melody(&[DO, DO + major(1 + size)], NOTE_MS));
+            let start = LOW_DO + major(from);
+            let end = if *option == name {
+                LOW_DO + major(to)
+            } else if to > from {
+                start + major(1 + size)
+            } else {
+                start - major(1 + size)
+            };
+            option_sounds.push(melody(&[start, end], NOTE_MS));
         }
         let heard = shown_as == "audio";
         out.push(VoiceQuestion {
@@ -99,7 +111,7 @@ pub(super) fn interval_numbers(rng: &mut SplitMix64, count: usize, p: &Json) -> 
             reply: Reply::One(place(&options, &name)),
             options,
             sound: if heard {
-                melody(&[DO + major(from), DO + major(to)], NOTE_MS)
+                melody(&[LOW_DO + major(from), LOW_DO + major(to)], NOTE_MS)
             } else {
                 Vec::new()
             },
@@ -121,7 +133,7 @@ pub(super) fn degree_syllables(rng: &mut SplitMix64, count: usize, p: &Json) -> 
     }
     const NAMES: [&str; 7] = ["do", "re", "mi", "fa", "sol", "la", "ti"];
     for (degree, syllable) in degrees.iter().zip(&syllables) {
-        let at = usize::try_from(degree - 1).ok();
+        let at = degree.checked_sub(1).and_then(|d| usize::try_from(d).ok());
         if at.and_then(|i| NAMES.get(i)) != Some(&syllable.as_str()) {
             return Err(fail(syllable));
         }
@@ -257,11 +269,18 @@ pub(super) fn melody_map(rng: &mut SplitMix64, count: usize, p: &Json) -> Asked 
                 end.to_string(),
             ),
             "breath_point" => {
+                // Cümlenin içinden iki ölçü ve başka bir cümlenin sonu.
                 let first = end + 1 - phrases.get(asked - 1).map_or(1, |b| b.len());
+                let mut inside: Vec<usize> = (first..end).collect();
+                rng.shuffle(&mut inside);
+                inside.truncate(2);
+                let elsewhere: Vec<usize> = ends.iter().copied().filter(|e| *e != end).collect();
+                inside.extend(pick(rng, &elsewhere));
+                inside.push(end);
                 (
                     "map_breath_point",
                     Some(asked),
-                    numbers((first..=end).collect()),
+                    numbers(inside),
                     end.to_string(),
                 )
             }
@@ -280,12 +299,13 @@ pub(super) fn melody_map(rng: &mut SplitMix64, count: usize, p: &Json) -> Asked 
             "lowest_phrase" => ("map_lowest_phrase", None, numbers(whole), low.to_string()),
             other => return Err(fail(other)),
         };
+        let (options, at) = some_options(rng, &answer, &options);
         let mut shown = vec!["au_clair_de_la_lune".to_owned()];
         shown.extend(about.map(|n| n.to_string()));
         out.push(VoiceQuestion {
             kind,
             shown,
-            reply: Reply::One(place(&options, &answer)),
+            reply: Reply::One(at),
             options,
             sound: sound.clone(),
             option_sounds: Vec::new(),
