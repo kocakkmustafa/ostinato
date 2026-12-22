@@ -1,2 +1,2 @@
-"NSCameraUsageDescription" = "Kamera erişimi, isteyen derslerde duruşunu ve el konumunu kontrol etmek içindir. Görüntü bu cihazda işlenir.";
+"NSCameraUsageDescription" = "Kamera birkaç derste ayna gibi çalışır; ellerini görürsün. Oturuş dersinde gövdenin ne kadar eğildiğine dair ipucu verebilir. Görüntü bu cihazda işlenir.";
 "NSMicrophoneUsageDescription" = "Mikrofon erişimi, pratik ve akort sırasında çaldığın notaları ve alkışladığın ritimleri duymak içindir. Ses bu cihazda işlenir; yüklenmez. Kendi kaydını dinlemeyi açarsan kayıt yalnız bu cihazın geçici alanında tutulur; dersten ya da uygulamadan çıkınca, uygulama beklenmedik biçimde kapanırsa ise bir sonraki açılışta silinir.";
