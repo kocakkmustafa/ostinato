@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "Scarborough Fair is a traditional English ballad. You play the tune Frank Kidson printed in 1891 from a Whitby ballad singer; later tunes, arrangements and recordings are not used.",
-      "tr": "Scarborough Fair geleneksel bir İngiliz baladıdır. Frank Kidson'ın 1891'de Whitby'li bir sokak şarkıcısından derleyip bastığı ezgiyi çalarsın; sonraki ezgiler, düzenlemeler ve kayıtlar kullanılmaz."
+      "en": "Scarborough Fair is a traditional English ballad. You play the tune Frank Kidson printed in 1891. He writes that a ballad singer used to sing it in the streets of Whitby. Later tunes, arrangements and recordings are not used.",
+      "tr": "Scarborough Fair geleneksel bir İngiliz baladıdır. Frank Kidson'ın 1891'de bastığı ezgiyi çalarsın. Kidson, bu ezgiyi eskiden Whitby sokaklarında bir balad şarkıcısının söylediğini yazar. Sonraki ezgiler, düzenlemeler ve kayıtlar kullanılmaz."
     },
     {
       "en": "Find the home note first: the last note of the melody. The bass of the home chord is your main bass note; use an open string (E2, A2 or D3) when it fits.",
@@ -51,7 +51,7 @@
       "en": "Run 1, measured: the app shows the 16-bar melody in G major, 3/4, starting with a one-beat pickup; play it alone with the click at ♩=70. Run 2, not measured: add the root of each bar's chord with the thumb on beat 1 and play all 16 bars. Chords, one per bar: G D G D | G C Em D | G D G D | C D G G.",
       "tr": "1. çalış, ölçülür: uygulama 16 ölçülük ezgiyi Sol majörde, 3/4'te, bir vuruşluk öncüyle gösterir; ezgiyi klikle ♩=70'te tek başına çal. 2. çalış, ölçülmez: her ölçünün akor kökünü başparmakla 1. vuruşta ekle ve 16 ölçünün tamamını çal. Akorlar, ölçü başına bir: G D G D | G C Em D | G D G D | C D G G."
     },
-    "sequence": "3/4: hr D3 | G3 G3 G3 | A3 B3 C4 | D4:h D4 | A3:h. | B3 B3 B3 | C4 B3 A3 | G3 G3 E3 | D3:h D3 | G3:h G3 | A3 B3 C4 | D4 D4 D4 | A3:h B3 | C4:h C4 | C4 B3 A3 | D3 G3 G3 | G3:h.",
+    "sequence": "3/4: hr D3 | G3 G3 G3 | A3 B3 C4 | D4:h D4 | A3:h. | B3 B3 B3 | C4 B3 A3 | G3 G3 E3 | D3:h D3 | G3:h G3 | A3 B3 C4 | D4 D4 D4 | A3:h B3 | C4:h C4 | C4 B3 A3 | D3 G3 G3 | G3:h qr",
     "tempo": {
       "open": 70,
       "target": 70
@@ -106,7 +106,7 @@
     "en": "Play the first eight bars only, at ♩=55, until the bass lands on every beat 1.",
     "tr": "Bas her 1. vuruşa düşene kadar yalnız ilk sekiz ölçüyü ♩=55'te çal."
   },
-  "repertoire": "Scarborough Fair, traditional English ballad: the tune as sung by a Whitby ballad singer, printed in Frank Kidson (1855–1926), Traditional Tunes, Oxford: Chas. Taphouse & Son, 1891, p. 43 (G major, 3/4, 16 bars). Scan: National Library of Scotland copy, https://archive.org/details/traditionaltunes00rugg (also on IMSLP: https://imslp.org/wiki/Traditional_Tunes_(Kidson,_Frank)). The 1947 tune and the 20th-century popular arrangement and recording are not used or referenced. Public domain, legal review pending. Notation, chord symbols, bass and tempo by Ostinato.",
+  "repertoire": "Scarborough Fair, traditional English ballad: the tune printed in Frank Kidson (1855–1926), Traditional Tunes, Oxford: Chas. Taphouse & Son, 1891, p. 43 (G major, 3/4, 16 bars). Kidson writes that it “used to be sung” by a ballad singer in Whitby streets and is “still remembered in the district”; that page does not say who gave it to him. Scan: National Library of Scotland copy, https://archive.org/details/traditionaltunes00rugg (also on IMSLP: https://imslp.org/wiki/Traditional_Tunes_(Kidson,_Frank)). The 1947 tune and the 20th-century popular arrangement and recording are not used or referenced. Public domain, legal review pending. Notation, chord symbols, bass and tempo by Ostinato.",
   "minutes": 20,
   "expertPending": true
 }

@@ -80,7 +80,7 @@
     "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
     "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla, sonra yalnız o bölümü yeniden dene."
   },
-  "repertoire": "Part 5 pool: Fernando Sor (1778–1839), Introduction à l'étude de la guitare, Op. 60 (Paris first edition, 1837); Matteo Carcassi (1792–1853), Méthode complète, Op. 59 (Paris first edition, 1836). Public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
+  "repertoire": "Part 5 pool: Fernando Sor (1778–1839), Introduction à l'étude de la guitare, Op. 60 (edition used: Berlin, Verlag Gitarrefreund, n.d., ca. 1924, plate S.10217); Matteo Carcassi (1792–1853), Méthode complète, Op. 59 (edition used: Mainz, B. Schott's Söhne, n.d., plate 4556). Public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
   "minutes": 15,
   "expertPending": true
 }
