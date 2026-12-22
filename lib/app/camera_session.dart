@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:camera/camera.dart' show availableCameras;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:motion_camera/motion_camera.dart';
@@ -10,6 +11,24 @@ import 'account_connection.dart';
 
 typedef CameraPermissionRequest = Future<PermissionStatus> Function();
 typedef CameraModelPathResolver = Future<String> Function();
+
+/// Whether the device has a camera at all. Listing the lenses opens none and
+/// needs no permission.
+typedef CameraPresence = Future<bool> Function();
+
+CameraPresence? _presenceForTesting;
+
+/// The device's own answer. A failed lookup is not "no camera": it returns
+/// true so the start goes on as before and fails with its own state.
+Future<bool> deviceHasCamera() async {
+  final CameraPresence? scripted = _presenceForTesting;
+  if (scripted != null) return scripted();
+  try {
+    return (await availableCameras()).isNotEmpty;
+  } on Object {
+    return true;
+  }
+}
 
 // This controller and its uncertainty survive route and account replacement.
 final MotionCameraController processCameraController = MotionCameraController();
@@ -117,6 +136,8 @@ void resetCameraSessionForTesting() {
     owner.retire();
   }
   ++_cameraTestIsolation;
+  // No platform-channel round trip in tests that never script a lens list.
+  _presenceForTesting = () async => true;
   _cameraOwners.clear();
   _foreignHolders.clear();
   _activeCameraOwner = null;
@@ -345,10 +366,20 @@ Future<CameraStartResult> requestAndStartCamera(
   CameraLens lens = CameraLens.front,
   PassPlan initialPlan = PassPlan.uprightOnly,
   CameraPermissionRequest? requestPermission,
+  CameraPresence? hasCamera,
 }) async {
   try {
     owner.ensureAdmission();
     await awaitPendingClose();
+    owner.ensureAdmission();
+    // O2-063-T1: a device without a camera is told so, without a permission
+    // prompt and without the pointer to Settings (the mirror does the same).
+    if (!await (hasCamera ?? deviceHasCamera)()) {
+      owner.ensureAdmission();
+      const SurfaceState none = CameraUnavailable('no-camera');
+      owner.fail(none);
+      return const CameraStartFailed(none);
+    }
     owner.ensureAdmission();
     final PermissionStatus permission =
         await (requestPermission ?? Permission.camera.request)();

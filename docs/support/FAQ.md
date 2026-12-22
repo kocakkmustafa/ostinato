@@ -84,9 +84,9 @@ Source: `lib/app/screens/settings_screen.dart:125-132` (button to `MicrophoneHea
 
 ## 10. What do the camera lessons do? Is the camera needed?
 
-**EN.** The camera is optional. It is meant only for a few setup lessons, to look at posture and hand position, and the app asks for permission in that lesson. In this version the camera part of the lessons is closed, so those lessons are checklists and the camera is not used in them. All other lessons work without the camera, and the guitar course works without a camera. Lesson progress and self-checks stay on this device.
+**EN.** The camera is optional. It is meant only for a few setup lessons: as a mirror for your hands and, in the sitting lesson, for a hint about how far you lean. The app asks for permission in that lesson. In this version the camera part of the lessons is closed, so those lessons are checklists and the camera is not used in them. All other lessons work without the camera, and the guitar course works without a camera. Lesson progress and self-checks stay on this device.
 
-**TR.** Kamera isteğe bağlıdır. Yalnız birkaç kurulum dersinde, duruşa ve el konumuna bakmak için düşünülmüştür; izni o derste isteriz. Bu sürümde derslerin kamera bölümü kapalıdır; bu dersler kontrol listesi olarak çalışır ve kamera kullanılmaz. Diğer tüm dersler kamerasız çalışır, gitar kursu da kamera olmadan çalışır. Ders ilerlemen ve öz denetimlerin bu cihazda kalır.
+**TR.** Kamera isteğe bağlıdır. Yalnız birkaç kurulum dersinde düşünülmüştür: ellerin için ayna olarak, oturuş dersinde de ne kadar eğildiğine dair ipucu için; izni o derste isteriz. Bu sürümde derslerin kamera bölümü kapalıdır; bu dersler kontrol listesi olarak çalışır ve kamera kullanılmaz. Diğer tüm dersler kamerasız çalışır, gitar kursu da kamera olmadan çalışır. Ders ilerlemen ve öz denetimlerin bu cihazda kalır.
 
 Source: `lib/app/screens/v1_home_copy.dart:25-28` (camera card), `lib/app/screens/settings_screen.dart:174,200-207` (Settings camera card), `:233-243` (Sharing card), `lib/app/ostinato_release_policy.dart:24` (live camera practice false), `:36` (camera lessons false), `ios/Runner/Info.plist:52`. The Settings camera and Sharing cards carry sentences about where video is processed and kept; they are not quoted here, because no on-device network capture of the camera path exists.
 
