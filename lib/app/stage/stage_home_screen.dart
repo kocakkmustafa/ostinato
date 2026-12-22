@@ -524,7 +524,6 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           V1LessonCheckStore(accountUserId: id);
       if (id == _accountId) _checks = checksStore;
       final checks = await checksStore.load();
-      _noteFiles(id);
       final state = V1CourseState(catalog, records, checks);
       // Same rule as `admitV1Lesson` (free lessons open; a paid one needs a
       // membership), asked WITHOUT its sign-in / membership-page side effects.
@@ -595,6 +594,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       );
     } on Object {
       return null;
+    } finally {
+      // Last: the membership question above may outlive this stage, and an
+      // event taken by then would be told to nobody.
+      _noteFiles(id);
     }
   }
 
@@ -620,8 +623,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     });
   }
 
-  /// Settings can delete both files (reset progress): what the stage says about
-  /// them must follow.
+  /// Settings can delete both files (reset progress): the stage must not go on
+  /// about a newer file that is gone.
   Future<void> _recheckFiles() async {
     if (!mounted || !(_newerFile || _damagedFile)) return;
     final id = _accountId;

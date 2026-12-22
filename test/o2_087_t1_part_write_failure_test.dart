@@ -158,7 +158,7 @@ void main() {
     expect(partsRun, 1);
   });
 
-  testWidgets('last part written, parts not readable: Retry ends the test', (
+  testWidgets('last part written, parts not readable: the pass is kept', (
     t,
   ) async {
     for (final i in required.skip(1)) {
@@ -168,13 +168,29 @@ void main() {
     flow.loadFailure = _full;
     await tap(t, 'test-flow-continue');
     expect(find.byKey(const Key('test-flow-load-error')), findsOneWidget);
-    expect(checks.recorded, isEmpty);
+    expect(checks.recorded, [V1CheckEvidence.testPass]);
 
     flow.loadFailure = null;
     await tap(t, 'test-flow-load-retry');
     expect(find.byKey(const Key('test-flow-result')), findsOneWidget);
-    expect(checks.recorded, [V1CheckEvidence.testPass]);
     expect(partsRun, 1);
+  });
+
+  testWidgets('left while the last part is written: the pass is kept', (
+    t,
+  ) async {
+    for (final i in required.skip(1)) {
+      await flow.record(lesson.id, i, passed: true);
+    }
+    await open(t);
+    flow.gate = Completer<void>();
+    await t.tap(find.byKey(const Key('test-flow-continue')));
+    await t.pump();
+    await t.pumpWidget(const SizedBox());
+    flow.gate!.complete();
+    await t.pumpAndSettle();
+    expect(checks.recorded, [V1CheckEvidence.testPass]);
+    expect(t.takeException(), isNull);
   });
 
   testWidgets('a real store that cannot write: told, the old file stays', (

@@ -1,5 +1,6 @@
 // O2-087-T1: the stage home tells the learner about a newer app's progress
 // file and about a damaged one, with the course list's own sentences.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
+import 'package:ostinato/app/course_access.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
@@ -53,9 +55,11 @@ void main() {
     double scale = 1,
     ValueNotifier<String?>? user,
     Future<void> Function(BuildContext)? settings,
+    Future<bool> Function()? paidCheck,
+    V1CourseCatalog? lessons,
   }) {
     final stage = StageHomeScreen(
-      catalog: catalog,
+      catalog: lessons ?? catalog,
       progressFactory: (id) => V1PracticeProgressStore(
         directoryProvider: () async => account(id),
         now: () => DateTime.utc(2026, 12, 22),
@@ -66,7 +70,8 @@ void main() {
       ),
       controllerFactory: rig.factory,
       seed: 1,
-      paidFeaturesAvailable: false,
+      paidFeaturesAvailable: paidCheck != null,
+      paidAccessCheck: paidCheck,
       setupStore: MemorySetupProfileStore(),
       listeningOffStore: MemoryListeningOffStore(),
       micStatus: () async => PermissionStatus.granted,
@@ -266,6 +271,45 @@ void main() {
       await dispose05f(t, rig);
     });
   }
+
+  testWidgets('account left while the membership is asked: told on return', (
+    t,
+  ) async {
+    final user = ValueNotifier<String?>(null);
+    addTearDown(user.dispose);
+    account('u1');
+    file(_progressFile).writeAsStringSync('{');
+    var asked = 0;
+    final answer = Completer<bool>();
+    final paid = V1CourseCatalog([
+      for (final l in catalog.lessons)
+        if (l.availability == V1LessonAvailability.measured &&
+            !isFreeV1Lesson(l.id, paidFeaturesAvailable: true))
+          l.lesson,
+    ]);
+    t.view.physicalSize = const Size(390, 844);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      app(
+        user: user,
+        lessons: paid,
+        paidCheck: () => asked++ == 0 ? answer.future : Future.value(true),
+      ),
+    );
+    await pumpUntilTrue(t, () => asked == 1, 'the membership is asked');
+    expect(file('$_progressFile.corrupt-2026-12-22').existsSync(), isTrue);
+    user.value = 'u1';
+    await t.pump();
+    answer.complete(true);
+    await pumpUntilTrue(t, () => _play.evaluate().isNotEmpty, 'the second');
+    expect(_notice, findsNothing);
+    user.value = null;
+    await t.pump();
+    await pumpUntilTrue(t, () => _play.evaluate().isNotEmpty, 'the first');
+    expectLines([SettingsCopy.progressQuarantined]);
+    await dispose05f(t, rig);
+  });
 
   testWidgets('told on the stage: the course list does not say it again', (
     t,

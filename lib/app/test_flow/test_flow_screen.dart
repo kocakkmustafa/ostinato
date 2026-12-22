@@ -62,10 +62,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   /// O2-087: the part result that could not be written (a full disk); the
   /// screen says so and Retry writes the same result again.
   ({int index, bool passed})? _unsaved;
-
-  /// The part was written but the parts could not be read back, so it is not
-  /// known yet whether the test is complete: Retry goes on from there.
-  ({int index, bool passed})? _unfinished;
+  bool _saving = false;
 
   List<V1TestSection> get _parts => widget.lesson.practice.sections;
 
@@ -102,16 +99,8 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   }
 
   void _retryLoad() {
-    final unfinished = _unfinished;
-    setState(() {
-      _loadFailed = false;
-      _unfinished = null;
-    });
-    unawaited(
-      unfinished == null
-          ? _load()
-          : _save(unfinished.index, passed: unfinished.passed),
-    );
+    setState(() => _loadFailed = false);
+    unawaited(_load());
   }
 
   Widget _loadError(BuildContext context) => _errorView(
@@ -138,7 +127,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           setState(() {
             _unsaved = null;
             _loadFailed = false;
-            _results = null; // busy until the write and the read are done
+            _saving = true; // busy until the write and the read are done
           });
           unawaited(_save(result.index, passed: result.passed));
         },
@@ -205,19 +194,30 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   /// the same result twice changes nothing, so Retry may repeat all of it.
   Future<void> _save(int index, {required bool passed}) async {
     try {
-      await widget.store.record(widget.lesson.id, index, passed: passed);
-      await _load();
-      if (_loadFailed) {
-        if (!mounted) return;
-        setState(() {
-          _results = null; // the older parts would hide the error
-          _unfinished = (index: index, passed: passed);
-        });
-        return;
+      final saved = await widget.store.record(
+        widget.lesson.id,
+        index,
+        passed: passed,
+      );
+      // The learner may have left the screen, or the read may fail: the passed
+      // test is written all the same, then from what this screen knows.
+      Map<int, TestSectionResult> parts;
+      try {
+        parts = await widget.store.load(widget.lesson.id);
+      } on NewerSchemaFile {
+        rethrow;
+      } on Object {
+        parts = {...?_results, index: saved};
       }
-      if (_next == null) {
+      if ([
+        for (var i = 0; i < _parts.length; i++)
+          if (_parts[i].required) parts[i]?.passed ?? false,
+      ].every((p) => p)) {
         await widget.checks.record(widget.lesson.id, V1CheckEvidence.testPass);
       }
+      await _load();
+      // The older parts would hide the load error.
+      if (mounted && _loadFailed) setState(() => _results = null);
     } on NewerSchemaFile {
       if (mounted) {
         setState(() {
@@ -227,6 +227,8 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       }
     } on Object {
       if (mounted) setState(() => _unsaved = (index: index, passed: passed));
+    } finally {
+      if (mounted && _saving) setState(() => _saving = false);
     }
   }
 
@@ -272,7 +274,9 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       backgroundColor: palette.surface,
       appBar: AppBar(title: _fitTitle(widget.lesson.title.of(context))),
       body: SafeArea(
-        child: unsaved != null
+        child: _saving
+            ? const Center(child: OstinatoBusy())
+            : unsaved != null
             ? _saveError(context, unsaved)
             : results == null
             ? (_newerFile
