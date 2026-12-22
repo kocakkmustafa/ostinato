@@ -48,12 +48,7 @@ private let testPermit = VideoPermitMessage(
       view.wantsLayer = true
       let viewProvider = StubViewProvider(view: view)
     #endif
-    let videoPlayerPlugin = try createInitializedPlugin(viewProvider: viewProvider)
-
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: mp4TestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-    let player =
-      videoPlayerPlugin.playersByIdentifier[identifiers.playerId] as! FVPTextureBasedVideoPlayer
+    let player = try createTexturePlayer(uri: mp4TestURI, viewProvider: viewProvider)
 
     #expect(player.playerLayer.superlayer == view.layer)
   }
@@ -61,12 +56,12 @@ private let testPermit = VideoPermitMessage(
   @Test func playerForPlatformViewDoesNotRegisterTexture() throws {
     let textureRegistry = TestTextureRegistry()
     let stubDisplayLinkFactory = StubFVPDisplayLinkFactory()
-    let videoPlayerPlugin = try createInitializedPlugin(
+    let videoPlayerPlugin = createPermittedPlugin(
       displayLinkFactory: stubDisplayLinkFactory,
       textureRegistry: textureRegistry)
 
     _ = try videoPlayerPlugin.createPlatformViewPlayer(
-      options: CreationOptions(uri: hlsTestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
+      options: CreationOptions(uri: exampleVideoURL().absoluteString, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
 
     #expect(!textureRegistry.registeredTexture)
   }
@@ -74,16 +69,10 @@ private let testPermit = VideoPermitMessage(
   @Test func seekToWhilePausedStartsDisplayLinkTemporarily() async throws {
     let stubDisplayLinkFactory = StubFVPDisplayLinkFactory()
     let mockVideoOutput = TestPixelBufferSource()
-    // Display link and frame updater wire-up is currently done in FVPVideoPlayerPlugin, so create
-    // the player via the plugin instead of directly to include that logic in the test.
-    let videoPlayerPlugin = try createInitializedPlugin(
+    let player = try createTexturePlayer(
+      uri: hlsTestURI,
       avFactory: StubFVPAVFactory(pixelBufferSource: mockVideoOutput),
       displayLinkFactory: stubDisplayLinkFactory)
-
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: hlsTestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-    let player =
-      videoPlayerPlugin.playersByIdentifier[identifiers.playerId] as! FVPTextureBasedVideoPlayer
 
     // Ensure that the video playback is paused before seeking.
     var error: FlutterError?
@@ -109,12 +98,10 @@ private let testPermit = VideoPermitMessage(
   @Test func initStartsDisplayLinkTemporarily() throws {
     let stubDisplayLinkFactory = StubFVPDisplayLinkFactory()
     let mockVideoOutput = TestPixelBufferSource()
-    let videoPlayerPlugin = try createInitializedPlugin(
+    let player = try createTexturePlayer(
+      uri: hlsTestURI,
       avFactory: StubFVPAVFactory(pixelBufferSource: mockVideoOutput),
       displayLinkFactory: stubDisplayLinkFactory)
-
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: hlsTestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
 
     // Init should start the display link temporarily.
     #expect(stubDisplayLinkFactory.displayLink.running)
@@ -124,8 +111,6 @@ private let testPermit = VideoPermitMessage(
     CVPixelBufferCreate(nil, 1, 1, kCVPixelFormatType_32BGRA, nil, &bufferRef)
     mockVideoOutput.pixelBuffer = bufferRef
     // Simulate a callback from the engine to request a new frame.
-    let player =
-      videoPlayerPlugin.playersByIdentifier[identifiers.playerId] as! FVPTextureBasedVideoPlayer
     stubDisplayLinkFactory.fireDisplayLink?()
     player.copyPixelBuffer()
     // Since a frame was found, and the video is paused, the display link should be paused again.
@@ -135,14 +120,10 @@ private let testPermit = VideoPermitMessage(
   @Test func seekToWhilePlayingDoesNotStopDisplayLink() async throws {
     let stubDisplayLinkFactory = StubFVPDisplayLinkFactory()
     let mockVideoOutput = TestPixelBufferSource()
-    let videoPlayerPlugin = try createInitializedPlugin(
+    let player = try createTexturePlayer(
+      uri: hlsTestURI,
       avFactory: StubFVPAVFactory(pixelBufferSource: mockVideoOutput),
       displayLinkFactory: stubDisplayLinkFactory)
-
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: hlsTestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-    let player =
-      videoPlayerPlugin.playersByIdentifier[identifiers.playerId] as! FVPTextureBasedVideoPlayer
 
     // Ensure that the video is playing before seeking.
     var error: FlutterError?
@@ -165,14 +146,8 @@ private let testPermit = VideoPermitMessage(
 
   @Test func pauseWhileWaitingForFrameDoesNotStopDisplayLink() throws {
     let stubDisplayLinkFactory = StubFVPDisplayLinkFactory()
-    // Display link and frame updater wire-up is currently done in FVPVideoPlayerPlugin, so create
-    // the player via the plugin instead of directly to include that logic in the test.
-    let videoPlayerPlugin = try createInitializedPlugin(displayLinkFactory: stubDisplayLinkFactory)
-
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: hlsTestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-    let player =
-      videoPlayerPlugin.playersByIdentifier[identifiers.playerId] as! FVPTextureBasedVideoPlayer
+    let player = try createTexturePlayer(
+      uri: hlsTestURI, displayLinkFactory: stubDisplayLinkFactory)
 
     // Run a play/pause cycle to force the pause codepath to run completely.
     var error: FlutterError?
@@ -188,15 +163,11 @@ private let testPermit = VideoPermitMessage(
   @Test func disposeWhilePlayingStopsDisplayLink() async throws {
     let stubDisplayLinkFactory = StubFVPDisplayLinkFactory()
     let mockVideoOutput = TestPixelBufferSource()
-    let videoPlayerPlugin = try createInitializedPlugin(
+    var error: FlutterError?
+    let player = try createTexturePlayer(
+      uri: hlsTestURI,
       avFactory: StubFVPAVFactory(pixelBufferSource: mockVideoOutput),
       displayLinkFactory: stubDisplayLinkFactory)
-
-    var error: FlutterError?
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: hlsTestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-    let player =
-      videoPlayerPlugin.playersByIdentifier[identifiers.playerId] as! FVPTextureBasedVideoPlayer
 
     player.playWithError(&error)
     #expect(error == nil)
@@ -207,11 +178,11 @@ private let testPermit = VideoPermitMessage(
   }
 
   @Test func deregistersFromPlayer() throws {
-    let videoPlayerPlugin = try createInitializedPlugin()
+    let videoPlayerPlugin = createPermittedPlugin()
 
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: mp4TestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-    let player = try #require(videoPlayerPlugin.playersByIdentifier[identifiers.playerId])
+    let playerId = try videoPlayerPlugin.createPlatformViewPlayer(
+      options: CreationOptions(uri: exampleVideoURL().absoluteString, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
+    let player = try #require(videoPlayerPlugin.playersByIdentifier[playerId])
 
     var error: FlutterError?
     player.disposeWithError(&error)
@@ -223,11 +194,9 @@ private let testPermit = VideoPermitMessage(
     // TODO(stuartmorgan): Rewrite this test to use stubs, instead of running for 10
     // seconds with a real player and hoping to get buffer status updates.
     let realObjectFactory = FVPDefaultAVFactory()
-    let videoPlayerPlugin = try createInitializedPlugin(avFactory: realObjectFactory)
-
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: mp4TestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-    let player = try #require(videoPlayerPlugin.playersByIdentifier[identifiers.playerId])
+    let player = try createTexturePlayer(uri: mp4TestURI, avFactory: realObjectFactory)
+    player.eventListener = FVPEventBridge(
+      messenger: StubBinaryMessenger(), channelName: "flutter.dev/videoPlayer/videoEvents1")
     let avPlayer = try #require(player.player)
     avPlayer.play()
 
@@ -472,13 +441,13 @@ private let testPermit = VideoPermitMessage(
 
     // Autoreleasepool is needed to simulate conditions of FVPVideoPlayer deallocation.
     try autoreleasepool {
-      let videoPlayerPlugin = try createInitializedPlugin(avFactory: realObjectFactory)
+      let videoPlayerPlugin = createPermittedPlugin(avFactory: realObjectFactory)
 
       var error: FlutterError?
-      let identifiers = try videoPlayerPlugin.createTexturePlayer(
-        options: CreationOptions(uri: mp4TestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
+      let playerId = try videoPlayerPlugin.createPlatformViewPlayer(
+        options: CreationOptions(uri: exampleVideoURL().absoluteString, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
 
-      let player = try #require(videoPlayerPlugin.playersByIdentifier[identifiers.playerId])
+      let player = try #require(videoPlayerPlugin.playersByIdentifier[playerId])
       weakPlayer = player
       avPlayer = player.player
 
@@ -505,7 +474,8 @@ private let testPermit = VideoPermitMessage(
 
   // During the hot reload:
   //  1. `[FVPVideoPlayer onTextureUnregistered:]` gets called.
-  //  2. `[FVPVideoPlayerPlugin initialize:]` gets called.
+  //  2. The player is disposed. (Upstream: by `[FVPVideoPlayerPlugin initialize:]`, which this
+  //     package refuses.)
   //
   // Both of these methods dispatch [FVPVideoPlayer dispose] on the main thread
   // leading to a possible crash when de-registering observers twice.
@@ -514,18 +484,14 @@ private let testPermit = VideoPermitMessage(
 
     // Autoreleasepool is needed to simulate conditions of FVPVideoPlayer deallocation.
     try autoreleasepool {
-      let videoPlayerPlugin = try createInitializedPlugin(avFactory: StubFVPAVFactory())
-
-      let identifiers = try videoPlayerPlugin.createTexturePlayer(
-        options: CreationOptions(uri: mp4TestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-
-      let player =
-        videoPlayerPlugin.playersByIdentifier[identifiers.playerId] as! FVPTextureBasedVideoPlayer
+      let player = try createTexturePlayer(uri: mp4TestURI)
       weakPlayer = player
 
       player.onTextureUnregistered(StubTexture())
 
-      try videoPlayerPlugin.initialize()
+      var error: FlutterError?
+      player.disposeWithError(&error)
+      #expect(error == nil)
     }
 
     // Wait for the weak pointer to be invalidated, indicating that the player has been deallocated.
@@ -543,12 +509,15 @@ private let testPermit = VideoPermitMessage(
   @Test func failedToLoadVideoEventShouldBeAlwaysSent() async throws {
     // Use real objects to test a real failure flow.
     let realObjectFactory = FVPDefaultAVFactory()
-    let videoPlayerPlugin = try createInitializedPlugin(avFactory: realObjectFactory)
+    let videoPlayerPlugin = createPermittedPlugin(avFactory: realObjectFactory)
 
-    // Provide a URI that is a valid URI, but not a video, to trigger a failure inside AVPlayer.
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: "https://flutter.dev", httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-    let player = try #require(videoPlayerPlugin.playersByIdentifier[identifiers.playerId])
+    // Provide a file that exists, but is not a video, to trigger a failure inside AVPlayer.
+    let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try Data([0]).write(to: file)
+    defer { try? FileManager.default.removeItem(at: file) }
+    let playerId = try videoPlayerPlugin.createPlatformViewPlayer(
+      options: CreationOptions(uri: file.absoluteString, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
+    let player = try #require(videoPlayerPlugin.playersByIdentifier[playerId])
 
     await withCheckedContinuation { continuation in
       // TODO(stuartmorgan): Update this test to instead use a mock listener, and add separate unit
@@ -588,16 +557,11 @@ private let testPermit = VideoPermitMessage(
     let textureRegistry = TestTextureRegistry()
     let stubDisplayLinkFactory = StubFVPDisplayLinkFactory()
     let mockVideoOutput = TestPixelBufferSource()
-    let videoPlayerPlugin = try createInitializedPlugin(
+    let player = try createTexturePlayer(
+      uri: mp4TestURI,
       avFactory: StubFVPAVFactory(pixelBufferSource: mockVideoOutput),
       displayLinkFactory: stubDisplayLinkFactory,
       textureRegistry: textureRegistry)
-
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: mp4TestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-    let playerIdentifier = identifiers.playerId
-    let player =
-      videoPlayerPlugin.playersByIdentifier[playerIdentifier] as! FVPTextureBasedVideoPlayer
 
     func addFrame() {
       var bufferRef: CVPixelBuffer?
@@ -618,11 +582,11 @@ private let testPermit = VideoPermitMessage(
 
   @Test func videoOutputIsAddedWhenAVPlayerIsInitialized() async throws {
     let realObjectFactory = FVPDefaultAVFactory()
-    let videoPlayerPlugin = try createInitializedPlugin(avFactory: realObjectFactory)
+    let videoPlayerPlugin = createPermittedPlugin(avFactory: realObjectFactory)
 
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: mp4TestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
-    let player = try #require(videoPlayerPlugin.playersByIdentifier[identifiers.playerId])
+    let playerId = try videoPlayerPlugin.createPlatformViewPlayer(
+      options: CreationOptions(uri: exampleVideoURL().absoluteString, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
+    let player = try #require(videoPlayerPlugin.playersByIdentifier[playerId])
 
     let listener = StubEventListener()
     await withCheckedContinuation { continuation in
@@ -636,18 +600,36 @@ private let testPermit = VideoPermitMessage(
   }
 
   #if os(iOS)
+    // Upstream upgrades the shared audio session in these two calls. This package refuses both, so
+    // the category and options that another owner chose must stay exactly as they were.
     @Test func videoPlayerShouldNotOverwritePlayAndRecordNorDefaultToSpeaker() throws {
       let stubFactory = StubFVPAVFactory()
       let audioSession = TestAudioSession()
       stubFactory.audioSession = audioSession
       audioSession.category = .playAndRecord
       audioSession.categoryOptions = .defaultToSpeaker
-      let videoPlayerPlugin = try createInitializedPlugin(avFactory: stubFactory)
+      let videoPlayerPlugin = createPermittedPlugin(avFactory: stubFactory)
 
-      try videoPlayerPlugin.setMixWithOthers(true)
+      let refusal = #expect(throws: PigeonError.self) {
+        try videoPlayerPlugin.setMixWithOthers(true)
+      }
+      #expect(refusal?.code == "video_permit_required")
+      #expect(!audioSession.setCategoryCalled)
       #expect(audioSession.category == .playAndRecord)
-      #expect(audioSession.categoryOptions.contains(.defaultToSpeaker))
-      #expect(audioSession.categoryOptions.contains(.mixWithOthers))
+      #expect(audioSession.categoryOptions == .defaultToSpeaker)
+    }
+
+    @Test func initializeShouldNotChangeTheAudioSession() throws {
+      let stubFactory = StubFVPAVFactory()
+      let audioSession = TestAudioSession()
+      stubFactory.audioSession = audioSession
+      audioSession.category = .ambient
+      let videoPlayerPlugin = createPermittedPlugin(avFactory: stubFactory)
+
+      let refusal = #expect(throws: PigeonError.self) { try videoPlayerPlugin.initialize() }
+      #expect(refusal?.code == "video_permit_required")
+      #expect(!audioSession.setCategoryCalled)
+      #expect(audioSession.category == .ambient)
     }
 
     @Test func setMixWithOthersShouldNoOpWhenNoChangesAreRequired() throws {
@@ -656,9 +638,9 @@ private let testPermit = VideoPermitMessage(
       stubFactory.audioSession = audioSession
       audioSession.category = .playAndRecord
       audioSession.categoryOptions = [.mixWithOthers, .defaultToSpeaker]
-      let videoPlayerPlugin = try createInitializedPlugin(avFactory: stubFactory)
+      let videoPlayerPlugin = createPermittedPlugin(avFactory: stubFactory)
 
-      try videoPlayerPlugin.setMixWithOthers(true)
+      #expect(throws: PigeonError.self) { try videoPlayerPlugin.setMixWithOthers(true) }
       #expect(!audioSession.setCategoryCalled)
     }
   #endif
@@ -965,14 +947,13 @@ private let testPermit = VideoPermitMessage(
     // TODO(stuartmorgan): Add more use of protocols in FVPVideoPlayer so that this test
     // can use a fake item/asset instead of loading an actual remote asset.
     let realObjectFactory = FVPDefaultAVFactory()
-    let videoPlayerPlugin = try createInitializedPlugin(avFactory: realObjectFactory)
+    let videoPlayerPlugin = createPermittedPlugin(avFactory: realObjectFactory)
 
     var error: FlutterError?
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: mp4TestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
+    let playerId = try videoPlayerPlugin.createPlatformViewPlayer(
+      options: CreationOptions(uri: exampleVideoURL().absoluteString, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
 
-    let player = videoPlayerPlugin.playersByIdentifier[identifiers.playerId] as! FVPVideoPlayer
-    #expect(player != nil)
+    let player = try #require(videoPlayerPlugin.playersByIdentifier[playerId])
 
     // Wait for player item to become ready
     let item = try #require(player.player?.currentItem)
@@ -990,20 +971,18 @@ private let testPermit = VideoPermitMessage(
     player.disposeWithError(&error)
   }
 
-  // Tests selectVideoTrack via plugin API with HLS stream.
-  @Test func selectVideoTrackViaPluginWithHLSStream() async throws {
+  // Tests selectVideoTrack via plugin API. A permit admits only a local file, so no HLS stream.
+  @Test func selectVideoTrackViaPluginWithRealVideo() async throws {
     // TODO(stuartmorgan): Add more use of protocols in FVPVideoPlayer so that this test
     // can use a fake item/asset instead of loading an actual remote asset.
     let realObjectFactory = FVPDefaultAVFactory()
-    let videoPlayerPlugin = try createInitializedPlugin(avFactory: realObjectFactory)
+    let videoPlayerPlugin = createPermittedPlugin(avFactory: realObjectFactory)
 
     var error: FlutterError?
-    // Use HLS stream which supports adaptive bitrate
-    let identifiers = try videoPlayerPlugin.createTexturePlayer(
-      options: CreationOptions(uri: hlsTestURI, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
+    let playerId = try videoPlayerPlugin.createPlatformViewPlayer(
+      options: CreationOptions(uri: exampleVideoURL().absoluteString, httpHeaders: [:], permit: testPermit, mixWithOthers: false))
 
-    let player = videoPlayerPlugin.playersByIdentifier[identifiers.playerId] as! FVPVideoPlayer
-    #expect(player != nil)
+    let player = try #require(videoPlayerPlugin.playersByIdentifier[playerId])
 
     // Wait for player item to become ready
     let item = try #require(player.player?.currentItem)
@@ -1025,24 +1004,56 @@ private let testPermit = VideoPermitMessage(
   // MARK: - Helper Methods
 
   /// Creates a plugin with the given dependencies, and default stubs for any that aren't provided,
-  /// then initializes it.
-  private func createInitializedPlugin(
+  /// bound to a permit bridge that admits every claim.
+  private func createPermittedPlugin(
     avFactory: FVPAVFactory = StubFVPAVFactory(),
     displayLinkFactory: DisplayLinkFactory = StubFVPDisplayLinkFactory(),
-    binaryMessenger: FlutterBinaryMessenger = StubBinaryMessenger(),
-    textureRegistry: FlutterTextureRegistry = TestTextureRegistry(),
-    viewProvider: FVPViewProvider = StubViewProvider(),
-    assetProvider: FVPAssetProvider = StubAssetProvider()
-  ) throws -> VideoPlayerPlugin {
+    textureRegistry: FlutterTextureRegistry = TestTextureRegistry()
+  ) -> VideoPlayerPlugin {
+    let messenger = StubBinaryMessenger()
     let plugin = VideoPlayerPlugin(
       avFactory: avFactory,
       displayLinkFactory: displayLinkFactory,
-      binaryMessenger: binaryMessenger,
+      binaryMessenger: messenger,
       textureRegistry: textureRegistry,
-      viewProvider: viewProvider,
-      assetProvider: assetProvider)
-    try plugin.initialize()
+      viewProvider: StubViewProvider(),
+      assetProvider: StubAssetProvider())
+    plugin.nativeViewFactory = NativeVideoViewFactory(
+      messenger: messenger,
+      playerByIdentifierProvider: { [weak plugin] id in plugin?.playersByIdentifier[id] })
+    #expect(plugin.installVideoPermitBridge(FakeVideoPermitBridge()))
+    plugin.enablePlatformViewCreationForNativeTests()
     return plugin
+  }
+
+  /// Creates a texture player directly. The plugin of this package refuses texture players, so the
+  /// frame updater and display link are wired here the way the upstream plugin does it.
+  private func createTexturePlayer(
+    uri: String,
+    avFactory: FVPAVFactory = StubFVPAVFactory(),
+    displayLinkFactory: DisplayLinkFactory = StubFVPDisplayLinkFactory(),
+    textureRegistry: TestTextureRegistry = TestTextureRegistry(),
+    viewProvider: FVPViewProvider = StubViewProvider()
+  ) throws -> FVPTextureBasedVideoPlayer {
+    let url = try #require(URL(string: uri))
+    let frameUpdater = FVPFrameUpdater(registry: textureRegistry)
+    let displayLink = displayLinkFactory.displayLink(with: viewProvider) {
+      frameUpdater.displayLinkFired()
+    }
+    let player = FVPTextureBasedVideoPlayer(
+      playerItem: playerItem(with: url, factory: avFactory),
+      frameUpdater: frameUpdater,
+      displayLink: displayLink,
+      avFactory: avFactory,
+      viewProvider: viewProvider)
+    player.setTextureIdentifier(textureRegistry.register(player))
+    return player
+  }
+
+  /// The video bundled with the example app that hosts these tests; a permit admits only local files.
+  private func exampleVideoURL() throws -> URL {
+    let key = FlutterDartProject.lookupKey(forAsset: "assets/Butterfly-209.mp4")
+    return try #require(Bundle.main.url(forResource: key, withExtension: nil))
   }
 
   private func playerItem(with url: URL, factory: FVPAVFactory) -> FVPAVPlayerItem {
