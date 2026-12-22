@@ -167,7 +167,14 @@ final class _Fixture {
       .where((r) => r.url.path.contains('motion-delete-account'))
       .length;
 
-  static Future<_Fixture> open(WidgetTester tester) async {
+  // O2-088: what the progress service answers; its requests.
+  final progressAsks = <http.Request>[];
+  http.Response progressReply = _json({'records': <Object>[], 'next': null});
+
+  static Future<_Fixture> open(
+    WidgetTester tester, {
+    bool progressSync = false,
+  }) async {
     final f = _Fixture();
     addTearDown(() => f.close(tester));
     await _real(tester, () async {
@@ -200,6 +207,7 @@ final class _Fixture {
         clearLocalData: (_) async {
           f.clearCallbacks++;
         },
+        progressSyncAvailable: progressSync,
       );
       f.theme = AppThemeController(preferences: _ThemePreferences());
       await f.theme!.load();
@@ -255,6 +263,14 @@ final class _Fixture {
         request.url.path == '/functions/v1/motion-check-membership') {
       membershipChecks.add(request);
       return _json({'active': membershipActive, 'anyActive': membershipActive});
+    }
+    if (request.method == 'POST' &&
+        request.url.path == '/functions/v1/motion-ostinato-progress') {
+      progressAsks.add(request);
+      return progressReply;
+    }
+    if (progressAsks.isNotEmpty && request.url.path == '/auth/v1/logout') {
+      return http.Response('', 204);
     }
     if (request.url.path == '/rest/v1/motion_profiles') {
       if (request.method == 'GET') {
@@ -677,4 +693,41 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('progress sync (O2-088): nothing exists while it is closed', (
+    tester,
+  ) async {
+    final f = await _Fixture.open(tester);
+    expect(f.connection!.progressSync, isNull);
+    expect(f.progressAsks, isEmpty);
+  });
+
+  testWidgets('progress sync (O2-088): sends the session of the moment; an '
+      'error status is an answer; signed out there is no owner', (
+    tester,
+  ) async {
+    final f = await _Fixture.open(tester, progressSync: true);
+    final sync = f.connection!.progressSync!;
+    expect(sync.owner()!.userId, _id);
+    final ok = await _real(tester, () => sync.transport({'action': 'pull'}));
+    expect(ok.status, 200);
+    expect(ok.body, {'records': <Object>[], 'next': null});
+    final ask = f.progressAsks.single;
+    expect(ask.headers['Authorization'], 'Bearer $_token');
+    expect(jsonDecode(ask.body), {'action': 'pull'});
+
+    f.progressReply = _json({'error': 'age_required'}, status: 403);
+    final refused = await _real(
+      tester,
+      () => sync.transport({'action': 'pull'}),
+    );
+    expect(refused.status, 403);
+    expect(refused.body, {'error': 'age_required'});
+
+    await _real(
+      tester,
+      () => f.client!.auth.signOut(scope: SignOutScope.local),
+    );
+    await _ready(tester, () => sync.owner() == null, 'signed out');
+  });
 }

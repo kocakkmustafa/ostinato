@@ -38,8 +38,8 @@
     },
     {
       "id": "pending",
-      "en": "Lessons not in your account yet: {v0}",
-      "tr": "Henüz hesabında olmayan ders: {v0}"
+      "en": "Lessons waiting to sync: {v0}",
+      "tr": "Eşitlemeyi bekleyen ders: {v0}"
     },
     {
       "id": "lastSuccess",
@@ -48,8 +48,8 @@
     },
     {
       "id": "never",
-      "en": "Not synced on this phone yet.",
-      "tr": "Bu telefonda henüz eşitlenmedi."
+      "en": "Never synced on this phone.",
+      "tr": "Bu telefonda hiç eşitlenmedi."
     },
     {
       "id": "syncNow",

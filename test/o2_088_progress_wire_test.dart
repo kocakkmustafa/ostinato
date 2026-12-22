@@ -3,8 +3,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:motion_content/motion_content.dart' show computeSha256Hex;
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/sync/progress_wire.dart';
 
@@ -27,7 +27,7 @@ void main() {
 
   test('the fixture is the file of core', () {
     expect(
-      sha256.convert(file.readAsBytesSync()).toString(),
+      computeSha256Hex(file.readAsBytesSync()),
       'a850f8d56ab63650218688b6e504cefa1194c53624790c72ff73e61b208b4535',
     );
     expect(operations, isNotEmpty);

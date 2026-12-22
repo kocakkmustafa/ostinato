@@ -25,13 +25,16 @@ import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/progress_export_card.dart';
+import 'package:ostinato/app/screens/progress_sync_card.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
+import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
+import 'support/shown_progress_sync.dart';
 
 /// Bilinen taşmalar: 'ekran [dil]/ölçek' -> açıklama. Boş tutulur; bulgu
 /// çıkarsa ayrı bilete bağlanır, burada literal gerekçeyle yazılır.
@@ -192,6 +195,55 @@ void main() {
           expect(clipped, isEmpty, reason: '$id: kırpılan metin: $clipped');
         });
       }
+    }
+  }
+
+  // O2-089: the sync card with everything it can say at once, and the longest
+  // question it asks before a deletion.
+  for (final lang in overflowLanguages) {
+    for (final scale in overflowScales) {
+      final id = 'progress-sync-card [$lang]/${scale}x';
+      testWidgets(id, (t) async {
+        final sync = ShownProgressSync(fullProgressSyncStatus);
+        await pumpOverflowScreen(
+          t,
+          screen: Scaffold(
+            body: SingleChildScrollView(
+              child: ProgressSyncCard(
+                sync: sync,
+                accountPage: (_) => const SizedBox(),
+              ),
+            ),
+          ),
+          repo: ctx.repo,
+          cue: ctx.cue,
+          language: lang,
+          scale: scale,
+        );
+        await t.pumpAndSettle();
+        expect(clippedParagraphs(t), isEmpty, reason: id);
+        for (final phase in ProgressSyncPhase.values) {
+          sync.status = ProgressSyncStatus(phase: phase, on: true);
+          await t.pumpAndSettle();
+          expect(clippedParagraphs(t), isEmpty, reason: '$id $phase');
+        }
+        sync.status = fullProgressSyncStatus;
+        await t.pumpAndSettle();
+        final everywhere = find.byKey(
+          const Key('progress-sync-reset-everywhere'),
+        );
+        await t.ensureVisible(everywhere);
+        await t.pumpAndSettle();
+        await t.tap(everywhere);
+        await t.pumpAndSettle();
+        final confirm = find.byKey(const Key('progress-sync-confirm'));
+        await t.ensureVisible(confirm);
+        await t.tap(confirm);
+        await t.pumpAndSettle();
+        expect(sync.calls.last, 'reset inAccount true', reason: id);
+        expect(t.takeException(), isNull, reason: id);
+        expect(clippedParagraphs(t), isEmpty, reason: id);
+      });
     }
   }
 

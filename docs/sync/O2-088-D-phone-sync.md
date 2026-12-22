@@ -19,11 +19,16 @@ Every change of the three files goes through the write queue of the account's fo
 | Row without a number, server is above 0 | Not sent, not dropped. The card asks: add to the account, or use the account's version. |
 | Reset while syncing is on | Every lesson the phone or the server has: number + 1, deleted. Already deleted: nothing is written. |
 | The same, for lessons only the account has (made on another phone since the last pull) | The next full pull turns them into number + 1, deleted. A pass that is running starts again. |
-| Reset while syncing is off | Only this phone, as the text says. "Reset pending" is kept. If the account then holds progress when syncing is turned on, the card asks: delete it there too, or keep it. |
+| Reset while syncing is off | Only this phone, as the text says. If the account has synced on this phone before, "reset pending" is kept. If the account then holds progress when syncing is turned on, the card asks: delete it there too, or keep it. |
 | First run, check or part after a deletion | Number + 1, not deleted. |
 | Another phone deleted, and this phone has work that never reached the account | Work stays and the card asks, as in row 2. Without such work the deletion applies. |
 
 Known limit: work of another phone that reached the account after a reset, but before that reset did, is deleted with it. The reset says "on all your phones".
+
+## When a pass runs
+At sign-in, when the app comes to the front, when the settings open, 30 seconds after a saved result (several runs of one lesson go together; the service allows 60 requests in 10 minutes) or at once when the app goes to the background, and by "Sync now". A change of the sign-in, an answer or a reset ends a running pass and starts a new one.
+
+The merge is a blocking call: records go through it 50 at a time, and frames get their turn in between. Open lists read their files again after a merge.
 
 ## Guest work
 It joins an account only after a button and a confirmation, with the number that is current then. The guest files stay. The card offers it again only when they have changed.
@@ -35,7 +40,7 @@ It joins an account only after a button and a confirmation, with the number that
 | 400 | sends the operations one by one; the refused one is set aside |
 | 401 | waits for a new sign-in |
 | 403 `age_required` | says that the age is missing; asks again when the app comes to the front |
-| 403 `sync_closed` | says that syncing is not open for this account; asks again after a day |
+| 403 `sync_closed` | says that syncing is not open for this account; asks again after a day, or by "Sync now" |
 | 409 | stops; the account has changed |
 | 413 | halves the request; a single operation is set aside |
 | `refused` | set aside until the record changes or the app knows a newer format |

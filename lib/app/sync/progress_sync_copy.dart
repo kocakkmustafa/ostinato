@@ -30,13 +30,13 @@ abstract final class ProgressSyncCopy {
     'Eşitleme aşağıdaki yanıtını bekliyor.',
   );
   static const UiCopy pending = (
-    'Lessons not in your account yet: {v0}',
-    'Henüz hesabında olmayan ders: {v0}',
+    'Lessons waiting to sync: {v0}',
+    'Eşitlemeyi bekleyen ders: {v0}',
   );
   static const UiCopy lastSuccess = ('Last synced: {v0}', 'Son eşitleme: {v0}');
   static const UiCopy never = (
-    'Not synced on this phone yet.',
-    'Bu telefonda henüz eşitlenmedi.',
+    'Never synced on this phone.',
+    'Bu telefonda hiç eşitlenmedi.',
   );
   static const UiCopy syncNow = ('Sync now', 'Şimdi eşitle');
   static const UiCopy signInAgain = (
