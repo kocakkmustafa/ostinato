@@ -28,7 +28,6 @@ The app is a thin shell over three parts: the shell in `lib/`, two sub-packages,
 | `sensitive_screen/` | Screen-capture guard for sensitive pages (`sensitive_screen/sensitive_screen_guard.dart`) |
 | `session/` | Supabase session kept in Keychain / Keystore-backed storage (`session/keychain_session_storage.dart:5-6`) |
 | `stage/` | The "stage" home shell and its layers (flag closed) |
-| `sync/` | Progress sync engine and adapter, not wired (flag closed, `ostinato_release_policy.dart:69-73`) |
 | `test_flow/` | Level test flow |
 | `tuner/` | Tuner controller and analysis on top of `ostinato_audio` (`tuner/tuner_analysis.dart:1`) |
 
@@ -104,7 +103,7 @@ The boundary test forbids packages from importing the app or each other and from
 1. Practice progress is one JSON file `v1_practice_progress.v1.json` in the application support directory (`practice/loop/practice_progress_store.dart:263`, `:281`); a file written by a newer app (an integer schema version above 1) is left untouched and is not treated as damage (`:132-136`, `:155-157`); quarantine is only for corrupt files (`:169-174`, `:186-193`).
 2. Session summaries are lines in `sessions.jsonl` in the same directory (`session_store.dart:112-118`).
 3. Account-scoped data sits under a per-account folder with an ownership epoch (`account_data_directory.dart`, `account_ownership_epoch.dart`).
-4. No server copy: progress sync is closed (`ostinato_release_policy.dart:73`). The engine in `lib/app/sync/` is unwired and the Rust merge in `rust/src/sync/` is not exposed to Dart.
+4. No server copy: progress sync is closed (`ostinato_release_policy.dart:77`). The old Dart engine was removed (O2-091) and the Rust merge in `rust/src/sync/` is not exposed to Dart.
 5. The Supabase session is the only credential stored, in Keychain / Keystore-backed storage (`session/keychain_session_storage.dart:5-6`).
 
 ### 2.6 Crash record (wired off in release)
