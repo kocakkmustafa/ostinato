@@ -146,7 +146,7 @@ final class AccountProgress {
       ..aside.clear();
     await writeProgressFile(_stateFile(directory), state.toJson());
     await deleteFiles(practiceToo: true);
-  }, writing: true).then((_) => progressSaved.value++);
+  }, writing: true);
 }
 
 /// What the learner should know after records were taken in.
@@ -608,7 +608,8 @@ final class ProgressBook {
         if (state.known[id] case final k?)
           (number: k.number, deleted: k.deleted),
         state.older[id],
-        if (_numberOf(id) case final n?) (number: n, deleted: false),
+        // Rows without a number count as 0: they may have reached the account.
+        if (_hasRows(id)) (number: _numberOf(id) ?? 0, deleted: false),
       ].nonNulls) {
         if (top == null ||
             g.number > top.number ||

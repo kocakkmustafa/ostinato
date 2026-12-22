@@ -54,7 +54,6 @@ final class ProgressSyncStatus {
     this.lastSuccessAt,
     this.pending = 0,
     this.older = 0,
-    this.olderDeleted = false,
     this.resetQuestion = false,
     this.deletionPending = false,
     this.guestOffer = false,
@@ -72,10 +71,8 @@ final class ProgressSyncStatus {
   /// Lessons that are not in the account yet.
   final int pending;
 
-  /// Lessons that wait for an answer; [olderDeleted]: the account has none of
-  /// them any more.
+  /// Lessons that wait for an answer.
   final int older;
-  final bool olderDeleted;
   final bool resetQuestion;
 
   /// A deletion that the account does not know about yet.
@@ -95,7 +92,6 @@ final class ProgressSyncStatus {
     lastSuccessAt: lastSuccessAt,
     pending: pending,
     older: older,
-    olderDeleted: olderDeleted,
     resetQuestion: resetQuestion,
     deletionPending: deletionPending,
     guestOffer: guestOffer,
@@ -277,6 +273,16 @@ final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     });
   }
 
+  /// The learner's reset ([AccountProgress.reset]), then a pass that takes it
+  /// to the account.
+  Future<void> reset() async {
+    final account = _account;
+    if (account == null) throw StateError('No account');
+    _generation++;
+    await _progress(account).reset();
+    if (_account == account) await sync();
+  }
+
   /// [inAccount] false: the account keeps its progress and it comes back here.
   Future<void> answerReset({required bool inAccount}) => _answer(
     (book) => book.state.reset = inAccount ? PendingReset.delete : null,
@@ -421,9 +427,6 @@ final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
           lastSuccessAt: state.lastSuccessAt,
           pending: unsent.length,
           older: state.older.length,
-          olderDeleted:
-              state.older.isNotEmpty &&
-              state.older.values.every((g) => g.deleted),
           resetQuestion: phase == ProgressSyncPhase.question,
           deletionPending:
               state.reset == PendingReset.delete ||
@@ -460,7 +463,6 @@ final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     void Function() check,
   ) async {
     await loadMerge();
-    final required = await _requiredParts();
     final progress = _progress(account);
     Future<T> change<T>(Future<T> Function(ProgressBook book) change) =>
         progress.change((book) {
@@ -503,7 +505,14 @@ final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
       }
     }
 
+    // The catalog is only read when there are test parts to look at.
+    Future<RequiredParts> requiredFor(List<ServerRecord> records) async =>
+        records.any((r) => r.record?.parts.isNotEmpty ?? false)
+        ? _requiredParts()
+        : const {};
+
     final tags = await _pull(send, (records) async {
+      final required = await requiredFor(records);
       final absorbed = await change((book) async {
         final absorbed = await book.absorb(
           records,
@@ -564,8 +573,12 @@ final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
           continue;
         }
         final results = _results(answer.body, operations);
+        final conflicts = [
+          for (final r in results)
+            if (r case _Conflict(record: final record?)) record,
+        ];
+        final required = await requiredFor(conflicts);
         final changed = await change((book) async {
-          final conflicts = <ServerRecord>[];
           for (final (i, result) in results.indexed) {
             final sent = batch[i];
             switch (result) {
@@ -574,8 +587,8 @@ final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
                 book.confirm(sent);
               case _Refused(:final reason):
                 book.setAside(sent, reason);
-              case _Conflict(record: final record?):
-                conflicts.add(record);
+              case _Conflict(record: _?):
+                break;
               case _Conflict():
                 // The account does not have the record any more.
                 tags.remove(sent.lessonId);
