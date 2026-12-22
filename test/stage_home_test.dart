@@ -539,10 +539,9 @@ void main() {
       expect(find.byKey(const Key('stage-pin-metronome')), findsOneWidget);
       expect(find.text('Metronom'), findsOneWidget);
       expect(find.text('Referans'), findsOneWidget);
-      // OST-UX-05g: the Help row only exists while the Ghost flag
-      // (`ostinatoGhostScreenOpen`, closed by default) is open.
-      expect(find.byKey(const Key('stage-help-row')), findsNothing);
-      expect(find.text('Yardım'), findsNothing);
+      // O2-073: the Help row is always there; its levels open on a tap.
+      expect(find.byKey(const Key('stage-help-row')), findsOneWidget);
+      expect(find.byKey(const Key('ghost-help-surface')), findsNothing);
       // Fully opaque: no blur, no glass layer, not in the glass budget.
       final shelf = find.byKey(const Key('stage-shelf'));
       expect(
@@ -1002,8 +1001,8 @@ void main() {
               await t.tap(find.byKey(const Key('stage-shelf-toggle')));
               await t.pump();
               await t.pump();
-              // 05g: no Help row while the Ghost flag is closed (default).
-              expect(find.byKey(const Key('stage-help-row')), findsNothing);
+              // O2-073: with the Help row in the shelf as well.
+              expect(find.byKey(const Key('stage-help-row')), findsOneWidget);
             }
             final start = find.byKey(const Key('practice-start'));
             expect(start, findsOneWidget);

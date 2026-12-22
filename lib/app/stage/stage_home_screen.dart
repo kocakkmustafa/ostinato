@@ -112,7 +112,6 @@ class StageHomeScreen extends StatefulWidget {
     this.setupOpener,
     this.settingsOpener,
     this.accountOpener,
-    this.ghostOpen = ostinatoGhostScreenOpen,
     this.ghostStore,
     this.ghostStoreFactory,
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
@@ -129,9 +128,8 @@ class StageHomeScreen extends StatefulWidget {
   final bool cameraLessonsOpen;
   final MirrorCameraFactory? mirrorCamera;
 
-  // OST-UX-05g: the Ghost (Help) flag and its local store. Null store = the
+  // OST-UX-05g: the local store of the Ghost (Help). Null store = the
   // account's own file; tests inject one (or a per-account factory).
-  final bool ghostOpen;
   final GhostStore? ghostStore;
   final GhostStore Function(String? accountUserId)? ghostStoreFactory;
 
@@ -424,7 +422,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// in its own store. Ear / rhythm-only runs are left out by the policy.
   Future<void> _ghostAfterRun(PracticeSessionFinished e) async {
     final store = _ghostStore;
-    if (!widget.ghostOpen || store == null) return;
+    if (store == null) return;
     final epoch = _ghostEpoch;
     await _ghostReady;
     if (!mounted || epoch != _ghostEpoch) return;
@@ -525,19 +523,17 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           V1PracticeProgressStore(accountUserId: id);
       _fresh = null;
       _data = _loadBounded(id);
-      if (widget.ghostOpen) {
-        // The Ghost file sits in the account's own data directory.
-        final epoch = ++_ghostEpoch;
-        final store =
-            widget.ghostStore ??
-            widget.ghostStoreFactory?.call(id) ??
-            FileGhostStore(accountUserId: id);
-        _ghostStore = store;
-        _ghost = const GhostState();
-        _ghostLoaded = false;
-        _helpOpen = false;
-        _ghostReady = _readGhost(store, epoch);
-      }
+      // The Ghost file sits in the account's own data directory.
+      final epoch = ++_ghostEpoch;
+      final store =
+          widget.ghostStore ??
+          widget.ghostStoreFactory?.call(id) ??
+          FileGhostStore(accountUserId: id);
+      _ghostStore = store;
+      _ghost = const GhostState();
+      _ghostLoaded = false;
+      _helpOpen = false;
+      _ghostReady = _readGhost(store, epoch);
     }
   }
 
@@ -1404,15 +1400,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 stageMode: true,
                 cameraLessonsOpen: widget.cameraLessonsOpen,
                 mirrorCamera: widget.mirrorCamera,
-                // OST-UX-05g: the older P0-07 ghost panel never shows on the stage, even
-                // when `ostinatoGhostScreenOpen` is on (the stage has its own Help).
-                ghostScreen: false,
                 // OST-UX-05g2: the chosen help level shapes the line and
                 // beat; ear/rhythm-only lessons never enter the Ghost.
                 ghostLevel:
-                    widget.ghostOpen &&
-                        _ghostLoaded &&
-                        !_isRhythmOnly(data.lesson.id)
+                    _ghostLoaded && !_isRhythmOnly(data.lesson.id)
                     ? _ghost.level
                     : null,
                 onController: _gotController,
@@ -1459,7 +1450,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 listen: _listen,
                 pinned: _pinned,
                 onPinned: (v) => setState(() => _pinned = v),
-                ghost: widget.ghostOpen ? _ghost : null,
+                ghost: _ghost,
                 onGhostSelect: _selectGhost,
                 helpOpen: _helpOpen,
                 onHelp: () => setState(() => _helpOpen = !_helpOpen),

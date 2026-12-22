@@ -8,7 +8,9 @@ import 'ghost_screen_copy.dart';
 import 'listen_try_fix_copy.dart';
 
 /// OST-P0-07 ghost-screen controls. View only; state lives in the screen.
-class PracticeGhostPanel extends StatelessWidget {
+/// Every one is a labelled button/switch (>= 48 dp, focusable); none depends
+/// on colour or a gesture. Start/stop are not in here and are never hidden.
+class PracticeGhostPanel extends StatefulWidget {
   const PracticeGhostPanel({
     super.key,
     required this.ghostOn,
@@ -23,7 +25,29 @@ class PracticeGhostPanel extends StatelessWidget {
   final ValueChanged<GhostState> onGhost;
 
   @override
+  State<PracticeGhostPanel> createState() => _PracticeGhostPanelState();
+}
+
+class _PracticeGhostPanelState extends State<PracticeGhostPanel> {
+  final FocusNode _show = FocusNode();
+
+  @override
+  void dispose() {
+    _show.dispose();
+    super.dispose();
+  }
+
+  /// One level back. At the first level this button goes away, so the focus
+  /// moves to the one beside it (O2-073).
+  void _back() {
+    final next = GhostScreenPolicy.stepBack(widget.ghost);
+    if (next.stage == GhostStage.learn) _show.requestFocus();
+    widget.onGhost(next);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final PracticeGhostPanel(:ghostOn, :ghost, :onToggle, :onGhost) = widget;
     final palette = OstinatoPalette.of(context);
     final sized = ButtonStyle(
       minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
@@ -70,6 +94,7 @@ class PracticeGhostPanel extends StatelessWidget {
               children: [
                 TextButton(
                   key: const Key('ghost-show'),
+                  focusNode: _show,
                   style: sized,
                   onPressed: () => onGhost(
                     GhostScreenPolicy.setShowAll(ghost, !ghost.showAll),
@@ -87,7 +112,7 @@ class PracticeGhostPanel extends StatelessWidget {
                   TextButton(
                     key: const Key('ghost-back'),
                     style: sized,
-                    onPressed: () => onGhost(GhostScreenPolicy.stepBack(ghost)),
+                    onPressed: _back,
                     child: Text(uiText(context, GhostScreenCopy.moreGuides)),
                   ),
               ],
@@ -121,7 +146,4 @@ class PracticeGhostPanel extends StatelessWidget {
         GhostStage.recall => GhostScreenCopy.recall,
         GhostStage.independent => GhostScreenCopy.independent,
       });
-
-  /// OST-P0-07 controls: every one is a labelled button/switch (>= 48 dp,
-  /// focusable); none depends on colour or a gesture. Start/stop are not in
 }

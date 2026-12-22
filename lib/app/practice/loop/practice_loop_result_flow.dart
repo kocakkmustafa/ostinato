@@ -69,7 +69,7 @@ class PracticeResultFlow {
     // result screen states exactly what the next run will be.
     final ladder = tempoLadder.afterRun(summary);
     c.tempo = TempoLadder.apply(ladder, c.tempo);
-    if (screen.ghostScreen && ghostOn()) {
+    if (ghostOn()) {
       // A pure read of the run; the anchor and pool are not used here.
       final read = ListenTryFix.of(
         summary,

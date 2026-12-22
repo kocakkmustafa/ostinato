@@ -182,7 +182,6 @@ void main() {
             seed: 1,
             setupStore: MemorySetupProfileStore(),
             listeningOffStore: MemoryListeningOffStore(),
-            ghostOpen: true,
             ghostStore: MemoryGhostStore(),
             micStatus: () async => PermissionStatus.granted,
             weeklyGoalLoader: () async => null,

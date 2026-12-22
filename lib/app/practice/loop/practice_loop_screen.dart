@@ -56,7 +56,6 @@ class PracticeLoopScreen extends StatefulWidget {
     this.ownRecordingPreference,
     this.seed,
     this.listenTryFixRepeat = ostinatoListenTryFixRepeatOpen,
-    this.ghostScreen = ostinatoGhostScreenOpen,
     this.ghostLevel,
     this.suggestionPool = const [],
     this.stageMode = false,
@@ -137,10 +136,6 @@ class PracticeLoopScreen extends StatefulWidget {
   /// exactly as before.
   final bool listenTryFixRepeat;
 
-  /// OST-P0-07: the ghost-screen switch and fading guides (release policy
-  /// flag, default closed). False = every guide is drawn as before.
-  final bool ghostScreen;
-
   /// OST-UX-05g2: the stage's chosen help level (null = off, the screen is
   /// exactly as before). Applies the help matrix to the written line / tab
   /// (one strip) and the visual beat only; nothing is stored or counted here.
@@ -211,7 +206,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   PracticeGuideView get _view => PracticeGuideView(
     level: widget.ghostLevel,
-    ghostScreenOn: widget.ghostScreen && _ghostOn,
+    ghostScreenOn: _ghostOn,
     ghost: _ghost,
     score: _score,
     previewing: _previewing,
@@ -554,13 +549,6 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   onLadderEnabled: (v) => setState(() => _ladder.enabled = v),
                 ),
               if (_c.hearing.setupCardDue && _c.running) _setupCard(),
-              if (widget.ghostScreen)
-                PracticeGhostPanel(
-                  ghostOn: _ghostOn,
-                  ghost: _ghost,
-                  onToggle: (v) => setState(() => _ghostOn = v),
-                  onGhost: (g) => setState(() => _ghost = g),
-                ),
               PracticeStripArea.forScreen(
                 c: _c,
                 score: _score,
@@ -580,6 +568,15 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 const SizedBox(height: 12),
                 _primary(),
                 const SizedBox(height: 10),
+                // Under Start, which stays where it was. The stage has its own
+                // Help; rhythm-only lines never fade.
+                if (!_score.isRhythmOnly)
+                  PracticeGhostPanel(
+                    ghostOn: _ghostOn,
+                    ghost: _ghost,
+                    onToggle: (v) => setState(() => _ghostOn = v),
+                    onGhost: (g) => setState(() => _ghost = g),
+                  ),
                 PracticeSafetyLine(c: _c),
               ],
             ],

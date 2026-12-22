@@ -105,7 +105,6 @@ Map<String, List<File>> _scanScope() {
 
 void main() {
   test('the device-day flags are false without a --dart-define', () {
-    expect(ostinatoGhostScreenOpen, isFalse);
     // OST-149: first three minutes now has a device-day define; closed by default.
     expect(ostinatoFirstThreeMinutesOpen, isFalse);
   });
@@ -119,7 +118,6 @@ void main() {
       'lib/app/ostinato_release_policy.dart',
     ).readAsStringSync();
     const pairs = <String, String>{
-      'ostinatoGhostScreenOpen': 'OSTINATO_DEVDAY_GHOST_SCREEN',
       'ostinatoFirstThreeMinutesOpen': 'OSTINATO_DEVDAY_FIRST_MINUTES',
     };
     for (final e in pairs.entries) {
