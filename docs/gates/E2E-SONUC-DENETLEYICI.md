@@ -97,4 +97,7 @@ yalnız depo dışı geçici klasörde durur, çıkışta silinir. Depoya giren 
 - Beklenen 45 test KODDA sabittir (`EXPECTED_TESTS`); öz-test listenin `ios/RunnerTests` kaynağıyla eşit olduğunu denetler.
   Koşan testler tam bu liste olmalı ve hepsi `Passed` olmalı; eksik, atlanan, fazla ya da yinelenen test KIRMIZI.
 - `meta.json`, gizlilik ve dosya kuralları (yok/boş/bozuk/kesik → çıkış 2) yukarıdakiyle aynıdır; cihaz iOS/iPadOS olmalıdır.
-- Sonuç yoksa çıkış 3, `KANIT BEKLİYOR`. **`run_gates` bu denetimi henüz koşmaz**, yalnız öz-testini; bağlamak kurucu sorusudur.
+- Sonuç yoksa çıkış 3, `KANIT BEKLİYOR`. `run_gates` öz-testi ve `--latest` denetimini koşar (kurucu kararı 2026-12-22):
+  sonuç yokken AYRI durum (⏳), sonuç kurala uymuyorsa ya da bozuksa KIRMIZI. İlk sonuç depoya girdikten sonra bir XCTest
+  eklenir, silinir ya da adı değişirse yeni H1 sonucu gelene dek kapı KIRMIZIDIR (eski sonuç yeni testi kanıtlamaz).
+  Sonucun yaşı denetlenmez: başka bir Swift değişikliği eski sonucu kırmızıya çevirmez.

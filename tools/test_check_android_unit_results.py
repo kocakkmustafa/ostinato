@@ -7,6 +7,7 @@ Amaç: "0 test koştu" / "bir sınıf düştü" / "bir test atlandı" durumları
 import contextlib
 import io
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -457,12 +458,58 @@ class RunGatesWiringTest(unittest.TestCase):
         self.assertIn("KANIT BEKLİYOR", text)
         self.assertIn("H1", text)  # sonuç H1'den argümanla gelir; yokluğu "geçti" sayılmaz
 
-    def test_run_gates_never_runs_the_xctest_checker_itself_only_its_selftest(self):
-        # Konum kararsız: çıkış 3 hiçbir kapıda "geçti" sayılamaz; o yüzden run_gates yalnız öz-testi koşar.
-        for line in (ROOT / "tools" / "run_gates.sh").read_text(encoding="utf-8").splitlines():
-            if "check_native_xctest_result" in line:
-                self.assertIn("test_check_native_xctest_result.py", line)
-                self.assertIn("unittest", line)
+    XCTEST_LINE = ('run_evidence "XCTest H1 sonucu (O2-100)" '
+                   "python3 -B tools/check_native_xctest_result.py --latest")
+
+    XCTEST_SELFTEST = "python3 -B -m unittest discover -s tools -p test_check_native_xctest_result.py"
+
+    def xctest_problems(self, text):
+        """Denetleyiciyi anan satırlar tam ikidir: `run` ile öz-testi ve bu `run_evidence` satırı."""
+        lines = [line for line in text.splitlines() if "check_native_xctest_result" in line]
+        if len(lines) == 2 and lines[1] == self.XCTEST_LINE and re.fullmatch(
+                r'run "[^"]*" ' + re.escape(self.XCTEST_SELFTEST), lines[0]):
+            return []
+        return lines or ["satır yok"]
+
+    def test_run_gates_shows_the_xctest_result_as_its_own_evidence_line(self):
+        # Kurucu kararı 2026-12-22 (O2-016-GA): H1 sonucu yoksa çıkış 3 = KANIT BEKLİYOR, asla "geçti".
+        text = (ROOT / "tools" / "run_gates.sh").read_text(encoding="utf-8")
+        self.assertEqual(self.xctest_problems(text), [])
+        for bad in ("", "# " + self.XCTEST_LINE, self.XCTEST_LINE + " || true",
+                    self.XCTEST_LINE.replace("run_evidence", "run", 1),
+                    self.XCTEST_LINE.replace(" --latest", " --result x"),
+                    self.XCTEST_LINE + "\n" + self.XCTEST_LINE):
+            with self.subTest(bad=bad):
+                self.assertTrue(self.xctest_problems(text.replace(self.XCTEST_LINE, bad)))
+        for bad in ("python3 -m py_compile tools/test_check_native_xctest_result.py",
+                    self.XCTEST_SELFTEST + " || true"):
+            with self.subTest(bad=bad):
+                self.assertTrue(self.xctest_problems(text.replace(self.XCTEST_SELFTEST, bad)))
+
+    def test_the_xctest_line_waits_without_a_result_and_is_red_on_a_broken_one(self):
+        gates = (ROOT / "tools" / "run_gates.sh").read_text(encoding="utf-8")
+        helpers = gates[gates.index("fail=0\npending_red=0"):gates.index('\nrun "', gates.index("run_evidence()")) + 1]
+        summary = gates[gates.index('if [ "$awaiting" -gt 0 ]'):]
+        with tempfile.TemporaryDirectory() as tmp:
+            line = f"{self.XCTEST_LINE} --evidence-root '{tmp}'"
+            script = ("set -uo pipefail\nSET=py; LIST=0; CI_MODE=1\n_in_set() { return 0; }\n"
+                      f"{helpers}{line}\n{summary}")
+
+            def gate():
+                done = subprocess.run(["bash", "-c", script], cwd=ROOT, capture_output=True, text=True, timeout=60)
+                return done.returncode, done.stdout
+
+            code, out = gate()
+            self.assertEqual(code, 0, out)
+            self.assertIn("⏳ XCTest H1 sonucu (O2-100) — KANIT BEKLİYOR (yeşil sayılmaz)", out)
+            self.assertIn("⏳ 1 kapı KANIT BEKLİYOR", out)
+            self.assertNotIn("TÜM KAPILAR YEŞİL", out)
+            broken = Path(tmp) / ("a" * 40)
+            broken.mkdir()
+            (broken / "summary.json").write_text("{", encoding="utf-8")
+            code, out = gate()
+            self.assertEqual(code, 1, out)
+            self.assertIn("⛔ XCTest H1 sonucu (O2-100) BAŞARISIZ", out)
 
 
 if __name__ == "__main__":

@@ -88,7 +88,7 @@ python3 ../tools/check_rust_native_coverage.py target/native.lcov   # adds up bo
 |---|---|---|
 | `tool/test_de_gtr_b_h.py` | green by hand, 2 of 2 (it was red earlier that day); still in no set | gate request, not part of the decision for O2-016-GA |
 | `integration_test/` (3 files) on a device | the same test bodies run without a device in `gates-app` (`test/integration_host/`); no device result committed | device result, H1 |
-| `ios/RunnerTests` | no result committed; the checker only tests itself; hand-over script `tools/h1_xctest_run.sh` | device result, H1 |
+| `ios/RunnerTests` | no result committed; `gates-py` shows it as its own waiting line; hand-over script `tools/h1_xctest_run.sh` | device result, H1 |
 | Tests of the patched video player packages | not run here | open |
 | Core: five offline Python tests of `tools/harvest_rig` and `tools/local_supabase/run_local_suite_test.sh` | green by hand | core request |
 | Core: `test_rig.py`, `test_analyze_d2.py`, `test_measures_frames.py` | not run here (need `cv2` or `numpy`) | core request |

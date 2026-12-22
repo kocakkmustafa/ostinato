@@ -185,6 +185,7 @@ run "Android birim testi sonuç denetleyicisi öz-testi (OST-129; 0 test = kırm
 run "CI ağ yeniden denemesi öz-testi (OST-267; test/derleme kırmızısı yeniden denenmez)" python3 -B -m unittest discover -s tools -p test_ci_net_retry.py
 run "native XCTest sonuç denetleyicisi öz-testi (OST-129; H1 sonucu yoksa KANIT BEKLİYOR=3)" python3 -B -m unittest discover -s tools -p test_check_native_xctest_result.py
 run_evidence "integration_test H1 sonucu (OST-211; sonuç yoksa 'SONUÇ YOK — D-KT1 bekleniyor')" python3 -B tools/check_integration_result.py --latest
+run_evidence "XCTest H1 sonucu (O2-100)" python3 -B tools/check_native_xctest_result.py --latest
 run "gizlilik manifesti ↔ kod"       python3 tools/validate_privacy_manifest.py
 run "gizlilik kapısı öz-testi"       python3 tools/validate_privacy_manifest.py --selftest
 run "release imzası (sessiz düşme)"  python3 tools/validate_release_signing.py
