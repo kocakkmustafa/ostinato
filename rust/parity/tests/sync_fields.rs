@@ -123,7 +123,7 @@ fn field_rules_table() {
             runs(3),
         ),
         (
-            "hızlı ama eksik + yavaş ve doğru: hayalî rekor yok",
+            "tek denemelik kayıtlar, hızlı ama eksik + yavaş ve doğru: hayalî rekor yok",
             vec![best(500, 990, None), best(950, 900, Some(60))],
             best(950, 900, Some(60)),
         ),
@@ -189,6 +189,11 @@ fn field_rules_table() {
                 passed(NOW, 60),
             ],
             passed(NOW, 60),
+        ),
+        (
+            "aynı an, iki tempo: yüksek olan",
+            vec![passed(NOW, 60), passed(NOW, 120)],
+            passed(NOW, 120),
         ),
         (
             "saat bir yıl ileri ya da geri: geçiş de bitirme de kaybolmaz",
@@ -349,7 +354,8 @@ fn any_entry() -> impl Strategy<Value = Entry> {
     )
         .prop_map(|(lesson, generation, at, dev, deleted, payload)| Entry {
             deleted,
-            payload: if deleted { Payload::default() } else { payload },
+            // Mezar taşı bozuk biçimde yük de taşıyabilir; yasalar yine geçerli.
+            payload,
             ..entry(
                 &format!("l{lesson}"),
                 generation,

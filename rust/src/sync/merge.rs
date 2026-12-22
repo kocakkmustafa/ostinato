@@ -12,19 +12,30 @@
 //! Alan kuralları (O2-085, yol haritası §5.2):
 //! - `runs`: büyük olan. Kopya ile ayrı çalışma ayırt edilemediğinden TOPLANMAZ;
 //!   sonuç alt sınırdır (iki telefonda 3 ve 4 çalışma 4 görünür).
-//! - `best_*`: üçü tek taraftan bütün gelir. Sıra tempo, doğruluk, duyulma;
+//! - `best_*`: üçü tek kayıttan bütün gelir. Sıra tempo, doğruluk, duyulma;
 //!   tempo yalnız geçilen denemede yazıldığından geçen taraf geçmeyeni yener.
 //! - `passed_*` ve `completed_*`: her çift bütün gelir, en erken geçiş kalır.
 //!   Saat yalnız hangi gerçek geçişin gösterileceğini seçer.
 //! - `check`: güçlü kanıt kalır, eşit güçte ilki.
 //! - `last_run_at`: en yeni. `updated_at` ile `device_id`: en yeni yazmanınki.
 //!
-//! Bilinen ödünler: (1) Yük ölçüt sürümü taşımaz; `best_*` farklı ölçüt
-//! sürümlerini ayıramaz. (2) Saati ileri cihazın `last_run_at` değeri kalıcıdır;
-//! "son açık ders" bu alandan değil sunucu sırasından seçilmelidir. (3) Nesil
-//! gerçek zamanı değil adım sayısını ölçer: birbirini görmeden silen ve yeniden
-//! başlatan iki cihazdan nesli yüksek olan kazanır, sonra yapılan işlem
-//! kaybedebilir.
+//! Bilinen ödünler ve eksikler (ilk dördü saklanan biçim ister):
+//! 1. `best_*` tek KAYITTAN gelir ama kayıt tek deneme değildir: Dart `withRun`
+//!    üç alanı ayrı ayrı büyütür, yani bileşik değer telefonda doğabilir. En iyi
+//!    deneme tek birim olarak saklanmalı. Tempo önde olduğundan gösterilen
+//!    doğruluk eşitlemeden sonra düşebilir (%100/60 ile %85/120: %85/120).
+//! 2. Yük ölçüt sürümü taşımaz; `best_*`, geçişler ve `check` farklı ölçüt
+//!    sürümlerini ayıramaz.
+//! 3. Cihaz başına sayaç ve eski toplu sayım yoktur: 4'te eşitlenmiş iki telefon
+//!    birer kez daha çalışırsa sonuç 6 değil 5'tir.
+//! 4. Sınavın tek tek geçilen bölümleri (`v1_test_flow`) yükte yoktur, birleşmez.
+//! 5. Bilinmeyen kanıt kodu bilinenlere yenilir; daha yeni sürümün kaydı buraya
+//!    gelmeden ayrılmalıdır.
+//! 6. Saati ileri cihazın `last_run_at` değeri kalıcıdır; "son açık ders" bu
+//!    alandan değil sunucu sırasından seçilmelidir.
+//! 7. Nesil gerçek zamanı değil adım sayısını ölçer: birbirini görmeden silen ve
+//!    yeniden başlatan iki cihazdan nesli yüksek olan kazanır, sonra yapılan
+//!    işlem kaybedebilir.
 
 use std::cmp::{Ordering, Reverse};
 use std::collections::BTreeMap;
@@ -43,7 +54,8 @@ pub struct Payload {
     pub completed_at: Option<i64>,
     pub completed_bpm: Option<u16>,
     /// `V1LessonCheck`: (kanıt kodu, an). Kod, Dart `V1CheckEvidence` bildirim
-    /// sırasıdır: 0 öz bildirim, 1 akort, 2 alıştırma, 3 sınav.
+    /// sırasıdır: 0 öz bildirim, 1 akort, 2 alıştırma, 3 sınav. Köprü, Dart
+    /// sıra numarasını değil JSON adını bu koda çevirmelidir.
     pub check: Option<(u8, i64)>,
 }
 
