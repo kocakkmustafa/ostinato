@@ -113,25 +113,23 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     onRetry: _retryLoad,
   );
 
-  Widget _saveError(
-    BuildContext context,
-    ({int index, bool passed}) result,
-  ) => _errorView(
-    context,
-    name: 'save',
-    message: localized(
-      context,
-      'This result could not be saved on the device.',
-      'Bu sonuç cihaza kaydedilemedi.',
-    ),
-    onRetry: () {
-      setState(() {
-        _unsaved = null;
-        _results = null; // busy until the write and the read are done
-      });
-      unawaited(_save(result.index, passed: result.passed));
-    },
-  );
+  Widget _saveError(BuildContext context, ({int index, bool passed}) result) =>
+      _errorView(
+        context,
+        name: 'save',
+        message: localized(
+          context,
+          'This result could not be saved on the device.',
+          'Bu sonuç cihaza kaydedilemedi.',
+        ),
+        onRetry: () {
+          setState(() {
+            _unsaved = null;
+            _results = null; // busy until the write and the read are done
+          });
+          unawaited(_save(result.index, passed: result.passed));
+        },
+      );
 
   Widget _errorView(
     BuildContext context, {
