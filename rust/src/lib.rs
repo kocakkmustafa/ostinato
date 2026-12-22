@@ -33,6 +33,9 @@ pub mod lesson;
 // OST-067 R5 (O2-138): örnek ses üretimi: Dart'a AÇILMAZ.
 pub mod sound;
 
+// OST-067 R5 (O2-139): pratik ekranının nota yargısı ve ipuçları: Dart'a AÇILMAZ.
+pub mod judge;
+
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml
 // `[lints.clippy]`) bu modüle uygulamıyoruz. `api/` unsafe-yasaklıdır.
 #[allow(
