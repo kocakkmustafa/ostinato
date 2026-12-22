@@ -508,8 +508,7 @@ void main() {
     expect(phone.starts, ['record']);
   });
 
-  _case('setup: measured again opens at the first tap; left while the state '
-      'is read, nothing starts', (tester) async {
+  _case('setup: measured again opens at the first tap', (tester) async {
     final phone = await _open(tester, _roomStep);
     await _tap(tester, 'setup-primary');
     await _settle(tester, steps: 400);
@@ -517,17 +516,21 @@ void main() {
     expect(phone.running, isNull, reason: 'the measurement has ended');
     await _tap(tester, 'setup-secondary');
     expect(phone.starts, hasLength(2));
-    await tester.pumpWidget(const SizedBox());
-    await _settle(tester);
+  });
 
-    final next = await _open(tester, _roomStep);
-    final hold = next.holdRead = Completer<void>();
+  _case('setup: a step left while the state is read does not measure', (
+    tester,
+  ) async {
+    final phone = await _open(tester, _roomStep);
+    final hold = phone.holdRead = Completer<void>();
     await _tap(tester, 'setup-primary');
-    next.holdRead = null;
+    phone.holdRead = null;
     await _tap(tester, 'setup-skip');
     hold.complete();
     await _settle(tester);
-    expect(next.starts, isEmpty);
+    expect(phone.starts, isEmpty);
+    await _tap(tester, 'setup-primary');
+    expect(phone.starts, ['playAndRecord'], reason: 'the next step measures');
   });
 
   test(
