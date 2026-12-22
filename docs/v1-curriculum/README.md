@@ -1,6 +1,6 @@
 # Ostinato v1 müfredat planı
 
-**Tarih:** 2026-10-31 · **Durum:** kurucu kararları işlendi (1 Kas); müzik öğretmeni incelemesi ve Türk halk ezgileri için hukuk onayı bekliyor
+**Tarih:** 2026-10-31 · **Durum:** kurucu kararları işlendi (1 Kas); müzik öğretmeni incelemesi bekliyor
 **Dayanak:** Kurucu kararları (31 Eki 2026): tek uygulama odağı Ostinato; v1 kapsamı ~690 ders; birinci taraf kayıt yok; kamera yalnız S1 duruş; pratik ekranda, nota başına mikrofon geri bildirimi (doğru / farklı nota / duyamadım).
 **Kaynak araştırma:** `scratch/2026-10-31-ostinato-derin/` (0 ürün önerisi, 1 talep ve müfredat §2–§5, 3 teknoloji §4). Mevcut dersler: `assets/content/*.v1.json`, `assets/content/library.json`.
 
@@ -75,7 +75,7 @@ Mikrofonla ölçülen ders oranı **%93** (643/690). Motor adımlarına göre d�
 3. ~~**Amfisiz elektro gitar**~~ **Kararlaştı (kurucu, 1 Kas; Yönetim iletti):** elektro kol (`m19b`, 19 ders) v1'de.
 4. ~~**Piyano alt frekans sınırı**~~ **Kapandı (kurucu, 1 Kas):** motorun alt sınırı 28 Hz'e indi (PR #7); C2 (65,4 Hz) dersleri plandaki yerinde açık kalır.
 5. ~~**Geçiş eşikleri**~~ **Kararlaştı (kurucu, 1 Kas):** varsayılan %80 kalır, ders dosyalarındaki `expertPending` işareti durur. Müzik öğretmeni incelemesi sonraya bırakıldı.
-6. ~~**Hukuk**~~ **Kararlaştı (kurucu, 1 Kas):** kamu malı eserler (`60-…`) v1'de. **Türk halk ezgileri hukuk onayına kadar kilitli**; bu satırlar yazılabilir ama paketlenmez.
+6. ~~**Hukuk**~~ **Kararlaştı (kurucu, 1 Kas):** kamu malı eserler (`60-…`) v1'de. Derste derlenmiş Türk halk ezgisi yok; yerinde özgün bir etüt var (2026-12-22).
 7. ~~**Ses M18 armoni**~~ **Kararlaştı (kurucu, 1 Kas):** M18 (16 ders) v1'de; her dersin başında kulaklık uyarısı gösterilir.
 8. ~~**Kamera el/bilek uyarısı**~~ **Kararlaştı (kurucu, 1 Kas):** el/bilek duruşu uyarısı v1'de. Kamera izni yalnız `K` derslerinde istenir; görüntü cihazda işlenir, kaydedilmez ve gönderilmez.
 9. ~~**Sayım konvansiyonu**~~ **Kararlaştı (kurucu, 1 Kas):** mağaza metninde **690 ders** yazılır.

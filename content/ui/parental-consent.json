@@ -25,6 +25,11 @@
       "id": "denied",
       "en": "A decision was recorded for this request. An account can’t be created on this device.",
       "tr": "Bu istek için bir karar kaydedildi. Bu cihazda hesap oluşturulamıyor."
+    },
+    {
+      "id": "checkBirthDate",
+      "en": "This birth month and year do not fit this request. Please check them.",
+      "tr": "Bu doğum ayı ve yılı bu isteğe uymuyor. Lütfen kontrol et."
     }
   ]
 }

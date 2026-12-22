@@ -14,24 +14,13 @@ import 'dart:typed_data';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ostinato/src/rust/api.dart';
-import 'package:ostinato/src/rust/frb_generated.dart';
 import 'package:ostinato_audio/ostinato_audio.dart' show DftPlan;
 
-const _golden = 'rust/parity/golden';
+import '../support/rust_host_library.dart';
+import '../support/rust_probe/api.dart';
+import '../support/rust_probe/frb_generated.dart';
 
-String _hostLibraryPath() {
-  final (os, ext) = Platform.isMacOS
-      ? ('macos', 'dylib')
-      : Platform.isLinux
-      ? ('linux', 'so')
-      : throw UnsupportedError('yalnız macOS/Linux ana makine');
-  final file = File(
-    '${Directory.current.path}/build/native_assets/$os/libostinato_native.$ext',
-  );
-  if (!file.existsSync()) fail('Rust kitaplığı yok: ${file.path}');
-  return file.path;
-}
+const _golden = 'rust/parity/golden';
 
 Float64List _read(Map<String, Map<String, dynamic>> files, String id) {
   final bytes = File('$_golden/${files[id]!['path']}').readAsBytesSync();
@@ -54,8 +43,10 @@ void main() {
   late double threshold;
 
   setUpAll(() async {
-    await RustLib.init(
-      externalLibrary: ExternalLibrary.open(_hostLibraryPath()),
+    await RustProbeLib.init(
+      externalLibrary: ExternalLibrary.open(
+        rustHostLibraryPath('ostinato_probe'),
+      ),
     );
     manifest =
         jsonDecode(File('$_golden/manifest.json').readAsStringSync())
@@ -76,7 +67,7 @@ void main() {
             .toDouble();
   });
 
-  tearDownAll(RustLib.dispose);
+  tearDownAll(RustProbeLib.dispose);
 
   test(
     'her DFT vakası: Rust (köprü) ↔ Dart DftPlan bağıl L2 ≤ tolerances.v1.json',

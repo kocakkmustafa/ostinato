@@ -28,7 +28,6 @@ The app is a thin shell over three parts: the shell in `lib/`, two sub-packages,
 | `sensitive_screen/` | Screen-capture guard for sensitive pages (`sensitive_screen/sensitive_screen_guard.dart`) |
 | `session/` | Supabase session kept in Keychain / Keystore-backed storage (`session/keychain_session_storage.dart:5-6`) |
 | `stage/` | The "stage" home shell and its layers (flag closed) |
-| `sync/` | Progress sync engine and adapter, not wired (flag closed, `ostinato_release_policy.dart:69-73`) |
 | `test_flow/` | Level test flow |
 | `tuner/` | Tuner controller and analysis on top of `ostinato_audio` (`tuner/tuner_analysis.dart:1`) |
 
@@ -46,17 +45,17 @@ The boundary test forbids packages from importing the app or each other and from
 ### 1.3 Rust crate `rust/` and how Dart reaches it
 
 - One crate, `ostinato_native`, `staticlib` + `cdylib` (`rust/Cargo.toml:5`, `:12-15`); toolchain pinned to a concrete version in `rust/rust-toolchain.toml:5`.
-- Modules: `api` (the only surface exposed to Dart), and pure logic not exposed: `dsp`, `sync`, `srs`, `practice`, `retention`, `drill` (`rust/src/lib.rs:7-26`).
-- Exposed functions today: `add`, `dft_magnitude`, `panic_probe`, `srs_schedule` (`rust/src/api/mod.rs:9,18,43,76`).
+- Modules: `api` (the only surface exposed to Dart), and pure logic that Dart reaches only through `api`, if at all: `dsp`, `sync`, `progress`, `srs`, `practice`, `retention`, `drill` (`rust/src/lib.rs`).
+- Exposed functions today: `srs_schedule`, `merge_progress`, `delete_progress`, `restart_progress` (`rust/src/api/mod.rs`). `rust/src/progress.rs` checks every progress record from Dart; a wrong or newer one is a `ProgressError`.
+- Test-only functions (`add`, `dft_magnitude`, `panic_probe`) are in their own crate `rust/probe`. `hook/build.dart` builds it only for the test host, never for iOS or Android.
 - Bridge: `flutter_rust_bridge` 2.13.0 on both sides (`pubspec.yaml`, `rust/Cargo.toml:18`). Codegen config `rust/flutter_rust_bridge.yaml` writes `lib/src/rust/api.dart`, `lib/src/rust/frb_generated.dart`, `lib/src/rust/frb_generated.io.dart`; the Rust side is `rust/src/frb_generated.rs`.
 - Build: `hook/build.dart` compiles the crate through Flutter native assets (no Cargokit); CI installs the toolchain before `flutter test` and builds (`.github/workflows/checks.yml:90-93`).
 - Callers in the shell: `lib/app/course/rust_ear_review_scheduler.dart:19` (`RustLib.init`, ear review scheduling). The only other `RustLib.init` call, `lib/src/dsp/rust_audio_analyzer.dart:22`, is present but not wired to any product caller (`lib/src/dsp/audio_analyzer.dart:3`, `tools/dead_code_exempt.v1.json:47`).
-- Contradiction: `rust/README.md:3-5` still says no screen calls Rust. The scheduler call above shows otherwise.
 
 ### 1.4 Motion Core pin
 
-- Pin: full 40-character commit `6f3ccde2ac2418f12b731108b9c7a94a34536f3d`, written once per dependency in `pubspec.yaml` (motion_account, motion_core, motion_content, motion_camera, motion_entitlements, all `git:` with `url: https://github.com/kocakkmustafa/motion-core.git`) and in both sub-packages (`packages/ostinato_audio/pubspec.yaml:24`, `packages/ostinato_posture/pubspec.yaml:14`). The comment at `pubspec.yaml:54-57` explains why all refs must be identical (Pub treats different ref strings as different sources). A test checks the pins: `test/dependency_pin_test.dart`.
-- The pin is the merge commit of core #96 on Core `main` (`6f3ccde`, 2026-12-22); #96 adds one SQL test file, the package changes are in #92 and #95 (#87 to #89 move dev dependencies only). `motion_account` and `motion_entitlements` pin `supabase_flutter` exactly, so the app's own line in `pubspec.yaml` moves in the same change (2.18.5). `git log 6f3ccde..origin/main` in the Core clone lists what the pin does not have.
+- Pin: full 40-character commit `8add441d52d3ded33300176f98e171d3058d8941`, written once per dependency in `pubspec.yaml` (motion_account, motion_core, motion_content, motion_camera, motion_entitlements, all `git:` with `url: https://github.com/kocakkmustafa/motion-core.git`) and in both sub-packages (`packages/ostinato_audio/pubspec.yaml:24`, `packages/ostinato_posture/pubspec.yaml:14`). The comment at `pubspec.yaml:54-57` explains why all refs must be identical (Pub treats different ref strings as different sources). A test checks the pins: `test/dependency_pin_test.dart`.
+- The pin is the merge commit of core #113 on Core `main` (`8add441`, 2026-12-22); since the pin before it (`6f3ccde`) only `motion_account` changed under `packages/` (#113 and the texts of O2-095-C1). `motion_account` and `motion_entitlements` pin `supabase_flutter` exactly, so the app's own line in `pubspec.yaml` moves in the same change (2.18.5). `git log 8add441..origin/main` in the Core clone lists what the pin does not have.
 - Core packages the app imports in `lib/`: `motion_account`, `motion_entitlements`, `motion_content`, `motion_camera`, `motion_core` (import counts from `grep` over `lib/`; the rule is in `test/architecture_boundary_test.dart:13-16`).
 - Core packages present in Core but not used by the app: `motion_audio`, `motion_feedback`, `motion_media`, `motion_platform_signals`, `motion_store`, `motion_telemetry` (`core:packages/`); some are transitive (not verified which).
 
@@ -104,7 +103,7 @@ The boundary test forbids packages from importing the app or each other and from
 1. Practice progress is one JSON file `v1_practice_progress.v1.json` in the application support directory (`practice/loop/practice_progress_store.dart:263`, `:281`); a file written by a newer app (an integer schema version above 1) is left untouched and is not treated as damage (`:132-136`, `:155-157`); quarantine is only for corrupt files (`:169-174`, `:186-193`).
 2. Session summaries are lines in `sessions.jsonl` in the same directory (`session_store.dart:112-118`).
 3. Account-scoped data sits under a per-account folder with an ownership epoch (`account_data_directory.dart`, `account_ownership_epoch.dart`).
-4. No server copy: progress sync is closed (`ostinato_release_policy.dart:73`). The engine in `lib/app/sync/` is unwired and the Rust merge in `rust/src/sync/` is not exposed to Dart.
+4. No server copy: progress sync is closed (`ostinato_release_policy.dart:77`). The old Dart engine was removed (O2-091). The Rust merge in `rust/src/sync/` is exposed to Dart, but nothing in the app calls it yet.
 5. The Supabase session is the only credential stored, in Keychain / Keystore-backed storage (`session/keychain_session_storage.dart:5-6`).
 
 ### 2.6 Crash record (wired off in release)

@@ -1,0 +1,33 @@
+# O2-086 / YENİ-40: örnek ve hata deneyi işlevleri (`add`, `dft_magnitude`,
+# `panic_probe`). YALNIZ test: `hook/build.dart` bu kitaplığı yalnız ana makinede
+# (`flutter test`) derler; iOS ve Android paketine girmez.
+#
+# Kendi çalışma alanı ve kilidi vardır: `rust/Cargo.lock` yayına giden kodun
+# envanteridir (SBOM). Sürümler oradakiyle aynı kalır (`test/rust_smoke_test.dart`).
+[package]
+name = "ostinato_probe"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Ostinato koprusunun ornek ve hata deneyi islevleri (yalniz test)"
+
+[lib]
+crate-type = ["staticlib", "cdylib"]
+
+[dependencies]
+flutter_rust_bridge = "=2.13.0"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(frb_expand)"] }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+panic = "deny"
+
+[profile.release]
+# Yayına giden crate ile aynı panik sınırı.
+panic = "unwind"
+
+[workspace]

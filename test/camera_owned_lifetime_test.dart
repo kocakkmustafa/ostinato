@@ -76,6 +76,8 @@ void main() {
     await flushCameraCallbacks();
     expect(poses.single.tUs, 100);
     expect(poses.single.trunkTiltDeg, isNotNull);
+    // O2-077: the hint rule is silent without this.
+    expect(poses.single.torso, isNotNull);
 
     final Future<void> first = current.stop();
     final Future<void> replay = current.stop();

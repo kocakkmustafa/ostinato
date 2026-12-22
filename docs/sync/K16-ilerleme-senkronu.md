@@ -135,7 +135,7 @@ Dosya: [`supabase/proposals/K16_ostinato_lesson_progress.sql`](../../supabase/pr
 
 - Yerel depo **birincil kalır**: ekranlar bugünkü gibi
   `GuitarJourneyProgressStore`'dan okur; ağ yokken davranış aynıdır.
-- Bu dalda eklenen sunucusuz dilim (`lib/app/sync/`):
+- Bu dalda eklenen sunucusuz dilim (`lib/app/sync/`; hiç bağlanmadı, 2026-12-22'de kaldırıldı, O2-091; yeni birleşme kuralı `rust/src/sync/`):
   - `LessonProgressSyncRecord` — §3 birleşme kuralı ve doğrulama;
   - `ProgressSyncAdapter` — `pull(accountUserId, since)` /
     `push(accountUserId, records)` arayüzü;
