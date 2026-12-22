@@ -14,8 +14,15 @@ pub const CLICK_HZ: f64 = 6000.0;
 pub const MIN_BPM: f64 = 20.0;
 pub const MAX_BPM: f64 = 300.0;
 
-/// Kosinüs yükseliş, sonda yaklaşık −60 dB'e inen üstel sönüm.
-fn burst(rate: f64, hz: f64, amplitude: f64, count: usize, attack_seconds: f64) -> Vec<f64> {
+/// Kosinüs yükseliş, sonda yaklaşık −60 dB'e inen üstel sönüm. `level(yükseliş, sönüm)`: iki Dart
+/// işlevi genliği farklı sırayla çarpar.
+fn burst(
+    rate: f64,
+    hz: f64,
+    count: usize,
+    attack_seconds: f64,
+    level: impl Fn(f64, f64) -> f64,
+) -> Vec<f64> {
     let attack = (rate * attack_seconds).round().max(1.0);
     let decay = 1000.0_f64.ln() / count as f64;
     (0..count)
@@ -26,7 +33,7 @@ fn burst(rate: f64, hz: f64, amplitude: f64, count: usize, attack_seconds: f64) 
             } else {
                 1.0
             };
-            amplitude * rise * (-decay * i).exp() * (2.0 * PI * hz * i / rate).sin()
+            level(rise, (-decay * i).exp()) * (2.0 * PI * hz * i / rate).sin()
         })
         .collect()
 }
@@ -45,7 +52,9 @@ pub fn metronome_click(
     check(frequency_hz.is_finite() && amplitude > 0.0 && amplitude <= 1.0)?;
     check((2..=100).contains(&milliseconds))?;
     let count = frames(((sample_rate * milliseconds) as f64 / 1000.0).round())?;
-    Ok(burst(rate, frequency_hz, amplitude, count, 0.001))
+    Ok(burst(rate, frequency_hz, count, 0.001, |rise, decay| {
+        amplitude * rise * decay
+    }))
 }
 
 /// Çıkış yolunu denemek için kısa ton (Dart `practiceTestClick`).
@@ -63,7 +72,9 @@ pub fn practice_test_click(
     check(amplitude > 0.0 && amplitude <= 1.0)?;
     let count = frames((sample_rate.saturating_mul(duration_us) as f64 / 1e6).round())?;
     check(count > 0 && count as f64 <= rate * 2.0)?;
-    Ok(burst(rate, frequency_hz, amplitude, count, 0.002))
+    Ok(burst(rate, frequency_hz, count, 0.002, |rise, decay| {
+        amplitude * (rise * decay)
+    }))
 }
 
 /// Bir çıkış akışındaki metronom ayarı (Dart `MetronomePlan`).

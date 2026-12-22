@@ -16,8 +16,9 @@ import 'package:ostinato_audio/ostinato_audio.dart';
 
 import 'listening_vectors.dart';
 
-/// A sound in a few numbers: its length, 40 single samples and the level of 16
-/// equal parts, so that no sample is left out.
+/// A sound in a few numbers: its length, 40 single samples and, for 16 equal
+/// parts, the level and a weighted mean that changes with the sign and with a
+/// shift by one sample. No sample is left out.
 Json digest(List<double> x) {
   final n = x.length;
   return {
@@ -29,7 +30,18 @@ Json digest(List<double> x) {
     'rms': [
       for (var p = 0; p < 16; p++) _rms(x, p * n ~/ 16, (p + 1) * n ~/ 16),
     ],
+    'mix': [
+      for (var p = 0; p < 16; p++) _mix(x, p * n ~/ 16, (p + 1) * n ~/ 16),
+    ],
   };
+}
+
+double _mix(List<double> x, int from, int to) {
+  var sum = 0.0;
+  for (var i = from; i < to; i++) {
+    sum += x[i] * (i * 37 % 101 - 50);
+  }
+  return to > from ? sum / (50 * (to - from)) : 0;
 }
 
 double _rms(List<double> x, int from, int to) {
@@ -556,6 +568,7 @@ List<Json> buildSoundCases() {
   }
   add('click', '880 Hz, loud', {'hz': 880, 'amp': 1, 'ms': 100});
   add('cue', '440 Hz, long', {'hz': 440, 'us': 2000000, 'amp': 1});
+  add('cue', 'amplitude .3', {'amp': .3});
   for (final (key, values) in const [
     ('rate', [16000]),
     ('amp', [0, 1.01]),
@@ -656,6 +669,14 @@ List<Json> buildSoundCases() {
     ('rhythm only', {'line': 'q q ee q'}),
     ('three four', {'line': '3/4: E4:q G4:q B4:q | A4:h.', 'bpm': 120}),
     ('repeats, loud', {'line': 'E2:w E2:w E2:w', 'bpm': 240}),
+    ('part frames per beat', {'bpm': 97}),
+    ('part frames per beat, 44.1 kHz', {'bpm': 97, 'rate': 44100}),
+    ('ends inside a beat', {'line': 'E4:q | E4:q E4:e', 'bpm': 97}),
+    for (final max in [6, 7, 8, 9])
+      (
+        'three bars in $max s',
+        {'line': 'E4:w | G4:w | B4:w', 'bpm': 130, 'max': max},
+      ),
     ('cut to one bar', {'max': 6}),
     ('one bar at least', {'max': 1}),
     ('slowest', {'line': 'E4:q', 'bpm': 20}),
@@ -689,6 +710,12 @@ List<Json> buildSoundCases() {
       ['piano', .1, 55, .5, 1],
       ['string', .2, 40, .8, .9],
       ['click', .5, 0, .02, 1],
+    ],
+  });
+  add('drill', 'start and end between two frames', {
+    'notes': [
+      ['piano', .12345, 60, .33333, 1],
+      ['click', .23457, 0, .02, .5],
     ],
   });
   add('drill', 'nothing long', {

@@ -2,8 +2,8 @@
 //! `fixtures/{latency,sound}.v1.json` (cevaplar Dart'tan); Dart yarısı
 //! `test/sound_vectors_test.dart`.
 //!
-//! Gecikmeler, sayaçlar, saatler ve etiketler TAM eşit. Ses 40 tek örnek ve 16 parçanın düzeyiyle
-//! karşılaştırılır (`sound.sample`; 32 bitlik çıkışta ek olarak yarım basamak yuvarlama).
+//! Gecikmeler, sayaçlar, saatler ve etiketler TAM eşit. Ses 40 tek örnek ve 16 parçanın özetiyle
+//! karşılaştırılır (`sound.sample`; 32 bitlik çıkışta ek olarak bir basamak).
 #![allow(
     clippy::unwrap_used,
     clippy::expect_used,
@@ -22,7 +22,7 @@ mod practice;
 #[path = "../../src/sound/mod.rs"]
 mod sound;
 
-use common_signal::{build_signal, load, tolerance};
+use common_signal::{build_signal, digest, load, tolerance};
 use dsp::latency::{
     calibration_frames_per_beat, estimate_route_latency, CalibrationRecording, LatencyCalibration,
     LoopbackLatencyEstimator,
@@ -37,26 +37,6 @@ use sound::passage::{render_reference_passage, MAX_REFERENCE_SECONDS};
 use sound::random::DartRandom;
 use sound::string::{reference_note, Pluck};
 use sound::timeline::{BeatState, CaptureClock, MetronomeTimeline};
-
-/// Bir ses, birkaç sayıyla (Dart `digest`).
-fn digest(x: &[f64]) -> Value {
-    let n = x.len();
-    let at: Vec<f64> = (0..if n > 0 { 40 } else { 0 })
-        .map(|i| x[i * (n - 1) / 39])
-        .collect();
-    let rms: Vec<f64> = (0..16)
-        .map(|p| {
-            let part = &x[p * n / 16..(p + 1) * n / 16];
-            let e = part.iter().fold(0.0, |e, v| e + v * v);
-            if part.is_empty() {
-                0.0
-            } else {
-                (e / part.len() as f64).sqrt()
-            }
-        })
-        .collect();
-    json!({"n": n, "at": at, "rms": rms})
-}
 
 fn output(x: &[f32]) -> Value {
     digest(&x.iter().map(|v| f64::from(*v)).collect::<Vec<_>>())
@@ -125,7 +105,7 @@ fn route(i: &Value) -> Option<Value> {
         frames_per_beat: int("framesPerBeat"),
         clicks: i["count"]
             .as_u64()
-            .map_or(dsp::latency::CALIBRATION_CLICKS, |v| v as usize),
+            .map_or(dsp::latency::CALIBRATION_CLICKS, |v| v as u8),
     };
     let head = json!({"indices": r.click_indices(), "end": r.end_us().ok()?});
     let tail = match estimate_route_latency(&r).ok()? {
@@ -299,7 +279,7 @@ fn difference(want: &Value, got: &Value) -> Result<f64, String> {
     let mut worst = 0.0_f64;
     for (key, a) in w {
         let b = g.get(key).ok_or_else(|| format!("{key} yok"))?;
-        let sound = matches!(key.as_str(), "at" | "rms");
+        let sound = matches!(key.as_str(), "at" | "rms" | "mix");
         let same_shape = a.as_array().map(Vec::len) == b.as_array().map(Vec::len);
         if !sound || !same_shape {
             if a != b {
@@ -350,7 +330,7 @@ fn latency_gives_the_dart_answer() {
 
 #[test]
 fn sounds_give_the_dart_answer() {
-    compare("sound.v1.json", 139);
+    compare("sound.v1.json", 148);
 }
 
 /// Dart'ın sessizce işlediği ya da belleği bitirdiği girdiler burada hatadır.

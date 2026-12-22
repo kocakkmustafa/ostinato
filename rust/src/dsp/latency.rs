@@ -5,6 +5,7 @@
 //! Sonuç ortanca gecikme ile en büyük eksi en küçük farktır (örnek; yol sonucunda µs). Ölçümün saati
 //! ve saklanması çağıranındır. Dart'ın istisna fırlattığı girdiler [`DspError`] olur.
 
+use std::cmp::Ordering;
 use std::f64::consts::PI;
 
 use super::attack_locator::dart_max;
@@ -120,8 +121,9 @@ impl LoopbackLatencyEstimator {
                 if top.is_nan() || top <= 0.0 {
                     return None;
                 }
-                // `< pay` olmayan ilk yer (NaN da durdurur); tepe, bir tık boyu içindedir.
-                let first = raw.iter().position(|&r| r.is_nan() || r >= ratio * top)?;
+                // `< pay` olmayan ilk yer (NaN pay da durdurur); tepe, bir tık boyu içindedir.
+                let below = |r: &f64| r.partial_cmp(&(ratio * top)) == Some(Ordering::Less);
+                let first = raw.iter().position(|r| !below(r))?;
                 let mut best = (first, *raw.get(first)?);
                 for (k, &r) in raw.iter().enumerate().skip(first + 1).take(n) {
                     if r > best.1 {
@@ -157,7 +159,7 @@ impl LoopbackLatencyEstimator {
 }
 
 /// Kalibrasyonda çalınan tık sayısı ve hızı.
-pub const CALIBRATION_CLICKS: usize = 8;
+pub const CALIBRATION_CLICKS: u8 = 8;
 pub const CALIBRATION_BPM: i64 = 100;
 pub const CALIBRATION_FIRST_ARRIVAL_RATIO: f64 = 0.5;
 /// Aranan en uzun gidiş-dönüş.
@@ -213,7 +215,7 @@ pub struct CalibrationRecording<'a> {
     /// Tık akışının 0. karesinin yakalama saati (çıkış gecikmesi eklenmemiş).
     pub anchor_us: i64,
     pub frames_per_beat: i64,
-    pub clicks: usize,
+    pub clicks: u8,
 }
 
 impl CalibrationRecording<'_> {
@@ -222,7 +224,7 @@ impl CalibrationRecording<'_> {
     pub fn click_indices(&self) -> Vec<i64> {
         let ahead = self.anchor_us.wrapping_sub(self.start_us);
         let first = (ahead.wrapping_mul(self.sample_rate) as f64 / 1e6).round() as i64;
-        (0..self.clicks as i64)
+        (0..i64::from(self.clicks))
             .map(|k| first.wrapping_add(k.wrapping_mul(self.frames_per_beat)))
             .collect()
     }
@@ -232,7 +234,7 @@ impl CalibrationRecording<'_> {
     /// # Errors
     /// Hız sıfır ya da altıysa.
     pub fn end_us(&self) -> Result<i64, DspError> {
-        let beats = (self.clicks as i64 - 1).wrapping_mul(self.frames_per_beat);
+        let beats = (i64::from(self.clicks) - 1).wrapping_mul(self.frames_per_beat);
         let last = samples_to_us(beats, self.sample_rate)?;
         Ok(self
             .anchor_us
@@ -251,7 +253,8 @@ fn samples_to_us(samples: i64, sample_rate: i64) -> Result<i64, DspError> {
 /// Bir kaydın yol gecikmesi (Dart `estimateRouteLatency`).
 ///
 /// # Errors
-/// Hız sıfır ya da altıysa (Dart sıfırda "duyulmadı" der, negatifte fırlatır).
+/// Hız sıfır ya da altıysa (Dart sıfırda "duyulmadı" der, negatifte fırlatır) ya da şablon
+/// [`MAX_LEN`]'i aşacak kadar büyükse.
 pub fn estimate_route_latency(r: &CalibrationRecording) -> Result<LatencyCalibration, DspError> {
     let rate = r.sample_rate;
     if rate <= 0 {

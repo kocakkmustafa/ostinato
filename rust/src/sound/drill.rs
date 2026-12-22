@@ -94,5 +94,6 @@ pub fn render_drill_sound(notes: &[DrillNote], sample_rate: i64) -> Result<Vec<f
             DrillTimbre::Click => add(&mut mix, &clicks.beat, start, 1.0),
         }
     }
+    finite(&mix)?;
     Ok(to_output(&mix))
 }

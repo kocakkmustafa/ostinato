@@ -4,7 +4,8 @@
 //!
 //! İşlem ve toplama sırası Dart ile aynıdır. Dart'ın istisna fırlattığı girdiler [`SoundError`]
 //! olur; sonlu olmayan sayılar ve [`MAX_FRAMES`]'ten uzun sesler burada her zaman reddedilir (Dart
-//! bunların bir kısmını sessizce işler ya da belleği bitirir).
+//! bunların bir kısmını sessizce işler ya da belleği bitirir). Oda düzeyi yardımcıları
+//! (`medianLevelDb`, `chunkLevelDb`) burada değil, O2-139'dadır.
 #![forbid(unsafe_code)]
 
 pub mod click;

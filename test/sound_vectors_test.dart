@@ -33,9 +33,12 @@ void main() {
     });
     for (final c in cases) {
       test('${c['id']}', () {
-        final got = evaluateSound(c['kind'] as String, c['input'] as Json);
-        // Another machine may differ in the last bit of `sin` or `exp`.
-        expect(firstDifference(c['expect'], got, 1e-9), isNull);
+        final kind = c['kind'] as String;
+        final got = evaluateSound(kind, c['input'] as Json);
+        // Another machine may differ in the last bit of `sin` or `exp`; that can
+        // move a 32-bit output by one step.
+        final step = {'passage', 'drill'}.contains(kind) ? 1 / (1 << 24) : 0;
+        expect(firstDifference(c['expect'], got, 1e-9 + step), isNull);
       });
     }
   }
