@@ -2300,6 +2300,7 @@
 "835dce952bdc8ce2":"Precisione (massimo)",
 "a936e9beddb89b75":"I valori massimi e il miglior tempo possono venire da esecuzioni diverse. Se superi un’esecuzione completa al tuo miglior tempo o più veloce, qui compare al loro posto solo quella.",
 "ffee79e612d606ab":"Se una riga indica un’esecuzione, «Sentite» e «Precisione» vengono entrambe da quella. Tra le esecuzioni superate compare la più veloce. Un’altra esecuzione può aver avuto valori più alti, quindi un numero qui può essere più basso di prima.",
-"25b53308a065d182":"I valori massimi possono venire da esecuzioni diverse. Se suoni un’esecuzione completa senza ciclo né attesa, qui compare al loro posto solo quella."
+"25b53308a065d182":"I valori massimi possono venire da esecuzioni diverse. Se suoni un’esecuzione completa senza ciclo né attesa, qui compare al loro posto solo quella.",
+"8f4e878cb30b5d5e":"Questo mese e anno di nascita non corrispondono a questa richiesta. Controllali."
 }
 }
