@@ -460,7 +460,10 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
               state.reset == PendingReset.delete ||
               // Off and never read: nothing is known of the account, also
               // after a damaged file, so nothing is said of it.
-              (state.on || state.pulled || state.lastSuccessAt != null) &&
+              (state.on ||
+                      state.pulled ||
+                      state.known.isNotEmpty ||
+                      state.lastSuccessAt != null) &&
                   unsent.any((r) => r.deleted),
           guestOffer: state.on && guest != null && guest != state.guestPrint,
           joined: state.joined.length,

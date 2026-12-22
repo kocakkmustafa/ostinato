@@ -796,6 +796,25 @@ void main() {
       expect(a.sync.status.pending, 0);
     });
 
+    test('nothing sent yet, switched off, on and off: it says so', () async {
+      final b = Phone(service);
+      await b.play(lesson1);
+      await b.sync.setOn(true);
+      final a = Phone(service);
+      service.before = (_, request) =>
+          request['action'] == 'push' ? (status: 503, body: null) : null;
+      await a.play(lesson2);
+      await a.sync.setOn(true);
+      expect(await a.runs(lesson1), 1);
+      await a.reset();
+      expect(a.sync.status.lastSuccessAt, isNull);
+      a.offline = true;
+      for (final on in [false, true, false]) {
+        await a.sync.setOn(on);
+      }
+      expect(a.sync.status.deletionPending, isTrue);
+    });
+
     test('it does not reach work of another phone made later', () async {
       final (a, b) = await pair();
       a.offline = true;
