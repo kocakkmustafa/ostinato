@@ -30,10 +30,12 @@ final class CameraPoseSource implements PoseSource {
     MotionCameraController? controller,
     CameraModelPathResolver? resolveModelPath,
     CameraPermissionRequest? requestPermission,
+    CameraPresence? hasCamera,
     ValueListenable<AppLifecycleState>? lifecycle,
   }) : _camera = controller ?? processCameraController,
        _resolveModelPath = resolveModelPath ?? PoseModelPin.resolveFilePath,
        _requestPermission = requestPermission,
+       _hasCamera = hasCamera,
        _lifecycle = lifecycle {
     _owner = registerCameraOwner(_camera, lifecycle: _lifecycle);
   }
@@ -41,6 +43,7 @@ final class CameraPoseSource implements PoseSource {
   final MotionCameraController _camera;
   final CameraModelPathResolver _resolveModelPath;
   final CameraPermissionRequest? _requestPermission;
+  final CameraPresence? _hasCamera;
   final ValueListenable<AppLifecycleState>? _lifecycle;
   late final CameraCaptureOwner _owner;
 
@@ -89,6 +92,7 @@ final class CameraPoseSource implements PoseSource {
       resolveModelPath: _resolveModelPath,
       modelId: PoseModelPin.modelId,
       requestPermission: _requestPermission,
+      hasCamera: _hasCamera,
     );
     switch (result) {
       case CameraStartFailed():

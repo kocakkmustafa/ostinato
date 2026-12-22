@@ -92,7 +92,7 @@ void main() {
       '4f0251bc737cb3cd': '6ad65d4f14f4ee28',
       '13ec35aec83c6453': '98a7ccc4b744f47b',
       '916f36320a96b3fc': '3d43aefeb586ad5c',
-      '399de50a196fd3a0': 'b326a0ea47f95335',
+      '399de50a196fd3a0': '3c084ac403e47237',
     };
     for (final tag in supportedLanguageTags) {
       test('$tag has the five new ids and none of the five old ones', () {
@@ -111,7 +111,7 @@ void main() {
         l10nMessages('en')['3d43aefeb586ad5c'],
         CameraLessonCopy.mirrorIntro.$1,
       );
-      expect(l10nMessages('en')['b326a0ea47f95335'], V1HomeCopy.cameraBody.$1);
+      expect(l10nMessages('en')['3c084ac403e47237'], V1HomeCopy.cameraBody.$1);
     });
   });
 
