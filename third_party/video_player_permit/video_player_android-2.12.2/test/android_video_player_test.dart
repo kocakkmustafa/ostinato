@@ -165,7 +165,7 @@ void main() {
       verifyNever(api.createForPlatformView(any));
     });
 
-    test('refused: create with network passes headers', () async {
+    test('refused: create with network and headers', () async {
       final (AndroidVideoPlayer player, MockAndroidVideoPlayerApi api, _) = setUpMockPlayer(
         playerId: 1,
         textureId: 100,
@@ -190,7 +190,7 @@ void main() {
       verifyNever(api.createForPlatformView(any));
     });
 
-    test('refused: create with network sets a default user agent', () async {
+    test('refused: create with network without a user agent', () async {
       final (AndroidVideoPlayer player, MockAndroidVideoPlayerApi api, _) = setUpMockPlayer(
         playerId: 1,
         textureId: 100,
@@ -214,7 +214,7 @@ void main() {
       verifyNever(api.createForPlatformView(any));
     });
 
-    test('refused: create with network uses user agent from headers', () async {
+    test('refused: create with network and a user agent header', () async {
       final (AndroidVideoPlayer player, MockAndroidVideoPlayerApi api, _) = setUpMockPlayer(
         playerId: 1,
         textureId: 100,
@@ -261,7 +261,7 @@ void main() {
       verifyNever(api.createForPlatformView(any));
     });
 
-    test('refused: create with file passes headers', () async {
+    test('refused: create with file and headers', () async {
       final (AndroidVideoPlayer player, MockAndroidVideoPlayerApi api, _) = setUpMockPlayer(
         playerId: 1,
         textureId: 100,
@@ -344,7 +344,7 @@ void main() {
       verifyNever(api.createForPlatformView(any));
     });
 
-    test('refused: createWithOptions with network passes headers', () async {
+    test('refused: createWithOptions with network and headers', () async {
       final (AndroidVideoPlayer player, MockAndroidVideoPlayerApi api, _) = setUpMockPlayer(
         playerId: 1,
         textureId: 100,
@@ -547,6 +547,51 @@ void main() {
         });
       }
 
+      test('mixing is off unless asked for, and the headers travel with the file', () async {
+        final (AndroidVideoPlayer player, MockAndroidVideoPlayerApi api, _) =
+            setUpMockPlayer(playerId: 1);
+        when(api.createForPlatformView(any)).thenAnswer((_) async => 2);
+        const headers = <String, String>{'X-Test': 'value'};
+
+        await player.createWithOptions(
+          VideoCreationOptions(
+            dataSource: DataSource(
+              sourceType: DataSourceType.file,
+              uri: '/tmp/take.mp4',
+              httpHeaders: headers,
+            ),
+            viewType: VideoViewType.platformView,
+            permit: testPermit,
+          ),
+        );
+
+        final sent =
+            verify(api.createForPlatformView(captureAny)).captured.single as CreationOptions;
+        expect(sent.mixWithOthers, isFalse);
+        expect(sent.httpHeaders, headers);
+        // The native side refuses a create that carries either of these.
+        expect(sent.userAgent, isNull);
+        expect(sent.formatHint, isNull);
+      });
+
+      test('a file source without a path is refused', () async {
+        final (AndroidVideoPlayer player, MockAndroidVideoPlayerApi api, _) =
+            setUpMockPlayer(playerId: 1);
+
+        await expectLater(
+          player.createWithOptions(
+            VideoCreationOptions(
+              dataSource: DataSource(sourceType: DataSourceType.file),
+              viewType: VideoViewType.platformView,
+              permit: testPermit,
+            ),
+          ),
+          throwsArgumentError,
+        );
+
+        verifyZeroInteractions(api);
+      });
+
       test('content URI is refused even with a permit', () async {
         final (AndroidVideoPlayer player, MockAndroidVideoPlayerApi api, _) =
             setUpMockPlayer(playerId: 1);
@@ -594,7 +639,7 @@ void main() {
     });
 
     group('refused: setMixWithOthers', () {
-      test('passes true', () async {
+      test('true', () async {
         final (AndroidVideoPlayer player, MockAndroidVideoPlayerApi api, _) = setUpMockPlayer(
           playerId: 1,
         );
@@ -603,7 +648,7 @@ void main() {
         verifyNever(api.setMixWithOthers(any));
       });
 
-      test('passes false', () async {
+      test('false', () async {
         final (AndroidVideoPlayer player, MockAndroidVideoPlayerApi api, _) = setUpMockPlayer(
           playerId: 1,
         );

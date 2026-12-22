@@ -129,7 +129,7 @@ void main() {
       verifyNever(api.createForPlatformView(any));
     });
 
-    test('refused: create with network passes headers', () async {
+    test('refused: create with network and headers', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
       when(
@@ -228,7 +228,7 @@ void main() {
       verifyNever(api.createForPlatformView(any));
     });
 
-    test('refused: createWithOptions with network passes headers', () async {
+    test('refused: createWithOptions with network and headers', () async {
       final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
           setUpMockPlayer(playerId: 1, textureId: 101);
       const newPlayerId = 2;
@@ -352,6 +352,48 @@ void main() {
         });
       }
 
+      test('mixing is off unless asked for, and the headers travel with the file', () async {
+        final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
+            setUpMockPlayer(playerId: 1);
+        when(api.createForPlatformView(any)).thenAnswer((_) async => 2);
+        const headers = <String, String>{'X-Test': 'value'};
+
+        await player.createWithOptions(
+          VideoCreationOptions(
+            dataSource: DataSource(
+              sourceType: DataSourceType.file,
+              uri: '/tmp/take.mp4',
+              httpHeaders: headers,
+            ),
+            viewType: VideoViewType.platformView,
+            permit: testPermit,
+          ),
+        );
+
+        final sent =
+            verify(api.createForPlatformView(captureAny)).captured.single as CreationOptions;
+        expect(sent.mixWithOthers, isFalse);
+        expect(sent.httpHeaders, headers);
+      });
+
+      test('a file source without a path is refused', () async {
+        final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
+            setUpMockPlayer(playerId: 1);
+
+        await expectLater(
+          player.createWithOptions(
+            VideoCreationOptions(
+              dataSource: DataSource(sourceType: DataSourceType.file),
+              viewType: VideoViewType.platformView,
+              permit: testPermit,
+            ),
+          ),
+          throwsArgumentError,
+        );
+
+        verifyZeroInteractions(api);
+      });
+
       test('content URI is refused even with a permit', () async {
         final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
             setUpMockPlayer(playerId: 1);
@@ -396,7 +438,7 @@ void main() {
     });
 
     group('refused: setMixWithOthers', () {
-      test('passes true', () async {
+      test('true', () async {
         final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
             setUpMockPlayer(playerId: 1);
         await expectLater(player.setMixWithOthers(true), throwsStateError);
@@ -404,7 +446,7 @@ void main() {
         verifyNever(api.setMixWithOthers(any));
       });
 
-      test('passes false', () async {
+      test('false', () async {
         final (AVFoundationVideoPlayer player, MockAVFoundationVideoPlayerApi api, _) =
             setUpMockPlayer(playerId: 1);
         await expectLater(player.setMixWithOthers(false), throwsStateError);

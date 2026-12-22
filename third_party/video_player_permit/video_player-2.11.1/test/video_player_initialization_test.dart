@@ -167,18 +167,64 @@ void main() {
       expect(platform.disposedPlayers, isEmpty);
     });
 
-    test('an open player stays with the platform that created it', () async {
+    test('dispose while captions load ends the open with an error', () async {
+      final captions = Completer<ClosedCaptionFile>();
+      final controller = VideoPlayerController.networkUrl(
+        uri,
+        closedCaptionFile: captions.future,
+      );
+      final Future<void> opened = expectLater(
+        controller.initializeWithPermit(testPermit),
+        throwsStateError,
+      );
+      await pumpEventQueue();
+      expect(fakeVideoPlayerPlatform.calls, <String>['createWithOptions']);
+
+      await controller.dispose();
+      captions.complete(WebVTTCaptionFile(''));
+      await opened;
+
+      expect(fakeVideoPlayerPlatform.calls.last, 'dispose');
+      expect(
+        fakeVideoPlayerPlatform.streams[controller.playerId]!.hasListener,
+        isFalse,
+      );
+    });
+
+    test('every command goes to the platform that created the player', () async {
       final controller = VideoPlayerController.networkUrl(uri);
       await controller.initializeWithPermit(testPermit);
       final other = FakeVideoPlayerPlatform();
       VideoPlayerPlatform.instance = other;
+      fakeVideoPlayerPlatform.calls.clear();
 
+      await controller.setLooping(true);
       await controller.setVolume(.5);
+      await controller.play();
+      await controller.setPlaybackSpeed(1.5);
+      await controller.pause();
+      await controller.position;
+      await controller.seekTo(const Duration(milliseconds: 500));
+      await controller.getAudioTracks();
+      await controller.selectAudioTrack('track_2');
+      controller.isAudioTrackSupportAvailable();
       await controller.dispose();
 
       expect(
-        fakeVideoPlayerPlatform.calls,
-        containsAllInOrder(<String>['setVolume', 'dispose']),
+        fakeVideoPlayerPlatform.calls.toSet(),
+        containsAll(<String>[
+          'setLooping',
+          'setVolume',
+          'play',
+          'setPlaybackSpeed',
+          'pause',
+          'position',
+          'seekTo',
+          'getAudioTracks',
+          'selectAudioTrack',
+          'isAudioTrackSupportAvailable',
+          'dispose',
+        ]),
       );
       expect(other.calls, isEmpty);
     });
