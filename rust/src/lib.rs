@@ -25,6 +25,9 @@ pub mod retention;
 // YENİ-54 dilim 1: saf alıştırma üreteci çekirdeği (köprüsüz): Dart'a AÇILMAZ.
 pub mod drill;
 
+// OST-068 R6 (O2-140): v1 ders dosyasını okuma: Dart'a AÇILMAZ.
+pub mod lesson;
+
 // Üretilen kod unsafe/panic içerir; yazılan koddaki katı kuralları (Cargo.toml
 // `[lints.clippy]`) bu modüle uygulamıyoruz. `api/` unsafe-yasaklıdır.
 #[allow(
