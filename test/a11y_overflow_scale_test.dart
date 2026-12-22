@@ -233,7 +233,9 @@ void main() {
           of: find.byType(SnackBar),
           matching: find.byType(Text),
         );
-        expect(lines, findsNWidgets(5), reason: id);
+        // Newer-file lines (2) and the two damaged-file lines (2); no
+        // "could not be copied, try again" line before "update the app".
+        expect(lines, findsNWidgets(4), reason: id);
         expect(t.takeException(), isNull, reason: id);
         expect(clippedParagraphs(t), isEmpty, reason: id);
       });

@@ -154,6 +154,18 @@ abstract final class V1CourseCopy {
     'Practised · self-reported. The checkpoint stays held; the next module is open, labelled not measured.',
     'Çalışıldı · kendi beyanı. Geçiş dersi bekletilmeye devam eder; sonraki modül "ölçülmedi" etiketiyle açık.',
   );
+  static const UiCopy readerOpenedMeasured = (
+    'Passed and measured. The next module is open.',
+    'Geçildi ve ölçüldü. Sonraki modül açık.',
+  );
+  static const UiCopy readerOpenedDrill = (
+    'Passed on screen; the rest of the lesson is not measured. The next module is open, labelled not measured.',
+    'Ekranda geçildi; dersin geri kalanı ölçülmedi. Sonraki modül "ölçülmedi" etiketiyle açık.',
+  );
+  static const UiCopy readerStillNeeded = (
+    'Ticking does not open the next module. Pass this checkpoint\'s test or on-screen drill to open it.',
+    'İşaretlemek sonraki modülü açmaz. Açmak için bu geçiş dersinin testini ya da ekran alıştırmasını geç.',
+  );
   static const UiCopy readerSaveFailed = (
     'Could not be saved. Try again.',
     'Kaydedilemedi. Tekrar dene.',
@@ -317,6 +329,9 @@ abstract final class V1CourseCopy {
     readerMarkDone,
     readerDoneSelf,
     readerHeldDone,
+    readerOpenedMeasured,
+    readerOpenedDrill,
+    readerStillNeeded,
     readerSaveFailed,
     readerNext,
     readerOpenTuner,

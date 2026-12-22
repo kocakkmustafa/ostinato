@@ -38,10 +38,8 @@ class ProgressExportCard extends StatelessWidget {
         lines = [SettingsCopy.progressCopyDone];
       }
     } on NewerSchemaFile {
-      lines = [
-        SettingsCopy.progressCopyFailed,
-        ...SettingsCopy.newerVersionLines,
-      ];
+      // Not "try again": retrying cannot help, only updating the app does.
+      lines = [...SettingsCopy.newerVersionLines];
     } on Object {
       lines = [SettingsCopy.progressCopyFailed];
     }
