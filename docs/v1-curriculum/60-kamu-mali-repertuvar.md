@@ -41,7 +41,7 @@
 | Scarborough Fair | Geleneksel, İngiliz; basan Frank Kidson (1855–1926) | *Traditional Tunes*, Oxford, Chas. Taphouse & Son, 1891, s. 43 — tarama: archive.org/details/traditionaltunes00rugg | gtr-s4-m19a-16 | **20. yy popüler düzenlemesi ve kaydı telifli**; yalnız eski ezgi varyantı kullanılır, modern düzenleme referans alınmaz |
 | 12-bar blues formu, I–IV–V, I–V–vi–IV ilerlemeleri | — | — | S2–S3 | Akor ilerlemesi ve biçim korunmaz; riff'ler özgün |
 
-**Kidson notu (istisna):** §1'deki "1925 öncesi ölmüş" ölçütü Frank Kidson'a uymaz (ö. 1926). Kidson ezginin bestecisi değil, onu 1891'de basan derleyicidir; ezgi gelenekseldir.
+**Kidson notu:** Listenin ölüm yılı ölçütü besteci ve söz yazarları içindir. Kidson ezginin bestecisi değil, onu 1891'de basan derleyicidir; ezgi gelenekseldir.
 
 **S5+ için not:** Tárrega (1852–1909) Lágrima ve Adelita v1'de yok.
 

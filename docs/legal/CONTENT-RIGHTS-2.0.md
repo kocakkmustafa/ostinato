@@ -34,13 +34,14 @@ Updated the same day after the lesson corrections (O2-093 part b): the lessons a
 | p-m-i-m | about the first beat of No. 84 |
 | p-i-m-a-m-i, six notes to a group | No. 31, on every beat; also the first two beats of No. 9 |
 | p-i-m-i-a-i-m-i | about No. 83, without its second thumb note |
-| p-i-a-m, and the p+m pinch with i-a-i | not found in Nos. 1–120 |
+| p-i-a-m | not found in Nos. 1–120 |
+| p+m pinch with i-a-i | not found as such; No. 14 has the pinch, i, a in triplets |
 
 ### Carulli, Op. 241 No. 20, Andantino
 
 - Ferdinando Carulli, 1770–1841.
 - Source: Paris, Launer, plate 2250, printed p. 31. [Boston Public Library scan](https://archive.org/details/mthodecompltepou00caru); [IMSLP](https://imslp.org/wiki/%C3%89cole_de_guitare,_Op.241_(Carulli,_Ferdinando)). IMSLP dates it "ca. 1825", the library record "183-?".
-- Compared by eye: the melody of bars 1–10 with the pickup, allowing for the octave at which the guitar sounds. Pitch and rhythm match, including the high A (written A5, sounding A4) on the last eighth of bar 8, which the lesson first had as a rest; the reprise in the print has the same note. The lesson card adds that the print omits the augmentation dots in bars 2, 6 and 10 and that the lesson restores them.
+- Compared by eye: the melody of bars 1–10 with the pickup, allowing for the octave at which the guitar sounds. Pitch and rhythm match, including the high A (written A5, sounding A4) on the last eighth of bar 8; the reprise in the print has the same note. The lesson card adds that the print omits the augmentation dots in bars 2, 6 and 10 and that the lesson restores them.
 - Chords and bass were not compared, because the lesson data holds only the melody.
 
 ### Sor, Op. 60 Lesson 1
@@ -69,7 +70,7 @@ Updated the same day after the lesson corrections (O2-093 part b): the lessons a
 
 - Traditional English ballad, in the version printed by Frank Kidson (1855–1926), *Traditional Tunes*, Oxford, Chas. Taphouse & Son, 1891, p. 43. [National Library of Scotland scan](https://archive.org/details/traditionaltunes00rugg); [IMSLP](https://imslp.org/wiki/Traditional_Tunes_(Kidson,_Frank)).
 - Compared by eye: every pitch and every duration match. The last note is a half note, as printed; it completes the one-beat pickup.
-- Kidson writes that the song "used to be sung" by a ballad singer in Whitby streets twenty or thirty years earlier and is "still remembered in the district". He does not say that he took it down from that singer, and the lesson text no longer suggests it.
+- Kidson writes that the song "used to be sung" by a ballad singer in Whitby streets twenty or thirty years earlier and is "still remembered in the district". On pp. 42–43 he does not say that he took it down from that singer, and the lesson text does not say so.
 
 ### Study pools of the level test
 
