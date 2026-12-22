@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "This checkpoint has two parts. Each part must pass on its own; a passed part is kept.",
-      "tr": "Bu geçişin iki bölümü var. Her bölüm kendi başına geçmeli; geçtiğin bölüm saklanır."
+      "en": "This checkpoint has two parts. Each part must pass on its own.",
+      "tr": "Bu geçişin iki bölümü var. Her bölüm kendi başına geçmeli."
     },
     {
       "en": "Part 1, reading: a new eight-bar line in C major or G major, first position, shown as TAB with note names.",
@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Reading: Level 2 note and timing accuracy. By ear: at least 2 of 3 motifs within 3 tries each.",
-        "tr": "Her bölüm kendi başına geçer. Okuma: Seviye 2 nota ve zamanlama ölçütü. Kulaktan: 3 motifin en az 2'si, her biri en fazla 3 denemede."
+        "en": "Reading: Level 2 note and timing accuracy. By ear: at least 2 of 3 motifs within 3 tries each.",
+        "tr": "Okuma: Seviye 2 nota ve zamanlama ölçütü. Kulaktan: 3 motifin en az 2'si, her biri en fazla 3 denemede."
       }
     }
   },
@@ -69,8 +69,8 @@
     }
   ],
   "adaptation": {
-    "en": "If reading did not pass, practise at ♩=60 with new lines, then retake only that part at ♩=76.",
-    "tr": "Okuma geçmediyse yeni dizilerle ♩=60'ta çalış, sonra yalnız o bölümü ♩=76'da yeniden dene."
+    "en": "If reading did not pass, practise at ♩=60 with new lines.",
+    "tr": "Okuma geçmediyse yeni dizilerle ♩=60'ta çalış."
   },
   "minutes": 15,
   "expertPending": true

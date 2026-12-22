@@ -1610,7 +1610,6 @@
 "d29326d643657e34":"Le nouvel accord a sonné sur le temps 1.",
 "be64422c973ceb51":"Test du niveau 1",
 "5c9dfa1796123032":"Chaque tentative utilise du nouveau matériel, et tu peux faire les parties lors de séances séparées.",
-"f3f817de716fdef4":"Pour une partie non réussie, refais le point de contrôle de son module, puis repasse seulement cette partie.",
 "bae2730839e8cedb":"Grattés vers le bas et vers le haut",
 "0c1ee562d195c86c":"Contretemps et silence prévu",
 "806c3d2cff3ad45f":"Le 6/8 compte six croches par mesure, ressenties comme deux grands temps : 1-2-3 4-5-6.",
@@ -1624,7 +1623,6 @@
 "99e5e1ed04e1122f":"Question et réponse",
 "fda1f3098b675659":"Laisse un silence à la fin de ta réponse. Un silence fait finir la phrase clairement.",
 "735872ad40690d4e":"Autre note : en dehors du groupe.",
-"83755b34e3b5c930":"Ce point de contrôle a deux parties. Chaque partie doit être réussie séparément ; une partie réussie est conservée.",
 "bea88b65375eebf1":"Continue après un accroc. Regarde une mesure en avance, pas ta main.",
 "d0353d6ca2c30d2f":"Trouve un endroit plus calme et garde le téléphone à peu près à bout de bras.",
 "10161f9a8b80dbae":"Test du niveau 2",
@@ -2287,6 +2285,7 @@
 "33aa8683734f39bd":"La progression n'a pas pu être copiée. Réessaie.",
 "299e189ec2b5364d":"Ta liste d'exercices d'oreille difficiles a été écrite par une version plus récente de l'appli. Cette version ne l'affiche pas et n'y ajoute pas de nouveaux résultats. Cette liste est distincte de ta progression dans les leçons.",
 "d8045a700277bec5":"Ta liste d'exercices d'oreille difficiles n'a pas pu être lue ; elle repart donc de zéro. Le fichier endommagé reste sur cet appareil. Cette liste est distincte de ta progression dans les leçons.",
-"b97f87ce3c5c40da":"Les données de ton objectif hebdomadaire n'ont pas pu être lues ; l'objectif et la série repartent donc de zéro. Le fichier endommagé reste sur cet appareil."
+"b97f87ce3c5c40da":"Les données de ton objectif hebdomadaire n'ont pas pu être lues ; l'objectif et la série repartent donc de zéro. Le fichier endommagé reste sur cet appareil.",
+"778598f5abcef84d":"Ce point de contrôle a deux parties. Chaque partie doit être réussie séparément."
 }
 }

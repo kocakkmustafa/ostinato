@@ -1610,7 +1610,6 @@
 "d29326d643657e34":"Il nuovo accordo ha suonato sul battito 1.",
 "be64422c973ceb51":"Test del Livello 1",
 "5c9dfa1796123032":"Ogni tentativo usa materiale nuovo e puoi fare le parti in sessioni separate.",
-"f3f817de716fdef4":"Per una parte non superata, rifai il suo punto di controllo del modulo, poi riprova solo quella parte.",
 "bae2730839e8cedb":"Pennate giù e su",
 "0c1ee562d195c86c":"Controtempi e silenzio pianificato",
 "806c3d2cff3ad45f":"Il 6/8 ha sei crome in una battuta, sentite come due battiti grandi: 1-2-3 4-5-6.",
@@ -1624,7 +1623,6 @@
 "99e5e1ed04e1122f":"Domanda e risposta",
 "fda1f3098b675659":"Lascia una pausa alla fine della tua risposta. Una pausa fa terminare la frase in modo chiaro.",
 "735872ad40690d4e":"Nota diversa: fuori dal gruppo.",
-"83755b34e3b5c930":"Questa verifica ha due parti. Ogni parte deve essere superata da sola; una parte superata viene conservata.",
 "bea88b65375eebf1":"Vai avanti anche dopo una scivolata. Guarda una battuta più avanti, non la mano.",
 "d0353d6ca2c30d2f":"Trova un posto più silenzioso e tieni il telefono a circa un braccio di distanza.",
 "10161f9a8b80dbae":"Test del Livello 2",
@@ -2287,6 +2285,7 @@
 "33aa8683734f39bd":"Impossibile copiare i progressi. Riprova.",
 "299e189ec2b5364d":"La lista degli esercizi per l'orecchio che hai trovato difficili è stata scritta da una versione più recente dell'app. Questa versione non la mostra e non vi aggiunge nuovi risultati. La lista è separata dai tuoi progressi nelle lezioni.",
 "d8045a700277bec5":"Non è stato possibile leggere la lista degli esercizi per l'orecchio che hai trovato difficili, quindi la lista riparte da zero. Il file danneggiato resta su questo dispositivo. La lista è separata dai tuoi progressi nelle lezioni.",
-"b97f87ce3c5c40da":"Non è stato possibile leggere i dati del tuo obiettivo settimanale, quindi l'obiettivo e la serie ripartono da zero. Il file danneggiato resta su questo dispositivo."
+"b97f87ce3c5c40da":"Non è stato possibile leggere i dati del tuo obiettivo settimanale, quindi l'obiettivo e la serie ripartono da zero. Il file danneggiato resta su questo dispositivo.",
+"778598f5abcef84d":"Questa verifica ha due parti. Ogni parte deve essere superata da sola."
 }
 }

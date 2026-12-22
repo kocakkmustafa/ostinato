@@ -1610,7 +1610,6 @@
 "d29326d643657e34":"O novo acorde soou no tempo 1.",
 "be64422c973ceb51":"Teste do Nível 1",
 "5c9dfa1796123032":"Cada tentativa usa material novo, e você pode fazer as partes em sessões separadas.",
-"f3f817de716fdef4":"Para uma parte que não foi aprovada, refaça o ponto de verificação do módulo e depois refaça só essa parte.",
 "bae2730839e8cedb":"Batidas para baixo e para cima",
 "0c1ee562d195c86c":"Contratempos e silêncio planejado",
 "806c3d2cff3ad45f":"6/8 tem seis colcheias por compasso, sentidas como dois tempos grandes: 1-2-3 4-5-6.",
@@ -1624,7 +1623,6 @@
 "99e5e1ed04e1122f":"Pergunta e resposta",
 "fda1f3098b675659":"Deixe uma pausa no fim da sua resposta. Uma pausa faz a frase terminar com clareza.",
 "735872ad40690d4e":"Outra nota: fora do conjunto.",
-"83755b34e3b5c930":"Este ponto de controle tem duas partes. Cada parte precisa passar por conta própria; uma parte que passou é mantida.",
 "bea88b65375eebf1":"Continue depois de um deslize. Olhe um compasso à frente, não para a sua mão.",
 "d0353d6ca2c30d2f":"Procure um lugar mais silencioso e mantenha o celular a mais ou menos um braço de distância.",
 "10161f9a8b80dbae":"Teste do Nível 2",
@@ -2287,6 +2285,7 @@
 "33aa8683734f39bd":"Não foi possível copiar o progresso. Tente novamente.",
 "299e189ec2b5364d":"Sua lista de exercícios de ouvido difíceis foi gravada por uma versão mais nova do app. Esta versão não a mostra e não acrescenta resultados novos a ela. A lista é separada do seu progresso nas lições.",
 "d8045a700277bec5":"Não foi possível ler a sua lista de exercícios de ouvido difíceis, então ela recomeça do zero. O arquivo danificado fica neste aparelho. A lista é separada do seu progresso nas lições.",
-"b97f87ce3c5c40da":"Não foi possível ler o registro da sua meta semanal, então a meta e a sequência recomeçam do zero. O arquivo danificado fica neste aparelho."
+"b97f87ce3c5c40da":"Não foi possível ler o registro da sua meta semanal, então a meta e a sequência recomeçam do zero. O arquivo danificado fica neste aparelho.",
+"778598f5abcef84d":"Este ponto de controle tem duas partes. Cada parte precisa passar por conta própria."
 }
 }

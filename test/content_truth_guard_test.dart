@@ -378,6 +378,52 @@ List<String> _mappingViolations(V1Lesson test, Map<String, V1Lesson> byId) {
   return out;
 }
 
+/// Part-by-part wording a lesson without `sections` must not carry (O2-092-T2):
+/// the app keeps nothing per part and cannot retake one part. Rule name ->
+/// pattern, run on the English and the Turkish text of every field.
+final Map<String, RegExp> _partWording = {
+  'kept': RegExp(r'\b(?:is|are) kept\b|saklanır'),
+  'retake-part': RegExp(
+    r'\bretake (?:only |just )?(?:that |the |this )?part\b|'
+    r'\bretake part\b|yalnız o bölümü(?!nü)|\d\. bölümü yeniden dene',
+  ),
+  'separate-sessions': RegExp(r'separate sessions|ayrı oturum'),
+  'passes-on-its-own': RegExp(
+    r'\bEach part passes on its own\b|bölüm[^.]*kendi başına geçer',
+  ),
+};
+
+void _collectText(Object? o, String at, void Function(String, String) f) {
+  if (o is Map<String, Object?>) {
+    final en = o['en'];
+    if (en is String) {
+      f(at, en);
+      f(at, '${o['tr']}');
+    } else {
+      o.forEach((k, v) => _collectText(v, '$at/$k', f));
+    }
+  } else if (o is List<Object?>) {
+    for (var i = 0; i < o.length; i++) {
+      _collectText(o[i], '$at/$i', f);
+    }
+  }
+}
+
+/// One line per hit, for every guitar and ear lesson without `sections`.
+List<String> _partWordingViolations(Map<String, Raw> files) {
+  final out = <String>[];
+  files.forEach((path, j) {
+    final sections = (j['practice'] as Raw)['sections'];
+    if (sections is List && sections.isNotEmpty) return;
+    _collectText(j, '', (at, text) {
+      _partWording.forEach((rule, re) {
+        if (re.hasMatch(text)) out.add('${j['id']}$at: [$rule] $text');
+      });
+    });
+  });
+  return out;
+}
+
 List<String> _promiseViolations(Map<String, V1Lesson> tests) {
   final out = <String>[];
   for (final t in tests.values) {
@@ -673,6 +719,10 @@ void main() {
       expect(_promiseViolations(tests), isEmpty);
     });
 
+    test('no lesson without sections describes part-by-part behaviour', () {
+      expect(_partWordingViolations(files), isEmpty);
+    });
+
     test('the two S4 tracks do not lock each other', () {
       expect(_independenceViolations(catalogs['gtr']!.units), isEmpty);
       expect(_independenceViolations(catalogs['ear']!.units), isEmpty);
@@ -840,6 +890,61 @@ void main() {
         // A part-less test that promises nothing is clean.
         expect(
           _promiseViolations({'gtr-s1-test': byId['gtr-s1-test']!}),
+          isEmpty,
+        );
+        // Part-by-part wording (O2-092-T2): one broken example per rule, on a
+        // module gate and on a level test, plus the exemption of a lesson
+        // that does have sections.
+        Raw withText(Raw base, String field, String en, String tr) => {
+          ...base,
+          field: [
+            {'en': en, 'tr': tr},
+          ],
+        };
+        final gate =
+            (jsonDecode(
+                  File('content/v1/gtr/gtr-s2-m09-13.json').readAsStringSync(),
+                )
+                as Raw);
+        const broken = {
+          'kept': ('A passed part is kept.', 'Geçen bölüm saklanır.'),
+          'retake-part': (
+            'Then retake only that part.',
+            'Sonra yalnız o bölümü dene.',
+          ),
+          'separate-sessions': (
+            'Do the parts in separate sessions.',
+            'Bölümleri ayrı oturumlarda yap.',
+          ),
+          'passes-on-its-own': (
+            'Each part passes on its own.',
+            'Her bölüm kendi başına geçer.',
+          ),
+        };
+        expect(_partWordingViolations({'g': gate}), isEmpty);
+        for (final e in broken.entries) {
+          for (final base in [gate, gtrRaw]) {
+            expect(
+              _partWordingViolations({
+                'x': withText(base, 'commonErrors', e.value.$1, e.value.$2),
+              }).join('\n'),
+              contains('[${e.key}]'),
+              reason: '${e.key} on ${base['id']}',
+            );
+          }
+        }
+        // The Turkish half alone is enough.
+        expect(
+          _partWordingViolations({
+            'x': withText(gate, 'commonErrors', 'Fine.', 'Geçen bölüm saklanır.'),
+          }).join('\n'),
+          contains('[kept]'),
+        );
+        // A lesson with sections keeps its right to the wording.
+        expect(
+          _partWordingViolations({
+            'x': withText(ear, 'commonErrors', 'A passed part is kept.', 'x'),
+          }),
           isEmpty,
         );
         // The independence rule: a track test given the other track's gate.

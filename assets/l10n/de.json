@@ -1610,7 +1610,6 @@
 "d29326d643657e34":"Der neue Akkord erklang auf Schlag 1.",
 "be64422c973ceb51":"Level-1-Test",
 "5c9dfa1796123032":"Jeder Versuch nutzt neues Material, und du kannst die Teile in getrennten Einheiten ablegen.",
-"f3f817de716fdef4":"Für einen Teil, der nicht bestanden wurde, wiederhole den Prüfpunkt seines Moduls und wiederhole dann nur diesen Teil.",
 "bae2730839e8cedb":"Ab- und Aufschläge",
 "0c1ee562d195c86c":"Offbeats und geplante Stille",
 "806c3d2cff3ad45f":"Der 6/8-Takt hat sechs Achtel pro Takt, empfunden als zwei große Schläge: 1-2-3 4-5-6.",
@@ -1624,7 +1623,6 @@
 "99e5e1ed04e1122f":"Frage und Antwort",
 "fda1f3098b675659":"Lass am Ende deiner Antwort eine Pause. Eine Pause lässt die Phrase deutlich enden.",
 "735872ad40690d4e":"Anderer Ton: außerhalb des Vorrats.",
-"83755b34e3b5c930":"Dieser Checkpoint hat zwei Teile. Jeder Teil muss für sich gelingen; ein gelungener Teil bleibt erhalten.",
 "bea88b65375eebf1":"Mach nach einem Ausrutscher weiter. Schau einen Takt voraus, nicht auf deine Hand.",
 "d0353d6ca2c30d2f":"Suche einen ruhigeren Ort und halte das Handy etwa eine Armlänge entfernt.",
 "10161f9a8b80dbae":"Test Stufe 2",
@@ -2287,6 +2285,7 @@
 "33aa8683734f39bd":"Der Fortschritt konnte nicht kopiert werden. Versuche es erneut.",
 "299e189ec2b5364d":"Deine Liste der Gehörübungen, die dir schwerfielen, wurde von einer neueren Version der App geschrieben. Diese Version zeigt sie nicht an und fügt ihr keine neuen Ergebnisse hinzu. Die Liste ist von deinem Lernfortschritt getrennt.",
 "d8045a700277bec5":"Deine Liste der Gehörübungen, die dir schwerfielen, konnte nicht gelesen werden, daher beginnt sie von vorn. Die beschädigte Datei bleibt auf diesem Gerät. Die Liste ist von deinem Lernfortschritt getrennt.",
-"b97f87ce3c5c40da":"Die gespeicherten Daten zu deinem Wochenziel konnten nicht gelesen werden, daher beginnen Ziel und Serie von vorn. Die beschädigte Datei bleibt auf diesem Gerät."
+"b97f87ce3c5c40da":"Die gespeicherten Daten zu deinem Wochenziel konnten nicht gelesen werden, daher beginnen Ziel und Serie von vorn. Die beschädigte Datei bleibt auf diesem Gerät.",
+"778598f5abcef84d":"Dieser Checkpoint hat zwei Teile. Jeder Teil muss für sich gelingen."
 }
 }

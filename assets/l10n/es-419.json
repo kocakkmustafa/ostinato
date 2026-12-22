@@ -1610,7 +1610,6 @@
 "d29326d643657e34":"El nuevo acorde sonó en el tiempo 1.",
 "be64422c973ceb51":"Prueba del Nivel 1",
 "5c9dfa1796123032":"Cada intento usa material nuevo y puedes hacer las partes en sesiones separadas.",
-"f3f817de716fdef4":"Si una parte no se superó, repite el punto de control de su módulo y luego vuelve a hacer solo esa parte.",
 "bae2730839e8cedb":"Rasgueos hacia abajo y hacia arriba",
 "0c1ee562d195c86c":"Contratiempos y silencio planeado",
 "806c3d2cff3ad45f":"6/8 tiene seis corcheas en un compás, que se sienten como dos tiempos grandes: 1-2-3 4-5-6.",
@@ -1624,7 +1623,6 @@
 "99e5e1ed04e1122f":"Pregunta y respuesta",
 "fda1f3098b675659":"Deja un silencio al final de tu respuesta. Un silencio hace que la frase termine con claridad.",
 "735872ad40690d4e":"Otra nota: fuera del grupo.",
-"83755b34e3b5c930":"Este punto de control tiene dos partes. Cada parte debe superarse por separado; una parte superada se conserva.",
 "bea88b65375eebf1":"Sigue adelante después de un tropiezo. Mira un compás adelante, no tu mano.",
 "d0353d6ca2c30d2f":"Busca un lugar más tranquilo y mantén el teléfono a más o menos un brazo de distancia.",
 "10161f9a8b80dbae":"Prueba del Nivel 2",
@@ -2287,6 +2285,7 @@
 "33aa8683734f39bd":"No se pudo copiar el progreso. Inténtalo de nuevo.",
 "299e189ec2b5364d":"Tu lista de ejercicios de oído difíciles fue escrita por una versión más reciente de la app. Esta versión no la muestra ni le agrega resultados nuevos. La lista es independiente de tu progreso en las lecciones.",
 "d8045a700277bec5":"No se pudo leer tu lista de ejercicios de oído difíciles, por eso empieza de nuevo. El archivo dañado se queda en este dispositivo. La lista es independiente de tu progreso en las lecciones.",
-"b97f87ce3c5c40da":"No se pudo leer el registro de tu meta semanal, por eso la meta y la racha empiezan de nuevo. El archivo dañado se queda en este dispositivo."
+"b97f87ce3c5c40da":"No se pudo leer el registro de tu meta semanal, por eso la meta y la racha empiezan de nuevo. El archivo dañado se queda en este dispositivo.",
+"778598f5abcef84d":"Este punto de control tiene dos partes. Cada parte debe superarse por separado."
 }
 }

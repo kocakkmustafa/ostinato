@@ -1624,7 +1624,6 @@
 "d29326d643657e34":"Nowy akord zabrzmiał na mierze 1.",
 "be64422c973ceb51":"Test poziomu 1",
 "5c9dfa1796123032":"Każda próba używa nowego materiału, a części możesz podejmować w osobnych sesjach.",
-"f3f817de716fdef4":"Jeśli część nie została zaliczona, powtórz punkt kontrolny jej modułu, a potem podejdź ponownie tylko do tej części.",
 "bae2730839e8cedb":"Uderzenia w dół i w górę",
 "0c1ee562d195c86c":"Synkopy i zaplanowana cisza",
 "806c3d2cff3ad45f":"6/8 ma sześć ósemek w takcie, odczuwanych jako dwie duże miary: 1-2-3 4-5-6.",
@@ -1638,7 +1637,6 @@
 "99e5e1ed04e1122f":"Pytanie i odpowiedź",
 "fda1f3098b675659":"Zostaw pauzę na końcu swojej odpowiedzi. Pauza sprawia, że fraza kończy się wyraźnie.",
 "735872ad40690d4e":"Inny dźwięk: poza pulą.",
-"83755b34e3b5c930":"Ten punkt kontrolny ma dwie części. Każda część musi zostać zaliczona osobno; zaliczona część zostaje zachowana.",
 "bea88b65375eebf1":"Graj dalej po potknięciu. Patrz o jeden takt do przodu, nie na swoją rękę.",
 "d0353d6ca2c30d2f":"Znajdź cichsze miejsce i trzymaj telefon mniej więcej na wyciągnięcie ręki.",
 "10161f9a8b80dbae":"Test Poziomu 2",
@@ -2301,6 +2299,7 @@
 "33aa8683734f39bd":"Nie udało się skopiować postępów. Spróbuj ponownie.",
 "299e189ec2b5364d":"Twoja lista trudnych ćwiczeń słuchowych została zapisana przez nowszą wersję aplikacji. Ta wersja jej nie pokazuje i nie dodaje do niej nowych wyników. Lista jest niezależna od twoich postępów w lekcjach.",
 "d8045a700277bec5":"Nie udało się odczytać twojej listy trudnych ćwiczeń słuchowych, więc lista zaczyna się od nowa. Uszkodzony plik zostaje na tym urządzeniu. Lista jest niezależna od twoich postępów w lekcjach.",
-"b97f87ce3c5c40da":"Nie udało się odczytać zapisu twojego celu tygodniowego, więc cel i seria zaczynają się od nowa. Uszkodzony plik zostaje na tym urządzeniu."
+"b97f87ce3c5c40da":"Nie udało się odczytać zapisu twojego celu tygodniowego, więc cel i seria zaczynają się od nowa. Uszkodzony plik zostaje na tym urządzeniu.",
+"778598f5abcef84d":"Ten punkt kontrolny ma dwie części. Każda część musi zostać zaliczona osobno."
 }
 }

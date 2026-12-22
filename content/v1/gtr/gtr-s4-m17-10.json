@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "This checkpoint has two parts. Each part must pass on its own; a passed part is kept.",
-      "tr": "Bu geçişin iki bölümü var. Her bölüm kendi başına geçmeli; geçtiğin bölüm saklanır."
+      "en": "This checkpoint has two parts. Each part must pass on its own.",
+      "tr": "Bu geçişin iki bölümü var. Her bölüm kendi başına geçmeli."
     },
     {
       "en": "Part 1: G major from G2 to G4 and back in position II, eighth notes at ♩=80.",
@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own at ♩=80. Both parts: Level 4 note and timing accuracy.",
-        "tr": "Her bölüm ♩=80'de kendi başına geçer. İki bölümde de: Seviye 4 nota ve zamanlama ölçütü."
+        "en": "Both parts at ♩=80: Level 4 note and timing accuracy.",
+        "tr": "İki bölümde de ♩=80'de: Seviye 4 nota ve zamanlama ölçütü."
       }
     }
   },
@@ -70,8 +70,8 @@
     }
   ],
   "adaptation": {
-    "en": "If a part did not pass, practise it at ♩=70 for a few rounds, then retake only that part at ♩=80.",
-    "tr": "Bir bölüm geçmediyse onu ♩=70'te birkaç tur çalış, sonra yalnız o bölümü ♩=80'de yeniden dene."
+    "en": "If a part did not pass, practise it at ♩=70 for a few rounds.",
+    "tr": "Bir bölüm geçmediyse onu ♩=70'te birkaç tur çalış."
   },
   "minutes": 18,
   "expertPending": true
