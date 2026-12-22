@@ -1,17 +1,17 @@
 {
   "id": "voc-s4-m19-14",
   "title": {
-    "en": "Panofka: an easy vocalise",
-    "tr": "Panofka: kolay bir vokaliz"
+    "en": "An easy vocalise",
+    "tr": "Kolay bir vokaliz"
   },
   "goal": {
-    "en": "Sings an easy vocalise by Panofka, start to finish, on one vowel at ♩=72, with an even tone across its range.",
-    "tr": "Panofka'nın kolay bir vokalizini baştan sona tek ünlüyle ♩=72'de, menzili boyunca eşit bir tınıyla söyler."
+    "en": "Sings an easy original vocalise, 16 bars, start to finish, on one vowel at ♩=72, with an even tone across its range.",
+    "tr": "Özgün, kolay bir vokalizi, 16 ölçü, baştan sona tek ünlüyle ♩=72'de, menzili boyunca eşit bir tınıyla söyler."
   },
   "explanation": [
     {
-      "en": "Heinrich Panofka was a 19th-century violinist and singing teacher. He wrote vocalises: melodies sung on a vowel, with no words, to train an even, singing tone.",
-      "tr": "Heinrich Panofka 19. yüzyılda yaşamış bir kemancı ve şan öğretmeniydi. Vokalizler yazdı: eşit ve şarkı söyleyen bir tını geliştirmek için sözsüz, bir ünlüyle söylenen ezgiler."
+      "en": "A vocalise is a melody sung on a vowel, with no words, to train an even, singing tone. This one was written for this lesson.",
+      "tr": "Vokaliz, eşit ve şarkı söyleyen bir tını geliştirmek için sözsüz, bir ünlüyle söylenen ezgidir. Bu vokaliz bu ders için yazıldı."
     },
     {
       "en": "This one is easy in its notes, so your attention can go to the tone. Aim for the same colour on low, middle and high notes.",
@@ -36,8 +36,8 @@
       "S"
     ],
     "brief": {
-      "en": "The selected lesson from the Ostinato edition in your comfortable range, soft synthesized voice on 'ah', at ♩=72 and ♩=50, over a soft accompaniment with a click. Headphones recommended.",
-      "tr": "Ostinato baskısından seçilen ders rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=50; klikli yumuşak eşlikle. Kulaklık önerilir."
+      "en": "The whole vocalise in your comfortable range, soft synthesized voice on 'ah', at ♩=72 and ♩=50, over a soft accompaniment with a click. Headphones recommended.",
+      "tr": "Vokalizin tamamı rahat menzilinde, 'a' ile yumuşak sentez ses, ♩=72 ve ♩=50; klikli yumuşak eşlikle. Kulaklık önerilir."
     }
   },
   "practice": {
@@ -58,7 +58,8 @@
     },
     "pass": {
       "levelDefault": true
-    }
+    },
+    "sequence": "1:h 3:q 2:q | 4:h 3:q qr | 2:q 7,:q 1:q 3:q | 2:h. qr | 3:h 5:q 4:q | 6:h 5:q qr | 4:q 3:q 1:q 2:q | 1:h. qr | 5:h 1':q 7:q | 6:h 4:q qr | 5:q 3:q 4:q 6:q | 5:h. qr | 1:h 3:q 2:q | 4:h 3:q qr | 2:q 4:q 3:q 7,:q | 1:h. qr"
   },
   "fallback": "selfCheck",
   "safety": [
@@ -121,7 +122,6 @@
     "en": "Sing only the first phrase at ♩=50 until it feels easy, then add one phrase at a time.",
     "tr": "İlk cümleyi rahat gelene kadar ♩=50'de tek başına söyle, sonra her seferinde bir cümle ekle."
   },
-  "repertoire": "Heinrich Panofka (1807–1887), an easy vocalise; planned source: 24 Vocalises progressives, Op. 85, first edition, Leipzig & Winterthur, J. Rieter-Biedermann, 1859 (public domain: composer died 1887, published 1859). Vocalise, no words. Legal review pending. The number is not chosen yet and the line is not written: the scans of that edition that could be found sit behind a bot check, and the Panofka vocalises in the 1907 Ditson anthology are agility studies, not easy ones. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 14,
   "expertPending": true
 }

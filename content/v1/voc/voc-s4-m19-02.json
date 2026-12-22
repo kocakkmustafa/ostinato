@@ -14,8 +14,8 @@
       "tr": "Shenandoah 19. yüzyıldan geleneksel bir Amerikan şarkısıdır. Önce nehir kayıkçıları, sonra denizciler söyledi. Yalnız ezgiyi 'la' ile söylersin."
     },
     {
-      "en": "The phrases are long and slow, and most of them end on a held note. The beat count changes: most bars have 3 beats, two have 4. Count quarter notes and the changes take care of themselves.",
-      "tr": "Cümleler uzun ve yavaştır; çoğu tutulan bir notayla biter. Vuruş sayısı değişir: çoğu ölçü 3, ikisi 4 vuruşludur. Dörtlükleri say; değişimler kendiliğinden yerine oturur."
+      "en": "The phrases are long and slow, and most of them end on a held note. Every bar has 3 beats: count quarter notes.",
+      "tr": "Cümleler uzun ve yavaştır; çoğu tutulan bir notayla biter. Her ölçü 3 vuruşludur: dörtlükleri say."
     },
     {
       "en": "Breathe only at the ends of phrases. Take an easy breath and let it last the phrase; you don't need a big one.",
@@ -59,7 +59,7 @@
     "pass": {
       "levelDefault": true
     },
-    "sequence": "4/4: hr qr 5,:q | 1:e 1:e 1:q. 2:e 3:e 4:e | 6:e 5:q. 1':e 7:e 6:q. 5:e 6:e 5:e 3:e 5:q. 5:q 6:e 6:e 6:q. 3:e 5:e 3:e 2:e 1:q. 2:q | 3:q. 1:e 3:e. 6:s 5:h. 1:e. 2:s 3:q. 2:e 2:q 1:h"
+    "sequence": "3/4: qr er 5:e 1:e 1:e | 1:q. 2:e 3:e 4:e | 5:e 3:q er 1':q | 6:q. 5:e 6:e 5:e | 3:e 5:q 5:e 6:e 6:e | 6:q 5:e 3:e 5:e 3:e | 2:e 1:q. er 2:e | 3:q. 1:e 3:e. 4:s | 5:q. er 1:e. 2:s | 3:h er 2:e | 2:e 1:q. qr"
   },
   "fallback": "selfCheck",
   "safety": [
@@ -123,7 +123,7 @@
     "en": "Sing the first two phrases at ♩=45, resting between them, then add the rest one phrase at a time.",
     "tr": "İlk iki cümleyi aralarında dinlenerek ♩=45'te söyle, sonra kalanını her seferinde bir cümle ekleyerek söyle."
   },
-  "repertoire": "Shenandoah, traditional American song (19th century). Source: Richard Runciman Terry, The Shanty Book, Part I: Sailor Shanties, London: J. Curwen & Sons, 1921, No. 9, pp. 20–21, voice part, verse 1 with the last-verse ending (archive.org: https://archive.org/details/shantybooksailor00terr). Public domain: published 1921 (US pre-1931) and Terry died 1938 (life+70). Legal review pending. Melody only, sung on 'la'; Terry's piano and violin parts are not used. The source changes between 4/4 and 3/4; the sequence keeps that exact timing, with bar lines written only where the running beat total is a multiple of four. Degrees, personal key, accompaniment and tempo by Ostinato.",
+  "repertoire": "Shenandoah, traditional American song (19th century). Source: W. B. Whall (1846–1917), Ships, Sea Songs and Shanties, Glasgow: James Brown & Son, 1913 printing (first published 1910), p. 1, the melody as printed, without accompaniment (scan: https://archive.org/details/shipsseasongssha00whal, leaf 20). Written from the scan bar by bar. The two hold signs in the print are not measured, and a rest fills the last bar. Whall's words are not used. Melody only, sung on 'la'. Public domain, legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 14,
   "expertPending": true
 }
