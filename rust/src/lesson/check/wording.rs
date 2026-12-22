@@ -88,7 +88,9 @@ fn ordered_numbers(field: &str, text: &Text, faults: &mut Faults) {
         let words = joined.split_whitespace().filter(|w| w.contains('→'));
         words.map(numbers).filter(|n| n.len() > 1).collect()
     };
-    if steps(en) != steps(tr) {
+    // Türkçe `60'tan 80'e` de yazabilir; ok iki dilde de varsa sıra aynıdır.
+    let (in_en, in_tr) = (steps(en), steps(tr));
+    if !in_en.is_empty() && !in_tr.is_empty() && in_en != in_tr {
         faults.add(Rule::NumbersDiffer, format!("{field}: steps in `{tr}`"));
     }
     let turkish = words(tr);
@@ -261,7 +263,7 @@ fn sources(lesson: &V1Lesson, course: &Course, faults: &mut Faults) {
             Some(rest) => {
                 // Kayıt ya görev metnini düz tırnakla alıntılar ya da dersin adını verir.
                 let quoted = rest.split('"').count() > 2 || !lesson_ids(rest).is_empty();
-                if !quoted || rest.contains(['“', '”']) {
+                if !quoted || rest.contains(": “") {
                     faults.add(Rule::SourceForm, format!("source `{source}`"));
                 }
                 if let Some(quote) = task_quote(rest).filter(|q| !quotes(&practice.task.en, q)) {

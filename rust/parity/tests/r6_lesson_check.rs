@@ -191,7 +191,7 @@ fn broken_samples() -> Vec<(&'static str, Edit, Rule)> {
             "ear-s1-m02-01",
             Set(
                 "/practice/pass",
-                json!({"levelDefault": true, "minCorrect": 1}),
+                json!({"levelDefault": true, "minCorrect": 9}),
             ),
             PassCount,
         ),
@@ -219,6 +219,11 @@ fn broken_samples() -> Vec<(&'static str, Edit, Rule)> {
         (
             "gtr-s4-m19a-12",
             Swap(SEQ, "A2/C4", "C2/C4"),
+            PitchOutOfRange,
+        ),
+        (
+            "gtr-s4-m19a-12",
+            Swap(SEQ, "A2/C4", "A2/C9"),
             PitchOutOfRange,
         ),
         (

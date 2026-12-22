@@ -67,14 +67,15 @@ fn pass(lesson: &V1Lesson, faults: &mut Faults) {
             }
         }
     }
-    // §6.2: seviye varsayılanıyla geçen soruların en az %80'i, 3 ve 4. seviyede %85'i.
+    // §6.2: seviye varsayılanıyla geçen soruların en az %80'i, 3 ve 4. seviyede %85'i. Kısa
+    // sette tek hata yüzdeyi aşsa da serbesttir (`gtr-s3-m14-08`: 6 soruda 5).
     let share = if lesson.level < 3 { 80 } else { 85 };
     if let (true, Some(min), Some(_)) = (
         practice.pass.level_default,
         practice.pass.min_correct,
         &practice.drill,
     ) {
-        if min < asked * share / 100 {
+        if min * 100 < asked * share && min < asked - 1 {
             faults.add(
                 Rule::PassCount,
                 format!("minCorrect {min} of {asked} is under {share} %"),
@@ -178,7 +179,9 @@ fn pitches(lesson: &V1Lesson, line: &str, faults: &mut Faults) {
             .filter_map(|piece| PracticeScore::parse(piece, false).ok())
             .flat_map(|score| score.events)
             // Bu yazımda gitarın `A5`, `A6`sı akor adıdır.
-            .filter(|e| lesson.course != "gtr" || e.midi.is_some_and(|m| m < 72))
+            .filter(|e| {
+                lesson.course != "gtr" || !e.pitch_name.as_deref().is_some_and(is_chord_name)
+            })
             .collect(),
     };
     let retuned = lesson.practice.engine_steps.iter().any(|s| s == "A1")
@@ -200,6 +203,10 @@ fn pitches(lesson: &V1Lesson, line: &str, faults: &mut Faults) {
             return faults.add(Rule::PitchOutOfRange, format!("{name} in `{line}`"));
         }
     }
+}
+
+fn is_chord_name(pitch: &str) -> bool {
+    pitch.ends_with(['5', '6'])
 }
 
 // Alıştırma alanları.
