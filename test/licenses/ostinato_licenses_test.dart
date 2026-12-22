@@ -147,11 +147,15 @@ void main() {
         .join('\n');
     expect(textOf('Eigen'), contains('Mozilla Public License'));
     expect(textOf('Eigen'), contains('https://gitlab.com/libeigen/eigen'));
-    expect(textOf('OpenCV (4.5.3 on iOS, 4.12.0 on Android)'),
-        contains('Apache License'));
+    expect(
+      textOf('OpenCV (4.5.3 on iOS, 4.12.0 on Android)'),
+      contains('Apache License'),
+    );
     expect(textOf('XNNPACK'), contains('Copyright 2019 Google LLC'));
-    expect(textOf('libjpeg-turbo 2.1.0'),
-        contains('the work of the Independent JPEG Group'));
+    expect(
+      textOf('libjpeg-turbo 2.1.0'),
+      contains('the work of the Independent JPEG Group'),
+    );
     expect(textOf('Protocol Buffers (C++)'), contains('Copyright 2008 Google'));
   });
 

@@ -31,7 +31,10 @@ String ostinatoLicensesLegaleseOf(BuildContext context) =>
 const List<({String name, String asset})> _fontLicenses = [
   (name: 'Hanken Grotesk (font)', asset: 'assets/fonts/OFL-HankenGrotesk.txt'),
   (name: 'IBM Plex Mono (font)', asset: 'assets/fonts/OFL-IBMPlexMono.txt'),
-  (name: 'Material Icons (font)', asset: 'assets/fonts/LICENSE-MaterialIcons.txt'),
+  (
+    name: 'Material Icons (font)',
+    asset: 'assets/fonts/LICENSE-MaterialIcons.txt',
+  ),
 ];
 
 const String _modelNotice =
