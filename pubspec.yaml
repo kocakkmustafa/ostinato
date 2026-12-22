@@ -285,6 +285,8 @@ flutter:
     # artık gömülü — lisans de gömülü olmalı).
     - assets/fonts/OFL-HankenGrotesk.txt
     - assets/fonts/OFL-IBMPlexMono.txt
+    # İkon yazı tipinin (uses-material-design) lisans metni.
+    - assets/fonts/LICENSE-MaterialIcons.txt
     - config/observation-cue-templates.golden.json
     - assets/models/pose_landmarker_full.v1.task
 
