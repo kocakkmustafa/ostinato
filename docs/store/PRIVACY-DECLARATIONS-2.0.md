@@ -77,6 +77,7 @@ Apple names are the manifest keys already used in the repo. Play names are the w
 | 20-21 | `UserID` (`:53-60`): the account id travels in both calls | Personal info / User IDs; row 20 is the deletion the form asks about | Collected | same |
 | 22 | `PurchaseHistory` (`:93-100`): a read of the account's own membership record | Financial info / Purchase history (draft `:130`) | Collected (read) | same |
 | - | Required-reason API: `UserDefaults` CA92.1 (`:153-160`) | not applicable | Declared | same |
+| - | Required-reason API, added 2026-12-22 (O2-114), used inside shipped binaries: file time stamp C617.1 (MediaPipe, own Rust library) and system boot time 35F9.1 (MediaPipe); recorded in `tools/validate_privacy_manifest.py` `BINARY_USE`. The other pointers in this file were not re-read after that edit | not applicable | Declared | same |
 
 Over-declaration noted in the repo itself: `ProductInteraction` is declared although no network call carries it (`ios/Runner/PrivacyInfo.xcprivacy:19-29`).
 

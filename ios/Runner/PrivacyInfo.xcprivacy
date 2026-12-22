@@ -120,7 +120,21 @@
 			<array><string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string></array>
 		</dict>
 	</array>
-	<!-- 2026-12-03 (OST-058) UserDefaults beyanı EKLENDİ (CA92.1: uygulamanın
+	<!-- 2026-12-22 (O2-114) Dosya zaman damgası (C617.1) ve sistem açılış
+	     zamanı (35F9.1) EKLENDİ. Kaynak taraması bu kullanımı göremez: ikililerde
+	     ölçüldü. MediaPipeTasksCommon uygulama dosyasının İÇİNE bağlanıyor ve
+	     stat, fstat, lstat ile mach_absolute_time çağırıyor; kendi Rust
+	     kütüphanemiz (ostinato_native) Rust standart kitaplığı üzerinden fstat
+	     çağırıyor. Kayıtlı sürümler ve semboller:
+	     tools/validate_privacy_manifest.py BINARY_USE (sürüm değişince kapı
+	     kızarır). GEREKÇE KODLARI öneridir: MediaPipe'ın kendi kullanımı
+	     kaynağından okunmadı; mağaza beyanı H1'in elindedir.
+	     Aşağıdaki iki eski notun "kullanım yok" ve "kaynaktan bilinmiyor"
+	     tespitleri bu üç kategori için artık GEÇERSİZDİR.
+	     AÇIK (ancak yükleme yanıtında görülür): MediaPipe paketleri kendi
+	     PrivacyInfo.xcprivacy dosyasını taşımıyor; native assets ile üretilen
+	     ostinato_native.framework de taşıyamıyor (flutter/flutter#140966).
+	     2026-12-03 (OST-058) UserDefaults beyanı EKLENDİ (CA92.1: uygulamanın
 	     kendi verisini okur/yazar). Neden: oturum deposu kodu
 	     (lib/app/session/ostinato_session_storage.dart) eski oturum kaydını
 	     Keychain'e taşımak için SharedPreferencesLocalStorage'ı doğrudan
@@ -157,6 +171,18 @@
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>
 			<key>NSPrivacyAccessedAPITypeReasons</key>
 			<array><string>CA92.1</string></array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array><string>C617.1</string></array>
+		</dict>
+		<dict>
+			<key>NSPrivacyAccessedAPIType</key>
+			<string>NSPrivacyAccessedAPICategorySystemBootTime</string>
+			<key>NSPrivacyAccessedAPITypeReasons</key>
+			<array><string>35F9.1</string></array>
 		</dict>
 	</array>
 </dict>
