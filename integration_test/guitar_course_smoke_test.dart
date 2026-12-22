@@ -5,8 +5,8 @@ import 'package:ostinato/app/course_access.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 
 /// OST-126: native asset-bundle smoke for the TWO open courses (guitar and
-/// ear training). Runs on a device or emulator only (H1); the headless
-/// `flutter test` gates cannot see the real bundle of the built app.
+/// ear training). Only the device or emulator run (H1) sees the real bundle
+/// of the built app; `test/integration_host/` runs the same bodies headless.
 ///
 /// What it proves, on the real bundle of the installed build: the shipped
 /// course set is exactly the open courses, every course catalogue loads

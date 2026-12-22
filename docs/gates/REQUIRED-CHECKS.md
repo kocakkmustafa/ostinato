@@ -87,8 +87,8 @@ cargo llvm-cov report --no-default-ignore-filename-regex --lcov --output-path ta
 | Coverage floor for `ostinato_native` | measured above, no gate | O2-016 gate request |
 | `tools/test_guitar_techs_corpus.py`, `tools/test_l10n_course_split.py` | green by hand (6 and 7 tests) | O2-016 gate request |
 | `tool/test_de_gtr_b_h.py` | **red by hand**, 1 of 2: message `614caf35b26e2d63` in the German guitar catalog spells the chord B without the "B = H" note | content owner decides: add the note, or let the rule skip chord lists |
-| `integration_test/` (2 files) | no result committed | device result, H1 |
-| `ios/RunnerTests` | no result committed; the checker only tests itself | O2-100 |
+| `integration_test/` (3 files) on a device | the same test bodies run without a device in `gates-app` (`test/integration_host/`); no device result committed | device result, H1 |
+| `ios/RunnerTests` | no result committed; the checker only tests itself; hand-over script `tools/h1_xctest_run.sh` | device result, H1 |
 | Tests of the patched video player packages | not run here | open |
 | Core: five offline Python tests of `tools/harvest_rig` and `tools/local_supabase/run_local_suite_test.sh` | green by hand | core request |
 | Core: `test_rig.py`, `test_analyze_d2.py`, `test_measures_frames.py` | not run here (need `cv2` or `numpy`) | core request |

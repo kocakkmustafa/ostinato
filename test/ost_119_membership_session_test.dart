@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -17,6 +18,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 const _userId = '11111111-1111-1111-1111-111111111111';
 const _monthly = 'com.yulalab.ostinato.individual.monthly';
+
+// The call with which the real Android store plugin connects to Google Play.
+const _playConnect =
+    'dev.flutter.pigeon.in_app_purchase_android.InAppPurchaseApi'
+    '.startConnection';
 
 String _session(String token) => jsonEncode({
   'access_token': token,
@@ -233,6 +239,22 @@ void main() {
 
   test('app start-up starts the single purchase listener once', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
+    // This is the only case that builds the real store adapter (the plugin is
+    // one static instance, so it must stay the only one in this file). With no
+    // plugin behind the channel, its connect call ends a moment later in a
+    // "channel-error" nobody owns: under load that landed inside this test, or
+    // just after it had passed. Here the call is taken and stays open, like a
+    // Play that is still connecting, so that error does not exist.
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final playAsked = Completer<void>();
+    var playConnections = 0;
+    messenger.setMockMessageHandler(_playConnect, (_) {
+      playConnections++;
+      if (!playAsked.isCompleted) playAsked.complete();
+      return Completer<ByteData?>().future;
+    });
+    addTearDown(() => messenger.setMockMessageHandler(_playConnect, null));
     final root = Directory.systemTemp.createTempSync('ostinato_ost119_');
     final client = SupabaseClient(
       'https://motion.example.invalid',
@@ -258,6 +280,10 @@ void main() {
     expect(connection.startPurchaseListener, isNotNull);
     connection.startPurchaseListener!();
     connection.startPurchaseListener!();
+    // Start-up reached the real store, over one connection. (The plugin is
+    // static: this does not count listeners.)
+    await playAsked.future;
+    expect(playConnections, 1);
     connection.disposeBinding!();
     await client.dispose();
     root.deleteSync(recursive: true);

@@ -32,6 +32,7 @@ import '../practice/setup/setup_profile_store.dart';
 import '../ui_copy.dart';
 import '../audio/mic_permission_gate.dart';
 import '../practice/setup/setup_wizard_screen.dart';
+import '../screens/settings_copy.dart';
 import '../screens/settings_screen.dart';
 import '../tuner/session_tuning_gate.dart';
 import '../tuner/tunings.dart';
@@ -241,6 +242,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   String? _accountId;
   bool _inited = false;
   V1PracticeProgress? _progress;
+  V1LessonChecks? _checks;
   Future<_StageLoad?>? _data;
 
   PracticeSessionController? _pc;
@@ -281,6 +283,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   V1CourseCatalog? _ghostCatalog;
   bool _pinned = false;
   bool _notice = false;
+
+  /// O2-087: the account's saved progress is a newer app's file / was damaged
+  /// and set aside ([_noteFiles]).
+  bool _newerFile = false, _damagedFile = false;
   bool _startUnverified = false;
   late final StageLayerManager _ownLayers = StageLayerManager();
   StageLayerManager get _layers => widget.layerManager ?? _ownLayers;
@@ -471,6 +477,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (!_inited || id != _accountId) {
       _inited = true;
       _accountId = id;
+      _newerFile = _damagedFile = false;
+      _checks = null;
       if (_previewLock) {
         // The practice screen is rebuilt for the new account.
         _previewLock = false;
@@ -511,10 +519,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       final catalog = widget.catalog ?? await V1CourseCatalog.load();
       _ghostCatalog = catalog;
       final records = await _progress!.load();
-      final checks =
-          await (widget.checksFactory?.call(id) ??
-                  V1LessonCheckStore(accountUserId: id))
-              .load();
+      final checksStore =
+          widget.checksFactory?.call(id) ??
+          V1LessonCheckStore(accountUserId: id);
+      if (id == _accountId) _checks = checksStore;
+      final checks = await checksStore.load();
       final state = V1CourseState(catalog, records, checks);
       // Same rule as `admitV1Lesson` (free lessons open; a paid one needs a
       // membership), asked WITHOUT its sign-in / membership-page side effects.
@@ -585,6 +594,46 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       );
     } on Object {
       return null;
+    } finally {
+      // Last: the membership question above may outlive this stage, and an
+      // event taken by then would be told to nobody.
+      _noteFiles(id);
+    }
+  }
+
+  /// O2-087: tells what the account's own two files are, the same sentences as
+  /// the course list. Called after every read of them, so a newer file is told
+  /// as long as it is there and a damaged one once, until a run starts.
+  void _noteFiles(String? id) {
+    // Another account (or a rebuilt stage) now: its own reads tell it.
+    if (!mounted || id != _accountId) return;
+    var newer = false;
+    var damaged = false;
+    for (final store in <Object?>[_progress, _checks]) {
+      if (store is! V1ProgressFileState) continue;
+      newer |= store.fileIsNewer;
+      damaged |= store.takeSetAside();
+    }
+    // Told here; the course list raises it again when it reads the file.
+    V1ProgressNewerSchemaNotice.takePending();
+    if (newer == _newerFile && !damaged) return;
+    setState(() {
+      _newerFile = newer;
+      _damagedFile |= damaged;
+    });
+  }
+
+  /// Settings can delete both files (reset progress): the stage must not go on
+  /// about a newer file that is gone.
+  Future<void> _recheckFiles() async {
+    if (!mounted || !(_newerFile || _damagedFile)) return;
+    final id = _accountId;
+    try {
+      await _progress?.load();
+      await _checks?.load();
+      _noteFiles(id);
+    } on Object {
+      // Keep what the stage already shows.
     }
   }
 
@@ -600,6 +649,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         _sessionMiss = missFromRecord(lastRunRecord(records.values));
         _ranThisSession = records.values.any((r) => r.runs > 0);
       });
+      _noteFiles(_accountId);
     } on Object {
       // Keep what the stage already shows.
     }
@@ -696,6 +746,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         _shelfOpen = false;
         _helpOpen = false;
         _notice = false;
+        _damagedFile = false;
       }
     });
   }
@@ -798,11 +849,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       openLatency: () =>
           (widget.setupOpener ??
           (c) => openSetupWizard(c, store: widget.setupStore))(context),
-      openSettings: () =>
-          (widget.settingsOpener ??
-          (c) => Navigator.of(c).push<void>(
-            MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-          ))(context),
+      openSettings: () async {
+        await (widget.settingsOpener ??
+            (c) => Navigator.of(c).push<void>(
+              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+            ))(context);
+        await _recheckFiles();
+      },
       openAccount: accountOpen == null ? null : () => accountOpen(context),
       openMembership: widget.accountOpener != null || membership == null
           ? null
@@ -931,10 +984,14 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// and a retry, never the empty text); the weekly line alone may be absent.
   Future<PathLayerData> _loadPath(_StageData data) async {
     final records = await _progress!.load();
-    final checks =
-        await (widget.checksFactory?.call(_accountId) ??
-                V1LessonCheckStore(accountUserId: _accountId))
-            .load();
+    final id = _accountId;
+    final checksStore =
+        widget.checksFactory?.call(id) ?? V1LessonCheckStore(accountUserId: id);
+    final checks = await checksStore.load();
+    if (mounted && id == _accountId) {
+      _checks = checksStore;
+      _noteFiles(id);
+    }
     WeeklyGoalStatus? weekly;
     try {
       weekly =
@@ -1164,6 +1221,35 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                           headline,
                           key: const Key('stage-headline'),
                           style: hankenText(size: OstinatoType.small),
+                        ),
+                      ),
+                    if ((_newerFile || _damagedFile) && !_busy)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          OstinatoSpace.lg,
+                          OstinatoSpace.xsPlus,
+                          OstinatoSpace.lg,
+                          0,
+                        ),
+                        child: Semantics(
+                          key: const Key('stage-file-notice'),
+                          liveRegion: true,
+                          container: true,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              for (final line in <UiCopy>[
+                                if (_newerFile)
+                                  ...SettingsCopy.newerVersionLines,
+                                if (_damagedFile)
+                                  SettingsCopy.progressQuarantined,
+                              ])
+                                Text(
+                                  uiText(context, line),
+                                  style: hankenText(size: OstinatoType.small),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     if (_micOff) _listeningOff(context, data),
