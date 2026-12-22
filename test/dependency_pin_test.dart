@@ -35,7 +35,9 @@ import 'package:flutter_test/flutter_test.dart';
 // kalır) ve core#92 (`supabase_flutter` 2.18.5; uygulamanın kendi satırı da
 // aynı değişiklikte taşınır); core#87-#89 yalnız geliştirme bağımlılığı,
 // aradakiler ve core#96 sunucu, araç ve belge; önceki pin 8e1e3d3.
-const String _corePin = '6f3ccde2ac2418f12b731108b9c7a94a34536f3d';
+// O2-058: core#113 (yerine eşi konan oturum yeniden denetlenir); arada O2-095-C1
+// (hesap metinleri), kalanı sunucu, araç, test ve belge; önceki pin 6f3ccde.
+const String _corePin = '8add441d52d3ded33300176f98e171d3058d8941';
 const String _coreUrl = 'https://github.com/kocakkmustafa/motion-core.git';
 const String _coreVersion = '0.13.0'; // motion_core kilit sürümü
 const String _contentVersion = '0.1.0'; // motion_content kilit sürümü
