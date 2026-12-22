@@ -44,8 +44,6 @@ class _Tokens implements ConsentTokenStorage {
   Future<bool> deniedSeen() async => false;
 }
 
-const _user = '10000000-0000-4000-8000-000000000001';
-
 MotionAgeDeclaration _born(int year, [int month = 1]) => MotionAgeDeclaration(
   birthYear: year,
   birthMonth: month,
@@ -139,16 +137,16 @@ void main() {
     });
 
     test('account deletion takes the day and leaves the answer', () async {
-      Future<void> delete() async {
-        Directory('${root.path}/accounts/$_user').createSync(recursive: true);
-        await deleteAccountData(root, _user);
+      Future<void> delete(String user) async {
+        Directory('${root.path}/accounts/$user').createSync(recursive: true);
+        await deleteAccountData(root, user);
       }
 
-      await delete();
+      await delete(aliceUuid);
       expect(file.existsSync(), isFalse, reason: 'nothing is invented');
       await store.note(DateTime(2026, 12, 23));
       await ConsentTokenStore(directory: root).readOrCreate();
-      await delete();
+      await delete(bobUuid);
       expect(file.readAsStringSync(), '{"schemaVersion":1}');
       expect(File('${file.path}.tmp').existsSync(), isFalse);
       expect(await ConsentTokenStore(directory: root).started(), isFalse);
