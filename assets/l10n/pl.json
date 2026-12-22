@@ -1624,7 +1624,6 @@
 "d29326d643657e34":"Nowy akord zabrzmiał na mierze 1.",
 "be64422c973ceb51":"Test poziomu 1",
 "5c9dfa1796123032":"Każda próba używa nowego materiału, a części możesz podejmować w osobnych sesjach.",
-"f3f817de716fdef4":"Jeśli część nie została zaliczona, powtórz punkt kontrolny jej modułu, a potem podejdź ponownie tylko do tej części.",
 "bae2730839e8cedb":"Uderzenia w dół i w górę",
 "0c1ee562d195c86c":"Synkopy i zaplanowana cisza",
 "806c3d2cff3ad45f":"6/8 ma sześć ósemek w takcie, odczuwanych jako dwie duże miary: 1-2-3 4-5-6.",
@@ -2287,6 +2286,23 @@
 "b99ef11d704969aa":"Liczba z tabulatury",
 "270070c9147dd460":"Nazwa nuty",
 "d0fbe252c4bbaaa5":"Aby pokazać odpowiednie opcje członkostwa, Ostinato potrzebuje najpierw Twojego miesiąca i roku urodzenia.",
-"d630199ad147955a":"Podaj miesiąc i rok urodzenia"
+"d630199ad147955a":"Podaj miesiąc i rok urodzenia",
+"778598f5abcef84d":"Ten punkt kontrolny ma dwie części. Każda część musi zostać zaliczona osobno.",
+"04b7f6e4a09915d0":"Każda część jest zaliczana osobno w tempie ♩=80. Obie części: dokładność dźwięków i rytmu na Poziomie 4.",
+"13b1680dac660ea2":"Jeśli część nie została zaliczona, ćwicz ją w tempie ♩=70 przez kilka rund, a potem podejdź ponownie tylko do tej części w tempie ♩=80.",
+"1c2c0b63954b93b7":"Każda część jest zaliczana osobno. Strojenie: każda struna w granicach 5 centów. Kryteria pozostałych części są na ekranie każdej lekcji.",
+"2d821148534c7786":"Każda część jest zaliczana osobno. Barré: dokładność akordów i rytmu na Poziomie 4. Skala i czytanie: dokładność dźwięków i rytmu na Poziomie 4. Podciągnięcia: co najmniej 5 z 6 w granicach ±25 centów od celu. Solo: dokładność dźwięków i rytmu na Poziomie 4, z podciągnięciami w granicach ±25 centów.",
+"3b3cf6f8a1018f01":"Każda część jest zaliczana osobno. Czytanie: dokładność dźwięków i rytmu na Poziomie 2. Ze słuchu: co najmniej 2 z 3 motywów w ciągu 3 prób każdy.",
+"4691f925fcbfbb9b":"Powtórz jednominutową metodę z modułu o zmianach akordów dla tej pary, potem podejdź ponownie do części 1.",
+"6312536fb867103c":"Każda część jest zaliczana osobno. Riff: dokładność akordów i rytmu na poziomie 3. Pentatonika i fingerstyle: dokładność dźwięków i rytmu na poziomie 3. Blues: współczynnik swingu 60–70%, co najmniej 90% dźwięków twojej odpowiedzi w puli i rytm na poziomie 3. Harmonia: dokładność akordów na poziomie 3, a chwyt z kapodasterem brzmi w nazwanej tonacji.",
+"6321922a5a244595":"Każda próba używa nowego materiału, a części możesz wykonywać w osobnych sesjach. Jeśli zmienisz ustawienie, uruchom ponownie test mikrofonu z pierwszej lekcji toru elektrycznego.",
+"6c2c63cf5487d260":"W układzie A palec barré nie sięga struny 2 albo palec 3 ją wycisza. Powtórz punkt kontrolny układu A, a potem podejdź ponownie do części 1.",
+"862e0c9f0df83738":"Każda część jest zaliczana osobno. Szybkość zmian: co najmniej 20 zmian na parę. Akompaniament: dokładność akordów i rytmu na Poziomie 2. Technika i czytanie: dokładność dźwięków i rytmu na Poziomie 2. Ze słuchu: co najmniej 2 z 3 motywów w ciągu 3 prób każdy.",
+"89a615bc7ec0a35a":"Każda część jest zaliczana osobno. Barré: dokładność akordów i rytmu na Poziomie 4. Skala, czytanie, Travis i etiuda: dokładność dźwięków i rytmu na Poziomie 4.",
+"9a448ff4fce4e3de":"Jeśli część ze skalą nie została zaliczona, wejdź jeszcze raz po drabince tempa do ♩=90, a potem powtórz tylko tę część.",
+"e51dffa27cb4d8f2":"Jeśli czytanie nie zostało zaliczone, poćwicz przy ♩=60 z nowymi liniami, potem powtórz tylko tę część przy ♩=76.",
+"ed6df114bf3e15c5":"Zagraj kostką próg docelowy przed każdym podciągnięciem i użyj trzech palców z obrotem nadgarstka. Potem podejdź ponownie do części 4.",
+"efa8463eb6374cc1":"W układzie E palec barré nie dociska struny 6 blisko progu. Przechyl go lekko na bok, powtórz punkt kontrolny układu E, a potem podejdź ponownie do części 1.",
+"fbfb46ba647b5d85":"Każda część jest zaliczana osobno. Skala: dokładność dźwięków i rytmu na poziomie 3. Improwizacja: co najmniej 90% twoich dźwięków jest w puli układu."
 }
 }

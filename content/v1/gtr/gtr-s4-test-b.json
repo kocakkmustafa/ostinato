@@ -23,8 +23,8 @@
       "tr": "4. bölüm, bend'ler: yarım ve tam ses 6 bend, ikisi ön bend. 5. bölüm, solo: bend, legato ve iki pentatonik kutu içeren yeni bir 24 ölçülük lead, ♩=84."
     },
     {
-      "en": "Every attempt uses new material, and you can take the parts in separate sessions. Run the mic test from the first electric lesson again if you change your setup.",
-      "tr": "Her denemede malzeme yenidir; bölümleri ayrı oturumlarda yapabilirsin. Kurulumunu değiştirirsen ilk elektro dersindeki mikrofon testini yeniden yap."
+      "en": "Every attempt uses new material. Run the mic test from the first electric lesson again if you change your setup.",
+      "tr": "Her denemede malzeme yenidir. Kurulumunu değiştirirsen ilk elektro dersindeki mikrofon testini yeniden yap."
     }
   ],
   "referenceAudio": {
@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Barre: Level 4 chord and timing accuracy. Scale and reading: Level 4 note and timing accuracy. Bends: at least 5 of 6 within ±25 cents of the target. Solo: Level 4 note and timing accuracy, with bends within ±25 cents.",
-        "tr": "Her bölüm kendi başına geçer. Barre: Seviye 4 akor ve zamanlama ölçütü. Gam ve okuma: Seviye 4 nota ve zamanlama ölçütü. Bend'ler: 6 bend'in en az 5'i hedefin ±25 cent içinde. Solo: Seviye 4 nota ve zamanlama ölçütü, bend'ler ±25 cent içinde."
+        "en": "Barre: Level 4 chord and timing accuracy. Scale and reading: Level 4 note and timing accuracy. Bends: at least 5 of 6 within ±25 cents of the target. Solo: Level 4 note and timing accuracy, with bends within ±25 cents.",
+        "tr": "Barre: Seviye 4 akor ve zamanlama ölçütü. Gam ve okuma: Seviye 4 nota ve zamanlama ölçütü. Bend'ler: 6 bend'in en az 5'i hedefin ±25 cent içinde. Solo: Seviye 4 nota ve zamanlama ölçütü, bend'ler ±25 cent içinde."
       }
     }
   },
@@ -57,15 +57,15 @@
     {
       "error": { "en": "Different chord: string 2 not heard.", "tr": "Farklı akor: 2. tel duyulmadı." },
       "fix": {
-        "en": "In the A-shape, the barre finger is not reaching string 2 or finger 3 is muting it. Redo the A-shape checkpoint, then retake part 1.",
-        "tr": "A-şeklinde barre parmağı 2. tele ulaşmıyor ya da 3. parmak onu susturuyor. A-şekli geçişini tekrarla, sonra 1. bölümü yeniden dene."
+        "en": "In the A-shape, the barre finger is not reaching string 2 or finger 3 is muting it. Redo the A-shape checkpoint.",
+        "tr": "A-şeklinde barre parmağı 2. tele ulaşmıyor ya da 3. parmak onu susturuyor. A-şekli geçişini tekrarla."
       }
     },
     {
       "error": { "en": "Different note: the bend stops below the target.", "tr": "Farklı nota: bend hedefin altında kalıyor." },
       "fix": {
-        "en": "Pick the target fret before each bend and use three fingers with the wrist turning. Then retake part 4.",
-        "tr": "Her bend'den önce hedef perdeyi çal ve bileği çevirerek üç parmak kullan. Sonra 4. bölümü yeniden dene."
+        "en": "Pick the target fret before each bend and use three fingers with the wrist turning.",
+        "tr": "Her bend'den önce hedef perdeyi çal ve bileği çevirerek üç parmak kullan."
       }
     },
     {
@@ -77,8 +77,8 @@
     }
   ],
   "adaptation": {
-    "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla, sonra yalnız o bölümü yeniden dene."
+    "en": "For a part that did not pass, redo its module checkpoint.",
+    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla."
   },
   "minutes": 15,
   "expertPending": true

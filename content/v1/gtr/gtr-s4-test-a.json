@@ -23,8 +23,8 @@
       "tr": "4. bölüm, Travis: akor geçişli yeni bir 16 ölçülük Travis parçası, ♩=72. 5. bölüm, etüt: Sor ya da Carcassi'den kamu malı bir etüt, Ostinato dizgisiyle."
     },
     {
-      "en": "Every attempt uses new material, and you can take the parts in separate sessions.",
-      "tr": "Her denemede malzeme yenidir; bölümleri ayrı oturumlarda yapabilirsin."
+      "en": "Every attempt uses new material.",
+      "tr": "Her denemede malzeme yenidir."
     }
   ],
   "referenceAudio": {
@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Barre: Level 4 chord and timing accuracy. Scale, reading, Travis and study: Level 4 note and timing accuracy.",
-        "tr": "Her bölüm kendi başına geçer. Barre: Seviye 4 akor ve zamanlama ölçütü. Gam, okuma, Travis ve etüt: Seviye 4 nota ve zamanlama ölçütü."
+        "en": "Barre: Level 4 chord and timing accuracy. Scale, reading, Travis and study: Level 4 note and timing accuracy.",
+        "tr": "Barre: Seviye 4 akor ve zamanlama ölçütü. Gam, okuma, Travis ve etüt: Seviye 4 nota ve zamanlama ölçütü."
       }
     }
   },
@@ -57,8 +57,8 @@
     {
       "error": { "en": "Different chord: string 6 not heard.", "tr": "Farklı akor: 6. tel duyulmadı." },
       "fix": {
-        "en": "In the E-shape, the barre finger is not pressing string 6 near the fret. Roll it slightly onto its side, redo the E-shape checkpoint, then retake part 1.",
-        "tr": "E-şeklinde barre parmağı 6. teli perdeye yakın basmıyor. Parmağı hafifçe yan tarafına yatır, E-şekli geçişini tekrarla, sonra 1. bölümü yeniden dene."
+        "en": "In the E-shape, the barre finger is not pressing string 6 near the fret. Roll it slightly onto its side, redo the E-shape checkpoint.",
+        "tr": "E-şeklinde barre parmağı 6. teli perdeye yakın basmıyor. Parmağı hafifçe yan tarafına yatır, E-şekli geçişini tekrarla."
       }
     },
     {
@@ -77,8 +77,8 @@
     }
   ],
   "adaptation": {
-    "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla, sonra yalnız o bölümü yeniden dene."
+    "en": "For a part that did not pass, redo its module checkpoint.",
+    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla."
   },
   "repertoire": "Part 5 pool: Fernando Sor (1778–1839), Introduction à l'étude de la guitare, Op. 60 (Paris first edition, 1837); Matteo Carcassi (1792–1853), Méthode complète, Op. 59 (Paris first edition, 1836). Public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
   "minutes": 15,

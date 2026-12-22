@@ -23,8 +23,8 @@
       "tr": "4. bölüm, okuma: Do majör ya da Sol majör pasajlı yeni bir sekiz ölçülük tab dizisi, ♩=76. 5. bölüm, kulaktan: 3 motifi geri çal, her biri için en fazla 3 deneme."
     },
     {
-      "en": "Every attempt uses new material, and you can take the parts in separate sessions.",
-      "tr": "Her denemede malzeme yenidir; bölümleri ayrı oturumlarda yapabilirsin."
+      "en": "Every attempt uses new material.",
+      "tr": "Her denemede malzeme yenidir."
     }
   ],
   "referenceAudio": {
@@ -44,8 +44,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each part passes on its own. Change speed: at least 20 changes per pair. Accompaniment: Level 2 chord and timing accuracy. Technique and reading: Level 2 note and timing accuracy. By ear: at least 2 of 3 motifs within 3 tries each.",
-        "tr": "Her bölüm kendi başına geçer. Geçiş hızı: her çiftte en az 20 geçiş. Eşlik: Seviye 2 akor ve zamanlama ölçütü. Teknik ve okuma: Seviye 2 nota ve zamanlama ölçütü. Kulaktan: 3 motifin en az 2'si, her biri en fazla 3 denemede."
+        "en": "Change speed: at least 20 changes per pair. Accompaniment: Level 2 chord and timing accuracy. Technique and reading: Level 2 note and timing accuracy. By ear: at least 2 of 3 motifs within 3 tries each.",
+        "tr": "Geçiş hızı: her çiftte en az 20 geçiş. Eşlik: Seviye 2 akor ve zamanlama ölçütü. Teknik ve okuma: Seviye 2 nota ve zamanlama ölçütü. Kulaktan: 3 motifin en az 2'si, her biri en fazla 3 denemede."
       }
     }
   },
@@ -56,7 +56,7 @@
   "commonErrors": [
     {
       "error": { "en": "Changes counted: below the target.", "tr": "Sayılan geçiş: hedefin altında." },
-      "fix": { "en": "Redo the one-minute method from the chord changes module for that pair, then retake part 1.", "tr": "O çift için akor geçişleri modülündeki bir dakika yöntemini tekrarla, sonra 1. bölümü yeniden dene." }
+      "fix": { "en": "Redo the one-minute method from the chord changes module for that pair.", "tr": "O çift için akor geçişleri modülündeki bir dakika yöntemini tekrarla." }
     },
     {
       "error": { "en": "Correct, but late.", "tr": "Doğru, ama geç." },
@@ -68,8 +68,8 @@
     }
   ],
   "adaptation": {
-    "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
-    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla, sonra yalnız o bölümü yeniden dene."
+    "en": "For a part that did not pass, redo its module checkpoint.",
+    "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla."
   },
   "legacy": "V: guitar.journey.independent.rhythm_final",
   "minutes": 15,

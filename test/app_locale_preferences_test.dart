@@ -462,7 +462,8 @@ void main() {
     // OST-007: crash-report row title and body add 2 new pairs: 11769 + 2 = 11771; YENİ-54: 14 drill strings, 11771 + 14 = 11785; YENİ-54 two-choice sets: 15 more drill strings, 11785 + 15 = 11800.
     // OST-085 adds 2 (MembershipCopy.ageFirst and ageFirstButton, the "birth month and year first" prompt): 11800 + 2 = 11802.
     // O2-092-T1: one new pair for the five guitar level tests (no kept-parts promise): 11802 + 1 = 11803.
-    expect(appMessageIds, hasLength(11803));
+    // O2-092-T2: 19 new pairs, no part-by-part wording; the old pairs stay (pruning them needs the gate file `tools/l10n_promise_approved.v1.json`): 11803 + 19 = 11822.
+    expect(appMessageIds, hasLength(11822));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
