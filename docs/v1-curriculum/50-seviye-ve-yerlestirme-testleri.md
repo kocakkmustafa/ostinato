@@ -46,7 +46,7 @@ Sınav kurumlarının (ABRSM, RSL, Trinity, RCM) yapısından yalnız **bileşen
 | | 2 Gam | G majör 2 oktav ♩=80 sekizlik + üçlü sekans | S4 nota + zamanlama | A2+A3 |
 | | 3 Okuma | Görülmemiş 8 ölçü, 1. pozisyon, ♩=66 | S4 nota + zamanlama | A2+A3 |
 | | 4 Travis | Özgün 16 ölçü Travis + geçişler, ♩=72 | S4 nota + zamanlama | A2+A3 |
-| | 5 Parça | Kamu malı etüt (Sor/Carcassi/Giuliani seçmesi) | S4 nota + zamanlama | A2+A3 |
+| | 5 Parça | Kamu malı etüt (Sor/Carcassi seçmesi) | S4 nota + zamanlama | A2+A3 |
 | **gtr-s4-test-b** (Elektro) | 1–3 | Akustik kolla aynı (barre, gam, okuma) | — | — |
 | | 4 Bend | 6 bend (yarım + tam), ön bend 2 | Hedef ±25 c, ≥5/6 | A2+A5 |
 | | 5 Solo | Özgün 24 ölçü lead (bend, legato, 2 pozisyon), ♩=84 | S4 nota + zamanlama + bend | A2+A3+A5 |

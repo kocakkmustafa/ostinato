@@ -239,7 +239,7 @@
 | gtr-s3-m12-04 | Pattern p-i-m-i / p-i-m-i kalıbı | İkinci kalıbı çalar | G ve Em · ♩=50→60 | M | A2+A3 | KL | — |
 | gtr-s3-m12-05 | The pinch / Çimdik | Bas ve üst teli aynı anda çalar | p+a, C ve Am · ♩=60 | M | A3+A4 | KL | — |
 | gtr-s3-m12-06 | Alternating bass / Değişen bas | Başparmakla kök ve beşliyi değiştirir | C, G · ♩=60 | M | A2+A3 | KL | R: j.fingerstyle.alternating_bass |
-| gtr-s3-m12-07 | Broken-chord patterns / Arpej örüntüleri | Klasik sağ el arpejlerini çalar | Giuliani Op. 1'den seçilmiş 4 kalıp (kamu malı) · ♩=60 | M | A2+A3 | KL | R: j.fingerstyle.arpeggio |
+| gtr-s3-m12-07 | Broken-chord patterns / Arpej örüntüleri | Klasik sağ el arpejlerini çalar | Giuliani Op. 1'i örnek alan 4 kalıp · ♩=60 | M | A2+A3 | KL | R: j.fingerstyle.arpeggio |
 | gtr-s3-m12-08 | Fingerpicking through changes / Akor geçişinde parmak | Kalıbı bozmadan akor değiştirir | C–Am–Dm–G · ♩=60 | M | A2+A3 | SE | — |
 | gtr-s3-m12-09 | Melody above bass / Bas üzerinde melodi | Başparmak bası üstünde melodi çalar | Özgün 4 ölçü · ♩=60 | M | A2+A3+A4 | — | R: j.fingerstyle.melody_bass |
 | gtr-s3-m12-10 | Tone and dynamics with fingers / Parmakla ton ve dinamik | Parmakla p ve f arasında geçer | p/f 2'şer ölçü, fark ≥5 dB | M | A3 | — | — |
@@ -381,7 +381,7 @@
 | gtr-s4-m19a-08 | Slides in fingerstyle / Fingerstyle'da kaydırma | Kaydırmayla iki notayı bağlar | 4 figür, başlangıç ve hedef nota | M | A2 | — | — |
 | gtr-s4-m19a-09 | Natural harmonics / Doğal flajoleler | 12., 7. ve 5. perde flajoletlerini çalar | 18 flajolet (6 tel × 3 perde) | M | A2 | — | — |
 | gtr-s4-m19a-10 | Rest stroke and free stroke / Dayanarak ve serbest vuruş | İki vuruşu ses rengi ve gürlükle ayırır | Ö + iki vuruş arası göreli dB | M+Ö | A3 | — | — |
-| gtr-s4-m19a-11 | Giuliani right-hand studies / Giuliani sağ el etütleri | Op. 1'den arpej çalışmalarını çalar | 4 seçme arpej · ♩=60→72 | M | A2+A3 | KL | — |
+| gtr-s4-m19a-11 | Right-hand studies after Giuliani / Giuliani'yi örnek alan sağ el etütleri | Op. 1'i örnek alan arpej çalışmalarını çalar | 4 arpej · ♩=60→72 | M | A2+A3 | KL | — |
 | gtr-s4-m19a-12 | Greensleeves with thumb bass / Başparmak basıyla Greensleeves | Geleneksel ezgiyi kendi düzenlememizle çalar | 16 ölçü (Ostinato düzenlemesi) · ♩.=40 | M | A2+A3 | — | — |
 | gtr-s4-m19a-13 | Sor: a progressive lesson / Sor: aşamalı bir ders | Sor Op. 60'tan seçilmiş dersi çalar | Op. 60'tan bir ders (kamu malı) · ♩=60 | M | A2+A3 | — | — |
 | gtr-s4-m19a-14 | Drop D tuning / Drop D akort | 6. teli D2'ye indirip bas riff'i çalar | Akort ±5 c + özgün 4 ölçü · ♩=70 | M | A1+A2+A3 | — | — |
