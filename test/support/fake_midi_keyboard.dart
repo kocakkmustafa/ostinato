@@ -41,6 +41,9 @@ final class FakeMidiKeyboard implements MidiInputPort {
 
   void returnToApp() => _out?.add(const MidiInputReady());
 
+  /// The phone ends the stream without a fault.
+  void end() => _out?.close();
+
   void fail() => _out?.addError(StateError('no MIDI on this phone'));
 
   void send(int timeUs, List<int> bytes, [String id = 'kbd']) =>

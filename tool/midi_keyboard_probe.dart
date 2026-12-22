@@ -67,7 +67,28 @@ Future<int> _send(int status, int note, int value) async =>
       'bytes': Uint8List.fromList([status, note, value]),
     }))!;
 
-bool _connected() => _keyboard.sources.value.isNotEmpty;
+bool _connected() =>
+    _keyboard.sources.value.any((s) => s.name.contains('Virtual Keyboard'));
+
+/// Connected is announced before the system has opened the way: a test note is
+/// repeated until it is heard. Its events are not counted.
+Future<bool> _plays() async {
+  if (!await _until(_connected)) return false;
+  for (var i = 0; i < 40; i++) {
+    _heard.clear();
+    try {
+      await _send(0x90, 100, 1);
+      await _send(0x80, 100, 0);
+    } on PlatformException {
+      // Not open yet.
+    }
+    if (await _until(() => _heard.length == 2, seconds: 1)) {
+      _heard.clear();
+      return true;
+    }
+  }
+  return false;
+}
 
 /// Every note on has exactly one note off, with the given cause.
 bool _allReleased(MidiReleaseCause cause, int count) {
@@ -91,7 +112,7 @@ Future<void> _steps() async {
   await _virtual.invokeMethod<void>('unplug');
   _keyboard.start();
   await _virtual.invokeMethod<void>('plug');
-  _check('keyboard found', await _until(_connected));
+  _check('keyboard found', await _plays());
 
   // Order and time stamps: 1000 pairs.
   final sent = <(bool, int, int)>[];
@@ -120,7 +141,11 @@ Future<void> _steps() async {
     _heard.length == sent.length && wrong == 0,
     'heard=${_heard.length} of ${sent.length} wrong=$wrong',
   );
-  _check('time stamps kept', worst <= 100, 'largest difference $worst us');
+  _check(
+    'time stamps kept',
+    _heard.length == sent.length && worst <= 100,
+    'largest difference $worst us',
+  );
 
   // Cable pulled while a chord sounds.
   _heard.clear();
@@ -135,7 +160,7 @@ Future<void> _steps() async {
         !_connected(),
   );
   await _virtual.invokeMethod<void>('plug');
-  _check('plugged in again', await _until(_connected));
+  _check('plugged in again', await _plays());
 
   // Background and back while a chord sounds.
   _heard.clear();
@@ -157,7 +182,7 @@ Future<void> _steps() async {
       seconds: 120,
     ),
   );
-  _heard.clear();
+  _check('app back, keyboard plays', await _plays());
   await _send(0x80, 60, 0); // The late release of the chord: dropped.
   await _send(0x90, 72, 80);
   await _send(0x80, 72, 0);

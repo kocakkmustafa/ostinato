@@ -43,17 +43,24 @@ final class MidiKeyboard {
   ValueListenable<MidiKeyboardStatus> get status => _status;
   ValueListenable<List<MidiSource>> get sources => _sources;
 
+  /// There is one keyboard for the whole app and no count of its users: when
+  /// one piano screen replaces another, the old one must not [stop] what the
+  /// new one started.
   void start() {
     if (_events.isClosed || _subscription != null) return;
     _status.value = MidiKeyboardStatus.listening;
-    _subscription = _port.events.listen(_receive, onError: _fail);
+    _subscription = _port.events.listen(
+      _receive,
+      onError: (Object _, StackTrace _) => _fail(),
+      onDone: _fail,
+    );
   }
 
   /// Closes the keyboards; the note off of every held key is on its way.
   void stop() {
     _cancel();
-    _closeAll(MidiReleaseCause.stopped);
     _status.value = MidiKeyboardStatus.off;
+    _closeAll(MidiReleaseCause.stopped);
   }
 
   void dispose() {
@@ -64,14 +71,16 @@ final class MidiKeyboard {
     _sources.dispose();
   }
 
+  // The status always changes first: a listener that answers to the closing
+  // sources with start or stop then has the last word.
   void _receive(MidiInputEvent event) {
     switch (event) {
       case MidiInputReady():
-        _closeAll(MidiReleaseCause.stopped);
         _status.value = MidiKeyboardStatus.listening;
+        _closeAll(MidiReleaseCause.stopped);
       case MidiInputSuspended(:final timeUs):
-        _closeAll(MidiReleaseCause.appLeft, timeUs);
         _status.value = MidiKeyboardStatus.suspended;
+        _closeAll(MidiReleaseCause.appLeft, timeUs);
       case MidiSourceConnected(:final source):
         _close(source.id, MidiReleaseCause.sourceLost);
         _open[source.id] = _OpenSource(source, _emit);
@@ -84,10 +93,10 @@ final class MidiKeyboard {
     }
   }
 
-  void _fail(Object error, StackTrace stack) {
+  void _fail() {
     _cancel();
-    _closeAll(MidiReleaseCause.stopped);
     _status.value = MidiKeyboardStatus.unavailable;
+    _closeAll(MidiReleaseCause.stopped);
   }
 
   void _cancel() {
@@ -187,8 +196,13 @@ final class _OpenSource {
       case 0xB0 when data1 == 121:
         _pedal(channel, false, MidiReleaseCause.keyboardReset);
       // All sound off, all notes off, and the mode messages that imply it.
+      // They say nothing about the pedal: the foot may still be down.
       case 0xB0 when data1 == 120 || data1 >= 123:
-        _releaseAll(MidiReleaseCause.keyboardReset, channel: channel);
+        for (final key in _held.toList()) {
+          if (key.channel == channel) {
+            _release(key, MidiReleaseCause.keyboardReset);
+          }
+        }
     }
   }
 
@@ -218,12 +232,12 @@ final class _OpenSource {
     );
   }
 
-  void _releaseAll(MidiReleaseCause cause, {int? channel}) {
+  void _releaseAll(MidiReleaseCause cause) {
     for (final key in _held.toList()) {
-      if (channel == null || key.channel == channel) _release(key, cause);
+      _release(key, cause);
     }
-    for (final c in _pedals.toList()) {
-      if (channel == null || c == channel) _pedal(c, false, cause);
+    for (final channel in _pedals.toList()) {
+      _pedal(channel, false, cause);
     }
   }
 }

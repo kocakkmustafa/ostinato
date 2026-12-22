@@ -49,11 +49,13 @@ class MidiInputTest {
   private val system = FakeSystem()
   private val sink = Sink()
   private val queue = mutableListOf<() -> Unit>()
+  private val later = mutableListOf<() -> Unit>()
   private var nowNs = 1_000_000L
-  private val input = MidiInput(system, { queue += it }, { nowNs })
+  private val input = MidiInput(system, { ms, work -> (if (ms == 0L) queue else later) += work }, { nowNs })
   private val keys = MidiDeviceEntry(7, "Keys", listOf(0))
 
   private fun runMain() { while (queue.isNotEmpty()) queue.removeAt(0)() }
+  private fun runLater() { while (later.isNotEmpty()) later.removeAt(0)() }
   private fun play(vararg bytes: Int, at: Long = 0, device: Int = 7, output: Int = 0) =
     system.listeners.getValue(device).onBytes(output, ByteArray(bytes.size) { bytes[it].toByte() }, at)
   private fun start() {
@@ -78,12 +80,21 @@ class MidiInputTest {
     assertEquals(listOf("bytes 7:0 90 3c 50 @1000", "bytes 7:0 80 3c 00 @1000"), sink.log.drop(2))
   }
 
-  @Test fun clockOnlyIsLeftOutButActiveSensingIsNot() {
+  @Test fun clockComesFourTimesASecondAtMostTheRestAlways() {
     start()
     play(0xF8)
+    play(0xF8)
     play(0xFE)
+    play(0xF8, 0x90, 60, 80)
+    nowNs += 249_000_000
+    play(0xF8)
+    nowNs += 1_000_000
+    play(0xF8)
     runMain()
-    assertEquals(listOf("bytes 7:0 fe @1000"), sink.log.drop(2))
+    assertEquals(
+      listOf("bytes 7:0 f8 @1000", "bytes 7:0 fe @1000", "bytes 7:0 f8 90 3c 50 @1000", "bytes 7:0 f8 @251000"),
+      sink.log.drop(2),
+    )
   }
 
   @Test fun pulledCableIsReportedAfterTheLastNoteAndNothingFollows() {
@@ -150,7 +161,7 @@ class MidiInputTest {
     input.setVisible(false)
     input.onListen(null, sink)
     assertEquals(0, system.opens)
-    assertTrue(sink.log.isEmpty())
+    assertEquals(listOf("suspended @1000"), sink.log)
     input.setVisible(true)
     assertEquals(1, system.opens)
   }
@@ -185,15 +196,34 @@ class MidiInputTest {
   @Test fun deviceThatCannotBeOpenedIsLostAndMayComeBack() {
     system.openResult = { null }
     start()
+    assertEquals(listOf("ready", "connected 7:0"), sink.log)
+    runLater()
+    assertEquals(2, system.opens)
     assertEquals(listOf("ready", "connected 7:0", "lost 7:0 @1000"), sink.log)
     system.failOpen = true
     system.added!!(keys)
+    runLater()
     assertEquals("lost 7:0 @1000", sink.log.last())
     system.failOpen = false
     system.openResult = { AutoCloseable { throw java.io.IOException("gone") } }
     system.added!!(keys)
     system.removed!!(7) // A failing close is no crash.
     assertEquals("lost 7:0 @1000", sink.log.last())
+  }
+
+  @Test fun aRefusalThatPassesIsNeverSeenAndNoTryFollowsTheEnd() {
+    system.openResult = { null }
+    start()
+    system.openResult = { AutoCloseable { system.closed++ } }
+    runLater()
+    play(0x90, 60, 80)
+    runMain()
+    assertEquals(listOf("ready", "connected 7:0", "bytes 7:0 90 3c 50 @1000"), sink.log)
+    system.openResult = { null }
+    system.added!!(MidiDeviceEntry(8, "Keys", listOf(0)))
+    input.setVisible(false)
+    runLater()
+    assertEquals(3, system.opens)
   }
 
   @Test fun noMidiAndARefusingSystemAreErrorsNotCrashes() {

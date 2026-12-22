@@ -67,7 +67,7 @@ final class MidiInputTests: XCTestCase {
     }
     wait("100 messages") { self.bytes(self.ids()[0]).count >= 100 }
     XCTAssertEqual(bytes(ids()[0]), sent)
-    let times = log.filter { $0["type"] as? String == "bytes" }.compactMap { $0["timeUs"] as? Int64 }
+    let times = log.filter { $0["type"] as? String == "bytes" && $0["id"] as? String == ids()[0] }.compactMap { $0["timeUs"] as? Int64 }
     XCTAssertEqual(times.count, 100)
     for (i, time) in times.enumerated() {
       XCTAssertEqual(Double(time), (from + Double(i) * 0.005) * 1_000_000, accuracy: 100)
@@ -106,7 +106,7 @@ final class MidiInputTests: XCTestCase {
     center.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
     XCTAssertEqual(types().last, "suspended")
     let count = log.count
-    _ = keyboard.send(0x2090_3c50, at: 0)
+    XCTAssertEqual(keyboard.send(0x2090_3c50, at: 0), noErr)
     settle()
     XCTAssertEqual(log.count, count)
     center.post(name: UIApplication.willEnterForegroundNotification, object: nil)
@@ -122,7 +122,7 @@ final class MidiInputTests: XCTestCase {
     wait("connected") { self.ids().count == 1 }
     XCTAssertNil(input.onCancel(withArguments: nil))
     let count = log.count
-    _ = keyboard.send(0x2090_3c50, at: 0)
+    XCTAssertEqual(keyboard.send(0x2090_3c50, at: 0), noErr)
     center.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
     settle()
     XCTAssertEqual(log.count, count)
@@ -139,14 +139,15 @@ final class MidiInputTests: XCTestCase {
   func testOnlyKeyMessagesAreKept() {
     var list = MIDIEventList()
     var packet = MIDIEventListInit(&list, ._1_0)
-    // Clock, active sensing, system exclusive (two words that look like a note), program change, note.
-    let words: [UInt32] = [0x10f8_0000, 0x10fe_0000, 0x3006_2090, 0x2090_3c50, 0x20c1_0500, 0x2091_3c50]
+    // Padding, clock, active sensing, system exclusive (its second word looks like a note), program
+    // change, note.
+    let words: [UInt32] = [0x0000_0000, 0x10f8_0000, 0x10fe_0000, 0x3006_2090, 0x2090_3c50, 0x20c1_0500, 0x2091_3c50]
     packet = MIDIEventListAdd(&list, MemoryLayout<MIDIEventList>.size, packet, 0, words.count, words)
     let future = AVAudioTime.hostTime(forSeconds: CACurrentMediaTime() + 60)
     _ = MIDIEventListAdd(&list, MemoryLayout<MIDIEventList>.size, packet, future, 1, [0x2080_3c00])
     let before = MidiInput.nowUs()
     let messages = MidiInput.messages(in: &list)
-    XCTAssertEqual(messages.map(\.bytes), [[0xfe], [0xc1, 5], [0x91, 0x3c, 0x50], [0x80, 0x3c, 0]])
+    XCTAssertEqual(messages.map(\.bytes), [[0xf8], [0xfe], [0xf8], [0xc1, 5], [0x91, 0x3c, 0x50], [0x80, 0x3c, 0]])
     XCTAssertTrue(messages.allSatisfy { $0.timeUs >= before && $0.timeUs <= MidiInput.nowUs() })
   }
 }

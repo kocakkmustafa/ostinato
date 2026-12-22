@@ -19,12 +19,14 @@ import io.flutter.plugin.common.EventChannel
  * O2-162, and devices that other apps offer are read in debug builds only (the virtual keyboard).
  */
 class AndroidMidiSystem(context: Context, private val main: Handler) : MidiSystem {
-  private val manager: MidiManager? =
+  /** Asked for only when Dart listens. */
+  private val manager: MidiManager? by lazy {
     if (context.packageManager.hasSystemFeature(PackageManager.FEATURE_MIDI)) {
       context.getSystemService(Context.MIDI_SERVICE) as? MidiManager
     } else {
       null
     }
+  }
   private val types: Set<Int> =
     if (context.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0) {
       setOf(MidiDeviceInfo.TYPE_USB, MidiDeviceInfo.TYPE_VIRTUAL)
@@ -68,11 +70,12 @@ class AndroidMidiSystem(context: Context, private val main: Handler) : MidiSyste
     opened: (AutoCloseable?) -> Unit,
   ) {
     val info = infos().firstOrNull { it.id == device.id }
-    if (manager == null || info == null) {
+    val midiManager = manager
+    if (midiManager == null || info == null) {
       opened(null)
       return
     }
-    manager.openDevice(info, { midi: MidiDevice? -> opened(midi?.let { connect(it, device, listener) }) }, main)
+    midiManager.openDevice(info, { midi: MidiDevice? -> opened(midi?.let { connect(it, device, listener) }) }, main)
   }
 
   /** Null when no output could be opened. */
@@ -99,11 +102,13 @@ class AndroidMidiSystem(context: Context, private val main: Handler) : MidiSyste
     }
   }
 
-  private fun infos(): List<MidiDeviceInfo> = when {
-    manager == null -> emptyList()
-    Build.VERSION.SDK_INT >= 33 ->
-      manager.getDevicesForTransport(MidiManager.TRANSPORT_MIDI_BYTE_STREAM).toList()
-    else -> @Suppress("DEPRECATION") manager.devices.toList()
+  private fun infos(): List<MidiDeviceInfo> {
+    val midiManager = manager ?: return emptyList()
+    if (Build.VERSION.SDK_INT >= 33) {
+      return midiManager.getDevicesForTransport(MidiManager.TRANSPORT_MIDI_BYTE_STREAM).toList()
+    }
+    @Suppress("DEPRECATION")
+    return midiManager.devices.toList()
   }
 
   private fun entry(info: MidiDeviceInfo) = MidiDeviceEntry(
@@ -115,7 +120,7 @@ class AndroidMidiSystem(context: Context, private val main: Handler) : MidiSyste
   companion object {
     fun register(engine: FlutterEngine, context: Context): MidiInput {
       val main = Handler(Looper.getMainLooper())
-      val input = MidiInput(AndroidMidiSystem(context, main), { work -> main.post(work) })
+      val input = MidiInput(AndroidMidiSystem(context, main), { delayMs, work -> main.postDelayed(work, delayMs) })
       EventChannel(engine.dartExecutor.binaryMessenger, MidiInput.CHANNEL).setStreamHandler(input)
       return input
     }

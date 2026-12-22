@@ -80,7 +80,8 @@ void main() {
     check('data that belongs to no note is skipped', (t) async {
       fake
         ..send(10, [60, 80])
-        ..send(11, [0xF0, 1, 60, 80, 0xF7, 60, 80])
+        ..send(11, [0x90, 61, 0, 0xF0, 1, 60, 80, 0xF7, 60, 80])
+        ..send(11, [0x90, 61, 0, 0xF3, 5, 62, 80])
         ..send(12, [0xC0, 5, 0xD0, 60, 0xE0, 60, 80, 0xA0, 60, 80])
         ..send(13, [0xB0, 7, 100])
         ..press(61, 14);
@@ -228,6 +229,21 @@ void main() {
       expect(log.last, 'off 61 @30 keyboardReset');
     });
 
+    check('all notes off leaves the pedal where the foot is', (t) async {
+      fake
+        ..send(10, [0xB0, 64, 127])
+        ..press(60, 11)
+        ..send(20, [0xB0, 123, 0])
+        ..send(30, [0xB0, 64, 0]);
+      await t.pump();
+      expect(log, [
+        'pedal down @10',
+        'on 60 v80 @11',
+        'off 60 @20 keyboardReset',
+        'pedal up @30 played',
+      ]);
+    });
+
     check('controller reset lifts the pedal, keys stay down', (t) async {
       fake
         ..press(60, 10)
@@ -260,6 +276,20 @@ void main() {
       await t.pump(const Duration(milliseconds: 100));
       await t.pump();
       expect(log.last, 'off 60 @29 silent');
+    });
+
+    check('any message shows that the keyboard is alive', (t) async {
+      fake
+        ..send(5, [0xFE])
+        ..press(60, 10);
+      for (var i = 0; i < 5; i++) {
+        // In the last 100 ms before the release.
+        await t.pump(const Duration(milliseconds: 1000));
+        await t.pump(const Duration(milliseconds: 50));
+        i.isEven ? fake.send(20 + i, [0xF8]) : fake.press(62, 20 + i);
+      }
+      await t.pump();
+      expect(log.where((l) => l.startsWith('off 60')), isEmpty);
     });
 
     check('a keyboard that never reports may stay silent', (t) async {
@@ -313,6 +343,36 @@ void main() {
       expect(fake.isOpen, isFalse);
       keyboard.start();
       expect(keyboard.status.value, MidiKeyboardStatus.listening);
+      await t.pump();
+      fake
+        ..plug()
+        ..press(62, 20);
+      await t.pump();
+      expect(log.last, 'on 62 v80 @20');
+    });
+
+    check('a stream that ends is a fault too', (t) async {
+      fake
+        ..press(60, 10)
+        ..end();
+      await t.pump();
+      expect(log.last, 'off 60 @10 stopped');
+      expect(keyboard.status.value, MidiKeyboardStatus.unavailable);
+      keyboard.start();
+      await t.pump();
+      expect((fake.listens, fake.isOpen), (2, true));
+    });
+
+    check('a screen that stops when the keyboard goes has the last word', (
+      t,
+    ) async {
+      keyboard.sources.addListener(() {
+        if (keyboard.sources.value.isEmpty) keyboard.stop();
+      });
+      fake.leaveApp(20);
+      await t.pump();
+      expect(keyboard.status.value, MidiKeyboardStatus.off);
+      expect(fake.isOpen, isFalse);
     });
   });
 

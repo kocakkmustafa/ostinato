@@ -28,12 +28,14 @@ interface MidiSystem {
  */
 class MidiInput(
   private val system: MidiSystem,
-  private val onMain: (() -> Unit) -> Unit,
+  /** Runs the work on the main thread, in order, after so many milliseconds. */
+  private val onMain: (Long, () -> Unit) -> Unit,
   private val nowNs: () -> Long = System::nanoTime,
 ) : EventChannel.StreamHandler {
   private class Open(val entry: MidiDeviceEntry) {
     var handle: AutoCloseable? = null
     var live = true
+    val lastSentUs = HashMap<Int, Long>()
     fun sourceId(output: Int) = "${entry.id}:$output"
   }
 
@@ -49,7 +51,7 @@ class MidiInput(
       fail("no MIDI on this device")
       return
     }
-    if (visible) begin()
+    if (visible) begin() else send("suspended", "timeUs" to nowUs())
   }
 
   override fun onCancel(arguments: Any?) = detach()
@@ -99,30 +101,44 @@ class MidiInput(
     val item = Open(entry)
     open[entry.id] = item
     val listener = MidiSystem.Listener { output, bytes, timeNs ->
-      // Timing clock runs all the time on some keyboards and says nothing about keys.
-      if (bytes.any { it != TIMING_CLOCK }) {
-        val now = nowNs()
-        val at = if (timeNs in 1..now) timeNs else now
-        onMain {
-          if (item.live) {
-            send("bytes", "id" to item.sourceId(output), "timeUs" to at / 1000, "bytes" to bytes)
-          }
-        }
-      }
+      val now = nowNs()
+      val atUs = (if (timeNs in 1..now) timeNs else now) / 1000
+      onMain(0) { if (item.live) receive(item, output, bytes, atUs) }
     }
     // Announced before opening, so that the first bytes already have an owner.
     entry.outputs.forEach { send("connected", "id" to item.sourceId(it), "name" to entry.name) }
+    openDevice(item, listener, lastTry = false)
+  }
+
+  private fun openDevice(item: Open, listener: MidiSystem.Listener, lastTry: Boolean) {
+    // A refusal may pass, for example right after the app returns: one more try, then it is lost.
+    val refused = {
+      when {
+        !item.live -> Unit
+        lastTry -> remove(item.entry.id)
+        else -> onMain(RETRY_MS) { if (item.live) openDevice(item, listener, lastTry = true) }
+      }
+    }
     try {
-      system.open(entry, listener) { handle ->
+      system.open(item.entry, listener) { handle ->
         when {
-          handle == null -> if (item.live) remove(entry.id)
+          handle == null -> refused()
           item.live -> item.handle = handle
           else -> quietly { handle.close() } // Pulled or stopped while it was opening.
         }
       }
     } catch (e: RuntimeException) {
-      if (item.live) remove(entry.id)
+      refused()
     }
+  }
+
+  private fun receive(item: Open, output: Int, bytes: ByteArray, atUs: Long) {
+    // Timing clock says nothing about keys and may come 50 times a second. A few are enough to show
+    // that the keyboard is alive.
+    val last = item.lastSentUs[output]
+    if (last != null && atUs - last < CLOCK_EVERY_US && bytes.all { it == TIMING_CLOCK }) return
+    item.lastSentUs[output] = atUs
+    send("bytes", "id" to item.sourceId(output), "timeUs" to atUs, "bytes" to bytes)
   }
 
   private fun remove(id: Int) {
@@ -158,5 +174,7 @@ class MidiInput(
   companion object {
     const val CHANNEL = "com.yulalab.ostinato/midi_input"
     private const val TIMING_CLOCK = 0xF8.toByte()
+    private const val CLOCK_EVERY_US = 250_000L
+    private const val RETRY_MS = 500L
   }
 }

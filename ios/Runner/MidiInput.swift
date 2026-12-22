@@ -15,10 +15,15 @@ final class MidiInput: NSObject, FlutterStreamHandler {
   private struct Source {
     let endpoint: MIDIEndpointRef
     let id: String
+    var lastSentUs = Int64.min / 2
   }
 
+  /// One client for the whole process, never disposed: after an app's last client the MIDI server may
+  /// end, and then no new client can be made (MIDIServices.h, MIDIClientDispose).
+  private static var client = MIDIClientRef()
+  private static let inputs = NSHashTable<MidiInput>.weakObjects()
+
   private let includeVirtual: Bool
-  private var client = MIDIClientRef()
   private var port = MIDIPortRef()
   private var sink: FlutterEventSink?
   private var visible: Bool
@@ -45,13 +50,13 @@ final class MidiInput: NSObject, FlutterStreamHandler {
 
   deinit {
     observers.forEach { center.removeObserver($0) }
-    if client != 0 { MIDIClientDispose(client) }  // Takes the port with it.
+    if port != 0 { MIDIPortDispose(port) }
   }
 
   func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
     end()
     sink = events
-    if visible { begin() }
+    if visible { begin() } else { sink?(["type": "suspended", "timeUs": Self.nowUs()]) }
     return nil
   }
 
@@ -81,21 +86,12 @@ final class MidiInput: NSObject, FlutterStreamHandler {
   private func begin() {
     run += 1
     let current = run
-    var status = noErr
-    if client == 0 {
-      // Which thread this block runs on is not documented; the main queue decides.
-      status = MIDIClientCreateWithBlock("Ostinato" as CFString, &client) { [weak self] _ in
-        DispatchQueue.main.async { self?.scan() }
-      }
-    }
-    if status == noErr {
-      // CoreMIDI calls this block on its own high-priority thread, in order.
-      status = MIDIInputPortCreateWithProtocol(client, "Keys" as CFString, ._1_0, &port) { [weak self] list, refCon in
-        let messages = Self.messages(in: list)
-        guard !messages.isEmpty else { return }
-        let connection = Int(bitPattern: refCon)
-        DispatchQueue.main.async { self?.receive(messages, connection: connection, run: current) }
-      }
+    Self.inputs.add(self)
+    var status = openPort(run: current)
+    if status != noErr {
+      // The client may belong to a MIDI server that is gone: once more with a new one.
+      Self.client = 0
+      status = openPort(run: current)
     }
     guard status == noErr else {
       sink?(FlutterError(code: "midi_unavailable", message: "CoreMIDI \(status)", details: nil))
@@ -104,6 +100,23 @@ final class MidiInput: NSObject, FlutterStreamHandler {
     running = true
     sink?(["type": "ready"])
     scan()
+  }
+
+  private func openPort(run: Int) -> OSStatus {
+    if Self.client == 0 {
+      // Which thread this block runs on is not documented; the main queue decides.
+      let status = MIDIClientCreateWithBlock("Ostinato" as CFString, &Self.client) { _ in
+        DispatchQueue.main.async { Self.inputs.allObjects.forEach { $0.scan() } }
+      }
+      guard status == noErr else { return status }
+    }
+    // CoreMIDI calls this block on its own high-priority thread, in order.
+    return MIDIInputPortCreateWithProtocol(Self.client, "Keys" as CFString, ._1_0, &port) { [weak self] list, refCon in
+      let messages = Self.messages(in: list)
+      guard !messages.isEmpty else { return }
+      let connection = Int(bitPattern: refCon)
+      DispatchQueue.main.async { self?.receive(messages, connection: connection, run: run) }
+    }
   }
 
   private func end() {
@@ -139,8 +152,11 @@ final class MidiInput: NSObject, FlutterStreamHandler {
 
   private func receive(_ messages: [Message], connection: Int, run: Int) {
     let id = String(connection)
-    guard run == self.run, sources.contains(where: { $0.id == id }) else { return }
+    guard run == self.run, let index = sources.firstIndex(where: { $0.id == id }) else { return }
     for message in messages {
+      // Timing clock may come 50 times a second; a few are enough to show that the keyboard is alive.
+      if message.bytes == [Self.alive], message.timeUs - sources[index].lastSentUs < 250_000 { continue }
+      sources[index].lastSentUs = message.timeUs
       sink?(["type": "bytes", "id": id, "timeUs": message.timeUs,
              "bytes": FlutterStandardTypedData(bytes: Data(message.bytes))])
     }
@@ -165,8 +181,11 @@ final class MidiInput: NSObject, FlutterStreamHandler {
     let bytes: [UInt8]
   }
 
-  /// Channel messages, "active sensing" and "system reset" as MIDI 1.0 bytes; the rest says nothing
-  /// about keys and is left out.
+  /// Timing clock. Stands here for every message that says nothing about keys.
+  private static let alive: UInt8 = 0xF8
+
+  /// Channel messages, "active sensing" and "system reset" as MIDI 1.0 bytes. Of the rest only the
+  /// fact that the keyboard said something is kept.
   static func messages(in list: UnsafePointer<MIDIEventList>) -> [Message] {
     let now = nowUs()
     var found: [Message] = []
@@ -197,13 +216,15 @@ final class MidiInput: NSObject, FlutterStreamHandler {
   private static func midi1Bytes(_ word: UInt32) -> [UInt8]? {
     let status = UInt8(truncatingIfNeeded: word >> 16)
     switch word >> 28 {
+    case 0x0:
+      return nil  // Not from the keyboard: padding and the system's own times.
     case 0x1:
-      return status == 0xFE || status == 0xFF ? [status] : nil
+      return [status == 0xFE || status == 0xFF ? status : alive]
     case 0x2:
       let data = [UInt8(truncatingIfNeeded: word >> 8), UInt8(truncatingIfNeeded: word)]
       return [status] + (0xC0..<0xE0 ~= status ? data.prefix(1) : data[...])
     default:
-      return nil
+      return [alive]
     }
   }
 
