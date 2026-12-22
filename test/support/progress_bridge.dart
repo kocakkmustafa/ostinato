@@ -78,7 +78,7 @@ ProgressRecord progressRecordOf({
           ),
     parts: [
       for (final p in parts.values)
-        ProgressPart(
+        ProgressTestSection(
           index: p.index,
           passed: p.passed,
           at: p.at.millisecondsSinceEpoch,

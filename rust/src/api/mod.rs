@@ -116,7 +116,7 @@ pub struct ProgressRecord {
     pub completed: Option<ProgressPass>,
     pub check: Option<ProgressCheck>,
     /// Sınav bölümleri; sıra başına en çok bir sonuç.
-    pub parts: Vec<ProgressPart>,
+    pub parts: Vec<ProgressTestSection>,
 }
 
 /// Bir cihazın kendi sayacı.
@@ -157,7 +157,7 @@ pub struct ProgressCheck {
 
 /// Dart `TestSectionResult`.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ProgressPart {
+pub struct ProgressTestSection {
     pub index: i64,
     pub passed: bool,
     pub at: i64,

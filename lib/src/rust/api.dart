@@ -217,35 +217,6 @@ class ProgressLedger {
           records == other.records;
 }
 
-/// Dart `TestSectionResult`.
-class ProgressPart {
-  final PlatformInt64 index;
-  final bool passed;
-  final PlatformInt64 at;
-  final PlatformInt64? criteria;
-
-  const ProgressPart({
-    required this.index,
-    required this.passed,
-    required this.at,
-    this.criteria,
-  });
-
-  @override
-  int get hashCode =>
-      index.hashCode ^ passed.hashCode ^ at.hashCode ^ criteria.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProgressPart &&
-          runtimeType == other.runtimeType &&
-          index == other.index &&
-          passed == other.passed &&
-          at == other.at &&
-          criteria == other.criteria;
-}
-
 /// Bir geçiş; `criteria` yoksa sürümlerden önce.
 class ProgressPass {
   final PlatformInt64 at;
@@ -307,7 +278,7 @@ class ProgressRecord {
   final ProgressCheck? check;
 
   /// Sınav bölümleri; sıra başına en çok bir sonuç.
-  final List<ProgressPart> parts;
+  final List<ProgressTestSection> parts;
 
   const ProgressRecord({
     required this.format,
@@ -374,6 +345,35 @@ class ProgressRecord {
           completed == other.completed &&
           check == other.check &&
           parts == other.parts;
+}
+
+/// Dart `TestSectionResult`.
+class ProgressTestSection {
+  final PlatformInt64 index;
+  final bool passed;
+  final PlatformInt64 at;
+  final PlatformInt64? criteria;
+
+  const ProgressTestSection({
+    required this.index,
+    required this.passed,
+    required this.at,
+    this.criteria,
+  });
+
+  @override
+  int get hashCode =>
+      index.hashCode ^ passed.hashCode ^ at.hashCode ^ criteria.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProgressTestSection &&
+          runtimeType == other.runtimeType &&
+          index == other.index &&
+          passed == other.passed &&
+          at == other.at &&
+          criteria == other.criteria;
 }
 
 /// Bir kartın değerlendirme geçmişinden bir adım (OST-080 dilim 2).

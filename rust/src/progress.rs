@@ -6,7 +6,7 @@ use std::collections::BTreeMap;
 
 use crate::api::{
     ProgressAttempt, ProgressCheck, ProgressDeviceRuns, ProgressError, ProgressErrorKind,
-    ProgressLedger, ProgressPart, ProgressPass, ProgressRecord,
+    ProgressLedger, ProgressPass, ProgressRecord, ProgressTestSection,
 };
 use crate::sync::{Attempt, Check, Entry, Ledger, Part, Pass, Payload};
 
@@ -198,7 +198,7 @@ fn record(e: &Entry) -> Checked<ProgressRecord> {
         completed: p.completed.map(pass),
         check: p.check.map(check_record).transpose()?,
         parts: (p.parts.iter())
-            .map(|(&index, part)| ProgressPart {
+            .map(|(&index, part)| ProgressTestSection {
                 index: index.into(),
                 passed: part.passed,
                 at: part.at,
@@ -259,7 +259,7 @@ fn check_record(c: Check) -> Checked<ProgressCheck> {
     })
 }
 
-fn part(p: &ProgressPart) -> Checked<(u32, Part)> {
+fn part(p: &ProgressTestSection) -> Checked<(u32, Part)> {
     let field = "parts";
     let part = Part {
         passed: p.passed,
@@ -384,7 +384,7 @@ mod tests {
                 at: NOW,
                 criteria: Some(1),
             }),
-            parts: vec![ProgressPart {
+            parts: vec![ProgressTestSection {
                 index: 2,
                 passed: true,
                 at: NOW,

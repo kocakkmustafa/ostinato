@@ -253,18 +253,6 @@ impl SseDecode for Vec<crate::api::ProgressDeviceRuns> {
     }
 }
 
-impl SseDecode for Vec<crate::api::ProgressPart> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::ProgressPart>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
 impl SseDecode for Vec<crate::api::ProgressRecord> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -272,6 +260,18 @@ impl SseDecode for Vec<crate::api::ProgressRecord> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<crate::api::ProgressRecord>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::ProgressTestSection> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::ProgressTestSection>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -431,22 +431,6 @@ impl SseDecode for crate::api::ProgressLedger {
     }
 }
 
-impl SseDecode for crate::api::ProgressPart {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_index = <i64>::sse_decode(deserializer);
-        let mut var_passed = <bool>::sse_decode(deserializer);
-        let mut var_at = <i64>::sse_decode(deserializer);
-        let mut var_criteria = <Option<i64>>::sse_decode(deserializer);
-        return crate::api::ProgressPart {
-            index: var_index,
-            passed: var_passed,
-            at: var_at,
-            criteria: var_criteria,
-        };
-    }
-}
-
 impl SseDecode for crate::api::ProgressPass {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -481,7 +465,7 @@ impl SseDecode for crate::api::ProgressRecord {
         let mut var_passed = <Option<crate::api::ProgressPass>>::sse_decode(deserializer);
         let mut var_completed = <Option<crate::api::ProgressPass>>::sse_decode(deserializer);
         let mut var_check = <Option<crate::api::ProgressCheck>>::sse_decode(deserializer);
-        let mut var_parts = <Vec<crate::api::ProgressPart>>::sse_decode(deserializer);
+        let mut var_parts = <Vec<crate::api::ProgressTestSection>>::sse_decode(deserializer);
         return crate::api::ProgressRecord {
             format: var_format,
             course_id: var_courseId,
@@ -501,6 +485,22 @@ impl SseDecode for crate::api::ProgressRecord {
             completed: var_completed,
             check: var_check,
             parts: var_parts,
+        };
+    }
+}
+
+impl SseDecode for crate::api::ProgressTestSection {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_index = <i64>::sse_decode(deserializer);
+        let mut var_passed = <bool>::sse_decode(deserializer);
+        let mut var_at = <i64>::sse_decode(deserializer);
+        let mut var_criteria = <Option<i64>>::sse_decode(deserializer);
+        return crate::api::ProgressTestSection {
+            index: var_index,
+            passed: var_passed,
+            at: var_at,
+            criteria: var_criteria,
         };
     }
 }
@@ -692,24 +692,6 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::ProgressLedger> for crate::ap
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::ProgressPart {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.index.into_into_dart().into_dart(),
-            self.passed.into_into_dart().into_dart(),
-            self.at.into_into_dart().into_dart(),
-            self.criteria.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::ProgressPart {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::ProgressPart> for crate::api::ProgressPart {
-    fn into_into_dart(self) -> crate::api::ProgressPart {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::ProgressPass {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -755,6 +737,29 @@ impl flutter_rust_bridge::IntoDart for crate::api::ProgressRecord {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::ProgressRecord {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::ProgressRecord> for crate::api::ProgressRecord {
     fn into_into_dart(self) -> crate::api::ProgressRecord {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::ProgressTestSection {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.index.into_into_dart().into_dart(),
+            self.passed.into_into_dart().into_dart(),
+            self.at.into_into_dart().into_dart(),
+            self.criteria.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::ProgressTestSection
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::ProgressTestSection>
+    for crate::api::ProgressTestSection
+{
+    fn into_into_dart(self) -> crate::api::ProgressTestSection {
         self
     }
 }
@@ -858,22 +863,22 @@ impl SseEncode for Vec<crate::api::ProgressDeviceRuns> {
     }
 }
 
-impl SseEncode for Vec<crate::api::ProgressPart> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::ProgressPart>::sse_encode(item, serializer);
-        }
-    }
-}
-
 impl SseEncode for Vec<crate::api::ProgressRecord> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::ProgressRecord>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::ProgressTestSection> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::ProgressTestSection>::sse_encode(item, serializer);
         }
     }
 }
@@ -1002,16 +1007,6 @@ impl SseEncode for crate::api::ProgressLedger {
     }
 }
 
-impl SseEncode for crate::api::ProgressPart {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i64>::sse_encode(self.index, serializer);
-        <bool>::sse_encode(self.passed, serializer);
-        <i64>::sse_encode(self.at, serializer);
-        <Option<i64>>::sse_encode(self.criteria, serializer);
-    }
-}
-
 impl SseEncode for crate::api::ProgressPass {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1041,7 +1036,17 @@ impl SseEncode for crate::api::ProgressRecord {
         <Option<crate::api::ProgressPass>>::sse_encode(self.passed, serializer);
         <Option<crate::api::ProgressPass>>::sse_encode(self.completed, serializer);
         <Option<crate::api::ProgressCheck>>::sse_encode(self.check, serializer);
-        <Vec<crate::api::ProgressPart>>::sse_encode(self.parts, serializer);
+        <Vec<crate::api::ProgressTestSection>>::sse_encode(self.parts, serializer);
+    }
+}
+
+impl SseEncode for crate::api::ProgressTestSection {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.index, serializer);
+        <bool>::sse_encode(self.passed, serializer);
+        <i64>::sse_encode(self.at, serializer);
+        <Option<i64>>::sse_encode(self.criteria, serializer);
     }
 }
 

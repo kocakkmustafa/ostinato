@@ -317,15 +317,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<ProgressPart> dco_decode_list_progress_part(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return (raw as List<dynamic>).map(dco_decode_progress_part).toList();
-  }
-
-  @protected
   List<ProgressRecord> dco_decode_list_progress_record(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_progress_record).toList();
+  }
+
+  @protected
+  List<ProgressTestSection> dco_decode_list_progress_test_section(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_progress_test_section)
+        .toList();
   }
 
   @protected
@@ -438,20 +440,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  ProgressPart dco_decode_progress_part(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
-    return ProgressPart(
-      index: dco_decode_i_64(arr[0]),
-      passed: dco_decode_bool(arr[1]),
-      at: dco_decode_i_64(arr[2]),
-      criteria: dco_decode_opt_box_autoadd_i_64(arr[3]),
-    );
-  }
-
-  @protected
   ProgressPass dco_decode_progress_pass(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -488,7 +476,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       passed: dco_decode_opt_box_autoadd_progress_pass(arr[14]),
       completed: dco_decode_opt_box_autoadd_progress_pass(arr[15]),
       check: dco_decode_opt_box_autoadd_progress_check(arr[16]),
-      parts: dco_decode_list_progress_part(arr[17]),
+      parts: dco_decode_list_progress_test_section(arr[17]),
+    );
+  }
+
+  @protected
+  ProgressTestSection dco_decode_progress_test_section(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return ProgressTestSection(
+      index: dco_decode_i_64(arr[0]),
+      passed: dco_decode_bool(arr[1]),
+      at: dco_decode_i_64(arr[2]),
+      criteria: dco_decode_opt_box_autoadd_i_64(arr[3]),
     );
   }
 
@@ -641,20 +643,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<ProgressPart> sse_decode_list_progress_part(
-    SseDeserializer deserializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-
-    var len_ = sse_decode_i_32(deserializer);
-    var ans_ = <ProgressPart>[];
-    for (var idx_ = 0; idx_ < len_; ++idx_) {
-      ans_.add(sse_decode_progress_part(deserializer));
-    }
-    return ans_;
-  }
-
-  @protected
   List<ProgressRecord> sse_decode_list_progress_record(
     SseDeserializer deserializer,
   ) {
@@ -664,6 +652,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <ProgressRecord>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_progress_record(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ProgressTestSection> sse_decode_list_progress_test_section(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ProgressTestSection>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_progress_test_section(deserializer));
     }
     return ans_;
   }
@@ -816,21 +818,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  ProgressPart sse_decode_progress_part(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    var var_index = sse_decode_i_64(deserializer);
-    var var_passed = sse_decode_bool(deserializer);
-    var var_at = sse_decode_i_64(deserializer);
-    var var_criteria = sse_decode_opt_box_autoadd_i_64(deserializer);
-    return ProgressPart(
-      index: var_index,
-      passed: var_passed,
-      at: var_at,
-      criteria: var_criteria,
-    );
-  }
-
-  @protected
   ProgressPass sse_decode_progress_pass(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_at = sse_decode_i_64(deserializer);
@@ -859,7 +846,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_passed = sse_decode_opt_box_autoadd_progress_pass(deserializer);
     var var_completed = sse_decode_opt_box_autoadd_progress_pass(deserializer);
     var var_check = sse_decode_opt_box_autoadd_progress_check(deserializer);
-    var var_parts = sse_decode_list_progress_part(deserializer);
+    var var_parts = sse_decode_list_progress_test_section(deserializer);
     return ProgressRecord(
       format: var_format,
       courseId: var_courseId,
@@ -879,6 +866,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       completed: var_completed,
       check: var_check,
       parts: var_parts,
+    );
+  }
+
+  @protected
+  ProgressTestSection sse_decode_progress_test_section(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_index = sse_decode_i_64(deserializer);
+    var var_passed = sse_decode_bool(deserializer);
+    var var_at = sse_decode_i_64(deserializer);
+    var var_criteria = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return ProgressTestSection(
+      index: var_index,
+      passed: var_passed,
+      at: var_at,
+      criteria: var_criteria,
     );
   }
 
@@ -1033,18 +1037,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_progress_part(
-    List<ProgressPart> self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    for (final item in self) {
-      sse_encode_progress_part(item, serializer);
-    }
-  }
-
-  @protected
   void sse_encode_list_progress_record(
     List<ProgressRecord> self,
     SseSerializer serializer,
@@ -1053,6 +1045,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_progress_record(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_progress_test_section(
+    List<ProgressTestSection> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_progress_test_section(item, serializer);
     }
   }
 
@@ -1191,15 +1195,6 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_progress_part(ProgressPart self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_64(self.index, serializer);
-    sse_encode_bool(self.passed, serializer);
-    sse_encode_i_64(self.at, serializer);
-    sse_encode_opt_box_autoadd_i_64(self.criteria, serializer);
-  }
-
-  @protected
   void sse_encode_progress_pass(ProgressPass self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_64(self.at, serializer);
@@ -1230,7 +1225,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_box_autoadd_progress_pass(self.passed, serializer);
     sse_encode_opt_box_autoadd_progress_pass(self.completed, serializer);
     sse_encode_opt_box_autoadd_progress_check(self.check, serializer);
-    sse_encode_list_progress_part(self.parts, serializer);
+    sse_encode_list_progress_test_section(self.parts, serializer);
+  }
+
+  @protected
+  void sse_encode_progress_test_section(
+    ProgressTestSection self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.index, serializer);
+    sse_encode_bool(self.passed, serializer);
+    sse_encode_i_64(self.at, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.criteria, serializer);
   }
 
   @protected

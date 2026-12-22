@@ -63,10 +63,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<ProgressDeviceRuns> dco_decode_list_progress_device_runs(dynamic raw);
 
   @protected
-  List<ProgressPart> dco_decode_list_progress_part(dynamic raw);
+  List<ProgressRecord> dco_decode_list_progress_record(dynamic raw);
 
   @protected
-  List<ProgressRecord> dco_decode_list_progress_record(dynamic raw);
+  List<ProgressTestSection> dco_decode_list_progress_test_section(dynamic raw);
 
   @protected
   List<SrsReview> dco_decode_list_srs_review(dynamic raw);
@@ -105,13 +105,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ProgressLedger dco_decode_progress_ledger(dynamic raw);
 
   @protected
-  ProgressPart dco_decode_progress_part(dynamic raw);
-
-  @protected
   ProgressPass dco_decode_progress_pass(dynamic raw);
 
   @protected
   ProgressRecord dco_decode_progress_record(dynamic raw);
+
+  @protected
+  ProgressTestSection dco_decode_progress_test_section(dynamic raw);
 
   @protected
   SrsReview dco_decode_srs_review(dynamic raw);
@@ -180,12 +180,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  List<ProgressPart> sse_decode_list_progress_part(
+  List<ProgressRecord> sse_decode_list_progress_record(
     SseDeserializer deserializer,
   );
 
   @protected
-  List<ProgressRecord> sse_decode_list_progress_record(
+  List<ProgressTestSection> sse_decode_list_progress_test_section(
     SseDeserializer deserializer,
   );
 
@@ -236,13 +236,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ProgressLedger sse_decode_progress_ledger(SseDeserializer deserializer);
 
   @protected
-  ProgressPart sse_decode_progress_part(SseDeserializer deserializer);
-
-  @protected
   ProgressPass sse_decode_progress_pass(SseDeserializer deserializer);
 
   @protected
   ProgressRecord sse_decode_progress_record(SseDeserializer deserializer);
+
+  @protected
+  ProgressTestSection sse_decode_progress_test_section(
+    SseDeserializer deserializer,
+  );
 
   @protected
   SrsReview sse_decode_srs_review(SseDeserializer deserializer);
@@ -323,14 +325,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_list_progress_part(
-    List<ProgressPart> self,
+  void sse_encode_list_progress_record(
+    List<ProgressRecord> self,
     SseSerializer serializer,
   );
 
   @protected
-  void sse_encode_list_progress_record(
-    List<ProgressRecord> self,
+  void sse_encode_list_progress_test_section(
+    List<ProgressTestSection> self,
     SseSerializer serializer,
   );
 
@@ -398,14 +400,17 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
-  void sse_encode_progress_part(ProgressPart self, SseSerializer serializer);
-
-  @protected
   void sse_encode_progress_pass(ProgressPass self, SseSerializer serializer);
 
   @protected
   void sse_encode_progress_record(
     ProgressRecord self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_progress_test_section(
+    ProgressTestSection self,
     SseSerializer serializer,
   );
 
