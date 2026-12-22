@@ -110,7 +110,6 @@ void main() {
     String? account,
     String? checksAccount,
     V1LessonChecks? checks,
-    V1Lesson? test,
   }) async {
     t.view.physicalSize = const Size(900, 3000);
     t.view.devicePixelRatio = 1;
@@ -119,7 +118,7 @@ void main() {
     await t.pumpWidget(
       practiceHost(
         TestFlowScreen(
-          lesson: test ?? lesson,
+          lesson: lesson,
           store: TestFlowStore(
             directoryProvider: root,
             accountUserId: account,
@@ -138,7 +137,7 @@ void main() {
     await pumpUntilTrue(t, () => until.evaluate().isNotEmpty, 'the view');
   }
 
-  final passedView = find.byKey(const Key('test-flow-result'));
+  final partsView = find.byKey(const Key('test-flow-result'));
   final toDoView = find.byKey(const Key('test-flow-continue'));
   final told = find.text(_told);
 
@@ -172,7 +171,7 @@ void main() {
       _u1,
     ).writeAsStringSync(checksText(_otherLesson, V1CheckEvidence.selfReport));
     final partsBefore = partsFile(_u1).readAsStringSync();
-    await open(t, passedView, account: _u1);
+    await open(t, partsView, account: _u1);
 
     final checks = stored(_u1);
     expect(checks.keys, unorderedEquals([_otherLesson, lesson.id]));
@@ -187,13 +186,13 @@ void main() {
 
     // Opened again: the file is not written a second time.
     checksFile(_u1).setLastModifiedSync(DateTime(2020));
-    await open(t, passedView, account: _u1);
+    await open(t, partsView, account: _u1);
     expect(checksFile(_u1).lastModifiedSync(), DateTime(2020));
   });
 
   testWidgets('no checks file at all: written', (t) async {
     allPassed();
-    await open(t, passedView);
+    await open(t, partsView);
     expect(stored().keys, [lesson.id]);
   });
 
@@ -202,7 +201,7 @@ void main() {
   ) async {
     allPassed();
     checksFile().writeAsStringSync('');
-    await open(t, passedView);
+    await open(t, partsView);
     expect(stored().keys, [lesson.id]);
   });
 
@@ -215,7 +214,7 @@ void main() {
     ) async {
       allPassed();
       checksFile().writeAsStringSync(checksText(lesson.id, weaker));
-      await open(t, passedView);
+      await open(t, partsView);
       expect(stored()[lesson.id]!.evidence, V1CheckEvidence.testPass);
     });
   }
@@ -229,7 +228,7 @@ void main() {
     ).gateClear(catalog.lesson(lesson.id)!);
     expect(clear(), V1GateClear.none);
     allPassed();
-    await open(t, passedView);
+    await open(t, partsView);
     expect(clear(), V1GateClear.measured);
   });
 
@@ -251,7 +250,7 @@ void main() {
       });
     }
 
-    testWidgets('the test has no required part', (t) async {
+    test('a test without a required part cannot be loaded', () {
       final json =
           jsonDecode(File('content/v1/ear/ear-s1-test.json').readAsStringSync())
               as Map<String, dynamic>;
@@ -259,10 +258,7 @@ void main() {
       for (final s in practice['sections'] as List<dynamic>) {
         (s as Map<String, dynamic>)['required'] = false;
       }
-      allPassed();
-      await open(t, passedView, test: V1Lesson.fromJson(json));
-      expect(checksFile().existsSync(), isFalse);
-      expect(told, findsNothing);
+      expect(() => V1Lesson.fromJson(json), throwsFormatException);
     });
 
     testWidgets('the parts belong to another test', (t) async {
@@ -281,7 +277,7 @@ void main() {
     testWidgets('parts of one account, checks of another', (t) async {
       allPassed(account: _u1);
       allPassed(account: _u2);
-      await open(t, passedView, account: _u1, checksAccount: _u2);
+      await open(t, partsView, account: _u1, checksAccount: _u2);
       expect(checksFile(_u1).existsSync(), isFalse);
       expect(checksFile(_u2).existsSync(), isFalse);
     });
@@ -289,7 +285,7 @@ void main() {
     testWidgets('checks that do not say whose they are', (t) async {
       allPassed();
       final checks = _FakeChecks();
-      await open(t, passedView, checks: checks);
+      await open(t, partsView, checks: checks);
       expect(checks.recorded, isEmpty);
     });
   });
@@ -311,7 +307,7 @@ void main() {
         schema: 99,
       );
       checksFile().writeAsStringSync(text);
-      await open(t, passedView);
+      await open(t, partsView);
       expect(checksFile().readAsStringSync(), text);
       expect(told, findsNothing);
     });
@@ -332,7 +328,7 @@ void main() {
       allPassed();
       checksFile().writeAsStringSync('{');
       for (var opening = 1; opening <= 2; opening++) {
-        await open(t, passedView);
+        await open(t, partsView);
         expect(checksFile().existsSync(), isFalse, reason: 'opening $opening');
       }
       final copy = File('${checksFile().path}.corrupt-2026-12-22');
@@ -349,7 +345,7 @@ void main() {
       File('${checksFile().path}.corrupt-2026-11-02-2').writeAsStringSync('{');
       final text = checksText(_otherLesson, V1CheckEvidence.selfReport);
       checksFile().writeAsStringSync(text);
-      await open(t, passedView);
+      await open(t, partsView);
       expect(checksFile().readAsStringSync(), text);
     });
 
@@ -360,7 +356,7 @@ void main() {
       for (final other in [partsFile(_u1), checksFile()]) {
         File('${other.path}.corrupt-2026-11-02').writeAsStringSync('{');
       }
-      await open(t, passedView, account: _u1);
+      await open(t, partsView, account: _u1);
       expect(stored(_u1).keys, [lesson.id]);
     });
 
@@ -371,7 +367,7 @@ void main() {
       final text = checksText(_otherLesson, V1CheckEvidence.selfReport);
       checksFile().writeAsStringSync(text);
       Process.runSync('chmod', ['000', checksFile().path]);
-      await open(t, passedView);
+      await open(t, partsView);
       expect(told, findsNothing);
       Process.runSync('chmod', ['600', checksFile().path]);
       expect(checksFile().readAsStringSync(), text);
@@ -384,7 +380,7 @@ void main() {
         t,
       ) async {
         allPassed();
-        if (kept) await open(t, passedView);
+        if (kept) await open(t, partsView);
         await reset(t, root);
         await open(t, toDoView);
         expect(stored(), isEmpty);
@@ -410,7 +406,7 @@ void main() {
           throwsA(isA<FileSystemException>()),
         );
         final passWasDeleted = !checksFile().existsSync();
-        await open(t, partsFile().existsSync() ? passedView : toDoView);
+        await open(t, partsFile().existsSync() ? partsView : toDoView);
         if (passWasDeleted) expect(checksFile().existsSync(), isFalse);
       });
     }
@@ -428,7 +424,7 @@ void main() {
       final block = blockWrites();
       await open(t, told);
       expect(find.byKey(const Key('test-flow-save-error')), findsOneWidget);
-      expect(passedView, findsNothing);
+      expect(partsView, findsNothing);
       expect(t.takeException(), isNull);
 
       // Still full: still told.
@@ -440,7 +436,7 @@ void main() {
 
       block.deleteSync();
       await t.tap(find.byKey(_retry));
-      await pumpUntilTrue(t, () => passedView.evaluate().isNotEmpty, 'passed');
+      await pumpUntilTrue(t, () => partsView.evaluate().isNotEmpty, 'passed');
       expect(told, findsNothing);
       expect(stored().keys, [lesson.id]);
     });
