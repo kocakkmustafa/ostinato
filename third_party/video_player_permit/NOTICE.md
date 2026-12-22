@@ -87,3 +87,38 @@ dispose path fails closed on a null surface on purpose.
 `never(... any())` also matched the null handler of the cleanup's unbind; it is
 now `never(... notNull())` plus a positive `isNull()` check. Both files now
 differ from `UPSTREAM-SHA256.json` intentionally.
+
+## Package tests run by hand · 2026-12-22 (O2-016-T1)
+
+No CI job runs these. Unchanged upstream copies are green with the same local
+tools (Dart 225 passed, 1 skipped), so every red test in the fork came from our
+patch: 18 in `video_player_android`, 13 in `video_player_avfoundation`, and the
+two controller test files of `video_player`, which did not compile. In the
+simulator, eighteen Swift tests of `video_player_avfoundation` were red with
+the permit refusal (the upstream Swift tests were not run).
+
+- The Dart tests now state the permit contract: a refused call throws and
+  reaches no native API; a permitted call keeps its upstream assertions, except
+  two retry tests: a failed controller now needs a new one. No test was removed
+  or skipped. New tests cover our own rules, among them the new
+  file `video_player_platform_interface-6.9.0/test/video_permit_test.dart`.
+  Breaking the Dart patch one line at a time (50 variants) turned the tests red
+  every time.
+- The iOS tests of players without a texture use the permitted path with a local
+  file. Texture players are refused by our plugin, so their tests build the
+  player class directly.
+- One product fix in `video_player-2.11.1/lib/video_player.dart`: `VideoPlayer`
+  read a private member of its controller and crashed with a controller that
+  only implements `VideoPlayerController`. The platform that opened a player is
+  now kept beside the class.
+
+How to run. Dart: copy the four folders out of the repository, give each a
+`pubspec_overrides.yaml` that points to its patched siblings, then
+`flutter pub get`, `flutter analyze` and `flutter test` in each. Android: in
+`android/`, `./gradlew :video_player_android:testDebugUnitTest` (130 tests, 39
+of them ours). iOS: in a copy of `video_player_avfoundation-2.12.0/example`
+next to the patched platform interface, scheme `Runner`, test target
+`RunnerTests` on a simulator (92 tests, 47 of them ours). Result:
+91 passed, 1 disabled by upstream as flaky.
+The edited test files and `video_player.dart` differ from
+`UPSTREAM-SHA256.json` intentionally.
