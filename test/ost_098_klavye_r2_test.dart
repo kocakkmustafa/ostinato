@@ -30,6 +30,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import 'support/slow_disk.dart' show settleLayerLoads, settleStageLoad, waitFor;
 import 'support/practice_host.dart';
+import 'support/stage_root.dart';
 import 'support/ux_05f_rig.dart';
 
 const _tab = LogicalKeyboardKey.tab;
@@ -557,6 +558,7 @@ void main() {
         await _press(t, key);
         await _settle(t);
         expect(_onboardingStore.first.markCalls, 1);
+        await settleStageRoot(t);
         await _cleanup(t);
       });
     }

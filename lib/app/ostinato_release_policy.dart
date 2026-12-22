@@ -92,21 +92,6 @@ const bool ostinatoFirstThreeMinutesOpen = bool.fromEnvironment(
   'OSTINATO_DEVDAY_FIRST_MINUTES',
 );
 
-/// OST-UX-05b (founder master instruction 2026-11-09, ADR-UX-001): the
-/// stage shell. While true the root after the welcome pages is the stage
-/// (the lesson the learner continues, one "Play", three handles, an opaque
-/// tool shelf) instead of the library. Closed by default: while false the
-/// root is the library exactly as before. Nothing is stored by the shell, so
-/// rollback is leaving this false (or reverting the PR).
-///
-/// Device-day define: `bool.fromEnvironment('OSTINATO_DEVDAY_STAGE_HOME')`,
-/// default false. Only a device-day profile build may pass
-/// --dart-define=OSTINATO_DEVDAY_STAGE_HOME=true;
-/// store/release builds never pass it; main default is false.
-const bool ostinatoStageHomeEnabled = bool.fromEnvironment(
-  'OSTINATO_DEVDAY_STAGE_HOME',
-);
-
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",
 /// 2026-11-15/16): under-13 children enter through parental approval instead
 /// of the permanent age block. While false (default) the under-13 result is

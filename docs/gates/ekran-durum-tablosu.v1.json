@@ -17,8 +17,8 @@
   },
   "LibraryScreen": {
    "dosya": "lib/app/screens/library_screen.dart",
-   "tür": "kök",
-   "yol": "Library",
+   "tür": "menü",
+   "yol": "StageHome > Library",
    "boş": "YOK — ekran listesi yok; ders yoksa yalnız kart satırı düz metne döner",
    "hata": "lib/app/screens/library_screen.dart «Lessons could not be loaded.» kart satırında görünür hata + «Yeniden dene» düğmesi (YENİ-32a)",
    "yükleniyor": "lib/app/screens/library_screen.dart «snap.connectionState == ConnectionState.done» yalnız kart satırı (ekran değil) bitene dek düz metin",
@@ -28,10 +28,19 @@
    "dosya": "lib/app/stage/stage_home_screen.dart",
    "tür": "kök",
    "yol": "StageHome",
-   "boş": "lib/app/stage/stage_home_screen.dart «empty: true)» boş iskelet",
-   "hata": "lib/app/stage/stage_home_screen.dart «_skeleton(context, failed: true)» yükleme hatası iskeleti",
-   "yükleniyor": "lib/app/stage/stage_home_screen.dart «_skeleton(context, failed: false)» bekleme iskeleti",
+   "boş": "lib/app/stage/stage_home_screen.dart «empty: load != null» boş iskelet",
+   "hata": "lib/app/stage/stage_home_screen.dart «failed: !loading && load == null» yükleme hatası iskeleti",
+   "yükleniyor": "lib/app/stage/stage_home_screen.dart «final loading =» bekleme iskeleti",
    "çevrimdışı": "lib/app/stage/stage_home_screen.dart «hasPaidAccess» ekran yerel; hesap/üyelik denetimi ağa çıkar, çevrimdışı durumu o akışta (ostinato_membership_page.dart storeConnectionFailed)"
+  },
+  "StageIntroScreen": {
+   "dosya": "lib/app/stage/stage_intro_screen.dart",
+   "tür": "kök",
+   "yol": "StageIntro",
+   "boş": "YOK — sabit metin, liste yok",
+   "hata": "YOK — okuma/yazma yapmaz; işaret yazılamazsa sahne yine açılır (lib/main.dart)",
+   "yükleniyor": "YOK — senkron çizilir",
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
   "FirstThreeMinutesScreen": {
    "dosya": "lib/app/first_minutes/first_three_minutes_screen.dart",
@@ -45,7 +54,7 @@
   "SettingsScreen": {
    "dosya": "lib/app/screens/settings_screen.dart",
    "tür": "menü",
-   "yol": "Library > Settings",
+   "yol": "StageHome > Settings",
    "boş": "YOK — ayar listesi sabit",
    "hata": "lib/app/screens/settings_screen.dart «if (controller.readFailed)» okuma hatası",
    "yükleniyor": "lib/app/screens/settings_screen.dart «if (controller.loading)» dil yükleniyor",
@@ -54,7 +63,7 @@
   "MicrophoneHealthScreen": {
    "dosya": "lib/app/practice/setup/mic_health_screen.dart",
    "tür": "menü",
-   "yol": "Library > Settings > Mic health",
+   "yol": "StageHome > Settings > Mic health",
    "boş": "lib/app/practice/setup/mic_health_screen.dart «_warnings.isEmpty» uyarı yok",
    "hata": "lib/app/practice/setup/mic_health_screen.dart «final denied» izin reddi",
    "yükleniyor": "lib/app/practice/setup/mic_health_screen.dart «_loaded = true» okuma bitene dek gövde yok",
@@ -63,7 +72,7 @@
   "TunerScreen": {
    "dosya": "lib/app/tuner/tuner_screen.dart",
    "tür": "menü",
-   "yol": "Library > Tuner",
+   "yol": "StageHome > Tuner",
    "boş": "lib/app/tuner/tuner_screen.dart «TunerPhase.idle» sinyal yok/boşta",
    "hata": "lib/app/tuner/tuner_screen.dart «TunerPhase.unavailable» mikrofon kullanılamıyor",
    "yükleniyor": "lib/app/tuner/tuner_screen.dart «TunerPhase.starting» başlıyor",
@@ -72,7 +81,7 @@
   "InstrumentScreenRoute": {
    "dosya": "lib/app/screens/instrument_screen.dart",
    "tür": "menü",
-   "yol": "Library > Instrument",
+   "yol": "StageHome > Library > Instrument",
    "boş": "YOK — çalgı bilgisi sabit",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",
@@ -81,7 +90,7 @@
   "CourseScreenRoute": {
    "dosya": "lib/app/screens/course_screen.dart",
    "tür": "menü",
-   "yol": "Library > Instrument > Course",
+   "yol": "StageHome > Library > Instrument > Course",
    "boş": "YOK — paketli kurs sabit",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",
@@ -90,7 +99,7 @@
   "LessonScoredScreenRoute": {
    "dosya": "lib/app/screens/lesson_scored_screen.dart",
    "tür": "menü",
-   "yol": "Library > Instrument > Course > Lesson",
+   "yol": "StageHome > Library > Lesson",
    "boş": "YOK — ders içeriği sabit",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",
@@ -99,7 +108,7 @@
   "LessonDemoScreenRoute": {
    "dosya": "lib/app/screens/lesson_demo_screen.dart",
    "tür": "menü",
-   "yol": "Library > Instrument > Course > Lesson",
+   "yol": "StageHome > Library > Instrument > Course > Lesson",
    "boş": "YOK — ders içeriği sabit",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",
@@ -108,7 +117,7 @@
   "LessonLockedScreenRoute": {
    "dosya": "lib/app/screens/lesson_locked_screen.dart",
    "tür": "menü",
-   "yol": "Library > Instrument > Course > Lesson",
+   "yol": "StageHome > Library > Instrument > Course > Lesson",
    "boş": "YOK — kilit gerekçesi sabit",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",
@@ -117,7 +126,7 @@
   "V1PracticeListScreen": {
    "dosya": "lib/app/practice/loop/v1_practice_list_screen.dart",
    "tür": "menü",
-   "yol": "Library > ear course",
+   "yol": "StageHome > list",
    "boş": "YOK — paketli katalog sabit; boş katalog oluşmaz",
    "hata": "lib/app/practice/loop/v1_practice_list_screen.dart «catalogSnap.hasError» katalog hatası + yeniden dene",
    "yükleniyor": "lib/app/practice/loop/v1_practice_list_screen.dart «!catalogSnap.hasData» katalog bekleniyor",
@@ -126,7 +135,7 @@
   "V1LessonReaderScreen": {
    "dosya": "lib/app/practice/loop/v1_lesson_reader_screen.dart",
    "tür": "menü",
-   "yol": "Library > ear course > Reader",
+   "yol": "StageHome > list > Reader",
    "boş": "lib/app/practice/loop/v1_lesson_reader_screen.dart «_l.lesson.selfCheck.isNotEmpty» öz-kontrol yoksa dal",
    "hata": "lib/app/practice/loop/v1_lesson_reader_screen.dart «_saveFailed = true» kayıt hatası",
    "yükleniyor": "YOK — yükleme göstergesi yok; dil dosyası arka planda yüklenir, bitince yeniden çizilir",
@@ -135,7 +144,7 @@
   "DrillScreen": {
    "dosya": "lib/app/drill/drill_screen.dart",
    "tür": "menü",
-   "yol": "Library > ear course > Reader > Drill",
+   "yol": "StageHome > list > Reader > Drill",
    "boş": "YOK — alıştırma içeriği sabit",
    "hata": "lib/app/drill/drill_screen.dart «ReferenceListenState.unavailable» referans ses yok",
    "yükleniyor": "YOK — senkron çizilir",
@@ -144,7 +153,7 @@
   "GuitarNoteObservationScreen": {
    "dosya": "lib/app/screens/guitar_note_observation_screen.dart",
    "tür": "menü",
-   "yol": "Library > Instrument > Note observation",
+   "yol": "StageHome > Library > Instrument > Note observation",
    "boş": "lib/app/screens/guitar_note_observation_screen.dart «NoteObservationPhase.idle =>» boşta",
    "hata": "lib/app/screens/guitar_note_observation_screen.dart «_loadingFailed = true» yükleme hatası",
    "yükleniyor": "lib/app/screens/guitar_note_observation_screen.dart «NoteObservationPhase.starting» başlıyor",
@@ -153,7 +162,7 @@
   "SetupWizardScreen": {
    "dosya": "lib/app/practice/setup/setup_wizard_screen.dart",
    "tür": "menü",
-   "yol": "Library > Instrument > list > Setup",
+   "yol": "StageHome > Setup",
    "boş": "lib/app/practice/setup/setup_wizard_screen.dart «SetupProfile.empty» profil boş",
    "hata": "lib/app/practice/setup/setup_wizard_screen.dart «SetupAudioPhase.failed =>» kurulum hatası",
    "yükleniyor": "lib/app/practice/setup/setup_wizard_screen.dart «FutureBuilder<SetupProfile>» profil okunuyor",
@@ -162,7 +171,7 @@
   "PracticeLoopScreen": {
    "dosya": "lib/app/practice/loop/practice_loop_screen.dart",
    "tür": "menü",
-   "yol": "Library > Instrument > list > Practice",
+   "yol": "StageHome > list > Practice",
    "boş": "YOK — liste yok; başlamadan önceki boşta hâli düğmeyle başlar",
    "hata": "lib/app/practice/loop/practice_loop_screen.dart «PracticePhase.failed» başarısız",
    "yükleniyor": "lib/app/practice/loop/practice_loop_screen.dart «_starting = true» başlatma korumalı",
@@ -171,7 +180,7 @@
   "OstinatoMembershipPage": {
    "dosya": "lib/app/ostinato_membership_page.dart",
    "tür": "menü",
-   "yol": "Library > Settings > Membership",
+   "yol": "StageHome > Settings > Membership",
    "boş": "lib/app/ostinato_membership_page.dart «membershipDetailsUnavailable» üyelik bilgisi yok",
    "hata": "lib/app/ostinato_membership_page.dart «storeSubscriptionOpenFailed» mağaza açılamadı",
    "yükleniyor": "lib/app/ostinato_membership_page.dart «_busy = true» işlem sürüyor",
@@ -181,7 +190,7 @@
   "SetupCheckScreenRoute": {
    "dosya": "lib/app/screens/setup_check_screen.dart",
    "tür": "akış",
-   "yol": "Library > Instrument > Course > Lesson > Setup check",
+   "yol": "StageHome > Library > Lesson > Setup check",
    "boş": "YOK — kare yoksa starting aşaması",
    "hata": "lib/app/screens/setup_check_screen.dart «case CameraStartFailed» kamera başlatma hatası",
    "yükleniyor": "lib/app/screens/setup_check_screen.dart «_Stage.starting» başlıyor",
@@ -190,7 +199,7 @@
   "LiveScreenRoute": {
    "dosya": "lib/app/screens/live_screen.dart",
    "tür": "akış",
-   "yol": "Library > Instrument > Course > Lesson > Setup check > Live",
+   "yol": "StageHome > Library > Lesson > Setup check > Live",
    "boş": "YOK — canlı akış, liste yok",
    "hata": "lib/app/screens/live_screen.dart «SetupFailed() =>» kamera/kurulum hatası",
    "yükleniyor": "lib/app/screens/live_screen.dart «_contract == null» sözleşme/kamera bekleniyor",
@@ -199,7 +208,7 @@
   "ReviewScreenRoute": {
    "dosya": "lib/app/screens/review_screen.dart",
    "tür": "akış",
-   "yol": "Library > Instrument > Course > Lesson > Setup check > Live > Review",
+   "yol": "StageHome > Library > Lesson > Setup check > Live > Review",
    "boş": "lib/app/screens/review_screen.dart «history.isEmpty» geçmiş yok",
    "hata": "lib/app/screens/review_screen.dart «snapshot.hasError» önceki oturum okunamazsa kart yerinde görünür hata metni",
    "yükleniyor": "lib/app/screens/review_screen.dart «FutureBuilder<PersistedSession?>» önceki oturum kartı hazır olana dek gizli",
@@ -208,7 +217,7 @@
   "PracticeResultScreen": {
    "dosya": "lib/app/practice/loop/practice_result_screen.dart",
    "tür": "akış",
-   "yol": "Library > Instrument > list > Practice > Result",
+   "yol": "StageHome > list > Practice > Result",
    "boş": "lib/app/practice/loop/practice_result_screen.dart «counts.isEmpty» sayım yok",
    "hata": "YOK — sonuç bellekteki oturumdan çizilir",
    "yükleniyor": "YOK — senkron çizilir",
@@ -217,7 +226,7 @@
   "CameraHoldScreen": {
    "dosya": "lib/app/practice/camera/camera_hold_screen.dart",
    "tür": "akış",
-   "yol": "Library > Instrument > list > Reader > Camera hold",
+   "yol": "StageHome > list > Reader > Camera hold",
    "boş": "YOK — kamera durumu hata/izin dallarıyla kapsanır",
    "hata": "lib/app/practice/camera/camera_hold_screen.dart «SetupFailed('no-contract')» kamera sözleşmesi yok hatası",
    "yükleniyor": "lib/app/practice/camera/camera_hold_screen.dart «Starting() => CameraLessonCopy.starting» kamera açılıyor, sözleşme yükleniyor",
@@ -226,7 +235,7 @@
   "MirrorHoldScreen": {
    "dosya": "lib/app/practice/camera/mirror_hold_screen.dart",
    "tür": "akış",
-   "yol": "Library > Instrument > list > Reader > Mirror hold",
+   "yol": "StageHome > list > Reader > Mirror hold",
    "boş": "YOK — ayna görüntüsü, liste yok",
    "hata": "lib/app/practice/camera/mirror_hold_screen.dart «_state is! PermissionDeniedRetriable» izin reddi",
    "yükleniyor": "lib/app/practice/camera/mirror_hold_screen.dart «_camera == null &&» kamera hazırlanıyor",
@@ -235,7 +244,7 @@
   "TestFlowScreen": {
    "dosya": "lib/app/test_flow/test_flow_screen.dart",
    "tür": "akış",
-   "yol": "Library > ear course > Reader > Test flow",
+   "yol": "StageHome > ear course > Reader > Test flow",
    "boş": "YOK — test adımları paketli",
    "hata": "lib/app/test_flow/test_flow_screen.dart «_loadFailed» ilerleme okunamazsa hata görünümü + Yeniden dene",
    "yükleniyor": "lib/app/test_flow/test_flow_screen.dart «results == null» sonuçlar okunana dek yükleme göstergesi",
@@ -244,7 +253,7 @@
   "SelfCheckPart": {
    "dosya": "lib/app/test_flow/test_flow_screen.dart",
    "tür": "akış",
-   "yol": "Library > ear course > Reader > Test flow > Self-check",
+   "yol": "StageHome > ear course > Reader > Test flow > Self-check",
    "boş": "YOK — öz-kontrol maddeleri paketli",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",

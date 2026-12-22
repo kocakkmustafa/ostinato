@@ -7,16 +7,17 @@ import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/device_accuracy_copy.dart';
 import 'package:ostinato/app/screens/settings_copy.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/screens/v1_home_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:ostinato/main.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
 import 'support/localized_widget_ready.dart';
+import 'support/stage_root.dart';
 
 /// İlk açılış akışı — O-039.
 ///
@@ -186,14 +187,14 @@ void main() {
   }
 
   group('kabuk kapısı', () {
-    testWidgets('İLK açılış: karşılama gelir, kütüphane GELMEZ', (
+    testWidgets('İLK açılış: karşılama gelir, sahne GELMEZ', (
       WidgetTester t,
     ) async {
       await boot(t, InMemoryOnboardingStore());
 
       expect(find.byType(OnboardingScreen), findsOneWidget);
       expect(
-        find.byType(LibraryScreen),
+        find.byType(StageHomeScreen),
         findsNothing,
         reason:
             'karşılama bir KAPI olmalı — atlanabilirse kullanıcı '
@@ -203,20 +204,21 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
-    testWidgets('İKİNCİ açılış: doğrudan kütüphane', (WidgetTester t) async {
+    testWidgets('İKİNCİ açılış: doğrudan sahne', (WidgetTester t) async {
       await boot(
         t,
         InMemoryOnboardingStore(complete: true),
         alreadyOnboarded: true,
       );
 
-      expect(find.byType(LibraryScreen), findsOneWidget);
+      await settleStageRoot(t);
+      expect(find.byType(StageHomeScreen), findsOneWidget);
       expect(find.byType(OnboardingScreen), findsNothing);
       expect(t.takeException(), isNull);
     });
 
     testWidgets(
-      'tek perde: tek dokunuşla işaret KAYDEDİLİR, kütüphane açılır',
+      'tek perde: tek dokunuşla işaret KAYDEDİLİR, sahne açılır',
       (WidgetTester t) async {
         final InMemoryOnboardingStore store = InMemoryOnboardingStore();
         await boot(t, store);
@@ -240,7 +242,8 @@ void main() {
         await settle(t);
 
         expect(store.markCalls, 1);
-        expect(find.byType(LibraryScreen), findsOneWidget);
+        await settleStageRoot(t);
+      expect(find.byType(StageHomeScreen), findsOneWidget);
         expect(find.byType(OnboardingScreen), findsNothing);
         expect(t.takeException(), isNull);
       },
@@ -255,7 +258,8 @@ void main() {
         await boot(t, _DeafStore());
         await t.tap(find.byKey(const Key('onboarding-primary')));
         await settle(t);
-        expect(find.byType(LibraryScreen), findsOneWidget);
+        await settleStageRoot(t);
+      expect(find.byType(StageHomeScreen), findsOneWidget);
         expect(t.takeException(), isNull);
       },
     );
@@ -385,4 +389,8 @@ final class _DeafStore implements OnboardingStore {
   Future<bool> isComplete() async => false;
   @override
   Future<void> markComplete() async {}
+  @override
+  Future<bool> stageIntroSeen() async => true;
+  @override
+  Future<void> markStageIntroSeen() async {}
 }

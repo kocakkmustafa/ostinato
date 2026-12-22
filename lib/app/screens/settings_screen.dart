@@ -118,11 +118,9 @@ class SettingsScreen extends StatelessWidget {
             children: <Widget>[
               GlassIconButton(
                 icon: '‹',
-                semanticLabel: localized(
-                  context,
-                  'Back to library',
-                  'Kütüphaneye dön',
-                ),
+                // Opened from the stage and from the library: the label names
+                // neither.
+                semanticLabel: localized(context, 'Back', 'Geri'),
                 onTap: () => Navigator.of(context).pop(),
               ),
               const SizedBox(height: OstinatoSpace.xlMinus),

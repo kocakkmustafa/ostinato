@@ -1,3 +1,5 @@
+import 'dart:async' show unawaited;
+
 import 'package:flutter/foundation.dart'
     show TargetPlatform, defaultTargetPlatform, visibleForTesting;
 import 'package:flutter/material.dart';
@@ -29,8 +31,8 @@ import 'app/ostinato_identity_gate.dart';
 import 'app/first_minutes/first_three_minutes_screen.dart';
 import 'app/ostinato_release_policy.dart';
 import 'app/practice/loop/reference_listen.dart' show ReferencePlaybackPort;
-import 'app/screens/library_screen.dart';
 import 'app/stage/stage_home_screen.dart';
+import 'app/stage/stage_intro_screen.dart';
 import 'app/recommended_update.dart';
 import 'app/screens/onboarding_screen.dart';
 
@@ -129,11 +131,20 @@ class OstinatoApp extends StatefulWidget {
   State<OstinatoApp> createState() => _OstinatoAppState();
 }
 
-typedef _Boot = (ContentRepository, CueTextResolver, bool onboarded);
+typedef _Boot = (
+  ContentRepository,
+  CueTextResolver,
+  bool onboarded,
+  bool introPending,
+);
 
 class _OstinatoAppState extends State<OstinatoApp> {
   late ({String? userId, bool recovery}) _accountNavigationState;
   int _navigationEpoch = 0;
+
+  /// Outlives the rebuilds of an account change: the welcome pages a learner
+  /// has finished never come back after they sign in.
+  final FirstRunSession _firstRun = FirstRunSession();
 
   @override
   void initState() {
@@ -225,11 +236,13 @@ class _OstinatoAppState extends State<OstinatoApp> {
   }
 
   late final Future<_Boot> _load = (() async {
-    return (
-      await ContentRepository.load(),
-      await CueTextResolver.load(),
-      await widget.store.isComplete(),
-    );
+    final repo = await ContentRepository.load();
+    final cueText = await CueTextResolver.load();
+    final onboarded = await widget.store.isComplete();
+    // Only someone who finished the welcome of an earlier version meets a
+    // changed home; a new learner starts on it.
+    final introPending = onboarded && !await widget.store.stageIntroSeen();
+    return (repo, cueText, onboarded, introPending);
   })();
 
   @override
@@ -308,8 +321,7 @@ class _OstinatoAppState extends State<OstinatoApp> {
             home: const Scaffold(body: Center(child: OstinatoBusy())),
           );
         }
-        final (ContentRepository repo, CueTextResolver cue, bool onboarded) =
-            snap.data!;
+        final (repo, cue, onboarded, introPending) = snap.data!;
         // ContentRepositoryScope MaterialApp'in DIŞINDA: Navigator'ın
         // Overlay'i MaterialApp içinde kurulur, push edilen HER route yeni
         // bir OverlayEntry olarak KARDEŞ eklenir (home'un ALTINA değil).
@@ -346,6 +358,8 @@ class _OstinatoAppState extends State<OstinatoApp> {
                       cueText: cue,
                       store: widget.store,
                       alreadyOnboarded: onboarded,
+                      stageIntroPending: introPending,
+                      session: _firstRun,
                     ),
                   ),
           );
@@ -377,7 +391,16 @@ class _OstinatoAppState extends State<OstinatoApp> {
   }
 }
 
-/// Karşılama mı kütüphane mi — kabuğun TEK dallanma noktası.
+/// What the learner finished in this run of the app. The store may fail to
+/// write ([OnboardingStore.markComplete] is silent on purpose); even then
+/// nothing is shown twice in one session.
+class FirstRunSession {
+  bool welcomeDone = false;
+  bool introDone = false;
+  bool firstMinutesDone = false;
+}
+
+/// Karşılama mı sahne mi: kabuğun TEK dallanma noktası.
 ///
 /// **Neden `_OstinatoAppState`ten ayrıldı:** bu dalın testi, uygulamanın
 /// varlık yüklemesini beklemek ZORUNDA kalmamalı. `OstinatoApp`i pump eden
@@ -401,8 +424,9 @@ class OstinatoHome extends StatefulWidget {
     required this.alreadyOnboarded,
     this.firstThreeMinutesOpen = ostinatoFirstThreeMinutesOpen,
     this.firstMinutesPortBuilder,
-    this.stageHomeOpen = ostinatoStageHomeEnabled,
     this.stageHomeBuilder,
+    this.stageIntroPending = false,
+    this.session,
   });
 
   final ContentRepository repo;
@@ -414,52 +438,58 @@ class OstinatoHome extends StatefulWidget {
   final bool firstThreeMinutesOpen;
   final ReferencePlaybackPort? Function(BuildContext)? firstMinutesPortBuilder;
 
-  /// OST-UX-05b flag (closed by default): the root after the welcome pages
-  /// is the stage instead of the library; tests pass it explicitly.
-  final bool stageHomeOpen;
-
   /// Tests replace the stage (fake catalog, fake audio); null = the real one.
   final Widget Function(BuildContext)? stageHomeBuilder;
+
+  /// O2-072: an earlier version's learner has not seen [StageIntroScreen] yet.
+  final bool stageIntroPending;
+
+  /// The app keeps one across account changes; null = this widget's own.
+  final FirstRunSession? session;
 
   @override
   State<OstinatoHome> createState() => _OstinatoHomeState();
 }
 
 class _OstinatoHomeState extends State<OstinatoHome> {
-  /// Karşılama bitince kurulan bayrak. Depodan okunan değeri EZER — depo
-  /// yazamamış olabilir (`markComplete` sessizce başarısız olabiliyor,
-  /// bilerek), ve o durumda bile kullanıcı bu oturumda karşılamayı iki kez
-  /// görmemeli.
-  bool _finishedThisSession = false;
+  late final FirstRunSession _session = widget.session ?? FirstRunSession();
+  bool _openLibrary = false;
 
-  /// OST-P0-05: set when the first-three-minutes flow hands over to the library.
-  bool _firstMinutesDone = false;
+  void _introDone({bool openLibrary = false}) {
+    unawaited(widget.store.markStageIntroSeen());
+    setState(() {
+      _session.introDone = true;
+      _openLibrary = openLibrary;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     // Karşılama `home` İÇİNDE değiştirilir, push edilmez: geri yığınında
     // bırakılan bir onboarding'e kullanıcı geri düğmesiyle DÖNEBİLİR, ve
     // bitirdiği bir akışa dönmek "bitmedi mi?" der.
-    if (widget.alreadyOnboarded || _finishedThisSession) {
-      if (widget.firstThreeMinutesOpen &&
-          !widget.alreadyOnboarded &&
-          !_firstMinutesDone) {
-        return FirstThreeMinutesScreen(
-          portBuilder: widget.firstMinutesPortBuilder,
-          onOpenLibrary: () => setState(() => _firstMinutesDone = true),
-        );
-      }
-      if (widget.stageHomeOpen) {
-        return widget.stageHomeBuilder?.call(context) ??
-            const StageHomeScreen();
-      }
-      return LibraryScreen(repo: widget.repo, cueText: widget.cueText);
+    if (!widget.alreadyOnboarded && !_session.welcomeDone) {
+      return OnboardingScreen(
+        repo: widget.repo,
+        store: widget.store,
+        onFinished: () => setState(() => _session.welcomeDone = true),
+      );
     }
-    return OnboardingScreen(
-      repo: widget.repo,
-      store: widget.store,
-      onFinished: () => setState(() => _finishedThisSession = true),
-      stageHomeOpen: widget.stageHomeOpen,
-    );
+    if (widget.firstThreeMinutesOpen &&
+        !widget.alreadyOnboarded &&
+        !_session.firstMinutesDone) {
+      return FirstThreeMinutesScreen(
+        portBuilder: widget.firstMinutesPortBuilder,
+        onOpenLibrary: () => setState(() => _session.firstMinutesDone = true),
+      );
+    }
+    if (widget.stageIntroPending && !_session.introDone) {
+      return StageIntroScreen(
+        onDone: _introDone,
+        onOpenLibrary: () => _introDone(openLibrary: true),
+      );
+    }
+    return widget.stageHomeBuilder?.call(context) ??
+        StageHomeScreen(openLibraryOnStart: _openLibrary);
   }
 }

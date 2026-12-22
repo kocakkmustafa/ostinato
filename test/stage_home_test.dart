@@ -275,7 +275,7 @@ void main() {
   });
   setUp(resetAudioCaptureCoordinatorForTest);
 
-  group('olcut1 flag closed', () {
+  group('olcut1 the stage is the root', () {
     late ContentRepository repo;
     late CueTextResolver cueText;
     setUpAll(() async {
@@ -284,14 +284,14 @@ void main() {
       cueText = await CueTextResolver.load();
     });
 
-    Widget home({bool? open, bool onboarded = true}) => ContentRepositoryScope(
+    Widget home({bool stub = false, bool onboarded = true}) => ContentRepositoryScope(
       repo: repo,
       cueText: cueText,
       child: MaterialApp(
         locale: const Locale('en'),
         supportedLocales: appSupportedLocales,
         localizationsDelegates: appLocalizationsDelegates,
-        home: open == null
+        home: !stub
             ? OstinatoHome(
                 repo: repo,
                 cueText: cueText,
@@ -303,7 +303,6 @@ void main() {
                 cueText: cueText,
                 store: InMemoryOnboardingStore(),
                 alreadyOnboarded: onboarded,
-                stageHomeOpen: open,
                 stageHomeBuilder: (_) => const Text('stage-stub'),
               ),
       ),
@@ -317,37 +316,28 @@ void main() {
           reason: 'root',
         );
 
-    testWidgets('the flag ships closed', (t) async {
-      expect(ostinatoStageHomeEnabled, isFalse);
-    });
-
-    testWidgets('default (flag closed): the root is the library', (t) async {
+    testWidgets('a returning learner: the root is the stage, not the library', (
+      t,
+    ) async {
       await t.pumpWidget(home());
-      await ready(t, find.byType(LibraryScreen));
-      expect(find.byType(LibraryScreen), findsOneWidget);
-      expect(find.byType(StageHomeScreen), findsNothing);
-      expect(find.byKey(const Key('stage-shelf')), findsNothing);
-      expect(find.byKey(const Key('stage-pinned-metronome')), findsNothing);
+      await ready(t, find.byType(StageHomeScreen));
+      expect(find.byType(StageHomeScreen), findsOneWidget);
+      expect(find.byType(LibraryScreen), findsNothing);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(stageLoadTimeout);
     });
 
-    testWidgets('stageHomeOpen:false gives the library, no stage', (t) async {
-      await t.pumpWidget(home(open: false));
-      await ready(t, find.byType(LibraryScreen));
-      expect(find.byType(LibraryScreen), findsOneWidget);
-      expect(find.text('stage-stub'), findsNothing);
-    });
-
-    testWidgets('stageHomeOpen:true after the welcome: the stage', (t) async {
-      await t.pumpWidget(home(open: true));
+    testWidgets('the injected stage builder is used after the welcome', (
+      t,
+    ) async {
+      await t.pumpWidget(home(stub: true));
       await ready(t, find.text('stage-stub'));
       expect(find.text('stage-stub'), findsOneWidget);
       expect(find.byType(LibraryScreen), findsNothing);
     });
 
-    testWidgets('stageHomeOpen:true before the welcome: still the welcome', (
-      t,
-    ) async {
-      await t.pumpWidget(home(open: true, onboarded: false));
+    testWidgets('before the welcome: still the welcome', (t) async {
+      await t.pumpWidget(home(stub: true, onboarded: false));
       await t.pump();
       expect(find.text('stage-stub'), findsNothing);
       expect(find.byType(LibraryScreen), findsNothing);

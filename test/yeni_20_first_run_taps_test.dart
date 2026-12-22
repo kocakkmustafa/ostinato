@@ -16,7 +16,6 @@ import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
-import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/main.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -96,13 +95,6 @@ void main() {
     // Yürüyüş: ekrandaki bilinen gerçek düğmeye bas; Başlat görününce dur.
     Map<String, Finder> rulesNow() => <String, Finder>{
       'karşılama': find.byKey(const Key('onboarding-primary')),
-      'çalgı: Guitar': find.descendant(
-        of: find.byType(LibraryScreen),
-        matching: find.text('Guitar'),
-      ),
-      'sıradaki dersi başlat': find.byKey(
-        const Key('guitar-measured-practice-entry'),
-      ),
       'okuma: onay kutusu': find.byKey(Key('v1-reader-check-${ticked.length}')),
       'okuma: bitti': find.byKey(const Key('v1-reader-mark-done')),
       'okuma: sıradaki': find.byKey(const Key('v1-reader-next')),

@@ -6,6 +6,7 @@ import 'package:flutter/semantics.dart';
 import '../account_connection.dart';
 import '../app_theme.dart';
 import '../course_access.dart';
+import '../design/app_scope.dart' show ContentRepositoryScope;
 import '../design/busy.dart';
 import '../design/glass_layer.dart';
 import '../design/ostinato_theme.dart';
@@ -25,6 +26,7 @@ import '../practice/loop/reference_listen.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_practice_catalog.dart';
 import '../practice/loop/v1_practice_list_screen.dart';
+import '../recommended_update.dart' show RecommendedUpdateBanner;
 import '../retention/retention_copy.dart';
 import '../retention/weekly_goal.dart';
 import '../retention/weekly_goal_store.dart';
@@ -33,6 +35,7 @@ import '../practice/setup/setup_profile_store.dart';
 import '../ui_copy.dart';
 import '../audio/mic_permission_gate.dart';
 import '../practice/setup/setup_wizard_screen.dart';
+import '../screens/library_screen.dart';
 import '../screens/settings_copy.dart';
 import '../screens/settings_screen.dart';
 import '../tuner/session_tuning_gate.dart';
@@ -74,8 +77,8 @@ typedef StageLayerBuilder =
       VoidCallback close,
     );
 
-/// OST-UX-05b: the stage shell (ADR-UX-001 K1), the root while
-/// `ostinatoStageHomeEnabled` is on. It shows the lesson the learner
+/// OST-UX-05b: the stage shell (ADR-UX-001 K1), the root of the app after the
+/// welcome (O2-072). It shows the lesson the learner
 /// continues (`V1CourseState.next`; else the first measured one), embeds the
 /// existing practice screen (one "Play"), three text-labelled handles, an
 /// opaque tool shelf and, while playing, the pinned opaque metronome.
@@ -114,7 +117,12 @@ class StageHomeScreen extends StatefulWidget {
     this.ghostStoreFactory,
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.mirrorCamera,
+    this.openLibraryOnStart = false,
   });
+
+  /// O2-072: the "Home has changed" page's "Open the library": the library
+  /// opens over the stage, so back leads to the stage.
+  final bool openLibraryOnStart;
 
   /// O2-064: the practice screen's camera mirror card, the same one as in
   /// plain practice (release flag). Tests inject the camera.
@@ -246,6 +254,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   V1LessonChecks? _checks;
   Future<_StageLoad?>? _data;
 
+  /// O2-072: a newer read than [_data] (after the library, a lesson list or
+  /// Settings). It replaces what is shown in place, without the loading state.
+  _StageLoad? _fresh;
+
   PracticeSessionController? _pc;
   bool _playing = false;
 
@@ -305,6 +317,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   // the same `missFromRecord` rule as a fresh open, read from the store.
   StageMissKind? _sessionMiss;
   bool _ranThisSession = false;
+
+  /// The lesson on the stage now (null: loading, failed or none).
+  String? _shownLessonId;
   int _epoch = 0;
 
   static StageHandle _handleOf(StageLayer l) => switch (l) {
@@ -319,6 +334,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     _layers.addListener(_onLayers);
     WidgetsBinding.instance.addObserver(this);
     unawaited(_readMuted());
+    if (widget.openLibraryOnStart) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_openLibrary());
+      });
+    }
   }
 
   Future<void> _readMuted() async {
@@ -503,6 +523,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       _progress =
           widget.progressFactory?.call(id) ??
           V1PracticeProgressStore(accountUserId: id);
+      _fresh = null;
       _data = _loadBounded(id);
       if (widget.ghostOpen) {
         // The Ghost file sits in the account's own data directory.
@@ -673,9 +694,29 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     }
   }
 
+  /// Back from a screen that can finish lessons, count runs or reset progress:
+  /// read everything again, so the stage moves on to the lesson that is next
+  /// now (O2-072). A read that fails keeps what the stage already shows.
+  Future<void> _refresh() async {
+    final id = _accountId;
+    final load = await _loadBounded(id);
+    if (!mounted || id != _accountId) return;
+    // A run that started meanwhile keeps its lesson; its records are read when
+    // it ends.
+    final fresh = load?.data;
+    if (fresh == null || _busy) return;
+    setState(() {
+      if (_shownLessonId != fresh.lesson.id) _epoch++;
+      _fresh = load;
+      _sessionMiss = null;
+      _ranThisSession = false;
+    });
+  }
+
   void _retry() {
     // A block body: an arrow would hand `setState` the future (it asserts).
     setState(() {
+      _fresh = null;
       _data = _loadBounded(_accountId);
     });
   }
@@ -818,7 +859,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         StageLayer.setup => StageCopy.deviceTitle,
       });
 
-  Widget _layerContent(BuildContext context, _StageData data, StageLayer l) {
+  /// [data] is null while the stage loads, failed to load or has no measured
+  /// lesson: every way out (library, tuner, Settings) works then too (O2-072).
+  Widget _layerContent(BuildContext context, _StageData? data, StageLayer l) {
     final h = _handleOf(l);
     final custom = widget.layerBuilder;
     if (custom != null) return custom(context, h, _closeLayer);
@@ -832,17 +875,23 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     }
     if (l == StageLayer.setup) return _deviceLayer(context);
     return OtherPracticeLayer(
-      suggestion: stageSuggestion(
-        hasRecords: data.hasRecords || _ranThisSession,
-        nextLessonId: data.nextId,
-        miss: _sessionMiss ?? data.miss,
-      ),
+      suggestion: data == null
+          ? null
+          : stageSuggestion(
+              hasRecords: data.hasRecords || _ranThisSession,
+              nextLessonId: data.nextId,
+              miss: _sessionMiss ?? data.miss,
+            ),
       close: _closeLayer,
-      openEar: () => Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: widget.earScreenBuilder ?? (_) => _earScreen(),
-        ),
-      ),
+      openEar: () async {
+        await Navigator.of(context).push<void>(
+          MaterialPageRoute<void>(
+            builder: widget.earScreenBuilder ?? (_) => _earScreen(),
+          ),
+        );
+        if (mounted) await _refresh();
+      },
+      openLibrary: _library() == null ? null : _openLibrary,
       openTuner: () =>
           (widget.tunerOpener ?? (c) => tuner.openTuner(c))(context),
     );
@@ -873,6 +922,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
             ))(context);
         await _recheckFiles();
+        if (mounted) await _refresh();
       },
       openAccount: accountOpen == null ? null : () => accountOpen(context),
       openMembership: widget.accountOpener != null || membership == null
@@ -1000,7 +1050,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// Read only: the stored records, the lesson checks and the weekly goal.
   /// A failure of records / checks throws (the layer shows an honest error
   /// and a retry, never the empty text); the weekly line alone may be absent.
-  Future<PathLayerData> _loadPath(_StageData data) async {
+  Future<PathLayerData> _loadPath(_StageData? data) async {
+    final catalog =
+        data?.catalog ?? widget.catalog ?? await V1CourseCatalog.load();
     final records = await _progress!.load();
     final id = _accountId;
     final checksStore =
@@ -1024,9 +1076,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       weekly = null;
     }
     return PathLayerData(
-      data.catalog,
+      catalog,
       pathSummary(
-        data.catalog,
+        catalog,
         records,
         checks,
         paidFeaturesAvailable: widget.paidFeaturesAvailable,
@@ -1058,7 +1110,25 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         ),
       ),
     );
-    if (mounted) await _afterRun();
+    if (mounted) await _refresh();
+  }
+
+  ContentRepositoryScope? _library() =>
+      context.getInheritedWidgetOfExactType<ContentRepositoryScope>();
+
+  /// O2-072: the library (the root until 2.0) with the old lessons, the note
+  /// tool and the weekly goal. Back returns to the stage.
+  Future<void> _openLibrary() async {
+    final content = _library();
+    if (content == null || _busy) return;
+    _closeLayer();
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            LibraryScreen(repo: content.repo, cueText: content.cueText),
+      ),
+    );
+    if (mounted) await _refresh();
   }
 
   Widget _earScreen() => V1PracticeListScreen(
@@ -1120,18 +1190,24 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           child: FutureBuilder<_StageLoad?>(
             future: _data,
             builder: (context, snap) {
-              if (snap.connectionState != ConnectionState.done) {
-                return _skeleton(context, failed: false);
-              }
-              final load = snap.data;
-              // Failed or timed out: the honest error and a retry.
-              if (load == null) return _skeleton(context, failed: true);
-              final data = load.data;
-              // The read worked and there is no measured lesson: not an error.
-              if (data == null) {
-                return _skeleton(context, failed: false, empty: true);
-              }
-              return _stage(context, data);
+              final loading =
+                  _fresh == null &&
+                  snap.connectionState != ConnectionState.done;
+              final load = _fresh ?? (loading ? null : snap.data);
+              final data = load?.data;
+              _shownLessonId = data?.lesson.id;
+              // Failed or timed out: the honest error and a retry. The read
+              // worked and there is no measured lesson: not an error.
+              final body = data != null
+                  ? _stage(context, data)
+                  : StageBodyFit(
+                      child: _skeleton(
+                        context,
+                        failed: !loading && load == null,
+                        empty: load != null,
+                      ),
+                    );
+              return _withLayers(context, data, body);
             },
           ),
         ),
@@ -1216,8 +1292,188 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             values: {'v0': unit!.level, 'v1': unit.module},
           )
         : uiText(context, StageCopy.justStarting);
-    final open = _layers.open;
     final height = MediaQuery.sizeOf(context).height;
+    // OST-158: scrolls only when the body does not fit.
+    return StageBodyFit(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          // OST-205: the update notice (nothing while there is none).
+          if (!_busy)
+            const Padding(
+              padding: EdgeInsetsDirectional.only(
+                start: OstinatoSpace.lg,
+              ),
+              child: RecommendedUpdateBanner(),
+            ),
+          if (!(_micOff && _shelfOpen))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                OstinatoSpace.lg,
+                OstinatoSpace.smPlus,
+                OstinatoSpace.lg,
+                0,
+              ),
+              child: Text(
+                headline,
+                key: const Key('stage-headline'),
+                style: hankenText(size: OstinatoType.small),
+              ),
+            ),
+          if ((_newerFile || _damagedFile || _damagedWeekly) &&
+              !_busy)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                OstinatoSpace.lg,
+                OstinatoSpace.xsPlus,
+                OstinatoSpace.lg,
+                0,
+              ),
+              child: Semantics(
+                key: const Key('stage-file-notice'),
+                liveRegion: true,
+                container: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    for (final line in <UiCopy>[
+                      if (_newerFile)
+                        ...SettingsCopy.newerVersionLines,
+                      if (_damagedFile)
+                        SettingsCopy.progressQuarantined,
+                      if (_damagedWeekly)
+                        RetentionCopy.goalQuarantined,
+                    ])
+                      Text(
+                        uiText(context, line),
+                        style: hankenText(size: OstinatoType.small),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          if (_micOff) _listeningOff(context, data),
+          if (_notice)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                OstinatoSpace.lg,
+                OstinatoSpace.xsPlus,
+                OstinatoSpace.lg,
+                0,
+              ),
+              // OST-UX-05h1: one live-region node, read once.
+              child: Semantics(
+                liveRegion: true,
+                container: true,
+                child: Text(
+                  uiText(context, StageCopy.runNotCompleted),
+                  key: const Key('stage-run-not-completed'),
+                  style: hankenText(size: OstinatoType.small),
+                ),
+              ),
+            ),
+          if (_startUnverified)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                OstinatoSpace.lg,
+                OstinatoSpace.xsPlus,
+                OstinatoSpace.lg,
+                0,
+              ),
+              // OST-UX-05h1: one live-region node, read once.
+              child: Semantics(
+                liveRegion: true,
+                container: true,
+                child: Text(
+                  uiText(context, StageCopy.startNotVerified),
+                  key: const Key('stage-start-unverified'),
+                  style: hankenText(size: OstinatoType.small),
+                ),
+              ),
+            ),
+          // Keyed: a notice above appears and goes; the practice screen
+          // (and its run) must never be rebuilt because of it.
+          Expanded(
+            key: const Key('stage-practice-slot'),
+            child: Semantics(
+              sortKey: const OrdinalSortKey(0),
+              child: PracticeLoopScreen(
+                key: ValueKey<int>(_epoch),
+                lesson: data.lesson.lesson,
+                progress: _progress!,
+                stageMode: true,
+                cameraLessonsOpen: widget.cameraLessonsOpen,
+                mirrorCamera: widget.mirrorCamera,
+                // OST-UX-05g: the older P0-07 ghost panel never shows on the stage, even
+                // when `ostinatoGhostScreenOpen` is on (the stage has its own Help).
+                ghostScreen: false,
+                // OST-UX-05g2: the chosen help level shapes the line and
+                // beat; ear/rhythm-only lessons never enter the Ghost.
+                ghostLevel:
+                    widget.ghostOpen &&
+                        _ghostLoaded &&
+                        !_isRhythmOnly(data.lesson.id)
+                    ? _ghost.level
+                    : null,
+                onController: _gotController,
+                listenController: _listen,
+                controllerFactory: widget.controllerFactory,
+                setupStore: widget.setupStore,
+                seed: widget.seed,
+                listeningOff: _micOff,
+                tuningCardSeen: _tuningSeen,
+                onStarted: () => _tuningSeen = true,
+                onPreviewChanged: _onPreview,
+                onRunRecorded: _afterRun,
+                onSessionFinished: _onSessionFinished,
+                beforeStart:
+                    isFreeV1Lesson(
+                      data.lesson.id,
+                      paidFeaturesAvailable:
+                          widget.paidFeaturesAvailable,
+                    )
+                    ? null
+                    : () => _admitPaid(data.lesson.id),
+              ),
+            ),
+          ),
+          if (_playing && _pinned && _pc != null) _pinnedMetronome(),
+          if (!_busy) ...<Widget>[
+            Semantics(
+              sortKey: const OrdinalSortKey(1),
+              child: _handles(context),
+            ),
+            Semantics(
+              sortKey: const OrdinalSortKey(2),
+              child: ToolShelf(
+                // OST-UX-05h1: short screens (<=700): shelf 17% (10% with the
+                // mic band) so the safety line and Play stay whole;
+                // taller screens are unchanged.
+                maxContentHeight: height <= 700
+                    ? height * (_micOff ? 0.1 : 0.17)
+                    : height * (_micOff ? 0.2 : 0.34),
+                open: _shelfOpen,
+                onToggle: () =>
+                    setState(() => _shelfOpen = !_shelfOpen),
+                controller: _pc,
+                listen: _listen,
+                pinned: _pinned,
+                onPinned: (v) => setState(() => _pinned = v),
+                ghost: widget.ghostOpen ? _ghost : null,
+                onGhostSelect: _selectGhost,
+                helpOpen: _helpOpen,
+                onHelp: () => setState(() => _helpOpen = !_helpOpen),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// The open layers over [body]: the stage, or its loading / error state.
+  Widget _withLayers(BuildContext context, _StageData? data, Widget body) {
+    final open = _layers.open;
     return Stack(
       children: <Widget>[
         Positioned.fill(
@@ -1225,177 +1481,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           // reader's tree (as before) and now also out of the focus order.
           child: ExcludeFocus(
             excluding: open.isNotEmpty,
-            child: ExcludeSemantics(
-              excluding: open.isNotEmpty,
-              // OST-158: scrolls only when the body does not fit.
-              child: StageBodyFit(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: <Widget>[
-                    if (!(_micOff && _shelfOpen))
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          OstinatoSpace.lg,
-                          OstinatoSpace.smPlus,
-                          OstinatoSpace.lg,
-                          0,
-                        ),
-                        child: Text(
-                          headline,
-                          key: const Key('stage-headline'),
-                          style: hankenText(size: OstinatoType.small),
-                        ),
-                      ),
-                    if ((_newerFile || _damagedFile || _damagedWeekly) &&
-                        !_busy)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          OstinatoSpace.lg,
-                          OstinatoSpace.xsPlus,
-                          OstinatoSpace.lg,
-                          0,
-                        ),
-                        child: Semantics(
-                          key: const Key('stage-file-notice'),
-                          liveRegion: true,
-                          container: true,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: <Widget>[
-                              for (final line in <UiCopy>[
-                                if (_newerFile)
-                                  ...SettingsCopy.newerVersionLines,
-                                if (_damagedFile)
-                                  SettingsCopy.progressQuarantined,
-                                if (_damagedWeekly)
-                                  RetentionCopy.goalQuarantined,
-                              ])
-                                Text(
-                                  uiText(context, line),
-                                  style: hankenText(size: OstinatoType.small),
-                                ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    if (_micOff) _listeningOff(context, data),
-                    if (_notice)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          OstinatoSpace.lg,
-                          OstinatoSpace.xsPlus,
-                          OstinatoSpace.lg,
-                          0,
-                        ),
-                        // OST-UX-05h1: one live-region node, read once.
-                        child: Semantics(
-                          liveRegion: true,
-                          container: true,
-                          child: Text(
-                            uiText(context, StageCopy.runNotCompleted),
-                            key: const Key('stage-run-not-completed'),
-                            style: hankenText(size: OstinatoType.small),
-                          ),
-                        ),
-                      ),
-                    if (_startUnverified)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(
-                          OstinatoSpace.lg,
-                          OstinatoSpace.xsPlus,
-                          OstinatoSpace.lg,
-                          0,
-                        ),
-                        // OST-UX-05h1: one live-region node, read once.
-                        child: Semantics(
-                          liveRegion: true,
-                          container: true,
-                          child: Text(
-                            uiText(context, StageCopy.startNotVerified),
-                            key: const Key('stage-start-unverified'),
-                            style: hankenText(size: OstinatoType.small),
-                          ),
-                        ),
-                      ),
-                    // Keyed: a notice above appears and goes; the practice screen
-                    // (and its run) must never be rebuilt because of it.
-                    Expanded(
-                      key: const Key('stage-practice-slot'),
-                      child: Semantics(
-                        sortKey: const OrdinalSortKey(0),
-                        child: PracticeLoopScreen(
-                          key: ValueKey<int>(_epoch),
-                          lesson: data.lesson.lesson,
-                          progress: _progress!,
-                          stageMode: true,
-                          cameraLessonsOpen: widget.cameraLessonsOpen,
-                          mirrorCamera: widget.mirrorCamera,
-                          // OST-UX-05g: the older P0-07 ghost panel never shows on the stage, even
-                          // when `ostinatoGhostScreenOpen` is on (the stage has its own Help).
-                          ghostScreen: false,
-                          // OST-UX-05g2: the chosen help level shapes the line and
-                          // beat; ear/rhythm-only lessons never enter the Ghost.
-                          ghostLevel:
-                              widget.ghostOpen &&
-                                  _ghostLoaded &&
-                                  !_isRhythmOnly(data.lesson.id)
-                              ? _ghost.level
-                              : null,
-                          onController: _gotController,
-                          listenController: _listen,
-                          controllerFactory: widget.controllerFactory,
-                          setupStore: widget.setupStore,
-                          seed: widget.seed,
-                          listeningOff: _micOff,
-                          tuningCardSeen: _tuningSeen,
-                          onStarted: () => _tuningSeen = true,
-                          onPreviewChanged: _onPreview,
-                          onRunRecorded: _afterRun,
-                          onSessionFinished: _onSessionFinished,
-                          beforeStart:
-                              isFreeV1Lesson(
-                                data.lesson.id,
-                                paidFeaturesAvailable:
-                                    widget.paidFeaturesAvailable,
-                              )
-                              ? null
-                              : () => _admitPaid(data.lesson.id),
-                        ),
-                      ),
-                    ),
-                    if (_playing && _pinned && _pc != null) _pinnedMetronome(),
-                    if (!_busy) ...<Widget>[
-                      Semantics(
-                        sortKey: const OrdinalSortKey(1),
-                        child: _handles(context),
-                      ),
-                      Semantics(
-                        sortKey: const OrdinalSortKey(2),
-                        child: ToolShelf(
-                          // OST-UX-05h1: short screens (<=700): shelf 17% (10% with the
-                          // mic band) so the safety line and Play stay whole;
-                          // taller screens are unchanged.
-                          maxContentHeight: height <= 700
-                              ? height * (_micOff ? 0.1 : 0.17)
-                              : height * (_micOff ? 0.2 : 0.34),
-                          open: _shelfOpen,
-                          onToggle: () =>
-                              setState(() => _shelfOpen = !_shelfOpen),
-                          controller: _pc,
-                          listen: _listen,
-                          pinned: _pinned,
-                          onPinned: (v) => setState(() => _pinned = v),
-                          ghost: widget.ghostOpen ? _ghost : null,
-                          onGhostSelect: _selectGhost,
-                          helpOpen: _helpOpen,
-                          onHelp: () => setState(() => _helpOpen = !_helpOpen),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
+            child: ExcludeSemantics(excluding: open.isNotEmpty, child: body),
           ),
         ),
         if (open.isNotEmpty)

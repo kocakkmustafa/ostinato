@@ -4,8 +4,22 @@ import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/screens/library_screen.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
+
+import 'support/slow_disk.dart';
+
+/// Rebuilds, one route transition, then the stage's own reads (real IO). The
+/// stage's loading state animates, so `pumpAndSettle` cannot be used here.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 2)),
+    );
+  }
+  await settleStageLoad(tester);
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -39,7 +53,7 @@ void main() {
     final navigator = find.byType(Navigator);
     final expectedRoot = recovery.value
         ? find.text('PASSWORD_RECOVERY', skipOffstage: false)
-        : find.byType(LibraryScreen, skipOffstage: false);
+        : find.byType(StageHomeScreen, skipOffstage: false);
     bool ready() =>
         navigator.evaluate().length == 1 && expectedRoot.evaluate().length == 1;
     for (var attempt = 0; attempt < 60 && !ready(); attempt++) {
@@ -58,7 +72,7 @@ void main() {
           'spinner=${find.byType(CircularProgressIndicator).evaluate().length}, '
           'contentError=${find.byKey(const Key('ostinato-content-load-failure')).evaluate().length}',
     );
-    await tester.pumpAndSettle();
+    await _settle(tester);
   }
 
   Future<NavigatorState> pushOldLesson(WidgetTester tester) async {
@@ -68,7 +82,7 @@ void main() {
         builder: (_) => const Scaffold(body: Text('OLD_LESSON')),
       ),
     );
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.text('OLD_LESSON'), findsOneWidget);
     return navigator;
   }
@@ -82,7 +96,7 @@ void main() {
       final oldNavigator = await pushOldLesson(tester);
 
       recovery.value = true;
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(userId.value, user);
       expect(find.text('PASSWORD_RECOVERY'), findsOneWidget);
       expect(find.text('OLD_LESSON'), findsNothing);
@@ -93,9 +107,9 @@ void main() {
       );
 
       recovery.value = false;
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.text('PASSWORD_RECOVERY'), findsNothing);
-      expect(find.byType(LibraryScreen), findsOneWidget);
+      expect(find.byType(StageHomeScreen), findsOneWidget);
       expect(
         tester.state<NavigatorState>(find.byType(Navigator)).canPop(),
         isFalse,
@@ -106,14 +120,14 @@ void main() {
     },
   );
 
-  testWidgets('cold-start recovery opens the form before the library', (
+  testWidgets('cold-start recovery opens the form before the stage', (
     tester,
   ) async {
     final userId = ValueNotifier<String?>(user);
     final recovery = ValueNotifier(true);
     await mount(tester, userId, recovery);
     expect(find.text('PASSWORD_RECOVERY'), findsOneWidget);
-    expect(find.byType(LibraryScreen), findsNothing);
+    expect(find.byType(StageHomeScreen), findsNothing);
     await tester.pumpWidget(const SizedBox());
     userId.dispose();
     recovery.dispose();
@@ -128,10 +142,10 @@ void main() {
       final oldNavigator = await pushOldLesson(tester);
       recovery.value = true;
       recovery.value = false;
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.text('OLD_LESSON'), findsNothing);
       expect(oldNavigator.mounted, isFalse);
-      expect(find.byType(LibraryScreen), findsOneWidget);
+      expect(find.byType(StageHomeScreen), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       userId.dispose();
       recovery.dispose();
@@ -147,10 +161,10 @@ void main() {
     final oldNavigator = await pushOldLesson(tester);
     userId.value = null;
     userId.value = user;
-    await tester.pumpAndSettle();
+    await _settle(tester);
     expect(find.text('OLD_LESSON'), findsNothing);
     expect(oldNavigator.mounted, isFalse);
-    expect(find.byType(LibraryScreen), findsOneWidget);
+    expect(find.byType(StageHomeScreen), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     userId.dispose();
     recovery.dispose();
@@ -166,10 +180,10 @@ void main() {
       final oldNavigator = await pushOldLesson(tester);
       phase.value = 'verifying';
       phase.value = 'verified';
-      await tester.pumpAndSettle();
+      await _settle(tester);
       expect(find.text('OLD_LESSON'), findsNothing);
       expect(oldNavigator.mounted, isFalse);
-      expect(find.byType(LibraryScreen), findsOneWidget);
+      expect(find.byType(StageHomeScreen), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
       userId.dispose();
       recovery.dispose();

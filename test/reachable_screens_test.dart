@@ -19,14 +19,13 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
-import 'package:ostinato/app/stage/stage_home_screen.dart'
-    show StageHomeScreen, stageLoadTimeout;
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato/main.dart';
 import 'package:ostinato_posture/ostinato_posture.dart' show SurfaceState;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'support/slow_disk.dart' as slow;
+import 'support/stage_root.dart';
 import 'support/ux_05f_rig.dart';
 
 /// GEZİLEBİLİR EKRAN SAYIMI — O-074.
@@ -337,13 +336,15 @@ void main() {
     /// varılanlar ayrı tutulur: iki sayı iki ayrı iddiadır.
     final Set<String> viaHost = <String>{};
     // TABANLAR (OST-139): sonda `expect`lenir; yazıldığı yerde sayılar
-    // yorumdur, burada KOD'dur. 25 = 17 açılıştan + 8 kapı/bayrak/sahte hesap açılarak.
-    const int floorAll = 25;
+    // yorumdur, burada KOD'dur. 26 = 18 açılıştan + 8 kapı/bayrak/sahte hesap açılarak.
+    // O2-072: 25 → 26 (StageIntroScreen).
+    const int floorAll = 26;
     // OST-016 (2.0): 17 → 16. `ComingSoonInstrumentScreen` (voice/piano
     // "Coming soon" page) was no longer reachable with shipped data: exactly
     // one screen fewer. OST-224 deleted the screen; the floor is unchanged.
     // YENİ-21: 16 → 17 (Ayarlar → Mikrofon sağlığı, enjeksiyonsuz dokunuş).
-    const int floorFromLaunch = 17;
+    // O2-072: 17 → 18 (sahne artık bayraksız kök).
+    const int floorFromLaunch = 18;
     void noteHost(
       WidgetTester t,
       String where,
@@ -377,7 +378,12 @@ void main() {
     for (int i = 0; i < 1; i++) {
       await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
     }
-    note(t, '2 Library', 'LibraryScreen', arrival: 'root');
+    // O2-072: kök sahnedir; kütüphaneye "Başka çalış" → "Kütüphaneyi aç"
+    // GERÇEK dokunuşlarıyla varılır.
+    await settleStageRoot(t);
+    note(t, '2 StageHome', 'StageHomeScreen', arrival: 'root');
+    await openLibraryFromStage(t);
+    note(t, '2b Stage → Library', 'LibraryScreen');
     requireSubstance(t, 'Library', 'Measured practice. Tuner. Weekly goal.');
 
     // Ayarlar
@@ -652,32 +658,20 @@ void main() {
       await t.pump(const Duration(milliseconds: 400));
     }
 
-    // (B1c) Sahne — `ostinatoStageHomeEnabled` (varsayılan false) KAPALI olduğundan üretim
-    // yolunda yoktur; `OstinatoHome` bayrağı parametre alır (main.dart:419-422): BAYRAK AÇIK
-    // bir derlemede, karşılamadan sonra, `stageHomeBuilder` verilmezse kök yüzey
-    // `?? const StageHomeScreen()`dir (OST-143: üretici bunu artık kök sayar).
+    // (B1c) "Ana ekran değişti" — yalnız 1.0.x'ten güncelleyene bir kez
+    // gösterilir; taze kurulum yürüyüşünde yoktur, işaret testten verilir.
     await hostApp(
       t,
       OstinatoHome(
         repo: repo,
         cueText: cueText,
-        store: InMemoryOnboardingStore(),
+        store: InMemoryOnboardingStore(complete: true, introSeen: false),
         alreadyOnboarded: true,
-        stageHomeOpen: true,
+        stageIntroPending: true,
       ),
     );
-    if (find.byType(StageHomeScreen).evaluate().isNotEmpty) {
-      noteHost(
-        t,
-        '22 StageHome (bayrak AÇIK)',
-        'StageHomeScreen',
-        arrival: 'root',
-      );
-    }
-    // Gerçek StageHome `_loadBounded` ile `stageLoadTimeout` (10 sn) zamanlayıcısı kurar; bu
-    // sahte-zamanlı yürüyüşte yükleme sonucu beklenmez, zamanlayıcı BOŞALTILIR (yoksa test
-    // "Timer is still pending" ile biter).
-    await t.pump(stageLoadTimeout + const Duration(seconds: 1));
+    noteHost(t, '22 StageIntro (güncelleyen)', 'StageIntroScreen', arrival: 'root');
+    requireSubstance(t, 'StageIntro', 'Home has changed');
 
     // (B1b) Üyelik sayfası — Ayarlar'dan (`settings_screen.dart:132-138`).
     // Üretimde sayfayı `AccountScope`taki `AccountConnection.
@@ -715,6 +709,8 @@ void main() {
         child: child,
       ),
     );
+    await settleStageRoot(t);
+    await openLibraryFromStage(t);
     if (await tapIfPossible(t, find.text('⚙')) &&
         await reveal(t, find.byKey(const Key('settings-membership'))) &&
         await tapIfPossible(t, find.byKey(const Key('settings-membership')))) {
@@ -975,8 +971,8 @@ void main() {
     // ZORUNDA: `notWalked`taki bir ekrana varılırsa `expect(reached,
     // expectedReachable)` kırmızı olur ve giriş SİLİNMELİ — bayat giriş
     // sessizce kalamaz.
-    // OST-143: `StageHomeScreen` buradan ÇIKTI — üretici `?? const StageHomeScreen()`
-    // dalını artık kök sayıyor (`rootSurfaces`) ve ekran aşağıda (B1c) `root` olarak yürünüyor.
+    // OST-143: `StageHomeScreen` buradan ÇIKTI — üretici onu kök sayıyor
+    // (`rootSurfaces`); O2-072'den beri açılıştan yürünüyor (2).
     // OST-224: empty again — `ComingSoonInstrumentScreen` was deleted from
     // `lib/` (guarded by `no_orphan_coming_soon_screen_test.dart`).
     const Map<String, String> notWalked = <String, String>{};

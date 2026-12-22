@@ -58,6 +58,10 @@ const Map<String, (String, String)> _covered = <String, (String, String)>{
     'a11y_guideline_content_screens_test.dart',
     'OnboardingScreen(',
   ),
+  'StageIntroScreen': (
+    'a11y_guideline_content_screens_test.dart',
+    'StageIntroScreen(',
+  ),
   'OstinatoHome': ('a11y_guideline_content_screens_test.dart', 'OstinatoHome('),
   // Pratik/çalışma ekranları.
   'DrillScreen': ('a11y_guideline_practice_screens_test.dart', 'DrillScreen('),

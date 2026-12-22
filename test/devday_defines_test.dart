@@ -104,8 +104,7 @@ Map<String, List<File>> _scanScope() {
 }
 
 void main() {
-  test('all three device-day flags are false without a --dart-define', () {
-    expect(ostinatoStageHomeEnabled, isFalse);
+  test('the device-day flags are false without a --dart-define', () {
     expect(ostinatoGhostScreenOpen, isFalse);
     // OST-149: first three minutes now has a device-day define; closed by default.
     expect(ostinatoFirstThreeMinutesOpen, isFalse);
@@ -121,7 +120,6 @@ void main() {
     ).readAsStringSync();
     const pairs = <String, String>{
       'ostinatoGhostScreenOpen': 'OSTINATO_DEVDAY_GHOST_SCREEN',
-      'ostinatoStageHomeEnabled': 'OSTINATO_DEVDAY_STAGE_HOME',
       'ostinatoFirstThreeMinutesOpen': 'OSTINATO_DEVDAY_FIRST_MINUTES',
     };
     for (final e in pairs.entries) {
@@ -136,7 +134,7 @@ void main() {
             '${e.key} must be bool.fromEnvironment(${e.value}) (default false)',
       );
     }
-    // The set of device-day defines in the policy is exactly these three.
+    // The set of device-day defines in the policy is exactly these.
     final names = RegExp(
       r"'(OSTINATO_DEVDAY_[A-Z_]+)'",
     ).allMatches(policy).map((m) => m.group(1)).toSet();
