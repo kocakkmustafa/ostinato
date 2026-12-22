@@ -7,7 +7,12 @@
 // Case 1 (one tap, one permission request) is pinned by
 // `ost_263_tek_dokunus_tek_istek_test.dart` and
 // `ost_266_pending_yarisi_test.dart`. Real device behaviour is not proven here.
+// Known limit: Android asks for audio focus only in play+record (practice,
+// latency step). The record-only tuner, room step and note observer get no
+// focus event there; for them only the iOS interruption is tested.
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -15,6 +20,8 @@ import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/audio_capture_channel.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
+import 'package:ostinato/app/audio/guitar_note_observation_controller.dart'
+    hide NoteAnalyzer;
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
@@ -138,7 +145,12 @@ void main() {
   setUp(resetAudioCaptureCoordinatorForTest);
 
   group('2 · another app or a call takes the microphone', () {
-    for (final reason in ['audio_focus_lost', 'session_interrupted']) {
+    // `input_changed` is how iOS reports a route change while running.
+    for (final reason in [
+      'audio_focus_lost',
+      'session_interrupted',
+      'input_changed',
+    ]) {
       test('practice, $reason: closes, says so, waits for the learner '
           'and drops the late analysis', () async {
         final stuck = Completer<NoteJudgement>();
@@ -254,6 +266,46 @@ void main() {
       },
     );
 
+    test('note observer: an interruption or iOS leaving the foreground closes '
+        'it, and it waits for a tap', () async {
+      final config = GuitarObservationConfig.fromJson(
+        jsonDecode(
+              File(
+                'assets/config/guitar-observation.v2.json',
+              ).readAsStringSync(),
+            )
+            as Map<String, dynamic>,
+      );
+      for (final (reason, phase) in [
+        ('session_interrupted', NoteObservationPhase.unavailable),
+        ('foreground_lost', NoteObservationPhase.idle),
+      ]) {
+        final channel = FakeAudioCaptureChannel();
+        final audio = _input(channel);
+        final observer = GuitarNoteObservationController(
+          config: config,
+          source: audio,
+        );
+        await pumpEventQueue();
+        await observer.start();
+        channel.pushRouteChange('ios:BuiltInMic');
+        await pumpEventQueue();
+        expect(observer.phase, NoteObservationPhase.calibrating);
+        channel.pushInterruption(reason);
+        await pumpEventQueue();
+        expect(observer.phase, phase);
+        expect(observer.isActive, isFalse);
+        expect(observer.observation, isNull);
+        binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        await pumpEventQueue();
+        expect(channel.isRunning, isFalse);
+        expect(observer.canStart, isTrue);
+        observer.dispose();
+        await audio.dispose();
+        await channel.dispose();
+      }
+    });
+
     test('setup: neither measuring step stores a half result', () async {
       for (final latency in [false, true]) {
         final channel = FakeAudioCaptureChannel();
@@ -261,13 +313,14 @@ void main() {
         final store = MemorySetupProfileStore();
         final c = SetupAudioController(audio: audio, store: store);
         latency ? await c.calibrateLatency() : await c.measureRoom();
+        final reason = latency ? 'audio_focus_lost' : 'session_interrupted';
         channel.pushChunk(Float64List(4800), sampleRate: _rate, tNativeUs: 0);
         await pumpEventQueue();
         expect(c.busy, isTrue);
-        channel.pushInterruption('audio_focus_lost');
+        channel.pushInterruption(reason);
         await pumpEventQueue();
         expect(c.phase, SetupAudioPhase.failed);
-        expect(c.failure, 'audio_focus_lost');
+        expect(c.failure, reason);
         expect(channel.isRunning, isFalse);
         expect(store.profile.room, isNull);
         expect(store.profile.latency, isEmpty);
@@ -467,6 +520,24 @@ void main() {
     test('start missing, the expected string ringing: no false pass', () async {
       final run = await lateStart('E2 F2', 40);
       expect(run.c.outcomes.first.mark, PracticeMark.couldNotHear);
+      expect(run.c.outcomes.first.reason, HearingReason.unclear);
+      // Control: without the "incomplete" mark this window would pass.
+      final r = run.requests.first;
+      expect(r.incomplete, isTrue);
+      final unaware = judgeNote(
+        NoteJudgeRequest(
+          samples: r.samples,
+          sampleRate: r.sampleRate,
+          kind: r.kind,
+          expectedMidi: r.expectedMidi,
+          expectedIndex: r.expectedIndex,
+          searchFrom: r.searchFrom,
+          searchTo: r.searchTo,
+          analysisMs: r.analysisMs,
+          roomFloorDb: r.roomFloorDb,
+        ),
+      );
+      expect(unaware.mark, PracticeMark.correct);
       await run.close();
     });
 
@@ -504,9 +575,19 @@ void main() {
       expect(judge(told: true).mark, PracticeMark.couldNotHear);
     });
 
-    test('nothing captured in the window: "could not hear"', () async {
-      final slice = CaptureBuffer().slice(0, 1000000);
-      expect(slice.incomplete, isTrue);
+    test('an empty buffer or a missing end is incomplete', () {
+      final buffer = CaptureBuffer();
+      expect(buffer.slice(0, 1000000).incomplete, isTrue);
+      buffer.push(
+        AudioChunk(
+          samples: Float64List(4800),
+          sampleRate: _rate,
+          tStartUs: 0,
+          clockDomain: AudioClockDomain.monotonic,
+        ),
+      );
+      expect(buffer.slice(0, 100000).incomplete, isFalse);
+      expect(buffer.slice(0, 200000).incomplete, isTrue);
     });
 
     test('a slice is complete up to the allowed clock jitter, not beyond', () {
