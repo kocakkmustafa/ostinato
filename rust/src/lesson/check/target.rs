@@ -79,7 +79,7 @@ fn pass(lesson: &V1Lesson, faults: &mut Faults) {
         &practice.drill,
     ) {
         let one_miss = asked > SHORT_SET && min == asked - 1;
-        if min * 100 < asked * share && !one_miss {
+        if min.saturating_mul(100) < asked * share && !one_miss {
             faults.add(
                 Rule::PassCount,
                 format!("minCorrect {min} of {asked} is under {share} %"),
