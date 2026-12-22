@@ -112,6 +112,7 @@ void main() {
     V1PracticeProgress records, {
     Future<bool> Function()? paid,
     bool playsWell = true,
+    AudioInputController? audio,
   }) => StageHomeScreen(
     catalog: catalog,
     progressFactory: (_) => records,
@@ -120,7 +121,7 @@ void main() {
         rig.controller = PracticeSessionController(
           score: score,
           tempo: tempo,
-          audio: rig.audio,
+          audio: audio ?? rig.audio,
           criteria: criteria,
           localClockUs: () => rig.local,
           analyzer: (_) async => NoteJudgement(
@@ -172,7 +173,12 @@ void main() {
       .id;
 
   /// The whole line on the stage, to the result page.
-  Future<void> playThrough(WidgetTester t, Rig05f rig) async {
+  /// (or only to the stored pass, when the result still waits).
+  Future<void> playThrough(
+    WidgetTester t,
+    Rig05f rig, {
+    V1PracticeRecord? Function()? untilPassed,
+  }) async {
     final c = rig.controller!;
     await tap(t, find.byKey(const Key('practice-start')));
     await t.pump(const Duration(seconds: 3)); // the preview, if any
@@ -182,8 +188,10 @@ void main() {
       i < 2000 && find.byType(PracticeResultScreen).evaluate().isEmpty;
       i++
     ) {
+      if (untilPassed?.call()?.passed ?? false) return;
       if (!c.running) {
-        await frames(t, 1);
+        await t.runAsync(() => Future<void>.delayed(Duration.zero));
+        await t.pump(const Duration(milliseconds: 10));
         continue;
       }
       final x = Float64List(4800);
@@ -280,6 +288,86 @@ void main() {
       await closeResult(t);
       expect(shown(t), first);
       await dispose05f(t, rig);
+    });
+
+    testWidgets('while the result is on its way, Play and the handles wait', (
+      t,
+    ) async {
+      final rig = Rig05f();
+      final slow = Completer<bool>();
+      var member = Future<bool>.value(false);
+      // One free lesson is left: what follows it needs a membership, and that
+      // answer is slow.
+      final last = catalog.lessons.lastWhere((l) => measured(l) && free(l.id));
+      final records = _Records(before(firstPaid.id))..records.remove(last.id);
+      await show(t, stage(rig, records, paid: () => member));
+      expect(shown(t), last.id);
+      member = slow.future;
+      await playThrough(t, rig, untilPassed: () => records.records[last.id]);
+      expect(find.byType(PracticeResultScreen), findsNothing);
+      await t.tap(find.byKey(const Key('practice-start')));
+      await t.pump();
+      expect(rig.controller!.running, isFalse, reason: 'no run is lost');
+      await t.tap(find.byKey(const Key('stage-handle-other')));
+      await t.pump();
+      expect(find.byKey(const Key('stage-library-entry')), findsNothing);
+      // The result does not wait longer than its limit.
+      await t.pump(stageNextLessonTimeout);
+      await frames(t);
+      expect(find.byType(PracticeResultScreen), findsOneWidget);
+      expect(find.text('Go to the next lesson'), findsNothing);
+      member = Future<bool>.value(true);
+      slow.complete(true);
+      await closeResult(t);
+      expect(shown(t), firstPaid.id);
+      await dispose05f(t, rig);
+    });
+
+    testWidgets('an answer that arrives during a start waits for its end', (
+      t,
+    ) async {
+      final rig = Rig05f();
+      final slow = Completer<bool>();
+      var member = Future<bool>.value(false);
+      final ask = Completer<PermissionStatus>();
+      final audio = AudioInputController(
+        channel: rig.channel,
+        requestMicrophonePermission: () => ask.future,
+        pcmDeliveryTimeout: const Duration(minutes: 5),
+      );
+      await show(
+        t,
+        stage(
+          rig,
+          _Records(before(firstPaid.id)),
+          paid: () => member,
+          audio: audio,
+        ),
+      );
+      final during = shown(t);
+      member = slow.future;
+      await openSettingsFromStage(t);
+      await closePage(t);
+      await tap(t, find.byKey(const Key('stage-layer-close')));
+      await t.tap(find.byKey(const Key('practice-start')));
+      await t.pump();
+      // The system's microphone question is open; now the answer comes.
+      member = Future<bool>.value(true);
+      slow.complete(true);
+      await frames(t, 3);
+      expect(shown(t), during);
+      ask.complete(PermissionStatus.granted);
+      await frames(t, 3);
+      await listen05f(t, rig);
+      expect(rig.controller!.running, isTrue, reason: 'the start went on');
+      await t.tap(find.byKey(const Key('practice-stop')));
+      await frames(t);
+      if (find.byType(PracticeResultScreen).evaluate().isNotEmpty) {
+        await closeResult(t);
+      }
+      expect(shown(t), firstPaid.id);
+      await dispose05f(t, rig);
+      await t.runAsync(audio.dispose);
     });
 
     testWidgets('an answer that arrives during a run is not lost', (t) async {
@@ -384,20 +472,38 @@ void main() {
       await dispose05f(t, rig);
     });
 
-    testWidgets('a membership that cannot be asked keeps what stands there', (
+    testWidgets('a lesson left out in level 1 does not pull a member back', (
       t,
     ) async {
       final rig = Rig05f();
-      Future<bool> Function() paid = () async => true;
-      final done = _Records(before(firstPaid.id));
-      await show(t, stage(rig, done, paid: () => paid()));
-      expect(shown(t), firstPaid.id);
-      paid = () => throw StateError('offline');
-      await openSettingsFromStage(t);
-      await closePage(t);
-      expect(shown(t), firstPaid.id);
+      final done = _Records(before('gtr-s2-m07-01'));
+      final left = catalog.lessons.firstWhere(
+        (l) => measured(l) && !catalog.units.any((u) => u.gate.id == l.id),
+      );
+      expect(left.id, startsWith('gtr-s1-'));
+      done.records.remove(left.id);
+      await show(t, stage(rig, done, paid: () async => true));
+      expect(shown(t), startsWith('gtr-s2-'));
       await dispose05f(t, rig);
     });
+
+    testWidgets(
+      'a membership answer that never comes keeps what stands there',
+      (t) async {
+        final rig = Rig05f();
+        Future<bool> Function() paid = () async => true;
+        final done = _Records(before(firstPaid.id));
+        await show(t, stage(rig, done, paid: () => paid()));
+        expect(shown(t), firstPaid.id);
+        paid = () => Completer<bool>().future;
+        await openSettingsFromStage(t);
+        await closePage(t);
+        await t.pump(stagePaidCheckTimeout);
+        await frames(t);
+        expect(shown(t), firstPaid.id);
+        await dispose05f(t, rig);
+      },
+    );
   });
 
   group('a purchase reaches the stage', () {
@@ -524,7 +630,7 @@ void main() {
         // Back: the focus is on the stage again.
         await closePage(t);
         expect(find.byType(screen), findsNothing);
-        expect(inside(find.byKey(const Key('stage-home'))), isTrue);
+        expect(inside(find.byKey(const Key('stage-handle-other'))), isTrue);
         await dispose05f(t, rig);
       });
     }

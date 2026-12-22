@@ -454,7 +454,7 @@ class OstinatoHome extends StatefulWidget {
   /// O2-072: an earlier version's learner has not seen [StageIntroScreen] yet.
   final bool stageIntroPending;
 
-  /// The app keeps one across account changes; null = this widget's own.
+  /// The app state keeps one while it lives; null = this widget's own.
   final FirstRunSession? session;
 
   @override

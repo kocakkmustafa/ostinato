@@ -78,7 +78,7 @@ class PracticeLoopScreen extends StatefulWidget {
   /// OST-UX-05d: called once the finished run's store write is over (done or
   /// failed), so a host can re-read the stored records. Null = nothing.
   final VoidCallback? onRunRecorded;
-  final PracticeResultHost? resultHost; // stage only (O2-072)
+  final PracticeResultHost? resultHost; // stage only
 
   /// OST-UX-05c: asked when Play is tapped, before anything starts. False (or
   /// an error) = the run does not begin (fail closed); the stage re-verifies
@@ -354,13 +354,13 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   bool _starting = false;
 
   void _start() {
-    if (_previewing || _mirrorOpening) return; // a second tap
+    if (_previewing || _mirrorOpening || _resultDue) return; // not twice
     final guard = widget.beforeStart;
     if (guard == null) {
       _beginOrPreview();
       return;
     }
-    if (_starting) return; // a second tap while the guard is being asked
+    if (_starting) return; // the guard is being asked
     setState(() => _starting = true);
     unawaited(() async {
       var ok = false;

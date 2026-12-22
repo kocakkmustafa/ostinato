@@ -282,6 +282,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   bool _owed = false;
   int _refreshTurn = 0;
 
+  /// A [_refresh] waits for its answer.
+  bool _refreshing = false;
+
+  /// The result of a passed run waits for [_findNext]: nothing opens now.
+  bool _finding = false;
+
   /// The last sound answer of this account was "a member". Only used to find
   /// the next lesson without a wait; Play asks again.
   bool _memberSeen = false;
@@ -550,7 +556,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (returned && id == _accountId) unawaited(_refresh());
     if (!_inited || id != _accountId) {
       _inited = true;
-      _inResult = _owed = _memberSeen = false;
+      _inResult = _owed = _memberSeen = _refreshing = false;
       _upNext = null;
       _accountId = id;
       _newerFile = _damagedFile = _damagedWeekly = false;
@@ -621,10 +627,14 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     return load;
   }
 
-  /// [afterRun]: a member seen before is not asked again.
+  /// [afterRun]: a result waits, so the catalog of the first read is used and
+  /// a member seen before is not asked again.
   Future<_StageLoad?> _read(String? id, {bool afterRun = false}) async {
     try {
-      final catalog = widget.catalog ?? await V1CourseCatalog.load();
+      final catalog =
+          widget.catalog ??
+          (afterRun ? _ghostCatalog : null) ??
+          await V1CourseCatalog.load();
       _ghostCatalog = catalog;
       final records = await _progress!.load();
       final checksStore =
@@ -672,11 +682,18 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       final next = state.next;
       final lessons = catalog.lessons.where(measured);
       bool waits(V1CourseLesson l) => state.isOpen(l.id) && !state.isDone(l);
-      // The learner's place: the first open measured lesson not done, else the
-      // last one they did. Beyond the free lessons it needs a membership.
+      // The learner's place: in the level of the last lesson they did, or
+      // after it, the first open measured lesson not done; else that last one.
+      // A lesson left out in an earlier level stays in the list and does not
+      // pull them back. Beyond the free lessons it needs a membership.
+      int level(V1CourseLesson l) => catalog.unitOf(l.id).level;
+      final last = lessons.where(state.isDone).lastOrNull;
       final place =
-          lessons.where(waits).firstOrNull ??
-          lessons.where(state.isDone).lastOrNull;
+          lessons
+              .where((l) => last == null || level(l) >= level(last))
+              .where(waits)
+              .firstOrNull ??
+          last;
       if (place != null && !free(place)) await askMember();
       // Without one the same rule among the free lessons; with the whole
       // course done, or nothing done and nothing open, the first of them.
@@ -776,8 +793,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     final id = _accountId;
     final turn = ++_refreshTurn;
     _owed = false;
+    _refreshing = true;
     final load = await _loadBounded(id);
     if (!mounted || id != _accountId || turn != _refreshTurn) return;
+    _refreshing = false;
     if (load?.data == null) return;
     // A run that started meanwhile keeps its lesson: asked again when it ends.
     if (_busy || _inResult) {
@@ -802,6 +821,16 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     _ranThisSession = false;
   });
 
+  /// Play was tapped: an answer still on its way must not rebuild the screen
+  /// under the start (the microphone question may be open). It is asked again
+  /// when the run ends.
+  void _holdRefresh() {
+    if (!_refreshing) return;
+    _refreshing = false;
+    _refreshTurn++;
+    _owed = true;
+  }
+
   /// A run ended without a result: what it held back is read now.
   void _settleOwed() {
     if (!_owed) return;
@@ -815,10 +844,12 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Future<bool> _findNext() async {
     final id = _accountId;
     _upNext = null;
+    _finding = true;
     final load = await _bounded(
       _read(id, afterRun: true),
       stageNextLessonTimeout,
     );
+    _finding = false;
     if (!mounted || id != _accountId) return false;
     final data = load?.data;
     if (data == null || load!.memberUnknown) {
@@ -838,7 +869,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     final next = _upNext;
     _upNext = null;
     if (action != null && action is! ResultActionNextLesson) return;
-    if (next != null) {
+    if (_busy) {
+      _owed = true; // never under a run
+    } else if (next != null) {
+      _refreshTurn++; // an older answer on its way does not undo this
       _show(next);
     } else if (_owed) {
       unawaited(_refresh());
@@ -948,7 +982,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   }
 
   void _tapHandle(StageHandle h) {
-    if (_busy) return;
+    if (_busy || _finding) return;
     widget.onHandle?.call(context, h);
     _layers.openLayer(switch (h) {
       StageHandle.another => StageLayer.other,
@@ -971,6 +1005,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// own step and is NEVER timed out. A plain refusal (false) is silent.
   Future<bool> _admitPaid(String lessonId) async {
     _setStartUnverified(false);
+    _holdRefresh();
     try {
       final check = _paidCheck;
       if (check != null) {
@@ -1591,7 +1626,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 seed: widget.seed,
                 listeningOff: _micOff,
                 tuningCardSeen: _tuningSeen,
-                onStarted: () => _tuningSeen = true,
+                onStarted: () {
+                  _tuningSeen = true;
+                  _holdRefresh();
+                },
                 onPreviewChanged: _onPreview,
                 onRunRecorded: _afterRun,
                 resultHost: PracticeResultHost(
