@@ -142,6 +142,16 @@ platform_interface.VideoPlayerPlatform get _videoPlayerPlatform {
   return platform_interface.VideoPlayerPlatform.instance;
 }
 
+// The platform that opened each controller's player. Kept outside the class:
+// a controller that only implements [VideoPlayerController] has no private
+// members, and [VideoPlayer] must still build with it.
+final Expando<platform_interface.VideoPlayerPlatform> _boundPlatforms =
+    Expando<platform_interface.VideoPlayerPlatform>();
+
+platform_interface.VideoPlayerPlatform _boundPlatformOf(
+  VideoPlayerController controller,
+) => _boundPlatforms[controller] ?? _videoPlayerPlatform;
+
 /// The duration, current position, buffering state, error state and settings
 /// of a [VideoPlayerController].
 @immutable
@@ -514,9 +524,8 @@ class VideoPlayerController extends ValueNotifier<VideoPlayerValue> {
   bool _isDisposed = false;
   bool _disposeRequested = false;
   Completer<void>? _creatingCompleter;
-  platform_interface.VideoPlayerPlatform? _playerPlatform;
   platform_interface.VideoPlayerPlatform get _boundPlatform =>
-      _playerPlatform ?? _videoPlayerPlatform;
+      _boundPlatformOf(this);
   StreamSubscription<dynamic>? _eventSubscription;
   _VideoAppLifeCycleObserver? _lifeCycleObserver;
 
@@ -545,7 +554,7 @@ class VideoPlayerController extends ValueNotifier<VideoPlayerValue> {
       throw StateError('Video controller is already initialized or disposed.');
     }
     final platform = _videoPlayerPlatform;
-    _playerPlatform = platform;
+    _boundPlatforms[this] = platform;
     final bool allowBackgroundPlayback =
         videoPlayerOptions?.allowBackgroundPlayback ?? false;
     if (!allowBackgroundPlayback) {
@@ -1129,7 +1138,7 @@ class _VideoPlayerState extends State<VideoPlayer> {
         ? Container()
         : _VideoPlayerWithRotation(
             rotation: widget.controller.value.rotationCorrection,
-            child: widget.controller._boundPlatform.buildViewWithOptions(
+            child: _boundPlatformOf(widget.controller).buildViewWithOptions(
               platform_interface.VideoViewOptions(playerId: _playerId),
             ),
           );
