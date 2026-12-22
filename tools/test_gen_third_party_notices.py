@@ -1,6 +1,8 @@
 """gen_third_party_notices: SBOM -> NOTICE üretilen blok + uygulama içi Dart kaydı (OST-076)."""
 
+import json
 import unittest
+from pathlib import Path
 
 import gen_third_party_notices as n
 
@@ -151,6 +153,82 @@ class CargoNoticeTest(unittest.TestCase):
     def test_native_groups_do_not_swallow_cargo(self):
         groups = n.native_groups(n.bundled(CARGO_SBOM, POLICY), {"Apache-2.0": "A", "protobuf": "P", "MIT": "M"})
         self.assertEqual(groups, [])
+
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+def real_inputs():
+    sbom = json.loads((REPO / "sbom" / "ostinato.cdx.json").read_text(encoding="utf-8"))
+    policy = json.loads((REPO / "tools" / "license_policy.v1.json").read_text(encoding="utf-8"))
+    doc = json.loads((n.PARTS_DIR / "parts.json").read_text(encoding="utf-8"))
+    return doc, n.bundled(sbom, policy)
+
+
+def items_with(ios="0.10.21", android="0.10.29"):
+    return [{"name": "MediaPipeTasksVision", "version": ios, "eco": "cocoapods", "ids": ["Apache-2.0"]},
+            {"name": "com.google.mediapipe:tasks-vision", "version": android, "eco": "maven",
+             "ids": ["Apache-2.0"]}]
+
+
+PARTS = {"measured": {"ios": "0.10.21", "android": "0.10.29"}, "parts": [
+    {"name": "zeta", "license": "MIT", "platforms": ["ios"], "text": "zeta.txt", "source": "https://e/z"},
+    {"name": "Alpha", "license": "Apache-2.0", "platforms": ["ios"], "text": "@Apache-2.0", "source": "https://e/a"},
+]}
+
+
+class InsideMediaPipeTest(unittest.TestCase):
+    """O2-114: third-party code compiled into the prebuilt MediaPipe binaries."""
+
+    def test_the_real_list_matches_the_locked_mediapipe_versions_and_has_every_text(self):
+        doc, items = real_inputs()
+        parts = n.mediapipe_parts(doc, items)
+        names = [p["name"] for p in parts]
+        self.assertEqual(len(names), len(set(names)))
+        for part in parts:
+            with self.subTest(part=part["name"]):
+                self.assertTrue(part["source"].startswith(("https://", "http://")))
+                self.assertTrue(set(part["platforms"]) <= {"android", "ios"} and part["platforms"])
+                if part["text"].startswith("@"):
+                    self.assertIn(part["text"], ("@Apache-2.0", "@protobuf"))
+                else:
+                    self.assertTrue((n.PARTS_DIR / part["text"]).read_text(encoding="utf-8").strip())
+
+    def test_no_text_file_is_left_without_a_part(self):
+        doc, _ = real_inputs()
+        used = {p["text"] for p in doc["parts"]}
+        self.assertEqual({f.name for f in n.PARTS_DIR.glob("*.txt")}, used - {"@Apache-2.0", "@protobuf"})
+
+    def test_eigen_names_where_its_source_is(self):
+        text = (n.PARTS_DIR / "eigen-mpl2.txt").read_text(encoding="utf-8")
+        self.assertIn("Mozilla Public License", text)
+        self.assertIn("https://gitlab.com/libeigen/eigen", text)
+
+    def test_another_mediapipe_version_is_an_error_on_either_platform(self):
+        for items in (items_with(ios="0.10.22"), items_with(android="1.0.1"), items_with()[:1], []):
+            with self.subTest(items=items), self.assertRaises(ValueError):
+                n.mediapipe_parts(PARTS, items)
+        self.assertEqual([p["name"] for p in n.mediapipe_parts(PARTS, items_with())], ["Alpha", "zeta"])
+
+    def test_shared_texts_join_their_group_and_own_texts_get_one_each(self):
+        groups = [{"key": "Apache-2.0", "packages": ["native 1"], "text": "APACHE"}]
+        out = n.inside_groups(groups, PARTS["parts"], lambda name: "TEXT OF " + name)
+        self.assertEqual(out[0]["packages"], ["native 1", "Alpha (inside MediaPipe)"])
+        self.assertEqual(out[1], {"key": "mediapipe-zeta.txt", "packages": ["zeta (inside MediaPipe)"],
+                                  "text": "TEXT OF zeta.txt"})
+        self.assertEqual(groups[0]["packages"], ["native 1"])  # input is not changed
+
+    def test_a_missing_shared_group_or_an_empty_text_is_an_error(self):
+        with self.assertRaises(ValueError):
+            n.inside_groups([], PARTS["parts"], lambda name: "T")
+        groups = [{"key": "Apache-2.0", "packages": [], "text": "APACHE"}]
+        with self.assertRaises(ValueError):
+            n.inside_groups(groups, PARTS["parts"], lambda name: "  \n")
+
+    def test_notice_lists_each_part_with_licence_and_source(self):
+        text = n.render_inside(n.mediapipe_parts(PARTS, items_with()), PARTS["measured"])
+        self.assertIn("- zeta · MIT · ios · https://e/z", text)
+        self.assertIn("iOS 0.10.21 ve Android 0.10.29", text)
 
 
 if __name__ == "__main__":

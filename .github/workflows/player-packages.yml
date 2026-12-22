@@ -1,0 +1,133 @@
+name: player-packages
+
+# O2-114: the patched video player packages (third_party/video_player_permit) have their own
+# tests, which no other job runs. Dart and Android here; the iOS tests stay by hand (they need a
+# separate example build, see third_party/video_player_permit/NOTICE.md). NOT a required check
+# until it has been green several times (docs/gates/REQUIRED-CHECKS.md).
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  player-dart:
+    name: player-dart
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Pub önbelleği (yalnız bu iş; jetonlu işe geçmez)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-player-dart-${{ runner.os }}-${{ hashFiles('**/pubspec.lock', 'third_party/video_player_permit/*/pubspec.yaml') }}
+
+      # subosito/flutter-action v2 (SHA ile sabitli)
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+
+      # The four packages are copied out of the repository; each gets overrides that point to its
+      # patched siblings. They have no lock file, so their test tools resolve fresh on each run,
+      # which is why this job holds no secret at all. The floors are the counts of 2026-12-22.
+      - name: Yamalı video oynatıcı paketleri — Dart (analyze, testler ve test sayısı)
+        run: |
+          set -euo pipefail
+          W="$(mktemp -d)"
+          cp -R third_party/video_player_permit/. "$W"
+          count=0
+          for d in "$W"/*/; do
+            p="$(basename "$d")"
+            { echo "dependency_overrides:"
+              for o in video_player_android-2.12.2 video_player_avfoundation-2.12.0 video_player_platform_interface-6.9.0; do
+                [ "$o" = "$p" ] || printf '  %s:\n    path: ../%s\n' "${o%-*}" "$o"
+              done; } > "$d/pubspec_overrides.yaml"
+            case "$p" in
+              video_player-*) floor=116 ;;
+              video_player_android-*) floor=65 ;;
+              video_player_avfoundation-*) floor=39 ;;
+              video_player_platform_interface-*) floor=38 ;;
+              *) echo "unknown package $p: give it a test floor"; exit 1 ;;
+            esac
+            (cd "$d" && flutter pub get --no-example && flutter analyze --no-pub lib test \
+              && flutter test --no-pub --file-reporter "json:$W/$p.jsonl")
+            python3 - "$W/$p.jsonl" "$floor" "$p" <<'PY'
+          import json, sys
+          events = [json.loads(line) for line in open(sys.argv[1], encoding="utf-8") if line.startswith("{")]
+          passed = sum(1 for e in events if e.get("type") == "testDone" and not e["hidden"]
+                       and not e["skipped"] and e["result"] == "success")
+          print(f"{sys.argv[3]}: {passed} tests passed, floor {sys.argv[2]}")
+          sys.exit(0 if passed >= int(sys.argv[2]) else 1)
+          PY
+            count=$((count + 1))
+          done
+          [ "$count" -eq 4 ] || { echo "expected 4 patched packages, ran $count"; exit 1; }
+
+  player-android:
+    name: player-android
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    env:
+      # Same job-level env as every Flutter job (reason: see the git history of checks.yml).
+      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Pub önbelleği (bu işe ayrı anahtar; restore-keys yok)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-players-${{ runner.os }}-${{ hashFiles('**/pubspec.lock', 'third_party/video_player_permit/*/pubspec.yaml') }}
+
+      # subosito/flutter-action v2 (SHA ile sabitli)
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: 3.47.9
+          channel: stable
+
+      - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
+        if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
+        run: |
+          git config --global url."https://x-access-token:${MOTION_CORE_RO_TOKEN}@github.com/kocakkmustafa/motion-core.git".insteadOf "https://github.com/kocakkmustafa/motion-core.git"
+
+      # The Android module is built as part of the app's Gradle project.
+      - run: flutter pub get --enforce-lockfile
+
+      - name: Gradle önbelleği (bu işe ayrı anahtar; YALNIZ tam anahtar, restore-keys YOK)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper/dists
+          key: gradle-players-${{ runner.os }}-flutter-3.47.9-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/**/*.gradle.kts', 'android/gradle.properties', 'third_party/video_player_permit/*/android/build.gradle.kts', '**/pubspec.lock') }}
+
+      - name: Gradle bağımlılıkları ön-çözme (YALNIZ bu adım ağ hatasında yeniden dener)
+        run: |
+          flutter_root="${FLUTTER_ROOT:-$(dirname "$(dirname "$(command -v flutter)")")}"
+          cp -Rn "$flutter_root/bin/cache/artifacts/gradle_wrapper/." android/
+          chmod +x android/gradlew
+          python3 tools/ci_net_retry.py -- android/gradlew -p android -I ../tools/ci_resolve_all.init.gradle.kts ciResolveAll --console=plain
+
+      - name: Yamalı video oynatıcı — Android JVM birim testleri
+        run: |
+          cd android
+          ./gradlew :video_player_android:testDebugUnitTest --console=plain
+
+      # Gradle succeeds with NO-SOURCE when it finds no test: the count makes that red.
+      - name: Android test sayısı kapısı — 130 test, 0 düşük, 0 atlanan
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as E
+          files = glob.glob("build/video_player_android/test-results/testDebugUnitTest/*.xml")
+          suites = [E.parse(p).getroot() for p in files]
+          n = {k: sum(int(s.get(k)) for s in suites) for k in ("tests", "failures", "errors", "skipped")}
+          print(n)
+          raise SystemExit(n != {"tests": 130, "failures": 0, "errors": 0, "skipped": 0})
+          PY
