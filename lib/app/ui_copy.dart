@@ -13,6 +13,13 @@ String uiText(
   Map<String, Object?> values = const {},
 }) => localized(context, copy.$1, copy.$2, values: values);
 
+/// Several sentences of one notice, each on its own line.
+Widget uiLines(BuildContext context, List<UiCopy> lines) => Column(
+  mainAxisSize: MainAxisSize.min,
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [for (final line in lines) Text(uiText(context, line))],
+);
+
 /// Joins two already localized sentences: Chinese and Japanese sentences
 /// follow each other without a space.
 String joinSentences(BuildContext context, String first, String second) {

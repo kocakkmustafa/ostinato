@@ -70,6 +70,11 @@
       "id": "statusPassed",
       "en": "DONE · TEST PASSED",
       "tr": "YAPILDI · TEST GEÇİLDİ"
+    },
+    {
+      "id": "partsQuarantined",
+      "en": "Your saved test parts could not be read, so your tests start from the first part. The damaged file stays on this device.",
+      "tr": "Kayıtlı test bölümlerin okunamadı, bu yüzden testlerin ilk bölümden başlıyor. Hasarlı dosya bu cihazda kalır."
     }
   ]
 }

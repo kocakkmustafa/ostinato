@@ -401,11 +401,12 @@ void main() {
       expect(_card, findsNothing);
       await dispose05f(tester, rig);
     });
-    testWidgets('stageMode: no card', (tester) async {
+    // O2-064: the stage shows the card too (test/o2_064_mirror_same_card_test).
+    testWidgets('stageMode: the same card', (tester) async {
       _tall(tester);
       await tester.pumpWidget(screen(_lessons.first, open: true, stage: true));
       await tester.pump();
-      expect(_card, findsNothing);
+      expect(_card, findsOneWidget);
       await dispose05f(tester, rig);
     });
   });

@@ -62,6 +62,9 @@ class _Marker implements SessionInstallMarkerStore {
     if (failSet != null) throw failSet!;
     set = true;
   }
+
+  @override
+  Future<void> clear() async => set = false;
 }
 
 class _ThrowingMarker extends _Marker {

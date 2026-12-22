@@ -5,6 +5,8 @@ import 'package:path_provider/path_provider.dart';
 
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
+import '../practice/loop/practice_progress_store.dart'
+    show NewerSchemaFile, deleteCourseFile, isNewerSchema, loadOrQuarantine;
 
 /// One section's latest result in a test flow. A passed section stays passed;
 /// a later different result never undoes it (only failed parts are retried).
@@ -48,8 +50,12 @@ abstract interface class TestFlowProgress {
 /// `v1_test_flow.v1.json` beside the lesson checks in the account directory,
 /// so the flow resumes at the first unfinished part after a restart. Local
 /// only: no audio, no answers, only which part passed and when.
+///
+/// O2-087: a damaged file is set aside (`.corrupt-<date>`) and the parts start
+/// again; a NEWER app's file is never written: load and record throw
+/// [NewerSchemaFile].
 final class TestFlowStore implements TestFlowProgress {
-  TestFlowStore({this.directoryProvider, this.accountUserId})
+  TestFlowStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
         final root =
             await (directoryProvider ?? getApplicationSupportDirectory)();
@@ -60,7 +66,17 @@ final class TestFlowStore implements TestFlowProgress {
 
   final Future<Directory> Function()? directoryProvider;
   final String? accountUserId;
+  final DateTime Function()? now;
   final AccountDataOperations _operations;
+
+  static bool _quarantined = false;
+
+  /// True once after a damaged file was set aside; clears the flag.
+  static bool takeQuarantined() {
+    final taken = _quarantined;
+    _quarantined = false;
+    return taken;
+  }
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
@@ -71,9 +87,15 @@ final class TestFlowStore implements TestFlowProgress {
   );
 
   Future<Map<String, Map<int, TestSectionResult>>> _loadAll(File file) async {
-    if (!await file.exists()) return {};
-    final decoded =
-        jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+    final loaded = await loadOrQuarantine(file, now, _parse, notify: false);
+    if (loaded.newerSchema) throw const NewerSchemaFile();
+    if (loaded.quarantined) _quarantined = true;
+    return loaded.records;
+  }
+
+  static Map<String, Map<int, TestSectionResult>> _parse(String text) {
+    final decoded = jsonDecode(text) as Map<String, dynamic>;
+    if (isNewerSchema(decoded['schemaVersion'])) throw const NewerSchemaFile();
     if (decoded['schemaVersion'] != 1) {
       throw const FormatException('Unsupported test flow schema');
     }
@@ -87,6 +109,12 @@ final class TestFlowStore implements TestFlowProgress {
         },
     };
   }
+
+  /// The learner's own reset of the lesson progress.
+  Future<void> reset() => _run(deleteCourseFile, writing: true);
+
+  /// Every lesson's section results (O2-087: the progress copy).
+  Future<Map<String, Map<int, TestSectionResult>>> loadAll() => _run(_loadAll);
 
   @override
   Future<Map<int, TestSectionResult>> load(String lessonId) =>

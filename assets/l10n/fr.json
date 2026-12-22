@@ -1362,7 +1362,7 @@
 "0016fa7101b9f732":"Apprends la guitare en jouant.",
 "e17ac651a15448e1":"Pour réussir une leçon, au moins 80 % de ses notes doivent être justes ; la leçon suivante s’ouvre alors. Les premières leçons de chaque cours sont gratuites ; les suivantes nécessitent un abonnement Ostinato ou Motion+.",
 "41fb99cf6ac3bddc":"Microphone",
-"b326a0ea47f95335":"La caméra n’est utilisée que dans quelques leçons de mise en place, pour observer la posture et la position de la main. Nous demandons l’autorisation dans cette leçon. L’image est traitée sur cet appareil. Toutes les autres leçons fonctionnent sans caméra.",
+"3c084ac403e47237":"La caméra n’est utilisée que dans quelques leçons de mise en place : comme miroir pour tes mains et, dans la leçon sur la position assise, pour un indice sur ton inclinaison. Nous demandons l’autorisation dans cette leçon. L’image est traitée sur cet appareil. Toutes les autres leçons fonctionnent sans caméra.",
 "311bd36458c5a126":"Ta progression",
 "1ba7a84412607102":"Tes résultats de leçons, ta série et ton objectif hebdomadaire sont conservés sur cet appareil. Si tu te connectes à un compte Motion et que tu acceptes, ils sont synchronisés avec ton compte pour que tu puisses continuer sur un autre appareil.",
 "93f893c58bac726c":"Pratique mesurée. Accordeur. Objectif hebdomadaire.",
@@ -2273,6 +2273,14 @@
 "b99ef11d704969aa":"Numéro de tablature",
 "270070c9147dd460":"Nom de note",
 "d0fbe252c4bbaaa5":"Pour afficher les bonnes options d'abonnement, Ostinato a d'abord besoin de ton mois et de ton année de naissance.",
-"d630199ad147955a":"Saisir le mois et l'année de naissance"
+"d630199ad147955a":"Saisir le mois et l'année de naissance",
+"f1f02203c4363511":"Mets à jour l'appli pour voir ta progression enregistrée.",
+"a9efaaa53bc6a72f":"Les parties de test enregistrées n'ont pas pu être lues ; tes tests repartent donc de la première partie. Le fichier endommagé reste sur cet appareil.",
+"afb3bfd00b7a240c":"Copier ta progression",
+"bcfd367a0616d6ce":"Copie tes résultats de leçons, tes auto-vérifications et tes parties de test sous forme de texte lisible (JSON). Colle-le là où tu veux le garder. La copie ne contient ni adresse e-mail, ni achat, ni enregistrement sonore. Cette version ne peut pas recharger la copie dans l'appli.",
+"cc62f104a105b87a":"Copier la progression",
+"162f0b048402f658":"Progression copiée. Colle-la là où tu veux la garder.",
+"e4065c4c279201ee":"Il n'y a aucune progression enregistrée à copier.",
+"33aa8683734f39bd":"La progression n'a pas pu être copiée. Réessaie."
 }
 }

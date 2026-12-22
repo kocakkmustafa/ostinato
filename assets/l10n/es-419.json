@@ -1362,7 +1362,7 @@
 "0016fa7101b9f732":"Aprende guitarra tocando.",
 "e17ac651a15448e1":"Para aprobar una lección, al menos el 80 % de sus notas debe ser correcto; entonces se abre la siguiente lección. Las primeras lecciones de cada curso son gratis; las siguientes requieren una suscripción a Ostinato o Motion+.",
 "41fb99cf6ac3bddc":"Micrófono",
-"b326a0ea47f95335":"La cámara se usa solo en algunas lecciones de preparación, para observar la postura y la posición de la mano. Pedimos el permiso en esa lección. La imagen se procesa en este dispositivo. Todas las demás lecciones funcionan sin cámara.",
+"3c084ac403e47237":"La cámara se usa solo en algunas lecciones de preparación: como espejo para tus manos y, en la lección de sentarse, para una pista sobre cuánto te inclinas. Pedimos el permiso en esa lección. La imagen se procesa en este dispositivo. Todas las demás lecciones funcionan sin cámara.",
 "311bd36458c5a126":"Tu progreso",
 "1ba7a84412607102":"Tus resultados de lecciones, tu racha y tu meta semanal se guardan en este dispositivo. Si inicias sesión en una cuenta de Motion y lo aceptas, se sincronizan con tu cuenta para que puedas continuar en otro dispositivo.",
 "93f893c58bac726c":"Práctica medida. Afinador. Meta semanal.",
@@ -2273,6 +2273,14 @@
 "b99ef11d704969aa":"Número de tablatura",
 "270070c9147dd460":"Nombre de nota",
 "d0fbe252c4bbaaa5":"Para mostrarte las opciones de membresía adecuadas, Ostinato necesita primero tu mes y año de nacimiento.",
-"d630199ad147955a":"Ingresar mes y año de nacimiento"
+"d630199ad147955a":"Ingresar mes y año de nacimiento",
+"f1f02203c4363511":"Actualiza la app para ver tu progreso guardado.",
+"a9efaaa53bc6a72f":"No se pudieron leer las partes guardadas de tus pruebas, por eso tus pruebas empiezan desde la primera parte. El archivo dañado se queda en este dispositivo.",
+"afb3bfd00b7a240c":"Copiar tu progreso",
+"bcfd367a0616d6ce":"Copia tus resultados de las lecciones, tus autoverificaciones y las partes de tus pruebas como texto legible (JSON). Pégalo donde quieras guardarlo. La copia no incluye correo electrónico, compras ni grabaciones de sonido. Esta versión no puede volver a cargar la copia en la app.",
+"cc62f104a105b87a":"Copiar progreso",
+"162f0b048402f658":"Progreso copiado. Pégalo donde quieras guardarlo.",
+"e4065c4c279201ee":"No hay progreso guardado en las lecciones para copiar.",
+"33aa8683734f39bd":"No se pudo copiar el progreso. Inténtalo de nuevo."
 }
 }

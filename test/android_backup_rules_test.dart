@@ -4,7 +4,13 @@
 // fails here.
 import 'dart:io';
 
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/session/ostinato_session_storage.dart';
+import 'package:ostinato/app/session/session_install_guard.dart';
+// The plain store of supabase_flutter; tests only, no new package.
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences/shared_preferences.dart';
 
 const _secureFiles = <String>[
   'FlutterSecureStorage.xml',
@@ -51,6 +57,8 @@ void expectExcludesLegacySession(String section, String where) {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('full-backup-content excludes the secure-storage files', () {
     expectExcludes(_section(_read('backup_rules.xml'), 'full-backup-content'),
         'full-backup-content');
@@ -82,5 +90,65 @@ void main() {
     expect(manifest, contains('android:fullBackupContent="@xml/backup_rules"'));
     expect(manifest,
         contains('android:dataExtractionRules="@xml/data_extraction_rules"'));
+  });
+
+  // O2-058: 1.0.2 shipped without any backup rule, so its backups DO hold the
+  // plain session file. Android applies the INSTALLED app's rules when it
+  // restores, which is what this models: each file of the old backup goes
+  // through this build's rules, then the app starts on what is left. The real
+  // restore on a phone is a device test.
+  group('an old backup restored on a new install signs nobody in', () {
+    final oldBackup = <(String, String)>{
+      ('sharedpref', _legacySessionFile),
+      for (final file in _secureFiles) ('sharedpref', file),
+      ('file', 'ostinato.session_install.v1.json'),
+      ('file', 'sessions.jsonl'),
+    };
+    const key = 'sb-abcd1234-auth-token';
+    const session = '{"access_token":"SENTINEL","expires_at":2000}';
+
+    for (final (file, tag) in const [
+      ('backup_rules.xml', 'full-backup-content'),
+      ('data_extraction_rules.xml', 'cloud-backup'),
+      ('data_extraction_rules.xml', 'device-transfer'),
+    ]) {
+      for (final withMarker in [false, true]) {
+        test('$tag, install marker in the backup: $withMarker', () async {
+          final rules = _section(_read(file), tag);
+          // An <include> would switch Android to an allow list.
+          expect(rules, isNot(contains('<include')));
+          final excluded = {
+            for (final m in RegExp(
+              '<exclude domain="([^"]+)" path="([^"]+)" />',
+            ).allMatches(rules))
+              (m[1]!, m[2]!),
+          };
+          final restored = oldBackup.difference(excluded);
+          expect(restored, contains(('file', 'sessions.jsonl')));
+
+          SharedPreferences.setMockInitialValues({
+            if (restored.contains(('sharedpref', _legacySessionFile)))
+              key: session,
+          });
+          FlutterSecureStorage.setMockInitialValues({
+            if (restored.contains(('sharedpref', _secureFiles.first)))
+              key: session,
+          });
+          final support = Directory.systemTemp.createTempSync('o2058_backup');
+          addTearDown(() => support.deleteSync(recursive: true));
+          final marker = SessionInstallMarker(directory: support);
+          if (withMarker) await marker.markSet();
+
+          final storage = (await createOstinatoSessionStorage(
+            supabaseUrl: 'https://abcd1234.supabase.co',
+            marker: marker,
+            secureStorePlatform: true,
+          ))!;
+          await storage.initialize();
+          expect(await storage.hasAccessToken(), isFalse);
+          expect(await storage.accessToken(), isNull);
+        });
+      }
+    }
   });
 }

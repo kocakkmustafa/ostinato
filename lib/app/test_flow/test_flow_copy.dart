@@ -48,6 +48,12 @@ abstract final class TestFlowCopy {
     'YAPILDI · TEST GEÇİLDİ',
   );
 
+  /// O2-087: one-time notice after a damaged test-part file was set aside.
+  static const UiCopy partsQuarantined = (
+    'Your saved test parts could not be read, so your tests start from the first part. The damaged file stays on this device.',
+    'Kayıtlı test bölümlerin okunamadı, bu yüzden testlerin ilk bölümden başlıyor. Hasarlı dosya bu cihazda kalır.',
+  );
+
   static const List<UiCopy> all = [
     title,
     intro,
@@ -63,5 +69,6 @@ abstract final class TestFlowCopy {
     resultPassed,
     resultProgress,
     statusPassed,
+    partsQuarantined,
   ];
 }

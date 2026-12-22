@@ -1376,7 +1376,7 @@
 "0016fa7101b9f732":"Ucz się gitary, grając.",
 "e17ac651a15448e1":"Aby zaliczyć lekcję, co najmniej 80% jej dźwięków musi być poprawnych; wtedy otwiera się następna lekcja. Pierwsze lekcje każdego kursu są bezpłatne; kolejne wymagają subskrypcji Ostinato lub Motion+.",
 "41fb99cf6ac3bddc":"Mikrofon",
-"b326a0ea47f95335":"Aparat jest używany tylko w kilku lekcjach przygotowawczych, aby sprawdzić postawę i ułożenie dłoni. O zgodę prosimy w tej lekcji. Obraz jest przetwarzany na tym urządzeniu. Wszystkie inne lekcje działają bez aparatu.",
+"3c084ac403e47237":"Aparat jest używany tylko w kilku lekcjach przygotowawczych: jako lustro dla dłoni, a w lekcji o siedzeniu do podpowiedzi, jak bardzo się pochylasz. O zgodę prosimy w tej lekcji. Obraz jest przetwarzany na tym urządzeniu. Wszystkie inne lekcje działają bez aparatu.",
 "311bd36458c5a126":"Twoje postępy",
 "1ba7a84412607102":"Wyniki lekcji, seria i cel tygodniowy są przechowywane na tym urządzeniu. Jeśli zalogujesz się do konta Motion i wyrazisz zgodę, zostaną zsynchronizowane z kontem, więc możesz kontynuować na innym urządzeniu.",
 "93f893c58bac726c":"Mierzona praktyka. Stroik. Cel tygodniowy.",
@@ -2287,6 +2287,14 @@
 "b99ef11d704969aa":"Liczba z tabulatury",
 "270070c9147dd460":"Nazwa nuty",
 "d0fbe252c4bbaaa5":"Aby pokazać odpowiednie opcje członkostwa, Ostinato potrzebuje najpierw Twojego miesiąca i roku urodzenia.",
-"d630199ad147955a":"Podaj miesiąc i rok urodzenia"
+"d630199ad147955a":"Podaj miesiąc i rok urodzenia",
+"f1f02203c4363511":"Zaktualizuj aplikację, aby zobaczyć zapisane postępy.",
+"a9efaaa53bc6a72f":"Nie udało się odczytać zapisanych części testów, więc testy zaczynają się od pierwszej części. Uszkodzony plik zostaje na tym urządzeniu.",
+"afb3bfd00b7a240c":"Skopiuj swoje postępy",
+"bcfd367a0616d6ce":"Kopiuje wyniki lekcji, samosprawdzenia i części testów jako czytelny tekst (JSON). Wklej go tam, gdzie chcesz go zachować. Kopia nie zawiera adresu e-mail, zakupów ani nagrań dźwięku. Ta wersja nie może wczytać kopii z powrotem do aplikacji.",
+"cc62f104a105b87a":"Skopiuj postępy",
+"162f0b048402f658":"Skopiowano postępy. Wklej je tam, gdzie chcesz je zachować.",
+"e4065c4c279201ee":"Nie ma zapisanych postępów w lekcjach do skopiowania.",
+"33aa8683734f39bd":"Nie udało się skopiować postępów. Spróbuj ponownie."
 }
 }

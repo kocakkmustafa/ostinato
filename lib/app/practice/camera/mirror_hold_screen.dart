@@ -21,8 +21,8 @@ import 'mirror_camera.dart';
 /// mirror (the front camera's live preview). The mirror gives no hint and no
 /// score and reads no frame; the lesson's checklist decides completion.
 ///
-/// The camera is released when the hold ends, when the screen closes and
-/// when the app leaves the foreground; it reopens on return while time is
+/// The camera is released when the hold ends, as soon as the screen starts to
+/// close and when the app leaves the foreground; it reopens on return while time is
 /// left. The countdown runs only while the mirror is live.
 class MirrorHoldScreen extends StatefulWidget {
   const MirrorHoldScreen({
@@ -34,7 +34,11 @@ class MirrorHoldScreen extends StatefulWidget {
     this.timeUpLine = CameraLessonCopy.timeUp,
     this.deniedLine = CameraLessonCopy.denied,
     this.unavailableLine = CameraLessonCopy.unavailable,
+    this.onRelease,
   });
+
+  /// Gets every camera close, so the opener can wait for it.
+  final ValueChanged<Future<void>>? onRelease;
 
   final String title;
   final int holdSeconds;
@@ -57,6 +61,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
   MirrorCamera? _camera;
   SurfaceState _state = const Starting();
   bool _live = false;
+  bool _leaving = false; // the route is closing: never reopen
   late int _left = widget.holdSeconds;
   Timer? _timer;
 
@@ -73,7 +78,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
     unawaited(
       camera.open().then((failure) {
         if (!mounted || !identical(_camera, camera)) {
-          observeCameraWork(camera.close());
+          _close(camera);
           return;
         }
         setState(() {
@@ -93,7 +98,23 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
     final camera = _camera;
     _camera = null;
     _live = false;
-    if (camera != null) observeCameraWork(camera.close());
+    if (camera != null) _close(camera);
+  }
+
+  void _close(MirrorCamera camera) {
+    final closing = camera.close();
+    observeCameraWork(closing);
+    widget.onRelease?.call(closing);
+  }
+
+  /// The route starts to close (any way back): the camera goes now, not at
+  /// the end of the exit animation.
+  void _onPop(bool didPop, void _) {
+    if (!didPop || _leaving) return;
+    setState(() {
+      _leaving = true;
+      _release();
+    });
   }
 
   void _tick(Timer t) {
@@ -117,6 +138,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
         // Back from Settings, a denied or busy camera is tried again; a
         // first refusal is not asked again on every return.
         if (_camera == null &&
+            !_leaving &&
             _left > 0 &&
             _state is! PermissionDeniedRetriable) {
           setState(_open);
@@ -139,7 +161,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
     final palette = OstinatoPalette.of(context);
     final body = hankenText(size: OstinatoType.body, height: 1.45);
     final camera = _camera;
-    return Scaffold(
+    final screen = Scaffold(
       backgroundColor: palette.surface,
       body: SafeArea(
         child: ListView(
@@ -193,7 +215,7 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
               ),
               const SizedBox(height: OstinatoSpace.md),
               Text(uiText(context, widget.liveLine), style: body),
-            ] else if (_left > 0)
+            ] else if (_left > 0 && !_leaving)
               GlassCard(
                 key: const Key('mirror-hold-status'),
                 padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
@@ -225,10 +247,18 @@ class _MirrorHoldScreenState extends State<MirrorHoldScreen>
         ),
       ),
     );
+    return PopScope<void>(onPopInvokedWithResult: _onPop, child: screen);
   }
 }
 
-/// Opens [MirrorHoldScreen]; the hand lesson's entry point.
+/// How long the opener waits for one camera close.
+const Duration mirrorCloseWait = Duration(seconds: 3);
+
+/// Opens [MirrorHoldScreen]; the hand lesson's entry point. Completes when the
+/// route has closed AND its camera is released (O2-064: the caller may start
+/// the microphone only then). The wait ends when a close fails or hangs: the
+/// camera session keeps its own record of it, and a microphone start checks
+/// that record itself.
 Future<void> openMirrorHold(
   BuildContext context, {
   required String title,
@@ -238,16 +268,28 @@ Future<void> openMirrorHold(
   UiCopy timeUpLine = CameraLessonCopy.timeUp,
   UiCopy deniedLine = CameraLessonCopy.denied,
   UiCopy unavailableLine = CameraLessonCopy.unavailable,
-}) => Navigator.of(context).push<void>(
-  MaterialPageRoute(
-    builder: (_) => MirrorHoldScreen(
-      title: title,
-      holdSeconds: holdSeconds,
-      camera: camera,
-      liveLine: liveLine,
-      timeUpLine: timeUpLine,
-      deniedLine: deniedLine,
-      unavailableLine: unavailableLine,
+}) async {
+  final closes = <Future<void>>[];
+  await Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder: (_) => MirrorHoldScreen(
+        title: title,
+        holdSeconds: holdSeconds,
+        camera: camera,
+        liveLine: liveLine,
+        timeUpLine: timeUpLine,
+        deniedLine: deniedLine,
+        unavailableLine: unavailableLine,
+        onRelease: closes.add,
+      ),
     ),
-  ),
-);
+  );
+  // By index: a camera left while it opens adds its close a second time.
+  for (var i = 0; i < closes.length; i++) {
+    try {
+      await closes[i].timeout(mirrorCloseWait);
+    } on Object {
+      // Failed or hung: see above.
+    }
+  }
+}

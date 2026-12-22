@@ -1362,7 +1362,7 @@
 "0016fa7101b9f732":"Aprenda violão tocando.",
 "e17ac651a15448e1":"Para passar em uma aula, pelo menos 80% das notas precisam estar certas; aí a próxima aula abre. As primeiras aulas de cada curso são gratuitas; as seguintes exigem assinatura do Ostinato ou do Motion+.",
 "41fb99cf6ac3bddc":"Microfone",
-"b326a0ea47f95335":"A câmera é usada só em algumas aulas de preparação, para observar a postura e a posição da mão. Pedimos a permissão nessa aula. A imagem é processada neste aparelho. Todas as outras aulas funcionam sem câmera.",
+"3c084ac403e47237":"A câmera é usada só em algumas aulas de preparação: como espelho para as mãos e, na aula sobre como se sentar, para uma dica sobre quanto você se inclina. Pedimos a permissão nessa aula. A imagem é processada neste aparelho. Todas as outras aulas funcionam sem câmera.",
 "311bd36458c5a126":"Seu progresso",
 "1ba7a84412607102":"Seus resultados das aulas, sua sequência e sua meta semanal ficam guardados neste aparelho. Se você entrar em uma conta Motion e concordar, eles são sincronizados com sua conta para você continuar em outro aparelho.",
 "93f893c58bac726c":"Prática medida. Afinador. Meta semanal.",
@@ -2273,6 +2273,14 @@
 "b99ef11d704969aa":"Número de tablatura",
 "270070c9147dd460":"Nome de nota",
 "d0fbe252c4bbaaa5":"Para mostrar as opções de assinatura certas, o Ostinato precisa primeiro do seu mês e ano de nascimento.",
-"d630199ad147955a":"Informar mês e ano de nascimento"
+"d630199ad147955a":"Informar mês e ano de nascimento",
+"f1f02203c4363511":"Atualize o app para ver o seu progresso salvo.",
+"a9efaaa53bc6a72f":"Não foi possível ler as partes salvas dos seus testes, então os testes recomeçam da primeira parte. O arquivo danificado fica neste aparelho.",
+"afb3bfd00b7a240c":"Copiar o seu progresso",
+"bcfd367a0616d6ce":"Copia os seus resultados das lições, as suas autoverificações e as partes dos testes como texto legível (JSON). Cole onde quiser guardar. A cópia não tem endereço de e-mail, compra nem gravação de som. Esta versão não consegue carregar a cópia de volta no app.",
+"cc62f104a105b87a":"Copiar progresso",
+"162f0b048402f658":"Progresso copiado. Cole onde quiser guardar.",
+"e4065c4c279201ee":"Não há progresso salvo nas lições para copiar.",
+"33aa8683734f39bd":"Não foi possível copiar o progresso. Tente novamente."
 }
 }
