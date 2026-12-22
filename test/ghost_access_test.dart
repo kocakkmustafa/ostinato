@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
+import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/ghost_screen.dart' as plain;
 import 'package:ostinato/app/practice/loop/ghost_screen_copy.dart';
@@ -19,6 +20,8 @@ import 'package:ostinato/app/practice/loop/practice_loop_ghost_panel.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
+import 'package:ostinato/app/practice/loop/reference_listen.dart';
+import 'package:ostinato/app/practice/loop/reference_listen_bar.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_catalog.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/stage/ghost_policy.dart';
@@ -27,11 +30,39 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/ui_copy.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'support/fake_practice_audio_port.dart';
 import 'support/localized_widget_ready.dart';
 import 'support/ux_05f_rig.dart';
 
 const _start = Key('practice-start');
 const _stop = Key('practice-stop');
+
+final class _ReferencePort implements ReferencePlaybackPort {
+  final PracticeAudioLease _lease = PracticeAudioLease(
+    port: FakePracticeAudioPort(),
+  );
+  int openOutputs = 0;
+
+  @override
+  Future<String?> stage(Float32List samples, int sampleRate) async => 'clip';
+
+  @override
+  Future<PracticeAudioTicket?> open(String assetId) async {
+    final opened = await _lease.acquire(
+      PracticeAudioSide.output,
+      context: _lease.captureContext(),
+      assetId: assetId,
+    );
+    openOutputs++;
+    return opened.ticket;
+  }
+
+  @override
+  Future<void> release(PracticeAudioTicket ticket) async {
+    openOutputs--;
+    await _lease.release(ticket);
+  }
+}
 
 V1Lesson _lesson(String id) => V1Lesson.fromJson(
   jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync()),
@@ -306,6 +337,69 @@ void main() {
     expect(find.byType(PracticeGhostPanel), findsNothing);
     await dispose05f(t, rig);
   });
+
+  for (final (key, name) in const [
+    ('ghost-show', 'hide the guides again'),
+    ('ghost-toggle', 'the panel on, its level already without the sound'),
+  ]) {
+    testWidgets('a reference sound never plays on without its Stop: $name', (
+      t,
+    ) async {
+      final rig = Rig05f();
+      final listen = ReferenceListenController();
+      final port = _ReferencePort();
+      await show(
+        t,
+        PracticeLoopScreen(
+          lesson: _lesson('gtr-s1-m02-02'),
+          progress: Mem05f(),
+          seed: 1,
+          setupStore: MemorySetupProfileStore(),
+          tuningCardSeen: true,
+          controllerFactory: rig.factory,
+          listenController: listen,
+        ),
+      );
+      PracticeGhostPanel panel() =>
+          t.widget<PracticeGhostPanel>(find.byType(PracticeGhostPanel));
+      final silent = plain.GhostStage.values.lastWhere(
+        (l) => !plain.GhostScreenPolicy.guidesFor(
+          l,
+        ).contains(plain.Guide.referenceAudio),
+      );
+      await tap(t, find.byKey(const Key('ghost-toggle')));
+      panel().onGhost(plain.GhostState(stage: silent));
+      await t.pump();
+      expect(find.byType(ReferenceListenBar), findsNothing);
+      switch (key) {
+        case 'ghost-show':
+          await tap(t, find.byKey(const Key('ghost-show')));
+        case 'ghost-toggle':
+          await tap(t, find.byKey(const Key('ghost-toggle')));
+      }
+      await listen.playClip(
+        port,
+        () async => (samples: Float32List(44100 * 30), sampleRate: 44100),
+      );
+      await t.pump();
+      expect(listen.busy, isTrue);
+      await tap(t, find.byKey(Key(key)));
+      final stop = find.byType(ReferenceListenBar);
+      expect(
+        !listen.busy || stop.evaluate().isNotEmpty,
+        isTrue,
+        reason: 'a Stop in reach, or silence',
+      );
+      expect(
+        port.openOutputs,
+        listen.busy ? 1 : 0,
+        reason: 'the output is released',
+      );
+      await listen.stop();
+      await dispose05f(t, rig);
+      listen.dispose();
+    });
+  }
 
   for (final onStage in [false, true]) {
     testWidgets('focus stays on Start / Stop when they replace each other '

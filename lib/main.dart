@@ -153,8 +153,9 @@ class _OstinatoAppState extends State<OstinatoApp> {
   late ({String? userId, bool recovery}) _accountNavigationState;
   int _navigationEpoch = 0;
 
-  /// Outlives the rebuilds of an account change: the welcome pages a learner
-  /// has finished never come back after they sign in.
+  /// Outlives the new navigator of an account change inside this state. A
+  /// sign-in or sign-out behind [OstinatoIdentityGate] builds a new app state
+  /// and with it a new session: there the stored marks decide, not this.
   final FirstRunSession _firstRun = FirstRunSession();
 
   @override
@@ -402,9 +403,9 @@ class _OstinatoAppState extends State<OstinatoApp> {
   }
 }
 
-/// What the learner finished in this run of the app. The store may fail to
+/// What the learner finished while this app state lives. The store may fail to
 /// write ([OnboardingStore.markComplete] is silent on purpose); even then
-/// nothing is shown twice in one session.
+/// nothing is shown twice, until a sign-in or sign-out builds a new state.
 class FirstRunSession {
   bool welcomeDone = false;
   bool introDone = false;

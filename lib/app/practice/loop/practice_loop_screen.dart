@@ -67,6 +67,7 @@ class PracticeLoopScreen extends StatefulWidget {
     this.onPreviewChanged,
     this.beforeStart,
     this.onRunRecorded,
+    this.resultHost,
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.mirrorCamera,
   });
@@ -77,6 +78,7 @@ class PracticeLoopScreen extends StatefulWidget {
   /// OST-UX-05d: called once the finished run's store write is over (done or
   /// failed), so a host can re-read the stored records. Null = nothing.
   final VoidCallback? onRunRecorded;
+  final PracticeResultHost? resultHost; // stage only (O2-072)
 
   /// OST-UX-05c: asked when Play is tapped, before anything starts. False (or
   /// an error) = the run does not begin (fail closed); the stage re-verifies
@@ -574,6 +576,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                   PracticeGhostPanel(
                     ghostOn: _ghostOn,
                     ghost: _ghost,
+                    listen: _listen,
                     onToggle: (v) => setState(() => _ghostOn = v),
                     onGhost: (g) => setState(() => _ghost = g),
                   ),

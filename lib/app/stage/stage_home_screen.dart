@@ -14,6 +14,9 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusRing;
 import '../ostinato_release_policy.dart';
+import '../membership_resume.dart';
+import '../practice/loop/practice_result_screen.dart';
+import '../practice/loop/practice_loop_result_flow.dart';
 import '../practice/loop/metronome_beat_view.dart';
 import '../practice/loop/practice_loop_mirror_card.dart'
     show MirrorCameraFactory;
@@ -66,6 +69,9 @@ const Duration stagePaidCheckTimeout = Duration(seconds: 4);
 /// How long the stage waits for its data (records, checks, membership) before
 /// it gives up and offers "Try again" (05h2). Local reads take milliseconds.
 const Duration stageLoadTimeout = Duration(seconds: 10);
+
+/// How long a result waits to learn whether a next lesson follows (O2-072).
+const Duration stageNextLessonTimeout = Duration(seconds: 1);
 
 /// The three handles of the stage (04-design.md section 5.1).
 enum StageHandle { another, path, setup }
@@ -205,8 +211,11 @@ class StageHomeScreen extends StatefulWidget {
 /// measured, admitted lesson is a [_StageLoad] without [data] (never the
 /// error text, never a retry: nothing failed).
 class _StageLoad {
-  const _StageLoad(this.data);
+  const _StageLoad(this.data, {this.memberUnknown = false});
   final _StageData? data;
+
+  /// The membership could not be asked: a free lesson was picked for safety.
+  final bool memberUnknown;
 }
 
 class _StageData {
@@ -216,10 +225,14 @@ class _StageData {
     this.hasRecords,
     this.unit,
     this.miss,
-    this.nextId,
-  );
+    this.nextId, {
+    required this.done,
+  });
   final V1CourseCatalog catalog;
   final V1CourseLesson lesson;
+
+  /// The lesson has been passed: it is here to be played again.
+  final bool done;
   final bool hasRecords;
   final V1CourseUnit? unit;
 
@@ -257,6 +270,25 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// O2-072: a newer read than [_data] (after the library, a lesson list or
   /// Settings). It replaces what is shown in place, without the loading state.
   _StageLoad? _fresh;
+
+  /// O2-072: from the end of a run until its result is closed. The lesson and
+  /// its result belong together until then.
+  bool _inResult = false;
+
+  /// What follows the lesson just passed; shown when its result is closed.
+  _StageLoad? _upNext;
+
+  /// Something newer waits to be read (it could not be shown during a run).
+  bool _owed = false;
+  int _refreshTurn = 0;
+
+  /// The last sound answer of this account was "a member". Only used to find
+  /// the next lesson without a wait; Play asks again.
+  bool _memberSeen = false;
+  int _membershipReturns = 0;
+
+  /// The handle whose layer gave way to a page: it gets the focus back.
+  StageHandle? _leftFrom;
 
   PracticeSessionController? _pc;
   bool _playing = false;
@@ -383,6 +415,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// (`guitar_practice_cards.dart`; the rules live in `WeeklyGoalStore`), and
   /// then the Ghost counts it.
   Future<void> _onSessionFinished(PracticeSessionFinished e) async {
+    _inResult = true;
     _recordWeekly(
       e,
       e.course == 'ear' ? PracticeCourse.ear : PracticeCourse.guitar,
@@ -484,6 +517,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     } else if (top == null && before != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || _layers.isOpen || _busy) return;
+        // A page took the layer's place: the focus belongs to that page.
+        if (!(ModalRoute.of(context)?.isCurrent ?? true)) {
+          _leftFrom = _handleOf(before);
+          return;
+        }
         _handleFocus[_handleOf(before)]!.requestFocus();
       });
     }
@@ -506,8 +544,14 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     _paidCheck =
         widget.paidAccessCheck ??
         AccountScope.maybeOf(context)?.connection?.hasPaidAccess;
+    final returns = MembershipReturn.of(context);
+    final returned = _inited && returns != _membershipReturns;
+    _membershipReturns = returns;
+    if (returned && id == _accountId) unawaited(_refresh());
     if (!_inited || id != _accountId) {
       _inited = true;
+      _inResult = _owed = _memberSeen = false;
+      _upNext = null;
       _accountId = id;
       _newerFile = _damagedFile = _damagedWeekly = false;
       _checks = null;
@@ -543,7 +587,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// "could not load" state as a failed one. A late answer of the old future
   /// is never looked at (the FutureBuilder follows the newest future only).
   /// The deadline ends with the stage: a closed one leaves no timer behind.
-  Future<_StageLoad?> _loadBounded(String? id) {
+  Future<_StageLoad?> _loadBounded(String? id) =>
+      _bounded(_load(id), stageLoadTimeout);
+
+  Future<_StageLoad?> _bounded(Future<_StageLoad?> load, Duration limit) {
     final answer = Completer<_StageLoad?>();
     late final Timer deadline;
     void settle(void Function() complete) {
@@ -552,11 +599,11 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       if (!answer.isCompleted) complete();
     }
 
-    deadline = Timer(stageLoadTimeout, () => settle(answer.complete));
+    deadline = Timer(limit, () => settle(answer.complete));
     _deadlines.add(deadline);
     unawaited(
-      _load(id).then(
-        (load) => settle(() => answer.complete(load)),
+      load.then(
+        (value) => settle(() => answer.complete(value)),
         onError: (Object e, StackTrace s) =>
             settle(() => answer.completeError(e, s)),
       ),
@@ -574,7 +621,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     return load;
   }
 
-  Future<_StageLoad?> _read(String? id) async {
+  /// [afterRun]: a member seen before is not asked again.
+  Future<_StageLoad?> _read(String? id, {bool afterRun = false}) async {
     try {
       final catalog = widget.catalog ?? await V1CourseCatalog.load();
       _ghostCatalog = catalog;
@@ -595,6 +643,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       Future<void> askMember() async {
         if (memberAsked) return;
         memberAsked = true;
+        if (afterRun && _memberSeen) {
+          member = true;
+          return;
+        }
         try {
           member = await (_paidCheck?.call() ?? Future<bool>.value(false))
               .timeout(
@@ -608,6 +660,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           member = false;
           memberUnknown = true;
         }
+        if (!memberUnknown && id == _accountId) _memberSeen = member;
       }
 
       bool measured(V1CourseLesson l) =>
@@ -617,21 +670,22 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         paidFeaturesAvailable: widget.paidFeaturesAvailable,
       );
       final next = state.next;
-      if (next != null && measured(next) && !free(next)) await askMember();
-      bool usable(V1CourseLesson l) => measured(l) && (free(l) || member);
-      // The learner's next lesson when it is measured and admitted; else the
-      // first open measured one not done; else the first measured one.
-      V1CourseLesson? pick = next != null && usable(next) ? next : null;
-      pick ??= catalog.lessons
-          .where(
-            (l) =>
-                measured(l) &&
-                free(l) &&
-                state.isOpen(l.id) &&
-                !state.isDone(l),
-          )
-          .firstOrNull;
-      pick ??= catalog.lessons.where((l) => measured(l) && free(l)).firstOrNull;
+      final lessons = catalog.lessons.where(measured);
+      bool waits(V1CourseLesson l) => state.isOpen(l.id) && !state.isDone(l);
+      // The learner's place: the first open measured lesson not done, else the
+      // last one they did. Beyond the free lessons it needs a membership.
+      final place =
+          lessons.where(waits).firstOrNull ??
+          lessons.where(state.isDone).lastOrNull;
+      if (place != null && !free(place)) await askMember();
+      // Without one the same rule among the free lessons; with the whole
+      // course done, or nothing done and nothing open, the first of them.
+      V1CourseLesson? pick = place != null && member ? place : null;
+      pick ??= lessons.where((l) => free(l) && waits(l)).firstOrNull;
+      if (next != null) {
+        pick ??= lessons.where((l) => free(l) && state.isDone(l)).lastOrNull;
+      }
+      pick ??= lessons.where(free).firstOrNull;
       if (pick == null) {
         // "No measured lesson" only when the catalog has none, or the
         // membership answer was sound (a real "not a member"). A failed
@@ -650,7 +704,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           unit,
           missFromRecord(lastRunRecord(records.values)),
           next?.id,
+          done: state.isDone(pick),
         ),
+        memberUnknown: memberUnknown,
       );
     } on Object {
       return null;
@@ -718,18 +774,75 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// now (O2-072). A read that fails keeps what the stage already shows.
   Future<void> _refresh() async {
     final id = _accountId;
+    final turn = ++_refreshTurn;
+    _owed = false;
     final load = await _loadBounded(id);
-    if (!mounted || id != _accountId) return;
-    // A run that started meanwhile keeps its lesson; its records are read when
-    // it ends.
-    final fresh = load?.data;
-    if (fresh == null || _busy) return;
-    setState(() {
-      if (_shownLessonId != fresh.lesson.id) _epoch++;
-      _fresh = load;
-      _sessionMiss = null;
-      _ranThisSession = false;
+    if (!mounted || id != _accountId || turn != _refreshTurn) return;
+    if (load?.data == null) return;
+    // A run that started meanwhile keeps its lesson: asked again when it ends.
+    if (_busy || _inResult) {
+      _owed = true;
+      return;
+    }
+    // Not knowing is no reason to take a member's lesson away.
+    final shown = _shownLessonId;
+    if (load!.memberUnknown && shown != null && !_isFree(shown)) return;
+    _show(load);
+  }
+
+  bool _isFree(String lessonId) => isFreeV1Lesson(
+    lessonId,
+    paidFeaturesAvailable: widget.paidFeaturesAvailable,
+  );
+
+  void _show(_StageLoad load) => setState(() {
+    if (_shownLessonId != load.data?.lesson.id) _epoch++;
+    _fresh = load;
+    _sessionMiss = null;
+    _ranThisSession = false;
+  });
+
+  /// A run ended without a result: what it held back is read now.
+  void _settleOwed() {
+    if (!_owed) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _owed && !_busy && !_inResult) unawaited(_refresh());
     });
+  }
+
+  /// O2-072: a lesson was passed on the stage; is there one to go on with?
+  /// Bounded shortly, because the result waits for the answer.
+  Future<bool> _findNext() async {
+    final id = _accountId;
+    _upNext = null;
+    final load = await _bounded(
+      _read(id, afterRun: true),
+      stageNextLessonTimeout,
+    );
+    if (!mounted || id != _accountId) return false;
+    final data = load?.data;
+    if (data == null || load!.memberUnknown) {
+      _owed = true; // asked again when the result is closed
+      return false;
+    }
+    if (data.done || data.lesson.id == _shownLessonId) return false;
+    _upNext = load;
+    return true;
+  }
+
+  /// Closed, or "next lesson": the stage moves on. Every other action is about
+  /// the lesson just played, so it stays.
+  void _onResultClosed(ResultAction? action) {
+    if (!mounted) return;
+    _inResult = false;
+    final next = _upNext;
+    _upNext = null;
+    if (action != null && action is! ResultActionNextLesson) return;
+    if (next != null) {
+      _show(next);
+    } else if (_owed) {
+      unawaited(_refresh());
+    }
   }
 
   void _retry() {
@@ -785,6 +898,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _pc?.removeListener(_onRun);
+      _inResult = false;
       _lastFailure = null; // a new screen's run decides on its own
       _pc = c..addListener(_onRun);
       // A new screen starts idle: an old one that was disposed mid-preview
@@ -830,6 +944,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         _damagedFile = _damagedWeekly = false;
       }
     });
+    if (!playing) _settleOwed();
   }
 
   void _tapHandle(StageHandle h) {
@@ -947,12 +1062,20 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         await _recheckFiles();
         if (mounted) await _refresh();
       },
-      openAccount: accountOpen == null ? null : () => accountOpen(context),
+      openAccount: accountOpen == null
+          ? null
+          : () async {
+              await accountOpen(context);
+              if (mounted) await _refresh();
+            },
       openMembership: widget.accountOpener != null || membership == null
           ? null
-          : () => Navigator.of(
-              context,
-            ).push<void>(MaterialPageRoute<void>(builder: membership)),
+          : () async {
+              await Navigator.of(
+                context,
+              ).push<void>(MaterialPageRoute<void>(builder: membership));
+              if (mounted) await _refresh();
+            },
     );
   }
 
@@ -1115,25 +1238,42 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// returns to the stage. Runs from the list count toward the weekly goal like
   /// stage runs, and the stage re-reads its progress on return.
   Future<void> _openLessonList() async {
-    _closeLayer();
     final catalog = widget.catalog;
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        builder: (_) => V1PracticeListScreen(
-          catalog: catalog == null ? null : Future.value(catalog),
-          progressFactory: widget.progressFactory,
-          checksFactory: widget.checksFactory,
-          setupStore: widget.setupStore,
-          paidFeaturesAvailable: widget.paidFeaturesAvailable,
-          cameraLessonsOpen: widget.cameraLessonsOpen,
-          onSessionFinished: (e) => _recordWeekly(
-            e,
-            e.course == 'ear' ? PracticeCourse.ear : PracticeCourse.guitar,
-          ),
+    await _openAbove(
+      (_) => V1PracticeListScreen(
+        catalog: catalog == null ? null : Future.value(catalog),
+        progressFactory: widget.progressFactory,
+        checksFactory: widget.checksFactory,
+        setupStore: widget.setupStore,
+        paidFeaturesAvailable: widget.paidFeaturesAvailable,
+        cameraLessonsOpen: widget.cameraLessonsOpen,
+        onSessionFinished: (e) => _recordWeekly(
+          e,
+          e.course == 'ear' ? PracticeCourse.ear : PracticeCourse.guitar,
         ),
       ),
     );
-    if (mounted) await _refresh();
+  }
+
+  /// A page in place of the open layer. The layer closes once the page is
+  /// there: closing it first would throw the focus back to the covered stage.
+  /// On the way back the focus is on the layer's handle and the progress is
+  /// read again.
+  Future<void> _openAbove(WidgetBuilder page) async {
+    final closed = Navigator.of(
+      context,
+    ).push<void>(MaterialPageRoute<void>(builder: page));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _closeLayer();
+    });
+    await closed;
+    if (!mounted) return;
+    final left = _leftFrom;
+    _leftFrom = null;
+    if (left != null && !_layers.isOpen && !_busy) {
+      _handleFocus[left]!.requestFocus();
+    }
+    await _refresh();
   }
 
   ContentRepositoryScope? _library() =>
@@ -1144,14 +1284,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Future<void> _openLibrary() async {
     final content = _library();
     if (content == null || _busy) return;
-    _closeLayer();
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        builder: (_) =>
-            LibraryScreen(repo: content.repo, cueText: content.cueText),
-      ),
+    await _openAbove(
+      (_) => LibraryScreen(repo: content.repo, cueText: content.cueText),
     );
-    if (mounted) await _refresh();
   }
 
   Discipline? _guitar() => _library()?.repo.disciplines
@@ -1163,14 +1298,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Future<void> _openGuitarCourses() async {
     final guitar = _guitar();
     if (guitar == null || _busy) return;
-    _closeLayer();
-    await Navigator.of(context).push<void>(
-      MaterialPageRoute<void>(
-        builder: (_) =>
-            InstrumentScreenRoute(discipline: guitar, fromLibrary: false),
-      ),
+    await _openAbove(
+      (_) => InstrumentScreenRoute(discipline: guitar, fromLibrary: false),
     );
-    if (mounted) await _refresh();
   }
 
   Widget _earScreen() => V1PracticeListScreen(
@@ -1201,6 +1331,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         _previewLock = false;
         _epoch++;
       });
+      _settleOwed();
       return;
     }
     if (_playing) {
@@ -1214,6 +1345,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         _notice = true;
         _epoch++;
       });
+      _settleOwed();
     }
   }
 
@@ -1462,6 +1594,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 onStarted: () => _tuningSeen = true,
                 onPreviewChanged: _onPreview,
                 onRunRecorded: _afterRun,
+                resultHost: PracticeResultHost(
+                  findNext: _findNext,
+                  onClosed: _onResultClosed,
+                ),
                 onSessionFinished: _onSessionFinished,
                 beforeStart:
                     isFreeV1Lesson(
