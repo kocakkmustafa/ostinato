@@ -190,11 +190,8 @@ final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     await RustLib.init();
   }
 
-  AccountProgress _progress(String? account) => AccountProgress(
-    account,
-    directoryProvider: directoryProvider,
-    now: _now,
-  );
+  AccountProgress _progress(String? account) =>
+      AccountProgress(account, directoryProvider: directoryProvider, now: _now);
 
   // ----------------------------------------------------------------- events
 
@@ -272,6 +269,10 @@ final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
       if (on) book.state.pulled = false;
     });
   }
+
+  /// Read from the file: [status] may still be loading.
+  Future<bool> get isOn async =>
+      _account != null && await _progress(_account).syncIsOn;
 
   /// The learner's reset ([AccountProgress.reset]), then a pass that takes it
   /// to the account.
@@ -491,9 +492,8 @@ final class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
           throw const _Stop(ProgressSyncPhase.ageRequired);
         case (403, {'error': 'sync_closed'}):
           await change(
-            (book) async => book.state.closedUntil = _now().add(
-              const Duration(days: 1),
-            ),
+            (book) async =>
+                book.state.closedUntil = _now().add(const Duration(days: 1)),
           );
           throw const _Stop(ProgressSyncPhase.closed);
         case (403, _):

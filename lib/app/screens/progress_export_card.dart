@@ -7,6 +7,8 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../practice/loop/practice_progress_store.dart';
 import '../progress_export.dart';
+import '../sync/progress_sync.dart';
+import '../sync/progress_sync_copy.dart';
 import '../test_flow/test_flow_copy.dart';
 import '../ui_copy.dart';
 import 'settings_copy.dart';
@@ -26,8 +28,17 @@ class ProgressExportCard extends StatelessWidget {
   Future<void> _copy(BuildContext context) async {
     final accountUserId = AccountScope.maybeOf(context)?.currentUserId;
     final stores = (storesFor ?? ProgressExportStores.new)(accountUserId);
+    final sync = accountUserId == null
+        ? null
+        : AccountScope.maybeOf(context)?.connection?.progressSync;
     List<UiCopy> lines;
     try {
+      // The copy is of the account's progress: take in the other phones' first.
+      var fresh = true;
+      if (sync != null && sync.status.on) {
+        await sync.sync();
+        fresh = sync.status.phase == ProgressSyncPhase.upToDate;
+      }
       final export = await (collect?.call(accountUserId) ?? stores.read());
       if (export.isEmpty) {
         lines = [SettingsCopy.progressCopyNothing];
@@ -38,7 +49,10 @@ class ProgressExportCard extends StatelessWidget {
           throw const FormatException('Export does not read back');
         }
         await Clipboard.setData(ClipboardData(text: text));
-        lines = [SettingsCopy.progressCopyDone];
+        lines = [
+          SettingsCopy.progressCopyDone,
+          if (!fresh) ProgressSyncCopy.copyNotFresh,
+        ];
       }
     } on NewerSchemaFile {
       // Not "try again": retrying cannot help, only updating the app does.

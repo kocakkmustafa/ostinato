@@ -128,35 +128,38 @@ void main() {
   });
 
   group('connection', () {
-    test('offline work waits, longer each time, and survives a restart', () async {
-      final (a, _) = await pair();
-      a.offline = true;
-      await a.play(lesson1);
-      await a.checks.record(lesson2, V1CheckEvidence.selfReport, at: syncDay);
-      await a.sync.sync();
-      expect(a.sync.status.phase, ProgressSyncPhase.waiting);
-      expect(a.sync.status.pending, 2);
-      final waits = <int>[];
-      for (var i = 0; i < 9; i++) {
-        waits.add(a.timer!.delay.inSeconds);
+    test(
+      'offline work waits, longer each time, and survives a restart',
+      () async {
+        final (a, _) = await pair();
+        a.offline = true;
+        await a.play(lesson1);
+        await a.checks.record(lesson2, V1CheckEvidence.selfReport, at: syncDay);
+        await a.sync.sync();
+        expect(a.sync.status.phase, ProgressSyncPhase.waiting);
+        expect(a.sync.status.pending, 2);
+        final waits = <int>[];
+        for (var i = 0; i < 9; i++) {
+          waits.add(a.timer!.delay.inSeconds);
+          a.timer!.fire();
+          await a.sync.sync();
+        }
+        expect(waits.first, 30);
+        expect(waits.last, 3600);
+        for (var i = 1; i < waits.length; i++) {
+          expect(waits[i], greaterThanOrEqualTo(waits[i - 1]));
+        }
+        expect(service.of(anna), isEmpty);
+        await a.restart();
+        expect(a.sync.status.pending, 2);
+        a.offline = false;
         a.timer!.fire();
         await a.sync.sync();
-      }
-      expect(waits.first, 30);
-      expect(waits.last, 3600);
-      for (var i = 1; i < waits.length; i++) {
-        expect(waits[i], greaterThanOrEqualTo(waits[i - 1]));
-      }
-      expect(service.of(anna), isEmpty);
-      await a.restart();
-      expect(a.sync.status.pending, 2);
-      a.offline = false;
-      a.timer!.fire();
-      await a.sync.sync();
-      expect(service.of(anna).keys, {lesson1, lesson2});
-      expect(a.sync.status.phase, ProgressSyncPhase.upToDate);
-      expect(a.timer, isNull);
-    });
+        expect(service.of(anna).keys, {lesson1, lesson2});
+        expect(a.sync.status.phase, ProgressSyncPhase.upToDate);
+        expect(a.timer, isNull);
+      },
+    );
 
     test('a cut at any request gives the same result', () async {
       // The whole story, with request number [cut] failing: before it reaches
@@ -187,6 +190,12 @@ void main() {
         for (var i = 0; i < 3; i++) {
           await a.sync.sync();
           await b.sync.sync();
+        }
+        // A cut can leave phone B with work that the account never confirmed
+        // when the deletion arrives: it is kept and asked about.
+        if (b.sync.status.older > 0) {
+          expect(await b.runs(lesson1), greaterThan(0));
+          await b.sync.answerOlder(keep: false);
         }
         expect(broke || cut == 0, isTrue, reason: 'request $cut never came');
         final result = [
@@ -232,7 +241,10 @@ void main() {
       await b.sync.sync();
       expect(await b.practice().load(), hasLength(25));
       expect(
-        [for (final r in service.requests) (r.request['after'] as Map?)?['lessonId']],
+        [
+          for (final r in service.requests)
+            (r.request['after'] as Map?)?['lessonId'],
+        ],
         [null, 'gtr-s1-m19-01', 'gtr-s1-m29-01'],
       );
     });
@@ -244,7 +256,10 @@ void main() {
               status: 200,
               body: <String, dynamic>{
                 'records': <dynamic>[],
-                'next': <String, dynamic>{'courseId': 'gtr', 'lessonId': lesson1},
+                'next': <String, dynamic>{
+                  'courseId': 'gtr',
+                  'lessonId': lesson1,
+                },
               },
             )
           : answer;
@@ -275,10 +290,7 @@ void main() {
         await a.sync.sync();
         expect(a.sync.status.phase, ProgressSyncPhase.waiting, reason: '$body');
       }
-      expect(
-        a.file('v1_practice_progress.v1.json').readAsStringSync(),
-        before,
-      );
+      expect(a.file('v1_practice_progress.v1.json').readAsStringSync(), before);
       // The same for the answer to a change: without a result it stays unsent.
       await a.play(lesson1);
       for (final Object? body in [
@@ -325,20 +337,23 @@ void main() {
       expect(service.runs(anna, lesson1), 1);
     });
 
-    test('a request held back during a switch is refused by its name', () async {
-      final (a, _) = await pair();
-      await a.play(lesson1);
-      // The transport reads the session late: the service sees Ben's session
-      // with Anna's name in the request.
-      service.before = (_, request) {
-        expect(request['expectedUserId'], anna);
-        return (status: 409, body: {'error': 'account_changed'});
-      };
-      await a.sync.sync();
-      expect(a.sync.status.phase, ProgressSyncPhase.waiting);
-      expect(service.of(anna), isEmpty);
-      expect(await a.runs(lesson1), 1);
-    });
+    test(
+      'a request held back during a switch is refused by its name',
+      () async {
+        final (a, _) = await pair();
+        await a.play(lesson1);
+        // The transport reads the session late: the service sees Ben's session
+        // with Anna's name in the request.
+        service.before = (_, request) {
+          expect(request['expectedUserId'], anna);
+          return (status: 409, body: {'error': 'account_changed'});
+        };
+        await a.sync.sync();
+        expect(a.sync.status.phase, ProgressSyncPhase.waiting);
+        expect(service.of(anna), isEmpty);
+        expect(await a.runs(lesson1), 1);
+      },
+    );
 
     test('the same person again starts a new pass, not the old one', () async {
       final (a, _) = await pair();
@@ -398,55 +413,61 @@ void main() {
       expect(await a.runs(lesson1), 1);
     });
 
-    test('a saved result is sent after a pause, or when the app closes', () async {
-      final (a, _) = await pair();
-      await a.play(lesson1);
-      expect(a.timer!.delay, ProgressSync.afterSave);
-      a.timer!.fire();
-      await a.sync.sync();
-      expect(service.runs(anna, lesson1), 1);
-      await a.play(lesson1);
-      a.sync.didChangeAppLifecycleState(AppLifecycleState.paused);
-      await a.sync.sync();
-      expect(service.runs(anna, lesson1), 2);
-      expect(a.timer, isNull);
-    });
+    test(
+      'a saved result is sent after a pause, or when the app closes',
+      () async {
+        final (a, _) = await pair();
+        await a.play(lesson1);
+        expect(a.timer!.delay, ProgressSync.afterSave);
+        a.timer!.fire();
+        await a.sync.sync();
+        expect(service.runs(anna, lesson1), 1);
+        await a.play(lesson1);
+        a.sync.didChangeAppLifecycleState(AppLifecycleState.paused);
+        await a.sync.sync();
+        expect(service.runs(anna, lesson1), 2);
+        expect(a.timer, isNull);
+      },
+    );
   });
 
   group('deleting', () {
-    test('with syncing on it reaches the account and the other phone', () async {
-      final (a, b) = await pair();
-      await a.play(lesson1);
-      await a.sync.sync();
-      await b.sync.sync();
-      a.offline = true;
-      await a.sync.reset();
-      await a.sync.sync();
-      expect(await a.runs(lesson1), 0);
-      expect(a.sync.status.deletionPending, isTrue);
-      expect(service.of(anna)[lesson1]!['deleted'], isFalse);
-      a.offline = false;
-      await a.sync.sync();
-      expect(a.sync.status.deletionPending, isFalse);
-      expect(service.of(anna)[lesson1]!['generation'], 1);
-      expect(service.of(anna)[lesson1]!['deleted'], isTrue);
-      // A second reset has nothing to say.
-      final pushes = service.pushes;
-      await a.sync.reset();
-      await a.sync.sync();
-      expect(service.pushes, pushes);
-      await b.sync.sync();
-      expect(await b.runs(lesson1), 0);
-      expect(b.sync.status.deletedElsewhere, 1);
-      await b.sync.dismissNotes();
-      expect(b.sync.status.deletedElsewhere, 0);
-      // The first run after it is a restart, and comes back to both.
-      await b.play(lesson1);
-      await b.sync.sync();
-      await a.sync.sync();
-      expect(service.of(anna)[lesson1]!['generation'], 2);
-      expect(await a.runs(lesson1), 1);
-    });
+    test(
+      'with syncing on it reaches the account and the other phone',
+      () async {
+        final (a, b) = await pair();
+        await a.play(lesson1);
+        await a.sync.sync();
+        await b.sync.sync();
+        a.offline = true;
+        await a.sync.reset();
+        await a.sync.sync();
+        expect(await a.runs(lesson1), 0);
+        expect(a.sync.status.deletionPending, isTrue);
+        expect(service.of(anna)[lesson1]!['deleted'], isFalse);
+        a.offline = false;
+        await a.sync.sync();
+        expect(a.sync.status.deletionPending, isFalse);
+        expect(service.of(anna)[lesson1]!['generation'], 1);
+        expect(service.of(anna)[lesson1]!['deleted'], isTrue);
+        // A second reset has nothing to say.
+        final pushes = service.pushes;
+        await a.sync.reset();
+        await a.sync.sync();
+        expect(service.pushes, pushes);
+        await b.sync.sync();
+        expect(await b.runs(lesson1), 0);
+        expect(b.sync.status.deletedElsewhere, 1);
+        await b.sync.dismissNotes();
+        expect(b.sync.status.deletedElsewhere, 0);
+        // The first run after it is a restart, and comes back to both.
+        await b.play(lesson1);
+        await b.sync.sync();
+        await a.sync.sync();
+        expect(service.of(anna)[lesson1]!['generation'], 2);
+        expect(await a.runs(lesson1), 1);
+      },
+    );
 
     test('before the account was ever read, the next pass does it', () async {
       final (a, _) = await pair();
@@ -490,33 +511,36 @@ void main() {
       expect(a.files.listSync(), isEmpty);
     });
 
-    test('work that never reached the account is not deleted with it', () async {
-      for (final keep in [true, false]) {
-        service = FakeProgressService();
-        final (a, b) = await pair();
-        await a.play(lesson1);
-        await a.sync.sync();
-        await b.sync.sync();
-        b.offline = true;
-        await b.play(lesson1);
-        await a.sync.reset();
-        await a.sync.sync();
-        b.offline = false;
-        await b.sync.sync();
-        expect(b.sync.status.older, 1);
-        expect(await b.runs(lesson1), 2);
-        expect(service.of(anna)[lesson1]!['deleted'], isTrue);
-        // It stays a question over a restart and more passes.
-        await b.restart();
-        expect(b.sync.status.older, 1);
-        await b.sync.answerOlder(keep: keep);
-        expect(b.sync.status.older, 0);
-        expect(await b.runs(lesson1), keep ? 2 : 0);
-        expect(service.of(anna)[lesson1]!['deleted'], !keep);
-        await a.sync.sync();
-        expect(await a.runs(lesson1), keep ? 2 : 0);
-      }
-    });
+    test(
+      'work that never reached the account is not deleted with it',
+      () async {
+        for (final keep in [true, false]) {
+          service = FakeProgressService();
+          final (a, b) = await pair();
+          await a.play(lesson1);
+          await a.sync.sync();
+          await b.sync.sync();
+          b.offline = true;
+          await b.play(lesson1);
+          await a.sync.reset();
+          await a.sync.sync();
+          b.offline = false;
+          await b.sync.sync();
+          expect(b.sync.status.older, 1);
+          expect(await b.runs(lesson1), 2);
+          expect(service.of(anna)[lesson1]!['deleted'], isTrue);
+          // It stays a question over a restart and more passes.
+          await b.restart();
+          expect(b.sync.status.older, 1);
+          await b.sync.answerOlder(keep: keep);
+          expect(b.sync.status.older, 0);
+          expect(await b.runs(lesson1), keep ? 2 : 0);
+          expect(service.of(anna)[lesson1]!['deleted'], !keep);
+          await a.sync.sync();
+          expect(await a.runs(lesson1), keep ? 2 : 0);
+        }
+      },
+    );
 
     test('rows from before syncing do not undo a deletion', () async {
       final (a, _) = await pair();
@@ -591,21 +615,25 @@ void main() {
       }
     });
 
-    test('a closed account is asked again after a day, or on request', () async {
-      final (a, _) = await pair();
-      service.before = (_, _) => (status: 403, body: {'error': 'sync_closed'});
-      await a.sync.sync();
-      service.requests.clear();
-      await a.restart();
-      expect(service.requests, isEmpty);
-      expect(a.sync.status.phase, ProgressSyncPhase.closed);
-      await a.sync.sync(asked: true);
-      expect(service.requests, hasLength(1));
-      service.before = null;
-      a.now = syncDay.add(const Duration(days: 1, minutes: 1));
-      await a.sync.sync();
-      expect(a.sync.status.phase, ProgressSyncPhase.upToDate);
-    });
+    test(
+      'a closed account is asked again after a day, or on request',
+      () async {
+        final (a, _) = await pair();
+        service.before = (_, _) =>
+            (status: 403, body: {'error': 'sync_closed'});
+        await a.sync.sync();
+        service.requests.clear();
+        await a.restart();
+        expect(service.requests, isEmpty);
+        expect(a.sync.status.phase, ProgressSyncPhase.closed);
+        await a.sync.sync(asked: true);
+        expect(service.requests, hasLength(1));
+        service.before = null;
+        a.now = syncDay.add(const Duration(days: 1, minutes: 1));
+        await a.sync.sync();
+        expect(a.sync.status.phase, ProgressSyncPhase.upToDate);
+      },
+    );
 
     test('a refused lesson does not hold up the others', () async {
       final (a, _) = await pair();
@@ -614,7 +642,8 @@ void main() {
       final sizes = <int>[];
       service.before = (_, r) {
         if (r['action'] != 'push') return null;
-        final operations = (r['operations'] as List).cast<Map<String, dynamic>>();
+        final operations = (r['operations'] as List)
+            .cast<Map<String, dynamic>>();
         sizes.add(operations.length);
         return operations.any((o) => o['lessonId'] == lesson1)
             ? (status: 400, body: {'error': 'invalid_request'})

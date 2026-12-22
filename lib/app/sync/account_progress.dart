@@ -99,6 +99,15 @@ final class AccountProgress {
     return ProgressSyncState.fromJson(json);
   }
 
+  /// Whether a reset now also reaches the account ([reset]).
+  Future<bool> get syncIsOn => _operations.run((directory) async {
+    try {
+      return (await _state(directory)).on;
+    } on NewerSchemaFile {
+      return false;
+    }
+  });
+
   /// The learner's own reset. Without an account, or with syncing off, it
   /// deletes this phone's files; with syncing on, also the account's records:
   /// one deletion mark per lesson, sent by the next pass.
@@ -226,9 +235,7 @@ final class ProgressBook {
       deviceId: deviceId,
       practice: practice?.withGeneration(number),
       check: check?.withGeneration(number),
-      parts: {
-        for (final p in parts.values) p.index: p.withGeneration(number),
-      },
+      parts: {for (final p in parts.values) p.index: p.withGeneration(number)},
     );
   }
 
@@ -584,10 +591,7 @@ final class ProgressBook {
   /// Uses the account's version of the waiting lessons.
   void dropOlder() {
     state.older.forEach((id, there) {
-      _put(
-        deletionMark(id, there.number, deviceId: deviceId),
-        there.number,
-      );
+      _put(deletionMark(id, there.number, deviceId: deviceId), there.number);
       _header.generations[id] = there;
     });
     state.older.clear();

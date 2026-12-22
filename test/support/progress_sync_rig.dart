@@ -74,8 +74,7 @@ final class FakeProgressService {
 
   Map<String, Map<String, Object?>> of(String user) => accounts[user] ??= {};
 
-  int get pushes =>
-      requests.where((r) => r.request['action'] == 'push').length;
+  int get pushes => requests.where((r) => r.request['action'] == 'push').length;
 
   Future<({int status, Object? body})> ask(
     String user,
@@ -185,9 +184,7 @@ final class Phone {
     : directory = Directory.systemTemp.createTempSync('o2088') {
     if (copyOf != null) {
       for (final f in copyOf.listSync(recursive: true).whereType<File>()) {
-        final to = File(
-          directory.path + f.path.substring(copyOf.path.length),
-        );
+        final to = File(directory.path + f.path.substring(copyOf.path.length));
         to.parent.createSync(recursive: true);
         f.copySync(to.path);
       }

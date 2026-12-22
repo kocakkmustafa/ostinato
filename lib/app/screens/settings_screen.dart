@@ -24,15 +24,16 @@ import '../crash_report/stored_crash_report_consent.dart';
 import '../ostinato_release_policy.dart';
 import '../practice/display/practice_display_copy.dart';
 import '../practice/display/practice_display_preferences.dart';
-import '../practice/loop/practice_progress_store.dart';
 import '../practice/own_recording/own_recording_copy.dart';
 import '../practice/setup/mic_health_copy.dart';
 import '../practice/setup/mic_health_screen.dart';
 import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
-import '../test_flow/test_flow_store.dart';
+import '../sync/account_progress.dart';
+import '../sync/progress_sync_copy.dart';
 import '../ui_copy.dart';
 import 'progress_export_card.dart';
+import 'progress_sync_card.dart';
 import 'settings_copy.dart';
 import 'settings_help_row.dart';
 import 'translation_review_note.dart';
@@ -257,6 +258,16 @@ class SettingsScreen extends StatelessWidget {
               ],
               if (display != null) ...<Widget>[
                 PracticeDisplaySettingCard(controller: display),
+                const SizedBox(height: OstinatoSpace.mdPlus),
+              ],
+              if (AccountScope.maybeOf(context) case AccountScope(
+                currentUserId: _?,
+                connection: AccountConnection(
+                  :final progressSync?,
+                  :final pageBuilder,
+                ),
+              )) ...<Widget>[
+                ProgressSyncCard(sync: progressSync, accountPage: pageBuilder),
                 const SizedBox(height: OstinatoSpace.mdPlus),
               ],
               const ProgressExportCard(),
@@ -549,19 +560,8 @@ class ProgressResetSettingCard extends StatelessWidget {
     String? accountUserId, {
     Future<Directory> Function()? directoryProvider,
   }) async {
-    // O2-087: the passed test parts are lesson progress too. They go before
-    // the lesson checks: a reset that is cut off must not leave parts from
-    // which a deleted test pass is written again (O2-087-T3).
-    await TestFlowStore(
-      accountUserId: accountUserId,
-      directoryProvider: directoryProvider,
-    ).reset();
-    await V1PracticeProgressStore(
-      accountUserId: accountUserId,
-      directoryProvider: directoryProvider,
-    ).reset();
-    await V1LessonCheckStore(
-      accountUserId: accountUserId,
+    await AccountProgress(
+      accountUserId,
       directoryProvider: directoryProvider,
     ).reset();
     // OST-080: the local ear weak-point record goes with the progress.
@@ -574,12 +574,23 @@ class ProgressResetSettingCard extends StatelessWidget {
   Future<void> _ask(BuildContext context) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final accountUserId = AccountScope.maybeOf(context)?.currentUserId;
+    final sync = accountUserId == null
+        ? null
+        : AccountScope.maybeOf(context)?.connection?.progressSync;
+    // What the dialog says is what happens, also when a pass ends meanwhile.
+    final everywhere = sync != null && await sync.isOn;
+    if (!context.mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
         title: Text(uiText(dialog, SettingsCopy.progressResetTitle)),
         content: Text(
-          uiText(dialog, SettingsCopy.progressResetBody),
+          uiText(
+            dialog,
+            everywhere
+                ? ProgressSyncCopy.resetEverywhereBody
+                : SettingsCopy.progressResetBody,
+          ),
           key: const Key('progress-reset-body'),
         ),
         actions: <Widget>[
@@ -601,6 +612,8 @@ class ProgressResetSettingCard extends StatelessWidget {
     final copy = context;
     try {
       await (resetProgress ?? resetDevice)(accountUserId);
+      // The deletion marks are written: now they can go to the account.
+      if (sync != null) unawaited(sync.sync());
       if (copy.mounted) {
         messenger?.showSnackBar(
           SnackBar(content: Text(uiText(copy, SettingsCopy.progressResetDone))),

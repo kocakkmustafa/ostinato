@@ -63,9 +63,7 @@ Map<String, Object?> payloadOf(ProgressRecord r) => {
     final c => {'evidence': c.evidence, 'at': c.at, 'criteria': c.criteria},
   },
   'parts': [
-    for (final p in [
-      ...r.parts,
-    ]..sort((a, b) => a.index.compareTo(b.index)))
+    for (final p in [...r.parts]..sort((a, b) => a.index.compareTo(b.index)))
       {
         'index': p.index,
         'passed': p.passed,
