@@ -82,7 +82,7 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 2.3 Purchase and entitlement verification
 
-1. The app starts one purchase listener at launch (`main.dart:59`, wired at `motion_account_bootstrap.dart:309`, gated by `ostinatoPaidFeaturesAvailable`, `ostinato_release_policy.dart:6`). It reports each store update through `membership_purchase_hub.dart`.
+1. The app starts one purchase listener at launch (`main.dart:59`, wired at `motion_account_bootstrap.dart:309`, gated by `ostinatoPaidFeaturesAvailable`, `ostinato_release_policy.dart:6`). It reports each store update through `membership_purchase_hub.dart`. It tells the server whether the person pressed "Restore purchases": only then does the subscription of a deleted account move to the signed-in one. Without the press the server answers 409 `purchase_restore_required`; the hub remembers that for the account and the membership page names the button.
 2. Core's entitlement adapter calls the Supabase edge function `motion-verify-purchase` with the store evidence (`core:packages/motion_entitlements/lib/src/supabase_server_adapter.dart:27-28`).
 3. The function requires a Bearer token and resolves the user (`core:supabase/functions/motion-verify-purchase/index.ts:47-48`, `:74`), applies a per-user rate limit (`:85`), then verifies with Apple or Google (`:95-96`, provider code in `core:supabase/functions/_shared/motion_store_provider.ts`).
 4. It writes the result to table `motion_entitlements` with the service role (`index.ts:148`, `:164`, `:169`). The table has row-level security with a select-own policy (`core:supabase/migrations/20260924230933_motion_foundation.sql:11`, `:30`, `:43-45`).
@@ -138,7 +138,7 @@ flowchart LR
 | Device to store | Purchase, restore, Ask-to-Buy results | The platform store account (store SDK; policy `ostinatoTeenPurchasePolicy`, `ostinato_release_policy.dart:66`) |
 | Supabase to store | Receipt verification, store notifications | Provider credentials held as function secrets (names in `core:supabase/functions/_shared/motion_store_provider.ts`; values not in any repo) |
 | Supabase internal | Edge function to database | Service-role key inside the function; clients are limited by RLS policies (`core:supabase/migrations/20260924230933_motion_foundation.sql:29-45`) |
-| Device to yulalab.com | Terms and privacy links opened in the browser; nothing is sent by the app (`ostinato_membership_page.dart:702`, `:709`) | None (public pages) |
+| Device to yulalab.com | Terms and privacy links opened in the browser; nothing is sent by the app (`ostinato_membership_page.dart:769`, `:776`) | None (public pages) |
 | Supabase to parent | One consent e-mail | SMTP credentials as function settings (flag closed) |
 | Device to Google model host | Build-time download of the pose model, not runtime (`tool/fetch_pose_model.sh:24`) | SHA-256 check in the script (`:22`) |
 
