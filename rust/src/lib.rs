@@ -15,9 +15,6 @@ pub mod sync;
 // Dart kaydı ↔ `sync` kaydı: denetim ve çeviri (O2-086).
 mod progress;
 
-// Piyano çalışı ↔ `practice` türleri: çeviri (O2-163).
-mod key_run;
-
 // OST-080 saf FSRS-6 zamanlayıcı çekirdeği: Dart'a AÇILMAZ.
 pub mod srs;
 

@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -257340795;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1861597140;
 
 // Section: executor
 
@@ -74,36 +74,6 @@ fn wire__crate__api__delete_progress_impl(
             deserializer.end();
             transform_result_sse::<_, crate::api::ProgressError>((move || {
                 let output_ok = crate::api::delete_progress(api_record, api_at, api_device_id)?;
-                std::result::Result::Ok(output_ok)
-            })())
-        },
-    )
-}
-fn wire__crate__api__judge_key_run_impl(
-    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
-    rust_vec_len_: i32,
-    data_len_: i32,
-) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
-    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
-        flutter_rust_bridge::for_generated::TaskInfo {
-            debug_name: "judge_key_run",
-            port: None,
-            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
-        },
-        move || {
-            let message = unsafe {
-                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
-                    ptr_,
-                    rust_vec_len_,
-                    data_len_,
-                )
-            };
-            let mut deserializer =
-                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
-            let api_input = <crate::api::KeyRunInput>::sse_decode(&mut deserializer);
-            deserializer.end();
-            transform_result_sse::<_, String>((move || {
-                let output_ok = crate::api::judge_key_run(api_input)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -247,184 +217,6 @@ impl SseDecode for i64 {
     }
 }
 
-impl SseDecode for crate::api::KeyNoteLength {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <i32>::sse_decode(deserializer);
-        return match inner {
-            0 => crate::api::KeyNoteLength::Right,
-            1 => crate::api::KeyNoteLength::Short,
-            2 => crate::api::KeyNoteLength::Long,
-            _ => unreachable!("Invalid variant for KeyNoteLength: {}", inner),
-        };
-    }
-}
-
-impl SseDecode for crate::api::KeyNoteStatus {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut inner = <i32>::sse_decode(deserializer);
-        return match inner {
-            0 => crate::api::KeyNoteStatus::Pending,
-            1 => crate::api::KeyNoteStatus::Hit,
-            2 => crate::api::KeyNoteStatus::Missing,
-            _ => unreachable!("Invalid variant for KeyNoteStatus: {}", inner),
-        };
-    }
-}
-
-impl SseDecode for crate::api::KeyRunInput {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_right = <Option<String>>::sse_decode(deserializer);
-        let mut var_left = <Option<String>>::sse_decode(deserializer);
-        let mut var_presses = <Vec<crate::api::KeyRunPress>>::sse_decode(deserializer);
-        let mut var_bpm = <Option<f64>>::sse_decode(deserializer);
-        let mut var_startMs = <f64>::sse_decode(deserializer);
-        let mut var_nowMs = <Option<f64>>::sse_decode(deserializer);
-        let mut var_level = <i64>::sse_decode(deserializer);
-        let mut var_calibrated = <bool>::sse_decode(deserializer);
-        return crate::api::KeyRunInput {
-            right: var_right,
-            left: var_left,
-            presses: var_presses,
-            bpm: var_bpm,
-            start_ms: var_startMs,
-            now_ms: var_nowMs,
-            level: var_level,
-            calibrated: var_calibrated,
-        };
-    }
-}
-
-impl SseDecode for crate::api::KeyRunNote {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_strike = <i64>::sse_decode(deserializer);
-        let mut var_midi = <i64>::sse_decode(deserializer);
-        let mut var_leftHand = <bool>::sse_decode(deserializer);
-        let mut var_startBeat = <f64>::sse_decode(deserializer);
-        let mut var_holdBeats = <f64>::sse_decode(deserializer);
-        let mut var_status = <crate::api::KeyNoteStatus>::sse_decode(deserializer);
-        let mut var_press = <Option<i64>>::sse_decode(deserializer);
-        let mut var_timingMs = <Option<f64>>::sse_decode(deserializer);
-        let mut var_onTime = <Option<bool>>::sse_decode(deserializer);
-        let mut var_heldMs = <Option<f64>>::sse_decode(deserializer);
-        let mut var_length = <Option<crate::api::KeyNoteLength>>::sse_decode(deserializer);
-        return crate::api::KeyRunNote {
-            strike: var_strike,
-            midi: var_midi,
-            left_hand: var_leftHand,
-            start_beat: var_startBeat,
-            hold_beats: var_holdBeats,
-            status: var_status,
-            press: var_press,
-            timing_ms: var_timingMs,
-            on_time: var_onTime,
-            held_ms: var_heldMs,
-            length: var_length,
-        };
-    }
-}
-
-impl SseDecode for crate::api::KeyRunPress {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_midi = <i64>::sse_decode(deserializer);
-        let mut var_downMs = <f64>::sse_decode(deserializer);
-        let mut var_upMs = <Option<f64>>::sse_decode(deserializer);
-        return crate::api::KeyRunPress {
-            midi: var_midi,
-            down_ms: var_downMs,
-            up_ms: var_upMs,
-        };
-    }
-}
-
-impl SseDecode for crate::api::KeyRunReport {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_notes = <Vec<crate::api::KeyRunNote>>::sse_decode(deserializer);
-        let mut var_strikes = <Vec<crate::api::KeyRunStrike>>::sse_decode(deserializer);
-        let mut var_extra = <Vec<i32>>::sse_decode(deserializer);
-        let mut var_beatsPerBar = <i64>::sse_decode(deserializer);
-        let mut var_totalBeats = <f64>::sse_decode(deserializer);
-        return crate::api::KeyRunReport {
-            notes: var_notes,
-            strikes: var_strikes,
-            extra: var_extra,
-            beats_per_bar: var_beatsPerBar,
-            total_beats: var_totalBeats,
-        };
-    }
-}
-
-impl SseDecode for crate::api::KeyRunStrike {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_notes = <i64>::sse_decode(deserializer);
-        let mut var_hits = <i64>::sse_decode(deserializer);
-        let mut var_spreadMs = <Option<f64>>::sse_decode(deserializer);
-        let mut var_together = <Option<bool>>::sse_decode(deserializer);
-        let mut var_leftLagMs = <Option<f64>>::sse_decode(deserializer);
-        return crate::api::KeyRunStrike {
-            notes: var_notes,
-            hits: var_hits,
-            spread_ms: var_spreadMs,
-            together: var_together,
-            left_lag_ms: var_leftLagMs,
-        };
-    }
-}
-
-impl SseDecode for Vec<crate::api::KeyRunNote> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::KeyRunNote>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::KeyRunPress> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::KeyRunPress>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<crate::api::KeyRunStrike> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<crate::api::KeyRunStrike>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
-impl SseDecode for Vec<i32> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut len_ = <i32>::sse_decode(deserializer);
-        let mut ans_ = Vec::with_capacity(len_ as usize);
-        for idx_ in 0..len_ {
-            ans_.push(<i32>::sse_decode(deserializer));
-        }
-        return ans_;
-    }
-}
-
 impl SseDecode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -497,28 +289,6 @@ impl SseDecode for Vec<crate::api::SrsReview> {
     }
 }
 
-impl SseDecode for Option<String> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<String>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
-impl SseDecode for Option<bool> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<bool>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
 impl SseDecode for Option<f64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -535,17 +305,6 @@ impl SseDecode for Option<i64> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<i64>::sse_decode(deserializer));
-        } else {
-            return None;
-        }
-    }
-}
-
-impl SseDecode for Option<crate::api::KeyNoteLength> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        if (<bool>::sse_decode(deserializer)) {
-            return Some(<crate::api::KeyNoteLength>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -810,152 +569,15 @@ fn pde_ffi_dispatcher_sync_impl(
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
         1 => wire__crate__api__delete_progress_impl(ptr, rust_vec_len, data_len),
-        2 => wire__crate__api__judge_key_run_impl(ptr, rust_vec_len, data_len),
-        3 => wire__crate__api__merge_progress_impl(ptr, rust_vec_len, data_len),
-        4 => wire__crate__api__restart_progress_impl(ptr, rust_vec_len, data_len),
-        5 => wire__crate__api__srs_schedule_impl(ptr, rust_vec_len, data_len),
+        2 => wire__crate__api__merge_progress_impl(ptr, rust_vec_len, data_len),
+        3 => wire__crate__api__restart_progress_impl(ptr, rust_vec_len, data_len),
+        4 => wire__crate__api__srs_schedule_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
 
 // Section: rust2dart
 
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::KeyNoteLength {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        match self {
-            Self::Right => 0.into_dart(),
-            Self::Short => 1.into_dart(),
-            Self::Long => 2.into_dart(),
-            _ => unreachable!(),
-        }
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::KeyNoteLength {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::KeyNoteLength> for crate::api::KeyNoteLength {
-    fn into_into_dart(self) -> crate::api::KeyNoteLength {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::KeyNoteStatus {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        match self {
-            Self::Pending => 0.into_dart(),
-            Self::Hit => 1.into_dart(),
-            Self::Missing => 2.into_dart(),
-            _ => unreachable!(),
-        }
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::KeyNoteStatus {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::KeyNoteStatus> for crate::api::KeyNoteStatus {
-    fn into_into_dart(self) -> crate::api::KeyNoteStatus {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::KeyRunInput {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.right.into_into_dart().into_dart(),
-            self.left.into_into_dart().into_dart(),
-            self.presses.into_into_dart().into_dart(),
-            self.bpm.into_into_dart().into_dart(),
-            self.start_ms.into_into_dart().into_dart(),
-            self.now_ms.into_into_dart().into_dart(),
-            self.level.into_into_dart().into_dart(),
-            self.calibrated.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::KeyRunInput {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::KeyRunInput> for crate::api::KeyRunInput {
-    fn into_into_dart(self) -> crate::api::KeyRunInput {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::KeyRunNote {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.strike.into_into_dart().into_dart(),
-            self.midi.into_into_dart().into_dart(),
-            self.left_hand.into_into_dart().into_dart(),
-            self.start_beat.into_into_dart().into_dart(),
-            self.hold_beats.into_into_dart().into_dart(),
-            self.status.into_into_dart().into_dart(),
-            self.press.into_into_dart().into_dart(),
-            self.timing_ms.into_into_dart().into_dart(),
-            self.on_time.into_into_dart().into_dart(),
-            self.held_ms.into_into_dart().into_dart(),
-            self.length.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::KeyRunNote {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::KeyRunNote> for crate::api::KeyRunNote {
-    fn into_into_dart(self) -> crate::api::KeyRunNote {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::KeyRunPress {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.midi.into_into_dart().into_dart(),
-            self.down_ms.into_into_dart().into_dart(),
-            self.up_ms.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::KeyRunPress {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::KeyRunPress> for crate::api::KeyRunPress {
-    fn into_into_dart(self) -> crate::api::KeyRunPress {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::KeyRunReport {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.notes.into_into_dart().into_dart(),
-            self.strikes.into_into_dart().into_dart(),
-            self.extra.into_into_dart().into_dart(),
-            self.beats_per_bar.into_into_dart().into_dart(),
-            self.total_beats.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::KeyRunReport {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::KeyRunReport> for crate::api::KeyRunReport {
-    fn into_into_dart(self) -> crate::api::KeyRunReport {
-        self
-    }
-}
-// Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::KeyRunStrike {
-    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
-        [
-            self.notes.into_into_dart().into_dart(),
-            self.hits.into_into_dart().into_dart(),
-            self.spread_ms.into_into_dart().into_dart(),
-            self.together.into_into_dart().into_dart(),
-            self.left_lag_ms.into_into_dart().into_dart(),
-        ]
-        .into_dart()
-    }
-}
-impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::KeyRunStrike {}
-impl flutter_rust_bridge::IntoIntoDart<crate::api::KeyRunStrike> for crate::api::KeyRunStrike {
-    fn into_into_dart(self) -> crate::api::KeyRunStrike {
-        self
-    }
-}
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::ProgressAttempt {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
@@ -1211,142 +833,6 @@ impl SseEncode for i64 {
     }
 }
 
-impl SseEncode for crate::api::KeyNoteLength {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(
-            match self {
-                crate::api::KeyNoteLength::Right => 0,
-                crate::api::KeyNoteLength::Short => 1,
-                crate::api::KeyNoteLength::Long => 2,
-                _ => {
-                    unimplemented!("");
-                }
-            },
-            serializer,
-        );
-    }
-}
-
-impl SseEncode for crate::api::KeyNoteStatus {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(
-            match self {
-                crate::api::KeyNoteStatus::Pending => 0,
-                crate::api::KeyNoteStatus::Hit => 1,
-                crate::api::KeyNoteStatus::Missing => 2,
-                _ => {
-                    unimplemented!("");
-                }
-            },
-            serializer,
-        );
-    }
-}
-
-impl SseEncode for crate::api::KeyRunInput {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Option<String>>::sse_encode(self.right, serializer);
-        <Option<String>>::sse_encode(self.left, serializer);
-        <Vec<crate::api::KeyRunPress>>::sse_encode(self.presses, serializer);
-        <Option<f64>>::sse_encode(self.bpm, serializer);
-        <f64>::sse_encode(self.start_ms, serializer);
-        <Option<f64>>::sse_encode(self.now_ms, serializer);
-        <i64>::sse_encode(self.level, serializer);
-        <bool>::sse_encode(self.calibrated, serializer);
-    }
-}
-
-impl SseEncode for crate::api::KeyRunNote {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i64>::sse_encode(self.strike, serializer);
-        <i64>::sse_encode(self.midi, serializer);
-        <bool>::sse_encode(self.left_hand, serializer);
-        <f64>::sse_encode(self.start_beat, serializer);
-        <f64>::sse_encode(self.hold_beats, serializer);
-        <crate::api::KeyNoteStatus>::sse_encode(self.status, serializer);
-        <Option<i64>>::sse_encode(self.press, serializer);
-        <Option<f64>>::sse_encode(self.timing_ms, serializer);
-        <Option<bool>>::sse_encode(self.on_time, serializer);
-        <Option<f64>>::sse_encode(self.held_ms, serializer);
-        <Option<crate::api::KeyNoteLength>>::sse_encode(self.length, serializer);
-    }
-}
-
-impl SseEncode for crate::api::KeyRunPress {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i64>::sse_encode(self.midi, serializer);
-        <f64>::sse_encode(self.down_ms, serializer);
-        <Option<f64>>::sse_encode(self.up_ms, serializer);
-    }
-}
-
-impl SseEncode for crate::api::KeyRunReport {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Vec<crate::api::KeyRunNote>>::sse_encode(self.notes, serializer);
-        <Vec<crate::api::KeyRunStrike>>::sse_encode(self.strikes, serializer);
-        <Vec<i32>>::sse_encode(self.extra, serializer);
-        <i64>::sse_encode(self.beats_per_bar, serializer);
-        <f64>::sse_encode(self.total_beats, serializer);
-    }
-}
-
-impl SseEncode for crate::api::KeyRunStrike {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i64>::sse_encode(self.notes, serializer);
-        <i64>::sse_encode(self.hits, serializer);
-        <Option<f64>>::sse_encode(self.spread_ms, serializer);
-        <Option<bool>>::sse_encode(self.together, serializer);
-        <Option<f64>>::sse_encode(self.left_lag_ms, serializer);
-    }
-}
-
-impl SseEncode for Vec<crate::api::KeyRunNote> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::KeyRunNote>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::KeyRunPress> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::KeyRunPress>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<crate::api::KeyRunStrike> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <crate::api::KeyRunStrike>::sse_encode(item, serializer);
-        }
-    }
-}
-
-impl SseEncode for Vec<i32> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <i32>::sse_encode(self.len() as _, serializer);
-        for item in self {
-            <i32>::sse_encode(item, serializer);
-        }
-    }
-}
-
 impl SseEncode for Vec<u8> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1407,26 +893,6 @@ impl SseEncode for Vec<crate::api::SrsReview> {
     }
 }
 
-impl SseEncode for Option<String> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <String>::sse_encode(value, serializer);
-        }
-    }
-}
-
-impl SseEncode for Option<bool> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <bool>::sse_encode(value, serializer);
-        }
-    }
-}
-
 impl SseEncode for Option<f64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1443,16 +909,6 @@ impl SseEncode for Option<i64> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <i64>::sse_encode(value, serializer);
-        }
-    }
-}
-
-impl SseEncode for Option<crate::api::KeyNoteLength> {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <bool>::sse_encode(self.is_some(), serializer);
-        if let Some(value) = self {
-            <crate::api::KeyNoteLength>::sse_encode(value, serializer);
         }
     }
 }
