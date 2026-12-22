@@ -83,16 +83,12 @@ class _Sender implements CrashReportSender {
 
 /// Lets a test reach a server on this machine only.
 class _ThisMachine extends HttpOverrides {
-  final sockets = <Socket>[];
-
   @override
   HttpClient createHttpClient(SecurityContext? context) =>
       super.createHttpClient(context)
-        ..connectionFactory = (uri, proxyHost, proxyPort) async {
+        ..connectionFactory = (uri, proxyHost, proxyPort) {
           if (uri.host != '127.0.0.1') throw StateError('EGRESS: $uri');
-          final task = await Socket.startConnect(uri.host, uri.port);
-          task.socket.then(sockets.add).ignore();
-          return task;
+          return Socket.startConnect(uri.host, uri.port);
         };
 }
 
@@ -681,9 +677,8 @@ void main() {
       platform: 'android',
       deviceToken: newCrashDeviceToken(),
     );
-    final machine = _ThisMachine();
     Future<void> onThisMachine(Future<void> Function() body) =>
-        HttpOverrides.runWithHttpOverrides(body, machine);
+        HttpOverrides.runWithHttpOverrides(body, _ThisMachine());
 
     test('one request to the right address with the public key only', () async {
       await onThisMachine(() => release().report(StateError('x'), _trace));
@@ -730,8 +725,14 @@ void main() {
     });
 
     test('no answer: cut off after the time limit', () async {
-      final never = Completer<void>();
-      answer = (_) => never.future;
+      final gone = Completer<void>();
+      void close([Object? _]) => gone.isCompleted ? null : gone.complete();
+      answer = (r) async {
+        final socket = await r.response.detachSocket(writeHeaders: false);
+        socket.listen((_) {}, onDone: close, onError: close);
+        await gone.future;
+        socket.destroy();
+      };
       final clock = Stopwatch()..start();
       await onThisMachine(
         () => expectLater(
@@ -747,10 +748,7 @@ void main() {
       );
       expect(clock.elapsed, lessThan(const Duration(seconds: 10)));
       // The request is closed, not left behind.
-      await machine.sockets.last.done
-          .then((_) {}, onError: (_) {})
-          .timeout(const Duration(seconds: 10));
-      never.complete();
+      await gone.future.timeout(const Duration(seconds: 10));
     });
 
     test('closed flag, no key or an unsafe address: no request, and the '
