@@ -56,34 +56,6 @@
       "sona_erme": "OST-085 yas kapisini baglayinca girdi silinir"
     },
     {
-      "yol": "lib/app/sync/lesson_progress_sync.dart",
-      "kategori": "silinecek",
-      "gerekce": "Eski ilerleme esitleme kodu: main'den erisilemez, tek tuketici test/progress_sync_test.dart; yeniden tasarim OST-012'de, eski kod orada silinir.",
-      "bilet": "OST-012",
-      "sona_erme": "OST-012 birlesince dosya ve progress_sync_test silinir, girdi silinir"
-    },
-    {
-      "yol": "lib/app/sync/progress_sync_adapter.dart",
-      "kategori": "silinecek",
-      "gerekce": "Eski ilerleme esitleme kodu: main'den erisilemez, tek tuketici test/progress_sync_test.dart; yeniden tasarim OST-012'de.",
-      "bilet": "OST-012",
-      "sona_erme": "OST-012 birlesince dosya ve progress_sync_test silinir, girdi silinir"
-    },
-    {
-      "yol": "lib/app/sync/progress_sync_engine.dart",
-      "kategori": "silinecek",
-      "gerekce": "Eski ilerleme esitleme kodu: main'den erisilemez, tek tuketici test/progress_sync_test.dart; yeniden tasarim OST-012'de.",
-      "bilet": "OST-012",
-      "sona_erme": "OST-012 birlesince dosya ve progress_sync_test silinir, girdi silinir"
-    },
-    {
-      "yol": "lib/app/guitar_journey_progress.dart",
-      "kategori": "silinecek",
-      "gerekce": "GuitarProgressAction yalniz lib/app/sync/ icinde ve progress_sync_test'te kullanilir; eski esitleme koduyla birlikte silinir.",
-      "bilet": "OST-012",
-      "sona_erme": "OST-012 birlesince sync/ ile birlikte silinir, girdi silinir"
-    },
-    {
       "yol": "lib/app/flutter_bundle_content_asset_reader.dart",
       "kategori": "silinecek",
       "gerekce": "Yalniz flutter_bundle_content_asset_reader_test kullanir; uretimdeki okuyucu dogrulanip dosya silinecek ya da test/support'a tasinacak (OST-123 PR-2).",
