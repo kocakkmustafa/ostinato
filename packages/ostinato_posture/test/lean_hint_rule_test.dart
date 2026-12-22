@@ -45,18 +45,19 @@ final class _Run {
     double length = 0.4,
     double? hipLine,
     int fps = 10,
-  }) => [
-    for (var i = 0; i < (seconds * fps).round(); i++)
-      frame(
-        tilt,
-        visibility: visibility,
-        hipX: hipX,
-        hipY: hipY,
-        length: length,
-        hipLine: hipLine,
-        stepUs: 1000000 ~/ fps,
-      ),
-  ];
+  }) =>
+      [
+        for (var i = 0; i < (seconds * fps).round(); i++)
+          frame(
+            tilt,
+            visibility: visibility,
+            hipX: hipX,
+            hipY: hipY,
+            length: length,
+            hipLine: hipLine,
+            stepUs: 1000000 ~/ fps,
+          ),
+      ];
 
   /// Takes [tilt] as the reference.
   void sit([double tilt = 2]) {
@@ -207,9 +208,12 @@ void main() {
       final run = _Run()..sit(2);
       run.hold(20, 5);
       expect(run.frame(null), LeanPhase.hidden);
-      expect(run.hold(20, 10).toSet(), {
-        LeanPhase.quietAfterHint,
-      }, reason: 'coming back leaning is not a second hint');
+      expect(
+          run.hold(20, 10).toSet(),
+          {
+            LeanPhase.quietAfterHint,
+          },
+          reason: 'coming back leaning is not a second hint');
     });
 
     test('a hint that was only a flash may come once more, not twice', () {
@@ -279,6 +283,16 @@ void main() {
       expect(run.hold(14, 10, hipLine: 13), isNot(contains(LeanPhase.hint)));
       expect(run.rule.referenceDeg, 14);
       expect(run.rule.moving, isFalse);
+    });
+
+    test('one frame without the line does not switch that off', () {
+      final run = _Run()
+        ..hold(2, 1.5, hipLine: 1)
+        ..frame(2)
+        ..hold(2, 1.6, hipLine: 1);
+      expect(run.rule.referenceDeg, 2);
+      run.frame(14, hipLine: 13);
+      expect(run.rule.moving, isTrue);
     });
 
     test('a lean leaves the hips where they are, also near 90°', () {

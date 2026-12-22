@@ -7,7 +7,7 @@
       "tr": "Kamera ipucu"
     },
     {
-      "id": "Selama kamu menahan posisi, kamera bisa memberi petunjuk saat tubuhmu condong dari posisi dudukmu yang pertama. Kamera tidak memberi nilai. Gambar diproses di perangkat ini.",
+      "id": "Selama kamu menahan posisi, kamera bisa memberi petunjuk saat tubuhmu condong dari posisi duduk awalmu. Kamera tidak memberi nilai. Gambar diproses di perangkat ini.",
       "en": "While you hold the position, the camera can give a hint when you lean away from how you first sat. It gives no score. The image is processed on this device.",
       "tr": "Konumu korurken kamera, ilk oturuşuna göre eğildiğinde ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir."
     },
@@ -57,9 +57,9 @@
       "tr": "Kamera açık · ipucundan sonra yine sessiz"
     },
     {
-      "id": "Kamera hanya memperhatikan apakah tubuhmu condong dari posisi dudukmu yang pertama. Kamera tidak memberi nilai. Centang daftar periksa sendiri.",
-      "en": "The camera only watched for a lean away from how you first sat. It gives no score. Tick the checklist yourself.",
-      "tr": "Kamera yalnız ilk oturuşuna göre eğilip eğilmediğine baktı. Puan vermez. Kontrol listesini kendin işaretle."
+      "id": "Kamera hanya memperhatikan apakah tubuhmu condong dari posisi duduk awalmu. Kamera tidak memberi nilai. Centang daftar periksa sendiri.",
+      "en": "The camera only watches for a lean away from how you first sat. It gives no score. Tick the checklist yourself.",
+      "tr": "Kamera yalnız ilk oturuşuna göre eğilip eğilmediğine bakar. Puan vermez. Kontrol listesini kendin işaretle."
     },
     {
       "id": "Sisa {v0} dtk",

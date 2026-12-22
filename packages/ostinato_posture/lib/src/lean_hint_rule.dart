@@ -37,7 +37,8 @@ abstract final class LeanHintLimits {
 
   /// Hips this far (in torso lengths) from where they were, a line between the
   /// hips turned this much, or a torso this much longer or shorter: the phone
-  /// moved, or it is someone else.
+  /// moved, or it is someone else. A lean that takes the hips along this far
+  /// counts as a move too and gives no hint: the quiet side.
   static const double movedHips = 0.15;
   static const double movedHipLineDeg = 8;
   static const double movedScale = 1.25;
@@ -73,10 +74,13 @@ enum LeanPhase {
 /// After a move there is a new reference, so a further lean from THAT position
 /// may give a hint although the learner was never back at the first one.
 ///
+/// And a hint that doubt took away before it could be read may come once more.
+///
 /// Named limits: the pose model reports one person, so a second person in the
 /// picture is not seen as such. A phone that rolls 10° or more in place is
-/// told from a lean by the line between the hips; seen from the side that line
-/// is too short to read, and such a roll can still look like a lean.
+/// told from a lean by the line between the hips; seen from the side, or
+/// nearly so, that line is too short to read, and such a roll can still look
+/// like a lean.
 final class LeanHintRule {
   final List<({int tUs, double tilt, TorsoView torso})> _taking = [];
   ({double tilt, TorsoView torso})? _reference;
@@ -154,8 +158,7 @@ final class LeanHintRule {
     final away = (tilt - reference.tilt).abs();
     // Only away from upright: sitting up straighter than at the start, or as
     // far to the other side, is no reason for "sit up".
-    final worse =
-        tilt.abs() > reference.tilt.abs() + LeanHintLimits.worseDeg;
+    final worse = tilt.abs() > reference.tilt.abs() + LeanHintLimits.worseDeg;
     if (away < LeanHintLimits.rearmDeg) {
       _armed = true;
       _retried = false;
@@ -221,7 +224,12 @@ final class LeanHintRule {
     if (tUs - _taking.first.tUs < LeanHintLimits.referenceUs) {
       return LeanPhase.takingReference;
     }
-    final lined = _taking.every((f) => f.torso.hipLineDeg != null);
+    // The line counts when most of the frames show it.
+    final lines = _taking
+        .map((f) => f.torso.hipLineDeg)
+        .whereType<double>()
+        .toList()
+      ..sort();
     _reference = (
       tilt: _median((f) => f.tilt),
       torso: TorsoView(
@@ -229,7 +237,8 @@ final class LeanHintRule {
         hipX: _median((f) => f.torso.hipX),
         hipY: _median((f) => f.torso.hipY),
         length: _median((f) => f.torso.length),
-        hipLineDeg: lined ? _median((f) => f.torso.hipLineDeg!) : null,
+        hipLineDeg:
+            lines.length * 2 > _taking.length ? lines[lines.length ~/ 2] : null,
       ),
     );
     _taking.clear();

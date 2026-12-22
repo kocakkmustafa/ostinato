@@ -47,8 +47,8 @@ abstract final class CameraLessonCopy {
 
   /// The review after the hold: no verdict, no share, no other people.
   static const UiCopy reviewOwn = (
-    'The camera only watched for a lean away from how you first sat. It gives no score. Tick the checklist yourself.',
-    'Kamera yalnız ilk oturuşuna göre eğilip eğilmediğine baktı. Puan vermez. Kontrol listesini kendin işaretle.',
+    'The camera only watches for a lean away from how you first sat. It gives no score. Tick the checklist yourself.',
+    'Kamera yalnız ilk oturuşuna göre eğilip eğilmediğine bakar. Puan vermez. Kontrol listesini kendin işaretle.',
   );
   static const UiCopy timeLeft = ('{v0} s left', '{v0} sn kaldı');
   static const UiCopy timeUp = (
