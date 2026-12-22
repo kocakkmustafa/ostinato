@@ -50,7 +50,8 @@ internal class AudioCaptureCoordinator(
     fun stopMetronome() {}
     /** True while app output was (or may still acoustically be) audible. Read on the reader thread. */
     fun playbackActive(): Boolean = false
-    /** Audio focus loss (call, another app). The coordinator closes the attempt. */
+    /** The microphone or the output is taken away (call, another app): audio focus loss in
+     * play+record, a silenced recorder in record-only. The coordinator closes the attempt. */
     fun watchInterruption(interrupted: (String) -> Unit) {}
     fun unwatchInterruption() {}
   }
@@ -225,20 +226,18 @@ internal class AudioCaptureCoordinator(
           }
         }
       } catch (_: Throwable) { /* event is optional */ }
-      if (attempt.mode == CaptureSessionMode.PLAY_AND_RECORD) {
-        try {
-          port.watchInterruption { reason ->
-            dispatch.main {
-              synchronized(gate) interrupted@{
-                if (!isLiveLocked(attempt)) return@interrupted
-                emit(attempt, mapOf("type" to "interrupted", "attemptId" to attempt.id,
-                  "reason" to reason))
-                requestCloseLocked(attempt)
-              }
+      try {
+        port.watchInterruption { reason ->
+          dispatch.main {
+            synchronized(gate) interrupted@{
+              if (!isLiveLocked(attempt)) return@interrupted
+              emit(attempt, mapOf("type" to "interrupted", "attemptId" to attempt.id,
+                "reason" to reason))
+              requestCloseLocked(attempt)
             }
           }
-        } catch (_: Throwable) { /* focus loss still surfaces as a route/read failure */ }
-      }
+        }
+      } catch (_: Throwable) { /* a loss may still surface as a route/read failure */ }
       emitRoute(attempt)
       attempt.reader = dispatch.reader { readLoop(attempt, port) }
       attempt.startReply.success()
@@ -517,9 +516,7 @@ internal class AudioCaptureCoordinator(
       ++generation
       attempt.output = null // fence queued chunks and detach old EventSink immediately.
       try { attempt.port?.unwatchRoute() } catch (_: Throwable) { attempt.closeFailure = true }
-      if (attempt.mode == CaptureSessionMode.PLAY_AND_RECORD) {
-        try { attempt.port?.unwatchInterruption() } catch (_: Throwable) { attempt.closeFailure = true }
-      }
+      try { attempt.port?.unwatchInterruption() } catch (_: Throwable) { attempt.closeFailure = true }
       attempt.startReply.error("capture_start_cancelled")
     }
     if (!attempt.closeDeadlineSet) {

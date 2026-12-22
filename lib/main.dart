@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart'
-    show TargetPlatform, defaultTargetPlatform;
+    show TargetPlatform, defaultTargetPlatform, visibleForTesting;
 import 'package:flutter/material.dart';
+import 'package:motion_account/motion_account.dart' show MotionAccountRuntime;
 
 import 'app/content.dart';
 import 'app/cue_text.dart';
@@ -36,7 +37,17 @@ import 'app/screens/onboarding_screen.dart';
 /// Kabuk YALNIZ kablolama (Gravita G-100 deseni). Burada hüküm yok: eşik,
 /// bant, bastırma, dürüst hâller — hepsi `packages/ostinato_posture`da ve
 /// testte. Bir sayı buraya sızarsa test edilemez hâle gelir.
-Future<void> main() async {
+Future<void> main() => startOstinato();
+
+/// The whole start-up behind [main]. Only the device-free integration run
+/// (`test/integration_host/`) passes [startAccount]: a test build carries no
+/// account configuration, so without it `main()` can only show the failure
+/// page.
+@visibleForTesting
+Future<void> startOstinato({
+  Future<(MotionAccountRuntime, AccountConnection)> Function() startAccount =
+      initializeMotionAccount,
+}) async {
   WidgetsFlutterBinding.ensureInitialized();
   // D-5 (OST-007): while the sender flag is closed, consent answers no and
   // the sender sends nothing; see buildReleaseCrashReporter.
@@ -54,7 +65,7 @@ Future<void> main() async {
   final practiceDisplay = PracticeDisplayController();
   final practiceDisplayReady = practiceDisplay.load();
   try {
-    final (runtime, accountConnection) = await initializeMotionAccount();
+    final (runtime, accountConnection) = await startAccount();
     bindCameraResourceAdmission(accountConnection.resourceAdmission);
     // OST-119 (b): the app's single purchase listener lives from launch.
     accountConnection.startPurchaseListener?.call();

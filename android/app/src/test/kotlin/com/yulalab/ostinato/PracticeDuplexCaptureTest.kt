@@ -1,8 +1,14 @@
 package com.yulalab.ostinato
 
+import android.media.AudioManager
+import android.media.AudioRecord
+import android.media.AudioRecordingConfiguration
 import org.junit.Assert.*
 import org.junit.Test
+import org.mockito.ArgumentCaptor
+import org.mockito.Mockito
 import java.util.ArrayDeque
+import java.util.concurrent.Executor
 
 /** F2.1 — play+record practice session. Hardware-free: the duplex port is a fake. */
 class PracticeDuplexCaptureTest {
@@ -41,7 +47,7 @@ class PracticeDuplexCaptureTest {
     }
   }
 
-  private class Port(override val sampleRate: Int = 48000) : AudioCaptureCoordinator.RecorderPort {
+  private open class Port(override val sampleRate: Int = 48000) : AudioCaptureCoordinator.RecorderPort {
     var reads = ArrayDeque<Int>()
     var overlap = false
     val cues = mutableListOf<ShortArray>()
@@ -101,7 +107,7 @@ class PracticeDuplexCaptureTest {
     val output = Output()
     assertEquals(listOf("ok"), running(dispatch, coordinator, CaptureSessionMode.RECORD_ONLY, output).calls)
     assertEquals(listOf(CaptureSessionMode.RECORD_ONLY), factory.modes)
-    assertNull(port.interruption)
+    assertNotNull(port.interruption) // O2-062-T1: a silenced microphone is watched here too
     val cue = Result()
     coordinator.playCue(owner, a, doubleArrayOf(0.5), 48000, cue)
     assertEquals(listOf("playback_not_enabled"), cue.calls)
@@ -190,6 +196,155 @@ class PracticeDuplexCaptureTest {
     interrupt("audio_focus_lost")
     dispatch.drain()
     assertEquals(1, output.events.count { it["type"] == "interrupted" })
+
+    // O2-062-T1: the same path for a record-only attempt whose microphone is silenced.
+    silencedDecisionCases()
+    silencedRecordOnlyAttemptClosesOnce()
+    microphoneTakenBeforeTheStartClosesAfterTheStartReply()
+    stoppedRecordOnlyAttemptIgnoresLateSilence()
+    recorderPortRegistersReadsOnceAndUnregisters()
+    recorderPortSurvivesAFailingAudioService()
+    recorderPortBeforeAndroid10DoesNotWatch()
+  }
+
+  /** The decision alone: own or foreign recording, silenced or not, stopped, quick changes. */
+  private fun silencedDecisionCases() {
+    val own = 7; val other = 8
+    var reports = 0
+    val watch = SilencedRecordingWatch(own) { reports++ }
+    watch.update(emptyList())
+    watch.update(listOf(ActiveRecording(own, silenced = false)))
+    assertEquals("not silenced", 0, reports)
+    watch.update(listOf(ActiveRecording(other, silenced = true), ActiveRecording(own, silenced = false)))
+    watch.update(listOf(ActiveRecording(other, silenced = true)))
+    assertEquals("another session's recording", 0, reports)
+    watch.update(listOf(ActiveRecording(other, silenced = false), ActiveRecording(own, silenced = true)))
+    assertEquals("silenced", 1, reports)
+    watch.update(listOf(ActiveRecording(own, silenced = false)))
+    watch.update(listOf(ActiveRecording(own, silenced = true)))
+    assertEquals("two quick changes report once", 1, reports)
+
+    var late = 0
+    val stopped = SilencedRecordingWatch(own) { late++ }
+    stopped.close()
+    stopped.update(listOf(ActiveRecording(own, silenced = true)))
+    assertEquals("stopped capture", 0, late)
+  }
+
+  private fun silencedRecordOnlyAttemptClosesOnce() {
+    val dispatch = Dispatch(); val port = Port(); val coordinator = machine(dispatch, Factory(port))
+    val output = Output()
+    running(dispatch, coordinator, CaptureSessionMode.RECORD_ONLY, output)
+    val silenced = port.interruption!!
+    silenced("microphone_silenced")
+    silenced("microphone_silenced") // queued before the first one closed the attempt
+    dispatch.drain()
+    val interruptions = output.events.filter { it["type"] == "interrupted" }
+    assertEquals(listOf(mapOf("type" to "interrupted", "attemptId" to a,
+      "reason" to "microphone_silenced")), interruptions)
+    assertEquals(1, port.stops)
+    assertEquals(1, port.releases)
+    assertEquals(1, port.unwatchedInterruption)
+    assertEquals("clear", coordinator.closeState()["phase"])
+  }
+
+  /** A call is already running: the port reports while it is being watched. */
+  private fun microphoneTakenBeforeTheStartClosesAfterTheStartReply() {
+    val dispatch = Dispatch()
+    val port = object : Port() {
+      override fun watchInterruption(interrupted: (String) -> Unit) {
+        super.watchInterruption(interrupted)
+        interrupted("microphone_silenced")
+      }
+    }
+    val coordinator = machine(dispatch, Factory(port))
+    val output = Output()
+    val started = running(dispatch, coordinator, CaptureSessionMode.RECORD_ONLY, output)
+    assertEquals(listOf("ok"), started.calls)
+    assertEquals(listOf("routeChanged", "interrupted"), output.events.map { it["type"] })
+    assertEquals(1, port.releases)
+    assertEquals("clear", coordinator.closeState()["phase"])
+  }
+
+  private fun stoppedRecordOnlyAttemptIgnoresLateSilence() {
+    val dispatch = Dispatch(); val port = Port(); val coordinator = machine(dispatch, Factory(port))
+    val output = Output()
+    running(dispatch, coordinator, CaptureSessionMode.RECORD_ONLY, output)
+    val silenced = port.interruption!!
+    val stopped = Result()
+    coordinator.stop(owner, a, stopped)
+    assertEquals(1, port.unwatchedInterruption)
+    silenced("microphone_silenced")
+    dispatch.drain()
+    assertEquals(listOf("ok"), stopped.calls)
+    assertEquals(1, port.releases)
+    assertTrue(output.events.none { it["type"] == "interrupted" })
+  }
+
+  private fun recording(session: Int, silenced: Boolean): AudioRecordingConfiguration =
+    Mockito.mock(AudioRecordingConfiguration::class.java).also {
+      Mockito.`when`(it.clientAudioSessionId).thenReturn(session)
+      Mockito.`when`(it.isClientSilenced).thenReturn(silenced)
+    }
+
+  /** The real port on a mocked [AudioRecord]; the executor runs callbacks at once. */
+  private fun recorderPortRegistersReadsOnceAndUnregisters() {
+    val direct = Executor { it.run() }
+    val quiet = recording(7, silenced = false)
+    val taken = recording(7, silenced = true)
+    for (alreadyTaken in listOf(false, true)) {
+      val record = Mockito.mock(AudioRecord::class.java)
+      Mockito.`when`(record.audioSessionId).thenReturn(7)
+      Mockito.`when`(record.activeRecordingConfiguration).thenReturn(if (alreadyTaken) taken else quiet)
+      val port = AndroidRecorderPort(record, sdkInt = 29) { direct }
+      val reasons = mutableListOf<String>()
+      port.watchInterruption { reasons.add(it) }
+      val callback = ArgumentCaptor.forClass(AudioManager.AudioRecordingCallback::class.java)
+      Mockito.verify(record).registerAudioRecordingCallback(Mockito.eq(direct) ?: direct,
+        callback.capture() ?: object : AudioManager.AudioRecordingCallback() {})
+      // Registered first, then read once: a change between the two cannot be missed.
+      val order = Mockito.inOrder(record)
+      order.verify(record).registerAudioRecordingCallback(direct, callback.value)
+      order.verify(record, Mockito.times(1)).activeRecordingConfiguration
+      assertEquals(if (alreadyTaken) listOf("microphone_silenced") else emptyList<String>(), reasons)
+      callback.value.onRecordingConfigChanged(mutableListOf(taken))
+      callback.value.onRecordingConfigChanged(mutableListOf(quiet))
+      callback.value.onRecordingConfigChanged(mutableListOf(taken))
+      assertEquals(listOf("microphone_silenced"), reasons)
+      port.unwatchInterruption()
+      port.unwatchInterruption()
+      Mockito.verify(record, Mockito.times(1)).unregisterAudioRecordingCallback(callback.value)
+    }
+
+    // Stopped before anything happened: a callback already on its way stays silent.
+    val record = Mockito.mock(AudioRecord::class.java)
+    Mockito.`when`(record.audioSessionId).thenReturn(7)
+    val port = AndroidRecorderPort(record, sdkInt = 36) { direct }
+    val reasons = mutableListOf<String>()
+    port.watchInterruption { reasons.add(it) } // no active configuration yet: no verdict
+    val callback = ArgumentCaptor.forClass(AudioManager.AudioRecordingCallback::class.java)
+    Mockito.verify(record).registerAudioRecordingCallback(Mockito.eq(direct) ?: direct,
+      callback.capture() ?: object : AudioManager.AudioRecordingCallback() {})
+    port.unwatchInterruption()
+    callback.value.onRecordingConfigChanged(mutableListOf(taken))
+    assertTrue(reasons.isEmpty())
+  }
+
+  private fun recorderPortSurvivesAFailingAudioService() {
+    val record = Mockito.mock(AudioRecord::class.java)
+    Mockito.doThrow(IllegalStateException("gone")).`when`(record)
+      .unregisterAudioRecordingCallback(Mockito.any() ?: object : AudioManager.AudioRecordingCallback() {})
+    val port = AndroidRecorderPort(record, sdkInt = 29) { Executor { it.run() } }
+    port.watchInterruption { fail("not silenced") }
+    port.unwatchInterruption() // must not throw: it would block the next start
+  }
+
+  private fun recorderPortBeforeAndroid10DoesNotWatch() {
+    val record = Mockito.mock(AudioRecord::class.java)
+    val port = AndroidRecorderPort(record, sdkInt = 28) { throw AssertionError("no executor needed") }
+    port.watchInterruption { fail("not watched") }
+    port.unwatchInterruption()
+    Mockito.verifyNoInteractions(record)
   }
 
   @Test fun sessionModeWireIsOptionalAndExact() {

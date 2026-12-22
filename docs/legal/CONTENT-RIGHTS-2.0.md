@@ -5,6 +5,8 @@ Country scope and store artwork are recorded separately.
 
 Written 2026-12-22 against `main` `83c9bd63`; web sources were read on that date. This is **not legal advice**, and no lawyer has checked it. It names sources and compares notes. It draws no conclusion about rights.
 
+Updated the same day after the lesson corrections (O2-093 part b): the lessons and cards now follow the comparisons below.
+
 "By eye" means one reader compared the scan with the lesson's `practice.sequence`. It is not a machine comparison. The app does not include the scan images.
 
 ## Works
@@ -21,8 +23,8 @@ Written 2026-12-22 against `main` `83c9bd63`; web sources were read on that date
 ### Giuliani, Studio per la chitarra, Op. 1
 
 - Mauro Giuliani, 1781–1829. First published 1812 ([IMSLP](https://imslp.org/wiki/Studio_per_la_chitarra,_Op.1_(Giuliani,_Mauro))).
-- Scan read: [archive.org](https://archive.org/details/imslp-per-la-chitarra-op1-giuliani-mauro), Vienna, Artaria, plate 2246. Its title page reads "Seconda Edizione originale". The lesson cards say "Vienna first edition, 1812"; this scan is the second edition.
-- Compared by eye with Part 1, Nos. 1–120. The lessons are exercises after Giuliani, not transcriptions. In the print the thumb alternates between bass notes and the G7 has another shape; the lessons hold one bass note per chord.
+- Scan read: [archive.org](https://archive.org/details/imslp-per-la-chitarra-op1-giuliani-mauro), Vienna, Artaria, plate 2246. Its title page reads "Seconda Edizione originale". The lesson cards name this second edition.
+- Compared by eye with Part 1, Nos. 1–120. The lessons are exercises after Giuliani, not transcriptions, and their texts say so. In the print the thumb alternates between bass notes and the G7 has another shape; the lessons hold one bass note per chord.
 
 | Lesson pattern | In Giuliani |
 |---|---|
@@ -32,13 +34,14 @@ Written 2026-12-22 against `main` `83c9bd63`; web sources were read on that date
 | p-m-i-m | about the first beat of No. 84 |
 | p-i-m-a-m-i, six notes to a group | No. 31, on every beat; also the first two beats of No. 9 |
 | p-i-m-i-a-i-m-i | about No. 83, without its second thumb note |
-| p-i-a-m, and the p+m pinch with i-a-i | not found in Nos. 1–120 |
+| p-i-a-m | not found in Nos. 1–120 |
+| p+m pinch with i-a-i | not found as such; No. 14 has the pinch, i, a in triplets |
 
 ### Carulli, Op. 241 No. 20, Andantino
 
 - Ferdinando Carulli, 1770–1841.
 - Source: Paris, Launer, plate 2250, printed p. 31. [Boston Public Library scan](https://archive.org/details/mthodecompltepou00caru); [IMSLP](https://imslp.org/wiki/%C3%89cole_de_guitare,_Op.241_(Carulli,_Ferdinando)). IMSLP dates it "ca. 1825", the library record "183-?".
-- Compared by eye: the melody of bars 1–10 with the pickup, allowing for the octave at which the guitar sounds. Pitch and rhythm match except the last eighth of bar 8, where the print has a high A (written A5) and the lesson has a rest. The lesson card adds that the print omits the augmentation dots in bars 2, 6 and 10 and that the lesson restores them.
+- Compared by eye: the melody of bars 1–10 with the pickup, allowing for the octave at which the guitar sounds. Pitch and rhythm match, including the high A (written A5, sounding A4) on the last eighth of bar 8; the reprise in the print has the same note. The lesson card adds that the print omits the augmentation dots in bars 2, 6 and 10 and that the lesson restores them.
 - Chords and bass were not compared, because the lesson data holds only the melody.
 
 ### Sor, Op. 60 Lesson 1
@@ -58,20 +61,20 @@ Written 2026-12-22 against `main` `83c9bd63`; web sources were read on that date
 ### Greensleeves
 
 - Traditional English melody, 16th century.
-- Matching source: William Chappell (1809–1888), *The Ballad Literature and Popular Music of the Olden Time*, London, 1855, p. 230, "Tune of Green Sleeves. Oldest copy". [Cornell scan](https://archive.org/details/cu31924022433969). It was found after the lesson was written; the lesson card names only "19th-century collections", and the book it was written from is not recorded.
+- Matching source: William Chappell (1809–1888), *The Ballad Literature and Popular Music of the Olden Time*, London, 1855, p. 230, "Tune of Green Sleeves. Oldest copy". [Cornell scan](https://archive.org/details/cu31924022433969). It was found after the lesson was written; the card names it as the edition compared, and the book the lesson was written from is not recorded.
 - Compared by eye: Chappell prints E minor. Moved up a fourth to A minor, the pitches of both strains match, except that Chappell strikes the last tonic of each strain twice and the lesson once.
-- Rhythm was not compared, because the lesson's sequence carries no durations. Chappell prints dotted figures.
+- The lesson's sequence carries no note lengths, so rhythm can be compared only by beat: the same melody notes fall on the two beats of each bar. Chappell prints dotted figures inside the beats. The lesson card names both points.
 - The lesson's bass and harmony are Ostinato's, not Chappell's.
 
 ### Scarborough Fair
 
 - Traditional English ballad, in the version printed by Frank Kidson (1855–1926), *Traditional Tunes*, Oxford, Chas. Taphouse & Son, 1891, p. 43. [National Library of Scotland scan](https://archive.org/details/traditionaltunes00rugg); [IMSLP](https://imslp.org/wiki/Traditional_Tunes_(Kidson,_Frank)).
-- Compared by eye: every pitch matches, and every duration except the last note. Kidson ends on a half note, which completes the one-beat pickup; the lesson ends on a dotted half.
-- Kidson writes that the song "used to be sung" by a ballad singer in Whitby streets twenty or thirty years earlier and is "still remembered in the district". He does not say that he took it down from that singer; the lesson's "from a Whitby ballad singer" goes further than his text.
+- Compared by eye: every pitch and every duration match. The last note is a half note, as printed; it completes the one-beat pickup.
+- Kidson writes that the song "used to be sung" by a ballad singer in Whitby streets twenty or thirty years earlier and is "still remembered in the district". On pp. 42–43 he does not say that he took it down from that singer, and the lesson text does not say so.
 
 ### Study pools of the level test
 
-`gtr-s4-test-a` names Sor Op. 60 and Carcassi Op. 59 as pools. It holds no note data, so there was nothing to compare. Its card names the Paris first editions; the two lessons above follow the Berlin and Mainz prints.
+`gtr-s4-test-a` names Sor Op. 60 and Carcassi Op. 59 as pools. It holds no note data, so there was nothing to compare. Its card names the Berlin and Mainz prints that the two lessons above follow.
 
 ## Pose model
 
