@@ -9,9 +9,8 @@
 //! * `tuner.f0_cents`: ölçülen f0 ve her okumanın f0'ı, cent farkı ≤ eşik;
 //! * `tuner.spread_cents`: yayılım (cent), |Δ| ≤ eşik;
 //! * ret nedeni, midi, `fromLateReadings`, `attackIndex`, okuma sayısı, okuma başına
-//!   `partials`/`fundamentalFound` **tam eşit** (bu dilimde `tuner.exact_fields` satırı hâlâ
-//!   `pending-R4`; yine de burada tam eşitlik aranır);
-//! * `inharmonicityB`: bağıl fark ≤ `tuner.bfit_rel` eşiği (satır `pending-R4`, eşik okunur).
+//!   `partials`/`fundamentalFound` **tam eşit** (`tuner.exact_fields`);
+//! * `inharmonicityB`: bağıl fark ≤ `tuner.bfit_rel` eşiği.
 //!
 //! `golden_rows_discriminate_every_branch` altının seçiciliğini sabitler: tek yönlü sonuç veren
 //! bir altın bayrak/eşik dallarını sınamaz.

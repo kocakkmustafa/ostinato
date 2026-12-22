@@ -304,24 +304,7 @@ final class GuitarNoteObservationController extends ChangeNotifier {
   void _recordTuning(TuningMeasurement? measurement) {
     if (measurement == null) return;
     tuningCents = measurement.centsFromNearest;
-    tuning = _nextTuning(measurement.centsFromNearest.abs());
-  }
-
-  NoteTuning _nextTuning(double cents) {
-    NoteTuning band(double a) => a > tuningFirstCents
-        ? NoteTuning.tuneFirst
-        : a > tuningCheckCents
-        ? NoteTuning.check
-        : NoteTuning.inTune;
-    final plain = band(cents);
-    if (tuning == NoteTuning.unknown || plain == tuning) return plain;
-    // Towards a worse state the value must clear that state's lower bound;
-    // towards a better state it must fall below its upper bound.
-    final worse = plain.index > tuning.index;
-    final shifted = band(
-      worse ? cents - tuningHysteresisCents : cents + tuningHysteresisCents,
-    );
-    return shifted == tuning ? tuning : shifted;
+    tuning = nextNoteTuning(tuning, measurement.centsFromNearest.abs());
   }
 
   void _settlePendingStatus() {
@@ -651,6 +634,26 @@ Future<(GuitarNoteObservationResult, TuningMeasurement?)> _analyzeOffMain(
     measureSessionTuning(tuningSamples, rate, floor),
   ),
 );
+
+/// The session tuning state after one more measurement, [cents] being its
+/// absolute distance from the nearest note. Pure, so that the Rust port
+/// (`tuner_guidance.rs`) is checked against the same cases.
+NoteTuning nextNoteTuning(NoteTuning current, double cents) {
+  const check = GuitarNoteObservationController.tuningCheckCents;
+  const first = GuitarNoteObservationController.tuningFirstCents;
+  const hysteresis = GuitarNoteObservationController.tuningHysteresisCents;
+  NoteTuning band(double a) => a > first
+      ? NoteTuning.tuneFirst
+      : a > check
+      ? NoteTuning.check
+      : NoteTuning.inTune;
+  final plain = band(cents);
+  if (current == NoteTuning.unknown || plain == current) return plain;
+  // Towards a worse state the value must clear that state's lower bound;
+  // towards a better state it must fall below its upper bound.
+  final worse = plain.index > current.index;
+  return band(worse ? cents - hysteresis : cents + hysteresis);
+}
 
 /// Session tuning from the tuning buffer: the precise tuner's measurement, or
 /// null when it declines (too short, too quiet, unstable, no partials).

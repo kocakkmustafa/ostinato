@@ -17,7 +17,7 @@ Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `ab
 | `gates-coverage` | through `gates` | all code is covered | Dart line floors for the app; 80 % of changed Dart lines on a PR | Dart only: Kotlin, Swift, Python and Rust are not counted |
 | `gates-py` | yes | Python tests | the `py` set of `tools/run_gates.sh` | one Python test file is in no set (see "Work no check runs"). A device-result gate without a result prints "KANIT BEKLİYOR" and the job stays green |
 | `android-release-build` | yes | a store-ready build | the release code path builds; 16 KB pages and symbols of the Rust library, no camera in the merged manifest, size budget, 118 Kotlin unit tests | debug-signed on purpose; no emulator or instrumented test |
-| `ios-release-build` | yes | a store-ready build | the release code path builds unsigned; symbols of the Rust framework, size budget | runs no test: `ios/RunnerTests` is not run by any job |
+| `ios-release-build` | yes | a store-ready build | the release code path builds unsigned; symbols of the Rust framework, size budget | runs no test: `ios-runner-tests` runs `ios/RunnerTests` |
 | `rust-r0` | yes | a trial from phase R0 | `rust-r0-check` and `rust-r0-cov` both succeeded | the name is historic: this crate now ships and answers the ear review schedule |
 | `rust-r0-check` | through `rust-r0` | Rust check | fmt, clippy, all workspace tests, `cargo deny`, Dart bridge smoke and parity tests | the platform difference report fails on structure, not on numbers |
 | `rust-r0-cov` | through `rust-r0` | Rust coverage | 90 % line coverage of `ostinato_parity` (test helper) and, from the same run, of the shipped crate `ostinato_native`: 95 % of all hand-written code, 98 % of `api` + `srs` | the floor is a total: one small untested file can hide in it. First run on Linux is the PR of O2-016-GA |
@@ -25,6 +25,7 @@ Read 2026-12-22 from the workflow files at app main `57d0a4dc` and core main `ab
 | `osv` | yes | no vulnerability | no known advisory for the versions in the lock files and the SBOM | only published advisories; runs weekly without a code change too |
 | `gitleaks` | yes | no secret | no rule match in the full git history | rule-based; one narrow, tested exemption |
 | `dead-code` | yes | no dead code | the pinned tool finds no unused **file** in `lib/` outside the exemption list | unused code inside a file is printed only; packages and Rust are not scanned |
+| `ios-runner-tests` | no, not yet | the iOS code is tested | every XCTest of `ios/RunnerTests` on a simulator, on `main`, on pull requests into `release/**`, and on a pull request into `main` that changes `ios/**`, `pubspec.lock` or the workflow, or has `[ios-tests]` in its title | a simulator, not a phone; a release branch needs the workflow file added to it; make it required after several green runs |
 | `commit-kimligi` | not in the recorded list | commit identity | every commit of the PR uses an allowed noreply address | red on purpose for Dependabot, so making it required would block those PRs |
 | `mut-a` | no, cannot be | - | the gates themselves turn red when sabotaged | runs after the merge and nightly, never on a PR |
 
@@ -88,7 +89,7 @@ python3 ../tools/check_rust_native_coverage.py target/native.lcov   # adds up bo
 |---|---|---|
 | `tool/test_de_gtr_b_h.py` | green by hand, 2 of 2 (it was red earlier that day); still in no set | gate request, not part of the decision for O2-016-GA |
 | `integration_test/` (3 files) on a device | the same test bodies run without a device in `gates-app` (`test/integration_host/`); no device result committed | device result, H1 |
-| `ios/RunnerTests` | no result committed; `gates-py` shows it as its own waiting line; hand-over script `tools/h1_xctest_run.sh` | device result, H1 |
+| `ios/RunnerTests` on a real phone | the `ios-runner-tests` job uses a simulator; no device result committed (`gates-py` shows it as its own waiting line; script `tools/h1_xctest_run.sh`) | device result, H1 |
 | Tests of the patched video player packages | not run here | open |
 | Core: five offline Python tests of `tools/harvest_rig` and `tools/local_supabase/run_local_suite_test.sh` | green by hand | core request |
 | Core: `test_rig.py`, `test_analyze_d2.py`, `test_measures_frames.py` | not run here (need `cv2` or `numpy`) | core request |
