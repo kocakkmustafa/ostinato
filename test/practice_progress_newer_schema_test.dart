@@ -1,5 +1,5 @@
 // OST-227 — a progress file written by a NEWER app (an int schemaVersion above
-// 1, e.g. after the user went back to an older build) is not damage: it is
+// the known one, 2 since O2-085-T1, e.g. after the user went back to an older build) is not damage: it is
 // left byte for byte untouched. It is not quarantined and not deleted, load()
 // is empty, writes stay in memory, and a one-shot flag (not the "damaged"
 // notice) says it happened. Every other unsupported schemaVersion is still
@@ -61,7 +61,7 @@ final _specs = <_Spec>[
   ),
 ];
 
-String _envelope(List<Object?> records, {Object? schema = 2}) =>
+String _envelope(List<Object?> records, {Object? schema = 3}) =>
     jsonEncode({'schemaVersion': schema, 'records': records});
 
 void main() {
@@ -89,7 +89,7 @@ void main() {
         expect(names(), [spec.file], reason: 'no .corrupt-*, no .tmp, no move');
       }
 
-      for (final schema in <int>[2, 3, 100]) {
+      for (final schema in <int>[3, 4, 100]) {
         test('schemaVersion $schema: load is empty, file untouched', () async {
           file.writeAsStringSync(_envelope([spec.good], schema: schema));
           final before = file.readAsBytesSync();
@@ -138,7 +138,7 @@ void main() {
       test('the newer body is never validated or rewritten', () async {
         file.writeAsStringSync(
           jsonEncode({
-            'schemaVersion': 2,
+            'schemaVersion': 3,
             'records': {'shape': 'changed in a newer app'},
             'extra': [1, 2, 3],
           }),
@@ -167,7 +167,7 @@ void main() {
         await spec.write(dir);
         final decoded =
             jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
-        expect(decoded['schemaVersion'], 1);
+        expect(decoded['schemaVersion'], 2);
         expect((decoded['records'] as List).length, 2);
       });
 

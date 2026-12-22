@@ -7,29 +7,53 @@ import 'package:path_provider/path_provider.dart';
 import '../../account_data_directory.dart';
 import '../../account_data_operations.dart';
 import 'practice_outcome.dart';
+import 'practice_record_parts.dart';
 
 /// F2.5 — local, per-account record of measured practice on v1 lessons.
 /// Separate from the guitar journey's self-report store on purpose: this
 /// file carries `evidence: measured_practice` and never claims more than the
 /// counts the microphone produced. No audio, no network.
+///
+/// Field rules and the reasons: `docs/sync/O2-086-D-record-fields.md`.
 final class V1PracticeRecord {
+  /// [runs] is a count without a known device: it becomes [runsBase].
   const V1PracticeRecord({
     required this.lessonId,
-    this.runs = 0,
+    int runs = 0,
+    this.runsByDevice = const {},
     this.bestAccuracy,
     this.bestHeard,
     this.bestBpm,
+    this.bests = const [],
     this.lastRunAt,
     this.passedAt,
     this.passedBpm,
+    this.passedCriteria,
     this.completedAt,
     this.completedBpm,
-  });
+    this.completedCriteria,
+    this.generation,
+  }) : runsBase = runs;
 
   final String lessonId;
-  final int runs;
+
+  /// Runs counted before each device had its own counter. Comes only from a
+  /// format 1 file (or a merge); a shown total is never stored as a base.
+  final int runsBase;
+
+  /// Runs per device id; each device raises only its own.
+  final Map<String, int> runsByDevice;
+
+  /// All runs, as shown.
+  int get runs => runsByDevice.values.fold(runsBase, (sum, n) => sum + n);
+
+  /// Three separate highs, possibly from three runs (also stopped or looped
+  /// ones). Never one result, and never compared with [bests].
   final double? bestAccuracy, bestHeard;
   final int? bestBpm;
+
+  /// The best real attempt per criteria version, in version order.
+  final List<BestAttempt> bests;
   final DateTime? lastRunAt;
 
   /// First measured pass of the gate (opening tempo or faster, contract
@@ -37,28 +61,53 @@ final class V1PracticeRecord {
   final DateTime? passedAt;
   final int? passedBpm;
 
+  /// The rules of the pass; null = from before there were versions.
+  final int? passedCriteria;
+
   /// First measured pass at the target tempo: the lesson is "completed".
   final DateTime? completedAt;
   final int? completedBpm;
+  final int? completedCriteria;
+
+  /// Deletion generation; null = not known yet. Only kept (O2-088 sets it).
+  final int? generation;
 
   bool get passed => passedAt != null;
   bool get completed => completedAt != null;
 
+  /// Format 2 ([V1PracticeRecord.fromJson]).
   Map<String, Object?> toJson() => {
     'lessonId': lessonId,
-    'runs': runs,
+    'runsBase': runsBase,
+    'runsByDevice': runsByDevice,
     'bestAccuracy': bestAccuracy,
     'bestHeard': bestHeard,
     'bestBpm': bestBpm,
+    'bests': [for (final b in bests) b.toJson()],
     'lastRunAt': lastRunAt?.toUtc().toIso8601String(),
     'passedAt': passedAt?.toUtc().toIso8601String(),
     'passedBpm': passedBpm,
+    'passedCriteria': passedCriteria,
     'completedAt': completedAt?.toUtc().toIso8601String(),
     'completedBpm': completedBpm,
+    'completedCriteria': completedCriteria,
+    'generation': ?generation,
     'evidence': 'measured_practice',
   };
 
-  factory V1PracticeRecord.fromJson(Map<String, dynamic> json) {
+  /// Reads a format 2 row. A missing `completedAt` means "not completed".
+  factory V1PracticeRecord.fromJson(Map<String, dynamic> json) =>
+      V1PracticeRecord._read(json, format1: false);
+
+  /// Reads a row of a format 1 file or of a progress copy: its total becomes
+  /// [runsBase], its highs stay highs and no attempt is made up from them.
+  factory V1PracticeRecord.fromFormat1(Map<String, dynamic> json) =>
+      V1PracticeRecord._read(json, format1: true);
+
+  factory V1PracticeRecord._read(
+    Map<String, dynamic> json, {
+    required bool format1,
+  }) {
     if (json['evidence'] != 'measured_practice') {
       throw const FormatException('Unknown practice evidence');
     }
@@ -69,25 +118,49 @@ final class V1PracticeRecord {
     // Files written before the §6.3 fix have no completion keys; back then
     // the gate was measured at the target tempo only, so a pass was also a
     // completion.
-    final legacy = !json.containsKey('completedAt');
+    final legacy = format1 && !json.containsKey('completedAt');
+    final base = json[format1 ? 'runs' : 'runsBase'] as int;
+    final byDevice = format1
+        ? const <String, int>{}
+        : (json['runsByDevice'] as Map<String, dynamic>).cast<String, int>();
+    if (base < 0 || byDevice.values.any((n) => n < 0)) {
+      throw const FormatException('Invalid run count');
+    }
+    var bests = const <BestAttempt>[];
+    if (!format1) {
+      for (final b in json['bests'] as List<dynamic>) {
+        final next = BestAttempt.fromJson(b as Map<String, dynamic>);
+        bests = BestAttempt.fold(bests, next);
+      }
+    }
     return V1PracticeRecord(
       lessonId: json['lessonId'] as String,
-      runs: json['runs'] as int,
+      runs: base,
+      runsByDevice: byDevice,
       bestAccuracy: number('bestAccuracy'),
       bestHeard: number('bestHeard'),
       bestBpm: json['bestBpm'] as int?,
+      bests: bests,
       lastRunAt: date('lastRunAt'),
       passedAt: passedAt,
       passedBpm: json['passedBpm'] as int?,
+      passedCriteria: format1 ? null : json['passedCriteria'] as int?,
       completedAt: legacy ? passedAt : date('completedAt'),
       completedBpm: legacy
           ? json['passedBpm'] as int?
           : json['completedBpm'] as int?,
+      completedCriteria: format1 ? null : json['completedCriteria'] as int?,
+      generation: format1 ? null : json['generation'] as int?,
     );
   }
 
-  /// Folds one finished run in. A pass is kept once reached.
-  V1PracticeRecord withRun(PracticeRunSummary s, DateTime at) {
+  /// Folds one finished run in. A pass is kept once reached. The run counts
+  /// for [deviceId]; the default is for records that are never stored.
+  V1PracticeRecord withRun(
+    PracticeRunSummary s,
+    DateTime at, {
+    String deviceId = 'in-memory',
+  }) {
     double? best(double? old, double? next) => next == null
         ? old
         : old == null || next > old
@@ -95,19 +168,30 @@ final class V1PracticeRecord {
         : old;
     final passes = s.gate.passed && passedAt == null;
     final completes = s.gate.completed && completedAt == null;
+    final attempt = BestAttempt.of(s, at);
     return V1PracticeRecord(
       lessonId: lessonId,
-      runs: runs + 1,
+      runs: runsBase,
+      runsByDevice: {
+        ...runsByDevice,
+        deviceId: (runsByDevice[deviceId] ?? 0) + 1,
+      },
       bestAccuracy: best(bestAccuracy, s.accuracy),
       bestHeard: best(bestHeard, s.total == 0 ? null : s.heard),
       bestBpm: s.gate.passed && (bestBpm == null || s.bpm > bestBpm!)
           ? s.bpm
           : bestBpm,
+      bests: attempt == null ? bests : BestAttempt.fold(bests, attempt),
       lastRunAt: at.toUtc(),
       passedAt: passes ? at.toUtc() : passedAt,
       passedBpm: passes ? s.bpm : passedBpm,
+      passedCriteria: passes ? practiceCriteriaVersion : passedCriteria,
       completedAt: completes ? at.toUtc() : completedAt,
       completedBpm: completes ? s.bpm : completedBpm,
+      completedCriteria: completes
+          ? practiceCriteriaVersion
+          : completedCriteria,
+      generation: generation,
     );
   }
 }
@@ -140,7 +224,7 @@ abstract final class V1ProgressQuarantineNotice {
 }
 
 /// OST-227: one-shot, content-free flag that a progress file written by a
-/// NEWER app was found and left untouched (an int schemaVersion above 1). It is
+/// NEWER app was found and left untouched ([isNewerSchema]). It is
 /// not damage: this flag is separate from [V1ProgressQuarantineNotice], and no
 /// "damaged" text may be shown for it. No screen reads it: a screen asks its
 /// own account's store ([V1ProgressFileState.fileIsNewer]).
@@ -163,15 +247,30 @@ abstract final class V1ProgressNewerSchemaNotice {
 /// when a new one is made (they are personal data and must stay bounded).
 const int keptCorruptCopies = 3;
 
+/// The format this app writes to the practice, lesson-check and test-part
+/// files (O2-085-T1). It reads 1 too; an older app leaves a 2 untouched.
+const int progressFileFormat = 2;
+
 /// OST-227: a parser throws this for a file written by a NEWER app. Only an
-/// int schemaVersion above 1 counts ([isNewerSchema]); anything else that is
-/// not schema 1 (0, -1, "2", 2.5, null, missing) is still damage.
+/// int schemaVersion above the known one counts ([isNewerSchema]); anything
+/// else that is not known (0, -1, "2", 2.5, null, missing) is still damage.
 final class NewerSchemaFile implements Exception {
   const NewerSchemaFile();
 }
 
-bool isNewerSchema(Object? schemaVersion) =>
-    schemaVersion is int && schemaVersion > 1;
+/// [newestKnown]: the highest format this app reads for that very file.
+bool isNewerSchema(Object? schemaVersion, int newestKnown) =>
+    schemaVersion is int && schemaVersion > newestKnown;
+
+/// The format of a decoded course file: 1 or [progressFileFormat].
+int progressFormatOf(Map<String, dynamic> file) {
+  final format = file['schemaVersion'];
+  if (isNewerSchema(format, progressFileFormat)) throw const NewerSchemaFile();
+  if (format is! int || format < 1) {
+    throw const FormatException('Unsupported progress file format');
+  }
+  return format;
+}
 
 /// What a load found: the records, and whether the file is a newer app's
 /// (left untouched; writes must then stay in memory) or was set aside.
@@ -355,27 +454,31 @@ final class V1PracticeProgressStore
 
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
   /// OST-227: a newer app's file is left as it is (see [loadOrQuarantine]).
-  Future<LoadedProgress<V1PracticeRecord>> _load(File file) =>
-      noted(file, _read(file));
+  /// [header] is filled only from a file that was read whole.
+  Future<LoadedProgress<V1PracticeRecord>> _load(
+    File file, [
+    PracticeFileHeader? header,
+  ]) => noted(file, _read(file, header));
 
-  Future<LoadedProgress<V1PracticeRecord>> _read(File file) =>
-      loadOrQuarantine(file, now, (text) {
-        final decoded = jsonDecode(text) as Map<String, dynamic>;
-        final schemaVersion = decoded['schemaVersion'];
-        if (isNewerSchema(schemaVersion)) throw const NewerSchemaFile();
-        if (schemaVersion != 1) {
-          throw const FormatException('Unsupported practice progress schema');
-        }
-        final result = <String, V1PracticeRecord>{};
-        for (final item in decoded['records'] as List<dynamic>) {
-          final r = V1PracticeRecord.fromJson(item as Map<String, dynamic>);
-          if (result.containsKey(r.lessonId) || r.runs < 0) {
-            throw const FormatException('Duplicate or invalid practice record');
-          }
-          result[r.lessonId] = r;
-        }
-        return result;
-      });
+  Future<LoadedProgress<V1PracticeRecord>> _read(
+    File file,
+    PracticeFileHeader? header,
+  ) => loadOrQuarantine(file, now, (text) {
+    final decoded = jsonDecode(text) as Map<String, dynamic>;
+    final read = progressFormatOf(decoded) == 1
+        ? V1PracticeRecord.fromFormat1
+        : V1PracticeRecord.fromJson;
+    final result = <String, V1PracticeRecord>{};
+    for (final item in decoded['records'] as List<dynamic>) {
+      final r = read(item as Map<String, dynamic>);
+      if (result.containsKey(r.lessonId)) {
+        throw const FormatException('Duplicate practice record');
+      }
+      result[r.lessonId] = r;
+    }
+    header?.read(decoded);
+    return result;
+  });
 
   @override
   Future<V1PracticeRecord> recordRun(
@@ -386,27 +489,34 @@ final class V1PracticeProgressStore
     if (lessonId.isEmpty || lessonId.contains('|')) {
       throw ArgumentError('Invalid lesson id');
     }
-    final loaded = await _load(file);
+    final header = PracticeFileHeader();
+    final loaded = await _load(file, header);
     final records = loaded.records;
     final next = (records[lessonId] ?? V1PracticeRecord(lessonId: lessonId))
-        .withRun(summary, at ?? DateTime.now());
+        .withRun(summary, at ?? DateTime.now(), deviceId: header.deviceId);
     records[lessonId] = next;
     // OST-227: a newer app's file is never written; the result stays in memory.
     if (loaded.newerSchema) return next;
-    await _writeRecords(file, records.values.map((r) => r.toJson()));
+    await _writeRecords(
+      file,
+      records.values.map((r) => r.toJson()),
+      header: header.toJson(),
+    );
     return next;
   }, writing: true);
 }
 
-/// Atomic write of `{schemaVersion: 1, records: [...]}` (temp + rename).
+/// Atomic write of `{schemaVersion, ...header, records: [...]}` (temp +
+/// rename).
 Future<void> _writeRecords(
   File file,
-  Iterable<Map<String, Object?>> records,
-) async {
+  Iterable<Map<String, Object?>> records, {
+  Map<String, Object?> header = const {},
+}) async {
   await file.parent.create(recursive: true);
   final temp = File('${file.path}.tmp');
   await temp.writeAsString(
-    '${jsonEncode({'schemaVersion': 1, 'records': records.toList()})}\n',
+    '${jsonEncode({'schemaVersion': progressFileFormat, ...header, 'records': records.toList()})}\n',
     flush: true,
   );
   await temp.rename(file.path);
@@ -448,11 +558,20 @@ final class V1LessonCheck {
     required this.lessonId,
     required this.evidence,
     required this.at,
+    this.criteria,
+    this.generation,
   });
 
   final String lessonId;
   final V1CheckEvidence evidence;
   final DateTime at;
+
+  /// The rules it was measured with ([practiceCriteriaVersion]); null = a
+  /// self-report, or from before there were versions.
+  final int? criteria;
+
+  /// Deletion generation; null = not known yet. Only kept (O2-088 sets it).
+  final int? generation;
 
   bool get measured =>
       evidence == V1CheckEvidence.tunerCheck ||
@@ -462,12 +581,16 @@ final class V1LessonCheck {
     'lessonId': lessonId,
     'evidence': evidence.json,
     'at': at.toUtc().toIso8601String(),
+    'criteria': criteria,
+    'generation': ?generation,
   };
 
   factory V1LessonCheck.fromJson(Map<String, dynamic> json) => V1LessonCheck(
     lessonId: json['lessonId'] as String,
     evidence: V1CheckEvidence.parse(json['evidence']),
     at: DateTime.parse(json['at'] as String),
+    criteria: json['criteria'] as int?,
+    generation: json['generation'] as int?,
   );
 }
 
@@ -533,11 +656,7 @@ final class V1LessonCheckStore
   Future<LoadedProgress<V1LessonCheck>> _read(File file) =>
       loadOrQuarantine(file, now, (text) {
         final decoded = jsonDecode(text) as Map<String, dynamic>;
-        final schemaVersion = decoded['schemaVersion'];
-        if (isNewerSchema(schemaVersion)) throw const NewerSchemaFile();
-        if (schemaVersion != 1) {
-          throw const FormatException('Unsupported lesson check schema');
-        }
+        progressFormatOf(decoded);
         final result = <String, V1LessonCheck>{};
         for (final item in decoded['records'] as List<dynamic>) {
           final c = V1LessonCheck.fromJson(item as Map<String, dynamic>);
@@ -549,11 +668,13 @@ final class V1LessonCheckStore
         return result;
       });
 
+  /// [criteria]: the rules of a measured check; a self-report has none.
   @override
   Future<V1LessonCheck> record(
     String lessonId,
     V1CheckEvidence evidence, {
     DateTime? at,
+    int? criteria = practiceCriteriaVersion,
   }) => _run((file) async {
     if (lessonId.isEmpty || lessonId.contains('|')) {
       throw ArgumentError('Invalid lesson id');
@@ -566,6 +687,8 @@ final class V1LessonCheckStore
         lessonId: lessonId,
         evidence: evidence,
         at: (at ?? DateTime.now()).toUtc(),
+        criteria: evidence == V1CheckEvidence.selfReport ? null : criteria,
+        generation: checks[lessonId]?.generation,
       ),
     );
     if (identical(next, checks[lessonId])) return next;

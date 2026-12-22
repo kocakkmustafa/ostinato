@@ -333,7 +333,7 @@ void main() {
       );
       File(
         '${dir.path}/v1_practice_progress.v1.json',
-      ).writeAsStringSync(_envelope([record.toJson()]));
+      ).writeAsStringSync(_envelope([record.toJson()], schema: 2));
       final store = V1PracticeProgressStore(
         directoryProvider: () async => dir,
         now: () => _day,

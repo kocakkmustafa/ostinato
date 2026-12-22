@@ -139,7 +139,7 @@ final class WeeklyGoalStore
   /// [loadOrQuarantine] reads files of many records; this file is one.
   static Map<String, WeeklyGoalData> _parse(String text) {
     final json = jsonDecode(text) as Map<String, dynamic>;
-    if (isNewerSchema(json['schemaVersion'])) throw const NewerSchemaFile();
+    if (isNewerSchema(json['schemaVersion'], 1)) throw const NewerSchemaFile();
     return {fileName: WeeklyGoalData.fromJson(json)};
   }
 

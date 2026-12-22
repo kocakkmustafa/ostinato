@@ -124,7 +124,7 @@ void main() {
 
     test('newer version: load and record refuse, bytes stay', () async {
       final f = file(TestFlowStore.fileName)
-        ..writeAsStringSync('{"schemaVersion":2,"lessons":"new shape"}');
+        ..writeAsStringSync('{"schemaVersion":3,"lessons":"new shape"}');
       final before = f.readAsBytesSync();
       final newer = throwsA(isA<NewerSchemaFile>());
       final parts = flow();
@@ -215,7 +215,17 @@ void main() {
     await progress().recordRun('b', _summary(), at: _day);
     final saved = jsonDecode(file(_progressFile).readAsStringSync()) as Map;
     final a = (saved['records'] as List).first as Map;
-    expect(a, {...old, 'completedAt': old['passedAt'], 'completedBpm': 70});
+    expect(saved['schemaVersion'], 2);
+    expect(a, {
+      ...old..remove('runs'),
+      'runsBase': 7,
+      'runsByDevice': <String, Object?>{},
+      'bests': <Object?>[],
+      'passedCriteria': null,
+      'completedAt': old['passedAt'],
+      'completedBpm': 70,
+      'completedCriteria': null,
+    });
     expect((await progress().load()).keys, ['a', 'b']);
     expect(V1ProgressQuarantineNotice.takePending(), isFalse);
   });

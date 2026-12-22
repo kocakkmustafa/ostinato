@@ -25,7 +25,7 @@ import 'support/pump_until.dart';
 import 'support/ux_05f_rig.dart';
 
 const _progressFile = 'v1_practice_progress.v1.json';
-const _newer = '{"schemaVersion":2,"records":"new shape"}';
+const _newer = '{"schemaVersion":3,"records":"new shape"}';
 final _notice = find.byKey(const Key('stage-file-notice'));
 final _play = find.byKey(const Key('practice-start'));
 

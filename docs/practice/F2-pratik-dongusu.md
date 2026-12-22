@@ -146,7 +146,8 @@ yakalamayı durdurmaz. Native yoksa ya da çapa gelmezse pratik **sessiz
 - `practice_progress_store.dart`: hesap başına yerel dosya
   `v1_practice_progress.v1.json`, `evidence: measured_practice` (gitar
   yolculuğunun öz beyan deposundan ayrı; ona dokunulmadı). Yalnız sayılar;
-  ses yok. Açma kuralı: sıradaki ilk ders açık; her ders öncekinin ölçülen
+  ses yok. Biçim 2 (O2-085-T1): en iyi deneme tek parça, ölçüt sürümü,
+  cihaz başına tur sayacı; ayrıntı `practice_record_parts.dart`. Açma kuralı: sıradaki ilk ders açık; her ders öncekinin ölçülen
   geçişiyle açılır. Geçişte "Sıradaki ders açıldı" ve doğrudan açılır.
 - `v1_practice_catalog.dart` + `pubspec.yaml`: `content/v1/gtr/` paketlendi;
   katalog M/M! + perde dizisi olan gitar dersleri (bugün 1 ders:

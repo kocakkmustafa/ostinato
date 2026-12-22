@@ -4,4 +4,4 @@
 
 mod merge;
 
-pub use merge::{Entry, Ledger, MergeError, Payload};
+pub use merge::{Attempt, Check, Entry, Ledger, MergeError, Part, Pass, Payload};

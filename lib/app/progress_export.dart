@@ -111,7 +111,8 @@ final class ProgressExport {
   /// clipboard.
   String encode() {
     final practiceRows = [
-      for (final r in practice.values) _row(r.toJson(), practiceFields),
+      for (final r in practice.values)
+        _row({...r.toJson(), 'runs': r.runs}, practiceFields),
     ];
     final checkRows = [
       for (final c in checks.values) _row(c.toJson(), checkFields),
@@ -134,12 +135,18 @@ final class ProgressExport {
   /// Reads an exported text back. Another schema or a damaged text throws
   /// ([FormatException], or [TypeError] for a wrong shape); a newer version
   /// throws [NewerSchemaFile].
+  ///
+  /// The copy holds only the total of the runs, so it comes back as
+  /// `runsBase`. For reading only: merged into the account it came from, that
+  /// total would count the same runs twice.
   static ProgressExport decode(String text) {
     final json = jsonDecode(text) as Map<String, dynamic>;
     if (json['schema'] != schema) {
       throw const FormatException('Not a progress export');
     }
-    if (isNewerSchema(json['schemaVersion'])) throw const NewerSchemaFile();
+    if (isNewerSchema(json['schemaVersion'], schemaVersion)) {
+      throw const NewerSchemaFile();
+    }
     if (json['schemaVersion'] != schemaVersion) {
       throw const FormatException('Unsupported progress export');
     }
@@ -154,7 +161,7 @@ final class ProgressExport {
       createdAt: DateTime.parse(json['createdAt'] as String),
       practice: {
         for (final row in rows('practice'))
-          _checkedId(row['lessonId']): V1PracticeRecord.fromJson(row),
+          _checkedId(row['lessonId']): V1PracticeRecord.fromFormat1(row),
       },
       checks: {
         for (final row in rows('checks'))

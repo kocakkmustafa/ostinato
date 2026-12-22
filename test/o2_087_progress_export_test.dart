@@ -82,7 +82,7 @@ void main() {
     const foreign = {'email': 'a@b.example', 'token': 'T0KEN', 'audio': 'UklG'};
     file('v1_practice_progress.v1.json', account).writeAsStringSync(
       jsonEncode({
-        'schemaVersion': 1,
+        'schemaVersion': 2,
         'records': [
           {..._practice('gtr-s1-m02-02').toJson(), ...foreign},
           // Passed at the opening tempo, not completed.
@@ -93,7 +93,7 @@ void main() {
     );
     file(V1LessonCheckStore.fileName, account).writeAsStringSync(
       jsonEncode({
-        'schemaVersion': 1,
+        'schemaVersion': 2,
         'records': [
           for (final (i, e) in V1CheckEvidence.values.indexed)
             {
@@ -109,7 +109,7 @@ void main() {
     );
     file(TestFlowStore.fileName, account).writeAsStringSync(
       jsonEncode({
-        'schemaVersion': 1,
+        'schemaVersion': 2,
         'lessons': {
           'ear-s1-test': [
             for (final (i, passed) in [true, false].indexed)
@@ -132,8 +132,13 @@ void main() {
     final out = await collect();
     final back = ProgressExport.decode(out.encode());
     expect(back.createdAt, _day);
+    // The copy holds the pinned fields; what it leaves out is not compared.
     Object practice(ProgressExport e) => [
-      for (final r in e.practice.values) r.toJson(),
+      for (final r in e.practice.values)
+        {
+          for (final f in ProgressExport.practiceFields)
+            f: f == 'runs' ? r.runs : r.toJson()[f],
+        },
     ];
     Object checks(ProgressExport e) => [
       for (final c in e.checks.values) c.toJson(),
@@ -215,9 +220,9 @@ void main() {
     TestFlowStore.fileName,
   ]) {
     test('newer $name: no copy that reads as "no progress"', () async {
-      final f = file(name)..writeAsStringSync('{"schemaVersion":2}');
+      final f = file(name)..writeAsStringSync('{"schemaVersion":3}');
       await expectLater(collect(), throwsA(isA<NewerSchemaFile>()));
-      expect(f.readAsStringSync(), '{"schemaVersion":2}');
+      expect(f.readAsStringSync(), '{"schemaVersion":3}');
     });
   }
 
