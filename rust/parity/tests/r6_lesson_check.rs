@@ -704,3 +704,76 @@ fn a_test_takes_its_rhythms_from_its_own_level() {
     assert_eq!(far.len(), 1, "{far:#?}");
     assert_eq!(far[0].detail, "ear-s2-m06-05");
 }
+
+#[test]
+fn a_short_set_has_no_free_miss() {
+    // (ders, soru, gereken doğru) → geçer mi; 1. seviye %80, 3. seviye %85.
+    let (first, third) = ("ear-s1-m02-01", "gtr-s3-m14-08");
+    let files = files();
+    for (id, count, min, sound) in [
+        (first, 1, 0, false),
+        (first, 1, 1, true),
+        (first, 2, 1, false),
+        (first, 3, 2, false),
+        (first, 4, 3, false),
+        (first, 5, 4, true),
+        (first, 6, 4, false),
+        (first, 6, 5, true),
+        (first, 12, 9, false),
+        (first, 12, 10, true),
+        // Okuyucunun aldığı en büyük sayı da taşmadan reddedilir.
+        (first, 12, i64::MAX, false),
+        (third, 5, 4, false),
+        (third, 5, 5, true),
+        (third, 6, 5, true),
+        (third, 12, 10, false),
+        (third, 12, 11, true),
+    ] {
+        let mut body = files[id].clone();
+        body["practice"]["drill"]["count"] = json!(count);
+        body["practice"]["pass"] = json!({"levelDefault": true, "minCorrect": min});
+        // Sıfır doğruyu okuyucu zaten kabul etmez.
+        let Ok(lesson) = V1Lesson::decode(&serde_json::to_vec(&body).unwrap()) else {
+            assert!(!sound, "{id} {count} {min}");
+            continue;
+        };
+        let faults: Vec<Fault> = check(&[lesson])
+            .into_iter()
+            .filter(|f| f.rule == Rule::PassCount)
+            .collect();
+        assert_eq!(faults.is_empty(), sound, "{id} {count} {min}: {faults:?}");
+    }
+}
+
+#[test]
+fn an_arrow_in_one_language_only_is_sound() {
+    let mut body = files()["ear-s1-m01-07"].clone();
+    body["practice"]["task"] =
+        json!({"en": "Clap at ♩=60→80.", "tr": "80'den önce 60 temposunda alkışla."});
+    let faults = rules(&check(&[read(&body)]));
+    assert!(!faults.contains(&Rule::NumbersDiffer), "{faults:?}");
+}
+
+#[test]
+fn a_curly_quote_is_refused_as_the_quote_but_not_in_a_later_note() {
+    let files = files();
+    let sound = files["ear-s1-m02-04"].clone();
+    let source = sound["practice"]["alternative"]["source"].as_str().unwrap();
+    assert!(source.contains('"'), "{source}");
+    for (text, refused) in [
+        (
+            "Görev metni: “invented words” ear-s1-m02-02".to_owned(),
+            true,
+        ),
+        (
+            "Görev metni:“invented words” ear-s1-m02-02".to_owned(),
+            true,
+        ),
+        (format!("{source} — not: “x”"), false),
+    ] {
+        let mut body = sound.clone();
+        body["practice"]["alternative"]["source"] = json!(text);
+        let faults = rules(&check(&[read(&body)]));
+        assert_eq!(faults.contains(&Rule::SourceForm), refused, "{text}");
+    }
+}
