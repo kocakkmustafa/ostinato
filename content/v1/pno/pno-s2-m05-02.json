@@ -52,6 +52,9 @@
       "en": "With the click at ♩=70, play C3 D3 E3 F3 G3 in left-hand C position. During the half rest, move the hand so finger 5 is on G2. Then play G2 A2 B2 C3 D3 and come back down to G2.",
       "tr": "Klikle ♩=70'te sol el Do konumunda Do3 Re3 Mi3 Fa3 Sol3 çal. İkilik susta eli taşı, 5. parmak Sol2'ye gelsin. Sonra Sol2 La2 Si2 Do3 Re3 çal ve Sol2'ye geri in."
     },
+    "hands": {
+      "left": "4/4: C3 D3 E3 F3 | G3:h hr | G2 A2 B2 C3 | D3 C3 B2 A2 | G2:w"
+    },
     "sequence": "4/4: C3 D3 E3 F3 | G3:h hr | G2 A2 B2 C3 | D3 C3 B2 A2 | G2:w",
     "tempo": {
       "open": 70,

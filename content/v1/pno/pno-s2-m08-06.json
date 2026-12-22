@@ -41,6 +41,10 @@
       "en": "Play with the click at ♩=60, one step per beat. Going out: C4, then D4 with B3, E4 with A3, F4 with G3, G4 with F3. Coming back: F4 with G3, E4 with A3, D4 with B3, and C4 for four beats.",
       "tr": "♩=60'ta klikle, her vuruşta bir adım çal. Açılırken: Do4, sonra Re4 ile Si3, Mi4 ile La3, Fa4 ile Sol3, Sol4 ile Fa3. Dönerken: Fa4 ile Sol3, Mi4 ile La3, Re4 ile Si3 ve dört vuruş Do4."
     },
+    "hands": {
+      "right": "C4 D4 E4 F4 | G4 F4 E4 D4 | C4:w",
+      "left": "qr B3 A3 G3 | F3 G3 A3 B3 | wr"
+    },
     "sequence": "C4 B3/D4 A3/E4 G3/F4 | F3/G4 G3/F4 A3/E4 B3/D4 | C4:w",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

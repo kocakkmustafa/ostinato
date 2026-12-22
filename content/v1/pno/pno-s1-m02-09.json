@@ -51,6 +51,9 @@
       "en": "Play the melody with the click at ♩=70. Practise slower first if you like.",
       "tr": "Melodiyi klikle ♩=70'te çal. İstersen önce yavaş çalış."
     },
+    "hands": {
+      "right": "4/4: C4 E4 G4 E4 | F4 D4 E4:h | G4 F4 E4 D4 | E4 D4 C4:h"
+    },
     "sequence": "4/4: C4 E4 G4 E4 | F4 D4 E4:h | G4 F4 E4 D4 | E4 D4 C4:h",
     "tempo": {
       "open": 70,

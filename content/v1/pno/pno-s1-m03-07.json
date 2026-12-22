@@ -37,6 +37,10 @@
       "en": "Play with the click at ♩=70. Right hand: E4 F4 G4 E4 | D4 E4, then D4 for two beats (3 4 5 3 | 2 3 2). Left hand: E3 F3 G3 E3 | D3 E3, then C3 for two beats (3 2 1 3 | 4 3 5).",
       "tr": "♩=70'te klikle çal. Sağ el: Mi4 Fa4 Sol4 Mi4 | Re4 Mi4, sonra iki vuruş Re4 (3 4 5 3 | 2 3 2). Sol el: Mi3 Fa3 Sol3 Mi3 | Re3 Mi3, sonra iki vuruş Do3 (3 2 1 3 | 4 3 5)."
     },
+    "hands": {
+      "right": "E4 F4 G4 E4 | D4 E4 D4:h | wr | wr",
+      "left": "wr | wr | E3 F3 G3 E3 | D3 E3 C3:h"
+    },
     "sequence": "E4 F4 G4 E4 | D4 E4 D4:h | E3 F3 G3 E3 | D3 E3 C3:h",
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }

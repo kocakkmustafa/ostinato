@@ -52,6 +52,10 @@
       "en": "Play the six pentascales along with the click at ♩=100: F, D, A, E major, then C and E minor, each right hand then left hand. Practise slower first if you like; the checkpoint counts at ♩=100.",
       "tr": "Altı pentaskalı ♩=100'de klikle birlikte çal: Fa, Re, La, Mi majör, sonra Do ve Mi minör; her birinde önce sağ el, sonra sol el. İstersen önce yavaş çalış; geçiş ♩=100'de sayılır."
     },
+    "hands": {
+      "right": "4/4: F4 G4 A4 B♭4 | C5 B♭4 A4 G4 | F4:h hr | wr | wr | wr | D4 E4 F♯4 G4 | A4 G4 F♯4 E4 | D4:h hr | wr | wr | wr | A4 B4 C♯5 D5 | E5 D5 C♯5 B4 | A4:h hr | wr | wr | wr | E4 F♯4 G♯4 A4 | B4 A4 G♯4 F♯4 | E4:h hr | wr | wr | wr | C4 D4 E♭4 F4 | G4 F4 E♭4 D4 | C4:h hr | wr | wr | wr | E4 F♯4 G4 A4 | B4 A4 G4 F♯4 | E4:h hr | wr | wr | wr",
+      "left": "4/4: wr | wr | wr | F3 G3 A3 B♭3 | C4 B♭3 A3 G3 | F3:h hr | wr | wr | wr | D3 E3 F♯3 G3 | A3 G3 F♯3 E3 | D3:h hr | wr | wr | wr | A2 B2 C♯3 D3 | E3 D3 C♯3 B2 | A2:h hr | wr | wr | wr | E3 F♯3 G♯3 A3 | B3 A3 G♯3 F♯3 | E3:h hr | wr | wr | wr | C3 D3 E♭3 F3 | G3 F3 E♭3 D3 | C3:h hr | wr | wr | wr | E3 F♯3 G3 A3 | B3 A3 G3 F♯3 | E3:w"
+    },
     "sequence": "4/4: F4 G4 A4 B♭4 | C5 B♭4 A4 G4 | F4:h hr | F3 G3 A3 B♭3 | C4 B♭3 A3 G3 | F3:h hr | D4 E4 F♯4 G4 | A4 G4 F♯4 E4 | D4:h hr | D3 E3 F♯3 G3 | A3 G3 F♯3 E3 | D3:h hr | A4 B4 C♯5 D5 | E5 D5 C♯5 B4 | A4:h hr | A2 B2 C♯3 D3 | E3 D3 C♯3 B2 | A2:h hr | E4 F♯4 G♯4 A4 | B4 A4 G♯4 F♯4 | E4:h hr | E3 F♯3 G♯3 A3 | B3 A3 G♯3 F♯3 | E3:h hr | C4 D4 E♭4 F4 | G4 F4 E♭4 D4 | C4:h hr | C3 D3 E♭3 F3 | G3 F3 E♭3 D3 | C3:h hr | E4 F♯4 G4 A4 | B4 A4 G4 F♯4 | E4:h hr | E3 F♯3 G3 A3 | B3 A3 G3 F♯3 | E3:w",
     "tempo": {
       "open": 100,

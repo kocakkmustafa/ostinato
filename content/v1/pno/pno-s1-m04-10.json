@@ -37,6 +37,9 @@
       "en": "Run 1, measured: clap the rhythm once with the click. Then play the right hand alone, bars 1–8, thumb on C5: first in two-bar sections, then all 8 bars at ♩=72. Run 2, not measured: add the left hand. It holds C4 in bars 1, 2 and 5, B3 in bars 3, 4 and 6, C4 then G3 in bar 7, and C4 then C3 in bar 8.",
       "tr": "1. çalış, ölçülür: ritmi klikle bir kez alkışla. Sonra sağ eli tek başına çal, 1–8. ölçüler, başparmak Do5'te: önce iki ölçülük bölümlerle, sonra 8 ölçünün tamamı ♩=72'de. 2. çalış, ölçülmez: sol eli ekle. Sol el 1, 2 ve 5. ölçülerde Do4, 3, 4 ve 6. ölçülerde Si3 tutar; 7. ölçüde Do4 sonra Sol3, 8. ölçüde Do4 sonra Do3 çalar."
     },
+    "hands": {
+      "right": "4/4: C5:q C5:q C5:q G5:q | E5:h C5:h | D5:q D5:q D5:q G5:q | F5:h D5:h | E5:q E5:q E5:q C5:q | D5:q D5:q D5:q G5:q | E5:q E5:q D5:q D5:q | C5:h hr"
+    },
     "sequence": "4/4: C5:q C5:q C5:q G5:q | E5:h C5:h | D5:q D5:q D5:q G5:q | F5:h D5:h | E5:q E5:q E5:q C5:q | D5:q D5:q D5:q G5:q | E5:q E5:q D5:q D5:q | C5:h hr",
     "tempo": { "open": 72, "target": 72 },
     "pass": { "levelDefault": true }

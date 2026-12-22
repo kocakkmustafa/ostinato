@@ -41,6 +41,10 @@
       "en": "Play the four bars with the click at ♩=60; every note is a half note. Bar 1: C3 with C4+E4, then G3 alone. Bar 2: G3 with D4+F4, then C3 alone. Bar 3: C3 with E4+G4, then G3 alone. Bar 4: G3 with D4+F4, then C3 with C4+E4. Try each hand alone first.",
       "tr": "Dört ölçüyü ♩=60'ta klikle çal; her nota ikiliktir. 1. ölçü: Do3 ile Do4+Mi4, sonra tek başına Sol3. 2. ölçü: Sol3 ile Re4+Fa4, sonra tek başına Do3. 3. ölçü: Do3 ile Mi4+Sol4, sonra tek başına Sol3. 4. ölçü: Sol3 ile Re4+Fa4, sonra Do3 ile Do4+Mi4. Önce her eli ayrı dene."
     },
+    "hands": {
+      "right": "C4/E4:h hr | D4/F4:h hr | E4/G4:h hr | D4/F4:h C4/E4:h",
+      "left": "C3:h G3:h | G3:h C3:h | C3:h G3:h | G3:h C3:h"
+    },
     "sequence": "C3/C4/E4:h G3:h | G3/D4/F4:h C3:h | C3/E4/G4:h G3:h | G3/D4/F4:h C3/C4/E4:h",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

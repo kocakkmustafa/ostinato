@@ -41,6 +41,10 @@
       "en": "Play the eight-bar study with the click at ♩=76. Bar 1 right hand C4 E4 G4 E4; bar 2 left hand C3 E3 G3 E3; bar 3 right hand D4 F4 E4 D4; bar 4 left hand C3 D3, then E3 for two beats; bar 5 left hand E3 F3 G3 F3; bar 6 E3 D3 C3, rest; bar 7 G2 F2 E2 D2; bar 8 C2 held four beats. Practise slower first if you like; the checkpoint counts at ♩=76.",
       "tr": "Sekiz ölçülük çalışmayı ♩=76'da klikle çal. 1. ölçü sağ el Do4 Mi4 Sol4 Mi4; 2. ölçü sol el Do3 Mi3 Sol3 Mi3; 3. ölçü sağ el Re4 Fa4 Mi4 Re4; 4. ölçü sol el Do3 Re3, sonra iki vuruş Mi3; 5. ölçü sol el Mi3 Fa3 Sol3 Fa3; 6. ölçü Mi3 Re3 Do3, sus; 7. ölçü Sol2 Fa2 Mi2 Re2; 8. ölçü dört vuruş Do2. İstersen önce yavaş çalış; geçiş ♩=76'da sayılır."
     },
+    "hands": {
+      "right": "C4 E4 G4 E4 | wr | D4 F4 E4 D4 | wr | wr | wr | wr | wr",
+      "left": "wr | C3 E3 G3 E3 | wr | C3 D3 E3:h | E3 F3 G3 F3 | E3 D3 C3 qr | G2 F2 E2 D2 | C2:w"
+    },
     "sequence": "C4 E4 G4 E4 | C3 E3 G3 E3 | D4 F4 E4 D4 | C3 D3 E3:h | E3 F3 G3 F3 | E3 D3 C3 qr | G2 F2 E2 D2 | C2:w",
     "tempo": { "open": 76, "target": 76 },
     "pass": { "levelDefault": true }

@@ -37,6 +37,9 @@
       "en": "Count one bar aloud with the click. Then play the four bars with the left hand at ♩=60 and count every beat aloud. Fingers: 5 3 1 | 2 3 4 | 3 2 4 | 5.",
       "tr": "Bir ölçüyü klikle yüksek sesle say. Sonra dört ölçüyü sol elle ♩=60'ta çal ve her vuruşu yüksek sesle say. Parmaklar: 5 3 1 | 2 3 4 | 3 2 4 | 5."
     },
+    "hands": {
+      "left": "4/4: C3:q E3:q G3:h | F3:q E3:q D3:h | E3:q qr F3:q D3:q | C3:w"
+    },
     "sequence": "4/4: C3:q E3:q G3:h | F3:q E3:q D3:h | E3:q qr F3:q D3:q | C3:w",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

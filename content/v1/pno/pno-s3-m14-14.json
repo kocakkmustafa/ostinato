@@ -52,6 +52,10 @@
       "en": "Right hand from C4: play bars 1 to 4 in eighth notes at ♩=60, two notes per beat. Rest one bar. Left hand from C3: the same four bars.",
       "tr": "Sağ el Do4'ten: 1–4. ölçüleri ♩=60'ta sekizliklerle, vuruş başına iki nota çal. Bir ölçü dinlen. Sol el Do3'ten: aynı dört ölçü."
     },
+    "hands": {
+      "right": "4/4: C4:e E4:e F4:e G4:e A4:e G4:e F4:e E4:e | D4:e F4:e G4:e A4:e B4:e A4:e G4:e F4:e | E4:e G4:e A4:e B4:e C5:e B4:e A4:e G4:e | F4:e A4:e B4:e C5:e D5:e C5:e B4:e A4:e | wr | wr | wr | wr | wr",
+      "left": "4/4: wr | wr | wr | wr | wr | C3:e E3:e F3:e G3:e A3:e G3:e F3:e E3:e | D3:e F3:e G3:e A3:e B3:e A3:e G3:e F3:e | E3:e G3:e A3:e B3:e C4:e B3:e A3:e G3:e | F3:e A3:e B3:e C4:e D4:e C4:e B3:e A3:e"
+    },
     "sequence": "4/4: C4:e E4:e F4:e G4:e A4:e G4:e F4:e E4:e | D4:e F4:e G4:e A4:e B4:e A4:e G4:e F4:e | E4:e G4:e A4:e B4:e C5:e B4:e A4:e G4:e | F4:e A4:e B4:e C5:e D5:e C5:e B4:e A4:e | wr | C3:e E3:e F3:e G3:e A3:e G3:e F3:e E3:e | D3:e F3:e G3:e A3:e B3:e A3:e G3:e F3:e | E3:e G3:e A3:e B3:e C4:e B3:e A3:e G3:e | F3:e A3:e B3:e C4:e D4:e C4:e B3:e A3:e",
     "tempo": {
       "open": 60,

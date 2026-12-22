@@ -41,6 +41,9 @@
       "en": "Part 1: answer 6 questions on the hand diagram: match a finger to its number, in either hand. Part 2: put your right thumb on C4 and play C4 D4 E4 F4 G4 with fingers 1 2 3 4 5, then come back down to C4. Take your time; there is no click.",
       "tr": "1. bölüm: el şemasında 6 soruyu yanıtla: iki elden birinde parmağı numarasıyla eşleştir. 2. bölüm: sağ başparmağını Do4'e koy ve 1 2 3 4 5. parmaklarla Do4 Re4 Mi4 Fa4 Sol4 çal, sonra Do4'e geri in. Acele etme; klik yok."
     },
+    "hands": {
+      "right": "C4 D4 E4 F4 G4 F4 E4 D4 C4"
+    },
     "sequence": "C4 D4 E4 F4 G4 F4 E4 D4 C4",
     "pass": { "levelDefault": true, "minCorrect": 5 },
     "drill": {
