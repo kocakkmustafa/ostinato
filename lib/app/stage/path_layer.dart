@@ -532,8 +532,15 @@ class _PathLayerState extends State<PathLayer> {
       if (bests.any((b) => b is ShownAttempt && b.belowHighs)) {
         out.add(_historyNote(context, 'run', StageCopy.oneRunNote));
       }
-      if (bests.any((b) => b is ShownHighs && !b.isEmpty)) {
+      // How separate highs give way to one run depends on an old best tempo.
+      final highs = bests.whereType<ShownHighs>().where((h) => !h.isEmpty);
+      if (highs.any((h) => h.bpm != null)) {
         out.add(_historyNote(context, 'highs', StageCopy.highsNote));
+      }
+      if (highs.any((h) => h.bpm == null)) {
+        out.add(
+          _historyNote(context, 'highs-no-tempo', StageCopy.highsNoteNoTempo),
+        );
       }
       if (!stacked && bests.any((b) => b is ShownAttempt)) {
         out.add(

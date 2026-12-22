@@ -281,7 +281,7 @@ void main() {
       expect(_note('highs'), findsNothing);
       expect(
         (t.widget<Text>(_note('run'))).data,
-        startsWith('Heard and accuracy are from the one full run'),
+        startsWith('Where a row names a run, heard and accuracy are both'),
       );
       expect(
         t.getSemantics(_row(_id)).label,
@@ -328,6 +328,15 @@ void main() {
             'Accuracy (highest)',
             '100%',
           ], reason: why);
+          // A screen reader hears each label before its value.
+          expect(
+            t.getSemantics(_row(_id)).label,
+            allOf(
+              matches(RegExp(r'Heard \(highest\)\s+100%')),
+              matches(RegExp(r'Accuracy \(highest\)\s+100%')),
+            ),
+            reason: why,
+          );
           // No shared column heads over them.
           expect(_head, findsNothing, reason: why);
           expect(
@@ -357,10 +366,37 @@ void main() {
       expect(_note('run'), findsNothing);
     });
 
+    testWidgets('highs without a tempo: the note asks for no tempo', (t) async {
+      await show(t, [_rec(heard: .9, acc: .8)]);
+      expect(_texts(_row(_id))[1], 'PLAYED ×3');
+      expect(_note('highs'), findsNothing);
+      expect(
+        t.widget<Text>(_note('highs-no-tempo')).data,
+        allOf(contains('Play one full run'), isNot(contains('tempo'))),
+      );
+    });
+
+    testWidgets('Arabic: label and value start at the right', (t) async {
+      for (final scale in [1.0, 2.0]) {
+        await show(t, [_oldHighs()], tag: 'ar', scale: scale);
+        final heard = find.byKey(
+          const Key('stage-history-heard-$_id'),
+          skipOffstage: false,
+        );
+        expect(
+          t.getRect(heard).right,
+          closeTo(t.getRect(_row(_id)).right, .5),
+          reason: 'x$scale',
+        );
+        await t.pumpWidget(const SizedBox());
+      }
+    });
+
     testWidgets('a run without any note: a dash, no highs note', (t) async {
       await show(t, [_rec()]);
       expect(_texts(_row(_id)).where((s) => s == '–'), hasLength(2));
       expect(_note('highs'), findsNothing);
+      expect(_note('highs-no-tempo'), findsNothing);
     });
 
     for (final tag in ostinatoSupportedLocales.map(canonicalLanguageTag)) {
@@ -391,7 +427,6 @@ void main() {
             for (final p in t.renderObjectList<RenderParagraph>(
               find.descendant(of: f, matching: find.byType(RichText)),
             )) {
-              expect(p.didExceedMaxLines, isFalse, reason: why);
               expect(p.text.toPlainText(), isNot(contains('{v')), reason: why);
             }
           }

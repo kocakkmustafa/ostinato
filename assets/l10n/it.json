@@ -2291,7 +2291,8 @@
 "b86c217efbc8445b":"Migliore esecuzione completa finora ♩={v0}, non superata",
 "1f2d22c10089af56":"Sentite (massimo)",
 "835dce952bdc8ce2":"Precisione (massimo)",
-"6d82bfab22201b5d":"«Sentite» e «Precisione» vengono dalla sola esecuzione completa indicata nella riga. Un’altra esecuzione può aver avuto valori più alti, quindi un numero qui può essere più basso di prima.",
-"a936e9beddb89b75":"I valori massimi e il miglior tempo possono venire da esecuzioni diverse. Se superi un’esecuzione completa al tuo miglior tempo o più veloce, qui compare al loro posto solo quella."
+"a936e9beddb89b75":"I valori massimi e il miglior tempo possono venire da esecuzioni diverse. Se superi un’esecuzione completa al tuo miglior tempo o più veloce, qui compare al loro posto solo quella.",
+"ffee79e612d606ab":"Se una riga indica un’esecuzione, «Sentite» e «Precisione» vengono entrambe da quella. Tra le esecuzioni superate compare la più veloce. Un’altra esecuzione può aver avuto valori più alti, quindi un numero qui può essere più basso di prima.",
+"25b53308a065d182":"I valori massimi possono venire da esecuzioni diverse. Se suoni un’esecuzione completa senza ciclo né attesa, qui compare al loro posto solo quella."
 }
 }

@@ -97,12 +97,16 @@ abstract final class StageCopy {
     'Doğruluk (en yüksek)',
   );
   static const UiCopy oneRunNote = (
-    'Heard and accuracy are from the one full run named in the row. Another run may have had higher values, so a number here can be lower than before.',
-    'Duyulma ve doğruluk, satırda yazan tek tam turdan gelir. Başka bir turda daha yüksek değerler çıkmış olabilir; bu yüzden buradaki bir sayı öncekinden düşük olabilir.',
+    'Where a row names a run, heard and accuracy are both from that run. Of the runs you passed, the fastest is shown. Another run may have had higher values, so a number here can be lower than before.',
+    'Satırda bir tur yazıyorsa duyulma ve doğruluk o turdan gelir. Geçtiğin turlardan en hızlısı gösterilir. Başka bir turda daha yüksek değerler çıkmış olabilir; bu yüzden buradaki bir sayı öncekinden düşük olabilir.',
   );
   static const UiCopy highsNote = (
     'The highest values and the best tempo can come from different runs. Pass a full run at your best tempo or faster, and that one run is shown here instead.',
     'En yüksek değerler ve en iyi tempo farklı turlardan gelebilir. En iyi temponda ya da daha hızlı tam bir turu geçersen burada onların yerine o tek tur gösterilir.',
+  );
+  static const UiCopy highsNoteNoTempo = (
+    'The highest values can come from different runs. Play one full run without a loop or waiting, and that one run is shown here instead.',
+    'En yüksek değerler farklı turlardan gelebilir. Döngü ve bekleme olmadan tam bir tur çalarsan burada onların yerine o tek tur gösterilir.',
   );
   static const UiCopy weeklyLine = (
     'Weekly goal: {v0} of {v1} days this week',
@@ -211,6 +215,7 @@ abstract final class StageCopy {
     highestAccuracy,
     oneRunNote,
     highsNote,
+    highsNoteNoTempo,
     weeklyLine,
     listeningOff,
     listeningOffWhy,

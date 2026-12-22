@@ -2305,7 +2305,8 @@
 "b86c217efbc8445b":"Najlepsze pełne przejście do tej pory ♩={v0}, niezaliczone",
 "1f2d22c10089af56":"Usłyszane (maksimum)",
 "835dce952bdc8ce2":"Dokładność (maksimum)",
-"6d82bfab22201b5d":"„Usłyszane” i „Dokładność” pochodzą z jednego pełnego przejścia podanego w wierszu. Inne przejście mogło mieć wyższe wartości, dlatego liczba może być tu niższa niż wcześniej.",
-"a936e9beddb89b75":"Najwyższe wartości i najlepsze tempo mogą pochodzić z różnych przejść. Gdy zaliczysz pełne przejście w swoim najlepszym tempie lub szybciej, zobaczysz tu zamiast nich to jedno przejście."
+"a936e9beddb89b75":"Najwyższe wartości i najlepsze tempo mogą pochodzić z różnych przejść. Gdy zaliczysz pełne przejście w swoim najlepszym tempie lub szybciej, zobaczysz tu zamiast nich to jedno przejście.",
+"ffee79e612d606ab":"Jeśli wiersz podaje przejście, „Usłyszane” i „Dokładność” pochodzą właśnie z niego. Spośród zaliczonych przejść pokazujemy najszybsze. Inne przejście mogło mieć wyższe wartości, dlatego liczba może być tu niższa niż wcześniej.",
+"25b53308a065d182":"Najwyższe wartości mogą pochodzić z różnych przejść. Gdy zagrasz jedno pełne przejście bez pętli i bez czekania, zobaczysz tu zamiast nich to jedno przejście."
 }
 }

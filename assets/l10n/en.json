@@ -11846,7 +11846,8 @@
 "b86c217efbc8445b":"Best full run so far ♩={v0}, not passed",
 "1f2d22c10089af56":"Heard (highest)",
 "835dce952bdc8ce2":"Accuracy (highest)",
-"6d82bfab22201b5d":"Heard and accuracy are from the one full run named in the row. Another run may have had higher values, so a number here can be lower than before.",
-"a936e9beddb89b75":"The highest values and the best tempo can come from different runs. Pass a full run at your best tempo or faster, and that one run is shown here instead."
+"a936e9beddb89b75":"The highest values and the best tempo can come from different runs. Pass a full run at your best tempo or faster, and that one run is shown here instead.",
+"ffee79e612d606ab":"Where a row names a run, heard and accuracy are both from that run. Of the runs you passed, the fastest is shown. Another run may have had higher values, so a number here can be lower than before.",
+"25b53308a065d182":"The highest values can come from different runs. Play one full run without a loop or waiting, and that one run is shown here instead."
 }
 }

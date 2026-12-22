@@ -2291,7 +2291,8 @@
 "b86c217efbc8445b":"Bisher bester vollständiger Durchgang ♩={v0}, nicht bestanden",
 "1f2d22c10089af56":"Gehört (Höchstwert)",
 "835dce952bdc8ce2":"Genauigkeit (Höchstwert)",
-"6d82bfab22201b5d":"„Gehört“ und „Genauigkeit“ stammen aus dem einen vollständigen Durchgang, der in der Zeile steht. Ein anderer Durchgang kann höhere Werte gehabt haben, deshalb kann eine Zahl hier niedriger sein als vorher.",
-"a936e9beddb89b75":"Die Höchstwerte und das beste Tempo können aus verschiedenen Durchgängen stammen. Bestehst du einen vollständigen Durchgang in deinem besten Tempo oder schneller, wird hier stattdessen dieser eine Durchgang gezeigt."
+"a936e9beddb89b75":"Die Höchstwerte und das beste Tempo können aus verschiedenen Durchgängen stammen. Bestehst du einen vollständigen Durchgang in deinem besten Tempo oder schneller, wird hier stattdessen dieser eine Durchgang gezeigt.",
+"ffee79e612d606ab":"Steht in einer Zeile ein Durchgang, stammen „Gehört“ und „Genauigkeit“ beide aus diesem Durchgang. Von deinen bestandenen Durchgängen wird der schnellste gezeigt. Ein anderer Durchgang kann höhere Werte gehabt haben, deshalb kann eine Zahl hier niedriger sein als vorher.",
+"25b53308a065d182":"Die Höchstwerte können aus verschiedenen Durchgängen stammen. Spielst du einen vollständigen Durchgang ohne Schleife und ohne Warten, wird hier stattdessen dieser eine Durchgang gezeigt."
 }
 }

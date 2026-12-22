@@ -72,6 +72,16 @@ V1PracticeRecord _rec(
   lastRunAt: DateTime.utc(2026, 11, 1),
 );
 
+BestAttempt _attempt({required bool passed}) => BestAttempt(
+  criteria: 1,
+  passed: passed,
+  bpm: 70,
+  correct: 8,
+  different: 8,
+  unheard: 4,
+  at: DateTime.utc(2026, 11, 1),
+);
+
 const _phone = Size(360, 640);
 
 Future<void> _boot(
@@ -271,7 +281,15 @@ void main() {
             tag: tag,
             scale: scale,
             progress: _Seeded({
-              a: _rec(a, runs: 3, heard: .8, acc: .5, bpm: 70),
+              // O2-085-T2: one row of each kind, and the note of the first.
+              a: _rec(
+                a,
+                runs: 3,
+                heard: 1,
+                acc: 1,
+                bpm: 70,
+                bests: [_attempt(passed: true)],
+              ),
               b: _rec(b, runs: 12, heard: .4, acc: .9, bpm: 120),
             }),
           );
@@ -433,17 +451,7 @@ void main() {
             runs: 3,
             heard: .8,
             acc: .5,
-            bests: [
-              BestAttempt(
-                criteria: 1,
-                passed: false,
-                bpm: 70,
-                correct: 8,
-                different: 8,
-                unheard: 4,
-                at: DateTime.utc(2026, 11, 1),
-              ),
-            ],
+            bests: [_attempt(passed: false)],
           ),
         }),
       );

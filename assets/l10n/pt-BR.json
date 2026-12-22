@@ -2291,7 +2291,8 @@
 "b86c217efbc8445b":"Melhor execução completa até agora ♩={v0}, não aprovada",
 "1f2d22c10089af56":"Ouvidas (máximo)",
 "835dce952bdc8ce2":"Precisão (máximo)",
-"6d82bfab22201b5d":"“Ouvidas” e “Precisão” são da única execução completa indicada na linha. Outra execução pode ter tido valores mais altos, por isso um número aqui pode ser menor do que antes.",
-"a936e9beddb89b75":"Os valores máximos e o melhor andamento podem vir de execuções diferentes. Se você passar em uma execução completa no seu melhor andamento ou mais rápido, só essa execução aparece aqui no lugar deles."
+"a936e9beddb89b75":"Os valores máximos e o melhor andamento podem vir de execuções diferentes. Se você passar em uma execução completa no seu melhor andamento ou mais rápido, só essa execução aparece aqui no lugar deles.",
+"ffee79e612d606ab":"Quando a linha indica uma execução, “Ouvidas” e “Precisão” são dessa execução. Das execuções em que você passou, aparece a mais rápida. Outra execução pode ter tido valores mais altos, por isso um número aqui pode ser menor do que antes.",
+"25b53308a065d182":"Os valores máximos podem vir de execuções diferentes. Se você tocar uma execução completa sem repetição e sem espera, só essa execução aparece aqui no lugar deles."
 }
 }

@@ -2291,7 +2291,8 @@
 "b86c217efbc8445b":"Mejor pasada completa hasta ahora ♩={v0}, no superada",
 "1f2d22c10089af56":"Escuchadas (máximo)",
 "835dce952bdc8ce2":"Precisión (máximo)",
-"6d82bfab22201b5d":"«Escuchadas» y «Precisión» son de la única pasada completa indicada en la línea. Otra pasada pudo tener valores más altos; por eso un número puede ser más bajo que antes.",
-"a936e9beddb89b75":"Los valores máximos y el mejor tempo pueden venir de pasadas distintas. Si superas una pasada completa a tu mejor tempo o más rápido, aquí se muestra solo esa pasada en su lugar."
+"a936e9beddb89b75":"Los valores máximos y el mejor tempo pueden venir de pasadas distintas. Si superas una pasada completa a tu mejor tempo o más rápido, aquí se muestra solo esa pasada en su lugar.",
+"ffee79e612d606ab":"Si una fila nombra una pasada, «Escuchadas» y «Precisión» son de esa pasada. De las pasadas que superaste se muestra la más rápida. Otra pasada pudo tener valores más altos; por eso un número puede ser más bajo que antes.",
+"25b53308a065d182":"Los valores máximos pueden venir de pasadas distintas. Si tocas una pasada completa sin bucle ni espera, aquí se muestra solo esa pasada en su lugar."
 }
 }

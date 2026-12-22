@@ -11846,7 +11846,8 @@
 "b86c217efbc8445b":"Şimdiye kadarki en iyi tam tur ♩={v0}, geçilmedi",
 "1f2d22c10089af56":"Duyulma (en yüksek)",
 "835dce952bdc8ce2":"Doğruluk (en yüksek)",
-"6d82bfab22201b5d":"Duyulma ve doğruluk, satırda yazan tek tam turdan gelir. Başka bir turda daha yüksek değerler çıkmış olabilir; bu yüzden buradaki bir sayı öncekinden düşük olabilir.",
-"a936e9beddb89b75":"En yüksek değerler ve en iyi tempo farklı turlardan gelebilir. En iyi temponda ya da daha hızlı tam bir turu geçersen burada onların yerine o tek tur gösterilir."
+"a936e9beddb89b75":"En yüksek değerler ve en iyi tempo farklı turlardan gelebilir. En iyi temponda ya da daha hızlı tam bir turu geçersen burada onların yerine o tek tur gösterilir.",
+"ffee79e612d606ab":"Satırda bir tur yazıyorsa duyulma ve doğruluk o turdan gelir. Geçtiğin turlardan en hızlısı gösterilir. Başka bir turda daha yüksek değerler çıkmış olabilir; bu yüzden buradaki bir sayı öncekinden düşük olabilir.",
+"25b53308a065d182":"En yüksek değerler farklı turlardan gelebilir. Döngü ve bekleme olmadan tam bir tur çalarsan burada onların yerine o tek tur gösterilir."
 }
 }
