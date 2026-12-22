@@ -40,7 +40,7 @@ Third-party code with its own network or identifier access (from `pubspec.yaml` 
 
 | Package | Network or identifier access | What was checked |
 |---|---|---|
-| `supabase_flutter 2.18.4` (and `gotrue`, `postgrest`, `functions_client`, `realtime_client`, `storage_client`) | Network to the project; sets up the auth session | Call sites above. Realtime and storage use: `.channel(` and `.storage` searched in the app's `lib/` and in every Core `packages/*/lib`: no hit. |
+| `supabase_flutter 2.18.5` (and `gotrue`, `postgrest`, `functions_client`, `realtime_client`, `storage_client`) | Network to the project; sets up the auth session | Call sites above. Realtime and storage use: `.channel(` and `.storage` searched in the app's `lib/` and in every Core `packages/*/lib`: no hit. |
 | `in_app_purchase` (+ `_android`, `_storekit`), via `motion_entitlements` (`core:motion_entitlements/pubspec.yaml:20-22`) | Talks to App Store / Google Play Billing; Android merges `com.android.vending.BILLING` (`tools/verify_merged_manifest_no_camera.py:30`) | Dart side read (rows 7-8). Native library data collection: not verified. |
 | `com.google.android.play:age-signals:0.0.4` (Android, via `motion_platform_signals`) | Play services call | Row 6; data the library sends to Google: not verified. |
 | Apple `DeclaredAgeRange` (iOS 26+, framework, `core:...Plugin.swift:5-6`) | System framework | Row 6. |

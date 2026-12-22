@@ -116,7 +116,7 @@ void main() {
   });
 
   test('upgrade: session moves to the secure store under the Supabase key, '
-      'then leaves the old place; second launch does nothing', () async {
+      'the second launch removes the old copy', () async {
     legacy.value = _session;
     final storage = await choose();
     expect(storage, isA<MotionMigratingSessionStorage>());
@@ -124,7 +124,7 @@ void main() {
     await storage!.initialize();
 
     expect(secure.values, {_key: _session});
-    expect(legacy.value, isNull);
+    expect(legacy.value, _session, reason: 'kept until the next launch');
     expect(marker.set, isTrue);
     expect(await storage.accessToken(), _session);
 
@@ -132,6 +132,7 @@ void main() {
     final second = await choose();
     await second!.initialize();
     expect(secure.values, {_key: _session});
+    expect(legacy.value, isNull);
     expect((second as MotionMigratingSessionStorage).outcome,
         MotionSessionMigrationOutcome.alreadyMigrated);
   });
