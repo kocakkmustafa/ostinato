@@ -45,7 +45,7 @@ final class _AudioCloseLatch {
 @visibleForTesting
 void noteAudioClosing(Future<void> closing) => _closingAudio = closing;
 
-@visibleForTesting
+/// Waits for a native capture close under way; throws when it failed.
 Future<void> awaitPendingAudioClose() async {
   final closing = _closingAudio;
   if (closing != null) {
