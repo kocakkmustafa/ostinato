@@ -703,6 +703,30 @@ List<Json> buildNoteLabelCases(Json defaults) {
       80.0,
     );
   }
+  // The windows of the practice screen: at least 120 ms, attack given.
+  for (final rate in [16000, 44100, 48000]) {
+    for (final window in [120, 200, 320]) {
+      final own = {
+        'onset': rate ~/ 10,
+        'config': {'analysisMs': window, 'minAnalysisMs': 120},
+      };
+      final id = '$window/120 ms @$rate';
+      for (final (midi, expected) in const [
+        (40, 40), (64, 64), (64, 65), (64, 52), (52, 64), (64, 57), //
+      ]) {
+        final s = pluck(midi, rate: rate);
+        add('verify', '$midi for $expected, $id', verify(s, expected, own));
+      }
+      limit(
+        'verify',
+        'length, $id',
+        verify(pluck(64, rate: rate), 64, own),
+        ['signal', 'n'],
+        rate * 200 ~/ 1000,
+        rate * 700 ~/ 1000,
+      );
+    }
+  }
   // An octave-high reading of the expected note: weak odd partials decide.
   final hidden = {
     'rate': 44100,
