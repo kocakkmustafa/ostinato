@@ -2300,6 +2300,13 @@
 "299e189ec2b5364d":"Twoja lista trudnych ćwiczeń słuchowych została zapisana przez nowszą wersję aplikacji. Ta wersja jej nie pokazuje i nie dodaje do niej nowych wyników. Lista jest niezależna od twoich postępów w lekcjach.",
 "d8045a700277bec5":"Nie udało się odczytać twojej listy trudnych ćwiczeń słuchowych, więc lista zaczyna się od nowa. Uszkodzony plik zostaje na tym urządzeniu. Lista jest niezależna od twoich postępów w lekcjach.",
 "b97f87ce3c5c40da":"Nie udało się odczytać zapisu twojego celu tygodniowego, więc cel i seria zaczynają się od nowa. Uszkodzony plik zostaje na tym urządzeniu.",
-"778598f5abcef84d":"Ten punkt kontrolny ma dwie części. Każda część musi zostać zaliczona osobno."
+"778598f5abcef84d":"Ten punkt kontrolny ma dwie części. Każda część musi zostać zaliczona osobno.",
+"391e698e2efd2842":"Najszybsze zaliczone przejście ♩={v0}",
+"b86c217efbc8445b":"Najlepsze pełne przejście do tej pory ♩={v0}, niezaliczone",
+"1f2d22c10089af56":"Usłyszane (maksimum)",
+"835dce952bdc8ce2":"Dokładność (maksimum)",
+"a936e9beddb89b75":"Najwyższe wartości i najlepsze tempo mogą pochodzić z różnych przejść. Gdy zaliczysz pełne przejście w swoim najlepszym tempie lub szybciej, zobaczysz tu zamiast nich to jedno przejście.",
+"ffee79e612d606ab":"Jeśli wiersz podaje przejście, „Usłyszane” i „Dokładność” pochodzą właśnie z niego. Spośród zaliczonych przejść pokazujemy najszybsze. Inne przejście mogło mieć wyższe wartości, dlatego liczba może być tu niższa niż wcześniej.",
+"25b53308a065d182":"Najwyższe wartości mogą pochodzić z różnych przejść. Gdy zagrasz jedno pełne przejście bez pętli i bez czekania, zobaczysz tu zamiast nich to jedno przejście."
 }
 }

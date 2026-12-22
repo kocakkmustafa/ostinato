@@ -101,6 +101,7 @@ final class V1PracticeRecord {
 
   /// Reads a row of a format 1 file or of a progress copy: its total becomes
   /// [runsBase], its highs stay highs and no attempt is made up from them.
+  /// Only a copy can name attempts; a format 1 file has none.
   factory V1PracticeRecord.fromFormat1(Map<String, dynamic> json) =>
       V1PracticeRecord._read(json, format1: true);
 
@@ -127,11 +128,12 @@ final class V1PracticeRecord {
       throw const FormatException('Invalid run count');
     }
     var bests = const <BestAttempt>[];
-    if (!format1) {
-      for (final b in json['bests'] as List<dynamic>) {
-        final next = BestAttempt.fromJson(b as Map<String, dynamic>);
-        bests = BestAttempt.fold(bests, next);
-      }
+    final attempts = format1 && !json.containsKey('bests')
+        ? const <dynamic>[]
+        : json['bests'] as List<dynamic>;
+    for (final b in attempts) {
+      final next = BestAttempt.fromJson(b as Map<String, dynamic>);
+      bests = BestAttempt.fold(bests, next);
     }
     return V1PracticeRecord(
       lessonId: json['lessonId'] as String,

@@ -1,6 +1,7 @@
 import '../course_access.dart';
 import '../ostinato_release_policy.dart';
 import '../practice/loop/practice_progress_store.dart';
+import '../practice/loop/shown_best.dart';
 import '../practice/loop/v1_course_catalog.dart';
 
 /// OST-UX-05d: the "My path" drawer as plain data. Pure: the same catalog and
@@ -85,20 +86,17 @@ final class PathNext {
   final PathWhy? why;
 }
 
-/// One lesson's stored bests, copied as they are (read only).
+/// One lesson's stored runs and what is shown as its best (read only).
 final class PathHistoryRow {
   const PathHistoryRow({
     required this.lessonId,
     required this.runs,
-    required this.bestAccuracy,
-    required this.bestHeard,
-    required this.bestBpm,
+    required this.best,
     required this.lastRunAt,
   });
   final String lessonId;
   final int runs;
-  final double? bestAccuracy, bestHeard;
-  final int? bestBpm;
+  final ShownBest best;
   final DateTime? lastRunAt;
 }
 
@@ -193,9 +191,7 @@ PathSummary pathSummary(
       PathHistoryRow(
         lessonId: l.id,
         runs: r.runs,
-        bestAccuracy: r.bestAccuracy,
-        bestHeard: r.bestHeard,
-        bestBpm: r.bestBpm,
+        best: ShownBest.of(r),
         lastRunAt: r.lastRunAt,
       ),
     );
