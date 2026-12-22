@@ -496,6 +496,34 @@ fn stopping_early_keeps_the_notes_already_played() {
     // Dört akorun üçü çalındı, sonra devam edildi: eksik olan sonuncusudur.
     let r = free("C4 C4 C4 C4 F4", &[60, 60, 60, 65]);
     assert_eq!(statuses(&r), [Hit, Hit, Hit, Missing, Hit]);
+    // Bir akor aynı akorun iki tekrarına bölünmez (yukarıdan aşağı açılsa da).
+    let s = right("C4/E4/G4 C4/E4/G4 C4/E4/G4 C4/E4/G4 | F4/A4/C5:w");
+    let chords = |all: &[[i64; 3]]| {
+        let at = |c: usize, n: usize| c as f64 * 2000.0 + n as f64 * 10.0;
+        let mut out = Vec::new();
+        for (c, keys) in all.iter().enumerate() {
+            for (n, m) in keys.iter().enumerate() {
+                out.push(press(*m, at(c, n), at(c, n) + 500.0));
+            }
+        }
+        out
+    };
+    for c in [[60, 64, 67], [67, 64, 60]] {
+        let f = [65, 69, 72];
+        for (played, hit) in [
+            (vec![c], vec![0]),
+            (vec![c, c], vec![0, 1]),
+            (vec![c, c, c, f], vec![0, 1, 2, 4]),
+        ] {
+            for run in [FREE, run] {
+                let r = judge(&s, &chords(&played), run);
+                for (i, strike) in r.strikes.iter().enumerate() {
+                    let want = if hit.contains(&i) { 3 } else { 0 };
+                    assert_eq!(strike.hits, want, "{played:?} strike {i}");
+                }
+            }
+        }
+    }
 }
 
 #[test]

@@ -246,6 +246,7 @@ fn match_free(
             }
             if let Some(notes) = groups.get(s) {
                 let size = notes.len();
+                let mut held = 0;
                 // Çalma sürerken geride kalan vuruşlar eksik değil, henüz gelmemiştir.
                 let missed = if playing && p + 1 == width {
                     0
@@ -264,11 +265,11 @@ fn match_free(
                     let score = at(s + 1, p + take) + 2 * hits as i64
                         - (size - hits) as i64
                         - (take - hits) as i64;
-                    // Eşitlikte vuruşu ilk uyan basışla eşlemek, onu eksik ya da basışı
-                    // fazla saymaktan yeğdir: tekrarlı satırda erken duran öğrencinin
-                    // çaldığı baştır, son değil.
-                    let unmatched = choice.1 == SKIP || choice.1 == 0;
-                    if hits > 0 && (score > choice.0 || score == choice.0 && unmatched) {
+                    // Eşitlikte bu vuruşta daha çok doğru nota yeğdir (eksik ya da atlanmış
+                    // vuruşta sıfırdır): tekrarlı satırda erken duran öğrencinin çaldığı
+                    // baştır, bir akor da aynı akorun iki tekrarına bölünmez.
+                    if hits > 0 && (score > choice.0 || score == choice.0 && hits > held) {
+                        held = hits;
                         choice = (score, take);
                     }
                 }
