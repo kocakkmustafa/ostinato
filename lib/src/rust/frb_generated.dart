@@ -66,7 +66,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 219294152;
+  int get rustContentHash => 1861597140;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -78,14 +78,22 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 }
 
 abstract class RustLibApi extends BaseApi {
-  int crateApiAdd({required int a, required int b});
-
-  Future<double> crateApiDftMagnitude({
-    required List<double> samples,
-    required int bin,
+  ProgressRecord? crateApiDeleteProgress({
+    required ProgressRecord record,
+    required PlatformInt64 at,
+    required String deviceId,
   });
 
-  Future<int> crateApiPanicProbe({required String message});
+  Future<ProgressLedger> crateApiMergeProgress({
+    required ProgressLedger mine,
+    required ProgressLedger theirs,
+  });
+
+  ProgressRecord? crateApiRestartProgress({
+    required ProgressRecord record,
+    required PlatformInt64 at,
+    required String deviceId,
+  });
 
   SrsSchedule crateApiSrsSchedule({
     required List<SrsReview> reviews,
@@ -103,40 +111,47 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   });
 
   @override
-  int crateApiAdd({required int a, required int b}) {
+  ProgressRecord? crateApiDeleteProgress({
+    required ProgressRecord record,
+    required PlatformInt64 at,
+    required String deviceId,
+  }) {
     return handler.executeSync(
       SyncTask(
         callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_i_32(a, serializer);
-          sse_encode_i_32(b, serializer);
+          sse_encode_box_autoadd_progress_record(record, serializer);
+          sse_encode_i_64(at, serializer);
+          sse_encode_String(deviceId, serializer);
           return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_i_32,
-          decodeErrorData: null,
+          decodeSuccessData: sse_decode_opt_box_autoadd_progress_record,
+          decodeErrorData: sse_decode_progress_error,
         ),
-        constMeta: kCrateApiAddConstMeta,
-        argValues: [a, b],
+        constMeta: kCrateApiDeleteProgressConstMeta,
+        argValues: [record, at, deviceId],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiAddConstMeta =>
-      const TaskConstMeta(debugName: "add", argNames: ["a", "b"]);
+  TaskConstMeta get kCrateApiDeleteProgressConstMeta => const TaskConstMeta(
+    debugName: "delete_progress",
+    argNames: ["record", "at", "deviceId"],
+  );
 
   @override
-  Future<double> crateApiDftMagnitude({
-    required List<double> samples,
-    required int bin,
+  Future<ProgressLedger> crateApiMergeProgress({
+    required ProgressLedger mine,
+    required ProgressLedger theirs,
   }) {
     return handler.executeNormal(
       NormalTask(
         callFfi: (port_) {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_list_prim_f_64_loose(samples, serializer);
-          sse_encode_u_32(bin, serializer);
+          sse_encode_box_autoadd_progress_ledger(mine, serializer);
+          sse_encode_box_autoadd_progress_ledger(theirs, serializer);
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
@@ -145,48 +160,51 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           );
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_f_64,
-          decodeErrorData: sse_decode_String,
+          decodeSuccessData: sse_decode_progress_ledger,
+          decodeErrorData: sse_decode_progress_error,
         ),
-        constMeta: kCrateApiDftMagnitudeConstMeta,
-        argValues: [samples, bin],
+        constMeta: kCrateApiMergeProgressConstMeta,
+        argValues: [mine, theirs],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiDftMagnitudeConstMeta => const TaskConstMeta(
-    debugName: "dft_magnitude",
-    argNames: ["samples", "bin"],
+  TaskConstMeta get kCrateApiMergeProgressConstMeta => const TaskConstMeta(
+    debugName: "merge_progress",
+    argNames: ["mine", "theirs"],
   );
 
   @override
-  Future<int> crateApiPanicProbe({required String message}) {
-    return handler.executeNormal(
-      NormalTask(
-        callFfi: (port_) {
+  ProgressRecord? crateApiRestartProgress({
+    required ProgressRecord record,
+    required PlatformInt64 at,
+    required String deviceId,
+  }) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
           final serializer = SseSerializer(generalizedFrbRustBinding);
-          sse_encode_String(message, serializer);
-          pdeCallFfi(
-            generalizedFrbRustBinding,
-            serializer,
-            funcId: 3,
-            port: port_,
-          );
+          sse_encode_box_autoadd_progress_record(record, serializer);
+          sse_encode_i_64(at, serializer);
+          sse_encode_String(deviceId, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
         },
         codec: SseCodec(
-          decodeSuccessData: sse_decode_i_32,
-          decodeErrorData: null,
+          decodeSuccessData: sse_decode_opt_box_autoadd_progress_record,
+          decodeErrorData: sse_decode_progress_error,
         ),
-        constMeta: kCrateApiPanicProbeConstMeta,
-        argValues: [message],
+        constMeta: kCrateApiRestartProgressConstMeta,
+        argValues: [record, at, deviceId],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiPanicProbeConstMeta =>
-      const TaskConstMeta(debugName: "panic_probe", argNames: ["message"]);
+  TaskConstMeta get kCrateApiRestartProgressConstMeta => const TaskConstMeta(
+    debugName: "restart_progress",
+    argNames: ["record", "at", "deviceId"],
+  );
 
   @override
   SrsSchedule crateApiSrsSchedule({
@@ -226,6 +244,48 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  bool dco_decode_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as bool;
+  }
+
+  @protected
+  double dco_decode_box_autoadd_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as double;
+  }
+
+  @protected
+  PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_i_64(raw);
+  }
+
+  @protected
+  ProgressCheck dco_decode_box_autoadd_progress_check(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_progress_check(raw);
+  }
+
+  @protected
+  ProgressLedger dco_decode_box_autoadd_progress_ledger(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_progress_ledger(raw);
+  }
+
+  @protected
+  ProgressPass dco_decode_box_autoadd_progress_pass(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_progress_pass(raw);
+  }
+
+  @protected
+  ProgressRecord dco_decode_box_autoadd_progress_record(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_progress_record(raw);
+  }
+
+  @protected
   double dco_decode_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as double;
@@ -238,15 +298,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<double> dco_decode_list_prim_f_64_loose(dynamic raw) {
+  PlatformInt64 dco_decode_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw as List<double>;
-  }
-
-  @protected
-  Float64List dco_decode_list_prim_f_64_strict(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return raw as Float64List;
+    return dcoDecodeI64(raw);
   }
 
   @protected
@@ -256,9 +310,191 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<ProgressAttempt> dco_decode_list_progress_attempt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_progress_attempt).toList();
+  }
+
+  @protected
+  List<ProgressDeviceRuns> dco_decode_list_progress_device_runs(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_progress_device_runs).toList();
+  }
+
+  @protected
+  List<ProgressPart> dco_decode_list_progress_part(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_progress_part).toList();
+  }
+
+  @protected
+  List<ProgressRecord> dco_decode_list_progress_record(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_progress_record).toList();
+  }
+
+  @protected
   List<SrsReview> dco_decode_list_srs_review(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_srs_review).toList();
+  }
+
+  @protected
+  double? dco_decode_opt_box_autoadd_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_f_64(raw);
+  }
+
+  @protected
+  PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_i_64(raw);
+  }
+
+  @protected
+  ProgressCheck? dco_decode_opt_box_autoadd_progress_check(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_progress_check(raw);
+  }
+
+  @protected
+  ProgressPass? dco_decode_opt_box_autoadd_progress_pass(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_progress_pass(raw);
+  }
+
+  @protected
+  ProgressRecord? dco_decode_opt_box_autoadd_progress_record(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_progress_record(raw);
+  }
+
+  @protected
+  ProgressAttempt dco_decode_progress_attempt(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return ProgressAttempt(
+      criteria: dco_decode_i_64(arr[0]),
+      passed: dco_decode_bool(arr[1]),
+      bpm: dco_decode_i_64(arr[2]),
+      correct: dco_decode_i_64(arr[3]),
+      different: dco_decode_i_64(arr[4]),
+      unheard: dco_decode_i_64(arr[5]),
+      at: dco_decode_i_64(arr[6]),
+    );
+  }
+
+  @protected
+  ProgressCheck dco_decode_progress_check(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return ProgressCheck(
+      evidence: dco_decode_String(arr[0]),
+      at: dco_decode_i_64(arr[1]),
+      criteria: dco_decode_opt_box_autoadd_i_64(arr[2]),
+    );
+  }
+
+  @protected
+  ProgressDeviceRuns dco_decode_progress_device_runs(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return ProgressDeviceRuns(
+      deviceId: dco_decode_String(arr[0]),
+      runs: dco_decode_i_64(arr[1]),
+    );
+  }
+
+  @protected
+  ProgressError dco_decode_progress_error(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return ProgressError(
+      kind: dco_decode_progress_error_kind(arr[0]),
+      lessonId: dco_decode_String(arr[1]),
+      field: dco_decode_String(arr[2]),
+    );
+  }
+
+  @protected
+  ProgressErrorKind dco_decode_progress_error_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return ProgressErrorKind.values[raw as int];
+  }
+
+  @protected
+  ProgressLedger dco_decode_progress_ledger(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return ProgressLedger(
+      accountId: dco_decode_String(arr[0]),
+      records: dco_decode_list_progress_record(arr[1]),
+    );
+  }
+
+  @protected
+  ProgressPart dco_decode_progress_part(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return ProgressPart(
+      index: dco_decode_i_64(arr[0]),
+      passed: dco_decode_bool(arr[1]),
+      at: dco_decode_i_64(arr[2]),
+      criteria: dco_decode_opt_box_autoadd_i_64(arr[3]),
+    );
+  }
+
+  @protected
+  ProgressPass dco_decode_progress_pass(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return ProgressPass(
+      at: dco_decode_i_64(arr[0]),
+      bpm: dco_decode_opt_box_autoadd_i_64(arr[1]),
+      criteria: dco_decode_opt_box_autoadd_i_64(arr[2]),
+    );
+  }
+
+  @protected
+  ProgressRecord dco_decode_progress_record(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 18)
+      throw Exception('unexpected arr length: expect 18 but see ${arr.length}');
+    return ProgressRecord(
+      format: dco_decode_i_64(arr[0]),
+      courseId: dco_decode_String(arr[1]),
+      lessonId: dco_decode_String(arr[2]),
+      generation: dco_decode_i_64(arr[3]),
+      deleted: dco_decode_bool(arr[4]),
+      updatedAt: dco_decode_i_64(arr[5]),
+      deviceId: dco_decode_String(arr[6]),
+      runsBase: dco_decode_i_64(arr[7]),
+      runsByDevice: dco_decode_list_progress_device_runs(arr[8]),
+      bestAccuracy: dco_decode_opt_box_autoadd_f_64(arr[9]),
+      bestHeard: dco_decode_opt_box_autoadd_f_64(arr[10]),
+      bestBpm: dco_decode_opt_box_autoadd_i_64(arr[11]),
+      bests: dco_decode_list_progress_attempt(arr[12]),
+      lastRunAt: dco_decode_opt_box_autoadd_i_64(arr[13]),
+      passed: dco_decode_opt_box_autoadd_progress_pass(arr[14]),
+      completed: dco_decode_opt_box_autoadd_progress_pass(arr[15]),
+      check: dco_decode_opt_box_autoadd_progress_check(arr[16]),
+      parts: dco_decode_list_progress_part(arr[17]),
+    );
   }
 
   @protected
@@ -300,16 +536,60 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void dco_decode_unit(dynamic raw) {
-    // Codec=Dco (DartCObject based), see doc to use other codecs
-    return;
-  }
-
-  @protected
   String sse_decode_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_list_prim_u_8_strict(deserializer);
     return utf8.decoder.convert(inner);
+  }
+
+  @protected
+  bool sse_decode_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getUint8() != 0;
+  }
+
+  @protected
+  double sse_decode_box_autoadd_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_f_64(deserializer));
+  }
+
+  @protected
+  PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_i_64(deserializer));
+  }
+
+  @protected
+  ProgressCheck sse_decode_box_autoadd_progress_check(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_progress_check(deserializer));
+  }
+
+  @protected
+  ProgressLedger sse_decode_box_autoadd_progress_ledger(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_progress_ledger(deserializer));
+  }
+
+  @protected
+  ProgressPass sse_decode_box_autoadd_progress_pass(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_progress_pass(deserializer));
+  }
+
+  @protected
+  ProgressRecord sse_decode_box_autoadd_progress_record(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_progress_record(deserializer));
   }
 
   @protected
@@ -325,17 +605,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  List<double> sse_decode_list_prim_f_64_loose(SseDeserializer deserializer) {
+  PlatformInt64 sse_decode_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    var len_ = sse_decode_i_32(deserializer);
-    return deserializer.buffer.getFloat64List(len_);
-  }
-
-  @protected
-  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    var len_ = sse_decode_i_32(deserializer);
-    return deserializer.buffer.getFloat64List(len_);
+    return deserializer.buffer.getPlatformInt64();
   }
 
   @protected
@@ -343,6 +615,62 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
     return deserializer.buffer.getUint8List(len_);
+  }
+
+  @protected
+  List<ProgressAttempt> sse_decode_list_progress_attempt(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ProgressAttempt>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_progress_attempt(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ProgressDeviceRuns> sse_decode_list_progress_device_runs(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ProgressDeviceRuns>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_progress_device_runs(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ProgressPart> sse_decode_list_progress_part(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ProgressPart>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_progress_part(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ProgressRecord> sse_decode_list_progress_record(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ProgressRecord>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_progress_record(deserializer));
+    }
+    return ans_;
   }
 
   @protected
@@ -355,6 +683,208 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       ans_.add(sse_decode_srs_review(deserializer));
     }
     return ans_;
+  }
+
+  @protected
+  double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_f_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_i_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  ProgressCheck? sse_decode_opt_box_autoadd_progress_check(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_progress_check(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  ProgressPass? sse_decode_opt_box_autoadd_progress_pass(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_progress_pass(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  ProgressRecord? sse_decode_opt_box_autoadd_progress_record(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_progress_record(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  ProgressAttempt sse_decode_progress_attempt(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_criteria = sse_decode_i_64(deserializer);
+    var var_passed = sse_decode_bool(deserializer);
+    var var_bpm = sse_decode_i_64(deserializer);
+    var var_correct = sse_decode_i_64(deserializer);
+    var var_different = sse_decode_i_64(deserializer);
+    var var_unheard = sse_decode_i_64(deserializer);
+    var var_at = sse_decode_i_64(deserializer);
+    return ProgressAttempt(
+      criteria: var_criteria,
+      passed: var_passed,
+      bpm: var_bpm,
+      correct: var_correct,
+      different: var_different,
+      unheard: var_unheard,
+      at: var_at,
+    );
+  }
+
+  @protected
+  ProgressCheck sse_decode_progress_check(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_evidence = sse_decode_String(deserializer);
+    var var_at = sse_decode_i_64(deserializer);
+    var var_criteria = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return ProgressCheck(
+      evidence: var_evidence,
+      at: var_at,
+      criteria: var_criteria,
+    );
+  }
+
+  @protected
+  ProgressDeviceRuns sse_decode_progress_device_runs(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_deviceId = sse_decode_String(deserializer);
+    var var_runs = sse_decode_i_64(deserializer);
+    return ProgressDeviceRuns(deviceId: var_deviceId, runs: var_runs);
+  }
+
+  @protected
+  ProgressError sse_decode_progress_error(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_kind = sse_decode_progress_error_kind(deserializer);
+    var var_lessonId = sse_decode_String(deserializer);
+    var var_field = sse_decode_String(deserializer);
+    return ProgressError(
+      kind: var_kind,
+      lessonId: var_lessonId,
+      field: var_field,
+    );
+  }
+
+  @protected
+  ProgressErrorKind sse_decode_progress_error_kind(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return ProgressErrorKind.values[inner];
+  }
+
+  @protected
+  ProgressLedger sse_decode_progress_ledger(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_accountId = sse_decode_String(deserializer);
+    var var_records = sse_decode_list_progress_record(deserializer);
+    return ProgressLedger(accountId: var_accountId, records: var_records);
+  }
+
+  @protected
+  ProgressPart sse_decode_progress_part(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_index = sse_decode_i_64(deserializer);
+    var var_passed = sse_decode_bool(deserializer);
+    var var_at = sse_decode_i_64(deserializer);
+    var var_criteria = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return ProgressPart(
+      index: var_index,
+      passed: var_passed,
+      at: var_at,
+      criteria: var_criteria,
+    );
+  }
+
+  @protected
+  ProgressPass sse_decode_progress_pass(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_at = sse_decode_i_64(deserializer);
+    var var_bpm = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_criteria = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return ProgressPass(at: var_at, bpm: var_bpm, criteria: var_criteria);
+  }
+
+  @protected
+  ProgressRecord sse_decode_progress_record(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_format = sse_decode_i_64(deserializer);
+    var var_courseId = sse_decode_String(deserializer);
+    var var_lessonId = sse_decode_String(deserializer);
+    var var_generation = sse_decode_i_64(deserializer);
+    var var_deleted = sse_decode_bool(deserializer);
+    var var_updatedAt = sse_decode_i_64(deserializer);
+    var var_deviceId = sse_decode_String(deserializer);
+    var var_runsBase = sse_decode_i_64(deserializer);
+    var var_runsByDevice = sse_decode_list_progress_device_runs(deserializer);
+    var var_bestAccuracy = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_bestHeard = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_bestBpm = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_bests = sse_decode_list_progress_attempt(deserializer);
+    var var_lastRunAt = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_passed = sse_decode_opt_box_autoadd_progress_pass(deserializer);
+    var var_completed = sse_decode_opt_box_autoadd_progress_pass(deserializer);
+    var var_check = sse_decode_opt_box_autoadd_progress_check(deserializer);
+    var var_parts = sse_decode_list_progress_part(deserializer);
+    return ProgressRecord(
+      format: var_format,
+      courseId: var_courseId,
+      lessonId: var_lessonId,
+      generation: var_generation,
+      deleted: var_deleted,
+      updatedAt: var_updatedAt,
+      deviceId: var_deviceId,
+      runsBase: var_runsBase,
+      runsByDevice: var_runsByDevice,
+      bestAccuracy: var_bestAccuracy,
+      bestHeard: var_bestHeard,
+      bestBpm: var_bestBpm,
+      bests: var_bests,
+      lastRunAt: var_lastRunAt,
+      passed: var_passed,
+      completed: var_completed,
+      check: var_check,
+      parts: var_parts,
+    );
   }
 
   @protected
@@ -393,20 +923,66 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_decode_unit(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-  }
-
-  @protected
-  bool sse_decode_bool(SseDeserializer deserializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    return deserializer.buffer.getUint8() != 0;
-  }
-
-  @protected
   void sse_encode_String(String self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_8_strict(utf8.encoder.convert(self), serializer);
+  }
+
+  @protected
+  void sse_encode_bool(bool self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putUint8(self ? 1 : 0);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_i_64(
+    PlatformInt64 self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_progress_check(
+    ProgressCheck self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_progress_check(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_progress_ledger(
+    ProgressLedger self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_progress_ledger(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_progress_pass(
+    ProgressPass self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_progress_pass(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_progress_record(
+    ProgressRecord self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_progress_record(self, serializer);
   }
 
   @protected
@@ -422,25 +998,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_list_prim_f_64_loose(
-    List<double> self,
-    SseSerializer serializer,
-  ) {
+  void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    serializer.buffer.putFloat64List(
-      self is Float64List ? self : Float64List.fromList(self),
-    );
-  }
-
-  @protected
-  void sse_encode_list_prim_f_64_strict(
-    Float64List self,
-    SseSerializer serializer,
-  ) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_i_32(self.length, serializer);
-    serializer.buffer.putFloat64List(self);
+    serializer.buffer.putPlatformInt64(self);
   }
 
   @protected
@@ -454,6 +1014,54 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_progress_attempt(
+    List<ProgressAttempt> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_progress_attempt(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_progress_device_runs(
+    List<ProgressDeviceRuns> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_progress_device_runs(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_progress_part(
+    List<ProgressPart> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_progress_part(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_progress_record(
+    List<ProgressRecord> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_progress_record(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_srs_review(
     List<SrsReview> self,
     SseSerializer serializer,
@@ -463,6 +1071,171 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     for (final item in self) {
       sse_encode_srs_review(item, serializer);
     }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_f_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_i_64(
+    PlatformInt64? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_i_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_progress_check(
+    ProgressCheck? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_progress_check(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_progress_pass(
+    ProgressPass? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_progress_pass(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_progress_record(
+    ProgressRecord? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_progress_record(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_progress_attempt(
+    ProgressAttempt self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.criteria, serializer);
+    sse_encode_bool(self.passed, serializer);
+    sse_encode_i_64(self.bpm, serializer);
+    sse_encode_i_64(self.correct, serializer);
+    sse_encode_i_64(self.different, serializer);
+    sse_encode_i_64(self.unheard, serializer);
+    sse_encode_i_64(self.at, serializer);
+  }
+
+  @protected
+  void sse_encode_progress_check(ProgressCheck self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.evidence, serializer);
+    sse_encode_i_64(self.at, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.criteria, serializer);
+  }
+
+  @protected
+  void sse_encode_progress_device_runs(
+    ProgressDeviceRuns self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.deviceId, serializer);
+    sse_encode_i_64(self.runs, serializer);
+  }
+
+  @protected
+  void sse_encode_progress_error(ProgressError self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_progress_error_kind(self.kind, serializer);
+    sse_encode_String(self.lessonId, serializer);
+    sse_encode_String(self.field, serializer);
+  }
+
+  @protected
+  void sse_encode_progress_error_kind(
+    ProgressErrorKind self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_progress_ledger(
+    ProgressLedger self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.accountId, serializer);
+    sse_encode_list_progress_record(self.records, serializer);
+  }
+
+  @protected
+  void sse_encode_progress_part(ProgressPart self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.index, serializer);
+    sse_encode_bool(self.passed, serializer);
+    sse_encode_i_64(self.at, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.criteria, serializer);
+  }
+
+  @protected
+  void sse_encode_progress_pass(ProgressPass self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.at, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.bpm, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.criteria, serializer);
+  }
+
+  @protected
+  void sse_encode_progress_record(
+    ProgressRecord self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.format, serializer);
+    sse_encode_String(self.courseId, serializer);
+    sse_encode_String(self.lessonId, serializer);
+    sse_encode_i_64(self.generation, serializer);
+    sse_encode_bool(self.deleted, serializer);
+    sse_encode_i_64(self.updatedAt, serializer);
+    sse_encode_String(self.deviceId, serializer);
+    sse_encode_i_64(self.runsBase, serializer);
+    sse_encode_list_progress_device_runs(self.runsByDevice, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.bestAccuracy, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.bestHeard, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.bestBpm, serializer);
+    sse_encode_list_progress_attempt(self.bests, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.lastRunAt, serializer);
+    sse_encode_opt_box_autoadd_progress_pass(self.passed, serializer);
+    sse_encode_opt_box_autoadd_progress_pass(self.completed, serializer);
+    sse_encode_opt_box_autoadd_progress_check(self.check, serializer);
+    sse_encode_list_progress_part(self.parts, serializer);
   }
 
   @protected
@@ -491,16 +1264,5 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_u_8(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putUint8(self);
-  }
-
-  @protected
-  void sse_encode_unit(void self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-  }
-
-  @protected
-  void sse_encode_bool(bool self, SseSerializer serializer) {
-    // Codec=Sse (Serialization based), see doc to use other codecs
-    serializer.buffer.putUint8(self ? 1 : 0);
   }
 }

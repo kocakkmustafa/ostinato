@@ -24,22 +24,94 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   String dco_decode_String(dynamic raw);
 
   @protected
+  bool dco_decode_bool(dynamic raw);
+
+  @protected
+  double dco_decode_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  ProgressCheck dco_decode_box_autoadd_progress_check(dynamic raw);
+
+  @protected
+  ProgressLedger dco_decode_box_autoadd_progress_ledger(dynamic raw);
+
+  @protected
+  ProgressPass dco_decode_box_autoadd_progress_pass(dynamic raw);
+
+  @protected
+  ProgressRecord dco_decode_box_autoadd_progress_record(dynamic raw);
+
+  @protected
   double dco_decode_f_64(dynamic raw);
 
   @protected
   int dco_decode_i_32(dynamic raw);
 
   @protected
-  List<double> dco_decode_list_prim_f_64_loose(dynamic raw);
-
-  @protected
-  Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
+  PlatformInt64 dco_decode_i_64(dynamic raw);
 
   @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
+  List<ProgressAttempt> dco_decode_list_progress_attempt(dynamic raw);
+
+  @protected
+  List<ProgressDeviceRuns> dco_decode_list_progress_device_runs(dynamic raw);
+
+  @protected
+  List<ProgressPart> dco_decode_list_progress_part(dynamic raw);
+
+  @protected
+  List<ProgressRecord> dco_decode_list_progress_record(dynamic raw);
+
+  @protected
   List<SrsReview> dco_decode_list_srs_review(dynamic raw);
+
+  @protected
+  double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  ProgressCheck? dco_decode_opt_box_autoadd_progress_check(dynamic raw);
+
+  @protected
+  ProgressPass? dco_decode_opt_box_autoadd_progress_pass(dynamic raw);
+
+  @protected
+  ProgressRecord? dco_decode_opt_box_autoadd_progress_record(dynamic raw);
+
+  @protected
+  ProgressAttempt dco_decode_progress_attempt(dynamic raw);
+
+  @protected
+  ProgressCheck dco_decode_progress_check(dynamic raw);
+
+  @protected
+  ProgressDeviceRuns dco_decode_progress_device_runs(dynamic raw);
+
+  @protected
+  ProgressError dco_decode_progress_error(dynamic raw);
+
+  @protected
+  ProgressErrorKind dco_decode_progress_error_kind(dynamic raw);
+
+  @protected
+  ProgressLedger dco_decode_progress_ledger(dynamic raw);
+
+  @protected
+  ProgressPart dco_decode_progress_part(dynamic raw);
+
+  @protected
+  ProgressPass dco_decode_progress_pass(dynamic raw);
+
+  @protected
+  ProgressRecord dco_decode_progress_record(dynamic raw);
 
   @protected
   SrsReview dco_decode_srs_review(dynamic raw);
@@ -54,10 +126,36 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   int dco_decode_u_8(dynamic raw);
 
   @protected
-  void dco_decode_unit(dynamic raw);
+  String sse_decode_String(SseDeserializer deserializer);
 
   @protected
-  String sse_decode_String(SseDeserializer deserializer);
+  bool sse_decode_bool(SseDeserializer deserializer);
+
+  @protected
+  double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  ProgressCheck sse_decode_box_autoadd_progress_check(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProgressLedger sse_decode_box_autoadd_progress_ledger(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProgressPass sse_decode_box_autoadd_progress_pass(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProgressRecord sse_decode_box_autoadd_progress_record(
+    SseDeserializer deserializer,
+  );
 
   @protected
   double sse_decode_f_64(SseDeserializer deserializer);
@@ -66,16 +164,85 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   int sse_decode_i_32(SseDeserializer deserializer);
 
   @protected
-  List<double> sse_decode_list_prim_f_64_loose(SseDeserializer deserializer);
-
-  @protected
-  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
+  PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
 
   @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
+  List<ProgressAttempt> sse_decode_list_progress_attempt(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ProgressDeviceRuns> sse_decode_list_progress_device_runs(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ProgressPart> sse_decode_list_progress_part(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ProgressRecord> sse_decode_list_progress_record(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<SrsReview> sse_decode_list_srs_review(SseDeserializer deserializer);
+
+  @protected
+  double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  ProgressCheck? sse_decode_opt_box_autoadd_progress_check(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProgressPass? sse_decode_opt_box_autoadd_progress_pass(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProgressRecord? sse_decode_opt_box_autoadd_progress_record(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProgressAttempt sse_decode_progress_attempt(SseDeserializer deserializer);
+
+  @protected
+  ProgressCheck sse_decode_progress_check(SseDeserializer deserializer);
+
+  @protected
+  ProgressDeviceRuns sse_decode_progress_device_runs(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProgressError sse_decode_progress_error(SseDeserializer deserializer);
+
+  @protected
+  ProgressErrorKind sse_decode_progress_error_kind(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProgressLedger sse_decode_progress_ledger(SseDeserializer deserializer);
+
+  @protected
+  ProgressPart sse_decode_progress_part(SseDeserializer deserializer);
+
+  @protected
+  ProgressPass sse_decode_progress_pass(SseDeserializer deserializer);
+
+  @protected
+  ProgressRecord sse_decode_progress_record(SseDeserializer deserializer);
 
   @protected
   SrsReview sse_decode_srs_review(SseDeserializer deserializer);
@@ -90,13 +257,43 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   int sse_decode_u_8(SseDeserializer deserializer);
 
   @protected
-  void sse_decode_unit(SseDeserializer deserializer);
-
-  @protected
-  bool sse_decode_bool(SseDeserializer deserializer);
-
-  @protected
   void sse_encode_String(String self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_i_64(
+    PlatformInt64 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_progress_check(
+    ProgressCheck self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_progress_ledger(
+    ProgressLedger self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_progress_pass(
+    ProgressPass self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_progress_record(
+    ProgressRecord self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_f_64(double self, SseSerializer serializer);
@@ -105,16 +302,7 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_i_32(int self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_prim_f_64_loose(
-    List<double> self,
-    SseSerializer serializer,
-  );
-
-  @protected
-  void sse_encode_list_prim_f_64_strict(
-    Float64List self,
-    SseSerializer serializer,
-  );
+  void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_u_8_strict(
@@ -123,8 +311,101 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_progress_attempt(
+    List<ProgressAttempt> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_progress_device_runs(
+    List<ProgressDeviceRuns> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_progress_part(
+    List<ProgressPart> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_progress_record(
+    List<ProgressRecord> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_srs_review(
     List<SrsReview> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_i_64(
+    PlatformInt64? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_progress_check(
+    ProgressCheck? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_progress_pass(
+    ProgressPass? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_progress_record(
+    ProgressRecord? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_progress_attempt(
+    ProgressAttempt self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_progress_check(ProgressCheck self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_progress_device_runs(
+    ProgressDeviceRuns self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_progress_error(ProgressError self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_progress_error_kind(
+    ProgressErrorKind self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_progress_ledger(
+    ProgressLedger self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_progress_part(ProgressPart self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_progress_pass(ProgressPass self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_progress_record(
+    ProgressRecord self,
     SseSerializer serializer,
   );
 
@@ -139,12 +420,6 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_u_8(int self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_unit(void self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_bool(bool self, SseSerializer serializer);
 }
 
 // Section: wire_class

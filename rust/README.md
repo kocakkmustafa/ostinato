@@ -1,8 +1,9 @@
-# rust/ — Ostinato Rust çekirdeği (OST-062, R0 spike)
+# rust/ — Ostinato Rust çekirdeği
 
-Bu dizin yalnız **maliyet ölçümü** içindir: ürün koduna (`lib/app/**`) bağlı
-değildir, hiçbir ekran Rust'ı çağırmaz. Plan: vault'ta `🦀 Rust Planı — Ostinato`
-(§3 köprü, §4 derleme/CI, §7 sıra).
+Uygulamanın saf hesap çekirdeği. Bugün uygulamada çalışan tek çağrı kulak tekrar
+zamanlayıcısıdır (`srs_schedule`). İlerleme birleştirmesi (`merge_progress`,
+`delete_progress`, `restart_progress`) Dart'a açıktır, ama uygulama onu henüz çağırmaz
+(O2-088). Plan: vault'ta `🦀 Rust Planı — Ostinato` (§3 köprü, §4 derleme/CI, §7 sıra).
 
 ## Yapı
 | Yol | Ne |
@@ -10,7 +11,9 @@ değildir, hiçbir ekran Rust'ı çağırmaz. Plan: vault'ta `🦀 Rust Planı �
 | `Cargo.toml`, `Cargo.lock` | tek crate `ostinato_native` (`staticlib` + `cdylib`); `panic = "unwind"` |
 | `rust-toolchain.toml` | Rust sürümü **somut** sabit (`stable` yasak) + hedefler |
 | `src/api/` | Dart'a açılan yüzey (saf işlevler) — `flutter_rust_bridge` girdisi |
+| `src/progress.rs` | Dart'tan gelen ilerleme kaydının denetimi: yanlış ya da daha yeni biçimli kayıt `ProgressError` olur |
 | `src/frb_generated.rs` | **üretilmiş**; elle düzenlenmez |
+| `probe/` | yalnız test: örnek işlevler ve bilinçli panik (`ostinato_probe`). Kendi kilidi vardır; `hook/build.dart` onu yalnız ana makinede derler, uygulama paketine girmez (O2-086) |
 | `flutter_rust_bridge.yaml` | codegen yapılandırması |
 | `deny.toml`, `about.toml` | lisans / açık / yasak-crate / kaynak kapısı; lisans listesi üretimi |
 | `third_party_licenses.json` | `cargo about` çıktısı (uygulamadaki lisans sayfasının girdisi, OST-076); `about.json.hbs` şablonuyla üretilir, yerel yol içermez (OST-181) |
@@ -23,9 +26,13 @@ Dart tarafı: `hook/build.dart` (native assets; Cargokit YOK) ve üretilmiş
 # Kod üretimi (flutter_rust_bridge_codegen 2.13.0, cargo-expand gerekir)
 flutter_rust_bridge_codegen generate --config-file rust/flutter_rust_bridge.yaml \
   --no-web --no-build-runner --no-auto-upgrade-dependency
+# Test köprüsü (çıktı: test/support/rust_probe/)
+flutter_rust_bridge_codegen generate --config-file rust/probe/flutter_rust_bridge.yaml \
+  --no-web --no-build-runner --no-auto-upgrade-dependency
 
 # Rust kapıları
 (cd rust && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked)
+(cd rust/probe && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked)
 (cd rust && cargo deny check)
 (cd rust && cargo about generate --locked about.json.hbs -o third_party_licenses.json)  # yol YAZMAZ (OST-181)
 
@@ -80,6 +87,8 @@ controller kapanışta yok. Testler: `flutter test test/dsp`.
 
 ## Kurallar
 - `flutter_rust_bridge` Rust, Dart ve codegen sürümleri **birebir eşit** (2.13.0).
-- Sıcak yolda `unwrap`/`expect`/dizin erişimi/`panic!` yasak (`[lints.clippy]`); yalnız bilinçli sonda (`panic_probe`) izinli.
+- Sıcak yolda `unwrap`/`expect`/dizin erişimi/`panic!` yasak (`[lints.clippy]`); yalnız bilinçli sonda (`probe/` içindeki `panic_probe`) izinli.
+- Dart tam sayıları köprüden `i64` geçer ve Rust'ta denetlenir: köprü dar türe sığmayan sayıyı sessizce keser.
+- `probe/Cargo.lock` sürümleri `Cargo.lock` ile aynı kalır; `test/rust_smoke_test.dart` denetler.
 - Rust saf hesapta kalır: dosya, ağ, saat, rastgelelik yok (gizlilik manifestosu ve "ham ses cihazdan çıkmaz" garantisi). Ağ crate'leri `deny.toml` ile yasak.
 - Araç zinciri sürümünü yükseltmek ayrı PR'dır; yayın makbuzu `rustc -vV` ve bu dosyaların SHA-256'sını taşır.

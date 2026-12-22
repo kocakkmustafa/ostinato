@@ -1,9 +1,12 @@
+// O2-086: örnek işlevler ve bilinçli panik artık test kütüphanesinde
+// (`rust/probe`); uygulamaya giden kütüphanede olmadıkları en altta sınanır.
 // OST-062 (R0 spike): Rust köprüsü duman testi. Ürün koduna BAĞLI değildir;
 // yalnız şunları kanıtlar: (1) native assets ile derlenen kütüphane
 // `flutter test` altında yüklenir, (2) saf bir işlev doğru sonuç döner
 // (skaler ve `Vec<f64>` ↔ Float64List), (3) Rust paniği Dart'ta ÇÖKME değil
 // yakalanabilir bir HATA olarak görünür ve kütüphane sonrasında kullanılabilir
 // kalır (Rust Planı §7.4 md.4: `panic="unwind"` + sınırda yakalama).
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -11,40 +14,38 @@ import 'dart:typed_data';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary, PanicException;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ostinato/src/rust/api.dart';
-import 'package:ostinato/src/rust/frb_generated.dart';
 
-/// `flutter test`in native assets ile derleyip yerleştirdiği ana makine
-/// kütüphanesi: `build/native_assets/<işletim sistemi>/lib<stem>.<uzantı>`
-/// (`native_assets.json` bu dosyayı `package:ostinato/src/rust/frb_generated.io.dart`
-/// kimliğine eşler). R0 bulgusu: frb'nin varsayılan yükleyicisi
-/// `rust/target/release/` altına bakar ve `DynamicLibrary.open('package:…')`
-/// kimliği çözmez; bu yüzden test yolu açıkça verir. Mobilde varsayılan
-/// yükleyici paketlenmiş `.so` / `ostinato_native.framework` adını bulur
-/// (cihaz testi gerekir).
-String _hostLibraryPath() {
-  final (os, ext) = Platform.isMacOS
-      ? ('macos', 'dylib')
-      : Platform.isLinux
-      ? ('linux', 'so')
-      : throw UnsupportedError('R0 duman testi yalnız macOS/Linux ana makine');
-  final file = File(
-    '${Directory.current.path}/build/native_assets/$os/libostinato_native.$ext',
-  );
-  if (!file.existsSync()) {
-    fail('Rust kütüphanesi yok: ${file.path} (hook derlemesi çalışmadı mı?)');
-  }
-  return file.path;
-}
+import 'support/rust_host_library.dart';
+import 'support/rust_probe/api.dart';
+import 'support/rust_probe/frb_generated.dart';
+
+/// Names and messages of the functions that must not ship. The bridge keeps
+/// each function's name as text in the library, so this also finds a function
+/// that has no symbol of its own (inlined or stripped).
+const _testOnly = [
+  'panic_probe',
+  'dft_magnitude',
+  'samples is empty',
+  'is out of range for',
+];
+
+Set<String> _lockedVersions(String path) => {
+  for (final m in RegExp(
+    r'name = "([^"]+)"\nversion = "([^"]+)"',
+  ).allMatches(File(path).readAsStringSync()))
+    '${m[1]} ${m[2]}',
+};
 
 void main() {
   setUpAll(() async {
-    await RustLib.init(
-      externalLibrary: ExternalLibrary.open(_hostLibraryPath()),
+    await RustProbeLib.init(
+      externalLibrary: ExternalLibrary.open(
+        rustHostLibraryPath('ostinato_probe'),
+      ),
     );
   });
 
-  tearDownAll(RustLib.dispose);
+  tearDownAll(RustProbeLib.dispose);
 
   test('add: saf işlev, taşmada sarar', () {
     expect(add(a: 2, b: 3), 5);
@@ -111,4 +112,26 @@ void main() {
       );
     },
   );
+
+  test('the shipped library has no test-only function', () {
+    List<String> found(String library) {
+      final bytes = File(rustHostLibraryPath(library)).readAsBytesSync();
+      final text = latin1.decode(bytes);
+      return [
+        for (final name in _testOnly)
+          if (text.contains(name)) name,
+      ];
+    }
+
+    // The probe library shows that the search can find them.
+    expect(found('ostinato_probe'), _testOnly);
+    expect(found('ostinato_native'), isEmpty);
+  });
+
+  test('the probe uses the same crate versions as the shipped library', () {
+    final shipped = _lockedVersions('rust/Cargo.lock');
+    final probe = _lockedVersions('rust/probe/Cargo.lock');
+    expect(probe.length, greaterThan(10));
+    expect(probe.difference(shipped), {'ostinato_probe 0.0.0'});
+  });
 }

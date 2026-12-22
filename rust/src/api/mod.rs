@@ -1,48 +1,8 @@
-//! Dart'a açılan yüzey (R0 duman testi). Hepsi saf işlevdir: dosya, ağ,
-//! saat ya da rastgelelik yok (Rust Planı §4.2: gizlilik manifestosu ve
-//! "ham ses cihazdan çıkmaz" garantisi için Rust'ı saf hesapta tut).
+//! Dart'a açılan yüzey. Hepsi saf işlevdir: dosya, ağ, saat ya da
+//! rastgelelik yok (Rust Planı §4.2: gizlilik manifestosu ve "ham ses
+//! cihazdan çıkmaz" garantisi için Rust'ı saf hesapta tut). Örnek ve hata
+//! deneyi işlevleri `rust/probe` içindedir, uygulamaya girmez (YENİ-40).
 #![forbid(unsafe_code)]
-
-/// Saf toplama (yükleme duman testi). Taşmada sarar; panik üretmez.
-#[flutter_rust_bridge::frb(sync)]
-#[must_use]
-pub fn add(a: i32, b: i32) -> i32 {
-    a.wrapping_add(b)
-}
-
-/// `samples` dizisinin `bin`. ayrık Fourier katsayısının büyüklüğü
-/// (|X[bin]|, sade O(n²) DFT; `Vec<f64>` ↔ `Float64List` geçişini doğrular).
-///
-/// # Errors
-/// Boş girdi ya da `bin >= samples.len()` için açıklayıcı bir ileti döner.
-pub fn dft_magnitude(samples: Vec<f64>, bin: u32) -> Result<f64, String> {
-    let n = samples.len();
-    if n == 0 {
-        return Err("samples is empty".to_owned());
-    }
-    // `u32` → `usize` bu hedeflerde (32/64 bit) kayıpsızdır.
-    let k = bin as usize;
-    if k >= n {
-        return Err(format!("bin {bin} is out of range for {n} samples"));
-    }
-    let step = -2.0 * std::f64::consts::PI * (k as f64) / (n as f64);
-    let (mut re, mut im) = (0.0_f64, 0.0_f64);
-    for (i, x) in samples.iter().enumerate() {
-        let phase = step * (i as f64);
-        re += x * phase.cos();
-        im += x * phase.sin();
-    }
-    Ok(re.hypot(im))
-}
-
-/// Panik sınırı sondası (Rust Planı §7.4 md.4: `panic="unwind"` + sınırda
-/// yakalama): bilerek panik eder. Dart tarafı bunu çökme değil HATA olarak
-/// görmelidir. R1'de kaldırılır.
-#[allow(clippy::panic)]
-#[must_use]
-pub fn panic_probe(message: String) -> i32 {
-    panic!("{message}")
-}
 
 /// Bir kartın değerlendirme geçmişinden bir adım (OST-080 dilim 2).
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -116,41 +76,157 @@ pub fn srs_schedule(
     })
 }
 
+/// Tek hesabın kayıtları (O2-086). Ders başına en çok bir kayıt.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ProgressLedger {
+    pub account_id: String,
+    pub records: Vec<ProgressRecord>,
+}
+
+/// Bir dersin kaydı; alanlar: `docs/sync/O2-086-D-record-fields.md`.
+///
+/// Bütün tam sayılar `i64`'tür: köprü, dar bir türe sığmayan Dart sayısını
+/// sessizce kırpar; burada aralık denetlenir ve hata döner. Anlar UTC
+/// milisaniyedir.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ProgressRecord {
+    /// Kaydı yazan biçim (Dart `progressFileFormat`).
+    pub format: i64,
+    /// Ders kimliğinin öneki (`gtr`, `ear`, ...); uygulama adı yoktur.
+    pub course_id: String,
+    pub lesson_id: String,
+    /// Silme nesli.
+    pub generation: i64,
+    /// Silme kaydı; ilerleme taşımaz.
+    pub deleted: bool,
+    pub updated_at: i64,
+    /// Son yazan cihaz (küçük harfli UUID).
+    pub device_id: String,
+    /// Cihazı bilinmeyen eski toplam. Gösterilen toplam buraya YAZILMAZ.
+    pub runs_base: i64,
+    pub runs_by_device: Vec<ProgressDeviceRuns>,
+    /// Eski üç ayrı en yüksek; oranlar 0 ile 1 arası.
+    pub best_accuracy: Option<f64>,
+    pub best_heard: Option<f64>,
+    pub best_bpm: Option<i64>,
+    /// Ölçüt sürümü başına en çok bir deneme.
+    pub bests: Vec<ProgressAttempt>,
+    pub last_run_at: Option<i64>,
+    pub passed: Option<ProgressPass>,
+    pub completed: Option<ProgressPass>,
+    pub check: Option<ProgressCheck>,
+    /// Sınav bölümleri; sıra başına en çok bir sonuç.
+    pub parts: Vec<ProgressPart>,
+}
+
+/// Bir cihazın kendi sayacı.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProgressDeviceRuns {
+    pub device_id: String,
+    pub runs: i64,
+}
+
+/// Dart `BestAttempt`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProgressAttempt {
+    pub criteria: i64,
+    pub passed: bool,
+    pub bpm: i64,
+    pub correct: i64,
+    pub different: i64,
+    pub unheard: i64,
+    pub at: i64,
+}
+
+/// Bir geçiş; `criteria` yoksa sürümlerden önce.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProgressPass {
+    pub at: i64,
+    pub bpm: Option<i64>,
+    pub criteria: Option<i64>,
+}
+
+/// Dart `V1LessonCheck`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProgressCheck {
+    /// Dart `V1CheckEvidence.json` adı; enum sırası DEĞİL.
+    pub evidence: String,
+    pub at: i64,
+    pub criteria: Option<i64>,
+}
+
+/// Dart `TestSectionResult`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProgressPart {
+    pub index: i64,
+    pub passed: bool,
+    pub at: i64,
+    pub criteria: Option<i64>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ProgressErrorKind {
+    /// Kaydı daha yeni bir uygulama yazmış: olduğu gibi bırakılmalı.
+    NewerFormat,
+    /// İki defter ayrı hesapların.
+    AccountMismatch,
+    /// Kayıt bozuk; `field` yerini söyler.
+    InvalidRecord,
+}
+
+/// Hiçbir şey birleşmedi. Kaydın değerlerini taşımaz.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProgressError {
+    pub kind: ProgressErrorKind,
+    /// Sorunlu kaydın dersi; hata deftere aitse boş.
+    pub lesson_id: String,
+    pub field: String,
+}
+
+/// İki defteri birleştirir (kurallar: `rust/src/sync/merge.rs`). Sonuç silme
+/// kayıtlarını da taşır.
+///
+/// # Errors
+/// Tek bir kayıt bile yeni biçimdeyse ya da bozuksa hiçbir şey birleşmez.
+pub fn merge_progress(
+    mine: ProgressLedger,
+    theirs: ProgressLedger,
+) -> Result<ProgressLedger, ProgressError> {
+    crate::progress::merge(mine, theirs)
+}
+
+/// Dersi siler: nesli bir artan, ilerlemesiz silme kaydı. Kayıt zaten silinmişse
+/// `None`: hiçbir şey yazılmaz, yoksa eşzamanlı bir yeniden başlama kaybolur.
+///
+/// # Errors
+/// Bozuk ya da daha yeni biçimli kayıt.
+#[flutter_rust_bridge::frb(sync)]
+pub fn delete_progress(
+    record: ProgressRecord,
+    at: i64,
+    device_id: String,
+) -> Result<Option<ProgressRecord>, ProgressError> {
+    crate::progress::next_generation(record, true, at, device_id)
+}
+
+/// Öğrencinin AÇIK isteğiyle silinmiş dersi yeniden başlatır: nesli bir artan
+/// boş kayıt; ilk çalışma buna yazılır. Kayıt silinmemişse `None`.
+///
+/// # Errors
+/// Bozuk ya da daha yeni biçimli kayıt.
+#[flutter_rust_bridge::frb(sync)]
+pub fn restart_progress(
+    record: ProgressRecord,
+    at: i64,
+    device_id: String,
+) -> Result<Option<ProgressRecord>, ProgressError> {
+    crate::progress::next_generation(record, false, at, device_id)
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::indexing_slicing)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn add_wraps_instead_of_panicking() {
-        assert_eq!(add(2, 3), 5);
-        assert_eq!(add(i32::MAX, 1), i32::MIN);
-    }
-
-    #[test]
-    fn dft_magnitude_of_pure_tone_peaks_at_its_bin() {
-        // 8 örnekte tam 1 devirlik kosinüs: |X[1]| = N/2 = 4, |X[0]| = 0.
-        let n = 8usize;
-        let samples: Vec<f64> = (0..n)
-            .map(|i| (2.0 * std::f64::consts::PI * (i as f64) / (n as f64)).cos())
-            .collect();
-        let at_one = dft_magnitude(samples.clone(), 1).unwrap_or(f64::NAN);
-        let at_zero = dft_magnitude(samples, 0).unwrap_or(f64::NAN);
-        assert!((at_one - 4.0).abs() < 1e-9, "|X[1]| = {at_one}");
-        assert!(at_zero.abs() < 1e-9, "|X[0]| = {at_zero}");
-    }
-
-    #[test]
-    fn dft_magnitude_rejects_empty_and_out_of_range() {
-        assert!(dft_magnitude(Vec::new(), 0).is_err());
-        assert!(dft_magnitude(vec![1.0, 2.0], 2).is_err());
-    }
-
-    #[test]
-    fn panic_probe_panics_with_message() {
-        let caught = std::panic::catch_unwind(|| panic_probe("boom".to_owned()));
-        assert!(caught.is_err());
-    }
 
     fn golden_reviews() -> Vec<SrsReview> {
         // py-fsrs test_memo_state: Again, Good x5; 0,0,1,3,8,21 gün.
