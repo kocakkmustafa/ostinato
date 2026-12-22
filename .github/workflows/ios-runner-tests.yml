@@ -5,7 +5,9 @@ name: ios-runner-tests
 # changes ios/**, pubspec.lock or this file, or when its title contains [ios-tests] (macOS runners are few). NOT a
 # required check until it has been green several times (docs/gates/REQUIRED-CHECKS.md). Self-contained on purpose: a release branch gets
 # it by adding this one file. The expected tests are read from the Swift source of the checked-out
-# tree, so a test that does not run, or no test at all, is red.
+# tree, so a test that does not run, or no test at all, is red; so is a run with another count.
+# The Flutter version is the one checks.yml of the same tree builds with. A title word added to an
+# open pull request counts from its next push.
 on:
   push:
     branches: ["main"]
@@ -62,10 +64,21 @@ jobs:
           path: ~/.pub-cache
           key: pub-ios-tests-${{ runner.os }}-${{ hashFiles('**/pubspec.lock') }}
 
+      - name: Flutter sürümü (bu ağacın checks.yml dosyasındaki tek pin)
+        id: flutter
+        run: |
+          set -euo pipefail
+          version="$(sed -n 's/^ *flutter-version: *//p' .github/workflows/checks.yml | sort -u)"
+          if ! grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$' <<< "$version" || [ "$(wc -l <<< "$version")" -ne 1 ]; then
+            echo "checks.yml does not name one Flutter version: $version"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
         with:
-          flutter-version: 3.47.9
+          flutter-version: ${{ steps.flutter.outputs.version }}
           channel: stable
 
       - name: Poz modeli (pinli SHA-256 doğrulamalı)
@@ -156,4 +169,11 @@ jobs:
           echo "expected tests: $(( ${#expected[@]} / 2 ))"
           python3 tools/check_native_xctest_result.py --summary-json "$out/summary.json" \
             --tests-json "$out/tests.json" "${expected[@]}" || status=1
+          # The checker accepts more tests than listed; here a test the parser missed is red too.
+          python3 - "$out/summary.json" "$(( ${#expected[@]} / 2 ))" <<'PY' || status=1
+          import json, sys
+          total = json.load(open(sys.argv[1], encoding="utf-8")).get("totalTestCount")
+          print(f"tests run: {total}, tests in the source: {sys.argv[2]}")
+          sys.exit(0 if total == int(sys.argv[2]) else 1)
+          PY
           exit "$status"
