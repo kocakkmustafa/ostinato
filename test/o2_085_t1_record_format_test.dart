@@ -296,6 +296,21 @@ void main() {
       expect(V1ProgressQuarantineNotice.takePending(), isTrue);
       expect(_decode(file(_progressFile))['deviceId'], isNot(before));
     });
+
+    test('generations of the wrong shape cost no record', () async {
+      await progress().recordRun(_id, _run(20, bpm: 120));
+      final saved = _decode(file(_progressFile));
+      file(
+        _progressFile,
+      ).writeAsStringSync(jsonEncode({...saved, 'generations': <Object>[]}));
+      expect((await progress().load())[_id]!.runs, 1);
+      final r = await progress().recordRun(_id, _run(10));
+      expect((r.runs, r.passed, r.completed), (2, true, true));
+      expect(V1ProgressQuarantineNotice.takePending(), isFalse);
+      final now = _decode(file(_progressFile));
+      expect(now['deviceId'], saved['deviceId']);
+      expect(now, isNot(contains('generations')));
+    });
   });
 
   group('old file', () {
@@ -592,15 +607,7 @@ void main() {
         expect(done(), isTrue);
       }
 
-      final go = find.byKey(const Key('test-flow-continue'));
-      await settle(() => go.evaluate().isNotEmpty);
-      await t.tap(go);
-      await settle(() => file(V1LessonCheckStore.fileName).existsSync());
-      // Read the files themselves: the screen's own reads are still queued.
-      final check =
-          (_decode(file(V1LessonCheckStore.fileName))['records'] as List).single
-              as Map<String, dynamic>;
-      final parts = {
+      Map<int, TestSectionResult> stored() => {
         for (final r
             in (_decode(file(TestFlowStore.fileName))['lessons']
                     as Map)[lesson.id]
@@ -608,6 +615,22 @@ void main() {
           (r as Map<String, dynamic>)['index'] as int:
               TestSectionResult.fromJson(r),
       };
+      final go = find.byKey(const Key('test-flow-continue'));
+      await settle(() => go.evaluate().isNotEmpty);
+      // A self-check is not measured: no criteria version.
+      final self = lesson.practice.sections.indexWhere((s) => !s.required);
+      await t.tap(find.byKey(Key('test-flow-part-$self')));
+      await settle(
+        () => stored().containsKey(self) && go.evaluate().isNotEmpty,
+      );
+      expect(stored()[self]!.criteria, isNull);
+      await t.tap(go);
+      await settle(() => file(V1LessonCheckStore.fileName).existsSync());
+      // Read the files themselves: the screen's own reads are still queued.
+      final check =
+          (_decode(file(V1LessonCheckStore.fileName))['records'] as List).single
+              as Map<String, dynamic>;
+      final parts = stored();
       expect(check['evidence'], 'test_pass');
       final pass = testPassOf(parts, required)!;
       expect(DateTime.parse(check['at'] as String), pass.at);

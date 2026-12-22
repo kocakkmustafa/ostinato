@@ -64,17 +64,17 @@
    "better": {
     "passed": true,
     "bpm": 80,
-    "correct": 18,
-    "different": 2,
+    "correct": 9,
+    "different": 1,
     "unheard": 0,
     "at": 1000
    },
    "other": {
     "passed": true,
     "bpm": 80,
-    "correct": 9,
-    "different": 1,
-    "unheard": 2,
+    "correct": 18,
+    "different": 2,
+    "unheard": 5,
     "at": 1000
    }
   },
@@ -117,11 +117,11 @@
    }
   },
   {
-   "name": "accuracy is not rounded: 1000/1001 beats 999/1000",
+   "name": "accuracy is not rounded: 9999/10000 beats 19997/20000",
    "better": {
     "passed": true,
     "bpm": 80,
-    "correct": 1000,
+    "correct": 9999,
     "different": 1,
     "unheard": 0,
     "at": 1000
@@ -129,8 +129,8 @@
    "other": {
     "passed": true,
     "bpm": 80,
-    "correct": 999,
-    "different": 1,
+    "correct": 19997,
+    "different": 3,
     "unheard": 0,
     "at": 1000
    }

@@ -126,7 +126,8 @@ final class PracticeFileHeader {
 
   String? _deviceId;
 
-  /// Deletion generations by lesson. Only kept here; O2-088 fills it.
+  /// Deletion generations by lesson. Only kept here; O2-088 fills it. One of
+  /// the wrong shape is dropped, never a reason to set the records aside.
   Map<String, dynamic>? _generations;
 
   /// Names this file's own run counter. Random, made on this device for this
@@ -138,7 +139,8 @@ final class PracticeFileHeader {
   void read(Map<String, dynamic> file) {
     final id = file['deviceId'];
     _deviceId = id is String && _uuid.hasMatch(id) ? id : null;
-    _generations = file['generations'] as Map<String, dynamic>?;
+    final generations = file['generations'];
+    _generations = generations is Map<String, dynamic> ? generations : null;
   }
 
   Map<String, Object?> toJson() => {

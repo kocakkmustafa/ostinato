@@ -152,7 +152,7 @@ void main() {
       damage(WeeklyGoalStore.fileName);
       File(
         '${dir.path}/${V1LessonCheckStore.fileName}',
-      ).writeAsStringSync('{"schemaVersion":2}');
+      ).writeAsStringSync('{"schemaVersion":3}');
       await show(
         t,
         StageHomeScreen(

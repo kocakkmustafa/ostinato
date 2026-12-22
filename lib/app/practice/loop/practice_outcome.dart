@@ -52,7 +52,8 @@ enum TempoGate {
 /// O2-085-T1: the version of the rules a result was judged with. Best attempts
 /// are compared only inside one version. Whoever changes one of these rules
 /// or how a note is judged raises it in the same change: [PassCriteria],
-/// `RhythmTiming`, the drill pass share, the tuner tolerance.
+/// `RhythmTiming`, the drill pass share, the tuner tolerance, a lesson's
+/// opening or target tempo or `minCorrect`.
 /// `test/o2_085_t1_record_format_test.dart` pins the values with the number.
 const int practiceCriteriaVersion = 1;
 
