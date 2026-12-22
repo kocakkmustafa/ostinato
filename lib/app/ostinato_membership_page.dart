@@ -181,11 +181,16 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
   set _message(MotionAccountString? value) {
     _messageKey = value;
     _conflict = false;
+    _restoreRequired = false;
   }
 
   /// OST-189: the store purchase is linked to another account. Shown instead
   /// of any [_message]; it never opens access.
   bool _conflict = false;
+
+  /// O2-052: the store purchase moves here only through "Restore purchases".
+  /// Shown like [_conflict]; it never opens access.
+  bool _restoreRequired = false;
 
   /// Valid-until date of an active membership (OST-077); null = not shown.
   DateTime? _validUntil;
@@ -532,7 +537,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       _message = MotionAccountString.lookingForPurchases;
     });
     try {
-      await _store.restore();
+      await _hub.restore();
       if (!mounted || !_sameUser) return;
       setState(() {
         _busy = false;
@@ -575,6 +580,16 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         _busy = false;
         _message = null;
         _conflict = true;
+      });
+      return;
+    }
+    if (outcome.restoreRequired) {
+      // A member needs no second purchase: say nothing.
+      if (_active) return;
+      setState(() {
+        _busy = false;
+        _message = null;
+        _restoreRequired = true;
       });
       return;
     }
@@ -646,7 +661,22 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
           padding: const EdgeInsets.all(OstinatoSpace.xlMinus),
           children: [
             if (_busy) const OstinatoBusyBar(),
-            if (_conflict || _message != null) ...[
+            if (_restoreRequired) ...[
+              const SizedBox(height: OstinatoSpace.md),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  uiText(
+                    context,
+                    MembershipCopy.restoreRequired,
+                    values: {
+                      'v0': _text(MotionAccountString.restorePurchases),
+                    },
+                  ),
+                  key: const Key('ostinato-membership-restore-required'),
+                ),
+              ),
+            ] else if (_conflict || _message != null) ...[
               const SizedBox(height: OstinatoSpace.md),
               Semantics(
                 liveRegion: true,

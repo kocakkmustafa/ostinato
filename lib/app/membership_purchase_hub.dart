@@ -13,6 +13,7 @@ class MembershipPurchaseOutcome {
     this.verified,
     this.failed,
     this.conflict = false,
+    this.restoreRequired = false,
   });
 
   final StorePurchaseUpdate update;
@@ -22,6 +23,11 @@ class MembershipPurchaseOutcome {
   /// OST-189: the server said the purchase is linked to another account
   /// (409 `purchase_account_conflict`). Separate from [failed]; no access.
   final bool conflict;
+
+  /// O2-052: the purchase belongs to a deleted account and moves only when the
+  /// person presses "Restore purchases". The store event stays
+  /// unacknowledged; no access.
+  final bool restoreRequired;
 }
 
 /// OST-119 (b): the one purchase listener of the app, owned by the account
@@ -44,11 +50,21 @@ class MembershipPurchaseHub {
          server: server,
          cache: InMemoryEntitlementCache(),
          now: now ?? DateTime.now,
-       );
+       ),
+       _now = now ?? DateTime.now;
+
+  /// How long after [restore] ended a restored purchase still answers it: the
+  /// stores hand the events over a moment after the call returns.
+  static const restoreAnswerWindow = Duration(minutes: 2);
 
   final MotionAccountClient account;
   final PurchaseAdapter store;
   final PurchaseCoordinator _coordinator;
+  final DateTime Function() _now;
+
+  /// The account that pressed "Restore purchases" and until when a restored
+  /// purchase answers it; no end while the store call is running.
+  ({String userId, DateTime? until})? _restoreAsked;
   final _outcomes = StreamController<MembershipPurchaseOutcome>.broadcast();
   StreamSubscription<StorePurchaseUpdate>? _subscription;
   bool _disposed = false;
@@ -69,6 +85,36 @@ class MembershipPurchaseHub {
     );
   }
 
+  /// The "Restore purchases" button, and nothing else, calls this (O2-052).
+  /// Only purchases the store restores for this account in answer to it are
+  /// sent as asked for by the person.
+  Future<void> restore() async {
+    final userId = account.currentUser?.id;
+    _restoreAsked = userId == null ? null : (userId: userId, until: null);
+    final asked = _restoreAsked;
+    try {
+      await store.restore();
+    } finally {
+      // A newer press owns the window.
+      if (identical(_restoreAsked, asked) && userId != null) {
+        _restoreAsked = (
+          userId: userId,
+          until: _now().add(restoreAnswerWindow),
+        );
+      }
+    }
+  }
+
+  bool _answersRestore(StorePurchaseUpdate update) {
+    final asked = _restoreAsked;
+    if (update.kind != StorePurchaseKind.restored || asked == null) {
+      return false;
+    }
+    if (account.currentUser?.id != asked.userId) return false;
+    final until = asked.until;
+    return until == null || !_now().isAfter(until);
+  }
+
   Future<void> _handle(StorePurchaseUpdate update) async {
     if (update.kind != StorePurchaseKind.purchased &&
         update.kind != StorePurchaseKind.restored) {
@@ -76,7 +122,10 @@ class MembershipPurchaseHub {
       return;
     }
     try {
-      final result = await _coordinator.verifyAndComplete(update);
+      final result = await _coordinator.verifyAndComplete(
+        update,
+        restoreRequested: _answersRestore(update),
+      );
       // The server verified a purchase or restore: whatever the membership
       // cache remembered is out of date, so the next read asks the server.
       if (result != null) account.invalidateMembershipCache();
@@ -87,6 +136,9 @@ class MembershipPurchaseHub {
       // so a remembered answer cannot outlive the check.
       account.invalidateMembershipCache();
       _emit(MembershipPurchaseOutcome(update, conflict: true));
+    } on MotionPurchaseRestoreRequired {
+      account.invalidateMembershipCache();
+      _emit(MembershipPurchaseOutcome(update, restoreRequired: true));
     } catch (_) {
       // The store may have charged and the server may have recorded it even
       // though the check failed here: a remembered "no" must not outlive that.

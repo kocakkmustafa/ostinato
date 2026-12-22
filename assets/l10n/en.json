@@ -11779,6 +11779,7 @@
 "130338b0dbfff13f":"Different answer: mi was placed where sol sounded.",
 "93002da49e34332d":"Follow the direction with your hand, then count the skips from the first note in your head.",
 "2b175f763d778c7d":"This purchase is linked to another account. To use it, sign in with the account you bought it with.",
+"43f580ef762f3a34":"This store subscription is not linked to your account yet. To use it here, choose “{v0}”.",
 "e4c875010e01b2f2":"Send crash reports to Yula Lab",
 "d0077e09fc323748":"Off by default. When on and the app crashes, it sends Yula Lab one short report: the app name and version, iOS or Android, the error type name, and where in the app's own code it happened (file, line and function names). It also carries a random code that is made new every time the app starts and is never saved, so it cannot be tied to your device across starts. No error message, account detail, recording or file path is sent. Nothing is sent from a device with an age limit or a waiting parental consent.",
 "8c6cf5bbd837cfd0":"Which tempo word means very slow?",

@@ -11779,6 +11779,7 @@
 "130338b0dbfff13f":"Farklı cevap: sol yerine mi yazıldı.",
 "93002da49e34332d":"Yönü elinle izle, sonra ilk notadan atlamaları içinden say.",
 "2b175f763d778c7d":"Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap.",
+"43f580ef762f3a34":"Bu mağaza aboneliği henüz hesabına bağlı değil. Burada kullanmak için “{v0}” düğmesine dokun.",
 "e4c875010e01b2f2":"Çökme raporlarını Yula Lab'a gönder",
 "d0077e09fc323748":"Varsayılan olarak kapalı. Açıkken uygulama çökerse Yula Lab'a kısa bir rapor gönderir: uygulamanın adı ve sürümü, iOS ya da Android, hata türünün adı ve çökmenin uygulamanın kendi kodunda nerede olduğu (dosya, satır ve işlev adları). Raporda ayrıca uygulama her açıldığında yeniden üretilen ve hiç kaydedilmeyen rastgele bir kod bulunur; bu yüzden açılışlar arasında cihazına bağlanamaz. Hata iletisi, hesap bilgisi, kayıt ya da dosya yolu gönderilmez. Yaş sınırı olan ya da veli onayı beklenen bir cihazdan hiçbir şey gönderilmez.",
 "8c6cf5bbd837cfd0":"Hangi tempo sözcüğü çok yavaş demek?",

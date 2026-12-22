@@ -40,6 +40,13 @@ abstract final class MembershipCopy {
     'Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap.',
   );
 
+  /// O2-052: the store purchase belongs to an account that no longer exists;
+  /// it moves only when the person asks. {v0} is the label of the button.
+  static const UiCopy restoreRequired = (
+    'This store subscription is not linked to your account yet. To use it here, choose “{v0}”.',
+    'Bu mağaza aboneliği henüz hesabına bağlı değil. Burada kullanmak için “{v0}” düğmesine dokun.',
+  );
+
   /// OST-085: an account with no age declaration that is not a member is asked
   /// for its birth month and year before the plans are shown. Says only what is
   /// asked and why.
@@ -61,6 +68,7 @@ abstract final class MembershipCopy {
     refundLink,
     validUntil,
     accountConflict,
+    restoreRequired,
     ageFirst,
     ageFirstButton,
   ];
