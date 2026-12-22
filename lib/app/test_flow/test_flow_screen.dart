@@ -12,6 +12,7 @@ import '../drill/drill_screen.dart';
 import '../practice/loop/practice_loop_screen.dart';
 import '../practice/loop/practice_outcome.dart';
 import '../practice/loop/practice_progress_store.dart';
+import '../screens/settings_copy.dart';
 import '../ui_copy.dart';
 import 'test_flow_copy.dart';
 import 'test_flow_store.dart';
@@ -55,6 +56,9 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   Map<int, TestSectionResult>? _results;
   bool _loadFailed = false;
 
+  /// O2-087: the saved parts belong to a newer app; nothing is written.
+  bool _newerFile = false;
+
   List<V1TestSection> get _parts => widget.lesson.practice.sections;
 
   @override
@@ -71,10 +75,20 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           _results = r;
           _loadFailed = false;
         });
+        if (TestFlowStore.takeQuarantined()) {
+          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+            SnackBar(
+              duration: const Duration(seconds: 10),
+              content: Text(uiText(context, TestFlowCopy.partsQuarantined)),
+            ),
+          );
+        }
       }
+    } on NewerSchemaFile {
+      if (mounted) setState(() => _newerFile = true);
     } on Object {
-      // Corrupt file or unknown schemaVersion: show an error view instead of
-      // an endless busy indicator. Nothing is written back.
+      // Unreadable file (I/O failure): show an error view instead of an
+      // endless busy indicator. Nothing is written back.
       if (mounted) setState(() => _loadFailed = true);
     }
   }
@@ -107,6 +121,13 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
           ),
         ],
       ),
+    ),
+  );
+
+  Widget _newerFileNotice() => Center(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.all(OstinatoSpace.xl),
+      child: uiLines(context, SettingsCopy.newerVersionLines),
     ),
   );
 
@@ -178,7 +199,9 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       appBar: AppBar(title: _fitTitle(widget.lesson.title.of(context))),
       body: SafeArea(
         child: results == null
-            ? (_loadFailed
+            ? (_newerFile
+                  ? _newerFileNotice()
+                  : _loadFailed
                   ? _loadError(context)
                   : const Center(child: OstinatoBusy()))
             : ListView(

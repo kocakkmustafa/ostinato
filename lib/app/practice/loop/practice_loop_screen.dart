@@ -91,8 +91,8 @@ class PracticeLoopScreen extends StatefulWidget {
   /// OST-UX-05b2: called when Play is tapped (the stage remembers it).
   final VoidCallback? onStarted;
 
-  /// OST-UX-05g3: the Recalling 3 s preview began (true) or ended / was
-  /// cancelled (false). null = main behaviour (the stage locks on it).
+  /// OST-UX-05g3, O2-064: the 3 s preview or the camera mirror began (true)
+  /// or is over (false). null = main behaviour (the stage locks on it).
   final ValueChanged<bool>? onPreviewChanged;
 
   /// OST-UX-05b: embedded in the stage shell (default false = unchanged).
@@ -106,12 +106,10 @@ class PracticeLoopScreen extends StatefulWidget {
   /// counters. False (the default) leaves the old strip exactly as it is.
   final bool listeningOff;
 
-  /// OST-UX-05b: called once with the session controller (the stage reads
-  /// the run state and the beat from it). Default null = nothing happens.
+  /// OST-UX-05b: called once with the session controller (the stage reads it).
   final void Function(PracticeSessionController controller)? onController;
 
-  /// OST-UX-05b: a reference-listen controller owned by the caller, shared
-  /// with the stage's shelf; null = the screen owns its own (as before).
+  /// OST-UX-05b: the caller's own controller (the stage's shelf); null = ours.
   final ReferenceListenController? listenController;
 
   final V1Lesson lesson;
@@ -140,8 +138,7 @@ class PracticeLoopScreen extends StatefulWidget {
   final bool listenTryFixRepeat;
 
   /// OST-P0-07: the ghost-screen switch and fading guides (release policy
-  /// flag, default closed). False = no new widget, no new text; every guide
-  /// is drawn as before.
+  /// flag, default closed). False = every guide is drawn as before.
   final bool ghostScreen;
 
   /// OST-UX-05g2: the stage's chosen help level (null = off, the screen is
@@ -201,16 +198,14 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   final ScrollController _bodyScroll = ScrollController();
   bool _failureSeen = false;
 
-  /// The run whose result screen was opened: each run's result opens once,
-  /// so a setting changed after it (tempo, loop) never reopens it.
+  /// The run whose result screen was opened: each run's result opens once.
   PracticeRunSummary? _resultShownFor;
+  bool _resultDue = false; // from the finish until its result has closed
 
-  /// OST-P0-06: the tempo at which the current correction started, so the
-  /// repeat steps keep climbing; in memory only, never stored.
+  /// OST-P0-06: the tempo the current correction started at; never stored.
   int? _fixAnchorBpm;
 
-  /// OST-P0-07: the player's switch (off until turned on) and the in-memory
-  /// level; never stored.
+  /// OST-P0-07: the player's switch and the in-memory level; never stored.
   bool _ghostOn = false;
   GhostState _ghost = const GhostState();
 
@@ -233,10 +228,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   /// The app left the foreground: the preview is cancelled and no run starts.
   /// A run in progress PAUSES (OST-159, H-15): the microphone does not listen
-  /// in the background. On `inactive` (notification shade, incoming call) the
-  /// audio layer closes capture itself; the controller reads that stop as a
-  /// pause too, never as a failure. (The microphone permission dialog is the
-  /// audio layer's own exception: it keeps capture while asking.)
+  /// in the background. On `inactive` the audio layer closes capture itself
+  /// (except for its own permission dialog); the controller reads that stop as
+  /// a pause too, never as a failure.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.paused ||
@@ -302,17 +296,23 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   bool _mirrorOpening = false;
   void _setMirrorOpening(bool v) {
-    if (mounted && _mirrorOpening != v) setState(() => _mirrorOpening = v);
+    if (!mounted || _mirrorOpening == v) return;
+    setState(() => _mirrorOpening = v);
+    widget.onPreviewChanged?.call(v);
   }
+
+  /// Clears a flag even after dispose; redraws only while mounted.
+  void _settle(VoidCallback clear) => mounted ? setState(clear) : clear();
+
+  /// O2-064: a start or a result is under way; read fresh, so a second tap
+  /// in the same frame cannot open the camera next to the microphone.
+  bool _mirrorBlocked() =>
+      _previewing || _settingUp || _beginning || _starting || _resultDue;
 
   Future<void> _openSetup(SetupStep start) async {
     if (_c.running || _mirrorOpening) return;
-    final open = widget.openSetup;
-    if (open != null) {
-      await open(context, start);
-    } else {
-      await openSetupWizard(context, start: start, store: _setup);
-    }
+    await (widget.openSetup?.call(context, start) ??
+        openSetupWizard(context, start: start, store: _setup));
     if (mounted) await _loadProfile();
   }
 
@@ -326,7 +326,14 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         summary != null &&
         !identical(summary, _resultShownFor)) {
       _resultShownFor = summary;
-      unawaited(_showResult());
+      _resultDue = true;
+      unawaited(
+        _showResult().whenComplete(() {
+          if (identical(_resultShownFor, summary)) {
+            _settle(() => _resultDue = false);
+          }
+        }),
+      );
     }
     setState(() {});
   }
@@ -350,14 +357,14 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   bool _starting = false;
 
   void _start() {
-    if (_previewing) return; // second tap during the 3 s preview
+    if (_previewing || _mirrorOpening) return; // a second tap
     final guard = widget.beforeStart;
     if (guard == null) {
       _beginOrPreview();
       return;
     }
     if (_starting) return; // a second tap while the guard is being asked
-    _starting = true;
+    setState(() => _starting = true);
     unawaited(() async {
       var ok = false;
       try {
@@ -366,7 +373,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         ok = false;
       }
       _starting = false;
-      if (ok && mounted) _beginOrPreview();
+      if (!mounted) return;
+      setState(() {});
+      if (ok) _beginOrPreview();
     }());
   }
 
@@ -375,8 +384,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       _begin(); // exactly main's path
       return;
     }
-    // The guard answered while the app is in the background: no preview and
-    // no run (Recalling only).
+    // Answered in the background: no preview and no run (Recalling only).
     final life = WidgetsBinding.instance.lifecycleState;
     if (life != null && life != AppLifecycleState.resumed) return;
     _setPreviewing(true);
@@ -390,13 +398,12 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
     });
   }
 
-  // True from `_begin` until the capture start (permission dialog included)
-  // returns: a tap in that window must not run `_begin` a second time.
+  // True until the capture start (permission dialog included) returns.
   bool _beginning = false;
 
   void _begin() {
     if (_beginning) return;
-    _beginning = true;
+    setState(() => _beginning = true);
     _ranOnce = true;
     widget.onStarted?.call();
     unawaited(() async {
@@ -410,7 +417,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
           (action) => _c.start(captureAction: action),
         );
       } finally {
-        _beginning = false;
+        _settle(() => _beginning = false);
       }
     }());
   }
@@ -419,14 +426,11 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   /// card shows).
   HearingHint? _cardHint;
 
-  /// OST-150: a setup stop is under way (a second tap must not open a
-  /// second wizard).
+  /// OST-150: a setup stop is under way (no second wizard on a second tap).
   bool _settingUp = false;
 
   /// OST-150: the live card's button. The run STOPS and is reset (no summary,
-  /// no result page, no weekly credit; the microphone closes because the
-  /// wizard needs it), the wizard opens at its room step, and back here Play
-  /// starts a fresh run.
+  /// no result, no weekly credit), the wizard opens at its room step.
   Future<void> _stopAndCheckSetup() async {
     if (_settingUp) return;
     // Play is off for the whole stop (the microphone is still closing).
@@ -442,10 +446,8 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   }
 
   /// OST-078: the live card names the likely cause in neutral words. OST-150:
-  /// the two hints whose text says "stop here and check the setup" (silent
-  /// microphone, noisy room) carry that button on the plain screen; the other
-  /// hints have none (it would do nothing). In the stage the listening band
-  /// owns the way to the setup, so the card has no button there.
+  /// only the two "stop here and check the setup" hints carry that button, and
+  /// not in the stage (its listening band owns the way to the setup).
   Widget _setupCard() {
     final hint = _cardHint ??= practiceSetupCardHint(_c);
     return PracticeSetupCard(
@@ -473,8 +475,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   ).run(context);
 
   /// OST-159: "Continue" (from the start of the interrupted bar) or "Start
-  /// over" after the run paused in the background. The capture start goes
-  /// through the same microphone-permission gate as a normal start.
+  /// over" after a background pause, through the same permission gate.
   void _afterPause(bool restart) {
     if (_beginning) return;
     _beginning = true;
@@ -487,7 +488,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
               : _c.resumeAfterBackground(captureAction: action),
         );
       } finally {
-        _beginning = false;
+        _settle(() => _beginning = false);
       }
     }());
   }
@@ -513,8 +514,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       });
     }
     _failureSeen = failed;
-    // The card keeps the hint it opened with until it closes, so the text
-    // (and its live-region announcement) does not flip while the run goes on.
+    // The card keeps the hint it opened with until it closes (no flipping).
     if (!(_c.hearing.setupCardDue && _c.running)) _cardHint = null;
     final scroll = LayoutBuilder(
       builder: (context, box) => SingleChildScrollView(
@@ -541,7 +541,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 screen: widget,
                 c: _c,
                 listen: _listen,
-                busy: _previewing || _settingUp || _beginning || _starting,
+                busy: _mirrorBlocked,
                 onOpening: _setMirrorOpening,
               ),
               if (_c.canEditSettings)

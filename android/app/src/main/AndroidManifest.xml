@@ -8,8 +8,10 @@
          camera_android_camerax declares CAMERA and the camera.any feature,
          motion_camera declares CAMERA (ostinato_posture was not checked), so
          the merger would bring them back: the `remove` directives below keep
-         them out. When a camera flag opens,
-         drop the CAMERA remove line and declare the permission again.
+         them out. When the camera-lesson flag opens
+         (`ostinatoCameraLessonsOpen`), app/build.gradle.kts adds the overlay
+         src/cameraLessons/AndroidManifest.xml, which declares CAMERA again
+         (O2-063); this file does not change.
          camera_android_camerax also declares legacy storage (video saving,
          API <= 28; the merger then implies the read permission). Nothing is
          saved, and the app runs without a camera (checklist path). -->
@@ -22,6 +24,10 @@
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
         tools:node="remove" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false"
+        tools:replace="android:required" />
     <uses-feature
         android:name="android.hardware.camera.any"
         android:required="false"

@@ -58,6 +58,7 @@ final class PathUnit {
     required this.done,
     required this.total,
     required this.lessons,
+    this.heldSelfReport = false,
   });
   final String id;
   final int level;
@@ -66,6 +67,9 @@ final class PathUnit {
   final V1UnitOpen open;
   final int done, total;
   final List<PathLesson> lessons;
+
+  /// `V1CourseState.hasHeldSelfReport`: finished is not verified here.
+  final bool heldSelfReport;
 }
 
 final class PathLevel {
@@ -154,6 +158,7 @@ PathSummary pathSummary(
           open: state.units[u.id] ?? V1UnitOpen.locked,
           done: d,
           total: t,
+          heldSelfReport: state.hasHeldSelfReport(u),
           lessons: [
             for (final l in u.lessons)
               PathLesson(

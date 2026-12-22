@@ -216,7 +216,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       ScaffoldMessenger.maybeOf(context)?.showSnackBar(
         SnackBar(
           duration: const Duration(seconds: 10),
-          content: Text(uiText(context, SettingsCopy.progressNewerVersion)),
+          content: uiLines(context, SettingsCopy.newerVersionLines),
         ),
       );
     });
@@ -329,6 +329,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       final (_, checks) = await _state!.catchError(
         (Object _) => (<String, V1PracticeRecord>{}, <String, V1LessonCheck>{}),
       );
+      final courseState = await _courseState();
       if (!mounted) return;
       final exit = await Navigator.of(context).push<V1ReaderExit>(
         MaterialPageRoute(
@@ -339,6 +340,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
             hasNextLesson: next != null,
             tuner: widget.tuner,
             cameraLessonsOpen: widget.cameraLessonsOpen,
+            courseState: courseState,
           ),
         ),
       );
@@ -673,7 +675,9 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
               open == V1UnitOpen.locked
                   ? Icons.lock_outline
                   : done == total
-                  ? Icons.check_circle
+                  ? (state.hasHeldSelfReport(unit)
+                        ? Icons.task_alt
+                        : Icons.check_circle)
                   : Icons.menu_book_outlined,
             ),
             title: Text(

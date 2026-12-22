@@ -29,9 +29,11 @@ enum V1LessonAvailability {
   /// text and a self-check.
   drillSoon,
 
-  /// `M!` checkpoint or level test that cannot be measured in this build:
-  /// it cannot be passed. A self-check opens the next unit labelled
-  /// "not measured" (§4.2's level-test rule, applied to module gates).
+  /// `M!` checkpoint or level test the practice loop cannot measure. When
+  /// this build cannot check it at all, a self-check opens the next unit
+  /// labelled "not measured" (§4.2's level-test rule, applied to module
+  /// gates). When it has a test flow ([V1CourseLesson.hasTestFlow]) or an
+  /// on-screen drill ([V1CourseLesson.drillReady]), only passing that does.
   held,
 }
 
@@ -82,6 +84,9 @@ final class V1CourseLesson {
   bool get selfReportable =>
       availability != V1LessonAvailability.measured &&
       availability != V1LessonAvailability.tuner;
+
+  /// A checkpoint this build runs and measures part by part.
+  bool get hasTestFlow => lesson.practice.sections.isNotEmpty;
 
   /// F2.6: a lesson whose on-screen drill this build can generate.
   bool get drillReady => switch (lesson.practice.anyDrill) {
@@ -374,6 +379,22 @@ enum V1UnitOpen {
   openEarlierProgress,
 }
 
+/// O2-092-T3: what finishing a lesson did to the units that need it as a gate,
+/// read from the real unlock state (what the lesson reader says).
+enum V1ReaderUnlock {
+  /// A unit that needs this gate is open because of a measured clearance.
+  openedMeasured,
+
+  /// A unit that needs this gate is open, labelled "not measured".
+  openedNotMeasured,
+
+  /// The lesson is a gate, nothing opened: its test or drill is still needed.
+  needsPass,
+
+  /// No unit needs this lesson, or its units stay closed for another gate.
+  opensNothing,
+}
+
 /// Per-lesson state for the course screen.
 enum V1LessonStatus {
   locked,
@@ -435,13 +456,37 @@ final class V1CourseState {
         check.evidence == V1CheckEvidence.testPass) {
       return V1GateClear.measured;
     }
-    // A bare self-report on a held lesson is not a measurement: it never
-    // clears a gate (a unit is not opened by an unmeasured lesson).
+    // A held checkpoint this build can check, by a test flow or an on-screen
+    // drill, needs that pass; ticking its checklist opens nothing.
     if (l.availability == V1LessonAvailability.held &&
+        (l.hasTestFlow || l.drillReady) &&
         check.evidence == V1CheckEvidence.selfReport) {
       return V1GateClear.none;
     }
+    // O2-092-R1 (founder, 2026-12-22): a self-report on a held checkpoint this
+    // build cannot check opens the next unit, as "not measured" (contract
+    // §4.2). It is never a pass. A passed drill opens it the same way: its
+    // playing or singing part stays unmeasured.
     return l.selfReportable ? V1GateClear.selfReported : V1GateClear.none;
+  }
+
+  /// What the learner's record of [l] opened (reads, never changes, a gate).
+  V1ReaderUnlock readerUnlock(V1CourseLesson l) {
+    final dependents = [
+      for (final u in catalog.units)
+        if (u.requiredGateIds.contains(l.id)) units[u.id],
+    ];
+    if (dependents.isEmpty) return V1ReaderUnlock.opensNothing;
+    final clear = gateClear(l);
+    if (clear == V1GateClear.none) return V1ReaderUnlock.needsPass;
+    if (clear == V1GateClear.measured && dependents.contains(V1UnitOpen.open)) {
+      return V1ReaderUnlock.openedMeasured;
+    }
+    if (clear == V1GateClear.selfReported &&
+        dependents.contains(V1UnitOpen.openNotMeasured)) {
+      return V1ReaderUnlock.openedNotMeasured;
+    }
+    return V1ReaderUnlock.opensNothing;
   }
 
   V1UnitOpen _open(V1CourseUnit u) {
@@ -553,6 +598,11 @@ final class V1CourseState {
     }
     return next;
   }
+
+  /// A held checkpoint or level test of [u] is done only by self-report: the
+  /// unit is finished but not verified, so it never gets the passed check mark.
+  bool hasHeldSelfReport(V1CourseUnit u) =>
+      u.lessons.any((l) => status(l) == V1LessonStatus.heldSelfReported);
 
   /// Done / total lessons in a unit.
   (int, int) unitProgress(V1CourseUnit u) =>

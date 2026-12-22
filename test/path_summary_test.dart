@@ -137,7 +137,7 @@ void main() {
       expect(s.next!.why, PathWhy.gateMeasured);
     });
 
-    test('a self-reported held gate does not open the unit', () {
+    test('a self-reported held gate: gateNotMeasured, never "passed"', () {
       final u = catalog.units.firstWhere(
         (u) =>
             u.requiredGateIds.isNotEmpty &&
@@ -162,12 +162,12 @@ void main() {
         }
       }
       final s = pathSummary(catalog, recs, checks);
-      expect(s.next?.unitId, isNot(u.id));
-      expect(s.next?.why, isNot(PathWhy.gateNotMeasured));
+      expect(s.next!.unitId, u.id);
+      expect(s.next!.why, PathWhy.gateNotMeasured);
       final row = s.levels
           .expand((l) => l.units)
           .firstWhere((x) => x.id == u.id);
-      expect(row.open, V1UnitOpen.locked);
+      expect(row.open, V1UnitOpen.openNotMeasured);
     });
   });
 

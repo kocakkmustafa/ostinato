@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The test has five parts. Each part must pass on its own; passed parts are kept, so you only redo the rest.",
-      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli; geçtiğin bölümler saklanır, yalnız kalanı tekrarlarsın."
+      "en": "The test has five parts. Each part must pass on its own. Passed parts are not saved separately.",
+      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli. Geçtiğin bölümler ayrı ayrı saklanmaz."
     },
     {
       "en": "Part 1, change speed: three chord pairs, 60 seconds each. Part 2, accompaniment: an original 16-bar chart with a 'D-DU-UDU' section and a 3/4 section at ♩=80.",

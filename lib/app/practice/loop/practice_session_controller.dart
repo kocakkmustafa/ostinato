@@ -578,7 +578,10 @@ final class PracticeSessionController extends ChangeNotifier {
     if (_analysisInFlight || _pending.isEmpty) return;
     final p = _pending.first;
     final w = p.window;
-    if (now < w.readyAtUs) return;
+    // [now] runs ahead of the last chunk between two deliveries: judge only
+    // when the window's own samples are here, not their zero-filled place.
+    final captured = _buffer.endUs;
+    if (captured == null || math.min(now, captured) < w.readyAtUs) return;
     _pending.removeAt(0);
     final from = w.searchFromUs - 100000;
     final slice = _buffer.slice(
@@ -598,6 +601,7 @@ final class PracticeSessionController extends ChangeNotifier {
       analysisMs: w.analysisMs,
       roomFloorDb: hearing.roomFloorDb,
       playback: slice.playback,
+      incomplete: slice.incomplete,
       config: config,
     );
     _judging = p;
@@ -633,13 +637,15 @@ final class PracticeSessionController extends ChangeNotifier {
         });
   }
 
-  void _serviceWait(int now, double m) {
+  void _serviceWait(int clockUs, double m) {
     final w = _wait!;
     waitStage = waitStageOf(_localUs() - w.sinceLocalUs);
     if (_analysisInFlight) return;
     final local = _localUs();
     if (local - _lastWaitCheckLocalUs < 150000) return;
     _lastWaitCheckLocalUs = local;
+    // Look only at what was captured: the clock runs ahead of the last chunk.
+    final now = math.min(clockUs, _buffer.endUs ?? clockUs);
     final rate = _buffer.sampleRate ?? requestedSampleRate;
     // Only the last 1.5 s: an answer older than that was already analysed.
     final from = math.max(
@@ -671,6 +677,7 @@ final class PracticeSessionController extends ChangeNotifier {
       analysisMs: available.clamp(config.minAnalysisMs, config.analysisMs),
       roomFloorDb: hearing.roomFloorDb,
       playback: slice.playback,
+      incomplete: slice.incomplete,
       config: config,
     );
     _run(request, (j) {
@@ -681,7 +688,7 @@ final class PracticeSessionController extends ChangeNotifier {
       target.consumedUntilUs = at + 50000;
       // No `short` here: "wait for me" holds the grid, so the tempo hint
       // ("play them one by one / lower the tempo") would not apply.
-      hearing.observe(j, now);
+      hearing.observe(j, clockUs);
       if (j.mark != PracticeMark.couldNotHear) {
         target.firstDecisive ??= j;
       }
@@ -1009,7 +1016,17 @@ final class PracticeSessionController extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> _closeAudio() async {
+  /// O2-064: waits until the microphone, this run's or any other owner's, has
+  /// closed. False = still open or not confirmed closed (no camera then).
+  Future<bool> microphoneClosed() async {
+    await _lastClose; // never throws; the coordinator knows a failed close
+    return awaitCaptureClosed();
+  }
+
+  Future<void>? _lastClose;
+  Future<void> _closeAudio() => _lastClose = _closeCapture();
+
+  Future<void> _closeCapture() async {
     _stopping = true;
     try {
       await audio.stopMetronome();

@@ -59,6 +59,7 @@ class V1LessonReaderScreen extends StatefulWidget {
     this.cameraSource,
     this.mirrorCamera,
     this.sessionStore,
+    this.courseState,
   });
 
   final V1CourseLesson lesson;
@@ -84,6 +85,11 @@ class V1LessonReaderScreen extends StatefulWidget {
 
   /// Where a camera lesson's result is saved; defaults to the real store.
   final SessionStoreFactory? sessionStore;
+
+  /// The course's unlock state when the lesson was opened; the done line says
+  /// what finishing this lesson opened (O2-092-T3). Without it the line makes
+  /// no claim about the next module.
+  final V1CourseState? courseState;
 
   @override
   State<V1LessonReaderScreen> createState() => _V1LessonReaderScreenState();
@@ -259,6 +265,37 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           for (final (copy, values) in _genericItems)
             uiText(context, copy, values: values),
         ];
+
+  /// O2-092-T3: what the lesson's record opened, from the real unlock state.
+  V1ReaderUnlock get _unlock {
+    final state = widget.courseState;
+    final check = _check;
+    if (state == null || check == null) return V1ReaderUnlock.opensNothing;
+    return V1CourseState(state.catalog, state.records, {
+      ...state.checks,
+      _l.id: check,
+    }).readerUnlock(_l);
+  }
+
+  UiCopy get _doneCopy {
+    final evidence = _check?.evidence;
+    final drill = evidence == V1CheckEvidence.drillPass;
+    final held = _l.availability == V1LessonAvailability.held;
+    switch (_unlock) {
+      case V1ReaderUnlock.openedMeasured:
+        return V1CourseCopy.readerOpenedMeasured;
+      case V1ReaderUnlock.needsPass:
+        return V1CourseCopy.readerStillNeeded;
+      case V1ReaderUnlock.openedNotMeasured:
+        if (drill) return V1CourseCopy.readerOpenedDrill;
+        if (held) return V1CourseCopy.readerHeldDone;
+      case V1ReaderUnlock.opensNothing:
+        break;
+    }
+    if (drill) return DrillCopy.passed;
+    if (evidence == V1CheckEvidence.testPass) return TestFlowCopy.statusPassed;
+    return V1CourseCopy.readerDoneSelf;
+  }
 
   Future<void> _record(V1CheckEvidence evidence) async {
     setState(() {
@@ -631,7 +668,6 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   ) {
     final palette = OstinatoPalette.of(context);
     final allTicked = _ticks.every((t) => t);
-    final held = _l.availability == V1LessonAvailability.held;
     return [
       Padding(
         padding: const EdgeInsets.only(top: OstinatoSpace.lg),
@@ -658,14 +694,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
         ),
       if (done)
         Text(
-          uiText(
-            context,
-            _check?.evidence == V1CheckEvidence.drillPass
-                ? DrillCopy.passed
-                : held
-                ? V1CourseCopy.readerHeldDone
-                : V1CourseCopy.readerDoneSelf,
-          ),
+          uiText(context, _doneCopy),
           key: const Key('v1-reader-status'),
           style: hankenText(
             size: OstinatoType.small,

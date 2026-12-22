@@ -23,8 +23,8 @@ abstract final class V1HomeCopy {
   );
   static const UiCopy cameraTitle = ('Camera', 'Kamera');
   static const UiCopy cameraBody = (
-    'The camera is used only in a few setup lessons, to look at posture and hand position. We ask for permission in that lesson. Video is processed on this device. All other lessons work without the camera.',
-    'Kamera yalnız birkaç kurulum dersinde, duruşa ve el konumuna bakmak için kullanılır. İzni o derste isteriz. Görüntü cihazda işlenir. Diğer dersler kamerasız çalışır.',
+    'The camera is used only in a few setup lessons: as a mirror for your hands and, in the sitting lesson, for a hint about how far you lean. We ask for permission in that lesson. Video is processed on this device. All other lessons work without the camera.',
+    'Kamera yalnız birkaç kurulum dersinde kullanılır: ellerin için ayna olarak, oturuş dersinde de ne kadar eğildiğine dair ipucu için. İzni o derste isteriz. Görüntü cihazda işlenir. Diğer dersler kamerasız çalışır.',
   );
   static const UiCopy progressTitle = ('Your progress', 'İlerlemen');
   static const UiCopy progressBody = (

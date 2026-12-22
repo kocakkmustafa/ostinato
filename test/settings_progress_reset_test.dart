@@ -34,12 +34,12 @@ const _tags = <String>[
 
 const _enTitle = 'Reset lesson progress';
 const _enBody =
-    'Removes your lesson progress and self-checks from this device. This cannot be undone. Your account is not affected.';
+    'Removes your lesson progress, self-checks and passed test parts from this device. This cannot be undone. Your account is not affected.';
 const _enConfirm = 'Reset progress';
 const _enFailed = 'Progress could not be reset. Try again.';
 const _trTitle = 'Ders ilerlemesini sıfırla';
 const _trBody =
-    'Ders ilerlemeni ve öz denetimlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.';
+    'Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.';
 const _trConfirm = 'İlerlemeyi sıfırla';
 const _trFailed = 'İlerleme sıfırlanamadı. Tekrar dene.';
 
@@ -148,17 +148,18 @@ void main() {
     expect(_enFailed, isNotEmpty);
   });
 
-  testWidgets('the default reset deletes both device files, nothing else', (
+  testWidgets('the default reset deletes the course files, nothing else', (
     t,
   ) async {
     final dir = Directory.systemTemp.createTempSync('ost131s');
     addTearDown(() => dir.deleteSync(recursive: true));
     final progress = File('${dir.path}/v1_practice_progress.v1.json');
     final checks = File('${dir.path}/v1_lesson_checks.v1.json');
+    final parts = File('${dir.path}/v1_test_flow.v1.json');
     final copy = File(
       '${dir.path}/v1_practice_progress.v1.json.corrupt-2026-12-03',
     );
-    for (final f in [progress, checks, copy]) {
+    for (final f in [progress, checks, parts, copy]) {
       f.writeAsStringSync('{}');
     }
     await t.runAsync(
@@ -169,6 +170,7 @@ void main() {
     );
     expect(progress.existsSync(), isFalse);
     expect(checks.existsSync(), isFalse);
+    expect(parts.existsSync(), isFalse, reason: 'O2-087: test parts too');
     expect(copy.existsSync(), isTrue, reason: 'quarantine copies stay');
   });
 
@@ -176,7 +178,9 @@ void main() {
     final pairs = SettingsCopy.progressCopy;
     // 7 + OST-270's progressNewerVersion: the new text is under the same
     // no-promise scan (the list grows by one; the scan is not loosened).
-    expect(pairs, hasLength(8));
+    // O2-087 adds progressUpdateToSee under the same scan: 8 + 1 = 9;
+    // and the 6 texts of the progress copy card: 9 + 6 = 15.
+    expect(pairs, hasLength(15));
     final forbidden = RegExp(
       r'\b(soon|coming|will|guarantee|forever)\b|yakında|garanti|sonsuza',
       caseSensitive: false,
@@ -186,6 +190,8 @@ void main() {
       expect(forbidden.hasMatch(tr), isFalse, reason: tr);
     }
     final body = SettingsCopy.progressResetBody;
+    expect(body.$1, contains('passed test parts'));
+    expect(body.$2, contains('test bölümlerini'));
     expect(body.$1, contains('cannot be undone'));
     expect(body.$2, contains('geri alınamaz'));
   });

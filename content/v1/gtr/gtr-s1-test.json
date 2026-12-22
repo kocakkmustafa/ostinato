@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The test has five parts. Each part must pass on its own; passed parts are kept, so you only redo the rest.",
-      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli; geçtiğin bölümler saklanır, yalnız kalanı tekrarlarsın."
+      "en": "The test has five parts. Each part must pass on its own. Passed parts are not saved separately.",
+      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli. Geçtiğin bölümler ayrı ayrı saklanmaz."
     },
     {
       "en": "Part 1, tuning: tune all six strings. Part 2, single notes: play a new eight-bar line on all strings at ♩=72.",
