@@ -90,7 +90,7 @@ void main() {
     const swapped = <String, String>{
       'a16c25516c5db373': '63d51da39b5c387e',
       '4f0251bc737cb3cd': '6ad65d4f14f4ee28',
-      '13ec35aec83c6453': '98a7ccc4b744f47b',
+      '13ec35aec83c6453': '6a56da078e9e5fd2',
       '916f36320a96b3fc': '3d43aefeb586ad5c',
       '399de50a196fd3a0': '3c084ac403e47237',
     };
@@ -105,8 +105,8 @@ void main() {
     }
 
     test('en and tr catalogs carry the new source sentences', () {
-      expect(l10nMessages('en')['98a7ccc4b744f47b'], CameraLessonCopy.intro.$1);
-      expect(l10nMessages('tr')['98a7ccc4b744f47b'], CameraLessonCopy.intro.$2);
+      expect(l10nMessages('en')['6a56da078e9e5fd2'], CameraLessonCopy.intro.$1);
+      expect(l10nMessages('tr')['6a56da078e9e5fd2'], CameraLessonCopy.intro.$2);
       expect(
         l10nMessages('en')['3d43aefeb586ad5c'],
         CameraLessonCopy.mirrorIntro.$1,
@@ -131,7 +131,7 @@ void main() {
       for (final p in banned) {
         expect(text, isNot(contains(p)), reason: p);
       }
-      expect(text, contains(l10nMessages('id')['98a7ccc4b744f47b']!));
+      expect(text, contains(l10nMessages('id')['6a56da078e9e5fd2']!));
       expect(text, contains(CameraLessonCopy.intro.$1));
       expect(text, contains(CameraLessonCopy.mirrorIntro.$1));
     });

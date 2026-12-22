@@ -26,6 +26,7 @@ import 'membership_resume.dart';
 import 'ostinato_membership_page.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
+import 'parental_consent/age_rules.dart';
 import 'parental_consent/consent_token_store.dart';
 import 'recommended_update.dart';
 import 'parental_consent/parental_consent_controller.dart';
@@ -196,16 +197,24 @@ AccountConnection bindMotionAccountRuntime(
     onAgeBlocked?.call().ignore();
   }
 
+  final consentTokens = consentTokenStore ?? const ConsentTokenStore();
+  // O2-044: a refusal replaces an account page that is still open below.
+  final refused = ValueNotifier(ageBlocked);
+  // Counts also when the wait token cannot be written.
+  var underThirteenAnswered = false;
+
   Future<void> openParentalConsent(BuildContext context) async {
     if (!context.mounted) return;
     final controller = ParentalConsentController(
       gateway: MotionAccountConsentGateway(runtime.account),
-      tokenStore: consentTokenStore ?? const ConsentTokenStore(),
+      tokenStore: consentTokens,
       markBlocked: () async {
-        underAgeBlocked = true;
+        refused.value = underAgeBlocked = true;
         await onAgeBlocked?.call();
       },
       locale: Localizations.localeOf(context).languageCode,
+      blocked: underAgeBlocked,
+      onAccountCreated: () => underThirteenAnswered = false,
     );
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
@@ -213,6 +222,22 @@ AccountConnection bindMotionAccountRuntime(
       ),
     );
     controller.dispose();
+  }
+
+  // O2-044: under 13 was the answer on this device, so only the parent path
+  // makes an account, also offline and after a restart. Unreadable: closed.
+  Future<bool> signUpClosed(BuildContext context) async {
+    var closed = true;
+    try {
+      closed =
+          underAgeBlocked ||
+          underThirteenAnswered ||
+          await consentTokens.started();
+    } on Object {
+      // Stays closed.
+    }
+    if (closed && context.mounted) unawaited(openParentalConsent(context));
+    return closed;
   }
 
   Widget accountPage(BuildContext hostContext) {
@@ -227,7 +252,7 @@ AccountConnection bindMotionAccountRuntime(
     }
 
     // OST-203: hesap ekranı görünürken son uygulamalar görüntüsü maskelenir.
-    return SensitiveScreenGuard(
+    Widget page() => SensitiveScreenGuard(
       child: MotionAccountPage(
         // Core consults widget.account again after its dialog awaits. An epoch
         // change must dispose that State before a rebuild supplies a new client;
@@ -240,17 +265,24 @@ AccountConnection bindMotionAccountRuntime(
           delegate: runtime.account,
           ownership: ownership,
           pageOwnership: pageOwnership,
+          signUpClosed: parentalConsentEnabled
+              ? () => signUpClosed(hostContext)
+              : null,
         ),
         initialPasswordRecovery: runtime.isPasswordRecovery,
         clearLocalData: clearLocalData,
         onRetryIdentity: runtime.refreshIdentity,
         ageBlocked: underAgeBlocked,
         onAgeBlocked: blockUnderAge,
+        clock: ageToday,
         // ADR-008: with the flag closed these stay at Core's defaults, so an
         // under-13 result is the permanent block exactly as before.
         underThirteenConsentEnabled: parentalConsentEnabled,
         onUnderThirteen: parentalConsentEnabled
-            ? () => openParentalConsent(hostContext)
+            ? () {
+                underThirteenAnswered = true;
+                openParentalConsent(hostContext);
+              }
             : null,
         // Core's account page links only to Core's membership page (with
         // Motion+); Ostinato does not offer Motion+, so Settings links to the
@@ -263,6 +295,12 @@ AccountConnection bindMotionAccountRuntime(
         // cannot drift apart.
         onManageSubscriptionInDeleteDialog: manageSubscription,
       ),
+    );
+    if (!parentalConsentEnabled) return page();
+    return ValueListenableBuilder(
+      valueListenable: refused,
+      builder: (_, value, _) =>
+          KeyedSubtree(key: ValueKey(value), child: page()),
     );
   }
 

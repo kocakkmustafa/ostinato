@@ -7,9 +7,9 @@
       "tr": "Kamera ipucu"
     },
     {
-      "id": "Selama kamu menahan posisi, kamera bisa memberi petunjuk seberapa jauh tubuh bagian atasmu condong. Kamera tidak memberi nilai. Gambar diproses di perangkat ini.",
-      "en": "While you hold the position, the camera can give a hint about how far your upper body leans. It gives no score. The image is processed on this device.",
-      "tr": "Konumu korurken kamera, gövdenin ne kadar eğildiğine dair ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir."
+      "id": "Selama kamu menahan posisi, kamera bisa memberi petunjuk saat tubuhmu condong dari posisi duduk awalmu. Kamera tidak memberi nilai. Gambar diproses di perangkat ini.",
+      "en": "While you hold the position, the camera can give a hint when you lean away from how you first sat. It gives no score. The image is processed on this device.",
+      "tr": "Konumu korurken kamera, ilk oturuşuna göre eğildiğinde ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir."
     },
     {
       "id": "Mulai dengan kamera",
@@ -32,9 +32,9 @@
       "tr": "Kamera açılıyor…"
     },
     {
-      "id": "Kamera tidak bisa melihatmu. Kedua bahu dan kedua pinggulmu perlu terlihat.",
-      "en": "The camera can’t see you. Both shoulders and both hips need to be in view.",
-      "tr": "Kamera seni göremiyor. İki omzun ve iki kalçan görüntüde olmalı."
+      "id": "Kamera tidak bisa melihatmu dengan jelas. Kedua bahu dan kedua pinggulmu perlu terlihat, dengan cahaya yang cukup.",
+      "en": "The camera can’t see you clearly. Both shoulders and both hips need to be in view, in good light.",
+      "tr": "Kamera seni net göremiyor. İki omzun ve iki kalçan iyi ışıkta görüntüde olmalı."
     },
     {
       "id": "Kamera aktif · belum ada petunjuk",
@@ -42,9 +42,24 @@
       "tr": "Kamera açık · şimdilik ipucu yok"
     },
     {
-      "id": "Tidak satu pun dari {v0} guru gitar yang kami rekam condong lebih dari {v1}° dari posisi tegak. Kamu sekarang di {v2}°.",
-      "en": "None of the {v0} guitar teachers we recorded leaned more than {v1}° from upright. You are at {v2}° right now.",
-      "tr": "Kaydettiğimiz {v0} gitar eğitmeninin hiçbiri dik duruştan {v1}°’den fazla eğilmedi. Şu an {v2}°’desin."
+      "id": "Coba duduk sedikit lebih tegak.",
+      "en": "Try to sit up a little.",
+      "tr": "Biraz doğrulmayı dene."
+    },
+    {
+      "id": "Duduklah dengan nyaman dan diam sebentar. Kamera membandingkan posisi berikutnya dengan posisi ini.",
+      "en": "Sit comfortably and stay still for a moment. The camera compares later positions with this one.",
+      "tr": "Rahatça otur ve bir an kıpırdama. Kamera sonraki duruşlarını bununla karşılaştırır."
+    },
+    {
+      "id": "Kamera aktif · kembali diam setelah petunjuk",
+      "en": "Camera on · quiet again after the hint",
+      "tr": "Kamera açık · ipucundan sonra yine sessiz"
+    },
+    {
+      "id": "Kamera hanya memperhatikan apakah tubuhmu condong dari posisi duduk awalmu. Kamera tidak memberi nilai. Centang daftar periksa sendiri.",
+      "en": "The camera only watches for a lean away from how you first sat. It gives no score. Tick the checklist yourself.",
+      "tr": "Kamera yalnız ilk oturuşuna göre eğilip eğilmediğine bakar. Puan vermez. Kontrol listesini kendin işaretle."
     },
     {
       "id": "Sisa {v0} dtk",
@@ -115,6 +130,26 @@
       "id": "mirrorRehearsalLiveStrumming",
       "en": "Mirror on · watch your strumming hand.",
       "tr": "Ayna açık · vuruş yapan elini izle."
+    },
+    {
+      "id": "mirrorRehearsalFretting",
+      "en": "Before you play, you can open the camera mirror for {v0} seconds, try 1-2-3-4 slowly and watch your fretting hand: unused fingertips stay close to the strings. The camera asks for permission when you open it. The mirror gives no hint and no score. The image is processed on this device.",
+      "tr": "Çalmadan önce kamera aynasını {v0} saniye açıp 1-2-3-4’ü yavaşça deneyerek perdeye basan elini izleyebilirsin: kullanmadığın parmak uçları tellere yakın kalır. Kamera, aynayı açtığında izin ister. Ayna ipucu da puan da vermez. Görüntü bu cihazda işlenir."
+    },
+    {
+      "id": "mirrorRehearsalLiveFretting",
+      "en": "Mirror on · watch your fretting hand.",
+      "tr": "Ayna açık · perdeye basan elini izle."
+    },
+    {
+      "id": "mirrorRehearsalPlucking",
+      "en": "Before you play, you can open the camera mirror for {v0} seconds and watch your plucking hand: the thumb rests on its bass string before it plucks, and the hand stays still. The camera asks for permission when you open it. The mirror gives no hint and no score. The image is processed on this device.",
+      "tr": "Çalmadan önce kamera aynasını {v0} saniye açıp telleri çeken elini izleyebilirsin: başparmak, çekmeden önce bas teline yerleşir; el yerinde kalır. Kamera, aynayı açtığında izin ister. Ayna ipucu da puan da vermez. Görüntü bu cihazda işlenir."
+    },
+    {
+      "id": "mirrorRehearsalLivePlucking",
+      "en": "Mirror on · watch your plucking hand.",
+      "tr": "Ayna açık · telleri çeken elini izle."
     },
     {
       "id": "mirrorRehearsalTimeUp",

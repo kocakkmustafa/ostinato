@@ -8,7 +8,9 @@ import '../content.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
+import '../practice/camera/camera_lesson_copy.dart';
 import '../session_store.dart';
+import '../ui_copy.dart';
 import 'review_copy_tr.dart';
 
 /// Bir oturumun ÖLÇÜLMÜŞ özeti — Live ekranından taşınır, İCAT EDİLMEZ.
@@ -20,12 +22,17 @@ final class SessionSummary {
     required this.sampleCount,
     required this.outCount,
     required this.history,
+    this.ownReference = false,
   });
 
   final int elapsedSeconds;
   final int sampleCount;
   final int outCount;
   final List<double> history;
+
+  /// O2-077: the hold compared the learner with their OWN first position, so
+  /// the review says nothing about the teachers' band.
+  final bool ownReference;
 
   /// HİÇ okunabilir kare yoksa oran YOK — `null`.
   ///
@@ -105,7 +112,11 @@ final class SessionSummary {
 /// D14 (2026-08-16, O-153): "basit geçmiş listesi yeter" — tek satır,
 /// tek kayıt. Hangi DERS olduğunu adlandırmaz (ContentRepository lookup
 /// gerektirirdi, bu ekran onu almıyor); yalnız NE ZAMAN + NE OLDUĞU.
-String _lastSessionLine(BuildContext context, PersistedSession s) {
+String _lastSessionLine(
+  BuildContext context,
+  PersistedSession s, {
+  required bool ownReference,
+}) {
   final age = reviewAge(s.completedAt, DateTime.now());
   final String when = age.days >= 2
       ? localized(
@@ -134,6 +145,7 @@ String _lastSessionLine(BuildContext context, PersistedSession s) {
       <String, Object?>{'when': when},
     );
   }
+  if (ownReference) return when;
   final int share = ((1 - s.outCount / s.sampleCount) * 100).round();
   return ReviewCopyTr.template(
     context,
@@ -211,6 +223,7 @@ class ReviewScreenRoute extends StatelessWidget {
     void done() => onDone != null
         ? onDone!()
         : Navigator.of(context).popUntil((Route<void> r) => r.isFirst);
+    final ownReadable = summary.ownReference && !summary.nothingReadable;
     final int secs = summary.elapsedSeconds < 1 ? 1 : summary.elapsedSeconds;
     final List<String> gaps = <String>[
       ReviewCopyTr.text(
@@ -305,27 +318,31 @@ class ReviewScreenRoute extends StatelessWidget {
                       color: hue.ink,
                     ),
                     const SizedBox(height: OstinatoSpace.xsPlus),
-                    Text(
-                      ReviewCopyTr.verdict(context, summary.verdict),
-                      key: const Key('review-verdict'),
-                      style: hankenText(size: 25, weight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: OstinatoSpace.md),
-                    SizedBox(
-                      height: 60,
-                      child: CustomPaint(
-                        painter: _CurvePainter(
-                          history: summary.history,
-                          color: p.ink,
+                    if (!ownReadable) ...[
+                      Text(
+                        ReviewCopyTr.verdict(context, summary.verdict),
+                        key: const Key('review-verdict'),
+                        style: hankenText(size: 25, weight: FontWeight.w600),
+                      ),
+                      const SizedBox(height: OstinatoSpace.md),
+                      SizedBox(
+                        height: 60,
+                        child: CustomPaint(
+                          painter: _CurvePainter(
+                            history: summary.history,
+                            color: p.ink,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: OstinatoSpace.md),
+                      const SizedBox(height: OstinatoSpace.md),
+                    ],
                     // O-070: sıfır ölçümde bu cümle "%100 … 0 saniye" derdi.
                     // Yokluk kendi cümlesini taşır; ölçüm cümlesinin içine
                     // sıfır koymak, ölçülmemiş olanı ölçülmüş gibi biçimler.
                     Text(
-                      summary.nothingReadable
+                      ownReadable
+                          ? uiText(context, CameraLessonCopy.reviewOwn)
+                          : summary.nothingReadable
                           ? ReviewCopyTr.text(
                               context,
                               'body.none',
@@ -443,7 +460,11 @@ class ReviewScreenRoute extends StatelessWidget {
                                   ),
                                   const SizedBox(height: OstinatoSpace.xsPlus),
                                   Text(
-                                    _lastSessionLine(context, prev),
+                                    _lastSessionLine(
+                                      context,
+                                      prev,
+                                      ownReference: summary.ownReference,
+                                    ),
                                     key: const Key('review-last-session-note'),
                                     style: hankenText(
                                       size: OstinatoType.smallPlus,
