@@ -1,11 +1,14 @@
 package com.yulalab.ostinato
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.media.AudioDeviceInfo
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioRecord
+import android.media.AudioRecordingConfiguration
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.Handler
@@ -14,10 +17,12 @@ import androidx.core.content.ContextCompat
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.ScheduledThreadPoolExecutor
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** Process-owned capture. Neither coordinator nor workers retain an Activity. */
 internal object AudioCaptureRuntime {
@@ -112,8 +117,38 @@ private class AndroidRecorderFactory(
     }
 }
 
-internal class AndroidRecorderPort(private val record: AudioRecord) : AudioCaptureCoordinator.RecorderPort {
+/** One active recording as the system describes it. */
+internal data class ActiveRecording(val sessionId: Int, val silenced: Boolean)
+
+/** Decides when our own recorder has lost the microphone: the system lets it run on but hands it
+ * silence (a call, another recording app, the system microphone switch). Reports once, never after
+ * [close]. There is no grace time: the silent part is already in the measurement. */
+internal class SilencedRecordingWatch(
+  private val sessionId: Int,
+  private val onSilenced: () -> Unit,
+) {
+  private val open = AtomicBoolean(true)
+  fun update(recordings: List<ActiveRecording>) {
+    if (recordings.none { it.sessionId == sessionId && it.silenced }) return
+    if (open.compareAndSet(true, false)) onSilenced()
+  }
+  fun close() { open.set(false) }
+}
+
+/** Record-only capture watches for being silenced and does NOT take audio focus: the tuner, the
+ * room step and the note observer play nothing, and a focus request would stop the learner's own
+ * music. Focus would not cover this case either, since another app can record without asking for it. */
+internal class AndroidRecorderPort(
+  private val record: AudioRecord,
+  private val sdkInt: Int = Build.VERSION.SDK_INT,
+  private val callbackExecutor: () -> Executor = {
+    val main = Handler(Looper.getMainLooper())
+    Executor { task -> main.post(task) }
+  },
+) : AudioCaptureCoordinator.RecorderPort {
   private var routing: AudioRecord.OnRoutingChangedListener? = null
+  private var silence: SilencedRecordingWatch? = null
+  private var silenceCallback: AudioManager.AudioRecordingCallback? = null
   override val sampleRate: Int get() = record.sampleRate
   override fun start() {
     if (record.state != AudioRecord.STATE_INITIALIZED || record.sampleRate !in setOf(44100, 48000)) {
@@ -138,6 +173,38 @@ internal class AndroidRecorderPort(private val record: AudioRecord) : AudioCaptu
     routing = null
     if (Build.VERSION.SDK_INT >= 24) record.removeOnRoutingChangedListener(listener)
   }
+  /** Android 10 (API 29) and later. Android 7 to 9 have no public "silenced" state and normally let
+   * one app record at a time, so a second app fails to start instead of silencing us; a call that
+   * silences the microphone there is not noticed. */
+  @SuppressLint("NewApi") // guarded by [sdkInt], which is Build.VERSION.SDK_INT outside tests
+  override fun watchInterruption(interrupted: (String) -> Unit) {
+    if (sdkInt < 29) return
+    val watch = SilencedRecordingWatch(record.audioSessionId) { interrupted("microphone_silenced") }
+    val callback = object : AudioManager.AudioRecordingCallback() {
+      override fun onRecordingConfigChanged(configs: MutableList<AudioRecordingConfiguration>) {
+        watch.update(configs.map(::activeRecording))
+      }
+    }
+    record.registerAudioRecordingCallback(callbackExecutor(), callback)
+    silence = watch
+    silenceCallback = callback
+    // The callback only reports changes. Recording has already started here, so a microphone that
+    // was taken before the registration (a call in progress) is read once, after registering.
+    record.activeRecordingConfiguration?.let { watch.update(listOf(activeRecording(it))) }
+  }
+  @SuppressLint("NewApi") // the callback only exists on API 29 and later
+  override fun unwatchInterruption() {
+    silence?.close()
+    silence = null
+    val callback = silenceCallback ?: return
+    silenceCallback = null
+    // The watch is closed, so nothing can be reported any more. A failure here (audio service gone)
+    // must not turn a finished close into one the learner has to repeat.
+    try { record.unregisterAudioRecordingCallback(callback) } catch (_: RuntimeException) {}
+  }
+  @SuppressLint("NewApi")
+  private fun activeRecording(config: AudioRecordingConfiguration) =
+    ActiveRecording(config.clientAudioSessionId, config.isClientSilenced)
   override fun route(): String {
     if (Build.VERSION.SDK_INT < 24) return "android:Unknown"
     return "android:" + when (record.routedDevice?.type) {
