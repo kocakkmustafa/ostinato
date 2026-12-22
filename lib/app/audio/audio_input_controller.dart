@@ -650,6 +650,11 @@ final class AudioInputController implements AudioSource {
         _continuity.reset();
         _ring.clear();
         if (_running) _emit(AudioCalibrating(_route));
+      case RawInterruptedEvent(reason: 'foreground_lost'):
+        // iOS reports the app resigning active on this stream as well; it can
+        // arrive before Flutter's own lifecycle message. Same event, same
+        // outcome as [AudioLifecycleObserver]: a stop, never a failure.
+        _stopAfterLifecycle();
       case RawInterruptedEvent(:final reason):
         _failCapture(reason);
       case RawMetronomeAnchorEvent(
