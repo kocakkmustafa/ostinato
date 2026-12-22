@@ -14,6 +14,10 @@ abstract interface class ConsentTokenStorage {
   Future<String> renew();
   Future<void> clear();
 
+  /// Whether the under-13 path was started on this device and is not over. A
+  /// damaged file counts as started, and so does a write that was cut.
+  Future<bool> started();
+
   /// Durable note that a refusal was read; kept until the permanent marker
   /// is written (the server reads a refusal out only once).
   Future<void> markDenied();
@@ -78,7 +82,15 @@ final class ConsentTokenStore implements ConsentTokenStorage {
   @override
   Future<void> clear() async {
     final file = await _file();
-    if (await file.exists()) await file.delete();
+    for (final f in [file, File('${file.path}.tmp')]) {
+      if (await f.exists()) await f.delete();
+    }
+  }
+
+  @override
+  Future<bool> started() async {
+    final file = await _file();
+    return await file.exists() || await File('${file.path}.tmp').exists();
   }
 
   @override
@@ -90,6 +102,13 @@ final class ConsentTokenStore implements ConsentTokenStorage {
   @override
   Future<bool> deniedSeen() async {
     final file = await _file();
+    // A refusal whose write was cut before the rename: the server has already
+    // forgotten it, so this is its last trace.
+    final cut = File('${file.path}.tmp');
+    if (await cut.exists() &&
+        (await cut.readAsString()).contains('"denied"')) {
+      return true;
+    }
     if (!await file.exists()) return false;
     try {
       final value = jsonDecode(await file.readAsString());

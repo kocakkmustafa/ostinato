@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:motion_account/motion_account.dart';
+import 'package:motion_entitlements/motion_entitlements.dart'
+    show motionAlpha2Country, motionStorefrontCountry;
 
 import '../design/busy.dart';
 import '../design/ostinato_tokens.dart';
 import '../sensitive_screen/sensitive_screen_guard.dart';
 import '../ui_copy.dart';
+import 'age_rules.dart';
 import 'parental_consent_controller.dart';
 import 'parental_consent_copy.dart';
 
@@ -15,15 +18,19 @@ class ParentalConsentPage extends StatefulWidget {
   const ParentalConsentPage({
     super.key,
     required this.controller,
-    this.clock = DateTime.now,
+    this.clock = ageToday,
     this.countryCode,
+    this.storefrontCountry = motionStorefrontCountry,
   });
 
   final ParentalConsentController controller;
   final DateTime Function() clock;
 
-  /// Test hook; null reads the device region (upper-case alpha-2 only).
+  /// Test hook; null reads the store account's region, then the device's: the
+  /// same order as Core's account page. Unknown stays unknown and gets Core's
+  /// strict default.
   final String? countryCode;
+  final Future<String?> Function() storefrontCountry;
 
   @override
   State<ParentalConsentPage> createState() => _ParentalConsentPageState();
@@ -35,6 +42,7 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
   final _password = TextEditingController();
   int? _month;
   int? _year;
+  String? _dateNotice;
 
   ParentalConsentController get _c => widget.controller;
 
@@ -58,32 +66,43 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
     super.dispose();
   }
 
-  String? _country() {
-    final raw =
-        widget.countryCode ??
-        WidgetsBinding.instance.platformDispatcher.locale.countryCode;
-    final upper = raw?.toUpperCase();
-    return upper != null && RegExp(r'^[A-Z]{2}$').hasMatch(upper)
-        ? upper
-        : null;
+  Future<String?> _country() async {
+    final explicit = motionAlpha2Country(widget.countryCode);
+    if (explicit != null) return explicit;
+    String? store;
+    try {
+      store = motionAlpha2Country(await widget.storefrontCountry());
+    } on Object {
+      store = null;
+    }
+    return store ??
+        motionAlpha2Country(
+          WidgetsBinding.instance.platformDispatcher.locale.countryCode,
+        );
   }
 
   Future<void> _create() async {
     final year = _year;
     final month = _month;
-    if (year == null || month == null) return;
-    // Only an under-13 declaration belongs to this path.
-    if (MotionAgePolicy.ageOn(year, month, widget.clock()) >=
-        MotionAgePolicy.minimumAge) {
-      return;
-    }
+    final notice = year == null || month == null
+        ? MotionAccountLocalizations.of(
+            context,
+          ).text(MotionAccountString.ageRequired)
+        // A parent's approval is for a child, never for an adult account.
+        : fitsParentRequest(year, month, widget.clock())
+        ? null
+        : uiText(context, ParentalConsentCopy.checkBirthDate);
+    setState(() => _dateNotice = notice);
+    if (notice != null) return;
+    final country = await _country();
+    if (!mounted) return;
     final ok = await _c.createAccount(
       email: _email.text,
       password: _password.text,
       age: MotionAgeDeclaration(
-        birthYear: year,
-        birthMonth: month,
-        countryCode: _country(),
+        birthYear: year!,
+        birthMonth: month!,
+        countryCode: country,
         policyVersion: MotionAgePolicy.version,
       ),
     );
@@ -108,7 +127,6 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
         ParentalConsentCopy.unavailable,
       ),
     };
-    final now = widget.clock();
     final children = <Widget>[
       if (phase == ConsentPhase.loading || _c.busy) const OstinatoBusyBar(),
       if (phase == ConsentPhase.needParentEmail ||
@@ -186,11 +204,15 @@ class _ParentalConsentPageState extends State<ParentalConsentPage> {
             labelText: t(MotionAccountString.birthYear),
           ),
           items: [
-            for (var y = now.year; y >= now.year - 12; y--)
+            for (final y in parentRequestBirthYears(widget.clock()))
               DropdownMenuItem(value: y, child: Text('$y')),
           ],
           onChanged: (v) => setState(() => _year = v),
         ),
+        if (_dateNotice case final notice?) ...[
+          const SizedBox(height: OstinatoSpace.md),
+          Text(notice, key: const ValueKey('birth-date-notice')),
+        ],
         const SizedBox(height: OstinatoSpace.md),
         FilledButton(
           onPressed: _c.busy ? null : _create,

@@ -472,7 +472,8 @@ void main() {
     // O2-085-T2 adds 7 (one best run, or highs with a label each): 11819 + 7 = 11826.
     // O2-076: two mirror rehearsals add 4 pairs, one m08-05 line is replaced: 11826 + 4 + 1 - 1 = 11830.
     // O2-077: the one hint, the own position and the quiet line add 3, the observation about teachers goes: 11830 + 3 - 1 = 11832. The review of the hold adds 1, three lines are reworded: 11832 + 1 + 3 - 3 = 11833.
-    expect(appMessageIds, hasLength(11833));
+    // O2-044: the birth month does not fit the parent request, 1 new pair: 11833 + 1 = 11834.
+    expect(appMessageIds, hasLength(11834));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

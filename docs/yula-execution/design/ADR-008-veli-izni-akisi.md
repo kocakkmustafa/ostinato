@@ -100,6 +100,15 @@ Sıra (bayrak KAPALI): (1) Core bileti: 13 altı + veli izni bandı, bekleme jet
 - Test listesi (öneri): bayrak kapalıyken mevcut 3 + binding testleri aynen geçer; bayrak açıkken 13 altı sonucu izin akışına gider ve hesap oluşturmaz; izin bekleme: hiçbir ağ çağrısı/hesap yok; ret: kalıcı engel yazılır; süre aşımı: engel yazılmaz, yeniden başlatma sınırlı; geri çekme: hesap kısıtlanır; bozuk işaretçi engelli kalır; işaretçide doğum/ülke/e-posta yok; hesap silme izin kaydını da siler; ham ses/video çıkışı yok (mevcut egress testi bozulmaz: `test/ost_p0_02_egress_test.dart`).
 - Geri alma: bayrağı `false` bırakmak ya da PR'ı geri almak; cihazdaki işaretçi dosyası değişmez, sunucu kayıtları Core'un silme akışına bağlı.
 
+### 7a. Yaş sınırı kuralları (O2-044, 2026-12-22; bayrak KAPALI)
+
+- **Ülke yaşları:** tek tablo Core'dadır (`MotionAgePolicy.rules`, bilinmeyen ülke için `defaultRule`). Değerler bir hukukçu tarafından ONAYLANMADI. Uygulama yaş tekrarlamaz; `lib/app/parental_consent/age_rules.dart` onaylanan tablo sürümünü tutar (bugün boş). Core her tablo değişikliğinde sürümü elle yükseltir; onayı yazan kişi onaylanan yaşları da teste sabitler. Onaysız tabloyla bayrak açılırsa `test/o2_044_age_gate_test.dart` kırmızı olur.
+- **Ay değişimi:** doğum ayı henüz dolmamış sayılır. Yol başladıktan sonra 13 olan çocuk, aradan ne kadar geçerse geçsin, veli onayıyla ve gerçek doğum ayıyla devam eder (18 yaşından küçükler); sunucu beyan edilen yaşın kuralını uygular.
+- **Bilinmeyen ülke:** Core sayfasıyla aynı sıra: mağaza hesabı, sonra cihaz; ikisi de yoksa bilinmez kalır ve en sıkı varsayılan geçerlidir.
+- **Önceki engel:** eski işaretçi izin yolunu açmaz (istek de jeton da oluşmaz). Ret, altta açık kalan hesap sayfasını da kapatır. Yarım kalmış engel yazımı engel sayılır.
+- **Çevrimdışı bekleme:** yol başladıysa başka bir yaş girmek kaydı açmaz, yeniden başlatmadan sonra da; yaşı eksik açık bir hesabın sonradan sorulan yaşı için de geçerlidir. Yol, onaylı hesap açılınca biter. Bilinen sınır: hesap silme bekleme jetonunu da siler (H-28), o cihazda yol baştan başlar; ikisi de O2-057'de çocuğun dönüşüyle birlikte ele alınır. Onay cihazda saklanmaz; hesap yalnız o anda okunan onayla açılır.
+- **Sıfırlanmış saat:** 2026-12-01'den önceki tarih o gün sayılır; o gün 13 yaşını doldurmuş olan yanlışlıkla kalıcı engellenmez.
+
 ## 8. Riskler
 
 - Core'a bağımlılık: yeni bant Core'dadır; gecikirse akış açılamaz.
