@@ -285,6 +285,8 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                   ? _loadError(context)
                   : const Center(child: OstinatoBusy()))
             : ListView(
+                // Same place again after the busy view of a write.
+                key: const PageStorageKey('test-flow-list'),
                 padding: const EdgeInsets.fromLTRB(
                   OstinatoSpace.lg,
                   OstinatoSpace.sm,

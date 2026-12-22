@@ -254,6 +254,21 @@ void main() {
     expect(checks.recorded, isEmpty);
   });
 
+  testWidgets('after a saved part the list is where it was', (t) async {
+    await open(t, size: const Size(360, 400));
+    final next = find.byKey(const Key('test-flow-continue'));
+    await t.scrollUntilVisible(next, 100);
+    await t.pumpAndSettle();
+    double offset() =>
+        t.state<ScrollableState>(find.byType(Scrollable).first).position.pixels;
+    final before = offset();
+    expect(before, greaterThan(0));
+    await t.tap(next);
+    await t.pumpAndSettle();
+    expect(flow.records, 1);
+    expect(offset(), before);
+  });
+
   testWidgets('leaving while the write fails: no error', (t) async {
     flow.failure = _full;
     await open(t);
