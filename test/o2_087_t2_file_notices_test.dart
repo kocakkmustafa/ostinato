@@ -19,6 +19,7 @@ import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
+import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/progress_export.dart';
@@ -70,6 +71,19 @@ final class _NoScheduler implements EarReviewScheduler {
   int get fallbackCount => 0;
   @override
   Future<double?> retrievabilityNow(EarReviewInput input) async => null;
+}
+
+final class _GatedScheduler implements EarReviewScheduler {
+  _GatedScheduler(this.gate);
+  final Future<double?> gate;
+  int asked = 0;
+  @override
+  int get fallbackCount => 0;
+  @override
+  Future<double?> retrievabilityNow(EarReviewInput input) {
+    asked++;
+    return gate;
+  }
 }
 
 /// Fails until [ok]; the course's second file, so the first one is read.
@@ -190,13 +204,14 @@ void main() {
   Widget list({
     String course = 'ear',
     V1PracticeProgress Function(String?)? progress,
+    EarReviewScheduler? scheduler,
   }) => V1PracticeListScreen(
     course: course,
     catalog: Future.value(course == 'ear' ? ear : guitar),
     progressFactory: progress,
     setupStore: MemorySetupProfileStore(),
     paidFeaturesAvailable: false,
-    earReviewScheduler: _NoScheduler(),
+    earReviewScheduler: scheduler ?? _NoScheduler(),
   );
   Future<void> seen(WidgetTester t, Finder f, String what) =>
       pumpUntilTrue(t, () => f.evaluate().isNotEmpty, what);
@@ -270,6 +285,57 @@ void main() {
       await show(t, list());
       await seen(t, _earCard, 'the card again');
       expect(_earNotice, findsNothing);
+    });
+
+    testWidgets('set aside while the list is open: a reload keeps it', (
+      t,
+    ) async {
+      final gate = Completer<double?>();
+      final waits = _GatedScheduler(gate.future);
+      file(_earFile).writeAsStringSync('{ half');
+      await seedWeak(t);
+      final user = signedIn(null);
+      await show(t, list(scheduler: waits), user: user);
+      await pumpUntilTrue(t, () => waits.asked > 0, 'the scheduler is asked');
+      // Signed out before that read ends: it must not take the event.
+      user.value = _u1;
+      await t.pump();
+      gate.complete(null);
+      await grace(t);
+      expect(_earNotice, findsNothing);
+      user.value = null;
+      await t.pump();
+      await seen(t, _earNotice, 'the notice of the first account');
+      // A lesson opened and left: the list reads again and still says it.
+      final row = find.byKey(const Key('ear-weak-action-$_earLesson'));
+      await t.ensureVisible(row);
+      await t.tap(row);
+      await seen(t, find.byType(V1LessonReaderScreen), 'the lesson');
+      await t.pump(const Duration(seconds: 1));
+      Navigator.of(t.element(find.byType(V1LessonReaderScreen))).pop();
+      await grace(t);
+      await t.pump(const Duration(seconds: 1));
+      expect(find.byType(V1LessonReaderScreen), findsNothing);
+      expect(_earNotice, findsOneWidget);
+    });
+
+    testWidgets('clock set back: a good file is not called damaged', (t) async {
+      await t.runAsync(
+        () => earStore().record(
+          course: 'ear',
+          lessonId: _earLesson,
+          firstTries: 10,
+          matched: 5,
+          passed: false,
+        ),
+      );
+      final behind = EarWeakPointsStore(
+        directoryProvider: () async => dir,
+        now: () => DateTime.now().subtract(const Duration(days: 1)),
+      );
+      final read = await t.runAsync(behind.load);
+      expect(read, isEmpty);
+      expect((behind.fileIsDamaged, behind.fileIsNewer), (false, false));
     });
 
     testWidgets('guitar list: never told', (t) async {
@@ -432,20 +498,29 @@ void main() {
     });
 
     testWidgets('progress copy: signed out while it reads', (t) async {
-      await setAside(t);
+      file(_progressFile).writeAsStringSync('{');
+      final stores = ProgressExportStores(null);
+      final read = stores.read();
+      await pumpUntilEvent(t, read, 'the damaged file is read');
       final answer = Completer<ProgressExport>();
       final user = signedIn(null);
       await show(
         t,
-        Scaffold(body: ProgressExportCard(collect: (_) => answer.future)),
+        Scaffold(
+          body: ProgressExportCard(
+            collect: (_) => answer.future,
+            storesFor: (_) => stores,
+          ),
+        ),
         user: user,
       );
       await t.tap(find.byKey(const Key('settings-progress-copy')));
       user.value = _u1;
       await t.pump();
-      answer.completeError(StateError('read failed'));
+      answer.complete(read);
       await seen(t, find.byType(SnackBar), 'the answer');
       expect(told, findsNothing);
+      expect(stores.practice.takeSetAside(), isTrue, reason: 'not lost');
     });
 
     testWidgets('test parts', (t) async {
@@ -577,20 +652,30 @@ void main() {
       await dispose05f(t, rig);
     });
 
-    testWidgets('back from Settings: the told damage goes', (t) async {
-      file(_progressFile).writeAsStringSync('{');
-      await show(t, stage(settings: (_) async {}), size: phone);
-      await seen(t, _stageNotice, 'the notice');
-      await t.tap(find.byKey(const Key('stage-handle-setup')));
-      await t.pump();
-      t.widget<DeviceLayer>(find.byType(DeviceLayer)).openSettings();
-      await pumpUntilTrue(
-        t,
-        () => _stageNotice.evaluate().isEmpty,
-        'the notice goes',
-      );
-      await dispose05f(t, rig);
-    });
+    for (final weekly in [false, true]) {
+      testWidgets('back from Settings: the told damage goes '
+          '(${weekly ? 'weekly goal' : 'course'})', (t) async {
+        final name = weekly ? WeeklyGoalStore.fileName : _progressFile;
+        file(name).writeAsStringSync('{');
+        await show(t, stage(settings: (_) async {}), size: phone);
+        await seen(t, _play, 'the stage');
+        if (weekly) {
+          t
+              .widget<PracticeLoopScreen>(find.byType(PracticeLoopScreen))
+              .onSessionFinished!(_finished());
+        }
+        await seen(t, _stageNotice, 'the notice');
+        await t.tap(find.byKey(const Key('stage-handle-setup')));
+        await t.pump();
+        t.widget<DeviceLayer>(find.byType(DeviceLayer)).openSettings();
+        await pumpUntilTrue(
+          t,
+          () => _stageNotice.evaluate().isEmpty,
+          'the notice goes',
+        );
+        await dispose05f(t, rig);
+      });
+    }
   });
 }
 

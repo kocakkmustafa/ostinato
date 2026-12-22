@@ -29,7 +29,7 @@
     {
       "id": "listNewerVersion",
       "en": "Your list of tricky ear exercises was written by a newer version of the app. This version does not show it and does not add new results to it. The list is separate from your lesson progress.",
-      "tr": "Zorlandığın kulak alıştırmalarının listesi uygulamanın daha yeni bir sürümü tarafından yazılmış. Bu sürüm listeyi göstermiyor ve yeni sonuçlarını eklemiyor. Bu liste ders ilerlemenden ayrıdır."
+      "tr": "Zorlandığın kulak alıştırmalarının listesi uygulamanın daha yeni bir sürümü tarafından yazılmış. Bu sürüm listeyi göstermiyor ve yeni sonuçlarını listeye eklemiyor. Bu liste ders ilerlemenden ayrıdır."
     },
     {
       "id": "listDamaged",

@@ -95,6 +95,8 @@ final class EarWeakPointsStore with V1ProgressFileState {
       newer = true;
     } on FileSystemException {
       // Nothing to say: the next read may work.
+    } on _DatedAhead {
+      // Nor here: the device clock may only have been set back.
     } on Object {
       _damaged = true;
     }
@@ -121,7 +123,7 @@ final class EarWeakPointsStore with V1ProgressFileState {
       ];
       // Gelecek tarihli kayıt pencereyi kilitlerdi: dosya bozuk sayılır.
       if (result[lessonId]!.any((r) => r.at.isAfter(latest))) {
-        throw const FormatException('Ear result dated in the future');
+        throw const _DatedAhead();
       }
     }
     return result;
@@ -200,4 +202,9 @@ final class EarWeakPointsStore with V1ProgressFileState {
     if (scheduler == null) return points;
     return rankByRecall(points, byLesson, scheduler, _now());
   }
+}
+
+/// A readable file with a result from after "now".
+final class _DatedAhead extends FormatException {
+  const _DatedAhead() : super('Ear result dated in the future');
 }

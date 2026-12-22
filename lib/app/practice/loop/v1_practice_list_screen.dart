@@ -152,6 +152,10 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   /// take the set-aside event.
   int _weakEpoch = 0;
 
+  /// The event was taken: told as long as this list is open for the account,
+  /// also when a reload or a slow [_loadWeak] drops the read that took it.
+  bool _weakSetAside = false;
+
   /// The weak points and (OST-080 dilim 3) which of them are due again,
   /// returned together so a stale load can never mix with a newer one. The
   /// scheduler is time-bounded: a stuck one costs the note and the ranking,
@@ -172,26 +176,29 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
         knownLessonIds: {for (final l in catalog.lessons) l.id},
         scheduler: scheduler,
       );
-      // O2-087-T2: what became of the file, said above the card. A set-aside
-      // event waits for its own account's newest read.
-      final setAside = mounted && epoch == _weakEpoch && store.takeSetAside();
-      final file = store.fileIsNewer
-          ? EarWeakPointsCopy.listNewerVersion
-          : setAside || store.fileIsDamaged
-          ? EarWeakPointsCopy.listDamaged
-          : null;
       // Which of those lessons are due again; any problem is "no note".
+      var due = const <String>{};
       try {
-        final due = await earDueLessonIds(
+        due = await earDueLessonIds(
           points,
           await store.load(),
           scheduler,
           DateTime.now(),
         );
-        return (points, due, file);
       } on Object {
-        return (points, const <String>{}, file);
+        // No note.
       }
+      // O2-087-T2: what became of the file, said above the card. A set-aside
+      // event waits for its own account's newest read.
+      if (mounted && epoch == _weakEpoch && store.takeSetAside()) {
+        _weakSetAside = true;
+      }
+      final file = store.fileIsNewer
+          ? EarWeakPointsCopy.listNewerVersion
+          : _weakSetAside || store.fileIsDamaged
+          ? EarWeakPointsCopy.listDamaged
+          : null;
+      return (points, due, file);
     } on Object {
       return none;
     }
@@ -282,6 +289,7 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
           widget.checksFactory?.call(id) ??
           V1LessonCheckStore(accountUserId: id);
       _state = _loadState();
+      _weakSetAside = false;
       _weak = _loadWeak();
       if (widget.startNext && !_startedNext) {
         _startedNext = true;

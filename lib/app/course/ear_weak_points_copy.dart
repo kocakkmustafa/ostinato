@@ -39,7 +39,7 @@ abstract final class EarWeakPointsCopy {
   /// O2-087-T2: the list file was written by a newer version of the app.
   static const UiCopy listNewerVersion = (
     'Your list of tricky ear exercises was written by a newer version of the app. This version does not show it and does not add new results to it. The list is separate from your lesson progress.',
-    'Zorlandığın kulak alıştırmalarının listesi uygulamanın daha yeni bir sürümü tarafından yazılmış. Bu sürüm listeyi göstermiyor ve yeni sonuçlarını eklemiyor. Bu liste ders ilerlemenden ayrıdır.',
+    'Zorlandığın kulak alıştırmalarının listesi uygulamanın daha yeni bir sürümü tarafından yazılmış. Bu sürüm listeyi göstermiyor ve yeni sonuçlarını listeye eklemiyor. Bu liste ders ilerlemenden ayrıdır.',
   );
 
   /// O2-087-T2: the list file is damaged (kept, never deleted by the app).

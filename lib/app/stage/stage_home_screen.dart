@@ -530,7 +530,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// stage shows no notice, and an event taken then could be lost.
   Future<_StageLoad?> _load(String? id) async {
     final load = await _read(id);
-    if (load != null) _noteFiles(id);
+    if (load?.data != null) _noteFiles(id);
     return load;
   }
 
@@ -639,8 +639,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
 
   /// Settings can delete both files (reset progress): the stage must not go on
   /// about a newer file that is gone, nor about a start the learner has made
-  /// themselves; the damaged file has been told by then.
+  /// themselves; the damaged files have been told by then.
   Future<void> _recheckFiles() async {
+    if (mounted && _damagedWeekly) setState(() => _damagedWeekly = false);
     if (!mounted || !(_newerFile || _damagedFile)) return;
     final id = _accountId;
     try {
