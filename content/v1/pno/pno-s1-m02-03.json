@@ -51,6 +51,9 @@
       "en": "Play C4 E4 G4 E4 with the click and hold C4 for four beats. Play the line twice at ♩=60.",
       "tr": "Klikle Do4 Mi4 Sol4 Mi4 çal ve Do4'ü dört vuruş tut. Diziyi ♩=60'ta iki kez çal."
     },
+    "hands": {
+      "right": "C4 E4 G4 E4 | C4:w | ×2"
+    },
     "sequence": "C4 E4 G4 E4 | C4:w | ×2",
     "tempo": {
       "open": 60,

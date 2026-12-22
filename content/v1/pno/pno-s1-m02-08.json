@@ -51,6 +51,9 @@
       "en": "Play C4 D4 E4 F4 G4 slowly and legato with fingers 1 to 5. The microphone checks the notes. Then tick the checklist.",
       "tr": "Do4 Re4 Mi4 Fa4 Sol4'ü 1'den 5'e parmaklarla yavaş ve legato çal. Mikrofon notaları kontrol eder. Sonra kontrol listesini işaretle."
     },
+    "hands": {
+      "right": "C4 D4 E4 F4 G4"
+    },
     "sequence": "C4 D4 E4 F4 G4",
     "pass": {
       "levelDefault": true

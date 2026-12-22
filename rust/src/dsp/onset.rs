@@ -104,7 +104,7 @@ const FIRST_LAST_T_US: i64 = -(1_i64 << 40);
 
 /// Dart `List<double>.sort()` karşılaştırması (`double.compareTo`): NaN (işaretinden bağımsız)
 /// her sayıdan büyük, `-0.0 < 0.0`.
-fn dart_cmp(a: &f64, b: &f64) -> Ordering {
+pub(crate) fn dart_cmp(a: &f64, b: &f64) -> Ordering {
     match (a.is_nan(), b.is_nan()) {
         (true, true) => Ordering::Equal,
         (true, false) => Ordering::Greater,

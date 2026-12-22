@@ -52,6 +52,9 @@
       "en": "Make your plan on the checklist. Then play bars 1 to 8 of the Minuet in G, right hand: start at ♩=60 and climb in steps of 5 to ♩=80. The microphone checks the notes and the timing.",
       "tr": "Planını kontrol listesinde yap. Sonra Sol Majör Menuet'in sağ elinin 1–8. ölçülerini çal: ♩=60'ta başla ve 5'er adımla ♩=80'e çık. Mikrofon notaları ve zamanlamayı kontrol eder."
     },
+    "hands": {
+      "right": "3/4: D5:q G4:e A4:e B4:e C5:e | D5:q G4:q G4:q | E5:q C5:e D5:e E5:e F♯5:e | G5:q G4:q G4:q | C5:q D5:e C5:e B4:e A4:e | B4:q C5:e B4:e A4:e G4:e | F♯4:q G4:e A4:e B4:e G4:e | A4:h."
+    },
     "sequence": "3/4: D5:q G4:e A4:e B4:e C5:e | D5:q G4:q G4:q | E5:q C5:e D5:e E5:e F♯5:e | G5:q G4:q G4:q | C5:q D5:e C5:e B4:e A4:e | B4:q C5:e B4:e A4:e G4:e | F♯4:q G4:e A4:e B4:e G4:e | A4:h.",
     "tempo": {
       "open": 60,

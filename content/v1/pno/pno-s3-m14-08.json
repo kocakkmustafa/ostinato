@@ -47,6 +47,9 @@
       "en": "Run 1, measured: clap the rhythm once with the click. Practise the right hand in two-bar sections, then play it alone, bars 1–8, at ♩=76. Run 2, not measured: play both hands as written, and show the carefree mood.",
       "tr": "1. çalış, ölçülür: ritmi klikle bir kez alkışla. Sağ eli iki ölçülük bölümlerle çalış, sonra tek başına 1–8. ölçüleri ♩=76'da çal. 2. çalış, ölçülmez: iki eli yazıldığı gibi çal ve kaygısız havayı göster."
     },
+    "hands": {
+      "right": "4/4: B4:q B4:q B4:q C5:e D5:e | A4:q A4:q A4:q B4:e A4:e | G4:q A4:q B4:q C♯5:q | D5:h D4:q qr | B4:q B4:q B4:q C5:e D5:e | A4:q A4:q A4:q D5:e C5:e | B4:q A4:e G4:e A4:q A4:e B4:e | G4:h G4:q qr"
+    },
     "sequence": "4/4: B4:q B4:q B4:q C5:e D5:e | A4:q A4:q A4:q B4:e A4:e | G4:q A4:q B4:q C♯5:q | D5:h D4:q qr | B4:q B4:q B4:q C5:e D5:e | A4:q A4:q A4:q D5:e C5:e | B4:q A4:e G4:e A4:q A4:e B4:e | G4:h G4:q qr",
     "tempo": {
       "open": 76,

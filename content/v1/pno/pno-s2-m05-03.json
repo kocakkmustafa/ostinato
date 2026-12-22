@@ -56,6 +56,10 @@
       "en": "With the click at ♩=70, play the right-hand line, then the left-hand line. Use the half rest to place the left hand.",
       "tr": "Klikle ♩=70'te önce sağ el dizisini, sonra sol el dizisini çal. Sol eli ikilik susta yerleştir."
     },
+    "hands": {
+      "right": "4/4: F4 G4 A4 B♭4 | C5 B♭4 A4 G4 | F4:h hr | wr | wr | wr",
+      "left": "4/4: wr | wr | wr | F3 G3 A3 B♭3 | C4 B♭3 A3 G3 | F3:w"
+    },
     "sequence": "4/4: F4 G4 A4 B♭4 | C5 B♭4 A4 G4 | F4:h hr | F3 G3 A3 B♭3 | C4 B♭3 A3 G3 | F3:w",
     "tempo": {
       "open": 70,

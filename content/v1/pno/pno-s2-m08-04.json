@@ -37,6 +37,10 @@
       "en": "Play the four bars with the click at ♩=70. Each bar: bass on beat 1, melody on beats 2–4. Bar 1: C3, then E4 F4 G4 (3 4 5). Bar 2: G3, then F4 E4 D4 (4 3 2). Bar 3: C3, then G4 F4 E4 (5 4 3). Bar 4: C3, then D4, then C4 for two beats (2 1).",
       "tr": "Dört ölçüyü ♩=70'te klikle çal. Her ölçüde bas 1. vuruşta, melodi 2–4. vuruşlarda. 1. ölçü: Do3, sonra Mi4 Fa4 Sol4 (3 4 5). 2. ölçü: Sol3, sonra Fa4 Mi4 Re4 (4 3 2). 3. ölçü: Do3, sonra Sol4 Fa4 Mi4 (5 4 3). 4. ölçü: Do3, sonra Re4, sonra iki vuruş Do4 (2 1)."
     },
+    "hands": {
+      "right": "qr E4 F4 G4 | qr F4 E4 D4 | qr G4 F4 E4 | qr D4 C4:h",
+      "left": "C3:w | G3:w | C3:w | C3:w"
+    },
     "sequence": "C3 E4 F4 G4 | G3 F4 E4 D4 | C3 G4 F4 E4 | C3 D4 C4:h",
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }

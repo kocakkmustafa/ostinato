@@ -51,6 +51,10 @@
       "en": "Count \"one, two\" and play the pickup D4 on beat 3. Then play the 14 bars with the click, ♩=70 first, then ♩=80. Hold each long melody note while the left hand plays the root under it on beat 2. The microphone measures the melody and the roots. Optional second pass: play the full chord as a left-hand block instead of the root; that result is experimental and does not count.",
       "tr": "\"Bir, iki\" diye say ve ön çekim Re4'ü 3. vuruşta çal. Sonra 14 ölçüyü klikle, önce ♩=70'te, sonra ♩=80'de çal. Her uzun melodi notasını, sol el altında 2. vuruşta kökü çalarken tut. Mikrofon melodiyi ve kökleri ölçer. İsteğe bağlı ikinci tur: kök yerine akorun tamamını sol elde blok çal; bu sonuç deneyseldir ve sayılmaz."
     },
+    "hands": {
+      "right": "3/4: hr D4:q | G4:h B4:e G4:e | B4:h A4:q | G4:h E4:q | D4:h D4:q | G4:h B4:e G4:e | B4:h A4:e B4:e | D5:h A4:e B4:e | D5:h B4:e A4:e | G4:h E4:e D4:e | G4:h E4:e D4:e | D4:h D4:q | G4:h B4:e G4:e | B4:h A4:q | G4:h.",
+      "left": "3/4: h.r | qr G3_:q qr | qr G3_:q qr | qr C3_:q qr | qr G3_:q qr | qr G3_:q qr | qr E3_:q qr | qr G3_:q qr | qr D3_:q qr | qr C3_:q qr | qr E3_:q qr | qr G3_:q qr | qr G3_:q qr | qr D3_:q qr | qr G3_:h"
+    },
     "sequence": "3/4: hr D4:q | G4:q G3:q B4:e G4:e | B4:q G3:q A4:q | G4:q C3:q E4:q | D4:q G3:q D4:q | G4:q G3:q B4:e G4:e | B4:q E3:q A4:e B4:e | D5:q G3:q A4:e B4:e | D5:q D3:q B4:e A4:e | G4:q C3:q E4:e D4:e | G4:q E3:q E4:e D4:e | D4:q G3:q D4:q | G4:q G3:q B4:e G4:e | B4:q D3:q A4:q | G4:q G3:h",
     "tempo": {
       "open": 70,

@@ -254,6 +254,7 @@ final class V1Practice {
     this.alternative,
     this.clap,
     this.sections = const [],
+    this.hands,
   });
 
   /// Dominant code first, as in the plan row (`D+M`).
@@ -263,6 +264,9 @@ final class V1Practice {
 
   /// Scientific pitch, sounding pitch for guitar; degrees for voice (§6.1).
   final String? sequence;
+
+  /// Which hand plays each key of the measured run, and for how long (piano).
+  final V1Hands? hands;
 
   /// Null = free tempo ("serbest").
   final V1Tempo? tempo;
@@ -308,6 +312,7 @@ final class V1Practice {
         'clap',
         'alternative',
         'sections',
+        'hands',
       },
     );
     final measurement = _strings(m['measurement']);
@@ -361,7 +366,12 @@ final class V1Practice {
         throw const FormatException('A test needs a required section');
       }
     }
+    final hands = m['hands'] == null ? null : V1Hands.fromJson(m['hands']);
+    if (hands != null && m['sequence'] == null) {
+      throw const FormatException('Hands belong to a written sequence');
+    }
     return V1Practice(
+      hands: hands,
       sections: sections,
       alternative: alternative,
       clap: clap,
@@ -372,6 +382,24 @@ final class V1Practice {
       tempo: m['tempo'] == null ? null : V1Tempo.fromJson(m['tempo']),
       pass: V1Pass.fromJson(m['pass']),
       drill: drill,
+    );
+  }
+}
+
+/// The keys of the measured run, one line per hand (lesson guide §3.4). At
+/// least one hand plays. The lines are read by `KeySchedule` in
+/// `rust/src/practice/keys.rs`; `rust/parity/tests/practice_keys.rs` checks
+/// every lesson file against its [V1Practice.sequence].
+final class V1Hands {
+  const V1Hands({this.right, this.left});
+  final String? right, left;
+
+  factory V1Hands.fromJson(Object? json) {
+    final m = _object(json, const {}, optional: {'right', 'left'});
+    if (m.isEmpty) throw const FormatException('A hand must play');
+    return V1Hands(
+      right: m.containsKey('right') ? _string(m['right']) : null,
+      left: m.containsKey('left') ? _string(m['left']) : null,
     );
   }
 }

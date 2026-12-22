@@ -41,6 +41,9 @@
       "en": "Right hand in C position, thumb on C4. Play the four bars with the click at ♩=70 and an accent on beat 1 of every bar. Bar 1: C4 D4 E4 F4 legato (1 2 3 4). Bar 2: G4 F4 E4 D4 staccato (5 4 3 2). Bar 3: E4 F4 G4 E4 legato (3 4 5 3). Bar 4: D4 and E4 staccato, then C4 legato for two beats (2 3 1).",
       "tr": "Sağ el Do konumunda, başparmak Do4'te. Dört ölçüyü ♩=70'te klikle çal; her ölçünün 1. vuruşunda aksan var. 1. ölçü: Do4 Re4 Mi4 Fa4 legato (1 2 3 4). 2. ölçü: Sol4 Fa4 Mi4 Re4 staccato (5 4 3 2). 3. ölçü: Mi4 Fa4 Sol4 Mi4 legato (3 4 5 3). 4. ölçü: Re4 ve Mi4 staccato, sonra iki vuruş legato Do4 (2 3 1)."
     },
+    "hands": {
+      "right": "4/4: C4 D4 E4 F4 | G4_e F4_e E4_e D4_e | E4 F4 G4 E4 | D4_e E4_e C4:h"
+    },
     "sequence": "4/4: C4 D4 E4 F4 | G4 F4 E4 D4 | E4 F4 G4 E4 | D4 E4 C4:h",
     "tempo": { "open": 70, "target": 70 },
     "pass": {

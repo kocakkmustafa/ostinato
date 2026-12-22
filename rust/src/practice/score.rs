@@ -33,7 +33,7 @@ pub struct PracticeEvent {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ScoreError(pub String);
 
-fn err<T>(msg: &str) -> Result<T, ScoreError> {
+pub(super) fn err<T>(msg: &str) -> Result<T, ScoreError> {
     Err(ScoreError(msg.to_string()))
 }
 
@@ -72,12 +72,12 @@ impl Raw {
 }
 
 /// Dart `String.trim` boşlukları.
-fn is_trim_ws(c: char) -> bool {
+pub(super) fn is_trim_ws(c: char) -> bool {
     c == '\u{85}' || is_js_ws(c)
 }
 
 /// Dart `RegExp` `\s` (JS kümesi).
-fn is_js_ws(c: char) -> bool {
+pub(super) fn is_js_ws(c: char) -> bool {
     const SPACES: [char; 11] = [
         ' ', '\u{a0}', '\u{1680}', '\u{2028}', '\u{2029}', '\u{202f}', '\u{205f}', '\u{3000}',
         '\u{feff}', '\u{b}', '\u{c}',
@@ -180,7 +180,7 @@ fn is_power_chord(t: &[char]) -> bool {
 }
 
 /// `^[×x](\d{1,2})$` → sayı.
-fn repeat_count(t: &[char]) -> Option<i64> {
+pub(super) fn repeat_count(t: &[char]) -> Option<i64> {
     let (first, digits) = t.split_first()?;
     if !matches!(first, '×' | 'x') || digits.is_empty() || digits.len() > 2 {
         return None;
@@ -192,14 +192,14 @@ fn repeat_count(t: &[char]) -> Option<i64> {
 }
 
 /// `^([A-G])([#b♯♭]?)(-?\d)(?::([whqets~.r]+))?$`
-struct PitchToken {
-    letter: char,
-    accidental: Option<char>,
-    octave: String,
-    duration: Option<String>,
+pub(super) struct PitchToken {
+    pub letter: char,
+    pub accidental: Option<char>,
+    pub octave: String,
+    pub duration: Option<String>,
 }
 
-fn match_pitch(t: &[char]) -> Option<PitchToken> {
+pub(super) fn match_pitch(t: &[char]) -> Option<PitchToken> {
     let letter = *t.first().filter(|c| is_letter(**c))?;
     let mut i = 1;
     let accidental = t.get(i).copied().filter(|c| is_acc(*c));
@@ -242,7 +242,7 @@ fn match_pitch(t: &[char]) -> Option<PitchToken> {
 }
 
 /// `^(?:[whqets]\.?)(?:~[whqets]\.?)*r?$`
-fn is_rhythm(t: &[char]) -> bool {
+pub(super) fn is_rhythm(t: &[char]) -> bool {
     if !t.first().is_some_and(|c| is_dur_char(*c)) {
         return false;
     }
@@ -354,7 +354,7 @@ fn is_degrees(t: &[char]) -> bool {
     }
 }
 
-fn duration(token: &str) -> Result<f64, ScoreError> {
+pub(super) fn duration(token: &str) -> Result<f64, ScoreError> {
     let mut total = 0.0;
     for part in token.split('~') {
         let cs: Vec<char> = part.chars().collect();
@@ -382,7 +382,11 @@ fn duration(token: &str) -> Result<f64, ScoreError> {
     Ok(total)
 }
 
-fn midi_of(letter: char, accidental: Option<char>, octave: &str) -> Result<i64, ScoreError> {
+pub(super) fn midi_of(
+    letter: char,
+    accidental: Option<char>,
+    octave: &str,
+) -> Result<i64, ScoreError> {
     let step = match letter {
         'C' => 0,
         'D' => 2,
@@ -407,25 +411,30 @@ fn midi_of(letter: char, accidental: Option<char>, octave: &str) -> Result<i64, 
     Ok(midi)
 }
 
+/// Satırın başındaki ölçü işareti: (ölçü başına çeyrek vuruş, kalan metin).
+/// İşaret yoksa 4/4.
+pub(super) fn split_meter(sequence: &str) -> Result<(i64, &str), ScoreError> {
+    let text = sequence.trim_matches(is_trim_ws);
+    if text.is_empty() {
+        return err("Empty sequence");
+    }
+    let Some((top, bottom, end)) = parse_meter(text) else {
+        return Ok((4, text));
+    };
+    if !(1..=12).contains(&top) || ![2, 4, 8].contains(&bottom) {
+        return err("Unsupported meter");
+    }
+    if (top * 4) % bottom != 0 {
+        return err("Meter must fill whole beats");
+    }
+    Ok((top * 4 / bottom, text.get(end..).unwrap_or("")))
+}
+
 impl PracticeScore {
     /// `powerChordLabels`: gitar satırları güç akorlarını `E5 ee ee` diye yazar;
     /// çıplak ritim jetonundan önceki `X5` etiket sayılır (perde değil).
     pub fn parse(sequence: &str, power_chord_labels: bool) -> Result<PracticeScore, ScoreError> {
-        let mut text = sequence.trim_matches(is_trim_ws);
-        if text.is_empty() {
-            return err("Empty sequence");
-        }
-        let mut beats_per_bar: i64 = 4;
-        if let Some((top, bottom, end)) = parse_meter(text) {
-            if !(1..=12).contains(&top) || ![2, 4, 8].contains(&bottom) {
-                return err("Unsupported meter");
-            }
-            if (top * 4) % bottom != 0 {
-                return err("Meter must fill whole beats");
-            }
-            beats_per_bar = top * 4 / bottom;
-            text = text.get(end..).unwrap_or("");
-        }
+        let (beats_per_bar, text) = split_meter(sequence)?;
         let bpb = beats_per_bar as f64;
 
         let mut raw: Vec<Raw> = Vec::new();

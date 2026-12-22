@@ -52,6 +52,10 @@
       "en": "Play the right hand from F4 to F6 and back. Use the empty bar to move to the left hand, then play F2 to F4 and back. One note per beat at ♩=60.",
       "tr": "Sağ elle Fa4'ten Fa6'ya çık ve geri in. Boş ölçüde sol ele geç, sonra Fa2'den Fa4'e çık ve geri in. ♩=60'ta vuruş başına bir nota."
     },
+    "hands": {
+      "right": "F4 G4 A4 B♭4 | C5 D5 E5 F5 | G5 A5 B♭5 C6 | D6 E6 F6 E6 | D6 C6 B♭5 A5 | G5 F5 E5 D5 | C5 B♭4 A4 G4 | F4:w | wr | wr | wr | wr | wr | wr | wr | wr | wr",
+      "left": "wr | wr | wr | wr | wr | wr | wr | wr | wr | F2 G2 A2 B♭2 | C3 D3 E3 F3 | G3 A3 B♭3 C4 | D4 E4 F4 E4 | D4 C4 B♭3 A3 | G3 F3 E3 D3 | C3 B♭2 A2 G2 | F2:w"
+    },
     "sequence": "F4 G4 A4 B♭4 | C5 D5 E5 F5 | G5 A5 B♭5 C6 | D6 E6 F6 E6 | D6 C6 B♭5 A5 | G5 F5 E5 D5 | C5 B♭4 A4 G4 | F4:w | wr | F2 G2 A2 B♭2 | C3 D3 E3 F3 | G3 A3 B♭3 C4 | D4 E4 F4 E4 | D4 C4 B♭3 A3 | G3 F3 E3 D3 | C3 B♭2 A2 G2 | F2:w",
     "tempo": {
       "open": 60,

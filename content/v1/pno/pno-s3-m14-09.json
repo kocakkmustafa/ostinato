@@ -51,6 +51,9 @@
       "en": "Run 1, measured: play the melody alone, bars 1–8, with the click: first in two-bar sections, then all 8 bars at ♩=76 (one click per quarter, so each eighth note is half a click). In bar 8 play only E5 of the E5–B4 pair. Run 2, not measured: play both hands as written.",
       "tr": "1. çalış, ölçülür: ezgiyi tek başına 1–8. ölçüler boyunca klikle çal: önce iki ölçülük bölümlerle, sonra 8 ölçünün tamamını ♩=76'da (her dörtlükte bir klik, yani her sekizlik yarım klik). 8. ölçüde Mi5–Si4 çiftinin yalnız Mi5'ini çal. 2. çalış, ölçülmez: iki eli yazıldığı gibi çal."
     },
+    "hands": {
+      "right": "3/4: C5:e. B4:s C5:e G4:q G4:e | D5:e. C♯5:s D5:e G4:q G4:e | E5:e D5:e E5:e G5:e F5:e D5:e | C5:q. B4:q er | C5:e. B4:s C5:e G4:q G4:e | D5:e. C♯5:s D5:e G4:q G4:e | E5:e D5:e E5:e G5:e F5:e D5:e | C5:q E5:s D5:s C5:q er"
+    },
     "sequence": "3/4: C5:e. B4:s C5:e G4:q G4:e | D5:e. C♯5:s D5:e G4:q G4:e | E5:e D5:e E5:e G5:e F5:e D5:e | C5:q. B4:q er | C5:e. B4:s C5:e G4:q G4:e | D5:e. C♯5:s D5:e G4:q G4:e | E5:e D5:e E5:e G5:e F5:e D5:e | C5:q E5:s D5:s C5:q er",
     "tempo": {
       "open": 76,
