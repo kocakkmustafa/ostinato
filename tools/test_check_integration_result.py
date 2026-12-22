@@ -36,7 +36,7 @@ NO_RESULT = "SONUÇ YOK — D-KT1 bekleniyor"
 
 
 def e_start(version="0.1.1"):
-    return {"protocolVersion": version, "runnerVersion": "1.25.0", "pid": 1, "type": "start", "time": 0}
+    return {"protocolVersion": version, "runnerVersion": "1.25.0", "type": "start", "time": 0}
 
 
 def e_suite(sid, path):
@@ -579,9 +579,53 @@ class CliTest(unittest.TestCase):
         self.assertEqual(cir.validate_results(cir.parse_jsonl(cleaned), good_meta()), [])
         self.assertNotIn(str(root), text, "sanitize kök değeri yankılamaz")
 
+    def test_free_text_of_the_run_never_reaches_the_hand_over(self):
+        events = good_events()
+        events[0]["pid"] = 4242
+        events[-1:-1] = [
+            {"type": "print", "testID": 6, "messageType": "print", "message": _SECRET + " phone 192.168.1.5", "time": 8},
+            {"type": "error", "testID": 6, "error": _SECRET, "stackTrace": _UNIX_ROOT + _SECRET, "isFailure": True},
+            {"type": "group", "group": {"id": 9, "name": _SECRET}, "time": 8}]
+        raw, d = self.tmp / "raw.jsonl", self.tmp / SHA
+        raw.write_text(jsonl(events), encoding="utf-8")
+        write_result(d, events, good_meta())
+        code, text = run_cli("--result", str(d))
+        self.assertEqual(code, 1, text)
+        self.assertIn("izinli olmayan alan", text)
+        self.assertNotIn(_SECRET, text)
+        self.assertEqual(run_cli("--sanitize", str(raw), str(d / "result.jsonl"), "--root", str(self.tmp))[0], 0)
+        cleaned = (d / "result.jsonl").read_text(encoding="utf-8")
+        for word in (_SECRET, "192.168", "4242", "stackTrace"):
+            self.assertNotIn(word, cleaned)
+        code, text = run_cli("--result", str(d))
+        self.assertEqual(code, 1, "hata olayı kaldı, kırmızı kalır")
+        self.assertNotIn("izinli olmayan alan", text)
+
+    def test_odd_characters_survive_sanitize_and_hidden_or_deep_json_is_damaged(self):
+        events = good_events()
+        events[4]["test"]["name"] = "line\u2028separator \ud800 icon@2x.png pkg@1.2.3"
+        raw, d = self.tmp / "raw.jsonl", self.tmp / SHA
+        raw.write_text("\n".join(json.dumps(e) for e in events), encoding="utf-8")
+        write_result(d, events, good_meta())
+        self.assertEqual(run_cli("--sanitize", str(raw), str(d / "result.jsonl"), "--root", str(self.tmp))[0], 0)
+        code, text = run_cli("--result", str(d))
+        self.assertEqual(code, 0, text)
+        meta = json.dumps(good_meta())
+        for name, content, needle in (
+                ("meta.json", '{"commit": "' + _SECRET + '", ' + meta[1:], "iki kez"),
+                ("result.jsonl", '{"type": "' + _SECRET + '", ' + jsonl(good_events())[1:], "iki kez"),
+                ("meta.json", '{"a":' * 2000 + "1" + "}" * 2000, "derin")):
+            with self.subTest(name=name, needle=needle):
+                write_result(d, good_events(), good_meta())
+                (d / name).write_text(content, encoding="utf-8")
+                code, text = run_cli("--result", str(d))
+                self.assertEqual(code, 2, text)
+                self.assertIn(needle, text)
+                self.assertNotIn(_SECRET, text)
+
     def test_sanitize_leaves_other_absolute_paths_for_the_checker_to_reject(self):
         events = good_events()
-        events.insert(-1, {"type": "print", "message": _UNIX_ROOT + "x/y", "time": 4})
+        events[4]["test"]["name"] = "reads " + _UNIX_ROOT + "x/y"
         raw = self.tmp / "raw.jsonl"
         out = self.tmp / "clean.jsonl"
         raw.write_text(jsonl(events), encoding="utf-8")
@@ -684,12 +728,18 @@ class HardeningTest(Base):
                 self.assertRed(self.check(meta=meta))
 
     def test_person_name_after_the_family_and_personal_data_in_the_stream_are_red(self):
-        for model in ("iPhone Mustafa", "iPad (Ayse)", "Pixel 8 of John"):
+        for model in ("iPhone Someone", "iPad (Someone)", "Pixel 8 of Someone"):
             with self.subTest(model=model):
                 meta = good_meta()
                 meta["device"]["model"] = model
                 self.assertIn("resmî model adı değil", "\n".join(self.check(meta=meta)))
-        for leak in (_SECRET + "@example.com", "id 00008110-001A2B3C4D5E6F78 seen"):
+        for model in ("Pixel Tablet", "OnePlus Nord CE 3", "Motorola Edge 40", "Huawei Mate 20", "Oppo Find X5",
+                      "Realme GT 2", "iPad Pro 13-inch (M4)", "iPhone 17 Pro Max", "iPhone SE (3rd generation)"):
+            with self.subTest(model=model):
+                self.assertEqual(run_cli("--check-device", "--model", model, "--os", "Android 14"), (0, ""))
+        self.assertEqual(run_cli("--check-device", "--model", "iPhone Someone", "--os", "iOS 18")[0], 1)
+        self.assertEqual(run_cli("--check-device", "--model", "Pixel 8", "--os", "14")[0], 1)
+        for leak in (_SECRET + "@example.com", _SECRET + "%40example.com", "id 00008110-001A2B3C4D5E6F78 seen"):
             with self.subTest(leak=leak):
                 errors = self.check(PrivacyTest._with_print(self, leak))
                 self.assertIn("e-posta adresi ya da cihaz tanıtıcısı", "\n".join(errors))
@@ -889,10 +939,23 @@ esac
         self.assertIn("commit'leme", done.stderr)
 
     def test_a_failed_run_keeps_its_exit_code_and_a_bad_model_leaves_nothing(self):
+        self.assertEqual(self.run_script(jsonl(good_events()), model="Someones phone").returncode, 64)
+        self.assertFalse((self.side / "log").exists(), "yanlış model koşudan ÖNCE durdurur")
         self.assertEqual(self.run_script(jsonl(good_events()), status=9).returncode, 9)
+        again = self.run_script(jsonl(good_events()))
+        self.assertEqual(again.returncode, 66, again.stderr)
+        self.assertIn("önce onu sil", again.stderr)
         shutil.rmtree(self.out)
-        self.assertNotEqual(self.run_script(jsonl(good_events()), model="Someones phone").returncode, 0)
-        self.assertFalse(self.out.exists())
+        self.assertEqual(self.run_script(jsonl(good_events())).returncode, 0)
+
+    def test_the_other_hand_over_does_not_make_the_tree_dirty_but_a_code_change_does(self):
+        other = self.repo / "docs" / "evidence" / "xctest" / self.commit
+        other.mkdir(parents=True)
+        (other / "summary.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(self.run_script(jsonl(good_events())).returncode, 0)
+        shutil.rmtree(self.out)
+        (self.repo / "docs" / "evidence" / "note.txt").write_text("x", encoding="utf-8")
+        self.assertEqual(self.run_script(jsonl(good_events())).returncode, 65)
 
 
 if __name__ == "__main__":

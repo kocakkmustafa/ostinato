@@ -320,6 +320,10 @@ class HandOverTest(unittest.TestCase):
         self.assertEqual(self.change("tests.json", lambda v: v["testNodes"][0].update(details="zzsecretzz"))[0], 1)
         self.assertEqual(self.change("tests.json", lambda v: v["testNodes"][0].update(name="/zzsecretzz"))[0], 1)
         self.fill()
+        path = self.dir / "summary.json"
+        path.write_text('{"result": "zzsecretzz", ' + path.read_text(encoding="utf-8")[1:], encoding="utf-8")
+        self.assertEqual(self.call("--result", self.dir)[0], 2, "yinelenen alan ilk değeri gizler")
+        self.fill()
         (self.dir / "run.log").write_text("x", encoding="utf-8")
         self.assertEqual(self.call("--result", self.dir)[0], 1)
 
@@ -382,6 +386,9 @@ class H1ScriptTest(unittest.TestCase):
         (self.side / "bin").mkdir(parents=True)
         for name in ("h1_xctest_run.sh", "check_native_xctest_result.py", "check_integration_result.py"):
             shutil.copy(ROOT / "tools" / name, self.repo / "tools" / name)
+        project = self.repo / "ios" / "Runner.xcodeproj" / "project.pbxproj"
+        project.parent.mkdir(parents=True)
+        project.write_text("DEVELOPMENT_TEAM = TEAM12345;\n", encoding="utf-8")
         for name, body in self.TOOLS.items():
             (self.side / "bin" / name).write_text("#!/bin/sh\n" + body + "\n", encoding="utf-8")
             (self.side / "bin" / name).chmod(0o755)
@@ -391,12 +398,12 @@ class H1ScriptTest(unittest.TestCase):
             subprocess.run(["git", *args], cwd=self.repo, check=True, capture_output=True)
         self.root = self.repo / "docs" / "evidence" / "xctest"
 
-    def run_script(self, summary, tests, status=0):
+    def run_script(self, summary, tests, status=0, model="iPhone 15 Pro"):
         (self.side / "summary.json").write_text(summary, encoding="utf-8")
         (self.side / "tests.json").write_text(tests, encoding="utf-8")
         env = {**os.environ, "PATH": f"{self.side / 'bin'}{os.pathsep}{os.environ['PATH']}",
                "FAKE_DIR": str(self.side), "FAKE_EXIT": str(status), "TMPDIR": str(self.side)}
-        return subprocess.run(["bash", str(self.repo / "tools" / "h1_xctest_run.sh"), "device-id-zz", "iPhone 15 Pro",
+        return subprocess.run(["bash", str(self.repo / "tools" / "h1_xctest_run.sh"), "device-id-zz", model,
                                "iOS 17.5"], cwd=self.side, env=env, capture_output=True, text=True, timeout=60)
 
     def test_a_green_run_leaves_the_three_checked_files_and_no_raw_output(self):
@@ -416,6 +423,14 @@ class H1ScriptTest(unittest.TestCase):
                 self.assertEqual(done.returncode, 67, done.stdout + done.stderr)
                 self.assertIn(needle, done.stdout)
                 self.assertFalse(self.root.exists() and list(self.root.iterdir()))
+
+    def test_a_wrong_model_stops_before_the_run_and_another_hand_over_is_not_dirt(self):
+        other = self.repo / "docs" / "evidence" / "integration" / SHA
+        other.mkdir(parents=True)
+        (other / "meta.json").write_text("{}", encoding="utf-8")
+        self.assertEqual(self.run_script(*map(json.dumps, raw_result()), model="Someones phone").returncode, 64)
+        self.assertFalse(self.root.exists())
+        self.assertEqual(self.run_script(*map(json.dumps, raw_result())).returncode, 0)
 
     def test_a_failed_run_is_never_green(self):
         self.assertEqual(self.run_script(*map(json.dumps, raw_result()), status=65).returncode, 65)

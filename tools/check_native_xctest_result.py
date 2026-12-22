@@ -207,8 +207,8 @@ def _fail(reasons, code, suffix=""):
 
 def sanitize(summary_path, tests_path, out):
     loaded, problems = _load_all((
-        (summary_path, lambda text: clean_summary(json.loads(text))),
-        (tests_path, lambda text: clean_tests(json.loads(text)))))
+        (summary_path, lambda text: clean_summary(handover.strict_json(text))),
+        (tests_path, lambda text: clean_tests(handover.strict_json(text)))))
     if problems:
         return _fail([f"ham sonuç: {p}" for p in problems], 2, " (çıkış 2; yeşil sayılmaz)")
     for name, value in zip((SUMMARY_FILE, TESTS_FILE), loaded):
@@ -221,16 +221,15 @@ def audit_dir(directory, expect_commit=None, name_must_match=False, expected=EXP
     """H1 teslim klasörünü denetler: 0 geçti, 1 kural ihlali, 2 dosya eksik/boş/bozuk/kesik."""
     directory = Path(directory)
     names = (SUMMARY_FILE, TESTS_FILE, META_FILE)
-    loaded, problems = _load_all((directory / name, json.loads) for name in names)
+    loaded, problems = _load_all((directory / name, handover.strict_json) for name in names)
     if problems:
         return _fail(problems, 2, " (çıkış 2; yeşil sayılmaz)")
     summary, tests, meta = loaded
     try:
         if clean_summary(summary) != summary or clean_tests(tests) != tests:
             return _fail(["sonuçta izinli olmayan alan var; tools/h1_xctest_run.sh ile üretilmeli"], 1)
-    except (handover.InputError, RecursionError) as error:
-        reason = str(error) if isinstance(error, handover.InputError) else "test ağacı çok derin"
-        return _fail([reason], 1)
+    except handover.InputError as error:
+        return _fail([str(error)], 1)
     errors = validate_results(summary, tests, list(expected))
     if summary.get("totalTestCount") != len(expected) or _case_count(tests["testNodes"]) != len(expected):
         errors.append(f"koşan test sayısı beklenen listeyle aynı olmalı ({len(expected)})")
@@ -287,7 +286,7 @@ def main(argv=None):
     if not args.summary_json.exists() and not args.tests_json.exists():
         print("KANIT BEKLİYOR — H1 XCTest sonucu yok (geçti sayılmaz)")
         return EXIT_AWAITING_EVIDENCE
-    loaded, problems = _load_all(((args.summary_json, json.loads), (args.tests_json, json.loads)))
+    loaded, problems = _load_all(((args.summary_json, handover.strict_json), (args.tests_json, handover.strict_json)))
     if problems:
         return _fail(problems, 1)
     summary, tests = loaded

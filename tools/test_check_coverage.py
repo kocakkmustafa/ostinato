@@ -918,6 +918,9 @@ class DamagedLcovTest(unittest.TestCase):
             (good.replace("LH:1", "LH:"), "LH sayısı okunamıyor"),
             (good.replace("LH:1\n", ""), "LF ya da LH yok"),
             ("DA:1,1\n" + good, "SF kaydı açılmadan"),
+            ("SF:lib/a.dart\nLF:1\nLH:9\nend_of_record\n", "LF'den büyük"),
+            (good.replace("lib/a.dart", ""), "dosya adı yok"),
+            (good.replace("DA:1,1", "DA:1," + "9" * 5000), "DA satırı okunamıyor"),
             (good.replace("a.dart", "\ufffd.dart"), "UTF-8"),
         )
         with tempfile.TemporaryDirectory() as d:

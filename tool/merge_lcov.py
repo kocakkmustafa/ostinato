@@ -62,7 +62,7 @@ def main(argv):
             print(f"merge_lcov: {p} is missing or empty")
             return 2
         text = path.read_text(encoding="utf-8", errors="replace")
-        damage = lcov_damage(text)
+        damage = lcov_damage(text, need_lines=True)
         if damage:
             print(f"merge_lcov: {p} is damaged or truncated: {damage}")
             return 2

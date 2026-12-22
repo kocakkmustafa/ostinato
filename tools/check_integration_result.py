@@ -41,17 +41,24 @@ FUTURE_SLACK = timedelta(minutes=10)
 # Cihaz modeli serbest metin olmasın (kişi adı/seri no sızıntısı): bilinen marka/aile ile başlamalı.
 # Yeni cihaz ailesi gerekirse buraya eklenir (kırmızı ileti bunu söyler).
 DEVICE_MODEL_PREFIXES = ("Pixel", "Galaxy", "iPhone", "iPad", "SM-", "Redmi", "Xiaomi", "OnePlus", "Samsung",
-                         "Huawei", "Oppo", "Vivo", "Moto", "Nokia", "Xperia", "Realme", "Honor", "Fairphone")
+                         "Huawei", "Oppo", "Vivo", "Motorola", "Moto", "Nokia", "Xperia", "Realme", "Honor", "Fairphone")
 # Marka/aileden sonra gelebilen harfli sözcükler. Başka sözcük (kişi adı) KIRMIZI; yeni resmî model adı buraya eklenir.
 DEVICE_MODEL_WORDS = frozenset(("pro", "max", "plus", "mini", "air", "ultra", "se", "fe", "lite", "note", "tab", "fold",
                                 "flip", "edge", "power", "play", "galaxy", "redmi", "neo", "nord", "xl", "generation", "inch",
-                                "a", "e", "g", "x", "z", "xr", "xs", "ii", "iii", "iv", "v", "vi", "vii"))
+                                "a", "e", "g", "x", "z", "xr", "xs", "ii", "iii", "iv", "v", "vi", "vii",
+                                "tablet", "ce", "mi", "mate", "find", "reno", "gt", "ace", "poco", "razr", "magic", "nova"))
 RESULT_FILE = "result.jsonl"
 META_FILE = "meta.json"
 DEFAULT_EVIDENCE_ROOT = Path(__file__).resolve().parent.parent / "docs" / "evidence" / "integration"
 META_KEYS = frozenset(("commit", "dirty", "device", "started", "finished", "flutter"))
 DEVICE_KEYS = frozenset(("model", "os"))
-DROPPED_TEST_KEYS = ("url", "root_url", "line", "column", "root_line", "root_column")  # yol taşıyabilir, denetimde gereksiz
+MAX_JSON_DEPTH = 60
+# Olay türüne göre teslimde kalan alanlar; listede olmayan tür yalnız type/time ile kalır.
+_EVENT_KEYS = {
+    "start": ("protocolVersion", "runnerVersion"), "suite": ("suite",), "testStart": ("test",),
+    "testDone": ("testID", "result", "skipped", "hidden"), "error": ("testID", "isFailure"),
+    "print": ("testID",), "done": ("success",),
+}
 
 _HOME_NAMES = "|".join(("Us" + "ers", "ho" + "me"))  # ev dizini kök adları; parçalı yazım kapıyı kendinden korur
 _ABS_RE = re.compile("|".join((
@@ -64,7 +71,7 @@ _ABS_RE = re.compile("|".join((
     "%%2[fF](?i:%s)%%2[fF]" % _HOME_NAMES,              # yüzde-kodlu ev yolu
     "／(?i:%s)／" % _HOME_NAMES,                         # tam genişlikli bölülü ev yolu
 )))
-_PERSONAL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|(?<![0-9A-Fa-f])[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16}(?![0-9A-Fa-f])")
+_PERSONAL_RE = re.compile(r"[\w.+-]+(?:@|%40)(?![1-9]x\.)[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b|(?<![0-9A-Fa-f])[0-9A-Fa-f]{8}-[0-9A-Fa-f]{16}(?![0-9A-Fa-f])")
 _IGNORED_FILES = frozenset((".DS_Store",))
 _GENERIC_NAMES = frozenset(("root", "runner", "admin", "localhost", "ubuntu", "github", "docker"))
 _SHA_RE = re.compile(r"[0-9a-f]{40}")
@@ -77,14 +84,35 @@ class InputError(Exception):
     """Girdi okunamadı/boş/bozuk (ileti değer içermez)."""
 
 
+def _unique_keys(pairs):
+    if len({key for key, _ in pairs}) != len(pairs):
+        raise InputError("aynı alan iki kez yazılmış")  # ilk değer okunmadan gizlenirdi
+    return dict(pairs)
+
+
+def strict_json(text):
+    """json.loads + yinelenen alan ve aşırı iç içelik kırmızı (denetim özyinelidir; çökme yerine neden)."""
+    value = json.loads(text, object_pairs_hook=_unique_keys)
+    level, depth = [value], 0
+    while level:
+        depth += 1
+        if depth > MAX_JSON_DEPTH:
+            raise InputError("JSON çok derin iç içe")
+        level = [child for node in level if isinstance(node, (dict, list))
+                 for child in (node.values() if isinstance(node, dict) else node)]
+    return value
+
+
 def parse_jsonl(text):
     events = []
-    for number, line in enumerate(text.splitlines(), 1):
+    for number, line in enumerate(text.split("\n"), 1):  # splitlines() JSON metnindeki U+2028'i de satır sayardı
         if not line.strip():
             continue
         try:
-            event = json.loads(line)
-        except ValueError:
+            event = strict_json(line)
+        except InputError as error:
+            raise InputError(f"satır {number}: {error}") from None
+        except (ValueError, RecursionError):
             raise InputError(f"satır {number} geçerli JSON değil") from None
         if not isinstance(event, dict):
             raise InputError(f"satır {number} bir JSON nesnesi değil")
@@ -400,18 +428,31 @@ def _clean(node, root):
     return node
 
 
+def _pick(node, keys):
+    return {k: node[k] for k in keys if k in node} if isinstance(node, dict) else node
+
+
+def allowed_event(event):
+    """Olayı teslim biçimine indirir (izin listesi). `print` iletisi, hata metni, yığın izi, süreç no ve konum
+    alanları serbest metindir (cihaz adı, kimlik, adres taşıyabilir): alınmaz. Olayın kendisi ATILMAZ."""
+    kind = event.get("type")
+    kept = _pick(event, ("type", "time", *(_EVENT_KEYS.get(kind, ()) if isinstance(kind, str) else ())))
+    if "suite" in kept:
+        kept["suite"] = _pick(kept["suite"], ("id", "platform", "path"))
+    if "test" in kept:
+        kept["test"] = _pick(kept["test"], ("id", "name", "suiteID", "groupIDs", "metadata"))
+        if isinstance(kept["test"], dict) and "metadata" in kept["test"]:
+            kept["test"]["metadata"] = _pick(kept["test"]["metadata"], ("skip", "skipReason"))
+    return kept
+
+
 def sanitize_text(text, root):
-    """Ham `--machine` jsonl'i depoya girebilir hâle getirir: kök yolu depo-göreli yapar, yol taşıyabilen
-    test alanlarını (url/root_url/line/column…) atar. Kalan mutlak yollar denetleyicide KIRMIZIdır."""
+    """Ham jsonl'i depoya girebilir hâle getirir: yalnız izinli alanlar (`allowed_event`), kök yolu depo-göreli.
+    Kalan mutlak yollar denetleyicide KIRMIZIdır."""
     root = str(root).rstrip("/\\")
     if not root:
         raise InputError("kök yol boş")
-    lines = []
-    for event in parse_jsonl(text):
-        for key in ("test", "suite"):
-            if isinstance(event.get(key), dict):
-                event[key] = {k: v for k, v in event[key].items() if k not in DROPPED_TEST_KEYS}
-        lines.append(json.dumps(_clean(event, root), ensure_ascii=False, separators=(",", ":")))
+    lines = [json.dumps(_clean(allowed_event(event), root), separators=(",", ":")) for event in parse_jsonl(text)]
     return "\n".join(lines) + "\n"
 
 
@@ -446,7 +487,7 @@ def extra_files(directory, names):
 def audit_dir(directory, expect_commit=None, name_must_match=False):
     directory = Path(directory)
     problems, loaded = [], []
-    for name, parse in ((RESULT_FILE, parse_jsonl), (META_FILE, json.loads)):
+    for name, parse in ((RESULT_FILE, parse_jsonl), (META_FILE, strict_json)):
         try:
             loaded.append(load_file(directory / name, parse))
         except InputError as error:
@@ -458,6 +499,9 @@ def audit_dir(directory, expect_commit=None, name_must_match=False):
     events, meta = loaded
     errors = validate_results(events, meta, expect_commit=expect_commit)
     errors += [e for e in meta_errors(meta, expect_commit, now=datetime.now(timezone.utc)) if "zamanı makul değil" in e]
+    if any(allowed_event(event) != event for event in events):
+        errors.append("sonuçta izinli olmayan alan var (serbest metin kişisel veri taşıyabilir); "
+                      "tools/h1_integration_run.sh ile üretilmeli")
     extra = extra_files(directory, (RESULT_FILE, META_FILE))
     if extra:
         errors.append(f"sonuç klasöründe fazladan {extra} dosya var; yalnız {RESULT_FILE} ve {META_FILE} aktarılır")
@@ -523,6 +567,7 @@ def main(argv=None):
     mode.add_argument("--latest", action="store_true", help="kanıt klasöründeki EN YENİ sonucu denetle; yoksa 'SONUÇ YOK'")
     mode.add_argument("--sanitize", nargs=2, metavar=("HAM", "ÇIKTI"), help="ham jsonl'i depo-göreli yap")
     mode.add_argument("--emit-meta", metavar="ÇIKTI", help="meta.json üret (geçersizse yazmaz)")
+    mode.add_argument("--check-device", action="store_true", help="koşudan ÖNCE --model ve --os değerini denetle")
     parser.add_argument("--evidence-root", type=Path, default=DEFAULT_EVIDENCE_ROOT)
     parser.add_argument("--expect-commit")
     parser.add_argument("--root", type=Path, help="--sanitize: depo kökü (değer yankılanmaz)")
@@ -530,6 +575,14 @@ def main(argv=None):
         parser.add_argument("--" + name, default="")
     args = parser.parse_args(argv)
 
+    if args.check_device:
+        moment = "2026-01-01T00:00:00Z"
+        meta = {"commit": "0" * 40, "dirty": False, "device": {"model": args.model, "os": args.os},
+                "started": moment, "finished": moment, "flutter": "0.0.0"}
+        errors = meta_errors(meta) + privacy_errors([], meta)
+        for error in errors:
+            print(f"FAIL_INTEGRATION_RESULT: {error}")
+        return 1 if errors else 0
     if args.emit_meta:
         return _emit_meta(args)
     if args.sanitize:

@@ -53,6 +53,8 @@ class MergeLcovTest(unittest.TestCase):
             "record left open": A.replace("end_of_record\n", "") + B,
             "lines lost": A.replace("DA:2,0\n", ""),
             "unreadable number": A.replace("DA:2,0", "DA:2,x"),
+            "all lines lost": "SF:lib/a.dart\nLF:3\nLH:0\nend_of_record\n",
+            "file name lost": A.replace("lib/a.dart", ""),
             "totals lost": A.replace("LH:1\n", ""),
         }
         with tempfile.TemporaryDirectory() as d:

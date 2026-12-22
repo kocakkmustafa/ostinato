@@ -21,8 +21,14 @@ os_version="$3"
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
+if ! python3 -B tools/check_integration_result.py --check-device --model "$model" --os "$os_version"; then
+  echo "DUR: model ya da sürüm yazımı kabul edilmiyor; koşu başlamadı." >&2
+  exit 64
+fi
+# Öteki H1 betiğinin henüz commit'lenmemiş sonucu ağacı kirli SAYMAZ; geri kalan her değişiklik sayar.
 stop_if_dirty() {
-  if [ -n "$(git status --porcelain)" ]; then
+  if [ -n "$(git status --porcelain --untracked-files=all -- . \
+      ':(exclude)docs/evidence/integration' ':(exclude)docs/evidence/xctest')" ]; then
     echo "DUR: ağaç temiz değil ($1); kirli ağaçtan koşu kanıt sayılmaz (meta dirty=false şart)." >&2
     exit 65
   fi
@@ -32,7 +38,7 @@ commit="$(git rev-parse HEAD)"
 stop_if_dirty "koşudan önce"
 out="docs/evidence/xctest/${commit}"
 if [ -e "$out" ]; then
-  echo "DUR: bu commit için sonuç klasörü zaten var; üzerine yazılmaz." >&2
+  echo "DUR: bu commit için sonuç klasörü zaten var; üzerine yazılmaz. Kırmızı sonucu yeniden koşacaksan önce onu sil: $out" >&2
   exit 66
 fi
 work="$(mktemp -d)"
@@ -51,9 +57,11 @@ flutter pub get --enforce-lockfile
 flutter build ios --config-only --debug --no-codesign --no-pub
 started="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
+# RunnerTests hedefinde imza takımı yazılı değildir; gerçek cihaz için uygulamanınki verilir (depoda açık değer).
+team="$(sed -n 's/.*DEVELOPMENT_TEAM = \([A-Z0-9]*\);.*/\1/p' ios/Runner.xcodeproj/project.pbxproj | sort -u | head -n 1)"
 status=0
 xcodebuild test -workspace ios/Runner.xcworkspace -scheme Runner -configuration Debug \
-  -destination "id=$device" -only-testing:RunnerTests -parallel-testing-enabled NO \
+  -destination "id=$device" -only-testing:RunnerTests -parallel-testing-enabled NO "DEVELOPMENT_TEAM=$team" \
   -resultBundlePath "$work/run.xcresult" || status=$?
 finished="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 stop_if_dirty "koşu izlenen dosyayı değiştirdi"
@@ -71,7 +79,7 @@ python3 -B tools/check_integration_result.py --emit-meta "$out/meta.json" \
   --started "$started" --finished "$finished" --flutter-version "$flutter_version"
 
 if ! python3 -B tools/check_native_xctest_result.py --result "$out" --expect-commit "$commit"; then
-  echo "DUR: sonuç KIRMIZI; bu klasörü yeşil sonuç diye commit'leme." >&2
+  echo "DUR: sonuç KIRMIZI; bu klasörü commit'leme (yeniden koşmadan önce sil)." >&2
   [ "$status" -ne 0 ] || status=1
 fi
 echo "koşu çıkışı/denetim: $status — sonuç klasörü: $out"

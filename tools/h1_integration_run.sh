@@ -24,15 +24,24 @@ os_version="$3"
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-flutter pub get --enforce-lockfile
-commit="$(git rev-parse HEAD)"
-if [ -n "$(git status --porcelain)" ]; then
-  echo "DUR: ağaç temiz değil; kirli ağaçtan koşu kanıt sayılmaz (meta dirty=false şart)." >&2
-  exit 65
+if ! python3 -B tools/check_integration_result.py --check-device --model "$model" --os "$os_version"; then
+  echo "DUR: model ya da sürüm yazımı kabul edilmiyor; koşu başlamadı." >&2
+  exit 64
 fi
+# Öteki H1 betiğinin henüz commit'lenmemiş sonucu ağacı kirli SAYMAZ; geri kalan her değişiklik sayar.
+stop_if_dirty() {
+  if [ -n "$(git status --porcelain --untracked-files=all -- . \
+      ':(exclude)docs/evidence/integration' ':(exclude)docs/evidence/xctest')" ]; then
+    echo "DUR: ağaç temiz değil ($1); kirli ağaçtan koşu kanıt sayılmaz (meta dirty=false şart)." >&2
+    exit 65
+  fi
+}
+
+commit="$(git rev-parse HEAD)"
+stop_if_dirty "koşudan önce"
 out="docs/evidence/integration/${commit}"
 if [ -e "$out" ]; then
-  echo "DUR: bu commit için sonuç klasörü zaten var; üzerine yazılmaz." >&2
+  echo "DUR: bu commit için sonuç klasörü zaten var; üzerine yazılmaz. Kırmızı sonucu yeniden koşacaksan önce onu sil: $out" >&2
   exit 66
 fi
 mkdir -p "$out"
@@ -47,6 +56,7 @@ cleanup() {
 trap cleanup EXIT
 
 flutter_version="$(flutter --version --machine | python3 -c 'import json,sys; print(json.load(sys.stdin)["frameworkVersion"])')"
+flutter pub get --enforce-lockfile
 started="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 status=0
@@ -54,6 +64,7 @@ flutter test integration_test --no-pub -d "$device" --file-reporter "json:$out/r
   --dart-define=MOTION_SUPABASE_URL=http://127.0.0.1:9 \
   --dart-define=MOTION_SUPABASE_PUBLISHABLE_KEY=h1-placeholder || status=$?
 finished="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+stop_if_dirty "koşu izlenen dosyayı değiştirdi"
 
 if ! python3 -B tools/check_integration_result.py --sanitize "$out/raw.jsonl" "$out/result.jsonl" --root "$(pwd -P)"; then
   echo "DUR: cihaz koşusu okunabilir bir sonuç dosyası bırakmadı (koşu çıkışı: $status); teslim edilecek sonuç YOK." >&2
@@ -65,7 +76,7 @@ python3 -B tools/check_integration_result.py --emit-meta "$out/meta.json" \
   --started "$started" --finished "$finished" --flutter-version "$flutter_version"
 
 if ! python3 -B tools/check_integration_result.py --result "$out" --expect-commit "$commit"; then
-  echo "DUR: sonuç KIRMIZI; bu klasörü commit'leme (kişisel yol ya da başarısız test taşıyabilir)." >&2
+  echo "DUR: sonuç KIRMIZI; bu klasörü commit'leme (yeniden koşmadan önce sil)." >&2
   [ "$status" -ne 0 ] || status=1
 fi
 echo "koşu çıkışı/denetim: $status — sonuç klasörü: $out (sonucu H1 commit'ler; denetleyici run_gates'te en yeni sonucu okur)"

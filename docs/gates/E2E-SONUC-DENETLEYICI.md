@@ -27,11 +27,13 @@ Temiz ağaç ister (kirliyse durur). Cihaz kimliği yalnız `flutter test -d` ba
 model ve işletim sistemi sürümü H1 tarafından elle verilir (örnek: `"Pixel 8"` `"Android 14"`). Betik yerel yol içermez.
 Hesap ayarı yer tutucudur (`127.0.0.1:9`): ayarsız derleme yalnız hata sayfasını açabilirdi, canlı hesap ise gerekmez.
 Betik kırmızı sonuçta "commit'leme" der; ham dosya eksik, boş, bozuk ya da kesikse çıkış 67 verir ve klasör bırakmaz.
+Model ve sürüm yazımı koşudan ÖNCE denetlenir (çıkış 64). Öteki H1 betiğinin commit'lenmemiş sonucu ağacı kirli saymaz;
+ikisi aynı commit'te art arda koşabilir.
 
 Çıktı: `docs/evidence/integration/<commit>/` altında
 | Dosya | İçerik |
 |---|---|
-| `result.jsonl` | `flutter test integration_test --file-reporter json:…` çıktısı (ekran çıktısı DEĞİL: ona `pub get` metni ve yerel bağlantı adresi karışır); yollar depo-göreli yapılmış (`--sanitize`), `url`/`line`/`column` alanları atılmış |
+| `result.jsonl` | `flutter test integration_test --file-reporter json:…` çıktısı (ekran çıktısı DEĞİL: ona `pub get` metni ve yerel bağlantı adresi karışır); `--sanitize` yalnız izinli alanları bırakır (suite yolu, test adı, sonuç, sayılar) ve yolları depo-göreli yapar; `print` iletisi, hata metni ve yığın izi ATILIR (cihaz adı, kimlik ya da adres taşıyabilir; ayrıntı koşu ekranındadır) |
 | `meta.json` | `commit` (40 küçük harf SHA, klasör adıyla aynı), `dirty` (false), `device` (**yalnız** `model` + `os`), `started`, `finished`, `flutter` |
 
 Klasörde bu iki dosyadan başkası bulunamaz. Klasörü commit'lemek H1/Yönetim işidir. Aynı commit için ikinci klasör açılmaz (üzerine yazılmaz).
@@ -53,7 +55,7 @@ Klasörde bu iki dosyadan başkası bulunamaz. Klasörü commit'lemek H1/Yöneti
   `metadata.skip == false` ve `skipReason == null`; aynı suite yolu iki kimlikle tanımlanamaz; protokol sürümü `a.b.c` (ASCII, başında sıfır yok).
   Beklenmedik biçim çökme değil KIRMIZI verir.
 - **Gizlilik**: sonuç/meta içinde mutlak yol, ev dizini kökü, tire-kodlu geçici dizin adı, dosya URL'si ya da makine/kullanıcı adı
-  (yol parçası olarak), e-posta adresi ya da cihaz tanıtıcısı (UDID) görülürse KIRMIZI. Desenler `tools/check_licenses.py` (OST-182) emsaliyle PARÇALARDAN kurulur.
+  (yol parçası olarak), e-posta adresi ya da cihaz tanıtıcısı (tireli UDID) görülürse KIRMIZI. İzinli alanlar dışında alan taşıyan sonuç da KIRMIZI. Desenler `tools/check_licenses.py` (OST-182) emsaliyle PARÇALARDAN kurulur.
   Çıktı **değer yankılamaz**: yalnız kural nedeni, sabit suite adları ve sayılar yazılır.
 
 ## Çıkış kodları
