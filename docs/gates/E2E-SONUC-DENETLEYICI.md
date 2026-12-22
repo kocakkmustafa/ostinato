@@ -16,7 +16,7 @@ biçimi gerçek H1 sonucuyla doğrulanır. O2-100'de aynı biçim, cihazsız ger
 `test/` altında olduğu için CI'daki `gates-app` parçalarına kendiliğinden girer; iş akışı dosyası değişmedi. Taklit edilenler
 yalnız platform uçlarıdır (`support/host_platform.dart`: boş depolama klasörü, boş anahtar-değer deposu, bağlantısız giriş
 akışı, yanıt vermeyen mağaza, boşta ses sahibi, kapalı hesap sunucusu); açılış kodu, ekranlar ve paket üretimdekidir.
-**Cihaz kanıtının yerine geçmez**: gerçek derleme, eklentiler, ses ve kamera yalnız H1'de görülür. Eşi olmayan yeni
+**Cihaz kanıtının yerine geçmez**: gerçek derleme, eklentiler, güvenli oturum deposu (Keychain/Keystore), ses ve kamera yalnız H1'de görülür. Eşi olmayan yeni
 `integration_test` dosyası öz-testi kırmızı yapar.
 
 ## H1'e verilen tek komut
@@ -27,6 +27,7 @@ Temiz ağaç ister (kirliyse durur). Cihaz kimliği yalnız `flutter test -d` ba
 model ve işletim sistemi sürümü H1 tarafından elle verilir (örnek: `"Pixel 8"` `"Android 14"`). Betik yerel yol içermez.
 Hesap ayarı yer tutucudur (`127.0.0.1:9`): ayarsız derleme yalnız hata sayfasını açabilirdi, canlı hesap ise gerekmez.
 Betik kırmızı sonuçta "commit'leme" der; ham dosya eksik, boş, bozuk ya da kesikse çıkış 67 verir ve klasör bırakmaz.
+**Koşu bitince uygulama cihazdan kaldırılır**; cihazdaki kurulum ve yerel ilerleme silinir, test cihazı kullanılmalıdır.
 Model ve sürüm yazımı koşudan ÖNCE denetlenir (çıkış 64). Öteki H1 betiğinin commit'lenmemiş sonucu ağacı kirli saymaz;
 ikisi aynı commit'te art arda koşabilir.
 

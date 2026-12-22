@@ -54,7 +54,11 @@ void useFreshInstall() {
       ..setMockMethodCallHandler(links, null)
       ..setMockMethodCallHandler(IdleAudioOwner.channel, null)
       ..setMockMessageHandler(store, null);
-    folder.deleteSync(recursive: true);
+    try {
+      folder.deleteSync(recursive: true);
+    } on FileSystemException {
+      // A last write of the app can still be open; the system clears the rest.
+    }
     expect(_requests, isEmpty, reason: 'a guest start needs no server');
   });
 }

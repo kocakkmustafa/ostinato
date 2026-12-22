@@ -10,7 +10,10 @@
 # model + işletim sistemi sürümü girer; yollar depo-göreli yapılır; mutlak yol/ev dizini kalırsa denetleyici KIRMIZI verir.
 # Ham akış dosya raporlayıcısından gelir: ekrana yazılan `pub get` ve bağlantı satırları (yerel adres taşır) sonuca
 # karışmaz. Dosya eksik, boş ya da kesikse betik nedenini yazıp durur, klasör bırakmaz.
-# Hesap ayarı yer tutucudur: misafir açılışı sunucu istemez; canlı hesaba bağlanılmaz.
+# Hesap ayarı yer tutucudur: misafir açılışı sunucu istemez; canlı hesaba bağlanılmaz. Uygulama açılışta mağazanın
+# satın alma dinleyicisine bağlanır (satın alma başlatmaz).
+# DİKKAT: `flutter test` iş bitince uygulamayı cihazdan KALDIRIR; cihazdaki Ostinato kurulumu ve yerel ilerlemesi silinir.
+# Test cihazı kullan.
 # Bu betik simülatör/emülatör AÇMAZ; bağlı gerçek cihazı kullanır. Mağazaya hiçbir şey yazmaz.
 set -euo pipefail
 

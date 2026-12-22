@@ -41,9 +41,17 @@ void main({Future<void> Function() boot = production.main}) {
     final catalog = await V1CourseCatalog.load(course: 'gtr');
     final firstLesson = catalog.units.first.lessons.first;
 
-    Future<void> tap(Finder finder) async {
-      await tester.ensureVisible(finder);
-      await tester.pump(const Duration(milliseconds: 400));
+    // A card that loads late can move the target after it was scrolled into
+    // view, so the target must be reachable in the very frame of the tap.
+    Future<void> tap(Finder finder, String reason) async {
+      for (var i = 0; i < 100 && !_shows(finder.hitTestable()); i++) {
+        if (_shows(finder)) await tester.ensureVisible(finder);
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(finder.hitTestable(), findsOneWidget, reason: reason);
       await tester.tap(finder);
       await tester.pump();
     }
@@ -57,19 +65,34 @@ void main({Future<void> Function() boot = production.main}) {
       'main() must reach the welcome page or the library',
     );
     if (_shows(welcome)) {
-      await tap(find.byKey(const Key('onboarding-primary')));
+      await tap(
+        find.byKey(const Key('onboarding-primary')),
+        'the welcome button can be tapped',
+      );
       await _until(tester, () => _shows(library), 'welcome opens the library');
     }
 
-    await tap(find.byKey(const Key('guitar-card-measured')));
+    await tap(
+      find.byKey(const Key('guitar-card-measured')),
+      'the guitar card can be tapped',
+    );
     final openCourse = find.byKey(const Key('guitar-course-entry'));
     await _until(tester, () => _shows(openCourse), 'guitar page opens');
-    await tap(openCourse);
+    await tap(openCourse, 'the course card can be tapped');
 
     final row = find.byKey(Key('v1-practice-${firstLesson.id}'));
-    await _until(tester, () => _shows(row), 'the first lesson is in the list');
-    expect(find.byType(V1PracticeListScreen), findsOneWidget);
-    await tap(row);
+    final list = find.byType(V1PracticeListScreen);
+    final scroll = find.descendant(of: list, matching: find.byType(Scrollable));
+    await _until(tester, () => _shows(scroll), 'the course list opens');
+    // The list is lazy: on a small screen the row exists only after a scroll.
+    for (var i = 0; i < 100 && !_shows(row); i++) {
+      await tester.drag(scroll.first, const Offset(0, -120));
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tap(row, 'the first lesson is in the list and can be tapped');
 
     final reader = find.byType(V1LessonReaderScreen);
     await _until(tester, () => _shows(reader), 'the first lesson opens');
