@@ -38,8 +38,10 @@ while IFS= read -r apk; do
   [ -n "$methods" ] || continue
   checked=$((checked + 1))
   name="${apk#"$work"/apks/}"
-  if unzip -Z1 "$apk" | grep -q '^lib/arm64-v8a/.*\.so$'; then arm64=$((arm64 + 1)); fi
-  if printf '%s\n' "$methods" | grep -qv '^stor$'; then
+  # grep -c reads all of its input: with pipefail, grep -q would close the pipe early
+  # and the writer's SIGPIPE would turn a found line into "not found".
+  if [ "$(unzip -Z1 "$apk" | grep -c '^lib/arm64-v8a/.*\.so$')" -gt 0 ]; then arm64=$((arm64 + 1)); fi
+  if [ "$(printf '%s\n' "$methods" | grep -cv '^stor$')" -gt 0 ]; then
     echo "FAIL $name: sıkıştırılmış kütüphane var"; fail=1
   elif "$zipalign" -c -P 16 4 "$apk" >/dev/null 2>&1; then
     echo "PASS $name ($(printf '%s\n' "$methods" | wc -l | tr -d ' ') .so)"
