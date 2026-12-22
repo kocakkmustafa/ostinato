@@ -117,6 +117,26 @@
       "tr": "Ayna açık · vuruş yapan elini izle."
     },
     {
+      "id": "mirrorRehearsalFretting",
+      "en": "Before you play, you can open the camera mirror for {v0} seconds, try 1-2-3-4 slowly and watch your fretting hand: unused fingertips stay close to the strings. The camera asks for permission when you open it. The mirror gives no hint and no score. The image is processed on this device.",
+      "tr": "Çalmadan önce kamera aynasını {v0} saniye açıp 1-2-3-4’ü yavaşça deneyerek perdeye basan elini izleyebilirsin: kullanmadığın parmak uçları tellere yakın kalır. Kamera, aynayı açtığında izin ister. Ayna ipucu da puan da vermez. Görüntü bu cihazda işlenir."
+    },
+    {
+      "id": "mirrorRehearsalLiveFretting",
+      "en": "Mirror on · watch your fretting hand.",
+      "tr": "Ayna açık · perdeye basan elini izle."
+    },
+    {
+      "id": "mirrorRehearsalPlucking",
+      "en": "Before you play, you can open the camera mirror for {v0} seconds and watch your plucking hand: the thumb rests on its bass string before it plucks, and the hand stays still. The camera asks for permission when you open it. The mirror gives no hint and no score. The image is processed on this device.",
+      "tr": "Çalmadan önce kamera aynasını {v0} saniye açıp telleri çeken elini izleyebilirsin: başparmak, çekmeden önce bas teline yerleşir; el yerinde kalır. Kamera, aynayı açtığında izin ister. Ayna ipucu da puan da vermez. Görüntü bu cihazda işlenir."
+    },
+    {
+      "id": "mirrorRehearsalLivePlucking",
+      "en": "Mirror on · watch your plucking hand.",
+      "tr": "Ayna açık · telleri çeken elini izle."
+    },
+    {
       "id": "mirrorRehearsalTimeUp",
       "en": "Time is up. Go back and start your practice.",
       "tr": "Süre doldu. Geri dön ve çalışmana başla."

@@ -364,12 +364,14 @@ void main() {
     resetCameraSessionForTesting();
   });
 
-  test('the release flag is closed and no lesson was added', () {
+  test('the release flag is closed; exactly these five lessons', () {
     expect(ostinatoCameraLessonsOpen, isFalse);
     expect(v1MirrorRehearsals.keys, [
       'gtr-s1-m03-07',
       'gtr-s2-m06-01',
       'gtr-s2-m06-02',
+      'gtr-s2-m08-05',
+      'gtr-s3-m12-01',
     ]);
   });
 

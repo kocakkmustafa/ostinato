@@ -30,10 +30,16 @@ const Map<String, CameraLesson> v1CameraLessons = {
 };
 
 /// What a measured lesson's optional mirror rehearsal asks the learner to
-/// watch. Wave 3 adds its own values; nothing is declared before it is used.
+/// watch.
 enum MirrorFocus {
   /// The strumming hand: loose, always moving down and up.
   strummingHand,
+
+  /// The fretting hand: unused fingers stay close to the strings.
+  frettingHand,
+
+  /// The plucking hand: the thumb is ready on its bass string.
+  pluckingHand,
 }
 
 /// A measured (microphone) lesson's mirror rehearsal: how long the mirror
@@ -47,4 +53,6 @@ const Map<String, MirrorRehearsal> v1MirrorRehearsals = {
   'gtr-s1-m03-07': (holdSeconds: 30, focus: MirrorFocus.strummingHand),
   'gtr-s2-m06-01': (holdSeconds: 30, focus: MirrorFocus.strummingHand),
   'gtr-s2-m06-02': (holdSeconds: 30, focus: MirrorFocus.strummingHand),
+  'gtr-s2-m08-05': (holdSeconds: 30, focus: MirrorFocus.frettingHand),
+  'gtr-s3-m12-01': (holdSeconds: 30, focus: MirrorFocus.pluckingHand),
 };

@@ -1,5 +1,5 @@
-// OST-074 camera step A, wave 2: a mirror rehearsal card on the practice
-// screen of the three strumming lessons. The release flag
+// OST-074 camera step A: a mirror rehearsal card on the practice screen of
+// the three strumming lessons and (O2-076) of m08-05 and m12-01. The release flag
 // `ostinatoCameraLessonsOpen` stays false; these tests inject
 // `cameraLessonsOpen: true` with a scripted mirror camera, so the claim is
 // "the path works end to end", never "the camera works".
@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
+import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
@@ -25,6 +26,7 @@ import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
 import 'package:ostinato/app/practice/camera/mirror_hold_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
+import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
@@ -37,10 +39,14 @@ import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import 'support/fake_practice_audio_port.dart';
+import 'support/l10n_union.dart';
 import 'support/practice_host.dart';
 import 'support/ux_05f_rig.dart';
 
-const _lessons = ['gtr-s1-m03-07', 'gtr-s2-m06-01', 'gtr-s2-m06-02'];
+const _strumming = ['gtr-s1-m03-07', 'gtr-s2-m06-01', 'gtr-s2-m06-02'];
+const _fretting = 'gtr-s2-m08-05';
+const _plucking = 'gtr-s3-m12-01';
+const _lessons = [..._strumming, _fretting, _plucking];
 const _notInMap = 'gtr-s1-m02-02';
 
 const _intro =
@@ -49,6 +55,26 @@ const _intro =
     'The camera asks for permission when you open it. The mirror gives no '
     'hint and no score. The image is processed on this device.';
 const _live = 'Mirror on · watch your strumming hand.';
+const _introTail =
+    ' The camera asks for permission when you open it. The mirror gives no '
+    'hint and no score. The image is processed on this device.';
+const _introFretting =
+    'Before you play, you can open the camera mirror for 30 seconds, try '
+    '1-2-3-4 slowly and watch your fretting hand: unused fingertips stay '
+    'close to the strings.$_introTail';
+const _introPlucking =
+    'Before you play, you can open the camera mirror for 30 seconds and '
+    'watch your plucking hand: the thumb rests on its bass string before it '
+    'plucks, and the hand stays still.$_introTail';
+const _liveFretting = 'Mirror on · watch your fretting hand.';
+const _livePlucking = 'Mirror on · watch your plucking hand.';
+
+/// Each lesson's own card text and live line.
+(String, String) _words(String id) => switch (id) {
+  _fretting => (_introFretting, _liveFretting),
+  _plucking => (_introPlucking, _livePlucking),
+  _ => (_intro, _live),
+};
 
 V1Lesson _lesson(String id) => V1Lesson.fromJson(
   jsonDecode(File('content/v1/gtr/$id.json').readAsStringSync()),
@@ -229,7 +255,7 @@ void main() {
         await tester.pump();
         expect(_card, findsOneWidget);
         expect(find.text('Camera mirror'), findsOneWidget);
-        expect(find.text(_intro), findsOneWidget);
+        expect(find.text(_words(id).$1), findsOneWidget);
         expect(find.text('Open the mirror'), findsOneWidget);
         expect(_button, findsOneWidget);
         final play = tester.widget<FilledButton>(_play);
@@ -278,6 +304,29 @@ void main() {
           await dispose05f(tester, rig);
         },
       );
+    }
+  });
+
+  group('3b. every lesson: own live line, back to the practice', () {
+    for (final id in _lessons) {
+      testWidgets(id, (tester) async {
+        _tall(tester);
+        final mirror = _ScriptMirror();
+        await tester.pumpWidget(screen(id, open: true, mirror: mirror));
+        await tester.pump();
+        await tester.tap(_button);
+        await tester.pumpAndSettle();
+        expect(find.text('30 s left'), findsOneWidget);
+        expect(find.text(_words(id).$2), findsOneWidget);
+        expect(find.textContaining('checklist'), findsNothing);
+        expect(rig.channel.attemptId, isNull, reason: 'no microphone');
+        await tester.tap(find.byKey(const Key('mirror-hold-back')));
+        await tester.pumpAndSettle();
+        expect((mirror.opens, mirror.closes), (1, 1));
+        expect((progress.records, finished), (0, 0));
+        expect(tester.widget<FilledButton>(_play).onPressed, isNotNull);
+        await dispose05f(tester, rig);
+      });
     }
   });
 
@@ -700,23 +749,59 @@ void main() {
     });
   });
 
+  test('which mapped lessons reach the practice screen', () async {
+    final gtr = await V1CourseCatalog.load();
+    // The card lives on the practice screen, which only measured lessons open.
+    // m06-01 is a self-check lesson, so its card is not reachable yet.
+    expect(
+      {for (final id in _lessons) id: gtr.lesson(id)!.availability},
+      {
+        'gtr-s1-m03-07': V1LessonAvailability.measured,
+        'gtr-s2-m06-01': V1LessonAvailability.selfCheck,
+        'gtr-s2-m06-02': V1LessonAvailability.measured,
+        _fretting: V1LessonAvailability.measured,
+        _plucking: V1LessonAvailability.measured,
+      },
+    );
+  });
+
   group('10. catalogs', () {
-    test('the two new sentences exist in all 14 catalogs, {v0} intact', () {
-      final slot = _intro.replaceFirst('30', '{v0}');
-      final intro = appMessageIds.entries.firstWhere((e) => e.key.$1 == slot);
-      final live = appMessageIds.entries.firstWhere((e) => e.key.$1 == _live);
-      for (final tag in const [
-        'ar', 'de', 'en', 'es-419', 'fr', 'hi', 'id', //
-        'it', 'ja', 'ko', 'pl', 'pt-BR', 'tr', 'zh-Hans',
-      ]) {
-        final messages =
-            (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
-                    as Map<String, dynamic>)['messages']
-                as Map<String, dynamic>;
-        expect(messages[intro.value], contains('{v0}'), reason: tag);
-        expect(messages[live.value], isNotEmpty, reason: tag);
+    // O2-076: the camera mirror is offered there, so the lesson no longer says
+    // that the camera is not used.
+    test('m08-05 does not deny the camera, in 14 languages', () {
+      final line = _lesson(_fretting).explanation[2].en;
+      expect(
+        line,
+        'Use a mirror to see the fretting hand from the side. You check '
+        'yourself.',
+      );
+      final id = appMessageIds.entries.firstWhere((e) => e.key.$1 == line);
+      for (final tag in supportedLanguageTags) {
+        final messages = l10nMessages(tag);
+        expect(messages[id.value], isNotEmpty, reason: tag);
+        expect(messages.containsKey('421a0f88deb25147'), isFalse, reason: tag);
       }
-      expect(CameraLessonCopy.all, contains(intro.key));
     });
+
+    for (final lesson in [_strumming.first, _fretting, _plucking])
+      test('$lesson: both sentences in all 14 catalogs, {v0} intact', () {
+        final slot = _words(lesson).$1.replaceFirst('30', '{v0}');
+        final intro = appMessageIds.entries.firstWhere((e) => e.key.$1 == slot);
+        final live = appMessageIds.entries.firstWhere(
+          (e) => e.key.$1 == _words(lesson).$2,
+        );
+        for (final tag in const [
+          'ar', 'de', 'en', 'es-419', 'fr', 'hi', 'id', //
+          'it', 'ja', 'ko', 'pl', 'pt-BR', 'tr', 'zh-Hans',
+        ]) {
+          final messages =
+              (jsonDecode(File('assets/l10n/$tag.json').readAsStringSync())
+                      as Map<String, dynamic>)['messages']
+                  as Map<String, dynamic>;
+          expect(messages[intro.value], contains('{v0}'), reason: tag);
+          expect(messages[live.value], isNotEmpty, reason: tag);
+        }
+        expect(CameraLessonCopy.all, contains(intro.key));
+      });
   });
 }
