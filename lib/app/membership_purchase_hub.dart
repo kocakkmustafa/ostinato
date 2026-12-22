@@ -139,10 +139,9 @@ class MembershipPurchaseHub {
       );
       // The server verified a purchase or restore: whatever the membership
       // cache remembered is out of date, so the next read asks the server.
-      if (result != null) {
-        account.invalidateMembershipCache();
-        if (_restoreRequiredFor == userId) _restoreRequiredFor = null;
-      }
+      if (result != null) account.invalidateMembershipCache();
+      // Any answer, also "it has ended", settles the request.
+      if (_restoreRequiredFor == userId) _restoreRequiredFor = null;
       _emit(MembershipPurchaseOutcome(update, verified: result));
     } on MotionPurchaseAccountConflict {
       // OST-189: the purchase belongs to another account. Not a generic

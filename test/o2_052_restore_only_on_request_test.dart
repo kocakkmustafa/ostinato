@@ -96,16 +96,17 @@ class _Store implements PurchaseAdapter {
 class _Server implements ServerAdapter {
   final asked = <bool?>[];
   bool conflict = false;
+  bool ended = false;
 
   @override
   Future<EntitlementStatus?> verify(StorePurchaseEvidence evidence) async {
     asked.add(evidence.restoreRequested);
     if (conflict) throw const MotionPurchaseAccountConflict();
-    if (evidence.restoreRequested == false) {
+    if (evidence.restoreRequested == false && !ended) {
       throw const MotionPurchaseRestoreRequired();
     }
     return EntitlementStatus(
-      state: PurchaseState.entitled,
+      state: ended ? PurchaseState.notEntitled : PurchaseState.entitled,
       userId: _userId,
       appId: 'ostinato',
       productId: evidence.productId,
@@ -281,6 +282,19 @@ void main() {
       await deliver(_event(StorePurchaseKind.restored));
       expect(hub.restoreRequired, isFalse);
     });
+
+    test(
+      'a right that ended meanwhile is finished and asks for nothing',
+      () async {
+        await deliver(_event(StorePurchaseKind.purchased));
+        expect(store.completed, isEmpty);
+        server.ended = true;
+        await deliver(_event(StorePurchaseKind.purchased));
+        expect(store.completed, ['local-1']);
+        expect(hub.restoreRequired, isFalse);
+        expect(seen.last.verified, isNull);
+      },
+    );
 
     test('a purchase of another living account ends the request', () async {
       await deliver(_event(StorePurchaseKind.purchased));
