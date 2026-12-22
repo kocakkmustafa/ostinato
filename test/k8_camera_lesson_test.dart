@@ -11,7 +11,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart'
     show motionCameraCoachingAvailable;
-import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_hand.dart';
@@ -90,9 +89,27 @@ final class _ScriptSource implements PoseSource {
   Future<void> stop() async => stops++;
 
   /// One frame 100 ms after the previous; `null` = nobody visible.
-  void push(double? tiltDeg) {
+  void push(double? tiltDeg, {double visibility = 0.95, double hipX = 0.9}) {
     _tUs += 100000;
-    _frames.add(PoseFrame(tUs: _tUs, trunkTiltDeg: tiltDeg));
+    _frames.add(
+      PoseFrame(
+        tUs: _tUs,
+        trunkTiltDeg: tiltDeg,
+        torso: TorsoView(
+          minVisibility: visibility,
+          hipX: hipX,
+          hipY: 0.7,
+          length: 0.4,
+        ),
+      ),
+    );
+  }
+
+  /// The same frame for [seconds], 10 a second.
+  void hold(double? tiltDeg, double seconds) {
+    for (var i = 0; i < (seconds * 10).round(); i++) {
+      push(tiltDeg);
+    }
   }
 
   void emit(SurfaceState s) => _status.add(s);
@@ -126,11 +143,6 @@ List<String> _watchCameraChannels() {
   }
   return calls;
 }
-
-String _fill(String text, Map<String, Object> values) => values.entries.fold(
-  text,
-  (s, e) => s.replaceAll('{${e.key}}', '${e.value}'),
-);
 
 /// Camera lessons in the guitar course: the sitting lesson has the hint;
 /// the hand lesson has no teacher data, so it gets the mirror (no hint;
@@ -254,24 +266,16 @@ void main() {
       );
     });
 
-    test('the hint\'s English is the golden observation, slot for slot', () {
-      final cue = ObservationCue(
-        templateId: guitar.cueTemplateId,
-        teacherCount: guitar.teacherCount,
-        sourceClass: guitar.sourceClass,
-        thresholdDeg: guitar.cueThresholdDeg,
-        measuredDeg: 21.4,
-      );
-      return CueTextResolver.load().then((golden) {
-        expect(
-          _fill(CameraLessonCopy.hintTrunk.$1, {
-            'v0': cue.teacherCount,
-            'v1': cue.thresholdDeg.toStringAsFixed(0),
-            'v2': cue.measuredDeg.toStringAsFixed(0),
-          }),
-          golden.resolve(cue), // the first variant
-        );
-      });
+    // Until O2-077 this pinned the observation about the recorded teachers; the
+    // hint now compares with the learner's own position, so it has no number.
+    test('the hint is the one sentence, without a number or a verdict', () {
+      expect(CameraLessonCopy.hintSitUp, (
+        'Try to sit up a little.',
+        'Biraz doğrulmayı dene.',
+      ));
+      for (final c in CameraLessonCopy.all) {
+        expect(c.$1, isNot(contains('teachers we recorded')));
+      }
     });
 
     testWidgets('course list: chips say camera hint and camera mirror', (
@@ -346,52 +350,123 @@ void main() {
       expect(find.text(CameraLessonCopy.mirrorIntro.$1), findsOneWidget);
     });
 
-    testWidgets('in the teachers\' range: quiet, no hint', (tester) async {
-      final source = _ScriptSource();
-      await tester.pumpWidget(hold(source));
-      await tester.pumpAndSettle();
-      expect(find.text(CameraLessonCopy.starting.$1), findsOneWidget);
-      for (final deg in [2.0, 3.5, 5.0, 9.0, 12.0]) {
-        source.push(deg);
-        await tester.pump();
-      }
-      expect(find.text(CameraLessonCopy.watching.$1), findsOneWidget);
-      expect(find.byKey(const Key('camera-hold-hint')), findsNothing);
-    });
+    final hint = find.byKey(const Key('camera-hold-hint'));
 
-    testWidgets('a sustained lean gives one hint, then the cooldown holds', (
+    testWidgets('first the own position is taken, then it is quiet', (
       tester,
     ) async {
       final source = _ScriptSource();
       await tester.pumpWidget(hold(source));
       await tester.pumpAndSettle();
-      // Two frames past the threshold are not a hint yet (3 in a row).
-      source
-        ..push(20)
-        ..push(20);
-      await tester.pump();
-      expect(find.byKey(const Key('camera-hold-hint')), findsNothing);
-      source.push(20);
-      await tester.pump();
-      final hint = _fill(CameraLessonCopy.hintTrunk.$1, {
-        'v0': 7,
-        'v1': 14,
-        'v2': 20,
-      });
-      expect(find.text(hint), findsOneWidget);
-      expect(find.text(CameraLessonCopy.watching.$1), findsNothing);
-      expect(find.textContaining('%'), findsNothing, reason: 'no score');
-
-      // Back in range: the hint goes quiet.
+      expect(find.text(CameraLessonCopy.starting.$1), findsOneWidget);
       source.push(3);
       await tester.pump();
-      expect(find.byKey(const Key('camera-hold-hint')), findsNothing);
-      // Another sustained lean within 30 s: still quiet (cooldown).
-      for (var i = 0; i < 5; i++) {
-        source.push(22);
+      expect(find.text(CameraLessonCopy.takingReference.$1), findsOneWidget);
+      source.hold(3, 3);
+      await tester.pump();
+      expect(find.text(CameraLessonCopy.watching.$1), findsOneWidget);
+      for (final deg in [2.0, 3.5, 5.0, 9.0, 12.0]) {
+        source.hold(deg, 3);
+        await tester.pump();
+      }
+      expect(find.text(CameraLessonCopy.watching.$1), findsOneWidget);
+      expect(hint, findsNothing);
+    });
+
+    testWidgets('a 2 s lean gives one hint; it is not repeated', (
+      tester,
+    ) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(hold(source));
+      await tester.pumpAndSettle();
+      source
+        ..hold(3, 3.1)
+        ..hold(20, 2);
+      await tester.pump();
+      expect(hint, findsNothing);
+      source.push(20);
+      await tester.pump();
+      expect(hint, findsOneWidget);
+      expect(find.text(CameraLessonCopy.hintSitUp.$1), findsOneWidget);
+      expect(find.byKey(const Key('camera-hold-status')), findsNothing);
+      expect(find.textContaining('%'), findsNothing, reason: 'no score');
+      expect(find.textContaining('°'), findsNothing, reason: 'no number');
+
+      // Out of view: the hint goes at once and does not come back.
+      source.push(null);
+      await tester.pump();
+      expect(hint, findsNothing);
+      expect(find.text(CameraLessonCopy.notVisible.$1), findsOneWidget);
+      source.hold(20, 10);
+      await tester.pump();
+      expect(hint, findsNothing);
+      expect(find.text(CameraLessonCopy.quietAfterHint.$1), findsOneWidget);
+      expect(find.text(CameraLessonCopy.watching.$1), findsNothing);
+      // Back upright, then a new lean: that is a new hint.
+      source
+        ..push(3)
+        ..hold(20, 2.1);
+      await tester.pump();
+      expect(hint, findsOneWidget);
+    });
+
+    testWidgets('a torso that is not clear: no hint, says what to do', (
+      tester,
+    ) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(hold(source));
+      await tester.pumpAndSettle();
+      source.hold(3, 3.1);
+      for (var i = 0; i < 50; i++) {
+        source.push(25, visibility: 0.79);
       }
       await tester.pump();
-      expect(find.byKey(const Key('camera-hold-hint')), findsNothing);
+      expect(hint, findsNothing);
+      expect(find.text(CameraLessonCopy.notVisible.$1), findsOneWidget);
+    });
+
+    testWidgets('the phone moved: no hint, the position is taken anew', (
+      tester,
+    ) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(hold(source));
+      await tester.pumpAndSettle();
+      source.hold(3, 3.1);
+      for (var i = 0; i < 10; i++) {
+        source.push(25, hipX: 1.1);
+      }
+      await tester.pump();
+      expect(hint, findsNothing);
+      expect(find.text(CameraLessonCopy.takingReference.$1), findsOneWidget);
+    });
+
+    testWidgets('no frames for a second: the hint goes', (tester) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(hold(source));
+      await tester.pumpAndSettle();
+      source
+        ..hold(3, 3.1)
+        ..hold(20, 2.1);
+      await tester.pump(const Duration(seconds: 1));
+      expect(hint, findsOneWidget, reason: 'frames came in this second');
+      await tester.pump(const Duration(seconds: 1));
+      expect(hint, findsNothing);
+      expect(find.text(CameraLessonCopy.quietAfterHint.$1), findsOneWidget);
+    });
+
+    testWidgets('a camera interruption clears the hint', (tester) async {
+      final source = _ScriptSource();
+      await tester.pumpWidget(hold(source));
+      await tester.pumpAndSettle();
+      source
+        ..hold(3, 3.1)
+        ..hold(20, 2.1);
+      await tester.pump();
+      expect(hint, findsOneWidget);
+      source.emit(const CameraUnavailable('interrupted'));
+      await tester.pump();
+      expect(hint, findsNothing);
+      expect(find.text(CameraLessonCopy.unavailable.$1), findsOneWidget);
     });
 
     testWidgets('nobody visible: says so, no hint, no verdict', (tester) async {

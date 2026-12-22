@@ -27,11 +27,12 @@ Future<PostureContract> loadGuitarPostureContract() async =>
     );
 
 /// K8: hold a position for [holdSeconds] while the camera watches the
-/// trunk tilt. The chain is the live screen's (PoseSource →
-/// PostureEvaluator → SurfaceState): inside the teachers' range it stays
-/// quiet; a sustained lean past the cue threshold gives one observation,
-/// then the evaluator's cooldown. No score; only the counts are saved, no frame kept:
-/// the lesson's checklist decides completion.
+/// trunk tilt. The hint is [LeanHintRule]'s (O2-077): the learner's own first
+/// comfortable position is the reference, a clear and lasting lean from it
+/// gives one hint, and anything uncertain gives none. [PostureEvaluator] only
+/// counts frames for the summary; its cue is not used here. No score; only
+/// the counts are saved, no frame kept: the lesson's checklist decides
+/// completion.
 class CameraHoldScreen extends StatefulWidget {
   const CameraHoldScreen({
     super.key,
@@ -64,6 +65,7 @@ class CameraHoldScreen extends StatefulWidget {
 
 class _CameraHoldScreenState extends State<CameraHoldScreen> {
   late final PoseSource _source = widget.source ?? CameraPoseSource();
+  final LeanHintRule _rule = LeanHintRule();
   PostureEvaluator? _evaluator;
   StreamSubscription<SurfaceState>? _statusSub;
   StreamSubscription<PoseFrame>? _frameSub;
@@ -71,9 +73,10 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
   bool _retired = false;
 
   SurfaceState _state = const Starting();
-  ObservationCue? _cue;
+  LeanPhase _phase = LeanPhase.takingReference;
   late int _left = widget.holdSeconds;
   Timer? _timer;
+  bool _frameSinceTick = false;
   int _sampleCount = 0;
   int _outCount = 0;
   final List<double> _hist = <double>[];
@@ -100,14 +103,19 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
       if (source is CameraPoseSource && !source.canObserveStatus) return;
       setState(() {
         _state = s;
-        _cue = null;
+        _rule.restart();
+        _phase = LeanPhase.takingReference;
       });
     });
     _frameSub = _source.frames.listen((f) {
       if (!mounted || _retired || _left == 0) return;
       final source = _source;
       if (source is CameraPoseSource && !source.canObserveFrames) return;
-      final s = _evaluator!.evaluate(f);
+      final phase = _rule.add(f);
+      // What the rule does not see clearly is not counted either.
+      final s = phase == LeanPhase.hidden
+          ? const NoPersonVisible()
+          : _evaluator!.evaluate(f);
       if (s is Measuring) {
         _sampleCount++;
         if (!s.inBand) _outCount++;
@@ -116,13 +124,9 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
       }
       setState(() {
         _state = s;
+        _phase = phase;
+        _frameSinceTick = true;
         _timer ??= Timer.periodic(const Duration(seconds: 1), _tick);
-        if (s is Measuring && s.cue != null) {
-          _cue = s.cue;
-        } else if (s is! Measuring || s.inBand) {
-          // Inside the range (or not visible) the hint goes quiet.
-          _cue = null;
-        }
       });
     });
     observeCameraWork(_source.start());
@@ -132,7 +136,12 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
     if (!mounted) return;
     setState(() {
       _left = (_left - 1).clamp(0, widget.holdSeconds);
-      if (_left == 0) _cue = null;
+      // No picture for a second: the hint may no longer be true. The rule
+      // sees the gap itself when frames come back.
+      if (!_frameSinceTick && _phase == LeanPhase.hint) {
+        _phase = LeanPhase.quietAfterHint;
+      }
+      _frameSinceTick = false;
     });
     if (_left == 0) {
       t.cancel();
@@ -179,6 +188,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
     final body = hankenText(size: OstinatoType.body, height: 1.45);
+    final hint = _phase == LeanPhase.hint;
     return Scaffold(
       backgroundColor: palette.surface,
       body: SafeArea(
@@ -225,32 +235,22 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
               ),
             ),
             const SizedBox(height: OstinatoSpace.md),
-            // A hint replaces the status line ("no hint so far").
-            if (_left > 0 && _cue == null)
+            // The hint replaces the status line.
+            if (_left > 0 && !hint)
               GlassCard(
                 key: const Key('camera-hold-status'),
                 padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
                 child: Text(_statusText(context), style: body),
               ),
-            if (_cue case final cue? when _left > 0) ...[
-              const SizedBox(height: OstinatoSpace.md),
+            if (_left > 0 && hint)
               GlassCard(
                 key: const Key('camera-hold-hint'),
                 padding: const EdgeInsets.all(OstinatoSpace.mdPlus),
                 child: Text(
-                  uiText(
-                    context,
-                    CameraLessonCopy.hintTrunk,
-                    values: {
-                      'v0': cue.teacherCount,
-                      'v1': cue.thresholdDeg.toStringAsFixed(0),
-                      'v2': cue.measuredDeg.toStringAsFixed(0),
-                    },
-                  ),
+                  uiText(context, CameraLessonCopy.hintSitUp),
                   style: body,
                 ),
               ),
-            ],
             if (_state is PermissionDeniedPermanent) ...[
               const SizedBox(height: OstinatoSpace.md),
               OutlinedButton(
@@ -272,7 +272,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
   }
 
   String _statusText(BuildContext context) =>
-      uiText(context, cameraHoldStatusCopy(_state));
+      uiText(context, cameraHoldStatusCopy(_state, _phase));
 }
 
 /// Opens [CameraHoldScreen]; the lesson screen's entry point.
@@ -295,11 +295,19 @@ Future<void> openCameraHold(
   ),
 );
 
-/// The status line for a camera state.
-UiCopy cameraHoldStatusCopy(SurfaceState state) => switch (state) {
+/// The status line for a camera state; while it measures, the rule's.
+UiCopy cameraHoldStatusCopy(
+  SurfaceState state, [
+  LeanPhase phase = LeanPhase.watching,
+]) => switch (state) {
   Starting() => CameraLessonCopy.starting,
   PermissionDenied() => CameraLessonCopy.denied,
   CameraUnavailable() || SetupFailed() => CameraLessonCopy.unavailable,
   NoPersonVisible() => CameraLessonCopy.notVisible,
-  Measuring() => CameraLessonCopy.watching,
+  Measuring() => switch (phase) {
+    LeanPhase.takingReference => CameraLessonCopy.takingReference,
+    LeanPhase.quietAfterHint => CameraLessonCopy.quietAfterHint,
+    LeanPhase.hidden => CameraLessonCopy.notVisible,
+    LeanPhase.watching || LeanPhase.hint => CameraLessonCopy.watching,
+  },
 };

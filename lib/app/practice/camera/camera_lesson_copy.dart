@@ -27,12 +27,22 @@ abstract final class CameraLessonCopy {
     'Kamera açık · şimdilik ipucu yok',
   );
 
-  /// The golden observation (`OBS_TRUNK_OUTSIDE_RANGE`, first variant) with
-  /// its slots as {v0} teachers, {v1} threshold and {v2} measured degrees;
-  /// test/camera_lesson_test.dart keeps the English identical to the golden.
-  static const UiCopy hintTrunk = (
-    'None of the {v0} guitar teachers we recorded leaned more than {v1}° from upright. You are at {v2}° right now.',
-    'Kaydettiğimiz {v0} gitar eğitmeninin hiçbiri dik duruştan {v1}°’den fazla eğilmedi. Şu an {v2}°’desin.',
+  /// While the learner's own first position is taken as the reference.
+  static const UiCopy takingReference = (
+    'Sit comfortably and stay still for a moment. The camera compares later positions with this one.',
+    'Rahatça otur ve bir an kıpırdama. Kamera sonraki duruşlarını bununla karşılaştırır.',
+  );
+
+  /// The one hint: no number, no comparison with other people (O2-077).
+  static const UiCopy hintSitUp = (
+    'Try to sit up a little.',
+    'Biraz doğrulmayı dene.',
+  );
+
+  /// The status once a hint was given: [watching] would no longer be true.
+  static const UiCopy quietAfterHint = (
+    'Camera on · quiet again after the hint',
+    'Kamera açık · ipucundan sonra yine sessiz',
   );
   static const UiCopy timeLeft = ('{v0} s left', '{v0} sn kaldı');
   static const UiCopy timeUp = (
@@ -122,7 +132,9 @@ abstract final class CameraLessonCopy {
     starting,
     notVisible,
     watching,
-    hintTrunk,
+    takingReference,
+    hintSitUp,
+    quietAfterHint,
     timeLeft,
     timeUp,
     denied,

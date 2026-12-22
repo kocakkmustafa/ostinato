@@ -42,9 +42,19 @@
       "tr": "Kamera açık · şimdilik ipucu yok"
     },
     {
-      "id": "Tidak satu pun dari {v0} guru gitar yang kami rekam condong lebih dari {v1}° dari posisi tegak. Kamu sekarang di {v2}°.",
-      "en": "None of the {v0} guitar teachers we recorded leaned more than {v1}° from upright. You are at {v2}° right now.",
-      "tr": "Kaydettiğimiz {v0} gitar eğitmeninin hiçbiri dik duruştan {v1}°’den fazla eğilmedi. Şu an {v2}°’desin."
+      "id": "Coba duduk sedikit lebih tegak.",
+      "en": "Try to sit up a little.",
+      "tr": "Biraz doğrulmayı dene."
+    },
+    {
+      "id": "Duduklah dengan nyaman dan diam sebentar. Kamera membandingkan posisi berikutnya dengan posisi ini.",
+      "en": "Sit comfortably and stay still for a moment. The camera compares later positions with this one.",
+      "tr": "Rahatça otur ve bir an kıpırdama. Kamera sonraki duruşlarını bununla karşılaştırır."
+    },
+    {
+      "id": "Kamera aktif · kembali diam setelah petunjuk",
+      "en": "Camera on · quiet again after the hint",
+      "tr": "Kamera açık · ipucundan sonra yine sessiz"
     },
     {
       "id": "Sisa {v0} dtk",

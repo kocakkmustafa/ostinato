@@ -59,7 +59,18 @@ final class _ScriptSource implements PoseSource {
   Future<void> stop() async => stops++;
   void push(double? tiltDeg) {
     _tUs += 100000;
-    _frames.add(PoseFrame(tUs: _tUs, trunkTiltDeg: tiltDeg));
+    _frames.add(
+      PoseFrame(
+        tUs: _tUs,
+        trunkTiltDeg: tiltDeg,
+        torso: const TorsoView(
+          minVisibility: 0.95,
+          hipX: 0.9,
+          hipY: 0.7,
+          length: 0.4,
+        ),
+      ),
+    );
   }
 }
 
