@@ -1,12 +1,15 @@
 //! Kayıt başına tam sıralı "en büyük kazanır" birleştirme (LWW + silme nesli).
 //!
-//! Sıra anahtarı: `(nesil, updated_at, cihaz, silindi, yük)`. Bu tam bir
+//! Sıra anahtarı: `(nesil, silindi, updated_at, cihaz, yük)`. Bu tam bir
 //! sıra olduğundan birleştirme = `max`: değişmeli, birleşmeli, idempotent.
 //!
-//! Bilinen ödünler (kasıtlı LWW): AYNI nesilde mezardan daha yeni `updated_at`
-//! taşıyan canlı yazma mezarı yener (ilerleme geri gelir). Saat kayması riski:
-//! aynı nesilde ileri tarihli bir yazma kalıcı kazanır; üst nesil ise geri
-//! saatle de kazanır (nesil saatten önce gelir).
+//! Silme kuralı (O2-084): aynı nesilde mezar taşı her canlı yazmayı yener; saat
+//! ve cihaz kimliği bunu değiştiremez. Silinen kayıt yalnız AÇIK yeniden
+//! başlamayla döner: çağıran, mezarın neslinin bir fazlasıyla canlı kayıt yazar.
+//! Aynı nesille yazılan yeniden başlama kaybeder.
+//!
+//! Bilinen ödün (kasıtlı LWW): aynı nesildeki iki CANLI yazmadan ileri tarihli
+//! olan kazanır; saat kayması burada hâlâ etkilidir.
 
 use std::collections::BTreeMap;
 
@@ -32,7 +35,8 @@ pub struct Payload {
 pub struct Entry {
     pub course_id: String,
     pub lesson_id: String,
-    /// Silme nesli: her silme nesli artırır; eski nesil yazması kaybeder.
+    /// Silme nesli: her silme ve her açık yeniden başlama bir artırır; sıradan
+    /// yazma artırmaz. Eski nesil yazması kaybeder.
     pub generation: u64,
     /// Son değişiklik, UTC milisaniye.
     pub updated_at: i64,
@@ -43,12 +47,12 @@ pub struct Entry {
 }
 
 impl Entry {
-    fn rank(&self) -> (u64, i64, &str, bool, &Payload) {
+    fn rank(&self) -> (u64, bool, i64, &str, &Payload) {
         (
             self.generation,
+            self.deleted,
             self.updated_at,
             self.device_id.as_str(),
-            self.deleted,
             &self.payload,
         )
     }
@@ -304,13 +308,12 @@ mod tests {
     }
 
     #[test]
-    fn ayni_nesilde_daha_yeni_canli_yazma_mezari_yener() {
+    fn ayni_nesilde_daha_yeni_canli_yazma_mezari_yenemez() {
         let t = ledger("a", vec![tomb("k", "l", 1, 10, "d1")]);
         let w = ledger("a", vec![entry("k", "l", 1, 11, "d2", 3)]);
         for r in [m(&t, &w), m(&w, &t)] {
-            let e = r.get("k", "l").unwrap();
-            assert!(!e.deleted);
-            assert_eq!(e.payload.runs, 3);
+            assert!(r.get("k", "l").unwrap().deleted);
+            assert_eq!(r.live().count(), 0);
         }
     }
 
@@ -327,5 +330,118 @@ mod tests {
         );
         assert_eq!(m(&x, &y), m(&y, &x));
         assert_eq!(m(&x, &y).get("k", "l").unwrap().payload.runs, 2);
+    }
+
+    /// OST-012 silme kuralları. Her satır: olaylar bir cihaz havuzunda; sonuç
+    /// her varış sırasında aynı olmalı. Beklenen: `None` = silinmiş kalır,
+    /// `Some(runs)` = canlı ve bu yükü taşır.
+    #[test]
+    fn silme_kurallari_tablosu() {
+        const NOW: i64 = 1_800_000_000_000;
+        const YEAR: i64 = 365 * 24 * 3600 * 1000;
+        let live = |generation, at, dev, runs| entry("k", "l", generation, at, dev, runs);
+        let dead = |generation, at, dev| tomb("k", "l", generation, at, dev);
+        let table: Vec<(&str, Vec<Entry>, Option<u32>)> = vec![
+            (
+                "ileri saat: eski nesil yazması silmeyi geri almaz",
+                vec![dead(1, NOW, "d1"), live(0, NOW + YEAR, "d2", 5)],
+                None,
+            ),
+            (
+                "ileri saat: aynı nesil yazması silmeyi geri almaz",
+                vec![dead(1, NOW, "d1"), live(1, NOW + YEAR, "d2", 5)],
+                None,
+            ),
+            (
+                "geri saat: silen cihazın saati geride, silme yine kazanır",
+                vec![live(0, NOW, "d2", 5), dead(1, NOW - YEAR, "d1")],
+                None,
+            ),
+            (
+                "geri saat: aynı nesilde de silme kazanır",
+                vec![live(1, NOW, "d2", 5), dead(1, NOW - YEAR, "d1")],
+                None,
+            ),
+            (
+                "aynı nesil, aynı an: cihaz kimliği silmeyi yenemez",
+                vec![dead(1, NOW, "d1"), live(1, NOW, "d2", 5)],
+                None,
+            ),
+            (
+                "iki cihaz aynı nesilde siler, üçüncüsü yazar",
+                vec![
+                    dead(1, NOW, "d1"),
+                    dead(1, NOW + 1, "d2"),
+                    live(1, NOW + 2, "d3", 5),
+                ],
+                None,
+            ),
+            (
+                "aylarca kapalı kalan eski cihaz: tüm eski kayıtları kaybeder",
+                vec![
+                    dead(3, NOW, "d1"),
+                    live(0, NOW + 1, "d2", 5),
+                    live(2, NOW + YEAR, "d2", 9),
+                ],
+                None,
+            ),
+            (
+                "açık yeniden başlama: yeni nesil canlıdır",
+                vec![dead(1, NOW, "d1"), live(2, NOW + 1, "d1", 1)],
+                Some(1),
+            ),
+            (
+                "açık yeniden başlama saati geri cihazda da geçer",
+                vec![dead(1, NOW, "d1"), live(2, NOW - YEAR, "d2", 1)],
+                Some(1),
+            ),
+            (
+                "yeniden başlamadan sonra eski cihaz eski ilerlemeyi getirmez",
+                vec![
+                    dead(1, NOW, "d1"),
+                    live(2, NOW + 1, "d1", 1),
+                    live(0, NOW + YEAR, "d2", 9),
+                    live(1, NOW + YEAR, "d2", 9),
+                ],
+                Some(1),
+            ),
+            (
+                "geç gelen eski silme yeniden başlamayı düşürmez",
+                vec![live(2, NOW, "d1", 1), dead(1, NOW + YEAR, "d2")],
+                Some(1),
+            ),
+            (
+                "yeniden başlamadan sonra ikinci silme yine kalıcıdır",
+                vec![
+                    dead(1, NOW, "d1"),
+                    live(2, NOW + YEAR, "d1", 1),
+                    dead(3, NOW - YEAR, "d2"),
+                ],
+                None,
+            ),
+            (
+                "silme yoksa aynı nesilde yeni yazma kazanır",
+                vec![live(0, NOW, "d2", 1), live(0, NOW + 1, "d1", 2)],
+                Some(2),
+            ),
+        ];
+        for (name, events, expected) in table {
+            for start in 0..events.len() {
+                for reverse in [false, true] {
+                    let mut order = events.clone();
+                    order.rotate_left(start);
+                    if reverse {
+                        order.reverse();
+                    }
+                    let merged = order
+                        .into_iter()
+                        .fold(Ledger::new("a"), |acc, e| m(&acc, &ledger("a", vec![e])));
+                    let got = merged.live().next().map(|e| e.payload.runs);
+                    assert_eq!(got, expected, "{name} (sıra {start}, ters {reverse})");
+                    // Mezar taşı kaybolmaz: silinen ders kayıtsız kalmaz.
+                    assert!(merged.get("k", "l").is_some(), "{name}");
+                }
+            }
+        }
     }
 }
