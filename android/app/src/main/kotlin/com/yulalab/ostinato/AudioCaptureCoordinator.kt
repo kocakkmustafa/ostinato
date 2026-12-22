@@ -1,7 +1,7 @@
 package com.yulalab.ostinato
 
 import java.util.IdentityHashMap
-import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -96,13 +96,20 @@ internal class AudioCaptureCoordinator(
     var closeTimedOut = false
     var closeFailure = false
     var phase = "starting"
-    val pendingBuffer = AtomicBoolean(false)
+    val waitingChunks = AtomicInteger(0)
     val stopReplies = mutableListOf<ReplyGate>()
   }
 
   // Admission to the legacy AudioRecord path and the future output path is
   // serialized by the same process monitor. A per-Activity check is too late.
   private val gate = arbiter?.gate ?: Any()
+
+  companion object {
+    /** Buffers that wait for the main thread; one more is dropped. The practice grid ends on a
+     * hole in the capture clock, so a short stall there may not drop one: at most about 2.7 s. */
+    const val MAX_WAITING_CHUNKS = 32
+  }
+
   private val tombstones = mutableSetOf<String>()
   private val bindings = IdentityHashMap<Any, MutableSet<String>>()
   private var current: Attempt? = null
@@ -251,7 +258,9 @@ internal class AudioCaptureCoordinator(
         val count = port.read(pcm)
         if (count < 0) throw IllegalStateException("capture_read_failed")
         if (count == 0) continue
-        if (!attempt.pendingBuffer.compareAndSet(false, true)) { pcm.fill(0); continue }
+        // This reader is the only one that adds.
+        if (attempt.waitingChunks.get() >= MAX_WAITING_CHUNKS) { pcm.fill(0); continue }
+        attempt.waitingChunks.incrementAndGet()
         val samples = DoubleArray(count) { pcm[it] / 32768.0 }
         val time = System.nanoTime() / 1000 - count.toLong() * 1_000_000 / port.sampleRate
         // Record-only chunks keep their exact legacy shape. A duplex chunk says whether app
@@ -267,7 +276,7 @@ internal class AudioCaptureCoordinator(
         dispatch.main {
           emit(attempt, message)
           samples.fill(0.0)
-          attempt.pendingBuffer.set(false)
+          attempt.waitingChunks.decrementAndGet()
         }
         pcm.fill(0)
       }
