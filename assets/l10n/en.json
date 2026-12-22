@@ -11825,6 +11825,14 @@
 "b99ef11d704969aa":"TAB number",
 "270070c9147dd460":"Note name",
 "d0fbe252c4bbaaa5":"To show the right membership options, Ostinato first needs your birth month and year.",
-"d630199ad147955a":"Enter birth month and year"
+"d630199ad147955a":"Enter birth month and year",
+"f1f02203c4363511":"Update the app to see your saved progress.",
+"a9efaaa53bc6a72f":"Your saved test parts could not be read, so your tests start from the first part. The damaged file stays on this device.",
+"afb3bfd00b7a240c":"Copy your progress",
+"bcfd367a0616d6ce":"Copies your lesson results, self-checks and test parts as readable text (JSON). Paste it where you want to keep it. The copy has no email address, purchase or sound recording. This version cannot load the copy back into the app.",
+"cc62f104a105b87a":"Copy progress",
+"162f0b048402f658":"Progress copied. Paste it where you want to keep it.",
+"e4065c4c279201ee":"There is no saved lesson progress to copy.",
+"33aa8683734f39bd":"Progress could not be copied. Try again."
 }
 }
