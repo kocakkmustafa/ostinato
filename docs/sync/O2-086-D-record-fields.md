@@ -45,7 +45,7 @@ At most one entry per `criteria` (int, from 1); `bpm` in beats per minute; count
 
 | Case | Result |
 |---|---|
-| Reinstall, file lost or damaged | New id. The old id's count comes back with the server record. |
+| Reinstall, file lost or damaged, guest reset | New id. A count that was sent before comes back with the server record. |
 | Backup restored on a second phone (the Android rules do not exclude this file: `backup_rules.xml:12-19`, `data_extraction_rules.xml`, both in `android/app/src/main/res/xml/`; iOS not verified) | Both phones have one id. The larger count wins: a lower limit, never too many. A phone that receives a higher count for its own id than it holds takes a new id for later runs. |
 | Account change | The other folder, the other id. Nothing moves. |
 | Guest work added to an account | The guest id's entries join the map; adding twice changes nothing. Two bases give the larger. Limit: guest work added to two accounts puts the same guest id in both. |
@@ -68,16 +68,19 @@ At most one entry per `criteria` (int, from 1); `bpm` in beats per minute; count
 
 **Rejected.** Sending only `test_pass`: the parts would never add up. Ids in the lesson files: old records hold only indexes, so the order must be pinned anyway.
 
-**Tests.** Phone A passed parts 0 to 3, phone B the other required ones: the test is passed, with the same time on both. Counter-example: a part inserted at index 2 would give the old pass to a task nobody did; the pin test must turn red.
+**Tests.** Phone A passed parts 0 to 3, phone B the other required ones: the test is passed, with the same time on both. A part inserted at index 2 would give the old pass to a task nobody did; the pin test must turn red.
 
 ## 5. Format 2, old files, older apps, export
 - **Format number.** All three files go to `schemaVersion: 2`, each with its first new write. Reading alone rewrites nothing. Times are compared and sent as whole UTC milliseconds.
-- **Deletion generation.** Rows in all three files get `generation` (int, missing = 0, never "the server's current one"). The practice file header gets `"generations": {"<lesson>": {"generation": 2, "deleted": true}}`; rows below that number, or at it when deleted, are not used. O2-085-T1 only writes and reads 0; O2-088 raises it. Without it, a phone that was offline for months could bring a deleted lesson back. Guest work gets the account's current generation, only by the learner's choice; on a deleted lesson that is an explicit restart.
+- **Deletion generation.** Rows in all three files get `generation` (int). The practice file header holds `"generations": {"<lesson>": {"generation": 2, "deleted": true}}`; rows below that number, or at it when deleted, are not used. New rows take the header's number. The first run, check or part after this phone knows of a deletion takes the number + 1 and clears `deleted`: that is the restart, and nothing played after a reset is lost.
+- **Missing generation = not known yet,** as in every file that has never synced. It counts as 0 when the server has no deletion for the lesson. Otherwise the phone neither drops nor sends the rows by itself: it offers them like guest work. Without this, a long offline phone brings a deleted lesson back, or a pass made offline after a reinstall disappears.
+- **Guest work** joins an account only by the learner's choice. It gets the number that is current at that moment (+ 1 on a deleted lesson); a repeated sending keeps it. A guest reset goes on deleting the files, the id included.
+- **O2-085-T1** writes no generation and only keeps one it finds; O2-088 fills it.
 - **Old file (1).** `runs` becomes `runsBase`; versions are null; `bests` is empty; the rest is taken as it is. The rule "no `completedAt` key means the pass was a completion" (P:69-85) is for format 1 **only**. In format 2, on the server and at the bridge a missing key means "not completed"; otherwise a sender that drops empty keys invents a completed lesson (own test).
 - **Older app, newer file.** 1.0.2 and 1.0.3 refuse any other number before they write (`practice_progress_store.dart:151` and `:299`, `test_flow_store.dart:77` on both release branches): the file stays whole. Main since O2-087 shows its "newer version" state and does not write (P:200-202, P:376-377, T:91).
 - **Why not stay at 1 with extra keys.** An older app drops them on its next write. Base 4 + 3 runs becomes a plain 8 after one more run, is read later as base 8, and merges with the server's 3 to 11 instead of 8.
-- **Trap.** `isNewerSchema` means "above 1" for everyone (P:164-165), also for the export (X:117), `ear_weak_points_store.dart:78` and `weekly_goal_store.dart:142`. Give it the highest number each file knows.
-- **Export.** Number 1 and the field list stay; no device id (X:11-13). It reads `toJson()` (X:89), so the total must be put in as `runs`; its rows are read by the format 1 rules. `bests` and versions follow with the display change.
+- **Trap.** `isNewerSchema` means "above 1" for everyone (P:164-165), also for the export (X:117), `lib/app/course/ear_weak_points_store.dart:78` and `lib/app/retention/weekly_goal_store.dart:142`. Give it the highest number each file knows.
+- **Export.** Number 1 and the field list stay; no device id (X:11-13). It reads `toJson()` (X:89), so the total must be put in as `runs` and unused rows left out; its rows are read by the format 1 rules. `bests` and versions follow with the display change.
 
 ## 6. What the learner sees
 - **The format step changes no shown number.** Screens go on reading the old three (`lib/app/stage/path_layer.dart:557-615`, `lib/app/stage/stage_suggestion.dart:17-26`).
@@ -88,7 +91,7 @@ At most one entry per `criteria` (int, from 1); `bpm` in beats per minute; count
 ## 7. What the server record needs (O2-082, O2-083)
 1. Key: owner (from the verified session, never from the request), app, course, lesson. Beside it `generation`, `deleted`, a version number for conflict answers, an order number for "last opened lesson", an operation id: all as in roadmap 5.2.
 2. The payload with its own `format` number: base, map per device id, old highs, `bests`, both passes and the check with version, `parts`, `lastRunAt`; the writing device id and time. No e-mail, purchase, sound or phone model. The server does not merge.
-3. Limits on size and values, at most 64 device ids. The limit is kept by the phone that would add an id (its later runs are not counted), never inside the merge, and no id is folded into the base.
+3. Limits on size and values. A phone adds no new id to a record that already has 64 (its later runs are not counted). Two phones can pass 64 together, so the server refuses only far above it (256). No id is dropped in the merge or folded into the base.
 
 ## 8. Order
 1. **O2-085-T1, format:** sections 1 to 5 in Dart and Rust, no screen. In Rust the old highs need millionths (rounded) instead of thousandths: 84.49 % would turn into 84.5 %, shown as 85 % (`lib/app/stage/path_layer.dart:420`).
