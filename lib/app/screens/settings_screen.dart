@@ -549,16 +549,18 @@ class ProgressResetSettingCard extends StatelessWidget {
     String? accountUserId, {
     Future<Directory> Function()? directoryProvider,
   }) async {
+    // O2-087: the passed test parts are lesson progress too. They go before
+    // the lesson checks: a reset that is cut off must not leave parts from
+    // which a deleted test pass is written again (O2-087-T3).
+    await TestFlowStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).reset();
     await V1PracticeProgressStore(
       accountUserId: accountUserId,
       directoryProvider: directoryProvider,
     ).reset();
     await V1LessonCheckStore(
-      accountUserId: accountUserId,
-      directoryProvider: directoryProvider,
-    ).reset();
-    // O2-087: the passed test parts are lesson progress too.
-    await TestFlowStore(
       accountUserId: accountUserId,
       directoryProvider: directoryProvider,
     ).reset();
