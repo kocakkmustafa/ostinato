@@ -51,6 +51,10 @@
       "en": "Learn each hand alone first. Then play the four bars together with the click at ♩=60. Left hand in eighths: C, G7, C, then G7 for two beats and C3 for two beats. Right hand in quarters: E4 G4 E4 C4 | D4 F4 G4 F4 | E4 C4 E4 G4 | F4 D4, then C4 for two beats.",
       "tr": "Önce her eli ayrı öğren. Sonra dört ölçüyü klikle ♩=60'ta birlikte çal. Sol el sekizliklerle: C, G7, C, sonra iki vuruş G7 ve iki vuruş Do3. Sağ el dörtlüklerle: Mi4 Sol4 Mi4 Do4 | Re4 Fa4 Sol4 Fa4 | Mi4 Do4 Mi4 Sol4 | Fa4 Re4, sonra iki vuruş Do4."
     },
+    "hands": {
+      "right": "4/4: E4 G4 E4 C4 | D4 F4 G4 F4 | E4 C4 E4 G4 | F4 D4 C4:h",
+      "left": "4/4: C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | B2:e G3:e F3:e G3:e B2:e G3:e F3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | B2:e G3:e F3:e G3:e C3:h"
+    },
     "sequence": "4/4: C3/E4:e G3:e E3/G4:e G3:e C3/E4:e G3:e E3/C4:e G3:e | B2/D4:e G3:e F3/F4:e G3:e B2/G4:e G3:e F3/F4:e G3:e | C3/E4:e G3:e E3/C4:e G3:e C3/E4:e G3:e E3/G4:e G3:e | B2/F4:e G3:e F3/D4:e G3:e C3/C4:h",
     "tempo": {
       "open": 60,

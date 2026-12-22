@@ -41,6 +41,9 @@
       "en": "Part 1: answer 8 questions; name the note shown in the bass clef. Part 2: the screen shows four notes in the bass clef. Read each one and play it with the left hand in C position. No click; take your time.",
       "tr": "1. bölüm: 8 soruyu cevapla; fa anahtarında gösterilen notayı adlandır. 2. bölüm: ekran fa anahtarında dört nota gösterir. Her birini oku ve sol elle Do konumunda çal. Klik yok; acele etme."
     },
+    "hands": {
+      "left": "F3 C3 G3 E3"
+    },
     "sequence": "F3 C3 G3 E3",
     "pass": { "levelDefault": true, "minCorrect": 7 },
     "drill": {

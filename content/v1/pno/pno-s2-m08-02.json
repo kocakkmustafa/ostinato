@@ -37,6 +37,10 @@
       "en": "Play the four bars with the click at ♩=60. Bar 1: left hand C3 on beat 1, held through bar 2; right hand E4 F4 G4 on beats 2–4 (3 4 5). Bar 2: right hand F4 E4 D4 E4 (4 3 2 3) over the held C3. Bar 3: left hand G3 on beat 1, held; right hand D4 E4 F4 (2 3 4). Bar 4: left hand C3 on beat 1, held; right hand E4 on beat 2, then C4 for two beats (3 1).",
       "tr": "Dört ölçüyü ♩=60'ta klikle çal. 1. ölçü: sol el 1. vuruşta Do3, 2. ölçünün sonuna kadar tutulur; sağ el 2–4. vuruşlarda Mi4 Fa4 Sol4 (3 4 5). 2. ölçü: tutulan Do3'ün üstünde sağ el Fa4 Mi4 Re4 Mi4 (4 3 2 3). 3. ölçü: sol el 1. vuruşta Sol3, tutulur; sağ el Re4 Mi4 Fa4 (2 3 4). 4. ölçü: sol el 1. vuruşta Do3, tutulur; sağ el 2. vuruşta Mi4, sonra iki vuruş Do4 (3 1)."
     },
+    "hands": {
+      "right": "qr E4 F4 G4 | F4 E4 D4 E4 | qr D4 E4 F4 | qr E4 C4:h",
+      "left": "C3_w~w:w | wr | G3:w | C3:w"
+    },
     "sequence": "C3 E4 F4 G4 | F4 E4 D4 E4 | G3 D4 E4 F4 | C3 E4 C4:h",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

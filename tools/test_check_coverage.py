@@ -556,6 +556,7 @@ class CheckCoverageTest(unittest.TestCase):
         "lib/app/screens/settings_copy.dart",
         "lib/app/screens/v1_home_copy.dart",
         "lib/app/stage/stage_copy.dart",
+        "lib/app/sync/progress_sync_copy.dart",
         "lib/app/test_flow/test_flow_copy.dart",
         "lib/app/tuner/tuner_copy.dart",
     )

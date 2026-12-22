@@ -52,6 +52,9 @@
       "en": "Count aloud and play the four bars with the click. Start at ♩=60 and move up in steps of 5 to ♩=70.",
       "tr": "Sesli sayarak dört ölçüyü klikle çal. ♩=60'tan başla, 5'er adımla ♩=70'e çık."
     },
+    "hands": {
+      "right": "4/4: C4 D4 E4:h | E4 F4 G4:h | G4 F4 E4:h | D4:h C4:h"
+    },
     "sequence": "4/4: C4 D4 E4:h | E4 F4 G4:h | G4 F4 E4:h | D4:h C4:h",
     "tempo": {
       "open": 60,

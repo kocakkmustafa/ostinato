@@ -52,6 +52,10 @@
       "en": "Play C major with the right hand, then the left hand, then G major with the right hand, then the left hand, in eighth notes. Each scale takes two bars; use the empty bar to change hands. ♩=60.",
       "tr": "Do majörü önce sağ, sonra sol elle, ardından Sol majörü önce sağ, sonra sol elle sekizliklerle çal. Her gam iki ölçü sürer; boş ölçüde el değiştir. ♩=60."
     },
+    "hands": {
+      "right": "C4:e D4:e E4:e F4:e G4:e A4:e B4:e C5:e | B4:e A4:e G4:e F4:e E4:e D4:e C4:q | wr | wr | wr | wr | G4:e A4:e B4:e C5:e D5:e E5:e F♯5:e G5:e | F♯5:e E5:e D5:e C5:e B4:e A4:e G4:q | wr | wr | wr",
+      "left": "wr | wr | wr | C3:e D3:e E3:e F3:e G3:e A3:e B3:e C4:e | B3:e A3:e G3:e F3:e E3:e D3:e C3:q | wr | wr | wr | wr | G3:e A3:e B3:e C4:e D4:e E4:e F♯4:e G4:e | F♯4:e E4:e D4:e C4:e B3:e A3:e G3:q"
+    },
     "sequence": "C4:e D4:e E4:e F4:e G4:e A4:e B4:e C5:e | B4:e A4:e G4:e F4:e E4:e D4:e C4:q | wr | C3:e D3:e E3:e F3:e G3:e A3:e B3:e C4:e | B3:e A3:e G3:e F3:e E3:e D3:e C3:q | wr | G4:e A4:e B4:e C5:e D5:e E5:e F♯5:e G5:e | F♯5:e E5:e D5:e C5:e B4:e A4:e G4:q | wr | G3:e A3:e B3:e C4:e D4:e E4:e F♯4:e G4:e | F♯4:e E4:e D4:e C4:e B3:e A3:e G3:q",
     "tempo": {
       "open": 60,

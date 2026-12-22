@@ -48,6 +48,9 @@
       "en": "Left hand alone, with the click at ♩=70: C3 D3 E3 G3 | F3 E3 D3 C3 | B2 C3 D3 B2 | C3 for four beats. Fingers: 5 4 3 1 | 2 3 4 5 | 5 4 3 5 | 4.",
       "tr": "Yalnız sol el, klikle ♩=70'te: Do3 Re3 Mi3 Sol3 | Fa3 Mi3 Re3 Do3 | Si2 Do3 Re3 Si2 | dört vuruş Do3. Parmaklar: 5 4 3 1 | 2 3 4 5 | 5 4 3 5 | 4."
     },
+    "hands": {
+      "left": "4/4: C3 D3 E3 G3 | F3 E3 D3 C3 | B2 C3 D3 B2 | C3:w"
+    },
     "sequence": "4/4: C3 D3 E3 G3 | F3 E3 D3 C3 | B2 C3 D3 B2 | C3:w",
     "tempo": {
       "open": 70,

@@ -51,6 +51,9 @@
       "en": "Play from C4 up to G4 and back down to C4 with the click, one note per beat, fingers 1-2-3-4-5-4-3-2-1. Start at ♩=50 and move up in steps of 5 to ♩=60.",
       "tr": "Klikle Do4'ten Sol4'e çık ve Do4'e geri in; her vuruşa bir nota, parmaklar 1-2-3-4-5-4-3-2-1. ♩=50'den başla, 5'er adımla ♩=60'a çık."
     },
+    "hands": {
+      "right": "C4 D4 E4 F4 | G4 F4 E4 D4 | C4:w"
+    },
     "sequence": "C4 D4 E4 F4 | G4 F4 E4 D4 | C4:w",
     "tempo": {
       "open": 50,

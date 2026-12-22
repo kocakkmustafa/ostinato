@@ -41,6 +41,10 @@
       "en": "Scan the eight bars for 30 seconds, then play them once with the click at ♩=60, without stopping. Both hands stay in C position: right hand from C4, left hand from C3. Bars 3 and 4 are the left hand; in bar 6 the left hand plays G3 and in bar 8 C3. If you slip, keep going to the next beat.",
       "tr": "Sekiz ölçüye 30 saniye göz at, sonra ♩=60'ta klikle durmadan bir kez çal. İki el de Do konumunda kalır: sağ el Do4'ten, sol el Do3'ten. 3. ve 4. ölçüler sol eldir; 6. ölçüde Sol3'ü, 8. ölçüde Do3'ü sol el çalar. Kaçırırsan sonraki vuruşa devam et."
     },
+    "hands": {
+      "right": "4/4: E4:q F4:q G4:h | E4:q D4:q C4:h | wr | wr | E4:e F4:e G4:q F4:q E4:q | D4:h hr | C4:q E4:q D4:e C4:e D4:q | C4:h hr",
+      "left": "4/4: wr | wr | C3:q E3:q G3:q E3:q | F3:q E3:q D3:h | wr | hr G3:h | wr | hr C3:h"
+    },
     "sequence": "4/4: E4:q F4:q G4:h | E4:q D4:q C4:h | C3:q E3:q G3:q E3:q | F3:q E3:q D3:h | E4:e F4:e G4:q F4:q E4:q | D4:h G3:h | C4:q E4:q D4:e C4:e D4:q | C4:h C3:h",
     "tempo": { "open": 60, "target": 60 },
     "pass": {

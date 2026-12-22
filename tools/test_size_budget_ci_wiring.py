@@ -7,6 +7,7 @@ görünür bir değişiklik olur); yerel kapı kümesi satırları tam biçimde 
 """
 import re
 import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -25,10 +26,17 @@ EXPECTED_SCRIPT = [
     'measurement="$work/size-measurement-$platform.json"',
     'python3 tools/measure_bundle_sizes.py "$platform" "$artifact" --out "$measurement"',
     'cat "$measurement"',
-    "git fetch --no-tags --depth=1 origin main",
+    'if [ "${GITHUB_ACTIONS:-}" = "true" ]; then',
+    "  git fetch --no-tags --depth=1 origin main",
+    "  main_ref=FETCH_HEAD",
+    "else",
+    "  main_ref=origin/main",
+    '  git rev-parse --verify --quiet "$main_ref^{commit}" >/dev/null || '
+    '{ echo "OKUNAMADI: yerelde origin/main yok" >&2; exit 2; }',
+    "fi",
     'base="$work/size-baseline.base.json"',
-    "if git cat-file -e FETCH_HEAD:tools/size_baseline.v1.json 2>/dev/null; then",
-    '  git show FETCH_HEAD:tools/size_baseline.v1.json > "$base"',
+    'if git cat-file -e "$main_ref:tools/size_baseline.v1.json" 2>/dev/null; then',
+    '  git show "$main_ref:tools/size_baseline.v1.json" > "$base"',
     "else",
     "  echo \"BİLGİ: main'de tools/size_baseline.v1.json yok (ilk PR) — taban kendisiyle karşılaştırılıyor\"",
     '  cp tools/size_baseline.v1.json "$base"',
@@ -132,6 +140,51 @@ class RealWiringTest(unittest.TestCase):
             self.assertIn((name, "py"), pairs)
 
 
+class FetchOnlyInCiTest(unittest.TestCase):
+    """O2-086: `git fetch --depth=1` ortak klonu sığ yapar; yalnız GitHub koşucusunda çalışır.
+
+    Betik gerçekten koşar; `git` ve `python3` çağrıları kaydeden sahte komutlardır (ağ yok).
+    """
+
+    def run_script(self, script_text, github_actions, has_main=True):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, log = Path(tmp), Path(tmp) / "git.log"
+            git = f'echo "$*" >> "{log}"\n' + ("" if has_main else '[ "$1" != rev-parse ] || exit 1\n')
+            python = 'while [ $# -gt 0 ]; do [ "$1" != --out ] || : > "$2"; shift; done\n'
+            for name, body in (("git", git), ("python3", python)):
+                (folder / name).write_text("#!/bin/bash\n" + body, encoding="utf-8")
+                (folder / name).chmod(0o755)
+            env = {"PATH": f"{tmp}:/usr/bin:/bin", "RUNNER_TEMP": tmp}
+            if github_actions is not None:
+                env["GITHUB_ACTIONS"] = github_actions
+            result = subprocess.run(["bash", "-c", script_text, "ci_size_budget.sh", "android", "x.aab"], cwd=ROOT,
+                                    env=env, capture_output=True, text=True, timeout=60)
+            return result.returncode, log.read_text(encoding="utf-8")
+
+    def test_ci_fetches_and_compares_with_the_fetched_main(self):
+        code, calls = self.run_script(REAL_SCRIPT, "true")
+        self.assertEqual(code, 0)
+        self.assertIn("fetch --no-tags --depth=1 origin main", calls)
+        self.assertIn("show FETCH_HEAD:tools/size_baseline.v1.json", calls)
+
+    def test_outside_ci_nothing_is_fetched(self):
+        for value in (None, "", "false"):
+            with self.subTest(value=value):
+                code, calls = self.run_script(REAL_SCRIPT, value)
+                self.assertEqual(code, 0)
+                self.assertNotIn("fetch", calls)
+                self.assertIn("show origin/main:tools/size_baseline.v1.json", calls)
+
+    def test_outside_ci_without_origin_main_is_unreadable(self):
+        code, calls = self.run_script(REAL_SCRIPT, None, has_main=False)
+        self.assertEqual(code, 2)
+        self.assertNotIn("show", calls)
+
+    def test_a_fetch_outside_ci_would_be_seen(self):
+        old = REAL_SCRIPT.replace('if [ "${GITHUB_ACTIONS:-}" = "true" ]; then', "if true; then", 1)
+        self.assertIn("fetch", self.run_script(old, None)[1])
+
+
 class SabotageTest(unittest.TestCase):
     """Bekçi kendisi ısırıyor mu: her gevşetme/kaybolma biçimi kırmızı olmalı."""
 
@@ -187,6 +240,8 @@ class SabotageTest(unittest.TestCase):
         for needle, replacement in (
             ("set -euo pipefail\n", "set -euo pipefail\nexit 0\n"),
             ("set -euo pipefail\n", "set -uo pipefail\n"),
+            ("main_ref=FETCH_HEAD", "main_ref=HEAD"),
+            ('= "true" ]', '= "never" ]'),
             ("if git cat-file", "if false; then :; elif git cat-file"),
             ("--measurement \"$measurement\" --base-baseline \"$base\"",
              "--measurement \"$measurement\"  # --base-baseline \"$base\""),

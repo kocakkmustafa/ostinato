@@ -41,6 +41,10 @@
       "en": "First answer 5 on-screen questions that put the steps of a practice map in order. Then map the original eight-bar piece on screen and mark its sections. Learn bars 1–4 your own way and play them at ♩=60. Bar 1: left hand C3, held for the bar; right hand E4 G4 E4. Bar 2: right hand F4 E4, then D4 for two beats. Bar 3: left hand G3, held for the bar; right hand D4 F4 D4. Bar 4: right hand E4 D4, then C4 for two beats.",
       "tr": "Önce bir çalışma haritasının adımlarını sıraya koyan ekrandaki 5 soruyu yanıtla. Sonra ekrandaki özgün sekiz ölçülük parçayı haritala ve bölümlerini işaretle. 1–4. ölçüleri kendi yolunla öğren ve ♩=60'ta çal. 1. ölçü: sol el Do3, ölçü boyunca tutulur; sağ el Mi4 Sol4 Mi4. 2. ölçü: sağ el Fa4 Mi4, sonra iki vuruş Re4. 3. ölçü: sol el Sol3, ölçü boyunca tutulur; sağ el Re4 Fa4 Re4. 4. ölçü: sağ el Mi4 Re4, sonra iki vuruş Do4."
     },
+    "hands": {
+      "right": "qr E4 G4 E4 | F4 E4 D4:h | qr D4 F4 D4 | E4 D4 C4:h",
+      "left": "C3:w | wr | G3:w | wr"
+    },
     "sequence": "C3 E4 G4 E4 | F4 E4 D4:h | G3 D4 F4 D4 | E4 D4 C4:h",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true, "minCorrect": 4 },

@@ -52,6 +52,9 @@
       "en": "Play the four bars with the click at ♩=60. Say the count aloud and lift the finger on every rest.",
       "tr": "Dört ölçüyü klikle ♩=60'ta çal. Sayımı sesli söyle ve her susta parmağı kaldır."
     },
+    "hands": {
+      "right": "4/4: C4 D4 E4 qr | E4 D4 C4 qr | D4 qr E4 qr | C4:h hr"
+    },
     "sequence": "4/4: C4 D4 E4 qr | E4 D4 C4 qr | D4 qr E4 qr | C4:h hr",
     "tempo": {
       "open": 60,

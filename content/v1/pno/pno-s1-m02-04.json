@@ -52,6 +52,9 @@
       "en": "Play E4 eight times with finger 3, one note on each click, at ♩=60.",
       "tr": "Mi4'ü 3. parmakla sekiz kez çal; her klikte bir nota, ♩=60."
     },
+    "hands": {
+      "right": "E4 E4 E4 E4 | E4 E4 E4 E4"
+    },
     "sequence": "E4 E4 E4 E4 | E4 E4 E4 E4",
     "tempo": {
       "open": 60,

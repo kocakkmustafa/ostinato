@@ -37,6 +37,10 @@
       "en": "Right hand in C position from C4, left hand in C position from C3. Play the four bars at ♩=60. Bar 1 is the right hand, bar 2 the left hand; in bars 3 and 4 the hands take turns. Lift the finger on every rest.",
       "tr": "Sağ el Do4'ten, sol el Do3'ten Do konumunda. Dört ölçüyü ♩=60'ta çal. 1. ölçü sağ el, 2. ölçü sol el; 3. ve 4. ölçülerde eller sırayla çalar. Her susta parmağını kaldır."
     },
+    "hands": {
+      "right": "4/4: C4:q D4:q E4:q qr | wr | G4:q h.r | E4:q qr C4:h",
+      "left": "4/4: wr | C3:q D3:q E3:q qr | hr G3:q qr | qr G3:q hr"
+    },
     "sequence": "4/4: C4:q D4:q E4:q qr | C3:q D3:q E3:q qr | G4:q qr G3:q qr | E4:q G3:q C4:h",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }
