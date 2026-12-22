@@ -151,6 +151,13 @@ void main() {
       textOf('OpenCV (4.5.3 on iOS, 4.12.0 on Android)'),
       contains('Apache License'),
     );
+    // BSD code inside OpenCV carries its own copyright lines.
+    final openCvBsd = textOf(
+      'Code inside OpenCV under BSD-style notices '
+      '(SoftFloat, fdlibm, feature detectors)',
+    );
+    expect(openCvBsd, contains('University of California'));
+    expect(openCvBsd, contains('Edward Rosten'));
     expect(textOf('XNNPACK'), contains('Copyright 2019 Google LLC'));
     expect(
       textOf('libjpeg-turbo 2.1.0'),
@@ -171,11 +178,13 @@ void main() {
     );
   });
 
-  test('(j) the licence asset of the icon font is bundled', () async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    final String text = await rootBundle.loadString(
-      'assets/fonts/LICENSE-MaterialIcons.txt',
-    );
+  testWidgets('(j) the licence asset of the icon font is bundled', (
+    WidgetTester tester,
+  ) async {
+    // Asset loading answers on the real event loop, not in the fake one.
+    final String text = (await tester.runAsync(
+      () => rootBundle.loadString('assets/fonts/LICENSE-MaterialIcons.txt'),
+    ))!;
     expect(text, contains('Material Icons'));
     expect(text, contains('Creative Commons Attribution 4.0 International'));
   });

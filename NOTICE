@@ -396,12 +396,13 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 
 - Abseil · Apache-2.0 · android, ios · https://github.com/abseil/abseil-cpp
 - audio_dsp (multichannel-audio-tools) · Apache-2.0 · ios · https://github.com/google/multichannel-audio-tools
+- Code inside OpenCV under BSD-style notices (SoftFloat, fdlibm, feature detectors) · BSD-3-Clause · android, ios · https://github.com/opencv/opencv
 - cpuinfo · BSD-2-Clause · android, ios · https://github.com/pytorch/cpuinfo
 - darts-clone · BSD-2-Clause · ios · https://github.com/s-yata/darts-clone
 - Eigen · MPL-2.0 · android, ios · https://gitlab.com/libeigen/eigen
 - Eigen (BSD-3-Clause parts) · BSD-3-Clause · android, ios · https://gitlab.com/libeigen/eigen
-- FarmHash · MIT · ios · https://github.com/google/farmhash
-- fft2d (Takuya Ooura) · fft2d notice · android, ios · http://momonga.t.u-tokyo.ac.jp/~ooura/fft.html
+- FarmHash · MIT · android, ios · https://github.com/google/farmhash
+- fft2d (Takuya Ooura) · fft2d notice · android, ios · https://www.kurims.kyoto-u.ac.jp/~ooura/fft.html
 - FlatBuffers · Apache-2.0 · android, ios · https://github.com/google/flatbuffers
 - FP16 · MIT · android, ios · https://github.com/Maratyszcza/FP16
 - FXdiv · MIT · android, ios · https://github.com/Maratyszcza/FXdiv
@@ -412,6 +413,7 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - libjpeg-turbo 2.1.0 · IJG and BSD-3-Clause · ios · https://github.com/libjpeg-turbo/libjpeg-turbo
 - libpng 1.6.37 · libpng-2.0 · ios · https://github.com/pnggroup/libpng
 - libwebp · BSD-3-Clause · ios · https://github.com/webmproject/libwebp
+- MiniZip (zlib contrib) · Zlib · ios · https://github.com/madler/zlib
 - OpenCV (4.5.3 on iOS, 4.12.0 on Android) · Apache-2.0 · android, ios · https://github.com/opencv/opencv
 - PFFFT · FFTPACK licence · ios · https://bitbucket.org/jpommier/pffft
 - Protocol Buffers (C++) · BSD-3-Clause · android, ios · https://github.com/protocolbuffers/protobuf
@@ -423,7 +425,7 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - tcmalloc · Apache-2.0 · android · https://github.com/google/tcmalloc
 - TensorFlow and TensorFlow Lite · Apache-2.0 · android, ios · https://github.com/tensorflow/tensorflow
 - TensorFlow Text · Apache-2.0 · ios · https://github.com/tensorflow/text
-- UTF helpers of the language detector (Lucent Technologies) · Lucent notice · ios · https://github.com/google-ai-edge/mediapipe
+- UTF helpers of the language detector (Lucent Technologies) · Lucent notice · android, ios · https://github.com/google-ai-edge/mediapipe
 - XNNPACK · BSD-3-Clause · android, ios · https://github.com/google/XNNPACK
 - zlib 1.2.11 · Zlib · ios · https://github.com/madler/zlib
 
