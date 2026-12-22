@@ -15,6 +15,9 @@
 #[allow(dead_code)]
 #[path = "../../src/lesson/mod.rs"]
 mod lesson;
+#[allow(dead_code, unused_imports)]
+#[path = "../../src/practice/mod.rs"]
+mod practice;
 
 use std::path::{Path, PathBuf};
 
