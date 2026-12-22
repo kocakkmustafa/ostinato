@@ -2286,6 +2286,13 @@
 "299e189ec2b5364d":"Daftar latihan pendengaran yang terasa sulit bagimu ditulis oleh versi aplikasi yang lebih baru. Versi ini tidak menampilkannya dan tidak menambahkan hasil baru ke dalamnya. Daftar ini terpisah dari kemajuan pelajaranmu.",
 "d8045a700277bec5":"Daftar latihan pendengaran yang terasa sulit bagimu tidak dapat dibaca, jadi daftar ini dimulai lagi dari awal. File yang rusak tetap berada di perangkat ini. Daftar ini terpisah dari kemajuan pelajaranmu.",
 "b97f87ce3c5c40da":"Catatan target mingguanmu tidak dapat dibaca, jadi target dan runtutan dimulai lagi dari awal. File yang rusak tetap berada di perangkat ini.",
-"778598f5abcef84d":"Pos pemeriksaan ini punya dua bagian. Setiap bagian harus lolos sendiri-sendiri."
+"778598f5abcef84d":"Pos pemeriksaan ini punya dua bagian. Setiap bagian harus lolos sendiri-sendiri.",
+"391e698e2efd2842":"Permainan lulus tercepat ♩={v0}",
+"b86c217efbc8445b":"Permainan penuh terbaik sejauh ini ♩={v0}, tidak lulus",
+"1f2d22c10089af56":"Terdengar (tertinggi)",
+"835dce952bdc8ce2":"Akurasi (tertinggi)",
+"a936e9beddb89b75":"Nilai tertinggi dan tempo terbaik bisa berasal dari permainan yang berbeda. Jika kamu lulus satu permainan penuh pada tempo terbaikmu atau lebih cepat, permainan itulah yang ditampilkan di sini sebagai gantinya.",
+"ffee79e612d606ab":"Jika sebuah baris menyebut satu permainan, “Terdengar” dan “Akurasi” berasal dari permainan itu. Dari permainan yang lulus, yang tercepat yang ditampilkan. Permainan lain mungkin punya nilai lebih tinggi, jadi angka di sini bisa lebih rendah daripada dulu.",
+"25b53308a065d182":"Nilai tertinggi bisa berasal dari permainan yang berbeda. Jika kamu memainkan satu permainan penuh tanpa pengulangan dan tanpa jeda menunggu, permainan itulah yang ditampilkan di sini sebagai gantinya."
 }
 }

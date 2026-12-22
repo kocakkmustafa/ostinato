@@ -2293,6 +2293,13 @@
 "299e189ec2b5364d":"Deine Liste der Gehörübungen, die dir schwerfielen, wurde von einer neueren Version der App geschrieben. Diese Version zeigt sie nicht an und fügt ihr keine neuen Ergebnisse hinzu. Die Liste ist von deinem Lernfortschritt getrennt.",
 "d8045a700277bec5":"Deine Liste der Gehörübungen, die dir schwerfielen, konnte nicht gelesen werden, daher beginnt sie von vorn. Die beschädigte Datei bleibt auf diesem Gerät. Die Liste ist von deinem Lernfortschritt getrennt.",
 "b97f87ce3c5c40da":"Die gespeicherten Daten zu deinem Wochenziel konnten nicht gelesen werden, daher beginnen Ziel und Serie von vorn. Die beschädigte Datei bleibt auf diesem Gerät.",
-"778598f5abcef84d":"Dieser Checkpoint hat zwei Teile. Jeder Teil muss für sich gelingen."
+"778598f5abcef84d":"Dieser Checkpoint hat zwei Teile. Jeder Teil muss für sich gelingen.",
+"391e698e2efd2842":"Schnellster bestandener Durchgang ♩={v0}",
+"b86c217efbc8445b":"Bisher bester vollständiger Durchgang ♩={v0}, nicht bestanden",
+"1f2d22c10089af56":"Gehört (Höchstwert)",
+"835dce952bdc8ce2":"Genauigkeit (Höchstwert)",
+"a936e9beddb89b75":"Die Höchstwerte und das beste Tempo können aus verschiedenen Durchgängen stammen. Bestehst du einen vollständigen Durchgang in deinem besten Tempo oder schneller, wird hier stattdessen dieser eine Durchgang gezeigt.",
+"ffee79e612d606ab":"Steht in einer Zeile ein Durchgang, stammen „Gehört“ und „Genauigkeit“ beide aus diesem Durchgang. Von deinen bestandenen Durchgängen wird der schnellste gezeigt. Ein anderer Durchgang kann höhere Werte gehabt haben, deshalb kann eine Zahl hier niedriger sein als vorher.",
+"25b53308a065d182":"Die Höchstwerte können aus verschiedenen Durchgängen stammen. Spielst du einen vollständigen Durchgang ohne Schleife und ohne Warten, wird hier stattdessen dieser eine Durchgang gezeigt."
 }
 }

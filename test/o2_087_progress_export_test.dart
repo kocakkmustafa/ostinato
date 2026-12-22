@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/practice_record_parts.dart';
 import 'package:ostinato/app/progress_export.dart';
 import 'package:ostinato/app/screens/progress_export_card.dart';
 import 'package:ostinato/app/screens/settings_copy.dart';
@@ -26,6 +27,8 @@ const _allowed = {
   'lessonId', 'runs', 'bestAccuracy', 'bestHeard', 'bestBpm', 'lastRunAt',
   'passedAt', 'passedBpm', 'completedAt', 'completedBpm', 'evidence',
   'at', 'index', 'passed',
+  // O2-085-T2: the real attempts, note counts only.
+  'bests', 'criteria', 'bpm', 'correct', 'different', 'unheard',
 };
 
 V1PracticeRecord _practice(String id, {bool completed = true}) =>
@@ -35,6 +38,17 @@ V1PracticeRecord _practice(String id, {bool completed = true}) =>
       bestAccuracy: 14 / 15,
       bestHeard: 13 / 15,
       bestBpm: 72,
+      bests: [
+        BestAttempt(
+          criteria: 1,
+          passed: true,
+          bpm: 72,
+          correct: 12,
+          different: 1,
+          unheard: 2,
+          at: _day,
+        ),
+      ],
       lastRunAt: _day,
       passedAt: _day,
       passedBpm: 60,
