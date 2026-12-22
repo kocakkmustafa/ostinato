@@ -174,8 +174,8 @@ impl NoteVerifier {
         }
     }
 
-    /// Bütün kesirli ayarlar sonlu mu? Dart'ta bu denetim yoktur: sonlu olmayan sınır orada ya
-    /// hata ya da yanlış etiket verir; burada her zaman [`NoteError::BadConfig`].
+    /// Bütün kesirli ayarlar sonlu mu? Dart'ta bu denetim yoktur: bazı sonsuz sınırları kabul
+    /// eder, bazılarında hata ya da yanlış etiket verir; burada her zaman [`NoteError::BadConfig`].
     fn config_is_finite(&self) -> bool {
         let c = &self.config;
         [
