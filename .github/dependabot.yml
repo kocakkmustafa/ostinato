@@ -10,8 +10,8 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 3
 
-  # O2-086: iki kilit aynı sürümleri taşır (test/rust_smoke_test.dart); `group-by` bir crate'i iki dizinde TEK PR'da
-  # yükseltir, yoksa her PR o testte kırmızı olurdu.
+  # O2-086: iki kilit aynı sürümleri taşır (test/rust_smoke_test.dart); `group-by` ortak DOĞRUDAN bağımlılığı iki
+  # dizinde TEK PR'da yükseltir. Dolaylı bir crate geride kalırsa o test kırmızı olur: komut rust/README.md'de.
   - package-ecosystem: "cargo"
     directories:
       - "/rust"

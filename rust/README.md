@@ -93,6 +93,6 @@ controller kapanışta yok. Testler: `flutter test test/dsp`.
 - Sıcak yolda `unwrap`/`expect`/dizin erişimi/`panic!` yasak (`[lints.clippy]`); yalnız bilinçli sonda (`probe/` içindeki `panic_probe`) izinli.
 - Dart tam sayıları köprüden `i64` geçer ve Rust'ta denetlenir: köprü dar türe sığmayan sayıyı sessizce keser.
 - `probe/Cargo.lock` sürümleri `Cargo.lock` ile aynı kalır; `test/rust_smoke_test.dart` denetler.
-  Dependabot ikisini tek PR'da yükseltir; elle: `(cd rust/probe && cargo update -p <crate> --precise <sürüm>)`.
+  Dependabot ortak doğrudan bağımlılığı ikisinde tek PR'da yükseltir; geride kalan dolaylı crate için: `(cd rust/probe && cargo update -p <crate> --precise <sürüm>)`.
 - Rust saf hesapta kalır: dosya, ağ, saat, rastgelelik yok (gizlilik manifestosu ve "ham ses cihazdan çıkmaz" garantisi). Ağ crate'leri `deny.toml` ile yasak.
 - Araç zinciri sürümünü yükseltmek ayrı PR'dır; yayın makbuzu `rustc -vV` ve bu dosyaların SHA-256'sını taşır.
