@@ -104,6 +104,15 @@ fn verifier_config(overrides: &Value) -> NoteVerifierConfig {
     let defaults = verifier_fields(&NoteVerifierConfig::default());
     let v = Fields(&defaults, overrides);
     NoteVerifierConfig {
+        match_tolerance_cents: v.f("matchToleranceCents"),
+        partial_tolerance_cents: v.f("partialToleranceCents"),
+        max_partials: v.i("maxPartials"),
+        max_analysis_hz: v.f("maxAnalysisHz"),
+        min_level_above_floor_db: v.f("minLevelAboveFloorDb"),
+        skip_after_onset_ms: v.i("skipAfterOnsetMs"),
+        analysis_ms: v.i("analysisMs"),
+        min_analysis_ms: v.i("minAnalysisMs"),
+        yin_window_ms: v.i("yinWindowMs"),
         yin_threshold: v.f("yinThreshold"),
         min_periodicity: v.f("minPeriodicity"),
         min_frames: v.i("minFrames"),
@@ -115,7 +124,6 @@ fn verifier_config(overrides: &Value) -> NoteVerifierConfig {
         max_expected_to_observed_share: v.f("maxExpectedToObservedShare"),
         fifth_rival: v.get("fifthRival").as_bool().unwrap(),
         fifth_unique_ratio: v.f("fifthUniqueRatio"),
-        ..NoteVerifierConfig::default()
     }
 }
 
@@ -234,4 +242,30 @@ fn verification_labels_equal_dart() {
 #[test]
 fn verifier_defaults_equal_dart() {
     check("defaults", 1);
+}
+
+#[test]
+fn limits_that_are_not_finite_are_refused() {
+    let x = build_signal(&json!({"rate": 44_100, "n": 8192, "tones": [{"hz": 220.0, "amp": 0.3}]}));
+    for bad in [f64::NAN, f64::INFINITY] {
+        let set: [fn(&mut NoteVerifierConfig, f64); 3] = [
+            |c, v| c.max_analysis_hz = v,
+            |c, v| c.partial_tolerance_cents = v,
+            |c, v| c.match_tolerance_cents = v,
+        ];
+        for set in set {
+            let mut config = NoteVerifierConfig::default();
+            set(&mut config, bad);
+            let request = VerifyRequest {
+                sample_rate: 44_100,
+                expected_midi: 69,
+                onset_index: Some(0),
+                room_floor_db: None,
+                tuning_offset_cents: 0.0,
+                absolute_start_sample: None,
+            };
+            let got = NoteVerifier::new(config, 440.0).verify(&x, &request, None);
+            assert!(matches!(got, Err(NoteError::BadConfig)));
+        }
+    }
 }
