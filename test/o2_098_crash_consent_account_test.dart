@@ -278,6 +278,21 @@ void main() {
       expect(await next.granted(), isFalse);
     });
 
+    test('an old yes of B on this device is deleted when B follows A, and '
+        'stays no at the next start', () async {
+      account.signIn(aliceUuid);
+      final consent = start();
+      await settled();
+      await leaveYes(bobUuid);
+      account.signIn(bobUuid);
+      await settled();
+      expect(await consent.granted(), isFalse);
+      expect(file(bobUuid).existsSync(), isFalse);
+      final next = start();
+      await settled();
+      expect(await next.granted(), isFalse);
+    });
+
     test('nothing can be written: off counts at once and says that it was not '
         'saved', () async {
       account.signIn(aliceUuid);
