@@ -6,6 +6,7 @@
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
 import 'api.dart';
+import 'api/keys.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:ffi' as ffi;
@@ -27,10 +28,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool dco_decode_bool(dynamic raw);
 
   @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw);
+
+  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw);
 
   @protected
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  KeyNoteLength dco_decode_box_autoadd_key_note_length(dynamic raw);
+
+  @protected
+  KeyRunInput dco_decode_box_autoadd_key_run_input(dynamic raw);
 
   @protected
   ProgressCheck dco_decode_box_autoadd_progress_check(dynamic raw);
@@ -54,6 +64,39 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 dco_decode_i_64(dynamic raw);
 
   @protected
+  KeyNoteLength dco_decode_key_note_length(dynamic raw);
+
+  @protected
+  KeyNoteStatus dco_decode_key_note_status(dynamic raw);
+
+  @protected
+  KeyRunInput dco_decode_key_run_input(dynamic raw);
+
+  @protected
+  KeyRunNote dco_decode_key_run_note(dynamic raw);
+
+  @protected
+  KeyRunPress dco_decode_key_run_press(dynamic raw);
+
+  @protected
+  KeyRunReport dco_decode_key_run_report(dynamic raw);
+
+  @protected
+  KeyRunStrike dco_decode_key_run_strike(dynamic raw);
+
+  @protected
+  List<KeyRunNote> dco_decode_list_key_run_note(dynamic raw);
+
+  @protected
+  List<KeyRunPress> dco_decode_list_key_run_press(dynamic raw);
+
+  @protected
+  List<KeyRunStrike> dco_decode_list_key_run_strike(dynamic raw);
+
+  @protected
+  Int32List dco_decode_list_prim_i_32_strict(dynamic raw);
+
+  @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
@@ -72,10 +115,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<SrsReview> dco_decode_list_srs_review(dynamic raw);
 
   @protected
+  String? dco_decode_opt_String(dynamic raw);
+
+  @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
 
   @protected
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  KeyNoteLength? dco_decode_opt_box_autoadd_key_note_length(dynamic raw);
 
   @protected
   ProgressCheck? dco_decode_opt_box_autoadd_progress_check(dynamic raw);
@@ -132,10 +184,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  KeyNoteLength sse_decode_box_autoadd_key_note_length(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  KeyRunInput sse_decode_box_autoadd_key_run_input(
+    SseDeserializer deserializer,
+  );
 
   @protected
   ProgressCheck sse_decode_box_autoadd_progress_check(
@@ -167,6 +232,41 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
 
   @protected
+  KeyNoteLength sse_decode_key_note_length(SseDeserializer deserializer);
+
+  @protected
+  KeyNoteStatus sse_decode_key_note_status(SseDeserializer deserializer);
+
+  @protected
+  KeyRunInput sse_decode_key_run_input(SseDeserializer deserializer);
+
+  @protected
+  KeyRunNote sse_decode_key_run_note(SseDeserializer deserializer);
+
+  @protected
+  KeyRunPress sse_decode_key_run_press(SseDeserializer deserializer);
+
+  @protected
+  KeyRunReport sse_decode_key_run_report(SseDeserializer deserializer);
+
+  @protected
+  KeyRunStrike sse_decode_key_run_strike(SseDeserializer deserializer);
+
+  @protected
+  List<KeyRunNote> sse_decode_list_key_run_note(SseDeserializer deserializer);
+
+  @protected
+  List<KeyRunPress> sse_decode_list_key_run_press(SseDeserializer deserializer);
+
+  @protected
+  List<KeyRunStrike> sse_decode_list_key_run_strike(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Int32List sse_decode_list_prim_i_32_strict(SseDeserializer deserializer);
+
+  @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
@@ -193,10 +293,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<SrsReview> sse_decode_list_srs_review(SseDeserializer deserializer);
 
   @protected
+  String? sse_decode_opt_String(SseDeserializer deserializer);
+
+  @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  KeyNoteLength? sse_decode_opt_box_autoadd_key_note_length(
+    SseDeserializer deserializer,
+  );
 
   @protected
   ProgressCheck? sse_decode_opt_box_autoadd_progress_check(
@@ -265,11 +376,26 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_i_64(
     PlatformInt64 self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_key_note_length(
+    KeyNoteLength self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_key_run_input(
+    KeyRunInput self,
     SseSerializer serializer,
   );
 
@@ -305,6 +431,51 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_key_note_length(KeyNoteLength self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_key_note_status(KeyNoteStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_key_run_input(KeyRunInput self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_key_run_note(KeyRunNote self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_key_run_press(KeyRunPress self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_key_run_report(KeyRunReport self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_key_run_strike(KeyRunStrike self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_key_run_note(
+    List<KeyRunNote> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_key_run_press(
+    List<KeyRunPress> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_key_run_strike(
+    List<KeyRunStrike> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_i_32_strict(
+    Int32List self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_prim_u_8_strict(
@@ -343,11 +514,23 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_String(String? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_i_64(
     PlatformInt64? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_key_note_length(
+    KeyNoteLength? self,
     SseSerializer serializer,
   );
 

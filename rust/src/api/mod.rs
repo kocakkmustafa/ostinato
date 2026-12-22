@@ -7,6 +7,8 @@
 //! YAZMA: o işaretli işlevin satırları kapsama ölçümünde görünmez.
 #![forbid(unsafe_code)]
 
+pub mod keys;
+
 /// Bir kartın değerlendirme geçmişinden bir adım (OST-080 dilim 2).
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct SrsReview {
