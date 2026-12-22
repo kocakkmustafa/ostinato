@@ -194,7 +194,9 @@ final class PracticeAudioCaptureAction {
   Future<bool> confirmPreflight() async {
     if (!isCurrent) return false;
     try {
-      final state = await _owner._captureArbiter!.readAllAudioState();
+      final state = await _owner._captureArbiter!.readAllAudioState().timeout(
+        PracticeAudioRootOwner.captureReadTimeout,
+      );
       return isCurrent &&
           state.allClear &&
           state.hasSameSnapshotAs(_nativeSnapshot);
@@ -362,6 +364,10 @@ final class PracticeAudioRootOwner {
     _registerAccountResource();
   }
 
+  /// How long a start waits for the native state. The audio controller bounds
+  /// its native calls the same way.
+  static const Duration captureReadTimeout = Duration(seconds: 3);
+
   final ValueListenable<String?> _userIdListenable;
   final ValueListenable<MotionIdentityPhase> _phaseListenable;
   final ValueListenable<bool>? _passwordRecoveryListenable;
@@ -401,8 +407,6 @@ final class PracticeAudioRootOwner {
   int _fenceSerial = 0;
   bool _foreground;
   bool _barrier = false;
-  // O2-065: see [refreshCaptureSnapshot].
-  bool _nativeStateUnread = false;
   bool _recovering = false;
   bool _disposed = false;
   PracticeAudioReleaseStatus? _lastRecoveryStatus;
@@ -527,7 +531,6 @@ final class PracticeAudioRootOwner {
   /// falsely claim native close. Real background states close the lease.
   void lifecycleChanged(AppLifecycleState state) {
     if (_disposed) return;
-    if (state != AppLifecycleState.resumed) _nativeStateUnread = true;
     switch (state) {
       case AppLifecycleState.resumed:
         _foreground = true;
@@ -685,19 +688,31 @@ final class PracticeAudioRootOwner {
     return action;
   }
 
-  /// O2-065: the native owner advances its context on every loss of foreground
-  /// (on Android the permission window alone does it, without a fence from
-  /// here), so the last snapshot read before that can no longer mint a claim
-  /// the preflight accepts: the tap after it failed once. Returns a read that a
-  /// NEW action must wait for, or null when nothing was missed. An action that
-  /// already exists stays invalid (its visibility epoch is over).
-  Future<void>? refreshCaptureSnapshot() {
+  /// O2-065: the native owner advances its context without a word from here: on
+  /// every loss of foreground (on Android the permission window alone does it),
+  /// and when a headset or an interruption ends a capture. A claim minted from
+  /// the last snapshot read before that fails its preflight, so the tap after
+  /// it failed once. A NEW action therefore waits for this read, and for a
+  /// route fence that is still open.
+  ///
+  /// True: mint now (a state that could not be read is reported by the start).
+  /// False: the app lost the foreground while waiting; that tap is over.
+  /// Null: there is no native owner to read.
+  Future<bool>? refreshCaptureSnapshot() {
     final arbiter = _captureArbiter;
-    if (_disposed || !_nativeStateUnread || arbiter == null) return null;
+    if (_disposed || arbiter == null) return null;
     final epoch = _visibilityEpoch;
-    return arbiter.readAllAudioState().then<void>((_) {
-      if (epoch == _visibilityEpoch) _nativeStateUnread = false;
-    });
+    return () async {
+      try {
+        await () async {
+          if (_barrier) await _lastFence;
+          await arbiter.readAllAudioState();
+        }().timeout(captureReadTimeout);
+      } on Object {
+        // Nothing is granted here: the preflight reads again and refuses.
+      }
+      return !_disposed && epoch == _visibilityEpoch;
+    }();
   }
 
   bool _validCapture(PracticeAudioCaptureAction action) {
@@ -976,7 +991,7 @@ class PracticeAudioCaptureScope extends InheritedWidget {
           ?.owner;
 
   /// O2-065: see [PracticeAudioRootOwner.refreshCaptureSnapshot].
-  static Future<void>? refreshFor(BuildContext context) => context
+  static Future<bool>? refreshFor(BuildContext context) => context
       .dependOnInheritedWidgetOfExactType<PracticeAudioCaptureScope>()
       ?.owner
       .refreshCaptureSnapshot();

@@ -188,7 +188,7 @@ void main() {
       expect(
         find.text(FirstMinutesCopy.voiceDenied.$1),
         findsOneWidget,
-        reason: 'mevcut metin, yeni metin yok',
+        reason: 'ret metni (O2-065: izin eksik, nasıl verilir)',
       );
       expect(rig.requestCalls, 0);
       await tester.tap(find.byKey(const Key('first-minutes-back')));

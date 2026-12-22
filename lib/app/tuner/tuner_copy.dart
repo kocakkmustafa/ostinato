@@ -136,7 +136,7 @@ abstract final class TunerCopy {
   );
   static const UiCopy phaseDenied = (
     'Microphone permission is missing. Tap “Start with permission” and allow it when the phone asks. Lessons work without it.',
-    'Mikrofon izni eksik. “İzinle başlat”a dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır.',
+    'Mikrofon izni yok. “İzinle başlat”a dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır.',
   );
   static const UiCopy phaseDeniedPermanent = (
     'Microphone access is off. You can allow it in Settings.',

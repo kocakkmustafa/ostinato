@@ -284,7 +284,7 @@
     {
       "id": "phaseDenied",
       "en": "Microphone permission is missing. Tap “Start with permission” and allow it when the phone asks. Lessons work without it.",
-      "tr": "Mikrofon izni eksik. “İzinle başlat”a dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır."
+      "tr": "Mikrofon izni yok. “İzinle başlat”a dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır."
     },
     {
       "id": "phaseDeniedPermanent",

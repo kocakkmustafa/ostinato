@@ -420,6 +420,11 @@ final class SetupAudioController extends ChangeNotifier {
 
   /// Stops a running step (leaving the step or the wizard).
   Future<void> cancel() async {
+    if (phase == SetupAudioPhase.failed) {
+      phase = SetupAudioPhase.idle;
+      failure = null;
+      _notify();
+    }
     if (!busy) return;
     ++_epoch;
     phase = SetupAudioPhase.idle;

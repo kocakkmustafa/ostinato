@@ -75,20 +75,37 @@ class _TunerScreenState extends State<TunerScreen> {
     }
     _controller.addListener(_changed);
     if (widget.startOnOpen) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted || _controller.isActive || !_controller.canStart) return;
-        unawaited(
-          MicPermissionGate.startAfterPermission(
-            context,
-            (action) => _controller.start(captureAction: action),
-          ),
-        );
-      });
+      _openStart = Timer(const Duration(seconds: 3), () {});
+      WidgetsBinding.instance.addPostFrameCallback((_) => _startOpened());
     }
+  }
+
+  /// O2-065: the start that belongs to opening the screen. The capture owner
+  /// first reads whether an earlier microphone is closed, so the first frame is
+  /// too early; it starts once that is known, and only within this time.
+  Timer? _openStart;
+
+  void _startOpened() {
+    if (!mounted || !(_openStart?.isActive ?? false)) return;
+    final life = WidgetsBinding.instance.lifecycleState;
+    if (_controller.isActive ||
+        (life != null && life != AppLifecycleState.resumed)) {
+      _openStart!.cancel();
+      return;
+    }
+    if (!_controller.canStart) return;
+    _openStart!.cancel();
+    unawaited(
+      MicPermissionGate.startAfterPermission(
+        context,
+        (action) => _controller.start(captureAction: action),
+      ),
+    );
   }
 
   void _changed() {
     if (mounted) setState(() {});
+    _startOpened();
   }
 
   @override
@@ -104,6 +121,7 @@ class _TunerScreenState extends State<TunerScreen> {
 
   @override
   void dispose() {
+    _openStart?.cancel();
     _controller.removeListener(_changed);
     unawaited(_controller.stop());
     if (widget.controller == null) _controller.dispose();

@@ -110,33 +110,24 @@ abstract final class MicPermissionGate {
     );
   }
 
-  /// Waits, bounded, for the native state a new action needs (O2-065). A read
-  /// that fails or never answers changes nothing: the start then reports it.
-  static Future<void> _bounded(Future<void> read) async {
-    try {
-      await read.timeout(statusTimeout);
-    } on Object {
-      // Reported by the start itself.
-    }
-  }
-
-  /// [startAfterPermission] without a [BuildContext].
+  /// [startAfterPermission] without a [BuildContext]. [refresh] reads the state
+  /// a new action needs right before the mint (O2-065); its false ends the tap
+  /// without a start, null means there is nothing to wait for.
   @visibleForTesting
   static Future<void> run({
     required bool Function() mounted,
     required PracticeAudioCaptureAction? Function() mint,
     required Future<void> Function(PracticeAudioCaptureAction? action) start,
-    Future<void>? Function()? refresh,
+    Future<bool>? Function()? refresh,
     bool skip = false,
   }) async {
     if (_pending) return;
     if (knownGranted || skip) {
-      // Null, and so still synchronous, unless the app lost the foreground.
       final read = skip ? null : refresh?.call();
       if (read != null) {
         _pending = true;
         try {
-          await _bounded(read);
+          if (!await read) return;
         } finally {
           _pending = false;
         }
@@ -188,14 +179,18 @@ abstract final class MicPermissionGate {
         await _startWithDenial(PermissionStatus.denied, mint, start);
         return;
       }
-      if (before.isGranted ||
-          before.isPermanentlyDenied ||
-          before.isRestricted) {
+      if (before.isPermanentlyDenied || before.isRestricted) {
+        // iOS after a refusal: no window comes any more. The same way as every
+        // other refusal, so that a native fault cannot hide it (O2-065).
+        await _startWithDenial(before, mint, start);
+        return;
+      }
+      if (before.isGranted) {
         // No prompt is shown on this path, and `start` has always run outside
         // the claim (a tap during a slow `start` is not swallowed): release
         // before it.
         final read = refresh?.call();
-        if (read != null) await _bounded(read);
+        if (read != null && !await read) return;
         if (!mounted()) return;
         _pending = false;
         holding = false;
@@ -215,7 +210,7 @@ abstract final class MicPermissionGate {
       if (!await watch.settled(quiet: quiet, timeout: timeout)) return;
       if (!mounted()) return;
       final read = refresh?.call();
-      if (read != null) await _bounded(read);
+      if (read != null && !await read) return;
       if (!mounted()) return;
       await start(mint());
     } finally {

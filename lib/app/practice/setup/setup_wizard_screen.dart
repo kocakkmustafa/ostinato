@@ -482,12 +482,15 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       if (status.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: OstinatoSpace.sm),
-          child: Text(
-            status,
-            key: const Key('setup-room-status'),
-            style: hankenText(
-              size: OstinatoType.smallPlus,
-              weight: FontWeight.w600,
+          child: Semantics(
+            liveRegion: true,
+            child: Text(
+              status,
+              key: const Key('setup-room-status'),
+              style: hankenText(
+                size: OstinatoType.smallPlus,
+                weight: FontWeight.w600,
+              ),
             ),
           ),
         ),
@@ -651,12 +654,15 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
       if (status.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: OstinatoSpace.sm),
-          child: Text(
-            status,
-            key: const Key('setup-latency-status'),
-            style: hankenText(
-              size: OstinatoType.smallPlus,
-              weight: FontWeight.w600,
+          child: Semantics(
+            liveRegion: true,
+            child: Text(
+              status,
+              key: const Key('setup-latency-status'),
+              style: hankenText(
+                size: OstinatoType.smallPlus,
+                weight: FontWeight.w600,
+              ),
             ),
           ),
         ),
