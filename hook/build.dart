@@ -1,7 +1,6 @@
 // OST-062 (R0 spike): Rust'ı Dart/Flutter "native assets" (build hooks)
 // yoluyla derler ve uygulamaya gömer. Cargokit KULLANILMAZ (depo arşivli;
-// Rust Planı §3). Ürün davranışı değişmez: üretilen bağlantı hiçbir ekrana
-// bağlı değildir, yalnız `test/rust_smoke_test.dart` yükler.
+// Rust Planı §3).
 //
 // `rust/rust-toolchain.toml` somut sürüm ister (`stable` yasak) ve hedef
 // listesi doğrulanır; sürüm yükseltmesi ayrı PR'dır.
@@ -30,5 +29,24 @@ Future<void> main(List<String> args) async {
             '-C link-arg=-Wl,-z,max-page-size=16384',
       },
     ).run(input: input, output: output);
+
+    // YENİ-40: örnek ve hata deneyi işlevleri ayrı bir kitaplıktır ve yalnız
+    // ana makine hedefinde (`flutter test`) derlenir. Uygulama yalnız iOS ve
+    // Android içindir; paketine girmez.
+    if (_isTestHost(input)) {
+      await const FlutterRustBridgeNativeAssetsBuilder(
+        assetName: 'test/support/rust_probe/frb_generated.io.dart',
+        cratePath: 'rust/probe',
+        extraCargoBuildArgs: <String>['--locked'],
+      ).run(input: input, output: output);
+    }
   });
+}
+
+/// Hedef işletim sistemi bilinmiyorsa `false`: sonda yalnız açıkça istenir.
+bool _isTestHost(BuildInput input) {
+  final extensions = input.config.json['extensions'];
+  final code = extensions is Map ? extensions['code_assets'] : null;
+  final os = code is Map ? code['target_os'] : null;
+  return os == 'macos' || os == 'linux';
 }
