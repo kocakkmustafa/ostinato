@@ -194,11 +194,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       _saving = true;
     });
     try {
-      final saved = await widget.store.record(
-        widget.lesson.id,
-        index,
-        passed: passed,
-      );
+      final saved = await _recordPart(index, passed: passed);
       // The learner may have left the screen, or the read may fail: the passed
       // test is written all the same, then from what this screen knows.
       Map<int, TestSectionResult> parts;
@@ -209,12 +205,11 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       } on Object {
         parts = {...?_results, index: saved};
       }
-      if ([
+      final pass = testPassOf(parts, [
         for (var i = 0; i < _parts.length; i++)
-          if (_parts[i].required) parts[i]?.passed ?? false,
-      ].every((p) => p)) {
-        await widget.checks.record(widget.lesson.id, V1CheckEvidence.testPass);
-      }
+          if (_parts[i].required) i,
+      ]);
+      if (pass != null) await _recordTestPass(pass);
       await _load();
       // The older parts would hide the load error.
       if (mounted && _loadFailed) setState(() => _results = null);
@@ -230,6 +225,27 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     } finally {
       if (mounted && _saving) setState(() => _saving = false);
     }
+  }
+
+  /// A self-check is not measured: it carries no criteria version.
+  Future<TestSectionResult> _recordPart(int index, {required bool passed}) {
+    final store = widget.store;
+    final id = widget.lesson.id;
+    return store is TestFlowStore &&
+            _parts[index].kind == V1SectionKind.selfCheck
+        ? store.record(id, index, passed: passed, criteria: null)
+        : store.record(id, index, passed: passed);
+  }
+
+  /// The passed test carries the time and criteria of its parts, so that a
+  /// second phone with the same parts writes the same record.
+  Future<void> _recordTestPass(({DateTime at, int? criteria}) pass) {
+    final checks = widget.checks;
+    final id = widget.lesson.id;
+    const evidence = V1CheckEvidence.testPass;
+    return checks is V1LessonCheckStore
+        ? checks.record(id, evidence, at: pass.at, criteria: pass.criteria)
+        : checks.record(id, evidence, at: pass.at);
   }
 
   Future<bool?> _defaultRun(BuildContext context, V1TestSection part) =>

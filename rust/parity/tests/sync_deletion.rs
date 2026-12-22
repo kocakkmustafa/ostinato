@@ -75,7 +75,7 @@ proptest! {
                     device_id: format!("d{d}"),
                     deleted,
                     payload: Payload {
-                        runs: if deleted { 0 } else { u32::try_from(step).unwrap() + 1 },
+                        runs_base: if deleted { 0 } else { u32::try_from(step).unwrap() + 1 },
                         ..Payload::default()
                     },
                 });

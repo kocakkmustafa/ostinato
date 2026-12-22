@@ -49,6 +49,13 @@ enum TempoGate {
   targetOnly,
 }
 
+/// O2-085-T1: the version of the rules a result was judged with. Best attempts
+/// are compared only inside one version. Whoever changes one of these rules
+/// or how a note is judged raises it in the same change: [PassCriteria],
+/// `RhythmTiming`, the drill pass share, the tuner tolerance.
+/// `test/o2_085_t1_record_format_test.dart` pins the values with the number.
+const int practiceCriteriaVersion = 1;
+
 /// The measured gate. Default (contract §6.2, S1): accuracy ≥ 80 % over
 /// decided notes ("could not hear" excluded), heard ≥ 80 % (contract §5 rule
 /// 1: > 20 % unheard makes the set invalid), tempo per [TempoGate] (§6.3).

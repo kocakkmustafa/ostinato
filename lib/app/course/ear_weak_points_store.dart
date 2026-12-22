@@ -75,7 +75,8 @@ final class EarWeakPointsStore {
   static Map<String, List<EarDrillResult>> _parse(String text, DateTime now) {
     final latest = now.add(earClockSkewTolerance);
     final decoded = jsonDecode(text) as Map<String, Object?>;
-    if (isNewerSchema(decoded['schemaVersion'])) throw const NewerSchemaFile();
+    if (isNewerSchema(decoded['schemaVersion'], 1))
+      throw const NewerSchemaFile();
     if (decoded['schemaVersion'] != 1) {
       throw const FormatException('Unsupported ear weak points schema');
     }

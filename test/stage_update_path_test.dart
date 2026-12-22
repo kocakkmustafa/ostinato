@@ -201,7 +201,7 @@ void main() {
     final records = <String, V1PracticeRecord>{
       for (final item in decoded['records'] as List<dynamic>)
         (item as Map<String, dynamic>)['lessonId'] as String:
-            V1PracticeRecord.fromJson(item),
+            V1PracticeRecord.fromFormat1(item),
     };
     final next = V1CourseState(catalog, records, const {}).next;
     expect(next, isNotNull);

@@ -239,7 +239,7 @@ void main() {
     });
 
     test('files written before the fix read a pass as completed', () {
-      final r = V1PracticeRecord.fromJson({
+      final r = V1PracticeRecord.fromFormat1({
         'lessonId': 'a',
         'runs': 1,
         'passedAt': '2026-10-31T10:00:00.000Z',

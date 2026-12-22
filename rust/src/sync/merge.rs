@@ -9,54 +9,164 @@
 //! başlamayla döner: çağıran, mezarın neslinin bir fazlasıyla canlı kayıt yazar.
 //! Aynı nesille yazılan yeniden başlama kaybeder.
 //!
-//! Alan kuralları (O2-085, yol haritası §5.2):
-//! - `runs`: büyük olan. Kopya ile ayrı çalışma ayırt edilemediğinden TOPLANMAZ;
-//!   sonuç alt sınırdır (iki telefonda 3 ve 4 çalışma 4 görünür).
-//! - `best_*`: üçü tek kayıttan bütün gelir. Sıra tempo, doğruluk, duyulma;
-//!   tempo yalnız geçilen denemede yazıldığından geçen taraf geçmeyeni yener.
-//! - `passed_*` ve `completed_*`: her çift bütün gelir, en erken geçiş kalır.
-//!   Saat yalnız hangi gerçek geçişin gösterileceğini seçer.
-//! - `check`: güçlü kanıt kalır, eşit güçte ilki.
+//! Alan kuralları (O2-085, O2-085-T1; yol haritası §5.2, gerekçeler:
+//! `docs/sync/O2-086-D-record-fields.md`):
+//! - Çalışma sayısı: `runs_base` (cihazı bilinmeyen eski toplam) büyük olan,
+//!   `runs_by_device` cihaz başına büyük olan; gösterilen sayı ikisinin
+//!   toplamı. Ayrı çalışmalar toplanır, kopyalar toplanmaz. Toplam hiçbir
+//!   zaman taban olarak okunmaz.
+//! - `bests`: ölçüt sürümü başına TEK gerçek deneme, bütün gelir. Geçen
+//!   geçmeyeni yener; sıra `Attempt::better_key` başlığında.
+//! - `best_*`: eski üç ayrı en yüksek değer. Üçü ayrı denemelerden
+//!   gelebilir; tek sonuç gibi gösterilmez, `bests` ile karşılaştırılmaz.
+//!   Her biri kendi içinde büyük olan, birleşmeyle hiçbiri düşmez.
+//! - `passed` ve `completed`: bütün gelir, en erken geçiş kalır; sonra yüksek
+//!   tempo, sonra yüksek ölçüt sürümü. Yeni sürüm eski geçişi geri almaz.
+//! - `check`: güçlü kanıt kalır, eşit güçte ilki, sonra yüksek sürüm.
+//! - `parts`: sınav bölümü sırası başına; geçen geçmeyeni yener, iki geçişin
+//!   erkeni, iki kalışın geçi. Hangi bölümlerin gerekli olduğunu Dart bilir;
+//!   sınav geçişini birleştirmeden sonra o türetir.
 //! - `last_run_at`: en yeni. `updated_at` ile `device_id`: en yeni yazmanınki.
 //!
-//! Ödünler ve eksikler (ilk dördünün yanıtı: `docs/sync/O2-086-D-record-fields.md`):
-//! 1. `best_*` tek KAYITTAN gelir ama kayıt tek deneme değildir: Dart `withRun`
-//!    üç alanı ayrı ayrı büyütür, yani bileşik değer telefonda doğabilir. En iyi
-//!    deneme tek birim olarak saklanmalı. Tempo önde olduğundan gösterilen
-//!    doğruluk eşitlemeden sonra düşebilir (%100/60 ile %85/120: %85/120).
-//! 2. Yük ölçüt sürümü taşımaz; `best_*`, geçişler ve `check` farklı ölçüt
-//!    sürümlerini ayıramaz.
-//! 3. Cihaz başına sayaç ve eski toplu sayım yoktur: 4'te eşitlenmiş iki telefon
-//!    birer kez daha çalışırsa sonuç 6 değil 5'tir.
-//! 4. Sınavın tek tek geçilen bölümleri (`v1_test_flow`) yükte yoktur, birleşmez.
-//! 5. Bilinmeyen kanıt kodu bilinenlere yenilir; daha yeni sürümün kaydı buraya
-//!    gelmeden ayrılmalıdır.
-//! 6. Saati ileri cihazın `last_run_at` değeri kalıcıdır; "son açık ders" bu
+//! Ödünler ve eksikler:
+//! 1. Yedekten ikinci telefona dönen dosya aynı cihaz kimliğini taşır: iki
+//!    telefonun ayrı çalışmalarından yalnız çoğu sayılır (alt sınır, fazla
+//!    değil). Yeni kimliği almak çağıranın işidir (O2-088).
+//! 2. Bilinmeyen kanıt kodu bilinenlere yenilir; daha yeni sürümün kaydı buraya
+//!    gelmeden ayrılmalıdır. Notasız deneme de köprüde reddedilir (O2-086).
+//! 3. Saati ileri cihazın `last_run_at` değeri kalıcıdır; "son açık ders" bu
 //!    alandan değil sunucu sırasından seçilmelidir.
-//! 7. Nesil gerçek zamanı değil adım sayısını ölçer: birbirini görmeden silen ve
+//! 4. Nesil gerçek zamanı değil adım sayısını ölçer: birbirini görmeden silen ve
 //!    yeniden başlatan iki cihazdan nesli yüksek olan kazanır, sonra yapılan
 //!    işlem kaybedebilir.
 
 use std::cmp::{Ordering, Reverse};
 use std::collections::BTreeMap;
 
-/// Kayda özgü ilerleme verisi (Dart `V1PracticeRecord` + `V1LessonCheck`).
-/// Kesirli değerler tam sıra için sabit noktalıdır (binde).
+/// Bütün hâlde çalınmış tek gerçek deneme (Dart `BestAttempt`). Yüzde değil nota
+/// sayısı taşır: Dart ile Rust yuvarlamadan aynı tam sayıları karşılaştırır.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Attempt {
+    pub passed: bool,
+    pub bpm: u16,
+    pub correct: u32,
+    pub different: u32,
+    pub unheard: u32,
+    /// UTC milisaniye.
+    pub at: i64,
+}
+
+/// `pay / payda`, bölmeden karşılaştırılır; payda 0 ise oran 0'dır.
+#[derive(Clone, Copy)]
+struct Ratio(u64, u64);
+
+impl Ratio {
+    fn cmp(self, other: Self) -> Ordering {
+        let fix = |r: Self| if r.1 == 0 { (0, 1) } else { (r.0, r.1) };
+        let ((an, ad), (bn, bd)) = (fix(self), fix(other));
+        (u128::from(an) * u128::from(bd)).cmp(&(u128::from(bn) * u128::from(ad)))
+    }
+}
+
+impl Attempt {
+    fn decided(&self) -> u64 {
+        u64::from(self.correct) + u64::from(self.different)
+    }
+
+    fn total(&self) -> u64 {
+        self.decided() + u64::from(self.unheard)
+    }
+
+    /// Daha iyi deneme büyüktür. Geçen > geçmeyen. Geçenlerde: tempo, doğruluk
+    /// (doğru / karar verilen), duyulma. Geçmeyenlerde: doğru / tümü, duyulma,
+    /// tempo. Sonra çok nota, sonra erken an. Dart `BestAttempt.compareTo` ile aynı
+    /// (`rust/parity/fixtures/best_attempt.v1.json`).
+    fn better_key(&self, other: &Self) -> Ordering {
+        let heard = |a: &Self| Ratio(a.decided(), a.total());
+        self.passed
+            .cmp(&other.passed)
+            .then_with(|| {
+                let correct = u64::from(self.correct);
+                let other_correct = u64::from(other.correct);
+                if self.passed {
+                    self.bpm
+                        .cmp(&other.bpm)
+                        .then_with(|| {
+                            Ratio(correct, self.decided())
+                                .cmp(Ratio(other_correct, other.decided()))
+                        })
+                        .then_with(|| heard(self).cmp(heard(other)))
+                } else {
+                    Ratio(correct, self.total())
+                        .cmp(Ratio(other_correct, other.total()))
+                        .then_with(|| heard(self).cmp(heard(other)))
+                        .then_with(|| self.bpm.cmp(&other.bpm))
+                }
+            })
+            .then_with(|| self.total().cmp(&other.total()))
+            .then_with(|| other.at.cmp(&self.at))
+    }
+
+    /// İkisinden iyi olanı.
+    #[must_use]
+    pub fn better(self, other: Self) -> Self {
+        if self.better_key(&other) == Ordering::Less {
+            other
+        } else {
+            self
+        }
+    }
+}
+
+/// Bir geçiş: an, tempo ve ölçüt sürümü birlikte. `criteria: None` = sürümler
+/// başlamadan önce (1 ile aynı şey değildir).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Pass {
+    pub at: i64,
+    pub bpm: Option<u16>,
+    pub criteria: Option<u32>,
+}
+
+/// `V1LessonCheck`. `evidence`, Dart `V1CheckEvidence` bildirim sırasıdır: 0 öz
+/// bildirim, 1 akort, 2 alıştırma, 3 sınav. Köprü, Dart sıra numarasını değil
+/// JSON adını bu koda çevirmelidir. `criteria: None` = öz bildirim ya da sürüm
+/// öncesi.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Check {
+    pub evidence: u8,
+    pub at: i64,
+    pub criteria: Option<u32>,
+}
+
+/// Bir sınav bölümünün son sonucu (Dart `TestSectionResult`).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Part {
+    pub passed: bool,
+    pub at: i64,
+    pub criteria: Option<u32>,
+}
+
+/// Kayda özgü ilerleme verisi (Dart `V1PracticeRecord` + `V1LessonCheck` + sınav
+/// bölümleri).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Payload {
-    pub runs: u32,
-    pub best_accuracy_permille: Option<u16>,
-    pub best_heard_permille: Option<u16>,
+    /// Cihazı bilinmeyen eski toplam; yalnız eski biçimden ya da birleştirmeden.
+    pub runs_base: u32,
+    /// Cihaz kimliği → o cihazın kendi büyüyen sayacı.
+    pub runs_by_device: BTreeMap<String, u32>,
+    /// Eski ayrı en yüksekler. Kesirler milyonda bir, yuvarlanmış: binde bir,
+    /// %84,49'u %85 gösterirdi.
+    pub best_accuracy_millionths: Option<u32>,
+    pub best_heard_millionths: Option<u32>,
     pub best_bpm: Option<u16>,
+    /// Ölçüt sürümü → o sürümün en iyi denemesi.
+    pub bests: BTreeMap<u32, Attempt>,
     pub last_run_at: Option<i64>,
-    pub passed_at: Option<i64>,
-    pub passed_bpm: Option<u16>,
-    pub completed_at: Option<i64>,
-    pub completed_bpm: Option<u16>,
-    /// `V1LessonCheck`: (kanıt kodu, an). Kod, Dart `V1CheckEvidence` bildirim
-    /// sırasıdır: 0 öz bildirim, 1 akort, 2 alıştırma, 3 sınav. Köprü, Dart
-    /// sıra numarasını değil JSON adını bu koda çevirmelidir.
-    pub check: Option<(u8, i64)>,
+    pub passed: Option<Pass>,
+    pub completed: Option<Pass>,
+    pub check: Option<Check>,
+    /// Bölüm sırası → sonuç. Bilinmeyen sıra da korunur.
+    pub parts: BTreeMap<u32, Part>,
 }
 
 /// Kanıt gücü (Dart `mergeLessonCheck`): öz bildirim < alıştırma geçişi <
@@ -70,40 +180,71 @@ fn check_strength(code: u8) -> u8 {
     }
 }
 
-/// `(an, tempo)` çifti.
-type Pass = (Option<i64>, Option<u16>);
+/// Olan geçiş olmayanı, erken olan geç olanı yener; aynı anda yüksek tempo,
+/// sonra yüksek ölçüt sürümü.
+fn first_pass(a: Option<Pass>, b: Option<Pass>) -> Option<Pass> {
+    max_by_key(a, b, |p| p.map(|p| (Reverse(p.at), p.bpm, p.criteria)))
+}
 
-/// Olan geçiş olmayanı, erken olan geç olanı yener; aynı anda yüksek tempo.
-fn first_pass(a: Pass, b: Pass) -> Pass {
-    max_by_key(a, b, |&(at, bpm)| (at.map(Reverse), bpm))
+/// Geçen bölüm geçmeyeni yener; iki geçişin erkeni, iki kalışın geçi kalır.
+fn join_part(a: Part, b: Part) -> Part {
+    max_by_key(a, b, |p| {
+        let (first, last) = if p.passed {
+            (Some(Reverse(p.at)), None)
+        } else {
+            (None, Some(p.at))
+        };
+        (p.passed, first, last, p.criteria)
+    })
+}
+
+/// İki tablonun birleşimi; ortak anahtarda `pick` seçer, hiçbir anahtar düşmez.
+fn join_maps<K: Ord + Clone, V: Copy>(
+    a: &BTreeMap<K, V>,
+    b: &BTreeMap<K, V>,
+    pick: impl Fn(V, V) -> V,
+) -> BTreeMap<K, V> {
+    let mut out = a.clone();
+    for (key, &value) in b {
+        out.entry(key.clone())
+            .and_modify(|mine| *mine = pick(*mine, value))
+            .or_insert(value);
+    }
+    out
 }
 
 impl Payload {
+    /// Gösterilen çalışma sayısı.
+    #[must_use]
+    pub fn runs(&self) -> u64 {
+        self.runs_by_device
+            .values()
+            .fold(u64::from(self.runs_base), |sum, &n| {
+                sum.saturating_add(u64::from(n))
+            })
+    }
+
     /// Aynı nesildeki iki kaydın alan birleşimi (kurallar: modül başlığı).
     fn join(&self, other: &Self) -> Self {
-        let best = |p: &Self| (p.best_bpm, p.best_accuracy_permille, p.best_heard_permille);
-        let (best_bpm, best_accuracy_permille, best_heard_permille) = best(self).max(best(other));
-        let (passed_at, passed_bpm) = first_pass(
-            (self.passed_at, self.passed_bpm),
-            (other.passed_at, other.passed_bpm),
-        );
-        let (completed_at, completed_bpm) = first_pass(
-            (self.completed_at, self.completed_bpm),
-            (other.completed_at, other.completed_bpm),
-        );
         Self {
-            runs: self.runs.max(other.runs),
-            best_accuracy_permille,
-            best_heard_permille,
-            best_bpm,
+            runs_base: self.runs_base.max(other.runs_base),
+            runs_by_device: join_maps(&self.runs_by_device, &other.runs_by_device, u32::max),
+            best_accuracy_millionths: self
+                .best_accuracy_millionths
+                .max(other.best_accuracy_millionths),
+            best_heard_millionths: self.best_heard_millionths.max(other.best_heard_millionths),
+            best_bpm: self.best_bpm.max(other.best_bpm),
+            bests: join_maps(&self.bests, &other.bests, Attempt::better),
             last_run_at: self.last_run_at.max(other.last_run_at),
-            passed_at,
-            passed_bpm,
-            completed_at,
-            completed_bpm,
+            passed: first_pass(self.passed, other.passed),
+            completed: first_pass(self.completed, other.completed),
             check: max_by_key(self.check, other.check, |c| {
-                c.map(|(code, at)| (check_strength(code), Reverse(at), code))
+                c.map(|c| {
+                    let strength = check_strength(c.evidence);
+                    (strength, Reverse(c.at), c.evidence, c.criteria)
+                })
             }),
+            parts: join_maps(&self.parts, &other.parts, join_part),
         }
     }
 }
@@ -239,7 +380,7 @@ mod tests {
             device_id: dev.into(),
             deleted: false,
             payload: Payload {
-                runs,
+                runs_base: runs,
                 ..Payload::default()
             },
         }
@@ -339,7 +480,7 @@ mod tests {
         for r in [m(&old, &new), m(&new, &old)] {
             let e = r.get("k", "l").unwrap();
             assert_eq!((e.updated_at, e.device_id.as_str()), (11, "a"));
-            assert_eq!(e.payload.runs, 2);
+            assert_eq!(e.payload.runs_base, 2);
         }
     }
 
@@ -371,7 +512,7 @@ mod tests {
         let b = ledger("hesap-2", vec![entry("k", "l", 0, 2, "d", 2)]);
         assert_eq!(a.merge(&b), Err(MergeError::AccountMismatch));
         assert_eq!(b.merge(&a), Err(MergeError::AccountMismatch));
-        assert_eq!(a.get("k", "l").unwrap().payload.runs, 1);
+        assert_eq!(a.get("k", "l").unwrap().payload.runs_base, 1);
     }
 
     #[test]
@@ -441,7 +582,7 @@ mod tests {
             ledger("a", vec![entry("k", "l", 1, 10, "d", 2)]),
         );
         assert_eq!(m(&x, &y), m(&y, &x));
-        assert_eq!(m(&x, &y).get("k", "l").unwrap().payload.runs, 2);
+        assert_eq!(m(&x, &y).get("k", "l").unwrap().payload.runs_base, 2);
     }
 
     /// OST-012 silme kuralları. Her satır: olaylar bir cihaz havuzunda; sonuç
@@ -548,7 +689,7 @@ mod tests {
                     let merged = order
                         .into_iter()
                         .fold(Ledger::new("a"), |acc, e| m(&acc, &ledger("a", vec![e])));
-                    let got = merged.live().next().map(|e| e.payload.runs);
+                    let got = merged.live().next().map(|e| e.payload.runs_base);
                     assert_eq!(got, expected, "{name} (sıra {start}, ters {reverse})");
                     // Mezar taşı kaybolmaz: silinen ders kayıtsız kalmaz.
                     assert!(merged.get("k", "l").is_some(), "{name}");

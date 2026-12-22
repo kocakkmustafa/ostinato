@@ -139,7 +139,7 @@ final class WeeklyGoalStore implements PracticeSessionRecorder {
   /// [loadOrQuarantine] reads files of many records; this file is one.
   static Map<String, WeeklyGoalData> _parse(String text) {
     final json = jsonDecode(text) as Map<String, dynamic>;
-    if (isNewerSchema(json['schemaVersion'])) throw const NewerSchemaFile();
+    if (isNewerSchema(json['schemaVersion'], 1)) throw const NewerSchemaFile();
     return {fileName: WeeklyGoalData.fromJson(json)};
   }
 
@@ -159,16 +159,18 @@ final class WeeklyGoalStore implements PracticeSessionRecorder {
     return status;
   }
 
-  Future<WeeklyGoalStatus> _add(PracticeEntryKind kind, PracticeCourse course) =>
-      _update(
-        (old, today) => WeeklyGoalData(
-          entries: {
-            ...old.entries,
-            PracticeEntry(day: today, kind: kind, course: course),
-          },
-          goalChanges: old.goalChanges,
-        ),
-      );
+  Future<WeeklyGoalStatus> _add(
+    PracticeEntryKind kind,
+    PracticeCourse course,
+  ) => _update(
+    (old, today) => WeeklyGoalData(
+      entries: {
+        ...old.entries,
+        PracticeEntry(day: today, kind: kind, course: course),
+      },
+      goalChanges: old.goalChanges,
+    ),
+  );
 
   @override
   Future<PracticeRecordResult> recordPracticeSession(

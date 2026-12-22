@@ -1,0 +1,234 @@
+{
+ "schema": "ostinato.best-attempt-order.v1",
+ "note": "The better attempt of each pair, in both orders. Read by rust/parity/tests/sync_fields.rs and test/o2_085_t1_record_format_test.dart, so that both sides choose the same one.",
+ "cases": [
+  {
+   "name": "passed at 120 with 85 % beats passed at 60 with 100 %",
+   "better": {
+    "passed": true,
+    "bpm": 120,
+    "correct": 17,
+    "different": 3,
+    "unheard": 0,
+    "at": 1000
+   },
+   "other": {
+    "passed": true,
+    "bpm": 60,
+    "correct": 20,
+    "different": 0,
+    "unheard": 0,
+    "at": 1000
+   }
+  },
+  {
+   "name": "a fast run that is not passed does not beat a passed one",
+   "better": {
+    "passed": true,
+    "bpm": 120,
+    "correct": 17,
+    "different": 3,
+    "unheard": 0,
+    "at": 1000
+   },
+   "other": {
+    "passed": false,
+    "bpm": 140,
+    "correct": 8,
+    "different": 12,
+    "unheard": 0,
+    "at": 1000
+   }
+  },
+  {
+   "name": "passed, same tempo: accuracy decides",
+   "better": {
+    "passed": true,
+    "bpm": 80,
+    "correct": 19,
+    "different": 1,
+    "unheard": 2,
+    "at": 1000
+   },
+   "other": {
+    "passed": true,
+    "bpm": 80,
+    "correct": 18,
+    "different": 2,
+    "unheard": 0,
+    "at": 1000
+   }
+  },
+  {
+   "name": "passed, same tempo and accuracy: heard decides",
+   "better": {
+    "passed": true,
+    "bpm": 80,
+    "correct": 18,
+    "different": 2,
+    "unheard": 0,
+    "at": 1000
+   },
+   "other": {
+    "passed": true,
+    "bpm": 80,
+    "correct": 9,
+    "different": 1,
+    "unheard": 2,
+    "at": 1000
+   }
+  },
+  {
+   "name": "passed, same shares: more notes decide",
+   "better": {
+    "passed": true,
+    "bpm": 80,
+    "correct": 18,
+    "different": 2,
+    "unheard": 0,
+    "at": 1000
+   },
+   "other": {
+    "passed": true,
+    "bpm": 80,
+    "correct": 9,
+    "different": 1,
+    "unheard": 0,
+    "at": 1000
+   }
+  },
+  {
+   "name": "passed, everything else equal: the earlier one",
+   "better": {
+    "passed": true,
+    "bpm": 80,
+    "correct": 18,
+    "different": 2,
+    "unheard": 0,
+    "at": 1000
+   },
+   "other": {
+    "passed": true,
+    "bpm": 80,
+    "correct": 18,
+    "different": 2,
+    "unheard": 0,
+    "at": 2000
+   }
+  },
+  {
+   "name": "accuracy is not rounded: 1000/1001 beats 999/1000",
+   "better": {
+    "passed": true,
+    "bpm": 80,
+    "correct": 1000,
+    "different": 1,
+    "unheard": 0,
+    "at": 1000
+   },
+   "other": {
+    "passed": true,
+    "bpm": 80,
+    "correct": 999,
+    "different": 1,
+    "unheard": 0,
+    "at": 1000
+   }
+  },
+  {
+   "name": "not passed: correct of all notes, not accuracy of the heard ones",
+   "better": {
+    "passed": false,
+    "bpm": 60,
+    "correct": 10,
+    "different": 10,
+    "unheard": 0,
+    "at": 1000
+   },
+   "other": {
+    "passed": false,
+    "bpm": 60,
+    "correct": 2,
+    "different": 0,
+    "unheard": 18,
+    "at": 1000
+   }
+  },
+  {
+   "name": "not passed: a better run beats a faster one",
+   "better": {
+    "passed": false,
+    "bpm": 60,
+    "correct": 12,
+    "different": 8,
+    "unheard": 0,
+    "at": 1000
+   },
+   "other": {
+    "passed": false,
+    "bpm": 140,
+    "correct": 11,
+    "different": 9,
+    "unheard": 0,
+    "at": 1000
+   }
+  },
+  {
+   "name": "not passed, same correct share: heard decides",
+   "better": {
+    "passed": false,
+    "bpm": 60,
+    "correct": 10,
+    "different": 10,
+    "unheard": 0,
+    "at": 1000
+   },
+   "other": {
+    "passed": false,
+    "bpm": 90,
+    "correct": 10,
+    "different": 5,
+    "unheard": 5,
+    "at": 1000
+   }
+  },
+  {
+   "name": "not passed, same shares: tempo decides",
+   "better": {
+    "passed": false,
+    "bpm": 70,
+    "correct": 10,
+    "different": 10,
+    "unheard": 0,
+    "at": 1000
+   },
+   "other": {
+    "passed": false,
+    "bpm": 60,
+    "correct": 10,
+    "different": 10,
+    "unheard": 0,
+    "at": 1000
+   }
+  },
+  {
+   "name": "not passed: something heard beats nothing heard",
+   "better": {
+    "passed": false,
+    "bpm": 60,
+    "correct": 0,
+    "different": 1,
+    "unheard": 9,
+    "at": 1000
+   },
+   "other": {
+    "passed": false,
+    "bpm": 90,
+    "correct": 0,
+    "different": 0,
+    "unheard": 10,
+    "at": 1000
+   }
+  }
+ ]
+}

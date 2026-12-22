@@ -5,8 +5,14 @@ import 'package:path_provider/path_provider.dart';
 
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
+import '../practice/loop/practice_outcome.dart' show practiceCriteriaVersion;
 import '../practice/loop/practice_progress_store.dart'
-    show NewerSchemaFile, deleteCourseFile, isNewerSchema, loadOrQuarantine;
+    show
+        NewerSchemaFile,
+        deleteCourseFile,
+        loadOrQuarantine,
+        progressFileFormat,
+        progressFormatOf;
 
 /// One section's latest result in a test flow. A passed section stays passed;
 /// a later different result never undoes it (only failed parts are retried).
@@ -15,16 +21,29 @@ final class TestSectionResult {
     required this.index,
     required this.passed,
     required this.at,
+    this.criteria,
+    this.generation,
   });
 
+  /// The part's identity: its place in the lesson file. The order is pinned
+  /// (`test/o2_085_t1_record_format_test.dart`); new parts go to the end.
   final int index;
   final bool passed;
   final DateTime at;
+
+  /// The rules it was judged with ([practiceCriteriaVersion]); null = a
+  /// self-check, or from before there were versions.
+  final int? criteria;
+
+  /// Deletion generation; null = not known yet. Only kept (O2-088 sets it).
+  final int? generation;
 
   Map<String, Object?> toJson() => {
     'index': index,
     'passed': passed,
     'at': at.toUtc().toIso8601String(),
+    'criteria': criteria,
+    'generation': ?generation,
   };
 
   factory TestSectionResult.fromJson(Map<String, dynamic> json) =>
@@ -32,6 +51,8 @@ final class TestSectionResult {
         index: json['index'] as int,
         passed: json['passed'] as bool,
         at: DateTime.parse(json['at'] as String),
+        criteria: json['criteria'] as int?,
+        generation: json['generation'] as int?,
       );
 }
 
@@ -95,10 +116,7 @@ final class TestFlowStore implements TestFlowProgress {
 
   static Map<String, Map<int, TestSectionResult>> _parse(String text) {
     final decoded = jsonDecode(text) as Map<String, dynamic>;
-    if (isNewerSchema(decoded['schemaVersion'])) throw const NewerSchemaFile();
-    if (decoded['schemaVersion'] != 1) {
-      throw const FormatException('Unsupported test flow schema');
-    }
+    progressFormatOf(decoded);
     final lessons = decoded['lessons'] as Map<String, dynamic>;
     return {
       for (final e in lessons.entries)
@@ -120,12 +138,14 @@ final class TestFlowStore implements TestFlowProgress {
   Future<Map<int, TestSectionResult>> load(String lessonId) =>
       _run((file) async => (await _loadAll(file))[lessonId] ?? {});
 
+  /// [criteria]: null for a part that is not measured (a self-check).
   @override
   Future<TestSectionResult> record(
     String lessonId,
     int index, {
     required bool passed,
     DateTime? at,
+    int? criteria = practiceCriteriaVersion,
   }) => _run((file) async {
     if (lessonId.isEmpty || index < 0) throw ArgumentError('Invalid section');
     final all = await _loadAll(file);
@@ -137,6 +157,8 @@ final class TestFlowStore implements TestFlowProgress {
         index: index,
         passed: passed,
         at: (at ?? DateTime.now()).toUtc(),
+        criteria: criteria,
+        generation: old?.generation,
       ),
     );
     if (identical(next, old)) return next;
@@ -145,7 +167,7 @@ final class TestFlowStore implements TestFlowProgress {
     final tmp = File('${file.path}.tmp');
     await tmp.writeAsString(
       jsonEncode({
-        'schemaVersion': 1,
+        'schemaVersion': progressFileFormat,
         'lessons': {
           for (final e in all.entries)
             e.key: [for (final r in e.value.values) r.toJson()],
@@ -163,3 +185,22 @@ TestSectionResult mergeSectionResult(
   TestSectionResult? old,
   TestSectionResult next,
 ) => old != null && old.passed ? old : next;
+
+/// The test pass that follows from [parts] when every part in [required] is
+/// passed, else null. Every phone that knows the same parts gets the same one:
+/// the time of the last pass that was needed, and the lowest criteria version
+/// among them (null when one has none).
+({DateTime at, int? criteria})? testPassOf(
+  Map<int, TestSectionResult> parts,
+  Iterable<int> required,
+) {
+  final passes = [for (final i in required) ?parts[i]].where((p) => p.passed);
+  if (passes.isEmpty || passes.length < required.length) return null;
+  final versions = [for (final p in passes) p.criteria];
+  return (
+    at: passes.map((p) => p.at).reduce((a, b) => b.isAfter(a) ? b : a),
+    criteria: versions.contains(null)
+        ? null
+        : versions.nonNulls.reduce((a, b) => b < a ? b : a),
+  );
+}

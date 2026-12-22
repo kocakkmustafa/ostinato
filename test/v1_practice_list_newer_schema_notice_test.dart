@@ -131,7 +131,7 @@ void main() {
   );
 
   String newerFile() => jsonEncode({
-    'schemaVersion': 2,
+    'schemaVersion': 3,
     'records': [
       {'lessonId': 'a', 'runs': 1, 'evidence': 'measured_practice'},
     ],

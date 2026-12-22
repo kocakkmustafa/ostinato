@@ -2,7 +2,7 @@
 //!
 //! Kanıtlanan: varış sırası ve gruplama sonucu değiştirmez, aynı kaydı yeniden
 //! göndermek hiçbir şey değiştirmez, hiçbir ders ya da geçiş kaybolmaz, iki
-//! tarafta da olmayan başarı üretilmez, çalışma sayısı iki kez sayılmaz ve
+//! tarafta da olmayan başarı üretilmez, her çalışma bir kez sayılır ve
 //! O2-084 silme kuralları sürer. Beklenti girdilerden hesaplanır.
 #![allow(
     clippy::unwrap_used,
@@ -16,7 +16,8 @@
 mod sync;
 
 use proptest::prelude::*;
-use sync::{Entry, Ledger, Payload};
+use std::collections::BTreeMap;
+use sync::{Attempt, Check, Entry, Ledger, Part, Pass, Payload};
 
 const YEAR: i64 = 365 * 24 * 3600 * 1000;
 const NOW: i64 = 1_800_000_000_000;
@@ -72,26 +73,98 @@ fn permutations(n: usize) -> Vec<Vec<usize>> {
     out
 }
 
-/// Ölçülmüş tek denemenin sonucu.
-fn best(accuracy: u16, heard: u16, bpm: Option<u16>) -> Payload {
+/// Eski üç ayrı en yüksek değer.
+fn highs(accuracy: u32, heard: u32, bpm: Option<u16>) -> Payload {
     Payload {
-        best_accuracy_permille: Some(accuracy),
-        best_heard_permille: Some(heard),
+        best_accuracy_millionths: Some(accuracy),
+        best_heard_millionths: Some(heard),
         best_bpm: bpm,
         ..Payload::default()
     }
 }
 
-fn runs(runs: u32) -> Payload {
+/// 20 notalık, hepsi duyulmuş deneme.
+fn attempt(passed: bool, bpm: u16, correct: u32) -> Attempt {
+    Attempt {
+        passed,
+        bpm,
+        correct,
+        different: 20 - correct,
+        unheard: 0,
+        at: NOW,
+    }
+}
+
+fn bests<const N: usize>(entries: [(u32, Attempt); N]) -> Payload {
     Payload {
-        runs,
+        bests: BTreeMap::from(entries),
         ..Payload::default()
     }
 }
 
-fn check(code: u8, at: i64) -> Payload {
+fn runs<const N: usize>(base: u32, by_device: [(&str, u32); N]) -> Payload {
     Payload {
-        check: Some((code, at)),
+        runs_base: base,
+        runs_by_device: by_device
+            .into_iter()
+            .map(|(id, n)| (id.to_owned(), n))
+            .collect(),
+        ..Payload::default()
+    }
+}
+
+fn check(evidence: u8, at: i64) -> Payload {
+    versioned_check(evidence, at, None)
+}
+
+fn versioned_check(evidence: u8, at: i64, criteria: Option<u32>) -> Payload {
+    Payload {
+        check: Some(Check {
+            evidence,
+            at,
+            criteria,
+        }),
+        ..Payload::default()
+    }
+}
+
+fn pass(at: i64, bpm: u16) -> Option<Pass> {
+    versioned_pass(at, bpm, None)
+}
+
+fn versioned_pass(at: i64, bpm: u16, criteria: Option<u32>) -> Option<Pass> {
+    Some(Pass {
+        at,
+        bpm: Some(bpm),
+        criteria,
+    })
+}
+
+fn passed(at: i64, bpm: u16) -> Payload {
+    Payload {
+        passed: pass(at, bpm),
+        ..Payload::default()
+    }
+}
+
+fn completed(at: i64, bpm: u16) -> Payload {
+    Payload {
+        completed: pass(at, bpm),
+        ..passed(at, bpm)
+    }
+}
+
+fn part(passed: bool, at: i64) -> Part {
+    Part {
+        passed,
+        at,
+        criteria: Some(1),
+    }
+}
+
+fn parts<const N: usize>(entries: [(u32, Part); N]) -> Payload {
+    Payload {
+        parts: BTreeMap::from(entries),
         ..Payload::default()
     }
 }
@@ -101,68 +174,149 @@ fn check(code: u8, at: i64) -> Payload {
 /// denenir, yük hiçbirine bağlı olmamalı.
 #[test]
 fn field_rules_table() {
-    let passed = |at, bpm| Payload {
-        passed_at: Some(at),
-        passed_bpm: Some(bpm),
-        ..Payload::default()
-    };
-    let completed = |at, bpm| Payload {
-        completed_at: Some(at),
-        completed_bpm: Some(bpm),
-        ..passed(at, bpm)
-    };
     let table: Vec<(&str, Vec<Payload>, Payload)> = vec![
         (
-            "çalışma sayısı toplanmaz: ayırt edilemeyen kopyalarda alt sınır",
-            vec![runs(3), runs(4)],
-            runs(4),
+            "eski toplamlar toplanmaz: ayırt edilemeyen kopyalarda alt sınır",
+            vec![runs(3, []), runs(4, [])],
+            runs(4, []),
+        ),
+        (
+            "4'te eşitlenmiş iki telefon birer kez daha çalışır: 6",
+            vec![runs(4, [("a", 1)]), runs(4, [("b", 1)])],
+            runs(4, [("a", 1), ("b", 1)]),
         ),
         (
             "aynı kayıt üç kez gelir: sayı artmaz",
-            vec![runs(3), runs(3), runs(3)],
-            runs(3),
+            vec![
+                runs(4, [("a", 1)]),
+                runs(4, [("a", 1)]),
+                runs(4, [("a", 1)]),
+            ],
+            runs(4, [("a", 1)]),
         ),
         (
-            "tek denemelik kayıtlar, hızlı ama eksik + yavaş ve doğru: hayalî rekor yok",
-            vec![best(500, 990, None), best(950, 900, Some(60))],
-            best(950, 900, Some(60)),
+            "aynı cihazın eski ve yeni kopyası: büyüğü",
+            vec![runs(0, [("a", 5), ("b", 1)]), runs(0, [("a", 3), ("b", 2)])],
+            runs(0, [("a", 5), ("b", 2)]),
         ),
         (
-            "iki geçer deneme: tempo ile doğruluk aynı taraftan gelir",
-            vec![best(1000, 1000, Some(60)), best(850, 900, Some(120))],
-            best(850, 900, Some(120)),
+            "iki geçer deneme: 120'de %85, hiçbir zaman 120'de %100 değil",
+            vec![
+                bests([(1, attempt(true, 60, 20))]),
+                bests([(1, attempt(true, 120, 17))]),
+            ],
+            bests([(1, attempt(true, 120, 17))]),
         ),
         (
-            "aynı tempo: doğruluğu yüksek taraf bütün gelir",
-            vec![best(850, 1000, Some(80)), best(900, 820, Some(80))],
-            best(900, 820, Some(80)),
+            "bütün ama geçmeyen hızlı deneme geçeni yenmez",
+            vec![
+                bests([(1, attempt(false, 140, 8))]),
+                bests([(1, attempt(true, 120, 17))]),
+            ],
+            bests([(1, attempt(true, 120, 17))]),
         ),
         (
-            "geçmemiş iki deneme: doğruluk ile duyulma karışmaz",
-            vec![best(700, 300, None), best(400, 900, None)],
-            best(700, 300, None),
+            "ölçüt sürümleri karşılaştırılmaz: ikisi de kalır",
+            vec![
+                bests([(1, attempt(true, 120, 17))]),
+                bests([(2, attempt(true, 80, 20))]),
+            ],
+            bests([(1, attempt(true, 120, 17)), (2, attempt(true, 80, 20))]),
+        ),
+        (
+            "eski üç en yüksek ayrı ayrı kalır, deneme sayılmaz",
+            vec![
+                highs(1_000_000, 990_000, Some(60)),
+                highs(850_000, 1_000_000, Some(120)),
+                bests([(1, attempt(true, 100, 18))]),
+            ],
+            Payload {
+                bests: BTreeMap::from([(1, attempt(true, 100, 18))]),
+                ..highs(1_000_000, 1_000_000, Some(120))
+            },
+        ),
+        (
+            "yeni sürüm eski geçişi geri almaz",
+            vec![
+                Payload {
+                    passed: versioned_pass(NOW + 5, 80, Some(2)),
+                    ..Payload::default()
+                },
+                passed(NOW, 120),
+            ],
+            passed(NOW, 120),
+        ),
+        (
+            "geçişte her şey eşit: yüksek sürüm, sürümsüz en düşük",
+            vec![
+                passed(NOW, 60),
+                Payload {
+                    passed: versioned_pass(NOW, 60, Some(1)),
+                    ..Payload::default()
+                },
+            ],
+            Payload {
+                passed: versioned_pass(NOW, 60, Some(1)),
+                ..Payload::default()
+            },
+        ),
+        (
+            "kontrolde sürüm yalnız tam eşitlikte seçer",
+            vec![
+                versioned_check(TEST, NOW, None),
+                versioned_check(TEST, NOW, Some(1)),
+                versioned_check(TEST, NOW + 1, Some(9)),
+                versioned_check(DRILL, NOW - 1, Some(9)),
+            ],
+            versioned_check(TEST, NOW, Some(1)),
+        ),
+        (
+            "iki telefonda geçilen bölümler birleşir, bilinmeyen sıra korunur",
+            vec![
+                parts([
+                    (0, part(true, NOW)),
+                    (1, part(true, NOW + 1)),
+                    (2, part(false, NOW + 9)),
+                ]),
+                parts([
+                    (2, part(true, NOW + 2)),
+                    (3, part(true, NOW + 3)),
+                    (99, part(true, NOW)),
+                ]),
+            ],
+            parts([
+                (0, part(true, NOW)),
+                (1, part(true, NOW + 1)),
+                (2, part(true, NOW + 2)),
+                (3, part(true, NOW + 3)),
+                (99, part(true, NOW)),
+            ]),
+        ),
+        (
+            "bölümde iki geçişin erkeni, iki kalışın geçi",
+            vec![
+                parts([(0, part(true, NOW + 5)), (1, part(false, NOW))]),
+                parts([(0, part(true, NOW)), (1, part(false, NOW + 5))]),
+            ],
+            parts([(0, part(true, NOW)), (1, part(false, NOW + 5))]),
         ),
         (
             "bir telefonda geçilen ders öbürünün yeni denemesiyle kaybolmaz",
             vec![
                 Payload {
-                    runs: 1,
-                    ..best(400, 900, None)
+                    runs_base: 1,
+                    ..highs(400_000, 900_000, None)
                 },
                 Payload {
-                    runs: 5,
-                    best_accuracy_permille: Some(900),
-                    best_heard_permille: Some(950),
-                    best_bpm: Some(80),
-                    ..passed(NOW, 80)
+                    runs_base: 5,
+                    passed: pass(NOW, 80),
+                    ..highs(900_000, 950_000, Some(80))
                 },
             ],
             Payload {
-                runs: 5,
-                best_accuracy_permille: Some(900),
-                best_heard_permille: Some(950),
-                best_bpm: Some(80),
-                ..passed(NOW, 80)
+                runs_base: 5,
+                passed: pass(NOW, 80),
+                ..highs(900_000, 950_000, Some(80))
             },
         ),
         (
@@ -174,8 +328,7 @@ fn field_rules_table() {
             "bir taraf geçti, öbürü hedef tempoda bitirdi: ikisi de kalır",
             vec![passed(NOW, 60), completed(NOW + 9, 100)],
             Payload {
-                completed_at: Some(NOW + 9),
-                completed_bpm: Some(100),
+                completed: pass(NOW + 9, 100),
                 ..passed(NOW, 60)
             },
         ),
@@ -183,7 +336,11 @@ fn field_rules_table() {
             "aynı an, temposu bilinmeyen: bilinen tempo kalır",
             vec![
                 Payload {
-                    passed_at: Some(NOW),
+                    passed: Some(Pass {
+                        at: NOW,
+                        bpm: None,
+                        criteria: None,
+                    }),
                     ..Payload::default()
                 },
                 passed(NOW, 60),
@@ -197,11 +354,14 @@ fn field_rules_table() {
         ),
         (
             "saat bir yıl ileri ya da geri: geçiş de bitirme de kaybolmaz",
-            vec![completed(NOW + YEAR, 100), passed(NOW - YEAR, 60), runs(2)],
+            vec![
+                completed(NOW + YEAR, 100),
+                passed(NOW - YEAR, 60),
+                runs(2, []),
+            ],
             Payload {
-                runs: 2,
-                completed_at: Some(NOW + YEAR),
-                completed_bpm: Some(100),
+                runs_base: 2,
+                completed: pass(NOW + YEAR, 100),
                 ..passed(NOW - YEAR, 60)
             },
         ),
@@ -250,10 +410,10 @@ fn field_rules_table() {
         ),
         (
             "öz bildirim ölçülmüş geçiş üretmez",
-            vec![check(SELF_REPORT, NOW), best(700, 700, None)],
+            vec![check(SELF_REPORT, NOW), highs(700_000, 700_000, None)],
             Payload {
-                check: Some((SELF_REPORT, NOW)),
-                ..best(700, 700, None)
+                check: check(SELF_REPORT, NOW).check,
+                ..highs(700_000, 700_000, None)
             },
         ),
     ];
@@ -287,17 +447,17 @@ fn field_rules_table() {
 #[test]
 fn fields_never_cross_a_generation_or_a_tombstone() {
     let old = Payload {
-        runs: 9,
-        passed_at: Some(1),
-        passed_bpm: Some(90),
-        check: Some((TEST, 1)),
-        ..best(990, 990, Some(90))
+        passed: pass(1, 90),
+        check: check(TEST, 1).check,
+        bests: bests([(1, attempt(true, 90, 20))]).bests,
+        parts: parts([(0, part(true, 1))]).parts,
+        ..runs(9, [("d3", 9)])
     };
     let events = [
         entry("l", 0, NOW + YEAR, "d3", old.clone()),
         tomb("l", 1, NOW, "d1"),
         entry("l", 1, NOW + YEAR, "d2", old),
-        entry("l", 2, NOW - YEAR, "d1", runs(1)),
+        entry("l", 2, NOW - YEAR, "d1", runs(0, [("d1", 1)])),
     ];
     for order in permutations(events.len()) {
         let all = order.iter().fold(Ledger::new("a"), |acc, &i| {
@@ -314,31 +474,97 @@ fn fields_never_cross_a_generation_or_a_tombstone() {
     }
 }
 
+/// Ortak düzen: Dart `BestAttempt` aynı dosyayı okur.
+#[test]
+fn best_attempt_order_is_the_shared_one() {
+    let doc: serde_json::Value =
+        serde_json::from_str(include_str!("../fixtures/best_attempt.v1.json")).unwrap();
+    let count = |v: &serde_json::Value| u32::try_from(v.as_u64().unwrap()).unwrap();
+    let read = |v: &serde_json::Value| Attempt {
+        passed: v["passed"].as_bool().unwrap(),
+        bpm: u16::try_from(count(&v["bpm"])).unwrap(),
+        correct: count(&v["correct"]),
+        different: count(&v["different"]),
+        unheard: count(&v["unheard"]),
+        at: v["at"].as_i64().unwrap(),
+    };
+    let cases = doc["cases"].as_array().unwrap();
+    assert!(cases.len() >= 12);
+    for case in cases {
+        let (better, other) = (read(&case["better"]), read(&case["other"]));
+        assert_eq!(better.better(other), better, "{}", case["name"]);
+        assert_eq!(other.better(better), better, "{}", case["name"]);
+    }
+}
+
 /// Dar değer aralığı: eşitlikler ve çakışmalar sık çıkar.
 fn payload() -> impl Strategy<Value = Payload> {
     let small = || prop::option::of(0..3_u16);
-    let at = || prop::option::of(0..3_i64);
+    let wide = || prop::option::of(0..3_u32);
+    let version = || prop::option::of(1..3_u32);
+    let a_pass = move || {
+        prop::option::of(
+            (0..3_i64, small(), version()).prop_map(|(at, bpm, criteria)| Pass {
+                at,
+                bpm,
+                criteria,
+            }),
+        )
+    };
+    // Notasız deneme de olabilir: yasalar bozuk girdide de geçerli.
+    let counts = (0..3_u32, 0..3_u32, 0..3_u32);
+    let an_attempt = (any::<bool>(), 0..3_u16, counts, 0..3_i64).prop_map(
+        |(passed, bpm, (correct, different, unheard), at)| Attempt {
+            passed,
+            bpm,
+            correct,
+            different,
+            unheard,
+            at,
+        },
+    );
+    let a_part = (any::<bool>(), 0..3_i64, version()).prop_map(|(passed, at, criteria)| Part {
+        passed,
+        at,
+        criteria,
+    });
+    let a_check = (0..5_u8, 0..3_i64, version()).prop_map(|(evidence, at, criteria)| Check {
+        evidence,
+        at,
+        criteria,
+    });
     (
-        (0..4_u32, small(), small(), small(), at()),
-        (at(), small(), at(), small()),
-        prop::option::of((0..5_u8, 0..3_i64)),
+        (
+            0..4_u32,
+            prop::collection::btree_map("[a-c]", 0..4_u32, 0..3),
+            wide(),
+            wide(),
+            small(),
+            prop::collection::btree_map(1..3_u32, an_attempt, 0..3),
+        ),
+        (prop::option::of(0..3_i64), a_pass(), a_pass()),
+        (
+            prop::option::of(a_check),
+            prop::collection::btree_map(0..3_u32, a_part, 0..3),
+        ),
     )
         .prop_map(
             |(
-                (runs, best_accuracy_permille, best_heard_permille, best_bpm, last_run_at),
-                (passed_at, passed_bpm, completed_at, completed_bpm),
-                check,
+                (runs_base, runs_by_device, accuracy, heard, best_bpm, bests),
+                (last_run_at, passed, completed),
+                (check, parts),
             )| Payload {
-                runs,
-                best_accuracy_permille,
-                best_heard_permille,
+                runs_base,
+                runs_by_device,
+                best_accuracy_millionths: accuracy,
+                best_heard_millionths: heard,
                 best_bpm,
+                bests,
                 last_run_at,
-                passed_at,
-                passed_bpm,
-                completed_at,
-                completed_bpm,
+                passed,
+                completed,
                 check,
+                parts,
             },
         )
 }
@@ -414,28 +640,54 @@ proptest! {
             // Kaynak: birbirine bağlı alanlar tek bir girdiden bütün gelir.
             prop_assert!(src.iter().any(|e| (e.updated_at, &e.device_id)
                 == (got.updated_at, &got.device_id)));
-            prop_assert!(ps.iter().any(|q|
-                (q.best_accuracy_permille, q.best_heard_permille, q.best_bpm)
-                    == (p.best_accuracy_permille, p.best_heard_permille, p.best_bpm)),
-                "hayalî rekor");
-            prop_assert!(ps.iter().any(|q|
-                (q.passed_at, q.passed_bpm) == (p.passed_at, p.passed_bpm)));
-            prop_assert!(ps.iter().any(|q|
-                (q.completed_at, q.completed_bpm) == (p.completed_at, p.completed_bpm)));
+            for (version, best) in &p.bests {
+                prop_assert!(
+                    ps.iter().any(|q| q.bests.get(version) == Some(best)),
+                    "hayalî rekor"
+                );
+            }
+            prop_assert!(ps.iter().any(|q| q.passed == p.passed));
+            prop_assert!(ps.iter().any(|q| q.completed == p.completed));
             prop_assert!(ps.iter().any(|q| q.check == p.check));
+            for (index, part) in &p.parts {
+                prop_assert!(ps.iter().any(|q| q.parts.get(index) == Some(part)));
+            }
 
-            // Kayıp yok: bir tarafta olan geçiş, kontrol ve en iyi tempo kalır.
-            prop_assert_eq!(p.passed_at.is_some(), ps.iter().any(|q| q.passed_at.is_some()));
-            prop_assert_eq!(
-                p.completed_at.is_some(),
-                ps.iter().any(|q| q.completed_at.is_some())
-            );
+            // Kayıp yok: bir tarafta olan her başarı kalır, yüksekler düşmez.
+            prop_assert_eq!(p.passed.is_some(), ps.iter().any(|q| q.passed.is_some()));
+            prop_assert_eq!(p.completed.is_some(), ps.iter().any(|q| q.completed.is_some()));
             prop_assert_eq!(p.check.is_some(), ps.iter().any(|q| q.check.is_some()));
             prop_assert_eq!(p.best_bpm, ps.iter().filter_map(|q| q.best_bpm).max());
+            prop_assert_eq!(
+                p.best_accuracy_millionths,
+                ps.iter().filter_map(|q| q.best_accuracy_millionths).max()
+            );
+            prop_assert_eq!(
+                p.best_heard_millionths,
+                ps.iter().filter_map(|q| q.best_heard_millionths).max()
+            );
             prop_assert_eq!(p.last_run_at, ps.iter().filter_map(|q| q.last_run_at).max());
+            for q in &ps {
+                for (version, theirs) in &q.bests {
+                    let mine = p.bests.get(version);
+                    prop_assert!(mine.is_some(), "sürüm kayboldu");
+                    prop_assert!(mine.unwrap().passed || !theirs.passed, "geçen deneme kayboldu");
+                }
+                for (index, theirs) in &q.parts {
+                    let mine = p.parts.get(index);
+                    prop_assert!(mine.is_some(), "bölüm kayboldu");
+                    prop_assert!(mine.unwrap().passed || !theirs.passed, "geçilen bölüm kayboldu");
+                }
+            }
 
             // Çift sayım yok, geri düşme de yok.
-            prop_assert_eq!(Some(p.runs), ps.iter().map(|q| q.runs).max());
+            prop_assert_eq!(Some(p.runs_base), ps.iter().map(|q| q.runs_base).max());
+            for id in ["a", "b", "c"] {
+                prop_assert_eq!(
+                    p.runs_by_device.get(id),
+                    ps.iter().filter_map(|q| q.runs_by_device.get(id)).max()
+                );
+            }
         }
     }
 }
@@ -444,39 +696,50 @@ const DEVICES: usize = 3;
 
 #[derive(Clone, Debug)]
 enum Op {
-    /// (cihaz, doğruluk, tempo): geçme 800, hedef tempo 100.
-    Run(usize, u16, u16),
+    /// (cihaz, doğru nota / 20, tempo): geçme 16, hedef tempo 100.
+    Run(usize, u32, u16),
     /// (cihaz, kanıt kodu).
     Check(usize, u8),
+    /// (cihaz, bölüm, geçti).
+    Part(usize, u32, bool),
     Pull(usize, usize),
 }
 
 fn op() -> impl Strategy<Value = Op> {
     let d = 0..DEVICES;
     prop_oneof![
-        4 => (d.clone(), 600..=1000_u16, 50..=120_u16).prop_map(|(d, a, b)| Op::Run(d, a, b)),
+        4 => (d.clone(), 10..=20_u32, 50..=120_u16).prop_map(|(d, c, b)| Op::Run(d, c, b)),
         1 => (d.clone(), 0..4_u8).prop_map(|(d, c)| Op::Check(d, c)),
+        2 => (d.clone(), 0..4_u32, any::<bool>()).prop_map(|(d, i, p)| Op::Part(d, i, p)),
         4 => (d.clone(), d).prop_map(|(a, b)| Op::Pull(a, b)),
     ]
 }
 
 /// Dart `V1PracticeRecord.withRun` ile aynı katlama.
-fn with_run(old: &Payload, accuracy: u16, bpm: u16, at: i64) -> Payload {
-    let passes = accuracy >= 800;
-    let completes = passes && bpm >= 100;
+fn with_run(old: &Payload, device: &str, run: Attempt) -> Payload {
     let mut p = old.clone();
-    p.runs += 1;
-    p.best_accuracy_permille = p.best_accuracy_permille.max(Some(accuracy));
-    p.best_heard_permille = p.best_heard_permille.max(Some(accuracy));
-    p.last_run_at = Some(at);
-    if passes {
-        p.best_bpm = p.best_bpm.max(Some(bpm));
-        if p.passed_at.is_none() {
-            (p.passed_at, p.passed_bpm) = (Some(at), Some(bpm));
+    *p.runs_by_device.entry(device.to_owned()).or_insert(0) += 1;
+    p.best_accuracy_millionths = p.best_accuracy_millionths.max(Some(run.correct * 50_000));
+    p.best_heard_millionths = Some(1_000_000);
+    p.last_run_at = Some(run.at);
+    let best = p.bests.get(&1).map_or(run, |old| old.better(run));
+    p.bests.insert(1, best);
+    if run.passed {
+        p.best_bpm = p.best_bpm.max(Some(run.bpm));
+        p.passed = p.passed.or(pass(run.at, run.bpm));
+        if run.bpm >= 100 {
+            p.completed = p.completed.or(pass(run.at, run.bpm));
         }
     }
-    if completes && p.completed_at.is_none() {
-        (p.completed_at, p.completed_bpm) = (Some(at), Some(bpm));
+    p
+}
+
+/// Dart `mergeSectionResult`: geçen bölüm geçmiş kalır, yoksa sonuncusu.
+fn with_part(old: &Payload, index: u32, result: Part) -> Payload {
+    let mut p = old.clone();
+    let slot = p.parts.entry(index).or_insert(result);
+    if !slot.passed {
+        *slot = result;
     }
     p
 }
@@ -484,40 +747,55 @@ fn with_run(old: &Payload, accuracy: u16, bpm: u16, at: i64) -> Payload {
 proptest! {
     #![proptest_config(ProptestConfig::with_cases(512))]
 
-    /// Saatleri kaymış telefonlar çalışır ve rastgele, tekrar tekrar eşitlenir;
-    /// sonuç gerçekten yapılmış denemelerle karşılaştırılır.
+    /// Saatleri kaymış telefonlar aynı eski kopyadan (`base`) başlar, çalışır ve
+    /// rastgele, tekrar tekrar eşitlenir; sonuç gerçekten yapılmış denemelerle
+    /// karşılaştırılır.
     #[test]
-    fn device_histories_keep_every_success_and_count_nothing_twice(
+    fn device_histories_keep_every_success_and_count_every_run_once(
         skew in prop::array::uniform3(-YEAR..YEAR),
+        base in 0..5_u32,
         ops in prop::collection::vec(op(), 0..50),
     ) {
-        let mut devices: Vec<Ledger> = (0..DEVICES).map(|_| Ledger::new("a")).collect();
-        let mut attempts = Vec::new();
+        let mut devices: Vec<Ledger> = (0..DEVICES)
+            .map(|d| single(entry("l", 0, NOW - 1, &format!("d{d}"), runs(base, []))))
+            .collect();
+        let mut attempts: Vec<Attempt> = Vec::new();
         let mut checks = Vec::new();
-        let mut own_runs = [0_u32; DEVICES];
+        let mut results: Vec<(u32, Part)> = Vec::new();
         for (step, op) in ops.iter().enumerate() {
             let now = NOW + i64::try_from(step).unwrap() * 1000;
             let current = |d: usize, devices: &[Ledger]| {
-                devices[d].get("k", "l").map(|e| e.payload.clone()).unwrap_or_default()
+                devices[d].get("k", "l").unwrap().payload.clone()
+            };
+            let write = |d: usize, devices: &mut [Ledger], next: Payload| {
+                devices[d].upsert(entry("l", 0, now + skew[d], &format!("d{d}"), next));
             };
             match *op {
-                Op::Run(d, accuracy, bpm) => {
-                    let at = now + skew[d];
-                    let next = with_run(&current(d, &devices), accuracy, bpm, at);
-                    devices[d].upsert(entry("l", 0, at, &format!("d{d}"), next));
-                    attempts.push((at, accuracy, bpm));
-                    own_runs[d] += 1;
+                Op::Run(d, correct, bpm) => {
+                    let run = Attempt {
+                        at: now + skew[d],
+                        ..attempt(correct >= 16, bpm, correct)
+                    };
+                    let next = with_run(&current(d, &devices), &format!("d{d}"), run);
+                    write(d, &mut devices, next);
+                    attempts.push(run);
                 }
                 Op::Check(d, code) => {
-                    let at = now + skew[d];
-                    let next = Payload { check: Some((code, at)), ..current(d, &devices) };
-                    devices[d].upsert(entry("l", 0, at, &format!("d{d}"), next));
-                    checks.push((code, at));
+                    let done = check(code, now + skew[d]).check;
+                    let next = Payload { check: done, ..current(d, &devices) };
+                    write(d, &mut devices, next);
+                    checks.push(done.unwrap());
+                }
+                Op::Part(d, index, passed) => {
+                    let result = part(passed, now + skew[d]);
+                    let next = with_part(&current(d, &devices), index, result);
+                    write(d, &mut devices, next);
+                    results.push((index, result));
                 }
                 Op::Pull(a, b) => {
-                    let before = current(a, &devices).runs;
+                    let before = current(a, &devices).runs();
                     devices[a] = m(&devices[a], &devices[b]);
-                    prop_assert!(current(a, &devices).runs >= before);
+                    prop_assert!(current(a, &devices).runs() >= before);
                 }
             }
         }
@@ -527,37 +805,52 @@ proptest! {
         for l in &devices {
             prop_assert_eq!(&m(&all, l), &all, "yeniden gönderim");
         }
-        let Some(e) = all.get("k", "l") else {
-            prop_assert!(attempts.is_empty() && checks.is_empty(), "ders kayboldu");
-            return Ok(());
-        };
-        let p = &e.payload;
+        let p = &all.get("k", "l").unwrap().payload;
 
-        // Çift sayım 0: gerçek toplamı aşmaz, hiçbir telefonun kendi sayısının altına düşmez.
-        prop_assert!(p.runs <= u32::try_from(attempts.len()).unwrap());
-        prop_assert!(p.runs >= own_runs.iter().copied().max().unwrap());
+        // Her çalışma tam bir kez sayılır; eski toplam bir kez eklenir.
+        prop_assert_eq!(p.runs(), u64::from(base) + u64::try_from(attempts.len()).unwrap());
+
+        // En iyi deneme: gerçekten çalınmış, geçen varsa geçenlerin en hızlısı.
+        prop_assert_eq!(p.bests.contains_key(&1), !attempts.is_empty());
+        let passes: Vec<_> = attempts.iter().filter(|a| a.passed).collect();
+        if let Some(best) = p.bests.get(&1) {
+            prop_assert!(attempts.contains(best), "hayalî rekor");
+            if let Some(fastest) = passes.iter().map(|a| a.bpm).max() {
+                prop_assert_eq!((best.passed, best.bpm), (true, fastest));
+            }
+        }
 
         // Geçiş: ancak ve ancak gerçekten geçilmişse, gerçek bir denemenin anı ve temposuyla.
-        let passes: Vec<_> = attempts.iter().filter(|(_, a, _)| *a >= 800).collect();
-        prop_assert_eq!(p.passed_at.is_some(), !passes.is_empty());
-        if let Some(at) = p.passed_at {
-            prop_assert!(passes.iter().any(|(t, _, b)| (*t, Some(*b)) == (at, p.passed_bpm)));
+        let from = |pool: &[&Attempt], got: Option<Pass>| {
+            got.is_none_or(|g| pool.iter().any(|a| (a.at, Some(a.bpm)) == (g.at, g.bpm)))
+        };
+        prop_assert_eq!(p.passed.is_some(), !passes.is_empty());
+        prop_assert!(from(&passes, p.passed));
+        let completions: Vec<_> = passes.iter().copied().filter(|a| a.bpm >= 100).collect();
+        prop_assert_eq!(p.completed.is_some(), !completions.is_empty());
+        prop_assert!(from(&completions, p.completed));
+        prop_assert_eq!(p.best_bpm, passes.iter().map(|a| a.bpm).max());
+
+        // Bölüm: hangi telefonda geçilirse geçilsin geçilmiş kalır.
+        for index in 0..4 {
+            let own: Vec<_> = results.iter().filter(|(i, _)| *i == index).collect();
+            let got = p.parts.get(&index);
+            prop_assert_eq!(got.is_some(), !own.is_empty());
+            if let Some(got) = got {
+                prop_assert!(own.iter().any(|(_, r)| r == got));
+                prop_assert_eq!(got.passed, own.iter().any(|(_, r)| r.passed));
+            }
         }
-        let completions: Vec<_> = passes.iter().filter(|(_, _, b)| *b >= 100).collect();
-        prop_assert_eq!(p.completed_at.is_some(), !completions.is_empty());
-        if let Some(at) = p.completed_at {
-            prop_assert!(completions.iter().any(|(t, _, b)| (*t, Some(*b)) == (at, p.completed_bpm)));
-        }
-        prop_assert_eq!(p.best_bpm, passes.iter().map(|(_, _, b)| *b).max());
-        // Tempo varsa doğruluk da geçen bir taraftandır.
-        prop_assert!(p.best_bpm.is_none() || p.best_accuracy_permille >= Some(800));
 
         // Ders kontrolü: gerçekten yapılmış, eldeki en güçlü kanıt.
         let strength = |c: u8| match c { SELF_REPORT => 0, DRILL => 1, TUNER | TEST => 2, _ => 9 };
         prop_assert_eq!(p.check.is_some(), !checks.is_empty());
         if let Some(c) = p.check {
             prop_assert!(checks.contains(&c));
-            prop_assert_eq!(Some(strength(c.0)), checks.iter().map(|k| strength(k.0)).max());
+            prop_assert_eq!(
+                Some(strength(c.evidence)),
+                checks.iter().map(|k| strength(k.evidence)).max()
+            );
         }
     }
 }
