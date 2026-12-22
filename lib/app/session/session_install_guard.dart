@@ -10,8 +10,8 @@ enum SessionStorageMode {
   /// store (Core's `MotionMigratingSessionStorage`).
   keychain,
 
-  /// Supabase's own default store (the pre-OST-058 behavior). Chosen whenever
-  /// anything is uncertain: no session is moved and nothing is deleted.
+  /// No persistent store this launch (the session lives in memory). Chosen
+  /// whenever anything is uncertain: no session is moved, the old one is kept.
   legacyOnly,
 }
 
@@ -19,6 +19,9 @@ enum SessionStorageMode {
 abstract interface class SessionInstallMarkerStore {
   Future<bool> isSet();
   Future<void> markSet();
+
+  /// Forgets the flag, so the next launch purges the Keychain session first.
+  Future<void> clear();
 }
 
 /// The marker as a file in the application support directory. The OS removes
@@ -45,13 +48,21 @@ final class SessionInstallMarker implements SessionInstallMarkerStore {
     await pending.writeAsString(jsonEncode({'schemaVersion': 1}), flush: true);
     await pending.rename(file.path);
   }
+
+  @override
+  Future<void> clear() async {
+    final file = await _file();
+    if (await file.exists()) await file.delete();
+  }
 }
 
 /// Decides, once per launch and BEFORE the Keychain store is used, whether a
 /// session found in the Keychain may be trusted.
 ///
 /// iOS keeps Keychain items when the app is deleted, so a re-install can find
-/// the previous install's session. The install marker tells the cases apart:
+/// the previous install's session. The install marker tells the cases apart
+/// (it is also taken away when a sign-out could not delete the session, which
+/// then counts as a leftover too):
 ///
 /// * marker present: this install already ran the store; Keychain is the
 ///   authority.
@@ -63,8 +74,8 @@ final class SessionInstallMarker implements SessionInstallMarkerStore {
 ///   Keychain session, then write the marker.
 ///
 /// Every failure or doubt (unreadable marker/legacy, purge or marker write
-/// failing) answers [SessionStorageMode.legacyOnly]: no session is moved and
-/// none is deleted, and the next launch decides again. [onEvent] receives
+/// failing) answers [SessionStorageMode.legacyOnly]: no session is moved, the
+/// legacy one is kept, and the next launch decides again. [onEvent] receives
 /// fixed lowercase codes only, never a value; a throwing callback is ignored.
 final class SessionInstallGuard {
   SessionInstallGuard({
@@ -112,8 +123,9 @@ final class SessionInstallGuard {
       return SessionStorageMode.legacyOnly;
     }
 
-    // The marker is absent, so this build never ran in this install: a Keychain
-    // session found now is the previous install's, whether this is an upgrade
+    // The marker is absent, so this build never ran in this install (or its last
+    // sign-out could not delete the session): a Keychain session found now is
+    // not to be trusted, whether this is an upgrade
     // (the old session sits in the legacy store and is moved afterwards) or a
     // new/re-install. Delete it before the Keychain is used.
     try {
