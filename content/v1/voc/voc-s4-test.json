@@ -23,8 +23,8 @@
       "tr": "4. bölüm, armoni: ♩=76'da yeni bir özgün sekiz ölçülük iki sesli etüt. Uygulama üst partiyi çalar, sen alt partiyi söylersin. Bu bölüm için kulaklık kullan. Kulaklık yoksa bu bölüm öz-kontrole düşer."
     },
     {
-      "en": "Part 5, repertoire: two public-domain pieces from Level 4, one of them a vocalise by Concone, Vaccai or Panofka.",
-      "tr": "5. bölüm, repertuvar: Seviye 4'ten iki kamu malı parça; biri Concone, Vaccai ya da Panofka'dan bir vokaliz."
+      "en": "Part 5, repertoire: two pieces from Level 4, one of them a vocalise (Concone, Vaccai or the easy vocalise).",
+      "tr": "5. bölüm, repertuvar: Seviye 4'ten iki parça; biri vokaliz (Concone, Vaccai ya da kolay vokaliz)."
     },
     {
       "en": "Every task is moved into your personal key and compared in your own octave. No note outside your comfortable range is asked for. If anything feels uncomfortable, stop. The test ends without a result, and you can come back another day. Every attempt uses new material, and you can take the parts in separate sessions.",
@@ -42,8 +42,8 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Warm up first, then complete five parts. 1 Range: 1-3-5-8-9-8-5-3-1 with the click at ♩=76, then hold one comfortable note for 4 seconds. 2 Pentatonic: a major or minor pentatonic scale up and back at ♩=80, then improvise eight bars over the backing with notes from the scale. 3 Melisma: a new original eight-bar line with runs at ♩=90. 4 Harmony: sing the lower part of a new original two-part study, eight bars at ♩=76, with headphones. 5 Repertoire: two Level 4 public-domain pieces, one of them a vocalise, with the accompaniment. Sing in your own octave.",
-      "tr": "Önce ısın, sonra beş bölümü tamamla. 1 Menzil: ♩=76'da klikle 1-3-5-8-9-8-5-3-1, ardından rahat bir notayı 4 saniye tut. 2 Pentatonik: ♩=80'de majör ya da minör pentatonik gamı çık ve geri in, sonra eşlik üstünde gamın notalarıyla sekiz ölçü doğaçla. 3 Melisma: ♩=90'da koşulu, yeni bir özgün sekiz ölçülük dizi. 4 Armoni: yeni bir özgün iki sesli etüdün alt partisini kulaklıkla söyle; sekiz ölçü, ♩=76. 5 Repertuvar: biri vokaliz olan iki Seviye 4 kamu malı parça, eşlikle. Kendi oktavında söyle."
+      "en": "Warm up first, then complete five parts. 1 Range: 1-3-5-8-9-8-5-3-1 with the click at ♩=76, then hold one comfortable note for 4 seconds. 2 Pentatonic: a major or minor pentatonic scale up and back at ♩=80, then improvise eight bars over the backing with notes from the scale. 3 Melisma: a new original eight-bar line with runs at ♩=90. 4 Harmony: sing the lower part of a new original two-part study, eight bars at ♩=76, with headphones. 5 Repertoire: two Level 4 pieces, one of them a vocalise, with the accompaniment. Sing in your own octave.",
+      "tr": "Önce ısın, sonra beş bölümü tamamla. 1 Menzil: ♩=76'da klikle 1-3-5-8-9-8-5-3-1, ardından rahat bir notayı 4 saniye tut. 2 Pentatonik: ♩=80'de majör ya da minör pentatonik gamı çık ve geri in, sonra eşlik üstünde gamın notalarıyla sekiz ölçü doğaçla. 3 Melisma: ♩=90'da koşulu, yeni bir özgün sekiz ölçülük dizi. 4 Armoni: yeni bir özgün iki sesli etüdün alt partisini kulaklıkla söyle; sekiz ölçü, ♩=76. 5 Repertuvar: biri vokaliz olan iki Seviye 4 parçası, eşlikle. Kendi oktavında söyle."
     },
     "pass": {
       "levelDefault": false,
@@ -84,7 +84,7 @@
     "en": "For a part that did not pass, redo its module checkpoint, then retake only that part.",
     "tr": "Geçmeyen bölüm için ilgili modül geçişini tekrarla, sonra yalnız o bölümü yeniden dene."
   },
-  "repertoire": "Part 5 pool: Giuseppe Concone (1801–1861), 50 Lezioni, Op. 9 (19th-century edition); Nicola Vaccai (1790–1848), Metodo pratico di canto italiano, words by Pietro Metastasio (1698–1782) (London, 1832); Heinrich Panofka (1807–1887), an easy vocalise (19th-century edition, opus to be confirmed); and the Level 4 songs: Shenandoah, Londonderry Air (no 'Danny Boy' words), The Water Is Wide, Early One Morning, De Colores, Sakura Sakura (traditional); Brahms, Wiegenlied, Op. 49 No. 4; Schubert, Heidenröslein, D 257; Mozart, Komm, lieber Mai, KV 596; Caro mio ben (attr. Giordani, Parisotti edition). The Turkish folk melody stays out of the pool until legal review. Public domain, legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
+  "repertoire": "Part 5 pool: Giuseppe Concone (1801–1861), Op. 9; Nicola Vaccai (1790–1848), Metodo pratico; the original vocalise of voc-s4-m19-14; and the Level 4 songs: Shenandoah, Londonderry Air, The Water Is Wide, Early One Morning, Sakura Sakura; Brahms, Wiegenlied; Schubert, Heidenröslein; Mozart, Komm, lieber Mai; Caro mio ben; the original tunes of voc-s4-m19-15 and 16. Sources stand in those lessons. Public domain, legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 15,
   "expertPending": true
 }
