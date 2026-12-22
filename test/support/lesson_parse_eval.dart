@@ -27,8 +27,8 @@ String outcome(String reader, Uint8List bytes) {
     return 'content ${e.error.code.name}';
   } on FormatException catch (e) {
     return 'format ${e.message}';
-  } on ArgumentError {
-    return 'argument';
+  } on ArgumentError catch (e) {
+    return 'argument ${e.invalidValue}';
   } on TypeError {
     return 'type';
   }
@@ -143,6 +143,12 @@ Json? _clap(V1ClapLines? c) => c == null
         'ties': c.ties,
         'derivedFrom': c.derivedFrom,
       };
+
+/// An envelope lesson in the flat form of today.
+Json toFlat(Json envelope) => {
+  ...envelope,
+  ...(envelope['extensions'] as Json)['music'] as Json,
+}..removeWhere((k, _) => const {'extensions', 'course', 'level'}.contains(k));
 
 /// The flat [source] with its defaults written out, as [lessonJson] gives it.
 /// Today's reader drops a field `extensions` of a flat file.
@@ -781,15 +787,30 @@ List<Json> buildLessonCases(Json bases) {
     [whole.replaceFirst('{', '{"minutes":5,'), 1],
   ]);
   text('duplicate field by escape', [
-    [whole.replaceFirst('{', r'{"minutes":5,'), 1],
+    [whole.replaceFirst('{', r'{"min\u0075tes":5,'), 1],
   ]);
+  for (final escaped in [
+    r'a\b\f\n\r\t', r'\/\"\\', r'\u0041\u011F\u011f\u0000', //
+    r'\ud83d\ude00', '😀',
+  ]) {
+    text('goal $escaped', [
+      [whole.replaceFirst('"en":"goal"', '"en":"$escaped"'), 1],
+    ]);
+  }
   for (final s in [
     '', ' ', '[', '[1,]', '{"a":1,}', '{a:1}', '{"a" 1}', '[1 2]', 'nul', //
     'nulll', 'True', '[01]', '[-]', '[-0]', '[1.5]', '[1e3]', '[+1]', '[.5]',
     '[9223372036854775807]', '[9223372036854775808]',
     '[-9223372036854775808]', '[-9223372036854775809]', '// x\n{}', "{'a':1}",
     '"a\nb"', '"a\tb"', r'"\x"', r'"\u12"', r'"\u12g4"', r'"\u+123"',
-    r'"😀"', r'"\ud83d"', r'"\ud83dx"', r'"\ud83dA"',
+    r'"😀"',
+    r'"\ud83d\ude00"',
+    r'"\ud83d"',
+    r'"\ud83dx"',
+    r'"\ud83dA"',
+    r'"\ud83d\u0041"',
+    r'"\ud83d\n"',
+    r'"\ud83d\ud83d"',
     r'"\ude00"', r'"\u0000"', '"abc', ' {}', '\u000b{}', '{}\u0000',
     '{"":1,"":2}', '{"a":{"b":1,"b":2}}', //
   ]) {

@@ -41,7 +41,7 @@ void main() {
     expect(
       seen,
       containsAll([
-        'ok', 'argument', 'type', 'content parse', 'content schema', //
+        'ok', 'argument nothing', 'type', 'content parse', 'content schema', //
         'content duplicateJsonKey', 'content resourceLimit',
       ]),
     );
@@ -67,11 +67,11 @@ void main() {
       for (final MapEntry(key: reader, value: want)
           in (c['expect'] as Json).entries) {
         expect(outcome(reader, bytes), want, reason: reader);
-        if (want == 'ok' && reader != 'envelope') {
-          final text = utf8.decode(bytes);
+        if (want == 'ok') {
+          final source = jsonDecode(utf8.decode(bytes)) as Json;
           expect(
             lessonJson(readLesson(reader, bytes)),
-            withDefaults(jsonDecode(text) as Json),
+            withDefaults(reader == 'envelope' ? toFlat(source) : source),
             reason: reader,
           );
         }

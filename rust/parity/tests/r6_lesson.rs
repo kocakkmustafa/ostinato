@@ -2,7 +2,8 @@
 //! `fixtures/lesson_parse.v1.json` (cevaplar Dart'tan); Dart yarısı
 //! `test/lesson_parse_vectors_test.dart`.
 //!
-//! Kabul kümesi, hata sınıfı ve hata nedeni TAM eşit (`lesson.parse_set`); kabul edilen ders
+//! Kabul kümesi, hata sınıfı ve hata nedeni (çekirdek hatasında kod) TAM eşit
+//! (`lesson.parse_set`); kabul edilen ders
 //! yeniden yazıldığında kaynağın aynısıdır. `content/v1/` altındaki her ders de okunur.
 #![allow(
     clippy::unwrap_used,
@@ -35,7 +36,7 @@ fn outcome(result: &Result<V1Lesson, LessonError>) -> String {
         Ok(_) => "ok".to_owned(),
         Err(LessonError::Content(code)) => format!("content {}", code.name()),
         Err(LessonError::Format(message)) => format!("format {message}"),
-        Err(LessonError::UnknownFallback) => "argument".to_owned(),
+        Err(LessonError::UnknownFallback(name)) => format!("argument {name}"),
         Err(LessonError::NotAList) => "type".to_owned(),
     }
 }
@@ -245,6 +246,15 @@ fn to_envelope(flat: &Value) -> Value {
     Value::Object(fields)
 }
 
+fn to_flat(mut envelope: Value) -> Value {
+    let fields = envelope.as_object_mut().unwrap();
+    let mut extensions = fields.remove("extensions").unwrap();
+    let music = extensions["music"].as_object_mut().unwrap();
+    music.retain(|k, _| k != "course" && k != "level");
+    fields.append(music);
+    envelope
+}
+
 /// Dosya bugün ve zarf biçiminde aynı derse okunur.
 fn assert_same_lesson(reader: &str, bytes: &[u8], source: &Value, id: &str) {
     let lesson = read(reader, bytes).unwrap_or_else(|e| panic!("{id} {reader}: {e:?}"));
@@ -268,9 +278,12 @@ fn every_case_gives_the_dart_answer() {
             let got = outcome(&read(reader, &bytes));
             if *want != got {
                 wrong.push(format!("{} {reader}: {want} / {got}", case["id"]));
-            } else if got == "ok" && reader != "envelope" {
+            } else if got == "ok" {
                 let text = std::str::from_utf8(&bytes).unwrap();
-                let source = serde_json::from_str(text.trim_start_matches('\u{feff}')).unwrap();
+                let mut source = serde_json::from_str(text.trim_start_matches('\u{feff}')).unwrap();
+                if reader == "envelope" {
+                    source = to_flat(source);
+                }
                 assert_same_lesson(reader, &bytes, &source, &case["id"].to_string());
             }
         }

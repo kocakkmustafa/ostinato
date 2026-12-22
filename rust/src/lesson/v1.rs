@@ -1,4 +1,5 @@
-//! v1 ders kuralları: `lib/app/curriculum/v1_lesson.dart`'ın BİREBİR portu (OST-068 R6, O2-140).
+//! v1 ders kuralları: `lib/app/curriculum/v1_lesson.dart`'ın OKUMA yarısının portu (OST-068 R6, O2-140);
+//! `forSection`, `anyDrill`, `practiceTempo` gibi okuma sonrası yardımcılar burada yok.
 //!
 //! Okuma katıdır: bilinmeyen ya da eksik alan ret sebebidir. Kuralların SIRASI Dart ile aynıdır,
 //! çünkü ilk bozulan kural hata nedenidir; ileti metinleri de aynıdır.
@@ -9,12 +10,12 @@ use super::json::{self, ContentErrorCode, Json};
 /// Bir dersin neden okunmadığı.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum LessonError {
-    /// Çekirdek katmanı (Dart `ContentException`).
+    /// Çekirdek katmanı (Dart `ContentException`): yalnız hata kodu, `contentId` taşınmaz.
     Content(ContentErrorCode),
     /// v1 kuralı (Dart `FormatException`), aynı iletiyle.
     Format(String),
     /// Bilinmeyen `fallback` adı (Dart `ArgumentError`, `byName`).
-    UnknownFallback,
+    UnknownFallback(String),
     /// `sections` ya da `items` liste değil (Dart `TypeError`).
     NotAList,
 }
@@ -638,7 +639,7 @@ impl V1Lesson {
         let fallback = Fallback::ALL
             .into_iter()
             .find(|f| f.name() == name)
-            .ok_or(LessonError::UnknownFallback)?;
+            .ok_or_else(|| LessonError::UnknownFallback(name.clone()))?;
         if fallback != Fallback::for_measurement(&practice.measurement) {
             return fail(format!("{id}: fallback does not follow measurement"));
         }
