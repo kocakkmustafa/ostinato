@@ -283,8 +283,8 @@
     },
     {
       "id": "phaseDenied",
-      "en": "Microphone permission was declined. Lessons work without it; retry only if you choose.",
-      "tr": "Mikrofon izni verilmedi. Dersler mikrofonsuz çalışır; istersen yeniden deneyebilirsin."
+      "en": "Microphone permission is missing. Tap “Start with permission” and allow it when the phone asks. Lessons work without it.",
+      "tr": "Mikrofon izni eksik. “İzinle başlat”a dokun, telefon sorunca izin ver. Dersler mikrofonsuz da çalışır."
     },
     {
       "id": "phaseDeniedPermanent",

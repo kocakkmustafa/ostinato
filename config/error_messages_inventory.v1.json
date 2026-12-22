@@ -83,21 +83,12 @@
   },
   {
    "class": "microphone",
-   "id": "2dee98445e5577c0",
+   "id": "a49861132e2b35fb",
    "sources": [
     "lib/app/tuner/tuner_copy.dart"
    ],
-   "what": "Microphone permission was declined",
-   "action": "retry only if you choose"
-  },
-  {
-   "class": "microphone",
-   "id": "16717dd6eda6d21d",
-   "sources": [
-    "lib/app/screens/guitar_note_observation_screen.dart"
-   ],
-   "what": "Microphone permission was declined",
-   "action": "retry only if you choose"
+   "what": "Microphone permission is missing",
+   "action": "allow it when the phone asks"
   },
   {
    "class": "microphone",

@@ -18,7 +18,7 @@ import 'practice_audio_root.dart';
 /// [quiet]; minting still goes through the owner's own checks (same top route,
 /// identity and foreground). If the app reached the background while the
 /// prompt was up, or the widget is gone, nothing starts: the learner taps
-/// again. Denials take the old path so the controller reports them. If the
+/// again. A denial is handed to the controller, which reports it. If the
 /// status query itself never returns (OST-271), the claim is released after
 /// [statusTimeout] and the tap ends as a retriable denial; a late answer is
 /// ignored.
@@ -68,6 +68,16 @@ abstract final class MicPermissionGate {
     return Permission.microphone.request();
   }
 
+  /// The denial handed over for this tap, consumed once, or null (O2-065). The
+  /// controller reports it without a capture action: right after "Don't allow"
+  /// the app is not in front yet, so no action exists, and a denial opens
+  /// nothing that would need one.
+  static PermissionStatus? takeHandedDenial() {
+    final handed = _handoff;
+    _handoff = null;
+    return handed;
+  }
+
   @visibleForTesting
   static void resetForTest() {
     status = _status;
@@ -94,9 +104,20 @@ abstract final class MicPermissionGate {
     return run(
       mounted: () => context.mounted,
       mint: () => mintFor(context),
+      refresh: () => PracticeAudioCaptureScope.refreshFor(context),
       start: start,
       skip: skip,
     );
+  }
+
+  /// Waits, bounded, for the native state a new action needs (O2-065). A read
+  /// that fails or never answers changes nothing: the start then reports it.
+  static Future<void> _bounded(Future<void> read) async {
+    try {
+      await read.timeout(statusTimeout);
+    } on Object {
+      // Reported by the start itself.
+    }
   }
 
   /// [startAfterPermission] without a [BuildContext].
@@ -105,10 +126,22 @@ abstract final class MicPermissionGate {
     required bool Function() mounted,
     required PracticeAudioCaptureAction? Function() mint,
     required Future<void> Function(PracticeAudioCaptureAction? action) start,
+    Future<void>? Function()? refresh,
     bool skip = false,
   }) async {
     if (_pending) return;
     if (knownGranted || skip) {
+      // Null, and so still synchronous, unless the app lost the foreground.
+      final read = skip ? null : refresh?.call();
+      if (read != null) {
+        _pending = true;
+        try {
+          await _bounded(read);
+        } finally {
+          _pending = false;
+        }
+        if (!mounted()) return;
+      }
       await start(mint());
       return;
     }
@@ -161,6 +194,9 @@ abstract final class MicPermissionGate {
         // No prompt is shown on this path, and `start` has always run outside
         // the claim (a tap during a slow `start` is not swallowed): release
         // before it.
+        final read = refresh?.call();
+        if (read != null) await _bounded(read);
+        if (!mounted()) return;
         _pending = false;
         holding = false;
         await start(mint());
@@ -177,6 +213,9 @@ abstract final class MicPermissionGate {
       }
       knownGranted = true;
       if (!await watch.settled(quiet: quiet, timeout: timeout)) return;
+      if (!mounted()) return;
+      final read = refresh?.call();
+      if (read != null) await _bounded(read);
       if (!mounted()) return;
       await start(mint());
     } finally {

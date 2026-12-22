@@ -401,6 +401,8 @@ final class PracticeAudioRootOwner {
   int _fenceSerial = 0;
   bool _foreground;
   bool _barrier = false;
+  // O2-065: see [refreshCaptureSnapshot].
+  bool _nativeStateUnread = false;
   bool _recovering = false;
   bool _disposed = false;
   PracticeAudioReleaseStatus? _lastRecoveryStatus;
@@ -525,6 +527,7 @@ final class PracticeAudioRootOwner {
   /// falsely claim native close. Real background states close the lease.
   void lifecycleChanged(AppLifecycleState state) {
     if (_disposed) return;
+    if (state != AppLifecycleState.resumed) _nativeStateUnread = true;
     switch (state) {
       case AppLifecycleState.resumed:
         _foreground = true;
@@ -680,6 +683,21 @@ final class PracticeAudioRootOwner {
     );
     _captureActions.add(action);
     return action;
+  }
+
+  /// O2-065: the native owner advances its context on every loss of foreground
+  /// (on Android the permission window alone does it, without a fence from
+  /// here), so the last snapshot read before that can no longer mint a claim
+  /// the preflight accepts: the tap after it failed once. Returns a read that a
+  /// NEW action must wait for, or null when nothing was missed. An action that
+  /// already exists stays invalid (its visibility epoch is over).
+  Future<void>? refreshCaptureSnapshot() {
+    final arbiter = _captureArbiter;
+    if (_disposed || !_nativeStateUnread || arbiter == null) return null;
+    final epoch = _visibilityEpoch;
+    return arbiter.readAllAudioState().then<void>((_) {
+      if (epoch == _visibilityEpoch) _nativeStateUnread = false;
+    });
   }
 
   bool _validCapture(PracticeAudioCaptureAction action) {
@@ -956,6 +974,12 @@ class PracticeAudioCaptureScope extends InheritedWidget {
       context
           .dependOnInheritedWidgetOfExactType<PracticeAudioCaptureScope>()
           ?.owner;
+
+  /// O2-065: see [PracticeAudioRootOwner.refreshCaptureSnapshot].
+  static Future<void>? refreshFor(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<PracticeAudioCaptureScope>()
+      ?.owner
+      .refreshCaptureSnapshot();
 
   static PracticeAudioCaptureAction? actionFor(BuildContext context) {
     final scope = context

@@ -438,6 +438,14 @@ final class AudioInputController implements AudioSource {
       captureAction?.retire();
       return;
     }
+    // O2-065: this tap was refused in the permission window. Nothing opens, so
+    // it needs no action and must not be reported as a microphone fault.
+    final denied = MicPermissionGate.takeHandedDenial();
+    if (denied != null) {
+      captureAction?.retire();
+      _emit(audioPermissionState(denied));
+      return;
+    }
     // F2.1: a play+record request on a record-only channel fails before any
     // owner, lifecycle observer or native resource is claimed.
     if (sessionMode == AudioSessionMode.playAndRecord &&

@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:permission_handler/permission_handler.dart'
+    show openAppSettings;
 
 import '../../app_locale.dart';
 import '../../app_theme.dart';
@@ -12,6 +14,7 @@ import '../../tuner/tuner_check_memory.dart';
 import '../../ui_copy.dart';
 import '../../tuner/tuner_screen.dart';
 import '../../tuner/tunings.dart';
+import '../loop/hearing_hint_copy.dart';
 import '../practice_audio_input.dart';
 import 'audio_environment.dart';
 import 'latency_calibration.dart';
@@ -488,6 +491,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
             ),
           ),
         ),
+      if (m.failure == 'permission') _openSettings(context),
       if (room != null && m.roomNoisy)
         Padding(
           padding: const EdgeInsets.only(top: OstinatoSpace.xs),
@@ -567,6 +571,20 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
     ),
   };
 
+  /// O2-065: after a refusal for good no window comes any more; this is the
+  /// way to the permission.
+  Widget _openSettings(BuildContext context) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: FocusRing(
+      borderRadius: _pill,
+      child: TextButton(
+        key: const Key('setup-open-settings'),
+        onPressed: () => unawaited(openAppSettings()),
+        child: Text(uiText(context, HearingHintCopy.openSettings)),
+      ),
+    ),
+  );
+
   Widget _latency(BuildContext context) {
     final m = _measure;
     final running =
@@ -642,6 +660,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
             ),
           ),
         ),
+      if (m.failure == 'permission') _openSettings(context),
       if (measured)
         _buttons(
           context,
