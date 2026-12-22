@@ -6,11 +6,13 @@ import 'camera_lesson_copy.dart';
 /// Only the trunk tilt has teacher data behind it
 /// (`config/references/guitar-posture-setup.v1.json`, 7 guitar teachers);
 /// the arm chain was measured and declared coached-only. So a hint exists
-/// only where trunk tilt is what the lesson asks about, and no threshold is
-/// invented for hands or wrists: the hand lesson gets a mirror (founder
-/// 2026-11-04), the live front-camera image with no hint at all.
+/// only where trunk tilt is what the lesson asks about. Its limits are named
+/// trial values ([LeanHintLimits], O2-077); none is invented for hands or
+/// wrists: the hand lesson gets a mirror (founder 2026-11-04), the live
+/// front-camera image with no hint at all.
 enum CameraPart {
-  /// Trunk-tilt observation from [PostureEvaluator]; no score.
+  /// One hint from [LeanHintRule] against the learner's own first position;
+  /// no score.
   trunkHint,
 
   /// Live front-camera preview only (`camera` package): no hint, no score,
