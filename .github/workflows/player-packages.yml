@@ -13,22 +13,19 @@ permissions:
   contents: read
 
 jobs:
-  player-packages:
-    name: player-packages
+  player-dart:
+    name: player-dart
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
-    env:
-      # Same job-level env as every Flutter job (reason: see the git history of checks.yml).
-      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
+    timeout-minutes: 20
     steps:
       # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - name: Pub önbelleği (bu işe ayrı anahtar; restore-keys yok)
+      - name: Pub önbelleği (yalnız bu iş; jetonlu işe geçmez)
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.pub-cache
-          key: pub-players-${{ runner.os }}-${{ hashFiles('**/pubspec.lock', 'third_party/video_player_permit/*/pubspec.yaml') }}
+          key: pub-player-dart-${{ runner.os }}-${{ hashFiles('**/pubspec.lock', 'third_party/video_player_permit/*/pubspec.yaml') }}
 
       # subosito/flutter-action v2 (SHA ile sabitli)
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
@@ -38,10 +35,8 @@ jobs:
 
       # The four packages are copied out of the repository; each gets overrides that point to its
       # patched siblings. They have no lock file, so their test tools resolve fresh on each run,
-      # which is why this step gets no token. The floors are the counts of 2026-12-22.
+      # which is why this job holds no secret at all. The floors are the counts of 2026-12-22.
       - name: Yamalı video oynatıcı paketleri — Dart (analyze, testler ve test sayısı)
-        env:
-          MOTION_CORE_RO_TOKEN: ""
         run: |
           set -euo pipefail
           W="$(mktemp -d)"
@@ -73,6 +68,29 @@ jobs:
             count=$((count + 1))
           done
           [ "$count" -eq 4 ] || { echo "expected 4 patched packages, ran $count"; exit 1; }
+
+  player-android:
+    name: player-android
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    env:
+      # Same job-level env as every Flutter job (reason: see the git history of checks.yml).
+      MOTION_CORE_RO_TOKEN: ${{ secrets.MOTION_CORE_RO_TOKEN }}
+    steps:
+      # actions/checkout v7.0.1 (40 karakterlik SHA ile sabitli)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Pub önbelleği (bu işe ayrı anahtar; restore-keys yok)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-players-${{ runner.os }}-${{ hashFiles('**/pubspec.lock', 'third_party/video_player_permit/*/pubspec.yaml') }}
+
+      # subosito/flutter-action v2 (SHA ile sabitli)
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc
+        with:
+          flutter-version: 3.47.9
+          channel: stable
 
       - name: motion-core erişimi (salt-okunur, isteğe bağlı jeton)
         if: ${{ env.MOTION_CORE_RO_TOKEN != '' }}
