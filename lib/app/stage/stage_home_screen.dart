@@ -526,8 +526,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Future<_StageLoad?> _loadBounded(String? id) =>
       _load(id).timeout(stageLoadTimeout, onTimeout: () => null);
 
-  /// The files are told after a read that worked: after a failed one the
-  /// stage shows no notice, and an event taken then could be lost.
+  /// The files are told after a read that found a lesson to show: otherwise
+  /// the stage shows no notice, and an event taken then could be lost.
   Future<_StageLoad?> _load(String? id) async {
     final load = await _read(id);
     if (load?.data != null) _noteFiles(id);
