@@ -38,8 +38,8 @@ abstract final class SettingsCopy {
   );
 
   static const UiCopy progressResetBody = (
-    'Removes your lesson progress and self-checks from this device. This cannot be undone. Your account is not affected.',
-    'Ders ilerlemeni ve öz denetimlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.',
+    'Removes your lesson progress, self-checks and passed test parts from this device. This cannot be undone. Your account is not affected.',
+    'Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.',
   );
 
   static const UiCopy progressResetConfirm = (
