@@ -181,9 +181,12 @@ void main() {
   testWidgets('(j) the licence asset of the icon font is bundled', (
     WidgetTester tester,
   ) async {
-    // Asset loading answers on the real event loop, not in the fake one.
+    // Asset loading answers on the real event loop, not in the fake one. A bundle of
+    // its own: rootBundle may still hold an unfinished load that test (d) started.
     final String text = (await tester.runAsync(
-      () => rootBundle.loadString('assets/fonts/LICENSE-MaterialIcons.txt'),
+      () => PlatformAssetBundle().loadString(
+        'assets/fonts/LICENSE-MaterialIcons.txt',
+      ),
     ))!;
     expect(text, contains('Material Icons'));
     expect(text, contains('Creative Commons Attribution 4.0 International'));
