@@ -1,8 +1,8 @@
 # OST-126: 9 yolculuk, adım düzeyinde test eşlemesi
 
-Eksik adım sayısı: **1** (73 adım: VAR 55 · VAR (Core) 5 · CİHAZ 5 · ARKA UÇ 7 · EKSİK 1). `integration_test/` takımlarının gövdesi CI'da cihazsız koşar (`test/integration_host/`, O2-100); gerçek derleme koşusu cihaz/emülatör turundadır (H1). `integration_test/guitar_course_smoke_test.dart` iki açık kursla (gitar, kulak eğitimi) yazılı; kurs ve ders sayısı kaynağı `test/lesson_counts_test.dart` (OST-180).
+Eksik adım sayısı: **2** (73 adım: VAR 54 · VAR (Core) 5 · CİHAZ 5 · ARKA UÇ 7 · EKSİK 2). `integration_test/` takımlarının gövdesi CI'da cihazsız koşar (`test/integration_host/`, O2-100); gerçek derleme koşusu cihaz/emülatör turundadır (H1). `integration_test/guitar_course_smoke_test.dart` iki açık kursla (gitar, kulak eğitimi) yazılı; kurs ve ders sayısı kaynağı `test/lesson_counts_test.dart` (OST-180).
 
-Tarih: 2026-12-16 (önceki tazeleme 2026-12-03). Okunan main: `0b5d4197e498a7a942bdd9c89914de19802dded4` (PR #416 birleşmesi). Yöntem: yalnız okuma ve grep; her satır numarası bu ağaçta `grep -n` ile ve çok satırlı açılışlarda sonraki satır okunarak yeniden doğrulandı. Core atıfları motion-core'un Ostinato pubspec'indeki pininde (`d8d63cc94dcbd2a3d3d8098484c36c12f0222046`) `git grep`/`git show` ile okundu. flutter, dart ve Deno çalıştırılmadı; hiçbir test koşmadı, "VAR" test gövdesinin okunmasına dayanır. Yollar depo köküne göredir; satır numarası `test(`/`testWidgets(` açılış satırıdır. 2026-12-03'ten bu yana ~120 PR birleşti; atıf satırı/adı değişen satırlar tabloda yeni değerleriyle yazıldı (değişen satır sayısı kesin sayılmadı, bu yüzden rakam verilmiyor), yeni 9 adım eklendi, hiçbir adım yeni EKSİK olmadı.
+Tarih: 2026-12-16; yalnız yolculuk 9 ve sayımı 2026-12-22 (O2-091) (önceki tazeleme 2026-12-03). Okunan main: `0b5d4197e498a7a942bdd9c89914de19802dded4` (PR #416 birleşmesi). Yöntem: yalnız okuma ve grep; her satır numarası bu ağaçta `grep -n` ile ve çok satırlı açılışlarda sonraki satır okunarak yeniden doğrulandı. Core atıfları motion-core'un Ostinato pubspec'indeki pininde (`d8d63cc94dcbd2a3d3d8098484c36c12f0222046`) `git grep`/`git show` ile okundu. flutter, dart ve Deno çalıştırılmadı; hiçbir test koşmadı, "VAR" test gövdesinin okunmasına dayanır. Yollar depo köküne göredir; satır numarası `test(`/`testWidgets(` açılış satırıdır. 2026-12-03'ten bu yana ~120 PR birleşti; atıf satırı/adı değişen satırlar tabloda yeni değerleriyle yazıldı (değişen satır sayısı kesin sayılmadı, bu yüzden rakam verilmiyor), yeni 9 adım eklendi, hiçbir adım yeni EKSİK olmadı. Yolculuk 9 satırları 2026-12-22'de `107cbc6e` üzerinde yeniden okundu (O2-091): 9.4 EKSİK oldu, çünkü ürüne hiç bağlanmamış eski motorun testleri motorla birlikte kalktı; imleçle çekme ve kayıt biçimi sınaması da o testlerdeydi, yenileri O2-086 (kayıt biçimi) ve O2-088'dedir (imleç).
 
 Durum anahtarı: VAR (başsız test doğrular) · VAR (Core) (formu/işlevi Ostinato'nun pinlediği Core sürümündeki test sürer; test Core deposunda, Core CI'ında koşar, bu depoda koşmaz) · CİHAZ (gerçek mikrofon/kamera/StoreKit/Play/Keychain/işletim sistemi, H1) · ARKA UÇ (gerçek sunucu gerekir) · EKSİK (hiçbir test yok).
 "Sahte Core aktarımı": gerçek Core çalışma zamanı + `MockClient` (test/support/account_delete_fixture.dart). "Sahte mağaza": `PurchaseAdapter` taklidi.
@@ -76,12 +76,12 @@ Durum anahtarı: VAR (başsız test doğrular) · VAR (Core) (formu/işlevi Osti
 | 8 veli izni | 8.9 Core istemcisi: istek yalnız jeton, veli adresi ve dil gönderir; hata kodları nötr nedene eşlenir; durum beş sunucu halini okur; ağ hatası/zaman aşımı izin vermez; 13 altı kayıt ham jetonu `motion_age` içinde taşır | VAR (Core) | motion-core packages/motion_account/test/device_consent_test.dart:229 — request sends token, parent address and locale only; :276 — $status $code maps to ${reason.name}; :352 — status parses the five server states; :397 — fail-closed: $name is unavailable and never throws; :405 — a stalled server times out as unavailable; :429 — under-13 sign-up carries the raw token inside motion_age | Pin `d8d63cc9…`. Yeni satır. Sahte HTTP istemcisi. |
 | 8 veli izni | 8.10 Sunucu işlevi (sahte postayla sözleşme testi): cihaz isteği bir bağlantı postalar ve yalnız özet saklar; veli onayı jetonu tüketir; ret veli ve bağlantı özetlerini siler ve cihaz reddi bir kez okur; süresi dolmuş bağlantı karar veremez; durum none/pending/expired döner; çoklu istek sınırı | VAR (Core) | motion-core supabase/functions/tests/parental_consent_contract_test.ts:959 — request_device mails one link without a session and stores only digests; :1025 — device approve keeps the token digest, drops the parent digest, leaves an anonymous trace; :1064 — device deny wipes parent and link digests; the device reads denied once; :1094 — status answers none, pending, expired and rejects a bad token; :1110 — an expired device link cannot decide and can restart; :1211 — mail counters are per parent and per device token, and outlive decisions | Pin `d8d63cc9…`. Yeni satır. Deno sözleşme testi, taklit posta ve taklit veri tabanı; Core CI'ında koşar, bu depoda koşmaz. Yerel Supabase ile ayrı test: supabase/functions/tests/local/consent_request_local_test.ts:65 (yerel sunucu gerekir; sayılmadı). Gerçek SMTP teslimi ve dağıtılmış işlev 8.4'te ARKA UÇ. |
 | 9 eşitleme | 9.1 Ders ilerlemesi yerelde kalıcı yazılır (koşu kaydı, oturum günlüğü; yarım yazma sonrası toparlama) | VAR | test/practice_result_test.dart:192 — records runs; a pass is measured evidence and sticks; test/session_store_interrupted_append_test.dart:25 — successful save after interrupted ASCII append survives reopen; :39 — successful save after newline-less restored valid record survives reopen; :51 — ordinary empty and newline-terminated journals still round-trip | Gerçek dosya sistemi, geçici klasör. |
-| 9 eşitleme | 9.2 Sürümde eşitleme kapalı; karşılama kartı "bu cihazda kalır" der | VAR | test/progress_sync_test.dart:33 — sync stays closed in this release; test/onboarding_test.dart:88 — v1 course, three marks and camera-only-in-its-lesson copy in $language | lib'de `ProgressSyncEngine`i çağıran üretim kodu yok (grep: yalnız lib/app/sync içinde; `ostinato_release_policy.dart`, `v1_home_copy.dart`, `onboarding_screen.dart` metinde/bayrakta anıyor, motoru çağırmıyor — bu turda yalnız dosya adı eşleşmesi gördüm, çağrı yok sonucunu 2026-12-03 okumasına dayandırıyorum). |
-| 9 eşitleme | 9.3 İki cihazın kaydı birleşir (en erken ilk görme, en geç pratik, tamamlanma geri alınmaz, sayaçlar toplanır) | VAR | test/progress_sync_test.dart:176 — two devices of one account converge; :38 — first seen is earliest, last practice is latest; :46 — completion is monotone: once set it never clears, earliest wins; :72 — merge is commutative, associative and idempotent | Sahte sunucu: `InMemoryProgressSyncAdapter`. |
-| 9 eşitleme | 9.4 Çevrimdışı: yerel ilerleme ve kirli anahtarlar korunur, çevrimiçi olunca yeniden dener; kayıp onay sonrası tekrar itme zararsız | VAR | test/progress_sync_test.dart:225 — offline keeps local progress and dirty keys, then retries; :257 — a repeated push after a lost acknowledgement is harmless | Sahte sunucu. |
-| 9 eşitleme | 9.5 Hesap yalıtımı: başka hesabın ilerlemesi karışmaz; geçersiz kimlik reddedilir | VAR | test/progress_sync_test.dart:265 — accounts are isolated; :300 — engine rejects a non-UUID account or replica | Sahte sunucu. |
-| 9 eşitleme | 9.6 Gerçek sunucuya itme/çekme (hesaba bağlı ilerleme tablosu, imleçle çekme) | ARKA UÇ | — | Gerçek `ProgressSyncAdapter` yok (lib/app/sync: arayüz + bellek içi); sunucu tarafının varlığını doğrulamadım. Bayrak da kapalı. |
-| 9 eşitleme | 9.7 Eşitleme açılınca kullanıcıya ekranda durum/hata gösterilir (eşitlendi, çevrimdışı) | EKSİK | — | Bu turda yeniden arandı: `test/` içinde eşitleme durumu gösteren widget testi yok (eşleşen tek dosya test/progress_sync_test.dart motor testi, ekran değil); özellik uygulamaya bağlı değil. |
+| 9 eşitleme | 9.2 Sürümde eşitleme kapalı; karşılama kartı "bu cihazda kalır" der | VAR | test/onboarding_test.dart:88 — v1 course, three marks and camera-only-in-its-lesson copy in $language (bayrağın kapalı olduğunu da sınar, :133) | Eski Dart motoru 2026-12-22'de kaldırıldı (O2-091); uygulamada eşitleme çağıran kod yok. |
+| 9 eşitleme | 9.3 İki cihazın kaydı birleşir (değişme, birleşme, tekrar; geçiş geri alınmaz, koşular cihaz başına toplanır) | VAR | rust/src/sync/merge.rs:431 — yakinsama_degisme_ve_birlesme; :444 — yakinsama_tum_permutasyonlar_ayni_sonuc; rust/parity/tests/sync_fields.rs:608 — merge_laws_and_provenance; :754 — device_histories_keep_every_success_and_count_every_run_once | Yalnız birleşme kuralı; uygulamada çağıran yok. Eski testler O2-091 ile kalktı. |
+| 9 eşitleme | 9.4 Çevrimdışı: yerel ilerleme ve kirli anahtarlar korunur, çevrimiçi olunca yeniden dener; kayıp onay sonrası tekrar itme zararsız | EKSİK | — | Yalnız tekrar birleştirmenin zararsızlığı sınanıyor (rust/src/sync/merge.rs:466 — tekrar_gonderim_idempotent). Çevrimdışı kuyruk ve yeniden deneme eski Dart motoruyla kalktı (O2-091; ürüne hiç bağlı değildi); yenisi ve testi O2-088. |
+| 9 eşitleme | 9.5 Hesap yalıtımı: başka hesabın ilerlemesi karışmaz | VAR | rust/src/sync/merge.rs:510 — hesaplar_karismaz | Yalnız birleşme kuralı. Geçersiz hesap ve cihaz kimliğinin reddi burada sınanmıyor: köprü (O2-086) ve yazma noktası (O2-088). |
+| 9 eşitleme | 9.6 Gerçek sunucuya itme/çekme (hesaba bağlı ilerleme tablosu, imleçle çekme) | ARKA UÇ | — | Uygulamada sunucu bağlantısı yok (O2-088); sunucu tarafının varlığını doğrulamadım. Bayrak da kapalı. |
+| 9 eşitleme | 9.7 Eşitleme açılınca kullanıcıya ekranda durum/hata gösterilir (eşitlendi, çevrimdışı) | EKSİK | — | `test/` içinde eşitleme durumu gösteren widget testi yok; özellik uygulamaya bağlı değil. |
 
 ## Sayım
 
@@ -89,11 +89,11 @@ Adım sayısı: 73 (2026-12-03'te 64; bu turda 9 yeni adım: 3.8, 4.8, 4.9, 4.10
 
 | Durum | Adım |
 |---|---|
-| VAR | 55 |
+| VAR | 54 |
 | VAR (Core) | 5 |
 | CİHAZ | 5 |
 | ARKA UÇ | 7 |
-| EKSİK | 1 |
+| EKSİK | 2 |
 | Toplam | 73 |
 
 Yolculuk başına (VAR / VAR (Core) / CİHAZ / ARKA UÇ / EKSİK):
@@ -108,17 +108,18 @@ Yolculuk başına (VAR / VAR (Core) / CİHAZ / ARKA UÇ / EKSİK):
 | 6 geri yükleme | 5 | 0 | 1 | 1 | 0 |
 | 7 hesap silme | 8 | 0 | 0 | 1 | 0 |
 | 8 veli izni | 6 | 3 | 0 | 1 | 0 |
-| 9 eşitleme | 5 | 0 | 0 | 1 | 1 |
+| 9 eşitleme | 4 | 0 | 0 | 1 | 2 |
 
-EKSİK sayısı yolculuk başına: eşitleme 1, diğer sekizi 0. VAR (Core): kayıt 1, giriş 1, veli izni 3.
+EKSİK sayısı yolculuk başına: eşitleme 2, diğer sekizi 0. VAR (Core): kayıt 1, giriş 1, veli izni 3.
 
 Veli izni (yolculuk 8) bu dosyada 2026-12-03'ten beri vardı; bu turda yeniden okundu ve Core tarafı (kayıt sayfası, istemci, sunucu işlevi sözleşme testi: 8.8-8.10) eklendi. Ayrı bir onuncu yolculuk açılmadı, çünkü aynı akış iki kez sayılırdı.
 
 ## En yüksek değerli EKSİK adımlar
 
 1. 9.7 Eşitleme durumu ekranı: sürümde kapalı, bu yüzden düşük aciliyet; eşitleme açılmadan önce yazılmalı.
+2. 9.4 Çevrimdışı kuyruk ve yeniden deneme: O2-088 ile yazılır.
 
-Yalnız 1 EKSİK var; "en çok 5" sınırına ulaşılmadı. Kayıt/giriş formu adımları (1.3, 2.2) Core testleriyle VAR (Core); açık kalan tek parça formların erişilebilirliği (1.3 notu). Daha büyük risk EKSİK değil, aşağıdaki ARKA UÇ ve CİHAZ boşlukları:
+Yalnız 2 EKSİK var; "en çok 5" sınırına ulaşılmadı. Kayıt/giriş formu adımları (1.3, 2.2) Core testleriyle VAR (Core); açık kalan tek parça formların erişilebilirliği (1.3 notu). Daha büyük risk EKSİK değil, aşağıdaki ARKA UÇ ve CİHAZ boşlukları:
 
 - ARKA UÇ (7): 1.4 gerçek kayıt/e-posta/derin bağlantı, 2.7 gerçek giriş, 5.6 gerçek makbuz doğrulama, 6.6 gerçek geri yükleme eşleşmesi, 7.7 gerçek hesap silme, 8.4 gerçek veli onayı (gerçek e-posta), 9.6 gerçek eşitleme. Yerel Supabase ile bir "sunucu duman" koşusu bunların çoğunu kapatır.
 - CİHAZ (5): 3.7 üretim açılışı ve paket, 4.4 gerçek mikrofon, 4.10 gerçek kamera, 5.5 sandbox satın alma, 6.4 gerçek geri yükleme.

@@ -547,13 +547,15 @@ class WorkflowHardeningTests(unittest.TestCase):
         ".github/workflows/security.yml": {"osv", "gitleaks"},
         ".github/workflows/dead-code.yml": {"dead-code"},
         ".github/workflows/gates-heavy.yml": {"mut-a"},
+        ".github/workflows/ios-runner-tests.yml": {"ios-tests-scope", "ios-runner-tests"},
+        ".github/workflows/player-packages.yml": {"player-dart", "player-android"},
     }
 
     def _named(self, old, new):
         return sabotage(".github/workflows/checks.yml", old, new)
 
     def test_real_tree_every_job_has_its_key_as_name(self):
-        # Ne eksik ne fazla iş: boş tarama yeşil sayılmasın (11 iş / 6 dosya).
+        # Ne eksik ne fazla iş: boş tarama yeşil sayılmasın (22 iş / 8 dosya).
         seen = {}
         for p in sorted((g.ROOT / ".github" / "workflows").glob("*.yml")):
             rel = p.relative_to(g.ROOT).as_posix()

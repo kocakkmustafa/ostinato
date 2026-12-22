@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'age_gate_store.dart';
-import 'crash_report/stored_crash_report_consent.dart';
 import 'parental_consent/consent_token_store.dart';
 
 // OST-044 (C), decision H-28 "1 + minimal marker".
@@ -12,8 +11,7 @@ import 'parental_consent/consent_token_store.dart';
 // minimal marker `{"schemaVersion":1,"blocked":true}` (no date, year, age or
 // account id) that [AgeGateStore.read] already understands, so a restricted
 // user is still restricted afterwards. Device settings and the guest root are
-// not touched, with one exception: the stored crash-report choice
-// (`ostinato.crash_report.v1.json`) is deleted too. Nothing here goes to the server or the Keychain.
+// not touched. Nothing here goes to the server or the Keychain.
 //
 // Fail-closed (H-28 add-on A): if the marker cannot be written the deletion is
 // still complete, the old age gate file stays exactly as it was, a refusal
@@ -62,9 +60,6 @@ Future<void> _clearToken(Directory root) async {
 /// Called after verified account deletion (from `deleteAccountData`, the one
 /// place both deletion paths reach). Idempotent; never throws.
 Future<void> eraseDeviceRootPersonalFiles(Directory root) async {
-  // OST-007: the stored crash-report choice is deleted with the account's
-  // device files on account deletion.
-  await FileCrashReportConsent.clear(root);
   try {
     final ageGate = AgeGateStore(directory: root);
     final tokens = ConsentTokenStore(directory: root);

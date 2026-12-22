@@ -469,7 +469,13 @@ void main() {
     // O2-093 part b: seven guitar pairs (Giuliani 5, Carulli 1, Scarborough Fair 1) replaced one for one: 11814 + 7 - 7 = 11814.
     // O2-087-T2 adds 3 (ear list newer / damaged, weekly goal damaged): 11814 + 3 = 11817.
     // O2-092-T2: 19 new pairs, no part-by-part wording: 11817 + 19 = 11836; the prune takes out 17 old ones: 11836 - 17 = 11819.
-    expect(appMessageIds, hasLength(11819));
+    // O2-085-T2 adds 7 (one best run, or highs with a label each): 11819 + 7 = 11826.
+    // O2-076: two mirror rehearsals add 4 pairs, one m08-05 line is replaced: 11826 + 4 + 1 - 1 = 11830.
+    // O2-077: the one hint, the own position and the quiet line add 3, the observation about teachers goes: 11830 + 3 - 1 = 11832. The review of the hold adds 1, three lines are reworded: 11832 + 1 + 3 - 3 = 11833.
+    // O2-044: the birth month does not fit the parent request, 1 new pair: 11833 + 1 = 11834.
+    // O2-153: own exercises and named sources in the voice lessons: 11834 + 13 - 11 = 11836.
+    // O2-098: who may switch crash reports on, 1 new pair: 11836 + 1 = 11837.
+    expect(appMessageIds, hasLength(11837));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

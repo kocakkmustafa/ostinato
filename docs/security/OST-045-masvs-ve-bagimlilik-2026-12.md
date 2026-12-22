@@ -40,7 +40,7 @@ Bu sayılar 2026-12-03 değerlendirmesidir; 2026-12-16 yenilemesinde kontrol kon
 - **Oturum:** iOS'ta Keychain, `first_unlock_this_device` erişilebilirlik sınıfıyla (yedeğe ve başka cihaza gitmez); Android'de plugin'in Keystore destekli varsayılan şifreli depolaması. Şüphe durumunda oturum yalnız bellekte tutulur (`lib/app/session/flutter_secure_value_store.dart:21-25`, `lib/app/session/ostinato_session_storage.dart:14-24`).
 - **Android yedeği:** güvenli depolama dosyaları ve `FlutterSharedPreferences.xml` bulut yedeğinden ve cihaz aktarımından çıkarılmıştır (`android/app/src/main/res/xml/backup_rules.xml`, `data_extraction_rules.xml`; OST-197).
 - **Diğer yerel dosyalar** (yaş kapısı, üyelik yanıtı önbelleği, çalışma kayıtları, veli izni cihaz jetonu) uygulama destek klasöründe, ek şifreleme olmadan durur; sertleştirme iç kayıtta izlenir (`lib/app/age_gate_store.dart:18`, `lib/app/membership_record_store.dart:30`, `lib/app/parental_consent/consent_token_store.dart:33`). Veli izni bayrağı kapalıdır (`lib/app/ostinato_release_policy.dart:114`).
-- **Çökme kaydı:** üretimde kapalıdır; rıza reddedilmiş ve gönderici ağa hiçbir şey göndermez (`lib/main.dart:38-45`, `lib/app/crash_report/crash_report.dart:19-25`).
+- **Çökme kaydı:** üretimde kapalıdır; rıza reddedilmiş ve gönderici ağa hiçbir şey göndermez (`lib/app/crash_report/crash_report_release.dart`, bayrak `ostinatoCrashReportSenderConfigured` kapalı).
 - **Mikrofon:** ses cihazda işlenir, yüklenmez; kullanım metni bunu söyler (`ios/Runner/Info.plist:49-50`). Bunu kanıtlayacak ağ yakalaması yapılmadı: **doğrulanmadı**.
 
 ## Bağımlılık açıkları

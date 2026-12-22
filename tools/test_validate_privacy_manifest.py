@@ -4,11 +4,20 @@ import contextlib
 import copy
 import io
 import plistlib
+import shutil
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
 import validate_privacy_manifest as validator
+
+REPO = Path(__file__).resolve().parent.parent
+#: The binary evidence of the real tree (read once, before any test patches reads).
+REAL_BINARY_USE = validator._binary_use(REPO)
+FILE_TIMESTAMP = "NSPrivacyAccessedAPICategoryFileTimestamp"
+BOOT_TIME = "NSPrivacyAccessedAPICategorySystemBootTime"
+USER_DEFAULTS = "NSPrivacyAccessedAPICategoryUserDefaults"
 
 
 class PrivacyManifestSummaryTest(unittest.TestCase):
@@ -24,7 +33,10 @@ class PrivacyManifestSummaryTest(unittest.TestCase):
         self.real_manifest = copy.deepcopy(self.current_manifest)
         self.current_manifest["NSPrivacyAccessedAPITypes"] = []
 
-    def run_gate(self, manifest, source="final x = 1;"):
+    def run_gate(self, manifest, source="final x = 1;", binary_use=({}, [])):
+        # O2-114: the source-scan tests run with no binary evidence, so that each
+        # of them still measures the source rules alone. BinaryUseTest covers
+        # the binary rules, with the real table and lock files too.
         in_memory_manifest = Mock()
         in_memory_manifest.exists.return_value = True
         in_memory_manifest.read_bytes.return_value = plistlib.dumps(manifest)
@@ -34,6 +46,7 @@ class PrivacyManifestSummaryTest(unittest.TestCase):
         with patch.object(validator, "MANIFEST", in_memory_manifest), \
                 patch.object(validator, "_shipped_sources", return_value=[shipped_source] * 20) as source_scan, \
                 patch.object(validator.Path, "read_text", return_value="dependencies:\n"), \
+                patch.object(validator, "_binary_use", return_value=binary_use), \
                 contextlib.redirect_stdout(output):
             result = validator.main()
         self.source_scan_called = source_scan.called
@@ -380,26 +393,116 @@ class RealManifestUserDefaultsDeclarationTest(unittest.TestCase):
 
     CATEGORY = "NSPrivacyAccessedAPICategoryUserDefaults"
 
-    def test_real_manifest_declares_user_defaults_with_its_reason(self):
+    def test_real_manifest_declares_each_category_with_its_reason(self):
         entries = {
             e["NSPrivacyAccessedAPIType"]: e["NSPrivacyAccessedAPITypeReasons"]
             for e in self.real_manifest["NSPrivacyAccessedAPITypes"]
         }
-        self.assertEqual(entries, {self.CATEGORY: ["CA92.1"]})
+        self.assertEqual(entries, {
+            self.CATEGORY: ["CA92.1"],
+            FILE_TIMESTAMP: ["C617.1"],   # O2-114: used inside binaries
+            BOOT_TIME: ["35F9.1"],        # O2-114: used inside MediaPipe
+        })
 
     def test_declaration_plus_code_trace_is_consistent(self):
         result, output = self.run_gate(
             self.real_manifest,
             source="final s = SharedPreferencesLocalStorage(persistSessionKey: k);",
+            binary_use=REAL_BINARY_USE,
         )
         self.assertEqual(result, 0, output)
         self.assertIn("TUTARLI", output)
 
     def test_declaration_without_code_trace_is_noise_p3(self):
-        result, output = self.run_gate(self.real_manifest, source="final x = 1;")
+        result, output = self.run_gate(
+            self.real_manifest, source="final x = 1;", binary_use=REAL_BINARY_USE)
         self.assertEqual(result, 1, output)
         self.assertIn("P3", output)
         self.assertIn(self.CATEGORY, output)
+        # The two categories that binaries prove are not noise.
+        self.assertNotIn(FILE_TIMESTAMP, output)
+        self.assertNotIn(BOOT_TIME, output)
+
+
+class BinaryUseTest(unittest.TestCase):
+    """O2-114: use inside shipped binaries, which the source scan cannot see.
+    An entry counts only for the version that was measured."""
+
+    setUp = PrivacyManifestSummaryTest.setUp
+    run_gate = PrivacyManifestSummaryTest.run_gate
+
+    APP_SOURCE = "UserDefaults.standard"
+
+    def lock_tree(self, pod="0.10.21", channel="1.100.1"):
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root)
+        (root / "ios").mkdir()
+        (root / "rust").mkdir()
+        (root / "ios/Podfile.lock").write_text(
+            f"PODS:\n  - MediaPipeTasksCommon ({pod})\n"
+            f"  - MediaPipeTasksVision (0.10.21):\n"
+            f"    - MediaPipeTasksCommon (= {pod})\n", encoding="utf-8")
+        (root / "rust/rust-toolchain.toml").write_text(
+            f'[toolchain]\nchannel = "{channel}"\n', encoding="utf-8")
+        return root
+
+    def test_the_real_entries_match_the_real_lock_files(self):
+        proven, stale = REAL_BINARY_USE
+        self.assertEqual(stale, [])
+        self.assertEqual(set(proven), {FILE_TIMESTAMP, BOOT_TIME})
+        self.assertEqual(len(proven[FILE_TIMESTAMP]), 2)
+
+    def test_real_manifest_with_real_evidence_passes(self):
+        result, output = self.run_gate(
+            self.real_manifest, source=self.APP_SOURCE, binary_use=REAL_BINARY_USE)
+        self.assertEqual(result, 0, output)
+
+    def test_removing_a_proven_category_from_the_manifest_fails_p2(self):
+        for category in (FILE_TIMESTAMP, BOOT_TIME):
+            with self.subTest(category=category):
+                manifest = copy.deepcopy(self.real_manifest)
+                manifest["NSPrivacyAccessedAPITypes"] = [
+                    e for e in manifest["NSPrivacyAccessedAPITypes"]
+                    if e["NSPrivacyAccessedAPIType"] != category]
+                result, output = self.run_gate(
+                    manifest, source=self.APP_SOURCE, binary_use=REAL_BINARY_USE)
+                self.assertEqual(result, 1, output)
+                self.assertIn("P2 (YALAN): sevk edilen ikili " + category, output)
+
+    def test_a_new_pod_version_turns_red(self):
+        binary_use = validator._binary_use(self.lock_tree(pod="0.10.22"))
+        result, output = self.run_gate(
+            self.real_manifest, source=self.APP_SOURCE, binary_use=binary_use)
+        self.assertEqual(result, 1, output)
+        self.assertIn("P5 (ESKİ KANIT)", output)
+        # Boot time has no other proof: the stale entry no longer covers it.
+        self.assertIn("P3 (GÜRÜLTÜ): manifest " + BOOT_TIME, output)
+
+    def test_a_new_rust_toolchain_turns_red(self):
+        binary_use = validator._binary_use(self.lock_tree(channel="1.101.0"))
+        result, output = self.run_gate(
+            self.real_manifest, source=self.APP_SOURCE, binary_use=binary_use)
+        self.assertEqual(result, 1, output)
+        self.assertIn("ostinato_native kaydı 1.100.1", output)
+
+    def test_the_recorded_versions_give_no_stale_entry(self):
+        proven, stale = validator._binary_use(self.lock_tree())
+        self.assertEqual(stale, [])
+        self.assertEqual(set(proven), {FILE_TIMESTAMP, BOOT_TIME})
+
+    def test_missing_lock_files_prove_nothing(self):
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, root)
+        proven, stale = validator._binary_use(root)
+        self.assertEqual(proven, {})
+        self.assertEqual(len(stale), len(validator.BINARY_USE))
+
+    def test_every_entry_has_a_version_source_and_a_known_category(self):
+        for category, component, version, symbols in validator.BINARY_USE:
+            with self.subTest(component=component, category=category):
+                self.assertIn(category, validator.API_TRACES)
+                self.assertIn(component, validator.VERSION_SOURCES)
+                self.assertTrue(version and symbols)
 
 
 if __name__ == "__main__":

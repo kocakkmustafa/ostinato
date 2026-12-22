@@ -17,8 +17,8 @@ sha2 = "0.11"
 
 [dev-dependencies]
 proptest = "1"
-# `tests/harness.rs` R0'ın `rust/src/api/mod.rs` dosyasını `#[path]` ile dahil eder
-# (`ostinato_native` rlib üretmez: staticlib + cdylib). Sürüm kök crate ile BİREBİR.
+# `tests/harness.rs` R0'ın `rust/probe/src/api.rs` dosyasını `#[path]` ile dahil eder
+# (`rust/probe` rlib üretmez: staticlib + cdylib). Sürüm kök crate ile BİREBİR.
 flutter_rust_bridge = "=2.13.0"
 
 [lints.rust]

@@ -265,5 +265,7 @@ final class _CardChoice implements CrashReportChoice {
   @override
   Future<bool> granted() async => stored;
   @override
+  Future<bool> mayGrant() async => true;
+  @override
   Future<void> write(bool value) async => stored = value;
 }

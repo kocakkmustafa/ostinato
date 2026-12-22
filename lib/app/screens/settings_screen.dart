@@ -91,7 +91,8 @@ class SettingsScreen extends StatelessWidget {
   final OwnRecordingPreference? ownRecordingPreference;
 
   /// OST-007: the crash-report row shows only with a real sender (the flag);
-  /// tests pass true. Choice and restriction read default to the device.
+  /// tests pass true. The choice defaults to the signed-in account's
+  /// ([CrashReportScope]), the restriction read to the device.
   final bool crashReportRowVisible;
   final CrashReportChoice? crashReportChoice;
   final Future<bool> Function()? crashReportRestricted;
@@ -246,13 +247,15 @@ class SettingsScreen extends StatelessWidget {
                     const FileOwnRecordingPreference(),
               ),
               const SizedBox(height: OstinatoSpace.mdPlus),
-              if (crashReportRowVisible) ...<Widget>[
-                CrashReportSettingCard(
-                  choice: crashReportChoice ?? const FileCrashReportConsent(),
-                  isRestricted: crashReportRestricted ?? deviceIsRestricted,
-                ),
-                const SizedBox(height: OstinatoSpace.md),
-              ],
+              if (crashReportRowVisible)
+                if (crashReportChoice ?? CrashReportScope.maybeOf(context)
+                    case final CrashReportChoice choice) ...<Widget>[
+                  CrashReportSettingCard(
+                    choice: choice,
+                    isRestricted: crashReportRestricted ?? deviceIsRestricted,
+                  ),
+                  const SizedBox(height: OstinatoSpace.md),
+                ],
               if (display != null) ...<Widget>[
                 PracticeDisplaySettingCard(controller: display),
                 const SizedBox(height: OstinatoSpace.mdPlus),

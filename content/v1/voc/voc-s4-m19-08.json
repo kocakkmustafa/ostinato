@@ -52,6 +52,7 @@
       "en": "The app shows the first verse in degrees. Listen to one bar of the accompaniment, then sing it once on 'la', then once with the words, at ♩.=56 (♩=84). Start at ♩.=38 (♩=57) if you like; the lesson counts at ♩.=56. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
       "tr": "Uygulama ilk kıtayı derecelerle gösterir. Eşlikten bir ölçü dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩.=56'da (♩=84) söyle. İstersen ♩.=38'de (♩=57) başla; ders ♩.=56'da sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
     },
+    "sequence": "3/4: hr er 1:e | 1:q 3:e 5:q 1':e | 5:q.~e 3:e 1:e | 4:q 4:e 4:e 5:e 4:e | 3:q. er er 1:e | 1:q 3:e 5:q 1':e | 5:q.~e 3:e 1:e | 2:q 2:e 2:e 3:e 2:e | 1:q. er er 3:e | 4:q #1:e 2:e 3:e 4:e | 5:q 3:e 1':e er 1':e | 1':e 7:e 6:e 6:e 5:e #4:e | 5:q. er er 1:e | 1:q 3:e 5:q 1':e | 1':q 4:e 6:q 6:e | 5:e 3:e 5:e 4:e 3:e 2:e | 1:q er qr er",
     "tempo": {
       "open": 84,
       "target": 84
@@ -121,7 +122,7 @@
     "en": "Sing the verse on 'la' at ♩.=38 (♩=57) first, then raise the tempo and add the words.",
     "tr": "Önce kıtayı ♩.=38'de (♩=57) 'la' ile söyle, sonra tempoyu artır ve sözleri ekle."
   },
-  "repertoire": "Komm, lieber Mai (Sehnsucht nach dem Frühlinge), KV 596, Wolfgang Amadeus Mozart (1756–1791); words Christian Adolph Overbeck (1755–1821). Sources compared: Oeuvres de Mozart, Cahier V (XXX Gesänge), Leipzig: Breitkopf & Härtel, c. 1815, No. XV, p. 58 (scan: https://archive.org/details/b2560918x, PDF p. 17); Mozart-Album (32 Lieder, low voice, D major), Braunschweig: H. Litolff, c. 1900, No. 14, p. 26 (scan: https://archive.org/details/mozartalbum32aus00moza, PDF p. 30). Public domain: composer and poet died 1791/1821; both prints published before 1931. Legal review pending. The 1791 first edition was not reachable as a scan, and the two prints differ in bars 10 and 14 (the note on \"ne\" in both \"gerne\" phrases), where the c. 1815 print is also smudged; the degree line is left out until the reading is confirmed against the first edition or the autograph. Tempo: ♩.=56 in 6/8, stored as ♩=84 because the app counts quarter-note beats. Degrees, personal key, accompaniment and tempo by Ostinato.",
+  "repertoire": "Komm, lieber Mai (Sehnsucht nach dem Frühlinge), KV 596, Wolfgang Amadeus Mozart (1756–1791); words Christian Adolph Overbeck (1755–1821). Source: Oeuvres de Mozart, Cahier V (XXX Gesänge), Leipzig: Breitkopf & Härtel, c. 1815, No. XV, p. 58 (scan: https://archive.org/details/b2560918x, leaf 16), vocal line of the first verse, a pickup and 16 bars. Compared with Mozart-Album, Braunschweig: H. Litolff, c. 1900, No. 14, p. 26 (https://archive.org/details/mozartalbum32aus00moza), which has other notes in bar 14; the older print is followed. The small grace note in bar 15 is not written. First edition: Vienna, I. Alberti, 1791. 6/8 is written as 3/4 with the same beat count; tempo ♩.=56 is stored as ♩=84. Public domain, legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 14,
   "expertPending": true
 }

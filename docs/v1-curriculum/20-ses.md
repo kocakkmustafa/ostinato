@@ -366,7 +366,7 @@ Tüm parçalar kişisel tona taşınır; kaynak ve lisans notları `60-kamu-mali
 | id | Başlık (EN / TR) | Hedef | Ölçülen pratik | Ölçüm | Motor | Ref/Güv | Mevcut |
 |---|---|---|---|---|---|---|---|
 | voc-s4-m19-01 | How to learn a song / Bir şarkı nasıl öğrenilir | Harita, cümle ve nefes adımlarını uygular | D: 5 soru + Ö plan | D+Ö | A0 | — | — |
-| voc-s4-m19-02 | Shenandoah / Shenandoah | Geniş nefesli geleneksel ezgiyi söyler | 16 ölçü · ♩=66 | M | A3+A5 | SE, V4 | — |
+| voc-s4-m19-02 | Shenandoah / Shenandoah | Geniş nefesli geleneksel ezgiyi söyler | Anacrusis + 10 ölçü · ♩=66 | M | A3+A5 | SE, V4 | — |
 | voc-s4-m19-03 | Londonderry Air / Londonderry Air | Geniş aralıklı ezgiyi söyler | 16 ölçü · ♩=66 | M | A3+A5 | SE, V2 | — |
 | voc-s4-m19-04 | The Water Is Wide / The Water Is Wide | Geleneksel ezgiyi söyler | 16 ölçü · ♩=72 | M | A3+A5 | SE | — |
 | voc-s4-m19-05 | Early One Morning / Early One Morning | Geleneksel ezgiyi söyler | 16 ölçü · ♩=80 | M | A3+A5 | SE | — |
@@ -378,9 +378,9 @@ Tüm parçalar kişisel tona taşınır; kaynak ve lisans notları `60-kamu-mali
 | voc-s4-m19-11 | Concone Op. 9: lesson B / Concone Op. 9: ders B | İkinci Concone dersini söyler | Seçme ders · ♩=72 | M | A3+A5 | SE | — |
 | voc-s4-m19-12 | Vaccai: an interval lesson / Vaccai: aralık dersi | Vaccai'nin aralık dersini söyler | Seçme · ♩=72 | M | A3+A5 | SE | — |
 | voc-s4-m19-13 | Vaccai: a legato lesson / Vaccai: legato dersi | Vaccai'nin legato dersini söyler | Seçme · ♩=66 | M | A3+A5 | SE | — |
-| voc-s4-m19-14 | Panofka: an easy vocalise / Panofka: kolay bir vokaliz | Panofka vokalizini söyler | Seçme · ♩=72 | M | A3+A5 | SE | — |
-| voc-s4-m19-15 | A Turkish folk melody / Bir Türk halk ezgisi | Anonim Türk ezgisini söyler | 8–16 ölçü (hukuk onayına bağlı; §60) | M | A3+A5 | SE | — |
-| voc-s4-m19-16 | De Colores / De Colores | İspanyolca geleneksel ezgiyi söyler | 16 ölçü · ♩=100 | M | A3+A5 | SE | — |
+| voc-s4-m19-14 | An easy vocalise / Kolay bir vokaliz | Özgün, kolay bir vokalizi söyler | Özgün 16 ölçü · ♩=72 | M | A3+A5 | SE | — |
+| voc-s4-m19-15 | A study in Turkish folk style / Türk halk ezgisi tarzında bir etüt | Halk ezgisi tarzında özgün etüdü söyler | Özgün 8 ölçü · ♩=72 | M | A3+A5 | SE | — |
+| voc-s4-m19-16 | A quick, bright tune / Hızlı, parlak bir ezgi | Hızlı, özgün bir ezgiyi söyler | Özgün 16 ölçü · ♩=100 | M | A3+A5 | SE | — |
 | voc-s4-m19-17 | Sakura Sakura / Sakura Sakura | Japon geleneksel ezgisini söyler | 14 ölçü · ♩=66 | M | A3+A5 | SE | — |
 | voc-s4-m19-18 | Performing: stance, distance, eye line / Performans: duruş, mesafe, bakış | Performans hazırlığını uygular | Ö kontrol listesi | Ö | A0 | — | — |
 | voc-s4-m19-19 | Memory and run-through / Ezber ve baştan sona | Bir parçayı ezberden kesintisiz söyler | Seçilen parça, kesinti yok | M | A3+A5 | SE | — |

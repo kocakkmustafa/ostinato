@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/course_access.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/shown_best.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/stage/path_summary.dart';
 
@@ -215,9 +216,11 @@ void main() {
       expect(s.history, hasLength(1));
       final row = s.history.single;
       expect(
-        (row.runs, row.bestAccuracy, row.bestHeard, row.bestBpm, row.lastRunAt),
-        (3, .5, .8, 70, DateTime.utc(2026, 11, 2)),
+        (row.runs, row.lastRunAt),
+        (3, DateTime.utc(2026, 11, 2)),
       );
+      final highs = row.best as ShownHighs;
+      expect((highs.accuracy, highs.heard, highs.bpm), (.5, .8, 70));
       expect(pathSummary(catalog, const {}, const {}).history, isEmpty);
     });
   });

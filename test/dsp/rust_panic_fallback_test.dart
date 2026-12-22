@@ -2,8 +2,6 @@
 // başlatılır (R0 duman testi kalıbı); `native` içinde `panicProbe` çağrılır,
 // `PanicException` sınırda yakalanır, sonuç Dart yedeğiyle eşit çıkar ve
 // köprü panikten sonra yaşamaya devam eder.
-import 'dart:io';
-
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show ExternalLibrary, PanicException;
 import 'package:flutter_test/flutter_test.dart';
@@ -12,28 +10,13 @@ import 'package:ostinato/app/practice/setup/latency_calibration.dart';
 import 'package:ostinato/app/tuner/tuner_analysis.dart';
 import 'package:ostinato/src/dsp/audio_analyzer.dart';
 import 'package:ostinato/src/dsp/rust_audio_analyzer.dart';
-import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 
+import '../support/rust_host_library.dart';
+import '../support/rust_probe/api.dart';
+import '../support/rust_probe/frb_generated.dart';
 import 'dsp_test_support.dart';
-
-/// `flutter test`in native assets ile yerleştirdiği ana makine kütüphanesi
-/// (R0 duman testiyle aynı yol kalıbı).
-String _hostLibraryPath() {
-  final (os, ext) = Platform.isMacOS
-      ? ('macos', 'dylib')
-      : Platform.isLinux
-      ? ('linux', 'so')
-      : throw UnsupportedError('yalnız macOS/Linux ana makine');
-  final file = File(
-    '${Directory.current.path}/build/native_assets/$os/libostinato_native.$ext',
-  );
-  if (!file.existsSync()) {
-    fail('Rust kütüphanesi yok: ${file.path} (hook derlemesi çalışmadı mı?)');
-  }
-  return file.path;
-}
 
 /// Her yöntemi GERÇEK bir Rust paniğine bağlar (R2'de bu gövde frb çağrısı olur).
 class PanickingNative implements AudioAnalyzer {
@@ -82,12 +65,24 @@ class PanickingNative implements AudioAnalyzer {
 
 void main() {
   setUpAll(() async {
+    // Panik test kütüphanesinden gelir; varsayılan yükleyici gerçek köprüyü
+    // sınar.
+    await RustProbeLib.init(
+      externalLibrary: ExternalLibrary.open(
+        rustHostLibraryPath('ostinato_probe'),
+      ),
+    );
     await RustLib.init(
-      externalLibrary: ExternalLibrary.open(_hostLibraryPath()),
+      externalLibrary: ExternalLibrary.open(
+        rustHostLibraryPath('ostinato_native'),
+      ),
     );
   });
 
-  tearDownAll(RustLib.dispose);
+  tearDownAll(() {
+    RustProbeLib.dispose();
+    RustLib.dispose();
+  });
 
   test(
     'gerçek panik: PanicException sınırda yakalanır, sonuç Dart yedeğiyle eşit',

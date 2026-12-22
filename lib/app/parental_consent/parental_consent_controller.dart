@@ -82,7 +82,10 @@ final class ParentalConsentController extends ChangeNotifier {
     required this.tokenStore,
     required this.markBlocked,
     required this.locale,
-  });
+    this.onAccountCreated,
+    bool blocked = false,
+  }) : _blockedInSession = blocked,
+       _markerPending = blocked;
 
   final ParentalConsentGateway gateway;
   final ConsentTokenStorage tokenStore;
@@ -91,15 +94,21 @@ final class ParentalConsentController extends ChangeNotifier {
   final Future<void> Function() markBlocked;
   final String locale;
 
+  /// Runs also when the page was left before the answer came.
+  final void Function()? onAccountCreated;
+
   ConsentPhase _phase = ConsentPhase.loading;
   ConsentNotice _notice = ConsentNotice.none;
   bool _busy = false;
   bool _disposed = false;
 
   /// Set once a refusal was read. The server reads it out only once, so from
-  /// here the session stays closed whatever happens to the marker write.
-  bool _blockedInSession = false;
-  bool _markerPending = false;
+  /// here the session stays closed whatever happens to the marker write. Also
+  /// set from the start on a device that is already blocked: no request leaves
+  /// it, no token is made, and the marker is written again before a left token
+  /// goes (an earlier write can have failed).
+  bool _blockedInSession;
+  bool _markerPending;
   ConsentPhase get phase => _phase;
   ConsentNotice get notice => _notice;
   bool get busy => _busy;
@@ -297,8 +306,10 @@ final class ParentalConsentController extends ChangeNotifier {
       try {
         await tokenStore.clear();
       } on Object {
-        // Server consumed the token; a leftover file is harmless.
+        // A leftover file gives no approval; it only keeps this device on the
+        // parent path.
       }
+      onAccountCreated?.call();
       _set(ConsentPhase.accountCreated);
       return true;
     } on Object {
