@@ -464,7 +464,9 @@ void main() {
     // O2-092-T1: one new pair for the five guitar level tests (no kept-parts promise): 11802 + 1 = 11803.
     // O2-087 adds 2 (update-to-see line, damaged test parts): 11803 + 2 = 11805.
     // O2-087 progress copy card adds 6 (SettingsCopy.progressCopy*): 11805 + 6 = 11811.
-    expect(appMessageIds, hasLength(11811));
+    // O2-092-T3: three reader lines and one ear adaptation sentence, one old ear sentence pruned: 11811 + 4 - 1 = 11814.
+    // O2-092-T3 (2nd commit): the reset question names the passed test parts, one pair replaced: 11814 + 1 - 1 = 11814.
+    expect(appMessageIds, hasLength(11814));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
