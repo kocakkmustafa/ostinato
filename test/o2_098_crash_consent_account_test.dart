@@ -736,9 +736,7 @@ void main() {
       final clock = Stopwatch()..start();
       await onThisMachine(
         () => expectLater(
-          const FunctionCrashReportSender(
-            timeout: Duration(milliseconds: 200),
-          ).send(
+          const FunctionCrashReportSender(timeout: Duration(seconds: 1)).send(
             Uri.parse('http://127.0.0.1:${server.port}/f/observe'),
             const {},
             '{}',
