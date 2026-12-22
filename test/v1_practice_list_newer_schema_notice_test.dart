@@ -218,6 +218,11 @@ void main() {
     await open(t, 'en');
     final bar = t.widget<SnackBar>(find.byType(SnackBar));
     expect(bar.duration, const Duration(seconds: 10));
+    // O2-087: the notice also says what the learner can do.
+    expect(
+      find.text('Update the app to see your saved progress.'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('reopening while the file stays newer shows it again', (t) async {
