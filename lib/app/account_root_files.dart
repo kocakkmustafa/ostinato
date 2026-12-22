@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'age_gate_store.dart';
 import 'parental_consent/consent_token_store.dart';
+import 'under_thirteen_store.dart';
 
 // OST-044 (C), decision H-28 "1 + minimal marker".
 //
@@ -71,23 +72,14 @@ Future<void> eraseDeviceRootPersonalFiles(Directory root) async {
     if (restricted) {
       markerSafe = await _ensureMarker(root, ageGate);
     } else {
-      final path = _ageGateFile(root).path;
-      if ((await ageGate.underThirteen()).given) {
-        // Not written: the old note stays, and with it the parent path.
-        try {
-          await ageGate.noteUnderThirteen(null);
-        } on Object {
-          // The token below still goes.
-        }
-      } else {
-        // An adult answer (`blocked:false`) or nothing: no age file remains.
-        await _deleteQuietly(File(path));
-        await _deleteQuietly(File('$path.tmp'));
-      }
-      await _deleteQuietly(File('$path.note.tmp'));
+      // An adult answer (`blocked:false`) or nothing: no age file remains.
+      await _deleteQuietly(_ageGateFile(root));
+      await _deleteQuietly(File('${_ageGateFile(root).path}.tmp'));
     }
     // The token is always removed, except a refusal that has no marker yet.
     if (!denied || markerSafe) await _clearToken(root);
+    // Last: not written, the old note stays, and with it the parent path.
+    await UnderThirteenStore(directory: root).forgetDay();
   } on Object {
     // Never fail the account deletion; settleDeviceRestriction retries.
   }

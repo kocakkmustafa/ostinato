@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -18,6 +17,7 @@ import 'package:ostinato/app/ownership_guarded_account_client.dart';
 import 'package:ostinato/app/parental_consent/age_rules.dart';
 import 'package:ostinato/app/parental_consent/consent_token_store.dart';
 import 'package:ostinato/app/parental_consent/parental_consent_page.dart';
+import 'package:ostinato/app/under_thirteen_store.dart';
 
 import 'support/account_delete_fixture.dart';
 
@@ -95,77 +95,65 @@ void main() {
 
   group('the kept answer', () {
     late Directory root;
-    late AgeGateStore store;
+    late UnderThirteenStore store;
     late File file;
     setUp(() {
       root = Directory.systemTemp.createTempSync('o2_057_');
-      store = AgeGateStore(directory: root);
-      file = File('${root.path}/ostinato.age_gate.v1.json');
+      store = UnderThirteenStore(directory: root);
+      file = File('${root.path}/ostinato.under_thirteen.v1.json');
     });
     tearDown(() => root.deleteSync(recursive: true));
 
     test(
-      'nothing, a block and an adult answer are no under-13 answer',
+      'holds the day and nothing about the child, and is no block',
       () async {
-        expect((await store.underThirteen()).given, isFalse);
-        await store.markBlocked();
-        expect((await store.underThirteen()).given, isFalse);
-        file.writeAsStringSync('{"schemaVersion":1,"blocked":false}');
-        expect((await store.underThirteen()).given, isFalse);
-      },
-    );
-
-    test(
-      'is no block, and holds the day and nothing about the child',
-      () async {
-        await store.noteUnderThirteen(DateTime(2026, 12, 23, 14, 5));
+        expect((await store.read()).given, isFalse);
+        await store.note(DateTime(2026, 12, 23, 14, 5));
         expect(
           file.readAsStringSync(),
-          '{"schemaVersion":1,"blocked":false,"underThirteen":true,'
-          '"answeredOn":"2026-12-23"}',
+          '{"schemaVersion":1,"answeredOn":"2026-12-23"}',
         );
-        expect(await store.read(), isFalse);
-        final kept = await store.underThirteen();
+        final kept = await store.read();
         expect(kept.given, isTrue);
         expect(kept.day, DateTime(2026, 12, 23));
+        expect(await AgeGateStore(directory: root).read(), isFalse);
       },
     );
 
-    test('a block is stronger, before and after', () async {
-      await store.noteUnderThirteen(DateTime(2026, 12, 23));
-      await store.markBlocked();
-      expect(await store.read(), isTrue);
-      await store.noteUnderThirteen(DateTime(2026, 12, 24));
-      expect(await store.read(), isTrue);
+    test('damaged, of another version or cut while written: an answer without '
+        'a day', () async {
+      for (final bytes in [
+        '{',
+        '[]',
+        '{"schemaVersion":2,"answeredOn":"2026-12-23"}',
+        '{"schemaVersion":1,"answeredOn":"x"}',
+      ]) {
+        file.writeAsStringSync(bytes);
+        final kept = await store.read();
+        expect(kept.given, isTrue, reason: bytes);
+        expect(kept.day, isNull, reason: bytes);
+      }
+      file.renameSync('${file.path}.tmp');
+      expect((await store.read()).given, isTrue);
+      expect((await store.read()).day, isNull);
     });
 
-    test(
-      'a cut write is no block; a damaged file counts as an answer',
-      () async {
-        File('${file.path}.note.tmp').writeAsStringSync('{"schemaV');
-        expect(await store.read(), isFalse);
-        file.writeAsStringSync('{');
-        final kept = await store.underThirteen();
-        expect(kept.given, isTrue);
-        expect(kept.day, isNull);
-      },
-    );
-
     test('account deletion takes the day and leaves the answer', () async {
-      await store.noteUnderThirteen(DateTime(2026, 12, 23));
-      File('${file.path}.note.tmp').writeAsStringSync('{"answeredOn":"2026-');
+      Future<void> delete() async {
+        Directory('${root.path}/accounts/$_user').createSync(recursive: true);
+        await deleteAccountData(root, _user);
+      }
+
+      await delete();
+      expect(file.existsSync(), isFalse, reason: 'nothing is invented');
+      await store.note(DateTime(2026, 12, 23));
       await ConsentTokenStore(directory: root).readOrCreate();
-      Directory('${root.path}/accounts/$_user').createSync(recursive: true);
-      await deleteAccountData(root, _user);
-      expect(
-        file.readAsStringSync(),
-        '{"schemaVersion":1,"blocked":false,"underThirteen":true}',
-      );
-      expect(File('${file.path}.note.tmp').existsSync(), isFalse);
+      await delete();
+      expect(file.readAsStringSync(), '{"schemaVersion":1}');
+      expect(File('${file.path}.tmp').existsSync(), isFalse);
       expect(await ConsentTokenStore(directory: root).started(), isFalse);
-      final kept = await store.underThirteen();
-      expect(kept.given, isTrue);
-      expect(kept.day, isNull);
+      expect((await store.read()).given, isTrue);
+      expect((await store.read()).day, isNull);
     });
   });
 
@@ -568,41 +556,6 @@ void main() {
           }
         });
       }
-    });
-
-    testWidgets('a refusal is written after the note of the same file', (
-      tester,
-    ) async {
-      final order = <String>[];
-      final slow = Completer<void>();
-      await withApp(
-        tester,
-        parentPath: true,
-        onUnderThirteen: (_) async {
-          await slow.future;
-          order.add('note');
-        },
-        onBlocked: () async => order.add('block'),
-        (h, c) async {
-          h.transport.consentAnswer = {'status': 'denied'};
-          await tester.pumpWidget(
-            MaterialApp(home: Builder(builder: c.pageBuilder)),
-          );
-          await tester.pumpAndSettle();
-          shown(tester).onUnderThirteen!();
-          // The page shows its bar while it waits: pump, never settle.
-          for (var i = 0; i < 10; i++) {
-            await tester.runAsync(
-              () => Future<void>.delayed(const Duration(milliseconds: 20)),
-            );
-            await tester.pump(const Duration(milliseconds: 100));
-          }
-          expect(order, isEmpty);
-          slow.complete();
-          await settle(tester, () => order.length == 2);
-          expect(order, ['note', 'block']);
-        },
-      );
     });
   });
 }

@@ -35,6 +35,7 @@ import 'ownership_guarded_account_client.dart';
 import 'sensitive_screen/sensitive_screen_guard.dart';
 import 'session/ostinato_session_storage.dart';
 import 'session/session_install_guard.dart' show SessionInstallMarker;
+import 'under_thirteen_store.dart';
 
 const _url = String.fromEnvironment('MOTION_SUPABASE_URL');
 const _publishableKey = String.fromEnvironment(
@@ -114,7 +115,8 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   // not write (fail-closed retry). Never throws, never invents a marker.
   await settleDeviceRestriction(supportRoot);
   final ageBlocked = await ageGate.read();
-  final underThirteen = await ageGate.underThirteen();
+  final underThirteenStore = UnderThirteenStore(directory: supportRoot);
+  final underThirteen = await underThirteenStore.read();
   // DEN-KT-03 (OST-083): Ostinato opts into Core's membership cache. The last
   // server-verified answer lives in a file on the device (answer only, no
   // token or receipt) so paid content can open at once and offline for seven
@@ -156,7 +158,7 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
       ageBlocked: ageBlocked,
       onAgeBlocked: ageGate.markBlocked,
       underThirteen: underThirteen,
-      onUnderThirteen: ageGate.noteUnderThirteen,
+      onUnderThirteen: underThirteenStore.note,
       consentTokenStore: consentTokens,
     ),
   );
@@ -198,20 +200,11 @@ AccountConnection bindMotionAccountRuntime(
   // asked for the child of that answer. It outlives the account made with the
   // approval, so ordinary sign-up does not open again (O2-057).
   var underThirteenAnswer = underThirteen;
-  Future<void> noteWritten = Future.value();
   void answerUnderThirteen() {
     if (underThirteenAnswer.day != null) return;
     final day = ageToday();
     underThirteenAnswer = UnderThirteenAnswer(day: day);
-    noteWritten = Future<void>(
-      () async => await onUnderThirteen?.call(day),
-    ).catchError((Object _) {});
-  }
-
-  // One file holds the note and the block: the block is written last.
-  Future<void> writeBlock() async {
-    await noteWritten;
-    await onAgeBlocked?.call();
+    onUnderThirteen?.call(day).ignore();
   }
 
   void blockUnderAge() {
@@ -220,7 +213,7 @@ AccountConnection bindMotionAccountRuntime(
     if (parentalConsentEnabled) return answerUnderThirteen();
     if (underAgeBlocked) return;
     underAgeBlocked = true;
-    writeBlock().ignore();
+    onAgeBlocked?.call().ignore();
   }
 
   final consentTokens = consentTokenStore ?? const ConsentTokenStore();
@@ -234,7 +227,7 @@ AccountConnection bindMotionAccountRuntime(
       tokenStore: consentTokens,
       markBlocked: () async {
         refused.value = underAgeBlocked = true;
-        await writeBlock();
+        await onAgeBlocked?.call();
       },
       locale: Localizations.localeOf(context).languageCode,
       blocked: underAgeBlocked,
