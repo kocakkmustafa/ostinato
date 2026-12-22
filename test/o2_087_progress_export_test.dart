@@ -288,7 +288,10 @@ void main() {
     testWidgets('newer file: update message, clipboard untouched', (t) async {
       final copied = await tap(t, () async => throw const NewerSchemaFile());
       expect(copied, isEmpty);
-      expect(find.text(SettingsCopy.progressCopyFailed.$1), findsOneWidget);
+      // No "try again" before "update the app": retrying cannot help.
+      expect(find.text(SettingsCopy.progressCopyFailed.$1), findsNothing);
+      expect(find.textContaining('Try again'), findsNothing);
+      expect(find.text(SettingsCopy.progressNewerVersion.$1), findsOneWidget);
       expect(find.text(SettingsCopy.progressUpdateToSee.$1), findsOneWidget);
     });
 
