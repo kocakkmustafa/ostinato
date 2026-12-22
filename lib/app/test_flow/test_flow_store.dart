@@ -6,7 +6,12 @@ import 'package:path_provider/path_provider.dart';
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
 import '../practice/loop/practice_progress_store.dart'
-    show NewerSchemaFile, deleteCourseFile, isNewerSchema, loadOrQuarantine;
+    show
+        NewerSchemaFile,
+        V1ProgressFileState,
+        deleteCourseFile,
+        isNewerSchema,
+        loadOrQuarantine;
 
 /// One section's latest result in a test flow. A passed section stays passed;
 /// a later different result never undoes it (only failed parts are retried).
@@ -54,7 +59,7 @@ abstract interface class TestFlowProgress {
 /// O2-087: a damaged file is set aside (`.corrupt-<date>`) and the parts start
 /// again; a NEWER app's file is never written: load and record throw
 /// [NewerSchemaFile].
-final class TestFlowStore implements TestFlowProgress {
+final class TestFlowStore with V1ProgressFileState implements TestFlowProgress {
   TestFlowStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
         final root =
@@ -69,15 +74,6 @@ final class TestFlowStore implements TestFlowProgress {
   final DateTime Function()? now;
   final AccountDataOperations _operations;
 
-  static bool _quarantined = false;
-
-  /// True once after a damaged file was set aside; clears the flag.
-  static bool takeQuarantined() {
-    final taken = _quarantined;
-    _quarantined = false;
-    return taken;
-  }
-
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
     bool writing = false,
@@ -87,9 +83,11 @@ final class TestFlowStore implements TestFlowProgress {
   );
 
   Future<Map<String, Map<int, TestSectionResult>>> _loadAll(File file) async {
-    final loaded = await loadOrQuarantine(file, now, _parse, notify: false);
+    final loaded = await noted(
+      file,
+      loadOrQuarantine(file, now, _parse, notify: false),
+    );
     if (loaded.newerSchema) throw const NewerSchemaFile();
-    if (loaded.quarantined) _quarantined = true;
     return loaded.records;
   }
 

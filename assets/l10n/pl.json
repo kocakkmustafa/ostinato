@@ -2298,6 +2298,9 @@
 "cc62f104a105b87a":"Skopiuj postępy",
 "162f0b048402f658":"Skopiowano postępy. Wklej je tam, gdzie chcesz je zachować.",
 "e4065c4c279201ee":"Nie ma zapisanych postępów w lekcjach do skopiowania.",
-"33aa8683734f39bd":"Nie udało się skopiować postępów. Spróbuj ponownie."
+"33aa8683734f39bd":"Nie udało się skopiować postępów. Spróbuj ponownie.",
+"299e189ec2b5364d":"Twoja lista trudnych ćwiczeń słuchowych została zapisana przez nowszą wersję aplikacji. Ta wersja jej nie pokazuje i nie dodaje do niej nowych wyników. Lista jest niezależna od twoich postępów w lekcjach.",
+"d8045a700277bec5":"Nie udało się odczytać twojej listy trudnych ćwiczeń słuchowych, więc lista zaczyna się od nowa. Uszkodzony plik zostaje na tym urządzeniu. Lista jest niezależna od twoich postępów w lekcjach.",
+"b97f87ce3c5c40da":"Nie udało się odczytać zapisu twojego celu tygodniowego, więc cel i seria zaczynają się od nowa. Uszkodzony plik zostaje na tym urządzeniu."
 }
 }

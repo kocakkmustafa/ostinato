@@ -25,6 +25,7 @@ import '../practice/loop/reference_listen.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_practice_catalog.dart';
 import '../practice/loop/v1_practice_list_screen.dart';
+import '../retention/retention_copy.dart';
 import '../retention/weekly_goal.dart';
 import '../retention/weekly_goal_store.dart';
 import '../tuner/tuner_screen.dart' as tuner;
@@ -287,6 +288,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// O2-087: the account's saved progress is a newer app's file / was damaged
   /// and set aside ([_noteFiles]).
   bool _newerFile = false, _damagedFile = false;
+
+  /// O2-087-T2: the same for a damaged weekly-goal file ([_noteWeekly]).
+  bool _damagedWeekly = false;
   bool _startUnverified = false;
   late final StageLayerManager _ownLayers = StageLayerManager();
   StageLayerManager get _layers => widget.layerManager ?? _ownLayers;
@@ -370,9 +374,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// later) never reaches the stage, the Ghost or the result screen.
   void _recordWeekly(PracticeSessionFinished e, PracticeCourse course) {
     try {
+      final id = _accountId;
       final recorder =
-          widget.weeklyGoalRecorder?.call(_accountId) ??
-          WeeklyGoalStore(accountUserId: _accountId);
+          widget.weeklyGoalRecorder?.call(id) ??
+          WeeklyGoalStore(accountUserId: id);
       recorder
           .recordPracticeSession(
             MeasuredPracticeSession(
@@ -382,10 +387,17 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               lessonId: e.lessonId,
             ),
           )
-          .then<void>((_) {}, onError: (_) {});
+          .then<void>((_) => _noteWeekly(recorder, id), onError: (_) {});
     } on Object {
       // A failed weekly write only loses that one count.
     }
+  }
+
+  /// O2-087-T2: tells once that this account's damaged weekly-goal file was
+  /// set aside, until a run starts. Called after every read of the file.
+  void _noteWeekly(Object? store, String? id) {
+    if (!mounted || id != _accountId || store is! V1ProgressFileState) return;
+    if (store.takeSetAside()) setState(() => _damagedWeekly = true);
   }
 
   /// The Ghost counts a finished run (never changes the level) and keeps it
@@ -477,7 +489,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (!_inited || id != _accountId) {
       _inited = true;
       _accountId = id;
-      _newerFile = _damagedFile = false;
+      _newerFile = _damagedFile = _damagedWeekly = false;
       _checks = null;
       if (_previewLock) {
         // The practice screen is rebuilt for the new account.
@@ -514,7 +526,15 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Future<_StageLoad?> _loadBounded(String? id) =>
       _load(id).timeout(stageLoadTimeout, onTimeout: () => null);
 
+  /// The files are told after a read that found a lesson to show: otherwise
+  /// the stage shows no notice, and an event taken then could be lost.
   Future<_StageLoad?> _load(String? id) async {
+    final load = await _read(id);
+    if (load?.data != null) _noteFiles(id);
+    return load;
+  }
+
+  Future<_StageLoad?> _read(String? id) async {
     try {
       final catalog = widget.catalog ?? await V1CourseCatalog.load();
       _ghostCatalog = catalog;
@@ -594,10 +614,6 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       );
     } on Object {
       return null;
-    } finally {
-      // Last: the membership question above may outlive this stage, and an
-      // event taken by then would be told to nobody.
-      _noteFiles(id);
     }
   }
 
@@ -614,8 +630,6 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       newer |= store.fileIsNewer;
       damaged |= store.takeSetAside();
     }
-    // Told here; the course list raises it again when it reads the file.
-    V1ProgressNewerSchemaNotice.takePending();
     if (newer == _newerFile && !damaged) return;
     setState(() {
       _newerFile = newer;
@@ -624,13 +638,17 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   }
 
   /// Settings can delete both files (reset progress): the stage must not go on
-  /// about a newer file that is gone.
+  /// about a newer file that is gone, nor about a start the learner has made
+  /// themselves; the damaged files have been told by then.
   Future<void> _recheckFiles() async {
+    if (mounted && _damagedWeekly) setState(() => _damagedWeekly = false);
     if (!mounted || !(_newerFile || _damagedFile)) return;
     final id = _accountId;
     try {
       await _progress?.load();
       await _checks?.load();
+      if (!mounted || id != _accountId) return;
+      setState(() => _damagedFile = false);
       _noteFiles(id);
     } on Object {
       // Keep what the stage already shows.
@@ -746,7 +764,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         _shelfOpen = false;
         _helpOpen = false;
         _notice = false;
-        _damagedFile = false;
+        _damagedFile = _damagedWeekly = false;
       }
     });
   }
@@ -994,9 +1012,14 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     }
     WeeklyGoalStatus? weekly;
     try {
-      weekly =
-          await (widget.weeklyGoalLoader?.call() ??
-              WeeklyGoalStore(accountUserId: _accountId).load());
+      final loader = widget.weeklyGoalLoader;
+      if (loader != null) {
+        weekly = await loader();
+      } else {
+        final store = WeeklyGoalStore(accountUserId: id);
+        weekly = await store.load();
+        _noteWeekly(store, id);
+      }
     } on Object {
       weekly = null;
     }
@@ -1223,7 +1246,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                           style: hankenText(size: OstinatoType.small),
                         ),
                       ),
-                    if ((_newerFile || _damagedFile) && !_busy)
+                    if ((_newerFile || _damagedFile || _damagedWeekly) &&
+                        !_busy)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(
                           OstinatoSpace.lg,
@@ -1243,6 +1267,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                                   ...SettingsCopy.newerVersionLines,
                                 if (_damagedFile)
                                   SettingsCopy.progressQuarantined,
+                                if (_damagedWeekly)
+                                  RetentionCopy.goalQuarantined,
                               ])
                                 Text(
                                   uiText(context, line),

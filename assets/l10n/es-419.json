@@ -2284,6 +2284,9 @@
 "cc62f104a105b87a":"Copiar progreso",
 "162f0b048402f658":"Progreso copiado. Pégalo donde quieras guardarlo.",
 "e4065c4c279201ee":"No hay progreso guardado en las lecciones para copiar.",
-"33aa8683734f39bd":"No se pudo copiar el progreso. Inténtalo de nuevo."
+"33aa8683734f39bd":"No se pudo copiar el progreso. Inténtalo de nuevo.",
+"299e189ec2b5364d":"Tu lista de ejercicios de oído difíciles fue escrita por una versión más reciente de la app. Esta versión no la muestra ni le agrega resultados nuevos. La lista es independiente de tu progreso en las lecciones.",
+"d8045a700277bec5":"No se pudo leer tu lista de ejercicios de oído difíciles, por eso empieza de nuevo. El archivo dañado se queda en este dispositivo. La lista es independiente de tu progreso en las lecciones.",
+"b97f87ce3c5c40da":"No se pudo leer el registro de tu meta semanal, por eso la meta y la racha empiezan de nuevo. El archivo dañado se queda en este dispositivo."
 }
 }

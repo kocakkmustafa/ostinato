@@ -67,7 +67,6 @@ void main() {
     dir = Directory.systemTemp.createTempSync('o2087x');
     V1ProgressQuarantineNotice.resetForTest();
     V1ProgressNewerSchemaNotice.resetForTest();
-    TestFlowStore.takeQuarantined();
   });
   tearDown(() => dir.deleteSync(recursive: true));
 
@@ -227,6 +226,7 @@ void main() {
       WidgetTester t,
       Future<ProgressExport> Function() collect, {
       bool clipboardFails = false,
+      ProgressExportStores? stores,
     }) async {
       final copied = <String>[];
       final messenger = t.binding.defaultBinaryMessenger;
@@ -241,7 +241,12 @@ void main() {
       );
       await t.pumpWidget(
         practiceHost(
-          Scaffold(body: ProgressExportCard(collect: (_) => collect())),
+          Scaffold(
+            body: ProgressExportCard(
+              collect: (_) => collect(),
+              storesFor: stores == null ? null : (_) => stores,
+            ),
+          ),
         ),
       );
       expect(copied, isEmpty, reason: 'nothing is copied before the press');
@@ -305,8 +310,13 @@ void main() {
       seed();
       file('v1_practice_progress.v1.json').writeAsStringSync('{');
       file(TestFlowStore.fileName).writeAsStringSync('{');
-      final export = await t.runAsync(collect);
-      final copied = await tap(t, () async => export!);
+      final stores = ProgressExportStores(
+        null,
+        directoryProvider: root,
+        now: () => _day,
+      );
+      final export = await t.runAsync(stores.read);
+      final copied = await tap(t, () async => export!, stores: stores);
       expect(copied.single, contains('ear-s1-m01-01'));
       for (final copy in [
         SettingsCopy.progressCopyDone,
