@@ -21,6 +21,7 @@ import 'app/app_theme.dart';
 import 'app/design/ostinato_theme.dart' show ostinatoAppBuilder;
 import 'app/design/ostinato_tokens.dart';
 import 'app/membership_resume.dart';
+import 'app/midi/midi_keyboard_host.dart';
 import 'app/app_theme_preferences.dart';
 import 'app/onboarding_store.dart';
 import 'app/practice/display/practice_display_preferences.dart';
@@ -97,9 +98,11 @@ Future<void> startOstinato({
                 runtime: runtime,
                 child: CrashReportScope(
                   choice: crashConsent,
-                  child: OstinatoApp(
-                    accountConnection: accountConnection,
-                    audioNavigatorHost: audioNavigatorHost,
+                  child: MidiKeyboardHost(
+                    child: OstinatoApp(
+                      accountConnection: accountConnection,
+                      audioNavigatorHost: audioNavigatorHost,
+                    ),
                   ),
                 ),
               ),
