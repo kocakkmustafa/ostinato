@@ -273,6 +273,7 @@ void main() {
           'no layout report', (t) async {
         final rig = Rig05f();
         final a = catalog.lessons[0].id, b = catalog.lessons[1].id;
+        final c = catalog.lessons[2].id;
         final reports = await _reports(() async {
           await _boot(
             t,
@@ -281,7 +282,7 @@ void main() {
             tag: tag,
             scale: scale,
             progress: _Seeded({
-              // O2-085-T2: one row of each kind, and the note of the first.
+              // O2-085-T2: one row of each kind, so all three notes show.
               a: _rec(
                 a,
                 runs: 3,
@@ -291,6 +292,7 @@ void main() {
                 bests: [_attempt(passed: true)],
               ),
               b: _rec(b, runs: 12, heard: .4, acc: .9, bpm: 120),
+              c: _rec(c, runs: 2, heard: .5, acc: .6),
             }),
           );
           // OST-158: the stage body scrolls at large text; scroll to the handle.
@@ -306,7 +308,7 @@ void main() {
           // The history block: the head (if the layout has one) and every row.
           final blocks = <Finder>[
             find.byKey(const Key('stage-history-head'), skipOffstage: false),
-            for (final id in [a, b])
+            for (final id in [a, b, c])
               find.byKey(Key('stage-history-row-$id'), skipOffstage: false),
           ];
           var texts = 0;
@@ -330,7 +332,15 @@ void main() {
             }
           }
           expect(texts, greaterThan(4), reason: 'cells were measured');
-          for (final id in [a, b]) {
+          for (final note in const ['run', 'highs', 'highs-no-tempo']) {
+            final text = find.byKey(
+              Key('stage-history-note-$note'),
+              skipOffstage: false,
+            );
+            expect(text, findsOneWidget);
+            expect(t.getSize(text).width, lessThanOrEqualTo(avail));
+          }
+          for (final id in [a, b, c]) {
             expect(
               find.byKey(Key('stage-history-heard-$id'), skipOffstage: false),
               findsOneWidget,
