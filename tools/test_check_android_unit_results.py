@@ -69,7 +69,7 @@ class PinTest(unittest.TestCase):
     def test_pin_is_exactly_the_six_files_and_118_tests(self):
         self.assertEqual(len(cau.EXPECTED_TESTS), 6)
         self.assertEqual(sum(cau.EXPECTED_TESTS.values()), 118)
-        self.assertEqual(cau.EXPECTED_TESTS["PracticeDuplexCaptureTest"], 15)
+        self.assertEqual(cau.EXPECTED_TESTS["PracticeDuplexCaptureTest"], 16)
         self.assertEqual(cau.EXPECTED_TESTS["PracticeAudioArbiterTest"], 53)
         self.assertEqual(cau.EXPECTED_TESTS["PracticeAudioArbiterChannelVendorIntegrationTest"], 2)
 

@@ -36,7 +36,7 @@ EXPECTED_TESTS = {
     "PracticeAudioArbiterTest": 53,
     "AndroidVideoPermitBridgeCoreTest": 21,
     "AudioCaptureCloseTest": 21,
-    "PracticeDuplexCaptureTest": 15,
+    "PracticeDuplexCaptureTest": 16,
     "EngineChannelHandlerOwnershipTest": 6,
     "PracticeAudioArbiterChannelVendorIntegrationTest": 2,
 }
