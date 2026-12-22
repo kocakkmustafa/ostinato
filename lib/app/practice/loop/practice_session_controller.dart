@@ -496,6 +496,15 @@ final class PracticeSessionController extends ChangeNotifier {
     final p = _pending.first;
     final w = p.window;
     if (now < w.readyAtUs) return;
+    // The clock runs on while recorded sound still waits for this thread. A
+    // note is judged on its sound, not on the hole before that arrives. The
+    // capture itself ends when nothing arrives for three seconds.
+    final heardUntil = _buffer.endUs;
+    if (heardUntil != null &&
+        heardUntil < w.readyAtUs &&
+        now < w.readyAtUs + 3500000) {
+      return;
+    }
     _pending.removeAt(0);
     final from = w.searchFromUs - 100000;
     final slice = _buffer.slice(
