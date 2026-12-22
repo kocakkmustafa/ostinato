@@ -52,6 +52,9 @@
       "en": "Left hand alone, with the click at ♩=70, all in eighths: two bars of the G pattern, then the pattern once more ending on G2 for two beats. Then the same in F, ending on F2.",
       "tr": "Yalnız sol el, klikle ♩=70'te, hepsi sekizlik: iki ölçü Sol kalıbı, sonra kalıbı bir kez daha çalıp iki vuruş Sol2'de bitir. Sonra aynısını Fa'da çal, Fa2'de bitir."
     },
+    "hands": {
+      "left": "4/4: G2:e D3:e B2:e D3:e G2:e D3:e B2:e D3:e | G2:e D3:e B2:e D3:e G2:e D3:e B2:e D3:e | G2:e D3:e B2:e D3:e G2:h | F2:e C3:e A2:e C3:e F2:e C3:e A2:e C3:e | F2:e C3:e A2:e C3:e F2:e C3:e A2:e C3:e | F2:e C3:e A2:e C3:e F2:h"
+    },
     "sequence": "4/4: G2:e D3:e B2:e D3:e G2:e D3:e B2:e D3:e | G2:e D3:e B2:e D3:e G2:e D3:e B2:e D3:e | G2:e D3:e B2:e D3:e G2:h | F2:e C3:e A2:e C3:e F2:e C3:e A2:e C3:e | F2:e C3:e A2:e C3:e F2:e C3:e A2:e C3:e | F2:e C3:e A2:e C3:e F2:h",
     "tempo": {
       "open": 70,

@@ -41,6 +41,9 @@
       "en": "Part 1: answer 6 questions on the keyboard drawing: tap the named black key, or choose a name for the marked key. Part 2: with right-hand finger 2, play C♯4, E♭4, F♯4, A♭4 and B♭4, one at a time. Take your time; there is no click.",
       "tr": "1. bölüm: klavye çiziminde 6 soruyu yanıtla: adı verilen siyah tuşa dokun ya da işaretli tuş için bir ad seç. 2. bölüm: sağ elin 2. parmağıyla Do♯4, Mi♭4, Fa♯4, La♭4 ve Si♭4'ü tek tek çal. Acele etme; klik yok."
     },
+    "hands": {
+      "right": "C♯4 E♭4 F♯4 A♭4 B♭4"
+    },
     "sequence": "C♯4 E♭4 F♯4 A♭4 B♭4",
     "pass": { "levelDefault": true, "minCorrect": 5 },
     "drill": {

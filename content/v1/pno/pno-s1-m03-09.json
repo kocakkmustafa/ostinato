@@ -37,6 +37,9 @@
       "en": "With the left hand in C position, play C3 E3 G3 E3 | F3 D3 E3 for two beats | E3 F3 G3 F3 | E3 D3 C3 for two beats, with the click at ♩=70. Fingers: 5 3 1 3 | 2 4 3 | 3 2 1 2 | 3 4 5.",
       "tr": "Sol el Do konumunda, ♩=70'te klikle Do3 Mi3 Sol3 Mi3 | Fa3 Re3 iki vuruş Mi3 | Mi3 Fa3 Sol3 Fa3 | Mi3 Re3 iki vuruş Do3 çal. Parmaklar: 5 3 1 3 | 2 4 3 | 3 2 1 2 | 3 4 5."
     },
+    "hands": {
+      "left": "C3 E3 G3 E3 | F3 D3 E3:h | E3 F3 G3 F3 | E3 D3 C3:h"
+    },
     "sequence": "C3 E3 G3 E3 | F3 D3 E3:h | E3 F3 G3 F3 | E3 D3 C3:h",
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }

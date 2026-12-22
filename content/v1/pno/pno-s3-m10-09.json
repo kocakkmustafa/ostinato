@@ -52,6 +52,10 @@
       "en": "Play C major with the right hand from C4, then the left hand from C2. Then play G major with the right hand from G4, then the left hand from G2. Each run goes up two octaves and back in eighth notes; use the empty bar to change hands. Start at ♩=60 and move up to ♩=69.",
       "tr": "Do majörü önce sağ elle Do4'ten, sonra sol elle Do2'den çal. Ardından Sol majörü önce sağ elle Sol4'ten, sonra sol elle Sol2'den çal. Her tur sekizliklerle iki oktav çıkar ve geri iner; boş ölçüde el değiştir. ♩=60'tan başla, ♩=69'a çık."
     },
+    "hands": {
+      "right": "C4:e D4:e E4:e F4:e G4:e A4:e B4:e C5:e | D5:e E5:e F5:e G5:e A5:e B5:e C6:e B5:e | A5:e G5:e F5:e E5:e D5:e C5:e B4:e A4:e | G4:e F4:e E4:e D4:e C4:h | wr | wr | wr | wr | wr | wr | G4:e A4:e B4:e C5:e D5:e E5:e F♯5:e G5:e | A5:e B5:e C6:e D6:e E6:e F♯6:e G6:e F♯6:e | E6:e D6:e C6:e B5:e A5:e G5:e F♯5:e E5:e | D5:e C5:e B4:e A4:e G4:h | wr | wr | wr | wr | wr",
+      "left": "wr | wr | wr | wr | wr | C2:e D2:e E2:e F2:e G2:e A2:e B2:e C3:e | D3:e E3:e F3:e G3:e A3:e B3:e C4:e B3:e | A3:e G3:e F3:e E3:e D3:e C3:e B2:e A2:e | G2:e F2:e E2:e D2:e C2:h | wr | wr | wr | wr | wr | wr | G2:e A2:e B2:e C3:e D3:e E3:e F♯3:e G3:e | A3:e B3:e C4:e D4:e E4:e F♯4:e G4:e F♯4:e | E4:e D4:e C4:e B3:e A3:e G3:e F♯3:e E3:e | D3:e C3:e B2:e A2:e G2:h"
+    },
     "sequence": "C4:e D4:e E4:e F4:e G4:e A4:e B4:e C5:e | D5:e E5:e F5:e G5:e A5:e B5:e C6:e B5:e | A5:e G5:e F5:e E5:e D5:e C5:e B4:e A4:e | G4:e F4:e E4:e D4:e C4:h | wr | C2:e D2:e E2:e F2:e G2:e A2:e B2:e C3:e | D3:e E3:e F3:e G3:e A3:e B3:e C4:e B3:e | A3:e G3:e F3:e E3:e D3:e C3:e B2:e A2:e | G2:e F2:e E2:e D2:e C2:h | wr | G4:e A4:e B4:e C5:e D5:e E5:e F♯5:e G5:e | A5:e B5:e C6:e D6:e E6:e F♯6:e G6:e F♯6:e | E6:e D6:e C6:e B5:e A5:e G5:e F♯5:e E5:e | D5:e C5:e B4:e A4:e G4:h | wr | G2:e A2:e B2:e C3:e D3:e E3:e F♯3:e G3:e | A3:e B3:e C4:e D4:e E4:e F♯4:e G4:e F♯4:e | E4:e D4:e C4:e B3:e A3:e G3:e F♯3:e E3:e | D3:e C3:e B2:e A2:e G2:h",
     "tempo": {
       "open": 60,

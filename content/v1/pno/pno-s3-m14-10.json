@@ -51,6 +51,9 @@
       "en": "Run 1, measured: play the right hand alone, bars 1–16 without the repeats, eighth notes two per beat. Practise in two-bar sections at ♩=56, then play all 16 bars at ♩=80. Run 2, not measured: add the left hand, one held chord per bar.",
       "tr": "1. çalış, ölçülür: sağ eli tek başına çal, 1–16. ölçüler, tekrarlar olmadan; sekizlikler vuruş başına iki tane. İki ölçülük bölümlerle ♩=56'da çalış, sonra 16 ölçünün tamamını ♩=80'de çal. 2. çalış, ölçülmez: sol eli ekle, her ölçüde tutulan bir akor."
     },
+    "hands": {
+      "right": "4/4: C5:e D5:e E5:e F5:e G5:q G5:q | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e D5:e G5:q F5:q | E5:e F5:e G5:e E5:e C5:h | C5:e D5:e E5:e D5:e C5:e D5:e E5:e F5:e | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | C5:e E5:e G5:e E5:e C5:h | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | E5:e F5:e G5:e E5:e C5:q C5:q | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | E5:e F5:e G5:e E5:e C5:q C5:q | C5:e D5:e E5:e F5:e G5:e G5:e G5:e G5:e | G5:e F5:e E5:e D5:e C5:e D5:e E5:e C5:e | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | C5:e E5:e G5:e E5:e C5:h"
+    },
     "sequence": "4/4: C5:e D5:e E5:e F5:e G5:q G5:q | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e D5:e G5:q F5:q | E5:e F5:e G5:e E5:e C5:h | C5:e D5:e E5:e D5:e C5:e D5:e E5:e F5:e | G5:e F5:e E5:e D5:e C5:q E5:q | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | C5:e E5:e G5:e E5:e C5:h | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | E5:e F5:e G5:e E5:e C5:q C5:q | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | E5:e F5:e G5:e E5:e C5:q C5:q | C5:e D5:e E5:e F5:e G5:e G5:e G5:e G5:e | G5:e F5:e E5:e D5:e C5:e D5:e E5:e C5:e | D5:e E5:e F5:e E5:e G5:e F5:e E5:e D5:e | C5:e E5:e G5:e E5:e C5:h",
     "tempo": {
       "open": 80,

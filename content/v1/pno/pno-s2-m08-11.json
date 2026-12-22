@@ -37,6 +37,10 @@
       "en": "Play each hand alone once with the click. Run 1, measured: play the line on screen with both hands at ♩=60, from the right-hand upbeat B4 to the end of bar 8. Leave out the left-hand notes that start with a right-hand note: D♯3 and E3 in bar 3, C3 in bar 4, B3 and B2 in bar 7. In bar 8 play E4 and E3 together, then E2. Run 2, not measured: play the piece as written, with those five left-hand notes.",
       "tr": "Her eli klikle bir kez ayrı çal. 1. çalış, ölçülür: ekrandaki diziyi iki elle ♩=60'ta çal, sağ eldeki Si4 öncüsünden 8. ölçünün sonuna kadar. Bir sağ el notasıyla birlikte başlayan sol el notalarını çalma: 3. ölçüde Re♯3 ve Mi3, 4. ölçüde Do3, 7. ölçüde Si3 ve Si2. 8. ölçüde Mi4 ile Mi3'ü birlikte, sonra Mi2'yi çal. 2. çalış, ölçülmez: parçayı yazıldığı gibi, bu beş sol el notasıyla çal."
     },
+    "hands": {
+      "right": "3/4: hr B4:q | E4:h B4:q | D♯4:h D♯4:q | E4:q F♯4:q G4:q | A4:h A4:q | C5:h D♯4:q | B4:h E4:q | A4:q G4:q F♯4:q | E4:h",
+      "left": "3/4: h.r | qr G3:q qr | qr F♯3:q qr | er G3:e hr | qr F♯2:q qr | qr A3:q qr | qr G3:q qr | er F♯3:e hr | E3:q E2:q"
+    },
     "sequence": "3/4: hr B4:q | E4:q G3:q B4:q | D♯4:q F♯3:q D♯4:q | E4:e G3:e F♯4:q G4:q | A4:q F♯2:q A4:q | C5:q A3:q D♯4:q | B4:q G3:q E4:q | A4:e F♯3:e G4:q F♯4:q | E4:q E2:q",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

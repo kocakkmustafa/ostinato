@@ -52,6 +52,9 @@
       "en": "Left hand alone, with the click at ♩=70, all in eighths: C | C | F | F | G | G | C | C. In bar 8 play the pattern once and end on C3 for two beats.",
       "tr": "Yalnız sol el, klikle ♩=70'te, hepsi sekizlik: C | C | F | F | G | G | C | C. 8. ölçüde kalıbı bir kez çal ve iki vuruş Do3'te bitir."
     },
+    "hands": {
+      "left": "4/4: C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e D3:e G3:e B2:e G3:e D3:e G3:e | B2:e G3:e D3:e G3:e B2:e G3:e D3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:h"
+    },
     "sequence": "4/4: C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | C3:e A3:e F3:e A3:e C3:e A3:e F3:e A3:e | B2:e G3:e D3:e G3:e B2:e G3:e D3:e G3:e | B2:e G3:e D3:e G3:e B2:e G3:e D3:e G3:e | C3:e G3:e E3:e G3:e C3:e G3:e E3:e G3:e | C3:e G3:e E3:e G3:e C3:h",
     "tempo": {
       "open": 70,

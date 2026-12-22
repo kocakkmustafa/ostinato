@@ -52,6 +52,10 @@
       "en": "Play E harmonic minor, right hand from E4 then left hand from E2. Then play D harmonic minor, right hand from D4 then left hand from D2. Each run goes up two octaves and back. Use each empty bar to change hands. One note per beat at ♩=60.",
       "tr": "Armonik Mi minörü önce sağ elle Mi4'ten, sonra sol elle Mi2'den çal. Ardından armonik Re minörü önce sağ elle Re4'ten, sonra sol elle Re2'den çal. Her tur iki oktav çıkar ve geri iner. Her boş ölçüde el değiştir. ♩=60'ta vuruş başına bir nota."
     },
+    "hands": {
+      "right": "E4 F♯4 G4 A4 | B4 C5 D♯5 E5 | F♯5 G5 A5 B5 | C6 D♯6 E6 D♯6 | C6 B5 A5 G5 | F♯5 E5 D♯5 C5 | B4 A4 G4 F♯4 | E4:w | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | D4 E4 F4 G4 | A4 B♭4 C♯5 D5 | E5 F5 G5 A5 | B♭5 C♯6 D6 C♯6 | B♭5 A5 G5 F5 | E5 D5 C♯5 B♭4 | A4 G4 F4 E4 | D4:w | wr | wr | wr | wr | wr | wr | wr | wr | wr",
+      "left": "wr | wr | wr | wr | wr | wr | wr | wr | wr | E2 F♯2 G2 A2 | B2 C3 D♯3 E3 | F♯3 G3 A3 B3 | C4 D♯4 E4 D♯4 | C4 B3 A3 G3 | F♯3 E3 D♯3 C3 | B2 A2 G2 F♯2 | E2:w | wr | wr | wr | wr | wr | wr | wr | wr | wr | wr | D2 E2 F2 G2 | A2 B♭2 C♯3 D3 | E3 F3 G3 A3 | B♭3 C♯4 D4 C♯4 | B♭3 A3 G3 F3 | E3 D3 C♯3 B♭2 | A2 G2 F2 E2 | D2:w"
+    },
     "sequence": "E4 F♯4 G4 A4 | B4 C5 D♯5 E5 | F♯5 G5 A5 B5 | C6 D♯6 E6 D♯6 | C6 B5 A5 G5 | F♯5 E5 D♯5 C5 | B4 A4 G4 F♯4 | E4:w | wr | E2 F♯2 G2 A2 | B2 C3 D♯3 E3 | F♯3 G3 A3 B3 | C4 D♯4 E4 D♯4 | C4 B3 A3 G3 | F♯3 E3 D♯3 C3 | B2 A2 G2 F♯2 | E2:w | wr | D4 E4 F4 G4 | A4 B♭4 C♯5 D5 | E5 F5 G5 A5 | B♭5 C♯6 D6 C♯6 | B♭5 A5 G5 F5 | E5 D5 C♯5 B♭4 | A4 G4 F4 E4 | D4:w | wr | D2 E2 F2 G2 | A2 B♭2 C♯3 D3 | E3 F3 G3 A3 | B♭3 C♯4 D4 C♯4 | B♭3 A3 G3 F3 | E3 D3 C♯3 B♭2 | A2 G2 F2 E2 | D2:w",
     "tempo": {
       "open": 60,
