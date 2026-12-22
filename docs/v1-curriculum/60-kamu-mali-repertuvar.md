@@ -32,14 +32,16 @@
 
 | Eser | Besteci (yaşam) | Kaynak baskı (öneri) | Ders | Not |
 |---|---|---|---|---|
-| Studio per la chitarra, Op. 1 — sağ el arpejleri (seçme) | Mauro Giuliani (1781–1829) | Viyana ilk baskı, 1812 | gtr-s3-m12-07, gtr-s4-m19a-11 | Arpej kalıpları ayrıca korunmaz |
-| Méthode, Op. 241 — Andantino'lar (seçme) | Ferdinando Carulli (1770–1841) | Paris, 1825 | gtr-s3-m12-11 | |
-| Introduction à l'étude de la guitare, Op. 60 (seçme ders) | Fernando Sor (1778–1839) | Paris, 1837 | gtr-s4-m19a-13, gtr-s4-test-a | |
-| Méthode complète, Op. 59 (kolay parça seçmesi) | Matteo Carcassi (1792–1853) | Paris, 1836 | gtr-s4-m19a-17, gtr-s4-test-a | Op. 60 etütleri S5+ |
+| Studio per la chitarra, Op. 1 — sağ el arpejleri (örnek alınarak) | Mauro Giuliani (1781–1829) | Viyana, Artaria, levha 2246, 2. baskı (ilk yayım 1812) — tarama: archive.org/details/imslp-per-la-chitarra-op1-giuliani-mauro | gtr-s3-m12-07, gtr-s4-m19a-11 | Aynen aktarım değil, Ostinato alıştırmaları; arpej kalıpları ayrıca korunmaz |
+| Méthode, Op. 241 — No. 20 Andantino | Ferdinando Carulli (1770–1841) | Paris, Launer, levha 2250, s. 31, tarihsiz (IMSLP: yaklaşık 1825; kütüphane kaydı: 183-?) — tarama: archive.org/details/mthodecompltepou00caru | gtr-s3-m12-11 | Yalnız ezgi ölçülür |
+| Introduction à l'étude de la guitare, Op. 60 (seçme ders) | Fernando Sor (1778–1839) | Berlin, Verlag Gitarrefreund, yaklaşık 1924, levha S.10217 — tarama: archive.org/details/b50313538 | gtr-s4-m19a-13 (1. ders), gtr-s4-test-a | Paris ilk baskısıyla henüz karşılaştırılmadı |
+| Méthode complète, Op. 59 (kolay parça seçmesi) | Matteo Carcassi (1792–1853) | Mainz, B. Schott's Söhne, tarihsiz, levha 4556, s. 20–21 — tarama: archive.org/details/carcassi-op.-59-guitareschule | gtr-s4-m19a-17, gtr-s4-test-a | Op. 60 etütleri S5+ |
 | ~~Nuevo método para guitarra (kolay çalışma)~~ | Dionisio Aguado (1784–1849) | Madrid, 1843 | — | 2026-12-12 YENİ-51: somut parça/sayfa kimliği olmadığı için gtr-s4-test-a havuzundan ve ders metninden çıkarıldı |
-| Greensleeves | Geleneksel, İngiliz (16. yy) | Ezgi; 19. yy derlemeleri | gtr-s4-m19a-12 | Ostinato düzenlemesi |
-| Scarborough Fair | Geleneksel, İngiliz | Ezgi; 19. yy derlemeleri | gtr-s4-m19a-16 | **20. yy popüler düzenlemesi ve kaydı telifli**; yalnız eski ezgi varyantı kullanılır, modern düzenleme referans alınmaz |
+| Greensleeves | Geleneksel, İngiliz (16. yy) | Karşılaştırılan baskı: W. Chappell (1809–1888), *The Ballad Literature and Popular Music of the Olden Time*, Londra, 1855, s. 230 — tarama: archive.org/details/cu31924022433969 | gtr-s4-m19a-12 | Ostinato düzenlemesi |
+| Scarborough Fair | Geleneksel, İngiliz; basan Frank Kidson (1855–1926) | *Traditional Tunes*, Oxford, Chas. Taphouse & Son, 1891, s. 43 — tarama: archive.org/details/traditionaltunes00rugg | gtr-s4-m19a-16 | **20. yy popüler düzenlemesi ve kaydı telifli**; yalnız eski ezgi varyantı kullanılır, modern düzenleme referans alınmaz |
 | 12-bar blues formu, I–IV–V, I–V–vi–IV ilerlemeleri | — | — | S2–S3 | Akor ilerlemesi ve biçim korunmaz; riff'ler özgün |
+
+**Kidson notu:** Listenin ölüm yılı ölçütü besteci ve söz yazarları içindir. Kidson ezginin bestecisi değil, onu 1891'de basan derleyicidir; ezgi gelenekseldir.
 
 **S5+ için not:** Tárrega (1852–1909) Lágrima ve Adelita v1'de yok.
 

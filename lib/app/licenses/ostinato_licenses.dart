@@ -45,8 +45,14 @@ const String _modelNotice =
     'Model%20Card%20BlazePose%20GHUM%203D.pdf\n'
     'The Apache License 2.0 text is shown on this page under '
     'com.google.mediapipe:tasks-vision.\n\n'
-    'The license of the person detector sub-model bundled inside the .task '
-    'file has not been verified: its own model card has not been read.';
+    'The person detector sub-model bundled inside the .task file has no model '
+    'card of its own that we could find. The LiteRT community page '
+    'https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Full '
+    'declares the Apache License, Version 2.0 for the whole bundle and lists '
+    'both sub-models with the sizes and hash prefixes found in this file. '
+    'Limits: its bundle file has a different hash, the page is not marked as '
+    'a verified organisation, and the Google model card it refers to does '
+    'not name the detector.';
 
 bool _registered = false;
 

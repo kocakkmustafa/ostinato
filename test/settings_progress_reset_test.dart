@@ -34,12 +34,12 @@ const _tags = <String>[
 
 const _enTitle = 'Reset lesson progress';
 const _enBody =
-    'Removes your lesson progress and self-checks from this device. This cannot be undone. Your account is not affected.';
+    'Removes your lesson progress, self-checks and passed test parts from this device. This cannot be undone. Your account is not affected.';
 const _enConfirm = 'Reset progress';
 const _enFailed = 'Progress could not be reset. Try again.';
 const _trTitle = 'Ders ilerlemesini sıfırla';
 const _trBody =
-    'Ders ilerlemeni ve öz denetimlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.';
+    'Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.';
 const _trConfirm = 'İlerlemeyi sıfırla';
 const _trFailed = 'İlerleme sıfırlanamadı. Tekrar dene.';
 
@@ -190,6 +190,8 @@ void main() {
       expect(forbidden.hasMatch(tr), isFalse, reason: tr);
     }
     final body = SettingsCopy.progressResetBody;
+    expect(body.$1, contains('passed test parts'));
+    expect(body.$2, contains('test bölümlerini'));
     expect(body.$1, contains('cannot be undone'));
     expect(body.$2, contains('geri alınamaz'));
   });
