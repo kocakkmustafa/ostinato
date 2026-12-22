@@ -8,8 +8,10 @@
 //! başlamayla döner: çağıran, mezarın neslinin bir fazlasıyla canlı kayıt yazar.
 //! Aynı nesille yazılan yeniden başlama kaybeder.
 //!
-//! Bilinen ödün (kasıtlı LWW): aynı nesildeki iki CANLI yazmadan ileri tarihli
-//! olan kazanır; saat kayması burada hâlâ etkilidir.
+//! Bilinen ödünler: (1) aynı nesildeki iki CANLI yazmadan ileri tarihli olan
+//! kazanır; saat kayması burada hâlâ etkilidir. (2) Nesil gerçek zamanı değil
+//! adım sayısını ölçer: birbirini görmeden silen ve yeniden başlatan iki
+//! cihazdan nesli yüksek olan kazanır, sonra yapılan işlem kaybedebilir.
 
 use std::collections::BTreeMap;
 
@@ -35,8 +37,9 @@ pub struct Payload {
 pub struct Entry {
     pub course_id: String,
     pub lesson_id: String,
-    /// Silme nesli: her silme ve her açık yeniden başlama bir artırır; sıradan
-    /// yazma artırmaz. Eski nesil yazması kaybeder.
+    /// Silme nesli. CANLI kaydı silmek ve MEZARDAN açık yeniden başlama bir
+    /// artırır; sıradan yazma artırmaz, silinmişi yeniden silmek hiçbir şey
+    /// yazmaz (yoksa eşzamanlı yeniden başlama kaybolur). Eski nesil kaybeder.
     pub generation: u64,
     /// Son değişiklik, UTC milisaniye.
     pub updated_at: i64,
@@ -89,7 +92,8 @@ impl Ledger {
         &self.account_id
     }
 
-    /// Kaydı ekler; aynı anahtarda kazanan kalır.
+    /// Kaydı ekler; aynı anahtarda kazanan kalır. Mezarın üstüne yeni nesil
+    /// açmadan yazılan ilerleme sessizce atılır.
     pub fn upsert(&mut self, entry: Entry) {
         let key = entry.key();
         match self.entries.get(&key) {
@@ -249,8 +253,8 @@ mod tests {
 
     #[test]
     fn esitlikte_cihaz_kimligi_belirler() {
-        let a = ledger("a", vec![entry("k", "l", 0, 10, "dev-a", 1)]);
-        let b = ledger("a", vec![entry("k", "l", 0, 10, "dev-b", 2)]);
+        let a = ledger("a", vec![entry("k", "l", 0, 10, "dev-a", 2)]);
+        let b = ledger("a", vec![entry("k", "l", 0, 10, "dev-b", 1)]);
         assert_eq!(m(&a, &b).get("k", "l").unwrap().device_id, "dev-b");
         assert_eq!(m(&b, &a).get("k", "l").unwrap().device_id, "dev-b");
     }
@@ -333,7 +337,7 @@ mod tests {
     }
 
     /// OST-012 silme kuralları. Her satır: olaylar bir cihaz havuzunda; sonuç
-    /// her varış sırasında aynı olmalı. Beklenen: `None` = silinmiş kalır,
+    /// denenen varış sıralarında (döndürme ve ters) aynı olmalı. Beklenen: `None` = silinmiş kalır,
     /// `Some(runs)` = canlı ve bu yükü taşır.
     #[test]
     fn silme_kurallari_tablosu() {

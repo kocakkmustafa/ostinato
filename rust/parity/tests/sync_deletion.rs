@@ -3,7 +3,7 @@
 //! Saatleri rastgele kaymış cihazlar yazar, siler, yeniden başlatır ve rastgele
 //! sırada eşitlenir. Beklenti `Ledger`'ın sıralamasından DEĞİL, olay geçmişinden
 //! hesaplanır: silme ve açık yeniden başlama nesli bir artırır, sıradan yazma
-//! artırmaz; bu yüzden en son açılan nesli silme mi yeniden başlama mı açtı,
+//! artırmaz; bu yüzden en yüksek nesli silme mi yeniden başlama mı açtı,
 //! sonucu tek başına belirler.
 #![allow(
     clippy::unwrap_used,
@@ -125,6 +125,10 @@ proptest! {
         let last_deleted = deleted_generations.last().copied();
         let last_restarted = restarted_generations.last().copied();
         prop_assert_eq!(is_deleted(&forward), last_deleted > last_restarted);
+        // Kazanan en yüksek nesildendir: eski ilerleme yenisinin yerine geçmez.
+        if let Some(e) = forward.get("k", "l") {
+            prop_assert_eq!(e.generation, last_deleted.max(last_restarted).unwrap_or(0));
+        }
         prop_assert_eq!(forward.live().count() == 1, written && last_deleted <= last_restarted);
     }
 }
