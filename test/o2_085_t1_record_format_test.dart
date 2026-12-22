@@ -305,7 +305,7 @@ void main() {
       final all = await progress().load();
       expect(file(_progressFile).readAsBytesSync(), before);
       final r = all[_id]!;
-      expect((r.runs, r.runsBase, r.runsByDevice), (4, 4, isEmpty));
+      expect((r.runs, r.runsBase, r.runsByDevice.length), (4, 4, 0));
       expect((r.bestAccuracy, r.bestHeard, r.bestBpm), (.95, 1.0, 90));
       expect((r.passed, r.completed, r.passedCriteria), (true, false, null));
       expect(r.bests, isEmpty, reason: 'no attempt is made up');
@@ -331,6 +331,80 @@ void main() {
       expect(r.passedCriteria, isNull, reason: 'the old pass stays the old');
       expect(r.bests.single.bpm, 70, reason: 'only the real new attempt');
     });
+
+    for (final account in [null, '00000000-0000-4000-8000-000000000001']) {
+      final who = account == null ? 'guest' : 'account';
+      final folder = account == null ? '' : 'accounts/$account/';
+      final damagedOrNewer = <String, String>{
+        'damaged': '{"schemaVersion":1,"records":[{"lessonId":"$_id"}]}',
+        'newer': '{"schemaVersion":3,"records":"new shape"}',
+      };
+
+      test('$who: with and without completedAt, nothing is lost', () async {
+        final f = file('$folder$_progressFile')..createSync(recursive: true);
+        f.writeAsStringSync(
+          jsonEncode({
+            'schemaVersion': 1,
+            'records': [
+              _old('gtr-s1-m02-03')..remove('completedAt'),
+              _old('gtr-s1-m02-04'),
+              _old('gtr-s1-m02-05')
+                ..['completedAt'] = '2026-11-02T10:00:00.000Z'
+                ..['completedBpm'] = 90,
+            ],
+          }),
+        );
+        final bytes = f.readAsBytesSync();
+        final before = await progress(account).load();
+        expect(f.readAsBytesSync(), bytes);
+        await progress(account).recordRun(_id, _run(20), at: _day);
+        final after = await progress(account).load();
+        expect(
+          [for (final r in after.values) r.completed],
+          [true, false, true, false],
+        );
+        for (final id in before.keys) {
+          expect(after[id]!.toJson(), before[id]!.toJson());
+        }
+      });
+
+      test('$who: a failed write leaves the old file whole', () async {
+        final f = file('$folder$_progressFile')..createSync(recursive: true);
+        f.writeAsStringSync(
+          jsonEncode({
+            'schemaVersion': 1,
+            'records': [_old(_id)],
+          }),
+        );
+        final bytes = f.readAsBytesSync();
+        // A directory in the place of the temp file: the write must fail.
+        final block = Directory('${f.path}.tmp')..createSync();
+        await expectLater(
+          progress(account).recordRun(_id, _run(20), at: _day),
+          throwsA(isA<FileSystemException>()),
+        );
+        expect(f.readAsBytesSync(), bytes);
+        expect((await progress(account).load())[_id]!.runs, 4);
+        block.deleteSync();
+        final r = await progress(account).recordRun(_id, _run(20), at: _day);
+        expect(r.runs, 5, reason: 'the failed run is not half counted');
+      });
+
+      for (final MapEntry(key: name, value: text) in damagedOrNewer.entries) {
+        test('$who: $name file, the bytes stay on the device', () async {
+          final f = file('$folder$_progressFile')..createSync(recursive: true);
+          f.writeAsStringSync(text);
+          expect(await progress(account).load(), isEmpty);
+          final r = await progress(account).recordRun(_id, _run(20), at: _day);
+          expect(r.runs, 1);
+          final kept = name == 'newer'
+              ? f
+              : File('${f.path}.corrupt-2026-12-22');
+          expect(kept.readAsStringSync(), text);
+          expect(V1ProgressQuarantineNotice.takePending(), name == 'damaged');
+        });
+      }
+    }
 
     test('checks and test parts: read, kept and rewritten', () async {
       file(V1LessonCheckStore.fileName).writeAsStringSync(
@@ -456,7 +530,8 @@ void main() {
   });
 
   group('test parts', () {
-    final at = [for (var i = 0; i < 9; i++) _day.add(Duration(minutes: i))];
+    // Long past: the screen test records one more part at the real time.
+    final at = [for (var i = 0; i < 9; i++) DateTime.utc(2026, 11, 1, 9, i)];
     TestSectionResult part(int i, {bool passed = true, int? criteria = 1}) =>
         TestSectionResult(
           index: i,
@@ -521,15 +596,24 @@ void main() {
       await settle(() => go.evaluate().isNotEmpty);
       await t.tap(go);
       await settle(() => file(V1LessonCheckStore.fileName).existsSync());
-      await t.runAsync(() async {
-        final parts = await flow().load(lesson.id);
-        final check = (await checks().load())[lesson.id]!;
-        expect(check.evidence, V1CheckEvidence.testPass);
-        expect(check.at, testPassOf(parts, required)!.at);
-        expect(check.at, parts[required.first]!.at);
-        expect(check.criteria, practiceCriteriaVersion);
-      });
-      await t.pumpAndSettle();
+      // Read the files themselves: the screen's own reads are still queued.
+      final check =
+          (_decode(file(V1LessonCheckStore.fileName))['records'] as List).single
+              as Map<String, dynamic>;
+      final parts = {
+        for (final r
+            in (_decode(file(TestFlowStore.fileName))['lessons']
+                    as Map)[lesson.id]
+                as List)
+          (r as Map<String, dynamic>)['index'] as int:
+              TestSectionResult.fromJson(r),
+      };
+      expect(check['evidence'], 'test_pass');
+      final pass = testPassOf(parts, required)!;
+      expect(DateTime.parse(check['at'] as String), pass.at);
+      expect(pass.at, parts[required.first]!.at);
+      expect(check['criteria'], practiceCriteriaVersion);
+      await settle(() => go.evaluate().isEmpty || !t.binding.hasScheduledFrame);
     });
 
     test('the place in the lesson file is the identity: pinned order', () {
