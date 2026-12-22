@@ -342,6 +342,26 @@ void main() {
     expect(phone.starts, everyElement('playAndRecord'));
   });
 
+  _case('practice: a changed input still ends it, the next tap starts again', (
+    tester,
+  ) async {
+    final phone = await _open(tester, _practice);
+    await _tap(tester, 'practice-start');
+    await _settle(tester, steps: 40);
+    expect(find.byKey(const Key('practice-stop')), findsOneWidget);
+    // The native owner closes the capture itself and says why.
+    await phone._event({'type': 'interrupted', 'reason': 'input_changed'});
+    phone
+      ..running = null
+      ..revision += 3
+      ..context += 1;
+    await _settle(tester);
+    expect(find.byKey(const Key('practice-failure')), findsOneWidget);
+    expect(phone.starts, hasLength(1), reason: 'nothing restarts by itself');
+    await _tap(tester, 'practice-start');
+    expect(phone.starts, hasLength(2));
+  });
+
   _case('note observer: a start after a stop opens at its first tap', (
     tester,
   ) async {

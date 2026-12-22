@@ -123,6 +123,19 @@ class PracticeDuplexCaptureTest {
     assertEquals(48000, chunk["sampleRate"])
   }
 
+  @Test fun aStallOfTheMainThreadLosesNoSoundAndStaysBounded() {
+    for ((read, kept) in listOf(10 to 10, 500 to AudioCaptureCoordinator.MAX_WAITING_CHUNKS)) {
+      val dispatch = Dispatch(); val port = Port(); val coordinator = machine(dispatch, Factory(port))
+      val output = Output()
+      running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
+      repeat(read) { port.reads.addLast(4096) }
+      dispatch.readers.single().invoke() // nothing reaches the main thread meanwhile
+      dispatch.drain()
+      assertEquals(kept, output.events.count { it["type"] == "chunk" })
+    }
+    assertTrue(AudioCaptureCoordinator.MAX_WAITING_CHUNKS <= 64)
+  }
+
   @Test fun duplexOnRecordOnlyFactoryFailsClosed() {
     val dispatch = Dispatch(); val port = Port()
     val coordinator = machine(dispatch, Factory(port, duplexCapable = false))
