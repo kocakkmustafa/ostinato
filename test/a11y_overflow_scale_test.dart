@@ -4,6 +4,8 @@
 //   (a) taşma istisnası yok (`takeException` boş: RenderFlex overflow vb.),
 //   (b) metin kırpılmıyor (`RenderParagraph.didExceedMaxLines` yok).
 // Test adı: `<ekran> [<dil>]/<ölçek>x`.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/content.dart';
@@ -12,6 +14,8 @@ import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/progress_export.dart';
 import 'package:ostinato/app/screens/course_screen.dart';
 import 'package:ostinato/app/screens/instrument_screen.dart';
 import 'package:ostinato/app/screens/lesson_demo_screen.dart';
@@ -20,6 +24,7 @@ import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/library_screen.dart';
 import 'package:ostinato/app/screens/live_screen.dart';
 import 'package:ostinato/app/screens/onboarding_screen.dart';
+import 'package:ostinato/app/screens/progress_export_card.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
@@ -187,6 +192,58 @@ void main() {
           expect(clipped, isEmpty, reason: '$id: kırpılan metin: $clipped');
         });
       }
+    }
+  }
+
+  // O2-087: the progress copy card with its longest message on screen
+  // (copy failed + a newer app's file + damaged course file and test parts).
+  for (final lang in overflowLanguages) {
+    for (final scale in overflowScales) {
+      final id = 'progress-export-card [$lang]/${scale}x';
+      testWidgets(id, (t) async {
+        final dir = Directory.systemTemp.createTempSync('o2087a');
+        addTearDown(() => dir.deleteSync(recursive: true));
+        final stores = ProgressExportStores(
+          null,
+          directoryProvider: () async => dir,
+        );
+        Future<void> damageProgress() async => t.runAsync(() async {
+          for (final name in ['v1_practice_progress', 'v1_test_flow']) {
+            File('${dir.path}/$name.v1.json').writeAsStringSync('{');
+          }
+          await stores.read();
+        });
+        await pumpOverflowScreen(
+          t,
+          screen: Scaffold(
+            body: SingleChildScrollView(
+              child: ProgressExportCard(
+                collect: (_) async => throw const NewerSchemaFile(),
+                storesFor: (_) => stores,
+              ),
+            ),
+          ),
+          repo: ctx.repo,
+          cue: ctx.cue,
+          language: lang,
+          scale: scale,
+        );
+        final button = find.byKey(const Key('settings-progress-copy'));
+        await t.ensureVisible(button);
+        await t.pumpAndSettle();
+        await damageProgress();
+        await t.tap(button);
+        await t.pumpAndSettle();
+        final lines = find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.byType(Text),
+        );
+        // Newer-file lines (2) and the two damaged-file lines (2); no
+        // "could not be copied, try again" line before "update the app".
+        expect(lines, findsNWidgets(4), reason: id);
+        expect(t.takeException(), isNull, reason: id);
+        expect(clippedParagraphs(t), isEmpty, reason: id);
+      });
     }
   }
 }

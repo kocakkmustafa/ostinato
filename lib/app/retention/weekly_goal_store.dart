@@ -6,6 +6,8 @@ import 'package:path_provider/path_provider.dart';
 
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
+import '../practice/loop/practice_progress_store.dart'
+    show NewerSchemaFile, V1ProgressFileState, isNewerSchema, loadOrQuarantine;
 import 'weekly_goal.dart';
 
 /// The seam the measured practice loop (F2.2–F2.5) calls when a session
@@ -63,7 +65,13 @@ final class WeeklyGoalData {
 /// directory. Stores only day, entry kind and course: no lesson text, no
 /// audio, no measurement values. Never sent to Motion Core or the network;
 /// deleted with the local account directory.
-final class WeeklyGoalStore implements PracticeSessionRecorder {
+///
+/// O2-087: a damaged file is set aside (`.corrupt-<date>`) like the course
+/// files and the goal starts again, told once ([takeSetAside]); a NEWER app's
+/// file is never written: every operation throws, as before.
+final class WeeklyGoalStore
+    with V1ProgressFileState
+    implements PracticeSessionRecorder {
   WeeklyGoalStore({
     this.accountUserId,
     this.directoryProvider,
@@ -118,10 +126,21 @@ final class WeeklyGoalStore implements PracticeSessionRecorder {
   }
 
   Future<WeeklyGoalData> _read(File file) async {
-    if (!await file.exists()) return const WeeklyGoalData();
-    return WeeklyGoalData.fromJson(
-      jsonDecode(await file.readAsString()) as Map<String, dynamic>,
+    final loaded = await noted(
+      file,
+      loadOrQuarantine(file, () => _clock().utc, _parse, notify: false),
     );
+    if (loaded.newerSchema) {
+      throw const FormatException('Unsupported weekly goal schema');
+    }
+    return loaded.records[fileName] ?? const WeeklyGoalData();
+  }
+
+  /// [loadOrQuarantine] reads files of many records; this file is one.
+  static Map<String, WeeklyGoalData> _parse(String text) {
+    final json = jsonDecode(text) as Map<String, dynamic>;
+    if (isNewerSchema(json['schemaVersion'])) throw const NewerSchemaFile();
+    return {fileName: WeeklyGoalData.fromJson(json)};
   }
 
   Future<WeeklyGoalStatus> _update(

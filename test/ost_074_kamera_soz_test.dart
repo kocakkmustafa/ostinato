@@ -35,20 +35,20 @@ void main() {
   group('iOS camera permission text (Info.plist + 14 InfoPlist.strings)', () {
     // Per language: phrases that were removed and must not come back.
     const banned = <String, List<String>>{
-      'en': ['not saved or uploaded', 'only on this device'],
-      'tr': ['kaydedilmez', 'yalnız bu cihazda'],
-      'es-419': ['solo en este dispositivo', 'no se guardan'],
-      'pt-BR': ['somente neste dispositivo', 'não são salvas'],
-      'de': ['nur auf diesem Gerät', 'weder gespeichert'],
-      'fr': ['uniquement sur cet appareil', 'ni enregistrées'],
-      'ja': ['内だけ', '保存や送信'],
-      'ar': ['الجهاز فقط', 'ولا تُحفظ'],
-      'it': ['solo su questo dispositivo', 'non vengono salvate'],
-      'ko': ['기기에서만', '업로드하지'],
-      'id': ['hanya diproses', 'tidak disimpan'],
-      'pl': ['tylko na tym urządzeniu', 'nie jest zapisywany'],
-      'hi': ['केवल', 'सहेजी'],
-      'zh-Hans': ['仅在本设备', '不会保存'],
+      'en': ['not saved or uploaded', 'only on this device', 'not uploaded'],
+      'tr': ['kaydedilmez', 'yalnız bu cihazda', 'yüklenmez'],
+      'es-419': ['solo en este dispositivo', 'no se guardan', 'no se sube'],
+      'pt-BR': ['somente neste dispositivo', 'não são salvas', 'enviad'],
+      'de': ['nur auf diesem Gerät', 'weder gespeichert', 'hochgeladen'],
+      'fr': ['uniquement sur cet appareil', 'ni enregistrées', 'envoyé'],
+      'ja': ['内だけ', '保存や送信', '送信'],
+      'ar': ['الجهاز فقط', 'ولا تُحفظ', 'يُرفع', 'تُرفع'],
+      'it': ['solo su questo dispositivo', 'non vengono salvate', 'caricat'],
+      'ko': ['기기에서만', '업로드하지', '업로드'],
+      'id': ['hanya diproses', 'tidak disimpan', 'diunggah'],
+      'pl': ['tylko na tym urządzeniu', 'nie jest zapisywany', 'wysyłan'],
+      'hi': ['केवल', 'सहेजी', 'अपलोड'],
+      'zh-Hans': ['仅在本设备', '不会保存', '上传'],
     };
 
     test('Info.plist English text', () {
@@ -92,7 +92,7 @@ void main() {
       '4f0251bc737cb3cd': '6ad65d4f14f4ee28',
       '13ec35aec83c6453': '98a7ccc4b744f47b',
       '916f36320a96b3fc': '3d43aefeb586ad5c',
-      '399de50a196fd3a0': 'b326a0ea47f95335',
+      '399de50a196fd3a0': '3c084ac403e47237',
     };
     for (final tag in supportedLanguageTags) {
       test('$tag has the five new ids and none of the five old ones', () {
@@ -111,7 +111,7 @@ void main() {
         l10nMessages('en')['3d43aefeb586ad5c'],
         CameraLessonCopy.mirrorIntro.$1,
       );
-      expect(l10nMessages('en')['b326a0ea47f95335'], V1HomeCopy.cameraBody.$1);
+      expect(l10nMessages('en')['3c084ac403e47237'], V1HomeCopy.cameraBody.$1);
     });
   });
 

@@ -379,6 +379,22 @@ enum V1UnitOpen {
   openEarlierProgress,
 }
 
+/// O2-092-T3: what finishing a lesson did to the units that need it as a gate,
+/// read from the real unlock state (what the lesson reader says).
+enum V1ReaderUnlock {
+  /// A unit that needs this gate is open because of a measured clearance.
+  openedMeasured,
+
+  /// A unit that needs this gate is open, labelled "not measured".
+  openedNotMeasured,
+
+  /// The lesson is a gate, nothing opened: its test or drill is still needed.
+  needsPass,
+
+  /// No unit needs this lesson, or its units stay closed for another gate.
+  opensNothing,
+}
+
 /// Per-lesson state for the course screen.
 enum V1LessonStatus {
   locked,
@@ -452,6 +468,25 @@ final class V1CourseState {
     // §4.2). It is never a pass. A passed drill opens it the same way: its
     // playing or singing part stays unmeasured.
     return l.selfReportable ? V1GateClear.selfReported : V1GateClear.none;
+  }
+
+  /// What the learner's record of [l] opened (reads, never changes, a gate).
+  V1ReaderUnlock readerUnlock(V1CourseLesson l) {
+    final dependents = [
+      for (final u in catalog.units)
+        if (u.requiredGateIds.contains(l.id)) units[u.id],
+    ];
+    if (dependents.isEmpty) return V1ReaderUnlock.opensNothing;
+    final clear = gateClear(l);
+    if (clear == V1GateClear.none) return V1ReaderUnlock.needsPass;
+    if (clear == V1GateClear.measured && dependents.contains(V1UnitOpen.open)) {
+      return V1ReaderUnlock.openedMeasured;
+    }
+    if (clear == V1GateClear.selfReported &&
+        dependents.contains(V1UnitOpen.openNotMeasured)) {
+      return V1ReaderUnlock.openedNotMeasured;
+    }
+    return V1ReaderUnlock.opensNothing;
   }
 
   V1UnitOpen _open(V1CourseUnit u) {

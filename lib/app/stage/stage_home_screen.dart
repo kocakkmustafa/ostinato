@@ -13,6 +13,8 @@ import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusRing;
 import '../ostinato_release_policy.dart';
 import '../practice/loop/metronome_beat_view.dart';
+import '../practice/loop/practice_loop_mirror_card.dart'
+    show MirrorCameraFactory;
 import '../practice/loop/practice_loop_screen.dart';
 import '../practice/loop/practice_outcome.dart';
 import '../practice/loop/practice_progress_store.dart';
@@ -23,6 +25,7 @@ import '../practice/loop/reference_listen.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_practice_catalog.dart';
 import '../practice/loop/v1_practice_list_screen.dart';
+import '../retention/retention_copy.dart';
 import '../retention/weekly_goal.dart';
 import '../retention/weekly_goal_store.dart';
 import '../tuner/tuner_screen.dart' as tuner;
@@ -30,6 +33,7 @@ import '../practice/setup/setup_profile_store.dart';
 import '../ui_copy.dart';
 import '../audio/mic_permission_gate.dart';
 import '../practice/setup/setup_wizard_screen.dart';
+import '../screens/settings_copy.dart';
 import '../screens/settings_screen.dart';
 import '../tuner/session_tuning_gate.dart';
 import '../tuner/tunings.dart';
@@ -108,7 +112,14 @@ class StageHomeScreen extends StatefulWidget {
     this.ghostOpen = ostinatoGhostScreenOpen,
     this.ghostStore,
     this.ghostStoreFactory,
+    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
+    this.mirrorCamera,
   });
+
+  /// O2-064: the practice screen's camera mirror card, the same one as in
+  /// plain practice (release flag). Tests inject the camera.
+  final bool cameraLessonsOpen;
+  final MirrorCameraFactory? mirrorCamera;
 
   // OST-UX-05g: the Ghost (Help) flag and its local store. Null store = the
   // account's own file; tests inject one (or a per-account factory).
@@ -232,13 +243,15 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   String? _accountId;
   bool _inited = false;
   V1PracticeProgress? _progress;
+  V1LessonChecks? _checks;
   Future<_StageLoad?>? _data;
 
   PracticeSessionController? _pc;
   bool _playing = false;
 
-  /// OST-UX-05g3: the Recalling 3 s preview is on; it locks the stage like a
-  /// run (shelf, handles, help, lesson change) until it ends or is cancelled.
+  /// OST-UX-05g3: the Recalling 3 s preview is on, or the camera mirror opens
+  /// or is open (O2-064); it locks the stage like a run (shelf, handles, help,
+  /// lesson change) until it ends or is cancelled.
   bool _previewLock = false;
   bool get _busy => _playing || _previewLock;
 
@@ -271,6 +284,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   V1CourseCatalog? _ghostCatalog;
   bool _pinned = false;
   bool _notice = false;
+
+  /// O2-087: the account's saved progress is a newer app's file / was damaged
+  /// and set aside ([_noteFiles]).
+  bool _newerFile = false, _damagedFile = false;
+
+  /// O2-087-T2: the same for a damaged weekly-goal file ([_noteWeekly]).
+  bool _damagedWeekly = false;
   bool _startUnverified = false;
   late final StageLayerManager _ownLayers = StageLayerManager();
   StageLayerManager get _layers => widget.layerManager ?? _ownLayers;
@@ -354,9 +374,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// later) never reaches the stage, the Ghost or the result screen.
   void _recordWeekly(PracticeSessionFinished e, PracticeCourse course) {
     try {
+      final id = _accountId;
       final recorder =
-          widget.weeklyGoalRecorder?.call(_accountId) ??
-          WeeklyGoalStore(accountUserId: _accountId);
+          widget.weeklyGoalRecorder?.call(id) ??
+          WeeklyGoalStore(accountUserId: id);
       recorder
           .recordPracticeSession(
             MeasuredPracticeSession(
@@ -366,10 +387,17 @@ class _StageHomeScreenState extends State<StageHomeScreen>
               lessonId: e.lessonId,
             ),
           )
-          .then<void>((_) {}, onError: (_) {});
+          .then<void>((_) => _noteWeekly(recorder, id), onError: (_) {});
     } on Object {
       // A failed weekly write only loses that one count.
     }
+  }
+
+  /// O2-087-T2: tells once that this account's damaged weekly-goal file was
+  /// set aside, until a run starts. Called after every read of the file.
+  void _noteWeekly(Object? store, String? id) {
+    if (!mounted || id != _accountId || store is! V1ProgressFileState) return;
+    if (store.takeSetAside()) setState(() => _damagedWeekly = true);
   }
 
   /// The Ghost counts a finished run (never changes the level) and keeps it
@@ -461,6 +489,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     if (!_inited || id != _accountId) {
       _inited = true;
       _accountId = id;
+      _newerFile = _damagedFile = _damagedWeekly = false;
+      _checks = null;
       if (_previewLock) {
         // The practice screen is rebuilt for the new account.
         _previewLock = false;
@@ -496,15 +526,24 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Future<_StageLoad?> _loadBounded(String? id) =>
       _load(id).timeout(stageLoadTimeout, onTimeout: () => null);
 
+  /// The files are told after a read that found a lesson to show: otherwise
+  /// the stage shows no notice, and an event taken then could be lost.
   Future<_StageLoad?> _load(String? id) async {
+    final load = await _read(id);
+    if (load?.data != null) _noteFiles(id);
+    return load;
+  }
+
+  Future<_StageLoad?> _read(String? id) async {
     try {
       final catalog = widget.catalog ?? await V1CourseCatalog.load();
       _ghostCatalog = catalog;
       final records = await _progress!.load();
-      final checks =
-          await (widget.checksFactory?.call(id) ??
-                  V1LessonCheckStore(accountUserId: id))
-              .load();
+      final checksStore =
+          widget.checksFactory?.call(id) ??
+          V1LessonCheckStore(accountUserId: id);
+      if (id == _accountId) _checks = checksStore;
+      final checks = await checksStore.load();
       final state = V1CourseState(catalog, records, checks);
       // Same rule as `admitV1Lesson` (free lessons open; a paid one needs a
       // membership), asked WITHOUT its sign-in / membership-page side effects.
@@ -578,6 +617,44 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     }
   }
 
+  /// O2-087: tells what the account's own two files are, the same sentences as
+  /// the course list. Called after every read of them, so a newer file is told
+  /// as long as it is there and a damaged one once, until a run starts.
+  void _noteFiles(String? id) {
+    // Another account (or a rebuilt stage) now: its own reads tell it.
+    if (!mounted || id != _accountId) return;
+    var newer = false;
+    var damaged = false;
+    for (final store in <Object?>[_progress, _checks]) {
+      if (store is! V1ProgressFileState) continue;
+      newer |= store.fileIsNewer;
+      damaged |= store.takeSetAside();
+    }
+    if (newer == _newerFile && !damaged) return;
+    setState(() {
+      _newerFile = newer;
+      _damagedFile |= damaged;
+    });
+  }
+
+  /// Settings can delete both files (reset progress): the stage must not go on
+  /// about a newer file that is gone, nor about a start the learner has made
+  /// themselves; the damaged files have been told by then.
+  Future<void> _recheckFiles() async {
+    if (mounted && _damagedWeekly) setState(() => _damagedWeekly = false);
+    if (!mounted || !(_newerFile || _damagedFile)) return;
+    final id = _accountId;
+    try {
+      await _progress?.load();
+      await _checks?.load();
+      if (!mounted || id != _accountId) return;
+      setState(() => _damagedFile = false);
+      _noteFiles(id);
+    } on Object {
+      // Keep what the stage already shows.
+    }
+  }
+
   /// A run was written (or failed to be): read the records again and derive
   /// the suggestion and the headline from them, exactly as `_load` does.
   Future<void> _afterRun() async {
@@ -590,6 +667,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         _sessionMiss = missFromRecord(lastRunRecord(records.values));
         _ranThisSession = records.values.any((r) => r.runs > 0);
       });
+      _noteFiles(_accountId);
     } on Object {
       // Keep what the stage already shows.
     }
@@ -686,6 +764,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         _shelfOpen = false;
         _helpOpen = false;
         _notice = false;
+        _damagedFile = _damagedWeekly = false;
       }
     });
   }
@@ -788,11 +867,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       openLatency: () =>
           (widget.setupOpener ??
           (c) => openSetupWizard(c, store: widget.setupStore))(context),
-      openSettings: () =>
-          (widget.settingsOpener ??
-          (c) => Navigator.of(c).push<void>(
-            MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
-          ))(context),
+      openSettings: () async {
+        await (widget.settingsOpener ??
+            (c) => Navigator.of(c).push<void>(
+              MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+            ))(context);
+        await _recheckFiles();
+      },
       openAccount: accountOpen == null ? null : () => accountOpen(context),
       openMembership: widget.accountOpener != null || membership == null
           ? null
@@ -885,8 +966,10 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             padding: const EdgeInsets.only(top: OstinatoSpace.sm),
             child: SessionTuningGateCard(
               preset: TuningPresets.guitarStandard,
-              onTune: (c) =>
-                  (widget.tunerOpener ?? (c) => tuner.openTuner(c))(c),
+              // Off while the camera mirror opens or closes (O2-064).
+              onTune: _previewLock
+                  ? null
+                  : (c) => (widget.tunerOpener ?? (c) => tuner.openTuner(c))(c),
             ),
           )
         : null;
@@ -919,15 +1002,24 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// and a retry, never the empty text); the weekly line alone may be absent.
   Future<PathLayerData> _loadPath(_StageData data) async {
     final records = await _progress!.load();
-    final checks =
-        await (widget.checksFactory?.call(_accountId) ??
-                V1LessonCheckStore(accountUserId: _accountId))
-            .load();
+    final id = _accountId;
+    final checksStore =
+        widget.checksFactory?.call(id) ?? V1LessonCheckStore(accountUserId: id);
+    final checks = await checksStore.load();
+    if (mounted && id == _accountId) {
+      _checks = checksStore;
+      _noteFiles(id);
+    }
     WeeklyGoalStatus? weekly;
     try {
-      weekly =
-          await (widget.weeklyGoalLoader?.call() ??
-              WeeklyGoalStore(accountUserId: _accountId).load());
+      final loader = widget.weeklyGoalLoader;
+      if (loader != null) {
+        weekly = await loader();
+      } else {
+        final store = WeeklyGoalStore(accountUserId: id);
+        weekly = await store.load();
+        _noteWeekly(store, id);
+      }
     } on Object {
       weekly = null;
     }
@@ -958,6 +1050,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           checksFactory: widget.checksFactory,
           setupStore: widget.setupStore,
           paidFeaturesAvailable: widget.paidFeaturesAvailable,
+          cameraLessonsOpen: widget.cameraLessonsOpen,
           onSessionFinished: (e) => _recordWeekly(
             e,
             e.course == 'ear' ? PracticeCourse.ear : PracticeCourse.guitar,
@@ -1153,6 +1246,38 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                           style: hankenText(size: OstinatoType.small),
                         ),
                       ),
+                    if ((_newerFile || _damagedFile || _damagedWeekly) &&
+                        !_busy)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          OstinatoSpace.lg,
+                          OstinatoSpace.xsPlus,
+                          OstinatoSpace.lg,
+                          0,
+                        ),
+                        child: Semantics(
+                          key: const Key('stage-file-notice'),
+                          liveRegion: true,
+                          container: true,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              for (final line in <UiCopy>[
+                                if (_newerFile)
+                                  ...SettingsCopy.newerVersionLines,
+                                if (_damagedFile)
+                                  SettingsCopy.progressQuarantined,
+                                if (_damagedWeekly)
+                                  RetentionCopy.goalQuarantined,
+                              ])
+                                Text(
+                                  uiText(context, line),
+                                  style: hankenText(size: OstinatoType.small),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
                     if (_micOff) _listeningOff(context, data),
                     if (_notice)
                       Padding(
@@ -1203,6 +1328,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                           lesson: data.lesson.lesson,
                           progress: _progress!,
                           stageMode: true,
+                          cameraLessonsOpen: widget.cameraLessonsOpen,
+                          mirrorCamera: widget.mirrorCamera,
                           // OST-UX-05g: the older P0-07 ghost panel never shows on the stage, even
                           // when `ostinatoGhostScreenOpen` is on (the stage has its own Help).
                           ghostScreen: false,

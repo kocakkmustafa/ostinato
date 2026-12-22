@@ -109,8 +109,8 @@
     }
   ],
   "adaptation": {
-    "en": "Rest between the two parts; you can do the singing part in a later session.",
-    "tr": "İki bölüm arasında dinlen; söyleme bölümünü sonraki bir oturumda yapabilirsin."
+    "en": "Rest between the recognition questions and the singing tasks if you need to.",
+    "tr": "İhtiyacın olursa tanıma soruları ile söyleme görevleri arasında dinlen."
   },
   "minutes": 15,
   "expertPending": true

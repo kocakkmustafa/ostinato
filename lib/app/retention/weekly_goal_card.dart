@@ -30,6 +30,10 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
   bool _busy = false;
   int _loadToken = 0;
 
+  /// O2-087-T2: the damaged file was set aside. Told from the read that takes
+  /// the event until the learner uses the card or the account changes.
+  bool _setAside = false;
+
   @override
   void initState() {
     super.initState();
@@ -45,6 +49,7 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
       _store =
           widget.storeFactory?.call(id) ?? WeeklyGoalStore(accountUserId: id);
       _status = null;
+      _setAside = false;
       _reload();
     }
   }
@@ -61,7 +66,11 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
     final token = ++_loadToken;
     store.load().then(
       (status) {
-        if (mounted && token == _loadToken) setState(() => _status = status);
+        if (!mounted || token != _loadToken) return;
+        setState(() {
+          _status = status;
+          if (store.takeSetAside()) _setAside = true;
+        });
       },
       onError: (Object _) {
         if (mounted && token == _loadToken) setState(() => _status = null);
@@ -76,7 +85,10 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
     final store = _store;
     if (store == null || _busy) return;
     final messenger = ScaffoldMessenger.maybeOf(context);
-    setState(() => _busy = true);
+    setState(() {
+      _busy = true;
+      _setAside = false;
+    });
     try {
       final status = await action(store);
       if (!mounted) return;
@@ -205,6 +217,19 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
           children: [
             kicker(uiText(context, RetentionCopy.kicker), color: ink),
             const SizedBox(height: OstinatoSpace.sm),
+            if (_setAside)
+              Padding(
+                padding: const EdgeInsets.only(bottom: OstinatoSpace.sm),
+                child: Semantics(
+                  key: const Key('weekly-goal-file-notice'),
+                  container: true,
+                  liveRegion: true,
+                  child: Text(
+                    uiText(context, RetentionCopy.goalQuarantined),
+                    style: hankenText(size: OstinatoType.small, height: 1.45),
+                  ),
+                ),
+              ),
             Row(
               children: [
                 Expanded(

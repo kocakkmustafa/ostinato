@@ -80,6 +80,11 @@
       "id": "saveFailed",
       "en": "Could not save. Try again.",
       "tr": "Kaydedilemedi. Yeniden dene."
+    },
+    {
+      "id": "goalQuarantined",
+      "en": "Your weekly goal record could not be read, so the goal and streak start again. The damaged file stays on this device.",
+      "tr": "Haftalık hedef kaydın okunamadı, bu yüzden hedef ve seri baştan başlıyor. Hasarlı dosya bu cihazda kalır."
     }
   ]
 }

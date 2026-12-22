@@ -1,5 +1,5 @@
 // OST-080 PR-2: the copy of the "exercises you found tricky" card (ear
-// course). Five strings in 14 languages. The card only restates the learner's
+// course). Seven strings in 14 languages. The card only restates the learner's
 // own recent first-try results from this device: no promise, no diagnosis,
 // no number written by hand (counts come from placeholders). Whether and
 // where the card shows is the interface owner's (OST-080 hand-over note).
@@ -35,15 +35,18 @@ Set<String> _names(String text) =>
 String _withoutPlaceholders(String text) => text.replaceAll(_placeholder, '');
 
 void main() {
-  test('five pairs, no duplicates, in the documented order', () {
+  test('seven pairs, no duplicates, in the documented order', () {
     expect(EarWeakPointsCopy.all, <UiCopy>[
       EarWeakPointsCopy.title,
       EarWeakPointsCopy.row,
       EarWeakPointsCopy.action,
       EarWeakPointsCopy.note,
       EarWeakPointsCopy.actionLabel,
+      // O2-087-T2: what became of the list's file.
+      EarWeakPointsCopy.listNewerVersion,
+      EarWeakPointsCopy.listDamaged,
     ]);
-    expect(EarWeakPointsCopy.all.toSet(), hasLength(5));
+    expect(EarWeakPointsCopy.all.toSet(), hasLength(7));
   });
 
   final expectedPlaceholders = <UiCopy, Set<String>>{
@@ -53,11 +56,13 @@ void main() {
     EarWeakPointsCopy.action: <String>{},
     EarWeakPointsCopy.note: <String>{},
     EarWeakPointsCopy.actionLabel: <String>{'v0'},
+    EarWeakPointsCopy.listNewerVersion: <String>{},
+    EarWeakPointsCopy.listDamaged: <String>{},
   };
 
   for (final tag in supportedLanguageTags) {
     group(tag, () {
-      test('all five strings exist in the catalog', () {
+      test('all seven strings exist in the catalog', () {
         for (final pair in EarWeakPointsCopy.all) {
           expect(_shown(tag, pair).trim(), isNotEmpty);
         }

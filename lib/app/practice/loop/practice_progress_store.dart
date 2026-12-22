@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/foundation.dart' show protected, visibleForTesting;
 import 'package:path_provider/path_provider.dart';
 
 import '../../account_data_directory.dart';
@@ -113,31 +113,42 @@ final class V1PracticeRecord {
 }
 
 /// OST-131: one-shot, content-free flag that a progress file was set aside.
-/// Carries no file name, path or content; the course list shows one notice
-/// for it and clears the flag.
+/// Carries no file name, path or content. No screen reads it: a screen asks
+/// its own account's store ([V1ProgressFileState.takeSetAside]).
 abstract final class V1ProgressQuarantineNotice {
-  static bool _pending = false;
+  /// The files that were set aside, so that one account's event is never told
+  /// to another one (O2-087-T1).
+  static final Set<String> _files = {};
+
+  /// O2-087-T2: the same for the files that are not the course's (test parts,
+  /// weekly goal, ear list); only their own store tells it.
+  static final Set<String> _otherFiles = {};
 
   /// True once per quarantine event; clears the flag.
+  @visibleForTesting
   static bool takePending() {
-    final pending = _pending;
-    _pending = false;
+    final pending = _files.isNotEmpty;
+    _files.clear();
     return pending;
   }
 
   @visibleForTesting
-  static void resetForTest() => _pending = false;
+  static void resetForTest() {
+    _files.clear();
+    _otherFiles.clear();
+  }
 }
 
 /// OST-227: one-shot, content-free flag that a progress file written by a
 /// NEWER app was found and left untouched (an int schemaVersion above 1). It is
 /// not damage: this flag is separate from [V1ProgressQuarantineNotice], and no
-/// "damaged" text may be shown for it. No screen reads it yet; a notice text
-/// is OST-270.
+/// "damaged" text may be shown for it. No screen reads it: a screen asks its
+/// own account's store ([V1ProgressFileState.fileIsNewer]).
 abstract final class V1ProgressNewerSchemaNotice {
   static bool _pending = false;
 
   /// True once per detection; clears the flag.
+  @visibleForTesting
   static bool takePending() {
     final pending = _pending;
     _pending = false;
@@ -153,18 +164,28 @@ abstract final class V1ProgressNewerSchemaNotice {
 const int keptCorruptCopies = 3;
 
 /// OST-227: a parser throws this for a file written by a NEWER app. Only an
-/// int schemaVersion above 1 counts ([_isNewerSchema]); anything else that is
+/// int schemaVersion above 1 counts ([isNewerSchema]); anything else that is
 /// not schema 1 (0, -1, "2", 2.5, null, missing) is still damage.
-final class _NewerSchemaFile implements Exception {
-  const _NewerSchemaFile();
+final class NewerSchemaFile implements Exception {
+  const NewerSchemaFile();
 }
 
-bool _isNewerSchema(Object? schemaVersion) =>
+bool isNewerSchema(Object? schemaVersion) =>
     schemaVersion is int && schemaVersion > 1;
 
 /// What a load found: the records, and whether the file is a newer app's
-/// (left untouched; writes must then stay in memory).
-typedef _Loaded<T> = ({Map<String, T> records, bool newerSchema});
+/// (left untouched; writes must then stay in memory) or was set aside.
+typedef LoadedProgress<T> = ({
+  Map<String, T> records,
+  bool newerSchema,
+  bool quarantined,
+});
+
+LoadedProgress<T> _found<T>(
+  Map<String, T> records, {
+  bool newerSchema = false,
+  bool quarantined = false,
+}) => (records: records, newerSchema: newerSchema, quarantined: quarantined);
 
 /// Reads [file] and parses it. Unreadable files (I/O failure) still throw, so
 /// "retry" stays meaningful. Malformed, wrong-schema or duplicate content is
@@ -172,26 +193,64 @@ typedef _Loaded<T> = ({Map<String, T> records, bool newerSchema});
 /// uploaded, content never logged) and the course starts empty. A file from a
 /// NEWER app (OST-227) is not moved, not read further and not written: the
 /// course starts empty and [V1ProgressNewerSchemaNotice] is raised instead.
-Future<_Loaded<T>> _loadOrQuarantine<T>(
+/// An empty file (O2-087) holds nothing to lose: a fresh start, no notice.
+/// [notify] false raises neither notice: for files that are not the course's;
+/// their own store still tells it ([V1ProgressFileState.takeSetAside]).
+Future<LoadedProgress<T>> loadOrQuarantine<T>(
   File file,
   DateTime Function()? now,
-  Map<String, T> Function(String text) parse,
-) async {
-  if (!await file.exists()) return (records: <String, T>{}, newerSchema: false);
+  Map<String, T> Function(String text) parse, {
+  bool notify = true,
+}) async {
+  if (!await file.exists()) return _found(<String, T>{});
   try {
-    return (records: parse(await file.readAsString()), newerSchema: false);
-  } on _NewerSchemaFile {
-    V1ProgressNewerSchemaNotice._pending = true;
-    return (records: <String, T>{}, newerSchema: true);
+    // Bytes first: readAsString reports malformed UTF-8 as an I/O failure.
+    final text = utf8.decode(await file.readAsBytes());
+    return _found(text.trim().isEmpty ? <String, T>{} : parse(text));
+  } on NewerSchemaFile {
+    if (notify) V1ProgressNewerSchemaNotice._pending = true;
+    return _found(<String, T>{}, newerSchema: true);
   } on FormatException {
-    // Falls through to quarantine (also malformed UTF-8 from readAsString).
+    // Falls through to quarantine (also malformed UTF-8).
   } on TypeError {
     // A cast in parsing: wrong shape.
   } on StateError {
     // Same family: invalid structure.
   }
   await _quarantine(file, (now ?? DateTime.now)());
-  return (records: <String, T>{}, newerSchema: false);
+  (notify
+          ? V1ProgressQuarantineNotice._files
+          : V1ProgressQuarantineNotice._otherFiles)
+      .add(file.path);
+  return _found(<String, T>{}, quarantined: true);
+}
+
+/// O2-087-T1: what a store's own reads found about its one file. Unlike the
+/// app-wide notices above it cannot speak about another account's file.
+mixin V1ProgressFileState {
+  String? _path;
+  bool _newer = false;
+
+  /// The last read found a newer app's file: nothing is shown or saved.
+  bool get fileIsNewer => _newer;
+
+  /// True once after this file was set aside; the app-wide notice is then told.
+  /// Until its own account's screen takes it, the event waits (in memory).
+  bool takeSetAside() =>
+      V1ProgressQuarantineNotice._files.remove(_path) ||
+      V1ProgressQuarantineNotice._otherFiles.remove(_path);
+
+  /// Every read of the store's file goes through here.
+  @protected
+  Future<LoadedProgress<T>> noted<T>(
+    File file,
+    Future<LoadedProgress<T>> read,
+  ) async {
+    _path = file.path;
+    final loaded = await read;
+    _newer = loaded.newerSchema;
+    return loaded;
+  }
 }
 
 final RegExp _corruptName = RegExp(
@@ -234,11 +293,10 @@ Future<void> _quarantine(File file, DateTime at) async {
       await old.delete().then<void>((_) {}, onError: (Object _) {});
     }
   }
-  V1ProgressQuarantineNotice._pending = true;
 }
 
 /// Deletes a course file and a half-written temp file; `.corrupt-*` stay.
-Future<void> _deleteCourseFile(File file) async {
+Future<void> deleteCourseFile(File file) async {
   for (final f in [file, File('${file.path}.tmp')]) {
     if (await f.exists()) await f.delete();
   }
@@ -253,7 +311,9 @@ abstract interface class V1PracticeProgress {
   });
 }
 
-final class V1PracticeProgressStore implements V1PracticeProgress {
+final class V1PracticeProgressStore
+    with V1ProgressFileState
+    implements V1PracticeProgress {
   V1PracticeProgressStore({
     this.directoryProvider,
     this.accountUserId,
@@ -271,7 +331,7 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
 
   /// OST-131: deletes this account's progress file (and a half-written temp
   /// file). `.corrupt-*` copies stay, bounded by [keptCorruptCopies].
-  Future<void> reset() => _run(_deleteCourseFile, writing: true);
+  Future<void> reset() => _run(deleteCourseFile, writing: true);
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
@@ -286,13 +346,23 @@ final class V1PracticeProgressStore implements V1PracticeProgress {
   Future<Map<String, V1PracticeRecord>> load() async =>
       (await _run(_load)).records;
 
+  /// O2-087: like [load], but a newer app's file throws [NewerSchemaFile].
+  Future<Map<String, V1PracticeRecord>> loadForExport() async {
+    final loaded = await _run(_load);
+    if (loaded.newerSchema) throw const NewerSchemaFile();
+    return loaded.records;
+  }
+
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
-  /// OST-227: a newer app's file is left as it is (see [_loadOrQuarantine]).
-  Future<_Loaded<V1PracticeRecord>> _load(File file) =>
-      _loadOrQuarantine(file, now, (text) {
+  /// OST-227: a newer app's file is left as it is (see [loadOrQuarantine]).
+  Future<LoadedProgress<V1PracticeRecord>> _load(File file) =>
+      noted(file, _read(file));
+
+  Future<LoadedProgress<V1PracticeRecord>> _read(File file) =>
+      loadOrQuarantine(file, now, (text) {
         final decoded = jsonDecode(text) as Map<String, dynamic>;
         final schemaVersion = decoded['schemaVersion'];
-        if (_isNewerSchema(schemaVersion)) throw const _NewerSchemaFile();
+        if (isNewerSchema(schemaVersion)) throw const NewerSchemaFile();
         if (schemaVersion != 1) {
           throw const FormatException('Unsupported practice progress schema');
         }
@@ -415,7 +485,9 @@ abstract interface class V1LessonChecks {
 
 /// Sibling of [V1PracticeProgressStore] in the same account directory:
 /// `v1_lesson_checks.v1.json`.
-final class V1LessonCheckStore implements V1LessonChecks {
+final class V1LessonCheckStore
+    with V1ProgressFileState
+    implements V1LessonChecks {
   V1LessonCheckStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
         final root =
@@ -432,7 +504,7 @@ final class V1LessonCheckStore implements V1LessonChecks {
 
   /// OST-131: deletes this account's lesson-check file (and a half-written
   /// temp file). `.corrupt-*` copies stay, bounded by [keptCorruptCopies].
-  Future<void> reset() => _run(_deleteCourseFile, writing: true);
+  Future<void> reset() => _run(deleteCourseFile, writing: true);
 
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
@@ -446,13 +518,23 @@ final class V1LessonCheckStore implements V1LessonChecks {
   Future<Map<String, V1LessonCheck>> load() async =>
       (await _run(_load)).records;
 
+  /// O2-087: like [load], but a newer app's file throws [NewerSchemaFile].
+  Future<Map<String, V1LessonCheck>> loadForExport() async {
+    final loaded = await _run(_load);
+    if (loaded.newerSchema) throw const NewerSchemaFile();
+    return loaded.records;
+  }
+
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
-  /// OST-227: a newer app's file is left as it is (see [_loadOrQuarantine]).
-  Future<_Loaded<V1LessonCheck>> _load(File file) =>
-      _loadOrQuarantine(file, now, (text) {
+  /// OST-227: a newer app's file is left as it is (see [loadOrQuarantine]).
+  Future<LoadedProgress<V1LessonCheck>> _load(File file) =>
+      noted(file, _read(file));
+
+  Future<LoadedProgress<V1LessonCheck>> _read(File file) =>
+      loadOrQuarantine(file, now, (text) {
         final decoded = jsonDecode(text) as Map<String, dynamic>;
         final schemaVersion = decoded['schemaVersion'];
-        if (_isNewerSchema(schemaVersion)) throw const _NewerSchemaFile();
+        if (isNewerSchema(schemaVersion)) throw const NewerSchemaFile();
         if (schemaVersion != 1) {
           throw const FormatException('Unsupported lesson check schema');
         }

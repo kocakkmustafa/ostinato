@@ -462,8 +462,14 @@ void main() {
     // OST-007: crash-report row title and body add 2 new pairs: 11769 + 2 = 11771; YENİ-54: 14 drill strings, 11771 + 14 = 11785; YENİ-54 two-choice sets: 15 more drill strings, 11785 + 15 = 11800.
     // OST-085 adds 2 (MembershipCopy.ageFirst and ageFirstButton, the "birth month and year first" prompt): 11800 + 2 = 11802.
     // O2-092-T1: one new pair for the five guitar level tests (no kept-parts promise): 11802 + 1 = 11803.
-    // O2-092-T2: 19 new pairs, no part-by-part wording; the old pairs stay (pruning them needs the gate file `tools/l10n_promise_approved.v1.json`): 11803 + 19 = 11822.
-    expect(appMessageIds, hasLength(11822));
+    // O2-087 adds 2 (update-to-see line, damaged test parts): 11803 + 2 = 11805.
+    // O2-087 progress copy card adds 6 (SettingsCopy.progressCopy*): 11805 + 6 = 11811.
+    // O2-092-T3: three reader lines and one ear adaptation sentence, one old ear sentence pruned: 11811 + 4 - 1 = 11814.
+    // O2-092-T3 (2nd commit): the reset question names the passed test parts, one pair replaced: 11814 + 1 - 1 = 11814.
+    // O2-093 part b: seven guitar pairs (Giuliani 5, Carulli 1, Scarborough Fair 1) replaced one for one: 11814 + 7 - 7 = 11814.
+    // O2-087-T2 adds 3 (ear list newer / damaged, weekly goal damaged): 11814 + 3 = 11817.
+    // O2-092-T2: 19 new pairs, no part-by-part wording: 11817 + 19 = 11836; the prune commit takes out 17 old ones: 11836 - 17 = 11819.
+    expect(appMessageIds, hasLength(11836));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);
