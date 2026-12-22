@@ -1,7 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
-import 'package:ostinato/app/screens/library_screen.dart';
-import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/main.dart' as production;
 
 import 'support/host_platform.dart';
@@ -15,6 +13,24 @@ void main() {
   testWidgets('main() without account configuration shows the failure page', (
     tester,
   ) async {
+    // The page is the same for every start error, so pin the cause first.
+    Object? cause;
+    await tester.runAsync(() async {
+      try {
+        await initializeMotionAccount();
+      } on Object catch (error) {
+        cause = error;
+      }
+    });
+    expect(
+      cause,
+      isA<ArgumentError>().having(
+        (error) => error.message,
+        'message',
+        'Invalid Motion account configuration',
+      ),
+    );
+
     await tester.runAsync(production.main);
     final page = find.byType(AccountStartupFailure);
     final text = find.descendant(
@@ -32,8 +48,7 @@ void main() {
 
     expect(page, findsOneWidget);
     expect(text, findsOneWidget);
-    expect(find.byType(OnboardingScreen), findsNothing);
-    expect(find.byType(LibraryScreen), findsNothing);
+    expect(find.byType(production.OstinatoApp), findsNothing);
     expect(tester.takeException(), isNull);
   });
 }
