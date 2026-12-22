@@ -591,7 +591,7 @@ class CliTest(unittest.TestCase):
         write_result(d, events, good_meta())
         code, text = run_cli("--result", str(d))
         self.assertEqual(code, 1, text)
-        self.assertIn("izinli olmayan alan", text)
+        self.assertIn("izinli olmayan alan ya da değer", text)
         self.assertNotIn(_SECRET, text)
         self.assertEqual(run_cli("--sanitize", str(raw), str(d / "result.jsonl"), "--root", str(self.tmp))[0], 0)
         cleaned = (d / "result.jsonl").read_text(encoding="utf-8")
@@ -599,7 +599,19 @@ class CliTest(unittest.TestCase):
             self.assertNotIn(word, cleaned)
         code, text = run_cli("--result", str(d))
         self.assertEqual(code, 1, "hata olayı kaldı, kırmızı kalır")
-        self.assertNotIn("izinli olmayan alan", text)
+        self.assertNotIn("izinli olmayan alan ya da değer", text)
+
+    def test_kept_fields_cannot_carry_free_text(self):
+        for edit in (lambda ev: ev.insert(-1, {"type": _SECRET}), lambda ev: ev[3].update(time=_SECRET),
+                     lambda ev: ev[1]["suite"].update(platform=_SECRET + " phone"),
+                     lambda ev: ev[0].update(runnerVersion=_SECRET), lambda ev: ev[2]["test"].update(groupIDs=[_SECRET])):
+            events = good_events()
+            edit(events)
+            write_result(self.tmp / SHA, events, good_meta())
+            code, text = run_cli("--result", str(self.tmp / SHA))
+            self.assertEqual(code, 1, text)
+            self.assertIn("izinli olmayan alan ya da değer", text)
+            self.assertNotIn(_SECRET, text)
 
     def test_odd_characters_survive_sanitize_and_hidden_or_deep_json_is_damaged(self):
         events = good_events()
@@ -941,7 +953,11 @@ esac
     def test_a_failed_run_keeps_its_exit_code_and_a_bad_model_leaves_nothing(self):
         self.assertEqual(self.run_script(jsonl(good_events()), model="Someones phone").returncode, 64)
         self.assertFalse((self.side / "log").exists(), "yanlış model koşudan ÖNCE durdurur")
-        self.assertEqual(self.run_script(jsonl(good_events()), status=9).returncode, 9)
+        failed = self.run_script(jsonl(good_events()), status=9)
+        self.assertEqual(failed.returncode, 9)
+        self.assertIn("koşu komutu başarısız", failed.stderr)
+        self.assertFalse(self.out.exists(), "başarısız koşu yeşil denetlenen klasör bırakamaz")
+        self.assertEqual(self.run_script(jsonl(good_events()[:-1])).returncode, 1)
         again = self.run_script(jsonl(good_events()))
         self.assertEqual(again.returncode, 66, again.stderr)
         self.assertIn("önce onu sil", again.stderr)

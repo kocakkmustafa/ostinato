@@ -374,7 +374,7 @@ class H1ScriptTest(unittest.TestCase):
 
     TOOLS = {
         "flutter": '[ "$1" != --version ] || echo \'{"frameworkVersion": "3.38.0"}\'',
-        "xcodebuild": 'exit "$FAKE_EXIT"',
+        "xcodebuild": 'echo "$*"; exit "$FAKE_EXIT"',
         "xcrun": 'cat "$FAKE_DIR/$4.json"',
     }
 
@@ -398,17 +398,18 @@ class H1ScriptTest(unittest.TestCase):
             subprocess.run(["git", *args], cwd=self.repo, check=True, capture_output=True)
         self.root = self.repo / "docs" / "evidence" / "xctest"
 
-    def run_script(self, summary, tests, status=0, model="iPhone 15 Pro"):
+    def run_script(self, summary, tests, status=0, model="iPhone 15 Pro", system="iOS 17.5"):
         (self.side / "summary.json").write_text(summary, encoding="utf-8")
         (self.side / "tests.json").write_text(tests, encoding="utf-8")
         env = {**os.environ, "PATH": f"{self.side / 'bin'}{os.pathsep}{os.environ['PATH']}",
                "FAKE_DIR": str(self.side), "FAKE_EXIT": str(status), "TMPDIR": str(self.side)}
         return subprocess.run(["bash", str(self.repo / "tools" / "h1_xctest_run.sh"), "device-id-zz", model,
-                               "iOS 17.5"], cwd=self.side, env=env, capture_output=True, text=True, timeout=60)
+                               system], cwd=self.side, env=env, capture_output=True, text=True, timeout=60)
 
     def test_a_green_run_leaves_the_three_checked_files_and_no_raw_output(self):
         done = self.run_script(*map(json.dumps, raw_result()))
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn("DEVELOPMENT_TEAM=TEAM12345", done.stdout)
         (folder,) = self.root.iterdir()
         self.assertEqual(sorted(p.name for p in folder.iterdir()), ["meta.json", "summary.json", "tests.json"])
         for path in folder.iterdir():
@@ -429,11 +430,15 @@ class H1ScriptTest(unittest.TestCase):
         other.mkdir(parents=True)
         (other / "meta.json").write_text("{}", encoding="utf-8")
         self.assertEqual(self.run_script(*map(json.dumps, raw_result()), model="Someones phone").returncode, 64)
+        self.assertEqual(self.run_script(*map(json.dumps, raw_result()), system="Android 14").returncode, 64)
         self.assertFalse(self.root.exists())
         self.assertEqual(self.run_script(*map(json.dumps, raw_result())).returncode, 0)
 
     def test_a_failed_run_is_never_green(self):
-        self.assertEqual(self.run_script(*map(json.dumps, raw_result()), status=65).returncode, 65)
+        done = self.run_script(*map(json.dumps, raw_result()), status=65)
+        self.assertEqual(done.returncode, 65)
+        self.assertIn("koşu komutu başarısız", done.stderr)
+        self.assertEqual(list(self.root.iterdir()), [], "başarısız koşu yeşil denetlenen klasör bırakamaz")
 
     def test_the_script_names_no_local_path(self):
         text = (ROOT / "tools" / "h1_xctest_run.sh").read_text(encoding="utf-8")

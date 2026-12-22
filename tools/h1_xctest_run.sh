@@ -21,6 +21,11 @@ os_version="$3"
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
+case "$os_version" in
+  "iOS "* | "iPadOS "*) ;;
+  *) echo "DUR: XCTest yalnız iOS/iPadOS cihazında koşar; koşu başlamadı." >&2; exit 64 ;;
+esac
+
 if ! python3 -B tools/check_integration_result.py --check-device --model "$model" --os "$os_version"; then
   echo "DUR: model ya da sürüm yazımı kabul edilmiyor; koşu başlamadı." >&2
   exit 64
@@ -81,6 +86,12 @@ python3 -B tools/check_integration_result.py --emit-meta "$out/meta.json" \
 if ! python3 -B tools/check_native_xctest_result.py --result "$out" --expect-commit "$commit"; then
   echo "DUR: sonuç KIRMIZI; bu klasörü commit'leme (yeniden koşmadan önce sil)." >&2
   [ "$status" -ne 0 ] || status=1
+elif [ "$status" -ne 0 ]; then
+  # Denetim yeşil ama koşu komutu başarısız: böyle bir klasör yeşil kanıt sanılmasın.
+  echo "DUR: koşu komutu başarısız (çıkış $status); sonuç teslim edilmez, klasör silindi." >&2
+  rm -f "$out/summary.json" "$out/tests.json" "$out/meta.json"
+  rmdir "$out"
+  exit "$status"
 fi
 echo "koşu çıkışı/denetim: $status — sonuç klasörü: $out"
 exit "$status"

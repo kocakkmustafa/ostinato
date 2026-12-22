@@ -53,6 +53,7 @@ DEFAULT_EVIDENCE_ROOT = Path(__file__).resolve().parent.parent / "docs" / "evide
 META_KEYS = frozenset(("commit", "dirty", "device", "started", "finished", "flutter"))
 DEVICE_KEYS = frozenset(("model", "os"))
 MAX_JSON_DEPTH = 60
+_EVENT_TYPES = ("start", "allSuites", "suite", "group", "testStart", "testDone", "print", "error", "debug", "done")
 # Olay türüne göre teslimde kalan alanlar; listede olmayan tür yalnız type/time ile kalır.
 _EVENT_KEYS = {
     "start": ("protocolVersion", "runnerVersion"), "suite": ("suite",), "testStart": ("test",),
@@ -446,6 +447,18 @@ def allowed_event(event):
     return kept
 
 
+def _fixed_values(event):
+    """Teslimde kalan alanların değeri de serbest metin olamaz (suite yolu ve test adı gizlilik kuralındadır)."""
+    test, suite = event.get("test"), event.get("suite")
+    groups = test.get("groupIDs", []) if isinstance(test, dict) else []
+    platform = suite.get("platform", "vm") if isinstance(suite, dict) else "vm"
+    return (event.get("type") in _EVENT_TYPES
+            and type(event.get("time", 0)) is int
+            and isinstance(groups, list) and all(type(g) is int for g in groups)
+            and isinstance(platform, str) and re.fullmatch(r"[a-z0-9-]{1,20}", platform) is not None
+            and re.fullmatch(r"[0-9]+(\.[0-9]+){1,3}", str(event.get("runnerVersion") or "0.0")) is not None)
+
+
 def sanitize_text(text, root):
     """Ham jsonl'i depoya girebilir hâle getirir: yalnız izinli alanlar (`allowed_event`), kök yolu depo-göreli.
     Kalan mutlak yollar denetleyicide KIRMIZIdır."""
@@ -499,8 +512,8 @@ def audit_dir(directory, expect_commit=None, name_must_match=False):
     events, meta = loaded
     errors = validate_results(events, meta, expect_commit=expect_commit)
     errors += [e for e in meta_errors(meta, expect_commit, now=datetime.now(timezone.utc)) if "zamanı makul değil" in e]
-    if any(allowed_event(event) != event for event in events):
-        errors.append("sonuçta izinli olmayan alan var (serbest metin kişisel veri taşıyabilir); "
+    if any(allowed_event(event) != event or not _fixed_values(event) for event in events):
+        errors.append("sonuçta izinli olmayan alan ya da değer var (serbest metin kişisel veri taşıyabilir); "
                       "tools/h1_integration_run.sh ile üretilmeli")
     extra = extra_files(directory, (RESULT_FILE, META_FILE))
     if extra:
