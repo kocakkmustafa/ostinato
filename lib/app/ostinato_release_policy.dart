@@ -125,7 +125,8 @@ const bool ostinatoParentalConsentEnabled = false;
 /// Before this opens:
 /// - the founder has given his word;
 /// - the receiving side is switched on (Core O2-097);
-/// - both store privacy panels declare crash data;
+/// - both store privacy panels declare crash data and its passing on to an
+///   error reporting service;
 /// - the settings copy is read again against what the receiving side keeps.
 /// Rollback: leave this false (or revert the PR); the stored choice is only a
 /// yes/no on the device.

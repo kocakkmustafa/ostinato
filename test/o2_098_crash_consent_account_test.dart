@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:motion_account/motion_account.dart';
 import 'package:ostinato/app/account_data_directory.dart';
+import 'package:ostinato/app/account_data_operations.dart';
 import 'package:ostinato/app/age_gate_store.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/content.dart';
@@ -98,8 +99,10 @@ final _trace = StackTrace.fromString(
 void main() {
   late Directory root;
   late _Account account;
+  final started = <AccountCrashReportConsent>[];
 
   setUp(() {
+    started.clear();
     root = Directory.systemTemp.createTempSync('o2098_');
     account = _Account();
   });
@@ -114,6 +117,7 @@ void main() {
       directory: root,
       today: () => today ?? DateTime(2026, 12, 22),
     );
+    started.add(consent);
     if (follow) {
       consent.follow(
         userId: account.userId,
@@ -132,6 +136,9 @@ void main() {
     directory: accountDataDirectory(root, id),
   ).write(true);
   Future<void> settled() async {
+    for (final consent in started) {
+      await consent.cleaned;
+    }
     for (var i = 0; i < 20; i++) {
       await Future<void>.delayed(const Duration(milliseconds: 2));
     }
@@ -248,8 +255,8 @@ void main() {
       expect(file(aliceUuid).existsSync(), isFalse);
     });
 
-    test('the file cannot be deleted: no in this run for A and B, and gone '
-        'after the next start as B', () async {
+    test('the file cannot be deleted: no for A and B, and still no when A '
+        'signs in again and the app starts again', () async {
       account.signIn(aliceUuid);
       final consent = start();
       await consent.write(true);
@@ -258,21 +265,50 @@ void main() {
       account
         ..signOut()
         ..signIn(bobUuid);
+      expect(await consent.granted(), isFalse);
       await settled();
       expect(file(aliceUuid).existsSync(), isTrue, reason: 'control');
-      expect(await consent.granted(), isFalse);
       account
         ..signOut()
         ..signIn(aliceUuid);
       expect(await consent.granted(), isFalse);
       await settled();
-      Process.runSync('chmod', ['755', folder]);
-      expect(await consent.granted(), isFalse);
-      account = _Account()..signIn(bobUuid);
       final next = start();
       await settled();
       expect(await next.granted(), isFalse);
-      expect(file(aliceUuid).existsSync(), isFalse);
+    });
+
+    test('nothing can be written: off counts at once and says that it was not '
+        'saved', () async {
+      account.signIn(aliceUuid);
+      final consent = start();
+      await consent.write(true);
+      Process.runSync('chmod', ['444', file(aliceUuid).path]);
+      Process.runSync('chmod', ['555', file(aliceUuid).parent.path]);
+      final off = expectLater(consent.write(false), throwsStateError);
+      expect(await consent.granted(), isFalse, reason: 'at the tap');
+      await off;
+      expect(await consent.granted(), isFalse);
+    });
+
+    test('a sign-out at any moment of the first yes leaves no yes', () async {
+      for (var i = 0; i < 40; i++) {
+        account.signIn(aliceUuid);
+        final consent = start();
+        final writing = consent.write(true).then((_) {}, onError: (_) {});
+        await Future<void>.delayed(Duration(microseconds: 150 * i));
+        account
+          ..signOut()
+          ..signIn(aliceUuid);
+        await writing;
+        await settled();
+        expect(await consent.granted(), isFalse, reason: '$i, this run');
+        final next = start();
+        await settled();
+        expect(await next.granted(), isFalse, reason: '$i, next start');
+        final accounts = Directory('${root.path}/accounts');
+        if (accounts.existsSync()) accounts.deleteSync(recursive: true);
+      }
     });
 
     test('a sign-out during the age question stores nothing', () async {
@@ -292,6 +328,56 @@ void main() {
       expect(await consent.granted(), isFalse);
     });
 
+    test('a sign-out before a yes reaches its file stores nothing', () async {
+      account.signIn(aliceUuid);
+      final consent = start();
+      final busy = Completer<void>();
+      final other = AccountDataOperations(
+        () async => accountDataDirectory(root, aliceUuid),
+      ).run((_) => busy.future);
+      final writing = expectLater(consent.write(true), throwsStateError);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      account.signOut();
+      busy.complete();
+      await other;
+      await writing;
+      await settled();
+      expect(file(aliceUuid).existsSync(), isFalse);
+    });
+
+    test(
+      'taking it back does not wait for the files of another account',
+      () async {
+        await leaveYes(bobUuid);
+        final busy = Completer<void>();
+        final other = AccountDataOperations(
+          () async => accountDataDirectory(root, bobUuid),
+        ).run((_) => busy.future);
+        await leaveYes(aliceUuid);
+        account.signIn(aliceUuid);
+        final consent = start();
+        expect(await consent.granted(), isTrue, reason: 'control');
+        await consent.write(false);
+        expect(file(aliceUuid).existsSync(), isFalse);
+        busy.complete();
+        await other;
+      },
+    );
+
+    test('a yes of B right after the change survives the clean-up', () async {
+      await leaveYes(bobUuid);
+      account.signIn(aliceUuid);
+      final consent = start();
+      await consent.write(true);
+      account
+        ..signOut()
+        ..signIn(bobUuid);
+      await consent.write(true);
+      await settled();
+      expect(await consent.granted(), isTrue);
+      expect(file(aliceUuid).existsSync(), isFalse);
+    });
+
     test('on, then off before the age is read: stays off', () async {
       account
         ..signIn(aliceUuid)
@@ -304,17 +390,12 @@ void main() {
       expect(await consent.granted(), isFalse);
     });
 
-    test(
-      'before the account is known a single yes counts, two do not',
-      () async {
-        final consent = start(follow: false);
-        expect(await consent.granted(), isFalse);
-        await leaveYes(aliceUuid);
-        expect(await consent.granted(), isTrue);
-        await leaveYes(bobUuid);
-        expect(await consent.granted(), isFalse);
-      },
-    );
+    test('before it is known who is signed in, a file alone is a no', () async {
+      await leaveYes(aliceUuid);
+      final consent = start(follow: false);
+      expect(await consent.granted(), isFalse);
+      expect(await consent.mayGrant(), isFalse);
+    });
 
     test('deleting the account deletes the choice', () async {
       account.signIn(aliceUuid);
@@ -354,6 +435,22 @@ void main() {
           reason: '$state',
         );
       }
+    });
+
+    test('the age of one account is no answer for the next', () async {
+      account
+        ..signIn(aliceUuid)
+        ..hold = Completer<void>();
+      final consent = start();
+      final asked = consent.mayGrant();
+      while (account.asked == 0) {
+        await Future<void>.delayed(const Duration(milliseconds: 1));
+      }
+      account
+        ..signOut()
+        ..signIn(bobUuid)
+        ..hold!.complete();
+      expect(await asked, isFalse);
     });
 
     test('offline: no yes, but a yes can be taken back', () async {

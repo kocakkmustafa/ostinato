@@ -55,18 +55,24 @@ final class FunctionCrashReportSender implements CrashReportSender {
     String body,
   ) async {
     final cut = Completer<void>();
-    final timer = Timer(timeout, cut.complete);
     final address = '$endpoint';
     final slash = address.lastIndexOf('/');
     final client = FunctionsClient(address.substring(0, slash), headers);
     try {
-      await client.invoke(
-        address.substring(slash + 1),
-        body: body,
-        abortSignal: cut.future,
-      );
+      await client
+          .invoke(
+            address.substring(slash + 1),
+            body: body,
+            abortSignal: cut.future,
+          )
+          .timeout(
+            timeout,
+            onTimeout: () {
+              cut.complete();
+              throw TimeoutException('crash report');
+            },
+          );
     } finally {
-      timer.cancel();
       await client.dispose();
     }
   }

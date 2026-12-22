@@ -43,24 +43,31 @@ final class FileCrashReportConsent implements CrashReportConsent {
     final file = _file;
     await file.parent.create(recursive: true);
     final pending = File('${file.path}.tmp');
-    await pending.writeAsString(
-      jsonEncode({'schemaVersion': 1, 'granted': granted}),
-      flush: true,
-    );
+    await _put(pending, granted);
     await pending.rename(file.path);
   }
 
-  /// Removes the choice (and a leftover temp file). Never throws.
+  static Future<void> _put(File file, bool granted) => file.writeAsString(
+    jsonEncode({'schemaVersion': 1, 'granted': granted}),
+    flush: true,
+  );
+
+  /// Removes the choice (and a leftover temp file). A file that cannot be
+  /// deleted is overwritten with a no. Never throws.
   static Future<void> clear(Directory directory) async {
     for (final path in [
       '${directory.path}/$fileName',
       '${directory.path}/$fileName.tmp',
     ]) {
+      final f = File(path);
       try {
-        final f = File(path);
         if (await f.exists()) await f.delete();
       } on Object {
-        // Retried by the next cleanup.
+        try {
+          await _put(f, false);
+        } on Object {
+          // Retried by the next cleanup.
+        }
       }
     }
   }

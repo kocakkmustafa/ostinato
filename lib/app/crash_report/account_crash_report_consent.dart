@@ -26,16 +26,21 @@ final class AccountCrashReportConsent implements CrashReportChoice {
   Future<MotionAgeStatus> Function()? _ageStatus;
 
   /// Whether it has been seen who is signed in, and who that is (null: nobody).
+  /// Before that every answer is no: a file alone, for example one that came
+  /// back with a backup, does not say who is here.
   bool _known = false;
   String? _owner;
 
-  /// False from a sign-out or account change on until a new yes is stored: a
-  /// file that could not be deleted then counts for nothing.
+  /// False from a sign-out, an account change or a switch-off on, until a new
+  /// yes is stored: a file that could not be deleted then counts for nothing.
   bool _fileCounts = true;
 
   int _change = 0;
   int _writes = 0;
   Future<void> _cleaning = Future<void>.value();
+
+  @visibleForTesting
+  Future<void> get cleaned => _cleaning;
 
   /// Follows the account for the lifetime of the app. [sessionUserId] is the
   /// stored session, also before the server has confirmed it or while it
@@ -64,19 +69,22 @@ final class AccountCrashReportConsent implements CrashReportChoice {
     // app was closed, or a stopped clean-up, has left. Later ones are changes,
     // and then the new account starts without a yes as well.
     final keep = _known ? null : id;
+    final left = _owner;
     _fileCounts = !_known;
     _known = true;
     _owner = id;
     _change++;
-    _cleaning = _takeBack(keep: keep);
+    _cleaning = _takeBack(keep: keep, left: left);
   }
 
-  Future<void> _takeBack({String? keep}) async {
+  /// [left] is named by itself: its first yes may still be on the way to a
+  /// folder that is not there yet.
+  Future<void> _takeBack({String? keep, String? left}) async {
     try {
       final root = await _root();
+      final ids = {...await localAccountIds(root), ?left}..remove(keep);
       await Future.wait([
-        for (final id in await localAccountIds(root))
-          if (id != keep) _in(root, id, FileCrashReportConsent.clear),
+        for (final id in ids) _in(root, id, FileCrashReportConsent.clear),
       ]);
     } on Object {
       // Memory already says no; the next start tries again.
@@ -95,29 +103,18 @@ final class AccountCrashReportConsent implements CrashReportChoice {
     () async => accountDataDirectory(root, id),
   ).run(action, writing: writing);
 
-  Future<bool> _stored(Directory root, String id) => _in(
-    root,
-    id,
-    (account) => FileCrashReportConsent(directory: account).granted(),
-  );
-
   @override
   Future<bool> granted() async {
     final change = _change;
     final owner = _owner;
-    if (_known && (owner == null || !_fileCounts)) return false;
+    if (owner == null || !_fileCounts) return false;
     try {
-      final root = await _root();
-      // An error before the account is known (a failed start): the yes counts
-      // when only one account of this device has given one.
-      final yes = _known
-          ? await _stored(root, owner!)
-          : (await Future.wait([
-                  for (final id in await localAccountIds(root))
-                    _stored(root, id),
-                ])).where((stored) => stored).length ==
-                1;
-      return yes && change == _change;
+      final yes = await _in(
+        await _root(),
+        owner,
+        (account) => FileCrashReportConsent(directory: account).granted(),
+      );
+      return yes && _fileCounts && change == _change;
     } on Object {
       return false;
     }
@@ -149,18 +146,24 @@ final class AccountCrashReportConsent implements CrashReportChoice {
     final turn = ++_writes;
     final owner = _owner;
     if (owner == null) throw StateError('Nobody is signed in');
+    // Off counts from the tap on, whatever happens to the file.
+    if (!granted) _fileCounts = false;
     if (granted && !await mayGrant()) {
       throw StateError('Only a signed-in adult can switch this on');
     }
-    await _cleaning;
-    await _in(await _root(), owner, writing: true, (account) {
+    // Taking it back waits for nobody else's files.
+    if (granted) await _cleaning;
+    await _in(await _root(), owner, writing: granted, (account) async {
       // Asked inside the queue: a clean-up that a change has started comes
       // after this write, and a later tap wins over an earlier one.
       if (change != _change || turn != _writes) {
         throw StateError('The account or the choice has changed');
       }
-      return FileCrashReportConsent(directory: account).write(granted);
+      final file = FileCrashReportConsent(directory: account);
+      if (granted) return file.write(true);
+      await FileCrashReportConsent.clear(account);
+      if (await file.granted()) throw StateError('The choice is still stored');
     });
-    if (granted && change == _change) _fileCounts = true;
+    if (granted && change == _change && turn == _writes) _fileCounts = true;
   }
 }
