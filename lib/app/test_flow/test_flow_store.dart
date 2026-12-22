@@ -9,6 +9,7 @@ import '../practice/loop/practice_outcome.dart' show practiceCriteriaVersion;
 import '../practice/loop/practice_progress_store.dart'
     show
         NewerSchemaFile,
+        V1ProgressFileState,
         deleteCourseFile,
         loadOrQuarantine,
         progressFileFormat,
@@ -75,7 +76,7 @@ abstract interface class TestFlowProgress {
 /// O2-087: a damaged file is set aside (`.corrupt-<date>`) and the parts start
 /// again; a NEWER app's file is never written: load and record throw
 /// [NewerSchemaFile].
-final class TestFlowStore implements TestFlowProgress {
+final class TestFlowStore with V1ProgressFileState implements TestFlowProgress {
   TestFlowStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
         final root =
@@ -90,15 +91,6 @@ final class TestFlowStore implements TestFlowProgress {
   final DateTime Function()? now;
   final AccountDataOperations _operations;
 
-  static bool _quarantined = false;
-
-  /// True once after a damaged file was set aside; clears the flag.
-  static bool takeQuarantined() {
-    final taken = _quarantined;
-    _quarantined = false;
-    return taken;
-  }
-
   Future<T> _run<T>(
     Future<T> Function(File file) operation, {
     bool writing = false,
@@ -108,9 +100,11 @@ final class TestFlowStore implements TestFlowProgress {
   );
 
   Future<Map<String, Map<int, TestSectionResult>>> _loadAll(File file) async {
-    final loaded = await loadOrQuarantine(file, now, _parse, notify: false);
+    final loaded = await noted(
+      file,
+      loadOrQuarantine(file, now, _parse, notify: false),
+    );
     if (loaded.newerSchema) throw const NewerSchemaFile();
-    if (loaded.quarantined) _quarantined = true;
     return loaded.records;
   }
 

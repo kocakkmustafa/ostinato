@@ -203,11 +203,15 @@ void main() {
       testWidgets(id, (t) async {
         final dir = Directory.systemTemp.createTempSync('o2087a');
         addTearDown(() => dir.deleteSync(recursive: true));
+        final stores = ProgressExportStores(
+          null,
+          directoryProvider: () async => dir,
+        );
         Future<void> damageProgress() async => t.runAsync(() async {
           for (final name in ['v1_practice_progress', 'v1_test_flow']) {
             File('${dir.path}/$name.v1.json').writeAsStringSync('{');
           }
-          await ProgressExport.collect(null, directoryProvider: () async => dir);
+          await stores.read();
         });
         await pumpOverflowScreen(
           t,
@@ -215,6 +219,7 @@ void main() {
             body: SingleChildScrollView(
               child: ProgressExportCard(
                 collect: (_) async => throw const NewerSchemaFile(),
+                storesFor: (_) => stores,
               ),
             ),
           ),

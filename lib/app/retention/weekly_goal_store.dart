@@ -7,7 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
 import '../practice/loop/practice_progress_store.dart'
-    show NewerSchemaFile, isNewerSchema, loadOrQuarantine;
+    show NewerSchemaFile, V1ProgressFileState, isNewerSchema, loadOrQuarantine;
 import 'weekly_goal.dart';
 
 /// The seam the measured practice loop (F2.2–F2.5) calls when a session
@@ -67,9 +67,11 @@ final class WeeklyGoalData {
 /// deleted with the local account directory.
 ///
 /// O2-087: a damaged file is set aside (`.corrupt-<date>`) like the course
-/// files and the goal starts again; a NEWER app's file is never written: every
-/// operation throws, as before.
-final class WeeklyGoalStore implements PracticeSessionRecorder {
+/// files and the goal starts again, told once ([takeSetAside]); a NEWER app's
+/// file is never written: every operation throws, as before.
+final class WeeklyGoalStore
+    with V1ProgressFileState
+    implements PracticeSessionRecorder {
   WeeklyGoalStore({
     this.accountUserId,
     this.directoryProvider,
@@ -124,11 +126,9 @@ final class WeeklyGoalStore implements PracticeSessionRecorder {
   }
 
   Future<WeeklyGoalData> _read(File file) async {
-    final loaded = await loadOrQuarantine(
+    final loaded = await noted(
       file,
-      () => _clock().utc,
-      _parse,
-      notify: false,
+      loadOrQuarantine(file, () => _clock().utc, _parse, notify: false),
     );
     if (loaded.newerSchema) {
       throw const FormatException('Unsupported weekly goal schema');

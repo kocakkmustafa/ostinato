@@ -4,6 +4,45 @@ import 'dart:io';
 import 'practice/loop/practice_progress_store.dart';
 import 'test_flow/test_flow_store.dart';
 
+/// The three stores a [ProgressExport] of one account is read from. The caller
+/// keeps them to ask what the reads found (`V1ProgressFileState`).
+final class ProgressExportStores {
+  ProgressExportStores(
+    String? accountUserId, {
+    Future<Directory> Function()? directoryProvider,
+    DateTime Function()? now,
+  }) : practice = V1PracticeProgressStore(
+         accountUserId: accountUserId,
+         directoryProvider: directoryProvider,
+         now: now,
+       ),
+       checks = V1LessonCheckStore(
+         accountUserId: accountUserId,
+         directoryProvider: directoryProvider,
+         now: now,
+       ),
+       testParts = TestFlowStore(
+         accountUserId: accountUserId,
+         directoryProvider: directoryProvider,
+         now: now,
+       ),
+       _now = now ?? DateTime.now;
+
+  final V1PracticeProgressStore practice;
+  final V1LessonCheckStore checks;
+  final TestFlowStore testParts;
+  final DateTime Function() _now;
+
+  /// A newer app's file throws [NewerSchemaFile]: a copy without it would
+  /// wrongly read as "no progress".
+  Future<ProgressExport> read() async => ProgressExport(
+    createdAt: _now(),
+    practice: await practice.loadForExport(),
+    checks: await checks.loadForExport(),
+    testParts: await testParts.loadAll(),
+  );
+}
+
 /// O2-087: the learner's own copy of their lesson progress as readable,
 /// versioned JSON. It only reads the existing stores; it is not a store and
 /// writes no file.
@@ -57,30 +96,16 @@ final class ProgressExport {
   bool get isEmpty => practice.isEmpty && checks.isEmpty && testParts.isEmpty;
 
   /// Reads the progress of [accountUserId] (null = this device's local
-  /// account). A newer app's file throws [NewerSchemaFile]: a copy without it
-  /// would wrongly read as "no progress".
+  /// account); see [ProgressExportStores.read].
   static Future<ProgressExport> collect(
     String? accountUserId, {
     Future<Directory> Function()? directoryProvider,
     DateTime Function()? now,
-  }) async => ProgressExport(
-    createdAt: (now ?? DateTime.now)(),
-    practice: await V1PracticeProgressStore(
-      accountUserId: accountUserId,
-      directoryProvider: directoryProvider,
-      now: now,
-    ).loadForExport(),
-    checks: await V1LessonCheckStore(
-      accountUserId: accountUserId,
-      directoryProvider: directoryProvider,
-      now: now,
-    ).loadForExport(),
-    testParts: await TestFlowStore(
-      accountUserId: accountUserId,
-      directoryProvider: directoryProvider,
-      now: now,
-    ).loadAll(),
-  );
+  }) => ProgressExportStores(
+    accountUserId,
+    directoryProvider: directoryProvider,
+    now: now,
+  ).read();
 
   /// One record per line, so the text stays readable and small enough for the
   /// clipboard.

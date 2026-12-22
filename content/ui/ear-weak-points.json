@@ -25,6 +25,16 @@
       "id": "actionLabel",
       "en": "Practise again: {v0}",
       "tr": "Yeniden çalış: {v0}"
+    },
+    {
+      "id": "listNewerVersion",
+      "en": "Your list of tricky ear exercises was written by a newer version of the app. This version does not show it and does not add new results to it. The list is separate from your lesson progress.",
+      "tr": "Zorlandığın kulak alıştırmalarının listesi uygulamanın daha yeni bir sürümü tarafından yazılmış. Bu sürüm listeyi göstermiyor ve yeni sonuçlarını listeye eklemiyor. Bu liste ders ilerlemenden ayrıdır."
+    },
+    {
+      "id": "listDamaged",
+      "en": "Your list of tricky ear exercises could not be read, so it starts again. The damaged file stays on this device. The list is separate from your lesson progress.",
+      "tr": "Zorlandığın kulak alıştırmalarının listesi okunamadı, bu yüzden baştan başlıyor. Hasarlı dosya bu cihazda kalır. Bu liste ders ilerlemenden ayrıdır."
     }
   ]
 }

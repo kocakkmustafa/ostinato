@@ -6,7 +6,12 @@ import 'package:path_provider/path_provider.dart';
 import '../account_data_directory.dart';
 import '../account_data_operations.dart';
 import '../practice/loop/practice_progress_store.dart'
-    show NewerSchemaFile, isNewerSchema, loadOrQuarantine;
+    show
+        LoadedProgress,
+        NewerSchemaFile,
+        V1ProgressFileState,
+        isNewerSchema,
+        loadOrQuarantine;
 import 'ear_review_schedule.dart';
 import 'ear_weak_points.dart';
 
@@ -21,7 +26,9 @@ import 'ear_weak_points.dart';
 /// Bozuk, okunamayan ya da bilinmeyen şemalı dosya uygulamayı ÇÖKERTMEZ: boş
 /// sayılır. O2-087: sonraki kayıt bozuk dosyayı `.corrupt-<tarih>` adıyla
 /// kenara koyup yeniden yazar; DAHA YENİ sürümün dosyasına hiç yazmaz.
-final class EarWeakPointsStore {
+/// O2-087-T2: ikisi de kulak kursunda bir cümleyle söylenir ([fileIsNewer],
+/// [fileIsDamaged], [takeSetAside]).
+final class EarWeakPointsStore with V1ProgressFileState {
   EarWeakPointsStore({this.directoryProvider, this.accountUserId, this.now})
     : _operations = AccountDataOperations(() async {
         final root =
@@ -40,6 +47,12 @@ final class EarWeakPointsStore {
   /// Testler için saat; null = `DateTime.now()`.
   final DateTime Function()? now;
   final AccountDataOperations _operations;
+
+  bool _damaged = false;
+
+  /// The last [load] found a damaged file still in its place: the list is
+  /// empty and the next result sets the file aside.
+  bool get fileIsDamaged => _damaged;
 
   DateTime _now() => (now ?? DateTime.now)().toUtc();
 
@@ -63,20 +76,39 @@ final class EarWeakPointsStore {
     _loadQuietly,
   ).catchError((Object _) => <String, List<EarDrillResult>>{});
 
-  Future<Map<String, List<EarDrillResult>>> _loadQuietly(File file) async {
+  Future<Map<String, List<EarDrillResult>>> _loadQuietly(File file) async =>
+      (await noted(file, _peek(file))).records;
+
+  /// Reads without moving or writing anything. A file that cannot be read at
+  /// all (I/O failure) is neither newer nor damaged.
+  Future<LoadedProgress<List<EarDrillResult>>> _peek(File file) async {
+    var records = <String, List<EarDrillResult>>{};
+    var newer = false;
+    _damaged = false;
     try {
-      if (!await file.exists()) return {};
-      return _parse(await file.readAsString(), _now());
+      if (await file.exists()) {
+        // Bytes first, as in [loadOrQuarantine]; an empty file is no damage.
+        final text = utf8.decode(await file.readAsBytes());
+        if (text.trim().isNotEmpty) records = _parse(text, _now());
+      }
+    } on NewerSchemaFile {
+      newer = true;
+    } on FileSystemException {
+      // Nothing to say: the next read may work.
+    } on _DatedAhead {
+      // Nor here: the device clock may only have been set back.
     } on Object {
-      return {};
+      _damaged = true;
     }
+    return (records: records, newerSchema: newer, quarantined: false);
   }
 
   static Map<String, List<EarDrillResult>> _parse(String text, DateTime now) {
     final latest = now.add(earClockSkewTolerance);
     final decoded = jsonDecode(text) as Map<String, Object?>;
-    if (isNewerSchema(decoded['schemaVersion'], 1))
+    if (isNewerSchema(decoded['schemaVersion'], 1)) {
       throw const NewerSchemaFile();
+    }
     if (decoded['schemaVersion'] != 1) {
       throw const FormatException('Unsupported ear weak points schema');
     }
@@ -93,7 +125,7 @@ final class EarWeakPointsStore {
       ];
       // Gelecek tarihli kayıt pencereyi kilitlerdi: dosya bozuk sayılır.
       if (result[lessonId]!.any((r) => r.at.isAfter(latest))) {
-        throw const FormatException('Ear result dated in the future');
+        throw const _DatedAhead();
       }
     }
     return result;
@@ -114,11 +146,14 @@ final class EarWeakPointsStore {
     if (firstTries <= 0 || matched < 0 || matched > firstTries) return false;
     try {
       return await _run((file) async {
-        final loaded = await loadOrQuarantine(
+        final loaded = await noted(
           file,
-          now,
-          (text) => _parse(text, _now()),
-          notify: false,
+          loadOrQuarantine(
+            file,
+            now,
+            (text) => _parse(text, _now()),
+            notify: false,
+          ),
         );
         if (loaded.newerSchema) return false;
         final all = loaded.records;
@@ -169,4 +204,9 @@ final class EarWeakPointsStore {
     if (scheduler == null) return points;
     return rankByRecall(points, byLesson, scheduler, _now());
   }
+}
+
+/// A readable file with a result from after "now".
+final class _DatedAhead extends FormatException {
+  const _DatedAhead() : super('Ear result dated in the future');
 }

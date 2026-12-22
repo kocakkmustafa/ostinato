@@ -467,7 +467,8 @@ void main() {
     // O2-092-T3: three reader lines and one ear adaptation sentence, one old ear sentence pruned: 11811 + 4 - 1 = 11814.
     // O2-092-T3 (2nd commit): the reset question names the passed test parts, one pair replaced: 11814 + 1 - 1 = 11814.
     // O2-093 part b: seven guitar pairs (Giuliani 5, Carulli 1, Scarborough Fair 1) replaced one for one: 11814 + 7 - 7 = 11814.
-    expect(appMessageIds, hasLength(11814));
+    // O2-087-T2 adds 3 (ear list newer / damaged, weekly goal damaged): 11814 + 3 = 11817.
+    expect(appMessageIds, hasLength(11817));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

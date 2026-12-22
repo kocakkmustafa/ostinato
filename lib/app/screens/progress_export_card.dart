@@ -8,7 +8,6 @@ import '../design/ostinato_tokens.dart';
 import '../practice/loop/practice_progress_store.dart';
 import '../progress_export.dart';
 import '../test_flow/test_flow_copy.dart';
-import '../test_flow/test_flow_store.dart';
 import '../ui_copy.dart';
 import 'settings_copy.dart';
 
@@ -16,16 +15,20 @@ import 'settings_copy.dart';
 /// the clipboard, only when they press the button. The app writes no file and
 /// sends nothing.
 class ProgressExportCard extends StatelessWidget {
-  const ProgressExportCard({super.key, this.collect});
+  const ProgressExportCard({super.key, this.collect, this.storesFor});
 
   /// Tests replace it; the app reads this device's stores.
   final Future<ProgressExport> Function(String? accountUserId)? collect;
 
+  /// Tests replace it with stores on a temporary directory.
+  final ProgressExportStores Function(String? accountUserId)? storesFor;
+
   Future<void> _copy(BuildContext context) async {
     final accountUserId = AccountScope.maybeOf(context)?.currentUserId;
+    final stores = (storesFor ?? ProgressExportStores.new)(accountUserId);
     List<UiCopy> lines;
     try {
-      final export = await (collect ?? ProgressExport.collect)(accountUserId);
+      final export = await (collect?.call(accountUserId) ?? stores.read());
       if (export.isEmpty) {
         lines = [SettingsCopy.progressCopyNothing];
       } else {
@@ -43,15 +46,19 @@ class ProgressExportCard extends StatelessWidget {
     } on Object {
       lines = [SettingsCopy.progressCopyFailed];
     }
-    // The one-shot flags below are only taken when they can be shown.
+    // The one-shot events below are only taken when they can be shown.
     if (!context.mounted) return;
-    // A damaged file was set aside while reading: say what is missing.
-    lines = [
-      ...lines,
-      if (V1ProgressQuarantineNotice.takePending())
-        SettingsCopy.progressQuarantined,
-      if (TestFlowStore.takeQuarantined()) TestFlowCopy.partsQuarantined,
-    ];
+    if (AccountScope.maybeOf(context)?.currentUserId == accountUserId) {
+      // A damaged file was set aside while reading: say what is missing. Both
+      // course files are asked, so that neither is told a second time.
+      final practice = stores.practice.takeSetAside();
+      final checks = stores.checks.takeSetAside();
+      lines = [
+        ...lines,
+        if (practice || checks) SettingsCopy.progressQuarantined,
+        if (stores.testParts.takeSetAside()) TestFlowCopy.partsQuarantined,
+      ];
+    }
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(
       SnackBar(
         duration: Duration(seconds: lines.length > 1 ? 10 : 4),

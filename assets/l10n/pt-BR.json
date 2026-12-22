@@ -2284,6 +2284,9 @@
 "cc62f104a105b87a":"Copiar progresso",
 "162f0b048402f658":"Progresso copiado. Cole onde quiser guardar.",
 "e4065c4c279201ee":"Não há progresso salvo nas lições para copiar.",
-"33aa8683734f39bd":"Não foi possível copiar o progresso. Tente novamente."
+"33aa8683734f39bd":"Não foi possível copiar o progresso. Tente novamente.",
+"299e189ec2b5364d":"Sua lista de exercícios de ouvido difíceis foi gravada por uma versão mais nova do app. Esta versão não a mostra e não acrescenta resultados novos a ela. A lista é separada do seu progresso nas lições.",
+"d8045a700277bec5":"Não foi possível ler a sua lista de exercícios de ouvido difíceis, então ela recomeça do zero. O arquivo danificado fica neste aparelho. A lista é separada do seu progresso nas lições.",
+"b97f87ce3c5c40da":"Não foi possível ler o registro da sua meta semanal, então a meta e a sequência recomeçam do zero. O arquivo danificado fica neste aparelho."
 }
 }
