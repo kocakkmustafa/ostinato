@@ -11,7 +11,16 @@ final class TorsoView {
     required this.hipX,
     required this.hipY,
     required this.length,
+    this.hipLineDeg,
   });
+
+  /// A person clearly in view, for the scripted sources.
+  static const TorsoView clear = TorsoView(
+    minVisibility: 0.95,
+    hipX: 0.9,
+    hipY: 0.7,
+    length: 0.4,
+  );
 
   /// The least visible of both shoulders and both hips, 0..1.
   final double minVisibility;
@@ -22,6 +31,10 @@ final class TorsoView {
 
   /// From between the hips to between the shoulders.
   final double length;
+
+  /// The slope of the line between the hips, -90..90; null when they are too
+  /// close together in the picture (seen from the side).
+  final double? hipLineDeg;
 }
 
 /// Bir karede ölçülen postür — kaynak (kamera / fixture / sahte) ne olursa
@@ -128,6 +141,7 @@ final class FakePoseSource implements PoseSource {
     _controller.add(PoseFrame(
       tUs: _tick * stepUs, // saat SARMAZ
       trunkTiltDeg: script[_i],
+      torso: script[_i] == null ? null : TorsoView.clear,
     ));
     _i++;
     _tick++;

@@ -5,8 +5,8 @@ import '../../ui_copy.dart';
 abstract final class CameraLessonCopy {
   static const UiCopy section = ('Camera hint', 'Kamera ipucu');
   static const UiCopy intro = (
-    'While you hold the position, the camera can give a hint about how far your upper body leans. It gives no score. The image is processed on this device.',
-    'Konumu korurken kamera, gövdenin ne kadar eğildiğine dair ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir.',
+    'While you hold the position, the camera can give a hint when you lean away from how you first sat. It gives no score. The image is processed on this device.',
+    'Konumu korurken kamera, ilk oturuşuna göre eğildiğinde ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir.',
   );
   static const UiCopy start = ('Start with the camera', 'Kamerayla başla');
   static const UiCopy bannerHint = (
@@ -19,8 +19,8 @@ abstract final class CameraLessonCopy {
   );
   static const UiCopy starting = ('Opening the camera…', 'Kamera açılıyor…');
   static const UiCopy notVisible = (
-    'The camera can’t see you. Both shoulders and both hips need to be in view.',
-    'Kamera seni göremiyor. İki omzun ve iki kalçan görüntüde olmalı.',
+    'The camera can’t see you clearly. Both shoulders and both hips need to be in view, in good light.',
+    'Kamera seni net göremiyor. İki omzun ve iki kalçan iyi ışıkta görüntüde olmalı.',
   );
   static const UiCopy watching = (
     'Camera on · no hint so far',
@@ -43,6 +43,12 @@ abstract final class CameraLessonCopy {
   static const UiCopy quietAfterHint = (
     'Camera on · quiet again after the hint',
     'Kamera açık · ipucundan sonra yine sessiz',
+  );
+
+  /// The review after the hold: no verdict, no share, no other people.
+  static const UiCopy reviewOwn = (
+    'The camera only watched for a lean away from how you first sat. It gives no score. Tick the checklist yourself.',
+    'Kamera yalnız ilk oturuşuna göre eğilip eğilmediğine baktı. Puan vermez. Kontrol listesini kendin işaretle.',
   );
   static const UiCopy timeLeft = ('{v0} s left', '{v0} sn kaldı');
   static const UiCopy timeUp = (
@@ -135,6 +141,7 @@ abstract final class CameraLessonCopy {
     takingReference,
     hintSitUp,
     quietAfterHint,
+    reviewOwn,
     timeLeft,
     timeUp,
     denied,

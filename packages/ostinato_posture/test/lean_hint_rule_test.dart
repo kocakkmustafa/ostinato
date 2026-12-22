@@ -17,6 +17,7 @@ final class _Run {
     double hipX = 0.9,
     double hipY = 0.7,
     double length = 0.4,
+    double? hipLine,
     int stepUs = 100000,
   }) {
     tUs += stepUs;
@@ -29,6 +30,7 @@ final class _Run {
           hipX: hipX,
           hipY: hipY,
           length: length,
+          hipLineDeg: hipLine,
         ),
       ),
     );
@@ -41,14 +43,18 @@ final class _Run {
     double hipX = 0.9,
     double hipY = 0.7,
     double length = 0.4,
+    double? hipLine,
+    int fps = 10,
   }) => [
-    for (var i = 0; i < (seconds * 10).round(); i++)
+    for (var i = 0; i < (seconds * fps).round(); i++)
       frame(
         tilt,
         visibility: visibility,
         hipX: hipX,
         hipY: hipY,
         length: length,
+        hipLine: hipLine,
+        stepUs: 1000000 ~/ fps,
       ),
   ];
 
@@ -109,9 +115,9 @@ void main() {
       expect(run.hold(4, 2.5, hipX: 1.2).toSet(), {LeanPhase.takingReference});
     });
 
-    test('a few frames over a long time are not enough', () {
+    test('frames too far apart never make one', () {
       final run = _Run();
-      for (var i = 0; i < 5; i++) {
+      for (var i = 0; i < 10; i++) {
         expect(run.frame(4, stepUs: 900000), LeanPhase.takingReference);
       }
       expect(run.rule.referenceDeg, isNull);
@@ -126,6 +132,24 @@ void main() {
         expect(run.frame(12 * side), LeanPhase.hint);
       });
     }
+
+    test('to the other side of the reference as well', () {
+      final run = _Run()..sit(2);
+      expect(run.hold(-9, 2.1).last, LeanPhase.hint);
+    });
+
+    test('as far to the other side as the reference itself: silent', () {
+      final run = _Run()..sit(5);
+      expect(run.hold(-7.9, 10).toSet(), {LeanPhase.watching});
+      expect(run.hold(-8.1, 2.1).last, LeanPhase.hint);
+    });
+
+    test('a slow phone, 3 frames a second, works the same', () {
+      final run = _Run();
+      run.hold(2, 4, fps: 3);
+      expect(run.rule.referenceDeg, 2);
+      expect(_hintStarts(run.hold(20, 3, fps: 3)), 1);
+    });
 
     test('9.9° never gives it', () {
       final run = _Run()..sit(2);
@@ -181,11 +205,28 @@ void main() {
   group('silence in doubt', () {
     test('no measurement: hidden, and the hint goes at once', () {
       final run = _Run()..sit(2);
-      run.hold(20, 3);
+      run.hold(20, 5);
       expect(run.frame(null), LeanPhase.hidden);
       expect(run.hold(20, 10).toSet(), {
         LeanPhase.quietAfterHint,
       }, reason: 'coming back leaning is not a second hint');
+    });
+
+    test('a hint that was only a flash may come once more, not twice', () {
+      final run = _Run()..sit(2);
+      run.hold(20, 2.1);
+      expect(run.frame(20, visibility: 0.79), LeanPhase.hidden);
+      expect(run.frame(20), LeanPhase.quietAfterHint);
+      expect(run.hold(20, 2.1).last, LeanPhase.hint);
+      expect(run.frame(null), LeanPhase.hidden);
+      expect(run.hold(20, 10).toSet(), {LeanPhase.quietAfterHint});
+    });
+
+    test('pause: silent, whatever the clock of the next frame says', () {
+      final run = _Run()..sit(2);
+      run.hold(20, 5);
+      expect(run.rule.pause(), LeanPhase.quietAfterHint);
+      expect(run.hold(20, 5).toSet(), {LeanPhase.quietAfterHint});
     });
 
     test('one torso point under 0.8 is hidden, whatever the angle', () {
@@ -229,6 +270,35 @@ void main() {
       expect(phases, isNot(contains(LeanPhase.hint)));
       expect(phases, contains(LeanPhase.takingReference));
       expect(run.rule.referenceDeg, 20);
+    });
+
+    test('the phone rolled in place: the line between the hips tells', () {
+      final run = _Run()..hold(2, 3.1, hipLine: 1);
+      expect(run.hold(14, 0.4, hipLine: 13).toSet(), {LeanPhase.watching});
+      expect(run.rule.moving, isTrue);
+      expect(run.hold(14, 10, hipLine: 13), isNot(contains(LeanPhase.hint)));
+      expect(run.rule.referenceDeg, 14);
+      expect(run.rule.moving, isFalse);
+    });
+
+    test('a lean leaves the hips where they are, also near 90°', () {
+      final run = _Run()..hold(2, 3.1, hipLine: 89);
+      expect(run.hold(14, 2.1, hipLine: -88).last, LeanPhase.hint);
+    });
+
+    test('the limits of a move', () {
+      for (final (hipX, length, moved) in [
+        (0.959, 0.4, false),
+        (0.961, 0.4, true),
+        (0.9, 0.499, false),
+        (0.9, 0.501, true),
+        (0.9, 0.321, false),
+        (0.9, 0.319, true),
+      ]) {
+        final run = _Run()..sit(2);
+        run.frame(2, hipX: hipX, length: length);
+        expect(run.rule.moving, moved, reason: '$hipX $length');
+      }
     });
 
     test('someone much bigger or smaller: no hint, a new reference', () {

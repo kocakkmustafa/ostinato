@@ -7,7 +7,8 @@ import 'pose_source.dart';
 /// TRIAL VALUES from the 2.0 roadmap (§4.5), not measured on real people, not
 /// teacher data and not a health measure. They stay trial values until real
 /// cuts of adults are labelled against an expert's reference (O2-077). The
-/// reference and "moved" limits are this rule's own choice, on the quiet side.
+/// reference, "moved" and "worse" limits are this rule's own choice, on the
+/// quiet side.
 abstract final class LeanHintLimits {
   /// All four torso points must be at least this visible.
   static const double minVisibility = 0.8;
@@ -17,20 +18,28 @@ abstract final class LeanHintLimits {
   static const double hintDeg = 10;
   static const int hintAfterUs = 2 * 1000 * 1000;
 
+  /// And this much further from upright than the reference itself.
+  static const double worseDeg = 3;
+
   /// The learner has to come back under this before a second hint.
   static const double rearmDeg = 6;
+
+  /// A hint that doubt took away sooner than this was hardly readable: it may
+  /// come once more.
+  static const int readableUs = 2 * 1000 * 1000;
 
   /// Frames further apart than this do not count as "without a break".
   static const int maxFrameGapUs = 500 * 1000;
 
-  /// The reference: this long, this steady, at least this many frames.
+  /// The reference: this long, this steady.
   static const int referenceUs = 3 * 1000 * 1000;
   static const double referenceSpreadDeg = 5;
-  static const int referenceMinFrames = 6;
 
-  /// Hips this far (in torso lengths) from where they were, or a torso this
-  /// much longer or shorter: the phone moved, or it is someone else.
+  /// Hips this far (in torso lengths) from where they were, a line between the
+  /// hips turned this much, or a torso this much longer or shorter: the phone
+  /// moved, or it is someone else.
   static const double movedHips = 0.15;
+  static const double movedHipLineDeg = 8;
   static const double movedScale = 1.25;
 
   /// A move that lasts this long drops the reference.
@@ -61,9 +70,13 @@ enum LeanPhase {
 /// In doubt it says nothing: a torso that is not clearly in view, a gap in the
 /// frames, a phone that moved or a person who changed never gives a hint.
 ///
+/// After a move there is a new reference, so a further lean from THAT position
+/// may give a hint although the learner was never back at the first one.
+///
 /// Named limits: the pose model reports one person, so a second person in the
-/// picture is not seen as such; and a phone that only rolls around the
-/// learner's hips looks like a lean.
+/// picture is not seen as such. A phone that rolls 10° or more in place is
+/// told from a lean by the line between the hips; seen from the side that line
+/// is too short to read, and such a roll can still look like a lean.
 final class LeanHintRule {
   final List<({int tUs, double tilt, TorsoView torso})> _taking = [];
   ({double tilt, TorsoView torso})? _reference;
@@ -74,9 +87,22 @@ final class LeanHintRule {
   bool _armed = true;
   bool _showing = false;
   bool _given = false;
+  bool _moving = false;
+  bool _retried = false;
+  int _shownSinceUs = 0;
+  int _lastClearUs = 0;
 
   /// The reference tilt in degrees, or null while there is none.
   double? get referenceDeg => _reference?.tilt;
+
+  /// The last frame did not fit the reference (phone or person moved).
+  bool get moving => _moving;
+
+  /// No frames came for a while: silence, whatever their clock says later.
+  LeanPhase pause() {
+    _breakOff();
+    return _silent;
+  }
 
   /// The camera was interrupted: silence and a new reference.
   void restart() {
@@ -86,10 +112,12 @@ final class LeanHintRule {
     _movedSinceUs = null;
     // The new reference is the learner's position by then: nothing to repeat.
     _armed = true;
+    _retried = false;
     _quiet();
   }
 
   LeanPhase add(PoseFrame frame) {
+    _moving = false;
     final last = _lastUs;
     _lastUs = frame.tUs;
     if (last != null &&
@@ -113,7 +141,8 @@ final class LeanHintRule {
     if (reference == null) return _take(frame.tUs, tilt, torso);
 
     if (_moved(reference.torso, torso)) {
-      _quiet();
+      _moving = true;
+      _doubt();
       final since = _movedSinceUs ??= frame.tUs;
       if (frame.tUs - since < LeanHintLimits.movedAfterUs) return _silent;
       restart();
@@ -123,12 +152,19 @@ final class LeanHintRule {
     _movedSinceUs = null;
 
     final away = (tilt - reference.tilt).abs();
-    // Only away from upright: sitting up straighter than at the start is no
-    // reason for "sit up".
-    final worse = tilt.abs() > reference.tilt.abs();
-    if (away < LeanHintLimits.rearmDeg) _armed = true;
+    // Only away from upright: sitting up straighter than at the start, or as
+    // far to the other side, is no reason for "sit up".
+    final worse =
+        tilt.abs() > reference.tilt.abs() + LeanHintLimits.worseDeg;
+    if (away < LeanHintLimits.rearmDeg) {
+      _armed = true;
+      _retried = false;
+    }
     if (_showing) {
-      if (worse && away >= LeanHintLimits.rearmDeg) return LeanPhase.hint;
+      if (worse && away >= LeanHintLimits.rearmDeg) {
+        _lastClearUs = frame.tUs;
+        return LeanPhase.hint;
+      }
       _quiet();
       return _silent;
     }
@@ -143,6 +179,7 @@ final class LeanHintRule {
     _armed = false;
     _given = true;
     _showing = true;
+    _shownSinceUs = _lastClearUs = frame.tUs;
     return LeanPhase.hint;
   }
 
@@ -154,9 +191,21 @@ final class LeanHintRule {
     _leanSinceUs = null;
   }
 
+  /// Silence because of doubt, not because the learner sat up. A hint that was
+  /// only a flash may come once more, after a new lasting lean.
+  void _doubt() {
+    if (_showing &&
+        !_retried &&
+        _lastClearUs - _shownSinceUs < LeanHintLimits.readableUs) {
+      _armed = true;
+      _retried = true;
+    }
+    _quiet();
+  }
+
   /// Not continuous any more: the running lean, move and reference start over.
   void _breakOff() {
-    _quiet();
+    _doubt();
     _movedSinceUs = null;
     _taking.clear();
   }
@@ -169,10 +218,10 @@ final class LeanHintRule {
     while (_spread() > LeanHintLimits.referenceSpreadDeg) {
       _taking.removeAt(0);
     }
-    if (_taking.length < LeanHintLimits.referenceMinFrames ||
-        tUs - _taking.first.tUs < LeanHintLimits.referenceUs) {
+    if (tUs - _taking.first.tUs < LeanHintLimits.referenceUs) {
       return LeanPhase.takingReference;
     }
+    final lined = _taking.every((f) => f.torso.hipLineDeg != null);
     _reference = (
       tilt: _median((f) => f.tilt),
       torso: TorsoView(
@@ -180,6 +229,7 @@ final class LeanHintRule {
         hipX: _median((f) => f.torso.hipX),
         hipY: _median((f) => f.torso.hipY),
         length: _median((f) => f.torso.length),
+        hipLineDeg: lined ? _median((f) => f.torso.hipLineDeg!) : null,
       ),
     );
     _taking.clear();
@@ -207,6 +257,15 @@ final class LeanHintRule {
     final dx = to.hipX - from.hipX;
     final dy = to.hipY - from.hipY;
     final scale = to.length / from.length;
+    final before = from.hipLineDeg;
+    final now = to.hipLineDeg;
+    if (before != null && now != null) {
+      // A line has no direction: 89° and -89° are 2° apart.
+      final turned = (now - before).abs();
+      if (math.min(turned, 180 - turned) > LeanHintLimits.movedHipLineDeg) {
+        return true;
+      }
+    }
     // Written so that a value that is not a number counts as moved.
     return !(math.sqrt(dx * dx + dy * dy) <=
             LeanHintLimits.movedHips * from.length &&

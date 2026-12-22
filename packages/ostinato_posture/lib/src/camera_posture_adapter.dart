@@ -75,11 +75,17 @@ final class CameraPostureAdapter {
     final double hipY = (lh.y + rh.y) / 2;
     final double dx = (ls.x + rs.x) / 2 - hipX;
     final double dy = (ls.y + rs.y) / 2 - hipY;
+    final double length = math.sqrt(dx * dx + dy * dy);
+    final double hx = lh.x - rh.x;
+    final double hy = lh.y - rh.y;
+    final bool lineReadable =
+        hx != 0 && math.sqrt(hx * hx + hy * hy) >= 0.25 * length;
     return TorsoView(
       minVisibility: core.LmRegion.torso.map(iso.visibility).reduce(math.min),
       hipX: hipX,
       hipY: hipY,
-      length: math.sqrt(dx * dx + dy * dy),
+      length: length,
+      hipLineDeg: lineReadable ? math.atan(hy / hx) * 180 / math.pi : null,
     );
   }
 

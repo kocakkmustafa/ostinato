@@ -162,4 +162,30 @@ void main() {
     expect(v.hipY, closeTo(0.7, 1e-9));
     expect(v.length, closeTo(0.4, 1e-9));
   });
+
+  test('torsoView: the hip line turns with the picture, from the side none',
+      () {
+    TorsoView view(core.PoseLandmark left, core.PoseLandmark right) =>
+        CameraPostureAdapter().torsoView(
+          _frame(<int, core.PoseLandmark>{
+            core.Lm.leftShoulder: const core.PoseLandmark(0.45, 0.3, 0, 0.9),
+            core.Lm.rightShoulder: const core.PoseLandmark(0.55, 0.3, 0, 0.9),
+            core.Lm.leftHip: left,
+            core.Lm.rightHip: right,
+          }),
+          _size,
+        );
+    const core.PoseLandmark a = core.PoseLandmark(0.45, 0.7, 0, 0.9);
+    const core.PoseLandmark b = core.PoseLandmark(0.55, 0.7, 0, 0.9);
+    // 0.1 of the width is 0.1778 frame heights: 0.0314 down is 10°.
+    const core.PoseLandmark low = core.PoseLandmark(0.55, 0.73135, 0, 0.9);
+    expect(view(a, b).hipLineDeg, closeTo(0, 1e-9));
+    expect(view(a, low).hipLineDeg, closeTo(10, 0.01));
+    expect(view(low, a).hipLineDeg, closeTo(10, 0.01), reason: 'no direction');
+    expect(
+      view(a, const core.PoseLandmark(0.46, 0.7, 0, 0.9)).hipLineDeg,
+      isNull,
+    );
+    expect(view(a, a).hipLineDeg, isNull);
+  });
 }

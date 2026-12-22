@@ -7,9 +7,9 @@
       "tr": "Kamera ipucu"
     },
     {
-      "id": "Selama kamu menahan posisi, kamera bisa memberi petunjuk seberapa jauh tubuh bagian atasmu condong. Kamera tidak memberi nilai. Gambar diproses di perangkat ini.",
-      "en": "While you hold the position, the camera can give a hint about how far your upper body leans. It gives no score. The image is processed on this device.",
-      "tr": "Konumu korurken kamera, gövdenin ne kadar eğildiğine dair ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir."
+      "id": "Selama kamu menahan posisi, kamera bisa memberi petunjuk saat tubuhmu condong dari posisi dudukmu yang pertama. Kamera tidak memberi nilai. Gambar diproses di perangkat ini.",
+      "en": "While you hold the position, the camera can give a hint when you lean away from how you first sat. It gives no score. The image is processed on this device.",
+      "tr": "Konumu korurken kamera, ilk oturuşuna göre eğildiğinde ipucu verebilir. Puan vermez. Görüntü bu cihazda işlenir."
     },
     {
       "id": "Mulai dengan kamera",
@@ -32,9 +32,9 @@
       "tr": "Kamera açılıyor…"
     },
     {
-      "id": "Kamera tidak bisa melihatmu. Kedua bahu dan kedua pinggulmu perlu terlihat.",
-      "en": "The camera can’t see you. Both shoulders and both hips need to be in view.",
-      "tr": "Kamera seni göremiyor. İki omzun ve iki kalçan görüntüde olmalı."
+      "id": "Kamera tidak bisa melihatmu dengan jelas. Kedua bahu dan kedua pinggulmu perlu terlihat, dengan cahaya yang cukup.",
+      "en": "The camera can’t see you clearly. Both shoulders and both hips need to be in view, in good light.",
+      "tr": "Kamera seni net göremiyor. İki omzun ve iki kalçan iyi ışıkta görüntüde olmalı."
     },
     {
       "id": "Kamera aktif · belum ada petunjuk",
@@ -55,6 +55,11 @@
       "id": "Kamera aktif · kembali diam setelah petunjuk",
       "en": "Camera on · quiet again after the hint",
       "tr": "Kamera açık · ipucundan sonra yine sessiz"
+    },
+    {
+      "id": "Kamera hanya memperhatikan apakah tubuhmu condong dari posisi dudukmu yang pertama. Kamera tidak memberi nilai. Centang daftar periksa sendiri.",
+      "en": "The camera only watched for a lean away from how you first sat. It gives no score. Tick the checklist yourself.",
+      "tr": "Kamera yalnız ilk oturuşuna göre eğilip eğilmediğine baktı. Puan vermez. Kontrol listesini kendin işaretle."
     },
     {
       "id": "Sisa {v0} dtk",

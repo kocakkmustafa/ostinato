@@ -384,7 +384,7 @@ void main() {
         ..hold(20, 2);
       await tester.pump();
       expect(hint, findsNothing);
-      source.push(20);
+      source.hold(20, 2.1);
       await tester.pump();
       expect(hint, findsOneWidget);
       expect(find.text(CameraLessonCopy.hintSitUp.$1), findsOneWidget);
@@ -506,9 +506,13 @@ void main() {
       final source = _ScriptSource();
       await tester.pumpWidget(hold(source, seconds: 3, dir: dir));
       await tester.pumpAndSettle();
-      source.push(4);
+      // The own position, and a lean one frame short of the hint.
+      source
+        ..hold(4, 3.1)
+        ..hold(25, 2);
       await tester.pump();
       expect(find.text('3 s left'), findsOneWidget);
+      expect(hint, findsNothing);
       await tester.pump(const Duration(seconds: 1));
       expect(find.text('2 s left'), findsOneWidget);
       await tester.pump(const Duration(seconds: 2));
@@ -536,6 +540,11 @@ void main() {
         '${dir.path}/sessions.jsonl',
       ).readAsLinesSync().where((l) => l.trim().isNotEmpty);
       expect(lines, hasLength(1));
+      expect(lines.single, contains('"sampleCount":51'));
+      // The review speaks of the own position, not of the teachers' band.
+      expect(find.text(CameraLessonCopy.reviewOwn.$1), findsOneWidget);
+      expect(find.byKey(const Key('review-verdict')), findsNothing);
+      expect(find.textContaining('band'), findsNothing);
     });
 
     testWidgets('leaving mid-hold stops the camera', (tester) async {

@@ -112,11 +112,11 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
       final source = _source;
       if (source is CameraPoseSource && !source.canObserveFrames) return;
       final phase = _rule.add(f);
-      // What the rule does not see clearly is not counted either.
+      // What is not clearly in view, or moved, is not counted either.
       final s = phase == LeanPhase.hidden
           ? const NoPersonVisible()
           : _evaluator!.evaluate(f);
-      if (s is Measuring) {
+      if (s is Measuring && !_rule.moving) {
         _sampleCount++;
         if (!s.inBand) _outCount++;
         _hist.add(s.trunkTiltDeg);
@@ -136,10 +136,9 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
     if (!mounted) return;
     setState(() {
       _left = (_left - 1).clamp(0, widget.holdSeconds);
-      // No picture for a second: the hint may no longer be true. The rule
-      // sees the gap itself when frames come back.
+      // No picture for a second: the hint may no longer be true.
       if (!_frameSinceTick && _phase == LeanPhase.hint) {
-        _phase = LeanPhase.quietAfterHint;
+        _phase = _rule.pause();
       }
       _frameSinceTick = false;
     });
@@ -156,6 +155,7 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
           sampleCount: _sampleCount,
           outCount: _outCount,
           history: List<double>.of(_hist),
+          ownReference: true,
         ),
       );
     }
