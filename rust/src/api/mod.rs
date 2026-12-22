@@ -2,6 +2,9 @@
 //! rastgelelik yok (Rust Planı §4.2: gizlilik manifestosu ve "ham ses
 //! cihazdan çıkmaz" garantisi için Rust'ı saf hesapta tut). Örnek ve hata
 //! deneyi işlevleri `rust/probe` içindedir, uygulamaya girmez (YENİ-40).
+//!
+//! Bütün işlevler Dart'ta eşzamanlıdır (`default_dart_async: false`). `#[frb(sync)]`
+//! YAZMA: o işaretli işlevin satırları kapsama ölçümünde görünmez.
 #![forbid(unsafe_code)]
 
 /// Bir kartın değerlendirme geçmişinden bir adım (OST-080 dilim 2).
@@ -32,7 +35,6 @@ pub struct SrsSchedule {
 /// # Errors
 /// Boş liste, geçersiz not (1–4 dışı), NaN/negatif gün ya da geçersiz hedef
 /// oranı için açıklayıcı bir ileti döner.
-#[flutter_rust_bridge::frb(sync)]
 pub fn srs_schedule(
     reviews: Vec<SrsReview>,
     days_since_last: f64,
@@ -189,7 +191,6 @@ pub struct ProgressError {
 ///
 /// # Errors
 /// Tek bir kayıt bile yeni biçimdeyse ya da bozuksa hiçbir şey birleşmez.
-#[flutter_rust_bridge::frb(sync)]
 pub fn merge_progress(
     mine: ProgressLedger,
     theirs: ProgressLedger,
@@ -202,7 +203,6 @@ pub fn merge_progress(
 ///
 /// # Errors
 /// Bozuk ya da daha yeni biçimli kayıt.
-#[flutter_rust_bridge::frb(sync)]
 pub fn delete_progress(
     record: ProgressRecord,
     at: i64,
@@ -216,7 +216,6 @@ pub fn delete_progress(
 ///
 /// # Errors
 /// Bozuk ya da daha yeni biçimli kayıt.
-#[flutter_rust_bridge::frb(sync)]
 pub fn restart_progress(
     record: ProgressRecord,
     at: i64,
