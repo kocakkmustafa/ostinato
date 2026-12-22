@@ -2303,6 +2303,7 @@
 "ffee79e612d606ab":"Quando a linha indica uma execução, “Ouvidas” e “Precisão” são dessa execução. Das execuções em que você passou, aparece a mais rápida. Outra execução pode ter tido valores mais altos, por isso um número aqui pode ser menor do que antes.",
 "25b53308a065d182":"Os valores máximos podem vir de execuções diferentes. Se você tocar uma execução completa sem repetição e sem espera, só essa execução aparece aqui no lugar deles.",
 "8f4e878cb30b5d5e":"Este mês e ano de nascimento não correspondem a esta solicitação. Verifique os dados.",
-"1124bbc9a3e4b553":"De Colores"
+"1124bbc9a3e4b553":"De Colores",
+"478e326802e86423":"Só para pessoas de 18 anos ou mais que entraram na conta. Ao sair ou trocar de conta, a opção é desativada. A Yula Lab pode repassar o relatório a um serviço de relatórios de erros, sem o código aleatório."
 }
 }
