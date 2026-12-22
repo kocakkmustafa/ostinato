@@ -11828,6 +11828,14 @@
 "b99ef11d704969aa":"Tab sayısı",
 "270070c9147dd460":"Nota adı",
 "d0fbe252c4bbaaa5":"Doğru üyelik seçeneklerini gösterebilmemiz için önce doğum ay ve yılını girmen gerekiyor.",
-"d630199ad147955a":"Doğum ay ve yılını gir"
+"d630199ad147955a":"Doğum ay ve yılını gir",
+"f1f02203c4363511":"Kayıtlı ilerlemeni görmek için uygulamayı güncelle.",
+"a9efaaa53bc6a72f":"Kayıtlı test bölümlerin okunamadı, bu yüzden testlerin ilk bölümden başlıyor. Hasarlı dosya bu cihazda kalır.",
+"afb3bfd00b7a240c":"İlerlemeni kopyala",
+"bcfd367a0616d6ce":"Ders sonuçlarını, öz denetimlerini ve test bölümlerini okunabilir metin (JSON) olarak kopyalar. Saklamak istediğin yere yapıştır. Kopyada e-posta adresi, satın alma bilgisi veya ses kaydı yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez.",
+"cc62f104a105b87a":"İlerlemeyi kopyala",
+"162f0b048402f658":"İlerleme kopyalandı. Saklamak istediğin yere yapıştır.",
+"e4065c4c279201ee":"Kopyalanacak kayıtlı ders ilerlemesi yok.",
+"33aa8683734f39bd":"İlerleme kopyalanamadı. Tekrar dene."
 }
 }

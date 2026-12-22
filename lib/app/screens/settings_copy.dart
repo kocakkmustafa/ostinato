@@ -72,6 +72,49 @@ abstract final class SettingsCopy {
     'Kayıtlı ilerlemen uygulamanın daha yeni bir sürümü tarafından yazılmış; bu sürüm onu göstermiyor ve yeni ilerlemeni kaydetmiyor. Kayıtlı dosyan olduğu gibi duruyor.',
   );
 
+  /// O2-087: the line under [progressNewerVersion]: what the learner can do.
+  static const UiCopy progressUpdateToSee = (
+    'Update the app to see your saved progress.',
+    'Kayıtlı ilerlemeni görmek için uygulamayı güncelle.',
+  );
+
+  /// What happened to a newer app's file and what the learner can do.
+  static const List<UiCopy> newerVersionLines = [
+    progressNewerVersion,
+    progressUpdateToSee,
+  ];
+
+  /// O2-087: Settings → copy the lesson progress as text (`ProgressExport`).
+  static const UiCopy progressCopyTitle = (
+    'Copy your progress',
+    'İlerlemeni kopyala',
+  );
+
+  static const UiCopy progressCopyBody = (
+    'Copies your lesson results, self-checks and test parts as readable text (JSON). Paste it where you want to keep it. The copy has no email address, purchase or sound recording. This version cannot load the copy back into the app.',
+    'Ders sonuçlarını, öz denetimlerini ve test bölümlerini okunabilir metin (JSON) olarak kopyalar. Saklamak istediğin yere yapıştır. Kopyada e-posta adresi, satın alma bilgisi veya ses kaydı yoktur. Bu sürüm kopyayı uygulamaya geri yükleyemez.',
+  );
+
+  static const UiCopy progressCopyButton = (
+    'Copy progress',
+    'İlerlemeyi kopyala',
+  );
+
+  static const UiCopy progressCopyDone = (
+    'Progress copied. Paste it where you want to keep it.',
+    'İlerleme kopyalandı. Saklamak istediğin yere yapıştır.',
+  );
+
+  static const UiCopy progressCopyNothing = (
+    'There is no saved lesson progress to copy.',
+    'Kopyalanacak kayıtlı ders ilerlemesi yok.',
+  );
+
+  static const UiCopy progressCopyFailed = (
+    'Progress could not be copied. Try again.',
+    'İlerleme kopyalanamadı. Tekrar dene.',
+  );
+
   static const List<UiCopy> progressCopy = [
     progressResetTitle,
     progressResetBody,
@@ -81,6 +124,13 @@ abstract final class SettingsCopy {
     progressResetFailed,
     progressQuarantined,
     progressNewerVersion,
+    progressUpdateToSee,
+    progressCopyTitle,
+    progressCopyBody,
+    progressCopyButton,
+    progressCopyDone,
+    progressCopyNothing,
+    progressCopyFailed,
   ];
 
   /// OST-205: advisory notice when the server recommends a newer version.

@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:9d65c7bd-50fb-5f29-873a-5eb3983f5499",
+ "serialNumber": "urn:uuid:16dacab0-d44f-5d1d-9b4c-c26ca5bed6b3",
  "version": 1,
  "metadata": {
   "component": {
@@ -28,7 +28,7 @@
    },
    {
     "name": "ostinato:input-sha256:android/app/build.gradle.kts",
-    "value": "6322ac7140e21703a11b90d0841c114fe9dbeac636537ed9d107084a7e2753cc"
+    "value": "4af35dbca1b5313826ed1ea26d1a3f11a7a410c3ab463e54a3bc6e8d806205b0"
    },
    {
     "name": "ostinato:input-sha256:android/build.gradle.kts",
