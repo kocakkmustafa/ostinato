@@ -392,6 +392,41 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 
 - sky_engine 0.0.0 (pub)
 
+## MediaPipe ikililerinin içinde (iOS 0.10.21 ve Android 0.10.29 dosyalarından okundu; eksiksiz olduğu kanıtlanamaz)
+
+- Abseil · Apache-2.0 · android, ios · https://github.com/abseil/abseil-cpp
+- audio_dsp (multichannel-audio-tools) · Apache-2.0 · ios · https://github.com/google/multichannel-audio-tools
+- cpuinfo · BSD-2-Clause · android, ios · https://github.com/pytorch/cpuinfo
+- darts-clone · BSD-2-Clause · ios · https://github.com/s-yata/darts-clone
+- Eigen · MPL-2.0 · android, ios · https://gitlab.com/libeigen/eigen
+- Eigen (BSD-3-Clause parts) · BSD-3-Clause · android, ios · https://gitlab.com/libeigen/eigen
+- FarmHash · MIT · ios · https://github.com/google/farmhash
+- fft2d (Takuya Ooura) · fft2d notice · android, ios · http://momonga.t.u-tokyo.ac.jp/~ooura/fft.html
+- FlatBuffers · Apache-2.0 · android, ios · https://github.com/google/flatbuffers
+- FP16 · MIT · android, ios · https://github.com/Maratyszcza/FP16
+- FXdiv · MIT · android, ios · https://github.com/Maratyszcza/FXdiv
+- gemmlowp · Apache-2.0 · android, ios · https://github.com/google/gemmlowp
+- glog · BSD-3-Clause · ios · https://github.com/google/glog
+- ICU 69 · Unicode/ICU · ios · https://github.com/unicode-org/icu
+- KleidiAI · Apache-2.0 · android, ios · https://gitlab.arm.com/kleidi/kleidiai
+- libjpeg-turbo 2.1.0 · IJG and BSD-3-Clause · ios · https://github.com/libjpeg-turbo/libjpeg-turbo
+- libpng 1.6.37 · libpng-2.0 · ios · https://github.com/pnggroup/libpng
+- libwebp · BSD-3-Clause · ios · https://github.com/webmproject/libwebp
+- OpenCV (4.5.3 on iOS, 4.12.0 on Android) · Apache-2.0 · android, ios · https://github.com/opencv/opencv
+- PFFFT · FFTPACK licence · ios · https://bitbucket.org/jpommier/pffft
+- Protocol Buffers (C++) · BSD-3-Clause · android, ios · https://github.com/protocolbuffers/protobuf
+- pthreadpool · BSD-2-Clause · android, ios · https://github.com/Maratyszcza/pthreadpool
+- RE2 · BSD-3-Clause · ios · https://github.com/google/re2
+- ruy · Apache-2.0 · android, ios · https://github.com/google/ruy
+- SentencePiece · Apache-2.0 · android, ios · https://github.com/google/sentencepiece
+- stb · MIT · ios · https://github.com/nothings/stb
+- tcmalloc · Apache-2.0 · android · https://github.com/google/tcmalloc
+- TensorFlow and TensorFlow Lite · Apache-2.0 · android, ios · https://github.com/tensorflow/tensorflow
+- TensorFlow Text · Apache-2.0 · ios · https://github.com/tensorflow/text
+- UTF helpers of the language detector (Lucent Technologies) · Lucent notice · ios · https://github.com/google-ai-edge/mediapipe
+- XNNPACK · BSD-3-Clause · android, ios · https://github.com/google/XNNPACK
+- zlib 1.2.11 · Zlib · ios · https://github.com/madler/zlib
+
 <!-- END GENERATED THIRD-PARTY -->
 
 ## B. Elle yazılan bildirimler
@@ -400,6 +435,11 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 
 - **MediaPipe Tasks** (iOS: `MediaPipeTasksVision`, `MediaPipeTasksCommon`; Android: Maven) — Apache-2.0,
   © Google LLC. Metin: yukarıdaki Apache-2.0 grubu ve uygulama içi Lisanslar sayfası.
+  - MediaPipe'ın hazır ikililerine derlenmiş üçüncü taraf kod yukarıdaki "MediaPipe ikililerinin içinde"
+    listesindedir; metinleri uygulama içi Lisanslar sayfasında ve `tools/notice_texts/inside-mediapipe/`
+    klasöründedir. **Eigen** MPL-2.0 ile gelir; kaynak kodu https://gitlab.com/libeigen/eigen adresindedir.
+    Liste ikili dosyalardan okunmuştur; eksiksiz olduğu kanıtlanamaz.
+  - This software is based in part on the work of the Independent JPEG Group (libjpeg-turbo, iOS).
 - **Poz modeli `pose_landmarker_full` (float16, sürüm 1)** — `assets/models/pose_landmarker_full.v1.task`.
   - Kaynak: https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task
   - Erişim tarihi: 2026-12-02 · SHA-256: `5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1`
@@ -410,8 +450,7 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
     Lisanslar sayfası (`com.google.mediapipe:tasks-vision` girdisi).
   - **Doğrulanmayan:** `.task` paketinin içindeki kişi algılayıcı alt modelin lisansı (kendi kartı okunmadı);
     Google'ın yazılı teyidi yok. Hukuk incelemesi OST-018/F-6'dadır. `tools/license_policy.v1.json` içindeki
-    istisna kaydı 2026-12-02 tarihli eski gerekçeyi ("doğrulanamadı") taşımayı sürdürür; o dosya bu
-    değişiklikte güncellenmedi.
+    istisna kaydı aynı durumu yazar.
 
 ### Yazı tipleri (SIL Open Font License 1.1)
 
@@ -419,6 +458,13 @@ kendi yazarlarının lisansıyla dağıtılır. Bu dosya hukuki görüş değild
 - **IBM Plex Mono** — © 2017 IBM Corp. All rights reserved.
 - Lisans metinleri yazı tipi dosyalarıyla birlikte paketlenir: `assets/fonts/OFL-HankenGrotesk.txt`,
   `assets/fonts/OFL-IBMPlexMono.txt` (OFL §2).
+
+### İkon yazı tipi
+
+- **Material Icons** (`MaterialIcons-Regular.otf`, Flutter SDK'dan; kullanılmayan simgeler derlemede
+  çıkarılır) — © Google. SDK'da yazı tipinin yanında gelen lisans metni CC BY 4.0'dır; Google'ın kendi
+  deposu (material-design-icons) simgeleri Apache-2.0 ile yayımlar. Metin:
+  `assets/fonts/LICENSE-MaterialIcons.txt`, uygulama içi Lisanslar sayfasında da görünür.
 
 ### Depoda tutulan üçüncü taraf kod
 

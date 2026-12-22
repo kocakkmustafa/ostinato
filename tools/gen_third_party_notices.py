@@ -6,7 +6,7 @@ Kullanım:
   python3 tools/gen_third_party_notices.py --check    # yazmaz; bayatsa 1 ile çıkar (CI)
 
 Kaynak YALNIZ depoya işlenmiş dosyalardır (sbom/ostinato.cdx.json, tools/license_policy.v1.json,
-tools/notice_texts/*, rust/third_party_licenses.json [Rust crate metinleri]): CI'da pub/pod/Gradle önbelleği gerekmez. NOTICE'in elle yazılan kısmı bu betiğe
+tools/notice_texts/* [MediaPipe içindekiler: inside-mediapipe/parts.json], rust/third_party_licenses.json [Rust crate metinleri]): CI'da pub/pod/Gradle önbelleği gerekmez. NOTICE'in elle yazılan kısmı bu betiğe
 dokunmaz; yalnız BEGIN/END işaretçileri arası üretilir. pub paketlerinin tam metinlerini Flutter kendi
 LicenseRegistry'sine (NOTICES.Z) koyar; burada yalnız yerel (Maven/Pod) bileşen metinleri üretilir.
 Hukuki görüş değildir: 'listelendi ve metni uygulamadadır' bir ölçümdür.
@@ -22,6 +22,8 @@ END = "<!-- END GENERATED THIRD-PARTY -->"
 DART_OUT = ROOT / "lib" / "app" / "licenses" / "third_party_notices.g.dart"
 FIRST_PARTY_REF = "LicenseRef-YulaLab-AllRightsReserved"
 ECOS = ("pub", "cocoapods", "maven", "cargo", "font")
+PARTS_DIR = ROOT / "tools" / "notice_texts" / "inside-mediapipe"
+MEDIAPIPE = {"ios": ("cocoapods", "MediaPipeTasksVision"), "android": ("maven", "tasks-vision")}
 
 # Lisans sayfası metni İngilizcedir (lisans metinleri gibi); yüzey dürüstlüğü kapısı 'en' bekler.
 GOOGLE_TERMS_TEXT = (
@@ -122,6 +124,49 @@ def rust_notice_groups(about, items):
     return out
 
 
+def mediapipe_parts(doc, items):
+    """MediaPipe'ın hazır ikililerine derlenmiş üçüncü taraf parçalar (O2-114).
+    SBOM bunları göremez; liste ikililerden okundu ve okunan sürüme bağlıdır."""
+    for platform, (eco, name) in MEDIAPIPE.items():
+        found = sorted({i["version"] for i in items
+                        if i["eco"] == eco and i["name"].split(":")[-1] == name})
+        if found != [doc["measured"][platform]]:
+            raise ValueError(
+                f"MediaPipe {platform} sürümü {', '.join(found) or 'yok'}; içindekiler listesi "
+                f"{doc['measured'][platform]} için okundu — kütüphaneyi yeniden oku, "
+                f"tools/notice_texts/inside-mediapipe/parts.json'u güncelle")
+    return sorted(doc["parts"], key=lambda p: p["name"].lower())
+
+
+def render_inside(parts, measured):
+    """NOTICE'in üretilen bloğundaki MediaPipe içindekiler listesi."""
+    lines = [f"## MediaPipe ikililerinin içinde (iOS {measured['ios']} ve Android "
+             f"{measured['android']} dosyalarından okundu; eksiksiz olduğu kanıtlanamaz)", ""]
+    lines += [f"- {p['name']} · {p['license']} · {', '.join(p['platforms'])} · {p['source']}"
+              for p in parts]
+    return "\n".join(lines) + "\n"
+
+
+def inside_groups(groups, parts, read_text):
+    """Uygulama içi sayfa: ortak metinli parça mevcut gruba eklenir ('@' ile
+    işaretli); kendi telif satırı olan her parça kendi metniyle ayrı grup olur."""
+    by_key = {g["key"]: dict(g, packages=list(g["packages"])) for g in groups}
+    own = []
+    for p in parts:
+        label = f"{p['name']} (inside MediaPipe)"
+        if p["text"].startswith("@"):
+            key = p["text"][1:]
+            if key not in by_key:
+                raise ValueError(f"ortak metin grubu yok: {p['text']} ({p['name']})")
+            by_key[key]["packages"].append(label)
+            continue
+        text = read_text(p["text"])
+        if not text.strip():
+            raise ValueError(f"lisans metni boş: {p['text']}")
+        own.append({"key": f"mediapipe-{p['text']}", "packages": [label], "text": text})
+    return [by_key[g["key"]] for g in groups] + own
+
+
 def render_dart(groups):
     for g in groups:
         if "'''" in g["text"]:
@@ -160,10 +205,15 @@ def main(argv):
              "protobuf": (ROOT / "tools" / "notice_texts" / "BSD-3-Clause-protobuf.txt").read_text(encoding="utf-8"),
              "MIT": (ROOT / "tools" / "notice_texts" / "MIT-checker-framework.txt").read_text(encoding="utf-8")}
     items = bundled(sbom, policy)
+    inside = json.loads((PARTS_DIR / "parts.json").read_text(encoding="utf-8"))
+    parts = mediapipe_parts(inside, items)
     notice_path = ROOT / "NOTICE"
-    want_notice = replace_block(notice_path.read_text(encoding="utf-8"), render_block(items))
+    want_notice = replace_block(notice_path.read_text(encoding="utf-8"),
+                                render_block(items) + "\n" + render_inside(parts, inside["measured"]))
     about = json.loads((ROOT / "rust" / "third_party_licenses.json").read_text(encoding="utf-8"))
-    want_dart = render_dart(native_groups(items, texts) + rust_notice_groups(about, items))
+    native = inside_groups(native_groups(items, texts), parts,
+                           lambda name: (PARTS_DIR / name).read_text(encoding="utf-8"))
+    want_dart = render_dart(native + rust_notice_groups(about, items))
     stale = []
     if notice_path.read_text(encoding="utf-8") != want_notice:
         stale.append("NOTICE")
