@@ -528,6 +528,42 @@ void main() {
       expect(await a.runs(lesson1), 1);
     });
 
+    test('shown as on from the first request, so it can be stopped', () async {
+      final a = Phone(service);
+      await a.play(lesson1);
+      ProgressSyncStatus? during;
+      Future<void>? off;
+      service.before = (_, _) {
+        if (during != null) return null;
+        during = a.sync.status;
+        off = a.sync.setOn(false);
+        return null;
+      };
+      await a.sync.setOn(true);
+      await off;
+      expect(during!.phase, ProgressSyncPhase.syncing);
+      expect(during!.on, isTrue);
+      expect(service.requests, hasLength(1));
+      expect(a.sync.status.on, isFalse);
+      expect(await a.runs(lesson1), 1);
+    });
+
+    test('after an app start the last success shows during the pass', () async {
+      final (a, _) = await pair();
+      final last = a.sync.status.lastSuccessAt;
+      expect(last, isNotNull);
+      a.sync.dispose();
+      ProgressSyncStatus? during;
+      service.before = (_, _) {
+        during ??= a.sync.status;
+        return null;
+      };
+      a.start();
+      await a.sync.sync();
+      expect(during!.on, isTrue);
+      expect(during!.lastSuccessAt, last);
+    });
+
     test(
       'a saved result is sent after a pause, or when the app closes',
       () async {
@@ -1127,6 +1163,14 @@ void main() {
         await a.sync.sync();
         expect(a.sync.status.phase, ProgressSyncPhase.off, reason: text);
       }
+      // What the account knew is lost with the file: no word on deletions.
+      await a.sync.setOn(true);
+      await a.reset();
+      expect(a.sync.status.deletionPending, isFalse);
+      file.writeAsStringSync('{');
+      await a.sync.sync();
+      expect(a.sync.status.deletionPending, isFalse);
+      await a.play(lesson1);
       file.writeAsStringSync('{"schemaVersion":2}');
       await a.sync.sync();
       expect(a.sync.status.phase, ProgressSyncPhase.updateApp);

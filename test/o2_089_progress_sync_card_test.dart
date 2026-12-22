@@ -439,6 +439,27 @@ void main() {
       expect(find.text('That could not be saved. Try again.'), findsOneWidget);
     });
 
+    testWidgets('turning it off fails, turning it on does not: said', (
+      t,
+    ) async {
+      final gate = Completer<void>();
+      final sync = ShownProgressSync(
+        const ProgressSyncStatus(phase: _Phase.off),
+      );
+      await _show(t, sync);
+      sync.answer = () => sync.calls.last == 'on true'
+          ? gate.future
+          : throw const FileSystemException('full');
+      await t.tap(_button('switch'));
+      sync.status = _on(_Phase.syncing);
+      await t.pump();
+      await t.tap(_button('switch'));
+      await t.pump();
+      gate.complete();
+      await t.pumpAndSettle();
+      expect(find.text('That could not be saved. Try again.'), findsOneWidget);
+    });
+
     testWidgets('files that cannot be read: no word on the last sync', (
       t,
     ) async {

@@ -53,7 +53,8 @@ class _ProgressSyncCardState extends State<ProgressSyncCard> {
     if (!mounted) return;
     setState(() {
       _busy = false;
-      _failed = failed;
+      // Turning it off can have failed meanwhile.
+      _failed = _failed || failed;
     });
   }
 
@@ -61,6 +62,7 @@ class _ProgressSyncCardState extends State<ProgressSyncCard> {
   /// first upload, and the learner may think again meanwhile.
   Future<void> _turnOff() async {
     if (!_busy) return _do(() => widget.sync.setOn(false));
+    setState(() => _failed = false);
     try {
       await widget.sync.setOn(false);
     } on Object {

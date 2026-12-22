@@ -87,22 +87,25 @@ final class ProgressSyncStatus {
   final int refused, newerRecords;
   final bool accountFull;
 
-  ProgressSyncStatus withPhase(ProgressSyncPhase phase, {bool? on}) =>
-      ProgressSyncStatus(
-        phase: phase,
-        on: on ?? this.on,
-        lastSuccessAt: lastSuccessAt,
-        pending: pending,
-        olderLessons: olderLessons,
-        resetQuestion: resetQuestion,
-        deletionPending: deletionPending,
-        guestOffer: guestOffer,
-        joined: joined,
-        deletedElsewhere: deletedElsewhere,
-        refused: refused,
-        accountFull: accountFull,
-        newerRecords: newerRecords,
-      );
+  ProgressSyncStatus withPhase(
+    ProgressSyncPhase phase, {
+    bool? on,
+    DateTime? lastSuccessAt,
+  }) => ProgressSyncStatus(
+    phase: phase,
+    on: on ?? this.on,
+    lastSuccessAt: lastSuccessAt ?? this.lastSuccessAt,
+    pending: pending,
+    olderLessons: olderLessons,
+    resetQuestion: resetQuestion,
+    deletionPending: deletionPending,
+    guestOffer: guestOffer,
+    joined: joined,
+    deletedElsewhere: deletedElsewhere,
+    refused: refused,
+    accountFull: accountFull,
+    newerRecords: newerRecords,
+  );
 }
 
 /// Ends a pass. [retry]: the app tries again by itself.
@@ -380,9 +383,10 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     var phase = ProgressSyncPhase.off;
     var retry = false;
     try {
-      final (on, closedUntil) = await _progress(
-        account,
-      ).change((book) async => (book.state.on, book.state.closedUntil));
+      final (on, closedUntil, last) = await _progress(account).change(
+        (book) async =>
+            (book.state.on, book.state.closedUntil, book.state.lastSuccessAt),
+      );
       check();
       if (on) {
         // Further away than a day: this phone's clock was wrong.
@@ -391,7 +395,15 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
             _now().isBefore(closedUntil) &&
             closedUntil.difference(_now()) <= const Duration(days: 1);
         if (!asked && closed) throw const _Stop(ProgressSyncPhase.closed);
-        _show(_status.withPhase(ProgressSyncPhase.syncing));
+        // On from here, not only after the pass: it can be turned off again,
+        // and what is saved meanwhile is sent.
+        _show(
+          _status.withPhase(
+            ProgressSyncPhase.syncing,
+            on: true,
+            lastSuccessAt: last,
+          ),
+        );
         phase = await _pass(account, who, check);
         retry = phase == ProgressSyncPhase.waiting;
       }
@@ -446,7 +458,10 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
           resetQuestion: phase == ProgressSyncPhase.question,
           deletionPending:
               state.reset == PendingReset.delete ||
-              unsent.any((r) => r.deleted),
+              // Off and never read: nothing is known of the account, also
+              // after a damaged file, so nothing is said of it.
+              (state.on || state.pulled || state.lastSuccessAt != null) &&
+                  unsent.any((r) => r.deleted),
           guestOffer: state.on && guest != null && guest != state.guestPrint,
           joined: state.joined.length,
           deletedElsewhere: state.deletedElsewhere.length,
