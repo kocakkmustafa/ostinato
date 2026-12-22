@@ -24,6 +24,10 @@ Kapı İKİ YÖNDE de öter — çünkü kapsam iki yönde de yanlış olabilir:
 yerel paketler, `ios/Runner/*.swift`). `tools/` ve `test/` HARİÇ — orası
 telefona gitmez, ve geniş kapsam yanlış-pozitif üretip kapıyı susturur
 (O-057'nin dersi).
+
+Kaynak taraması hazır ikilileri GÖREMEZ. Onlarda ölçülmüş kullanım
+BINARY_USE tablosunda durur (O2-114); kaydın sürümü kilittekiyle aynı
+değilse kapı öter (P5).
 """
 import plistlib
 import re
@@ -70,6 +74,32 @@ API_TRACES = {
     ],
 }
 
+#: Sevk edilen ikililerde ÖLÇÜLMÜŞ kullanım: (kategori, bileşen, sürüm,
+#: semboller). Sembol = ikilinin dışarıdan istediği (çözülmemiş) ad.
+#: 2026-12-22 O2-114 taraması: MediaPipeTasksCommon cihaz kütüphaneleri
+#: (uygulama dosyasının içine bağlanır) ve ostinato_native.framework
+#: (simülatör derlemesi; fstat Rust standart kitaplığından gelir).
+#: Kayıt ancak ölçümle eklenir ya da güncellenir; kayıtlı sürüm değişince P5
+#: öter ve ikili yeniden taranır. Kayıt P3'ü yalnız kendi kategorisi ve
+#: kayıtlı sürümü için susturur, ve o kategorinin beyanını ZORUNLU kılar (P2).
+BINARY_USE = (
+    ("NSPrivacyAccessedAPICategoryFileTimestamp",
+     "MediaPipeTasksCommon", "0.10.21", "_stat _fstat _lstat"),
+    ("NSPrivacyAccessedAPICategorySystemBootTime",
+     "MediaPipeTasksCommon", "0.10.21", "_mach_absolute_time"),
+    ("NSPrivacyAccessedAPICategoryFileTimestamp",
+     "ostinato_native", "1.100.1", "_fstat"),
+)
+
+#: Kayıtlı sürümün bugünkü karşılığının okunduğu yer. ostinato_native için
+#: sürüm Rust araç zinciridir: fstat çağrısı standart kitaplıktan gelir.
+VERSION_SOURCES = {
+    "MediaPipeTasksCommon": (
+        "ios/Podfile.lock", r"^  - MediaPipeTasksCommon \(([0-9][^)]*)\)"),
+    "ostinato_native": (
+        "rust/rust-toolchain.toml", r'^channel\s*=\s*"([^"]+)"'),
+}
+
 #: Veri TOPLAYABİLEN bağımlılık aileleri. Biri belirirse "hiçbir şey
 #: toplamıyoruz" beyanı artık otomatik doğru DEĞİLDİR — insan bakmalı.
 COLLECTING_DEPS = [
@@ -99,6 +129,27 @@ def _shipped_sources():
             files += list((Path("packages") / name / "lib").rglob("*.dart"))
     files += list(Path("ios/Runner").glob("*.swift"))
     return files
+
+
+def _binary_use(root: Path = Path(".")) -> tuple[dict, list[str]]:
+    """Sürümü hâlâ tutan kayıtlar (kategori → bileşenler) ve eskiyenler."""
+    proven, stale = {}, []
+    for category, component, version, symbols in BINARY_USE:
+        source, pattern = VERSION_SOURCES[component]
+        try:
+            text = (root / source).read_text(encoding="utf-8")
+        except OSError:
+            text = ""
+        found = re.findall(pattern, text, re.MULTILINE)
+        if found != [version]:
+            stale.append(
+                f"P5 (ESKİ KANIT): {category} için {component} kaydı "
+                f"{version}, {source} içinde {', '.join(found) or 'yok'} — "
+                f"ikiliyi yeniden tara; BINARY_USE'u ve beyanı güncelle")
+            continue
+        proven.setdefault(category, []).append(
+            f"{component} {version}: {symbols}")
+    return proven, stale
 
 
 def _manifest_schema_errors(manifest: object) -> list[str]:
@@ -224,13 +275,23 @@ def main() -> int:
                 f"P2 (YALAN): sevk edilen kod {category} izini taşıyor "
                 f"({', '.join(hits)}) ama manifest onu BEYAN ETMİYOR — "
                 f"beyan artık yanlış")
+    # ── P2 ileri · ikilide kullanılan ama beyan edilmeyen; P5 eski kanıt
+    proven, stale = _binary_use()
+    problems += stale
+    for category, users in proven.items():
+        if category not in declared:
+            problems.append(
+                f"P2 (YALAN): sevk edilen ikili {category} kullanıyor "
+                f"({'; '.join(users)}) ama manifest onu BEYAN ETMİYOR")
     # ── P3 geri · beyan edilen ama kullanılmayan
     for category in declared:
         traces = API_TRACES.get(category, [])
-        if traces and not any(re.search(t, blob) for t in traces):
+        if (traces and category not in proven
+                and not any(re.search(t, blob) for t in traces)):
             problems.append(
                 f"P3 (GÜRÜLTÜ): manifest {category} beyan ediyor ama sevk "
-                f"edilen kodda izi YOK — olmayan sınırı beyan etmek gürültüdür")
+                f"edilen kodda izi ve ikili kaydı YOK — olmayan sınırı beyan "
+                f"etmek gürültüdür")
 
     # ── P4 · veri toplayan bağımlılık ↔ boş toplama beyanı
     pub = Path("pubspec.yaml").read_text(encoding="utf-8")
@@ -252,7 +313,8 @@ def main() -> int:
             print(f"   - {p}")
         return 1
     print(f"✅ gizlilik manifesti ↔ kod TUTARLI — {len(files)} sevk edilen "
-          f"kaynak tarandı, 5 required-reason kategorisi İKİ YÖNDE denetlendi; "
+          f"kaynak tarandı, {len(BINARY_USE)} ikili kaydı güncel, "
+          f"5 required-reason kategorisi İKİ YÖNDE denetlendi; "
           f"{_manifest_declaration_summary(m)}")
     for n in notes:
         print(f"   ℹ️  ağ notu: {n}")
@@ -347,6 +409,34 @@ def selftest() -> int:
         manifest[field] = value
         rejected = bool(_manifest_schema_errors(manifest))
         print(f"   {'✓' if rejected else '✗'} {field}: şema reddi={rejected}")
+        ok = ok and rejected
+
+    print("── ikili kanıtı (sürüm tutmazsa kayıt sayılmaz)")
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "ios").mkdir()
+        (root / "rust").mkdir()
+        pods = root / "ios/Podfile.lock"
+        toolchain = root / "rust/rust-toolchain.toml"
+        for name, pod, channel, expected in [
+            ("kayıtlı sürümler", "0.10.21", "1.100.1", 0),
+            ("MediaPipe sürümü değişti", "0.10.22", "1.100.1", 2),
+            ("Rust araç zinciri değişti", "0.10.21", "1.101.0", 1),
+        ]:
+            pods.write_text(f"PODS:\n  - MediaPipeTasksCommon ({pod})\n",
+                            encoding="utf-8")
+            toolchain.write_text(f'[toolchain]\nchannel = "{channel}"\n',
+                                 encoding="utf-8")
+            fired = len(_binary_use(root)[1])
+            print(f"   {'✓' if fired == expected else '✗'} {name}: "
+                  f"eski kayıt={fired}, beklenen={expected}")
+            ok = ok and fired == expected
+        pods.unlink()
+        toolchain.unlink()
+        proven, stale = _binary_use(root)
+        rejected = not proven and len(stale) == len(BINARY_USE)
+        print(f"   {'✓' if rejected else '✗'} kilit dosyaları yok: "
+              f"hiçbir kayıt sayılmaz={rejected}")
         ok = ok and rejected
 
     print("── VAKUM")
