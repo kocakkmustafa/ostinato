@@ -51,6 +51,10 @@
       "en": "Both thumbs on C4. Play out to C5 and C3 and back, twice, one note per beat. Count a slow, steady beat; there is no target tempo.",
       "tr": "İki başparmak Do4'te. Do5 ve Do3'e açıl ve geri gel, iki kez, vuruş başına bir nota. Yavaş ve düzenli say; hedef tempo yok."
     },
+    "hands": {
+      "right": "4/4: C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:h | ×2",
+      "left": "4/4: qr B3 A3 G3 | F3 E3 D3 C3 | D3 E3 F3 G3 | A3 B3 hr | ×2"
+    },
     "sequence": "4/4: C4:q D4/B3:q E4/A3:q F4/G3:q | G4/F3:q A4/E3:q B4/D3:q C5/C3:q | B4/D3:q A4/E3:q G4/F3:q F4/G3:q | E4/A3:q D4/B3:q C4:h | ×2",
     "pass": {
       "levelDefault": true

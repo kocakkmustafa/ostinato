@@ -1,11 +1,10 @@
-import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
-import 'package:ostinato/app/practice/loop/practice_record_parts.dart';
-import 'package:ostinato/app/test_flow/test_flow_store.dart';
-import 'package:ostinato/src/rust/api.dart';
+import '../../src/rust/api.dart';
+import '../practice/loop/practice_progress_store.dart';
+import '../practice/loop/practice_record_parts.dart';
+import '../test_flow/test_flow_store.dart';
 
 /// The app's stored rows of one lesson as the record that the Rust merge takes,
-/// and back. In test/ because nothing in the app calls the merge yet; O2-088
-/// moves it to lib/ together with its caller.
+/// and back.
 ProgressRecord progressRecordOf({
   required String courseId,
   required String lessonId,

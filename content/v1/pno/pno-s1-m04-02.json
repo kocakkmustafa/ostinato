@@ -41,6 +41,9 @@
       "en": "Clap the four bars once with the click. Then play them with the right hand in C position, finger 1 on C4, starting at ♩=60 and moving up in steps of 5 to ♩=70.",
       "tr": "Dört ölçüyü klikle bir kez alkışla. Sonra sağ el Do konumunda, 1. parmak Do4'te çal; ♩=60'tan başla, 5'er adımla ♩=70'e çık."
     },
+    "hands": {
+      "right": "4/4: C4:q D4:q E4:h | F4:q E4:q D4:h | E4:q qr G4:q E4:q | C4:w"
+    },
     "sequence": "4/4: C4:q D4:q E4:h | F4:q E4:q D4:h | E4:q qr G4:q E4:q | C4:w",
     "tempo": { "open": 60, "target": 70 },
     "pass": { "levelDefault": true }

@@ -8,9 +8,11 @@ import 'third_party_notices.g.dart';
 
 /// Üçüncü taraf lisans kaydı (OST-076). Flutter, pub paketlerinin ve motorun
 /// metinlerini kendi `LicenseRegistry`sine (NOTICES.Z) koyar; burada onun
-/// KARŞILAMADIĞI parçalar eklenir: yerel Maven/Pod bileşenleri
-/// (`third_party_notices.g.dart`, SBOM'dan üretilir), paketlenmiş yazı tipleri
-/// (OFL §2: metin dosyayla birlikte dağıtılır) ve poz modeli.
+/// KARŞILAMADIĞI parçalar eklenir: yerel Maven/Pod bileşenleri ve MediaPipe
+/// ikililerine derlenmiş parçalar (`third_party_notices.g.dart`; SBOM'dan ve
+/// `tools/notice_texts/inside-mediapipe/` listesinden üretilir), paketlenmiş
+/// yazı tipleri (OFL §2: metin dosyayla birlikte dağıtılır), ikon yazı tipi ve
+/// poz modeli.
 ///
 /// Hukuki görüş değildir; envanterdir. Poz işaret noktası modeli Google'ın
 /// model kartına göre Apache-2.0'dır; `.task` içindeki algılayıcı alt modelin
@@ -29,6 +31,10 @@ String ostinatoLicensesLegaleseOf(BuildContext context) =>
 const List<({String name, String asset})> _fontLicenses = [
   (name: 'Hanken Grotesk (font)', asset: 'assets/fonts/OFL-HankenGrotesk.txt'),
   (name: 'IBM Plex Mono (font)', asset: 'assets/fonts/OFL-IBMPlexMono.txt'),
+  (
+    name: 'Material Icons (font)',
+    asset: 'assets/fonts/LICENSE-MaterialIcons.txt',
+  ),
 ];
 
 const String _modelNotice =

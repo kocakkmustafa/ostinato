@@ -169,6 +169,7 @@ run "boyut bütçesi tabanı geçerli (OST-127; tavan kuraldan yeniden hesaplan�
 run "boyut bütçesi denetleyici öz-testi (OST-127)" python3 -B -m unittest discover -s tools -p test_check_size_budget.py
 run "boyut ölçüm çıkarıcı öz-testi (OST-127)" python3 -B -m unittest discover -s tools -p test_measure_bundle_sizes.py
 run "boyut bütçesi CI bağlama bekçisi (OST-127)" python3 -B -m unittest discover -s tools -p test_size_budget_ci_wiring.py
+run "test kitaplığı pakette yok: denetleyici + CI bağı öz-testi (O2-086)" python3 -B -m unittest discover -s tools -p test_check_no_probe_library.py
 run "izin eklentisi sürüm kapısı (OST-223; tam sabit + Android >=14.1.0)" python3 -B tools/check_permission_handler_pin.py
 run "izin eklentisi sürüm kapısı öz-testi (OST-223)" python3 -B -m unittest discover -s tools -p test_check_permission_handler_pin.py
 run "seviye testi Aguado atfı yok (YENİ-51)" python3 -B -m unittest discover -s tool -p test_yeni51_aguado.py

@@ -318,6 +318,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     super.initState();
     _layers.addListener(_onLayers);
     WidgetsBinding.instance.addObserver(this);
+    progressMerged.addListener(_afterMerge);
     unawaited(_readMuted());
   }
 
@@ -673,6 +674,16 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     }
   }
 
+  /// Syncing brought results of another phone. A lesson that is being played,
+  /// or was played in this visit, stays on the stage.
+  void _afterMerge() {
+    if (_playing || _ranThisSession) {
+      unawaited(_afterRun());
+    } else {
+      _retry();
+    }
+  }
+
   void _retry() {
     // A block body: an arrow would hand `setState` the future (it asserts).
     setState(() {
@@ -705,6 +716,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    progressMerged.removeListener(_afterMerge);
     _layers.removeListener(_onLayers);
     for (final n in _handleFocus.values) {
       n.dispose();

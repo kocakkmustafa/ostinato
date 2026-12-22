@@ -37,6 +37,9 @@
       "en": "Say \"1 & 2 & 3 & 4 &\" with the click for one bar. Then play the four bars with the right hand in C position at ♩=60.",
       "tr": "Bir ölçü boyunca klikle \"1 ve 2 ve 3 ve 4 ve\" de. Sonra dört ölçüyü sağ el Do konumunda ♩=60'ta çal."
     },
+    "hands": {
+      "right": "4/4: C4:e D4:e E4:q E4:e F4:e G4:q | G4:e F4:e E4:q D4:h | E4:e F4:e E4:e D4:e C4:q E4:q | D4:e C4:e D4:q C4:h"
+    },
     "sequence": "4/4: C4:e D4:e E4:q E4:e F4:e G4:q | G4:e F4:e E4:q D4:h | E4:e F4:e E4:e D4:e C4:q E4:q | D4:e C4:e D4:q C4:h",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

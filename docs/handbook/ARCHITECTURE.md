@@ -103,7 +103,7 @@ The boundary test forbids packages from importing the app or each other and from
 1. Practice progress is one JSON file `v1_practice_progress.v1.json` in the application support directory (`practice/loop/practice_progress_store.dart:263`, `:281`); a file written by a newer app (an integer schema version above 1) is left untouched and is not treated as damage (`:132-136`, `:155-157`); quarantine is only for corrupt files (`:169-174`, `:186-193`).
 2. Session summaries are lines in `sessions.jsonl` in the same directory (`session_store.dart:112-118`).
 3. Account-scoped data sits under a per-account folder with an ownership epoch (`account_data_directory.dart`, `account_ownership_epoch.dart`).
-4. No server copy: progress sync is closed (`ostinato_release_policy.dart:77`). The old Dart engine was removed (O2-091). The Rust merge in `rust/src/sync/` is exposed to Dart, but nothing in the app calls it yet.
+4. No server copy: progress sync is closed (`ostinato_release_policy.dart:77`). The old Dart engine was removed (O2-091). Behind that switch, `lib/app/sync/progress_sync.dart` pulls, merges (`rust/src/sync/`) and pushes the account's lessons; rules: `docs/sync/O2-088-D-phone-sync.md`.
 5. The Supabase session is the only credential stored, in Keychain / Keystore-backed storage (`session/keychain_session_storage.dart:5-6`).
 
 ### 2.6 Crash record (wired off in release)
@@ -157,7 +157,7 @@ File `lib/app/ostinato_release_policy.dart` at this main. A "device-day define" 
 | `ostinatoListenTryFixRepeatOpen` | 42 | `false` | Listen, try, fix, repeat loop in the practice result |
 | `ostinatoGhostScreenOpen` | 56 | device-day define, default `false` | Fading practice guides |
 | `ostinatoTeenPurchasePolicy` | 66 | `storeFamilyControls` | 13-17 accounts waiting for consent see offers; the store family controls decide the purchase |
-| `ostinatoProgressSyncAvailable` | 73 | `false` | Progress sync (engine unwired, no network call) |
+| `ostinatoProgressSyncAvailable` | 73 | `false` | Lesson progress between two phones; while false there is no card, no state file and no network call |
 | `ostinatoFirstThreeMinutesOpen` | 87 | device-day define, default `false` | First-three-minutes flow after the welcome pages |
 | `ostinatoStageHomeEnabled` | 102 | device-day define, default `false` | Stage shell as the root instead of the library |
 | `ostinatoParentalConsentEnabled` | 114 | `false` | Under-13 parental consent flow; while false the under-13 result is the permanent age block |

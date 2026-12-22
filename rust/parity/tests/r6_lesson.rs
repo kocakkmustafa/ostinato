@@ -15,6 +15,9 @@
 #[allow(dead_code)]
 #[path = "../../src/lesson/mod.rs"]
 mod lesson;
+#[allow(dead_code, unused_imports)]
+#[path = "../../src/practice/mod.rs"]
+mod practice;
 
 use std::path::{Path, PathBuf};
 
@@ -170,6 +173,13 @@ fn lesson_json(l: &V1Lesson) -> Value {
         "sections",
         (!sections.is_empty()).then(|| json!(sections)),
     );
+    let hands = p.hands.as_ref().map(|h| {
+        let mut out = json!({});
+        put(&mut out, "right", h.right.as_ref().map(|v| json!(v)));
+        put(&mut out, "left", h.left.as_ref().map(|v| json!(v)));
+        out
+    });
+    put(&mut practice, "hands", hands);
     let mut audio = json!({"kinds": l.reference_audio.kinds});
     put(
         &mut audio,

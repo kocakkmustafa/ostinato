@@ -56,6 +56,9 @@
       "en": "First practise the crossing E4–F4 alone ten times. Then play C4 up to C5 and back down, twice, one note per beat. Start at ♩=50 and move up in steps of 5 to ♩=60.",
       "tr": "Önce Mi4–Fa4 geçişini tek başına on kez çalış. Sonra Do4'ten Do5'e çık ve geri in, iki kez, vuruş başına bir nota. ♩=50'den başla, 5'er adımla ♩=60'a çık."
     },
+    "hands": {
+      "right": "C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:h | ×2"
+    },
     "sequence": "C4 D4 E4 F4 | G4 A4 B4 C5 | B4 A4 G4 F4 | E4 D4 C4:h | ×2",
     "tempo": {
       "open": 50,

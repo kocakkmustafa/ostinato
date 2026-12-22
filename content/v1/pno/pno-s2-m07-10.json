@@ -51,6 +51,10 @@
       "en": "Each bar: the left hand plays the root and holds it, then the right hand plays third, fifth, third. Play C, F, G and C at ♩=70 with the click. In the last bar, hold the fifth for two beats.",
       "tr": "Her ölçüde sol el kökü çalar ve tutar, sonra sağ el üçlü, beşli, üçlü çalar. C, F, G ve C'yi ♩=70'te klikle çal. Son ölçüde beşliyi iki vuruş tut."
     },
+    "hands": {
+      "right": "4/4: qr E4 G4 E4 | qr A4 C5 A4 | qr B4 D5 B4 | qr E4 G4:h",
+      "left": "4/4: C3:w | F3:w | G3:w | C3:w"
+    },
     "sequence": "4/4: C3 E4 G4 E4 | F3 A4 C5 A4 | G3 B4 D5 B4 | C3 E4 G4:h",
     "tempo": {
       "open": 70,

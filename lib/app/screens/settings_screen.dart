@@ -24,15 +24,16 @@ import '../crash_report/stored_crash_report_consent.dart';
 import '../ostinato_release_policy.dart';
 import '../practice/display/practice_display_copy.dart';
 import '../practice/display/practice_display_preferences.dart';
-import '../practice/loop/practice_progress_store.dart';
 import '../practice/own_recording/own_recording_copy.dart';
 import '../practice/setup/mic_health_copy.dart';
 import '../practice/setup/mic_health_screen.dart';
 import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
-import '../test_flow/test_flow_store.dart';
+import '../sync/account_progress.dart';
+import '../sync/progress_sync_copy.dart';
 import '../ui_copy.dart';
 import 'progress_export_card.dart';
+import 'progress_sync_card.dart';
 import 'settings_copy.dart';
 import 'settings_help_row.dart';
 import 'translation_review_note.dart';
@@ -260,6 +261,16 @@ class SettingsScreen extends StatelessWidget {
                 ],
               if (display != null) ...<Widget>[
                 PracticeDisplaySettingCard(controller: display),
+                const SizedBox(height: OstinatoSpace.mdPlus),
+              ],
+              if (AccountScope.maybeOf(context) case AccountScope(
+                currentUserId: _?,
+                connection: AccountConnection(
+                  :final progressSync?,
+                  :final pageBuilder,
+                ),
+              )) ...<Widget>[
+                ProgressSyncCard(sync: progressSync, accountPage: pageBuilder),
                 const SizedBox(height: OstinatoSpace.mdPlus),
               ],
               const ProgressExportCard(),
@@ -546,27 +557,18 @@ class ProgressResetSettingCard extends StatelessWidget {
   final Future<void> Function(String? accountUserId)? resetProgress;
 
   /// Wipes the course files of [accountUserId] (null = this device's local
-  /// account). [directoryProvider] is for tests; the app uses its support
-  /// directory.
+  /// account); [everywhere]: also its progress in the account
+  /// ([AccountProgress.reset]). [directoryProvider] is for tests; the app uses
+  /// its support directory.
   static Future<void> resetDevice(
     String? accountUserId, {
+    bool everywhere = false,
     Future<Directory> Function()? directoryProvider,
   }) async {
-    // O2-087: the passed test parts are lesson progress too. They go before
-    // the lesson checks: a reset that is cut off must not leave parts from
-    // which a deleted test pass is written again (O2-087-T3).
-    await TestFlowStore(
-      accountUserId: accountUserId,
+    await AccountProgress(
+      accountUserId,
       directoryProvider: directoryProvider,
-    ).reset();
-    await V1PracticeProgressStore(
-      accountUserId: accountUserId,
-      directoryProvider: directoryProvider,
-    ).reset();
-    await V1LessonCheckStore(
-      accountUserId: accountUserId,
-      directoryProvider: directoryProvider,
-    ).reset();
+    ).reset(everywhere: everywhere);
     // OST-080: the local ear weak-point record goes with the progress.
     await EarWeakPointsStore(
       accountUserId: accountUserId,
@@ -577,12 +579,25 @@ class ProgressResetSettingCard extends StatelessWidget {
   Future<void> _ask(BuildContext context) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final accountUserId = AccountScope.maybeOf(context)?.currentUserId;
+    final sync = AccountScope.maybeOf(context)?.connection?.progressSync;
+    // What the dialog says is what happens, whatever changes meanwhile.
+    final everywhere =
+        accountUserId != null &&
+        sync != null &&
+        await sync.isOnFor(accountUserId);
+    if (!context.mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
+        scrollable: true,
         title: Text(uiText(dialog, SettingsCopy.progressResetTitle)),
         content: Text(
-          uiText(dialog, SettingsCopy.progressResetBody),
+          uiText(
+            dialog,
+            everywhere
+                ? ProgressSyncCopy.resetEverywhereBody
+                : SettingsCopy.progressResetBody,
+          ),
           key: const Key('progress-reset-body'),
         ),
         actions: <Widget>[
@@ -603,7 +618,10 @@ class ProgressResetSettingCard extends StatelessWidget {
     if (confirmed != true || !context.mounted) return;
     final copy = context;
     try {
-      await (resetProgress ?? resetDevice)(accountUserId);
+      await (resetProgress?.call(accountUserId) ??
+          resetDevice(accountUserId, everywhere: everywhere));
+      // The deletion marks are written: now they can go to the account.
+      if (sync != null) unawaited(sync.sync());
       if (copy.mounted) {
         messenger?.showSnackBar(
           SnackBar(content: Text(uiText(copy, SettingsCopy.progressResetDone))),

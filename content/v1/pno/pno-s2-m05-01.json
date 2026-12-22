@@ -52,6 +52,9 @@
       "en": "With the click at ♩=70, play C4 D4 E4 F4 G4 in C position. During the half rest, lift the hand and put finger 1 on G4. Then play G4 A4 B4 C5 D5 and come back down to G4.",
       "tr": "Klikle ♩=70'te Do konumunda Do4 Re4 Mi4 Fa4 Sol4 çal. İkilik susta eli kaldır ve 1. parmağı Sol4'e koy. Sonra Sol4 La4 Si4 Do5 Re5 çal ve Sol4'e geri in."
     },
+    "hands": {
+      "right": "4/4: C4 D4 E4 F4 | G4:h hr | G4 A4 B4 C5 | D5 C5 B4 A4 | G4:w"
+    },
     "sequence": "4/4: C4 D4 E4 F4 | G4:h hr | G4 A4 B4 C5 | D5 C5 B4 A4 | G4:w",
     "tempo": {
       "open": 70,

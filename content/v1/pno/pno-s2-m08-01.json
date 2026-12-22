@@ -41,6 +41,10 @@
       "en": "Play the C pentascale up and down with both hands an octave apart, with the click at ♩=60: C D E F | G F E D | C for two beats, then two beats of rest. Right hand from C4, left hand from C3. Play it twice without stopping.",
       "tr": "Do pentaskalını iki elle bir oktav arayla, ♩=60'ta klikle çıkıp in: Do Re Mi Fa | Sol Fa Mi Re | iki vuruş Do, sonra iki vuruş sus. Sağ el Do4'ten, sol el Do3'ten. Durmadan iki kez çal."
     },
+    "hands": {
+      "right": "C4 D4 E4 F4 | G4 F4 E4 D4 | C4:h hr | ×2",
+      "left": "C3 D3 E3 F3 | G3 F3 E3 D3 | C3:h hr | ×2"
+    },
     "sequence": "C4 D4 E4 F4 | G4 F4 E4 D4 | C4:h hr | ×2",
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

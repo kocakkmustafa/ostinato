@@ -110,6 +110,7 @@ Json lessonJson(V1Lesson l) {
               if (s.items.isNotEmpty) 'items': _texts(s.items),
             },
         ],
+      if (p.hands case final h?) 'hands': {'right': ?h.right, 'left': ?h.left},
     },
     'fallback': l.fallback.name,
     'safety': l.safety,
@@ -355,6 +356,24 @@ List<Json> buildLessonCases(Json bases) {
         id,
     ],
   );
+  values(
+    'plain',
+    ['practice', 'hands'],
+    [
+      null, 'x', <Object>[], <String, Object>{}, {'both': 'E4'}, //
+      {'right': 'E4 F4'}, {'left': 'C3:h'}, {'right': 'E4 F4', 'left': 'C3:h'},
+      {'right': ' '}, {'right': 5}, {'right': 'E4 F4', 'left': null},
+    ],
+  );
+  edit('plain', 'hands without a sequence', [
+    [
+      ['practice', 'sequence'],
+    ],
+    [
+      ['practice', 'hands'],
+      {'right': 'E4 F4'},
+    ],
+  ]);
   for (final key in ['title', 'goal', 'adaptation']) {
     values(
       'plain',

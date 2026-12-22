@@ -8,6 +8,7 @@ pub mod chord_diagram;
 pub mod ear;
 pub mod rng;
 pub mod triad;
+pub mod voice;
 
 use rng::SplitMix64;
 

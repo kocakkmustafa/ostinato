@@ -47,6 +47,10 @@
       "en": "Play each hand alone once with the click. Then join the hands in two-bar sections, and play the study from start to finish, bars 1–16, at ♩=80. Both hands play every note; on beats where they start together, only the right-hand note is measured.",
       "tr": "Her eli klikle bir kez ayrı çal. Sonra elleri iki ölçülük bölümlerle birleştir ve etüdü baştan sona, 1–16. ölçüleri ♩=80'de çal. İki el her notayı çalar; birlikte başladıkları vuruşlarda yalnız sağ el notası ölçülür."
     },
+    "hands": {
+      "right": "4/4: B5:q. C6:e D6:h | G5:q. A5:e B5:h | C6:q. B5:e A5:h | B5:q. A5:e G5:h | B5:q. C6:e D6:q. B5:e | G5:q. A5:e B5:q. G5:e | C6:q. B5:e A5:q. B5:e | G5:w | A5:q. B5:e C6:q. A5:e | B5:q. G5:e D6:q. B5:e | A5:q. B5:e C6:q. A5:e | B5:q. G5:e D6:h | B5:q. C6:e D6:q. B5:e | G5:q. A5:e B5:q. G5:e | C6:q. B5:e A5:q. B5:e | G5:h G6:q qr",
+      "left": "4/4: G3 D4 B3 D4 | G3 D4 B3 D4 | G3 D4 C4 D4 | G3 D4 B3 D4 | G3 D4 B3 D4 | G3 D4 B3 D4 | G3 D4 C4 D4 | G3 D4 B3 D4 | G3 D4 C4 D4 | G3 D4 B3 D4 | G3 D4 C4 D4 | G3 D4 B3 D4 | G3 D4 B3 D4 | G3 D4 B3 D4 | G3 D4 C4 D4 | B3 D4 G3 qr"
+    },
     "sequence": "4/4: B5:q D4:e C6:e D6:q D4:q | G5:q D4:e A5:e B5:q D4:q | C6:q D4:e B5:e A5:q D4:q | B5:q D4:e A5:e G5:q D4:q | B5:q D4:e C6:e D6:q D4:e B5:e | G5:q D4:e A5:e B5:q D4:e G5:e | C6:q D4:e B5:e A5:q D4:e B5:e | G5:q D4:q B3:q D4:q | A5:q D4:e B5:e C6:q D4:e A5:e | B5:q D4:e G5:e D6:q D4:e B5:e | A5:q D4:e B5:e C6:q D4:e A5:e | B5:q D4:e G5:e D6:q D4:q | B5:q D4:e C6:e D6:q D4:e B5:e | G5:q D4:e A5:e B5:q D4:e G5:e | C6:q D4:e B5:e A5:q D4:e B5:e | G5:q D4:q G6:q qr",
     "tempo": {
       "open": 80,

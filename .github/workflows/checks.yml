@@ -69,7 +69,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
-          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'rust/probe/Cargo.lock', 'rust/probe/Cargo.toml', 'rust/probe/rust-toolchain.toml', 'rust/probe/src/**/*.rs', 'hook/build.dart') }}
           restore-keys: |
             rust-hook-gates-${{ runner.os }}-
 
@@ -171,7 +171,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
-          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'rust/probe/Cargo.lock', 'rust/probe/Cargo.toml', 'rust/probe/rust-toolchain.toml', 'rust/probe/src/**/*.rs', 'hook/build.dart') }}
           restore-keys: |
             rust-hook-gates-${{ runner.os }}-
 
@@ -250,7 +250,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
-          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          key: rust-hook-gates-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'rust/probe/Cargo.lock', 'rust/probe/Cargo.toml', 'rust/probe/rust-toolchain.toml', 'rust/probe/src/**/*.rs', 'hook/build.dart') }}
           restore-keys: |
             rust-hook-gates-${{ runner.os }}-
 
@@ -480,11 +480,29 @@ jobs:
           done
           tool/check_undefined_symbols.sh "$d"/arm64-v8a/libostinato_native.so "$d"/armeabi-v7a/libostinato_native.so "$d"/x86_64/libostinato_native.so
 
+      # O2-114: yalnız kendi kütüphanemiz değil, pakette giden HER .so (MediaPipe, kamera, Flutter motoru...).
+      - name: 16 KB — tüm yerel kütüphaneler (ELF bölüm hizası)
+        run: tool/check_16kb_pages.sh build/app/outputs/bundle/release/app-release.aab
+
+      # O2-114: telefona giden parçalarda kütüphaneler sıkıştırılmadan 16 KB sınırında durmalı.
+      # bundletool 1.18.3, resmi sürüm dosyasının SHA-256'sı ile doğrulanır.
+      - name: 16 KB — paket içindeki konum (zipalign)
+        run: |
+          set -euo pipefail
+          jar="$(mktemp -d)/bundletool.jar"
+          curl -fsSL --retry 3 -o "$jar" https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  $jar" | sha256sum -c -
+          build_tools="$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
+          tool/check_16kb_package.sh build/app/outputs/bundle/release/app-release.aab "$jar" "$ANDROID_HOME/build-tools/$build_tools/zipalign"
+
       - name: Birleşik release manifest — CAMERA yok (OST-CI-MANIFEST-01)
         # Yukarıdaki derleme processReleaseMainManifest'i zaten koşturdu;
         # ek gradle YOK. Betik yol yoksa 2, CAMERA/zorunlu kamera varsa 1
         # ile çıkar → bu mevcut iş kırılır (yeni zorunlu kontrol açılmadı).
         run: python3 tools/verify_merged_manifest_no_camera.py
+
+      - name: Test kitaplığı pakette yok (O2-086)
+        run: python3 tools/check_no_probe_library.py android build/app/outputs/bundle/release/app-release.aab
 
       - name: Boyut bütçesi (OST-127)
         # Ek derleme YOK: yukarıda üretilen AAB ölçülür (zip sıkışık bayt) ve
@@ -571,6 +589,9 @@ jobs:
         # sembolleri bilgi satırı olarak basılır).
         run: tool/check_undefined_symbols.sh build/ios/iphoneos/Runner.app/Frameworks/ostinato_native.framework/ostinato_native
 
+      - name: Test kitaplığı pakette yok (O2-086)
+        run: python3 tools/check_no_probe_library.py ios build/ios/iphoneos/Runner.app
+
       - name: Boyut bütçesi (OST-127)
         # Ek derleme YOK: yukarıda üretilen Runner.app ölçülür (düz dosya
         # baytı, `find -type f` eşdeğeri) ve tools/size_baseline.v1.json
@@ -618,6 +639,14 @@ jobs:
           cargo clippy --locked --workspace --all-targets -- -D warnings
           cargo test --locked --workspace
 
+      # O2-086: rust/probe kendi çalışma alanıdır, yukarıdaki `--workspace` onu kapsamaz.
+      - name: cargo fmt, clippy (-D warnings), test — rust/probe (O2-086)
+        working-directory: rust/probe
+        run: |
+          cargo fmt --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+
       - name: cargo deny (lisans + açıklar + yasak crate + kaynaklar)
         uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2
         with:
@@ -652,7 +681,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .dart_tool/hooks_runner/shared/ostinato
-          key: rust-hook-r0-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'hook/build.dart') }}
+          key: rust-hook-r0-${{ runner.os }}-${{ hashFiles('rust/Cargo.lock', 'rust/rust-toolchain.toml', 'rust/Cargo.toml', 'rust/src/**/*.rs', 'rust/probe/Cargo.lock', 'rust/probe/Cargo.toml', 'rust/probe/rust-toolchain.toml', 'rust/probe/src/**/*.rs', 'hook/build.dart') }}
           restore-keys: |
             rust-hook-r0-${{ runner.os }}-
 

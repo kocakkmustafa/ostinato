@@ -37,6 +37,10 @@
       "en": "Play the four bars with both hands an octave apart, with the click at ♩=70: C E D F | E G, then F for two beats | G F E D | E D, then C for two beats. Right hand from C4 (1 3 2 4 | 3 5 4 | 5 4 3 2 | 3 2 1). Left hand from C3 (5 3 4 2 | 3 1 2 | 1 2 3 4 | 3 4 5).",
       "tr": "Dört ölçüyü iki elle bir oktav arayla, ♩=70'te klikle çal: Do Mi Re Fa | Mi Sol, sonra iki vuruş Fa | Sol Fa Mi Re | Mi Re, sonra iki vuruş Do. Sağ el Do4'ten (1 3 2 4 | 3 5 4 | 5 4 3 2 | 3 2 1). Sol el Do3'ten (5 3 4 2 | 3 1 2 | 1 2 3 4 | 3 4 5)."
     },
+    "hands": {
+      "right": "C4 E4 D4 F4 | E4 G4 F4:h | G4 F4 E4 D4 | E4 D4 C4:h",
+      "left": "C3 E3 D3 F3 | E3 G3 F3:h | G3 F3 E3 D3 | E3 D3 C3:h"
+    },
     "sequence": "C4 E4 D4 F4 | E4 G4 F4:h | G4 F4 E4 D4 | E4 D4 C4:h",
     "tempo": { "open": 70, "target": 70 },
     "pass": { "levelDefault": true }

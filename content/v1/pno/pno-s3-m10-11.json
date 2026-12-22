@@ -52,6 +52,10 @@
       "en": "Play the groups of three with the right hand, up from C4 to C5 and back down. Use the empty bar to move to the left hand and play the same groups from C3. One note per beat at ♩=60; each group fills one bar.",
       "tr": "Üçlü grupları sağ elle Do4'ten Do5'e çıkarak ve geri inerek çal. Boş ölçüde sol ele geç ve aynı grupları Do3'ten çal. ♩=60'ta vuruş başına bir nota; her grup bir ölçüyü doldurur."
     },
+    "hands": {
+      "right": "3/4: C4 D4 E4 | D4 E4 F4 | E4 F4 G4 | F4 G4 A4 | G4 A4 B4 | A4 B4 C5 | C5 B4 A4 | B4 A4 G4 | A4 G4 F4 | G4 F4 E4 | F4 E4 D4 | E4 D4 C4 | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r",
+      "left": "3/4: h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | h.r | C3 D3 E3 | D3 E3 F3 | E3 F3 G3 | F3 G3 A3 | G3 A3 B3 | A3 B3 C4 | C4 B3 A3 | B3 A3 G3 | A3 G3 F3 | G3 F3 E3 | F3 E3 D3 | E3 D3 C3"
+    },
     "sequence": "3/4: C4 D4 E4 | D4 E4 F4 | E4 F4 G4 | F4 G4 A4 | G4 A4 B4 | A4 B4 C5 | C5 B4 A4 | B4 A4 G4 | A4 G4 F4 | G4 F4 E4 | F4 E4 D4 | E4 D4 C4 | h.r | C3 D3 E3 | D3 E3 F3 | E3 F3 G3 | F3 G3 A3 | G3 A3 B3 | A3 B3 C4 | C4 B3 A3 | B3 A3 G3 | A3 G3 F3 | G3 F3 E3 | F3 E3 D3 | E3 D3 C3",
     "tempo": {
       "open": 60,
