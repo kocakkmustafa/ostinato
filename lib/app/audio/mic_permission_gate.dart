@@ -26,7 +26,7 @@ abstract final class MicPermissionGate {
 
   /// Set once a grant is seen. iOS and Android end the process when the
   /// microphone permission is revoked, so it cannot go stale; while set, a
-  /// tap mints and starts synchronously, exactly as before this gate.
+  /// tap asks nothing; it only reads the native state before it mints.
   static bool knownGranted = false;
 
   static bool _pending = false;
@@ -82,21 +82,37 @@ abstract final class MicPermissionGate {
     return run(
       mounted: () => context.mounted,
       mint: () => mintFor(context),
+      refresh: () => PracticeAudioCaptureScope.refreshFor(context),
       start: start,
       skip: skip,
     );
   }
 
-  /// [startAfterPermission] without a [BuildContext].
+  /// [startAfterPermission] without a [BuildContext]. [refresh] reads the state
+  /// a new action needs right before the mint; its false ends the tap without a
+  /// start, null means there is nothing to wait for. A denial just given in the
+  /// prompt is reported at once: it opens nothing, and the app is not in front
+  /// again yet.
   @visibleForTesting
   static Future<void> run({
     required bool Function() mounted,
     required PracticeAudioCaptureAction? Function() mint,
     required Future<void> Function(PracticeAudioCaptureAction? action) start,
+    Future<bool>? Function()? refresh,
     bool skip = false,
   }) async {
     if (_pending) return;
     if (knownGranted || skip) {
+      final read = skip ? null : refresh?.call();
+      if (read != null) {
+        _pending = true;
+        try {
+          if (!await read) return;
+        } finally {
+          _pending = false;
+        }
+        if (!mounted()) return;
+      }
       await start(mint());
       return;
     }
@@ -124,6 +140,11 @@ abstract final class MicPermissionGate {
         // No prompt is shown on this path, and `start` has always run outside
         // the claim (a tap during a slow `start` is not swallowed): release
         // before it.
+        final read = refresh?.call();
+        if (read != null) {
+          if (!await read) return;
+          if (!mounted()) return;
+        }
         _pending = false;
         holding = false;
         await start(mint());
@@ -155,6 +176,11 @@ abstract final class MicPermissionGate {
       knownGranted = true;
       if (!await watch.settled(quiet: quiet, timeout: timeout)) return;
       if (!mounted()) return;
+      final read = refresh?.call();
+      if (read != null) {
+        if (!await read) return;
+        if (!mounted()) return;
+      }
       await start(mint());
     } finally {
       watch?.detach();
