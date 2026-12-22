@@ -11856,6 +11856,7 @@
 "a936e9beddb89b75":"The highest values and the best tempo can come from different runs. Pass a full run at your best tempo or faster, and that one run is shown here instead.",
 "ffee79e612d606ab":"Where a row names a run, heard and accuracy are both from that run. Of the runs you passed, the fastest is shown. Another run may have had higher values, so a number here can be lower than before.",
 "25b53308a065d182":"The highest values can come from different runs. Play one full run without a loop or waiting, and that one run is shown here instead.",
-"8f4e878cb30b5d5e":"This birth month and year do not fit this request. Please check them."
+"8f4e878cb30b5d5e":"This birth month and year do not fit this request. Please check them.",
+"478e326802e86423":"Only for signed-in people who are 18 or older. Signing out or changing the account switches it off. Yula Lab may pass the report on to an error reporting service, without the random code."
 }
 }

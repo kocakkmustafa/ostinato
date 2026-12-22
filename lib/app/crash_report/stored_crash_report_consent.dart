@@ -1,33 +1,34 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:path_provider/path_provider.dart';
-
 import 'crash_report.dart';
 
-/// The learner's stored yes/no for crash reports (OST-007). Default no.
+/// The stored yes/no for crash reports (OST-007). Default no.
 abstract interface class CrashReportChoice implements CrashReportConsent {
+  /// Whether the person here may say yes at all.
+  Future<bool> mayGrant();
+
+  /// Throws when the choice was not stored, also for a yes without
+  /// [mayGrant].
   Future<void> write(bool granted);
 }
 
-/// One device-level file (`ostinato.crash_report.v1.json`) holding only
+/// The file `ostinato.crash_report.v1.json` in one folder, holding only
 /// `schemaVersion` and `granted`. A missing, unreadable or malformed file
-/// answers no and is never rewritten by a read.
-final class FileCrashReportConsent implements CrashReportChoice {
-  const FileCrashReportConsent({this.directory});
-  final Directory? directory;
+/// answers no and is never rewritten by a read. Whose folder it is and who may
+/// say yes is decided by `AccountCrashReportConsent`.
+final class FileCrashReportConsent implements CrashReportConsent {
+  const FileCrashReportConsent({required this.directory});
+  final Directory directory;
 
   static const fileName = 'ostinato.crash_report.v1.json';
 
-  Future<File> _file() async {
-    final root = directory ?? await getApplicationSupportDirectory();
-    return File('${root.path}/$fileName');
-  }
+  File get _file => File('${directory.path}/$fileName');
 
   @override
   Future<bool> granted() async {
     try {
-      final file = await _file();
+      final file = _file;
       if (!await file.exists()) return false;
       final json = jsonDecode(await file.readAsString());
       return json is Map<String, dynamic> &&
@@ -38,9 +39,8 @@ final class FileCrashReportConsent implements CrashReportChoice {
     }
   }
 
-  @override
   Future<void> write(bool granted) async {
-    final file = await _file();
+    final file = _file;
     await file.parent.create(recursive: true);
     final pending = File('${file.path}.tmp');
     await pending.writeAsString(
@@ -51,10 +51,10 @@ final class FileCrashReportConsent implements CrashReportChoice {
   }
 
   /// Removes the choice (and a leftover temp file). Never throws.
-  static Future<void> clear(Directory root) async {
+  static Future<void> clear(Directory directory) async {
     for (final path in [
-      '${root.path}/$fileName',
-      '${root.path}/$fileName.tmp',
+      '${directory.path}/$fileName',
+      '${directory.path}/$fileName.tmp',
     ]) {
       try {
         final f = File(path);
