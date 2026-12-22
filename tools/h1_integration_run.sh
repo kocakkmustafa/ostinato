@@ -36,6 +36,7 @@ stop_if_dirty() {
   if [ -n "$(git status --porcelain --untracked-files=all -- . \
       ':(exclude)docs/evidence/integration' ':(exclude)docs/evidence/xctest')" ]; then
     echo "DUR: ağaç temiz değil ($1); kirli ağaçtan koşu kanıt sayılmaz (meta dirty=false şart)." >&2
+    git status --short >&2
     exit 65
   fi
 }
