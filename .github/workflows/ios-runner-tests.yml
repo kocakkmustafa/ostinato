@@ -2,7 +2,7 @@ name: ios-runner-tests
 
 # O2-114: runs every XCTest of ios/RunnerTests on an iPhone simulator; no other job does.
 # Runs on main, on pull requests into release/**, and on a pull request into main only when it
-# changes ios/** or this file, or when its title contains [ios-tests] (macOS runners are few). NOT a
+# changes ios/**, pubspec.lock or this file, or when its title contains [ios-tests] (macOS runners are few). NOT a
 # required check until it has been green several times (docs/gates/REQUIRED-CHECKS.md). Self-contained on purpose: a release branch gets
 # it by adding this one file. The expected tests are read from the Swift source of the checked-out
 # tree, so a test that does not run, or no test at all, is red.
@@ -31,12 +31,12 @@ jobs:
         with:
           fetch-depth: 2
 
-      - name: Bu PR ios/** ya da bu işi değiştiriyor mu
+      - name: Bu PR ios/**, pubspec.lock ya da bu işi değiştiriyor mu
         id: paths
         run: |
           set -euo pipefail
           changed="$(git diff --name-only --no-renames HEAD^1 HEAD)"
-          if grep -qE '^(ios/|\.github/workflows/ios-runner-tests\.yml$)' <<< "$changed"; then
+          if grep -qE '^(ios/|pubspec\.lock$|\.github/workflows/ios-runner-tests\.yml$)' <<< "$changed"; then
             echo "ios=true" >> "$GITHUB_OUTPUT"
           else
             echo "ios=false" >> "$GITHUB_OUTPUT"
