@@ -1,0 +1,569 @@
+{
+  "about": "Sources of the works in the voice lessons. Facts for credits; no legal statement. \"people\" are those credited here for the tune, the words or the setting; not everyone named in the print. \"firstPrint\" is a year by which the tune was in print; it may be older. \"editionYear\" is the year (or latest year) of the edition or manuscript that the lesson follows.",
+  "works": {
+    "voc-s1-m04-06": {
+      "kind": "source",
+      "title": "Frère Jacques",
+      "people": [
+        {
+          "name": "J.-B. Weckerlin",
+          "died": 1910
+        }
+      ],
+      "firstPrint": 1811,
+      "edition": "J.-B. Weckerlin, Chansons et rondes enfantines, Paris: Garnier, p. 85",
+      "editionYear": 1870,
+      "scan": "https://archive.org/details/chansonsetrondes00weck"
+    },
+    "voc-s1-m04-07": {
+      "kind": "source",
+      "title": "Ah! vous dirai-je, maman",
+      "people": [],
+      "firstPrint": 1761,
+      "edition": "La clé du Caveau, Paris: Capelle, air 25, p. 15",
+      "editionYear": 1811,
+      "scan": "https://archive.org/details/laclducaveau00cape"
+    },
+    "voc-s2-m09-07": {
+      "kind": "source",
+      "title": "Au clair de la lune",
+      "people": [],
+      "firstPrint": 1820,
+      "edition": "Rondes et chansons populaires illustrées, Paris, p. 146",
+      "editionYear": 1886,
+      "scan": "https://archive.org/details/rondesetchansons00verr"
+    },
+    "voc-s2-m09-08": {
+      "kind": "source",
+      "title": "Ode to Joy, theme",
+      "people": [
+        {
+          "name": "Ludwig van Beethoven",
+          "died": 1827
+        },
+        {
+          "name": "August Horn",
+          "died": 1893
+        }
+      ],
+      "firstPrint": 1826,
+      "edition": "Symphonien, piano four hands, vol. 2, Leipzig: Breitkopf & Härtel, p. 240; undated 19th-century print",
+      "editionYear": 1899,
+      "scan": "https://archive.org/details/imslp-no9-op125-beethoven-ludwig-van"
+    },
+    "voc-s2-m09-09": {
+      "kind": "source",
+      "title": "Hänschen klein",
+      "people": [],
+      "firstPrint": 1807,
+      "edition": "Franklin Square Song Collection, selected by J. P. McCaskey, New York: Harper & Brothers, p. 24",
+      "editionYear": 1881,
+      "scan": "https://archive.org/details/franklinsquares03unkngoog"
+    },
+    "voc-s2-m09-10": {
+      "kind": "source",
+      "title": "Au clair de la lune",
+      "people": [],
+      "firstPrint": 1820,
+      "edition": "Rondes et chansons populaires illustrées, Paris, p. 146",
+      "editionYear": 1886,
+      "scan": "https://archive.org/details/rondesetchansons00verr"
+    },
+    "voc-s2-m09-15": {
+      "kind": "source",
+      "title": "Ode to Joy, theme",
+      "people": [
+        {
+          "name": "Ludwig van Beethoven",
+          "died": 1827
+        },
+        {
+          "name": "August Horn",
+          "died": 1893
+        }
+      ],
+      "firstPrint": 1826,
+      "edition": "Symphonien, piano four hands, vol. 2, Leipzig: Breitkopf & Härtel, p. 240; undated 19th-century print",
+      "editionYear": 1899,
+      "scan": "https://archive.org/details/imslp-no9-op125-beethoven-ludwig-van"
+    },
+    "voc-s3-m12-09": {
+      "kind": "source",
+      "title": "Greensleeves",
+      "people": [
+        {
+          "name": "William Chappell",
+          "died": 1888
+        },
+        {
+          "name": "George Alexander Macfarren",
+          "died": 1887
+        }
+      ],
+      "firstPrint": 1855,
+      "edition": "W. Chappell, The Ballad Literature and Popular Music of the Olden Time, London, p. 230",
+      "editionYear": 1855,
+      "scan": "https://archive.org/details/cu31924022433969"
+    },
+    "voc-s3-m12-10": {
+      "kind": "source",
+      "title": "God Rest You Merry, Gentlemen",
+      "people": [
+        {
+          "name": "John Stainer",
+          "died": 1901
+        },
+        {
+          "name": "Henry Ramsden Bramley",
+          "died": 1917
+        }
+      ],
+      "firstPrint": 1815,
+      "edition": "Christmas Carols New and Old, London: Novello, Ewer and Co., No. 1",
+      "editionYear": 1871,
+      "scan": "https://archive.org/details/christmascarolsn00staiiala"
+    },
+    "voc-s3-m14-08": {
+      "kind": "source",
+      "title": "Concone, Op. 9 No. 1",
+      "people": [
+        {
+          "name": "Giuseppe Concone",
+          "died": 1861
+        }
+      ],
+      "firstPrint": 1846,
+      "edition": "Leipzig: C. F. Peters, plate 6437, p. 2",
+      "editionYear": 1880,
+      "scan": "https://archive.org/details/50leconsdechantp00conc"
+    },
+    "voc-s3-m14-09": {
+      "kind": "source",
+      "title": "Vaccai, Lesson I",
+      "people": [
+        {
+          "name": "Nicola Vaccai",
+          "died": 1848
+        },
+        {
+          "name": "Pietro Metastasio",
+          "died": 1782
+        },
+        {
+          "name": "Vincenzo Vannini",
+          "died": 1924
+        }
+      ],
+      "firstPrint": 1834,
+      "edition": "Boston: G. D. Russell, p. 10",
+      "editionYear": 1878,
+      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola"
+    },
+    "voc-s3-test": {
+      "kind": "pool",
+      "members": [
+        "voc-s3-m14-08",
+        "voc-s3-m14-09",
+        "voc-s3-m12-09",
+        "voc-s3-m12-10"
+      ]
+    },
+    "voc-s4-m16-12": {
+      "kind": "source",
+      "title": "Amazing Grace (New Britain)",
+      "people": [
+        {
+          "name": "William Walker",
+          "died": 1875
+        },
+        {
+          "name": "John Newton",
+          "died": 1807
+        }
+      ],
+      "firstPrint": 1829,
+      "edition": "W. Walker, The Southern Harmony, Philadelphia: E. W. Miller, p. 8",
+      "editionYear": 1847,
+      "scan": "https://archive.org/details/southernharmonym00walk"
+    },
+    "voc-s4-m17-11": {
+      "kind": "source",
+      "title": "Vaccai, No. 12",
+      "people": [
+        {
+          "name": "Nicola Vaccai",
+          "died": 1848
+        },
+        {
+          "name": "Pietro Metastasio",
+          "died": 1782
+        },
+        {
+          "name": "Vincenzo Vannini",
+          "died": 1924
+        }
+      ],
+      "firstPrint": 1834,
+      "edition": "Boston: G. D. Russell, p. 20",
+      "editionYear": 1878,
+      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola"
+    },
+    "voc-s4-m17-12": {
+      "kind": "source",
+      "title": "Concone, Op. 9 No. 14",
+      "people": [
+        {
+          "name": "Giuseppe Concone",
+          "died": 1861
+        }
+      ],
+      "firstPrint": 1846,
+      "edition": "Leipzig: C. F. Peters, plate 6437, p. 18",
+      "editionYear": 1880,
+      "scan": "https://archive.org/details/50leconsdechantp00conc"
+    },
+    "voc-s4-m18-10": {
+      "kind": "source",
+      "title": "Frère Jacques",
+      "people": [
+        {
+          "name": "J.-B. Weckerlin",
+          "died": 1910
+        }
+      ],
+      "firstPrint": 1811,
+      "edition": "J.-B. Weckerlin, Chansons et rondes enfantines, Paris: Garnier, p. 85",
+      "editionYear": 1870,
+      "scan": "https://archive.org/details/chansonsetrondes00weck"
+    },
+    "voc-s4-m18-11": {
+      "kind": "source",
+      "title": "Row, Row, Row Your Boat",
+      "people": [
+        {
+          "name": "Eliphalet Oram Lyte",
+          "died": 1913
+        }
+      ],
+      "firstPrint": 1881,
+      "edition": "Franklin Square Song Collection, selected by J. P. McCaskey, New York: Harper & Brothers, p. 69",
+      "editionYear": 1881,
+      "scan": "https://archive.org/details/franklinsquares03unkngoog"
+    },
+    "voc-s4-m19-02": {
+      "kind": "source",
+      "title": "Shenandoah",
+      "people": [
+        {
+          "name": "W. B. Whall",
+          "died": 1917
+        }
+      ],
+      "firstPrint": 1876,
+      "edition": "W. B. Whall, Ships, Sea Songs and Shanties, Glasgow: James Brown & Son, p. 1",
+      "editionYear": 1913,
+      "scan": "https://archive.org/details/shipsseasongssha00whal"
+    },
+    "voc-s4-m19-03": {
+      "kind": "source",
+      "title": "Londonderry Air",
+      "people": [
+        {
+          "name": "George Petrie",
+          "died": 1866
+        },
+        {
+          "name": "Jane Ross",
+          "died": 1879
+        }
+      ],
+      "firstPrint": 1855,
+      "edition": "The Petrie Collection of the Ancient Music of Ireland, Dublin, p. 57",
+      "editionYear": 1855,
+      "scan": "https://archive.org/details/petriecollection01petr"
+    },
+    "voc-s4-m19-04": {
+      "kind": "source",
+      "title": "The Water Is Wide",
+      "people": [
+        {
+          "name": "Cecil J. Sharp",
+          "died": 1924
+        }
+      ],
+      "firstPrint": 1906,
+      "edition": "C. J. Sharp, One Hundred English Folksongs, Boston: Oliver Ditson, No. 39",
+      "editionYear": 1916,
+      "scan": "https://archive.org/details/onehundredenglis00shar"
+    },
+    "voc-s4-m19-05": {
+      "kind": "source",
+      "title": "Early One Morning",
+      "people": [
+        {
+          "name": "William Chappell",
+          "died": 1888
+        },
+        {
+          "name": "George Alexander Macfarren",
+          "died": 1887
+        }
+      ],
+      "firstPrint": 1859,
+      "edition": "W. Chappell, Popular Music of the Olden Time, vol. 2, London, p. 736",
+      "editionYear": 1859,
+      "scan": "https://archive.org/details/popularmusicofol02chapuoft"
+    },
+    "voc-s4-m19-06": {
+      "kind": "source",
+      "title": "Wiegenlied, Op. 49 No. 4",
+      "people": [
+        {
+          "name": "Johannes Brahms",
+          "died": 1897
+        }
+      ],
+      "firstPrint": 1868,
+      "edition": "Berlin: N. Simrock, first edition, p. 11",
+      "editionYear": 1868,
+      "scan": "https://archive.org/details/imslp-lieder-op49-brahms-johannes"
+    },
+    "voc-s4-m19-07": {
+      "kind": "source",
+      "title": "Heidenröslein, D 257",
+      "people": [
+        {
+          "name": "Franz Schubert",
+          "died": 1828
+        },
+        {
+          "name": "Johann Wolfgang von Goethe",
+          "died": 1832
+        }
+      ],
+      "firstPrint": 1821,
+      "edition": "the composer's manuscript, Staatsbibliothek zu Berlin",
+      "editionYear": 1815,
+      "scan": "https://archive.org/details/imslp-d257-op3-no3-schubert-franz"
+    },
+    "voc-s4-m19-08": {
+      "kind": "source",
+      "title": "Komm, lieber Mai, KV 596",
+      "people": [
+        {
+          "name": "Wolfgang Amadeus Mozart",
+          "died": 1791
+        },
+        {
+          "name": "Christian Adolph Overbeck",
+          "died": 1821
+        }
+      ],
+      "firstPrint": 1791,
+      "edition": "Oeuvres de Mozart, Cahier V, Leipzig: Breitkopf & Härtel, p. 58",
+      "editionYear": 1815,
+      "scan": "https://archive.org/details/b2560918x"
+    },
+    "voc-s4-m19-09": {
+      "kind": "source",
+      "title": "Caro mio ben",
+      "people": [
+        {
+          "name": "Tommaso Giordani",
+          "died": 1806
+        },
+        {
+          "name": "Giuseppe Giordani",
+          "died": 1798
+        },
+        {
+          "name": "Alessandro Parisotti",
+          "died": 1913
+        }
+      ],
+      "firstPrint": 1785,
+      "edition": "Anthology of Italian Song, vol. 1, New York: G. Schirmer, p. 131",
+      "editionYear": 1894,
+      "scan": "https://archive.org/details/anthologyofitali00pari"
+    },
+    "voc-s4-m19-10": {
+      "kind": "source",
+      "title": "Concone, Op. 9 No. 5",
+      "people": [
+        {
+          "name": "Giuseppe Concone",
+          "died": 1861
+        }
+      ],
+      "firstPrint": 1846,
+      "edition": "Leipzig: C. F. Peters, plate 6437, p. 6",
+      "editionYear": 1880,
+      "scan": "https://archive.org/details/50leconsdechantp00conc"
+    },
+    "voc-s4-m19-11": {
+      "kind": "source",
+      "title": "Concone, Op. 9 No. 6",
+      "people": [
+        {
+          "name": "Giuseppe Concone",
+          "died": 1861
+        }
+      ],
+      "firstPrint": 1846,
+      "edition": "Leipzig: C. F. Peters, plate 6437, p. 7",
+      "editionYear": 1880,
+      "scan": "https://archive.org/details/50leconsdechantp00conc"
+    },
+    "voc-s4-m19-12": {
+      "kind": "source",
+      "title": "Vaccai, Lesson II",
+      "people": [
+        {
+          "name": "Nicola Vaccai",
+          "died": 1848
+        },
+        {
+          "name": "Pietro Metastasio",
+          "died": 1782
+        },
+        {
+          "name": "Vincenzo Vannini",
+          "died": 1924
+        }
+      ],
+      "firstPrint": 1834,
+      "edition": "Boston: G. D. Russell, p. 12",
+      "editionYear": 1878,
+      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola"
+    },
+    "voc-s4-m19-13": {
+      "kind": "source",
+      "title": "Vaccai, Lesson III",
+      "people": [
+        {
+          "name": "Nicola Vaccai",
+          "died": 1848
+        },
+        {
+          "name": "Pietro Metastasio",
+          "died": 1782
+        },
+        {
+          "name": "Vincenzo Vannini",
+          "died": 1924
+        }
+      ],
+      "firstPrint": 1834,
+      "edition": "Boston: G. D. Russell, p. 14",
+      "editionYear": 1878,
+      "scan": "https://archive.org/details/imslp-pratico-de-canto-vaccai-nicola"
+    },
+    "voc-s4-m19-14": {
+      "kind": "own",
+      "title": "An easy vocalise",
+      "note": "written for this lesson, 2026-12-22"
+    },
+    "voc-s4-m19-15": {
+      "kind": "own",
+      "title": "A study in Turkish folk style",
+      "note": "written for this lesson, 2026-11-01; no collected tune is used"
+    },
+    "voc-s4-m19-16": {
+      "kind": "own",
+      "title": "A quick, bright tune",
+      "note": "written for this lesson, 2026-12-22"
+    },
+    "voc-s4-m19-17": {
+      "kind": "source",
+      "title": "Sakura Sakura",
+      "people": [
+        {
+          "name": "Izawa Shuji",
+          "died": 1917
+        }
+      ],
+      "firstPrint": 1888,
+      "edition": "Collection of Japanese Koto Music, Tokyo: Department of Education, No. 2",
+      "editionYear": 1888,
+      "scan": "https://archive.org/details/collectionjapan00gakkgoog"
+    },
+    "voc-s4-m19-19": {
+      "kind": "pool",
+      "members": [
+        "voc-s4-m19-02",
+        "voc-s4-m19-03",
+        "voc-s4-m19-04",
+        "voc-s4-m19-05",
+        "voc-s4-m19-15",
+        "voc-s4-m19-16",
+        "voc-s4-m19-17",
+        "voc-s4-m19-06",
+        "voc-s4-m19-07",
+        "voc-s4-m19-08",
+        "voc-s4-m19-09",
+        "voc-s4-m19-10",
+        "voc-s4-m19-11",
+        "voc-s4-m19-12",
+        "voc-s4-m19-13",
+        "voc-s4-m19-14"
+      ]
+    },
+    "voc-s4-m19-20": {
+      "kind": "pool",
+      "members": [
+        "voc-s4-m19-02",
+        "voc-s4-m19-03",
+        "voc-s4-m19-04",
+        "voc-s4-m19-05",
+        "voc-s4-m19-15",
+        "voc-s4-m19-16",
+        "voc-s4-m19-17",
+        "voc-s4-m19-06",
+        "voc-s4-m19-07",
+        "voc-s4-m19-08",
+        "voc-s4-m19-09",
+        "voc-s4-m19-10",
+        "voc-s4-m19-11",
+        "voc-s4-m19-12",
+        "voc-s4-m19-13",
+        "voc-s4-m19-14"
+      ]
+    },
+    "voc-s4-m19-21": {
+      "kind": "pool",
+      "members": [
+        "voc-s4-m19-02",
+        "voc-s4-m19-03",
+        "voc-s4-m19-04",
+        "voc-s4-m19-05",
+        "voc-s4-m19-17",
+        "voc-s4-m19-10",
+        "voc-s4-m19-11",
+        "voc-s4-m19-12",
+        "voc-s4-m19-13",
+        "voc-s4-m19-14"
+      ]
+    },
+    "voc-s4-test": {
+      "kind": "pool",
+      "members": [
+        "voc-s4-m19-02",
+        "voc-s4-m19-03",
+        "voc-s4-m19-04",
+        "voc-s4-m19-05",
+        "voc-s4-m19-15",
+        "voc-s4-m19-16",
+        "voc-s4-m19-17",
+        "voc-s4-m19-06",
+        "voc-s4-m19-07",
+        "voc-s4-m19-08",
+        "voc-s4-m19-09",
+        "voc-s4-m19-10",
+        "voc-s4-m19-11",
+        "voc-s4-m19-12",
+        "voc-s4-m19-13",
+        "voc-s4-m19-14"
+      ]
+    }
+  }
+}

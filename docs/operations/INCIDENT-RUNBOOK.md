@@ -102,7 +102,7 @@ A short note in the internal record (not in this public repo if it names a perso
 
 | Missing | Effect | Pointer |
 |---|---|---|
-| Crash sending is off | Store panels are the only crash numbers; a startup failure is reported nowhere | `lib/main.dart:38-47` (denied consent, no-network sender); `lib/app/crash_report/crash_report.dart:19-20` (no setting) |
+| Crash sending is off | Store panels are the only crash numbers; a startup failure is reported nowhere | `lib/app/crash_report/crash_report_release.dart` (flag closed: denied consent, no-network sender, hidden setting) |
 | No uptime check or alert | An outage is found when a user tells someone; nothing runs against live | no workflow checks live; schedules are only CI (`docs/operations/OPERATIONS-HANDBOOK.md`) |
 | No test environment | Live is the only hosted Supabase project named; testing is the local stack only | `core:docs/80-YEREL-SUPABASE.md` (local, "prod'a hiçbir istek gitmez") |
 | No on-call | Nobody reacts outside a session the founder starts | team shape (one founder plus AI sessions) |

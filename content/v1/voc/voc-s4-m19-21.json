@@ -18,8 +18,8 @@
       "tr": "1. bölüm, halk ezgisi: bu modülde geçtiğin halk ezgilerinden birini seç ve kendi hedef temposunda söyle."
     },
     {
-      "en": "Part 2, vocalise: choose one of the Concone, Vaccai or Panofka lessons you passed and sing it at its target tempo.",
-      "tr": "2. bölüm, vokaliz: geçtiğin Concone, Vaccai ya da Panofka derslerinden birini seç ve kendi hedef temposunda söyle."
+      "en": "Part 2, vocalise: choose a vocalise you passed (Concone, Vaccai or the easy vocalise) and sing it at its target tempo.",
+      "tr": "2. bölüm, vokaliz: geçtiğin bir vokalizi seç (Concone, Vaccai ya da kolay vokaliz) ve kendi hedef temposunda söyle."
     },
     {
       "en": "Use your map and your routine: stance, one easy breath, breaths only at the marks, and a calm ending. Sing from memory if you can; the line on screen is allowed.",
@@ -104,7 +104,7 @@
     "en": "For a part that did not pass, redo that piece's lesson, then retake only that part.",
     "tr": "Geçmeyen bölüm için o parçanın dersini tekrarla, sonra yalnız o bölümü yeniden dene."
   },
-  "repertoire": "Part 1 pool: Shenandoah, Londonderry Air, The Water Is Wide, Early One Morning, De Colores, Sakura Sakura (traditional; see voc-s4-m19-02…05, 16, 17). The Turkish folk melody (voc-s4-m19-15) joins the pool only after legal review. Part 2 pool: Giuseppe Concone (1801–1861), 50 Lezioni, Op. 9; Nicola Vaccai (1790–1848), Metodo pratico di canto italiano, words by Pietro Metastasio (1698–1782) (London, 1832); Heinrich Panofka (1807–1887), an easy vocalise (see voc-s4-m19-10…14). Public domain, legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato. Melodies to be transcribed from the sources before the lines are measured.",
+  "repertoire": "Part 1 pool: Shenandoah, Londonderry Air, The Water Is Wide, Early One Morning, Sakura Sakura (see voc-s4-m19-02…05 and 17). Part 2 pool: Giuseppe Concone (1801–1861), Op. 9; Nicola Vaccai (1790–1848), Metodo pratico (see voc-s4-m19-10…13); the original vocalise of voc-s4-m19-14. Sources stand in those lessons. Public domain, legal review pending. Degrees, personal key, accompaniment and tempo by Ostinato.",
   "minutes": 20,
   "expertPending": true
 }

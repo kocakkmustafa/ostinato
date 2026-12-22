@@ -86,7 +86,7 @@ Platform notes found by that search: store product ids and store links differ (`
 | Third-party licences page | open (Settings) | same | `lib/app/licenses/` | `test/licenses/ostinato_licenses_test.dart` | none |
 | Terms and privacy links (membership page, Core account page) | open; pages are on yulalab.com | same | `lib/app/ostinato_membership_page.dart:703-713` | none found | live (site text equals app, not checked) |
 | **Crash reporting** | | | | | |
-| Crash record hooks | partly: built, consent always answers no, sender does nothing (`lib/main.dart:38-45`); no other sender implementation in `lib/` | same (platform name only is added) | `lib/app/crash_report/` | `test/crash_report_test.dart` | secret, live, founder (consent setting needs new strings) |
+| Crash record hooks | built, switched off (`ostinatoCrashReportSenderConfigured`): consent answers no, nothing is sent; consent of one signed-in adult and the real sender exist behind the flag (O2-098) | same (platform name only is added) | `lib/app/crash_report/` | `test/crash_report_test.dart`, `test/ost_007_crash_consent_test.dart`, `test/o2_098_crash_consent_account_test.dart` | live, founder (server switch, store declarations, his word) |
 | **Recording of own playing** | | | | | |
 | Listen to my own take (off by default, one run, temporary file deleted on leaving) | open as a setting | same | `lib/app/practice/own_recording/` | `test/own_recording_test.dart`, `test/recorder_background_guard_test.dart` | device |
 
@@ -111,4 +111,4 @@ Not fixed in this change.
 - The README claim of 10 posture lessons outside the course count (`README.md:5`) and the claim that the library lists them were not counted.
 - Whether the site text, store listing and app agree (the Scope threshold line) was not compared.
 - Accessibility is covered by widget tests; no screen reader or large-text run on a phone.
-- Network behaviour: the crash path was searched for other senders (none in `lib/`), and `lib/` has no direct HTTP client use; calls through Core's account package were not traced.
+- Network behaviour: the crash path has one sender (`crash_report_release.dart`, built only with the flag open), and `lib/` has no direct HTTP client use; calls through Core's account package were not traced.

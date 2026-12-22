@@ -51,7 +51,7 @@ How many steps and which percentages: the founder's choice. Two steps before ful
 | App Store crash data of the new version against the baseline | App Store Connect, Xcode Organizer (founder, panel) | yes, with enough users |
 | New store reviews and ratings of the new version | panels (founder) | yes |
 | Support mail and the support page | founder | yes, manual |
-| In-app crash reports | none: sending is off (`lib/main.dart:38-47`, `lib/app/crash_report/crash_report.dart:19-20`) | no |
+| In-app crash reports | none: sending is off (`lib/app/crash_report/crash_report_release.dart`, flag closed) | no |
 | Purchase verification error rate | none: the store-check failure path writes no log line (`core:supabase/functions/motion-verify-purchase/index.ts:97-104`); only response codes appear in the Supabase dashboard (founder) | no (only counts of response codes, by hand, in the dashboard; not verified) |
 | Sign-in failures | none in the repo; Supabase auth logs in the dashboard (founder; not verified) | no |
 | Uptime of the backend | none | no |

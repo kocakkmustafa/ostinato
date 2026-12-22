@@ -14,7 +14,7 @@ The app is a thin shell over three parts: the shell in `lib/`, two sub-packages,
 |---|---|
 | `audio/` | Microphone capture channel to native code, route and interruption state, audio arbiter, mic permission gate (`audio/audio_capture_channel.dart`, `audio/mic_permission_gate.dart`) |
 | `course/` | Ear-course review scheduling and weak-point store (`course/rust_ear_review_scheduler.dart`) |
-| `crash_report/` | Consent-gated crash record, filter and restriction check (`crash_report/crash_report.dart`) |
+| `crash_report/` | Consent of one signed-in adult, crash record, filter, restriction check and sender (`crash_report/crash_report.dart`, `account_crash_report_consent.dart`) |
 | `curriculum/` | Lesson file model (`curriculum/v1_lesson.dart`) |
 | `design/` | Theme, tokens, app scope (`design/ostinato_tokens.dart`) |
 | `drill/` | Ear and chord drill generation and screens (`drill/drill_generator.dart`) |
@@ -108,10 +108,10 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 2.6 Crash record (wired off in release)
 
-1. `main.dart` builds the reporter through `buildReleaseCrashReporter` (`crash_report/crash_report_release.dart`): `DeniedCrashReportConsent` while `ostinatoCrashReportSenderConfigured` is false, always `NoNetworkCrashReportSender`, and installs it (decision D-5).
-2. With consent denied nothing is sent; the sender class sends nothing even if asked (`crash_report/crash_report.dart:19-26`, `:169-171`).
-3. If it were switched on, the record is class name plus the app's own stack frames only (`crash_report.dart:6-11`), sent to Core's `motion-observe` (`core:supabase/functions/motion-observe/index.ts:44-52`, table `motion_observations`).
-4. A stored yes/no exists (`crash_report/stored_crash_report_consent.dart`, default no) but its settings row is hidden while the flag is false, so no user can set it. The server function is in Core but its live deployment is not verified.
+1. `main.dart` builds the reporter through `buildReleaseCrashReporter` (`crash_report/crash_report_release.dart`): while `ostinatoCrashReportSenderConfigured` is false it holds `DeniedCrashReportConsent`, `NoNetworkCrashReportSender` and an empty address, so nothing is asked and nothing is sent (decision D-5).
+2. The yes belongs to one signed-in account (`crash_report/account_crash_report_consent.dart`, O2-098): one small file in `accounts/<uuid>/`, default no. Only an account with a declared age of 18 or older can give it, on a device without an age limit. Sign-out and a change of account take it back at once in memory and then delete the file; the first look at the account after a start deletes what an ended session or a stopped clean-up left. A server that cannot be reached is not a sign-out. Until it is known who is signed in the answer is no, so a failed start is not reported. Account deletion removes it with the folder.
+3. When the flag is open, the record is class name plus the app's own stack frames only (`crash_report.dart`), under the same rules as Core's validator, and goes once to Core's `motion-observe` (table `motion_observations`). `FunctionCrashReportSender` (`crash_report_release.dart`) has its own client with the publishable key and never the session; no repeat, no queue, ten seconds at most.
+4. The settings row is hidden while the flag is false, so no user can say yes. The live state of the server function is not verified.
 
 ### 2.7 Account deletion
 
