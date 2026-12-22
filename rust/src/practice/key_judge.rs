@@ -7,7 +7,7 @@
 //!
 //! Eşikler varsayılandır, öğretmen onayı bekler (mikrofon yargısındaki gibi).
 
-use super::keys::{Hand, KeySchedule, KeyTarget, Release};
+use super::keys::{put_in_order, Hand, KeySchedule, KeyTarget, Release};
 use super::rhythm::{median_of, RhythmTiming};
 
 /// Mikrofon yargısıyla aynı eşleşme penceresi (`practice_judge.dart`).
@@ -378,7 +378,7 @@ pub fn judge_keys(
     let on_time_ms = check(presses, run)?;
     let mut order: Vec<usize> = (0..presses.len()).collect();
     let down = |i: usize| presses.get(i).map_or(0.0, |p| p.down_ms);
-    order.sort_by(|a, b| down(*a).total_cmp(&down(*b)));
+    put_in_order(&mut order, |a, b| down(*a) < down(*b));
 
     let targets = &schedule.targets;
     let found = match run.clock {

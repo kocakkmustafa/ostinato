@@ -178,6 +178,22 @@ fn hand_line(line: &str, hand: Hand) -> Result<HandLine, ScoreError> {
     })
 }
 
+/// Kararlı araya sokma sıralaması. Girdi neredeyse sıralıdır (tek tek sıralı iki
+/// satır, saat sırasıyla gelen basışlar); `sort_by`ın genel kodu kitaplığa bunun
+/// yaklaşık on katını ekler.
+pub(super) fn put_in_order<T>(items: &mut [T], before: impl Fn(&T, &T) -> bool) {
+    for end in 1..items.len() {
+        let mut i = end;
+        while let Some([a, b]) = items.get_mut(i.wrapping_sub(1)..=i) {
+            if !before(b, a) {
+                break;
+            }
+            std::mem::swap(a, b);
+            i -= 1;
+        }
+    }
+}
+
 impl KeySchedule {
     /// En az bir el gerekir. İki el varsa ölçüleri ve uzunlukları aynı olmalı.
     ///
@@ -205,11 +221,11 @@ impl KeySchedule {
             all.targets.extend(other.targets);
         }
         let mut targets = all.targets;
-        targets.sort_by(|a, b| {
+        put_in_order(&mut targets, |a, b| {
             if (a.start_beat - b.start_beat).abs() <= SAME_BEAT {
-                a.midi.cmp(&b.midi)
+                a.midi < b.midi
             } else {
-                a.start_beat.total_cmp(&b.start_beat)
+                a.start_beat < b.start_beat
             }
         });
 
