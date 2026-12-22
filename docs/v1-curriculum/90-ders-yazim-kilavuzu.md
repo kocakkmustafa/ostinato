@@ -147,10 +147,12 @@ Hangi derslerin bu gruba girdiğini test listeler. Motor tarafı (A2'de legato/b
    python3 tool/curriculum_lint.py --check
    flutter test test/v1_lesson_content_test.dart
    python3 tool/build_message_ids.py --pending content/v1
+   (cd rust && cargo test --locked -p ostinato_parity --test r6_lesson_check)
    ```
    - İlki plan bağını ve yasak kelimeyi denetler.
    - İkincisi alan biçimini denetler.
    - Üçüncüsü yeni kimlikleri ve dillerin eksiklerini listeler.
+   - Dördüncüsü ritim ve hedefi, iki dilin sayı ve notalarını, kaynak kaydını denetler (kurallar: `rust/src/lesson/check/`).
 4. Bir dalga (modül ya da seviye) bitince:
    - örneklem okuması: dersin %10'u, en az 3 ders;
    - rapor satırı: `scratch/2026-10-23-ekip-dagitimi/raporlar/ostinato.tr.md`.
