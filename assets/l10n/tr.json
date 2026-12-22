@@ -12162,6 +12162,27 @@
 "ea5dfed46622b3a3":"Gitarın sapındaki parmakların ve kalçalarının altı değerlendirilmez. Kalçalarını kadrajda tutan mesafede bir parmak ucu yalnızca birkaç piksel genişliğindedir; referansımızın dayandığı eğitim görüntüleri de belden yukarı çekilmiştir.",
 "23b7b48e525207a8":"Kalçanın altı ölçülmez. Duruş referansımız belden yukarı çekilmiş gitar eğitim görüntülerinden oluşturulduğu için dizler ve ayak bilekleri çoğunlukla kadrajda yoktur. Bacak noktaları olmadan ayak taburesiyle bacak bacak üstüne oturmayı ayıramayız.",
 "469e7a6b8d5dded6":"Yalnız kayıtlı eğitmen referansları; bu sürümde kamera değerlendirmesi kapalıdır. Bant, dirsek ve önkol için statik referans aralığını gösterir. Kendi dirsek açın gösterilmez; bu sayfa vücudunu ölçmez veya duruşunu değerlendirmez.",
-"3b2be6727f6bddf3":"Bu tarihsel referans notlarını okuyabilirsin. Notlar kişisel ölçüm veya puan sunmaz; kamera değerlendirmesi vaadi taşımaz."
+"3b2be6727f6bddf3":"Bu tarihsel referans notlarını okuyabilirsin. Notlar kişisel ölçüm veya puan sunmaz; kamera değerlendirmesi vaadi taşımaz.",
+"82f9021229cb3444":"Satıra göz gezdir. Basamakla ilerleyen satırlar seç; her nota bir üst ya da alt çizgi ya da aralık olsun.",
+"3331196cced8e7e8":"1. bölüm: 6 soruyu cevapla (majör mü minör mü üçlü; donanımdan ton). 2. bölüm: üç notalık 2 dikte yaz. 3. bölüm: bir satır dinle ve iki porteden hangisine uyduğunu seç. Her bölüm ayrı geçilir; akor, ton ve dikte bölümleri kısa olduğu için oralarda ilk cevapların hepsi doğru olmalı. Kendi kontrolün: elindeki notalardan yeni bir dört ölçülük satırı sabit ♩=60'ta, kendi oktavında söyle.",
+"0ca2a845dbfa58c9":"Beş bölümü tamamla. 1 Akort: altı tel. 2 Tek notalar: tüm tellerde ♩=72'de yeni bir sekiz ölçülük dizi. 3 Akorlar: Em, Am, E, A, D, G, C sırayla, tel tel. 4 Geçiş ve ritim: ♩=70'te sekiz ölçü dörtlük vuruşla G–D–Em–C. 5 Kulak, kendi kontrolün: bakmadan bir açık tel çal ya da birinden çalmasını iste ve hangi tel olduğunu söyle. Bunu 6 kez yap.",
+"408160130be12b3e":"Çaldığım dizi yavaş tempoda eşit ve net kaldı.",
+"f58799f5a0508b51":"1. bölüm: iki oktavlık şekli klikle ♩=90'da sekizliklerle bir kez çıkıp in. 2. bölüm, kendi kontrolün: ♩=90'da yalnız şeklin notalarıyla dört ölçü doğaçlama yap.",
+"1181e306837a4330":"Blues'un 11. ve 12. ölçüsünü, yani dönüş cümlesini klikle çal. Bunu dört ayrı turda yap.",
+"d5b4f53bd5bef8da":"Test beş bölümden oluşur. Her bölümü kendin kontrol edersin.",
+"44c20f91e5adb4dd":"Her denemede yeni malzeme seç.",
+"28262faf4b67b915":"Her denemede yeni malzeme seç. Kurulumunu değiştirirsen ilk elektro dersindeki mikrofon testini yeniden yap.",
+"650a464f9fb8e7cf":"5. bölüm, kulak: bakmadan bir açık teli dinle ve hangi tel olduğunu söyle.",
+"da14877d82a5017d":"Bu geçişin üç bölümü var: 6 tanıma sorusu, 2 dikte ve bir satırı portesiyle eşleştirme. Deşifreyi kendin kontrol edersin.",
+"7ed25d433b3017ef":"4. bölüm, nota okuma: iki anahtardan 20 notayı adlandır.",
+"658cd6835aa26c1c":"Bu geçişin iki bölümü var. Gam ölçülür; doğaçlamayı kendin kontrol edersin.",
+"f696d54d55f60cbc":"2. bölüm, doğaçlama: ♩=90'da dört ölçü, yalnız şeklin 12 notasıyla.",
+"f7a8aaaba51699f8":"Çalıştığın her gün bir kez sayılır. Mikrofonla en az bir dakika çalışman ve “Uygulama dışında çaldım” işaretin sayılır. Ders işaretlemek sayılmaz. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.",
+"40f9803d1bd052ba":"Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. En düşük oran 1. seviyede, en yüksek oran 4. seviyede istenir. Her kursun 1. seviyesi ücretsizdir; sonraki seviyeler Ostinato veya Motion+ aboneliği gerektirir.",
+"0a52403fc2b8b33e":"Mikrofonlu derslerde her nota doğru, farklı nota ya da duyamadım diye işaretlenir. Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. En düşük oran 1. seviyede, en yüksek oran 4. seviyede istenir.",
+"3fee02d23ad311ae":"Ölçülen bir dersi geçmek için notalarının ya da vuruşlarının yeterli bir kısmı doğru olmalı. En düşük oran 1. seviyede, en yüksek oran 4. seviyede istenir. Her kursun 1. seviyesi ücretsizdir; sonraki seviyeler Ostinato üyeliği gerektirir.",
+"7b8b606693872170":"Sonraki tur hedef tempoda (♩={v0}): o tur geçiş için sayılır",
+"9e588f66d8bff0ee":"Bu test bölüm bölüm ilerler. Ekran bölümleri cevaplanır; söylemeyi kendin kontrol edersin ve sonucu belirlemez.",
+"36d723e39d5024dc":"Hedef temponun altında geçtin. Dersi tamamlamak için ♩={v0} temposunda geç."
 }
 }

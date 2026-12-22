@@ -231,8 +231,13 @@ void main() {
         l,
         existing: _check(l.id, V1CheckEvidence.testPass),
       );
-      expect(_status(tester), V1CourseCopy.readerOpenedMeasured.$1);
-      expect(find.textContaining('self-reported'), findsNothing);
+      // O2-096: the parts by how each was judged, then what opened.
+      expect(
+        _status(tester),
+        'Test passed: ${l.requiredParts.measured} measured, '
+        '${l.requiredParts.answered} answered. '
+        '${V1CourseCopy.readerModuleOpen.$1}',
+      );
     });
 
     testWidgets('opened as "not measured": a passed drill', (tester) async {

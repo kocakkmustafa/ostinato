@@ -196,7 +196,7 @@ void main() {
     await tester.tap(find.byKey(const Key('drill-back')));
     await tester.pumpAndSettle();
     expect(checks.checks[l.id]!.evidence, V1CheckEvidence.drillPass);
-    expect(find.text(DrillCopy.passed.$1), findsOneWidget);
+    expect(find.text(DrillCopy.passedPlaying.$1), findsOneWidget);
     final status = V1CourseState(course, const {}, checks.checks).status(l);
     expect(status, V1LessonStatus.drillPassed);
   });

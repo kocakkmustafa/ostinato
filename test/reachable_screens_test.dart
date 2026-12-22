@@ -378,7 +378,7 @@ void main() {
       await tapIfPossible(t, find.byKey(const Key('onboarding-primary')));
     }
     note(t, '2 Library', 'LibraryScreen', arrival: 'root');
-    requireSubstance(t, 'Library', 'Measured practice. Tuner. Weekly goal.');
+    requireSubstance(t, 'Library', 'Guitar practice. Tuner. Weekly goal.');
 
     // Ayarlar
     if (await tapIfPossible(t, find.text('⚙'))) {
@@ -468,7 +468,7 @@ void main() {
       requireSubstance(
         t,
         'Instrument',
-        'Measured practice. Tuner. Weekly goal.',
+        'Guitar practice. Tuner. Weekly goal.',
       );
       // ── OST-139: gitar sayfasındaki kartlar ──────────────────────────
       if (await tapIfPossible(

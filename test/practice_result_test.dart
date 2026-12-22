@@ -323,7 +323,7 @@ void main() {
       expect(find.text('100%'), findsNWidgets(2));
       expect(find.text('Timing'), findsOneWidget);
       expect(find.text('Completed at the target tempo'), findsOneWidget);
-      expect(find.text('The next lesson is open.'), findsOneWidget);
+      expect(find.text('The next module is open.'), findsOneWidget);
       expect(find.text('Accuracy ≥ 80%'), findsOneWidget);
       expect(find.text('Heard ≥ 80%'), findsOneWidget);
       expect(find.text('Opening tempo ♩=50 or faster'), findsOneWidget);
@@ -350,7 +350,7 @@ void main() {
       expect(find.text('calibrate first'), findsNothing);
     });
 
-    testWidgets('opening-tempo pass: next lesson opens, target still to go', (
+    testWidgets('opening-tempo pass: next module opens, target still to go', (
       tester,
     ) async {
       final s = summary(List.filled(8, c), bpm: 50);
@@ -363,10 +363,10 @@ void main() {
       expect(action, isA<ResultActionPerformance>());
       await show(tester, s, locale: 'tr');
       expect(find.text('Açılış temposunda geçtin'), findsOneWidget);
-      expect(find.text('Sıradaki ders açıldı.'), findsOneWidget);
+      expect(find.text('Sonraki modül açık.'), findsOneWidget);
       expect(
         find.text(
-          'Açılış temposu sıradaki dersi açar. Bu dersi "tamamlandı" yapmak için hedef tempoda (♩=60) geç.',
+          'Hedef temponun altında geçtin. Dersi tamamlamak için ♩=60 temposunda geç.',
         ),
         findsOneWidget,
       );

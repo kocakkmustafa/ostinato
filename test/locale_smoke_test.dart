@@ -49,8 +49,11 @@ void main() {
       findsNothing,
     );
     // v1 (2026-11-01): kartlar ölçülü pratiği ve kapalı kursu Türkçe söyler.
-    expect(find.text('Ölçülü pratik. Akort. Haftalık hedef.'), findsOneWidget);
-    expect(find.textContaining('Ölçülü pratik açık'), findsOneWidget);
+    expect(
+      find.text('Gitar çalışması. Akort. Haftalık hedef.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Gitar kursu açık'), findsOneWidget);
     // OST-016 (2.0): voice and piano left the library, so no closed-course
     // line is shown (it was 2 before). Positive twin: the guitar lines above.
     expect(find.textContaining('Kapalı · Bu kurs'), findsNothing);
@@ -207,7 +210,7 @@ void main() {
         .widgetList<RichText>(find.byType(RichText))
         .map((widget) => widget.text.toPlainText())
         .join(' ');
-    expect(rowCopy, contains('Kalçanızın altı ölçülmez'));
+    expect(rowCopy, contains('Kalçanın altı ölçülmez'));
     expect(rowCopy, isNot(contains('Nothing below your hips')));
     expect(tester.takeException(), isNull);
   });
@@ -261,9 +264,10 @@ void main() {
         ),
       ),
     );
-    expect(find.text('ÖLÇÜMÜN DAYANDIĞI ARALIK'), findsOneWidget);
+    expect(find.text('NEYİ HEDEFLEMELİ'), findsOneWidget);
     expect(find.textContaining('gitar eğitmeni'), findsOneWidget);
-    expect(find.text('BAŞLAMADAN ÖNCE'), findsOneWidget);
+    // The camera is closed, so no setup check is announced (O2-095).
+    expect(find.text('BAŞLAMADAN ÖNCE'), findsNothing);
     expect(find.text('Kurulum denetimini başlat'), findsOneWidget);
     expect(find.text('What you’re measured against'), findsNothing);
   });
@@ -358,9 +362,11 @@ void main() {
     );
 
     await tester.pumpWidget(page(const Locale('en'), source));
-    expect(find.text(source), findsOneWidget);
+    // O2-095: one plain sentence stands for the long research note.
+    expect(find.text(source), findsNothing);
+    expect(find.textContaining('only 15.3%'), findsOneWidget);
     await tester.pumpWidget(page(const Locale('tr'), source));
-    expect(find.textContaining('Çaldığınız ses ölçülmez'), findsOneWidget);
+    expect(find.textContaining('yalnız %15,3'), findsOneWidget);
     await tester.pumpWidget(page(const Locale('tr'), '$source changed'));
     expect(find.text('$source changed'), findsOneWidget);
   });
@@ -465,7 +471,7 @@ void main() {
         ),
       ),
     );
-    expect(find.textContaining('Kalçanızın altı ölçülmez'), findsOneWidget);
+    expect(find.textContaining('Kalçanın altı ölçülmez'), findsOneWidget);
     expect(find.textContaining('Bacakları gerçekten kadraja'), findsOneWidget);
     expect(tester.takeException(), isNull);
 
@@ -480,7 +486,7 @@ void main() {
       ),
     );
     expect(
-      find.textContaining('Kendi dirsek açınız gösterilmez'),
+      find.textContaining('Kendi dirsek açın gösterilmez'),
       findsOneWidget,
     );
     expect(find.textContaining('39–105° arasında'), findsOneWidget);
