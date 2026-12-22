@@ -242,10 +242,12 @@ void main() {
       expect(_notice, findsOneWidget);
       // The first account's file is read once more and nobody takes the event.
       file(_progressFile).writeAsStringSync(bytes);
-      await t.runAsync(
+      await pumpUntilEvent(
+        t,
         V1PracticeProgressStore(
           directoryProvider: () async => account(null),
-        ).load,
+        ).load(),
+        'the read',
       );
       user.value = 'u1';
       await t.pump();
