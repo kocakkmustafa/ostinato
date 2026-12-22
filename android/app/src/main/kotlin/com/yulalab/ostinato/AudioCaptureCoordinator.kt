@@ -104,8 +104,9 @@ internal class AudioCaptureCoordinator(
   private val gate = arbiter?.gate ?: Any()
 
   companion object {
-    /** Buffers that wait for the main thread; one more is dropped. */
-    const val MAX_WAITING_CHUNKS = 1
+    /** Buffers that wait for the main thread; one more is dropped. The practice grid ends on a
+     * hole in the capture clock, so a short stall there may not drop one: at most about 2.7 s. */
+    const val MAX_WAITING_CHUNKS = 32
   }
 
   private val tombstones = mutableSetOf<String>()

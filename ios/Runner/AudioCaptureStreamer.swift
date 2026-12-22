@@ -118,9 +118,11 @@ final class PlaybackOverlapTracker {
   }
 }
 
-/// Buffers that wait for the main thread. One more than [limit] is dropped.
+/// Buffers that wait for the main thread. The practice grid ends on a hole in
+/// the capture clock, so a short stall there may not drop one: the limit is
+/// about 1.4 to 3.2 s of sound, by buffer size. It stays bounded (about 1 MB).
 final class CaptureBacklog {
-  static let limit = 1
+  static let limit = 32
   private let lock = NSLock()
   private var waiting = 0
   func take() -> Bool {
