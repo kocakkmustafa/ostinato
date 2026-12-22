@@ -24,8 +24,8 @@ const _otherUserId = '22222222-2222-2222-2222-222222222222';
 const _monthly = 'com.yulalab.ostinato.individual.monthly';
 
 const _sentence =
-    'This store subscription is not linked to your account yet. To use it '
-    'here, choose “Restore purchases”.';
+    'To use this store subscription with your account, choose “Restore '
+    'purchases”.';
 
 String _session([String id = _userId]) => jsonEncode({
   'access_token': 'local-test-token',

@@ -43,8 +43,8 @@ abstract final class MembershipCopy {
   /// O2-052: the store purchase belongs to an account that no longer exists;
   /// it moves only when the person asks. {v0} is the label of the button.
   static const UiCopy restoreRequired = (
-    'This store subscription is not linked to your account yet. To use it here, choose “{v0}”.',
-    'Bu mağaza aboneliği henüz hesabına bağlı değil. Burada kullanmak için “{v0}” düğmesine dokun.',
+    'To use this store subscription with your account, choose “{v0}”.',
+    'Bu mağaza aboneliğini hesabında kullanmak için “{v0}” düğmesine dokun.',
   );
 
   /// OST-085: an account with no age declaration that is not a member is asked

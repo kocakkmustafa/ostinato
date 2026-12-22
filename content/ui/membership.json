@@ -28,8 +28,8 @@
     },
     {
       "id": "restoreRequired",
-      "en": "This store subscription is not linked to your account yet. To use it here, choose “{v0}”.",
-      "tr": "Bu mağaza aboneliği henüz hesabına bağlı değil. Burada kullanmak için “{v0}” düğmesine dokun."
+      "en": "To use this store subscription with your account, choose “{v0}”.",
+      "tr": "Bu mağaza aboneliğini hesabında kullanmak için “{v0}” düğmesine dokun."
     },
     {
       "id": "ageFirst",

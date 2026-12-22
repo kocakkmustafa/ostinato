@@ -2242,7 +2242,7 @@
 "aac0e3c71ffdbae4":"Hilfe und Feedback",
 "fb138d6a139b5a65":"Die Support-Seite konnte nicht geöffnet werden. Du erreichst sie unter {v0}.",
 "2b175f763d778c7d":"Dieses Abo ist mit einem anderen Konto verknüpft. Melde dich zum Nutzen mit dem Konto an, mit dem du es gekauft hast.",
-"43f580ef762f3a34":"Dieses Store-Abo ist noch nicht mit deinem Konto verknüpft. Tippe auf „{v0}“, um es hier zu nutzen.",
+"ea881843beea3413":"Um dieses Store-Abo mit deinem Konto zu nutzen, tippe auf „{v0}“.",
 "e4c875010e01b2f2":"Absturzberichte an Yula Lab senden",
 "d0077e09fc323748":"Standardmäßig aus. Wenn es an ist und die App abstürzt, sendet sie Yula Lab einen kurzen Bericht: Name und Version der App, iOS oder Android, den Namen des Fehlertyps und die Stelle im eigenen Code der App, an der es passiert ist (Datei-, Zeilen- und Funktionsnamen). Dazu kommt ein zufälliger Code, der bei jedem Start der App neu erzeugt und nie gespeichert wird; er lässt sich über mehrere Starts hinweg nicht mit deinem Gerät verbinden. Es werden keine Fehlermeldung, keine Kontodaten, keine Aufnahme und kein Dateipfad gesendet. Von einem Gerät mit Altersbeschränkung oder ausstehender Zustimmung der Eltern wird nichts gesendet.",
 "8c6cf5bbd837cfd0":"Welche Tempobezeichnung bedeutet sehr langsam?",
