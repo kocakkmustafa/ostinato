@@ -12,6 +12,7 @@ import android.media.midi.MidiReceiver
 import android.net.Uri
 import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
@@ -48,11 +49,17 @@ class VirtualKeyboardProvider : ContentProvider(), Application.ActivityLifecycle
   }
 
   override fun onActivityStarted(activity: Activity) {
-    val engine = (activity as? FlutterActivity)?.flutterEngine ?: return
+    val engine = (activity as? FlutterActivity)?.let(::engineOf) ?: return
     val app = activity.applicationContext
     MethodChannel(engine.dartExecutor.binaryMessenger, "com.yulalab.ostinato/debug_virtual_keyboard")
       .setMethodCallHandler { call, result -> handle(app, call, result) }
   }
+
+  /** `getFlutterEngine()` is protected; the shipped activity gets no debug opening for it. */
+  private fun engineOf(activity: FlutterActivity): FlutterEngine? =
+    FlutterActivity::class.java.getDeclaredMethod("getFlutterEngine")
+      .apply { isAccessible = true }
+      .invoke(activity) as? FlutterEngine
 
   private fun handle(app: Context, call: MethodCall, result: MethodChannel.Result) {
     when (call.method) {
