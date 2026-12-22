@@ -9,11 +9,20 @@ import 'package:ostinato/app/practice/loop/practice_score.dart';
 
 const _list = 'docs/legal/voice-works.v1.json';
 
-/// Wordings of a work that is still being looked for.
+/// The only lessons whose line is our own; every other one follows a source.
+const _own = {'voc-s4-m19-14', 'voc-s4-m19-15', 'voc-s4-m19-16'};
+
+/// The pieces of the repertoire module, named in their titles.
+final _pieces = [
+  for (var n = 2; n <= 17; n++) 'voc-s4-m19-${'$n'.padLeft(2, '0')}',
+];
+
+/// Wordings of a work that is still being looked for. Capital letters count:
+/// "a locked jaw" is a singing tip.
 final _open = RegExp(
-  r'LOCKED|not chosen|not written|selection pending|to be (confirmed|transcribed|cleared)|'
-  r'needs transcription|until (such|approval)|scan id not yet',
-  caseSensitive: false,
+  r'\bLOCKED\b|not chosen|is not written yet|selection pending|'
+  r'to be (confirmed|transcribed|cleared)|needs transcription|'
+  r'[Uu]ntil (such|approval|the source)|scan id not yet',
 );
 
 Map<String, Map<String, dynamic>> _lessons(String course) => {
@@ -34,6 +43,12 @@ List<String> _faults(
     if (lesson['repertoire'] != null && !works.containsKey(id)) {
       faults.add('$id: names a work without an entry');
     }
+    if (_open.hasMatch(jsonEncode(lesson))) {
+      faults.add('$id: the lesson still looks for its source');
+    }
+  }
+  for (final id in _pieces) {
+    if (!works.containsKey(id)) faults.add('$id: a piece without an entry');
   }
   for (final MapEntry(key: id, :value) in works.entries) {
     final entry = value as Map<String, dynamic>;
@@ -43,9 +58,6 @@ List<String> _faults(
       continue;
     }
     final text = lesson['repertoire'] as String?;
-    if (text != null && _open.hasMatch(text)) {
-      faults.add('$id: the lesson still looks for its source');
-    }
     final sequence = (lesson['practice'] as Map)['sequence'] as String?;
     switch (entry['kind']) {
       case 'source':
@@ -66,6 +78,7 @@ List<String> _faults(
       case 'own':
         if (sequence == null) faults.add('$id: no line to sing');
         if (text != null) faults.add('$id: own exercise names a work');
+        if (!_own.contains(id)) faults.add('$id: is not our own exercise');
       case 'pool':
         final members = (entry['members'] as List).cast<String>();
         if (members.isEmpty) faults.add('$id: empty pool');
@@ -159,6 +172,28 @@ void main() {
       expect(
         _faults(list, voice),
         contains('voc-s4-m19-06: kind unclear is not allowed'),
+      );
+    });
+    test('a piece that is named in its title only', () {
+      final lessons = {
+        ...voice,
+        'voc-s4-m19-06': {...voice['voc-s4-m19-06']!}..remove('repertoire'),
+      };
+      expect(
+        _faults(copy()..remove('voc-s4-m19-06'), lessons),
+        contains('voc-s4-m19-06: a piece without an entry'),
+      );
+    });
+    test('a work that is passed off as our own', () {
+      final list = copy();
+      (list['voc-s4-m19-06'] as Map)['kind'] = 'own';
+      final lessons = {
+        ...voice,
+        'voc-s4-m19-06': {...voice['voc-s4-m19-06']!}..remove('repertoire'),
+      };
+      expect(
+        _faults(list, lessons),
+        contains('voc-s4-m19-06: is not our own exercise'),
       );
     });
     test('an editor who died too late', () {
