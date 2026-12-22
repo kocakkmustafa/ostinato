@@ -4,12 +4,15 @@
     python3 tool/merge_lcov.py OUT.info SHARD1.info [SHARD2.info ...]
 
 Per SF file and per DA line the hit counts are summed, so a line is covered when any shard covered
-it. LF/LH are recomputed from the merged DA lines. Fail-closed: a missing, empty or record-less input
-exits 2 (no silent green). Only SF/DA/LF/LH are used by tools/check_coverage.py; other record types
+it. LF/LH are recomputed from the merged DA lines. Fail-closed: a missing, empty,
+damaged, truncated or record-less input exits 2 (no silent green). Only SF/DA/LF/LH are used by tools/check_coverage.py; other record types
 (FN*, BRDA*) are not produced by `flutter test --coverage` and are not carried over.
 """
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+from check_coverage import lcov_damage  # noqa: E402 - one damage rule for both coverage gates
 
 
 def parse(text):
@@ -59,6 +62,10 @@ def main(argv):
             print(f"merge_lcov: {p} is missing or empty")
             return 2
         text = path.read_text(encoding="utf-8", errors="replace")
+        damage = lcov_damage(text, need_lines=True)
+        if damage:
+            print(f"merge_lcov: {p} is damaged or truncated: {damage}")
+            return 2
         if not parse(text):
             print(f"merge_lcov: {p} has no SF record")
             return 2

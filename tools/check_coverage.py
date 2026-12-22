@@ -184,6 +184,48 @@ def git_show_head(path):
     return r.stdout if r.returncode == 0 else None
 
 
+def lcov_damage(text, need_lines=False):
+    """Bozuk ya da kesilmiş lcov için neden metni; sağlamsa None (O2-100). Değer yankılamaz.
+
+    Kesik dosya eksik satırla ölçülüp yanlış oran verirdi. Her SF kaydı `end_of_record` ile kapanmalı, sayılar
+    okunabilmeli ve kayıtta DA satırı varsa LF/LH onlarla tutmalı. Tam kayıt sınırından kesik dosya buradan
+    ANLAŞILMAZ; onu kapsama tabanı ve değişen satır kuralı ("lcov kaydı yok") yakalar.
+    `need_lines`: LF > 0 olan kayıt DA satırlarını da taşımalı (parça birleştirme toplamı DA'dan hesaplar)."""
+    if "\ufffd" in text:
+        return "UTF-8 metin değil"
+    is_open, hits, totals = False, [], {}
+    for no, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if line.startswith("SF:"):
+            if not line[3:].strip():
+                return f"satır {no}: SF kaydında dosya adı yok"
+            if is_open:
+                return f"satır {no}: önceki kayıt end_of_record ile kapanmamış"
+            is_open, hits, totals = True, [], {}
+        elif line.startswith(("DA:", "LF:", "LH:", "end_of_record")):
+            if not is_open:
+                return f"satır {no}: SF kaydı açılmadan veri satırı"
+            if line.startswith("DA:"):
+                if not re.fullmatch(r"[0-9]{1,15},[0-9]{1,15}(,.*)?", line[3:]):
+                    return f"satır {no}: DA satırı okunamıyor"
+                hits.append(int(line[3:].split(",")[1]))
+            elif line.startswith("L"):
+                if not re.fullmatch(r"[0-9]{1,15}", line[3:]):
+                    return f"satır {no}: {line[:2]} sayısı okunamıyor"
+                totals[line[:2]] = int(line[3:])
+            else:
+                if set(totals) != {"LF", "LH"}:
+                    return f"satır {no}: kayıtta LF ya da LH yok"
+                if totals["LH"] > totals["LF"]:
+                    return f"satır {no}: LH, LF'den büyük"
+                if need_lines and totals["LF"] and not hits:
+                    return f"satır {no}: kayıtta DA satırı yok"
+                if hits and (totals["LF"], totals["LH"]) != (len(hits), sum(1 for h in hits if h > 0)):
+                    return f"satır {no}: LF/LH toplamı DA satırlarıyla tutmuyor"
+                is_open = False
+    return "son kayıt end_of_record ile bitmiyor (dosya kesilmiş)" if is_open else None
+
+
 def parse_lcov(text):
     """{SF: [LF, LH]} — aynı dosya birden çok kayıtta gelirse toplanır."""
     files = {}
@@ -457,6 +499,10 @@ def main(argv):
         return 2
     targets = load_targets()
     new_text = lcov.read_text(encoding="utf-8", errors="replace")
+    damage = lcov_damage(new_text)
+    if damage:
+        print(f"⛔ {name}: lcov dosyası bozuk: {damage} — kapsama ölçülmedi, yeşil SAYILMAZ")
+        return 2
     code, msg = check(name, new_text, targets)
     print(msg)
     if diff_ref is not None and name in targets:
