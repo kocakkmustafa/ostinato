@@ -345,11 +345,25 @@ GuitarNoteObservationController _observer() => GuitarNoteObservationController(
   ),
 );
 
-Widget _wizard(SetupStep step) => SetupWizardScreen(
+Widget _wizard(SetupStep step, {SetupProfileStore? store}) => SetupWizardScreen(
   start: step,
-  store: MemorySetupProfileStore(),
+  store: store ?? MemorySetupProfileStore(),
   environment: const _Probe(),
 );
+
+/// A phone whose storage answers late.
+final class _SlowStore implements SetupProfileStore {
+  final _memory = MemorySetupProfileStore();
+  @override
+  Future<SetupProfile> load() => _memory.load();
+  @override
+  Future<SetupProfile> update(
+    SetupProfile Function(SetupProfile) change,
+  ) async {
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    return _memory.update(change);
+  }
+}
 
 Widget _practice({ReferenceListenController? listen}) => PracticeLoopScreen(
   listenController: listen,
@@ -734,6 +748,23 @@ void main() {
     await _tap(tester, 'tuner-start-stop');
     await _settle(tester);
     expect(phone.starts, isEmpty);
+    expect(find.textContaining('could not open'), findsNothing);
+  });
+
+  _case('another page comes and goes while the state is read: that tap is '
+      'over', (tester) async {
+    final phone = await _open(tester, TunerScreen.new);
+    final nav = Navigator.of(tester.element(find.byType(TunerScreen)));
+    phone.duringRead = () {
+      unawaited(
+        nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold())),
+      );
+      nav.pop();
+    };
+    await _tap(tester, 'tuner-start-stop');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(find.textContaining('could not open'), findsNothing);
   });
 
   for (final (name, screen, start, stop) in [
@@ -863,44 +894,80 @@ void main() {
     expect(phone.running, isNull);
   });
 
-  _case('note observer: readiness taken back during the wait drops the start', (
+  _case('setup: a step that is being left starts nothing any more', (
     tester,
   ) async {
-    late final GuitarNoteObservationController observer;
     final phone = await _open(
       tester,
-      () => GuitarNoteObservationScreen(controller: observer = _observer()),
+      () => _wizard(SetupStep.room, store: _SlowStore()),
     );
-    await _tap(tester, 'note-session-acknowledge');
-    await _settle(tester);
-    phone.permissionWindow(PermissionStatus.granted);
-    await _tap(tester, 'observation-start-stop');
-    await tester.pump(const Duration(milliseconds: 700));
-    await _tap(tester, 'note-session-after-break');
+    await _tap(tester, 'setup-skip');
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.byKey(const Key('setup-primary')), findsOneWidget);
+    await _tap(tester, 'setup-primary');
     await _settle(tester);
     expect(phone.starts, isEmpty);
-    await _close(tester);
-    observer.dispose();
+    await _tap(tester, 'setup-primary');
     await _settle(tester);
+    expect(phone.starts, ['playAndRecord'], reason: 'the next step measures');
   });
 
-  _case('another page opened during the wait: no start and no false fault', (
-    tester,
-  ) async {
-    final phone = await _open(tester, TunerScreen.new);
-    phone.permissionWindow(PermissionStatus.granted);
-    await _tap(tester, 'tuner-start-stop');
-    await tester.pump(const Duration(milliseconds: 700));
-    final nav = Navigator.of(tester.element(find.byType(TunerScreen)));
-    unawaited(
-      nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold())),
-    );
-    await _settle(tester);
-    nav.pop();
-    await _settle(tester);
-    expect(phone.starts, isEmpty);
-    expect(find.textContaining('could not open'), findsNothing);
+  test('a late end of an old screen does not free the reference sound', () {
+    final listen = ReferenceListenController();
+    final old = Object(), now = Object();
+    listen.microphoneStart(old, underWay: true);
+    listen.microphoneStart(now, underWay: true);
+    listen.microphoneStart(old, underWay: false);
+    expect(listen.microphoneStarting, isTrue);
+    listen.microphoneStart(now, underWay: false);
+    expect(listen.microphoneStarting, isFalse);
+    listen.dispose();
   });
+
+  for (final again in ['', ', also when it is given again']) {
+    _case('note observer: readiness taken back during the wait drops the '
+        'start$again', (tester) async {
+      late final GuitarNoteObservationController observer;
+      final phone = await _open(
+        tester,
+        () => GuitarNoteObservationScreen(controller: observer = _observer()),
+      );
+      await _tap(tester, 'note-session-acknowledge');
+      await _settle(tester);
+      phone.permissionWindow(PermissionStatus.granted);
+      await _tap(tester, 'observation-start-stop');
+      await tester.pump(const Duration(milliseconds: 700));
+      await _tap(tester, 'note-session-after-break');
+      if (again.isNotEmpty) {
+        await tester.pump();
+        await _tap(tester, 'note-session-acknowledge');
+      }
+      expect(phone.starts, isEmpty, reason: 'the gate still waits');
+      await _settle(tester);
+      expect(phone.starts, isEmpty);
+      await _close(tester);
+      observer.dispose();
+      await _settle(tester);
+    });
+
+    _case('another page opened during the wait: no start and no false fault', (
+      tester,
+    ) async {
+      final phone = await _open(tester, TunerScreen.new);
+      phone.permissionWindow(PermissionStatus.granted);
+      await _tap(tester, 'tuner-start-stop');
+      await tester.pump(const Duration(milliseconds: 700));
+      final nav = Navigator.of(tester.element(find.byType(TunerScreen)));
+      unawaited(
+        nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold())),
+      );
+      await _settle(tester);
+      nav.pop();
+      await _settle(tester);
+      expect(phone.starts, isEmpty);
+      expect(find.textContaining('could not open'), findsNothing);
+    });
+  }
 
   _case('the tuner opened as a setup step: a loss of foreground before its '
       'start ends that start', (tester) async {

@@ -68,6 +68,7 @@ class PracticeLoopScreen extends StatefulWidget {
     this.onStarted,
     this.onPreviewChanged,
     this.beforeStart,
+    this.startWanted,
     this.onRunRecorded,
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.mirrorCamera,
@@ -84,6 +85,7 @@ class PracticeLoopScreen extends StatefulWidget {
   /// an error) = the run does not begin (fail closed); the stage re-verifies
   /// the membership here. Null = the screen starts at once, as before.
   final Future<bool> Function()? beforeStart;
+  final bool Function()? startWanted; // O2-065: false drops a waiting start
 
   /// OST-UX-05b2: stage only. True when the stage already showed the tuning
   /// card in this session (a rebuilt screen must not show it again).
@@ -412,16 +414,18 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   /// O2-065: "Listen" is off from here until the start is through.
   void _capture(Future<void> Function(PracticeAudioCaptureAction? a) start) {
     if (_beginning) return;
-    setState(() => _listen.microphoneStarting = _beginning = true);
+    setState(() => _beginning = true);
+    _listen.microphoneStart(this, underWay: true);
     unawaited(() async {
       try {
         // Output and input never share the session: release the reference
         // before the capture action reads the native all-clear.
         if (_listen.busy) await _listen.stop();
         if (!mounted) return;
-        await startPracticeCapture(context, start);
+        await startPracticeCapture(context, start, wanted: widget.startWanted);
       } finally {
-        _settle(() => _listen.microphoneStarting = _beginning = false);
+        _listen.microphoneStart(this, underWay: false);
+        _settle(() => _beginning = false);
       }
     }());
   }

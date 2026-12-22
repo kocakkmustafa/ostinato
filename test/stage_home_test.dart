@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_message_ids.dart';
@@ -469,6 +470,33 @@ void main() {
   });
 
   group('olcut4 while playing', () {
+    testWidgets('O2-065: a layer opened while the start waits for the '
+        'permission stays open, nothing listens; Play starts later', (t) async {
+      MicPermissionGate.knownGranted = false;
+      MicPermissionGate.status = () async => PermissionStatus.denied;
+      MicPermissionGate.request = () async => PermissionStatus.granted;
+      addTearDown(() {
+        MicPermissionGate.resetForTest();
+        MicPermissionGate.knownGranted = true;
+      });
+      final rig = _Rig();
+      final layers = StageLayerManager();
+      await _boot(t, _stage(rig, layerManager: layers));
+      await _play(t);
+      await t.pump(const Duration(milliseconds: 200));
+      await t.tap(find.byKey(const Key('stage-handle-setup')));
+      await t.pump(const Duration(seconds: 2));
+      await t.pump();
+      expect(rig.permissionCalls, 0, reason: 'the start never came');
+      expect(layers.top, StageLayer.setup);
+      layers.close();
+      await t.pump(const Duration(seconds: 1));
+      await _play(t);
+      expect(rig.permissionCalls, 1);
+      await _dispose(t, rig);
+      layers.dispose();
+    });
+
     testWidgets('handles hidden, no layer can open, budget refuses', (t) async {
       final rig = _Rig();
       final budget = GlassLayerBudget();

@@ -140,6 +140,21 @@ class PracticeDuplexCaptureTest {
       assertEquals(kept, output.events.count { it["type"] == "chunk" })
     }
     assertTrue(AudioCaptureCoordinator.MAX_WAITING_CHUNKS <= 64)
+    // The main thread catches up: the same attempt hears the next burst as well.
+    val max = AudioCaptureCoordinator.MAX_WAITING_CHUNKS
+    val dispatch = Dispatch(); var done = 0
+    val port = object : Port() {
+      override fun read(buffer: ShortArray): Int {
+        if (done++ == max) dispatch.drain()
+        return super.read(buffer)
+      }
+    }
+    val coordinator = machine(dispatch, Factory(port)); val output = Output()
+    running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
+    repeat(2 * max) { port.reads.addLast(4096) }
+    dispatch.readers.single().invoke()
+    dispatch.drain()
+    assertEquals(2 * max, output.events.count { it["type"] == "chunk" })
   }
 
   @Test fun duplexOnRecordOnlyFactoryFailsClosed() {

@@ -67,7 +67,12 @@ class _GuitarNoteObservationScreenState
     if (mounted) setState(() {});
   }
 
+  /// O2-065: how often readiness was taken back. A start tapped before that is
+  /// over, also when readiness was given again meanwhile.
+  int _withdrawn = 0;
+
   void _preparationChanged() {
+    if (!_preparation.isAcknowledged) ++_withdrawn;
     if (!_preparation.isAcknowledged && (_controller?.isActive ?? false)) {
       unawaited(_controller!.stop());
     }
@@ -406,6 +411,7 @@ class _GuitarNoteObservationScreenState
                                 : () {
                                     if (_preparation.isAcknowledged &&
                                         controller.canStart) {
+                                      final withdrawn = _withdrawn;
                                       // Permission first; the action is
                                       // minted for this route afterwards.
                                       unawaited(
@@ -414,8 +420,7 @@ class _GuitarNoteObservationScreenState
                                           (action) => controller.start(
                                             captureAction: action,
                                           ),
-                                          wanted: () =>
-                                              _preparation.isAcknowledged,
+                                          wanted: () => withdrawn == _withdrawn,
                                         ),
                                       );
                                     }

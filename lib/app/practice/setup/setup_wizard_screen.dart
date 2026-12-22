@@ -157,7 +157,12 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   /// still waiting for the permission is dropped.
   int _left = 0;
 
+  /// The step is being left (its end is still being written): its buttons are
+  /// on the screen but start nothing any more.
+  bool _leaving = false;
+
   void _capture(Future<void> Function(PracticeAudioCaptureAction? a) start) {
+    if (_leaving) return;
     final left = _left;
     unawaited(
       startPracticeCapture(context, start, wanted: () => left == _left),
@@ -166,8 +171,17 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
 
   Future<void> _next({required bool skipped}) async {
     final step = _step;
-    if (step == null) return;
+    if (step == null || _leaving) return;
     ++_left;
+    _leaving = true;
+    try {
+      await _leave(step, skipped: skipped);
+    } finally {
+      _leaving = false;
+    }
+  }
+
+  Future<void> _leave(SetupStep step, {required bool skipped}) async {
     await _measure.cancel();
     // Measured steps are written by the measurement itself; a skip or a
     // finished-but-unsaved step is recorded here.

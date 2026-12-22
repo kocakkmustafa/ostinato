@@ -52,13 +52,14 @@ final class ReferenceListenController extends ChangeNotifier {
   bool _disposed = false;
 
   /// O2-065: a microphone start is under way, the permission included. One
-  /// owner at a time: nothing plays until it is through.
-  bool get microphoneStarting => _microphoneStarting;
-  bool _microphoneStarting = false;
-  set microphoneStarting(bool value) {
-    if (_microphoneStarting == value) return;
-    _microphoneStarting = value;
-    if (!_disposed) notifyListeners();
+  /// owner at a time: nothing plays until it is through. Counted per screen,
+  /// because the stage keeps one controller across rebuilt practice screens
+  /// and a late end of the old one must not free the new one.
+  bool get microphoneStarting => _starting.isNotEmpty;
+  final Set<Object> _starting = Set<Object>.identity();
+  void microphoneStart(Object owner, {required bool underWay}) {
+    final changed = underWay ? _starting.add(owner) : _starting.remove(owner);
+    if (changed && !_disposed) notifyListeners();
   }
 
   bool get busy =>
@@ -84,7 +85,7 @@ final class ReferenceListenController extends ChangeNotifier {
     int? bpm,
     Object? tag,
   }) async {
-    if (_microphoneStarting) return;
+    if (microphoneStarting) return;
     await stop();
     final epoch = ++_epoch;
     this.bpm = bpm;
