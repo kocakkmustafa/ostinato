@@ -44,7 +44,6 @@ Future<LocalStorage?> createOstinatoSessionStorage({
   final primary = KeychainSessionStorage(
     store: secureStore,
     persistSessionKey: key,
-    marker: marker,
   );
 
   final mode = await SessionInstallGuard(
@@ -60,15 +59,66 @@ Future<LocalStorage?> createOstinatoSessionStorage({
     return _VolatileSessionStorage(
       primary: primary,
       openLegacy: openLegacy,
+      marker: marker,
       onEvent: onEvent,
     );
   }
 
-  return MotionMigratingSessionStorage(
+  return _SignOutSafeStorage(
     primary: primary,
     legacy: openLegacy(),
+    marker: marker,
     onEvent: onEvent,
   );
+}
+
+/// Core's migrating store, plus one rule (O2-058): a session that could not be
+/// deleted at sign-out must not come back. The install marker is then taken
+/// away, so the next launch purges the vault before it uses it. A later
+/// sign-in that reached the vault replaces that record and restores the marker.
+final class _SignOutSafeStorage extends MotionMigratingSessionStorage {
+  _SignOutSafeStorage({
+    required super.primary,
+    required super.legacy,
+    required this.marker,
+    super.onEvent,
+  });
+
+  final SessionInstallMarkerStore marker;
+  bool _undeleted = false;
+
+  @override
+  Future<void> removePersistedSession() async {
+    try {
+      await super.removePersistedSession();
+    } catch (_) {
+      _undeleted = true;
+      await _clearQuietly(marker);
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> persistSession(String persistSessionString) async {
+    await super.persistSession(persistSessionString);
+    if (!_undeleted) return;
+    try {
+      // After a fallback write the vault still holds the signed-out record.
+      if (await primary.accessToken() != persistSessionString) return;
+      await marker.markSet();
+      _undeleted = false;
+    } catch (_) {
+      // Without the marker the next launch purges the vault: a new sign-in.
+    }
+  }
+}
+
+Future<void> _clearQuietly(SessionInstallMarkerStore marker) async {
+  try {
+    await marker.clear();
+  } catch (_) {
+    // The failed delete itself is what gets reported.
+  }
 }
 
 /// In-memory session store for the doubt path: nothing is persisted, so no
@@ -79,11 +129,13 @@ final class _VolatileSessionStorage extends LocalStorage {
   _VolatileSessionStorage({
     required this.primary,
     required this.openLegacy,
+    required this.marker,
     this.onEvent,
   });
 
   final LocalStorage primary;
   final LocalStorage Function() openLegacy;
+  final SessionInstallMarkerStore marker;
   final void Function(String code)? onEvent;
   String? _value;
 
@@ -103,6 +155,7 @@ final class _VolatileSessionStorage extends LocalStorage {
     try {
       await primary.removePersistedSession();
     } catch (_) {
+      await _clearQuietly(marker);
       _emit('primary_remove_failed');
     }
     try {

@@ -11,7 +11,7 @@ enum SessionStorageMode {
   keychain,
 
   /// No persistent store this launch (the session lives in memory). Chosen
-  /// whenever anything is uncertain: no session is moved and none is deleted.
+  /// whenever anything is uncertain: no session is moved, the old one is kept.
   legacyOnly,
 }
 
@@ -60,7 +60,9 @@ final class SessionInstallMarker implements SessionInstallMarkerStore {
 /// session found in the Keychain may be trusted.
 ///
 /// iOS keeps Keychain items when the app is deleted, so a re-install can find
-/// the previous install's session. The install marker tells the cases apart:
+/// the previous install's session. The install marker tells the cases apart
+/// (it is also taken away when a sign-out could not delete the session, which
+/// then counts as a leftover too):
 ///
 /// * marker present: this install already ran the store; Keychain is the
 ///   authority.
@@ -72,8 +74,8 @@ final class SessionInstallMarker implements SessionInstallMarkerStore {
 ///   Keychain session, then write the marker.
 ///
 /// Every failure or doubt (unreadable marker/legacy, purge or marker write
-/// failing) answers [SessionStorageMode.legacyOnly]: no session is moved and
-/// none is deleted, and the next launch decides again. [onEvent] receives
+/// failing) answers [SessionStorageMode.legacyOnly]: no session is moved, the
+/// legacy one is kept, and the next launch decides again. [onEvent] receives
 /// fixed lowercase codes only, never a value; a throwing callback is ignored.
 final class SessionInstallGuard {
   SessionInstallGuard({
@@ -121,8 +123,9 @@ final class SessionInstallGuard {
       return SessionStorageMode.legacyOnly;
     }
 
-    // The marker is absent, so this build never ran in this install: a Keychain
-    // session found now is the previous install's, whether this is an upgrade
+    // The marker is absent, so this build never ran in this install (or its last
+    // sign-out could not delete the session): a Keychain session found now is
+    // not to be trusted, whether this is an upgrade
     // (the old session sits in the legacy store and is moved afterwards) or a
     // new/re-install. Delete it before the Keychain is used.
     try {

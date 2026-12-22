@@ -116,7 +116,7 @@ void main() {
     );
 
     test(
-      'the vault is down on the first launch: still signed in, moved later',
+      'the vault refuses writes on the first launch: signed in, moved later',
       () async {
         SharedPreferences.setMockInitialValues({_key: _old});
         vault.failWrite = true;
@@ -131,6 +131,33 @@ void main() {
         expect(await plain(), isNull);
       },
     );
+  });
+
+  test('the vault cannot be read on the first launch: nothing lost, moved '
+      'on the next one', () async {
+    SharedPreferences.setMockInitialValues({_key: _old});
+    vault.failRead = true;
+    final first = await launch();
+    expect(await first.hasAccessToken(), isFalse); // in doubt: memory only
+    expect(await plain(), _old);
+
+    vault.failRead = false;
+    expect(await (await launch()).accessToken(), _old);
+    expect(vault.values, {_key: _old});
+    expect(await plain(), isNull);
+  });
+
+  test('a vault that refuses writes and deletes keeps serving the plain '
+      'session on every launch', () async {
+    await SessionInstallMarker(directory: support).markSet();
+    SharedPreferences.setMockInitialValues({_key: _old});
+    vault
+      ..failWrite = true
+      ..failDelete = true;
+    for (var i = 0; i < 3; i++) {
+      expect(await (await launch()).accessToken(), _old);
+    }
+    expect(marker().existsSync(), isTrue);
   });
 
   // Every place the process can die between "nothing done" and "move done".
@@ -278,6 +305,24 @@ void main() {
       vault.failDelete = false;
       final next = await launch();
       expect(await next.accessToken(), _new);
+    });
+
+    test('a new sign-in that only reached the plain store is kept too, the '
+        'undeleted record is not', () async {
+      final storage = await launch();
+      await storage.persistSession(_new); // later expiry than the next one
+      vault
+        ..failDelete = true
+        ..failWrite = true;
+      await expectLater(storage.removePersistedSession(), throwsA(anything));
+      await storage.persistSession(_old);
+
+      vault
+        ..failDelete = false
+        ..failWrite = false;
+      final next = await launch();
+      expect(await next.accessToken(), _old);
+      expect(vault.values, {_key: _old});
     });
 
     test(
