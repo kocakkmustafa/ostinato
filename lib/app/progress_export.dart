@@ -50,6 +50,10 @@ final class ProgressExportStores {
 /// Only the fields named here can get in: no account, e-mail, purchase,
 /// token, device id or sound. A field added to a record later stays out until
 /// it is added to these lists (and to the test that pins them).
+///
+/// It chooses nothing: `bests` are the real attempts; `bestAccuracy`,
+/// `bestHeard` and `bestBpm` are three separate highs, all as stored. What a
+/// screen shows of them is decided in `ShownBest`.
 final class ProgressExport {
   const ProgressExport({
     required this.createdAt,
@@ -67,6 +71,7 @@ final class ProgressExport {
     'bestAccuracy',
     'bestHeard',
     'bestBpm',
+    'bests',
     'lastRunAt',
     'passedAt',
     'passedBpm',
@@ -112,7 +117,11 @@ final class ProgressExport {
   String encode() {
     final practiceRows = [
       for (final r in practice.values)
-        _row({...r.toJson(), 'runs': r.runs}, practiceFields),
+        _row({
+          ...r.toJson(),
+          'runs': r.runs,
+          if (r.bests.isEmpty) 'bests': null,
+        }, practiceFields),
     ];
     final checkRows = [
       for (final c in checks.values) _row(c.toJson(), checkFields),

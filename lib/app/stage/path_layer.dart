@@ -7,6 +7,7 @@ import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart' show FocusBleed, FocusRing;
 import '../drill/drill_copy.dart';
+import '../practice/loop/shown_best.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_course_copy.dart';
 import '../practice/loop/v1_paywall_copy.dart';
@@ -31,8 +32,8 @@ final class PathLayerData {
 /// retry after a failed read and (OST-168) the rows of OPEN lessons, which lead
 /// to the lesson list; locked rows are never buttons.
 /// Locked / paid / not-measured are always words (and an icon), never only a
-/// colour. History is a read of the stored bests: no points, badges or
-/// streaks.
+/// colour. History shows what [ShownBest] picks from the stored runs: no
+/// points, badges or streaks.
 class PathLayer extends StatefulWidget {
   const PathLayer({
     super.key,
@@ -417,21 +418,25 @@ class _PathLayerState extends State<PathLayer> {
     );
   }
 
-  String _pct(double? v) => v == null ? '–' : '${(v * 100).round()}%';
+  String _pct(double? v) => v == null ? '–' : '${ShownBest.percent(v)}%';
 
   /// Text scaled above 1.3x (the largest size the columns are made for).
   static bool _largeText(BuildContext context) =>
       MediaQuery.textScalerOf(context).scale(14) > 14 * 1.3 + 0.05;
 
-  /// One history row at large text: nothing has a fixed width, so no word is
-  /// split; the label is read next to its value (one merged node, same order
-  /// as the columns: title, details, heard, accuracy).
+  /// One history row without columns: nothing has a fixed width, so no word is
+  /// split; each label is read next to its value (one merged node, same order
+  /// as the columns: title, details, heard, accuracy). Every row at large
+  /// text, and separate highs at any size (O2-085-T2): under the shared column
+  /// heads three highs would read as one result.
   Widget _stackedRow(
     PathHistoryRow r,
     String title,
     String extra,
     String heardLabel,
+    double? heard,
     String accuracyLabel,
+    double? accuracy,
     Color muted,
   ) {
     Widget pair(String label, String key, double? v) => Column(
@@ -469,12 +474,12 @@ class _PathLayerState extends State<PathLayer> {
                     pair(
                       heardLabel,
                       'stage-history-heard-${r.lessonId}',
-                      r.bestHeard,
+                      heard,
                     ),
                     pair(
                       accuracyLabel,
                       'stage-history-accuracy-${r.lessonId}',
-                      r.bestAccuracy,
+                      accuracy,
                     ),
                   ],
                 ),
@@ -485,6 +490,16 @@ class _PathLayerState extends State<PathLayer> {
       ),
     );
   }
+
+  Widget _historyNote(BuildContext context, String name, UiCopy copy) =>
+      Padding(
+        padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+        child: Text(
+          uiText(context, copy),
+          key: Key('stage-history-note-$name'),
+          style: hankenText(size: OstinatoType.body),
+        ),
+      );
 
   List<Widget> _history(BuildContext context, PathLayerData d) {
     final s = d.summary;
@@ -513,7 +528,21 @@ class _PathLayerState extends State<PathLayer> {
       // row stacks: title, details, then "label / value" pairs that wrap. Up
       // to 1.3x the columns, their keys and the reading order are unchanged.
       final stacked = _largeText(context);
-      if (!stacked) {
+      final bests = [for (final r in s.history) r.best];
+      if (bests.any((b) => b is ShownAttempt && b.belowHighs)) {
+        out.add(_historyNote(context, 'run', StageCopy.oneRunNote));
+      }
+      // How separate highs give way to one run depends on an old best tempo.
+      final highs = bests.whereType<ShownHighs>().where((h) => !h.isEmpty);
+      if (highs.any((h) => h.bpm != null)) {
+        out.add(_historyNote(context, 'highs', StageCopy.highsNote));
+      }
+      if (highs.any((h) => h.bpm == null)) {
+        out.add(
+          _historyNote(context, 'highs-no-tempo', StageCopy.highsNoteNoTempo),
+        );
+      }
+      if (!stacked && bests.any((b) => b is ShownAttempt)) {
         out.add(
           Padding(
             padding: const EdgeInsets.only(top: OstinatoSpace.sm),
@@ -549,25 +578,57 @@ class _PathLayerState extends State<PathLayer> {
         );
       }
       for (final r in s.history) {
-        final title = d.catalog.lesson(r.lessonId)?.lesson.title.of(context);
-        final extra = <String>[
+        final title =
+            d.catalog.lesson(r.lessonId)?.lesson.title.of(context) ??
+            r.lessonId;
+        String details(UiCopy? tempo, int? bpm) => <String>[
           localized(
             context,
             'PLAYED ×{v0}',
             'ÇALINDI ×{v0}',
             values: {'v0': r.runs},
           ),
-          if (r.bestBpm != null)
-            uiText(context, StageCopy.bestTempo, values: {'v0': r.bestBpm}),
+          if (tempo != null) uiText(context, tempo, values: {'v0': bpm}),
         ].join(' · ');
+        final ShownAttempt best;
+        final String extra;
+        switch (r.best) {
+          case final ShownHighs highs:
+            out.add(
+              _stackedRow(
+                r,
+                title,
+                details(
+                  highs.bpm == null ? null : StageCopy.bestTempo,
+                  highs.bpm,
+                ),
+                uiText(context, StageCopy.highestHeard),
+                highs.heard,
+                uiText(context, StageCopy.highestAccuracy),
+                highs.accuracy,
+                palette.textMuted,
+              ),
+            );
+            continue;
+          case final ShownAttempt attempt:
+            best = attempt;
+            extra = details(
+              attempt.passed
+                  ? StageCopy.fastestPassedRun
+                  : StageCopy.bestRunNotPassed,
+              attempt.bpm,
+            );
+        }
         if (stacked) {
           out.add(
             _stackedRow(
               r,
-              title ?? r.lessonId,
+              title,
               extra,
               heard,
+              best.heard,
               accuracy,
+              best.accuracy,
               palette.textMuted,
             ),
           );
@@ -588,7 +649,7 @@ class _PathLayerState extends State<PathLayer> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           Text(
-                            title ?? r.lessonId,
+                            title,
                             style: hankenText(size: OstinatoType.body),
                           ),
                           Text(
@@ -601,7 +662,8 @@ class _PathLayerState extends State<PathLayer> {
                     SizedBox(
                       width: 76,
                       child: Text(
-                        _pct(r.bestHeard),
+                        _pct(best.heard),
+                        semanticsLabel: '$heard: ${_pct(best.heard)}',
                         key: Key('stage-history-heard-${r.lessonId}'),
                         textAlign: TextAlign.end,
                         style: hankenText(size: OstinatoType.body),
@@ -610,7 +672,8 @@ class _PathLayerState extends State<PathLayer> {
                     SizedBox(
                       width: 84,
                       child: Text(
-                        _pct(r.bestAccuracy),
+                        _pct(best.accuracy),
+                        semanticsLabel: '$accuracy: ${_pct(best.accuracy)}',
                         key: Key('stage-history-accuracy-${r.lessonId}'),
                         textAlign: TextAlign.end,
                         style: hankenText(size: OstinatoType.body),

@@ -1,4 +1,5 @@
 import '../practice/loop/practice_progress_store.dart';
+import '../practice/loop/shown_best.dart';
 
 /// OST-UX-05c: what the last measured run mostly missed. Derived from fields
 /// that already exist (V1PracticeRecord); nothing new is
@@ -13,12 +14,15 @@ const double stageMissMinAccuracy = 0.8;
 /// heard but not matching -> [different]; a passed lesson, no run or no
 /// numbers -> [none]. A record carries no timing, so never [timing]. This is
 /// the ONE rule: a fresh open and a run inside the session both read the
-/// stored record through it (05d ek B).
+/// stored record through it (05d ek B). It judges the numbers "My path" shows
+/// ([ShownBest]).
 StageMissKind missFromRecord(V1PracticeRecord? r) {
   if (r == null || r.runs <= 0 || r.passed) return StageMissKind.none;
-  final heard = r.bestHeard;
+  final (heard, accuracy) = switch (ShownBest.of(r)) {
+    final ShownAttempt a => (a.heard, a.accuracy),
+    final ShownHighs h => (h.heard, h.accuracy),
+  };
   if (heard != null && heard < stageMissMinHeard) return StageMissKind.unheard;
-  final accuracy = r.bestAccuracy;
   if (accuracy != null && accuracy < stageMissMinAccuracy) {
     return StageMissKind.different;
   }

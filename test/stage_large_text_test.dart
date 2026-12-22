@@ -26,6 +26,7 @@ import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
+import 'package:ostinato/app/practice/loop/practice_record_parts.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/stage/listening_off_store.dart';
@@ -60,13 +61,25 @@ V1PracticeRecord _rec(
   double? heard,
   double? acc,
   int? bpm,
+  List<BestAttempt> bests = const [],
 }) => V1PracticeRecord(
   lessonId: id,
   runs: runs,
   bestHeard: heard,
   bestAccuracy: acc,
   bestBpm: bpm,
+  bests: bests,
   lastRunAt: DateTime.utc(2026, 11, 1),
+);
+
+BestAttempt _attempt({required bool passed}) => BestAttempt(
+  criteria: 1,
+  passed: passed,
+  bpm: 70,
+  correct: 8,
+  different: 8,
+  unheard: 4,
+  at: DateTime.utc(2026, 11, 1),
 );
 
 const _phone = Size(360, 640);
@@ -260,6 +273,7 @@ void main() {
           'no layout report', (t) async {
         final rig = Rig05f();
         final a = catalog.lessons[0].id, b = catalog.lessons[1].id;
+        final c = catalog.lessons[2].id;
         final reports = await _reports(() async {
           await _boot(
             t,
@@ -268,8 +282,17 @@ void main() {
             tag: tag,
             scale: scale,
             progress: _Seeded({
-              a: _rec(a, runs: 3, heard: .8, acc: .5, bpm: 70),
+              // O2-085-T2: one row of each kind, so all three notes show.
+              a: _rec(
+                a,
+                runs: 3,
+                heard: 1,
+                acc: 1,
+                bpm: 70,
+                bests: [_attempt(passed: true)],
+              ),
               b: _rec(b, runs: 12, heard: .4, acc: .9, bpm: 120),
+              c: _rec(c, runs: 2, heard: .5, acc: .6),
             }),
           );
           // OST-158: the stage body scrolls at large text; scroll to the handle.
@@ -285,7 +308,7 @@ void main() {
           // The history block: the head (if the layout has one) and every row.
           final blocks = <Finder>[
             find.byKey(const Key('stage-history-head'), skipOffstage: false),
-            for (final id in [a, b])
+            for (final id in [a, b, c])
               find.byKey(Key('stage-history-row-$id'), skipOffstage: false),
           ];
           var texts = 0;
@@ -309,7 +332,15 @@ void main() {
             }
           }
           expect(texts, greaterThan(4), reason: 'cells were measured');
-          for (final id in [a, b]) {
+          for (final note in const ['run', 'highs', 'highs-no-tempo']) {
+            final text = find.byKey(
+              Key('stage-history-note-$note'),
+              skipOffstage: false,
+            );
+            expect(text, findsOneWidget);
+            expect(t.getSize(text).width, lessThanOrEqualTo(avail));
+          }
+          for (final id in [a, b, c]) {
             expect(
               find.byKey(Key('stage-history-heard-$id'), skipOffstage: false),
               findsOneWidget,
@@ -423,7 +454,16 @@ void main() {
         catalog,
         tag: 'en',
         scale: scale,
-        progress: _Seeded({a: _rec(a, runs: 3, heard: .8, acc: .5, bpm: 70)}),
+        // O2-085-T2: the columns are for one real run; highs are labelled.
+        progress: _Seeded({
+          a: _rec(
+            a,
+            runs: 3,
+            heard: .8,
+            acc: .5,
+            bests: [_attempt(passed: false)],
+          ),
+        }),
       );
       await t.tap(find.byKey(const Key('stage-handle-path')));
       await _settleReads(t);

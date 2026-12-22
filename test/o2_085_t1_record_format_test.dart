@@ -528,7 +528,8 @@ void main() {
       }
     });
 
-    test('the copy holds the total and no new field', () async {
+    // O2-085-T2 added `bests` to the copy, as the design note planned.
+    test('the copy holds the total and the attempts, no device', () async {
       writeOld([_old(_id)]);
       await progress().recordRun(_id, _run(20), at: _day);
       await progress().recordRun(_id, _run(20), at: _day);
@@ -536,7 +537,14 @@ void main() {
       final text = out.encode();
       final row = ((jsonDecode(text) as Map)['practice'] as List).single as Map;
       expect(row['runs'], 6);
-      for (final word in ['runsBase', 'runsByDevice', 'deviceId', 'criteria']) {
+      expect(row['bests'], hasLength(1));
+      for (final word in [
+        'runsBase',
+        'runsByDevice',
+        'deviceId',
+        'passedCriteria',
+        'completedCriteria',
+      ]) {
         expect(text, isNot(contains(word)));
       }
       expect(text, isNot(contains(_decode(file(_progressFile))['deviceId'])));
