@@ -557,16 +557,18 @@ class ProgressResetSettingCard extends StatelessWidget {
   final Future<void> Function(String? accountUserId)? resetProgress;
 
   /// Wipes the course files of [accountUserId] (null = this device's local
-  /// account). [directoryProvider] is for tests; the app uses its support
-  /// directory.
+  /// account); [everywhere]: also its progress in the account
+  /// ([AccountProgress.reset]). [directoryProvider] is for tests; the app uses
+  /// its support directory.
   static Future<void> resetDevice(
     String? accountUserId, {
+    bool everywhere = false,
     Future<Directory> Function()? directoryProvider,
   }) async {
     await AccountProgress(
       accountUserId,
       directoryProvider: directoryProvider,
-    ).reset();
+    ).reset(everywhere: everywhere);
     // OST-080: the local ear weak-point record goes with the progress.
     await EarWeakPointsStore(
       accountUserId: accountUserId,
@@ -577,15 +579,17 @@ class ProgressResetSettingCard extends StatelessWidget {
   Future<void> _ask(BuildContext context) async {
     final messenger = ScaffoldMessenger.maybeOf(context);
     final accountUserId = AccountScope.maybeOf(context)?.currentUserId;
-    final sync = accountUserId == null
-        ? null
-        : AccountScope.maybeOf(context)?.connection?.progressSync;
-    // What the dialog says is what happens, also when a pass ends meanwhile.
-    final everywhere = sync != null && await sync.isOn;
+    final sync = AccountScope.maybeOf(context)?.connection?.progressSync;
+    // What the dialog says is what happens, whatever changes meanwhile.
+    final everywhere =
+        accountUserId != null &&
+        sync != null &&
+        await sync.isOnFor(accountUserId);
     if (!context.mounted) return;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
+        scrollable: true,
         title: Text(uiText(dialog, SettingsCopy.progressResetTitle)),
         content: Text(
           uiText(
@@ -614,7 +618,8 @@ class ProgressResetSettingCard extends StatelessWidget {
     if (confirmed != true || !context.mounted) return;
     final copy = context;
     try {
-      await (resetProgress ?? resetDevice)(accountUserId);
+      await (resetProgress?.call(accountUserId) ??
+          resetDevice(accountUserId, everywhere: everywhere));
       // The deletion marks are written: now they can go to the account.
       if (sync != null) unawaited(sync.sync());
       if (copy.mounted) {

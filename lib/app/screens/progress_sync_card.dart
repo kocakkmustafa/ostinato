@@ -57,6 +57,17 @@ class _ProgressSyncCardState extends State<ProgressSyncCard> {
     });
   }
 
+  /// Also while another answer is on its way: turning it on can take a whole
+  /// first upload, and the learner may think again meanwhile.
+  Future<void> _turnOff() async {
+    if (!_busy) return _do(() => widget.sync.setOn(false));
+    try {
+      await widget.sync.setOn(false);
+    } on Object {
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
   Future<void> _confirm(
     UiCopy title,
     UiCopy body,
@@ -151,8 +162,10 @@ class _ProgressSyncCardState extends State<ProgressSyncCard> {
                 Switch(
                   key: const Key('progress-sync-switch'),
                   value: status.on,
-                  onChanged: readable && !_busy
-                      ? (on) => unawaited(_do(() => sync.setOn(on)))
+                  onChanged: readable && (status.on || !_busy)
+                      ? (on) => unawaited(
+                          on ? _do(() => sync.setOn(true)) : _turnOff(),
+                        )
                       : null,
                 ),
               ],
@@ -170,16 +183,18 @@ class _ProgressSyncCardState extends State<ProgressSyncCard> {
             ),
           if (_failed)
             text(ProgressSyncCopy.answerFailed, live: true, warn: true),
+          if (status.deletionPending) text(ProgressSyncCopy.deletionPending),
           if (status.on) ...[
             if (status.pending > 0)
               text(ProgressSyncCopy.pending, values: number(status.pending)),
-            if (status.deletionPending) text(ProgressSyncCopy.deletionPending),
             if (status.lastSuccessAt case final at?)
               text(
                 ProgressSyncCopy.lastSuccess,
                 values: {'v0': _time(context, at)},
               )
-            else
+            // Not known when the files could not be read.
+            else if (phase != ProgressSyncPhase.updateApp &&
+                phase != ProgressSyncPhase.phoneFailed)
               text(ProgressSyncCopy.never),
             if (phase == ProgressSyncPhase.ageRequired ||
                 phase == ProgressSyncPhase.signInAgain)
@@ -242,7 +257,7 @@ class _ProgressSyncCardState extends State<ProgressSyncCard> {
                 () => unawaited(
                   _confirm(
                     ProgressSyncCopy.resetEverywhere,
-                    ProgressSyncCopy.resetEverywhereBody,
+                    ProgressSyncCopy.resetAnswerBody,
                     () => sync.answerReset(inAccount: true),
                   ),
                 ),
@@ -253,7 +268,14 @@ class _ProgressSyncCardState extends State<ProgressSyncCard> {
               button(
                 'older-keep',
                 ProgressSyncCopy.olderKeep,
-                () => unawaited(_do(() => sync.answerOlder(keep: true))),
+                () => unawaited(
+                  _do(
+                    () => sync.answerOlder(
+                      keep: true,
+                      lessons: status.olderLessons,
+                    ),
+                  ),
+                ),
               ),
               button(
                 'older-drop',
@@ -262,7 +284,10 @@ class _ProgressSyncCardState extends State<ProgressSyncCard> {
                   _confirm(
                     ProgressSyncCopy.olderDrop,
                     ProgressSyncCopy.olderDropConfirm,
-                    () => sync.answerOlder(keep: false),
+                    () => sync.answerOlder(
+                      keep: false,
+                      lessons: status.olderLessons,
+                    ),
                   ),
                 ),
               ),

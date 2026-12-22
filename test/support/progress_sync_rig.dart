@@ -205,6 +205,9 @@ final class Phone {
   final List<ManualTimer> timers = [];
   DateTime now = syncDay;
   bool offline = false;
+
+  /// Runs where the app waits for the merge to be ready.
+  void Function()? beforeMerge;
   late ProgressSync sync;
 
   void start() => sync = ProgressSync(
@@ -225,7 +228,7 @@ final class Phone {
     loadRequiredParts: () async => const {
       testLesson: [0, 1],
     },
-    loadMerge: () async {},
+    loadMerge: () async => beforeMerge?.call(),
   );
 
   /// The app is closed and opened again.
@@ -261,9 +264,19 @@ final class Phone {
 
   /// As the reset in the settings: the files, then a pass.
   Future<void> reset() async {
-    await ProgressResetSettingCard.resetDevice(_user, directoryProvider: _root);
+    await resetFiles();
     await sync.sync();
   }
+
+  /// Answers for every lesson the card shows.
+  Future<void> answerOlder({required bool keep}) =>
+      sync.answerOlder(keep: keep, lessons: sync.status.olderLessons);
+
+  Future<void> resetFiles() async => ProgressResetSettingCard.resetDevice(
+    _user,
+    everywhere: _user != null && await sync.isOnFor(_user!),
+    directoryProvider: _root,
+  );
 
   Future<int> runs(String lesson) async =>
       (await practice().load())[lesson]?.runs ?? 0;

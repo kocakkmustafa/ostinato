@@ -1,8 +1,10 @@
 // O2-088: lesson progress between two phones, with the real files, the real
 // merge (Rust) and a service that does what core's does. Design:
 // docs/sync/O2-088-D-phone-sync.md.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
@@ -51,6 +53,13 @@ void main() {
       // Phone B found work of the other phone where it had its own.
       expect(b.sync.status.joined, 1);
       expect(a.sync.status.joined, 0);
+      // The same lesson on the next day is still one lesson.
+      await a.play(lesson1);
+      await b.play(lesson1, at: syncDay.add(const Duration(days: 1)));
+      await a.sync.sync();
+      await b.sync.sync();
+      await a.sync.sync();
+      expect(b.sync.status.joined, 1);
       final pushes = service.pushes;
       await a.sync.sync();
       await b.sync.sync();
@@ -127,6 +136,22 @@ void main() {
       await a.sync.sync();
       expect(await a.runs(lesson1), 4);
     });
+
+    test('two phones of one backup do not hide each other for long', () async {
+      final (a, _) = await pair();
+      await a.play(lesson1);
+      await a.sync.sync();
+      final copy = Phone(service, copyOf: a.directory);
+      for (var i = 0; i < 2; i++) {
+        await a.play(lesson1);
+        await copy.play(lesson1, at: syncDay.add(const Duration(hours: 1)));
+        await a.sync.sync();
+        await copy.sync.sync();
+      }
+      // The first two runs look like one: nothing tells them apart. After
+      // that the copy counts under a name of its own.
+      expect(service.runs(anna, lesson1), 4);
+    });
   });
 
   group('connection', () {
@@ -197,7 +222,7 @@ void main() {
         // when the deletion arrives: it is kept and asked about.
         if (b.sync.status.older > 0) {
           expect(await b.runs(lesson1), greaterThan(0));
-          await b.sync.answerOlder(keep: false);
+          await b.answerOlder(keep: false);
         }
         expect(broke || cut == 0, isTrue, reason: 'request $cut never came');
         final result = [
@@ -277,10 +302,7 @@ void main() {
           test('a reset deletes everywhere ($when)', () async {
             final (a, b, n) = await during(
               at,
-              (a) => ProgressResetSettingCard.resetDevice(
-                anna,
-                directoryProvider: () async => a.directory,
-              ),
+              (a) => a.resetFiles(),
               stored: stored,
             );
             expect(n, greaterThanOrEqualTo(at));
@@ -625,7 +647,7 @@ void main() {
           // It stays a question over a restart and more passes.
           await b.restart();
           expect(b.sync.status.older, 1);
-          await b.sync.answerOlder(keep: keep);
+          await b.answerOlder(keep: keep);
           expect(b.sync.status.older, 0);
           expect(await b.runs(lesson1), keep ? 2 : 0);
           expect(service.of(anna)[lesson1]!['deleted'], !keep);
@@ -648,9 +670,237 @@ void main() {
       await b.sync.setOn(true);
       expect(b.sync.status.older, 1);
       expect(service.runs(anna, lesson1), 1);
-      await b.sync.answerOlder(keep: true);
+      await b.answerOlder(keep: true);
       expect(service.runs(anna, lesson1), 3);
       expect(await b.runs(lesson1), 3);
+    });
+
+    test('an answer is only for the lessons that were shown', () async {
+      final (a, b) = await pair();
+      await a.play(lesson1);
+      await a.play(lesson2);
+      await a.sync.sync();
+      await b.sync.sync();
+      await b.play(lesson1);
+      await b.play(lesson2);
+      // Phone A deletes lesson 1; the question on phone B is open.
+      service.of(anna)[lesson1]!.addAll({
+        'generation': 1,
+        'deleted': true,
+        'payload': null,
+        'versionTag': 'x',
+      });
+      await b.sync.sync();
+      final shown = b.sync.status.olderLessons;
+      expect(shown, {lesson1});
+      // Behind it a pass finds that lesson 2 is deleted too.
+      service.of(anna)[lesson2]!.addAll({
+        'generation': 1,
+        'deleted': true,
+        'payload': null,
+        'versionTag': 'y',
+      });
+      await b.play(lesson2);
+      await b.sync.sync();
+      expect(b.sync.status.older, 2);
+      await b.sync.answerOlder(keep: false, lessons: shown);
+      expect(await b.runs(lesson1), 0);
+      expect(await b.runs(lesson2), greaterThan(1));
+      expect(b.sync.status.olderLessons, {lesson2});
+    });
+
+    test('a reset that named only this phone deletes only here', () async {
+      final (a, b) = await pair();
+      await a.play(lesson1);
+      await a.sync.sync();
+      await b.sync.sync();
+      // The sign-in is being checked: nobody is verified at this moment, but
+      // the switch of this account is still on.
+      a.signIn(null);
+      expect(await a.sync.isOnFor(anna), isTrue);
+      a.signIn(anna);
+      await a.sync.sync();
+      // Whatever the dialog said is what is done.
+      await ProgressResetSettingCard.resetDevice(
+        anna,
+        directoryProvider: () async => a.directory,
+      );
+      await a.sync.sync();
+      expect(a.sync.status.phase, ProgressSyncPhase.question);
+      expect(await a.runs(lesson1), 0);
+      expect(service.of(anna)[lesson1]!['deleted'], isFalse);
+      await b.sync.sync();
+      expect(await b.runs(lesson1), 1);
+    });
+
+    test('work replaced by a restart elsewhere is said', () async {
+      final (a, b) = await pair();
+      await b.play(lesson1);
+      await b.play(lesson1);
+      await b.sync.sync();
+      await a.sync.sync();
+      await a.reset();
+      await a.play(lesson1);
+      await a.sync.sync();
+      await b.sync.sync();
+      expect(await b.runs(lesson1), 1);
+      expect(b.sync.status.deletedElsewhere, 1);
+      expect(b.sync.status.joined, 0);
+    });
+
+    test('turned off before it was sent: it still says so', () async {
+      final (a, _) = await pair();
+      await a.play(lesson1);
+      await a.sync.sync();
+      a.offline = true;
+      await a.reset();
+      await a.sync.setOn(false);
+      expect(a.sync.status.phase, ProgressSyncPhase.off);
+      expect(a.sync.status.deletionPending, isTrue);
+      expect(a.sync.status.pending, 0);
+    });
+
+    test('it does not reach work of another phone made later', () async {
+      final (a, b) = await pair();
+      a.offline = true;
+      await a.play(lesson1);
+      await a.reset();
+      a.offline = false;
+      await a.sync.sync();
+      expect(a.sync.status.phase, ProgressSyncPhase.upToDate);
+      // Days later, on the other phone, which knows nothing of it.
+      for (var i = 0; i < 2; i++) {
+        await b.play(lesson1);
+        await b.sync.sync();
+        // Played before it heard of the deletion: asked, not deleted.
+        expect(b.sync.status.older, i == 0 ? 1 : 0);
+        await b.answerOlder(keep: true);
+        await a.sync.sync();
+        await b.sync.sync();
+        expect(await b.runs(lesson1), i + 1);
+        expect(await a.runs(lesson1), i + 1);
+      }
+      // The same after a restart that nobody else has seen.
+      await a.reset();
+      await b.sync.sync();
+      a.offline = true;
+      await a.play(lesson1);
+      await a.reset();
+      a.offline = false;
+      await a.sync.sync();
+      await b.sync.sync();
+      await b.play(lesson1);
+      await b.sync.sync();
+      await a.sync.sync();
+      await b.sync.sync();
+      expect(await b.runs(lesson1), 1);
+      expect(await a.runs(lesson1), 1);
+    });
+
+    test('a cut while the files go leaves all of it, not a part', () async {
+      final (a, b) = await pair();
+      a.offline = true;
+      await a.play(lesson1);
+      await a.checks.record(lesson1, V1CheckEvidence.selfReport, at: syncDay);
+      await expectLater(
+        IOOverrides.runZoned(
+          a.resetFiles,
+          createFile: (path) => path.endsWith(V1LessonCheckStore.fileName)
+              ? _CutFile(path)
+              : _plainFile(path),
+        ),
+        throwsA(isA<FileSystemException>()),
+      );
+      expect(await a.runs(lesson1), 1);
+      expect(await a.checks.load(), contains(lesson1));
+      await a.reset();
+      a.offline = false;
+      await a.sync.sync();
+      await b.sync.sync();
+      for (final phone in [a, b]) {
+        expect(await phone.runs(lesson1), 0);
+        expect(await phone.checks.load(), isEmpty);
+      }
+    });
+
+    test('a cut at the restart does not hide it from the account', () async {
+      final (a, b) = await pair();
+      await a.play(lesson1);
+      await a.sync.sync();
+      await b.sync.sync();
+      a.offline = true;
+      await a.reset();
+      // The number of the restart is written, then the app is closed.
+      expect(await numberForNewRow(a.files, lesson1), 2);
+      a.offline = false;
+      await a.restart();
+      await b.sync.sync();
+      expect(service.of(anna)[lesson1]!['deleted'], isTrue);
+      expect(await b.runs(lesson1), 0);
+      // Work after that is the restart, on either phone.
+      await b.play(lesson1);
+      await b.sync.sync();
+      await a.sync.sync();
+      expect(await a.runs(lesson1), 1);
+      expect(await b.runs(lesson1), 1);
+    });
+
+    test('while the account is read, what came before it goes too', () async {
+      service.pageSize = 1;
+      final (a, b) = await pair();
+      await a.play(lesson2);
+      await a.play(testLesson);
+      await a.sync.sync();
+      await b.sync.sync();
+      var n = 0;
+      service.before = (_, _) async {
+        if (++n == 2) {
+          // Sorts before the page that A has read already.
+          await b.play(lesson1);
+          await b.sync.sync();
+          await a.resetFiles();
+        }
+        return null;
+      };
+      await a.sync.sync();
+      service.before = null;
+      await a.sync.sync();
+      await b.sync.sync();
+      for (final id in [lesson1, lesson2, testLesson]) {
+        expect(service.of(anna)[id]!['deleted'], isTrue, reason: id);
+        expect(await a.runs(id), 0, reason: id);
+        expect(await b.runs(id), 0, reason: id);
+      }
+    });
+
+    test('while an answer with a restart is on its way', () async {
+      final (a, b) = await pair();
+      await a.play(lesson1);
+      await a.sync.sync();
+      await b.sync.sync();
+      await a.play(lesson1);
+      var once = false;
+      service.before = (_, request) async {
+        if (!once && request['action'] == 'push') {
+          once = true;
+          await b.reset();
+          await b.play(lesson1);
+          await b.sync.sync();
+          service.after = (_, answer) async {
+            service.after = null;
+            await a.resetFiles();
+            return answer;
+          };
+        }
+        return null;
+      };
+      await a.sync.sync();
+      service.before = null;
+      await a.sync.sync();
+      await b.sync.sync();
+      expect(service.of(anna)[lesson1]!['deleted'], isTrue);
+      expect(await a.runs(lesson1), 0);
+      expect(await b.runs(lesson1), 0);
     });
   });
 
@@ -681,6 +931,24 @@ void main() {
       expect(service.runs(anna, lesson1), 3);
       expect(await a.runs(lesson1), 3);
       expect((await guest.load())[lesson1]!.runs, 2);
+    });
+
+    test('a yes for one account never adds it to the next', () async {
+      final a = Phone(service);
+      await V1PracticeProgressStore(
+        directoryProvider: () async => a.directory,
+      ).recordRun(lesson1, runOf(20), at: syncDay);
+      await a.sync.setOn(true);
+      expect(a.sync.status.guestOffer, isTrue);
+      a.beforeMerge = () {
+        a.beforeMerge = null;
+        a.signIn(ben);
+      };
+      await expectLater(a.sync.answerGuest(add: true), throwsStateError);
+      await a.sync.sync();
+      expect(await a.runs(lesson1), 0);
+      expect(service.of(ben), isEmpty);
+      expect(service.of(anna), isEmpty);
     });
   });
 
@@ -756,6 +1024,18 @@ void main() {
       await a.sync.sync();
       expect(service.runs(anna, lesson1), 2);
       expect(a.sync.status.refused, 0);
+    });
+
+    test('a wrong clock does not keep a closed service closed', () async {
+      final (a, _) = await pair();
+      a.now = syncDay.add(const Duration(days: 365));
+      service.before = (_, _) => (status: 403, body: {'error': 'sync_closed'});
+      await a.sync.sync();
+      expect(a.sync.status.phase, ProgressSyncPhase.closed);
+      service.before = null;
+      a.now = syncDay;
+      await a.sync.sync();
+      expect(a.sync.status.phase, ProgressSyncPhase.upToDate);
     });
 
     test('too much at once is halved; a full account is named', () async {
@@ -835,6 +1115,7 @@ void main() {
       expect(a.sync.status.phase, ProgressSyncPhase.updateApp);
       expect(service.requests, isEmpty);
       expect(file.readAsStringSync(), '{"schemaVersion":3}');
+      expect(a.sync.status.on, isTrue);
     });
 
     test('a damaged sync file only turns syncing off', () async {
@@ -875,8 +1156,9 @@ void main() {
         ..reset = PendingReset.ask
         ..closedUntil = syncDay
         ..guestPrint = 'p'
-        ..joined = 2
-        ..deletedElsewhere = 3
+        ..resets = 4
+        ..joined.add(lesson1)
+        ..deletedElsewhere.addAll([lesson1, lesson2])
         ..known[lesson1] = (number: 1, deleted: false, print: 'a')
         ..older[lesson2] = (number: 2, deleted: true)
         ..aside[lesson2] = (reason: 'invalid', print: 'b', format: 2);
@@ -899,4 +1181,23 @@ void main() {
       expect(a.sync.status.phase, ProgressSyncPhase.phoneFailed);
     });
   });
+}
+
+File _plainFile(String path) => Zone.root.run(() => File(path));
+
+/// The app is closed when this file is to be deleted.
+final class _CutFile implements File {
+  _CutFile(this.path);
+  @override
+  final String path;
+  late final File _file = _plainFile(path);
+  @override
+  Future<bool> exists() => _file.exists();
+  @override
+  Future<Uint8List> readAsBytes() => _file.readAsBytes();
+  @override
+  Future<FileSystemEntity> delete({bool recursive = false}) =>
+      throw FileSystemException('cut', path);
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }

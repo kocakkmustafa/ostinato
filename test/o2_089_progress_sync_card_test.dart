@@ -84,7 +84,15 @@ void main() {
         'off',
         const ProgressSyncStatus(phase: _Phase.off),
         [
-          'Off. Your progress is saved on this phone only. Turning this off does not delete what is already in your account.',
+          'Off. New results are saved on this phone only. Turning this off does not delete what is already in your account.',
+        ],
+        {},
+      ),
+      (
+        'off, with a deletion that was not sent',
+        const ProgressSyncStatus(phase: _Phase.off, deletionPending: true),
+        [
+          'Your deletion has not reached your account. It is carried out there the next time this phone syncs.',
         ],
         {},
       ),
@@ -124,7 +132,7 @@ void main() {
           deletionPending: true,
         ),
         [
-          'The progress you deleted here is still in your account. It is deleted there the next time this phone syncs.',
+          'Your deletion has not reached your account. It is carried out there the next time this phone syncs.',
         ],
         {'now'},
       ),
@@ -190,9 +198,13 @@ void main() {
       ),
       (
         'conflict: deleted there, new results here',
-        const ProgressSyncStatus(phase: _Phase.upToDate, on: true, older: 2),
+        const ProgressSyncStatus(
+          phase: _Phase.upToDate,
+          on: true,
+          olderLessons: {'a', 'b'},
+        ),
         [
-          'This phone has results that never reached your account, for lessons whose progress was deleted later. Lessons: 2. They are not sent until you decide.',
+          'This phone has results that are not in your account, for lessons whose progress was deleted there. Lessons: 2. They are not sent until you decide.',
         ],
         {'now', 'older-keep', 'older-drop'},
       ),
@@ -277,7 +289,11 @@ void main() {
 
     testWidgets('"the same" is not said while a lesson is missing', (t) async {
       for (final status in const [
-        ProgressSyncStatus(phase: _Phase.upToDate, on: true, older: 1),
+        ProgressSyncStatus(
+          phase: _Phase.upToDate,
+          on: true,
+          olderLessons: {'a'},
+        ),
         ProgressSyncStatus(phase: _Phase.upToDate, on: true, refused: 1),
         ProgressSyncStatus(phase: _Phase.upToDate, on: true, newerRecords: 1),
         ProgressSyncStatus(phase: _Phase.upToDate, on: true, pending: 1),
@@ -322,7 +338,7 @@ void main() {
         ('now', 'sync asked'),
         ('dismiss', 'dismiss'),
         ('reset-keep', 'reset inAccount false'),
-        ('older-keep', 'older keep true'),
+        ('older-keep', 'older keep true a b c'),
         ('guest-leave', 'guest add false'),
       ]) {
         sync.calls.clear();
@@ -338,13 +354,13 @@ void main() {
       for (final (key, text, call) in const [
         (
           'reset-everywhere',
-          'Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. This cannot be undone. Your account itself stays.',
+          'Deletes the lesson progress, self-checks and passed test parts in your account, also from your other phones that sync. What you practised on this phone after the reset stays. This cannot be undone. Your account itself stays.',
           'reset inAccount true',
         ),
         (
           'older-drop',
           'Deletes these results from this phone. They are in no other place, and this cannot be undone.',
-          'older keep false',
+          'older keep false a b c',
         ),
         (
           'guest-add',
@@ -373,8 +389,7 @@ void main() {
       await t.tap(_button('older-keep'));
       await t.pump();
       expect(t.widget<OutlinedButton>(_button('reset-keep')).onPressed, isNull);
-      expect(t.widget<Switch>(_button('switch')).onChanged, isNull);
-      expect(sync.calls, ['older keep true']);
+      expect(sync.calls, ['older keep true a b c']);
       gate.completeError(const FileSystemException('full'));
       await t.pumpAndSettle();
       const failed = 'That could not be saved. Try again.';
@@ -382,6 +397,55 @@ void main() {
       sync.answer = null;
       await _tap(t, 'older-keep');
       expect(find.text(failed), findsNothing);
+    });
+
+    testWidgets('the question stays about what it showed', (t) async {
+      final sync = ShownProgressSync(
+        const ProgressSyncStatus(
+          phase: _Phase.upToDate,
+          on: true,
+          olderLessons: {'a'},
+        ),
+      );
+      await _show(t, sync);
+      await _tap(t, 'older-drop');
+      sync.status = const ProgressSyncStatus(
+        phase: _Phase.upToDate,
+        on: true,
+        olderLessons: {'a', 'b'},
+      );
+      await t.pumpAndSettle();
+      await _tap(t, 'confirm');
+      expect(sync.calls.last, 'older keep false a');
+    });
+
+    testWidgets('it can be turned off while it is being turned on', (t) async {
+      final gate = Completer<void>();
+      final sync = ShownProgressSync(
+        const ProgressSyncStatus(phase: _Phase.off),
+      );
+      await _show(t, sync);
+      sync.answer = () => gate.future;
+      await t.tap(_button('switch'));
+      await t.pump();
+      expect(t.widget<Switch>(_button('switch')).onChanged, isNull);
+      sync.status = _on(_Phase.syncing);
+      await t.pump();
+      await t.tap(_button('switch'));
+      await t.pump();
+      expect(sync.calls.last, 'on false');
+      gate.completeError(const FileSystemException('full'));
+      await t.pumpAndSettle();
+      expect(find.text('That could not be saved. Try again.'), findsOneWidget);
+    });
+
+    testWidgets('files that cannot be read: no word on the last sync', (
+      t,
+    ) async {
+      for (final phase in [_Phase.updateApp, _Phase.phoneFailed]) {
+        await _show(t, ShownProgressSync(_on(phase)));
+        expect(find.text('Never synced on this phone.'), findsNothing);
+      }
     });
 
     testWidgets('Account opens, and coming back tries again', (t) async {

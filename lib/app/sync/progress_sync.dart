@@ -53,7 +53,7 @@ final class ProgressSyncStatus {
     this.on = false,
     this.lastSuccessAt,
     this.pending = 0,
-    this.older = 0,
+    this.olderLessons = const {},
     this.resetQuestion = false,
     this.deletionPending = false,
     this.guestOffer = false,
@@ -72,7 +72,8 @@ final class ProgressSyncStatus {
   final int pending;
 
   /// Lessons that wait for an answer.
-  final int older;
+  final Set<String> olderLessons;
+  int get older => olderLessons.length;
   final bool resetQuestion;
 
   /// A deletion that the account does not know about yet.
@@ -86,21 +87,22 @@ final class ProgressSyncStatus {
   final int refused, newerRecords;
   final bool accountFull;
 
-  ProgressSyncStatus withPhase(ProgressSyncPhase phase) => ProgressSyncStatus(
-    phase: phase,
-    on: on,
-    lastSuccessAt: lastSuccessAt,
-    pending: pending,
-    older: older,
-    resetQuestion: resetQuestion,
-    deletionPending: deletionPending,
-    guestOffer: guestOffer,
-    joined: joined,
-    deletedElsewhere: deletedElsewhere,
-    refused: refused,
-    accountFull: accountFull,
-    newerRecords: newerRecords,
-  );
+  ProgressSyncStatus withPhase(ProgressSyncPhase phase, {bool? on}) =>
+      ProgressSyncStatus(
+        phase: phase,
+        on: on ?? this.on,
+        lastSuccessAt: lastSuccessAt,
+        pending: pending,
+        olderLessons: olderLessons,
+        resetQuestion: resetQuestion,
+        deletionPending: deletionPending,
+        guestOffer: guestOffer,
+        joined: joined,
+        deletedElsewhere: deletedElsewhere,
+        refused: refused,
+        accountFull: accountFull,
+        newerRecords: newerRecords,
+      );
 }
 
 /// Ends a pass. [retry]: the app tries again by itself.
@@ -271,21 +273,33 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     });
   }
 
-  /// Read from the file: [status] may still be loading.
-  Future<bool> get isOn async =>
-      _account != null && await _progress(_account).syncIsOn;
+  /// Read from the file: [status] may still be loading, and the sign-in may be
+  /// between two checks.
+  Future<bool> isOnFor(String accountUserId) =>
+      _progress(accountUserId).syncIsOn;
 
   /// [inAccount] false: the account keeps its progress and it comes back here.
   Future<void> answerReset({required bool inAccount}) => _answer(
     (book) => book.state.reset = inAccount ? PendingReset.delete : null,
   );
 
-  Future<void> answerOlder({required bool keep}) =>
-      _answer((book) => keep ? book.keepOlder() : book.dropOlder());
+  /// [lessons] are those the learner was asked about: a pass may have found
+  /// more since then.
+  Future<void> answerOlder({
+    required bool keep,
+    required Set<String> lessons,
+  }) async {
+    await _answer(
+      (book) => keep ? book.keepOlder(lessons) : book.dropOlder(lessons),
+    );
+    if (!keep) progressMerged.value++;
+  }
 
   /// Adds the progress made without an account, or stops offering it until it
   /// changes. It stays on the phone either way.
   Future<void> answerGuest({required bool add}) async {
+    final account = _account;
+    if (account == null) throw StateError('No account');
     final (print, records) = await _progress(
       null,
     ).change((guest) async => (guest.print, add ? guest.allRecords : null));
@@ -298,21 +312,25 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
       } else {
         book.addGuest(records, print, required: required);
       }
-    });
+    }, account);
     if (add) progressMerged.value++;
   }
 
   Future<void> dismissNotes() => _answer(
     (book) => book.state
-      ..joined = 0
-      ..deletedElsewhere = 0,
+      ..joined.clear()
+      ..deletedElsewhere.clear(),
   );
 
   /// Writes an answer into the account it was given for, then syncs. Throws
-  /// when it could not be saved; the card says so.
-  Future<void> _answer(void Function(ProgressBook book) change) async {
-    final account = _account;
-    if (account == null) throw StateError('No account');
+  /// when it could not be saved; the card says so. [askedOf]: the account that
+  /// was signed in when the answer was given, if that was not just now.
+  Future<void> _answer(
+    void Function(ProgressBook book) change, [
+    String? askedOf,
+  ]) async {
+    final account = askedOf ?? _account;
+    if (account == null || account != _account) throw StateError('No account');
     // The running pass must not go on with what it knew before the answer.
     _generation++;
     await _progress(account).change((book) async => change(book));
@@ -367,9 +385,12 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
       ).change((book) async => (book.state.on, book.state.closedUntil));
       check();
       if (on) {
-        if (!asked && closedUntil != null && _now().isBefore(closedUntil)) {
-          throw const _Stop(ProgressSyncPhase.closed);
-        }
+        // Further away than a day: this phone's clock was wrong.
+        final closed =
+            closedUntil != null &&
+            _now().isBefore(closedUntil) &&
+            closedUntil.difference(_now()) <= const Duration(days: 1);
+        if (!asked && closed) throw const _Stop(ProgressSyncPhase.closed);
         _show(_status.withPhase(ProgressSyncPhase.syncing));
         phase = await _pass(account, who, check);
         retry = phase == ProgressSyncPhase.waiting;
@@ -403,6 +424,9 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     ProgressSyncPhase phase,
     int generation,
   ) async {
+    Future<bool> switchOf() => _progress(
+      account,
+    ).syncIsOn.then((on) => on, onError: (Object _) => _status.on);
     ProgressSyncStatus status;
     try {
       final guest = await _progress(null)
@@ -410,31 +434,37 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
           .then<String?>((p) => p, onError: (Object _) => null);
       status = await _progress(account).change((book) async {
         final state = book.state;
-        final unsent = state.on ? book.unsent() : const <ProgressRecord>[];
+        final unsent = book.unsent();
         int aside(bool Function(String reason) which) =>
             state.aside.values.where((a) => which(a.reason)).length;
         return ProgressSyncStatus(
           phase: phase,
           on: state.on,
           lastSuccessAt: state.lastSuccessAt,
-          pending: unsent.length,
-          older: state.older.length,
+          pending: state.on ? unsent.length : 0,
+          olderLessons: {...state.older.keys},
           resetQuestion: phase == ProgressSyncPhase.question,
           deletionPending:
               state.reset == PendingReset.delete ||
               unsent.any((r) => r.deleted),
           guestOffer: state.on && guest != null && guest != state.guestPrint,
-          joined: state.joined,
-          deletedElsewhere: state.deletedElsewhere,
+          joined: state.joined.length,
+          deletedElsewhere: state.deletedElsewhere.length,
           refused: aside((r) => r != notUnderstood),
           accountFull: aside((r) => r == 'account_full') > 0,
           newerRecords: aside((r) => r == notUnderstood),
         );
       });
     } on NewerSchemaFile {
-      status = const ProgressSyncStatus(phase: ProgressSyncPhase.updateApp);
+      status = ProgressSyncStatus(
+        phase: ProgressSyncPhase.updateApp,
+        on: await switchOf(),
+      );
     } on Object {
-      status = _status.withPhase(ProgressSyncPhase.phoneFailed);
+      status = _status.withPhase(
+        ProgressSyncPhase.phoneFailed,
+        on: await switchOf(),
+      );
     }
     if (_generation == generation) _show(status);
   }
@@ -496,6 +526,12 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
       }
     }
 
+    // A reset made during this pass: what was read before it is out of date.
+    final resets = await change((book) async => book.state.resets);
+    void sameReset(ProgressBook book) {
+      if (book.state.resets != resets) throw const _Gone();
+    }
+
     // The catalog is only read when there are test parts to look at.
     Future<RequiredParts> requiredFor(List<ServerRecord> records) async =>
         records.any((r) => r.record?.parts.isNotEmpty ?? false)
@@ -505,6 +541,7 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     final tags = await _pull(send, (records) async {
       final required = await requiredFor(records);
       final absorbed = await change((book) async {
+        sameReset(book);
         final absorbed = await book.absorb(
           records,
           required: required,
@@ -518,14 +555,16 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
     });
 
     for (var round = 0; round < maxRounds; round++) {
-      final (unsent, deviceId, reset) = await change(
-        (book) async => (book.unsent(), book.deviceId, book.state.reset),
-      );
+      final (unsent, deviceId, reset) = await change((book) async {
+        sameReset(book);
+        return (book.unsent(), book.deviceId, book.state.reset);
+      });
       if (reset == PendingReset.ask) return ProgressSyncPhase.question;
-      // Reset in the settings during this pass: read the account again first.
-      if (reset == PendingReset.delete) throw const _Gone();
       if (unsent.isEmpty) {
-        await change((book) async => book.state.lastSuccessAt = _now());
+        await change((book) async {
+          sameReset(book);
+          book.state.lastSuccessAt = _now();
+        });
         return ProgressSyncPhase.upToDate;
       }
       final batches = [..._batches(unsent)];
@@ -568,6 +607,7 @@ class ProgressSync extends ChangeNotifier with WidgetsBindingObserver {
         ];
         final required = await requiredFor(conflicts);
         final changed = await change((book) async {
+          sameReset(book);
           for (final (i, result) in results.indexed) {
             final sent = batch[i];
             switch (result) {

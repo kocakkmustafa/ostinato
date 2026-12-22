@@ -20,7 +20,7 @@ final class ShownProgressSync extends ChangeNotifier implements ProgressSync {
   }
 
   @override
-  Future<bool> get isOn async => _status.on;
+  Future<bool> isOnFor(String accountUserId) async => _status.on;
 
   Future<void> _call(String name) async {
     calls.add(name);
@@ -36,7 +36,10 @@ final class ShownProgressSync extends ChangeNotifier implements ProgressSync {
   Future<void> answerReset({required bool inAccount}) =>
       _call('reset inAccount $inAccount');
   @override
-  Future<void> answerOlder({required bool keep}) => _call('older keep $keep');
+  Future<void> answerOlder({
+    required bool keep,
+    required Set<String> lessons,
+  }) => _call('older keep $keep ${lessons.join(' ')}');
   @override
   Future<void> answerGuest({required bool add}) => _call('guest add $add');
   @override
@@ -52,7 +55,7 @@ final fullProgressSyncStatus = ProgressSyncStatus(
   on: true,
   lastSuccessAt: DateTime.utc(2026, 12, 22, 9),
   pending: 12,
-  older: 3,
+  olderLessons: const {'a', 'b', 'c'},
   resetQuestion: true,
   deletionPending: true,
   guestOffer: true,

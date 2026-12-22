@@ -13,8 +13,8 @@
     },
     {
       "id": "off",
-      "en": "Off. Your progress is saved on this phone only. Turning this off does not delete what is already in your account.",
-      "tr": "Kapalı. İlerlemen yalnız bu telefona kaydediliyor. Bunu kapatmak hesabında zaten olanı silmez."
+      "en": "Off. New results are saved on this phone only. Turning this off does not delete what is already in your account.",
+      "tr": "Kapalı. Yeni sonuçların yalnız bu telefona kaydedilir. Bunu kapatmak hesabında zaten olanı silmez."
     },
     {
       "id": "syncing",
@@ -103,13 +103,13 @@
     },
     {
       "id": "deletionPending",
-      "en": "The progress you deleted here is still in your account. It is deleted there the next time this phone syncs.",
-      "tr": "Burada sildiğin ilerleme hâlâ hesabında. Bu telefon bir sonraki eşitlemede onu oradan da siler."
+      "en": "Your deletion has not reached your account. It is carried out there the next time this phone syncs.",
+      "tr": "Silme işlemin hesabına ulaşmadı. Bu telefon bir sonraki eşitlemede onu orada da uygular."
     },
     {
       "id": "older",
-      "en": "This phone has results that never reached your account, for lessons whose progress was deleted later. Lessons: {v0}. They are not sent until you decide.",
-      "tr": "Bu telefonda, ilerlemesi sonradan silinen dersler için hesabına hiç ulaşmamış sonuçlar var. Ders: {v0}. Sen karar verene kadar gönderilmezler."
+      "en": "This phone has results that are not in your account, for lessons whose progress was deleted there. Lessons: {v0}. They are not sent until you decide.",
+      "tr": "Bu telefonda, ilerlemesi hesabından silinmiş dersler için hesabında olmayan sonuçlar var. Ders: {v0}. Sen karar verene kadar gönderilmezler."
     },
     {
       "id": "olderKeep",
@@ -147,6 +147,11 @@
       "tr": "Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu işlem geri alınamaz. Hesabının kendisi kalır."
     },
     {
+      "id": "resetAnswerBody",
+      "en": "Deletes the lesson progress, self-checks and passed test parts in your account, also from your other phones that sync. What you practised on this phone after the reset stays. This cannot be undone. Your account itself stays.",
+      "tr": "Hesabındaki ders ilerlemesini, öz denetimleri ve geçilen test bölümlerini siler; eşitlenen diğer telefonlarından da. Sıfırlamadan sonra bu telefonda çalıştıkların kalır. Bu işlem geri alınamaz. Hesabının kendisi kalır."
+    },
+    {
       "id": "guestOffer",
       "en": "This phone has lesson progress made without signing in. It is not in your account.",
       "tr": "Bu telefonda giriş yapmadan oluşmuş ders ilerlemesi var. Hesabında değil."
@@ -159,7 +164,7 @@
     {
       "id": "guestLeave",
       "en": "Leave it out",
-      "tr": "Ekleme"
+      "tr": "Dışarıda bırak"
     },
     {
       "id": "guestConfirm",
@@ -188,8 +193,8 @@
     },
     {
       "id": "copyNotFresh",
-      "en": "Your account could not be reached first, so newer results from your other phones may be missing from this copy.",
-      "tr": "Önce hesabına ulaşılamadı; diğer telefonlarındaki daha yeni sonuçlar bu kopyada eksik olabilir."
+      "en": "Syncing did not finish first, so newer results from your other phones may be missing from this copy.",
+      "tr": "Önce eşitleme tamamlanmadı; diğer telefonlarındaki daha yeni sonuçlar bu kopyada eksik olabilir."
     }
   ]
 }

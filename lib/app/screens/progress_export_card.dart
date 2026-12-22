@@ -28,14 +28,14 @@ class ProgressExportCard extends StatelessWidget {
   Future<void> _copy(BuildContext context) async {
     final accountUserId = AccountScope.maybeOf(context)?.currentUserId;
     final stores = (storesFor ?? ProgressExportStores.new)(accountUserId);
-    final sync = accountUserId == null
-        ? null
-        : AccountScope.maybeOf(context)?.connection?.progressSync;
+    final sync = AccountScope.maybeOf(context)?.connection?.progressSync;
     List<UiCopy> lines;
     try {
       // The copy is of the account's progress: take in the other phones' first.
       var fresh = true;
-      if (sync != null && await sync.isOn) {
+      if (accountUserId != null &&
+          sync != null &&
+          await sync.isOnFor(accountUserId)) {
         await sync.sync();
         fresh = sync.status.phase == ProgressSyncPhase.upToDate;
       }

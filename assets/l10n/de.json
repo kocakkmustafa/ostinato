@@ -2306,7 +2306,7 @@
 "478e326802e86423":"Nur für angemeldete Personen ab 18 Jahren. Wenn du dich abmeldest oder das Konto wechselst, wird es ausgeschaltet. Yula Lab kann den Bericht an einen Dienst für Fehlerberichte weitergeben, ohne den zufälligen Code.",
 "476494610eddeac9":"Lernfortschritt synchronisieren",
 "2edaf5c2040011c2":"Hält deinen Lernfortschritt auf jedem Handy gleich, auf dem du dich mit diesem Konto anmeldest und dies einschaltest. Deine Lektionsergebnisse, Selbstchecks und Testteile werden dann auch in deinem Yula Lab-Konto gespeichert. Ton und Video gehören nie dazu.",
-"6ccd1a702d148aaa":"Aus. Dein Fortschritt wird nur auf diesem Handy gespeichert. Das Ausschalten löscht nicht, was schon in deinem Konto ist.",
+"a0255c4d7b2a6470":"Aus. Neue Ergebnisse werden nur auf diesem Handy gespeichert. Das Ausschalten löscht nicht, was schon in deinem Konto ist.",
 "fdf367c545c4b44a":"Wird synchronisiert…",
 "d56db6671d9fbf69":"Dieses Handy und dein Konto sind auf demselben Stand.",
 "25912f05e982759a":"Wartet auf die Synchronisierung. Deine Ergebnisse sind auf diesem Handy gespeichert, und die App versucht es von selbst erneut.",
@@ -2324,8 +2324,8 @@
 "67e3b4e0a42e261a":"Lektionen, die du auch auf einem anderen Handy geübt hast: {v0}. Die Ergebnisse beider Handys wurden behalten und zusammengeführt.",
 "aaf19c2004ca1ead":"Lektionen, deren Fortschritt du auf einem anderen Handy gelöscht hast: {v0}. Er wurde auch hier entfernt.",
 "f04edeea6f74daa7":"OK",
-"99a5f26a24c00fab":"Der hier gelöschte Fortschritt ist noch in deinem Konto. Er wird dort gelöscht, wenn dieses Handy das nächste Mal synchronisiert.",
-"e71cb05c9173668d":"Auf diesem Handy sind Ergebnisse, die nie in deinem Konto ankamen, zu Lektionen, deren Fortschritt später gelöscht wurde. Lektionen: {v0}. Sie werden erst gesendet, wenn du entscheidest.",
+"3ebeccf081953943":"Deine Löschung ist nicht in deinem Konto angekommen. Sie wird dort ausgeführt, wenn dieses Handy das nächste Mal synchronisiert.",
+"22402b0b2d983ad7":"Auf diesem Handy sind Ergebnisse, die nicht in deinem Konto sind, zu Lektionen, deren Fortschritt dort gelöscht wurde. Lektionen: {v0}. Sie werden erst gesendet, wenn du entscheidest.",
 "69fbd45cd9518f7a":"Zu meinem Konto hinzufügen",
 "0a8f983e37bfeb72":"Hier löschen",
 "d88057d1d8dc2954":"Löscht diese Ergebnisse von diesem Handy. Sie sind sonst nirgends gespeichert, und das lässt sich nicht rückgängig machen.",
@@ -2333,14 +2333,15 @@
 "47bf0c311157fcd0":"Auf dieses Handy zurückholen",
 "731053a9cd8a5ce7":"Überall löschen",
 "1fc33ca54174356a":"Löscht deinen Lernfortschritt, deine Selbstchecks und bestandenen Testteile von diesem Handy, aus deinem Konto und von deinen anderen synchronisierten Handys. Das lässt sich nicht rückgängig machen. Dein Konto selbst bleibt.",
+"e3931c82e267cbc0":"Löscht Lernfortschritt, Selbstchecks und bestandene Testteile in deinem Konto, auch von deinen anderen synchronisierten Handys. Was du nach dem Zurücksetzen auf diesem Handy geübt hast, bleibt. Das lässt sich nicht rückgängig machen. Dein Konto selbst bleibt.",
 "2f37298c079bb225":"Auf diesem Handy ist Lernfortschritt, der ohne Anmeldung entstanden ist. Er ist nicht in deinem Konto.",
 "8bf5188098b319ef":"Zu diesem Konto hinzufügen",
-"562a81abfd3c3bc3":"Nicht hinzufügen",
+"dfe4e4d5e944816f":"Nicht hinzufügen",
 "1cd9288953e5c2f6":"Füge ihn nur hinzu, wenn es dein eigenes Üben ist. Sobald er mit deinem Konto zusammengeführt ist, lässt er sich nicht mehr trennen. Er bleibt auch auf diesem Handy für die Nutzung ohne Anmeldung.",
 "3488f6065dbff868":"Lektionen, die dein Konto nicht angenommen hat: {v0}. Ihre Ergebnisse bleiben auf diesem Handy.",
 "4f8aca20245a12cf":"In deinem Konto ist kein Platz für weiteren Fortschritt. Neue Ergebnisse bleiben auf diesem Handy.",
 "ef97063bc62c3487":"Lektionen, die eine neuere Version der App gespeichert hat: {v0}. Aktualisiere die App auf diesem Handy, um sie zu synchronisieren.",
 "76ec21cfee6c24b6":"Das konnte nicht gespeichert werden. Versuche es erneut.",
-"b996c21938da24bf":"Dein Konto war vorher nicht erreichbar, deshalb können in dieser Kopie neuere Ergebnisse von deinen anderen Handys fehlen."
+"4ba39d4e37ff67c3":"Die Synchronisierung wurde vorher nicht abgeschlossen, deshalb können in dieser Kopie neuere Ergebnisse von deinen anderen Handys fehlen."
 }
 }

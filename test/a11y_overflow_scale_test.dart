@@ -8,6 +8,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/crash_report/stored_crash_report_consent.dart';
 import 'package:ostinato/app/crash_report/crash_report_setting_card.dart';
@@ -243,6 +244,50 @@ void main() {
         expect(sync.calls.last, 'reset inAccount true', reason: id);
         expect(t.takeException(), isNull, reason: id);
         expect(clippedParagraphs(t), isEmpty, reason: id);
+      });
+
+      final resetId = 'progress-reset-dialog [$lang]/${scale}x';
+      testWidgets(resetId, (t) async {
+        final userId = ValueNotifier<String?>('a');
+        addTearDown(userId.dispose);
+        String? reset;
+        await pumpOverflowScreen(
+          t,
+          screen: AccountScope(
+            connection: AccountConnection(
+              userId: userId,
+              pageBuilder: (_) => const SizedBox(),
+              progressSync: ShownProgressSync(fullProgressSyncStatus),
+            ),
+            currentUserId: 'a',
+            child: Scaffold(
+              body: ProgressResetSettingCard(
+                resetProgress: (id) async => reset = id,
+              ),
+            ),
+          ),
+          repo: ctx.repo,
+          cue: ctx.cue,
+          language: lang,
+          scale: scale,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.byKey(const Key('settings-progress-reset')));
+        await t.pumpAndSettle();
+        expect(t.takeException(), isNull, reason: resetId);
+        expect(clippedParagraphs(t), isEmpty, reason: resetId);
+        // The whole warning can be read, down to its last line.
+        final body = find.byKey(const Key('progress-reset-body'));
+        expect(
+          find.ancestor(of: body, matching: find.byType(Scrollable)),
+          findsWidgets,
+          reason: resetId,
+        );
+        final confirm = find.byKey(const Key('progress-reset-confirm'));
+        await t.ensureVisible(confirm);
+        await t.tap(confirm);
+        await t.pumpAndSettle();
+        expect(reset, 'a', reason: resetId);
       });
     }
   }

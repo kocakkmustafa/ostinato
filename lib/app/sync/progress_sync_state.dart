@@ -38,6 +38,9 @@ final class ProgressSyncState {
   bool pulled = false;
   PendingReset? reset;
 
+  /// Counts the resets, so that a pass sees one that was made while it ran.
+  int resets = 0;
+
   /// `sync_closed`: do not ask before this time.
   DateTime? closedUntil;
 
@@ -51,9 +54,9 @@ final class ProgressSyncState {
   /// Print of the guest progress that was last added to this account.
   String? guestPrint;
 
-  /// What the last pass did that the learner may want to know: lessons
+  /// What the last passes did that the learner may want to know: lessons
   /// practised on two phones, and lessons deleted from another one.
-  int joined = 0, deletedElsewhere = 0;
+  final Set<String> joined = {}, deletedElsewhere = {};
 
   Map<String, Object?> toJson() => {
     'schemaVersion': format,
@@ -61,6 +64,7 @@ final class ProgressSyncState {
     'lastSuccessAt': lastSuccessAt?.toUtc().toIso8601String(),
     'pulled': pulled,
     'reset': reset?.name,
+    'resets': resets,
     'closedUntil': closedUntil?.toUtc().toIso8601String(),
     'known': {
       for (final MapEntry(:key, :value) in known.entries)
@@ -75,8 +79,8 @@ final class ProgressSyncState {
         key: [value.reason, value.print, value.format],
     },
     'guestPrint': guestPrint,
-    'joined': joined,
-    'deletedElsewhere': deletedElsewhere,
+    'joined': [...joined],
+    'deletedElsewhere': [...deletedElsewhere],
   };
 
   /// A file of a newer app throws [NewerSchemaFile]; anything that is not a
@@ -114,6 +118,7 @@ final class ProgressSyncState {
     reset = json['reset'] == null
         ? null
         : PendingReset.values.byName(json['reset'] as String);
+    resets = json['resets'] as int;
     closedUntil = time('closedUntil');
     for (final (id, v) in lists('known')) {
       known[id] = (
@@ -133,7 +138,7 @@ final class ProgressSyncState {
       );
     }
     guestPrint = json['guestPrint'] as String?;
-    joined = json['joined'] as int;
-    deletedElsewhere = json['deletedElsewhere'] as int;
+    joined.addAll((json['joined'] as List<dynamic>).cast());
+    deletedElsewhere.addAll((json['deletedElsewhere'] as List<dynamic>).cast());
   }
 }

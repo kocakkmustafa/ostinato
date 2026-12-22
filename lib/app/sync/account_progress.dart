@@ -108,10 +108,12 @@ final class AccountProgress {
     }
   });
 
-  /// The learner's own reset. Without an account, or with syncing off, it
-  /// deletes this phone's files; with syncing on, also the account's records:
-  /// one deletion mark per lesson, sent by the next pass.
-  Future<void> reset() => _operations.run((directory) async {
+  /// The learner's own reset. [everywhere] false, or with syncing off, it
+  /// deletes this phone's files, and the account's records wait for an answer;
+  /// otherwise those too: one deletion mark per lesson, sent by the next pass.
+  Future<void> reset({required bool everywhere}) => _operations.run((
+    directory,
+  ) async {
     // Parts before checks: a reset that is cut off must not leave parts from
     // which a deleted test pass is written again (O2-087-T3).
     Future<void> deleteFiles({required bool practiceToo}) async {
@@ -135,7 +137,8 @@ final class AccountProgress {
     } on NewerSchemaFile {
       state = ProgressSyncState();
     }
-    if (state.on) {
+    final inAccount = everywhere && state.on;
+    if (inAccount) {
       try {
         book = await _open(directory);
       } on NewerSchemaFile {
@@ -143,12 +146,15 @@ final class AccountProgress {
       }
     }
     if (book != null) {
+      // The other files first: rows without a number would count again below
+      // the marks. A cut in between leaves the practice file whole.
+      await deleteFiles(practiceToo: false);
       book._markAllDeleted();
-      await book._save(rows: false);
-      return deleteFiles(practiceToo: false);
+      return book._save(rows: false);
     }
     state
-      ..reset = state.on ? PendingReset.delete : PendingReset.ask
+      ..reset = inAccount ? PendingReset.delete : PendingReset.ask
+      ..resets += 1
       ..pulled = false
       ..known.clear()
       ..older.clear()
@@ -460,8 +466,8 @@ final class ProgressBook {
       final server = theirs.record!;
       final had = _hasRows(id);
       if (before != null && had) {
-        if (after.deleted) {
-          state.deletedElsewhere++;
+        if (after.deleted || server.generation > before.generation) {
+          state.deletedElsewhere.add(id);
         } else if (before.generation == server.generation) {
           _checkOwnCounter(server, before);
           final print = printOf(server);
@@ -469,7 +475,7 @@ final class ProgressBook {
               server.deviceId != deviceId &&
               print != printOf(before) &&
               _unsent(id, before.generation)) {
-            state.joined++;
+            state.joined.add(id);
           }
         }
       }
@@ -489,13 +495,21 @@ final class ProgressBook {
     return changed;
   }
 
-  /// The account has more runs of this phone than this phone: the file came
-  /// from a backup that another phone uses too.
+  /// The account has more runs of this phone than this phone, or as many that
+  /// are not these: the file came from a backup that another phone uses too.
   void _checkOwnCounter(ProgressRecord server, ProgressRecord mine) {
     int runs(ProgressRecord r) => r.runsByDevice
         .where((d) => d.deviceId == deviceId)
         .fold(0, (sum, d) => sum + d.runs);
-    if (runs(server) > runs(mine)) {
+    final there = runs(server), here = runs(mine);
+    final print = printOf(server);
+    final drawn =
+        there == here &&
+        there > 0 &&
+        server.deviceId == deviceId &&
+        print != printOf(mine) &&
+        print != state.known[server.lessonId]?.print;
+    if (there > here || drawn) {
       _header.renewDeviceId();
       _practiceChanged = true;
     }
@@ -535,12 +549,24 @@ final class ProgressBook {
     final result = <ProgressRecord>[];
     for (final id in {..._header.generations.keys, ...lessons}) {
       if (!isSyncedLesson(id) || state.older.containsKey(id)) continue;
-      final record = _recordOf(id, _numberOf(id) ?? 0);
       final known = state.known[id];
-      // Nothing to say: an empty restart, or a deletion of what the account
-      // never had.
-      if (record.deleted ? known == null || known.deleted : !_hasRows(id)) {
-        continue;
+      final ProgressRecord record;
+      if (_hasRows(id)) {
+        record = _recordOf(id, _numberOf(id) ?? 0);
+      } else {
+        // A deletion, or a restart of one with nothing in it. The account gets
+        // the mark also when it has nothing of the lesson: otherwise work that
+        // another phone sends later would go with it.
+        final now = _header.generations[id];
+        if (now == null) continue;
+        final mark = now.deleted ? now.number : now.number - 1;
+        if (mark < 0 ||
+            known != null &&
+                (known.number > mark ||
+                    known.number == mark && known.deleted)) {
+          continue;
+        }
+        record = deletionMark(id, mark, deviceId: deviceId);
       }
       final print = printOf(record);
       if (print == known?.print) continue;
@@ -580,21 +606,23 @@ final class ProgressBook {
 
   // --------------------------------------------------- the learner's answers
 
-  /// Adds the waiting lessons to the account's.
-  void keepOlder() {
-    state.older.forEach((id, there) {
-      _renumber(id, there.deleted ? there.number + 1 : there.number);
-    });
-    state.older.clear();
+  /// Adds the waiting [lessons] to the account's.
+  void keepOlder(Set<String> lessons) {
+    for (final id in lessons) {
+      if (state.older.remove(id) case final there?) {
+        _renumber(id, there.deleted ? there.number + 1 : there.number);
+      }
+    }
   }
 
-  /// Uses the account's version of the waiting lessons.
-  void dropOlder() {
-    state.older.forEach((id, there) {
-      _put(deletionMark(id, there.number, deviceId: deviceId), there.number);
-      _header.generations[id] = there;
-    });
-    state.older.clear();
+  /// Uses the account's version of the waiting [lessons].
+  void dropOlder(Set<String> lessons) {
+    for (final id in lessons) {
+      if (state.older.remove(id) case final there?) {
+        _put(deletionMark(id, there.number, deviceId: deviceId), there.number);
+        _header.generations[id] = there;
+      }
+    }
   }
 
   /// Deletes every lesson; the next whole pull adds the account's others.
@@ -628,8 +656,9 @@ final class ProgressBook {
     }
     state
       ..older.clear()
-      ..joined = 0
-      ..deletedElsewhere = 0;
+      ..joined.clear()
+      ..deletedElsewhere.clear()
+      ..resets += 1;
     // The account can hold lessons this phone has not seen yet.
     state.reset = PendingReset.delete;
     _practice.clear();

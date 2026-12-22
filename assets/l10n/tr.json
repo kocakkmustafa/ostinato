@@ -11862,7 +11862,7 @@
 "478e326802e86423":"Yalnız giriş yapmış, 18 yaşında ya da daha büyük kişiler içindir. Çıkış yapınca ya da hesap değişince kapanır. Yula Lab raporu, rastgele kod olmadan, bir hata raporlama hizmetine iletebilir.",
 "476494610eddeac9":"Ders ilerlemesini eşitle",
 "2edaf5c2040011c2":"Bu hesapla giriş yapıp bunu açtığın her telefonda ders ilerlemeni aynı tutar. Ders sonuçların, öz denetimlerin ve test bölümlerin o zaman Yula Lab hesabında da saklanır. Ses ve video buna hiçbir zaman dahil değildir.",
-"6ccd1a702d148aaa":"Kapalı. İlerlemen yalnız bu telefona kaydediliyor. Bunu kapatmak hesabında zaten olanı silmez.",
+"a0255c4d7b2a6470":"Kapalı. Yeni sonuçların yalnız bu telefona kaydedilir. Bunu kapatmak hesabında zaten olanı silmez.",
 "fdf367c545c4b44a":"Eşitleniyor…",
 "d56db6671d9fbf69":"Bu telefon ve hesabın aynı.",
 "25912f05e982759a":"Eşitleme bekliyor. Sonuçların bu telefonda kayıtlı ve uygulama kendiliğinden yeniden dener.",
@@ -11880,8 +11880,8 @@
 "67e3b4e0a42e261a":"Başka bir telefonda da çalıştığın ders: {v0}. İki telefonun sonuçları da korundu ve birleştirildi.",
 "aaf19c2004ca1ead":"İlerlemesini başka bir telefonda sildiğin ders: {v0}. Buradan da kaldırıldı.",
 "f04edeea6f74daa7":"Tamam",
-"99a5f26a24c00fab":"Burada sildiğin ilerleme hâlâ hesabında. Bu telefon bir sonraki eşitlemede onu oradan da siler.",
-"e71cb05c9173668d":"Bu telefonda, ilerlemesi sonradan silinen dersler için hesabına hiç ulaşmamış sonuçlar var. Ders: {v0}. Sen karar verene kadar gönderilmezler.",
+"3ebeccf081953943":"Silme işlemin hesabına ulaşmadı. Bu telefon bir sonraki eşitlemede onu orada da uygular.",
+"22402b0b2d983ad7":"Bu telefonda, ilerlemesi hesabından silinmiş dersler için hesabında olmayan sonuçlar var. Ders: {v0}. Sen karar verene kadar gönderilmezler.",
 "69fbd45cd9518f7a":"Hesabıma ekle",
 "0a8f983e37bfeb72":"Buradan sil",
 "d88057d1d8dc2954":"Bu sonuçları bu telefondan siler. Başka bir yerde kayıtlı değiller ve bu işlem geri alınamaz.",
@@ -11889,14 +11889,15 @@
 "47bf0c311157fcd0":"Bu telefona geri getir",
 "731053a9cd8a5ce7":"Her yerden sil",
 "1fc33ca54174356a":"Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu işlem geri alınamaz. Hesabının kendisi kalır.",
+"e3931c82e267cbc0":"Hesabındaki ders ilerlemesini, öz denetimleri ve geçilen test bölümlerini siler; eşitlenen diğer telefonlarından da. Sıfırlamadan sonra bu telefonda çalıştıkların kalır. Bu işlem geri alınamaz. Hesabının kendisi kalır.",
 "2f37298c079bb225":"Bu telefonda giriş yapmadan oluşmuş ders ilerlemesi var. Hesabında değil.",
 "8bf5188098b319ef":"Bu hesaba ekle",
-"562a81abfd3c3bc3":"Ekleme",
+"dfe4e4d5e944816f":"Dışarıda bırak",
 "1cd9288953e5c2f6":"Yalnız kendi çalışmansa ekle. Hesabınla birleştikten sonra yeniden ayrılamaz. Giriş yapmadan kullanım için bu telefonda da kalır.",
 "3488f6065dbff868":"Hesabının kabul etmediği ders: {v0}. Sonuçları bu telefonda kalıyor.",
 "4f8aca20245a12cf":"Hesabında daha fazla ilerleme için yer yok. Yeni sonuçlar bu telefonda kalıyor.",
 "ef97063bc62c3487":"Uygulamanın daha yeni bir sürümüyle kaydedilen ders: {v0}. Eşitlemek için bu telefonda uygulamayı güncelle.",
 "76ec21cfee6c24b6":"Bu kaydedilemedi. Yeniden dene.",
-"b996c21938da24bf":"Önce hesabına ulaşılamadı; diğer telefonlarındaki daha yeni sonuçlar bu kopyada eksik olabilir."
+"4ba39d4e37ff67c3":"Önce eşitleme tamamlanmadı; diğer telefonlarındaki daha yeni sonuçlar bu kopyada eksik olabilir."
 }
 }

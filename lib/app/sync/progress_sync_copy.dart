@@ -13,8 +13,8 @@ abstract final class ProgressSyncCopy {
     'Bu hesapla giriş yapıp bunu açtığın her telefonda ders ilerlemeni aynı tutar. Ders sonuçların, öz denetimlerin ve test bölümlerin o zaman Yula Lab hesabında da saklanır. Ses ve video buna hiçbir zaman dahil değildir.',
   );
   static const UiCopy off = (
-    'Off. Your progress is saved on this phone only. Turning this off does not delete what is already in your account.',
-    'Kapalı. İlerlemen yalnız bu telefona kaydediliyor. Bunu kapatmak hesabında zaten olanı silmez.',
+    'Off. New results are saved on this phone only. Turning this off does not delete what is already in your account.',
+    'Kapalı. Yeni sonuçların yalnız bu telefona kaydedilir. Bunu kapatmak hesabında zaten olanı silmez.',
   );
   static const UiCopy syncing = ('Syncing…', 'Eşitleniyor…');
   static const UiCopy upToDate = (
@@ -70,12 +70,12 @@ abstract final class ProgressSyncCopy {
   );
   static const UiCopy dismiss = ('OK', 'Tamam');
   static const UiCopy deletionPending = (
-    'The progress you deleted here is still in your account. It is deleted there the next time this phone syncs.',
-    'Burada sildiğin ilerleme hâlâ hesabında. Bu telefon bir sonraki eşitlemede onu oradan da siler.',
+    'Your deletion has not reached your account. It is carried out there the next time this phone syncs.',
+    'Silme işlemin hesabına ulaşmadı. Bu telefon bir sonraki eşitlemede onu orada da uygular.',
   );
   static const UiCopy older = (
-    'This phone has results that never reached your account, for lessons whose progress was deleted later. Lessons: {v0}. They are not sent until you decide.',
-    'Bu telefonda, ilerlemesi sonradan silinen dersler için hesabına hiç ulaşmamış sonuçlar var. Ders: {v0}. Sen karar verene kadar gönderilmezler.',
+    'This phone has results that are not in your account, for lessons whose progress was deleted there. Lessons: {v0}. They are not sent until you decide.',
+    'Bu telefonda, ilerlemesi hesabından silinmiş dersler için hesabında olmayan sonuçlar var. Ders: {v0}. Sen karar verene kadar gönderilmezler.',
   );
   static const UiCopy olderKeep = ('Add them to my account', 'Hesabıma ekle');
   static const UiCopy olderDrop = ('Delete them here', 'Buradan sil');
@@ -99,12 +99,18 @@ abstract final class ProgressSyncCopy {
     'Deletes your lesson progress, self-checks and passed test parts from this phone, from your account and from your other phones that sync. This cannot be undone. Your account itself stays.',
     'Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu telefondan, hesabından ve eşitlenen diğer telefonlarından siler. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
   );
+
+  /// The same answer, given to [resetQuestion]: practice after the reset stays.
+  static const UiCopy resetAnswerBody = (
+    'Deletes the lesson progress, self-checks and passed test parts in your account, also from your other phones that sync. What you practised on this phone after the reset stays. This cannot be undone. Your account itself stays.',
+    'Hesabındaki ders ilerlemesini, öz denetimleri ve geçilen test bölümlerini siler; eşitlenen diğer telefonlarından da. Sıfırlamadan sonra bu telefonda çalıştıkların kalır. Bu işlem geri alınamaz. Hesabının kendisi kalır.',
+  );
   static const UiCopy guestOffer = (
     'This phone has lesson progress made without signing in. It is not in your account.',
     'Bu telefonda giriş yapmadan oluşmuş ders ilerlemesi var. Hesabında değil.',
   );
   static const UiCopy guestAdd = ('Add it to this account', 'Bu hesaba ekle');
-  static const UiCopy guestLeave = ('Leave it out', 'Ekleme');
+  static const UiCopy guestLeave = ('Leave it out', 'Dışarıda bırak');
   static const UiCopy guestConfirm = (
     'Add it only if it is your own practice. Once it is joined with your account it cannot be separated again. It also stays on this phone for use without signing in.',
     'Yalnız kendi çalışmansa ekle. Hesabınla birleştikten sonra yeniden ayrılamaz. Giriş yapmadan kullanım için bu telefonda da kalır.',
@@ -126,8 +132,8 @@ abstract final class ProgressSyncCopy {
     'Bu kaydedilemedi. Yeniden dene.',
   );
   static const UiCopy copyNotFresh = (
-    'Your account could not be reached first, so newer results from your other phones may be missing from this copy.',
-    'Önce hesabına ulaşılamadı; diğer telefonlarındaki daha yeni sonuçlar bu kopyada eksik olabilir.',
+    'Syncing did not finish first, so newer results from your other phones may be missing from this copy.',
+    'Önce eşitleme tamamlanmadı; diğer telefonlarındaki daha yeni sonuçlar bu kopyada eksik olabilir.',
   );
 
   static const List<UiCopy> all = [
@@ -160,6 +166,7 @@ abstract final class ProgressSyncCopy {
     resetKeep,
     resetEverywhere,
     resetEverywhereBody,
+    resetAnswerBody,
     guestOffer,
     guestAdd,
     guestLeave,
