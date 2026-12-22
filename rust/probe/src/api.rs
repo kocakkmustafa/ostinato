@@ -43,6 +43,14 @@ pub fn panic_probe(message: String) -> i32 {
     panic!("{message}")
 }
 
+/// Aynı panik, eşzamanlı çağrıda: köprü onu ayrı bir yoldan yakalar ve yayına
+/// giden bütün işlevler eşzamanlıdır.
+#[flutter_rust_bridge::frb(sync)]
+#[must_use]
+pub fn panic_probe_sync(message: String) -> i32 {
+    panic_probe(message)
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::indexing_slicing)]
 mod tests {

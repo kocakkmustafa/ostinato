@@ -26,3 +26,8 @@ Future<double> dftMagnitude({
 /// görmelidir.
 Future<int> panicProbe({required String message}) =>
     RustProbeLib.instance.api.crateApiPanicProbe(message: message);
+
+/// Aynı panik, eşzamanlı çağrıda: köprü onu ayrı bir yoldan yakalar ve yayına
+/// giden bütün işlevler eşzamanlıdır.
+int panicProbeSync({required String message}) =>
+    RustProbeLib.instance.api.crateApiPanicProbeSync(message: message);

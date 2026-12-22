@@ -114,6 +114,20 @@ void main() {
     },
   );
 
+  test('a panic in a synchronous call is an error too', () {
+    expect(
+      () => panicProbeSync(message: 'sync-probe'),
+      throwsA(
+        isA<PanicException>().having(
+          (e) => e.message,
+          'message',
+          contains('sync-probe'),
+        ),
+      ),
+    );
+    expect(add(a: 40, b: 2), 42);
+  });
+
   test('the shipped library has no test-only function', () {
     List<String> found(String library) {
       final bytes = File(rustHostLibraryPath(library)).readAsBytesSync();
@@ -143,7 +157,7 @@ void main() {
         'restart_progress',
       ]),
     );
-    // The hash of that source is also in the built file.
+    // The hash of these function names is also in the built file.
     final hash = RegExp(
       r'FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = (-?\d+);',
     ).firstMatch(source)![1]!;

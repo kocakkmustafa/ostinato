@@ -66,7 +66,7 @@ class RustProbeLib
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -538790108;
+  int get rustContentHash => -1727652796;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -86,6 +86,8 @@ abstract class RustProbeLibApi extends BaseApi {
   });
 
   Future<int> crateApiPanicProbe({required String message});
+
+  int crateApiPanicProbeSync({required String message});
 }
 
 class RustProbeLibApiImpl extends RustProbeLibApiImplPlatform
@@ -182,6 +184,29 @@ class RustProbeLibApiImpl extends RustProbeLibApiImplPlatform
 
   TaskConstMeta get kCrateApiPanicProbeConstMeta =>
       const TaskConstMeta(debugName: "panic_probe", argNames: ["message"]);
+
+  @override
+  int crateApiPanicProbeSync({required String message}) {
+    return handler.executeSync(
+      SyncTask(
+        callFfi: () {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(message, serializer);
+          return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_i_32,
+          decodeErrorData: null,
+        ),
+        constMeta: kCrateApiPanicProbeSyncConstMeta,
+        argValues: [message],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kCrateApiPanicProbeSyncConstMeta =>
+      const TaskConstMeta(debugName: "panic_probe_sync", argNames: ["message"]);
 
   @protected
   String dco_decode_String(dynamic raw) {
