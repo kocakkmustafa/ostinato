@@ -65,6 +65,9 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   ({int index, bool passed})? _unsaved;
   bool _saving = false;
 
+  /// O2-087-T3: the missing test pass could not be written again.
+  bool _passUnsaved = false;
+
   List<V1TestSection> get _parts => widget.lesson.practice.sections;
 
   @override
@@ -76,10 +79,12 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
   Future<void> _load() async {
     try {
       final r = await widget.store.load(widget.lesson.id);
+      final passUnsaved = !await _restoreTestPass(r);
       if (mounted) {
         setState(() {
           _results = r;
           _loadFailed = false;
+          _passUnsaved = passUnsaved;
         });
         if (_takeSetAside()) {
           ScaffoldMessenger.maybeOf(context)?.showSnackBar(
@@ -97,6 +102,50 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       // endless busy indicator. Nothing is written back.
       if (mounted) setState(() => _loadFailed = true);
     }
+  }
+
+  /// O2-087-T3: every required part of this test is stored as passed, but the
+  /// passed test is not (its write failed and the learner left): writes it.
+  /// Only between the files of one account, and never beside a newer app's or
+  /// a damaged file. False when the write failed.
+  Future<bool> _restoreTestPass(Map<int, TestSectionResult> parts) async {
+    final store = widget.store;
+    final checks = widget.checks;
+    if (!mounted ||
+        store is! TestFlowStore ||
+        checks is! V1LessonCheckStore ||
+        store.accountUserId != checks.accountUserId) {
+      return true;
+    }
+    final passes = [
+      for (var i = 0; i < _parts.length; i++)
+        if (_parts[i].required) parts[i],
+    ];
+    if (passes.isEmpty || !passes.every((p) => p?.passed ?? false)) return true;
+    try {
+      if (!await checks.lacksMeasuredCheck(widget.lesson.id)) return true;
+    } on Object {
+      return true; // Not readable now: nothing is known, nothing is written.
+    }
+    try {
+      // The pass was earned with its last part, not now.
+      final at = passes
+          .map((p) => p!.at)
+          .reduce((a, b) => b.isAfter(a) ? b : a);
+      await checks.record(widget.lesson.id, V1CheckEvidence.testPass, at: at);
+      return true;
+    } on Object {
+      return false;
+    }
+  }
+
+  /// Starts from the files again: they may have changed meanwhile.
+  void _retryRestore() {
+    setState(() {
+      _results = null;
+      _passUnsaved = false;
+    });
+    unawaited(_load());
   }
 
   /// The damaged file is told once, and only to the account it belongs to
@@ -124,17 +173,16 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     onRetry: _retryLoad,
   );
 
-  Widget _saveError(BuildContext context, ({int index, bool passed}) result) =>
-      _errorView(
-        context,
-        name: 'save',
-        message: localized(
-          context,
-          'This result could not be saved on the device.',
-          'Bu sonuç cihaza kaydedilemedi.',
-        ),
-        onRetry: () => unawaited(_save(result.index, passed: result.passed)),
-      );
+  Widget _saveError(BuildContext context, VoidCallback onRetry) => _errorView(
+    context,
+    name: 'save',
+    message: localized(
+      context,
+      'This result could not be saved on the device.',
+      'Bu sonuç cihaza kaydedilemedi.',
+    ),
+    onRetry: onRetry,
+  );
 
   Widget _errorView(
     BuildContext context, {
@@ -287,7 +335,12 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         child: _saving
             ? const Center(child: OstinatoBusy())
             : unsaved != null
-            ? _saveError(context, unsaved)
+            ? _saveError(
+                context,
+                () => unawaited(_save(unsaved.index, passed: unsaved.passed)),
+              )
+            : _passUnsaved
+            ? _saveError(context, _retryRestore)
             : results == null
             ? (_newerFile
                   ? _newerFileNotice()

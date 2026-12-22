@@ -525,6 +525,19 @@ final class V1LessonCheckStore
     return loaded.records;
   }
 
+  /// O2-087-T3: true when no measured check of [lessonId] is stored and the
+  /// file can be trusted: not a newer app's, not damaged now, and never set
+  /// aside before (the newest `.corrupt-*` copy always stays on the device).
+  Future<bool> lacksMeasuredCheck(String lessonId) => _run((file) async {
+    final loaded = await _load(file);
+    if (loaded.newerSchema || loaded.quarantined) return false;
+    if (loaded.records[lessonId]?.measured ?? false) return false;
+    final copies = '${file.uri.pathSegments.last}.corrupt-';
+    return !await file.parent
+        .list(followLinks: false)
+        .any((e) => e.uri.pathSegments.last.startsWith(copies));
+  });
+
   /// OST-131: a damaged file is set aside (`.corrupt-<date>`), never thrown.
   /// OST-227: a newer app's file is left as it is (see [loadOrQuarantine]).
   Future<LoadedProgress<V1LessonCheck>> _load(File file) =>
