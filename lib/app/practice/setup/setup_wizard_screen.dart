@@ -202,6 +202,7 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
   }
 
   Future<void> _tune() async {
+    if (_leaving) return;
     final tune =
         widget.tune ??
         (BuildContext c) => openTuner(

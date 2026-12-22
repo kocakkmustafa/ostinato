@@ -378,7 +378,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       _starting = false;
       if (!mounted) return;
       setState(() {});
-      if (ok) _beginOrPreview();
+      if (ok && (widget.startWanted?.call() ?? true)) _beginOrPreview();
     }());
   }
 

@@ -32,6 +32,7 @@ import 'package:ostinato/app/practice/setup/audio_environment.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart';
 import 'package:ostinato/app/screens/guitar_note_observation_screen.dart';
+import 'package:ostinato/app/stage/ghost_policy.dart';
 import 'package:ostinato/app/tuner/tuner_copy.dart';
 import 'package:ostinato/app/tuner/tuner_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -365,8 +366,18 @@ final class _SlowStore implements SetupProfileStore {
   }
 }
 
-Widget _practice({ReferenceListenController? listen}) => PracticeLoopScreen(
+Widget _practice({
+  ReferenceListenController? listen,
+  GhostLevel? help,
+  Future<bool> Function()? beforeStart,
+  bool Function()? startWanted,
+  ValueChanged<bool>? onPreview,
+}) => PracticeLoopScreen(
   listenController: listen,
+  ghostLevel: help,
+  beforeStart: beforeStart,
+  startWanted: startWanted,
+  onPreviewChanged: onPreview,
   lesson: V1Lesson.fromJson(
     jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync()),
   ),
@@ -892,6 +903,38 @@ void main() {
     await _settle(tester);
     expect(phone.starts, ['record']);
     expect(phone.running, isNull);
+  });
+
+  _case('practice: gone elsewhere while the membership is checked: no '
+      'preview and no start; the next Play starts', (tester) async {
+    var asked = Completer<bool>();
+    var wanted = true;
+    final previews = <bool>[];
+    final phone = await _open(
+      tester,
+      () => _practice(
+        help: GhostLevel.recall,
+        beforeStart: () => asked.future,
+        startWanted: () => wanted,
+        onPreview: previews.add,
+      ),
+    );
+    await _tap(tester, 'practice-start');
+    await tester.pump();
+    wanted = false;
+    asked.complete(true);
+    await _settle(tester);
+    await tester.pump(const Duration(seconds: 4));
+    expect(previews, isEmpty);
+    expect(phone.starts, isEmpty);
+    wanted = true;
+    asked = Completer<bool>()..complete(true);
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    await tester.pump(const Duration(seconds: 2));
+    await _settle(tester);
+    expect(previews, [true, false]);
+    expect(phone.starts, ['playAndRecord']);
   });
 
   _case('setup: a step that is being left starts nothing any more', (
