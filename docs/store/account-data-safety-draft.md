@@ -185,7 +185,7 @@ Kaynak kontrolü: `lib/app/audio/audio_input_controller.dart`,
 `lib/app/audio/guitar_note_observation_controller.dart`,
 `lib/app/screens/guitar_note_observation_screen.dart`,
 `ios/Runner/AudioCaptureStreamer.swift`, Android `AudioCaptureStreamer.kt`,
-`lib/app/guitar_journey_progress.dart`, iOS/Android izin dosyaları ve
+`lib/app/guitar_journey_progress.dart` (2026-12-22'de kaldırıldı, O2-091), iOS/Android izin dosyaları ve
 `ios/Runner/PrivacyInfo.xcprivacy`. Çözümlenen `motion_account` paketindeki
 `motion_release_policy.dart` değeri (2026-10-02 okuması, tarihsel)
 `motionPaidFeaturesAvailable=false` idi; abonelik satışı 2026-10-23 kararıyla açıldı

@@ -1906,7 +1906,7 @@ def selftest() -> int:
                 dead.append(f"tercih payload mutasyonu ({name}) {f}'e uygulanamadı")
             elif preference_payload_role(mutated) is not None:
                 dead.append(f"tercih payload rolü mutasyonda ({name}) hâlâ kabul edildi: {f}")
-    for f in ("lib/app/session_store.dart", "lib/app/guitar_journey_progress.dart"):
+    for f in ("lib/app/session_store.dart",):
         if preference_payload_role(strip_dart_comments(Path(f).read_text(encoding="utf-8"))):
             dead.append(f"gerçek kullanıcı verisi yazıcısı tercih sayıldı: {f}")
     lib_sources = {str(f): strip_dart_comments(f.read_text(encoding="utf-8"))
