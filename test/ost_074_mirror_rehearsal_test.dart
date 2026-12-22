@@ -783,7 +783,7 @@ void main() {
       }
     });
 
-    for (final lesson in [_strumming.first, _fretting, _plucking])
+    for (final lesson in [_strumming.first, _fretting, _plucking]) {
       test('$lesson: both sentences in all 14 catalogs, {v0} intact', () {
         final slot = _words(lesson).$1.replaceFirst('30', '{v0}');
         final intro = appMessageIds.entries.firstWhere((e) => e.key.$1 == slot);
@@ -803,5 +803,6 @@ void main() {
         }
         expect(CameraLessonCopy.all, contains(intro.key));
       });
+    }
   });
 }

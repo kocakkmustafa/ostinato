@@ -1,3 +1,6 @@
+import '../../ui_copy.dart';
+import 'camera_lesson_copy.dart';
+
 /// What the camera does in a v1 camera lesson (`K` / engine step A7).
 ///
 /// Only the trunk tilt has teacher data behind it
@@ -39,7 +42,21 @@ enum MirrorFocus {
   frettingHand,
 
   /// The plucking hand: the thumb is ready on its bass string.
-  pluckingHand,
+  pluckingHand;
+
+  /// The card's text before the mirror opens.
+  UiCopy get intro => switch (this) {
+    strummingHand => CameraLessonCopy.rehearsalStrumming,
+    frettingHand => CameraLessonCopy.rehearsalFretting,
+    pluckingHand => CameraLessonCopy.rehearsalPlucking,
+  };
+
+  /// The line under the open mirror.
+  UiCopy get liveLine => switch (this) {
+    strummingHand => CameraLessonCopy.rehearsalLiveStrumming,
+    frettingHand => CameraLessonCopy.rehearsalLiveFretting,
+    pluckingHand => CameraLessonCopy.rehearsalLivePlucking,
+  };
 }
 
 /// A measured (microphone) lesson's mirror rehearsal: how long the mirror

@@ -82,11 +82,7 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
         title: widget.screen.lesson.title.of(context),
         holdSeconds: rehearsal.holdSeconds,
         camera: micClosed ? widget.screen.mirrorCamera : _NoCamera.new,
-        liveLine: switch (rehearsal.focus) {
-          MirrorFocus.strummingHand => CameraLessonCopy.rehearsalLiveStrumming,
-          MirrorFocus.frettingHand => CameraLessonCopy.rehearsalLiveFretting,
-          MirrorFocus.pluckingHand => CameraLessonCopy.rehearsalLivePlucking,
-        },
+        liveLine: rehearsal.focus.liveLine,
         timeUpLine: CameraLessonCopy.rehearsalTimeUp,
         deniedLine: CameraLessonCopy.rehearsalDenied,
         unavailableLine: CameraLessonCopy.rehearsalUnavailable,
@@ -108,11 +104,7 @@ class _PracticeMirrorCardState extends State<PracticeMirrorCard> {
         widget.busy()) {
       return const SizedBox.shrink();
     }
-    final intro = switch (rehearsal.focus) {
-      MirrorFocus.strummingHand => CameraLessonCopy.rehearsalStrumming,
-      MirrorFocus.frettingHand => CameraLessonCopy.rehearsalFretting,
-      MirrorFocus.pluckingHand => CameraLessonCopy.rehearsalPlucking,
-    };
+    final intro = rehearsal.focus.intro;
     return Padding(
       padding: const EdgeInsets.only(top: OstinatoSpace.md),
       child: GlassCard(
