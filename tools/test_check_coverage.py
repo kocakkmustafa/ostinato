@@ -895,5 +895,46 @@ class CheckCoverageTest(unittest.TestCase):
                 cc.FLOOR_FILE, cc.git_diff = old_floor, old_git
 
 
+
+class DamagedLcovTest(unittest.TestCase):
+    """O2-100: bozuk ya da kesik lcov ölçülmez; ölçülseydi eksik satırla yanlış oran verirdi."""
+
+    GOOD = "SF:lib/a.dart\nDA:1,1\nDA:2,0\nLF:2\nLH:1\nend_of_record\n"
+
+    def test_whole_records_are_not_damaged(self):
+        for text in ("", self.GOOD, self.GOOD * 2, "TN:\n" + self.GOOD, self.GOOD.replace("DA:1,1", "DA:1,1,hash"),
+                     "SF:lib/a.dart\nLF:10\nLH:9\nend_of_record\n"):
+            with self.subTest(text=text):
+                self.assertIsNone(cc.lcov_damage(text))
+
+    def test_each_kind_of_damage_stops_the_measurement_with_a_reason(self):
+        good = self.GOOD
+        cases = (
+            (good.replace("end_of_record\n", ""), "dosya kesilmiş"),
+            (good.replace("end_of_record\n", "") + good, "kapanmamış"),
+            (good.replace("DA:2,0\n", ""), "tutmuyor"),
+            (good.replace("LF:2", "LF:1"), "tutmuyor"),
+            (good.replace("DA:2,0", "DA:2"), "DA satırı okunamıyor"),
+            (good.replace("LH:1", "LH:"), "LH sayısı okunamıyor"),
+            (good.replace("LH:1\n", ""), "LF ya da LH yok"),
+            ("DA:1,1\n" + good, "SF kaydı açılmadan"),
+            ("SF:lib/a.dart\nLF:1\nLH:9\nend_of_record\n", "LF'den büyük"),
+            (good.replace("lib/a.dart", ""), "dosya adı yok"),
+            (good.replace("DA:1,1", "DA:1," + "9" * 5000), "DA satırı okunamıyor"),
+            (good.replace("a.dart", "\ufffd.dart"), "UTF-8"),
+        )
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "lcov.info"
+            for text, needle in cases:
+                with self.subTest(needle=needle):
+                    self.assertIn(needle, cc.lcov_damage(text) or "")
+                    path.write_text(text, encoding="utf-8")
+                    out = io.StringIO()
+                    with contextlib.redirect_stdout(out):
+                        code = cc.main(["check_coverage.py", "app", str(path)])
+                    self.assertEqual(code, 2)
+                    self.assertIn("lcov dosyası bozuk", out.getvalue())
+
+
 if __name__ == '__main__':
     unittest.main()

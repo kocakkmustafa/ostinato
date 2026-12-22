@@ -19,7 +19,7 @@
 //! - `check`: güçlü kanıt kalır, eşit güçte ilki.
 //! - `last_run_at`: en yeni. `updated_at` ile `device_id`: en yeni yazmanınki.
 //!
-//! Bilinen ödünler ve eksikler (ilk dördü saklanan biçim ister):
+//! Ödünler ve eksikler (ilk dördünün yanıtı: `docs/sync/O2-086-D-record-fields.md`):
 //! 1. `best_*` tek KAYITTAN gelir ama kayıt tek deneme değildir: Dart `withRun`
 //!    üç alanı ayrı ayrı büyütür, yani bileşik değer telefonda doğabilir. En iyi
 //!    deneme tek birim olarak saklanmalı. Tempo önde olduğundan gösterilen
