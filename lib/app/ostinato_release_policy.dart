@@ -70,10 +70,10 @@ const bool ostinatoGhostScreenOpen = bool.fromEnvironment(
 const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
     MotionTeenPurchasePolicy.storeFamilyControls;
 
-/// K16 progress sync (founder decision 2026-11-01: in v1, local-first). Closed
-/// until the schema, identity and store-label changes are approved. The old
-/// Dart engine was removed (O2-091); the new merge is `rust/src/sync/`. Nothing
-/// in the app calls it while this is false, and no network call is made.
+/// Lesson progress between two phones (O2-088, O2-089): `lib/app/sync/` and the
+/// card in the settings. While this is false there is no card, no file of it
+/// and no network call. Opened by the founder after the live steps; also then
+/// each person turns it on for each account on each phone.
 const bool ostinatoProgressSyncAvailable = false;
 
 /// OST-P0-05 (founder master instruction 2026-11-08, section 7.4): the "first

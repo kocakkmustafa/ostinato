@@ -130,10 +130,17 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       widget.catalog ?? V1CourseCatalog.load(course: widget.course);
   bool get _ear => widget.course == 'ear';
 
+  @override
+  void dispose() {
+    progressMerged.removeListener(_reload);
+    super.dispose();
+  }
+
   /// YENİ-13: the course's language file opens when the course opens.
   @override
   void initState() {
     super.initState();
+    progressMerged.addListener(_reload);
     AppTranslationsDelegate.ensureCourse(widget.course).then((_) {
       if (mounted) setState(() {});
     });

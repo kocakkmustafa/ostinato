@@ -30,19 +30,28 @@ StageMissKind missFromRecord(V1PracticeRecord? r) {
 }
 
 /// The record of the lesson run most recently (null = no run yet).
-V1PracticeRecord? lastRunRecord(Iterable<V1PracticeRecord> records) {
+///
+/// A date after tomorrow comes from another phone whose clock was ahead
+/// (O2-088); it would stay the latest for as long as that clock was off, so
+/// it counts as undated.
+V1PracticeRecord? lastRunRecord(
+  Iterable<V1PracticeRecord> records, {
+  DateTime? now,
+}) {
+  final limit = (now ?? DateTime.now()).add(const Duration(days: 1));
   V1PracticeRecord? last;
   for (final r in records) {
     if (r.runs <= 0) continue;
-    if (last == null || _newer(r, last)) last = r;
+    if (last == null || _newer(r, last, limit)) last = r;
   }
   return last;
 }
 
 /// A dated run beats an undated one; the later date wins; equal dates go to
 /// the larger lesson id, so the result never depends on iteration order.
-bool _newer(V1PracticeRecord a, V1PracticeRecord b) {
-  final x = a.lastRunAt, y = b.lastRunAt;
+bool _newer(V1PracticeRecord a, V1PracticeRecord b, DateTime limit) {
+  DateTime? dated(DateTime? at) => at == null || at.isAfter(limit) ? null : at;
+  final x = dated(a.lastRunAt), y = dated(b.lastRunAt);
   if (x == null || y == null) {
     if (x == null && y == null) return a.lessonId.compareTo(b.lessonId) > 0;
     return x != null;

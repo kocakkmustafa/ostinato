@@ -12,8 +12,11 @@ import '../practice/loop/practice_progress_store.dart'
         V1ProgressFileState,
         deleteCourseFile,
         loadOrQuarantine,
+        numberForNewRow,
         progressFileFormat,
-        progressFormatOf;
+        progressFormatOf,
+        progressSaved,
+        rowsInUse;
 
 /// One section's latest result in a test flow. A passed section stays passed;
 /// a later different result never undoes it (only failed parts are retried).
@@ -36,8 +39,16 @@ final class TestSectionResult {
   /// self-check, or from before there were versions.
   final int? criteria;
 
-  /// Deletion generation; null = not known yet. Only kept (O2-088 sets it).
+  /// Deletion number; null = not known yet.
   final int? generation;
+
+  TestSectionResult withGeneration(int? generation) => TestSectionResult(
+    index: index,
+    passed: passed,
+    at: at,
+    criteria: criteria,
+    generation: generation,
+  );
 
   Map<String, Object?> toJson() => {
     'index': index,
@@ -102,24 +113,12 @@ final class TestFlowStore with V1ProgressFileState implements TestFlowProgress {
   Future<Map<String, Map<int, TestSectionResult>>> _loadAll(File file) async {
     final loaded = await noted(
       file,
-      loadOrQuarantine(file, now, _parse, notify: false),
+      loadOrQuarantine(file, now, decodeTestParts, notify: false),
     );
     if (loaded.newerSchema) throw const NewerSchemaFile();
-    return loaded.records;
-  }
-
-  static Map<String, Map<int, TestSectionResult>> _parse(String text) {
-    final decoded = jsonDecode(text) as Map<String, dynamic>;
-    progressFormatOf(decoded);
-    final lessons = decoded['lessons'] as Map<String, dynamic>;
-    return {
-      for (final e in lessons.entries)
-        e.key: {
-          for (final r in e.value as List<dynamic>)
-            (r as Map<String, dynamic>)['index'] as int:
-                TestSectionResult.fromJson(r),
-        },
-    };
+    final all = loaded.records;
+    if (all.isEmpty) return all;
+    return partsInUse(all, await rowsInUse(file.parent));
   }
 
   /// The learner's own reset of the lesson progress.
@@ -145,7 +144,7 @@ final class TestFlowStore with V1ProgressFileState implements TestFlowProgress {
     final all = await _loadAll(file);
     final sections = all[lessonId] ??= {};
     final old = sections[index];
-    final next = mergeSectionResult(
+    var next = mergeSectionResult(
       old,
       TestSectionResult(
         index: index,
@@ -156,22 +155,57 @@ final class TestFlowStore with V1ProgressFileState implements TestFlowProgress {
       ),
     );
     if (identical(next, old)) return next;
+    final number = await numberForNewRow(file.parent, lessonId);
+    if (number != null) next = next.withGeneration(number);
     sections[index] = next;
-    await file.parent.create(recursive: true);
-    final tmp = File('${file.path}.tmp');
-    await tmp.writeAsString(
-      jsonEncode({
-        'schemaVersion': progressFileFormat,
-        'lessons': {
-          for (final e in all.entries)
-            e.key: [for (final r in e.value.values) r.toJson()],
-        },
-      }),
-      flush: true,
-    );
-    await tmp.rename(file.path);
+    await writeTestParts(file, all);
+    progressSaved.value++;
     return next;
   }, writing: true);
+}
+
+typedef TestParts = Map<String, Map<int, TestSectionResult>>;
+
+TestParts decodeTestParts(String text) {
+  final decoded = jsonDecode(text) as Map<String, dynamic>;
+  progressFormatOf(decoded);
+  final lessons = decoded['lessons'] as Map<String, dynamic>;
+  return {
+    for (final e in lessons.entries)
+      e.key: {
+        for (final r in e.value as List<dynamic>)
+          (r as Map<String, dynamic>)['index'] as int:
+              TestSectionResult.fromJson(r),
+      },
+  };
+}
+
+/// Without the rows that a deletion left behind.
+TestParts partsInUse(TestParts all, bool Function(String, int?) inUse) => {
+  for (final MapEntry(key: id, value: parts) in all.entries)
+    if (parts.isEmpty || parts.values.any((p) => inUse(id, p.generation)))
+      id: {
+        for (final p in parts.values)
+          if (inUse(id, p.generation)) p.index: p,
+      },
+};
+
+/// Atomic write (temp + rename), only inside the write queue of the account's
+/// directory.
+Future<void> writeTestParts(File file, TestParts all) async {
+  await file.parent.create(recursive: true);
+  final tmp = File('${file.path}.tmp');
+  await tmp.writeAsString(
+    jsonEncode({
+      'schemaVersion': progressFileFormat,
+      'lessons': {
+        for (final e in all.entries)
+          e.key: [for (final r in e.value.values) r.toJson()],
+      },
+    }),
+    flush: true,
+  );
+  await tmp.rename(file.path);
 }
 
 /// A pass is kept; anything else takes the latest result.
