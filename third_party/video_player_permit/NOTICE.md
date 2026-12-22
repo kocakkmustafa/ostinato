@@ -98,8 +98,9 @@ simulator, eighteen Swift tests of `video_player_avfoundation` were red with
 the permit refusal (the upstream Swift tests were not run).
 
 - The Dart tests now state the permit contract: a refused call throws and
-  reaches no native API; a permitted call keeps its upstream assertions. No test
-  was removed or skipped. New tests cover our own rules, among them the new
+  reaches no native API; a permitted call keeps its upstream assertions, except
+  two retry tests: a failed controller now needs a new one. No test was removed
+  or skipped. New tests cover our own rules, among them the new
   file `video_player_platform_interface-6.9.0/test/video_permit_test.dart`.
   Breaking the Dart patch one line at a time (50 variants) turned the tests red
   every time.
