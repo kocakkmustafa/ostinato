@@ -12111,6 +12111,12 @@
 "38c68b1b24b03267":"Net duyulan: {v0} / {v1}. Testte ötekiler çalınmamış sayılır.",
 "4f6780a6beec5db8":"Bu ders, Op. 214 No. 2 Sonatina'sının Andantino bölümünü kullanır, 1–16. ölçüler. Re minör ve 6/8'liktir: her ölçüde iki tane üçlü sekizlik grubu vardır.",
 "53c8c5abca853dc3":"Sol el kırık akorlar çalar: alt, orta, üst, her ölçüde iki kez. Orta Do'nun hemen üstündeki Re4'ten başlar. 6, 7, 14 ve 15. ölçülerde akor ölçünün ortasında değişir.",
-"9eac19ab93aa8e5e":"Sol eldeki her grubun üç notası eşit duyuldu."
+"9eac19ab93aa8e5e":"Sol eldeki her grubun üç notası eşit duyuldu.",
+"3168901abad62f31":"Satır {v0} / {v1}",
+"cb4374429b6afcd2":"Sonraki satır",
+"d4f6de68c8469e32":"Yeni bir satır al",
+"9001755bcef04643":"Bu deneme sayılmaz. Sonraki deneme için yeni bir satır alırsın.",
+"8550a1c9c62e6edd":"Sol el her ölçünün 1. vuruşunda tek nota çalar: akor sembolünün harfi ya da eğik çizgiden sonraki harf. Notalarını denemeden sonra görürsün.",
+"2295b66ab99a4e3d":"Yeni satırlar oku"
 }
 }

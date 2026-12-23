@@ -2542,6 +2542,12 @@
 "5896ac60782d9e0c":"Zaśpiewaj do raz swoją wygodną średnią głośnością i trzymaj. Potem zaśpiewaj cicho 1-2-3 na “u”, trzymając każdy dźwięk, a 3 najdłużej. Aplikacja ustawia dźwięki tak, że wspinają się do twojego przejścia między rejestrami.",
 "7c2ba6005d909b34":"Czytanie miernika wysokości dźwięku",
 "12e95a92292a15b1":"Zapamiętuj z pomocą mapy. Powiedz na głos kolejność fraz: które się powtarzają, gdzie zaczyna się nowa część, jak się kończy. Potem śpiewaj jedną frazę naraz z ukrytym ekranem.",
-"2928b96abd6440ea":"Po odliczeniu zaśpiewaj 1-3-5-3-1 na lekkim 'ha' albo 'hoo', jedna krótka nuta na każdy klik, cisza między nutami. Odpocznij przez resztę taktu i zrób to trzy razy. Możesz zacząć od ♩=50; lekcja odlicza w tempie ♩=70. Śpiewaj we własnej oktawie."
+"2928b96abd6440ea":"Po odliczeniu zaśpiewaj 1-3-5-3-1 na lekkim 'ha' albo 'hoo', jedna krótka nuta na każdy klik, cisza między nutami. Odpocznij przez resztę taktu i zrób to trzy razy. Możesz zacząć od ♩=50; lekcja odlicza w tempie ♩=70. Śpiewaj we własnej oktawie.",
+"3168901abad62f31":"Linia {v0} z {v1}",
+"cb4374429b6afcd2":"Następna linia",
+"d4f6de68c8469e32":"Weź nową linię",
+"9001755bcef04643":"Ta próba się nie liczy. Do następnej dostaniesz nową linię.",
+"8550a1c9c62e6edd":"Lewa ręka gra jeden dźwięk na 1. miarę każdego taktu: literę symbolu akordu albo literę po ukośniku. Jej nuty zobaczysz po próbie.",
+"2295b66ab99a4e3d":"Czytaj nowe linie"
 }
 }

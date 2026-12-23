@@ -16,9 +16,17 @@ import 'piano_task.dart' show beatsText;
 /// the hands take turns. A screen reader gets the names of the notes, bar by
 /// bar.
 class PianoStaff extends StatelessWidget {
-  const PianoStaff({super.key, required this.notation, this.bar});
+  const PianoStaff({
+    super.key,
+    required this.notation,
+    this.bar,
+    this.leftHidden = false,
+  });
 
   final PianoNotation notation;
+
+  /// The left hand is not shown and not spoken: it is the question.
+  final bool leftHidden;
 
   /// The bar that sounds now. Then only its row and the next one are shown, so
   /// that nobody has to scroll with both hands on the keys.
@@ -32,7 +40,7 @@ class PianoStaff extends StatelessWidget {
     final height = OstinatoSize.staff * scale.clamp(1.0, 1.6);
     final hands = [
       for (final left in [false, true])
-        if (notation.plays(left: left)) left,
+        if (notation.plays(left: left) && !(left && leftHidden)) left,
     ];
     return LayoutBuilder(
       builder: (context, box) {
@@ -105,6 +113,7 @@ class PianoStaff extends StatelessWidget {
     final parts = <String>[];
     bool? hand;
     for (final n in notation.bars[b]) {
+      if (n.left && leftHidden) continue;
       final beats = beatsText(n.eighths / 2);
       final length = beats == '1' ? '' : ' $beats';
       if (n.isRest) {

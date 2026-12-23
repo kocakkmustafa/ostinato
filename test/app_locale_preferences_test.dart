@@ -494,7 +494,8 @@ void main() {
     // O2-166: the piano level tests as played parts and true microphone notes in
     // the lessons, 49 new and 33 unused pairs: 12067 + 49 - 33 = 12083. Its
     // reviews: 13 new and 7 unused pairs, 12083 + 13 - 7 = 12089.
-    expect(appMessageIds, hasLength(12089));
+    // O2-166, the reading page: 6 new pairs, 12089 + 6 = 12095.
+    expect(appMessageIds, hasLength(12095));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

@@ -192,6 +192,20 @@ abstract final class PianoCopy {
     'Net duyulan: {v0} / {v1}. Testte ötekiler çalınmamış sayılır.',
   );
 
+  static const UiCopy lineOf = ('Line {v0} of {v1}', 'Satır {v0} / {v1}');
+  static const UiCopy nextLine = ('Next line', 'Sonraki satır');
+  static const UiCopy newLine = ('Get a new line', 'Yeni bir satır al');
+  static const UiCopy backToLesson = ('Back to the lesson', 'Derse dön');
+  static const UiCopy readingNotCounted = (
+    'This try doesn\'t count. You get a new line for the next one.',
+    'Bu deneme sayılmaz. Sonraki deneme için yeni bir satır alırsın.',
+  );
+  static const UiCopy chordHint = (
+    'The left hand plays one note on beat 1 of each bar: the letter of the chord symbol, or the letter after the slash. You see its notes after the try.',
+    'Sol el her ölçünün 1. vuruşunda tek nota çalar: akor sembolünün harfi ya da eğik çizgiden sonraki harf. Notalarını denemeden sonra görürsün.',
+  );
+  static const UiCopy openLines = ('Read new lines', 'Yeni satırlar oku');
+
   static const List<UiCopy> all = [
     section,
     open,
@@ -250,6 +264,13 @@ abstract final class PianoCopy {
     micClick,
     backToTest,
     oneTry,
+    lineOf,
+    nextLine,
+    newLine,
+    backToLesson,
+    readingNotCounted,
+    chordHint,
+    openLines,
     testNotCounted,
     testMicrophone,
     testNoneInUse,

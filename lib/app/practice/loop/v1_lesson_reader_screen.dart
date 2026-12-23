@@ -15,6 +15,7 @@ import '../../design/ostinato_tokens.dart';
 import '../../midi/midi_keyboard_host.dart';
 import '../../curriculum/v1_lesson.dart' show V1SectionKind;
 import '../../piano/piano_copy.dart';
+import '../../piano/piano_reading_screen.dart';
 import '../../piano/piano_task.dart';
 import '../../piano/piano_task_screen.dart';
 import '../../retention/weekly_goal.dart';
@@ -172,6 +173,25 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   late final PianoTask? _piano = ostinatoPianoInBuild
       ? PianoTask.of(_l.lesson)
       : null;
+
+  /// O2-166: a lesson that asks for new lines to read.
+  late final bool _reads =
+      ostinatoPianoInBuild && _l.lesson.practice.line != null;
+
+  void _openReading() {
+    if (!ostinatoPianoInBuild) return;
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (context) => PianoReadingScreen(
+            lesson: _l.lesson,
+            keyboard: MidiKeyboardHost.maybeOf(context),
+            bluetooth: MidiKeyboardHost.bluetoothOf(context),
+          ),
+        ),
+      ),
+    );
+  }
 
   void _openPiano(PianoTask task) {
     if (!ostinatoPianoInBuild) return;
@@ -423,7 +443,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     _ when _playedTest => TestFlowCopy.bannerPlayed,
     _ when _hasTestFlow => TestFlowCopy.banner,
     _ when _voice != null => VoiceCopy.banner,
-    _ when _piano != null => PianoCopy.banner,
+    _ when _piano != null || _reads => PianoCopy.banner,
     _ when _singingAlternative => DrillCopy.bannerSingingAlternative,
     V1LessonAvailability.selfCheck => V1CourseCopy.bannerSelfCheck,
     V1LessonAvailability.selfCheckLesson => V1CourseCopy.bannerSelfCheckLesson,
@@ -447,7 +467,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
 
   UiCopy? get _reason => switch (_l.reason) {
     // Its banner says how the lesson runs; the others speak of a guitar line.
-    _ when _voice != null || _piano != null || _playedTest => null,
+    _ when _voice != null || _piano != null || _reads || _playedTest => null,
     V1PendingReason.chords => V1CourseCopy.reasonChords,
     V1PendingReason.pitchTrack => V1CourseCopy.reasonPitchTrack,
     V1PendingReason.piano => V1CourseCopy.reasonPiano,
@@ -607,6 +627,15 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   label: Text(uiText(context, VoiceCopy.open)),
                 ),
               ]),
+            if (_reads)
+              section(uiText(context, PianoCopy.section), [
+                FilledButton.icon(
+                  key: const Key('v1-reader-piano-lines'),
+                  onPressed: _saving ? null : _openReading,
+                  icon: const Icon(Icons.piano),
+                  label: Text(uiText(context, PianoCopy.openLines)),
+                ),
+              ]),
             if (_piano case final piano?)
               section(uiText(context, PianoCopy.section), [
                 FilledButton.icon(
@@ -700,6 +729,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                 !_isTuner &&
                 _voice == null &&
                 _piano == null &&
+                !_reads &&
                 !_playedTest)
               section(uiText(context, V1CourseCopy.readerReference), [
                 if (_referenceScore case final score?)

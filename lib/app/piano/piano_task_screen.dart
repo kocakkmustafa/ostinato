@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:isolate';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -35,6 +36,7 @@ import '../test_flow/test_flow_copy.dart';
 import '../ui_copy.dart';
 import 'piano_copy.dart';
 import 'piano_key_run.dart';
+import 'piano_staff.dart';
 import 'piano_task.dart';
 
 /// Builds the run that listens with the microphone. It gets a [SingleKeyLine]
@@ -83,6 +85,33 @@ final class PianoTestTry {
   final ValueChanged<bool> onResult;
 }
 
+/// O2-166: the page as one of the new lines of a reading lesson: one run, then
+/// [onNext]. It sounds and shows its names only after the run, and no verdict
+/// is given.
+final class PianoReading {
+  const PianoReading({
+    required this.number,
+    required this.of,
+    required this.onNext,
+    this.input,
+    this.bpm,
+  });
+
+  final int number, of;
+
+  /// What the line before was played with.
+  final PianoInput? input;
+  final int? bpm;
+
+  /// [played]: the run came to its end, so the line counts.
+  final void Function({
+    required bool played,
+    required PianoInput? input,
+    required int bpm,
+  })
+  onNext;
+}
+
 /// O2-164: the written line of a piano lesson. The person chooses what tells
 /// the app which keys were played, sees what is in use and what happens when
 /// it goes away, and every result names its judge and where the piano sound
@@ -102,6 +131,7 @@ class PianoTaskScreen extends StatefulWidget {
     this.port,
     this.openSettings = openAppSettings,
     this.test,
+    this.reading,
   });
 
   final PianoTask task;
@@ -120,6 +150,7 @@ class PianoTaskScreen extends StatefulWidget {
   final ReferencePlaybackPort? Function(BuildContext context)? port;
   final Future<bool> Function() openSettings;
   final PianoTestTry? test;
+  final PianoReading? reading;
 
   @override
   State<PianoTaskScreen> createState() => _PianoTaskScreenState();
@@ -149,10 +180,15 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
   /// What the last run was started with; its result is the one shown.
   _Choice? _ran;
   late int _bpm =
-      (widget.test == null ? _task.tempo?.open : _task.tempo?.target) ?? 60;
-  late bool _click = widget.test != null;
+      widget.reading?.bpm ??
+      (widget.test == null ? _task.tempo?.open : _task.tempo?.target) ??
+      60;
+  late bool _click = _oneRun;
 
-  /// Null until the try of a test is over.
+  /// A part of a test or a line to read: one run with the click.
+  bool get _oneRun => widget.test != null || widget.reading != null;
+
+  /// Null until that run is over.
   ({bool? passed})? _tried;
 
   /// Between the tap on Start and the run: the listening stops, the phone may
@@ -170,6 +206,9 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
       keyboard.sources.addListener(_changed);
       keyboard.status.addListener(_changed);
       keyboard.start(this);
+    }
+    if (widget.reading?.input case final input?) {
+      _chosen = _choices.where((c) => c.input == input).firstOrNull;
     }
     _adopt();
     unawaited(_read());
@@ -195,8 +234,8 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
   }
 
   void _endTry() {
-    final test = widget.test, ran = _ran;
-    if (test == null || ran == null || _tried != null) return;
+    final ran = _ran;
+    if (!_oneRun || ran == null || _tried != null) return;
     final bool? passed;
     if (ran.input.isKeyboard) {
       final keys = _keys;
@@ -222,7 +261,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
       }
     }
     setState(() => _tried = (passed: passed));
-    if (passed != null) test.onResult(passed);
+    if (passed != null) widget.test?.onResult(passed);
   }
 
   /// A connected keyboard is taken until the person chooses. Once chosen it
@@ -428,7 +467,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
     if (_micRuns) unawaited(_mic!.stopForSetup());
     setState(() {
       _ran = null;
-      if (widget.test != null) _tried = (passed: null);
+      if (_oneRun) _tried = (passed: null);
     });
   }
 
@@ -534,6 +573,12 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
                 ),
               ],
             ),
+            if (widget.reading case final reading?)
+              _p(
+                _t(PianoCopy.lineOf, {'v0': reading.number, 'v1': reading.of}),
+                key: const Key('piano-line-of'),
+                style: _heading,
+              ),
             if (widget.test != null && _tried == null && !_busy)
               if (_task.lesson.practice.pass.text case final rule?)
                 _p(
@@ -551,13 +596,30 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
                 if (_tried == null) ...[
                   ..._inputs(),
                   ..._startPart(),
-                ] else
+                ] else if (widget.reading case final reading?)
+                  _button(
+                    'piano-next-line',
+                    _t(
+                      _tried?.passed == null
+                          ? PianoCopy.newLine
+                          : reading.number < reading.of
+                          ? PianoCopy.nextLine
+                          : PianoCopy.backToLesson,
+                    ),
+                    () => reading.onNext(
+                      played: _tried?.passed != null,
+                      input: _chosen?.input,
+                      bpm: _bpm,
+                    ),
+                  )
+                else
                   _button(
                     'piano-back-to-test',
                     _t(PianoCopy.backToTest),
                     () => Navigator.of(context).pop(),
                   ),
-                if ((widget.test?.hearFirst ?? true) || _tried != null)
+                if ((widget.test?.hearFirst ?? widget.reading == null) ||
+                    _tried != null)
                   ..._listening(line),
               ],
               ..._lineView(line),
@@ -691,7 +753,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
           ),
         ),
       if (inUse != null && inUse.input.isKeyboard) ...[
-        if (tempo != null && widget.test != null)
+        if (tempo != null && _oneRun)
           _p(_t(PianoCopy.clickMicrophone), style: _small)
         else if (tempo != null)
           SwitchListTile(
@@ -829,7 +891,11 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
       return [
         if (_tried != null)
           _p(
-            _t(PianoCopy.testNotCounted),
+            _t(
+              widget.test == null
+                  ? PianoCopy.readingNotCounted
+                  : PianoCopy.testNotCounted,
+            ),
             key: const Key('piano-failure'),
             live: true,
           ),
@@ -865,6 +931,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
         ),
         if (widget.test != null && failure == PianoCopy.keyboardLost)
           _p(_t(PianoCopy.testNotCounted)),
+        if (widget.reading != null) _p(_t(PianoCopy.readingNotCounted)),
         if (failure == PianoCopy.noMicrophone ||
             failure == PianoCopy.noMicrophoneClick)
           _button(
@@ -891,7 +958,8 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
                 liveRegion: true,
                 child: Text(_t(PianoCopy.resultTitle), style: _heading),
               ),
-              if (_tried?.passed case final passed?)
+              if ((widget.test == null ? null : _tried?.passed)
+                  case final passed?)
                 _p(
                   _t(
                     passed ? TestFlowCopy.partPassed : TestFlowCopy.partNotYet,
@@ -899,7 +967,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
                   key: const Key('piano-test-verdict'),
                   style: _heading,
                 ),
-              if (_tried?.passed == false)
+              if (widget.test != null && _tried?.passed == false)
                 if (_task.lesson.practice.pass.text case final rule?)
                   _p(rule.of(context), key: const Key('piano-pass-rule')),
               ...rows,
@@ -1043,9 +1111,44 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
   /// Keys looked for one by one in a test: no beat and no hand is asked for.
   bool get _anyHand => widget.test != null && _task.tempo == null;
 
+  /// The bar that sounds now; null outside a run.
+  int? get _barNow {
+    if (!_busy) return null;
+    final keys = _keys;
+    // The microphone run counts its beats from the first click.
+    final beat = keys != null && keys.busy
+        ? keys.beat
+        : _mic == null
+        ? null
+        : _mic!.beat.beat - (_mic!.plan?.countInBeats ?? _line!.beatsPerBar);
+    return math.max(0, beat ?? 0) ~/ _line!.beatsPerBar;
+  }
+
   List<Widget> _lineView(KeyRunReport line) {
     final hands = {for (final n in line.notes) n.leftHand};
+    final notation = _task.notation;
+    // In a lead sheet the person finds the bass key from the symbol.
+    final hidden =
+        notation != null && notation.chords.isNotEmpty && _tried == null;
+    final staff = [
+      if (hidden)
+        _p(
+          _t(PianoCopy.chordHint),
+          key: const Key('piano-chord-hint'),
+          style: _small,
+        ),
+      if (notation != null)
+        PianoStaff(
+          key: const Key('piano-staff'),
+          notation: notation,
+          bar: _barNow,
+          leftHidden: hidden,
+        ),
+    ];
+    // Reading is the task: the names come after the run.
+    if (notation != null && _tried == null) return staff;
     return [
+      ...staff,
       _p(
         _t(_anyHand ? PianoCopy.eitherHand : PianoCopy.lengthsKey),
         key: const Key('piano-lengths-key'),

@@ -12111,6 +12111,12 @@
 "38c68b1b24b03267":"Heard clearly: {v0} of {v1}. In a test the others count as missed.",
 "4f6780a6beec5db8":"This lesson uses the Andantino from his Sonatina Op. 214 No. 2, bars 1–16. It is in D minor and 6/8: two groups of three eighth notes in each bar.",
 "53c8c5abca853dc3":"The left hand plays broken chords, bottom, middle, top, twice in each bar. It starts on D4, just above middle C. In bars 6, 7, 14 and 15 the chord changes in the middle of the bar.",
-"9eac19ab93aa8e5e":"The three notes of each left-hand group sounded even."
+"9eac19ab93aa8e5e":"The three notes of each left-hand group sounded even.",
+"3168901abad62f31":"Line {v0} of {v1}",
+"cb4374429b6afcd2":"Next line",
+"d4f6de68c8469e32":"Get a new line",
+"9001755bcef04643":"This try doesn't count. You get a new line for the next one.",
+"8550a1c9c62e6edd":"The left hand plays one note on beat 1 of each bar: the letter of the chord symbol, or the letter after the slash. You see its notes after the try.",
+"2295b66ab99a4e3d":"Read new lines"
 }
 }

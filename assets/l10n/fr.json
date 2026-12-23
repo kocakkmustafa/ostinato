@@ -2528,6 +2528,12 @@
 "5896ac60782d9e0c":"Chante do une fois à ton volume moyen confortable et tiens-le. Puis chante 1-2-3 doucement sur “ou”, en tenant chaque note, 3 étant la plus longue. L'appli place les notes pour qu'elles montent vers ton passage.",
 "7c2ba6005d909b34":"Lire l'indicateur de hauteur",
 "12e95a92292a15b1":"Mémorise avec ton plan. Dis à voix haute l'ordre des phrases : lesquelles se répètent, où commence la nouvelle partie, comment elle finit. Puis chante une phrase à la fois avec l'écran masqué.",
-"2928b96abd6440ea":"Après le décompte, chante 1-3-5-3-1 sur un 'ha' ou 'hoo' léger, une note courte sur chaque clic, silence entre les notes. Reste en silence pendant le reste de la mesure et fais-le trois fois. Commence à ♩=50 si tu veux ; la leçon compte à ♩=70. Chante dans ton octave."
+"2928b96abd6440ea":"Après le décompte, chante 1-3-5-3-1 sur un 'ha' ou 'hoo' léger, une note courte sur chaque clic, silence entre les notes. Reste en silence pendant le reste de la mesure et fais-le trois fois. Commence à ♩=50 si tu veux ; la leçon compte à ♩=70. Chante dans ton octave.",
+"3168901abad62f31":"Ligne {v0} sur {v1}",
+"cb4374429b6afcd2":"Ligne suivante",
+"d4f6de68c8469e32":"Obtenir une nouvelle ligne",
+"9001755bcef04643":"Cet essai ne compte pas. Tu auras une nouvelle ligne pour le prochain.",
+"8550a1c9c62e6edd":"La main gauche joue une note sur le temps 1 de chaque mesure : la lettre du symbole d’accord, ou la lettre après la barre oblique. Tu vois ses notes après l’essai.",
+"2295b66ab99a4e3d":"Lire de nouvelles lignes"
 }
 }

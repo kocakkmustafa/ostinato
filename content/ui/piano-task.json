@@ -310,6 +310,41 @@
       "id": "testHeard",
       "en": "Heard clearly: {v0} of {v1}. In a test the others count as missed.",
       "tr": "Net duyulan: {v0} / {v1}. Testte ötekiler çalınmamış sayılır."
+    },
+    {
+      "id": "lineOf",
+      "en": "Line {v0} of {v1}",
+      "tr": "Satır {v0} / {v1}"
+    },
+    {
+      "id": "nextLine",
+      "en": "Next line",
+      "tr": "Sonraki satır"
+    },
+    {
+      "id": "newLine",
+      "en": "Get a new line",
+      "tr": "Yeni bir satır al"
+    },
+    {
+      "id": "readingNotCounted",
+      "en": "This try doesn't count. You get a new line for the next one.",
+      "tr": "Bu deneme sayılmaz. Sonraki deneme için yeni bir satır alırsın."
+    },
+    {
+      "id": "chordHint",
+      "en": "The left hand plays one note on beat 1 of each bar: the letter of the chord symbol, or the letter after the slash. You see its notes after the try.",
+      "tr": "Sol el her ölçünün 1. vuruşunda tek nota çalar: akor sembolünün harfi ya da eğik çizgiden sonraki harf. Notalarını denemeden sonra görürsün."
+    },
+    {
+      "id": "openLines",
+      "en": "Read new lines",
+      "tr": "Yeni satırlar oku"
+    },
+    {
+      "id": "backToLesson",
+      "en": "Back to the lesson",
+      "tr": "Derse dön"
     }
   ]
 }
