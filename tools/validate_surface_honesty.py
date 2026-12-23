@@ -478,6 +478,8 @@ RETENTION_WRITERS_RECONCILED = {"session_store.dart", "guitar_journey_progress.d
                                 "own_recording_preference.dart",
                                 "test_flow_store.dart",
                                 "tuner_check_memory.dart",
+                                # 2026-12-23 (O2-057; veli yolu bayrağı KAPALI): yalnız {schemaVersion, answeredIn}: '13 altı' cevabının ayı; doğum ayı, hesap, e-posta YOK; cihazdan çıkmaz.
+                                "under_thirteen_store.dart",
                                 "own_recording.dart",
                                 # Hayalet Ekran basamak 1–4 + geçerli koşu sayacı; ölçümden türeyen özet, ham ses/poz/açı/kayıt yok; mevcut ilerleme kayıtlarıyla (bestAccuracy/bestHeard/bestBpm) aynı sınıf; yerel, ağa çıkmaz; OST-UX-05g, Motion orchestration kararı.
                                 "ghost_store.dart",

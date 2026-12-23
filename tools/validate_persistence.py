@@ -159,7 +159,7 @@ def detect(prod_sources):
 #
 # ⚠️ Bu bir MUAFİYET değil, KARAR NOKTASI.
 DECLARED = {
-    "writeCallSites": 22,
+    "writeCallSites": 23,
     "writeFiles": ["age_gate_store.dart", "app_locale_preferences.dart",
                    "app_theme_preferences.dart",
                    "consent_token_store.dart",
@@ -175,7 +175,8 @@ DECLARED = {
                    "session_store.dart", "setup_profile_store.dart",
                    "stored_crash_report_consent.dart",
                    "test_flow_store.dart",
-                   "tuner_check_memory.dart", "weekly_goal_store.dart"],
+                   "tuner_check_memory.dart",
+                   "under_thirteen_store.dart", "weekly_goal_store.dart"],
     "userArtifactMayBePersisted": True,
     "userArtifactFiles": ["camera_hold_screen.dart",
                           "camera_lesson_result.dart",
@@ -360,6 +361,12 @@ WRITE_CLASSES = {
         "engeli bu cihazda bir kez gerçekleşti mi; yalnız şema sürümü ve "
         "sabit `blocked: true`. Doğum ayı/yılı, ülke, e-posta veya hesap "
         "kimliği yazılmaz. Silinirse engel bu cihazda yeniden sorulur."),
+    "under_thirteen_store.dart": (
+        "CİHAZ KORUMA NOTU (O2-057, 2026-12-23) — veli yolu açıkken bu "
+        "cihazda '13 altı' cevabı verildi mi; yalnız şema sürümü ve cevabın "
+        "ayı. Doğum ayı/yılı, ülke, e-posta veya hesap kimliği yazılmaz; "
+        "hesap silinince de kalır. Veli yolu bayrağı kapalıyken hiç "
+        "yazılmaz. Silinirse sıradan kayıt bu cihazda yeniden açılır."),
     "app_locale_preferences.dart": (
         "SUNUM TERCİHİ — yalnız şema sürümü ve desteklenen 14 dilden birinin "
         "etiketi (veya sistem dili için null). Hesap, ilerleme veya ölçüm "
