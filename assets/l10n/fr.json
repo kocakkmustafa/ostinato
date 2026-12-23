@@ -2398,6 +2398,9 @@
 "9d1de4e681ad49fc":"Le retard n'a pas pu être mesuré cette fois. Tu peux réessayer.",
 "945c00098b9669f0":"Android appelle cette autorisation « Appareils à proximité ».",
 "3ff9806c71bcb5b4":"L'entrée clavier de ce téléphone n'a pas démarré.",
-"eb21941e9fba69ec":"Le retard ne peut pas être mesuré ici : le clavier ne donne pas de nom ou la sortie audio est inconnue."
+"eb21941e9fba69ec":"Le retard ne peut pas être mesuré ici : le clavier ne donne pas de nom ou la sortie audio est inconnue.",
+"47e3f712b1774f49":"Cet achat attend une approbation dans la boutique. Après l'approbation, ton abonnement s'activera tout seul ; inutile de l'acheter à nouveau.",
+"bf8d6a01b1ec6ef8":"Selon la boutique, cet achat a expiré ou a été remboursé ; il n'active donc pas d'abonnement.",
+"5e747be943c913f0":"Nous avons bien reçu ton achat. Saisis ton mois et ton année de naissance pour le finaliser ; inutile d'acheter à nouveau."
 }
 }

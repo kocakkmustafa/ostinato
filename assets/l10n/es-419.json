@@ -2398,6 +2398,9 @@
 "9d1de4e681ad49fc":"Esta vez no se pudo medir el retraso. Puedes intentarlo de nuevo.",
 "945c00098b9669f0":"Android llama a este permiso “Dispositivos cercanos”.",
 "3ff9806c71bcb5b4":"La entrada de teclado de este teléfono no se inició.",
-"eb21941e9fba69ec":"Aquí no se puede medir el retraso: el teclado no da un nombre o no se conoce la salida de sonido."
+"eb21941e9fba69ec":"Aquí no se puede medir el retraso: el teclado no da un nombre o no se conoce la salida de sonido.",
+"47e3f712b1774f49":"Esta compra está esperando aprobación en la tienda. Cuando se apruebe, tu membresía se activará sola; no necesitas volver a comprarla.",
+"bf8d6a01b1ec6ef8":"Según la tienda, esta compra venció o fue reembolsada, por eso no activa una membresía.",
+"5e747be943c913f0":"Recibimos tu compra. Ingresa tu mes y año de nacimiento para completarla; no necesitas volver a comprar."
 }
 }
