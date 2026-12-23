@@ -311,9 +311,11 @@ internal class AndroidDuplexPort(
     record.watchRoute(changed)
     // Headphones in/out move the OUTPUT; iOS treats every route change the same way.
     if (Build.VERSION.SDK_INT < 24) return
-    val listener = AudioTrack.OnRoutingChangedListener { changed() }
+    var watch: RoutedDeviceWatch? = null
+    val listener = AudioTrack.OnRoutingChangedListener { if (trackRouting != null) watch?.notice() }
     trackRouting = listener
     track.addOnRoutingChangedListener(listener, main)
+    watch = RoutedDeviceWatch({ track.routedDevice?.id }, changed)
   }
 
   override fun unwatchRoute() {

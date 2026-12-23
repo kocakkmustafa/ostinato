@@ -30,6 +30,7 @@ internal object AudioCaptureRuntime {
   @Synchronized fun coordinator(context: Context): AudioCaptureCoordinator =
     coordinator ?: AudioCaptureCoordinator(
       AndroidRecorderFactory(context.applicationContext), AndroidCaptureDispatch(), arbiter = arbiter,
+      settleMs = CaptureClock.SETTLE_MS,
     ).also {
       coordinator = it
       reference.attach(context)
@@ -129,9 +130,12 @@ internal class AndroidRecorderPort(private val record: AudioRecord) : AudioCaptu
   override fun release() { record.release() }
   override fun watchRoute(changed: () -> Unit) {
     if (Build.VERSION.SDK_INT < 24) return
-    val listener = AudioRecord.OnRoutingChangedListener { changed() }
+    var watch: RoutedDeviceWatch? = null
+    val listener = AudioRecord.OnRoutingChangedListener { if (routing != null) watch?.notice() }
     routing = listener
     record.addOnRoutingChangedListener(listener, Handler(Looper.getMainLooper()))
+    // Read after the listener is on: a change in between is then part of the start.
+    watch = RoutedDeviceWatch({ record.routedDevice?.id }, changed)
   }
   override fun unwatchRoute() {
     val listener = routing ?: return

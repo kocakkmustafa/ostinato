@@ -1,7 +1,7 @@
 package com.yulalab.ostinato
 
 import java.util.IdentityHashMap
-import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -24,6 +24,8 @@ internal class AudioCaptureCoordinator(
   private val closeDeadlineMs: Long = 2_000,
   private val readExitBudgetMs: Long = 500,
   private val arbiter: PracticeAudioArbiter? = null,
+  private val settleMs: Int = 0,
+  private val nowNs: () -> Long = System::nanoTime,
 ) {
   internal interface RecorderFactory {
     fun create(sampleRate: Int): RecorderPort
@@ -95,13 +97,20 @@ internal class AudioCaptureCoordinator(
     var closeTimedOut = false
     var closeFailure = false
     var phase = "starting"
-    val pendingBuffer = AtomicBoolean(false)
+    val waitingChunks = AtomicInteger(0)
     val stopReplies = mutableListOf<ReplyGate>()
   }
 
   // Admission to the legacy AudioRecord path and the future output path is
   // serialized by the same process monitor. A per-Activity check is too late.
   private val gate = arbiter?.gate ?: Any()
+
+  companion object {
+    /** Buffers that wait for the main thread; one more is dropped. The practice grid ends on a
+     * hole in the capture clock, so a short stall there may not drop one: at most about 2.7 s. */
+    const val MAX_WAITING_CHUNKS = 32
+  }
+
   private val tombstones = mutableSetOf<String>()
   private val bindings = IdentityHashMap<Any, MutableSet<String>>()
   private var current: Attempt? = null
@@ -247,14 +256,19 @@ internal class AudioCaptureCoordinator(
 
   private fun readLoop(attempt: Attempt, port: RecorderPort) {
     val pcm = ShortArray(4096)
+    val clock = CaptureClock(port.sampleRate, settleMs)
     try {
       while (isLive(attempt)) {
         val count = port.read(pcm)
         if (count < 0) throw IllegalStateException("capture_read_failed")
         if (count == 0) continue
-        if (!attempt.pendingBuffer.compareAndSet(false, true)) { pcm.fill(0); continue }
+        // Every read counts, also one that is dropped below: that hole has to show.
+        val time = clock.startUs(count, nowNs() / 1000)
+        if (time == null) { pcm.fill(0); continue }
+        // This reader is the only one that adds.
+        if (attempt.waitingChunks.get() >= MAX_WAITING_CHUNKS) { pcm.fill(0); continue }
+        attempt.waitingChunks.incrementAndGet()
         val samples = DoubleArray(count) { pcm[it] / 32768.0 }
-        val time = System.nanoTime() / 1000 - count.toLong() * 1_000_000 / port.sampleRate
         // Record-only chunks keep their exact legacy shape. A duplex chunk says whether app
         // output may have leaked into this window (conservative: unreadable state = true).
         val message = if (attempt.mode == CaptureSessionMode.PLAY_AND_RECORD) {
@@ -268,7 +282,7 @@ internal class AudioCaptureCoordinator(
         dispatch.main {
           emit(attempt, message)
           samples.fill(0.0)
-          attempt.pendingBuffer.set(false)
+          attempt.waitingChunks.decrementAndGet()
         }
         pcm.fill(0)
       }

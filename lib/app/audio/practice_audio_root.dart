@@ -361,6 +361,9 @@ final class PracticeAudioRootOwner {
     _registerAccountResource();
   }
 
+  /// How long a tap waits for the native state before it goes on without it.
+  static const Duration captureReadTimeout = Duration(seconds: 3);
+
   final ValueListenable<String?> _userIdListenable;
   final ValueListenable<MotionIdentityPhase> _phaseListenable;
   final ValueListenable<bool>? _passwordRecoveryListenable;
@@ -681,6 +684,44 @@ final class PracticeAudioRootOwner {
     return action;
   }
 
+  /// Reads the native state a NEW capture action is made from. The native owner
+  /// moves on without a word from here: on iOS its revision with every capture
+  /// that starts or ends, on both platforms its context, for example when a
+  /// headset comes or goes. An action made from the last snapshot read before
+  /// that fails its preflight, so the first tap after a stop was refused. An
+  /// open route fence is waited for as well.
+  ///
+  /// True: make the action now (a state that could not be read is reported by
+  /// the start). False: the app lost the foreground, or the route or account
+  /// changed while waiting; that tap is over. Null: nothing to read. There is
+  /// no native owner, or a capture already holds its action, and a newer
+  /// snapshot would end it.
+  Future<bool>? refreshCaptureSnapshot() {
+    final arbiter = _captureArbiter;
+    if (_disposed ||
+        arbiter == null ||
+        _captureActions.any((action) => action._attached && action.isCurrent)) {
+      return null;
+    }
+    final visibility = _visibilityEpoch;
+    final route = _routeEpoch;
+    final identity = _identityEpoch;
+    return () async {
+      try {
+        await () async {
+          if (_barrier) await _lastFence;
+          await arbiter.readAllAudioState();
+        }().timeout(captureReadTimeout);
+      } on Object {
+        // Nothing is granted here: the preflight reads again and refuses.
+      }
+      return !_disposed &&
+          visibility == _visibilityEpoch &&
+          route == _routeEpoch &&
+          identity == _identityEpoch;
+    }();
+  }
+
   bool _validCapture(PracticeAudioCaptureAction action) {
     final native = _captureArbiter?.capturePreflightSnapshot;
     return identical(action._owner, this) &&
@@ -955,6 +996,12 @@ class PracticeAudioCaptureScope extends InheritedWidget {
       context
           .dependOnInheritedWidgetOfExactType<PracticeAudioCaptureScope>()
           ?.owner;
+
+  /// See [PracticeAudioRootOwner.refreshCaptureSnapshot].
+  static Future<bool>? refreshFor(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<PracticeAudioCaptureScope>()
+      ?.owner
+      .refreshCaptureSnapshot();
 
   static PracticeAudioCaptureAction? actionFor(BuildContext context) {
     final scope = context
