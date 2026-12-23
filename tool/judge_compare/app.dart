@@ -1,0 +1,55 @@
+// O2-145: the app that measures both practice judges on a device. Not part of
+// Ostinato: another entry file, started by hand, and it does nothing without
+// the define:
+//   flutter run --profile --dart-define=OSTINATO_JUDGE_COMPARE=true
+//     -t tool/judge_compare/app.dart
+// It opens no microphone, stores nothing and sends nothing; its lines go to
+// the device log.
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:ostinato/app/practice/loop/judge_compare.dart';
+import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
+
+import 'bench.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  final state = ValueNotifier<String>('off');
+  runApp(
+    Directionality(
+      textDirection: TextDirection.ltr,
+      child: ColoredBox(
+        color: const Color(0xFF101418),
+        child: Center(
+          child: ValueListenableBuilder<String>(
+            valueListenable: state,
+            builder: (_, text, _) => Text('$kJudgeCompareTag $text'),
+          ),
+        ),
+      ),
+    ),
+  );
+  if (kJudgeCompare) unawaited(_measure(state));
+}
+
+Future<void> _measure(ValueNotifier<String> state) async {
+  state.value = 'running';
+  void log(Map<String, Object?> record) =>
+      debugPrintSynchronously('$kJudgeCompareTag ${jsonEncode(record)}');
+  try {
+    // Let the start of the app settle first.
+    await Future<void>.delayed(const Duration(seconds: 3));
+    await runJudgeBench(
+      log: log,
+      product: analyzeOffMain,
+      build: kProfileMode ? 'profile' : 'debug',
+    );
+    state.value = 'done';
+  } on Object catch (e) {
+    log({'k': 'failed', 'error': '$e'});
+    state.value = 'failed';
+  }
+}

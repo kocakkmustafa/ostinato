@@ -1,6 +1,7 @@
 // OST-067 R5 (O2-139): when the bridge fails during a practice judgement, the
 // learner gets the old Dart answer unchanged: same mark, same reason, same
 // attack, note and cents, for every `judge` case of the shared vector file.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -106,4 +107,39 @@ void main() {
       expect(a.fallbackCount, 2);
     },
   );
+
+  test(
+    'a bridge that never answers: one wait, then the old judge alone',
+    () async {
+      var asked = 0;
+      final c = cases.first;
+      final r = judgeRequest(c['input'] as Json);
+      for (final loads in [true, false]) {
+        final a = RustAudioAnalyzer(
+          fallback: dart,
+          native: _SilentBridge(() => asked++),
+          loader: loads ? () async {} : () => Completer<void>().future,
+          answerLimit: const Duration(milliseconds: 20),
+        );
+        for (var i = 0; i < 3; i++) {
+          final j = await a.judgeNote(r);
+          expect(firstDifference(c['expect'], judgementJson(j), 1e-9), isNull);
+        }
+        expect(a.fallbackCount, 3);
+      }
+      expect(asked, 1);
+    },
+  );
+}
+
+/// Takes the call and never answers.
+class _SilentBridge extends Fake implements AudioAnalyzer {
+  _SilentBridge(this.onCall);
+  final void Function() onCall;
+
+  @override
+  Future<NoteJudgement> judgeNote(NoteJudgeRequest request) {
+    onCall();
+    return Completer<NoteJudgement>().future;
+  }
 }
