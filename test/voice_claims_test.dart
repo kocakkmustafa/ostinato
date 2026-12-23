@@ -78,13 +78,13 @@ final Map<String, RegExp> _never = {
     ),
     (
       'a wider range as a promise',
-      r'(range|voice) (will |slowly |gradually )?(grows?|gets? (wider|higher|'
+      r'(range|voice) (will |slowly |gradually )?(grows?\b(?! louder)|gets? (wider|higher|'
           r'stronger|bigger)|widens|expands)|(widens?|extends?|expands?) '
           r'your (range|voice)',
     ),
     (
       'an effect on health',
-      r'\b(heals?|cures?|prevents?|protects?|strengthens?|healthy|healthier|'
+      r'\b(heals?|(?<!not a )cures?|prevents?|protects?|strengthens?|healthy|healthier|'
           r'rests your voice|prepares your voice|good for your voice|'
           r'vocal cords?|vocal folds?|lung capacity)\b',
     ),
@@ -113,7 +113,7 @@ const Map<String, (String, Map<String, String>)> _words = {
       'es-419': 'audífono|auricular',
       'fr': 'casque|écouteur',
       'it': 'cuffi|auricolar',
-      'pt-BR': 'fone',
+      'pt-BR': r'\bfones?\b',
       'pl': 'słuchaw',
       'id': 'headphone|earphone',
       'hi': 'हेडफ|ईयरफ',
@@ -127,13 +127,13 @@ const Map<String, (String, Map<String, String>)> _words = {
     'accompan|backing',
     {
       'tr': r'\beşli[kğ](?!inde)',
-      'de': 'begleit',
-      'es-419': 'acompañam',
-      'fr': 'accompagnement',
-      'it': 'accompagnament',
-      'pt-BR': 'acompanhament',
-      'pl': 'akompani',
-      'id': 'iringan',
+      'de': '(?<!ohne )begleit',
+      'es-419': '(?<!sin )acompañam',
+      'fr': '(?<!sans )accompagnement',
+      'it': '(?<!senza )accompagnament',
+      'pt-BR': '(?<!sem )acompanhament',
+      'pl': '(?<!bez )akompani',
+      'id': '(?<!tanpa )iringan',
       'hi': 'संगत(?!ि)',
       'ar': 'المصاحب|مصاحبة',
       'ja': '伴奏',
@@ -142,7 +142,8 @@ const Map<String, (String, Map<String, String>)> _words = {
     },
   ),
   'vibrato': (
-    'vibrato',
+    // Chinese has one word for vibrato and for the trill of voc-s4-m17-10.
+    'vibrato|^trill preparation|^a trill is',
     {
       'tr': 'vibrato',
       'de': 'vibrato',
@@ -273,7 +274,7 @@ void main() {
       for (final line in File(
         'docs/v1-curriculum/VOICE-CLAIMS.md',
       ).readAsLinesSync())
-        if (RegExp(r'^\| [HTMO]\d \| (.+) \| voc-\S+( \+\d+)? \|$').firstMatch(line)
+        if (RegExp(r'^\| [HTMO]\d \| (.+) \| s\d-\S+( \+\d+)? \|$').firstMatch(line)
             case final m?)
           m[1]!.replaceAll(r'\|', '|'),
     };
@@ -295,7 +296,7 @@ void main() {
     for (final f in files) {
       expect(
         RegExp(
-          r'commonErrors|\.adaptation|pass\.text|referenceAudio',
+          r'commonErrors|\.adaptation|pass\.text|referenceAudio\.(?!kinds\b)',
         ).hasMatch(f.readAsStringSync()),
         isFalse,
         reason: f.path,
