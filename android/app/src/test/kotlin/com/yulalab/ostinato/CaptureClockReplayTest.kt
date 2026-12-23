@@ -23,14 +23,11 @@ class CaptureClockReplayTest {
       Row(n[0], n[1], n[2].toInt(), n[4], n[5], n[3])
     }
 
-  /** Starts of the buffers (read number, µs); [counted] = the recorder answers. */
-  private fun starts(
-    rows: List<Row>, counted: Boolean = true, settleMs: Int = CaptureClock.SETTLE_MS,
-  ): List<Pair<Int, Long>> {
-    val clock = CaptureClock(rate, settleMs)
+  /** Starts of the buffers (read number, µs). The recorder's own count (frames, stamp) is not given
+   * to the clock: phones differ in it. Here it is the truth to compare with. */
+  private fun starts(rows: List<Row>): List<Pair<Int, Long>> {
+    val clock = CaptureClock(rate, CaptureClock.SETTLE_MS)
     return rows.mapIndexedNotNull { i, row ->
-      clock.recorderAt(
-        if (counted && row.frames >= 0) RecorderPosition(row.frames, row.stamp) else null, row.called)
       if (row.waiting >= 0) clock.emptyAt(row.waiting, row.emptyAt)
       clock.startUs(block, row.called, row.returned)?.let { i to it }
     }
@@ -50,8 +47,8 @@ class CaptureClockReplayTest {
   }
 
   /** The steps larger than a drift, by practice start. */
-  private fun tooFar(names: List<String>, counted: Boolean) = names.mapNotNull { name ->
-    val far = steps(starts(run(name), counted)).filter { abs(it) > CaptureClock.STEP_US + 1 }
+  private fun tooFar(names: List<String>) = names.mapNotNull { name ->
+    val far = steps(starts(run(name))).filter { abs(it) > CaptureClock.STEP_US + 1 }
     if (far.isEmpty()) null else "$name $far"
   }.joinToString()
 
@@ -59,7 +56,7 @@ class CaptureClockReplayTest {
 
   @Test fun theRecordedPracticeStartsHaveNoHole() {
     for (name in names) assertTrue(name, steps(starts(run(name))).isNotEmpty())
-    assertEquals("", tooFar(names, counted = true))
+    assertEquals("", tooFar(names))
   }
 
   /** calm-3 "saw" an empty buffer 163 ms before the recording began. */
@@ -75,24 +72,11 @@ class CaptureClockReplayTest {
     }
   }
 
-  @Test fun waitingSoundIsNoHoleWithoutTheCountEither() {
-    // Not calm-3: its first "empty" moment lies before the recording, which only the count can tell.
-    assertEquals("", tooFar(names - "calm-3", counted = false))
-  }
-
-  @Test fun aRealLossOfTheSameSizeIsFoundInTheRecordedStarts() {
-    for (lostMs in listOf(31L, 48L, 174L, 530L)) for (name in listOf("ref-1", "calm-2", "calm-5")) {
-      val holes = holes(starts(withLoss(run(name), 20, lostMs * 1000)))
-      assertEquals("$name $lostMs: $holes", 1, holes.size)
-      assertEquals("$name $lostMs", lostMs * 1000.0, holes.single().toDouble(), 2_000.0)
-    }
-  }
-
-  @Test fun aRealLossIsFoundWithoutTheCountToo() {
-    for (name in listOf("calm-2", "calm-5")) {
-      val holes = holes(starts(withLoss(run(name), 60, 174_000), counted = false))
-      assertEquals("$name $holes", 1, holes.size)
-      assertEquals(name, 174_000.0, holes.single().toDouble(), 40_000.0)
+  @Test fun aRealLossInTheRecordedStartsIsFound() {
+    for (name in listOf("calm-2", "calm-5")) for (lostMs in listOf(49L, 174L, 530L)) {
+      val holes = holes(starts(withLoss(run(name), 60, lostMs * 1000)))
+      assertEquals("$name $lostMs $holes", 1, holes.size)
+      assertEquals("$name $lostMs", lostMs * 1000.0, holes.single().toDouble(), 25_000.0)
     }
   }
 
@@ -115,7 +99,7 @@ class CaptureClockReplayTest {
     assertTrue("$steps", steps.all { abs(it) <= CaptureClock.STEP_US + 1 })
   }
 
-  @Test fun latenessThatNeverEndsIsNoLossWhenTheRecorderSaysSo() {
+  @Test fun aReaderThatStaysBehindForeverIsNoLoss() {
     val steps = steps(starts(made(List(20) { 5_000L } + List(400) { 150_000L })))
     assertTrue("$steps", steps.all { abs(it) <= CaptureClock.STEP_US + 1 })
   }
@@ -130,27 +114,4 @@ class CaptureClockReplayTest {
     }
   }
 
-  /** More is unread than the buffer holds, but the count, which counts lost samples too, is steady. */
-  @Test fun aFullBufferIsALossEvenWhenTheCountIsSteady() {
-    val holes = holes(starts(made(List(20) { 5_000L } + List(10) { 1_300_000L })))
-    assertEquals("$holes", 1, holes.size)
-    assertEquals(300_000.0, holes.single().toDouble(), 90_000.0)
-  }
-
-  @Test fun aRecorderThatAnswersNonsenseIsNotUsed() {
-    val rows = made(List(80) { (it % 4) * 3_000L })
-    val plain = starts(rows, counted = false)
-    val far = rows.map { Row(it.called, it.returned, it.waiting, it.frames, it.stamp + 40_000_000) }
-    val wild = rows.mapIndexed { i, r ->
-      Row(r.called, r.returned, r.waiting, r.frames, r.stamp - (i * 37 % 11) * 30_000L)
-    }
-    val stuck = rows.map { Row(it.called, it.returned, it.waiting, 1, 1_000_000) }
-    for (bad in listOf(far, wild, stuck)) assertEquals(plain, starts(bad))
-  }
-
-  @Test fun aCountThatStopsForAWhileLeavesTheClockWhereItIs() {
-    val rows = made(List(80) { (it % 4) * 3_000L })
-      .mapIndexed { i, r -> if (i in 30..50) Row(r.called, r.returned, r.waiting, -1, 0) else r }
-    assertTrue(steps(starts(rows)).all { abs(it) <= CaptureClock.STEP_US + 1 })
-  }
 }

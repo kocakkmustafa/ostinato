@@ -10,6 +10,7 @@ import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
+import 'package:ostinato/app/practice/loop/practice_record_parts.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/practice_transport.dart';
@@ -128,7 +129,7 @@ void main() {
       expect(s.total, 12 - left.length);
       expect(s.unheard, 0);
       expect(s.accuracy, 1);
-      expect(s.heard, 1);
+      expect(s.heard, (12 - left.length) / 12);
       await run.close();
     });
   }
@@ -196,6 +197,52 @@ void main() {
       await run.step();
     }
     expect(c.outcomes.single.mark, PracticeMark.correct);
+    await run.close();
+  });
+
+  test('"Wait for me": a verdict from before the jump is taken back', () async {
+    var mark = PracticeMark.differentNote;
+    final run = _Run(
+      wait: true,
+      analyzer: (r) => Future.value(
+        NoteJudgement(mark, attackIndex: r.searchTo, observedMidi: 45),
+      ),
+    );
+    final c = run.c;
+    await c.start();
+    for (var i = 0; i < 90 && c.marks.isEmpty; i++) {
+      await run.step();
+    }
+    expect(c.marks[0]?.mark, PracticeMark.differentNote);
+    run.jump(174);
+    await run.step();
+    expect(c.failure, isNull);
+    mark = PracticeMark.correct;
+    for (var i = 0; i < 30 && c.outcomes.isEmpty; i++) {
+      await run.step();
+    }
+    expect(c.outcomes.single.mark, PracticeMark.correct);
+    // The answer itself is taken back when a jump follows at once.
+    run.jump(60);
+    await run.step();
+    expect(c.outcomes.where((o) => o.eventIndex == 0), isEmpty);
+    expect(_events(c), contains(0));
+    await run.close();
+  });
+
+  test('stopping a run in which nothing was judged says so', () async {
+    final run = _Run();
+    final c = run.c;
+    await c.start();
+    while (c.outcomes.isEmpty) {
+      await run.step();
+    }
+    run.jump(60);
+    await run.step();
+    expect(c.outcomes, isEmpty);
+    await c.stop();
+    expect(c.phase, PracticePhase.finished);
+    expect(c.summary!.nextStep, NextStep.checkSetup);
     await run.close();
   });
 
@@ -334,8 +381,42 @@ void main() {
       final s = summary(9, [3, 4, 5]);
       expect(s.gate.passed, isFalse);
       expect(s.gate.heardTooLow, isTrue);
+      expect(s.gate.ineligible, [GateIneligible.notMeasured]);
       expect(s.nextStep, NextStep.checkSetup);
       expect(s.accuracy, 1);
+      expect(BestAttempt.of(s, DateTime.utc(2026)), isNull);
+    });
+
+    test('nothing judged at all: check the setup', () {
+      final s = summary(0, [for (var i = 0; i < 12; i++) i]);
+      expect((s.total, s.heard, s.accuracy), (0, 0, null));
+      expect(s.nextStep, NextStep.checkSetup);
+      expect(s.gate.passed, isFalse);
+    });
+
+    test('not judged and unheard notes count together against a pass', () {
+      final s = PracticeRunSummary.of(
+        score: PracticeScore.parse(_line),
+        outcomes: [
+          for (var i = 2; i < 12; i++)
+            NoteOutcome(
+              eventIndex: i,
+              bar: i ~/ 4,
+              pass: 0,
+              mark: i < 4 ? PracticeMark.couldNotHear : PracticeMark.correct,
+            ),
+        ],
+        notJudged: const [0, 1],
+        bpm: 60,
+        openBpm: 60,
+        targetBpm: 60,
+        completed: true,
+        loopUsed: false,
+        waitUsed: false,
+      );
+      expect(s.gate.eligible, isTrue);
+      expect(s.heard, closeTo(8 / 12, 1e-9));
+      expect(s.gate.passed, isFalse);
     });
 
     test('a note that is simply missing still means "stopped early"', () {
