@@ -5,6 +5,7 @@
 // this class. No store or release build sets it (test/judge_compare_test).
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
 
@@ -39,7 +40,8 @@ final class JudgeCompare {
   final void Function(String line) _log;
 
   bool _asking = false;
-  int _asked = 0, _failed = 0, _skipped = 0;
+  int _asked = 0, _failed = 0, _skipped = 0, _lines = 0;
+  final int _run = DateTime.now().microsecondsSinceEpoch;
 
   /// Notes the Rust judge was asked for, failed on, and was not asked for
   /// because its last answer was still missing.
@@ -54,6 +56,8 @@ final class JudgeCompare {
     final dartUs = watch.elapsedMicroseconds;
     if (_asking) {
       _skipped++;
+      // Written down too: a Rust judge that hangs must not look like silence.
+      _tryLine({'skipped': _skipped});
     } else {
       // Not even the start of the Rust isolate comes before the answer.
       _asking = true;
@@ -70,28 +74,34 @@ final class JudgeCompare {
       final rust = await _beside(r);
       final rustUs = watch.elapsedMicroseconds;
       _line({
-        'k': 'live',
         'n': r.samples.length,
+        'kind': r.kind.name,
         'mark': decided.mark.name,
         'diff': judgementDifference(decided, rust.answer),
         'dartIsolate': us,
         'rustIsolate': rustUs,
         'rustLoad': rust.loadUs,
         'rustCall': rust.callUs,
-        'skipped': _skipped,
       });
     } on Object catch (e) {
       _failed++;
-      try {
-        _line({'k': 'live', 'failed': '${e.runtimeType}'});
-      } on Object {
-        // The log is the only thing left to fail.
-      }
+      _tryLine({'failed': '${e.runtimeType}'});
     } finally {
       _asking = false;
     }
   }
 
-  void _line(Map<String, Object?> record) =>
-      _log('$kJudgeCompareTag ${jsonEncode(record)}');
+  void _tryLine(Map<String, Object?> record) {
+    try {
+      _line(record);
+    } on Object {
+      // The log is the only thing left to fail.
+    }
+  }
+
+  /// Every line says where it comes from and has its own number, so that no
+  /// note is counted twice and none for the wrong system (`decide.py`).
+  void _line(Map<String, Object?> record) => _log(
+    '$kJudgeCompareTag ${jsonEncode({'k': 'live', 'os': Platform.operatingSystem, 'build': kProfileMode ? 'profile' : 'debug', 'run': _run, 'line': _lines++, ...record})}',
+  );
 }

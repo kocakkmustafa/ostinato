@@ -29,7 +29,7 @@ final class RustFirstJudge {
     Future<TimedRustJudgement> Function(NoteJudgeRequest) rust =
         judgeNoteInRustOffMain,
     NoteAnalyzer dart = analyzeOffMain,
-    this.answerLimit = const Duration(seconds: 2),
+    this.answerLimit = const Duration(seconds: 1),
   }) : _rust = rust,
        _dart = dart;
 
@@ -39,6 +39,9 @@ final class RustFirstJudge {
 
   final Future<TimedRustJudgement> Function(NoteJudgeRequest) _rust;
   final NoteAnalyzer _dart;
+
+  /// "Wait for me" looks back 1.5 s, less the 0.2 s a verdict needs; a wait
+  /// longer than this could lose a note that was played meanwhile.
   final Duration answerLimit;
 
   int _failuresInARow = 0;
@@ -61,7 +64,8 @@ final class RustFirstJudge {
         _failuresInARow = 0;
         return a.answer;
       } on _NoAnswer {
-        // One stuck call must not make every later note wait.
+        // One stuck call must not make every later note wait. Also after a
+        // pause of the whole app: Dart then judges until the next start.
         _closed = true;
       } on Object {
         if (++_failuresInARow >= maxFailures) _closed = true;

@@ -34,13 +34,20 @@ Afterwards build the app once the usual way (`flutter build ...`) before anythin
 archived in Xcode: Flutter keeps the last entry file and defines in a local file.
 
 ## While practising
-A normal build with the define runs the Rust judge beside every note of a real
+A debug or profile build of the app with the define (not `flutter build` alone, that
+is a release build) runs the Rust judge beside every note of a real
 lesson and writes one `OSTINATO_JUDGE {"k":"live",...}` line each. The learner
-always gets the Dart answer; an error, or no answer at all, stays in the log.
+always gets the Dart answer; an error, or a note that could not be compared because
+the last answer was still missing, is written too. The made-up microphone (debug
+builds only) plays the lesson where there is no guitar:
+```sh
+flutter run --debug --dart-define=OSTINATO_JUDGE_COMPARE=true \
+  --dart-define=OSTINATO_FAKE_MIC=1 -d <device> | tee a-lesson.log
+```
 
 ## The decision (O2-168)
 ```sh
-python3 tool/judge_compare/decide.py --android bench.log lesson.log --ios bench.log lesson.log
+python3 tool/judge_compare/decide.py --android a-bench.log a-lesson.log --ios i-bench.log i-lesson.log
 ```
 It prints every condition with what was seen and ends with YES, NO or NOT DECIDED.
 A YES does not switch anything. The switch is `ostinatoRustNoteJudge` in

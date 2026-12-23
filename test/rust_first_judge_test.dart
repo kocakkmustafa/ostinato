@@ -14,8 +14,10 @@ import 'package:ostinato/app/practice/loop/practice_marks.dart';
 import 'package:ostinato/app/practice/loop/rust_first_judge.dart';
 import 'package:ostinato/app/practice/loop/rust_note_judge.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
+import 'package:ostinato_audio/ostinato_audio.dart';
 
 import '../tool/judge_compare/bench.dart';
+import 'practice_session_test.dart' show Rig, chunk, hz, performance, rate;
 import 'support/rust_host_library.dart';
 
 const _define = 'OSTINATO_RUST_JUDGE';
@@ -54,6 +56,7 @@ void main() {
       );
       final r = Process.runSync('git', ['grep', '--untracked', '-lF', _define]);
       expect(const LineSplitter().convert(r.stdout as String).toSet(), {
+        'docs/release/FEATURE-INVENTORY-2.0.md',
         'lib/app/practice/loop/rust_first_judge.dart',
         'test/rust_first_judge_test.dart',
         'tool/judge_compare/README.md',
@@ -121,6 +124,61 @@ void main() {
         expect(await j.analyze(request), same(_dartSays));
       }
       expect((asked, j.fallbacks, j.closed), (1, 4, true));
+    });
+
+    test('"wait for me" hears a note played while the bridge hangs', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final limitUs = RustFirstJudge().answerLimit.inMicroseconds;
+      final audio = performance(12, {});
+      var t = 0;
+      int? answerAt;
+      void Function()? answer;
+      final rig = Rig(
+        'E2 F2',
+        sound: false,
+        // The first question hangs for the whole limit, then Dart answers it.
+        analyzer: (r) {
+          if (answerAt != null) return Future.value(judgeNote(r));
+          answerAt = t + limitUs;
+          final note = SyntheticString.pluck(
+            f0Hz: hz(40),
+            sampleRate: rate,
+            seconds: .95,
+            seed: 1,
+          );
+          final at = (t + 100000) * rate ~/ 1000000;
+          for (var i = 0; i < note.length; i++) {
+            audio[at + i] += note[i];
+          }
+          final late = Completer<NoteJudgement>();
+          answer = () => late.complete(judgeNote(r));
+          return late.future;
+        },
+      )..controller.waitMode = true;
+      final c = rig.controller;
+      await c.start();
+      for (var i = 0; c.outcomes.isEmpty && t < 11000000; i++) {
+        rig.channel.pushChunk(
+          audio.sublist(i * chunk, (i + 1) * chunk),
+          sampleRate: rate,
+          tNativeUs: t,
+        );
+        t += 100000;
+        rig.localUs = t;
+        await pumpEventQueue();
+        if (answerAt != null && t >= answerAt!) {
+          answer?.call();
+          answer = null;
+          await pumpEventQueue();
+        }
+        c.tick();
+        await pumpEventQueue();
+      }
+      expect(answerAt, isNotNull);
+      expect(c.outcomes.single.mark, PracticeMark.correct);
+      expect(t, lessThan(answerAt! + 1000000), reason: 'without a second try');
+      await c.stop();
+      await rig.close();
     });
 
     test('an error of the Dart judge is not hidden', () {
@@ -192,10 +250,12 @@ void main() {
 
     for (final (name, a, i) in [
       ('a slower Rust', _log('android', rustUs: 1200), ios),
-      ('one very slow Rust note', _log('android', slowest: 1000000), ios),
+      ('one very slow Rust note', _log('android', slowest: 500000), ios),
+      ('one case much slower', _log('android', slowCase: true), ios),
       ('growing memory', _log('android', grownMb: 11), ios),
       ('another answer in the bench', android, _log('ios', diff: true)),
       ('another answer in a lesson', _log('android', liveDiff: 1), ios),
+      ('an answer too late', _log('android', lateUs: 1000000), ios),
       ('a failure in a lesson', android, _log('ios', liveFailed: 1)),
     ]) {
       test('$name is a no', () {
@@ -212,7 +272,27 @@ void main() {
       ('too few practised notes', [_log('android', live: 39)], [ios]),
       ('the sides swapped', [ios], [android]),
       ('a cut bench', [android.split('\n').take(9).join('\n')], [ios]),
-      ('two bench runs', [android, android], [ios]),
+      ('a short bench', [_log('android', rounds: 39)], [ios]),
+      ('a deaf bench', [_log('android', benchMark: 'couldNotHear')], [ios]),
+      ('two bench runs', [android, _log('android', run: 2)], [ios]),
+      ('two bench runs in one file', ['$android\n$android'], [ios]),
+      ('silence', [_log('android', mark: 'couldNotHear')], [ios]),
+      ('one lesson for both', [android], [_bench('ios'), _lesson('android')]),
+      (
+        'the same lesson twice',
+        [
+          _bench('android'),
+          _lesson('android', live: 20),
+          _lesson('android', live: 20),
+        ],
+        [ios],
+      ),
+      ('a hang in the lesson', [_log('android', skipped: 1)], [ios]),
+      (
+        'no comparison in a line',
+        [android.replaceFirst('"diff":[],"mark"', '"mark"')],
+        [ios],
+      ),
     ]) {
       test('$name: not decided', () {
         final (code, out) = decide(a, i);
@@ -224,35 +304,87 @@ void main() {
   });
 }
 
-/// One whole log: a small bench run, then the lines of a practised lesson.
+String _lines(List<Map<String, Object?>> records) => [
+  for (final r in records) 'I/flutter: OSTINATO_JUDGE ${jsonEncode(r)}',
+].join('\n');
+
+/// One whole log: a bench run, then the lines of a practised lesson.
 String _log(
   String os, {
   String? build,
+  int rounds = 40,
   int rustUs = 900,
+  bool slowCase = false,
   int? slowest,
   int grownMb = 1,
   bool diff = false,
+  String benchMark = 'correct',
   int live = 40,
   int liveDiff = 0,
   int liveFailed = 0,
+  int skipped = 0,
+  int? lateUs,
+  String mark = 'correct',
+  int run = 1,
+}) => [
+  _bench(
+    os,
+    build: build,
+    rounds: rounds,
+    rustUs: rustUs,
+    slowCase: slowCase,
+    slowest: slowest,
+    grownMb: grownMb,
+    diff: diff,
+    mark: benchMark,
+  ),
+  _lesson(
+    os,
+    live: live,
+    diff: liveDiff,
+    failed: liveFailed,
+    skipped: skipped,
+    lateUs: lateUs,
+    mark: mark,
+    run: run,
+  ),
+].join('\n');
+
+String _bench(
+  String os, {
+  String? build,
+  int rounds = 40,
+  int rustUs = 900,
+  bool slowCase = false,
+  int? slowest,
+  int grownMb = 1,
+  bool diff = false,
+  String mark = 'correct',
 }) {
-  const answer = {'mark': 'correct', 'reason': null, 'attack': 1, 'midi': 40};
-  final lines = <Map<String, Object?>>[
+  Map<String, Object?> answer(int i) => {
+    'mark': mark == 'correct' && i.isOdd ? 'differentNote' : mark,
+    'reason': null,
+    'attack': 1,
+    'midi': 40,
+  };
+  return _lines([
     {
       'k': 'start',
       'build': build ?? (os == 'android' ? 'profile' : 'debug'),
       'os': os,
-      'cases': 1,
-      'rounds': 4,
+      'cases': 12,
+      'rounds': rounds,
+      'memoryCalls': 200,
     },
-    {
-      'k': 'case',
-      'i': 0,
-      'name': 'one',
-      'dart': answer,
-      'rust': answer,
-      'diff': diff ? ['mark'] : <String>[],
-    },
+    for (var i = 0; i < 12; i++)
+      {
+        'k': 'case',
+        'i': i,
+        'name': 'case $i',
+        'dart': answer(i),
+        'rust': answer(i),
+        'diff': diff && i == 3 ? ['mark'] : <String>[],
+      },
     for (final path in [
       'dartCall',
       'rustCall',
@@ -261,30 +393,59 @@ String _log(
       'rustIsolate',
       'rustLoad',
     ])
-      {
-        'k': 'time',
-        'path': path,
-        'i': 0,
-        'us': path == 'rustIsolate'
-            ? [rustUs, rustUs, rustUs, slowest ?? rustUs]
-            : [1000, 1000, 1000, 1000],
-      },
+      for (var i = 0; i < 12; i++)
+        {
+          'k': 'time',
+          'path': path,
+          'i': i,
+          'us': [
+            for (var n = 0; n < rounds; n++)
+              if (path != 'rustIsolate')
+                // One case is short for both; only its own median shows it.
+                i == 0 && slowCase ? 100 : 1000
+              else if (i == 0 && n == 0 && slowest != null)
+                slowest
+              else if (i == 0 && slowCase)
+                130
+              else
+                rustUs,
+          ],
+        },
     {
       'k': 'memory',
       'rss': {'dart2': 100000000, 'rust2': 100000000 + grownMb * 1000000},
       'max': 200000000,
     },
     {'k': 'end'},
-    for (var n = 0; n < live; n++)
-      {
-        'k': 'live',
-        if (n < liveFailed)
-          'failed': 'StateError'
-        else
-          'diff': n < liveDiff ? ['cents'] : <String>[],
-      },
-  ];
-  return [
-    for (final l in lines) 'I/flutter: OSTINATO_JUDGE ${jsonEncode(l)}',
-  ].join('\n');
+  ]);
 }
+
+String _lesson(
+  String os, {
+  int live = 40,
+  int diff = 0,
+  int failed = 0,
+  int skipped = 0,
+  int? lateUs,
+  String mark = 'correct',
+  int run = 1,
+}) => _lines([
+  for (var n = 0; n < live + failed + skipped; n++)
+    {
+      'k': 'live',
+      'os': os,
+      'build': os == 'android' ? 'profile' : 'debug',
+      'run': run,
+      'line': n,
+      if (n >= live + failed)
+        'skipped': n
+      else if (n >= live)
+        'failed': 'StateError'
+      else ...{
+        'kind': 'pitch',
+        'diff': n < diff ? ['cents'] : <String>[],
+        'mark': mark,
+        'rustIsolate': lateUs ?? 1000,
+      },
+    },
+]);

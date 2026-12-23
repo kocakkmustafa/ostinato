@@ -113,15 +113,20 @@ void main() {
     }
 
     test('when the bridge never answers: it is asked only once', () async {
+      final lines = <String>[];
       final c = JudgeCompare(
         decide: decide,
         beside: (_) => Completer<TimedRustJudgement>().future,
-        log: (_) {},
+        log: lines.add,
       );
       for (var i = 0; i < 5; i++) {
         expect(await c.analyze(request), same(decided));
       }
       expect(c.counts, (asked: 1, failed: 0, skipped: 4));
+      // The hang can be seen: every note that was not compared has a line.
+      expect(lines.map((l) => _record(l)['skipped']), [1, 2, 3, 4]);
+      expect(lines.map((l) => _record(l)['line']), [0, 1, 2, 3]);
+      expect(lines.map((l) => _record(l)['run']).toSet(), hasLength(1));
     });
 
     test('when even the log fails', () async {
@@ -150,6 +155,8 @@ void main() {
       expect(answer.mark, PracticeMark.correct);
       final r = _record(await line.future);
       expect((r['k'], r['mark']), ('live', 'correct'));
+      expect((r['os'], r['build']), (Platform.operatingSystem, 'debug'));
+      expect(r['kind'], request.kind.name);
       expect(r['diff'], isEmpty);
       expect(r['n'], request.samples.length);
       for (final t in ['dartIsolate', 'rustIsolate', 'rustLoad', 'rustCall']) {
