@@ -112,3 +112,12 @@ const bool ostinatoMidiBluetoothAvailable = false;
 /// Rollback: leave this false (or revert the PR); the stored choice is only a
 /// yes/no on the device.
 const bool ostinatoCrashReportSenderConfigured = false;
+
+/// O2-168: who judges a practised note, the Dart judge (false, today) or the
+/// Rust judge with the Dart judge behind it (`rust_first_judge.dart`). Both
+/// give the same answer on every shared case, so the learner should notice
+/// nothing. Turned on only when `tool/judge_compare/decide.py` says yes to the
+/// measured logs and the founder agrees to the release that carries it.
+/// Rollback: set this false. The Dart judge stays in the app for at least one
+/// release after the change (O2-169). Nothing is stored for it.
+const bool ostinatoRustNoteJudge = false;

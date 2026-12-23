@@ -37,3 +37,14 @@ archived in Xcode: Flutter keeps the last entry file and defines in a local file
 A normal build with the define runs the Rust judge beside every note of a real
 lesson and writes one `OSTINATO_JUDGE {"k":"live",...}` line each. The learner
 always gets the Dart answer; an error, or no answer at all, stays in the log.
+
+## The decision (O2-168)
+```sh
+python3 tool/judge_compare/decide.py --android bench.log lesson.log --ios bench.log lesson.log
+```
+It prints every condition with what was seen and ends with YES, NO or NOT DECIDED.
+A YES does not switch anything. The switch is `ostinatoRustNoteJudge` in
+`lib/app/ostinato_release_policy.dart`; `rust_first_judge.dart` then asks Rust first
+and gives the Dart answer whenever the bridge fails. To try that way of judging in
+your own debug or profile build without editing the file:
+`--dart-define=OSTINATO_RUST_JUDGE=true` (a release build ignores it).

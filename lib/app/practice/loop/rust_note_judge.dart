@@ -1,6 +1,6 @@
 // O2-145: the practice judge in Rust (`judge_practice_note`), asked with the
-// same request as the Dart judge. Conversion and loading only. No product
-// path calls it: only the measuring mode does (`judge_compare.dart`).
+// same request as the Dart judge. Conversion and loading only. Asked by the
+// measuring mode (`judge_compare.dart`) and, closed, by `rust_first_judge.dart`.
 import 'dart:isolate';
 
 import 'package:ostinato/src/rust/api.dart';

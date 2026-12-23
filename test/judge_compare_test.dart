@@ -81,11 +81,12 @@ void main() {
       });
       expect(_filesWith('rust_note_judge.dart', 'lib'), {
         'lib/app/practice/loop/judge_compare.dart',
+        'lib/app/practice/loop/rust_first_judge.dart', // O2-168, closed
       });
       final factory = File(
         'lib/app/practice/loop/practice_loop_controller_factory.dart',
       ).readAsStringSync();
-      expect(factory, contains('analyzer: liveJudgeAnalyzer(),'));
+      expect(factory, contains('analyzer: liveJudgeAnalyzer() ?? rustFirstAnalyzer(),'));
     });
   });
 

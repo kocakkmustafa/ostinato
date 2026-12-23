@@ -12,6 +12,7 @@ import 'practice_outcome.dart';
 import 'practice_score.dart';
 import 'practice_session_controller.dart';
 import 'practice_transport.dart';
+import 'rust_first_judge.dart';
 
 /// The real controller with its own audio input and recorder (tests inject a
 /// controller through `controllerFactory` instead).
@@ -50,8 +51,9 @@ createLivePracticeController({
       criteria: criteria,
       setup: setup,
       ownRecorder: recorder,
-      // Null, except in a measuring build (O2-145).
-      analyzer: liveJudgeAnalyzer(),
+      // Null, except in a measuring build (O2-145) and while the Rust judge
+      // is chosen (O2-168, closed). Measuring wins: there Dart decides.
+      analyzer: liveJudgeAnalyzer() ?? rustFirstAnalyzer(),
     ),
     audio: audio,
     recorder: recorder,
