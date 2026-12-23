@@ -63,6 +63,13 @@ class PracticeDuplexCaptureTest {
       beforeReturn()
       return next
     }
+    /** False: the reader is behind, sound is always waiting. */
+    var empties = true
+    override fun read(buffer: ShortArray, emptied: (Int) -> Unit): Int {
+      val count = read(buffer)
+      if (count > 0 && empties) emptied(count)
+      return count
+    }
     override fun stop() { stops++ }
     override fun release() { releases++ }
     override fun route() = "android:TYPE_BUILTIN_MIC"
@@ -162,10 +169,13 @@ class PracticeDuplexCaptureTest {
   }
 
   /** Starts of the buffers that reach Dart when read i returns [late] of i µs too late. */
-  private fun deliveredStarts(reads: Int, settleMs: Int, late: (Int) -> Long): List<Long> {
+  private fun deliveredStarts(
+    reads: Int, settleMs: Int, empties: (Int) -> Boolean = { true }, late: (Int) -> Long,
+  ): List<Long> {
     val dispatch = Dispatch(); val port = Port(); val output = Output()
     var nowNs = 0L; var done = 0
     port.beforeReturn = {
+      port.empties = empties(done)
       nowNs = ((done + 1L) * 4096 * 1_000_000 / 48000 + late(done)) * 1000 + 1_000_000_000; done++
     }
     repeat(reads) { port.reads.addLast(4096) }
@@ -174,6 +184,16 @@ class PracticeDuplexCaptureTest {
     running(dispatch, coordinator, CaptureSessionMode.PLAY_AND_RECORD, output)
     dispatch.readers.single().invoke(); dispatch.drain()
     return output.events.filter { it["type"] == "chunk" }.map { it["t"] as Long }
+  }
+
+  @Test fun aReaderThatStaysBehindLeavesNoHole() {
+    for (lost in listOf(false, true)) {
+      val starts = deliveredStarts(32, settleMs = 0, empties = { it < 8 || lost }) {
+        if (it >= 8) 200_000 else 0
+      }
+      val steps = starts.zipWithNext { a, b -> b - a - 4096L * 1_000_000 / 48000 }
+      assertEquals("$lost $steps", if (lost) 1 else 0, steps.count { it > 20_000 })
+    }
   }
 
   @Test fun lateReadsReachDartAsOneUnbrokenRecording() {

@@ -36,8 +36,14 @@ internal class AudioCaptureCoordinator(
   }
   internal interface RecorderPort {
     val sampleRate: Int
+    /** How many samples wait for the reader at most; more is lost. */
+    val bufferFrames: Int get() = sampleRate
     fun start()
     fun read(buffer: ShortArray): Int
+    /** The same; [emptied] gets the samples read so far at a moment when no recorded sound was
+     * waiting. When none is waiting, the reader is not behind. */
+    fun read(buffer: ShortArray, emptied: (Int) -> Unit): Int =
+      read(buffer).also { if (it > 0) emptied(it) }
     fun stop()
     fun release()
     fun route(): String
