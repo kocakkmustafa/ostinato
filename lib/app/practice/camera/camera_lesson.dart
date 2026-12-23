@@ -23,12 +23,16 @@ enum CameraPart {
 /// A camera lesson's part and how long the position is held.
 typedef CameraLesson = ({CameraPart part, int holdSeconds});
 
+/// The course's lesson on a comfortable sitting position: the only one with a
+/// camera hint, and where the old posture pages lead (O2-078).
+const String kSittingLessonId = 'gtr-s1-m01-02';
+
 /// The camera lessons this build runs, by lesson id. The hold time is the
 /// one the lesson's task names.
 const Map<String, CameraLesson> v1CameraLessons = {
   // "Sit with the guitar in view of the camera and hold the position for
   // 60 seconds."
-  'gtr-s1-m01-02': (part: CameraPart.trunkHint, holdSeconds: 60),
+  kSittingLessonId: (part: CameraPart.trunkHint, holdSeconds: 60),
   // "Hold the pick and place the fretting hand on the neck in view of the
   // camera for 30 seconds."
   'gtr-s1-m01-03': (part: CameraPart.mirror, holdSeconds: 30),

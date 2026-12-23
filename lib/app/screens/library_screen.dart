@@ -2,8 +2,6 @@ import '../app_theme.dart';
 
 import 'package:flutter/material.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
-import 'package:motion_account/motion_account.dart'
-    show motionCameraCoachingAvailable;
 
 import '../app_locale.dart';
 import '../design/ostinato_tokens.dart';
@@ -159,34 +157,8 @@ class LibraryScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: OstinatoSpace.smMinus),
-                      // DÜZELTME (2026-08-07): önceki cümle "the microphone
-                      // listens to what you play" diyordu. Bu build'de
-                      // mikrofon GİRİŞİ YOK — `Info.plist`te
-                      // `NSMicrophoneUsageDescription`, manifest'te
-                      // `RECORD_AUDIO` yok, hiçbir kod yolu ses yakalamıyor.
-                      // Kurulum Kontrolü bunu zaten doğru söylüyordu
-                      // (`setup-room-gap-body`); giriş ekranı onu
-                      // yalanlıyordu. Ürünün TEK CÜMLESİ (UI-BRIEF §0)
-                      // mikrofonu içeriyor — o ÜRÜNÜN cümlesi; bu ekran
-                      // BU BUILD'i anlatır.
-                      // DÜZELTME-2 (O-099): "nine upper-body points" ölçüme
-                      // uymuyordu — kamera DÖRT landmark okuyor (iki omuz +
-                      // iki kalça) ve TEK açı ölçüyor. Dokuz, figürün düğüm
-                      // sayısı.
                       Text(
-                        motionCameraCoachingAvailable
-                            ? localized(
-                                context,
-                                'Put your phone where it can see you. The camera '
-                                    'reads your two shoulders and your two hips while '
-                                    'you practise, and measures one thing: how far your '
-                                    'trunk leans. These posture lessons do not use the microphone.',
-                                'Telefonu sizi görebileceği bir yere koyun. '
-                                    'Kamera çalışırken iki omzunuzu ve iki kalçanızı '
-                                    'okur; yalnız gövde eğiminizi ölçer. '
-                                    'Bu duruş dersleri mikrofon kullanmaz.',
-                              )
-                            : uiText(context, V1HomeCopy.homeIntro),
+                        uiText(context, V1HomeCopy.homeIntro),
                         style: hankenText(
                           size: OstinatoType.small,
                           color: OstinatoPalette.of(context).textMuted,
@@ -212,13 +184,7 @@ class LibraryScreen extends StatelessWidget {
                 if (starters.isNotEmpty) ...<Widget>[
                   const SizedBox(height: OstinatoSpace.xlMid),
                   kicker(
-                    motionCameraCoachingAvailable
-                        ? localized(context, "Start here", "Buradan başlayın")
-                        : localized(
-                            context,
-                            "Explore lessons",
-                            "Dersleri incele",
-                          ),
+                    localized(context, "Explore lessons", "Dersleri incele"),
                   ),
                   const SizedBox(height: OstinatoSpace.mdMinus),
                   for (final (Discipline d, Lesson l) in starters) ...<Widget>[
@@ -390,7 +356,7 @@ class _InstrumentCard extends StatelessWidget {
                 children: <Widget>[
                   // Bugün "Guitar/Voice/Piano" (kısa) ama sabit genişlikli
                   // chevron'un yanında Expanded olmadan aynı taşma sınıfı
-                  // bekliyor (bkz. live_screen.dart başlık düzeltmesi).
+                  // bekliyor (başlık taşması düzeltmesi).
                   Expanded(
                     child: Text(
                       catalogName(

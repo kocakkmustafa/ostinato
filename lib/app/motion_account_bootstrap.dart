@@ -578,14 +578,6 @@ AccountConnection bindMotionAccountRuntime(
         salesAvailable: ostinatoPaidFeaturesAvailable,
       ),
     ),
-    requireCameraAccess: (context) => requireMotionCameraAccess(
-      context,
-      account: runtime.account,
-      accountPageBuilder: accountPage,
-      membershipPageBuilder: membershipPage,
-      cameraCoachingAvailable: ostinatoCameraPracticeAvailable,
-      teenPurchasePolicy: ostinatoTeenPurchasePolicy,
-    ),
   );
 }
 

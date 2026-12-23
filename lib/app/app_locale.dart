@@ -129,8 +129,6 @@ const Map<String, String> _turkishCatalogNames = <String, String>{
 
 // Release display copy; the historical reference dataset stays unchanged.
 const Map<String, String> _englishDisciplineBlurbs = <String, String>{
-  'guitar':
-      'Guitar posture references and written lessons. Camera assessment and posture scoring are unavailable. Posture lessons do not use the microphone; the written guitar path has an optional single-note observer.',
   'voice':
       'Voice posture references and written lessons. Camera assessment and posture scoring are unavailable. These posture lessons do not use the microphone.',
   'piano':
@@ -139,7 +137,7 @@ const Map<String, String> _englishDisciplineBlurbs = <String, String>{
 
 const Map<String, String> _turkishDisciplineBlurbs = <String, String>{
   'guitar':
-      'Gitar duruş referansları ve yazılı dersler. Kamera değerlendirmesi ve duruş puanlaması kapalı. Duruş dersleri mikrofon kullanmaz; yazılı gitar yolunda isteğe bağlı tek nota gözlemi vardır.',
+      'Gitar duruş referansları ve yazılı dersler. Bu duruş sayfaları kamera ya da mikrofon kullanmaz.',
   'voice':
       'Şan duruş referansları ve yazılı dersler. Kamera değerlendirmesi ve duruş puanlaması kapalı. Bu duruş dersleri mikrofon kullanmaz.',
   'piano':
@@ -147,8 +145,6 @@ const Map<String, String> _turkishDisciplineBlurbs = <String, String>{
 };
 
 const Map<String, String> _englishCourseGoals = <String, String>{
-  'guitar.foundations':
-      'Set up your space, read the guitar posture references, and learn which eight open chords the notes describe. Camera assessment and posture scoring are unavailable; these posture lessons do not use the microphone.',
   'voice.foundations':
       'Set up your space and read the recorded singing posture references. Camera assessment and posture scoring are unavailable; these posture lessons do not use the microphone.',
   'piano.foundations':
@@ -157,7 +153,7 @@ const Map<String, String> _englishCourseGoals = <String, String>{
 
 const Map<String, String> _turkishCourseGoals = <String, String>{
   'guitar.foundations':
-      'Alanını hazırla, gitar duruş referanslarını oku ve notlarda anlatılan sekiz açık akoru tanı. Kamera değerlendirmesi ve duruş puanlaması kapalı; bu duruş dersleri mikrofon kullanmaz.',
+      'Alanını hazırla, gitar duruş referanslarını oku ve notlarda anlatılan sekiz açık akoru tanı. Bu duruş sayfaları kamera ya da mikrofon kullanmaz.',
   'voice.foundations':
       'Alanını hazırla ve kayıtlı şan duruş referanslarını oku. Kamera değerlendirmesi ve duruş puanlaması kapalı; bu duruş dersleri mikrofon kullanmaz.',
   'piano.foundations':
@@ -174,14 +170,14 @@ String catalogBlurb(BuildContext context, String id, String english) {
   final known = _catalogBlurbSources[id] == english;
   final en = known ? _englishDisciplineBlurbs[id] ?? english : english;
   final tr = known ? _turkishDisciplineBlurbs[id] ?? en : en;
-  return '${localized(context, 'Posture catalogue preview. Live camera practice is closed in this release.', 'Duruş kataloğu ön izlemesi. Bu sürümde canlı kamera pratiği kapalıdır.')} ${localized(context, en, tr)}';
+  return '${localized(context, 'Posture notes to read. Nothing is measured on these pages.', 'Okumak için duruş notları. Bu sayfalarda hiçbir şey ölçülmez.')} ${localized(context, en, tr)}';
 }
 
 String catalogGoal(BuildContext context, String id, String english) {
   final known = _catalogGoalSources[id] == english;
   final en = known ? _englishCourseGoals[id] ?? english : english;
   final tr = known ? _turkishCourseGoals[id] ?? en : en;
-  return '${localized(context, 'Posture catalogue preview. Live camera practice is closed in this release.', 'Duruş kataloğu ön izlemesi. Bu sürümde canlı kamera pratiği kapalıdır.')} ${localized(context, en, tr)}';
+  return '${localized(context, 'Posture notes to read. Nothing is measured on these pages.', 'Okumak için duruş notları. Bu sayfalarda hiçbir şey ölçülmez.')} ${localized(context, en, tr)}';
 }
 
 String catalogSourceClass(BuildContext context, String english) =>
@@ -250,7 +246,7 @@ const _catalogNameSources = <String, String>{
 // Exact source binding prevents stale translated metadata after edits.
 const _catalogBlurbSources = <String, String>{
   "guitar":
-      "Put your phone where it can see you sitting with your guitar. We check your sitting posture against how real teachers sit. These posture lessons do not use microphone input, so every judgement comes from the camera.",
+      "Guitar posture references and written lessons. These posture pages do not use the camera or the microphone.",
   "voice":
       "Put your phone where it can see you from the waist up. We check how you hold yourself against six independent singing teachers. These posture lessons do not use microphone input, so we watch your posture and never listen to your voice.",
   "piano":
@@ -260,7 +256,7 @@ const _catalogBlurbSources = <String, String>{
 // Exact source binding prevents stale translated metadata after edits.
 const _catalogGoalSources = <String, String>{
   "guitar.foundations":
-      "Set up your space, sit the way real guitar teachers sit, and learn which eight open chords this course covers. Your posture is checked live; the chord work is described, not heard — there is no microphone input in these posture lessons.",
+      "Set up your space, read the guitar posture references, and learn which eight open chords the notes describe. These posture pages do not use the camera or the microphone.",
   "voice.foundations":
       "Set up your space and learn to hold yourself the way experienced singing teachers do. Your trunk is checked live while you set up; the reference also covers posture during singing, but this build cannot tell when you start.",
   "piano.foundations":

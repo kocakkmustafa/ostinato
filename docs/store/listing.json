@@ -17,7 +17,7 @@
   "$skeletonClaimWhy": "SkeletonFigurePainter (lib/app/design/widgets.dart) grep'le dogrulandi: live_screen.dart + setup_check_screen.dart + lesson_scored_screen.dart CANLI ekranlarda kullaniliyor, yalniz demo/onboarding'de degil.",
   "$comingSoonClaimWhy": "settings_screen.dart:_liveSentence() library.json'daki status=='live' disiplinlerden SAYIYI TURETIYOR (elle yazilmiyor, O-068 dersi) — bugun 3 (guitar/voice/piano), gate cikisi bunu dogruluyor ('3 canli: guitar/voice/piano'). Kalan 39 calgi sayfasi PRD'nin kendi W1 tanimindaki 'yakinda' durumunda (sahte kurs listelenmez). 2026-12-17 (OST-081): HISTORICAL. In 2.0 only guitar and ear training are open, voice and piano have no entry and no 'coming soon' page (test/v1_store_scope_test.dart); the store text claims nothing about other instruments.",
   "cameraPermissionRationale": {
-    "ios": "In a few lessons the camera works as a mirror, so you can see your hands. In the sitting lesson it can give a hint about how far your upper body leans. Images are processed on this device.",
+    "ios": "In a few lessons the camera works as a mirror, so you can see your hands. In the sitting lesson it can give one hint when your upper body leans away from how you first sat. Images are processed on this device.",
     "$source": "2026-10-21 kaynak uzlaştırması: ios/Runner/Info.plist ve en.lproj/InfoPlist.strings. Kamera pratiği bu sürümde kapalıdır; gelecekteki cihaz üstü izin amacı etkin özellik kabulü değildir. 2026-11-16: iOS'ta açıklama VAR (kamera eklentileri bağlı; bayraklar kapalıyken istenmez), Android'de CAMERA izni YOK (tools:node=remove)."
   },
   "$ageRating": {

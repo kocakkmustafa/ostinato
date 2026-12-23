@@ -267,14 +267,6 @@ class LessonDemoScreenRoute extends StatelessWidget {
                   color: OstinatoPalette.of(context).controlSurface,
                   borderRadius: BorderRadius.circular(OstinatoRadius.lg),
                 ),
-                // PLACEHOLDER(data): yalnız statik kayıtlı referans aralığı.
-                // Kamera kapalıdır; kullanıcıya ait ölçüm veya imleyici yoktur.
-                // unblocked by: motion_core'daki StandardJoints.leftElbow/
-                // rightElbow CameraPostureAdapter'a bağlanıp gerçek zamanlı
-                // bir açı üretilince (canlı kamera pratiği
-                // `ostinatoCameraPracticeAvailable` şimdilik kapalı).
-                // closedPaths: none-known
-                // user-surface: demo-live-gap-note
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
@@ -288,8 +280,8 @@ class LessonDemoScreenRoute extends StatelessWidget {
                       child: Text(
                         localized(
                           context,
-                          'Camera assessment is disabled in this release. No live trunk or elbow angle is measured or displayed here. The range above comes from recorded references.',
-                          'Bu sürümde kamera değerlendirmesi kapalıdır. Burada canlı gövde veya dirsek açısı ölçülmez ve gösterilmez. Yukarıdaki aralık kayıtlı referanslardan gelir.',
+                          'No trunk or elbow angle of yours is measured or shown here. The range above comes from recorded references.',
+                          'Burada gövde ya da dirsek açın ölçülmez ve gösterilmez. Yukarıdaki aralık kayıtlı referanslardan gelir.',
                         ),
                         key: const Key('demo-live-gap-note'),
                         style: hankenText(

@@ -11,7 +11,7 @@ import 'screens/review_screen.dart' show SessionSummary;
 /// bu kararı VERMEDİ, görünür tuttu; karar bu dosyanın kendisi).
 ///
 /// KULLANICI ÜRETİMİ — tek yazma yeri. Her pratik oturumunun SONUCU
-/// (`SessionSummary`nin özeti; ham açı-örnekleri = `history` DEĞİL, bkz.
+/// (`SessionSummary`nin özeti; ham açı örneği taşımaz, bkz.
 /// [PersistedSession.fromSummary]) `sessions.jsonl`e satır olarak eklenir.
 /// Şema `v` alanı taşır — ileride değişirse eski satırlar hâlâ okunabilir
 /// kalmalı ya da adıyla reddedilmeli, sessizce çökmemeli (`H-21` dersi).
@@ -46,7 +46,7 @@ class PersistedSession {
   final int sampleCount;
   final int outCount;
 
-  /// `history` (ham açı-örnekleri) BİLEREK taşınmaz — saklanan şey
+  /// Ham açı-örnekleri BİLEREK taşınmaz — saklanan şey
   /// oturumun ÖZETİ, kare-kare hareketi değil. Bu bir eksiklik değil bir
   /// kapsam kararı (D14'ün kendisi): "basit geçmiş listesi yeter."
   factory PersistedSession.fromSummary({
@@ -183,6 +183,12 @@ class SessionStore {
     return null;
   });
 
+  /// O2-078: "Reset lesson progress" removes the summaries of this account.
+  Future<void> reset() => _operations.run((directory) async {
+    final f = File('${directory.path}/sessions.jsonl');
+    if (await f.exists()) await f.delete();
+  }, writing: true);
+
   static PersistedSession? _parseLine(List<int> bytes, int start, int end) {
     if (start >= end) return null;
     final String line;
@@ -194,27 +200,4 @@ class SessionStore {
     if (line.trim().isEmpty) return null;
     return PersistedSession.tryParse(line);
   }
-}
-
-/// D14 (2026-08-16, O-153): ÖNCE önceki kaydı OKU, SONRA bugünküyü YAZ —
-/// sıra kasıtlı, aksi hâlde "önceki oturum" bugünküyle YARIŞIR. Yazma
-/// kasıtlı unawaited; dönen Future yazmayı beklemez.
-///
-/// Okuma başarısız olsa bile bugünkü kayıt YAZILIR: önceki kartın
-/// gösterilememesi, bu oturumun geçmişe eklenmemesinin sebebi olamaz. Okuma
-/// hatası yazma başlatıldıktan sonra yeniden fırlatılır; Review'un
-/// `FutureBuilder`ı yalnız geçmiş kartını çizmez.
-Future<PersistedSession?> readPreviousThenSave(
-  SessionStore store,
-  PersistedSession current,
-) async {
-  final PersistedSession? previous;
-  try {
-    previous = await store.lastSession();
-  } catch (_) {
-    store.save(current).ignore();
-    rethrow;
-  }
-  store.save(current).ignore();
-  return previous;
 }

@@ -21,12 +21,11 @@ abstract final class SettingsCopy {
     'Ders içeriği uzman incelemesi bekliyor.',
   );
 
-  /// Settings → About this build, after the live-instrument sentence
-  /// ({v0}); followed by [DeviceAccuracyCopy.note]. Carries
+  /// Settings → About this build; followed by [DeviceAccuracyCopy.note]. Carries
   /// [expertReviewPending] word for word (test-bound, 14 languages).
   static const UiCopy aboutPosture = (
-    '{v0} Lesson content is awaiting expert review. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
-    '{v0} Ders içeriği uzman incelemesi bekliyor. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanızın altı okunmaz.',
+    'Lesson content is awaiting expert review. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.',
+    'Ders içeriği uzman incelemesi bekliyor. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz.',
   );
 
   /// OST-131 — Settings → reset lesson progress (card, confirm dialog,
@@ -38,8 +37,13 @@ abstract final class SettingsCopy {
   );
 
   static const UiCopy progressResetBody = (
-    'Removes your lesson progress, self-checks and passed test parts from this device. This cannot be undone. Your account is not affected.',
-    'Ders ilerlemeni, öz denetimlerini ve geçtiğin test bölümlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.',
+    'Removes your lesson progress, self-checks, passed test parts and the camera summaries of the sitting lesson from this device. This cannot be undone. Your account is not affected.',
+    'Ders ilerlemeni, öz-kontrollerini, geçtiğin test bölümlerini ve oturuş dersinin kamera özetlerini bu cihazdan siler. Bu işlem geri alınamaz. Hesabın etkilenmez.',
+  );
+
+  static const UiCopy cameraBody = (
+    'The camera is optional and opens only when you start it in a guitar lesson. The image is processed on this device. After the sitting lesson a short summary is saved on this phone and is not synced: the date, the length and counts of the readings. “Reset lesson progress” removes these summaries.',
+    'Kamera isteğe bağlıdır; yalnız bir gitar dersinde sen başlatınca açılır. Görüntü bu cihazda işlenir. Oturuş dersinden sonra kısa bir özet bu telefona kaydedilir ve eşitlenmez: tarihi, süresi ve okuma sayıları. “Ders ilerlemesini sıfırla” bu özetleri siler.',
   );
 
   static const UiCopy progressResetConfirm = (
@@ -118,6 +122,7 @@ abstract final class SettingsCopy {
   static const List<UiCopy> progressCopy = [
     progressResetTitle,
     progressResetBody,
+    cameraBody,
     progressResetConfirm,
     progressResetCancel,
     progressResetDone,

@@ -79,7 +79,6 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
   bool _frameSinceTick = false;
   int _sampleCount = 0;
   int _outCount = 0;
-  final List<double> _hist = <double>[];
 
   @override
   void initState() {
@@ -119,8 +118,6 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
       if (s is Measuring && !_rule.moving) {
         _sampleCount++;
         if (!s.inBand) _outCount++;
-        _hist.add(s.trunkTiltDeg);
-        if (_hist.length > 240) _hist.removeAt(0);
       }
       setState(() {
         _state = s;
@@ -154,8 +151,6 @@ class _CameraHoldScreenState extends State<CameraHoldScreen> {
           elapsedSeconds: widget.holdSeconds,
           sampleCount: _sampleCount,
           outCount: _outCount,
-          history: List<double>.of(_hist),
-          ownReference: true,
         ),
       );
     }

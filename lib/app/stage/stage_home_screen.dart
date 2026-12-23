@@ -127,7 +127,6 @@ class StageHomeScreen extends StatefulWidget {
     this.accountOpener,
     this.ghostStore,
     this.ghostStoreFactory,
-    this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.mirrorCamera,
     this.openLibraryOnStart = false,
   });
@@ -137,8 +136,7 @@ class StageHomeScreen extends StatefulWidget {
   final bool openLibraryOnStart;
 
   /// O2-064: the practice screen's camera mirror card, the same one as in
-  /// plain practice (release flag). Tests inject the camera.
-  final bool cameraLessonsOpen;
+  /// plain practice. Tests inject the camera.
   final MirrorCameraFactory? mirrorCamera;
 
   // OST-UX-05g: the local store of the Ghost (Help). Null store = the
@@ -1433,7 +1431,6 @@ class _StageHomeScreenState extends State<StageHomeScreen>
         checksFactory: widget.checksFactory,
         setupStore: widget.setupStore,
         paidFeaturesAvailable: widget.paidFeaturesAvailable,
-        cameraLessonsOpen: widget.cameraLessonsOpen,
         onSessionFinished: (e) => _recordWeekly(
           e,
           e.course == 'ear' ? PracticeCourse.ear : PracticeCourse.guitar,
@@ -1807,7 +1804,6 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 lesson: data.lesson.lesson,
                 progress: _progress!,
                 stageMode: true,
-                cameraLessonsOpen: widget.cameraLessonsOpen,
                 mirrorCamera: widget.mirrorCamera,
                 // OST-UX-05g2: the chosen help level shapes the line and
                 // beat; ear/rhythm-only lessons never enter the Ghost.

@@ -39,9 +39,9 @@ String _fingerprint(String source) {
 // Keep the source fingerprints unchanged: this is not a rewrite of the dataset
 // or permission to reuse an old override after its source changes.
 const _referenceOnlyReason =
-    'Recorded teacher references only; camera assessment is disabled in this release. The band shows a static elbow and forearm range. Your own elbow angle is not shown; this page does not measure your body or assess your posture.';
+    'Recorded teacher references only. The band shows a static elbow and forearm range. Your own elbow angle is not shown; this page does not measure your body or assess your posture.';
 const _referenceOnlyReading =
-    'These historical reference notes remain available to read. They do not provide a personal measurement or score, and they do not promise camera assessment.';
+    'These historical reference notes remain available to read. They do not provide a personal measurement or score.';
 const Map<String, String> _referenceOnlyEnglishCopy = <String, String>{
   'guitar.foundations.arms.demoOnlyReason': _referenceOnlyReason,
   'guitar.foundations.arms.ifItStaysBlocked': _referenceOnlyReading,
@@ -147,13 +147,13 @@ const Map<String, String> _turkishCopy = <String, String>{
   'guitar.foundations.chords_beyond_eight.lockedReason':
       'Bu kurs sekiz açık akor öğretir; motor artık diğerlerini adlarıyla reddeder. Önceden çalınan Si bemol, 29 pencerenin 28’inde güvenle Re minör diye raporlanıyordu; çünkü motor yalnız sekiz akor arasından seçim yapıyordu. Artık alıştırma dışındaki akorları da değerlendirir ve dersin kapsamı dışındaki kazananı reddeder. Diğer akorlardaki doğruluğu ölçmeden o derslerde puan veremeyiz.',
   'guitar.foundations.arms.demoOnlyReason':
-      'Yalnız kayıtlı eğitmen referansları; bu sürümde kamera değerlendirmesi kapalıdır. Bant, dirsek ve önkol için statik referans aralığını gösterir. Kendi dirsek açınız gösterilmez; bu sayfa vücudunuzu ölçmez veya duruşunuzu değerlendirmez.',
+      'Yalnız kayıtlı eğitmen referansları. Bant, dirsek ve önkol için sabit referans aralığını gösterir. Kendi dirsek açın gösterilmez; bu sayfa vücudunu ölçmez ve duruşunu değerlendirmez.',
   'guitar.foundations.arms.blockedBy':
       'Referanstaki eğitmenlerin dirsek ve önkol açıları 39–105° arasında yayılır. Bu aralıktan türetilen tolerans neredeyse hiçbir şeyi hata saymaz; daha dar bir tolerans ise normal stil farkını hata sayar.',
   'guitar.foundations.arms.unblockedBy':
       'Bu eklem zincirinde stil ile hatayı ayıran bir ölçüm gerekir. Örneğin kayıtlar eğitim amacıyla etiketlenirse uyum farklı amaçlar arasında değil, aynı amaç içinde hesaplanabilir.',
   'guitar.foundations.arms.ifItStaysBlocked':
-      'Bu tarihsel referans notlarını okuyabilirsiniz. Notlar kişisel ölçüm veya puan sunmaz; kamera değerlendirmesi vaadi taşımaz.',
+      'Bu tarihsel referans notlarını okuyabilirsin. Notlar kişisel ölçüm ya da puan sunmaz.',
   'guitar.foundations.foot_support.unblockedBy':
       'Bacakları gerçekten kadraja alan görüntülerden yeni bir duruş referansı gerekir. Bugünkü referans belden yukarı gitar eğitim çekimlerinden oluşur; mevcut veriden çıkarılacak bir eşik yetmez.',
   'guitar.foundations.open_chords.unblockedBy':
@@ -190,13 +190,13 @@ const Map<String, String> _turkishCopy = <String, String>{
   'voice.foundations.knees_and_chin.lockedReason':
       'Şan eğitmenlerinin sık adlandırdığı kilitli diz ve kalkık çeneyi göremiyoruz. Belden yukarı eğitim görüntülerinden oluşturulan referansta baş noktası yoktur; dizler de çoğunlukla kadraj dışındadır. Bu nedenle çenenin neye göre kalktığı veya dizin kilitlenip kilitlenmediği bilinmez. Yeni bir eşik değil, bu noktaları içeren yeni görüntüler gerekir.',
   'voice.foundations.arms.demoOnlyReason':
-      'Yalnız kayıtlı eğitmen referansları; bu sürümde kamera değerlendirmesi kapalıdır. Bant, dirsek ve önkol için statik referans aralığını gösterir. Kendi dirsek açınız gösterilmez; bu sayfa vücudunuzu ölçmez veya duruşunuzu değerlendirmez.',
+      'Yalnız kayıtlı eğitmen referansları. Bant, dirsek ve önkol için sabit referans aralığını gösterir. Kendi dirsek açın gösterilmez; bu sayfa vücudunu ölçmez ve duruşunu değerlendirmez.',
   'voice.foundations.arms.blockedBy':
       'Referanstaki eğitmenlerin dirsek ve önkol açıları 43–88° arasında yayılır. Bu aralıktan türetilen tolerans neredeyse hiçbir şeyi hata saymaz; daha dar bir tolerans normal stil farkını hata sayar.',
   'voice.foundations.arms.unblockedBy':
       'Bu eklem zincirinde stil ile hatayı ayıran bir ölçüm gerekir. Örneğin kayıtlar eğitim amacıyla etiketlenirse uyum farklı amaçlar arasında değil, aynı amaç içinde hesaplanabilir.',
   'voice.foundations.arms.ifItStaysBlocked':
-      'Bu tarihsel referans notlarını okuyabilirsiniz. Notlar kişisel ölçüm veya puan sunmaz; kamera değerlendirmesi vaadi taşımaz.',
+      'Bu tarihsel referans notlarını okuyabilirsin. Notlar kişisel ölçüm ya da puan sunmaz.',
   'voice.foundations.sustained_note.unblockedBy':
       'Bilinen perdeli bir gerçek şan kaydının çello kayıtlarıyla aynı yöntemle ölçülmesi gerekir. Motor tamamdır ve çellodaki hatası bilinir; eksik olan şan ölçümüdür. Ayrıca bu duruş derslerinde mikrofon girişi yoktur; ölçüm doğrulanmamıştır ve sesinizi dinleme yolu bulunmaz.',
   'voice.foundations.vibrato.unblockedBy':
@@ -231,13 +231,13 @@ const Map<String, String> _turkishCopy = <String, String>{
   'piano.foundations.hands_and_wrists.lockedReason':
       'Poz modeli bilekleri ve kaba işaret, serçe ve başparmak noktalarını içerir; parmak eklemlerini çözmez. Ostinato’da bu noktalardan kurulmuş canlı bir el biçimi ölçümü ve iyi bileğe ilişkin eğitmen referansı yoktur. Uygun ölçüm ve referans doğrulanana kadar bilek çökmesi, düz parmaklar ve el biçimi değerlendirilemez.',
   'piano.foundations.arms.demoOnlyReason':
-      'Yalnız kayıtlı eğitmen referansları; bu sürümde kamera değerlendirmesi kapalıdır. Bant, dirsek ve önkol için statik referans aralığını gösterir. Kendi dirsek açınız gösterilmez; bu sayfa vücudunuzu ölçmez veya duruşunuzu değerlendirmez.',
+      'Yalnız kayıtlı eğitmen referansları. Bant, dirsek ve önkol için sabit referans aralığını gösterir. Kendi dirsek açın gösterilmez; bu sayfa vücudunu ölçmez ve duruşunu değerlendirmez.',
   'piano.foundations.arms.blockedBy':
       'Referanstaki eğitmenlerin dirsek ve önkol açıları 20–77° arasında yayılır. Bu aralıktan türetilen tolerans neredeyse hiçbir şeyi hata saymaz; daha dar bir tolerans normal stil farkını hata sayar.',
   'piano.foundations.arms.unblockedBy':
       'Bu eklem zincirinde stil ile hatayı ayıran bir ölçüm gerekir. Örneğin kayıtlar eğitim amacıyla etiketlenirse uyum farklı amaçlar arasında değil, aynı amaç içinde hesaplanabilir.',
   'piano.foundations.arms.ifItStaysBlocked':
-      'Bu tarihsel referans notlarını okuyabilirsiniz. Notlar kişisel ölçüm veya puan sunmaz; kamera değerlendirmesi vaadi taşımaz.',
+      'Bu tarihsel referans notlarını okuyabilirsin. Notlar kişisel ölçüm ya da puan sunmaz.',
   'piano.foundations.five_finger.unblockedBy':
       'Ritimden ne kadar sapmanın hata olduğunu belirleyen eğitmen verisi ve motorun eşitsiz yanlılığının düzeltilmesi gerekir (tam zamanlı notayı 8,3 ms erken okur). İkisi de ölçüm işidir, bizim görüşümüzle seçilecek sayı değildir. Ayrıca bu duruş derslerinde mikrofon girişi yoktur; ölçüm doğrulanmamıştır ve çalmanızı dinleme yolu bulunmaz.',
   'piano.foundations.shoulder_tension.unblockedBy':

@@ -32,6 +32,7 @@ import '../practice/setup/mic_health_copy.dart';
 import '../practice/setup/mic_health_screen.dart';
 import '../practice/own_recording/own_recording_preference.dart';
 import '../device_accuracy_copy.dart';
+import '../session_store.dart';
 import '../sync/account_progress.dart';
 import '../sync/progress_sync_copy.dart';
 import '../ui_copy.dart';
@@ -54,28 +55,6 @@ import 'v1_home_copy.dart';
 // source-only: ekranda çocuk rejimine dair kullanıcı cümlesi YOK ve
 // olmamalı — olmayan bir rejimi anlatmak onu varmış gibi gösterirdi.
 // closedPaths: none-known
-/// Canlı çalgı cümlesi — SAYI ve ADLAR `library.json`dan TÜRER.
-/// Elle yazılmış bir "üç çalgı" cümlesi, dördüncüsü eklendiği gün sessizce
-/// yanlış olur ve hiçbir test kırılmaz (O-068).
-String _liveSentence(BuildContext context) {
-  final live = ContentRepositoryScope.of(context).repo.disciplines
-      .where((discipline) => discipline.status == 'live')
-      .toList();
-  final names = live
-      .map(
-        (discipline) =>
-            catalogName(context, discipline.id, discipline.displayName),
-      )
-      .join(', ');
-  return localized(
-    context,
-    "{v0} instrument previews in the posture catalogue: {v1}. Live camera practice is closed in this release.",
-    "Duruş kataloğunda {v0} çalgı ön izlemesi: {v1}. Bu sürümde canlı kamera pratiği kapalıdır.",
-    values: {"v0": live.length, "v1": names},
-    pluralCount: live.length,
-  );
-}
-
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({
     super.key,
@@ -207,55 +186,12 @@ class SettingsScreen extends StatelessWidget {
                   const SizedBox(height: OstinatoSpace.mdPlus),
                 ],
               ],
-              // DÜZELTME (2026-08-07): tek kart "Camera and microphone"
-              // deyip "the microphone reads level and pitch" diyordu — bu
-              // build'de mikrofon giriş yolu YOK (`NSMicrophoneUsageDescription`
-              // ve `RECORD_AUDIO` ikisi de yok, tek bir yakalama çağrısı da
-              // yok). "Neither stream is uploaded" cümlesi VAR OLMAYAN bir
-              // akış için güvence veriyordu; var olmayan bir riski güvenceye
-              // almak, riski var gibi göstermenin sessiz hâli.
-              //
-              // İKİYE AYRILDI: yokluk, var olanın kartındaki bir yan cümle
-              // değil KENDİ kartıdır (dürüst hâller birinci sınıf ekran).
-              // Yan cümle hâlinde `validate_surface_honesty.py` de onu
-              // göremiyordu — başlık "mikrofon" diyor, gerekçe gövdedeydi.
+              // O2-078: what the camera does and what it leaves behind, each
+              // checked against the code: it opens on a tap in a lesson; only
+              // `sessions.jsonl` is written; the reset below removes it.
               _SettingsCard(
                 title: localized(context, 'Camera', 'Kamera'),
-                // DÜZELTME (2026-08-07, O-054 — yayın envanteri): önceki
-                // cümle "only the body angles we measure are kept" diyordu.
-                // Ölçüldü: `lib/` içinde TEK dosya yazımı karşılama
-                // işaretidir; HİÇBİR ölçüm saklanmıyor. Sonuç DOĞRUYDU
-                // (video cihazdan çıkmıyor), GEREKÇE uydurmaydı — ve doğru
-                // sonucu yanlış gerekçeyle söylemek en zor yakalanan hata,
-                // çünkü kimse sonucu sorgulamıyor. Üstelik cümle bir
-                // gizlilik İMTİYAZI kılığındaydı ("yalnız şunu tutuyoruz"),
-                // yani kullanıcıya cihazında bir KAYIT olduğunu düşündürüyordu.
-                // DÜZELTME-2 (O-099, 2026-08-12): 08-07'de bu cümlenin
-                // SAKLAMA iddiası düzeltildi, ama yanındaki SAYI kaldı —
-                // "nine upper-body points". Ölçüldü: canlı zincir
-                // `specs:[trunkTilt]` = TEK açı, `required:LmRegion.torso`
-                // = DÖRT landmark. Dokuz, `SkeletonFigurePainter`ın düğüm
-                // sayısıydı: sayı gerçek, BİRİMİ yanlış. Aynı kartta iki
-                // tur — bir iddiayı düzeltirken YANINDAKİNE bakılmamış.
-                // D14 (2026-08-16, O-153): "nothing is stored"/"no history
-                // here" DÜZELTİLDİ — artık bir özet-geçmiş var (Review
-                // ekranı gösterir). Ham açı hâlâ saklanmıyor (korundu, doğru
-                // kaldı); "silecek bir şey yok" yerine GERÇEK silme yolu
-                // adıyla yazıldı (uygulamayı kaldırmak) — var olmayan bir
-                // "sil" DÜĞMESİ İCAT EDİLMEDİ, iOS'un kendi mekanizması
-                // anlatıldı.
-                body: localized(
-                  context,
-                  'Live camera posture practice is closed in this release. '
-                      'The guitar course works without a camera and keeps your '
-                      'lesson progress and self-checks on this device. Existing '
-                      'posture-session summaries also remain local. Uninstalling '
-                      'the app removes its local records.',
-                  'Bu sürümde canlı kamera duruş pratiği kapalıdır. Gitar kursu '
-                      'kamera olmadan çalışır; ders ilerlemeniz ve öz denetimleriniz '
-                      'bu cihazda kalır. Önceki duruş seansı özetleri de yereldir. '
-                      'Uygulamayı kaldırmak yerel kayıtlarını siler.',
-                ),
+                body: uiText(context, SettingsCopy.cameraBody),
               ),
               const SizedBox(height: OstinatoSpace.mdPlus),
               _SettingsCard(
@@ -301,40 +237,14 @@ class SettingsScreen extends StatelessWidget {
               ProgressResetSettingCard(resetProgress: resetProgress),
               const SizedBox(height: OstinatoSpace.mdPlus),
               _SettingsCard(
-                title: localized(context, 'Sharing', 'Paylaşım'),
-                body: localized(
-                  context,
-                  'Raw video is never stored on this device. It never leaves '
-                      'this device. There is no setting that changes that.',
-                  'Ham video bu cihazda saklanmaz ve cihazdan çıkmaz. '
-                      'Bunu değiştiren bir ayar yoktur.',
-                ),
-              ),
-              const SizedBox(height: OstinatoSpace.mdPlus),
-              _SettingsCard(
                 title: localized(
                   context,
                   'About this build',
                   'Bu sürüm hakkında',
                 ),
-                // DÜZELTME (koordinatör, 2026-08-07, M-F-186): "yet"
-                // çıkarıldı — bir zaman taahhüdüydü, üstelik bu cümlenin
-                // gerekçesi bile yoktu (en çıplak örnek). Kalan cümle
-                // bugünün OLGUSUNU söylüyor.
-                // TÜRETİLDİ (O-068, JabLab J-151): burada "Three instruments
-                // are live: guitar, voice, piano" ELLE yazılıydı. Aynı sayıyı
-                // karşılama ekranında `library.json`dan TÜRETMİŞTİM (O-039) ve
-                // BU yüzeyi taramamıştım — *bir kusuru bulduğun yüzeyde
-                // düzeltmek, onu ürünün geri kalanında düzeltmek değildir.*
-                // Dördüncü çalgı canlıya geçtiği gün burası sessizce "Three"
-                // demeye devam ederdi.
                 body: joinSentences(
                   context,
-                  uiText(
-                    context,
-                    SettingsCopy.aboutPosture,
-                    values: {"v0": _liveSentence(context)},
-                  ),
+                  uiText(context, SettingsCopy.aboutPosture),
                   uiText(context, DeviceAccuracyCopy.note),
                 ),
               ),
@@ -594,6 +504,11 @@ class ProgressResetSettingCard extends StatelessWidget {
     ).reset(everywhere: everywhere);
     // OST-080: the local ear weak-point record goes with the progress.
     await EarWeakPointsStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).reset();
+    // O2-078: the summaries of the sitting lesson's camera part.
+    await SessionStore(
       accountUserId: accountUserId,
       directoryProvider: directoryProvider,
     ).reset();

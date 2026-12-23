@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../account_connection.dart';
 import '../../content.dart';
 import '../../design/app_scope.dart';
-import '../../design/ostinato_theme.dart' show InstrumentHues;
 import '../../screens/review_screen.dart';
 import '../../session_store.dart';
 
@@ -14,8 +13,8 @@ SessionStore _defaultStore(String? accountUserId) =>
     SessionStore(accountUserId: accountUserId);
 
 /// Reads the last record, then writes [current]. Only a previous record of
-/// the SAME lesson is returned (another lesson's or the live screen's record
-/// is not "previous" here). A failed write does not stop the review: it is
+/// the SAME lesson is returned (another lesson's record is not "previous"
+/// here). A failed write does not stop the review: it is
 /// reported through [FlutterError.reportError]; a failed read still surfaces
 /// to the review's error line.
 Future<PersistedSession?> _readThenSave(
@@ -84,13 +83,12 @@ void finishCameraLesson(
   final NavigatorState navigator = Navigator.of(context);
   navigator.pushReplacement(
     MaterialPageRoute<void>(
-      builder: (_) => ReviewScreenRoute.v1(
+      builder: (_) => ReviewScreenRoute(
         disciplineId: disciplineId,
         disciplineName: guitar?.displayName ?? 'Guitar',
         instrumentGap: guitar?.instrumentSpecificGap ?? '',
         lessonId: lessonId,
         lessonName: title,
-        hue: InstrumentHues.of(disciplineId),
         summary: summary,
         previousSession: previous,
         onDone: () => navigator.pop(),

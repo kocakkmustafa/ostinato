@@ -345,7 +345,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         builder: (_) => PracticeLoopScreen(
           lesson: widget.lesson.forSection(part),
           progress: capture,
-          cameraLessonsOpen: false,
+          mirrorCard: false,
           // O2-144: a measured run, by the same rule as one in a lesson.
           onSessionFinished: (e) => goal
               .recordPracticeSession(
