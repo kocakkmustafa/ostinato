@@ -41,6 +41,42 @@ class CaptureClockTest {
     }
   }
 
+  /** Reads as they were measured: how late each one returned, and how many samples waited after it.
+   * [lostUs] of sound is lost in front of read [lostAt]. */
+  private fun measuredSteps(reads: List<Pair<Int, Int>>, lostAt: Int = 0, lostUs: Long = 0): List<Long> {
+    val clock = CaptureClock(rate, 0)
+    return steps(reads.mapIndexed { i, (late, waiting) ->
+      val returned = 1_000_000 + us((i + 1L) * block) + late + if (i >= lostAt) lostUs else 0L
+      val start = clock.startUs(block, returned)!!
+      // The next read starts at once; it finds the buffer empty when less than one block waits.
+      if (waiting < block) clock.emptyAt(maxOf(0, waiting), returned)
+      i to start
+    })
+  }
+
+  @Test fun theTwoMeasuredPracticesThatEndedByThemselvesHaveNoHole() {
+    for (reads in listOf(START_4, START_5)) {
+      val steps = measuredSteps(reads)
+      assertEquals(31, steps.size)
+      assertTrue("$steps", steps.all { abs(it) <= 2_000 })
+    }
+  }
+
+  /** The same two runs, and sound is really lost before, in and after the late reads. Right after
+   * them the loss can show in two steps, because very late reads are still in the window. */
+  @Test fun aRealLossBesideLateReadsIsStillFound() {
+    val calm = List(30) { (it % 4) * 3_000 to 500 }
+    for (reads in listOf(START_4, START_5)) for (lostAt in listOf(14, 22, 26, 31, 34)) {
+      val steps = measuredSteps(reads + calm, lostAt, 85_000)
+      val holes = steps.withIndex().filter { abs(it.value) > 20_000 }
+      assertTrue("$lostAt $holes", holes.size in 1..2)
+      // At the end the recording lies as much later as sound was lost.
+      val moved = steps.sum() - measuredSteps(reads + calm).sum()
+      assertEquals("$lostAt $holes", 85_000.0, moved.toDouble(), 2_000.0)
+      assertTrue("$lostAt $holes", holes.all { it.index in lostAt - 1..lostAt + 26 })
+    }
+  }
+
   /** One block in 300 ms: the buffer runs over and is never found empty. */
   @Test fun aReaderTooFarBehindHasLostSound() {
     val late = List(70) { maxOf(0, it - 14) * 215_000L }
@@ -151,8 +187,25 @@ class CaptureClockTest {
   }
 
   private companion object {
-    /** Two practice runs on a busy emulator, 2026-12-23, that ended by themselves: lateness of the
-     * last reads, ms. The buffer held one second, so nothing was lost in it. */
+    /** Practice on a calm emulator, 2026-12-23, start 4 and start 5: the last 32 reads up to the one
+     * where practice ended by itself. Lateness in µs to samples still waiting. */
+    val START_4 = listOf(
+      10296 to 577, 4619 to 344, 27476 to 804, 8226 to 542, 7771 to 532, 44057 to 1572, 9265 to 520,
+      3326 to 313, 3032 to 306, 8149 to 542, 65945 to 2777, 0 to 42, 7974 to 533, 7740 to 531,
+      21903 to 1159, 60712 to 2310, 12536 to 755, 6562 to -50, 14183 to 840, 7955 to 540,
+      130731 to 5350, 157612 to 7388, 189066 to 9197, 140841 to 6292, 115861 to 4694, 53225 to 2715,
+      123567 to 6038, 71438 to 3587, 99434 to 3545, 88760 to 4142, 97004 to 4815, 37788 to 1807
+    )
+    val START_5 = listOf(
+      23759 to 1453, 2145 to 407, 0 to 373, 29078 to 1159, 30308 to 231, 32100 to 1866,
+      17847 to 1282, 7170 to 498, 15974 to 1049, 25014 to 1422, 856 to 421, 15509 to 1061,
+      42571 to 1924, 51273 to 1255, 36357 to 2168, 35567 to 1962, 18827 to 1040, 11020 to 861,
+      22025 to 664, 24363 to 1524, 54125 to 756, 420452 to 20392, 360339 to 17597, 373776 to 18403,
+      318054 to 15714, 260378 to 12959, 312369 to 15331, 357565 to 17593, 320500 to 15840,
+      270057 to 13294, 254249 to 12614, 216136 to 10512
+    )
+    /** The late reads of the same two runs, ms; the last numbers of each, down to the end of the
+     * backlog, are made up. The buffer held one second, so nothing was lost in it. */
     val BEHIND_A = listOf(
       130, 157, 189, 140, 114, 51, 120, 67, 96, 82, 89, 29, 207, 180, 150, 120, 90, 60, 30)
     val BEHIND_B = listOf(54, 420, 360, 371, 315, 256, 307, 351, 314, 262, 245, 206, 172, 140, 100, 60)
