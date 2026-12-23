@@ -120,7 +120,7 @@ Source: `core:motion_account_page.dart:755-790` (dialog), `core:motion_account_l
 
 **TR.** Yula Lab hesapları 13 yaş ve üzeri içindir. Kayıtta 13 yaşından küçük bir yaş bildirilirse hesap açılmaz; uygulama o cihazda bir işaret tutar, bu yüzden aynı cihazda başka bir yaş girmek kaydı yeniden açmaz.
 
-Source: `core:motion_age_policy.dart:7-8,114` (`minimumAge = 13`), `lib/app/age_gate_store.dart:7-9,40-43` (marker `ostinato.age_gate.v1.json`), `lib/app/motion_account_bootstrap.dart:236-249` (under-13 stays the permanent block while `ostinatoParentalConsentEnabled` is false, `lib/app/ostinato_release_policy.dart:118`). Not written on purpose: the rules for ages between 13 and a country's consent age.
+Source: `core:motion_age_policy.dart:7-8,114` (`minimumAge = 13`), `lib/app/age_gate_store.dart:7-9,40-43` (marker `ostinato.age_gate.v1.json`), `lib/app/motion_account_bootstrap.dart:236-249` (under-13 stays the permanent block while `ostinatoParentalConsentEnabled` is false, `lib/app/ostinato_release_policy.dart`). Not written on purpose: the rules for ages between 13 and a country's consent age.
 
 ## 15. Where is my progress kept? What happens on a new phone? Does it work offline?
 
@@ -136,7 +136,7 @@ Source: `V1HomeCopy.progressBody` in `lib/app/screens/v1_home_copy.dart` (saved 
 
 **TR.** Akort aleti ana ekrandaki ücretsiz bir araçtır. Gitar, bas ve ukulele ayarları vardır ve mikrofonla dinler: Otomatik modda açık bir teli çalarsın ve hangisi olduğunu tahmin eder, Elle modda teli sen seçersin, Kromatik modda herhangi bir sesin en yakın notasını gösterir.
 
-Source: `lib/app/screens/library_screen.dart:219-225` (entry), `lib/app/tuner/tuner_copy.dart:6` (title "Tuner"/"Akort"), `lib/app/tuner/tuner_screen.dart:49`, modes `lib/app/tuner/tuner_copy.dart:7-9,27-40`. The "listen, try, fix" repeat loop and the ghost screen are closed (`lib/app/ostinato_release_policy.dart:46`, `:60`) and are not described.
+Source: `lib/app/screens/library_screen.dart:219-225` (entry), `lib/app/tuner/tuner_copy.dart:6` (title "Tuner"/"Akort"), `lib/app/tuner/tuner_screen.dart:49`, modes `lib/app/tuner/tuner_copy.dart:7-9,27-40`. The "listen, try, fix" repeat loop is closed (`ostinatoListenTryFixRepeatOpen` in `lib/app/ostinato_release_policy.dart`) and is not described.
 
 ## 17. How do I reach support or report a problem?
 
