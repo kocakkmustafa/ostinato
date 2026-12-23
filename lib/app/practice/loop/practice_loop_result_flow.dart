@@ -136,6 +136,7 @@ class PracticeResultFlow {
           ladder: ladder,
           fix: fix,
           stage: screen.stageMode,
+          wayBack: screen.wayBack,
         ),
       ),
     );

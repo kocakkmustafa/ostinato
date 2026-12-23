@@ -221,7 +221,7 @@ void main() {
     }
   });
 
-  testWidgets('a failed answered part names its lesson; tapping opens it', (
+  testWidgets('a missed part names its lesson; tapping opens it', (
     tester,
   ) async {
     _tall(tester);
@@ -230,7 +230,10 @@ void main() {
     final failed = parts.indexWhere((p) => p.kind == V1SectionKind.drill);
     final clap = parts.indexWhere((p) => p.kind == V1SectionKind.clap);
     final passed = parts.lastIndexWhere((p) => p.kind == V1SectionKind.drill);
-    final catalog = _catalog([...parts[failed].goBack, 'ear-s1-test']);
+    final catalog = _catalog([
+      ...{...parts[failed].goBack, ...parts[clap].goBack},
+      'ear-s1-test',
+    ]);
     final opened = <String>[];
     await tester.pumpWidget(
       practiceHost(
@@ -246,12 +249,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text(V1CourseCopy.wayBackFailed.$1), findsOneWidget);
+    expect(find.text(V1CourseCopy.wayBackFailed.$1), findsNWidgets(2));
     expect(find.byKey(Key('test-flow-way-back-$failed')), findsOneWidget);
     expect(
       find.byKey(Key('test-flow-way-back-$clap')),
-      findsNothing,
-      reason: 'a clapped part waits for the microphone verdicts (O2-070)',
+      findsOneWidget,
+      reason: 'a clapped part is stored only when it was judged (O2-070)',
     );
     expect(
       _text(tester, 'test-flow-status-$passed'),
@@ -259,7 +262,7 @@ void main() {
       reason: 'an answered part is not called measured',
     );
     final id = parts[failed].goBack.first;
-    await tester.tap(find.byKey(Key('way-back-$id')));
+    await tester.tap(find.byKey(Key('way-back-$id')).first);
     expect(opened, [id]);
   });
 

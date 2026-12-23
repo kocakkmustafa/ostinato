@@ -36,6 +36,7 @@ import '../practice/loop/reference_listen.dart';
 import '../practice/loop/v1_course_catalog.dart';
 import '../practice/loop/v1_practice_catalog.dart';
 import '../practice/loop/v1_practice_list_screen.dart';
+import '../practice/loop/way_back.dart';
 import '../recommended_update.dart' show RecommendedUpdateBanner;
 import '../retention/retention_copy.dart';
 import '../retention/weekly_goal.dart';
@@ -239,10 +240,12 @@ class _StageData {
     this.unit,
     this.miss,
     this.nextId, {
+    required this.state,
     required this.done,
     required this.opensModule,
   });
   final V1CourseCatalog catalog;
+  final V1CourseState state;
   final V1CourseLesson lesson;
 
   /// The lesson has been passed: it is here to be played again.
@@ -883,6 +886,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
           unit,
           missFromRecord(lastRunRecord(records.values)),
           next?.id,
+          state: state,
           done: state.isDone(pick),
           opensModule: state.passOpensUnit(pick),
         ),
@@ -1562,11 +1566,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// (the list the library path uses); the layer closes behind it and back
   /// returns to the stage. Runs from the list count toward the weekly goal like
   /// stage runs, and the stage re-reads its progress on return.
-  Future<void> _openLessonList() async {
+  /// O2-096: [startWith] opens that lesson on top of the list.
+  Future<void> _openLessonList({String? startWith}) async {
     final catalog = widget.catalog;
     await _openAbove(
       (_) => V1PracticeListScreen(
         catalog: catalog == null ? null : Future.value(catalog),
+        startWith: startWith,
         progressFactory: widget.progressFactory,
         checksFactory: widget.checksFactory,
         setupStore: widget.setupStore,
@@ -2011,6 +2017,13 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                 resultHost: PracticeResultHost(
                   findNext: _findNext,
                   onClosed: _onResultClosed,
+                ),
+                wayBack: WayBack(
+                  state: data.state,
+                  onOpen: (l) {
+                    Navigator.of(context).pop(); // the result page
+                    unawaited(_openLessonList(startWith: l.id));
+                  },
                 ),
                 onSessionFinished: _onSessionFinished,
                 startHost: PracticeStartHost(

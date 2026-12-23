@@ -12,6 +12,7 @@ import '../setup/audio_environment.dart';
 import '../setup/latency_calibration.dart';
 import '../own_recording/own_recording.dart';
 import '../setup/setup_profile_store.dart';
+import 'heard_cause.dart';
 import 'hearing_hint.dart';
 import 'metronome.dart';
 import 'practice_judge.dart';
@@ -130,6 +131,10 @@ final class PracticeSessionController extends ChangeNotifier {
   Map<int, StripMark> marks = const {};
   final List<NoteOutcome> outcomes = [];
   HearingMonitor hearing = HearingMonitor();
+
+  /// Loudest block of this run (dBFS), for the sentence of a run without a
+  /// result ([HeardCause]).
+  double? _loudestDb;
 
   /// Notes of this run that lie where the capture clock jumped: "not judged",
   /// a state of its own. They have no outcome and no mark (neither right nor
@@ -304,6 +309,7 @@ final class PracticeSessionController extends ChangeNotifier {
     marks = const {};
     hearing = HearingMonitor();
     summary = null;
+    _loudestDb = null;
     failure = null;
     plan = null;
     timeline = null;
@@ -376,6 +382,7 @@ final class PracticeSessionController extends ChangeNotifier {
     ownRecorder?.add(c);
     final level = _buffer.push(c);
     hearing.observeLevel(level);
+    _loudestDb = HeardCause.louder(_loudestDb, level);
     final t = timeline, p = plan;
     if (t == null) {
       if (p == null) unawaited(_beginGrid(c.sampleRate));
@@ -1129,6 +1136,7 @@ final class PracticeSessionController extends ChangeNotifier {
       waitUsed: _waitMode && !freeTempo,
       timingCalibrated: timeline?.calibrated ?? false,
       criteria: criteria,
+      loudestDb: _loudestDb,
     );
     phase = PracticePhase.finished;
     unawaited(ownRecorder?.seal());

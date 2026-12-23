@@ -200,12 +200,39 @@
   },
   {
    "class": "microphone",
-   "id": "24776b72bbc4006f",
+   "id": "72be255c8b3496a9",
    "sources": [
-    "lib/app/practice/loop/practice_result_screen.dart"
+    "lib/app/practice/loop/result_layer_copy.dart"
    ],
-   "what": "the microphone got stuck",
-   "action": "try again"
+   "what": "No sound at all reached the app",
+   "action": "Check the setup"
+  },
+  {
+   "class": "microphone",
+   "id": "de33e43fc908c9b6",
+   "sources": [
+    "lib/app/practice/loop/result_layer_copy.dart"
+   ],
+   "what": "Part of the sound was missing",
+   "action": "Try again"
+  },
+  {
+   "class": "microphone",
+   "id": "3776c88854ba968b",
+   "sources": [
+    "lib/app/practice/loop/result_layer_copy.dart"
+   ],
+   "what": "I heard no note or beat",
+   "action": "Try again"
+  },
+  {
+   "class": "microphone",
+   "id": "34ed021e7e8118db",
+   "sources": [
+    "lib/app/practice/loop/result_layer_copy.dart"
+   ],
+   "what": "I did not hear enough of this run",
+   "action": "Check the setup"
   },
   {
    "class": "microphone",

@@ -28,6 +28,7 @@ import 'practice_loop_mirror_card.dart';
 import 'practice_loop_result_flow.dart';
 import 'practice_loop_settings_panel.dart';
 import 'practice_loop_strip_area.dart';
+import 'way_back.dart';
 import 'practice_outcome.dart';
 import 'practice_progress_store.dart';
 import 'practice_score.dart';
@@ -71,6 +72,7 @@ class PracticeLoopScreen extends StatefulWidget {
     this.startHost,
     this.onRunRecorded,
     this.resultHost,
+    this.wayBack,
     this.cameraLessonsOpen = ostinatoCameraLessonsOpen,
     this.mirrorCamera,
   });
@@ -82,6 +84,7 @@ class PracticeLoopScreen extends StatefulWidget {
   /// failed), so a host can re-read the stored records. Null = nothing.
   final VoidCallback? onRunRecorded;
   final PracticeResultHost? resultHost; // stage only
+  final WayBack? wayBack; // O2-096: shown on a missed checkpoint's result
 
   /// OST-UX-05c: asked when Play is tapped, before anything starts. False (or
   /// an error) = the run does not begin (fail closed); the stage re-verifies

@@ -276,7 +276,7 @@ void main() {
         _oldHighs(bests: [_try(bpm: 120, unheard: 5)]),
       ]);
       expect(_texts(_row(_id)).skip(1), [
-        'PLAYED ×3 · Fastest passed run ♩=120',
+        'TRIED ×3 · Fastest passed run ♩=120',
         '80%',
         '85%',
       ]);
@@ -301,7 +301,7 @@ void main() {
         ),
       ]);
       expect(_texts(_row(_id)).skip(1), [
-        'PLAYED ×3 · Best full run so far ♩=90, not passed',
+        'TRIED ×3 · Best full run so far ♩=90, not passed',
         '100%',
         '40%',
       ]);
@@ -325,7 +325,7 @@ void main() {
           // Each number has its own label, and each label says "highest" or
           // "best tempo"; nothing calls the three one run.
           expect(_texts(_row(_id)).skip(1), [
-            'PLAYED ×3 · Best tempo ♩=120',
+            'TRIED ×3 · Best tempo ♩=120',
             'Heard (highest)',
             '100%',
             'Accuracy (highest)',
@@ -362,7 +362,7 @@ void main() {
       expect(_texts(_row(_id)), contains('Accuracy (highest)'));
       expect(
         _texts(_row(other)),
-        contains('PLAYED ×3 · Fastest passed run ♩=90'),
+        contains('TRIED ×3 · Fastest passed run ♩=90'),
       );
       expect(_head, findsOneWidget);
       expect(_note('highs'), findsOneWidget);
@@ -371,7 +371,7 @@ void main() {
 
     testWidgets('highs without a tempo: the note asks for no tempo', (t) async {
       await show(t, [_rec(heard: .9, acc: .8)]);
-      expect(_texts(_row(_id))[1], 'PLAYED ×3');
+      expect(_texts(_row(_id))[1], 'TRIED ×3');
       expect(_note('highs'), findsNothing);
       expect(
         t.widget<Text>(_note('highs-no-tempo')).data,
@@ -496,7 +496,7 @@ void main() {
     );
     for (final (id, label, note) in [
       (null, 'Accuracy (highest)', 'highs'),
-      (_account, 'PLAYED ×3 · Fastest passed run ♩=120', 'run'),
+      (_account, 'TRIED ×3 · Fastest passed run ♩=120', 'run'),
     ]) {
       await t.pumpWidget(
         MaterialApp(

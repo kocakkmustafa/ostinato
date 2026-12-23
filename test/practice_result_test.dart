@@ -380,7 +380,7 @@ void main() {
       await show(tester, s, locale: 'tr');
       expect(
         find.text(
-          'Puanın değil, mikrofonun takıldı. Kurulumu kontrol edip tekrar deneyelim.',
+          'Bu turu değerlendirecek kadar duymadım. Kurulumu kontrol et, sonra tekrar dene.',
         ),
         findsOneWidget,
       );

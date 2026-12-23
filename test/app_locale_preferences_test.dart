@@ -497,7 +497,9 @@ void main() {
     // reworded for safety as well are out: 12076.
     // O2-065: one text for the missing microphone permission replaces two, one pair of the first three minutes replaced: 2 - 3, so 12075 in all.
     // O2-079 adds 19 (NextDayRepeatCopy, one bar comes back on a later day): 12075 + 19 = 12094.
-    expect(appMessageIds, hasLength(12094));
+    // O2-096-B: a run without a result says which of four things is known, one
+    // line for a long recording, "tried" for "played": 12094 + 6 - 2 = 12098.
+    expect(appMessageIds, hasLength(12098));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

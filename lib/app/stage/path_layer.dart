@@ -328,8 +328,8 @@ class _PathLayerState extends State<PathLayer> {
       V1LessonStatus.passed => localized(context, 'PASSED', 'GEÇİLDİ'),
       V1LessonStatus.played => localized(
         context,
-        'PLAYED ×{v0}',
-        'ÇALINDI ×{v0}',
+        'TRIED ×{v0}',
+        'DENENDİ ×{v0}',
         values: {'v0': l.runs},
       ),
       V1LessonStatus.open => localized(context, 'OPEN', 'AÇIK'),
@@ -598,8 +598,8 @@ class _PathLayerState extends State<PathLayer> {
         String details(UiCopy? tempo, int? bpm) => <String>[
           localized(
             context,
-            'PLAYED ×{v0}',
-            'ÇALINDI ×{v0}',
+            'TRIED ×{v0}',
+            'DENENDİ ×{v0}',
             values: {'v0': r.runs},
           ),
           if (tempo != null) uiText(context, tempo, values: {'v0': bpm}),
