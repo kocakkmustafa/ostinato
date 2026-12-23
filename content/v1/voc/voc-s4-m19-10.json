@@ -5,8 +5,8 @@
     "tr": "Concone Op. 9: ders A"
   },
   "goal": {
-    "en": "Sings one whole selected lesson from Concone's Op. 9, start to finish, on one vowel at ♩=72, breathing only at the marks.",
-    "tr": "Concone'nin Op. 9'undan seçilmiş bir dersin tamamını baştan sona tek ünlüyle ♩=72'de, yalnız işaretlerde nefes alarak söyler."
+    "en": "Sings one whole selected lesson from Concone's Op. 9, start to finish, on one vowel at ♩=72, with easy breaths.",
+    "tr": "Concone Op. 9'dan seçilmiş bir dersi baştan sona, tek sesli harfle, ♩=72'de, rahat nefeslerle söyler."
   },
   "explanation": [
     {
@@ -22,12 +22,12 @@
       "tr": "Enerjini dağıt. Bir dersin tamamı bir bölümden uzundur; ilk cümlelerde sesi rahat tut ki son cümleler perdede kalsın."
     },
     {
-      "en": "Breathe only at the marks, and take an easy breath, not a big one. Shape each phrase toward its end and finish it gently.",
-      "tr": "Yalnız işaretlerde nefes al; büyük değil, rahat bir nefes. Her cümleyi sonuna doğru biçimlendir ve yumuşakça bitir."
+      "en": "Breathe at the marks, and anywhere else you need to. Take an easy breath, not a big one. Shape each phrase toward its end and finish it gently.",
+      "tr": "İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. Büyük değil, rahat bir nefes al. Her cümleyi sonuna doğru biçimlendir ve yumuşakça bitir."
     },
     {
-      "en": "The app moves the lesson into your personal key, and the accompaniment follows. Sing on 'ah', or on 'oo' if 'ah' feels spread. If the top notes are not comfortable, sing them an octave lower.",
-      "tr": "Uygulama dersi kişisel tonuna taşır; eşlik de onu izler. 'a' ile söyle; 'a' dağınık geliyorsa 'u' ile. Üst notalar rahat değilse onları bir oktav aşağıda söyle."
+      "en": "The app moves the lesson into your personal key. Sing on 'ah', or on 'oo' if 'ah' feels spread. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
+      "tr": "Uygulama dersi kişisel tonuna taşır. 'a' ile söyle; 'a' dağınık geliyorsa 'u' ile. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Read Concone's Lesson No. 5 on screen: 32 bars in 4/4, mostly half and whole notes. Listen to one bar of the accompaniment, then sing it on 'ah', phrase by phrase first, then the whole lesson at ♩=72. Breathe only at the marks. Start at ♩=50 if you like; the lesson counts at ♩=72. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Ekranda Concone'nin 5 numaralı dersini oku: 4/4'lük 32 ölçü, çoğu ikilik ve birlik nota. Eşlikten bir ölçü dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün dersi ♩=72'de söyle. Yalnız işaretlerde nefes al. İstersen ♩=50'de başla; ders ♩=72'de sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Read Concone's Lesson No. 5 on screen: 32 bars in 4/4, mostly half and whole notes. Listen to the sample, then sing it on 'ah', phrase by phrase first, then the whole lesson at ♩=72. Breathe at the marks, and anywhere else you need to. Start at ♩=50 if you like; the goal is ♩=72. Sing in your own octave.",
+      "tr": "Ekranda Concone'nin 5 numaralı dersini oku: 4/4'lük 32 ölçü, çoğu ikilik ve birlik nota. Örneği dinle, sonra onu 'a' ile, önce cümle cümle, sonra bütün dersi ♩=72'de söyle. İşaretli yerlerde ve ihtiyaç duyduğun her yerde nefes al. İstersen ♩=50'de başla; hedef ♩=72. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 72,
@@ -70,8 +70,8 @@
   "prerequisites": [],
   "selfCheck": [
     {
-      "en": "I breathed only at the breath marks.",
-      "tr": "Yalnız nefes işaretlerinde nefes aldım."
+      "en": "I breathed at the marks and wherever else I needed to.",
+      "tr": "İşaretlerde ve ihtiyaç duyduğum her yerde nefes aldım."
     },
     {
       "en": "The last phrases stayed as easy as the first ones.",

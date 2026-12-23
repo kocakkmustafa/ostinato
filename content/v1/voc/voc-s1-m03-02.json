@@ -14,8 +14,8 @@
       "tr": "Rahat menzilin, kolayca, yumuşakça ve zorlanmadan söyleyebildiğin en pes notadan en tiz notaya kadardır. Ulaşabildiğin en uç nokta değildir."
     },
     {
-      "en": "You start from your speaking pitch. The app then moves one half step at a time: first down, then up.",
-      "tr": "Konuşma perdenden başlarsın. Uygulama sonra her seferinde yarım ses kayar: önce aşağı, sonra yukarı."
+      "en": "You start from your speaking pitch. One direction a day: the low side first, the high side on another day. The first time it goes at most 5 half steps down and 12 up; later a limit widens by at most 2, and only after 7 days.",
+      "tr": "Konuşma perdenden başlarsın. Günde tek yön: önce pes taraf, tiz taraf başka bir gün. İlk seferde en çok 5 yarım ses aşağı ve 12 yarım ses yukarı gider; sonra bir sınır en çok 2 yarım ses ve ancak 7 gün sonra genişler."
     },
     {
       "en": "Stop at the first note that feels tight, scratchy or breathy, or that needs a push. The note before it is your limit.",
@@ -26,8 +26,8 @@
       "tr": "Uygulama yalnız iki nota adı saklar. Sonraki dersler her alıştırmayı bu aralığa yerleştirmek için bunları kullanır."
     },
     {
-      "en": "A wider range is not a better score. Range grows with easy practice, never by forcing.",
-      "tr": "Geniş menzil daha iyi puan değildir. Menzil kolay çalışmayla gelişir, zorlamayla değil."
+      "en": "A wider range is not a better score. This course promises no wider range; never force a note to get one.",
+      "tr": "Geniş menzil daha iyi puan değildir. Bu kurs daha geniş bir menzil vaat etmez; onu elde etmek için bir notayı asla zorlama."
     },
     {
       "en": "Your range can change from day to day. Redo this lesson whenever you like.",
@@ -51,14 +51,14 @@
       "A5"
     ],
     "task": {
-      "en": "Hum on 'mm' or sing a soft 'ah' on each note for about two seconds. Go down by half steps until a note stops feeling easy, then stop. Return to the start and go up the same way. Mark the last easy note in each direction as your limit.",
-      "tr": "Her notayı 'mm' ile mırıldan ya da yumuşak bir 'a' ile yaklaşık iki saniye söyle. Bir nota kolay gelmeyene kadar yarım ses adımlarla aşağı in, sonra dur. Başa dön ve aynı şekilde yukarı çık. İki yönde de son kolay notayı sınır olarak işaretle."
+      "en": "Hum on 'mm' or sing a soft 'ah' on each note for about two seconds. Go in today's direction by half steps until a note stops feeling easy, then stop. The last easy note is your limit.",
+      "tr": "Her notayı 'mm' ile mırıldan ya da yumuşak bir 'a' ile yaklaşık iki saniye söyle. Bugünün yönünde yarım ses yarım ses git; bir nota kolay gelmediğinde dur. Son kolay nota senin sınırın."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Complete when a low and a high comfortable note are saved, each held about two seconds within 50 cents of the reference. The width of the range is not scored.",
-        "tr": "Rahat bir alt ve bir üst nota saklanınca tamamlanır; ikisi de yaklaşık iki saniye, referansın 50 cent içinde tutulmuş olmalı. Menzilin genişliği puanlanmaz."
+        "en": "Complete when the limit of today's direction is saved by your own answers. The width of the range is not scored.",
+        "tr": "Bugünkü yönün sınırı kendi yanıtlarınla kaydedilince tamamlanır. Aralığın genişliği puanlanmaz."
       }
     }
   },

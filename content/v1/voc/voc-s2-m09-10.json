@@ -15,8 +15,8 @@
       "tr": "Au clair de la lune'un ilk sekiz ölçüsünü biliyorsun. Ezginin tamamı on altı ölçüdür: her biri dört ölçülük dört cümle."
     },
     {
-      "en": "Phrase 3 is the new one. It repeats re four times, drops to the la below do, then walks down re-do-ti-la to the sol below do. If those low notes are not comfortable, sing them an octave up.",
-      "tr": "3. cümle yenidir. Re'yi dört kez tekrarlar, do'nun altındaki la'ya iner, sonra re-do-si-la ile do'nun altındaki sol'e yürür. Bu pes notalar rahat değilse bir oktav yukarıda söyle."
+      "en": "Phrase 3 is the new one. It repeats re four times, drops to the la below do, then walks down re-do-ti-la to the sol below do. If a note is not easy, leave it out.",
+      "tr": "3. cümle yenidir. Re'yi dört kez tekrarlar, do'nun altındaki la'ya iner, sonra re-do-si-la ile do'nun altındaki sol'e yürür. Bir nota kolay gelmiyorsa onu atla."
     },
     {
       "en": "A phrase usually ends on a long note. That long note is your breath point, and it often tells you whether the melody is home (do) or still open (sol).",
@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Part 1: listen to the full melody and answer 5 map questions on screen. Part 2: listen to one bar of the accompaniment, then sing phrase 1 on 'la' at ♩=80 in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "1. bölüm: ezginin tamamını dinle ve ekranda 5 harita sorusunu yanıtla. 2. bölüm: eşlikten bir ölçü dinle, sonra 1. cümleyi kendi oktavında ♩=80'de 'la' ile söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Part 1: listen to the full melody and answer 5 map questions on screen. Part 2: listen to the sample, then sing phrase 1 on 'la' at ♩=80 in your own octave.",
+      "tr": "1. bölüm: ezginin tamamını dinle ve ekranda 5 harita sorusunu yanıtla. 2. bölüm: örneği dinle, sonra 1. cümleyi kendi oktavında ♩=80'de 'la' ile söyle."
     },
     "sequence": "1-1-1-2 | 3:h 2:h | 1-3-2-2 | 1:w",
     "tempo": { "open": 80, "target": 80 },

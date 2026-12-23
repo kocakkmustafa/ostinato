@@ -5,33 +5,33 @@
     "tr": "Rahat menzilini yeniden ölç"
   },
   "goal": {
-    "en": "Finds the comfortable low and high notes again with the Level 1 method and sees them next to the first measurement, as numbers only.",
-    "tr": "Seviye 1 yöntemiyle rahat alt ve üst notayı yeniden bulur ve onları ilk ölçümün yanında, yalnız sayı olarak görür."
+    "en": "Finds the comfortable low and high notes again with the Level 1 method.",
+    "tr": "Seviye 1 yöntemiyle rahat alt ve üst notayı yeniden bulur."
   },
   "explanation": [
     {
-      "en": "Use the same method as in “Find your comfortable range”: start from your speaking pitch and move one half step at a time, first down, then up.",
-      "tr": "“Rahat menzilini bul” dersindeki yöntemi kullan: konuşma perdenden başla ve her seferinde yarım ses kay, önce aşağı, sonra yukarı."
+      "en": "Use the same method as in “Find your comfortable range”: start from your speaking pitch and move one half step at a time, in today's direction only. One direction a day: the low side first, the high side on another day. The first time it goes at most 5 half steps down and 12 up; later a limit widens by at most 2, and only after 7 days.",
+      "tr": "“Rahat menzilini bul” dersindeki yöntemi kullan: konuşma perdenden başla ve her seferinde yarım ses kay, yalnız bugünün yönünde. Günde tek yön: önce pes taraf, tiz taraf başka bir gün. İlk seferde en çok 5 yarım ses aşağı ve 12 yarım ses yukarı gider; sonra bir sınır en çok 2 yarım ses ve ancak 7 gün sonra genişler."
     },
     {
       "en": "Stop at the first note that feels tight, scratchy or breathy, or that needs a push. The note before it is your limit.",
       "tr": "Sıkışmış, cızırtılı ya da hışırtılı gelen veya itmeni gerektiren ilk notada dur. Ondan önceki nota sınırındır."
     },
     {
-      "en": "Then the screen shows your new low and high notes and how many half steps lie between them, next to your first measurement. There is no score and no grade.",
-      "tr": "Sonra ekran yeni alt ve üst notanı ve aralarındaki yarım ses sayısını ilk ölçümünün yanında gösterir. Puan ya da not yoktur."
+      "en": "Then the screen shows today's new limit as a note name. There is no score and no grade.",
+      "tr": "Sonra ekran bugünün yeni sınırını bir nota adı olarak gösterir. Puan ya da not yoktur."
     },
     {
-      "en": "The new numbers may be wider, the same or narrower. All three are normal; range changes with the day and with how rested you are.",
-      "tr": "Yeni sayılar daha geniş, aynı ya da daha dar olabilir. Üçü de normaldir; menzil güne ve ne kadar dinlenmiş olduğuna göre değişir."
+      "en": "The new numbers may be wider, the same or narrower. Any of the three is fine; a comfortable range can change from day to day.",
+      "tr": "Yeni sayılar daha geniş, aynı ya da daha dar olabilir. Üçü de olur; rahat menzil günden güne değişebilir."
     },
     {
       "en": "The app saves the new notes, and later lessons place exercises inside them. Never stretch a limit to get a bigger number.",
       "tr": "Uygulama yeni notaları saklar; sonraki dersler alıştırmaları onların içine yerleştirir. Daha büyük bir sayı için bir sınırı asla zorlama."
     },
     {
-      "en": "A wider range is not a better score. Range grows with easy practice, never by forcing.",
-      "tr": "Geniş menzil daha iyi puan değildir. Menzil kolay çalışmayla gelişir, zorlamayla değil."
+      "en": "A wider range is not a better score. This course promises no wider range; never force a note to get one.",
+      "tr": "Geniş menzil daha iyi puan değildir. Bu kurs daha geniş bir menzil vaat etmez; onu elde etmek için bir notayı asla zorlama."
     }
   ],
   "referenceAudio": {
@@ -51,14 +51,14 @@
       "A5"
     ],
     "task": {
-      "en": "Hum on 'mm' or sing a soft 'ah' on each note for about two seconds. Go down by half steps until a note stops feeling easy, then stop. Return to the start and go up the same way. Then read the two numbers on screen.",
-      "tr": "Her notayı 'mm' ile mırıldan ya da yumuşak bir 'a' ile yaklaşık iki saniye söyle. Bir nota kolay gelmeyene kadar yarım ses adımlarla aşağı in, sonra dur. Başa dön ve aynı şekilde yukarı çık. Sonra ekrandaki iki sayıya bak."
+      "en": "Hum on 'mm' or sing a soft 'ah' on each note for about two seconds. Go in today's direction by half steps until a note stops feeling easy, then stop. The last easy note is your limit. Then look at today's new limit on screen.",
+      "tr": "Her notayı 'mm' ile mırıldan ya da yumuşak bir 'a' ile yaklaşık iki saniye söyle. Bugünün yönünde yarım ses yarım ses git; bir nota kolay gelmediğinde dur. Son kolay nota senin sınırın. Sonra ekranda bugünün yeni sınırına bak."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Complete when a low and a high comfortable note are saved, each held about two seconds within 50 cents of the reference. The width of the range and the change since the first measurement are not scored.",
-        "tr": "Rahat bir alt ve bir üst nota saklanınca tamamlanır; ikisi de yaklaşık iki saniye, referansın 50 cent içinde tutulmuş olmalı. Menzilin genişliği ve ilk ölçümden bu yana değişim puanlanmaz."
+        "en": "Complete when the limit of today's direction is saved by your own answers. The width of the range is not scored.",
+        "tr": "Bugünkü yönün sınırı kendi yanıtlarınla kaydedilince tamamlanır. Aralığın genişliği puanlanmaz."
       }
     }
   },

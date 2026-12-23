@@ -18,20 +18,20 @@
       "tr": "Titreşim gelmezse “mm” ile mırıldan ya da hafif bir “vvv” söyle. Hepsi aynı sayılır."
     },
     {
-      "en": "The screen shows your saved low and high notes as two lines. Aim near them, never past them.",
-      "tr": "Ekran sakladığın alt ve üst notaları iki çizgi olarak gösterir. Onlara yakın hedefle, asla ötesine geçme."
+      "en": "Aim near the low and high notes you saved, never past them.",
+      "tr": "Sakladığın alt ve üst notalara yakın hedefle, asla ötesine geçme."
     },
     {
-      "en": "Let the sound get lighter as you go up and quieter as you go down. If the top or the bottom feels tight, turn back earlier.",
-      "tr": "Yukarı çıkarken sesin hafiflemesine, aşağı inerken kısılmasına izin ver. Tepe ya da dip sıkışık gelirse daha erken dön."
+      "en": "Let the sound get lighter as you go up and quieter as you go down. If a note is not easy, leave it out and end the exercise there.",
+      "tr": "Yukarı çıkarken sesin hafiflemesine, aşağı inerken kısılmasına izin ver. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir."
     },
     {
-      "en": "A crack or a sudden flip is normal while you learn. Make the sound lighter and slower, never louder.",
-      "tr": "Öğrenirken sesin kırılması ya da birden değişmesi normaldir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil."
+      "en": "A crack or a sudden flip can happen; it is not a mistake. Make the sound lighter and slower, never louder. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today. A jump in the line is only a hint and never fails the task.",
+      "tr": "Ses kırılabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
     },
     {
-      "en": "Work only in your comfortable range. If a note is not comfortable, change the octave or skip it. Extending range is never forcing.",
-      "tr": "Yalnız rahat menzilinde çalış. Bir nota rahat değilse oktav değiştir ya da atla. Menzili genişletmek zorlamak değildir."
+      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Extending range is never forcing. If your throat feels tight, stop singing for today.",
+      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzili genişletmek zorlamak değildir. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {
@@ -51,14 +51,14 @@
       "A5"
     ],
     "task": {
-      "en": "Do 4 sirens on a lip trill (or “mm”): from near your low limit up to near your high limit and back down. Keep the sound going through each siren; breathe and rest between sirens.",
-      "tr": "Dudak titreşimiyle (ya da “mm” ile) 4 siren yap: alt sınırına yakın bir yerden üst sınırına yakın bir yere çık ve geri in. Her sirende sesi kesme; sirenler arasında nefes al ve dinlen."
+      "en": "Begin with one small slide down from an easy note. Do 4 sirens on a lip trill (or “mm”): from near your low limit up to near your high limit and back down. Keep the sound going through each siren; breathe and rest between sirens.",
+      "tr": "Kolay bir notadan küçük bir aşağı kaydırmayla başla. Dudak titreşimiyle (ya da “mm” ile) 4 siren yap: alt sınırına yakın bir yerden üst sınırına yakın bir yere çık ve geri in. Her sirende sesi kesme; sirenler arasında nefes al ve dinlen."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 3 of 4 sirens the sound does not stop and the pitch curve moves smoothly up, then down. How high or low you reach is not scored.",
-        "tr": "4 sirenin en az 3'ünde ses kesilmez ve perde eğrisi akıcı biçimde önce yükselir, sonra iner. Ne kadar tize ya da pese ulaştığın puanlanmaz."
+        "en": "In at least 3 of 4 sirens the sound does not stop and the pitch curve moves smoothly up, then down. How high or low you reach is not scored. A jump in the line is only a hint: four calm slides, or stopping early, complete the task.",
+        "tr": "4 sirenin en az 3'ünde ses kesilmez ve perde eğrisi akıcı biçimde önce yükselir, sonra iner. Ne kadar tize ya da pese ulaştığın puanlanmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar."
       }
     }
   },

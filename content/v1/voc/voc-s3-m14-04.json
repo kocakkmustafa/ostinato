@@ -2,8 +2,8 @@
   "id": "voc-s3-m14-04",
   "title": { "en": "Accents without pushing", "tr": "İtmeden vurgu" },
   "goal": {
-    "en": "Sings an original four-bar line with one accented note per bar, each at least 3 dB above the notes around it, at a comfortable volume.",
-    "tr": "Her ölçüde bir vurgulu nota bulunan özgün dört ölçülük diziyi söyler; her vurgu çevresindeki notalardan en az 3 dB yüksektir ve gürlük rahattır."
+    "en": "Sings an original four-bar line with one accented note per bar, each a little stronger than the notes around it, at a comfortable volume.",
+    "tr": "Her ölçüde bir vurgulu nota bulunan özgün dört ölçülük diziyi söyler; her vurgu çevresindeki notalardan biraz daha güçlüdür ve gürlük rahattır."
   },
   "explanation": [
     {
@@ -23,8 +23,8 @@
       "tr": "Vurgular en yüksek notalarda değildir. Ağırlık dizinin çıktığı yere değil, işaretin olduğu yere gider."
     },
     {
-      "en": "The microphone compares loudness within the line only. There is no absolute volume target, so keep the whole line easy and let the accents stand out.",
-      "tr": "Mikrofon yalnız dizinin içindeki gürlükleri karşılaştırır. Mutlak bir ses düzeyi hedefi yoktur; bütün diziyi rahat tut ve vurguların öne çıkmasına izin ver."
+      "en": "The app does not measure loudness. Keep the whole line easy and let the accents stand out to your own ear.",
+      "tr": "Uygulama gürlüğü ölçmez. Bütün diziyi rahat tut ve vurguların kendi kulağında öne çıkmasına izin ver."
     }
   ],
   "referenceAudio": {
@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Each accented note is at least 3 dB louder than the notes around it. Loudness is compared within your own line only.",
-        "tr": "Her vurgulu nota çevresindeki notalardan en az 3 dB daha gür. Gürlük yalnız kendi dizin içinde karşılaştırılır."
+        "en": "Each accented note is at least 3 dB louder than the notes around it. Loudness is compared within your own line only. The difference in loudness is only a hint and never fails the task.",
+        "tr": "Her vurgulu nota çevresindeki notalardan en az 3 dB daha gür. Gürlük yalnız kendi dizin içinde karşılaştırılır. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

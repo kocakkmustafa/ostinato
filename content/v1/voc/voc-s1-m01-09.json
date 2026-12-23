@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "Warm up before each singing session. Keep it short and easy; a warm-up prepares your voice, it does not test it.",
-      "tr": "Her şarkı oturumundan önce ısın. Kısa ve rahat tut; ısınma sesini hazırlar, sınamaz."
+      "en": "Warm up before each singing session. Keep it short and easy; a warm-up is an easy start, not a test.",
+      "tr": "Her şarkı oturumundan önce ısın. Kısa ve rahat tut; ısınma kolay bir başlangıçtır, sınav değil."
     },
     {
       "en": "Step 1, about one minute: three gentle hums at your comfortable pitch, with a short rest between them.",
@@ -23,8 +23,8 @@
       "tr": "3. adım, yaklaşık bir dakika: 1-2-3-2-1'i (do, re, mi, re, do) “no” hecesiyle, basamakları yumuşakça bağlayarak iki kez söyle."
     },
     {
-      "en": "Breathe normally between steps. If a step feels pressed, make it softer or skip it; stop for pain or growing effort.",
-      "tr": "Adımlar arasında normal nefes al. Bir adım baskılı hissettirirse daha hafif yap ya da atla; ağrı ya da artan zorlanmada dur."
+      "en": "Breathe normally between steps. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes. If the effort keeps growing, stop for today.",
+      "tr": "Adımlar arasında normal nefes al. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir. Çaba artmayı sürdürürse bugünlük dur."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Follow the on-screen timer through the three steps: 3 hums, 4 lip-trill slides 1→3→1, then 1-2-3-2-1 twice on “no”. No click; take your time.",
-      "tr": "Ekrandaki zamanlayıcıyla üç adımı izle: 3 mırıldanma, 4 dudak titreşimi kayması 1→3→1, sonra “no” ile iki kez 1-2-3-2-1. Klik yok; acele etme."
+      "en": "Do the three steps in order: 3 hums, 4 lip-trill slides 1→3→1, then 1-2-3-2-1 twice on “no”. No click; take your time.",
+      "tr": "Üç adımı sırayla yap: 3 mırıldanma, 4 dudak titreşimi kayması 1→3→1, sonra “no” ile iki kez 1-2-3-2-1. Klik yok; acele etme."
     },
     "sequence": "1-2-3-2-1 | 1-2-3-2-1",
     "pass": {

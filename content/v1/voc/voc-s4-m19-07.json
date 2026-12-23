@@ -26,8 +26,8 @@
       "tr": "Almanca ünlüler, çalıştığın beş ünlü gibi saftır. Röslein'daki 'ö', Türkçedeki 'ö' gibidir; onu kararlı tut."
     },
     {
-      "en": "Learn the notes on 'la' first, then add the words. The screen shows the words under the notes. If the top notes are not comfortable, sing them an octave lower.",
-      "tr": "Önce notaları 'la' ile öğren, sonra sözleri ekle. Ekran sözleri notaların altında gösterir. Üst notalar rahat değilse onları bir oktav aşağıda söyle."
+      "en": "Learn the notes on 'la' first, then add the words. The screen shows the words under the notes. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
+      "tr": "Önce notaları 'la' ile öğren, sonra sözleri ekle. Ekran sözleri notaların altında gösterir. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the first verse in degrees: 14 bars in 2/4, from the voice entry to the end of the verse. Listen to one bar of the accompaniment, then sing it once on 'la', then once with the words, at ♩=76. Start at ♩=52 if you like; the lesson counts at ♩=76. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Uygulama ilk kıtayı derecelerle gösterir: sesin girişinden kıtanın sonuna kadar 2/4'lük 14 ölçü. Eşlikten bir ölçü dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=76'da söyle. İstersen ♩=52'de başla; ders ♩=76'da sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "The app shows the first verse in degrees: 14 bars in 2/4, from the voice entry to the end of the verse. Listen to the sample, then sing it once on 'la', then once with the words, at ♩=76. Start at ♩=52 if you like; the goal is ♩=76. Sing in your own octave.",
+      "tr": "Uygulama ilk kıtayı derecelerle gösterir: sesin girişinden kıtanın sonuna kadar 2/4'lük 14 ölçü. Örneği dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=76'da söyle. İstersen ♩=52'de başla; hedef ♩=76. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 76,
@@ -103,8 +103,8 @@
         "tr": "En üst notalarda farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "Don't push up to them. Sing that phrase at ♩=52 with the same easy space you use lower down. If a note is still not comfortable, sing it an octave lower.",
-        "tr": "Onlara doğru itme. O cümleyi ♩=52'de, alt notalardaki rahat açıklıkla söyle. Bir nota yine rahat değilse onu bir oktav aşağıda söyle."
+        "en": "Don't push up to them. Sing that phrase at ♩=52 with the same easy space you use lower down. If a note is not easy, leave it out.",
+        "tr": "Onlara doğru itme. O cümleyi ♩=52'de, alt notalardaki rahat açıklıkla söyle. Bir nota kolay gelmiyorsa onu atla."
       }
     },
     {

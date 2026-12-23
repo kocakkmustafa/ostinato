@@ -5,8 +5,8 @@
     "tr": "Kırılmanın üstünden siren"
   },
   "goal": {
-    "en": "Glides on a lip trill from low to high and back across the break, four times, with no pitch jump larger than a half step.",
-    "tr": "Dudak titreşimiyle alttan üste ve geri, geçiş bölgesinin üstünden dört kez kayar; perde yarım sesten büyük sıçramaz."
+    "en": "Glides on a lip trill from low to high and back across the break, four times, as evenly as possible.",
+    "tr": "Dudak titreşimiyle alttan üste ve geri, geçiş bölgesinin üstünden dört kez, olabildiğince düzgün kayar."
   },
   "explanation": [
     {
@@ -14,24 +14,24 @@
       "tr": "Siren, alçak bir notadan yüksek bir notaya ve geri yavaş bir kaymadır; uzaktaki bir siren gibi. Burada geçiş bölgenin üstünden geçer."
     },
     {
-      "en": "Use a lip trill. It keeps the breath even and the sound light, which helps the voice cross without a jump.",
-      "tr": "Dudak titreşimi kullan. Nefesi düzenli, sesi hafif tutar; bu da sesin sıçramadan geçmesine yardım eder."
+      "en": "Use a lip trill. Keep the breath even and the sound light.",
+      "tr": "Dudak titreşimi kullan. Nefesi düzenli, sesi hafif tut."
     },
     {
       "en": "If a trill doesn't come, hum on “mm” or sing a soft “vvv”. Each one counts the same.",
       "tr": "Titreşim gelmezse “mm” ile mırıldan ya da hafif bir “vvv” söyle. Hepsi aynı sayılır."
     },
     {
-      "en": "Go slowly through the middle. The screen draws your pitch as a curve; a step larger than a half step shows as a jump.",
-      "tr": "Ortadan yavaş geç. Ekran perdeni bir eğri olarak çizer; yarım sesten büyük bir adım sıçrama olarak görünür."
+      "en": "Go slowly through the middle. The screen draws your pitch as a curve; a sudden large step shows as a jump.",
+      "tr": "Ortadan yavaş geç. Ekran perdeni bir eğri olarak çizer; ani ve büyük bir adım sıçrama olarak görünür."
     },
     {
-      "en": "Go only as high as feels easy. If a top note feels tight, turn back earlier or skip it.",
-      "tr": "Yalnız rahat geldiği kadar yüksel. Bir üst nota sıkışık gelirse daha erken dön ya da onu atla."
+      "en": "Go only as high as feels easy. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
+      "tr": "Yalnız rahat geldiği kadar yüksel. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
     },
     {
-      "en": "A crack or a sudden flip is normal while you learn. Make the sound lighter and slower, never louder.",
-      "tr": "Öğrenirken sesin kırılması ya da birden değişmesi normaldir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil."
+      "en": "A crack or a sudden flip can happen; it is not a mistake. Make the sound lighter and slower, never louder. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today. A jump in the line is only a hint and never fails the task.",
+      "tr": "Ses kırılabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
     }
   ],
   "referenceAudio": {
@@ -51,14 +51,14 @@
       "A5"
     ],
     "task": {
-      "en": "Do 4 sirens on a lip trill (or “mm”): from a low, easy note up to a high, easy note and back down. Keep the sound going through each siren; breathe and rest between sirens.",
-      "tr": "Dudak titreşimiyle (ya da “mm” ile) 4 siren yap: alçak, rahat bir notadan yüksek, rahat bir notaya çık ve geri in. Her sirende sesi kesme; sirenler arasında nefes al ve dinlen."
+      "en": "Begin with one small slide down from an easy note. Do 4 sirens on a lip trill (or “mm”): from a low, easy note up to a high, easy note and back down. Keep the sound going through each siren; breathe and rest between sirens.",
+      "tr": "Kolay bir notadan küçük bir aşağı kaydırmayla başla. Dudak titreşimiyle (ya da “mm” ile) 4 siren yap: alçak, rahat bir notadan yüksek, rahat bir notaya çık ve geri in. Her sirende sesi kesme; sirenler arasında nefes al ve dinlen."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 3 of 4 sirens the sound does not stop and the pitch curve has no jump larger than a half step. Exact notes are not scored.",
-        "tr": "4 sirenin en az 3'ünde ses kesilmez ve perde eğrisi yarım sesten büyük sıçramaz. Notaların tam yeri puanlanmaz."
+        "en": "In at least 3 of 4 sirens the sound does not stop and the pitch curve has no jump larger than a half step. Exact notes are not scored. A jump in the line is only a hint: four calm slides, or stopping early, complete the task.",
+        "tr": "4 sirenin en az 3'ünde ses kesilmez ve perde eğrisi yarım sesten büyük sıçramaz. Notaların tam yeri puanlanmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar."
       }
     }
   },

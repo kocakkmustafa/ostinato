@@ -14,8 +14,8 @@
       "tr": "Johannes Brahms bu ninniyi 1868'de yazdı; Simrock aynı yıl yayımladı. İlk kıta eski bir Alman halk şiirinden gelir."
     },
     {
-      "en": "It is a cradle song in 3/4: soft, even and rocking, felt in one slow swing per bar. The accompaniment rocks under you; let the melody float on top of it.",
-      "tr": "3/4'lük bir beşik şarkısıdır: yumuşak, dengeli ve sallanan; her ölçüde tek, yavaş bir salınım hissedilir. Eşlik altında sallanır; ezginin onun üstünde süzülmesine izin ver."
+      "en": "It is a cradle song in 3/4: soft, even and rocking, felt in one slow swing per bar. Feel a gentle rocking under you and let the melody float on top of it.",
+      "tr": "3/4'lük bir beşik şarkısıdır: yumuşak, dengeli ve sallanan; her ölçüde tek, yavaş bir salınım hissedilir. Altında yumuşak bir sallanma hisset ve ezginin onun üstünde süzülmesine izin ver."
     },
     {
       "en": "Soft is not weak. Keep the breath flowing and the sound steady, so the soft notes stay on pitch.",
@@ -26,8 +26,8 @@
       "tr": "İki adımda öğren. Notalar oturana kadar kıtayı 'la' ile söyle, sonra \"Guten Abend, gut' Nacht\" diye başlayan sözleri ekle. İki küçük süs notası (\"geweckt\"teki uzun notadan önce ve sondaki \"wieder\"de) yalnız hafif bir dokunuştur; uygulama ana notaları sayar."
     },
     {
-      "en": "The app moves the song into your personal key; the screen shows the words under the notes. If the top notes are not comfortable, sing them an octave lower.",
-      "tr": "Uygulama şarkıyı kişisel tonuna taşır; ekran sözleri notaların altında gösterir. Üst notalar rahat değilse onları bir oktav aşağıda söyle."
+      "en": "The app moves the song into your personal key; the screen shows the words under the notes. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
+      "tr": "Uygulama şarkıyı kişisel tonuna taşır; ekran sözleri notaların altında gösterir. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the first verse in degrees: 17 bars in 3/4, counted in quarter notes. Listen to one bar of the accompaniment, then sing it once on 'la', then once with the words, at ♩=66. Start at ♩=45 if you like; the lesson counts at ♩=66. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Uygulama ilk kıtayı derecelerle gösterir: 3/4'lük 17 ölçü, dörtlükle sayılır. Eşlikten bir ölçü dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=66'da söyle. İstersen ♩=45'te başla; ders ♩=66'da sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "The app shows the first verse in degrees: 17 bars in 3/4, counted in quarter notes. Listen to the sample, then sing it once on 'la', then once with the words, at ♩=66. Start at ♩=45 if you like; the goal is ♩=66. Sing in your own octave.",
+      "tr": "Uygulama ilk kıtayı derecelerle gösterir: 3/4'lük 17 ölçü, dörtlükle sayılır. Örneği dinle, sonra onu bir kez 'la' ile, sonra bir kez sözlerle ♩=66'da söyle. İstersen ♩=45'te başla; hedef ♩=66. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 66,

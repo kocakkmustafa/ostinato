@@ -5,8 +5,8 @@
     "tr": "Menzil çalışması nedir, ne değildir"
   },
   "goal": {
-    "en": "Tells safe range work apart from forcing in at least 5 of 6 practice situations.",
-    "tr": "Altı çalışma durumunun en az beşinde güvenli menzil çalışmasını zorlamadan ayırır."
+    "en": "Tells safe range work apart from forcing in at least 7 of 8 practice situations.",
+    "tr": "Sekiz çalışma durumunun en az yedisinde güvenli menzil çalışmasını zorlamadan ayırır."
   },
   "explanation": [
     {
@@ -14,8 +14,8 @@
       "tr": "Menzil çalışması, rahat menzilinin kenarlarına yakın notaları kolayca söyleyip onları tanıdık hâle getirmektir. Kolayca söyleyemediğin notalara uzanmak değildir."
     },
     {
-      "en": "Work only in your comfortable range. If a note is not comfortable, change the octave or skip it. Extending range is never forcing.",
-      "tr": "Yalnız rahat menzilinde çalış. Bir nota rahat değilse oktav değiştir ya da atla. Menzili genişletmek zorlamak değildir."
+      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Extending range is never forcing.",
+      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzili genişletmek zorlamak değildir."
     },
     {
       "en": "Near the edges, sing softer and lighter, not louder. A note that needs a push, a lifted chin or a tight throat is outside your range today.",
@@ -26,12 +26,12 @@
       "tr": "Menzil bir yarış değildir. Uygulama ne kadar tize ya da pese gittiğini asla puanlamaz ve sesleri türlere ayırmaz."
     },
     {
-      "en": "Range can grow slowly with short, regular, easy practice. Some days it is smaller; that is normal.",
-      "tr": "Menzil kısa, düzenli ve kolay çalışmayla yavaşça gelişebilir. Bazı günler daha dardır; bu normaldir."
+      "en": "This course promises no wider range. If yours is smaller today, stay inside the smaller one.",
+      "tr": "Bu kurs daha geniş bir menzil vaat etmez. Seninki bugün daha darsa o dar menzilin içinde kal."
     },
     {
-      "en": "Warm up first. Stop for tightness, a scratchy throat, pain or effort that keeps growing.",
-      "tr": "Önce ısın. Sıkışma, gıcıklanan boğaz, ağrı ya da giderek artan zorlanmada dur."
+      "en": "Warm up first. End the exercise at the first note that is not easy. Stop for today if you pushed, if your throat feels tight or scratchy, or for pain or effort that keeps growing.",
+      "tr": "Önce ısın. Kolay olmayan ilk notada alıştırmayı bitir. Sesini ittiysen, boğazın sıkışır ya da gıcıklanırsa, ağrı olursa ya da zorlanma giderek artarsa bugünlük dur."
     }
   ],
   "referenceAudio": {
@@ -49,20 +49,20 @@
       "A0"
     ],
     "task": {
-      "en": "Answer 6 questions. Each shows a short practice situation; choose: safe range work, or forcing.",
-      "tr": "6 soruyu yanıtla. Her biri kısa bir çalışma durumu gösterir; seç: güvenli menzil çalışması mı, zorlama mı."
+      "en": "Answer 8 questions. Each shows a short practice situation; choose: safe range work, or forcing.",
+      "tr": "8 soruyu yanıtla. Her biri kısa bir çalışma durumu gösterir; seç: güvenli menzil çalışması mı, zorlama mı."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 5 of 6 answers correct.",
-        "tr": "6 cevabın en az 5'i doğru."
+        "en": "At least 7 of 8 answers correct, and pushing or a scratchy throat never called safe.",
+        "tr": "8 cevabın en az 7'si doğru; itmeye ya da gıcıklanan boğaza hiç güvenli denmedi."
       },
-      "minCorrect": 5
+      "minCorrect": 7
     },
     "drill": {
       "type": "symbol_match",
-      "count": 6,
+      "count": 8,
       "params": {
         "set": "range_work_principles",
         "choices": [
@@ -99,8 +99,8 @@
         "tr": "Farklı cevap: bir notaya ulaşmak için daha gür itmeye “güvenli menzil çalışması” denildi."
       },
       "fix": {
-        "en": "Pushing louder is forcing. Near the edges, get softer, or turn back.",
-        "tr": "Daha gür itmek zorlamadır. Kenarlara yakın hafifle ya da geri dön."
+        "en": "Pushing louder is forcing. Near the edges, get softer. If you pushed, stop for today.",
+        "tr": "Daha gür itmek zorlamadır. Kenarlara yakın hafifle. Sesini ittiysen bugünlük dur."
       }
     },
     {
@@ -109,8 +109,8 @@
         "tr": "Farklı cevap: sıkışan bir notayı atlamaya “zorlama” denildi."
       },
       "fix": {
-        "en": "Skipping a note or changing its octave is part of safe range work. It never counts as a different note.",
-        "tr": "Bir notayı atlamak ya da oktavını değiştirmek güvenli menzil çalışmasının parçasıdır. Asla farklı nota sayılmaz."
+        "en": "Leaving out a note that is not easy is part of safe range work. It never counts as a different note.",
+        "tr": "Kolay olmayan bir notayı atlamak güvenli menzil çalışmasının parçasıdır. Asla farklı nota sayılmaz."
       }
     }
   ],

@@ -15,16 +15,16 @@
       "tr": "Tek odak bir cümle ya da bir sonuç demektir; örneğin '3. cümle, pes notalar' ya da '4. ölçüdeki noktalı ritim'. Ezginin tamamı birden değil."
     },
     {
-      "en": "Short, regular sessions usually help more than long ones. Plan three short sessions in a week rather than one long one.",
-      "tr": "Kısa ve düzenli oturumlar çoğu zaman uzunlardan daha çok yardım eder. Haftada tek uzun oturum yerine üç kısa oturum planla."
+      "en": "Plan three short sessions in a week rather than one long one.",
+      "tr": "Haftada tek uzun oturum yerine üç kısa oturum planla."
     },
     {
       "en": "The note is one line: your focus, and whether it improved, stayed the same or is uncertain. Next session, compare the same phrase.",
       "tr": "Not tek satırdır: odağın ve iyileşti mi, aynı mı kaldı, yoksa belirsiz mi. Sonraki oturumda aynı cümleyi karşılaştır."
     },
     {
-      "en": "Comfort decides the length. Stopping is always a valid result; if a session feels effortful, end it after the warm-up.",
-      "tr": "Süreyi rahatlık belirler. Durmak her zaman geçerli bir sonuçtur; bir oturum zorlu gelirse ısınmadan sonra bitir."
+      "en": "Comfort decides the length. If a session feels effortful, end it at once and stop for today.",
+      "tr": "Uzunluğa rahatlık karar verir. Bir çalışma zorluyorsa onu hemen bitir ve bugünlük dur."
     }
   ],
   "referenceAudio": {
@@ -66,8 +66,8 @@
       "tr": "Oturumlarım kısa ve aralarında dinlenme günleri var."
     },
     {
-      "en": "I know I may stop any session after the warm-up.",
-      "tr": "Herhangi bir oturumu ısınmadan sonra bitirebileceğimi biliyorum."
+      "en": "I know I may stop any session at any moment.",
+      "tr": "Her çalışmayı istediğim anda bırakabileceğimi biliyorum."
     }
   ],
   "commonErrors": [
@@ -81,8 +81,8 @@
     {
       "error": { "en": "Checklist: one long session instead of short ones.", "tr": "Kontrol listesi: kısa oturumlar yerine tek uzun oturum." },
       "fix": {
-        "en": "Split it into three sessions of about ten to fifteen minutes on different days.",
-        "tr": "Onu farklı günlerde yaklaşık on ile on beş dakikalık üç oturuma böl."
+        "en": "Split it into three sessions on different days, each with at most ten minutes of singing.",
+        "tr": "Bunu farklı günlerde üç çalışmaya böl; her birinde en çok on dakika söyle."
       }
     }
   ],

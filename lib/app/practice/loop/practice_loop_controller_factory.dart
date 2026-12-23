@@ -1,4 +1,8 @@
+import 'package:flutter/widgets.dart';
+
 import '../../audio/audio_input_controller.dart';
+import '../../curriculum/v1_lesson.dart';
+import '../../drill/drill_generator.dart';
 import '../own_recording/own_recording.dart';
 import '../own_recording/own_recording_preference.dart';
 import '../practice_audio_input.dart';
@@ -70,4 +74,26 @@ Future<SetupProfile?> loadSetupProfileOrNull(SetupProfileStore store) async {
   } on Object {
     return null;
   }
+}
+
+/// The lesson's drill, when this build can generate it on the screen.
+V1Drill? supportedDrillOf(V1Lesson lesson) =>
+    switch (lesson.practice.anyDrill) {
+      final d? when supportsDrill(d) => d,
+      _ => null,
+    };
+
+/// The answer of the guard in front of a start; a guard that fails says no.
+Future<bool> startAllowed(Future<bool> Function() guard) async {
+  try {
+    return await guard();
+  } on Object {
+    return false;
+  }
+}
+
+/// True while the app is in front (no state reported yet counts as in front).
+bool appInForeground() {
+  final life = WidgetsBinding.instance.lifecycleState;
+  return life == null || life == AppLifecycleState.resumed;
 }

@@ -14,8 +14,8 @@
       "tr": "5 notalık gam do, re, mi, fa, sol ve geri dönüştür: 1-2-3-4-5-4-3-2-1."
     },
     {
-      "en": "The app places the scale in the upper middle of your comfortable range, so the break falls inside it. After the break-notes lesson in this module, it uses the notes you marked.",
-      "tr": "Uygulama gamı rahat menzilinin üst-orta bölgesine yerleştirir; böylece geçiş bölgesi gamın içine düşer. Bu modüldeki geçiş notaları dersinden sonra senin işaretlediğin notaları kullanır."
+      "en": "The app places the scale inside your comfortable range. It does not know where your break is, so you may cross it or not; both are fine.",
+      "tr": "Uygulama gamı rahat menzilinin içine yerleştirir. Geçiş bölgenin nerede olduğunu bilmez; bu yüzden onu geçebilirsin de geçmeyebilirsin de; ikisi de olur."
     },
     {
       "en": "Keep every note the same size and lightness. Don't lean harder on the notes above the break.",
@@ -26,8 +26,8 @@
       "tr": "Notaları tek, yumuşak bir çizgide birleştir. ♩=60'ta her adımı hissedecek zamanın var."
     },
     {
-      "en": "A crack or a sudden flip is normal while you learn. Make the sound lighter and slower, never louder.",
-      "tr": "Öğrenirken sesin kırılması ya da birden değişmesi normaldir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil."
+      "en": "A crack or a sudden flip can happen; it is not a mistake. Make the sound lighter and slower, never louder. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today. A jump in the line is only a hint and never fails the task.",
+      "tr": "Ses kırılabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
     }
   ],
   "referenceAudio": {
@@ -47,8 +47,8 @@
       "A5"
     ],
     "task": {
-      "en": "Sing the scale 4 times on “oo” or “ah” at ♩=60, one note per click, holding the last 1 for two clicks. Rest between rounds. If sol feels tight, turn back at mi for that round.",
-      "tr": "Gamı ♩=60'ta “u” ya da “a” ile 4 kez söyle; her klike bir nota, son 1'i iki klik tut. Turlar arasında dinlen. Sol sıkışık gelirse o turda mi'den dön."
+      "en": "Sing the scale 4 times on “oo” or “ah” at ♩=60, one note per click, holding the last 1 for two clicks. Rest between rounds. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
+      "tr": "Gamı ♩=60'ta “u” ya da “a” ile 4 kez söyle; her klike bir nota, son 1'i iki klik tut. Turlar arasında dinlen. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
     },
     "sequence": "1-2-3-4 | 5-4-3-2 | 1:h hr | ×4",
     "tempo": {

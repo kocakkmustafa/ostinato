@@ -67,8 +67,19 @@ const bool ostinatoProgressSyncAvailable = false;
 /// request or status call is ever made, and the purchase rule is unchanged.
 /// Turning it on needs a separate founder approval, store text/declaration
 /// updates and Core's server side deployed. Rollback: leave this false (or
-/// revert the PR); a device that already holds the permanent block keeps it.
+/// revert the PR); a device that already holds the permanent block keeps it,
+/// and one that kept an "under 13" answer gets no ordinary sign-up (O2-057).
 const bool ostinatoParentalConsentEnabled = false;
+
+/// O2-057 (legal answer accepted, founder's word 2026-12-22, O1 and O3): an
+/// account that never stated its age is asked once at every start until it
+/// answers, and its account page stays limited until then. Practice, progress
+/// and a paid right are not touched. While false (default) the question is
+/// only on the account and membership pages, as before. Core's age table
+/// (`20261222180000_motion_age_table.sql`) must be live before any build with
+/// this Core is published, also with this switch off. Rollback: leave this
+/// false (or revert the PR); nothing is stored for it.
+const bool ostinatoAgeQuestionAtOpening = false;
 
 /// O2-161: keyboard input by cable (`lib/app/midi/`, `MidiInput.swift`,
 /// `MidiInput.kt`). While false the app makes no keyboard object and never

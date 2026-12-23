@@ -42,16 +42,16 @@
     "measurement": ["M!"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "Listen to one bar of the accompaniment, then sing the sixteen bars on 'la' at ♩=80, following every slur, dot and accent. Practise at a slower tempo first if you need to; the checkpoint passes at ♩=80. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşliğin bir ölçüsünü dinle, sonra on altı ölçüyü 'la' ile ♩=80'de her bağa, noktaya ve vurguya uyarak söyle. Gerekirse önce daha yavaş tempoda çalış; geçiş ♩=80'de geçilir. Eşlik mikrofona karışmasın diye kulaklık kullan."
+      "en": "Listen to the sample, then sing the sixteen bars on 'la' at ♩=80, following every slur, dot and accent. Practise at a slower tempo first if you need to; the goal is ♩=80.",
+      "tr": "Örneği dinle, sonra on altı ölçüyü 'la' ile ♩=80'de her bağa, noktaya ve vurguya uyarak söyle. Gerekirse önce daha yavaş tempoda çalış; hedef ♩=80."
     },
     "sequence": "1-2-3-4 | 5:h 3:h | 4:e er 4:e er 3:e er 3:e er | 2:w | 1-2-3-4 | 5:h 6:h | 5:e er 4:e er 3:e er 2:e er | 1:w | 3:e er 3:e er 4:e er 5:e er | 6:h 5:h | 4:e er 4:e er 3:e er 2:e er | 3:h 2:h | 1-2-3-4 | 5-6-5-3 | 4-2-7,-2 | 1:w",
     "tempo": { "open": 80, "target": 80 },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 3 pitch and timing accuracy. Staccato notes end in silence, legato bars have no gaps, and each accent is at least 3 dB above the notes around it.",
-        "tr": "Seviye 3 perde ve zamanlama ölçütü. Staccato notalar sessizlikle biter, bağlı ölçülerde boşluk olmaz ve her vurgu çevresindeki notalardan en az 3 dB yüksektir."
+        "en": "Level 3 pitch and timing accuracy. Staccato notes end in silence, legato bars have no gaps, and each accent is at least 3 dB above the notes around it. The difference in loudness is only a hint and never fails the task.",
+        "tr": "Seviye 3 perde ve zamanlama ölçütü. Staccato notalar sessizlikle biter, bağlı ölçülerde boşluk olmaz ve her vurgu çevresindeki notalardan en az 3 dB yüksektir. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

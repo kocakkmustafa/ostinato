@@ -135,7 +135,8 @@ void main() {
       }
     });
 
-    test('every minor finds the real birth month, in every month', () {
+    test('every child of the answer finds the real birth month, in every '
+        'month, and nobody older fits', () {
       for (var m = 1; m <= 12; m++) {
         final today = DateTime(2027, m, 15);
         final years = parentRequestBirthYears(today);
@@ -145,8 +146,19 @@ void main() {
             final born = !DateTime(year, month).isAfter(today);
             expect(
               fitsParentRequest(year, month, today),
-              born && age < 18,
+              born && age < 13,
               reason: '$year-$month in month $m',
+            );
+            // The answer was given a year earlier.
+            expect(
+              fitsParentRequest(
+                year,
+                month,
+                today,
+                answeredOn: DateTime(2026, m, 15),
+              ),
+              born && age < 14,
+              reason: '$year-$month in month $m, answered in 2026',
             );
             if (born && age < 18) expect(years, contains(year));
           }
@@ -166,14 +178,40 @@ void main() {
   });
 
   group('country', () {
-    test('without a confirmed age table the parent path is closed', () {
-      // A confirmation must name the table of the pinned Core.
-      expect(ageRulesConfirmedVersion, anyOf(isNull, MotionAgePolicy.version));
-      expect(ageRulesConfirmed, ageRulesConfirmedVersion != null);
+    // Legal answer accepted, founder's word 2026-12-22, O1 to O3. Another age
+    // in Core is another version and needs its own decision.
+    test('the ages of the decided table', () {
+      const decided = {
+        13: 'BE EE FI GB IS LV MT NO PT SE US',
+        14: 'AT BG CA CN CY ES IT KR LT',
+        15: 'CZ DK FR GR SI',
+        16: 'AR AU BR CH DE HR HU IE JP LI LU NL PL RO SK',
+        18: 'AE ID IN MX SA TR',
+      };
+      expect(
+        {
+          for (final MapEntry(key: age, value: countries) in decided.entries)
+            for (final country in countries.split(' ')) country: age,
+        },
+        {
+          for (final MapEntry(key: country, value: rule)
+              in MotionAgePolicy.rules.entries)
+            country: rule.consentAge,
+        },
+      );
+      expect(MotionAgePolicy.defaultRule.consentAge, 18);
+      expect(MotionAgePolicy.minimumAge, 13);
+      expect(MotionAgePolicy.adultAge, 18);
+    });
+
+    test('without a decided age table the parent path is closed', () {
+      // The decision must name the table of the pinned Core.
+      expect(ageRulesConfirmedVersion, MotionAgePolicy.version);
+      expect(ageRulesConfirmed, isTrue);
       expect(
         ostinatoParentalConsentEnabled && !ageRulesConfirmed,
         isFalse,
-        reason: 'the parent path opens only with a confirmed age table',
+        reason: 'the parent path opens only with a decided age table',
       );
     });
 
@@ -202,6 +240,7 @@ void main() {
     Future<ParentalConsentController> open(
       WidgetTester tester, {
       required DateTime today,
+      DateTime? answeredOn,
       Future<String?> Function()? store,
     }) async {
       final c = ParentalConsentController(
@@ -216,6 +255,7 @@ void main() {
           home: ParentalConsentPage(
             controller: c,
             clock: () => today,
+            answeredOn: answeredOn,
             storefrontCountry: store ?? () async => null,
           ),
         ),
@@ -259,7 +299,11 @@ void main() {
 
     testWidgets('turned 13 long after the start: the account opens with the '
         'real month', (tester) async {
-      final c = await open(tester, today: DateTime(2027, 8, 2));
+      final c = await open(
+        tester,
+        today: DateTime(2027, 8, 2),
+        answeredOn: DateTime(2026, 12, 22),
+      );
       await pick(tester, 'Birth month', '12');
       await pick(tester, 'Birth year', '2013');
       await create(tester);
@@ -267,12 +311,15 @@ void main() {
       expect(gateway.age!.birthYearMonth, '2013-12');
     });
 
-    testWidgets('an adult birth month gets a sentence, not a dead button', (
-      tester,
-    ) async {
-      final c = await open(tester, today: DateTime(2026, 12, 22));
-      await pick(tester, 'Birth month', '1');
-      await pick(tester, 'Birth year', '2008');
+    testWidgets('13 or more on the day of the answer gets a sentence, not an '
+        'account outside the approval', (tester) async {
+      final c = await open(
+        tester,
+        today: DateTime(2027, 8, 2),
+        answeredOn: DateTime(2026, 12, 22),
+      );
+      await pick(tester, 'Birth month', '6');
+      await pick(tester, 'Birth year', '2013');
       await create(tester);
       expect(find.text(ParentalConsentCopy.checkBirthDate.$1), findsOneWidget);
       expect(c.phase, ConsentPhase.approved);
@@ -373,15 +420,13 @@ void main() {
       }
     });
 
-    test('left while the account was made: still reported', () async {
+    test('left while the account was made: it still ends well', () async {
       final gateway = _Gateway()..state = MotionParentalConsent.approved;
-      var created = 0;
       final c = ParentalConsentController(
         gateway: gateway,
         tokenStore: ConsentTokenStore(directory: root),
         markBlocked: () async {},
         locale: 'en',
-        onAccountCreated: () => created++,
       );
       await c.load();
       final making = c.createAccount(
@@ -396,7 +441,7 @@ void main() {
       );
       c.dispose();
       expect(await making, isTrue);
-      expect(created, 1);
+      expect(await ConsentTokenStore(directory: root).started(), isFalse);
     });
 
     test(

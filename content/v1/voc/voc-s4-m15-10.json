@@ -22,16 +22,16 @@
       "tr": "İki yarım ses var: mi–fa ve si–do. Çıkarken si'yi üstteki do'ya doğru yaslandır."
     },
     {
-      "en": "One syllable per click. Breathe before you start; the whole line takes about fifteen seconds at ♩=70.",
-      "tr": "Her klike bir hece. Başlamadan nefes al; dizinin tamamı ♩=70'te yaklaşık on beş saniye sürer."
+      "en": "One syllable per click. Breathe before you start and again after the 9, or anywhere you need to. A breath is always allowed and never fails the task.",
+      "tr": "Her klike bir hece. Başlamadan önce ve 9'dan sonra yeniden nefes al ya da ihtiyaç duyduğun her yerde. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
     },
     {
-      "en": "The app places the scale inside your comfortable range. If 9 feels tight, skip it and turn back at the top do; that does not count as a different note.",
-      "tr": "Uygulama gamı rahat menzilinin içine yerleştirir. 9 sıkışık gelirse onu atla ve üst do'da geri dön; bu farklı nota sayılmaz."
+      "en": "The app places the scale inside your comfortable range. If a note is not easy, leave it out and end the exercise there.",
+      "tr": "Uygulama gamı rahat menzilinin içine yerleştirir. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir."
     },
     {
-      "en": "Work only in your comfortable range. If a note is not comfortable, change the octave or skip it. Extending range is never forcing.",
-      "tr": "Yalnız rahat menzilinde çalış. Bir nota rahat değilse oktav değiştir ya da atla. Menzili genişletmek zorlamak değildir."
+      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Extending range is never forcing. If your throat feels tight, stop singing for today.",
+      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzili genişletmek zorlamak değildir. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {
@@ -69,7 +69,8 @@
   "safety": [
     "Ç",
     "V1",
-    "V2"
+    "V2",
+    "V4"
   ],
   "prerequisites": [],
   "selfCheck": [

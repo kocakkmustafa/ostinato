@@ -23,8 +23,8 @@
       "tr": "Mi ile fa arası küçük basamaktır (yarım ses). Onu dar tut; buradaki öteki basamaklar tam sestir."
     },
     {
-      "en": "Find do first, then sing the line once without hearing it. The line plays after your try so you can compare.",
-      "tr": "Önce do'yu bul, sonra satırı duymadan bir kez söyle. Satır, karşılaştırabilmen için denemenden sonra çalar."
+      "en": "Find do first, then sing the line once without hearing it. After your try, play the sample and compare.",
+      "tr": "Önce do'yu bul, sonra satırı duymadan bir kez söyle. Denemenden sonra örneği çal ve karşılaştır."
     }
   ],
   "referenceAudio": {

@@ -26,8 +26,8 @@
       "tr": "Yüksek notalarda alttakilerde kullandığın rahat açıklığı koru. Hafif söylenen yüksek nota, gür söylenenle aynı sayılır."
     },
     {
-      "en": "The tune spans more than an octave. The app places it in your comfortable range. If the top notes are not comfortable, sing them an octave lower.",
-      "tr": "Ezgi bir oktavdan geniş bir alan tutar. Uygulama onu rahat menziline yerleştirir. Üst notalar rahat değilse onları bir oktav aşağıda söyle."
+      "en": "The tune spans more than an octave. The app places it in your comfortable range. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
+      "tr": "Ezgi bir oktavdan geniş bir alan tutar. Uygulama onu rahat menziline yerleştirir. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the 16-bar melody in degrees. Listen to one bar of the accompaniment, then sing the melody on 'la' at ♩=66. Start at ♩=45 if you like; the lesson counts at ♩=66. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Uygulama 16 ölçülük ezgiyi derecelerle gösterir. Eşlikten bir ölçü dinle, sonra ezgiyi 'la' ile ♩=66'da söyle. İstersen ♩=45'te başla; ders ♩=66'da sayılır. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "The app shows the 16-bar melody in degrees. Listen to the sample, then sing the melody on 'la' at ♩=66. Start at ♩=45 if you like; the goal is ♩=66. Sing in your own octave.",
+      "tr": "Uygulama 16 ölçülük ezgiyi derecelerle gösterir. Örneği dinle, sonra ezgiyi 'la' ile ♩=66'da söyle. İstersen ♩=45'te başla; hedef ♩=66. Kendi oktavında söyle."
     },
     "tempo": {
       "open": 66,
@@ -93,8 +93,8 @@
         "tr": "En üst notalarda farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "Don't push up to them. Sing that phrase at ♩=45 with the same easy space you use lower down. If a note is still not comfortable, sing it an octave lower.",
-        "tr": "Onlara doğru itme. O cümleyi ♩=45'te, alt notalardaki rahat açıklıkla söyle. Bir nota yine rahat değilse onu bir oktav aşağıda söyle."
+        "en": "Don't push up to them. Sing that phrase at ♩=45 with the same easy space you use lower down. If a note is not easy, leave it out.",
+        "tr": "Onlara doğru itme. O cümleyi ♩=45'te, alt notalardaki rahat açıklıkla söyle. Bir nota kolay gelmiyorsa onu atla."
       }
     },
     {

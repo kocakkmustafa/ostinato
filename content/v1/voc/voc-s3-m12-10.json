@@ -26,8 +26,8 @@
       "tr": "9–11. ölçüler ♭6 ve ♭7'den geçerek 8'e çıkar. 12. ölçüden itibaren nakarat 4, 5 ve ♭6 çevresinde döner, bir kez daha 8'e çıkar ve 1'de biter."
     },
     {
-      "en": "The tune covers more than an octave, from low ♭7 to 8. The app places it in your comfortable range. Sing the melody only, on “la”; if the top notes are not comfortable, sing them an octave lower.",
-      "tr": "Ezgi alttaki ♭7'den 8'e, bir oktavdan geniş bir alan tutar. Uygulama onu rahat menziline yerleştirir. Yalnız ezgiyi “la” ile söyle; üst notalar rahat değilse onları bir oktav aşağıda söyle."
+      "en": "The tune covers more than an octave, from low ♭7 to 8. The app places it in your comfortable range. Sing the melody only, on “la”. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
+      "tr": "Ezgi alttaki ♭7'den 8'e, bir oktavdan geniş bir alan tutar. Uygulama onu rahat menziline yerleştirir. Yalnız ezgiyi “la” ile söyle. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "The app shows the melody in degrees: a pickup and 19 bars. Listen to one bar of the accompaniment, then sing the melody on “la” at ♩=80, starting with the pickup. The source is in cut time (two half-note beats per bar); the app counts quarters. Start at ♩=55 if you like; the lesson counts at ♩=80. Only the top line of the source's four-part setting is measured; the accompaniment is Ostinato's own. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Uygulama ezgiyi derecelerle gösterir: bir öncü nota ve 19 ölçü. Eşliğin bir ölçüsünü dinle, sonra öncü notadan başlayarak ezgiyi “la” ile ♩=80'de söyle. Kaynak kesik ölçüdedir (ölçüde iki ikilik vuruş); uygulama dörtlükleri sayar. İstersen ♩=55'te başla; ders ♩=80'de sayılır. Kaynaktaki dört sesli düzenlemenin yalnız üst sesi ölçülür; eşlik Ostinato'nundur. Kendi oktavında söyle. Eşlik mikrofona karışmasın diye kulaklık kullan."
+      "en": "The app shows the melody in degrees: a pickup and 19 bars. Listen to the sample, then sing the melody on “la” at ♩=80, starting with the pickup. The source is in cut time (two half-note beats per bar); the app counts quarters. Start at ♩=55 if you like; the goal is ♩=80. Only the top line of the source's four-part setting is measured. Sing in your own octave.",
+      "tr": "Uygulama ezgiyi derecelerle gösterir: bir öncü nota ve 19 ölçü. Örneği dinle, sonra öncü notadan başlayarak ezgiyi “la” ile ♩=80'de söyle. Kaynak kesik ölçüdedir (ölçüde iki ikilik vuruş); uygulama dörtlükleri sayar. İstersen ♩=55'te başla; hedef ♩=80. Kaynaktaki dört sesli düzenlemenin yalnız üst sesi ölçülür. Kendi oktavında söyle."
     },
     "sequence": "2/2: hr qr 1:q | 1 5 5 4 | b3 2 1 b7, | 1 2 b3 4 | 5:h. 1:q | 1 5 5 4 | b3 2 1 b7, | 1 2 b3 4 | 5:h qr 5:q | b6 4 5 b6 | b7 1' 5 4 | b3 1 2 b3 | 4:h b3 4 | 5:h b6 5 | 5 4 b3 2 | 1:h b3:e 2:e 1:q | 4:h b3 4 | 5 b6 b7 1' | 5 4 b3 2 | 1:h",
     "tempo": {

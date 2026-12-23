@@ -10,8 +10,8 @@
   },
   "explanation": [
     {
-      "en": "Wear headphones for every lesson in this module, at a low volume. The accompaniment plays in your ears and the microphone hears only your voice. Without headphones, the app cannot tell your part from the accompaniment, so the lesson falls back to self-check.",
-      "tr": "Bu modülün her dersinde kulaklığı düşük seste tak. Eşlik kulağında çalar, mikrofon yalnız senin sesini duyar. Kulaklık yoksa uygulama partini eşlikten ayıramaz; ders öz-kontrole düşer."
+      "en": "In this module you sing one part of two. When you sing your part alone, the app checks it with the phone's own microphone. While a drone or another voice plays, the microphone stays off: listen and compare by ear. Headphones are fine then, at a low volume.",
+      "tr": "Bu modülde iki partiden birini söylersin. Partini tek başına söylerken uygulama onu telefonun kendi mikrofonuyla denetler. Bir dron ya da başka bir ses çalarken mikrofon kapalı kalır: dinle ve kulağınla karşılaştır. O sırada düşük seste kulaklık kullanabilirsin."
     },
     {
       "en": "This round is in 6/8: six eighths in a bar, felt as two big beats.",
@@ -26,8 +26,8 @@
       "tr": "Diğer ses tek başına başlar. Sen iki ölçü sonra, o mi-re-mi-fa-sol'e geldiğinde girersin."
     },
     {
-      "en": "The top do in the eighths is the highest note of your line. Sing it lightly; if it is not comfortable, sing those three notes an octave lower. It counts the same.",
-      "tr": "Sekizliklerdeki üst do partinin en yüksek notasıdır. Hafif söyle; rahat değilse o üç notayı bir oktav aşağıda söyle. Aynı sayılır."
+      "en": "The top do in the eighths is the highest note of your line. Sing it lightly. If a note is not easy, leave it out.",
+      "tr": "Sekizliklerdeki üst do partinin en yüksek notasıdır. Onu hafifçe söyle. Bir nota kolay gelmiyorsa onu atla."
     }
   ],
   "referenceAudio": {

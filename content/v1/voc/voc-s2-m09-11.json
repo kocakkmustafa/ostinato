@@ -2,13 +2,13 @@
   "id": "voc-s2-m09-11",
   "title": { "en": "Your own warm-up and stop signals", "tr": "Kendi ısınman ve durma sinyallerin" },
   "goal": {
-    "en": "Builds a five-minute warm-up order from earlier lessons, runs it once with three measured parts, and names their own stop signals.",
-    "tr": "Önceki derslerden beş dakikalık bir ısınma sırası kurar, üç parçası ölçülerek bir kez uygular ve kendi durma sinyallerini sayar."
+    "en": "Builds a five-minute warm-up order from earlier lessons, runs it once, and names their own stop signals.",
+    "tr": "Önceki derslerden beş dakikalık bir ısınma sırası kurar, bir kez uygular ve kendi durma sinyallerini sayar."
   },
   "explanation": [
     {
-      "en": "A warm-up prepares, it does not test. It wakes the voice up gently before the real work.",
-      "tr": "Isınma hazırlar, sınamaz. Asıl çalışmadan önce sesi nazikçe uyandırır."
+      "en": "A warm-up is an easy start, not a test. Begin gently before the real work.",
+      "tr": "Isınma kolay bir başlangıçtır, sınav değil. Asıl çalışmadan önce yumuşakça başla."
     },
     {
       "en": "Build a short order from what you know: settle and breathe, a gentle hum, lip-trill slides, then a small line such as 1-2-3-2-1 or the arpeggio 1-3-5-3-1. Keep it about five minutes.",
@@ -19,12 +19,12 @@
       "tr": "Kolaydan biraz daha fazlasına git: hafiften doluya, dar menzilden genişe, yavaştan hızlıya."
     },
     {
-      "en": "Know your stop signals: pain, hoarseness that lasts, a scratchy throat, breathlessness or dizziness. Then stop and rest. If a voice problem lasts, ask a suitable professional; the app does not assess your voice.",
-      "tr": "Durma sinyallerini bil: ağrı, süren kısıklık, gıcıklanan boğaz, nefessizlik ya da baş dönmesi. O zaman dur ve dinlen. Bir ses sorunu sürerse uygun bir uzmana danış; uygulama sesini değerlendirmez."
+      "en": "Know your stop signals: pain, burning, hoarseness, a scratchy throat, breathlessness, dizziness or growing effort. Then stop for today. If a voice change lasts longer than two weeks or keeps coming back, see a doctor. The app does not assess your voice.",
+      "tr": "Durma işaretlerini bil: ağrı, yanma, ses kısıklığı, boğazda tahriş, nefes darlığı, baş dönmesi ya da artan çaba. O zaman bugünlük dur. Sesindeki değişiklik iki haftadan uzun sürerse ya da tekrar tekrar geri gelirse doktora git. Uygulama sesini değerlendirmez."
     },
     {
-      "en": "If a warm-up step feels effortful, remove it and keep the breath and the hum. A shorter warm-up is still a warm-up.",
-      "tr": "Bir ısınma adımı zorlu geliyorsa onu çıkar, nefesi ve mırıldanmayı tut. Kısa ısınma da ısınmadır."
+      "en": "If a warm-up step feels effortful, stop for today; do not go on humming.",
+      "tr": "Bir ısınma adımı zorluyorsa bugünlük dur; mırıldanmayı sürdürme."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Choose your warm-up steps and their order on screen, about five minutes in total. Run it once. Three steps are measured: a held hum, a 1-2-3-2-1 and a 1-3-5-3-1. Then tick the checklist.",
-      "tr": "Ekranda ısınma adımlarını ve sırasını seç; toplam yaklaşık beş dakika. Bir kez uygula. Üç adım ölçülür: tutulan bir mırıldanma, bir 1-2-3-2-1 ve bir 1-3-5-3-1. Sonra kontrol listesini işaretle."
+      "en": "Choose your warm-up steps and their order, about five minutes in total. Run it once. On the voice screen you sing its last part: 1-2-3-2-1 and 1-3-5-3-1. Then tick the checklist.",
+      "tr": "Isınma adımlarını ve sırasını seç; toplam yaklaşık beş dakika. Bir kez uygula. Ses ekranında bunun son bölümünü söylersin: 1-2-3-2-1 ve 1-3-5-3-1. Sonra kontrol listesini işaretle."
     },
     "sequence": "1-2-3-2 | 1:w | 1-3-5-3 | 1:w",
     "pass": {
@@ -63,8 +63,8 @@
       "tr": "Her adım hafif ve rahat menzilde başladı."
     },
     {
-      "en": "I can name my stop signals: pain, lasting hoarseness, a scratchy throat, breathlessness, dizziness.",
-      "tr": "Durma sinyallerimi sayabiliyorum: ağrı, süren kısıklık, gıcıklanan boğaz, nefessizlik, baş dönmesi."
+      "en": "I can name my stop signals: pain, burning, hoarseness, a scratchy throat, breathlessness, dizziness, growing effort.",
+      "tr": "Durma işaretlerimi sayabilirim: ağrı, yanma, ses kısıklığı, boğazda tahriş, nefes darlığı, baş dönmesi, artan çaba."
     },
     { "en": "I sang without straining.", "tr": "Zorlamadan söyledim." }
   ],
@@ -79,8 +79,8 @@
     {
       "error": { "en": "Checklist: one step felt effortful.", "tr": "Kontrol listesi: bir adım zorlu geldi." },
       "fix": {
-        "en": "Remove that step and keep the breath and the hum. A shorter warm-up is still a warm-up.",
-        "tr": "O adımı çıkar, nefesi ve mırıldanmayı tut. Kısa ısınma da ısınmadır."
+        "en": "Stop for today; do not go on humming. Next time, start with a shorter, softer warm-up.",
+        "tr": "Bugünlük dur; mırıldanmayı sürdürme. Bir dahaki sefere daha kısa ve yumuşak bir ısınmayla başla."
       }
     },
     {

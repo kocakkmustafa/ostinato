@@ -10,8 +10,10 @@ import 'parental_consent/consent_token_store.dart';
 // gate answer. The one exception is an under-13 result: it stays as the
 // minimal marker `{"schemaVersion":1,"blocked":true}` (no date, year, age or
 // account id) that [AgeGateStore.read] already understands, so a restricted
-// user is still restricted afterwards. Device settings and the guest root are
-// not touched. Nothing here goes to the server or the Keychain.
+// user is still restricted afterwards. An under-13 answer that waits for a
+// parent (O2-057) stays too, with its month only: sign-up does not become an
+// ordinary one because an account was deleted. Device settings and the guest
+// root are not touched. Nothing here goes to the server or the Keychain.
 //
 // Fail-closed (H-28 add-on A): if the marker cannot be written the deletion is
 // still complete, the old age gate file stays exactly as it was, a refusal
@@ -75,6 +77,8 @@ Future<void> eraseDeviceRootPersonalFiles(Directory root) async {
     }
     // The token is always removed, except a refusal that has no marker yet.
     if (!denied || markerSafe) await _clearToken(root);
+    // `UnderThirteenStore` stays as it is: no birth month and no account, only
+    // that and in which month "under 13" was the answer on this device.
   } on Object {
     // Never fail the account deletion; settleDeviceRestriction retries.
   }

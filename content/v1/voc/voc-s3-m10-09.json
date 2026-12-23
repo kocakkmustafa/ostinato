@@ -2,8 +2,8 @@
   "id": "voc-s3-m10-09",
   "title": { "en": "Resonance without pushing", "tr": "İtmeden rezonans" },
   "goal": {
-    "en": "Sings 1-2-3-2-1 softly (p), then moderately strong (mf), at least 4 dB louder, with every note within 35 cents.",
-    "tr": "1-2-3-2-1'i önce hafif (p), sonra orta güçlü (mf) söyler; mf en az 4 dB daha gürdür ve her nota 35 cent içindedir."
+    "en": "Sings 1-2-3-2-1 softly (p), then moderately strong (mf), clearly louder, with every note within 35 cents.",
+    "tr": "1-2-3-2-1'i önce hafif (p), sonra orta güçlü (mf) söyler; mf belirgin biçimde daha gürdür ve her nota 35 cent içindedir."
   },
   "explanation": [
     {
@@ -11,16 +11,16 @@
       "tr": "Daha dolgun ses daha çok itmekten değil, rahat rezonanstan gelir. Daha önce bulduğun hafif \"ng\"den başla."
     },
     {
-      "en": "Round 1 is p: soft and easy. Round 2 is mf: your comfortable stronger voice, a step up, not a shout.",
-      "tr": "1. tur p: hafif ve rahat. 2. tur mf: rahat güçlü sesin, bir basamak yukarısı; bağırma değil."
+      "en": "Round 1 is p: soft and easy. Round 2 is mf: a little stronger, but no more than the voice you use to talk to someone across a quiet room.",
+      "tr": "1. tur p: hafif ve rahat. 2. tur mf: biraz daha güçlü, ama sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın sesten fazla değil."
     },
     {
       "en": "To grow, give a little more steady breath and let the 'ah' open. Keep the throat and neck as loose as in the soft round.",
       "tr": "Büyümek için biraz daha düzenli nefes ver ve 'a'nın açılmasına izin ver. Boğazını ve boynunu hafif turdaki kadar gevşek tut."
     },
     {
-      "en": "The app compares your two rounds with each other. There is no fixed loudness target.",
-      "tr": "Uygulama iki turunu birbiriyle karşılaştırır. Sabit bir gürlük hedefi yoktur."
+      "en": "Compare your two rounds by ear. The app checks the pitch; it does not measure loudness.",
+      "tr": "İki turunu kulağınla karşılaştır. Uygulama perdeyi denetler; gürlüğü ölçmez."
     },
     {
       "en": "A louder sound often goes sharp. Keep the notes in the same place in both rounds.",
@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "The mf round is at least 4 dB louder than the p round, and at least 80% of the notes are within 35 cents (octave-folded).",
-        "tr": "mf turu p turundan en az 4 dB daha gürdür ve notaların en az %80'i 35 cent içindedir (oktav katlanmış)."
+        "en": "The mf round is at least 4 dB louder than the p round, and at least 80% of the notes are within 35 cents (octave-folded). The difference in loudness is only a hint and never fails the task.",
+        "tr": "mf turu p turundan en az 4 dB daha gürdür ve notaların en az %80'i 35 cent içindedir (oktav katlanmış). Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

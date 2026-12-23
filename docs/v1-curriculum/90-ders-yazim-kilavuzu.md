@@ -39,7 +39,7 @@ Bu belge plan satırından ders dosyasına geçişi tarif eder. Sözleşmedeki b
 | `adaptation` | 14 | Tek kolaylaştırma yolu |
 | `repertoire`, `legacy` | 15, 16 | Varsa |
 | `minutes` | 17 | 2–30 |
-| `expertPending` | 6.2 | Öğretmen onayına kadar `true` |
+| `expertPending` | 6.2 | Dışarıdan onay olmadıkça `true` |
 
 ## 2. Yazım kuralları
 

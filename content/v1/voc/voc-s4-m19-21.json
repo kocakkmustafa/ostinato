@@ -22,12 +22,12 @@
       "tr": "2. bölüm, vokaliz: geçtiğin bir vokalizi seç (Concone, Vaccai ya da kolay vokaliz) ve kendi hedef temposunda söyle."
     },
     {
-      "en": "Use your map and your routine: stance, one easy breath, breaths only at the marks, and a calm ending. Sing from memory if you can; the line on screen is allowed.",
-      "tr": "Haritanı ve rutinini kullan: duruş, rahat bir nefes, yalnız işaretlerde nefes ve sakin bir bitiş. Yapabiliyorsan ezberden söyle; ekrandaki diziye bakmak serbesttir."
+      "en": "Use your map and your routine: stance, one easy breath, breaths at the marks and wherever you need them, and a calm ending. Sing from memory if you can; the line on screen is allowed.",
+      "tr": "Haritanı ve rutinini kullan: duruş, rahat bir nefes, işaretlerde ve ihtiyaç duyduğun yerde nefes ve sakin bir bitiş. Yapabiliyorsan ezberden söyle; ekrandaki diziye bakmak serbesttir."
     },
     {
-      "en": "Each part must pass on its own; a passed part is kept, so you only redo the other one. If the top notes are not comfortable, sing them an octave lower; it counts the same.",
-      "tr": "Her bölüm kendi başına geçmeli; geçen bölüm saklanır, yalnız diğerini tekrarlarsın. Üst notalar rahat değilse onları bir oktav aşağıda söyle; aynı sayılır."
+      "en": "Each part must pass on its own; a passed part is kept, so you only redo the other one. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
+      "tr": "Her bölüm kendi başına geçmeli; geçen bölüm saklanır, yalnız diğerini tekrarlarsın. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Warm up first. Part 1: listen to one bar of the accompaniment, then sing your folk song on 'la' at its target tempo. Part 2: listen to one bar, then sing your vocalise on 'ah' at its target tempo. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Önce ısın. 1. bölüm: eşlikten bir ölçü dinle, sonra halk ezgini kendi hedef temposunda 'la' ile söyle. 2. bölüm: bir ölçü dinle, sonra vokalizini kendi hedef temposunda 'a' ile söyle. Kendi oktavında söyle. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Warm up first. Part 1: listen to the sample, then sing your folk song on 'la' at its target tempo. Part 2: listen to the sample, then sing your vocalise on 'ah' at its target tempo. Sing in your own octave.",
+      "tr": "Önce ısın. 1. bölüm: örneği dinle, sonra halk ezgini kendi hedef temposunda 'la' ile söyle. 2. bölüm: örneği dinle, sonra vokalizini kendi hedef temposunda 'a' ile söyle. Kendi oktavında söyle."
     },
     "pass": {
       "levelDefault": false,
@@ -85,8 +85,8 @@
         "tr": "En üst notalarda farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "Don't push up to them. Sing that phrase at its slow tempo with the same easy space you use lower down. If a note is still not comfortable, sing it an octave lower.",
-        "tr": "Onlara doğru itme. O cümleyi yavaş temposunda, alt notalardaki rahat açıklıkla söyle. Bir nota yine rahat değilse onu bir oktav aşağıda söyle."
+        "en": "Don't push up to them. Sing that phrase at its slow tempo with the same easy space you use lower down. If a note is not easy, leave it out.",
+        "tr": "Onlara doğru itme. O cümleyi yavaş temposunda, alt notalardaki rahat açıklıkla söyle. Bir nota kolay gelmiyorsa onu atla."
       }
     },
     {

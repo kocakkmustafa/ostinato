@@ -14,24 +14,24 @@
       "tr": "5 notalık gam her tonda aynı biçimi korur: do re mi fa sol ve geri. Yalnız başlangıç notası kayar."
     },
     {
-      "en": "Each round starts a half step higher. The app starts low enough that the top of round 6 is the high note you saved, never above it.",
-      "tr": "Her tur yarım ses yukarıda başlar. Uygulama öyle aşağıdan başlar ki 6. turun tepesi sakladığın üst nota olur, asla onun üstü değil."
+      "en": "Each round starts a half step higher. The app places as many rounds as it can inside your comfortable range.",
+      "tr": "Her tur yarım ses yukarıda başlar. Uygulama rahat menzilinin içine sığdırabildiği kadar tur yerleştirir."
     },
     {
-      "en": "The screen writes the line from your first do, so the new keys show accidentals. You still think do-re-mi-fa-sol in each new key.",
-      "tr": "Ekran diziyi ilk do'na göre yazar; bu yüzden yeni tonlarda arızalar görünür. Sen her yeni tonda yine do-re-mi-fa-sol diye düşün."
+      "en": "The steps are counted from your first do, so the new keys have accidentals. You still think do-re-mi-fa-sol in each new key.",
+      "tr": "Basamaklar ilk do'ndan sayılır; bu yüzden yeni tonlarda arızalar olur. Sen her yeni tonda yine do-re-mi-fa-sol diye düşün."
     },
     {
-      "en": "Stop at the first round where sol feels tight, scratchy or pushed. Stopping there is the goal of this lesson, not a failure.",
-      "tr": "Sol'ün sıkışık, cızırtılı ya da itilmiş geldiği ilk turda dur. Orada durmak bu dersin hedefidir, başarısızlık değil."
+      "en": "Stop at the first round where sol feels tight, scratchy or pushed. Stopping there is the goal of this lesson, not a failure. If your throat feels tight, stop singing for today.",
+      "tr": "Sol'ün sıkışık, cızırtılı ya da itilmiş geldiği ilk turda dur. Orada durmak bu dersin hedefidir, başarısızlık değil. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     },
     {
       "en": "Keep every round as light as the first. Higher does not mean louder.",
       "tr": "Her turu ilki kadar hafif tut. Daha tiz, daha gür demek değildir."
     },
     {
-      "en": "Work only in your comfortable range. If a note is not comfortable, change the octave or skip it. Extending range is never forcing.",
-      "tr": "Yalnız rahat menzilinde çalış. Bir nota rahat değilse oktav değiştir ya da atla. Menzili genişletmek zorlamak değildir."
+      "en": "Work only in your comfortable range. If a note is not easy, leave it out and end the exercise there. Extending range is never forcing. If your throat feels tight, stop singing for today.",
+      "tr": "Yalnız rahat menzilinde çalış. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir. Menzili genişletmek zorlamak değildir. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {

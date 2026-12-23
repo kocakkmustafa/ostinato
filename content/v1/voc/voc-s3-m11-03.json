@@ -18,20 +18,20 @@
       "tr": "“U” ağzı küçük, sesi hafif tutar. Dudaklarını yumuşak bir “hu” der gibi yuvarla."
     },
     {
-      "en": "The app starts the slide low in your range, so the top do stays easy and the break falls in the middle of the slide.",
-      "tr": "Uygulama kaymayı menzilinin alt tarafından başlatır; böylece üst do rahat kalır ve geçiş bölgesi kaymanın ortasına düşer."
+      "en": "Start the slide low in your range, so the top do stays easy. Your break may fall somewhere in the slide.",
+      "tr": "Kaymayı menzilinin alt tarafından başlat; böylece üst do rahat kalır. Geçiş bölgen kaymanın bir yerine düşebilir."
     },
     {
       "en": "Slide at an even speed. Don't rush the middle; that is where the voice wants to jump.",
       "tr": "Eşit hızla kay. Ortada acele etme; ses en çok orada sıçramak ister."
     },
     {
-      "en": "Go only as high as feels easy. If a top note feels tight, turn back earlier or skip it.",
-      "tr": "Yalnız rahat geldiği kadar yüksel. Bir üst nota sıkışık gelirse daha erken dön ya da onu atla."
+      "en": "Go only as high as feels easy. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
+      "tr": "Yalnız rahat geldiği kadar yüksel. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
     },
     {
-      "en": "A crack or a sudden flip is normal while you learn. Make the sound lighter and slower, never louder.",
-      "tr": "Öğrenirken sesin kırılması ya da birden değişmesi normaldir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil."
+      "en": "A crack or a sudden flip can happen; it is not a mistake. Make the sound lighter and slower, never louder. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today. A jump in the line is only a hint and never fails the task.",
+      "tr": "Ses kırılabilir ya da birden değişebilir; bu bir hata değildir. Sesi daha hafif ve daha yavaş yap, asla daha gür değil. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
     }
   ],
   "referenceAudio": {
@@ -51,14 +51,14 @@
       "A5"
     ],
     "task": {
-      "en": "Do 4 octave slides on “oo”: start on 1, slide up to the top do, hold it briefly and slide back to 1. Keep the sound going; rest between slides. If the top do is not comfortable, turn back earlier.",
-      "tr": "“U” ile 4 oktav kayması yap: 1'den başla, üst do'ya kay, kısa tut ve 1'e geri kay. Sesi kesme; kaymalar arasında dinlen. Üst do rahat değilse daha erken dön."
+      "en": "Begin with one small slide down from an easy note. Do 4 octave slides on “oo”: start on 1, slide up to the top do, hold it briefly and slide back to 1. Keep the sound going; rest between slides. If a note is not easy, leave it out.",
+      "tr": "Kolay bir notadan küçük bir aşağı kaydırmayla başla. “U” ile 4 oktav kayması yap: 1'den başla, üst do'ya kay, kısa tut ve 1'e geri kay. Sesi kesme; kaymalar arasında dinlen. Bir nota kolay gelmiyorsa onu atla."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least 3 of 4 slides the curve rises about an octave and comes back to your starting note, with no break in the sound and no jump larger than a half step.",
-        "tr": "4 kaymanın en az 3'ünde eğri yaklaşık bir oktav yükselir ve başlangıç notana döner; ses kesilmez, yarım sesten büyük sıçrama olmaz."
+        "en": "In at least 3 of 4 slides the curve rises about an octave and comes back to your starting note, with no break in the sound and no jump larger than a half step. A jump in the line is only a hint: four calm slides, or stopping early, complete the task.",
+        "tr": "4 kaymanın en az 3'ünde eğri yaklaşık bir oktav yükselir ve başlangıç notana döner; ses kesilmez, yarım sesten büyük sıçrama olmaz. Çizgideki bir sıçrama yalnızca ipucudur: dört sakin kaydırma ya da erken durmak görevi tamamlar."
       }
     }
   },

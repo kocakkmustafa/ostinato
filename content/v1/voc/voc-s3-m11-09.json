@@ -5,8 +5,8 @@
     "tr": "Geçiş notalarını bulmak"
   },
   "goal": {
-    "en": "Sings a slow scale up and down while the app watches for a pitch jump, and marks the note where the voice changes register.",
-    "tr": "Uygulama perde sıçramasını izlerken yavaş bir gamı çıkıp iner ve sesin register değiştirdiği notayı işaretler."
+    "en": "Sings a slow scale up and down and notices the note where the voice changes register.",
+    "tr": "Yavaş bir gamı çıkıp iner ve sesin register değiştirdiği notayı fark eder."
   },
   "explanation": [
     {
@@ -14,24 +14,24 @@
       "tr": "Geçiş bölgen sesinin register değiştirdiği yerdir. Yeri kişiseldir ve günden güne biraz kayabilir."
     },
     {
-      "en": "Sing a slow major scale up and back down on “ah” or “oo”. Don't hide the change; sing naturally and lightly.",
-      "tr": "“A” ya da “u” ile yavaş bir majör gam çık ve geri in. Değişimi saklamaya çalışma; doğal ve hafif söyle."
+      "en": "Sing a slow major scale up and back down on “ah” or “oo”. Don't hide the change; sing naturally and lightly. A breath is always allowed and never fails the task.",
+      "tr": "“A” ya da “u” ile yavaş bir majör gam çık ve geri in. Değişimi saklamaya çalışma; doğal ve hafif söyle. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
     },
     {
-      "en": "The screen draws your pitch. Where the curve jumps or wobbles, the app marks that note. Going up and going down may give different notes.",
-      "tr": "Ekran perdeni çizer. Eğrinin sıçradığı ya da titrediği yerde uygulama o notayı işaretler. Çıkarken ve inerken farklı notalar çıkabilir."
+      "en": "The screen draws your pitch. Where the curve jumps or wobbles, look which note it is. Going up and going down may give different notes.",
+      "tr": "Ekran perdeni çizer. Eğrinin sıçradığı ya da titrediği yerde hangi nota olduğuna bak. Çıkarken ve inerken farklı notalar çıkabilir."
     },
     {
-      "en": "The app saves only the note name, nothing else. Later lessons in this module use it to place the exercises.",
-      "tr": "Uygulama yalnız nota adını saklar, başka bir şey saklamaz. Bu modüldeki sonraki dersler alıştırmaları yerleştirmek için onu kullanır."
+      "en": "The app does not save this note. Remember it for the other lessons in this module.",
+      "tr": "Uygulama bu notayı saklamaz. Bu modüldeki diğer dersler için onu aklında tut."
     },
     {
       "en": "No jump is a fine result too. It may mean your voice already blends smoothly in this part of your range.",
       "tr": "Sıçrama olmaması da iyi bir sonuçtur. Sesinin menzilin bu bölümünde zaten yumuşakça harmanlandığını gösterebilir."
     },
     {
-      "en": "Go only as high as feels easy. If a top note feels tight, turn back earlier or skip it.",
-      "tr": "Yalnız rahat geldiği kadar yüksel. Bir üst nota sıkışık gelirse daha erken dön ya da onu atla."
+      "en": "Go only as high as feels easy. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
+      "tr": "Yalnız rahat geldiği kadar yüksel. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
     }
   ],
   "referenceAudio": {
@@ -51,8 +51,8 @@
       "A5"
     ],
     "task": {
-      "en": "Sing the scale slowly on “ah”, about two seconds per note, up to the top do and back to 1; hold the last do. The app starts in the middle of your range, so the scale climbs through your upper middle.",
-      "tr": "Gamı “a” ile yavaşça söyle; her nota yaklaşık iki saniye, üst do'ya çık ve 1'e dön; son do'yu tut. Uygulama menzilinin ortasından başlar; böylece gam üst-orta bölgenden geçer."
+      "en": "Sing the scale slowly on “ah”, about two seconds per note, up to the top do and back to 1; hold the last do. The app places the scale inside your comfortable range.",
+      "tr": "Gamı “a” ile yavaşça söyle; her nota yaklaşık iki saniye, üst do'ya çık ve 1'e dön; son do'yu tut. Uygulama gamı rahat menzilinin içine yerleştirir."
     },
     "sequence": "1:h 2:h | 3:h 4:h | 5:h 6:h | 7:h 8:h | 7:h 6:h | 5:h 4:h | 3:h 2:h | 1:w",
     "pass": {
@@ -67,7 +67,8 @@
   "safety": [
     "Ç",
     "V1",
-    "V2"
+    "V2",
+    "V4"
   ],
   "prerequisites": [],
   "selfCheck": [
@@ -95,8 +96,8 @@
         "tr": "Farklı nota: üst notalar biraz alçak."
       },
       "fix": {
-        "en": "Lighten the sound and hear each top note a little higher. If they feel tight, turn back lower.",
-        "tr": "Sesi hafiflet ve her üst notayı kafanda biraz daha yüksek duy. Sıkışık gelirlerse daha aşağıda dön."
+        "en": "Lighten the sound and hear each top note a little higher. If a note is not easy, leave it out.",
+        "tr": "Sesi hafiflet ve her üst notayı kafanda biraz daha yüksek duy. Bir nota kolay gelmiyorsa onu atla."
       }
     },
     {

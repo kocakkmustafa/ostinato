@@ -23,8 +23,8 @@
       "tr": "Rahat 1'inden (do) başla, sesi kesmeden 3'e (mi) çık ve geri in. İki tam ses küçük ve rahat bir mesafedir."
     },
     {
-      "en": "The screen draws your pitch as a curve. Only the shape is checked: up first, then back down.",
-      "tr": "Ekran perdeni bir eğri olarak çizer. Yalnız biçime bakılır: önce yukarı, sonra aşağı."
+      "en": "The screen draws your pitch as a curve. The app only counts your slides; look at the shape yourself: up first, then back down.",
+      "tr": "Ekran perdeni bir eğri olarak çizer. Uygulama yalnız kaydırmalarını sayar; biçime kendin bak: önce yukarı, sonra aşağı."
     }
   ],
   "referenceAudio": {

@@ -5,8 +5,8 @@
     "tr": "Kontrollü scoop"
   },
   "goal": {
-    "en": "Enters 6 notes from just below with a short scoop and settles on each within 200 ms.",
-    "tr": "6 notaya hemen altından kısa bir scoop'la girer ve her birine 200 ms içinde yerleşir."
+    "en": "Enters 6 notes from just below with a short scoop and settles on each quickly.",
+    "tr": "6 notaya hemen altından kısa bir scoop'la girer ve her birine çabucak yerleşir."
   },
   "explanation": [
     {
@@ -26,8 +26,8 @@
       "tr": "Var ve orada kal. Notayı geçip geri inme."
     },
     {
-      "en": "Use scoops on a few chosen notes, not on every note. Keep the voice light; if the throat tightens, stop and rest.",
-      "tr": "Scoop'u her notada değil, seçtiğin birkaç notada kullan. Sesi hafif tut; boğaz sıkışırsa dur ve dinlen."
+      "en": "Use scoops on a few chosen notes, not on every note. Keep the voice light. If your throat feels tight, stop singing for today.",
+      "tr": "Scoop'u her notada değil, seçtiğin birkaç notada kullan. Sesi hafif tut. Boğazın sıkışırsa bugünlük söylemeyi bırak."
     }
   ],
   "referenceAudio": {
@@ -62,6 +62,7 @@
   "safety": [
     "Ç",
     "V1",
+    "V2",
     "V5"
   ],
   "prerequisites": [],

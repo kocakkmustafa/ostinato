@@ -963,6 +963,74 @@ void main() {
       }
     });
 
+    testWidgets('O2-057: the age question waits for a start under way', (
+      t,
+    ) async {
+      final records = level1Done();
+      final next = V1CourseState(catalog, records, const {}).next!;
+      final missing = Completer<bool>();
+      final atPlay = Completer<bool>();
+      var checks = 0;
+      final rig = _Rig();
+      await _boot(
+        t,
+        AccountScope(
+          currentUserId: 'u1',
+          connection: AccountConnection(
+            userId: ValueNotifier<String?>('u1'),
+            pageBuilder: (_) => const SizedBox(),
+            requirePaidAccess: (_) async => true,
+            ageQuestion: AgeQuestion(
+              missing: () => missing.future,
+              pageBuilder: (_) => const Scaffold(body: Text('AGE_QUESTION')),
+            ),
+          ),
+          child: _stage(
+            rig,
+            progress: _Memory(records),
+            paidFeaturesAvailable: true,
+            paidAccessCheck: () async =>
+                checks++ == 0 ? true : await atPlay.future,
+          ),
+        ),
+      );
+      expect(shown(t), next.id);
+      await _play(t);
+      expect(checks, greaterThan(1), reason: 'Play asks for the paid right');
+      expect(rig.controller?.running ?? false, isFalse);
+      missing.complete(true);
+      for (var i = 0; i < 5; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('AGE_QUESTION'), findsNothing);
+      atPlay.complete(true);
+      // The preview of three seconds may come first.
+      for (var i = 0; i < 40 && !rig.controller!.running; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+        expect(find.text('AGE_QUESTION'), findsNothing);
+      }
+      expect(rig.controller!.running, isTrue);
+      expect(find.text('AGE_QUESTION'), findsNothing);
+      // Paused by the background: "Continue" stands there, still a practice.
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        t.binding.handleAppLifecycleStateChanged(state);
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      for (var i = 0; i < 5; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      expect(rig.controller!.phase, PracticePhase.paused);
+      expect(find.text('AGE_QUESTION'), findsNothing);
+      await _dispose(t, rig);
+    });
+
     testWidgets('(a) no access check wired: treated as free', (t) async {
       final records = level1Done();
       final next = V1CourseState(catalog, records, const {}).next!;

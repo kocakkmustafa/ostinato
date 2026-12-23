@@ -18,12 +18,12 @@
       "tr": "Sesler farklıdır. Birçok kişi yaklaşık bir oktav arayla konuşur ve söyler; bu yüzden çoğu zaman kendi oktavının dışında bir nota duyarsın."
     },
     {
-      "en": "In this lesson the notes play in different octaves on purpose: some low, some high. Do not copy the octave; find the same note where your voice is easy.",
-      "tr": "Bu derste notalar bilerek farklı oktavlarda çalar: kimi alçak, kimi yüksek. Oktavı kopyalama; aynı notayı sesinin rahat olduğu yerde bul."
+      "en": "The octave does not matter here: find the same note where your voice is easy.",
+      "tr": "Oktav burada önemli değil: aynı notayı sesinin rahat olduğu yerde bul."
     },
     {
-      "en": "Hum softly first. If the note feels strained, try one octave away.",
-      "tr": "Önce hafifçe mırıldan. Nota zorluyorsa bir oktav öteyi dene."
+      "en": "Hum softly first. If a note is not easy, leave it out.",
+      "tr": "Önce hafifçe mırıldan. Bir nota kolay gelmiyorsa onu atla."
     },
     {
       "en": "The app compares notes octave-folded: the same note in any octave counts as correct.",
@@ -91,8 +91,8 @@
         "tr": "Farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "Replay the note, hum it softly first, then sing it with a little more energy.",
-        "tr": "Notayı yeniden dinle, önce hafifçe mırıldan, sonra biraz daha canlı söyle."
+        "en": "Replay the note, hum it softly first, then sing it again calmly.",
+        "tr": "Notayı yeniden dinle, önce yumuşakça mırıldan, sonra sakince yeniden söyle."
       }
     },
     {

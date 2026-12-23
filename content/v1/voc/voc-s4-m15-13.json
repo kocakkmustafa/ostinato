@@ -10,28 +10,28 @@
   },
   "explanation": [
     {
-      "en": "After range work, end with a cool-down: a few minutes of soft, easy sound that brings the voice back to speaking.",
-      "tr": "Menzil çalışmasından sonra bir soğumayla bitir: sesi konuşmaya geri getiren birkaç dakikalık yumuşak ve rahat ses."
+      "en": "After range work, end with a cool-down: a few minutes of soft, easy sound before you stop.",
+      "tr": "Menzil çalışmasından sonra bir soğumayla bitir: bırakmadan önce birkaç dakikalık yumuşak ve rahat ses."
     },
     {
-      "en": "Signs of fatigue: a voice that feels heavy, a scratchy throat, notes that need more effort than at the start, or a top note that keeps getting lower. When you notice one, stop range work for today.",
-      "tr": "Yorgunluk işaretleri: ağır hissettiren bir ses, gıcıklanan bir boğaz, başlangıçtakinden fazla çaba isteyen notalar ya da giderek alçalan bir üst nota. Birini fark edince bugünlük menzil çalışmasını bırak."
+      "en": "Signs of fatigue: a voice that feels heavy, a scratchy throat, notes that need more effort than at the start, or a top note that keeps getting lower. When you notice one, stop singing for today and leave out the cool-down hum too.",
+      "tr": "Yorgunluk işaretleri: ağır hissettiren bir ses, gıcıklanan bir boğaz, başlangıçtakinden fazla çaba isteyen notalar ya da giderek alçalan bir üst nota. Birini fark edersen bugünlük söylemeyi bırak ve soğuma mırıltısını da atla."
     },
     {
-      "en": "Stop at once for pain, burning, dizziness or effort that keeps growing. Don't try to fix it with an exercise.",
-      "tr": "Ağrı, yanma, baş dönmesi ya da giderek artan zorlanmada hemen dur. Bunu bir alıştırmayla düzeltmeye çalışma."
+      "en": "Stop at once, and for today, for pain, burning, dizziness, breathlessness, a scratchy throat or effort that keeps growing. Don't try to fix it with an exercise.",
+      "tr": "Ağrı, yanma, baş dönmesi, nefes darlığı, boğazda tırmalanma ya da giderek artan zorlanmada hemen dur ve bugünlük bırak. Bunu bir alıştırmayla düzeltmeye çalışma."
     },
     {
       "en": "The cool-down: hum 5-4-3-2-1 softly on “mm” twice, in the lower middle of your range. Then say a few ordinary words.",
       "tr": "Soğuma: menzilinin alt-orta bölgesinde “mm” ile 5-4-3-2-1'i iki kez yumuşakça mırıldan. Sonra birkaç sıradan kelime söyle."
     },
     {
-      "en": "Keep the hum small and easy. The microphone only checks that the notes come in order; the cool-down is not a test.",
-      "tr": "Mırıldanmayı küçük ve rahat tut. Mikrofon yalnız notaların sırayla geldiğine bakar; soğuma bir sınav değildir."
+      "en": "Keep the hum small and easy. The app shows your pitch line; the cool-down is not a test.",
+      "tr": "Mırıldanmayı küçük ve rahat tut. Uygulama perde çizgini gösterir; soğuma bir sınav değildir."
     },
     {
-      "en": "If a voice problem lasts or keeps coming back, ask a suitable professional. The app does not assess your voice.",
-      "tr": "Bir ses sorunu sürerse ya da tekrar ederse uygun bir uzmana danış. Uygulama sesini değerlendirmez."
+      "en": "If a voice change lasts longer than two weeks or keeps coming back, see a doctor. The app does not assess your voice.",
+      "tr": "Sesindeki değişiklik iki haftadan uzun sürerse ya da tekrar tekrar geri gelirse doktora git. Uygulama sesini değerlendirmez."
     }
   ],
   "referenceAudio": {
@@ -59,8 +59,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Finish both hums with the notes in order, each within 50 cents, and tick every item on the checklist. The checklist part is marked as self-reported.",
-        "tr": "İki mırıldanmayı da notalar sırayla ve her biri 50 cent içinde gelecek şekilde bitir ve kontrol listesindeki her maddeyi işaretle. Kontrol listesi bölümü kendi beyanı olarak işaretlenir."
+        "en": "Finish both hums with the notes in order, each within 50 cents, and tick every item on the checklist. If you noticed a fatigue sign, skip the hums; the checklist alone completes the lesson. The checklist part is marked as self-reported.",
+        "tr": "İki mırıldanmayı da notalar sırayla ve her biri 50 cent içinde gelecek şekilde bitir ve kontrol listesindeki her maddeyi işaretle. Yorgunluk belirtisi fark ettiysen mırıldanmaları atla; kontrol listesi tek başına dersi tamamlar. Kontrol listesi bölümü kendi beyanı olarak işaretlenir."
       }
     }
   },
@@ -77,16 +77,16 @@
       "tr": "Soğumadan önce sesimde yorgunluk işareti olup olmadığına baktım."
     },
     {
-      "en": "I stopped range work when I noticed a fatigue sign.",
-      "tr": "Bir yorgunluk işareti fark edince menzil çalışmasını bıraktım."
+      "en": "I stopped singing for the day if I noticed a fatigue sign.",
+      "tr": "Yorgunluk belirtisi fark ettiysem o gün söylemeyi bıraktım."
     },
     {
-      "en": "The hum stayed soft and easy.",
-      "tr": "Mırıldanma yumuşak ve rahat kaldı."
+      "en": "If I hummed, the hum stayed soft and easy.",
+      "tr": "Mırıldandıysam mırıldanma yumuşak ve rahat kaldı."
     },
     {
-      "en": "My speaking voice felt easy after the cool-down.",
-      "tr": "Soğumadan sonra konuşma sesim rahat geldi."
+      "en": "If I did the cool-down, my speaking voice felt easy after it.",
+      "tr": "Soğumayı yaptıysam ardından konuşma sesim rahat geldi."
     },
     {
       "en": "I sang without straining.",
@@ -100,8 +100,8 @@
         "tr": "Kontrol listesi: konuşma sesim hâlâ ağır geldi."
       },
       "fix": {
-        "en": "Rest your voice for the rest of the day. If it lasts, ask a suitable professional.",
-        "tr": "Günün geri kalanında sesini dinlendir. Sürerse uygun bir uzmana danış."
+        "en": "Rest your voice for the rest of the day. If a voice change lasts longer than two weeks or keeps coming back, see a doctor.",
+        "tr": "Günün geri kalanında sesini dinlendir. Sesindeki değişiklik iki haftadan uzun sürerse ya da tekrar tekrar geri gelirse doktora git."
       }
     },
     {
