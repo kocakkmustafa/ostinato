@@ -59,6 +59,7 @@ final class FakeProgressService {
   final List<({String user, Map<String, dynamic> request})> requests = [];
   int pageSize = 100;
   int _version = 0;
+  final Map<Object, String> _writtenBy = {};
 
   /// Answers instead of the service: null = the service answers.
   FutureOr<({int status, Object? body})?> Function(
@@ -127,6 +128,14 @@ final class FakeProgressService {
 
   Map<String, Object?> store(String user, Map<String, dynamic> op) {
     final row = of(user)[op['lessonId']];
+    // The very same request again: known by its id, nothing is written.
+    if (row != null && _writtenBy[row['versionTag']] == jsonEncode(op)) {
+      return {
+        'outcome': 'applied',
+        'versionTag': row['versionTag'],
+        'seq': row['seq'],
+      };
+    }
     if (row == null ? op['baseTag'] != null : false) {
       return {'outcome': 'conflict', 'record': null};
     }
@@ -136,6 +145,7 @@ final class FakeProgressService {
       return {'outcome': 'conflict', 'record': row};
     }
     final tag = 'v${++_version}';
+    _writtenBy[tag] = jsonEncode(op);
     of(user)[op['lessonId'] as String] = {
       for (final key in const [
         'courseId',
