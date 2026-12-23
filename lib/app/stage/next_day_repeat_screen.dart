@@ -24,7 +24,6 @@ import '../practice/setup/setup_profile_store.dart';
 import '../ui_copy.dart';
 import 'ghost_policy.dart' show GhostLevel;
 import 'next_day_repeat.dart';
-import 'next_day_repeat_copy.dart';
 import 'stage_body_fit.dart';
 import 'stage_copy.dart';
 

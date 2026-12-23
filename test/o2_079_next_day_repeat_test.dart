@@ -20,7 +20,7 @@ import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/stage/ghost_policy.dart';
 import 'package:ostinato/app/stage/ghost_store.dart';
 import 'package:ostinato/app/stage/next_day_repeat.dart';
-import 'package:ostinato/app/stage/next_day_repeat_copy.dart';
+import 'package:ostinato/app/stage/stage_copy.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
