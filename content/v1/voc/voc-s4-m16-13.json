@@ -5,13 +5,13 @@
     "tr": "On iki ölçüde doğaçlama"
   },
   "goal": {
-    "en": "Improvises one twelve-bar chorus over a backing at ♩=80 with notes from the blues scale.",
-    "tr": "Eşlik üstünde ♩=80'de blues gamının notalarıyla 12 ölçülük bir tur doğaçlama yapar."
+    "en": "Improvises one twelve-bar chorus at ♩=80 with notes from the blues scale.",
+    "tr": "♩=80'de blues gamının notalarıyla 12 ölçülük bir tur doğaçlama yapar."
   },
   "explanation": [
     {
-      "en": "Now you improvise through the whole 12-bar form, one chorus over the backing.",
-      "tr": "Şimdi bütün 12 ölçülük biçim boyunca, eşlik üstünde bir tur doğaçlama yaparsın."
+      "en": "Now you improvise through the whole 12-bar form, one chorus.",
+      "tr": "Şimdi bütün 12 ölçülük biçim boyunca bir tur doğaçlama yaparsın."
     },
     {
       "en": "Your pool is the blues scale: 1, ♭3, 4, ♭5, 5 and ♭7, in any comfortable octave.",
@@ -53,8 +53,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to one bar of the backing, then improvise for 12 bars on 'doo' or 'la' at ♩=80, using only notes from the pool. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşlikten bir ölçü dinle, sonra yalnız havuzdaki notalarla 'du' ya da 'la' ile ♩=80'de 12 ölçü doğaçlama yap. Eşlik mikrofona girmesin diye kulaklık kullan."
+      "en": "Listen to the sample, then improvise for 12 bars on 'doo' or 'la' at ♩=80, using only notes from the pool.",
+      "tr": "Örneği dinle, sonra yalnız havuzdaki notalarla 'du' ya da 'la' ile ♩=80'de 12 ölçü doğaçlama yap."
     },
     "tempo": {
       "open": 80,

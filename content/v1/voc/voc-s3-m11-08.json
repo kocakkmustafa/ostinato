@@ -5,8 +5,8 @@
     "tr": "Geçiş yakınında gürlük"
   },
   "goal": {
-    "en": "Sings three notes climbing into the break softly, each at least 6 dB below a medium do and within 35 cents.",
-    "tr": "Geçiş bölgesine çıkan üç notayı, her biri orta gürlükteki bir do'dan en az 6 dB hafif ve 35 cent içinde olacak biçimde yumuşak söyler."
+    "en": "Sings three climbing notes softly, each clearly softer than a medium do and within 35 cents.",
+    "tr": "Çıkan üç notayı, her biri orta gürlükteki bir do'dan belirgin biçimde hafif ve 35 cent içinde olacak biçimde yumuşak söyler."
   },
   "explanation": [
     {
@@ -22,8 +22,8 @@
       "tr": "Sonra 1-2-3'ü yumuşak söyle; geçiş bölgene doğru çık. Yumuşak yine de net ve kararlı bir ses demektir, fısıltı değil."
     },
     {
-      "en": "The app compares your soft notes with your medium do and checks each pitch. Soft notes often sag a little, so hear them slightly higher.",
-      "tr": "Uygulama yumuşak notalarını orta gürlükteki do'nla karşılaştırır ve her perdeyi denetler. Yumuşak notalar çoğu zaman biraz düşer; onları kafanda biraz daha yüksek duy."
+      "en": "Compare your soft notes with your medium do by ear; the app checks each pitch, not the loudness. Soft notes often sag a little, so hear them slightly higher.",
+      "tr": "Yumuşak notalarını kulağınla orta gürlükteki do'nla karşılaştır; uygulama gürlüğü değil, her perdeyi denetler. Yumuşak notalar çoğu zaman biraz düşer; onları kafanda biraz daha yüksek duy."
     },
     {
       "en": "Never shout. Strong here means the voice you use to talk to someone across a quiet room, never a shout.",
@@ -48,8 +48,8 @@
       "A5"
     ],
     "task": {
-      "en": "Sing do once at your comfortable medium volume and hold it. Then sing 1-2-3 softly on “oo”, holding each note, with 3 the longest. The app places the notes so they climb into your break.",
-      "tr": "Do'yu rahat, orta gürlüğünde bir kez söyle ve tut. Sonra “u” ile 1-2-3'ü yumuşak söyle; her notayı tut, en uzun 3'ü tut. Uygulama notaları geçiş bölgene doğru çıkacak biçimde yerleştirir."
+      "en": "Sing do once at your comfortable medium volume and hold it. Then sing 1-2-3 softly on “oo”, holding each note, with 3 the longest.",
+      "tr": "Do'yu rahat, orta gürlüğünde bir kez söyle ve tut. Sonra “u” ile 1-2-3'ü yumuşak söyle; her notayı tut, en uzun 3'ü tut."
     },
     "sequence": "1:w | 1:h 2:h | 3:w",
     "pass": {
