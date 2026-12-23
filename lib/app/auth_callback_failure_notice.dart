@@ -39,39 +39,43 @@ final class AuthCallbackFailureNotice extends StatelessWidget {
           valueListenable: failure,
           builder: (context, value, _) => value == null
               ? const SizedBox.shrink()
-              : _scoped(context, _Banner(value: value, onDismiss: onDismiss)),
+              : aboveGateScope(
+                  context,
+                  _Banner(value: value, onDismiss: onDismiss),
+                ),
         ),
       ),
     ],
   );
+}
 
-  Widget _scoped(BuildContext context, Widget body) {
-    final media = MediaQuery.of(context);
-    final brightness = switch (AppThemeScope.modeOf(context)) {
-      ThemeMode.light => Brightness.light,
-      ThemeMode.dark => Brightness.dark,
-      ThemeMode.system => media.platformBrightness,
-    };
-    final themed = Theme(
-      data: OstinatoThemes.accessible(
-        brightness == Brightness.dark
-            ? OstinatoThemes.dark
-            : OstinatoThemes.light,
-        media,
-      ),
-      child: body,
-    );
-    if (Localizations.maybeLocaleOf(context) != null) return themed;
-    // No app-level localizations above (before the locale is published).
-    return Localizations(
-      locale: resolveAppLocales(
-        ui.PlatformDispatcher.instance.locales,
-        appSupportedLocales,
-      ),
-      delegates: appLocalizationsDelegates,
-      child: themed,
-    );
-  }
+/// Locale, direction and theme for what is shown above the gate's MaterialApp.
+Widget aboveGateScope(BuildContext context, Widget body) {
+  final media = MediaQuery.of(context);
+  final brightness = switch (AppThemeScope.modeOf(context)) {
+    ThemeMode.light => Brightness.light,
+    ThemeMode.dark => Brightness.dark,
+    ThemeMode.system => media.platformBrightness,
+  };
+  final themed = Theme(
+    data: OstinatoThemes.accessible(
+      brightness == Brightness.dark
+          ? OstinatoThemes.dark
+          : OstinatoThemes.light,
+      media,
+    ),
+    child: body,
+  );
+  if (Localizations.maybeLocaleOf(context) != null) return themed;
+  // No app-level localizations above (before the locale is published).
+  return Localizations(
+    locale: resolveAppLocales(
+      ui.PlatformDispatcher.instance.locales,
+      appSupportedLocales,
+    ),
+    delegates: appLocalizationsDelegates,
+    child: themed,
+  );
 }
 
 final class _Banner extends StatelessWidget {

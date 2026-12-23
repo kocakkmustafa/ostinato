@@ -1,0 +1,208 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../app_locale.dart';
+import '../auth_callback_failure_notice.dart' show aboveGateScope;
+import '../design/ostinato_tokens.dart';
+import '../ui_copy.dart';
+import 'account_removal_copy.dart';
+import 'removal_receipt.dart';
+
+/// Shows the waiting receipt over the whole app. It is outside the app's own
+/// navigator: routes are closed when an account goes, this must stay.
+final class RemovalReceiptHost extends StatefulWidget {
+  const RemovalReceiptHost({
+    super.key,
+    required this.receipts,
+    required this.child,
+  });
+
+  final RemovalReceipts receipts;
+  final Widget child;
+
+  @override
+  State<RemovalReceiptHost> createState() => _RemovalReceiptHostState();
+}
+
+final class _RemovalReceiptHostState extends State<RemovalReceiptHost>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    widget.receipts.addListener(_changed);
+  }
+
+  @override
+  void didUpdateWidget(RemovalReceiptHost old) {
+    super.didUpdateWidget(old);
+    if (identical(old.receipts, widget.receipts)) return;
+    old.receipts.removeListener(_changed);
+    widget.receipts.addListener(_changed);
+  }
+
+  @override
+  void dispose() {
+    widget.receipts.removeListener(_changed);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  void _changed() {
+    // No keyboard of a field below stays open.
+    if (widget.receipts.value != null) {
+      FocusManager.instance.primaryFocus?.unfocus();
+    }
+    setState(() {});
+  }
+
+  /// The back button closes the receipt, not the page below it.
+  @override
+  Future<bool> didPopRoute() async {
+    if (widget.receipts.value == null) return false;
+    widget.receipts.dismiss();
+    return true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final receipt = widget.receipts.value;
+    return Stack(
+      textDirection: TextDirection.ltr,
+      fit: StackFit.expand,
+      children: [
+        ExcludeFocus(excluding: receipt != null, child: widget.child),
+        if (receipt != null)
+          BlockSemantics(
+            child: aboveGateScope(
+              context,
+              _Receipt(
+                key: ObjectKey(receipt),
+                receipt: receipt,
+                onClose: widget.receipts.dismiss,
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// The lines of [receipt] as they are shown and copied.
+List<String> removalReceiptLines(BuildContext context, RemovalReceipt receipt) {
+  final format = MaterialLocalizations.of(context);
+  final at = receipt.at.toLocal();
+  final time = format.formatTimeOfDay(
+    TimeOfDay.fromDateTime(at),
+    alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+  );
+  final number = receipt.number;
+  final deleted = receipt.kind == RemovalKind.accountDeleted;
+  String line(UiCopy copy, [String? value]) =>
+      uiText(context, copy, values: value == null ? const {} : {'v0': value});
+  return [
+    line(AccountRemovalCopy.date, '${format.formatMediumDate(at)} $time'),
+    if (number != null) line(AccountRemovalCopy.number, number),
+    if (!receipt.finished) line(AccountRemovalCopy.unfinished),
+    if (deleted) ...[
+      line(AccountRemovalCopy.deletedWhat),
+      line(AccountRemovalCopy.stays),
+      line(AccountRemovalCopy.deletedReturn),
+      line(AccountRemovalCopy.deletedSubscription),
+      if (number != null) line(AccountRemovalCopy.numberUse),
+    ] else ...[
+      line(AccountRemovalCopy.removedWhat),
+      line(AccountRemovalCopy.stays),
+      line(AccountRemovalCopy.removedReturn),
+    ],
+  ];
+}
+
+final class _Receipt extends StatefulWidget {
+  const _Receipt({super.key, required this.receipt, required this.onClose});
+
+  final RemovalReceipt receipt;
+  final VoidCallback onClose;
+
+  @override
+  State<_Receipt> createState() => _ReceiptState();
+}
+
+final class _ReceiptState extends State<_Receipt> {
+  UiCopy? _copyResult;
+
+  Future<void> _copy(String text) async {
+    var result = AccountRemovalCopy.copied;
+    try {
+      await Clipboard.setData(ClipboardData(text: text));
+    } on Object {
+      result = AccountRemovalCopy.copyFailed;
+    }
+    if (mounted) setState(() => _copyResult = result);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final title = uiText(
+      context,
+      widget.receipt.kind == RemovalKind.accountDeleted
+          ? AccountRemovalCopy.deletedTitle
+          : AccountRemovalCopy.removedTitle,
+    );
+    final lines = removalReceiptLines(context, widget.receipt);
+    final copyResult = _copyResult;
+    return Material(
+      child: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: SingleChildScrollView(
+              key: const Key('removal-receipt'),
+              padding: const EdgeInsets.all(OstinatoSpace.xl),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Semantics(
+                    header: true,
+                    liveRegion: true,
+                    child: Text(title, style: text.headlineSmall),
+                  ),
+                  for (final line in lines) ...[
+                    const SizedBox(height: OstinatoSpace.md),
+                    Text(line, style: text.bodyLarge),
+                  ],
+                  const SizedBox(height: OstinatoSpace.lg),
+                  Text(
+                    uiText(context, AccountRemovalCopy.notSaved),
+                    style: text.bodyMedium,
+                  ),
+                  const SizedBox(height: OstinatoSpace.md),
+                  OutlinedButton(
+                    key: const Key('removal-receipt-copy'),
+                    onPressed: () =>
+                        _copy(['Ostinato', title, ...lines].join('\n')),
+                    child: Text(uiText(context, AccountRemovalCopy.copy)),
+                  ),
+                  if (copyResult != null) ...[
+                    const SizedBox(height: OstinatoSpace.sm),
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(uiText(context, copyResult)),
+                    ),
+                  ],
+                  const SizedBox(height: OstinatoSpace.sm),
+                  FilledButton(
+                    key: const Key('removal-receipt-close'),
+                    onPressed: widget.onClose,
+                    child: Text(localized(context, 'Close', 'Kapat')),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

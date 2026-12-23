@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
+import 'account_removal/removal_receipt.dart';
 import 'membership_resume.dart';
 import 'sync/progress_sync.dart';
 
@@ -46,7 +47,11 @@ class AccountConnection {
     this.membershipResume,
     this.startPurchaseListener,
     this.progressSync,
+    this.removalReceipts,
   });
+
+  /// O2-060: what was removed after a deletion or a sign-out, until it is read.
+  final RemovalReceipts? removalReceipts;
 
   /// OST-119 (b): starts the app's single store purchase listener at launch,
   /// so a purchase approved later (Ask-to-Buy, Play parental approval) is
