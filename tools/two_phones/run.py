@@ -152,14 +152,25 @@ def local(core: Path, log) -> None:
             return {"url": local_run.API, "publishableKey": db.anon, "password": PASSWORD,
                     "people": accounts, "deletedFile": str(deleted)}
 
+        # One red step does not hide the next one; the run is red at its end.
+        red = []
+
+        def step(check, *args) -> None:
+            try:
+                check(*args)
+            except Red as error:
+                red.append(str(error))
+
         for fault in FAULTS:
-            expect_red(fresh(), fault, log)
-        expect_green(fresh(), None, "two accounts, two phones", log)
+            step(expect_red, fresh(), fault, log)
+        step(expect_green, fresh(), None, "two accounts, two phones", log)
         ids = deleted.read_text().split()
         # The search itself finds an account that is there.
         if "auth.users" not in db.psql(left_query([accounts[0]["id"]]) + ";").split():
             raise Red("the search finds nothing at all")
-        expect_gone(db.psql(left_query(ids) + ";").split())
+        step(expect_gone, db.psql(left_query(ids) + ";").split())
+        if red:
+            raise Red("\n----\n".join(red))
     finally:
         try:
             if started:
