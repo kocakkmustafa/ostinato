@@ -41,6 +41,10 @@
   "practice": {
     "measurement": ["K"],
     "engineSteps": ["A7"],
+    "withoutCamera": {
+      "hide": [3, 4, 5],
+      "task": {"en": "Sit at the keyboard, rest your fingertips on a few keys near the middle and hold the position for 60 seconds. Then tick the checklist.", "tr": "Klavyenin başına otur, parmak uçlarını ortaya yakın birkaç tuşa koy ve bu konumu 60 saniye koru. Sonra kontrol listesini işaretle."}
+    },
     "task": {
       "en": "Sit at the keyboard in view of the camera, rest your fingertips on a few keys near the middle and hold the position for 60 seconds. Follow any hint about your upper body, then tick the checklist.",
       "tr": "Klavyenin başına kameranın gördüğü yerde otur, parmak uçlarını ortadaki birkaç tuşa koy ve 60 saniye bu konumu koru. Gövdenle ilgili ipucu çıkarsa uygula, sonra kontrol listesini işaretle."

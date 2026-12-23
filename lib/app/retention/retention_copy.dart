@@ -9,6 +9,13 @@ abstract final class RetentionCopy {
     '{v0} of {v1} sessions',
     '{v1} oturumdan {v0}',
   );
+
+  /// Added to [progress] and [met] for days with nothing but the learner's
+  /// own mark (O2-096).
+  static const UiCopy ownMark = (
+    '{v0} by your own mark',
+    '{v0} tanesini kendin işaretledin',
+  );
   static const UiCopy met = (
     "This week's goal is done.",
     'Bu haftanın hedefi tamam.',
@@ -24,8 +31,8 @@ abstract final class RetentionCopy {
     'Haftalık seriyi başlatmak için bu haftanın hedefini tamamla.',
   );
   static const UiCopy rules = (
-    'Each day you practise counts as one session. When the app listens to you play, a run counts if it lasts at least one minute. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.',
-    'Çalıştığın her gün bir oturum sayılır. Uygulamanın dinlediği bir çalış, tek seferde en az bir dakika sürerse sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.',
+    'Each day you practise counts as one session. When the app listens to you play, a run counts if it lasts at least one minute. A finished set of questions, a lesson you mark done and “I played outside the app” count too. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.',
+    'Çalıştığın her gün bir oturum sayılır. Uygulamanın dinlediği bir çalış, tek seferde en az bir dakika sürerse sayılır. Bitirdiğin soru seti, “yaptım” diye işaretlediğin ders ve “Uygulama dışında çaldım” işaretin de sayılır. Dondurma hakkı eksik kalan haftayı kendiliğinden korur; hedefi tutan her 5 hafta bir hak ekler. Bu bilgi cihazında kalır.',
   );
   static const UiCopy offApp = (
     'I played outside the app',
@@ -63,6 +70,7 @@ abstract final class RetentionCopy {
   static const List<UiCopy> all = [
     kicker,
     progress,
+    ownMark,
     met,
     daysLeft,
     streak,

@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "Play one 12-bar chorus with the accompaniment at ♩=80, using only A minor pentatonic at fret 5. On beat 1 of each chord change, play that chord's root. Headphones help the microphone hear only your guitar.",
-      "tr": "♩=80'de eşlikle 12 ölçülük bir tur çal; yalnız 5. perdedeki La minör pentatoniği kullan. Her akor değişiminin 1. vuruşunda o akorun kökünü çal. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play one 12-bar chorus at a steady ♩=80, with a metronome or tapping your foot, using only A minor pentatonic at fret 5. Follow the A blues form in your head, and on beat 1 of each chord change play that chord's root.",
+      "tr": "Sabit ♩=80'de, metronomla ya da ayağınla tempo tutarak 12 ölçülük bir tur çal; yalnız 5. perdedeki La minör pentatoniği kullan. La blues formunu içinden izle ve her akor değişiminin 1. vuruşunda o akorun kökünü çal."
     },
     "tempo": { "open": 80, "target": 80 },
     "pass": {

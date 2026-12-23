@@ -23,8 +23,8 @@
       "tr": "Hedef Re minör: kapo 5 ile Am şekilleri. Am–Dm–E–Am, Dm–Gm–A–Dm sesi verir."
     },
     {
-      "en": "Check the tuning after each capo move. The app listens for the sounding chords, not the shapes.",
-      "tr": "Kapoyu her taşıyışında akordu kontrol et. Uygulama şekilleri değil, sesli akorları dinler."
+      "en": "Check the tuning after each capo move. Listen for the sounding chords, not the shapes.",
+      "tr": "Kapoyu her taşıyışında akordu kontrol et. Şekilleri değil, duyulan akorları dinle."
     }
   ],
   "referenceAudio": {
@@ -50,7 +50,7 @@
   "selfCheck": [
     { "en": "I checked the tuning after putting on the capo.", "tr": "Kapoyu taktıktan sonra akordu kontrol ettim." },
     { "en": "I can say which capo fret turns G shapes into A.", "tr": "G şekillerini A'ya çeviren kapo perdesini söyleyebiliyorum." },
-    { "en": "My chord sounded the same as the reference.", "tr": "Akorum referansla aynı duyuldu." }
+    { "en": "Every string of my chord sounded clear.", "tr": "Akorumun her teli net duyuldu." }
   ],
   "commonErrors": [
     {

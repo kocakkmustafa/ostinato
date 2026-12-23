@@ -28,6 +28,7 @@
     }
   },
   "practice": {
+    "goBack": ["ear-s1-m03-02", "ear-s1-m03-03", "ear-s1-m03-04"],
     "measurement": ["M!"],
     "engineSteps": ["A3"],
     "task": {

@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the progression twice, eight bars, with the accompaniment at ♩=70, four down strums per bar. Headphones help the microphone hear only your guitar.",
-      "tr": "Eşlikle ilerlemeyi ♩=70'te iki kez, sekiz ölçü çal; her ölçüde dört aşağı vuruş. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the progression twice, eight bars, with a metronome or counting aloud at ♩=70, four down strums per bar.",
+      "tr": "Metronomla ya da sesli sayarak ilerlemeyi ♩=70'te iki kez, sekiz ölçü çal; her ölçüde dört aşağı vuruş."
     },
     "sequence": "4/4: F | Am | Gm | C | F | Am | Gm | C",
     "tempo": { "open": 70, "target": 70 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
     { "en": "Every string of the chord rang when I plucked them one by one.", "tr": "Akorun tellerini tek tek çekince hepsi çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

@@ -60,8 +60,40 @@ abstract final class DrillCopy {
     'İlk denemede {v1} sorudan {v0} tanesi eşleşti. Geçmek için {v2} gerekir.',
   );
   static const UiCopy passed = (
-    'Passed. The lesson is saved as done; its playing part is not measured.',
-    'Geçtin. Ders yapıldı olarak kaydedildi; çalma bölümü ölçülmedi.',
+    'You passed the questions. Going back saves the lesson as done.',
+    'Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir.',
+  );
+  static const UiCopy passedPlaying = (
+    'You passed the questions. Going back saves the lesson as done; its playing part is not measured.',
+    'Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir; çalma bölümü ölçülmez.',
+  );
+  static const UiCopy passedSinging = (
+    'You passed the questions. Going back saves the lesson as done; the singing part is your own check.',
+    'Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir; söyleme bölümünü kendin kontrol edersin.',
+  );
+  static const UiCopy savedPassed = (
+    'You passed the questions. The lesson is saved as done.',
+    'Soruları geçtin. Ders yapıldı olarak kaydedildi.',
+  );
+  static const UiCopy savedPlaying = (
+    'You passed the questions. The lesson is saved as done; its playing part is not measured.',
+    'Soruları geçtin. Ders yapıldı olarak kaydedildi; çalma bölümü ölçülmedi.',
+  );
+  static const UiCopy savedSinging = (
+    'You passed the questions. The lesson is saved as done; the singing part is your own check.',
+    'Soruları geçtin. Ders yapıldı olarak kaydedildi; söyleme bölümünü kendin kontrol edersin.',
+  );
+  static const UiCopy passedMeasured = (
+    'You passed the questions. The microphone run decides the lesson.',
+    'Soruları geçtin. Dersin geçilmesini mikrofonla yaptığın tur belirler.',
+  );
+  static const UiCopy passedPart = (
+    'You passed this part.',
+    'Bu bölümü geçtin.',
+  );
+  static const UiCopy passedCamera = (
+    'You passed the questions. Finish the checklist to save the lesson.',
+    'Soruları geçtin. Dersi kaydetmek için kontrol listesini tamamla.',
   );
   static const UiCopy notYet = (
     'Not yet. A new set of questions is ready.',
@@ -75,12 +107,12 @@ abstract final class DrillCopy {
     'Alıştırmayı başlat ({v0} soru)',
   );
   static const UiCopy bannerSingingAlternative = (
-    'Singing is not measured in this build; check your singing yourself. The on-screen version below is measured: passing it saves the lesson as done.',
-    'Şarkı söyleme bu sürümde ölçülmüyor; şarkını kendin kontrol et. Aşağıdaki ekran sürümü ölçülür: geçince ders yapıldı olarak kaydedilir.',
+    'Singing is not measured in this build; check your singing yourself. Answer the on-screen version below: passing it saves the lesson as done.',
+    'Şarkı söyleme bu sürümde ölçülmüyor; şarkını kendin kontrol et. Aşağıdaki ekran sürümünü cevapla: geçersen ders yapıldı olarak kaydedilir.',
   );
   static const UiCopy statusPassed = (
-    'DONE · DRILL PASSED',
-    'YAPILDI · ALIŞTIRMA GEÇİLDİ',
+    'ANSWERED · PASSED',
+    'CEVAPLANDI · GEÇİLDİ',
   );
 
   /// [bannerReady] for an ear lesson that is only a drill.
@@ -152,7 +184,7 @@ abstract final class DrillCopy {
   static const UiCopy qualityMajor = ('major', 'majör');
   static const UiCopy qualityMinor = ('minor', 'minör');
   static const UiCopy qualityDominant7 = ('dominant 7th', 'dominant 7’li');
-  static const UiCopy play = ('Play', 'Çal');
+  static const UiCopy play = ('Play sound', 'Sesi çal');
   static const UiCopy playAgain = ('Play again', 'Yeniden çal');
   static const UiCopy playMine = ('Play my answer', 'Cevabımı çal');
   static const UiCopy playExpected = (
@@ -509,12 +541,9 @@ abstract final class DrillCopy {
     'String {v0}: fret {v1}',
     '{v0}. tel: {v1}. perde',
   );
+
   /// The ordering drill is one task, not a number of questions.
   static const UiCopy startOne = ('Start the drill', 'Alıştırmayı başlat');
-  static const UiCopy partPassed = (
-    'Passed. These questions are only one part of this lesson, so they do not finish it.',
-    'Geçtin. Bu sorular dersin yalnız bir bölümü; dersi tek başına bitirmez.',
-  );
 
   static const List<UiCopy> all = [
     noteAtFret,
@@ -537,6 +566,14 @@ abstract final class DrillCopy {
     resultTitle,
     resultScore,
     passed,
+    passedPlaying,
+    passedSinging,
+    savedPassed,
+    savedPlaying,
+    savedSinging,
+    passedMeasured,
+    passedPart,
+    passedCamera,
     notYet,
     newSet,
     backToLesson,
@@ -704,7 +741,6 @@ abstract final class DrillCopy {
     shapeOpen,
     shapeMuted,
     shapeFret,
-    partPassed,
     startOne,
   ];
 }

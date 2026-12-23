@@ -2,13 +2,13 @@
   "id": "gtr-s2-m05-01",
   "title": { "en": "One-minute changes: the method", "tr": "Bir dakika geçişleri: yöntem" },
   "goal": {
-    "en": "Changes between Em and Am at least 20 times in 60 seconds and tracks the count over sessions.",
-    "tr": "Em ile Am arasında 60 saniyede en az 20 kez geçer ve sayıyı oturumlar boyunca izler."
+    "en": "Changes between Em and Am at least 20 times in 60 seconds and writes the count down.",
+    "tr": "Em ile Am arasında 60 saniyede en az 20 kez geçer ve sayıyı not eder."
   },
   "explanation": [
     {
-      "en": "A one-minute change is simple: strum one chord once, change, strum the next. The app counts every clean change.",
-      "tr": "Bir dakika geçişi basittir: bir akora bir kez vur, geç, sonrakine vur. Uygulama her temiz geçişi sayar."
+      "en": "A one-minute change is simple: strum one chord once, change, strum the next. Count every clean change yourself.",
+      "tr": "Bir dakika geçişi basittir: bir akora bir kez vur, geç, sonrakine vur. Her temiz geçişi kendin say."
     },
     {
       "en": "Lift the fingers only a little above the strings; small moves are fast moves.",
@@ -23,8 +23,8 @@
       "tr": "Em'den Am'ye: 2. ve 3. parmağı aynı biçimde tut ve bir tel aşağı, yere doğru taşı. Sonra 1. parmağı 2. telin 1. perdesine ekle."
     },
     {
-      "en": "The app keeps your count for each chord pair. Repeat on later days and compare the numbers.",
-      "tr": "Uygulama her akor çifti için sayını saklar. Sonraki günlerde tekrarla ve sayıları karşılaştır."
+      "en": "Write down your count for each chord pair. Repeat on later days and compare the numbers.",
+      "tr": "Her akor çifti için sayını not et. Sonraki günlerde tekrarla ve sayıları karşılaştır."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Change back and forth for 60 seconds. Each change counts when every string of the new chord is heard. Strum each chord once, then change.",
-      "tr": "60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri duyulduğunda geçiş sayılır. Her akora bir kez vur, sonra geç."
+      "en": "Change back and forth for 60 seconds. Count a change yourself when every string of the new chord rings. Strum each chord once, then change.",
+      "tr": "60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri tınladığında geçişi kendin say. Her akora bir kez vur, sonra geç."
     },
     "sequence": "Em ↔ Am · 60 s",
     "pass": {

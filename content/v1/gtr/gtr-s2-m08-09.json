@@ -38,8 +38,8 @@
     "measurement": ["Ö"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Set the guitar aside. Do the 2-minute loosening routine with the on-screen timer, then tick the checklist.",
-      "tr": "Gitarı kenara koy. Ekrandaki zamanlayıcıyla 2 dakikalık gevşeme rutinini yap, sonra kontrol listesini işaretle."
+      "en": "Set the guitar aside. Do the loosening routine for 2 minutes, then tick the checklist.",
+      "tr": "Gitarı kenara koy. Gevşeme rutinini 2 dakika yap, sonra kontrol listesini işaretle."
     },
     "pass": {
       "levelDefault": false,

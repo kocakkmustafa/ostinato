@@ -38,8 +38,8 @@
     "measurement": ["M", "Ö"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strum F four times. After each strum, pluck the strings one by one while you lower the pressure a little more; the app checks each string. Then tick the checklist.",
-      "tr": "F'yi dört kez tara. Her taramadan sonra baskıyı biraz daha azaltarak telleri tek tek çek; uygulama her teli kontrol eder. Sonra kontrol listesini işaretle."
+      "en": "Strum F four times. After each strum, pluck the strings one by one while you lower the pressure a little more; listen to each string yourself. Then tick the checklist.",
+      "tr": "F'yi dört kez tara. Her taramadan sonra baskıyı biraz daha azaltarak telleri tek tek çek; her teli kendin dinle. Sonra kontrol listesini işaretle."
     },
     "sequence": "F | F | F | F",
     "pass": { "levelDefault": true }

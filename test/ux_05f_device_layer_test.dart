@@ -50,7 +50,7 @@ void main() {
 
   group('05f-4b mic status row', () {
     for (final e in {
-      PermissionStatus.granted: 'Mikrofon: verildi',
+      PermissionStatus.granted: 'Mikrofon: izin verildi',
       PermissionStatus.denied: 'Mikrofon: izin yok',
       PermissionStatus.permanentlyDenied: 'Mikrofon: izin kapalı',
       PermissionStatus.restricted: 'Mikrofon: kısıtlı',

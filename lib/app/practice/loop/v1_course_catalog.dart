@@ -99,6 +99,27 @@ final class V1CourseLesson {
           canRunDrill(drill),
     null => false,
   };
+
+  /// A held checkpoint the learner can pass in this build, by its test in
+  /// parts or its on-screen drill (O2-096).
+  bool get passable =>
+      availability == V1LessonAvailability.held && (hasTestFlow || drillReady);
+
+  /// The required parts of a test in parts, by how each one is judged:
+  /// clapping is measured by the microphone, a drill is answered on screen.
+  ({int measured, int answered}) get requiredParts =>
+      requiredPartsOf(lesson.practice.sections);
+
+  static ({int measured, int answered}) requiredPartsOf(
+    List<V1TestSection> sections,
+  ) {
+    int count(V1SectionKind kind) =>
+        sections.where((s) => s.required && s.kind == kind).length;
+    return (
+      measured: count(V1SectionKind.clap),
+      answered: count(V1SectionKind.drill),
+    );
+  }
 }
 
 /// A module (`gtr-s1-m02`), a track module (`gtr-s4-m19a`) or a level test
@@ -473,20 +494,19 @@ final class V1CourseState {
     final check = checks[l.id];
     if (check == null) return V1GateClear.none;
     if (check.evidence == V1CheckEvidence.tunerCheck ||
-        check.evidence == V1CheckEvidence.testPass) {
+        (check.evidence == V1CheckEvidence.testPass &&
+            l.requiredParts.measured > 0)) {
       return V1GateClear.measured;
     }
     // A held checkpoint this build can check, by a test flow or an on-screen
     // drill, needs that pass; ticking its checklist opens nothing.
-    if (l.availability == V1LessonAvailability.held &&
-        (l.hasTestFlow || l.drillReady) &&
-        check.evidence == V1CheckEvidence.selfReport) {
+    if (l.passable && check.evidence == V1CheckEvidence.selfReport) {
       return V1GateClear.none;
     }
     // O2-092-R1 (founder, 2026-12-22): a self-report on a held checkpoint this
     // build cannot check opens the next unit, as "not measured" (contract
-    // §4.2). It is never a pass. A passed drill opens it the same way: its
-    // playing or singing part stays unmeasured.
+    // §4.2). It is never a pass. A passed drill, or a test whose required
+    // parts were all answered on screen, opens it the same way.
     return l.selfReportable ? V1GateClear.selfReported : V1GateClear.none;
   }
 
@@ -578,7 +598,9 @@ final class V1CourseState {
           return V1LessonStatus.drillPassed;
         }
         if (c != null) return V1LessonStatus.heldSelfReported;
-        return isOpen(l.id) ? V1LessonStatus.held : V1LessonStatus.locked;
+        if (!isOpen(l.id)) return V1LessonStatus.locked;
+        // A test or drill can pass it now: it is not on hold.
+        return l.passable ? V1LessonStatus.open : V1LessonStatus.held;
       case V1LessonAvailability.selfCheck:
       case V1LessonAvailability.selfCheckLesson:
       case V1LessonAvailability.camera:
@@ -597,15 +619,16 @@ final class V1CourseState {
   }
 
   /// Finished for "Start next lesson": measured lessons need a measured
-  /// pass; others a check of the kind they offer.
+  /// pass; others a check of the kind they offer. A tick does not finish a
+  /// checkpoint that its test or drill can pass.
   bool isDone(V1CourseLesson l) => switch (status(l)) {
     V1LessonStatus.passed ||
     V1LessonStatus.completed ||
     V1LessonStatus.tuned ||
     V1LessonStatus.selfReported ||
     V1LessonStatus.drillPassed ||
-    V1LessonStatus.testPassed ||
-    V1LessonStatus.heldSelfReported => true,
+    V1LessonStatus.testPassed => true,
+    V1LessonStatus.heldSelfReported => !l.passable,
     _ => false,
   };
 
@@ -638,6 +661,46 @@ final class V1CourseState {
   /// unit is finished but not verified, so it never gets the passed check mark.
   bool hasHeldSelfReport(V1CourseUnit u) =>
       u.lessons.any((l) => status(l) == V1LessonStatus.heldSelfReported);
+
+  /// The finished lessons of [u] that rest on the learner's own report.
+  int ownCount(V1CourseUnit u) => u.lessons
+      .where(
+        (l) => switch (status(l)) {
+          V1LessonStatus.selfReported ||
+          V1LessonStatus.heldSelfReported => isDone(l),
+          _ => false,
+        },
+      )
+      .length;
+
+  /// [u] is open without a measured checkpoint because the learner passed
+  /// the questions of every gate that was not measured.
+  bool openedByAnswers(V1CourseUnit u) =>
+      units[u.id] == V1UnitOpen.openNotMeasured &&
+      u.requiredGateIds
+          .map((id) => catalog.lesson(id)!)
+          .where((l) => gateClear(l) != V1GateClear.measured)
+          .every(
+            (l) => switch (checks[l.id]?.evidence) {
+              V1CheckEvidence.drillPass || V1CheckEvidence.testPass => true,
+              _ => false,
+            },
+          );
+
+  /// A measured pass of [l] opens a unit that is closed now.
+  bool passOpensUnit(V1CourseLesson l) => catalog.units.any(
+    (u) =>
+        units[u.id] == V1UnitOpen.locked &&
+        u.requiredGateIds.contains(l.id) &&
+        u.requiredGateIds.every(
+          (id) =>
+              id == l.id ||
+              switch (catalog.lesson(id)) {
+                final gate? => gateClear(gate) != V1GateClear.none,
+                null => false,
+              },
+        ),
+  );
 
   /// Done / total lessons in a unit.
   (int, int) unitProgress(V1CourseUnit u) =>
