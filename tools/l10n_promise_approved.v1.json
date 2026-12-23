@@ -61,10 +61,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "0f606689c1a45ecc": {
-      "etiket": "kisit",
-      "gerekce": "koşullu kilit (\"doğrulanana kadar\"), söz değil"
-    },
     "10df751ce719d23a": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -337,10 +333,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "5744567fd89e7b32": {
-      "etiket": "kisit",
-      "gerekce": "veri yok, söz yok"
-    },
     "575d76aa2fd0a403": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -396,10 +388,6 @@
     "643e55800b12fc18": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
-    },
-    "646fd0f28ad0ff01": {
-      "etiket": "kisit",
-      "gerekce": "koşul beyanı, söz yok"
     },
     "6490e391704a3914": {
       "etiket": "kisit",
@@ -581,10 +569,6 @@
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
     },
-    "a0705f9d3515b251": {
-      "etiket": "kisit",
-      "gerekce": "doğrulama eksikliği"
-    },
     "a0e6cef783f08fcd": {
       "etiket": "ders",
       "gerekce": "ders içeriği (Motion kararı 2026-11-15)"
@@ -764,10 +748,6 @@
     "d5b7b315db051478": {
       "etiket": "kisit",
       "gerekce": "yalnız \"henüz/yet\""
-    },
-    "d7e0f446e79b162c": {
-      "etiket": "kisit",
-      "gerekce": "eksik olan ölçüm, söz yok"
     },
     "d9416194f0ec9289": {
       "etiket": "ders",

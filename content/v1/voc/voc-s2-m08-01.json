@@ -2,8 +2,8 @@
   "id": "voc-s2-m08-01",
   "title": { "en": "Expression at a comfortable volume", "tr": "Rahat seviyede ifade" },
   "goal": {
-    "en": "Sings an original two-bar line twice, the second time giving the stressed word at least 3 dB more than the rest, at a comfortable volume.",
-    "tr": "Özgün iki ölçülük diziyi iki kez söyler; ikincisinde vurgulu sözcüğü rahat seviyede, dizinin kalanından en az 3 dB fazla verir."
+    "en": "Sings an original two-bar line twice, the second time giving the stressed word a little more than the rest, at a comfortable volume.",
+    "tr": "Özgün iki ölçülük diziyi iki kez söyler; ikincisinde vurgulu sözcüğü rahat seviyede, dizinin kalanından biraz daha güçlü verir."
   },
   "explanation": [
     {
@@ -23,8 +23,8 @@
       "tr": "İki turda da aynı çizgiyi ve rahat bir gürlüğü koru. Karşıtlık için bağırma ya da fısıldama."
     },
     {
-      "en": "The microphone compares loudness within the line only. There is no absolute volume target and no score for emotion or voice quality.",
-      "tr": "Mikrofon yalnız dizinin içindeki gürlükleri karşılaştırır. Mutlak bir ses düzeyi hedefi, duygu ya da ses kalitesi puanı yoktur."
+      "en": "The app follows only your pitch. It does not measure loudness, emotion or voice quality; you judge those by ear.",
+      "tr": "Uygulama yalnız perdeni izler. Gürlüğü, duyguyu ya da ses kalitesini ölçmez; bunlara kulağınla sen karar verirsin."
     }
   ],
   "referenceAudio": {

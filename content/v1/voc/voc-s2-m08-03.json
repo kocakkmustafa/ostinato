@@ -2,8 +2,8 @@
   "id": "voc-s2-m08-03",
   "title": { "en": "Growing and fading volume", "tr": "Gürlüğü artırmak ve azaltmak" },
   "goal": {
-    "en": "Hums a four-count swell, growing on 1–2 and fading on 3–4, while the pitch stays within 40 cents.",
-    "tr": "Dört sayımlık bir şişirme mırıldanır; 1–2'de büyür, 3–4'te söner ve perde 40 cent içinde kalır."
+    "en": "Hums a four-count swell, growing on 1–2 and fading on 3–4, while the pitch line stays flat.",
+    "tr": "Dört sayımlık bir şişirme mırıldanır; 1–2'de büyür, 3–4'te söner ve perde çizgisi düz kalır."
   },
   "explanation": [
     {
@@ -23,8 +23,8 @@
       "tr": "Bir cümle için nefes zorlanmış değil, rahat bir nefes alışından gelir. Her şişirmeden sonraki sus ölçüsünde nefes al."
     },
     {
-      "en": "The screen shows two lines: loudness should rise and fall like a hill, pitch should stay flat.",
-      "tr": "Ekran iki çizgi gösterir: gürlük bir tepe gibi yükselip inmeli, perde düz kalmalı."
+      "en": "The screen shows your pitch, not your loudness: the line should stay flat while you hear the sound rise and fall like a hill.",
+      "tr": "Ekran gürlüğünü değil, perdeni gösterir: sen sesin bir tepe gibi büyüyüp küçüldüğünü duyarken çizgi düz kalmalı."
     }
   ],
   "referenceAudio": {

@@ -49,8 +49,8 @@
       "A5"
     ],
     "task": {
-      "en": "Listen to one bar of the accompaniment, then sing the 16 bars on “la”, starting with the pickup. The tempo counts dotted quarters (big beats): ♩.=50. Sing in your own octave. Use headphones so the accompaniment stays out of the microphone.",
-      "tr": "Eşliğin bir ölçüsünü dinle, sonra öncü notadan başlayarak 16 ölçüyü “la” ile söyle. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=50. Kendi oktavında söyle. Eşlik mikrofona karışmasın diye kulaklık kullan."
+      "en": "Listen to the sample, then sing the 16 bars on “la”, starting with the pickup. The tempo counts dotted quarters (big beats): ♩.=50. Sing in your own octave.",
+      "tr": "Örneği dinle, sonra öncü notadan başlayarak 16 ölçüyü “la” ile söyle. Tempo noktalı dörtlükleri (büyük vuruşları) sayar: ♩.=50. Kendi oktavında söyle."
     },
     "sequence": "3/4: hr er 1:e | b3:q 4:e 5:e. b6:s 5:e | 4:q 2:e b7,:e. 1:s 2:e | b3:q 1:e 1:e. 7,:s 1:e | 2:q 7,:e 5,:q 1:e | b3:q 4:e 5:e. b6:s 5:e | 4:q 2:e b7,:e. 1:s 2:e | b3:e. 2:s 1:e 7,:e. 6,:s 7,:e | 1:q. q.r | b7:q. b7:e. 6:s 5:e | 4:q 2:e b7,:e. 1:s 2:e | b3:q 1:e 1:e. 7,:s 1:e | 2:q 7,:e 5,:q. | b7:q. b7:e. 6:s 5:e | 4:q 2:e b7,:e. 1:s 2:e | b3:e. 2:s 1:e 7,:e. 6,:s 7,:e | 1:h.",
     "tempo": {
