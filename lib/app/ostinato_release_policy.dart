@@ -114,7 +114,8 @@ const bool ostinatoStageHomeEnabled = bool.fromEnvironment(
 /// request or status call is ever made, and the purchase rule is unchanged.
 /// Turning it on needs a separate founder approval, store text/declaration
 /// updates and Core's server side deployed. Rollback: leave this false (or
-/// revert the PR); a device that already holds the permanent block keeps it.
+/// revert the PR); a device that already holds the permanent block keeps it,
+/// and one that kept an "under 13" answer gets no ordinary sign-up (O2-057).
 const bool ostinatoParentalConsentEnabled = false;
 
 /// O2-057 (legal answer accepted, founder's word 2026-12-22, O1 and O3): an
