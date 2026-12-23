@@ -2,8 +2,8 @@
   "id": "gtr-s4-m19b-05",
   "title": { "en": "Half-step bends", "tr": "Yarım ses bend" },
   "goal": {
-    "en": "Bends a string up one semitone and holds the target within ±20 cents on 8 bends.",
-    "tr": "Teli bir yarım ses yukarı çeker ve 8 bend'de hedefi ±20 cent içinde tutar."
+    "en": "Bends a string up one semitone and holds the target pitch on 8 bends.",
+    "tr": "Teli bir yarım ses yukarı çeker ve 8 bend'de hedef perdeyi tutar."
   },
   "explanation": [
     {

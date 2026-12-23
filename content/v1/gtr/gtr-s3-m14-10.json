@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "Every passing note led by one step into the next root.", "tr": "Her geçiş notası bir adımla sonraki köke götürdü." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

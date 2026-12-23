@@ -38,6 +38,7 @@ import 'reference_listen_bar.dart';
 import 'v1_practice_catalog.dart';
 import 'v1_course_catalog.dart';
 import 'v1_course_copy.dart';
+import 'v1_paywall_copy.dart';
 import 'way_back.dart';
 
 enum V1ReaderExit { closed, openNextLesson }
@@ -314,12 +315,37 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           );
   }
 
+  /// At the end of the free level: what opened still needs a membership.
   String _doneText(BuildContext context) {
+    final done = _doneOnly(context);
+    final level = v1FreeLevel(_l.lesson.course);
+    final opened = const {
+      V1ReaderUnlock.openedMeasured,
+      V1ReaderUnlock.openedNotMeasured,
+    }.contains(_unlock);
+    if (!ostinatoPaidFeaturesAvailable ||
+        !opened ||
+        level == null ||
+        _l.id != '${_l.lesson.course}-s$level-test') {
+      return done;
+    }
+    final scope = uiText(
+      context,
+      V1PaywallCopy.freeScope,
+      values: {'v0': level},
+    );
+    return '$done\n$scope';
+  }
+
+  String _doneOnly(BuildContext context) {
     if (_check?.evidence != V1CheckEvidence.testPass) {
       return uiText(context, _doneCopy);
     }
     final passed = _testPassed(context);
-    return _unlock == V1ReaderUnlock.openedMeasured
+    return const {
+          V1ReaderUnlock.openedMeasured,
+          V1ReaderUnlock.openedNotMeasured,
+        }.contains(_unlock)
         ? '$passed ${uiText(context, V1CourseCopy.readerModuleOpen)}'
         : passed;
   }

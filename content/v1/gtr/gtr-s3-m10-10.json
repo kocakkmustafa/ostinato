@@ -58,7 +58,7 @@
     { "en": "No string kept ringing into a rest.", "tr": "Hiçbir tel susun içine taşmadı." },
     { "en": "I kept counting through the rests.", "tr": "Suslarda da saymayı sürdürdüm." },
     { "en": "The chord after each rest came exactly on its beat.", "tr": "Her sustan sonraki akor tam vuruşunda geldi." },
-    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

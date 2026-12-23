@@ -275,10 +275,10 @@ class _WelcomeStep extends StatelessWidget {
         key: const Key('onboarding-wellness-card'),
         body: localized(
           context,
-          'Ostinato teaches guitar practice. It does not diagnose or treat '
+          'Ostinato teaches music practice. It does not diagnose or treat '
               'conditions and does not provide health advice. Stop if practice '
               'hurts and seek advice from a qualified healthcare professional.',
-          'Ostinato gitar çalışmasını öğretir. Tanı veya tedavi hizmeti ya da '
+          'Ostinato müzik çalışmasını öğretir. Tanı veya tedavi hizmeti ya da '
               'sağlık tavsiyesi vermez. Çalışırken ağrı olursa dur ve bir '
               'sağlık uzmanına danış.',
         ),

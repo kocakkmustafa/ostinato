@@ -474,7 +474,8 @@ final class V1CourseState {
     final check = checks[l.id];
     if (check == null) return V1GateClear.none;
     if (check.evidence == V1CheckEvidence.tunerCheck ||
-        check.evidence == V1CheckEvidence.testPass) {
+        (check.evidence == V1CheckEvidence.testPass &&
+            l.requiredParts.measured > 0)) {
       return V1GateClear.measured;
     }
     // A held checkpoint this build can check, by a test flow or an on-screen
@@ -484,8 +485,8 @@ final class V1CourseState {
     }
     // O2-092-R1 (founder, 2026-12-22): a self-report on a held checkpoint this
     // build cannot check opens the next unit, as "not measured" (contract
-    // §4.2). It is never a pass. A passed drill opens it the same way: its
-    // playing or singing part stays unmeasured.
+    // §4.2). It is never a pass. A passed drill, or a test whose required
+    // parts were all answered on screen, opens it the same way.
     return l.selfReportable ? V1GateClear.selfReported : V1GateClear.none;
   }
 

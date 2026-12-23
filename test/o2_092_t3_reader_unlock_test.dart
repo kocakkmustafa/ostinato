@@ -236,7 +236,9 @@ void main() {
         _status(tester),
         'Test passed: ${l.requiredParts.measured} measured, '
         '${l.requiredParts.answered} answered. '
-        '${V1CourseCopy.readerModuleOpen.$1}',
+        '${V1CourseCopy.readerModuleOpen.$1}\n'
+        'Level 1 is free · later levels need a membership',
+        reason: 'the end of the free level says what comes next',
       );
     });
 
@@ -249,7 +251,8 @@ void main() {
         l,
         existing: _check(l.id, V1CheckEvidence.drillPass),
       );
-      expect(_status(tester), V1CourseCopy.readerOpenedDrill.$1);
+      expect(_status(tester), startsWith(V1CourseCopy.readerOpenedDrill.$1));
+      expect(_status(tester), isNot(contains('membership')));
     });
 
     testWidgets('opened as "not measured": a self-report on a gate this build'

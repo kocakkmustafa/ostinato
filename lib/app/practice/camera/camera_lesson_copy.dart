@@ -10,8 +10,8 @@ abstract final class CameraLessonCopy {
   );
   static const UiCopy start = ('Start with the camera', 'Kamerayla başla');
   static const UiCopy bannerHint = (
-    'This lesson has a camera hint for your upper body. The camera only gives hints: tick the checklist yourself; your completion is saved as self-reported.',
-    'Bu derste gövden için kamera ipucu var. Kamera yalnız ipucu verir: kontrol listesini kendin işaretle; tamamlaman kendi beyanı olarak kaydedilir.',
+    'This lesson has a camera hint for your upper body. The camera only gives hints: tick the checklist yourself; the lesson is saved as practised by yourself.',
+    'Bu derste gövden için kamera ipucu var. Kamera yalnız ipucu verir: kontrol listesini kendin işaretle; ders kendi çalışman olarak kaydedilir.',
   );
   static const UiCopy chipHint = (
     'Checklist · camera hint',
@@ -77,8 +77,8 @@ abstract final class CameraLessonCopy {
   );
   static const UiCopy mirrorStart = ('Open the mirror', 'Aynayı aç');
   static const UiCopy mirrorBanner = (
-    'This lesson has a camera mirror for your hands. The mirror gives no hints: tick the checklist yourself; your completion is saved as self-reported.',
-    'Bu derste ellerin için kamera aynası var. Ayna ipucu vermez: kontrol listesini kendin işaretle; tamamlaman kendi beyanı olarak kaydedilir.',
+    'This lesson has a camera mirror for your hands. The mirror gives no hints: tick the checklist yourself; the lesson is saved as practised by yourself.',
+    'Bu derste ellerin için kamera aynası var. Ayna ipucu vermez: kontrol listesini kendin işaretle; ders kendi çalışman olarak kaydedilir.',
   );
   static const UiCopy mirrorChip = (
     'Checklist · camera mirror',

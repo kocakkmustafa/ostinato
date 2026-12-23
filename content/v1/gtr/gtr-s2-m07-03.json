@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
     { "en": "Only one finger moved between each chord and its sus chord.", "tr": "Her akorla sus akoru arasında yalnız bir parmak oynadı." },
-    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

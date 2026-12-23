@@ -52,7 +52,7 @@
   "selfCheck": [
     { "en": "I played D in bar 4 and G in bar 8.", "tr": "4. ölçüde D, 8. ölçüde G çaldım." },
     { "en": "I counted 8 played bars.", "tr": "Çalınan 8 ölçüyü saydım." },
-    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

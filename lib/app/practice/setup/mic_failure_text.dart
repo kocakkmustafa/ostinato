@@ -10,8 +10,8 @@ String micFailureText(BuildContext context, String? code) =>
     code == 'input_changed'
     ? localized(
         context,
-        'The microphone stopped because the sound input changed. Start again.',
-        'Ses girişi değiştiği için mikrofon durdu. Yeniden başlat.',
+        'The microphone sound was interrupted, or the sound input changed. Start again.',
+        'Mikrofon sesi kesildi ya da ses girişi değişti. Yeniden başlat.',
       )
     : localized(
         context,

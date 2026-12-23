@@ -2,7 +2,7 @@
 "schemaVersion":1,
 "locale":"de",
 "messages":{
-"001f83aaee614d4d":"Singt eine neue Linie über vier Takte in Schritten vom Notensystem ab, in gleichmäßigem Tempo.",
+"001f83aaee614d4d":"Singt eine neue viertaktige Linie, die sich in Schritten bewegt, in gleichmäßigem Tempo vom Blatt.",
 "010417b01dfc6825":"Du bist auf ti gelandet. Denke es als dasselbe do, nur höher, und gehe etwas weiter.",
 "01229008d1c714e1":"Andere Antwort: Der zweite Ton einen Schritt zu hoch.",
 "01826b0a2d6f455f":"Ich habe meine Antwort genau auf Schlag 1 begonnen.",
@@ -376,7 +376,7 @@
 "7e3b987826258454":"Eigene Begleitschleife bei ♩=80 mit einem leichten Klick im ersten Takt.",
 "7eb8ea3ffa402e54":"Singe zuerst nur do-re-mi-re-do und ergänze dann fa und sol.",
 "7ed25d433b3017ef":"Teil 4, Notenlesen: Benenne 20 Noten aus beiden Schlüsseln.",
-"7f80b0152efcb235":"Wähle vier Linien in Schritten, je vier Takte, in C-, G- oder F-Dur aus Noten, die du hast. Finde do, zähle einen Takt vor und singe dann die Linie in gleichmäßigem Tempo bei ♩=60. Singe in deiner eigenen Oktave. Wenn du lieber nicht singen möchtest, wähle die Version auf dem Bildschirm: Du hörst eine Linie und wählst, zu welchem von zwei Notensystemen sie passt.",
+"7f80b0152efcb235":"Wähle vier Linien, die sich in Schritten bewegen, je vier Takte, in C-, G- oder F-Dur aus Noten, die du hast. Finde do, zähle einen Takt vor und singe dann die Linie in gleichmäßigem Tempo bei ♩=60. Singe in deiner eigenen Oktave. Wenn du lieber nicht singen möchtest, wähle die Version auf dem Bildschirm: Du hörst eine Linie und wählst, zu welchem von zwei Notensystemen sie passt.",
 "7fbef1a883df67ef":"Halbtonschritte nach Gehör",
 "8017f6d63b6569fc":"Klatsche beides mit derselben Stärke; nur der Abstand ändert sich.",
 "802034effadf6f2f":"Ein Takt Klick zum Einzählen bei ♩=70, dann der Rhythmus auf einem synthetischen Ton; spiele ihn so oft ab, wie du magst.",

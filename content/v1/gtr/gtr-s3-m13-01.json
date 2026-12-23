@@ -64,7 +64,7 @@
   "selfCheck": [
     { "en": "I counted 12 bars, not 11 or 13.", "tr": "11 ya da 13 değil, 12 ölçü saydım." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

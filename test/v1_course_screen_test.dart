@@ -591,7 +591,10 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('v1-reader-mark-done')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('The checkpoint stays held'), findsOneWidget);
+    expect(
+      find.textContaining('The checkpoint does not count as passed'),
+      findsOneWidget,
+    );
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(

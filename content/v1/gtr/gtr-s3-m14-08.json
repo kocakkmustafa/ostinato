@@ -67,7 +67,7 @@
     { "en": "I can spell A7, Amaj7 and Am7 note by note.", "tr": "A7, Amaj7 ve Am7'yi nota nota yazabiliyorum." },
     { "en": "My chart has 8 bars and starts and ends on A or Amaj7.", "tr": "Çizelgem 8 ölçü; A ya da Amaj7 ile başlayıp bitiyor." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

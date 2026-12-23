@@ -241,7 +241,13 @@ AccountConnection bindMotionAccountRuntime(
     return closed;
   }
 
+  // O2-096: gone when somebody signs in again; it is not about that account.
   final accountDeleted = ValueNotifier<AccountDeleted?>(null);
+  void forgetDeletion() {
+    if (runtime.userId.value != null) accountDeleted.value = null;
+  }
+
+  runtime.userId.addListener(forgetDeletion);
 
   Widget accountPage(BuildContext hostContext) {
     final pageOwnership = ownership.capturePage();
@@ -370,7 +376,9 @@ AccountConnection bindMotionAccountRuntime(
       purchaseHub?.dispose();
       progressSync?.dispose();
       ownership.dispose();
+      runtime.userId.removeListener(forgetDeletion);
       runtime.dispose();
+      accountDeleted.dispose();
     },
     pageBuilder: accountPage,
     membershipPageBuilder: ostinatoPaidFeaturesAvailable

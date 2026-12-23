@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I can say the Roman numeral of every chord as I play it.", "tr": "Çaldığım her akorun Romen sayısını söyleyebiliyorum." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming stayed even at the slow tempo.", "tr": "Vuruşum yavaş tempoda eşit kaldı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

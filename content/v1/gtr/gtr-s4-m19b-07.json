@@ -2,8 +2,8 @@
   "id": "gtr-s4-m19b-07",
   "title": { "en": "Pre-bend and release", "tr": "Ön bend ve bırakma" },
   "goal": {
-    "en": "Bends a string silently to the target, picks it and releases it to the fret pitch, with start and end within ±25 cents on 6 figures.",
-    "tr": "Teli sessizce hedefe çeker, penayla çalar ve perde sesine bırakır; 6 figürde başlangıç ve bitiş ±25 cent içindedir."
+    "en": "Bends a string silently to the target, picks it and releases it to the fret pitch on 6 figures.",
+    "tr": "Teli sessizce hedefe çeker, penayla çalar ve perde sesine bırakır; bunu 6 figürde yapar."
   },
   "explanation": [
     {

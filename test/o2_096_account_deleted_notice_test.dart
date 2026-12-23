@@ -201,6 +201,20 @@ void main() {
         'the confirmed deletion reaching the notice',
       );
       expect(connection.accountDeleted!.value, AccountDeleted.done);
+      // Signing in again: the sentence was about the account that is gone.
+      h.transport.signInUserId = bobUuid;
+      h.transport.signInAccessToken = 'B-session1';
+      await tester.runAsync(
+        () => h.client.auth.signInWithPassword(
+          email: 'b@example.invalid',
+          password: 'fixture-only',
+        ),
+      );
+      await pumpUntilTrue(
+        tester,
+        () => connection.accountDeleted!.value == null,
+        'the notice going away with the new sign-in',
+      );
     } finally {
       await tester.pumpWidget(const SizedBox());
       await tester.runAsync(() async {

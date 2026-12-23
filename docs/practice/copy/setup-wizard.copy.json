@@ -150,8 +150,8 @@
    "tr": "Bu çıkışı tanıyamadım; gecikme kaydedilmedi."
   },
   {
-   "en": "The microphone stopped because the sound input changed. Start again.",
-   "tr": "Ses girişi değiştiği için mikrofon durdu. Yeniden başlat."
+   "en": "The microphone sound was interrupted, or the sound input changed. Start again.",
+   "tr": "Mikrofon sesi kesildi ya da ses girişi değişti. Yeniden başlat."
   },
   {
    "en": "The microphone could not be opened, or it stopped. Try again.",
@@ -218,8 +218,8 @@
    "tr": "Ölçülen gecikme: {v0}"
   },
   {
-   "en": "Audio is held only briefly in working memory while you play; nothing is recorded or sent.",
-   "tr": "Ses yalnız çalarken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez."
+   "en": "Audio is held only briefly in working memory while the app listens; nothing is recorded or sent.",
+   "tr": "Ses yalnız uygulama dinlerken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez."
   }
  ]
 }

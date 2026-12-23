@@ -218,8 +218,8 @@
     },
     {
       "id": "readerHeldDone",
-      "en": "Practised by myself. The checkpoint stays held; the next module is open, labelled not measured.",
-      "tr": "Kendim çalıştım. Geçiş dersi bekletilmeye devam eder; sonraki modül \"ölçülmedi\" etiketiyle açık."
+      "en": "Practised by myself. The checkpoint does not count as passed; the next module is open, labelled not measured.",
+      "tr": "Kendim çalıştım. Geçiş dersi geçilmiş sayılmaz; sonraki modül \"ölçülmedi\" etiketiyle açık."
     },
     {
       "id": "readerOpenedMeasured",

@@ -250,8 +250,8 @@ class _SetupWizardScreenState extends State<SetupWizardScreen> {
               Text(
                 localized(
                   context,
-                  'Audio is held only briefly in working memory while you play; nothing is recorded or sent.',
-                  'Ses yalnız çalarken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez.',
+                  'Audio is held only briefly in working memory while the app listens; nothing is recorded or sent.',
+                  'Ses yalnız uygulama dinlerken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez.',
                 ),
                 style: hankenText(
                   size: OstinatoType.caption,

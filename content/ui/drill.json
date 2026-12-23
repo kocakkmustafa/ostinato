@@ -98,8 +98,8 @@
     },
     {
       "id": "passed",
-      "en": "You passed the questions. The lesson is saved as done.",
-      "tr": "Soruları geçtin. Ders yapıldı olarak kaydedildi."
+      "en": "You passed the questions. Going back saves the lesson as done.",
+      "tr": "Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir."
     },
     {
       "id": "notYet",
@@ -733,13 +733,13 @@
     },
     {
       "id": "passedPlaying",
-      "en": "You passed the questions. The lesson is saved as done; its playing part is not measured.",
-      "tr": "Soruları geçtin. Ders yapıldı olarak kaydedildi; çalma bölümü ölçülmedi."
+      "en": "You passed the questions. Going back saves the lesson as done; its playing part is not measured.",
+      "tr": "Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir; çalma bölümü ölçülmez."
     },
     {
       "id": "passedSinging",
-      "en": "You passed the questions. The lesson is saved as done; the singing part is your own check.",
-      "tr": "Soruları geçtin. Ders yapıldı olarak kaydedildi; söyleme bölümünü kendin kontrol edersin."
+      "en": "You passed the questions. Going back saves the lesson as done; the singing part is your own check.",
+      "tr": "Soruları geçtin. Geri dönünce ders yapıldı olarak kaydedilir; söyleme bölümünü kendin kontrol edersin."
     },
     {
       "id": "passedMeasured",

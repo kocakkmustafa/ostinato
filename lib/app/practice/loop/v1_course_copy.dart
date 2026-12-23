@@ -164,8 +164,8 @@ abstract final class V1CourseCopy {
     'Kendim çalıştım, ölçülmedi',
   );
   static const UiCopy readerHeldDone = (
-    'Practised by myself. The checkpoint stays held; the next module is open, labelled not measured.',
-    'Kendim çalıştım. Geçiş dersi bekletilmeye devam eder; sonraki modül "ölçülmedi" etiketiyle açık.',
+    'Practised by myself. The checkpoint does not count as passed; the next module is open, labelled not measured.',
+    'Kendim çalıştım. Geçiş dersi geçilmiş sayılmaz; sonraki modül "ölçülmedi" etiketiyle açık.',
   );
   static const UiCopy readerOpenedMeasured = (
     'Passed and measured. The next module is open.',
