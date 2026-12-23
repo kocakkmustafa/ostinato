@@ -76,9 +76,9 @@ The boundary test forbids packages from importing the app or each other and from
 1. There is no camera flag and no free live camera practice any more (O2-078). The lessons are listed in `practice/camera/camera_lesson.dart`: the sitting lesson (a hint), the hand lesson (mirror) and five mirror rehearsals.
 2. The camera opens only on a tap in the lesson; the permission is asked at that moment. Without it the learner ticks the checklist.
 3. Frames are read on the device: `camera_session.dart` owns the camera through `motion_camera`; `camera_pose_source.dart` feeds the pose model file `assets/models/pose_landmarker_full.v1.task` and `packages/ostinato_posture` decides on the result. The mirror uses the `camera` plugin for a live preview only (the sitting lesson also lists the lenses through it, only to see whether a camera exists, before it asks for permission) (`pubspec.yaml` comment above `camera: 0.12.2`).
-4. Only the sitting lesson saves something: a seven-field summary in `camera_summaries/` (`session_store.dart`), on the phone, not synced, not in the device backup. Settings removes it: "Delete camera summaries" alone, "Reset lesson progress" with the rest.
+4. Only the sitting lesson saves something: a seven-field summary in `camera_summaries/` (`session_store.dart`), on the phone, not synced, excluded from the device backup by rule (exceptions: `docs/store/PRIVACY-DECLARATIONS-2.0.md` row 11; not tried on a phone). Settings removes it: "Delete camera summaries" alone, "Reset lesson progress" with the rest.
 5. "Raw video stays on the device" is a design rule (`CLAUDE.md:10`), not a measured result, so no public text says it: the camera network capture is not done (`docs/device-day/SEC-OST-01-YAKALAMA.md`, not verified).
-6. The Android source manifest declares `CAMERA`; both camera features are optional. The CI check on the merged release manifest (`tools/verify_merged_manifest_no_camera.py`) still has the older allow-list without `CAMERA`; it is a gate file and is changed separately.
+6. The Android source manifest declares `CAMERA`; both camera features are optional. The CI check on the merged release manifest (`tools/verify_merged_manifest_no_camera.py`) expects `CAMERA`.
 
 ### 2.3 Purchase and entitlement verification
 
@@ -118,7 +118,7 @@ The boundary test forbids packages from importing the app or each other and from
 
 1. The account page in Core calls `motion-delete-account` (`core:packages/motion_account/lib/src/motion_account_client.dart:605-606`).
 2. The function checks the Bearer token, rate-limits per user, then deletes the auth user with the service role (`core:supabase/functions/motion-delete-account/index.ts:20`, `:58`, `:72-78`). A receipt table exists (`core:supabase/migrations/20260924230952_motion_deleted_account_receipts.sql`).
-3. The app callback `onDeletedAccount` (`motion_account_bootstrap.dart:47`, `:91`) erases local files: personal files in the support root first, then the account directory (`account_data_directory.dart:44-57`, `account_data_operations.dart:47-69`).
+3. The app callback `onDeletedAccount` (`motion_account_bootstrap.dart:47`, `:91`) erases local files: personal files in the support root first, then the account's camera summaries, then the account directory (`deleteAccountData`, `AccountDataOperations.delete`).
 4. Run end to end against a live server: not verified.
 
 ## 3. Trust boundaries
