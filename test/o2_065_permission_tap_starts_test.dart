@@ -373,12 +373,14 @@ Widget _practice({
   Future<bool> Function()? beforeStart,
   PracticeStartHost? startHost,
   ValueChanged<bool>? onPreview,
+  ValueChanged<bool>? onStarting,
 }) => PracticeLoopScreen(
   listenController: listen,
   ghostLevel: help,
   beforeStart: beforeStart,
   startHost: startHost,
   onPreviewChanged: onPreview,
+  onStarting: onStarting,
   lesson: V1Lesson.fromJson(
     jsonDecode(File('content/v1/gtr/gtr-s1-m02-02.json').readAsStringSync()),
   ),
@@ -972,6 +974,59 @@ void main() {
     phone.regainForeground();
     await _settle(tester);
     expect(phone.starts, isEmpty);
+  });
+
+  _case('practice: a start is told as under way during the membership check '
+      'and the capture, and over after both', (tester) async {
+    final asked = Completer<bool>();
+    final told = <bool>[];
+    final phone = await _open(
+      tester,
+      () => _practice(beforeStart: () => asked.future, onStarting: told.add),
+    );
+    phone.permissionWindow(PermissionStatus.granted);
+    await _tap(tester, 'practice-start');
+    await tester.pump();
+    expect(told, [true], reason: 'the membership is being checked');
+    asked.complete(true);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(told, [true, false, true], reason: 'the permission window is open');
+    expect(phone.starts, isEmpty);
+    await _settle(tester);
+    expect(phone.starts, ['playAndRecord']);
+    expect(told, [true, false, true, false]);
+  });
+
+  _case('practice: a refused membership ends the report', (tester) async {
+    final told = <bool>[];
+    final phone = await _open(
+      tester,
+      () => _practice(beforeStart: () async => false, onStarting: told.add),
+    );
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(phone.starts, isEmpty);
+    expect(told, [true, false]);
+  });
+
+  _case('practice: the start after a pause is told as under way as well', (
+    tester,
+  ) async {
+    final told = <bool>[];
+    final phone = await _open(tester, () => _practice(onStarting: told.add));
+    await _tap(tester, 'practice-start');
+    await _settle(tester);
+    expect(phone.starts, ['playAndRecord']);
+    expect(told, [true, false]);
+    phone.loseForeground();
+    await _settle(tester);
+    phone.regainForeground();
+    await _settle(tester);
+    expect(told, [true, false], reason: 'the pause itself starts nothing');
+    await _tap(tester, 'practice-restart');
+    await _settle(tester);
+    expect(phone.starts, ['playAndRecord', 'playAndRecord']);
+    expect(told, [true, false, true, false]);
   });
 
   _case('practice: a second Play while the first waits asks nothing again', (
