@@ -1997,7 +1997,7 @@
 "264dfc4a452bb5b4":"Tempo {v0} bpm",
 "6a46c130e67d0281":"Graj i sprawdź samodzielnie",
 "e66a86ab6dc1ca33":"Moja ścieżka",
-"95e66e171893830f":"Przygotowanie",
+"95e66e171893830f":"Ustawienia",
 "375a06ad4f045473":"Słucha",
 "77d00469e4b72fa0":"Słuchanie wyłączone · bez pomiaru",
 "91b575ca4975938d":"poprawnie",
@@ -2052,7 +2052,7 @@
 "7453c319c1bf8ca5":"Słuchanie jest wyłączone",
 "d76c2a76e390b8d1":"Licznik: bez pomiaru",
 "bbac55b3b0a022b5":"Przejdź do ustawień",
-"bd61ef7fa80d6a8f":"Przygotowanie i urządzenie",
+"bd61ef7fa80d6a8f":"Ustawienia i urządzenie",
 "a9cff57ea62b8da7":"Kalibracja opóźnienia",
 "ce0ecc84043c5047":"Hałas w pokoju: nie mierzono",
 "05c233abdf453ebb":"Hałas w pokoju: cicho",
@@ -2459,8 +2459,6 @@
 "138b8be071dd28e3":"Stroik jest zatrzymany. Włącz go, gdy zechcesz zacząć grać.",
 "9fe4b191277007de":"Stroik obsługuje tylko wbudowany mikrofon. Zmień wejście i uruchom ponownie.",
 "9b696c9c03aac649":"Zagraj dowolną otwartą strunę; stroik zgadnie, którą.",
-"9c53c2448e80fd76":"Inne ćwiczenie",
-"977f3e6820ad8ec8":"Ekran główny zaczyna się teraz od lekcji, którą kontynuujesz. Dotknij „Odtwórz”, aby zacząć. Inne ćwiczenia są w „Inne ćwiczenie”, twój postęp w „Moja ścieżka”, a metronom i pętla w „Narzędzia”.",
 "d28a2ef0ef976059":"Ostatnie podejście nie zostało zmierzone i nie liczy się do poziomu",
 "2963b5412b020415":"Mikrofon może być nadal włączony. Spróbuj wyłączyć go ponownie. To tylko go wyłącza; ponowne rozpoczęcie to osobny wybór.",
 "4b51cc99ac649f96":"Nie udało się potwierdzić wyłączenia mikrofonu. Z tego ekranu nie można wznowić obserwacji. Sprawdź wskaźnik mikrofonu urządzenia; jeśli pozostaje włączony, zamknij aplikację. Możesz kontynuować kurs bez mikrofonu.",
@@ -2493,6 +2491,8 @@
 "6e74dc2b5ef560f8":"W lekcji o siedzeniu ustawiasz własną pozycję. Kamera może tam dać jedną podpowiedź; lekcję możesz zrobić też bez niej.",
 "a84d0a464dd8bb6b":"Otwórz lekcję o siedzeniu",
 "0c3601192bdd041f":"Żaden ekspert z zewnątrz nie ocenił lekcji. Każdy wzorzec postawy powstał z nagrań dydaktycznych od pasa w górę, dlatego nic poniżej bioder nie jest odczytywane.",
-"0daee48f0f87b794":"Usiądź z gitarą w polu widzenia kamery i utrzymaj pozycję przez 60 sekund. Zastosuj się do wskazówek dotyczących górnej części ciała, a potem odhacz listę."
+"0daee48f0f87b794":"Usiądź z gitarą w polu widzenia kamery i utrzymaj pozycję przez 60 sekund. Zastosuj się do wskazówek dotyczących górnej części ciała, a potem odhacz listę.",
+"389d023653709030":"Inne ćwiczenie",
+"43743dfb11a60fba":"Ekran główny zaczyna się teraz od lekcji, którą kontynuujesz. Dotknij „Odtwórz”, aby zacząć. Inne ćwiczenia są w „Inne ćwiczenie”, twój postęp w „Moja ścieżka”, a metronom i pętla w „Narzędzia”."
 }
 }

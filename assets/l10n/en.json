@@ -12049,8 +12049,6 @@
 "138b8be071dd28e3":"The tuner is stopped. Start it when you are ready to play.",
 "9fe4b191277007de":"The tuner supports the built-in microphone only. Change the input, then start again.",
 "9b696c9c03aac649":"Play any open string; the tuner guesses which one.",
-"9c53c2448e80fd76":"Another practice",
-"977f3e6820ad8ec8":"Home now opens on the lesson you continue. Tap “Play” to start. Other practice is under “Another practice”, your progress under “My path”, and the metronome and loop under “Tools”.",
 "d28a2ef0ef976059":"The last run was not measured; it did not count toward the step",
 "263467e948c6b89d":"It is not known whether the microphone is closed. Listening stays off until the phone confirms that it is closed. Refresh the microphone status.",
 "26c6e2bdc2e5996e":"The microphone is still closing, or the phone has not confirmed that it is closed. Listening stays off. Refresh the status; this does not start a new recording.",
@@ -12081,6 +12079,8 @@
 "1395c71a10261d2d":"These are notes to read; nothing is measured here.",
 "6e74dc2b5ef560f8":"In the sitting lesson you set up your own position. The camera can give one hint there; you can also do the lesson without it.",
 "a84d0a464dd8bb6b":"Open the sitting lesson",
-"0c3601192bdd041f":"No outside expert has reviewed the lessons. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read."
+"0c3601192bdd041f":"No outside expert has reviewed the lessons. Every posture reference is built from teaching footage filmed waist-up, which is why nothing below your hips is read.",
+"389d023653709030":"Another practice",
+"43743dfb11a60fba":"Home now opens on the lesson you continue. Tap “Play” to start. Other practice is under “Another practice”, your progress under “My path”, and the metronome and loop under “Tools”."
 }
 }

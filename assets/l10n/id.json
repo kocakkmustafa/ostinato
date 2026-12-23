@@ -2441,8 +2441,6 @@
 "138b8be071dd28e3":"Penyetem berhenti. Mulai lagi saat kamu siap bermain.",
 "9fe4b191277007de":"Penyetem hanya mendukung mikrofon bawaan. Ganti masukan, lalu mulai lagi.",
 "9b696c9c03aac649":"Petik senar terbuka mana pun; penyetem akan menebak senar yang mana.",
-"9c53c2448e80fd76":"Latihan lain",
-"977f3e6820ad8ec8":"Layar utama kini terbuka di pelajaran yang kamu lanjutkan. Ketuk “Putar” untuk mulai. Latihan lainnya ada di “Latihan lain”, kemajuanmu di “Jalurku”, serta metronom dan ulang di “Alat”.",
 "d28a2ef0ef976059":"Permainan terakhir tidak diukur dan tidak dihitung untuk tingkat ini",
 "2963b5412b020415":"Mikrofon mungkin masih terbuka. Coba tutup lagi. Ini hanya menutupnya; memulai lagi adalah pilihan terpisah.",
 "4b51cc99ac649f96":"Penutupan mikrofon tidak dapat dikonfirmasi. Pengamatan tidak dapat dimulai lagi dari layar ini. Periksa indikator mikrofon perangkat; jika tetap menyala, tutup aplikasi. Kamu dapat melanjutkan kursus tanpa mikrofon.",
@@ -2475,6 +2473,8 @@
 "6e74dc2b5ef560f8":"Di pelajaran duduk kamu mengatur posisimu sendiri. Kamera bisa memberi satu petunjuk di sana; kamu juga bisa mengerjakan pelajaran itu tanpa kamera.",
 "a84d0a464dd8bb6b":"Buka pelajaran duduk",
 "0c3601192bdd041f":"Tidak ada ahli dari luar yang meninjau pelajaran. Setiap acuan postur dibuat dari rekaman pengajaran dari pinggang ke atas; itulah sebabnya bagian di bawah pinggul tidak dibaca.",
-"0daee48f0f87b794":"Duduklah dengan gitar terlihat oleh kamera dan tahan posisi selama 60 detik. Ikuti petunjuk apa pun tentang tubuh bagian atas, lalu centang daftar periksa."
+"0daee48f0f87b794":"Duduklah dengan gitar terlihat oleh kamera dan tahan posisi selama 60 detik. Ikuti petunjuk apa pun tentang tubuh bagian atas, lalu centang daftar periksa.",
+"389d023653709030":"Latihan lain",
+"43743dfb11a60fba":"Layar utama kini terbuka di pelajaran yang kamu lanjutkan. Ketuk “Putar” untuk mulai. Latihan lainnya ada di “Latihan lain”, kemajuanmu di “Jalurku”, serta metronom dan ulang di “Alat”."
 }
 }

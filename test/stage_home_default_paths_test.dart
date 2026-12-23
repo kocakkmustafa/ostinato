@@ -1,5 +1,5 @@
 // FLAG-CHECKLIST #7 — the default (non-injected) paths of StageHomeScreen:
-// 'Başka çalışma' -> Ear opens the real V1PracticeListScreen, Tuner opens the
+// 'Başka çalış' -> Ear opens the real V1PracticeListScreen, Tuner opens the
 // real TunerScreen. No earScreenBuilder / tunerOpener is injected.
 import 'dart:convert';
 import 'dart:io';

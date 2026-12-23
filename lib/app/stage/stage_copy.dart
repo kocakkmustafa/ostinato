@@ -7,7 +7,7 @@ import '../ui_copy.dart';
 abstract final class StageCopy {
   // shared
   static const UiCopy play = ('Play', 'Çal');
-  static const UiCopy handleOther = ('Another practice', 'Başka çalışma');
+  static const UiCopy handleOther = ('Another practice', 'Başka çalış');
   static const UiCopy handlePath = ('My path', 'Yolum');
   static const UiCopy handleSetup = ('Setup', 'Ayar');
   static const UiCopy continueLine = (

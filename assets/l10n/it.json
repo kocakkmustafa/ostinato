@@ -2447,8 +2447,6 @@
 "138b8be071dd28e3":"L'accordatore è fermo. Avvialo quando vuoi suonare.",
 "9fe4b191277007de":"L'accordatore supporta solo il microfono integrato. Cambia l'ingresso, poi riavvia.",
 "9b696c9c03aac649":"Suona una qualsiasi corda a vuoto; l'accordatore intuisce quale sia.",
-"9c53c2448e80fd76":"Altro esercizio",
-"977f3e6820ad8ec8":"La schermata iniziale ora si apre sulla lezione che stai seguendo. Tocca «Avvia» per iniziare. Gli altri esercizi sono in «Altro esercizio», i tuoi progressi in «Il mio percorso», metronomo e ripetizione in «Strumenti».",
 "d28a2ef0ef976059":"L'ultima esecuzione non è stata misurata e non conta per il livello",
 "2963b5412b020415":"Il microfono potrebbe essere ancora aperto. Prova di nuovo a chiuderlo. Questo lo chiude soltanto; riavviare è una scelta separata.",
 "4b51cc99ac649f96":"Non è stato possibile confermare la chiusura del microfono. L'osservazione non può ripartire da questa schermata. Controlla l'indicatore del microfono del dispositivo; se resta acceso, chiudi l'app. Puoi continuare il corso senza il microfono.",
@@ -2481,6 +2479,8 @@
 "6e74dc2b5ef560f8":"Nella lezione su come sederti imposti la tua posizione. Lì la fotocamera può darti un solo suggerimento; puoi fare la lezione anche senza.",
 "a84d0a464dd8bb6b":"Apri la lezione su come sederti",
 "0c3601192bdd041f":"Nessun esperto esterno ha revisionato le lezioni. Ogni riferimento posturale deriva da riprese didattiche dalla vita in su: per questo non viene rilevato nulla sotto i fianchi.",
-"0daee48f0f87b794":"Siediti con la chitarra nell'inquadratura della fotocamera e mantieni la posizione per 60 secondi. Segui ogni suggerimento sul busto, poi spunta la lista di controllo."
+"0daee48f0f87b794":"Siediti con la chitarra nell'inquadratura della fotocamera e mantieni la posizione per 60 secondi. Segui ogni suggerimento sul busto, poi spunta la lista di controllo.",
+"389d023653709030":"Altro esercizio",
+"43743dfb11a60fba":"La schermata iniziale ora si apre sulla lezione che stai seguendo. Tocca «Avvia» per iniziare. Gli altri esercizi sono in «Altro esercizio», i tuoi progressi in «Il mio percorso», metronomo e ripetizione in «Strumenti»."
 }
 }

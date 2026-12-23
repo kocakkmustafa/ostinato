@@ -4,6 +4,8 @@
 //! Okuma katıdır: bilinmeyen ya da eksik alan ret sebebidir. Kuralların SIRASI Dart ile aynıdır,
 //! çünkü ilk bozulan kural hata nedenidir; ileti metinleri de aynıdır.
 
+use std::collections::BTreeSet;
+
 use super::envelope::{is_blank, Envelope};
 use super::json::{self, ContentErrorCode, Json};
 
@@ -541,13 +543,18 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
     })
 }
 
+/// Listede bir değer birden çok kez geçiyor.
+fn repeats<T: Ord>(items: &[T]) -> bool {
+    items.iter().collect::<BTreeSet<_>>().len() != items.len()
+}
+
 /// Bir `goBack` listesi; yoksa boş (Dart `_goBack`).
 fn go_back(value: Option<&Json>) -> Read<Vec<String>> {
     let Some(value) = value else {
         return Ok(Vec::new());
     };
     let ids = list(Some(value), string)?;
-    if ids.is_empty() || (1..ids.len()).any(|i| ids[..i].contains(&ids[i])) {
+    if ids.is_empty() || repeats(&ids) {
         return fail("goBack needs one or more different lessons");
     }
     Ok(ids)
@@ -562,7 +569,7 @@ fn without_camera(value: Option<&Json>) -> Read<WithoutCamera> {
             .collect()
     });
     let hide = match hide {
-        Some(h) if !h.is_empty() && !(1..h.len()).any(|i| h[..i].contains(&h[i])) => h,
+        Some(h) if !h.is_empty() && !repeats(&h) => h,
         _ => return fail("withoutCamera.hide needs different places"),
     };
     Ok(WithoutCamera {

@@ -2395,7 +2395,7 @@
 "badbdc4de179a8c0":"TEST RÉUSSI · {v0} MESURÉES, {v1} AVEC TES RÉPONSES",
 "47bd44a87dc5e52b":"TEST RÉUSSI · AVEC TES RÉPONSES",
 "9e588f66d8bff0ee":"Ce test se fait partie par partie. Tu réponds aux questions des parties à l’écran, et le chant, tu le vérifies toi-même : il ne décide pas du résultat.",
-"26706284281da0eb":"Arrête-toi en cas de douleur, d'engourdissement ou de fourmillements. L'audio ne reste que brièvement en mémoire quand tu joues ; rien n'est enregistré ni envoyé.",
+"26706284281da0eb":"Arrête-toi en cas de douleur, d'engourdissement ou de fourmillements. Quand tu joues, le son ne reste qu'un instant en mémoire, sans être enregistré ni envoyé.",
 "0870e28b34cb82f8":"Tempo cible ♩={v0}",
 "640296a74c566f18":"Tour d'entraînement : c'est un passage complet qui décide de la validation",
 "36d723e39d5024dc":"Tu as réussi en dessous du tempo cible. Réussis à ♩={v0} pour marquer cette leçon comme terminée.",
@@ -2447,8 +2447,6 @@
 "138b8be071dd28e3":"L'accordeur est arrêté. Lance-le quand tu veux jouer.",
 "9fe4b191277007de":"L'accordeur ne gère que le microphone intégré. Change d'entrée, puis recommence.",
 "9b696c9c03aac649":"Joue n'importe quelle corde à vide ; l'accordeur devine laquelle.",
-"9c53c2448e80fd76":"Autre exercice",
-"977f3e6820ad8ec8":"L’écran d’accueil s’ouvre désormais sur la leçon que tu poursuis. Touche « Lancer » pour commencer. Les autres exercices sont dans « Autre exercice », ta progression dans « Mon parcours », le métronome et la boucle dans « Outils ».",
 "d28a2ef0ef976059":"Le dernier passage n'a pas été mesuré et ne compte pas pour le niveau",
 "2963b5412b020415":"Le microphone est peut-être encore ouvert. Essaie à nouveau de le fermer. Cela le ferme seulement ; redémarrer est un choix séparé.",
 "4b51cc99ac649f96":"La fermeture du microphone n'a pas pu être confirmée. L'observation ne peut pas redémarrer depuis cet écran. Vérifie le voyant microphone de l'appareil ; s'il reste allumé, ferme l'application. Tu peux continuer le cours sans le microphone.",
@@ -2481,6 +2479,8 @@
 "6e74dc2b5ef560f8":"Dans la leçon sur la position assise, tu installes ta propre position. La caméra peut y donner un seul indice ; tu peux aussi faire la leçon sans elle.",
 "a84d0a464dd8bb6b":"Ouvrir la leçon sur la position assise",
 "0c3601192bdd041f":"Aucun spécialiste extérieur n'a relu les leçons. Toutes les références de posture viennent de vidéos pédagogiques cadrées au-dessus de la taille ; rien sous tes hanches n'est donc lu.",
-"0daee48f0f87b794":"Assieds-toi avec la guitare dans le champ de la caméra et garde la position pendant 60 secondes. Suis tout conseil sur le haut du corps, puis coche la liste."
+"0daee48f0f87b794":"Assieds-toi avec la guitare dans le champ de la caméra et garde la position pendant 60 secondes. Suis tout conseil sur le haut du corps, puis coche la liste.",
+"389d023653709030":"Autre exercice",
+"43743dfb11a60fba":"L’écran d’accueil s’ouvre désormais sur la leçon que tu poursuis. Touche « Lancer » pour commencer. Les autres exercices sont dans « Autre exercice », ta progression dans « Mon parcours », le métronome et la boucle dans « Outils »."
 }
 }

@@ -12049,8 +12049,6 @@
 "138b8be071dd28e3":"Akort aleti durdu. Çalmaya hazır olduğunda başlat.",
 "9fe4b191277007de":"Akort aleti yalnız dahili mikrofonu destekler. Girişi değiştir, sonra yeniden başlat.",
 "9b696c9c03aac649":"Herhangi bir açık teli çal; akort aleti hangisi olduğunu tahmin eder.",
-"9c53c2448e80fd76":"Başka çalışma",
-"977f3e6820ad8ec8":"Ana ekran artık devam ettiğin dersle açılır. Başlamak için “Çal”a dokun. Diğer çalışmalar “Başka çalışma”da, ilerlemen “Yolum”da, metronom ve döngü “Araçlar”da.",
 "d28a2ef0ef976059":"Son tur ölçülmedi; basamağa sayılmadı",
 "263467e948c6b89d":"Mikrofonun kapanıp kapanmadığı bilinmiyor. Telefon, mikrofonun kapandığını doğrulayana kadar dinleme kapalı kalır. Mikrofon durumunu yenile.",
 "26c6e2bdc2e5996e":"Mikrofon hâlâ kapanıyor ya da telefon, mikrofonun kapandığını doğrulamadı. Dinleme kapalı kalır. Durumu yenile; bu yeni bir kayıt başlatmaz.",
@@ -12081,6 +12079,8 @@
 "1395c71a10261d2d":"Bunlar okuma notları; burada hiçbir şey ölçülmez.",
 "6e74dc2b5ef560f8":"Oturuş dersinde kendi oturuşunu kurarsın. Kamera orada tek bir ipucu verebilir; dersi kamerasız da yapabilirsin.",
 "a84d0a464dd8bb6b":"Oturuş dersini aç",
-"0c3601192bdd041f":"Dersleri dışarıdan bir uzman gözden geçirmedi. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz."
+"0c3601192bdd041f":"Dersleri dışarıdan bir uzman gözden geçirmedi. Tüm duruş referansları belden yukarı çekilmiş eğitim görüntülerine dayanır; bu yüzden kalçanın altı okunmaz.",
+"389d023653709030":"Başka çalış",
+"43743dfb11a60fba":"Ana ekran artık devam ettiğin dersle açılır. Başlamak için “Çal”a dokun. Diğer çalışmalar “Başka çalış”ta, ilerlemen “Yolum”da, metronom ve döngü “Araçlar”da."
 }
 }

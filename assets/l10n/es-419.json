@@ -2447,8 +2447,6 @@
 "138b8be071dd28e3":"El afinador está detenido. Actívalo cuando estés listo para tocar.",
 "9fe4b191277007de":"El afinador solo admite el micrófono integrado. Cambia la entrada y vuelve a empezar.",
 "9b696c9c03aac649":"Toca cualquier cuerda al aire; el afinador adivina cuál es.",
-"9c53c2448e80fd76":"Otra práctica",
-"977f3e6820ad8ec8":"La pantalla de inicio ahora se abre en la lección que continúas. Toca «Reproducir» para empezar. Otras prácticas están en «Otra práctica», tu progreso en «Mi ruta», y el metrónomo y el bucle en «Herramientas».",
 "d28a2ef0ef976059":"La última ejecución no se midió y no cuenta para el nivel",
 "2963b5412b020415":"Es posible que el micrófono siga abierto. Intenta cerrarlo otra vez. Esto solo lo cierra; volver a empezar es una elección aparte.",
 "4b51cc99ac649f96":"No se pudo confirmar el cierre del micrófono. La observación no puede reiniciarse desde esta pantalla. Revisa el indicador de micrófono del dispositivo; si sigue encendido, cierra la aplicación. Puedes continuar el curso sin el micrófono.",
@@ -2481,6 +2479,8 @@
 "6e74dc2b5ef560f8":"En la lección de sentarse preparas tu propia posición. Allí la cámara puede darte una sola pista; también puedes hacer la lección sin ella.",
 "a84d0a464dd8bb6b":"Abrir la lección de sentarse",
 "0c3601192bdd041f":"Ningún especialista externo ha revisado las lecciones. Todas las referencias de postura se basan en grabaciones didácticas de cintura hacia arriba; por eso no se lee nada debajo de tus caderas.",
-"0daee48f0f87b794":"Siéntate con la guitarra a la vista de la cámara y mantén la posición durante 60 segundos. Sigue cualquier sugerencia sobre la parte superior del cuerpo y luego marca la lista."
+"0daee48f0f87b794":"Siéntate con la guitarra a la vista de la cámara y mantén la posición durante 60 segundos. Sigue cualquier sugerencia sobre la parte superior del cuerpo y luego marca la lista.",
+"389d023653709030":"Otra práctica",
+"43743dfb11a60fba":"La pantalla de inicio ahora se abre en la lección que continúas. Toca «Reproducir» para empezar. Otras prácticas están en «Otra práctica», tu progreso en «Mi ruta», y el metrónomo y el bucle en «Herramientas»."
 }
 }
