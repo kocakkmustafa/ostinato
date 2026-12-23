@@ -14,8 +14,47 @@ class CaptureClockTest {
   private fun starts(late: List<Long>, settleMs: Int = 0, count: Int = block): List<Pair<Int, Long>> {
     val clock = CaptureClock(rate, settleMs)
     return late.mapIndexedNotNull { i, l ->
-      clock.startUs(count, 1_000_000 + us((i + 1L) * count) + l)?.let { i to it }
+      val returned = 1_000_000 + us((i + 1L) * count) + l
+      clock.emptyAt(count, returned)
+      clock.startUs(count, returned)?.let { i to it }
     }
+  }
+
+  /** The same without any loss: sound waits while a read is late, and the next read finds the
+   * buffer empty only when less than one block was waiting. */
+  private fun startsWithoutLoss(late: List<Long>, settleMs: Int = 0): List<Pair<Int, Long>> {
+    val clock = CaptureClock(rate, settleMs)
+    return late.mapIndexedNotNull { i, l ->
+      val before = if (i == 0) 0L else late[i - 1]
+      val waiting = (before * rate / 1_000_000).toInt()
+      if (waiting < block) clock.emptyAt(waiting, 1_000_000 + us(i.toLong() * block) + before)
+      clock.startUs(block, 1_000_000 + us((i + 1L) * block) + l)?.let { i to it }
+    }
+  }
+
+  @Test fun aReaderThatStaysBehindMakesNoHole() {
+    for (behind in listOf(BEHIND_A, BEHIND_B)) {
+      val late = List(20) { (it % 4) * 3_000L } + behind.map { it * 1_000L } + List(30) { 0L }
+      val steps = steps(startsWithoutLoss(late))
+      assertEquals(late.size - 1, steps.size)
+      assertTrue("$steps", steps.all { abs(it) <= 2_000 })
+    }
+  }
+
+  /** One block in 300 ms: the buffer runs over and is never found empty. */
+  @Test fun aReaderTooFarBehindHasLostSound() {
+    val late = List(70) { maxOf(0, it - 14) * 215_000L }
+    val steps = steps(startsWithoutLoss(late))
+    assertTrue("$steps", steps.any { it > 1_000_000 })
+    assertTrue("$steps", steps.take(18).all { abs(it) <= 2_000 })
+  }
+
+  @Test fun theClockDoesNotSettleWhileSoundIsWaiting() {
+    val late = List(60) { if (it < 12) 200_000L else 0L }
+    val starts = startsWithoutLoss(late, settleMs = CaptureClock.SETTLE_MS)
+    assertTrue("${starts.size}", starts.size >= 35)
+    val off = starts.map { (i, start) -> start - 1_000_000 - us(i.toLong() * block) }
+    assertTrue("$off", off.all { it in -2_000..2_000 })
   }
 
   /** How far each buffer is from the end of the one before it, µs. */
@@ -112,6 +151,11 @@ class CaptureClockTest {
   }
 
   private companion object {
+    /** Two practice runs on a busy emulator, 2026-12-23, that ended by themselves: lateness of the
+     * last reads, ms. The buffer held one second, so nothing was lost in it. */
+    val BEHIND_A = listOf(
+      130, 157, 189, 140, 114, 51, 120, 67, 96, 82, 89, 29, 207, 180, 150, 120, 90, 60, 30)
+    val BEHIND_B = listOf(54, 420, 360, 371, 315, 256, 307, 351, 314, 262, 245, 206, 172, 140, 100, 60)
     /** A tuner run on an emulator, 2026-12-23: change of the lateness from read to read, µs. */
     val MEASURED = longArrayOf(
       0, -35295, 9127, -11063, 101014, -68175, -41457, 9908, 400, 8103, -20194, 76489, -60351,

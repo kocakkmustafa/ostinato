@@ -10,7 +10,9 @@ package com.yulalab.ostinato
  * [WINDOW_MS] are late has sound really been lost: then the clock moves in one step, and the hole
  * shows.
  */
-internal class CaptureClock(private val sampleRate: Int, settleMs: Int) {
+internal class CaptureClock(
+  private val sampleRate: Int, settleMs: Int, bufferFrames: Int = sampleRate,
+) {
   private class Read(val offsetUs: Long, val samples: Int)
 
   private val settleSamples = settleMs.toLong() * sampleRate / 1000
@@ -24,6 +26,9 @@ internal class CaptureClock(private val sampleRate: Int, settleMs: Int) {
   private var settled = false
 
   private fun us(count: Long) = count * 1_000_000 / sampleRate
+
+  /** No recorded sound was waiting at [atUs], when [readSoFar] samples of the next buffer were read. */
+  fun emptyAt(readSoFar: Int, atUs: Long) {}
 
   /** [count] samples whose blocking read returned at [returnedUs]. Null while the clock settles:
    * the first read is often late and would put the whole recording in the wrong place. */
