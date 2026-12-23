@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strum each chord four times from string 4: F, then G, then A. After the fourth strum, pluck strings 4 to 1 one by one; the app checks each string.",
-      "tr": "Her akoru 4. telden dört kez tara: önce F, sonra G, sonra A. Dördüncü taramadan sonra 4.–1. telleri tek tek çek; uygulama her teli kontrol eder."
+      "en": "Strum each chord four times from string 4: F, then G, then A. After the fourth strum, pluck strings 4 to 1 one by one; listen to each string yourself.",
+      "tr": "Her akoru 4. telden dört kez tara: önce F, sonra G, sonra A. Dördüncü taramadan sonra 4.–1. telleri tek tek çek; her teli kendin dinle."
     },
     "sequence": "F F F F | G G G G | A A A A",
     "pass": { "levelDefault": true }

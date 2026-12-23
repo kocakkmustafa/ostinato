@@ -10,6 +10,7 @@ import '../curriculum/v1_lesson.dart';
 import '../design/busy.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../drill/drill_copy.dart';
 import '../drill/drill_screen.dart';
 import '../midi/midi_keyboard_host.dart';
 import '../ostinato_release_policy.dart';
@@ -19,6 +20,9 @@ import '../piano/piano_task_screen.dart';
 import '../practice/loop/practice_loop_screen.dart';
 import '../practice/loop/practice_outcome.dart';
 import '../practice/loop/practice_progress_store.dart';
+import '../practice/loop/v1_course_catalog.dart';
+import '../practice/loop/v1_course_copy.dart';
+import '../practice/loop/way_back.dart';
 import '../retention/weekly_goal.dart';
 import '../retention/weekly_goal_store.dart';
 import '../screens/settings_copy.dart';
@@ -47,6 +51,7 @@ class TestFlowScreen extends StatefulWidget {
     required this.store,
     required this.checks,
     this.runPart,
+    this.wayBack,
   });
 
   final V1Lesson lesson;
@@ -56,6 +61,9 @@ class TestFlowScreen extends StatefulWidget {
   /// Runs one part and reports whether it passed (tests replace it).
   final Future<bool?> Function(BuildContext context, V1TestSection part)?
   runPart;
+
+  /// Opens the lessons a part names when it did not pass.
+  final WayBack? wayBack;
 
   @override
   State<TestFlowScreen> createState() => _TestFlowScreenState();
@@ -319,6 +327,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
             builder: (_) => DrillScreen(
               drill: part.drill!,
               title: part.title.of(context),
+              passNote: DrillPassNote.testPart,
               course: widget.lesson.course,
             ),
           ),
@@ -337,10 +346,12 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
 
   Future<bool?> _runSelfCheck(BuildContext context, V1TestSection part) async {
     final goal = _weeklyGoal(context);
-    final done = await Navigator.of(
-      context,
-    ).push<bool>(MaterialPageRoute(builder: (_) => _SelfCheckPart(part: part)));
-    if (done ?? false) recordLessonPracticeInBackground(goal, _course);
+    final done = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => _SelfCheckPart(part: part, wayBack: widget.wayBack),
+      ),
+    );
+    if (done ?? false) recordSelfMarkedPracticeInBackground(goal, _course);
     return done;
   }
 
@@ -454,7 +465,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
                   const SizedBox(height: OstinatoSpace.md),
                   Text(
                     next == null
-                        ? uiText(context, TestFlowCopy.resultPassed)
+                        ? _resultPassed(context)
                         : uiText(
                             context,
                             TestFlowCopy.resultProgress,
@@ -492,6 +503,19 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
     );
   }
 
+  String _resultPassed(BuildContext context) =>
+      switch (V1CourseLesson.requiredPartsOf(_parts)) {
+        (measured: 0, answered: _) => uiText(
+          context,
+          TestFlowCopy.resultAnswered,
+        ),
+        (:final measured, :final answered) => uiText(
+          context,
+          TestFlowCopy.resultPassed,
+          values: {'v0': measured, 'v1': answered},
+        ),
+      };
+
   Widget _partTile(BuildContext context, int i) {
     final palette = OstinatoPalette.of(context);
     final part = _parts[i];
@@ -503,10 +527,16 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         : result == null
         ? TestFlowCopy.partToDo
         : result.passed
-        ? TestFlowCopy.partPassed
+        ? (part.kind == V1SectionKind.drill
+              ? DrillCopy.statusPassed
+              : TestFlowCopy.partPassed)
         : TestFlowCopy.partNotYet;
     final passed = part.required && (result?.passed ?? false);
-    return Card(
+    // A clapping part gets its way back with the microphone verdicts
+    // (O2-070): until then a part that was not heard would send people away.
+    final failedAnswers =
+        part.kind == V1SectionKind.drill && result != null && !result.passed;
+    final tile = Card(
       child: ListTile(
         key: Key('test-flow-part-$i'),
         leading: Icon(switch (part.kind) {
@@ -530,6 +560,25 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         // A passed required part is done; anything else may be (re)run.
         onTap: passed ? null : () => unawaited(_run(i)),
       ),
+    );
+    if (!failedAnswers) return tile;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        tile,
+        Padding(
+          padding: const EdgeInsetsDirectional.only(
+            start: OstinatoSpace.lg,
+            bottom: OstinatoSpace.sm,
+          ),
+          child: WayBackCard(
+            key: Key('test-flow-way-back-$i'),
+            wayBack: widget.wayBack,
+            ids: part.goBack,
+            heading: V1CourseCopy.wayBackFailed,
+          ),
+        ),
+      ],
     );
   }
 }
@@ -558,8 +607,9 @@ final class _CapturedRun implements V1PracticeProgress {
 }
 
 class _SelfCheckPart extends StatefulWidget {
-  const _SelfCheckPart({required this.part});
+  const _SelfCheckPart({required this.part, this.wayBack});
   final V1TestSection part;
+  final WayBack? wayBack;
 
   @override
   State<_SelfCheckPart> createState() => _SelfCheckPartState();
@@ -591,6 +641,11 @@ class _SelfCheckPartState extends State<_SelfCheckPart> {
               onChanged: (v) => setState(() => _ticks[i] = v ?? false),
               title: Text(widget.part.items[i].of(context)),
             ),
+          WayBackCard(
+            wayBack: widget.wayBack,
+            ids: widget.part.goBack,
+            heading: V1CourseCopy.wayBackHard,
+          ),
           const SizedBox(height: OstinatoSpace.md),
           FilledButton(
             key: const Key('test-flow-self-done'),

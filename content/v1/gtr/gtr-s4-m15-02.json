@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A4"],
     "task": {
-      "en": "Strum F four times in your own time. After each strum, pluck the chord string by string; the app names any string it does not hear. Release the hand between tries.",
-      "tr": "F'yi kendi hızında dört kez tara. Her taramadan sonra akoru tel tel çek; uygulama duymadığı teli söyler. Denemeler arasında eli bırak."
+      "en": "Strum F four times in your own time. After each strum, pluck the chord string by string and note any string you do not hear. Release the hand between tries.",
+      "tr": "F'yi kendi hızında dört kez tara. Her taramadan sonra akoru tel tel çek; duymadığın teli not et. Denemeler arasında eli bırak."
     },
     "sequence": "F | F | F | F",
     "pass": { "levelDefault": true }

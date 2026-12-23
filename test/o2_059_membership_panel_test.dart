@@ -358,6 +358,32 @@ void main() {
     });
   });
 
+  testWidgets('the store fails: said, and only the person starts another '
+      'payment', (t) async {
+    final p = await _Panel.make(t);
+    await p.open();
+    await t.pumpAndSettle();
+    p.store.buyError = StateError('the store did not open');
+    await p.tap(p.choose.first);
+    expect(
+      find.text(p.core(MotionAccountString.purchaseStartFailed)),
+      findsOneWidget,
+    );
+    expect(p.store.bought, hasLength(1));
+
+    p.store.buyError = null;
+    await p.hub.catchUp(force: true);
+    await p.refresh();
+    await t.pump(const Duration(hours: 2));
+    await p.open();
+    await t.pumpAndSettle();
+    expect(p.store.bought, hasLength(1), reason: 'O2-105: never by itself');
+
+    await t.tap(p.choose.first);
+    await t.pump();
+    expect(p.store.bought, hasLength(2));
+  });
+
   group('approval', () {
     testWidgets('pending: said, no second purchase, the rest of the page '
         'works; approved later: open', (t) async {

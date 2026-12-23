@@ -9,8 +9,14 @@ abstract final class TestFlowCopy {
     'Her bölüm ayrı değerlendirilir. Bir bölüm geçmezse yalnız o bölümü tekrarla; ilerlemen bu telefonda saklanır.',
   );
   static const UiCopy banner = (
-    'This test runs part by part. Clapping and on-screen parts are measured; singing parts are a self-check and do not decide the result.',
-    'Bu test bölüm bölüm ilerler. Alkış ve ekran bölümleri ölçülür; şarkı bölümleri öz-kontroldür ve sonucu belirlemez.',
+    'This test runs part by part. Clapping is measured, on-screen parts are answered, singing is your own check and does not decide the result.',
+    'Bu test bölüm bölüm ilerler. Alkış ölçülür, ekran bölümleri cevaplanır; söylemeyi kendin kontrol edersin ve sonucu belirlemez.',
+  );
+
+  /// The same for a test without a clapping part.
+  static const UiCopy bannerAnswers = (
+    'This test runs part by part. On-screen parts are answered, singing is your own check and does not decide the result.',
+    'Bu test bölüm bölüm ilerler. Ekran bölümleri cevaplanır; söylemeyi kendin kontrol edersin ve sonucu belirlemez.',
   );
 
   /// O2-166: a test with parts at the piano.
@@ -23,7 +29,7 @@ abstract final class TestFlowCopy {
     'Testi bölüm bölüm yap',
   );
   static const UiCopy continueWith = ('Continue: {v0}', 'Devam et: {v0}');
-  static const UiCopy partPassed = ('PASSED', 'GEÇTİ');
+  static const UiCopy partPassed = ('MEASURED · PASSED', 'ÖLÇÜLDÜ · GEÇİLDİ');
   static const UiCopy partNotYet = (
     'NOT YET · REPEAT THIS PART',
     'HENÜZ DEĞİL · BU BÖLÜMÜ TEKRARLA',
@@ -33,25 +39,33 @@ abstract final class TestFlowCopy {
     'SELF-CHECK · NOT MEASURED',
     'ÖZ-KONTROL · ÖLÇÜLMEDİ',
   );
-  static const UiCopy partSelfDone = (
-    'SELF-CHECK DONE · NOT MEASURED',
-    'ÖZ-KONTROL YAPILDI · ÖLÇÜLMEDİ',
-  );
+  static const UiCopy partSelfDone = ('PRACTISED BY MYSELF', 'KENDİM ÇALIŞTIM');
   static const UiCopy selfCheckDone = (
     'Done: I checked this myself',
     'Yaptım: kendim kontrol ettim',
   );
   static const UiCopy resultPassed = (
-    'Test passed: every measured part passed.',
-    'Test geçildi: ölçülen bölümlerin hepsi geçti.',
+    'Test passed: {v0} measured, {v1} answered.',
+    'Test geçildi: {v0} ölçüldü, {v1} cevaplandı.',
+  );
+
+  /// [resultPassed] for a test without a measured part.
+  static const UiCopy resultAnswered = (
+    'You passed the test with your answers.',
+    'Testi cevaplarınla geçtin.',
   );
   static const UiCopy resultProgress = (
-    '{v0} of {v1} measured parts passed.',
-    '{v1} ölçülen bölümden {v0} tanesi geçti.',
+    '{v0} of {v1} required parts passed.',
+    'Gereken {v1} bölümden {v0} tanesi geçildi.',
   );
-  static const UiCopy statusPassed = (
-    'DONE · TEST PASSED',
-    'YAPILDI · TEST GEÇİLDİ',
+  static const UiCopy statusPassed = ('TEST PASSED', 'TEST GEÇİLDİ');
+  static const UiCopy statusPassedCounts = (
+    'TEST PASSED · {v0} MEASURED, {v1} ANSWERED',
+    'TEST GEÇİLDİ · {v0} ÖLÇÜLDÜ, {v1} CEVAPLANDI',
+  );
+  static const UiCopy statusPassedAnswers = (
+    'TEST PASSED · ANSWERED',
+    'TEST GEÇİLDİ · CEVAPLANDI',
   );
 
   /// O2-087: one-time notice after a damaged test-part file was set aside.
@@ -65,6 +79,7 @@ abstract final class TestFlowCopy {
     intro,
     banner,
     bannerPlayed,
+    bannerAnswers,
     open,
     continueWith,
     partPassed,
@@ -74,8 +89,11 @@ abstract final class TestFlowCopy {
     partSelfDone,
     selfCheckDone,
     resultPassed,
+    resultAnswered,
     resultProgress,
     statusPassed,
+    statusPassedCounts,
+    statusPassedAnswers,
     partsQuarantined,
   ];
 }

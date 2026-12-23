@@ -73,7 +73,7 @@ void main() {
     expect(find.text('Ölçümlerin çoğu bant içinde.'), findsOneWidget);
     expect(find.text('4 alan, tek tek.'), findsOneWidget);
     expect(
-      find.textContaining('Gitarın sapındaki parmaklarınız'),
+      find.textContaining('Gitarın sapındaki parmakların'),
       findsOneWidget,
     );
   });
@@ -97,7 +97,7 @@ void main() {
     expect(find.textContaining('30 SN GEÇTİ · ÖLÇÜM YOK'), findsOneWidget);
     expect(find.textContaining('bu sıfır puan değildir'), findsOneWidget);
     expect(
-      find.textContaining('Gitarın sapındaki parmaklarınız'),
+      find.textContaining('Gitarın sapındaki parmakların'),
       findsOneWidget,
     );
   });
@@ -109,7 +109,7 @@ void main() {
     // The map must name EVERY live discipline, so a new live instrument makes
     // this test red until its Turkish gap copy is added here.
     final Map<String, String> expected = <String, String>{
-      'guitar': 'Gitarın sapındaki parmaklarınız',
+      'guitar': 'Gitarın sapındaki parmakların',
     };
     expect(
       repo.disciplines

@@ -23,8 +23,8 @@
       "tr": "İşaretli ilk notadan say: içinden ona do de, sonra dayanakları kullan."
     },
     {
-      "en": "In the singing part, the first marked note plays and you sing both notes.",
-      "tr": "Söyleme bölümünde işaretli ilk nota çalar, sen iki notayı da söylersin."
+      "en": "In the singing part, choose a first note and sing both notes of the interval.",
+      "tr": "Söyleme bölümünde bir ilk nota seç ve aralığın iki notasını da söyle."
     }
   ],
   "referenceAudio": {
@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Part 1: hear each melody and name the marked interval (6 questions). If your answer differs, “your answer” and “correct” appear side by side; listen to both. Part 2: hear the first marked note, then sing both marked notes (6 tasks). Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear each pair again and name it.",
-      "tr": "1. bölüm: her ezgiyi dinle ve işaretli aralığı adlandır (6 soru). Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. 2. bölüm: işaretli ilk notayı dinle, sonra işaretli iki notayı da söyle (6 görev). Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: her çifti yeniden dinler ve adlandırırsın."
+      "en": "Part 1: hear each melody and name the marked interval (6 questions). If your answer differs, “your answer” and “correct” appear side by side; listen to both. Part 2, your own check: choose a first note, then sing 6 of the intervals you named, both notes each. Sing in your own octave, or leave this part out if you'd rather not sing.",
+      "tr": "1. bölüm: her ezgiyi dinle ve işaretli aralığı adlandır (6 soru). Cevabın farklıysa ekranda “senin cevabın” ve “doğrusu” yan yana çıkar; ikisini de dinle. 2. bölüm, kendi kontrolün: bir ilk nota seç, sonra adlandırdığın aralıklardan 6'sını iki notasıyla söyle. Kendi oktavında söyle; söylemek istemiyorsan bu bölümü atla."
     },
     "pass": { "levelDefault": true, "minCorrect": 5 },
     "drill": {
@@ -64,8 +64,8 @@
     },
     { "en": "I sang the first note before the second.", "tr": "İkinci notadan önce ilkini söyledim." },
     {
-      "en": "My second note matched the replayed pair.",
-      "tr": "İkinci notam yeniden çalınan çiftle aynıydı."
+      "en": "My second note was the same when I played the pair to check.",
+      "tr": "Kontrol için çifti çaldığımda ikinci notam aynıydı."
     }
   ],
   "commonErrors": [

@@ -41,6 +41,10 @@
   "practice": {
     "measurement": ["K"],
     "engineSteps": ["A7"],
+    "withoutCamera": {
+      "hide": [4, 5],
+      "task": {"en": "Place both hands on the keys, with the fingertips resting on five neighbouring white keys each, and hold for 30 seconds. Then tick the checklist.", "tr": "İki elini tuşların üstüne koy; her elin parmak uçları yan yana beş beyaz tuşa değsin. 30 saniye böyle dur, sonra kontrol listesini işaretle."}
+    },
     "task": {
       "en": "Place both hands on the keys in view of the camera, with the fingertips resting on five neighbouring white keys each, and hold for 30 seconds. Follow any hint about the wrist, then tick the checklist.",
       "tr": "İki elini kameranın gördüğü yerde tuşlara koy; her elin parmak uçları yan yana beş beyaz tuşta dursun ve 30 saniye koru. Bilekle ilgili ipucu çıkarsa uygula, sonra kontrol listesini işaretle."

@@ -4,6 +4,8 @@
 //! Okuma katıdır: bilinmeyen ya da eksik alan ret sebebidir. Kuralların SIRASI Dart ile aynıdır,
 //! çünkü ilk bozulan kural hata nedenidir; ileti metinleri de aynıdır.
 
+use std::collections::BTreeSet;
+
 use super::envelope::{is_blank, Envelope};
 use super::json::{self, ContentErrorCode, Json};
 
@@ -181,6 +183,17 @@ pub struct TestSection {
     pub line: Option<KeyLine>,
     pub tempo: Option<Tempo>,
     pub items: Vec<Text>,
+    /// Bu bölüm geçilmediğinde önce çalışılacak dersler (O2-096).
+    pub go_back: Vec<String>,
+}
+
+/// Kamera kısmı kapalıyken kamera dersinin sayfası (Dart `V1WithoutCamera`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct WithoutCamera {
+    /// Gizlenen açıklama maddelerinin sıra numaraları.
+    pub hide: Vec<i64>,
+    pub task: Text,
+    pub goal: Option<Text>,
 }
 
 /// Yazılı dizinin iki eli (piyano, O2-163). Satırları `practice::keys` okur; bu okuyucu yalnız
@@ -204,6 +217,8 @@ pub struct Practice {
     pub alternative: Option<Alternative>,
     pub clap: Option<ClapLines>,
     pub sections: Vec<TestSection>,
+    pub go_back: Vec<String>,
+    pub without_camera: Option<WithoutCamera>,
     pub hands: Option<Hands>,
 }
 
@@ -521,7 +536,7 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
         value,
         &["title", "kind", "source"],
         &[
-            "drill", "clap", "sequence", "hands", "line", "tempo", "items", "required",
+            "drill", "clap", "sequence", "hands", "line", "tempo", "items", "required", "goBack",
         ],
     )?;
     let kind = match m.get("kind").and_then(Json::as_str) {
@@ -581,6 +596,43 @@ fn section(value: Option<&Json>) -> Read<TestSection> {
         line,
         tempo,
         items,
+        go_back: go_back(m.get("goBack"))?,
+    })
+}
+
+/// Listede bir değer birden çok kez geçiyor.
+fn repeats<T: Ord>(items: &[T]) -> bool {
+    items.iter().collect::<BTreeSet<_>>().len() != items.len()
+}
+
+/// Bir `goBack` listesi; yoksa boş (Dart `_goBack`).
+fn go_back(value: Option<&Json>) -> Read<Vec<String>> {
+    let Some(value) = value else {
+        return Ok(Vec::new());
+    };
+    let ids = list(Some(value), string)?;
+    if ids.is_empty() || repeats(&ids) {
+        return fail("goBack needs one or more different lessons");
+    }
+    Ok(ids)
+}
+
+fn without_camera(value: Option<&Json>) -> Read<WithoutCamera> {
+    let m = Fields::read(value, &["hide", "task"], &["goal"])?;
+    let hide: Option<Vec<i64>> = m.get("hide").and_then(Json::as_list).and_then(|places| {
+        places
+            .iter()
+            .map(|p| p.as_int().filter(|i| *i >= 0))
+            .collect()
+    });
+    let hide = match hide {
+        Some(h) if !h.is_empty() && !repeats(&h) => h,
+        _ => return fail("withoutCamera.hide needs different places"),
+    };
+    Ok(WithoutCamera {
+        hide,
+        task: text(m.get("task"))?,
+        goal: m.optional("goal", text)?,
     })
 }
 
@@ -609,7 +661,9 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
             "clap",
             "alternative",
             "sections",
+            "goBack",
             "hands",
+            "withoutCamera",
         ],
     )?;
     let measurement = list(m.get("measurement"), string)?;
@@ -659,6 +713,8 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
     if hands.is_some() && m.get("sequence").is_none() {
         return fail("Hands belong to a written sequence");
     }
+    let without_camera = m.optional("withoutCamera", without_camera)?;
+    let go_back = go_back(m.get("goBack"))?;
     Ok(Practice {
         measurement,
         engine_steps: steps,
@@ -670,6 +726,8 @@ fn practice(value: Option<&Json>) -> Read<Practice> {
         alternative,
         clap,
         sections,
+        go_back,
+        without_camera,
         hands,
     })
 }
@@ -753,6 +811,25 @@ impl V1Lesson {
         let prerequisites = list(m.get("prerequisites"), string)?;
         if prerequisites.iter().any(|p| parse_id(p).is_none()) {
             return fail(format!("{id}: invalid prerequisite id"));
+        }
+        let elsewhere = |g: &String| *g == id || parse_id(g).map(|(c, _)| c) != Some(course);
+        if practice.go_back.iter().any(elsewhere)
+            || practice
+                .sections
+                .iter()
+                .flat_map(|s| &s.go_back)
+                .any(elsewhere)
+        {
+            return fail(format!("{id}: goBack needs other lessons of this course"));
+        }
+        if let Some(w) = &practice.without_camera {
+            let outside = |i: &i64| usize::try_from(*i).map_or(true, |i| i >= explanation.len());
+            if !has(&practice.measurement, "K")
+                || w.hide.len() >= explanation.len()
+                || w.hide.iter().any(outside)
+            {
+                return fail(format!("{id}: withoutCamera does not fit this lesson"));
+            }
         }
         let Some(minutes) = m.int("minutes", 2..=30) else {
             return fail(format!("{id}: minutes must be 2–30"));

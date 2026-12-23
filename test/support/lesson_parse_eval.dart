@@ -116,9 +116,17 @@ Json lessonJson(V1Lesson l) {
                 },
               'tempo': ?_tempo(s.tempo),
               if (s.items.isNotEmpty) 'items': _texts(s.items),
+              if (s.goBack.isNotEmpty) 'goBack': s.goBack,
             },
         ],
       if (p.hands case final h?) 'hands': {'right': ?h.right, 'left': ?h.left},
+      if (p.goBack.isNotEmpty) 'goBack': p.goBack,
+      if (p.withoutCamera case final w?)
+        'withoutCamera': {
+          'hide': w.hide,
+          'task': _text(w.task),
+          'goal': ?_text(w.goal),
+        },
     },
     'fallback': l.fallback.name,
     'safety': l.safety,
@@ -174,6 +182,7 @@ Json withDefaults(Json source) {
   final practice = all['practice'] as Json;
   tidy(practice);
   (practice['pass'] as Json).removeWhere((_, v) => v == null);
+  (practice['withoutCamera'] as Json?)?.removeWhere((_, v) => v == null);
   for (final s in (practice['sections'] as List? ?? const []).cast<Json>()) {
     tidy(s);
     s['required'] ??= s['kind'] != 'selfCheck';
@@ -300,6 +309,10 @@ Json lessonBases() {
         {...section, 'kind': 'keys', 'line': _keyLine, 'tempo': _tempo90},
       ],
     }, 'held'),
+    'camera': _flat('gtr-s1-m01-07', {
+      'measurement': ['K'],
+      'engineSteps': ['A7'],
+    }, 'camera'),
     'envelope': toEnvelope(plain),
   };
 }
@@ -739,6 +752,119 @@ List<Json> buildLessonCases(Json bases) {
         [...sections, i, 'required'],
         false,
       ],
+  ]);
+
+  // O2-096: the way back to a lesson, and the page without the camera.
+  values(
+    'plain',
+    ['practice', 'goBack'],
+    [
+      null,
+      'gtr-s1-m01-02',
+      <Object>[],
+      [1],
+      [''],
+      ['x'],
+      ['gtr-s1-m01-01'],
+      ['voc-s1-m01-02'],
+      ['gtr-s1-m01-02', 'gtr-s1-m01-02'],
+      ['gtr-s1-m01-02', 'gtr-s2-m01-01'],
+    ],
+  );
+  values(
+    'test',
+    [...sections, 0, 'goBack'],
+    [
+      null,
+      <Object>[],
+      ['ear-s1-m01-01'],
+      ['ear-s1-test'],
+      ['gtr-s1-m01-01'],
+    ],
+  );
+  final task = _t('without');
+  values(
+    'camera',
+    ['practice', 'withoutCamera'],
+    [
+      null,
+      'x',
+      <String, Object>{},
+      {
+        'hide': [0],
+      },
+      {'task': task},
+      for (final hide in [
+        null,
+        '0',
+        <Object>[],
+        [-1],
+        ['0'],
+        [1.0],
+        [0, 0],
+        [0],
+        [0, 1],
+        [3],
+        [0, 1, 2],
+      ])
+        {'hide': hide, 'task': task},
+      {
+        'hide': [0],
+        'task': task,
+        'goal': _t('aim'),
+      },
+      {
+        'hide': [0],
+        'task': task,
+        'goal': null,
+      },
+      {
+        'hide': [0],
+        'task': 'x',
+      },
+      {
+        'hide': [0],
+        'task': task,
+        'goal': 'x',
+      },
+      {
+        'hide': [0],
+        'task': task,
+        'more': 1,
+      },
+    ],
+  );
+  edit('plain', 'without camera on a microphone lesson', [
+    [
+      ['practice', 'withoutCamera'],
+      {
+        'hide': [0],
+        'task': task,
+      },
+    ],
+  ]);
+  edit('plain', 'way back before task', [
+    [
+      ['practice', 'task'],
+      {'en': 'a'},
+    ],
+    [
+      ['practice', 'goBack'],
+      <Object>[],
+    ],
+  ]);
+  edit('camera', 'way back before the camera page', [
+    [
+      ['practice', 'goBack'],
+      ['voc-s1-m01-02'],
+    ],
+    [
+      ['practice', 'withoutCamera'],
+      {
+        'hide': [9],
+        'task': task,
+      },
+    ],
   ]);
 
   // Two faults at once: the first rule in order gives the reason.

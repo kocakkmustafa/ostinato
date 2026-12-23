@@ -11,6 +11,7 @@ import '../../design/ostinato_tokens.dart';
 import '../../design/widgets.dart';
 import '../../ui_copy.dart';
 import '../own_recording/own_recording_copy.dart';
+import '../setup/mic_failure_text.dart';
 import 'ghost_screen.dart';
 import 'hearing_hint.dart';
 import 'hearing_hint_copy.dart';
@@ -49,8 +50,8 @@ class PracticeSafetyLine extends StatelessWidget {
           ? uiText(context, OwnRecordingCopy.practiceFooterOn)
           : localized(
               context,
-              'Stop for pain, numbness or tingling. Audio stays in memory on this device; nothing is recorded or sent.',
-              'Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez.',
+              'Stop for pain, numbness or tingling. Audio is held only briefly in working memory while you play; nothing is recorded or sent.',
+              'Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız çalarken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez.',
             ),
       style: hankenText(
         size: OstinatoType.caption,
@@ -78,11 +79,7 @@ class PracticeFailureText extends StatelessWidget {
     final message = Text(
       denied
           ? uiText(context, HearingHintCopy.permission)
-          : localized(
-              context,
-              'The microphone stopped (the input changed or another app took it). Start again.',
-              'Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat.',
-            ),
+          : micFailureText(context, c.failure),
       key: const Key('practice-failure'),
       style: hankenText(size: OstinatoType.small),
     );

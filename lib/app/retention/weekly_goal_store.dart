@@ -159,16 +159,18 @@ final class WeeklyGoalStore
     return status;
   }
 
-  Future<WeeklyGoalStatus> _add(PracticeEntryKind kind, PracticeCourse course) =>
-      _update(
-        (old, today) => WeeklyGoalData(
-          entries: {
-            ...old.entries,
-            PracticeEntry(day: today, kind: kind, course: course),
-          },
-          goalChanges: old.goalChanges,
-        ),
-      );
+  Future<WeeklyGoalStatus> _add(
+    PracticeEntryKind kind,
+    PracticeCourse course,
+  ) => _update(
+    (old, today) => WeeklyGoalData(
+      entries: {
+        ...old.entries,
+        PracticeEntry(day: today, kind: kind, course: course),
+      },
+      goalChanges: old.goalChanges,
+    ),
+  );
 
   @override
   Future<PracticeRecordResult> recordPracticeSession(
@@ -210,6 +212,17 @@ final class WeeklyGoalStore
       ),
     );
   }
+}
+
+/// A lesson or a test part ticked as done: the learner's own mark
+/// ([PracticeEntryKind.offApp]), in the background like the hook below.
+void recordSelfMarkedPracticeInBackground(
+  WeeklyGoalStore store,
+  PracticeCourse course,
+) {
+  store
+      .recordOffAppPractice(course: course)
+      .then<void>((_) {}, onError: (_) {});
 }
 
 /// Fire-and-forget hook for existing lesson events. A failed write must not

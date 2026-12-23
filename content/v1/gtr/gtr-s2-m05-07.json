@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "First strum Dm four times. Then pluck the chord string by string; the app checks each string. Then change between Dm and Am for 60 seconds.",
-      "tr": "Önce Dm'ye dört kez vur. Sonra akoru tel tel çek; uygulama her teli kontrol eder. Ardından 60 saniye Dm ile Am arasında geç."
+      "en": "First strum Dm four times. Then pluck the chord string by string; listen to each string yourself. Then change between Dm and Am for 60 seconds.",
+      "tr": "Önce Dm'ye dört kez vur. Sonra akoru tel tel çek; her teli kendin dinle. Ardından 60 saniye Dm ile Am arasında geç."
     },
     "sequence": "Dm ×4 · Dm ↔ Am · 60 s",
     "pass": {

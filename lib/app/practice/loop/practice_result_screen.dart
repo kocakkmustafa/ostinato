@@ -6,6 +6,7 @@ import '../../bidi_notation.dart';
 import '../../curriculum/v1_lesson.dart';
 import '../../design/ostinato_theme.dart';
 import '../../design/ostinato_tokens.dart';
+import '../../drill/drill_copy.dart';
 import '../../design/widgets.dart';
 import '../display/practice_display_copy.dart';
 import '../../ui_copy.dart';
@@ -21,6 +22,7 @@ import 'practice_tempo_ladder.dart';
 import 'practice_visual_theme.dart';
 import 'result_layer_copy.dart';
 import 'tempo_ladder_copy.dart';
+import 'v1_course_copy.dart';
 
 /// What the learner chose on the result screen.
 sealed class ResultAction {
@@ -73,7 +75,7 @@ class PracticeResultScreen extends StatelessWidget {
     required this.score,
     required this.summary,
     this.progressSaved = true,
-    this.nextLessonOpened = false,
+    this.moduleOpened = false,
     this.hasNextLesson = false,
     this.ownRecorder,
     this.ladder,
@@ -85,7 +87,9 @@ class PracticeResultScreen extends StatelessWidget {
   final PracticeScore score;
   final PracticeRunSummary summary;
   final bool progressSaved;
-  final bool nextLessonOpened;
+
+  /// This pass opened a module that was closed.
+  final bool moduleOpened;
   final bool hasNextLesson;
 
   /// FK2: the run's own recording, when the setting is on.
@@ -102,6 +106,13 @@ class PracticeResultScreen extends StatelessWidget {
   /// OST-UX-05e: the stage's honest result layer (reasons for "could not
   /// hear", "not measured" label). False = the screen exactly as before.
   final bool stage;
+
+  /// A lesson without a tempo of its own names none, unless that is what the
+  /// run missed.
+  bool _named(GateCheck c) =>
+      c.kind != GateCheckKind.tempo ||
+      lesson.practice.practiceTempo != null ||
+      !c.ok;
 
   /// Rhythm-only line: "different" means early or late (A3 onset timing).
   bool get _rhythm => summary.gate.criteria.rhythm;
@@ -406,8 +417,8 @@ class PracticeResultScreen extends StatelessWidget {
           when gate.criteria.tempoGate == TempoGate.targetOnly =>
         localized(
           context,
-          'Target tempo ♩={v0} (module transition)',
-          'Hedef tempo ♩={v0} (modül geçişi)',
+          'Target tempo ♩={v0}',
+          'Hedef tempo ♩={v0}',
           values: {'v0': c.threshold.round()},
         ),
       GateCheckKind.tempo => localized(
@@ -423,7 +434,9 @@ class PracticeResultScreen extends StatelessWidget {
         values: {'v0': c.threshold.round()},
       ),
     };
-    final title = gate.completed
+    final title = gate.completed && lesson.practice.testPart
+        ? uiText(context, DrillCopy.passedPart)
+        : gate.completed
         ? localized(
             context,
             'Completed at the target tempo',
@@ -440,8 +453,8 @@ class PracticeResultScreen extends StatelessWidget {
               ? uiText(context, ResultLayerCopy.notMeasured)
               : localized(
                   context,
-                  'Practice round — the gate is measured on a full run',
-                  'Pratik turu — geçiş tam bir turda ölçülür',
+                  'Practice round: a full run decides the pass',
+                  'Çalışma turu: geçişe tam tur karar verir',
                 ))
         : gate.heardTooLow
         ? localized(
@@ -466,7 +479,7 @@ class PracticeResultScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: OstinatoSpace.xsPlus),
-          for (final c in gate.checks)
+          for (final c in gate.checks.where(_named))
             Padding(
               padding: const EdgeInsets.symmetric(vertical: OstinatoSpace.hair),
               child: Row(
@@ -527,8 +540,8 @@ class PracticeResultScreen extends StatelessWidget {
               child: Text(
                 localized(
                   context,
-                  'The opening tempo opens the next lesson. Pass at the target tempo ♩={v0} to mark this one completed.',
-                  'Açılış temposu sıradaki dersi açar. Bu dersi "tamamlandı" yapmak için hedef tempoda (♩={v0}) geç.',
+                  'You passed below the target tempo. Pass at ♩={v0} to mark this lesson completed.',
+                  'Hedef temponun altında geçtin. Dersi tamamlamak için ♩={v0} temposunda geç.',
                   values: {'v0': summary.targetBpm},
                 ),
                 key: const Key('result-opening-pass'),
@@ -559,7 +572,22 @@ class PracticeResultScreen extends StatelessWidget {
                 color: palette.textMuted,
               ),
             ),
-          if (gate.criteria.customText != null)
+          if (gate.criteria.customText != null) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
+              child: Text(
+                localized(
+                  context,
+                  'The app checked only the lines above. Judge the rest of this rule yourself:',
+                  'Uygulama yalnız yukarıdaki satırları denetledi. Bu kuralın kalanını kendin değerlendir:',
+                ),
+                key: const Key('result-rule-unchecked'),
+                style: hankenText(
+                  size: OstinatoType.captionPlus,
+                  weight: FontWeight.w600,
+                ),
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
               child: Text(
@@ -571,14 +599,15 @@ class PracticeResultScreen extends StatelessWidget {
                 style: hankenText(size: OstinatoType.captionPlus),
               ),
             ),
+          ],
           if (gate.criteria.expertPending)
             Padding(
               padding: const EdgeInsets.only(top: OstinatoSpace.xsPlus),
               child: Text(
                 localized(
                   context,
-                  'Thresholds are defaults awaiting a music teacher’s review.',
-                  'Eşikler varsayılandır; müzik öğretmeni incelemesi bekliyor.',
+                  'Thresholds are default values. No outside music teacher has reviewed them.',
+                  'Eşikler varsayılan değerlerdir. Dışarıdan bir müzik öğretmeni onları gözden geçirmedi.',
                 ),
                 style: hankenText(
                   size: OstinatoType.caption,
@@ -586,15 +615,11 @@ class PracticeResultScreen extends StatelessWidget {
                 ),
               ),
             ),
-          if (nextLessonOpened)
+          if (moduleOpened)
             Padding(
               padding: const EdgeInsets.only(top: OstinatoSpace.sm),
               child: Text(
-                localized(
-                  context,
-                  'The next lesson is open.',
-                  'Sıradaki ders açıldı.',
-                ),
+                uiText(context, V1CourseCopy.readerModuleOpen),
                 key: const Key('result-next-opened'),
                 style: hankenText(
                   size: OstinatoType.body,

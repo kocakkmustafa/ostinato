@@ -538,13 +538,9 @@ void main() {
       final row = ((jsonDecode(text) as Map)['practice'] as List).single as Map;
       expect(row['runs'], 6);
       expect(row['bests'], hasLength(1));
-      for (final word in [
-        'runsBase',
-        'runsByDevice',
-        'deviceId',
-        'passedCriteria',
-        'completedCriteria',
-      ]) {
+      // The version of the rules is part of the copy since O2-090
+      // (o2_087_progress_export_test.dart).
+      for (final word in ['runsBase', 'runsByDevice', 'deviceId']) {
         expect(text, isNot(contains(word)));
       }
       expect(text, isNot(contains(_decode(file(_progressFile))['deviceId'])));
