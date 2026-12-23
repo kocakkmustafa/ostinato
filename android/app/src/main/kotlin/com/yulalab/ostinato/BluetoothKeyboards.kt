@@ -55,6 +55,9 @@ class BluetoothKeyboards(
 
   fun isConnected(address: String) = link.isConnected(address)
 
+  /** What stands for the running attempt, to tell it from a later one. */
+  fun attempt(address: String): Any? = attempts[address]
+
   /** It is listed and [isConnected]. */
   fun appeared(address: String) {
     attempts[address]?.appeared = true

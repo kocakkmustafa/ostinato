@@ -317,6 +317,30 @@ class MidiInputTest {
     link.connected = true
     pass()
     assertEquals(listOf("lost 9:0 @1000", "connected 9:0 bluetooth"), sink.log.drop(2))
+    // Listed and gone again before it connected: asked for again soon, not after the long limit.
+    link.connected = false
+    system.removed!!(9)
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(3, link.asked.size)
+    retries.clear()
+    system.added!!(radioKeys)
+    system.removed!!(9)
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(4, link.asked.size)
+    // The same listed device under a later attempt: when it goes, it is asked for again too.
+    retries.clear()
+    system.added!!(radioKeys)
+    link.connected = true
+    pass()
+    link.connected = false
+    pass()
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    link.connected = true
+    pass()
+    retries.clear()
+    system.removed!!(9)
+    retries.single { it.first == BluetoothKeyboards.RETRY_MS }.second()
+    assertEquals(6, link.asked.size)
     input.setVisible(false)
     pass()
     assertEquals(0, waits.size)

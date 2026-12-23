@@ -40,7 +40,7 @@ class MidiInput(
   /** Used only while Dart listens with Bluetooth switched on (O2-162). */
   private val keyboards: BluetoothKeyboards? = null,
 ) : EventChannel.StreamHandler {
-  private class Open(val entry: MidiDeviceEntry) {
+  private class Open(val entry: MidiDeviceEntry, /** Over Bluetooth: the attempt it belongs to. */ var attempt: Any?) {
     var handle: AutoCloseable? = null
     var live = true
     var announced = false
@@ -114,7 +114,7 @@ class MidiInput(
     if (entry.bluetoothAddress != null) {
       if (!bluetooth) return
     }
-    val item = Open(entry)
+    val item = Open(entry, entry.bluetoothAddress?.let { keyboards?.attempt(it) })
     open[entry.id] = item
     announce(item)
   }
@@ -128,6 +128,7 @@ class MidiInput(
         return
       }
       keyboards.appeared(address)
+      item.attempt = keyboards.attempt(address)
     }
     item.announced = true
     val listener = MidiSystem.Listener { output, bytes, timeNs ->
@@ -199,10 +200,12 @@ class MidiInput(
   private fun remove(id: Int) {
     val item = open.remove(id) ?: return
     close(item)
-    // One that never connected has nothing to end; its own time limit asks for it again.
-    if (!item.announced) return
-    item.entry.outputs.forEach { send("lost", "id" to item.sourceId(it), "timeUs" to nowUs()) }
-    item.entry.bluetoothAddress?.let { keyboards?.lost(it) }
+    if (item.announced) {
+      item.entry.outputs.forEach { send("lost", "id" to item.sourceId(it), "timeUs" to nowUs()) }
+    }
+    // The late word about an older device must not end a newer attempt.
+    val address = item.entry.bluetoothAddress ?: return
+    if (keyboards?.attempt(address) === item.attempt) keyboards?.lost(address)
   }
 
   private fun close(item: Open) {
