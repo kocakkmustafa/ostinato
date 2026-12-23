@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The app plays a short motif from the C major notes in first position, C4 to G4.",
-      "tr": "Uygulama birinci pozisyonda Do majör notalarından, Do4 ile Sol4 arasından kısa bir motif çalar."
+      "en": "Record short motifs from the C major notes in first position, C4 to G4, or ask someone to play them.",
+      "tr": "Birinci pozisyonda Do majör notalarından, Do4 ile Sol4 arasından kısa motifler kaydet ya da birinden çalmasını iste."
     },
     {
       "en": "Find the first note as in the one-note lesson. It is the anchor for the rest.",
@@ -19,8 +19,8 @@
       "tr": "Sonra şekli izle: yukarı, aşağı ya da aynı; adım mı, atlama mı."
     },
     {
-      "en": "The first motifs move by step. Later ones include a leap of a third.",
-      "tr": "İlk motifler adım adım ilerler. Sonrakilerde üçlü atlama da vardır."
+      "en": "Let the first motifs move by step. Let later ones include a leap of a third.",
+      "tr": "İlk motifler adım adım ilerlesin. Sonrakilerde üçlü atlama da olsun."
     }
   ],
   "referenceAudio": {
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2"],
     "task": {
-      "en": "Listen to a three-note motif, then play it back. You have up to 3 tries per motif, 6 motifs in all. Rhythm is free; only the notes are checked.",
-      "tr": "Üç notalık bir motifi dinle, sonra geri çal. Her motif için en fazla 3 deneme hakkın var; toplam 6 motif. Ritim serbest; yalnız notalar kontrol edilir."
+      "en": "Listen to a three-note motif, then play it back. Give yourself up to 3 tries per motif, 6 motifs in all. Rhythm is free; compare only the notes.",
+      "tr": "Üç notalık bir motifi dinle, sonra geri çal. Her motif için en fazla 3 deneme yap; toplam 6 motif. Ritim serbest; yalnız notaları karşılaştır."
     },
     "pass": {
       "levelDefault": false,
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I found the first note before playing the motif.", "tr": "Motifi çalmadan önce ilk notayı buldum." },
     { "en": "I could say if each move went up, down or stayed.", "tr": "Her hareketin yukarı mı, aşağı mı gittiğini ya da aynı mı kaldığını söyleyebildim." },
-    { "en": "My motif sounded the same as the reference.", "tr": "Motifim referansla aynı duyuldu." }
+    { "en": "My motif sounded the same as the one I heard.", "tr": "Motifim duyduğum motifle aynıydı." }
   ],
   "commonErrors": [
     {

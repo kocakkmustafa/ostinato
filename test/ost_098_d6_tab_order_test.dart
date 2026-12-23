@@ -364,7 +364,7 @@ void main() {
           score: score,
           summary: summary,
           hasNextLesson: true,
-          nextLessonOpened: true,
+          moduleOpened: true,
         ),
       ),
     );

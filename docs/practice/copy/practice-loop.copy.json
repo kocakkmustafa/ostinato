@@ -14,10 +14,6 @@
    "tr": "Metronom hazır"
   },
   {
-   "en": "Stop for pain, numbness or tingling. Audio stays in memory on this device; nothing is recorded or sent.",
-   "tr": "Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız bu cihazın belleğinde kalır; kaydedilmez, gönderilmez."
-  },
-  {
    "en": "Back",
    "tr": "Geri"
   },
@@ -126,10 +122,6 @@
    "tr": "Durdur"
   },
   {
-   "en": "The microphone stopped (the input changed or another app took it). Start again.",
-   "tr": "Mikrofon durdu (giriş değişti ya da başka bir uygulama aldı). Yeniden başlat."
-  },
-  {
    "en": "Start",
    "tr": "Başlat"
   },
@@ -182,10 +174,6 @@
    "tr": "En az {v0} doğru"
   },
   {
-   "en": "Practice round — the gate is measured on a full run",
-   "tr": "Pratik turu — geçiş tam bir turda ölçülür"
-  },
-  {
    "en": "Not your score — the microphone got stuck. Let's check the setup and try again.",
    "tr": "Puanın değil, mikrofonun takıldı. Kurulumu kontrol edip tekrar deneyelim."
   },
@@ -210,12 +198,8 @@
    "tr": "\"Beni bekle\" açıktı."
   },
   {
-   "en": "Thresholds are defaults awaiting a music teacher’s review.",
-   "tr": "Eşikler varsayılandır; müzik öğretmeni incelemesi bekliyor."
-  },
-  {
-   "en": "The next lesson is open.",
-   "tr": "Sıradaki ders açıldı."
+   "en": "Thresholds are default values. No outside music teacher has reviewed them.",
+   "tr": "Eşikler varsayılan değerlerdir. Dışarıdan bir müzik öğretmeni onları gözden geçirmedi."
   },
   {
    "en": "Where it happened",
@@ -290,10 +274,6 @@
    "tr": "İlerleme bilinmiyor"
   },
   {
-   "en": "PASSED · ♩={v0}",
-   "tr": "GEÇİLDİ · ♩={v0}"
-  },
-  {
    "en": "PLAYED ×{v0}",
    "tr": "ÇALINDI ×{v0}"
   },
@@ -304,10 +284,6 @@
   {
    "en": "Play it at the target tempo",
    "tr": "Hedef tempoda çal"
-  },
-  {
-   "en": "Target tempo ♩={v0} (module transition)",
-   "tr": "Hedef tempo ♩={v0} (modül geçişi)"
   },
   {
    "en": "Opening tempo ♩={v0} or faster",
@@ -326,24 +302,8 @@
    "tr": "Hedef tempo ♩={v0} dersi \"tamamlandı\" yapar"
   },
   {
-   "en": "The opening tempo opens the next lesson. Pass at the target tempo ♩={v0} to mark this one completed.",
-   "tr": "Açılış temposu sıradaki dersi açar. Bu dersi \"tamamlandı\" yapmak için hedef tempoda (♩={v0}) geç."
-  },
-  {
-   "en": "COMPLETED · ♩={v0}",
-   "tr": "TAMAMLANDI · ♩={v0}"
-  },
-  {
-   "en": "PASSED · ♩={v0} · completes at ♩={v1}",
-   "tr": "GEÇİLDİ · ♩={v0} · ♩={v1} ile tamamlanır"
-  },
-  {
    "en": "Placement, room, latency and tuning — about two minutes.",
    "tr": "Yerleşim, oda, gecikme ve akort — yaklaşık iki dakika."
-  },
-  {
-   "en": "Latency not measured on this output: timing stays hidden.",
-   "tr": "Bu çıkışta gecikme ölçülmedi: zamanlama gizli kalır."
   },
   {
    "en": "Latency {v0} ms ({v1}); timing is shown.",
@@ -370,12 +330,48 @@
    "tr": "Bu turda geçilmedi"
   },
   {
-   "en": "No measured lessons in this build.",
-   "tr": "Bu sürümde ölçülü ders yok."
-  },
-  {
    "en": "Play",
    "tr": "Çal"
+  },
+  {
+   "en": "Stop for pain, numbness or tingling. Audio is held only briefly in working memory while you play; nothing is recorded or sent.",
+   "tr": "Ağrı, uyuşma ya da karıncalanmada dur. Ses yalnız çalarken kısa süre çalışma belleğinde tutulur; kaydedilmez, gönderilmez."
+  },
+  {
+   "en": "Target tempo ♩={v0}",
+   "tr": "Hedef tempo ♩={v0}"
+  },
+  {
+   "en": "Practice round: a full run decides the pass",
+   "tr": "Çalışma turu: geçişe tam tur karar verir"
+  },
+  {
+   "en": "You passed below the target tempo. Pass at ♩={v0} to mark this lesson completed.",
+   "tr": "Hedef temponun altında geçtin. Dersi tamamlamak için ♩={v0} temposunda geç."
+  },
+  {
+   "en": "The app checked only the lines above. Judge the rest of this rule yourself:",
+   "tr": "Uygulama yalnız yukarıdaki satırları denetledi. Bu kuralın kalanını kendin değerlendir:"
+  },
+  {
+   "en": "No lessons in this version.",
+   "tr": "Bu sürümde ders yok."
+  },
+  {
+   "en": "MEASURED · COMPLETED · ♩={v0}",
+   "tr": "ÖLÇÜLDÜ · TAMAMLANDI · ♩={v0}"
+  },
+  {
+   "en": "MEASURED · PASSED · ♩={v0}",
+   "tr": "ÖLÇÜLDÜ · GEÇİLDİ · ♩={v0}"
+  },
+  {
+   "en": "MEASURED · PASSED · ♩={v0} · completes at ♩={v1}",
+   "tr": "ÖLÇÜLDÜ · GEÇİLDİ · ♩={v0} · ♩={v1} ile tamamlanır"
+  },
+  {
+   "en": "Latency not measured on this output: timing is limited until you calibrate.",
+   "tr": "Bu çıkışta gecikme ölçülmedi: kalibrasyona kadar zamanlama sınırlı gösterilir."
   },
   {
    "en": "Not measured",

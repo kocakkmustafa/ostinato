@@ -7,8 +7,8 @@
   },
   "explanation": [
     {
-      "en": "The test has five parts. Each part must pass on its own. Passed parts are not saved separately.",
-      "tr": "Test beş bölümden oluşur. Her bölüm kendi başına geçmeli. Geçtiğin bölümler ayrı ayrı saklanmaz."
+      "en": "The test has five parts. Check each part yourself.",
+      "tr": "Test beş bölümden oluşur. Her bölümü kendin kontrol edersin."
     },
     {
       "en": "Part 1, barre: 16 bars mixing E-shape and A-shape barre chords at ♩=80. Part 2, scale: G major over two octaves in eighths at ♩=80, then a sequence in thirds.",
@@ -23,8 +23,8 @@
       "tr": "4. bölüm, Travis: akor geçişli yeni bir 16 ölçülük Travis parçası, ♩=72. 5. bölüm, etüt: Sor ya da Carcassi'den kamu malı bir etüt, Ostinato dizgisiyle."
     },
     {
-      "en": "Every attempt uses new material.",
-      "tr": "Her denemede malzeme yenidir."
+      "en": "Choose new material for every attempt.",
+      "tr": "Her denemede yeni malzeme seç."
     }
   ],
   "referenceAudio": {
@@ -35,6 +35,7 @@
     }
   },
   "practice": {
+    "goBack": ["gtr-s4-m15-11", "gtr-s4-m16-11", "gtr-s4-m17-10", "gtr-s4-m18-10", "gtr-s4-m19a-18"],
     "measurement": ["M!"],
     "engineSteps": ["A2", "A3", "A4"],
     "task": {

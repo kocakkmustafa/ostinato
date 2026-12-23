@@ -135,12 +135,12 @@ void main() {
     await settleStageRoot(t);
     await openLibraryFromStage(t);
     leg.add('👆 Başka çalış → Kütüphaneyi aç');
-    substance('Kütüphane', 'Measured practice. Tuner. Weekly goal.');
+    substance('Kütüphane', 'Guitar practice. Tuner. Weekly goal.');
 
     // ── ② SEÇİM ──────────────────────────────────────────────────────
     await tap(find.text('Guitar'), 'Gitar');
     // Store build (2026-11-02): the page's own short line.
-    substance('Çalgı', 'Measured practice. Tuner. Weekly goal.');
+    substance('Çalgı', 'Guitar practice. Tuner. Weekly goal.');
 
     final Course course = guitar.courses.first;
     await tap(find.text(course.displayName), 'kurs: ${course.displayName}');

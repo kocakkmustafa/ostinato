@@ -30,7 +30,7 @@ abstract final class TunerCopy {
   static const UiCopy modeChromatic = ('Chromatic', 'Kromatik');
   static const UiCopy modeAutoHint = (
     'Play any open string; the tuner guesses which one.',
-    'Herhangi bir açık teli çal; akort hangisi olduğunu tahmin eder.',
+    'Herhangi bir açık teli çal; akort aleti hangisi olduğunu tahmin eder.',
   );
   static const UiCopy modeManualHint = (
     'Tap the string you will tune, then play only that string.',
@@ -124,7 +124,7 @@ abstract final class TunerCopy {
   static const UiCopy openSettings = ('Open Settings', 'Ayarları aç');
   static const UiCopy phaseIdle = (
     'The tuner is stopped. Start it when you are ready to play.',
-    'Akort durdu. Çalmaya hazır olduğunda başlat.',
+    'Akort aleti durdu. Çalmaya hazır olduğunda başlat.',
   );
   static const UiCopy phaseStarting = (
     'Waiting for microphone permission and input…',
@@ -144,7 +144,7 @@ abstract final class TunerCopy {
   );
   static const UiCopy phaseUnsupported = (
     'The tuner supports the built-in microphone only. Change the input, then start again.',
-    'Akort yalnız dahili mikrofonu destekler. Girişi değiştir, sonra yeniden başlat.',
+    'Akort aleti yalnız dahili mikrofonu destekler. Girişi değiştir, sonra yeniden başlat.',
   );
   static const UiCopy phaseUnavailable = (
     'The microphone stopped or could not open. Retry when the control enables.',

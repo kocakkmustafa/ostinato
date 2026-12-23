@@ -181,9 +181,9 @@ class LibraryScreen extends StatelessWidget {
                                     'reads your two shoulders and your two hips while '
                                     'you practise, and measures one thing: how far your '
                                     'trunk leans. These posture lessons do not use the microphone.',
-                                'Telefonu sizi görebileceği bir yere koyun. '
-                                    'Kamera çalışırken iki omzunuzu ve iki kalçanızı '
-                                    'okur; yalnız gövde eğiminizi ölçer. '
+                                'Telefonu seni görebileceği bir yere koy. '
+                                    'Kamera çalışırken iki omzunu ve iki kalçanı '
+                                    'okur; yalnız gövde eğimini ölçer. '
                                     'Bu duruş dersleri mikrofon kullanmaz.',
                               )
                             : uiText(context, V1HomeCopy.homeIntro),
@@ -213,7 +213,7 @@ class LibraryScreen extends StatelessWidget {
                   const SizedBox(height: OstinatoSpace.xlMid),
                   kicker(
                     motionCameraCoachingAvailable
-                        ? localized(context, "Start here", "Buradan başlayın")
+                        ? localized(context, "Start here", 'Buradan başla')
                         : localized(
                             context,
                             "Explore lessons",
@@ -239,7 +239,7 @@ class LibraryScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: OstinatoSpace.xlMid),
-                kicker(localized(context, 'Your instruments', 'Çalgılarınız')),
+                kicker(localized(context, 'Your instruments', 'Çalgıların')),
                 const SizedBox(height: OstinatoSpace.mdMinus),
                 for (final Discipline d in open) ...<Widget>[
                   _InstrumentCard(

@@ -38,8 +38,8 @@
     "measurement": ["D", "M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Part 1: answer 8 questions matching a Roman numeral in a key to its chord, for example IV in D. Part 2: play I–IV–V–I in G, C, D and A with the click at ♩=70, four downstrokes per bar.",
-      "tr": "1. bölüm: bir tondaki Romen sayısını akoruyla eşleştiren 8 soruyu cevapla; örneğin Re'de IV. 2. bölüm: Sol, Do, Re ve La'da I–IV–V–I'yi klikle ♩=70'te çal; ölçü başına dört aşağı vuruş."
+      "en": "Part 1: answer 8 questions matching a Roman numeral in a key to its chord, for example IV in D. Part 2: play I–IV–V–I in G, C, D and A with a metronome or counting aloud at ♩=70, four downstrokes per bar.",
+      "tr": "1. bölüm: bir tondaki Romen sayısını akoruyla eşleştiren 8 soruyu cevapla; örneğin Re'de IV. 2. bölüm: Sol, Do, Re ve La'da I–IV–V–I'yi metronomla ya da sesli sayarak ♩=70'te çal; ölçü başına dört aşağı vuruş."
     },
     "sequence": "4/4: G | C | D | G | C | F | G | C | D | G | A | D | A | D | E | A",
     "tempo": { "open": 70, "target": 70 },
@@ -60,7 +60,7 @@
   "selfCheck": [
     { "en": "I can name I, IV and V in G, C, D and A without looking.", "tr": "Sol, Do, Re ve La'da I, IV ve V'yi bakmadan söyleyebiliyorum." },
     { "en": "The new chord sounded on beat 1.", "tr": "Yeni akor 1. vuruşta çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {

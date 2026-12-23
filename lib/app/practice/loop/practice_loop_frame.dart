@@ -46,6 +46,7 @@ class PracticeDrillButton extends StatelessWidget {
                       title: title,
                       lessonId: lesson.id,
                       course: lesson.course,
+                      passNote: DrillPassNote.measuredLesson,
                     ),
                   ),
                 );

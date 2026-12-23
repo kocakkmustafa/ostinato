@@ -160,13 +160,14 @@ impl<'a> CourseState<'a> {
         let Some(check) = self.checks.get(&lesson.id) else {
             return GateClear::None;
         };
-        if check.evidence.measured() {
+        // Bütün zorunlu bölümleri ekranda cevaplanan sınav "ölçülmedi" diye açar.
+        if check.evidence == Evidence::TunerCheck
+            || check.evidence == Evidence::TestPass && lesson.measured_part
+        {
             return GateClear::Measured;
         }
         // Bu sürümün ölçebildiği bir sınavı işaretlemek hiçbir şey açmaz (O2-092-R1).
-        let needs_pass = lesson.availability == Availability::Held
-            && (lesson.has_test_flow || lesson.drill_ready)
-            && check.evidence == Evidence::SelfReport;
+        let needs_pass = lesson.passable() && check.evidence == Evidence::SelfReport;
         if needs_pass || !lesson.self_reportable() {
             GateClear::None
         } else {
@@ -261,6 +262,8 @@ impl<'a> CourseState<'a> {
                 Some(Evidence::TestPass) => LessonStatus::TestPassed,
                 Some(Evidence::DrillPass) => LessonStatus::DrillPassed,
                 Some(_) => LessonStatus::HeldSelfReported,
+                // Sınav ya da alıştırma artık geçirebiliyor: beklemede değil.
+                None if lesson.passable() => or_locked(LessonStatus::Open),
                 None => or_locked(LessonStatus::Held),
             },
             _ => match check {
@@ -273,15 +276,19 @@ impl<'a> CourseState<'a> {
 
     #[must_use]
     pub fn is_done(&self, lesson: &CourseLesson) -> bool {
+        let status = self.status(lesson);
+        // İşaretlemek, sınavıyla ya da alıştırmasıyla geçilebilen sınavı bitirmez.
+        if status == LessonStatus::HeldSelfReported {
+            return !lesson.passable();
+        }
         matches!(
-            self.status(lesson),
+            status,
             LessonStatus::Passed
                 | LessonStatus::Completed
                 | LessonStatus::Tuned
                 | LessonStatus::SelfReported
                 | LessonStatus::DrillPassed
                 | LessonStatus::TestPassed
-                | LessonStatus::HeldSelfReported
         )
     }
 

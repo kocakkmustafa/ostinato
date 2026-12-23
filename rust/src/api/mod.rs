@@ -224,6 +224,74 @@ pub fn restart_progress(
     crate::progress::next_generation(record, false, at, device_id)
 }
 
+/// Bir beklenen notanın yargı işi (O2-145; Dart `NoteJudgeRequest`). Yerler örnek sırasıdır.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NoteJudgeInput {
+    /// Süzülmüş mikrofon sesi, -1 ile 1 arası. Bellekte kalır, yazılmaz.
+    pub samples: Vec<f64>,
+    pub sample_rate: i64,
+    pub kind: NoteJudgeKind,
+    pub expected_midi: Option<i64>,
+    /// Beklenen saldırı ve arama aralığı.
+    pub expected_index: i64,
+    pub search_from: i64,
+    pub search_to: i64,
+    pub analysis_ms: i64,
+    pub room_floor_db: Option<f64>,
+    /// Uygulamanın sesi duyuluyordu: yargı verilmez.
+    pub playback: bool,
+    /// Aralığın bir kısmı kaydedilmedi: yargı verilmez.
+    pub incomplete: bool,
+    /// Dart `JudgeConfig`: yargının okuduğu üç değer.
+    pub skip_after_onset_ms: i64,
+    pub min_analysis_ms: i64,
+    pub clip_peak: f64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NoteJudgeKind {
+    Pitch,
+    Onset,
+    Degree,
+}
+
+/// Dart `PracticeMark`; bekleyen nota burada yoktur, yargı onu vermez.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NoteJudgeMark {
+    Correct,
+    DifferentNote,
+    CouldNotHear,
+}
+
+/// Dart `HearingReason`; atlanan nota burada yoktur, yargı onu vermez.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NoteJudgeReason {
+    NoAttack,
+    TooQuiet,
+    TooLoud,
+    Unclear,
+    AppPlayback,
+}
+
+/// Dart `NoteJudgement`.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct NoteJudgeAnswer {
+    pub mark: NoteJudgeMark,
+    pub reason: Option<NoteJudgeReason>,
+    pub attack_index: Option<i64>,
+    pub observed_midi: Option<i64>,
+    pub cents_from_expected: Option<f64>,
+}
+
+/// Pratik ekranının nota yargısı (Dart `judgeNote`). Uzun sürebilir: arayüz iş
+/// parçacığından çağrılmaz.
+///
+/// # Errors
+/// Geçersiz hız, nota ya da sonlu olmayan ses.
+pub fn judge_practice_note(input: NoteJudgeInput) -> Result<NoteJudgeAnswer, String> {
+    crate::note_run::judge(&input)
+}
+
 #[cfg(test)]
 #[allow(clippy::unwrap_used, clippy::indexing_slicing)]
 mod tests {

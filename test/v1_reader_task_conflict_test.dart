@@ -112,7 +112,10 @@ void main() {
     );
     await _open(tester, lesson);
     expect(find.text(V1CourseCopy.readerTask.$1), findsOneWidget);
-    expect(find.text(lesson.lesson.practice.task.en), findsOneWidget);
+    // A camera lesson shows its task without the camera (O2-096).
+    final practice = lesson.lesson.practice;
+    final task = practice.withoutCamera?.task ?? practice.task;
+    expect(find.text(task.en), findsOneWidget);
   });
 
   // The ids below are the lessons this fix is about; the counts are pinned so

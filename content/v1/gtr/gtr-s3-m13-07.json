@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Play the 12 bars with the accompaniment at ♩=80: the boogie pattern on E and A, a shuffle strum on B7. Headphones help the microphone hear only your guitar.",
-      "tr": "12 ölçüyü ♩=80'de eşlikle çal: E ve A'da boogie kalıbı, B7'de shuffle vuruşu. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the 12 bars with a metronome or counting aloud at ♩=80: the boogie pattern on E and A, a shuffle strum on B7.",
+      "tr": "12 ölçüyü ♩=80'de metronomla ya da sesli sayarak çal: E ve A'da boogie kalıbı, B7'de shuffle vuruşu."
     },
     "sequence": "4/4 swing: E5–E6 | E5–E6 | E5–E6 | E5–E6 | A5–A6 | A5–A6 | E5–E6 | E5–E6 | B7 | A5–A6 | E5–E6 | B7",
     "tempo": { "open": 80, "target": 80 },
@@ -51,7 +51,7 @@
   "selfCheck": [
     { "en": "I played B7 in bars 9 and 12.", "tr": "9. ve 12. ölçüde B7 çaldım." },
     { "en": "Only the two strings of each pattern rang.", "tr": "Her kalıbın yalnız iki teli çaldı." },
-    { "en": "My strumming matched the reference at the slow tempo.", "tr": "Vuruşum yavaş tempoda referansla aynıydı." }
+    { "en": "My strumming stayed even at the tempo I played.", "tr": "Vuruşum çaldığım tempoda eşit kaldı." }
   ],
   "commonErrors": [
     {
