@@ -201,8 +201,9 @@ class _Launch {
 }
 
 final class _MemorySession extends LocalStorage {
-  _MemorySession(this.session);
+  _MemorySession(this.session, {this.locked = false});
   String? session;
+  final bool locked;
   @override
   Future<void> initialize() async {}
   @override
@@ -212,7 +213,8 @@ final class _MemorySession extends LocalStorage {
   @override
   Future<void> persistSession(String value) async => session = value;
   @override
-  Future<void> removePersistedSession() async => session = null;
+  Future<void> removePersistedSession() async =>
+      locked ? throw StateError('locked') : session = null;
 }
 
 Future<void> _write(String path, String text) async {
@@ -607,6 +609,13 @@ void main() {
       expect(store.session, isNull);
     });
 
+    test('is not restored when it cannot be deleted either', () async {
+      final store = _MemorySession(jsonEncode(_session(_alice)), locked: true);
+      final left = LeftSessionStorage(store, [_alice]);
+      expect(await left.hasAccessToken(), isFalse);
+      expect(await left.accessToken(), isNull);
+    });
+
     test('of another person, or an unreadable one, passes unchanged', () async {
       for (final session in [jsonEncode(_session(_bob)), 'x', '{}']) {
         final store = _MemorySession(session);
@@ -638,11 +647,13 @@ void main() {
       await launch
           .page(null)
           .deleteCommonAccount(
-            afterRemoteDelete: (id) =>
-                launch.receipts.forDeletion(id, () async {
-                  await deleteAccountData(root, id);
-                  await launch.removal.eraseLeftovers(id);
-                }),
+            afterRemoteDelete: (id) => launch.receipts.forDeletion(
+              id,
+              () => launch.removal.eraseDeleted(
+                id,
+                () => deleteAccountData(root, id),
+              ),
+            ),
           );
       await launch.settle();
       expect(launch.signedInAs, isNull);
@@ -653,6 +664,32 @@ void main() {
       expect(receipt.number, deletionReceiptNumber(_alice));
       launch.receipts.dismiss();
       expect(launch.receipts.value, isNull);
+    });
+
+    test('a leftover that stays holds up nothing and is not taken for a '
+        'sign-out', () async {
+      final launch = await _Launch.start(root, signedInAs: null);
+      const name = 'accounts/$_alice.deleted-1/deep';
+      final deep = '${root.path}/accounts/$_alice.removed-1/deep';
+      await _write('$deep/file', 'old');
+      await Process.run('chmod', ['a-w', deep]);
+      launch.server.deleted.add(_alice);
+      await expectLater(
+        launch.runtime.reconcileDeletedLocalAccounts(),
+        throwsA(anything),
+      );
+      expect(launch.receipts.value!.kind, RemovalKind.accountDeleted);
+      expect(launch.receipts.value!.finished, isFalse);
+      expect(accountDataDirectory(root, _alice).existsSync(), isFalse);
+      expect(File('${root.path}/$name/file').existsSync(), isTrue);
+      await launch.close();
+      await Process.run('chmod', ['u+w', '${root.path}/$name']);
+
+      final next = await _Launch.start(root, signedInAs: null);
+      addTearDown(next.close);
+      expect(next.receipts.value!.kind, RemovalKind.accountDeleted);
+      expect(next.receipts.value!.finished, isTrue);
+      await _expectOnlyOthersLeft(root);
     });
 
     test(

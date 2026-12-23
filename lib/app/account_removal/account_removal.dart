@@ -14,16 +14,26 @@ import 'removal_receipt.dart';
 /// The person's answer to "sign out".
 enum SignOutChoice { removeData, keepData }
 
-/// `accounts/<uuid>.removing-<n>`: set aside, sign-out not confirmed yet.
-/// `accounts/<uuid>.removed-<n>`: signed out, files still to delete.
+/// Where a removal stands: the word in `accounts/<uuid>.<step>-<n>`.
+enum RemovalStep {
+  /// Set aside, sign-out not confirmed yet.
+  removing,
+
+  /// Signed out, files still to delete.
+  removed,
+
+  /// The account itself is deleted, files still to delete.
+  deleted,
+}
+
 final RegExp _setAside = RegExp(
   r'^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})'
-  r'\.(removing|removed)-\d+$',
+  r'\.(removing|removed|deleted)-\d+$',
 );
 
 typedef PendingRemoval = ({
   String accountUserId,
-  bool signedOut,
+  RemovalStep step,
   Directory directory,
 });
 
@@ -138,7 +148,7 @@ final class AccountRemoval {
         if (match == null) continue;
         found.add((
           accountUserId: match[1]!,
-          signedOut: match[2] == 'removed',
+          step: RemovalStep.values.byName(match[2]!),
           directory: entry,
         ));
       }
@@ -157,7 +167,7 @@ final class AccountRemoval {
   ) async {
     final signedIn = left.any(
       (removal) =>
-          !removal.signedOut &&
+          removal.step == RemovalStep.removing &&
           account.currentUser?.id.toLowerCase() == removal.accountUserId,
     );
     if (signedIn) {
@@ -170,21 +180,44 @@ final class AccountRemoval {
     for (final removal in left) {
       final finished = await _erase(removal.accountUserId, removal.directory);
       receipts.add(
-        RemovalKind.signedOut,
+        removal.step == RemovalStep.deleted
+            ? RemovalKind.accountDeleted
+            : RemovalKind.signedOut,
         accountUserId: removal.accountUserId,
         finished: finished,
       );
     }
   }
 
-  /// After an account deletion: what an earlier sign-out of the same account
-  /// could not delete, and recordings. Throws when something is left.
-  Future<void> eraseLeftovers(String accountUserId) async {
+  /// After an account deletion: [eraseOwn], and what an earlier sign-out of the
+  /// same account could not delete, and recordings. Neither holds up the other;
+  /// throws when something is left. What is left is marked first, so that the
+  /// next start does not speak of a sign-out.
+  Future<void> eraseDeleted(
+    String accountUserId,
+    Future<void> Function() eraseOwn,
+  ) async {
+    Object? failure;
+    StackTrace? trace;
     await _sweepRecordings();
-    for (final removal in await pending()) {
-      if (removal.accountUserId != accountUserId.toLowerCase()) continue;
-      await removal.directory.delete(recursive: true);
+    for (final left in await pending()) {
+      if (left.accountUserId != accountUserId.toLowerCase()) continue;
+      final marked = Directory(_named(left.directory, RemovalStep.deleted));
+      try {
+        await left.directory.rename(marked.path);
+      } on FileSystemException {
+        // Gone, or it stays under its old name.
+      }
+      try {
+        await _delete(marked);
+        await _delete(left.directory);
+      } on Object catch (error, stack) {
+        failure = error;
+        trace = stack;
+      }
     }
+    await eraseOwn();
+    if (failure != null) Error.throwWithStackTrace(failure, trace!);
   }
 
   /// The membership answer goes first: while it is there the files that were
@@ -194,12 +227,14 @@ final class AccountRemoval {
       if (!await _forgetMembership(accountUserId)) {
         throw const FileSystemException('membership answer left');
       }
-      await aside?.delete(recursive: true);
+      if (aside != null) await _delete(aside);
       return true;
     } on Object {
       try {
         // Signed out already: a later sign-in must not be ended by the rest.
-        if (aside != null) await aside.rename(_signedOutName(aside));
+        if (aside != null) {
+          await aside.rename(_named(aside, RemovalStep.removed));
+        }
       } on Object {
         // Stays as it is; the next start deletes it.
       }
@@ -224,14 +259,27 @@ final class AccountRemoval {
     for (var n = 1; ; n++) {
       final target = Directory('${directory.path}.removing-$n');
       if (await target.exists()) continue;
-      if (await Directory(_signedOutName(target)).exists()) continue;
+      final later = Directory(_named(target, RemovalStep.removed));
+      if (await later.exists()) continue;
       return target;
     }
   }
 }
 
-String _signedOutName(Directory aside) =>
-    aside.path.replaceFirst('.removing-', '.removed-');
+/// Two clean-ups can meet at one folder; what is gone is done.
+Future<void> _delete(Directory directory) async {
+  try {
+    await directory.delete(recursive: true);
+  } on FileSystemException {
+    if (await directory.exists()) rethrow;
+  }
+}
+
+/// The name of [aside] at [step]; the number stays.
+String _named(Directory aside, RemovalStep step) => aside.path.replaceFirst(
+  RegExp(r'\.(removing|removed)-(?=\d+$)'),
+  '.${step.name}-',
+);
 
 final class _Running {
   _Running(this.sameSession);
@@ -243,7 +291,7 @@ final class _Running {
   void signedOut() {
     try {
       final directory = aside;
-      aside = directory?.renameSync(_signedOutName(directory));
+      aside = directory?.renameSync(_named(directory, RemovalStep.removed));
     } on Object {
       // Being deleted right now.
     }
@@ -271,7 +319,11 @@ final class LeftSessionStorage extends LocalStorage {
   Future<String?> accessToken() async {
     final session = await _store.accessToken();
     if (session == null || !_left.contains(_owner(session))) return session;
-    await _store.removePersistedSession();
+    try {
+      await _store.removePersistedSession();
+    } on Object {
+      // Not restored in this run either way; sign-in itself has to start.
+    }
     return null;
   }
 

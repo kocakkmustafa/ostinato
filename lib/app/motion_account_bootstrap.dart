@@ -143,10 +143,13 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   final leftRemovals = await removal.pending();
   Future<void> clearLocalAccountData(String userId) => receipts.forDeletion(
     userId,
-    () => forgetMembershipThen(membershipCache, () async {
-      await deleteAccountData(supportRoot, userId);
-      await removal.eraseLeftovers(userId);
-    }),
+    () => forgetMembershipThen(
+      membershipCache,
+      () => removal.eraseDeleted(
+        userId,
+        () => deleteAccountData(supportRoot, userId),
+      ),
+    ),
   );
   final start =
       startRuntime ??
@@ -161,16 +164,19 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         membershipCache: membershipCache,
         leftSessions: [
           for (final left in leftRemovals)
-            if (!left.signedOut) left.accountUserId,
+            if (left.step == RemovalStep.removing) left.accountUserId,
         ],
       );
   final runtime = await start(
     onDeletedAccount: (userId) => receipts.forDeletion(
       userId,
-      () => forgetMembershipThen(membershipCache, () async {
-        await coordinator.eraseConfirmed(userId);
-        await removal.eraseLeftovers(userId);
-      }),
+      () => forgetMembershipThen(
+        membershipCache,
+        () => removal.eraseDeleted(
+          userId,
+          () => coordinator.eraseConfirmed(userId),
+        ),
+      ),
     ),
     localAccountIds: () async => localAccountIds(supportRoot),
     membershipCache: membershipCache,

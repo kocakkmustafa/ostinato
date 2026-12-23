@@ -28,11 +28,14 @@ final class RemovalReceiptHost extends StatefulWidget {
 
 final class _RemovalReceiptHostState extends State<RemovalReceiptHost>
     with WidgetsBindingObserver {
+  final _below = FocusNode(debugLabel: 'below the removal receipt');
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     widget.receipts.addListener(_changed);
+    _holdBack();
   }
 
   @override
@@ -41,10 +44,12 @@ final class _RemovalReceiptHostState extends State<RemovalReceiptHost>
     if (identical(old.receipts, widget.receipts)) return;
     old.receipts.removeListener(_changed);
     widget.receipts.addListener(_changed);
+    _holdBack();
   }
 
   @override
   void dispose() {
+    _below.dispose();
     widget.receipts.removeListener(_changed);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
@@ -55,8 +60,20 @@ final class _RemovalReceiptHostState extends State<RemovalReceiptHost>
     if (widget.receipts.value != null) {
       FocusManager.instance.primaryFocus?.unfocus();
       _holdBack();
+    } else {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _focusBelow());
     }
     setState(() {});
+  }
+
+  /// The keys of a keyboard work on the page below again.
+  void _focusBelow() {
+    if (!mounted || widget.receipts.value != null) return;
+    _below.descendants
+        .whereType<FocusScopeNode>()
+        .where((scope) => scope.canRequestFocus)
+        .lastOrNull
+        ?.requestFocus();
   }
 
   /// Android asks the app about "back" only while the app says it wants it. The
@@ -91,7 +108,21 @@ final class _RemovalReceiptHostState extends State<RemovalReceiptHost>
       textDirection: TextDirection.ltr,
       fit: StackFit.expand,
       children: [
-        ExcludeFocus(excluding: receipt != null, child: widget.child),
+        // Without motion the pages have no back gesture of their own, which
+        // Android would carry out together with the one of the receipt.
+        MediaQuery(
+          data: receipt == null
+              ? MediaQuery.of(context)
+              : MediaQuery.of(context).copyWith(disableAnimations: true),
+          child: Focus(
+            focusNode: _below,
+            canRequestFocus: false,
+            skipTraversal: true,
+            includeSemantics: false,
+            descendantsAreFocusable: receipt == null,
+            child: widget.child,
+          ),
+        ),
         if (receipt != null)
           BlockSemantics(
             child: aboveGateScope(

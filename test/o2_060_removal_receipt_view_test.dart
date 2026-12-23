@@ -14,6 +14,7 @@ import 'package:ostinato/app/account_removal/account_removal.dart';
 import 'package:ostinato/app/account_removal/account_removal_copy.dart';
 import 'package:ostinato/app/account_removal/removal_receipt.dart';
 import 'package:ostinato/app/account_removal/removal_receipt_view.dart';
+import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ostinato_identity_gate.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -34,6 +35,24 @@ Future<void> _back(WidgetTester t) async {
   await t.pump();
 }
 
+/// The back gesture of newer Android versions, from its start to its end.
+Future<void> _gesture(WidgetTester t) async {
+  for (final call in [
+    const MethodCall('startBackGesture', <String, Object?>{
+      'touchOffset': <double>[5, 300],
+      'progress': 0.0,
+      'swipeEdge': 0,
+    }),
+    const MethodCall('commitBackGesture'),
+  ]) {
+    await t.binding.defaultBinaryMessenger.handlePlatformMessage(
+      'flutter/backgesture',
+      const StandardMethodCodec().encodeMethodCall(call),
+      (_) {},
+    );
+  }
+}
+
 RemovalReceipts _receipts(WidgetTester t) {
   final receipts = RemovalReceipts(now: () => DateTime(2026, 12, 23, 14, 5));
   addTearDown(receipts.dispose);
@@ -48,6 +67,7 @@ Future<void> _pumpHost(WidgetTester t, RemovalReceipts receipts) =>
         child: RemovalReceiptHost(
           receipts: receipts,
           child: MaterialApp(
+            theme: OstinatoThemes.light,
             home: Builder(
               builder: (context) => Scaffold(
                 body: TextButton(
@@ -221,25 +241,76 @@ void main() {
       expect(asks, isNotEmpty);
       expect(asks.last, isTrue);
 
-      // The gesture of newer Android versions.
-      Future<void> gesture(String method, [Object? arguments]) =>
-          t.binding.defaultBinaryMessenger.handlePlatformMessage(
-            'flutter/backgesture',
-            const StandardMethodCodec().encodeMethodCall(
-              MethodCall(method, arguments),
-            ),
-            (_) {},
-          );
-      await gesture('startBackGesture', <String, Object?>{
-        'touchOffset': <double>[5, 300],
-        'progress': 0.0,
-        'swipeEdge': 0,
-      });
-      await gesture('commitBackGesture');
+      await _gesture(t);
       await t.pumpAndSettle();
       expect(receipts.value, isNull);
       expect(find.text('page one'), findsOneWidget);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    testWidgets('a back gesture leaves the page below open', (t) async {
+      final receipts = _receipts(t);
+      await _pumpHost(t, receipts);
+      await t.tap(find.text('page one'));
+      await t.pumpAndSettle();
+      receipts.add(
+        RemovalKind.signedOut,
+        accountUserId: aliceUuid,
+        finished: true,
+      );
+      await t.pumpAndSettle();
+      await _gesture(t);
+      await t.pumpAndSettle();
+      expect(receipts.value, isNull);
+      expect(find.text('page two'), findsOneWidget);
+      // Without a receipt the page has its own gesture again.
+      await _gesture(t);
+      await t.pumpAndSettle();
+      expect(find.text('page two'), findsNothing);
+      expect(find.text('page one'), findsOneWidget);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    testWidgets('a receipt that waits before the first frame asks too', (
+      t,
+    ) async {
+      final asks = <Object?>[];
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
+            asks.add(call.arguments);
+          }
+          return null;
+        },
+      );
+      addTearDown(
+        () => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        ),
+      );
+      final receipts = _receipts(t)
+        ..add(RemovalKind.signedOut, accountUserId: aliceUuid, finished: true);
+      await _pumpHost(t, receipts);
+      await t.pumpAndSettle();
+      expect(asks.last, isTrue);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    testWidgets('after closing, a keyboard works on the page again', (t) async {
+      final receipts = _receipts(t);
+      await _pumpHost(t, receipts);
+      receipts.add(
+        RemovalKind.signedOut,
+        accountUserId: aliceUuid,
+        finished: true,
+      );
+      await t.pumpAndSettle();
+      receipts.dismiss();
+      await t.pumpAndSettle();
+      await t.sendKeyEvent(LogicalKeyboardKey.tab);
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      await t.pumpAndSettle();
+      expect(find.text('page two'), findsOneWidget);
+    });
 
     testWidgets('a keyboard reaches both buttons', (t) async {
       final receipts = _receipts(t);
