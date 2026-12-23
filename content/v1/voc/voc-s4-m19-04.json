@@ -26,8 +26,8 @@
       "tr": "Her cümleye bir biçim ver. En yüksek notasına doğru biraz büyü, sonra sonuna doğru gevşemesine izin ver."
     },
     {
-      "en": "Sing the melody only, on 'la'. If the top notes are not comfortable, sing them an octave lower.",
-      "tr": "Yalnız ezgiyi 'la' ile söyle. Üst notalar rahat değilse onları bir oktav aşağıda söyle."
+      "en": "Sing the melody only, on 'la'. If a phrase goes too high, leave it out or sing the whole phrase an octave lower.",
+      "tr": "Yalnız ezgiyi 'la' ile söyle. Bir cümle fazla tizleşiyorsa onu atla ya da cümlenin tamamını bir oktav pes söyle."
     }
   ],
   "referenceAudio": {
@@ -74,8 +74,8 @@
       "tr": "Her cümlenin içindeki notalar birbirine bağlı kaldı."
     },
     {
-      "en": "I breathed only at the breath marks.",
-      "tr": "Yalnız nefes işaretlerinde nefes aldım."
+      "en": "I breathed at the marks and wherever else I needed to.",
+      "tr": "İşaretlerde ve ihtiyaç duyduğum her yerde nefes aldım."
     },
     {
       "en": "My line matched the reference at the slow tempo.",

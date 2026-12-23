@@ -19,8 +19,8 @@
       "tr": "6. ölçü söner (diminuendo): sol-mi-re. 7–8. ölçüler yine p: do-re-mi-re, do uzun."
     },
     {
-      "en": "Your p and f are the ones from this module. Your f is your comfortable strong voice, never a shout.",
-      "tr": "p ve f'in bu modüldekilerdir. Senin f'in rahat güçlü sesindir, asla bağırma değildir."
+      "en": "Your p and f are the ones from this module. Strong here means the voice you use to talk to someone across a quiet room, never a shout.",
+      "tr": "p ve f'in bu modüldekilerdir. Burada güçlü, sessiz bir odanın öbür ucundaki biriyle konuşurken kullandığın ses demektir, asla bağırma değil."
     },
     {
       "en": "Breathe in the rests of bars 4 and 8. At the end of bars 2 and 6, release the long note a little early and take a quick breath.",
@@ -46,8 +46,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Level 2 pitch and timing accuracy, with the f bars (4–5) at least 5 dB above the p bars (1–2 and 7–8).",
-        "tr": "Seviye 2 perde ve zamanlama ölçütü; f ölçüleri (4–5), p ölçülerinden (1–2 ve 7–8) en az 5 dB yüksek."
+        "en": "Level 2 pitch and timing accuracy, with the f bars (4–5) at least 5 dB above the p bars (1–2 and 7–8). The difference in loudness is only a hint and never fails the task.",
+        "tr": "Seviye 2 perde ve zamanlama ölçütü; f ölçüleri (4–5), p ölçülerinden (1–2 ve 7–8) en az 5 dB yüksek. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

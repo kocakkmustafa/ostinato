@@ -14,8 +14,8 @@
       "tr": "Geçiş bölgen sesinin register değiştirdiği yerdir. Yeri kişiseldir ve günden güne biraz kayabilir."
     },
     {
-      "en": "Sing a slow major scale up and back down on “ah” or “oo”. Don't hide the change; sing naturally and lightly.",
-      "tr": "“A” ya da “u” ile yavaş bir majör gam çık ve geri in. Değişimi saklamaya çalışma; doğal ve hafif söyle."
+      "en": "Sing a slow major scale up and back down on “ah” or “oo”. Don't hide the change; sing naturally and lightly. A breath is always allowed and never fails the task.",
+      "tr": "“A” ya da “u” ile yavaş bir majör gam çık ve geri in. Değişimi saklamaya çalışma; doğal ve hafif söyle. Nefes almak her zaman serbesttir ve görevi asla bozmaz."
     },
     {
       "en": "The screen draws your pitch. Where the curve jumps or wobbles, the app marks that note. Going up and going down may give different notes.",
@@ -30,8 +30,8 @@
       "tr": "Sıçrama olmaması da iyi bir sonuçtur. Sesinin menzilin bu bölümünde zaten yumuşakça harmanlandığını gösterebilir."
     },
     {
-      "en": "Go only as high as feels easy. If a top note feels tight, turn back earlier or skip it.",
-      "tr": "Yalnız rahat geldiği kadar yüksel. Bir üst nota sıkışık gelirse daha erken dön ya da onu atla."
+      "en": "Go only as high as feels easy. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes.",
+      "tr": "Yalnız rahat geldiği kadar yüksel. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir."
     }
   ],
   "referenceAudio": {
@@ -67,7 +67,8 @@
   "safety": [
     "Ç",
     "V1",
-    "V2"
+    "V2",
+    "V4"
   ],
   "prerequisites": [],
   "selfCheck": [
@@ -95,8 +96,8 @@
         "tr": "Farklı nota: üst notalar biraz alçak."
       },
       "fix": {
-        "en": "Lighten the sound and hear each top note a little higher. If they feel tight, turn back lower.",
-        "tr": "Sesi hafiflet ve her üst notayı kafanda biraz daha yüksek duy. Sıkışık gelirlerse daha aşağıda dön."
+        "en": "Lighten the sound and hear each top note a little higher. If a note is not easy, leave it out.",
+        "tr": "Sesi hafiflet ve her üst notayı kafanda biraz daha yüksek duy. Bir nota kolay gelmiyorsa onu atla."
       }
     },
     {

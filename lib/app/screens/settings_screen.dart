@@ -35,6 +35,7 @@ import '../device_accuracy_copy.dart';
 import '../sync/account_progress.dart';
 import '../sync/progress_sync_copy.dart';
 import '../ui_copy.dart';
+import '../voice/voice_store.dart';
 import 'progress_export_card.dart';
 import 'progress_sync_card.dart';
 import 'settings_copy.dart';
@@ -593,6 +594,11 @@ class ProgressResetSettingCard extends StatelessWidget {
     ).reset(everywhere: everywhere);
     // OST-080: the local ear weak-point record goes with the progress.
     await EarWeakPointsStore(
+      accountUserId: accountUserId,
+      directoryProvider: directoryProvider,
+    ).reset();
+    // O2-155: the own pitches and range go too; a running rest stays.
+    await VoiceStore(
       accountUserId: accountUserId,
       directoryProvider: directoryProvider,
     ).reset();

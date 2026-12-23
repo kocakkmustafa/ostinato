@@ -7,28 +7,28 @@
   },
   "explanation": [
     {
-      "en": "Before you sing, say a few ordinary words. Notice how your speaking voice feels today.",
-      "tr": "Söylemeden önce birkaç sıradan kelime söyle. Konuşma sesinin bugün nasıl hissettirdiğine bak."
+      "en": "Before you sing, say a few ordinary words. If your speaking voice feels easy, sing on. A dry mouth only needs a sip of water first.",
+      "tr": "Söylemeden önce birkaç sıradan kelime söyle. Konuşma sesin rahatsa söylemeye devam et. Ağzın kuruysa önce bir yudum su yeter."
     },
     {
-      "en": "If your voice is hoarse, or you are ill or very tired, skip singing today. Read or tap the rhythm instead.",
-      "tr": "Sesin kısıksa, hastaysan ya da çok yorgunsan bugün söylemeyi atla. Onun yerine ritmi oku ya da vur."
+      "en": "If your voice is hoarse or tired, or you are ill, skip singing today. Read or tap the rhythm instead.",
+      "tr": "Sesin kısık ya da yorgunsa veya hastaysan bugün söylemeyi atla. Onun yerine ritmi oku ya da vur."
     },
     {
-      "en": "Stop at once for pain, burning, dizziness or effort that keeps growing. Don't try to fix it with an exercise.",
-      "tr": "Ağrı, yanma, baş dönmesi ya da giderek artan zorlanmada hemen dur. Bunu bir alıştırmayla düzeltmeye çalışma."
+      "en": "Stop singing at once, and for today, if you feel pain, burning, dizziness or breathlessness, if your throat feels scratchy, or if the effort keeps growing. Don't try to fix it with an exercise.",
+      "tr": "Ağrı, yanma, baş dönmesi ya da nefes darlığı hissedersen, boğazın gıcıklanırsa ya da zorlanma giderek artarsa söylemeyi hemen ve bugünlük bırak. Bunu bir alıştırmayla düzeltmeye çalışma."
     },
     {
-      "en": "Never force a high or low note, hold your breath, shout or whisper to finish a task. No counter is worth it.",
-      "tr": "Bir görevi bitirmek için asla yüksek ya da alçak bir notayı zorlama, nefes tutma, bağırma ya da fısıldama. Hiçbir sayaç buna değmez."
+      "en": "Never force a high or low note, hold your breath, shout or whisper to finish a task. If a note only comes when you push, pause and rest your voice for 30 minutes. Then try once, easier. If it happens again, stop for today.",
+      "tr": "Bir görevi bitirmek için asla yüksek ya da alçak bir notayı zorlama, nefes tutma, bağırma ya da fısıldama. Bir nota ancak ittiğinde çıkıyorsa ara ver ve sesini 30 dakika dinlendir. Sonra bir kez, daha kolay dene. Yine olursa bugünlük dur."
     },
     {
       "en": "Choose short, frequent sessions with rest in between over one long session.",
       "tr": "Tek uzun oturum yerine aralarında dinlenme olan kısa ve sık oturumlar seç."
     },
     {
-      "en": "If a voice problem lasts or keeps coming back, ask a suitable professional. The app does not assess your voice.",
-      "tr": "Bir ses sorunu sürerse ya da tekrar ederse uygun bir uzmana danış. Uygulama sesini değerlendirmez."
+      "en": "If a voice change lasts longer than two weeks or keeps coming back, see a doctor. The app does not assess your voice.",
+      "tr": "Sesindeki bir değişiklik iki haftadan uzun sürerse ya da tekrar ederse bir doktora görün. Uygulama sesini değerlendirmez."
     }
   ],
   "referenceAudio": {
@@ -42,20 +42,20 @@
     "measurement": ["D"],
     "engineSteps": ["A0"],
     "task": {
-      "en": "Answer 6 situation questions. For each one, choose: sing on, pause and rest, or stop for today.",
-      "tr": "6 durum sorusunu yanıtla. Her biri için seç: söylemeye devam, ara ver ve dinlen ya da bugünlük dur."
+      "en": "Answer 8 situation questions. For each one, choose: sing on, pause and rest, or stop for today.",
+      "tr": "8 durum sorusunu yanıtla. Her biri için seç: söylemeye devam, ara ver ve dinlen ya da bugünlük dur."
     },
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "At least 5 of 6 answers correct.",
-        "tr": "6 cevabın en az 5'i doğru."
+        "en": "At least 7 of 8 answers correct, and none less careful than the right answer.",
+        "tr": "8 cevabın en az 7'si doğru ve hiçbiri doğru cevaptan daha az dikkatli değil."
       },
-      "minCorrect": 5
+      "minCorrect": 7
     },
     "drill": {
       "type": "symbol_match",
-      "count": 6,
+      "count": 8,
       "params": {
         "set": "voice_stop_signals",
         "choices": ["sing_on", "pause_and_rest", "stop_for_today"],
@@ -83,8 +83,8 @@
         "tr": "Farklı cevap: artan zorlanma için “devam” seçildi."
       },
       "fix": {
-        "en": "Effort that keeps growing is a stop signal, even without pain. Stop and rest.",
-        "tr": "Giderek artan zorlanma, ağrı olmasa da durma sinyalidir. Dur ve dinlen."
+        "en": "Effort that keeps growing is a stop signal, even without pain. Stop for today.",
+        "tr": "Giderek artan zorlanma, ağrı olmasa da durma sinyalidir. Bugünlük dur."
       }
     },
     {
@@ -93,8 +93,8 @@
         "tr": "Farklı cevap: kısık ses için “ara ver” seçildi."
       },
       "fix": {
-        "en": "A hoarse, ill or very tired voice means no singing today; a short break is not enough.",
-        "tr": "Kısık, hasta ya da çok yorgun bir ses bugün söylememek demektir; kısa bir mola yetmez."
+        "en": "A hoarse, ill or tired voice means no singing today; a short break is not enough.",
+        "tr": "Kısık, hasta ya da yorgun bir ses bugün söylememek demektir; kısa bir mola yetmez."
       }
     }
   ],

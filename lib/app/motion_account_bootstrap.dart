@@ -457,6 +457,7 @@ AccountConnection bindMotionAccountRuntime(
     membershipResume: resume,
     progressSync: progressSync,
     removalReceipts: removal?.receipts,
+    ageStatus: runtime.account.ageStatus,
     startPurchaseListener: ostinatoPaidFeaturesAvailable
         ? startPurchases
         : null,

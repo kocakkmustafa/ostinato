@@ -23,8 +23,8 @@
       "tr": "Tepe senin rahat f'indir, asla bağırma değildir. Üst notayı daha gür olsun diye itme; serbestçe söyle ve işi biçime bırak."
     },
     {
-      "en": "The app places the phrase in your comfortable range. If la still feels high, change octave or skip it.",
-      "tr": "Uygulama cümleyi rahat menziline yerleştirir. La yine de yüksek gelirse oktav değiştir ya da atla."
+      "en": "The app places the phrase in your comfortable range. If a note is not easy, leave it out.",
+      "tr": "Uygulama cümleyi rahat menziline yerleştirir. Bir nota kolay gelmiyorsa onu atla."
     }
   ],
   "referenceAudio": {
@@ -45,8 +45,8 @@
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "In at least one of the two tries, la is the loudest note of the phrase and the final do is at least 5 dB softer than la. Pitch: Level 2 accuracy.",
-        "tr": "İki denemeden en az birinde la cümlenin en gür notasıdır ve son do, la'dan en az 5 dB daha hafiftir. Perde: Seviye 2 ölçütü."
+        "en": "In at least one of the two tries, la is the loudest note of the phrase and the final do is at least 5 dB softer than la. Pitch: Level 2 accuracy. The difference in loudness is only a hint and never fails the task.",
+        "tr": "İki denemeden en az birinde la cümlenin en gür notasıdır ve son do, la'dan en az 5 dB daha hafiftir. Perde: Seviye 2 ölçütü. Ses yüksekliği farkı yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },
