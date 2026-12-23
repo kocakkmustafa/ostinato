@@ -6,8 +6,10 @@ import 'dart:io';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_data_directory.dart';
 import 'package:ostinato/app/session/ostinato_session_storage.dart';
 import 'package:ostinato/app/session/session_install_guard.dart';
+import 'package:ostinato/app/session_store.dart';
 // The plain store of supabase_flutter; tests only, no new package.
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences/shared_preferences.dart';
@@ -82,6 +84,58 @@ void main() {
     expectExcludesLegacySession(_section(xml, 'cloud-backup'), 'cloud-backup');
     expectExcludesLegacySession(
         _section(xml, 'device-transfer'), 'device-transfer');
+  });
+
+  // O2-078: Settings says the camera summaries are saved on this phone. The
+  // names are taken from what the store really writes, for every account.
+  test('no camera summary goes into a backup, on Android or iOS', () async {
+    final root = Directory.systemTemp.createTempSync('o2078_backup');
+    addTearDown(() => root.deleteSync(recursive: true));
+    const user = '11111111-1111-4111-8111-111111111111';
+    for (final id in [null, user]) {
+      await SessionStore(
+        directoryProvider: () async => root,
+        accountUserId: id,
+      ).save(
+        PersistedSession(
+          schemaVersion: PersistedSession.currentSchemaVersion,
+          disciplineId: 'guitar',
+          lessonId: 'gtr-s1-m01-02',
+          completedAt: DateTime(2026, 12, 24),
+          elapsedSeconds: 60,
+          sampleCount: 40,
+          outCount: 3,
+        ),
+      );
+    }
+    final written = [
+      for (final entry in root.listSync(recursive: true))
+        if (entry is File) entry.path.substring(root.path.length + 1),
+    ]..sort();
+    expect(written, [
+      '$cameraSummaryFolder/$user.jsonl',
+      '$cameraSummaryFolder/local.jsonl',
+    ]);
+    for (final (file, tag) in const [
+      ('backup_rules.xml', 'full-backup-content'),
+      ('data_extraction_rules.xml', 'cloud-backup'),
+      ('data_extraction_rules.xml', 'device-transfer'),
+    ]) {
+      expect(
+        _section(_read(file), tag),
+        contains('<exclude domain="file" path="$cameraSummaryFolder/" />'),
+        reason: '$file, $tag',
+      );
+    }
+    final delegate = File('ios/Runner/AppDelegate.swift').readAsStringSync();
+    expect(delegate, contains('static let name = "$cameraSummaryFolder"'));
+    expect(
+      delegate,
+      contains(
+        '    CameraSummaryFolder.keepOutOfBackup()\n'
+        '    return super.application(',
+      ),
+    );
   });
 
   test('the manifest points at both rule files', () {

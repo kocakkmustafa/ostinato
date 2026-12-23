@@ -2280,3 +2280,18 @@ final class PracticeDuplexSessionTests: XCTestCase {
     XCTAssertEqual(coordinator.closeState()["phase"] as? String, "clear")
   }
 }
+
+final class CameraSummaryFolderTests: XCTestCase {
+  func testFolderIsCreatedAndLeftOutOfTheBackup() throws {
+    let support = FileManager.default.temporaryDirectory
+      .appendingPathComponent(UUID().uuidString, isDirectory: true)
+    defer { try? FileManager.default.removeItem(at: support) }
+    for _ in 0..<2 {
+      CameraSummaryFolder.keepOutOfBackup(in: support)
+      let folder = support.appendingPathComponent("camera_summaries", isDirectory: true)
+      let values = try folder.resourceValues(forKeys: [.isExcludedFromBackupKey, .isDirectoryKey])
+      XCTAssertEqual(values.isDirectory, true)
+      XCTAssertEqual(values.isExcludedFromBackup, true)
+    }
+  }
+}

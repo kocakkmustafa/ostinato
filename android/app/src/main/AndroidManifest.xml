@@ -60,6 +60,16 @@
                 <data android:scheme="com.yulalab.ostinato" android:host="auth" android:path="/callback"/>
             </intent-filter>
         </activity>
+        <!-- O2-078: Google's camera library (MediaPipe tasks-core) and Play
+             Billing hand usage statistics to Google's datatransport library.
+             It finds the part that keeps and sends them only through this
+             service entry; without it a record is dropped before it is
+             stored. Read in the byte code of the shipped versions; see
+             docs/store/PRIVACY-DECLARATIONS-2.0.md. The library's job service
+             stays: it deletes records an older version left behind. -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

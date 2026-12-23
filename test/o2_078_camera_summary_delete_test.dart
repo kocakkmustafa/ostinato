@@ -1,7 +1,8 @@
 // O2-078: the learner can delete the summaries the sitting lesson's camera part
 // leaves on the phone: by hand (Settings, Camera), with "Reset lesson
-// progress", and with the removal of the account data (o2_060_*: the whole
-// account folder goes, `sessions.jsonl` with it).
+// progress", with the removal of the account data at a sign-out and with the
+// deletion of the account. They live in a folder of their own, which is kept
+// out of the device backup.
 import 'dart:convert';
 import 'dart:io';
 
@@ -10,6 +11,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
 import 'package:ostinato/app/account_data_directory.dart';
+import 'package:ostinato/app/account_removal/account_removal.dart';
+import 'package:ostinato/app/account_removal/removal_receipt.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/content.dart';
@@ -25,6 +28,7 @@ import 'support/localized_widget_ready.dart';
 
 const _a = '11111111-1111-4111-8111-111111111111';
 const _b = '22222222-2222-4222-8222-222222222222';
+const _a2 = '33333333-3333-4333-8333-333333333333';
 
 PersistedSession _summary() => PersistedSession.fromSummary(
   disciplineId: 'guitar',
@@ -155,7 +159,7 @@ void main() {
           // Plain files: the store's queue would stay in the zone that used it
           // last, and the test would wait for ever.
           File file(String? who) =>
-              File('${accountDataDirectory(root, who).path}/sessions.jsonl');
+              File('${root.path}/camera_summaries/${who ?? 'local'}.jsonl');
           for (final who in [id, other]) {
             file(who)
               ..parent.createSync(recursive: true)
@@ -201,6 +205,72 @@ void main() {
       await store(_a).save(_summary());
       expect(await store(_a).lastSession(), isNotNull);
     });
+
+    List<String> files() => [
+      for (final entry in root.listSync(recursive: true))
+        if (entry is File) entry.path.substring(root.path.length + 1),
+    ]..sort();
+    String line(String lesson) =>
+        jsonEncode(_summary().toJson()..['lessonId'] = lesson);
+
+    test('an older file in the account folder is taken in', () async {
+      final old = File('${accountDataDirectory(root, _a).path}/sessions.jsonl')
+        ..parent.createSync(recursive: true)
+        ..writeAsStringSync(line('old'));
+      expect((await store(_a).lastSession())!.lessonId, 'old');
+      expect(files(), ['camera_summaries/$_a.jsonl']);
+
+      old.writeAsStringSync(line('older'));
+      expect((await store(_a).lastSession())!.lessonId, 'old');
+      expect(files(), ['camera_summaries/$_a.jsonl']);
+      await store(_a).reset();
+      expect(files(), isEmpty);
+    });
+
+    test('with the account: its own go, the others stay', () async {
+      for (final id in [_a, _b, null]) {
+        await store(id).save(_summary());
+      }
+      expect(await localAccountIds(root), [_a, _b]);
+      await deleteAccountData(root, _a);
+      expect(files(), [
+        'camera_summaries/$_b.jsonl',
+        'camera_summaries/local.jsonl',
+      ]);
+      await expectLater(store(_a).save(_summary()), throwsStateError);
+      expect(await localAccountIds(root), [_b]);
+    });
+
+    for (final failed in [false, true]) {
+      test('sign-out with removal, ${failed ? 'failed: back' : 'gone'}', () async {
+        for (final id in [_a2, _b, null]) {
+          await store(id).save(_summary());
+        }
+        final removal = AccountRemoval(
+          root: root,
+          receipts: RemovalReceipts(),
+          sweepRecordings: () async {},
+        );
+        final done = removal.signOutAndRemove(
+          accountUserId: _a2,
+          sameSession: () => failed,
+          signOut: () async {
+            // Set aside with the account folder, so one start can finish it.
+            expect(files(), contains('accounts/$_a2.removing-1/sessions.jsonl'));
+            expect(files(), isNot(contains('camera_summaries/$_a2.jsonl')));
+            if (failed) throw const SocketException('offline');
+          },
+        );
+        await (failed
+            ? expectLater(done, throwsA(isA<SocketException>()))
+            : done);
+        expect(files(), [
+          'camera_summaries/$_b.jsonl',
+          if (failed) 'camera_summaries/$_a2.jsonl',
+          'camera_summaries/local.jsonl',
+        ]);
+      });
+    }
 
     test('with "Reset lesson progress": gone too, others stay', () async {
       await store(_a).save(_summary());

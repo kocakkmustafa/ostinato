@@ -570,7 +570,7 @@ void main() {
       expect(find.byType(CameraHoldScreen), findsNothing);
       expect(source.stops, 1);
       final lines = File(
-        '${dir.path}/sessions.jsonl',
+        '${dir.path}/camera_summaries/local.jsonl',
       ).readAsLinesSync().where((l) => l.trim().isNotEmpty);
       expect(lines, hasLength(1));
       expect(lines.single, contains('"sampleCount":53'));

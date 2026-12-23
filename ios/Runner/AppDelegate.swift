@@ -21,6 +21,7 @@ import video_player_avfoundation
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    CameraSummaryFolder.keepOutOfBackup()
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 
@@ -216,6 +217,29 @@ enum AudioEnvironmentReport {
     case .bluetoothLE: return "BluetoothLE"
     case .usbAudio: return "USBAudio"
     default: return port.rawValue
+    }
+  }
+}
+
+/// O2-078: the camera summaries are "saved on this phone", so their folder is
+/// left out of the iCloud and computer backup. The mark sits on the folder and
+/// covers what Dart writes into it; it is set again at every start. The name is
+/// `cameraSummaryFolder` in lib/app/account_data_directory.dart.
+enum CameraSummaryFolder {
+  static let name = "camera_summaries"
+
+  static func keepOutOfBackup(
+    in support: URL? = FileManager.default.urls(for: .applicationSupportDirectory,
+                                                in: .userDomainMask).first
+  ) {
+    guard var folder = support?.appendingPathComponent(name, isDirectory: true) else { return }
+    do {
+      try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+      var values = URLResourceValues()
+      values.isExcludedFromBackup = true
+      try folder.setResourceValues(values)
+    } catch {
+      NSLog("CameraSummaryFolder: backup mark not set")
     }
   }
 }

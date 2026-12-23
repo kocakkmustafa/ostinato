@@ -22,6 +22,52 @@ Directory accountDataDirectory(Directory root, String? accountUserId) {
   return Directory('${root.path}/accounts/${accountUserId.toLowerCase()}');
 }
 
+/// O2-078: the camera summaries of every account live together in this folder
+/// of the support directory and not in `accounts/<uuid>`, so that one fixed
+/// path keeps them out of the device backup: Android's rules know no
+/// wildcards (`backup_rules.xml`, `data_extraction_rules.xml`), and iOS marks
+/// the folder at every start (`AppDelegate.swift`). The folder itself is never
+/// deleted, only the files in it.
+const cameraSummaryFolder = 'camera_summaries';
+
+File _cameraSummaryFile(Directory root, String? accountUserId) => File(
+  '${root.path}/$cameraSummaryFolder/'
+  '${accountUserId?.toLowerCase() ?? 'local'}.jsonl',
+);
+
+File _accountCameraSummaryFile(Directory root, String? accountUserId) =>
+    File('${accountDataDirectory(root, accountUserId).path}/sessions.jsonl');
+
+/// The summary file of [accountUserId]. A `sessions.jsonl` in the account's own
+/// folder (older builds, or a sign-out that did not happen) is taken in first.
+/// Runs on the account's queue ([AccountDataOperations]).
+Future<File> cameraSummaryFile(Directory root, String? accountUserId) async {
+  final old = _accountCameraSummaryFile(root, accountUserId);
+  final file = _cameraSummaryFile(root, accountUserId);
+  if (!await old.exists()) return file;
+  await file.parent.create(recursive: true);
+  if (await file.exists()) {
+    // The app never leaves both; the newer place counts.
+    await old.delete();
+    return file;
+  }
+  return old.rename(file.path);
+}
+
+/// Before `accounts/<uuid>` is set aside (O2-060): the summaries go into it, so
+/// that the one rename takes them too, and brings them back when the sign-out
+/// did not happen.
+Future<void> gatherCameraSummaries(
+  Directory root,
+  String accountUserId,
+) async {
+  final file = _cameraSummaryFile(root, accountUserId);
+  if (!await file.exists()) return;
+  final target = _accountCameraSummaryFile(root, accountUserId);
+  await target.parent.create(recursive: true);
+  await file.rename(target.path);
+}
+
 /// Lists only canonical account directories created by this app. Links and
 /// unrelated files are never offered to the shared deletion-receipt check.
 Future<List<String>> localAccountIds(Directory root) async {
@@ -55,6 +101,12 @@ Future<void> deleteAccountData(
   return AccountDataOperations.delete(
     directory,
     beforeErase: beforeErase,
-    beforeDirectoryDelete: () => eraseDeviceRootPersonalFiles(root),
+    beforeDirectoryDelete: () async {
+      await eraseDeviceRootPersonalFiles(root);
+      // An error here fails the attempt while the account folder still exists,
+      // so the deletion check finds the account again and repeats it.
+      final summaries = _cameraSummaryFile(root, accountUserId);
+      if (await summaries.exists()) await summaries.delete();
+    },
   );
 }

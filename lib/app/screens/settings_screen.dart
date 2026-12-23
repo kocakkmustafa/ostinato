@@ -191,7 +191,7 @@ class SettingsScreen extends StatelessWidget {
               ],
               // O2-078: what the camera does and what it leaves behind, each
               // checked against the code: it opens on a tap in a lesson; only
-              // `sessions.jsonl` is written; the button and the reset below
+              // the summary file is written; the button and the reset below
               // remove it.
               CameraSettingCard(deleteSummaries: deleteCameraSummaries),
               const SizedBox(height: OstinatoSpace.mdPlus),
