@@ -3,6 +3,8 @@
 // boundary (error, panic, load failure) as "use the Dart engine", and counts
 // those fallbacks. R2 replaces the default `native` with real bridge calls.
 // Nothing here logs, stores or sends anything (privacy: audio stays in RAM).
+import 'dart:async';
+
 import 'package:ostinato/app/practice/loop/practice_judge.dart';
 import 'package:ostinato/app/practice/setup/latency_calibration.dart';
 import 'package:ostinato/app/tuner/tuner_analysis.dart';
@@ -28,12 +30,17 @@ Future<void> _defaultLoader() async {
 ///   (no retry storm) and every call goes to [fallback].
 /// * Any thrown object from [native] (including a Rust panic surfaced by the
 ///   bridge as `PanicException`) is answered by [fallback].
+/// * No answer within [answerLimit] counts as a failure, and the bridge is not
+///   asked again: one stuck call must not make every later one wait (O2-145).
+///   This needs a [native] that works in another isolate; a call that blocks
+///   this isolate blocks the timer too.
 /// * [fallback]'s own errors are NOT masked: they propagate to the caller.
 final class RustAudioAnalyzer implements AudioAnalyzer {
   RustAudioAnalyzer({
     required AudioAnalyzer fallback,
     AudioAnalyzer? native,
     RustLoader? loader,
+    this.answerLimit = const Duration(seconds: 2),
   }) : _fallback = fallback,
        _native = native ?? const _NotPortedAnalyzer(),
        _loader = loader ?? _defaultLoader;
@@ -41,6 +48,7 @@ final class RustAudioAnalyzer implements AudioAnalyzer {
   final AudioAnalyzer _fallback;
   final AudioAnalyzer _native;
   final RustLoader _loader;
+  final Duration answerLimit;
   Future<bool>? _loaded;
   int _fallbackCount = 0;
 
@@ -51,7 +59,7 @@ final class RustAudioAnalyzer implements AudioAnalyzer {
 
   Future<bool> _load() async {
     try {
-      await _loader();
+      await _loader().timeout(answerLimit);
       return true;
     } on Object {
       return false;
@@ -61,7 +69,12 @@ final class RustAudioAnalyzer implements AudioAnalyzer {
   Future<T> _run<T>(Future<T> Function(AudioAnalyzer analyzer) call) async {
     if (await _ensureLoaded()) {
       try {
-        return await call(_native);
+        return await call(
+          _native,
+        ).timeout(answerLimit, onTimeout: () => throw const _NoAnswer());
+      } on _NoAnswer {
+        _loaded = Future.value(false);
+        return _viaFallback(call);
       } on Object {
         return _viaFallback(call);
       }
@@ -117,6 +130,11 @@ final class RustAudioAnalyzer implements AudioAnalyzer {
   Future<LatencyCalibrationResult> estimateLatency(
     CalibrationRecording recording,
   ) => _run((a) => a.estimateLatency(recording));
+}
+
+/// The bridge took the call and did not answer within the limit.
+final class _NoAnswer implements Exception {
+  const _NoAnswer();
 }
 
 /// R1 default `native`: nothing is ported yet, so every call is answered by

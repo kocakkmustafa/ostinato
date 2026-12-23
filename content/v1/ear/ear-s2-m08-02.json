@@ -15,8 +15,8 @@
       "tr": "Do-mi-sol'ü biliyorsun. Yeni atlama sol'den üst do'yadır: bir dörtlü, hissettirdiğinden küçüktür."
     },
     {
-      "en": "Each of the four rounds starts on a new do inside your comfortable range. Hear it and sing it once before you begin.",
-      "tr": "Dört turun her biri rahat menzilinin içinde yeni bir do'dan başlar. Başlamadan onu dinle ve bir kez söyle."
+      "en": "Start each of the four rounds on a new do inside your comfortable range. Sing it once before you begin.",
+      "tr": "Dört turun her birine rahat menzilinin içinde yeni bir do'dan başla. Başlamadan onu bir kez söyle."
     },
     {
       "en": "Keep the top do light. If it is not comfortable, sing 1-3-5 and leave out the top note.",
@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A5"],
     "task": {
-      "en": "Four rounds: hear the new do, then sing do-mi-sol-do, holding each note about one second. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear each arpeggio and mark it major or minor.",
-      "tr": "Dört tur: yeni do'yu dinle, sonra do-mi-sol-do söyle; her notayı yaklaşık bir saniye tut. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: her arpeji dinler, majör mü minör mü olduğunu işaretlersin."
+      "en": "Four rounds: choose a new do, then sing do-mi-sol-do, holding each note about one second. Sing in your own octave. If you'd rather not sing, choose the on-screen version: you hear each arpeggio and mark it major or minor.",
+      "tr": "Dört tur: yeni bir do seç, sonra do-mi-sol-do söyle; her notayı yaklaşık bir saniye tut. Kendi oktavında söyle. Söylemek istemezsen ekrandaki sürümü seç: her arpeji dinler, majör mü minör mü olduğunu işaretlersin."
     },
     "sequence": "1-3-5-8 | ×4",
     "alternative": {

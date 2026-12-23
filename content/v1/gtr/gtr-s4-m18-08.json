@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A2", "A3"],
     "task": {
-      "en": "You get four new four-bar lines in first position. For each one: scan for 30 seconds, count one bar in, then play it once with the click at ♩=60 without stopping.",
-      "tr": "Birinci pozisyonda dört yeni dört ölçülük dizi alırsın. Her biri için: 30 saniye tara, bir ölçü say, sonra klikle ♩=60'ta durmadan bir kez çal."
+      "en": "Choose four four-bar lines in first position that you have not played. For each one: scan for 30 seconds, count one bar in, then play it once at a steady ♩=60 without stopping.",
+      "tr": "Birinci pozisyonda, çalmadığın dört ölçülük dört dizi seç. Her biri için: 30 saniye tara, bir ölçü say, sonra sabit ♩=60'ta durmadan bir kez çal."
     },
     "tempo": { "open": 60, "target": 60 },
     "pass": { "levelDefault": true }

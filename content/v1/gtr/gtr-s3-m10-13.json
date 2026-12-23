@@ -44,8 +44,8 @@
       "A4"
     ],
     "task": {
-      "en": "Play the eight-bar riff with the accompaniment, all downstrokes. Start at ♩=70 and move up to ♩=80. Headphones help the microphone hear only your guitar.",
-      "tr": "Sekiz ölçülük riff'i eşlikle çal, hepsi aşağı pena. ♩=70'te başla, ♩=80'e çık. Kulaklık, mikrofonun yalnız gitarını duymasına yardım eder."
+      "en": "Play the eight-bar riff with a metronome or counting aloud, all downstrokes. Start at ♩=70 and move up to ♩=80.",
+      "tr": "Sekiz ölçülük riff'i metronomla ya da sesli sayarak çal, hepsi aşağı pena. ♩=70'te başla, ♩=80'e çık."
     },
     "sequence": "4/4: E5 ee ee ee ee | E5 ee ee A5 h | E5 ee ee ee ee | E5 ee ee G5 h | E5 ee qr G5 ee qr | A5 ee qr G5 ee qr | E5 ee ee ee ee | D5 q C5 q E5 q qr",
     "tempo": {

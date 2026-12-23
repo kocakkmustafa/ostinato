@@ -271,6 +271,12 @@ class _WeeklyGoalCardState extends State<WeeklyGoalCard> {
                         RetentionCopy.daysLeft,
                         values: {'v0': n(status.daysLeftInWeek)},
                       ),
+                if (status.ownMarkDays > 0)
+                  uiText(
+                    context,
+                    RetentionCopy.ownMark,
+                    values: {'v0': n(status.ownMarkDays)},
+                  ),
                 if (status.streakActive) ...[
                   uiText(
                     context,

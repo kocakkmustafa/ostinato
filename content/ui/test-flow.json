@@ -13,8 +13,8 @@
     },
     {
       "id": "banner",
-      "en": "This test runs part by part. Clapping and on-screen parts are measured; singing parts are a self-check and do not decide the result.",
-      "tr": "Bu test bölüm bölüm ilerler. Alkış ve ekran bölümleri ölçülür; şarkı bölümleri öz-kontroldür ve sonucu belirlemez."
+      "en": "This test runs part by part. Clapping is measured, on-screen parts are answered, singing is your own check and does not decide the result.",
+      "tr": "Bu test bölüm bölüm ilerler. Alkış ölçülür, ekran bölümleri cevaplanır; söylemeyi kendin kontrol edersin ve sonucu belirlemez."
     },
     {
       "id": "open",
@@ -28,8 +28,8 @@
     },
     {
       "id": "partPassed",
-      "en": "PASSED",
-      "tr": "GEÇTİ"
+      "en": "MEASURED · PASSED",
+      "tr": "ÖLÇÜLDÜ · GEÇİLDİ"
     },
     {
       "id": "partNotYet",
@@ -48,8 +48,8 @@
     },
     {
       "id": "partSelfDone",
-      "en": "SELF-CHECK DONE · NOT MEASURED",
-      "tr": "ÖZ-KONTROL YAPILDI · ÖLÇÜLMEDİ"
+      "en": "PRACTISED BY MYSELF",
+      "tr": "KENDİM ÇALIŞTIM"
     },
     {
       "id": "selfCheckDone",
@@ -58,23 +58,43 @@
     },
     {
       "id": "resultPassed",
-      "en": "Test passed: every measured part passed.",
-      "tr": "Test geçildi: ölçülen bölümlerin hepsi geçti."
+      "en": "Test passed: {v0} measured, {v1} answered.",
+      "tr": "Test geçildi: {v0} ölçüldü, {v1} cevaplandı."
     },
     {
       "id": "resultProgress",
-      "en": "{v0} of {v1} measured parts passed.",
-      "tr": "{v1} ölçülen bölümden {v0} tanesi geçti."
+      "en": "{v0} of {v1} required parts passed.",
+      "tr": "Gereken {v1} bölümden {v0} tanesi geçildi."
     },
     {
       "id": "statusPassed",
-      "en": "DONE · TEST PASSED",
-      "tr": "YAPILDI · TEST GEÇİLDİ"
+      "en": "TEST PASSED",
+      "tr": "TEST GEÇİLDİ"
     },
     {
       "id": "partsQuarantined",
       "en": "Your saved test parts could not be read, so your tests start from the first part. The damaged file stays on this device.",
       "tr": "Kayıtlı test bölümlerin okunamadı, bu yüzden testlerin ilk bölümden başlıyor. Hasarlı dosya bu cihazda kalır."
+    },
+    {
+      "id": "resultAnswered",
+      "en": "You passed the test with your answers.",
+      "tr": "Testi cevaplarınla geçtin."
+    },
+    {
+      "id": "statusPassedCounts",
+      "en": "TEST PASSED · {v0} MEASURED, {v1} ANSWERED",
+      "tr": "TEST GEÇİLDİ · {v0} ÖLÇÜLDÜ, {v1} CEVAPLANDI"
+    },
+    {
+      "id": "statusPassedAnswers",
+      "en": "TEST PASSED · ANSWERED",
+      "tr": "TEST GEÇİLDİ · CEVAPLANDI"
+    },
+    {
+      "id": "bannerAnswers",
+      "en": "This test runs part by part. On-screen parts are answered, singing is your own check and does not decide the result.",
+      "tr": "Bu test bölüm bölüm ilerler. Ekran bölümleri cevaplanır; söylemeyi kendin kontrol edersin ve sonucu belirlemez."
     }
   ]
 }

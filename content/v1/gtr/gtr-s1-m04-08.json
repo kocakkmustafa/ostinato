@@ -34,8 +34,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A4"],
     "task": {
-      "en": "Two sets. First D and G, then G and C. In each set, change back and forth for 60 seconds. Each change counts when every string of the new chord is heard.",
-      "tr": "İki set. Önce D ve G, sonra G ve C. Her sette 60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri duyulduğunda geçiş sayılır."
+      "en": "Two sets. First D and G, then G and C. In each set, change back and forth for 60 seconds. Count a change yourself when every string of the new chord rings.",
+      "tr": "İki set. Önce D ve G, sonra G ve C. Her sette 60 saniye boyunca ileri geri geç. Yeni akorun bütün telleri tınladığında geçişi kendin say."
     },
     "pass": {
       "levelDefault": false,

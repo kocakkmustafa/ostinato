@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
+import 'package:ostinato/app/drill/drill_copy.dart';
 import 'package:ostinato/app/drill/drill_generator.dart';
 import 'package:ostinato/app/drill/drill_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
@@ -95,9 +96,9 @@ void main() {
     final body = raw('ear-s1-test');
     final practice = body['practice'] as Map<String, dynamic>;
     final sections = practice['sections'] as List<dynamic>;
-    final selfCheck = sections.firstWhere(
-      (s) => s['kind'] == 'selfCheck',
-    ) as Map<String, dynamic>;
+    final selfCheck =
+        sections.firstWhere((s) => s['kind'] == 'selfCheck')
+            as Map<String, dynamic>;
     selfCheck['required'] = true;
     expect(() => V1Lesson.fromJson(body), throwsFormatException);
     selfCheck['required'] = false;
@@ -169,7 +170,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       tester.widget<Text>(find.byKey(const Key('test-flow-status-0'))).data,
-      TestFlowCopy.partPassed.$1,
+      // O2-096: a part answered on screen is not called measured.
+      DrillCopy.statusPassed.$1,
     );
     final required = [
       for (var i = 0; i < parts.length; i++)
@@ -181,8 +183,38 @@ void main() {
     }
     expect(ran, [0, 0, ...required.skip(1)]);
     expect(ran, isNot(contains(singing)));
-    expect(find.text(TestFlowCopy.resultPassed.$1), findsOneWidget);
+    // Every required part of this test is answered on screen (O2-096).
+    expect(V1CourseLesson.requiredPartsOf(parts).measured, 0);
+    expect(find.text(TestFlowCopy.resultAnswered.$1), findsOneWidget);
     expect(checks.checks[lesson.id]!.evidence, V1CheckEvidence.testPass);
+  });
+
+  // O2-096: only a clapped part is called measured, an answered one is not.
+  testWidgets('a passed clap part is measured, a passed drill is answered', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final lesson = ear('ear-s1-test');
+    final parts = lesson.practice.sections;
+    final clap = parts.indexWhere((p) => p.kind == V1SectionKind.clap);
+    final drill = parts.indexWhere((p) => p.kind == V1SectionKind.drill);
+    expect(clap, isNonNegative, reason: 'precondition');
+    expect(drill, isNonNegative, reason: 'precondition');
+    final flow = _MemoryFlow();
+    await flow.record(lesson.id, clap, passed: true);
+    await flow.record(lesson.id, drill, passed: true);
+    await tester.pumpWidget(
+      practiceHost(
+        TestFlowScreen(lesson: lesson, store: flow, checks: _Checks()),
+      ),
+    );
+    await tester.pumpAndSettle();
+    String? status(int i) =>
+        tester.widget<Text>(find.byKey(Key('test-flow-status-$i'))).data;
+    expect(status(clap), TestFlowCopy.partPassed.$1);
+    expect(status(drill), DrillCopy.statusPassed.$1);
   });
 
   // OST-080: a level test holds several different drills under ONE lesson id;
