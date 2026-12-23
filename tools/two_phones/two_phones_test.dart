@@ -82,7 +82,8 @@ final class _Line extends http.BaseClient {
 
   /// Progress requests of this phone; number [cutAt] is lost, before it
   /// reaches the server or after the server has done it.
-  int asks = 0, cutAt = 0;
+  int cutAt = 0;
+  final said = <String>[];
   bool cutAfter = false, broke = false;
   bool loseDeletionAnswer = false;
 
@@ -101,10 +102,11 @@ final class _Line extends http.BaseClient {
     }
     var cut = false;
     if (path == _progress) {
-      cut = ++asks == cutAt;
+      final body = _bodyOf(request);
+      said.add(body['action'] as String);
+      cut = said.length == cutAt;
       if (cut) broke = true;
       if (cut && !cutAfter) throw _lost;
-      final body = _bodyOf(request);
       if (body['action'] == 'push') {
         final during = duringPush;
         duringPush = null;
@@ -613,6 +615,9 @@ void main() {
     a.line.offline = true;
     await expectLater(a.deleteAccount(), throwsA(anything));
     a.line.offline = false;
+    // The app does not trust a sign-in that it could not check: asked again.
+    await a.runtime.refreshIdentity();
+    await a.settled();
     expect(a.userId, anna.id);
     expect(a.filesOf(anna.id), isNotEmpty);
     await a.sync.sync();
@@ -694,16 +699,19 @@ void main() {
   });
 
   // One request of a phone is lost, before or after the server has done it.
-  // Phone A asks 8 times in the story: pull and push of its work, pull and push
-  // of the reset, pull and push of the new run, two passes with nothing new.
-  // Phone B asks 6 times: one pull, pull and push of its run, three pulls.
+  // Phone A: pull and push of its work, of the reset and of the new run, then
+  // passes with nothing new. Phone B: one pull, pull and push of its run, then
+  // passes with nothing to send.
   group('cut', () {
+    List<String> pushes(int n) => [
+      for (var i = 0; i < n; i++) ...['pull', 'push'],
+    ];
     Future<void> story({int cutA = 0, int cutB = 0, bool after = false}) async {
       final (anna, _) = server.pair();
       final (a, b) = await twoPhones(anna);
       for (final (phone, cut) in [(a, cutA), (b, cutB)]) {
         phone.line
-          ..asks = 0
+          ..said.clear()
           ..cutAt = cut
           ..cutAfter = after;
       }
@@ -718,7 +726,11 @@ void main() {
       await syncAll([a, b], times: 3);
       expect(a.line.broke, cutA > 0);
       expect(b.line.broke, cutB > 0);
-      if (cutA + cutB == 0) expect((a.line.asks, b.line.asks), (8, 6));
+      if (cutA + cutB == 0) {
+        // The requests that the cuts below stand for.
+        expect(a.line.said.take(6), pushes(3));
+        expect(b.line.said.take(4), ['pull', ...pushes(1), 'pull']);
+      }
       expect(a.sync.status.olderLessons, isEmpty);
       // Only a run that the account never confirmed to B is asked about.
       if (cutB == 0) expect(b.sync.status.olderLessons, isEmpty);
