@@ -1022,6 +1022,23 @@ void main() {
       }
       expect(rig.controller!.running, isTrue);
       expect(find.text('AGE_QUESTION'), findsNothing);
+      // Paused by the background: "Continue" stands there, still a practice.
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.hidden,
+        AppLifecycleState.paused,
+        AppLifecycleState.hidden,
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        t.binding.handleAppLifecycleStateChanged(state);
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      for (var i = 0; i < 5; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+      expect(rig.controller!.phase, PracticePhase.paused);
+      expect(find.text('AGE_QUESTION'), findsNothing);
       await _dispose(t, rig);
     });
 

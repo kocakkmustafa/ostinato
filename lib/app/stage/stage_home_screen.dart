@@ -1139,6 +1139,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
             idle:
                 !_layers.isOpen &&
                 !_busy &&
+                _pc?.phase != PracticePhase.paused &&
                 !_startUnderWay.value &&
                 !_listen.busy,
             child: child!,
