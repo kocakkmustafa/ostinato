@@ -291,6 +291,14 @@ final class V1CourseCatalog {
     return prev == null ? const [] : [prev];
   }
 
+  /// Units whose gate is another lesson than in a published app, with that
+  /// lesson: 1.0.2 opened `ear-s1-test` with `ear-s1-m04-05`; `ear-s1-m04-08`
+  /// did not exist yet. A gate that changes after a release gets a line here
+  /// (`test/o2_142_catalogue_move_test.dart` asks for it).
+  static const Map<String, String> formerGates = {
+    'ear-s1-test': 'ear-s1-m04-05',
+  };
+
   static RegExp get technique => V1PracticeCatalog.technique;
 
   static (V1LessonAvailability, V1PendingReason) classify(V1Lesson l) {
@@ -375,7 +383,8 @@ enum V1UnitOpen {
   openNotMeasured,
 
   /// Required gates not cleared, but the learner already has progress in the
-  /// unit (earlier builds unlocked lessons one by one): kept open.
+  /// unit (earlier builds unlocked lessons one by one) or opened it in an
+  /// earlier app by its former gate: kept open.
   openEarlierProgress,
 }
 
@@ -504,7 +513,18 @@ final class V1CourseState {
     final progress = u.lessons.any(
       (l) => (records[l.id]?.passed ?? false) || checks.containsKey(l.id),
     );
-    return progress ? V1UnitOpen.openEarlierProgress : V1UnitOpen.locked;
+    return progress || _openedByFormerGate(u)
+        ? V1UnitOpen.openEarlierProgress
+        : V1UnitOpen.locked;
+  }
+
+  /// O2-142: a test in the middle stays open when an update moves its gate.
+  /// A check without a criteria version is older than the versions (1.0.2) or a
+  /// self-report, which today's gate accepts too. A drill passed today carries
+  /// a version and opens nothing here.
+  bool _openedByFormerGate(V1CourseUnit u) {
+    final former = checks[V1CourseCatalog.formerGates[u.id]];
+    return former != null && former.criteria == null;
   }
 
   bool isOpen(String lessonId) =>
