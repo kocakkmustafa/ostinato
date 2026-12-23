@@ -154,7 +154,8 @@ void main() {
     await p.open();
     await t.pumpAndSettle();
     p.store.held = [event(StorePurchaseKind.restored)];
-    await p.tap(p.choose.last);
+    await t.tap(p.choose.last);
+    await t.pump();
     expect(noted, isEmpty);
     p.account.active = true;
     await p.deliver(event(StorePurchaseKind.purchased));
