@@ -106,11 +106,11 @@ import video_player_avfoundation
     // O2-161: keyboard by cable. Nothing is opened until Dart listens.
     midiInput?.detach()
 #if DEBUG
-    let midi = MidiInput(includeVirtual: true)
+    let midi = MidiInput(system: CoreMidiSystem(includeVirtual: true))
     FlutterMethodChannel(name: VirtualKeyboard.channel, binaryMessenger: messenger)
       .setMethodCallHandler { [virtualKeyboard] call, result in virtualKeyboard.handle(call, result: result) }
 #else
-    let midi = MidiInput(includeVirtual: false)
+    let midi = MidiInput(system: CoreMidiSystem(includeVirtual: false))
 #endif
     midiInput = midi
     FlutterEventChannel(name: MidiInput.channel, binaryMessenger: messenger).setStreamHandler(midi)

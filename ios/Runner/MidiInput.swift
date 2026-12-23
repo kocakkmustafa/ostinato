@@ -3,12 +3,23 @@ import CoreMIDI
 import Flutter
 import UIKit
 
+/// The part of CoreMIDI `MidiInput` needs. Main thread only, except `received`.
+protocol MidiSystem: AnyObject {
+  /// `changed` comes on the main thread. `received` comes on CoreMIDI's own thread, in order, with the
+  /// number the source was connected with.
+  func open(changed: @escaping () -> Void,
+            received: @escaping (UnsafePointer<MIDIEventList>, Int) -> Void) -> OSStatus
+  func close()
+  /// The keyboards the app reads, as they are now.
+  func sources() -> [MIDIEndpointRef]
+  func name(_ source: MIDIEndpointRef) -> String
+  func connect(_ source: MIDIEndpointRef, number: Int) -> OSStatus
+  func disconnect(_ source: MIDIEndpointRef)
+}
+
 /// O2-161: the iOS half of `lib/app/midi/`. It works only while Dart listens AND the app is not in the
 /// background; otherwise no keyboard is connected. It gives no meaning to the bytes; Dart releases held
-/// notes when a source is lost or the input is suspended. Main thread only, except the CoreMIDI blocks.
-///
-/// Only keyboards on a cable: Bluetooth is O2-162, network sessions are not used, and sources made by
-/// apps are read in debug builds only (the virtual keyboard).
+/// notes when a source is lost or the input is suspended. Main thread only, except the bytes.
 final class MidiInput: NSObject, FlutterStreamHandler {
   static let channel = "com.yulalab.ostinato/midi_input"
 
@@ -18,13 +29,7 @@ final class MidiInput: NSObject, FlutterStreamHandler {
     var lastSentUs = Int64.min / 2
   }
 
-  /// One client for the whole process, never disposed: after an app's last client the MIDI server may
-  /// end, and then no new client can be made (MIDIServices.h, MIDIClientDispose).
-  private static var client = MIDIClientRef()
-  private static let inputs = NSHashTable<MidiInput>.weakObjects()
-
-  private let includeVirtual: Bool
-  private var port = MIDIPortRef()
+  private let system: MidiSystem
   private var sink: FlutterEventSink?
   private var visible: Bool
   /// Changes with every begin and end; a block of an older run is ignored.
@@ -35,8 +40,8 @@ final class MidiInput: NSObject, FlutterStreamHandler {
   private let center: NotificationCenter
   private var observers: [NSObjectProtocol] = []
 
-  init(includeVirtual: Bool, center: NotificationCenter = .default) {
-    self.includeVirtual = includeVirtual
+  init(system: MidiSystem, center: NotificationCenter = .default) {
+    self.system = system
     self.center = center
     visible = UIApplication.shared.applicationState != .background
     super.init()
@@ -50,7 +55,7 @@ final class MidiInput: NSObject, FlutterStreamHandler {
 
   deinit {
     observers.forEach { center.removeObserver($0) }
-    if port != 0 { MIDIPortDispose(port) }
+    system.close()
   }
 
   func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
@@ -86,13 +91,11 @@ final class MidiInput: NSObject, FlutterStreamHandler {
   private func begin() {
     run += 1
     let current = run
-    Self.inputs.add(self)
-    var status = openPort(run: current)
-    if status != noErr {
-      // The client may belong to a MIDI server that is gone: once more with a new one.
-      Self.client = 0
-      status = openPort(run: current)
-    }
+    let status = system.open(changed: { [weak self] in self?.scan() }, received: { [weak self] list, number in
+      let messages = Self.messages(in: list)
+      guard !messages.isEmpty else { return }
+      DispatchQueue.main.async { self?.receive(messages, connection: number, run: current) }
+    })
     guard status == noErr else {
       sink?(FlutterError(code: "midi_unavailable", message: "CoreMIDI \(status)", details: nil))
       return
@@ -102,38 +105,20 @@ final class MidiInput: NSObject, FlutterStreamHandler {
     scan()
   }
 
-  private func openPort(run: Int) -> OSStatus {
-    if Self.client == 0 {
-      // Which thread this block runs on is not documented; the main queue decides.
-      let status = MIDIClientCreateWithBlock("Ostinato" as CFString, &Self.client) { _ in
-        DispatchQueue.main.async { Self.inputs.allObjects.forEach { $0.scan() } }
-      }
-      guard status == noErr else { return status }
-    }
-    // CoreMIDI calls this block on its own high-priority thread, in order.
-    return MIDIInputPortCreateWithProtocol(Self.client, "Keys" as CFString, ._1_0, &port) { [weak self] list, refCon in
-      let messages = Self.messages(in: list)
-      guard !messages.isEmpty else { return }
-      let connection = Int(bitPattern: refCon)
-      DispatchQueue.main.async { self?.receive(messages, connection: connection, run: run) }
-    }
-  }
-
   private func end() {
     guard running else { return }
     running = false
     run += 1
-    MIDIPortDispose(port)
-    port = 0
+    system.close()
     sources = []
   }
 
   /// Compares what is connected now with what was; called for every change CoreMIDI reports.
   private func scan() {
     guard running else { return }
-    let present = (0..<MIDIGetNumberOfSources()).map(MIDIGetSource).filter { $0 != 0 && accepts($0) }
+    let present = system.sources()
     for source in sources where !present.contains(source.endpoint) {
-      MIDIPortDisconnectSource(port, source.endpoint)
+      system.disconnect(source.endpoint)
       sources.removeAll { $0.id == source.id }
       sink?(["type": "lost", "id": source.id, "timeUs": Self.nowUs()])
     }
@@ -142,8 +127,8 @@ final class MidiInput: NSObject, FlutterStreamHandler {
       let source = Source(endpoint: endpoint, id: String(connections))
       // Announced before connecting, so that the first bytes already have an owner.
       sources.append(source)
-      sink?(["type": "connected", "id": source.id, "name": Self.text(endpoint, kMIDIPropertyDisplayName)])
-      if MIDIPortConnectSource(port, endpoint, UnsafeMutableRawPointer(bitPattern: connections)) != noErr {
+      sink?(["type": "connected", "id": source.id, "name": system.name(endpoint)])
+      if system.connect(endpoint, number: connections) != noErr {
         sources.removeLast()
         sink?(["type": "lost", "id": source.id, "timeUs": Self.nowUs()])
       }
@@ -160,18 +145,6 @@ final class MidiInput: NSObject, FlutterStreamHandler {
       sink?(["type": "bytes", "id": id, "timeUs": message.timeUs,
              "bytes": FlutterStandardTypedData(bytes: Data(message.bytes))])
     }
-  }
-
-  private func accepts(_ endpoint: MIDIEndpointRef) -> Bool {
-    var offline: Int32 = 0
-    MIDIObjectGetIntegerProperty(endpoint, kMIDIPropertyOffline, &offline)
-    if offline != 0 { return false }
-    // Virtual sources have no entity (MIDIServices.h).
-    var entity = MIDIEntityRef()
-    if MIDIEndpointGetEntity(endpoint, &entity) != noErr || entity == 0 { return includeVirtual }
-    // Apple does not document the driver names. An unknown one counts as a cable.
-    let driver = Self.text(endpoint, kMIDIPropertyDriverOwner)
-    return !driver.contains("Bluetooth") && !driver.contains("RTP")
   }
 
   // MARK: Reading
@@ -230,6 +203,82 @@ final class MidiInput: NSObject, FlutterStreamHandler {
 
   /// The host clock, the same one MIDI and microphone frames are stamped with.
   static func nowUs() -> Int64 { Int64(CACurrentMediaTime() * 1_000_000) }
+}
+
+/// `MidiSystem` over CoreMIDI. Only keyboards on a cable: Bluetooth is O2-162, network sessions are not
+/// used, and sources made by apps are read in debug builds only (the virtual keyboard).
+final class CoreMidiSystem: MidiSystem {
+  /// One client for the whole process, never disposed: after an app's last client the MIDI server may
+  /// end, and then no new client can be made (MIDIServices.h, MIDIClientDispose).
+  private static var client = MIDIClientRef()
+  private static let all = NSHashTable<CoreMidiSystem>.weakObjects()
+
+  private let includeVirtual: Bool
+  private var port = MIDIPortRef()
+  private var changed: (() -> Void)?
+
+  init(includeVirtual: Bool) { self.includeVirtual = includeVirtual }
+
+  func open(changed: @escaping () -> Void,
+            received: @escaping (UnsafePointer<MIDIEventList>, Int) -> Void) -> OSStatus {
+    close()
+    Self.all.add(self)
+    var status = openPort(received)
+    if status != noErr {
+      // The client may belong to a MIDI server that is gone: once more with a new one.
+      Self.client = 0
+      status = openPort(received)
+    }
+    if status == noErr { self.changed = changed }
+    return status
+  }
+
+  private func openPort(_ received: @escaping (UnsafePointer<MIDIEventList>, Int) -> Void) -> OSStatus {
+    if Self.client == 0 {
+      // Which thread this block runs on is not documented; the main queue decides.
+      let status = MIDIClientCreateWithBlock("Ostinato" as CFString, &Self.client) { _ in
+        DispatchQueue.main.async { Self.all.allObjects.forEach { $0.changed?() } }
+      }
+      guard status == noErr else { return status }
+    }
+    return MIDIInputPortCreateWithProtocol(Self.client, "Keys" as CFString, ._1_0, &port) { list, refCon in
+      received(list, Int(bitPattern: refCon))
+    }
+  }
+
+  func close() {
+    changed = nil
+    if port != 0 { MIDIPortDispose(port) }
+    port = 0
+  }
+
+  func sources() -> [MIDIEndpointRef] {
+    (0..<MIDIGetNumberOfSources()).map(MIDIGetSource).filter { source in
+      guard source != 0 else { return false }
+      var offline: Int32 = 0
+      MIDIObjectGetIntegerProperty(source, kMIDIPropertyOffline, &offline)
+      // Virtual sources have no entity (MIDIServices.h).
+      var entity = MIDIEntityRef()
+      let isVirtual = MIDIEndpointGetEntity(source, &entity) != noErr || entity == 0
+      return Self.isKeyboard(offline: offline != 0, isVirtual: isVirtual, includeVirtual: includeVirtual,
+                             driver: Self.text(source, kMIDIPropertyDriverOwner))
+    }
+  }
+
+  /// Apple does not document the driver names. An unknown one counts as a cable.
+  static func isKeyboard(offline: Bool, isVirtual: Bool, includeVirtual: Bool, driver: String) -> Bool {
+    if offline { return false }
+    if isVirtual { return includeVirtual }
+    return !driver.contains("Bluetooth") && !driver.contains("RTP")
+  }
+
+  func name(_ source: MIDIEndpointRef) -> String { Self.text(source, kMIDIPropertyDisplayName) }
+
+  func connect(_ source: MIDIEndpointRef, number: Int) -> OSStatus {
+    MIDIPortConnectSource(port, source, UnsafeMutableRawPointer(bitPattern: number))
+  }
+
+  func disconnect(_ source: MIDIEndpointRef) { MIDIPortDisconnectSource(port, source) }
 
   private static func text(_ object: MIDIObjectRef, _ property: CFString) -> String {
     var value: Unmanaged<CFString>?
@@ -240,8 +289,9 @@ final class MidiInput: NSObject, FlutterStreamHandler {
 
 #if DEBUG
 /// O2-161, DEBUG BUILDS ONLY: a keyboard without hardware. The system offers it as a MIDI source, so
-/// `MidiInput` hears it the way it hears a real one. Used by `tool/midi_keyboard_probe.dart` and the
-/// native tests.
+/// `MidiInput` hears it the way it hears a real one. Used by `tool/midi_keyboard_probe.dart`.
+/// iOS refuses `plug` with -10844 (kMIDINotPermitted) in this app. The likely reason is the missing
+/// background mode "audio", which the shipped app must not get for this; the probe's header says more.
 final class VirtualKeyboard {
   static let channel = "com.yulalab.ostinato/debug_virtual_keyboard"
   private var client = MIDIClientRef()

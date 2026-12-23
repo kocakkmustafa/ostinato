@@ -83,12 +83,13 @@ _TESTS_BY_CLASS = (
     ("MidiInputTests", (
         "testNotesArriveInOrderWithTheirOwnTime",
         "testPulledSourceIsLostAndTheNextOneIsNew",
-        "testSourceThatGoesOfflineIsLost",
+        "testRefusedSourceIsLostAndARefusingSystemIsAnError",
         "testBackgroundClosesAndReturnConnectsAgain",
         "testListeningWhileHiddenWaitsForTheReturn",
         "testClockComesFourTimesASecondAtMostAndHidesNoNote",
         "testCancelEndsEverything",
-        "testSourcesOfAppsAreNotReadOutsideDebugBuilds",
+        "testWhichSourcesAreKeyboards",
+        "testRealSystemOpensClosesAndOpensAgain",
         "testOnlyKeyMessagesAreKept",
     )),
 )

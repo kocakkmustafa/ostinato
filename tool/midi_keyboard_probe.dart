@@ -8,6 +8,15 @@
 // `MidiKeyboard`. When the line `MIDI_PROBE ACTION` appears, send the app to
 // the background, wait three seconds and bring it back.
 // Last line: `MIDI_PROBE DONE passed=<n> failed=<m>`.
+//
+// iOS refuses the virtual keyboard to this app (-10844, measured on 2026-12-23).
+// The likely reason is the missing background mode "audio". For the probe only,
+// add it to the BUILT app, never to ios/Runner/Info.plist: build with
+// `flutter build ios --simulator --debug -t tool/midi_keyboard_probe.dart`, then
+//   /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array"
+//     -c "Add :UIBackgroundModes:0 string audio" <Runner.app>/Info.plist
+//   codesign --force --sign - --preserve-metadata=entitlements <Runner.app>
+// and install that copy with `xcrun simctl install`.
 // ignore_for_file: avoid_print
 import 'dart:async';
 
