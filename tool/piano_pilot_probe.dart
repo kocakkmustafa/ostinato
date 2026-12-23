@@ -1,16 +1,31 @@
 // O2-165 · the piano pilot with a virtual keyboard, on a simulator or an
 // emulator. Not part of the app: piano stays closed and no lesson opens.
 //
+// Nothing has to be touched while it runs (about five minutes), but the screen
+// has to stay on and the app in front: without frames there is nothing to
+// measure. Android emulator:
+//
+//   adb shell svc power stayon true
 //   flutter run --debug -t tool/piano_pilot_probe.dart -d <device>
 //
-// Nothing has to be touched while it runs (about four minutes). Every line
-// starts with `PIANO_PILOT`; the last one is
+// iPhone simulator, where iOS allows the virtual keyboard only to an app with
+// the background mode "audio"; it goes into the BUILT copy, never into
+// ios/Runner/Info.plist (this way was not tried before 2026-12-24):
+//
+//   flutter build ios --simulator --debug -t tool/piano_pilot_probe.dart
+//   A=build/ios/iphonesimulator/Runner.app
+//   /usr/libexec/PlistBuddy -c "Add :UIBackgroundModes array" \
+//     -c "Add :UIBackgroundModes:0 string audio" $A/Info.plist
+//   codesign --force --sign - --preserve-metadata=entitlements $A
+//   xcrun simctl install <id> $A
+//   xcrun simctl spawn <id> log stream --level debug \
+//     --predicate 'eventMessage CONTAINS "PIANO_PILOT"' > pilot-ios.log &
+//   xcrun simctl launch <id> com.yulalab.ostinato
+//
+// `keyboard found` with FAIL and nothing after it: iOS refused the virtual
+// keyboard (-10844). Every line starts with `PIANO_PILOT`; the last one is
 // `PIANO_PILOT DONE passed=<n> failed=<m>`. What is measured, and the limits,
 // written down before the first run: `tool/piano_pilot/pilot.dart`.
-//
-// The iPhone simulator needs the background mode "audio" in the BUILT app
-// before iOS allows the virtual keyboard; the steps are in the head of
-// `tool/midi_keyboard_probe.dart` (with this file as the target).
 // ignore_for_file: avoid_print
 import 'dart:async';
 import 'dart:developer' show Timeline;
@@ -112,23 +127,26 @@ final class _Device implements PilotStage {
       keyboard: keyboard,
     );
     WidgetsBinding.instance.scheduleFrame();
-    await WidgetsBinding.instance.endOfFrame;
+    await WidgetsBinding.instance.endOfFrame.timeout(
+      const Duration(seconds: 20),
+    );
   }
 
   /// Frames whose end was not reported yet, by number: when they began.
-  final _open = <int, (int, Completer<int?>)>{};
+  final _open = <int, List<(int, Completer<int?>)>>{};
 
   void _timings(List<FrameTiming> timings) {
     for (final t in timings) {
-      final (begun, done) = _open.remove(t.frameNumber) ?? (0, null);
       // Only the length is taken from the engine: its clock may be another
       // one. The callback runs a moment after the start, so this is never
       // shorter than the truth.
-      done?.complete(
-        begun +
-            t.timestampInMicroseconds(FramePhase.rasterFinish) -
-            t.timestampInMicroseconds(FramePhase.buildStart),
-      );
+      final length =
+          t.timestampInMicroseconds(FramePhase.rasterFinish) -
+          t.timestampInMicroseconds(FramePhase.buildStart);
+      for (final (begun, done)
+          in _open.remove(t.frameNumber) ?? const <(int, Completer<int?>)>[]) {
+        if (!done.isCompleted) done.complete(begun + length);
+      }
     }
   }
 
@@ -143,10 +161,10 @@ final class _Device implements PilotStage {
         ..scheduleFrameCallback((_) => begun = Timeline.now)
         ..addPostFrameCallback((_) {
           if (!shown()) return ++tries < 300 ? next() : done.complete(null);
-          _open[binding.platformDispatcher.frameData.frameNumber] = (
+          (_open[binding.platformDispatcher.frameData.frameNumber] ??= []).add((
             begun,
             done,
-          );
+          ));
         });
     }
 

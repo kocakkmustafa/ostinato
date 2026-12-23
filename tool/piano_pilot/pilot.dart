@@ -19,7 +19,7 @@ abstract final class PilotLimits {
   /// A key that stays on although the player let it go.
   static const stuckKeys = 0;
 
-  /// Of the messages sent, on and off together.
+  /// Of the pairs: one is lost when its key-down or its release is.
   static const lostShare = .005;
 
   /// From the key to the finished frame, 95 of 100, on a cable. Over Bluetooth
@@ -36,7 +36,8 @@ abstract final class PilotLimits {
   static const lateMs = 260.0;
 
   /// The stand-in for the player has to be this exact, or the run says nothing.
-  static const playerMs = 100.0;
+  /// A quarter is held for 850 ms here and counts from 700 on.
+  static const playerMs = 70.0;
 }
 
 /// What the pilot needs around it: a device, or a test.
@@ -97,7 +98,12 @@ ScrollPosition? _scroll() {
 
 /// A lesson with one line for two hands. The course is not in the package while
 /// piano is closed, so the pilot brings its own.
-PianoTask pilotTask({String? right, required String left, int bpm = 70}) {
+PianoTask pilotTask({
+  String? sequence,
+  String? right,
+  String? left,
+  int bpm = 70,
+}) {
   Map<String, String> text(String s) => {'en': s, 'tr': s};
   final three = [for (var i = 0; i < 3; i++) text('Piano pilot')];
   return PianoTask.of(
@@ -112,11 +118,11 @@ PianoTask pilotTask({String? right, required String left, int bpm = 70}) {
       },
       'practice': {
         'measurement': ['M'],
-        'engineSteps': ['A6p'],
+        'engineSteps': [sequence == null ? 'A6p' : 'A6'],
         'task': text('Piano pilot'),
-        'hands': {'right': ?right, 'left': left},
-        // Asked for beside `hands`; no microphone listens here.
-        'sequence': 'C4',
+        'hands': {'right': ?right, 'left': ?left},
+        // Asked for beside `hands`; only `A6` may listen to it.
+        'sequence': sequence ?? 'C4',
         'tempo': {'open': bpm, 'target': bpm},
         'pass': {'levelDefault': true},
       },
@@ -145,6 +151,13 @@ PianoTask pilotLesson() => pilotTask(
 /// Ten keys in two bars: short enough to stay on the screen.
 PianoTask pilotLine() =>
     pilotTask(right: 'C4 D4 E4 F4 | G4 F4 E4 D4', left: 'C3:w | G2:w');
+
+/// One key at a time: the page offers the microphone for it too, so a change
+/// over to it would be seen.
+PianoTask pilotSingleLine() => pilotTask(
+  right: 'C4 D4 E4 F4 | G4 F4 E4 D4',
+  sequence: 'C4 D4 E4 F4 | G4 F4 E4 D4',
+);
 
 /// [share] of the values are not larger (nearest rank). [values] not empty.
 double percentile(List<double> values, double share) {
@@ -175,18 +188,25 @@ final class PianoPilot {
   int passed = 0, failed = 0;
   final _heard = <_Heard>[];
 
-  /// The tightest look at both clocks: own clock minus time stamp, and how
-  /// wrong that can be.
-  int _offsetUs = 0, _offsetErrorUs = 1 << 50;
+  /// Own clock minus time stamp, never more than the truth: so a time from a
+  /// stamp to the own clock is never too short. And how much too long it can be.
+  int _offsetUs = -(1 << 60), _offsetErrorUs = 0;
+
+  /// After a part that did not end nothing more is said.
+  bool _over = false;
+
+  void _say(String line) {
+    if (!_over) say(line);
+  }
 
   Future<void> run() async {
-    say('LIMITS, written down before measuring:');
-    say(
-      'stuck keys ${PilotLimits.stuckKeys} · lost messages at most '
+    _say('LIMITS, written down before measuring:');
+    _say(
+      'stuck keys ${PilotLimits.stuckKeys} · lost pairs at most '
       '${PilotLimits.lostShare * 100} % · key to finished frame, 95 of 100, at '
       'most ${PilotLimits.responseP95Ms} ms (cable)',
     );
-    say(
+    _say(
       'together up to ${PilotLimits.togetherMs} ms · a late key counts up to '
       '${PilotLimits.lateMs} ms · the pedal holds no key',
     );
@@ -207,9 +227,14 @@ final class PianoPilot {
           ('second hand late', _late),
           ('lesson', _lesson),
         ]) {
-          say('PART $name');
+          _say('PART $name');
+          // A key left down by the part before is no fault of this one.
+          if (!_check('$name: keyboard ready', await _replug())) continue;
           try {
-            await part();
+            await part().timeout(const Duration(minutes: 5));
+          } on TimeoutException {
+            _check('$name: ended in time (screen dark, app away?)', false);
+            break;
           } on Object catch (e) {
             _check('$name: no fault', false, '$e');
           }
@@ -221,14 +246,20 @@ final class PianoPilot {
     await stage.unplug();
     stage.keyboard.stop(this);
     unawaited(sub.cancel());
-    say('NOT SHOWN: a real phone, a real cable or keyboard, Bluetooth, sound.');
-    say('No student and no other outside person took part.');
-    say('DONE passed=$passed failed=$failed');
+    _say(
+      'NOT SHOWN: a real phone, a real cable or keyboard, Bluetooth, sound,',
+    );
+    _say(
+      'the page with the click. From "pedal" on the judge was asked directly.',
+    );
+    _say('No student and no other outside person took part.');
+    _say('DONE passed=$passed failed=$failed');
+    _over = true;
   }
 
   bool _check(String name, bool ok, [String detail = '']) {
     ok ? passed++ : failed++;
-    say('${ok ? 'PASS' : 'FAIL'} $name${detail.isEmpty ? '' : ' · $detail'}');
+    _say('${ok ? 'PASS' : 'FAIL'} $name${detail.isEmpty ? '' : ' · $detail'}');
     return ok;
   }
 
@@ -238,10 +269,9 @@ final class PianoPilot {
     final before = stage.clockUs;
     final stamp = await stage.send(status, key, value);
     final after = stage.clockUs;
-    final error = (after - before) ~/ 2;
-    if (error < _offsetErrorUs) {
-      _offsetErrorUs = error;
-      _offsetUs = before + error - stamp;
+    if (before - stamp > _offsetUs) {
+      _offsetUs = before - stamp;
+      _offsetErrorUs = after - before;
     }
     return (on: status == 0x90, key: key, stampUs: stamp);
   }
@@ -263,6 +293,13 @@ final class PianoPilot {
   }
 
   bool get _connected => stage.keyboard.sources.value.isNotEmpty;
+
+  Future<bool> _replug() async {
+    await stage.unplug();
+    if (!await _until(() => !_connected)) return false;
+    await stage.plug();
+    return _plays();
+  }
 
   /// Connected is announced before the system has opened the way.
   Future<bool> _plays() async {
@@ -319,10 +356,13 @@ final class PianoPilot {
         ..add(await _up(key));
     }
     await _until(() => _heard.length >= sent.length, ms: 5000);
-    // What came is looked up in what was sent, in order.
-    var at = 0, arrived = 0, strange = 0, worst = 0;
-    final on = <int>{};
-    var stuck = 0;
+    // What came is looked up in what was sent: the same key, the nearest stamp.
+    final by = <(bool, int), List<int>>{};
+    for (final (i, s) in sent.indexed) {
+      (by[(s.on, s.key)] ??= []).add(i);
+    }
+    final came = <int>{}, on = <int>{};
+    var last = -1, strange = 0, worst = 0, stuck = 0;
     for (final h in _heard) {
       final (down, key, played) = switch (h.event) {
         final MidiNoteOn e => (true, e.note, true),
@@ -335,25 +375,33 @@ final class PianoPilot {
         on.remove(key);
         continue;
       }
-      final i = sent.indexWhere((s) => s.on == down && s.key == key, at);
-      if (i < 0) {
+      int off(int i) => (h.event.timeUs - sent[i].stampUs).abs();
+      final all = by[(down, key)];
+      final i = all?.reduce((a, b) => off(b) < off(a) ? b : a);
+      if (i == null || !came.add(i) || i < last) {
         strange++;
         continue;
       }
-      at = i + 1;
-      arrived++;
+      last = i;
       down ? on.add(key) : on.remove(key);
-      final off = (h.event.timeUs - sent[i].stampUs).abs();
-      if (off > worst) worst = off;
+      if (off(i) > worst) worst = off(i);
     }
     stuck += on.length;
-    final lost = sent.length - arrived;
-    say('| messages sent | arrived | lost | out of order | stuck keys |');
-    say('| ${sent.length} | $arrived | $lost | $strange | $stuck |');
-    _check('no stuck key', stuck <= PilotLimits.stuckKeys);
-    _check('loss', lost <= sent.length * PilotLimits.lostShare);
-    _check('order', strange == 0);
-    _check('time stamps kept', worst <= PilotLimits.stampUs, '$worst us');
+    var lost = 0;
+    for (var i = 0; i < sent.length; i += 2) {
+      if (!came.contains(i) || !came.contains(i + 1)) lost++;
+    }
+    _say('| pairs sent | lost pairs | out of order | stuck keys |');
+    _say('| $pairs | $lost | $strange | $stuck |');
+    final any = came.isNotEmpty;
+    _check('no stuck key', any && stuck <= PilotLimits.stuckKeys);
+    _check('loss', lost <= pairs * PilotLimits.lostShare);
+    _check('order', any && strange == 0);
+    _check(
+      'time stamps kept',
+      any && worst <= PilotLimits.stampUs,
+      any ? '$worst us' : 'nothing came',
+    );
   }
 
   ButtonStyleButton? get _start => onScreen<ButtonStyleButton>('piano-start');
@@ -389,6 +437,13 @@ final class PianoPilot {
   Future<void> _response() async {
     final task = pilotLine();
     final keys = [for (final n in task.schedule(stage.judge).notes) n.midi];
+    // How late this machine is by itself: read the numbers below beside it.
+    final idle = <double>[];
+    for (var i = 0; i < 50; i++) {
+      final from = stage.clockUs;
+      await stage.wait(const Duration(milliseconds: 20));
+      idle.add((stage.clockUs - from) / 1000 - 20);
+    }
     final arrival = <(int, int)>[];
     final frames = <(int, Future<int?>)>[];
     var finished = 0;
@@ -399,14 +454,22 @@ final class PianoPilot {
         return;
       }
       for (final (i, key) in keys.indexed) {
-        _heard.clear();
         // Asked for before the key is sent, so that no frame is missed.
         final frame = stage.frameShowing(() => _marked(i));
         unawaited(frame.then((_) => finished++));
         final sent = await _down(key);
         frames.add((sent.stampUs, frame));
         await stage.wait(const Duration(milliseconds: 70));
-        if (_heard.isNotEmpty) arrival.add((sent.stampUs, _heard.first.atUs));
+        // The release of the last key ends the run and moves the page.
+        await _until(() => _marked(i), ms: 3000);
+        for (final h in _heard) {
+          final e = h.event;
+          if (e is MidiNoteOn &&
+              e.note == key &&
+              (e.timeUs - sent.stampUs).abs() <= PilotLimits.stampUs) {
+            arrival.add((sent.stampUs, h.atUs));
+          }
+        }
         await _up(key);
         await stage.wait(const Duration(milliseconds: 70));
       }
@@ -426,12 +489,12 @@ final class PianoPilot {
     final came = [
       for (final (stamp, at) in arrival) (at - _offsetUs - stamp) / 1000,
     ];
-    say('| from the key to | keys | median ms | 95 of 100 ms | largest ms |');
+    _say('| from the key to | keys | median ms | 95 of 100 ms | largest ms |');
     for (final (name, values) in [
       ('the app', came),
       ('the finished frame', seen),
     ]) {
-      say(
+      _say(
         values.isEmpty
             ? '| $name | 0 | not measured |'
             : '| $name | ${values.length} | ${_ms(percentile(values, .5))} | '
@@ -439,8 +502,9 @@ final class PianoPilot {
                   '${_ms(percentile(values, 1))} |',
       );
     }
-    say(
-      'both clocks compared to within ${_ms(_offsetErrorUs / 1000)} ms; the '
+    _say(
+      'at most ${_ms(_offsetErrorUs / 1000)} ms too long, never too short; '
+      'this machine alone is ${_ms(percentile(idle, .95))} ms late; the '
       'way from the finished frame to the glass is not in it; debug build',
     );
     _check(
@@ -455,13 +519,20 @@ final class PianoPilot {
     );
     _check(
       'key to finished frame',
-      seen.isNotEmpty && percentile(seen, .95) <= PilotLimits.responseP95Ms,
+      frames.isNotEmpty &&
+          seen.length == frames.length &&
+          percentile(seen, .95) <= PilotLimits.responseP95Ms,
+      'virtual keyboard, debug build',
     );
   }
 
   Future<void> _lost() async {
-    final task = pilotLine();
+    final task = pilotSingleLine();
     final keys = [for (final n in task.schedule(stage.judge).notes) n.midi];
+    _check(
+      'the microphone could take this line',
+      SingleKeyLine.of(task, task.schedule(stage.judge)) != null,
+    );
     if (!_check('the page starts a run', await _startRun(task))) return;
     await _down(keys[0]);
     await _down(keys[1]);
@@ -508,14 +579,20 @@ final class PianoPilot {
         _heard.map((h) => h.event).whereType<MidiPedal>().toList();
     _heard.clear();
     // Twice down, twice up; 63 is up, 64 is down.
+    final sent = <int>[];
     for (final value in [127, 64, 63, 0]) {
-      await _send(0xB0, 64, value);
+      sent.add((await _send(0xB0, 64, value)).stampUs);
+      await stage.wait(const Duration(milliseconds: 20));
     }
     await _until(() => pedals().length >= 2, ms: 1000);
     await stage.wait(const Duration(milliseconds: 100));
     _check(
-      'pedal down once, up once',
-      pedals().length == 2 && pedals().first.down && !pedals().last.down,
+      'pedal down once at 127, up once at 63',
+      pedals().length == 2 &&
+          pedals().first.down &&
+          !pedals().last.down &&
+          (pedals().first.timeUs - sent[0]).abs() <= PilotLimits.stampUs &&
+          (pedals().last.timeUs - sent[2]).abs() <= PilotLimits.stampUs,
       '${pedals().length} changes',
     );
 
@@ -528,8 +605,9 @@ final class PianoPilot {
     await stage.wait(const Duration(milliseconds: 250));
     final up = await _up(48);
     await stage.wait(const Duration(milliseconds: 750));
-    await _send(0xB0, 64, 0);
+    final pedalUp = await _send(0xB0, 64, 0);
     await _until(() => _heard.length >= 4, ms: 1000);
+    final heard = [for (final h in _heard) h.event];
     final note = stage
         .judge(
           input: task.input(
@@ -540,14 +618,19 @@ final class PianoPilot {
         )
         .notes
         .single;
-    say('| key held ms | pedal held on ms | judge: held ms | length |');
-    say(
-      '| ${_ms((up.stampUs - down.stampUs) / 1000)} | 750 | '
+    _say('| key held ms | pedal held on ms | judge: held ms | length |');
+    _say(
+      '| ${_ms((up.stampUs - down.stampUs) / 1000)} | '
+      '${_ms((pedalUp.stampUs - up.stampUs) / 1000)} | '
       '${note.heldMs == null ? '-' : _ms(note.heldMs!)} | ${note.length?.name} |',
     );
     _check(
       'the pedal does not count as holding the key',
-      note.length == KeyNoteLength.short &&
+      heard.length == 4 &&
+          heard[1] is MidiPedal &&
+          heard[2] is MidiNoteOff &&
+          heard[3] is MidiPedal &&
+          note.length == KeyNoteLength.short &&
           (note.heldMs! - (up.stampUs - down.stampUs) / 1000).abs() <= 1,
     );
 
@@ -571,7 +654,7 @@ final class PianoPilot {
 
   /// Half of the keys in each hand, spread evenly over a time.
   Future<void> _together() async {
-    say('| keys | wished ms | played ms | judge ms | judge: together |');
+    _say('| keys | wished ms | played ms | judge ms | judge: together |');
     var cells = 0, wrong = 0;
     for (final count in [2, 4, 6, 8, 10]) {
       final half = count ~/ 2;
@@ -591,7 +674,7 @@ final class PianoPilot {
         );
         final strike = report.strikes.single;
         final played = (play.last - play.first) / 1000;
-        say(
+        _say(
           '| $count | $wished | ${_ms(played)} | '
           '${strike.spreadMs == null ? '-' : _ms(strike.spreadMs!)} | '
           '${strike.together} |',
@@ -634,7 +717,7 @@ final class PianoPilot {
 
   Future<void> _late() async {
     final task = pilotTask(right: 'C4/E4/G4:w', left: 'C3/G3:w', bpm: 60);
-    say('| wished ms | left hand played ms | judge ms | left keys counted |');
+    _say('| wished ms | left hand played ms | judge ms | left keys counted |');
     var wrong = 0;
     const lags = [40, 120, 200, 240, 300, 400];
     for (final lag in lags) {
@@ -660,7 +743,7 @@ final class PianoPilot {
       final should = late.where((ms) => ms <= PilotLimits.lateMs).length;
       final atBorder = late.any((ms) => (ms - PilotLimits.lateMs).abs() <= 1);
       final judged = strike.leftLagMs;
-      say(
+      _say(
         '| $lag | ${_ms(late.first)} | ${judged == null ? '-' : _ms(judged)} | '
         '$counted of 2 |',
       );
@@ -687,7 +770,7 @@ final class PianoPilot {
     int key(int midi, double beat) =>
         notes.indexWhere((n) => n.midi == midi && n.startBeat == beat);
     final omitted = key(55, 4), bass = key(48, 8);
-    say(
+    _say(
       '| played | right keys | extra | together | lengths | on time | player '
       'off by at most ms |',
     );
@@ -728,19 +811,20 @@ final class PianoPilot {
       );
       String share(Iterable<bool?> v) =>
           '${v.where((x) => x ?? false).length} of ${v.nonNulls.length}';
-      say(
+      _say(
         '| $name | ${share(r.notes.map((n) => n.status == KeyNoteStatus.hit))} '
         '| ${r.extra.length} | ${share(r.strikes.map((s) => s.together))} | '
         '${share(r.notes.map((n) => n.length == null ? null : n.length == KeyNoteLength.right))}'
         ' | ${share(r.notes.map((n) => n.onTime))} | ${_ms(worst)} |',
       );
       if (worst > PilotLimits.playerMs) {
-        _check('$name: played exactly enough', false, 'run it again');
+        _check('$name: NOT MEASURED, player too late', false, 'run it again');
         continue;
       }
       _check(
-        '$name: the judge names that and nothing else',
+        '$name: keys, lengths and together as played',
         r.extra.isEmpty &&
+            r.strikes.every((s) => s.together ?? true) &&
             r.notes.indexed.every((e) {
               final (i, n) = e;
               if (i == skip) return n.status == KeyNoteStatus.missing;

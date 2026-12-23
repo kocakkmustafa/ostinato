@@ -24,11 +24,16 @@ final class _Stage implements PilotStage {
     this.t, {
     this.frame = const Duration(milliseconds: 16),
     this.drops,
+    this.blind = false,
     this.judge = judgeKeyRun,
   });
 
   final WidgetTester t;
   final Duration frame;
+
+  /// The end of every fifth frame is never reported.
+  final bool blind;
+  int _frames = 0;
 
   /// Which messages never arrive (counted from 0).
   final bool Function(int message, int status)? drops;
@@ -118,7 +123,7 @@ final class _Stage implements PilotStage {
       final yes = shown();
       if (!yes && ++tries < 300) return next();
       _waiting--;
-      done.complete(yes ? _us : null);
+      done.complete(yes && !(blind && _frames++ % 5 == 0) ? _us : null);
     });
     next();
     return done.future;
@@ -177,7 +182,7 @@ void main() {
     final lines = await _run(t, _Stage(t), pairs: PilotLimits.pairs);
     expect(_failed(lines), isEmpty, reason: lines.join('\n'));
     expect(lines.first, startsWith('LIMITS'), reason: 'before any number');
-    expect(lines, contains('| 2000 | 2000 | 0 | 0 | 0 |'));
+    expect(lines, contains('| 1000 | 0 | 0 | 0 |'));
     expect(
       lines,
       contains(startsWith('| as written | 20 of 20 | 0 | 4 of 4 |')),
@@ -198,10 +203,10 @@ void main() {
   testWidgets('lost releases are seen as stuck keys and as loss', (t) async {
     final lines = await _run(
       t,
-      // Only in the first part: 20 of 400 messages.
+      // Only in the first part, after the two times it is asked to play.
       _Stage(
         t,
-        drops: (i, status) => i > 2 && i < 402 && i.isOdd && i % 20 == 1,
+        drops: (i, status) => i > 4 && i < 404 && i.isOdd && i % 20 == 1,
       ),
     );
     expect(_failed(lines), containsAll(['no stuck key', 'loss']));
@@ -213,6 +218,16 @@ void main() {
       _Stage(t, frame: const Duration(milliseconds: 60)),
     );
     expect(_failed(lines), ['key to finished frame']);
+  });
+
+  testWidgets('keys that were not followed to the screen are no pass', (
+    t,
+  ) async {
+    final lines = await _run(t, _Stage(t, blind: true));
+    expect(_failed(lines), [
+      'every key was marked on the page',
+      'key to finished frame',
+    ]);
   });
 
   testWidgets('a judge that hears every key as right is seen', (t) async {
@@ -248,8 +263,8 @@ void main() {
       containsAll([
         'the pedal does not count as holding the key',
         'late hand as by the rule',
-        'one key of a chord left out: the judge names that and nothing else',
-        'one bass let go early: the judge names that and nothing else',
+        'one key of a chord left out: keys, lengths and together as played',
+        'one bass let go early: keys, lengths and together as played',
       ]),
     );
   });
