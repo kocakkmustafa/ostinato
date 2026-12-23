@@ -9,11 +9,13 @@ enum VoiceFeeling { easy, oneNote, tight, tired, sign }
 final class VoiceState {
   const VoiceState({
     this.introVersion,
+    this.introReadAt,
     this.adult,
     this.openAgainAt,
     this.easyOn,
     this.runningSince,
     this.runningStrict = false,
+    this.runningCounted = false,
     this.lastSungAt,
     this.blockSeconds = 0,
     this.secondsByDay = const {},
@@ -30,12 +32,15 @@ final class VoiceState {
     this.edgeLesson,
     this.slidesOn,
     this.slides = 0,
+    this.cracksOn,
+    this.cracks = const {},
     this.damaged = false,
   });
 
   /// The first-time text that was read; it includes the "ask a doctor first"
   /// list, about which nothing else is kept.
   final int? introVersion;
+  final DateTime? introReadAt;
 
   /// The one yes/no question of R5; null = not asked.
   final bool? adult;
@@ -49,6 +54,9 @@ final class VoiceState {
 
   /// In that task the first tight throat ends the day.
   final bool runningStrict;
+
+  /// Its seconds are counted already; only the answer is missing.
+  final bool runningCounted;
   final DateTime? lastSungAt;
   final int blockSeconds;
 
@@ -62,6 +70,10 @@ final class VoiceState {
   final DateTime? widenedAt;
   final String? lowOn, highOn, edgeOn, edgeLesson, slidesOn;
   final int slides;
+
+  /// Cracks heard on [cracksOn], by lesson (question 16).
+  final String? cracksOn;
+  final Map<String, int> cracks;
 
   /// Read from a file that could not be understood; never stored.
   final bool damaged;
@@ -77,11 +89,13 @@ final class VoiceState {
 
   VoiceState copyWith({
     int? introVersion,
+    DateTime? introReadAt,
     bool? adult,
     DateTime? openAgainAt,
     String? easyOn,
     DateTime? Function()? runningSince,
     bool? runningStrict,
+    bool? runningCounted,
     DateTime? lastSungAt,
     int? blockSeconds,
     Map<String, int>? secondsByDay,
@@ -98,13 +112,17 @@ final class VoiceState {
     String? edgeLesson,
     String? slidesOn,
     int? slides,
+    String? cracksOn,
+    Map<String, int>? cracks,
   }) => VoiceState(
     introVersion: introVersion ?? this.introVersion,
+    introReadAt: introReadAt ?? this.introReadAt,
     adult: adult ?? this.adult,
     openAgainAt: openAgainAt ?? this.openAgainAt,
     easyOn: easyOn ?? this.easyOn,
     runningSince: runningSince == null ? this.runningSince : runningSince(),
     runningStrict: runningStrict ?? this.runningStrict,
+    runningCounted: runningCounted ?? this.runningCounted,
     lastSungAt: lastSungAt ?? this.lastSungAt,
     blockSeconds: blockSeconds ?? this.blockSeconds,
     secondsByDay: secondsByDay ?? this.secondsByDay,
@@ -121,9 +139,41 @@ final class VoiceState {
     edgeLesson: edgeLesson ?? this.edgeLesson,
     slidesOn: slidesOn ?? this.slidesOn,
     slides: slides ?? this.slides,
+    cracksOn: cracksOn ?? this.cracksOn,
+    cracks: cracks ?? this.cracks,
   );
 
   // Events ------------------------------------------------------------------
+
+  /// A clock that ran ahead and was put right: nothing that already happened
+  /// may lie in the future, and no stop is longer than the longest one.
+  VoiceState corrected(DateTime now) {
+    final today = voiceDay(now);
+    DateTime? past(DateTime? t) => t != null && t.isAfter(now) ? now : t;
+    String? pastDay(String? d) =>
+        d != null && d.compareTo(today) > 0 ? today : d;
+    final longest = now.add(kVoiceStopAfterSign);
+    final until = openAgainAt;
+    final days = <String, int>{};
+    for (final e in secondsByDay.entries) {
+      days.update(pastDay(e.key)!, (n) => n + e.value, ifAbsent: () => e.value);
+    }
+    final since = runningSince;
+    return copyWith(
+      introReadAt: past(introReadAt),
+      openAgainAt: until != null && until.isAfter(longest) ? longest : until,
+      runningSince: since == null ? null : () => past(since),
+      lastSungAt: past(lastSungAt),
+      widenedAt: past(widenedAt),
+      secondsByDay: days,
+      leftOutOn: pastDay(leftOutOn),
+      lowOn: pastDay(lowOn),
+      highOn: pastDay(highOn),
+      edgeOn: pastDay(edgeOn),
+      slidesOn: pastDay(slidesOn),
+      cracksOn: pastDay(cracksOn),
+    );
+  }
 
   /// A stop never gets shorter: the later of the two times holds.
   VoiceState closedUntil(DateTime until) {
@@ -141,6 +191,7 @@ final class VoiceState {
   VoiceState started(DateTime now, VoiceTaskRules task) => copyWith(
     runningSince: () => now,
     runningStrict: task.tightEndsDay,
+    runningCounted: false,
     edgeOn: task.isEdgeWork ? voiceDay(now) : null,
     edgeLesson: task.isEdgeWork ? task.lessonId : null,
   );
@@ -149,10 +200,7 @@ final class VoiceState {
   /// cut (the app was closed) counts as at most one block.
   VoiceState stopped(DateTime now) {
     final since = runningSince;
-    final counted = lastSungAt;
-    if (since == null || (counted != null && counted.isAfter(since))) {
-      return this;
-    }
+    if (since == null || runningCounted) return this;
     final ran = now.difference(since).inSeconds;
     final seconds = ran.clamp(0, kVoiceBlock.inSeconds);
     final day = voiceDay(since);
@@ -160,6 +208,7 @@ final class VoiceState {
     final rested = last == null || since.difference(last) >= kVoiceBlockRest;
     final kept = voiceDay(since.subtract(const Duration(days: 7)));
     return copyWith(
+      runningCounted: true,
       lastSungAt: since.add(Duration(seconds: seconds)),
       blockSeconds: (rested ? 0 : blockSeconds) + seconds,
       secondsByDay: {
@@ -172,7 +221,7 @@ final class VoiceState {
 
   /// Question 10 and R1. [note] is the one note that was not easy.
   VoiceState felt(VoiceFeeling feeling, DateTime now, {int? note}) {
-    final next = copyWith(runningSince: () => null);
+    final next = copyWith(runningSince: () => null, runningCounted: false);
     switch (feeling) {
       case VoiceFeeling.easy:
         return next;
@@ -206,33 +255,74 @@ final class VoiceState {
   VoiceState slid(DateTime now) =>
       copyWith(slidesOn: voiceDay(now), slides: slidesToday(now) + 1);
 
-  /// What a reset must keep: the stop, the unanswered question and the clock of
-  /// today. Null when nothing of that is left.
+  int cracksToday(String lesson, DateTime now) =>
+      cracksOn == voiceDay(now) ? cracks[lesson] ?? 0 : 0;
+
+  VoiceState cracked(String lesson, int all, DateTime now) {
+    final day = voiceDay(now);
+    return copyWith(
+      cracksOn: day,
+      cracks: {if (cracksOn == day) ...cracks, lesson: all},
+    );
+  }
+
+  /// What a reset must keep: the stop, the unanswered question, the clock of
+  /// this week and what is closed for today. The own pitches, the first-time
+  /// text and the age answer go: all three are asked again, and a person who
+  /// has turned [kVoiceMinimumAge] must be able to answer anew. Null when
+  /// nothing of that is left.
   VoiceState? limitsOnly(DateTime now) {
     final today = voiceDay(now);
     final until = openAgainAt;
     final stop = until != null && voiceDay(until).compareTo(today) >= 0;
-    final sung = secondsByDay[today] ?? 0;
-    if (!stop && sung == 0 && runningSince == null) return null;
-    return VoiceState(
+    final local = now.toLocal();
+    final weekAgo = voiceDay(DateTime(local.year, local.month, local.day - 6));
+    final yesterday = voiceDay(
+      DateTime(local.year, local.month, local.day - 1),
+    );
+    final days = {
+      for (final e in secondsByDay.entries)
+        if (e.value > 0 && e.key.compareTo(weekAgo) >= 0) e.key: e.value,
+    };
+    final edge = edgeOn == today || edgeOn == yesterday;
+    final wide = widenedAt;
+    final widened = wide != null && now.difference(wide) < kVoiceWidenEvery;
+    final kept = VoiceState(
       openAgainAt: stop ? until : null,
       runningSince: runningSince,
       runningStrict: runningStrict,
-      lastSungAt: lastSungAt,
-      blockSeconds: blockSeconds,
-      secondsByDay: {if (sung > 0) today: sung},
+      runningCounted: runningCounted,
+      lastSungAt: days.isEmpty ? null : lastSungAt,
+      blockSeconds: days.isEmpty ? 0 : blockSeconds,
+      secondsByDay: days,
+      leftOutOn: leftOutOn == today ? today : null,
+      leftOut: leftOutToday(now),
+      lowOn: lowOn == today ? today : null,
+      highOn: highOn == today ? today : null,
+      widenedAt: widened ? wide : null,
+      edgeOn: edge ? edgeOn : null,
+      edgeLesson: edge ? edgeLesson : null,
+      slidesOn: slidesOn == today ? today : null,
+      slides: slidesToday(now),
+      cracksOn: cracksOn == today ? today : null,
+      cracks: cracksOn == today ? cracks : const {},
     );
+    return kept.toJson().toString() == const VoiceState().toJson().toString()
+        ? null
+        : kept;
   }
 
   // Storage -----------------------------------------------------------------
 
   Map<String, Object?> toJson() => {
     'introVersion': ?introVersion,
+    'introReadAt': ?introReadAt?.toUtc().toIso8601String(),
     'adult': ?adult,
     'openAgainAt': ?openAgainAt?.toUtc().toIso8601String(),
     'easyOn': ?easyOn,
     'runningSince': ?runningSince?.toUtc().toIso8601String(),
     'runningStrict': runningStrict,
+    'runningCounted': runningCounted,
     'lastSungAt': ?lastSungAt?.toUtc().toIso8601String(),
     'blockSeconds': blockSeconds,
     'secondsByDay': secondsByDay,
@@ -249,6 +339,8 @@ final class VoiceState {
     'edgeLesson': ?edgeLesson,
     'slidesOn': ?slidesOn,
     'slides': slides,
+    'cracksOn': ?cracksOn,
+    'cracks': cracks,
   };
 
   /// Throws [FormatException] or [TypeError] on anything it does not know.
@@ -283,11 +375,13 @@ final class VoiceState {
     }
     return VoiceState(
       introVersion: j['introVersion'] as int?,
+      introReadAt: time('introReadAt'),
       adult: j['adult'] as bool?,
       openAgainAt: time('openAgainAt'),
       easyOn: day('easyOn'),
       runningSince: time('runningSince'),
       runningStrict: (j['runningStrict'] ?? false) as bool,
+      runningCounted: (j['runningCounted'] ?? false) as bool,
       lastSungAt: time('lastSungAt'),
       blockSeconds: count(j['blockSeconds']),
       secondsByDay: {
@@ -313,6 +407,14 @@ final class VoiceState {
       edgeLesson: j['edgeLesson'] as String?,
       slidesOn: day('slidesOn'),
       slides: count(j['slides']),
+      cracksOn: day('cracksOn'),
+      cracks: {
+        for (final e
+            in ((j['cracks'] ?? const <String, Object?>{})
+                    as Map<String, Object?>)
+                .entries)
+          e.key: count(e.value),
+      },
     );
   }
 }

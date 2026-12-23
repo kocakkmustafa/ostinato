@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -41,6 +42,32 @@ final _ready = VoiceState(
   highOn: '2026-12-11',
 );
 
+/// A fake microphone whose sound somebody else can take away.
+final class _Source implements AudioSource {
+  final _inner = FakeAudioSource();
+  final _status = StreamController<AudioSurfaceState>.broadcast();
+
+  void pushChunk(List<double> samples) => _inner.pushChunk(samples);
+  void cut() => _status.add(const AudioStopped());
+  set permissionGranted(bool v) => _inner.permissionGranted = v;
+  set route(AudioRoute v) => _inner.route = v;
+  set permissionPermanentlyDenied(bool v) =>
+      _inner.permissionPermanentlyDenied = v;
+
+  @override
+  Stream<AudioChunk> get chunks => _inner.chunks;
+  @override
+  Stream<AudioSurfaceState> get status => _status.stream;
+  @override
+  Future<void> start({required int sampleRate}) {
+    _inner.status.listen(_status.add);
+    return _inner.start(sampleRate: sampleRate);
+  }
+
+  @override
+  Future<void> stop() => _inner.stop();
+}
+
 /// One session on a fake microphone and a clock of its own.
 final class _Rig {
   _Rig(String id, {VoiceState? state}) : kept = state ?? _ready {
@@ -58,7 +85,7 @@ final class _Rig {
     );
   }
 
-  final source = FakeAudioSource();
+  final source = _Source();
   VoiceState kept;
   bool broken = false;
   bool? account;
@@ -170,7 +197,7 @@ void main() {
     });
 
     Future<void> refused(
-      void Function(FakeAudioSource source) prepare,
+      void Function(_Source source) prepare,
       VoicePhase phase,
     ) async {
       final r = _Rig('voc-s1-m02-03');
@@ -381,15 +408,131 @@ void main() {
       expect(s.canFaster, isFalse);
       for (var i = 0; i < 2; i++) {
         expect(await s.open(), isTrue);
+        await s.finish(whole: false);
+        await s.answer(VoiceFeeling.easy);
+        r.now = r.now.add(const Duration(minutes: 2));
+      }
+      expect(s.canFaster, isFalse, reason: 'stopped runs do not count');
+      s.withoutMic = true;
+      for (var i = 0; i < 2; i++) {
+        expect(await s.open(), isTrue);
+        r.now = r.now.add(Duration(seconds: s.length!.ceil()));
         await s.finish();
         await s.answer(VoiceFeeling.easy);
         r.now = r.now.add(const Duration(minutes: 2));
       }
       expect(s.canFaster, isTrue);
+      await s.undo();
+      await s.answer(VoiceFeeling.easy);
+      expect(s.canFaster, isTrue);
       final before = s.bpm;
       s.changeTempo(kVoiceFastStep);
       expect(s.bpm, before + 5);
       expect(s.canFaster, isFalse);
+      s.dispose();
+    });
+
+    test('the microphone goes away while singing: the time counts', () async {
+      final r = _Rig('voc-s1-m02-01');
+      final s = r.session;
+      await s.load();
+      await s.open();
+      s.beginRun();
+      await r.tracker.start(countIn: s.countIn, length: s.length);
+      await r.settle();
+      for (var i = 0; i < 40; i++) {
+        r.source.pushChunk(List.filled(4410, 0));
+        await r.settle();
+      }
+      expect(r.tracker.phase, VoicePhase.singing);
+      r.now = r.now.add(const Duration(seconds: 50));
+      r.source.cut();
+      await r.settle();
+      await r.settle();
+      expect(s.singing, isFalse);
+      expect(s.asking, isTrue);
+      expect(r.kept.secondsByDay[voiceDay(_noon)], 50);
+      s.dispose();
+    });
+
+    test('the marks of a line do not go on to the next one', () async {
+      final r = _Rig('voc-s2-m09-01');
+      final s = r.session;
+      await s.load();
+      await r.sing([(at: 0, midi: 55, seconds: .4)]);
+      expect(s.item, 1);
+      expect(s.result, isNull);
+      s.dispose();
+    });
+
+    test('a task without a line waits for pitch and range', () async {
+      for (final l in _voc.values) {
+        final task = VoiceTask.of(l);
+        if (task?.kind != VoiceTaskKind.free) continue;
+        if (l.id == 'voc-s1-m01-03' || l.id == 'voc-s1-m01-08') continue;
+        expect(task!.span != null || task.needsRange, isTrue, reason: l.id);
+      }
+      Future<bool> opens(String id, VoiceState state) async {
+        final r = _Rig(id, state: state);
+        await r.session.load();
+        final open = await r.session.open();
+        r.session.dispose();
+        return open;
+      }
+
+      final none = VoiceState(
+        introVersion: kVoiceIntroVersion,
+        adult: true,
+        easyOn: voiceDay(_noon),
+      );
+      final pitch = none.copyWith(speakingPitch: 55);
+      expect(await opens('voc-s1-m03-09', none), isFalse);
+      expect(await opens('voc-s1-m03-09', pitch), isTrue);
+      expect(await opens('voc-s1-test', pitch), isFalse);
+      expect(await opens('voc-s1-test', _ready), isTrue);
+      expect(await opens('voc-s4-m17-09', pitch), isFalse);
+      // 1 to 9 with three half steps at both ends does not fit 17 of them.
+      expect(await opens('voc-s4-test', _ready), isFalse);
+      final edges = _Rig(kVoiceSoftEdges, state: _ready.copyWith(high: 70));
+      await edges.session.load();
+      expect(edges.session.fit!.notes, [60, 53, 67, 53]);
+      edges.session.dispose();
+    });
+
+    test('cracks of a lesson are kept for the day', () async {
+      final r = _Rig(
+        'voc-s1-m02-01',
+        state: _ready.cracked('voc-s1-m02-01', 1, _noon),
+      );
+      final s = r.session;
+      await s.load();
+      await s.open();
+      expect(s.cracks, 1);
+      s.cracks = 2;
+      await s.finish();
+      expect(r.kept.cracksToday('voc-s1-m02-01', _noon), 2);
+      expect(r.kept.slidesToday(_noon), kVoiceSlidesPerDay);
+      s.dispose();
+    });
+
+    test('a "no" by mistake can be taken back', () async {
+      final r = _Rig(
+        kVoiceSpeakingPitch,
+        state: const VoiceState(introVersion: kVoiceIntroVersion),
+      );
+      final s = r.session;
+      await s.load();
+      await s.setAdult(false);
+      expect(s.gate.step, VoiceGateStep.underAge);
+      await s.undo();
+      expect(s.gate.step, VoiceGateStep.askAge);
+      await s.setAdult(true);
+      expect(s.canUndo, isFalse);
+      await s.answerDay(false);
+      expect(s.gate.step, VoiceGateStep.closed);
+      await s.undo();
+      expect(s.gate.step, VoiceGateStep.askDay);
+      expect(r.kept.openAgainAt, isNull);
       s.dispose();
     });
 

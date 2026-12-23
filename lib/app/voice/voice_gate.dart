@@ -77,9 +77,13 @@ VoiceGate voiceGate(
     );
   }
 
-  final last = s.lastSungAt;
+  final last = s.lastSungAt, read = s.introReadAt;
+  // Reading it again counts too, or it would never go away.
+  final latest = read != null && (last == null || read.isAfter(last))
+      ? read
+      : last;
   if ((s.introVersion ?? 0) < kVoiceIntroVersion ||
-      (last != null && now.difference(last) > kVoiceIntroRepeat)) {
+      (latest != null && now.difference(latest) > kVoiceIntroRepeat)) {
     return VoiceGate(VoiceGateStep.intro, doctorList: s.introVersion == null);
   }
 

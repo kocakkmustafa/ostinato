@@ -460,5 +460,74 @@ void main() {
       expect(s.openAgainAt!.toLocal(), voiceStopForToday(noon));
       expect(s.secondsByDay, {voiceDay(noon): 540});
     });
+
+    test('a reset keeps what is closed this week', () async {
+      final yesterday = voiceDay(noon.subtract(const Duration(days: 1)));
+      await store().update(
+        (_) => ready.copyWith(
+          adult: true,
+          secondsByDay: {'2026-01-01': 60, yesterday: 60},
+          leftOutOn: voiceDay(noon),
+          leftOut: {60},
+          edgeOn: yesterday,
+          edgeLesson: 'voc-s4-m15-02',
+          slidesOn: voiceDay(noon),
+          slides: 8,
+          cracksOn: voiceDay(noon),
+          cracks: {'voc-s1-m02-01': 1},
+          widenedAt: noon.subtract(const Duration(days: 2)),
+        ),
+      );
+      await store().reset();
+      final s = await store().load();
+      expect(s.secondsByDay, {yesterday: 60});
+      expect(s.leftOutToday(noon), {60});
+      expect(s.edgeOn, yesterday);
+      expect(s.slidesToday(noon), 8);
+      expect(s.cracksToday('voc-s1-m02-01', noon), 1);
+      expect(s.widenedAt, isNotNull);
+      expect(s.adult, isNull);
+      expect(s.high, isNull);
+    });
+  });
+
+  test('the first-time text goes away after it was read again', () {
+    final later = noon.add(const Duration(days: 40));
+    VoiceGateStep step(VoiceState s, DateTime now) => voiceGate(
+      s,
+      song,
+      now,
+      accountAdult: true,
+      stopSignalsPassed: true,
+    ).step;
+    final old = ready.copyWith(lastSungAt: noon);
+    expect(step(old, later), VoiceGateStep.intro);
+    final read = old.copyWith(introReadAt: later);
+    expect(step(read, later), VoiceGateStep.askDay);
+    expect(
+      step(read, later.add(const Duration(days: 31))),
+      VoiceGateStep.intro,
+    );
+  });
+
+  test('a clock that ran ahead leaves nothing in the future', () {
+    final ahead = noon.add(const Duration(days: 400));
+    final s = ready
+        .copyWith(lowOn: voiceDay(ahead), secondsByDay: {voiceDay(noon): 30})
+        .started(ahead, song)
+        .stopped(ahead.add(const Duration(minutes: 1)))
+        .felt(VoiceFeeling.sign, ahead)
+        .corrected(noon);
+    expect(s.lastSungAt, noon);
+    expect(s.openAgainAt, noon.add(kVoiceStopAfterSign));
+    expect(s.secondsByDay, {voiceDay(noon): 60});
+    expect(s.lowOn, voiceDay(noon));
+    // The next run is counted although the last one seemed to be later.
+    final next = s
+        .copyWith(lastSungAt: ahead)
+        .started(noon, song)
+        .stopped(noon.add(const Duration(minutes: 1)));
+    expect(next.secondsByDay, {voiceDay(noon): 120});
+    expect(next.stopped(noon.add(const Duration(minutes: 5))), same(next));
   });
 }

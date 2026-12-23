@@ -70,6 +70,17 @@ final class VoiceTask {
     return VoiceTask._(lesson, VoiceTaskKind.free, rules);
   }
 
+  /// What a task without a line of its own asks for at least, as degrees; null
+  /// for the free hums and the breathing, where no note is given.
+  PracticeScore? get span => switch (_spans[lesson.id]) {
+    final line? when kind == VoiceTaskKind.free => PracticeScore.parse(line),
+    _ => null,
+  };
+
+  /// These need both saved limits, however small [span] is.
+  bool get needsRange =>
+      kind == VoiceTaskKind.free && _needRange.contains(lesson.id);
+
   final V1Lesson lesson;
   final VoiceTaskKind kind;
   final VoiceTaskRules rules;
@@ -105,6 +116,40 @@ const Set<String> _slides = {
   'voc-s3-m11-02',
   'voc-s3-m11-03',
   'voc-s4-m15-02',
+};
+
+/// Where a lesson offers a smaller version ("or 1→6→1"), that one counts.
+const Map<String, String> _spans = {
+  'voc-s1-m03-09': '1-5',
+  'voc-s1-m04-03': '1',
+  'voc-s1-test': '1-6',
+  'voc-s2-m08-02': '1',
+  'voc-s2-m08-07': '1',
+  'voc-s2-test': '1-6',
+  'voc-s3-test': '1-6',
+  'voc-s4-m16-06': '1-3',
+  'voc-s4-m16-07': '1-6',
+  'voc-s4-m16-08': '1-5',
+  'voc-s4-m16-13': '1-5',
+  'voc-s4-m17-09': '7,-6',
+  'voc-s4-m19-18': '1-5',
+  'voc-s4-m19-19': '1-5',
+  'voc-s4-m19-20': '1-5',
+  'voc-s4-m19-21': '1-5',
+  'voc-s4-test': '1-9',
+};
+
+/// Level tests and whole pieces: more than the first window of question 13.
+const Set<String> _needRange = {
+  'voc-s1-test',
+  'voc-s2-test',
+  'voc-s3-test',
+  'voc-s4-test',
+  kVoiceSoftEdges,
+  'voc-s4-m19-18',
+  'voc-s4-m19-19',
+  'voc-s4-m19-20',
+  'voc-s4-m19-21',
 };
 
 /// Null when the line is not a run of degrees or of note values.

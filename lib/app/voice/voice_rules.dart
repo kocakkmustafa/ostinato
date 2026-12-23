@@ -98,6 +98,9 @@ const String kVoiceSpeakingPitch = 'voc-s1-m02-02';
 const String kVoiceMeasureFirst = 'voc-s1-m03-02';
 const String kVoiceMeasureAgain = 'voc-s4-m15-09';
 
+/// Soft notes three half steps inside both saved limits.
+const String kVoiceSoftEdges = 'voc-s4-m15-11';
+
 /// What the rules need to know about one lesson, from its id and codes.
 final class VoiceTaskRules {
   const VoiceTaskRules({

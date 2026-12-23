@@ -61,8 +61,11 @@ final class VoiceSession extends ChangeNotifier {
   /// "How did that feel?" is on the screen.
   bool asking = false;
   VoiceFeeling? feeling;
-  VoiceState? _beforeFeeling, _beforeOpen;
+  VoiceState? _beforeFeeling, _beforeOpen, _beforeNo;
   bool _sungHere = false;
+
+  /// The microphone reached the first beat of this task.
+  bool _heardStart = false;
   Timer? _limit;
 
   /// No microphone, or none wanted: nothing is measured.
@@ -73,12 +76,14 @@ final class VoiceSession extends ChangeNotifier {
   VoiceResult? result;
   final List<VoiceResult> _results = [];
   VoiceResult? total;
-  int _figures = 0, _easyRuns = 0;
+  int _figures = 0, _easyRuns = 0, _easyBefore = 0;
+  bool _wholeRun = false;
   DateTime? _restUntil;
   Timer? _rest;
 
   /// Counted sounds (hums, slides) and the hints of question 16.
   int counted = 0, cracks = 0;
+  int _cracksBefore = 0;
   int? saved;
   bool heardTooFew = false;
 
@@ -102,7 +107,9 @@ final class VoiceSession extends ChangeNotifier {
   Future<void> load() async {
     _adult = await accountAdult();
     // Kept as the same yes/no, so that a known younger age holds offline too.
-    await _write((s) => s.stopped(clock()).copyWith(adult: _adult));
+    await _write(
+      (s) => s.corrected(clock()).stopped(clock()).copyWith(adult: _adult),
+    );
   }
 
   Future<void> _write(VoiceState Function(VoiceState) change) async {
@@ -117,11 +124,20 @@ final class VoiceSession extends ChangeNotifier {
     _changed();
   }
 
-  Future<void> setAdult(bool yes) => _write((s) => s.copyWith(adult: yes));
-  Future<void> readIntro() =>
-      _write((s) => s.copyWith(introVersion: kVoiceIntroVersion));
-  Future<void> answerDay(bool easy) =>
-      _write((s) => s.answeredDay(clock(), easy: easy));
+  /// A "no" closes singing, so it can be taken back like the other answers.
+  Future<void> setAdult(bool yes) {
+    _beforeNo = yes ? null : state;
+    return _write((s) => s.copyWith(adult: yes));
+  }
+
+  Future<void> readIntro() => _write(
+    (s) => s.copyWith(introVersion: kVoiceIntroVersion, introReadAt: clock()),
+  );
+
+  Future<void> answerDay(bool easy) {
+    _beforeNo = easy ? null : state;
+    return _write((s) => s.answeredDay(clock(), easy: easy));
+  }
 
   // The line ----------------------------------------------------------------
 
@@ -146,6 +162,31 @@ final class VoiceSession extends ChangeNotifier {
       },
     );
   }
+
+  /// Whether and in which key the task fits this person (R4); null when it
+  /// gives no notes. A task without a line is held against its [VoiceTask.span].
+  VoicePlan? get fit {
+    if (score != null) return plan;
+    final s = state!;
+    if (task.needsRange && !s.hasRange) {
+      return const VoicePlan(kind: VoicePlanKind.waitForRange);
+    }
+    if (task.lesson.id == kVoiceSoftEdges) {
+      final low = s.low! + task.rules.margin,
+          high = s.high! - task.rules.margin;
+      return VoicePlan(
+        kind: low <= high ? VoicePlanKind.whole : VoicePlanKind.listenOnly,
+        notes: [(low + high) ~/ 2, low, high, low],
+      );
+    }
+    final span = task.span;
+    return span == null ? null : voicePlan(span, s, task.rules, bpm: bpm);
+  }
+
+  bool get _fits => switch (fit?.kind) {
+    null || VoicePlanKind.whole || VoicePlanKind.part => true,
+    _ => false,
+  };
 
   Set<int> get sungNotes =>
       plan?.sungNotes(isRhythm ? const {} : state!.leftOutToday(clock())) ??
@@ -177,10 +218,11 @@ final class VoiceSession extends ChangeNotifier {
   void nextItem() {
     if (item + 1 >= task.items.length) return;
     item++;
+    result = null;
     _changed();
   }
 
-  bool get canUndo => _beforeFeeling != null;
+  bool get canUndo => _beforeFeeling != null || _beforeNo != null;
 
   bool get resting => _restUntil?.isAfter(clock()) ?? false;
   bool get canSlower => !singing && bpm > 30;
@@ -192,7 +234,7 @@ final class VoiceSession extends ChangeNotifier {
   void changeTempo(int by) {
     if (by > 0 ? !canFaster : !canSlower) return;
     bpm += by;
-    _easyRuns = 0;
+    _easyRuns = _easyBefore = 0;
     result = null;
     _changed();
   }
@@ -213,6 +255,13 @@ final class VoiceSession extends ChangeNotifier {
     final line = score;
     final s = state;
     if (line == null) {
+      final notes = s == null ? null : fit?.notes;
+      if (notes != null && notes.isNotEmpty) {
+        return [
+          for (final (i, note) in notes.indexed)
+            (at: i * 1.8, midi: note.toDouble(), seconds: 1.5),
+        ];
+      }
       final base = s == null ? null : voiceDo(s, task.rules);
       return base == null
           ? const []
@@ -254,16 +303,18 @@ final class VoiceSession extends ChangeNotifier {
   Future<bool> open() async {
     if (singing) return true;
     final now = gate;
-    if (now.step != VoiceGateStep.open || resting) return false;
+    if (now.step != VoiceGateStep.open || resting || !_fits) return false;
     _left = now.left!;
-    counted = cracks = 0;
+    counted = 0;
+    cracks = _cracksBefore = state!.cracksToday(task.lesson.id, clock());
+    _heardStart = _wholeRun = false;
     saved = null;
     heardTooFew = false;
     result = total = null;
     item = 0;
     _results.clear();
     feeling = null;
-    _beforeFeeling = null;
+    _beforeFeeling = _beforeNo = null;
     _beforeOpen = state;
     await _write((s) => s.started(clock(), task.rules));
     singing = !unreadable;
@@ -286,7 +337,7 @@ final class VoiceSession extends ChangeNotifier {
     unawaited(finish(whole: false));
   }
 
-  /// The microphone did not open and nothing was sung: this was no task, so it
+  /// The microphone ended before the first beat: this was no task, so it
   /// takes no time and asks no question.
   Future<void> _takeBack() async {
     final before = _beforeOpen!;
@@ -327,13 +378,12 @@ final class VoiceSession extends ChangeNotifier {
       _judged = true;
       unawaited(_lineEnded());
     } else if (tracker.phase == VoicePhase.singing) {
+      _heardStart = true;
       _count();
     } else if (_failed && singing && _results.isEmpty) {
-      if (tracker.curve.isEmpty) {
-        unawaited(_takeBack());
-      } else {
-        unawaited(finish(whole: false));
-      }
+      // Losing the microphone also ends the tracker's curve, so the curve does
+      // not tell whether somebody has sung.
+      unawaited(_heardStart ? finish(whole: false) : _takeBack());
     }
     _changed();
   }
@@ -359,7 +409,9 @@ final class VoiceSession extends ChangeNotifier {
     _results.add(result!);
     final more = item + 1 < task.items.length;
     if (more && _timeLeft) {
+      // The marks of this line do not belong to the next one.
       item++;
+      result = null;
       _changed();
     } else {
       await finish(whole: !more);
@@ -389,7 +441,7 @@ final class VoiceSession extends ChangeNotifier {
             if (s.midi.reduce(math.max) - s.midi.reduce(math.min) >= 1) s,
         ];
         counted = sounds.length;
-        cracks = voiceCracks(curve);
+        cracks = _cracksBefore + voiceCracks(curve);
         final today = state!.slidesToday(clock());
         if (_silent(curve) &&
             (counted >= 4 ||
@@ -443,15 +495,19 @@ final class VoiceSession extends ChangeNotifier {
         for (var i = 0; i < n; i++) {
           next = next.slid(clock());
         }
+        if (cracks > 0) next = next.cracked(task.lesson.id, cracks, clock());
       case _:
         break;
     }
-    if (_results.isNotEmpty) {
+    if (_results.isNotEmpty && whole) {
       total = VoiceResult([
         for (final r in _results) ...r.notes,
       ], level: task.level);
-      if (!whole) result = null;
+    } else {
+      // A part of the task says nothing about its goal.
+      result = null;
     }
+    _wholeRun = whole && (withoutMic ? _tookItsTime : total?.enough ?? false);
     _figures += _repeats;
     if (task.rules.isFast && _figures + _repeats > kVoiceFastRuns) {
       _figures = 0;
@@ -467,6 +523,8 @@ final class VoiceSession extends ChangeNotifier {
             speakingPitch: kept.speakingPitch,
             slidesOn: kept.slidesOn,
             slides: kept.slides,
+            cracksOn: kept.cracksOn,
+            cracks: kept.cracks,
           )
           .stopped(clock()),
     );
@@ -475,6 +533,13 @@ final class VoiceSession extends ChangeNotifier {
     _finishing = false;
     _changed();
   }
+
+  /// Nothing is measured without the microphone, but a line that ended sooner
+  /// than it lasts was not sung.
+  bool get _tookItsTime =>
+      item + 1 >= task.items.length &&
+      clock().difference(state!.runningSince ?? clock()).inMilliseconds >=
+          (length ?? 0) * task.items.length * 1000;
 
   // The own pitch and range --------------------------------------------------
 
@@ -509,18 +574,23 @@ final class VoiceSession extends ChangeNotifier {
     _beforeFeeling = state;
     feeling = f;
     asking = false;
-    _easyRuns = f == VoiceFeeling.easy ? _easyRuns + 1 : 0;
+    _easyBefore = _easyRuns;
+    _easyRuns = f == VoiceFeeling.easy ? _easyRuns + (_wholeRun ? 1 : 0) : 0;
     await _write((s) => s.felt(f, clock(), note: note));
   }
 
   /// "A tap by mistake can be undone on the same screen."
   Future<void> undo() async {
+    if (_beforeNo case final before?) {
+      _beforeNo = null;
+      return _write((_) => before);
+    }
     final before = _beforeFeeling;
     if (before == null) return;
     _beforeFeeling = null;
     feeling = null;
     asking = true;
-    _easyRuns = math.max(0, _easyRuns - 1);
+    _easyRuns = _easyBefore;
     await _write((_) => before);
   }
 

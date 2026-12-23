@@ -12,6 +12,7 @@ class VoiceLine extends StatelessWidget {
   const VoiceLine({
     super.key,
     required this.label,
+    this.summary = '',
     required this.curve,
     required this.now,
     required this.running,
@@ -23,6 +24,9 @@ class VoiceLine extends StatelessWidget {
   });
 
   final String label;
+
+  /// The same in words, for a screen reader.
+  final String summary;
   final PracticeScore? score;
   final VoicePlan? plan;
   final Set<int> sung;
@@ -37,6 +41,7 @@ class VoiceLine extends StatelessWidget {
     final p = OstinatoPalette.of(context);
     return Semantics(
       label: label,
+      value: summary,
       child: SizedBox(
         height: 180,
         width: double.infinity,

@@ -107,10 +107,16 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     height: 1.4,
   );
 
-  Widget _p(String text, {Key? key, TextStyle? style}) => Padding(
-    padding: const EdgeInsets.only(top: OstinatoSpace.sm),
-    child: Text(text, key: key, style: style ?? _body),
-  );
+  /// [live]: it changes while the person sings or answers, so a screen reader
+  /// says it by itself.
+  Widget _p(String text, {Key? key, TextStyle? style, bool live = false}) =>
+      Padding(
+        padding: const EdgeInsets.only(top: OstinatoSpace.sm),
+        child: Semantics(
+          liveRegion: live,
+          child: Text(text, key: key, style: style ?? _body),
+        ),
+      );
 
   Widget _button(String key, String label, VoidCallback? onPressed) => Padding(
     padding: const EdgeInsets.only(top: OstinatoSpace.sm),
@@ -230,7 +236,9 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         _p(
           _t(VoiceCopy.underAge, {'v0': kVoiceMinimumAge}),
           key: const Key('voice-under-age'),
+          live: true,
         ),
+        if (_s.canUndo) _quiet('voice-undo', _t(VoiceCopy.undo), _s.undo),
         ..._without(),
       ],
       VoiceGateStep.intro => [
@@ -281,7 +289,10 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     _p(
       _t(VoiceCopy.closedUntil, {'v0': _when(gate.until!)}),
       key: const Key('voice-closed'),
+      live: true,
     ),
+    if (_s.feeling == null && _s.canUndo)
+      _quiet('voice-undo', _t(VoiceCopy.undo), _s.undo),
     _p(_t(VoiceCopy.restHow)),
     if (gate.step == VoiceGateStep.closed) ...[
       // Only a short rest is followed by one more try.
@@ -300,11 +311,16 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     return [
       if (_s.sungWell) ...[
         if (total != null && !total.enough)
-          _p(_t(VoiceCopy.notEnough), key: const Key('voice-result'))
+          _p(
+            _t(VoiceCopy.notEnough),
+            key: const Key('voice-result'),
+            live: true,
+          )
         else if (total != null) ...[
           _p(
             _t(VoiceCopy.matched, {'v0': total.matched, 'v1': total.judged}),
             key: const Key('voice-result'),
+            live: true,
           ),
           _p(_t(total.passed ? VoiceCopy.passed : VoiceCopy.again)),
         ],
@@ -350,7 +366,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         () => setState(() => _choosing = false),
       ),
     ] else ...[
-      _p(_t(VoiceCopy.askFeeling), key: const Key('voice-feeling')),
+      _p(_t(VoiceCopy.askFeeling), key: const Key('voice-feeling'), live: true),
       for (final (feeling, copy) in const [
         (VoiceFeeling.easy, VoiceCopy.feltEasy),
         (VoiceFeeling.oneNote, VoiceCopy.feltOneNote),
@@ -397,7 +413,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
 
   List<Widget> _start() {
     final plan = _s.plan;
-    switch (plan?.kind) {
+    switch (_s.fit?.kind) {
       case VoicePlanKind.waitForPitch:
         return [_p(_t(VoiceCopy.needsPitch), key: const Key('voice-first'))];
       case VoicePlanKind.waitForRange:
@@ -462,7 +478,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         _task.kind == VoiceTaskKind.speaking;
     return [
       if (failure != null) ...[
-        _p(_t(failure), key: const Key('voice-no-mic')),
+        _p(_t(failure), key: const Key('voice-no-mic'), live: true),
         if (phase == VoicePhase.permissionDeniedPermanent)
           TextButton(
             onPressed: openAppSettings,
@@ -592,11 +608,25 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     ];
   }
 
+  /// The notes to sing; after the run, how many of them matched.
+  String _lineInWords() {
+    final result = _s.result, plan = _s.plan;
+    if (result != null && !_s.singing && !_s.asking) {
+      return _t(VoiceCopy.matched, {'v0': result.matched, 'v1': result.judged});
+    }
+    if (plan == null || _s.isRhythm) return '';
+    return [
+      for (final i in _s.sungNotes.toList()..sort())
+        midiNoteName(plan.notes[i]),
+    ].join(', ');
+  }
+
   Widget _line() => Padding(
     padding: const EdgeInsets.only(top: OstinatoSpace.md),
     child: VoiceLine(
       key: const Key('voice-line'),
       label: _t(VoiceCopy.lineLabel),
+      summary: _lineInWords(),
       score: _s.score,
       plan: _s.plan,
       sung: _s.sungNotes,
@@ -635,15 +665,18 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         _p(
           _t(VoiceCopy.countOf, {'v0': _s.item + 1, 'v1': _task.items.length}),
           key: const Key('voice-item'),
+          live: true,
         ),
       if (_s.score != null || !_s.withoutMic) _line(),
-      if (active && hint != null) _p(_t(hint), key: const Key('voice-hint')),
+      if (active && hint != null)
+        _p(_t(hint), key: const Key('voice-hint'), live: true),
       if (counts != null && !_s.withoutMic) ...[
         _p(
           _t(VoiceCopy.countOf, {'v0': _s.counted, 'v1': counts}),
           key: const Key('voice-count'),
+          live: true,
         ),
-        if (_s.cracks == 1) _p(_t(VoiceCopy.crackHint)),
+        if (_s.cracks == 1) _p(_t(VoiceCopy.crackHint), live: true),
       ],
       _button(
         'voice-stop',
