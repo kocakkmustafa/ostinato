@@ -20,7 +20,9 @@ import 'package:ostinato/app/ownership_guarded_account_client.dart';
 import 'package:ostinato/app/parental_consent/age_rules.dart';
 import 'package:ostinato/app/parental_consent/consent_token_store.dart';
 import 'package:ostinato/app/parental_consent/parental_consent_page.dart';
+import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/under_thirteen_store.dart';
+import 'package:ostinato/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show AuthClientOptions, SupabaseClient;
 
@@ -707,15 +709,56 @@ void main() {
     });
   });
 
+  testWidgets('never over the welcome pages', (tester) async {
+    final userId = ValueNotifier<String?>('u1');
+    addTearDown(userId.dispose);
+    await tester.pumpWidget(
+      OstinatoApp(
+        store: InMemoryOnboardingStore(),
+        accountConnection: AccountConnection(
+          userId: userId,
+          pageBuilder: (_) => const SizedBox(),
+          ageQuestion: AgeQuestion(
+            missing: () async => true,
+            pageBuilder: (_) => const Scaffold(body: Text('AGE_QUESTION')),
+          ),
+        ),
+      ),
+    );
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('AGE_QUESTION'), findsNothing);
+  });
+
   test('the app start reads the kept answer and binds it', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
     final root = Directory.systemTemp.createTempSync('o2_057_start_');
     addTearDown(() => root.deleteSync(recursive: true));
+    final file = File('${root.path}/ostinato.under_thirteen.v1.json');
+    final tokens = ConsentTokenStore(directory: root);
     await UnderThirteenStore(directory: root).note(DateTime(2026, 12));
-    for (final kept in [true, false]) {
-      if (!kept) {
-        File('${root.path}/ostinato.under_thirteen.v1.json').deleteSync();
+    for (final (trace, kept) in [
+      ('note', true),
+      // The note could not be written before the restart; the parent path had
+      // begun. Closed although its switch is off, and written now.
+      ('wait token', true),
+      // The approval has ended the token since.
+      ('note of the second start', true),
+      ('nothing', false),
+    ]) {
+      if (trace == 'wait token') {
+        file.deleteSync();
+        await tokens.readOrCreate();
       }
+      if (trace == 'note of the second start') {
+        expect(file.readAsStringSync(), '{"schemaVersion":1}');
+        await tokens.clear();
+      }
+      if (trace == 'nothing') file.deleteSync();
       final client = SupabaseClient(
         'https://motion.example.invalid',
         'public-test-key',
@@ -738,7 +781,7 @@ void main() {
             ),
       );
       final page = connection.pageBuilder(_NoContext()) as dynamic;
-      expect((page.child as MotionAccountPage).ageBlocked, kept);
+      expect((page.child as MotionAccountPage).ageBlocked, kept, reason: trace);
       connection.disposeBinding!();
       await client.dispose();
     }

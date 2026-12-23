@@ -54,14 +54,30 @@ final class UnderThirteenStore {
     }
   }
 
-  Future<void> note(DateTime day) async {
+  /// [read], and the wait token of the parent path as a second trace: a note
+  /// that could not be written is written now, without a month, because the
+  /// token ends with an approval. The switch of the parent path does not count.
+  Future<UnderThirteenAnswer> readWith(Future<bool> Function() started) async {
+    final kept = await read();
+    if (kept.given) return kept;
+    try {
+      if (!await started()) return kept;
+      await note(null);
+    } on Object {
+      // Unreadable is closed; a full disk is tried again at the next start.
+    }
+    return const UnderThirteenAnswer();
+  }
+
+  /// [day] is null when the month of the answer is not known any more.
+  Future<void> note(DateTime? day) async {
     final file = await _file();
     await file.parent.create(recursive: true);
     final pending = File('${file.path}.tmp');
     await pending.writeAsString(
       jsonEncode({
         'schemaVersion': 1,
-        'answeredIn': day.toIso8601String().substring(0, 7),
+        if (day != null) 'answeredIn': day.toIso8601String().substring(0, 7),
       }),
       flush: true,
     );

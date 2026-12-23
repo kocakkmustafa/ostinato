@@ -65,6 +65,7 @@ class PracticeLoopScreen extends StatefulWidget {
     this.listenController,
     this.tuningCardSeen = false,
     this.onStarted,
+    this.onStarting,
     this.onPreviewChanged,
     this.beforeStart,
     this.onRunRecorded,
@@ -90,6 +91,10 @@ class PracticeLoopScreen extends StatefulWidget {
 
   /// OST-UX-05b2: called when Play is tapped (the stage remembers it).
   final VoidCallback? onStarted;
+
+  /// O2-057: a start is under way (true) until it runs or was given up
+  /// (false): the paid check and the microphone permission included.
+  final ValueChanged<bool>? onStarting;
 
   /// OST-UX-05g3, O2-064: the 3 s preview or the camera mirror began (true)
   /// or is over (false). null = main behaviour (the stage locks on it).
@@ -364,7 +369,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       return;
     }
     if (_starting) return; // a second tap while the guard is being asked
+    final report = widget.onStarting;
     setState(() => _starting = true);
+    report?.call(true);
     unawaited(() async {
       var ok = false;
       try {
@@ -373,6 +380,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         ok = false;
       }
       _starting = false;
+      report?.call(false);
       if (!mounted) return;
       setState(() {});
       if (ok) _beginOrPreview();
@@ -403,7 +411,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
 
   void _begin() {
     if (_beginning) return;
+    final report = widget.onStarting;
     setState(() => _beginning = true);
+    report?.call(true);
     _ranOnce = true;
     widget.onStarted?.call();
     unawaited(() async {
@@ -418,6 +428,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
         );
       } finally {
         _settle(() => _beginning = false);
+        report?.call(false);
       }
     }());
   }

@@ -256,6 +256,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   bool _previewLock = false;
   bool get _busy => _playing || _previewLock;
 
+  /// O2-057: Play was tapped and the run is not there yet.
+  final _startUnderWay = ValueNotifier<bool>(false);
+
   void _onPreview(bool v) {
     if (!mounted || v == _previewLock) return;
     _budget.playing = v || _playing;
@@ -726,6 +729,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     _closeFocus.dispose();
     _pc?.removeListener(_onRun);
     _listen.dispose();
+    _startUnderWay.dispose();
     _ownBudget.dispose();
     super.dispose();
   }
@@ -1129,8 +1133,16 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       child: Scaffold(
         key: const Key('stage-home'),
         backgroundColor: palette.surface,
-        body: AgeQuestionHost(
-          idle: !_layers.isOpen && !_busy,
+        body: ListenableBuilder(
+          listenable: Listenable.merge([_startUnderWay, _listen]),
+          builder: (context, child) => AgeQuestionHost(
+            idle:
+                !_layers.isOpen &&
+                !_busy &&
+                !_startUnderWay.value &&
+                !_listen.busy,
+            child: child!,
+          ),
           child: SafeArea(
             child: FutureBuilder<_StageLoad?>(
               future: _data,
@@ -1365,6 +1377,9 @@ class _StageHomeScreenState extends State<StageHomeScreen>
                           listeningOff: _micOff,
                           tuningCardSeen: _tuningSeen,
                           onStarted: () => _tuningSeen = true,
+                          onStarting: (v) {
+                            if (mounted) _startUnderWay.value = v;
+                          },
                           onPreviewChanged: _onPreview,
                           onRunRecorded: _afterRun,
                           onSessionFinished: _onSessionFinished,

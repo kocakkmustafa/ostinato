@@ -117,7 +117,9 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   await settleDeviceRestriction(supportRoot);
   final ageBlocked = await ageGate.read();
   final underThirteenStore = UnderThirteenStore(directory: supportRoot);
-  final underThirteen = await underThirteenStore.read();
+  final underThirteen = await underThirteenStore.readWith(
+    consentTokens.started,
+  );
   // DEN-KT-03 (OST-083): Ostinato opts into Core's membership cache. The last
   // server-verified answer lives in a file on the device (answer only, no
   // token or receipt) so paid content can open at once and offline for seven
