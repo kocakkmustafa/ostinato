@@ -89,7 +89,8 @@ const List<String> longestLanguages = <String>[
 /// drawn as the "missing" box; measured over 2,139 texts that is 1.19 times as
 /// wide as a real Hindi font (median), so it does not hide an overflow.
 /// Four texts of voice lessons in the scale test are English in every one of
-/// these languages but Turkish: the lessons are not translated yet.
+/// these languages but Turkish: the voice translations (`<tag>.voc.json`) are
+/// not packaged in this version.
 const List<String> otherLanguages = <String>[
   'tr',
   'ja',
