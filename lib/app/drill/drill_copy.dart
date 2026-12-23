@@ -509,6 +509,8 @@ abstract final class DrillCopy {
     'String {v0}: fret {v1}',
     '{v0}. tel: {v1}. perde',
   );
+  /// The ordering drill is one task, not a number of questions.
+  static const UiCopy startOne = ('Start the drill', 'Alıştırmayı başlat');
   static const UiCopy partPassed = (
     'Passed. These questions are only one part of this lesson, so they do not finish it.',
     'Geçtin. Bu sorular dersin yalnız bir bölümü; dersi tek başına bitirmez.',
@@ -703,5 +705,6 @@ abstract final class DrillCopy {
     shapeMuted,
     shapeFret,
     partPassed,
+    startOne,
   ];
 }

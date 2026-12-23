@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1344312341;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -784869518;
 
 // Section: executor
 
@@ -79,7 +79,7 @@ fn wire__crate__api__delete_progress_impl(
         },
     )
 }
-fn wire__crate__api__drill__lesson_drill_impl(
+fn wire__crate__api__lesson_drill_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
     data_len_: i32,
@@ -107,9 +107,8 @@ fn wire__crate__api__drill__lesson_drill_impl(
             let api_seed = <i64>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, String>((move || {
-                let output_ok = crate::api::drill::lesson_drill(
-                    api_set, api_pool, api_keys, api_count, api_seed,
-                )?;
+                let output_ok =
+                    crate::api::lesson_drill(api_set, api_pool, api_keys, api_count, api_seed)?;
                 std::result::Result::Ok(output_ok)
             })())
         },
@@ -253,14 +252,14 @@ impl SseDecode for i64 {
     }
 }
 
-impl SseDecode for crate::api::drill::LessonDrillQuestion {
+impl SseDecode for crate::api::LessonDrillQuestion {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_kind = <String>::sse_decode(deserializer);
         let mut var_values = <Vec<String>>::sse_decode(deserializer);
         let mut var_options = <Vec<String>>::sse_decode(deserializer);
         let mut var_answer = <i64>::sse_decode(deserializer);
-        return crate::api::drill::LessonDrillQuestion {
+        return crate::api::LessonDrillQuestion {
             kind: var_kind,
             values: var_values,
             options: var_options,
@@ -281,15 +280,13 @@ impl SseDecode for Vec<String> {
     }
 }
 
-impl SseDecode for Vec<crate::api::drill::LessonDrillQuestion> {
+impl SseDecode for Vec<crate::api::LessonDrillQuestion> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut len_ = <i32>::sse_decode(deserializer);
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
-            ans_.push(<crate::api::drill::LessonDrillQuestion>::sse_decode(
-                deserializer,
-            ));
+            ans_.push(<crate::api::LessonDrillQuestion>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -647,7 +644,7 @@ fn pde_ffi_dispatcher_sync_impl(
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
         1 => wire__crate__api__delete_progress_impl(ptr, rust_vec_len, data_len),
-        2 => wire__crate__api__drill__lesson_drill_impl(ptr, rust_vec_len, data_len),
+        2 => wire__crate__api__lesson_drill_impl(ptr, rust_vec_len, data_len),
         3 => wire__crate__api__merge_progress_impl(ptr, rust_vec_len, data_len),
         4 => wire__crate__api__restart_progress_impl(ptr, rust_vec_len, data_len),
         5 => wire__crate__api__srs_schedule_impl(ptr, rust_vec_len, data_len),
@@ -658,7 +655,7 @@ fn pde_ffi_dispatcher_sync_impl(
 // Section: rust2dart
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::drill::LessonDrillQuestion {
+impl flutter_rust_bridge::IntoDart for crate::api::LessonDrillQuestion {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.kind.into_into_dart().into_dart(),
@@ -670,13 +667,13 @@ impl flutter_rust_bridge::IntoDart for crate::api::drill::LessonDrillQuestion {
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::drill::LessonDrillQuestion
+    for crate::api::LessonDrillQuestion
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<crate::api::drill::LessonDrillQuestion>
-    for crate::api::drill::LessonDrillQuestion
+impl flutter_rust_bridge::IntoIntoDart<crate::api::LessonDrillQuestion>
+    for crate::api::LessonDrillQuestion
 {
-    fn into_into_dart(self) -> crate::api::drill::LessonDrillQuestion {
+    fn into_into_dart(self) -> crate::api::LessonDrillQuestion {
         self
     }
 }
@@ -935,7 +932,7 @@ impl SseEncode for i64 {
     }
 }
 
-impl SseEncode for crate::api::drill::LessonDrillQuestion {
+impl SseEncode for crate::api::LessonDrillQuestion {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.kind, serializer);
@@ -955,12 +952,12 @@ impl SseEncode for Vec<String> {
     }
 }
 
-impl SseEncode for Vec<crate::api::drill::LessonDrillQuestion> {
+impl SseEncode for Vec<crate::api::LessonDrillQuestion> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
-            <crate::api::drill::LessonDrillQuestion>::sse_encode(item, serializer);
+            <crate::api::LessonDrillQuestion>::sse_encode(item, serializer);
         }
     }
 }

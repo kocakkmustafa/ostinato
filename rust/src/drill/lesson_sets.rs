@@ -41,7 +41,7 @@ pub fn lesson_questions(
         "roman_triads" => triad_quality_roman(seed, count, keys, pool),
         "guitar_parts_strings" => guitar_parts_strings(seed, count, pool, keys),
         "ordering" => ordering(seed, count, pool),
-        "open_string_by_ear" => Ok(open_string_by_ear(seed, count)),
+        "open_string_by_ear" => open_string_by_ear(seed, count),
         "chart_symbols" => chart_symbols(seed, count, pool),
         other => Err(DrillError::UnknownValue(other.to_string())),
     }
@@ -65,7 +65,7 @@ fn guitar_parts_strings(
         .enumerate()
         .map(|(i, note)| (vec![(strings.len() - i).to_string()], note.clone()))
         .collect();
-    let mut out: Vec<Question> = draw(&mut rng, count - by_string, &part_rows)
+    let mut out: Vec<Question> = draw(&mut rng, count - by_string, &part_rows)?
         .into_iter()
         .map(|(values, answer)| Question {
             kind: "guitar_part",
@@ -74,7 +74,7 @@ fn guitar_parts_strings(
             answer,
         })
         .collect();
-    for (values, answer) in draw(&mut rng, by_string, &string_rows) {
+    for (values, answer) in draw(&mut rng, by_string, &string_rows)? {
         out.push(Question {
             kind: "string_note",
             values,
@@ -95,7 +95,12 @@ fn ordering(seed: u64, count: usize, items: &[&str]) -> Result<Vec<Question>, Dr
     }
     let mut rng = SplitMix64::new(seed);
     let mut options = values.clone();
-    rng.shuffle(&mut options);
+    for _ in 0..8 {
+        rng.shuffle(&mut options);
+        if options != values {
+            break;
+        }
+    }
     if options == values {
         options.rotate_left(1);
     }
@@ -109,7 +114,7 @@ fn ordering(seed: u64, count: usize, items: &[&str]) -> Result<Vec<Question>, Dr
 }
 
 /// `values` çalınan sesin MIDI numarası; seçenekler 6. telden 1. tele.
-fn open_string_by_ear(seed: u64, count: usize) -> Vec<Question> {
+fn open_string_by_ear(seed: u64, count: usize) -> Result<Vec<Question>, DrillError> {
     let options: Vec<String> = (1..=OPEN_STRINGS.len())
         .rev()
         .map(|n| n.to_string())
@@ -119,7 +124,7 @@ fn open_string_by_ear(seed: u64, count: usize) -> Vec<Question> {
         .zip(&options)
         .map(|(midi, number)| (vec![(*midi).to_string()], number.clone()))
         .collect();
-    draw(&mut SplitMix64::new(seed), count, &rows)
+    Ok(draw(&mut SplitMix64::new(seed), count, &rows)?
         .into_iter()
         .map(|(values, answer)| Question {
             kind: "open_string",
@@ -127,7 +132,7 @@ fn open_string_by_ear(seed: u64, count: usize) -> Vec<Question> {
             options: options.clone(),
             answer,
         })
-        .collect()
+        .collect())
 }
 
 /// Çizelgede vurgulanan işaretin adı.
@@ -135,7 +140,7 @@ fn chart_symbols(seed: u64, count: usize, signs: &[&str]) -> Result<Vec<Question
     let signs = checked("set", signs)?;
     let mut rng = SplitMix64::new(seed);
     let rows: Vec<Row> = signs.iter().map(|s| (vec![s.clone()], s.clone())).collect();
-    Ok(draw(&mut rng, count, &rows)
+    Ok(draw(&mut rng, count, &rows)?
         .into_iter()
         .map(|(values, answer)| Question {
             kind: "chart_symbol",
@@ -230,17 +235,49 @@ mod tests {
         }
     }
 
-    /// Hep aynı cevabı ya da hep aynı sıradaki seçeneği vermek geçirmez.
+    /// Sorulara bakmadan, hep aynı cevabı ya da iki ya da üç cevabı sırayla
+    /// vermek geçirmez. Kalıplar burada tek tek denenir, `best_pattern` değil.
     #[test]
-    fn one_answer_for_everything_never_passes() {
+    fn answers_in_a_fixed_pattern_never_pass() {
         for l in LESSONS.iter().filter(|l| l.0 != "ordering") {
             for seed in 0..500 {
-                let mut same: HashMap<String, usize> = HashMap::new();
-                for q in ask(l, seed) {
-                    *same.entry(q.answer).or_default() += 1;
+                let answers: Vec<String> = ask(l, seed).into_iter().map(|q| q.answer).collect();
+                let known: HashSet<&String> = answers.iter().collect();
+                for a in &known {
+                    for b in &known {
+                        for c in &known {
+                            for pattern in [vec![a, b], vec![a, b, c]] {
+                                let hit = answers
+                                    .iter()
+                                    .zip(pattern.iter().cycle())
+                                    .filter(|(x, y)| x == **y)
+                                    .count();
+                                assert!(hit < l.4, "{} {seed}: {answers:?}", l.0);
+                            }
+                        }
+                    }
                 }
-                assert!(same.values().all(|n| *n < l.4), "{} {seed}: {same:?}", l.0);
             }
+        }
+    }
+
+    /// Her cevap sorulur; hiçbiri ötekilerin iki katından sık değildir
+    /// (üçlülerde minörün iki derecesi, eksiğin bir derecesi vardır).
+    #[test]
+    fn every_answer_gets_its_turn() {
+        for (l, kinds) in LESSONS.iter().zip([3, 2, 13, 0, 6, 5]) {
+            if l.0 == "ordering" {
+                continue;
+            }
+            let mut seen: HashMap<(&str, String), usize> = HashMap::new();
+            for seed in 0..2000 {
+                for q in ask(l, seed) {
+                    *seen.entry((q.kind, q.answer)).or_default() += 1;
+                }
+            }
+            assert_eq!(seen.len(), kinds, "{}", l.0);
+            let (least, most) = (seen.values().min(), seen.values().max());
+            assert!(most.unwrap() <= &(least.unwrap() * 2), "{seen:?}");
         }
     }
 
@@ -289,7 +326,8 @@ mod tests {
         for seed in 0..200 {
             for q in ask(&LESSONS[4], seed) {
                 let number: usize = q.answer.parse().unwrap();
-                assert_eq!(q.values, [OPEN_STRINGS[6 - number]]);
+                let midi = ["64", "59", "55", "50", "45", "40"][number - 1];
+                assert_eq!(q.values, [midi]);
                 assert_eq!(q.options, ["6", "5", "4", "3", "2", "1"]);
                 heard.insert(number);
             }
@@ -329,6 +367,15 @@ mod tests {
         );
         assert_eq!(
             e("chart_symbols", &["repeat_end"], &[], 4),
+            Err(DrillError::TooFewOptions)
+        );
+        // Hep aynı ya da hep dönüşümlü cevap isteyen havuz sorulmaz.
+        assert_eq!(
+            e("roman_triads", &["ii", "iii"], &["C", "G"], 8),
+            Err(DrillError::TooFewOptions)
+        );
+        assert_eq!(
+            e("open_chord_names", &["Em", "D"], &[], 8),
             Err(DrillError::TooFewOptions)
         );
         assert_eq!(

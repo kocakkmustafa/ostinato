@@ -26,7 +26,7 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_course_copy.dart';
 import 'package:ostinato/app/practice/loop/v1_lesson_reader_screen.dart';
-import 'package:ostinato/src/rust/api/drill.dart';
+import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 
 import 'support/localized_widget_ready.dart';
@@ -169,6 +169,15 @@ void main() {
       }
     });
 
+    test('the triad lesson names the answers it can ask for', () {
+      final drill = _drill(_triads);
+      expect({
+        for (var seed = 0; seed < 30; seed++)
+          for (final q in RustDrills.shared.questions(drill, seed: seed)!)
+            q.expected,
+      }, (drill.params['qualities']! as List).toSet());
+    });
+
     test('what is shown and what is expected fit together', () {
       const shapes = {'Em': '022000', 'Am': 'x02210', 'D': 'xx0232'};
       for (final id in _six) {
@@ -239,6 +248,11 @@ void main() {
         V1Drill('diagram_match', 8, params(_parts)..['parts'] = ['nut', 'cap']),
         V1Drill('diagram_match', 8, params(_parts)..['strings'] = ['E', 'A']),
         V1Drill('diagram_match', 8, params(_parts)..['parts'] = ['nut', 'nut']),
+        V1Drill(
+          'diagram_match',
+          8,
+          params(_parts)..['strings'] = ['E4', 'B3', 'G3', 'D3', 'A2', 'E2'],
+        ),
         V1Drill('ordering', 4, params(_care)),
         V1Drill('ordering', 2, params(_care)..['items'] = ['case', 'x']),
         V1Drill('symbol_match', 4, params(_chart)..['set'] = ['coda', 'segno']),
@@ -609,6 +623,20 @@ void main() {
     for (final id in _six) {
       testWidgets('$id: opens, and records what it may', (tester) async {
         final checks = await read(tester, id);
+        expect(
+          find.descendant(
+            of: find.byKey(const Key('v1-reader-drill')),
+            matching: find.text(
+              id == _care
+                  ? DrillCopy.startOne.$1
+                  : DrillCopy.start.$1.replaceAll(
+                      '{v0}',
+                      '${_drill(id).count}',
+                    ),
+            ),
+          ),
+          findsOneWidget,
+        );
         await _tap(tester, 'v1-reader-drill');
         while (!_session(tester).finished) {
           await _answer(tester, right: true);
@@ -616,7 +644,7 @@ void main() {
         }
         await _tap(tester, 'drill-back');
         if (id == _ear) {
-          // One part of the test: the test stays held, nothing is saved.
+          // One part of the test: the test stays held, no check is saved.
           expect(checks.checks, isEmpty);
           expect(find.text(V1CourseCopy.bannerHeld.$1), findsOneWidget);
         } else {
@@ -662,15 +690,35 @@ void main() {
       practiceHost(DrillScreen(drill: _drill(_chords), title: 't', seed: 1)),
     );
     await tester.pumpAndSettle();
-    expect(_text(tester, 'drill-unavailable'), V1CourseCopy.taskDrillClosed.$1);
+    expect(_text(tester, 'drill-unavailable'), V1CourseCopy.bannerDrill.$1);
     expect(RustDrills.shared.questions(_drill(_chords), seed: 1), isNull);
   });
 
-  test('an error from Rust closes the drills instead of throwing', () {
+  test('a drill Rust refuses is closed alone, without throwing', () {
     // 65 questions are more than Rust makes.
     final drill = V1Drill('diagram_match', 65, _drill(_chords).params);
-    expect(RustDrills.shared.ready, isTrue);
+    expect(RustDrills.shared.closes(drill), isFalse);
     expect(RustDrills.shared.questions(drill, seed: 1), isNull);
-    expect((RustDrills.shared.ready, RustDrills.shared.down), (false, true));
+    expect(RustDrills.shared.closes(drill), isTrue);
+    expect(RustDrills.shared.down, isFalse);
+    for (final id in _six) {
+      expect(RustDrills.shared.closes(_drill(id)), isFalse, reason: id);
+      expect(RustDrills.shared.questions(_drill(id), seed: 1), isNotNull);
+    }
+  });
+
+  test('a bridge that did not load is tried again', () async {
+    var tries = 0;
+    final drills = RustDrills(
+      loader: () async {
+        if (++tries == 1) throw StateError('not yet');
+      },
+    );
+    expect(await drills.load(), isFalse);
+    expect(drills.closes(_drill(_chords)), isTrue);
+    expect(await drills.load(), isTrue);
+    expect(await drills.load(), isTrue);
+    expect((tries, drills.down), (2, false));
+    expect(drills.closes(_drill(_chords)), isFalse);
   });
 }

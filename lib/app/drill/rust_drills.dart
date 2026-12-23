@@ -3,7 +3,7 @@
 // producer in Dart: when the bridge does not load or answers with an error,
 // the lesson goes back to its closed state (read it, check yourself).
 import 'package:flutter/foundation.dart';
-import 'package:ostinato/src/rust/api/drill.dart';
+import 'package:ostinato/src/rust/api.dart';
 import 'package:ostinato/src/rust/frb_generated.dart';
 
 import '../curriculum/v1_lesson.dart';
@@ -58,8 +58,12 @@ _Request? _requestOf(V1Drill drill) {
       return (set: 'open_chord_names', pool: chords, keys: const []);
     case ('diagram_match', 'guitar_parts_strings', 'guitar'):
       final parts = _names(p['parts'], guitarFigureParts.contains);
+      // String 6 to string 1 in standard tuning, or the answers are untrue.
       final strings = _names(p['strings'], RegExp(r'^[A-G][#b]?\d$').hasMatch);
-      if (parts == null || strings == null) return null;
+      if (parts == null || strings == null || strings.length != 6) return null;
+      for (var i = 0; i < 6; i++) {
+        if (noteMidi(strings[i]) != standardTuningMidi[6 - i]) return null;
+      }
       return (set: 'guitar_parts_strings', pool: parts, keys: strings);
     case ('diagram_match', 'open_string_by_ear', 'guitar'):
       return (set: 'open_string_by_ear', pool: const [], keys: const []);
@@ -111,12 +115,20 @@ final class RustDrills {
   Future<bool>? _loading;
   bool _loaded = false;
   bool _down = false;
+  final Set<V1Drill> _refused = {};
 
   /// The questions can be asked now, without waiting.
-  bool get ready => _loaded && !_down;
+  bool get ready => _loaded;
 
-  /// The bridge did not load or gave no questions.
+  /// The bridge did not load. The next [load] tries again.
   bool get down => _down;
+
+  /// [drill] comes from Rust and cannot be asked: its lesson is closed. One
+  /// refused drill does not close the others.
+  bool closes(V1Drill? drill) =>
+      drill != null &&
+      isRustDrill(drill) &&
+      (_down || _refused.contains(drill));
 
   /// `RustLib` is process-global and refuses a second `init`.
   static Future<void> _defaultLoader() async {
@@ -131,13 +143,15 @@ final class RustDrills {
     try {
       await _loader();
       _loaded = true;
+      _down = false;
     } on Object {
       _down = true;
+      _loading = null;
     }
     return ready;
   }
 
-  /// A new set, or null when Rust cannot give one ([down] is then true).
+  /// A new set, or null when Rust cannot give one ([closes] is then true).
   List<DrillQuestion>? questions(V1Drill drill, {required int seed}) {
     final request = _requestOf(drill);
     if (request == null) throw UnsupportedError('Not a Rust drill');
@@ -152,7 +166,7 @@ final class RustDrills {
       );
       return [for (final q in asked) drillQuestionOf(q)];
     } on Object {
-      _down = true;
+      _refused.add(drill);
       return null;
     }
   }

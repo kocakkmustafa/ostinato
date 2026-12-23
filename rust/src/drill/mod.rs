@@ -81,10 +81,48 @@ where
 /// Sorulabilecek bir satır: gösterilen değerler ve cevabı.
 pub(crate) type Row = (Vec<String>, String);
 
-/// `rows`tan `count` satır. Satır yetiyorsa hiçbiri iki kez sorulmaz, art arda
-/// aynısı gelmez; aynı cevap en çok yarıdan bir fazla kez çıkar, böylece hep
-/// aynı cevabı vermek geçirmez (yol haritası, YENİ-54).
-pub(crate) fn draw(rng: &mut SplitMix64, count: usize, rows: &[Row]) -> Vec<Row> {
+/// Sorulara bakmadan verilen düzenli cevaplar (hep aynı; iki ya da üç cevap
+/// dönüşümlü) en iyi durumda kaç soruyu tutturur?
+pub(crate) fn best_pattern(answers: &[&str]) -> usize {
+    (1..=3)
+        .map(|period| {
+            (0..period)
+                .map(|start| {
+                    let slot = || answers.iter().skip(start).step_by(period);
+                    slot()
+                        .map(|a| slot().filter(|b| *b == a).count())
+                        .max()
+                        .unwrap_or(0)
+                })
+                .sum()
+        })
+        .max()
+        .unwrap_or(0)
+}
+
+/// `rows`tan `count` satır. Satır sayısı `count`tan çoksa hiçbiri iki kez
+/// sorulmaz (eşitse sorulabilir: son soru elenerek bulunmasın); art arda aynısı
+/// gelmez. Dört soru ve üstünde düzenli cevaplar (`best_pattern`) en çok dörtte
+/// üçünü tutturur, yani hiçbir dersi geçirmez (yol haritası, YENİ-54).
+///
+/// # Errors
+/// Bu satırlarla böyle bir küme çıkmıyor (örneğin hepsinin cevabı aynı).
+pub(crate) fn draw(
+    rng: &mut SplitMix64,
+    count: usize,
+    rows: &[Row],
+) -> Result<Vec<Row>, DrillError> {
+    for _ in 0..64 {
+        let set = draw_once(rng, count, rows);
+        let answers: Vec<&str> = set.iter().map(|r| r.1.as_str()).collect();
+        if count < 4 || best_pattern(&answers) * 4 <= count * 3 {
+            return Ok(set);
+        }
+    }
+    Err(DrillError::TooFewOptions)
+}
+
+fn draw_once(rng: &mut SplitMix64, count: usize, rows: &[Row]) -> Vec<Row> {
     let most = count / 2 + 1;
     let mut out: Vec<Row> = Vec::new();
     while out.len() < count {

@@ -27,7 +27,7 @@ pub fn triad_quality_roman(
     }
     let all = QUALITIES.map(str::to_string);
     let mut rng = SplitMix64::new(seed);
-    Ok(draw(&mut rng, count, &rows)
+    Ok(draw(&mut rng, count, &rows)?
         .into_iter()
         .map(|(values, answer)| Question {
             kind: "triad_quality_roman",

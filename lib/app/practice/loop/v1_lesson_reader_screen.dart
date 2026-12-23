@@ -110,8 +110,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     });
     // O2-143: without the Rust bridge these lessons stay read and self-check.
     if (_rustDrill) {
-      RustDrills.shared.load().then((ready) {
-        if (mounted && !ready) setState(() {});
+      RustDrills.shared.load().then((_) {
+        if (mounted) setState(() {});
       });
     }
   }
@@ -130,7 +130,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   /// F2.6: a `D` lesson whose drill this build can generate.
   bool get _hasDrill =>
       (_l.drillReady || _cameraDrill || _partDrill) &&
-      !(_rustDrill && RustDrills.shared.down);
+      !RustDrills.shared.closes(_l.lesson.practice.anyDrill);
 
   bool get _rustDrill => switch (_l.lesson.practice.anyDrill) {
     final drill? => isRustDrill(drill),
@@ -138,7 +138,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
   };
 
   /// O2-143: one part of a held test that can be done on screen (the ear part
-  /// of the Level 1 test). Passing it records nothing: the test stays held.
+  /// of the Level 1 test). Passing it records no lesson check: the
+  /// test stays held. Like every test part it counts for the weekly goal.
   bool get _partDrill =>
       _l.availability == V1LessonAvailability.held &&
       switch (_l.lesson.practice.anyDrill) {
@@ -558,11 +559,13 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   onPressed: _saving ? null : () => unawaited(_openDrill()),
                   icon: const Icon(Icons.quiz_outlined),
                   label: Text(
-                    uiText(
-                      context,
-                      DrillCopy.start,
-                      values: {'v0': lesson.practice.anyDrill!.count},
-                    ),
+                    lesson.practice.anyDrill!.type == 'ordering'
+                        ? uiText(context, DrillCopy.startOne)
+                        : uiText(
+                            context,
+                            DrillCopy.start,
+                            values: {'v0': lesson.practice.anyDrill!.count},
+                          ),
                   ),
                 ),
               ]),

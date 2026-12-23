@@ -251,9 +251,10 @@ class DrillScreenState extends State<DrillScreen> {
   }
 
   /// O2-143: the Rust bridge is loading, or it has no questions for us.
-  Widget _noQuestions(BuildContext context) => RustDrills.shared.down
+  Widget _noQuestions(BuildContext context) =>
+      RustDrills.shared.closes(widget.drill)
       ? Text(
-          uiText(context, V1CourseCopy.taskDrillClosed),
+          uiText(context, V1CourseCopy.bannerDrill),
           key: const Key('drill-unavailable'),
           style: hankenText(size: OstinatoType.body, height: 1.4),
         )

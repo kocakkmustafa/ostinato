@@ -940,6 +940,11 @@
       "id": "partPassed",
       "en": "Passed. These questions are only one part of this lesson, so they do not finish it.",
       "tr": "Geçtin. Bu sorular dersin yalnız bir bölümü; dersi tek başına bitirmez."
+    },
+    {
+      "id": "startOne",
+      "en": "Start the drill",
+      "tr": "Alıştırmayı başlat"
     }
   ]
 }

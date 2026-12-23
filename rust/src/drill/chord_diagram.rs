@@ -29,7 +29,7 @@ pub fn open_chord_names(
         rows.push((vec![voicing(c)?.to_string()], c.clone()));
     }
     let mut rng = SplitMix64::new(seed);
-    Ok(draw(&mut rng, count, &rows)
+    Ok(draw(&mut rng, count, &rows)?
         .into_iter()
         .map(|(values, answer)| Question {
             kind: "open_chord_names",

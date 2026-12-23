@@ -32,6 +32,7 @@ import 'practice_outcome.dart';
 import 'practice_progress_store.dart';
 import 'v1_course_catalog.dart';
 import '../../drill/drill_copy.dart';
+import '../../drill/rust_drills.dart';
 import '../../test_flow/test_flow_copy.dart';
 import '../../test_flow/test_flow_store.dart';
 import 'v1_course_copy.dart';
@@ -815,7 +816,10 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
       },
     V1LessonAvailability.camera => V1CourseCopy.chipCamera,
     V1LessonAvailability.drillSoon =>
-      lesson.drillReady ? V1CourseCopy.chipDrillReady : V1CourseCopy.chipDrill,
+      lesson.drillReady &&
+              !RustDrills.shared.closes(lesson.lesson.practice.anyDrill)
+          ? V1CourseCopy.chipDrillReady
+          : V1CourseCopy.chipDrill,
     V1LessonAvailability.held => V1CourseCopy.chipHeld,
   };
 

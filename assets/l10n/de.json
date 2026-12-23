@@ -1977,7 +1977,7 @@
 "48ea79c9be275512":"Linie {v0}",
 "74817c5b11a343f1":"Zwischenraum {v0}",
 "b09059cbf09f42a9":"Taktstrich",
-"35b0cfca503264c9":"Schlussstrich (das Ende)",
+"35b0cfca503264c9":"Doppelstrich (das Ende)",
 "70275dd6ccec233c":"Taktart 4/4",
 "aed8868722fcb964":"{v0} Schläge",
 "a66cc24b60efb152":"Hör vier benachbarte Töne der {v0}-Dur-Tonleiter. Wo liegt der Halbton?",
@@ -2413,6 +2413,7 @@
 "2d53872bdea0165d":"Saite {v0}: leer",
 "16b8582f0ac8abf2":"Saite {v0}: nicht gespielt",
 "fe3e87ddeb72c2f7":"Saite {v0}: Bund {v1}",
-"2121202ff332302a":"Bestanden. Diese Fragen sind nur ein Teil dieser Lektion und schließen sie nicht ab."
+"2121202ff332302a":"Bestanden. Diese Fragen sind nur ein Teil dieser Lektion und schließen sie nicht ab.",
+"79c7b84b5f3278b4":"Übung starten"
 }
 }

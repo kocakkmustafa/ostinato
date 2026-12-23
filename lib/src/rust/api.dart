@@ -8,7 +8,7 @@
 import 'frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Değerlendirme geçmişini FSRS-6 ile baştan oynatır ve bugünkü durumu verir
 /// (OST-080 dilim 2). Saf: saat ve rastgelelik yok; "şimdi" girdidir.
@@ -70,6 +70,56 @@ ProgressRecord? restartProgress({
   at: at,
   deviceId: deviceId,
 );
+
+/// `set` kümesinden `count` soru; parametreler `drill/lesson_sets.rs`.
+///
+/// # Errors
+/// Bu parametrelerle soru kurulamıyor; ileti yalnız geliştirici içindir.
+List<LessonDrillQuestion> lessonDrill({
+  required String set_,
+  required List<String> pool,
+  required List<String> keys,
+  required PlatformInt64 count,
+  required PlatformInt64 seed,
+}) => RustLib.instance.api.crateApiLessonDrill(
+  set_: set_,
+  pool: pool,
+  keys: keys,
+  count: count,
+  seed: seed,
+);
+
+/// Kalan altı dersin ekran sorusu (O2-143). Türe göre `values`: basış (`022000`), ton + derece, bölüm, tel
+/// numarası, doğru sıra, MIDI numarası ya da işaret.
+class LessonDrillQuestion {
+  final String kind;
+  final List<String> values;
+  final List<String> options;
+
+  /// `options` içindeki yeri.
+  final PlatformInt64 answer;
+
+  const LessonDrillQuestion({
+    required this.kind,
+    required this.values,
+    required this.options,
+    required this.answer,
+  });
+
+  @override
+  int get hashCode =>
+      kind.hashCode ^ values.hashCode ^ options.hashCode ^ answer.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LessonDrillQuestion &&
+          runtimeType == other.runtimeType &&
+          kind == other.kind &&
+          values == other.values &&
+          options == other.options &&
+          answer == other.answer;
+}
 
 /// Dart `BestAttempt`.
 class ProgressAttempt {

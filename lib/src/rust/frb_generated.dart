@@ -6,7 +6,6 @@
 // ignore_for_file: unused_import, unused_element, unnecessary_import, duplicate_ignore, invalid_use_of_internal_member, annotate_overrides, non_constant_identifier_names, curly_braces_in_flow_control_structures, prefer_const_literals_to_create_immutables, unused_field
 
 import 'api.dart';
-import 'api/drill.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'frb_generated.dart';
@@ -67,7 +66,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 1344312341;
+  int get rustContentHash => -784869518;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -85,7 +84,7 @@ abstract class RustLibApi extends BaseApi {
     required String deviceId,
   });
 
-  List<LessonDrillQuestion> crateApiDrillLessonDrill({
+  List<LessonDrillQuestion> crateApiLessonDrill({
     required String set_,
     required List<String> pool,
     required List<String> keys,
@@ -151,7 +150,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  List<LessonDrillQuestion> crateApiDrillLessonDrill({
+  List<LessonDrillQuestion> crateApiLessonDrill({
     required String set_,
     required List<String> pool,
     required List<String> keys,
@@ -173,14 +172,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           decodeSuccessData: sse_decode_list_lesson_drill_question,
           decodeErrorData: sse_decode_String,
         ),
-        constMeta: kCrateApiDrillLessonDrillConstMeta,
+        constMeta: kCrateApiLessonDrillConstMeta,
         argValues: [set_, pool, keys, count, seed],
         apiImpl: this,
       ),
     );
   }
 
-  TaskConstMeta get kCrateApiDrillLessonDrillConstMeta => const TaskConstMeta(
+  TaskConstMeta get kCrateApiLessonDrillConstMeta => const TaskConstMeta(
     debugName: "lesson_drill",
     argNames: ["set_", "pool", "keys", "count", "seed"],
   );
