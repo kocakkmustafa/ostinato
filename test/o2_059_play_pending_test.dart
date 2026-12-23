@@ -2,7 +2,9 @@
 // app was closed and opened again. The plugin calls it "restored"; the app must
 // show it as waiting, never send it to the server, and open it once approved.
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,7 +20,7 @@ import 'package:ostinato/app/play_pending_billing.dart';
 import 'support/account_delete_fixture.dart';
 import 'support/o2_059_rig.dart';
 
-PurchaseDetails _purchase(PurchaseStateWrapper state) =>
+PurchaseDetails _purchase(PurchaseStateWrapper state, {String? of}) =>
     GooglePlayPurchaseDetails.fromPurchase(
       PurchaseWrapper(
         orderId: 'order-1',
@@ -31,6 +33,9 @@ PurchaseDetails _purchase(PurchaseStateWrapper state) =>
         originalJson: '{}',
         isAcknowledged: false,
         purchaseState: state,
+        obfuscatedAccountId: of == null
+            ? null
+            : sha256.convert(utf8.encode(of)).toString(),
       ),
     ).single;
 
@@ -84,7 +89,7 @@ void main() {
     final play = _Play();
     InAppPurchasePlatform.instance = play;
     addTearDown(play.controller.close);
-    final billing = PlayPendingBilling(store);
+    final billing = PlayPendingBilling(store, currentUserId: () => alice);
     final seen = <PurchaseStatus>[];
     final listener = billing.purchaseStream.listen(
       (purchases) => seen.addAll([for (final p in purchases) p.status]),
@@ -100,11 +105,19 @@ void main() {
     final cancelled = _purchase(PurchaseStateWrapper.pending)
       ..status = PurchaseStatus.canceled;
     play.controller.add([cancelled]);
+    // Bought by this account, and by another one of the same phone.
+    for (final owner in [alice, bob]) {
+      play.controller.add([
+        _purchase(PurchaseStateWrapper.pending, of: owner)
+          ..status = PurchaseStatus.restored,
+      ]);
+    }
     await pumpEventQueue();
     expect(seen, [
       PurchaseStatus.pending,
       PurchaseStatus.restored,
       PurchaseStatus.canceled,
+      PurchaseStatus.pending,
     ]);
     expect(await billing.isAvailable(), isTrue);
     expect((await billing.queryProductDetails({'x'})).notFoundIDs, ['x']);

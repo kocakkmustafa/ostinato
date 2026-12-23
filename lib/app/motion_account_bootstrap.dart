@@ -373,7 +373,10 @@ AccountConnection bindMotionAccountRuntime(
           appId: runtime.account.app.name,
           currentUserId: () => runtime.account.currentUser?.id,
           billing: defaultTargetPlatform == TargetPlatform.android
-              ? PlayPendingBilling(InAppPurchase.instance)
+              ? PlayPendingBilling(
+                  InAppPurchase.instance,
+                  currentUserId: () => runtime.account.currentUser?.id,
+                )
               : null,
         ),
     server:

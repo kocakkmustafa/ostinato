@@ -248,7 +248,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         if (!mounted || _authStreamFailed || _sameUser || _signedOut) return;
         setState(() {
           _offers = const [];
-          _active = false;
+          _active = _buying = false;
           _busy = false;
           _message = null;
         });
@@ -582,6 +582,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     }
     if (_busy || _active || _consentRequired || !_sameUser) return;
     if (_declarationMissing || _mustWait) return;
+    final answers = _answers;
     setState(() {
       _busy = true;
       _conflict = _ended = false;
@@ -591,7 +592,6 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       // Something already paid for goes first, and this tap ends with its
       // answer: never a second payment on top of it.
       if (_hub.hasUnsettled) {
-        final answers = _answers;
         await _hub.sendKept(person: true);
         if (!mounted || !_sameUser || _active || answers != _answers) return;
         setState(() {
@@ -611,7 +611,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       try {
         status = await widget.account.refreshMembershipStatus();
       } on Object {
-        if (!mounted || !_sameUser) return;
+        if (!mounted || !_sameUser || _active) return;
         setState(() => _busy = false);
         _noteUnknown();
         return;
@@ -645,8 +645,10 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
           throw StateError('nobody could say whether a purchase may start');
       }
       if (!mounted || !_sameUser) return;
-      // One was handed over while the server was asked.
-      if (_hub.hasUnsettled) {
+      // One was handed over or answered while the server was asked: what the
+      // page says about it stands, and nothing is paid on top of it.
+      if (_active || answers != _answers) return;
+      if (_hub.hasUnsettled || _mustWait) {
         setState(() {
           _busy = false;
           _message = null;
@@ -696,7 +698,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
     });
     final answers = _answers;
     try {
-      await _hub.restore();
+      await _hub.restore().timeout(_restoreLimit);
       if (!mounted || !_sameUser) return;
       setState(() {
         _busy = false;
@@ -711,6 +713,9 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       });
     }
   }
+
+  /// Long, because the store may ask for a password first.
+  static const _restoreLimit = Duration(minutes: 2);
 
   int _answers = 0;
 
@@ -729,7 +734,6 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
         !outcome.ageRequired) {
       return;
     }
-    _answers++;
     final update = outcome.update;
     final bought = _buying;
     if (update.kind == StorePurchaseKind.pending) {
@@ -744,6 +748,7 @@ class _OstinatoMembershipPageState extends State<OstinatoMembershipPage> {
       });
       return;
     }
+    _answers++;
     _buying = false;
     if (outcome.ageRequired) {
       if (_active) return;

@@ -394,6 +394,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     _layers.addListener(_onLayers);
     WidgetsBinding.instance.addObserver(this);
     _recheck = MembershipRecheck(_askMemberAgain);
+    _listen.addListener(_afterListening);
     progressMerged.addListener(_afterMerge);
     unawaited(_readMuted());
     if (widget.openLibraryOnStart) {
@@ -851,17 +852,23 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     paidFeaturesAvailable: widget.paidFeaturesAvailable,
   );
 
-  void _show(_StageLoad load) => setState(() {
-    if (_shownLessonId != load.data?.lesson.id) _epoch++;
-    _fresh = load;
-    _sessionMiss = null;
-    _ranThisSession = _startedHere = _startWaits = false;
-  });
+  void _show(_StageLoad load) {
+    final moves = _shownLessonId != load.data?.lesson.id;
+    setState(() {
+      if (moves) _epoch++;
+      _fresh = load;
+      _sessionMiss = null;
+      _ranThisSession = _startedHere = _startWaits = false;
+    });
+    // The sound of the lesson that leaves does not play on under the next one.
+    if (moves && _listen.busy) unawaited(_listen.stop());
+  }
 
   /// Play was tapped: an answer still on its way must not rebuild the screen
   /// under the start (the microphone question may be open). It is asked again
   /// when the run ends.
   void _holdRefresh() {
+    _lostStart?.cancel();
     _startedHere = _startWaits = true;
     if (!_refreshing) return;
     _refreshing = false;
@@ -875,6 +882,8 @@ class _StageHomeScreenState extends State<StageHomeScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && _owed && !_occupied) unawaited(_refresh());
     });
+    // A timer or a sound that ended draws no frame by itself.
+    WidgetsBinding.instance.ensureVisualUpdate();
   }
 
   /// O2-072: a lesson was passed on the stage; is there one to go on with?
@@ -994,13 +1003,22 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   /// app was away for too long). What waited for that start goes on.
   void _endLostStart() {
     _lostStart?.cancel();
-    if (!_startWaits) return;
+    if (!_startWaits || _admitting) return;
     _lostStart = Timer(const Duration(seconds: 10), () {
       if (mounted && _startWaits && !_busy) _notStarted();
     });
   }
 
   Timer? _lostStart;
+
+  /// Play on a paid lesson waits for the membership answer or its page.
+  bool _admitting = false;
+
+  /// The reference sound ended: what it held back is read now.
+  void _afterListening() {
+    if (_listen.busy || _startWaits || _startedHere || _ranThisSession) return;
+    _settleOwed();
+  }
 
   /// Read only (never asks): the learner may have allowed the microphone in
   /// the system Settings; then the mode closes.
@@ -1119,6 +1137,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   Future<bool> _admitPaid(String lessonId) async {
     _setStartUnverified(false);
     _holdRefresh();
+    _admitting = true;
     try {
       final check = _paidCheck;
       if (check != null) {
@@ -1138,11 +1157,14 @@ class _StageHomeScreenState extends State<StageHomeScreen>
       _noteUnchecked(true);
       _notStarted();
       return false;
+    } finally {
+      _admitting = false;
     }
   }
 
   /// The start was refused: nothing runs, so what it held back is read now.
   void _notStarted() {
+    _lostStart?.cancel();
     _startedHere = _startWaits = false;
     _settleOwed();
   }

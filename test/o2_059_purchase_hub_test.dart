@@ -248,12 +248,50 @@ void main() {
       expect(opened, 1);
     });
 
-    test('an older purchase that settles leaves the waiting one', () async {
+    test('an older purchase that is over leaves the waiting one', () async {
       await make();
       await deliver(event(StorePurchaseKind.pending));
       server.answer = Answer.ended;
       await deliver(event(StorePurchaseKind.restored));
+      await deliver(event(StorePurchaseKind.purchased, purchase: 'purchase-2'));
       expect(hub.purchasePending, isTrue);
+    });
+
+    test('the same purchase twice at once: one check after the other, the '
+        'last answer stands', () async {
+      await make();
+      server
+        ..answer = Answer.ageRequired
+        ..gate = Completer<void>();
+      store.controller.add(event(StorePurchaseKind.purchased));
+      await pumpEventQueue();
+      store.controller.add(
+        event(StorePurchaseKind.purchased, handle: 'local-2'),
+      );
+      await pumpEventQueue();
+      expect(server.asked, hasLength(1));
+      server.answer = Answer.active;
+      server.gate!.complete();
+      await pumpEventQueue();
+      expect(server.asked, hasLength(2));
+      expect(hub.ageRequired, isFalse);
+      expect(hub.hasUnsettled, isFalse);
+    });
+
+    test('Google Play is slow: a waiting purchase stays named until the '
+        'answer, then a refused one is gone and the page hears it', () async {
+      await make(android: true);
+      await deliver(event(StorePurchaseKind.pending));
+      final gate = store.restoreGate = Completer<void>();
+      final asking = hub.catchUp();
+      await pumpEventQueue();
+      expect(hub.purchasePending, isTrue);
+      seen.clear();
+      gate.complete();
+      await asking;
+      await pumpEventQueue();
+      expect(hub.purchasePending, isFalse);
+      expect(seen, hasLength(1));
     });
   });
 

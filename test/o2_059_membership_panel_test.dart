@@ -536,6 +536,45 @@ void main() {
       );
     });
 
+    testWidgets('a purchase opens the membership between the last question '
+        'and the payment', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      final gate = p.check.gate = Completer<void>();
+      await t.tap(p.choose.last);
+      await t.pump();
+      p.store.controller.add(event(StorePurchaseKind.purchased));
+      await t.pump();
+      gate.complete();
+      await t.pumpAndSettle();
+      expect(p.check.asked, 1);
+      expect(p.store.bought, isEmpty);
+      expect(p.canRestore, isTrue);
+      expect(
+        find.text(p.core(MotionAccountString.yourMembershipActive)),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('a store that never answers "Restore purchases" does not '
+        'lock the page', (t) async {
+      final p = await _Panel.make(t);
+      await p.open();
+      await t.pumpAndSettle();
+      p.store.restoreGate = Completer<void>();
+      await t.tap(find.text('Restore purchases'));
+      await t.pump(const Duration(seconds: 119));
+      expect(p.canRestore, isFalse);
+      await t.pump(const Duration(seconds: 2));
+      await t.pump();
+      expect(p.canRestore, isTrue);
+      expect(
+        find.text(p.core(MotionAccountString.restoreFailed)),
+        findsOneWidget,
+      );
+    });
+
     for (final (answer, said) in [
       (Answer.conflict, MembershipCopy.accountConflict.$1),
       (Answer.ended, MembershipCopy.purchaseEnded.$1),

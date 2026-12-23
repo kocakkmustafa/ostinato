@@ -258,6 +258,32 @@ void main() {
     expect(shown(t), id, reason: 'never under the learner');
   });
 
+  testWidgets('a start that never came (the microphone question was left): '
+      'the stage goes on', (t) async {
+    final question = _Question()..answer = false;
+    final opened = ValueNotifier(0);
+    addTearDown(opened.dispose);
+    await show(t, question, opened: opened);
+    final id = shown(t);
+    final screen = t.widget<PracticeLoopScreen>(
+      find.byType(PracticeLoopScreen),
+    );
+    screen.onStarted!();
+    question.answer = true;
+    opened.value++;
+    await frames(t);
+    expect(shown(t), id, reason: 'a start is on its way');
+    binding
+      ..handleAppLifecycleStateChanged(AppLifecycleState.inactive)
+      ..handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pump(const Duration(seconds: 9));
+    await frames(t);
+    expect(shown(t), id);
+    await t.pump(const Duration(seconds: 2));
+    await frames(t);
+    expect(shown(t), firstPaid.id);
+  });
+
   testWidgets('Play refused on a paid lesson: said, no purchase page, and the '
       'line goes by itself', (t) async {
     final question = _Question()..answer = true;

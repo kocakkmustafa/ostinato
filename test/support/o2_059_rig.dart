@@ -72,6 +72,9 @@ class FakeStore implements PurchaseAdapter {
   Object? priceError;
   Object? restoreError;
 
+  /// While set, "Restore purchases" waits for it.
+  Completer<void>? restoreGate;
+
   /// What the store hands over when it is asked.
   List<StorePurchaseUpdate> held = [];
 
@@ -93,6 +96,7 @@ class FakeStore implements PurchaseAdapter {
   @override
   Future<void> restore() async {
     restores++;
+    await restoreGate?.future;
     if (restoreError case final error?) throw error;
     held.forEach(controller.add);
   }
@@ -157,11 +161,15 @@ class FakeServer implements ServerAdapter {
 
 class FakeCheck implements NewPurchaseCheck {
   NewPurchasePermission answer = NewPurchasePermission.allowed;
+
+  /// While set, the answer waits for it.
+  Completer<void>? gate;
   int asked = 0;
 
   @override
   Future<NewPurchasePermission> newPurchasePermission() async {
     asked++;
+    await gate?.future;
     return answer;
   }
 }

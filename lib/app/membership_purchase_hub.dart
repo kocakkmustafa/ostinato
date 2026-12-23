@@ -148,6 +148,9 @@ class MembershipPurchaseHub {
   /// Accounts with a purchase that waits for approval in the store.
   final Set<String> _pendingFor = {};
 
+  /// Those the store named since it was asked last.
+  final Set<String> _namedWaiting = {};
+
   /// Settled by the server, but the store did not take the "finished": told
   /// again by [catchUp]. Nothing is open for the person.
   final Map<String, Map<String, StorePurchaseUpdate>> _unfinished = {};
@@ -263,14 +266,16 @@ class MembershipPurchaseHub {
   Future<void> _sendRest() async {
     final userId = account.currentUser?.id;
     if (userId == null) return;
-    final rest = [
-      ...?_unfinished.remove(userId)?.values,
-      for (final other in _elsewhere.values)
-        if (other.heard.add(userId)) other.update,
-    ];
-    for (final update in rest) {
-      if (_disposed || account.currentUser?.id != userId) return;
-      await _handle(update);
+    bool here() => !_disposed && account.currentUser?.id == userId;
+    for (final key in [...?_unfinished[userId]?.keys]) {
+      if (!here()) return;
+      if (_unfinished[userId]?.remove(key) case final update?) {
+        await _handle(update);
+      }
+    }
+    for (final other in [..._elsewhere.values]) {
+      if (!here()) return;
+      if (other.heard.add(userId)) await _handle(other.update);
     }
   }
 
@@ -319,15 +324,30 @@ class MembershipPurchaseHub {
       if (_disposed || account.currentUser?.id != userId) return;
     }
     _storeAskedAt[userId] = _now();
-    // The store names a purchase that still waits; one that was refused is
-    // simply gone.
-    _pendingFor.remove(userId);
+    _namedWaiting.remove(userId);
     try {
       await store.restore().timeout(_Finish._limit);
     } on Object {
       // The store is not there now: the next return to the app asks again.
       _storeAskedAt.remove(userId);
-      if (waits) _pendingFor.add(userId);
+      return;
+    }
+    // Its events are on their way when the call returns: let them pass (a late
+    // one only sets the mark again). The store names a purchase that still
+    // waits; one that was refused is simply gone.
+    for (var turn = 0; turn < 10; turn++) {
+      await null;
+    }
+    if (waits &&
+        !_namedWaiting.contains(userId) &&
+        _pendingFor.remove(userId)) {
+      if (account.currentUser?.id != userId) return;
+      // An open page looks at [purchasePending] again.
+      _emit(
+        const MembershipPurchaseOutcome(
+          StorePurchaseUpdate(kind: StorePurchaseKind.pending, localHandle: ''),
+        ),
+      );
     }
   }
 
@@ -389,8 +409,6 @@ class MembershipPurchaseHub {
   void _settled(String owner, StorePurchaseUpdate update) {
     _forget(owner, _keyOf(update));
     _elsewhere.remove(_keyOf(update));
-    // A restored one is an older purchase, not the one that waits.
-    if (update.kind == StorePurchaseKind.purchased) _pendingFor.remove(owner);
     if (_restoreRequiredFor == owner) _restoreRequiredFor = null;
   }
 
@@ -408,15 +426,18 @@ class MembershipPurchaseHub {
         update.kind != StorePurchaseKind.restored) {
       if (update.kind == StorePurchaseKind.pending && userId != null) {
         _pendingFor.add(userId);
+        _namedWaiting.add(userId);
       }
       _emit(MembershipPurchaseOutcome(update));
       return;
     }
-    // Counts as unsettled before anything is awaited: while the server thinks,
-    // the page must not start a second payment.
+    // One check at a time for one purchase, so a late answer never stands
+    // against a newer one.
     final key = _keyOf(update);
-    (_kept[owner] ??= {})[key] = update;
-    final check = _check(update, userId, owner, key);
+    final before = _running[(owner, key)];
+    final check = before == null
+        ? _check(update, userId, owner, key)
+        : before.then((_) => _check(update, userId, owner, key));
     _running[(owner, key)] = check;
     await check;
     if (identical(_running[(owner, key)], check)) {
@@ -430,6 +451,9 @@ class MembershipPurchaseHub {
     String owner,
     String key,
   ) async {
+    // Counts as unsettled before anything is awaited: while the server thinks,
+    // the page must not start a second payment.
+    (_kept[owner] ??= {})[key] = update;
     final asked = _answersRestore(update);
     bool unasked() =>
         asksStoreForUnfinished &&
@@ -518,6 +542,11 @@ class MembershipPurchaseHub {
       // Whatever the membership cache remembered is out of date.
       account.invalidateMembershipCache();
       _settled(owner, update);
+      // Only an open right is the one that waited; an older purchase or a
+      // renewal that is over is not.
+      if (answer.status?.state == PurchaseState.entitled) {
+        _pendingFor.remove(owner);
+      }
     }
     // No right on this phone although the server gave its last word: over, or
     // the phone's clock runs behind the server's, or the store hung.
