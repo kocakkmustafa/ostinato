@@ -12104,6 +12104,24 @@
 "78a1ebb679dc170c":"Play sound",
 "1817e5b42317b232":"The microphone is not allowed, so nothing is measured. The metronome and the reference work; the tuner needs the microphone. You can allow it in Settings.",
 "2c55a889a8d85237":"The checkpoint passes at the target tempo, ♩=80. Slower runs are practice.",
-"4c863e59261916b0":"Each day you practise counts as one session. When the app listens to you play, a run counts if it lasts at least one minute. A finished set of questions, a lesson you mark done and “I played outside the app” count too. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device."
+"4c863e59261916b0":"Each day you practise counts as one session. When the app listens to you play, a run counts if it lasts at least one minute. A finished set of questions, a lesson you mark done and “I played outside the app” count too. A freeze covers a short week automatically; every 5 goal weeks add one. This stays on this device.",
+"07b888018bbdaa20":"Which open string?",
+"96c3ee8577dbf911":"Names an open string by ear: its number and its note.",
+"e0e487838a0b2688":"Played open, the six strings go up from low to high: 6 is E2, 5 is A2, 4 is D3, 3 is G3, 2 is B3 and 1 is E4.",
+"b7f763239e070496":"Learn the two outer strings first. Both are called E: string 6 sounds low and dark, string 1 sounds high and thin.",
+"47293282382d67ac":"Then place the others between them. String 5 is a little higher than string 6, strings 4 and 3 are in the middle, and string 2 is a little lower than string 1.",
+"53498a49388980c2":"Not sure? Count up. On your tuned guitar, play the open strings from 6 towards 1 and stop at the one that sounds the same as the one you heard.",
+"dcaa410eb199aef6":"In the questions, string 6 always sounds first, so you can compare. If both sounds are the same, the answer is string 6.",
+"e1d3e752c49f80eb":"When this is easy, name one open string without hearing string 6 first: play it without looking, or ask someone to play it. Part 5 of the Level 1 test asks for this.",
+"e9e8d7cb5676e774":"Answer 8 questions by ear. You hear string 6 first, then one open string. Say which string the second one was.",
+"83986b5f7da91b48":"Different string: the one next to it.",
+"f13e4120b6b4e49d":"Play your answer and the expected string one after the other, and listen for which one is higher.",
+"c3455a7f081e759c":"Different string: string 1 and string 6 swapped.",
+"14a31f6504227216":"Both are E. String 6 is the lowest sound of the six, string 1 the highest.",
+"56dd96e006cd29a2":"Couldn't hear the low string well.",
+"174342da1bfac5e8":"Phone speakers play low notes softly. Use headphones or raise the volume a little.",
+"e33b30bca7bfd9b5":"First play strings 6 and 1 on your guitar and say their numbers aloud. Add string 5, then one more string at a time.",
+"7f3d85affd05d726":"Listen. Which open string was it?",
+"43a262197d42730d":"String {v0} sounds first. Which open string comes second?"
 }
 }

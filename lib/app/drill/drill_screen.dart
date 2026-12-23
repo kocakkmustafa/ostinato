@@ -574,6 +574,8 @@ class DrillScreenState extends State<DrillScreen> {
       (_s.current.entry?.given.isNotEmpty ?? false)
           ? DrillCopy.melodicDictationGiven
           : DrillCopy.melodicDictation,
+    DrillPromptKind.openString => DrillCopy.openString,
+    DrillPromptKind.openStringAfter => DrillCopy.openStringAfter,
   };
 
   /// Note names in values get the local name in Turkish (`C# (Do#)`).
@@ -676,6 +678,8 @@ class DrillScreenState extends State<DrillScreen> {
           values: {'v0': option},
         ),
         DrillPromptKind.fingerNumber => option,
+        DrillPromptKind.openString ||
+        DrillPromptKind.openStringAfter => _stringLabel(context, option),
         // Italian tempo words and the strum name D DU UDU stay as written.
         DrillPromptKind.tempoWord =>
           option[0].toUpperCase() + option.substring(1),
@@ -714,6 +718,16 @@ class DrillScreenState extends State<DrillScreen> {
               .map((w) => uiText(context, _heardWord(w)))
               .join(' → '),
       };
+
+  /// "String 6 · E".
+  String _stringLabel(BuildContext context, String string) {
+    final note = sharpName(fretMidi(int.parse(string), 0)).name;
+    return uiText(
+      context,
+      DrillCopy.openStringOption,
+      values: {'v0': string, 'v1': drillNoteName(context, note)},
+    );
+  }
 
   static UiCopy _heardWord(String key) => switch (key) {
     'faster' => DrillCopy.faster,

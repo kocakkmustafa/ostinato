@@ -304,13 +304,13 @@ void main() {
     );
   });
 
-  // Closed on purpose: the six lessons the scope note names.
+  // Closed on purpose: five of the six lessons the scope note names
+  // (O2-146 opened the set of gtr-s1-test).
   const stayClosed = <String, String>{
     'gtr-s1-m04-12': 'chord diagram (Rust slice 1, not bridged)',
     'gtr-s3-m14-13': 'diminished roman numerals (not bridged)',
     'gtr-s1-m01-01': 'guitar parts illustration',
     'gtr-s1-m01-09': 'ordering without a form',
-    'gtr-s1-test': 'open strings by ear (held)',
     'gtr-s2-m07-08': 'repeat-sign glyphs',
   };
   for (final MapEntry(key: id, value: why) in stayClosed.entries) {

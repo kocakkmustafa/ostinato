@@ -135,13 +135,12 @@ void main() {
     );
   });
 
-  // YENİ-5: the three guitar lessons whose set needs art, audio or glyphs are
+  // YENİ-5: the two guitar lessons whose set needs art or glyphs are
   // an explicit, reasoned exception list; each has its own named test.
   // Honest state: the generator refuses them and the lesson shows no drill
   // (drillReady false) instead of promising one.
   const unsupportedLessons = <String, String>{
     'gtr-s1-m01-01': 'guitar parts illustration',
-    'gtr-s1-test': 'open strings by ear',
     'gtr-s2-m07-08': 'repeat-sign glyphs',
   };
   final catalog = V1CourseCatalog([
@@ -158,7 +157,7 @@ void main() {
     });
   }
 
-  test('sets needing art, audio or a keyboard stay closed', () {
+  test('sets needing art or a keyboard stay closed', () {
     for (final id in unsupportedLessons.keys) {
       final drill = lesson(id).practice.drill!;
       expect(supportsDrill(drill), isFalse, reason: id);

@@ -770,6 +770,21 @@
       "id": "passedCamera",
       "en": "You passed the questions. Finish the checklist to save the lesson.",
       "tr": "Soruları geçtin. Dersi kaydetmek için kontrol listesini tamamla."
+    },
+    {
+      "id": "openString",
+      "en": "Listen. Which open string was it?",
+      "tr": "Dinle. Hangi açık teldi?"
+    },
+    {
+      "id": "openStringAfter",
+      "en": "String {v0} sounds first. Which open string comes second?",
+      "tr": "Önce {v0}. tel çalar. İkinci çalan hangi açık tel?"
+    },
+    {
+      "id": "openStringOption",
+      "en": "String {v0} · {v1}",
+      "tr": "{v0}. tel · {v1}"
     }
   ]
 }

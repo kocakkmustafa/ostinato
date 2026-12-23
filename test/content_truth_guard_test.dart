@@ -1,4 +1,4 @@
-// O2-092 (YENİ-24b / OST-017): the 344 course files of gtr and ear (337
+// O2-092 (YENİ-24b / OST-017): the 345 course files of gtr and ear (338
 // lessons + 7 level tests) say only what the engine can do. Rules: path and
 // id, schema, a TRUE check label per lesson (measured by the microphone /
 // answered on screen / self-check), the seven tests' parts, the four
@@ -60,8 +60,8 @@ const Map<String, ({String reason, bool hasCheckpoint})> _exceptions = {
 /// must never promise that passed parts are kept (O2-092-T1).
 const Map<String, String> _noPartFlow = {
   'gtr-s1-test':
-      'part 3 (chords) needs A4 and part 5 drill set open_string_by_ear is '
-      'not generated; A1 and A2 exist',
+      'part 3 (chords) needs A4; A1, A2 and the drill set of part 5 exist, '
+      'but that drill alone never passes the test (O2-146)',
   'gtr-s2-test': 'chord parts need A4; no sections, held',
   'gtr-s3-test': 'chord parts need A4; no sections, held',
   'gtr-s4-test-a':
@@ -77,7 +77,7 @@ const Map<String, int> _labelTable = {
   'gtr mic->screen': 7,
   'gtr mic->held': 18,
   'gtr mic->self': 110,
-  'gtr screen->screen': 20,
+  'gtr screen->screen': 21,
   'gtr screen->self': 4,
   'gtr camera->self': 2,
   'gtr self->self': 1,
@@ -525,7 +525,7 @@ void main() {
   };
 
   group('path and id', () {
-    test('344 files: file counts equal the generated lesson counts', () {
+    test('345 files: file counts equal the generated lesson counts', () {
       final gen =
           (jsonDecode(
                     File(
@@ -538,7 +538,7 @@ void main() {
         final mine = files.keys.where((p) => p.contains('/$c/')).length;
         expect(mine, gen[c]['lessons'] + gen[c]['tests'], reason: c);
       }
-      expect(files.length, 344);
+      expect(files.length, 345);
     });
 
     test('every id equals its path, shape, markers, the seven tests', () {
@@ -589,7 +589,7 @@ void main() {
   });
 
   group('schema', () {
-    test('all 344 files decode through the strict v1 rules', () {
+    test('all 345 files decode through the strict v1 rules', () {
       expect(_schemaViolations(files), isEmpty);
     });
 
@@ -610,7 +610,7 @@ void main() {
   });
 
   group('true measurement label', () {
-    test('124 of 344 are practicable; Dart and the Python port agree', () {
+    test('124 of 345 are practicable; Dart and the Python port agree', () {
       expect(practicable, hasLength(124));
       expect(lessons.where(V1PracticeCatalog.isPracticable), hasLength(124));
       expect(_labelViolations(lessons, practicable), isEmpty);

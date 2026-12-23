@@ -6,6 +6,7 @@
 
 pub mod chord_diagram;
 pub mod ear;
+pub mod open_string;
 pub mod rng;
 pub mod triad;
 pub mod voice;

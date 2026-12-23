@@ -455,7 +455,7 @@ void main() {
       'Self-check · no mic feedback in this lesson',
     );
     expect(chip('gtr-s1-m01-07'), 'With the microphone');
-    expect(find.text('Open · 0 of 12 done'), findsOneWidget);
+    expect(find.text('Open · 0 of 13 done'), findsOneWidget);
     // Module 4 is locked; its chord lessons are self-checks and its gate is
     // held.
     await tester.tap(find.byKey(const Key('v1-course-unit-gtr-s1-m04')));
@@ -537,7 +537,7 @@ void main() {
           .data,
       'PRACTISED BY MYSELF',
     );
-    expect(find.text('Open · 1 of 12 done · 1 by yourself'), findsOneWidget);
+    expect(find.text('Open · 1 of 13 done · 1 by yourself'), findsOneWidget);
   });
 
   testWidgets('held checkpoint: practised as self-check, next module opens '

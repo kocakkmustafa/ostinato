@@ -2504,6 +2504,8 @@
 "6c8a6227cde06f15":"Joue les 8 mesures avec l'accompagnement, quatre coups vers le bas par mesure, en changeant sur le temps 1. Commence à ♩=60. Un casque aide le micro à n'entendre que ta guitare.",
 "78012ffb8fb525ac":"Joue les quatre mesures en noires avec le clic : un pincement double sur les temps 1 et 3 (fondamentale et corde 1, puis quinte et corde 1) et i sur les temps 2 et 4. Deux mesures de C, puis deux de G. Commence à ♩=50 et monte à ♩=60. Une barre oblique dans la ligne marque deux notes pincées ensemble.",
 "7c6b381eab980b04":"Joue les 8 mesures avec l'accompagnement, quatre coups vers le bas par mesure, en changeant sur le temps 1. Commence à ♩=60. Relâche la main entre les essais. Un casque aide le micro à n'entendre que ta guitare.",
-"a0aebcbbd56f1bef":"Joue les 12 mesures avec l'accompagnement : le motif boogie sur A, D ou E comme l'indique la grille, avec le changement rapide vers D à la mesure 2, en croches swinguées. Commence à ♩=70 et monte à ♩=80. Un casque aide le micro à n'entendre que ta guitare."
+"a0aebcbbd56f1bef":"Joue les 12 mesures avec l'accompagnement : le motif boogie sur A, D ou E comme l'indique la grille, avec le changement rapide vers D à la mesure 2, en croches swinguées. Commence à ♩=70 et monte à ♩=80. Un casque aide le micro à n'entendre que ta guitare.",
+"7f3d85affd05d726":"Écoute. Quelle corde à vide était-ce ?",
+"43a262197d42730d":"La corde {v0} sonne en premier. Quelle corde à vide vient ensuite ?"
 }
 }

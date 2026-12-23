@@ -2504,6 +2504,8 @@
 "6c8a6227cde06f15":"Toca los 8 compases con el acompañamiento, cuatro rasgueos hacia abajo por compás, cambiando en el tiempo 1. Empieza a ♩=60. Los audífonos ayudan a que el micrófono oiga solo tu guitarra.",
 "78012ffb8fb525ac":"Toca los cuatro compases en negras con el clic: una pinza en los tiempos 1 y 3 (fundamental y cuerda 1, luego quinta y cuerda 1) e i en los tiempos 2 y 4. Dos compases de C y luego dos de G. Empieza a ♩=50 y sube a ♩=60. Una barra en la línea marca dos notas punteadas juntas.",
 "7c6b381eab980b04":"Toca los 8 compases con el acompañamiento, cuatro rasgueos hacia abajo por compás, cambiando en el tiempo 1. Empieza a ♩=60. Suelta la mano entre intentos. Los audífonos ayudan a que el micrófono oiga solo tu guitarra.",
-"a0aebcbbd56f1bef":"Toca los 12 compases con el acompañamiento: el patrón de boogie en A, D o E como indica el esquema, con el cambio rápido a D en el compás 2, en corcheas con swing. Empieza a ♩=70 y sube a ♩=80. Los audífonos ayudan a que el micrófono oiga solo tu guitarra."
+"a0aebcbbd56f1bef":"Toca los 12 compases con el acompañamiento: el patrón de boogie en A, D o E como indica el esquema, con el cambio rápido a D en el compás 2, en corcheas con swing. Empieza a ♩=70 y sube a ♩=80. Los audífonos ayudan a que el micrófono oiga solo tu guitarra.",
+"7f3d85affd05d726":"Escucha. ¿Qué cuerda al aire fue?",
+"43a262197d42730d":"Primero suena la cuerda {v0}. ¿Qué cuerda al aire suena después?"
 }
 }

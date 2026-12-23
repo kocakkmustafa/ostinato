@@ -420,6 +420,18 @@ abstract final class DrillCopy {
   );
   static const UiCopy noHalfStep = ('No half step', 'Yarım ses yok');
   static const UiCopy staffLabel = ('Staff {v0}', '{v0} portesi');
+  static const UiCopy openString = (
+    'Listen. Which open string was it?',
+    'Dinle. Hangi açık teldi?',
+  );
+  static const UiCopy openStringAfter = (
+    'String {v0} sounds first. Which open string comes second?',
+    'Önce {v0}. tel çalar. İkinci çalan hangi açık tel?',
+  );
+  static const UiCopy openStringOption = (
+    'String {v0} · {v1}',
+    '{v0}. tel · {v1}',
+  );
 
   static const List<UiCopy> all = [
     noteAtFret,
@@ -576,5 +588,8 @@ abstract final class DrillCopy {
     check,
     beatsWritten,
     notesWritten,
+    openString,
+    openStringAfter,
+    openStringOption,
   ];
 }

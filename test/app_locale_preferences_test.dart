@@ -489,7 +489,9 @@ void main() {
     // O2-095/O2-096: 389 new texts, 318 replaced ones out, 5 more pruned after
     // the test repair: 12019 + 66 = 12085. With main (O2-155) three voice texts
     // are left without a user, taken out: 12082.
-    expect(appMessageIds, hasLength(12082));
+    // O2-146 adds 18 (naming an open string by ear: 16 lesson texts, two
+    // drill questions): 12082 + 18 = 12100.
+    expect(appMessageIds, hasLength(12100));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

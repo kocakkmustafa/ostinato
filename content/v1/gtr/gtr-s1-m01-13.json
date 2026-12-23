@@ -1,0 +1,125 @@
+{
+  "id": "gtr-s1-m01-13",
+  "title": {
+    "en": "Which open string?",
+    "tr": "Hangi açık tel?"
+  },
+  "goal": {
+    "en": "Names an open string by ear: its number and its note.",
+    "tr": "Duyduğu açık telin numarasını ve notasını söyler."
+  },
+  "explanation": [
+    {
+      "en": "Played open, the six strings go up from low to high: 6 is E2, 5 is A2, 4 is D3, 3 is G3, 2 is B3 and 1 is E4.",
+      "tr": "Açık çalınan altı tel pesten tize çıkar: 6. tel Mi2, 5. tel La2, 4. tel Re3, 3. tel Sol3, 2. tel Si3, 1. tel Mi4."
+    },
+    {
+      "en": "Learn the two outer strings first. Both are called E: string 6 sounds low and dark, string 1 sounds high and thin.",
+      "tr": "Önce iki dış teli tanı. İkisinin de adı Mi: 6. tel pes ve koyu, 1. tel tiz ve ince duyulur."
+    },
+    {
+      "en": "Then place the others between them. String 5 is a little higher than string 6, strings 4 and 3 are in the middle, and string 2 is a little lower than string 1.",
+      "tr": "Sonra ötekileri bu ikisinin arasına yerleştir. 5. tel 6. telden biraz tiz, 4. ve 3. tel ortada, 2. tel 1. telden biraz pestir."
+    },
+    {
+      "en": "Not sure? Count up. On your tuned guitar, play the open strings from 6 towards 1 and stop at the one that sounds the same as the one you heard.",
+      "tr": "Emin değil misin? Sayarak çık. Akortlu gitarında açık telleri 6'dan 1'e doğru çal ve duyduğunla aynı olan telde dur."
+    },
+    {
+      "en": "In the questions, string 6 always sounds first, so you can compare. If both sounds are the same, the answer is string 6.",
+      "tr": "Sorularda karşılaştırabilesin diye önce hep 6. tel çalar. İki ses aynıysa cevap 6. teldir."
+    },
+    {
+      "en": "When this is easy, name one open string without hearing string 6 first: play it without looking, or ask someone to play it. Part 5 of the Level 1 test asks for this.",
+      "tr": "Bu kolay gelince bir açık teli, önce 6. teli duymadan adlandır: bakmadan çal ya da birinden çalmasını iste. Seviye 1 testinin 5. bölümü bunu ister."
+    }
+  ],
+  "referenceAudio": {
+    "kinds": [],
+    "brief": {
+      "en": "No reference audio.",
+      "tr": "Referans ses yok."
+    }
+  },
+  "practice": {
+    "measurement": [
+      "D"
+    ],
+    "engineSteps": [
+      "A0"
+    ],
+    "task": {
+      "en": "Answer 8 questions by ear. You hear string 6 first, then one open string. Say which string the second one was.",
+      "tr": "8 soruyu kulaktan cevapla. Önce 6. teli, sonra bir açık teli duyarsın. İkincisinin hangi tel olduğunu söyle."
+    },
+    "pass": {
+      "levelDefault": false,
+      "text": {
+        "en": "At least 7 of 8 answers correct.",
+        "tr": "8 cevabın en az 7'si doğru."
+      },
+      "minCorrect": 7
+    },
+    "drill": {
+      "type": "diagram_match",
+      "count": 8,
+      "params": {
+        "set": "open_string_by_ear",
+        "strings": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ],
+        "reference": 6
+      }
+    }
+  },
+  "fallback": "noEngine",
+  "safety": [
+    "G1",
+    "Ç"
+  ],
+  "prerequisites": [],
+  "selfCheck": [],
+  "commonErrors": [
+    {
+      "error": {
+        "en": "Different string: the one next to it.",
+        "tr": "Farklı tel: hemen yanındaki tel."
+      },
+      "fix": {
+        "en": "Play your answer and the expected string one after the other, and listen for which one is higher.",
+        "tr": "Cevabını ve beklenen teli art arda çal; hangisinin daha tiz olduğunu dinle."
+      }
+    },
+    {
+      "error": {
+        "en": "Different string: string 1 and string 6 swapped.",
+        "tr": "Farklı tel: 1. tel ile 6. tel karıştı."
+      },
+      "fix": {
+        "en": "Both are E. String 6 is the lowest sound of the six, string 1 the highest.",
+        "tr": "İkisi de Mi'dir. Altı telin en pesi 6. tel, en tizi 1. teldir."
+      }
+    },
+    {
+      "error": {
+        "en": "Couldn't hear the low string well.",
+        "tr": "Pes teli iyi duyamadım."
+      },
+      "fix": {
+        "en": "Phone speakers play low notes softly. Use headphones or raise the volume a little.",
+        "tr": "Telefon hoparlörü pes notaları kısık çalar. Kulaklık tak ya da sesi biraz aç."
+      }
+    }
+  ],
+  "adaptation": {
+    "en": "First play strings 6 and 1 on your guitar and say their numbers aloud. Add string 5, then one more string at a time.",
+    "tr": "Önce gitarında 6. ve 1. teli çal, numaralarını yüksek sesle söyle. Sonra 5. teli, ardından her seferinde bir tel daha ekle."
+  },
+  "minutes": 6,
+  "expertPending": true
+}

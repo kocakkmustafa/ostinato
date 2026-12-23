@@ -88,10 +88,13 @@ final class V1CourseLesson {
   /// A checkpoint this build runs and measures part by part.
   bool get hasTestFlow => lesson.practice.sections.isNotEmpty;
 
-  /// F2.6: a lesson whose on-screen drill this build can generate.
+  /// F2.6: a lesson whose on-screen drill this build can generate. The drill
+  /// of a level test is only one of its parts (O2-146): on its own it would
+  /// pass the test and open the next level, so it runs as a part or not at all.
   bool get drillReady => switch (lesson.practice.anyDrill) {
     final drill? =>
-      const {
+      unitId != id &&
+          const {
             V1LessonAvailability.drillSoon,
             V1LessonAvailability.selfCheck,
             V1LessonAvailability.held,

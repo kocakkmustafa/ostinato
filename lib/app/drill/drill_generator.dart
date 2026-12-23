@@ -114,6 +114,12 @@ enum DrillPromptKind {
 
   /// YENİ-54: two-choice, TAB number or note name (`v0` = the situation id).
   tabOrNote,
+
+  /// O2-146, heard: "Which open string was it?" (options: string numbers).
+  openString,
+
+  /// The same after a known string (`v0` = its number).
+  openStringAfter,
 }
 
 enum DrillEntryKind { rhythm, melody }
@@ -224,7 +230,9 @@ bool isHeard(DrillPromptKind k) => switch (k) {
   DrillPromptKind.stepSize ||
   DrillPromptKind.halfStepPlace ||
   DrillPromptKind.degreeOverDrone ||
-  DrillPromptKind.staffMatch => true,
+  DrillPromptKind.staffMatch ||
+  DrillPromptKind.openString ||
+  DrillPromptKind.openStringAfter => true,
   _ => false,
 };
 
@@ -335,6 +343,7 @@ const Map<String, Set<String>> _supportedSets = {
     'pentatonic_roots',
     'triad_tones',
     'fretting_finger_numbers',
+    'open_string_by_ear',
   },
   'symbol_match': {'roman_numeral_chords', 'seventh_chord_spelling'},
 };
@@ -496,6 +505,9 @@ bool supportsDrill(V1Drill drill) {
   if (diagram == 'keyboard') return set == 'major_scale_steps';
   if (diagram == 'hand') return set == 'fretting_finger_numbers';
   if (set == 'fretting_finger_numbers') return false;
+  if (set == 'open_string_by_ear') {
+    return diagram == null || diagram == 'guitar';
+  }
   return diagram == null || diagram == 'fretboard';
 }
 
@@ -559,6 +571,7 @@ List<DrillQuestion> generateDrill(V1Drill drill, {required int seed}) {
     'pentatonic_roots' => g.pentatonic,
     'triad_tones' => g.triadTones,
     'fretting_finger_numbers' => g.fingerNumber,
+    'open_string_by_ear' => g.openString,
     'roman_numeral_chords' => g.roman,
     'seventh_chord_spelling' => g.seventh,
     'twelve_bar_blues' => g.blues,
@@ -971,6 +984,43 @@ final class _Gen {
     sound: sound,
     optionSounds: optionSounds,
   );
+
+  /// One open string is plucked, after the open string [reference] when the
+  /// lesson names one. The options keep the order of `strings`; "play my
+  /// answer" and "play the expected" play the answered string alone.
+  DrillQuestion openString() {
+    final strings = guitarStrings();
+    if (strings.length < 2 || strings.toSet().length != strings.length) {
+      throw const FormatException('strings must be two or more, all different');
+    }
+    final reference = p['reference'];
+    if (reference != null &&
+        (reference is! int || reference < 1 || reference > 6)) {
+      throw const FormatException('reference must be a string 1–6');
+    }
+    DrillNote pluck(double at, int string) => DrillNote(
+      at: at,
+      midi: fretMidi(string, 0).toDouble(),
+      seconds: 1.4,
+      timbre: DrillTimbre.string,
+    );
+    final string = pick(strings);
+    return heard(
+      kind: reference == null
+          ? DrillPromptKind.openString
+          : DrillPromptKind.openStringAfter,
+      answer: '$string',
+      options: [for (final s in strings) '$s'],
+      values: {'v0': ?reference},
+      sound: DrillSound([
+        if (reference is int) pluck(0, reference),
+        pluck(reference == null ? 0 : 1.7, string),
+      ]),
+      optionSounds: [
+        for (final s in strings) DrillSound([pluck(0, s)]),
+      ],
+    );
+  }
 
   DrillQuestion tempoCompare() {
     final base = ints('baseBpm', [70, 110]);
