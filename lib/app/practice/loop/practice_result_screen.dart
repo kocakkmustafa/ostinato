@@ -106,6 +106,10 @@ class PracticeResultScreen extends StatelessWidget {
   /// Rhythm-only line: "different" means early or late (A3 onset timing).
   bool get _rhythm => summary.gate.criteria.rhythm;
 
+  /// O2-070: too little was heard, so no number that judges the playing is
+  /// shown; only what was heard and the tempo stay.
+  bool get _withheld => summary.verdictWithheld;
+
   @override
   Widget build(BuildContext context) {
     final palette = OstinatoPalette.of(context);
@@ -159,7 +163,9 @@ class PracticeResultScreen extends StatelessWidget {
                       _rhythm
                           ? uiText(context, RhythmCopy.onTime)
                           : localized(context, 'Accuracy', 'Doğruluk'),
-                      s.accuracy == null
+                      _withheld
+                          ? uiText(context, ResultLayerCopy.notMeasured)
+                          : s.accuracy == null
                           ? '—'
                           : appPercent(context, s.accuracy!),
                       key: const Key('result-accuracy'),
@@ -180,7 +186,9 @@ class PracticeResultScreen extends StatelessWidget {
                       _line(
                         context,
                         localized(context, 'Timing', 'Zamanlama'),
-                        s.medianTimingMs == null
+                        _withheld
+                            ? uiText(context, ResultLayerCopy.notMeasured)
+                            : s.medianTimingMs == null
                             ? localized(
                                 context,
                                 'calibrate first',
@@ -210,6 +218,7 @@ class PracticeResultScreen extends StatelessWidget {
                       ),
                     ),
                     if (_rhythm &&
+                        !_withheld &&
                         !s.timingCalibrated &&
                         lesson.practice.tempo != null)
                       Padding(
@@ -381,6 +390,7 @@ class PracticeResultScreen extends StatelessWidget {
 
   Widget _gate(BuildContext context, PassGate gate) {
     final palette = OstinatoPalette.of(context);
+    bool withheld(GateCheck c) => _withheld && c.judgesPlaying;
     String check(GateCheck c) => switch (c.kind) {
       GateCheckKind.accuracy => localized(
         context,
@@ -472,10 +482,16 @@ class PracticeResultScreen extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    c.ok ? Icons.check_circle : Icons.radio_button_unchecked,
+                    withheld(c)
+                        ? Icons.help_outline
+                        : c.ok
+                        ? Icons.check_circle
+                        : Icons.radio_button_unchecked,
                     size: 16,
                     color: palette.ink,
-                    semanticLabel: c.ok
+                    semanticLabel: withheld(c)
+                        ? uiText(context, ResultLayerCopy.notMeasured)
+                        : c.ok
                         ? localized(context, 'met', 'sağlandı')
                         : localized(context, 'not met', 'sağlanmadı'),
                   ),
@@ -847,7 +863,7 @@ class PracticeResultScreen extends StatelessWidget {
                 ),
             ],
           ),
-          if (_rhythm) _earlyLate(context),
+          if (_rhythm && !_withheld) _earlyLate(context),
           for (final o in summary.lastMarks.values)
             if (o.mark == PracticeMark.differentNote &&
                 o.observedMidi != null &&

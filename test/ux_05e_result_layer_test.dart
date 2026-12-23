@@ -545,10 +545,25 @@ void main() {
     testWidgets('accuracy is over decided notes; heard is its own line', (
       t,
     ) async {
-      await _showResult(t, _summary([_c, _c, _c, _c, _c, _c, _u, _u]));
+      await _showResult(t, _summary([_c, _c, _c, _c, _c, _c, _c, _u]));
       expect(
         t.widget<Text>(find.byKey(const Key('result-accuracy'))).data,
         contains('100'),
+      );
+      expect(
+        t.widget<Text>(find.byKey(const Key('result-heard'))).data,
+        contains('88'),
+      );
+    });
+
+    // O2-070: 75 % heard is under the bar of 80 %, so 6 of 6 is no "100 %".
+    testWidgets('under the heard bar: heard stays, accuracy is not measured', (
+      t,
+    ) async {
+      await _showResult(t, _summary([_c, _c, _c, _c, _c, _c, _u, _u]));
+      expect(
+        t.widget<Text>(find.byKey(const Key('result-accuracy'))).data,
+        'Not measured',
       );
       expect(
         t.widget<Text>(find.byKey(const Key('result-heard'))).data,

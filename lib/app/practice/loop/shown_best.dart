@@ -1,3 +1,4 @@
+import 'practice_outcome.dart';
 import 'practice_progress_store.dart';
 import 'practice_record_parts.dart';
 
@@ -60,8 +61,11 @@ final class ShownAttempt extends ShownBest {
   int get bpm => attempt.bpm;
   double get heard => ShownBest._heard(attempt);
 
-  /// Null when no note could be decided.
-  double? get accuracy => ShownBest._accuracy(attempt);
+  /// Null when no note could be decided, or when too little was heard to say
+  /// anything about the playing (O2-070).
+  double? get accuracy => heard < PassCriteria.defaultMinHeard - 1e-9
+      ? null
+      : ShownBest._accuracy(attempt);
 }
 
 /// Three separate highs, possibly from three runs. Each needs its own label.

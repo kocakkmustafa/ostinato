@@ -65,13 +65,15 @@ const int practiceCriteriaVersion = 1;
 final class PassCriteria {
   const PassCriteria({
     required this.minAccuracy,
-    this.minHeard = .8,
+    this.minHeard = defaultMinHeard,
     this.tempoGate = TempoGate.openingOpensNext,
     this.minCorrect,
     this.customText,
     this.expertPending = true,
     this.onTimeMs,
   });
+
+  static const double defaultMinHeard = .8;
 
   /// For a rhythm-only line ([onTimeMs] set) this is the on-time ratio.
   final double minAccuracy;
@@ -136,6 +138,15 @@ final class GateCheck {
   final GateCheckKind kind;
   final bool ok;
   final double value, threshold;
+
+  /// Says something about the playing (not about the microphone or the tempo
+  /// that was set).
+  bool get judgesPlaying => switch (kind) {
+    GateCheckKind.accuracy ||
+    GateCheckKind.onTime ||
+    GateCheckKind.minCorrect => true,
+    GateCheckKind.heard || GateCheckKind.tempo => false,
+  };
 }
 
 /// Why a run cannot open a lesson even with good numbers.
@@ -221,6 +232,11 @@ final class PracticeRunSummary {
       : nextStep;
 
   int get total => correct + different + unheard;
+
+  /// O2-070: too little of the run was heard ([PassCriteria.minHeard]). The
+  /// few decided notes say nothing about the whole, so no share, timing or
+  /// "not met" is shown and none becomes a best accuracy.
+  bool get verdictWithheld => gate.heardTooLow;
 
   /// correct / (correct + different); null when nothing was decided.
   double? get accuracy =>
