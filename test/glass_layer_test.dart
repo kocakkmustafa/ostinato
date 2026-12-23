@@ -240,6 +240,26 @@ void main() {
         expect(t.takeException(), isNull);
       }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 
+      test('the iPhone app answers on this channel', () {
+        // Without the native side the setting would be lost without a sound.
+        final app = File('ios/Runner/AppDelegate.swift').readAsStringSync();
+        expect(
+          app,
+          allOf(
+            contains(
+              'static let channel = "${ReduceTransparency.channel.name}"',
+            ),
+            matches(
+              RegExp(
+                r'transparencySetting = TransparencySetting\(\s*channel: '
+                r'FlutterMethodChannel\(name: TransparencySetting\.channel, '
+                r'binaryMessenger: messenger\)\)',
+              ),
+            ),
+          ),
+        );
+      });
+
       testWidgets('Android is not asked', (t) async {
         answer(() => true);
         await open(t);
