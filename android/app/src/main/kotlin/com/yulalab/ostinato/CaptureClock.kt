@@ -33,6 +33,8 @@ internal class CaptureClock(
   private var settled = settleMs == 0
   private var lateUs: Long? = null // where the clock would move to while its lateness still falls
   private var lateFrom = 0L
+  private var owed = false // the move is due, but waiting sound was being read just then
+  private var lastReadUs = Long.MIN_VALUE // how late the read before was
 
   private fun us(count: Long) = count * 1_000_000 / sampleRate
 
@@ -52,7 +54,11 @@ internal class CaptureClock(
   fun startUs(count: Int, calledUs: Long, returnedUs: Long): Long? {
     val before = samples
     samples += count
-    recent.addLast(Read(returnedUs - us(samples), count))
+    val readUs = returnedUs - us(samples)
+    // Less late than the one before: waiting sound is being read right now, so the clock does not move on this read.
+    val catchingUp = readUs + DRAIN_US < lastReadUs
+    lastReadUs = readUs
+    recent.addLast(Read(readUs, count))
     recentSamples += count
     while (recentSamples - recent.first().samples >= windowSamples) {
       recentSamples -= recent.removeFirst().samples
@@ -72,6 +78,7 @@ internal class CaptureClock(
     // The clock can not be earlier than this: what was unread at one moment, less a full buffer. When
     // the read returns, its own samples have left the buffer, perhaps long before.
     val overflow = maxOf(calledUs - us(before), returnedUs - us(samples)) - bufferUs
+    lateUs.let { if (it == null || leastLate < it - DRAIN_US) owed = false }
     val origin = when {
       known == null || !settled -> leastLate
       overflow - known > HOLE_US -> {
@@ -81,7 +88,11 @@ internal class CaptureClock(
         recentSamples = 0
         overflow
       }
-      whole && leastLate - known > HOLE_US -> if (stoppedFalling(leastLate)) leastLate else known
+      (whole || owed) && leastLate - known > HOLE_US -> {
+        val due = stoppedFalling(leastLate)
+        owed = due && catchingUp
+        if (due && !catchingUp) leastLate else known
+      }
       // The two clocks drift apart slowly; a small step stays under every limit in Dart.
       leastLate < known || whole -> {
         // Never more than half of the buffer before, so that no buffer starts before another.
