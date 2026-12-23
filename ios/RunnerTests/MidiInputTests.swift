@@ -116,6 +116,36 @@ final class MidiInputTests: XCTestCase {
     wait("plays again") { self.bytes(self.ids()[1]) == [[0x90, 0x3e, 0x50]] }
   }
 
+  func testListeningWhileHiddenWaitsForTheReturn() {
+    plug()
+    input = MidiInput(includeVirtual: true, center: center)
+    center.post(name: UIApplication.didEnterBackgroundNotification, object: nil)
+    XCTAssertNil(input.onListen(withArguments: nil) { [weak self] event in
+      if let event = event as? [String: Any] { self?.log.append(event) }
+    })
+    settle()
+    XCTAssertEqual(types(), ["suspended"])
+    center.post(name: UIApplication.willEnterForegroundNotification, object: nil)
+    wait("connected") { self.ids().count == 1 }
+  }
+
+  func testClockComesFourTimesASecondAtMostAndHidesNoNote() {
+    plug()
+    start()
+    wait("connected") { self.ids().count == 1 }
+    let from = CACurrentMediaTime() - 1
+    let sent: [(Double, UInt32)] = [
+      (0, 0x10f8_0000), (0.02, 0x10f8_0000), (0.04, 0x2090_3c50), (0.06, 0x10f8_0000), (0.28, 0x10f8_0000),
+      (0.30, 0x10f8_0000), (0.50, 0x10f8_0000), (0.52, 0x2080_3c00),
+    ]
+    for (at, word) in sent {
+      XCTAssertEqual(keyboard.send(word, at: AVAudioTime.hostTime(forSeconds: from + at)), noErr)
+    }
+    // The clocks at 0, 0.30 (0.26 after the note) and no other.
+    wait("release") { self.bytes(self.ids()[0]).last == [0x80, 0x3c, 0] }
+    XCTAssertEqual(bytes(ids()[0]), [[0xf8], [0x90, 0x3c, 0x50], [0xf8], [0x80, 0x3c, 0]])
+  }
+
   func testCancelEndsEverything() {
     plug()
     start()

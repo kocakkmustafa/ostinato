@@ -48,12 +48,12 @@ final class MidiKeyboard {
   /// new one started.
   void start() {
     if (_events.isClosed || _subscription != null) return;
-    _status.value = MidiKeyboardStatus.listening;
     _subscription = _port.events.listen(
       _receive,
       onError: (Object _, StackTrace _) => _fail(),
       onDone: _fail,
     );
+    _status.value = MidiKeyboardStatus.listening;
   }
 
   /// Closes the keyboards; the note off of every held key is on its way.

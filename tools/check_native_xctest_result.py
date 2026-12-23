@@ -85,6 +85,8 @@ _TESTS_BY_CLASS = (
         "testPulledSourceIsLostAndTheNextOneIsNew",
         "testSourceThatGoesOfflineIsLost",
         "testBackgroundClosesAndReturnConnectsAgain",
+        "testListeningWhileHiddenWaitsForTheReturn",
+        "testClockComesFourTimesASecondAtMostAndHidesNoNote",
         "testCancelEndsEverything",
         "testSourcesOfAppsAreNotReadOutsideDebugBuilds",
         "testOnlyKeyMessagesAreKept",
