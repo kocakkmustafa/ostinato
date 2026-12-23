@@ -2398,6 +2398,9 @@
 "9d1de4e681ad49fc":"Desta vez não foi possível medir o atraso. Você pode tentar de novo.",
 "945c00098b9669f0":"O Android chama essa permissão de “Dispositivos por perto”.",
 "3ff9806c71bcb5b4":"A entrada de teclado deste celular não iniciou.",
-"eb21941e9fba69ec":"O atraso não pode ser medido aqui: o teclado não informa um nome ou a saída de som é desconhecida."
+"eb21941e9fba69ec":"O atraso não pode ser medido aqui: o teclado não informa um nome ou a saída de som é desconhecida.",
+"47e3f712b1774f49":"Esta compra está aguardando aprovação na loja. Assim que for aprovada, sua assinatura será ativada sozinha; não é preciso comprar de novo.",
+"bf8d6a01b1ec6ef8":"Segundo a loja, esta compra expirou ou foi reembolsada, por isso não ativa uma assinatura.",
+"5e747be943c913f0":"Recebemos sua compra. Informe seu mês e ano de nascimento para concluí-la; não é preciso comprar de novo."
 }
 }

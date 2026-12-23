@@ -2398,6 +2398,9 @@
 "9d1de4e681ad49fc":"Questa volta non è stato possibile misurare il ritardo. Puoi riprovare.",
 "945c00098b9669f0":"Android chiama questa autorizzazione “Dispositivi nelle vicinanze”.",
 "3ff9806c71bcb5b4":"L'ingresso per tastiere di questo telefono non si è avviato.",
-"eb21941e9fba69ec":"Qui il ritardo non si può misurare: la tastiera non fornisce un nome o l'uscita audio non è nota."
+"eb21941e9fba69ec":"Qui il ritardo non si può misurare: la tastiera non fornisce un nome o l'uscita audio non è nota.",
+"47e3f712b1774f49":"Questo acquisto è in attesa di approvazione nello store. Dopo l'approvazione, l'abbonamento si attiva da solo; non serve acquistarlo di nuovo.",
+"bf8d6a01b1ec6ef8":"Secondo lo store, questo acquisto è scaduto o è stato rimborsato, quindi non attiva un abbonamento.",
+"5e747be943c913f0":"Abbiamo ricevuto il tuo acquisto. Inserisci mese e anno di nascita per completarlo; non serve acquistare di nuovo."
 }
 }

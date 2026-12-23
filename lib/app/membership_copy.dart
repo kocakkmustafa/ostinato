@@ -62,6 +62,27 @@ abstract final class MembershipCopy {
     'Doğum ay ve yılını gir',
   );
 
+  /// O2-059: the store waits for somebody's approval (a parent, or a slow way
+  /// to pay). It can take days and can be refused, so it says only what
+  /// happens after a yes.
+  static const UiCopy pendingApproval = (
+    'This purchase is waiting for approval in the store. Once it is approved, your membership opens by itself; you do not need to buy it again.',
+    'Bu satın alma mağazada onay bekliyor. Onaylanınca üyeliğin kendiliğinden açılır; yeniden satın alman gerekmez.',
+  );
+
+  /// O2-059: the store knows the purchase, and it is over.
+  static const UiCopy purchaseEnded = (
+    'The store says this purchase has ended or was refunded, so it does not open a membership.',
+    'Mağazaya göre bu satın almanın süresi doldu ya da ücreti iade edildi; bu yüzden üyelik açmıyor.',
+  );
+
+  /// O2-059: paid, but the server needs a stated age first. The button below
+  /// it is [ageFirstButton].
+  static const UiCopy purchaseNeedsAge = (
+    'We received your purchase. Enter your birth month and year to finish it; you do not need to buy it again.',
+    'Satın alman bize ulaştı. Tamamlamak için doğum ay ve yılını gir; yeniden satın alman gerekmez.',
+  );
+
   static const List<UiCopy> all = [
     signInFirst,
     refundGuide,
@@ -71,5 +92,8 @@ abstract final class MembershipCopy {
     restoreRequired,
     ageFirst,
     ageFirstButton,
+    pendingApproval,
+    purchaseEnded,
+    purchaseNeedsAge,
   ];
 }

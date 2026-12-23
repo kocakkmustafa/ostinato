@@ -11954,6 +11954,9 @@
 "9d1de4e681ad49fc":"The delay could not be measured this time. You can try again.",
 "945c00098b9669f0":"Android calls this permission “Nearby devices”.",
 "3ff9806c71bcb5b4":"The keyboard input of this phone did not start.",
-"eb21941e9fba69ec":"The delay can't be measured here: the keyboard gives no name, or the sound output is not known."
+"eb21941e9fba69ec":"The delay can't be measured here: the keyboard gives no name, or the sound output is not known.",
+"47e3f712b1774f49":"This purchase is waiting for approval in the store. Once it is approved, your membership opens by itself; you do not need to buy it again.",
+"bf8d6a01b1ec6ef8":"The store says this purchase has ended or was refunded, so it does not open a membership.",
+"5e747be943c913f0":"We received your purchase. Enter your birth month and year to finish it; you do not need to buy it again."
 }
 }
