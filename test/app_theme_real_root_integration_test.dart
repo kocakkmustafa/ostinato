@@ -21,10 +21,12 @@ import 'package:ostinato/app/audio/practice_audio_root.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/onboarding_store.dart';
-import 'package:ostinato/app/screens/library_screen.dart';
+import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
 
 import 'support/fake_practice_audio_port.dart';
+import 'support/slow_disk.dart';
+import 'support/stage_root.dart';
 
 const _accountA = '11111111-1111-4111-8111-111111111111';
 const _accountB = '22222222-2222-4222-8222-222222222222';
@@ -204,6 +206,12 @@ final class _HeldBootStore implements OnboardingStore {
 
   @override
   Future<void> markComplete() async {}
+
+  @override
+  Future<bool> stageIntroSeen() async => true;
+
+  @override
+  Future<void> markStageIntroSeen() async {}
 }
 
 typedef _Counters = ({int opens, int closes, int fences});
@@ -235,7 +243,7 @@ final class _RealApp {
   int captureCalls = 0;
   PracticeAudioRootOwner get owner => owners.single;
 
-  Future<void> mount(WidgetTester tester, {bool waitForLibrary = true}) async {
+  Future<void> mount(WidgetTester tester, {bool waitForStage = true}) async {
     expect(theme.loading, isFalse);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     const channel = MethodChannel('com.yulalab.ostinato/audio_capture');
@@ -280,17 +288,17 @@ final class _RealApp {
           find.byType(MaterialApp).evaluate().isNotEmpty,
       'Locale/catalog boot must publish the actual app and AudioRoot first',
     );
-    if (waitForLibrary) {
+    if (waitForStage) {
       await _waitFor(
         tester,
-        () => find.byType(LibraryScreen).evaluate().isNotEmpty,
+        () => stageSettled.evaluate().isNotEmpty,
         'The actual OstinatoApp must finish its packaged-content boot',
       );
     }
   }
 
   Future<void> unmount(WidgetTester tester) async {
-    await tester.pumpWidget(const SizedBox.shrink());
+    await dropStage(tester);
     final close = owner.lastFenceForTest;
     if (close != null) {
       await _complete(tester, close, 'Fake root disposal must finish');
@@ -669,12 +677,12 @@ void main() {
       );
       final app = _RealApp(theme);
       await app.mount(tester);
-      final library = find.byType(LibraryScreen);
-      final libraryElement = tester.element(library);
+      final stage = find.byType(StageHomeScreen);
+      final stageElement = tester.element(stage);
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
       final owner = app.owner;
       final before = _counts(app.port);
-      _presentation(tester.element(library), Brightness.light);
+      _presentation(tester.element(stage), Brightness.light);
       await _selectTheme(tester, theme, AppThemePreference.dark);
       final selected = await tester.runAsync(
         () => file.readAsBytes().timeout(_ioBound),
@@ -684,7 +692,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
       expect(theme.preference, AppThemePreference.dark);
       expect(theme.readFailed, isFalse);
-      expect(tester.element(library), same(libraryElement));
+      expect(tester.element(stage), same(stageElement));
       expect(
         tester.state<NavigatorState>(find.byType(Navigator)),
         same(navigator),
@@ -701,7 +709,7 @@ void main() {
         await tester.runAsync(() => file.readAsBytes().timeout(_ioBound)),
         selected,
       );
-      _presentation(tester.element(library), Brightness.dark);
+      _presentation(tester.element(stage), Brightness.dark);
       await app.unmount(tester);
     },
   );
@@ -713,7 +721,7 @@ void main() {
       final theme = await _memoryController(tester);
       final bundle = _HeldBootStore();
       final app = _RealApp(theme, held: bundle);
-      await app.mount(tester, waitForLibrary: false);
+      await app.mount(tester, waitForStage: false);
       await _waitFor(
         tester,
         () => find.byType(CircularProgressIndicator).evaluate().isNotEmpty,
@@ -770,7 +778,7 @@ void main() {
       expect(tester.state(find.byType(OstinatoApp)), same(appState));
       expect(bundle.calls, 1);
       expect(_counts(app.port), errorCounts);
-      expect(find.byType(LibraryScreen), findsNothing);
+      expect(find.byType(StageHomeScreen), findsNothing);
       expect(
         find.textContaining('fixture missing asset diagnostic'),
         findsNothing,
@@ -800,7 +808,7 @@ Future<void> _savedStartup(
   expect(theme.preference, saved);
   expect(theme.loading, isFalse);
   final app = _RealApp(theme, held: _HeldBootStore());
-  await app.mount(tester, waitForLibrary: false);
+  await app.mount(tester, waitForStage: false);
   await _waitFor(
     tester,
     () => find.byType(CircularProgressIndicator).evaluate().isNotEmpty,

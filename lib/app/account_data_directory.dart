@@ -40,7 +40,8 @@ Future<List<String>> localAccountIds(Directory root) async {
 }
 
 /// Called only after verified common-account deletion, with the user ID
-/// captured before remote sign-out. Sign-out and switching keep local data.
+/// captured before remote sign-out. Switching keeps local data; a sign-out keeps
+/// it unless the person asks to remove it (`AccountRemoval`, O2-060).
 Future<void> deleteAccountData(
   Directory root,
   String accountUserId, {

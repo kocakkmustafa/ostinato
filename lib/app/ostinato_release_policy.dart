@@ -45,22 +45,6 @@ const bool ostinatoCameraLessonsOpen = false;
 /// Rollback: leave this false (or revert the PR); no data depends on it.
 const bool ostinatoListenTryFixRepeatOpen = false;
 
-/// OST-P0-07 (founder, 2026-11-08, "Dört ürün ana talimatı" §7.4): the
-/// "ghost screen" on the existing practice screen. When true a small switch
-/// lets the player fade the guides (written line, "Listen first", visual
-/// beat) as measured practice repeats; "Show guides" brings them back at any
-/// time and start/stop stay reachable. Nothing is stored beyond the session
-/// and no skill is claimed. While false the practice screen is exactly as
-/// before. Rollback: leave this false (or revert the PR); no data depends on it.
-///
-/// Device-day define: `bool.fromEnvironment('OSTINATO_DEVDAY_GHOST_SCREEN')`,
-/// default false. Only a device-day profile build may pass
-/// --dart-define=OSTINATO_DEVDAY_GHOST_SCREEN=true;
-/// store/release builds never pass it; main default is false.
-const bool ostinatoGhostScreenOpen = bool.fromEnvironment(
-  'OSTINATO_DEVDAY_GHOST_SCREEN',
-);
-
 /// Founder decision 2026-10-25 (OST-K1): a 13–17 account still waiting for
 /// parental consent sees the subscription offers, and the purchase itself is
 /// left to the store's family controls (Ask to Buy / Google Play parental
@@ -76,37 +60,6 @@ const MotionTeenPurchasePolicy ostinatoTeenPurchasePolicy =
 /// each person turns it on for each account on each phone.
 const bool ostinatoProgressSyncAvailable = false;
 
-/// OST-P0-05 (founder master instruction 2026-11-08, section 7.4): the "first
-/// three minutes" flow, shown once after the welcome pages: tap the rhythm
-/// (no microphone permission), use your voice (permission asked at the moment
-/// of use, with a blameless return to tapping) or go straight to the library.
-/// Closed by default: while false the first launch is exactly the welcome
-/// pages followed by the library. Rollback: set this to false (or revert the
-/// PR); nothing is stored by the flow, so there is nothing to migrate.
-///
-/// Device-day define: `bool.fromEnvironment('OSTINATO_DEVDAY_FIRST_MINUTES')`,
-/// default false. Only a device-day profile build may pass
-/// --dart-define=OSTINATO_DEVDAY_FIRST_MINUTES=true;
-/// store/release builds never pass it; main default is false (OST-149).
-const bool ostinatoFirstThreeMinutesOpen = bool.fromEnvironment(
-  'OSTINATO_DEVDAY_FIRST_MINUTES',
-);
-
-/// OST-UX-05b (founder master instruction 2026-11-09, ADR-UX-001): the
-/// stage shell. While true the root after the welcome pages is the stage
-/// (the lesson the learner continues, one "Play", three handles, an opaque
-/// tool shelf) instead of the library. Closed by default: while false the
-/// root is the library exactly as before. Nothing is stored by the shell, so
-/// rollback is leaving this false (or reverting the PR).
-///
-/// Device-day define: `bool.fromEnvironment('OSTINATO_DEVDAY_STAGE_HOME')`,
-/// default false. Only a device-day profile build may pass
-/// --dart-define=OSTINATO_DEVDAY_STAGE_HOME=true;
-/// store/release builds never pass it; main default is false.
-const bool ostinatoStageHomeEnabled = bool.fromEnvironment(
-  'OSTINATO_DEVDAY_STAGE_HOME',
-);
-
 /// ADR-008 (SEC-OST-02, founder decision "b: parental consent flow",
 /// 2026-11-15/16): under-13 children enter through parental approval instead
 /// of the permanent age block. While false (default) the under-13 result is
@@ -116,6 +69,14 @@ const bool ostinatoStageHomeEnabled = bool.fromEnvironment(
 /// updates and Core's server side deployed. Rollback: leave this false (or
 /// revert the PR); a device that already holds the permanent block keeps it.
 const bool ostinatoParentalConsentEnabled = false;
+
+/// O2-161: keyboard input by cable (`lib/app/midi/`, `MidiInput.swift`,
+/// `MidiInput.kt`). While false the app makes no keyboard object and never
+/// touches the phone's MIDI system. The piano course is closed on its own by
+/// [ostinatoOpenInstruments]. Before this opens: a real cable and keyboard on
+/// both systems, and the piano screen that uses it (O2-164). Nothing is
+/// stored. Rollback: leave this false (or revert the PR).
+const bool ostinatoMidiKeyboardAvailable = false;
 
 /// OST-007: while false the settings row for crash reports is hidden and the
 /// consent answers no, so nothing is asked and nothing is sent. The sender

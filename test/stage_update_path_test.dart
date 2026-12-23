@@ -4,7 +4,7 @@
 // written by hand below, NOT through today's `toJson`; the store file has not
 // changed since 4f399e7, `git diff --stat 4f399e7 origin/main` on it is empty).
 // The root is entered the way `lib/main.dart` does it (`OstinatoHome`,
-// `alreadyOnboarded: true`, `stageHomeOpen: true`); only the stage builder is
+// `alreadyOnboarded: true`); only the stage builder is
 // swapped to inject the temp directory and the platform seams.
 //
 // Finding (reported, NOT tested as a wish): the stage has no guitar lesson
@@ -120,7 +120,6 @@ void main() {
           cueText: cueText,
           store: InMemoryOnboardingStore(),
           alreadyOnboarded: true,
-          stageHomeOpen: true,
           stageHomeBuilder: (_) => StageHomeScreen(
             catalog: catalog,
             progressFactory: (_) => V1PracticeProgressStore(
@@ -334,6 +333,8 @@ void main() {
         await t.tap(find.text(StageCopy.settings.$2));
         await settle(t);
         expect(settingsCalls, 1);
+        // The stage reads its files again on the way back (O2-072).
+        await t.pump(stageLoadTimeout);
         await dispose05f(t, rig);
       });
     });

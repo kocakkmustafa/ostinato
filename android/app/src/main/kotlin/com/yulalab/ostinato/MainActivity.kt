@@ -11,6 +11,7 @@ class MainActivity : FlutterActivity() {
   private val owner = Any()
   private val captureSlot = AudioCaptureHandlerSlot()
   private var audioBinding: PracticeAudioArbiter.Binding? = null
+  private var midiInput: MidiInput? = null
 
   override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
     val processOwner = AudioCaptureRuntime.registerEngine(applicationContext, owner, flutterEngine)
@@ -32,6 +33,8 @@ class MainActivity : FlutterActivity() {
     binding.register(engine)
     AudioEnvironmentChannel.register(engine, applicationContext)
     SensitiveScreenChannel.register(engine, this)
+    midiInput?.detach()
+    midiInput = AndroidMidiSystem.register(engine, applicationContext)
     // Auto-registration happened in super only for an Activity-owned engine.
     // Cached/external engines may have no plugin or an already installed bridge.
     val videoInstall = VendorVideoPermitBridge.installForEngine(
@@ -40,6 +43,14 @@ class MainActivity : FlutterActivity() {
         videoInstall != VendorVideoPermitBridge.InstallResult.REBOUND) {
       Log.w("OstinatoVideoPermit", "Video bridge unavailable: $videoInstall")
     }
+  }
+  override fun onStart() {
+    super.onStart()
+    midiInput?.setVisible(true)
+  }
+  override fun onStop() {
+    midiInput?.setVisible(false)
+    super.onStop()
   }
   override fun onResume() {
     super.onResume()
@@ -60,6 +71,8 @@ class MainActivity : FlutterActivity() {
   }
   override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
     SensitiveScreenChannel.unregister(flutterEngine)
+    midiInput?.detach()
+    midiInput = null
     captureSlot.retireIfEngine(flutterEngine)
     audioBinding?.takeIf { it.engine === flutterEngine }?.let {
       AudioCaptureRuntime.arbiter().closeAllGlobal(it)

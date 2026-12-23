@@ -65,6 +65,7 @@ Karar: Mevcut pratik ekranına küçük bir anahtar ("Öğrendikçe rehberleri a
 3. Güvenlik/maliyet: Ağ, ham ses, yeni bağımlılık, kalıcı depolama yok; maliyet farkı yok.
 4. Geri dönüş: bayrak kapalı bırakılır (varsayılan) ya da PR geri alınır; veri bağımlılığı yok.
 5. Kullanıcı: kademeli öğrenen gitar/kulak kullanıcısı; rehberi her an geri açabilir.
+Güncelleme 2026-12-22 (O2-073): bayrak ve cihaz günü define'ı silindi; anahtar sahne dışındaki ölçülü pratikte Başlat'ın altında, sahnede araç rafındaki Yardım'dadır, varsayılanı hâlâ kapalıdır. Başlat, Durdur ve Devam odağı birbirine devreder. Geri dönüş artık yalnız PR'ın geri alınmasıdır.
 
 ## ADR-007 — Şifreli cihaz-içi take deposu (OST-P0-08B): `cryptography` + `flutter_secure_storage`, saklama KAPALI
 Tarih: 2026-11-14 · Durum: KABUL (bileşen kuruldu; politika ve UI dokunulmadı)

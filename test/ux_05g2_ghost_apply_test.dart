@@ -5,7 +5,7 @@
 //   pekistirme : serit VAR, vurus VAR
 //   hatirlama  : serit YOK, vurus VAR
 //   bagimsiz   : serit YOK, vurus YOK
-// Bayrak KAPALI (ghostLevel null / sahne ghostOpen:false): ekran main ile ayni.
+// ghostLevel null (duz pratik): butun rehberler.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -170,16 +170,14 @@ void main() {
   group('05g2 sahne: depodaki basamak pratik ekranina yansir', () {
     Future<Rig05f> stage(
       WidgetTester t,
-      GhostLevel level, {
-      required bool ghost,
-    }) async {
+      GhostLevel level,
+    ) async {
       final rig = Rig05f();
       await boot05f(
         t,
         stage05g(
           rig,
           catalog,
-          ghost: ghost,
           ghostStore: MemoryGhostStore(GhostState(level: level)),
         ),
       );
@@ -191,10 +189,10 @@ void main() {
     }
 
     for (final level in GhostLevel.values) {
-      testWidgets('bayrak ACIK + ${level.name}: sahnede serit/vurus', (
+      testWidgets('${level.name}: sahnede serit/vurus', (
         t,
       ) async {
-        final rig = await stage(t, level, ghost: true);
+        final rig = await stage(t, level);
         expect(
           _strip,
           _stripShown[level]! ? findsOneWidget : findsNothing,
@@ -210,24 +208,13 @@ void main() {
       });
     }
 
-    testWidgets('bayrak KAPALI: depoda bagimsiz olsa da ekran main ile ayni', (
-      t,
-    ) async {
-      final rig = await stage(t, GhostLevel.independent, ghost: false);
-      expect(_strip, findsOneWidget);
-      expect(find.byKey(const Key('ghost-step-line-hidden')), findsNothing);
-      await _run(t, rig);
-      expect(_beat, findsOneWidget);
-      await dispose05f(t, rig);
-    });
-
     testWidgets(
       'elle secim: Yardim yuzeyinden Bagimsiz secilince serit gider',
       (t) async {
         final rig = Rig05f();
         await boot05f(
           t,
-          stage05g(rig, catalog, ghost: true, ghostStore: MemoryGhostStore()),
+          stage05g(rig, catalog, ghostStore: MemoryGhostStore()),
         );
         for (var i = 0; i < 4; i++) {
           await t.pump();
@@ -259,7 +246,7 @@ void main() {
     ) async {
       final store = _SlowStore(const GhostState(level: GhostLevel.independent));
       final rig = Rig05f();
-      await boot05f(t, stage05g(rig, catalog, ghost: true, ghostStore: store));
+      await boot05f(t, stage05g(rig, catalog, ghostStore: store));
       for (var i = 0; i < 4; i++) {
         await t.pump();
       }
@@ -285,7 +272,6 @@ void main() {
         stage05g(
           rig,
           only,
-          ghost: true,
           ghostStore: MemoryGhostStore(
             const GhostState(level: GhostLevel.independent),
           ),

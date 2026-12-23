@@ -12,6 +12,10 @@ import video_player_avfoundation
   private var audioEnvironmentMethods: FlutterMethodChannel?
   private var sensitiveScreenMethods: FlutterMethodChannel?
   private let sensitiveCover = SensitiveScreenCover()
+  private var midiInput: MidiInput?
+#if DEBUG
+  private let virtualKeyboard = VirtualKeyboard()
+#endif
 
   override func application(
     _ application: UIApplication,
@@ -99,6 +103,17 @@ import video_player_avfoundation
       cover.active = active
       result(nil)
     }
+    // O2-161: keyboard by cable. Nothing is opened until Dart listens.
+    midiInput?.detach()
+#if DEBUG
+    let midi = MidiInput(system: CoreMidiSystem(includeVirtual: true))
+    FlutterMethodChannel(name: VirtualKeyboard.channel, binaryMessenger: messenger)
+      .setMethodCallHandler { [virtualKeyboard] call, result in virtualKeyboard.handle(call, result: result) }
+#else
+    let midi = MidiInput(system: CoreMidiSystem(includeVirtual: false))
+#endif
+    midiInput = midi
+    FlutterEventChannel(name: MidiInput.channel, binaryMessenger: messenger).setStreamHandler(midi)
   }
 }
 

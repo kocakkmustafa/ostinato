@@ -88,12 +88,8 @@ void main() {
   });
 
   group('D2 eski panel sahnede yok', () {
-    // NOT: `ostinatoGhostScreenOpen` bir `const` oldugundan testte acilamaz ve
-    // sahne `ghostScreen: false` degerini sabit verir; o deger tek basina
-    // kirmizi uretmez. Bu yuzden eski panelin VARLIGI ayri kontrolle gosterilir
-    // (asagidaki "kontrol": ayni ekran `ghostScreen: true` ile `ghost-toggle`
-    // cizer) ve sahnede ARANAN sey bu gercek, cizilen anahtardir.
-    testWidgets('D2 kontrol: ghostScreen:true ile eski panel (ghost-toggle) '
+    // Kontrol: duz pratik eski paneli (`ghost-toggle`) cizer, sahne cizmez.
+    testWidgets('D2 kontrol: duz pratikte eski panel (ghost-toggle) '
         'cizilir; yani bulucu kirmizi olabilir', (t) async {
       final rig = Rig05f();
       await boot05f(
@@ -103,7 +99,6 @@ void main() {
             lesson: _lesson05h3(),
             progress: Mem05f(),
             seed: 1,
-            ghostScreen: true,
             controllerFactory: rig.factory,
           ),
         ),
@@ -113,14 +108,9 @@ void main() {
       await dispose05f(t, rig);
     });
 
-    testWidgets('D2: bayrak ACIK sahnede ghostScreen=false, eski panel yok, '
-        'yeni Yardim var', (t) async {
+    testWidgets('D2: sahnede eski panel yok, yeni Yardim var', (t) async {
       final rig = Rig05f();
-      await boot05f(t, stage05g(rig, catalog, ghost: true));
-      final screen = t.widget<PracticeLoopScreen>(
-        find.byType(PracticeLoopScreen),
-      );
-      expect(screen.ghostScreen, isFalse);
+      await boot05f(t, stage05g(rig, catalog));
       expect(find.byKey(const Key('ghost-toggle')), findsNothing);
       await _help(t);
       expect(find.byKey(const Key('ghost-help-surface')), findsOneWidget);
@@ -270,7 +260,6 @@ void main() {
           checksFactory: (_) => Checks05f(),
           controllerFactory: rig.factory,
           seed: 1,
-          ghostOpen: true,
           ghostStoreFactory: factory,
           tunerOpener: (_) async {},
         ),

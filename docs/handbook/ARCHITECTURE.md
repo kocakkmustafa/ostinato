@@ -18,7 +18,7 @@ The app is a thin shell over three parts: the shell in `lib/`, two sub-packages,
 | `curriculum/` | Lesson file model (`curriculum/v1_lesson.dart`) |
 | `design/` | Theme, tokens, app scope (`design/ostinato_tokens.dart`) |
 | `drill/` | Ear and chord drill generation and screens (`drill/drill_generator.dart`) |
-| `first_minutes/` | "First three minutes" flow (flag closed, section 6) |
+| `first_minutes/` | "First three minutes" flow, shown once after the welcome |
 | `licenses/` | In-app licence page and generated third-party list (`licenses/ostinato_licenses.dart`) |
 | `parental_consent/` | Under-13 consent screens, controller, wait-token file (`parental_consent/consent_token_store.dart`) |
 | `piano/` | Hand observer for the piano (not opened in 2.0, `ostinatoOpenInstruments`) |
@@ -54,8 +54,8 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 1.4 Motion Core pin
 
-- Pin: full 40-character commit `8add441d52d3ded33300176f98e171d3058d8941`, written once per dependency in `pubspec.yaml` (motion_account, motion_core, motion_content, motion_camera, motion_entitlements, all `git:` with `url: https://github.com/kocakkmustafa/motion-core.git`) and in both sub-packages (`packages/ostinato_audio/pubspec.yaml:24`, `packages/ostinato_posture/pubspec.yaml:14`). The comment at `pubspec.yaml:54-57` explains why all refs must be identical (Pub treats different ref strings as different sources). A test checks the pins: `test/dependency_pin_test.dart`.
-- The pin is the merge commit of core #113 on Core `main` (`8add441`, 2026-12-22); since the pin before it (`6f3ccde`) only `motion_account` changed under `packages/` (#113 and the texts of O2-095-C1). `motion_account` and `motion_entitlements` pin `supabase_flutter` exactly, so the app's own line in `pubspec.yaml` moves in the same change (2.18.5). `git log 8add441..origin/main` in the Core clone lists what the pin does not have.
+- Pin: full 40-character commit `6bcbbda197943a24b3167b15b2a6376941243ff8`, written once per dependency in `pubspec.yaml` (motion_account, motion_core, motion_content, motion_camera, motion_entitlements, all `git:` with `url: https://github.com/kocakkmustafa/motion-core.git`) and in both sub-packages (`packages/ostinato_audio/pubspec.yaml:24`, `packages/ostinato_posture/pubspec.yaml:14`). The comment at `pubspec.yaml:54-57` explains why all refs must be identical (Pub treats different ref strings as different sources). A test checks the pins: `test/dependency_pin_test.dart`.
+- The pin is the merge commit of core #114 on Core `main` (`6bcbbda`, 2026-12-22); since the pin before it (`8add441`) only `motion_entitlements` changed under `packages/`: a subscription of a deleted account moves only after "Restore purchases" (O2-052-R). `motion_account` and `motion_entitlements` pin `supabase_flutter` exactly, so the app's own line in `pubspec.yaml` moves in the same change (2.18.5). `git log 6bcbbda..origin/main` in the Core clone lists what the pin does not have.
 - Core packages the app imports in `lib/`: `motion_account`, `motion_entitlements`, `motion_content`, `motion_camera`, `motion_core` (import counts from `grep` over `lib/`; the rule is in `test/architecture_boundary_test.dart:13-16`).
 - Core packages present in Core but not used by the app: `motion_audio`, `motion_feedback`, `motion_media`, `motion_platform_signals`, `motion_store`, `motion_telemetry` (`core:packages/`); some are transitive (not verified which).
 
@@ -81,7 +81,7 @@ The boundary test forbids packages from importing the app or each other and from
 
 ### 2.3 Purchase and entitlement verification
 
-1. The app starts one purchase listener at launch (`main.dart:59`, wired at `motion_account_bootstrap.dart:309`, gated by `ostinatoPaidFeaturesAvailable`, `ostinato_release_policy.dart:6`). It reports each store update through `membership_purchase_hub.dart`.
+1. The app starts one purchase listener at launch (`main.dart:59`, wired at `motion_account_bootstrap.dart:309`, gated by `ostinatoPaidFeaturesAvailable`, `ostinato_release_policy.dart:6`). It reports each store update through `membership_purchase_hub.dart`. It tells the server whether the person pressed "Restore purchases": only then does the subscription of a deleted account move to the signed-in one. Without the press the server answers 409 `purchase_restore_required`; the hub remembers that for the account and the membership page names the button.
 2. Core's entitlement adapter calls the Supabase edge function `motion-verify-purchase` with the store evidence (`core:packages/motion_entitlements/lib/src/supabase_server_adapter.dart:27-28`).
 3. The function requires a Bearer token and resolves the user (`core:supabase/functions/motion-verify-purchase/index.ts:47-48`, `:74`), applies a per-user rate limit (`:85`), then verifies with Apple or Google (`:95-96`, provider code in `core:supabase/functions/_shared/motion_store_provider.ts`).
 4. It writes the result to table `motion_entitlements` with the service role (`index.ts:148`, `:164`, `:169`). The table has row-level security with a select-own policy (`core:supabase/migrations/20260924230933_motion_foundation.sql:11`, `:30`, `:43-45`).
@@ -137,7 +137,7 @@ flowchart LR
 | Device to store | Purchase, restore, Ask-to-Buy results | The platform store account (store SDK; policy `ostinatoTeenPurchasePolicy`, `ostinato_release_policy.dart:66`) |
 | Supabase to store | Receipt verification, store notifications | Provider credentials held as function secrets (names in `core:supabase/functions/_shared/motion_store_provider.ts`; values not in any repo) |
 | Supabase internal | Edge function to database | Service-role key inside the function; clients are limited by RLS policies (`core:supabase/migrations/20260924230933_motion_foundation.sql:29-45`) |
-| Device to yulalab.com | Terms and privacy links opened in the browser; nothing is sent by the app (`ostinato_membership_page.dart:702`, `:709`) | None (public pages) |
+| Device to yulalab.com | Terms and privacy links opened in the browser; nothing is sent by the app (`ostinato_membership_page.dart:769`, `:776`) | None (public pages) |
 | Supabase to parent | One consent e-mail | SMTP credentials as function settings (flag closed) |
 | Device to Google model host | Build-time download of the pose model, not runtime (`tool/fetch_pose_model.sh:24`) | SHA-256 check in the script (`:22`) |
 
@@ -155,14 +155,11 @@ File `lib/app/ostinato_release_policy.dart` at this main. A "device-day define" 
 | `ostinatoCameraPracticeAvailable` | 24 | `false` | Live camera practice (sent to Core as camera coaching) |
 | `ostinatoCameraLessonsOpen` | 32 | `false` | Camera part of the camera lessons; lessons stay checklist-only |
 | `ostinatoListenTryFixRepeatOpen` | 42 | `false` | Listen, try, fix, repeat loop in the practice result |
-| `ostinatoGhostScreenOpen` | 56 | device-day define, default `false` | Fading practice guides |
 | `ostinatoTeenPurchasePolicy` | 66 | `storeFamilyControls` | 13-17 accounts waiting for consent see offers; the store family controls decide the purchase |
 | `ostinatoProgressSyncAvailable` | 73 | `false` | Lesson progress between two phones; while false there is no card, no state file and no network call |
-| `ostinatoFirstThreeMinutesOpen` | 87 | device-day define, default `false` | First-three-minutes flow after the welcome pages |
-| `ostinatoStageHomeEnabled` | 102 | device-day define, default `false` | Stage shell as the root instead of the library |
 | `ostinatoParentalConsentEnabled` | 114 | `false` | Under-13 parental consent flow; while false the under-13 result is the permanent age block |
 
-Closed: 8 (5 literal `false`, 3 device-day defines). Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`), and the camera comment says "two guitar setup lessons" (`:26-32`).
+The stage (root), the fading guides and the first three minutes have no switch any more (O2-072, O2-073, O2-074). Closed: 5, all literal `false`. Open: 2 (`ostinatoPaidFeaturesAvailable`, `ostinatoEarTrainingOpen`); two more are values, not switches. Comment drift: the ear-training comment still says "48 lessons + 2 level tests" (`:17`) while the tree counts 65 + 2 (`python3 tool/count_lessons.py`), and the camera comment says "two guitar setup lessons" (`:26-32`).
 
 ## 5. Known gaps in this map
 

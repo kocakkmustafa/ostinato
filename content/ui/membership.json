@@ -27,6 +27,11 @@
       "tr": "Bu abonelik başka bir hesaba bağlı. Kullanmak için satın aldığın hesapla giriş yap."
     },
     {
+      "id": "restoreRequired",
+      "en": "To use this store subscription with your account, choose “{v0}”.",
+      "tr": "Bu mağaza aboneliğini hesabında kullanmak için “{v0}” düğmesine dokun."
+    },
+    {
       "id": "ageFirst",
       "en": "To show the right membership options, Ostinato first needs your birth month and year.",
       "tr": "Doğru üyelik seçeneklerini gösterebilmemiz için önce doğum ay ve yılını girmen gerekiyor."
