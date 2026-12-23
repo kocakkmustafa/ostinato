@@ -537,7 +537,7 @@ fn key_line(value: Option<&Json>) -> Read<KeyLine> {
     let Some(bars) = m.int("bars", 4..=16).filter(|bars| bars % 4 == 0) else {
         return fail("Key line bars must be 4, 8, 12 or 16");
     };
-    let lines = if m.0.contains_key("lines") {
+    let lines = if m.0.get("lines").is_some() {
         m.int("lines", 1..=8)
     } else {
         Some(1)
