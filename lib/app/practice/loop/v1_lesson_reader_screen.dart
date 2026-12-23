@@ -135,7 +135,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     }
   }
 
-  late final List<bool> _ticks = List.filled(_itemCount, false);
+  /// What is ticked, by [_itemKeys]: the list changes when a drill closes or
+  /// opens again while the page is shown (O2-143).
+  final Set<Object> _ticked = {};
   bool _saving = false;
   bool _saveFailed = false;
   bool _tunerMissed = false;
@@ -332,9 +334,9 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     super.dispose();
   }
 
-  int get _itemCount => _l.lesson.selfCheck.isNotEmpty
-      ? _l.lesson.selfCheck.length
-      : _genericItems.length;
+  List<Object> get _itemKeys => _l.lesson.selfCheck.isNotEmpty
+      ? _l.lesson.selfCheck
+      : [for (final (copy, _) in _genericItems) copy];
 
   List<(UiCopy, Map<String, Object?>)> get _genericItems {
     final target = _l.lesson.practice.tempo?.target;
@@ -793,7 +795,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
                   ),
               ]),
             // Nothing was judged on a page without a drill or test: offered,
-            // not asked for. A drill or test part says it after a miss.
+            // not asked for. A drill or test part says it after a miss; the ear
+            // part of the Level 1 test leaves it here (O2-143).
             if (!done && !_hasTestFlow && (!_hasDrill || _partDrill))
               WayBackCard(
                 wayBack: widget.wayBack,
@@ -870,7 +873,8 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     TextStyle body,
   ) {
     final palette = OstinatoPalette.of(context);
-    final allTicked = _ticks.every((t) => t);
+    final keys = _itemKeys;
+    final allTicked = _ticked.containsAll(keys);
     // Passed by answers or a test: no list of ticks the learner never made.
     final passed =
         _check?.evidence == V1CheckEvidence.drillPass ||
@@ -894,12 +898,14 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
           key: Key('v1-reader-check-$i'),
           contentPadding: EdgeInsets.zero,
           controlAffinity: ListTileControlAffinity.leading,
-          value: done || _ticks[i],
+          value: done || _ticked.contains(keys[i]),
           onChanged: done
               ? null
-              : (v) => setState(() {
-                  _ticks[i] = v ?? false;
-                }),
+              : (v) => setState(
+                  () => v ?? false
+                      ? _ticked.add(keys[i])
+                      : _ticked.remove(keys[i]),
+                ),
           title: Text(items[i], style: body),
         ),
       if (done)
