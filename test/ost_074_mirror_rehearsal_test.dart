@@ -18,24 +18,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
-import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/practice_audio_lease.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/ostinato_release_policy.dart';
+import 'package:ostinato/app/tuner/tuner_screen.dart' show TunerScreen;
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/camera/mirror_camera.dart';
 import 'package:ostinato/app/practice/camera/mirror_hold_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
+import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/practice_outcome.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
 import 'package:ostinato/app/practice/loop/reference_listen.dart';
-import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart'
     show SetupStep;
-import 'package:ostinato/app/tuner/tuner_screen.dart' show TunerScreen;
+import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 
 import 'support/fake_practice_audio_port.dart';

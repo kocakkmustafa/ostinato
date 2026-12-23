@@ -19,8 +19,8 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_result_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/practice_session_controller.dart';
-import 'package:ostinato/app/practice/loop/reference_listen.dart';
 import 'package:ostinato/app/practice/loop/result_layer_copy.dart';
+import 'package:ostinato/app/practice/loop/reference_listen.dart';
 import 'package:ostinato/app/stage/tool_shelf.dart';
 import 'package:permission_handler/permission_handler.dart';
 

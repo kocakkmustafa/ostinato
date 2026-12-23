@@ -16,8 +16,8 @@ import 'package:ostinato/app/stage/listening_off_store.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'support/localized_widget_ready.dart';
 import 'support/slow_disk.dart' show settleLayerLoads, settleStageLoad;
+import 'support/localized_widget_ready.dart';
 import 'support/ux_05f_rig.dart';
 
 /// (layer, handle key, a key inside the layer)

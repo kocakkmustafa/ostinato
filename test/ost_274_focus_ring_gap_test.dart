@@ -41,8 +41,8 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/stage/tool_shelf.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-import 'support/localized_widget_ready.dart';
 import 'support/slow_disk.dart' show settleLayerLoads, settleStageLoad;
+import 'support/localized_widget_ready.dart';
 import 'support/ux_05f_rig.dart';
 
 /// The ring's width (design/widgets.dart FocusRing) and the gap the ticket asks

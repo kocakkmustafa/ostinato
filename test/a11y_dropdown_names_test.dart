@@ -6,13 +6,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/app_locale_preferences.dart';
-import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/app_theme_preferences.dart';
 import 'package:ostinato/app/app_translation_catalog.dart'
     show localeForLanguageTag;
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/app_theme.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
 
 import 'support/labeled_control_guideline.dart';

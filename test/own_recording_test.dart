@@ -6,11 +6,11 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato/app/app_locale.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording_preference.dart';
-import 'package:ostinato/app/screens/settings_screen.dart';
 import 'package:ostinato_audio/ostinato_audio.dart';
 
 import 'practice_session_test.dart' show Rig, performance;

@@ -9,9 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/audio/mic_permission_gate.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:ostinato/app/curriculum/v1_lesson.dart';
 import 'package:ostinato/app/practice/loop/practice_loop_screen.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import 'support/practice_host.dart';
 import 'support/ux_05f_rig.dart';

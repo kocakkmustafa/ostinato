@@ -26,6 +26,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:ostinato/app/audio/audio_input_controller.dart';
 import 'package:ostinato/app/practice/debug/debug_fake_mic_channel.dart';
 import 'package:ostinato/app/practice/own_recording/own_recording.dart';
@@ -34,7 +35,6 @@ import 'package:ostinato/app/practice/setup/audio_environment.dart';
 import 'package:ostinato/app/practice/setup/latency_calibration.dart';
 import 'package:ostinato/app/practice/setup/setup_audio_controller.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
-import 'package:ostinato_audio/ostinato_audio.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'practice_session_test.dart' show Rig, performance;

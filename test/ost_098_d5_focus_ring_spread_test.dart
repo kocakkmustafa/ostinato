@@ -33,9 +33,9 @@ import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/app/stage/tool_shelf.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'support/slow_disk.dart' show settleLayerLoads, settleStageLoad;
 import 'support/focus_indicator_contrast.dart';
 import 'support/localized_widget_ready.dart';
-import 'support/slow_disk.dart' show settleLayerLoads, settleStageLoad;
 import 'support/ux_05f_rig.dart';
 
 /// Light and dark; the theme the app really ships (palette extension).

@@ -2,11 +2,11 @@
 // path, lifecycle, real exits, layout, semantics and "read only" proofs.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ostinato/app/audio/audio_input_controller.dart';
-import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/content.dart';
 import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/design/app_scope.dart';
+import 'package:ostinato/app/audio/audio_input_controller.dart';
+import 'package:ostinato/app/audio/mic_permission_gate.dart';
 import 'package:ostinato/app/practice/setup/setup_profile_store.dart';
 import 'package:ostinato/app/practice/setup/setup_wizard_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
