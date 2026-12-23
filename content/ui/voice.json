@@ -222,6 +222,11 @@
       "tr": "Okla işaretli cümleler aralığına sığsın diye bir oktav taşındı."
     },
     {
+      "id": "ownWindow",
+      "en": "Your notes today: {v0} to {v1}. Leave out every part and phrase that goes beyond them; that does not count against you.",
+      "tr": "Bugünkü notaların: {v0} ile {v1} arası. Bunun dışına çıkan her bölümü ve cümleyi atla; bu sana eksi yazılmaz."
+    },
+    {
       "id": "tooWide",
       "en": "This tune is wider than your saved range today. You can come back to it.",
       "tr": "Bu ezgi bugün kayıtlı aralığından geniş. Ona sonra dönebilirsin."

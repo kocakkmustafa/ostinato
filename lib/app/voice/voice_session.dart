@@ -27,6 +27,7 @@ final class VoiceSession extends ChangeNotifier {
     required this.task,
     required this.update,
     required this.accountAdult,
+    this.restricted = _never,
     required this.stopSignalsPassed,
     VoiceTracker? tracker,
     ReferenceListenController? listen,
@@ -44,6 +45,11 @@ final class VoiceSession extends ChangeNotifier {
   final Future<VoiceState> Function(VoiceState Function(VoiceState now) change)
   update;
   final Future<bool?> Function() accountAdult;
+
+  /// The device is held for a younger person. A read that failed says yes too,
+  /// so it closes this visit and is never kept.
+  final Future<bool> Function() restricted;
+  static Future<bool> _never() async => false;
   final bool stopSignalsPassed;
   final VoiceTracker tracker;
   final ReferenceListenController listen;
@@ -52,6 +58,7 @@ final class VoiceSession extends ChangeNotifier {
   VoiceState? state;
   bool unreadable = false;
   bool? _adult;
+  bool _restricted = false;
   bool _disposed = false;
 
   /// A sung task of this visit is open; its clock runs.
@@ -91,7 +98,7 @@ final class VoiceSession extends ChangeNotifier {
     state!,
     task.rules,
     clock(),
-    accountAdult: _adult,
+    accountAdult: _restricted ? false : _adult,
     stopSignalsPassed: stopSignalsPassed,
   );
 
@@ -105,10 +112,17 @@ final class VoiceSession extends ChangeNotifier {
   }
 
   Future<void> load() async {
-    _adult = await accountAdult();
-    // Kept as the same yes/no, so that a known younger age holds offline too.
+    _restricted = await restricted();
+    final adult = _adult = await accountAdult();
+    // A known younger age holds offline too.
     await _write(
-      (s) => s.corrected(clock()).stopped(clock()).copyWith(adult: _adult),
+      (s) => s
+          .corrected(clock())
+          .stopped(clock())
+          .copyWith(
+            adult: (adult ?? false) ? true : null,
+            younger: adult == null ? null : !adult,
+          ),
     );
   }
 
@@ -182,6 +196,10 @@ final class VoiceSession extends ChangeNotifier {
     final span = task.span;
     return span == null ? null : voicePlan(span, s, task.rules, bpm: bpm);
   }
+
+  /// The notes of today for a task that leaves the choice to the person.
+  VoiceWindow? get ownWindow =>
+      task.needsRange && _fits ? voiceWindow(state!, task.rules) : null;
 
   bool get _fits => switch (fit?.kind) {
     null || VoicePlanKind.whole || VoicePlanKind.part => true,

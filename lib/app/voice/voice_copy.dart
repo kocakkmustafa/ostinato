@@ -145,6 +145,10 @@ abstract final class VoiceCopy {
     'Phrases marked with an arrow moved by a whole octave to fit your range.',
     'Okla işaretli cümleler aralığına sığsın diye bir oktav taşındı.',
   );
+  static const UiCopy ownWindow = (
+    'Your notes today: {v0} to {v1}. Leave out every part and phrase that goes beyond them; that does not count against you.',
+    'Bugünkü notaların: {v0} ile {v1} arası. Bunun dışına çıkan her bölümü ve cümleyi atla; bu sana eksi yazılmaz.',
+  );
   static const UiCopy tooWide = (
     'This tune is wider than your saved range today. You can come back to it.',
     'Bu ezgi bugün kayıtlı aralığından geniş. Ona sonra dönebilirsin.',
@@ -298,6 +302,7 @@ abstract final class VoiceCopy {
     onlyListen,
     partSung,
     octaveMoved,
+    ownWindow,
     tooWide,
     matched,
     passed,

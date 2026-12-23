@@ -499,15 +499,25 @@ void main() {
       lowOn: voiceDay(noon),
       highOn: voiceDay(noon),
     );
-    VoiceGateStep after(VoiceFeeling f) => voiceGate(
-      wide.started(noon, edge).stopped(noon).felt(f, noon, note: 60),
-      edge,
+    const cool = VoiceTaskRules(lessonId: 'voc-s4-m15-13');
+    VoiceGateStep after(
+      VoiceFeeling f, {
+      VoiceTaskRules sung = edge,
+      VoiceTaskRules then = edge,
+    }) => voiceGate(
+      wide.started(noon, sung).stopped(noon).felt(f, noon, note: 60),
+      then,
       noon,
       accountAdult: true,
       stopSignalsPassed: true,
     ).step;
     expect(after(VoiceFeeling.easy), VoiceGateStep.open);
     expect(after(VoiceFeeling.oneNote), VoiceGateStep.edgeTomorrow);
+    expect(
+      after(VoiceFeeling.oneNote, sung: cool, then: cool),
+      VoiceGateStep.edgeTomorrow,
+    );
+    expect(after(VoiceFeeling.oneNote, sung: fast), VoiceGateStep.open);
   });
 
   test('the first-time text goes away after it was read again', () {

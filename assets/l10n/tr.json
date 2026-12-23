@@ -12006,6 +12006,7 @@
 "d8da40f59f57a682":"Elim kaydı, geri al",
 "800c6d0580e380b1":"Karşılaştırmaya yetecek kadar duyamadım; hiçbir şey hata sayılmaz. Biraz yaklaş ya da karşılaştırmasız söyle.",
 "7a8d2db1a3f83f35":"Bugün başka kaydırma yok. Başka bir şey ters gelmiyorsa kolay söyleme sürebilir.",
-"584983db487a1964":"Yalnızca kolay gelen notaları söyle. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir."
+"584983db487a1964":"Yalnızca kolay gelen notaları söyle. Bir nota kolay değilse onu atla ve alıştırmayı orada bitir.",
+"28d36020acda7deb":"Bugünkü notaların: {v0} ile {v1} arası. Bunun dışına çıkan her bölümü ve cümleyi atla; bu sana eksi yazılmaz."
 }
 }

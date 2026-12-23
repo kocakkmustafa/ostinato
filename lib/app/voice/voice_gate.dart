@@ -62,7 +62,7 @@ VoiceGate voiceGate(
 }) {
   if (!task.voiced) return const VoiceGate(VoiceGateStep.open);
   // A known younger age is never overruled by a tap.
-  final adult = accountAdult ?? s.adult;
+  final adult = accountAdult ?? (s.younger ? false : s.adult);
   if (adult == null) return const VoiceGate(VoiceGateStep.askAge);
   if (!adult) return const VoiceGate(VoiceGateStep.underAge);
   if (s.runningSince != null) return const VoiceGate(VoiceGateStep.askFeeling);
@@ -129,6 +129,14 @@ VoiceGate voiceGate(
     final yesterday = voiceDay(
       DateTime(local.year, local.month, local.day - 1),
     );
+    if (s.rangeEndedOn == today) {
+      return VoiceGate(
+        VoiceGateStep.edgeTomorrow,
+        until: task.isEdgeWork && s.edgeOn == today
+            ? DateTime(local.year, local.month, local.day + 2)
+            : tomorrow,
+      );
+    }
     // The lesson of today may go on today; another one, or tomorrow, not.
     final another = s.edgeOn == today && s.edgeLesson != id;
     if (task.isEdgeWork && (another || s.edgeOn == yesterday)) {

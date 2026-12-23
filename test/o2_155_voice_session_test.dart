@@ -79,6 +79,7 @@ final class _Rig {
         return kept = change(kept);
       },
       accountAdult: () async => account,
+      restricted: () async => held,
       stopSignalsPassed: true,
       tracker: tracker,
       clock: () => now,
@@ -89,6 +90,7 @@ final class _Rig {
   VoiceState kept;
   bool broken = false;
   bool? account;
+  bool held = false;
   DateTime now = _noon;
   late final VoiceTracker tracker;
   late final VoiceSession session;
@@ -329,7 +331,20 @@ void main() {
       final r = _Rig('voc-s1-m02-03')..account = false;
       await r.session.load();
       expect(r.session.gate.step, VoiceGateStep.underAge);
-      expect(r.kept.adult, isFalse);
+      expect(r.kept.younger, isTrue);
+      expect(r.kept.limitsOnly(_noon)!.younger, isTrue);
+      r.session.dispose();
+    });
+
+    test('a held device closes the visit and is not kept', () async {
+      final r = _Rig('voc-s1-m02-03')..held = true;
+      await r.session.load();
+      expect(r.session.gate.step, VoiceGateStep.underAge);
+      expect(r.kept.younger, isFalse);
+      expect(r.kept.adult, isTrue);
+      r.held = false;
+      await r.session.load();
+      expect(r.session.gate.step, VoiceGateStep.open);
       r.session.dispose();
     });
 
@@ -491,8 +506,11 @@ void main() {
       expect(await opens('voc-s1-test', pitch), isFalse);
       expect(await opens('voc-s1-test', _ready), isTrue);
       expect(await opens('voc-s4-m17-09', pitch), isFalse);
-      // 1 to 9 with three half steps at both ends does not fit 17 of them.
-      expect(await opens('voc-s4-test', _ready), isFalse);
+      final last = _Rig('voc-s4-test');
+      await last.session.load();
+      expect(last.session.ownWindow, (low: 53, high: 64));
+      expect(await last.session.open(), isTrue);
+      last.session.dispose();
       final edges = _Rig(kVoiceSoftEdges, state: _ready.copyWith(high: 70));
       await edges.session.load();
       expect(edges.session.fit!.notes, [60, 53, 67, 53]);
@@ -559,18 +577,15 @@ void main() {
   });
 
   test('the age that is already known', () async {
-    Future<bool?> ask(
-      Future<MotionAgeStatus> Function()? read, {
-      bool restricted = false,
-    }) => voiceAccountAdult(
-      AccountConnection(
-        userId: ValueNotifier<String?>(null),
-        pageBuilder: (_) => throw UnimplementedError(),
-        ageStatus: read,
-      ),
-      now: _noon,
-      restricted: () async => restricted,
-    );
+    Future<bool?> ask(Future<MotionAgeStatus> Function()? read) =>
+        voiceAccountAdult(
+          AccountConnection(
+            userId: ValueNotifier<String?>(null),
+            pageBuilder: (_) => throw UnimplementedError(),
+            ageStatus: read,
+          ),
+          now: _noon,
+        );
     MotionAgeStatus born(int year) => MotionAgeStatus(
       declaration: MotionAgeDeclaration(
         birthYear: year,
@@ -583,7 +598,6 @@ void main() {
     expect(await ask(() async => born(1990)), isTrue);
     expect(await ask(() async => born(2010)), isFalse);
     expect(await ask(null), isNull);
-    expect(await ask(() async => born(1990), restricted: true), isFalse);
     expect(await ask(() async => throw StateError('offline')), isNull);
   });
 

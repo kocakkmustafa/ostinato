@@ -118,7 +118,9 @@ const Set<String> _slides = {
   'voc-s4-m15-02',
 };
 
-/// Where a lesson offers a smaller version ("or 1→6→1"), that one counts.
+/// Where a lesson offers a smaller version ("or 1→6→1"), that one counts. In
+/// a level test and in a piece of one's own choice the smallest part counts: the
+/// screen names the notes of today, and what goes beyond them is left out.
 const Map<String, String> _spans = {
   'voc-s1-m03-09': '1-5',
   'voc-s1-m04-03': '1',
@@ -136,7 +138,7 @@ const Map<String, String> _spans = {
   'voc-s4-m19-19': '1-5',
   'voc-s4-m19-20': '1-5',
   'voc-s4-m19-21': '1-5',
-  'voc-s4-test': '1-9',
+  'voc-s4-test': '1-5',
 };
 
 /// Level tests and whole pieces: more than the first window of question 13.

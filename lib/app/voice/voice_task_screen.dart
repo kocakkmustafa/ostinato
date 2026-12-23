@@ -8,6 +8,7 @@ import '../account_connection.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
 import '../audio/mic_permission_gate.dart';
+import '../crash_report/crash_report_restriction.dart';
 import '../design/ostinato_theme.dart';
 import '../design/ostinato_tokens.dart';
 import '../design/widgets.dart';
@@ -76,6 +77,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
           task: _task,
           update: VoiceStore(accountUserId: account?.currentUserId).update,
           accountAdult: () => voiceAccountAdult(account?.connection),
+          restricted: deviceIsRestricted,
           stopSignalsPassed: widget.stopSignalsPassed,
         );
     _s.addListener(_changed);
@@ -107,8 +109,8 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     height: 1.4,
   );
 
-  /// [live]: it changes while the person sings or answers, so a screen reader
-  /// says it by itself.
+  /// [live]: a screen reader says it by itself. Never while the microphone is
+  /// open: the reader's voice would be heard as the person's.
   Widget _p(String text, {Key? key, TextStyle? style, bool live = false}) =>
       Padding(
         padding: const EdgeInsets.only(top: OstinatoSpace.sm),
@@ -438,6 +440,14 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
     }
     return [
       _p(_taskText()),
+      if (_s.ownWindow case final window?)
+        _p(
+          _t(VoiceCopy.ownWindow, {
+            'v0': midiNoteName(window.low),
+            'v1': midiNoteName(window.high),
+          }),
+          key: const Key('voice-window'),
+        ),
       if (plan != null) ...[
         _p(_t(VoiceCopy.ownOctave), style: _small),
         if (plan.kind == VoicePlanKind.part)
@@ -666,18 +676,17 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         _p(
           _t(VoiceCopy.countOf, {'v0': _s.item + 1, 'v1': _task.items.length}),
           key: const Key('voice-item'),
-          live: true,
+          live: !active,
         ),
       if (_s.score != null || !_s.withoutMic) _line(),
-      if (active && hint != null)
-        _p(_t(hint), key: const Key('voice-hint'), live: true),
+      if (active && hint != null) _p(_t(hint), key: const Key('voice-hint')),
       if (counts != null && !_s.withoutMic) ...[
         _p(
           _t(VoiceCopy.countOf, {'v0': _s.counted, 'v1': counts}),
           key: const Key('voice-count'),
-          live: true,
+          live: !active,
         ),
-        if (_s.cracks == 1) _p(_t(VoiceCopy.crackHint), live: true),
+        if (_s.cracks == 1) _p(_t(VoiceCopy.crackHint), live: !active),
       ],
       _button(
         'voice-stop',

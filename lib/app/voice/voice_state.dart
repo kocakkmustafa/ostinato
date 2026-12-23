@@ -11,11 +11,13 @@ final class VoiceState {
     this.introVersion,
     this.introReadAt,
     this.adult,
+    this.younger = false,
     this.openAgainAt,
     this.easyOn,
     this.runningSince,
     this.runningStrict = false,
     this.runningCounted = false,
+    this.runningLesson,
     this.lastSungAt,
     this.blockSeconds = 0,
     this.secondsByDay = const {},
@@ -30,6 +32,7 @@ final class VoiceState {
     this.widenedAt,
     this.edgeOn,
     this.edgeLesson,
+    this.rangeEndedOn,
     this.slidesOn,
     this.slides = 0,
     this.cracksOn,
@@ -44,6 +47,10 @@ final class VoiceState {
 
   /// The one yes/no question of R5; null = not asked.
   final bool? adult;
+
+  /// The account said "younger". Holds offline and after a reset, until the
+  /// account says something else.
+  final bool younger;
   final DateTime? openAgainAt;
 
   /// The day whose question was answered with yes.
@@ -57,6 +64,7 @@ final class VoiceState {
 
   /// Its seconds are counted already; only the answer is missing.
   final bool runningCounted;
+  final String? runningLesson;
   final DateTime? lastSungAt;
   final int blockSeconds;
 
@@ -69,6 +77,9 @@ final class VoiceState {
   final int? temporaryDo, speakingPitch, low, high;
   final DateTime? widenedAt;
   final String? lowOn, highOn, edgeOn, edgeLesson, slidesOn;
+
+  /// The day on which a note of module 15 was not easy: no more of it then.
+  final String? rangeEndedOn;
   final int slides;
 
   /// Cracks heard on [cracksOn], by lesson (question 16).
@@ -91,11 +102,13 @@ final class VoiceState {
     int? introVersion,
     DateTime? introReadAt,
     bool? adult,
+    bool? younger,
     DateTime? openAgainAt,
     String? easyOn,
     DateTime? Function()? runningSince,
     bool? runningStrict,
     bool? runningCounted,
+    String? runningLesson,
     DateTime? lastSungAt,
     int? blockSeconds,
     Map<String, int>? secondsByDay,
@@ -110,6 +123,7 @@ final class VoiceState {
     DateTime? widenedAt,
     String? edgeOn,
     String? edgeLesson,
+    String? rangeEndedOn,
     String? slidesOn,
     int? slides,
     String? cracksOn,
@@ -118,11 +132,13 @@ final class VoiceState {
     introVersion: introVersion ?? this.introVersion,
     introReadAt: introReadAt ?? this.introReadAt,
     adult: adult ?? this.adult,
+    younger: younger ?? this.younger,
     openAgainAt: openAgainAt ?? this.openAgainAt,
     easyOn: easyOn ?? this.easyOn,
     runningSince: runningSince == null ? this.runningSince : runningSince(),
     runningStrict: runningStrict ?? this.runningStrict,
     runningCounted: runningCounted ?? this.runningCounted,
+    runningLesson: runningLesson ?? this.runningLesson,
     lastSungAt: lastSungAt ?? this.lastSungAt,
     blockSeconds: blockSeconds ?? this.blockSeconds,
     secondsByDay: secondsByDay ?? this.secondsByDay,
@@ -137,6 +153,7 @@ final class VoiceState {
     widenedAt: widenedAt ?? this.widenedAt,
     edgeOn: edgeOn ?? this.edgeOn,
     edgeLesson: edgeLesson ?? this.edgeLesson,
+    rangeEndedOn: rangeEndedOn ?? this.rangeEndedOn,
     slidesOn: slidesOn ?? this.slidesOn,
     slides: slides ?? this.slides,
     cracksOn: cracksOn ?? this.cracksOn,
@@ -166,10 +183,13 @@ final class VoiceState {
       lastSungAt: past(lastSungAt),
       widenedAt: past(widenedAt),
       secondsByDay: days,
+      // An answer about another day answers nothing: it is asked again.
+      easyOn: (easyOn ?? '').compareTo(today) > 0 ? '' : null,
       leftOutOn: pastDay(leftOutOn),
       lowOn: pastDay(lowOn),
       highOn: pastDay(highOn),
       edgeOn: pastDay(edgeOn),
+      rangeEndedOn: pastDay(rangeEndedOn),
       slidesOn: pastDay(slidesOn),
       cracksOn: pastDay(cracksOn),
     );
@@ -192,6 +212,7 @@ final class VoiceState {
     runningSince: () => now,
     runningStrict: task.tightEndsDay,
     runningCounted: false,
+    runningLesson: task.lessonId,
     edgeOn: task.isEdgeWork ? voiceDay(now) : null,
     edgeLesson: task.isEdgeWork ? task.lessonId : null,
   );
@@ -227,15 +248,14 @@ final class VoiceState {
         return next;
       case VoiceFeeling.oneNote:
         final day = voiceDay(now);
-        // R1 in module 15: the exercise ends at that note. No lesson id fits
-        // the empty one, so the gate opens no range work again today.
-        final since = runningSince;
-        final endsRangeWork =
-            runningStrict && since != null && edgeOn == voiceDay(since);
+        // R1: in module 15 the exercise ends at that note.
+        final rangeWork = VoiceTaskRules(
+          lessonId: runningLesson ?? '',
+        ).isRangeWork;
         return next.copyWith(
           leftOutOn: day,
           leftOut: {if (leftOutOn == day) ...leftOut, ?note},
-          edgeLesson: endsRangeWork ? '' : null,
+          rangeEndedOn: rangeWork ? day : null,
         );
       case VoiceFeeling.tight:
         // A pause that ended today was a tight throat; this is the second one.
@@ -273,10 +293,11 @@ final class VoiceState {
   }
 
   /// What a reset must keep: the stop, the unanswered question, the clock of
-  /// this week and what is closed for today. The own pitches, the first-time
-  /// text and the age answer go: all three are asked again, and a person who
-  /// has turned [kVoiceMinimumAge] must be able to answer anew. Null when
-  /// nothing of that is left.
+  /// this week, what is closed for today and a younger age that the account
+  /// told. The own pitches, the first-time text and the person's own age answer
+  /// go: all three are asked again, and somebody who has turned
+  /// [kVoiceMinimumAge] must be able to answer anew. Null when nothing of that
+  /// is left.
   VoiceState? limitsOnly(DateTime now) {
     final today = voiceDay(now);
     final until = openAgainAt;
@@ -294,10 +315,13 @@ final class VoiceState {
     final wide = widenedAt;
     final widened = wide != null && now.difference(wide) < kVoiceWidenEvery;
     final kept = VoiceState(
+      younger: younger,
       openAgainAt: stop ? until : null,
       runningSince: runningSince,
       runningStrict: runningStrict,
       runningCounted: runningCounted,
+      runningLesson: runningSince == null ? null : runningLesson,
+      rangeEndedOn: rangeEndedOn == today ? today : null,
       lastSungAt: days.isEmpty ? null : lastSungAt,
       blockSeconds: days.isEmpty ? 0 : blockSeconds,
       secondsByDay: days,
@@ -324,11 +348,13 @@ final class VoiceState {
     'introVersion': ?introVersion,
     'introReadAt': ?introReadAt?.toUtc().toIso8601String(),
     'adult': ?adult,
+    'younger': younger,
     'openAgainAt': ?openAgainAt?.toUtc().toIso8601String(),
     'easyOn': ?easyOn,
     'runningSince': ?runningSince?.toUtc().toIso8601String(),
     'runningStrict': runningStrict,
     'runningCounted': runningCounted,
+    'runningLesson': ?runningLesson,
     'lastSungAt': ?lastSungAt?.toUtc().toIso8601String(),
     'blockSeconds': blockSeconds,
     'secondsByDay': secondsByDay,
@@ -343,6 +369,7 @@ final class VoiceState {
     'widenedAt': ?widenedAt?.toUtc().toIso8601String(),
     'edgeOn': ?edgeOn,
     'edgeLesson': ?edgeLesson,
+    'rangeEndedOn': ?rangeEndedOn,
     'slidesOn': ?slidesOn,
     'slides': slides,
     'cracksOn': ?cracksOn,
@@ -383,11 +410,13 @@ final class VoiceState {
       introVersion: j['introVersion'] as int?,
       introReadAt: time('introReadAt'),
       adult: j['adult'] as bool?,
+      younger: (j['younger'] ?? false) as bool,
       openAgainAt: time('openAgainAt'),
-      easyOn: day('easyOn'),
+      easyOn: j['easyOn'] as String?,
       runningSince: time('runningSince'),
       runningStrict: (j['runningStrict'] ?? false) as bool,
       runningCounted: (j['runningCounted'] ?? false) as bool,
+      runningLesson: j['runningLesson'] as String?,
       lastSungAt: time('lastSungAt'),
       blockSeconds: count(j['blockSeconds']),
       secondsByDay: {
@@ -411,6 +440,7 @@ final class VoiceState {
       widenedAt: time('widenedAt'),
       edgeOn: day('edgeOn'),
       edgeLesson: j['edgeLesson'] as String?,
+      rangeEndedOn: day('rangeEndedOn'),
       slidesOn: day('slidesOn'),
       slides: count(j['slides']),
       cracksOn: day('cracksOn'),
