@@ -10,6 +10,7 @@ import android.media.MediaRecorder
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
 import androidx.core.content.ContextCompat
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
@@ -75,7 +76,11 @@ private class AndroidCaptureDispatch : AudioCaptureCoordinator.CaptureDispatch {
 
   override fun hardware(task: () -> Unit) { hardware.execute(task) }
   override fun reader(task: () -> Unit): AudioCaptureCoordinator.ReadHandle {
-    val thread = Thread(task, "ostinato-capture-read").apply { isDaemon = true; start() }
+    val thread = Thread({
+      // A read that waits for its turn on a busy device lets the record buffer fill up.
+      try { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO) } catch (_: Throwable) { }
+      task()
+    }, "ostinato-capture-read").apply { isDaemon = true; start() }
     return object : AudioCaptureCoordinator.ReadHandle {
       override fun awaitExit(timeoutMs: Long): Boolean {
         thread.join(timeoutMs)

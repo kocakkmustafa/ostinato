@@ -111,6 +111,9 @@ internal class AudioCaptureCoordinator(
     /** Buffers that wait for the main thread; one more is dropped. The practice grid ends on a
      * hole in the capture clock, so a short stall there may not drop one: at most about 2.7 s. */
     const val MAX_WAITING_CHUNKS = 32
+    /** App output counts as audible for 300 ms after its end, so the state of now still covers
+     * a buffer that waited this long. */
+    const val OVERLAP_KNOWN_US = 180_000L
   }
 
   private val tombstones = mutableSetOf<String>()
@@ -265,16 +268,21 @@ internal class AudioCaptureCoordinator(
         if (count < 0) throw IllegalStateException("capture_read_failed")
         if (count == 0) continue
         // Every read counts, also one that is dropped below: that hole has to show.
-        val time = clock.startUs(count, nowNs() / 1000)
+        val returned = nowNs() / 1000
+        val time = clock.startUs(count, returned)
         if (time == null) { pcm.fill(0); continue }
         // This reader is the only one that adds.
         if (attempt.waitingChunks.get() >= MAX_WAITING_CHUNKS) { pcm.fill(0); continue }
         attempt.waitingChunks.incrementAndGet()
         val samples = DoubleArray(count) { pcm[it] / 32768.0 }
         // Record-only chunks keep their exact legacy shape. A duplex chunk says whether app
-        // output may have leaked into this window (conservative: unreadable state = true).
+        // output may have leaked into this window (conservative: unreadable state = true). For a
+        // window that waited long, the state of now says nothing; there the cue times decide.
         val message = if (attempt.mode == CaptureSessionMode.PLAY_AND_RECORD) {
-          val overlap = try { port.playbackActive() } catch (_: Throwable) { true }
+          val waitedUs = returned - time - count.toLong() * 1_000_000 / port.sampleRate
+          val overlap = try {
+            if (waitedUs > OVERLAP_KNOWN_US) port.cueMayBeHeardAt(time) else port.playbackActive()
+          } catch (_: Throwable) { true }
           mapOf("type" to "chunk", "attemptId" to attempt.id, "samples" to samples,
             "sampleRate" to port.sampleRate, "t" to time, "playbackActive" to overlap)
         } else {
