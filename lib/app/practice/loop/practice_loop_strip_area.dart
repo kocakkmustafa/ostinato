@@ -244,15 +244,19 @@ class PracticeStripArea extends StatelessWidget {
               height: OstinatoSize.scoreStrip,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(OstinatoRadius.md),
-                child: PracticeTabStrip(
-                  score: score,
-                  displayBeat: c.displayBeat,
-                  marks: c.marks,
-                  heldEvent: c.heldEvent,
-                  loop: c.loopRange,
-                  // A rhythm-only line is one lane of strokes, not six strings.
-                  guitar: !score.isRhythmOnly,
-                  showNoteNames: showNoteNames,
+                // O2-113: it moves on every frame of a run; without a layer
+                // of its own the whole page is painted again each time.
+                child: RepaintBoundary(
+                  child: PracticeTabStrip(
+                    score: score,
+                    displayBeat: c.displayBeat,
+                    marks: c.marks,
+                    heldEvent: c.heldEvent,
+                    loop: c.loopRange,
+                    // A rhythm-only line is one lane of strokes, not six strings.
+                    guitar: !score.isRhythmOnly,
+                    showNoteNames: showNoteNames,
+                  ),
                 ),
               ),
             ),
