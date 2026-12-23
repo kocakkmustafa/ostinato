@@ -32,9 +32,14 @@ class CaptureClockTest {
   @Test fun aRecordedRunWithLateReadsMakesNoHole() {
     var now = 0L
     val late = MEASURED.map { now += it; now }
-    val steps = steps(starts(late, settleMs = CaptureClock.SETTLE_MS))
+    val starts = starts(late, settleMs = CaptureClock.SETTLE_MS)
+    val steps = steps(starts)
     assertTrue("${steps.size}", steps.size >= MEASURED.size - 6)
     assertTrue("$steps", steps.all { abs(it) <= 2_000 })
+    // And the place is right: at the least late reads, a little off only at the start.
+    val off = starts.map { (i, start) -> start - 1_000_000 - us(i.toLong() * block) - late.min() }
+    assertTrue("$off", off.all { it in -2_000..20_000 })
+    assertTrue("$off", off.drop(20).all { it in -2_000..12_000 })
   }
 
   @Test fun lostSoundIsStillOneHole() {
@@ -42,8 +47,8 @@ class CaptureClockTest {
     val holes = steps(starts(late)).withIndex().filter { abs(it.value) > 20_000 }
     assertEquals("$holes", 1, holes.size)
     assertEquals(85_000.0, holes.single().value.toDouble(), 2_000.0)
-    // Seen within two seconds of sound.
-    assertTrue("$holes", holes.single().index in 39..(40 + 2 * rate / block))
+    // Seen within a second and a half of sound.
+    assertTrue("$holes", holes.single().index in 39..(40 + 3 * rate / 2 / block))
   }
 
   @Test fun aLateFirstReadDoesNotMoveTheRecording() {
@@ -62,6 +67,33 @@ class CaptureClockTest {
     val (index, start) = starts.last()
     val real = 1_000_000 + us(index.toLong() * block) + late[index]
     assertTrue("${start - real}", abs(start - real) <= 5_000)
+  }
+
+  @Test fun aClockDriftingTheOtherWayIsFollowed() {
+    val late = List(7_000) { -us(it.toLong() * block) / 5_000 }
+    val starts = starts(late)
+    assertTrue(steps(starts).all { abs(it) <= 2_000 })
+    val (index, start) = starts.last()
+    val real = 1_000_000 + us(index.toLong() * block) + late[index]
+    assertTrue("${start - real}", abs(start - real) <= 5_000)
+  }
+
+  @Test fun soundLostWhileTheClockSettlesDoesNotMoveTheRecording() {
+    val late = List(30) { if (it >= 2) 85_000L else 0L }
+    val (index, start) = starts(late, settleMs = CaptureClock.SETTLE_MS).last()
+    assertEquals((1_085_000 + us(index.toLong() * block)).toDouble(), start.toDouble(), 2_000.0)
+  }
+
+  @Test fun shortAndLongReadsInTurnNeverGoBackwards() {
+    val clock = CaptureClock(rate, 0)
+    var read = 0L; var before = Long.MIN_VALUE
+    for (i in 0 until 400) {
+      val count = if (i % 2 == 0) 20 else block
+      read += count
+      val start = clock.startUs(count, 1_000_000 + us(read) + if (i < 9) 60_000L else 0L)!!
+      assertTrue("read $i", start > before)
+      before = start
+    }
   }
 
   @Test fun veryShortReadsNeverGoBackwards() {

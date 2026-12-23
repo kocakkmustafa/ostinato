@@ -16,6 +16,7 @@ internal class CaptureClock(private val sampleRate: Int, settleMs: Int) {
   private val recent = java.util.ArrayDeque<Read>()
   private var recentSamples = 0L
   private var samples = 0L
+  private var lastCount = 0
   private var originUs: Long? = null // clock time of sample 0
 
   private fun us(count: Long) = count * 1_000_000 / sampleRate
@@ -38,18 +39,20 @@ internal class CaptureClock(private val sampleRate: Int, settleMs: Int) {
       whole && leastLate - known > HOLE_US -> leastLate
       // The two clocks drift apart slowly; a small step stays under every limit in Dart.
       leastLate < known || whole -> {
-        val step = minOf(STEP_US, us(count.toLong()) / 2)
+        // Never more than half of the buffer before, so that no buffer starts before another.
+        val step = minOf(STEP_US, us(lastCount.toLong()) / 2)
         known + (leastLate - known).coerceIn(-step, step)
       }
       else -> known
     }
     originUs = origin
+    lastCount = count
     return if (before < settleSamples) null else origin + us(before)
   }
 
   companion object {
     const val SETTLE_MS = 340
-    const val WINDOW_MS = 1_500L
+    const val WINDOW_MS = 1_000L
     /** The same limit as AudioContinuity in Dart. */
     const val HOLE_US = 20_000L
     const val STEP_US = 1_000L

@@ -131,7 +131,7 @@ internal class AndroidRecorderPort(private val record: AudioRecord) : AudioCaptu
   override fun watchRoute(changed: () -> Unit) {
     if (Build.VERSION.SDK_INT < 24) return
     var watch: RoutedDeviceWatch? = null
-    val listener = AudioRecord.OnRoutingChangedListener { watch?.notice() }
+    val listener = AudioRecord.OnRoutingChangedListener { if (routing != null) watch?.notice() }
     routing = listener
     record.addOnRoutingChangedListener(listener, Handler(Looper.getMainLooper()))
     // Read after the listener is on: a change in between is then part of the start.

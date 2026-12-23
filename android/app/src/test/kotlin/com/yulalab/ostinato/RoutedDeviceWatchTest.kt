@@ -23,5 +23,8 @@ class RoutedDeviceWatchTest {
     assertEquals(1, changes(null, 2, 5))
   }
 
-  @Test fun aLostDeviceIsAChange() = assertEquals(1, changes(2, null))
+  @Test fun aPassingGapIsNoChangeButAnotherDeviceAfterItIs() {
+    assertEquals(0, changes(2, null, 2))
+    assertEquals(1, changes(2, null, 5))
+  }
 }
