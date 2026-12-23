@@ -97,6 +97,7 @@ Future<void> startOstinato({
               disposeAccountBinding: accountConnection.disposeBinding,
               builder: (audioNavigatorHost) => OstinatoIdentityGate(
                 runtime: runtime,
+                removalReceipts: accountConnection.removalReceipts,
                 child: CrashReportScope(
                   choice: crashConsent,
                   child: MidiKeyboardHost(

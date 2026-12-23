@@ -13,6 +13,7 @@ import android.media.MediaRecorder
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
 import androidx.core.content.ContextCompat
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
@@ -80,7 +81,11 @@ private class AndroidCaptureDispatch : AudioCaptureCoordinator.CaptureDispatch {
 
   override fun hardware(task: () -> Unit) { hardware.execute(task) }
   override fun reader(task: () -> Unit): AudioCaptureCoordinator.ReadHandle {
-    val thread = Thread(task, "ostinato-capture-read").apply { isDaemon = true; start() }
+    val thread = Thread({
+      // A read that waits for its turn on a busy device lets the record buffer fill up.
+      try { Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO) } catch (_: Throwable) { }
+      task()
+    }, "ostinato-capture-read").apply { isDaemon = true; start() }
     return object : AudioCaptureCoordinator.ReadHandle {
       override fun awaitExit(timeoutMs: Long): Boolean {
         thread.join(timeoutMs)
@@ -106,7 +111,8 @@ private class AndroidRecorderFactory(
     // F2.1: both modes keep VOICE_RECOGNITION (CDD: AGC/noise suppression off). UNPROCESSED
     // is deliberately not switched in yet: the E44 calibrated floors were measured on this source.
     val record = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, sampleRate,
-      AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, min * 2)
+      AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT,
+      recordBufferBytes(min, sampleRate))
     return AndroidRecorderPort(record)
   }
 
@@ -150,7 +156,9 @@ internal class AndroidRecorderPort(
   private var routing: AudioRecord.OnRoutingChangedListener? = null
   private var silence: SilencedRecordingWatch? = null
   private var silenceCallback: AudioManager.AudioRecordingCallback? = null
+  @Volatile private var stopping = false
   override val sampleRate: Int get() = record.sampleRate
+  override val bufferFrames: Int get() = record.bufferSizeInFrames
   override fun start() {
     if (record.state != AudioRecord.STATE_INITIALIZED || record.sampleRate !in setOf(44100, 48000)) {
       throw IllegalStateException("unsupported_sample_rate")
@@ -161,7 +169,19 @@ internal class AndroidRecorderPort(
     }
   }
   override fun read(buffer: ShortArray): Int = record.read(buffer, 0, buffer.size)
-  override fun stop() { record.stop() }
+  override fun read(buffer: ShortArray, emptied: (Int) -> Unit): Int {
+    val waiting = record.read(buffer, 0, buffer.size, AudioRecord.READ_NON_BLOCKING)
+    if (waiting < 0 || waiting == buffer.size) return waiting
+    emptied(waiting)
+    // A stop between the two reads must not leave the second one waiting.
+    if (stopping) return waiting
+    val rest = record.read(buffer, waiting, buffer.size - waiting, AudioRecord.READ_BLOCKING)
+    return if (rest < 0) rest else waiting + rest
+  }
+  override fun stop() {
+    stopping = true
+    record.stop()
+  }
   override fun release() { record.release() }
   override fun watchRoute(changed: () -> Unit) {
     if (Build.VERSION.SDK_INT < 24) return

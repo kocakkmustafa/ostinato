@@ -1,13 +1,12 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
 import '../../audio/audio_input_controller.dart';
 import '../../audio/practice_audio_root.dart';
 import '../../curriculum/v1_lesson.dart';
+import '../../design/ostinato_tokens.dart';
 import '../../app_theme.dart';
-import '../../drill/drill_generator.dart';
 import '../../ostinato_release_policy.dart';
 import '../../stage/ghost_policy.dart' show GhostLevel;
 import '../own_recording/own_recording.dart';
@@ -65,6 +64,7 @@ class PracticeLoopScreen extends StatefulWidget {
     this.listenController,
     this.tuningCardSeen = false,
     this.onStarted,
+    this.onStarting,
     this.onPreviewChanged,
     this.beforeStart,
     this.startHost,
@@ -94,6 +94,10 @@ class PracticeLoopScreen extends StatefulWidget {
 
   /// OST-UX-05b2: called when Play is tapped (the stage remembers it).
   final VoidCallback? onStarted;
+
+  /// O2-057: a start is under way (true) until it runs or was given up
+  /// (false): the paid check and the microphone permission included.
+  final ValueChanged<bool>? onStarting;
 
   /// OST-UX-05g3, O2-064: the 3 s preview or the camera mirror began (true)
   /// or is over (false). null = main behaviour (the stage locks on it).
@@ -249,10 +253,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       widget.listenController ?? ReferenceListenController();
 
   /// The lesson's on-screen drill, when this build can generate it.
-  late final V1Drill? _drill = switch (widget.lesson.practice.anyDrill) {
-    final d? when supportsDrill(d) => d,
-    _ => null,
-  };
+  late final V1Drill? _drill = supportedDrillOf(widget.lesson);
 
   PracticeSessionController _createController() {
     final factory = widget.controllerFactory;
@@ -365,15 +366,13 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       return;
     }
     if (_starting) return; // the guard is being asked
+    final report = widget.onStarting;
     setState(() => _starting = true);
+    report?.call(true);
     unawaited(() async {
-      var ok = false;
-      try {
-        ok = await guard();
-      } on Object {
-        ok = false;
-      }
+      final ok = await startAllowed(guard);
       _starting = false;
+      report?.call(false);
       if (!mounted) return;
       setState(() {});
       if (ok && (widget.startHost?.goOn() ?? true)) _beginOrPreview();
@@ -386,18 +385,13 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       return;
     }
     // Answered in the background: no preview and no run (Recalling only).
-    final life = WidgetsBinding.instance.lifecycleState;
-    if (life != null && life != AppLifecycleState.resumed) {
-      return widget.startHost?.dropped();
-    }
+    if (!appInForeground()) return widget.startHost?.dropped();
     _setPreviewing(true);
     _previewTimer = Timer(const Duration(seconds: 3), () {
       _previewTimer = null;
       if (!mounted) return;
-      final life = WidgetsBinding.instance.lifecycleState;
-      final foreground = life == null || life == AppLifecycleState.resumed;
       _setPreviewing(false);
-      foreground ? _begin() : widget.startHost?.dropped();
+      appInForeground() ? _begin() : widget.startHost?.dropped();
     });
   }
 
@@ -414,7 +408,9 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
   /// O2-065: "Listen" is off from here until the start is through.
   void _capture(Future<void> Function(PracticeAudioCaptureAction? a) start) {
     if (_beginning) return;
+    final report = widget.onStarting;
     setState(() => _beginning = true);
+    report?.call(true);
     _listen.microphoneStart(this, underWay: true);
     unawaited(() async {
       try {
@@ -426,6 +422,7 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       } finally {
         _listen.microphoneStart(this, underWay: false);
         _settle(() => _beginning = false);
+        report?.call(false);
       }
     }());
   }
@@ -517,10 +514,10 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
       builder: (context, box) => SingleChildScrollView(
         // Stage only: the normal screen keeps the default (primary) controller.
         controller: widget.stageMode ? _bodyScroll : null,
-        padding: const EdgeInsets.fromLTRB(16, 10, 16, 16),
+        padding: practiceBodyPadding,
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            minHeight: (box.maxHeight - 26).clamp(0.0, double.infinity),
+            minHeight: practiceBodyMinHeight(box.maxHeight),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -560,16 +557,16 @@ class _PracticeLoopScreenState extends State<PracticeLoopScreen>
                 onCalibrate: () => unawaited(_openSetup(SetupStep.latency)),
               ),
               if (_c.heldEvent != null) PracticeWaitHelp(c: _c),
-              const SizedBox(height: 10),
+              const SizedBox(height: OstinatoSpace.smPlus),
               PracticeMicStrip(
                 c: _c,
                 rhythm: _criteria.rhythm,
                 listeningOff: widget.listeningOff,
               ),
               if (!widget.stageMode) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: OstinatoSpace.md),
                 _primary(),
-                const SizedBox(height: 10),
+                const SizedBox(height: OstinatoSpace.smPlus),
                 // Under Start, which stays where it was. The stage has its own
                 // Help; rhythm-only lines never fade.
                 if (!_score.isRhythmOnly)

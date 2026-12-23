@@ -138,7 +138,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
 
   /// The direct way to the lesson, under the action of an inner step.
   Widget _toPractice(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 8),
+    padding: const EdgeInsets.only(top: OstinatoSpace.sm),
     child: TextButton(
       key: const Key('fm-practice'),
       onPressed: widget.onDone,
@@ -156,7 +156,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
     ),
   );
 
-  Widget _gap([double h = 14]) => SizedBox(height: h);
+  Widget _gap([double h = OstinatoSpace.mdPlus]) => SizedBox(height: h);
 
   Widget _backButton(BuildContext context) => Align(
     alignment: AlignmentDirectional.centerStart,
@@ -177,9 +177,9 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         FirstMinutesCopy.choiceTitle,
         const Key('fm-choice-title'),
       ),
-      _gap(8),
+      _gap(OstinatoSpace.sm),
       _body(context, FirstMinutesCopy.choiceHint),
-      _gap(18),
+      _gap(OstinatoSpace.lgPlus),
       _ChoiceCard(
         key: const Key('fm-choice-tap'),
         icon: Icons.touch_app_outlined,
@@ -187,7 +187,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         body: uiText(context, FirstMinutesCopy.tapBody),
         onTap: _c.chooseTap,
       ),
-      _gap(12),
+      _gap(OstinatoSpace.md),
       _ChoiceCard(
         key: const Key('fm-choice-voice'),
         icon: Icons.mic_none,
@@ -195,7 +195,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         body: uiText(context, FirstMinutesCopy.voiceBody),
         onTap: _c.chooseVoice,
       ),
-      _gap(12),
+      _gap(OstinatoSpace.md),
       _ChoiceCard(
         key: const Key('fm-choice-instrument'),
         icon: Icons.library_music_outlined,
@@ -203,7 +203,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         body: uiText(context, FirstMinutesCopy.instrumentBody),
         onTap: widget.onDone,
       ),
-      _gap(8),
+      _gap(OstinatoSpace.sm),
       Align(
         alignment: AlignmentDirectional.centerStart,
         child: TextButton(
@@ -235,13 +235,13 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         ),
         _gap(),
         _body(context, FirstMinutesCopy.voiceExplain),
-        _gap(18),
+        _gap(OstinatoSpace.lgPlus),
         if (message != null) ...<Widget>[
           Semantics(
             liveRegion: true,
             child: _body(context, message, key: const Key('fm-voice-result')),
           ),
-          _gap(18),
+          _gap(OstinatoSpace.lgPlus),
         ],
         // O2-065: after a refusal the way to the permission stays: asking
         // again, or Settings where the phone asks no more.
@@ -298,12 +298,12 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
               ? FirstMinutesCopy.rhythmIntro
               : FirstMinutesCopy.variationBody,
         ),
-        _gap(18),
+        _gap(OstinatoSpace.lgPlus),
         _BeatGrid(
           deviations: _c.liveDeviations,
           expectedBeats: kRoundBeats[_c.round],
         ),
-        _gap(6),
+        _gap(OstinatoSpace.xsPlus),
         Text(
           uiText(context, FirstMinutesCopy.gridLegend),
           style: hankenText(
@@ -311,7 +311,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
             color: OstinatoPalette.of(context).textMuted,
           ),
         ),
-        _gap(18),
+        _gap(OstinatoSpace.lgPlus),
         if (_c.beatUnavailable) ...<Widget>[
           Semantics(
             liveRegion: true,
@@ -321,13 +321,13 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
               key: const Key('fm-beat-unavailable'),
             ),
           ),
-          _gap(14),
+          _gap(OstinatoSpace.mdPlus),
           PrimaryButton(
             key: const Key('fm-retry'),
             label: uiText(context, FirstMinutesCopy.tryAgain),
             onPressed: () => _c.startRound(_port),
           ),
-          _gap(8),
+          _gap(OstinatoSpace.sm),
           TextButton(
             key: const Key('fm-unavailable-library'),
             onPressed: widget.onDone,
@@ -342,7 +342,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           _toPractice(context),
         ] else ...<Widget>[
           _TapPad(onTap: _c.tap, focusNode: widget.padFocusNode),
-          _gap(10),
+          _gap(OstinatoSpace.smPlus),
           Text(
             uiText(
               context,
@@ -355,7 +355,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
               color: OstinatoPalette.of(context).textMuted,
             ),
           ),
-          _gap(6),
+          _gap(OstinatoSpace.xsPlus),
           _body(context, FirstMinutesCopy.humanNote),
         ],
       ],
@@ -375,11 +375,11 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         ),
         _gap(),
         _BeatGrid(deviations: m.deviationsMs, expectedBeats: kRoundBeats[0]),
-        _gap(10),
+        _gap(OstinatoSpace.smPlus),
         _body(context, summaryFor(m), key: const Key('fm-variation-try1')),
-        _gap(10),
+        _gap(OstinatoSpace.smPlus),
         _body(context, FirstMinutesCopy.variationBody),
-        _gap(18),
+        _gap(OstinatoSpace.lgPlus),
         PrimaryButton(
           key: const Key('fm-variation-go'),
           label: uiText(context, FirstMinutesCopy.variationGo),
@@ -404,13 +404,13 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
         ),
         _gap(),
         _body(context, summaryFor(b), key: const Key('fm-summary-line')),
-        _gap(8),
+        _gap(OstinatoSpace.sm),
         _body(
           context,
           comparisonFor(a, b),
           key: const Key('fm-summary-compare'),
         ),
-        _gap(16),
+        _gap(OstinatoSpace.lg),
         _TakeRow(
           index: 0,
           measurement: a,
@@ -420,7 +420,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           onPlay: () => _c.playTake(0, _port),
           onStop: _c.stopPlayback,
         ),
-        _gap(12),
+        _gap(OstinatoSpace.md),
         _TakeRow(
           index: 1,
           measurement: b,
@@ -430,7 +430,7 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
           onPlay: () => _c.playTake(1, _port),
           onStop: _c.stopPlayback,
         ),
-        _gap(6),
+        _gap(OstinatoSpace.xsPlus),
         Text(
           uiText(context, FirstMinutesCopy.playbackNote),
           style: hankenText(
@@ -438,20 +438,20 @@ class _FirstThreeMinutesScreenState extends State<FirstThreeMinutesScreen> {
             color: OstinatoPalette.of(context).textMuted,
           ),
         ),
-        _gap(18),
+        _gap(OstinatoSpace.lgPlus),
         GlassCard(
-          borderRadius: 18,
+          borderRadius: OstinatoRadius.lgPlus,
           padding: const EdgeInsets.all(OstinatoSpace.lg),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               kicker(uiText(context, FirstMinutesCopy.nextTitle)),
-              _gap(8),
+              _gap(OstinatoSpace.sm),
               _body(context, FirstMinutesCopy.nextBody),
             ],
           ),
         ),
-        _gap(14),
+        _gap(OstinatoSpace.mdPlus),
         PrimaryButton(
           key: const Key('fm-summary-library'),
           label: uiText(context, FirstMinutesCopy.openLibrary),
@@ -606,7 +606,7 @@ class _TapPadState extends State<_TapPad> {
       excludeSemantics: true,
       onTap: onTap,
       child: FocusRing(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(OstinatoRadius.xxl),
         child: Focus(
           focusNode: _node,
           onKeyEvent: _onKey,
@@ -620,12 +620,12 @@ class _TapPadState extends State<_TapPad> {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: p.primary,
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: BorderRadius.circular(OstinatoRadius.xxl),
               ),
               child: Text(
                 uiText(context, FirstMinutesCopy.tapPad),
                 style: hankenText(
-                  size: 26,
+                  size: OstinatoType.headingPlus,
                   weight: FontWeight.w600,
                   color: p.onPrimary,
                 ),
@@ -656,7 +656,7 @@ class _BeatGrid extends StatelessWidget {
       child: ExcludeSemantics(
         child: SizedBox(
           key: const Key('fm-beat-grid'),
-          height: 56,
+          height: OstinatoSize.graph,
           child: LayoutBuilder(
             builder: (context, c) {
               final slot = c.maxWidth / kListenBeats;
@@ -678,15 +678,19 @@ class _BeatGrid extends StatelessWidget {
     final active = k >= 0;
     final dev = active ? deviations[k] : null;
     final center = slot * i + slot / 2;
-    final reach = slot / 2 - 14;
+    final dotLeft = center - OstinatoSize.beatDot / 2;
+    final reach = slot / 2 - OstinatoSize.beatDot;
+    final swing = dev == null
+        ? 0.0
+        : (dev / halfBeatMs).clamp(-1.0, 1.0) * reach;
     return <Widget>[
       Positioned(
-        left: center - 7, // fiziksel-yön: zaman ekseni
-        top: 21,
+        left: dotLeft, // fiziksel-yön: zaman ekseni
+        top: (OstinatoSize.graph - OstinatoSize.beatDot) / 2,
         child: Container(
           key: Key('fm-beat-dot-$i'),
-          width: 14,
-          height: 14,
+          width: OstinatoSize.beatDot,
+          height: OstinatoSize.beatDot,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: active ? p.ink : Colors.transparent,
@@ -697,12 +701,12 @@ class _BeatGrid extends StatelessWidget {
       if (dev != null)
         Positioned(
           // fiziksel-yön: erken/geç ekseni soldan sağa
-          left: center - 11 + (dev / halfBeatMs).clamp(-1.0, 1.0) * reach,
-          top: 17,
+          left: center - OstinatoSize.tapRing / 2 + swing,
+          top: (OstinatoSize.graph - OstinatoSize.tapRing) / 2,
           child: Container(
             key: Key('fm-tap-mark-$i'),
-            width: 22,
-            height: 22,
+            width: OstinatoSize.tapRing,
+            height: OstinatoSize.tapRing,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(color: p.primary, width: 3),

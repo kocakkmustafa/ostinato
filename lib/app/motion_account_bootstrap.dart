@@ -5,7 +5,9 @@ import 'app_theme_preferences.dart';
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
+import 'package:in_app_purchase/in_app_purchase.dart' show InAppPurchase;
 import 'package:motion_account/motion_account.dart';
 import 'package:motion_entitlements/motion_entitlements.dart';
 import 'package:path_provider/path_provider.dart';
@@ -15,6 +17,9 @@ import 'package:supabase_flutter/supabase_flutter.dart'
 import 'account_connection.dart';
 import 'account_data_directory.dart';
 import 'account_ownership_epoch.dart';
+import 'account_removal/account_removal.dart';
+import 'account_removal/account_removal_dialogs.dart';
+import 'account_removal/removal_receipt.dart';
 import 'account_root_files.dart';
 import 'age_gate_store.dart';
 import 'app_locale.dart';
@@ -24,6 +29,7 @@ import 'membership_purchase_hub.dart';
 import 'membership_record_store.dart';
 import 'membership_resume.dart';
 import 'ostinato_membership_page.dart';
+import 'play_pending_billing.dart';
 import 'ostinato_paid_access.dart';
 import 'ostinato_release_policy.dart';
 import 'parental_consent/age_rules.dart';
@@ -36,6 +42,7 @@ import 'sensitive_screen/sensitive_screen_guard.dart';
 import 'session/ostinato_session_storage.dart';
 import 'session/session_install_guard.dart' show SessionInstallMarker;
 import 'sync/progress_sync.dart';
+import 'under_thirteen_store.dart';
 
 const _url = String.fromEnvironment('MOTION_SUPABASE_URL');
 const _publishableKey = String.fromEnvironment(
@@ -79,13 +86,17 @@ Future<MotionAccountRuntime> startMotionRuntime({
   required Future<void> Function(String userId) onDeletedAccount,
   required Future<Iterable<String>> Function() localAccountIds,
   required MotionMembershipCache membershipCache,
+  Iterable<String> leftSessions = const [],
+  @visibleForTesting LocalStorage? storage,
   MotionRuntimeInitializer initialize = MotionAccountRuntime.initialize,
 }) async {
-  final sessionStorage = await createOstinatoSessionStorage(
-    supabaseUrl: _url,
-    marker: SessionInstallMarker(directory: supportRoot),
-    onEvent: logSessionStoreEvent,
-  );
+  final sessionStorage =
+      storage ??
+      await createOstinatoSessionStorage(
+        supabaseUrl: _url,
+        marker: SessionInstallMarker(directory: supportRoot),
+        onEvent: logSessionStoreEvent,
+      );
   return initialize(
     url: _url,
     publishableKey: _publishableKey,
@@ -94,7 +105,10 @@ Future<MotionAccountRuntime> startMotionRuntime({
     onDeletedAccount: onDeletedAccount,
     localAccountIds: localAccountIds,
     membershipCache: membershipCache,
-    sessionStorage: sessionStorage,
+    // O2-060: accounts whose sign-out the last run could not finish.
+    sessionStorage: sessionStorage == null || leftSessions.isEmpty
+        ? sessionStorage
+        : LeftSessionStorage(sessionStorage, leftSessions),
   );
 }
 
@@ -115,6 +129,10 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   // not write (fail-closed retry). Never throws, never invents a marker.
   await settleDeviceRestriction(supportRoot);
   final ageBlocked = await ageGate.read();
+  final underThirteenStore = UnderThirteenStore(directory: supportRoot);
+  final underThirteen = await underThirteenStore.readWith(
+    consentTokens.started,
+  );
   // DEN-KT-03 (OST-083): Ostinato opts into Core's membership cache. The last
   // server-verified answer lives in a file on the device (answer only, no
   // token or receipt) so paid content can open at once and offline for seven
@@ -123,9 +141,23 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   final membershipCache = MotionMembershipCache(
     store: OstinatoMembershipRecordStore(directory: supportRoot),
   );
-  Future<void> clearLocalAccountData(String userId) => forgetMembershipThen(
-    membershipCache,
-    () => deleteAccountData(supportRoot, userId),
+  // O2-060: one receipt for each deletion, whichever path reports it.
+  final receipts = RemovalReceipts();
+  final removal = AccountRemoval(
+    root: supportRoot,
+    receipts: receipts,
+    membershipCache: membershipCache,
+  );
+  final leftRemovals = await removal.pending();
+  Future<void> clearLocalAccountData(String userId) => receipts.forDeletion(
+    userId,
+    () => forgetMembershipThen(
+      membershipCache,
+      () => removal.eraseDeleted(
+        userId,
+        () => deleteAccountData(supportRoot, userId),
+      ),
+    ),
   );
   final start =
       startRuntime ??
@@ -138,15 +170,28 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         onDeletedAccount: onDeletedAccount,
         localAccountIds: localAccountIds,
         membershipCache: membershipCache,
+        leftSessions: [
+          for (final left in leftRemovals)
+            if (left.step == RemovalStep.removing) left.accountUserId,
+        ],
       );
   final runtime = await start(
-    onDeletedAccount: (userId) => forgetMembershipThen(
-      membershipCache,
-      () => coordinator.eraseConfirmed(userId),
+    onDeletedAccount: (userId) => receipts.forDeletion(
+      userId,
+      () => forgetMembershipThen(
+        membershipCache,
+        () => removal.eraseDeleted(
+          userId,
+          () => coordinator.eraseConfirmed(userId),
+        ),
+      ),
     ),
     localAccountIds: () async => localAccountIds(supportRoot),
     membershipCache: membershipCache,
   );
+  receipts.signedIn(runtime.account.currentUser?.id);
+  // The files are not waited for.
+  unawaited(removal.finish(leftRemovals, runtime.account));
   return (
     runtime,
     bindMotionAccountRuntime(
@@ -155,7 +200,10 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
       clearLocalData: clearLocalAccountData,
       ageBlocked: ageBlocked,
       onAgeBlocked: ageGate.markBlocked,
+      underThirteen: underThirteen,
+      onUnderThirteen: underThirteenStore.note,
       consentTokenStore: consentTokens,
+      removal: removal,
     ),
   );
 }
@@ -168,9 +216,13 @@ AccountConnection bindMotionAccountRuntime(
   required AccountDeletionCoordinator deletionCoordinator,
   bool ageBlocked = false,
   Future<void> Function()? onAgeBlocked,
+  // O2-057: the kept answer, and how a new one is kept.
+  UnderThirteenAnswer underThirteen = UnderThirteenAnswer.none,
+  Future<void> Function(DateTime day)? onUnderThirteen,
   // ADR-008: closed by default. Only tests pass another value.
   @visibleForTesting
   bool parentalConsentEnabled = ostinatoParentalConsentEnabled,
+  @visibleForTesting bool ageQuestionAtOpening = ostinatoAgeQuestionAtOpening,
   ConsentTokenStorage? consentTokenStore,
   @visibleForTesting Stream<AuthState>? ownerAuthChanges,
   // OST-044 (D): only tests replace the store link opener.
@@ -178,10 +230,13 @@ AccountConnection bindMotionAccountRuntime(
   // OST-119 (b): only tests replace the store and the server check.
   @visibleForTesting PurchaseAdapter? purchaseAdapter,
   @visibleForTesting ServerAdapter? purchaseServer,
+  @visibleForTesting NewPurchaseCheck? purchaseCheck,
   // O2-088: closed by default. Only tests pass another value.
-  @visibleForTesting
-  bool progressSyncAvailable = ostinatoProgressSyncAvailable,
+  @visibleForTesting bool progressSyncAvailable = ostinatoProgressSyncAvailable,
+  // O2-060: without it a sign-out asks nothing and keeps the data.
+  AccountRemoval? removal,
 }) {
+  removal?.follow(runtime.userId);
   final ownership = AccountOwnershipEpoch(
     runtime: runtime,
     deletionCoordinator: deletionCoordinator,
@@ -191,7 +246,34 @@ AccountConnection bindMotionAccountRuntime(
   // Core's 13+ check: an under-13 result is persisted once and passed back on
   // every later page so another age on this device cannot reopen sign-up.
   var underAgeBlocked = ageBlocked;
+  // Counts also when it cannot be written; then it is written again around the
+  // parent page, where an approval could end the other trace, the wait token.
+  // The first month stays: the parent is asked for the child of that answer. It
+  // outlives the approved account, so ordinary sign-up stays closed (O2-057).
+  var underThirteenAnswer = underThirteen;
+  var answerKept = underThirteen.month != null;
+  Future<void> keepAnswer() async {
+    final month = underThirteenAnswer.month;
+    if (answerKept || month == null) return;
+    answerKept = true;
+    try {
+      await onUnderThirteen?.call(month);
+    } on Object {
+      answerKept = false;
+    }
+  }
+
+  void answerUnderThirteen() {
+    if (underThirteenAnswer.month == null) {
+      underThirteenAnswer = UnderThirteenAnswer(month: ageToday());
+    }
+    keepAnswer().ignore();
+  }
+
   void blockUnderAge() {
+    // The page asks this only of a signed-in account when the parent path is
+    // open. A child without an approval is not a refused one: no block.
+    if (parentalConsentEnabled) return answerUnderThirteen();
     if (underAgeBlocked) return;
     underAgeBlocked = true;
     onAgeBlocked?.call().ignore();
@@ -200,11 +282,10 @@ AccountConnection bindMotionAccountRuntime(
   final consentTokens = consentTokenStore ?? const ConsentTokenStore();
   // O2-044: a refusal replaces an account page that is still open below.
   final refused = ValueNotifier(ageBlocked);
-  // Counts also when the wait token cannot be written.
-  var underThirteenAnswered = false;
 
   Future<void> openParentalConsent(BuildContext context) async {
     if (!context.mounted) return;
+    keepAnswer().ignore();
     final controller = ParentalConsentController(
       gateway: MotionAccountConsentGateway(runtime.account),
       tokenStore: consentTokens,
@@ -214,33 +295,68 @@ AccountConnection bindMotionAccountRuntime(
       },
       locale: Localizations.localeOf(context).languageCode,
       blocked: underAgeBlocked,
-      onAccountCreated: () => underThirteenAnswered = false,
     );
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
-        builder: (_) => ParentalConsentPage(controller: controller),
+        builder: (_) => ParentalConsentPage(
+          controller: controller,
+          answeredOn: underThirteenAnswer.month,
+        ),
       ),
     );
+    keepAnswer().ignore();
     controller.dispose();
   }
 
   // O2-044: under 13 was the answer on this device, so only the parent path
   // makes an account, also offline and after a restart. Unreadable: closed.
-  Future<bool> signUpClosed(BuildContext context) async {
-    var closed = true;
+  Future<bool> underThirteenHere() async {
+    if (underAgeBlocked || underThirteenAnswer.given) return true;
+    if (!parentalConsentEnabled) return false;
     try {
-      closed =
-          underAgeBlocked ||
-          underThirteenAnswered ||
-          await consentTokens.started();
+      return await consentTokens.started();
     } on Object {
-      // Stays closed.
+      return true;
     }
-    if (closed && context.mounted) unawaited(openParentalConsent(context));
-    return closed;
   }
 
-  Widget accountPage(BuildContext hostContext) {
+  Future<bool> signUpClosed(MotionAgeDeclaration age) async =>
+      await underThirteenHere() &&
+      (underAgeBlocked ||
+          !turnedThirteenSince(
+            age.birthYear,
+            age.birthMonth,
+            ageToday(),
+            answeredOn: underThirteenAnswer.month,
+          ));
+
+  // The parent path was open once and is closed again (the way back of the
+  // switch): the answer of then is the block of today for a new account.
+  bool closedWithoutParentPath() =>
+      !parentalConsentEnabled &&
+      underThirteenAnswer.given &&
+      runtime.account.currentUser == null;
+
+  // A signed-in account that said "under 13": the page says why its age fields
+  // are closed. From the next month on somebody can have turned 13.
+  bool answerStands() {
+    if (!parentalConsentEnabled ||
+        !underThirteenAnswer.given ||
+        runtime.account.currentUser == null) {
+      return false;
+    }
+    final month = underThirteenAnswer.month;
+    final today = ageToday();
+    return month == null ||
+        (month.year == today.year && month.month == today.month);
+  }
+
+  // OST-119 (b): one purchase listener for the whole app, created on first
+  // use (launch or first membership page) and closed with the binding.
+  MembershipPurchaseHub? purchaseHub;
+  final membershipOpened = ValueNotifier<int>(0);
+
+  Widget accountPage(BuildContext hostContext, {bool ageQuestion = false}) {
     final pageOwnership = ownership.capturePage();
     // OST-044 (D), H-6 (a) and OST-229: shortcut to the store's own
     // subscription management, the same link as the membership page (one
@@ -265,23 +381,40 @@ AccountConnection bindMotionAccountRuntime(
           delegate: runtime.account,
           ownership: ownership,
           pageOwnership: pageOwnership,
-          signUpClosed: parentalConsentEnabled
-              ? () => signUpClosed(hostContext)
+          signUpClosed: parentalConsentEnabled || underThirteenAnswer.given
+              ? signUpClosed
               : null,
+          onSignUpClosed: parentalConsentEnabled
+              ? () => openParentalConsent(hostContext).ignore()
+              : null,
+          removal: removal,
+          askSignOut: () =>
+              askSignOutChoice(hostContext, syncOffered: progressSyncAvailable),
+          onRecentSignInNeeded: () => showRecentSignInNeeded(
+            hostContext,
+            signOut: runtime.account.signOut,
+          ).ignore(),
+          onAgeStated: () => unawaited(purchaseHub?.sendKept(again: true)),
         ),
         initialPasswordRecovery: runtime.isPasswordRecovery,
         clearLocalData: clearLocalData,
         onRetryIdentity: runtime.refreshIdentity,
-        ageBlocked: underAgeBlocked,
+        ageBlocked:
+            underAgeBlocked || answerStands() || closedWithoutParentPath(),
         onAgeBlocked: blockUnderAge,
         clock: ageToday,
+        limitUndeclaredAge: ageQuestionAtOpening,
+        ageQuestionOnly: ageQuestion,
+        onAgeQuestionClosed: ageQuestion
+            ? () => _closeRoute(hostContext)
+            : null,
         // ADR-008: with the flag closed these stay at Core's defaults, so an
         // under-13 result is the permanent block exactly as before.
         underThirteenConsentEnabled: parentalConsentEnabled,
         onUnderThirteen: parentalConsentEnabled
             ? () {
-                underThirteenAnswered = true;
-                openParentalConsent(hostContext);
+                answerUnderThirteen();
+                openParentalConsent(hostContext).ignore();
               }
             : null,
         // Core's account page links only to Core's membership page (with
@@ -308,9 +441,6 @@ AccountConnection bindMotionAccountRuntime(
   // offer, so the app opens its own page with the Ostinato plans only. A plan
   // chosen while signed out is carried across sign-in by [resume].
   final resume = MembershipResume();
-  // OST-119 (b): one purchase listener for the whole app, created on first
-  // use (launch or first membership page) and closed with the binding.
-  MembershipPurchaseHub? purchaseHub;
   MembershipPurchaseHub hub() => purchaseHub ??= MembershipPurchaseHub(
     account: runtime.account,
     store:
@@ -318,11 +448,40 @@ AccountConnection bindMotionAccountRuntime(
         FlutterPurchaseAdapter(
           appId: runtime.account.app.name,
           currentUserId: () => runtime.account.currentUser?.id,
+          billing: defaultTargetPlatform == TargetPlatform.android
+              ? PlayPendingBilling(
+                  InAppPurchase.instance,
+                  currentUserId: () => runtime.account.currentUser?.id,
+                )
+              : null,
         ),
     server:
         purchaseServer ??
         SupabasePurchaseServerAdapter(runtime.account.supabase),
+    purchaseCheck:
+        purchaseCheck ??
+        SupabaseNewPurchaseCheck(
+          supabase: runtime.account.supabase,
+          appId: runtime.account.app.name,
+        ),
+    onOpened: () => membershipOpened.value++,
+    asksStoreForUnfinished: defaultTargetPlatform == TargetPlatform.android,
   );
+  // O2-059: a purchase that finished while the app was closed, or that waits
+  // for an answer, is looked for at launch, after a sign-in and on every
+  // return to the app.
+  AppLifecycleListener? purchaseReturn;
+  void afterSignIn() => unawaited(purchaseHub?.catchUp(force: true));
+  void startPurchases() {
+    if (disposed || purchaseReturn != null) return;
+    hub().start();
+    purchaseReturn = AppLifecycleListener(
+      onResume: () => unawaited(purchaseHub?.catchUp()),
+    );
+    runtime.userId.addListener(afterSignIn);
+    unawaited(hub().catchUp(force: true));
+  }
+
   Widget membershipPage(BuildContext _) => OstinatoMembershipPage(
     account: runtime.account,
     purchaseHub: hub(),
@@ -358,8 +517,12 @@ AccountConnection bindMotionAccountRuntime(
     disposeBinding: () {
       if (disposed) return;
       disposed = true;
+      runtime.userId.removeListener(afterSignIn);
+      purchaseReturn?.dispose();
       purchaseHub?.dispose();
+      membershipOpened.dispose();
       progressSync?.dispose();
+      removal?.dispose();
       ownership.dispose();
       runtime.dispose();
     },
@@ -368,10 +531,21 @@ AccountConnection bindMotionAccountRuntime(
         ? membershipPage
         : null,
     membershipResume: resume,
-    progressSync: progressSync,
-    startPurchaseListener: ostinatoPaidFeaturesAvailable
-        ? () => hub().start()
+    ageQuestion: ageQuestionAtOpening
+        ? AgeQuestion(
+            missing: () async =>
+                !await underThirteenHere() &&
+                !(await runtime.account.ageStatus()).declared,
+            pageBuilder: (context) => accountPage(context, ageQuestion: true),
+          )
         : null,
+    progressSync: progressSync,
+    removalReceipts: removal?.receipts,
+    ageStatus: runtime.account.ageStatus,
+    startPurchaseListener: ostinatoPaidFeaturesAvailable
+        ? startPurchases
+        : null,
+    membershipOpened: ostinatoPaidFeaturesAvailable ? membershipOpened : null,
     // Signed out, the app's membership page comes first (plans and prices,
     // then sign-in on purchase); signed in, Core's gate runs unchanged.
     // A signed-in account whose last server-verified answer is "active" (and
@@ -413,6 +587,15 @@ AccountConnection bindMotionAccountRuntime(
       teenPurchasePolicy: ostinatoTeenPurchasePolicy,
     ),
   );
+}
+
+/// Leaves the page of [context], also from below a dialog.
+void _closeRoute(BuildContext context) {
+  if (!context.mounted) return;
+  final route = ModalRoute.of(context);
+  if (route == null || !route.isActive) return;
+  final navigator = Navigator.of(context);
+  route.isCurrent ? navigator.pop() : navigator.removeRoute(route);
 }
 
 /// One request to the progress service with the session of this moment. An

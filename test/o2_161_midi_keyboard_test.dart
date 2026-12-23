@@ -30,7 +30,7 @@ void main() {
     keyboard = MidiKeyboard(fake);
     log = [];
     keyboard.events.listen((e) => log.add(_line(e)));
-    keyboard.start();
+    keyboard.start(#test);
     fake.plug();
   }
 
@@ -301,14 +301,14 @@ void main() {
     check('stop, and start again', (t) async {
       fake.press(60, 10);
       keyboard
-        ..start() // Already on: one listener only.
-        ..stop();
+        ..start(#test) // Already on: one listener only.
+        ..stop(#test);
       await t.pump();
       expect(log.last, 'off 60 @10 stopped');
       expect(keyboard.status.value, MidiKeyboardStatus.off);
       expect((fake.listens, fake.cancels, fake.isOpen), (1, 1, false));
 
-      keyboard.start();
+      keyboard.start(#test);
       await t.pump();
       fake
         ..plug()
@@ -319,7 +319,7 @@ void main() {
 
     check('stop from inside a listener', (t) async {
       keyboard.events.listen((e) {
-        if (e is MidiNoteOn) keyboard.stop();
+        if (e is MidiNoteOn) keyboard.stop(#test);
       });
       fake
         ..press(60, 10)
@@ -341,7 +341,7 @@ void main() {
       expect(log.last, 'off 60 @10 stopped');
       expect(keyboard.status.value, MidiKeyboardStatus.unavailable);
       expect(fake.isOpen, isFalse);
-      keyboard.start();
+      keyboard.start(#test);
       expect(keyboard.status.value, MidiKeyboardStatus.listening);
       await t.pump();
       fake
@@ -358,7 +358,7 @@ void main() {
       await t.pump();
       expect(log.last, 'off 60 @10 stopped');
       expect(keyboard.status.value, MidiKeyboardStatus.unavailable);
-      keyboard.start();
+      keyboard.start(#test);
       await t.pump();
       expect((fake.listens, fake.isOpen), (2, true));
     });
@@ -367,7 +367,7 @@ void main() {
       t,
     ) async {
       keyboard.sources.addListener(() {
-        if (keyboard.sources.value.isEmpty) keyboard.stop();
+        if (keyboard.sources.value.isEmpty) keyboard.stop(#test);
       });
       fake.leaveApp(20);
       await t.pump();
@@ -383,7 +383,7 @@ void main() {
     keyboard
       ..dispose()
       ..dispose()
-      ..start();
+      ..start(#test);
     await t.pump();
     expect(log.last, 'off 60 @10 stopped');
     expect(fake.listens, 1);
@@ -404,6 +404,7 @@ void main() {
           'type': 'connected',
           'id': 'a',
           'name': 'Keys',
+          'bluetooth': false,
         }),
         isA<MidiSourceConnected>().having(
           (e) => e.source,
@@ -433,6 +434,39 @@ void main() {
         () => midiInputEventFromWire(const {'type': 'lost', 'id': 'a'}),
         throwsFormatException,
       );
+      expect(
+        () => midiInputEventFromWire(const {
+          'type': 'connected',
+          'id': 'a',
+          'name': 'Keys',
+        }),
+        throwsFormatException,
+        reason: 'which way it is connected is never guessed',
+      );
+    });
+
+    test('a keyboard without a name', () {
+      MidiSource read(String name, [Object? model]) =>
+          (midiInputEventFromWire({
+                    'type': 'connected',
+                    'id': 'a',
+                    'name': name,
+                    'bluetooth': false,
+                    'model': ?model,
+                  })
+                  as MidiSourceConnected)
+              .source;
+      expect(
+        read('P-1', 'Maker/P-1'),
+        const MidiSource(id: 'a', name: 'P-1', model: 'Maker/P-1'),
+      );
+      expect(
+        read('Maker', ''),
+        const MidiSource(id: 'a', name: 'Maker', model: ''),
+      );
+      expect(read('  '), const MidiSource(id: 'a', name: ''));
+      expect(read(' Keys '), const MidiSource(id: 'a', name: ' Keys '));
+      expect(() => read('P-1', 5), throwsFormatException);
     });
 
     testWidgets('the real channel, error included', (t) async {
@@ -448,11 +482,16 @@ void main() {
       final real = MidiKeyboard(const PlatformMidiInputPort());
       final heard = <String>[];
       real.events.listen((e) => heard.add(_line(e)));
-      real.start();
+      real.start(#test);
       await t.pump();
       sink!
         ..success({'type': 'ready'})
-        ..success({'type': 'connected', 'id': 'a', 'name': ''})
+        ..success({
+          'type': 'connected',
+          'id': 'a',
+          'name': '',
+          'bluetooth': false,
+        })
         ..success({
           'type': 'bytes',
           'id': 'a',
@@ -508,7 +547,7 @@ void main() {
       );
       expect(seen!.status.value, MidiKeyboardStatus.off);
       expect(port.listens, 0);
-      seen!.start();
+      seen!.start(#test);
       expect(port.isOpen, isTrue);
       await t.pumpWidget(const SizedBox());
       expect(port.isOpen, isFalse);

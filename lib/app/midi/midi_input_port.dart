@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 
+import '../ostinato_release_policy.dart';
 import 'midi_event.dart';
 
 /// O2-161: what the phone reports about keyboards, before any meaning.
@@ -49,21 +50,43 @@ abstract interface class MidiInputPort {
 
 /// `ios/Runner/MidiInput.swift` and `MidiInput.kt`.
 final class PlatformMidiInputPort implements MidiInputPort {
-  const PlatformMidiInputPort();
+  const PlatformMidiInputPort({
+    this.bluetooth = ostinatoMidiBluetoothAvailable,
+  });
+
+  /// O2-162: while false the phone reports keyboards on a cable only, also
+  /// when another app has connected one over Bluetooth. Listening never asks
+  /// for a permission.
+  final bool bluetooth;
 
   static const channel = EventChannel('com.yulalab.ostinato/midi_input');
 
   @override
-  Stream<MidiInputEvent> get events =>
-      channel.receiveBroadcastStream().map(midiInputEventFromWire);
+  Stream<MidiInputEvent> get events => channel
+      .receiveBroadcastStream({'bluetooth': bluetooth})
+      .map(midiInputEventFromWire);
 }
 
 /// Throws [FormatException] for anything the native parts do not send.
 MidiInputEvent midiInputEventFromWire(Object? wire) => switch (wire) {
   {'type': 'ready'} => const MidiInputReady(),
   {'type': 'suspended', 'timeUs': final int t} => MidiInputSuspended(t),
-  {'type': 'connected', 'id': final String id, 'name': final String name} =>
-    MidiSourceConnected(MidiSource(id: id, name: name)),
+  {
+    'type': 'connected',
+    'id': final String id,
+    'name': final String name,
+    'bluetooth': final bool bluetooth,
+  }
+      when (wire['model'] is String?) =>
+    MidiSourceConnected(
+      MidiSource(
+        id: id,
+        name: name.trim().isEmpty ? '' : name,
+        bluetooth: bluetooth,
+        // Sent only for a keyboard without a name.
+        model: wire['model'] as String?,
+      ),
+    ),
   {'type': 'lost', 'id': final String id, 'timeUs': final int t} =>
     MidiSourceLost(id, t),
   {

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ostinato/app/account_removal/account_removal_copy.dart';
 import 'package:ostinato/app/app_message_ids.dart';
 import 'package:ostinato/app/app_translation_catalog.dart';
 import 'package:ostinato/app/sync/progress_sync_copy.dart';
@@ -17,6 +18,7 @@ import 'package:ostinato/app/parental_consent/parental_consent_copy.dart';
 import 'package:ostinato/app/practice/camera/camera_lesson_copy.dart';
 import 'package:ostinato/app/practice/display/practice_display_copy.dart';
 import 'package:ostinato/app/practice/loop/hearing_hint_copy.dart';
+import 'package:ostinato/app/midi/midi_keyboard_copy.dart';
 import 'package:ostinato/app/practice/setup/mic_health_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_pause_copy.dart';
 import 'package:ostinato/app/practice/loop/practice_rhythm_copy.dart';
@@ -30,6 +32,7 @@ import 'package:ostinato/app/screens/settings_copy.dart';
 import 'package:ostinato/app/screens/v1_home_copy.dart';
 import 'package:ostinato/app/tuner/tuner_copy.dart';
 import 'package:ostinato/app/ui_copy.dart';
+import 'package:ostinato/app/voice/voice_copy.dart';
 import 'support/l10n_union.dart';
 
 /// New UI copy lives in Dart (`*_copy.dart`) and in a JSON source under
@@ -39,6 +42,7 @@ void main() {
   final catalogs = <String, List<UiCopy>>{
     'content/ui/retention.json': RetentionCopy.all,
     'content/ui/tuner.json': TunerCopy.all,
+    'content/ui/voice.json': VoiceCopy.all,
     'content/ui/v1-home.json': V1HomeCopy.all,
     'content/ui/own-recording.json': OwnRecordingCopy.all,
     'content/ui/v1-course.json': V1CourseCopy.all,
@@ -62,6 +66,8 @@ void main() {
     'content/ui/ear-review-due.json': EarReviewDueCopy.all,
     'content/ui/crash-report.json': CrashReportCopy.all,
     'content/ui/progress-sync.json': ProgressSyncCopy.all,
+    'content/ui/account-removal.json': AccountRemovalCopy.all,
+    'content/ui/midi-keyboard.json': MidiKeyboardCopy.all,
   };
 
   for (final entry in catalogs.entries) {

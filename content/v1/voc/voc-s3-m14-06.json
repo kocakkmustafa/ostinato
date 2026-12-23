@@ -38,8 +38,8 @@
     "measurement": ["M"],
     "engineSteps": ["A3", "A5"],
     "task": {
-      "en": "After the count-in, sing 1-2-3-4-5-4-3-2 in eighth notes on 'ah', two notes per click, land on 1 for two clicks, then rest. Do it four times. Start at ♩=60; the lesson counts at ♩=80. Sing in your own octave.",
-      "tr": "Giriş sayımından sonra 1-2-3-4-5-4-3-2'yi 'a' ile sekizliklerle, her klike iki nota söyle; 1'e iki klik in, sonra dinlen. Bunu dört kez yap. ♩=60'ta başla; ders ♩=80'de sayılır. Kendi oktavında söyle."
+      "en": "After the count-in, sing 1-2-3-4-5-4-3-2 in eighth notes on 'ah', two notes per click, land on 1 for two clicks, then rest. Do it four times. Start at ♩=60 or slower and get faster only when that is easy, at most to ♩=80; a slower tempo passes too. Sing in your own octave.",
+      "tr": "Giriş sayımından sonra 1-2-3-4-5-4-3-2'yi 'a' ile sekizliklerle, her klike iki nota söyle; 1'e iki klik in, sonra dinlen. Bunu dört kez yap. ♩=60 ya da daha yavaş başla ve ancak kolaysa hızlan, en fazla ♩=80; daha yavaş tempo da geçer. Kendi oktavında söyle."
     },
     "sequence": "1:e 2:e 3:e 4:e 5:e 4:e 3:e 2:e | 1:h hr | ×4",
     "tempo": { "open": 60, "target": 80 },

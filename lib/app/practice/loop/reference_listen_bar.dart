@@ -56,8 +56,8 @@ class ReferenceListenBar extends StatelessWidget {
             )
           else
             Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: OstinatoSpace.sm,
+              runSpacing: OstinatoSpace.sm,
               children: [
                 for (final bpm in {...tempos})
                   OutlinedButton.icon(

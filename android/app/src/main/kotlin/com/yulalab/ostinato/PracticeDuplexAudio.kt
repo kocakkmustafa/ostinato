@@ -50,6 +50,23 @@ internal class PlaybackOverlapTracker(
   companion object { const val DEFAULT_TAIL_NS = 300_000_000L }
 }
 
+/** Until when the queued cues may have been audible. For a recorded buffer that is read late: what
+ * plays now says nothing about the moment it was recorded. */
+internal class CueTimes(private val nowNs: () -> Long = System::nanoTime) {
+  private var untilUs: Long? = null
+
+  /** Cues play one after another. */
+  @Synchronized fun queued(frames: Int, sampleRate: Int) {
+    val now = nowNs() / 1000
+    untilUs = maxOf(now, untilUs ?: now) + frames * 1_000_000L / sampleRate
+  }
+
+  @Synchronized fun mayBeHeardAt(atUs: Long): Boolean = untilUs?.let { atUs < it + SLACK_US } ?: false
+
+  /** Output delay, a stall of the output, and the decay in the room. */
+  private companion object { const val SLACK_US = 1_000_000L }
+}
+
 /** Duplex attributes are a deliberate, documented choice (docs/practice/F2.1-ses-oturumu.md):
  * media usage/music content, so the volume keys and focus semantics are those of music. */
 internal fun practiceCueAttributes(): AudioAttributes = AudioAttributes.Builder()
@@ -70,6 +87,7 @@ internal class AndroidDuplexPort(
     Thread(task, "ostinato-cue-writer").apply { isDaemon = true }
   }
   private val pendingCues = AtomicInteger(0)
+  private val cueTimes = CueTimes()
   // F2.2 click stream. While it runs it owns the writer thread; cues are mixed into it instead of
   // being appended (an appended cue would shift every later click).
   private val lock = Any()
@@ -90,6 +108,7 @@ internal class AndroidDuplexPort(
   }
 
   override val sampleRate: Int get() = record.sampleRate
+  override val bufferFrames: Int get() = record.bufferFrames
 
   override fun start() {
     if (track.state != AudioTrack.STATE_INITIALIZED || track.sampleRate != record.sampleRate) {
@@ -129,6 +148,7 @@ internal class AndroidDuplexPort(
   }
 
   override fun read(buffer: ShortArray): Int = record.read(buffer)
+  override fun read(buffer: ShortArray, emptied: (Int) -> Unit): Int = record.read(buffer, emptied)
 
   override fun startMetronome(spec: MetronomeStreamSpec, onAnchor: (Long, Long) -> Unit) {
     if (spec.sampleRate != track.sampleRate || !spec.isValid) throw IllegalArgumentException("bad_args")
@@ -227,7 +247,10 @@ internal class AndroidDuplexPort(
     }
   }
 
+  override fun cueMayBeHeardAt(atUs: Long): Boolean = cueTimes.mayBeHeardAt(atUs)
+
   override fun playCue(pcm: ShortArray) {
+    cueTimes.queued(pcm.size, track.sampleRate)
     synchronized(lock) {
       if (metronomeRunning) {
         if (pendingCues.incrementAndGet() > MAX_PENDING_CUES) {

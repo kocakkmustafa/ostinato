@@ -27,49 +27,66 @@ normal ortak native kuyruğu ve yetkili paket fazı gerekir. Yeni credential,
 build, imza, export veya upload bu taslakla yetkilendirilmez. Mağazada build4
 çakışması güncel panelde doğrulanmamıştır.
 
-## EN reviewer notes — inceleme öncesi son cihaz kontrolü gereken taslak
+## EN reviewer notes: App Review note for 2.0
 
-Draft notes for the new source candidate; do not submit before its host,
-package and device checks are complete.
+Written again on 2026-12-23 from app main `a9064d32` (version 2.0.0); every
+older version of this note is void. The note of 1.0.3 is separate and stands on
+`release/1.0.3`. Draft: nothing is entered in App Store Connect. The steps were
+read in the code; nobody has walked them with a finished store package on a phone.
 
-Ostinato provides original written music lessons and practice records, with
-course presentation in 14 languages. The guitar path has 60 lessons in 10 modules; written
-courses also cover piano (25), ukulele (24), bass (24) and voice (22), each ending in an
-independent-practice stage.
-Lesson completion is the user's self-report, not a measured mastery result.
+Before it is entered:
 
-Core written lessons are available as a guest. Read the onboarding, open the
-library, choose Guitar, then open the guitar learning path and its first lesson.
-Try the written exercise and self-check. Course progress stays in the current
-guest/account scope on this device. It is not synchronized across devices.
+- **Limit.** Apple allows 4,000 **bytes** in the Notes field
+  ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/platform-version-information/)).
+  This text has 3,523; the line below must fit as well.
+- **Demo account: the founder's step.** The line `[DEMO ACCOUNT LINE - founder only]`
+  holds the place. Only the founder decides whether an account is given, and
+  enters it in App Store Connect. No name and no password in this repository.
+- **Counts** come from `python3 tool/count_lessons.py`; run it again on the final commit.
+- **What the app itself still says.** The welcome page speaks of camera setup
+  lessons, and the old posture lessons can be opened up to their closed camera
+  part. The CAMERA section says so openly. If the app text changes, change it here.
+- **The server half** of the restore sentence (O2-052) must be live before the
+  note is sent; it is merged, its roll-out is a separate step.
 
-Microphone observation is optional and appears only in the guitar note practice
-flow after Start and OS permission. It displays an approximate note/Hz/cents;
-it does not grade the target note, chords, rhythm, posture or mastery. When held
-notes sound 20-30 cents from note centres it suggests checking tuning with an
-external tuner; beyond 30 cents it hides note names and asks the user to tune
-first. Declining
-permission leaves the written course available. Raw audio is processed in
-bounded temporary device memory; it is not saved or uploaded by this path.
+Sections that change only if a later task opens something. These lines are not
+part of the note and promise nothing:
 
-Ostinato offers optional auto-renewable subscriptions: "Ostinato" (this app only; USD 11.99 per month or 69.99 per year) and "Motion+" (all five Motion apps by Yula Lab; USD 19.99 per month or 129.99 per year). Level 1 of the guitar course (48 lessons and a level test) and level 1 of the ear training course (33 lessons and a level test) are free without an account. Later levels need a subscription. Lesson titles and progress records always stay visible. To see the paywall, open the guitar course, open "Module 5" under "Level 2" and tap "One-minute changes: the method", or open the ear training course, open "Module 5" under "Level 2" and tap "Steps in the major scale". Both lessons are marked "Membership"; the module may still show as locked, but the tap opens the membership page.
+| Section | Closed today | Row |
+|---|---|---|
+| CAMERA | camera lessons (`ostinatoCameraLessonsOpen`) and the old posture lessons (`ostinatoCameraPracticeAvailable`) | O2-075 to O2-078 |
+| ACCOUNT, "Under 13" | parent path under 13 (`ostinatoParentalConsentEnabled`) | O2-057 |
+| WITHOUT AN ACCOUNT | progress sync; today progress stays on the phone (`ostinatoProgressSyncAvailable`) | O2-088, O2-089, O2-091 |
+| MICROPHONE | crash reports, without sound (`ostinatoCrashReportSenderConfigured`) | O2-098 |
+| MEMBERSHIP PAGE | purchase cases still being worked on | O2-059 |
+| ABOUT | piano and the MIDI keyboard (`ostinatoMidiKeyboardAvailable`) | O2-161 to O2-167 |
 
-To view the subscription options, open Settings > Account, sign in, and tap "Membership options". Prices and periods come from the App Store. The auto-renewal terms, Terms of Use (https://yulalab.com/terms) and Privacy Policy (https://yulalab.com/privacy/motion) are shown on the same screen. "Restore purchases" is available on that screen. Cancellation is done in the App Store subscription settings, which the app opens from "Manage subscription". Purchases are verified on our server before access is granted. Deleting the Motion account does not cancel a store subscription; the deletion dialog says so.
+```text
+ABOUT
+Ostinato teaches guitar and ear training, in 14 languages. Guitar: 268 lessons and 5 level tests. Ear training: 69 lessons and 2 level tests.
 
-Accounts require age 13 or older. The age screen asks only month and year, with no preselected value. Where the App Store shares an age range (Declared Age Range), it can only tighten this check: an under-13 range blocks sign-up, and a declared age above the shared range must be corrected. If the user is under 13, account sign-up is blocked on that device. Users under their country's digital-consent age get a restricted account until a parent or guardian approves by email; a restricted account can still see the subscription offers, and purchases by users under 18 are subject to the App Store's family controls (Ask to Buy); account features stay limited until approval, and users under 13 cannot purchase. On-device practice remains available without an account.
+FIRST START
+Tap "Start", then "Skip" on "How do you want to start?". The home screen shows the next lesson with "Play", a "Tools" shelf and three main buttons: "Another practice", "My path" and "Setup". "Tap the rhythm" on the start page is a short exercise by touch only.
 
-Live camera posture practice and scoring are disabled in this release, also for subscribers. Written piano/ukulele/bass/voice content does not provide validated live technique or voice measurement. Piano lesson05 explicitly states that finger-key contact cannot be measured with the current production provider.
+WITHOUT AN ACCOUNT
+Free without signing in: the tuner, level 1 of the guitar course (48 lessons and a test) and level 1 of ear training (33 lessons and a test). Modules open one after another. Lesson titles of all levels are visible.
 
-An optional shared Motion account is available under Settings > Account.
-Account sign-in, profile, sign-out and common-account deletion use that service.
-Account deletion affects the shared account across the five Motion apps;
-store subscriptions, if any, are cancelled separately in the store account.
-No reviewer password is stored in this repository. Any required existing demo
-credentials must be entered privately in App Store Connect after verification.
+MEMBERSHIP PAGE (two ways, no sign-in needed)
+1. Home > "Setup" > "Membership".
+2. Home > "My path" > tap an open lesson, for example the first one, to open the lesson list > under "Level 2" open "Module 5" > tap "One-minute changes: the method". The module is shown as locked, but the tap opens the membership page.
+Once the App Store returns the products, the page shows the monthly and yearly plans with their prices and the renewal terms. It also has "Restore purchases", "Manage subscription in the store", "Terms of Use", "Privacy Policy" and a link to the store's refund page. "Choose" and "Restore purchases" ask a signed-out user to sign in first. Our server checks a purchase before the later levels open. For members, too, modules open one after another.
 
-The public-source audio research/calibration pilot is not bundled or activated.
-No GuitarSet benchmark precision/recall is advertised as learner accuracy.
-Original demonstration video is not included in this content version.
+ACCOUNT
+Home > "Setup" > "Account": sign in, or create an account with e-mail and password. A new account is confirmed by e-mail first. Sign-up asks for birth month and year. Under 13 no account can be created. From 13 up to the age of digital consent in the user's country, a parent or guardian must approve by e-mail before account features open. This does not block buying a membership; the App Store's family controls apply. When signed in, "Delete Yula Lab account" is on the same page. Deleting does not cancel a store subscription; the dialog says so. To use that subscription with a new account, tap "Restore purchases" on the membership page.
+[DEMO ACCOUNT LINE - founder only]
+
+MICROPHONE
+It is used by the tuner, measured lessons, the clapping parts of the ear training level tests, the microphone setup and the note observation tool ("Another practice" > "Guitar · Courses"). It starts only after a tap, and iOS asks for permission first. On the start page, "Clap lessons with the microphone" can ask for this permission in advance; it does not listen there. Sound is processed on the device and not sent. Nothing is recorded, unless the user turns on "Listen to my own recording" in Settings. That is off by default; when it is on, the last practice run (at most its first 3 minutes) is kept on the device and deleted at the next run or on leaving the lesson or the app. Leaving the screen or the app stops the microphone. Without permission, self-check lessons still work.
+Test without an instrument: Home > "Another practice" > "Ear training" > under "Level 1", in "Module 1" (already open), tap "Clap with the metronome" > "Start". Allow the microphone if asked, and clap with the click.
+
+CAMERA
+Camera practice is switched off in this version, also for members, and the app does not ask for camera access. The welcome page still mentions the camera for a few setup lessons. Those posture lessons can be read, but their camera part is closed. They are under "Another practice" > "Open the library" > "Explore lessons", and "Another practice" > "Guitar · Courses" > "Foundations".
+```
 
 ## Gizlilik formu taslağı ve paket kontrolü
 

@@ -1,7 +1,7 @@
 {
  "bomFormat": "CycloneDX",
  "specVersion": "1.6",
- "serialNumber": "urn:uuid:7bbb2497-1229-51f5-bca2-95da64bc6551",
+ "serialNumber": "urn:uuid:d08d9524-1647-523e-be1b-f1caf806f728",
  "version": 1,
  "metadata": {
   "component": {
@@ -20,7 +20,7 @@
   "properties": [
    {
     "name": "ostinato:input-sha256:pubspec.lock",
-    "value": "534c54e24b14df9f63f0070d8805190cae69b571ab5f6f8edfe5cf9ed6e79b79"
+    "value": "6f3c88773b0c89a14a0ca9b43e9c1bfededc5f8d9b5bc9f8c759f1d8b022f7b1"
    },
    {
     "name": "ostinato:input-sha256:ios/Podfile.lock",
@@ -28,7 +28,7 @@
    },
    {
     "name": "ostinato:input-sha256:android/app/build.gradle.kts",
-    "value": "4af35dbca1b5313826ed1ea26d1a3f11a7a410c3ab463e54a3bc6e8d806205b0"
+    "value": "7045e4e8756fbb20d865c8e158a3b6d85afb40511e7e6bc3726fffd4e7a7b410"
    },
    {
     "name": "ostinato:input-sha256:android/build.gradle.kts",
@@ -776,7 +776,7 @@
     },
     {
      "name": "ostinato:dependency-kind",
-     "value": "transitive"
+     "value": "direct main"
     }
    ],
    "hashes": [
@@ -1838,7 +1838,7 @@
     },
     {
      "name": "ostinato:dependency-kind",
-     "value": "transitive"
+     "value": "direct main"
     }
    ],
    "hashes": [
@@ -1873,7 +1873,7 @@
     },
     {
      "name": "ostinato:dependency-kind",
-     "value": "transitive"
+     "value": "direct main"
     }
    ],
    "hashes": [
@@ -1908,7 +1908,7 @@
     },
     {
      "name": "ostinato:dependency-kind",
-     "value": "transitive"
+     "value": "direct dev"
     }
    ],
    "hashes": [

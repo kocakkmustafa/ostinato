@@ -10,20 +10,20 @@
   },
   "explanation": [
     {
-      "en": "Fernando Sor (1778–1839) wrote Op. 60 as a set of progressive lessons for beginners. Each lesson adds one new idea to the one before.",
-      "tr": "Fernando Sor (1778–1839), Op. 60'ı yeni başlayanlar için aşamalı dersler olarak yazdı. Her ders bir öncekine tek bir yeni fikir ekler."
+      "en": "Fernando Sor (1778–1839) wrote Op. 60 as a set of progressive lessons for beginners. In his preface he says the first six are for practising where to find each note.",
+      "tr": "Fernando Sor (1778–1839), Op. 60'ı yeni başlayanlar için aşamalı dersler olarak yazdı. Ön sözünde ilk altı dersin, her notanın yerini bulma alıştırması olduğunu söyler."
     },
     {
-      "en": "Lesson 1 is one melodic line in C major. It moves from the treble strings down to open bass strings and back.",
-      "tr": "1. ders Do majörde tek bir ezgi çizgisidir. İnce tellerden açık bas tellerine iner ve geri çıkar."
+      "en": "Lesson 1 is one melodic line in C major. It moves from the treble strings down to the bass strings and back.",
+      "tr": "1. ders Do majörde tek bir ezgi çizgisidir. İnce tellerden bas tellerine iner ve geri çıkar."
     },
     {
       "en": "Play notes on strings 6–4 with the thumb (p) and notes on strings 3–1 with i and m. Let each low note ring for its full value.",
       "tr": "6–4. tellerdeki notaları başparmakla (p), 3–1. tellerdeki notaları i ve m ile çal. Her pes nota tam süresince çınlasın."
     },
     {
-      "en": "Bars 8 and 16 end with a chord. The measured run plays only its top note; pluck the full chord with p, i and m in the second run, which is not measured.",
-      "tr": "8. ve 16. ölçüler bir akorla biter. Ölçülen çalışta yalnız en üst notasını çal; akorun tamamını p, i ve m ile ölçülmeyen ikinci çalışta çek."
+      "en": "Bars 8 and 16 have a chord on beat 2: open strings 4, 3 and 2 in bar 8; open string 3, string 2 at fret 1 and open string 1 in bar 16. The measured run plays only the top note of each chord; pluck the full chord with p, i and m in the second run, which is not measured.",
+      "tr": "8. ve 16. ölçülerin 2. vuruşunda bir akor vardır: 8. ölçüde açık 4., 3. ve 2. teller; 16. ölçüde açık 3. tel, 2. telin 1. perdesi ve açık 1. tel. Ölçülen çalışta her akorun yalnız en üst notasını çal; akorun tamamını p, i ve m ile ölçülmeyen ikinci çalışta çek."
     },
     {
       "en": "Before you play, read the lesson once: find the F♯ in bar 7 and each jump to a bass string.",
@@ -110,7 +110,7 @@
     "en": "Play bars 1–8 alone at ♩=45 until they pass, then add bars 9–16.",
     "tr": "Önce yalnız 1–8. ölçüleri ♩=45'te geçene kadar çal, sonra 9–16. ölçüleri ekle."
   },
-  "repertoire": "Fernando Sor (1778–1839), Introduction à l'étude de la guitare, Op. 60, Lesson 1 (C major, 4/4), bars 1–16 without repeats. Source edition: 'Einleitende Gitarre-Etüden, Op. 60', Spielmusik für Gitarre vol. 2, Berlin: Verlag Gitarrefreund, n.d. (ca. 1924), plate S.10217, no editor named; scan: Gaylord Music Library, Washington University in St. Louis, https://archive.org/details/b50313538 (Public Domain Mark 1.0). Not yet compared with the Paris first edition (1837; IMSLP: https://imslp.org/wiki/Introduction_à_l'étude_de_la_guitare,_Op.60_(Sor,_Fernando)). Composer died 1839; public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
+  "repertoire": "Fernando Sor (1778–1839), Introduction à l'étude de la guitare, Op. 60, Lesson 1 (C major, 4/4), bars 1–16 without repeats. Source edition: 'Einleitende Gitarre-Etüden, Op. 60', Spielmusik für Gitarre vol. 2, Berlin: Verlag Gitarrefreund, n.d. (ca. 1924), plate S.10217, no editor named; scan: Gaylord Music Library, Washington University in St. Louis, https://archive.org/details/b50313538 (Public Domain Mark 1.0). Compared by Ostinato with the Paris print 'chez l'auteur' (scan: IMSLP 836891; IMSLP dates it 1837, the print carries no date): all 16 bars have the same notes. Composer died 1839; public domain, legal review pending. Notation, fingering and tempo by Ostinato.",
   "minutes": 20,
   "expertPending": true
 }

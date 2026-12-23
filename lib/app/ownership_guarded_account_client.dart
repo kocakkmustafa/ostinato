@@ -1,10 +1,12 @@
 import 'package:motion_account/motion_account.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show AuthResponse;
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show AuthException, AuthResponse, User, UserResponse;
 
 import 'account_ownership_epoch.dart';
+import 'account_removal/account_removal.dart';
 
 /// No other age is taken on this device: under 13 was the answer here before.
-final class AgeSignUpClosed implements Exception {
+final class AgeSignUpClosed implements MotionAgeAnswerRefused {
   const AgeSignUpClosed();
 }
 
@@ -15,9 +17,19 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
     required MotionAccountClient delegate,
     required AccountOwnershipEpoch ownership,
     required AccountPageOwnership pageOwnership,
-    Future<bool> Function()? signUpClosed,
+    Future<bool> Function(MotionAgeDeclaration age)? signUpClosed,
+    void Function()? onSignUpClosed,
+    AccountRemoval? removal,
+    Future<SignOutChoice?> Function()? askSignOut,
+    void Function()? onRecentSignInNeeded,
+    void Function()? onAgeStated,
   }) : _delegate = delegate,
+       _removal = removal,
+       _askSignOut = askSignOut,
+       _onRecentSignInNeeded = onRecentSignInNeeded,
+       _onAgeStated = onAgeStated,
        _signUpClosed = signUpClosed,
+       _onSignUpClosed = onSignUpClosed,
        _ownership = ownership,
        _pageOwnership = pageOwnership,
        super(
@@ -30,9 +42,22 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
   final AccountOwnershipEpoch _ownership;
   final AccountPageOwnership _pageOwnership;
 
-  /// O2-044: true while a parent has not approved, or refused. Null while the
-  /// parent path is switched off.
-  final Future<bool> Function()? _signUpClosed;
+  /// O2-044: whether this age is not taken here, because under 13 was the
+  /// answer on this device. Null while the parent path is switched off.
+  final Future<bool> Function(MotionAgeDeclaration age)? _signUpClosed;
+
+  /// Opens the parent page instead of the refused sign-up.
+  final void Function()? _onSignUpClosed;
+
+  /// O2-060. Without these two a sign-out keeps the data and asks nothing.
+  final AccountRemoval? _removal;
+  final Future<SignOutChoice?> Function()? _askSignOut;
+
+  /// Tells the person why the password was not changed.
+  final void Function()? _onRecentSignInNeeded;
+
+  /// O2-059: a purchase can wait for the age that was just stated.
+  final void Function()? _onAgeStated;
 
   /// Entering another age does not reopen sign-up. Asked again for every
   /// attempt: the page can be older than the answer.
@@ -42,15 +67,66 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
     required String password,
     required MotionAgeDeclaration age,
   }) async {
-    if (await _signUpClosed?.call() ?? false) throw const AgeSignUpClosed();
+    if (await _signUpClosed?.call(age) ?? false) {
+      _onSignUpClosed?.call();
+      throw const AgeSignUpClosed();
+    }
     return super.signUpWithAge(email: email, password: password, age: age);
   }
 
-  /// The same for a signed-in account that has no birth month yet.
+  /// The same for a signed-in account that has no birth month yet. It stays
+  /// limited; the parent page would lead it to a second account (O2-057).
   @override
   Future<MotionAgeBand> recordAgeDeclaration(MotionAgeDeclaration age) async {
-    if (await _signUpClosed?.call() ?? false) throw const AgeSignUpClosed();
-    return super.recordAgeDeclaration(age);
+    if (await _signUpClosed?.call(age) ?? false) throw const AgeSignUpClosed();
+    final band = await super.recordAgeDeclaration(age);
+    _onAgeStated?.call();
+    return band;
+  }
+
+  /// The person decides what happens to their data on this phone. No answer,
+  /// or another account by then: nothing happens.
+  @override
+  Future<void> signOut() async {
+    final id = _delegate.currentUser?.id;
+    final removal = _removal;
+    final ask = _askSignOut;
+    if (id == null || removal == null || ask == null) {
+      return _delegate.signOut();
+    }
+    final choice = await ask();
+    if (choice == null || _delegate.currentUser?.id != id) return;
+    if (choice == SignOutChoice.keepData) return _delegate.signOut();
+    // Core drops the session on this phone before it asks the server, so after
+    // that a signed-in person has signed in again.
+    User? leaving;
+    await removal.signOutAndRemove(
+      accountUserId: id,
+      signOut: () async {
+        // Moving the data aside can take a moment. Whoever is signed in by
+        // then keeps their session.
+        final user = _delegate.currentUser;
+        if (user?.id != id) return;
+        leaving = user;
+        await _delegate.signOut();
+      },
+      sameSession: () =>
+          leaving == null || identical(leaving, _delegate.currentUser),
+    );
+  }
+
+  /// OST-093: the server can ask for a recent sign-in before it changes a
+  /// password. The shared page has no words for that refusal.
+  @override
+  Future<UserResponse> updatePassword(String password) async {
+    try {
+      return await _delegate.updatePassword(password);
+    } on AuthException catch (error) {
+      if (error.code == 'reauthentication_needed') {
+        _onRecentSignInNeeded?.call();
+      }
+      rethrow;
+    }
   }
 
   @override

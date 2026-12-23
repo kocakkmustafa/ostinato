@@ -13,6 +13,8 @@ import '../drill/drill_screen.dart';
 import '../practice/loop/practice_loop_screen.dart';
 import '../practice/loop/practice_outcome.dart';
 import '../practice/loop/practice_progress_store.dart';
+import '../retention/weekly_goal.dart';
+import '../retention/weekly_goal_store.dart';
 import '../screens/settings_copy.dart';
 import '../ui_copy.dart';
 import 'test_flow_copy.dart';
@@ -117,22 +119,16 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         store.accountUserId != checks.accountUserId) {
       return true;
     }
-    final passes = [
-      for (var i = 0; i < _parts.length; i++)
-        if (_parts[i].required) parts[i],
-    ];
-    if (passes.isEmpty || !passes.every((p) => p?.passed ?? false)) return true;
+    final pass = testPassOf(parts, _requiredParts);
+    if (pass == null) return true;
     try {
       if (!await checks.lacksMeasuredCheck(widget.lesson.id)) return true;
     } on Object {
       return true; // Not readable now: nothing is known, nothing is written.
     }
     try {
-      // The pass was earned with its last part, not now.
-      final at = passes
-          .map((p) => p!.at)
-          .reduce((a, b) => b.isAfter(a) ? b : a);
-      await checks.record(widget.lesson.id, V1CheckEvidence.testPass, at: at);
+      // The pass was earned with its last part and by its rules, not now.
+      await _recordTestPass(pass);
       return true;
     } on Object {
       return false;
@@ -221,18 +217,20 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
 
   bool _passed(int i) => _results?[i]?.passed ?? false;
 
+  List<int> get _requiredParts => [
+    for (var i = 0; i < _parts.length; i++)
+      if (_parts[i].required) i,
+  ];
+
   int? get _next {
-    for (var i = 0; i < _parts.length; i++) {
-      if (_parts[i].required && !_passed(i)) return i;
+    for (final i in _requiredParts) {
+      if (!_passed(i)) return i;
     }
     return null;
   }
 
-  int get _requiredCount => _parts.where((p) => p.required).length;
-  int get _requiredPassed => [
-    for (var i = 0; i < _parts.length; i++)
-      if (_parts[i].required && _passed(i)) i,
-  ].length;
+  int get _requiredCount => _requiredParts.length;
+  int get _requiredPassed => _requiredParts.where(_passed).length;
 
   Future<void> _run(int index) async {
     final part = _parts[index];
@@ -263,10 +261,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
       } on Object {
         parts = {...?_results, index: saved};
       }
-      final pass = testPassOf(parts, [
-        for (var i = 0; i < _parts.length; i++)
-          if (_parts[i].required) i,
-      ]);
+      final pass = testPassOf(parts, _requiredParts);
       if (pass != null) await _recordTestPass(pass);
       await _load();
       // The older parts would hide the load error.
@@ -314,24 +309,54 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
             // several different drills under ONE lesson id; their results
             // would pool into one misleading "weak point" row, so a test
             // section leaves no weak-point record.
-            builder: (_) =>
-                DrillScreen(drill: part.drill!, title: part.title.of(context)),
+            // The course alone: the set still counts for the weekly goal.
+            builder: (_) => DrillScreen(
+              drill: part.drill!,
+              title: part.title.of(context),
+              course: widget.lesson.course,
+            ),
           ),
         ),
         V1SectionKind.clap => _runClap(context, part),
-        V1SectionKind.selfCheck => Navigator.of(context).push<bool>(
-          MaterialPageRoute(builder: (_) => _SelfCheckPart(part: part)),
-        ),
+        V1SectionKind.selfCheck => _runSelfCheck(context, part),
       };
+
+  WeeklyGoalStore _weeklyGoal(BuildContext context) => WeeklyGoalStore(
+    accountUserId: AccountScope.maybeOf(context)?.currentUserId,
+  );
+
+  PracticeCourse get _course =>
+      PracticeCourse.forLessonCourse(widget.lesson.course);
+
+  Future<bool?> _runSelfCheck(BuildContext context, V1TestSection part) async {
+    final goal = _weeklyGoal(context);
+    final done = await Navigator.of(
+      context,
+    ).push<bool>(MaterialPageRoute(builder: (_) => _SelfCheckPart(part: part)));
+    if (done ?? false) recordLessonPracticeInBackground(goal, _course);
+    return done;
+  }
 
   Future<bool?> _runClap(BuildContext context, V1TestSection part) async {
     final capture = _CapturedRun();
+    final goal = _weeklyGoal(context);
     await Navigator.of(context).push<void>(
       MaterialPageRoute(
         builder: (_) => PracticeLoopScreen(
           lesson: widget.lesson.forSection(part),
           progress: capture,
           cameraLessonsOpen: false,
+          // O2-144: a measured run, by the same rule as one in a lesson.
+          onSessionFinished: (e) => goal
+              .recordPracticeSession(
+                MeasuredPracticeSession(
+                  course: _course,
+                  activeDuration: e.activeDuration,
+                  heardEvents: e.heardEvents,
+                  lessonId: e.lessonId,
+                ),
+              )
+              .then<void>((_) {}, onError: (_) {}),
         ),
       ),
     );

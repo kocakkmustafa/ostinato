@@ -14,8 +14,8 @@
       "tr": "Notayı dinle, sakin bir nefes al ve 'la' ya da 'mm' ile geri söyle."
     },
     {
-      "en": "Sing in your own octave. If a note is too high or too low for you, sing the same note an octave away; it counts the same.",
-      "tr": "Kendi oktavında söyle. Bir nota sana çok yüksek ya da alçaksa aynı notayı bir oktav aşağıda ya da yukarıda söyle; aynı sayılır."
+      "en": "Sing in your own octave. If a note is not easy, leave it out.",
+      "tr": "Kendi oktavında söyle. Bir nota kolay gelmiyorsa onu atla."
     },
     {
       "en": "Start softly and hold the note steady for about two seconds so the microphone can read it.",
@@ -90,8 +90,8 @@
         "tr": "Farklı nota, biraz alçak."
       },
       "fix": {
-        "en": "Replay the note, hum it softly first, then sing it with a little more energy.",
-        "tr": "Notayı yeniden dinle, önce hafifçe mırıldan, sonra biraz daha canlı söyle."
+        "en": "Replay the note, hum it softly first, then sing it again calmly.",
+        "tr": "Notayı yeniden dinle, önce yumuşakça mırıldan, sonra sakince yeniden söyle."
       }
     },
     {

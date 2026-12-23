@@ -228,7 +228,10 @@ class _LessonRow extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     catalogName(context, lesson.id, lesson.displayName),
-                    style: hankenText(size: 15.5, weight: FontWeight.w500),
+                    style: hankenText(
+                      size: OstinatoType.bodyPlus,
+                      weight: FontWeight.w500,
+                    ),
                   ),
                   const SizedBox(height: OstinatoSpace.xsPlus),
                   Text(

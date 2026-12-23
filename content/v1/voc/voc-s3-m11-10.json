@@ -26,8 +26,8 @@
       "tr": "3. adım, yaklaşık bir dakika: geçiş bölgenden geçecek biçimde yerleştirilmiş 5 notalık 1-2-3-4-5-4-3-2-1 gamı, iki kez."
     },
     {
-      "en": "Breathe normally between steps. If a step feels pressed, make it softer or skip it; stop for pain or growing effort.",
-      "tr": "Adımlar arasında normal nefes al. Bir adım baskılı hissettirirse daha hafif yap ya da atla; ağrı ya da artan zorlanmada dur."
+      "en": "Breathe normally between steps. If a note is not easy, leave it out. If your throat feels tight, stop and rest your voice for 30 minutes. If the effort keeps growing, stop for today.",
+      "tr": "Adımlar arasında normal nefes al. Bir nota kolay gelmiyorsa onu atla. Boğazın sıkışırsa dur ve sesini 30 dakika dinlendir. Çaba artmayı sürdürürse bugünlük dur."
     }
   ],
   "referenceAudio": {
@@ -47,15 +47,15 @@
       "A5"
     ],
     "task": {
-      "en": "Follow the on-screen timer through the three steps: 2 lip-trill sirens, 2 octave slides on “oo”, then the five-note scale twice. No click; take your time.",
-      "tr": "Ekrandaki zamanlayıcıyla üç adımı izle: 2 dudak titreşimi sireni, “u” ile 2 oktav kayması, sonra 5 notalık gam iki kez. Klik yok; acele etme."
+      "en": "Begin with one small slide down from an easy note. Follow the on-screen timer through the three steps: 2 lip-trill sirens, 2 octave slides on “oo”, then the five-note scale twice. No click; take your time. If the voice cracks, rest a few breaths, then slide smaller, lighter and slower; after the second crack, no more slides today.",
+      "tr": "Kolay bir notadan küçük bir aşağı kaydırmayla başla. Ekrandaki zamanlayıcıyla üç adımı izle: 2 dudak titreşimi sireni, “u” ile 2 oktav kayması, sonra 5 notalık gam iki kez. Klik yok; acele etme. Ses çatlarsa birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır; ikinci çatlamadan sonra bugün başka kaydırma yok."
     },
     "sequence": "1-2-3-4 | 5-4-3-2 | 1:h hr | ×2",
     "pass": {
       "levelDefault": false,
       "text": {
-        "en": "Finish all three steps. In steps 1 and 2 the curve has no jump larger than a half step; in step 3 the notes come in order within the level's pitch criteria.",
-        "tr": "Üç adımı da bitir. 1. ve 2. adımda eğri yarım sesten büyük sıçramaz; 3. adımda notalar sırayla ve seviyenin perde ölçütü içinde gelir."
+        "en": "Finish all three steps. In steps 1 and 2 the curve has no jump larger than a half step; in step 3 the notes come in order within the level's pitch criteria. A jump in the line is only a hint and never fails the task.",
+        "tr": "Üç adımı da bitir. 1. ve 2. adımda eğri yarım sesten büyük sıçramaz; 3. adımda notalar sırayla ve seviyenin perde ölçütü içinde gelir. Çizgideki bir sıçrama yalnızca ipucudur ve görevi asla bozmaz."
       }
     }
   },

@@ -66,4 +66,56 @@ void main() {
     // Nothing was written: the guard never ran on an unsupported platform.
     expect(dir.listSync(), isEmpty);
   });
+
+  test('O2-060: the session of a cut sign-out never reaches Core', () async {
+    LocalStorage? given;
+    Future<MotionAccountRuntime> fake({
+      required String url,
+      required String publishableKey,
+      required MotionApp app,
+      required String emailRedirectTo,
+      required Future<void> Function(String userId) onDeletedAccount,
+      required Future<Iterable<String>> Function() localAccountIds,
+      MotionMembershipCache? membershipCache,
+      LocalStorage? sessionStorage,
+    }) {
+      given = sessionStorage;
+      throw StateError('stop: runtime is not started in this test');
+    }
+
+    Future<void> start(LocalStorage storage, List<String> left) => expectLater(
+      startMotionRuntime(
+        supportRoot: dir,
+        onDeletedAccount: (_) async {},
+        localAccountIds: () async => const <String>[],
+        membershipCache: MotionMembershipCache(),
+        leftSessions: left,
+        storage: storage,
+        initialize: fake,
+      ),
+      throwsStateError,
+    );
+
+    final storage = _OneSession();
+    await start(storage, const []);
+    expect(given, same(storage));
+    expect(await given!.accessToken(), isNotNull);
+    await start(storage, ['a']);
+    expect(await given!.hasAccessToken(), isFalse);
+    expect(storage.session, isNull);
+  });
+}
+
+final class _OneSession extends LocalStorage {
+  String? session = '{"user":{"id":"a"}}';
+  @override
+  Future<void> initialize() async {}
+  @override
+  Future<bool> hasAccessToken() async => session != null;
+  @override
+  Future<String?> accessToken() async => session;
+  @override
+  Future<void> persistSession(String value) async => session = value;
+  @override
+  Future<void> removePersistedSession() async => session = null;
 }
