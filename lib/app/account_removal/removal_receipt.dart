@@ -23,6 +23,8 @@ final class RemovalReceipt {
   });
 
   final RemovalKind kind;
+
+  /// When the data was removed from this phone.
   final DateTime at;
 
   /// False: something is still on this phone; the next start removes it.
@@ -42,39 +44,66 @@ String deletionReceiptNumber(String accountUserId) {
   ].join('-').toUpperCase();
 }
 
-/// The receipts that wait to be read, oldest first.
+typedef _Waiting = ({String account, RemovalReceipt receipt});
+
+/// The receipts that wait to be read, oldest first. They are for the person
+/// whose data was removed: while somebody else is signed in there is none.
 final class RemovalReceipts extends ChangeNotifier
     implements ValueListenable<RemovalReceipt?> {
   RemovalReceipts({DateTime Function() now = DateTime.now}) : _now = now;
 
   final DateTime Function() _now;
-  final List<RemovalReceipt> _waiting = [];
+  final List<_Waiting> _waiting = [];
+
+  /// Deletions that were read. The deletion check reports one again and again
+  /// while a file cannot be deleted; the person was told once.
+  final Set<String> _read = {};
+  String? _signedIn;
 
   @override
-  RemovalReceipt? get value => _waiting.firstOrNull;
+  RemovalReceipt? get value => _waiting.firstOrNull?.receipt;
 
-  /// The same deletion can be reported twice: by the request and by the
-  /// deletion check. The later report only says whether it is finished.
-  void add(RemovalKind kind, {required bool finished, String? accountUserId}) {
-    final number = kind == RemovalKind.accountDeleted && accountUserId != null
-        ? deletionReceiptNumber(accountUserId)
-        : null;
-    final known = number == null
-        ? -1
-        : _waiting.indexWhere((receipt) => receipt.number == number);
-    final receipt = RemovalReceipt(
-      kind: kind,
-      at: known < 0 ? _now() : _waiting[known].at,
-      finished: finished,
-      number: number,
+  /// Who uses the app now. Null (nobody yet, or signed out) changes nothing.
+  void signedIn(String? accountUserId) {
+    if (accountUserId == null) return;
+    final id = _signedIn = accountUserId.toLowerCase();
+    final before = _waiting.length;
+    _waiting.removeWhere((waiting) => waiting.account != id);
+    if (_waiting.length != before) notifyListeners();
+  }
+
+  /// [signedIn] stays known after the sign-out, so a late report about somebody
+  /// else is not shown to the person who just left either.
+  void add(
+    RemovalKind kind, {
+    required String accountUserId,
+    required bool finished,
+  }) {
+    final id = accountUserId.toLowerCase();
+    if (_signedIn != null && _signedIn != id) return;
+    final deleted = kind == RemovalKind.accountDeleted;
+    if (deleted && _read.contains(id)) return;
+    final waiting = (
+      account: id,
+      receipt: RemovalReceipt(
+        kind: kind,
+        at: _now(),
+        finished: finished,
+        number: deleted ? deletionReceiptNumber(id) : null,
+      ),
     );
-    known < 0 ? _waiting.add(receipt) : _waiting[known] = receipt;
+    // One deletion can be reported twice: by the request and by the check.
+    final known = _waiting.indexWhere(
+      (other) => other.account == id && other.receipt.kind == kind,
+    );
+    known < 0 ? _waiting.add(waiting) : _waiting[known] = waiting;
     notifyListeners();
   }
 
   void dismiss() {
     if (_waiting.isEmpty) return;
-    _waiting.removeAt(0);
+    final (:account, :receipt) = _waiting.removeAt(0);
+    if (receipt.kind == RemovalKind.accountDeleted) _read.add(account);
     notifyListeners();
   }
 
@@ -90,8 +119,8 @@ final class RemovalReceipts extends ChangeNotifier
     } finally {
       add(
         RemovalKind.accountDeleted,
-        finished: finished,
         accountUserId: accountUserId,
+        finished: finished,
       );
     }
   }

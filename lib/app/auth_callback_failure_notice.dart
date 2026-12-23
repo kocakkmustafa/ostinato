@@ -7,6 +7,7 @@ import 'package:motion_account/motion_account.dart';
 import 'app_locale.dart';
 import 'app_theme.dart';
 import 'app_theme_preferences.dart';
+import 'design/ostinato_theme.dart' show ostinatoAppBuilder;
 import 'design/ostinato_tokens.dart';
 
 /// OST-094: a closable notice when an e-mail sign-in, recovery or confirmation
@@ -58,13 +59,11 @@ Widget aboveGateScope(BuildContext context, Widget body) {
     ThemeMode.system => media.platformBrightness,
   };
   final themed = Theme(
-    data: OstinatoThemes.accessible(
-      brightness == Brightness.dark
-          ? OstinatoThemes.dark
-          : OstinatoThemes.light,
-      media,
-    ),
-    child: body,
+    data: brightness == Brightness.dark
+        ? OstinatoThemes.dark
+        : OstinatoThemes.light,
+    // As in the app itself: contrast, and scripts that letter spacing breaks.
+    child: Builder(builder: (context) => ostinatoAppBuilder(context, body)),
   );
   if (Localizations.maybeLocaleOf(context) != null) return themed;
   // No app-level localizations above (before the locale is published).

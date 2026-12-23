@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -52,8 +54,19 @@ final class _RemovalReceiptHostState extends State<RemovalReceiptHost>
     // No keyboard of a field below stays open.
     if (widget.receipts.value != null) {
       FocusManager.instance.primaryFocus?.unfocus();
+      _holdBack();
     }
     setState(() {});
+  }
+
+  /// Android asks the app about "back" only while the app says it wants it. The
+  /// navigators below say no as soon as they are on their first page, so this
+  /// is said again after every frame while a receipt is open. Afterwards it
+  /// stays said until the next navigation: back still leaves the app.
+  void _holdBack([Duration? _]) {
+    if (!mounted || widget.receipts.value == null) return;
+    scheduleMicrotask(() => SystemNavigator.setFrameworkHandlesBack(true));
+    WidgetsBinding.instance.addPostFrameCallback(_holdBack);
   }
 
   /// The back button closes the receipt, not the page below it.
@@ -63,6 +76,13 @@ final class _RemovalReceiptHostState extends State<RemovalReceiptHost>
     widget.receipts.dismiss();
     return true;
   }
+
+  @override
+  bool handleStartBackGesture(PredictiveBackEvent backEvent) =>
+      widget.receipts.value != null;
+
+  @override
+  void handleCommitBackGesture() => widget.receipts.dismiss();
 
   @override
   Widget build(BuildContext context) {
@@ -76,10 +96,20 @@ final class _RemovalReceiptHostState extends State<RemovalReceiptHost>
           BlockSemantics(
             child: aboveGateScope(
               context,
-              _Receipt(
-                key: ObjectKey(receipt),
-                receipt: receipt,
-                onClose: widget.receipts.dismiss,
+              // Above every app shell, so the keys of a keyboard come from here.
+              Shortcuts(
+                shortcuts: WidgetsApp.defaultShortcuts,
+                child: Actions(
+                  actions: WidgetsApp.defaultActions,
+                  child: FocusScope(
+                    autofocus: true,
+                    child: _Receipt(
+                      key: ObjectKey(receipt),
+                      receipt: receipt,
+                      onClose: widget.receipts.dismiss,
+                    ),
+                  ),
+                ),
               ),
             ),
           ),
@@ -101,7 +131,8 @@ List<String> removalReceiptLines(BuildContext context, RemovalReceipt receipt) {
   String line(UiCopy copy, [String? value]) =>
       uiText(context, copy, values: value == null ? const {} : {'v0': value});
   return [
-    line(AccountRemovalCopy.date, '${format.formatMediumDate(at)} $time'),
+    if (receipt.finished)
+      line(AccountRemovalCopy.date, '${format.formatMediumDate(at)} $time'),
     if (number != null) line(AccountRemovalCopy.number, number),
     if (!receipt.finished) line(AccountRemovalCopy.unfinished),
     if (deleted) ...[

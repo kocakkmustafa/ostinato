@@ -17,6 +17,7 @@ import 'package:ostinato/app/account_data_operations.dart';
 import 'package:ostinato/app/account_ownership_epoch.dart';
 import 'package:ostinato/app/account_removal/account_removal.dart';
 import 'package:ostinato/app/account_removal/removal_receipt.dart';
+import 'package:ostinato/app/membership_record_store.dart';
 import 'package:ostinato/app/motion_account_bootstrap.dart';
 import 'package:ostinato/app/ownership_guarded_account_client.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -51,6 +52,7 @@ class _Server {
   bool offline = false;
   bool deletionReplyLost = false;
   bool receiptUnreadable = false;
+  Completer<void>? holdLogout;
   final Set<String> deleted = {};
   final List<String> calls = [];
 
@@ -64,6 +66,8 @@ class _Server {
     );
     switch (path) {
       case 'logout':
+        await holdLogout?.future;
+        if (offline) throw const SocketException('offline');
         return http.Response('', 204);
       case 'user':
         return deleted.contains(bearer)
@@ -89,13 +93,21 @@ class _Server {
 
 /// One start of the app over [root].
 class _Launch {
-  _Launch(this.root, this.server, this.client, this.runtime, this.connection);
+  _Launch(
+    this.root,
+    this.server,
+    this.client,
+    this.runtime,
+    this.connection,
+    this.membershipCache,
+  );
 
   final Directory root;
   final _Server server;
   final SupabaseClient client;
   final MotionAccountRuntime runtime;
   final AccountConnection connection;
+  final MotionMembershipCache membershipCache;
 
   RemovalReceipts get receipts => connection.removalReceipts!;
   String? get signedInAs => client.auth.currentUser?.id;
@@ -115,6 +127,7 @@ class _Launch {
     if (signedInAs != null) {
       await client.auth.setInitialSession(jsonEncode(_session(signedInAs)));
     }
+    late MotionMembershipCache cache;
     final (runtime, connection) = await initializeMotionAccount(
       supportDirectory: root,
       startRuntime:
@@ -123,6 +136,7 @@ class _Launch {
             required Future<Iterable<String>> Function() localAccountIds,
             required MotionMembershipCache membershipCache,
           }) async {
+            cache = membershipCache;
             final runtime = MotionAccountRuntime.forTesting(
               client: client,
               app: MotionApp.ostinato,
@@ -136,7 +150,7 @@ class _Launch {
             return runtime;
           },
     );
-    final launch = _Launch(root, stub, client, runtime, connection);
+    final launch = _Launch(root, stub, client, runtime, connection, cache);
     await launch.settle();
     return launch;
   }
@@ -163,6 +177,7 @@ class _Launch {
   late final AccountRemoval removal = AccountRemoval(
     root: root,
     receipts: receipts,
+    membershipCache: membershipCache,
     sweepRecordings: () async => sweeps++,
   )..follow(runtime.userId);
   int sweeps = 0;
@@ -185,6 +200,21 @@ class _Launch {
   }
 }
 
+final class _MemorySession extends LocalStorage {
+  _MemorySession(this.session);
+  String? session;
+  @override
+  Future<void> initialize() async {}
+  @override
+  Future<bool> hasAccessToken() async => session != null;
+  @override
+  Future<String?> accessToken() async => session;
+  @override
+  Future<void> persistSession(String value) async => session = value;
+  @override
+  Future<void> removePersistedSession() async => session = null;
+}
+
 Future<void> _write(String path, String text) async {
   await File(path).parent.create(recursive: true);
   await File(path).writeAsString(text);
@@ -204,6 +234,17 @@ Future<void> _seed(Directory root) async {
     await _write('${root.path}/$key', value);
   }
 }
+
+Future<void> _seedMembership(Directory root, String id) =>
+    OstinatoMembershipRecordStore(directory: root).write(
+      MotionMembershipRecord(
+        userId: id,
+        app: MotionApp.ostinato.name,
+        active: true,
+        anyActive: true,
+        verifiedAt: DateTime.now(),
+      ),
+    );
 
 /// Every path and content below [root].
 Future<Map<String, String>> _all(Directory root) async => {
@@ -247,6 +288,7 @@ void main() {
 
   group('sign-out', () {
     test('with removal: this person is gone, everybody else stays', () async {
+      await _seedMembership(root, _alice);
       final launch = await _Launch.start(root);
       addTearDown(launch.close);
       await launch.page(SignOutChoice.removeData).signOut();
@@ -348,7 +390,7 @@ void main() {
         launch.removal.signOutAndRemove(
           accountUserId: _alice,
           signOut: () async => throw StateError('refused'),
-          signedIn: () => true,
+          sameSession: () => true,
         ),
         throwsStateError,
       );
@@ -388,6 +430,76 @@ void main() {
         ]);
       },
     );
+
+    test(
+      'signed in again while the sign-out hangs: only the old is gone',
+      () async {
+        final launch = await _Launch.start(root);
+        launch.server.holdLogout = Completer();
+        final signOut = launch.page(SignOutChoice.removeData).signOut();
+        final told = expectLater(
+          signOut,
+          throwsA(isA<MotionOperationUnknown>()),
+        );
+        await launch.settle();
+        expect(launch.signedInAs, isNull);
+        await launch.runtime.refreshIdentity();
+        await launch.signIn();
+        expect(launch.signedInAs, _alice);
+        // The process could end here: the next start must not end this session.
+        expect(
+          (await _all(root)).keys,
+          allOf(
+            contains('accounts/$_alice.removed-1'),
+            isNot(contains('accounts/$_alice.removing-1')),
+          ),
+        );
+        await _save(root, _alice);
+        launch.server
+          ..offline = true
+          ..holdLogout!.complete();
+        await told;
+        expect(launch.signedInAs, _alice);
+        expect((await _all(root)).keys.where((path) => path.contains(_alice)), [
+          'accounts/$_alice',
+          'accounts/$_alice/late.json',
+        ]);
+        await launch.close();
+      },
+    );
+
+    test('a membership answer that stays is said and tried again', () async {
+      await _seedMembership(root, _alice);
+      final launch = await _Launch.start(root);
+      // Nothing can be deleted from the folder itself.
+      await Process.run('chmod', ['a-w', root.path]);
+      await launch.page(SignOutChoice.removeData).signOut();
+      expect(launch.receipts.value!.finished, isFalse);
+      await launch.close();
+      await Process.run('chmod', ['u+w', root.path]);
+
+      final next = await _Launch.start(root, signedInAs: null);
+      addTearDown(next.close);
+      await next.settle();
+      expect(next.receipts.value!.finished, isTrue);
+      await _expectOnlyOthersLeft(root);
+    });
+
+    test('the membership answer of another person stays', () async {
+      await _seedMembership(root, _bob);
+      await accountDataDirectory(
+        root,
+        _alice,
+      ).rename('${root.path}/accounts/$_alice.removing-1');
+      final next = await _Launch.start(root, signedInAs: _bob);
+      addTearDown(next.close);
+      await next.settle();
+      expect(
+        (await OstinatoMembershipRecordStore(directory: root).read())!.userId,
+        _bob,
+      );
+      await _expectOnlyOthersLeft(root);
+    });
 
     test('files that cannot be deleted go at the next start', () async {
       final locked = '${root.path}/accounts/$_alice/deep';
@@ -429,7 +541,7 @@ void main() {
         launch.removal.signOutAndRemove(
           accountUserId: _alice,
           signOut: () => Completer<void>().future,
-          signedIn: () => true,
+          sameSession: () => true,
         ),
       );
       await launch.settle();
@@ -468,7 +580,7 @@ void main() {
       expect(next.signedInAs, _bob);
       expect(next.server.calls, isNot(contains('logout')));
       await _expectOnlyOthersLeft(root);
-      expect(next.receipts.value!.kind, RemovalKind.signedOut);
+      expect(next.receipts.value, isNull, reason: 'it is not for Bob');
     });
 
     test('names that are not ours are never deleted', () async {
@@ -485,17 +597,52 @@ void main() {
     });
   });
 
+  group('the stored session of a sign-out that was cut', () {
+    test('is deleted instead of restored', () async {
+      final store = _MemorySession(jsonEncode(_session(_alice)));
+      final left = LeftSessionStorage(store, [_alice]);
+      await left.initialize();
+      expect(await left.hasAccessToken(), isFalse);
+      expect(await left.accessToken(), isNull);
+      expect(store.session, isNull);
+    });
+
+    test('of another person, or an unreadable one, passes unchanged', () async {
+      for (final session in [jsonEncode(_session(_bob)), 'x', '{}']) {
+        final store = _MemorySession(session);
+        final left = LeftSessionStorage(store, [_alice]);
+        expect(await left.hasAccessToken(), isTrue);
+        expect(await left.accessToken(), session);
+        expect(store.session, session);
+      }
+    });
+
+    test('a new sign-in of the same person is kept', () async {
+      final store = _MemorySession(jsonEncode(_session(_alice)));
+      final left = LeftSessionStorage(store, [_alice]);
+      expect(await left.accessToken(), isNull);
+      final again = jsonEncode(_session(_alice));
+      await left.persistSession(again);
+      expect(await left.accessToken(), again);
+      await left.removePersistedSession();
+      expect(store.session, isNull);
+    });
+  });
+
   group('account deletion', () {
     test('this person is gone, everybody else stays, one receipt', () async {
       final launch = await _Launch.start(root);
       addTearDown(launch.close);
+      // What an earlier sign-out could not delete goes too.
+      await _write('${root.path}/accounts/$_alice.removed-1/file', 'old');
       await launch
           .page(null)
           .deleteCommonAccount(
-            afterRemoteDelete: (id) => launch.receipts.forDeletion(
-              id,
-              () => deleteAccountData(root, id),
-            ),
+            afterRemoteDelete: (id) =>
+                launch.receipts.forDeletion(id, () async {
+                  await deleteAccountData(root, id);
+                  await launch.removal.eraseLeftovers(id);
+                }),
           );
       await launch.settle();
       expect(launch.signedInAs, isNull);
@@ -544,26 +691,22 @@ void main() {
         await next.settle();
         await _expectOnlyOthersLeft(root);
         expect(next.signedInAs, _bob);
-        expect(next.receipts.value!.number, deletionReceiptNumber(_alice));
-        expect(next.receipts.value!.finished, isTrue);
+        expect(next.receipts.value, isNull, reason: 'it is not for Bob');
       },
     );
   });
 
   group('receipt', () {
     test('two reports of one deletion are one receipt', () async {
-      var now = DateTime(2026, 12, 23, 10);
-      final receipts = RemovalReceipts(now: () => now);
+      final receipts = RemovalReceipts();
       addTearDown(receipts.dispose);
       await expectLater(
         receipts.forDeletion(_alice, () async => throw StateError('disk')),
         throwsStateError,
       );
       expect(receipts.value!.finished, isFalse);
-      now = now.add(const Duration(minutes: 5));
       await receipts.forDeletion(_alice.toUpperCase(), () async {});
       expect(receipts.value!.finished, isTrue);
-      expect(receipts.value!.at, DateTime(2026, 12, 23, 10));
       await receipts.forDeletion(_bob, () async {});
       receipts.dismiss();
       expect(receipts.value!.number, deletionReceiptNumber(_bob));
@@ -571,6 +714,30 @@ void main() {
         ..dismiss()
         ..dismiss();
       expect(receipts.value, isNull);
+      // The check reports it again while a file cannot be deleted.
+      await receipts.forDeletion(_alice, () async {});
+      expect(receipts.value, isNull, reason: 'read once');
+    });
+
+    test('it is for nobody but the person it is about', () {
+      final receipts = RemovalReceipts();
+      addTearDown(receipts.dispose);
+      void add(String id) => receipts.add(
+        RemovalKind.signedOut,
+        accountUserId: id,
+        finished: true,
+      );
+      add(_alice);
+      receipts.signedIn(null);
+      expect(receipts.value, isNotNull);
+      receipts.signedIn(_alice.toUpperCase());
+      expect(receipts.value, isNotNull);
+      receipts.signedIn(_bob);
+      expect(receipts.value, isNull);
+      add(_alice);
+      expect(receipts.value, isNull);
+      add(_bob);
+      expect(receipts.value, isNotNull);
     });
 
     test('the number is the start of the server code, not the id', () {

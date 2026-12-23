@@ -17,8 +17,8 @@ abstract final class AccountRemovalCopy {
     'Ders eşitlemesi açıksa, önceden eşitlenmiş ders ilerlemen yeniden giriş yaptığında geri gelir. Bu telefondan kaldırdığın diğer her şey geri getirilemez.',
   );
   static const UiCopy askKeep = (
-    'If you keep it, it stays on this phone and opens again when you sign in to this account.',
-    'Saklarsan bu telefonda kalır ve bu hesaba yeniden giriş yaptığında açılır.',
+    'If you keep your data, it stays on this phone and opens again when you sign in to this account.',
+    'Verilerini saklarsan bu telefonda kalır ve bu hesaba yeniden giriş yaptığında açılır.',
   );
   static const UiCopy removeData = (
     'Sign out and remove my data',
@@ -36,7 +36,10 @@ abstract final class AccountRemovalCopy {
     'Your data is removed from this phone',
     'Verilerin bu telefondan kaldırıldı',
   );
-  static const UiCopy date = ('Date: {v0}', 'Tarih: {v0}');
+  static const UiCopy date = (
+    'Removed from this phone: {v0}',
+    'Bu telefondan kaldırıldı: {v0}',
+  );
   static const UiCopy number = (
     'Receipt number: {v0}',
     'Makbuz numarası: {v0}',

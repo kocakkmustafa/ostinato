@@ -82,13 +82,17 @@ Future<MotionAccountRuntime> startMotionRuntime({
   required Future<void> Function(String userId) onDeletedAccount,
   required Future<Iterable<String>> Function() localAccountIds,
   required MotionMembershipCache membershipCache,
+  Iterable<String> leftSessions = const [],
+  @visibleForTesting LocalStorage? storage,
   MotionRuntimeInitializer initialize = MotionAccountRuntime.initialize,
 }) async {
-  final sessionStorage = await createOstinatoSessionStorage(
-    supabaseUrl: _url,
-    marker: SessionInstallMarker(directory: supportRoot),
-    onEvent: logSessionStoreEvent,
-  );
+  final sessionStorage =
+      storage ??
+      await createOstinatoSessionStorage(
+        supabaseUrl: _url,
+        marker: SessionInstallMarker(directory: supportRoot),
+        onEvent: logSessionStoreEvent,
+      );
   return initialize(
     url: _url,
     publishableKey: _publishableKey,
@@ -97,7 +101,10 @@ Future<MotionAccountRuntime> startMotionRuntime({
     onDeletedAccount: onDeletedAccount,
     localAccountIds: localAccountIds,
     membershipCache: membershipCache,
-    sessionStorage: sessionStorage,
+    // O2-060: accounts whose sign-out the last run could not finish.
+    sessionStorage: sessionStorage == null || leftSessions.isEmpty
+        ? sessionStorage
+        : LeftSessionStorage(sessionStorage, leftSessions),
   );
 }
 
@@ -128,14 +135,18 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   );
   // O2-060: one receipt for each deletion, whichever path reports it.
   final receipts = RemovalReceipts();
-  final removal = AccountRemoval(root: supportRoot, receipts: receipts);
+  final removal = AccountRemoval(
+    root: supportRoot,
+    receipts: receipts,
+    membershipCache: membershipCache,
+  );
   final leftRemovals = await removal.pending();
   Future<void> clearLocalAccountData(String userId) => receipts.forDeletion(
     userId,
-    () => forgetMembershipThen(
-      membershipCache,
-      () => deleteAccountData(supportRoot, userId),
-    ),
+    () => forgetMembershipThen(membershipCache, () async {
+      await deleteAccountData(supportRoot, userId);
+      await removal.eraseLeftovers(userId);
+    }),
   );
   final start =
       startRuntime ??
@@ -148,20 +159,24 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
         onDeletedAccount: onDeletedAccount,
         localAccountIds: localAccountIds,
         membershipCache: membershipCache,
+        leftSessions: [
+          for (final left in leftRemovals)
+            if (!left.signedOut) left.accountUserId,
+        ],
       );
   final runtime = await start(
     onDeletedAccount: (userId) => receipts.forDeletion(
       userId,
-      () => forgetMembershipThen(
-        membershipCache,
-        () => coordinator.eraseConfirmed(userId),
-      ),
+      () => forgetMembershipThen(membershipCache, () async {
+        await coordinator.eraseConfirmed(userId);
+        await removal.eraseLeftovers(userId);
+      }),
     ),
     localAccountIds: () async => localAccountIds(supportRoot),
     membershipCache: membershipCache,
   );
-  // Ends a session that should be gone before the app is drawn; the server and
-  // the files are not waited for.
+  receipts.signedIn(runtime.account.currentUser?.id);
+  // The files are not waited for.
   unawaited(removal.finish(leftRemovals, runtime.account));
   return (
     runtime,

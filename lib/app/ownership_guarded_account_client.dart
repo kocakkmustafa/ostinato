@@ -1,6 +1,6 @@
 import 'package:motion_account/motion_account.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
-    show AuthException, AuthResponse, UserResponse;
+    show AuthException, AuthResponse, User, UserResponse;
 
 import 'account_ownership_epoch.dart';
 import 'account_removal/account_removal.dart';
@@ -79,13 +79,23 @@ final class OwnershipGuardedAccountClient extends MotionAccountClient {
       return _delegate.signOut();
     }
     final choice = await ask();
-    bool signedIn() => _delegate.currentUser?.id == id;
-    if (choice == null || !signedIn()) return;
+    if (choice == null || _delegate.currentUser?.id != id) return;
     if (choice == SignOutChoice.keepData) return _delegate.signOut();
+    // Core drops the session on this phone before it asks the server, so after
+    // that a signed-in person has signed in again.
+    User? leaving;
     await removal.signOutAndRemove(
       accountUserId: id,
-      signOut: _delegate.signOut,
-      signedIn: signedIn,
+      signOut: () async {
+        // Moving the data aside can take a moment. Whoever is signed in by
+        // then keeps their session.
+        final user = _delegate.currentUser;
+        if (user?.id != id) return;
+        leaving = user;
+        await _delegate.signOut();
+      },
+      sameSession: () =>
+          leaving == null || identical(leaving, _delegate.currentUser),
     );
   }
 

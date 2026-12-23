@@ -18,8 +18,8 @@
     },
     {
       "id": "askKeep",
-      "en": "If you keep it, it stays on this phone and opens again when you sign in to this account.",
-      "tr": "Saklarsan bu telefonda kalır ve bu hesaba yeniden giriş yaptığında açılır."
+      "en": "If you keep your data, it stays on this phone and opens again when you sign in to this account.",
+      "tr": "Verilerini saklarsan bu telefonda kalır ve bu hesaba yeniden giriş yaptığında açılır."
     },
     {
       "id": "removeData",
@@ -43,8 +43,8 @@
     },
     {
       "id": "date",
-      "en": "Date: {v0}",
-      "tr": "Tarih: {v0}"
+      "en": "Removed from this phone: {v0}",
+      "tr": "Bu telefondan kaldırıldı: {v0}"
     },
     {
       "id": "number",

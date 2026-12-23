@@ -80,7 +80,10 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(_copy(AccountRemovalCopy.deletedTitle), findsOneWidget);
-      expect(find.textContaining('Dec 23'), findsOneWidget);
+      expect(
+        find.textContaining('Removed from this phone: Dec 23'),
+        findsOneWidget,
+      );
       expect(
         find.text('Receipt number: ${deletionReceiptNumber(aliceUuid)}'),
         findsOneWidget,
@@ -134,12 +137,17 @@ void main() {
     testWidgets('of a sign-out; unfinished; copying fails', (t) async {
       final receipts = _receipts(t);
       await _pumpHost(t, receipts);
-      receipts.add(RemovalKind.signedOut, finished: false);
+      receipts.add(
+        RemovalKind.signedOut,
+        accountUserId: aliceUuid,
+        finished: false,
+      );
       await t.pumpAndSettle();
       expect(_copy(AccountRemovalCopy.removedTitle), findsOneWidget);
       expect(_copy(AccountRemovalCopy.unfinished), findsOneWidget);
       expect(_copy(AccountRemovalCopy.removedReturn), findsOneWidget);
       expect(find.textContaining('Receipt number'), findsNothing);
+      expect(find.textContaining('Dec 23'), findsNothing);
       t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         SystemChannels.platform,
         (call) async => call.method == 'Clipboard.setData'
@@ -163,7 +171,7 @@ void main() {
       await t.tap(find.text('page one'));
       await t.pumpAndSettle();
       receipts
-        ..add(RemovalKind.signedOut, finished: true)
+        ..add(RemovalKind.signedOut, accountUserId: aliceUuid, finished: true)
         ..add(
           RemovalKind.accountDeleted,
           finished: true,
@@ -182,15 +190,87 @@ void main() {
       expect(find.text('page one'), findsOneWidget);
     });
 
+    testWidgets('Android asks the app about back while a receipt is open', (
+      t,
+    ) async {
+      final asks = <Object?>[];
+      t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'SystemNavigator.setFrameworkHandlesBack') {
+            asks.add(call.arguments);
+          }
+          return null;
+        },
+      );
+      addTearDown(
+        () => t.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        ),
+      );
+      final receipts = _receipts(t);
+      await _pumpHost(t, receipts);
+      asks.clear();
+      receipts.add(
+        RemovalKind.signedOut,
+        accountUserId: aliceUuid,
+        finished: true,
+      );
+      await t.pumpAndSettle();
+      expect(asks, isNotEmpty);
+      expect(asks.last, isTrue);
+
+      // The gesture of newer Android versions.
+      Future<void> gesture(String method, [Object? arguments]) =>
+          t.binding.defaultBinaryMessenger.handlePlatformMessage(
+            'flutter/backgesture',
+            const StandardMethodCodec().encodeMethodCall(
+              MethodCall(method, arguments),
+            ),
+            (_) {},
+          );
+      await gesture('startBackGesture', <String, Object?>{
+        'touchOffset': <double>[5, 300],
+        'progress': 0.0,
+        'swipeEdge': 0,
+      });
+      await gesture('commitBackGesture');
+      await t.pumpAndSettle();
+      expect(receipts.value, isNull);
+      expect(find.text('page one'), findsOneWidget);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+    testWidgets('a keyboard reaches both buttons', (t) async {
+      final receipts = _receipts(t);
+      await _pumpHost(t, receipts);
+      receipts.add(
+        RemovalKind.signedOut,
+        accountUserId: aliceUuid,
+        finished: true,
+      );
+      await t.pumpAndSettle();
+      await t.sendKeyEvent(LogicalKeyboardKey.tab);
+      await t.sendKeyEvent(LogicalKeyboardKey.tab);
+      await t.pumpAndSettle();
+      await t.sendKeyEvent(LogicalKeyboardKey.enter);
+      await t.pumpAndSettle();
+      expect(receipts.value, isNull);
+    });
+
     testWidgets('new receipts of a new start are followed', (t) async {
       final old = _receipts(t);
       final receipts = _receipts(t);
       await _pumpHost(t, old);
       await _pumpHost(t, receipts);
-      old.add(RemovalKind.signedOut, finished: true);
+      old.add(RemovalKind.signedOut, accountUserId: aliceUuid, finished: true);
       await t.pump();
       expect(find.byKey(const Key('removal-receipt')), findsNothing);
-      receipts.add(RemovalKind.signedOut, finished: true);
+      receipts.add(
+        RemovalKind.signedOut,
+        accountUserId: aliceUuid,
+        finished: true,
+      );
       await t.pump();
       expect(find.byKey(const Key('removal-receipt')), findsOneWidget);
     });
