@@ -1,5 +1,5 @@
 {
-  "aciklama": "EN==hedef bekçisi izinli listesi (OST-260). Her satır: anahtar + diller + sınıf + gerekçe. Sınıflar: ad (özel ad/akort/parça adı), ortak (dilin kendi yazımı da aynı olan sözcük), vocal (ses kursu, 2.0 dışı), unrun (anadil bekliyor, bilet atıflı; sayısı testte SABİT, yalnız inebilir). hi kapsam dışı (test/hindi_catalog_script_test.dart).",
+  "aciklama": "EN==hedef bekçisi izinli listesi (OST-260). Her satır: anahtar + diller + sınıf + gerekçe. Sınıflar: ad (özel ad/akort/parça adı), ortak (dilin kendi yazımı da aynı olan sözcük), vocal (ses kursu, 2.0 dışı), unrun (henüz karara bağlanmamış, bilet atıflı; sayısı testte SABİT, 2026-12-24'te 0, yalnız inebilir). hi kapsam dışı (test/hindi_catalog_script_test.dart).",
   "satirlar": [
     {
       "anahtar": "86d7384c1970800e",
@@ -270,21 +270,6 @@
       ],
       "metin": "Early One Morning",
       "gerekce": "şarkı adı (Early One Morning), özgün adıyla yazılır"
-    },
-    {
-      "anahtar": "7e8358c83fd7f326",
-      "sinif": "unrun",
-      "diller": [
-        "ar",
-        "es-419",
-        "fr",
-        "id",
-        "it",
-        "pt-BR"
-      ],
-      "metin": "Hänschen klein (Lightly Row)",
-      "gerekce": "Hänschen klein adı özgün kalır; parantezli İngilizce açıklama (Lightly Row) çeviri sorusu, anadil gözden geçiren karar verir",
-      "bilet": "OST-261"
     },
     {
       "anahtar": "bf7fd45a86bf4224",
@@ -768,25 +753,14 @@
     },
     {
       "anahtar": "dfcee4024c2ffeb4",
-      "sinif": "unrun",
+      "sinif": "ortak",
       "diller": [
         "de",
         "es-419",
         "pt-BR"
       ],
       "metin": "Slides",
-      "gerekce": "Slides: anadil gözden geçiren olmadan çevrilmez; çeviri adayı",
-      "bilet": "OST-261"
-    },
-    {
-      "anahtar": "a8990d12c5d933b1",
-      "sinif": "unrun",
-      "diller": [
-        "pt-BR"
-      ],
-      "metin": "Double stops",
-      "gerekce": "Double stops: anadil gözden geçiren olmadan çevrilmez; çeviri adayı",
-      "bilet": "OST-261"
+      "gerekce": "gitar tekniği adı Slides, bu üç dilde aynı yazılır; aynı dilin öteki ders metinleri de böyle: 36e2bfa723146fa8 (Slides im Fingerstyle / Slides en fingerstyle / Slides no fingerstyle) ve 7118cb4885f6b2ff"
     }
   ]
 }

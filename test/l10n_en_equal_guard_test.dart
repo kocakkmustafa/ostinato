@@ -9,8 +9,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// (key + languages + class + reason per row). Hindi keeps its own guard
 /// (`hindi_catalog_script_test.dart`) and is not scanned here.
 ///
-/// Class `unrun` = still waiting for a native-speaker review (OST-261). It is
-/// a visible debt, not a legitimate equality.
+/// Class `unrun` = not settled yet (OST-261): a visible debt, not a legitimate
+/// equality. Since 2026-12-24 (O2-095) there is none: seven cells were
+/// translated, three ("Slides" in de, es-419 and pt-BR) are `ortak` with a
+/// reason that names the lesson texts to compare.
 ///
 /// Ratchet: the cell count of EVERY class and the exact `unrun` cell set are
 /// pinned below. A new untranslated cell (under any class label), a class
@@ -19,26 +21,13 @@ import 'package:flutter_test/flutter_test.dart';
 /// translated its row entry goes away and the pinned number is lowered.
 const Map<String, int> pinnedCellCounts = {
   'ad': 151,
-  'ortak': 75,
+  'ortak': 78,
   'vocal': 44,
-  'unrun': 10,
+  'unrun': 0,
 };
 
-/// `lang:key` cells that wait for a native review (OST-261). Only shrinks.
-const Set<String> pinnedUnrunCells = {
-  'de:dfcee4024c2ffeb4',
-  'es-419:dfcee4024c2ffeb4',
-  'pt-BR:dfcee4024c2ffeb4',
-  'pt-BR:a8990d12c5d933b1',
-  // "Hänschen klein (Lightly Row)": the parenthetical English gloss is a
-  // translation question for a native reviewer; the title itself stays.
-  'ar:7e8358c83fd7f326',
-  'es-419:7e8358c83fd7f326',
-  'fr:7e8358c83fd7f326',
-  'id:7e8358c83fd7f326',
-  'it:7e8358c83fd7f326',
-  'pt-BR:7e8358c83fd7f326',
-};
+/// `lang:key` cells that are not settled yet (OST-261). Only shrinks; empty.
+const Set<String> pinnedUnrunCells = {};
 
 const _classes = {'ad', 'ortak', 'vocal', 'unrun'};
 final _latinWord = RegExp(r'[A-Za-z]{4,}');
