@@ -39,7 +39,7 @@ Before it is entered:
 
 - **Limit.** Apple allows 4,000 **bytes** in the Notes field
   ([Platform version information](https://developer.apple.com/help/app-store-connect/reference/platform-version-information/)).
-  This text has 3,832; the line below must fit as well.
+  This text has 3,959; the line below must fit as well.
 - **Demo account: the founder's step.** The line `[DEMO ACCOUNT LINE - founder only]`
   holds the place. Only the founder decides whether an account is given, and
   enters it in App Store Connect. No name and no password in this repository.
@@ -70,7 +70,7 @@ ABOUT
 Ostinato teaches guitar and ear training, in 14 languages. Guitar: 269 lessons and 5 level tests. Ear training: 69 lessons and 2 level tests.
 
 FIRST START
-Tap "Start", then "Skip" on "How do you want to start?". The home screen shows the next lesson with "Play", a "Tools" shelf and three main buttons: "Another practice", "My path" and "Setup". "Tap the rhythm" on the start page is a short exercise by touch only.
+Tap "Start", then "Skip" on "How do you want to start?". The home screen shows a microphone lesson with "Play", a "Tools" shelf and three main buttons: "Another practice", "My path" and "Setup". "Tap the rhythm" on the start page is a short exercise by touch only.
 
 WITHOUT AN ACCOUNT
 Free without signing in: the tuner, level 1 of the guitar course (49 lessons and a test) and level 1 of ear training (33 lessons and a test). Modules open one after another. Lesson titles of all levels are visible.
@@ -81,15 +81,15 @@ MEMBERSHIP PAGE (two ways, no sign-in needed)
 Once the App Store returns the products, the page shows the monthly and yearly plans with their prices and the renewal terms. It also has "Restore purchases", "Manage subscription in the store", "Terms of Use", "Privacy Policy" and a link to the store's refund page. "Choose" and "Restore purchases" ask a signed-out user to sign in first. An account without a stated age is asked for birth month and year before it can buy. Our server checks a purchase before the later levels open. For members, too, modules open one after another.
 
 ACCOUNT
-Home > "Setup" > "Account": sign in, or create an account with e-mail and password. A new account is confirmed by e-mail first. Sign-up asks for birth month and year. Under 13 no account can be created. From 13 up to the age of digital consent in the user's country, a parent or guardian must approve by e-mail before account features open. This does not block buying a membership; the App Store's family controls apply. When signed in, "Delete Yula Lab account" is on the same page. Deleting does not cancel a store subscription; the dialog says so. To use that subscription with a new account, tap "Restore purchases" on the membership page.
+Home > "Setup" > "Account": sign in, or create an account with e-mail and password. A new account is confirmed by e-mail first. Sign-up asks for birth month and year. Under 13 no account can be created; that answer closes sign-up on the device. From 13 up to the age of digital consent in the user's country, a parent or guardian must approve by e-mail before account features open. This does not block buying a membership; the App Store's family controls apply. When signed in, "Delete Yula Lab account" is on the same page. Deleting does not cancel a store subscription; the dialog says so. To use that subscription with a new account, tap "Restore purchases" on the membership page.
 [DEMO ACCOUNT LINE - founder only]
 
 MICROPHONE
-It is used by the tuner, measured lessons, the clapping parts of the ear training level tests, the microphone setup and the note observation tool ("Another practice" > "Guitar · Courses"). It starts only after a tap, and iOS asks for permission first. On the start page, "Clap lessons with the microphone" can ask for this permission in advance; it does not listen there. Sound is processed on the device and not sent. Nothing is recorded, unless the user turns on "Listen to my own recording" in Settings. That is off by default; when it is on, the last practice run (at most its first 3 minutes) is kept on the device and deleted at the next run or on leaving the lesson or the app. Leaving the screen or the app stops the microphone. Without permission, self-check lessons still work.
+It is used by the tuner, measured lessons, the clapping parts of the ear training level tests, the microphone setup and the note observation tool ("Another practice" > "Guitar · Courses"). It starts only after a tap, and iOS asks for permission first. On the start page, "Clap lessons with the microphone" can ask for this permission in advance; it does not listen there. Sound is processed on the device and not sent. Nothing is recorded, unless the user turns on "Listen to my own recording" in Settings. That is off by default; when it is on, the last practice run (at most its first 3 minutes) is kept on the device and deleted at the next run, on leaving the lesson or the app or, after an unexpected close, when the app next opens. Leaving the screen or the app stops the microphone. Without permission, self-check lessons still work.
 Test without an instrument: Home > "Another practice" > "Ear training" > under "Level 1", in "Module 1" (already open), tap "Clap with the metronome" > "Start". Allow the microphone if asked, and clap with the click.
 
 CAMERA
-Camera practice is switched off in this version, also for members, and the app does not ask for camera access. The welcome page says so. Lessons with a camera part are done with a checklist instead. Older posture lessons can still be read, but "Begin the setup check" in them only says that the session will open in a future update. They are under "Another practice" > "Open the library" > "Explore lessons", and "Another practice" > "Guitar · Courses" > "Foundations".
+Camera practice is switched off in this version, also for members, and the app does not ask for camera access. The welcome page says so. Two setup lessons planned for the camera use a checklist instead. Older posture lessons can still be read, but "Begin the setup check" in them only says that the session will open in a future update. They are under "Another practice" > "Open the library" > "Sitting posture" under "EXPLORE LESSONS", and "Another practice" > "Guitar · Courses" > "Foundations".
 
 BLUETOOTH
 The package holds a permission text for a music keyboard. That feature is closed; the app does not use Bluetooth or ask for it.
@@ -97,9 +97,9 @@ The package holds a permission text for a music keyboard. That feature is closed
 
 ### Prepared for O2-078, not part of the note
 
-The camera lessons are not on this base. When O2-078 is merged, this text takes
-the place of the CAMERA section above, the CAMERA row leaves the table, and the
-bytes are counted again. The text is the one on the O2-078 branch; read it
+The camera lessons are closed on this base. When O2-078 is merged, this text takes
+the place of the CAMERA section above, the CAMERA row leaves the table, the point "What the
+app itself says about the camera" is written again, and the bytes are counted again. The text is the one on the O2-078 branch; read it
 against the merged app first, screen by screen.
 
 > Seven guitar lessons have an optional camera part. In the sitting lesson it can give a hint when the player leans away from the first position; in the others the front camera is only a mirror for the hands. There is no score. iOS asks for permission after a tap on the camera button in the lesson, never before. Images are processed on the device. Every lesson can be finished without the camera.
