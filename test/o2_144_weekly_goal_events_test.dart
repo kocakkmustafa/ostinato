@@ -320,7 +320,16 @@ void main() {
     await written(t, before);
     expect(
       entries(),
-      onlyEntry(PracticeEntryKind.lessonPractice, PracticeCourse.guitar),
+      onlyEntry(PracticeEntryKind.offApp, PracticeCourse.guitar),
+    );
+    // A tick is the learner's own mark, and the card says so.
+    expect(
+      evaluateWeeklyGoal(
+        entries: entries().toSet(),
+        goalChanges: const [],
+        today: entries().single.day,
+      ).ownMarkDays,
+      1,
     );
   });
 
@@ -402,7 +411,7 @@ void main() {
       await written(t, before);
       expect(
         entries(),
-        onlyEntry(PracticeEntryKind.lessonPractice, PracticeCourse.ear),
+        onlyEntry(PracticeEntryKind.offApp, PracticeCourse.ear),
       );
     });
   });

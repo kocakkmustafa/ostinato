@@ -344,7 +344,7 @@ class _TestFlowScreenState extends State<TestFlowScreen> {
         builder: (_) => _SelfCheckPart(part: part, wayBack: widget.wayBack),
       ),
     );
-    if (done ?? false) recordLessonPracticeInBackground(goal, _course);
+    if (done ?? false) recordSelfMarkedPracticeInBackground(goal, _course);
     return done;
   }
 

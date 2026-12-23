@@ -383,7 +383,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
       // O2-144: "done" is practice. A drill has already counted its set, and
       // tuning is not practice.
       if (evidence == V1CheckEvidence.selfReport) {
-        recordLessonPracticeInBackground(
+        recordSelfMarkedPracticeInBackground(
           WeeklyGoalStore(accountUserId: accountId),
           PracticeCourse.forLessonCourse(_l.lesson.course),
         );

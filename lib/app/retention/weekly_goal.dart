@@ -143,11 +143,12 @@ enum PracticeEntryKind {
   /// [practiceSessionQualifies].
   measuredSession('measured'),
 
-  /// An existing lesson event: a lesson or a test part ticked as done, a
-  /// finished set of on-screen questions, or a finished camera session.
+  /// An existing lesson event the app saw: a finished set of on-screen
+  /// questions, or a finished camera session.
   lessonPractice('lesson'),
 
-  /// "I played outside the app" (self report).
+  /// The learner's own mark: "I played outside the app", or a lesson or a
+  /// test part ticked as done.
   offApp('off_app'),
 
   /// Voice course rest day; never a practice day.
