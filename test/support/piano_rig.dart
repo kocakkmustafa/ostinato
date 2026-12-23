@@ -70,6 +70,7 @@ final class PianoRig {
   /// What the microphone judge answers, note by note; then "right".
   final answers = <NoteJudgement>[];
   int asked = 0;
+  int settingsOpened = 0;
   AudioInputController? audio;
 
   AudioInputController createAudio() => audio = phone.createAudio();
@@ -83,7 +84,11 @@ final class PianoRig {
     createAudio: createAudio,
     loadJudge: () async {},
     port: (_) => null,
-    micSession: (line, task, audio, store) => PracticeSessionController(
+    openSettings: () async {
+      settingsOpened++;
+      return true;
+    },
+    micSession: (line, task, audio) => PracticeSessionController(
       score: line.score,
       tempo: PracticeTempo(
         openBpm: task.tempo?.open ?? 60,
@@ -91,7 +96,6 @@ final class PianoRig {
       ),
       audio: audio,
       freeTempo: task.tempo == null,
-      setup: store,
       environment: phone.environment,
       localClockUs: () => heardUs,
       analyzer: (_) async {

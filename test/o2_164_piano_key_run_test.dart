@@ -168,6 +168,59 @@ void main() {
       expect(late.onTime!.right, lessThan(7));
     });
 
+    test('late by a delay nobody measured: the keys are still right', () async {
+      for (final late in [-120000, 300000, 450000]) {
+        await begin();
+        await startClick();
+        await play(lateUs: late);
+        await hear(rig.beatAt(10));
+        final r = run().result!;
+        expect((r.hits, r.extra), (7, 0), reason: '$late');
+        expect((r.timingKnown, r.onTime), (false, null));
+        expect(r.lengths, (right: 7, judged: 7));
+      }
+      // A line begun a whole beat late is no delay of the phone.
+      await begin();
+      await startClick();
+      await play(lateUs: 1000000);
+      await hear(rig.beatAt(11));
+      expect(run().result!.hits, lessThan(7));
+    });
+
+    test('the sound goes to headphones in the run: no result', () async {
+      await begin();
+      final source = rig.phone.keyboard.sources.value.first;
+      final key = keyboardOffsetKey(source, CalibrationRoute.speaker)!;
+      await rig.phone.store.update(
+        (p) => p.withKeyboardOffset(
+          key,
+          KeyboardOffset(
+            offsetUs: 150000,
+            spreadUs: 1000,
+            taps: 8,
+            measuredAt: DateTime.utc(2026, 12, 23),
+          ),
+        ),
+      );
+      await startClick();
+      await play(lateUs: 150000);
+      rig.phone.environment.outputs = const ['BluetoothA2DPOutput'];
+      await hear(rig.beatAt(9) + 300000);
+      expect(run().failure, PianoKeyFailure.other);
+      expect(run().result, isNull);
+    });
+
+    test('the two clocks drift apart: the run goes on', () async {
+      await begin();
+      await startClick();
+      for (var i = 1; i <= 5; i++) {
+        await hear(rig.beatAt(i));
+        rig.phone.channel.pushMetronomeAnchor(PianoRig.anchorUs + i * 2000);
+        await pumpEventQueue();
+        expect(run().phase, PianoKeyPhase.running, reason: '$i');
+      }
+    });
+
     test('no microphone: the click cannot run and that is said', () async {
       await begin();
       rig.phone.microphone = PermissionStatus.denied;
@@ -209,6 +262,21 @@ void main() {
       // Not there: it does not start.
       await run().start(source);
       expect(run().phase, PianoKeyPhase.failed);
+      expect(run().failure, PianoKeyFailure.keyboardLost);
+    });
+
+    test('gone before the next start: no old result is left', () async {
+      await begin();
+      final source = rig.phone.keyboard.sources.value.first;
+      await run().start(source);
+      await play();
+      expect(run().result, isNotNull);
+      rig.phone.port.pullCable(20000000);
+      await pumpEventQueue();
+      await run().start(source, bpm: 60);
+      expect(run().failure, PianoKeyFailure.keyboardLost);
+      expect((run().result, run().live), (null, null));
+      expect(rig.phone.channel.sessionMode, isNull);
     });
 
     test('the app leaves: interrupted, not "disconnected"', () async {

@@ -294,7 +294,13 @@ void main() {
     expect(_text(t, 'piano-judged-by'), 'Judged by: Microphone');
     expect(find.text('Right keys: 5 of 6'), findsOneWidget);
     expect(find.text('Another note heard: 1'), findsOneWidget);
-    expect(find.text('Not heard clearly, so not judged: 1'), findsOneWidget);
+    expect(
+      find.text('Heard clearly: 6 of 7. Only these are judged.'),
+      findsOneWidget,
+    );
+    expect(find.text(PianoCopy.heardTip.$1), findsOneWidget);
+    expect(find.text(PianoCopy.marks.$1), findsOneWidget);
+    expect(find.text(PianoCopy.firstCounts.$1), findsNothing);
     expect(find.text(PianoCopy.notJudgedMicrophone.$1), findsOneWidget);
     expect(_text(t, 'piano-note-1'), 'F4 ◆');
     expect(_text(t, 'piano-note-2'), 'G4 ◯');
@@ -307,7 +313,142 @@ void main() {
     await _open(t, rig);
     await _tap(t, 'piano-start');
     expect(_text(t, 'piano-failure'), PianoCopy.noMicrophone.$1);
+    await _tap(t, 'piano-settings');
+    expect(rig.settingsOpened, 1);
     expect(_enabled(t, 'piano-listen'), isTrue);
+    await _close(t, rig);
+  });
+
+  testWidgets('no tempo: the page names the key it waits for; skip', (t) async {
+    final rig = PianoRig(pianoLesson('pno-s1-m01-07'), keyboard: false);
+    await _open(t, rig);
+    expect(_text(t, 'piano-mic-how'), PianoCopy.firstCounts.$1);
+    await _tap(t, 'piano-start');
+    rig.phone.channel.pushRouteChange('ios:BuiltInMic');
+    rig.listenTo(100000);
+    await _settle(t);
+    rig.phone.channel.pushMetronomeAnchor(PianoRig.anchorUs);
+    await _settle(t);
+    Future<void> until(int us) async {
+      for (var at = rig.heardUs + 100000; at <= us; at += 100000) {
+        rig.listenTo(at);
+        await t.pump(const Duration(milliseconds: 1));
+        await t.pump(const Duration(milliseconds: 1));
+      }
+      await _settle(t);
+    }
+
+    await until(rig.beatAt(1));
+    expect(_text(t, 'piano-waiting'), 'Waiting for this key: C♯4');
+    expect(_key('practice-wait-skip'), findsNothing);
+    await until(rig.beatAt(9));
+    await _tap(t, 'practice-wait-skip');
+    await until(rig.beatAt(12));
+    expect(_text(t, 'piano-waiting'), 'Waiting for this key: E♭4');
+    await _tap(t, 'piano-stop');
+    expect(_key('piano-waiting'), findsNothing);
+    await _close(t, rig);
+  });
+
+  testWidgets('back from the background: the new tempo is the tempo', (
+    t,
+  ) async {
+    final rig = PianoRig(
+      pianoLessonWith(
+        right: 'C4 D4 E4 F4',
+        sequence: 'C4 D4 E4 F4',
+        tempo: const {'open': 60, 'target': 120},
+      ),
+      keyboard: false,
+    );
+    await _open(t, rig);
+    await _tap(t, 'piano-start');
+    rig.phone.channel.pushRouteChange('ios:BuiltInMic');
+    rig.listenTo(100000);
+    await _settle(t);
+    final slow = rig.phone.channel.metronome!.framesPerBeat;
+    for (final s in [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+      AppLifecycleState.hidden,
+      AppLifecycleState.inactive,
+      AppLifecycleState.resumed,
+    ]) {
+      t.binding.handleAppLifecycleStateChanged(s);
+    }
+    await _settle(t);
+    expect(_text(t, 'piano-failure'), PianoCopy.interrupted.$1);
+    expect(rig.phone.channel.isRunning, isFalse);
+    await _tap(t, 'piano-tempo-120');
+    await _tap(t, 'piano-start');
+    rig.phone.channel.pushRouteChange('ios:BuiltInMic');
+    rig
+      ..heardUs = 0
+      ..listenTo(100000);
+    await _settle(t);
+    expect(rig.phone.channel.metronome!.framesPerBeat * 2, slow);
+    await _close(t, rig);
+  });
+
+  for (final keys in [true, false]) {
+    testWidgets('leaving in the run shuts the microphone (keyboard $keys)', (
+      t,
+    ) async {
+      final rig = PianoRig(single(), keyboard: keys);
+      await _open(t, rig);
+      if (keys) {
+        rig.phone.port.plug();
+        await _settle(t);
+        await _tap(t, 'piano-click');
+      }
+      await _tap(t, 'piano-start');
+      expect(rig.phone.channel.isRunning, isTrue);
+      await _close(t, rig);
+      expect(rig.phone.channel.isRunning, isFalse);
+    });
+  }
+
+  testWidgets('two keyboards with a cable: each has its row', (t) async {
+    final rig = PianoRig(single());
+    await _open(t, rig);
+    rig.phone.port
+      ..plug('box', 'Sound box')
+      ..plug('kbd', 'Test keys');
+    await _settle(t);
+    expect(_text(t, 'piano-in-use'), contains('Sound box'));
+    await _tap(t, 'piano-input-cable-2');
+    expect(_text(t, 'piano-in-use'), contains('Test keys'));
+    await _tap(t, 'piano-start');
+    expect(_text(t, 'piano-in-use'), contains('Test keys'));
+    _playAll(rig);
+    await _settle(t);
+    expect(_text(t, 'piano-judged-by'), contains('Test keys'));
+    // It goes; the other one is there, but the app does not change over.
+    rig.phone.port.pullCable(20000000);
+    await _settle(t);
+    expect(_text(t, 'piano-in-use'), PianoCopy.noneInUse.$1);
+    expect(_enabled(t, 'piano-start'), isFalse);
+    await _close(t, rig);
+  });
+
+  testWidgets('keys together stand together, with their length', (t) async {
+    final rig = PianoRig(chords());
+    await _open(t, rig);
+    final bar = find.ancestor(
+      of: _key('piano-note-0'),
+      matching: find.byType(Wrap),
+    );
+    expect(
+      [
+        for (final e in t.widgetList<Text>(
+          find.descendant(of: bar.first, matching: find.byType(Text)),
+        ))
+          e.data,
+      ].join(),
+      'C4 + E4 · 2',
+    );
+    expect(_text(t, 'piano-lengths-key'), PianoCopy.lengthsKey.$1);
     await _close(t, rig);
   });
 

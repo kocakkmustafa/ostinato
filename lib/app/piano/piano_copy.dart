@@ -6,8 +6,8 @@ abstract final class PianoCopy {
   static const UiCopy section = ('At the piano', 'Piyanoda');
   static const UiCopy open = ('Play this line', 'Bu satırı çal');
   static const UiCopy banner = (
-    'Play the line at your piano. The next page shows what can check your keys. You tick the lesson off yourself.',
-    'Satırı piyanonda çal. Sonraki sayfa tuşlarını neyin denetleyebileceğini gösterir. Dersi tamamlandı diye kendin işaretlersin.',
+    'Play the line at your piano. The next page shows whether the app can check it, and with what. You tick the lesson off yourself.',
+    'Satırı piyanonda çal. Sonraki sayfa, uygulamanın bunu denetleyip denetleyemeyeceğini ve neyle denetleyeceğini gösterir. Dersi tamamlandı diye kendin işaretlersin.',
   );
   static const UiCopy inputTitle = (
     'What tells the app which keys you play?',
@@ -42,14 +42,14 @@ abstract final class PianoCopy {
   );
   static const UiCopy notConnected = ('Not connected', 'Bağlı değil');
   static const UiCopy connect = ('Connect a keyboard', 'Klavye bağla');
-  static const UiCopy click = ('Play with a click', 'Tık sesiyle çal');
+  static const UiCopy click = ('Play with a click', 'Klikle çal');
   static const UiCopy clickMicrophone = (
     'The click runs together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.',
-    'Tık sesi mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Mikrofonun sesi kullanılmaz, saklanmaz.',
+    'Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Mikrofonun sesi kullanılmaz, saklanmaz.',
   );
   static const UiCopy noClick = (
     'Without the click the app checks which keys you play, their order, and whether keys written together are pressed together.',
-    'Tık sesi olmadan uygulama hangi tuşlara bastığına, sırasına ve birlikte yazılan tuşlara birlikte basılıp basılmadığına bakar.',
+    'Klik olmadan uygulama hangi tuşlara bastığına, sırasına ve birlikte yazılan tuşlara birlikte basılıp basılmadığına bakar.',
   );
   static const UiCopy bar = ('Bar {v0}', '{v0}. ölçü');
   static const UiCopy rightHand = ('Right hand', 'Sağ el');
@@ -75,13 +75,10 @@ abstract final class PianoCopy {
   );
   static const UiCopy noMicrophoneClick = (
     'Without microphone access the click can\'t run. You can play without the click.',
-    'Mikrofon izni olmadan tık sesi çalışmaz. Tık sesi olmadan çalabilirsin.',
+    'Mikrofon izni olmadan klik çalışmaz. Klik olmadan çalabilirsin.',
   );
   static const UiCopy resultTitle = ('This run', 'Bu deneme');
-  static const UiCopy judgedBy = (
-    'Judged by: {v0}',
-    'Neyle değerlendirildi: {v0}',
-  );
+  static const UiCopy judgedBy = ('Judged by: {v0}', 'Değerlendiren: {v0}');
   static const UiCopy rightKeys = (
     'Right keys: {v0} of {v1}',
     'Doğru tuş: {v0} / {v1}',
@@ -89,10 +86,6 @@ abstract final class PianoCopy {
   static const UiCopy otherNotes = (
     'Another note heard: {v0}',
     'Başka nota duyuldu: {v0}',
-  );
-  static const UiCopy notHeard = (
-    'Not heard clearly, so not judged: {v0}',
-    'Net duyulmadı, değerlendirilmedi: {v0}',
   );
   static const UiCopy extraKeys = ('Extra keys: {v0}', 'Fazladan tuş: {v0}');
   static const UiCopy together = (
@@ -105,7 +98,7 @@ abstract final class PianoCopy {
   );
   static const UiCopy onTime = (
     'In time with the click: {v0} of {v1}',
-    'Tık sesiyle aynı anda: {v0} / {v1}',
+    'Klikle aynı anda: {v0} / {v1}',
   );
   static const UiCopy notJudgedMicrophone = (
     'Not judged: timing, how long you hold the keys, loudness, pedal and fingering.',
@@ -124,8 +117,8 @@ abstract final class PianoCopy {
     'Uygulamanın piyano sesi gerçek bir piyanonun kaydıdır.',
   );
   static const UiCopy notSaved = (
-    'This result is not saved and opens no lesson.',
-    'Bu sonuç saklanmaz ve ders açmaz.',
+    'This result is not saved. Go back and tick the lesson off yourself when you\'re ready.',
+    'Bu sonuç saklanmaz. Hazır olduğunda geri dönüp dersi tamamlandı diye kendin işaretle.',
   );
   static const UiCopy unavailable = (
     'This line can\'t be judged on this phone right now.',
@@ -140,6 +133,38 @@ abstract final class PianoCopy {
   static const UiCopy noteUnheard = (
     '{v0}: not heard clearly',
     '{v0}: net duyulmadı',
+  );
+  static const UiCopy micOpen = (
+    'The microphone is open only from Start to the end of the run.',
+    'Mikrofon yalnız Başlat’tan denemenin sonuna kadar açıktır.',
+  );
+  static const UiCopy waiting = (
+    'Waiting for this key: {v0}',
+    'Beklenen tuş: {v0}',
+  );
+  static const UiCopy firstCounts = (
+    'For each note, the first key heard clearly counts. Correcting it afterwards doesn\'t change the result.',
+    'Her nota için net duyulan ilk tuş sayılır. Sonradan düzeltmek sonucu değiştirmez.',
+  );
+  static const UiCopy heard = (
+    'Heard clearly: {v0} of {v1}. Only these are judged.',
+    'Net duyulan: {v0} / {v1}. Yalnız bunlar değerlendirildi.',
+  );
+  static const UiCopy heardTip = (
+    'Move the phone closer or play a little stronger, then try again.',
+    'Telefonu yaklaştır ya da biraz daha güçlü çal, sonra yeniden dene.',
+  );
+  static const UiCopy marks = (
+    '✓ right · ◆ another note · ◯ not played or not heard clearly',
+    '✓ doğru · ◆ başka nota · ◯ çalınmadı ya da net duyulmadı',
+  );
+  static const UiCopy lengthsKey = (
+    'The number after a note is how many beats it lasts; no number means one beat. A dash is a rest.',
+    'Notanın yanındaki sayı kaç vuruş sürdüğünü gösterir; sayı yoksa bir vuruştur. Çizgi sus demektir.',
+  );
+  static const UiCopy micClick = (
+    'You hear one bar of clicks first, then you play along with the click. Your timing is not judged.',
+    'Önce bir ölçü klik duyarsın, sonra klikle birlikte çalarsın. Zamanlaman değerlendirilmez.',
   );
 
   static const List<UiCopy> all = [
@@ -176,7 +201,6 @@ abstract final class PianoCopy {
     judgedBy,
     rightKeys,
     otherNotes,
-    notHeard,
     extraKeys,
     together,
     lengths,
@@ -191,5 +215,13 @@ abstract final class PianoCopy {
     noteMissed,
     noteOther,
     noteUnheard,
+    micOpen,
+    waiting,
+    firstCounts,
+    heard,
+    heardTip,
+    marks,
+    lengthsKey,
+    micClick,
   ];
 }

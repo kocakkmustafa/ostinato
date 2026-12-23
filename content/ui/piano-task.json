@@ -13,8 +13,8 @@
     },
     {
       "id": "banner",
-      "en": "Play the line at your piano. The next page shows what can check your keys. You tick the lesson off yourself.",
-      "tr": "Satırı piyanonda çal. Sonraki sayfa tuşlarını neyin denetleyebileceğini gösterir. Dersi tamamlandı diye kendin işaretlersin."
+      "en": "Play the line at your piano. The next page shows whether the app can check it, and with what. You tick the lesson off yourself.",
+      "tr": "Satırı piyanonda çal. Sonraki sayfa, uygulamanın bunu denetleyip denetleyemeyeceğini ve neyle denetleyeceğini gösterir. Dersi tamamlandı diye kendin işaretlersin."
     },
     {
       "id": "inputTitle",
@@ -79,17 +79,17 @@
     {
       "id": "click",
       "en": "Play with a click",
-      "tr": "Tık sesiyle çal"
+      "tr": "Klikle çal"
     },
     {
       "id": "clickMicrophone",
       "en": "The click runs together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.",
-      "tr": "Tık sesi mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Mikrofonun sesi kullanılmaz, saklanmaz."
+      "tr": "Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Mikrofonun sesi kullanılmaz, saklanmaz."
     },
     {
       "id": "noClick",
       "en": "Without the click the app checks which keys you play, their order, and whether keys written together are pressed together.",
-      "tr": "Tık sesi olmadan uygulama hangi tuşlara bastığına, sırasına ve birlikte yazılan tuşlara birlikte basılıp basılmadığına bakar."
+      "tr": "Klik olmadan uygulama hangi tuşlara bastığına, sırasına ve birlikte yazılan tuşlara birlikte basılıp basılmadığına bakar."
     },
     {
       "id": "bar",
@@ -144,7 +144,7 @@
     {
       "id": "noMicrophoneClick",
       "en": "Without microphone access the click can't run. You can play without the click.",
-      "tr": "Mikrofon izni olmadan tık sesi çalışmaz. Tık sesi olmadan çalabilirsin."
+      "tr": "Mikrofon izni olmadan klik çalışmaz. Klik olmadan çalabilirsin."
     },
     {
       "id": "resultTitle",
@@ -154,7 +154,7 @@
     {
       "id": "judgedBy",
       "en": "Judged by: {v0}",
-      "tr": "Neyle değerlendirildi: {v0}"
+      "tr": "Değerlendiren: {v0}"
     },
     {
       "id": "rightKeys",
@@ -165,11 +165,6 @@
       "id": "otherNotes",
       "en": "Another note heard: {v0}",
       "tr": "Başka nota duyuldu: {v0}"
-    },
-    {
-      "id": "notHeard",
-      "en": "Not heard clearly, so not judged: {v0}",
-      "tr": "Net duyulmadı, değerlendirilmedi: {v0}"
     },
     {
       "id": "extraKeys",
@@ -189,7 +184,7 @@
     {
       "id": "onTime",
       "en": "In time with the click: {v0} of {v1}",
-      "tr": "Tık sesiyle aynı anda: {v0} / {v1}"
+      "tr": "Klikle aynı anda: {v0} / {v1}"
     },
     {
       "id": "notJudgedMicrophone",
@@ -213,8 +208,8 @@
     },
     {
       "id": "notSaved",
-      "en": "This result is not saved and opens no lesson.",
-      "tr": "Bu sonuç saklanmaz ve ders açmaz."
+      "en": "This result is not saved. Go back and tick the lesson off yourself when you're ready.",
+      "tr": "Bu sonuç saklanmaz. Hazır olduğunda geri dönüp dersi tamamlandı diye kendin işaretle."
     },
     {
       "id": "unavailable",
@@ -240,6 +235,46 @@
       "id": "noteUnheard",
       "en": "{v0}: not heard clearly",
       "tr": "{v0}: net duyulmadı"
+    },
+    {
+      "id": "micOpen",
+      "en": "The microphone is open only from Start to the end of the run.",
+      "tr": "Mikrofon yalnız Başlat’tan denemenin sonuna kadar açıktır."
+    },
+    {
+      "id": "waiting",
+      "en": "Waiting for this key: {v0}",
+      "tr": "Beklenen tuş: {v0}"
+    },
+    {
+      "id": "firstCounts",
+      "en": "For each note, the first key heard clearly counts. Correcting it afterwards doesn't change the result.",
+      "tr": "Her nota için net duyulan ilk tuş sayılır. Sonradan düzeltmek sonucu değiştirmez."
+    },
+    {
+      "id": "heard",
+      "en": "Heard clearly: {v0} of {v1}. Only these are judged.",
+      "tr": "Net duyulan: {v0} / {v1}. Yalnız bunlar değerlendirildi."
+    },
+    {
+      "id": "heardTip",
+      "en": "Move the phone closer or play a little stronger, then try again.",
+      "tr": "Telefonu yaklaştır ya da biraz daha güçlü çal, sonra yeniden dene."
+    },
+    {
+      "id": "marks",
+      "en": "✓ right · ◆ another note · ◯ not played or not heard clearly",
+      "tr": "✓ doğru · ◆ başka nota · ◯ çalınmadı ya da net duyulmadı"
+    },
+    {
+      "id": "lengthsKey",
+      "en": "The number after a note is how many beats it lasts; no number means one beat. A dash is a rest.",
+      "tr": "Notanın yanındaki sayı kaç vuruş sürdüğünü gösterir; sayı yoksa bir vuruştur. Çizgi sus demektir."
+    },
+    {
+      "id": "micClick",
+      "en": "You hear one bar of clicks first, then you play along with the click. Your timing is not judged.",
+      "tr": "Önce bir ölçü klik duyarsın, sonra klikle birlikte çalarsın. Zamanlaman değerlendirilmez."
     }
   ]
 }
