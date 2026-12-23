@@ -25,7 +25,8 @@ final _day = DateTime.utc(2026, 12, 22, 9);
 const _allowed = {
   'schema', 'schemaVersion', 'createdAt', 'practice', 'checks', 'testParts', //
   'lessonId', 'runs', 'bestAccuracy', 'bestHeard', 'bestBpm', 'lastRunAt',
-  'passedAt', 'passedBpm', 'completedAt', 'completedBpm', 'evidence',
+  'passedAt', 'passedBpm', 'passedCriteria', 'evidence',
+  'completedAt', 'completedBpm', 'completedCriteria',
   'at', 'index', 'passed',
   // O2-085-T2: the real attempts, note counts only.
   'bests', 'criteria', 'bpm', 'correct', 'different', 'unheard',
@@ -52,8 +53,10 @@ V1PracticeRecord _practice(String id, {bool completed = true}) =>
       lastRunAt: _day,
       passedAt: _day,
       passedBpm: 60,
+      passedCriteria: 1,
       completedAt: completed ? _day : null,
       completedBpm: completed ? 72 : null,
+      completedCriteria: completed ? 1 : null,
     );
 
 ProgressExport _export({Map<String, V1PracticeRecord>? practice}) =>
@@ -151,7 +154,11 @@ void main() {
       for (final r in e.practice.values)
         {
           for (final f in ProgressExport.practiceFields)
-            f: f == 'runs' ? r.runs : r.toJson()[f],
+            f: switch (f == 'runs' ? r.runs : r.toJson()[f]) {
+              // As exact as the account keeps a share.
+              final double share => (share * 1000000).round() / 1000000,
+              final value => value,
+            },
         },
     ];
     Object checks(ProgressExport e) => [
@@ -173,6 +180,68 @@ void main() {
       isFalse,
       reason: 'a pass must not come back as a completion',
     );
+  });
+
+  // O2-090: the phone that made a run has more digits than the account.
+  test('the copy is the same on the phone that made the run and on one that '
+      'got it from the account', () {
+    String copy(DateTime at, double share, {required bool turned}) {
+      final ids = ['gtr-s1-m02-02', 'gtr-s1-m02-03'];
+      final order = turned ? ids.reversed : ids;
+      return ProgressExport(
+        createdAt: _day,
+        practice: {
+          for (final id in order)
+            id: V1PracticeRecord(
+              lessonId: id,
+              runs: 1,
+              bestAccuracy: share,
+              bestHeard: share,
+              bests: [
+                BestAttempt(
+                  criteria: 1,
+                  passed: false,
+                  bpm: 60,
+                  correct: 13,
+                  different: 4,
+                  unheard: 0,
+                  at: at,
+                ),
+              ],
+              lastRunAt: at,
+              passedAt: at,
+              completedAt: at,
+            ),
+        },
+        checks: {
+          for (final id in order)
+            id: V1LessonCheck(
+              lessonId: id,
+              evidence: V1CheckEvidence.selfReport,
+              at: at,
+            ),
+        },
+        testParts: {
+          'gtr-s1-test': {
+            for (final i in turned ? [1, 0] : [0, 1])
+              i: TestSectionResult(index: i, passed: true, at: at),
+          },
+        },
+      ).encode();
+    }
+
+    final made = copy(
+      DateTime.utc(2026, 12, 22, 9, 0, 0, 123, 456),
+      13 / 17,
+      turned: true,
+    );
+    final synced = copy(
+      DateTime.utc(2026, 12, 22, 9, 0, 0, 123),
+      0.764706,
+      turned: false,
+    );
+    expect(made, synced);
+    expect(made, contains('"lastRunAt":"2026-12-22T09:00:00.123Z"'));
   });
 
   test('versioned, and only allow-listed fields, also signed in', () async {

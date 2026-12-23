@@ -5,7 +5,8 @@ import 'app_theme_preferences.dart';
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart' show InAppPurchase;
 import 'package:motion_account/motion_account.dart';
@@ -112,11 +113,19 @@ Future<MotionAccountRuntime> startMotionRuntime({
   );
 }
 
+const _progressSyncOpen = ostinatoProgressSyncAvailable;
+
+/// While syncing is closed a release build leaves its code out, whatever a
+/// caller passes (O2-090).
+const _progressSyncInBuild = _progressSyncOpen || !kReleaseMode;
+
 /// The only production account wiring. The common identity comes from Core;
 /// Ostinato removes only its own local history after account deletion.
 Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
   @visibleForTesting Directory? supportDirectory,
   @visibleForTesting MotionRuntimeStarter? startRuntime,
+  // O2-090: closed by default. Only tests pass another value.
+  @visibleForTesting bool progressSyncAvailable = _progressSyncOpen,
 }) async {
   final supportRoot =
       supportDirectory ?? await getApplicationSupportDirectory();
@@ -203,6 +212,8 @@ Future<(MotionAccountRuntime, AccountConnection)> initializeMotionAccount({
       underThirteen: underThirteen,
       onUnderThirteen: underThirteenStore.note,
       consentTokenStore: consentTokens,
+      progressSyncAvailable: progressSyncAvailable,
+      supportDirectory: supportRoot,
       removal: removal,
     ),
   );
@@ -232,7 +243,9 @@ AccountConnection bindMotionAccountRuntime(
   @visibleForTesting ServerAdapter? purchaseServer,
   @visibleForTesting NewPurchaseCheck? purchaseCheck,
   // O2-088: closed by default. Only tests pass another value.
-  @visibleForTesting bool progressSyncAvailable = ostinatoProgressSyncAvailable,
+  @visibleForTesting bool progressSyncAvailable = _progressSyncOpen,
+  // Where the accounts' files are; null: asked of the platform.
+  Directory? supportDirectory,
   // O2-060: without it a sign-out asks nothing and keeps the data.
   AccountRemoval? removal,
 }) {
@@ -491,7 +504,7 @@ AccountConnection bindMotionAccountRuntime(
     parentalConsentOpen: parentalConsentEnabled,
   );
 
-  final progressSync = progressSyncAvailable
+  final progressSync = _progressSyncInBuild && progressSyncAvailable
       ? ProgressSync(
           transport: (request) => _askProgressService(runtime, request),
           owner: () {
@@ -506,6 +519,9 @@ AccountConnection bindMotionAccountRuntime(
             ownership,
             runtime.identityVerification,
           ]),
+          directoryProvider: supportDirectory == null
+              ? null
+              : () async => supportDirectory,
         )
       : null;
 
