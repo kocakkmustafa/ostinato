@@ -14,6 +14,7 @@ import '../design/ostinato_theme.dart';
 import '../design/widgets.dart';
 import '../retention/weekly_goal_card.dart';
 import '../retention/weekly_goal_store.dart';
+import '../test_flow/test_flow_store.dart';
 import '../tuner/tuner_copy.dart';
 import '../tuner/tuner_screen.dart';
 import '../account_connection.dart';
@@ -543,7 +544,14 @@ class _MeasuredNextLineState extends State<_MeasuredNextLine> {
     ).load();
     final checks = await V1LessonCheckStore(accountUserId: accountId).load();
     // Same pick as "Start next lesson".
-    return V1CourseState(catalog, records, checks).startNext?.lesson;
+    return V1CourseState(
+      catalog,
+      records,
+      checks,
+      startedTests: catalog.hasTestFlows
+          ? await TestFlowStore(accountUserId: accountId).startedTests(peek: true)
+          : const {},
+    ).startNext?.lesson;
   }
 
   @override
