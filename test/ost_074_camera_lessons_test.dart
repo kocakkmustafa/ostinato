@@ -1,7 +1,6 @@
 // OST-074 (decision B4), result half: the two guitar setup camera lessons
 // write one session summary when the hold time ends and show the review.
-// The release flag `ostinatoCameraLessonsOpen` stays false; these tests
-// inject `cameraLessonsOpen: true` with scripted camera fakes, so the claim
+// The tests inject scripted camera fakes (O2-078: no flag), so the claim
 // is "the path works end to end", never "the camera works".
 import 'dart:async';
 import 'dart:convert';

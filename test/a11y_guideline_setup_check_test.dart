@@ -139,7 +139,13 @@ void main() {
               cueText: cue,
               child: MaterialApp(
                 theme: OstinatoThemes.forBrightness(b),
-                home: CameraHoldScreen(title: 'A comfortable sitting position', holdSeconds: 60, lessonId: kSittingLessonId, source: live, contract: Future.value(repo.contractOrNull('guitar')!),),
+                home: CameraHoldScreen(
+                  title: 'A comfortable sitting position',
+                  holdSeconds: 60,
+                  lessonId: kSittingLessonId,
+                  source: live,
+                  contract: Future.value(repo.contractOrNull('guitar')!),
+                ),
               ),
             ),
           );

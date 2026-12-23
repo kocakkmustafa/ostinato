@@ -1,7 +1,6 @@
 // OST-074 camera step A: a mirror rehearsal card on the practice screen of
-// the three strumming lessons and (O2-076) of m08-05 and m12-01. The release flag
-// `ostinatoCameraLessonsOpen` stays false; these tests inject
-// `cameraLessonsOpen: true` with a scripted mirror camera, so the claim is
+// the three strumming lessons and (O2-076) of m08-05 and m12-01. The tests
+// inject a scripted mirror camera, so the claim is
 // "the path works end to end", never "the camera works".
 //
 // Reused rigs: `Rig05f` (test/support/ux_05f_rig.dart: a real
@@ -269,9 +268,7 @@ void main() {
         (tester) async {
           _tall(tester);
           final mirror = _ScriptMirror();
-          await tester.pumpWidget(
-            screen(_lessons.first, mirror: mirror),
-          );
+          await tester.pumpWidget(screen(_lessons.first, mirror: mirror));
           await tester.pump();
           await tester.tap(_button);
           await tester.pumpAndSettle();
@@ -331,9 +328,7 @@ void main() {
     ) async {
       _tall(tester);
       final mirror = _ScriptMirror();
-      await tester.pumpWidget(
-        screen(_lessons.first, mirror: mirror),
-      );
+      await tester.pumpWidget(screen(_lessons.first, mirror: mirror));
       await tester.pump();
       void noCapture() {
         expect(rig.channel.attemptId, isNull, reason: 'capture never started');
@@ -461,9 +456,7 @@ void main() {
     ) async {
       _tall(tester);
       final mirror = _ScriptMirror();
-      await tester.pumpWidget(
-        screen(_lessons.first, mirror: mirror),
-      );
+      await tester.pumpWidget(screen(_lessons.first, mirror: mirror));
       await tester.pump();
       await tester.tap(_button);
       await tester.tap(_button, warnIfMissed: false);
@@ -686,9 +679,7 @@ void main() {
 
     Future<void> openWith(WidgetTester tester, _ScriptMirror mirror) async {
       _tall(tester);
-      await tester.pumpWidget(
-        screen(_lessons.first, mirror: mirror),
-      );
+      await tester.pumpWidget(screen(_lessons.first, mirror: mirror));
       await tester.pump();
       await tester.tap(_button);
       await tester.pumpAndSettle();

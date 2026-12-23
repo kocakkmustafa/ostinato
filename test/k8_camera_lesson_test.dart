@@ -623,12 +623,7 @@ void main() {
       final checks = _MemoryChecks();
       final l = gtr.lesson(_hand)!;
       await tester.pumpWidget(
-        practiceHost(
-          V1LessonReaderScreen(
-            lesson: l,
-            checks: checks,
-          ),
-        ),
+        practiceHost(V1LessonReaderScreen(lesson: l, checks: checks)),
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('v1-reader-camera')), findsNothing);

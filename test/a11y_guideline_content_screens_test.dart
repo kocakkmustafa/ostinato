@@ -56,10 +56,7 @@ void main() {
 
   late _Ctx ctx;
   setUpAll(() async {
-    ctx = _Ctx(
-      await ContentRepository.load(),
-      await CueTextResolver.load(),
-    );
+    ctx = _Ctx(await ContentRepository.load(), await CueTextResolver.load());
   });
 
   setUp(() {
@@ -92,7 +89,14 @@ void main() {
       lesson: c.lesson(LessonKind.locked),
       hue: c.hue,
     ),
-    'degerlendirme': (c) => ReviewScreenRoute(disciplineId: c.guitar.id, disciplineName: c.guitar.displayName, lessonId: c.lesson(LessonKind.scored).id, lessonName: c.lesson(LessonKind.scored).displayName, instrumentGap: c.guitar.instrumentSpecificGap, onDone: () {}, summary: const SessionSummary(
+    'degerlendirme': (c) => ReviewScreenRoute(
+      disciplineId: c.guitar.id,
+      disciplineName: c.guitar.displayName,
+      lessonId: c.lesson(LessonKind.scored).id,
+      lessonName: c.lesson(LessonKind.scored).displayName,
+      instrumentGap: c.guitar.instrumentSpecificGap,
+      onDone: () {},
+      summary: const SessionSummary(
         elapsedSeconds: 30,
         sampleCount: 100,
         outCount: 10,
@@ -202,7 +206,13 @@ void main() {
             cueText: ctx.cue,
             child: MaterialApp(
               theme: OstinatoThemes.forBrightness(b),
-              home: CameraHoldScreen(title: 'A comfortable sitting position', holdSeconds: 60, lessonId: kSittingLessonId, source: src, contract: Future.value(ctx.repo.contractOrNull('guitar')!),),
+              home: CameraHoldScreen(
+                title: 'A comfortable sitting position',
+                holdSeconds: 60,
+                lessonId: kSittingLessonId,
+                source: src,
+                contract: Future.value(ctx.repo.contractOrNull('guitar')!),
+              ),
             ),
           ),
         );

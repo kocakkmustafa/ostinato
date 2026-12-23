@@ -1,5 +1,7 @@
 # Android kamera izni kaldırma notu (2026-11-16)
 
+> **TARİHSEL — 2026-12-23 (O2-078).** Kamera bayrakları ve Gradle katmanı kaldırıldı. Yedi gitar dersinin isteğe bağlı kamera bölümü açık; `CAMERA` ana manifestte düz izindir, iki kamera özelliği isteğe bağlıdır. Birleşik manifest denetiminin (`tools/verify_merged_manifest_no_camera.py`) beyaz listesi kapı dosyasıdır, ayrı onayla güncellenir. Aşağısı 2026-11-16 kaydıdır.
+
 **Karar (Motion):** Yalnız ANDROID kamera izni kalkar. iOS `NSCameraUsageDescription` (Info.plist + 14 dil InfoPlist.strings) DURUR; metin dürüst ve kamera bayrakları kapalıyken istenmez.
 
 **Ne:** Android `CAMERA` ve `camera.any` zorunluluğu birleşik manifestten çıkar. Kaynak manifestte `CAMERA` için `tools:node="remove"` durur (eklentiler izni geri getirmesin; gradle eklenti manifestlerinde görülen: `build/camera_android_camerax/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/AndroidManifest.xml` CAMERA + `camera.any`, `build/motion_camera/...` aynı yolda CAMERA; ostinato_posture manifesti kontrol EDİLMEDİ); `camera.any` `required="false"`. Kamera kodu silinmedi, bayraklar KAPALI.

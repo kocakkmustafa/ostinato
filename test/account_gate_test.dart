@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ostinato/app/account_connection.dart';
-import 'package:ostinato/app/content.dart';
-import 'package:ostinato/app/cue_text.dart';
 import 'package:ostinato/app/onboarding_store.dart';
 import 'package:ostinato/app/stage/stage_home_screen.dart';
 import 'package:ostinato/main.dart';
@@ -13,13 +11,6 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const first = '11111111-1111-4111-8111-111111111111';
   const second = '22222222-2222-4222-8222-222222222222';
-  late ContentRepository repo;
-  late CueTextResolver cueText;
-
-  setUpAll(() async {
-    repo = await ContentRepository.load();
-    cueText = await CueTextResolver.load();
-  });
 
   testWidgets('guest can browse; account switch resets the shell', (
     tester,

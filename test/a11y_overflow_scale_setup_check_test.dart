@@ -119,7 +119,13 @@ void main() {
           sources.add(live);
           await pumpOverflowScreen(
             t,
-            screen: CameraHoldScreen(title: 'A comfortable sitting position', holdSeconds: 60, lessonId: kSittingLessonId, source: live, contract: Future.value(repo.contractOrNull('guitar')!),),
+            screen: CameraHoldScreen(
+              title: 'A comfortable sitting position',
+              holdSeconds: 60,
+              lessonId: kSittingLessonId,
+              source: live,
+              contract: Future.value(repo.contractOrNull('guitar')!),
+            ),
             repo: repo,
             cue: cue,
             language: lang,

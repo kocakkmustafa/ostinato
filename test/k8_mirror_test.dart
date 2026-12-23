@@ -1,5 +1,5 @@
-// K8 hand lesson mirror (founder 2026-11-04: the `camera` package, now;
-// behind ostinatoCameraLessonsOpen, opens in 1.0.3). The mirror is the live
+// K8 hand lesson mirror (founder 2026-11-04: the `camera` package; O2-078:
+// normal behaviour, no flag). The mirror is the live
 // front-camera preview and nothing else: no hint, no score, no frame read,
 // nothing recorded. Two camera stacks share one device camera, so the tests
 // pin the handoff: the mirror never opens while a motion_camera owner is

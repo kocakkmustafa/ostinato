@@ -116,7 +116,14 @@ void main() {
       lesson: lesson(LessonKind.locked),
       hue: hue,
     ),
-    'review': () => ReviewScreenRoute(disciplineId: guitar.id, disciplineName: guitar.displayName, lessonId: lesson(LessonKind.scored).id, lessonName: lesson(LessonKind.scored).displayName, instrumentGap: guitar.instrumentSpecificGap, onDone: () {}, summary: const SessionSummary(
+    'review': () => ReviewScreenRoute(
+      disciplineId: guitar.id,
+      disciplineName: guitar.displayName,
+      lessonId: lesson(LessonKind.scored).id,
+      lessonName: lesson(LessonKind.scored).displayName,
+      instrumentGap: guitar.instrumentSpecificGap,
+      onDone: () {},
+      summary: const SessionSummary(
         elapsedSeconds: 30,
         sampleCount: 100,
         outCount: 10,
@@ -127,7 +134,13 @@ void main() {
       store: InMemoryOnboardingStore(),
       onFinished: () {},
     ),
-    'live': () => CameraHoldScreen(title: 'A comfortable sitting position', holdSeconds: 60, lessonId: kSittingLessonId, source: FakePoseSource(<double?>[3.0]), contract: Future.value(repo.contractOrNull('guitar')!),),
+    'live': () => CameraHoldScreen(
+      title: 'A comfortable sitting position',
+      holdSeconds: 60,
+      lessonId: kSittingLessonId,
+      source: FakePoseSource(<double?>[3.0]),
+      contract: Future.value(repo.contractOrNull('guitar')!),
+    ),
     'drill-hand': () => DrillScreen(
       drill: _lesson('gtr-s1-m01-03').practice.drill!,
       title: 'Drill',

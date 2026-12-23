@@ -56,11 +56,7 @@ void main() {
     await show(
       tester,
       'guitar',
-      const SessionSummary(
-        elapsedSeconds: 30,
-        sampleCount: 100,
-        outCount: 10,
-      ),
+      const SessionSummary(elapsedSeconds: 30, sampleCount: 100, outCount: 10),
     );
     final String body = tester
         .widget<Text>(find.byKey(const Key('review-measured-body')))
@@ -88,11 +84,7 @@ void main() {
     await show(
       tester,
       'guitar',
-      const SessionSummary(
-        elapsedSeconds: 30,
-        sampleCount: 0,
-        outCount: 0,
-      ),
+      const SessionSummary(elapsedSeconds: 30, sampleCount: 0, outCount: 0),
     );
     expect(find.text('Okunabilir ölçüm yok.'), findsOneWidget);
     expect(find.textContaining('30 SN GEÇTİ · ÖLÇÜM YOK'), findsOneWidget);

@@ -19,7 +19,6 @@ import 'package:ostinato/app/screens/onboarding_screen.dart';
 import 'package:ostinato/app/screens/lesson_scored_screen.dart';
 import 'package:ostinato/app/screens/review_screen.dart';
 import 'package:ostinato/app/screens/settings_screen.dart';
-import 'package:ostinato_posture/ostinato_posture.dart';
 
 /// Ekran-kanıtı üreticisi — O-037'nin kapanışı (koordinatör tetiği,
 /// 2026-08-06). Simülatörün dokunma-enjeksiyonu bu turda İKİNCİ KEZ tıkandı

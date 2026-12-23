@@ -6,8 +6,16 @@ import 'package:ostinato/app/screens/review_screen.dart';
 /// live scoring path, so only this difference is left to hold.)
 void main() {
   test('no readable frame is "nothing readable", one frame is not', () {
-    const none = SessionSummary(elapsedSeconds: 30, sampleCount: 0, outCount: 0);
-    const some = SessionSummary(elapsedSeconds: 30, sampleCount: 1, outCount: 1);
+    const none = SessionSummary(
+      elapsedSeconds: 30,
+      sampleCount: 0,
+      outCount: 0,
+    );
+    const some = SessionSummary(
+      elapsedSeconds: 30,
+      sampleCount: 1,
+      outCount: 1,
+    );
     expect(none.nothingReadable, isTrue);
     expect(some.nothingReadable, isFalse);
   });

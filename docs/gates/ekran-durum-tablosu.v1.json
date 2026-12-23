@@ -112,7 +112,7 @@
    "boş": "YOK — ders içeriği sabit",
    "hata": "YOK — yüklenecek şey yok",
    "yükleniyor": "YOK — senkron çizilir",
-   "çevrimdışı": "lib/app/screens/lesson_scored_screen.dart «requireCameraAccess» ekran yerel; kamera erişim denetimi hesap bağlantısından gelir, çevrimdışı durumu o akışta (ostinato_membership_page.dart storeConnectionFailed)"
+   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
   },
   "LessonDemoScreenRoute": {
    "dosya": "lib/app/screens/lesson_demo_screen.dart",
@@ -205,29 +205,11 @@
    "çevrimdışı": "lib/app/ostinato_membership_page.dart «storeConnectionFailed» mağaza bağlantı hatası",
    "not": "derinlik ölçülmedi; giriş account_connection.dart membershipPageBuilder"
   },
-  "SetupCheckScreenRoute": {
-   "dosya": "lib/app/screens/setup_check_screen.dart",
-   "tür": "akış",
-   "yol": "StageHome > Library > Lesson > Setup check",
-   "boş": "YOK — kare yoksa starting aşaması",
-   "hata": "lib/app/screens/setup_check_screen.dart «case CameraStartFailed» kamera başlatma hatası",
-   "yükleniyor": "lib/app/screens/setup_check_screen.dart «_Stage.starting» başlıyor",
-   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
-  },
-  "LiveScreenRoute": {
-   "dosya": "lib/app/screens/live_screen.dart",
-   "tür": "akış",
-   "yol": "StageHome > Library > Lesson > Setup check > Live",
-   "boş": "YOK — canlı akış, liste yok",
-   "hata": "lib/app/screens/live_screen.dart «SetupFailed() =>» kamera/kurulum hatası",
-   "yükleniyor": "lib/app/screens/live_screen.dart «_contract == null» sözleşme/kamera bekleniyor",
-   "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"
-  },
   "ReviewScreenRoute": {
    "dosya": "lib/app/screens/review_screen.dart",
    "tür": "akış",
-   "yol": "StageHome > Library > Lesson > Setup check > Live > Review",
-   "boş": "lib/app/screens/review_screen.dart «history.isEmpty» geçmiş yok",
+   "yol": "StageHome > list > Reader > Camera hold > Review",
+   "boş": "lib/app/screens/review_screen.dart «nothingReadable» okunabilir kare yok",
    "hata": "lib/app/screens/review_screen.dart «snapshot.hasError» önceki oturum okunamazsa kart yerinde görünür hata metni",
    "yükleniyor": "lib/app/screens/review_screen.dart «FutureBuilder<PersistedSession?>» önceki oturum kartı hazır olana dek gizli",
    "çevrimdışı": "YOK — salt yerel ekran: ağ çağrısı yok (çevrimdışı iken davranış değişmez)"

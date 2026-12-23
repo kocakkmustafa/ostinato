@@ -108,7 +108,14 @@ void main() {
       lesson: c.lesson(LessonKind.locked),
       hue: c.hue,
     ),
-    'degerlendirme': (c) => ReviewScreenRoute(disciplineId: c.guitar.id, disciplineName: c.guitar.displayName, lessonId: c.lesson(LessonKind.scored).id, lessonName: c.lesson(LessonKind.scored).displayName, instrumentGap: c.guitar.instrumentSpecificGap, onDone: () {}, summary: const SessionSummary(
+    'degerlendirme': (c) => ReviewScreenRoute(
+      disciplineId: c.guitar.id,
+      disciplineName: c.guitar.displayName,
+      lessonId: c.lesson(LessonKind.scored).id,
+      lessonName: c.lesson(LessonKind.scored).displayName,
+      instrumentGap: c.guitar.instrumentSpecificGap,
+      onDone: () {},
+      summary: const SessionSummary(
         elapsedSeconds: 30,
         sampleCount: 100,
         outCount: 10,
@@ -144,7 +151,13 @@ void main() {
       'voc-s1-m02-03',
       state: voiceReady.closedUntil(voiceNoon.add(kVoiceTightRest)),
     ).screen,
-    'canli': (c) => CameraHoldScreen(title: 'A comfortable sitting position', holdSeconds: 60, lessonId: kSittingLessonId, source: FakePoseSource(<double?>[3.0]), contract: Future.value(c.repo.contractOrNull('guitar')!),),
+    'canli': (c) => CameraHoldScreen(
+      title: 'A comfortable sitting position',
+      holdSeconds: 60,
+      lessonId: kSittingLessonId,
+      source: FakePoseSource(<double?>[3.0]),
+      contract: Future.value(c.repo.contractOrNull('guitar')!),
+    ),
   };
 
   for (final s in screens.entries) {

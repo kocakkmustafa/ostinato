@@ -3,8 +3,7 @@
 // counts in, plays, is paused or shows its result. The camera is released
 // before the microphone can start, and the other way round.
 //
-// The release flag stays false; these tests inject `cameraLessonsOpen: true`
-// with a scripted camera, so the claim is "the path works", never "the camera
+// These tests inject a scripted camera (O2-078: no flag), so the claim is "the path works", never "the camera
 // works on a phone". Every state check also runs on a deliberately BROKEN
 // screen (a card that ignores the run) and must fail there.
 import 'dart:async';
