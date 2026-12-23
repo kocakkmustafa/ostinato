@@ -84,7 +84,7 @@
     {
       "id": "clickMicrophone",
       "en": "The click runs together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.",
-      "tr": "Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Mikrofonun sesi kullanılmaz, saklanmaz."
+      "tr": "Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses değerlendirilmez ve saklanmaz."
     },
     {
       "id": "noClick",
@@ -98,13 +98,13 @@
     },
     {
       "id": "rightHand",
-      "en": "Right hand",
-      "tr": "Sağ el"
+      "en": "Hand: right",
+      "tr": "El: sağ"
     },
     {
       "id": "leftHand",
-      "en": "Left hand",
-      "tr": "Sol el"
+      "en": "Hand: left",
+      "tr": "El: sol"
     },
     {
       "id": "countIn",
@@ -333,8 +333,8 @@
     },
     {
       "id": "chordHint",
-      "en": "The left hand plays one note on beat 1 of each bar that has a chord symbol: the letter of the symbol, or the letter after the slash. Play it from {v0} up to {v1}. You see its notes after the try.",
-      "tr": "Sol el, akor sembolü olan her ölçünün 1. vuruşunda tek nota çalar: sembolün harfi ya da eğik çizgiden sonraki harf. Bu notanın yeri {v0} ile {v1} arasıdır. Notalarını denemeden sonra görürsün."
+      "en": "Bass: one note on beat 1 of each bar that has a chord symbol, the letter of the symbol or the letter after the slash. Play it on the left, from {v0} up to {v1}. You see the bass notes after the try.",
+      "tr": "Bas: akor sembolü olan her ölçünün 1. vuruşunda tek nota; sembolün harfi ya da eğik çizgiden sonraki harf. Onu solda, {v0} ile {v1} arasında çal. Bas notalarını denemeden sonra görürsün."
     },
     {
       "id": "openLines",

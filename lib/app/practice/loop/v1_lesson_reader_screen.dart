@@ -16,7 +16,7 @@ import '../../tuner/tunings.dart';
 import '../../design/ostinato_tokens.dart';
 import '../../midi/midi_keyboard_host.dart';
 import '../../piano/piano_copy.dart';
-import '../../piano/piano_reading_screen.dart';
+import '../../piano/piano_reading_lines.dart';
 import '../../piano/piano_task.dart';
 import '../../piano/piano_task_screen.dart';
 import '../../retention/weekly_goal.dart';
@@ -190,7 +190,7 @@ class _V1LessonReaderScreenState extends State<V1LessonReaderScreen> {
     unawaited(
       Navigator.of(context).push<void>(
         MaterialPageRoute(
-          builder: (context) => PianoReadingScreen(
+          builder: (context) => PianoReadingLines(
             lesson: _l.lesson,
             keyboard: MidiKeyboardHost.maybeOf(context),
             bluetooth: MidiKeyboardHost.bluetoothOf(context),

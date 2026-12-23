@@ -73,7 +73,7 @@ Future<void> _show(WidgetTester t, Widget screen) async {
 /// A made or written line of a part as the task the page gets.
 PianoTask _task(V1Lesson test, V1TestSection part, [int seed = 0]) {
   final made = part.line == null
-      ? (hands: part.hands!, sequence: part.sequence!)
+      ? (hands: part.hands!, sequence: part.sequence!, notation: null)
       : makePianoLine(part.line!, math.Random(seed));
   return PianoTask.of(
     test.forKeys(part, hands: made.hands, sequence: made.sequence),

@@ -25,6 +25,7 @@ import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/midi/midi_bluetooth_port.dart';
 import 'package:ostinato/app/midi/midi_keyboard_screen.dart';
 import 'package:ostinato/app/onboarding_store.dart';
+import 'package:ostinato/app/piano/piano_staff.dart';
 import 'package:ostinato/app/piano/piano_task_screen.dart';
 import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/progress_export.dart';
@@ -447,10 +448,11 @@ void main() {
             }),
             skipOffstage: false,
           );
-          var seen = false;
+          var seen = false, staff = false;
           final clipped = <String>{};
           while (true) {
             seen |= shown.evaluate().length == 1;
+            staff |= find.byType(PianoStaff).evaluate().isNotEmpty;
             clipped.addAll(clippedParagraphs(t));
             if (list.pixels >= list.maxScrollExtent) break;
             list.jumpTo(math.min(list.pixels + 400, list.maxScrollExtent));
@@ -461,6 +463,7 @@ void main() {
           await t.pump();
           rig.phone.keyboard.dispose();
           expect(seen, isTrue, reason: id);
+          expect(staff, made != null, reason: '$id: the staff');
           expect(error, isNull, reason: '$id: $error');
           expect(clipped, isEmpty, reason: '$id: $clipped');
         });

@@ -11688,8 +11688,8 @@
 "f11756c9ce21fb46":"If the microphone stops while you play, the run ends and nothing is judged.",
 "246a5470b11f7170":"Not connected",
 "2fb8da6c9e3ed6d5":"Connect a keyboard",
-"f104c5bf3326e032":"Right hand",
-"af4e2a0ff1a9f781":"Left hand",
+"62773346c95dc01d":"Hand: right",
+"a0728623f3a66456":"Hand: left",
 "8dd353a643c84396":"Get ready: {v0}",
 "540b51d5619ea61c":"Play now.",
 "9a6bd913ee7b92b1":"Play the line at your own pace.",
@@ -11714,7 +11714,7 @@
 "944184a0f4dfe1be":"{v0}: not heard clearly",
 "5ac1ab4920be95a4":"Play the line at your piano. The next page shows whether the app can check it, and with what. You tick the lesson off yourself.",
 "67ec56ee01c4a5f3":"Play with a click",
-"06cd61f2fce3b979":"The click runs together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.",
+"a9f8b76bfb74a175":"The click runs together with the microphone, so your phone may ask for microphone access. Its sound is not used or kept.",
 "2adf1aeda3f9e3b7":"Without the click the app checks which keys you play, their order, and whether keys written together are pressed together.",
 "814102d3161fca4b":"Without microphone access the click can't run. You can play without the click.",
 "0dacabb8e488cbc2":"Judged by: {v0}",
@@ -11790,7 +11790,7 @@
 "cb4374429b6afcd2":"Next line",
 "d4f6de68c8469e32":"Get a new line",
 "9001755bcef04643":"This try doesn't count. You get a new line for the next one.",
-"566bcb1d37bbcd2b":"The left hand plays one note on beat 1 of each bar that has a chord symbol: the letter of the symbol, or the letter after the slash. Play it from {v0} up to {v1}. You see its notes after the try.",
+"90bcfd8ea0fdf3fe":"Bass: one note on beat 1 of each bar that has a chord symbol, the letter of the symbol or the letter after the slash. Play it on the left, from {v0} up to {v1}. You see the bass notes after the try.",
 "2295b66ab99a4e3d":"Read new lines",
 "5b0ccc6ba8b68bb0":"Each part passes on its own. Keyboard: at least 7 of 8 keys right. Right hand and left hand: at least 80% of the notes right at the target tempo. With a connected keyboard whose delay was measured, at least 75% of the notes must also be in time. Rhythm reading: at least 75% of all claps in time with the click at ♩=70. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
 "055a1f30df87d5f3":"Each part passes on its own at its target tempo: at least 85% of the notes right. With a connected keyboard whose delay was measured, at least 80% of the notes must also be in time. Notes that are not heard clearly count as missed, and extra keys count as mistakes.",
@@ -12183,6 +12183,8 @@
 "323aab25fe9cefca":"Pickup",
 "6c223f06ad07e5c2":"beats: {v0}",
 "550b4b4132fb9265":"staccato",
-"01ef5c376f7c7c24":"accent"
+"01ef5c376f7c7c24":"accent",
+"b5279d63b24b9a19":"Read a new eight-bar line at ♩=66",
+"c8a2ae68e2a13e77":"Play a new sixteen-bar lead sheet at ♩=72"
 }
 }

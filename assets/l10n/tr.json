@@ -11688,8 +11688,8 @@
 "f11756c9ce21fb46":"Çalarken mikrofon durursa deneme biter ve hiçbir şey değerlendirilmez.",
 "246a5470b11f7170":"Bağlı değil",
 "2fb8da6c9e3ed6d5":"Klavye bağla",
-"f104c5bf3326e032":"Sağ el",
-"af4e2a0ff1a9f781":"Sol el",
+"62773346c95dc01d":"El: sağ",
+"a0728623f3a66456":"El: sol",
 "8dd353a643c84396":"Hazırlan: {v0}",
 "540b51d5619ea61c":"Şimdi çal.",
 "9a6bd913ee7b92b1":"Satırı kendi hızında çal.",
@@ -11714,7 +11714,7 @@
 "944184a0f4dfe1be":"{v0}: net duyulmadı",
 "5ac1ab4920be95a4":"Satırı piyanonda çal. Sonraki sayfa, uygulamanın bunu denetleyip denetleyemeyeceğini ve neyle denetleyeceğini gösterir. Dersi tamamlandı diye kendin işaretlersin.",
 "67ec56ee01c4a5f3":"Klikle çal",
-"06cd61f2fce3b979":"Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Mikrofonun sesi kullanılmaz, saklanmaz.",
+"a9f8b76bfb74a175":"Klik mikrofonla birlikte çalışır; bu yüzden telefonun mikrofon izni isteyebilir. Bu sırada gelen ses değerlendirilmez ve saklanmaz.",
 "2adf1aeda3f9e3b7":"Klik olmadan uygulama hangi tuşlara bastığına, sırasına ve birlikte yazılan tuşlara birlikte basılıp basılmadığına bakar.",
 "814102d3161fca4b":"Mikrofon izni olmadan klik çalışmaz. Klik olmadan çalabilirsin.",
 "0dacabb8e488cbc2":"Değerlendiren: {v0}",
@@ -11790,7 +11790,7 @@
 "cb4374429b6afcd2":"Sonraki satır",
 "d4f6de68c8469e32":"Yeni bir satır al",
 "9001755bcef04643":"Bu deneme sayılmaz. Sonraki deneme için yeni bir satır alırsın.",
-"566bcb1d37bbcd2b":"Sol el, akor sembolü olan her ölçünün 1. vuruşunda tek nota çalar: sembolün harfi ya da eğik çizgiden sonraki harf. Bu notanın yeri {v0} ile {v1} arasıdır. Notalarını denemeden sonra görürsün.",
+"90bcfd8ea0fdf3fe":"Bas: akor sembolü olan her ölçünün 1. vuruşunda tek nota; sembolün harfi ya da eğik çizgiden sonraki harf. Onu solda, {v0} ile {v1} arasında çal. Bas notalarını denemeden sonra görürsün.",
 "2295b66ab99a4e3d":"Yeni satırlar oku",
 "5b0ccc6ba8b68bb0":"Her bölüm kendi başına geçer. Klavye: 8 tuşun en az 7'si doğru. Sağ el ve sol el: hedef tempoda notaların en az %80'i doğru. Gecikmesi ölçülmüş bağlı bir klavyeyle çalarsan notaların en az %75'i zamanında da olmalı. Ritim okuma: ♩=70'te bütün alkışların en az %75'i klikle aynı anda. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır.",
 "055a1f30df87d5f3":"Her bölüm kendi hedef temposunda, kendi başına geçer: notaların en az %85'i doğru. Gecikmesi ölçülmüş bağlı bir klavyeyle çalarsan notaların en az %80'i zamanında da olmalı. Net duyulmayan notalar çalınmamış, fazladan basılan tuşlar hata sayılır.",
@@ -12183,6 +12183,8 @@
 "323aab25fe9cefca":"Ön çekim",
 "6c223f06ad07e5c2":"vuruş: {v0}",
 "550b4b4132fb9265":"staccato",
-"01ef5c376f7c7c24":"aksan"
+"01ef5c376f7c7c24":"aksan",
+"b5279d63b24b9a19":"♩=66'da yeni sekiz ölçülük diziyi oku",
+"c8a2ae68e2a13e77":"♩=72'de yeni on altı ölçülük lead sheet'i çal"
 }
 }

@@ -318,7 +318,7 @@ List<String> _flowViolations(
         final line = p.line;
         for (var seed = 0; seed < (line == null ? 1 : 25); seed++) {
           final made = line == null
-              ? (hands: p.hands!, sequence: p.sequence!)
+              ? (hands: p.hands!, sequence: p.sequence!, notation: null)
               : makePianoLine(line, math.Random(seed));
           final l = test.forKeys(p, hands: made.hands, sequence: made.sequence);
           if (PianoTask.of(l) == null) {

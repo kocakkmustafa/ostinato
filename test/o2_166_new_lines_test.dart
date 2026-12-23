@@ -10,7 +10,7 @@ import 'package:ostinato/app/design/ostinato_theme.dart';
 import 'package:ostinato/app/piano/piano_copy.dart';
 import 'package:ostinato/app/piano/piano_line_maker.dart';
 import 'package:ostinato/app/piano/piano_notation.dart';
-import 'package:ostinato/app/piano/piano_reading_screen.dart';
+import 'package:ostinato/app/piano/piano_reading_lines.dart';
 import 'package:ostinato/app/piano/piano_staff.dart';
 import 'package:ostinato/app/piano/piano_task.dart';
 import 'package:ostinato/app/piano/piano_task_screen.dart';
@@ -257,7 +257,7 @@ void main() {
             reason: '$why, bar ${i + 1}',
           );
           expect(bass.single.midi, inInclusiveRange(43, 53), reason: why);
-          if (chord.endsWith('7') && !chord.contains('m')) {
+          if (chord.endsWith('7')) {
             expect(
               root(chords[i + 1]),
               (root(chord) + 5) % 12,
@@ -344,8 +344,8 @@ void main() {
         pickup |= staff.hasPickup;
         if (staff.chords.isNotEmpty) {
           final question = await spoken(staff, hidden: true);
-          expect(label, contains('Left hand'));
-          expect(question, isNot(contains('Left hand')));
+          expect(label, contains('Hand: left'));
+          expect(question, isNot(contains('Hand: left')));
           expect(question, contains(staff.chords.last));
           expect(find.byKey(const Key('piano-staff-left-0')), findsNothing);
         }
@@ -361,7 +361,7 @@ void main() {
     late PianoReading page;
     await t.pumpWidget(
       MaterialApp(
-        home: PianoReadingScreen(
+        home: PianoReadingLines(
           lesson: pianoLesson('pno-s1-m04-09'),
           random: random,
           page: (key, task, reading) {
@@ -400,7 +400,7 @@ void main() {
           builder: (context) => TextButton(
             onPressed: () => Navigator.of(context).push<void>(
               MaterialPageRoute(
-                builder: (_) => PianoReadingScreen(
+                builder: (_) => PianoReadingLines(
                   lesson: lesson,
                   random: math.Random(1),
                   page: (key, task, reading) => (rigs[key] ??= PianoRig(

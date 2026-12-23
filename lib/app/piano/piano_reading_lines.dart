@@ -13,8 +13,8 @@ import 'piano_task_screen.dart';
 /// new. A run that was stopped or broke off does not count; the next line is
 /// new all the same. Nothing is saved and nothing is passed here: the person
 /// ticks the lesson off.
-class PianoReadingScreen extends StatefulWidget {
-  const PianoReadingScreen({
+class PianoReadingLines extends StatefulWidget {
+  const PianoReadingLines({
     super.key,
     required this.lesson,
     this.keyboard,
@@ -34,10 +34,10 @@ class PianoReadingScreen extends StatefulWidget {
   page;
 
   @override
-  State<PianoReadingScreen> createState() => _PianoReadingScreenState();
+  State<PianoReadingLines> createState() => _PianoReadingLinesState();
 }
 
-class _PianoReadingScreenState extends State<PianoReadingScreen> {
+class _PianoReadingLinesState extends State<PianoReadingLines> {
   late final math.Random _random = widget.random ?? math.Random();
   late PianoTask _task = _make();
   int _number = 1;

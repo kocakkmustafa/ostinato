@@ -500,7 +500,7 @@ void main() {
     // the lessons, 49 new and 33 unused pairs: 12129 + 49 - 33 = 12145. Its
     // reviews: 13 new and 7 unused pairs, 12145 + 13 - 7 = 12151.
     // O2-166, the reading page: 6 new pairs, 12151 + 6 = 12161.
-    expect(appMessageIds, hasLength(12161));
+    expect(appMessageIds, hasLength(12163));
     final ids = appMessageIds.values.toSet();
     for (final locale in ostinatoSupportedLocales) {
       final tag = canonicalLanguageTag(locale);

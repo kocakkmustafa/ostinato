@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../app_locale.dart';
 import '../app_theme.dart';
 import '../design/ostinato_tokens.dart';
+import '../design/ostinato_theme.dart';
 import '../drill/drill_generator.dart' show DrillStaff;
 import '../drill/drill_staff.dart';
 import '../ui_copy.dart';
@@ -105,7 +106,7 @@ class PianoStaff extends StatelessWidget {
     );
   }
 
-  /// `Bar 1. C7. Right hand: C4, E4, beats: 2, rest`.
+  /// `Bar 1. C7. Hand: right, C4, E4, beats: 2, rest`.
   String _spoken(BuildContext context, int b) {
     String t(UiCopy copy, [Map<String, Object?> values = const {}]) =>
         uiText(context, copy, values: values);
@@ -123,7 +124,7 @@ class PianoStaff extends StatelessWidget {
         continue;
       }
       final who = n.left != hand
-          ? '${t(n.left ? PianoCopy.leftHand : PianoCopy.rightHand)}: '
+          ? '${t(n.left ? PianoCopy.leftHand : PianoCopy.rightHand)}, '
           : '';
       hand = n.left;
       final touch = [
@@ -384,11 +385,10 @@ class PianoStaffPainter extends CustomPainter {
     (TextPainter(
       text: TextSpan(
         text: name,
-        style: TextStyle(
-          fontFamily: 'Hanken Grotesk',
+        style: hankenText(
+          size: letterSize, // boyut-yok: porteye göre ölçekli yazı
           color: palette.ink,
-          fontSize: letterSize, // boyut-yok: porteye göre ölçekli yazı
-          fontWeight: FontWeight.w700,
+          weight: FontWeight.w700,
           height: 1,
         ),
       ),

@@ -235,8 +235,7 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
 
   bool get _micHeardNothing =>
       _mic?.phase == PracticePhase.finished &&
-      _mic!.summary != null &&
-      _mic!.summary!.correct + _mic!.summary!.different == 0;
+      (_mic!.summary?.correct ?? 0) + (_mic!.summary?.different ?? 0) == 0;
 
   void _endTry() {
     final ran = _ran;
@@ -1109,11 +1108,11 @@ class _PianoTaskScreenState extends State<PianoTaskScreen>
 
   Widget _note(int i) {
     final name = _noteName(i);
-    final mark = _markOf(i);
+    final (sign, words) = _markOf(i) ?? (null, null);
     return Text(
-      mark == null ? name : '$name ${mark.$1}',
+      sign == null ? name : '$name $sign',
       key: Key('piano-note-$i'),
-      semanticsLabel: mark == null ? null : _t(mark.$2, {'v0': name}),
+      semanticsLabel: words == null ? null : _t(words, {'v0': name}),
       style: _mono,
     );
   }
