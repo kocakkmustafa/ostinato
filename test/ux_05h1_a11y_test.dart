@@ -32,7 +32,7 @@ import 'support/practice_host.dart';
 import 'support/slow_disk.dart';
 import 'support/ux_05f_rig.dart';
 
-const _notCompleted = 'Koşu tamamlanmadı: ölçülmedi, geçit kaydı yok.';
+const _notCompleted = 'Tur tamamlanmadı: ölçülmedi, geçiş kaydedilmedi.';
 const _unverified = 'Üyelik şu an doğrulanamadı. Çal\'a dokunup tekrar dene.';
 const _listeningOff = 'Dinleme kapalı';
 const _safetyStart = 'Ağrı, uyuşma ya da karıncalanmada dur.';

@@ -10538,7 +10538,6 @@
 "c2a97ce9001f5ea1":"Play only the bass with the click for four bars, then add the melody one bar at a time at ♩=55.",
 "c2aada7c158a211d":"This chart has six symbols, one per bar: Am, Dm, Em, F, G and C. Read the symbol, find the root, then build the chord.",
 "c2d37b1fce2e9bb9":"I read each chord symbol before its bar.",
-"c2d456ab18e74709":"The checkpoint passes at the target tempo, ♩=80. Slower runs are practice.",
 "c305616f31ee5dbd":"Steady pulse and rests",
 "c39fef200c4d78aa":"My map names the key, the time signature and the hand positions.",
 "c3bf520f2e1e6cae":"This lesson gives you a new eight-bar lead sheet each time. It is not played before your try.",
@@ -11987,14 +11986,15 @@
 "977f3e6820ad8ec8":"Home now opens on the lesson you continue. Tap “Play” to start. Other practice is under “Another practice”, your progress under “My path”, and the metronome and loop under “Tools”.",
 "4676cda5bcccba1a":"Holding steady…",
 "d28a2ef0ef976059":"The last run was not measured; it did not count toward the step",
-"9b7f1808c21a0689":"It is not known whether the microphone is closed. Listening stays off until the phone confirms that it is closed. Refresh the microphone status.",
-"787ba7e9be3cc818":"The microphone is still closing, or the phone has not confirmed that it is closed. Listening stays off. Refresh the status; this does not start a new recording.",
+"263467e948c6b89d":"It is not known whether the microphone is closed. Listening stays off until the phone confirms that it is closed. Refresh the microphone status.",
+"26c6e2bdc2e5996e":"The microphone is still closing, or the phone has not confirmed that it is closed. Listening stays off. Refresh the status; this does not start a new recording.",
 "2963b5412b020415":"The microphone may still be open. Try closing it again. This only closes it; starting again is a separate choice.",
 "4b51cc99ac649f96":"Microphone closure could not be confirmed. Observation cannot restart from this screen. Check the device microphone indicator; if it remains on, close the app. You can continue the course without the microphone.",
 "8545b60332d4b47c":"Delete them from this phone",
 "b35b8872f99a0185":"No outside expert has reviewed the lessons.",
 "5324e6270c643473":"Thresholds are default values. No outside music teacher has reviewed them.",
 "78a1ebb679dc170c":"Play sound",
-"1817e5b42317b232":"The microphone is not allowed, so nothing is measured. The metronome and the reference work; the tuner needs the microphone. You can allow it in Settings."
+"1817e5b42317b232":"The microphone is not allowed, so nothing is measured. The metronome and the reference work; the tuner needs the microphone. You can allow it in Settings.",
+"2c55a889a8d85237":"The checkpoint passes at the target tempo, ♩=80. Slower runs are practice."
 }
 }

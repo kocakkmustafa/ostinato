@@ -111,7 +111,7 @@ class _GuitarNoteObservationScreenState
       return localized(
         context,
         'The microphone is still closing, or the phone has not confirmed that it is closed. Listening stays off. Refresh the status; this does not start a new recording.',
-        'Mikrofon hâlâ kapanıyor ya da telefon kapandığını doğrulamadı. Dinleme kapalı kalır. Durumu yenile; bu yeni bir kayıt başlatmaz.',
+        'Mikrofon hâlâ kapanıyor ya da telefon, mikrofonun kapandığını doğrulamadı. Dinleme kapalı kalır. Durumu yenile; bu yeni bir kayıt başlatmaz.',
       );
     }
     if (!controller.isActive &&
@@ -139,7 +139,7 @@ class _GuitarNoteObservationScreenState
       return localized(
         context,
         'It is not known whether the microphone is closed. Listening stays off until the phone confirms that it is closed. Refresh the microphone status.',
-        'Mikrofonun kapanıp kapanmadığı bilinmiyor. Telefon kapandığını doğrulayana kadar dinleme kapalı kalır. Mikrofon durumunu yenile.',
+        'Mikrofonun kapanıp kapanmadığı bilinmiyor. Telefon, mikrofonun kapandığını doğrulayana kadar dinleme kapalı kalır. Mikrofon durumunu yenile.',
       );
     }
     if (controller.captureStopFailed) {
