@@ -117,10 +117,7 @@ abstract final class VoiceCopy {
     'Which note was not easy? It is left out for the rest of today.',
     'Hangi nota kolay gelmedi? Bugünün geri kalanında atlanır.',
   );
-  static const UiCopy undo = (
-    'I tapped the wrong answer',
-    'Yanlış yanıta dokundum',
-  );
+  static const UiCopy undo = ('I tapped by mistake', 'Elim kaydı, geri al');
   static const UiCopy start = ('Start singing', 'Söylemeye başla');
   static const UiCopy sample = ('Hear the sample', 'Örneği dinle');
   static const UiCopy ownOctave = (
@@ -161,8 +158,8 @@ abstract final class VoiceCopy {
     'Dersin hedefi şimdilik tutmadı. Sakince ya da daha yavaş yeniden söyle, istersen devam et.',
   );
   static const UiCopy notEnough = (
-    'I could not hear enough to compare, so nothing counts as wrong. Move a little closer, or sing without the comparison.',
-    'Karşılaştırmaya yetecek kadar duyamadım; hiçbir şey yanlış sayılmaz. Biraz yaklaş ya da karşılaştırmasız söyle.',
+    'I could not hear enough to compare, so nothing counts against you. Move a little closer, or sing without the comparison.',
+    'Karşılaştırmaya yetecek kadar duyamadım; hiçbir şey hata sayılmaz. Biraz yaklaş ya da karşılaştırmasız söyle.',
   );
   static const UiCopy noMic = (
     'Your voice cannot be followed here: this needs the built-in microphone, without headphones. You can still hear the sample and sing along softly; nothing is measured.',
@@ -187,7 +184,7 @@ abstract final class VoiceCopy {
     'Çizgi bir kez sıçradı. Bu hata değil: birkaç nefes dinlen, sonra daha küçük, hafif ve yavaş kaydır.',
   );
   static const UiCopy noMoreSlides = (
-    'No more slides today. Other easy singing may go on if nothing else feels wrong.',
+    'No more slides today. Other easy singing may go on if everything else feels fine.',
     'Bugün başka kaydırma yok. Başka bir şey ters gelmiyorsa kolay söyleme sürebilir.',
   );
   static const UiCopy humsTask = (

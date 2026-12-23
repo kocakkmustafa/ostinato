@@ -25,14 +25,13 @@ enum VoiceOutcome { sung, withoutSinging }
 final class VoiceSession extends ChangeNotifier {
   VoiceSession({
     required this.task,
-    required VoiceStore store,
+    required this.update,
     required this.accountAdult,
     required this.stopSignalsPassed,
     VoiceTracker? tracker,
     ReferenceListenController? listen,
     this.clock = DateTime.now,
-  }) : _store = store,
-       tracker = tracker ?? VoiceTracker(),
+  }) : tracker = tracker ?? VoiceTracker(),
        listen = listen ?? ReferenceListenController() {
     bpm = task.firstTempo;
     this.tracker.addListener(_onTracker);
@@ -40,9 +39,12 @@ final class VoiceSession extends ChangeNotifier {
   }
 
   final VoiceTask task;
+
+  /// Reads, changes and writes the kept state in one step ([VoiceStore]).
+  final Future<VoiceState> Function(VoiceState Function(VoiceState now) change)
+  update;
   final Future<bool?> Function() accountAdult;
   final bool stopSignalsPassed;
-  final VoiceStore _store;
   final VoiceTracker tracker;
   final ReferenceListenController listen;
   final DateTime Function() clock;
@@ -105,7 +107,7 @@ final class VoiceSession extends ChangeNotifier {
 
   Future<void> _write(VoiceState Function(VoiceState) change) async {
     try {
-      state = await _store.update(change);
+      state = await update(change);
       unreadable = false;
     } on Object {
       // Also a full disk: a stop that cannot be kept must not open singing.
@@ -530,9 +532,9 @@ final class VoiceSession extends ChangeNotifier {
     if (singing) {
       // Leaving ends the clock; the question waits for the next visit.
       unawaited(
-        _store
-            .update((s) => s.stopped(clock()))
-            .then<void>((_) {}, onError: (Object _) {}),
+        update(
+          (s) => s.stopped(clock()),
+        ).then<void>((_) {}, onError: (Object _) {}),
       );
     }
     tracker

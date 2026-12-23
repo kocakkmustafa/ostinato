@@ -28,7 +28,8 @@
     "TestFlowScreen",
     "TunerScreen",
     "V1LessonReaderScreen",
-    "V1PracticeListScreen"
+    "V1PracticeListScreen",
+    "VoiceTaskScreen"
   ],
   "rootSurfaces": [
     "FirstThreeMinutesScreen",

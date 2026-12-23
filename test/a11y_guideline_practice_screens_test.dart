@@ -30,8 +30,12 @@ import 'package:ostinato/app/test_flow/test_flow_store.dart';
 import 'package:ostinato_posture/ostinato_posture.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+import 'package:ostinato/app/voice/voice_rules.dart';
+import 'package:ostinato/app/voice/voice_state.dart';
+
 import 'support/labeled_control_guideline.dart';
 import 'support/ux_05f_rig.dart';
+import 'support/voice_screen_rig.dart';
 
 /// Bilinen ürün bulguları: 'ekran/kılavuz' -> açıklama (skip nedeni).
 const Map<String, String> _findings = <String, String>{};
@@ -154,6 +158,12 @@ void main() {
       title: 'Drill',
       seed: 11,
     ),
+    // O2-155: the first-time text, and a task that is ready to sing.
+    'ses-ilk': () => VoiceScreenRig(
+      kVoiceFirstHum,
+      state: const VoiceState(adult: true),
+    ).screen,
+    'ses-gorev': () => VoiceScreenRig('voc-s2-m08-01').screen,
     'kamera-tutma': () => CameraHoldScreen(
       title: 'A comfortable sitting position',
       holdSeconds: 60,

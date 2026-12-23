@@ -74,7 +74,7 @@ class _VoiceTaskScreenState extends State<VoiceTaskScreen> {
         widget.session ??
         VoiceSession(
           task: _task,
-          store: VoiceStore(accountUserId: account?.currentUserId),
+          update: VoiceStore(accountUserId: account?.currentUserId).update,
           accountAdult: () => voiceAccountAdult(account?.connection),
           stopSignalsPassed: widget.stopSignalsPassed,
         );

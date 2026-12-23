@@ -2440,6 +2440,9 @@
 "85edd92116cd1c2a":"Les données de voix de cet appareil sont illisibles ; le chant reste donc fermé. Mets l'application à jour et réessaie.",
 "b7c144daeffc874d":"Ligne de hauteur : ta voix face aux notes de la ligne",
 "a449f11f7f5dd7dc":"Ouvre d'abord l'écran de voix ou continue là sans chanter.",
-"9caa1722dcaa1ea9":"Tu chantes cette leçon sur l'écran de voix. Il montre ta ligne de hauteur et demande ce que tu as ressenti ; il n'entend pas l'effort."
+"9caa1722dcaa1ea9":"Tu chantes cette leçon sur l'écran de voix. Il montre ta ligne de hauteur et demande ce que tu as ressenti ; il n'entend pas l'effort.",
+"d8da40f59f57a682":"Je me suis trompé de réponse",
+"800c6d0580e380b1":"Je n'ai pas assez entendu pour comparer ; rien ne compte comme faux. Approche-toi un peu ou chante sans comparaison.",
+"7a8d2db1a3f83f35":"Plus de glissés aujourd'hui. Un autre chant facile peut continuer si rien d'autre ne te gêne."
 }
 }

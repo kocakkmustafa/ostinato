@@ -173,8 +173,8 @@
     },
     {
       "id": "undo",
-      "en": "I tapped the wrong answer",
-      "tr": "Yanlış yanıta dokundum"
+      "en": "I tapped by mistake",
+      "tr": "Elim kaydı, geri al"
     },
     {
       "id": "start",
@@ -238,8 +238,8 @@
     },
     {
       "id": "notEnough",
-      "en": "I could not hear enough to compare, so nothing counts as wrong. Move a little closer, or sing without the comparison.",
-      "tr": "Karşılaştırmaya yetecek kadar duyamadım; hiçbir şey yanlış sayılmaz. Biraz yaklaş ya da karşılaştırmasız söyle."
+      "en": "I could not hear enough to compare, so nothing counts against you. Move a little closer, or sing without the comparison.",
+      "tr": "Karşılaştırmaya yetecek kadar duyamadım; hiçbir şey hata sayılmaz. Biraz yaklaş ya da karşılaştırmasız söyle."
     },
     {
       "id": "noMic",
@@ -278,7 +278,7 @@
     },
     {
       "id": "noMoreSlides",
-      "en": "No more slides today. Other easy singing may go on if nothing else feels wrong.",
+      "en": "No more slides today. Other easy singing may go on if everything else feels fine.",
       "tr": "Bugün başka kaydırma yok. Başka bir şey ters gelmiyorsa kolay söyleme sürebilir."
     },
     {

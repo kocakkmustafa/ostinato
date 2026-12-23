@@ -37,9 +37,12 @@ import 'package:ostinato/app/stage/stage_intro_screen.dart';
 import 'package:ostinato/app/sync/progress_sync.dart';
 import 'package:ostinato/main.dart' show OstinatoHome;
 import 'package:ostinato_posture/ostinato_posture.dart';
+import 'package:ostinato/app/voice/voice_rules.dart';
+import 'package:ostinato/app/voice/voice_state.dart';
 
 import 'support/localized_widget_ready.dart';
 import 'support/overflow_rig.dart';
+import 'support/voice_screen_rig.dart';
 import 'support/shown_progress_sync.dart';
 import 'support/stage_root.dart';
 
@@ -126,6 +129,17 @@ void main() {
       store: InMemoryOnboardingStore(),
       onFinished: () {},
     ),
+    // O2-155: the first-time text with the doctor list, a task that is ready,
+    // and a closed day.
+    'ses-ilk': (c) => VoiceScreenRig(
+      kVoiceFirstHum,
+      state: const VoiceState(adult: true),
+    ).screen,
+    'ses-gorev': (c) => VoiceScreenRig('voc-s2-m08-01').screen,
+    'ses-kapali': (c) => VoiceScreenRig(
+      'voc-s1-m02-03',
+      state: voiceReady.closedUntil(voiceNoon.add(kVoiceTightRest)),
+    ).screen,
     'canli': (c) => LiveScreenRoute(
       discipline: c.guitar,
       lesson: c.lesson(LessonKind.scored),
