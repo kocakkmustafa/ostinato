@@ -1,12 +1,14 @@
 import 'dart:async' show TimeoutException;
 import 'dart:convert';
 
+import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
-import 'app_message_ids.dart';
+import 'app_message_ids.dart'
+    show appMessagePlaceholders, appMessagePluralSources;
 import 'bidi_notation.dart';
 
 const supportedLanguageTags = <String>[
@@ -96,6 +98,28 @@ final class AppDecimal {
   final num value;
   final int fractionDigits;
 }
+
+/// The catalog id of a source pair: the first 16 hex digits of
+/// `sha256(english + NUL + turkish)`, the rule of `tool/build_message_ids.py`.
+///
+/// Computed, never looked up in `appMessageIds`: that table holds every source
+/// text of the product a second time (about 1 MB compressed) and stays out of
+/// the release library as long as nothing under `lib/` refers to it.
+String appMessageId(String english, String turkish) {
+  final pair = (english, turkish);
+  final known = _idOfPair[pair];
+  if (known != null) return known;
+  final digest = sha256.convert(utf8.encode('$english\u0000$turkish')).bytes;
+  final id = [
+    for (final byte in digest.take(8)) byte.toRadixString(16).padLeft(2, '0'),
+  ].join();
+  // Texts with a value written into them never repeat: keep the memory bounded.
+  if (_idOfPair.length >= _maxKnownIds) _idOfPair.clear();
+  return _idOfPair[pair] = id;
+}
+
+const _maxKnownIds = 4096;
+final _idOfPair = <(String, String), String>{};
 
 final _messagePlaceholder = RegExp(r'\{([A-Za-z][A-Za-z0-9_]*)\}');
 
@@ -193,10 +217,10 @@ final class AppTranslations {
     num? pluralCount,
   }) {
     final tag = canonicalLanguageTag(locale);
-    final id = appMessageIds[(english, turkish)];
-    final translated = id == null ? null : messages[id] ?? courseMessages?[id];
+    final id = appMessageId(english, turkish);
+    final translated = messages[id] ?? courseMessages?[id];
     var template = tag == 'tr' ? turkish : english;
-    if (pluralCount == 1 && id != null) {
+    if (pluralCount == 1) {
       template =
           appMessagePluralSources[id]?[tag == 'tr' ? 'trOne' : 'enOne'] ??
           template;
