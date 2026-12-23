@@ -12,6 +12,14 @@
 //   manifest-drift.json                                 O2-067: guitar 20 and 35 cents off
 //   manifest-silence.json                               O2-067: nobody plays
 //
+// The players are up to 29 cents off by themselves. In the drift manifest a
+// note that ends more than 50 cents from its target is no note of that name
+// any more: it stays in as rhythm only.
+// The silence manifest asks for notes that nobody plays. Only one number of it
+// means something: how often a note was heard. Its table never goes to `runs/`.
+// Ten or twelve recordings of six players: the cells are not independent of
+// one another and are never added up.
+//
 // Which notes: only those a lesson looks like, fixed here before the first
 // measurement of these files. Alone (300 ms to the notes beside it, 200 ms
 // long, nothing ringing over it). The other notes stay in as rhythm, so that
@@ -209,7 +217,15 @@ void main(List<String> args) {
       'fromSha256': r.sha256,
       'room': room.rirs[k % 2],
     });
-    final wanted = notes[r.id]!;
+    final wanted = {
+      for (final e in r.events)
+        if (notes[r.id]!.contains(e.id) &&
+            (cents == 0 ||
+                (e.annotatedMidi! - e.targetMidi!).abs() * 100 <= 50 &&
+                    ((e.annotatedMidi! - e.targetMidi!) * 100 + cents).abs() <=
+                        50))
+          e.id,
+    };
     final lastMs = whole.length / _sr * 1000 - 1000;
     return {
       'id': id,
@@ -222,8 +238,10 @@ void main(List<String> args) {
         'url': r.source.url,
         'attribution':
             '${r.source.attribution}. Changed: room, noise, gain'
-            '${cents == 0 ? '' : ', pitch $cents cents'}. '
-            'Rooms: Ko, Peddinti, Povey, Seltzer, Khudanpur, ICASSP 2017',
+            '${cents == 0 ? '' : ', pitch $cents cents'}'
+            ', low cut ${p.lowCutHz.round()} Hz, 2 s of room before it. '
+            'Rooms: Ko, Peddinti, Povey, Seltzer, Khudanpur, ICASSP 2017, '
+            'https://www.openslr.org/28/',
       },
       'cell': {
         'device': p.name,
@@ -253,6 +271,8 @@ void main(List<String> args) {
                     'id': e.id,
                     'type': wanted.contains(e.id) ? 'nota' : 'ritim',
                     if (wanted.contains(e.id)) 'targetMidi': e.targetMidi,
+                    if (wanted.contains(e.id) && e.annotatedMidi != null)
+                      'annotatedMidi': e.annotatedMidi! + cents / 100,
                     'refOnsetMs': e.refOnsetMs! / step + _leadS * 1000,
                     'durationMs': ((e.durationMs ?? 0) / step).round(),
                     'refMethod': e.refMethod,

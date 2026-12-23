@@ -247,6 +247,7 @@ void main() {
         expect(r, isNot(contains('rule')));
         expect(r, isNot(contains('proposal')));
         expect(r['state'], anyOf('reported', 'insufficient'));
+        expect(r['id'], isNot(startsWith('O3')), reason: 'no noise here');
       }
     });
 

@@ -761,13 +761,16 @@ Json buildVerdict(List<Json> runs, {required String engine}) {
             {
               'run': run['ad'],
               'speaksForThisEngine': run['motor'] == engine,
+              'seenBefore': '${cell['etiket']}'.contains('görülmüş'),
               'cell': _cellId(cell['cihaz'], cell['enstruman'], cell['ortam']),
               'source': cell['kaynak'],
               'licence': cell['lisans'],
               'denominators': _denominators(cell, null),
               'criteria': [
                 for (final c in kCriteria)
-                  if (_read(cell, c) != null)
+                  // The row for noise is only about the room with noise.
+                  if ((c._rooms == _Rooms.accuracy || cell['ortam'] == 'O3') &&
+                      _read(cell, c) != null)
                     _criterionRow(
                       c,
                       cell,

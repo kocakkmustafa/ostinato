@@ -91,7 +91,7 @@ Public and made-up sounds, and phones that were measured with another engine. No
 
 ### GuitarSet-mono-mic·GTR·studyo
 
-GuitarSet 1.1.0 (CC-BY-4.0), run `guitarset`
+GuitarSet 1.1.0 (CC-BY-4.0), run `guitarset`, data already seen while the listening was built
 
 | | What | Events | Blocks | Value [95 %] | Rule | Proposal | State |
 |---|---|---|---|---|---|---|---|
@@ -103,7 +103,6 @@ GuitarSet 1.1.0 (CC-BY-4.0), run `guitarset`
 | ON2 | onset time error, 95th percentile (ms) | 3318 | 60 | 17.28 [16.55 to 17.87] |  |  | reported |
 | ON3a | onsets missed, of the real ones | 2285/5603 | 60 | 40.8 % [39.5 % to 42.1 %] |  |  | reported |
 | ON3b | extra onsets, of the detected ones | 127/3445 | 60 | 3.7 % [3.1 % to 4.4 %] |  |  | reported |
-| O3-N | noise: wrong verdict on a note | 94/2397 | 60 | 3.9 % [3.2 % to 4.8 %] |  |  | reported |
 
 - notes: measured 2397, skipped 3, failed 0, notSampled 3104
 - tuning: measured 0, skipped 0, failed 0, notSampled 0

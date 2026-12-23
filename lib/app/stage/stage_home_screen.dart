@@ -1286,6 +1286,7 @@ class _StageHomeScreenState extends State<StageHomeScreen>
   void _notStarted() {
     _lostStart?.cancel();
     _startedHere = _startWaits = false;
+    if (mounted) setState(() {}); // what waited for the start is shown again
     _settleOwed();
   }
 

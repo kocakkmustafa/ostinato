@@ -233,7 +233,8 @@ String renderVerdict(Json verdict) {
       ..writeln()
       ..writeln(
         '${i['source']} (${(i['licence']! as List).join(', ')}), run '
-        '`${i['run']}`${i['speaksForThisEngine']! as bool ? '' : ', **another engine than this release**'}',
+        '`${i['run']}`${i['speaksForThisEngine']! as bool ? '' : ', **another engine than this release**'}'
+        '${i['seenBefore']! as bool ? ', data already seen while the listening was built' : ''}',
       )
       ..writeln();
     _criteria(b, i['criteria']! as List);
