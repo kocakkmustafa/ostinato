@@ -388,21 +388,21 @@ void main() {
               .position;
           list.jumpTo(0);
           await t.pump();
-          expect(
-            find.byKey(
-              Key(switch (state) {
-                'choice' => 'piano-input-microphone',
-                'run' => 'piano-status',
-                'result' => 'piano-result',
-                _ => 'piano-failure',
-              }),
-              skipOffstage: false,
-            ),
-            findsOneWidget,
-            reason: id,
+          // The list builds only what is near the screen; with large letters the
+          // result is further down.
+          final shown = find.byKey(
+            Key(switch (state) {
+              'choice' => 'piano-input-microphone',
+              'run' => 'piano-status',
+              'result' => 'piano-result',
+              _ => 'piano-failure',
+            }),
+            skipOffstage: false,
           );
+          var seen = false;
           final clipped = <String>{};
           while (true) {
+            seen |= shown.evaluate().length == 1;
             clipped.addAll(clippedParagraphs(t));
             if (list.pixels >= list.maxScrollExtent) break;
             list.jumpTo(math.min(list.pixels + 400, list.maxScrollExtent));
@@ -412,6 +412,7 @@ void main() {
           await t.pumpWidget(const SizedBox());
           await t.pump();
           rig.phone.keyboard.dispose();
+          expect(seen, isTrue, reason: id);
           expect(error, isNull, reason: '$id: $error');
           expect(clipped, isEmpty, reason: '$id: $clipped');
         });

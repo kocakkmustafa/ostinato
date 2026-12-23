@@ -389,6 +389,8 @@ void main() {
     await _settle(t);
     expect(rig.phone.channel.metronome!.framesPerBeat * 2, slow);
     await _close(t, rig);
+    // No click answered here: both waits for it run out (1.2 s).
+    await t.pump(const Duration(seconds: 2));
   });
 
   for (final keys in [true, false]) {

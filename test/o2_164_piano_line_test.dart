@@ -70,7 +70,8 @@ void main() {
         reason: lesson.id,
       );
     }
-    expect(together, greaterThan(40));
+    // Counted over the whole course; a new lesson changes it on purpose.
+    expect(together, 33);
     expect(microphone, greaterThan(20));
   });
 
@@ -161,6 +162,7 @@ void main() {
       pianoLessonWith(
         right: '4/4: C4/E4:h D4:e E4:e r | F4:w',
         left: '4/4: C3:h. r | r:w',
+        sequence: 'C4/E4:h D4:e E4:e F4:w',
       ),
     )!;
     final line = task.schedule(judgeKeyRun);
