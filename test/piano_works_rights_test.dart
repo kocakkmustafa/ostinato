@@ -126,14 +126,14 @@ void main() {
           : practice.containsKey('drill')
           ? 'questions on the screen'
           : practice.containsKey('sequence')
-          ? 'rhythm clapped'
+          ? 'three single notes heard'
           : lesson['fallback'] as String;
       (groups[group] ??= []).add(id.substring(4));
     }
     expect(groups['line played on the keys'], hasLength(136));
     expect(groups['test in parts'], hasLength(3));
     expect(groups['questions on the screen'], hasLength(5));
-    expect(groups['rhythm clapped'], ['s1-m01-06']);
+    expect(groups['three single notes heard'], ['s1-m01-06']);
     expect(groups['camera'], unorderedEquals(['s1-m01-01', 's1-m01-02']));
     expect(groups['noEngine'], unorderedEquals(['s1-m01-08', 's2-m09-10']));
     // Their texts ask for a new line at every try; the app writes none yet, so
