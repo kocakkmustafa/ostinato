@@ -241,15 +241,15 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
     // meanwhile: the event waits for the next read of its own account.
     final all = (loaded.$1, loaded.$2, await started);
     if (!mounted || id != _accountId) return all;
-    final files = [
-      progress,
-      checks,
-      flow,
-    ].whereType<V1ProgressFileState>().toList();
+    final files = [progress, checks].whereType<V1ProgressFileState>().toList();
     if (files.any((f) => f.fileIsNewer)) _announceNewerSchema();
-    // One notice for all of them, so each is asked (no short cut).
+    // One notice for the two of them, so both are asked (no short cut).
     final setAside = [for (final f in files) f.takeSetAside()];
-    if (setAside.contains(true)) _announceQuarantine();
+    if (setAside.contains(true)) {
+      _announceQuarantine(SettingsCopy.progressQuarantined);
+    }
+    // Only parts of a test: the lesson progress is whole.
+    if (flow.takeSetAside()) _announceQuarantine(TestFlowCopy.partsQuarantined);
     return all;
   }
 
@@ -277,14 +277,12 @@ class _V1PracticeListScreenState extends State<V1PracticeListScreen> {
   }
 
   /// One notice per quarantine event (the damaged file stays on the device).
-  void _announceQuarantine() {
+  void _announceQuarantine(UiCopy copy) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-        SnackBar(
-          content: Text(uiText(context, SettingsCopy.progressQuarantined)),
-        ),
-      );
+      ScaffoldMessenger.maybeOf(
+        context,
+      )?.showSnackBar(SnackBar(content: Text(uiText(context, copy))));
     });
   }
 

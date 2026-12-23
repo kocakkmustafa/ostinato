@@ -14,6 +14,7 @@ import 'package:ostinato/app/practice/loop/practice_progress_store.dart';
 import 'package:ostinato/app/practice/loop/practice_score.dart';
 import 'package:ostinato/app/practice/loop/v1_course_catalog.dart';
 import 'package:ostinato/app/practice/loop/v1_practice_list_screen.dart';
+import 'package:ostinato/app/test_flow/test_flow_copy.dart';
 import 'package:ostinato/app/test_flow/test_flow_screen.dart';
 import 'package:ostinato/app/test_flow/test_flow_store.dart';
 
@@ -475,6 +476,8 @@ void main() {
         () => find.byType(SnackBar).evaluate().isNotEmpty,
         'the notice',
       );
+      // About the parts only: nobody is sent to reset whole progress.
+      expect(find.text(TestFlowCopy.partsQuarantined.$1), findsOneWidget);
     });
 
     testWidgets('a part added at the end: only that one is asked', (t) async {
